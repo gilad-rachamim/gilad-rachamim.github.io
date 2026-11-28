@@ -103,7 +103,7 @@ def strip_page(h, brand, tool_path, tool_slug):
     h = re.sub(r"<section class=\"fb no-print\".*?</footer>", "", h, flags=re.S)
     h = re.sub(r"<div class=\"install-bar\".*?</div>\s*", "", h, flags=re.S)
     h = re.sub(r"<script>document\.addEventListener\('click',function\(e\)\{var a=e\.target\.closest\('\[data-ft\]'\).*?</script>", "", h, flags=re.S)
-    for js in ("hakraa-daf", "search", "discover", "discover2", "helper"):
+    for js in ("hakraa-daf", "search", "discover", "discover2", "helper", "madrich"):
         h = re.sub(r"<script src=\"/assets/%s\.js[^\"]*\" defer></script>\s*" % js, "", h)
     h = re.sub(r"<script>!function\(f,b,e,v,n,t,s\)\{if\(f\.fbq\).*?</script>", "", h, flags=re.S)  # בלי פיקסל מטא אצל לקוחות העסק
     h = re.sub(r"<noscript><img[^>]*facebook\.com/tr[^>]*></noscript>", "", h)
@@ -115,6 +115,7 @@ def strip_page(h, brand, tool_path, tool_slug):
     h = re.sub(r"<script src=\"/assets/(news-bar|kurs)\.js[^\"]*\" defer></script>\s*", "", h)
     if tool_path.strip("/") == "kelim/tamlul":  # בלי הבוט, הקישורים והסיפור של האתר אצל לקוחות העסק
         h = h.replace('<div id="tl-text"', '<div id="tl-text" data-brand-result')  # בוואטסאפ נשלח התמלול עצמו
+        h = re.sub(r"<section class=\"mdr[ \"].*?</section>\s*", "", h, flags=re.S)  # בלי מדריך הווידאו של האתר
         h = re.sub(r"<div class=\"panel tl-bot\".*?</a>\s*</div>", "", h, flags=re.S)
         h = re.sub(r"<section class=\"k-sec\"[^>]*aria-labelledby=\"tl-lefi\">.*?</section>", "", h, flags=re.S)
         h = re.sub(r"<li><strong>למה זה חינם</strong>.*?</li>", "", h, flags=re.S)
@@ -253,6 +254,8 @@ def build_brand(slug):
         h = inject(h, brand, s)
         if cfg.get("pro"):
             h = pro_layer(h, cfg, slug, s, logo_url, v)
+        elif mode != "free" and cfg.get("logo") and (src / cfg["logo"]).exists():
+            h = share_meta(h, cfg, slug, src / cfg["logo"], out, v)  # תצוגה מקדימה בוואטסאפ: הלוגו והשם של העסק
         d = out / s
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(h, encoding="utf-8")
@@ -264,22 +267,56 @@ def build_brand(slug):
     return made
 
 
+def share_meta(h, cfg, slug, logo, out, v):
+    """28.11.2026: בקישור שנשלח בוואטסאפ רואים את הלוגו ושם העסק, לא את תמונת השיתוף הכללית של האתר."""
+    from PIL import Image
+    card = Image.new("RGB", (1200, 630), "#ffffff")
+    c1 = cfg.get("color") or "#1d4e89"
+    card.paste(Image.new("RGB", (1200, 26), c1), (0, 0))
+    card.paste(Image.new("RGB", (1200, 26), cfg.get("color2") or c1), (0, 604))
+    im = Image.open(logo).convert("RGBA")
+    im.thumbnail((900, 440), Image.LANCZOS)
+    if im.width < 500 and im.height < 300:  # לוגו קטן: מגדילים עד פי שניים
+        k = min(2, 900 / im.width, 440 / im.height)
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    card.paste(im, ((1200 - im.width) // 2, (630 - im.height) // 2), im)
+    card.save(out / "og.jpg", quality=88, optimize=True)
+    name = html.escape(cfg.get("name", ""), quote=True)
+    img = "%s/kelim/b/%s/og.jpg?v=%s" % (SITE, slug, v)
+
+    def put(h, key, val, add=None):
+        return re.sub(r'(<meta (?:property|name)="%s" content=")([^"]*)(")' % re.escape(key),
+                      lambda m: m.group(1) + (add(m.group(2)) if add else val) + m.group(3), h)
+    h = put(h, "og:image", img)
+    h = put(h, "twitter:image", img)
+    h = put(h, "og:site_name", name)
+    return put(h, "og:title", "", lambda t: t if name in t else t + " – " + name)
+
+
 def write_hub(out, slug, cfg, made, mode, logo_url, v):
     pub = {"slug": slug, "mode": "hub", "name": cfg.get("name", ""), "phone": cfg.get("phone", ""), "color": cfg.get("color", "#1d4e89"),
            "color2": cfg.get("color2", "#f2b705"), "logo_url": logo_url, "credit": cfg.get("credit", "small"), "demo": bool(cfg.get("demo")),
            "canonical": SITE + "/kelim/"}
     cards = "".join('<a href="/kelim/b/%s/%s/">%s</a>' % (slug, s, html.escape(LABELS.get(t, s))) for s, t in made)
+    # 28.11.2026: גם לדף הכלים יש תצוגה מקדימה בוואטסאפ (לוגו, כותרת ותיאור)
+    name = html.escape(cfg.get("name", ""), quote=True)
+    desc = "בחינם, בלי הגבלה ובלי הרשמה: %s." % ", ".join(html.escape(LABELS.get(t, k), quote=True) for k, t in made)
+    og = [("og:type", "website"), ("og:locale", "he_IL"), ("og:site_name", name), ("og:title", name + ": הכלים שלנו"),
+          ("og:description", desc), ("og:url", "%s/kelim/b/%s/" % (SITE, slug))]
+    if (out / "og.jpg").exists():
+        og.append(("og:image", "%s/kelim/b/%s/og.jpg?v=%s" % (SITE, slug, v)))
+    social = '<meta name="description" content="%s">' % desc + "".join('<meta property="%s" content="%s">' % kv for kv in og)
     h = ('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
          "<title>%s: הכלים שלנו</title><meta name=\"robots\" content=\"noindex,follow\"><link rel=\"canonical\" href=\"%s/kelim/\">"
          '<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/kelim.css"><link rel="stylesheet" href="/assets/brand.css?v=%s">'
          "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST\"></script>"
          "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4QR4583VST',{brand:'%s'});</script>"
          "<script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=' hk-embed';</script>"
-         '<script type="application/json" id="hk-brand">%s</script></head>'
+         '<script type="application/json" id="hk-brand">%s</script>%s</head>'
          '<body class="site-kelim" data-brand="%s" data-tool="brand_hub"><main id="main"><header class="k-hero"><h1>%s: הכלים שלנו</h1>'
-         '<p class="sub">כלים חינמיים לחישוב, בלי הרשמה. בוחרים כלי ומתחילים.</p></header><div class="hk-hub">%s</div></main>'
+         '<p class="sub">כלים חינמיים, בלי הרשמה. בוחרים כלי ומתחילים.</p></header><div class="hk-hub">%s</div></main>'
          '<script src="/assets/brand.js?v=%s" defer></script></body></html>'
-         % (html.escape(cfg.get("name", "")), SITE, v, slug, json.dumps(pub, ensure_ascii=False).replace("</", "<\\/"), slug,
+         % (html.escape(cfg.get("name", "")), SITE, v, slug, json.dumps(pub, ensure_ascii=False).replace("</", "<\\/"), social, slug,
             html.escape(cfg.get("name", "")), cards, v))
     (out / "index.html").write_text(h, encoding="utf-8")
 
