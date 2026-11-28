@@ -841,7 +841,11 @@ function notifyOwner(row, dup) {
   var body = line + '\nטלפון: ' + phone + '\nמייל: ' + email + '\nמקור: ' + source +
     (phone ? '\n\nווטסאפ מוכן:\n' + waLink(phone, /^(כלים:|מתנה:)/.test(String(source)) ? 'שלום ' + String(name).split(' ')[0] + ', כאן גילעד מהכלים של גילעד רחמים. תודה שכתבת לי! ' : waMessage('WA-1', row)) : '') +
     '\n\nהגיליון: ' + SpreadsheetApp.getActive().getUrl();
-  if (phone && !/^(כלים:|מתנה:)/.test(String(source))) MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: line, body: body, name: 'האתר – לידים' });
+  // 29.11.2026: מייל מיידי גם על ליד ממתנה שהשאיר טלפון; כשל במייל לא מבטל את ה-push
+  if (phone && !/^כלים:/.test(String(source))) {
+    try { MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: line, body: body, name: 'האתר – לידים' }); }
+    catch (eM) { log('מייל לגילעד על ליד נכשל: ' + eM); }
+  }
   push(line, 'טלפון ' + phone + (email ? ' · ' + email : ''));
 }
 
@@ -1010,7 +1014,7 @@ function catchUp_() {
   if (sent.length) log('catchUp: ' + sent.join(', '));
   return sent;
 }
-// מייל אחד ביום לגילעד במקום מייל על כל ליד ממתנה
+// סיכום יומי לגילעד: כל הלידים לפי מקור (כולל אלה בלי טלפון, שאין עליהם מייל מיידי)
 function ownerDigest_() {
   var props = PropertiesService.getScriptProperties(), now = new Date();
   var since = Number(props.getProperty('digest-last')) || now.getTime() - 3 * 864e5;   // ריצה ראשונה: כולל שבת
