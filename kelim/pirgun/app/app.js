@@ -236,10 +236,10 @@
   // הורדה עם הכרטיס בכותרת: לתמונה אין כתובת ציבורית
   function photo(path, w, ht, alt) {
     var img = h('img', { alt: alt, width: w, height: ht });
-    var seq = viewSeq;
+    // בודקים שהתמונה עדיין בדף (ולא מספר מסך): בתור האישור היא נוצרת לפני שהמסך מוצג
     var load = function () {
       request('GET', path).then(function (r) { return r.blob(); }).then(function (b) {
-        if (seq !== viewSeq) return;
+        if (!img.isConnected) return;
         var u = URL.createObjectURL(b); urls.push(u); img.src = u;
       }).catch(function () { img.alt = 'התמונה לא זמינה'; });
     };
