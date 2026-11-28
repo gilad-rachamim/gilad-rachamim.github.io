@@ -254,6 +254,8 @@ def build_brand(slug):
         h = inject(h, brand, s)
         if cfg.get("pro"):
             h = pro_layer(h, cfg, slug, s, logo_url, v)
+        elif mode != "free" and cfg.get("logo") and (src / cfg["logo"]).exists():
+            h = share_meta(h, cfg, slug, src / cfg["logo"], out, v)  # תצוגה מקדימה בוואטסאפ: הלוגו והשם של העסק
         d = out / s
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(h, encoding="utf-8")
@@ -263,6 +265,32 @@ def build_brand(slug):
         write_hub(out, slug, cfg, made, mode, logo_url, v)
     write_embed(src, slug, cfg, made)
     return made
+
+
+def share_meta(h, cfg, slug, logo, out, v):
+    """28.11.2026: בקישור שנשלח בוואטסאפ רואים את הלוגו ושם העסק, לא את תמונת השיתוף הכללית של האתר."""
+    from PIL import Image
+    card = Image.new("RGB", (1200, 630), "#ffffff")
+    c1 = cfg.get("color") or "#1d4e89"
+    card.paste(Image.new("RGB", (1200, 26), c1), (0, 0))
+    card.paste(Image.new("RGB", (1200, 26), cfg.get("color2") or c1), (0, 604))
+    im = Image.open(logo).convert("RGBA")
+    im.thumbnail((900, 440), Image.LANCZOS)
+    if im.width < 500 and im.height < 300:  # לוגו קטן: מגדילים עד פי שניים
+        k = min(2, 900 / im.width, 440 / im.height)
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    card.paste(im, ((1200 - im.width) // 2, (630 - im.height) // 2), im)
+    card.save(out / "og.jpg", quality=88, optimize=True)
+    name = html.escape(cfg.get("name", ""), quote=True)
+    img = "%s/kelim/b/%s/og.jpg?v=%s" % (SITE, slug, v)
+
+    def put(h, key, val, add=None):
+        return re.sub(r'(<meta (?:property|name)="%s" content=")([^"]*)(")' % re.escape(key),
+                      lambda m: m.group(1) + (add(m.group(2)) if add else val) + m.group(3), h)
+    h = put(h, "og:image", img)
+    h = put(h, "twitter:image", img)
+    h = put(h, "og:site_name", name)
+    return put(h, "og:title", "", lambda t: t if name in t else t + " – " + name)
 
 
 def write_hub(out, slug, cfg, made, mode, logo_url, v):
