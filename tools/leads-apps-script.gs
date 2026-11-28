@@ -951,6 +951,13 @@ function testSender() {
   Logger.log(out);
   return out;
 }
+// בדיקה מהעורך: המייל הראשון האמיתי בסדרה (E1), לגילעד בלבד, דרך Sender. לא נוגע בגיליון
+function testSenderReal() {
+  var html = wrapHtml(mailBody('E1').replace(/\{שם\}/g, 'גילעד'), unsubLink('test'));
+  var out = senderSend_({ to: CFG.OWNER_EMAIL, subject: SUBJECTS['E1'], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME });
+  Logger.log(out);
+  return out;
+}
 function addNote_(old, note) { return old ? old + ' · ' + note : note; }
 function needsMail_(src) { return !/^כלים:/.test(src) || /^כלים: יוטיוב בלי פרסומות/.test(src); }
 function sendLeadMail_(name, email, token, consent, src) {
