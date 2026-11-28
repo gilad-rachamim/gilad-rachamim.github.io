@@ -18,7 +18,7 @@
     text_long: 'הטקסט ארוך מדי.', forbidden_language: 'זה לא יעלה: יש בטקסט שפה לא ראויה.', forbidden_link: 'זה לא יעלה: קישורים כאלה אסורים.',
     slow_down: 'הרבה פעולות בזמן קצר. נסו שוב בעוד שעה.', too_big: 'הקובץ גדול מדי.', too_many: 'אפשר עד 4 תמונות בפוסט.',
     bad_image: 'התמונה לא תקינה.', last_manager: 'אי אפשר להשאיר את הקהילה בלי מנהל. קודם ממנים מנהל נוסף.',
-    not_pending: 'זה כבר טופל.', admin_only: 'דיווח על פגיעה בילד סוגר רק נאמן הרשת.', not_found: 'זה כבר לא זמין.',
+    not_pending: 'זה כבר טופל.', admin_only: 'את הפעולה הזאת יכול לבצע רק נאמן הרשת. אפשר לשלוח דיווח.', not_found: 'זה כבר לא זמין.',
     network: 'אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.'
   };
 
@@ -281,7 +281,10 @@
     var note = h('textarea', { maxlength: 500 });
     dialog('דיווח', h('div', null, field('מה הבעיה?', sel), field('פרטים (לא חובה)', note)), 'לשלוח דיווח', function () {
       return api('POST', '/report', { type: type, id: id, reason: sel.value, note: note.value, c: current && current.id }).then(function (j) {
-        toast(j.urgent ? 'הדיווח נשלח כדחוף. אם ילד בסכנה עכשיו – להתקשר 100, או 105 לפגיעה ברשת.' : 'תודה, הדיווח נשלח.');
+        if (j.noReviewer) dialog('הדיווח נשמר, אבל אין מי שיבדוק', h('div', null,
+          h('p', null, 'כרגע אין ברשת אדם אחר שיכול לבדוק את הדיווח הזה.' + (j.contact ? ' אפשר לפנות ישירות אל: ' + j.contact : '')),
+          h('p', null, 'ילד בסכנה או פגיעה בילד – להתקשר 100, או 105 לפגיעה ברשת.')));
+        else toast(j.urgent ? 'הדיווח נשלח כדחוף. אם ילד בסכנה עכשיו – להתקשר 100, או 105 לפגיעה ברשת.' : 'תודה, הדיווח נשלח.');
         if (type !== 'person') route();
       });
     });
@@ -516,7 +519,7 @@
         h('div', { class: 'row' }, button('יציאה מהחשבון', logout, 'line'),
           h('button', { type: 'button', class: 'danger', onclick: function () {
             var word = h('input', { type: 'text', maxlength: 10, autocomplete: 'off' });
-            dialog('מחיקת החשבון', h('div', null, h('p', null, 'הפוסטים, התמונות והתגובות יימחקו ואי אפשר לשחזר. תוכן שנמצא בבדיקה בעקבות דיווח נשמר עד לסיומה.'), field('כדי לאשר כתבו: מחיקה', word)), 'למחוק את החשבון', function () {
+            dialog('מחיקת החשבון', h('div', null, h('p', null, 'הפוסטים, התמונות והתגובות יימחקו ואי אפשר לשחזר. תוכן שנמצא בבדיקה בעקבות דיווח נשמר עד לסיומה. מנהל יחיד של קהילה עם חברים נוספים ממנה קודם מנהל אחר.'), field('כדי לאשר כתבו: מחיקה', word)), 'למחוק את החשבון', function () {
               if (word.value.trim() !== 'מחיקה') { toast('צריך לכתוב "מחיקה".'); return false; }
               return api('DELETE', '/me', { confirm: 'מחיקה' }).then(function () { logout(); toast('החשבון נמחק.'); });
             });

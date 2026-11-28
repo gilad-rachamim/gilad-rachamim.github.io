@@ -350,6 +350,65 @@ test('מנהל לא יוצא אם הוא היחיד', async () => {
   await fails(409, 'last_manager', S.admin, 'POST', '/community/role', { c: S.B, person: S.bM.id, role: 'member' });
 });
 
+/* ---------- ניהול: מקרי קצה ---------- */
+test('מנהל לא מקפיא מי שמנהל קהילה אחרת', async () => {
+  const m = await signUp('גדי מנהל', await invite(S.aM, S.A));
+  const c = (await ok(S.admin, 'POST', '/community', { name: 'כיתת גימל', type: 'class' })).community.id;
+  await ok(m, 'POST', '/invite/redeem', { code: await invite(S.admin, c) });
+  await ok(S.admin, 'POST', '/community/role', { c, person: m.id, role: 'manager' });
+  await fails(403, 'admin_only', S.aM, 'POST', '/admin/freeze', { person: m.id, action: 'freeze' });
+  assert.equal(row('SELECT status s FROM people WHERE id=?', m.id).s, 'active');
+  await ok(S.admin, 'POST', '/admin/freeze', { person: m.id, action: 'freeze' });
+});
+
+test('דיווח על הנאמן: מגיע למנהל, ובלי אף בודק המדווח יודע ומופנה החוצה', async () => {
+  const c = (await ok(S.admin, 'POST', '/community', { name: 'בית כנסת', type: 'synagogue' })).community.id;
+  const m = await signUp('דן חבר', await invite(S.admin, c));
+  const alone = await ok(m, 'POST', '/report', { type: 'person', id: S.admin.id, c, reason: 'hurt' });
+  assert.equal(alone.noReviewer, true, 'הנאמן הוא המנהל היחיד ואין נאמן אחר');
+  assert.equal(row(`SELECT COUNT(*) n FROM audit_log WHERE action='report_no_reviewer'`).n, 1);
+
+  // נאמן שני רואה וסוגר, גם כשהנאמן הראשון אינו מנהל שם
+  env.ADMIN_EMAILS = 'admin@example.test,second@example.test';
+  const second = await signUp('נאמן שני', undefined, 'second@example.test');
+  const rep = (await ok(second, 'GET', '/admin/reports')).reports.find(r => r.target === S.admin.id && r.c === c);
+  assert.ok(rep);
+  await ok(second, 'POST', '/queue/decide', { type: 'report', id: rep.id, action: 'keep' });
+  env.ADMIN_EMAILS = 'admin@example.test';
+
+  // מנהל קהילה אחר – הדיווח אצלו בתור
+  const mgr = await signUp('זיו מנהל', await invite(S.admin, c));
+  await ok(S.admin, 'POST', '/community/role', { c, person: mgr.id, role: 'manager' });
+  const got = await ok(m, 'POST', '/report', { type: 'person', id: S.admin.id, c, reason: 'privacy' });
+  assert.equal(got.noReviewer, undefined);
+});
+
+test('קהילה בלי מנהל פעיל: דיווח על חבר מגיע לנאמן', async () => {
+  const c = (await ok(S.admin, 'POST', '/community', { name: 'קהילה ריקה', type: 'other' })).community.id;
+  const x = await signUp('חן חבר', await invite(S.admin, c));
+  const y = await signUp('טל חבר', await invite(S.admin, c));
+  env.DB.raw.prepare(`DELETE FROM memberships WHERE community_id=? AND person_id=?`).run(c, S.admin.id);
+  await ok(x, 'POST', '/report', { type: 'person', id: y.id, c, reason: 'hurt' });
+  const rep = (await ok(S.admin, 'GET', '/admin/reports')).reports.find(r => r.target === y.id);
+  assert.ok(rep);
+  await ok(S.admin, 'POST', '/queue/decide', { type: 'report', id: rep.id, action: 'keep' });
+});
+
+test('מחיקת חשבון של מנהל יחיד: קודם ממנים, וקהילה ריקה נסגרת', async () => {
+  const boss = await signUp('הלל מנהל', await invite(S.aM, S.A));
+  const c = (await ok(S.admin, 'POST', '/community', { name: 'משפחת הא', type: 'family' })).community.id;
+  await ok(boss, 'POST', '/invite/redeem', { code: await invite(S.admin, c) });
+  await ok(S.admin, 'POST', '/community/role', { c, person: boss.id, role: 'manager' });
+  await ok(S.admin, 'POST', '/community/leave', { c });
+  const m = await signUp('ורד חברה', await invite(boss, c));
+  const p = (await newPost(boss, c, 'שלום לכולם')).id;
+  await fails(409, 'last_manager', boss, 'DELETE', '/me', { confirm: 'מחיקה' });
+  assert.equal(row('SELECT text t FROM posts WHERE id=?', p).t, 'שלום לכולם', 'שום דבר לא נמחק');
+  await ok(m, 'POST', '/community/leave', { c });
+  await ok(boss, 'DELETE', '/me', { confirm: 'מחיקה' });
+  assert.equal(row('SELECT status s FROM communities WHERE id=?', c).s, 'closed');
+});
+
 /* ---------- המידע שלי ---------- */
 test('ייצוא: רק המידע שלי', async () => {
   const r = await call(S.a2, 'GET', '/me/export');

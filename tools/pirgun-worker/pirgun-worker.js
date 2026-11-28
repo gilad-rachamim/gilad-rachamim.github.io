@@ -17,7 +17,8 @@
 //  GET  /queue?c= · GET /queue/image/:id · POST /queue/decide
 //  GET  /admin/reports · POST /admin/freeze · POST /admin/rename
 //
-// סודות: SESSION_SECRET. משתנים: GOOGLE_CLIENT_ID, ADMIN_EMAILS (פסיקים), MODERATOR_ENGINE.
+// סודות: SESSION_SECRET, ADMIN_EMAILS (פסיקים; רצוי שני נאמנים), BACKUP_CONTACT (לא חובה:
+// אדם מחוץ לרשת, מוצג למדווח כשאין ברשת מי שיבדוק). משתנים: GOOGLE_CLIENT_ID, MODERATOR_ENGINE.
 // DEV_LOGIN=1 (רק ב-.dev.vars מקומי) מאפשר כניסת בדיקה, ורק כשהשרת רץ על המחשב עצמו.
 
 import { moderateImage, moderateText } from './moderator.js';
@@ -629,6 +630,12 @@ async function report(b, env, me) {
       if (type === 'post') await run(env, 'UPDATE images SET hold=1 WHERE post_id=?', id);
     }
   }
+  // אין אף אדם אחר שיכול לבדוק (למשל דיווח על הנאמן היחיד): לא מבטיחים טיפול,
+  // מפנים את המדווח החוצה, ורושמים ביומן
+  if (!(await hasReviewer(env, cid, owner))) {
+    if (r.meta.changes) await audit(env, me.id, 'report_no_reviewer', type + ':' + id);
+    return json({ ok: true, urgent: reason === 'kids', noReviewer: true, contact: str(env.BACKUP_CONTACT, 120) });
+  }
   return json({ ok: true, urgent: reason === 'kids' });
 }
 async function block(b, env, me) {
@@ -660,7 +667,8 @@ async function appeal(b, env, me) {
 // מי רשאי להכריע בתוכן של אדם:
 //   מנהל הקהילה – בתוכן של אחרים. תוכן של עצמו – מנהל אחר או נאמן רשת;
 //   אם אין אף אחד כזה, מותר לו, וזה נרשם ביומן כ-self.
-//   נאמן רשת שאינו מנהל – רק בתוכן של מנהלים ובדיווחי "פגיעה בילד".
+//   נאמן רשת שאינו מנהל – רק בתוכן של מנהלים ושל נאמנים, בדיווחי "פגיעה בילד",
+//   ובקהילה שאין בה מנהל פעיל אחר מלבד בעל התוכן.
 async function roleIn(env, cid, pid) {
   const r = await one(env, 'SELECT role FROM memberships WHERE community_id=? AND person_id=?', cid, pid);
   return r ? r.role : null;
@@ -674,7 +682,17 @@ async function mayReview(env, me, cid, owner, kids = false) {
   if (!(await one(env, `SELECT 1 x FROM communities WHERE id=? AND status='active'`, cid))) return false;
   if (owner === me.id) return (mgr || !!me.is_admin) && !(await otherReviewer(env, cid, me));
   if (mgr) return true;
-  return !!me.is_admin && (kids || (await roleIn(env, cid, owner)) === 'manager');
+  return !!me.is_admin && (kids || !!(await one(env, `SELECT 1 x FROM people p WHERE p.id=? AND (p.is_admin=1
+    OR EXISTS (SELECT 1 FROM memberships m WHERE m.community_id=? AND m.person_id=p.id AND m.role='manager')
+    OR NOT ${hasManager('?', 'p.id')})`, owner, cid, cid)));
+}
+// יש בקהילה מנהל פעיל שאינו האדם הזה?
+const hasManager = (cid, except) => `EXISTS (SELECT 1 FROM memberships hm JOIN people hp ON hp.id=hm.person_id AND hp.status='active'
+  WHERE hm.community_id=${cid} AND hm.role='manager' AND hm.person_id<>${except})`;
+// האם יש בכלל אדם, מלבד בעל התוכן, שהדיווח יגיע אליו
+async function hasReviewer(env, cid, owner) {
+  return !!(await one(env, `SELECT 1 x FROM people p WHERE p.status='active' AND p.id<>? AND
+    (p.is_admin=1 OR EXISTS (SELECT 1 FROM memberships m WHERE m.person_id=p.id AND m.community_id=? AND m.role='manager')) LIMIT 1`, owner, cid));
 }
 async function queue(env, me, cid) {
   await manager(env, me, cid);
@@ -705,7 +723,9 @@ async function reportRows(env, where, ...args) {
 async function adminReports(env, me) {
   if (!me.is_admin) nope();
   const reports = await reportRows(env,
-    `r.status='open' AND r.target_owner<>? AND (r.reason='kids' OR EXISTS (SELECT 1 FROM memberships m WHERE m.community_id=r.community_id AND m.person_id=r.target_owner AND m.role='manager'))`, me.id);
+    `r.status='open' AND r.target_owner<>? AND (r.reason='kids' OR o.is_admin=1
+      OR EXISTS (SELECT 1 FROM memberships m WHERE m.community_id=r.community_id AND m.person_id=r.target_owner AND m.role='manager')
+      OR NOT ${hasManager('r.community_id', 'r.target_owner')})`, me.id);
   // תוכן של מנהלים שמחכה, ואין לו מנהל אחר שיבדוק
   const images = await all(env, `SELECT i.id, i.uploader_id, u.full_name author, p.id post, p.text, i.created_at at, p.community_id c FROM images i
      JOIN posts p ON p.id=i.post_id JOIN people u ON u.id=i.uploader_id
@@ -788,6 +808,8 @@ async function freeze(b, env, me) {
     const ok = action === 'freeze' && !t.is_admin && await one(env,
       `SELECT 1 x FROM memberships a JOIN memberships b ON b.community_id=a.community_id WHERE a.person_id=? AND a.role='manager' AND b.person_id=? AND b.role='member'`, me.id, pid);
     if (!ok) nope();
+    // ההקפאה חלה בכל הרשת, ולכן מי שמנהל קהילה כלשהי – רק הנאמן
+    if (await one(env, `SELECT 1 x FROM memberships WHERE person_id=? AND role='manager'`, pid)) bad('admin_only', 403);
   } else if (t.is_admin) nope();
   if (action === 'unfreeze' && t.status !== 'frozen') bad('not_frozen', 409);
   await run(env, 'UPDATE people SET status=? WHERE id=?', action === 'freeze' ? 'frozen' : action === 'expel' ? 'expelled' : 'active', pid);
@@ -834,6 +856,14 @@ async function exportMe(env, me) {
 async function deleteMe(req, env, me) {
   const b = await body(req);
   if (b.confirm !== 'מחיקה') bad('confirm');
+  // לפני שנוגעים בתוכן: קהילה שהוא מנהל יחיד שלה
+  const alone = await all(env, `SELECT c.id,
+      (SELECT COUNT(*) FROM memberships x JOIN people p ON p.id=x.person_id AND p.status='active' WHERE x.community_id=c.id AND x.person_id<>?1) active,
+      (SELECT COUNT(*) FROM memberships x JOIN people p ON p.id=x.person_id AND p.status<>'deleted' WHERE x.community_id=c.id AND x.person_id<>?1) others
+    FROM memberships m JOIN communities c ON c.id=m.community_id AND c.status='active'
+    WHERE m.person_id=?1 AND m.role='manager' AND NOT ${hasManager('c.id', '?1')}`, me.id);
+  // יש את מי למנות – קודם ממנים. אין אף אחד אחר – הקהילה נסגרת. נשארו רק מוקפאים – הנאמן ימנה
+  if (alone.some(c => c.active)) bad('last_manager', 409);
   for (const p of await all(env, `SELECT * FROM posts WHERE author_id=? AND status<>'deleted'`, me.id)) await erasePost(env, p);
   for (const c of await all(env, `SELECT * FROM comments WHERE author_id=? AND status<>'deleted'`, me.id)) await eraseComment(env, c);
   for (const i of await all(env, `SELECT * FROM images WHERE uploader_id=? AND status<>'deleted'`, me.id)) await wipeImage(env, i);
@@ -844,6 +874,10 @@ async function deleteMe(req, env, me) {
     env.DB.prepare('DELETE FROM blocks WHERE blocker_id=?').bind(me.id),
     env.DB.prepare(`UPDATE people SET status='deleted', google_sub=NULL, email=NULL, full_name='חשבון שנמחק', is_admin=0, deleted_at=? WHERE id=?`).bind(Date.now(), me.id),
   ]);
+  for (const c of alone) {
+    if (!c.others) await run(env, `UPDATE communities SET status='closed' WHERE id=?`, c.id);
+    await audit(env, me.id, c.others ? 'community_no_manager' : 'community_close', c.id);
+  }
   await audit(env, me.id, 'account_delete', me.id);
   return json({ ok: true });
 }
