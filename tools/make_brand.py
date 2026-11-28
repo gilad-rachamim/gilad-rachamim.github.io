@@ -298,17 +298,25 @@ def write_hub(out, slug, cfg, made, mode, logo_url, v):
            "color2": cfg.get("color2", "#f2b705"), "logo_url": logo_url, "credit": cfg.get("credit", "small"), "demo": bool(cfg.get("demo")),
            "canonical": SITE + "/kelim/"}
     cards = "".join('<a href="/kelim/b/%s/%s/">%s</a>' % (slug, s, html.escape(LABELS.get(t, s))) for s, t in made)
+    # 28.11.2026: גם לדף הכלים יש תצוגה מקדימה בוואטסאפ (לוגו, כותרת ותיאור)
+    name = html.escape(cfg.get("name", ""), quote=True)
+    desc = "בחינם, בלי הגבלה ובלי הרשמה: %s." % ", ".join(html.escape(LABELS.get(t, k), quote=True) for k, t in made)
+    og = [("og:type", "website"), ("og:locale", "he_IL"), ("og:site_name", name), ("og:title", name + ": הכלים שלנו"),
+          ("og:description", desc), ("og:url", "%s/kelim/b/%s/" % (SITE, slug))]
+    if (out / "og.jpg").exists():
+        og.append(("og:image", "%s/kelim/b/%s/og.jpg?v=%s" % (SITE, slug, v)))
+    social = '<meta name="description" content="%s">' % desc + "".join('<meta property="%s" content="%s">' % kv for kv in og)
     h = ('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
          "<title>%s: הכלים שלנו</title><meta name=\"robots\" content=\"noindex,follow\"><link rel=\"canonical\" href=\"%s/kelim/\">"
          '<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/kelim.css"><link rel="stylesheet" href="/assets/brand.css?v=%s">'
          "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST\"></script>"
          "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4QR4583VST',{brand:'%s'});</script>"
          "<script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=' hk-embed';</script>"
-         '<script type="application/json" id="hk-brand">%s</script></head>'
+         '<script type="application/json" id="hk-brand">%s</script>%s</head>'
          '<body class="site-kelim" data-brand="%s" data-tool="brand_hub"><main id="main"><header class="k-hero"><h1>%s: הכלים שלנו</h1>'
-         '<p class="sub">כלים חינמיים לחישוב, בלי הרשמה. בוחרים כלי ומתחילים.</p></header><div class="hk-hub">%s</div></main>'
+         '<p class="sub">כלים חינמיים, בלי הרשמה. בוחרים כלי ומתחילים.</p></header><div class="hk-hub">%s</div></main>'
          '<script src="/assets/brand.js?v=%s" defer></script></body></html>'
-         % (html.escape(cfg.get("name", "")), SITE, v, slug, json.dumps(pub, ensure_ascii=False).replace("</", "<\\/"), slug,
+         % (html.escape(cfg.get("name", "")), SITE, v, slug, json.dumps(pub, ensure_ascii=False).replace("</", "<\\/"), social, slug,
             html.escape(cfg.get("name", "")), cards, v))
     (out / "index.html").write_text(h, encoding="utf-8")
 
