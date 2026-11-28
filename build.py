@@ -662,8 +662,12 @@ def mapa_html():
             if seg == "" or len(g) < 2:
                 continue
             dhome = home + seg + "/"
-            dname = names.get(dhome, seg)
-            out.append(f'<details class="mp-dom" open><summary><a href="{dhome}">{html_lib.escape(dname, quote=False)}</a> <small>{len(g)}</small></summary><ul class="mp-list">'
+            # תחום בלי דף אב (למשל תחום שיש בו רק en/ru): שם הדף הראשון, בלי קישור שמוביל ל-404
+            dname = names.get(dhome, g[0][1])
+            dhead = html_lib.escape(dname, quote=False)
+            if dhome in names:
+                dhead = f'<a href="{dhome}">{dhead}</a>'
+            out.append(f'<details class="mp-dom" open><summary>{dhead} <small>{len(g)}</small></summary><ul class="mp-list">'
                        + "".join(f'<li><a href="{u}">{html_lib.escape(n, quote=False)}</a></li>' for u, n in g if u != dhome) + "</ul></details>")
         out.append("</section>")
     rest = [(u, n) for u, n in items if u not in used]
