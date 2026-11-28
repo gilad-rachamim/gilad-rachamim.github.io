@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS memberships (
   role TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('member','manager')),
   joined_at INTEGER NOT NULL,
   seen_at INTEGER NOT NULL DEFAULT 0,    -- בשביל "סיימת להיום"
+  welcomed INTEGER NOT NULL DEFAULT 0,   -- ראה את מסך הפתיחה
   PRIMARY KEY (community_id, person_id)
 );
 CREATE INDEX IF NOT EXISTS memberships_person ON memberships(person_id);
@@ -54,9 +55,12 @@ CREATE TABLE IF NOT EXISTS posts (
   status TEXT NOT NULL CHECK (status IN ('pending','visible','hidden','rejected','deleted')),
   reason TEXT,
   hold INTEGER NOT NULL DEFAULT 0,   -- נעילת ראיות: לא מוחקים
-  created_at INTEGER NOT NULL
+  created_at INTEGER NOT NULL,
+  published_at INTEGER NOT NULL DEFAULT 0   -- לפי זה הקיר מסודר; מתעדכן כשמנהל מאשר
 );
-CREATE INDEX IF NOT EXISTS posts_feed ON posts(community_id, created_at DESC, id DESC);
+CREATE INDEX IF NOT EXISTS posts_published ON posts(community_id, published_at DESC, id DESC);
+CREATE TRIGGER IF NOT EXISTS posts_published_default AFTER INSERT ON posts WHEN NEW.published_at=0
+BEGIN UPDATE posts SET published_at=NEW.created_at WHERE id=NEW.id; END;
 
 CREATE TABLE IF NOT EXISTS images (
   id TEXT PRIMARY KEY,
@@ -137,6 +141,40 @@ CREATE TABLE IF NOT EXISTS audit_log (
 -- יומן שרק מוסיפים אליו
 CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit_log BEGIN SELECT RAISE(ABORT, 'audit_log is append only'); END;
 CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit_log BEGIN SELECT RAISE(ABORT, 'audit_log is append only'); END;
+
+-- קישור קהילה: אחד לקהילה, פג, וניתן לביטול. הקוד עצמו לא נשמר
+CREATE TABLE IF NOT EXISTS community_links (
+  code_hash TEXT PRIMARY KEY,
+  community_id TEXT NOT NULL UNIQUE,
+  created_by TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+
+-- בקשות הצטרפות. אחרי החלטה נמחקים המזהה של גוגל והמייל
+CREATE TABLE IF NOT EXISTS join_requests (
+  id TEXT PRIMARY KEY,
+  community_id TEXT NOT NULL,
+  sub_hash TEXT NOT NULL,            -- כדי שאותו אדם לא יבקש פעמיים
+  google_sub TEXT,                   -- רק לאדם חדש, ורק כל עוד הבקשה ממתינה
+  email TEXT NOT NULL DEFAULT '',
+  person_id TEXT,                    -- אם כבר יש לו חשבון
+  full_name TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')),
+  decided_by TEXT,
+  decided_at INTEGER,
+  created_at INTEGER NOT NULL,
+  UNIQUE (community_id, sub_hash)
+);
+
+-- מכשירים שביקשו התראה
+CREATE TABLE IF NOT EXISTS push_subs (
+  endpoint TEXT PRIMARY KEY,
+  person_id TEXT NOT NULL,
+  last_sent INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS push_subs_person ON push_subs(person_id);
 
 CREATE TABLE IF NOT EXISTS rate (
   who TEXT NOT NULL,

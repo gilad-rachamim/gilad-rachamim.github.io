@@ -18,7 +18,10 @@
     slow_down: 'הרבה פעולות בזמן קצר. נסו שוב בעוד שעה.', too_big: 'הקובץ גדול מדי.', too_many: 'אפשר עד 4 תמונות בפוסט.',
     bad_image: 'התמונה לא תקינה.', last_manager: 'אי אפשר להשאיר את הקהילה בלי מנהל. קודם ממנים מנהל נוסף.',
     not_pending: 'זה כבר טופל.', admin_only: 'את הפעולה הזאת יכול לבצע רק נאמן הרשת. אפשר לשלוח דיווח.', not_found: 'זה כבר לא זמין.',
-    network: 'אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.'
+    network: 'אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.',
+    link: 'קישור הקהילה לא תקף: אולי בוטל או שפג תוקפו. בקשו מהמנהל קישור חדש.',
+    declined: 'הבקשה לא אושרה. אפשר לדבר עם מנהל הקהילה.', queue_full: 'יש כרגע הרבה בקשות שמחכות למנהל. נסו בעוד כמה ימים.',
+    push_off: 'התראות עדיין לא מופעלות.', push_endpoint: 'הדפדפן הזה לא נתמך להתראות.'
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -28,8 +31,20 @@
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   var token = store(TOKEN);
-  var inviteCode = (location.hash.match(/invite=([a-z0-9]{24})/) || [])[1] || '';
-  if (inviteCode) history.replaceState(null, '', location.pathname);
+  // קוד שהגיע בקישור: נשמר עד שמשתמשים בו (גם אם הדף נטען מחדש), ונמחק מהכתובת
+  var inviteCode = '', joinCode = '', openQueue = false;
+  function session(k, v) { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) { } return ''; }
+  function setCodes(invite, join) { inviteCode = invite; joinCode = join; session('pirgun_invite', invite); session('pirgun_join', join); }
+  function readHash() {
+    var i = (location.hash.match(/invite=([a-z0-9]{24})/) || [])[1] || '', jn = (location.hash.match(/join=([a-z0-9]{24})/) || [])[1] || '';
+    var q = location.hash === '#queue';
+    if (i || jn) setCodes(i, jn);
+    if (q) openQueue = true;
+    if (i || jn || q) history.replaceState(history.state, '', location.pathname);
+    return !!(i || jn || q);
+  }
+  inviteCode = session('pirgun_invite'); joinCode = session('pirgun_join');
+  readHash();
 
   function h(tag, attrs) {
     var el = document.createElement(tag);
@@ -102,44 +117,90 @@
   }
   function chrome(on) { tabs.hidden = !on; picker.hidden = !on || !communities.length; }
   function logout() {
+    if (token) stopPush().catch(function () {});
+    clearDrafts();
     token = null; me = null; communities = []; store(TOKEN, null);
     if (window.google && google.accounts) google.accounts.id.disableAutoSelect();
     chrome(false); loginView();
   }
 
   /* ---------- כניסה והצטרפות ---------- */
-  function loginView() {
+  // דפדפן שמוטמע בתוך אפליקציה: גוגל לא מאפשרת להיכנס ממנו
+  function embedded() {
+    var ua = navigator.userAgent;
+    if (/FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Snapchat|Twitter|TikTok|musical_ly|LinkedInApp|GSA\/|WhatsApp|Telegram/i.test(ua)) return true;
+    if (/Android.*; wv\)/.test(ua)) return true;
+    return /iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua) && !navigator.standalone;
+  }
+  function pageLink(kind, code) { return location.origin + location.pathname + (code ? '#' + kind + '=' + code : ''); }
+  function copy(input) {
+    input.select();
+    if (!navigator.clipboard) return toast('סמנו והעתיקו ביד.');
+    return navigator.clipboard.writeText(input.value).then(function () { toast('הועתק.'); }, function () { toast('סמנו והעתיקו ביד.'); });
+  }
+  function openOutside(tryAnyway) {
+    var link = inviteCode ? pageLink('invite', inviteCode) : pageLink('join', joinCode);
+    var input = h('input', { type: 'text', readonly: true, dir: 'ltr', value: link });
+    var android = /Android/i.test(navigator.userAgent);
+    return h('div', { class: 'card' }, h('h1', null, 'לפתוח בדפדפן'),
+      h('p', null, 'נפתחתם מתוך אפליקציה אחרת, ושם גוגל לא מאפשרת להיכנס. פותחים את אותו קישור בדפדפן הרגיל של הטלפון.'),
+      android ? h('div', { class: 'row' }, h('a', { class: 'btn', href: 'intent://' + link.replace(/^https?:\/\//, '') + '#Intent;scheme=' + location.protocol.slice(0, -1) + ';package=com.android.chrome;end' }, 'לפתוח בכרום'))
+        : h('p', null, 'מקישים על התפריט (⋯ או סמל השיתוף) ובוחרים "פתח בדפדפן" או "Open in Safari".'),
+      field('או להעתיק את הקישור ולהדביק בדפדפן', input),
+      h('div', { class: 'row' }, button('להעתיק', function () { return copy(input); }, 'line'), button('לנסות להיכנס כאן בכל זאת', tryAnyway, 'line')));
+  }
+  function loginView(anyway) {
     chrome(false);
     if (!API) return show(h('div', { class: 'card' }, h('h1', null, 'פרגון נפתח בקרוב'),
       h('p', null, 'הרשת עדיין לא פתוחה להצטרפות. כשתיפתח, נכנסים מכאן עם הזמנה מחבר.'),
       h('p', null, h('a', { href: '../' }, 'מה זה פרגון?'))));
+    if (anyway !== true && !LOCAL && embedded()) return show(openOutside(function () { loginView(true); }));
+    var asking = !!joinCode && !inviteCode;
     var name = h('input', { type: 'text', maxlength: 60, autocomplete: 'name' });
     var adult = check('אני בן 18 ומעלה.');
     var code = h('input', { type: 'text', maxlength: 200, autocomplete: 'off', dir: 'ltr', value: inviteCode });
-    var join = h('details', { open: !!inviteCode }, h('summary', null, 'פעם ראשונה כאן? יש לי הזמנה'),
-      field('קוד ההזמנה', code), field('שם מלא (כך יראו אותך בקהילה)', name), adult.el);
+    var join = asking
+      ? h('div', null, field('שם מלא (כך יראו אותך בקהילה)', name), adult.el,
+        h('p', { class: 'meta' }, 'מנהל הקהילה יראה את השם ואת כתובת המייל של חשבון גוגל, ויחליט אם לאשר.'),
+        h('p', { class: 'meta' }, 'כבר יש לכם חשבון בפרגון? פשוט ממשיכים עם גוגל.'))
+      : h('details', { open: !!inviteCode }, h('summary', null, 'פעם ראשונה כאן? יש לי הזמנה'),
+        field('קוד ההזמנה', code), field('שם מלא (כך יראו אותך בקהילה)', name), adult.el);
     var msg = h('p', { class: 'note', hidden: true, role: 'alert' });
     function send(cred) {
       var data = cred;
       var c = (code.value.match(/[a-z0-9]{24}/) || [''])[0];
-      if (join.open) { data.invite = c || code.value.trim(); data.fullName = name.value; data.adultOk = adult.box.checked; }
+      if (asking) {
+        // מי שכבר רשום נכנס בלי למלא כלום; אדם חדש צריך שם ואישור גיל
+        data.join = joinCode; data.fullName = name.value; data.adultOk = adult.box.checked;
+      } else if (join.open) { data.invite = c || code.value.trim(); data.fullName = name.value; data.adultOk = adult.box.checked; }
       msg.hidden = true;
       return api('POST', '/auth', data).then(function (j) {
-        token = j.token; store(TOKEN, token); inviteCode = ''; apply(j); view = 'wall'; route();
+        if (j.requested) { setCodes('', ''); return requestedView(j.community); }
+        token = j.token; store(TOKEN, token); if (!asking) setCodes('', ''); apply(j); view = 'wall'; route();
       }).catch(function (e) {
-        msg.textContent = e.code === 'invite' && !join.open ? 'לא מצאנו חשבון. להצטרפות צריך הזמנה.' : explain(e);
-        msg.hidden = false; if (e.code === 'invite') join.open = true;
+        msg.textContent = e.code === 'invite' && !asking && !join.open ? 'לא מצאנו חשבון. להצטרפות צריך הזמנה או קישור קהילה.' : explain(e);
+        msg.hidden = false;
+        if (e.code === 'invite') join.open = true;
+        if (e.code === 'link') setCodes('', '');
       });
     }
     var gbtn = h('div', { class: 'row' });
-    var box = h('div', { class: 'card' }, h('h1', null, 'כניסה לפרגון'), h('p', null, 'רשת נקייה, לקהילות סגורות. ההצטרפות בהזמנה בלבד.'), join, msg, gbtn);
+    var box = h('div', { class: 'card' }, h('h1', null, asking ? 'בקשת הצטרפות לקהילה' : 'כניסה לפרגון'),
+      h('p', null, asking ? 'ממלאים שם מלא וממשיכים עם גוגל. הכניסה נפתחת אחרי שמנהל הקהילה מאשר.' : 'רשת נקייה, לקהילות סגורות. מצטרפים בהזמנה, או בקישור קהילה ובאישור מנהל.'), join, msg, gbtn);
     if (LOCAL) {
-      var sub = h('input', { type: 'text', maxlength: 40, dir: 'ltr' }), mail = h('input', { type: 'text', maxlength: 80, dir: 'ltr' });
-      add(box, [h('div', { class: 'note' }, 'כניסת בדיקה (רק על המחשב הזה)', field('מזהה בדיקה', sub), field('כתובת בדיקה (לא חובה)', mail),
-        h('div', { class: 'row' }, button('כניסת בדיקה', function () { return send({ dev: { sub: sub.value, email: mail.value } }); })))]);
+      var sub_ = h('input', { type: 'text', maxlength: 40, dir: 'ltr' }), mail = h('input', { type: 'text', maxlength: 80, dir: 'ltr' });
+      add(box, [h('div', { class: 'note' }, 'כניסת בדיקה (רק על המחשב הזה)', field('מזהה בדיקה', sub_), field('כתובת בדיקה (לא חובה)', mail),
+        h('div', { class: 'row' }, button('כניסת בדיקה', function () { return send({ dev: { sub: sub_.value, email: mail.value } }); })))]);
     }
     show(box);
     if (!LOCAL) google_(gbtn, function (r) { send({ credential: r.credential }); });
+  }
+  function requestedView(community) {
+    chrome(false);
+    show(h('div', { class: 'card' }, h('h1', null, 'הבקשה נשלחה'),
+      h('p', null, 'מנהל הקהילה "' + community + '" צריך לאשר. אחרי האישור נכנסים כאן עם אותו חשבון גוגל.'),
+      h('p', { class: 'meta' }, 'בקשה שלא טופלה נמחקת אחרי שבועיים.'),
+      h('div', { class: 'row' }, button('לבדוק אם אושרתי', function () { if (token) return refresh(); loginView(); }, 'line'))));
   }
   function google_(slot, cb) {
     if (!$('gsi')) document.head.appendChild(h('script', { id: 'gsi', src: 'https://accounts.google.com/gsi/client', async: true }));
@@ -183,20 +244,32 @@
     current = communities.filter(function (c) { return c.id === picker.value; })[0]; store(COMMUNITY, current.id); route();
   });
 
+  function managed() { return communities.filter(function (c) { return c.role === 'manager'; }); }
+  function go(v) { if (v !== view) { view = v; history.pushState({ view: v }, ''); } route(); }
   function route() {
     if (!me) return loginView();
     if (!terms.accepted) return termsView();
     if (inviteCode) return redeemView();
+    if (joinCode) return joinView();
     chrome(true);
+    // הגיעו מהתראה: ישר לתור
+    if (openQueue) {
+      openQueue = false;
+      if ((!current || current.role !== 'manager') && managed().length) { current = managed()[0]; picker.value = current.id; }
+      view = current && current.role === 'manager' ? 'queue' : me.admin ? 'admin' : 'wall';
+    }
     var isMgr = current && current.role === 'manager';
     var list = [['wall', 'הקיר'], ['people', 'חברים'], isMgr && ['queue', 'לאישור'], me.admin && ['admin', 'נאמן'], ['mine', 'שלי']].filter(Boolean);
     if (!list.some(function (t) { return t[0] === view; })) view = 'wall';
+    if (!history.state || history.state.view !== view) history.replaceState({ view: view }, '');
     tabs.textContent = '';
     list.forEach(function (t) {
-      tabs.appendChild(h('button', { type: 'button', 'aria-current': view === t[0] ? 'page' : null, onclick: function () { view = t[0]; route(); } }, t[1]));
+      tabs.appendChild(h('button', { type: 'button', 'data-view': t[0], 'data-label': t[1], 'aria-current': view === t[0] ? 'page' : null, onclick: function () { go(t[0]); } }, t[1]));
     });
+    badges();
+    if (current && current.welcomed === false && view === 'wall') return welcomeView();
     if (!current && (view === 'wall' || view === 'people')) {
-      return show(h('div', { class: 'card' }, h('h1', null, 'עדיין אין לך קהילה'), h('p', null, me.admin ? 'פותחים קהילה בלשונית "נאמן".' : 'בקשו הזמנה ממנהל הקהילה ופתחו את הקישור שיישלח.')));
+      return show(h('div', { class: 'card' }, h('h1', null, 'עדיין אין לך קהילה'), h('p', null, me.admin ? 'פותחים קהילה בלשונית "נאמן".' : 'בקשו ממנהל הקהילה הזמנה או קישור קהילה, ופתחו את הקישור שיישלח.')));
     }
     show(h('p', { class: 'empty' }, 'טוען…'));
     var seq = viewSeq;
@@ -207,11 +280,77 @@
     chrome(false);
     show(h('div', { class: 'card' }, h('h1', null, 'קיבלת הזמנה לקהילה'), h('div', { class: 'row' },
       button('להצטרף', function () {
-        var code = inviteCode; inviteCode = '';
+        var code = inviteCode; setCodes('', '');
         return api('POST', '/invite/redeem', { code: code }).then(function (j) { current = { id: j.community }; view = 'wall'; return refresh(); })
           .catch(function (e) { route(); throw e; });
       }),
-      button('לא עכשיו', function () { inviteCode = ''; route(); }, 'line'))));
+      button('לא עכשיו', function () { setCodes('', ''); route(); }, 'line'))));
+  }
+  function joinView() {
+    chrome(false);
+    show(h('div', { class: 'card' }, h('h1', null, 'קיבלתם קישור לקהילה'),
+      h('p', null, 'שולחים בקשה, ומנהל הקהילה מאשר. הוא יראה את השם ואת כתובת המייל שלכם.'), h('div', { class: 'row' },
+        button('לשלוח בקשת הצטרפות', function () {
+          var code = joinCode; setCodes('', '');
+          return api('POST', '/join/request', { code: code }).then(function (j) {
+            show(h('div', { class: 'card' }, h('h1', null, 'הבקשה נשלחה'), h('p', null, 'מנהל הקהילה "' + j.community + '" צריך לאשר.'),
+              h('div', { class: 'row' }, button('להמשיך', refresh))));
+          }).catch(function (e) { route(); throw e; });
+        }),
+        button('לא עכשיו', function () { setCodes('', ''); route(); }, 'line'))));
+  }
+  // מספרים על הלשוניות "לאישור" ו"נאמן"
+  function badges() {
+    if (!me || !(me.admin || (current && current.role === 'manager'))) return;
+    api('GET', '/pending' + (current ? '?c=' + current.id : '')).then(function (j) {
+      [['queue', j.n], ['admin', j.admin]].forEach(function (x) {
+        var b = tabs.querySelector('[data-view="' + x[0] + '"]');
+        if (!b) return;
+        b.textContent = b.getAttribute('data-label');
+        if (x[1]) { b.appendChild(h('span', { class: 'badge' }, x[1])); b.setAttribute('aria-label', b.getAttribute('data-label') + ', ' + x[1] + ' מחכים'); }
+        else b.removeAttribute('aria-label');
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------- מסך פתיחה ---------- */
+  var installEvent = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvent = e; });
+  function installHelp() {
+    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return null;
+    return h('div', { class: 'card' }, h('h2', null, 'להוסיף לטלפון'),
+      installEvent ? h('div', { class: 'row' }, button('להתקין את פרגון', function () { var e = installEvent; installEvent = null; e.prompt(); }, 'line'))
+        : h('p', null, /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'בספארי: סמל השיתוף ← "הוסף למסך הבית".' : 'בתפריט הדפדפן (⋮) בוחרים "הוספה למסך הבית" או "התקנת אפליקציה".'));
+  }
+  function rulesList() {
+    return h('ul', null,
+      h('li', null, 'שפה נקייה, בלי ביוש, חרם או לשון הרע.'),
+      h('li', null, 'תמונות צנועות בלבד, ורק ברשות מי שמצולם. כל תמונה מחכה לאישור של אדם.'),
+      h('li', null, 'בלי פרסומות ובלי מכירות.'),
+      h('li', null, 'ראיתם משהו שפוגע? מדווחים.'));
+  }
+  function rulesCard(c) {
+    return [rulesList(), c.strictness ? h('div', { class: 'note' }, h('b', null, 'בקהילה הזאת גם: '), h('span', { class: 'text' }, c.strictness)) : null];
+  }
+  function welcomeView() {
+    var c = current;
+    var line = h('textarea', { maxlength: 200, rows: 2 });
+    function done() { return api('POST', '/welcome', { c: c.id }).then(function () { c.welcomed = true; route(); }); }
+    show(h('h1', null, 'ברוכים הבאים ל' + c.name),
+      h('div', { class: 'card' }, h('h2', null, 'כללי הקהילה'), rulesCard(c)),
+      installHelp(),
+      h('div', { class: 'card' }, h('h2', null, 'היכרות קצרה'), field('ספרו על עצמכם בשורה (לא חובה)', line),
+        h('div', { class: 'row' },
+          button('להיכנס לקיר', function () {
+            var text = line.value.trim();
+            if (!text) return done();
+            return api('POST', '/post', { c: c.id, text: text, hasImages: false }).then(function (j) {
+              if (j.post.status !== 'visible') toast('ההיכרות תופיע אחרי שמנהל יאשר.');
+              line.value = '';
+              return done();
+            });
+          }),
+          button('לדלג', done, 'line'))));
   }
 
   /* ---------- תמונות ---------- */
@@ -251,28 +390,67 @@
 
   /* ---------- הקיר ---------- */
   var STATUS = { pending: 'מחכה לאישור מנהל. כרגע רק אתם רואים את זה.', rejected: 'לא אושר לפרסום.', hidden: 'הוסתר בעקבות דיווח, עד לבדיקה.' };
+  // טיוטה לכל קהילה: הטקסט נשמר גם אחרי סגירה, התמונות – כל עוד האפליקציה פתוחה
+  var DRAFT = 'pirgun_draft_', drafts = {};
+  function draft(cid) { return drafts[cid] || (drafts[cid] = { text: store(DRAFT + cid) || '', files: [], busy: '', done: 0, total: 0 }); }
+  function dropFile(f) { if (f.preview) URL.revokeObjectURL(f.preview); f.preview = null; }
+  function clearDraft(cid) { if (drafts[cid]) drafts[cid].files.forEach(dropFile); delete drafts[cid]; store(DRAFT + cid, null); }
+  function clearDrafts() {
+    Object.keys(drafts).forEach(clearDraft);
+    try { Object.keys(localStorage).filter(function (k) { return k.indexOf(DRAFT) === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) { }
+  }
   function composer() {
-    var text = h('textarea', { maxlength: 2000 });
-    var files = h('input', { type: 'file', accept: 'image/*', multiple: true });
-    return h('div', { class: 'card' }, field('על מה לפרגן היום?', text), field('תמונות (עד 4, כל אחת מחכה לאישור)', files),
-      h('div', { class: 'row' }, button('לפרסם', function () {
-        var chosen = Array.prototype.slice.call(files.files);
-        if (chosen.length > 4) return toast(ERRORS.too_many);
-        if (!text.value.trim() && !chosen.length) return toast(ERRORS.empty);
-        var cid = current.id;
-        // קודם מקטינים את כל התמונות, כדי לא ליצור פוסט שהתמונות שלו נכשלות
-        return Promise.all(chosen.map(shrink)).then(function (blobs) {
-          return api('POST', '/post', { c: cid, text: text.value, hasImages: blobs.length > 0 }).then(function (j) {
-            var rejected = 0;
-            return blobs.reduce(function (p, blob) {
-              return p.then(function () { return request('POST', '/image?post=' + j.post.id, blob, 'image/jpeg').catch(function () { rejected++; }); });
-            }, Promise.resolve()).then(function () {
-              toast(rejected ? 'הפוסט נשמר, אבל ' + rejected + ' תמונות לא עלו.' : blobs.length || j.post.status !== 'visible' ? 'נשלח. מה שצריך אישור יופיע אחרי שמנהל יאשר.' : 'פורסם.');
-              route();
+    var cid = current.id, d = draft(cid);
+    var card = h('div', { class: 'card', id: 'composer' });
+    var text = h('textarea', { maxlength: 2000, value: d.text, oninput: function () { d.text = this.value; store(DRAFT + cid, d.text || null); } });
+    var files = h('input', { type: 'file', accept: 'image/*', multiple: true, onchange: function () {
+      var added = Array.prototype.slice.call(this.files);
+      if (d.files.length + added.length > 4) toast(ERRORS.too_many);
+      added.slice(0, 4 - d.files.length).forEach(function (f) { d.files.push({ file: f }); });
+      this.value = ''; previews();
+    } });
+    var strip = h('div', { class: 'previews' }), status = h('div', { role: 'status' });
+    var send = button('לפרסם', publish);
+    function previews() {
+      strip.textContent = '';
+      d.files.forEach(function (f, i) {
+        if (!f.preview) f.preview = URL.createObjectURL(f.file);
+        strip.appendChild(h('figure', null, h('img', { src: f.preview, alt: 'תצוגה מקדימה של תמונה ' + (i + 1) }),
+          !d.busy && h('button', { type: 'button', class: 'line', 'aria-label': 'להסיר את תמונה ' + (i + 1), onclick: function () { dropFile(f); d.files.splice(i, 1); previews(); } }, 'להסיר')));
+      });
+    }
+    function progress() {
+      status.textContent = '';
+      send.disabled = text.disabled = files.disabled = !!d.busy;
+      if (d.busy) add(status, [h('p', { class: 'meta' }, d.busy), d.total ? h('progress', { max: d.total, value: d.done, 'aria-label': 'התקדמות ההעלאה' }) : null]);
+    }
+    d.redraw = function () { previews(); progress(); };
+    function say(msg) { d.busy = msg; if (d.redraw) d.redraw(); }
+    function publish() {
+      if (d.busy) return;
+      if (!d.text.trim() && !d.files.length) return toast(ERRORS.empty);
+      var body = d.text;
+      d.total = d.files.length; d.done = 0; say(d.total ? 'מקטין את התמונות…' : 'שולח…');
+      // קודם מקטינים את כל התמונות, כדי לא ליצור פוסט שהתמונות שלו נכשלות
+      return Promise.all(d.files.map(function (f) { return shrink(f.file); })).then(function (blobs) {
+        return api('POST', '/post', { c: cid, text: body, hasImages: blobs.length > 0 }).then(function (j) {
+          var failed = 0;
+          return blobs.reduce(function (p, blob, i) {
+            return p.then(function () {
+              say('מעלה תמונה ' + (i + 1) + ' מתוך ' + blobs.length);
+              return request('POST', '/image?post=' + j.post.id, blob, 'image/jpeg').catch(function () { failed++; }).then(function () { d.done = i + 1; });
             });
+          }, Promise.resolve()).then(function () {
+            clearDraft(cid);
+            toast(failed ? 'הפוסט נשמר, אבל ' + failed + ' תמונות לא עלו.' : blobs.length || j.post.status !== 'visible' ? 'נשלח. מה שצריך אישור יופיע אחרי שמנהל יאשר.' : 'פורסם.');
+            if (view === 'wall') route();
           });
         });
-      })));
+      }).catch(function (e) { d.total = 0; say(''); throw e; });
+    }
+    add(card, [field('על מה לפרגן היום?', text), field('תמונות (עד 4, כל אחת מחכה לאישור)', files), strip, status, h('div', { class: 'row' }, send)]);
+    d.redraw();
+    return card;
   }
   function reportDialog(type, id) {
     var sel = h('select', null, REASONS.map(function (r) { return h('option', { value: r[0] }, r[1]); }));
@@ -363,8 +541,9 @@
       }
       function render(page) {
         page.posts.forEach(function (p) {
-          var isNew = seen > 0 && p.at > seen && !p.mine;
-          if (!ended && seen > 0 && p.at <= seen) { ended = true; list.appendChild(done()); }
+          // הסדר וה"חדש" לפי זמן הפרסום: תמונה שאושרה עכשיו חדשה גם אם נכתבה אתמול
+          var pub = p.pub || p.at, isNew = seen > 0 && pub > seen && !p.mine;
+          if (!ended && seen > 0 && pub <= seen) { ended = true; list.appendChild(done()); }
           list.appendChild(postCard(p, isNew, isMgr));
         });
         if (!page.next && !ended && list.childNodes.length) { ended = true; list.appendChild(done()); }
@@ -380,6 +559,29 @@
   }
 
   /* ---------- חברים והזמנות ---------- */
+  function shareLink(link, label, message) {
+    var input = h('input', { type: 'text', readonly: true, dir: 'ltr', value: link });
+    return [field(label, input), h('div', { class: 'row' }, button('להעתיק', function () { return copy(input); }, 'line'),
+      navigator.share ? button('לשתף', function () { return navigator.share({ text: message, url: link }).catch(function () {}); }, 'line') : null)];
+  }
+  function linkCard(cid, alive) {
+    var out = h('div'), state = h('p', { class: 'meta' }), row = h('div', { class: 'row' });
+    function draw(expiresAt) {
+      state.textContent = expiresAt ? 'יש קישור פעיל עד ' + when(expiresAt) + '. את הקישור עצמו רואים רק כשיוצרים אותו.' : 'אין כרגע קישור פעיל.';
+      row.textContent = '';
+      add(row, [button(expiresAt ? 'להחליף בקישור חדש' : 'ליצור קישור קהילה', function () {
+        return api('POST', '/link', { c: cid }).then(function (r) {
+          draw(r.expiresAt); out.textContent = '';
+          add(out, shareLink(pageLink('join', r.code), 'קישור קהילה, תקף לשבועיים', 'בקשת הצטרפות לקהילה שלנו בפרגון'));
+        });
+      }), expiresAt ? button('לבטל את הקישור', function () {
+        return api('POST', '/link/revoke', { c: cid }).then(function () { out.textContent = ''; draw(null); toast('הקישור בוטל.'); });
+      }, 'danger') : null]);
+    }
+    api('GET', '/link?c=' + cid).then(function (j) { if (alive()) draw(j.expiresAt); }).catch(function () {});
+    return h('div', { class: 'card' }, h('h2', null, 'קישור לכל הקהילה'),
+      h('p', null, 'קישור אחד לשלוח לקבוצה. הוא לא מכניס אף אחד: כל אדם שולח בקשה, ואתם מאשרים אותו בלשונית "לאישור".'), state, row, out);
+  }
   function peopleView(alive) {
     var cid = current.id;
     return api('GET', '/community/members?c=' + cid).then(function (j) {
@@ -392,14 +594,14 @@
         if (!vouch.box.checked) return toast(ERRORS.vouch);
         return api('POST', '/invite', { c: cid, vouch: true }).then(function (r) {
           var link = location.origin + location.pathname + '#invite=' + r.code;
-          var input = h('input', { type: 'text', readonly: true, dir: 'ltr', value: link });
           out.textContent = '';
-          add(out, [field('קישור לאדם אחד, תקף לשבוע', input), h('div', { class: 'row' }, button('להעתיק', function () {
-            input.select(); return navigator.clipboard.writeText(link).then(function () { toast('הועתק.'); }, function () { toast('סמנו והעתיקו ביד.'); });
-          }, 'line'), navigator.share ? button('לשתף', function () { return navigator.share({ text: 'הזמנה לקהילה שלנו בפרגון', url: link }).catch(function () {}); }, 'line') : null)]);
+          add(out, shareLink(link, 'קישור לאדם אחד, תקף לשבוע', 'הזמנה לקהילה שלנו בפרגון'));
         });
       })), out);
-      show(h('h1', null, 'חברי הקהילה (' + j.members.length + ')'), invite, j.members.map(function (m) {
+      var community = current;
+      var rules = h('details', { class: 'card' }, h('summary', null, 'כללי הקהילה'), rulesCard(community),
+        h('p', null, h('a', { href: '../takanon/', target: '_blank', rel: 'noopener' }, 'התקנון המלא (טיוטה)')));
+      show(h('h1', null, 'חברי הקהילה (' + j.members.length + ')'), rules, isMgr && me.canInvite ? linkCard(cid, alive) : null, invite, j.members.map(function (m) {
         var self = m.id === me.id;
         return h('div', { class: 'card' }, h('span', { class: 'who' }, m.name), ' ',
           h('span', { class: 'meta' }, [m.role === 'manager' ? 'מנהל' : '', m.invitedBy ? 'בהזמנת ' + m.invitedBy : '', m.status && m.status !== 'active' ? 'מוקפא' : '', m.blocked ? 'חסום אצלך' : ''].filter(Boolean).join(' · ')),
@@ -451,16 +653,124 @@
         (r.reason !== 'kids' || me.admin) && button(r.type === 'person' ? 'אין בעיה' : 'להשאיר גלוי', function () { return decide('report', r.id, 'keep'); }, 'line'),
         me.admin && h('button', { type: 'button', class: 'danger', onclick: function () { freezeDialog(r.owner, r.ownerName); } }, 'הקפאה או הרחקה')));
   }
+  function joinCard(x) {
+    var vouch = check('מעל גיל 18, אני מכיר את האדם וערב לו.');
+    function send(action) {
+      return api('POST', '/join/decide', { id: x.id, action: action, vouch: vouch.box.checked }).then(route);
+    }
+    return h('div', { class: 'card' }, h('div', { class: 'who' }, 'בקשת הצטרפות: ' + x.name),
+      h('div', { class: 'meta' }, [x.email, x.existing ? 'כבר חבר ברשת' : '', when(x.at)].filter(Boolean).join(' · ')),
+      vouch.el, h('div', { class: 'row' },
+        button('לאשר', function () { if (!vouch.box.checked) return toast(ERRORS.vouch); return send('approve'); }),
+        button('לסרב', function () { return send('reject'); }, 'danger')));
+  }
+  // כל התמונות בתצוגה אחת. אפשר לסמן תמונה רק אחרי שהיא נטענה ונראתה על המסך, ואין "לסמן הכול"
+  function reviewImages(list, alive) {
+    if (!list.length) return null;
+    var boxes = [], send = h('button', { type: 'button', disabled: true }, 'לאשר את המסומנות');
+    function count() {
+      var n = boxes.filter(function (b) { return b.box.checked; }).length;
+      send.disabled = !n; send.textContent = n ? 'לאשר את המסומנות (' + n + ')' : 'לאשר את המסומנות';
+    }
+    send.addEventListener('click', function () {
+      var chosen = boxes.filter(function (b) { return b.box.checked; });
+      send.disabled = true;
+      var ok = 0, failed = null;
+      chosen.reduce(function (p, b, i) {
+        return p.then(function () {
+          if (!alive()) return;
+          send.textContent = 'מאשר ' + (i + 1) + ' מתוך ' + chosen.length;
+          return api('POST', '/queue/decide', { type: 'image', id: b.id, action: 'approve' }).then(function () { ok++; }, function (e) { failed = e; });
+        });
+      }, Promise.resolve()).then(function () {
+        toast(failed ? 'אושרו ' + ok + '. ' + explain(failed) : 'אושרו ' + ok + ' תמונות.');
+        if (alive()) route();
+      });
+    });
+    var cards = list.map(function (x) {
+      var pick = check('ראיתי, לאשר'); pick.box.disabled = true; pick.box.addEventListener('change', count);
+      boxes.push({ id: x.id, box: pick.box });
+      var img = photo('/queue/image/' + x.id, null, null, 'תמונה ש' + x.author + ' שלח ומחכה לאישור');
+      img.addEventListener('load', function () { whenSeen(img, function () { pick.box.disabled = false; }); });
+      return h('div', { class: 'card review' }, h('span', { class: 'who' }, x.author), ' ', h('span', { class: 'meta' }, when(x.at) + (x.appealed ? ' · ביקשו בדיקה חוזרת' : '')),
+        x.text && h('div', { class: 'text' }, x.text), h('div', { class: 'photos' }, img), pick.el,
+        h('div', { class: 'row' }, button('לדחות', function () { return decide('image', x.id, 'reject'); }, 'danger')));
+    });
+    return [h('h2', null, 'תמונות (' + list.length + ')'), cards, h('div', { class: 'bulk' }, send)];
+  }
+  function whenSeen(el, fn) {
+    if (!window.IntersectionObserver) return;
+    var io = new IntersectionObserver(function (list) {
+      var e = list[list.length - 1];
+      if (e.intersectionRatio >= .6) { io.disconnect(); fn(); }
+    }, { threshold: [.6] });
+    io.observe(el);
+  }
+  function span(ms) {
+    var m = Math.round(ms / 60000);
+    return m < 60 ? m + ' דקות' : m < 48 * 60 ? Math.round(m / 60) + ' שעות' : Math.round(m / 1440) + ' ימים';
+  }
+  function statsCard(s) {
+    return h('div', { class: 'card' }, h('h2', null, 'השבוע בקהילה'), h('ul', null,
+      h('li', null, 'נכנסו: ' + s.entered7 + ' מתוך ' + s.members),
+      h('li', null, 'פרסמו: ' + s.posted7),
+      h('li', null, s.medianWait === null ? 'עדיין לא אושרו תמונות החודש.' : 'תמונה חיכתה לאישור בדרך כלל ' + span(s.medianWait) + ' (30 יום אחרונים).'),
+      s.oldestPending === null ? null : h('li', null, 'התמונה שמחכה הכי הרבה: ' + span(s.oldestPending))),
+      h('p', { class: 'meta' }, 'ספירות בלבד, בלי מעקב אחרי אנשים.'));
+  }
+
+  /* ---------- התראות ---------- */
+  function registration() { return 'serviceWorker' in navigator && window.PushManager ? navigator.serviceWorker.getRegistration() : Promise.resolve(null); }
+  function stopPush() {
+    var auth = token;
+    return registration().then(function (reg) { return reg && reg.pushManager.getSubscription(); }).then(function (sub) {
+      if (!sub) return;
+      return fetch(API + '/push/off', { method: 'POST', headers: { Authorization: 'Bearer ' + auth, 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }), credentials: 'omit' })
+        .catch(function () {}).then(function () { return sub.unsubscribe(); });
+    });
+  }
+  function pushCard(alive) {
+    var card = h('div', { class: 'card', hidden: true });
+    Promise.all([api('GET', '/push/key'), registration()]).then(function (res) {
+      var key = res[0].key, reg = res[1];
+      if (!alive() || !key || !reg || !window.Notification) return;
+      return reg.pushManager.getSubscription().then(function (sub) {
+        function draw(on) {
+          card.textContent = ''; card.hidden = false;
+          add(card, [h('h2', null, 'התראה לטלפון'),
+            h('p', null, on ? 'התראות פועלות במכשיר הזה.' : 'התראה כשמשהו מחכה לאישור או כשיש דיווח.'),
+            h('p', { class: 'meta' }, 'בלי תוכן בהתראה, עד אחת בעשר דקות, ובלי התראות בשבת ובחג.'),
+            h('div', { class: 'row' }, on ? button('לכבות במכשיר הזה', function () { return stopPush().then(function () { draw(false); }); }, 'line')
+              : button('להפעיל התראות', function () {
+                return Notification.requestPermission().then(function (p) {
+                  if (p !== 'granted') return toast('ההתראות חסומות בדפדפן. אפשר לאפשר אותן בהגדרות האתר.');
+                  var raw = atob(key.replace(/-/g, '+').replace(/_/g, '/'));
+                  return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(raw, function (c) { return c.charCodeAt(0); }) })
+                    .then(function (s) { return api('POST', '/push', { endpoint: s.endpoint }); }).then(function () { draw(true); });
+                });
+              }))]);
+        }
+        draw(!!sub);
+        // המכשיר כבר רשום בדפדפן: מוודאים שגם השרת יודע (למשל אחרי כניסה מחדש)
+        if (sub) api('POST', '/push', { endpoint: sub.endpoint }).catch(function () {});
+      });
+    }).catch(function () {});
+    return card;
+  }
   function queueView(alive) {
-    return api('GET', '/queue?c=' + current.id).then(function (q) {
+    var cid = current.id;
+    return Promise.all([api('GET', '/queue?c=' + cid), api('GET', '/stats?c=' + cid)]).then(function (res) {
       if (!alive()) return;
-      var n = q.reports.length + q.images.length + q.posts.length + q.comments.length;
+      var q = res[0], joins = q.joins || [];
+      var n = q.reports.length + q.images.length + q.posts.length + q.comments.length + joins.length;
       show(h('h1', null, 'מחכה לאישור (' + n + ')'),
         q.reports.map(reportCard),
-        q.images.map(function (x) { return pendingCard('image', x); }),
+        joins.map(joinCard),
+        reviewImages(q.images, alive),
         q.posts.map(function (x) { return pendingCard('post', x); }),
         q.comments.map(function (x) { return pendingCard('comment', x); }),
-        !n && h('p', { class: 'empty' }, 'הכול טופל.'));
+        !n && h('p', { class: 'empty' }, 'הכול טופל.'),
+        pushCard(alive), statsCard(res[1]));
     });
   }
   function freezeDialog(id, name) {
@@ -545,9 +855,16 @@
     });
   }
 
-  window.addEventListener('hashchange', function () {
-    var c = (location.hash.match(/invite=([a-z0-9]{24})/) || [])[1];
-    if (c) { inviteCode = c; history.replaceState(null, '', location.pathname); route(); }
+  window.addEventListener('hashchange', function () { if (readHash()) route(); });
+  // "חזור" בטלפון חוזר למסך הקודם
+  window.addEventListener('popstate', function (e) {
+    Array.prototype.forEach.call(document.querySelectorAll('dialog'), function (d) { d.remove(); });
+    if (!me) return;
+    view = (e.state && e.state.view) || 'wall'; route();
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && me && !tabs.hidden) badges(); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
+    if (e.data === 'queue' && me) { openQueue = true; route(); }
   });
   function start() {
     if (!API || !token) return loginView();
