@@ -164,6 +164,31 @@ def block(p):
     return ''.join(out)
 
 
+def video_html(p):
+    """סרטון הפרשה (לא חובה): מפתח "video" בקובץ הפרשה. הטמעה עצלה + VideoObject."""
+    v = p.get('video')
+    if not v:
+        return ''
+    t = html.escape(v['title'])
+    img = '/assets/video/parasha-%s' % p['slug']
+    ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': v['title'], 'description': v['description'],
+          'thumbnailUrl': ['https://hakelim.com%s.jpg' % img], 'uploadDate': v['uploadDate'], 'duration': v['duration'],
+          'embedUrl': 'https://www.youtube-nocookie.com/embed/' + v['id'],
+          'contentUrl': 'https://www.youtube.com/watch?v=' + v['id'], 'inLanguage': 'he',
+          'publisher': {'@type': 'Person', 'name': 'גילעד רחמים', 'url': 'https://hakelim.com/kelim/'}}
+    out = ['<section class="k-sec yte-sec no-print" aria-labelledby="pr-vid-h">',
+           '  <h2 id="pr-vid-h">סרטון קצר: דבר תורה לפרשת %s</h2>' % p['name'],
+           '  <div class="yte" data-id="%s" data-title="%s"><img src="%s.webp" alt="%s" width="1280" height="720" loading="lazy" decoding="async">'
+           '<button type="button" class="yte-play" aria-label="הפעלת הסרטון: %s"><span aria-hidden="true">▶</span></button></div>'
+           % (v['id'], t, img, t, t)]
+    if v.get('short'):
+        out.append('  <p><a href="https://youtube.com/shorts/%s" target="_blank" rel="noopener">הגרסה לטלפון (שורט)</a></p>' % v['short'])
+    out += ['  <script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False),
+            '  <link rel="stylesheet" href="/assets/yt-embed.css"><script src="/assets/yt-embed.js" defer></script>',
+            '</section>']
+    return '\n'.join(out)
+
+
 def page_html(p, verses, hub, by_n, m_data):
     import parasha_box as box
     e = lambda s: html.escape(s, quote=False)
@@ -222,6 +247,7 @@ def page_html(p, verses, hub, by_n, m_data):
     out += [topic_html(p, verses, k, t, 'h3', opened=(k == 1)) for k, t in enumerate(p['topics'], 1)]
     out += ['<div class="pr-nav"><button type="button" class="btn btn-gold" id="pr-all-share">לשלוח את נושאי הפרשה למשפחה בווטסאפ</button></div>',
             '</div></div>',
+            *([video_html(p)] if p.get('video') else []),
             facts, box.kids_html(p, verses),
             '<section class="k-sec seo-txt" aria-labelledby="pr-short-h">',
             '  <h2 id="pr-short-h">פרשת %s בקצרה</h2>' % name,
