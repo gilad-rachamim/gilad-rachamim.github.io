@@ -1268,7 +1268,7 @@ for path in sorted(SRC.rglob("*.html")):
     # תיאור השיתוף (og:description) פותח ב"בחינם, בלי הגבלה ובלי הרשמה" - גילעד 11.11.2026.
     # כלי עם מכסה (CHESED_PARTNER) לא מקבל "בלי הגבלה"; כלי עם כניסת גוגל לא מקבל "בלי הרשמה". נפש נשאר בטון הרך שלו.
     og_desc = meta["description"]
-    if site and meta.get("site") != "nefesh" and not meta.get("noindex") and not meta.get("lang"):
+    if site and meta.get("site") != "nefesh" and not meta.get("noindex") and not meta.get("lang") and not meta.get("no_og_lead"):  # no_og_lead: דף שנכנסים אליו בהזמנה
         limited = any(url_path.startswith(l) for l in CHESED_PARTNER)
         login = "gsi/client" in raw or "accounts.google.com" in raw
         free = [w for w, ok in (("בלי הגבלה", not limited), ("בלי הרשמה", not login)) if ok]
