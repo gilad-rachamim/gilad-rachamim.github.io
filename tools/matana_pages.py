@@ -331,8 +331,16 @@ def go(code):
     return "<!--meta " + json.dumps(m, ensure_ascii=False) + " -->" + chr(10) + f'<p class="mt-center"><a href="{t}">להמשך לחצו כאן</a></p>' + chr(10)
 
 
+# 28.11.2026: דפים שמתוחזקים ביד (חוברת, שורת סמכות, הצצה לקורס) – המחולל לא כותב עליהם.
+# לשינוי בהם עורכים את ה-HTML ב-src/pages/matana/ ישירות.
+HAND_MADE = {"mohel-kurs", "mohel-kurs/toda"}
+
+
 def write(rel, text):
     f = ROOT / "src" / "pages" / "matana" / rel / "index.html"
+    if rel in HAND_MADE and f.exists():
+        print("דולג (מתוחזק ביד):", rel)
+        return
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text, encoding="utf-8")
 
