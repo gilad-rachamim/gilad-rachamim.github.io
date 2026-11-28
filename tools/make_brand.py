@@ -103,7 +103,7 @@ def strip_page(h, brand, tool_path, tool_slug):
     h = re.sub(r"<section class=\"fb no-print\".*?</footer>", "", h, flags=re.S)
     h = re.sub(r"<div class=\"install-bar\".*?</div>\s*", "", h, flags=re.S)
     h = re.sub(r"<script>document\.addEventListener\('click',function\(e\)\{var a=e\.target\.closest\('\[data-ft\]'\).*?</script>", "", h, flags=re.S)
-    for js in ("hakraa-daf", "search", "discover", "discover2", "helper"):
+    for js in ("hakraa-daf", "search", "discover", "discover2", "helper", "madrich"):
         h = re.sub(r"<script src=\"/assets/%s\.js[^\"]*\" defer></script>\s*" % js, "", h)
     h = re.sub(r"<script>!function\(f,b,e,v,n,t,s\)\{if\(f\.fbq\).*?</script>", "", h, flags=re.S)  # בלי פיקסל מטא אצל לקוחות העסק
     h = re.sub(r"<noscript><img[^>]*facebook\.com/tr[^>]*></noscript>", "", h)
@@ -115,6 +115,7 @@ def strip_page(h, brand, tool_path, tool_slug):
     h = re.sub(r"<script src=\"/assets/(news-bar|kurs)\.js[^\"]*\" defer></script>\s*", "", h)
     if tool_path.strip("/") == "kelim/tamlul":  # בלי הבוט, הקישורים והסיפור של האתר אצל לקוחות העסק
         h = h.replace('<div id="tl-text"', '<div id="tl-text" data-brand-result')  # בוואטסאפ נשלח התמלול עצמו
+        h = re.sub(r"<section class=\"mdr[ \"].*?</section>\s*", "", h, flags=re.S)  # בלי מדריך הווידאו של האתר
         h = re.sub(r"<div class=\"panel tl-bot\".*?</a>\s*</div>", "", h, flags=re.S)
         h = re.sub(r"<section class=\"k-sec\"[^>]*aria-labelledby=\"tl-lefi\">.*?</section>", "", h, flags=re.S)
         h = re.sub(r"<li><strong>למה זה חינם</strong>.*?</li>", "", h, flags=re.S)

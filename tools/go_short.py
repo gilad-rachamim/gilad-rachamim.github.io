@@ -49,9 +49,10 @@ def preview(path):
     return title, desc, image
 
 
-def write(slug, target):
+def write(slug, target, own_title=None):
     path = target.split("?")[0].split("#")[0]
     title, desc, image = preview(path)
+    title = own_title or title
     e = lambda s: html.escape(s, quote=True)
     js = json.dumps(target)
     if path.endswith(".vcf"):  # לקובץ אין Google Analytics משלו - מודדים כאן לפני ההפניה
@@ -168,8 +169,21 @@ def email_pages():
     print(len(EMAIL), "דפי קישור למיילים")
 
 
+# דוגמאות ללידים מהקמפיינים בווטסאפ (28.11.2026): go/d/<שם>/ -> (יעד, קמפיין, כותרת בתצוגה המקדימה)
+DUGMA = {
+    "esek": ("/kelim/b/dugma-kafe-shaked/", "esek2", "דוגמה: תפריט והזמנה בוואטסאפ, בלוגו של העסק"),
+    "din": ("/kelim/b/demo-orech-din/pitzuyim-pitorin/", "orchei2", "דוגמה: מחשבון פיצויים בלוגו של המשרד"),
+    "roe": ("/kelim/b/demo-roeh-cheshbon/hechzer/", "roe2", "דוגמה: מחשבון החזר מס בלוגו של המשרד"),
+    "claude": ("/kelim/dugma-madrich-claude/", "claude2", "איך מתחילים עם Claude: מדריך קצר בעברית"),
+    "tamlul": ("/kelim/b/dugma-studio-alon/tamlul/", "kelim2", "דוגמה: כלי תמלול בלוגו של העסק"),
+}
+
+
 def main():
-    pages = {}
+    pages, titles = {}, {}
+    for k, (p, c, t) in DUGMA.items():
+        pages["d/" + k] = p + "?utm_source=whatsapp&utm_medium=dugma&utm_campaign=" + c
+        titles["d/" + k] = t
     for k, p in GUIDE.items():
         pages["g/" + k] = p + "?utm_source=madrich&utm_medium=pdf&utm_campaign=madrich-links"
     pages.update(SHARE)
@@ -179,7 +193,7 @@ def main():
     for tool, m in videos.items():
         pages["v/" + tool.replace("_", "-")] = m["page"] + "?utm_source=share&utm_medium=madrich#madrich"
     for slug, target in pages.items():
-        write(slug, target)
+        write(slug, target, titles.get(slug))
     print(len(pages), "דפי קישור קצר")
     email_pages()
 
