@@ -52,75 +52,52 @@ def load():
 
 
 def what_they_want(p):
-    # "...אשמח לקבל את המתנה: X" -> X
-    t = norm(p.get('wa_text'))
-    w = t.split(':', 1)[1].strip(' .') if ':' in t else p.get('wa_bonus', '')
-    return re.sub(r'(שלי|לבחירתי)$', lambda m: 'שלך' if m.group(1) == 'שלי' else 'לבחירתך', w)
+    return p.get('wa_bonus', '')
 
 
-def obj(w):
-    if w.startswith('כלי אחד'):
-        return 'כלי אחד לבחירתך במיתוג אישי. תכתוב/תכתבי לי איזה כלי מהרשימה'
-    if w.startswith('כלי '):
-        return 'את הכלי ' + w[4:]
-    return 'את ' + w
+BIZ = ''  # שם העסק כפי שמופיע בפרופיל הווטסאפ של הליד (--biz); ריק = שואלים רק על השם
 
-
-LOGO_DEFAULT = norm('אצרף בהודעה הבאה / אין לי (אשמח שתכין)')
-
-
-def fields(p, extra):
-    """25.11.2026: שורות המילוי (wa_form) -> {תווית: ערך}. ערך ריק = הליד לא מילא."""
-    labels = [l.split(':', 1)[0].strip() for l in p.get('wa_form') or []]
-    pos = [(extra.find(l + ':'), l) for l in labels]
-    pos = sorted((i, l) for i, l in pos if i >= 0)
-    out = {}
-    for k, (i, l) in enumerate(pos):
-        end = pos[k + 1][0] if k + 1 < len(pos) else len(extra)
-        out[l] = extra[i + len(l) + 1:end].strip()
-    return out
+# דוגמה מלאה לפרטים שאפשר לשלוח (רשות), לפי סוג הדף
+EXAMPLE = {
+    'esek': ['שם: קפה שקד', 'תחום: בית קפה חלבי', 'טלפון להזמנות: 050-0000000', 'לוגו: תמונה (גם צילום של השלט מספיק)', 'תפריט או מחירון: צילום'],
+    'kelim': ['שם: סטודיו אלון', 'תחום: הפקת פודקאסטים', 'טלפון לפניות: 050-0000000', 'לוגו: תמונה'],
+    'roe': ["שם: כהן ושות', רואי חשבון", 'תחום: עצמאים ועסקים קטנים', 'טלפון לפניות: 050-0000000', 'לוגו: תמונה', 'אתר: אם יש'],
+    'orchei-din': ["שם: לוי ושות', משרד עורכי דין", 'תחום: דיני עבודה', 'טלפון לפניות: 050-0000000', 'לוגו: תמונה', 'אתר: אם יש'],
+}
 
 
 def reply_for(p, stage, extra, name):
+    """28.11.2026: תשובה אחידה – קישור לדוגמה, ובקשה רק לשם העסק ולוגו. הטלפון = המספר שממנו כתבו."""
     hi = f'היי {name}, איזה כיף שכתבת 😊' if name else 'היי, איזה כיף שכתבת 😊'
     kind = p.get('upsell')
-    f = fields(p, extra) if extra else {}
-    if kind == 'branded' and any(v and v != LOGO_DEFAULT for v in f.values()):
-        # הליד מילא את התבנית: מאשרים ומתחילים לבנות, ושואלים רק מה שחסר
-        logo = f.get('לוגו', '')
-        no_logo = 'אין לי' in logo and 'אצרף' not in logo
-        missing = [l for l, v in f.items() if not v and '(אם יש)' not in l and l != 'לוגו']
-        lines = [hi, 'קיבלתי את כל הפרטים, תודה!', f'אני מכין לך {obj(what_they_want(p))}.']
-        if no_logo:
-            lines.append('ראיתי שאין לוגו, אז אכין לך גם לוגו בשמחה.')
-        if missing:
-            lines.append('רק חסר לי: ' + ', '.join(missing) + '.')
-        lines.append('ואני שולח לך הצצה עוד היום.')
-        nxt = ('לבנות הצצה ממותגת לפי /kelim/dugma-mishrad-levi/ ' + ('+ לוגו פשוט שאני מעצב, ' if no_logo else '(לחכות ללוגו אם יגיע), ')
-               + 'צילום מסך לגילעד לאישור, ואז לשלוח. הפרטים: ' + '; '.join(f'{l}: {v or "—"}' for l, v in f.items()))
-        return '\n'.join(lines), nxt, LADDER_BIZ
-    if kind == 'claude' and 'השאלה שלי' in f:
-        extra = f['השאלה שלי']
-    if kind == 'branded':
+    if kind in ('branded', 'claude'):
+        # 28.11.2026 (גילעד): שום שאלה לא חוסמת את המתנה. דוגמה מיד, פרטים הם רשות, ומי ששותק מקבל בכל זאת.
         who = p.get('upsell_for') or 'העסק'
-        lines = [hi, f'אני מכין לך {obj(what_they_want(p))}.', 'רק תשלח/י לי בבקשה:',
-                 f'1. שם {who}, בדיוק כמו שהוא צריך להופיע',
-                 '2. הלוגו (תמונה או קובץ)',
-                 '3. מספר הטלפון או הוואטסאפ שהפניות של הלקוחות יגיעו אליו',
-                 f'ואם יש ל{who[1:] if who.startswith("ה") else who} אתר, גם את הקישור, כדי שאתאים את הצבעים.',
-                 'ואני שולח לך הצצה עוד היום.']
-        nxt = 'כשמגיעים הפרטים: לבנות הצצה ממותגת לפי /kelim/dugma-mishrad-levi/, צילום מסך לגילעד לאישור, ואז לשלוח.'
-        ladder = LADDER_BIZ
-    elif kind == 'claude':
-        if extra:
-            lines = [hi, 'קיבלתי את השאלה, אני עונה לך אישית ממש עוד מעט.',
-                     'ואם תשלח/י לי גם את המייל שלך, אשלח לך במתנה את 12 הפרומפטים המוכנים.']
-            nxt = f'לנסח תשובה אישית לשאלה: "{extra}" – לגילעד לאישור, ואז לשלוח.'
+        if kind == 'claude':
+            lines = [hi, 'הנה המדריך הקצר: איך מתחילים עם Claude 👇', p['demo'], '',
+                     'יש בו שלושה צעדים להתחלה וחמש בקשות מוכנות להעתקה.',
+                     'ומה הדבר הראשון שהיית רוצה ש-Claude יעשה בשבילך? כתוב/כתבי לי, ואשלח בקשה מוכנה בדיוק לזה.']
+            nxt = 'אין מה לחכות לו: המדריך כבר נשלח. ענה על השאלה – לנסח לו בקשה מוכנה, ואז להציע את הקבוצה (18 ₪) והקורס (147 ₪).'
+            ladder = LADDER_CLAUDE
         else:
-            lines = [hi, 'נראה שהשאלה עצמה לא נכנסה להודעה. תכתוב/תכתבי לי פה מה תרצה/י לשאול על Claude, ואני עונה לך אישית.',
-                     'ואם תשלח/י לי גם את המייל שלך, אשלח לך במתנה את 12 הפרומפטים המוכנים.']
-            nxt = 'לחכות לשאלה ולמייל.'
-        ladder = LADDER_CLAUDE
+            ex = EXAMPLE.get(p['slug'], EXAMPLE['esek'])
+            if BIZ:
+                lines = [hi, 'הנה דוגמה לאיך זה נראה 👇', p['demo'], '',
+                         f'אני מכין לך כזה על שם "{BIZ}", ושולח לך מחר.',
+                         'רוצה שאוסיף פרטים? אפשר לשלוח לי עכשיו, למשל:']
+                tail = 'לא חובה. מה שלא יגיע, אכין לבד.'
+                nxt = f'לבנות מחר על שם "{BIZ}" גם בלי תגובה (סקיל matana-gift; בלי לוגו – לוגו פשוט שאני מכין); הפניות למספר שממנו כתבו.'
+            else:
+                lines = [hi, 'הנה דוגמה לאיך זה נראה 👇', p['demo'], '',
+                         f'על איזה שם להכין לך? מספיק שם {who}, ואני מכין ושולח מחר.',
+                         'ואם בא לך, אפשר לצרף עוד פרטים, למשל:']
+                tail = 'רק השם חובה. את השאר אכין לבד.'
+                nxt = 'אין שם עסק בפרופיל: מחכים לשם בלבד, ואז בונים (סקיל matana-gift); הפניות למספר שממנו כתבו.'
+            lines += ex + [tail]
+            ladder = LADDER_BIZ
+        nxt += ' הטיוטה לאישור גילעד, והוא שולח ביד.'
+        if extra:
+            nxt = f'הליד הוסיף: "{extra}" – להתייחס לזה בתשובה. ' + nxt
     elif kind == 'mohel':
         # נוסחי המוהל: לקרוא קודם ~/.claude/skills/mohel-deploy/references/taste.md
         lines = [hi, 'שמח מאוד שפנית.', 'מתי נוח לך לשיחת היכרות קצרה של 10 דקות? אפשר גם עכשיו בהודעות.']
@@ -137,17 +114,36 @@ def match(text, pages):
     t = norm(text)
     best = None
     for p in pages:
-        for stage, key in (('first', 'wa_text'), ('thanks', 'wa_thanks')):
-            tpl = norm(p.get(key))
+        # wa_old: הנוסחים הקודמים (דף שנשאר פתוח אצל מישהו, או הודעה שנשלחה לפני ההחלפה)
+        old = p.get('wa_old') or []
+        tpls = [('first', p.get('wa_text')), ('thanks', p.get('wa_thanks'))] + list(zip(('first', 'thanks'), old))
+        for stage, raw in tpls:
+            tpl = norm(raw)
             if not tpl:
                 continue
-            # תבנית מלאה, או 30 התווים הראשונים שלה (אנשים מקצרים/עורכים)
-            if t.startswith(tpl) or (len(tpl) > 30 and tpl[:30] in t):
-                score = len(tpl) if t.startswith(tpl) else 30
-                if not best or score > best[0]:
-                    extra = t[len(tpl):].strip() if t.startswith(tpl) else ''
-                    best = (score, p, stage, extra)
+            if t.startswith(tpl):
+                score, extra = len(tpl), t[len(tpl):].strip()
+            elif len(tpl) > 30 and tpl[:30] in t:
+                score, extra = 30, ''
+            else:
+                continue
+            # רו"ח ועו"ד חולקים נוסח אחד: קוד הקמפיין בסוף ההודעה מכריע (ראו main)
+            if not best or score > best[0]:
+                best = (score, p, stage, extra)
     return best
+
+
+def by_code(m, code, pages):
+    """נוסח משותף לכמה דפים (רו"ח / עו"ד): בוחרים את הדף לפי הקמפיין שבקוד."""
+    if not m or not code:
+        return m
+    slug = next((s for s, c in CAMPAIGN.items() if code.split('-')[0] == c), None)
+    page = next((p for p in pages if p['slug'] == slug), None)
+    if page and norm(page.get('wa_text')) in (norm(m[1].get('wa_text')),):
+        return (m[0], page, m[2], m[3])
+    if page and m[2] == 'thanks' and norm(page.get('wa_thanks')) == norm(m[1].get('wa_thanks')):
+        return (m[0], page, m[2], m[3])
+    return m
 
 
 def show(p, stage, extra, name, code=''):
@@ -175,6 +171,11 @@ def main():
         i = args.index('--name')
         name = args[i + 1]
         del args[i:i + 2]
+    if '--biz' in args:
+        global BIZ
+        i = args.index('--biz')
+        BIZ = args[i + 1]
+        del args[i:i + 2]
     pages = load()
     if args and args[0] == '--all':
         for p in pages:
@@ -188,7 +189,7 @@ def main():
     if as_json:
         args.remove('--json')
     clean, code = split_code(' '.join(args))
-    m = match(clean, pages)
+    m = by_code(match(clean, pages), code, pages)
     if as_json:
         # לסורק האוטומטי (tools/matana_scan.py): שורה אחת בפורמט הגיליון
         if not m:
