@@ -662,8 +662,12 @@ def mapa_html():
             if seg == "" or len(g) < 2:
                 continue
             dhome = home + seg + "/"
-            dname = names.get(dhome, seg)
-            out.append(f'<details class="mp-dom" open><summary><a href="{dhome}">{html_lib.escape(dname, quote=False)}</a> <small>{len(g)}</small></summary><ul class="mp-list">'
+            # תחום בלי דף אב (למשל תחום שיש בו רק en/ru): שם הדף הראשון, בלי קישור שמוביל ל-404
+            dname = names.get(dhome, g[0][1])
+            dhead = html_lib.escape(dname, quote=False)
+            if dhome in names:
+                dhead = f'<a href="{dhome}">{dhead}</a>'
+            out.append(f'<details class="mp-dom" open><summary>{dhead} <small>{len(g)}</small></summary><ul class="mp-list">'
                        + "".join(f'<li><a href="{u}">{html_lib.escape(n, quote=False)}</a></li>' for u, n in g if u != dhome) + "</ul></details>")
         out.append("</section>")
     rest = [(u, n) for u, n in items if u not in used]
@@ -1264,7 +1268,7 @@ for path in sorted(SRC.rglob("*.html")):
     # תיאור השיתוף (og:description) פותח ב"בחינם, בלי הגבלה ובלי הרשמה" - גילעד 11.11.2026.
     # כלי עם מכסה (CHESED_PARTNER) לא מקבל "בלי הגבלה"; כלי עם כניסת גוגל לא מקבל "בלי הרשמה". נפש נשאר בטון הרך שלו.
     og_desc = meta["description"]
-    if site and meta.get("site") != "nefesh" and not meta.get("noindex") and not meta.get("lang"):
+    if site and meta.get("site") != "nefesh" and not meta.get("noindex") and not meta.get("lang") and not meta.get("no_og_lead"):  # no_og_lead: דף שנכנסים אליו בהזמנה
         limited = any(url_path.startswith(l) for l in CHESED_PARTNER)
         login = "gsi/client" in raw or "accounts.google.com" in raw
         free = [w for w, ok in (("בלי הגבלה", not limited), ("בלי הרשמה", not login)) if ok]
