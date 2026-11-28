@@ -564,7 +564,7 @@
     return [field(label, input), h('div', { class: 'row' }, button('להעתיק', function () { return copy(input); }, 'line'),
       navigator.share ? button('לשתף', function () { return navigator.share({ text: message, url: link }).catch(function () {}); }, 'line') : null)];
   }
-  function linkCard(cid, alive) {
+  function linkCard(cid) {
     var out = h('div'), state = h('p', { class: 'meta' }), row = h('div', { class: 'row' });
     function draw(expiresAt) {
       state.textContent = expiresAt ? 'יש קישור פעיל עד ' + when(expiresAt) + '. את הקישור עצמו רואים רק כשיוצרים אותו.' : 'אין כרגע קישור פעיל.';
@@ -578,7 +578,7 @@
         return api('POST', '/link/revoke', { c: cid }).then(function () { out.textContent = ''; draw(null); toast('הקישור בוטל.'); });
       }, 'danger') : null]);
     }
-    api('GET', '/link?c=' + cid).then(function (j) { if (alive()) draw(j.expiresAt); }).catch(function () {});
+    api('GET', '/link?c=' + cid).then(function (j) { if (state.isConnected) draw(j.expiresAt); }).catch(function () {});
     return h('div', { class: 'card' }, h('h2', null, 'קישור לכל הקהילה'),
       h('p', null, 'קישור אחד לשלוח לקבוצה. הוא לא מכניס אף אחד: כל אדם שולח בקשה, ואתם מאשרים אותו בלשונית "לאישור".'), state, row, out);
   }
@@ -601,7 +601,7 @@
       var community = current;
       var rules = h('details', { class: 'card' }, h('summary', null, 'כללי הקהילה'), rulesCard(community),
         h('p', null, h('a', { href: '../takanon/', target: '_blank', rel: 'noopener' }, 'התקנון המלא (טיוטה)')));
-      show(h('h1', null, 'חברי הקהילה (' + j.members.length + ')'), rules, isMgr && me.canInvite ? linkCard(cid, alive) : null, invite, j.members.map(function (m) {
+      show(h('h1', null, 'חברי הקהילה (' + j.members.length + ')'), rules, isMgr && me.canInvite ? linkCard(cid) : null, invite, j.members.map(function (m) {
         var self = m.id === me.id;
         return h('div', { class: 'card' }, h('span', { class: 'who' }, m.name), ' ',
           h('span', { class: 'meta' }, [m.role === 'manager' ? 'מנהל' : '', m.invitedBy ? 'בהזמנת ' + m.invitedBy : '', m.status && m.status !== 'active' ? 'מוקפא' : '', m.blocked ? 'חסום אצלך' : ''].filter(Boolean).join(' · ')),
@@ -665,7 +665,7 @@
         button('לסרב', function () { return send('reject'); }, 'danger')));
   }
   // כל התמונות בתצוגה אחת. אפשר לסמן תמונה רק אחרי שהיא נטענה ונראתה על המסך, ואין "לסמן הכול"
-  function reviewImages(list, alive) {
+  function reviewImages(list) {
     if (!list.length) return null;
     var boxes = [], send = h('button', { type: 'button', disabled: true }, 'לאשר את המסומנות');
     function count() {
@@ -678,13 +678,13 @@
       var ok = 0, failed = null;
       chosen.reduce(function (p, b, i) {
         return p.then(function () {
-          if (!alive()) return;
+          if (!send.isConnected) return;
           send.textContent = 'מאשר ' + (i + 1) + ' מתוך ' + chosen.length;
           return api('POST', '/queue/decide', { type: 'image', id: b.id, action: 'approve' }).then(function () { ok++; }, function (e) { failed = e; });
         });
       }, Promise.resolve()).then(function () {
         toast(failed ? 'אושרו ' + ok + '. ' + explain(failed) : 'אושרו ' + ok + ' תמונות.');
-        if (alive()) route();
+        if (send.isConnected) route();
       });
     });
     var cards = list.map(function (x) {
@@ -729,11 +729,11 @@
         .catch(function () {}).then(function () { return sub.unsubscribe(); });
     });
   }
-  function pushCard(alive) {
+  function pushCard() {
     var card = h('div', { class: 'card', hidden: true });
     Promise.all([api('GET', '/push/key'), registration()]).then(function (res) {
       var key = res[0].key, reg = res[1];
-      if (!alive() || !key || !reg || !window.Notification) return;
+      if (!card.isConnected || !key || !reg || !window.Notification) return;
       return reg.pushManager.getSubscription().then(function (sub) {
         function draw(on) {
           card.textContent = ''; card.hidden = false;
@@ -766,11 +766,11 @@
       show(h('h1', null, 'מחכה לאישור (' + n + ')'),
         q.reports.map(reportCard),
         joins.map(joinCard),
-        reviewImages(q.images, alive),
+        reviewImages(q.images),
         q.posts.map(function (x) { return pendingCard('post', x); }),
         q.comments.map(function (x) { return pendingCard('comment', x); }),
         !n && h('p', { class: 'empty' }, 'הכול טופל.'),
-        pushCard(alive), statsCard(res[1]));
+        pushCard(), statsCard(res[1]));
     });
   }
   function freezeDialog(id, name) {
