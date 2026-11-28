@@ -18,10 +18,9 @@ def wa(text):
 
 
 def wa_gift(p, key):
-    # 25.11.2026: נוסח מתנה = שורת הבקשה + שורות למילוי (wa_form), כדי שהליד ישלח את כל הפרטים כבר בהודעה הראשונה.
+    # 28.11.2026: הודעה מוכנה קצרה בלי שדות למלא (7 מתוך 8 לידים שלחו את הטופס ריק).
     # assets/matana.js מוסיף אחר כך "(קוד: ...)" בשורה אחרונה משלו.
-    form = p.get('wa_form') or []
-    return wa('\n'.join([p[key].rstrip()] + form) if form else p[key])
+    return wa(p[key])
 
 
 def meta(title, desc):
@@ -314,7 +313,7 @@ def asara(p):
     return meta("10 הכלים הכי שימושיים באתר הכלים", "רשימת 10 כלים נבחרים, מסודרים לפי תחום.") + f"""<span class="mt-pill">🎁 המתנה שלכם</span>
 <h1>10 הכלים הכי שימושיים באתר</h1>
 <p class="mt-sub">כל הכלים בחינם, בעברית, בלי הרשמה. שמרו את הדף.</p>
-{out}<a class="mt-btn mt-green" data-wa="asara" href="{wa_gift(p, 'wa_thanks')}" rel="noopener">כלי אחד במיתוג אישי – בווטסאפ</a>
+{out}<a class="mt-btn mt-green" data-wa="asara" href="{wa_gift(p, 'wa_thanks')}" rel="noopener">כלי תמלול במיתוג שלכם – בווטסאפ</a>
 <p class="mt-trust">{esc(C['chesed'])}</p>
 """
 
