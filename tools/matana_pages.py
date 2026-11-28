@@ -53,6 +53,8 @@ def landing(p):
     """סבב 2 (24.11.2026): בטלפון הטופס במסך הראשון – תג, כותרת, שורת משנה, 3 נקודות, טופס; הוויזואל והשאר אחריו."""
     s = p["slug"]
     hmap = esc(json.dumps(p["h"], ensure_ascii=False))
+    # שורת משנה לפי מודעה (utm_content), כמו הכותרת – matana.js כבר קורא .mt-sub[data-h]
+    smap = f' data-h="{esc(json.dumps(p["sub_h"], ensure_ascii=False))}"' if p.get("sub_h") else ""
     pk = pack(p)
     top = "".join(f"<li>{esc(x)}</li>" for x in p["points"][:3])
     rest = "".join(f"<li>{esc(x)}</li>" for x in p["points"][3:])
@@ -64,7 +66,7 @@ def landing(p):
     note = f" {esc(p['note'])}" if p.get("note") else ""
     return meta(p["title"], p["desc"]) + f"""<span class="mt-pill">🎁 מתנה חינם · מיזם חסד</span>
 <h1 data-h="{hmap}">{esc(p['h1'])}</h1>
-<p class="mt-sub">{esc(p['sub'])}</p>
+<p class="mt-sub"{smap}>{esc(p['sub'])}</p>
 <ul class="mt-points mt-top">{top}</ul>
 <form class="mt-form" id="form" action="{ENDPOINT}" method="POST" data-next="/matana/{s}/toda/" novalidate>
 <input type="hidden" name="מקור" value="מתנה: {s}">
