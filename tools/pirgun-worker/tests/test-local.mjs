@@ -409,6 +409,39 @@ test('מחיקת חשבון של מנהל יחיד: קודם ממנים, וקה�
   assert.equal(row('SELECT status s FROM communities WHERE id=?', c).s, 'closed');
 });
 
+test('מסך הנאמן: רק לנאמן, קהילה בלי מנהל למעלה, מינוי ושחרור בלי חברות', async () => {
+  const c = (await ok(S.admin, 'POST', '/community', { name: 'ועד השכונה', type: 'other' })).community.id;
+  const x = await signUp('ישי חבר', await invite(S.admin, c));
+  await ok(x, 'POST', '/post', { c, text: 'תוכן פרטי של הקהילה' });
+  env.DB.raw.prepare(`DELETE FROM memberships WHERE community_id=? AND person_id=?`).run(c, S.admin.id);
+  for (const who of [S.aM, x]) {
+    await hidden(who, 'GET', '/admin/overview');
+    await hidden(who, 'GET', '/admin/members?c=' + c);
+  }
+  const o = await ok(S.admin, 'GET', '/admin/overview');
+  assert.deepEqual(o.communities.find(k => k.id === c).managers, []);
+  assert.equal(o.communities[0].managers.length, 0);
+  assert.ok(!JSON.stringify(o).includes('תוכן פרטי') && !JSON.stringify(o).includes('@'));
+  await ok(S.admin, 'POST', '/admin/freeze', { person: x.id, action: 'freeze' });
+  assert.ok((await ok(S.admin, 'GET', '/admin/overview')).frozen.some(f => f.id === x.id && f.communities === 'ועד השכונה'));
+  await ok(S.admin, 'POST', '/admin/freeze', { person: x.id, action: 'unfreeze' });
+  assert.deepEqual((await ok(S.admin, 'GET', '/admin/members?c=' + c)).members.map(m => m.id), [x.id]);
+  await ok(S.admin, 'POST', '/community/role', { c, person: x.id, role: 'manager' });
+  await hidden(S.admin, 'GET', '/feed?c=' + c);
+});
+
+test('כפתור ההקפאה: רק ליד מי שבאמת אפשר להקפיא', async () => {
+  const m = await signUp('כרמל מנהל', await invite(S.aM, S.A));
+  const c = (await ok(S.admin, 'POST', '/community', { name: 'מניין', type: 'synagogue' })).community.id;
+  await ok(m, 'POST', '/invite/redeem', { code: await invite(S.admin, c) });
+  await ok(S.admin, 'POST', '/community/role', { c, person: m.id, role: 'manager' });
+  const list = (await ok(S.aM, 'GET', '/community/members?c=' + S.A)).members;
+  assert.equal(list.find(x => x.id === m.id).canFreeze, false);
+  assert.equal(list.find(x => x.id === S.a2.id).canFreeze, true);
+  assert.equal(list.find(x => x.id === S.aM.id).canFreeze, false);
+  assert.equal((await ok(S.a2, 'GET', '/community/members?c=' + S.A)).members[0].canFreeze, undefined);
+});
+
 /* ---------- המידע שלי ---------- */
 test('ייצוא: רק המידע שלי', async () => {
   const r = await call(S.a2, 'GET', '/me/export');

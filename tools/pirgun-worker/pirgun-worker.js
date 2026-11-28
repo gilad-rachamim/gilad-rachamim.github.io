@@ -15,7 +15,7 @@
 //  POST /pargun · POST /comment · DELETE /comment?id=
 //  POST /report · POST /block · GET /blocks · POST /appeal
 //  GET  /queue?c= · GET /queue/image/:id · POST /queue/decide
-//  GET  /admin/reports · POST /admin/freeze · POST /admin/rename
+//  GET  /admin/reports · GET /admin/overview · GET /admin/members?c= · POST /admin/freeze · POST /admin/rename
 //
 // סודות: SESSION_SECRET, ADMIN_EMAILS (פסיקים; רצוי שני נאמנים), BACKUP_CONTACT (לא חובה:
 // אדם מחוץ לרשת, מוצג למדווח כשאין ברשת מי שיבדוק). משתנים: GOOGLE_CLIENT_ID, MODERATOR_ENGINE.
@@ -88,6 +88,8 @@ async function route(req, env, url, local) {
     if (p === '/blocks') return blockList(env, me);
     if (p === '/queue') return queue(env, me, q('c'));
     if (p === '/admin/reports') return adminReports(env, me);
+    if (p === '/admin/overview') return adminOverview(env, me);
+    if (p === '/admin/members') return adminMembers(env, me, q('c'));
     if ((mm = p.match(/^\/image\/([a-z0-9]{16})$/))) return getImage(env, me, mm[1]);
     if ((mm = p.match(/^\/queue\/image\/([a-z0-9]{16})$/))) return getQueueImage(env, me, mm[1]);
     nope();
@@ -341,9 +343,13 @@ async function members(env, me, cid) {
        JOIN people p ON p.id=m.person_id LEFT JOIN people v ON v.id=p.invited_by
      WHERE m.community_id=? AND p.status<>'deleted' ORDER BY m.role DESC, p.full_name`, cid);
   const isMgr = mine.role === 'manager';
+  // את מי אי אפשר להקפיא (אותם כללים כמו ב-freeze), כדי לא להציג כפתור שייכשל
+  const untouchable = new Set(!isMgr ? [] : (await all(env,
+    `SELECT p.id FROM memberships m JOIN people p ON p.id=m.person_id WHERE m.community_id=?1 AND (p.is_admin=1
+       OR (?2=0 AND EXISTS (SELECT 1 FROM memberships x WHERE x.person_id=p.id AND x.role='manager')))`, cid, me.is_admin ? 1 : 0)).map(r => r.id));
   return json({
     members: rows.filter(r => isMgr || (r.status === 'active' && (!blocked.has(r.id) || iBlocked.has(r.id))))
-      .map(r => ({ id: r.id, name: r.name, role: r.role, invitedBy: r.invitedBy, blocked: iBlocked.has(r.id), ...(isMgr ? { status: r.status } : {}) })),
+      .map(r => ({ id: r.id, name: r.name, role: r.role, invitedBy: r.invitedBy, blocked: iBlocked.has(r.id), ...(isMgr ? { status: r.status, canFreeze: r.id !== me.id && r.status === 'active' && !untouchable.has(r.id) } : {}) })),
   });
 }
 // נאמן רשת או מנהל הקהילה ממנים מנהל. אי אפשר להשאיר קהילה בלי מנהל.
@@ -732,6 +738,29 @@ async function adminReports(env, me) {
      JOIN memberships m ON m.community_id=p.community_id AND m.person_id=i.uploader_id AND m.role='manager'
      WHERE i.status='pending' AND p.status<>'deleted' AND i.uploader_id<>? ORDER BY i.created_at LIMIT 50`, me.id);
   return json({ reports, images });
+}
+// כל הקהילות וכל המוקפאים – לנאמן בלבד. שמות ותפקידים, בלי תוכן
+async function adminOverview(env, me) {
+  if (!me.is_admin) nope();
+  const communities = await all(env, `SELECT c.id, c.name, c.type,
+      (SELECT COUNT(*) FROM memberships m JOIN people p ON p.id=m.person_id AND p.status<>'deleted' WHERE m.community_id=c.id) members
+    FROM communities c WHERE c.status='active' ORDER BY c.name`);
+  const managers = await all(env, `SELECT m.community_id c, p.full_name name FROM memberships m
+    JOIN people p ON p.id=m.person_id AND p.status='active' WHERE m.role='manager' ORDER BY p.full_name`);
+  for (const c of communities) c.managers = managers.filter(m => m.c === c.id).map(m => m.name);
+  communities.sort((a, b) => !!a.managers.length - !!b.managers.length);   // בלי מנהל – למעלה
+  const frozen = await all(env, `SELECT p.id, p.full_name name, GROUP_CONCAT(c.name, ', ') communities FROM people p
+    LEFT JOIN memberships m ON m.person_id=p.id LEFT JOIN communities c ON c.id=m.community_id
+    WHERE p.status='frozen' GROUP BY p.id ORDER BY p.full_name`);
+  return json({ communities, frozen });
+}
+async function adminMembers(env, me, cid) {
+  if (!me.is_admin) nope();
+  (cid && await one(env, `SELECT 1 x FROM communities WHERE id=? AND status='active'`, cid)) || nope();
+  const members = await all(env, `SELECT p.id, p.full_name name, m.role, p.status, p.is_admin admin FROM memberships m
+    JOIN people p ON p.id=m.person_id AND p.status<>'deleted' WHERE m.community_id=? ORDER BY m.role DESC, p.full_name`, cid);
+  await audit(env, me.id, 'admin_members_view', cid);
+  return json({ members });
 }
 // תמונה לצורך בדיקה בלבד: ממתינה (למי שרשאי להכריע) או תמונה שדווחה
 async function getQueueImage(env, me, id) {

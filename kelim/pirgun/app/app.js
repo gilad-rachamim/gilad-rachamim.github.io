@@ -411,7 +411,7 @@
             isMgr && button(m.role === 'manager' ? 'להוריד מניהול' : 'למנות למנהל', function () {
               return api('POST', '/community/role', { c: cid, person: m.id, role: m.role === 'manager' ? 'member' : 'manager' }).then(route);
             }, 'line'),
-            isMgr && m.role !== 'manager' && h('button', { type: 'button', class: 'danger', onclick: function () {
+            isMgr && m.canFreeze && h('button', { type: 'button', class: 'danger', onclick: function () {
               confirmDo('להקפיא את ' + m.name + '?', 'החשבון ייחסם מיד בכל הקהילות עד שנאמן הרשת ישחרר.', 'להקפיא', function () { return api('POST', '/admin/freeze', { person: m.id, action: 'freeze' }).then(route); });
             } }, 'הקפאה'),
             isMgr && (m.role !== 'manager' || me.admin) && h('button', { type: 'button', class: 'danger', onclick: function () {
@@ -470,33 +470,52 @@
       return api('POST', '/admin/freeze', { person: id, action: sel.value }).then(route);
     });
   }
+  function adminMember(cid, m) {
+    var manage = m.role === 'manager';
+    return h('div', { class: 'comment' }, h('span', { class: 'who' }, m.name), ' ',
+      h('span', { class: 'meta' }, [manage ? 'מנהל' : '', m.admin ? 'נאמן הרשת' : '', m.status === 'frozen' ? 'מוקפא' : m.status === 'expelled' ? 'הורחק' : ''].filter(Boolean).join(' · ')),
+      h('div', { class: 'row' },
+        m.status === 'active' && button(manage ? 'להוריד מניהול' : 'למנות למנהל', function () {
+          return api('POST', '/community/role', { c: cid, person: m.id, role: manage ? 'member' : 'manager' }).then(route);
+        }, 'line'),
+        m.id !== me.id && !m.admin && h('button', { type: 'button', class: 'line', onclick: function () { freezeDialog(m.id, m.name); } }, 'הקפאה או הרחקה'),
+        h('button', { type: 'button', class: 'line', onclick: function () {
+          var full = h('input', { type: 'text', maxlength: 60, value: m.name });
+          dialog('תיקון שם', field('שם מלא', full), 'לשמור', function () { return api('POST', '/admin/rename', { person: m.id, fullName: full.value }).then(route); });
+        } }, 'תיקון שם')));
+  }
+  function adminCommunity(c) {
+    var people = h('div');
+    return h('div', { class: 'card' }, h('span', { class: 'who' }, c.name), ' ', h('span', { class: 'meta' }, 'חברים: ' + c.members),
+      c.managers.length ? h('div', { class: 'meta' }, 'מנהלים: ' + c.managers.join(', '))
+        : h('div', { class: 'note' }, 'אין מנהל פעיל. צריך למנות אחד.'),
+      h('div', { class: 'row' }, button('להציג חברים', function (btn) {
+        return api('GET', '/admin/members?c=' + c.id).then(function (j) {
+          people.textContent = '';
+          add(people, j.members.length ? j.members.map(function (m) { return adminMember(c.id, m); }) : [h('p', { class: 'meta' }, 'אין חברים.')]);
+          btn.hidden = true;
+        });
+      }, 'line')), people);
+  }
   function adminView(alive) {
-    return api('GET', '/admin/reports').then(function (q) {
+    return Promise.all([api('GET', '/admin/reports'), api('GET', '/admin/overview')]).then(function (res) {
       if (!alive()) return;
+      var q = res[0], o = res[1];
       var name = h('input', { type: 'text', maxlength: 60 }), strict = h('textarea', { maxlength: 500 });
       var type = h('select', null, TYPES.map(function (t) { return h('option', { value: t[0] }, t[1]); }));
-      var people = h('div');
       show(h('h1', null, 'נאמן הרשת'), q.reports.map(reportCard), q.images.map(function (x) { return pendingCard('image', x); }),
         !q.reports.length && !q.images.length && h('p', { class: 'empty' }, 'אין דיווחים שמחכים לנאמן.'),
+        o.frozen.length ? [h('h2', null, 'חשבונות מוקפאים (' + o.frozen.length + ')'), o.frozen.map(function (p) {
+          return h('div', { class: 'card' }, h('span', { class: 'who' }, p.name), ' ', h('span', { class: 'meta' }, p.communities || ''),
+            h('div', { class: 'row' }, h('button', { type: 'button', class: 'line', onclick: function () {
+              confirmDo('לשחרר את ' + p.name + ' מהקפאה?', 'החשבון והתוכן שלו יחזרו להיות פעילים.', 'לשחרר', function () { return api('POST', '/admin/freeze', { person: p.id, action: 'unfreeze' }).then(route); });
+            } }, 'שחרור מהקפאה')));
+        })] : null,
+        h('h2', null, 'כל הקהילות (' + o.communities.length + ')'), o.communities.map(adminCommunity),
         h('div', { class: 'card' }, h('h2', null, 'לפתוח קהילה'), field('שם הקהילה', name), field('סוג', type), field('החמרה על כללי הרשת (לא חובה)', strict),
           h('div', { class: 'row' }, button('לפתוח', function () {
             return api('POST', '/community', { name: name.value, type: type.value, strictness: strict.value }).then(function (j) { current = j.community; view = 'people'; return refresh(); });
-          }))),
-        current && h('div', { class: 'card' }, h('h2', null, 'חשבונות בקהילה "' + current.name + '"'),
-          h('p', { class: 'meta' }, 'הרשימה זמינה כשיש לך חברות בקהילה.'),
-          h('div', { class: 'row' }, button('להציג', function () {
-            return api('GET', '/community/members?c=' + current.id).then(function (j) {
-              people.textContent = '';
-              j.members.filter(function (m) { return m.id !== me.id; }).forEach(function (m) {
-                people.appendChild(h('div', { class: 'comment' }, h('span', { class: 'who' }, m.name), ' ', m.status && m.status !== 'active' ? h('span', { class: 'meta' }, 'מוקפא') : null,
-                  h('div', { class: 'row' }, h('button', { type: 'button', class: 'line', onclick: function () { freezeDialog(m.id, m.name); } }, 'הקפאה'),
-                    h('button', { type: 'button', class: 'line', onclick: function () {
-                      var full = h('input', { type: 'text', maxlength: 60, value: m.name });
-                      dialog('תיקון שם', field('שם מלא', full), 'לשמור', function () { return api('POST', '/admin/rename', { person: m.id, fullName: full.value }).then(route); });
-                    } }, 'תיקון שם'))));
-              });
-            });
-          }, 'line')), people));
+          }))));
     });
   }
 
