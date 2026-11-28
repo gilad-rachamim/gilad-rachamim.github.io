@@ -1,6 +1,6 @@
 // בדיקות לשרת פרגון. הרצה: node tests/test-local.mjs
 import assert from 'node:assert/strict';
-import worker, { TERMS_VERSION, cleanup, makeToken, validName } from '../pirgun-worker.js';
+import worker, { TERMS_VERSION, cleanup, dailyCleanup, makeToken, validName } from '../pirgun-worker.js';
 import { moderateImage, moderateText } from '../moderator.js';
 import { cleanJpeg } from '../jpeg.js';
 import { makeD1, makeR2, tinyJpeg } from './harness.mjs';
@@ -477,6 +477,13 @@ test('מגבלת קצב', async () => {
   const who = { ip: '10.7.0.1' };
   for (let i = 0; i < 20; i++) await call(who, 'POST', '/auth', {});
   await fails(429, 'slow_down', who, 'POST', '/auth', {});
+});
+
+test('ניקוי יומי: פעם אחת ביום', async () => {
+  const day = 864e5, now = Date.now() + 30 * day;
+  assert.notEqual(await dailyCleanup(env, now), null);
+  assert.equal(await dailyCleanup(env, now + 1000), null);
+  assert.notEqual(await dailyCleanup(env, now + day), null);
 });
 
 test('יומן הפעולות: רק מוסיפים', async () => {

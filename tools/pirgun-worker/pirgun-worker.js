@@ -42,7 +42,8 @@ const HIDE_AFTER = 2;            // שני מדווחים שונים מסתיר�
 const LIMITS = { auth: 20, post: 20, image: 40, comment: 60, pargun: 200, report: 20, invite: 20, block: 30, write: 200, export: 5 };
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
+    if (ctx) ctx.waitUntil(dailyCleanup(env).catch(e => console.log('ERR', (e && e.stack) || e)));
     const url = new URL(req.url);
     const origin = req.headers.get('Origin') || '';
     const local = isLocal(env, url);
@@ -61,7 +62,6 @@ export default {
     res.headers.set('Referrer-Policy', 'no-referrer');
     return res;
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(cleanup(env)); },
 };
 
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
@@ -912,6 +912,12 @@ async function deleteMe(req, env, me) {
 }
 
 /* ---------- ניקוי יומי ---------- */
+// בלי תזמון (מכסת התזמונים בחשבון החינמי מלאה): הבקשה הראשונה בכל יום מנקה.
+// השורה בטבלת rate היא המנעול, כך שרק בקשה אחת מריצה
+export async function dailyCleanup(env, now = Date.now()) {
+  const r = await run(env, `INSERT OR IGNORE INTO rate (who,action,hour,n) VALUES ('system','cleanup',?,1)`, Math.floor(now / DAY) * 24);
+  return r.meta.changes ? cleanup(env, now) : null;
+}
 export async function cleanup(env, now = Date.now()) {
   const due = await all(env, `SELECT i.* FROM images i JOIN people u ON u.id=i.uploader_id
      WHERE i.status='rejected' AND i.hold=0 AND i.purge_at IS NOT NULL AND i.purge_at<=? AND u.status NOT IN ('frozen','expelled') LIMIT 200`, now);

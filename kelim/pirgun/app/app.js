@@ -3,8 +3,7 @@
 (function () {
   'use strict';
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  // ⛔ השרת עדיין לא פרוס. אחרי אישור ופריסה כותבים כאן את הכתובת שלו.
-  var API = LOCAL ? location.origin : '';
+  var API = LOCAL ? location.origin : 'https://pirgun.gilad4049.workers.dev';
   var CLIENT_ID = '811978831024-vp67lekd6gmffh9sq07jqapvjvmdpudn.apps.googleusercontent.com';
   var TOKEN = 'pirgun_token', COMMUNITY = 'pirgun_community';
   var KINDS = [['heart', '❤️', 'אהבתי'], ['clap', '👏', 'כל הכבוד'], ['smile', '😊', 'שימח אותי'], ['thanks', '🙏', 'תודה']];

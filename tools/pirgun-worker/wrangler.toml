@@ -1,6 +1,6 @@
 # פרגון – רשת חברתית נקייה (kelim/pirgun). Cloudflare Worker + D1 + R2.
-# ⛔ עדיין לא פרוס ולא נוצרו משאבים בענן. פריסה רק אחרי אישור מפורש של גילעד.
-# כשיאשר:
+# פרוס מ-29.11.2026: https://pirgun.gilad4049.workers.dev
+# ההקמה (בוצעה):
 #   npx wrangler d1 create pirgun              (ומדביקים את ה-database_id למטה)
 #   npx wrangler d1 execute pirgun --remote --file schema.sql
 #   npx wrangler r2 bucket create pirgun-files (בלי כתובת ציבורית ובלי r2.dev)
@@ -25,12 +25,11 @@ MODERATOR_ENGINE = "human"
 [[d1_databases]]
 binding = "DB"
 database_name = "pirgun"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "33b3f26c-e3b4-48a9-b31a-a34b1fd660c6"
 
 [[r2_buckets]]
 binding = "FILES"
 bucket_name = "pirgun-files"
 
-# פעם ביום: מוחק תמונות שנדחו (אחרי 14 יום) ומונים ישנים
-[triggers]
-crons = ["30 1 * * *"]
+# הניקוי היומי (תמונות שנדחו, מונים ישנים) רץ עם הבקשה הראשונה בכל יום – בלי cron,
+# כי בחשבון החינמי יש עד 5 תזמונים וכולם תפוסים
