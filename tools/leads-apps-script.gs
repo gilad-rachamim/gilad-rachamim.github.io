@@ -337,8 +337,9 @@ function dailyNurture(dryRun) {
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
   var closed = { 'מוהל אחר': 1, 'לא רלוונטי': 1 }, sent = [], first_ = [];
   if (!dryRun) {
-    SERIES_LEFT = SERIES_BUDGET;
     SERIES_RUN = true;
+    SERIES_START = Date.now();
+    SERIES_LEFT = seriesCap_();
     try { queueMissed_(); } catch (eQ) { log('queueMissed: ' + eQ); }
     try { first_ = catchUp_(); } catch (eU) { log('catchUp: ' + eU); }
   }
@@ -704,7 +705,7 @@ function giftSeries_(dryRun) {
   if (!dryRun && isShabbatOrHoliday(new Date())) return [];
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
   var data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {};
-  for (var i = 1; i < data.length && sent.length < SERIES_BUDGET; i++) {
+  for (var i = 1; i < data.length && sent.length < seriesCap_(); i++) {
     var r = data[i];
     if (!isGift_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']] || r[C['סטטוס']] !== 'מתנה') continue;
     var last = String(r[C['שלב בסדרה']] || ''), idx = -1;
@@ -895,10 +896,15 @@ function tooMany(who, max) {
 }
 // תקרה יומית למיילים להורים, כדי שהצפה של הטופס לא תגמור את מכסת ה-100 של Gmail
 var DAILY_CAP = 70;       // מיילים מיידיים לנרשמים ביום
-var SERIES_BUDGET = 50;   // השלמות + סדרות בריצה היומית
+var SERIES_BUDGET = 50;   // השלמות + סדרות בריצה היומית (Gmail)
+var SENDER_BUDGET = 150;  // אותה ריצה כשהשליחה דרך Sender
 var SERIES_LEFT = 0;
+var SERIES_START = 0;
+// עוצרים לפני מגבלת 6 הדקות של Apps Script; השאר יוצאים בריצה הבאה
+function seriesCap_() { return useSender_() ? SENDER_BUDGET : SERIES_BUDGET; }
 var PENDING = 'ממתין למייל';
 function takeSeries_() {
+  if (SERIES_START && Date.now() - SERIES_START > 270000) return false;
   if (SERIES_LEFT <= 0 || (!useSender_() && MailApp.getRemainingDailyQuota() <= 5)) return false;
   SERIES_LEFT--; return true;
 }
@@ -931,6 +937,7 @@ function deliver_(m) {
     try { senderSend_(m); return; }
     catch (e) {
       SENDER_FAILED = true;
+      SERIES_LEFT = Math.min(SERIES_LEFT, SERIES_BUDGET);   // חזרה ל-Gmail: לא יותר מהתקציב שלו
       log('Sender נכשל, ממשיכים ב-Gmail: ' + e);
       if (MailApp.getRemainingDailyQuota() <= 5) throw e;
     }
@@ -941,6 +948,13 @@ function deliver_(m) {
 function testSender() {
   var html = wrapHtml('שלום גילעד,<br><br>זה מייל ניסיון שיצא דרך Sender.', unsubLink('test'));
   var out = senderSend_({ to: CFG.OWNER_EMAIL, subject: '[ניסיון Sender] מייל בדיקה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME });
+  Logger.log(out);
+  return out;
+}
+// בדיקה מהעורך: המייל הראשון האמיתי בסדרה (E1), לגילעד בלבד, דרך Sender. לא נוגע בגיליון
+function testSenderReal() {
+  var html = wrapHtml(mailBody('E1').replace(/\{שם\}/g, 'גילעד'), unsubLink('test'));
+  var out = senderSend_({ to: CFG.OWNER_EMAIL, subject: SUBJECTS['E1'], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME });
   Logger.log(out);
   return out;
 }

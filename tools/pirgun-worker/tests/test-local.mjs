@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import worker, { TERMS_VERSION, cleanup, dailyCleanup, makeToken, validName } from '../pirgun-worker.js';
 import { moderateImage, moderateText } from '../moderator.js';
 import { cleanJpeg } from '../jpeg.js';
+import { isQuiet, pushEndpointOk } from '../push.js';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { makeD1, makeR2, tinyJpeg } from './harness.mjs';
 
 const BASE = 'http://localhost:8787';
@@ -504,6 +508,232 @@ test('בודק התוכן: תקלה או תשובה לא ברורה = ספק', a
   assert.equal(moderateText('https://evil.example.com').verdict, 'doubt');
   assert.equal(validName('ישראל ישראלי'), 'ישראל ישראלי');
   assert.equal(validName('user 123'), '');
+});
+
+/* ---------- גל 0: זמן פרסום ---------- */
+test('תמונה שאושרה אחרי שעות חוזרת לראש הקיר ומסומנת כחדשה', async () => {
+  env.DB.raw.exec('DELETE FROM invites; DELETE FROM rate');   // 
+  const c = (await ok(S.admin, 'POST', '/community', { name: 'קהילת זמנים', type: 'other' })).community.id;
+  S.t = await signUp('נדב חבר', await invite(S.admin, c));
+  const photo = (await newPost(S.t, c, '', true)).id;
+  const img = (await newImage(S.t, photo)).id;
+  const doubt = (await newPost(S.t, c, 'הטלפון שלי 050-1234567')).id;
+  const later = (await newPost(S.t, c, 'פוסט מאוחר יותר')).id;
+  env.DB.raw.prepare('UPDATE posts SET created_at=created_at-36e5, published_at=published_at-36e5 WHERE id IN (?,?)').run(photo, doubt);
+  const viewer = await signUp('סער חבר', await invite(S.admin, c));
+  const first = await ok(viewer, 'GET', '/feed?c=' + c);
+  assert.deepEqual(first.posts.map(p => p.id), [later]);
+  await new Promise(r => setTimeout(r, 5));
+  await approve(S.admin, 'image', img);
+  const second = await ok(viewer, 'GET', '/feed?c=' + c);
+  assert.deepEqual(second.posts.map(p => p.id), [photo, later], 'מה שאושר עכשיו צריך להיות למעלה');
+  assert.ok(second.posts[0].pub > second.seenAt && second.posts[1].pub <= second.seenAt);
+  assert.ok(second.posts[0].at < second.posts[0].pub, 'זמן הכתיבה נשמר');
+  await new Promise(r => setTimeout(r, 5));
+  await approve(S.admin, 'post', doubt);
+  assert.equal((await feedOf(viewer, c))[0].id, doubt);
+  // החזרה אחרי דיווח אינה "חדש"
+  const pub = row('SELECT published_at p FROM posts WHERE id=?', later).p;
+  await ok(viewer, 'POST', '/report', { type: 'post', id: later, reason: 'my_photo' });
+  const rep = (await ok(S.admin, 'GET', '/queue?c=' + c)).reports.find(r => r.target === later);
+  await ok(S.admin, 'POST', '/queue/decide', { type: 'report', id: rep.id, action: 'keep' });
+  assert.equal(row('SELECT published_at p FROM posts WHERE id=?', later).p, pub);
+});
+
+/* ---------- גל 0: קישור קהילה ובקשת הצטרפות ---------- */
+let dev = 0;
+const asNew = (sub, fullName, join) => ({ dev: { sub, email: sub + '@example.test' }, fullName, adultOk: true, join });
+const anon = () => ({ ip: '10.6.0.' + ++dev });
+test('קישור קהילה: רק מנהל, ולא מכניס אף אחד בלי אישור', async () => {
+  const c = S.J = (await ok(S.admin, 'POST', '/community', { name: 'קהילת קישור', type: 'family' })).community.id;
+  const m = S.jm = await signUp('עומר מנהל', await invite(S.admin, c));
+  const plain = S.jp = await signUp('פלג חבר', await invite(S.admin, c));
+  await ok(S.admin, 'POST', '/community/role', { c, person: m.id, role: 'manager' });
+  await hidden(plain, 'POST', '/link', { c });
+  await hidden(plain, 'GET', '/link?c=' + c);
+  await hidden(S.aM, 'POST', '/link', { c });
+  const old = (await ok(m, 'POST', '/link', { c })).code;
+  const code = S.link = (await ok(m, 'POST', '/link', { c })).code;
+  assert.equal(row('SELECT COUNT(*) n FROM community_links WHERE community_id=?', c).n, 1);
+  assert.equal(row('SELECT COUNT(*) n FROM community_links WHERE code_hash=?', code).n, 0, 'הקוד נשמר גלוי');
+  await fails(403, 'link', anon(), 'POST', '/auth', asNew('j1', 'רון מבקש', old));
+  await fails(400, 'name', anon(), 'POST', '/auth', asNew('j1', 'רון', code));
+  await fails(400, 'adult', anon(), 'POST', '/auth', { ...asNew('j1', 'רון מבקש', code), adultOk: false });
+  const r = await ok(anon(), 'POST', '/auth', asNew('j1', 'רון מבקש', code));
+  assert.deepEqual(r, { requested: true, community: 'קהילת קישור' });
+  await ok(anon(), 'POST', '/auth', asNew('j1', 'רון מבקש', code));
+  assert.equal(row(`SELECT COUNT(*) n FROM join_requests WHERE community_id=?`, c).n, 1);
+  assert.equal(row(`SELECT COUNT(*) n FROM people WHERE google_sub='dev-j1'`).n, 0, 'נוצר חשבון בלי אישור');
+  // כניסה חוזרת בלי הקישור – "עדיין מחכה", בלי כרטיס
+  assert.equal((await ok(anon(), 'POST', '/auth', { dev: { sub: 'j1' } })).requested, true);
+});
+
+test('אישור בקשה: רק מנהל הקהילה, עם ערבות, ופעם אחת', async () => {
+  const q = await ok(S.jm, 'GET', '/queue?c=' + S.J);
+  const req = q.joins[0];
+  assert.deepEqual([req.name, req.email], ['רון מבקש', 'j1@example.test']);
+  for (const who of [S.jp, S.aM, S.b2]) await hidden(who, 'POST', '/join/decide', { id: req.id, action: 'approve', vouch: true });
+  await fails(400, 'vouch', S.jm, 'POST', '/join/decide', { id: req.id, action: 'approve' });
+  await ok(S.jm, 'POST', '/join/decide', { id: req.id, action: 'approve', vouch: true });
+  await hidden(S.jm, 'POST', '/join/decide', { id: req.id, action: 'approve', vouch: true });
+  const saved = row('SELECT * FROM join_requests WHERE id=?', req.id);
+  assert.deepEqual([saved.status, saved.google_sub, saved.email], ['approved', null, '']);
+  const p = row(`SELECT * FROM people WHERE google_sub='dev-j1'`);
+  assert.deepEqual([p.invited_by, p.adult_confirmed_by], [S.jm.id, S.jm.id]);
+  const login = await ok(anon(), 'POST', '/auth', { dev: { sub: 'j1' } });
+  assert.deepEqual(login.communities.map(c => [c.id, c.role, c.welcomed]), [[S.J, 'member', false]]);
+  assert.equal(login.terms.accepted, false);
+  await fails(403, 'terms', { token: login.token }, 'GET', '/feed?c=' + S.J);
+  await ok({ token: login.token }, 'POST', '/terms/accept', { version: TERMS_VERSION });
+  await ok({ token: login.token }, 'POST', '/welcome', { c: S.J });
+  assert.equal((await ok({ token: login.token }, 'GET', '/me')).communities[0].welcomed, true);
+  await hidden(S.a2, 'POST', '/welcome', { c: S.J });
+});
+
+test('סירוב, בקשה של חבר קיים, ביטול קישור ותפוגה', async () => {
+  await ok(anon(), 'POST', '/auth', asNew('j2', 'שיר מבקשת', S.link));
+  let req = (await ok(S.jm, 'GET', '/queue?c=' + S.J)).joins[0];
+  await ok(S.jm, 'POST', '/join/decide', { id: req.id, action: 'reject' });
+  assert.equal(row(`SELECT COUNT(*) n FROM people WHERE google_sub='dev-j2'`).n, 0);
+  await fails(403, 'declined', anon(), 'POST', '/auth', asNew('j2', 'שיר מבקשת', S.link));
+  await fails(403, 'invite', anon(), 'POST', '/auth', { dev: { sub: 'j2' } });
+  // מי שכבר ברשת מבקש להצטרף לקהילה נוספת
+  await fails(409, 'already', S.jp, 'POST', '/join/request', { code: S.link });
+  assert.equal((await ok(S.a2, 'POST', '/join/request', { code: S.link })).requested, true);
+  req = (await ok(S.jm, 'GET', '/queue?c=' + S.J)).joins[0];
+  assert.equal(req.existing, 1);
+  await ok(S.jm, 'POST', '/join/decide', { id: req.id, action: 'approve', vouch: true });
+  assert.ok((await ok(S.a2, 'GET', '/me')).communities.some(c => c.id === S.J));
+  await ok(S.jm, 'POST', '/link/revoke', { c: S.J });
+  await fails(403, 'link', anon(), 'POST', '/auth', asNew('j3', 'תום מבקש', S.link));
+  const code = (await ok(S.jm, 'POST', '/link', { c: S.J })).code;
+  env.DB.raw.prepare('UPDATE community_links SET expires_at=?').run(Date.now() - 1);
+  await fails(403, 'link', anon(), 'POST', '/auth', asNew('j3', 'תום מבקש', code));
+  // מנהל שהוסר או ירד מניהול – הקישור שלו מת
+  const live = (await ok(S.jm, 'POST', '/link', { c: S.J })).code;
+  await ok(S.admin, 'POST', '/community/role', { c: S.J, person: S.jm.id, role: 'member' });
+  await fails(403, 'link', anon(), 'POST', '/auth', asNew('j3', 'תום מבקש', live));
+  await ok(S.admin, 'POST', '/community/role', { c: S.J, person: S.jm.id, role: 'manager' });
+  await ok(anon(), 'POST', '/auth', asNew('j3', 'תום מבקש', live));
+  await cleanup(env, Date.now() + 15 * 864e5);
+  assert.equal(row(`SELECT COUNT(*) n FROM join_requests WHERE status='pending'`).n, 0);
+  S.link = live;
+});
+
+test('מי שהוקפא לא נכנס דרך בקשת הצטרפות', async () => {
+  const code = (await ok(S.jm, 'POST', '/link', { c: S.J })).code;
+  const x = await signUp('אלון חבר', await invite(S.aM, S.A));
+  await ok(x, 'POST', '/join/request', { code });
+  await ok(S.admin, 'POST', '/admin/freeze', { person: x.id, action: 'freeze' });
+  const req = (await ok(S.jm, 'GET', '/queue?c=' + S.J)).joins.find(j => j.name === 'אלון חבר');
+  await fails(409, 'frozen', S.jm, 'POST', '/join/decide', { id: req.id, action: 'approve', vouch: true });
+  assert.equal(row('SELECT COUNT(*) n FROM memberships WHERE community_id=? AND person_id=?', S.J, x.id).n, 0);
+  await ok(S.jm, 'POST', '/join/decide', { id: req.id, action: 'reject' });
+});
+
+/* ---------- גל 0: מונים ומדדים ---------- */
+test('מונה ממתינים ומדדים: למנהל בלבד, בלי שמות', async () => {
+  const p = (await newPost(S.jp, S.J, 'תמונה', true)).id;
+  const img = (await newImage(S.jp, p)).id;
+  const q = await ok(S.jm, 'GET', '/queue?c=' + S.J);
+  const n = q.images.length + q.posts.length + q.comments.length + q.reports.length + q.joins.length;
+  assert.ok(n >= 1);
+  assert.equal((await ok(S.jm, 'GET', '/pending?c=' + S.J)).n, n);
+  assert.deepEqual(await ok(S.jp, 'GET', '/pending?c=' + S.J), { n: 0, admin: 0 });
+  assert.deepEqual(await ok(S.aM, 'GET', '/pending?c=' + S.J), { n: 0, admin: 0 });
+  assert.equal((await ok(S.admin, 'GET', '/pending')).admin, (await ok(S.admin, 'GET', '/admin/reports')).reports.length);
+  await hidden(S.jp, 'GET', '/stats?c=' + S.J);
+  await hidden(S.aM, 'GET', '/stats?c=' + S.J);
+  env.DB.raw.prepare('UPDATE images SET created_at=created_at-72e5 WHERE id=?').run(img);
+  let s = await ok(S.jm, 'GET', '/stats?c=' + S.J);
+  assert.ok(s.oldestPending >= 72e5 && s.medianWait === null && s.posted7 >= 1);
+  await approve(S.jm, 'image', img);
+  await feedOf(S.jp, S.J);
+  s = await ok(S.jm, 'GET', '/stats?c=' + S.J);
+  assert.ok(s.medianWait >= 72e5 && s.reviewed30 === 1 && s.entered7 >= 1 && s.members >= 3);
+  assert.ok(!JSON.stringify(s).includes(S.jp.id));
+});
+
+/* ---------- גל 0: התראות ---------- */
+test('שקט בשבת ובחג', async () => {
+  const at = (s) => Date.parse(s);
+  assert.equal(isQuiet(at('2026-11-25T12:00:00+02:00')), false, 'יום רביעי');
+  assert.equal(isQuiet(at('2026-11-27T14:00:00+02:00')), false, 'שישי בצהריים');
+  assert.equal(isQuiet(at('2026-11-27T15:30:00+02:00')), true, 'שישי אחר הצהריים');
+  assert.equal(isQuiet(at('2026-11-28T10:00:00+02:00')), true, 'שבת');
+  assert.equal(isQuiet(at('2026-11-28T21:00:00+02:00')), false, 'מוצאי שבת');
+  assert.equal(isQuiet(at('2026-09-12T23:00:00+03:00')), true, 'ליל ב׳ של ראש השנה');
+  assert.equal(isQuiet(at('2026-09-20T16:00:00+03:00')), true, 'ערב יום כיפור');
+  assert.equal(isQuiet(at('2027-04-22T12:00:00+03:00')), true, 'פסח');
+  assert.equal(isQuiet(at('2027-04-25T12:00:00+03:00')), false, 'חול המועד');
+});
+
+test('התראות: רק לשירותי הדפדפנים, רק למי שבודק, בלי תוכן, ולא בהצפה', async () => {
+  assert.ok(pushEndpointOk('https://fcm.googleapis.com/fcm/send/abc'));
+  for (const bad of ['http://fcm.googleapis.com/x', 'https://evil.example/x', 'https://fcm.googleapis.com.evil.example/x', 'https://fcm.googleapis.com:8443/x', 'not a url']) assert.ok(!pushEndpointOk(bad), bad);
+  assert.deepEqual(await ok(S.jm, 'GET', '/push/key'), { key: null });
+  await fails(503, 'push_off', S.jm, 'POST', '/push', { endpoint: 'https://fcm.googleapis.com/x' });
+  const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const sent = [];
+  Object.assign(env, {
+    VAPID_PUBLIC: Buffer.from(await crypto.subtle.exportKey('raw', pair.publicKey)).toString('base64url'),
+    VAPID_PRIVATE: (await crypto.subtle.exportKey('jwk', pair.privateKey)).d,
+    PUSH_FETCH: async (url, init) => { sent.push({ url, init }); return { status: url.endsWith('gone') ? 410 : 201 }; },
+  });
+  const realNow = Date.now, wednesday = Date.parse('2026-12-23T10:00:00+02:00');
+  // השעון של השרת ביום חול, כדי שהבדיקה לא תיפול בשבת
+  const shift = wednesday - realNow(); Date.now = () => realNow() + shift;
+  try {
+    for (const w of [S.jm, S.jp]) w.token = await makeToken(env, w.id);
+    await hidden(S.jp, 'POST', '/push', { endpoint: 'https://fcm.googleapis.com/member' });
+    await fails(400, 'push_endpoint', S.jm, 'POST', '/push', { endpoint: 'https://evil.example/x' });
+    await ok(S.jm, 'POST', '/push', { endpoint: 'https://fcm.googleapis.com/mgr' });
+    const p = (await newPost(S.jp, S.J, 'תמונות מהשבת', true)).id;
+    await newImage(S.jp, p);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].url, 'https://fcm.googleapis.com/mgr');
+    assert.equal(sent[0].init.body, undefined);
+    const [, jwt, k] = sent[0].init.headers.Authorization.match(/^vapid t=([^,]+), k=(.+)$/);
+    assert.equal(k, env.VAPID_PUBLIC);
+    const [h, b, sig] = jwt.split('.');
+    assert.ok(await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pair.publicKey, Buffer.from(sig, 'base64url'), Buffer.from(h + '.' + b)));
+    assert.equal(JSON.parse(Buffer.from(b, 'base64url')).aud, 'https://fcm.googleapis.com');
+    await newImage(S.jp, p);
+    assert.equal(sent.length, 1, 'שתי התראות בתוך עשר דקות');
+    await ok(S.jm, 'POST', '/report', { type: 'post', id: p, reason: 'other' });
+    assert.equal(sent.length, 1);
+    await ok(S.jp, 'POST', '/report', { type: 'person', id: S.jm.id, c: S.J, reason: 'kids' });
+    assert.ok(!sent.slice(1).some(s => s.url.endsWith('/mgr')), 'דיווח על המנהל לא מתריע לו');
+    env.DB.raw.prepare('UPDATE push_subs SET last_sent=0').run();
+    await ok(S.jm, 'POST', '/push', { endpoint: 'https://fcm.googleapis.com/gone' });
+    await newImage(S.jp, p);
+    assert.equal(row(`SELECT COUNT(*) n FROM push_subs WHERE endpoint LIKE '%gone'`).n, 0, 'מכשיר שנעלם לא נמחק');
+    for (let i = 0; i < 7; i++) await ok(S.jm, 'POST', '/push', { endpoint: 'https://web.push.apple.com/d' + i });
+    assert.equal(row('SELECT COUNT(*) n FROM push_subs WHERE person_id=?', S.jm.id).n, 5);
+    await ok(S.jm, 'POST', '/push/off', { endpoint: 'https://web.push.apple.com/d6' });
+    await hidden(S.jp, 'POST', '/push', { endpoint: 'https://fcm.googleapis.com/member' });
+    // תקלה בשליחה לא מפילה את הפעולה
+    env.DB.raw.prepare('UPDATE push_subs SET last_sent=0').run();
+    env.PUSH_FETCH = async () => { throw new Error('x'); };
+    await newImage(S.jp, p);
+  } finally {
+    Date.now = realNow; delete env.VAPID_PUBLIC; delete env.VAPID_PRIVATE; delete env.PUSH_FETCH;
+  }
+});
+
+/* ---------- גל 0: מיגרציה ---------- */
+test('מיגרציה: המסד שבאוויר אחרי העדכון זהה למסד חדש', async () => {
+  const old = new DatabaseSync(':memory:');
+  old.exec(execFileSync('git', ['show', 'c6aefdd756:tools/pirgun-worker/schema.sql'], { cwd: new URL('..', import.meta.url), encoding: 'utf8' }));
+  old.exec(`INSERT INTO posts (id,community_id,author_id,text,status,created_at) VALUES ('a','c','u','x','visible',100),('b','c','u','y','visible',200);
+    INSERT INTO images (id,post_id,uploader_id,status,reviewed_at,created_at) VALUES ('i','a','u','visible',900,100);
+    INSERT INTO memberships (community_id,person_id,joined_at) VALUES ('c','u',1)`);
+  old.exec(readFileSync(new URL('../migrations/002-gal0.sql', import.meta.url), 'utf8'));
+  assert.deepEqual(old.prepare('SELECT id, published_at p FROM posts ORDER BY id').all().map(r => [r.id, r.p]), [['a', 900], ['b', 200]]);
+  assert.equal(old.prepare('SELECT welcomed w FROM memberships').get().w, 1);
+  const shape = (db) => db.prepare(`SELECT type, name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name`).all()
+    .map(o => [o.type, o.name, o.type === 'table' ? db.prepare(`PRAGMA table_info(${o.name})`).all().map(c => [c.name, c.type, c.notnull, c.dflt_value].join(':')).sort() : []]);
+  assert.deepEqual(shape(old), shape(makeD1().raw));
 });
 
 let failed = 0;
