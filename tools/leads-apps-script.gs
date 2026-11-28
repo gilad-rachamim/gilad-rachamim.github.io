@@ -703,7 +703,7 @@ function giftSeries_(dryRun) {
   if (!dryRun && isShabbatOrHoliday(new Date())) return [];
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
   var data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {};
-  for (var i = 1; i < data.length && sent.length < 25; i++) {
+  for (var i = 1; i < data.length && sent.length < SERIES_BUDGET; i++) {
     var r = data[i];
     if (!isGift_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']] || r[C['סטטוס']] !== 'מתנה') continue;
     var last = String(r[C['שלב בסדרה']] || ''), idx = -1;
@@ -894,7 +894,7 @@ function tooMany(who, max) {
 }
 // תקרה יומית למיילים להורים, כדי שהצפה של הטופס לא תגמור את מכסת ה-100 של Gmail
 var DAILY_CAP = 70;       // מיילים מיידיים לנרשמים ביום
-var SERIES_BUDGET = 25;   // השלמות + סדרות בריצה היומית
+var SERIES_BUDGET = 50;   // השלמות + סדרות בריצה היומית
 var SERIES_LEFT = 0;
 var PENDING = 'ממתין למייל';
 function takeSeries_() {
