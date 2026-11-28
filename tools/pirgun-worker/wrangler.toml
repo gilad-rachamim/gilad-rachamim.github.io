@@ -7,7 +7,10 @@
 #   npx wrangler secret put SESSION_SECRET     (מחרוזת אקראית ארוכה)
 #   npx wrangler secret put ADMIN_EMAILS       (המייל של נאמן הרשת – כסוד, כי המאגר ציבורי; רצוי שניים, בפסיק)
 #   npx wrangler secret put BACKUP_CONTACT     (לא חובה: אדם מחוץ לרשת, למקרה שאין מי שיבדוק דיווח)
+#   node make-vapid.mjs                       (לא חובה: התראות לטלפון למנהלים; פעם אחת)
 #   npx wrangler deploy
+# עדכון גל 0 למסד שבאוויר (פעם אחת, לפני deploy):
+#   npx wrangler d1 execute pirgun --remote --file migrations/002-gal0.sql
 # בדיקות: node tests/test-local.mjs   (בלי רשת ובלי חשבון)
 # הרצה מקומית: node tests/dev-server.mjs   (שרת + דף על המחשב בלבד)
 name = "pirgun"
