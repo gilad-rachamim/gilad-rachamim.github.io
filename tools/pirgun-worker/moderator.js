@@ -42,7 +42,7 @@ const BLOCKED_LINKS = /(chat\.whatsapp\.com|wa\.me|t\.me|telegram\.me|bit\.ly|ti
 function normalize(s) {
   return s.toLowerCase()
     .replace(/[֑-ׇ​-‏‪-‮]/g, '')
-    .replace(/(?<=(^|\s)\p{L})[.\-_*'"׳״](?=\p{L}([.\-_*'"׳״]|\s|$))/gu, '');
+    .replace(/(?<!\p{L})(?:\p{L}[.\-_*'"׳״]){2,}\p{L}(?!\p{L})/gu, (w) => w.replace(/[^\p{L}]/gu, ''));
 }
 // מילה שלמה, עם אות שימוש אחת לפניה (וה, ב, ל...)
 function hasWord(text, word) {

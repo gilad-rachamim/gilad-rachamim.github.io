@@ -729,7 +729,8 @@ async function decide(b, env, me) {
   const now = Date.now();
   if (type === 'report') {
     const r = await one(env, `SELECT * FROM reports WHERE id=? AND status='open'`, id) || nope();
-    const kids = r.reason === 'kids';
+    // כל דיווח פתוח על פגיעה בילד על אותו דבר קובע – אי אפשר לעקוף דרך דיווח אחר
+    const kids = !!(await one(env, `SELECT 1 x FROM reports WHERE target_type=? AND target_id=? AND status='open' AND reason='kids'`, r.target_type, r.target_id));
     if (r.target_owner === me.id || !(await mayReview(env, me, r.community_id, r.target_owner, kids))) nope();
     if (action !== 'remove' && action !== 'keep') bad('action');
     // דיווח על פגיעה בילד: מנהל קהילה יכול להסתיר, רק נאמן רשת סוגר
