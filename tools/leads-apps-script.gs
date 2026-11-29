@@ -869,6 +869,39 @@ function notifyOwner(row, dup) {
   push(line, 'טלפון ' + phone + (email ? ' · ' + email : ''));
 }
 
+// ---------- כל לידי המתנה עם טלפון, במייל אחד לגילעד (מריצים מהעורך) ----------
+// כפתור ווטסאפ עם פנייה ראשונה לכל ליד, וקובץ אנשי קשר (vcf) לייבוא בלחיצה. לא כותב לגיליון.
+function resendGiftLeads() {
+  var data = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues();
+  var tags = { 'roe': 'רואי חשבון', 'orchei-din': 'עורכי דין', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים' };
+  var seen = {}, cards = [], vcf = [], NL = String.fromCharCode(13, 10);
+  for (var i = data.length - 1; i > 0; i--) {
+    var r = data[i], source = String(r[C['מקור']]), digits = String(r[C['טלפון']]).replace(/[^0-9]/g, '');
+    if (!isGift_(source) || digits.length < 9) continue;
+    var key = digits.slice(-9);
+    if (seen[key]) continue;
+    seen[key] = 1;
+    var slug = giftSlug_(source), local = '0' + key, raw = String(r[C['שם']]).replace(/0[0-9]{8,9}/g, '').trim();
+    var name = !raw || raw === 'ללא שם' || /^[0-9]+$/.test(raw) ? '' : raw;
+    var shown = (name || local) + ' ליד ' + (tags[slug] || slug);
+    var when = r[C['תאריך']] instanceof Date ? Utilities.formatDate(r[C['תאריך']], CFG.TZ, 'dd/MM HH:mm') : String(r[C['תאריך']]);
+    cards.push('<div style="border:1px solid #ddd;border-radius:10px;padding:10px 12px;margin:10px 0"><b>' + (cards.length + 1) + '. ' + esc(shown) + '</b><br>' +
+      '<span style="color:#666;font-size:14px">' + local + ' · ' + esc(when) + '</span><br>' +
+      '<a href="' + waLink(local, waGiftFirst_(name, slug)) + '" style="display:inline-block;margin-top:8px;background:#128c7e;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">פתיחת ווטסאפ עם ההודעה</a></div>');
+    var v = shown.replace(/[;,]/g, ' '), mail = String(r[C['מייל']]).trim();
+    vcf.push(['BEGIN:VCARD', 'VERSION:3.0', 'N:;' + v + ';;;', 'FN:' + v, 'TEL;TYPE=CELL:+972' + key]
+      .concat(mail.indexOf('@') > 0 ? ['EMAIL:' + mail] : [], ['END:VCARD']).join(NL));
+  }
+  if (!cards.length) return 0;
+  var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px"><p><b>' + cards.length + ' לידים שביקשו מתנה והשאירו טלפון</b> (מהחדש לישן, בלי כפילויות).</p>' +
+    '<p><b>שמירה באנשי קשר:</b> פותחים את הקובץ המצורף lidim.vcf ומייבאים את כולם לחשבון Google. מי שכבר שמור יכול להופיע פעמיים, ואפשר למזג כפילויות.</p>' +
+    '<p><b>ווטסאפ:</b> הכפתור פותח את הצ׳אט עם הודעה מוכנה. עורכים אם רוצים ושולחים ביד. לחלקם כבר כתבת, אז כדאי להציץ בצ׳אט לפני השליחה, ולשלוח בהדרגה.</p>' + cards.join('') + '</div>';
+  MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: '🎁 לידי מתנה עם טלפון: ' + cards.length, htmlBody: html, body: toText(html), name: 'האתר – לידים',
+    attachments: [Utilities.newBlob('', 'text/vcard', 'lidim.vcf').setDataFromString(vcf.join(NL) + NL, 'UTF-8')] });
+  Logger.log('resendGiftLeads: ' + cards.length);
+  return cards.length;
+}
+
 // ---------- שבת וחג ----------
 // חגים תשפ"ז–תשפ"ח (יום טוב בלבד; ערב החג מ-13:00 ומוצאי החג עד 21:00 נספרים כחג)
 var HOLIDAYS = ['2027-04-22', '2027-04-28', '2027-06-11', '2027-10-02', '2027-10-03', '2027-10-11', '2027-10-16', '2027-10-23'];
