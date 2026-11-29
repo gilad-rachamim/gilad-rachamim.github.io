@@ -9,6 +9,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var root = $('tamlul');
   if (!root) return;
+  // באנדרואיד "רשמקול" בחלון הבחירה פותח הקלטה חדשה (התנהגות של המערכת), ולכן מסבירים איפה הקבצים.
+  if (/Android/i.test(navigator.userAgent) && $('tl-andr')) $('tl-andr').hidden = false;
   var fileIn = $('tl-file'), recBtn = $('tl-rec'), status = $('tl-status'), outBox = $('tl-out'), textEl = $('tl-text'), quotaEl = $('tl-quota');
 
   // ---------- מכסה ----------
@@ -318,14 +320,55 @@
     var b = this;
     navigator.clipboard.writeText(plain()).then(function () { b.textContent = 'הועתק ✓'; setTimeout(function () { b.textContent = 'להעתיק'; }, 2000); });
   });
+  // קובץ docx אמיתי (ZIP בלי דחיסה). קובץ HTML עם סיומת doc לא נפתח באפליקציות וורד בטלפון.
+  var DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  function crc32(u) {
+    var c = -1, i, k;
+    for (i = 0; i < u.length; i++) { c ^= u[i]; for (k = 0; k < 8; k++) c = (c >>> 1) ^ (0xEDB88320 & -(c & 1)); }
+    return (c ^ -1) >>> 0;
+  }
+  function zip(files) {
+    var enc = new TextEncoder(), parts = [], dir = [], off = 0, dirLen = 0;
+    function head(len) { var v = new DataView(new ArrayBuffer(len)); return { v: v, u: new Uint8Array(v.buffer) }; }
+    files.forEach(function (f) {
+      var name = enc.encode(f[0]), data = enc.encode(f[1]), crc = crc32(data);
+      var l = head(30), c = head(46);
+      l.v.setUint32(0, 0x04034b50, true); l.v.setUint16(4, 20, true); l.v.setUint16(12, 33, true);
+      l.v.setUint32(14, crc, true); l.v.setUint32(18, data.length, true); l.v.setUint32(22, data.length, true); l.v.setUint16(26, name.length, true);
+      c.v.setUint32(0, 0x02014b50, true); c.v.setUint16(4, 20, true); c.v.setUint16(6, 20, true); c.v.setUint16(14, 33, true);
+      c.v.setUint32(16, crc, true); c.v.setUint32(20, data.length, true); c.v.setUint32(24, data.length, true); c.v.setUint16(28, name.length, true); c.v.setUint32(42, off, true);
+      parts.push(l.u, name, data); dir.push(c.u, name);
+      off += 30 + name.length + data.length; dirLen += 46 + name.length;
+    });
+    var e = head(22);
+    e.v.setUint32(0, 0x06054b50, true); e.v.setUint16(8, files.length, true); e.v.setUint16(10, files.length, true); e.v.setUint32(12, dirLen, true); e.v.setUint32(16, off, true);
+    return new Blob(parts.concat(dir, [e.u]), { type: DOCX });
+  }
+  function xml(t) {
+    return String(t).replace(/[^\u0009\u000A\u000D -퟿-�\uD800-\uDFFF]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function para(t, size, bold, color) {
+    var rtl = /[֐-ࣿ]/.test(t);
+    var r = '<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' + (bold ? '<w:b/><w:bCs/>' : '') + (color ? '<w:color w:val="' + color + '"/>' : '') +
+      '<w:sz w:val="' + size + '"/><w:szCs w:val="' + size + '"/>' + (rtl ? '<w:rtl/>' : '') + '</w:rPr>';
+    return '<w:p><w:pPr>' + (rtl ? '<w:bidi/>' : '') + '<w:spacing w:after="160" w:line="300" w:lineRule="auto"/></w:pPr>' +
+      String(t).split('\n').map(function (line, i) { return '<w:r>' + r + (i ? '<w:br/>' : '') + '<w:t xml:space="preserve">' + xml(line) + '</w:t></w:r>'; }).join('') + '</w:p>';
+  }
+  function docx(title, paras, foot) {
+    var body = para(title, 36, true) + paras.map(function (t) { return para(t, 28); }).join('') + para(foot, 18, false, '888888');
+    return zip([
+      ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="' + DOCX + '.main+xml"/></Types>'],
+      ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ['word/document.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body +
+        '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/><w:bidi/></w:sectPr></w:body></w:document>']
+    ]);
+  }
   $('tl-word').addEventListener('click', function () {
     var title = $('tl-name').textContent;
-    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + title + '</title><style>body{direction:rtl;font-family:David,Arial;font-size:14pt;line-height:1.6}</style></head><body dir="rtl"><h1>' + title.replace(/</g, '&lt;') + '</h1>' +
-      Array.prototype.map.call(textEl.querySelectorAll('p'), function (p) { return '<p>' + p.textContent.replace(/</g, '&lt;') + '</p>'; }).join('') +
-      '<p style="color:#888;font-size:10pt">תומלל בכלי התמלול של הכלים של גילעד רחמים · hakelim.com/kelim/tamlul/</p></body></html>';
+    var paras = Array.prototype.map.call(textEl.querySelectorAll('p'), function (p) { return p.textContent; });
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['﻿', html], { type: 'application/msword' }));
-    a.download = title.replace(/[\\/:*?"<>|]/g, '') + ' - תמלול.doc';
+    a.href = URL.createObjectURL(docx(title, paras, 'תומלל בכלי התמלול של הכלים של גילעד רחמים · hakelim.com/kelim/tamlul/'));
+    a.download = title.replace(/[\/:*?"<>|]/g, '') + ' - תמלול.docx';
     document.body.appendChild(a); a.click(); a.remove();
     if (window.kelimEv) window.kelimEv('tamlul_export', { how: 'word' });
   });
