@@ -33,7 +33,11 @@
     // תוסף הכרום: כל לחיצה על "להוסיף לכרום" (קישור לחנות), עם המקום בדף שממנו לחצו.
     // הורדת אפליקציה (כרגע APK מהאתר; כשתעלה ל-Play הקישור יתחלף לחנות והאירוע יישאר): app_download{app, store}
     if (a.hasAttribute('data-app-dl')) { ev('app_download', { page: location.pathname, app: a.getAttribute('data-app-dl'), store: /play\.google\.com/.test(h) ? 'play' : 'apk' }); return; }
-    if (/chromewebstore\.google\.com/.test(h)) { ev('tosaf_store_click', { page: location.pathname, from: a.getAttribute('data-store') || '' }); return; }
+    if (/chromewebstore\.google\.com/.test(h)) {
+      ev('tosaf_store_click', { page: location.pathname, from: a.getAttribute('data-store') || '' });
+      if (document.body.getAttribute('data-tool') === 'machshev_chatima_tosaf' && window.toolUsed) window.toolUsed('', { how: 'store' });
+      return;
+    }
     if (/wa\.me|whatsapp/.test(h)) ev('whatsapp_click', where);
     else if (/t\.me\//.test(h)) ev('telegram_click', { page: location.pathname, bot: h.split('t.me/')[1].split('?')[0] });
     else if (h.indexOf('tel:') === 0) ev('phone_click', where);

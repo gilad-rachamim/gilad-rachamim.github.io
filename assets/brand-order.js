@@ -19,6 +19,7 @@
   }
   var src = ""; try { src = new URLSearchParams(location.search).get("utm_source") || ""; } catch (e) {}
   go.addEventListener("click", function () {
+    try { if (window.toolUsed) window.toolUsed("", { how: "order" }); } catch (e) {}
     try {
       if (window.gtag) window.gtag("event", "brand_order_click", {
         plan: ($("[data-o-plan]") || {}).value || "gift", tools: f.querySelectorAll("input[name=tool]:checked").length,

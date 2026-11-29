@@ -4,6 +4,8 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   function ev(name, extra) { try { if (window.kelimEv) window.kelimEv(name, extra || {}); } catch (e) { /* בלי מדידה */ } }
+  var sent = {};
+  function used(how) { if (sent[how] || !window.toolUsed) return; sent[how] = 1; window.toolUsed('', { how: how }); }
 
   // ---------- בחירת מכשיר ----------
   var chips = Array.prototype.slice.call(document.querySelectorAll('#yt-dev .chip'));
@@ -11,7 +13,7 @@
   function pick(dev, manual) {
     chips.forEach(function (c) { var on = c.getAttribute('data-dev') === dev; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     Object.keys(panes).forEach(function (k) { if (panes[k]) panes[k].hidden = k !== dev; });
-    if (manual) ev('yt_device', { device: dev });
+    if (manual) { ev('yt_device', { device: dev }); used('device'); }
   }
   chips.forEach(function (c) { c.addEventListener('click', function () { pick(c.getAttribute('data-dev'), true); }); });
   var ua = navigator.userAgent || '';
@@ -19,6 +21,10 @@
 
   var open = $('yt-open-android');
   if (open) open.addEventListener('click', function () { ev('yt_open_brave', { device: 'android' }); });
+  // הורדת Brave או פתיחת יוטיוב מתוך ההוראות = הכלי עשה את שלו
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.yt-dev a[href]')) used('open');
+  });
 
   // ---------- שליחה למייל ----------
   var f = $('yt-form'), res = $('yt-res');
@@ -40,7 +46,7 @@
     fetch(f.getAttribute('action'), { method: 'POST', body: fd, mode: 'no-cors', keepalive: true })
       .catch(function () { /* no-cors: אין תשובה לקרוא */ })
       .then(function () {
-        ev('yt_mail_sent', {});
+        ev('yt_mail_sent', {}); used('mail');
         f.outerHTML = '<div class="done" role="status">תודה, ' + name.replace(/[&<>"']/g, '') + '. ההוראות בדרך למייל. אם לא הגיעו תוך כמה דקות, בדקו בספאם.</div>';
         try { sessionStorage.setItem('yt_lead', '1'); } catch (e) {}
         setTimeout(function () { location.href = '/kelim/yutub-bli-pirsomot/toda/'; }, 900);
