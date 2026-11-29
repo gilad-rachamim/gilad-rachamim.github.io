@@ -131,9 +131,9 @@
       var main = t(x[1](z)), alt = x[3] ? ' <small>מג״א: ' + t(x[3](z)) + '</small>' : '';
       return '<tr' + (x[2] ? ' class="hl"' : '') + '><td>' + x[0] + alt + '</td><td class="t">' + main + '</td></tr>';
     }).join('');
-    res.innerHTML = '<h3>יום ' + DAYS[d.getDay()] + ', ' + hd + '</h3><p class="zm-st">' + where + '</p>' +
+    res.innerHTML = '<h2>יום ' + DAYS[d.getDay()] + ', ' + hd + '</h2><p class="zm-st">' + where + '</p>' +
       '<table class="zm-tbl">' + rows + '</table>' + exact(gl, d, ll, city) +
-      '<h3 style="margin-top:1.2rem">שבת' + (parsha ? ' ' + parsha : '') + '</h3>' +
+      '<h2 style="margin-top:1.2rem">שבת' + (parsha ? ' ' + parsha : '') + '</h2>' +
       '<div class="zm-shab"><div><b>' + t(candle) + '</b><span>הדלקת נרות, שישי<br>(' + mins + ' דק׳ לפני השקיעה)</span></div><div><b>' + t(havdala) + '</b><span>צאת השבת</span></div></div>';
     lastText = 'זמני היום – יום ' + DAYS[d.getDay()] + ', ' + hd + '\n' + where + '\n\n' +
       ZM.map(function (x) { return x[0] + ': ' + t(x[1](z)); }).join('\n') +
