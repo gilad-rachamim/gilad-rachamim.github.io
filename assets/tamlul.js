@@ -33,7 +33,7 @@
   showQuota();
 
   function say(t, busy) { status.hidden = false; status.innerHTML = (busy ? '<span class="spin" aria-hidden="true"></span> ' : '') + t; }
-  function fail(t) { say('⚠️ ' + t); fileIn.disabled = false; recBtn.disabled = false; }
+  function fail(t) { if (window.kelimEv) window.kelimEv('tamlul_fail', { why: String(t).slice(0, 80) }); say('⚠️ ' + t); fileIn.disabled = false; recBtn.disabled = false; }
 
   // ---------- אורך ההקלטה ----------
   function duration(blob) {
@@ -209,6 +209,7 @@
   var pending = null;
   function go(blob, name) {
     try { if (window.tlOnFile) window.tlOnFile(blob, name); } catch (e) {}
+    if (window.kelimEv) window.kelimEv('tamlul_file', { kb: Math.round(blob.size / 1024), type: blob.type || '' });
     var lang = $('tl-lang').value;
     fileIn.disabled = true; recBtn.disabled = true; outBox.hidden = true;
     var spk = spkOn();

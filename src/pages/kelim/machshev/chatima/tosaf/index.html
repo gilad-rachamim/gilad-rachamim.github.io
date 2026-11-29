@@ -27,10 +27,12 @@
   <p class="sub">אתרים, כתוביות ביוטיוב ו-PDF מתורגמים לעברית בלחיצה, והאתר ממשיך לעבוד. התוסף "הכלים של גילעד רחמים" מחבר את כל הכלים החינמיים של האתר לכרום, וכלי חדש שנוסף לאתר מופיע בו לבד. כל קובץ שבחרתם נפתח בכלי באותו דפדפן, והכול קורה בתוך המחשב שלכם.</p>
   <div class="actions">
     <a class="btn btn-gold" href="https://chromewebstore.google.com/detail/ckjmijllmaoooihonpedfajaofhbegfg?utm_source=hakelim&amp;utm_medium=tosaf_hero" target="_blank" rel="noopener" data-store="tosaf_hero">🧩 להוסיף לכרום – בחינם</a>
+    <button class="btn btn-line" type="button" id="ts-send" hidden>💻 בטלפון? לשלוח את הקישור למחשב</button>
     <a class="btn btn-line" href="#do-h">מה יש בתוסף</a>
   </div>
   <p class="muted" style="font-size:.92rem;margin:.6rem 0 0">❤ מיזם חסד של מיזם הכלים: בחינם, בלי פרסומות ובלי לאסוף מידע. מהחנות הרשמית של כרום.</p>
 </header>
+<script>(function(){var b=document.getElementById('ts-send');if(!b||!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return;b.hidden=false;b.addEventListener('click',function(){var u='https://hakelim.com/kelim/machshev/chatima/tosaf/',t='תוסף תרגום לכרום בחינם, להתקנה במחשב';function done(h){if(window.toolUsed)window.toolUsed('',{how:h})}function copy(){navigator.clipboard.writeText(u).then(function(){b.textContent='הקישור הועתק ✓ שלחו לעצמכם ופתחו במחשב';done('copy')},function(){b.textContent=u})}if(navigator.share)navigator.share({title:t,text:t,url:u}).then(function(){done('send')},function(e){if(e&&e.name!=='AbortError')copy()});else copy()})})();</script>
 <section class="k-sec" aria-labelledby="soon-h" style="border:2px solid var(--gold,#c9a227);border-radius:16px">
   <h2 id="soon-h">✅ חדש בתוסף (גרסה 3.12.1): קוד האימות מהטלפון נכנס לבד למחשב</h2>
   <p>סורקים QR פעם אחת עם אפליקציית מיזם הכלים לאנדרואיד, ומאז קוד שמגיע לטלפון (SMS, ווטסאפ או מייל) מופיע בכרום וממולא לבד. מוצפן מקצה לקצה, והשרת באמצע לא יכול לפתוח אותו. התוסף כבר מעודכן אצל כולם (מי שהתקין קיבל את זה לבד); הצד של הטלפון מגיע עם אפליקציית מיזם הכלים בגוגל פליי, שנמצאת עכשיו בתקופת הבדיקה של גוגל ותיפתח לכולם בתחילת דצמבר.</p>

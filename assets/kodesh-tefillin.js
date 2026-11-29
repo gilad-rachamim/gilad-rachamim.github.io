@@ -157,6 +157,15 @@
     $('tf-streak').textContent = s ? 'רצף: ' + s + (s === 1 ? ' יום' : ' ימים') + ' (שבתות, חגים וימי פטור לא שוברים את הרצף)' : 'כל יום שמסמנים נכנס לרצף. שבתות, חגים וימי פטור לא שוברים אותו.';
     lockCheck();
   }
+  // מדידה: מי שקורא את הסדר עצמו (15 שניות על המסך) משתמש בכלי, גם בלי ללחוץ על שום כפתור
+  (function () {
+    var sec = $('tefillin'); if (!sec || !window.IntersectionObserver) return;
+    var tm = 0, ob = new IntersectionObserver(function (es) {
+      clearTimeout(tm);
+      if (es[es.length - 1].isIntersecting) tm = setTimeout(function () { ob.disconnect(); used('read'); }, 15000);
+    }, { rootMargin: '0px 0px -30% 0px' });
+    ob.observe(sec);
+  })();
   $('tf-done').addEventListener('click', function () {
     var k = iso(new Date());
     if (st.done[k]) { delete st.done[k]; toast(''); } else { st.done[k] = t(new Date()); delete st.ptur[k]; used('done'); }
