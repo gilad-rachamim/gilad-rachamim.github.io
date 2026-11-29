@@ -17,6 +17,7 @@
 .ma-aside p{margin:.3rem 0}
 .ma-tip{border-radius:12px;border:1px dashed var(--gold);padding:.8rem;color:var(--cream)}
 .ma-details summary{cursor:pointer;padding:.6rem 0;color:var(--cream);min-height:2.6rem}
+#ma-tool caption{color:var(--cream);font-weight:700;padding:.4rem 0;text-align:start}
 .ma-actions{text-align:center;color:var(--body)}
 #ma-tool .ns-tbl th[scope=row]{font-weight:400;text-align:start;color:var(--body)}
 .seo-txt .ns-tbl{display:block;overflow-x:auto}
