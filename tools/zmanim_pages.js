@@ -40,7 +40,7 @@ const ROWS = [
 const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
 function table(c) {
   const z = Z(c, NOW);
-  return `<h3>יום ${DAYS[NOW.getDay()]}, ${new H.HDate(NOW).renderGematriya(true)} (${hdm(NOW)})</h3><p class="zm-st">${c[1]}, מרכז העיר</p><table class="zm-tbl">` +
+  return `<h2>יום ${DAYS[NOW.getDay()]}, ${new H.HDate(NOW).renderGematriya(true)} (${hdm(NOW)})</h2><p class="zm-st">${c[1]}, מרכז העיר</p><table class="zm-tbl">` +
     ROWS.map(r => `<tr${r[2] ? ' class="hl"' : ''}><td>${r[0]}${r[3] ? ' <small>מג״א: ' + t(r[3](z)) + '</small>' : ''}</td><td class="t">${t(r[1](z))}</td></tr>`).join('') + '</table>';
 }
 function year(c) {  // 365 הימים הבאים
