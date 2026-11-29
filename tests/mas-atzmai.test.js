@@ -70,3 +70,49 @@ for (const p of [60000, 100000, 144000, 200000, 400000, 800000]) {
   const x = m.calc({ profit: p, points: 2.25 }), mb = m.maxBenefit(p, 2.25);
   console.log(p, 'tax', Math.round(x.tax), 'ni', Math.round(x.ni), 'health', Math.round(x.health), 'net/m', Math.round(x.netAfterTax / 12), 'maxDep', Math.round(mb.pension), Math.round(mb.keren), 'save', Math.round(mb.saving));
 }
+
+// 14. שכיר ועצמאי, יישוב, תרומות, מקדמות
+let k2 = 0;
+function eq(a, b, tol, name) { k2++; assert.ok(Math.abs(a - b) <= tol, `${name}: ${a} != ${b}`); }
+// משכורת 120,000 תופסת את כל המדרגה המופחתת: העסק משלם 18% על הבסיס
+const s = m.calc({ profit: 60000, salary: 120000, points: 2.25 });
+const sb = 60000 / (1 + 0.52 * 0.1283);
+eq(s.niBase, sb, 0.5, 'base with salary');
+eq(s.ni + s.health, sb * 0.18, 0.5, 'biz ni with salary');
+eq(s.salaryNi + s.salaryHealth, 92436 * 0.0427 + (120000 - 92436) * 0.1217, 0.5, 'employee ni');
+const tAll = 120000 + 60000 - 0.52 * sb * 0.1283;
+eq(s.tax, 8412 + 5124 + (tAll - 120720) * 0.20 - 6534, 1, 'combined tax');
+eq(s.salaryTax, 8412 + (120000 - 84120) * 0.14 - 6534, 1, 'salary tax');
+eq(s.bizTax, s.tax - s.salaryTax, 0.01, 'biz tax');
+eq(s.bizTotal + s.salaryTotal, s.total, 0.01, 'split sums');
+// משכורת 40,000: נשארות 52,436 במדרגה המופחתת
+const s2 = m.calc({ profit: 100000, salary: 40000, points: 2.25 });
+const x2 = (100000 + 0.52 * 52436 * 0.0836) / 1.066716;
+eq(s2.niBase, x2, 0.5, 'partial low band');
+eq(s2.ni, 52436 * 0.0447 + (x2 - 52436) * 0.1283, 0.5, 'partial ni');
+// משכורת מעל התקרה: אין ביטוח לאומי על העסק; ושתי ההכנסות לא עוברות את התקרה
+eq(m.calc({ profit: 100000, salary: 700000 }).niBase, 0, 0.01, 'above cap');
+eq(m.calc({ profit: 500000, salary: 400000 }).niBase, 222920, 0.5, 'shared cap');
+// יישוב: 20% עד 267,840, לא יותר מהמס
+const y = m.calc({ profit: 400000, points: 2.25, settleRate: 0.2, settleCap: 267840 }), y0 = m.calc({ profit: 400000, points: 2.25 });
+eq(y0.tax - y.tax, 53568, 0.01, 'settlement');
+eq(m.calc({ profit: 90000, points: 2.25, settleRate: 0.2, settleCap: 267840 }).tax, 0, 0.01, 'no negative tax');
+// תרומות: מתחת ל-207 אין; 35%; תקרה 30% מההכנסה החייבת
+eq(m.calc({ profit: 200000, points: 2.25, donation: 200 }).donationCredit, 0, 0.01, 'don min');
+eq(m.calc({ profit: 200000, points: 2.25, donation: 1000 }).donationCredit, 350, 0.01, 'don');
+const big2 = m.calc({ profit: 400000, points: 2.25, donation: 200000 });
+eq(big2.donationCredit, 0.35 * 0.3 * big2.taxable, 0.5, 'don cap');
+// מקדמות
+const adv = m.calc({ profit: 200000, points: 2.25, advTax: 30000, advNi: 10000 });
+eq(adv.dueTax, adv.bizTax - 30000, 0.01, 'adv tax');
+eq(adv.dueNi, adv.ni + adv.health - 10000, 0.01, 'adv ni');
+// רציפות עם משכורת
+let pr = -1;
+for (let p = 1000; p <= 700000; p += 3000) { const z = m.calc({ profit: p, salary: 100000, points: 2.25 }); assert.ok(z.netAfterTax > pr, 'mono salary ' + p); pr = z.netAfterTax; }
+// יישובים: הקובץ תקין
+global.window = {}; require('../assets/kesef-mas-atzmai-yishuvim.js');
+const yl = window.MasAtzmaiYishuvim; assert.strictEqual(yl.length, 491);
+assert.deepStrictEqual(yl.find(r => r[0] === 'שדרות').slice(1), [20, 267840]);
+delete global.window;
+console.log('OK', k2, 'extra checks');
+console.log('EX', JSON.stringify([s.salaryTotal, s.bizTax, s.ni + s.health, s.bizTotal, s.net / 12].map(Math.round)));
