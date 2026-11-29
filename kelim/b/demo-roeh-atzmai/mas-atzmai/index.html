@@ -88,6 +88,15 @@
     <div class="field"><label for="ma-keren">קרן השתלמות <span class="ma-per">לשנה</span> (₪)</label><input id="ma-keren" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr"></div>
   </div>
   <div class="field"><label for="ma-revenue">מחזור: כל ההכנסות בלי מע״מ <span class="ma-per">לשנה</span> (לא חובה)</label><input id="ma-revenue" type="text" inputmode="decimal" autocomplete="off" dir="ltr" aria-describedby="ma-revenue-h"><small id="ma-revenue-h">כדי לחשב כמה לשים בצד מכל חשבונית.</small></div>
+  <details class="ma-details" id="ma-more"><summary>גם שכיר? גר ביישוב מזכה? תרמתם? שילמתם מקדמות?</summary>
+    <div class="field"><label for="ma-salary">משכורת ברוטו כשכיר <span class="ma-per">לשנה</span> (₪)</label><input id="ma-salary" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr"></div>
+    <div class="field"><label for="ma-yishuv">יישוב מזכה (הנחת יישובי ספר)</label><input id="ma-yishuv" type="text" list="ma-yishuv-list" autocomplete="off" placeholder="שם היישוב" aria-describedby="ma-yishuv-h"><datalist id="ma-yishuv-list"></datalist><small id="ma-yishuv-h"></small></div>
+    <div class="field"><label for="ma-don">תרומות עם אישור לפי סעיף 46 <span class="ma-per">לשנה</span> (₪)</label><input id="ma-don" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr"></div>
+    <div class="ns-grid2">
+      <div class="field"><label for="ma-adv-tax">מקדמות מס הכנסה ששולמו <span class="ma-per">לשנה</span> (₪)</label><input id="ma-adv-tax" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr"></div>
+      <div class="field"><label for="ma-adv-ni">מקדמות ביטוח לאומי ששולמו <span class="ma-per">לשנה</span> (₪)</label><input id="ma-adv-ni" type="text" inputmode="decimal" autocomplete="off" placeholder="0" dir="ltr"></div>
+    </div>
+  </details>
   <p id="ma-patur" class="ma-note" hidden>המחזור גבוה מתקרת עוסק פטור לשנת 2026 (122,833 ₪), ולכן צריך להיות עוסק מורשה.</p>
 
   <div id="ma-out" hidden>
@@ -104,14 +113,17 @@
         <tr><th scope="row">קרן השתלמות (נחסך לכם)</th><td id="ma-ks-y"></td><td id="ma-ks-m"></td></tr>
         <tr><th scope="row"><b>נטו ביד</b></th><td id="ma-net-y"></td><td id="ma-net-m"></td></tr>
         </tbody></table>
+    <p class="ma-note" id="ma-ni52"></p>
+    <div id="ma-split" hidden><table class="ns-tbl"><caption>שכיר ועצמאי: מה כבר ירד ומה נשאר (בשנה)</caption><tbody><tr><th scope="row">יורד בתלוש (הערכה)</th><td id="ma-s-slip"></td></tr><tr><th scope="row">מס הכנסה נוסף בגלל העסק</th><td id="ma-s-tax"></td></tr><tr><th scope="row">ביטוח לאומי ובריאות על העסק</th><td id="ma-s-ni"></td></tr><tr><th scope="row"><b>לשלם על העסק</b></th><td id="ma-s-biz"></td></tr></tbody></table></div>
+    <div id="ma-due" hidden><table class="ns-tbl"><caption>אחרי המקדמות: מה נשאר לשלם על העסק (בשנה)</caption><tbody><tr><th scope="row">מס הכנסה</th><td id="ma-due-tax"></td></tr><tr><th scope="row">ביטוח לאומי ובריאות</th><td id="ma-due-ni"></td></tr><tr><th scope="row"><b>ביחד</b></th><td id="ma-due-sum"></td></tr></tbody></table></div>
     <div class="ma-aside"><span>לשים בצד מכל חשבונית</span><b id="ma-aside"></b><p id="ma-aside-ex"></p><p id="ma-aside-m"></p></div>
     <p class="ma-tip" id="ma-tip"></p>
     <details class="ma-details"><summary>איך הגענו למספרים</summary>
-      <table class="ns-tbl"><tbody><tr><th scope="row">הכנסה חייבת במס</th><td id="ma-d-taxable"></td></tr><tr><th scope="row">מס לפני זיכויים</th><td id="ma-d-gross"></td></tr><tr><th scope="row">הנחה מנקודות זיכוי</th><td id="ma-d-points"></td></tr><tr><th scope="row">זיכוי על פנסיה</th><td id="ma-d-pcredit"></td></tr><tr><th scope="row">ניכוי פנסיה</th><td id="ma-d-pded"></td></tr><tr><th scope="row">ניכוי קרן השתלמות</th><td id="ma-d-ksded"></td></tr><tr><th scope="row">הכנסה לביטוח לאומי</th><td id="ma-d-nibase"></td></tr></tbody></table>
+      <table class="ns-tbl"><tbody><tr><th scope="row">הכנסה חייבת במס</th><td id="ma-d-taxable"></td></tr><tr><th scope="row">מס לפני זיכויים</th><td id="ma-d-gross"></td></tr><tr><th scope="row">הנחה מנקודות זיכוי</th><td id="ma-d-points"></td></tr><tr><th scope="row">זיכוי על פנסיה</th><td id="ma-d-pcredit"></td></tr><tr><th scope="row">ניכוי פנסיה</th><td id="ma-d-pded"></td></tr><tr><th scope="row">ניכוי קרן השתלמות</th><td id="ma-d-ksded"></td></tr><tr><th scope="row">זיכוי יישוב מזכה</th><td id="ma-d-settle"></td></tr><tr><th scope="row">זיכוי על תרומות</th><td id="ma-d-don"></td></tr><tr><th scope="row">ניכוי 52% מביטוח לאומי</th><td id="ma-d-nided"></td></tr><tr><th scope="row">הכנסה של העסק לביטוח לאומי</th><td id="ma-d-nibase"></td></tr></tbody></table>
     </details>
     <p class="ma-actions"><button type="button" class="btn btn-line btn-sm" id="ma-copy">להעתיק את התוצאה</button> <span id="ma-copied" role="status"></span></p>
   </div>
-  <p class="disclaimer">הערכה בלבד, למי שכל ההכנסה שלו מעסק, מגיל 18 ועד גיל פרישה. הסכום המדויק נקבע בשומה. זה לא ייעוץ מס.</p>
+  <p class="disclaimer">הערכה בלבד, לבעלי עסק, גם לצד משכורת, מגיל 18 ועד גיל פרישה. הסכום המדויק נקבע בשומה. זה לא ייעוץ מס.</p>
   
   
 </div>
@@ -120,8 +132,8 @@
 </main>
 
 
-<script src="/assets/kelim.js?v=fcd0e6ee" defer></script>
-<script src="/assets/kesef-mas-atzmai.js?v=ee9a71ae" defer></script><script src="/assets/kesef.js?v=27f16432" defer></script>
-<script src="/assets/brand.js?v=cf3982a8" defer></script>
+<script src="/assets/kelim.js?v=ead16d53" defer></script>
+<script src="/assets/kesef-mas-atzmai-yishuvim.js?v=9b288f96" defer></script><script src="/assets/kesef-mas-atzmai.js?v=ee9a71ae" defer></script><script src="/assets/kesef.js?v=27f16432" defer></script>
+<script src="/assets/brand.js?v=20261129" defer></script>
 </body>
 </html>
