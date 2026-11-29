@@ -1,7 +1,7 @@
 """מחולל דפי המתנה הקצרים /matana/<שם>/ ודפי התודה /matana/<שם>/toda/ (24.11.2026).
 קורא את tools/data/matana-pages.json וכותב ל-src/pages/matana/. אחר כך מריצים python build.py.
 דפים: noindex, בלי תפריט (meta bare), בלי מחירים בדף עצמו - מחירים רק בדף התודה, במיילים ובווטסאפ."""
-import json, html, pathlib, re
+import json, html, math, pathlib, re
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -23,8 +23,10 @@ def wa_gift(p, key):
     return wa(p[key])
 
 
-def meta(title, desc):
-    m = {"title": title, "description": desc, "noindex": True, "bare": True, "no_cta": True, "foot": FOOT}
+def meta(title, desc, head="", foot=""):
+    m = {"title": title, "description": desc, "noindex": True, "bare": True, "no_cta": True, "foot": FOOT + foot}
+    if head:
+        m["head"] = head
     return "<!--meta " + json.dumps(m, ensure_ascii=False) + " -->\n"
 
 
@@ -49,6 +51,62 @@ def pack(p):
     return f'<h2 class="mt-packh">🎁 {esc(head)}</h2><ul class="mt-pack">{cards}{more}</ul>\n'
 
 
+# 29.11.2026: מחשבון מנה קטן מעל הטופס, רק בדף esek (המודעה "כמה באמת עולה לכם מנה?") – ערך בדף עצמו לפני המייל.
+# אותו חישוב כמו assets/esek-tmchur.js: פחת 5%, יעד עלות חומרי גלם 30%, מע"מ 18%. החישוב החי ב-assets/matana-calc.js.
+CALC_EX = {"main": 12.4, "rest": 4.2, "pack": 0.8, "price": 58, "qty": 400}
+CALC_WASTE, CALC_TARGET, CALC_VAT = 5, 30, 18
+CALC_CSS = ("<style>.mt-calc{background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:12px;margin:0 0 .8rem}"
+            ".mt-calc h2{font-size:1.1rem;margin:0;color:var(--gold)}.mc-hint{margin:.15rem 0 .5rem;font-size:.86rem;color:var(--mut)}"
+            ".mc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:7px}.mc-row.two{grid-template-columns:repeat(2,minmax(0,1fr))}"
+            ".mc-row label{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;font-size:.8rem;line-height:1.2;color:var(--mut)}"
+            ".mc-row input{width:100%;min-height:46px;border-radius:10px;border:1px solid #4d6f69;background:#0e1a19;color:var(--ink);padding:0 8px;font:700 1.05rem system-ui;text-align:center}"
+            ".mc-row input:focus{outline:3px solid var(--gold);outline-offset:1px}"
+            ".mc-res{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:.5rem 0 0;text-align:center}"
+            ".mc-res p{margin:0;background:#0e1a19;border-radius:10px;padding:7px 6px;font-size:.82rem;color:var(--mut)}"
+            ".mc-res p[hidden]{display:none}.mc-res b{display:block;font-size:1.45rem;line-height:1.25;color:var(--ink)}"
+            ".mc-res .rec{background:var(--gold);color:#2a1f05}.mc-res .rec b{color:#2a1f05}"
+            ".mc-res .wide{grid-column:1/-1;font-size:.92rem;color:var(--ink)}.mc-res .wide b{display:inline;font-size:1.05rem}"
+            ".mc-small{margin:.4rem 0 .6rem;font-size:.76rem;color:var(--mut);text-align:center}"
+            ".mt-calc .mt-btn{min-height:48px;font-size:1rem}body.mc-typing .mt-dock{display:none}</style>")
+
+
+def calc_money(n):
+    v = round(n + 1e-9, 2)
+    return (f"{v:,.0f}" if v == int(v) else f"{v:,.2f}") + " ₪"
+
+
+def calc_box(s):
+    if s != "esek":
+        return ""
+    e = CALC_EX
+    cost = (e["main"] + e["rest"] + e["pack"]) * (1 + CALC_WASTE / 100)
+    sugg = math.ceil(cost / (CALC_TARGET / 100) * (1 + CALC_VAT / 100))
+    ex_cur = e["price"] / (1 + CALC_VAT / 100)
+    prof = ex_cur - cost
+    pct = round(cost / ex_cur * 100, 1)
+    month = round(prof * e["qty"])
+    month_rec = round((sugg / (1 + CALC_VAT / 100) - cost) * e["qty"])
+
+    def field(key, label):
+        return f'<label for="mc-{key}">{label}<input id="mc-{key}" type="text" inputmode="decimal" maxlength="8" autocomplete="off" value="{e[key]:g}"></label>'
+
+    return f"""<section class="mt-calc" id="mana" aria-labelledby="mc-h" data-waste="{CALC_WASTE}" data-target="{CALC_TARGET}" data-vat="{CALC_VAT}">
+<h2 id="mc-h">🧮 מחשבון מנה, ממש כאן</h2>
+<p class="mc-hint">לדוגמה: המבורגר. כתבו את המספרים שלכם בשקלים, והתוצאה מתעדכנת מיד.</p>
+<div class="mc-row">{field("main", "מרכיב עיקרי")}{field("rest", "שאר המרכיבים")}{field("pack", "אריזה")}</div>
+<div class="mc-row two">{field("price", "מחיר בתפריט, כולל מע&quot;מ")}{field("qty", "מנות בחודש")}</div>
+<div class="mc-res" aria-live="polite">
+<p>עלות המנה<b id="mc-cost">{calc_money(cost)}</b></p>
+<p class="rec">מחיר מומלץ בתפריט<b id="mc-sugg">{sugg} ₪</b></p>
+<p class="wide" id="mc-now">במחיר שלכם: רווח <b>{calc_money(prof)}</b> למנה, חומרי גלם <b>{pct:g}%</b></p>
+<p class="wide" id="mc-month">רווח בחודש: <b>{month:,} ₪</b>. במחיר המומלץ: <b>{month_rec:,} ₪</b></p>
+</div>
+<p class="mc-small">כולל {CALC_WASTE}% פחת ומע"מ {CALC_VAT}%, לפי יעד של {CALC_TARGET}% חומרי גלם. הרווח הוא לפני שכר, שכירות וחשמל.</p>
+<a class="mt-btn mt-gold" id="mc-cta" href="#form">למחשבון המלא ועוד 4 כלים, במייל</a>
+</section>
+"""
+
+
 def landing(p):
     """סבב 2 (24.11.2026): בטלפון הטופס במסך הראשון – תג, כותרת, שורת משנה, 3 נקודות, טופס; הוויזואל והשאר אחריו."""
     s = p["slug"]
@@ -64,10 +122,12 @@ def landing(p):
         vid = (f'<div class="mt-vid" data-src="/assets/promo/{pre}.mp4" data-poster="/assets/promo/{pre}.jpg"></div>\n'
                f'<a class="mt-btn mt-gold mt-vid-cta" href="#form" data-cta="video">{esc(p["btn_mail"])}</a>\n')
     note = f" {esc(p['note'])}" if p.get("note") else ""
-    return meta(p["title"], p["desc"]) + f"""<span class="mt-pill">🎁 מתנה חינם · מיזם חסד</span>
+    calc = calc_box(s)
+    extra = {"head": CALC_CSS, "foot": '<script src="/assets/matana-calc.js" defer></script>'} if calc else {}
+    return meta(p["title"], p["desc"], **extra) + f"""<span class="mt-pill">🎁 מתנה חינם · מיזם חסד</span>
 <h1 data-h="{hmap}">{esc(p['h1'])}</h1>
 <p class="mt-sub"{smap}>{esc(p['sub'])}</p>
-<ul class="mt-points mt-top">{top}</ul>
+{calc}<ul class="mt-points mt-top">{top}</ul>
 <form class="mt-form" id="form" action="{ENDPOINT}" method="POST" data-next="/matana/{s}/toda/" novalidate>
 <input type="hidden" name="מקור" value="מתנה: {s}">
 <input type="hidden" name="_page" value="">
