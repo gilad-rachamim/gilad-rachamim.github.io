@@ -32,6 +32,7 @@
 .sd-tip{font-size:.85rem;color:var(--muted,#a99c82);margin:8px 0}
 .sd-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
 .sd-row button,.sd-back,.sd-chips button,.sd-tpres button,.sd-shapes button,.sd-sizes button,.sd-pal button,.sd-tpls button{font:inherit;font-size:.88rem;padding:7px 10px;border-radius:10px;border:1px solid var(--sd-line);background:#1b1712;color:inherit;cursor:pointer}
+.sd-wh{display:inline-flex;align-items:center;gap:6px}
 .sd-row button.on{background:var(--sd-acc);color:#16130f;border-color:var(--sd-acc)}
 .sd-row button.danger{color:#ff8a80;border-color:#7a3a33}
 .sd-row input[type=number]{width:84px;font:inherit;padding:6px;border-radius:8px;border:1px solid var(--sd-line);background:#14110d;color:inherit}
