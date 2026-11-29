@@ -129,12 +129,19 @@
     w.document.open(); w.document.write(letterHtml()); w.document.close(); w.focus();
     setTimeout(function () { try { w.print(); } catch (e) {} }, 300); used('print');
   });
+  function withDocx(fn) {
+    if (window.kelimDocx) return fn();
+    var s = document.createElement('script'); s.src = '/assets/docx.js?v=1'; s.onload = fn; document.head.appendChild(s);
+  }
   $('ml-word').addEventListener('click', function () {
-    var blob = new Blob(['﻿' + letterHtml()], { type: 'application/msword' });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = type().n.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').slice(0, 60) + '.doc';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-    msg('✓ הקובץ ירד. פותחים ב-Word, משנים מה שרוצים ושומרים.'); used('word');
+    withDocx(function () {
+      var date = new Date().toLocaleDateString(st.lang === 'en' ? 'en-GB' : 'he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
+      var blocks = [{ t: date, align: 'end', after: 360 }].concat($('ml-body').value.split(/\n{2,}/).map(function (p) { return { t: p }; }));
+      var a = document.createElement('a'); a.href = URL.createObjectURL(window.kelimDocx(blocks, { rtl: st.lang !== 'en' }));
+      a.download = type().n.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').slice(0, 60) + '.docx';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      msg('✓ הקובץ ירד. פותחים ב-Word, משנים מה שרוצים ושומרים.'); used('word');
+    });
   });
   try { $('ml-to').value = localStorage.getItem(KEY + '-to') || ''; } catch (e) {}
   $('ml-to').addEventListener('input', function () { try { localStorage.setItem(KEY + '-to', $('ml-to').value); } catch (e) {} });
