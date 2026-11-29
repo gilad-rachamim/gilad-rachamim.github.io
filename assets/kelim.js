@@ -204,7 +204,11 @@
       var btn = form.querySelector('button[type=submit]');
       btn.disabled = true; btn.textContent = 'שולח…';
       if (kind === 'shipur') ev('tool_suggest', { tool: toolId });
-      else if (kind === 'hakdasha') ev('hakdasha_submit', { week: g('week') });
+      else if (kind === 'hakdasha') {
+        ev('hakdasha_submit', { week: g('week') });
+        // קמפיין ההקדשות (29.11.2026): הגשת הטופס = ליד במטא
+        try { if (window.fbq) window.fbq('track', 'Lead', { content_name: 'hakdasha' }); } catch (x) {}
+      }
       else ev(kind === 'tool' ? 'request_tool' : 'donate_click', kind === 'tool' ? { domain: g('domain'), use: g('use') } : { how: 'form', what: checks });
       var finish = function () {
         if (kind === 'hakdasha') { form.hidden = true; var pay = document.getElementById('hk-pay'); if (pay) { pay.hidden = false; pay.scrollIntoView({ block: 'start', behavior: 'smooth' }); pay.focus(); } return; }
