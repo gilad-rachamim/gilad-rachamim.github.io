@@ -377,13 +377,33 @@ function dailyNurture(dryRun) {
 // WA-1 ליד חדש · WA-2 עשרה ימים לפני (דיברנו/נקבע) · WA-3 שלושה ימים אחרי העוגן (דיברנו/נקבע) · WA-4 אחרי הברית (נערכה)
 function waMessage(code, r) {
   var first = String(r[C['שם']]).split(' ')[0], due = String(r[C['מועד לידה']] || '');
-  if (code === 'WA-1') return 'שלום ' + first + ', מזל טוב מראש! 🙂 אני גילעד. קיבלתם את המדריך? ' +
-    (/^\d{4}-\d{2}$/.test(due) ? 'ראיתי שהלידה בערך ב' + dueLabel(due) + ' – אשמח לשמוע איפה אתם ומה כבר מוכן' : due === 'born' ? 'ראיתי שהבן כבר נולד – מזל טוב! אשמח לשמוע איפה אתם' : 'אשמח לשמוע מתי הלידה צפויה ואיפה אתם') +
-    ', ונדבר על הברית בנחת. אני כאן לכל שאלה.';
+  if (code === 'WA-1') {
+    var src = String(r[C['מקור']] || '');
+    var ask = /זבד הבת/.test(src) ? 'מזל טוב! מתי זבד הבת?' : /פדיון הבן/.test(src) ? 'מזל טוב! מתי פדיון הבן?' :
+      due === 'born' ? 'מזל טוב! 🎉 מתי מועד הברית?' : 'מזל טוב מראש! יש כבר מועד משוער לברית?';
+    return 'שלום' + waFirst_(r[C['שם']]) + 'כאן גילעד, מוהל מוסמך 🙂 ' + ask + ' אני כאן לכל שאלה, ולכל מה שצריך.';
+  }
   if (code === 'WA-2') return 'שלום ' + first + ', מתקרבים 🙂 רק מזכיר: כשהבן ייוולד, כתבו לי "נולד!" עם תאריך ושעת הלידה (לפני/אחרי השקיעה), ואחר כך צילום של מכתב השחרור. מכאן אני איתכם. שתהיה לידה קלה!';
   if (code === 'WA-3') return 'שלום ' + first + ', מה שלומכם? אם הבן נולד – מזל טוב ענק! 🎉 שלחו לי תאריך, שעה וצילום מכתב השחרור ואגיד לכם מתי הברית. ואם עוד לא – שיהיה בשעה טובה, ואני כאן.';
   if (code === 'WA-4') return 'שלום ' + first + ', איך הנסיך? אם הכול רגוע – נהדר, ככה זה אמור להיות. אם משהו מטריד – צלמו ושלחו, אני בודק.' +
     (REVIEW_URL() ? ' ואם בא לכם לכתוב משפט ב-Google, זה עוזר להורים אחרים למצוא מוהל שמלווה: ' + REVIEW_URL() + '.' : '') + ' תודה שזכיתי 🙏';
+}
+// " דנה, " לפי השם הפרטי; בלי שם (דפי מתנה) – פסיק בלבד: "שלום, כאן..."
+function waFirst_(name) {
+  var n = String(name || '').trim();
+  return !n || n === 'ללא שם' ? ', ' : ' ' + n.split(/\s+/)[0] + ', ';
+}
+// פנייה ראשונה לליד ממתנה: מה ביקשו, וקישור ישיר
+var GIFT_WA = { 'roe': 'המתנות לרואי חשבון', 'orchei-din': 'המתנות לעורכי דין', 'esek': 'המתנות לבעלי עסקים',
+  'mohel-kurs': 'מפת הדרך "איך נהיים מוהל"', 'claude': '12 הפרומפטים ל-Claude', 'kelim': '10 הכלים החינמיים' };
+function waGiftFirst_(name, slug) {
+  var what = GIFT_WA[slug] || 'המתנה';
+  var path = slug === 'kelim' ? '/matana/kelim/asara/' : slug === 'claude' ? '/claude-kvutza/' :
+    MATANA[slug] && MATANA[slug].gifts[0] ? MATANA[slug].gifts[0][1] : '/kelim/';
+  return 'שלום' + waFirst_(name) + 'כאן גילעד מהכלים של גילעד רחמים 🙂\n' +
+    'השארת פרטים לקבלת ' + what + ', ורציתי לוודא שהגיע אליך למייל (לפעמים זה נופל לספאם).\n' +
+    'הנה גם קישור ישיר:\n' + CFG.SITE + path + '\n\n' +
+    'אני כאן לכל שאלה, ולכל מה שצריך.';
 }
 function waDue(r, today) {
   if (/^(כלים:|מתנה:)/.test(String(r[C['מקור']] || ''))) return '';
@@ -839,7 +859,7 @@ function notifyOwner(row, dup) {
   var name = row[C['שם']], phone = row[C['טלפון']], email = row[C['מייל']], due = row[C['מועד לידה']], city = row[C['עיר']], source = row[C['מקור']];
   var line = (/^מתנה:/.test(String(source)) ? '🎁 ליד ממתנה: ' : /^כלים: שיפור/.test(String(source)) ? '💡 הצעה לשיפור כלי: ' : /^כלים: משפחת הכלים/.test(String(source)) ? 'הצטרפות למשפחת הכלים: ' : dup ? 'ליד חוזר: ' : 'ליד חדש: ') + name + (city ? ' · ' + city : '') + (due ? ' · ' + dueLabel(due) : '');
   var body = line + '\nטלפון: ' + phone + '\nמייל: ' + email + '\nמקור: ' + source +
-    (phone ? '\n\nווטסאפ מוכן:\n' + waLink(phone, /^(כלים:|מתנה:)/.test(String(source)) ? 'שלום ' + String(name).split(' ')[0] + ', כאן גילעד מהכלים של גילעד רחמים. תודה שכתבת לי! ' : waMessage('WA-1', row)) : '') +
+    (phone ? '\n\nווטסאפ – פנייה ראשונה שלך:\n' + waLink(phone, isGift_(source) ? waGiftFirst_(name, giftSlug_(source)) : /^כלים:/.test(String(source)) ? 'שלום' + waFirst_(name) + 'כאן גילעד מהכלים של גילעד רחמים. תודה שכתבת לי! ' : waMessage('WA-1', row)) : '') +
     '\n\nהגיליון: ' + SpreadsheetApp.getActive().getUrl();
   // 29.11.2026: מייל מיידי גם על ליד ממתנה שהשאיר טלפון; כשל במייל לא מבטל את ה-push
   if (phone && !/^כלים:/.test(String(source))) {
