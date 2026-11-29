@@ -151,7 +151,7 @@ def draw_one(key, name, site, login=False, limited=False):
     im.save(OUT / f"{key}.jpg", quality=84, optimize=True)
 
 
-def draw_home(site):
+def draw_home(site, free="בחינם  ·  בלי הגבלה  ·  בלי הרשמה", right="בלי פרסומות · עובד בטלפון", out=None):
     title, sub, chips, path = HOMES[site]
     bg = SITES[site][1]
     W, H = 1200, 630
@@ -178,9 +178,9 @@ def draw_home(site):
     for c, w in zip(chips, widths):
         pill(d, x - w / 2, 330, c, cf, outline="#6d5d36", color=CREAM, pad=22, h=54)
         x -= w + gap
-    pill(d, W / 2, 418, "בחינם  ·  בלי הגבלה  ·  בלי הרשמה", font(FONT_BOLD, 38), fill=GOLD, color=DARK, h=68)
-    domain_bar(d, W, H, path, right="בלי פרסומות · עובד בטלפון")
-    im.save(ROOT / "assets" / f"og-{site}.jpg", quality=86, optimize=True)
+    pill(d, W / 2, 418, free, font(FONT_BOLD, 38), fill=GOLD, color=DARK, h=68)
+    domain_bar(d, W, H, path, right=right)
+    im.save(ROOT / "assets" / (out or f"og-{site}.jpg"), quality=86, optimize=True)
 
 
 def main():
@@ -189,6 +189,10 @@ def main():
         for site in HOMES:
             draw_home(site)
         print("home images:", len(HOMES))
+    if "--matana" in sys.argv:   # דפי המתנה מבקשים מייל, ולכן בתמונה שלהם אין טענת הרשמה (29.11.2026)
+        draw_home("kelim", free="בחינם  ·  בלי פרסומות", right="עובד בטלפון", out="og-matana.jpg")
+        print("matana image: 1")
+        return
     stamp = OUT / "names.json"   # שם שכבר צויר לכל קובץ: מציירים שוב רק כשהשם השתנה
     done = json.loads(stamp.read_text(encoding="utf-8")) if stamp.exists() and "--all" not in sys.argv else {}
     n = 0
