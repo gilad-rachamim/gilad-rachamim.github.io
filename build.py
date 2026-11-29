@@ -14,6 +14,21 @@ import html as html_lib
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src" / "pages"
 LAYOUT = (ROOT / "src" / "layout.html").read_text(encoding="utf-8")
+# כותרת ארוכה (29.11.2026): גוגל חותך אחרי כ-60 תווים. מעל 60 תווים הסיומת הארוכה מוחלפת ב"| הכלים",
+# ואם גם כך ארוך מדי – יורדת. הביטוי הראשי (תחילת הכותרת) לא משתנה. חל רק על <title>.
+TITLE_SUFFIXES = ("הכלים של גילעד רחמים", "מיזם הכלים של גילעד רחמים", "כלי קודש", "גילעד רחמים המוהל", "כלים ללימודים",
+                  "כלים לכסף", "כלים למשפחה ולבית", "כלים לעסק קטן", "נפש ויום-יום")
+
+
+def short_title(title):
+    if len(title) <= 60 or " | " not in title:
+        return title
+    base, suffix = title.rsplit(" | ", 1)
+    if suffix not in TITLE_SUFFIXES:
+        return title
+    return base + " | הכלים" if len(base) + len(" | הכלים") <= 60 else base
+
+
 # תת-אתרים של "הכלים של גילעד רחמים" (meta "site"): תבנית משותפת, ניווט, צבעים ופוטר משלהם.
 # דף בלי "site" = אתר המוהל, בדיוק כמו קודם.
 LAYOUT_KELIM = (ROOT / "src" / "layout-kelim.html").read_text(encoding="utf-8")
@@ -853,6 +868,92 @@ def insert_demo(content, blk):
     i = content.find("</header>")
     return content[: i + 9] + blk + content[i + 9:] if i >= 0 else blk + content
 
+# "עוד באותו נושא" (29.11.2026): בכל קבוצה (שפה + תחום עליון) הדפים מסודרים לפי כתובת, וכל דף מקשר ל-10 הבאים אחריו
+# במעגל. כך כל דף ציבורי מקבל לפחות 10 קישורים נכנסים, ורובם מאחים באותה תיקייה.
+RELATED_N = 10
+RELATED_HEAD = {"ru": "Ещё по этой теме", "en": "More on this topic"}
+_RELATED = None
+
+def _related_index():
+    groups, small = {}, {}
+    for f in sorted(SRC.rglob("index.html"), key=lambda p: p.parent.relative_to(SRC).as_posix()):
+        m = re.search(r"<!--meta\s*(\{.*?\})\s*-->", f.read_text(encoding="utf-8"), re.S)
+        if not m:
+            continue
+        meta = json.loads(m.group(1))
+        rel = f.parent.relative_to(SRC).as_posix()
+        u = "/" if rel == "." else f"/{rel}/"
+        if meta.get("noindex") or meta.get("bare") or meta.get("no_related") or u.startswith("/matana/") or u.endswith("/toda/"):
+            continue
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", f.read_text(encoding="utf-8"), re.S)
+        name = html_lib.unescape(re.sub(r"<[^>]+>", " ", h1.group(1))) if h1 else ""
+        name = re.sub(r"\s+", " ", name).strip()
+        if not name or len(name) > 60 or "{{" in name:
+            name = re.split(r"\s[–—|]\s|:\s|\s\|\s", meta["title"])[0].strip()
+        seg = rel.split("/")[0]
+        groups.setdefault((meta.get("lang", ""), seg), []).append((u, name))
+    # קבוצה קטנה מ-RELATED_N+1 לא יכולה לתת 10 קישורים: מצטרפת לקבוצה אחת לאותה שפה
+    out, rest = [], {}
+    for (lang, seg), rows in groups.items():
+        (out.append((lang, rows)) if len(rows) > RELATED_N else rest.setdefault(lang, []).extend(rows))
+    for lang, rows in rest.items():
+        big = [g for g in out if g[0] == lang]
+        if len(rows) > RELATED_N or not big:
+            out.append((lang, rows))
+        else:
+            max(big, key=lambda g: len(g[1]))[1].extend(rows)
+    idx = {}
+    for lang, rows in out:
+        n = len(rows)
+        for i, (u, _) in enumerate(rows):
+            idx[u] = [rows[(i + k) % n] for k in range(1, min(RELATED_N, n - 1) + 1)]
+    return idx
+
+def related_block(meta, url):
+    global _RELATED
+    if _RELATED is None:
+        _RELATED = _related_index()
+    rows = _RELATED.get(url.replace(BASE, ""))
+    if not rows:
+        return ""
+    head = RELATED_HEAD.get(str(meta.get("lang", ""))[:2], "עוד באותו נושא")
+    lis = "".join(f'<li><a href="{u}">{html_lib.escape(n, quote=False)}</a></li>' for u, n in rows)
+    return ('<style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}'
+            '.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style>'
+            f'<nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">{head}</h2><ul>{lis}</ul></nav>')
+
+# סרטוני יוטיוב קלים בדף (29.11.2026): tools/video_embeds.json (מפתח = כתובת הדף). הנגן נטען רק בלחיצה (assets/yt.js).
+EMBEDS_FILE = ROOT / "tools" / "video_embeds.json"
+EMBEDS = json.loads(EMBEDS_FILE.read_text(encoding="utf-8")) if EMBEDS_FILE.exists() else {}
+
+def yt_embed_block(meta, url):
+    v = EMBEDS.get(url.replace(BASE, ""))
+    if not v or meta.get("lang"):
+        return "", ""
+    e = html_lib.escape
+    vid, title, short = v["id"], v["title"], v.get("short")
+    w, h = (360, 640) if short else (640, 360)
+    blk = (
+        '<style>.yv-sec{text-align:center}.yv-sec .yt{position:relative;margin:.6rem auto 0;max-width:36rem;aspect-ratio:16/9;border-radius:1rem;overflow:hidden;background:#000}'
+        '.yv-sec .yt[data-v=short]{max-width:17rem;aspect-ratio:9/16}.yv-sec .yt img,.yv-sec .yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}'
+        '.yv-sec .yt-play{position:absolute;inset:0;width:100%;padding:0;border:0;background:none;cursor:pointer}'
+        '.yv-sec .yt-play span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#c4001a;color:#fff;border-radius:2rem;padding:.7rem 1.3rem;font-weight:800}</style>'
+        f'<section class="k-sec yv-sec no-print" aria-labelledby="yv-h"><h2 id="yv-h">🎬 {e(title)}</h2>'
+        f'<div class="yt"{" data-v=short" if short else ""} data-id="{vid}" data-title="{e(title)}"><button type="button" class="yt-play" aria-label="הפעלת הסרטון: {e(title)}">'
+        f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"><span aria-hidden="true">▶ לצפייה</span></button></div></section>')
+    ld = json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": title, "description": meta["description"],
+                     "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"], "uploadDate": v["upload"] + "T12:00:00+02:00",
+                     "duration": f'PT{v["duration"]}S', "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "inLanguage": "he"}, ensure_ascii=False)
+    return blk, f'<script type="application/ld+json">{ld}</script>'
+
+def insert_before_text(content, blk):
+    if not blk:
+        return content
+    if "<!--seo-txt-->" in content:
+        return content.replace("<!--seo-txt-->", blk + "<!--seo-txt-->", 1)
+    i = content.find("</header>")
+    return content[: i + 9] + blk + content[i + 9:] if i >= 0 else blk + content
+
 # מדריכי וידאו (25.11.2026): אזור מדריך מעוצב בכל דף כלי שיש לו סרטון ביוטיוב. הנתונים ב-tools/madrichim.json (מפתח = tool),
 # הבלוק נכנס אחרי ה-header הראשון (או במקום <!--madrich-->), והנגן נטען רק בלחיצה (assets/madrich.js).
 MADRICHIM_FILE = ROOT / "tools" / "madrichim.json"
@@ -1263,6 +1364,9 @@ for path in sorted(SRC.rglob("*.html")):
     mdr_blk, mdr_ld, mdr_head = madrich_block(meta, url) if site else ("", "", "")
     content = insert_madrich(content, mdr_blk)
     content, mdr_list = madrich_hub(content)
+    yv_blk, yv_ld = yt_embed_block(meta, url) if site else ("", "")
+    content = insert_before_text(content, yv_blk)
+    content += related_block(meta, url)
     og_own = "og/" + url_path.strip("/").replace("/", "-") + ".jpg"
     og_default = og_own + "?v=4" if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
     # דפי המתנה (29.11.2026): הקישור נשלח בווטסאפ, ולכן צריך תמונת שיתוף של מיזם הכלים (חוץ מדפי המוהל)
@@ -1278,7 +1382,7 @@ for path in sorted(SRC.rglob("*.html")):
         lead = ("בחינם, " + free[0] + " ו" + free[1] if len(free) == 2 else "בחינם ו" + free[0] if free else "בחינם") + ". "
         og_desc = lead + re.sub(r"^בחינם[,.]?\s*", "", og_desc)
     rep = {
-        "title": meta["title"],
+        "title": short_title(meta["title"]),
         "og_description": og_desc,
         "description": meta["description"],
         "url": url,
@@ -1287,7 +1391,7 @@ for path in sorted(SRC.rglob("*.html")):
         "og_title": meta.get("og_title", meta["title"]),
         "og_image": meta.get("og_image", og_default),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
-        "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
+        "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
         "body_class": meta.get("body_class", ""),
         "sprite": SPRITE,
         "wa": WA,
