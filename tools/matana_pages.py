@@ -326,7 +326,7 @@ TZ_CODES = ["tz-s1", "tz-s2", "tz-v1", "tz-v2", "tz-m1", "tz-m2", "tz-m3"]
 def go(code):
     """קישור מעקב קצר /go/tz-*/: מעביר לדף קורס המוהלים עם utm, כדי למדוד מה הביא כל פרסום (דוח: tzadokReport)."""
     t = f"/matana/mohel-kurs/?utm_source=tzadok&utm_medium=share&utm_campaign={code}"
-    m = {"title": "מעבר לדף", "description": "מעבר לדף קורס המוהלים.", "noindex": True, "bare": True, "no_cta": True,
+    m = {"title": "איך נהיים מוהל: מפת הדרך", "description": "מפת הדרך למי שרוצה להיות מוהל, מגילעד רחמים אביעד.", "noindex": True, "bare": True, "no_cta": True,
          "head": f'<meta http-equiv="refresh" content="0; url={t}"><script>location.replace("{t}")</script>'}
     return "<!--meta " + json.dumps(m, ensure_ascii=False) + " -->" + chr(10) + f'<p class="mt-center"><a href="{t}">להמשך לחצו כאן</a></p>' + chr(10)
 
