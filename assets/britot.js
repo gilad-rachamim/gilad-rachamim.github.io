@@ -234,9 +234,16 @@
     var csv = [COLS.map(function (c) { return c[0]; }).join(',')].concat(rowsAsc().map(function (b) { return COLS.map(function (c) { return q(cell(b, c)); }).join(','); })).join('\r\n');
     download(x('fnCsv', 'בריתות-') + stamp() + '.csv', 'text/csv;charset=utf-8', '﻿' + csv); ev('britot_export', { how: 'excel' });
   });
+  function withDocx(fn) {
+    if (window.kelimDocx) return fn();
+    var s = document.createElement('script'); s.src = '/assets/docx.js?v=1'; s.onload = fn; document.head.appendChild(s);
+  }
   $('bt-doc').addEventListener('click', function () {
-    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:landscape}body{direction:' + (S ? 'ltr' : 'rtl') + '}</style></head><body dir="' + (S ? 'ltr' : 'rtl') + '"><h2 style="font-family:Arial">' + x('title', 'יומן הבריתות שלי') + '</h2>' + table() + '</body></html>';
-    download(x('fnCsv', 'בריתות-') + stamp() + '.doc', 'application/msword', '﻿' + html); ev('britot_export', { how: 'word' });
+    withDocx(function () {
+      var rows = [COLS.map(function (c) { return c[0]; })].concat(rowsAsc().map(function (b) { return COLS.map(function (c) { return cell(b, c); }); }));
+      var blob = window.kelimDocx([{ t: x('title', 'יומן הבריתות שלי'), size: 34, bold: true }, { rows: rows }], { rtl: !S, landscape: true });
+      download(x('fnCsv', 'בריתות-') + stamp() + '.docx', blob.type, blob); ev('britot_export', { how: 'word' });
+    });
   });
   $('bt-print').addEventListener('click', function () {
     $('bt-printarea').innerHTML = '<h2>' + x('title', 'יומן הבריתות שלי') + '</h2>' + table();
