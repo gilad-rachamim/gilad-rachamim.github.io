@@ -1167,6 +1167,7 @@ function catchUp_() {
 // סיכום יומי לגילעד: כל הלידים לפי מקור (כולל אלה בלי טלפון, שאין עליהם מייל מיידי)
 function ownerDigest_() {
   var props = PropertiesService.getScriptProperties(), now = new Date();
+  if (props.getProperty('digest-day') === today_()) return;   // פעם אחת ביום, גם כשיש שתי ריצות
   var since = Number(props.getProperty('digest-last')) || now.getTime() - 3 * 864e5;   // ריצה ראשונה: כולל שבת
   var data = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues(), by = {}, total = 0, wait = 0;
   for (var i = 1; i < data.length; i++) {
@@ -1180,6 +1181,7 @@ function ownerDigest_() {
     '\n\nעדיין ממתינים למייל: ' + wait + '\n\nהגיליון: ' + SpreadsheetApp.getActive().getUrl();
   MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: 'סיכום לידים: ' + total + ' חדשים, ' + wait + ' ממתינים', body: body, name: 'האתר – לידים' });
   props.setProperty('digest-last', String(now.getTime()));
+  props.setProperty('digest-day', today_());
 }
 function underDailyCap() {
   var lock = LockService.getScriptLock(), props = PropertiesService.getScriptProperties();
