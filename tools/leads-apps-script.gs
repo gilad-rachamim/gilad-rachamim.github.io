@@ -288,7 +288,9 @@ function sendPidyonEmail(name, email) {
   var html = wrapHtml(inner, '');
   deliver_({ to: email, subject: 'מזל טוב! ההודעה לפדיון הבן מוכנה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
 }
-function unsubLink(token) { return ScriptApp.getService().getUrl() + '?u=' + token; }
+// כתובת קבועה: בהרצה מהעורך getUrl() מחזיר /dev, שעובד רק לבעל הסקריפט
+var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec';
+function unsubLink(token) { return WEBAPP_URL + '?u=' + token; }
 
 // ---------- חודש הלידה ותוכנית השליחה ----------
 var HE_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
