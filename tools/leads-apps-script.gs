@@ -135,7 +135,7 @@ function bakashaMail(p) {
 // ---------- הסרה / בדיקה ----------
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha');
+  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api');
   if (p.u) {
     var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
     var data = sh.getDataRange().getValues();
@@ -958,11 +958,11 @@ var SENDER_BUDGET = 150;  // אותה ריצה כשהשליחה דרך Sender
 var SERIES_LEFT = 0;
 var SERIES_START = 0;
 // עוצרים לפני מגבלת 6 הדקות של Apps Script; השאר יוצאים בריצה הבאה
-function seriesCap_() { return useSender_() ? SENDER_BUDGET : SERIES_BUDGET; }
+function seriesCap_() { return useGmailApi_() ? apiCap_() : useSender_() ? SENDER_BUDGET : SERIES_BUDGET; }
 var PENDING = 'ממתין למייל';
 function takeSeries_() {
   if (SERIES_START && Date.now() - SERIES_START > 270000) return false;
-  if (SERIES_LEFT <= 0 || (!useSender_() && MailApp.getRemainingDailyQuota() <= 5)) return false;
+  if (SERIES_LEFT <= 0 || (!useGmailApi_() && !useSender_() && MailApp.getRemainingDailyQuota() <= 5)) return false;
   SERIES_LEFT--; return true;
 }
 // ---------- שליחת הסדרות וההשלמות דרך Sender (כבוי עד SENDER_ON=1) ----------
@@ -972,7 +972,7 @@ var SENDER_FROM = 'gilad@hakelim.com';   // תשובות מגיעות לגילע
 var SERIES_RUN = false;                  // true רק בזמן הריצה היומית
 var SENDER_FAILED = false;
 function useSender_() {
-  if (!SERIES_RUN || SENDER_FAILED) return false;
+  if (!SERIES_RUN || SENDER_FAILED || useGmailApi_()) return false;
   var p = PropertiesService.getScriptProperties();
   return p.getProperty('SENDER_ON') === '1' && !!p.getProperty('SENDER_TOKEN');
 }
@@ -989,7 +989,70 @@ function senderSend_(m) {
   if (code < 200 || code > 299 || (j && j.success === false)) throw new Error('Sender ' + code + ' ' + body.slice(0, 200));
   return body;
 }
+// ---------- שליחת הסדרות וההשלמות דרך Gmail API (30.11.2026) ----------
+// לא נספר במכסת MailApp (100 ביום). דורש את השירות Gmail API בפרויקט. כיבוי: Script property GMAIL_API_ON = 0
+// חימום: ביום השליחה הראשון 50, ועולה בהדרגה. תקלה -> חוזרים לדרך הרגילה באותה ריצה
+var GMAIL_RAMP = [50, 80, 120, 160, 200, 250];
+var GMAIL_FAILED = false;
+function useGmailApi_() {
+  if (!SERIES_RUN || GMAIL_FAILED || typeof Gmail === 'undefined') return false;
+  return PropertiesService.getScriptProperties().getProperty('GMAIL_API_ON') !== '0';
+}
+function today_() { return Utilities.formatDate(new Date(), CFG.TZ, 'yyyy-MM-dd'); }
+function apiCap_() {
+  var p = PropertiesService.getScriptProperties(), days = Number(p.getProperty('gmail-api-days') || 0);
+  if (p.getProperty('gmail-api-last') === today_()) days--;       // היום כבר נספר
+  return GMAIL_RAMP[Math.max(0, Math.min(days, GMAIL_RAMP.length - 1))];
+}
+function countApiDay_() {
+  var p = PropertiesService.getScriptProperties(), d = today_();
+  if (p.getProperty('gmail-api-last') === d) return;
+  p.setProperty('gmail-api-days', String(Number(p.getProperty('gmail-api-days') || 0) + 1));
+  p.setProperty('gmail-api-last', d);
+}
+function oneLine_(v) { return String(v || '').replace(/[\r\n]+/g, ' ').trim(); }
+// כותרת בעברית: מילים מקודדות קצרות, בלי לחתוך אימוג'י באמצע
+function mimeWord_(v) {
+  var chars = oneLine_(v).match(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || [], out = [];
+  for (var i = 0; i < chars.length; i += 10) out.push('=?UTF-8?B?' + Utilities.base64Encode(chars.slice(i, i + 10).join(''), Utilities.Charset.UTF_8) + '?=');
+  return out.join('\r\n ');
+}
+function mimePart_(type, content) {
+  return ['Content-Type: ' + type + '; charset=UTF-8', 'Content-Transfer-Encoding: base64', '',
+    Utilities.base64Encode(String(content || ''), Utilities.Charset.UTF_8).replace(/.{76}/g, '$&\r\n')].join('\r\n');
+}
+function buildMime_(m) {
+  var b = 'kelim-' + Utilities.getUuid(), unsub = String(m.htmlBody).match(/href="(https:[^"]+\?u=[^"]+)"/);
+  var head = ['From: ' + mimeWord_(m.name || CFG.OWNER_NAME) + '\r\n <' + CFG.OWNER_EMAIL + '>', 'To: ' + oneLine_(m.to),
+    'Reply-To: ' + oneLine_(m.replyTo || CFG.OWNER_EMAIL), 'Subject: ' + mimeWord_(m.subject), 'MIME-Version: 1.0'];
+  if (unsub) head.push('List-Unsubscribe:\r\n <' + unsub[1] + '>');
+  head.push('Content-Type: multipart/alternative;\r\n boundary="' + b + '"');
+  return head.join('\r\n') + '\r\n\r\n--' + b + '\r\n' + mimePart_('text/plain', m.body) +
+    '\r\n--' + b + '\r\n' + mimePart_('text/html', m.htmlBody) + '\r\n--' + b + '--\r\n';
+}
+function gmailApiSend_(m) {
+  return Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(buildMime_(m), Utilities.Charset.UTF_8) }, 'me');
+}
+// בדיקה מהעורך (גם מבקשת את ההרשאה): המייל הראשון בסדרה, לגילעד בלבד. לא נוגע בגיליון
+function testGmailApi() {
+  var before = MailApp.getRemainingDailyQuota();
+  var html = wrapHtml(mailBody('E1').replace(/\{שם\}/g, 'גילעד'), unsubLink('test'));
+  var res = gmailApiSend_({ to: CFG.OWNER_EMAIL, subject: SUBJECTS['E1'], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME });
+  var line = 'testGmailApi id=' + res.id + ' before=' + before + ' after=' + MailApp.getRemainingDailyQuota();
+  Logger.log(line);
+  return line;
+}
 function deliver_(m) {
+  if (useGmailApi_()) {
+    try { gmailApiSend_(m); countApiDay_(); return; }
+    catch (eG) {
+      if (/invalid (to|recipient)/i.test(String(eG))) throw eG;   // כתובת פסולה: רק השורה הזו נכשלת
+      GMAIL_FAILED = true;
+      SERIES_LEFT = Math.min(SERIES_LEFT, SERIES_BUDGET);
+      log('Gmail API נכשל, ממשיכים בדרך הרגילה: ' + eG);
+      if (!useSender_() && MailApp.getRemainingDailyQuota() <= 5) throw eG;
+    }
+  }
   if (useSender_()) {
     try { senderSend_(m); return; }
     catch (e) {
@@ -1059,7 +1122,7 @@ function catchUp_() {
       sent.push((i + 1) + ':late');
     } catch (err) {
       log('השלמה, שורה ' + (i + 1) + ': ' + err);
-      if (!useSender_() && MailApp.getRemainingDailyQuota() < 1) break;
+      if (!useGmailApi_() && !useSender_() && MailApp.getRemainingDailyQuota() < 1) break;
       done = 'מייל נכשל';
     }
     sh.getRange(i + 1, C['הערות'] + 1).setValue(note.replace(PENDING, done));
