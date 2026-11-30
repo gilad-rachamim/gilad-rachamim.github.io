@@ -131,7 +131,7 @@ function bakashaMail(p) {
 // ---------- הסרה / בדיקה ----------
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api');
+  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2');
   if (p.u) {
     var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
     var data = sh.getDataRange().getValues();
@@ -393,17 +393,20 @@ function waFirst_(name) {
   var n = String(name || '').trim();
   return !n || n === 'ללא שם' ? ', ' : ' ' + n.split(/\s+/)[0] + ', ';
 }
-// פנייה ראשונה לליד ממתנה: מה ביקשו, וקישור ישיר
+// פנייה ראשונה לליד ממתנה (30.11.2026): בלי קישור, רק שואלים אם המייל הגיע
 var GIFT_WA = { 'roe': 'המתנות לרואי חשבון', 'orchei-din': 'המתנות לעורכי דין', 'esek': 'המתנות לבעלי עסקים',
   'mohel-kurs': 'מפת הדרך "איך נהיים מוהל"', 'claude': '12 הפרומפטים ל-Claude', 'kelim': '10 הכלים החינמיים' };
 function waGiftFirst_(name, slug) {
-  var what = GIFT_WA[slug] || 'המתנה';
-  var path = slug === 'kelim' ? '/matana/kelim/asara/' : slug === 'claude' ? '/claude-kvutza/' :
-    MATANA[slug] && MATANA[slug].gifts[0] ? MATANA[slug].gifts[0][1] : '/kelim/';
   return 'שלום' + waFirst_(name) + 'כאן גילעד מהכלים של גילעד רחמים 🙂\n' +
-    'השארת פרטים לקבלת ' + what + ', ורציתי לוודא שהגיע אליך למייל (לפעמים זה נופל לספאם).\n' +
-    'הנה גם קישור ישיר:\n' + CFG.SITE + path + '\n\n' +
-    'אני כאן לכל שאלה, ולכל מה שצריך.';
+    'השארת פרטים לקבלת ' + (GIFT_WA[slug] || 'המתנה') + '. המייל הגיע אליך? לפעמים זה נופל לספאם.\n' +
+    'אם לא, אפשר להשיב כאן ואשלח קישור ישיר.';
+}
+// ההודעה השנייה, אחרי שענו: קישור ישיר ומשפט על הסטטוס (מופיע במייל לגילעד להעתקה)
+function waGiftNext_(slug) {
+  var path = slug === 'kelim' ? '/kelim/' : slug === 'claude' ? '/claude-kvutza/' : slug === 'esek' ? '/esek/' :
+    MATANA[slug] && MATANA[slug].gifts[0] ? MATANA[slug].gifts[0][1] : '/kelim/';
+  return CFG.SITE + path + '?utm_source=whatsapp&utm_medium=pniya\n' +
+    'אם תרצה לראות טיפים בסטטוס, שמור את המספר שלי';
 }
 function waDue(r, today) {
   if (/^(כלים:|מתנה:)/.test(String(r[C['מקור']] || ''))) return '';
@@ -882,6 +885,7 @@ function notifyOwner(row, dup) {
   var line = (/^מתנה:/.test(String(source)) ? '🎁 ליד ממתנה: ' : /^כלים: שיפור/.test(String(source)) ? '💡 הצעה לשיפור כלי: ' : /^כלים: משפחת הכלים/.test(String(source)) ? 'הצטרפות למשפחת הכלים: ' : dup ? 'ליד חוזר: ' : 'ליד חדש: ') + name + (city ? ' · ' + city : '') + (due ? ' · ' + dueLabel(due) : '');
   var body = line + '\nטלפון: ' + phone + '\nמייל: ' + email + '\nמקור: ' + source +
     (phone ? '\n\nווטסאפ – פנייה ראשונה שלך:\n' + waLink(phone, isGift_(source) ? waGiftFirst_(name, giftSlug_(source)) : /^כלים:/.test(String(source)) ? 'שלום' + waFirst_(name) + 'כאן גילעד מהכלים של גילעד רחמים. תודה שכתבת לי! ' : waMessage('WA-1', row)) : '') +
+    (phone && isGift_(source) ? '\n\nאחרי שענו – להעתקה:\n' + waGiftNext_(giftSlug_(source)) : '') +
     '\n\nהגיליון: ' + SpreadsheetApp.getActive().getUrl();
   // 29.11.2026: מייל מיידי גם על ליד ממתנה שהשאיר טלפון; כשל במייל לא מבטל את ה-push
   if (phone && !/^כלים:/.test(String(source))) {
@@ -909,7 +913,8 @@ function resendGiftLeads() {
     var when = r[C['תאריך']] instanceof Date ? Utilities.formatDate(r[C['תאריך']], CFG.TZ, 'dd/MM HH:mm') : String(r[C['תאריך']]);
     cards.push('<div style="border:1px solid #ddd;border-radius:10px;padding:10px 12px;margin:10px 0"><b>' + (cards.length + 1) + '. ' + esc(shown) + '</b><br>' +
       '<span style="color:#666;font-size:14px">' + local + ' · ' + esc(when) + '</span><br>' +
-      '<a href="' + waLink(local, waGiftFirst_(name, slug)) + '" style="display:inline-block;margin-top:8px;background:#128c7e;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">פתיחת ווטסאפ עם ההודעה</a></div>');
+      '<a href="' + waLink(local, waGiftFirst_(name, slug)) + '" style="display:inline-block;margin-top:8px;background:#128c7e;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">פתיחת ווטסאפ עם ההודעה</a>' +
+      '<div style="margin-top:8px;font-size:13px;color:#666">אחרי שענו – להעתקה:<br>' + esc(waGiftNext_(slug)).replace(/\n/g, '<br>') + '</div></div>');
     var v = shown.replace(/[;,]/g, ' '), mail = String(r[C['מייל']]).trim();
     vcf.push(['BEGIN:VCARD', 'VERSION:3.0', 'N:;' + v + ';;;', 'FN:' + v, 'TEL;TYPE=CELL:+972' + key]
       .concat(mail.indexOf('@') > 0 ? ['EMAIL:' + mail] : [], ['END:VCARD']).join(NL));
