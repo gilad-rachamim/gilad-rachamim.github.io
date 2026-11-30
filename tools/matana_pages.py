@@ -359,6 +359,8 @@ def thanks(p):
 <p class="mt-center">זה יגיע תוך דקות. אם לא רואים, כדאי להסתכל גם בספאם ובלשונית "קידומי מכירות".</p>
 <a class="mt-btn mt-green" data-wa="thanks" href="{wa_gift(p, 'wa_thanks')}" rel="noopener">בונוס בווטסאפ: {esc(p['wa_bonus'])}</a>
 <p class="mt-center">לא הגיע מייל? <a data-wa="lo-higia" href="{wa('שלום גילעד, נרשמתי ולא קיבלתי את המייל עם המתנה.')}" rel="noopener">כתבו לי בווטסאפ</a> ואשלח לכם.</p>
+<a class="mt-btn mt-gold" data-save="toda" href="/assets/gilad-kelim.vcf">📇 לשמור את המספר שלי</a>
+<p class="mt-trust">מי ששומר, רואה בסטטוס שלי כלים חדשים בחינם.</p>
 {(next_link(s) + chr(10) + cheap(p)) if s == "mohel-kurs" else (cheap(p) + chr(10) + next_link(s))}
 <p class="mt-trust">{esc(C['chesed'])}</p>
 <p class="mt-priv"><a href="/kelim/pratiut/">פרטיות</a></p>

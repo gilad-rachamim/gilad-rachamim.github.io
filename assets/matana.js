@@ -74,6 +74,8 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-wa]');
     if (a) ev('contact', 'wa_' + a.getAttribute('data-wa'));
+    var s = e.target.closest && e.target.closest('a[data-save]');
+    if (s) ev('contact', 'save_' + s.getAttribute('data-save'));
     var c = e.target.closest && e.target.closest('a[data-co]');
     if (c) {
       var val = parseFloat(c.getAttribute('data-co')) || 0, nm = c.getAttribute('data-name') || '';
