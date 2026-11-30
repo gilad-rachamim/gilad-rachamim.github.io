@@ -1,0 +1,10 @@
+{
+ "name": "מזל מזרחי",
+ "plan": "290",
+ "tools": [
+  "kelim/tamlul"
+ ],
+ "logo": "logo.png",
+ "color": "#9b6b4f",
+ "color2": "#4b7193"
+}
