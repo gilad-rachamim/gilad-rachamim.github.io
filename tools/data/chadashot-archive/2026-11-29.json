@@ -1,0 +1,443 @@
+{
+ "day": "2026-11-29",
+ "editions": [
+  {
+   "name": "בוקר",
+   "time": "07:00",
+   "at": "2026-11-29T05:00:50.718Z",
+   "mode": "summary",
+   "date": {
+    "he": "י״ט כסלו תשפ״ז",
+    "day": "ראשון"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "מזג האוויר החורפי חוזר: במהלך השבוע צפויים גשמים מקומיים מלווים בסופות רעמים, ירידה בטמפרטורות, שלג ראשון בחרמון וחשש מהצפות ושיטפונות.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/winter-storm-snow-hermon-flooding"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1813071/"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383963511"
+       }
+      ]
+     },
+     {
+      "text": "קצין צה״ל נפצע באורח בינוני במהלך פעילות מבצעית בכפר מאדמא שבשומרון, לאחר שמחבל ניסה לחטוף נשק מלוחם. המחבל נוטרל בשטח.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565331"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2774165/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/terrorist-attempts-weapon-seizure-officer-wounded"
+       }
+      ]
+     },
+     {
+      "text": "עימות פרץ בין השר לביטחון לאומי למפכ״ל המשטרה, לאחר שהמפכ״ל יצא לכנס האינטרפול בהונג קונג בניגוד לעמדת השר, שהודיע לארגון כי הנסיעה לא אושרה.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2774162/"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/law/article-1393186"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/ben-gvir-tells-interpol-police-chief-not-represent"
+       }
+      ]
+     },
+     {
+      "text": "במערכת הפוליטית נמשכים המגעים והמגעים הקואליציוניים, לצד הצעות שונות לרוטציה בראשות הממשלה לקראת תום תקופת המנדט.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1813085/"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/politics/article-1393216"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565332"
+       }
+      ]
+     },
+     {
+      "text": "שמונה מדינות אירופאיות, ובהן בריטניה וצרפת, פרסמו קריאה משותפת לרשות הפלסטינית לקיים בחירות לפרלמנט ולנשיאות בתחילת שנת 2027.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565331"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1142981"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1745833"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "מפגינים חסמו לסירוגין את כביש 4 באזור גבעת שמואל ובני ברק במחאה על מעצר בחורי ישיבות, וגרמו לעומסי תנועה במקום.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/dozens-block-highway-4-protest-yeshiva-students-ar"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1745836"
+       }
+      ]
+     },
+     {
+      "text": "בבית שמש נקבעה פטירתו של הנער חיים שלום דובער ז״ל, כבן 13, כ שבוע לאחר שנפצע באורח אנוש כתוצאה מנפילה מסככה במוסד חינוכי בעיר.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/beit-shemesh-boy-dies-fall-from-roof"
+       }
+      ]
+     },
+     {
+      "text": "בבני ברק הלך לעולמו בגיל 85 הגאון הצדיק רבי משה לוגסי זצ״ל, ששקד על תלמודו במשך כל ימיו בשיעורים ובכוללים בעיר.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1745837"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "בשל ההאטה בענף הנדל״ן, יזמים ברבים מפרויקטי ההתחדשות העירונית פונים לדיירים בבקשה להפחית את התמורות והתוספות שהובטחו להם.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001564701"
+       }
+      ]
+     },
+     {
+      "text": "לפי נתוני הלמ״ס, שינויי המחירים בשוק הדיור משפיעים על הקונים: בירושלים רוכשים בעיקר דירות זולות, בעוד בתל אביב ובחיפה נרשמו רכישות של דירות יקרות.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001564693"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "צהריים",
+   "time": "13:00",
+   "at": "2026-11-29T11:00:50.720Z",
+   "mode": "summary",
+   "date": {
+    "he": "י״ט כסלו תשפ״ז",
+    "day": "ראשון"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "כוחות צה״ל ושב״כ חיסלו ברפיח שלושה מחבלי חמאס שפעלו לשיקום יכולות הארגון ולקידום מתווי טרור.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1813849/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/idf-eliminates-three-hamas-terrorists-rafah"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%9E%D7%91%D7%96%D7%A7%D7%99%D7%9D/1237635-0/"
+       }
+      ]
+     },
+     {
+      "text": "בית המשפט הקפיא את הדיונים במשפט נתניהו לשבוע לבקשת הפרקליטות, והתביעה הודיעה על נכונות לקיים שיח עם ההגנה בעקבות הערות השופטים.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017348-דרמה-בתיקי-נתניהו-בית-המשפט-מקפיא-את"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/h1czmfyj7x"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/politics/article-1393362"
+       }
+      ]
+     },
+     {
+      "text": "ראש הממשלה נתניהו נועד עם ח״כ גדי איזנקוט. במקביל הוצאה הנחיה לחברי האופוזיציה להימנע מקיזוזים ומנסיעות לחו״ל.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2774687/"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%99/1237628-0/"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/by00500dykxe"
+       }
+      ]
+     },
+     {
+      "text": "מערכת חורפית צפויה השבוע עם גשמים חזקים, שלג בחרמון וחשש משיטפונות בדרום, ועקב כך ייסגרו מסלולי טיול באזורי הסכנה.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237636-0/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/nature-parks-authority-flood-warning-negev-arava"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2774659/"
+       }
+      ]
+     },
+     {
+      "text": "לפי דיווח בכיפה, במערכת הביטחון הכירו בזמן אמת מתחם תת-קרקעי מבוצר שהקים חיזבאללה בשטח ישראל לפני שבעה באוקטובר.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237634-0/"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "רשת החינוך המיוחד ״פרח״ חנכה שלושה מבנים ומוסדות חינוך חדשים בחריש ובביתר עילית.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/perach-expands-new-buildings-educational-instituti"
+       }
+      ]
+     },
+     {
+      "text": "מרפאת שיניים חדשה של כללית סמייל נחנכה בביתר עילית במעמד רבנים ואישי ציבור.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/health-news/clalit-smile-inaugurates-dental-clinic-beitar-illi"
+       }
+      ]
+     },
+     {
+      "text": "הגאון רבי ברוך סולובייצ'יק מסר שיעור כללי בישיבת הגר״מ דיק במונסי במסגרת מסעו בארצות הברית.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1745858"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "מחיר הבנזין 95 בשירות עצמי ירד ב-24 אגורות ויעמוד על 7.61 שקלים לליטר החל מ-1 בדצמבר.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017332-בשורה-לנהגים-ירידה-חדה-במחיר-הדלק"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565342"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1745870"
+       }
+      ]
+     },
+     {
+      "text": "רשת הנעליים TO GO מסיימת את פעילותה לאחר 24 שנים וסוגרת את סניפיה, שבהם מתקיימת כעת מכירת חיסול.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237629-0/"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/bk2tppfyqx"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "ערב",
+   "time": "20:00",
+   "at": "2026-11-29T18:00:50.673Z",
+   "mode": "summary",
+   "date": {
+    "he": "י״ט כסלו תשפ״ז",
+    "day": "ראשון"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "מערכת גשם עוצמתית החלה במרכז הארץ עם כמויות חריגות, ובאמצע השבוע צפויים גשמים חזקים נוספים וחשש להצפות נרחבות ושיטפונות.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237686-0/"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017412-השירות-המטאורולוגי-בעדכון-חריג"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/weather/article-1393539"
+       }
+      ]
+     },
+     {
+      "text": "מפכ״ל המשטרה פנה לראש הממשלה בדרישה לגיבוי לאחר פניית השר בן גביר לאינטרפול, והזהיר כי הדבר פוגע בביטחון הפנים.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/law/article-1393554"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237683-0/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143129"
+       }
+      ]
+     },
+     {
+      "text": "הרמטכ״ל אייל זמיר הנחה על השעיה מיידית ולקיחת נשק מחיילים שיהיו מעורבים בפשיעה לאומנית ביהודה ושומרון.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237680-0/"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/military/article-1393526"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2774849/"
+       }
+      ]
+     },
+     {
+      "text": "טיסת הבכורה של אל על בקו הישיר מישראל לבואנוס איירס שבארגנטינה תמריא הלילה.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/economy/2774860/"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565468"
+       }
+      ]
+     },
+     {
+      "text": "שר הפנים גדעון סער החל בהליך לשלילת דרכונו הישראלי של פעיל הרשת אנדריי קרז'נובסקי בעקבות פעילותו נגד המדינה.",
+      "sources": [
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383963662"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1745926"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "יהדות התורה העבירה רשימת דרישות לממשלה בראשות איזנקוט, הכוללת את ביטול היעדים, המכסות והסנקציות על עולם התורה והקמת מנהלה חדשה לפיקוח על תלמידי הישיבות.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/first-publication-united-torah-judaism-conditions"
+       }
+      ]
+     },
+     {
+      "text": "עיריית בני ברק תאקדים את התקנת גלאי התנועה והרמזורים במתחם הסופרים כבר בימים הקרובים כדי להקל על עומסי התנועה.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/municipal/2774846/"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "ועדה בין־משרדית צפויה להמליץ על חובת רישוי והסדרת מיסוי על דירות המושכרות בפלטפורמת Airbnb.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565417"
+       }
+      ]
+     },
+     {
+      "text": "רשות המסים מקדמת טיוטת חוק חדשה לקראת תקציב 2027 שתאסור על יוצאי יחידות טכנולוגיות לנתק תושבות למשך עשור ותחייב אותם במס מוגבר.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565407"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  }
+ ]
+}
