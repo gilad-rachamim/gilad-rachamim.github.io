@@ -85,10 +85,9 @@ function doPost(e) {
       if (late) sh.getRange(sh.getLastRow(), C['הערות'] + 1).setValue(addNote_(row[C['הערות']], late));
     }
     try { notifyOwner(row, dup); } catch (eO) { log('התראה לגילעד נכשלה: ' + eO); }
-    if (!kelim && !gift && isGuideLead_(clean(p['מקור']))) {        // ליד של המדריך → אנשי הקשר של גילעד (לא מפיל את הטופס אם נכשל)
-      try { saveLeadContact_({ name: name, phone: phone, email: email, due: row[C['מועד לידה']], city: row[C['עיר']], date: row[C['תאריך']] }, contactKeys_()); }
-      catch (eC) { log('שמירת איש קשר נכשלה: ' + eC + ' | ' + name); }
-    }
+    // כל נרשם → מיד לאנשי הקשר של גילעד, שם מלא + תיאור (30.11.2026). לא מפיל את הטופס; מה שנכשל מושלם בריצה היומית
+    try { saveLeadContact_({ name: name, phone: phone, email: email, due: row[C['מועד לידה']], city: row[C['עיר']], date: row[C['תאריך']], source: row[C['מקור']] }, contactKeys_()); }
+    catch (eC) { log('שמירת איש קשר נכשלה: ' + eC + ' | ' + name); }
     return txt('ok');
   } catch (err) {
     log('doPost error: ' + err + ' | ' + JSON.stringify(p));
@@ -135,7 +134,7 @@ function bakashaMail(p) {
 // ---------- הסרה / בדיקה ----------
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order');
+  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all');
   if (p.u) {
     var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
     var data = sh.getDataRange().getValues();
@@ -373,6 +372,7 @@ function dailyNurture(dryRun) {
   if (sent.length) log((dryRun ? 'dry ' : '') + 'dailyNurture: ' + sent.join(', '));
   try { sent = sent.concat(giftNurture(dryRun)); } catch (eN) { log('giftNurture: ' + eN); }
   if (!dryRun) { try { ownerDigest_(); } catch (eD) { log('ownerDigest: ' + eD); } }
+  if (!dryRun) { try { backfillLeadContacts(2, SERIES_START + 330000); } catch (eC) { log('אנשי קשר: ' + eC); } }
   return first_.concat(sent);
 }
 
@@ -475,16 +475,27 @@ function contactKeys_() {
   } while (pt);
   return keys;
 }
+// התיאור שאחרי השם באנשי הקשר: מי הליד ומאיפה הגיע
+var CONTACT_TAGS = { 'roe': 'רו"ח', 'orchei-din': 'עו"ד', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים' };
+function leadTag_(src) {
+  var s = String(src || '').trim();
+  if (isGift_(s)) return ' ליד מתנה ' + (CONTACT_TAGS[giftSlug_(s)] || giftSlug_(s));
+  if (/^כלים:/.test(s)) return ' ליד כלים ' + s.replace(/^כלים:\s*/, '').split('·')[0].trim().slice(0, 40);
+  if (/^מחולל הודעה/.test(s)) return ' ליד ' + s.replace('מחולל הודעה', 'מחולל').slice(0, 40);
+  return LEAD_TAG;
+}
 function saveLeadContact_(lead, keys) {
   var name = String(lead.name || '').trim(), phone = String(lead.phone || ''), em = String(lead.email || '').toLowerCase();
   var d = phone.replace(/\D/g, '').slice(-9);
+  if (name === 'ללא שם' || name === 'אנונימי') { if (d.length !== 9) return 'דילוג'; name = phone; }
   if (!name || /^בדיקה/.test(name) || (d.length !== 9 && !em)) return 'דילוג';
   if ((d.length === 9 && keys['p' + d]) || (em && keys['e' + em])) return 'קיים';
   var when = lead.date instanceof Date ? lead.date : new Date();
-  var bio = ['מדריך לקראת הולדת הבן', 'נרשם ' + Utilities.formatDate(when, CFG.TZ, 'dd.MM.yyyy')];
+  var tag = leadTag_(lead.source);
+  var bio = [tag === LEAD_TAG ? 'מדריך לקראת הולדת הבן' : 'מקור: ' + String(lead.source).trim().slice(0, 200), 'נרשם ' + Utilities.formatDate(when, CFG.TZ, 'dd.MM.yyyy')];
   if (lead.due) bio.push('מועד לידה: ' + (lead.due instanceof Date ? Utilities.formatDate(lead.due, CFG.TZ, 'dd.MM.yyyy') : lead.due));
   if (lead.city) bio.push('עיר: ' + lead.city);
-  var body = { names: [{ givenName: name + LEAD_TAG }], biographies: [{ value: bio.join(' · '), contentType: 'TEXT_PLAIN' }] };
+  var body = { names: [{ givenName: name + tag }], biographies: [{ value: bio.join(' · '), contentType: 'TEXT_PLAIN' }] };
   if (d.length === 9) body.phoneNumbers = [{ value: phone, type: 'mobile' }];
   if (em) body.emailAddresses = [{ value: em }];
   People.People.createContact(body);
@@ -492,22 +503,25 @@ function saveLeadContact_(lead, keys) {
   if (em) keys['e' + em] = 1;
   return 'נשמר';
 }
-// הרצה חד-פעמית מהעורך: כל לידי המדריך שכבר בגיליון → אנשי הקשר (בלי כפילויות). אפשר להריץ שוב בבטחה.
-function backfillLeadContacts() {
+// מהעורך: כל הלידים שבגיליון → אנשי הקשר (בלי כפילויות). אפשר להריץ שוב בבטחה.
+// בריצה היומית נקרא עם days (רק נרשמים מהימים האחרונים) ו-deadline, כדי להשלים שמירה שנכשלה בזמן ההרשמה.
+function backfillLeadContacts(days, deadline) {
+  var since = typeof days === 'number' ? Date.now() - days * 864e5 : 0;
   var data = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues();
-  var keys = contactKeys_(), n = { 'נשמר': 0, 'קיים': 0, 'דילוג': 0, 'שגיאה': 0 }, saved = [];
-  for (var i = 1; i < data.length; i++) {
+  var keys = contactKeys_(), n = { 'נשמר': 0, 'קיים': 0, 'דילוג': 0, 'שגיאה': 0 };
+  for (var i = data.length - 1; i >= 1; i--) {             // מהחדש לישן
     var r = data[i];
-    if (String(r[C['סטטוס']]) === 'כלים' || !isGuideLead_(r[C['מקור']])) continue;
+    if (since && !(r[C['תאריך']] instanceof Date && r[C['תאריך']].getTime() > since)) continue;
+    if (deadline && Date.now() > deadline) break;
     var res;
     try {
-      res = saveLeadContact_({ name: r[C['שם']], phone: normPhone(r[C['טלפון']]), email: clean(r[C['מייל']]), due: r[C['מועד לידה']], city: clean(r[C['עיר']]), date: r[C['תאריך']] }, keys);
-    } catch (e) { res = 'שגיאה'; log('השלמת אנשי קשר, שורה ' + (i + 1) + ': ' + e); }
+      res = saveLeadContact_({ name: r[C['שם']], phone: normPhone(r[C['טלפון']]), email: clean(r[C['מייל']]), due: r[C['מועד לידה']], city: clean(r[C['עיר']]), date: r[C['תאריך']], source: r[C['מקור']] }, keys);
+    } catch (e) { res = 'שגיאה'; log('השלמת אנשי קשר, שורה ' + (i + 1) + ': ' + e); if (/quota|rate/i.test(String(e))) break; }
     n[res]++;
-    if (res === 'נשמר') { saved.push(r[C['שם']]); Utilities.sleep(800); }
+    if (res === 'נשמר') Utilities.sleep(800);
   }
-  var msg = 'השלמת אנשי קשר: נשמרו ' + n['נשמר'] + ', כבר היו ' + n['קיים'] + ', דולגו ' + n['דילוג'] + ', שגיאות ' + n['שגיאה'] + (saved.length ? ' | ' + saved.join(', ') : '');
-  log(msg);
+  var msg = 'השלמת אנשי קשר: נשמרו ' + n['נשמר'] + ', כבר היו ' + n['קיים'] + ', דולגו ' + n['דילוג'] + ', שגיאות ' + n['שגיאה'];
+  if (n['נשמר'] || n['שגיאה'] || !since) log(msg);
   return msg;
 }
 
