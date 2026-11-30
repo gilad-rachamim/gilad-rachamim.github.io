@@ -74,14 +74,11 @@ function doPost(e) {
 
     if (consent === 'כן' && gift) { sh.getRange(sh.getLastRow(), C['מייל הבא'] + 1).setValue(addDays(new Date(), 2)); }
     else if (consent === 'כן') { var nx = dueStep(row, new Date()).next; sh.getRange(sh.getLastRow(), C['מייל הבא'] + 1).setValue(nx ? nx[1] : ''); }
-    // מייל לנרשם: מעל התקרה או כשנגמרה המכסה – השורה מסומנת "ממתין למייל" והריצה היומית משלימה (27.11.2026)
+    // מייל לנרשם: יוצא מיד. כשמכסת MailApp כמעט נגמרה – דרך Gmail API (30.11.2026).
+    // "ממתין למייל" (והריצה היומית משלימה) רק מעל התקרה היומית או כששתי הדרכים נכשלו
     var src = clean(p['מקור']);
     if (email && needsMail_(src)) {
-      var late = '';
-      if (underDailyCap() && MailApp.getRemainingDailyQuota() > 2) {
-        try { sendLeadMail_(name, email, token, consent, src); }
-        catch (eM) { late = MailApp.getRemainingDailyQuota() < 1 ? PENDING : 'מייל נכשל'; log('מייל לנרשם נכשל: ' + eM + ' | ' + email); }
-      } else late = PENDING;
+      var late = underDailyCap() ? sendNow_(name, email, token, consent, src) : PENDING;
       if (late) sh.getRange(sh.getLastRow(), C['הערות'] + 1).setValue(addNote_(row[C['הערות']], late));
     }
     try { notifyOwner(row, dup); } catch (eO) { log('התראה לגילעד נכשלה: ' + eO); }
@@ -134,7 +131,7 @@ function bakashaMail(p) {
 // ---------- הסרה / בדיקה ----------
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all');
+  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api');
   if (p.u) {
     var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
     var data = sh.getDataRange().getValues();
@@ -977,7 +974,9 @@ function tooMany(who, max) {
   return n >= (max || 2);
 }
 // תקרה יומית למיילים להורים, כדי שהצפה של הטופס לא תגמור את מכסת ה-100 של Gmail
-var DAILY_CAP = 70;       // מיילים מיידיים לנרשמים ביום
+var DAILY_CAP = 150;      // מיילים מיידיים לנרשמים ביום, בשתי הדרכים יחד (הגנה מהצפת הטופס)
+var MAIL_RESERVE = 15;    // מכאן ומטה מכסת MailApp נשמרת להתראות לגילעד, והנרשם מקבל דרך Gmail API
+var NOW_API = false;      // true רק בזמן שליחת מייל מיידי דרך Gmail API
 var SERIES_BUDGET = 50;   // השלמות + סדרות בריצה היומית (Gmail)
 var SENDER_BUDGET = 150;  // אותה ריצה כשהשליחה דרך Sender
 var SERIES_LEFT = 0;
@@ -1085,6 +1084,7 @@ function testGmailApi() {
   return line;
 }
 function deliver_(m) {
+  if (NOW_API) { gmailApiSend_(m); return; }               // מייל מיידי: לא נספר בימי החימום של הסדרות
   if (useGmailApi_()) {
     try { gmailApiSend_(m); countApiDay_(); return; }
     catch (eG) {
@@ -1129,6 +1129,22 @@ function sendLeadMail_(name, email, token, consent, src) {
   else if (src === 'מחולל הודעה לזבד הבת') sendZevedEmail(name, email);
   else if (src === 'מחולל הודעה לפדיון הבן') sendPidyonEmail(name, email);
   else sendGuideEmail(name, email, token, consent);
+}
+// המייל המיידי לנרשם. מחזיר '' כשיצא, אחרת ההערה לשורה
+function sendNow_(name, email, token, consent, src) {
+  var api = typeof Gmail !== 'undefined' && PropertiesService.getScriptProperties().getProperty('GMAIL_API_ON') !== '0';
+  var err = null;
+  if (MailApp.getRemainingDailyQuota() > (api ? MAIL_RESERVE : 2)) {
+    try { sendLeadMail_(name, email, token, consent, src); return ''; }
+    catch (eM) { err = eM; log('מייל לנרשם נכשל: ' + eM + ' | ' + email); }
+    if (MailApp.getRemainingDailyQuota() >= 1) return 'מייל נכשל';   // לא עניין של מכסה
+  }
+  if (!api) return PENDING;
+  try { NOW_API = true; sendLeadMail_(name, email, token, consent, src); return ''; }
+  catch (eA) {
+    log('מייל לנרשם דרך Gmail API נכשל: ' + eA + ' | ' + email);
+    return /invalid (to|recipient)/i.test(String(eA)) ? 'מייל נכשל' : PENDING;
+  } finally { NOW_API = false; }
 }
 // חד-פעמי (27.11.2026): מסמן "ממתין למייל" את מי שלפי היומן לא קיבל מייל
 function queueMissed_() {
