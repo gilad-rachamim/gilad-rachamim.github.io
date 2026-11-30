@@ -135,7 +135,7 @@ function bakashaMail(p) {
 // ---------- הסרה / בדיקה ----------
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api');
+  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order');
   if (p.u) {
     var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
     var data = sh.getDataRange().getValues();
@@ -341,14 +341,15 @@ function dailyNurture(dryRun) {
   if (!dryRun) {
     SERIES_RUN = true;
     SERIES_START = Date.now();
-    SERIES_LEFT = seriesCap_();
+    startBudget_();
     try { queueMissed_(); } catch (eQ) { log('queueMissed: ' + eQ); }
     try { first_ = catchUp_(); } catch (eU) { log('catchUp: ' + eU); }
   }
   try { first_ = first_.concat(buyerNurture(dryRun)); } catch (eB) { log('buyerNurture: ' + eB); }
-  var data = sh.getDataRange().getValues(), today = new Date();
-  for (var i = 1; i < data.length && sent.length < 40; i++) {
+  var data = sh.getDataRange().getValues(), today = new Date(), blocked = removedEmails_(data);
+  for (var i = data.length - 1; i >= 1 && sent.length < 40; i--) {   // מהליד החדש לישן
     var r = data[i];
+    if (blocked[String(r[C['מייל']]).toLowerCase()]) continue;
     if (isGift_(r[C['מקור']])) continue;                  // לדפי המתנה יש סדרה משלהם (giftNurture)
     if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
     if (r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']] || closed[r[C['סטטוס']]] || r[C['שלב בסדרה']] === 'done') continue;
@@ -442,6 +443,8 @@ function dailyWhatsappList(dryRun) {
 function setupTriggers() {
   ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('dailyNurture').timeBased().atHour(10).everyDays(1).inTimezone(CFG.TZ).create();
+  // ריצה שנייה: משלימה מה שלא נכנס ב-270 שניות; התקרה היומית משותפת
+  ScriptApp.newTrigger('dailyNurture').timeBased().atHour(16).everyDays(1).inTimezone(CFG.TZ).create();
   ScriptApp.newTrigger('dailyWhatsappList').timeBased().atHour(9).everyDays(1).inTimezone(CFG.TZ).create();
 }
 // בדיקה יבשה מהעורך: מה היה נשלח היום (בלי לשלוח) – נרשם ביומן
@@ -726,8 +729,12 @@ function giftSeries_(dryRun) {
   dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
   if (!dryRun && isShabbatOrHoliday(new Date())) return [];
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
-  var data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {};
-  for (var i = 1; i < data.length && sent.length < seriesCap_(); i++) {
+  var data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {}, blocked = removedEmails_(data), lastTo = {};
+  data.forEach(function (x) {                              // המייל האחרון לכל כתובת, בכל השורות שלה
+    var k = String(x[C['מייל']]).toLowerCase(), t = x[C['נשלח לאחרונה']];
+    if (t instanceof Date && (!lastTo[k] || t > lastTo[k])) lastTo[k] = t;
+  });
+  for (var i = data.length - 1; i >= 1 && sent.length < seriesCap_(); i--) {   // מהליד החדש לישן
     var r = data[i];
     if (!isGift_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']] || r[C['סטטוס']] !== 'מתנה') continue;
     var last = String(r[C['שלב בסדרה']] || ''), idx = -1;
@@ -735,16 +742,18 @@ function giftSeries_(dryRun) {
     var nxt = GIFT_STEPS[idx + 1];
     if (!nxt) continue;                                    // G5 נשלח – הסדרה הסתיימה
     var em = String(r[C['מייל']]).toLowerCase();
-    if (seen[em]) continue;                                // אותו מייל בכמה שורות – פעם אחת בריצה
+    if (seen[em] || blocked[em]) continue;                 // אותו מייל בכמה שורות – רק השורה החדשה; מי שהוסר – אף פעם
+    seen[em] = 1;
     var signup = r[C['תאריך']] instanceof Date ? r[C['תאריך']] : today, due = addDays(signup, nxt[1]);
     if (due > today) { if (!dryRun) sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(due); continue; }
-    var lastSent = r[C['נשלח לאחרונה']];
-    if (lastSent instanceof Date && today - lastSent < 20 * 3600e3) continue;   // לא יותר ממייל אחד ביום
+    var lastSent = lastTo[em];
+    // ליד טרי (עד 3 ימים) בקצב של GIFT_STEPS; ליד ותיק עם שלבים באיחור – מייל אחד ביומיים
+    var gap = today - signup > 3 * 864e5 ? 44 : 20;
+    if (lastSent && today - lastSent < gap * 3600e3) continue;
     var slug = giftSlug_(r[C['מקור']]);
     if (!MATANA[slug]) continue;
     if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;           // קודם מייל המתנה
     if (!dryRun && !takeSeries_()) break;
-    seen[em] = 1;
     var m = giftMail(slug, nxt[0]), html = wrapGift(m[1].replace(/שלום \{שם\}/g, gHello(r[C['שם']])), unsubLink(r[C['טוקן']]), slug, m[2]);
     if (dryRun) { sent.push((i + 1) + ':' + slug + ':' + nxt[0]); continue; }
     try {
@@ -820,11 +829,11 @@ function buyerNurture(dryRun) {
   dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
   if (!BUYER_SERIES_ON && !dryRun) return [];
   if (!dryRun && isShabbatOrHoliday(new Date())) return [];
-  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {};
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {}, blocked = removedEmails_(data);
   for (var i = 1; i < data.length && sent.length < 25; i++) {
     var r = data[i], stage = r[C['שלב']], steps = BUYER_STEPS[stage];
     if (r[C['סטטוס']] !== 'קנה' || !steps || r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']]) continue;
-    var em = String(r[C['מייל']]).toLowerCase(); if (seen[em]) continue;
+    var em = String(r[C['מייל']]).toLowerCase(); if (seen[em] || blocked[em]) continue;
     var slug = stage === 'קנה קבוצה' ? 'claude' : giftSlug_(r[C['מקור']]); if (!BUYER_INFO[slug]) continue;
     var due = r[C['מייל הבא']]; if (!(due instanceof Date) || due > today) continue;
     var last = String(r[C['שלב בסדרה']] || ''), idx = -1;
@@ -959,13 +968,30 @@ var SERIES_BUDGET = 50;   // השלמות + סדרות בריצה היומית (
 var SENDER_BUDGET = 150;  // אותה ריצה כשהשליחה דרך Sender
 var SERIES_LEFT = 0;
 var SERIES_START = 0;
+var SERIES_DAY = '';      // series-sent:<תאריך> – כמה יצאו היום ב-Gmail API, בכל הריצות יחד
+var SERIES_SENT = 0;
+function startBudget_() {
+  SERIES_DAY = ''; SERIES_SENT = 0;
+  if (!useGmailApi_()) { SERIES_LEFT = seriesCap_(); return; }
+  var p = PropertiesService.getScriptProperties();
+  SERIES_DAY = 'series-sent:' + today_();
+  SERIES_SENT = Number(p.getProperty(SERIES_DAY) || 0);
+  SERIES_LEFT = Math.max(0, apiCap_() - SERIES_SENT);
+}
+function removedEmails_(data) {
+  var out = {};
+  data.forEach(function (r) { if (r[C['הסכמה לדיוור']] === 'הוסר' && r[C['מייל']]) out[String(r[C['מייל']]).toLowerCase()] = 1; });
+  return out;
+}
 // עוצרים לפני מגבלת 6 הדקות של Apps Script; השאר יוצאים בריצה הבאה
 function seriesCap_() { return useGmailApi_() ? apiCap_() : useSender_() ? SENDER_BUDGET : SERIES_BUDGET; }
 var PENDING = 'ממתין למייל';
 function takeSeries_() {
   if (SERIES_START && Date.now() - SERIES_START > 270000) return false;
   if (SERIES_LEFT <= 0 || (!useGmailApi_() && !useSender_() && MailApp.getRemainingDailyQuota() <= 5)) return false;
-  SERIES_LEFT--; return true;
+  SERIES_LEFT--;
+  if (SERIES_DAY && useGmailApi_()) PropertiesService.getScriptProperties().setProperty(SERIES_DAY, String(++SERIES_SENT));
+  return true;
 }
 // ---------- שליחת הסדרות וההשלמות דרך Sender (כבוי עד SENDER_ON=1) ----------
 // Script properties: SENDER_TOKEN (מפתח API, נשמר רק שם) · SENDER_ON = 1 להדלקה
@@ -1112,16 +1138,22 @@ function queueMissed_() {
   return n;
 }
 function catchUp_() {
-  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), today = new Date(), sent = [];
-  for (var i = 1; i < data.length; i++) {
-    var r = data[i], note = String(r[C['הערות']] || '');
-    if (note.indexOf(PENDING) < 0 || !r[C['מייל']] || r[C['הסכמה לדיוור']] === 'הוסר') continue;
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), today = new Date(), sent = [], blocked = removedEmails_(data), got = {};
+  for (var i = data.length - 1; i >= 1; i--) {             // הלידים החדשים ראשונים
+    var r = data[i], note = String(r[C['הערות']] || ''), em = String(r[C['מייל']] || '').toLowerCase();
+    if (note.indexOf(PENDING) < 0 || !em || blocked[em]) continue;
+    var key = em + '|' + r[C['מקור']];
+    if (got[key]) {                                        // אותו אדם ואותו דף כבר קיבל בריצה הזו
+      sh.getRange(i + 1, C['הערות'] + 1).setValue(note.replace(PENDING, 'כפול, המייל נשלח לשורה חדשה יותר'));
+      continue;
+    }
     if (!takeSeries_()) break;
     var done = 'מייל נשלח באיחור ' + Utilities.formatDate(today, CFG.TZ, 'd.M');
     try {
       sendLeadMail_(r[C['שם']], r[C['מייל']], r[C['טוקן']], r[C['הסכמה לדיוור']], String(r[C['מקור']]));
       sh.getRange(i + 1, C['נשלח לאחרונה'] + 1).setValue(today);
       sent.push((i + 1) + ':late');
+      got[key] = 1;
     } catch (err) {
       log('השלמה, שורה ' + (i + 1) + ': ' + err);
       if (!useGmailApi_() && !useSender_() && MailApp.getRemainingDailyQuota() < 1) break;
