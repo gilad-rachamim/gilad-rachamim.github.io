@@ -203,6 +203,7 @@ function REVIEW_URL() { return PropertiesService.getScriptProperties().getProper
 
 function wrapHtml(inner, unsubUrl) {
   return '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
+    '<div style="margin-top:18px"><a href="https://hakelim.com/mohel/kartis/gilad-rachamim-mohel.vcf" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">' + SIG + '</div>' +
     (unsubUrl ? '<div style="margin-top:10px;font-size:12px;color:#999">קיבלתם את המייל כי ביקשתם את המדריך באתר וסימנתם שתרצו טיפים. לא רוצים יותר? <a href="' + unsubUrl + '" style="color:#999">להסרה בלחיצה אחת</a> – ואני עדיין כאן לכל שאלה.</div>' : '') +
     '</div>';
@@ -591,6 +592,7 @@ function sendYoutubeEmail(name, email) {
     '<b>נ.ב.</b> את הדף הזה ואת כל האתר בניתי עם Claude, בלי להיות מתכנת במקצועי. מי שרוצה ללמוד איך: ' + ytLink_('/claude-kvutza/', 'קבוצת ליווי ב-18 ₪') + ' או ' + ytLink_('/kelim/claude/kurs/', 'הקורס המלא') + '. ומי שרוצה להפיץ ולקבל חצי מכל מכירה: ' + ytLink_('/kelim/claude/shutafim/', 'תוכנית השותפים') + '.<br><br>' +
     'שיהיה לכם בהצלחה,<br>גילעד';
   var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
+    '<div style="margin-top:18px"><a href="https://hakelim.com/shmor/" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">גילעד רחמים אביעד · הכלים של גילעד רחמים · ' + CHESED + '<br>hakelim.com/kelim</div></div>';
   deliver_({ to: email, subject: 'ההוראות: יוטיוב בלי פרסומות, גם ברקע ועם מסך כבוי', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
 }
@@ -604,6 +606,7 @@ function gBtn(url, label, green) {
 function gWa(slug, text, label) { return gBtn('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent(text), label || 'שאלה? כתבו לי בווטסאפ', true); }
 function wrapGift(inner, unsub, slug, pre) {
   return (pre ? '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' : '') + '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
+    '<div style="margin-top:18px"><a href="https://hakelim.com/shmor/" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">גילעד רחמים אביעד · הכלים של גילעד רחמים · ' + CHESED + '<br><a href="https://wa.me/' + CFG.WA_INTL + '">058-404-9049 (ווטסאפ)</a> · hakelim.com</div>' +
     (unsub ? '<div style="margin-top:10px;font-size:12px;color:#999">קיבלתם את המייל כי ביקשתם מתנה באתר וסימנתם שתרצו טיפים וכלים. לא רוצים יותר? <a href="' + unsub + '" style="color:#999">להסרה בלחיצה אחת</a>.</div>' : '') +
     '</div>';
