@@ -88,7 +88,7 @@ function doPost(e) {
     return txt('ok');
   } catch (err) {
     log('doPost error: ' + err + ' | ' + JSON.stringify(p));
-    try { if (!tooMany('err-mail', 3)) MailApp.sendEmail(CFG.OWNER_EMAIL, 'שגיאה בצינור הלידים', String(err) + '\n\n' + JSON.stringify(p)); } catch (e2) {}
+    try { if (!tooMany('err-mail', 3)) ownerMail_({ subject: 'שגיאה בצינור הלידים', body: String(err) + '\n\n' + JSON.stringify(p) }); } catch (e2) {}
     return txt('error');
   }
 }
@@ -131,7 +131,7 @@ function bakashaMail(p) {
 // ---------- הסרה / בדיקה ----------
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2');
+  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback');
   if (p.u) {
     var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
     var data = sh.getDataRange().getValues();
@@ -434,7 +434,7 @@ function dailyWhatsappList(dryRun) {
   }
   if (!lines.length || dryRun) return lines.length;
   var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px">לחיצה על קישור פותחת את הצ\'אט עם ההודעה מוכנה – רק לשלוח (ולתקן מילה אם רוצים).<ul>' + lines.join('') + '</ul><a href="' + SpreadsheetApp.getActive().getUrl() + '">הגיליון</a> – אחרי שיחה, לעדכן סטטוס (דיברנו / נקבע / נערכה / מוהל אחר / לא רלוונטי).</div>';
-  MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: 'ווטסאפ להיום: ' + lines.length + ' הורים', htmlBody: html, body: toText(html), name: 'האתר – לידים' });
+  ownerMail_({ subject: 'ווטסאפ להיום: ' + lines.length + ' הורים', htmlBody: html, body: toText(html) });
   push('ווטסאפ להיום: ' + lines.length + ' הורים', 'הקישורים במייל');
   return lines.length;
 }
@@ -571,7 +571,7 @@ function tzadokReport() {
     by[k] = (by[k] || 0) + 1; tot++;
   }
   var lines = Object.keys(by).map(function (k) { return k + ': ' + by[k]; });
-  MailApp.sendEmail(CFG.OWNER_EMAIL, 'דוח קורס המוהלים: ' + tot + ' לידים', lines.join(String.fromCharCode(10)) || 'עדיין אין לידים');
+  ownerMail_({ subject: 'דוח קורס המוהלים: ' + tot + ' לידים', body: lines.join(String.fromCharCode(10)) || 'עדיין אין לידים' });
   return tot;
 }
 // ---------- הוראות "יוטיוב בלי פרסומות" (דף כלים, 24.11.2026): מייל אחד, בלי סדרה ובלי מדריך ברית ----------
@@ -880,6 +880,19 @@ function testSendBuyers() {
 }
 
 // ---------- הודעה לגילעד ----------
+// כל מייל לגילעד: MailApp, וכשהמכסה היומית נגמרה או שהשליחה נכשלה – Gmail API (30.11.2026)
+function ownerMail_(m) {
+  m.to = CFG.OWNER_EMAIL; m.name = m.name || 'האתר – לידים';
+  try { MailApp.sendEmail(m); return; }
+  catch (e) {
+    if (typeof Gmail === 'undefined' || PropertiesService.getScriptProperties().getProperty('GMAIL_API_ON') === '0') throw e;
+    // ב-Gmail API נשלח גם גוף HTML, ובו הקישורים נשארים לחיצים
+    if (!m.htmlBody) m.htmlBody = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;white-space:pre-wrap">' +
+      esc(m.body).replace(/https:\/\/\S+/g, function (u) { return '<a href="' + u + '">' + u + '</a>'; }) + '</div>';
+    gmailApiSend_(m);
+  }
+}
+
 function notifyOwner(row, dup) {
   var name = row[C['שם']], phone = row[C['טלפון']], email = row[C['מייל']], due = row[C['מועד לידה']], city = row[C['עיר']], source = row[C['מקור']];
   var line = (/^מתנה:/.test(String(source)) ? '🎁 ליד ממתנה: ' : /^כלים: שיפור/.test(String(source)) ? '💡 הצעה לשיפור כלי: ' : /^כלים: משפחת הכלים/.test(String(source)) ? 'הצטרפות למשפחת הכלים: ' : dup ? 'ליד חוזר: ' : 'ליד חדש: ') + name + (city ? ' · ' + city : '') + (due ? ' · ' + dueLabel(due) : '');
@@ -889,7 +902,7 @@ function notifyOwner(row, dup) {
     '\n\nהגיליון: ' + SpreadsheetApp.getActive().getUrl();
   // 29.11.2026: מייל מיידי גם על ליד ממתנה שהשאיר טלפון; כשל במייל לא מבטל את ה-push
   if (phone && !/^כלים:/.test(String(source))) {
-    try { MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: line, body: body, name: 'האתר – לידים' }); }
+    try { ownerMail_({ subject: line, body: body }); }
     catch (eM) { log('מייל לגילעד על ליד נכשל: ' + eM); }
   }
   push(line, 'טלפון ' + phone + (email ? ' · ' + email : ''));
@@ -1214,7 +1227,7 @@ function ownerDigest_() {
   if (!total && !wait) return;
   var body = 'לידים חדשים מאז הסיכום הקודם: ' + total + '\n' + Object.keys(by).map(function (k) { return '• ' + k + ': ' + by[k]; }).join('\n') +
     '\n\nעדיין ממתינים למייל: ' + wait + '\n\nהגיליון: ' + SpreadsheetApp.getActive().getUrl();
-  MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: 'סיכום לידים: ' + total + ' חדשים, ' + wait + ' ממתינים', body: body, name: 'האתר – לידים' });
+  ownerMail_({ subject: 'סיכום לידים: ' + total + ' חדשים, ' + wait + ' ממתינים', body: body });
   props.setProperty('digest-last', String(now.getTime()));
   props.setProperty('digest-day', today_());
 }
