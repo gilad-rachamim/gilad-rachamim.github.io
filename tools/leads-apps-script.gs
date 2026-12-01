@@ -530,7 +530,7 @@ function backfillLeadContacts(days, deadline) {
 // מקור הטופס: "מתנה: <שם הדף>". המתנה יוצאת מיד גם בלי הסכמה; סדרת חמשת המיילים (ימים 2,4,7,10,14) רק למי שסימן הסכמה.
 // הנתונים (רשימת המתנות לכל דף) נוצרים מ-tools/data/matana-pages.json על ידי tools/matana_gs_patch.py.
 var MATANA = {"roe": {"gifts": [["מדריך: אילו מסמכים להביא לרואה חשבון", "/kelim/mismachim-leroe-cheshbon/", "גם כקובץ PDF להדפסה: /assets/mismachim-leroe-cheshbon.pdf"], ["מחשבון החזר מס", "/kesef/hechzer/", "בדיקה בשניות כמה אפשר לקבל בחזרה"], ["מחשבון מקדמות מס הכנסה", "/kelim/cheshbon/mikdamot/", "כמה לשלם בכל חודש"], ["מחשבון ברוטו-נטו", "/kesef/bruto-neto/", "מהמשכורת ברוטו לנטו"]]}, "orchei-din": {"gifts": [["מדריך: מה מגיע לעובד שפוטר", "/kelim/mah-magia-leoved-sheputar/", "גם כקובץ PDF להדפסה: /assets/mah-magia-leoved-sheputar.pdf"], ["זכויות בפיטורין ובהתפטרות", "/kesef/zchuyot-pitorin/", "מה מגיע ומתי"], ["פיצויי פיטורין", "/kesef/pitzuyim-pitorin/", "חישוב לפי ותק ושכר"], ["פיצויים לעובד שעתי", "/kesef/pitzuyim-shaati/", "כשהשכר לפי שעה"], ["הודעה מוקדמת", "/kesef/hodaa-mukdemet/", "כמה ימים מגיעים"], ["פדיון חופשה", "/kesef/pidyon-chufsha/", "כמה שווים ימי החופשה שנשארו"], ["דמי הבראה", "/kesef/dmey-havraa/", "הסכום לפי ותק"], ["שעות נוספות", "/kesef/shaot-nosafot/", "125% ו-150% בחישוב אחד"]]}, "esek": {"gifts": [["תפריט דיגיטלי עם QR", "/esek/tafrit/", "מקלידים מנות, בוחרים צבע ומדפיסים שלט"], ["יוצר קוד QR", "/esek/qr/", "קוד QR לכל קישור, להורדה"], ["תמחור מנה", "/esek/tmchur-mana/", "עלות, מחיר מומלץ ורווח חודשי"], ["מודעת מבצע לסטטוס", "/esek/mivtza/", "מודעה מוכנה לשיתוף"], ["הזמנות בווטסאפ עם QR", "/esek/hazmana-vatsap/", "לקוחות מזמינים אליכם ישר"]]}, "kelim": {"gifts": [["תמלול הקלטות", "/kelim/tamlul/", "הקלטה לטקסט בעברית"], ["תרגום", "/kelim/tochen/tirgum/", "תרגום טקסט ומסמכים"], ["הקראת טקסט בקול אנושי", "/kelim/tochen/hakraa/", "טקסט לקובץ שמע"], ["הנפשת תמונות", "/kelim/tochen/chaye/", "תמונה ישנה שמתחילה לזוז"], ["ניסוח מיילים", "/kelim/tochen/mail/", "נוסחים מוכנים לכל מצב"], ["חתימה על מסמכי PDF", "/kelim/machshev/chatima/", "בלי להדפיס ולסרוק"], ["פקס בחינם", "/kelim/machshev/fax/", "חלופה לפקס"], ["סידור תיקיות", "/kelim/machshev/sader/", "סדר בקבצים במחשב"], ["הבנת תלוש שכר", "/kesef/tlush/", "מה כתוב בכל שורה"], ["תזכורות", "/kelim/briut/tizkorot/", "תזכורות לתרופות ולמשימות"]]}, "claude": {"gifts": []}, "mohel-kurs": {"gifts": [["איך נהיים מוהל: מפת הדרך", "/assets/mohel-mapat-derech.pdf", "6 שלבים בקובץ אחד, להורדה"]]}};
-var GIFT_STEPS = [['G1', 1], ['T2', 2], ['T3', 3], ['G2', 4], ['G3', 7], ['G4', 10], ['G5', 14]];
+var GIFT_STEPS = [['G1', 1], ['G2', 4], ['G3', 7], ['G4', 10], ['G5', 14]];
 var CHESED = 'מיזם חסד, בחינם, בלי פרסומות ובלי כוונת רווח';
 var PAY = { branded: 'https://payhip.com/b/M5xC6', kit: 'https://payhip.com/b/8utXB', digital: 'https://payhip.com/b/bPiCF', group: 'https://payhip.com/b/kNyeO' };
 // מוצר זול לכל דף (39 ₪) – מתמלא בשלב ב' כשהמוצר חי ב-Payhip: { name: '', price: '39 ₪', url: '', what: ['..'] }
@@ -648,7 +648,7 @@ function sendGiftEmail(name, email, token, consent, slug) {
     if (slug === 'kelim') inner += link('/matana/kelim/asara/', 'כל עשרת הכלים בדף אחד, לשמירה', 'G0') + '<br><br>';
   }
   inner += 'שאלה, או משהו שחסר לכם? פשוט ענו למייל הזה, או ' + link('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent('שלום גילעד, קיבלתי את המתנה. '), 'כתבו לי בווטסאפ') + '.<br><br>' +
-    (consent === 'כן' ? '<b>מחר מתחילים:</b> שלושה ימים, כל יום הדרכה קצרה על ' + (slug === 'claude' ? 'פרומפט אחד, איך משתמשים בו נכון' : slug === 'mohel-kurs' ? 'שלב אחד בדרך' : 'כלי אחד, איך מפעילים אותו בשלושה צעדים') + '. אחר כך, מדי כמה ימים, טיפ או הצעה. אפשר להפסיק בכל רגע.<br><br>' : '') +
+    (consent === 'כן' ? '<b>מחר:</b> הדרכה קצרה על ' + (slug === 'claude' ? 'פרומפט אחד, איך משתמשים בו נכון' : slug === 'mohel-kurs' ? 'שלב אחד בדרך' : 'כלי אחד, איך מפעילים אותו בשלושה צעדים') + ', עם קישורים לעוד שתיים. אחר כך, מדי כמה ימים, טיפ או הצעה. אפשר להפסיק בכל רגע.<br><br>' : '') +
     'בברכה,<br>גילעד';
   giftSend(email, h[0], wrapGift(inner, consent === 'כן' ? unsubLink(token) : '', slug), slug);
 }
@@ -693,13 +693,15 @@ var ASK_LINE = 'יש שאלה על הפעלת הכלי? אני כאן – אפש
 function tutMail(slug, step) {
   var t = TUT[slug] && TUT[slug][step]; if (!t) return null;
   var BR = '<br><br>', u = tUrl(t.url, slug, step);
+  // G1 כולל גם קישורים לשתי ההדרכות הנוספות (הנרשמים הובטחו שלוש)
+  var more = step !== 'G1' ? '' : 'ועוד שתי הדרכות קצרות:<br>' + ['T2', 'T3'].map(function (k) { var x = TUT[slug][k]; return '• <a href="' + tUrl(x.url, slug, k) + '">' + x.cta + '</a>'; }).join('<br>') + BR;
   var body = 'שלום {שם},' + BR + t.intro + BR + '<b>' + (t.how || 'שלושה צעדים:') + '</b><ol style="padding-right:20px;margin:6px 0">' + t.steps.map(function (s) { return '<li style="margin:4px 0">' + s + '</li>'; }).join('') + '</ol>' +
     (t.ex ? '<b>דוגמה:</b> ' + t.ex + BR : '<br>') +
     '<div style="text-align:center">' + gBtn(u, t.cta).replace('display:inline-block', 'display:block;text-align:center') + '</div>' +
-    '<div style="font-size:13px;color:#666;margin-top:4px">או בקישור: <a href="' + u + '">' + t.cta + '</a></div>' + BR +
+    '<div style="font-size:13px;color:#666;margin-top:4px">או בקישור: <a href="' + u + '">' + t.cta + '</a></div>' + BR + more +
     (slug === 'claude' ? ASK_LINE.replace('הפעלת הכלי', 'הפרומפטים') : slug === 'mohel-kurs' ? ASK_LINE.replace('יש שאלה על הפעלת הכלי?', 'יש שאלה על הדרך?') : ASK_LINE) +
     '<br>' + gWa(slug, 'שלום גילעד, שאלה על ' + t.cta.replace(/^לפתוח את |^לפתוח /, '') + ': ', 'לכתוב לי בווטסאפ') + BR + 'גילעד';
-  return [t.subj[0], body, t.pre];
+  return [step === 'G1' ? t.subj[0].replace(/^יום 1: /, '') : t.subj[0], body, t.pre];
 }
 // יום 10 במשפכי העסקים: מסלול "לעשות לבד", הצעה אחת לקבוצת ה-18 ₪ (פעם אחת בלבד)
 function groupOfferMail(slug, step) {
