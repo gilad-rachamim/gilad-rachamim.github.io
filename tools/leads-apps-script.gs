@@ -39,6 +39,8 @@ var C = {}; COLS.forEach(function (n, i) { C[n] = i; });
 function doPost(e) {
   var p = (e && e.parameter) || {};
   try {
+    // הסרה בלחיצה אחת (RFC 8058): תוכנת המייל שולחת POST לקישור ההסרה
+    if (p.u && p['List-Unsubscribe'] === 'One-Click') { unsubscribe_(p.u); return txt('ok'); }
     if (p._honey) return txt('ok');                       // בוט
     if (p._bk) return txt(bakashaMail(p));                // בקשות כלים: מייל אישור / "הכלי מוכן"
     var name = clean(p['שם']), phone = normPhone(p['טלפון']), email = clean(p['email']).toLowerCase();
@@ -131,19 +133,23 @@ function bakashaMail(p) {
 }
 
 // ---------- הסרה / בדיקה ----------
+function unsubscribe_(token) {
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
+  var data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][C['טוקן']]) === token) {
+      sh.getRange(i + 1, C['הסכמה לדיוור'] + 1).setValue('הוסר');
+      sh.getRange(i + 1, C['מייל הבא'] + 1).setValue('');
+      return true;
+    }
+  }
+  return false;
+}
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback');
+  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click');
   if (p.u) {
-    var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
-    var data = sh.getDataRange().getValues();
-    for (var i = 1; i < data.length; i++) {
-      if (String(data[i][C['טוקן']]) === p.u) {
-        sh.getRange(i + 1, C['הסכמה לדיוור'] + 1).setValue('הוסר');
-        sh.getRange(i + 1, C['מייל הבא'] + 1).setValue('');
-        return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
-      }
-    }
+    if (unsubscribe_(p.u)) return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
     return page('הקישור לא נמצא', 'אפשר פשוט להשיב למייל ולכתוב "הסרה".');
   }
   return page('גילעד רחמים המוהל', 'המדריך להורים: ' + CFG.SITE + '/mohel/madrich/');
@@ -1234,7 +1240,7 @@ function useSender_() {
 function senderSend_(m) {
   var msg = { from: { email: SENDER_FROM, name: m.name || CFG.OWNER_NAME }, to: { email: String(m.to) }, subject: m.subject, html: m.htmlBody, text: m.body };
   var unsub = String(m.htmlBody).match(/href="([^"]+\?u=[^"]+)"/);
-  if (unsub) msg.headers = { 'List-Unsubscribe': '<' + unsub[1] + '>' };
+  if (unsub) msg.headers = { 'List-Unsubscribe': '<' + unsub[1] + '>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' };
   var r = UrlFetchApp.fetch('https://api.sender.net/v2/message/send', {
     method: 'post', contentType: 'application/json', payload: JSON.stringify(msg), muteHttpExceptions: true,
     headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('SENDER_TOKEN'), Accept: 'application/json' }
@@ -1280,7 +1286,7 @@ function buildMime_(m) {
   var b = 'kelim-' + Utilities.getUuid(), unsub = String(m.htmlBody).match(/href="(https:[^"]+\?u=[^"]+)"/);
   var head = ['From: ' + mimeWord_(m.name || CFG.OWNER_NAME) + '\r\n <' + CFG.OWNER_EMAIL + '>', 'To: ' + oneLine_(m.to),
     'Reply-To: ' + oneLine_(m.replyTo || CFG.OWNER_EMAIL), 'Subject: ' + mimeWord_(m.subject), 'MIME-Version: 1.0'];
-  if (unsub) head.push('List-Unsubscribe:\r\n <' + unsub[1] + '>');
+  if (unsub) head.push('List-Unsubscribe:\r\n <' + unsub[1] + '>', 'List-Unsubscribe-Post: List-Unsubscribe=One-Click');
   head.push('Content-Type: multipart/alternative;\r\n boundary="' + b + '"');
   return head.join('\r\n') + '\r\n\r\n--' + b + '\r\n' + mimePart_('text/plain', m.body) +
     '\r\n--' + b + '\r\n' + mimePart_('text/html', m.htmlBody) + '\r\n--' + b + '--\r\n';
