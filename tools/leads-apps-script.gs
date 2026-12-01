@@ -8,6 +8,7 @@
  *  dailyNurture – טריגר יומי (10:00): שולח את מיילי ההמשך לפי הגיליון
  *             "סדרת מיילים" – רק למי שסימן הסכמה, לא בשבת וחג, עד שהסטטוס
  *             נסגר (נקבע / לא רלוונטי / דיברנו) או עד שההורה הסיר את עצמו.
+ *  warmSend_ / warmReplies_ – חימום Sender: מייל שמבקש שם ומתנה שנייה למי שעונה (מתג WARMUP_ON).
  *  dailyWhatsappList – טריגר יומי (09:00): מייל לגילעד עם קישורי wa.me מוכנים
  *             לפניות ווטסאפ שהגיע זמנן (הוא לוחץ ושולח – בלי שליחה אוטומטית).
  *
@@ -149,7 +150,7 @@ function unsubscribe_(token) {
 }
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label');
+  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup');
   if (p.u) {
     if (unsubscribe_(p.u)) return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
     return page('הקישור לא נמצא', 'אפשר פשוט להשיב למייל ולכתוב "הסרה".');
@@ -439,6 +440,9 @@ function dailyNurture(dryRun) {
   }
   if (sent.length) log((dryRun ? 'dry ' : '') + 'dailyNurture: ' + sent.join(', '));
   try { sent = sent.concat(giftNurture(dryRun)); } catch (eN) { log('giftNurture: ' + eN); }
+  // חימום Sender: תשובות בשתי הריצות, ומייל החימום רק אחרי הסדרות של 16:00 (כבוי עד WARMUP_ON=1)
+  try { sent = sent.concat(warmReplies_(dryRun)); } catch (eR) { log('warmReplies: ' + eR); }
+  try { sent = sent.concat(warmSend_(dryRun)); } catch (eW) { log('warmSend: ' + eW); }
   if (!dryRun) { try { ownerDigest_(); } catch (eD) { log('ownerDigest: ' + eD); } }
   if (!dryRun) { try { backfillLeadContacts(2, SERIES_START + 330000); } catch (eC) { log('אנשי קשר: ' + eC); } }
   return first_.concat(sent);
@@ -679,7 +683,7 @@ function wrapGift(inner, unsub, slug, pre) {
   return (pre ? '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' : '') + '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
     '<div style="margin-top:18px"><a href="https://hakelim.com/shmor/" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">גילעד רחמים אביעד · הכלים של גילעד רחמים · ' + CHESED + '<br><a href="https://wa.me/' + CFG.WA_INTL + '">058-404-9049 (ווטסאפ)</a> · hakelim.com</div>' +
-    (unsub ? '<div style="margin-top:10px;font-size:12px;color:#999">' + (slug === PARASHA_SLUG ? 'קיבלתם את המייל כי נרשמתם באתר לערכה השבועית לפרשה.' : 'קיבלתם את המייל כי ביקשתם מתנה באתר וסימנתם שתרצו טיפים וכלים.') + ' לא רוצים יותר? <a href="' + unsub + '" style="color:#999">להסרה בלחיצה אחת</a>.</div>' : '') +
+    (unsub ? '<div style="margin-top:10px;font-size:12px;color:#999">' + (slug === 'warm' ? 'קיבלתם את המייל כי השארתם פרטים באתר וסימנתם שתרצו לקבל ממני עדכונים.' : slug === PARASHA_SLUG ? 'קיבלתם את המייל כי נרשמתם באתר לערכה השבועית לפרשה.' : 'קיבלתם את המייל כי ביקשתם מתנה באתר וסימנתם שתרצו טיפים וכלים.') + ' לא רוצים יותר? <a href="' + unsub + '" style="color:#999">להסרה בלחיצה אחת</a>.</div>' : '') +
     '</div>';
 }
 function giftSend(email, subject, html, slug) {
@@ -1407,6 +1411,188 @@ function testSenderReal() {
   var out = senderSend_({ to: CFG.OWNER_EMAIL, subject: SUBJECTS['E1'], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME });
   Logger.log(out);
   return out;
+}
+// ---------- חימום Sender: מתנה שמבקשת שם, ומתנה שנייה למי שעונה (1.12.2026) ----------
+// מתג: Script property WARMUP_ON = 1. בלעדיו לא יוצא כלום ולא נקראות תשובות.
+// המצב נשמר בעמודת "הערות": "חימום1 <תאריך>" אחרי המייל הראשון, "חימום2" אחרי השני.
+var WARM_RAMP = [10, 15, 20, 30, 40, 50];     // כמה כתובות ביום, לפי ימי שליחה
+var WARM_SUBJECT = 'מתנה קטנה בשבילכם 🎁';
+var WARM_TEST_TO = [CFG.OWNER_EMAIL];         // testWarm שולח רק לכאן
+function warmOn_() { return PropertiesService.getScriptProperties().getProperty('WARMUP_ON') === '1'; }
+function warmLink_(path) { return '<a href="' + CFG.SITE + path + '?utm_source=email&utm_medium=nurture&utm_campaign=warmup" style="color:#1a5fb4;font-weight:bold">hakelim.com' + path + '</a>'; }
+function warmMail_(to, subject, inner, unsub) {
+  var html = wrapGift(inner, unsub, 'warm');
+  return { to: to, subject: subject, htmlBody: html, body: toText(html), name: CFG.OWNER_NAME };
+}
+function warmMail1_(to, unsub) {
+  return warmMail_(to, WARM_SUBJECT, 'שלום,<br><br>כאן גילעד, ממיזם הכלים. יש לי מתנה בשבילכם: כלי שהופך הקלטה לטקסט בעברית, בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות.<br><br>' +
+    warmLink_('/kelim/tamlul/') + '<br><br>ובקשה קטנה: ענו למייל הזה רק עם השם שלכם, כדי שאדע איך לקרוא לכם. מי שעונה מקבל ממני עוד מתנה.<br><br>גילעד', unsub);
+}
+function warmMail2_(to, name, unsub) {
+  return warmMail_(to, oneLine_(name) + ', הנה המתנה השנייה', esc(name) + ', כיף להכיר!<br><br>המתנה השנייה: כלי לניסוח מיילים. כותבים כמה מילים ומקבלים מייל מסודר, בחינם.<br><br>' +
+    warmLink_('/kelim/tochen/mail/') + '<br><br>בברכה,<br>גילעד', unsub);
+}
+function warmCap_() {
+  var p = PropertiesService.getScriptProperties(), days = Number(p.getProperty('warm-days') || 0);
+  if (p.getProperty('warm-last') === today_()) days--;       // היום כבר נספר
+  return WARM_RAMP[Math.max(0, Math.min(days, WARM_RAMP.length - 1))];
+}
+// פעם אחת לכתובת, רק בהסכמה 'כן', מהליד החדש לישן, ולא ביום שבו יצא לה מייל אחר
+function warmSend_(dryRun) {
+  var now = new Date();
+  if (!warmOn_() || (!dryRun && (isShabbatOrHoliday(now) || Number(Utilities.formatDate(now, CFG.TZ, 'H')) < 15))) return [];
+  var lock = LockService.getUserLock();
+  if (!lock.tryLock(1000)) return [];
+  try {
+    var p = PropertiesService.getScriptProperties(), day = today_(), key = 'warm-sent:' + day;
+    var count = Number(p.getProperty(key) || 0), cap = warmCap_(), sent = [];
+    var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+    var blocked = removedEmails_(data), lastTo = {}, skip = {};
+    var closed = { 'מוהל אחר': 1, 'לא רלוונטי': 1 };
+    data.slice(1).forEach(function (r) {
+      var em = String(r[C['מייל']]).trim().toLowerCase(), note = String(r[C['הערות']] || ''), t = r[C['תאריך']], last = r[C['נשלח לאחרונה']];
+      if (last instanceof Date && (!lastTo[em] || last > lastTo[em])) lastTo[em] = last;
+      // כבר קיבל · ממתין למייל · כתובת שנכשלה · סטטוס סגור · נרשם ביומיים האחרונים
+      if (/חימום[12]/.test(note) || note.indexOf(PENDING) > -1 || note.indexOf('מייל נכשל') > -1 || closed[r[C['סטטוס']]] || (t instanceof Date && now - t < 2 * 864e5)) skip[em] = 1;
+    });
+    for (var i = data.length - 1; i >= 1 && count < cap; i--) {
+      var r = data[i], em = String(r[C['מייל']]).trim().toLowerCase();
+      if (r[C['הסכמה לדיוור']] !== 'כן' || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/.test(em)) continue;
+      if (em === CFG.OWNER_EMAIL || blocked[em] || skip[em]) continue;
+      if (lastTo[em] && Utilities.formatDate(lastTo[em], CFG.TZ, 'yyyy-MM-dd') === day) continue;
+      skip[em] = 1;
+      if (dryRun) { sent.push((i + 1) + ':warm'); count++; continue; }
+      if (SERIES_START && Date.now() - SERIES_START > 270000) break;
+      var cell = sh.getRange(i + 1, C['הערות'] + 1), note = String(cell.getValue() || '');
+      cell.setValue(addNote_(note, 'חימום1 ' + day));          // מסמנים לפני השליחה, כדי שלא יישלח פעמיים
+      try { senderSend_(warmMail1_(em, unsubLink(r[C['טוקן']]))); }
+      catch (e) {
+        var bad = /Sender 422|invalid (to|recipient|email)/i.test(String(e));
+        cell.setValue(bad ? addNote_(note, 'חימום1 נכשל') : note);
+        log('חימום, שורה ' + (i + 1) + ': ' + e);
+        if (bad) continue;
+        break;                                                 // תקלה ב-Sender: עוצרים להיום
+      }
+      p.setProperty(key, String(++count));
+      if (p.getProperty('warm-last') !== day) { p.setProperty('warm-days', String(Number(p.getProperty('warm-days') || 0) + 1)); p.setProperty('warm-last', day); }
+      sent.push((i + 1) + ':warm');
+    }
+    if (sent.length) log((dryRun ? 'dry ' : '') + 'warmSend: ' + sent.join(', '));
+    return sent;
+  } finally { lock.releaseLock(); }
+}
+// מה כתוב בתשובה: {name} = עד 3 מילים שנראות כמו שם · {unsub} = ביקשו להסיר · {} = נשאר לגילעד בתיבה
+var WARM_NOT_NAME = /^(כן|לא|תודה|תודות|רבה|מה|למה|איך|מי|זה|בסדר|אוקיי|אוקי|היי|הי|שלום|בוקר|ערב|טוב|מעולה|יפה|מצוין|מגניב|קיבלתי|אשמח|בבקשה|סבבה|חחח|יופי|וואו|אמן|מתנה|ok|okay|yes|no|thanks|thank|you|hi|hello|out|of|office|test|re)$/i;
+function warmNewText_(text) {
+  var out = [], lines = String(text || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\r/g, '').split('\n');
+  for (var i = 0; i < lines.length; i++) {
+    var l = lines[i].trim();
+    // תחילת ציטוט או חתימה אוטומטית של טלפון
+    if (/^(>|--|__)|^On .*\d|^(בתאריך|ביום) |^ב-.*\d|(wrote|כתב|כתבה|נכתב):$|^-{2,} ?(Original|Forwarded)|^(From|מאת):|^(Sent from|Sent via|Get Outlook)|^(נשלח מ|קבל את Outlook)/i.test(l)) break;
+    if (l) out.push(l);
+  }
+  return out.join(' ').trim();
+}
+function warmParseReply_(from, text) {
+  if (/mailer-daemon|postmaster|no-?reply/i.test(String(from))) return {};
+  var t = warmNewText_(text);
+  if (!t) return {};
+  if (t.split(/\s+/).length <= 6 && /(^|\s)(הסר|הסרה|הסירו|להסיר|תסירו|תסיר|הסירי|stop|remove|unsubscribe)([\s.,!?]|$)/i.test(t)) return { unsub: true };
+  if (/[?0-9@:\/<>=+]/.test(t)) return {};
+  t = t.replace(/^(שמי|קוראים לי|השם שלי( הוא)?|אני|my name is|i am|i'm)\s+/i, '')
+    .replace(/[^A-Za-z\u05D0-\u05EA\u0591-\u05C7'"\u05F3\u05F4\- ]/g, ' ')
+    .replace(/(^|\s)-+|-+(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
+  var words = t ? t.split(' ') : [];
+  if (!words.length || words.length > 3 || t.length > 30 || t.replace(/[^A-Za-z\u05D0-\u05EA]/g, '').length < 2) return {};
+  if (words.some(function (w) { return WARM_NOT_NAME.test(w); })) return {};
+  return { name: t };
+}
+// הטקסט הפשוט של הודעה מ-Gmail API (format: full)
+function warmText_(part) {
+  if (!part) return '';
+  if (part.parts) {
+    var plain = part.parts.filter(function (x) { return x.mimeType === 'text/plain'; })[0];
+    if (plain) return warmText_(plain);
+    for (var i = 0; i < part.parts.length; i++) { var s = warmText_(part.parts[i]); if (s) return s; }
+    return '';
+  }
+  var d = part.body && part.body.data;
+  if (!d) return '';
+  // שירות Gmail ב-Apps Script מחזיר את הגוף כמערך בתים, וה-API הגולמי כמחרוזת base64
+  var str = Utilities.newBlob(typeof d === 'string' ? Utilities.base64DecodeWebSafe(d) : d).getDataAsString('UTF-8');
+  return part.mimeType === 'text/html' ? str.replace(/<blockquote[\s\S]*/i, '').replace(/<br\s*\/?>|<\/(div|p)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ') : str;
+}
+function warmHeader_(msg, name) {
+  var h = ((msg.payload || {}).headers || []).filter(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })[0];
+  return h ? String(h.value) : '';
+}
+// תשובה ראשונה מכל כתובת שקיבלה את המייל הראשון ב-30 הימים האחרונים ועוד לא טופלה
+function warmReplies_(dryRun) {
+  var now = new Date();
+  if (!warmOn_() || typeof Gmail === 'undefined' || (!dryRun && isShabbatOrHoliday(now))) return [];
+  var lock = LockService.getUserLock();
+  if (!lock.tryLock(1000)) return [];
+  try {
+    var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), blocked = removedEmails_(data), open = {}, done = {}, out = [];
+    var since = Utilities.formatDate(addDays(now, -30), CFG.TZ, 'yyyy-MM-dd');
+    for (var i = 1; i < data.length; i++) {
+      var note = String(data[i][C['הערות']] || ''), m = note.match(/חימום1 (\d{4}-\d{2}-\d{2})/), em = String(data[i][C['מייל']]).trim().toLowerCase();
+      if (/חימום2|תשובה לגילעד/.test(note)) done[em] = 1;
+      else if (m && m[1] >= since && !blocked[em]) open[em] = i + 1;
+    }
+    if (!Object.keys(open).some(function (a) { return !done[a]; })) return [];
+    var list = Gmail.Users.Messages.list('me', { q: 'subject:"מתנה קטנה בשבילכם" to:' + SENDER_FROM + ' newer_than:30d', maxResults: 200 });
+    var msgs = (list && list.messages) || [];
+    for (var k = msgs.length - 1; k >= 0; k--) {                // מהישנה לחדשה
+      if (SERIES_START && Date.now() - SERIES_START > 270000) break;
+      var msg = Gmail.Users.Messages.get('me', msgs[k].id, { format: 'full' });
+      var from = warmHeader_(msg, 'From'), addr = ((from.match(/<([^>]+)>/) || [])[1] || from).trim().toLowerCase();
+      if (!open.hasOwnProperty(addr) || done[addr]) continue;
+      var auto = warmHeader_(msg, 'Auto-Submitted');
+      if ((auto && auto.toLowerCase() !== 'no') || warmHeader_(msg, 'X-Autoreply') || warmHeader_(msg, 'X-Autorespond')) continue;
+      var row = open[addr], r = data[row - 1], res = warmParseReply_(from, warmText_(msg.payload));
+      var cell = sh.getRange(row, C['הערות'] + 1), old = String(cell.getValue() || '');
+      done[addr] = 1;                                           // התשובה הראשונה של כל כתובת קובעת
+      if (dryRun) { out.push(row + ':reply:' + (res.name ? 'name' : res.unsub ? 'unsub' : 'owner')); continue; }
+      if (res.unsub) {
+        data.forEach(function (x) { if (String(x[C['מייל']]).trim().toLowerCase() === addr) unsubscribe_(String(x[C['טוקן']])); });
+        out.push(row + ':reply:unsub');
+      } else if (!res.name) {
+        cell.setValue(addNote_(old, 'תשובה לגילעד'));          // ארוך או שאלה: לא שולחים, נשאר בתיבה
+        out.push(row + ':reply:owner');
+      } else {
+        cell.setValue(addNote_(old, 'חימום2 · שם מהמייל: ' + res.name));
+        try { senderSend_(warmMail2_(addr, res.name, unsubLink(r[C['טוקן']]))); }
+        catch (e) { cell.setValue(old); log('חימום 2, שורה ' + row + ': ' + e); continue; }
+        var was = String(r[C['שם']] || '').trim();
+        if (!was || was === 'ללא שם') sh.getRange(row, C['שם'] + 1).setValue(sheetSafe(res.name));
+        out.push(row + ':warm2');
+      }
+    }
+    if (out.length) log((dryRun ? 'dry ' : '') + 'warmReplies: ' + out.join(', '));
+    return out;
+  } finally { lock.releaseLock(); }
+}
+// בדיקה מהעורך: שני מיילי החימום, לכתובות של גילעד בלבד. לא נוגע בגיליון ועובד גם כשהמתג כבוי
+function testWarm() {
+  var out = [];
+  WARM_TEST_TO.forEach(function (to) {
+    out.push(senderSend_(warmMail1_(to, unsubLink('test'))));
+    out.push(senderSend_(warmMail2_(to, 'גילעד', unsubLink('test'))));
+  });
+  Logger.log(out.join('\n'));
+  return out.join('\n');
+}
+// בדיקה מהעורך: האם יש הרשאה לקרוא תשובות (קריאה בלבד, בלי לשלוח ובלי לכתוב)
+function testWarmRead() {
+  var list = Gmail.Users.Messages.list('me', { q: 'to:' + SENDER_FROM + ' newer_than:30d', maxResults: 5 });
+  var lines = ((list && list.messages) || []).map(function (x) {
+    var msg = Gmail.Users.Messages.get('me', x.id, { format: 'full' }), res = warmParseReply_(warmHeader_(msg, 'From'), warmText_(msg.payload));
+    return res.name ? 'שם' : res.unsub ? 'הסרה' : 'לגילעד';
+  });
+  var line = 'testWarmRead: ' + lines.length + ' ' + lines.join(', ');
+  Logger.log(line);
+  return line;
 }
 function addNote_(old, note) { return old ? old + ' · ' + note : note; }
 function needsMail_(src) { return !/^כלים:/.test(src) || /^כלים: יוטיוב בלי פרסומות/.test(src); }
