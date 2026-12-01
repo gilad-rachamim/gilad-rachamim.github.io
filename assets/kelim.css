@@ -157,6 +157,8 @@ body[data-site]{--sans:"Assistant UI",system-ui,sans-serif;--serif:"Frank Ruhl U
 /* עמוד הכלים (27.11.2026): טקסט ההסבר גבוה מההערכה, והקישורים שבו "כיסו" את כותרות השאלות בבדיקת הנגישות */
 @media screen{body[data-tool="kelim_home"]>main>.seo-txt{contain-intrinsic-size:auto 120rem}}
 @media screen{body[data-tool="zmanim"]>main>.seo-txt{contain-intrinsic-size:auto 210rem}}
+/* פרשת השבוע (1.12.2026): כמה מקטעי הסבר ארוכים; ההערכה הקצרה הסתירה כותרות בבדיקת הנגישות */
+@media screen{body[data-tool="parasha"]>main>.seo-txt{content-visibility:visible}}
 
 /* מסך צר מאוד (26.11.2026): בלי גלישה אופקית בתפריט העליון */
 @media (max-width:380px){body.site-kelim .topbar .in{gap:.4rem;padding-inline:.7rem}body.site-kelim .brand{gap:.4rem}body.site-kelim .brand b{font-size:.9rem}}
@@ -177,3 +179,73 @@ body[data-site]{--sans:"Assistant UI",system-ui,sans-serif;--serif:"Frank Ruhl U
 @media (max-width:340px){body .topbar .topnav a{font-size:.8rem;padding:0 .25rem}}
 /* שם המיזם תמיד בשתי שורות במסך צר, כדי שהחלפת הגופן לא תזיז אותו */
 @media (max-width:480px){body .topbar .brand b{max-width:9em}}
+
+/* בלי קפיצות בטעינה (1.12.2026): שומרים מראש את הגובה של מכלים שהסקריפט ממלא. נמדד ברוחב 412. */
+@media screen and (max-width:760px){
+  body[data-tool="cheshbon_tik"] #tik-year{min-height:103px}
+  body[data-tool="cheshbon_tik"] #tik-prog{min-height:45px}
+  body[data-tool="cheshbon_tik"] #tik-msg,
+  body[data-tool="tefillin_ir"] #tf-week{min-height:61px}
+  body[data-tool="cheshbon_tik"] #tik-list,
+  body[data-tool="chanuka_chesed"] #ch-app,
+  body[data-tool="claude_skilim"] #sk-list,
+  body[data-tool="machshev_gibui"] #tz-list,
+  body[data-tool="tziyud"] #tz-list,
+  body[data-tool="miluim_tziyud"] #tz-list,
+  body[data-tool="shikum_tik"] #tk-list,
+  body[data-tool="machol_tifzoret"] .mc-box-ui,
+  body[data-tool="machol_tashbetz"] .mc-box-ui,
+  body[data-tool^="mail_"] #ml-types,
+  body[data-tool="sipurim"] #sy-list{min-height:100vh}
+  body[data-tool="chashiva_reviiot"] #tb,
+  body[data-tool="chashiva_avanim"] #tb{min-height:min(720px,100vh)}
+  body[data-tool="chanuka_chesed"] #ch-top{min-height:196px}
+  body[data-tool="eruim_ishurim"] #ish{min-height:179px}
+  body[data-tool="chashiva_chidon"] #kv-app{min-height:min(880px,100vh)}
+  body[data-tool="chashiva_shesh"] #ch-weekline{min-height:51px}
+  body[data-tool="chashiva_shesh"] #sb-botopts{min-height:39px}
+  body[data-tool="chashiva_shesh"] #sb-status{min-height:26px}
+  body[data-tool="chashiva_shesh"] .sb-wrap{min-height:min(490px,100vh)}
+  body[data-tool="kita_portal"] #kp-app{min-height:min(678px,100vh)}
+  body[data-tool="tahara"] #th,
+  body[data-tool="tahara_luach"] #th,
+  body[data-tool="tahara_hefsek"] #th,
+  body[data-tool="tahara_tevila"] #th{min-height:min(960px,100vh)}
+  body[data-tool="tiyulim_hotzaot"] #hz-demo,
+  body[data-tool="avoda_korot"] #ko-demo{min-height:133px}
+  body[data-tool="tiyulim_hotzaot"] #hz-people{min-height:169px}
+  body[data-tool="tiyulim_hotzaot"] #hz-list{min-height:min(830px,100vh)}
+  body[data-tool="avoda_korot"] #ko-clear{min-height:38px}
+  body[data-tool="omer-avot"] #oa-today{min-height:min(977px,100vh)}
+  body[data-tool="limudim_bagrut"] #bg-rows{min-height:min(408px,100vh)}
+  body[data-tool="luach_hakefel"] #kf-print-area{min-height:353px}
+  body[data-tool="maslul"] #ms-pick{min-height:163px}
+  body[data-tool="maslul"] #ms-daymsg{min-height:55px}
+  body[data-tool="maslul"] #ms-sum{min-height:85px}
+  body[data-tool="tefillin_ir"] #tf-status{min-height:111px}
+  body[data-tool="tefillin_ir"] #tf-times{min-height:84px}
+  body[data-tool^="mail_"] #ml-cats{min-height:135px}
+  body[data-tool="bait_shabat"] #sh-meals{min-height:min(788px,100vh)}
+  body[data-tool="bait_matana"] #mt-edit{min-height:min(595px,100vh)}
+  body[data-tool="omer-avot"] #oa:has(.hk-strip[hidden]) #oa-today{margin-top:48px}
+  body[data-tool="eruim_ishurim"] #ish-off{min-height:147px}
+  body[data-tool="chashiva_poker"] #tb{min-height:100vh}
+  body[data-tool="bait_matana"] #mt-root{min-height:min(893px,100vh)}
+  body[data-tool="sipurim"] #sy-list,
+  body[data-tool="sipur"] #sp-lib{min-height:100vh}
+  body[data-tool="dapei_tzvia"] #dz-tool,
+  body[data-tool^="mail_"] #ml-app{min-height:min(967px,100vh)}
+  body[data-tool="tizkoret"] #tz-today{min-height:415px}
+  body[data-tool="tizkoret"] #tz-nmsg{min-height:54px}
+  body[data-tool^="android"] #as-var-wrap{min-height:79px}
+  body[data-tool^="android"] #as-how{min-height:100vh}
+  body[data-tool="dapei_tzvia"] #dz-pick{min-height:190px}
+  body[data-tool="maarechet_shaot"] #ms-profiles{min-height:49px}
+  body[data-tool="maarechet_shaot"] #ms-tool{min-height:100vh}
+  body[data-tool^="android_"] section:has(>#as-pick){min-height:100vh}
+  #mt-root:has(>#mt-edit[hidden]+#mt-view[hidden])>:not(#mt-edit,#mt-view){display:none}
+  #th>div{min-height:min(910px,100vh)}
+  body[data-tool="eruim_ishurim"] #ish{min-height:179px}
+}
+/* שוליים של ילד ראשון לא מזיזים את כל המכל */
+#th,#th>div,#mt-root,#ish,body[data-tool="avoda_korot"] main>.tool{display:flow-root}
