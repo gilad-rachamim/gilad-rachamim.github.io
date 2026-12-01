@@ -1,0 +1,35 @@
+/* תיקון הכללי, אשר יצר, הפרשת חלה: תיבה עליונה, כפתורים, מחשבון והדפסה */
+.s1-box{background:rgba(212,176,98,.12);border:1px solid var(--gold);border-radius:14px;padding:.7rem .9rem;color:var(--cream)}
+.s1-box p{margin:.3rem 0;color:var(--cream);line-height:1.55}
+.s1-h{font-size:1.2rem;margin:.1rem 0 .5rem;color:var(--cream)}
+.s1-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.s1-ghost{border:1px solid var(--gold);color:var(--cream);background:transparent;min-height:44px}
+.s1-box .s1-small{font-size:.92rem}
+.tk-meter{height:.55rem;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin:.2rem 0 .6rem}
+.tk-meter i{display:block;height:100%;width:0;background:var(--gold)}
+.s1-box #tk-status{font-weight:700;font-size:1.12rem}
+.tk-done{font:inherit;font-size:1rem;min-height:44px;padding:.45rem 1rem;border-radius:10px;border:1px solid #7a5a12;background:transparent;color:#5f450b;cursor:pointer}
+.tk-done[aria-pressed=true]{background:#2f6b3a;border-color:#2f6b3a;color:#fff}
+.bk-paper.dark .tk-done{color:var(--gold);border-color:var(--gold)}
+.bk-paper.dark .tk-done[aria-pressed=true]{color:#fff}
+.tk-long summary{cursor:pointer;min-height:44px;font-weight:700}
+.s1-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}
+.s1-grid label{display:flex;flex-direction:column;gap:.2rem;font-size:.95rem;min-width:0}
+.s1-grid select,.s1-grid input,.ch-form input{font:inherit;font-size:1rem;min-height:44px;border-radius:10px;border:1px solid #8a7440;padding:.35rem .6rem;background:#fff;color:#111;width:100%;box-sizing:border-box}
+.s1-check{display:flex;align-items:center;gap:.5rem;min-height:44px;font-size:.95rem;cursor:pointer}
+.s1-check input{width:1.2rem;height:1.2rem;flex:none}
+.s1-box .ch-res{font-size:1.2rem;font-weight:700;border-top:1px solid var(--gold);padding-top:.5rem}
+.ch-form{display:grid;gap:.5rem}
+.ch-list{padding:0;list-style:none}
+.ch-list li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-bottom:1px solid rgba(122,90,18,.25);padding:.3rem 0}
+.ch-table{width:100%;border-collapse:collapse;margin:.6rem 0}
+.ch-table th,.ch-table td{border:1px solid rgba(212,176,98,.45);padding:.45rem .5rem;text-align:right}
+.s1-src{border-inline-start:3px solid var(--gold);padding-inline-start:.8rem}
+@media print{
+  body>*:not(main),main>*:not(:has(#kr-paper)){display:none!important}
+  main .tool{margin:0;padding:0;max-width:none}
+  #kr-paper{margin:0;box-shadow:none;background:#fff!important;color:#000!important;--fs:1.1rem!important;line-height:1.65}
+  #kr-paper .bk-foot{font-size:.75rem}
+  #kr-paper .tk-done,#kr-paper .ch-form,#kr-paper .ch-list button,#kr-paper details:not([open]){display:none!important}
+  #kr-paper[data-tool=asher_yatzar]{--fs:1.7rem!important;text-align:center}
+}
