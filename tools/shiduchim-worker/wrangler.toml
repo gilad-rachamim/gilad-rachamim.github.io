@@ -1,0 +1,16 @@
+# רשימת הפתיחה ובקשות ההקדשה של /kelim/shiduchim/ – Cloudflare Worker + D1 (חינמי), בלי cron. כל פריסה רק אחרי "כן" של גילעד.
+# פריסה ראשונה:  npx wrangler d1 create shiduchim  (להדביק את database_id)
+#                npx wrangler d1 execute shiduchim --remote --file schema.sql
+#                npx wrangler deploy && npx wrangler secret put SALT
+# לראות רשימה:   npx wrangler d1 execute shiduchim --remote --command "SELECT gender,age,area,status FROM waitlist"
+# לראות הקדשות:  npx wrangler d1 execute shiduchim --remote --command "SELECT * FROM hakdasha WHERE status='pending'"
+# בדיקה מקומית:  node test.mjs
+name = "shiduchim"
+main = "shiduchim.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shiduchim"
+database_id = "99cebb4f-ba66-4991-89f0-6e08e3657c64"
