@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = json.loads((ROOT / "tools/data/kodesh500-source.json").read_text(encoding="utf-8"))
 _k = (ROOT / "tools/check_dapei_kria.py").read_text(encoding="utf-8")
 exec(_k[_k.index("def nfc("):_k.index("def check(")])
-PAGES = ["al-hanisim"]
+PAGES = ["al-hanisim", "tikun-haklali", "asher-yatzar", "hafrashat-challah"]
 
 
 def whole(k, i):
