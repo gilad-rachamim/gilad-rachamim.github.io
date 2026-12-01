@@ -1421,7 +1421,7 @@ function testSenderReal() {
 // Reply-To הוא gilad@hakelim.com, ובעמודת "הערות" נרשם "גשר <תאריך>". warmReplies_ קורא את התשובות
 // וה"מתנה השנייה" יוצאת מ-hakelim.com. מי שענה כתב לכתובת הזאת, וזה האות שמסייע למיילים הבאים ממנה להגיע לדואר הנכנס.
 // שימו לב: תשובה למייל שיצא מ-Gmail לא צוברת מוניטין ל-hakelim.com כשלעצמה. המוניטין נבנה מהמייל השני, שיוצא מהדומיין.
-var BRIDGE_LINE = '<br><br>ועוד דבר קטן: מעכשיו אכתוב לכם גם מהכתובת gilad@hakelim.com. ענו למייל הזה רק עם השם שלכם.';
+var BRIDGE_LINE = '<br><br>ועוד דבר קטן: מעכשיו אכתוב לכם גם מהכתובת gilad@hakelim.com. ענו למייל הזה רק עם השם שלכם, ותקבלו ממני מתנה נוספת, באהבה.';
 function bridgeOn_() { return PropertiesService.getScriptProperties().getProperty('BRIDGE_ON') === '1'; }
 // האם להוסיף גשר למייל הזה: E1 בלבד, לא דרך Sender, ורק לכתובת שעוד לא קיבלה גשר או חימום
 function bridgeFor_(step, rows) {
