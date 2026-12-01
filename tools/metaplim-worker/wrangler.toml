@@ -1,0 +1,26 @@
+# מטפלים מומלצים (/kelim/tipul-post-trauma/) – Cloudflare Worker + Durable Object אחד (חינמי).
+# פריסה:        cd tools/metaplim-worker && npx wrangler deploy   (אותו חשבון כמו kelim-kvutzot)
+# בדיקה מקומית: node test.mjs   (מדמה את האחסון, בלי wrangler)
+# סודות (wrangler secret put): ADMIN_KEY (מחיקה והחזרה), HUB_SECRET (כמו ב-gilad-hub, להתראות לבוט הפרטי).
+name = "kelim-metaplim"
+main = "metaplim-worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "LIST"
+class_name = "Metaplim"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Metaplim"]
+
+# התראות לגילעד יוצאות דרך ה-Worker הקיים gilad-hub (POST /pc/send), בלי שינוי בקוד שלו.
+[[services]]
+binding = "HUB"
+service = "gilad-hub"
+
+# אין [triggers]: בחשבון החינמי כבר תפוסים 5 התזמונים.
+
+[vars]
+EXTRA_ORIGINS = ""
