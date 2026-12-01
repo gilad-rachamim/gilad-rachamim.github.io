@@ -1,0 +1,13 @@
+/* על הניסים: בחירת חג, שורת "היום", והדפסה לשבת */
+.bk-paper[data-holiday=ch] [data-hol=pu],.bk-paper[data-holiday=pu] [data-hol=ch]{display:none}
+.hn-today{background:rgba(212,176,98,.12);border:1px solid var(--gold);border-radius:14px;padding:.6rem .9rem}
+.hn-today p{margin:.15rem 0;color:var(--cream);line-height:1.55}
+.hn-today #hn-msg{font-weight:700;font-size:1.12rem}
+.hn-eve{display:flex;align-items:center;gap:.5rem;min-height:44px;color:var(--body);font-size:.95rem;cursor:pointer}
+.hn-eve input{width:1.2rem;height:1.2rem}
+@media print{
+  body>*:not(main),main>*:not(:has(#kr-paper)){display:none!important}
+  main .tool{margin:0;padding:0;max-width:none}
+  #kr-paper{margin:0;box-shadow:none;background:#fff!important;color:#000!important;--fs:1.1rem!important;line-height:1.65}
+  #kr-paper .bk-foot{font-size:.75rem}
+}
