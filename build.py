@@ -802,6 +802,8 @@ def kurs_band(p, meta):
 DEMO_DIR = ROOT / "assets" / "demo"
 DEMO_SPECS = ROOT / "tools" / "demo_video" / "specs"
 
+NO_DEMO_VIDEO = {"/kelim/", "/kelim/apps/"}
+
 def demo_block(meta, url):
     tool = meta.get("tool", "")
     if not tool or not (DEMO_DIR / f"{tool}.mp4").exists():
@@ -833,6 +835,7 @@ def demo_block(meta, url):
     mdr = MADRICHIM.get(tool) or {}
     old = not (mdr.get("replace_demo") and mdr.get("youtube") and not meta.get("lang") and BASE + mdr.get("page", "") == url)
     old = old and (bool(meta.get("lang")) or url.replace(BASE, "") not in VIDEOS_BY_PAGE)  # סרטון יוטיוב חדש בדף מחליף את ההדגמה הישנה
+    old = old and url.replace(BASE, "") not in NO_DEMO_VIDEO  # בדף יש כבר סרטון ידני אחר – בלי כפילות (1.12.2026)
     video = (
         f'<video class="dv-video{' dv-wide' if wide else ''}" controls playsinline preload="none" poster="{poster}" width="{1280 if wide else 720}" height="{720 if wide else 1280}" aria-label="{html_lib.escape(spec.get("description", name))}" data-dv-play="{tool}">'
         f'<source src="{v}" type="video/mp4"></video>'
