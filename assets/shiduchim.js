@@ -41,7 +41,7 @@
       if (typeof j.n !== 'number') return;
       cnt.textContent = '';
       if (!j.n) { cnt.textContent = 'הרשימה נפתחה עכשיו. אפשר להיות מהראשונים.'; }
-      else { cnt.appendChild(el('b', '', String(j.n))); cnt.appendChild(document.createTextNode(j.n === 1 ? ' כבר ברשימת הפתיחה' : ' כבר ברשימת הפתיחה')); }
+      else { cnt.appendChild(el('b', '', String(j.n))); cnt.appendChild(document.createTextNode(' כבר ברשימת הפתיחה')); }
       cnt.hidden = false;
     }).catch(function () {});
   }
