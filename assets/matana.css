@@ -1,5 +1,5 @@
 /* דפי מתנה קצרים /matana/ - מסך אחד בטלפון, בלי תפריט */
-:root{--bg:#0f1d1c;--card:#17302d;--line:#2c4a46;--gold:#e8b94a;--ink:#f6f2e7;--mut:#b9c9c5;--wa:#1faa59}
+:root{--bg:#0f1d1c;--card:#17302d;--line:#2c4a46;--gold:#e8b94a;--ink:#f6f2e7;--mut:#b9c9c5;--wa:#0f7f3e}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body.mt{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding-bottom:84px;overflow-x:hidden}
