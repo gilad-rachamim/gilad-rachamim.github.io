@@ -1,16 +1,19 @@
 # רילס יומי ל"החדשות ב-3 דקות" (תוכנית העצמת החדשות, צעד 3; גילעד אישר את הדוגמה 18.11.2026).
-# בכל ערב אחרי מהדורת 20:00: מרנדר סרטון 1080x1920 מהמהדורה (tools/news-reel/reel.py)
+# אחרי מהדורת הצהריים ומהדורת הערב: מרנדר סרטון 1080x1920 מהמהדורה (tools/news-reel/reel.py)
 # ושולח לשרת החדשות (/reel), שמעלה אותו כרילס לדף בפייסבוק. בשבת וחג השרת מסרב.
+# 1.12.2026: GitHub מריץ משימות מתוזמנות באיחור של שעות, ולכן: כמה זמני הרצה, מהדורה עד 9 שעות,
+# וסימון <מזהה>.reel.txt ב-Release בשם media כדי שאותה מהדורה לא תעלה פעמיים.
 name: news-reel
 on:
   schedule:
-    - cron: "25 11 * * *"
-    - cron: "25 18 * * *"
+    - cron: "25 11,12,13,15,18,19,20 * * *"
   workflow_dispatch:
     inputs:
       edition:
         description: "שם המהדורה (צהריים / ערב / בוקר)"
         default: "ערב"
+permissions:
+  contents: write
 concurrency: { group: news-reel, cancel-in-progress: false }
 jobs:
   reel:
@@ -27,19 +30,28 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
       - name: render
         id: r
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           set +e
           ED="${{ github.event.inputs.edition }}"
-          if [ -z "$ED" ]; then
-            if [ "${{ github.event.schedule }}" = "25 11 * * *" ]; then ED="צהריים"; else ED="ערב"; fi
+          if [ -n "$ED" ]; then
+            python tools/news-reel/reel.py reel.mp4 "$ED" --fresh --max-age 9
+          else
+            python tools/news-reel/reel.py reel.mp4 --fresh --max-age 9 --skip בוקר --release media
           fi
-          python tools/news-reel/reel.py reel.mp4 "$ED" --fresh
-          echo "code=$?" >> "$GITHUB_OUTPUT"
+          C=$?
+          echo "code=$C" >> "$GITHUB_OUTPUT"
+          # 3 = אין מהדורה טרייה, 4 = כבר עלתה. כל קוד אחר הוא תקלה שצריך לראות.
+          if [ $C -ne 0 ] && [ $C -ne 3 ] && [ $C -ne 4 ]; then exit $C; fi
       - name: post
         if: steps.r.outputs.code == '0'
-        env: { KEY: "${{ secrets.KELIM_NEWS_KEY }}" }
+        env: { KEY: "${{ secrets.KELIM_NEWS_KEY }}", GH_TOKEN: "${{ github.token }}" }
         run: |
           TEXT=$(python -c "import urllib.parse;print(urllib.parse.quote(open('reel.mp4.txt',encoding='utf-8').read()))")
-          curl -sS -m 300 -X POST --data-binary @reel.mp4 -H "content-type: video/mp4" \
-            "https://kelim-news.gilad4049.workers.dev/reel?key=$KEY&text=$TEXT" | tee out.json
-          grep -q '"ok":true' out.json || grep -q 'שבת' out.json
+          curl -sS -m 300 -X POST --data-binary @reel.mp4 -H "content-type: video/mp4"             "https://kelim-news.gilad4049.workers.dev/reel?key=$KEY&text=$TEXT" | tee out.json
+          if grep -q '"ok":true' out.json; then
+            ID=$(cat reel.mp4.id); echo "$ID" > "$ID.reel.txt"
+            gh release upload media "$ID.reel.txt" --clobber
+          else
+            grep -q 'שבת' out.json
+          fi

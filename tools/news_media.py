@@ -3,6 +3,8 @@
 
   python tools/news_media.py full  OUTDIR [--edition ערב] [--fresh]   -> OUTDIR/edition.mp3 + edition.mp4 + edition.txt
   python tools/news_media.py short OUTDIR [--voice edge|gemini] [--edition ערב] [--fresh] -> OUTDIR/short-<voice>.mp4 + .txt
+  --fresh --max-age 9: מדלג על מהדורה ישנה (ברירת מחדל 3 שעות; ב-GitHub ההרצות המתוזמנות מתעכבות שעות).
+  --skip בוקר: לא לקחת מהדורה בשם הזה.  --release media: מדלג על מהדורה שכבר הופקה (קוד יציאה 4).
 
 הקול החינמי: edge-tts (he-IL-AvriNeural). Gemini Fenrir רק לסרטון הקצר ורק מקומית (voice.py של הכלים).
 אין תמונות או וידאו של אירועים אמיתיים: רק כרטיסי טקסט מעוצבים (זהב על שחור), תנועה, זומים וכתוביות.
@@ -39,14 +41,14 @@ def dur_of(p):
 
 
 # ---------------------------------------------------------------- מהדורה
-def get_edition(want=None, fresh=False):
+def get_edition(want=None, fresh=False, max_age=3.0, skip=()):
     req = urllib.request.Request(API, headers={"User-Agent": "kelim-media"})
     for e in json.load(urllib.request.urlopen(req, timeout=30)):
-        if not want or e.get("name") == want:
+        if (not want or e.get("name") == want) and e.get("name") not in skip:
             if not e.get("sections") or not e["sections"].get("main"):
                 continue
             age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(e["at"].replace("Z", "+00:00"))
-            if fresh and age > datetime.timedelta(hours=3):
+            if fresh and age > datetime.timedelta(hours=max_age):
                 print("stale edition", e["at"]); sys.exit(3)
             return e
     sys.exit("no edition")
@@ -287,13 +289,14 @@ def main():
         sys.exit(__doc__)
     mode, outdir = a[0], pathlib.Path(a[1]); outdir.mkdir(parents=True, exist_ok=True)
     opt = lambda k, d=None: (a[a.index(k) + 1] if k in a else d)
-    ed = get_edition(opt("--edition"), "--fresh" in a)
+    ed = get_edition(opt("--edition"), "--fresh" in a, float(opt("--max-age", 3)), tuple(filter(None, opt("--skip", "").split(","))))
     eid = f"{ed['at'][:10]}-{ed['time'].replace(':', '')}"
     (outdir / "id.txt").write_text(eid, encoding="utf-8")
-    if opt("--release") and mode == "full":
+    if opt("--release"):
         have = subprocess.run(["gh", "release", "view", opt("--release"), "--json", "assets", "-q", ".assets[].name"],
                               capture_output=True, text=True).stdout.split()
-        if f"{eid}.mp3" in have and f"{eid}.mp4" in have:
+        need = [f"{eid}.mp3", f"{eid}.mp4"] if mode == "full" else [f"{eid}.reel.txt"]  # short: סימון "כבר עלה כרילס"
+        if all(n in have for n in need):
             print("כבר קיים", eid); sys.exit(4)
     tmp = tempfile.mkdtemp(prefix="nm-audio-")
     if mode == "full":
