@@ -1,0 +1,73 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "tool": "shiduchim_tmuna",
+ "title": "תמונה לכרטיס שידוכים – חיתוך, אור ורקע בחינם | הכלים של גילעד רחמים",
+ "description": "מכינים תמונה לכרטיס שידוכים מתמונה שכבר יש בטלפון: חיתוך אוטומטי לפנים, הבהרה, רקע נקי או מטושטש, והורדה. בחינם, והתמונה לא נשלחת לשום שרת.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shiduchim.css\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"התמונה שלי עולה לשרת?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"לא. כל העיבוד נעשה בדפדפן שלכם, והתמונה לא נשלחת לשום מקום.\"}},{\"@type\":\"Question\",\"name\":\"זה בחינם?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"כן, בלי הרשמה, בלי הגבלה על מספר התמונות ובלי סימן מים.\"}},{\"@type\":\"Question\",\"name\":\"איזה גודל תמונה מתאים לכרטיס?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"יחס של 4 על 5, לגובה, מתאים לכרטיס ולווטסאפ. אפשר לבחור גם ריבוע.\"}},{\"@type\":\"Question\",\"name\":\"הרקע נחתך לא מדויק, מה עושים?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"צלמו מול רקע בהיר ואחיד, בחרו \\\"מטושטש\\\" שמסתיר אי־דיוקים, או השתמשו בכלי הסרת הרקע של האתר.\"}},{\"@type\":\"Question\",\"name\":\"הכלי מחליק עור או משנה פנים?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"לא. רק חיתוך, אור, ניגודיות, חמימות ורקע. כך הצד השני רואה אתכם באמת.\"}},{\"@type\":\"Question\",\"name\":\"כמה תמונות לשים בכרטיס?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"תמונה אחת טובה עדיפה על כמה בינוניות. אם השדכן מבקש עוד, שלחו גם תמונה בגוף מלא.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shiduchim.js\" defer></script><script src=\"/assets/shiduchim-tmuna.js\" defer></script>",
+ "og_title": "תמונה לכרטיס שידוכים, בחינם ובלי להעלות לשרת",
+ "priority": "0.8",
+ "crumbs": [["שידוכים – לחופה", "/kelim/shiduchim/"], ["תמונה לכרטיס", null]]
+} -->
+<header class="k-hero">
+  <h1>תמונה לכרטיס שידוכים: חיתוך, אור ורקע</h1>
+  <p class="sub">בוחרים תמונה מהטלפון, והכלי חותך סביב הפנים, מבהיר ומנקה רקע. הכול קורה במכשיר שלכם – התמונה לא נשלחת לאף אחד.</p>
+</header>
+<section class="k-sec" aria-label="בחירת תמונה">
+  <div class="k-form">
+    <label class="sh-f">בחרו תמונה (JPG או PNG)<input type="file" id="st-file" accept="image/*"></label>
+    <p class="sh-msg" id="st-msg" role="status"></p>
+  </div>
+</section>
+<section class="k-sec" id="st-demo" aria-labelledby="st-demo-h">
+  <h2 id="st-demo-h">דוגמה: לפני ואחרי (איור)</h2>
+  <div class="sh-ba">
+    <figure><canvas id="st-before" width="400" height="500" role="img" aria-label="איור לפני: דמות קטנה וחשוכה על רקע עמוס"></canvas><figcaption>לפני: רחוק, חשוך, רקע עמוס</figcaption></figure>
+    <figure><canvas id="st-after" width="400" height="500" role="img" aria-label="איור אחרי: פנים קרובות ומוארות על רקע נקי"></canvas><figcaption>אחרי: קרוב, מואר, רקע נקי</figcaption></figure>
+  </div>
+</section>
+<section class="k-sec" id="st-work" hidden aria-label="עריכת התמונה">
+  <canvas class="sh-stage" id="st-canvas" role="img" aria-label="התמונה שלכם אחרי העריכה"></canvas>
+  <div class="k-form" style="margin-top:1rem">
+    <div class="sh-row"><button type="button" class="btn btn-line" id="st-auto">שיפור אוטומטי</button></div>
+    <div class="sh-f"><span>רקע</span><div class="sh-chips" id="st-bg" role="group" aria-label="רקע"><button type="button" value="orig" aria-pressed="true">מקורי</button><button type="button" value="blur" aria-pressed="false">מטושטש</button><button type="button" value="white" aria-pressed="false">לבן</button><button type="button" value="tchelet" aria-pressed="false">תכלת</button><button type="button" value="krem" aria-pressed="false">קרם</button><button type="button" value="menta" aria-pressed="false">מנטה</button></div></div>
+    <div class="sh-f"><span>צורה</span><div class="sh-chips" id="st-ratio" role="group" aria-label="צורת התמונה"><button type="button" value="0.8" aria-pressed="true">לגובה 4:5</button><button type="button" value="1" aria-pressed="false">ריבוע</button></div></div>
+    <label class="sh-range">אור<input type="range" id="st-light" min="-40" max="60" value="0"></label>
+    <label class="sh-range">ניגודיות<input type="range" id="st-contrast" min="-30" max="30" value="0"></label>
+    <label class="sh-range">חמימות<input type="range" id="st-warm" min="-60" max="60" value="0"></label>
+    <label class="sh-range">הגדלה<input type="range" id="st-zoom" min="1" max="3" step="0.02" value="1"></label>
+    <label class="sh-range">ימינה־שמאלה<input type="range" id="st-dx" min="-60" max="60" value="0"></label>
+    <label class="sh-range">מעלה־מטה<input type="range" id="st-dy" min="-60" max="60" value="0"></label>
+    <div class="sh-row"><button type="button" class="sh-big" id="st-card">להכניס לכרטיס שלי</button><button type="button" class="btn btn-line" id="st-dl">להוריד את התמונה</button></div>
+  </div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">איזו תמונה לשים בכרטיס שידוכים</h2>
+  <p>התמונה בכרטיס צריכה להראות אתכם כמו שתיראו בפגישה: עדכנית, ברורה ונעימה. היא לא צריכה להיות של צלם. טלפון, אור טוב וחבר סבלני מספיקים. מי שמקבל את הכרטיס צריך לראות פנים, מבט וחיוך – ולא לחפש אתכם בתוך נוף.</p>
+  <h3>אור</h3>
+  <p>הכי מחמיא: ליד חלון, או בחוץ בבוקר ובשעה שלפני השקיעה, כשהאור רך. עומדים עם הפנים אל האור, לא עם הגב אליו. שמש ישירה בצהריים יוצרת צללים קשים, ופלאש מקרוב משטח את הפנים.</p>
+  <h3>מרחק וזווית</h3>
+  <p>מצלמה בגובה העיניים או מעט מעליו, ממרחק של מטר וחצי לפחות. סלפי מקרוב מגדיל את האף ומעוות. עדיף לבקש ממישהו לצלם, או להניח את הטלפון ולהשתמש בטיימר.</p>
+  <h3>רקע</h3>
+  <p>קיר בהיר, צמחייה או רקע רחוק ורגוע. אם הרקע עמוס, בוחרים כאן "מטושטש" או צבע אחיד. לגזירה מדויקת במיוחד יש גם <a class="gold" href="/kelim/machshev/hasarat-reka/">הסרת רקע מתמונה</a>.</p>
+  <h3>לבוש והבעה</h3>
+  <p>בגד שאתם מרגישים בו טוב, מכובד ומוכר לכם. צבע אחד נקי עובד טוב. חיוך אמיתי מגיע כשצוחקים רגע לפני הצילום – צלמו הרבה, ובחרו אחת.</p>
+  <h3>מה לא לשים</h3>
+  <p>תמונה קבוצתית, תמונה חתוכה שנשארה בה יד של מישהו אחר, משקפי שמש, פילטרים שמשנים את הפנים, ותמונה ישנה. הכלי כאן משפר אור, חיתוך ורקע בלבד – הוא לא משנה את תווי הפנים.</p>
+  <h3>איך הכלי עובד</h3>
+  <p>זיהוי הפנים וההפרדה מהרקע רצים בתוך הדפדפן. בפעם הראשונה נטענים כמה מגה־בייט, ולכן כדאי להתחבר לרשת טובה. אין העלאה, אין חשבון ואין שמירה אצלנו.</p>
+  <h3>ואחרי התמונה</h3>
+  <p>לחיצה על "להכניס לכרטיס שלי" מעבירה את התמונה ל<a class="gold" href="/kelim/shiduchim/kartis/">כרטיס שידוכים</a>. משם אפשר להוריד ולשלוח, ולהצטרף ל<a class="gold" href="/kelim/shiduchim/">לחופה – אתר השידוכים</a>. לשינויי גודל ומשקל קובץ יש <a class="gold" href="/kelim/machshev/tmuna/">כלי התמונות</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>התמונה שלי עולה לשרת?</summary><p>לא. כל העיבוד נעשה בדפדפן שלכם, והתמונה לא נשלחת לשום מקום.</p></details>
+  <details><summary>זה בחינם?</summary><p>כן, בלי הרשמה, בלי הגבלה על מספר התמונות ובלי סימן מים.</p></details>
+  <details><summary>איזה גודל תמונה מתאים לכרטיס?</summary><p>יחס של 4 על 5, לגובה, מתאים לכרטיס ולווטסאפ. אפשר לבחור גם ריבוע.</p></details>
+  <details><summary>הרקע נחתך לא מדויק, מה עושים?</summary><p>צלמו מול רקע בהיר ואחיד, בחרו "מטושטש" שמסתיר אי־דיוקים, או השתמשו בכלי הסרת הרקע של האתר.</p></details>
+  <details><summary>הכלי מחליק עור או משנה פנים?</summary><p>לא. רק חיתוך, אור, ניגודיות, חמימות ורקע. כך הצד השני רואה אתכם באמת.</p></details>
+  <details><summary>כמה תמונות לשים בכרטיס?</summary><p>תמונה אחת טובה עדיפה על כמה בינוניות. אם השדכן מבקש עוד, שלחו גם תמונה בגוף מלא.</p></details>
+</section>
+<!--/seo-txt-->
