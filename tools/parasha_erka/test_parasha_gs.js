@@ -5,7 +5,7 @@ const path = require('path');
 const vm = require('vm');
 const assert = require('assert');
 
-const CODE = fs.readFileSync(path.join(__dirname, '..', 'leads-apps-script.gs'), 'utf8');
+const CODE = fs.readFileSync(process.env.LEADS_GS || path.join(__dirname, '..', 'leads-apps-script.gs'), 'utf8');
 const OWNER = 'gilad4049@gmail.com';
 const SRC = 'מתנה: parasha';
 // שעון ישראל בדצמבר-ינואר: UTC+2
@@ -305,6 +305,19 @@ test('מעל המכסה של ריצה אחת: 16:00 משלימה, בלי כפי�
   eq(t.sent().length, 60);
   eq(new Set(t.sent().map((m) => m.to)).size, 60);
 });
+
+test('"פרסומת": רק עם קישור ישיר לדף מכירה, בלי כפילות', () => {
+  const t = load(), c = t.ctx;
+  const subj = (href, s) => c.adLabel_({ subject: s || 'נושא', htmlBody: '<a href="' + href + '">x</a>' }).subject;
+  ['https://payhip.com/b/mXida', 'https://hakelim.com/go/e/p-knyeo/?c=a', 'https://hakelim.com/go/e/shidrug-esek/', 'https://hakelim.com/matana/esek/shidrug/', 'https://hakelim.com/go/e/kurs-claude/']
+    .forEach((h) => eq(subj(h), 'פרסומת: נושא'));
+  ['https://hakelim.com/go/e/kvutza/', 'https://hakelim.com/claude-kvutza/', 'https://hakelim.com/matana/parasha/toda/', 'https://hakelim.com/go/e/kartis-mohel/', 'https://wa.me/972584049049', 'https://hakelim.com/kelim/#litmoch']
+    .forEach((h) => eq(subj(h), 'נושא'));
+  eq(subj('https://payhip.com/b/x', 'פרסומת: כבר'), 'פרסומת: כבר');
+});
+
+module.exports = { load };
+if (require.main !== module) return;   // test_leads_dedupe.js משתמש בתחליפים בלבד
 
 let failed = 0;
 for (const [name, fn] of tests) {

@@ -29,6 +29,8 @@ body.mt{--ink:#fff;--mut:#fff;--gold:#ffe600;background:#4b1d95 linear-gradient(
 .pr-copy{width:100%;background:#4b1d95;color:#fff}
 .mt-trust,.mt-priv,.mt-priv a{color:#fff}
 .mt-dock{background:#2a1250;border-top:3px solid #ffe600}
+.pr-shot{display:block;margin:.2rem auto .7rem;width:100%;max-width:21rem;height:190px;object-fit:cover;object-position:top;border-radius:14px;border:3px solid #ffe600;box-shadow:0 12px 28px rgba(0,0,0,.4);transform:rotate(-1.5deg);background:#fff}
+.pr-by{text-align:center;font-weight:700;margin:.6rem 0 .2rem}.pr-ded{border:2px solid #c9a227;background:#fffaf0}
 </style>"""
 
 
@@ -56,6 +58,7 @@ landing = f"""
 <span class="mt-pill">🕯️ פרשת {e(d['parasha'])} · שבת חנוכה · מיזם חסד</span>
 <h1 data-h="{data_h}"><span class="free">בחינם!</span> שולחן שבת מוכן: 10 דברי תורה + חידון לילדים</h1>
 <p class="mt-sub">ערכה להדפסה {lead}פרשת {e(d['parasha'])}{when}: דברי תורה של דקה, חידון בשלוש רמות גיל ושאלה שפותחת שיחה.</p>
+<img class="pr-shot" src="/assets/erka/{d['slug']}-preview.webp" width="720" height="631" alt="העמוד הראשון של ערכת שולחן שבת לפרשת {e(d['parasha'])}: דברי תורה של דקה עם פסוק, מסר ושאלה" fetchpriority="high" decoding="async">
 <form class="mt-form" id="form" action="{SCRIPT}" method="POST" data-next="/matana/parasha/toda/" novalidate>
 <input type="hidden" name="מקור" value="מתנה: parasha">
 <input type="hidden" name="_page" value="">
@@ -69,10 +72,11 @@ landing = f"""
 <button class="mt-btn" type="submit">שלחו לי את הערכה בחינם</button>
 <p class="mt-micro">מגיעה למייל תוך דקות. בלי תשלום ובלי כרטיס אשראי.</p>
 </form>
+<p class="pr-by">מיזם הכלים של גילעד רחמים · מיזם חסד, בלי כוונת רווח</p>
 
 <section class="pr-card" aria-labelledby="in-h">
 <h2 id="in-h">מה יש בערכה לפרשת {e(d['parasha'])}?</h2>
-<ul><li><b>10 דברי תורה של דקה</b>, כל אחד עם פסוק, רעיון למעשה ושאלה לשולחן</li><li><b>חידון לילדים</b>: {nq} שאלות ותשובות, בשלוש רמות גיל</li><li><b>שאלה לדיון</b>: למה חנוכה שמונה ימים?</li></ul>
+<ul><li><b>10 דברי תורה של דקה</b>, כל אחד עם פסוק, רעיון למעשה ושאלה לשולחן</li><li><b>חידון לילדים</b>: {nq} שאלות ותשובות, בשלוש רמות גיל</li><li><b>שאלה לדיון</b>: למה חנוכה שמונה ימים?</li><li><b>6 עמודים מעוצבים להדפסה</b>, בצבע או בשחור-לבן</li></ul>
 <details><summary>לכל עשרת הנושאים</summary><ol>{titles}</ol></details>
 </section>
 
@@ -89,6 +93,11 @@ landing = f"""
 <ul>{quiz}</ul>
 <p>התשובות מחכות בערכה.</p>
 <a class="mt-btn mt-gold" href="#form">שלחו לי את הערכה בחינם</a>
+</section>
+
+<section class="pr-card pr-ded" aria-labelledby="ded-h">
+<h2 id="ded-h">🕯️ ערכה לעילוי נשמת יקיריכם</h2>
+<p>בראש כל ערכה יש מסגרת הקדשה: לעילוי נשמת, לרפואה או להצלחה. מי שרוצה מקדיש שבוע בכל סכום, והשם מופיע בערכה שמגיעה לכל המשפחות. זו בחירה בלבד, והערכה בחינם לכולם.</p>
 </section>
 
 <section class="pr-card" aria-labelledby="faq-h">
@@ -112,7 +121,7 @@ thanks = f"""
 
 <section class="pr-card" aria-labelledby="hk-h">
 <h2 id="hk-h">רוצים להקדיש את דברי התורה השבוע, בכל סכום?</h2>
-<p>לעילוי נשמת, לרפואה או להצלחה. אחרי שאאשר איתכם את הנוסח, שורת ההקדשה תופיע בראש דפי פרשת השבוע באתר ובראש מיילי הערכה של אותו שבוע.</p>
+<p>לעילוי נשמת, לרפואה או להצלחה. אחרי שאאשר איתכם את הנוסח, שורת ההקדשה תופיע במסגרת בראש הערכה המודפסת, בראש מיילי הערכה של אותו שבוע ובראש דפי פרשת השבוע באתר.</p>
 <p>אין מחיר קבוע. התמיכה עוזרת לפרסם את דברי התורה ולהחזיק את השרתים. מיזם חסד, בלי כוונת רווח.</p>
 <p><b>1. מעבירים בכל סכום</b>, בביט או בפייבוקס, למספר:</p>
 <p class="pr-num">058-404-9049</p>

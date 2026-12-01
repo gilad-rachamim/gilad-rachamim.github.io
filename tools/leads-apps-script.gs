@@ -81,7 +81,9 @@ function doPost(e) {
     // "ממתין למייל" (והריצה היומית משלימה) רק מעל התקרה היומית או כששתי הדרכים נכשלו
     var src = clean(p['מקור']);
     if (email && needsMail_(src)) {
-      var late = underDailyCap() ? sendNow_(name, email, token, consent, src) : PENDING;
+      // הרשמה חוזרת לאותו דף: המייל לא יוצא שוב
+      var late = mailedRecently_(sh.getDataRange().getValues(), email, String(row[C['מקור']]), token) ? DUP_MAIL
+        : underDailyCap() ? sendNow_(name, email, token, consent, src) : PENDING;
       if (late) sh.getRange(sh.getLastRow(), C['הערות'] + 1).setValue(addNote_(row[C['הערות']], late));
       else if (isParasha_(src)) parashaMark_(sh, sh.getLastRow());
     }
@@ -147,7 +149,7 @@ function unsubscribe_(token) {
 }
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click');
+  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label');
   if (p.u) {
     if (unsubscribe_(p.u)) return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
     return page('הקישור לא נמצא', 'אפשר פשוט להשיב למייל ולכתוב "הסרה".');
@@ -205,7 +207,7 @@ var SUBJECTS = {
   'E-3w': 'ארבע שאלות ששווה לשאול כל מוהל',
   'E-1w': 'שמונה ימים: מה עושים בכל יום, מהלידה ועד הברית',
   'E-birth': 'מזל טוב? (ואם עוד לא – הכול בסדר)',
-  'E-post': 'פרסומת: תודה – וימי ההחלמה'
+  'E-post': 'תודה – וימי ההחלמה'
 };
 function REVIEW_URL() { return PropertiesService.getScriptProperties().getProperty('REVIEW_URL') || ''; }
 
@@ -337,6 +339,50 @@ function dueStep(r, today) {
   return { step: ready.length ? ready[ready.length - 1] : null, next: nextFuture || null };
 }
 
+// ---------- מניעת כפילות לפי כתובת (1.12.2026) ----------
+function lastSentByEmail_(data) {                          // המייל האחרון לכל כתובת, בכל השורות שלה
+  var out = {};
+  data.forEach(function (x) {
+    var k = String(x[C['מייל']]).toLowerCase(), t = x[C['נשלח לאחרונה']];
+    if (t instanceof Date && (!out[k] || t > out[k])) out[k] = t;
+  });
+  return out;
+}
+// עותק של השורה עם המצב של הכתובת: השלב המתקדם ביותר וסטטוס נקבע/נערכה משורות אחרות שלה.
+// כך הרשמה חוזרת לא מתחילה את הסדרה מחדש. שורות שרחוקות יותר מ-270 יום (לידה אחרת) לא נספרות
+function nurtureState_(rows, r) {
+  var m = r.slice(), near = rows.filter(function (x) { return !(Math.abs(x[C['תאריך']] - r[C['תאריך']]) > 270 * 864e5); });
+  near.forEach(function (x) {
+    var st = x[C['סטטוס']];
+    if (st === 'נערכה' || (st === 'נקבע' && m[C['סטטוס']] !== 'נערכה')) m[C['סטטוס']] = st;
+  });
+  var codes = planFor(m).map(function (p) { return p[0]; }), top = codes.indexOf(String(m[C['שלב בסדרה']]));
+  near.forEach(function (x) {
+    var k = codes.indexOf(String(x[C['שלב בסדרה']]));
+    if (k > top) { top = k; m[C['שלב בסדרה']] = codes[k]; }
+  });
+  if (near.some(function (x) { return x[C['שלב בסדרה']] === 'done'; })) m[C['שלב בסדרה']] = 'done';
+  return m;
+}
+// האם לכתובת הזו כבר יצא (או ממתין לצאת) המייל של אותו דף ב-RESEND_DAYS הימים האחרונים, משורה קודמת
+var RESEND_DAYS = 7;
+var DUP_MAIL = 'כפול, המייל כבר נשלח';
+function mailedRecently_(data, email, src, token) {
+  if (email === CFG.OWNER_EMAIL) return false;             // בדיקות מהעורך
+  var since = Date.now() - RESEND_DAYS * 864e5;
+  for (var i = 1; i < data.length; i++) {
+    var r = data[i];
+    if (r[C['טוקן']] === token) break;                     // רק שורות שלפני ההרשמה הנוכחית
+    if (String(r[C['מייל']]).toLowerCase() !== email || String(r[C['מקור']]) !== src) continue;
+    var note = String(r[C['הערות']] || '');
+    if (note.indexOf('מייל נכשל') > -1 || note.indexOf('כפול,') > -1) continue;   // לשורה הזו לא יצא
+    if (note.indexOf(PENDING) > -1) return true;           // בתור, יצא בריצה היומית
+    var at = note.indexOf('מייל נשלח באיחור') > -1 ? r[C['נשלח לאחרונה']] : r[C['תאריך']];
+    if (at instanceof Date && at.getTime() > since) return true;
+  }
+  return false;
+}
+
 // ---------- סדרת מיילים (טריגר יומי 10:00) ----------
 function dailyNurture(dryRun) {
   dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
@@ -357,16 +403,27 @@ function dailyNurture(dryRun) {
   }
   try { first_ = first_.concat(buyerNurture(dryRun)); } catch (eB) { log('buyerNurture: ' + eB); }
   var data = sh.getDataRange().getValues(), today = new Date(), blocked = removedEmails_(data);
+  var seen = {}, lastTo = lastSentByEmail_(data), byEmail = {};
+  data.slice(1).forEach(function (x) {                       // כל שורות סדרת הברית של כל כתובת
+    var k = String(x[C['מייל']]).toLowerCase();
+    if (!isGift_(x[C['מקור']])) (byEmail[k] = byEmail[k] || []).push(x);
+  });
   for (var i = data.length - 1; i >= 1 && sent.length < 40; i--) {   // מהליד החדש לישן
-    var r = data[i];
-    if (blocked[String(r[C['מייל']]).toLowerCase()]) continue;
+    var r = data[i], em = String(r[C['מייל']]).toLowerCase();
+    if (blocked[em]) continue;
     if (isGift_(r[C['מקור']])) continue;                  // לדפי המתנה יש סדרה משלהם (giftNurture)
     if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
     if (r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']] || closed[r[C['סטטוס']]] || r[C['שלב בסדרה']] === 'done') continue;
-    var lastSent = r[C['נשלח לאחרונה']];
-    var ds = dueStep(r, today);
-    if (!ds.step) { sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(ds.next ? ds.next[1] : ''); continue; }
-    if (ds.step[0] !== 'E1' && lastSent instanceof Date && addDays(lastSent, 5) > today) continue; // מרווח 5 ימים
+    if (seen[em]) continue;                                // אותה כתובת בכמה שורות – רק השורה החדשה
+    seen[em] = 1;
+    if (byEmail[em].some(function (x) { return closed[x[C['סטטוס']]]; })) continue;   // נסגר בשורה אחת = נסגרה הכתובת
+    var state = nurtureState_(byEmail[em], r);
+    if (state[C['שלב בסדרה']] === 'done') continue;
+    var lastSent = lastTo[em];
+    var ds = dueStep(state, today);
+    if (!ds.step) { if (!dryRun) sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(ds.next ? ds.next[1] : ''); continue; }
+    // מרווח מהמייל האחרון לכתובת, בכל השורות שלה: 5 ימים, ול-E1 לפחות 20 שעות
+    if (lastSent && today - lastSent < (ds.step[0] === 'E1' ? 20 * 3600e3 : 5 * 864e5)) continue;
     if (ds.step[0] === 'E-post' && !REVIEW_URL()) continue; // מחכה לקישור הביקורת של Google Business
     var first = firstName(r[C['שם']]);
     var html = wrapHtml(mailBody(ds.step[0], ds.step[2]).replace(/\{שם\}/g, first), unsubLink(r[C['טוקן']]));
@@ -763,18 +820,21 @@ function giftSeries_(dryRun) {
   dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
   if (!dryRun && isShabbatOrHoliday(new Date())) return [];
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
-  var data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {}, blocked = removedEmails_(data), lastTo = {};
-  data.forEach(function (x) {                              // המייל האחרון לכל כתובת, בכל השורות שלה
-    var k = String(x[C['מייל']]).toLowerCase(), t = x[C['נשלח לאחרונה']];
-    if (t instanceof Date && (!lastTo[k] || t > lastTo[k])) lastTo[k] = t;
+  var data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {}, blocked = removedEmails_(data), lastTo = lastSentByEmail_(data);
+  var reached = {};                                        // השלב המתקדם ביותר לכל כתובת ודף, בכל השורות
+  var gKey = function (x) { return String(x[C['מייל']]).toLowerCase() + '|' + giftSlug_(x[C['מקור']]); };
+  var stopped = {};                                        // סומן "לא רלוונטי" באחת השורות
+  data.forEach(function (x) {
+    if (isGift_(x[C['מקור']]) && x[C['סטטוס']] === 'לא רלוונטי') stopped[gKey(x)] = 1;
+    var n = GIFT_STEPS.map(function (s) { return s[0]; }).indexOf(String(x[C['שלב בסדרה']]));
+    if (isGift_(x[C['מקור']]) && n > -1 && !(reached[gKey(x)] > n)) reached[gKey(x)] = n;
   });
   for (var i = data.length - 1; i >= 1 && sent.length < seriesCap_(); i--) {   // מהליד החדש לישן
     var r = data[i];
     if (!isGift_(r[C['מקור']]) || isParasha_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']] || r[C['סטטוס']] !== 'מתנה') continue;
-    var last = String(r[C['שלב בסדרה']] || ''), idx = -1;
-    GIFT_STEPS.forEach(function (s, k) { if (s[0] === last) idx = k; });
+    var idx = reached.hasOwnProperty(gKey(r)) ? reached[gKey(r)] : -1;
     var nxt = GIFT_STEPS[idx + 1];
-    if (!nxt) continue;                                    // G5 נשלח – הסדרה הסתיימה
+    if (!nxt || stopped[gKey(r)]) continue;                // G5 נשלח – הסדרה הסתיימה, או שהכתובת נסגרה
     var em = String(r[C['מייל']]).toLowerCase();
     if (seen[em] || blocked[em]) continue;                 // אותו מייל בכמה שורות – רק השורה החדשה; מי שהוסר – אף פעם
     seen[em] = 1;
@@ -1303,7 +1363,15 @@ function testGmailApi() {
   Logger.log(line);
   return line;
 }
+// "פרסומת" רק במייל עם קישור ישיר לדף מכירה: Payhip, דפי השדרוג ודף הקורס, גם דרך /go/e/ (1.12.2026)
+// כניסה למשפך (כולל דף הפרומפטים), תמיכה במיזם, כלים חינמיים וווטסאפ – בלי
+var SALES_LINK = /href=\"[^\"]*(payhip\.com\/b\/|\/shidrug\/|\/kelim\/claude\/kurs\/|\/go\/e\/(p-|shidrug-|kurs-claude\/))/;
+function adLabel_(m) {
+  if (SALES_LINK.test(String(m.htmlBody)) && String(m.subject).indexOf('פרסומת') < 0) m.subject = 'פרסומת: ' + m.subject;
+  return m;
+}
 function deliver_(m) {
+  adLabel_(m);
   if (NOW_API) { gmailApiSend_(m); return; }               // מייל מיידי: לא נספר בימי החימום של הסדרות
   if (useGmailApi_()) {
     try { gmailApiSend_(m); countApiDay_(); return; }
@@ -1389,12 +1457,17 @@ function queueMissed_() {
 }
 function catchUp_() {
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), today = new Date(), sent = [], blocked = removedEmails_(data), got = {};
+  data.forEach(function (x) {                              // מי שכבר קיבל באיחור בריצה קודמת
+    var t = x[C['נשלח לאחרונה']];
+    if (String(x[C['הערות']] || '').indexOf('מייל נשלח באיחור') > -1 && t instanceof Date && today - t < RESEND_DAYS * 864e5)
+      got[String(x[C['מייל']] || '').toLowerCase() + '|' + x[C['מקור']]] = 1;
+  });
   for (var i = data.length - 1; i >= 1; i--) {             // הלידים החדשים ראשונים
     var r = data[i], note = String(r[C['הערות']] || ''), em = String(r[C['מייל']] || '').toLowerCase();
     if (note.indexOf(PENDING) < 0 || !em || blocked[em]) continue;
     var key = em + '|' + r[C['מקור']];
-    if (got[key]) {                                        // אותו אדם ואותו דף כבר קיבל בריצה הזו
-      sh.getRange(i + 1, C['הערות'] + 1).setValue(note.replace(PENDING, 'כפול, המייל נשלח לשורה חדשה יותר'));
+    if (got[key]) {                                        // אותו אדם ואותו דף כבר קיבל
+      sh.getRange(i + 1, C['הערות'] + 1).setValue(note.replace(PENDING, DUP_MAIL));
       continue;
     }
     if (!takeSeries_()) break;
