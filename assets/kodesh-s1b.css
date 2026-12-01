@@ -12,7 +12,8 @@
 .tk-done[aria-pressed=true]{background:#2f6b3a;border-color:#2f6b3a;color:#fff}
 .bk-paper.dark .tk-done{color:var(--gold);border-color:var(--gold)}
 .bk-paper.dark .tk-done[aria-pressed=true]{color:#fff}
-.tk-long summary{cursor:pointer;min-height:44px;font-weight:700}
+.tk-long summary{cursor:pointer;min-height:44px;font-weight:700;color:#5f450b}
+.bk-paper.dark .tk-long summary{color:var(--gold)}
 .s1-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}
 .s1-grid label{display:flex;flex-direction:column;gap:.2rem;font-size:.95rem;min-width:0}
 .s1-grid select,.s1-grid input,.ch-form input{font:inherit;font-size:1rem;min-height:44px;border-radius:10px;border:1px solid #8a7440;padding:.35rem .6rem;background:#fff;color:#111;width:100%;box-sizing:border-box}
