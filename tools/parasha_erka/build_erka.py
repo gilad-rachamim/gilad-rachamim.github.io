@@ -87,13 +87,13 @@ def render(d):
 <header><p class="brand">מיזם הכלים של גילעד רחמים</p><h1>%(title)s</h1><p class="sub">%(sub)s</p><p class="date">%(date)s</p></header>
 <p class="intro">%(intro)s</p>
 %(cards)s
-<section class="quiz"><h2 class="sec">חידון לילדים</h2><p class="note">בוחרים רמה לפי הגיל. התשובות בעמוד האחרון – לא מציצים!</p>%(quiz)s</section>
 <section class="dis"><h2 class="sec">%(dtitle)s</h2><p>%(dlead)s</p><p class="three"><b>שלוש התשובות של הבית יוסף:</b></p><ol>%(dans)s</ol><p class="src">מקור: %(dsrc)s</p></section>
+<section class="quiz"><h2 class="sec">חידון לילדים</h2><p class="note">בוחרים רמה לפי הגיל. התשובות בעמוד האחרון – לא מציצים!</p>%(quiz)s</section>
 <section class="ans"><h2 class="sec">תשובות לחידון</h2><div class="cols">%(answers)s</div></section>
 <footer>
 <p class="share"><b>קיבלתם את הערכה מחבר?</b> כל יום חמישי ערכה חדשה למייל, בחינם: <a href="https://hakelim.com/matana/parasha/?utm_source=pdf&amp;utm_medium=share&amp;utm_campaign=erka">hakelim.com/matana/parasha</a></p>
 <p><b>להקדיש את דברי התורה של השבוע, בכל סכום:</b> ביט / פייבוקס 058-404-9049 · <a href="https://hakelim.com/matana/parasha/toda/?utm_source=pdf&amp;utm_medium=hakdasha">לפרטים</a></p>
-<p>מיזם הכלים של גילעד רחמים · מיזם חסד, בלי כוונת רווח · 058-404-9049</p>
+<p>מיזם הכלים של גילעד רחמים · מיזם חסד, בלי כוונת רווח</p>
 <p class="gniza">הדף מכיל דברי תורה ופסוקים – נא לנהוג בו בכבוד ולהניחו בגניזה.</p>
 </footer></body></html>""" % {
         "title": E(d["title"]), "sub": E(d["subtitle"]), "date": E(d["date"]), "intro": E(d["intro"]), "css": CSS,
