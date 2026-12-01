@@ -6,3 +6,15 @@
 .yte-play span{width:4.2rem;height:4.2rem;border-radius:50%;background:var(--gold,#e6b84a);color:#0e1628;font-size:1.8rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 .yte-tr{max-width:42rem;margin:.8rem auto 0;text-align:right}.yte-tr summary{cursor:pointer;color:var(--gold,#e6b84a);font-weight:700}
 .yte-tr p{margin:.4rem 0}
+.yte-item{margin:0 0 1.4rem;scroll-margin-top:5rem}
+.yte-ch{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;list-style:none;max-width:42rem;margin:.8rem auto 0;padding:0}
+.yte-ch a{display:flex;align-items:center;gap:.35rem;min-height:2.75rem;padding:.35rem .8rem;border:1px solid var(--gold,#e6b84a);border-radius:2rem;color:inherit;text-decoration:none;font-size:.92rem}
+.yte-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.9rem;max-width:42rem;margin:1.2rem auto 0;align-items:start}
+.yte-row figure{margin:0;scroll-margin-top:5rem}.yte-row figcaption{font-size:.88rem;margin-top:.35rem}
+.yte.yte-s{max-width:100%}.yte.yte-s.yte-v{max-width:10rem}
+.yte-s .yte-play span{width:3rem;height:3rem;font-size:1.2rem}
+.yte-jump{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.6rem auto 1rem}
+.yte-jump a,.yte-next a,.yte-more a{display:inline-block;min-height:2.75rem;line-height:2.75rem;padding:0 .6rem}
+.yte-jump a{border:1px solid var(--gold,#e6b84a);border-radius:2rem;text-decoration:none;line-height:2.6rem}
+.yte-next a{font-weight:800}
+.yte-tr summary{min-height:2.75rem;line-height:2.75rem}
