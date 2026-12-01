@@ -149,7 +149,7 @@ function unsubscribe_(token) {
 }
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email');
+  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label');
   if (p.u) {
     if (unsubscribe_(p.u)) return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
     return page('הקישור לא נמצא', 'אפשר פשוט להשיב למייל ולכתוב "הסרה".');
@@ -207,7 +207,7 @@ var SUBJECTS = {
   'E-3w': 'ארבע שאלות ששווה לשאול כל מוהל',
   'E-1w': 'שמונה ימים: מה עושים בכל יום, מהלידה ועד הברית',
   'E-birth': 'מזל טוב? (ואם עוד לא – הכול בסדר)',
-  'E-post': 'פרסומת: תודה – וימי ההחלמה'
+  'E-post': 'תודה – וימי ההחלמה'
 };
 function REVIEW_URL() { return PropertiesService.getScriptProperties().getProperty('REVIEW_URL') || ''; }
 
@@ -1363,7 +1363,15 @@ function testGmailApi() {
   Logger.log(line);
   return line;
 }
+// "פרסומת" רק במייל עם קישור ישיר לדף מכירה: Payhip, דפי השדרוג ודף הקורס, גם דרך /go/e/ (1.12.2026)
+// כניסה למשפך (כולל דף הפרומפטים), תמיכה במיזם, כלים חינמיים וווטסאפ – בלי
+var SALES_LINK = /href=\"[^\"]*(payhip\.com\/b\/|\/shidrug\/|\/kelim\/claude\/kurs\/|\/go\/e\/(p-|shidrug-|kurs-claude\/))/;
+function adLabel_(m) {
+  if (SALES_LINK.test(String(m.htmlBody)) && String(m.subject).indexOf('פרסומת') < 0) m.subject = 'פרסומת: ' + m.subject;
+  return m;
+}
 function deliver_(m) {
+  adLabel_(m);
   if (NOW_API) { gmailApiSend_(m); return; }               // מייל מיידי: לא נספר בימי החימום של הסדרות
   if (useGmailApi_()) {
     try { gmailApiSend_(m); countApiDay_(); return; }
