@@ -127,11 +127,12 @@ test('יום חמישי: נשלח פעם אחת, מסומן, וריצת 16:00 ל
   t.ctx.dailyNurture();
   eq(t.sent().length, 1);
   const m = t.sent()[0];
-  eq(m.subject, 'שולחן שבת לפרשת מקץ: הערכה של השבוע');
+  eq(m.subject, 'שולחן השבת לפרשת מקץ מוכן 🕯️ (10 דברי תורה + חידון)');
   assert(m.htmlBody.includes('https://hakelim.com/assets/erka/miketz-5787.pdf'));
   assert(m.htmlBody.includes('https://hakelim.com/shmor/'));
   assert(m.htmlBody.includes('?u=tok'), 'unsubscribe link');
-  assert(!m.htmlBody.includes('paypal'), '10.12 is not the first Thursday');
+  assert(m.htmlBody.includes('הערכה של השבוע הבא עוד לא הוקדשה') && m.htmlBody.includes('מיזם חסד, בלי כוונת רווח'));
+  assert(m.htmlBody.includes('נ.ב.') && m.htmlBody.includes('מכירים משפחה'), 'first PS');
   eq(t.cell(row, 'שלב בסדרה'), 'K2026-12-12');
   t.at(THU16); t.ctx.dailyNurture();
   eq(t.sent().length, 1);
@@ -180,15 +181,56 @@ test('אין ערכה, dryRun: בלי התראה', () => {
   eq(t.world.mails.length, 0);
 });
 
-test('שבוע חדש אחרי הוספת ערכה: נשלח שוב; חמישי ראשון בחודש כולל הקדשה ותמיכה בסדר הנכון', () => {
-  const t = load(); const row = t.add({ 'מייל': 'a@x.test', 'שלב בסדרה': 'K2026-12-12' });
-  t.ctx.PARASHA_KITS.push({ date: '2027-01-09', name: 'בדיקה', pdf: 'https://hakelim.com/assets/erka/test.pdf' });
-  t.at('2027-01-07T10:00:00+02:00'); t.ctx.dailyNurture();
+test('שבוע חדש: נשלח שוב; הקדשה מלאה בראש המייל בלי הזמנה; נ.ב. מתחלף', () => {
+  const t = load(); const row = t.add({ 'מייל': 'a@x.test', 'שלב בסדרה': 'K2026-12-12+F' });
+  t.ctx.PARASHA_KITS.push({ date: '2026-12-19', name: 'ויגש', pdf: 'https://hakelim.com/assets/erka/test.pdf', dedication: 'לעילוי נשמת <בדיקה>' });
+  t.at('2026-12-17T10:00:00+02:00'); t.ctx.dailyNurture();
   eq(t.sent().length, 1);
   const h = t.sent()[0].htmlBody;
-  assert(h.indexOf('058-404-9049') > -1 && h.indexOf('058-404-9049') < h.indexOf('paypal.me/giladrachamim'), 'bit before paypal');
-  assert(h.includes('מיזם חסד, בלי כוונת רווח') && h.includes('/matana/parasha/toda/'));
-  eq(t.cell(row, 'שלב בסדרה'), 'K2027-01-09');
+  assert(h.indexOf('הערכה השבוע מוקדשת לעילוי נשמת &lt;בדיקה&gt;') > -1 && h.indexOf('מוקדשת') < h.indexOf('שלום'), 'dedication on top, escaped');
+  assert(!h.includes('עוד לא הוקדשה'));
+  assert(h.includes('שותפים במיזם') && h.includes('/matana/parasha/toda/'), 'second PS');
+  eq(t.cell(row, 'שלב בסדרה'), 'K2026-12-19+F');
+});
+
+test('ארבעה נ.ב. שונים ומחזוריים, כולם עם utm', () => {
+  const t = load(), ps = ['2026-12-12', '2026-12-19', '2026-12-26', '2027-01-02', '2027-01-09'].map((d) => t.ctx.parashaPs_({ date: d }));
+  eq(new Set(ps.slice(0, 4)).size, 4); eq(ps[4], ps[0]);
+  assert(ps.every((p) => p.includes('utm_source=email')));
+});
+
+test('נרשם לפני השבוע הראשון (2.12): מקבל מיד את מקץ; בחמישי 3.12 ו-10.12 לא שוב ובלי התראה', () => {
+  const t = load(); t.at('2026-12-02T08:00:00+02:00'); t.post('early@x.test');
+  eq(t.sent().length, 1);
+  assert(t.sent()[0].htmlBody.includes('miketz-5787.pdf') && t.sent()[0].htmlBody.includes('שבת 12.12'));
+  eq(t.cell(2, 'שלב בסדרה'), 'K2026-12-12');
+  t.at('2026-12-03T10:00:00+02:00'); t.ctx.dailyNurture();
+  t.at(THU); t.ctx.dailyNurture();
+  eq(t.sent().length, 1);
+  eq(t.toOwner(/חסרה ערכת פרשה/).length, 0);
+});
+
+test('"איך היה?": רק בראשון שאחרי שבת הערכה, פעם אחת', () => {
+  const t = load(); t.add({ 'מייל': 'a@x.test', 'שלב בסדרה': 'K2026-12-12' });
+  t.add({ 'מייל': 'A@x.test', 'שלב בסדרה': 'K2026-12-12' });
+  t.at('2026-12-06T10:00:00+02:00'); t.ctx.dailyNurture(); eq(t.sent().length, 0);       // לפני שבת הערכה
+  t.at('2026-12-13T10:00:00+02:00');
+  eq(Array.from(t.ctx.dailyNurture(true)).filter((x) => /:F$/.test(x)).length, 1); eq(t.sent().length, 0);
+  t.ctx.dailyNurture(); t.at('2026-12-13T16:00:00+02:00'); t.ctx.dailyNurture();
+  eq(t.sent().length, 1);
+  const m = t.sent()[0];
+  eq(m.subject, 'איך היה בשולחן השבת?');
+  ['אני קורא הכול', 'השבוע הקרוב עוד פנוי', '/matana/parasha/toda/?utm_source=email', 'מיזם חסד, בלי כוונת רווח', '?u=tok'].forEach((x) => assert(m.htmlBody.includes(x), x));
+  t.at('2026-12-20T10:00:00+02:00'); t.ctx.parashaFeedback_(false); eq(t.sent().length, 1);
+});
+
+test('"איך היה?": לא לפני יומיים מההרשמה, לא בלי הסכמה, לא להוסר, לא בלי ערכה', () => {
+  const t = load();
+  t.add({ 'מייל': 'new@x.test', 'שלב בסדרה': 'K2026-12-12', 'תאריך': new t.ctx.Date(Date.parse('2026-12-12T20:00:00+02:00')) });
+  t.add({ 'מייל': 'no@x.test', 'שלב בסדרה': 'K2026-12-12', 'הסכמה לדיוור': 'לא' });
+  t.add({ 'מייל': 'gone@x.test', 'שלב בסדרה': 'K2026-12-12', 'הסכמה לדיוור': 'הוסר' });
+  t.add({ 'מייל': 'nokit@x.test' });
+  t.at('2026-12-13T10:00:00+02:00'); eq(Array.from(t.ctx.parashaFeedback_(false)), []);
 });
 
 test('הרשמה: מייל מיידי עם PDF, הקדשה ושמירה; בלי "שלושה ימים", בלי "מייל הבא", עם סימון', () => {
@@ -196,7 +238,8 @@ test('הרשמה: מייל מיידי עם PDF, הקדשה ושמירה; בלי 
   eq(t.post('new@x.test'), 'ok');
   eq(t.sent().length, 1);
   const m = t.sent()[0];
-  eq(m.subject, 'בחינם! שולחן השבת לפרשת מקץ מוכן');
+  eq(m.subject, 'הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת מקץ');
+  assert(m.htmlBody.includes('הדפיסו עוד הערב'));
   ['assets/erka/miketz-5787.pdf', 'https://hakelim.com/matana/parasha/toda/?utm_source=email', 'https://hakelim.com/shmor/', '?u='].forEach((s) => assert(m.htmlBody.includes(s), s));
   assert(!/שלושה ימים|מוהל|(^|[ >])רב /.test(m.htmlBody), 'no tutorial / mohel / rav');
   eq(t.cell(2, 'מייל הבא'), '');
@@ -210,7 +253,7 @@ test('הרשמה ביום חמישי 10.12: לא מקבלים את מקץ פעם
 });
 
 test('הרשמה בשבוע בלי ערכה: מייל בלי PDF, בלי סימון, התראה אחת', () => {
-  const t = load(); t.at('2026-12-14T12:00:00+02:00');
+  const t = load(); t.at('2026-12-21T12:00:00+02:00');
   t.post('late1@x.test'); t.post('late2@x.test');
   eq(t.sent().length, 2);
   assert(t.sent().every((m) => !m.htmlBody.includes('.pdf') && m.subject === 'נרשמתם לערכת שולחן השבת'));

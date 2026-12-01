@@ -10,6 +10,12 @@
     var n = b.getAttribute('data-copy'), done = function () { b.textContent = 'הועתק ✓'; };
     var fail = function () { b.textContent = 'לא הועתק. המספר: ' + n; };
     ga('donate_copy');
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(n).then(done, fail); else fail();
+    var old = function () {
+      var t = document.createElement('textarea'), ok = false; t.value = n; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, n.length);
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      t.remove(); if (ok) done(); else fail();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(n).then(done, old); else old();
   });
 })();
