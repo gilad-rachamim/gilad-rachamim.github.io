@@ -1,8 +1,8 @@
 // service worker של תת-אתר בהכלים של גילעד רחמים (נוצר ע"י build.py, לא לערוך את העותק בתיקיית האתר).
 // דפים: קודם רשת, ואם אין אינטרנט – מהשמור. קבצים קבועים (css/js/גופנים): קודם שמור.
 // בקשות לשרתים אחרים (התמלול, גוגל) לא נוגעים בהן.
-var CACHE = 'bait-202612012033';
-var PRECACHE = ["/bait/", "/bait/kniyot/", "/bait/matana/", "/bait/mazgan/", "/bait/mevi/", "/bait/mismachim/", "/bait/shabat/", "/bait/shigra/", "/bait/toranut/", "/assets/site.css?v=ca47a812", "/assets/kelim.css?v=1e53ade1", "/assets/kelim.js?v=ead16d53", "/assets/hakraa-daf.js?v=5b6fd0b2", "/assets/track.js?v=a3522f84", "/assets/discover.js?v=2f413188", "/assets/discover2.js?v=a285f4ca", "/assets/helper.js?v=0a5892a5", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-bait-192.png", "/assets/bait.css?v=ed3b6a1f", "/assets/bait.js?v=e4a0d2b0"];
+var CACHE = 'bait-202612012123';
+var PRECACHE = ["/bait/", "/bait/kniyot/", "/bait/matana/", "/bait/mazgan/", "/bait/mevi/", "/bait/mismachim/", "/bait/shabat/", "/bait/shigra/", "/bait/toranut/", "/assets/site.css?v=ca47a812", "/assets/kelim.css?v=1e53ade1", "/assets/kelim.js?v=ead16d53", "/assets/hakraa-daf.js?v=5b6fd0b2", "/assets/track.js?v=a3522f84", "/assets/discover.js?v=2f413188", "/assets/discover2.js?v=685e5784", "/assets/helper.js?v=e864dc85", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-bait-192.png", "/assets/bait.css?v=ed3b6a1f", "/assets/bait.js?v=e4a0d2b0"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }).catch(function () {}).then(function () { return self.skipWaiting(); }));
 });
