@@ -186,25 +186,23 @@
     sel.value = city;
     var tf = new Intl.DateTimeFormat("he-IL", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Jerusalem" });
     var df = new Intl.DateTimeFormat("he-IL", { weekday: "long", day: "numeric", month: "numeric", timeZone: "Asia/Jerusalem" });
-    function up(d) { return new Date(Math.ceil(d.getTime() / 60000) * 60000); }
-    function calc() {
-      var H = window.hebcal;
-      if (!H) return;
-      var c = CITIES.filter(function (x) { return x[0] === sel.value; })[0] || CITIES[0];
-      var gl = new H.GeoLocation("", c[2], c[3], 0, "Asia/Jerusalem"), now = new Date();
-      var sat = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
-      sat.setDate(sat.getDate() + ((6 - sat.getDay() + 7) % 7));
-      var tz = up(new H.Zmanim(gl, sat, false).tzeit(8.5));
-      if (sat.getDay() === 6 && now > tz) {
-        sat.setDate(sat.getDate() + 7); tz = up(new H.Zmanim(gl, sat, false).tzeit(8.5));
-      }
-      if (isNaN(tz)) { res.textContent = "לא הצלחנו לחשב את הזמן לעיר הזאת."; return; }
-      var line = "צאת השבת ב" + c[1] + ": " + tf.format(tz) + ", " + df.format(sat);
+    // החישוב רץ ב-Worker, כדי שספריית הלוח (כבדה) לא תחסום את הדף בטעינה
+    var wk = null;
+    try { wk = new Worker("/assets/kodesh-havdala-worker.js"); } catch (e) {}
+    if (wk) wk.onmessage = function (m) {
+      var r = m.data, c = CITIES.filter(function (x) { return x[0] === r.id; })[0];
+      if (!c || r.id !== sel.value) return;
+      if (!r.tz) { res.textContent = "לא הצלחנו לחשב את הזמן לעיר הזאת."; return; }
+      var line = "צאת השבת ב" + c[1] + ": " + tf.format(new Date(r.tz)) + ", " + df.format(new Date(r.sat));
       res.textContent = line;
       paper.setAttribute("data-print", "הבדלה. " + line);
+    };
+    function calc() {
+      var c = CITIES.filter(function (x) { return x[0] === sel.value; })[0] || CITIES[0];
+      if (!wk) { res.textContent = "הדפדפן אינו תומך בחישוב הזמן."; return; }
+      wk.postMessage({ id: c[0], lat: c[2], lon: c[3], now: Date.now() });
     }
     sel.addEventListener("change", function () { save(KC, sel.value); calc(); ev("havdala_city", { city: sel.value }); });
-    if (window.hebcal) calc();
-    else { var sc = document.querySelector("script[data-hebcal]"); if (sc) sc.addEventListener("load", calc); }
+    calc();
   }
 })();
