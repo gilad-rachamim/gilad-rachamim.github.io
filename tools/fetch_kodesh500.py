@@ -36,6 +36,15 @@ REFS = {
     "ph_11_6": "Peninei Halakhah, Kashrut 11:6",
     "ph_11_7": "Peninei Halakhah, Kashrut 11:7",
     "ph_11_9": "Peninei Halakhah, Kashrut 11:9",
+    "sh_em": "Siddur Edot HaMizrach, Assorted Blessings and Prayers, Sheva Berachot",
+    "sh_sef": "Siddur Sefard, Various Blessings, Sheva Berachot",
+    "sa_eh_62": "Shulchan Arukh, Even HaEzer 62",
+    "ig_ramban": "Iggeret HaRamban",
+    "kd_ash": "Siddur Ashkenaz, Kaddish, Mourner's Kaddish",
+    "sa_yd_376": "Shulchan Arukh, Yoreh De'ah 376:4",
+    "em_havdala": "Siddur Edot HaMizrach, Havdalah, Havdala",
+    "hv_ash": "Siddur Ashkenaz, Shabbat, Havdalah",
+    "hv_sef": "Siddur Sefard, Motzaei Shabbat , Havdala",
 }
 
 
