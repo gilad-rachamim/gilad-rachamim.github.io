@@ -180,17 +180,28 @@ def section(sid, title, sub, blocks):
     return "\n".join(o)
 
 
-VER = {"Daat Siddur Ashkenaz": "סידור אשכנז, מהדורת \"דעת\" (נחלת הכלל)",
-       "Torat Emet 357": "סידור ספרד, \"תורת אמת\" (נחלת הכלל)",
-       "Shaliehsaboo Edition": "סידור עדות המזרח, מהדורת שלייסבו (CC0)",
-       "The Metsudah siddur, 1981": "סידור \"מצודה\", 1981 (רישיון CC-BY)",
-       "Maginei Eretz: Shulchan Aruch Orach Chaim, Lemberg, 1893": "שולחן ערוך, מהדורת למברג 1893 (נחלת הכלל)",
-       "Miqra according to the Masorah": "מקרא על פי המסורה (רישיון CC-BY-SA)"}
+VER = {"Daat Siddur Ashkenaz": "סידור אשכנז, מהדורת \"דעת\"",
+       "Torat Emet 357": "סידור ספרד, \"תורת אמת\"",
+       "Shaliehsaboo Edition": "סידור עדות המזרח, מהדורת שלייסבו",
+       "The Metsudah siddur, 1981": "סידור \"מצודה\", 1981",
+       "Maginei Eretz: Shulchan Aruch Orach Chaim, Lemberg, 1893": "שולחן ערוך, מהדורת למברג 1893",
+       "Miqra according to the Masorah": "מקרא על פי המסורה"}
+LIC_HE = {"Public Domain": "נחלת הכלל", "CC0": "CC0", "CC-BY": "רישיון CC-BY", "CC-BY-SA": "רישיון CC BY-SA",
+          "CC-BY-NC": "רישיון CC-BY-NC, שימוש לא מסחרי"}
+
+
+def vname(n):
+    """שם המהדורה בעברית + הרישיון שלה כפי שהוא בקובץ המקור (מהצומת עצמו, לא ממחרוזת קבועה). רישיון לא ידוע – בלי סוגריים ובלי טענה."""
+    t = (n.get("versionTitle") or "").strip()
+    name = VER.get(t, t)
+    lic = LIC_HE.get((n.get("license") or "").strip())
+    return f"{name} ({lic})" if lic else name
+
+
 
 
 def ver(key):
-    v = (SRC[key].get("versionTitle") or "").strip()
-    return VER.get(v, v)
+    return vname(SRC[key])
 
 
 # ---------- ציטוט ממקור ההלכה, מילה במילה ----------
@@ -543,7 +554,7 @@ def range_txt(a, b):
 
 
 # --- דף הפרק
-TEH_SRC_LINE = f"הטקסט מתוך ספריא: {VER['Miqra according to the Masorah']}. טעמי המקרא הורדו, הכתיב והקרי כתובים כמו שקוראים, והשמות הקדושים כתובים בכינוי (ה', אלוקים) ואומרים אותם כרגיל. בדיקה בקוד מוודאת שהטקסט זהה למקור."
+TEH_SRC_LINE = f"הטקסט מתוך ספריא: {vname({'versionTitle': 'Miqra according to the Masorah', 'license': 'CC-BY-SA'})}. טעמי המקרא הורדו, הכתיב והקרי כתובים כמו שקוראים, והשמות הקדושים כתובים בכינוי (ה', אלוקים) ואומרים אותם כרגיל. בדיקה בקוד מוודאת שהטקסט זהה למקור."
 for n in range(1, 151):
     ch, nv = chapter_html(n)
     h = heb(n)
