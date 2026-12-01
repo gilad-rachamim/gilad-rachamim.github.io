@@ -1,7 +1,7 @@
 # החדשות ב-3 דקות: קובץ שמע (MP3) וסרטון (MP4) לכל מהדורה (גילעד אישר 24.11.2026).
 # רץ 12 דקות אחרי כל מהדורה (07/13/20 שעון ישראל, קיץ וחורף), מפיק mp3+mp4 בקול החינמי,
 # מעלה ל-Release בשם media (שומר 30 יום), ושולח לשרת: טלגרם (שמע ואחריו סרטון) והודעת קישורים לווטסאפ.
-# בשבת ובחג השרת מסרב. אם אין מהדורה טרייה (עד 3 שעות) או שהיא כבר הועלתה – מדלג.
+# בשבת ובחג השרת מסרב. אם אין מהדורה טרייה (עד 9 שעות, כי GitHub מתעכב) או שהיא כבר הועלתה – מדלג.
 name: news-media
 on:
   schedule:
@@ -37,7 +37,7 @@ jobs:
         run: |
           set +e
           ED="${{ github.event.inputs.edition }}"
-          if [ -n "$ED" ]; then ARGS="--edition $ED"; else ARGS="--fresh"; fi
+          if [ -n "$ED" ]; then ARGS="--edition $ED"; else ARGS="--fresh --max-age 9"; fi
           python tools/news_media.py full out $ARGS --release media
           echo "code=$?" >> "$GITHUB_OUTPUT"
       - name: release

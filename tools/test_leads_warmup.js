@@ -56,7 +56,8 @@ test('המייל הראשון: נוסח, קישור, הסרה, בלי "פרסו�
   assert(m.text.includes('ענו למייל הזה רק עם השם שלכם'));
   assert(/hakelim\.com\/(kelim\/tamlul|go\/e\/tamlul)\//.test(m.html), 'link');
   assert(m.html.includes('?u=tok') && m.headers['List-Unsubscribe'], 'unsubscribe');
-  assert(m.html.includes('השארתם פרטים באתר'));
+  assert(m.html.startsWith('<div dir="rtl">') && !m.html.includes('shmor') && !m.html.includes('wa.me'), 'plain');
+  assert(m.text.includes('להסרה: https://') && m.text.includes('?u=tok'), 'plain unsubscribe');
   t.send(8); t.send(9);
   assert.strictEqual(t.world.api.length, 1);
   assert(/חימום1 2026-12-07/.test(t.cell(row, 'הערות') + t.cell(row + 1, 'הערות')));

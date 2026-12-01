@@ -683,7 +683,7 @@ function wrapGift(inner, unsub, slug, pre) {
   return (pre ? '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' : '') + '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
     '<div style="margin-top:18px"><a href="https://hakelim.com/shmor/" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">גילעד רחמים אביעד · הכלים של גילעד רחמים · ' + CHESED + '<br><a href="https://wa.me/' + CFG.WA_INTL + '">058-404-9049 (ווטסאפ)</a> · hakelim.com</div>' +
-    (unsub ? '<div style="margin-top:10px;font-size:12px;color:#999">' + (slug === 'warm' ? 'קיבלתם את המייל כי השארתם פרטים באתר וסימנתם שתרצו לקבל ממני עדכונים.' : slug === PARASHA_SLUG ? 'קיבלתם את המייל כי נרשמתם באתר לערכה השבועית לפרשה.' : 'קיבלתם את המייל כי ביקשתם מתנה באתר וסימנתם שתרצו טיפים וכלים.') + ' לא רוצים יותר? <a href="' + unsub + '" style="color:#999">להסרה בלחיצה אחת</a>.</div>' : '') +
+    (unsub ? '<div style="margin-top:10px;font-size:12px;color:#999">' + (slug === PARASHA_SLUG ? 'קיבלתם את המייל כי נרשמתם באתר לערכה השבועית לפרשה.' : 'קיבלתם את המייל כי ביקשתם מתנה באתר וסימנתם שתרצו טיפים וכלים.') + ' לא רוצים יותר? <a href="' + unsub + '" style="color:#999">להסרה בלחיצה אחת</a>.</div>' : '') +
     '</div>';
 }
 function giftSend(email, subject, html, slug) {
@@ -1419,9 +1419,11 @@ var WARM_RAMP = [10, 15, 20, 30, 40, 50];     // כמה כתובות ביום, �
 var WARM_SUBJECT = 'מתנה קטנה בשבילכם 🎁';
 var WARM_TEST_TO = [CFG.OWNER_EMAIL];         // testWarm שולח רק לכאן
 function warmOn_() { return PropertiesService.getScriptProperties().getProperty('WARMUP_ON') === '1'; }
-function warmLink_(path) { return '<a href="' + CFG.SITE + path + '?utm_source=email&utm_medium=nurture&utm_campaign=warmup" style="color:#1a5fb4;font-weight:bold">hakelim.com' + path + '</a>'; }
+function warmLink_(path) { return '<a href="' + CFG.SITE + path + '?utm_source=email&utm_medium=nurture&utm_campaign=warmup">hakelim.com' + path + '</a>'; }
 function warmMail_(to, subject, inner, unsub) {
-  var html = wrapGift(inner, unsub, 'warm');
+  // עטיפה פשוטה, כמו מייל אישי (בלי כפתורים ותחתית) – כדי לנחות בדואר הנכנס
+  var html = '<div dir="rtl">' + shorten(inner) +
+    (unsub ? '<br><br><div style="font-size:12px;color:#888"><a href="' + unsub + '" style="color:#888">להסרה</a></div>' : '') + '</div>';
   return { to: to, subject: subject, htmlBody: html, body: toText(html), name: CFG.OWNER_NAME };
 }
 function warmMail1_(to, unsub) {
