@@ -83,7 +83,8 @@ def dedication_box(d):
     """שורת ההקדשה: שדה "dedication" בקובץ התוכן (למשל "לעילוי נשמת פלוני בן פלוני"). ריק = הזמנה להקדיש."""
     ded = (d.get("dedication") or "").strip()
     if ded:
-        return '<div class="ded">%s<div><small>הערכה השבוע מוקדשת</small><b>%s</b><small>תהא הלימוד והשיחה סביב השולחן לזכותו ולזכותה</small></div>%s</div>' % (CANDLE, E(ded), CANDLE)
+        long = " long" if len(ded) > 42 else ""
+        return '<div class="ded%s">%s<div><small>הערכה השבוע מוקדשת</small><b>%s</b><small>זכות הלימוד סביב השולחן מוקדשת באהבה</small></div>%s</div>' % (long, CANDLE, E(ded), CANDLE)
     return ('<div class="ded free">%s<div><b>לעילוי נשמת · לרפואה · להצלחה</b>'
             '<small>כאן יכולה להופיע ההקדשה שלכם. מקדישים את הערכה של שבוע הבא, בכל סכום: '
             '<a href="%s">hakelim.com/kodesh/parasha/hakdasha</a></small></div>%s</div>') % (CANDLE, E(HAKDASHA), CANDLE)
@@ -117,7 +118,7 @@ def render(d):
 <section class="quiz"><h2 class="sec">חידון לילדים</h2><p class="note">בוחרים רמה לפי הגיל. התשובות בעמוד האחרון – לא מציצים!</p>%(quiz)s</section>
 <section class="ans"><h2 class="sec">תשובות לחידון</h2><div class="cols">%(answers)s</div></section>
 <footer>
-<div class="share">%(qr)s<div><b>קיבלתם את הערכה מחבר?</b><br>כל יום חמישי ערכה חדשה למייל, בחינם, בלי הרשמה לשום דבר אחר.<br>סורקים את הקוד או נכנסים: <a href="%(site)s?utm_source=pdf&amp;utm_medium=share&amp;utm_campaign=erka">hakelim.com/matana/parasha</a></div></div>
+<div class="share">%(qr)s<div><b>קיבלתם את הערכה מחבר?</b><br>כל יום חמישי ערכה חדשה למייל, בחינם.<br>סורקים את הקוד או נכנסים: <a href="%(site)s?utm_source=pdf&amp;utm_medium=share&amp;utm_campaign=erka">hakelim.com/matana/parasha</a></div></div>
 <p class="give"><b>להקדיש את הערכה של שבוע הבא</b>, לעילוי נשמת, לרפואה או להצלחה, בכל סכום<br>ביט / פייבוקס 058-404-9049 · <a href="%(hak)s">לטופס ההקדשה</a></p>
 <p class="by"><span class="logo dark">הכלים</span> מיזם הכלים של גילעד רחמים · בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות · מיזם חסד, בלי כוונת רווח</p>
 <p class="more">עוד כלים בחינם לבית ולשבת: <a href="https://hakelim.com/kelim/?utm_source=pdf&amp;utm_medium=brand&amp;utm_campaign=erka">hakelim.com/kelim</a></p>
@@ -134,7 +135,7 @@ CSS = """
  @bottom-center{content:"מיזם הכלים של גילעד רחמים  ·  hakelim.com  ·  ערכת שולחן שבת, בחינם";font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:8.5pt;font-weight:700;color:#4b1d95}
  @bottom-left{content:"עמוד " counter(page) " מתוך " counter(pages);font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:8.5pt;color:#6a657d}}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:11.8pt;line-height:1.42;color:#1d2230}
+body{margin:0;font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:11.6pt;line-height:1.4;color:#1d2230}
 header{position:relative;background:linear-gradient(135deg,#4b1d95,#c2185b 60%,#f4511e);color:#fff;border-radius:16px;text-align:center;padding:10px 12px 14px;overflow:hidden}
 header:before,header:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
 header:before{width:170px;height:170px;top:-70px;left:-50px}header:after{width:230px;height:230px;bottom:-130px;right:-70px}
@@ -147,11 +148,11 @@ header h1{position:relative;font-size:35pt;margin:0;font-weight:900;line-height:
 .in{position:relative;display:flex;justify-content:center;gap:7px;margin-top:9px;flex-wrap:wrap}
 .in span{background:rgba(42,18,80,.55);border:1.5px solid rgba(255,255,255,.55);border-radius:99px;padding:3px 13px;font-size:10.8pt;font-weight:600}.in b{color:#ffe600;font-weight:900}
 .ded{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;margin:9px 0 0;padding:8px 14px;border:2px solid #c9a227;border-radius:12px;background:#fffaf0;outline:1px solid #e9d9a0;outline-offset:-5px}
-.ded b{display:block;font-family:'Frank Ruhl Libre','David',serif;font-size:17pt;font-weight:700;color:#2a1250;line-height:1.25}
+.ded:not(.free){padding:5px 14px}.ded:not(.free) small{font-size:9pt}.ded.long{margin-top:6px}.ded.long small{display:none}.ded.long b{font-size:12.5pt!important}.ded b{display:block;font-family:'Frank Ruhl Libre','David',serif;font-size:17pt;font-weight:700;color:#2a1250;line-height:1.25}
 .ded small{display:block;font-size:9.8pt;color:#5d5675}.ded.free b{font-size:14.5pt}
 .candle{flex:0 0 15px;width:15px;height:26px}
 .intro{background:#fff4cc;border-radius:10px;padding:8px 14px;margin:9px 0;font-weight:600}.intro b{color:#a3124f}
-.dt{break-inside:avoid;border:1.5px solid #d9cdf3;border-right:6px solid #4b1d95;border-radius:12px;padding:6px 12px 7px;margin:0 0 7px}
+.dt{break-inside:avoid;border:1.5px solid #d9cdf3;border-right:6px solid #4b1d95;border-radius:12px;padding:5px 12px;margin:0 0 6px}
 .dt h2{margin:0 0 5px;font-size:14.5pt;color:#4b1d95;display:flex;align-items:center;gap:9px;line-height:1.25;font-weight:800}
 .n{flex:0 0 28px;width:28px;height:28px;letter-spacing:-.5pt;border-radius:50%;background:linear-gradient(135deg,#c2185b,#f4511e);color:#fff;font-size:13pt;font-weight:800;display:flex;align-items:center;justify-content:center}
 .dt p{margin:0 0 5px}
