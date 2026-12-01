@@ -23,6 +23,7 @@ GUIDE = {  # שם קצר -> נתיב היעד
 SHARE = {  # שליחת המדריך להורים לחבר
     "chaver": "/mohel/madrich/?utm_source=madrich&utm_medium=pdf-share&utm_campaign=madrich-links",
     "zug": "/mohel/madrich/?utm_source=madrich&utm_medium=todah-share&utm_campaign=madrich-links",
+    "metaplim": "/kelim/tipul-post-trauma/?utm_source=whatsapp&utm_medium=group&utm_campaign=ari",  # קבוצת ארי (1.12.2026)
 }
 MOHALIM = {
     "hazmana": "/mohel/hazmana/", "moed": "/mohel/moed/", "checklist": "/mohel/checklist/", "shirim": "/mohel/shirim/",
