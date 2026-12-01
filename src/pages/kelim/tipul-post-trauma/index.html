@@ -57,9 +57,11 @@
   <form id="mp-form" class="mp-form" hidden novalidate>
     <label>שם המטפל או המטפלת <small>(חובה)</small><input name="name" maxlength="60" required autocomplete="off"></label>
     <label>תחום <small>(חובה)</small><select name="role" required><option value="">בוחרים…</option><option>פסיכיאטר</option><option>פסיכולוג</option><option>עובד סוציאלי</option><option>מטפל רגשי</option><option>מטפל EMDR</option><option>מטפל בגוף ונפש</option><option>מטפל זוגי / משפחתי</option><option>ייעוץ זכויות</option><option>אחר</option></select></label>
+    <label>תואר או תחום מדויק <small>(חובה אם בחרתם "אחר")</small><input name="roleText" maxlength="40" placeholder="למשל: עובד סוציאלי קליני" autocomplete="off"></label>
     <label>טלפון של המטפל<input name="phone" inputmode="tel" maxlength="20" dir="ltr" autocomplete="off"></label>
     <label>אזור<select name="area"><option value="">לא ידוע</option><option>ירושלים והסביבה</option><option>גוש דן</option><option>השרון</option><option>השפלה</option><option>הצפון</option><option>חיפה והקריות</option><option>הדרום</option><option>יהודה ושומרון</option></select></label>
     <label>עיר<input name="city" maxlength="40" autocomplete="off"></label>
+    <label class="mp-full">מקום הטיפול או הקליניקה<input name="place" maxlength="60" placeholder="למשל: בית הכרם, או בית חולים הרצוג בגבעת שאול" autocomplete="off"></label>
     <label>איך מגיעים אליו<select name="path"><option value="">לא ידוע</option><option>דרך אגף השיקום</option><option>קופת חולים</option><option>פרטי</option><option>עמותה</option><option>כמה דרכים</option></select></label>
     <label>מחיר לפגישה <small>(אם פרטי)</small><input name="price" maxlength="40" autocomplete="off"></label>
     <label>שיטה או התמחות<input name="spec" maxlength="100" placeholder="למשל: EMDR, CPT" autocomplete="off"></label>
@@ -67,8 +69,8 @@
     <label class="mp-chk"><input type="checkbox" name="online"> מטפל גם בזום</label>
     <label class="mp-full">למה אתם ממליצים? <small>(חובה)</small><textarea name="why" maxlength="500" required placeholder="מה עזר לכם אצלו, ולמי הוא מתאים"></textarea></label>
     <input class="mp-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="mp-full mp-note">ההמלצה ציבורית. אל תכתבו את השם שלכם או פרטים שמזהים אתכם, ובלי קישורים.</p>
-    <div class="mp-full mp-act"><button type="submit" class="btn btn-gold">לפרסם את ההמלצה</button><button type="button" class="btn btn-line" id="mp-cancel">ביטול</button></div>
+    <p class="mp-full mp-note" id="mp-formnote">ההמלצה ציבורית. אפשר לערוך אותה אחר כך, רק מהטלפון או המחשב שבהם כתבתם אותה. אל תכתבו את השם שלכם או פרטים שמזהים אתכם, ובלי קישורים.</p>
+    <div class="mp-full mp-act"><button type="submit" class="btn btn-gold" id="mp-submit">לפרסם את ההמלצה</button><button type="button" class="btn btn-line" id="mp-cancel">ביטול</button></div>
     <p class="mp-full mp-msg" id="mp-msg" role="status"></p>
   </form>
   <div class="actions mp-share"><a class="btn btn-line" href="#" data-share-tool="wa" data-text="מטפלים בפוסט טראומה שהלומי קרב ממליצים עליהם, ואפשר להוסיף גם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לחבר</a></div>
