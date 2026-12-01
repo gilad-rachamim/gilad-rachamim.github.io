@@ -5,7 +5,7 @@
  *  doPost   – מקבל טופס מהאתר (assets/lead.js), כותב שורה בגיליון "לידים",
  *             שולח להורה מייל עם המדריך, ולגילעד מייל + push ב-ntfy.
  *  doGet    – קישור "הסרה מהדיוור" (?u=<טוקן>) ובדיקת חיים (?ping=1).
- *  dailyNurture – טריגר יומי (10:00): שולח את מיילי ההמשך לפי הגיליון
+ *  dailyNurture – טריגר יומי (08:00, והשלמה ב-20:00): שולח את מיילי ההמשך לפי הגיליון
  *             "סדרת מיילים" – רק למי שסימן הסכמה, לא בשבת וחג, עד שהסטטוס
  *             נסגר (נקבע / לא רלוונטי / דיברנו) או עד שההורה הסיר את עצמו.
  *  warmSend_ / warmReplies_ – חימום Sender: מייל שמבקש שם ומתנה שנייה למי שעונה (מתג WARMUP_ON).
@@ -318,7 +318,7 @@ function planFor(r) {
   var due = String(r[C['מועד לידה']] || ''), status = r[C['סטטוס']];
   var m = due.match(/^(\d{4})-(\d{2})$/), plan;
   if (m) {
-    var A = new Date(Number(m[1]), Number(m[2]) - 1, 15, 10);
+    var A = new Date(Number(m[1]), Number(m[2]) - 1, 15, 7);   // 07:00 – כדי שהמייל ייצא בריצת הבוקר (08:00)
     plan = [['E1', addDays(signup, 2)], ['E-6w', addDays(A, -42)], ['E-3w', addDays(A, -21)], ['E-1w', addDays(A, -7)], ['E-birth', addDays(A, 2)]];
     if (status === 'נקבע' || status === 'נערכה') plan = plan.filter(function (p) { return p[0] !== 'E-3w'; });
     if (status === 'נערכה') plan.push(['E-post', addDays(A, 24)]);
@@ -385,7 +385,7 @@ function mailedRecently_(data, email, src, token) {
   return false;
 }
 
-// ---------- סדרת מיילים (טריגר יומי 10:00) ----------
+// ---------- סדרת מיילים (טריגר יומי 08:00 + השלמה ב-20:00) ----------
 function dailyNurture(dryRun) {
   dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
   if (!dryRun && isShabbatOrHoliday(new Date())) return;
@@ -424,8 +424,8 @@ function dailyNurture(dryRun) {
     var lastSent = lastTo[em];
     var ds = dueStep(state, today);
     if (!ds.step) { if (!dryRun) sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(ds.next ? ds.next[1] : ''); continue; }
-    // מרווח מהמייל האחרון לכתובת, בכל השורות שלה: 5 ימים, ול-E1 לפחות 20 שעות
-    if (lastSent && today - lastSent < (ds.step[0] === 'E1' ? 20 * 3600e3 : 5 * 864e5)) continue;
+    // מרווח מהמייל האחרון לכתובת, בכל השורות שלה: 5 ימים (פחות 3 שעות, כדי שמייל של בוקר יישאר בבוקר), ול-E1 לפחות 20 שעות
+    if (lastSent && today - lastSent < (ds.step[0] === 'E1' ? 20 * 3600e3 : 5 * 864e5 - 3 * 3600e3)) continue;
     if (ds.step[0] === 'E-post' && !REVIEW_URL()) continue; // מחכה לקישור הביקורת של Google Business
     var first = firstName(r[C['שם']]);
     var bridge = bridgeFor_(ds.step[0], byEmail[em]);          // גשר: רק במייל E1, פעם אחת לכתובת, כשהמתג דלוק
@@ -444,7 +444,7 @@ function dailyNurture(dryRun) {
   }
   if (sent.length) log((dryRun ? 'dry ' : '') + 'dailyNurture: ' + sent.join(', '));
   try { sent = sent.concat(giftNurture(dryRun)); } catch (eN) { log('giftNurture: ' + eN); }
-  // חימום Sender: תשובות בשתי הריצות, ומייל החימום רק אחרי הסדרות של 16:00 (כבוי עד WARMUP_ON=1)
+  // חימום Sender: תשובות בשתי הריצות, ומייל החימום רק אחרי הסדרות של 20:00 (כבוי עד WARMUP_ON=1)
   try { sent = sent.concat(warmReplies_(dryRun)); } catch (eR) { log('warmReplies: ' + eR); }
   try { sent = sent.concat(warmSend_(dryRun)); } catch (eW) { log('warmSend: ' + eW); }
   if (!dryRun) { try { ownerDigest_(); } catch (eD) { log('ownerDigest: ' + eD); } }
@@ -521,9 +521,10 @@ function dailyWhatsappList(dryRun) {
 // ---------- טריגרים ----------
 function setupTriggers() {
   ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger('dailyNurture').timeBased().atHour(10).everyDays(1).inTimezone(CFG.TZ).create();
+  // שעות השליחה (2.12.2026): 08:00 – שיא הפתיחות בבוקר (וגם שיא ההרשמות בגיליון); 20:00 – שיא הלחיצות בערב
+  ScriptApp.newTrigger('dailyNurture').timeBased().atHour(8).nearMinute(0).everyDays(1).inTimezone(CFG.TZ).create();
   // ריצה שנייה: משלימה מה שלא נכנס ב-270 שניות; התקרה היומית משותפת
-  ScriptApp.newTrigger('dailyNurture').timeBased().atHour(16).everyDays(1).inTimezone(CFG.TZ).create();
+  ScriptApp.newTrigger('dailyNurture').timeBased().atHour(20).nearMinute(0).everyDays(1).inTimezone(CFG.TZ).create();
   ScriptApp.newTrigger('dailyWhatsappList').timeBased().atHour(9).everyDays(1).inTimezone(CFG.TZ).create();
 }
 // בדיקה יבשה מהעורך: מה היה נשלח היום (בלי לשלוח) – נרשם ביומן
@@ -1011,7 +1012,7 @@ function parashaAlert_(week) {
   var day = week.split('-').reverse().join('.');
   try {
     ownerMail_({ subject: 'חסרה ערכת פרשה לשבת ' + day,
-      body: 'יש נרשמים לערכת שולחן השבת, ואין ערכה לשבת ' + day + '. לכן לא נשלחה ערכה.\n\nכדי לשלוח: להעלות את ה-PDF לאתר, להוסיף שורה ל-PARASHA_KITS בסקריפט ולפרוס. המשלוח יוצא ביום חמישי ב-10:00 וב-16:00.' });
+      body: 'יש נרשמים לערכת שולחן השבת, ואין ערכה לשבת ' + day + '. לכן לא נשלחה ערכה.\n\nכדי לשלוח: להעלות את ה-PDF לאתר, להוסיף שורה ל-PARASHA_KITS בסקריפט ולפרוס. המשלוח יוצא ביום חמישי ב-08:00 וב-20:00.' });
     props.setProperty(key, '1');
   } catch (e) { log('התראת ערכה חסרה נכשלה: ' + e); }
 }
@@ -1107,7 +1108,7 @@ function parashaFeedback_(dryRun) {
   if (sent.length) log((dryRun ? 'dry ' : '') + 'parashaFeedback: ' + sent.join(', '));
   return sent;
 }
-// המשלוח השבועי: רק ביום חמישי, פעם אחת לכל כתובת. מה שלא נכנס ב-10:00 יוצא בריצה של 16:00
+// המשלוח השבועי: רק ביום חמישי, פעם אחת לכל כתובת. מה שלא נכנס ב-08:00 יוצא בריצה של 20:00
 function parashaWeekly_(dryRun) {
   dryRun = dryRun === true;
   var today = new Date();
