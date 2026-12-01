@@ -45,3 +45,5 @@
 .seo-txt ul{color:var(--body);line-height:1.8;padding-inline-start:1.2rem;margin:0 0 .9rem}
 @media (max-width:480px){.mp-bar,.mp-form{grid-template-columns:1fr}}
 @media print{.mp-bar,.mp-form,.mp-act,.mp-share,#mp-openbtn{display:none!important}}
+.dom .em{display:block;font-size:1.7rem;line-height:1;margin-bottom:.35rem}
+.k-hero .actions{flex-wrap:wrap;gap:.5rem}
