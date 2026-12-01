@@ -82,7 +82,7 @@ function doPost(e) {
     var src = clean(p['מקור']);
     if (email && needsMail_(src)) {
       // הרשמה חוזרת לאותו דף: המייל לא יוצא שוב
-      var late = mailedRecently_(sh.getDataRange().getValues(), email, src, token) ? DUP_MAIL
+      var late = mailedRecently_(sh.getDataRange().getValues(), email, String(row[C['מקור']]), token) ? DUP_MAIL
         : underDailyCap() ? sendNow_(name, email, token, consent, src) : PENDING;
       if (late) sh.getRange(sh.getLastRow(), C['הערות'] + 1).setValue(addNote_(row[C['הערות']], late));
       else if (isParasha_(src)) parashaMark_(sh, sh.getLastRow());
@@ -416,6 +416,7 @@ function dailyNurture(dryRun) {
     if (r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']] || closed[r[C['סטטוס']]] || r[C['שלב בסדרה']] === 'done') continue;
     if (seen[em]) continue;                                // אותה כתובת בכמה שורות – רק השורה החדשה
     seen[em] = 1;
+    if (byEmail[em].some(function (x) { return closed[x[C['סטטוס']]]; })) continue;   // נסגר בשורה אחת = נסגרה הכתובת
     var state = nurtureState_(byEmail[em], r);
     if (state[C['שלב בסדרה']] === 'done') continue;
     var lastSent = lastTo[em];
@@ -822,7 +823,9 @@ function giftSeries_(dryRun) {
   var data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {}, blocked = removedEmails_(data), lastTo = lastSentByEmail_(data);
   var reached = {};                                        // השלב המתקדם ביותר לכל כתובת ודף, בכל השורות
   var gKey = function (x) { return String(x[C['מייל']]).toLowerCase() + '|' + giftSlug_(x[C['מקור']]); };
+  var stopped = {};                                        // סומן "לא רלוונטי" באחת השורות
   data.forEach(function (x) {
+    if (isGift_(x[C['מקור']]) && x[C['סטטוס']] === 'לא רלוונטי') stopped[gKey(x)] = 1;
     var n = GIFT_STEPS.map(function (s) { return s[0]; }).indexOf(String(x[C['שלב בסדרה']]));
     if (isGift_(x[C['מקור']]) && n > -1 && !(reached[gKey(x)] > n)) reached[gKey(x)] = n;
   });
@@ -831,7 +834,7 @@ function giftSeries_(dryRun) {
     if (!isGift_(r[C['מקור']]) || isParasha_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']] || r[C['סטטוס']] !== 'מתנה') continue;
     var idx = reached.hasOwnProperty(gKey(r)) ? reached[gKey(r)] : -1;
     var nxt = GIFT_STEPS[idx + 1];
-    if (!nxt) continue;                                    // G5 נשלח – הסדרה הסתיימה
+    if (!nxt || stopped[gKey(r)]) continue;                // G5 נשלח – הסדרה הסתיימה, או שהכתובת נסגרה
     var em = String(r[C['מייל']]).toLowerCase();
     if (seen[em] || blocked[em]) continue;                 // אותו מייל בכמה שורות – רק השורה החדשה; מי שהוסר – אף פעם
     seen[em] = 1;

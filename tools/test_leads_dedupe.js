@@ -45,6 +45,16 @@ test('סדרת הברית: שתי כתובות שונות מקבלות כל אח
   t.run(7); assert.strictEqual(t.sent().length, 2);
 });
 
+test('סדרת הברית: "לא רלוונטי" בשורה אחת עוצר את הכתובת', () => {
+  const t = setup(); t.guide({ 'מייל': 'a@x.test', 'סטטוס': 'לא רלוונטי' }); t.guide({ 'מייל': 'a@x.test', 'סטטוס': 'חוזר' });
+  t.run(7); assert.strictEqual(t.sent().length, 0);
+});
+
+test('סדרת המתנה: "לא רלוונטי" בשורה אחת עוצר את הכתובת באותו דף', () => {
+  const t = setup(); t.gift({ 'מייל': 'g@x.test', 'סטטוס': 'לא רלוונטי' }); t.gift({ 'מייל': 'g@x.test' });
+  t.run(7); assert.strictEqual(t.sent().length, 0);
+});
+
 test('סדרת המתנה: ארבע שורות – כל שלב פעם אחת, גם אחרי ששורה חדשה סיימה', () => {
   const t = setup(); for (let i = 0; i < 4; i++) t.gift({ 'מייל': 'g@x.test' });
   for (let d = 2; d <= 31; d++) { t.run(d); t.run(d, 16); }
