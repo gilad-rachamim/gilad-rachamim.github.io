@@ -306,6 +306,16 @@ test('מעל המכסה של ריצה אחת: 16:00 משלימה, בלי כפי�
   eq(new Set(t.sent().map((m) => m.to)).size, 60);
 });
 
+test('"פרסומת": רק עם קישור ישיר לדף מכירה, בלי כפילות', () => {
+  const t = load(), c = t.ctx;
+  const subj = (href, s) => c.adLabel_({ subject: s || 'נושא', htmlBody: '<a href="' + href + '">x</a>' }).subject;
+  ['https://payhip.com/b/mXida', 'https://hakelim.com/go/e/p-knyeo/?c=a', 'https://hakelim.com/go/e/shidrug-esek/', 'https://hakelim.com/matana/esek/shidrug/', 'https://hakelim.com/go/e/kurs-claude/']
+    .forEach((h) => eq(subj(h), 'פרסומת: נושא'));
+  ['https://hakelim.com/go/e/kvutza/', 'https://hakelim.com/claude-kvutza/', 'https://hakelim.com/matana/parasha/toda/', 'https://hakelim.com/go/e/kartis-mohel/', 'https://wa.me/972584049049', 'https://hakelim.com/kelim/#litmoch']
+    .forEach((h) => eq(subj(h), 'נושא'));
+  eq(subj('https://payhip.com/b/x', 'פרסומת: כבר'), 'פרסומת: כבר');
+});
+
 module.exports = { load };
 if (require.main !== module) return;   // test_leads_dedupe.js משתמש בתחליפים בלבד
 
