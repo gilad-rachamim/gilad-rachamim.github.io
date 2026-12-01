@@ -400,8 +400,7 @@ def make_havdala():
             bar, ' data-nusach="em"', paper, top, "הבדלה, מנוקדת, עם זמן צאת השבת:", "להדפסה",
             seo, HV_FAQ,
             f'הנוסח מתוך {SEF}: {T.vers([SRC[k] for k, _ in HV.values()])}.',
-            alt={"he": "/kodesh/havdala/", "en": "/kodesh/havdala/en/", "ru": "/kodesh/havdala/ru/"},
-            extra_foot=HEBCAL)
+            alt={"he": "/kodesh/havdala/", "en": "/kodesh/havdala/en/", "ru": "/kodesh/havdala/ru/"})
 
 
 if __name__ == "__main__":
