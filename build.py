@@ -1175,7 +1175,7 @@ def katalog_fill(html):
         extra = [h for h in hubs[1:] if h["u"] in TOPIC_PAGES]
         if extra:
             hub += '<p class="kt-hub">עמודי נושא נוספים: %s</p>' % " · ".join('<a href="%s">%s</a>' % (h["u"], esc(h["n"])) for h in extra)
-        parts.append('<details class="kt-d"><summary>%s %s <small>(%d כלים)</small></summary>%s<ul class="kt-list">%s</ul></details>' % (
+        parts.append('<details class="kt-d"><summary>%s %s <small>(%d דפים)</small></summary>%s<ul class="kt-list">%s</ul></details>' % (
             t["e"], esc(t["n"]), len(ts), hub, "".join('<li><a href="%s">%s</a></li>' % (x["u"], esc(sh(x))) for x in ts)))
     return html.replace("<!--KATALOG-TOPICS-->", "".join(parts))
 def catalog_topics():
