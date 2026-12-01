@@ -39,7 +39,7 @@ def N(s):
 def name_fix(s):
     s = re.sub(rf"(?<![א-ת{NIK}])((?:[ולבכמש][{NIK}]*){{0,2}})י[{NIK}]*ה[{NIK}]*ו[{NIK}]*ה[{NIK}]*", lambda m: m.group(1) + "ה'", s)
     s = re.sub(rf"(?<![א-ת{NIK}])((?:[ולבכמש][{NIK}]*){{0,2}})י[{NIK}]*[‑\-]?י[{NIK}]*(?![א-ת{NIK}'])", lambda m: m.group(1) + "ה'", s)
-    s = re.sub(rf"(א[{NIK}]*ל[{NIK}]*)ה(?=[{NIK}]*[ייםנךכ])", r"\1ק", s)
+    s = re.sub(rf"(א[{NIK}]*ל[{NIK}]*)ה(?=[{NIK}]*[יךכ])", r"\1ק", s)
     s = s.replace(N("אֲדֹנָי"), N("אֲ-דֹנָי"))
     return s
 
@@ -265,7 +265,19 @@ def bar(nus, nav):
 
 
 def meta(d):
-    return "<!--meta " + json.dumps(d, ensure_ascii=False, indent=1) + " -->\n"
+    # alt (קישורי השפות) נכתב בשורה אחת, כמו בשאר דפי האתר
+    alt = d.get("alt")
+    txt = json.dumps({k: v for k, v in d.items() if k != "alt"}, ensure_ascii=False, indent=1)
+    if alt:
+        txt = txt.replace('\n "nav"', '\n "alt": ' + json.dumps(alt, ensure_ascii=False) + ',\n "nav"', 1)
+    return "<!--meta " + txt + " -->\n"
+
+
+LSW = '<link rel="stylesheet" href="/assets/lang-switch.css">'
+
+
+def langnav(path):
+    return ('<nav class="gr-lang" aria-label="Language / שפה / Язык"><a href="%s" lang="he" hreflang="he" aria-current="page">עברית</a><a href="%sen/" lang="en" hreflang="en">English</a><a href="%sru/" lang="ru" hreflang="ru">Русский</a></nav>' % (path, path, path))
 
 
 HEAD = '<link rel="stylesheet" href="/assets/seo-txt.css"><link rel="stylesheet" href="/assets/boker.css"><link rel="stylesheet" href="/assets/kodesh-kria.css">'
@@ -358,13 +370,13 @@ MAZON_FAQ = [
 DEUT = disp(re.sub(r"<[^>]+>", "", pre_mam(SRC["deut_8_10"]["text"]))).strip()
 
 mazon_meta = {
-    "site": "kodesh", "nav": "rabanim", "tool": "birkat_hamazon",
+    "site": "kodesh", "alt": {"he": "/kodesh/birkat-hamazon/", "en": "/kodesh/birkat-hamazon/en/", "ru": "/kodesh/birkat-hamazon/ru/"}, "nav": "rabanim", "tool": "birkat_hamazon",
     "title": "ברכת המזון – נוסח עדות המזרח, ספרד ואשכנז, בניקוד מלא | כלי קודש",
     "description": "ברכת המזון המלאה בניקוד, בנוסח עדות המזרח, ספרד או אשכנז: זימון, רצה, יעלה ויבוא, על הניסים והרחמן – כל תוספת במקומה. וגם ברכה מעין שלוש ובורא נפשות. אות גדולה, מצב לילה, בלי פרסומות.",
     "og_title": "ברכת המזון בטלפון, בנוסח שלכם",
     "priority": "0.8",
     "crumbs": [["ברכת המזון", None]],
-    "head": HEAD + faq_ld(MAZON_FAQ),
+    "head": LSW + HEAD + faq_ld(MAZON_FAQ),
     "foot": FOOT,
 }
 mazon_srcs = "; ".join(sorted({f"{ver(k)}" for k in USED if k.endswith(("mazon", "meein", "nefashot", "nehenin"))}))
@@ -372,6 +384,7 @@ mazon_page = meta(mazon_meta) + f"""<header class="k-hero">
   <h1>ברכת המזון</h1>
   <p class="sub">כל ברכת המזון בניקוד מלא, מול העיניים בטלפון: זימון, ארבע הברכות, והתוספות לשבת, לחג, לראש חודש, לחנוכה ולפורים במקומן. וגם מעין שלוש ובורא נפשות.</p>
 </header>
+{langnav("/kodesh/birkat-hamazon/")}
 {bar(NUS3, [("zimun", "זימון"), ("mazon", "ברכת המזון"), ("shichcha", "מי ששכח"), ("meein", "מעין שלוש"), ("nefashot", "בורא נפשות")])}
 <div class="tool">
 <div class="bk-paper" id="kr-paper" data-tool="birkat_hamazon" data-key="nusach" data-nusach="em">
@@ -400,6 +413,7 @@ mazon_page = meta(mazon_meta) + f"""<header class="k-hero">
   <p>אחרי עוגה, קרקר או פתיתים, אחרי יין, ואחרי ענבים, תאנים, רימונים, זיתים או תמרים, אומרים ברכה מעין שלוש: על המחיה, על הגפן או על העץ, לפי מה שאכלו. אחרי שאר המאכלים והמשקים אומרים בורא נפשות. שתי הברכות נמצאות בסוף הדף, באותו נוסח שבחרתם, ויש להן גם דפים משלהן: <a class="gold" href="/kodesh/birkat-hamazon/meein-shalosh/">מעין שלוש</a> ו<a class="gold" href="/kodesh/birkat-hamazon/bore-nefashot/">בורא נפשות</a>.</p>
   <h3>אות גדולה, מצב לילה, ובלי אינטרנט</h3>
   <p>כפתורי א+ ו-א- מגדילים את האותיות, ויש רקע כהה לחדר חשוך. המסך לא נכבה באמצע הברכה. אחרי הכניסה הראשונה הדף נשמר בטלפון ועובד גם בלי קליטה: בטיול, בבסיס או בסוכה. ומי שרוצה ברכון מודפס ומעוצב לשמחה, עם עמוד הקדשה, ימצא אותו ב<a class="gold" href="/kodesh/brachon/">ברכונים להדפסה</a>. עוד בכלי קודש: <a class="gold" href="/kodesh/tefilat-haderech/">תפילת הדרך</a>, <a class="gold" href="/kodesh/boker/">ברכות השחר</a> ו<a class="gold" href="/kodesh/tehillim/sefer/">ספר תהילים המלא</a>.</p>
+  <p>פרשת השבוע: <a href="/kodesh/parasha/">דבר תורה לפרשת השבוע, הפטרת השבוע ועליות</a>.</p>
 </section>
 {faq_html(MAZON_FAQ)}
 <!--/seo-txt-->
@@ -445,19 +459,20 @@ DERECH_FAQ = [
 ]
 
 derech_meta = {
-    "site": "kodesh", "nav": "rabanim", "tool": "tefilat_haderech",
+    "site": "kodesh", "alt": {"he": "/kodesh/tefilat-haderech/", "en": "/kodesh/tefilat-haderech/en/", "ru": "/kodesh/tefilat-haderech/ru/"}, "nav": "rabanim", "tool": "tefilat_haderech",
     "title": "תפילת הדרך – הנוסח המלא בניקוד, לנסיעה ולטיסה, בכתב גדול וברור | כלי קודש",
     "description": "תפילת הדרך בניקוד מלא ובכתב גדול, בנוסח עדות המזרח, ספרד או אשכנז, ומתי אומרים אותה – מתוך קיצור שולחן ערוך. וגם ברכת הגומל ותפילה לטיסה. נפתח גם בלי אינטרנט, בלי פרסומות.",
     "og_title": "תפילת הדרך, בכתב גדול בטלפון",
     "priority": "0.8",
     "crumbs": [["תפילת הדרך", None]],
-    "head": HEAD + faq_ld(DERECH_FAQ),
+    "head": LSW + HEAD + faq_ld(DERECH_FAQ),
     "foot": FOOT,
 }
 derech_page = meta(derech_meta) + f"""<header class="k-hero">
   <h1>תפילת הדרך</h1>
   <p class="sub">הנוסח המלא בניקוד ובכתב גדול, מוכן בטלפון לפני שיוצאים לדרך. ובהמשך: ברכת הגומל, ומה כתוב במקורות על מתי אומרים.</p>
 </header>
+{langnav("/kodesh/tefilat-haderech/")}
 {bar(NUS3, [("derech", "תפילת הדרך"), ("gomel", "ברכת הגומל"), ("seo-faq-h", "מתי אומרים")])}
 <div class="tool">
 <div class="bk-paper" id="kr-paper" data-tool="tefilat_haderech" data-key="nusach" data-nusach="em">
@@ -654,7 +669,7 @@ HUB_FAQ = [
 ]
 hub_meta = {
     "site": "kodesh", "nav": "rabanim", "tool": "tehillim_sefer",
-    "title": "תהילים – ספר תהילים המלא בניקוד: תהילים יומי, לפי ימי החודש והשבוע | כלי קודש",
+    "title": "תהילים: הספר המלא בניקוד, תהילים יומי לחודש ולשבוע | כלי קודש",
     "description": "תהילים המלא בניקוד ובאות גדולה: כל 150 הפרקים, כל פרק בדף משלו, והחלוקה לפי ימי החודש וימי השבוע – עם מה קוראים היום. בלי פרסומות, עובד גם בלי אינטרנט.",
     "og_title": "ספר תהילים המלא, בניקוד ובאות גדולה",
     "priority": "0.8",
@@ -732,7 +747,7 @@ def sec_one(sid, n):
     return section(sid, t, sub, [(ALLN, k, e) for nus, k, e in blocks if n in nus.split()])
 
 
-def landing(rel, tool, title, desc, og, crumbs, h1, sub, bar_html, paper, after, seo_h, seo_body, qa, nusach="em", extra_meta=None):
+def landing(rel, tool, title, desc, og, crumbs, h1, sub, bar_html, paper, after, seo_h, seo_body, qa, nusach="em", extra_meta=None, tail=""):
     # שער המקום הראשון (17.11.2026): שאלות על הדף עצמו, משותפות לכל דפי הנחיתה
     qa = list(qa)
     if not any(x in q for q, _ in qa for x in ("בלי אינטרנט", "בלי קליטה", "מצב טיסה")):
@@ -764,7 +779,7 @@ def landing(rel, tool, title, desc, og, crumbs, h1, sub, bar_html, paper, after,
   <p>כדאי לשמור את הדף במסך הבית של הטלפון, כך שהוא נפתח בלחיצה אחת בדיוק כשצריך אותו, בלי לחפש. אפשר גם לשלוח את הקישור בווטסאפ לבן משפחה, לחבר או לקבוצה, וכל מי שמקבל אותו רואה את אותו טקסט באותו כתב גדול. אחרי הכניסה הראשונה הדף נשמר בטלפון, ולכן הוא נפתח גם במקום בלי קליטה. הדף פתוח לכולם בחינם, בלי הרשמה ובלי פרסומות, והוא חלק מכלי קודש: דפי תפילה וברכות שנבנו כדי שלכל אחד יהיה נוסח ברור בכיס.</p>
   <h3>איך משתמשים בדף</h3>
   <p>{h1} נפתח מהר בכל טלפון, גם ישן. הכפתורים א+ וא- מגדילים ומקטינים את האותיות, הירח מחליף לרקע כהה, והמסך לא נכבה באמצע הקריאה. בתפריט הדפדפן אפשר לבחור "הוספה למסך הבית", והדף ייפתח כמו אפליקציה. ומי שרוצה לשתף, שולח את הקישור בווטסאפ. אין כאן פרסומות, אין הרשמה, ולא נאספים פרטים אישיים.</p>
-</section>
+{tail}</section>
 {faq_html(qa)}
 <!--/seo-txt-->
 """
@@ -793,7 +808,7 @@ MEEIN_QA = [
 ]
 landing(
     "birkat-hamazon/meein-shalosh", "meein_shalosh",
-    "מעין שלוש – ברכת על המחיה המלאה בניקוד, נוסח עדות המזרח, ספרד ואשכנז",
+    "מעין שלוש: ברכת על המחיה בניקוד, בכל הנוסחים",
     "ברכה מעין שלוש (על המחיה, על הגפן ועל העץ) בניקוד מלא ובאות גדולה, בנוסח עדות המזרח, ספרד או אשכנז, עם התוספות לשבת, לראש חודש ולחגים. מתי אומרים, ומה עושים כשאכלו גם עוגה וגם פירות. בלי פרסומות.",
     "מעין שלוש – על המחיה, בניקוד מלא",
     [["ברכת המזון", "/kodesh/birkat-hamazon/"], ["מעין שלוש", None]],
@@ -910,7 +925,8 @@ landing(
   <p>בשאלות שלמטה מובאת לשון השולחן ערוך עצמה, עם מראה מקום. אנחנו לא פוסקים הלכה: מביאים את לשון המקור, ובכל שאלה למעשה שואלים רב. מנהגים שונים יש בעיקר בשאלה מתי בדיוק מברכים, למשל אחרי טיסה.</p>
   <h3>לפני הדרך ובחזרה ממנה</h3>
   <p>לפני שיוצאים: {L_DERECH} בניקוד מלא, וגם <a class="gold" href="/kodesh/tefilat-haderech/tisa/">תפילת הדרך לטיסה</a>. לחיילים יש <a class="gold" href="/kodesh/chayal/">דף בגודל כיס</a> עם תפילת הדרך וברכת הגומל.</p>""",
-    GOMEL_QA)
+    GOMEL_QA,
+    tail="  <p>מי שמגיע לבית הכנסת כדי לברך, יכול לפתוח את הדף מראש, לבחור את הנוסח שלו ולהגדיל את האותיות, כך שהטקסט מוכן על המסך כשקוראים לו לעלות לתורה.</p>\n")
 
 # --- תפילת הדרך לטיסה
 TISA_QA = [
