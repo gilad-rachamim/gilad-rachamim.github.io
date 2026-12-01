@@ -8,7 +8,7 @@ d = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 e = lambda s: html.escape(s, quote=False)
 PDF = f"/assets/erka/{d['slug']}.pdf"
 SCRIPT = "https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec"
-JS = '<script src="/assets/matana.js?v=0612" defer></script>'
+JS = '<script src="/assets/matana.js?v=0112" defer></script>'
 
 CSS = """<style>
 body.mt{--ink:#fff;--mut:#fff;--gold:#ffe600;background:#4b1d95 linear-gradient(170deg,#4b1d95 0,#a3124f 55%,#a3360a 100%);min-height:100vh}
@@ -47,12 +47,15 @@ quiz = "".join(f"<li><b>{e(l['level'])} ({e(l['ages'])}):</b> {e(l['qs'][0][0])}
 titles = "".join(f"<li>{e(x['title'])}</li>" for x in d["items"])
 nq = sum(len(l["qs"]) for l in d["quiz"])
 body_txt = "".join(f"<p>{e(p)}</p>" for p in it["body"])
-data_h = html.escape(json.dumps({"b": "שבת חנוכה: מה מספרים לילדים סביב השולחן?", "c": "10 דברי תורה של דקה, מוכנים לשולחן שבת"}, ensure_ascii=False))
+# כותרת לפי המודעה (utm_content). תאריך השבת בשורת המשנה: שדה "shabbat" בקובץ התוכן, למשל "12.12"
+when = f" ({d['shabbat']})" if d.get("shabbat") else ""
+lead = "לשבת חנוכה, " if d.get("chanuka") else "ל"
+data_h = html.escape(json.dumps({"a": "שוב כולם בטלפון בשולחן שבת? ערכה שמחזירה את השיחה", "b": "שבת חנוכה: מה מספרים לילדים סביב השולחן?", "c": "10 דברי תורה של דקה, מוכנים לשולחן שבת", "d": "שולחן השבת שלכם מוכן במייל, כל יום חמישי"}, ensure_ascii=False))
 
 landing = f"""
 <span class="mt-pill">🕯️ פרשת {e(d['parasha'])} · שבת חנוכה · מיזם חסד</span>
 <h1 data-h="{data_h}"><span class="free">בחינם!</span> שולחן שבת מוכן: 10 דברי תורה + חידון לילדים</h1>
-<p class="mt-sub">ערכה להדפסה לפרשת {e(d['parasha'])}: דברי תורה של דקה, חידון בשלוש רמות גיל ושאלה שפותחת שיחה.</p>
+<p class="mt-sub">ערכה להדפסה {lead}פרשת {e(d['parasha'])}{when}: דברי תורה של דקה, חידון בשלוש רמות גיל ושאלה שפותחת שיחה.</p>
 <form class="mt-form" id="form" action="{SCRIPT}" method="POST" data-next="/matana/parasha/toda/" novalidate>
 <input type="hidden" name="מקור" value="מתנה: parasha">
 <input type="hidden" name="_page" value="">
@@ -109,7 +112,7 @@ thanks = f"""
 
 <section class="pr-card" aria-labelledby="hk-h">
 <h2 id="hk-h">רוצים להקדיש את דברי התורה השבוע, בכל סכום?</h2>
-<p>לעילוי נשמת, לרפואה או להצלחה. אחרי שאאשר איתכם את הנוסח, שורת ההקדשה תופיע בראש דפי פרשת השבוע באתר.</p>
+<p>לעילוי נשמת, לרפואה או להצלחה. אחרי שאאשר איתכם את הנוסח, שורת ההקדשה תופיע בראש דפי פרשת השבוע באתר ובראש מיילי הערכה של אותו שבוע.</p>
 <p>אין מחיר קבוע. התמיכה עוזרת לפרסם את דברי התורה ולהחזיק את השרתים. מיזם חסד, בלי כוונת רווח.</p>
 <p><b>1. מעבירים בכל סכום</b>, בביט או בפייבוקס, למספר:</p>
 <p class="pr-num">058-404-9049</p>
@@ -139,5 +142,5 @@ page("matana/parasha", {"title": "בחינם! שולחן שבת מוכן: 10 ד�
      "description": f"ערכת שולחן שבת לפרשת {d['parasha']} וחנוכה: 10 דברי תורה של דקה וחידון לילדים בשלוש רמות גיל, למייל ובחינם.",
      **common, "head": CSS, "foot": JS}, landing)
 page("matana/parasha/toda", {"title": "תודה! הערכה בדרך אליכם", "description": "להורדת ערכת שולחן השבת ולהקדשת דברי התורה של השבוע.",
-     **common, "head": CSS, "foot": JS + '<script src="/assets/matana-parasha.js?v=0612" defer></script>'}, thanks)
+     **common, "head": CSS, "foot": JS + '<script src="/assets/matana-parasha.js?v=0112" defer></script>'}, thanks)
 print("ok", len(landing.split()), "words")
