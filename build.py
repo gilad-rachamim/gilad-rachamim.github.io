@@ -1205,7 +1205,7 @@ def build_catalog():
             if k is None and kind in ("tool", "hub"):
                 errs.append(u)
             k = k or ""
-        soft = bool(re.search(r"^/nefesh/|azkara|avel|shiva|levaya|kadish|rega|tmicha", u))
+        soft = bool(re.search(r"^/nefesh/|azkara|avel|(?<!cha)shiva|levaya|kadish|rega|tmicha", u))
         added_d = added.get(r["src"], _today)
         e = next(t["e"] for t in tp["topics"] if t["id"] == g)
         out.append({"u": u, "n": r["n"], "d": r["d"], "t": r["t"], "s": r["s"], "g": g, "e": e, "k": "" if kind == "landing" else k, "ty": kind,
@@ -1234,13 +1234,33 @@ def catalog():
         _CAT["tp"], _CAT["out"] = build_catalog()
     return _CAT["tp"], _CAT["out"]
 TOPIC_PAGES = {"/kelim/atzmaim/", "/kelim/machshev/kelei-pdf/"}  # דפי נושא ייעודיים שמקושרים מהקטלוג מעבר לעמוד הראשי של הנושא
+# מונה הכלים שמוצג באתר: רק כלים אמיתיים ונפרדים (בלי דפי מדריך/ריכוז, ודפי "שבוע להריון" נספרים פעם אחת)
+TEXT_TOOLS = ("/kodesh/modeh-ani/", "/kodesh/shlichei-tzibur/")  # נוסחי תפילה לקריאה – כלי גם בלי כפתורים
+def has_ui(src):
+    raw = (ROOT / src).read_text(encoding="utf-8")
+    m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", raw, re.S)
+    meta = json.loads(m.group(1))
+    if re.search(r"<(input|select|textarea|button|canvas)\b", raw[m.end():]):
+        return True
+    code = raw + meta.get("head", "") + meta.get("foot", "")
+    return bool(re.search(r'<script[^>]*src="/assets/|<!--inline-js:', code))
+def tool_count():
+    seen = set()
+    for x in catalog()[1]:
+        u = x["u"]
+        if x["ty"] != "tool" or x["l"] != "he" or u == "/kelim/katalog/":
+            continue
+        if u.startswith(TEXT_TOOLS) or has_ui("src/pages" + u + "index.html"):
+            seen.add(re.sub(r"^(/kelim/herayon/)shavua-\d+/$", r"\1", u))
+    return len(seen)
 def katalog_fill(html):
     cat = catalog()[1]
     tools = [x for x in cat if x["ty"] == "tool" and x["l"] == "he" and not x["sf"] and x["u"] != "/kelim/katalog/"]
     sh = lambda x: x["n"].split(":")[0].split(",")[0].split(" – ")[0].strip()[:60]
     esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     top = sorted(tools, key=lambda x: (-x["p"], x["u"]))[:12]
-    html = html.replace("<!--KATALOG-N-->", str(len(tools)))
+    if "<!--KATALOG-N-->" in html:
+        html = html.replace("<!--KATALOG-N-->", "%d+" % (tool_count() // 10 * 10))
     html = html.replace("<!--KATALOG-TOP-->", "".join('<li><a href="%s">%s</a></li>' % (x["u"], esc(sh(x))) for x in top))
     tp = catalog_topics()
     parts = []
