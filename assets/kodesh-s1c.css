@@ -1,0 +1,24 @@
+/* שבע ברכות, אגרת הרמב"ן, קדיש יתום, הבדלה (נטען יחד עם kodesh-s1b.css) */
+.sb-grid{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+.sb-who{font-weight:700;color:#5f450b;margin:.1rem 0 .5rem}
+.bk-paper.dark .sb-who{color:var(--gold)}
+.ig-def{min-height:2.6em;border-top:1px solid var(--gold);padding-top:.5rem}
+.ig-w{border-bottom:1px dashed #7a5a12;cursor:pointer}
+.bk-paper.dark .ig-w{border-bottom-color:var(--gold)}
+.ig-w:focus-visible{outline:2px solid #7a5a12;outline-offset:2px}
+.ig-day.today{border-inline-start:4px solid var(--gold);padding-inline-start:.7rem}
+.kd7-b{margin:.8rem 0}
+.kd7-all{border:2px solid #7a5a12;border-radius:12px;padding:.3rem .7rem;background:rgba(212,176,98,.16)}
+.bk-paper.dark .kd7-all{border-color:var(--gold);background:rgba(212,176,98,.1)}
+.kd7-tr{font-style:italic;font-size:calc(var(--fs,1.3rem)*.62);line-height:1.5;margin:.2rem 0 0;text-align:left;color:#4a3a14}
+.bk-paper.dark .kd7-tr{color:#e9dcb6}
+body.kd-notr .kd7-tr{display:none}
+.hv-place{max-width:22rem}
+#hv-box .ch-res{font-size:1.2rem}
+@media print{
+  .sb-who[hidden]{display:none!important}
+  #kr-paper .ig-done{display:none!important}
+  #kr-paper .bk-sec{break-inside:avoid}
+  #kr-paper .kd7-all{border-color:#000;background:none}
+  #kr-paper[data-tool=havdala]::before{content:attr(data-print);display:block;text-align:center;font-weight:700;margin-bottom:.6rem}
+}

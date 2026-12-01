@@ -9,6 +9,7 @@
  *             "סדרת מיילים" – רק למי שסימן הסכמה, לא בשבת וחג, עד שהסטטוס
  *             נסגר (נקבע / לא רלוונטי / דיברנו) או עד שההורה הסיר את עצמו.
  *  warmSend_ / warmReplies_ – חימום Sender: מייל שמבקש שם ומתנה שנייה למי שעונה (מתג WARMUP_ON).
+ *  גשר Gmail (מתג נפרד BRIDGE_ON): E1 מבקש תשובה לכתובת hakelim.com, וההערה "גשר <תאריך>" נקראת ב-warmReplies_.
  *  dailyWhatsappList – טריגר יומי (09:00): מייל לגילעד עם קישורי wa.me מוכנים
  *             לפניות ווטסאפ שהגיע זמנן (הוא לוחץ ושולח – בלי שליחה אוטומטית).
  *
@@ -427,11 +428,14 @@ function dailyNurture(dryRun) {
     if (lastSent && today - lastSent < (ds.step[0] === 'E1' ? 20 * 3600e3 : 5 * 864e5)) continue;
     if (ds.step[0] === 'E-post' && !REVIEW_URL()) continue; // מחכה לקישור הביקורת של Google Business
     var first = firstName(r[C['שם']]);
-    var html = wrapHtml(mailBody(ds.step[0], ds.step[2]).replace(/\{שם\}/g, first), unsubLink(r[C['טוקן']]));
-    if (dryRun) { sent.push((i + 1) + ':' + ds.step[0]); continue; }
+    var bridge = bridgeFor_(ds.step[0], byEmail[em]);          // גשר: רק במייל E1, פעם אחת לכתובת, כשהמתג דלוק
+    var inner = mailBody(ds.step[0], ds.step[2]).replace(/\{שם\}/g, first) + (bridge ? BRIDGE_LINE : '');
+    var html = wrapHtml(inner, unsubLink(r[C['טוקן']]));
+    if (dryRun) { sent.push((i + 1) + ':' + ds.step[0] + (bridge ? ':bridge' : '')); continue; }
     if (!takeSeries_()) break;
     try {
-      deliver_({ to: r[C['מייל']], subject: SUBJECTS[ds.step[0]], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+      deliver_({ to: r[C['מייל']], subject: SUBJECTS[ds.step[0]], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: bridge ? SENDER_FROM : CFG.OWNER_EMAIL });
+      if (bridge) sh.getRange(i + 1, C['הערות'] + 1).setValue(addNote_(String(r[C['הערות']] || ''), 'גשר ' + today_()));
       sent.push((i + 1) + ':' + ds.step[0]);
       sh.getRange(i + 1, C['שלב בסדרה'] + 1).setValue(ds.step[0]);
       sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(ds.next ? ds.next[1] : '');
@@ -1412,6 +1416,18 @@ function testSenderReal() {
   Logger.log(out);
   return out;
 }
+// ---------- גשר Gmail: בקשת תשובה לכתובת hakelim.com (נכתב 1.12.2026, כבוי עד BRIDGE_ON=1) ----------
+// מתג נפרד מ-WARMUP_ON: Script property BRIDGE_ON = 1. המייל הראשון בסדרה (E1) יוצא מ-Gmail עם שורה שמבקשת תשובה,
+// Reply-To הוא gilad@hakelim.com, ובעמודת "הערות" נרשם "גשר <תאריך>". warmReplies_ קורא את התשובות
+// וה"מתנה השנייה" יוצאת מ-hakelim.com. מי שענה כתב לכתובת הזאת, וזה האות שמסייע למיילים הבאים ממנה להגיע לדואר הנכנס.
+// שימו לב: תשובה למייל שיצא מ-Gmail לא צוברת מוניטין ל-hakelim.com כשלעצמה. המוניטין נבנה מהמייל השני, שיוצא מהדומיין.
+var BRIDGE_LINE = '<br><br>ועוד דבר קטן: מעכשיו אכתוב לכם גם מהכתובת gilad@hakelim.com. ענו למייל הזה רק עם השם שלכם, ותקבלו ממני מתנה נוספת, באהבה.';
+function bridgeOn_() { return PropertiesService.getScriptProperties().getProperty('BRIDGE_ON') === '1'; }
+// האם להוסיף גשר למייל הזה: E1 בלבד, לא דרך Sender, ורק לכתובת שעוד לא קיבלה גשר או חימום
+function bridgeFor_(step, rows) {
+  if (step !== 'E1' || !bridgeOn_() || (useSender_() && !useGmailApi_())) return false;
+  return !(rows || []).some(function (x) { return /גשר|חימום[12]/.test(String(x[C['הערות']] || '')); });
+}
 // ---------- חימום Sender: מתנה שמבקשת שם, ומתנה שנייה למי שעונה (1.12.2026) ----------
 // מתג: Script property WARMUP_ON = 1. בלעדיו לא יוצא כלום ולא נקראות תשובות.
 // המצב נשמר בעמודת "הערות": "חימום1 <תאריך>" אחרי המייל הראשון, "חימום2" אחרי השני.
@@ -1455,7 +1471,7 @@ function warmSend_(dryRun) {
       var em = String(r[C['מייל']]).trim().toLowerCase(), note = String(r[C['הערות']] || ''), t = r[C['תאריך']], last = r[C['נשלח לאחרונה']];
       if (last instanceof Date && (!lastTo[em] || last > lastTo[em])) lastTo[em] = last;
       // כבר קיבל · ממתין למייל · כתובת שנכשלה · סטטוס סגור · נרשם ביומיים האחרונים
-      if (/חימום[12]/.test(note) || note.indexOf(PENDING) > -1 || note.indexOf('מייל נכשל') > -1 || closed[r[C['סטטוס']]] || (t instanceof Date && now - t < 2 * 864e5)) skip[em] = 1;
+      if (/חימום[12]|גשר/.test(note) || note.indexOf(PENDING) > -1 || note.indexOf('מייל נכשל') > -1 || closed[r[C['סטטוס']]] || (t instanceof Date && now - t < 2 * 864e5)) skip[em] = 1;
     });
     for (var i = data.length - 1; i >= 1 && count < cap; i--) {
       var r = data[i], em = String(r[C['מייל']]).trim().toLowerCase();
@@ -1531,19 +1547,19 @@ function warmHeader_(msg, name) {
 // תשובה ראשונה מכל כתובת שקיבלה את המייל הראשון ב-30 הימים האחרונים ועוד לא טופלה
 function warmReplies_(dryRun) {
   var now = new Date();
-  if (!warmOn_() || typeof Gmail === 'undefined' || (!dryRun && isShabbatOrHoliday(now))) return [];
+  if (!(warmOn_() || bridgeOn_()) || typeof Gmail === 'undefined' || (!dryRun && isShabbatOrHoliday(now))) return [];
   var lock = LockService.getUserLock();
   if (!lock.tryLock(1000)) return [];
   try {
     var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), blocked = removedEmails_(data), open = {}, done = {}, out = [];
     var since = Utilities.formatDate(addDays(now, -30), CFG.TZ, 'yyyy-MM-dd');
     for (var i = 1; i < data.length; i++) {
-      var note = String(data[i][C['הערות']] || ''), m = note.match(/חימום1 (\d{4}-\d{2}-\d{2})/), em = String(data[i][C['מייל']]).trim().toLowerCase();
+      var note = String(data[i][C['הערות']] || ''), m = note.match(/(?:חימום1|גשר) (\d{4}-\d{2}-\d{2})/), em = String(data[i][C['מייל']]).trim().toLowerCase();
       if (/חימום2|תשובה לגילעד/.test(note)) done[em] = 1;
       else if (m && m[1] >= since && !blocked[em]) open[em] = i + 1;
     }
     if (!Object.keys(open).some(function (a) { return !done[a]; })) return [];
-    var list = Gmail.Users.Messages.list('me', { q: 'subject:"מתנה קטנה בשבילכם" to:' + SENDER_FROM + ' newer_than:30d', maxResults: 200 });
+    var list = Gmail.Users.Messages.list('me', { q: 'to:' + SENDER_FROM + ' -from:' + SENDER_FROM + ' newer_than:30d', maxResults: 200 });
     var msgs = (list && list.messages) || [];
     for (var k = msgs.length - 1; k >= 0; k--) {                // מהישנה לחדשה
       if (SERIES_START && Date.now() - SERIES_START > 270000) break;
