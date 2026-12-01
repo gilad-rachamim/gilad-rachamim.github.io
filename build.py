@@ -832,6 +832,7 @@ def demo_block(meta, url):
     # "replace_demo" ב-madrichim.json: מדריך היוטיוב מחליף את סרטון ההדגמה הישן בדף הכלי; הפרוספקט לשיתוף נשאר
     mdr = MADRICHIM.get(tool) or {}
     old = not (mdr.get("replace_demo") and mdr.get("youtube") and not meta.get("lang") and BASE + mdr.get("page", "") == url)
+    old = old and (bool(meta.get("lang")) or url.replace(BASE, "") not in VIDEOS_BY_PAGE)  # סרטון יוטיוב חדש בדף מחליף את ההדגמה הישנה
     video = (
         f'<video class="dv-video{' dv-wide' if wide else ''}" controls playsinline preload="none" poster="{poster}" width="{1280 if wide else 720}" height="{720 if wide else 1280}" aria-label="{html_lib.escape(spec.get("description", name))}" data-dv-play="{tool}">'
         f'<source src="{v}" type="video/mp4"></video>'
@@ -922,37 +923,114 @@ def related_block(meta, url):
             '.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style>'
             f'<nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">{head}</h2><ul>{lis}</ul></nav>')
 
-# סרטוני יוטיוב קלים בדף (29.11.2026): tools/video_embeds.json (מפתח = כתובת הדף). הנגן נטען רק בלחיצה (assets/yt.js).
-EMBEDS_FILE = ROOT / "tools" / "video_embeds.json"
-EMBEDS = json.loads(EMBEDS_FILE.read_text(encoding="utf-8")) if EMBEDS_FILE.exists() else {}
+# סרטוני הערוץ בדפים (1.12.2026): tools/videos.json (נבנה ב-tools/videos_sync.py) – כל סרטון ציבורי, הדפים שלו, פרקים ותמלול.
+# בכל דף סרטון ראשי אחד (נגן, פרקים, תמלול, VideoObject); שאר הסרטונים של הדף בכרטיסים קטנים. הנגן נטען רק בלחיצה
+# (assets/yt-embed.js). דף שכבר מציג את הסרטון (madrichim.json או בלוק ידני) מקבל רק תמלול. דף הקורס מציג כל שיעור במלואו.
+VIDEOS_FILE = ROOT / "tools" / "videos.json"
+VIDEOS = json.loads(VIDEOS_FILE.read_text(encoding="utf-8")) if VIDEOS_FILE.exists() else []
+VIDEOS_BY_PAGE = {}
+for _v in VIDEOS:
+    for _pg in _v["pages"]:
+        if _pg.startswith("/matana/"):
+            continue  # דף מתנה: יש כבר סרטון משלו (mt-vid, נמדד לממומן) – בלי נגן שני (1.12.2026)
+        VIDEOS_BY_PAGE.setdefault(_pg, []).append(_v)
+KURS_PAGE = "/kelim/claude/kurs/"
+YTE_ASSETS = '<link rel="stylesheet" href="/assets/yt-embed.css"><script src="/assets/yt-embed.js" defer></script>'
 
-def yt_embed_block(meta, url):
-    v = EMBEDS.get(url.replace(BASE, ""))
-    if not v or meta.get("lang"):
-        return "", ""
+def yt_thumb(vid, q="hqdefault"):
+    return f"https://i.ytimg.com/vi/{vid}/{q}.jpg"
+
+def video_data(v):
+    watch = f"https://www.youtube.com/watch?v={v['id']}"
+    d = {"@type": "VideoObject", "name": v["title"], "description": v["description"],
+         "thumbnailUrl": [yt_thumb(v["id"])], "uploadDate": v["upload"] + "T12:00:00+02:00", "duration": f'PT{v["duration"]}S',
+         "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}", "contentUrl": watch, "inLanguage": "he",
+         "publisher": {"@type": "Person", "name": "גילעד רחמים", "url": BASE + "/kelim/"}}
+    ch = v.get("chapters") or []
+    if len(ch) > 1:
+        ends = [c[0] for c in ch[1:]] + [v["duration"]]
+        d["hasPart"] = [{"@type": "Clip", "name": n, "startOffset": s, "endOffset": end, "url": f"{watch}&t={s}s"} for (s, n), end in zip(ch, ends)]
+    return d
+
+def ld_script(d):
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **d}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+def video_player(v, small=False):
     e = html_lib.escape
-    vid, title, short = v["id"], v["title"], v.get("short")
-    w, h = (360, 640) if short else (640, 360)
-    blk = (
-        '<style>.yv-sec{text-align:center}.yv-sec .yt{position:relative;margin:.6rem auto 0;max-width:36rem;aspect-ratio:16/9;border-radius:1rem;overflow:hidden;background:#000}'
-        '.yv-sec .yt[data-v=short]{max-width:17rem;aspect-ratio:9/16}.yv-sec .yt img,.yv-sec .yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}'
-        '.yv-sec .yt-play{position:absolute;inset:0;width:100%;padding:0;border:0;background:none;cursor:pointer}'
-        '.yv-sec .yt-play span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#c4001a;color:#fff;border-radius:2rem;padding:.7rem 1.3rem;font-weight:800}</style>'
-        f'<section class="k-sec yv-sec no-print" aria-labelledby="yv-h"><h2 id="yv-h">🎬 {e(title)}</h2>'
-        f'<div class="yt"{" data-v=short" if short else ""} data-id="{vid}" data-title="{e(title)}"><button type="button" class="yt-play" aria-label="הפעלת הסרטון: {e(title)}">'
-        f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"><span aria-hidden="true">▶ לצפייה</span></button></div></section>')
-    ld = json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": title, "description": meta["description"],
-                     "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"], "uploadDate": v["upload"] + "T12:00:00+02:00",
-                     "duration": f'PT{v["duration"]}S', "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "inLanguage": "he"}, ensure_ascii=False)
-    return blk, f'<script type="application/ld+json">{ld}</script>'
+    cls = "yte" + (" yte-v" if v["short"] else "") + (" yte-s" if small else "")
+    w, h = (360, 640) if v["short"] else (640, 360)
+    return (f'<div class="{cls}" data-id="{v["id"]}" data-title="{e(v["title"])}"><img src="{yt_thumb(v["id"])}" alt="תמונה מתוך הסרטון: {e(v["title"])}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+            f'<button type="button" class="yte-play" aria-label="הפעלת הסרטון: {e(v["title"])}"><span aria-hidden="true">▶</span></button></div>')
 
-def insert_before_text(content, blk):
-    if not blk:
-        return content
-    if "<!--seo-txt-->" in content:
-        return content.replace("<!--seo-txt-->", blk + "<!--seo-txt-->", 1)
-    i = content.find("</header>")
-    return content[: i + 9] + blk + content[i + 9:] if i >= 0 else blk + content
+def video_text(v, chips=True):
+    """פרקים לחיצים ותמלול מקופל."""
+    e = html_lib.escape
+    out = ""
+    ch = v.get("chapters") or []
+    if chips and len(ch) > 1:
+        out += ('<ol class="yte-ch" aria-label="פרקים בסרטון">' + "".join(
+            f'<li><a href="https://www.youtube.com/watch?v={v["id"]}&amp;t={s}s" target="_blank" rel="noopener" data-yt-id="{v["id"]}" data-yt-sec="{s}"><b dir="ltr">{mdr_time(s)}</b> {e(n)}</a></li>'
+            for s, n in ch) + "</ol>")
+    if v.get("transcript"):
+        out += ('<details class="yte-tr"><summary>📄 תמלול הסרטון</summary>' + "".join(
+            "<p>" + (f"<b>{e(n)}:</b> " if n else "") + e(t) + "</p>" for n, t in v["transcript"]) + "</details>")
+    return out
+
+def video_nav(v, url_path):
+    near = [x for x in VIDEOS if x["group"] == v["group"] and url_path not in x["pages"] and not x["pages"][0].startswith("/matana/")]
+    link = ""
+    if near:
+        n = near[sum(map(ord, url_path)) % len(near)]
+        link = f'<a href="{n["pages"][0]}" data-yt-next>מדריך קרוב: {html_lib.escape(n["title"].split(":")[0].split(" – ")[0])}</a> · '
+    return f'<p class="yte-more">{link}<a href="/kelim/madrichim/">לכל מדריכי הווידאו</a></p>'
+
+def video_block(meta, url, content, shown):
+    """מחזיר (תוכן, ld, head). shown = מזהים שכבר מוצגים בנגן בדף (מדריך מעוצב)."""
+    path = url.replace(BASE, "")
+    vids = VIDEOS_BY_PAGE.get(path)
+    if not vids or meta.get("lang"):
+        return content.replace("<!--video-->", ""), "", ""
+    e = html_lib.escape
+    shown = set(shown) | set(re.findall(r'data-id="([\w-]{11})"', content))
+    ld, body = "", ""
+    if path == KURS_PAGE:
+        lessons = sorted((v for v in vids if v.get("lesson")), key=lambda v: v["lesson"])
+        extra = [v for v in vids if not v.get("lesson")]
+        jump = "".join(f'<a href="#v-{v["id"]}">שיעור {v["lesson"]}</a>' for v in lessons)
+        body = (f'<h2 id="yv-h">🎬 שיעורי הקורס שפתוחים לצפייה בחינם ({len(lessons)} שיעורים)</h2>'
+                f'<nav class="yte-jump" aria-label="בחירת שיעור">{jump}</nav>')
+        for i, v in enumerate(lessons + extra):
+            nxt = (f'<p class="yte-next"><a href="#v-{lessons[i + 1]["id"]}" data-yt-next>לשיעור הבא: שיעור {lessons[i + 1]["lesson"]} ←</a></p>' if i + 1 < len(lessons) else "")
+            body += f'<article class="yte-item" id="v-{v["id"]}"><h3>{e(v["title"])}</h3>{video_player(v)}{video_text(v)}{nxt}</article>'
+            ld += ld_script(video_data(v))
+    else:
+        main = next((v for v in vids if v["id"] in shown), None)
+        fresh = main is None
+        if fresh:
+            main = vids[0]
+            body = f'<h2 id="yv-h">🎬 {e(main["title"])}</h2><article class="yte-item" id="v-{main["id"]}">{video_player(main)}{video_text(main)}</article>'
+            ld = ld_script(video_data(main))
+        elif "yte-tr" not in content:  # הנגן כבר בדף: רק תמלול (ופרקים כשאין מדריך מעוצב שמציג אותם)
+            txt = video_text(main, chips=f'data-mdr-id="{main["id"]}"' not in content)
+            if txt:
+                body = f'<h2 id="yv-h">🎬 הסרטון בכתב: {e(main["title"])}</h2>{txt}'
+        others = [v for v in vids if v is not main and v["id"] not in shown]
+        if others:
+            body += ("" if body else '<h2 id="yv-h">🎬 עוד סרטונים בנושא</h2>') + '<div class="yte-row">' + "".join(
+                f'<figure id="v-{v["id"]}">{video_player(v, small=True)}<figcaption>{e(v["title"])}</figcaption></figure>' for v in others) + "</div>"
+        if body and not path.startswith("/matana/"):  # דף מתנה: בלי קישורים החוצה מהטופס
+            body += video_nav(main, path)
+    if not body:
+        return content.replace("<!--video-->", ""), "", ""
+    blk = f'<section class="k-sec yte-sec no-print" aria-labelledby="yv-h">{body}</section>'
+    head = "" if "yt-embed.js" in content else YTE_ASSETS
+    if "<!--video-->" in content:
+        content = content.replace("<!--video-->", blk, 1)
+    elif "<!--seo-txt-->" in content:
+        content = content.replace("<!--seo-txt-->", blk + "<!--seo-txt-->", 1)
+    else:
+        content += blk
+    return content, ld, head
 
 # מדריכי וידאו (25.11.2026): אזור מדריך מעוצב בכל דף כלי שיש לו סרטון ביוטיוב. הנתונים ב-tools/madrichim.json (מפתח = tool),
 # הבלוק נכנס אחרי ה-header הראשון (או במקום <!--madrich-->), והנגן נטען רק בלחיצה (assets/madrich.js).
@@ -1007,19 +1085,37 @@ def insert_madrich(content, blk):
     i = content.find("</header>")
     return content[: i + 9] + blk + content[i + 9:] if i >= 0 else blk + content
 
-# דף "כל המדריכים": <!--madrich-hub--> מוחלף ברשת כרטיסים מתוך tools/madrichim.json (רק רשומות עם מזהה יוטיוב), ועוד ItemList
+# דף "כל המדריכים": <!--madrich-hub--> מוחלף בכל סרטוני הערוץ לפי תחום (tools/videos.json), ועוד ItemList של VideoObject
+HUB_GROUPS = (("kodesh", "קודש: שבת, תפילות ולוח עברי"), ("phone", "טלפון: הקלטות, תמלול וקודים"), ("computer", "מחשב: תרגום, פקס ותמונות"),
+              ("money", "כסף, עבודה, עסק ובית"), ("study", "לימודים ומשחקים"), ("kurs", "קורס Claude Code בעברית"))
+
 def madrich_hub(content):
     if "<!--madrich-hub-->" not in content:
         return content, ""
     e = html_lib.escape
-    items = [(k, m) for k, m in MADRICHIM.items() if m.get("youtube")]
-    cards = "".join(
-        f'<li><a class="mdr-card" href="{m["page"]}#madrich"><span class="mdr-card-img"><img src="/{m["thumb"]}.webp" alt="" width="1280" height="720" loading="{"eager" if i < 2 else "lazy"}" decoding="async">'
-        f'<span class="mdr-dur">{mdr_time(m["duration"])}</span></span><b>{e(m["title"])}</b><span class="mdr-card-more">לצפייה ולכלי ←</span></a></li>'
-        for i, (k, m) in enumerate(items))
-    ld = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": "מדריכי וידאו",
-                     "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": m["title"], "url": BASE + m["page"]} for i, (k, m) in enumerate(items)]}, ensure_ascii=False)
-    return content.replace("<!--madrich-hub-->", f'<ul class="mdr-hub">{cards}</ul>', 1), f'<script type="application/ld+json">{ld}</script>'
+    guided = {m["youtube"] for m in MADRICHIM.values() if m.get("youtube")}
+    out = '<nav class="yte-jump" aria-label="תחומים">' + "".join(f'<a href="#g-{g}">{e(t.split(":")[0])}</a>' for g, t in HUB_GROUPS) + "</nav>"
+    items, n = [], 0
+    for g, title in HUB_GROUPS:
+        vids = sorted((v for v in VIDEOS if v["group"] == g), key=lambda v: v.get("lesson", 0))
+        if not vids:
+            continue
+        cards = ""
+        for v in vids:
+            target = v["pages"][0] + ("#madrich" if v["id"] in guided else f'#v-{v["id"]}')
+            if v["id"] in ("GUSwhYtTUSQ", "noNvRiM8MFk"):  # בלוק ידני בדף, בלי עוגן
+                target = v["pages"][0]
+            n += 1
+            cards += (f'<li><a class="mdr-card" href="{target}"><span class="mdr-card-img"><img src="{yt_thumb(v["id"], "mqdefault")}" alt="תמונה מתוך הסרטון: {e(v["title"])}" width="320" height="180" loading="{"eager" if n < 3 else "lazy"}" decoding="async">'
+                      f'<span class="mdr-dur">{mdr_time(v["duration"])}</span></span><b>{e(v["title"])}</b><span class="mdr-card-more">לצפייה ולכלי ←</span></a></li>')
+            vo = video_data(v)
+            vo.pop("hasPart", None)
+            vo["url"] = BASE + target
+            items.append(vo)
+        out += f'<h2 id="g-{g}">{e(title)}</h2><ul class="mdr-hub">{cards}</ul>'
+    ld = ld_script({"@type": "ItemList", "name": "מדריכי וידאו",
+                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": vo} for i, vo in enumerate(items)]})
+    return content.replace("<!--madrich-hub-->", out, 1), ld
 
 # ---------- הקטלוג המאוחד (assets/catalog.json): מזין חיפוש, "עוד כלים", דף הבית והעונות ----------
 def _git_added():
@@ -1364,8 +1460,8 @@ for path in sorted(SRC.rglob("*.html")):
     mdr_blk, mdr_ld, mdr_head = madrich_block(meta, url) if site else ("", "", "")
     content = insert_madrich(content, mdr_blk)
     content, mdr_list = madrich_hub(content)
-    yv_blk, yv_ld = yt_embed_block(meta, url) if site else ("", "")
-    content = insert_before_text(content, yv_blk)
+    content, yv_ld, yv_head = (video_block(meta, url, content, [MADRICHIM[meta["tool"]]["youtube"]] if mdr_blk else []) if site or "<!--video-->" in content
+                                else (content.replace("<!--video-->", ""), "", ""))
     content += related_block(meta, url)
     og_own = "og/" + url_path.strip("/").replace("/", "-") + ".jpg"
     og_default = og_own + "?v=4" if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
@@ -1391,7 +1487,7 @@ for path in sorted(SRC.rglob("*.html")):
         "og_title": meta.get("og_title", meta["title"]),
         "og_image": meta.get("og_image", og_default),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
-        "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
+        "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
         "body_class": meta.get("body_class", ""),
         "sprite": SPRITE,
         "wa": WA,
@@ -1545,7 +1641,20 @@ for url, pr, path in pages:
     sm.append(f"  <url><loc>{url}</loc><lastmod>{lastmod(path)}</lastmod><priority>{pr}</priority></url>")
 sm.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
-(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /mohel/todah/\nDisallow: /kelim/apps/*.apk\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8", newline="\n")
+# מפת וידאו: רק דפים שבמפת האתר (בלי noindex), לכל דף הסרטונים שמוטמעים בו
+_vsm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">']
+for url, pr, path in pages:
+    _vids = VIDEOS_BY_PAGE.get(url.replace(BASE, ""))
+    if not _vids:
+        continue
+    _vsm.append(f"  <url><loc>{url}</loc>" + "".join(
+        f'<video:video><video:thumbnail_loc>{yt_thumb(v["id"])}</video:thumbnail_loc><video:title>{html_lib.escape(v["title"][:100])}</video:title>'
+        f'<video:description>{html_lib.escape(v["description"][:2000])}</video:description><video:player_loc>https://www.youtube-nocookie.com/embed/{v["id"]}</video:player_loc>'
+        f'<video:duration>{v["duration"]}</video:duration><video:publication_date>{v["upload"]}T12:00:00+02:00</video:publication_date></video:video>' for v in _vids) + "</url>")
+_vsm.append("</urlset>")
+(ROOT / "video-sitemap.xml").write_text("\n".join(_vsm) + "\n", encoding="utf-8", newline="\n")
+print("video-sitemap:", len(_vsm) - 3, "pages")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /mohel/todah/\nDisallow: /kelim/apps/*.apk\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/video-sitemap.xml\n", encoding="utf-8", newline="\n")
 print("sitemap:", len(pages), "pages")
 # ---------- אינדקס חיפוש לכל האתר (assets/search-index.json) – נוצר בכל build, נטען בחיפוש שבראש כל דף ----------
 def write_search_index():
