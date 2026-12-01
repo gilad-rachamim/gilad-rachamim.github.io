@@ -249,3 +249,21 @@ body[data-site]{--sans:"Assistant UI",system-ui,sans-serif;--serif:"Frank Ruhl U
 }
 /* שוליים של ילד ראשון לא מזיזים את כל המכל */
 #th,#th>div,#mt-root,#ish,body[data-tool="avoda_korot"] main>.tool{display:flow-root}
+
+/* סבב שני (1.12.2026) */
+@media screen and (max-width:760px){
+  body[data-tool="bait_mevi"] #mv-root{min-height:min(840px,100vh)}
+  body[data-tool="chanuka_nerot"] #cn-today{min-height:319px}
+  body[data-tool="chanuka_nerot"] main>section.k-sec:nth-of-type(2){min-height:100vh}
+  body[data-tool="chanuka_chufsha"] #cf-day{min-height:min(745px,100vh)}
+  body[data-tool="tichnut_git"] main>.tool{min-height:100vh}
+  body[data-tool="chanuka_tashbetz"] #tb-grid{min-height:410px}
+  body[data-tool="chanuka_pazel"] .pz-wrap{min-height:min(846px,100vh)}
+  body[data-tool="tizkorot"] #tz-today{min-height:521px}
+  body[data-tool="tizkorot"] #tz-nmsg{min-height:54px}
+  body[data-tool="chanuka_chidon"] #cd-app{min-height:406px}
+  body[data-tool="chanuka_pazel"] #pz-pics{min-height:69px}
+}
+#mv-root{display:flow-root}
+#mv-root:has(>#mv-edit[hidden]+#mv-view[hidden])>:not(#mv-edit,#mv-view){display:none}
+@media screen and (max-width:760px){body[data-tool="tichnut_git"] .gt-grid,body[data-tool="tichnut_git"] .gt-grid>div:first-child{min-height:min(596px,100vh)}}
