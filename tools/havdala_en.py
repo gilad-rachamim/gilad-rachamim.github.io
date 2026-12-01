@@ -141,7 +141,7 @@ meta = {
     "site": "kodesh",
     "nav": "rabanim",
     "lang": "en",
-    "alt": {"en": "/kodesh/havdala/en/", "ru": "/kodesh/havdala/ru/"},
+    "alt": {"he": "/kodesh/havdala/", "en": "/kodesh/havdala/en/", "ru": "/kodesh/havdala/ru/"},
     "crumb_root": "Jewish tools",
     "tool": "havdala_en",
     "no_hub": True,
@@ -161,7 +161,7 @@ body = f'''<header class="k-hero">
   <h1>Havdalah Blessing: Hebrew, Transliteration and English</h1>
   <p class="lead">Havdalah for Saturday night, line by line: the Hebrew with vowels, the same words in English letters so you can say them aloud over the cup, and what they mean in English. The verses of salvation and all four blessings – wine, spices, candle and the Havdalah blessing.</p>
 </header>
-<nav class="gr-lang" aria-label="Language / Язык"><a href="/kodesh/havdala/en/" lang="en" hreflang="en" aria-current="page">English</a><a href="/kodesh/havdala/ru/" lang="ru" hreflang="ru">Русский</a></nav>
+<nav class="gr-lang" aria-label="Language / Язык"><a href="/kodesh/havdala/" lang="he" hreflang="he">עברית</a><a href="/kodesh/havdala/en/" lang="en" hreflang="en" aria-current="page">English</a><a href="/kodesh/havdala/ru/" lang="ru" hreflang="ru">Русский</a></nav>
 
 <section class="k-sec kd-box no-print" aria-labelledby="kd-view-h">
   <h2 id="kd-view-h">Choose what to show</h2>

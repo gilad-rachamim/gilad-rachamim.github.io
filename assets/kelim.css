@@ -267,3 +267,8 @@ body[data-site]{--sans:"Assistant UI",system-ui,sans-serif;--serif:"Frank Ruhl U
 #mv-root{display:flow-root}
 #mv-root:has(>#mv-edit[hidden]+#mv-view[hidden])>:not(#mv-edit,#mv-view){display:none}
 @media screen and (max-width:760px){body[data-tool="tichnut_git"] .gt-grid,body[data-tool="tichnut_git"] .gt-grid>div:first-child{min-height:min(596px,100vh)}}
+
+/* סבב שלישי (1.12.2026) */
+body[data-tool="miluim_gibush_pack"] #gx-pack-sec{min-height:100vh}
+body[data-tool="matematika"] #mx-list{min-height:100vh}
+body[data-tool="matematika"] #mx-home:has(>.hk-strip[hidden])>#mx-list{margin-top:69px}
