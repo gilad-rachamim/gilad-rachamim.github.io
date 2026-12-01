@@ -1,0 +1,187 @@
+# -*- coding: utf-8 -*-
+"""בונה את tools/videos.json: כל סרטון ציבורי בערוץ, הדף (או הדפים) שלו, פרקים ותמלול.
+
+מקורות: רשימת הסרטונים הציבוריים בערוץ (yt-dlp), והחבילות ב-C:\\tmp\\yt_growth\\packs (captions.srt ופרקים).
+סרטון שלא ציבורי לא נכנס; כשהוא הופך לציבורי (למשל שיעורים 9-24) מריצים שוב ובונים.
+הרצה:  python -I -X utf8 tools/videos_sync.py   ואז בנייה. סרטון ציבורי בלי שיוך לדף – הסקריפט עוצר ומדווח.
+"""
+import json, re, subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "tools" / "videos.json"
+PACKS = Path(r"C:\tmp\yt_growth\packs")
+CHANNEL = "https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q"
+KURS = "/kelim/claude/kurs/"
+
+# (מזהה, חבילה, תחום, דפים, פרקים). הסדר כאן = הסדר בדף: הראשון הוא הסרטון הראשי.
+# פרקים ריקים = נלקחים מ-pack.json.
+def ch(*a):
+    return [list(x) for x in a]
+
+V = [
+    ("3gmq1hciP4Y", "hanuka-nerot-short-v3", "kodesh", ["/kodesh/chanuka/nerot/"], ch((0, "מתי מדליקים"), (5, "בוחרים עיר"), (12, "תאריך ושעה לכל לילה"), (18, "ברכות, מעוז צור ותזכורת"))),
+    ("qVCPM6FxNR8", "knisat-shabat-short-v3", "kodesh", ["/kodesh/shabat/"], ch((0, "מתי כניסת שבת"), (5, "בוחרים עיר או מיקום"), (14, "כניסה, יציאה ורבנו תם"), (22, "מנהג, טבלה ושליחה"))),
+    ("Eu_N5lxo9Wk", "promo-shabat-v3", "kodesh", ["/kodesh/shabat/"], ch((0, "כניסת שבת וצאת שבת"), (6, "זמני היום"), (12, "פרשת השבוע ושליחה"))),
+    ("USauIO1ael4", "parashat-hashavua-short-v3", "kodesh", ["/kodesh/parasha/"], ch((0, "פרשת השבוע"), (5, "תקציר הפרשה"), (12, "דבר תורה לפי נושא"), (18, "שאלה לילדים ושליחה"))),
+    ("2gMUu3cjcdQ", "parashat-hashavua-short-v2", "kodesh", ["/kodesh/parasha/"], ch((0, "מה אומרים בשולחן שבת"), (5, "הפרשה של השבת הקרובה"), (12, "תקציר, פסוק ורעיון"), (18, "שאלה לילדים"))),
+    ("GUSwhYtTUSQ", "yt:GUSwhYtTUSQ", "kodesh", ["/kodesh/parasha/"], ch((0, "דבר תורה לפי נושאים"), (5, "פותחים נושא"), (12, "שולחים למשפחה"))),
+    ("RED3hhq_beA", "yt:RED3hhq_beA", "kodesh", ["/kodesh/parasha/"], ch((0, "דבר תורה לפי נושאים"), (5, "פותחים נושא"), (12, "שולחים למשפחה"))),
+    ("noNvRiM8MFk", "parasha-vayeshev-wide", "kodesh", ["/kodesh/parasha/vayeshev/"], ch((0, "רעיון ראשון: את אחי אנכי מבקש"), (23, "רעיון שני: ואביו שמר את הדבר"), (34, "רעיון שלישי: מדוע פניכם רעים"))),
+    ("bSv_12Kieio", "parasha-vayeshev-reel", "kodesh", ["/kodesh/parasha/vayeshev/"], ch((0, "רעיון ראשון: את אחי אנכי מבקש"), (23, "רעיון שני: ואביו שמר את הדבר"), (34, "רעיון שלישי: מדוע פניכם רעים"))),
+    ("L4AvJ_1P8Cc", "birkat-hamazon-short-v3", "kodesh", ["/kodesh/birkat-hamazon/"], ch((0, "ברכת המזון בלי ברכון"), (6, "בוחרים נוסח"), (14, "מגדילים את האות ומצב כהה"), (24, "זימון וברכה מעין שלוש"))),
+    ("eRGcKrHhoSI", "reel2-birkat-hamazon-short", "kodesh", ["/kodesh/birkat-hamazon/"], ch((0, "ברכת המזון בטלפון"), (5, "נוסח וגודל אות"))),
+    ("Wmp-bGX8Raw", "promo-tefilot-v3", "kodesh", ["/kodesh/birkat-hamazon/", "/kodesh/chayal/"], ch((0, "ברכת המזון מנוקדת"), (8, "תפילת הדרך ותפילות"))),
+    ("CJeVFfcYO9Q", "zmanei-hayom-short-v3", "kodesh", ["/kodesh/zmanim/"], ch((0, "זמני היום"), (4, "בוחרים מיקום"), (10, "תאריך ומנהג"), (15, "מעלות השחר עד צאת הכוכבים"))),
+    ("Zs3Vp4MUpcA", "luach-ivri-short-v3", "kodesh", ["/kodesh/luach-ivri/"], ch((0, "לוח עברי ולועזי"), (5, "בוחרים חודש ושנה"), (10, "התאריך העברי המלא"), (15, "חגים, מועדים והדפסה"))),
+    ("CmyLdrm2oV8", "promo-luach-v3", "kodesh", ["/kodesh/luach-ivri/"], ch((0, "התאריך העברי היום"), (6, "לוח שנה מלא"), (9, "מחשבון אזכרה"))),
+    ("DdgWB2GZj9c", "maklit-sichot-short-v3", "phone", ["/kelim/android/maklit-sichot/"], ch((0, "מקליט שיחות לאנדרואיד"), (5, "מורידים ומתקינים"), (12, "הגדרות מוגבלות ונגישות"), (19, "שיחת ניסיון"))),
+    ("xePTtcDSO5o", "xiaomi-haklata-short-v3", "phone", ["/kelim/android/xiaomi/"], ch((0, "הקלטת שיחות בשיאומי"), (5, "יש מקליט מובנה?"), (10, "הגרסה הגלובלית"), (17, "בודקים באפליקציית הטלפון"))),
+    ("3Vtp3sG1Hf4", "yoman-sichot-short-v3", "phone", ["/kelim/android/yoman-sichot/"], ch((0, "יומן שיחות"), (4, "מדביקים תמלול"), (8, "משימות ותזכורות"), (14, "שומרים ביומן"))),
+    ("XJ9MpTePvBo", "tamlul-sicha-short-v3", "phone", ["/kelim/tamlul/sicha/"], ch((0, "תמלול שיחה מהטלפון"), (6, "בוחרים קובץ"), (10, "בוחרים שפה"), (14, "מעתיקים או שומרים"))),
+    ("3hng97TTklo", "tamlul-dovrim-short", "phone", ["/kelim/tamlul/sicha/"], ch((0, "מי אמר מה"), (6, "מסמנים חלוקה לדוברים"), (13, "מעלים את הקובץ"), (28, "שמירה ודיוק"))),
+    ("c0nJHamXdKA", "tamlul-haklatot-madrich-ofki", "phone", ["/kelim/tamlul/"], []),
+    ("Md6TRvPfjxM", "tamlul-haklatot-madrich-anachi", "phone", ["/kelim/tamlul/shiur/"], ch((0, "הודעה קולית ארוכה?"), (7, "מעלים קובץ"), (15, "בוחרים שפה"), (23, "מקבלים טקסט"))),
+    ("gBgGZKWKtDI", "kod-imut-short-v3", "phone", ["/kelim/machshev/kod-imut/"], ch((0, "קוד אימות מתוך הודעה"), (5, "מדביקים את ההודעה"), (10, "הקוד מוצג בגדול"), (15, "מעתיקים וממלאים"))),
+    ("RSrTbPCP87E", "shlichat-fax-short-v3", "computer", ["/kelim/machshev/fax/"], ch((0, "פקס מהטלפון"), (5, "מספר או גוף מהרשימה"), (10, "ממלאים פרטים"), (15, "מצרפים צילום ושולחים"))),
+    ("L0t0rmt8CFM", "reel2-fax-chalufa-short", "computer", ["/kelim/machshev/fax/"], ch((0, "שליחת פקס בלי מכשיר"), (7, "מקבלים קובץ אחד ושולחים"))),
+    ("Bmjr1f1ADEk", "tosaf-tirgum-short-v3", "computer", ["/kelim/machshev/chatima/tosaf/"], ch((0, "תוסף תרגום לכרום"), (6, "מוסיפים לכרום"), (12, "תרגום אתר שלם"), (20, "כתוביות ביוטיוב"))),
+    ("EyS1kGPSx54", "tirgum-anglit-ivrit-short-v3", "computer", ["/kelim/tochen/tirgum/"], ch((0, "תרגום מאנגלית לעברית"), (4, "כותבים, מדברים או מצלמים"), (11, "לוחצים על לתרגם"), (14, "מעתיקים או שולחים"))),
+    ("I7ivz0Ckads", "promo-tirgum-v3", "computer", ["/kelim/tochen/tirgum/"], ch((0, "תרגום גם מצילום"), (5, "תרגום קולי"), (8, "צילום ומסמכים"))),
+    ("3wKkfrMa834", "hasarat-rakaa-v2", "computer", ["/kelim/tochen/studio/"], []),
+    ("qDQwFKS3GCM", "promo-kesef-v3", "money", ["/kesef/halvaa/"], ch((0, "מחשבון משכנתא"), (9, "ברוטו נטו"), (13, "תלוש שכר והחזר מס"))),
+    ("0ZvIzONtZAU", "korot-chaim-short-v3", "money", ["/kelim/avoda/korot/"], ch((0, "קורות חיים בדף אחד"), (4, "בוחרים דוגמה"), (8, "כותבים פרטים"), (13, "עיצוב, הדפסה ושמירה"))),
+    ("MXKvevC2_os", "tafrit-digitali-short", "money", ["/esek/misadot/", "/esek/tafrit/"], ch((0, "תפריט דיגיטלי עם קוד סריקה"), (7, "כותבים מנות ומחירים"), (16, "בוחרים צבע"), (23, "מדפיסים שלט"))),
+    ("6kaqV_pPRx8", "promo-herayon-v3", "money", ["/kelim/herayon/"], ch((0, "מחשבון הריון"), (7, "מחשבון ביוץ"), (10, "שבוע אחרי שבוע ושמות"))),
+    ("5yLNVz2U400", "short-matana-kelim", "money", ["/matana/kelim/"], ch((0, "עשרת הכלים"), (16, "הרשימה למייל"))),
+    ("osqKrsTqsXY", "maarechet-shaot-short", "study", ["/kelim/hadpasa/maarechet-shaot/"], ch((0, "מה יש מחר?"), (8, "כותבים את המערכת"), (16, "הדף נפתח על היום"), (23, "כמה ילדים, שליחה והדפסה"))),
+    ("K0s7Rj5DJQE", "promo-limudim-v3", "study", ["/limudim/luach-hakefel/", "/limudim/"], ch((0, "לוח הכפל"), (5, "מתמטיקה ואנגלית"), (14, "מחשבון מדעי"))),
+    ("cGYyz8yVoG8", "reel2-promo-atar-v4", "study", ["/limudim/matematika/"], ch((0, "תרגיל פתור עד הסוף"), (9, "רמזים ונושאים"))),
+    ("Io_gd2pG2u8", "promo-games-v3", "study", ["/kelim/chashiva/sudoku/", "/kelim/chashiva/"], ch((0, "סודוקו יומי"), (5, "וורדל ושחמט"), (12, "שולה המוקשים"))),
+    ("nkC9l5mSCVc", "kurs-shiur-1", "kurs", [KURS], []),
+    ("dOz-r-zxyaY", "kurs-shiur-2", "kurs", [KURS], []),
+    ("l235iNRltEc", "kurs-shiur-3", "kurs", [KURS], []),
+    ("Sfg8bxDnqs0", "kurs-shiur-4", "kurs", [KURS], []),
+    ("lZkSELiJKHI", "kurs-shiur-5", "kurs", [KURS], []),
+    ("_3T9KreUL0Q", "kurs-shiur-6", "kurs", [KURS], []),
+    ("rSqCRQt1-_8", "kurs-shiur-7", "kurs", [KURS], []),
+    ("o428nxdwdOE", "kurs-shiur-8", "kurs", [KURS], []),
+]
+# שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
+for n in range(9, 30):
+    V.append((None, f"kurs-shiur-{n}", "kurs", [KURS], []))
+V += [
+    ("VEDdNceUMQI", "kurs-rezef", "kurs", [KURS, "/kelim/claude/kod-lamatchilim/"], []),
+    ("_lmmMAtWArI", "short-matana-claude", "kurs", ["/kelim/claude/", "/matana/claude/"], ch((0, "בקשות מוכנות ל-Claude"), (9, "מעתיקים ומדביקים"))),
+]
+
+
+def ytdlp(*a):
+    return subprocess.run([sys.executable, "-I", "-m", "yt_dlp", "--no-warnings", *a], capture_output=True, text=True, encoding="utf-8", check=False).stdout
+
+
+def public_ids():
+    ids = set()
+    for tab in ("videos", "shorts"):
+        out = ytdlp("--flat-playlist", "--print", "id", f"{CHANNEL}/{tab}")
+        ids |= {l.strip() for l in out.splitlines() if l.strip()}
+    if len(ids) < 20:
+        sys.exit(f"רשימת הערוץ חזרה חלקית ({len(ids)}), לא כותבים כלום")
+    return ids
+
+
+def parse_srt(text):
+    cues = []
+    for block in re.split(r"\n\s*\n", text.strip()):
+        lines = block.strip().splitlines()
+        i = next((k for k, l in enumerate(lines) if "-->" in l), None)
+        if i is None:
+            continue
+        h, m, s = map(int, re.match(r"(\d+):(\d+):(\d+)", lines[i]).groups())
+        cues.append((h * 3600 + m * 60 + s, " ".join(lines[i + 1:]).strip()))
+    return cues
+
+
+def captions(vid, pack):
+    if pack.startswith("yt:"):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            ytdlp("--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "he,iw", "--convert-subs", "srt", "-o", f"{d}/%(id)s", f"https://youtu.be/{vid}")
+            f = next(Path(d).glob("*.srt"), None)
+            return parse_srt(f.read_text(encoding="utf-8-sig")) if f else []
+    f = PACKS / pack / "captions.srt"
+    return parse_srt(f.read_text(encoding="utf-8-sig")) if f.exists() else []
+
+
+# קריאות לפעולה שנכונות רק ביוטיוב (בדף אין "קישור מתחת לסרטון")
+CTA = re.compile(r"(חפשו בגוגל[^.]*\.\s*)?(לחצו על הקישור|הקישור מתחת לסרטון)(, (ו|והרשימה|והבקשות)[^.]*)?(, לחצו עליו)?\.?")
+# תמלול זהה כמעט מילה במילה לדף אח – לא מציגים פעמיים (Md6 מול c0n)
+NO_TRANSCRIPT = {"Md6TRvPfjxM"}
+
+
+def transcript(cues, chapters):
+    """פסקה לכל פרק, בלי חותמות זמן."""
+    if not chapters:
+        chapters = [[0, ""]]
+    paras = []
+    for i, (start, name) in enumerate(chapters):
+        end = chapters[i + 1][0] if i + 1 < len(chapters) else 10 ** 9
+        txt = " ".join(t for s, t in cues if start <= s < end).strip()
+        txt = CTA.sub("", txt).strip(" ,")
+        if txt:
+            if txt[-1] not in ".?!:":
+                txt += "."
+            paras.append([name, txt])
+    return paras
+
+
+def describe(meta, group, chapters):
+    if group == "kurs" and chapters:
+        return f"{meta['title']}. בשיעור: " + ", ".join(n for _, n in chapters) + "."
+    lines = [l.strip() for l in (meta.get("description") or "").splitlines() if l.strip()]
+    keep = [l for l in lines[:6] if "http" not in l and not l.startswith(("👉", "🔗", "🤖", "🎓", "#"))]
+    return " ".join(keep[:2])[:400] or meta["title"]
+
+
+def main():
+    pub = public_ids()
+    rows = []
+    for vid, pack, group, pages, chapters in V:
+        pj = PACKS / pack / "pack.json"
+        data = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else {}
+        vid = vid or data.get("video_id")
+        if vid in pub:
+            rows.append((vid, pack, group, pages, chapters or [list(c) for c in data.get("chapters") or []]))
+    missing = pub - {r[0] for r in rows}
+    if missing:
+        sys.exit("סרטונים ציבוריים בלי שיוך לדף (להוסיף ל-V): " + " ".join(sorted(missing)))
+    urls = [f"https://www.youtube.com/watch?v={r[0]}" for r in rows]
+    out = ytdlp("--skip-download", "--ignore-errors", "--print", "%(.{id,upload_date,duration,title,description,width,height})j", *urls)
+    meta = {m["id"]: m for m in map(json.loads, filter(str.strip, out.splitlines()))}
+    old = {v["id"]: v for v in json.loads(OUT.read_text(encoding="utf-8"))} if OUT.exists() else {}
+    res = []
+    for vid, pack, group, pages, chapters in rows:
+        m = meta.get(vid)
+        if not m:
+            if vid not in old:
+                sys.exit(f"אין נתונים על {vid}, לא כותבים כלום")
+            res.append(old[vid])
+            continue
+        d = m["upload_date"]
+        chapters = [c for c in chapters if c[0] < m["duration"]]
+        item = {"id": vid, "group": group, "pages": pages, "title": m["title"], "description": describe(m, "kurs" if pack.startswith("kurs-") else "", chapters),
+                "duration": int(m["duration"]), "upload": f"{d[:4]}-{d[4:6]}-{d[6:]}", "short": m["height"] > m["width"], "chapters": chapters}
+        n = re.fullmatch(r"kurs-shiur-(\d+)", pack)
+        if n:
+            item["lesson"] = int(n[1])
+        if pack != "kurs-rezef" and vid not in NO_TRANSCRIPT:  # הרצף חוזר מילה במילה על השיעורים עצמם
+            item["transcript"] = transcript(captions(vid, pack), chapters)
+            if not item["transcript"]:
+                print("אזהרה: אין תמלול", vid, pack)
+        res.append(item)
+    OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"נכתבו {len(res)} סרטונים מתוך {len(pub)} ציבוריים")
+
+
+if __name__ == "__main__":
+    main()
