@@ -3,11 +3,13 @@
 //
 // ציבורי:
 //   GET  /list                 -> {items:[...]}                     רק רשומות שלא הוסתרו
-//   POST /add    {name, role, phone, area, city, path, price, spec, mod, online, why, hp} -> {id}
+//   POST /add    {name, role, roleText, phone, area, city, place, path, price, spec, mod, online, why, hp} -> {id, key}
+//   POST /edit   {id, key, ...אותם שדות}  עריכה על ידי מי שהוסיף (המפתח נשמר רק במכשיר שלו; בשרת רק טביעה)
 //   POST /report {id}          -> {ok, hidden}                      3 מדווחים שונים = הרשומה מוסתרת
 // ניהול (כותרת X-Admin-Key):
 //   GET  /admin/list           -> הכול כולל מוסתרות, ומצב ההתראה האחרונה
 //   POST /admin/del  {id}      מחיקה
+//   POST /admin/edit {id, ...} עריכה של כל המלצה
 //   POST /admin/show {id}      להחזיר רשומה שהוסתרה
 const ORIGINS = ['https://gilad-rachamim.github.io', 'https://hakelim.com', 'https://www.hakelim.com'];
 const SITE = 'https://hakelim.com';
@@ -17,7 +19,7 @@ export const META = {
   areas: ['ירושלים והסביבה', 'גוש דן', 'השרון', 'השפלה', 'הצפון', 'חיפה והקריות', 'הדרום', 'יהודה ושומרון'],
   paths: ['דרך אגף השיקום', 'קופת חולים', 'פרטי', 'עמותה', 'כמה דרכים'],
 };
-export const LIM = { ADD_IP: 3, ADD_ALL: 40, REPORT_IP: 10, ITEMS: 1000 };   // ליום (ITEMS: תקרת רשומות)
+export const LIM = { ADD_IP: 3, ADD_ALL: 40, REPORT_IP: 10, EDIT_IP: 30, ITEMS: 1000 };   // ליום (ITEMS: תקרת רשומות)
 export const REPORTS_HIDE = 3;
 // קישורים ומיילים חסומים בכל שדה טקסט: זו ההגנה העיקרית מספאם כשאין אישור מראש
 const LINK_RE = /(https?:|www\.|[a-z0-9֐-׿-]\s?\.\s?(com|co\.il|org|net|ly|me|il|io|info|app|biz|xyz|ru)(?![a-z])|\.co\.il|@)/i;
@@ -68,8 +70,10 @@ export class Metaplim {
     if (p === '/list' && req.method === 'GET') return json({ items: (await this.all()).filter(r => !r.hid).map(pub) });
     if (p === '/add' && b) return this.add(b, iph);
     if (p === '/report' && b) return this.report(b, iph, ipk);
+    if (p === '/edit' && b) return this.edit(b, iph, false);
     if (p === '/admin/list') return json({ items: (await this.all()).map(r => Object.assign(pub(r), { hid: !!r.hid, rep: r.rep || 0 })), alert: (await this.s.get('alert:last')) || null });
     if (p === '/admin/del' && b) return this.del(b);
+    if (p === '/admin/edit' && b) return this.edit(b, iph, true);
     if (p === '/admin/show' && b) return this.show(b);
     return json({ error: 'not found' }, 404);
   }
@@ -85,31 +89,54 @@ export class Metaplim {
     return n > max;
   }
 
-  async add(b, iph) {
-    if (b.hp) return json({ id: '0' });                                       // בוט
-    const f = { name: clean(b.name, 60), city: clean(b.city, 40), price: clean(b.price, 40), spec: clean(b.spec, 100), why: clean(b.why, 500) };
-    if (f.name.length < 3) return json({ error: 'כתבו את שם המטפל או המטפלת.' }, 400);
-    if (!META.roles.includes(b.role)) return json({ error: 'בחרו תחום.' }, 400);
-    if (f.why.length < 10) return json({ error: 'כתבו במשפט אחד למה אתם ממליצים.' }, 400);
+  // בדיקת שדות משותפת להוספה ולעריכה. מחזיר {f} או {err}
+  check(b) {
+    const f = { name: clean(b.name, 60), roleText: clean(b.roleText, 40), city: clean(b.city, 40), place: clean(b.place, 60),
+      price: clean(b.price, 40), spec: clean(b.spec, 100), why: clean(b.why, 500) };
+    if (f.name.length < 3) return { err: 'כתבו את שם המטפל או המטפלת.' };
+    if (!META.roles.includes(b.role)) return { err: 'בחרו תחום.' };
+    if (b.role === 'אחר' && f.roleText.length < 2) return { err: 'בחרתם "אחר": כתבו מה התחום או התואר.' };
+    if (f.why.length < 10) return { err: 'כתבו במשפט אחד למה אתם ממליצים.' };
     for (const v of Object.values(f)) {
-      if (LINK_RE.test(v)) return json({ error: 'אי אפשר להכניס קישורים או כתובות מייל. מחקו אותם ונסו שוב.' }, 400);
-      if (LONGNUM_RE.test(v)) return json({ error: 'מספרי טלפון כותבים רק בשדה הטלפון.' }, 400);
+      if (LINK_RE.test(v)) return { err: 'אי אפשר להכניס קישורים או כתובות מייל. מחקו אותם ונסו שוב.' };
+      if (LONGNUM_RE.test(v)) return { err: 'מספרי טלפון כותבים רק בשדה הטלפון.' };
     }
     const phone = String(b.phone || '').trim();
     if (phone && (!/^[0-9+*\-\s]{3,20}$/.test(phone) || phone.replace(/\D/g, '').length < 3 || phone.replace(/\D/g, '').length > 13))
-      return json({ error: 'בשדה הטלפון כותבים רק ספרות ומקפים.' }, 400);
+      return { err: 'בשדה הטלפון כותבים רק ספרות ומקפים.' };
+    return { f: Object.assign(f, { role: b.role, phone, area: META.areas.includes(b.area) ? b.area : '', path: META.paths.includes(b.path) ? b.path : '',
+      mod: !!b.mod, online: !!b.online }) };
+  }
+
+  async add(b, iph) {
+    if (b.hp) return json({ id: '0', key: '' });                              // בוט
+    const c = this.check(b);
+    if (c.err) return json({ error: c.err }, 400);
     const all = await this.all();
-    if (all.some(r => r.name === f.name && r.why === f.why)) return json({ error: 'ההמלצה הזאת כבר ברשימה.' }, 409);
+    if (all.some(r => r.name === c.f.name && r.why === c.f.why)) return json({ error: 'ההמלצה הזאת כבר ברשימה.' }, 409);
     if (all.length >= LIM.ITEMS) return json({ error: 'הרשימה מלאה כרגע.' }, 429);
     if (await this.bump('a:' + iph, LIM.ADD_IP)) return json({ error: 'קיבלנו מכם כבר כמה המלצות היום. תודה! אפשר להמשיך מחר.' }, 429);
     if (await this.bump('a:all', LIM.ADD_ALL)) return json({ error: 'הגיעו היום הרבה המלצות. נסו שוב מחר.' }, 429);
-    const t = Date.now(), id = t.toString(36).padStart(9, '0') + newId(5);
-    const r = Object.assign({ id, t, role: b.role, phone, area: META.areas.includes(b.area) ? b.area : '', path: META.paths.includes(b.path) ? b.path : '',
-      mod: !!b.mod, online: !!b.online, rep: 0, hid: false }, f);
+    const t = Date.now(), id = t.toString(36).padStart(9, '0') + newId(5), key = newId(16);
+    const r = Object.assign({ id, t, rep: 0, hid: false, kh: await sha(key) }, c.f);
     await this.s.put('r:' + id, r);
-    this.ctx.waitUntil(this.alert('🆕 המלצה חדשה על מטפל (כבר באוויר): ' + r.name + ' · ' + r.role +
-      (r.city || r.area ? ' · ' + (r.city || r.area) : '') + '\n' + r.why + (phone ? '\nטלפון: ' + phone : '')));
-    return json({ id });
+    this.ctx.waitUntil(this.alert('🆕 המלצה חדשה על מטפל (כבר באוויר): ' + r.name + ' · ' + (r.roleText || r.role) +
+      (r.place || r.city || r.area ? ' · ' + (r.place || r.city || r.area) : '') + '\n' + r.why + (r.phone ? '\nטלפון: ' + r.phone : '')));
+    return json({ id, key });
+  }
+
+  // עריכה: מי שהוסיף (עם המפתח שנשמר אצלו במכשיר) או מנהל. אותן בדיקות כמו בהוספה.
+  async edit(b, iph, admin) {
+    const id = clean(b.id, 20), r = await this.s.get('r:' + id);
+    if (!r) return json({ error: 'ההמלצה לא נמצאה.' }, 404);
+    if (!admin && (!b.key || !r.kh || r.kh !== await sha(String(b.key)))) return json({ error: 'אפשר לערוך רק מהמכשיר שבו הוספתם את ההמלצה.' }, 403);
+    const c = this.check(b);
+    if (c.err) return json({ error: c.err }, 400);
+    if (!admin && await this.bump('e:' + iph, LIM.EDIT_IP)) return json({ error: 'עשיתם היום הרבה עריכות. אפשר להמשיך מחר.' }, 429);
+    const nr = Object.assign({}, r, c.f, { edited: Date.now() });
+    await this.s.put('r:' + id, nr);
+    if (!admin) this.ctx.waitUntil(this.alert('✏️ המלצה עודכנה: ' + nr.name + ' · ' + (nr.roleText || nr.role) + '\n' + nr.why));
+    return json({ ok: true });
   }
 
   async report(b, iph, ipk) {
@@ -171,8 +198,8 @@ export class Metaplim {
 
 // ---------- עזר ----------
 function pub(r) {
-  return { id: r.id, name: r.name, role: r.role, phone: r.phone, area: r.area, city: r.city, path: r.path, price: r.price, spec: r.spec,
-    mod: r.mod, online: r.online, why: r.why, since: day(r.t) };
+  return { id: r.id, name: r.name, role: r.role, roleText: r.roleText || '', phone: r.phone, area: r.area, city: r.city, place: r.place || '', path: r.path,
+    price: r.price, spec: r.spec, mod: r.mod, online: r.online, why: r.why, since: day(r.t) };
 }
 function clean(s, max) { return String(s || '').replace(/[\u0000-\u001f\u007f​-‏‪-‮⁦-⁩<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
 function newId(n) { return [...crypto.getRandomValues(new Uint8Array(n))].map(x => (x % 36).toString(36)).join(''); }
