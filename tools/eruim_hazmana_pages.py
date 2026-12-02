@@ -317,7 +317,7 @@ def others(cur):
     links.append('<a href="/mohel/hazmana/">ברית, זבד הבת, פדיון הבן</a>')
     sh = ''
     if cur in ('erusin', 'chatuna'):
-        sh = '  <p class="rel-all"><a class="gold" href="/kelim/shiduchim/">מכירים מישהו שעוד מחפש? לחופה – כלים למשודכים, בחינם</a></p>\n'
+        sh = '  <p class="rel-all"><a class="gold" href="/kelim/shiduchim/">מכירים מישהו שעוד מחפש? קשר לחיים – כלים למשודכים, בחינם</a></p>\n'
     return ('<section class="k-sec" aria-labelledby="oth-h">\n  <h2 id="oth-h">הזמנות לשמחות אחרות, גם בחינם</h2>\n'
             f'  <p class="eh-other">{" · ".join(links)}</p>\n'
             f'{sh}  <p class="rel-all"><a class="gold" href="{BASE}">למחולל ההזמנות המרכזי ←</a></p>\n</section>\n')

@@ -135,7 +135,7 @@
 
   // ---------- פנייה במייל: משתמשים בקישור המייל שכבר קיים בתחתית האתר ----------
   var m = document.querySelector('footer a[href^="mailto:"]') || document.querySelector('a[href^="mailto:"]');
-  if (m) $('lv-mail').href = m.getAttribute('href').split('?')[0] + '?subject=' + encodeURIComponent('מלווה הקשר – לחופה');
+  if (m) $('lv-mail').href = m.getAttribute('href').split('?')[0] + '?subject=' + encodeURIComponent('מלווה הקשר – קשר לחיים');
 
   stageBtns(); card(); list(); nudge();
 })();

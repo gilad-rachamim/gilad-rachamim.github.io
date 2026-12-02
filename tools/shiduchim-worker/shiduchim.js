@@ -1,4 +1,4 @@
-// רשימת הפתיחה של "לחופה" (/kelim/shiduchim/) ובקשות הקדשה. Cloudflare Worker + D1, נפרד מכל שרת אחר.
+// רשימת הפתיחה של "קשר לחיים" (/kelim/shiduchim/) ובקשות הקדשה. Cloudflare Worker + D1, נפרד מכל שרת אחר.
 // נשמר: מייל, גבר/אישה, גיל, אזור, פנוי/תפוס, קוד הזמנה. בלי שם, טלפון או תמונה. כתובת IP רק כ-hash עם סוד (הגבלת ספאם).
 const ORIGINS = ['https://hakelim.com', 'https://www.hakelim.com', 'https://gilad-rachamim.github.io'];
 const AREAS = ['צפון', 'חיפה והקריות', 'שרון', 'מרכז', 'ירושלים והסביבה', 'יהודה ושומרון', 'שפלה', 'דרום', 'חו"ל'];
