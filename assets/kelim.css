@@ -557,6 +557,7 @@ body[data-site] .av-item.closed :is(span,button){color:#374151!important}
 body[data-tool="shemot_banot"] :is(button[data-src][aria-pressed="true"],button[data-l][aria-pressed="true"]){color:#fff!important}
 body[data-tool="tziyud"] #tz-txt{color:#fde68a!important}
 body[data-tool="brachot_yomhuledet"] button.chip.on{color:#111827!important}
+body[data-site] footer.site-foot a.ft-up{text-decoration:underline!important}
 /* ----- מצב כהה (מתג בתפריט הנגישות): האסימונים הכהים של PR 1039 ----- */
 html[data-theme="dark"] body[data-site]{--bg:var(--ink);--bg-2:var(--ink-2);--cta:var(--ds-cta,var(--gold));--cta-hi:var(--ds-cta-hi,var(--gold-hi));--on-cta:#0b1f4a;--brand:#7aa2ff;--ok:#8fcf9a;--good:#7fcf9f;--bad:#f0a08f;--no:#e89a8a;--calm:#8fd1c2;--soft:#a99be0;color-scheme:dark;color:var(--parchment)}
 html[data-theme="dark"] body[data-site]:not(.site-kelim):not(.site-kodesh){--ds-cta:var(--gold);--ds-cta-hi:var(--gold-hi)}
