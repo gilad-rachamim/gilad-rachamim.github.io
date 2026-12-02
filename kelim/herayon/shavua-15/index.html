@@ -28,7 +28,8 @@
 <link rel="expect" href="#hk-search" blocking="render">
 <link rel="stylesheet" href="/assets/site.css?v=ca47a812">
 <link rel="stylesheet" href="/assets/search.css?v=1be95436">
-<link rel="stylesheet" href="/assets/kelim.css?v=931c1cf1">
+<link rel="stylesheet" href="/assets/kelim.css?v=760437c4">
+<script>(function(){try{var r=document.documentElement,a=JSON.parse(localStorage.getItem("hk-a11y")||"{}");if(a.fs)r.setAttribute("data-fs",a.fs);if(a.ul)r.classList.add("a-ul");if(a.hc)r.classList.add("a-hc");if(a.rm)r.classList.add("a-rm");if((JSON.parse(localStorage.getItem("hk-recent")||"[]")).length)r.classList.add("has-rc");if((JSON.parse(localStorage.getItem("hk-fav")||"[]")).length)r.classList.add("has-fav");}catch(e){}})();</script>
 <!-- באפליקציית Google Play (TWA): בלי תרומות, בלי קישורי תמיכה ובלי "שותפות במיזם" בתשלום (Play Billing). טקסט שמזכיר שותפות: class="no-app" -->
 <script>(function(){var k="kelim-in-app";try{if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)sessionStorage.setItem(k,"1");if(sessionStorage.getItem(k)==="1")document.documentElement.classList.add("in-app");}catch(e){if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)document.documentElement.classList.add("in-app");}})();</script>
 <script>(function(){var k="kelim-in-app",r=document.referrer||"";try{if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r)){sessionStorage.setItem(k,"1");document.documentElement.classList.add("in-app");}}catch(e){if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r))document.documentElement.classList.add("in-app");}})();</script>
@@ -73,6 +74,7 @@
     <a class="brand" href="/kelim/" aria-label="לדף הראשי של מיזם הכלים"><img src="/assets/icon-kelim-192.png" alt="" width="192" height="192"><b>מיזם הכלים של גילעד רחמים</b></a>
     <nav class="topnav" aria-label="ניווט ראשי"><a href="/kelim/#tchumim" aria-current="page">התחומים</a><a href="/kelim/tamlul/">תמלול</a><a href="/kodesh/">כלי קודש</a><a href="/kelim/bakasha/">רוצים כלי?</a><a href="/kelim/#litmoch">לתמוך</a><a href="/kelim/#mi">מי אני</a></nav>
     <a class="hk-sbtn no-print" href="#hk-search" role="button" aria-label="חיפוש כלי" aria-controls="hk-q">🔍</a>
+    <button class="hk-abtn no-print" type="button" aria-label="התאמות נגישות: גודל טקסט וניגודיות" aria-haspopup="dialog" aria-expanded="false" data-a11y><span aria-hidden="true">Aא</span></button>
   </div>
 </header>
 <div id="hk-search" class="no-print"></div>
@@ -131,14 +133,14 @@
   <div class="dom"><div class="rc" data-slot="sib"><a href="/kelim/herayon/shavua-16/">שבוע 16 להריון</a><span>שבוע 16 להריון: התינוק בגודל של אבוקדו (כ-11.6 ס״מ מהראש ועד הישבן). מה קורה אצל התינוק, מה את…</span></div><div class="rc" data-slot="sib"><a href="/kelim/herayon/shavua-17/">שבוע 17 להריון</a><span>שבוע 17 להריון: התינוק בגודל של רימון (כ-12 ס״מ מהראש ועד הישבן). מה קורה אצל התינוק, מה את…</span></div><div class="rc" data-slot="rel"><a href="/kelim/machshev/sismaot/">סיסמאות שמורות: איפה הן במחשב ובטלפון</a><span>סיסמאות שמורות: איפה רואים את הסיסמאות השמורות: בכרום במחשב, בחשבון גוגל, באנדרואיד, בסמסונג…</span></div><div class="rc" data-slot="rel"><a href="/kesef/hechzer/">בדיקת החזר מס: האם כדאי לי לבדוק?</a><span>בדיקת החזר מס בחינם: עונים כן או לא על כמה שאלות קצרות, ורואים אם שווה לבדוק החזר מס, למה…</span></div><div class="rc" data-slot="top"><a href="/kodesh/mohalim/">כלים לברית, בחינם, לכל מוהל ולכל משפחה</a><span>דף למוהלים: כל הכלים החינמיים לברית במקום אחד, ולכל כלי כפתור ששולח אותו להורים בווטסאפ…</span></div><div class="rc" data-slot="new"><a href="/kelim/kesharim/sidur/">סידור אנשי קשר: איחוד כפולים, תגיות ומיילים</a><span class="badge">חדש</span><span>סידור אנשי קשר בחינם: איחוד אנשי קשר כפולים לפי טלפון ומייל, שינוי תגיות לרבים, הוספת מיילים…</span></div></div>
   <p class="rel-all"><a class="gold" href="/kelim/herayon/">לכל הכלים בנושא ←</a></p>
 </section>
-<style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/kelim/herayon/shavua-16/">שבוע 16 להריון</a></li><li><a href="/kelim/herayon/shavua-17/">שבוע 17 להריון</a></li><li><a href="/kelim/herayon/shavua-18/">שבוע 18 להריון</a></li><li><a href="/kelim/herayon/shavua-19/">שבוע 19 להריון</a></li><li><a href="/kelim/herayon/shavua-20/">שבוע 20 להריון</a></li><li><a href="/kelim/herayon/shavua-21/">שבוע 21 להריון</a></li><li><a href="/kelim/herayon/shavua-22/">שבוע 22 להריון</a></li><li><a href="/kelim/herayon/shavua-23/">שבוע 23 להריון</a></li><li><a href="/kelim/herayon/shavua-24/">שבוע 24 להריון</a></li><li><a href="/kelim/herayon/shavua-25/">שבוע 25 להריון</a></li></ul></nav>
+<nav class="tnav no-print" aria-label="ניווט בין כלים בתחום ברית, לידה ותינוק"><a class="tn-prev" href="/kelim/herayon/shavua-14/" rel="prev"><small>הכלי הקודם בברית, לידה ותינוק</small><b>שבוע 14</b></a><a class="tn-next" href="/kelim/herayon/shavua-16/" rel="next"><small>הכלי הבא בברית, לידה ותינוק</small><b>שבוע 16</b></a></nav><style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/kelim/herayon/shavua-16/">שבוע 16 להריון</a></li><li><a href="/kelim/herayon/shavua-17/">שבוע 17 להריון</a></li><li><a href="/kelim/herayon/shavua-18/">שבוע 18 להריון</a></li><li><a href="/kelim/herayon/shavua-19/">שבוע 19 להריון</a></li><li><a href="/kelim/herayon/shavua-20/">שבוע 20 להריון</a></li><li><a href="/kelim/herayon/shavua-21/">שבוע 21 להריון</a></li><li><a href="/kelim/herayon/shavua-22/">שבוע 22 להריון</a></li><li><a href="/kelim/herayon/shavua-23/">שבוע 23 להריון</a></li><li><a href="/kelim/herayon/shavua-24/">שבוע 24 להריון</a></li><li><a href="/kelim/herayon/shavua-25/">שבוע 25 להריון</a></li></ul></nav>
 <aside class="kurs-band no-print no-app" aria-label="ללמוד לבנות כלים"><p>את הכלי הזה בניתי עם Claude, בלי להיות מתכנת. רוצים לבנות כלי כזה בעצמכם? <a href="/kelim/claude/kurs/?utm_source=tool" data-kurs="band">להכיר את הקורס ←</a></p></aside>
 </main>
 <section class="fb no-print" id="fb" aria-labelledby="fb-h" data-fb>
   <div class="in">
     
     <p class="fb-q" id="fb-h">הכלי עזר לך?</p>
-    <div class="fb-rate"><button class="btn btn-line btn-sm" type="button" data-rate="yes">👍 כן</button><button class="btn btn-line btn-sm" type="button" data-rate="no">👎 לא ממש</button></div>
+    <div class="fb-rate"><button class="btn btn-line btn-sm" type="button" data-rate="yes">👍 כן</button><button class="btn btn-line btn-sm" type="button" data-rate="no">👎 לא ממש</button><button class="btn btn-line btn-sm" type="button" data-fav aria-pressed="false">☆ לשמור במועדפים</button></div>
     <p class="fb-thanks" role="status" hidden></p>
     <p class="fb-share" hidden>מכירים מישהו שזה יעזור לו? <a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" target="_blank" rel="noopener">💬 לשלוח לו את הכלי בווטסאפ</a></p>
     <details class="fb-more">
@@ -191,7 +193,7 @@
   <button class="btn btn-gold btn-sm" type="button" data-install>להתקין</button>
   <button class="x" type="button" data-install-close aria-label="סגירה">×</button>
 </div>
-<script src="/assets/kelim.js?v=ead16d53" defer></script>
+<script src="/assets/kelim.js?v=d1abc14f" defer></script>
 <script src="/assets/kurs.js?v=8db3b1c1" defer></script>
 <script src="/assets/herayon.js?v=4dc844bf" defer></script>
 <script src="/assets/hakraa-daf.js?v=5b6fd0b2" defer></script>
