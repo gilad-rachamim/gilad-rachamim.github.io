@@ -1577,6 +1577,11 @@ for path in sorted(SRC.rglob("*.html")):
     # תצוגת ווטסאפ חותכת תיאור ארוך: מקצרים ל-155 תווים בגבול מילה (ה-description של הגוגל לא משתנה)
     if len(og_desc) > 155:
         og_desc = og_desc[:155].rsplit(" ", 1)[0].rstrip(" ,.;:-–") + "…"
+    # כותרת שיתוף ארוכה (בעיקר ברוסית) נחתכת בתצוגה: מורידים את הסיומת אחרי " | " ואם עדיין ארוך – חותכים בגבול מילה
+    og_t = meta.get("og_title", meta["title"])
+    if len(og_t) > 70:
+        head = og_t.rsplit(" | ", 1)[0]
+        og_t = head if 30 <= len(head) <= 70 else og_t[:69].rsplit(" ", 1)[0].rstrip(" ,.;:-–|") + "…"
     rep = {
         "title": short_title(meta["title"]),
         "og_description": og_desc,
@@ -1584,7 +1589,7 @@ for path in sorted(SRC.rglob("*.html")):
         "url": url,
         "base": BASE,
         "migrate": MIGRATE,
-        "og_title": meta.get("og_title", meta["title"]),
+        "og_title": og_t,
         "og_image": og_versioned(meta.get("og_image", og_default)),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
         "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
