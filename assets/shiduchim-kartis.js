@@ -190,7 +190,7 @@
     i.onkeydown = function (e) { if (e.key === 'Enter' && !s.area) { e.preventDefault(); $('sk-next').click(); } };
     w.appendChild(i); return w;
   }
-  function finish() { $('sk-done').scrollIntoView({ behavior: 'smooth', block: 'center' }); used('finish'); }
+  function finish() { $('sk-done').scrollIntoView({ behavior: 'smooth', block: 'center' }); used('finish'); if (touched && window.shEv) window.shEv('card_built', true); }
   $('sk-prev').onclick = function () { if (step) { step--; show(); } };
   $('sk-next').onclick = function () {
     if (STEPS[step].k === 'age' && mine.age && +mine.age < 18) { $('sk-msg').textContent = 'הכרטיס והמאגר מיועדים לגיל 18 ומעלה.'; return; }
@@ -259,8 +259,8 @@
   }
   window.shKartisPdf = pdf;
   function ready() { if (touched) return true; $('sk-msg2').textContent = 'זו הדוגמה. מלאו קודם שם ופרטים משלכם, ואז הכרטיס שלכם יוכן להורדה.'; return false; }
-  $('sk-png').onclick = function () { if (ready()) png().then(function (b) { dl(b, name('png')); used('png'); }); };
-  $('sk-pdf').onclick = function () { if (ready()) { dl(pdf(), name('pdf')); used('pdf'); } };
+  $('sk-png').onclick = function () { if (ready()) png().then(function (b) { dl(b, name('png')); used('png'); if (window.shEv) window.shEv('card_download', true); }); };
+  $('sk-pdf').onclick = function () { if (ready()) { dl(pdf(), name('pdf')); used('pdf'); if (window.shEv) window.shEv('card_download', true); } };
   $('sk-share').onclick = function () {
     if (!ready()) return;
     png().then(function (b) {
@@ -269,6 +269,17 @@
       else { dl(b, name('png')); $('sk-msg2').textContent = 'התמונה ירדה למכשיר. צרפו אותה בווטסאפ או במייל.'; }
     });
   };
+
+  // אחרי הכרטיס: הצטרפות (כפתור אחד גדול) ושיתוף לשניים-שלושה חברים עם קישור אישי + utm
+  (function () {
+    var j = $('sk-join'), f = $('sk-friends-wa');
+    if (j) j.addEventListener('click', function () { if (window.shEv) window.shEv('join_click'); });
+    if (f) {
+      var text = 'בניתי כרטיס שידוכים בחינם, בלי הרשמה, ב-2 דקות – אולי גם לך מתאים? ';
+      f.addEventListener('click', function () { var u = window.shInvite ? window.shInvite('kartis') : 'https://hakelim.com/kelim/shiduchim/'; f.href = 'https://wa.me/?text=' + encodeURIComponent(text + u); if (window.shEv) window.shEv('share_click'); });
+      f.href = 'https://wa.me/?text=' + encodeURIComponent(text + 'https://hakelim.com/kelim/shiduchim/');
+    }
+  })();
 
   var p = get(PKEY); if (p) loadPhoto(p);
   themes(); show(); render();

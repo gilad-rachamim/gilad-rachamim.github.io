@@ -3,7 +3,9 @@
 const ORIGINS = ['https://hakelim.com', 'https://www.hakelim.com', 'https://gilad-rachamim.github.io'];
 const AREAS = ['צפון', 'חיפה והקריות', 'שרון', 'מרכז', 'ירושלים והסביבה', 'יהודה ושומרון', 'שפלה', 'דרום', 'חו"ל'];
 const KINDS = ['zivug', 'refua', 'ilui', 'hodaya'];
-const JOIN_PER_DAY = 10, HAK_PER_DAY = 5;
+const JOIN_PER_DAY = 10, HAK_PER_DAY = 5, EV_PER_DAY = 60;
+// אירועי מדידה: סוג בלבד + מקור + יום. בלי שם, מייל או טקסט חופשי. ip רק כ-hash להגבלת ספאם ולא יוצא החוצה.
+const EVENTS = ['card_built', 'card_download', 'share_click', 'join_click', 'meet_first', 'meet_continue', 'engaged', 'gift_click'];
 
 function cors(req) {
   const o = req.headers.get('Origin') || '';
@@ -11,7 +13,7 @@ function cors(req) {
   return {
     'Access-Control-Allow-Origin': ok ? o : ORIGINS[0],
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Admin',
     'Vary': 'Origin',
   };
 }
@@ -30,6 +32,11 @@ async function ipHash(req, env) {
   return Array.from(new Uint8Array(buf).slice(0, 12), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 const clip = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n);
+const day = () => new Date().toISOString().slice(0, 10);
+const cleanSrc = (v) => clip(v, 40).toLowerCase().replace(/[^a-z0-9_.|-]/g, '');
+async function addEvent(env, type, src, ip) {
+  await env.DB.prepare('INSERT INTO events (type, src, day, ip) VALUES (?,?,?,?)').bind(type, src || '', day(), ip || '').run();
+}
 
 async function body(req) {
   const t = await req.text();
@@ -58,8 +65,10 @@ async function join(req, env, d) {
   let ref = clip(d.ref, 12);
   if (ref && !(await env.DB.prepare('SELECT 1 AS x FROM waitlist WHERE code = ?').bind(ref).first())) ref = '';
   const code = rand(7), token = rand(18);
-  await env.DB.prepare('INSERT INTO waitlist (email, gender, age, area, code, token, ref, status, created, ip) VALUES (?,?,?,?,?,?,?,?,?,?)')
-    .bind(email, d.gender, age, d.area, code, token, ref, d.status === 'taken' ? 'taken' : 'free', new Date().toISOString(), ip).run();
+  await env.DB.prepare('INSERT INTO waitlist (email, gender, age, area, code, token, ref, status, created, ip, src) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(email, d.gender, age, d.area, code, token, ref, d.status === 'taken' ? 'taken' : 'free', new Date().toISOString(), ip, cleanSrc(d.src)).run();
+  await addEvent(env, 'join', cleanSrc(d.src), '');
+  if (ref) await addEvent(env, 'invite_join', cleanSrc(d.src), '');
   return json(req, { ok: true, code, token });
 }
 
@@ -83,6 +92,38 @@ async function hakdasha(req, env, d) {
   return json(req, { ok: true });
 }
 
+async function ev(req, env, d) {
+  if (!EVENTS.includes(d.t)) return json(req, { error: 'type' }, 400);
+  const ip = await ipHash(req, env);
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM events WHERE ip = ? AND day = ?').bind(ip, day()).first();
+  if (n && n.n >= EV_PER_DAY) return json(req, { ok: true });
+  await addEvent(env, d.t, cleanSrc(d.src), ip);
+  return json(req, { ok: true });
+}
+
+// לוח המספרים של גילעד: רק עם הסוד (env.ADMIN). לא מחזיר מייל, קוד או כתובת – רק מספרים מצטברים.
+async function stats(req, env) {
+  const a = req.headers.get('X-Admin') || '';
+  if (!env.ADMIN || a.length < 12 || a !== env.ADMIN) return json(req, { error: 'auth' }, 401);
+  const all = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results || [];
+  const one = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).first()) || {};
+  const d0 = day();
+  const ago = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+  const cnt = async (t, from) => (await one('SELECT COUNT(*) AS n FROM events WHERE type = ? AND day >= ?', t, from)).n;
+  const types = ['card_built', 'card_download', 'share_click', 'join', 'invite_join', 'meet_first', 'meet_continue', 'engaged', 'gift_click'];
+  const totals = {};
+  for (const t of types) totals[t] = { today: await cnt(t, d0), week: await cnt(t, ago(6)), all: await cnt(t, '0000') };
+  const byDay = await all("SELECT day, type, COUNT(*) AS n FROM events WHERE day >= ? GROUP BY day, type ORDER BY day", ago(29));
+  const bySrc = await all("SELECT src, type, COUNT(*) AS n FROM events WHERE type IN ('card_built','join') GROUP BY src, type");
+  const gender = await all('SELECT gender, COUNT(*) AS n FROM waitlist GROUP BY gender');
+  const area = await all('SELECT area, COUNT(*) AS n FROM waitlist GROUP BY area ORDER BY n DESC');
+  const taken = (await one("SELECT COUNT(*) AS n FROM waitlist WHERE status = 'taken'")).n;
+  const top = await all("SELECT substr(code,1,3) AS c, COUNT(*) AS n FROM waitlist WHERE ref != '' GROUP BY ref ORDER BY n DESC LIMIT 5");
+  const waitlist = (await one('SELECT COUNT(*) AS n FROM waitlist')).n;
+  const hak = await all('SELECT status, COUNT(*) AS n FROM hakdasha GROUP BY status');
+  return json(req, { ok: true, day: d0, waitlist, taken, totals, byDay, bySrc, gender, area, topInviters: top, hakdasha: hak });
+}
+
 export default {
   async fetch(req, env) {
     const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
@@ -90,14 +131,17 @@ export default {
     try {
       if (req.method === 'GET' && path === '/count') {
         const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist').first();
-        return json(req, { n: r.n });
+        const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM events WHERE type = 'card_built'").first();
+        return json(req, { n: r.n, cards: c ? c.n : 0 });
       }
+      if (req.method === 'GET' && path === '/stats') return stats(req, env);
       if (req.method !== 'POST') return json(req, { error: 'notfound' }, 404);
       const o = req.headers.get('Origin');
       if (o && cors(req)['Access-Control-Allow-Origin'] !== o) return json(req, { error: 'origin' }, 403);
       const d = await body(req);
       if (path === '/join') return join(req, env, d);
       if (path === '/hakdasha') return hakdasha(req, env, d);
+      if (path === '/ev') return ev(req, env, d);
       if (path === '/me' || path === '/status' || path === '/leave') {
         const me = await byToken(env, d.t);
         if (!me) return json(req, { error: 'token' }, 404);

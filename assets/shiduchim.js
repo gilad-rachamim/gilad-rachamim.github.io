@@ -17,6 +17,28 @@
   }
   window.shApi = api;
 
+  // ---------- מקור הגעה (utm) ומדידה אנונימית: רק סוג אירוע + מקור, בלי פרטים אישיים ----------
+  var qs = new URLSearchParams(location.search);
+  (function () {
+    var s = (qs.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 20);
+    var c = (qs.get('utm_campaign') || '').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 18);
+    var v = s ? (c ? s + '|' + c : s) : (qs.get('h') ? 'invite' : '');
+    if (v && !get('sh-src')) set('sh-src', v);
+  })();
+  // once=true: פעם אחת לכל מכשיר ולכל סוג, כדי שהמספרים יהיו של אנשים ולא של לחיצות חוזרות
+  function ev(type, once) {
+    try {
+      if (once) { if (get('sh-ev-' + type)) return; set('sh-ev-' + type, '1'); }
+      api('/ev', { t: type, src: get('sh-src') }).catch(function () {});
+    } catch (e) {}
+  }
+  window.shEv = ev;
+  // קישור לשיתוף: הקישור האישי אם כבר הצטרפו, אחרת קישור הדף עם utm (כדי שנדע שהגיעו מחבר)
+  window.shInvite = function (camp) {
+    var c = get('sh-code');
+    return c ? HOME + '?h=' + c : HOME + '?utm_source=invite&utm_campaign=' + (camp || 'share');
+  };
+
   // ---------- קישור הזמנה: ?h=CODE ----------
   var h = new URLSearchParams(location.search).get('h');
   if (h && /^[0-9A-Za-z]{5,12}$/.test(h)) set('sh-ref', h);
@@ -43,6 +65,8 @@
       if (!j.n) { cnt.textContent = 'הרשימה נפתחה עכשיו. אפשר להיות מהראשונים.'; }
       else { cnt.appendChild(el('b', '', String(j.n))); cnt.appendChild(document.createTextNode(' כבר ברשימת הפתיחה')); }
       cnt.hidden = false;
+      var cc = $('sh-cards');
+      if (cc && j.cards >= 20) { cc.textContent = ''; cc.appendChild(el('b', '', String(j.cards))); cc.appendChild(document.createTextNode(' כרטיסי שידוכים כבר נבנו כאן')); cc.hidden = false; }
     }).catch(function () {});
   }
   counter();
@@ -73,7 +97,7 @@
       e.preventDefault();
       var msg = $('sh-join-msg'), btn = form.querySelector('[type="submit"]');
       var d = { email: form.elements.email.value.trim(), gender: pressed('gender'), age: parseInt(form.elements.age.value, 10), area: form.elements.area.value,
-        status: pressed('status') || 'free', agree: form.elements.agree.checked, ref: get('sh-ref') };
+        status: pressed('status') || 'free', agree: form.elements.agree.checked, ref: get('sh-ref'), src: get('sh-src') };
       var bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) ? 'email' : !d.gender ? 'gender' : !(d.age >= 18 && d.age <= 99) ? 'age' : !d.area ? 'area' : !d.agree ? 'agree' : '';
       if (bad) { say(msg, ERR[bad], true); return; }
       btn.disabled = true; say(msg, 'שומר…');
@@ -96,6 +120,7 @@
     }).catch(function () {});
   }
   function render(j, t, scroll) {
+    set('sh-code', j.code);
     var invite = HOME + '?h=' + j.code, mine = HOME + '#me=' + t;
     if (form) form.hidden = true;
     me.hidden = false;
@@ -109,9 +134,9 @@
     var text = 'הצטרפתי ל"לחופה" – שידוכים למי שבאמת רוצה להתחתן, בחינם ובמתנות. מכירים אותי, אז אולי גם לכם מתאים? ' + invite;
     $('sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
     $('sh-help').href = HELP_WA;
-    $('sh-copy').onclick = function () { copy(text, this, 'הועתק ✓'); used('invite_copy'); };
+    $('sh-copy').onclick = function () { copy(text, this, 'הועתק ✓'); used('invite_copy'); ev('share_click'); };
     $('sh-copyme').onclick = function () { copy(mine, this, 'הקישור האישי הועתק ✓'); };
-    $('sh-wa').onclick = function () { used('invite_wa'); };
+    $('sh-wa').onclick = function () { used('invite_wa'); ev('share_click'); };
     if (scroll) me.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function copy(text, btn, done) {
