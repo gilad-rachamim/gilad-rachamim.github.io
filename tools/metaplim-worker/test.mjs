@@ -86,6 +86,28 @@ ok((await call('/list')).items.some(x => x.id === a.id), 'visible again');
 ok(![...ctx.storage.m.keys()].some(k => k.startsWith('rp:' + a.id)), 'report marks cleared');
 ok((await call('/admin/del', { id: a.id }, A)).ok, 'delete');
 ok((await call('/list')).items.length === 2, 'deleted');
+// עריכה: רק הבעלים (מפתח) או מנהל; תואר חופשי ומקום טיפול
+ip = '7.7.7.7';
+const own = await call('/add', { ...G, name: 'עידו בדיקה', role: 'אחר', roleText: 'עובד סוציאלי קליני', place: 'בית הכרם', why: 'ממליץ בחום, מקשיב ומסביר.' });
+ok(own._s === 200 && own.key && own.key.length >= 16, 'add returns owner key', own);
+ok((await call('/add', { ...G, name: 'ללא תואר', role: 'אחר', why: 'ממליץ בחום, מקשיב ומסביר.' }))._s === 400, 'other needs roleText');
+const pubOwn = (await call('/list')).items.find(x => x.id === own.id);
+ok(pubOwn.roleText === 'עובד סוציאלי קליני' && pubOwn.place === 'בית הכרם', 'roleText and place public', pubOwn);
+ok(!JSON.stringify(pubOwn).includes('kh') && !('key' in pubOwn), 'no key hash in public output');
+const E = { ...G, name: 'עידו בדיקה', role: 'אחר', roleText: 'עובד סוציאלי קליני', place: 'בית הכרם', why: 'ממליץ בחום, מקשיב, מסביר ומתקן שגיאות.' };
+ok((await call('/edit', { ...E, id: own.id }))._s === 403, 'edit without key forbidden');
+ok((await call('/edit', { ...E, id: own.id, key: 'wrong' }))._s === 403, 'edit wrong key forbidden');
+ok((await call('/edit', { ...E, id: a.id, key: own.key }))._s === 404 || (await call('/edit', { ...E, id: a.id, key: own.key }))._s === 403, 'key of another record does not work');
+ok((await call('/edit', { ...E, id: own.id, key: own.key, why: 'ראו www.spam.com בבקשה' }))._s === 400, 'link rejected in edit');
+const before = alerts.length;
+ok((await call('/edit', { ...E, id: own.id, key: own.key })).ok, 'owner edit');
+ok((await call('/list')).items.find(x => x.id === own.id).why.endsWith('שגיאות.'), 'edit visible');
+ok(alerts.length === before + 1 && alerts[alerts.length - 1].includes('עודכנה'), 'alert on owner edit');
+ok((await call('/admin/edit', { ...E, id: own.id, why: 'נערך על ידי מנהל, ארוך מספיק.' }))._s === 403, 'admin edit needs key');
+ok((await call('/admin/edit', { ...E, id: own.id, why: 'נערך על ידי מנהל, ארוך מספיק.' }, A)).ok, 'admin edit');
+ok((await call('/list')).items.find(x => x.id === own.id).why.startsWith('נערך על ידי מנהל'), 'admin edit visible');
+ok((await call('/edit', { ...E, id: own.id, key: own.key })).ok, 'owner can still edit after admin');
+ok((await call('/admin/del', { id: own.id }, A)).ok, 'cleanup');
 // תקרה יומית כוללת
 let last;
 for (let i = 0; i <= LIM.ADD_ALL; i++) { ip = '9.9.' + i + '.1'; last = await call('/add', { ...G, why: 'המלצה מספר ' + i + ' ארוכה מספיק' }); if (last._s === 429) break; }
