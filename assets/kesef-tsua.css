@@ -1,0 +1,8 @@
+#ts-tool .field label{display:block}
+.ts-kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin:.8rem 0;text-align:center}
+.ts-kpi div{border:1px solid var(--line);border-radius:12px;padding:.6rem .3rem;min-width:0}
+.ts-kpi span{display:block;color:var(--body);font-size:.85rem}
+.ts-kpi b{color:var(--cream);font-size:clamp(1.05rem,4.5vw,1.4rem);font-variant-numeric:tabular-nums}
+.ts-actions{text-align:center;color:var(--body)}
+.ma-note{border:1px solid var(--gold);border-radius:10px;padding:.7rem;color:var(--cream)}
+.seo-txt .ns-tbl{display:block;overflow-x:auto}
