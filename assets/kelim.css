@@ -272,3 +272,10 @@ body[data-site]{--sans:"Assistant UI",system-ui,sans-serif;--serif:"Frank Ruhl U
 body[data-tool="miluim_gibush_pack"] #gx-pack-sec{min-height:100vh}
 body[data-tool="matematika"] #mx-list{min-height:100vh}
 body[data-tool="matematika"] #mx-home:has(>.hk-strip[hidden])>#mx-list{margin-top:69px}
+
+/* סבב רביעי (2.12.2026) */
+@media screen and (max-width:760px){
+  body[data-tool="chashiva_yaniv"] #tb{min-height:100vh}
+  body[data-tool="chashiva_mila"] #ch-weekline{min-height:51px}
+  body[data-tool="chashiva_mila"] #ml-grid{min-height:min(376px,100vh)}
+}
