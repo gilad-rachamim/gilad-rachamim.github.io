@@ -28,7 +28,8 @@
 <link rel="expect" href="#hk-search" blocking="render">
 <link rel="stylesheet" href="/assets/site.css?v=ca47a812">
 <link rel="stylesheet" href="/assets/search.css?v=1be95436">
-<link rel="stylesheet" href="/assets/kelim.css?v=931c1cf1">
+<link rel="stylesheet" href="/assets/kelim.css?v=760437c4">
+<script>(function(){try{var r=document.documentElement,a=JSON.parse(localStorage.getItem("hk-a11y")||"{}");if(a.fs)r.setAttribute("data-fs",a.fs);if(a.ul)r.classList.add("a-ul");if(a.hc)r.classList.add("a-hc");if(a.rm)r.classList.add("a-rm");if((JSON.parse(localStorage.getItem("hk-recent")||"[]")).length)r.classList.add("has-rc");if((JSON.parse(localStorage.getItem("hk-fav")||"[]")).length)r.classList.add("has-fav");}catch(e){}})();</script>
 <!-- באפליקציית Google Play (TWA): בלי תרומות, בלי קישורי תמיכה ובלי "שותפות במיזם" בתשלום (Play Billing). טקסט שמזכיר שותפות: class="no-app" -->
 <script>(function(){var k="kelim-in-app";try{if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)sessionStorage.setItem(k,"1");if(sessionStorage.getItem(k)==="1")document.documentElement.classList.add("in-app");}catch(e){if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)document.documentElement.classList.add("in-app");}})();</script>
 <script>(function(){var k="kelim-in-app",r=document.referrer||"";try{if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r)){sessionStorage.setItem(k,"1");document.documentElement.classList.add("in-app");}}catch(e){if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r))document.documentElement.classList.add("in-app");}})();</script>
@@ -73,6 +74,7 @@
     <a class="brand" href="/kelim/" aria-label="לדף הראשי של מיזם הכלים"><img src="/assets/icon-kelim-192.png" alt="" width="192" height="192"><b>מיזם הכלים של גילעד רחמים</b></a>
     <nav class="topnav" aria-label="ניווט ראשי"><a href="/kelim/#tchumim" aria-current="page">התחומים</a><a href="/kelim/tamlul/">תמלול</a><a href="/kodesh/">כלי קודש</a><a href="/kelim/bakasha/">רוצים כלי?</a><a href="/kelim/#litmoch">לתמוך</a><a href="/kelim/#mi">מי אני</a></nav>
     <a class="hk-sbtn no-print" href="#hk-search" role="button" aria-label="חיפוש כלי" aria-controls="hk-q">🔍</a>
+    <button class="hk-abtn no-print" type="button" aria-label="התאמות נגישות: גודל טקסט וניגודיות" aria-haspopup="dialog" aria-expanded="false" data-a11y><span aria-hidden="true">Aא</span></button>
   </div>
 </header>
 <div id="hk-search" class="no-print"></div>
@@ -203,14 +205,14 @@
   <div class="dom"><div class="rc" data-slot="sib"><a href="/kelim/tochen/tirgum/ivrit-aravit/">תרגום מעברית לערבית – לכתוב, לשלוח ולשמוע איך אומרים</a><span>תרגום מעברית לערבית בחינם: כותבים או אומרים בעברית, ומקבלים ערבית כתובה – עם השמעה בקול כדי…</span></div><div class="rc" data-slot="sib"><a href="/kelim/tochen/tirgum/ivrit-rusit/">תרגום מעברית לרוסית – לכתוב, לשלוח ולהשמיע</a><span>תרגום מעברית לרוסית בחינם: כותבים או אומרים בעברית, ומקבלים רוסית ברורה – להורים, לסבים…</span></div><div class="rc" data-slot="rel"><a href="/kelim/avoda/korot/">קורות חיים: כתיבה בחינם, בלי הרשמה</a><span>קורות חיים בחינם ובלי הרשמה: כתיבת קורות חיים בעברית בטלפון, עם דוגמא לקורות חיים ותבנית…</span></div><div class="rc" data-slot="rel"><a href="/kelim/shiduchim/hodaa-rishona/">איך להתחיל שיחה עם בחורה: הודעה ראשונה לבחורה שעונים עליה</a><span>איך להתחיל שיחה עם בחורה או בחור: כותבים מה ראיתם בכרטיס ומקבלים 3 נוסחים, הודעה ראשונה לבחורה…</span></div><div class="rc" data-slot="top"><a href="/kodesh/video-shiur/">עריכת סרטון שיעור: חלקים לסטטוס, כתוביות ושורטים</a><span>עריכת סרטון שיעור: מעלים סרטון של שיעור ומקבלים: חלקים של 30 או 60 שניות לסטטוס עם מספור…</span></div><div class="rc" data-slot="new"><a href="/kodesh/igeret-haramban/">אגרת הרמב"ן</a><span class="badge">חדש</span><span>אגרת הרמב"ן המלאה והמנוקדת, מחולקת לשבעה ימים, עם מעקב "קראתי", הסבר למילים קשות, תזכורת…</span></div></div>
   <p class="rel-all"><a class="gold" href="/kelim/tochen/tirgum/">לכל הכלים בנושא ←</a></p>
 </section>
-<style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/kelim/tochen/tirgum/ivrit-aravit/">תרגום מעברית לערבית – לכתוב, לשלוח ולשמוע איך אומרים</a></li><li><a href="/kelim/tochen/tirgum/ivrit-rusit/">תרגום מעברית לרוסית – לכתוב, לשלוח ולהשמיע</a></li><li><a href="/kelim/tochen/tirgum/koli/">תרגום קולי – מדברים, והתרגום נשמע בקול</a></li><li><a href="/kelim/tochen/tirgum/mismachim/">תרגום מסמכים בחינם – PDF ו- Word</a></li><li><a href="/kelim/tochen/tirgum/mitzlema/">תרגום מצלמה – מצלמים טקסט ומקבלים אותו בעברית</a></li><li><a href="/kelim/tochen/tirgum/rusit-ivrit/">תרגום מרוסית לעברית – לדבר, להדביק או לצלם</a></li><li><a href="/kelim/tochen/tirgum/sfaradit-ivrit/">תרגום מספרדית לעברית, ומעברית לספרדית</a></li><li><a href="/kelim/tochen/tirgum/tzarfatit-ivrit/">תרגום מצרפתית לעברית, ומעברית לצרפתית</a></li><li><a href="/kelim/tochen/tirgum/youtube/">תרגום סרטון יוטיוב לעברית: כתוביות בעברית בתוך הנגן</a></li><li><a href="/kelim/tochen/wa/">עיצוב טקסט בווטסאפ</a></li></ul></nav>
+<nav class="tnav no-print" aria-label="ניווט בין כלים בתחום תוכן, עיצוב ווידאו"><a class="tn-prev" href="/kelim/tochen/tirgum/sfaradit-ivrit/" rel="prev"><small>הכלי הקודם בתוכן, עיצוב ווידאו</small><b>תרגום מספרדית לעברית</b></a><a class="tn-next" href="/kelim/tochen/tirgum/ivrit-aravit/" rel="next"><small>הכלי הבא בתוכן, עיצוב ווידאו</small><b>תרגום מעברית לערבית</b></a></nav><style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/kelim/tochen/tirgum/ivrit-aravit/">תרגום מעברית לערבית – לכתוב, לשלוח ולשמוע איך אומרים</a></li><li><a href="/kelim/tochen/tirgum/ivrit-rusit/">תרגום מעברית לרוסית – לכתוב, לשלוח ולהשמיע</a></li><li><a href="/kelim/tochen/tirgum/koli/">תרגום קולי – מדברים, והתרגום נשמע בקול</a></li><li><a href="/kelim/tochen/tirgum/mismachim/">תרגום מסמכים בחינם – PDF ו- Word</a></li><li><a href="/kelim/tochen/tirgum/mitzlema/">תרגום מצלמה – מצלמים טקסט ומקבלים אותו בעברית</a></li><li><a href="/kelim/tochen/tirgum/rusit-ivrit/">תרגום מרוסית לעברית – לדבר, להדביק או לצלם</a></li><li><a href="/kelim/tochen/tirgum/sfaradit-ivrit/">תרגום מספרדית לעברית, ומעברית לספרדית</a></li><li><a href="/kelim/tochen/tirgum/tzarfatit-ivrit/">תרגום מצרפתית לעברית, ומעברית לצרפתית</a></li><li><a href="/kelim/tochen/tirgum/youtube/">תרגום סרטון יוטיוב לעברית: כתוביות בעברית בתוך הנגן</a></li><li><a href="/kelim/tochen/wa/">עיצוב טקסט בווטסאפ</a></li></ul></nav>
 <aside class="kurs-band no-print no-app" aria-label="ללמוד לבנות כלים"><p>את הכלי הזה בניתי עם Claude, בלי להיות מתכנת. רוצים לבנות כלי כזה בעצמכם? <a href="/kelim/claude/kurs/?utm_source=tool" data-kurs="band">להכיר את הקורס ←</a></p></aside>
 </main>
 <section class="fb no-print" id="fb" aria-labelledby="fb-h" data-fb>
   <div class="in">
     
     <p class="fb-q" id="fb-h">הכלי עזר לך?</p>
-    <div class="fb-rate"><button class="btn btn-line btn-sm" type="button" data-rate="yes">👍 כן</button><button class="btn btn-line btn-sm" type="button" data-rate="no">👎 לא ממש</button></div>
+    <div class="fb-rate"><button class="btn btn-line btn-sm" type="button" data-rate="yes">👍 כן</button><button class="btn btn-line btn-sm" type="button" data-rate="no">👎 לא ממש</button><button class="btn btn-line btn-sm" type="button" data-fav aria-pressed="false">☆ לשמור במועדפים</button></div>
     <p class="fb-thanks" role="status" hidden></p>
     <p class="fb-share" hidden>מכירים מישהו שזה יעזור לו? <a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" target="_blank" rel="noopener">💬 לשלוח לו את הכלי בווטסאפ</a></p>
     <details class="fb-more">
@@ -263,7 +265,7 @@
   <button class="btn btn-gold btn-sm" type="button" data-install>להתקין</button>
   <button class="x" type="button" data-install-close aria-label="סגירה">×</button>
 </div>
-<script src="/assets/kelim.js?v=ead16d53" defer></script>
+<script src="/assets/kelim.js?v=d1abc14f" defer></script>
 <script src="/assets/kurs.js?v=8db3b1c1" defer></script>
 <script src="/assets/tochen-tirgum.js?v=0037d518" defer></script>
 <script src="/assets/hakraa-daf.js?v=5b6fd0b2" defer></script>

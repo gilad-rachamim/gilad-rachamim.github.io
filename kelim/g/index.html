@@ -28,7 +28,8 @@
 <link rel="expect" href="#hk-search" blocking="render">
 <link rel="stylesheet" href="/assets/site.css?v=ca47a812">
 <link rel="stylesheet" href="/assets/search.css?v=1be95436">
-<link rel="stylesheet" href="/assets/kelim.css?v=931c1cf1">
+<link rel="stylesheet" href="/assets/kelim.css?v=760437c4">
+<script>(function(){try{var r=document.documentElement,a=JSON.parse(localStorage.getItem("hk-a11y")||"{}");if(a.fs)r.setAttribute("data-fs",a.fs);if(a.ul)r.classList.add("a-ul");if(a.hc)r.classList.add("a-hc");if(a.rm)r.classList.add("a-rm");if((JSON.parse(localStorage.getItem("hk-recent")||"[]")).length)r.classList.add("has-rc");if((JSON.parse(localStorage.getItem("hk-fav")||"[]")).length)r.classList.add("has-fav");}catch(e){}})();</script>
 <!-- באפליקציית Google Play (TWA): בלי תרומות, בלי קישורי תמיכה ובלי "שותפות במיזם" בתשלום (Play Billing). טקסט שמזכיר שותפות: class="no-app" -->
 <script>(function(){var k="kelim-in-app";try{if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)sessionStorage.setItem(k,"1");if(sessionStorage.getItem(k)==="1")document.documentElement.classList.add("in-app");}catch(e){if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)document.documentElement.classList.add("in-app");}})();</script>
 <script>(function(){var k="kelim-in-app",r=document.referrer||"";try{if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r)){sessionStorage.setItem(k,"1");document.documentElement.classList.add("in-app");}}catch(e){if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r))document.documentElement.classList.add("in-app");}})();</script>
@@ -73,6 +74,7 @@
     <a class="brand" href="/kelim/" aria-label="לדף הראשי של מיזם הכלים"><img src="/assets/icon-kelim-192.png" alt="" width="192" height="192"><b>מיזם הכלים של גילעד רחמים</b></a>
     <nav class="topnav" aria-label="ניווט ראשי"><a href="/kelim/#tchumim">התחומים</a><a href="/kelim/tamlul/">תמלול</a><a href="/kodesh/">כלי קודש</a><a href="/kelim/bakasha/">רוצים כלי?</a><a href="/kelim/#litmoch">לתמוך</a><a href="/kelim/#mi">מי אני</a></nav>
     <a class="hk-sbtn no-print" href="#hk-search" role="button" aria-label="חיפוש כלי" aria-controls="hk-q">🔍</a>
+    <button class="hk-abtn no-print" type="button" aria-label="התאמות נגישות: גודל טקסט וניגודיות" aria-haspopup="dialog" aria-expanded="false" data-a11y><span aria-hidden="true">Aא</span></button>
   </div>
 </header>
 <div id="hk-search" class="no-print"></div>
@@ -150,7 +152,7 @@
   <div class="in">
     
     <p class="fb-q" id="fb-h">הכלי עזר לך?</p>
-    <div class="fb-rate"><button class="btn btn-line btn-sm" type="button" data-rate="yes">👍 כן</button><button class="btn btn-line btn-sm" type="button" data-rate="no">👎 לא ממש</button></div>
+    <div class="fb-rate"><button class="btn btn-line btn-sm" type="button" data-rate="yes">👍 כן</button><button class="btn btn-line btn-sm" type="button" data-rate="no">👎 לא ממש</button><button class="btn btn-line btn-sm" type="button" data-fav aria-pressed="false">☆ לשמור במועדפים</button></div>
     <p class="fb-thanks" role="status" hidden></p>
     <p class="fb-share" hidden>מכירים מישהו שזה יעזור לו? <a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" target="_blank" rel="noopener">💬 לשלוח לו את הכלי בווטסאפ</a></p>
     <details class="fb-more">
@@ -203,7 +205,7 @@
   <button class="btn btn-gold btn-sm" type="button" data-install>להתקין</button>
   <button class="x" type="button" data-install-close aria-label="סגירה">×</button>
 </div>
-<script src="/assets/kelim.js?v=ead16d53" defer></script>
+<script src="/assets/kelim.js?v=d1abc14f" defer></script>
 <script src="/assets/kurs.js?v=8db3b1c1" defer></script>
 <script src="/assets/gesher-crypto.js?v=281b9a86" defer></script><script src="/assets/gesher-web.js?v=6f4c51d4" defer></script>
 <script src="/assets/hakraa-daf.js?v=5b6fd0b2" defer></script>

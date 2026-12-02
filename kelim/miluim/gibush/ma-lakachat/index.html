@@ -28,7 +28,8 @@
 <link rel="expect" href="#hk-search" blocking="render">
 <link rel="stylesheet" href="/assets/site.css?v=ca47a812">
 <link rel="stylesheet" href="/assets/search.css?v=1be95436">
-<link rel="stylesheet" href="/assets/kelim.css?v=931c1cf1">
+<link rel="stylesheet" href="/assets/kelim.css?v=760437c4">
+<script>(function(){try{var r=document.documentElement,a=JSON.parse(localStorage.getItem("hk-a11y")||"{}");if(a.fs)r.setAttribute("data-fs",a.fs);if(a.ul)r.classList.add("a-ul");if(a.hc)r.classList.add("a-hc");if(a.rm)r.classList.add("a-rm");if((JSON.parse(localStorage.getItem("hk-recent")||"[]")).length)r.classList.add("has-rc");if((JSON.parse(localStorage.getItem("hk-fav")||"[]")).length)r.classList.add("has-fav");}catch(e){}})();</script>
 <!-- באפליקציית Google Play (TWA): בלי תרומות, בלי קישורי תמיכה ובלי "שותפות במיזם" בתשלום (Play Billing). טקסט שמזכיר שותפות: class="no-app" -->
 <script>(function(){var k="kelim-in-app";try{if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)sessionStorage.setItem(k,"1");if(sessionStorage.getItem(k)==="1")document.documentElement.classList.add("in-app");}catch(e){if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)document.documentElement.classList.add("in-app");}})();</script>
 <script>(function(){var k="kelim-in-app",r=document.referrer||"";try{if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r)){sessionStorage.setItem(k,"1");document.documentElement.classList.add("in-app");}}catch(e){if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r))document.documentElement.classList.add("in-app");}})();</script>
@@ -73,6 +74,7 @@
     <a class="brand" href="/kelim/" aria-label="לדף הראשי של מיזם הכלים"><img src="/assets/icon-kelim-192.png" alt="" width="192" height="192"><b>מיזם הכלים של גילעד רחמים</b></a>
     <nav class="topnav" aria-label="ניווט ראשי"><a href="/kelim/#tchumim" aria-current="page">התחומים</a><a href="/kelim/tamlul/">תמלול</a><a href="/kodesh/">כלי קודש</a><a href="/kelim/bakasha/">רוצים כלי?</a><a href="/kelim/#litmoch">לתמוך</a><a href="/kelim/#mi">מי אני</a></nav>
     <a class="hk-sbtn no-print" href="#hk-search" role="button" aria-label="חיפוש כלי" aria-controls="hk-q">🔍</a>
+    <button class="hk-abtn no-print" type="button" aria-label="התאמות נגישות: גודל טקסט וניגודיות" aria-haspopup="dialog" aria-expanded="false" data-a11y><span aria-hidden="true">Aא</span></button>
   </div>
 </header>
 <div id="hk-search" class="no-print"></div>
@@ -133,14 +135,14 @@
   <div class="dom"><div class="rc" data-slot="sib"><a href="/kelim/miluim/gibush/pachad/">פחד לפני גיבוש – איך להירגע, עכשיו ובלילה שלפני</a><span>פחד ולחץ לפני גיבוש? תרגיל נשימה מונחה של 1–4 דקות, משפט אחד לרגע הקשה, ומה עושים בלילה שלפני…</span></div><div class="rc" data-slot="rel"><a href="/kelim/tiyulim/tziyud/">רשימת ציוד לטיול</a><span>רשימת ציוד לטיול בחינם: בוחרים טיול יום, לילה בשטח, צימר או מלון, טיסה לחו"ל או טיול עם ילדים…</span></div><div class="rc" data-slot="rel"><a href="/kelim/cheshbon/tik/">מסמכים לדוח שנתי למס הכנסה</a><span>מסמכים לדוח שנתי למס הכנסה: רשימת המסמכים לדוח השנתי ולהחזר מס: טופס 106, קבלות תרומות (סעיף…</span></div><div class="rc" data-slot="top"><a href="/kelim/shikum/shaot/">דוח שעות חודשי למטפל</a><span>דוח שעות עבודה חודשי לעובד סיעודי או למטפל, בלי להדפיס ובלי לסרוק: ממלאים שעות לפי ימים (או…</span></div><div class="rc" data-slot="new"><a href="/kodesh/hafrashat-challah/">הפרשת חלה</a><span class="badge">חדש</span><span>הפרשת חלה: מחשבון שאומר לפי משקל הקמח אם מפרישים ואם בברכה, הברכה מנוקדת, סדר ההפרשה, מה אם…</span></div><div class="rc" data-slot="fill"><a href="/kelim/miluim/bait/">דף לבית לפני מילואים</a><span>דף אחד למשפחה לפני שיוצאים למילואים: אנשי קשר, מי אוסף את הילדים, תשלומים ותזכורות, ומספרי…</span></div></div>
   <p class="rel-all"><a class="gold" href="/kelim/">לכל הכלים בנושא ←</a></p>
 </section>
-<style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/kelim/miluim/gibush/pachad/">פחד לפני גיבוש – איך להירגע, עכשיו ובלילה שלפני</a></li><li><a href="/kelim/miluim/tziyud/">רשימת ציוד לצבא ולמילואים</a></li><li><a href="/kelim/miluim/yamim/">מחשבון מילואים: כמה ימים עשיתי</a></li><li><a href="/kelim/mismachim-leroe-cheshbon/">אילו מסמכים להביא לרואה חשבון</a></li><li><a href="/kelim/negishut/">הצהרת נגישות</a></li><li><a href="/kelim/negishut/ani-lo-robot/">אני לא רובוט: איך עוברים את האימות בלי לראות, מדריך לעיוורים</a></li><li><a href="/kelim/negishut/ani-lo-robot/nvda/">NVDA אני לא רובוט: איך עוברים את האימות בלי לראות</a></li><li><a href="/kelim/negishut/ani-lo-robot/talkback/">קורא מסך אנדרואיד אני לא רובוט: איך עוברים אימות עם TalkBack</a></li><li><a href="/kelim/negishut/ani-lo-robot/voiceover-iphone/">VoiceOver באייפון אני לא רובוט: איך עוברים את האימות</a></li><li><a href="/kelim/negishut/ani-lo-robot/voiceover-mac/">VoiceOver במק אני לא רובוט: איך עוברים את האימות</a></li></ul></nav>
+<nav class="tnav no-print" aria-label="ניווט בין כלים בתחום צבא, מילואים וזכויות"><a class="tn-prev" href="/kelim/tipul-post-trauma/" rel="prev"><small>הכלי הקודם בצבא, מילואים וזכויות</small><b>טיפול בפוסט טראומה</b></a><a class="tn-next" href="/kelim/miluim/gibush/pachad/" rel="next"><small>הכלי הבא בצבא, מילואים וזכויות</small><b>פחד לפני גיבוש</b></a></nav><style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/kelim/miluim/gibush/pachad/">פחד לפני גיבוש – איך להירגע, עכשיו ובלילה שלפני</a></li><li><a href="/kelim/miluim/tziyud/">רשימת ציוד לצבא ולמילואים</a></li><li><a href="/kelim/miluim/yamim/">מחשבון מילואים: כמה ימים עשיתי</a></li><li><a href="/kelim/mismachim-leroe-cheshbon/">אילו מסמכים להביא לרואה חשבון</a></li><li><a href="/kelim/negishut/">הצהרת נגישות</a></li><li><a href="/kelim/negishut/ani-lo-robot/">אני לא רובוט: איך עוברים את האימות בלי לראות, מדריך לעיוורים</a></li><li><a href="/kelim/negishut/ani-lo-robot/nvda/">NVDA אני לא רובוט: איך עוברים את האימות בלי לראות</a></li><li><a href="/kelim/negishut/ani-lo-robot/talkback/">קורא מסך אנדרואיד אני לא רובוט: איך עוברים אימות עם TalkBack</a></li><li><a href="/kelim/negishut/ani-lo-robot/voiceover-iphone/">VoiceOver באייפון אני לא רובוט: איך עוברים את האימות</a></li><li><a href="/kelim/negishut/ani-lo-robot/voiceover-mac/">VoiceOver במק אני לא רובוט: איך עוברים את האימות</a></li></ul></nav>
 
 </main>
 <section class="fb no-print" id="fb" aria-labelledby="fb-h" data-fb>
   <div class="in">
     
     <p class="fb-q" id="fb-h">הכלי עזר לך?</p>
-    <div class="fb-rate"><button class="btn btn-line btn-sm" type="button" data-rate="yes">👍 כן</button><button class="btn btn-line btn-sm" type="button" data-rate="no">👎 לא ממש</button></div>
+    <div class="fb-rate"><button class="btn btn-line btn-sm" type="button" data-rate="yes">👍 כן</button><button class="btn btn-line btn-sm" type="button" data-rate="no">👎 לא ממש</button><button class="btn btn-line btn-sm" type="button" data-fav aria-pressed="false">☆ לשמור במועדפים</button></div>
     <p class="fb-thanks" role="status" hidden></p>
     <p class="fb-share" hidden>מכירים מישהו שזה יעזור לו? <a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" target="_blank" rel="noopener">💬 לשלוח לו את הכלי בווטסאפ</a></p>
     <details class="fb-more">
@@ -193,7 +195,7 @@
   <button class="btn btn-gold btn-sm" type="button" data-install>להתקין</button>
   <button class="x" type="button" data-install-close aria-label="סגירה">×</button>
 </div>
-<script src="/assets/kelim.js?v=ead16d53" defer></script>
+<script src="/assets/kelim.js?v=d1abc14f" defer></script>
 <script src="/assets/kurs.js?v=8db3b1c1" defer></script>
 <script src="/assets/miluim-gibush-extra.js?v=4dce13d4" defer></script>
 <script src="/assets/hakraa-daf.js?v=5b6fd0b2" defer></script>

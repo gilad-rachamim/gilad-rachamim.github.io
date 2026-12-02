@@ -362,4 +362,113 @@
     document.head.appendChild(ld);
     var s = document.createElement('script'); s.src = '/assets/demo-share.js'; s.defer = true; document.head.appendChild(s);
   }).catch(function () {});
+
+  // ---------- שכלולים (2.12.2026): מועדפים, "המשך מאיפה שהפסקת", תפריט נגישות, QR והדפסה ----------
+  var ev = function (n, o) { if (window.kelimEv) window.kelimEv(n, o); };
+  function lsGet(k, d) { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function escH(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var P = location.pathname;
+  // מועדפים: כפתור ★ בתחתית כל כלי, הרשימה נשמרת בדפדפן בלבד
+  var favBtn = document.querySelector('[data-fav]');
+  if (favBtn) {
+    var paintFav = function () {
+      var on = lsGet('hk-fav', '[]').some(function (r) { return r.u === P; });
+      favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      favBtn.textContent = on ? '★ שמור במועדפים' : '☆ לשמור במועדפים';
+    };
+    paintFav();
+    favBtn.addEventListener('click', function () {
+      var l = lsGet('hk-fav', '[]'), i = -1;
+      l.forEach(function (r, k) { if (r.u === P) i = k; });
+      if (i > -1) l.splice(i, 1); else l.unshift({ u: P });
+      lsSet('hk-fav', l.slice(0, 30)); paintFav();
+      ev('fav_toggle', { on: i < 0 ? 1 : 0 });
+    });
+  }
+  // דף הבית: "המשך מאיפה שהפסקת" והמועדפים (רק אם יש מה להראות; המקום שמור מראש כדי שלא תהיה קפיצה)
+  var mine = document.getElementById('hk-mine');
+  if (mine) {
+    var rc = lsGet('hk-recent', '[]'), fv = lsGet('hk-fav', '[]');
+    var none = function () { document.documentElement.classList.remove('has-rc', 'has-fav'); mine.style.display = 'none'; };
+    if (!rc.length && !fv.length) none();
+    else fetch('/assets/catalog.json').then(function (r) { return r.json(); }).then(function (c) {
+      var by = {}; c.items.forEach(function (x) { by[x.u] = x; });
+      var row = function (l, n, cls) {
+        l = l.filter(function (r) { return r && by[r.u] && r.u !== '/kelim/'; }).slice(0, n);
+        return l.length ? '<div class="mn-row ' + cls + '"><ul>' + l.map(function (r) { var x = by[r.u]; return '<li><a href="' + escH(x.u) + '" data-mine="' + cls + '">' + escH(x.s || x.n) + '</a></li>'; }).join('') + '</ul></div>' : '';
+      };
+      var a = row(rc, 4, 'rc'), b = row(fv, 6, 'fav'), h = '';
+      if (a) h += '<p class="mn-h">▶ המשך מאיפה שהפסקת</p>' + a;
+      if (b) h += '<p class="mn-h">★ המועדפים שלי</p>' + b;
+      if (!h) return none();
+      mine.querySelector('.mn-body').innerHTML = h;
+      document.documentElement.classList.toggle('has-rc', !!a); document.documentElement.classList.toggle('has-fav', !!b);
+      mine.addEventListener('click', function (e) { var l = e.target.closest('a[data-mine]'); if (l) ev('mine_click', { kind: l.getAttribute('data-mine') }); });
+    }).catch(none);
+  }
+  // תפריט נגישות: גודל טקסט, ניגודיות, קו תחתון לקישורים, בלי תנועה. נשמר בדפדפן ומופעל לפני הציור (סקריפט קטן בראש הדף)
+  var aBtn = document.querySelector('[data-a11y]'), aBox = null;
+  function a11yGet() { return lsGet('hk-a11y', '{}'); }
+  function a11yApply(a) {
+    var r = document.documentElement;
+    if (a.fs) r.setAttribute('data-fs', a.fs); else r.removeAttribute('data-fs');
+    r.classList.toggle('a-ul', !!a.ul); r.classList.toggle('a-hc', !!a.hc); r.classList.toggle('a-rm', !!a.rm);
+    lsSet('hk-a11y', a);
+  }
+  function a11yClose() { if (aBox) { aBox.remove(); aBox = null; aBtn.setAttribute('aria-expanded', 'false'); aBtn.focus(); } }
+  function a11yOpen(focusSel) {
+    var a = a11yGet(), fs = a.fs || '100';
+    aBox = document.createElement('div');
+    aBox.id = 'hk-a11y'; aBox.className = 'hk-a11y no-print'; aBox.setAttribute('role', 'dialog'); aBox.setAttribute('aria-label', 'התאמות נגישות');
+    var sz = ['100', '115', '130', '150'].map(function (v) { return '<button type="button" class="btn btn-line btn-sm" data-fs="' + v + '" aria-pressed="' + (fs === v) + '">' + (v === '100' ? 'רגיל' : '+' + (v - 100) + '%') + '</button>'; }).join('');
+    var tg = function (k, t) { return '<button type="button" class="btn btn-line btn-sm" data-tg="' + k + '" aria-pressed="' + !!a[k] + '">' + t + '</button>'; };
+    aBox.innerHTML = '<div class="a-h"><b>התאמות נגישות</b><button type="button" class="a-x" data-ax aria-label="סגירה">×</button></div>' +
+      '<p class="a-l">גודל טקסט</p><div class="a-r">' + sz + '</div>' +
+      '<p class="a-l">תצוגה</p><div class="a-r">' + tg('hc', 'ניגודיות גבוהה') + tg('ul', 'קו תחתון לקישורים') + tg('rm', 'בלי תנועה') + '</div>' +
+      '<div class="a-r"><button type="button" class="btn btn-line btn-sm" data-reset>איפוס</button><a class="a-st" href="/kelim/negishut/">הצהרת נגישות</a></div>';
+    document.body.appendChild(aBox); aBtn.setAttribute('aria-expanded', 'true');
+    var f = aBox.querySelector(focusSel || '[data-fs="' + fs + '"]'); if (f) f.focus();
+    aBox.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var x = a11yGet(), sel = '[data-reset]';
+      if (b.hasAttribute('data-ax')) return a11yClose();
+      if (b.hasAttribute('data-reset')) x = {};
+      else if (b.hasAttribute('data-fs')) { x.fs = b.getAttribute('data-fs') === '100' ? '' : b.getAttribute('data-fs'); sel = '[data-fs="' + b.getAttribute('data-fs') + '"]'; }
+      else if (b.hasAttribute('data-tg')) { var k = b.getAttribute('data-tg'); x[k] = !x[k]; sel = '[data-tg="' + k + '"]'; }
+      a11yApply(x); ev('a11y_set', { fs: x.fs || '100', hc: x.hc ? 1 : 0, ul: x.ul ? 1 : 0, rm: x.rm ? 1 : 0 });
+      aBox.remove(); aBox = null; a11yOpen(sel);
+    });
+    aBox.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); a11yClose(); } });
+  }
+  if (aBtn) aBtn.addEventListener('click', function () { if (aBox) a11yClose(); else a11yOpen(); });
+  // QR והדפסה ליד כפתורי השיתוף
+  function openQr(btn) {
+    var url = 'https://hakelim.com' + P, box = document.createElement('div');
+    box.className = 'hk-qr no-print'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'קוד QR לכלי');
+    box.innerHTML = '<div class="qr-in"><button type="button" class="a-x" data-qx aria-label="סגירה">×</button><p><b>סורקים במצלמה, והכלי נפתח בטלפון</b></p><div class="qr-c"></div><p class="qr-u" dir="ltr">' + escH(url.replace('https://', '')) + '</p></div>';
+    document.body.appendChild(box);
+    var close = function () { box.remove(); btn.focus(); };
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('[data-qx]')) close(); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    box.querySelector('[data-qx]').focus();
+    var draw = function () { try { new window.QRCode(box.querySelector('.qr-c'), { text: url, width: 220, height: 220, colorDark: '#000000', colorLight: '#ffffff' }); } catch (e) {} };
+    if (window.QRCode) draw(); else { var sc = document.createElement('script'); sc.src = '/assets/vendor/qrcodejs/qrcode-1.0.0.min.js'; sc.onload = draw; document.head.appendChild(sc); }
+    ev('qr_open', {});
+  }
+  document.addEventListener('click', function (e) {
+    var q = e.target.closest('[data-qr]'); if (q) { openQr(q); return; }
+    var pr = e.target.closest('[data-print]'); if (pr) { ev('print_click', {}); window.print(); }
+  });
+  var addAlts2 = function () {
+    document.querySelectorAll('.share-alts:not([data-x2])').forEach(function (w) {
+      w.setAttribute('data-x2', '1');
+      if ((document.documentElement.lang || 'he').slice(0, 2) !== 'he') return;
+      w.insertAdjacentHTML('beforeend', '<button class="btn btn-line btn-sm" type="button" data-qr>▦ קוד QR</button><button class="btn btn-line btn-sm" type="button" data-print>🖨 הדפסה או PDF</button>');
+    });
+  };
+  addAlts2();
+  if (window.MutationObserver) new MutationObserver(function (m) {
+    for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { addAlts2(); break; }
+  }).observe(document.body, { childList: true, subtree: true });
 })();

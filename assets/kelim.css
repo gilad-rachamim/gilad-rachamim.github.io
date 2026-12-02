@@ -279,3 +279,95 @@ body[data-tool="matematika"] #mx-home:has(>.hk-strip[hidden])>#mx-list{margin-to
   body[data-tool="chashiva_mila"] #ch-weekline{min-height:51px}
   body[data-tool="chashiva_mila"] #ml-grid{min-height:min(376px,100vh)}
 }
+
+/* ===== מערכת עיצוב אחת (2.12.2026): רקע כחול עמוק, כפתור ראשי אחד בצבע בולט, צבע לכל תחום. בלי זהב על שחור. ===== */
+body.site-kelim,body.site-kodesh{--ds-cta:#ff6a4d;--ds-cta-hi:#ff8a73;--ds-ink:#0b1f4a;--ds-pop:#35e0c2;--ds-shadow:0 8px 24px rgba(0,0,0,.35);--ds-r:18px;--gold:#ff7a5c;--gold-hi:#ff9a82;--gold-soft:#ff7a5c;--body:#e3ecfb;--muted:#b3c3e0;--parchment:#f2f6fd;--cream:#fff;--line:rgba(255,255,255,.2);--accent:#35e0c2}
+body.site-kelim{--ink:#0b1f4a;--ink-2:#13306b}
+body.site-kodesh{--ink:#161447;--ink-2:#221f66}
+body.site-kelim,body.site-kodesh{background:radial-gradient(120% 55% at 90% 0%,rgba(53,224,194,.16),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(255,106,77,.14),transparent 60%),var(--ink)}
+html:has(body.site-kelim){background:#0b1f4a}
+html:has(body.site-kodesh){background:#161447}
+.topbar{background:rgba(11,31,74,.92)}
+.btn-gold{background:var(--ds-cta,var(--gold));color:#0b1f4a;font-weight:800;box-shadow:0 4px 14px rgba(255,106,77,.35)}
+.btn-gold:hover,.btn-gold:focus-visible{background:var(--ds-cta-hi,var(--gold-hi))}
+.btn-line{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn-line:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.btn:focus-visible,.hk-abtn:focus-visible,.tnav a:focus-visible,.mn-row a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* כפתור ראשי אחד בולט בכל דף: הראשון בפתיח */
+.k-hero .actions .btn-gold{min-height:3.4rem;padding:.8rem 1.8rem;font-size:1.2rem;border-radius:999px}
+/* דף הבית: פתיח צבעוני */
+body[data-tool="kelim_home"] .k-hero{max-width:46rem;margin:1rem auto 0;border-radius:28px;background:linear-gradient(135deg,#1d4ed8 0%,#6d28d9 55%,#be185d 100%);box-shadow:var(--ds-shadow)}
+body[data-tool="kelim_home"] .k-hero h1{color:#fff}
+body[data-tool="kelim_home"] .k-hero .sub,body[data-tool="kelim_home"] .k-hero .bsd{color:#fff}
+body[data-tool="kelim_home"] .k-hero .btn-line{border-color:#fff}
+/* כרטיסי תחומים: צבע לכל תחום */
+.dom>a{--dc:#35e0c2;border-top:5px solid var(--dc);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));transition:transform .15s,box-shadow .15s}
+.dom>a:nth-child(8n+1){--dc:#ff6a4d}.dom>a:nth-child(8n+2){--dc:#35e0c2}.dom>a:nth-child(8n+3){--dc:#ffd23f}.dom>a:nth-child(8n+4){--dc:#7aa2ff}
+.dom>a:nth-child(8n+5){--dc:#ff7ad9}.dom>a:nth-child(8n+6){--dc:#9be564}.dom>a:nth-child(8n+7){--dc:#c79bff}.dom>a:nth-child(8n+8){--dc:#ffa94d}
+.dom>a:hover,.dom>a:focus-visible{border-color:var(--dc);transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.dom>a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.badge{background:#ffd23f;color:#0b1f4a}
+.badge.soon{color:var(--muted);background:transparent}
+/* מספרים אמיתיים בלבד: ספירת הכלים נבנית מהקטלוג, שאר המספרים עובדות (תחומים, 0 ש"ח, 0 הרשמות) */
+.mv-stats li{border-top:4px solid var(--ds-pop)}
+.mv-stats li:nth-child(2){border-top-color:#ffd23f}.mv-stats li:nth-child(3){border-top-color:#ff6a4d}.mv-stats li:nth-child(4){border-top-color:#c79bff}
+.mv-stats b{color:#fff}
+/* אזור עונתי (חנוכה ועוד): פס צבעוני בולט */
+.hk-season{border:0;background:linear-gradient(135deg,#ff6a4d,#ff3d8b);color:#fff;box-shadow:var(--ds-shadow)}
+.hk-season,.hk-season b,.hk-season span{color:#fff}
+.hk-season a{border:2px solid #fff;color:#fff;background:rgba(0,0,0,.18)}
+.hk-season a:hover,.hk-season a:focus-visible{background:rgba(0,0,0,.35)}
+/* בדף /kodesh/ הפס דק: אותו צבע, בלי גובה מיותר */
+.hk-season.hk-thin{background:linear-gradient(135deg,#ff6a4d,#ff3d8b)}
+/* "שלכם, במקום אחד": המשך מאיפה שהפסקת + מועדפים (דף הבית). המקום שמור מראש לפי מה ששמור במכשיר, כדי שלא תהיה קפיצה */
+.hk-mine{display:none}
+html.has-rc .hk-mine,html.has-fav .hk-mine{display:block;min-height:9.5rem}
+html.has-rc.has-fav .hk-mine{min-height:15rem}
+.hk-mine>h2{font-size:1.3rem}
+.mn-h{margin:.6rem 0 .3rem;font-weight:800;color:#fff;font-size:1.05rem}
+.mn-row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.mn-row a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border-radius:999px;background:#fff;color:#0b1f4a;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.mn-row.fav a{background:#ffd23f}
+.mn-row a:hover{background:#d9ffee}
+/* הכלי הקודם / הבא בתחום */
+.tnav{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;max-width:46rem;margin:1.2rem auto 0;padding:0 1.25rem}
+.tnav a{display:block;padding:.8rem 1rem;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.05);color:#fff;text-decoration:none;min-height:44px}
+.tnav a:hover{border-color:var(--ds-pop)}
+.tnav small{display:block;color:var(--muted);font-size:.85rem}
+.tnav b{display:block;margin-top:.1rem;line-height:1.35}
+.tnav .tn-next{text-align:left}
+.tnav .tn-prev::before{content:"→ ";color:var(--ds-pop)}
+.tnav .tn-next::before{content:"← ";color:var(--ds-pop)}
+@media (max-width:480px){.tnav{grid-template-columns:1fr}}
+/* כפתור הנגישות בשורת הכותרת */
+.topbar .hk-abtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;margin-inline-start:.15rem;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;font-size:1rem;font-weight:800;cursor:pointer}
+.topbar .hk-abtn:hover,.topbar .hk-abtn[aria-expanded="true"]{background:rgba(255,255,255,.18)}
+.hk-a11y{position:fixed;top:4.2rem;inset-inline-start:.6rem;z-index:70;width:min(21rem,calc(100vw - 1.2rem));box-sizing:border-box;padding:.9rem 1rem 1rem;border-radius:16px;background:#fff;color:#0b1f4a;border:3px solid #0b1f4a;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.hk-a11y .a-h{display:flex;align-items:center;justify-content:space-between;font-size:1.1rem}
+.hk-a11y .a-x,.hk-qr .a-x{min-width:44px;min-height:44px;border:0;background:transparent;color:#0b1f4a;font-size:1.6rem;cursor:pointer}
+.hk-a11y .a-l{margin:.5rem 0 .25rem;font-weight:700;color:#0b1f4a}
+.hk-a11y .a-r{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.hk-a11y .btn{border:2px solid #0b1f4a;color:#0b1f4a;background:#fff}
+.hk-a11y .btn[aria-pressed="true"]{background:#0b1f4a;color:#fff}
+.hk-a11y .a-st{color:#0b3a9a;font-weight:700;margin-inline-start:auto}
+.hk-a11y :focus-visible{outline:3px solid #ff6a4d;outline-offset:2px}
+.hk-qr{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.65);padding:1rem}
+.hk-qr .qr-in{position:relative;background:#fff;color:#0b1f4a;border-radius:18px;padding:1.2rem 1.2rem 1rem;text-align:center;max-width:20rem;width:100%;box-sizing:border-box}
+.hk-qr .a-x{position:absolute;top:.2rem;inset-inline-start:.2rem}
+.hk-qr .qr-c{display:flex;justify-content:center;min-height:220px;margin:.6rem 0}
+.hk-qr .qr-u{font-size:.9rem;word-break:break-all;margin:0}
+.hk-qr :focus-visible{outline:3px solid #ff6a4d;outline-offset:2px}
+/* התאמות נגישות שהמבקר בחר (נשמר בדפדפן) */
+html[data-fs="115"]{font-size:115%}html[data-fs="130"]{font-size:130%}html[data-fs="150"]{font-size:150%}
+html.a-ul main a,html.a-ul .site-foot a{text-decoration:underline!important;text-underline-offset:.2em}
+html.a-hc body.site-kelim,html.a-hc body.site-kodesh{--body:#fff;--muted:#fff;--line:rgba(255,255,255,.7);--parchment:#fff;background:#000}
+html.a-rm *,html.a-rm *::before,html.a-rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){.dom>a{transition:none}.dom>a:hover{transform:none}}
+/* הדפסה נקייה: בלי סרגל, פוטר, משוב, כפתורים צפים וחלונות. הצבעים הופכים לשחור על לבן (דפים שמגדירים הדפסה משלהם נשארים כמות שהם) */
+@media print{
+  .topbar,.site-foot,.ft,.fb,.install-bar,.chesed,.tnav,.hk-nx,.hk-hb,.hk-hq,.hk-hp,.hk-a11y,.hk-qr,.hk-mine,.hk-season,.crumbs,.skip,.share-row,.share-alts{display:none!important}
+  html,body.site-kelim,body.site-kodesh{background:#fff!important;color:#000!important;--cream:#000;--body:#000;--parchment:#000;--muted:#333;--gold:#7a2e00;--line:#999;--ink:#fff;--ink-2:#fff}
+  body.site-kelim .k-hero,body.site-kodesh .k-hero{background:none!important;box-shadow:none!important;padding:0 0 .5rem!important}
+  body.site-kelim .k-hero h1,body.site-kodesh .k-hero h1{color:#000!important}
+  a{color:#000!important;text-decoration:underline}
+}

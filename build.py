@@ -611,6 +611,25 @@ def seo_ld(p, url):
              "isPartOf": {"@type": "WebSite", "name": site["name"], "url": BASE + site["home"]}}
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
 
+_TNAV = {}
+def tool_nav(p):
+    """"הכלי הקודם / הבא בתחום" (2.12.2026): קישורים סטטיים לשני הכלים הסמוכים באותו נושא, בסדר הקבוע של הקטלוג."""
+    if not _TNAV:
+        tp, out = catalog()
+        names = {t["id"]: t["n"] for t in tp["topics"]}
+        for t in names:
+            ts = sorted((x for x in out if x["g"] == t and x["ty"] == "tool" and x["l"] == "he" and not x["sf"]), key=lambda x: (-x["p"], x["n"]))
+            for i, x in enumerate(ts):
+                if len(ts) > 2:
+                    _TNAV[x["u"]] = (names[t], ts[i - 1], ts[(i + 1) % len(ts)])
+    r = _TNAV.get(p)
+    if not r:
+        return ""
+    e = lambda x: html_lib.escape(x.get("s") or x["n"], quote=False)
+    return (f'<nav class="tnav no-print" aria-label="ניווט בין כלים בתחום {html_lib.escape(r[0], quote=False)}">'
+            f'<a class="tn-prev" href="{r[1]["u"]}" rel="prev"><small>הכלי הקודם ב{html_lib.escape(r[0], quote=False)}</small><b>{e(r[1])}</b></a>'
+            f'<a class="tn-next" href="{r[2]["u"]}" rel="next"><small>הכלי הבא ב{html_lib.escape(r[0], quote=False)}</small><b>{e(r[2])}</b></a></nav>')
+
 def seo_related(p):
     meta = INDEX.get(p)
     if not meta or meta.get("no_rel") or seo_is_hub(p) or p.rstrip("/").rsplit("/", 1)[1] in SEO_SKIP:
@@ -1479,7 +1498,7 @@ for path in sorted(SRC.rglob("*.html")):
     html = LAYOUT_MATANA if meta.get("bare") else (LAYOUT_KELIM if site else LAYOUT)
     # סקריפט קטן שמשנה את ראש הדף נכתב בתוך הדף, כדי שלא יגיע באיחור וידחוף את התוכן
     content = re.sub(r"<!--inline-js:([\w.-]+)-->", lambda m: "<script>" + (ROOT / "assets" / m[1]).read_text(encoding="utf-8") + "</script>", content)
-    content += "" if meta.get("bare") else seo_related(url_path)
+    content += "" if meta.get("bare") else seo_related(url_path) + (tool_nav(url_path) if site else "")
     dv_blk, dv_ld = demo_block(meta, url) if site else ("", "")
     content = insert_demo(content, dv_blk)
     mdr_blk, mdr_ld, mdr_head = madrich_block(meta, url) if site else ("", "", "")

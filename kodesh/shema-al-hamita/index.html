@@ -28,7 +28,8 @@
 <link rel="expect" href="#hk-search" blocking="render">
 <link rel="stylesheet" href="/assets/site.css?v=ca47a812">
 <link rel="stylesheet" href="/assets/search.css?v=1be95436">
-<link rel="stylesheet" href="/assets/kelim.css?v=931c1cf1">
+<link rel="stylesheet" href="/assets/kelim.css?v=760437c4">
+<script>(function(){try{var r=document.documentElement,a=JSON.parse(localStorage.getItem("hk-a11y")||"{}");if(a.fs)r.setAttribute("data-fs",a.fs);if(a.ul)r.classList.add("a-ul");if(a.hc)r.classList.add("a-hc");if(a.rm)r.classList.add("a-rm");if((JSON.parse(localStorage.getItem("hk-recent")||"[]")).length)r.classList.add("has-rc");if((JSON.parse(localStorage.getItem("hk-fav")||"[]")).length)r.classList.add("has-fav");}catch(e){}})();</script>
 <!-- באפליקציית Google Play (TWA): בלי תרומות, בלי קישורי תמיכה ובלי "שותפות במיזם" בתשלום (Play Billing). טקסט שמזכיר שותפות: class="no-app" -->
 <script>(function(){var k="kelim-in-app";try{if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)sessionStorage.setItem(k,"1");if(sessionStorage.getItem(k)==="1")document.documentElement.classList.add("in-app");}catch(e){if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)document.documentElement.classList.add("in-app");}})();</script>
 <script>(function(){var k="kelim-in-app",r=document.referrer||"";try{if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r)){sessionStorage.setItem(k,"1");document.documentElement.classList.add("in-app");}}catch(e){if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r))document.documentElement.classList.add("in-app");}})();</script>
@@ -73,6 +74,7 @@
     <a class="brand" href="/kelim/" aria-label="לדף הראשי של מיזם הכלים"><img src="/assets/icon-kodesh-192.png" alt="" width="192" height="192"><b>מיזם הכלים</b></a>
     <nav class="topnav" aria-label="ניווט ראשי"><a class="brand-sub" href="/kodesh/">כלי קודש</a><a href="/kodesh/#rabanim" aria-current="page">לרבנים</a><a href="/kodesh/taarichim/">מחשבון תאריכים</a><a href="/kodesh/mohalim/">למוהלים</a><a href="/kelim/tamlul/">תמלול</a><a href="/kelim/">כל הכלים</a></nav>
     <a class="hk-sbtn no-print" href="#hk-search" role="button" aria-label="חיפוש כלי" aria-controls="hk-q">🔍</a>
+    <button class="hk-abtn no-print" type="button" aria-label="התאמות נגישות: גודל טקסט וניגודיות" aria-haspopup="dialog" aria-expanded="false" data-a11y><span aria-hidden="true">Aא</span></button>
   </div>
 </header>
 <div id="hk-search" class="no-print"></div>
@@ -245,14 +247,14 @@
   <div class="dom"><div class="rc" data-slot="sib"><a href="/kodesh/shema-israel/">שמע ישראל – קריאת שמע המלאה</a><span>שמע ישראל ה' אלקינו ה' אחד: קריאת שמע המלאה בניקוד ובאות גדולה – שמע, ואהבת, והיה אם שמוע…</span></div><div class="rc" data-slot="sib"><a href="/kodesh/sheva-brachot/">שבע ברכות</a><span>שבע ברכות מנוקדות ובאות גדולה בשני נוסחים, עם שדות שמות לחלוקת הברכות בין המברכים, שליחה…</span></div><div class="rc" data-slot="rel"><a href="/kodesh/chayal/">תפילת הדרך להדפסה לחיילים: דף בגודל כיס</a><span>תפילת הדרך להדפסה לחיילים: דף לחייל בגודל כיס, עם ברכת הגומל וקריאת שמע על המיטה. ארבעה עותקים…</span></div><div class="rc" data-slot="rel"><a href="/kodesh/sipurim/">סיפורים לילדים לפני השינה, בהמשכים</a><span>סיפורים לילדים לפני השינה: סיפורים קצרים על שבת, חנוכה, ט"ו בשבט, חסד, תודה וסליחה, בסרטונים…</span></div><div class="rc" data-slot="top"><a href="/kodesh/tehillim/">סיום תהילים בקישור</a><span>סיום תהילים בקישור: פותחים סיום לעילוי נשמה, לרפואה או להצלחה, שולחים בווטסאפ, וכל אחד לוקח…</span></div><div class="rc" data-slot="new"><a href="/kodesh/kaddish/">קדיש יתום</a><span class="badge">חדש</span><span>קדיש יתום מנוקד ובאות גדולה, עם תעתיק לאותיות לטיניות, מקרא למה שהקהל עונה, הדפסה וקישור…</span></div></div>
   <p class="rel-all"><a class="gold" href="/kodesh/">לכל הכלים בנושא ←</a></p>
 </section>
-<style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/kodesh/shema-israel/">שמע ישראל – קריאת שמע המלאה</a></li><li><a href="/kodesh/sheva-brachot/">שבע ברכות</a></li><li><a href="/kodesh/shiur/">עיצוב פלייר לשיעור</a></li><li><a href="/kodesh/shlichei-tzibur/mi-sheberach/">מי שברך נוסח מרוקאי</a></li><li><a href="/kodesh/shlichei-tzibur/pticha-heichal-shabbat/">פתיחת ההיכל בשבת בריך שמיה</a></li><li><a href="/kodesh/shlichei-tzibur/shabbat-mevarchim/">שבת מברכים תפילה</a></li><li><a href="/kodesh/shlichei-tzibur/shabbat-shacharit/">תפילת שחרית של שבת נוסח מרוקו</a></li><li><a href="/kodesh/shlichei-tzibur/shani-vachamishi/">קריאת התורה שני וחמישי נוסח מרוקו</a></li><li><a href="/kodesh/shlichei-tzibur/simchat-shabbat-chatan/">שבת חתן תפילה</a></li><li><a href="/kodesh/shut/">שו"ת לפרסום: שאלה ותשובה כתמונה</a></li></ul></nav>
+<nav class="tnav no-print" aria-label="ניווט בין כלים בתחום תפילה וברכות"><a class="tn-prev" href="/kodesh/brachot/" rel="prev"><small>הכלי הקודם בתפילה וברכות</small><b>ברכות לכל אירוע</b></a><a class="tn-next" href="/kodesh/dapei-tefila/" rel="next"><small>הכלי הבא בתפילה וברכות</small><b>דפי תפילה לאירוע</b></a></nav><style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/kodesh/shema-israel/">שמע ישראל – קריאת שמע המלאה</a></li><li><a href="/kodesh/sheva-brachot/">שבע ברכות</a></li><li><a href="/kodesh/shiur/">עיצוב פלייר לשיעור</a></li><li><a href="/kodesh/shlichei-tzibur/mi-sheberach/">מי שברך נוסח מרוקאי</a></li><li><a href="/kodesh/shlichei-tzibur/pticha-heichal-shabbat/">פתיחת ההיכל בשבת בריך שמיה</a></li><li><a href="/kodesh/shlichei-tzibur/shabbat-mevarchim/">שבת מברכים תפילה</a></li><li><a href="/kodesh/shlichei-tzibur/shabbat-shacharit/">תפילת שחרית של שבת נוסח מרוקו</a></li><li><a href="/kodesh/shlichei-tzibur/shani-vachamishi/">קריאת התורה שני וחמישי נוסח מרוקו</a></li><li><a href="/kodesh/shlichei-tzibur/simchat-shabbat-chatan/">שבת חתן תפילה</a></li><li><a href="/kodesh/shut/">שו"ת לפרסום: שאלה ותשובה כתמונה</a></li></ul></nav>
 <aside class="kurs-band no-print no-app" aria-label="ללמוד לבנות כלים"><p>את הכלי הזה בניתי עם Claude, בלי להיות מתכנת. רוצים לבנות כלי כזה בעצמכם? <a href="/kelim/claude/kurs/?utm_source=tool" data-kurs="band">להכיר את הקורס ←</a></p></aside>
 </main>
 <section class="fb no-print" id="fb" aria-labelledby="fb-h" data-fb>
   <div class="in">
     
     <p class="fb-q" id="fb-h">הכלי עזר לך?</p>
-    <div class="fb-rate"><button class="btn btn-line btn-sm" type="button" data-rate="yes">👍 כן</button><button class="btn btn-line btn-sm" type="button" data-rate="no">👎 לא ממש</button></div>
+    <div class="fb-rate"><button class="btn btn-line btn-sm" type="button" data-rate="yes">👍 כן</button><button class="btn btn-line btn-sm" type="button" data-rate="no">👎 לא ממש</button><button class="btn btn-line btn-sm" type="button" data-fav aria-pressed="false">☆ לשמור במועדפים</button></div>
     <p class="fb-thanks" role="status" hidden></p>
     <p class="fb-share" hidden>מכירים מישהו שזה יעזור לו? <a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" target="_blank" rel="noopener">💬 לשלוח לו את הכלי בווטסאפ</a></p>
     <details class="fb-more">
@@ -305,7 +307,7 @@
   <button class="btn btn-gold btn-sm" type="button" data-install>להתקין</button>
   <button class="x" type="button" data-install-close aria-label="סגירה">×</button>
 </div>
-<script src="/assets/kelim.js?v=ead16d53" defer></script>
+<script src="/assets/kelim.js?v=d1abc14f" defer></script>
 <script src="/assets/kurs.js?v=8db3b1c1" defer></script>
 <script src="/assets/kodesh-ksh.js?v=93d78597" defer></script>
 <script src="/assets/hakraa-daf.js?v=5b6fd0b2" defer></script>
