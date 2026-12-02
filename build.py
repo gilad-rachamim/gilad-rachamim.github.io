@@ -1558,6 +1558,9 @@ for path in sorted(SRC.rglob("*.html")):
         free = [w for w, ok in (("בלי הגבלה", not limited), ("בלי הרשמה", not login)) if ok]
         lead = ("בחינם, " + free[0] + " ו" + free[1] if len(free) == 2 else "בחינם ו" + free[0] if free else "בחינם") + ". "
         og_desc = lead + re.sub(r"^בחינם[,.]?\s*", "", og_desc)
+    # תצוגת ווטסאפ חותכת תיאור ארוך: מקצרים ל-155 תווים בגבול מילה (ה-description של הגוגל לא משתנה)
+    if len(og_desc) > 155:
+        og_desc = og_desc[:155].rsplit(" ", 1)[0].rstrip(" ,.;:-–") + "…"
     rep = {
         "title": short_title(meta["title"]),
         "og_description": og_desc,
