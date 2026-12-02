@@ -1,11 +1,11 @@
-// "לחופה" – משותף לכל דפי /kelim/shiduchim/: פס ההקדשה, קליטת קישור הזמנה (?h=), הצטרפות לרשימת הפתיחה,
+// "קשר לחיים" – משותף לכל דפי /kelim/shiduchim/: פס ההקדשה, קליטת קישור הזמנה (?h=), הצטרפות לרשימת הפתיחה,
 // אזור אישי (פנוי/תפוס, הזמנת חברים, מתנות). שרת: tools/shiduchim-worker. הקוד האישי נשמר ב-localStorage 'sh-me'.
 (function () {
   'use strict';
   var API = 'https://shiduchim.gilad4049.workers.dev';
   try { var o = localStorage.getItem('sh-api'); if (o && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API = o; } catch (e) {}
   var HOME = 'https://hakelim.com/kelim/shiduchim/';
-  var HELP_WA = 'https://wa.me/972584049049?text=' + encodeURIComponent('היי גילעד, הצטרפתי ל"לחופה" ואין לי כרגע את מי להזמין. אשמח לכרטיס המעוצב :)');
+  var HELP_WA = 'https://wa.me/972584049049?text=' + encodeURIComponent('היי גילעד, הצטרפתי ל"קשר לחיים" ואין לי כרגע את מי להזמין. אשמח לכרטיס המעוצב :)');
   function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
   function used(how) { if (window.toolUsed) window.toolUsed('shiduchim', { how: how }); }
@@ -131,7 +131,7 @@
     var gold = j.referrals >= 2;
     $('sh-gold').hidden = !gold; $('sh-nogold').hidden = gold;
     if (gold) set('sh-zahav', '1');
-    var text = 'הצטרפתי ל"לחופה" – שידוכים למי שבאמת רוצה להתחתן, בחינם ובמתנות. מכירים אותי, אז אולי גם לכם מתאים? ' + invite;
+    var text = 'הצטרפתי ל"קשר לחיים" – שידוכים למי שבאמת רוצה להתחתן, בחינם ובמתנות. מכירים אותי, אז אולי גם לכם מתאים? ' + invite;
     $('sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
     $('sh-help').href = HELP_WA;
     $('sh-copy').onclick = function () { copy(text, this, 'הועתק ✓'); used('invite_copy'); ev('share_click'); };
