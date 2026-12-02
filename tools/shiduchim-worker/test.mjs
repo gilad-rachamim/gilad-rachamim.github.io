@@ -12,14 +12,15 @@ const DB = {
     const q = {
       bind(...a) { args = a; return q; },
       async first() { return db.prepare(sql).get(...args) || null; },
+      async all() { return { results: db.prepare(sql).all(...args) }; },
       async run() { db.prepare(sql).run(...args); return {}; },
     };
     return q;
   },
 };
-const env = { DB, SALT: 'test' };
-async function call(path, data, ip = '1.1.1.1', origin = 'https://hakelim.com') {
-  const init = { method: data ? 'POST' : 'GET', headers: { 'CF-Connecting-IP': ip, Origin: origin } };
+const env = { DB, SALT: 'test', ADMIN: 'test-admin-secret-123' };
+async function call(path, data, ip = '1.1.1.1', origin = 'https://hakelim.com', extra = {}) {
+  const init = { method: data ? 'POST' : 'GET', headers: { 'CF-Connecting-IP': ip, Origin: origin, ...extra } };
   if (data) init.body = JSON.stringify(data);
   const r = await worker.fetch(new Request('https://x' + path, init), env);
   return [r.status, await r.json()];
@@ -50,4 +51,20 @@ assert.equal((await call('/join', { ...base, email: 'l11@example.com' }, '2.2.2.
 const hak = { name: 'פלוני בן פלונית', kind: 'zivug', span: 'day', date: '2026-12-10', contact: 'c@example.com' };
 assert.equal((await call('/hakdasha', hak))[1].ok, true);
 assert.equal((await call('/hakdasha', { ...hak, date: '10/12' }))[0], 400);
+// מדידה: אירועים, מקור, /stats מוגן
+assert.equal((await call('/ev', { t: 'bad' }))[0], 400);
+assert.equal((await call('/ev', { t: 'card_built', src: 'Meta|Test!' }, '3.3.3.3'))[1].ok, true);
+await call('/ev', { t: 'meet_first' }, '3.3.3.3');
+const j2 = (await call('/join', { ...base, email: 'src@example.com', gender: 'f', src: 'test' }, '4.4.4.4'))[1];
+await call('/join', { ...base, email: 'src2@example.com', src: 'test', ref: j2.code }, '5.5.5.5');
+assert.equal((await call('/stats'))[0], 401);
+assert.equal((await call('/stats', null, '1.1.1.1', 'https://hakelim.com', { 'X-Admin': 'wrong-secret-xxxx' }))[0], 401);
+const st = (await call('/stats', null, '1.1.1.1', 'https://hakelim.com', { 'X-Admin': 'test-admin-secret-123' }))[1];
+assert.equal(st.ok, true); assert.equal(st.totals.card_built.all, 1); assert.ok(st.totals.join.all >= 2);
+assert.ok(st.totals.invite_join.all >= 1); assert.equal(st.totals.meet_first.today, 1);
+assert.ok(st.bySrc.some((r) => r.src === 'test' && r.type === 'join' && r.n === 2));
+assert.ok(st.bySrc.some((r) => r.src === 'meta|test' && r.type === 'card_built'));
+assert.ok(!JSON.stringify(st).includes('@'));
+for (let i = 0; i < 65; i++) await call('/ev', { t: 'share_click' }, '6.6.6.6');
+assert.ok((await call('/stats', null, '1.1.1.1', 'https://hakelim.com', { 'X-Admin': 'test-admin-secret-123' }))[1].totals.share_click.all <= 60);
 console.log('כל הבדיקות עברו');
