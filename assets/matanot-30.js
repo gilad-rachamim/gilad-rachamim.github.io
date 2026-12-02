@@ -18,22 +18,26 @@
     if (!ol.children.length) Q.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
     $('gift').hidden = false;
     $('form-sec').hidden = true;
-    var c = code(), a = $('m30-wa');
-    if (c) { try { var u = new URL(a.href); u.searchParams.set('text', u.searchParams.get('text') + '\n(קוד: ' + c + ')'); a.href = u.toString(); } catch (e) {} }
     if (focus) { $('gift').scrollIntoView(); $('gift').focus({ preventScroll: true }); }
   }
+  function tagWa(a) {
+    var c = code();
+    if (c && a) { try { var u = new URL(a.href); u.searchParams.set('text', u.searchParams.get('text') + '\n(קוד: ' + c + ')'); a.href = u.toString(); } catch (e) {} }
+  }
+  tagWa($('m30-wa')); tagWa($('m30-wa2'));
   try { if (localStorage.getItem('m30_done') === '1') showGift(false); } catch (e) {}
 
   var f = $('form');
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if ($('m30-honey').value) return;
-    var name = $('m30-name').value.trim(), tel = $('m30-tel').value.trim(), mail = $('m30-mail').value.trim(), er = $('m30-err');
+    var name = $('m30-name').value.trim(), cv = $('m30-contact').value.trim(), er = $('m30-err');
+    var isMail = cv.indexOf('@') > -1, mail = isMail ? cv : '', tel = isMail ? '' : cv;
     var digits = tel.replace(/\D/g, '');
     if (name.length < 2) { er.textContent = 'נא למלא שם פרטי'; $('m30-name').focus(); return; }
-    if (!tel && !mail) { er.textContent = 'נא למלא טלפון או מייל'; $('m30-tel').focus(); return; }
-    if (tel && (digits.length < 9 || digits.length > 13)) { er.textContent = 'מספר הטלפון לא נראה תקין'; $('m30-tel').focus(); return; }
-    if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { er.textContent = 'המייל לא נראה תקין'; $('m30-mail').focus(); return; }
+    if (!cv) { er.textContent = 'נא למלא טלפון או מייל'; $('m30-contact').focus(); return; }
+    if (tel && (digits.length < 9 || digits.length > 13)) { er.textContent = 'מספר הטלפון לא נראה תקין'; $('m30-contact').focus(); return; }
+    if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { er.textContent = 'המייל לא נראה תקין'; $('m30-contact').focus(); return; }
     if (!$('m30-agree').checked) { er.textContent = 'כדי לקבל את המתנה צריך לסמן את תיבת ההסכמה'; $('m30-agree').focus(); return; }
     er.textContent = '';
     var b = $('m30-go'); b.disabled = true; b.textContent = 'שולח…';
@@ -52,13 +56,15 @@
       showGift(true);
     };
     fetch(ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true }).then(done, function () {
-      b.disabled = false; b.textContent = 'לקבל את 30 השאלות';
+      b.disabled = false; b.textContent = 'שלחו לי את 30 השאלות';
       er.textContent = 'השליחה לא הצליחה. בדקו את החיבור ונסו שוב.';
     });
   });
 
   $('m30-print').addEventListener('click', function () { ga('print_click', { page: 'matanot_30' }); window.print(); });
-  $('m30-wa').addEventListener('click', function () { ga('wa_click', { page: 'matanot_30', campaign: q.get('utm_campaign') || '' }); fb('Contact', { content_name: 'matanot_30_sheelot' }); });
+  [['m30-wa', 'after_form'], ['m30-wa2', 'above_fold']].forEach(function (p) {
+    $(p[0]).addEventListener('click', function () { ga('wa_click', { page: 'matanot_30', where: p[1], campaign: q.get('utm_campaign') || '' }); fb('Contact', { content_name: 'matanot_30_sheelot' }); });
+  });
   $('m30-img').addEventListener('click', function () {
     ga('save_image', { page: 'matanot_30' });
     var W = 1080, pad = 70, lh = 58, c = document.createElement('canvas'), x = c.getContext('2d');
