@@ -102,6 +102,7 @@ def strip_page(h, brand, tool_path, tool_slug):
     h = h[:min(cuts)] + h[end:]
     h = re.sub(r"<section class=\"fb no-print\".*?</footer>", "", h, flags=re.S)
     h = re.sub(r"<div class=\"install-bar\".*?</div>\s*", "", h, flags=re.S)
+    h = re.sub(r"<nav class=\"hk-bnav.*?</nav>\s*", "", h, flags=re.S)  # הסרגל התחתון של האתר
     h = re.sub(r"<script>document\.addEventListener\('click',function\(e\)\{var a=e\.target\.closest\('\[data-ft\]'\).*?</script>", "", h, flags=re.S)
     for js in ("hakraa-daf", "search", "discover", "discover2", "helper", "madrich"):
         h = re.sub(r"<script src=\"/assets/%s\.js[^\"]*\" defer></script>\s*" % js, "", h)
