@@ -1,0 +1,258 @@
+{
+ "day": "2026-12-02",
+ "editions": [
+  {
+   "name": "בוקר",
+   "time": "07:00",
+   "at": "2026-12-02T05:00:50.708Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ב כסלו תשפ״ז",
+    "day": "רביעי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "מערכת חורפית משמעותית פוקדת את ישראל עם גשמים חזקים, חשש להצפות ושטפונות ושלג בחרמון. בחברת נתיבי ישראל קראו לציבור להימנע מנסיעות שאינן חיוניות.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/thunderstorms-strong-winds-flood-risk-morning"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1820151/"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/hy5m4mtyml"
+       }
+      ]
+     },
+     {
+      "text": "ראשי גוש השינוי נועדו לקראת השבעת ממשלה, בעוד במפלגות החרדיות מבקשים להמתין לצורך השלמת הסכמות ואישור הרבנים בנושא מתווה הגיוס והערבויות המשפטיות.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1820153/"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/politics/article-1394412"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2776789/"
+       }
+      ]
+     },
+     {
+      "text": "כוחות צה״ל ושב״כ החלו במבצע אכיפה נגד שישה מאחזים בלתי חוקיים באזור עמק שילה, יממה לאחר הצתת הכנסייה באזור בנימין.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/security-forces-operation-shiloh-valley-outposts"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017641-צהל-ושבכ-פתחו-במבצע-בעמק-שילה-נגד-שישה"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/sygxx7ay7l"
+       }
+      ]
+     },
+     {
+      "text": "שר התקשורת שלמה קרעי נאם מעל דוכן הכנסת במשך למעלה מ-12 שעות ברציפות, ובכך שבר את שיא הנאום הארוך בתולדות הכנסת.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/s1bhq7a17x"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/political-news/shlomo-karhi-breaks-knesset-speech-record"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017640-יותר-מ-12-שעות-על-הדוכן-השיא-ההיסטורי-של"
+       }
+      ]
+     },
+     {
+      "text": "איש העסקים והמשקיע האמריקני וורן באפט הלך לעולמו בגיל 96, לאחר שהוביל במשך עשרות שנים את חברת ההשקעות ברקשייר הת׳אוויי.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001512512"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017639-סוף-עידן-בוול-סטריט-וורן-באפט-הלך-לעולמו"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1820137/"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "מרת רחל לבל ע״ה, אישה צעירה כבת 24 ואם לשני ילדים, נהרגה בתאונת דרכים קטלנית בצפון לאחר שנפגעה מרכב.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/fatal-accident-haredi-woman-northern-israel"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746186"
+       }
+      ]
+     },
+     {
+      "text": "הרב מנחם מענדל גלוכובסקי, מבכירי רבני חב״ד, יצא במתקפה נגד אפשרות של שיתוף פעולה פוליטי עם המפלגות הערביות והזהיר כי מדובר בפיקוח נפש.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/pikuach-nefesh-rabbi-slams-reliance-arab-parties"
+       }
+      ]
+     },
+     {
+      "text": "אלפי חסידי סאטמר התכנסו בשכונת קראון הייטס שבברוקלין למעמד מרכזי לציון יום ההצלה כ״א כסלו של האדמו״ר בעל ה'ויואל משה' זצ״ל.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746187"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "דוחות של חברות נדל״ן חושפים גידול בהיקף ביטולי העסקאות מצד רוכשי דירות שאינם מצליחים לעמוד בהתחייבויות התשלום לקבלנים.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565905"
+       }
+      ]
+     },
+     {
+      "text": "קופות הגמל וקרנות הפנסיה סיכמו חודש שלילי בעקבות תנודתיות בשווקים מעבר לים, כאשר פיחות השקל סייע למתן את ירידת החסכונות.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565877"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "צהריים",
+   "time": "13:00",
+   "at": "2026-12-02T11:00:50.880Z",
+   "mode": "titles",
+   "date": {
+    "he": "כ״ב כסלו תשפ״ז",
+    "day": "רביעי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "הפרקליטות ניסתה לחזק את גרסתה – ונתקלה בעדות מהתיק שלה",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1820973/"
+       }
+      ]
+     },
+     {
+      "text": "ברוב של 106 ח״כים: יוסף אלרון נבחר לתפקיד מבקר המדינה",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237948-0/"
+       }
+      ]
+     },
+     {
+      "text": "השופט לשעבר אלרון נבחר לתפקיד מבקר המדינה",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/skak00u6yxg"
+       }
+      ]
+     },
+     {
+      "text": "הונאת הענק בטוטו: גרפו 1.5 מיליון שקל בלי לנחש את תוצאות המשחקים",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/law/article-1394583"
+       }
+      ]
+     },
+     {
+      "text": "אחרי המכה לנתניהו: נבחר מבקר מדינה חדש",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017674-אחרי-המכה-לנתניהו-נבחר-מבקר-מדינה-חדש"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "המפתח לבית לא מותנה בתעודת רוקח / פרוש עונה לאהרן ברק",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/articles-and-opinions/2777201/"
+       }
+      ]
+     },
+     {
+      "text": "מחאה בטבריה: מאות תלמידות חרדיות מפגינות בגשם",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/tiberias-girls-school-protest-closure-order"
+       }
+      ]
+     },
+     {
+      "text": "עם 106 קולות: יוסף אלרון נבחר לתפקיד מבקר המדינה",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746237"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "תנודתיות בבורסת ת״א; מניות האנרגיה הירוקה בולטות לטובה",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565879"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  }
+ ]
+}

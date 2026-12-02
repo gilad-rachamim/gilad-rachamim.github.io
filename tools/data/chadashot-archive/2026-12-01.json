@@ -132,6 +132,286 @@
     ],
     "good": []
    }
+  },
+  {
+   "name": "צהריים",
+   "time": "13:00",
+   "at": "2026-12-01T11:00:50.768Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״א כסלו תשפ״ז",
+    "day": "שלישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "הרבנים הראשיים לישראל פרסמו גילוי דעת חריף וגינו את השחתת הכנסיות, ומסרו כי מדובר בחילול השם שמסכן יהודים בארץ ובעולם.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/r1q1d72k7l"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/chief-rabbis-condemn-church-vandalism"
+       }
+      ]
+     },
+     {
+      "text": "כוחות הביטחון עצרו במבצע חשאי בג׳ילזון שלושה פעילי חמאס מבוקשים. במקביל, צה״ל חיסל מהאוויר את סגן ראש המערך האווירי של ארגון הטרור שפשט לישראל בשבעה באוקטובר.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1818563/"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2775862/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/magav-arrests-hamas-wanted-jalazone"
+       }
+      ]
+     },
+     {
+      "text": "משרד הבריאות שב ומזהיר את הציבור מפני צריכת המוצר המשווק כ״דבש להרזיה״, לאחר שאשפז צעירה נוספת שסבלה מתופעות לבביות ותחושת מחנק בעקבות השימוש בו.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/b1pz7m3ymx"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/health/2776080/"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383963966"
+       }
+      ]
+     },
+     {
+      "text": "ועדת חקירה של האו״ם פרסמה דוח הקובע כי ישראל ביצעה פשעי מלחמה בדרום לבנון, הכוללים עקירת אוכלוסייה ותקיפות נגד אזרחים. בישראל דחו את הממצאים על סף.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/rylzamh1xg"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/world/article-1394150"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237847-0/"
+       }
+      ]
+     },
+     {
+      "text": "לפי דיווח ב-ynet, חברת התעופה אייר אינדיה ואייר קנדה מחדשות את הטיסות לנתב״ג, ובמקביל פליי דובאי חוזרת השבוע לפעילות.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237851-0/"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "גדולי הדור קראו להרבות בסדרי לימוד בישיבות ובכוללים, והדגישו כי לימוד התורה בשבתות החנוכה הוא המגן והשמירה על עם ישראל מכל אויביו.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/j_world/2776021/"
+       }
+      ]
+     },
+     {
+      "text": "תהליך בירור יהדות לצעירה שביקשה להינשא הסתיים באיחוד משפחתי מרגש, לאחר שבירור שוחח בשפה הקווקזית עם סבתה המנותקת וגילה את המסמכים החסרים.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/rabbi-levin-jewish-identity-grandmother-wedding"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746110"
+       }
+      ]
+     },
+     {
+      "text": "בפינת ההלכה היומית בכיכר השבת הובאו פסקי הלכה בנוגע לשאלה מה עדיף בהדלקת חנוכיה בקומה גבוהה, חלון או פתח הבניין.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/hanukkah-candle-lighting-location"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "נתוני הלשכה המרכזית לסטטיסטיקה מראים כי אחד מכל חמישה צעירים בישראל בגילי 18 עד 24 אינו עובד ואינו לומד במסגרת כלשהי.",
+      "sources": [
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383963877"
+       }
+      ]
+     },
+     {
+      "text": "רשת האופנה עונות וג'אמפ צפויה להיכנס להליכי פירוק לאחר שלא נמצא לה רוכש שיציל את פעילותה מחובות.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565680"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "ערב",
+   "time": "20:00",
+   "at": "2026-12-01T18:00:50.805Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״א כסלו תשפ״ז",
+    "day": "שלישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "מערכת חורפי צפויה להיכנס לתוקפה הלילה, עם גשמים עזים, סופות רעמים, ירידה ניכרת בטמפרטורות וחשש להצפות בערי החוף והשפלה, לצד שלג בחרמון.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%AA%D7%97%D7%96%D7%99%D7%AA-%D7%9E%D7%96%D7%92-%D7%94%D7%90%D7%95%D7%95%D7%99%D7%A8/1237886-0/"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017612-גשם-חזק-רוחות-שלג-ושטפונות-תחזית-מזג"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383964000"
+       }
+      ]
+     },
+     {
+      "text": "נשיא ארצות הברית דונלד טראמפ הודיע כי ארצו תספק לטורקיה מטוסי קרב מסוג F-35, לאחר שזו הסכימה לוותר על מערכות ההגנה האווירית הרוסיות.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%9E%D7%93%D7%99%D7%A0%D7%99/1237888-0/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143488"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746152"
+       }
+      ]
+     },
+     {
+      "text": "צה״ל ושב״כ חשפו את היקף הפעילות בחאן יונס, הכולל השמדת כ-60 קילומטרים של מנהרות ואלפי תשתיות טרור, וחיסול בכירים בהם מוחמד דף ומוחמד סינוואר.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/khan-younis-hamas-tunnels-exposed"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/military/article-1394312"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746151"
+       }
+      ]
+     },
+     {
+      "text": "רשות ניירות ערך פרסמה אזהרה דחופה מפני גל הונאות ברשתות החברתיות, שבהן נוכלים מפתים ישראלים להשקיע במניות זרות וגונבים מאות אלפי שקלים.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2776699/"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565896"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/economy/securities-authority-warning-stock-pumping-scam"
+       }
+      ]
+     },
+     {
+      "text": "הסנאטור צ'אק שומר נבחר להמשיך להנהיג את סיעת הדמוקרטים בסנאט, לאחר שגבר על יריבו מהאגף הפרוגרסיבי בהצבעה חשאית.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/news/schumer-wins-senate-democratic-leader-vote"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017613-רשמית-הסנאטור-היהודי-נבחר-כמנהיג"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/syyd6v2jmg"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "הראשון לציון והרב הראשי לשעבר, הגאון רבי יצחק יוסף, פרסם פסק הלכה חריג שבו קבע כי למציתי הכנסיות יש דין רודף.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/chief-rabbi-yosef-harsh-letter-din-rodef"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1237878-0/"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383964030"
+       }
+      ]
+     },
+     {
+      "text": "חבר הכנסת יהודה וייספיש נשא את נאום הבכורה שלו במליאה, ותקף בחריפות את מעצרי בני הישיבות ואת הפסקת התקצוב למודות התורה.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/new-mk-delivers-fiery-maiden-speech"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "משרד האוצר האריך בחודשיים נוספים את הפיילוט המאפשר לבעלי עסקים שרכושם נפגע מסחיטת דמי חסות לקבל פיצוי מקרן מס רכוש.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565910"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
   }
  ]
 }
