@@ -140,6 +140,22 @@ META_PIXEL_ID = "4627297074222937"
 PIXEL = "" if not META_PIXEL_ID else f"""<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{META_PIXEL_ID}');fbq('track','PageView');document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*="payhip.com"]');if(a&&window.fbq)fbq('track','InitiateCheckout');}});</script>
 """
 MT_TEST = "<script>try{var mtq=new URLSearchParams(location.search).get('mt_test');if(mtq==='1')localStorage.setItem('mt_notrack','1');if(mtq==='0')localStorage.removeItem('mt_notrack');if(localStorage.getItem('mt_notrack')==='1'){window._mtq=[];window.fbq=window._fbq=function(){window._mtq.push([].slice.call(arguments))};}}catch(e){}</script>"
+def guest_clean(h):
+    """מסיר מדף אורח את כל מעטפת האתר; נשאר רק תוכן הדף וסקריפטי הדף עצמו."""
+    h = re.sub(r'<a class="skip" href="#main">.*?</a>\s*', "", h, flags=re.S)
+    h = re.sub(r'<header class="topbar">.*?</header>\s*', "", h, flags=re.S)
+    h = re.sub(r'<div id="hk-search"[^>]*></div>\s*', "", h)
+    h = re.sub(r'<section class="fb no-print".*?</footer>\s*', "", h, flags=re.S)
+    h = re.sub(r"<script>document\.addEventListener\('click',function\(e\)\{var a=e\.target\.closest\('\[data-ft\]'\).*?</script>\s*", "", h, flags=re.S)
+    h = re.sub(r'<nav class="hk-bnav.*?</nav>\s*', "", h, flags=re.S)
+    h = re.sub(r'<div class="install-bar".*?</div>\s*', "", h, flags=re.S)
+    h = re.sub(r'<script src="/assets/(kelim|kurs|hakraa-daf|search|discover|discover2|news-bar|helper|kishur)\.js[^"]*" defer></script>\s*', "", h)
+    h = re.sub(r'<link rel="stylesheet" href="/assets/search\.css[^"]*">', "", h)
+    h = re.sub(r'<link rel="manifest"[^>]*>', "", h)
+    h = re.sub(r'<link rel="expect" href="#hk-search"[^>]*>\s*', "", h)
+    return h
+
+
 def pixel_for(meta, url_path):
     # 24.11.2026: דפי מתנה קצרים (/matana/) – Lead נשלח מ-assets/matana.js בשליחת הטופס ובלחיצה על ווטסאפ
     if url_path.startswith(("/matana/", "/kelim/matanot/")):
@@ -1535,7 +1551,7 @@ for path in sorted(SRC.rglob("*.html")):
     html = LAYOUT_MATANA if meta.get("bare") else (LAYOUT_KELIM if site else LAYOUT)
     # סקריפט קטן שמשנה את ראש הדף נכתב בתוך הדף, כדי שלא יגיע באיחור וידחוף את התוכן
     content = re.sub(r"<!--inline-js:([\w.-]+)-->", lambda m: "<script>" + (ROOT / "assets" / m[1]).read_text(encoding="utf-8") + "</script>", content)
-    content += "" if meta.get("bare") else seo_related(url_path) + (tool_nav(url_path) if site else "")
+    content += "" if (meta.get("bare") or meta.get("guest")) else seo_related(url_path) + (tool_nav(url_path) if site else "")
     dv_blk, dv_ld = demo_block(meta, url) if site else ("", "")
     content = insert_demo(content, dv_blk)
     mdr_blk, mdr_ld, mdr_head = madrich_block(meta, url) if site else ("", "", "")
@@ -1543,7 +1559,7 @@ for path in sorted(SRC.rglob("*.html")):
     content, mdr_list = madrich_hub(content)
     content, yv_ld, yv_head = (video_block(meta, url, content, [MADRICHIM[meta["tool"]]["youtube"]] if mdr_blk else []) if site or "<!--video-->" in content
                                 else (content.replace("<!--video-->", ""), "", ""))
-    content += related_block(meta, url)
+    content += "" if meta.get("guest") else related_block(meta, url)
     og_own = "og/" + url_path.strip("/").replace("/", "-") + ".jpg"
     og_default = og_own + "?v=4" if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
     # דפי המתנה (29.11.2026): הקישור נשלח בווטסאפ, ולכן צריך תמונת שיתוף של מיזם הכלים (חוץ מדפי המוהל)
@@ -1601,8 +1617,8 @@ for path in sorted(SRC.rglob("*.html")):
             "nav": "".join(f'<a href="{h}"' + (' aria-current="page"' if meta.get("nav") == k else "") + f'>{l}</a>' for k, h, l in site["nav"]),
             "tool": meta.get("tool", ""),
             "shipurim": shipurim_line(meta.get("tool", "")),
-            "chesed": news_bar(url_path) + chesed_band(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw)),
-            "kurs": kurs_band(url_path, meta),
+            "chesed": "" if meta.get("guest") else news_bar(url_path) + chesed_band(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw)),
+            "kurs": "" if meta.get("guest") else kurs_band(url_path, meta),
             "fb_note": fb_note(meta.get("tool", "")),
             "lead_endpoint": LEAD_ENDPOINT,
             "site_css": "".join(f'<link rel="stylesheet" href="{c}">' for c in site.get("css", [])),
@@ -1614,6 +1630,8 @@ for path in sorted(SRC.rglob("*.html")):
             site_pages[key].append(url_path)
     for k, v in rep.items():
         html = html.replace("{{" + k + "}}", v)
+    if meta.get("guest"):  # דף אורח של אירוע (נשלח בווטסאפ): נקי לגמרי, בלי מעטפת האתר, עוזר, חיפוש, נגישות צפה או סרגל תחתון
+        html = guest_clean(html)
     if url_path in HUB_INLINE:  # הסקריפט כבר מוטמע בראש התוכן: לא טוענים אותו פעם שנייה
         html = html.replace('<script src="/assets/discover.js" defer></script>', "")
     for key in ["yerushalaim", "sipur", "hachana", "moed", "madrich", "kartis"]:
