@@ -443,6 +443,7 @@ def mohel_site_lang(html, meta, lang, url):
         return f'<a href="{h}"{cur}>{label}{mark}</a>'
     html = html.replace('<meta property="og:site_name" content="גילעד רחמים המוהל">', f'<meta property="og:site_name" content="{f["site"]}">', 1)
     html = re.sub(r'(<a class="brand"[^>]*>.*?<b>)[^<]*(</b>)', lambda m: m.group(1) + f["brand"] + m.group(2), html, count=1, flags=re.S)
+    html = html.replace('aria-label="גילעד רחמים המוהל"', 'aria-label="' + f["brand"] + '"', 1)
     langs = "".join(f'<a href="{alt[l]}" hreflang="{l}" lang="{l}"' + (' aria-current="true"' if l == lang else "") + f'>{n}</a>'
                     for l, n in (("he", "עברית"), ("en", "English"), ("ru", "Русский")) if l in alt)
     top = "".join(a(s, t, ' aria-current="page"' if meta.get("nav") == s else "") for s, t in f["top"])
@@ -515,6 +516,7 @@ def lang_page(html, meta, url):
                f'<a href="{wa}" rel="noopener">{f["write"]}</a>{langs}</nav>')
     html = re.sub(r'<nav class="topnav" aria-label="[^"]*">.*?</nav>', lambda m: nav, html, count=1, flags=re.S)
     html = re.sub(r'(<a class="brand"[^>]*>.*?<b>)[^<]*(</b>)', lambda m: m.group(1) + f["brand"] + m.group(2), html, count=1, flags=re.S)
+    html = html.replace('aria-label="גילעד רחמים המוהל"', 'aria-label="' + f["brand"] + '"', 1)
     html = re.sub(r'<a class="brand-sub"[^>]*>[^<]*</a>', "", html, count=1)
     html = html.replace('aria-label="לדף הראשי של מיזם הכלים"', 'aria-label="' + f["brand_label"] + '"', 1)
     html = html.replace('aria-label="חיפוש כלי"', 'aria-label="' + f["search_label"] + '"', 1)
