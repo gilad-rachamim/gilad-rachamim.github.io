@@ -35,7 +35,7 @@ LAYOUT_KELIM = (ROOT / "src" / "layout-kelim.html").read_text(encoding="utf-8")
 LAYOUT_MATANA = (ROOT / "src" / "layout-matana.html").read_text(encoding="utf-8")
 SITES = {
     "kelim": {
-        "name": "הכלים של גילעד רחמים", "brand": "מיזם הכלים של גילעד רחמים", "short": "הכלים", "home": "/kelim/", "theme": "#0f1d1c",
+        "name": "הכלים של גילעד רחמים", "brand": "מיזם הכלים של גילעד רחמים", "short": "הכלים", "home": "/kelim/", "theme": "#ffffff",
         "og": "og-kelim.jpg?v=4", "icon": "kelim",
         "desc": "כלים פשוטים, בחינם, לכל מי שצריך הנגשה",
         "nav": [("tchumim", "/kelim/#tchumim", "התחומים"), ("tamlul", "/kelim/tamlul/", "תמלול"),
@@ -43,7 +43,7 @@ SITES = {
                 ("litmoch", "/kelim/#litmoch", "לתמוך"), ("mi", "/kelim/#mi", "מי אני")],
     },
     "kodesh": {
-        "name": "כלי קודש", "short": "כלי קודש", "home": "/kodesh/", "theme": "#0e1628",
+        "name": "כלי קודש", "short": "כלי קודש", "home": "/kodesh/", "theme": "#ffffff",
         "og": "og-kodesh.jpg?v=4", "icon": "kodesh",
         "desc": "כלים דיגיטליים לאנשי קודש, בחינם",
         "nav": [("rabanim", "/kodesh/#rabanim", "לרבנים"), ("taarichim", "/kodesh/taarichim/", "מחשבון תאריכים"),
@@ -53,7 +53,7 @@ SITES = {
     # נפש ויום-יום: כלים להלומי קרב, לחרדה ולימים קשים, ולמשפחה שסביבם. כאן לא מרוויחים, תרומה בלבד.
     # כל הכלים עובדים גם בלי אינטרנט (sw.js שומר את כל הדפים), והנתונים נשארים בטלפון (localStorage).
     "nefesh": {
-        "name": "נפש ויום-יום", "short": "נפש ויום-יום", "home": "/nefesh/", "theme": "#1b1a24",
+        "name": "נפש ויום-יום", "short": "נפש ויום-יום", "home": "/nefesh/", "theme": "#ffffff",
         "og": "og-nefesh.jpg", "icon": "nefesh",
         "desc": "כלים שקטים לימים קשים: להלומי קרב, לחרדה, ולמשפחה שסביבם. בחינם.",
         "css": ["/assets/nefesh.css"], "js": ["/assets/nefesh.js"],
@@ -63,7 +63,7 @@ SITES = {
     },
     # כלים לעסק קטן: תפריט דיגיטלי עם QR, מודעת מבצע, QR מעוצב וצ'ק-ליסט לפתיחת עסק. הכול בטלפון, בלי שרת.
     "esek": {
-        "name": "כלים לעסק קטן", "short": "כלים לעסק", "home": "/esek/", "theme": "#1c1712",
+        "name": "כלים לעסק קטן", "short": "כלים לעסק", "home": "/esek/", "theme": "#ffffff",
         "og": "og-esek.jpg?v=4", "icon": "esek",
         "desc": "כלים חינמיים לעסק קטן: תפריט בקישור ו-QR, מודעת מבצע, QR מעוצב וצ'ק-ליסט לפתיחת עסק",
         "css": ["/assets/esek.css"],
@@ -73,7 +73,7 @@ SITES = {
     # משפחה ובית: קניות, תורנויות, שבת ואורחים, מי מביא מה. בלי שרת: הנתונים בטלפון (localStorage),
     # ושיתוף עם אחרים דרך ווטסאפ וקישור שמכיל את המצב (#d=...).
     "bait": {
-        "name": "כלים למשפחה ולבית", "short": "משפחה ובית", "home": "/bait/", "theme": "#1f1915",
+        "name": "כלים למשפחה ולבית", "short": "משפחה ובית", "home": "/bait/", "theme": "#ffffff",
         "og": "og-bait.jpg?v=4", "icon": "bait",
         "desc": "קניות, תורנויות, שבת ואורחים ומי מביא מה. בחינם, בלי הרשמה.",
         "css": ["/assets/bait.css"], "js": ["/assets/bait.js"],
@@ -83,7 +83,7 @@ SITES = {
     },
     # כלים לכסף: מחשבונים בלבד, לא ייעוץ. הכול בטלפון (localStorage), בלי שרת.
     "kesef": {
-        "name": "כלים לכסף", "short": "כלים לכסף", "home": "/kesef/", "theme": "#11201a",
+        "name": "כלים לכסף", "short": "כלים לכסף", "home": "/kesef/", "theme": "#ffffff",
         "og": "og-kesef.jpg?v=4", "icon": "kesef",
         "desc": "מחשבונים פשוטים לכסף של הבית: תקציב, הלוואה, מנויים וחיסכון עם הילדים. בחינם.",
         "css": ["/assets/kesef.css"], "js": ["/assets/kesef.js"],
@@ -93,7 +93,7 @@ SITES = {
     },
     # כלים ללימודים: כרטיסיות חזרה, מתכנן למבחן, טיימר למידה, לימוד יומי לסיום. הכול בטלפון (localStorage), בלי שרת.
     "limudim": {
-        "name": "כלים ללימודים", "short": "כלים ללימודים", "home": "/limudim/", "theme": "#141c2b",
+        "name": "כלים ללימודים", "short": "כלים ללימודים", "home": "/limudim/", "theme": "#ffffff",
         "og": "og-limudim.jpg?v=4", "icon": "limudim",
         "desc": "כלים פשוטים ללמידה: כרטיסיות חזרה, תוכנית למבחן, טיימר, ולימוד יומי לסיום התנ״ך והמשנה. בחינם.",
         "css": ["/assets/limudim.css"], "js": ["/assets/limudim.js"],
@@ -348,7 +348,7 @@ def shipurim_list():
 # ---------- קידום בגוגל: לכל כלי "תעודת זהות" (schema), בלוק "עוד כלים בחינם", ותמונת שיתוף משלו ----------
 # INDEX = כל דפי תתי-האתרים שפתוחים לגוגל. דף "מרכז" (hub) = בית של תת-אתר או דף שיש מתחתיו 3 דפים ומעלה.
 # דף שלא רוצים בו את הבלוק: "no_rel": true ב-meta. תמונות השיתוף נוצרות ב-tools/og_images.py אל assets/og/.
-SEO_SKIP = {"pratiut", "privacy", "shipurim", "hitkadmut", "negishut"}
+SEO_SKIP = {"pratiut", "privacy", "shipurim", "hitkadmut", "negishut", "sheli"}
 SEO_AUTHOR = {"@type": "Person", "name": "גילעד רחמים אביעד", "url": BASE + "/kelim/#mi"}
 # דפים בשפה אחרת (22.11.2026, גיור באנגלית וברוסית): "lang": "en"/"ru" ב-meta -> <html lang dir=ltr>, התוכן בשפה,
 # המסגרת של האתר (תפריט, משוב, תחתית) נשארת בעברית ומסומנת lang=he dir=rtl. "alt": {"he": ..., "en": ..., "ru": ...} -> hreflang.
@@ -1274,6 +1274,32 @@ def tool_count():
         if u.startswith(TEXT_TOOLS) or has_ui("src/pages" + u + "index.html"):
             seen.add(re.sub(r"^(/kelim/herayon/)shavua-\d+/$", r"\1", u))
     return len(seen)
+def tool_perks(html, url_path, meta, site):
+    """דף כלי נקי: תגית תחום, שלושת היתרונות וכפתור מועדפים מתחת לכותרת (בבנייה, כדי שלא תהיה קפיצה)"""
+    if (not site or site == "kelim" and url_path == "/kelim/") or meta.get("lang") or meta.get("bare") or meta.get("noindex") or seo_is_hub(url_path):
+        return html
+    if "<main" not in html or "k-perks" in html or 'data-tool$="_home"' in html or str(meta.get("tool", "")).endswith("_home"):
+        return html
+    if url_path.rstrip("/").rsplit("/", 1)[-1] in SEO_SKIP or url_path.startswith(("/nefesh/rega/", "/kelim/pratiut", "/kelim/negishut")):
+        return html
+    i = html.find("<main")
+    j = html.find("</h1>", i)
+    if j < 0:
+        return html
+    login = "gsi/client" in html or "accounts.google.com" in html
+    perks = "בחינם · בלי פרסומות" + ("" if login else " · בלי הרשמה")
+    tag = SITES[site].get("short") or SITES[site]["name"]
+    bar = ('<p class="k-perks no-print"><a class="k-tag" href="%s">%s</a><span class="k-pk">✓ %s</span>'
+           '<button class="k-favtop" type="button" data-fav aria-pressed="false">☆ לשמור במועדפים</button></p>') % (SITES[site]["home"], tag, perks)
+    return html[:j + 5] + bar + html[j + 5:]
+def dom_counts(html):
+    """מספר כלים אמיתי מהקטלוג בכל כרטיס תחום בדף הבית (רק כשיש לפחות 2)"""
+    tools = [x["u"] for x in catalog()[1] if x["ty"] == "tool" and x["l"] == "he" and not x["sf"]]
+    def rep(m):
+        href = m.group(1)
+        n = sum(1 for u in tools if u.startswith(href) and u != href)
+        return m.group(0) + ('<span class="dom-n">%d כלים</span>' % n if n >= 2 else "")
+    return re.sub(r'<a href="(/[^"]+)"(?![^>]*hreflang)[^>]*><span class="badge[^"]*">[^<]*</span>', rep, html)
 def katalog_fill(html):
     cat = catalog()[1]
     tools = [x for x in cat if x["ty"] == "tool" and x["l"] == "he" and not x["sf"] and x["u"] != "/kelim/katalog/"]
@@ -1532,7 +1558,7 @@ for path in sorted(SRC.rglob("*.html")):
         "og_image": meta.get("og_image", og_default),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
         "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
-        "body_class": meta.get("body_class", ""),
+        "body_class": (meta.get("body_class", "") + (" is-hub" if seo_is_hub(url_path) else "")).strip(),
         "sprite": SPRITE,
         "wa": WA,
         "crumbs": crumbs_html(meta.get("crumbs"), root),
@@ -1588,6 +1614,9 @@ for path in sorted(SRC.rglob("*.html")):
         html = lang_page(html, meta, url)
     elif url_path.startswith("/kodesh/giur/") and '<section class="fb no-print"' in html:
         html = html.replace('<section class="fb no-print"', giur_cta("he", url_path) + '<section class="fb no-print"', 1)
+    html = tool_perks(html, url_path, meta, meta.get("site"))
+    if url_path == "/kelim/":
+        html = dom_counts(html)
     if "<!--KATALOG-" in html:
         html = katalog_fill(html)
     html = version_assets(html)

@@ -6,7 +6,7 @@
 .s1-ghost{border:1px solid var(--gold);color:var(--cream);background:transparent;min-height:44px}
 .s1-box .s1-small{font-size:.92rem}
 .tk-meter{height:.55rem;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin:.2rem 0 .6rem}
-.tk-meter i{display:block;height:100%;width:0;background:var(--gold)}
+.tk-meter i{display:block;height:100%;width:0;background:var(--cta)}
 .s1-box #tk-status{font-weight:700;font-size:1.12rem}
 .tk-done{font:inherit;font-size:1rem;min-height:44px;padding:.45rem 1rem;border-radius:10px;border:1px solid #7a5a12;background:transparent;color:#5f450b;cursor:pointer}
 .tk-done[aria-pressed=true]{background:#2f6b3a;border-color:#2f6b3a;color:#fff}

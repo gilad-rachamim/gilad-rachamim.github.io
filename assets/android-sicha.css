@@ -29,7 +29,7 @@
 .ys-e header{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline}
 .ys-e header b{color:var(--cream);font-size:1.05rem}
 .ys-d{font-size:.9rem;opacity:.8}
-.ys-open{font-size:.85rem;background:var(--gold);color:var(--ink);border-radius:999px;padding:.05rem .6rem}
+.ys-open{font-size:.85rem;background:var(--cta);color:var(--ink);border-radius:999px;padding:.05rem .6rem}
 .ys-tags span{display:inline-block;font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:0 .55rem;margin:.1rem 0}
 .ys-sum,.ys-tasks{margin:.4rem 0;padding-inline-start:1.2rem;line-height:1.7}
 .ys-tasks{list-style:none;padding:0}

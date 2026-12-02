@@ -1,10 +1,10 @@
 /* חידון חזרה לגרים – /kodesh/giur/shut/chidon/ */
-.ch-app{border:1px solid var(--line);border-radius:16px;background:var(--ink-2);padding:1rem 1.1rem;margin:1.2rem 0}
+.ch-app{border:1px solid var(--line);border-radius:16px;background:var(--bg-2);padding:1rem 1.1rem;margin:1.2rem 0}
 .ch-lead{color:var(--cream);font-weight:700;margin:.8rem 0 .3rem}
 .ch-start{min-height:52px;font-size:1.15rem;padding:.6rem 1.6rem}
 .ch-top{display:flex;justify-content:space-between;gap:.6rem;color:var(--muted);font-size:.95rem}
 .ch-bar{height:8px;border-radius:99px;background:var(--line);margin:.4rem 0 .8rem;overflow:hidden}
-#ch-fill{height:100%;width:0;background:var(--gold);transition:width .25s}
+#ch-fill{height:100%;width:0;background:var(--cta);transition:width .25s}
 .ch-stage{color:var(--muted);margin:.2rem 0}
 .ch-q{color:var(--cream);font-size:1.3rem;line-height:1.6;margin:.4rem 0 1rem;outline-offset:4px}
 .ch-ans{border:2px solid var(--gold);border-radius:14px;background:rgba(212,176,98,.08);padding:.4rem 1rem 1rem;margin:.4rem 0 1rem;outline-offset:3px}

@@ -24,7 +24,7 @@
 .kz-stat,.kz-edit{margin-top:.9rem}
 .kz-count{color:var(--cream);font-weight:600;text-align:center}
 .kz-chart{display:flex;align-items:flex-end;gap:2px;height:5.5rem;margin-top:.5rem;direction:ltr}
-.kz-chart i{flex:1;background:var(--gold);border-radius:2px 2px 0 0;min-height:2px}
+.kz-chart i{flex:1;background:var(--cta);border-radius:2px 2px 0 0;min-height:2px}
 .kz-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin:.2rem 0 0;direction:ltr}
 .kz-table-wrap{overflow-x:auto;margin-top:1rem}
 .kz-table{width:100%;border-collapse:collapse;font-size:.95rem}

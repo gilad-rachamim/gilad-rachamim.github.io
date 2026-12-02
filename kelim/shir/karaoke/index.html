@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://hakelim.com/assets/og/kelim-shir-karaoke.jpg?v=4">
 <meta property="og:url" content="https://hakelim.com/kelim/shir/karaoke/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f1d1c">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-kelim-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,9 +27,9 @@
 <link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
 <link rel="expect" href="#hk-search" blocking="render">
 <link rel="stylesheet" href="/assets/site.css?v=ca47a812">
-<link rel="stylesheet" href="/assets/search.css?v=1be95436">
-<link rel="stylesheet" href="/assets/kelim.css?v=760437c4">
-<script>(function(){try{var r=document.documentElement,a=JSON.parse(localStorage.getItem("hk-a11y")||"{}");if(a.fs)r.setAttribute("data-fs",a.fs);if(a.ul)r.classList.add("a-ul");if(a.hc)r.classList.add("a-hc");if(a.rm)r.classList.add("a-rm");if((JSON.parse(localStorage.getItem("hk-recent")||"[]")).length)r.classList.add("has-rc");if((JSON.parse(localStorage.getItem("hk-fav")||"[]")).length)r.classList.add("has-fav");}catch(e){}})();</script>
+<link rel="stylesheet" href="/assets/search.css?v=33d98c9d">
+<link rel="stylesheet" href="/assets/kelim.css?v=9975128d">
+<script>(function(){try{var r=document.documentElement,a=JSON.parse(localStorage.getItem("hk-a11y")||"{}");if(a.fs)r.setAttribute("data-fs",a.fs);if(a.ul)r.classList.add("a-ul");if(a.hc)r.classList.add("a-hc");if(a.rm)r.classList.add("a-rm");if(a.theme==="dark"||(a.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))r.setAttribute("data-theme","dark");if((JSON.parse(localStorage.getItem("hk-recent")||"[]")).length)r.classList.add("has-rc");if((JSON.parse(localStorage.getItem("hk-fav")||"[]")).length)r.classList.add("has-fav");}catch(e){}})();</script>
 <!-- באפליקציית Google Play (TWA): בלי תרומות, בלי קישורי תמיכה ובלי "שותפות במיזם" בתשלום (Play Billing). טקסט שמזכיר שותפות: class="no-app" -->
 <script>(function(){var k="kelim-in-app";try{if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)sessionStorage.setItem(k,"1");if(sessionStorage.getItem(k)==="1")document.documentElement.classList.add("in-app");}catch(e){if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)document.documentElement.classList.add("in-app");}})();</script>
 <script>(function(){var k="kelim-in-app",r=document.referrer||"";try{if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r)){sessionStorage.setItem(k,"1");document.documentElement.classList.add("in-app");}}catch(e){if(/^android-app:\/\/com\.hakelim\.(shabat|birkon|tahara)/.test(r))document.documentElement.classList.add("in-app");}})();</script>
@@ -46,7 +46,7 @@
 .ko-cap{text-align:center;color:var(--muted);font-size:.85rem;margin-top:.5rem}
 .ko-steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:.7rem}
 .ko-steps li{counter-increment:s;display:flex;gap:.8rem;align-items:flex-start;color:var(--body);font-size:1.05rem}
-.ko-steps li::before{content:counter(s);flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}
+.ko-steps li::before{content:counter(s);flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--cta,var(--gold));color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}
 .ko-sec p{color:var(--body);margin-bottom:.8rem;font-size:1.05rem}
 .ko-cmp{width:100%;border-collapse:collapse;margin:.4rem 0 .8rem;font-size:.98rem}.ko-cmp th,.ko-cmp td{border:1px solid var(--line,#333);padding:.5rem .6rem;text-align:right;color:var(--body);vertical-align:top}.ko-cmp th{color:var(--gold)}
 .ko-end{text-align:center}
@@ -56,7 +56,7 @@
 .ko-why .ko-star{border-right-width:6px;background:rgba(201,162,39,.10)}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "יש קריוקי ביוטיוב, אז למה צריך את הבוט?", "acceptedAnswer": {"@type": "Answer", "text": "ביוטיוב יש קריוקי רק לשירים שמישהו כבר הכין, ורק בלי הזמר בכלל. בבוט יש גם גרסה עם הזמר בשקט ברקע, שעוזרת להיכנס למנגינה ולא ללכת לאיבוד. הבוט מכין קריוקי לכל שיר, גם לשיר שאין לו קריוקי ביוטיוב, אפשר לתקן מילה לא נכונה, ואין פרסומות באמצע השיר."}}, {"@type": "Question", "name": "זה באמת קריוקי בחינם?", "acceptedAnswer": {"@type": "Answer", "text": "כן. עד 5 שירים חדשים ביום בחינם, ושירים שכבר נמצאים במאגר של הבוט מגיעים בלי הגבלה. בלי פרסומות ובלי הרשמה. צריך רק טלגרם."}}, {"@type": "Question", "name": "איך מבקשים שיר?", "acceptedAnswer": {"@type": "Answer", "text": "פותחים את הבוט בטלגרם ושולחים שם של שיר, או קישור מיוטיוב. אחרי כמה דקות חוזר סרטון קריוקי: המוזיקה בלי הקול של הזמר, והמילים על המסך."}}, {"@type": "Question", "name": "מה עושים אם מילה יצאה לא נכונה?", "acceptedAnswer": {"@type": "Answer", "text": "מתחת לכל סרטון יש כפתור \"תיקון מילים\". מתקנים, ומקבלים סרטון מתוקן. התיקון בחינם ולא נספר כשיר."}}, {"@type": "Question", "name": "קשה לי לשיר לבד, יש עזרה?", "acceptedAnswer": {"@type": "Answer", "text": "כן. מתחת לכל סרטון יש \"גרסה עם קול הזמר\": אותו שיר, עם הזמר בשקט ברקע, כדי שיהיה קל להיכנס למנגינה. גם זה בחינם."}}, {"@type": "Question", "name": "אילו שירים אפשר לשיר?", "acceptedAnswer": {"@type": "Answer", "text": "כמעט כל שיר שיש לו הקלטה ביוטיוב: שירים ישראליים, מזרחית, שירי ילדים, שירי שבת וחגים, וגם שירים באנגלית ובשפות אחרות. שולחים שם של שיר והבוט מוצא אותו, או שולחים קישור מיוטיוב."}}, {"@type": "Question", "name": "אפשר לשיר קריוקי בטלוויזיה?", "acceptedAnswer": {"@type": "Answer", "text": "כן. הסרטון שחוזר מהבוט הוא קובץ וידאו רגיל. משדרים אותו מהטלפון לטלוויזיה חכמה, או פותחים את טלגרם במחשב שמחובר לטלוויזיה, ושרים על המסך הגדול."}}, {"@type": "Question", "name": "צריך להוריד אפליקציה?", "acceptedAnswer": {"@type": "Answer", "text": "לא צריך אפליקציית קריוקי. צריך רק טלגרם, בטלפון או במחשב. פותחים את הבוט, ושולחים שיר."}}, {"@type": "Question", "name": "מה זה שותפות במיזם?", "acceptedAnswer": {"@type": "Answer", "text": "אחרי 10 שירים הבוט מזמין להיות שותף. השותפות עוזרת לכסות את עלות השרתים, גם לשירים של אחרים, ופותחת את הבוט בלי הגבלה ועם ערב קריוקי. מי שלא רוצה ממשיך לשיר כרגיל, בחינם. אף אחד לא נשאר בלי."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "הכלים של גילעד רחמים", "item": "https://hakelim.com/kelim/"}, {"@type": "ListItem", "position": 2, "name": "השיר שלי", "item": "https://hakelim.com/kelim/shir/"}, {"@type": "ListItem", "position": 3, "name": "קריוקי בטלגרם", "item": "https://hakelim.com/kelim/shir/karaoke/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "קריוקי בחינם בעברית, בטלגרם", "description": "קריוקי בחינם: שולחים לבוט בטלגרם שם של שיר, ומקבלים שירי קריוקי בעברית כסרטון, עם המוזיקה בלי הזמר והמילים על המסך, וגם גרסה עם הזמר בשקט ברקע. בלי הרשמה ובלי פרסומות.", "url": "https://hakelim.com/kelim/shir/karaoke/", "inLanguage": "he", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "גילעד רחמים אביעד", "url": "https://hakelim.com/kelim/#mi"}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "קריוקי שירים חדשים בעברית", "url": "https://hakelim.com/kelim/shir/karaoke/chadashim/"}, {"@type": "ListItem", "position": 2, "name": "ערב קריוקי בבית או באירוע, בחינם", "url": "https://hakelim.com/kelim/shir/karaoke/erev/"}, {"@type": "ListItem", "position": 3, "name": "שירי קריוקי בעברית – 344 שירים מוכנים, בחינם", "url": "https://hakelim.com/kelim/shir/karaoke/shirim/"}]}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "בוט הקריוקי – ככה זה עובד", "description": "סרטון הסבר קצר: איך מבקשים שיר מבוט הקריוקי בטלגרם, מה הבוט כולל (תיקון מילים, גרסה עם קול הזמר, מאגר שירים) ומה מקבלים שותפים במיזם (בלי הגבלה, ערב קריוקי של עד 6 שירים ברצף).", "thumbnailUrl": ["https://hakelim.com/assets/demo/shir_karaoke.jpg"], "contentUrl": "https://hakelim.com/assets/demo/shir_karaoke.mp4", "uploadDate": "2026-11-14T12:00:00+02:00", "duration": "PT50S", "inLanguage": "he", "publisher": {"@type": "Person", "name": "גילעד רחמים", "url": "https://hakelim.com/kelim/"}}</script>
 </head>
-<body class="site-kelim " data-site="kelim" data-tool="shir_karaoke" data-home="/kelim/">
+<body class="site-kelim is-hub" data-site="kelim" data-tool="shir_karaoke" data-home="/kelim/">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <!-- איורי קו בזהב – מצוירים לאתר של גילעד רחמים המוהל. שימוש: <svg class="ic"><use href="/assets/icons.svg#kos"/></svg> -->
   <symbol id="kos" viewBox="0 0 48 48"><path d="M15 6h18c0 11-3 18-9 20-6-2-9-9-9-20Z"/><path d="M17 11c3 1.5 11 1.5 14 0"/><path d="M24 26v12"/><path d="M16 42c2-3 14-3 16 0"/><path d="M16 42h16"/></symbol>
@@ -234,18 +234,24 @@
   <p class="copy">© 2026 גילעד רחמים אביעד · כל הזכויות שמורות. אין להעתיק, לשכפל או לפרסם תוכן, עיצוב או קוד מהאתר בלי אישור בכתב. מותר ומומלץ לשתף קישור לכלים. · <a href="/kelim/pratiut/" data-ft="copy_pratiut">פרטיות ותנאי שימוש</a> · <a href="/kelim/negishut/" data-ft="copy_negishut">הצהרת נגישות</a></p>
 </footer>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('[data-ft]');if(!a)return;if(a.getAttribute('data-ft')==='up'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}if(window.gtag)gtag('event','footer_click',{link:a.getAttribute('data-ft')});});</script>
+<nav class="hk-bnav no-print" aria-label="ניווט תחתון">
+  <a href="/kelim/" data-bn="home"><span aria-hidden="true">🏠</span>בית</a>
+  <a href="#hk-search" role="button" data-gosearch data-bn="search"><span aria-hidden="true">🔍</span>חיפוש</a>
+  <a href="/kelim/sheli/" data-bn="sheli"><span aria-hidden="true">⭐</span>הכלים שלי</a>
+  <button type="button" data-bn-helper hidden><span aria-hidden="true">💡</span>עוזר</button>
+</nav>
 <div class="install-bar" id="install-bar" role="region" aria-label="התקנה כאפליקציה" hidden>
   <span data-install-text>📲 הכלים במסך הבית, כמו אפליקציה: נכנסים בלחיצה, ורוב הכלים עובדים גם בלי אינטרנט.</span>
   <button class="btn btn-gold btn-sm" type="button" data-install>להתקין</button>
   <button class="x" type="button" data-install-close aria-label="סגירה">×</button>
 </div>
-<script src="/assets/kelim.js?v=d1abc14f" defer></script>
+<script src="/assets/kelim.js?v=7e6184c1" defer></script>
 <script src="/assets/kurs.js?v=8db3b1c1" defer></script>
 
 <script src="/assets/hakraa-daf.js?v=5b6fd0b2" defer></script>
-<script src="/assets/search.js?v=2cfdc150" defer></script>
+<script src="/assets/search.js?v=0f9dedf8" defer></script>
 <script src="/assets/discover.js?v=2f413188" defer></script>
-<script src="/assets/discover2.js?v=af569c82" defer></script>
-<script src="/assets/helper.js?v=5eeafca5" defer></script>
+<script src="/assets/discover2.js?v=6bcd658a" defer></script>
+<script src="/assets/helper.js?v=116b2843" defer></script>
 <script src="/assets/lazy-poster.js?v=d7d1fab5" defer></script></body>
 </html>

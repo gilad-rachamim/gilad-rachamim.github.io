@@ -2,7 +2,7 @@
 .ch [hidden]{display:none!important}
 .ch .seg{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .9rem}
 .ch .seg button{flex:1;min-width:8rem;font:inherit;font-size:1rem;padding:.6rem .5rem;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer}
-.ch .seg button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.ch .seg button[aria-pressed=true]{background:var(--cta);color:var(--ink);border-color:var(--gold);font-weight:700}
 .ch .k-form{margin-top:.4rem}
 .ch .k-form h2{font-family:var(--serif);color:var(--cream);font-size:1.3rem}
 .ch .row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}

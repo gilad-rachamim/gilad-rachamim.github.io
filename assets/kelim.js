@@ -370,22 +370,28 @@
   function escH(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var P = location.pathname;
   // מועדפים: כפתור ★ בתחתית כל כלי, הרשימה נשמרת בדפדפן בלבד
-  var favBtn = document.querySelector('[data-fav]');
-  if (favBtn) {
+  var favBtns = document.querySelectorAll('[data-fav]');
+  if (favBtns.length) {
     var paintFav = function () {
       var on = lsGet('hk-fav', '[]').some(function (r) { return r.u === P; });
-      favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      favBtn.textContent = on ? '★ שמור במועדפים' : '☆ לשמור במועדפים';
+      favBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.textContent = on ? '★ שמור במועדפים' : '☆ לשמור במועדפים';
+      });
     };
     paintFav();
-    favBtn.addEventListener('click', function () {
-      var l = lsGet('hk-fav', '[]'), i = -1;
-      l.forEach(function (r, k) { if (r.u === P) i = k; });
-      if (i > -1) l.splice(i, 1); else l.unshift({ u: P });
-      lsSet('hk-fav', l.slice(0, 30)); paintFav();
-      ev('fav_toggle', { on: i < 0 ? 1 : 0 });
+    favBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var l = lsGet('hk-fav', '[]'), i = -1;
+        l.forEach(function (r, k) { if (r.u === P) i = k; });
+        if (i > -1) l.splice(i, 1); else l.unshift({ u: P });
+        lsSet('hk-fav', l.slice(0, 30)); paintFav();
+        ev('fav_toggle', { on: i < 0 ? 1 : 0 });
+      });
     });
   }
+  // סרגל תחתון: מסמן את הדף הנוכחי
+  document.querySelectorAll('.hk-bnav a[href^="/"]').forEach(function (a) { if (a.getAttribute('href') === P) a.setAttribute('aria-current', 'page'); });
   // דף הבית: "המשך מאיפה שהפסקת" והמועדפים (רק אם יש מה להראות; המקום שמור מראש כדי שלא תהיה קפיצה)
   var mine = document.getElementById('hk-mine');
   if (mine) {
@@ -414,6 +420,8 @@
     var r = document.documentElement;
     if (a.fs) r.setAttribute('data-fs', a.fs); else r.removeAttribute('data-fs');
     r.classList.toggle('a-ul', !!a.ul); r.classList.toggle('a-hc', !!a.hc); r.classList.toggle('a-rm', !!a.rm);
+    var dk = a.theme === 'dark' || (a.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    if (dk) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
     lsSet('hk-a11y', a);
   }
   function a11yClose() { if (aBox) { aBox.remove(); aBox = null; aBtn.setAttribute('aria-expanded', 'false'); aBtn.focus(); } }
@@ -423,8 +431,10 @@
     aBox.id = 'hk-a11y'; aBox.className = 'hk-a11y no-print'; aBox.setAttribute('role', 'dialog'); aBox.setAttribute('aria-label', 'התאמות נגישות');
     var sz = ['100', '115', '130', '150'].map(function (v) { return '<button type="button" class="btn btn-line btn-sm" data-fs="' + v + '" aria-pressed="' + (fs === v) + '">' + (v === '100' ? 'רגיל' : '+' + (v - 100) + '%') + '</button>'; }).join('');
     var tg = function (k, t) { return '<button type="button" class="btn btn-line btn-sm" data-tg="' + k + '" aria-pressed="' + !!a[k] + '">' + t + '</button>'; };
+    var th = function (v, t) { return '<button type="button" class="btn btn-line btn-sm" data-th="' + v + '" aria-pressed="' + ((a.theme || '') === v) + '">' + t + '</button>'; };
     aBox.innerHTML = '<div class="a-h"><b>התאמות נגישות</b><button type="button" class="a-x" data-ax aria-label="סגירה">×</button></div>' +
       '<p class="a-l">גודל טקסט</p><div class="a-r">' + sz + '</div>' +
+      '<p class="a-l">מצב תצוגה</p><div class="a-r">' + th('', 'בהיר') + th('dark', 'כהה') + th('auto', 'לפי המכשיר') + '</div>' +
       '<p class="a-l">תצוגה</p><div class="a-r">' + tg('hc', 'ניגודיות גבוהה') + tg('ul', 'קו תחתון לקישורים') + tg('rm', 'בלי תנועה') + '</div>' +
       '<div class="a-r"><button type="button" class="btn btn-line btn-sm" data-reset>איפוס</button><a class="a-st" href="/kelim/negishut/">הצהרת נגישות</a></div>';
     document.body.appendChild(aBox); aBtn.setAttribute('aria-expanded', 'true');
@@ -435,8 +445,9 @@
       if (b.hasAttribute('data-ax')) return a11yClose();
       if (b.hasAttribute('data-reset')) x = {};
       else if (b.hasAttribute('data-fs')) { x.fs = b.getAttribute('data-fs') === '100' ? '' : b.getAttribute('data-fs'); sel = '[data-fs="' + b.getAttribute('data-fs') + '"]'; }
+      else if (b.hasAttribute('data-th')) { x.theme = b.getAttribute('data-th'); sel = '[data-th="' + x.theme + '"]'; }
       else if (b.hasAttribute('data-tg')) { var k = b.getAttribute('data-tg'); x[k] = !x[k]; sel = '[data-tg="' + k + '"]'; }
-      a11yApply(x); ev('a11y_set', { fs: x.fs || '100', hc: x.hc ? 1 : 0, ul: x.ul ? 1 : 0, rm: x.rm ? 1 : 0 });
+      a11yApply(x); ev('a11y_set', { theme: x.theme || 'light', fs: x.fs || '100', hc: x.hc ? 1 : 0, ul: x.ul ? 1 : 0, rm: x.rm ? 1 : 0 });
       aBox.remove(); aBox = null; a11yOpen(sel);
     });
     aBox.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); a11yClose(); } });

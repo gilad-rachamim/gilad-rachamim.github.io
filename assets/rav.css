@@ -90,7 +90,7 @@ body.rv-pub #rv-view .rv{border-radius:0;min-height:100vh}
 .ra-kinds input,.ra-ths input{position:absolute;inset:0;width:1px!important;height:1px;opacity:0;pointer-events:none;margin:0}
 #ra-form input[type=checkbox]{width:auto!important;margin-inline-end:.35rem;vertical-align:middle;accent-color:var(--gold)}
 .ra-kinds span{display:inline-block;padding:.45rem .8rem;border-radius:99px;border:1px solid var(--line);color:var(--body)}
-.ra-kinds input:checked+span{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.ra-kinds input:checked+span{background:var(--cta);color:var(--ink);border-color:var(--gold);font-weight:700}
 .ra-kinds input:focus-visible+span,.ra-ths input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
 .ra-ths span{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .75rem;border-radius:99px;border:1px solid var(--line);color:var(--body)}
 .ra-ths i{width:1.1rem;height:1.1rem;border-radius:50%;display:inline-block;border:2px solid}

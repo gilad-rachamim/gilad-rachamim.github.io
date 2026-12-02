@@ -1,17 +1,17 @@
 /* מדריך וידאו בדף כלי (build.py: madrich_block) */
-.mdr{max-width:64rem;margin:1.2rem auto;padding:1.2rem 1rem;border:1px solid var(--line);border-radius:1.2rem;background:var(--ink-2);color:var(--body);width:calc(100% - 1.5rem);box-sizing:border-box}
+.mdr{max-width:64rem;margin:1.2rem auto;padding:1.2rem 1rem;border:1px solid var(--line);border-radius:1.2rem;background:var(--bg-2);color:var(--body);width:calc(100% - 1.5rem);box-sizing:border-box}
 .mdr-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .8rem}
 .mdr h2{margin:0;font-size:1.35rem;line-height:1.35;color:var(--cream);text-align:center}
 .mdr-dur{font-size:.9rem;font-weight:700;color:var(--gold-hi);border:1px solid var(--gold-soft);border-radius:2rem;padding:.1rem .7rem;white-space:nowrap}
 .mdr .mdr-trust{margin:.35rem 0 1rem;text-align:center;font-size:.95rem;color:var(--muted)}
 .mdr-grid{display:grid;gap:1.1rem}
 .mdr-media,.mdr-steps{min-width:0}
-.mdr-frame{position:relative;aspect-ratio:16/9;border-radius:.9rem;overflow:hidden;background:var(--ink)}
+.mdr-frame{position:relative;aspect-ratio:16/9;border-radius:.9rem;overflow:hidden;background:var(--bg)}
 .mdr-frame img,.mdr-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .mdr-play{position:absolute;inset:0;display:block}
-.mdr-btn{position:absolute;top:50%;left:50%;width:4.6rem;height:4.6rem;transform:translate(-50%,-50%);border-radius:50%;background:var(--gold);box-shadow:0 0 0 .45rem rgba(15,29,28,.65),0 6px 24px rgba(0,0,0,.55);transition:transform .15s}
+.mdr-btn{position:absolute;top:50%;left:50%;width:4.6rem;height:4.6rem;transform:translate(-50%,-50%);border-radius:50%;background:var(--cta);box-shadow:0 0 0 .45rem rgba(15,29,28,.65),0 6px 24px rgba(0,0,0,.55);transition:transform .15s}
 .mdr-btn::after{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-style:solid;border-width:1rem 0 1rem 1.6rem;border-color:transparent transparent transparent var(--ink)}
-.mdr-play:hover .mdr-btn{transform:translate(-50%,-50%) scale(1.08);background:var(--gold-hi)}
+.mdr-play:hover .mdr-btn{transform:translate(-50%,-50%) scale(1.08);background:var(--cta-hi)}
 .mdr-play:focus-visible{outline:3px solid var(--gold-hi);outline-offset:-3px}
 .mdr .mdr-chips{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
 .mdr-chips li{margin:0}
@@ -21,7 +21,7 @@
 .mdr-steps h3{margin:0 0 .6rem;font-size:1.1rem;color:var(--cream)}
 .mdr .mdr-steps ol{counter-reset:mdr;list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
 .mdr-steps li{counter-increment:mdr;position:relative;margin:0;padding-inline-start:2.4rem;line-height:1.5;text-align:start}
-.mdr-steps li::before{content:counter(mdr);position:absolute;inset-inline-start:0;top:.1rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;font-size:.95rem;display:grid;place-items:center}
+.mdr-steps li::before{content:counter(mdr);position:absolute;inset-inline-start:0;top:.1rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--cta);color:var(--ink);font-weight:700;font-size:.95rem;display:grid;place-items:center}
 .mdr-steps li b{display:block;color:var(--cream)}
 .mdr-steps li span{display:block;font-size:.93rem}
 .mdr-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.2rem}
@@ -35,10 +35,10 @@
 /* דף כל המדריכים */
 .mdr-hub{list-style:none;margin:1.2rem auto;padding:0 .75rem;max-width:64rem;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
 .mdr-hub li{margin:0;display:grid}
-.mdr-card{display:flex;flex-direction:column;gap:.5rem;padding:.6rem .6rem .8rem;border:1px solid var(--line);border-radius:1rem;background:var(--ink-2);color:var(--body);text-decoration:none;text-align:start}
+.mdr-card{display:flex;flex-direction:column;gap:.5rem;padding:.6rem .6rem .8rem;border:1px solid var(--line);border-radius:1rem;background:var(--bg-2);color:var(--body);text-decoration:none;text-align:start}
 .mdr-card:hover,.mdr-card:focus-visible{border-color:var(--gold)}
-.mdr-card-img{position:relative;display:block;aspect-ratio:16/9;border-radius:.7rem;overflow:hidden;background:var(--ink)}
+.mdr-card-img{position:relative;display:block;aspect-ratio:16/9;border-radius:.7rem;overflow:hidden;background:var(--bg)}
 .mdr-card-img img{width:100%;height:100%;object-fit:cover;display:block}
-.mdr-card-img .mdr-dur{position:absolute;bottom:.4rem;inset-inline-end:.4rem;background:var(--ink)}
+.mdr-card-img .mdr-dur{position:absolute;bottom:.4rem;inset-inline-end:.4rem;background:var(--bg)}
 .mdr-card b{color:var(--cream);line-height:1.45}
 .mdr-card-more{margin-top:auto;color:var(--gold-hi);font-size:.92rem;font-weight:700}

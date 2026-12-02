@@ -18,7 +18,7 @@
 .sk-mailhead b{display:block;font-size:15px;color:#111}
 .sk-steps{counter-reset:s;list-style:none;padding:0;margin:0}
 .sk-steps>li{counter-increment:s;position:relative;padding:.2rem 2.6rem .9rem 0}
-.sk-steps>li::before{content:counter(s);position:absolute;right:0;top:.1rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--gold);color:#111;font-weight:700;display:grid;place-items:center}
+.sk-steps>li::before{content:counter(s);position:absolute;right:0;top:.1rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--cta);color:#111;font-weight:700;display:grid;place-items:center}
 .sk-code{width:100%;min-height:14rem;direction:ltr;text-align:left;font:12px/1.4 ui-monospace,Consolas,monospace}
 .sk-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .k-form .note:empty,.sk-msg:empty{display:none}
