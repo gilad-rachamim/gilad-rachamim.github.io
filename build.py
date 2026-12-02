@@ -29,6 +29,17 @@ def short_title(title):
     return base + " | הכלים" if len(base) + len(" | הכלים") <= 60 else base
 
 
+OG_V = "5"  # גרסת תמונות השיתוף של העיצוב החדש (2.12.2026); תואם ל-OG_V ב-tools/og_images.py. מחליפים כשמציירים מחדש.
+
+
+def og_versioned(img):
+    """תמונות השיתוף של אתר הכלים (assets/og/*.jpg ו-og-<תחום>.jpg) מקבלות ?v=OG_V אחיד, כדי לעקוף מטמון בווטסאפ ובפייסבוק."""
+    name = img.split("?")[0]
+    if name.startswith("og/") or re.fullmatch(r"og-(kelim|kodesh|nefesh|esek|bait|kesef|limudim|matana)\.jpg", name):
+        return name + "?v=" + OG_V
+    return img
+
+
 # תת-אתרים של "הכלים של גילעד רחמים" (meta "site"): תבנית משותפת, ניווט, צבעים ופוטר משלהם.
 # דף בלי "site" = אתר המוהל, בדיוק כמו קודם.
 LAYOUT_KELIM = (ROOT / "src" / "layout-kelim.html").read_text(encoding="utf-8")
@@ -1558,7 +1569,7 @@ for path in sorted(SRC.rglob("*.html")):
         "base": BASE,
         "migrate": MIGRATE,
         "og_title": meta.get("og_title", meta["title"]),
-        "og_image": meta.get("og_image", og_default),
+        "og_image": og_versioned(meta.get("og_image", og_default)),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
         "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
         "body_class": (meta.get("body_class", "") + (" is-hub" if seo_is_hub(url_path) else "")).strip(),

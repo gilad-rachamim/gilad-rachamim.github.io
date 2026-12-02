@@ -6,6 +6,7 @@
 קישורים פנימיים באתר נשארים ישירים (דף noindex באמצע פוגע בגוגל).
 הרצה: python tools/go_short.py   (אחרי build.py)
 """
+import hashlib
 import html
 import json
 import pathlib
@@ -50,10 +51,11 @@ def preview(path):
     return title, desc, image
 
 
-def write(slug, target, own_title=None):
+def write(slug, target, own_title=None, own_image=None):
     path = target.split("?")[0].split("#")[0]
     title, desc, image = preview(path)
     title = own_title or title
+    image = own_image or image
     e = lambda s: html.escape(s, quote=True)
     js = json.dumps(target)
     if path.endswith(".vcf"):  # לקובץ אין Google Analytics משלו - מודדים כאן לפני ההפניה
@@ -70,10 +72,12 @@ def write(slug, target, own_title=None):
             '<title>%(t)s</title><meta name="description" content="%(d)s"><link rel="canonical" href="%(c)s">'
             '<meta property="og:type" content="website"><meta property="og:locale" content="he_IL">'
             '<meta property="og:site_name" content="הכלים של גילעד רחמים"><meta property="og:title" content="%(t)s">'
-            '<meta property="og:description" content="%(d)s"><meta property="og:image" content="%(i)s">'
+            '<meta property="og:description" content="%(d)s"><meta property="og:image" content="%(i)s">%(w)s'
             '<meta property="og:url" content="%(u)s"><meta name="twitter:card" content="summary_large_image">%(h)s</head>'
             '<body><p><a href="%(a)s">%(t)s</a></p></body></html>\n') % {
-        "t": e(title), "d": e(desc), "c": e(BASE + path), "i": e(image), "u": e("%s/go/%s/" % (BASE, slug)), "h": head, "a": e(target)}
+        "t": e(title), "d": e(desc), "c": e(BASE + path), "i": e(image), "u": e("%s/go/%s/" % (BASE, slug)), "h": head, "a": e(target),
+        "w": ('<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+              '<meta property="og:image:alt" content="%s">' % e(title)) if own_image else ""}
     out = ROOT / "go" / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8", newline="\n")
@@ -180,11 +184,20 @@ DUGMA = {
 }
 
 
+def dugma_image(k):
+    """תמונת שיתוף ייחודית לדף הפניה (tools/og_images.py --dugma): כתובת מוחלטת עם ?v= מתוכן הקובץ, לעקיפת מטמון."""
+    f = ROOT / "assets" / "og" / ("dugma-%s.jpg" % k)
+    if not f.exists():
+        raise SystemExit("חסרה תמונה: " + str(f) + " (python tools/og_images.py --dugma)")
+    return "%s/assets/og/dugma-%s.jpg?v=%s" % (BASE, k, hashlib.md5(f.read_bytes()).hexdigest()[:8])
+
+
 def main():
-    pages, titles = {}, {}
+    pages, titles, images = {}, {}, {}
     for k, (p, c, t) in DUGMA.items():
         pages["d/" + k] = p + "?utm_source=whatsapp&utm_medium=dugma&utm_campaign=" + c
         titles["d/" + k] = t
+        images["d/" + k] = dugma_image(k)
     for k, p in GUIDE.items():
         pages["g/" + k] = p + "?utm_source=madrich&utm_medium=pdf&utm_campaign=madrich-links"
     pages.update(SHARE)
@@ -194,7 +207,7 @@ def main():
     for tool, m in videos.items():
         pages["v/" + tool.replace("_", "-")] = m["page"] + "?utm_source=share&utm_medium=madrich#madrich"
     for slug, target in pages.items():
-        write(slug, target, titles.get(slug))
+        write(slug, target, titles.get(slug), images.get(slug))
     print(len(pages), "דפי קישור קצר")
     email_pages()
 
