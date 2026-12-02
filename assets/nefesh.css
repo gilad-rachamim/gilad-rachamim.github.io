@@ -1,8 +1,8 @@
 /* נפש ויום-יום – מעל site.css ו-kelim.css. שקט, גדול, ניגודיות גבוהה, נוח לאצבע. */
-body.site-nefesh{--ink:#1b1a24;--ink-2:#25232f;--gold:#e2bb72;--gold-hi:#f0cd8a;--gold-soft:#9a8150;--body:#ddd8e6;--muted:#b3acc4;--parchment:#f3eff8;--cream:#fffaf1;--line:rgba(226,187,114,.24);--accent:#8fd1c2;--calm:#8fd1c2;--soft:#a99be0;
+html[data-theme="dark"] body.site-nefesh{--ink:#1b1a24;--ink-2:#25232f;--gold:#e2bb72;--gold-hi:#f0cd8a;--gold-soft:#9a8150;--body:#ddd8e6;--muted:#b3acc4;--parchment:#f3eff8;--cream:#fffaf1;--line:rgba(226,187,114,.24);--accent:#8fd1c2;--calm:#8fd1c2;--soft:#a99be0;
   font-size:1.22rem;line-height:1.75;
-  background:radial-gradient(120% 60% at 85% 0%,rgba(169,155,224,.12),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(143,209,194,.08),transparent 60%),var(--ink)}
-html:has(body.site-nefesh){background:#1b1a24}
+  background:radial-gradient(120% 60% at 85% 0%,rgba(169,155,224,.12),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(143,209,194,.08),transparent 60%),var(--ink);--bg:var(--ink);--bg-2:var(--ink-2);--cta:var(--gold);--cta-hi:var(--gold-hi)}
+html[data-theme="dark"]:has(body.site-nefesh){background:#1b1a24}
 .site-nefesh .brand img{border-radius:12px}
 .site-nefesh .k-hero h1{font-size:clamp(2.1rem,9vw,3.1rem)}
 .site-nefesh .k-hero .sub{font-size:1.25rem;color:var(--parchment)}
@@ -13,7 +13,7 @@ html:has(body.site-nefesh){background:#1b1a24}
 .site-nefesh .note{font-size:1.02rem;color:var(--muted)}
 
 /* כפתור גדול ורך */
-.big-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:4rem;font:700 1.35rem/1.2 var(--sans);border-radius:18px;border:0;cursor:pointer;text-decoration:none;background:var(--gold);color:var(--ink)}
+.big-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:4rem;font:700 1.35rem/1.2 var(--sans);border-radius:18px;border:0;cursor:pointer;text-decoration:none;background:var(--cta);color:var(--ink)}
 .big-btn.soft{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
 .big-btn.calm{background:var(--calm);color:#10201c}
 .big-btn:active{transform:scale(.99)}
@@ -105,7 +105,7 @@ html:has(body.site-nefesh){background:#1b1a24}
 .scale button{display:grid;place-items:center;gap:.1rem;min-height:5.2rem;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cream);font:inherit;cursor:pointer;padding:.4rem .2rem}
 .scale button b{font-size:1.9rem;line-height:1}
 .scale button span{font-size:.82rem;color:var(--body);line-height:1.2;text-align:center}
-.scale button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.scale button[aria-pressed=true]{background:var(--cta);color:var(--ink);border-color:var(--gold)}
 .scale button[aria-pressed=true] span{color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem}
 .chips label{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .9rem;border-radius:999px;border:1px solid var(--line);font-size:1.02rem;color:var(--body);cursor:pointer}

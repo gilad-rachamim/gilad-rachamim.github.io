@@ -7,13 +7,13 @@
   var FIELDS = ['closing', 'name', 'role', 'company', 'phone', 'mobile', 'email', 'site', 'address', 'slogan', 'greet',
     'fb', 'ig', 'li', 'yt', 'tt', 'logoUrl'];
   var CHECKS = ['wa', 'confid', 'hand'];
-  var COLORS = ['#a8842f', '#1f3a5f', '#5f5d43', '#7a1f2b', '#11706b', '#222222', '#c2410c', '#6d28d9'];
+  var COLORS = ['#85651a', '#1f3a5f', '#5f5d43', '#7a1f2b', '#11706b', '#222222', '#c2410c', '#6d28d9'];
   var FONTS = { arial: 'Arial,Helvetica,sans-serif', tahoma: 'Tahoma,Geneva,sans-serif', verdana: 'Verdana,Geneva,sans-serif', georgia: 'Georgia,"Times New Roman",serif' };
 
   var EXAMPLES = {
     esek: { closing: 'בברכה,', name: 'נועה לוי', role: 'מעצבת גרפית', company: 'סטודיו נועה – עיצוב לעסקים', phone: '03-555-1234', mobile: '050-123-4567', wa: true,
       email: 'noa@example.co.il', site: 'www.example.co.il', address: 'רחוב הרצל 10, ראשון לציון', slogan: 'עיצוב שמביא לקוחות', fb: 'https://facebook.com/', ig: 'https://instagram.com/',
-      li: '', yt: '', tt: '', greet: '', confid: false, tpl: 'klasi', color: '#a8842f', font: 'arial', dir: 'rtl', logoW: 90, logoAuto: true },
+      li: '', yt: '', tt: '', greet: '', confid: false, tpl: 'klasi', color: '#85651a', font: 'arial', dir: 'rtl', logoW: 90, logoAuto: true },
     orech: { closing: 'בכבוד רב,', name: 'עו״ד דוד כהן', role: 'שותף מייסד', company: 'כהן ושות׳, משרד עורכי דין', phone: '02-555-6789', mobile: '052-765-4321', wa: true,
       email: 'office@example.co.il', site: 'www.example.co.il', address: 'רחוב יפו 97, ירושלים', slogan: '', fb: '', ig: '', li: 'https://linkedin.com/', yt: '', tt: '',
       greet: '', confid: true, tpl: 'pas', color: '#1f3a5f', font: 'georgia', dir: 'rtl', logoW: 80, logoAuto: true },
@@ -34,10 +34,10 @@
     ['klinika', 'קליניקה', 'ד״ר אלון גבאי', 'פיזיותרפיסט', 'קליניקה לפיזיותרפיה', '054-998-7711', 'www.example.co.il', 'חוזרים לתנועה', 'kartis', '#11706b', 'tahoma', 'fb', true],
     ['metapelet', 'מטפלת רגשית', 'שירה ברק', 'מטפלת רגשית (M.A)', 'קליניקה פרטית', '053-445-1122', 'www.example.co.il', 'מקום בטוח לדבר', 'merkaz', '#6d28d9', 'georgia', 'ig', true],
     ['koach', 'מאמן כושר', 'עידו נחום', 'מאמן כושר אישי', 'IDO FIT', '050-224-6688', 'www.example.co.il', 'מתחילים היום', 'banner', '#222222', 'verdana', 'ig yt tt', false],
-    ['tzalam', 'צלמת', 'הדס פרץ', 'צלמת אירועים ומשפחות', 'הדס – צילום', '054-667-3344', 'www.example.co.il', 'רגעים שנשארים לתמיד', 'merkaz', '#a8842f', 'georgia', 'fb ig', false],
+    ['tzalam', 'צלמת', 'הדס פרץ', 'צלמת אירועים ומשפחות', 'הדס – צילום', '054-667-3344', 'www.example.co.il', 'רגעים שנשארים לתמיד', 'merkaz', '#85651a', 'georgia', 'fb ig', false],
     ['adrichal', 'אדריכלית', 'מאיה רוזן', 'אדריכלית ומעצבת פנים', 'רוזן אדריכלות', '052-889-0011', 'www.example.co.il', '', 'minimali', '#5f5d43', 'georgia', 'ig li', false],
     ['handasa', 'מהנדס', 'אבי דהן', 'מהנדס בניין', 'דהן הנדסה ופיקוח', '050-112-9988', 'www.example.co.il', '', 'klasi', '#1f3a5f', 'tahoma', 'li', true],
-    ['mashkanta', 'יועץ משכנתאות', 'רון אלמוג', 'יועץ משכנתאות', 'אלמוג – ייעוץ פיננסי', '054-221-4433', 'www.example.co.il', 'המשכנתא הנכונה בשבילכם', 'kartis', '#a8842f', 'arial', 'fb li', true],
+    ['mashkanta', 'יועץ משכנתאות', 'רון אלמוג', 'יועץ משכנתאות', 'אלמוג – ייעוץ פיננסי', '054-221-4433', 'www.example.co.il', 'המשכנתא הנכונה בשבילכם', 'kartis', '#85651a', 'arial', 'fb li', true],
     ['shiputzim', 'קבלן שיפוצים', 'משה ביטון', 'קבלן שיפוצים רשום', 'ביטון שיפוצים ובנייה', '052-556-7788', 'www.example.co.il', 'עבודה נקייה, בזמן', 'banner', '#c2410c', 'arial', 'fb', false],
     ['amuta', 'עמותה', 'תמר גולן', 'רכזת מתנדבים', 'עמותת "יד ביד"', '053-778-9900', 'www.example.org.il', 'ביחד עושים טוב', 'pas', '#11706b', 'arial', 'fb ig', false],
     ['kehila', 'בית כנסת / קהילה', 'יעקב אוחיון', 'גבאי', 'בית הכנסת "אהבת ישראל"', '050-334-2211', '', 'שבת שלום ומבורך', 'merkaz', '#7a1f2b', 'georgia', '', false],
@@ -75,7 +75,7 @@
   }
   function digits(s) { return String(s || '').replace(/[^\d+]/g, ''); }
   function intl(s) { var d = digits(s); if (!d) return ''; if (d[0] === '+') return d.slice(1).replace(/\D/g, ''); if (d.slice(0, 2) === '00') return d.slice(2); if (d[0] === '0') return '972' + d.slice(1); return d; }
-  function hexOk(c) { return /^#[0-9a-f]{6}$/i.test(c) ? c : '#a8842f'; }
+  function hexOk(c) { return /^#[0-9a-f]{6}$/i.test(c) ? c : '#85651a'; }
   function siteText(s) { return String(s || '').replace(/^https?:\/\//i, '').replace(/\/$/, ''); }
 
   // לוגו מהאותיות: עיגול בצבע החתימה עם האות הראשונה של השם או העסק
@@ -118,7 +118,7 @@
     var pills = [];
     function pill(href, txt, bg) { return '<a href="' + e(href) + '" style="display:inline-block;padding:3px 10px;margin:4px 0 0 4px;border-radius:12px;background:' + bg + ';color:#ffffff;font-size:12px;font-weight:bold;text-decoration:none">' + txt + '</a>'; }
     var wn = S.wa && intl(S.mobile || S.phone);
-    if (wn) pills.push(pill('https://wa.me/' + wn, L.wa, '#1f9d55'));
+    if (wn) pills.push(pill('https://wa.me/' + wn, L.wa, '#15803d'));
     [['fb', L.fb], ['ig', L.ig], ['li', L.li], ['yt', L.yt], ['tt', L.tt]].forEach(function (p) { var u = url(S[p[0]]); if (u) pills.push(pill(u, p[1], A)); });
 
     var lg = logoSrc(mode), W = Math.max(40, Math.min(200, +S.logoW || 90));
@@ -126,7 +126,7 @@
 
     var nameH = S.name ? '<div style="font-size:18px;font-weight:bold;color:#1a1a1a;line-height:1.3">' + e(S.name) + '</div>' : '';
     var roleH = (S.role || S.company) ? '<div style="font-size:14px;color:' + A + ';font-weight:bold;line-height:1.4">' + e(S.role) + (S.role && S.company ? ' | ' : '') + '<span style="color:#555555;font-weight:normal">' + e(S.company) + '</span></div>' : '';
-    var slog = S.slogan ? '<div style="font-size:13px;color:#777777;font-style:italic;padding-top:2px">' + e(S.slogan) + '</div>' : '';
+    var slog = S.slogan ? '<div style="font-size:13px;color:#595959;font-style:italic;padding-top:2px">' + e(S.slogan) + '</div>' : '';
     var lines = items.map(function (x) { return '<div style="font-size:13px;color:#333333;line-height:1.6">' + x + '</div>'; }).join('');
     var pl = pills.length ? '<div style="padding-top:4px">' + pills.join('') + '</div>' : '';
     var text = nameH + roleH + '<div style="padding-top:6px">' + lines + '</div>' + slog + pl;
@@ -168,7 +168,7 @@
       var hh = 46, hw = Math.round(hh / (hs.ratio || 0.4));
       top += '<div style="padding-bottom:4px"><img src="' + hs.url + '" width="' + hw + '" height="' + hh + '" alt="' + e(S.name || 'חתימה') + '" style="display:block;width:' + hw + 'px;height:' + hh + 'px;border:0"></div>';
     }
-    var conf = S.confid ? '<div style="font-size:10px;color:#999999;line-height:1.4;padding-top:10px;max-width:520px">' + L.conf + '</div>' : '';
+    var conf = S.confid ? '<div style="font-size:10px;color:#666666;line-height:1.4;padding-top:10px;max-width:520px">' + L.conf + '</div>' : '';
     return '<div dir="' + (rtl ? 'rtl' : 'ltr') + '" style="direction:' + (rtl ? 'rtl' : 'ltr') + ';text-align:' + al + ';font-family:' + F + ';color:#333333">' + top + body + conf + '</div>';
   }
   function plain() {

@@ -14,7 +14,7 @@
 .eh-kinds label{position:relative;cursor:pointer}
 .eh-kinds input{position:absolute;top:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .eh-kinds span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.4rem .85rem;color:var(--parchment);background:rgba(255,255,255,.03)}
-.eh-kinds label:has(input:checked) span{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.eh-kinds label:has(input:checked) span{background:var(--cta);color:var(--ink);border-color:var(--gold);font-weight:700}
 .eh-kinds label:has(input:focus-visible) span{outline:2px solid var(--gold);outline-offset:2px}
 .eh-kind-out{align-self:center;color:var(--gold);font-size:.92rem;padding:.4rem .2rem}
 .eh-styles{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
@@ -83,7 +83,7 @@
 .eh-stats span{font-size:.8rem;color:var(--muted)}
 .eh-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0 .6rem}
 .eh-tabs button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.35rem .8rem;font:600 .9rem var(--sans);cursor:pointer}
-.eh-tabs button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+.eh-tabs button[aria-pressed=true]{color:var(--ink);background:var(--cta);border-color:var(--gold)}
 .eh-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
 .eh-row{display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;align-items:center;padding:.65rem .8rem;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
 .eh-row .who{font-weight:600;color:var(--cream);min-width:0;overflow-wrap:anywhere}

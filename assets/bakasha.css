@@ -9,7 +9,7 @@
 .bk-st.s-build{background:rgba(201,165,92,.16);border-color:var(--gold-soft);color:var(--gold-hi)}
 .bk-st.s-done{background:rgba(95,191,166,.16);border-color:rgba(95,191,166,.5);color:#9fe0cc}
 .bk-st.s-later{opacity:.75}
-.bk-mine{border-radius:99px;padding:.08rem .6rem;font-size:.82rem;font-weight:700;background:var(--gold);color:var(--ink)}
+.bk-mine{border-radius:99px;padding:.08rem .6rem;font-size:.82rem;font-weight:700;background:var(--cta);color:var(--ink)}
 .bk-row p{color:var(--cream);font-size:1.08rem;line-height:1.5;margin:.45rem 0 .6rem;overflow-wrap:anywhere}
 .bk-row p.bk-who{color:var(--muted);font-size:.95rem;margin-top:-.3rem}
 .bk-act{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
@@ -26,7 +26,7 @@
 .k-form .res:empty{display:none}
 .bk-adm{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.2rem}
 .bk-adm button{font:inherit;font-weight:700;font-size:.98rem;padding:.6rem .4rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cream);cursor:pointer}
-.bk-adm button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.bk-adm button.on{background:var(--cta);color:var(--ink);border-color:var(--gold)}
 .bk-url{display:grid;gap:.45rem;margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line)}
 .bk-url label{color:var(--body);font-size:.95rem}
 .bk-sum{display:flex;gap:.5rem;flex-wrap:wrap;margin:.3rem 0 1rem}

@@ -1,6 +1,6 @@
 /* כלים לזכויות ושיקום (/kelim/shikum/): תיק מסמכים, יומן פניות, הכנה לוועדה. */
 /* תיק מסמכים */
-.sk-meter{position:sticky;top:3.6rem;z-index:4;background:var(--ink);padding:.8rem 0 .7rem;border-bottom:1px solid var(--line)}
+.sk-meter{position:sticky;top:3.6rem;z-index:4;background:var(--bg);padding:.8rem 0 .7rem;border-bottom:1px solid var(--line)}
 .sk-meter .track{height:.5rem;border-radius:999px;background:var(--line);overflow:hidden}
 .sk-meter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold-soft),var(--gold));transition:width .4s}
 .sk-meter p{color:var(--gold);font-family:var(--serif);font-size:1.05rem;margin-top:.45rem;text-align:center}

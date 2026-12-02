@@ -15,7 +15,7 @@
 .bl-occs{display:flex;flex-wrap:wrap;gap:.45rem}
 .bl-occs button,.bl-tabs button{font:inherit;display:inline-flex;flex-direction:column;align-items:center;gap:.05rem;padding:.45rem .8rem;min-height:2.6rem;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--parchment);cursor:pointer;font-size:1rem}
 .bl-occs button small,.bl-tabs button small{font-size:.78rem;color:var(--muted)}
-.bl-occs button[aria-pressed=true],.bl-tabs button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.bl-occs button[aria-pressed=true],.bl-tabs button[aria-pressed=true]{background:var(--cta);color:var(--ink);border-color:var(--gold);font-weight:700}
 .bl-occs button[aria-pressed=true] small,.bl-tabs button[aria-pressed=true] small{color:var(--ink);opacity:.8}
 .bl-info{margin:.8rem 0 .2rem;color:var(--cream);font-size:1.05rem}
 .bl-check{display:grid;grid-template-columns:1.5rem 1fr;gap:.5rem;align-items:start;color:var(--parchment);margin:.6rem 0 0;cursor:pointer;line-height:1.5}

@@ -2,7 +2,7 @@
 .mr-hero{padding:.7rem 1rem .5rem}
 .mr-hero h1{font-size:clamp(1.55rem,7vw,2.4rem)}
 .mr-wrap{max-width:25rem;margin:0 auto;padding:0 .75rem}
-.mr-app{border:1px solid var(--line);border-radius:20px;background:var(--ink-2);padding:.65rem;scroll-margin-top:4.5rem}
+.mr-app{border:1px solid var(--line);border-radius:20px;background:var(--bg-2);padding:.65rem;scroll-margin-top:4.5rem}
 .mr-screen{direction:ltr;text-align:right;background:#05080f;border-radius:12px;padding:.3rem .8rem .35rem;overflow:hidden}
 .mr-expr,.mr-live{color:#b8c4d8;font-size:.95rem;line-height:1.35;white-space:nowrap;overflow:hidden;direction:ltr}
 .mr-live{display:flex;justify-content:space-between;gap:.5rem;font-size:.85rem;direction:rtl}
@@ -16,7 +16,7 @@
 .mr-pad button:focus-visible,.mr-tape button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .mr-pad .m{min-height:2.75rem;font-size:1rem;background:transparent;color:var(--parchment)}
 .mr-pad .f{background:#3b4a6b}
-.mr-pad .o{background:var(--gold);color:#10131c;border-color:var(--gold);font-size:1.8rem}
+.mr-pad .o{background:var(--cta);color:#10131c;border-color:var(--gold);font-size:1.8rem}
 .mr-pad .eq{background:#2e7d5b;border-color:#2e7d5b;font-size:2rem}
 .mr-under{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;margin-top:.7rem}
 .mr-msg{color:var(--parchment);margin:0;min-height:1.4rem;flex-basis:100%;text-align:center}

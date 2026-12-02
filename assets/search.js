@@ -286,7 +286,7 @@
     showHome();
     track('hakelim_search', { how: 'btn_open' });
   }
-  var sb = document.querySelector('.hk-sbtn'); if (sb) sb.addEventListener('click', goSearch);
+  document.querySelectorAll('.hk-sbtn,[data-gosearch]').forEach(function (b) { b.addEventListener('click', goSearch); });
   document.addEventListener('keydown', function (e) {
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
     var tg = e.target, tag = tg && tg.tagName;
