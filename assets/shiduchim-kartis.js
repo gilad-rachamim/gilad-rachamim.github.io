@@ -122,7 +122,7 @@
     box('המשפחה', d.family);
     box('לפניות', d.contact);
     x.textAlign = 'center';
-    if (!dry) { x.font = '600 28px ' + F; x.fillStyle = t.main; x.fillText('נבנה בחינם ב"לחופה" · hakelim.com/kelim/shiduchim', W / 2, H - 52); }
+    if (!dry) { x.font = '600 28px ' + F; x.fillStyle = t.main; x.fillText('נבנה בחינם ב"קשר לחיים" · hakelim.com/kelim/shiduchim', W / 2, H - 52); }
     return y + 100;
   }
   function render() {

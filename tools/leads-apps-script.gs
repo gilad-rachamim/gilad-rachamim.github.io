@@ -389,6 +389,38 @@ function mailedRecently_(data, email, src, token) {
 function dailyNurture(dryRun) {
   dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
   if (!dryRun && isShabbatOrHoliday(new Date())) return;
+  if (dryRun) return dailyNurtureRun_(true);
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) { log('dailyNurture: ריצה אחרת פעילה, יוצא'); return; }
+  var t0 = Date.now(), res = [], err0 = '';
+  STOP_BY_TIME = false;
+  try { clearContinueTriggers_(); } catch (eT) { log('clearContinueTriggers: ' + eT); }
+  try { res = dailyNurtureRun_(false); }
+  catch (e) { err0 = String(e); throw e; }
+  finally {
+    var secs = Math.round((Date.now() - t0) / 1000), left = SERIES_LEFT, cont = false;
+    try { if (STOP_BY_TIME && left > 0) cont = scheduleContinue_(); } catch (eS) { log('scheduleContinue: ' + eS); }
+    var status = err0 ? 'נפל: ' + err0 : !STOP_BY_TIME ? 'הושלם' : cont ? "נעצר בזמן, המשך בעוד 5 דק'" : 'נעצר בזמן, בלי המשך';
+    try { log('dailyNurture סיום: ' + secs + " שנ', נשלחו " + (res && res.length || 0) + ', נשאר בתקציב ' + left + ', ' + status); } catch (eL) {}
+    lock.releaseLock();
+  }
+  return res;
+}
+// ריצת המשך חד-פעמית כשהשליחה נעצרה בגלל זמן ונשאר תקציב יומי: עד 3 ביום, בין 08:00 ל-21:30
+function nurtureContinue() { return dailyNurture(); }
+function clearContinueTriggers_() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'nurtureContinue') ScriptApp.deleteTrigger(t); });
+}
+function scheduleContinue_() {
+  var hm = Utilities.formatDate(new Date(), CFG.TZ, 'HH:mm');
+  if (hm < '08:00' || hm >= '21:30') return false;
+  var p = PropertiesService.getScriptProperties(), key = 'nurture-cont:' + today_(), n = Number(p.getProperty(key) || 0);
+  if (n >= 3) return false;
+  p.setProperty(key, String(n + 1));
+  ScriptApp.newTrigger('nurtureContinue').timeBased().after(5 * 60 * 1000).create();
+  return true;
+}
+function dailyNurtureRun_(dryRun) {
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
   var closed = { 'מוהל אחר': 1, 'לא רלוונטי': 1 }, sent = [], first_ = [];
   if (!dryRun) {
@@ -423,7 +455,7 @@ function dailyNurture(dryRun) {
     if (state[C['שלב בסדרה']] === 'done') continue;
     var lastSent = lastTo[em];
     var ds = dueStep(state, today);
-    if (!ds.step) { if (!dryRun) sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(ds.next ? ds.next[1] : ''); continue; }
+    if (!ds.step) { var nvx = ds.next ? ds.next[1] : ''; if (!dryRun && !sameNext_(r[C['מייל הבא']], nvx)) sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(nvx); continue; }
     // מרווח מהמייל האחרון לכתובת, בכל השורות שלה: 5 ימים (פחות 3 שעות, כדי שמייל של בוקר יישאר בבוקר), ול-E1 לפחות 20 שעות
     if (lastSent && today - lastSent < (ds.step[0] === 'E1' ? 20 * 3600e3 : 5 * 864e5 - 3 * 3600e3)) continue;
     if (ds.step[0] === 'E-post' && !REVIEW_URL()) continue; // מחכה לקישור הביקורת של Google Business
@@ -437,18 +469,18 @@ function dailyNurture(dryRun) {
       deliver_({ to: r[C['מייל']], subject: SUBJECTS[ds.step[0]], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: bridge ? SENDER_FROM : CFG.OWNER_EMAIL });
       if (bridge) sh.getRange(i + 1, C['הערות'] + 1).setValue(addNote_(String(r[C['הערות']] || ''), 'גשר ' + today_()));
       sent.push((i + 1) + ':' + ds.step[0]);
-      sh.getRange(i + 1, C['שלב בסדרה'] + 1).setValue(ds.step[0]);
-      sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(ds.next ? ds.next[1] : '');
+      sh.getRange(i + 1, C['שלב בסדרה'] + 1, 1, 2).setValues([[ds.step[0], ds.next ? ds.next[1] : '']]);
       sh.getRange(i + 1, C['נשלח לאחרונה'] + 1).setValue(today);
     } catch (err) { log('nurture row ' + (i + 1) + ': ' + err); }
   }
   if (sent.length) log((dryRun ? 'dry ' : '') + 'dailyNurture: ' + sent.join(', '));
   try { sent = sent.concat(giftNurture(dryRun)); } catch (eN) { log('giftNurture: ' + eN); }
-  // חימום Sender: תשובות בשתי הריצות, ומייל החימום רק אחרי הסדרות של 20:00 (כבוי עד WARMUP_ON=1)
-  try { sent = sent.concat(warmReplies_(dryRun)); } catch (eR) { log('warmReplies: ' + eR); }
-  try { sent = sent.concat(warmSend_(dryRun)); } catch (eW) { log('warmSend: ' + eW); }
-  if (!dryRun) { try { ownerDigest_(); } catch (eD) { log('ownerDigest: ' + eD); } }
-  if (!dryRun) { try { backfillLeadContacts(2, SERIES_START + 330000); } catch (eC) { log('אנשי קשר: ' + eC); } }
+  // זנב: הסיכום לגילעד ראשון (קצר), ואז חימום Sender (כבוי עד WARMUP_ON=1) ואנשי קשר; כל שלב רק אם נשאר זמן
+  var tailOk = function () { return dryRun || elapsed_() < TAIL_STOP_MS; };
+  if (!dryRun && tailOk()) { try { ownerDigest_(); } catch (eD) { log('ownerDigest: ' + eD); } }
+  if (tailOk()) { try { sent = sent.concat(warmReplies_(dryRun)); } catch (eR) { log('warmReplies: ' + eR); } }
+  if (tailOk()) { try { sent = sent.concat(warmSend_(dryRun)); } catch (eW) { log('warmSend: ' + eW); } }
+  if (!dryRun && elapsed_() < 270000) { try { backfillLeadContacts(2, SERIES_START + TAIL_STOP_MS + 20000); } catch (eC) { log('אנשי קשר: ' + eC); } }
   return first_.concat(sent);
 }
 
@@ -848,7 +880,7 @@ function giftSeries_(dryRun) {
     if (seen[em] || blocked[em]) continue;                 // אותו מייל בכמה שורות – רק השורה החדשה; מי שהוסר – אף פעם
     seen[em] = 1;
     var signup = r[C['תאריך']] instanceof Date ? r[C['תאריך']] : today, due = addDays(signup, nxt[1]);
-    if (due > today) { if (!dryRun) sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(due); continue; }
+    if (due > today) { if (!dryRun && !sameNext_(r[C['מייל הבא']], due)) sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(due); continue; }
     var lastSent = lastTo[em];
     // ליד טרי (עד 3 ימים) בקצב של GIFT_STEPS; ליד ותיק עם שלבים באיחור – מייל אחד ביומיים
     var gap = today - signup > 3 * 864e5 ? 44 : 20;
@@ -862,9 +894,8 @@ function giftSeries_(dryRun) {
     try {
       giftSend(r[C['מייל']], m[0], html, slug);
       sent.push((i + 1) + ':' + slug + ':' + nxt[0]);
-      sh.getRange(i + 1, C['שלב בסדרה'] + 1).setValue(nxt[0]);
       var after = GIFT_STEPS[idx + 2];
-      sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(after ? addDays(signup, after[1]) : '');
+      sh.getRange(i + 1, C['שלב בסדרה'] + 1, 1, 2).setValues([[nxt[0], after ? addDays(signup, after[1]) : '']]);
       sh.getRange(i + 1, C['נשלח לאחרונה'] + 1).setValue(today);
     } catch (err) { log('מתנות, שורה ' + (i + 1) + ': ' + err); }
   }
@@ -949,9 +980,8 @@ function buyerNurture(dryRun) {
     try {
       giftSend(r[C['מייל']], m[0], html, slug);
       sent.push((i + 1) + ':' + slug + ':' + nxt[0]);
-      sh.getRange(i + 1, C['שלב בסדרה'] + 1).setValue(nxt[0]);
       var after = steps[idx + 2];
-      sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(after ? addDays(today, after[1] - nxt[1]) : '');
+      sh.getRange(i + 1, C['שלב בסדרה'] + 1, 1, 2).setValues([[nxt[0], after ? addDays(today, after[1] - nxt[1]) : '']]);
       sh.getRange(i + 1, C['נשלח לאחרונה'] + 1).setValue(today);
     } catch (err) { log('קונים, שורה ' + (i + 1) + ': ' + err); }
   }
@@ -1280,6 +1310,12 @@ function startBudget_() {
   SERIES_SENT = Number(p.getProperty(SERIES_DAY) || 0);
   SERIES_LEFT = Math.max(0, apiCap_() - SERIES_SENT);
 }
+// כתיבת "מייל הבא" רק כשהערך באמת השתנה (תאריכים לפי getTime, ריק מול ריק)
+function sameNext_(cur, nv) {
+  var a = cur instanceof Date ? cur.getTime() : (cur === '' || cur == null ? '' : String(cur));
+  var b = nv instanceof Date ? nv.getTime() : (nv === '' || nv == null ? '' : String(nv));
+  return a === b;
+}
 function removedEmails_(data) {
   var out = {};
   data.forEach(function (r) { if (r[C['הסכמה לדיוור']] === 'הוסר' && r[C['מייל']]) out[String(r[C['מייל']]).toLowerCase()] = 1; });
@@ -1288,8 +1324,13 @@ function removedEmails_(data) {
 // עוצרים לפני מגבלת 6 הדקות של Apps Script; השאר יוצאים בריצה הבאה
 function seriesCap_() { return useGmailApi_() ? apiCap_() : useSender_() ? SENDER_BUDGET : SERIES_BUDGET; }
 var PENDING = 'ממתין למייל';
+// תקציב זמן אחד לכל הריצה: שליחה עד SEND_STOP_MS, שלבי זנב לא מתחילים אחרי TAIL_STOP_MS, והמגבלה של Apps Script היא 360 שניות
+var SEND_STOP_MS = 240000;
+var TAIL_STOP_MS = 300000;
+var STOP_BY_TIME = false;   // takeSeries_ הדליק: השליחה נעצרה בגלל זמן (לא בגלל מכסה)
+function elapsed_() { return SERIES_START ? Date.now() - SERIES_START : 0; }
 function takeSeries_() {
-  if (SERIES_START && Date.now() - SERIES_START > 270000) return false;
+  if (SERIES_START && elapsed_() > SEND_STOP_MS) { STOP_BY_TIME = true; return false; }
   if (SERIES_LEFT <= 0 || (!useGmailApi_() && !useSender_() && MailApp.getRemainingDailyQuota() <= 5)) return false;
   SERIES_LEFT--;
   if (SERIES_DAY && useGmailApi_()) PropertiesService.getScriptProperties().setProperty(SERIES_DAY, String(++SERIES_SENT));
@@ -1481,7 +1522,7 @@ function warmSend_(dryRun) {
       if (lastTo[em] && Utilities.formatDate(lastTo[em], CFG.TZ, 'yyyy-MM-dd') === day) continue;
       skip[em] = 1;
       if (dryRun) { sent.push((i + 1) + ':warm'); count++; continue; }
-      if (SERIES_START && Date.now() - SERIES_START > 270000) break;
+      if (SERIES_START && elapsed_() > SEND_STOP_MS) break;
       var cell = sh.getRange(i + 1, C['הערות'] + 1), note = String(cell.getValue() || '');
       cell.setValue(addNote_(note, 'חימום1 ' + day));          // מסמנים לפני השליחה, כדי שלא יישלח פעמיים
       try { senderSend_(warmMail1_(em, unsubLink(r[C['טוקן']]))); }
@@ -1563,7 +1604,7 @@ function warmReplies_(dryRun) {
     var list = Gmail.Users.Messages.list('me', { q: 'to:' + SENDER_FROM + ' -from:' + SENDER_FROM + ' newer_than:30d', maxResults: 200 });
     var msgs = (list && list.messages) || [];
     for (var k = msgs.length - 1; k >= 0; k--) {                // מהישנה לחדשה
-      if (SERIES_START && Date.now() - SERIES_START > 270000) break;
+      if (SERIES_START && elapsed_() > SEND_STOP_MS) break;
       var msg = Gmail.Users.Messages.get('me', msgs[k].id, { format: 'full' });
       var from = warmHeader_(msg, 'From'), addr = ((from.match(/<([^>]+)>/) || [])[1] || from).trim().toLowerCase();
       if (!open.hasOwnProperty(addr) || done[addr]) continue;

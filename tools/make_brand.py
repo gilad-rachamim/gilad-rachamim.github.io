@@ -351,7 +351,8 @@ def check():
         if "fbq(" in h: probs.append("פיקסל מטא")
         if "github.io" in h.replace("O=\"gilad-rachamim.github.io\"", ""): probs.append("קישור github.io")
         if 'class="topbar"' in h or 'class="site-foot' in h: probs.append("נשאר ניווט של האתר")
-        if "hk-brand" not in h: probs.append("אין שכבת מיתוג")
+        # דפי כרטיס ידניים (בלי brand.json, למשל כרטיס ביקור) אינם כלים ממותגים: אין להם שכבת מיתוג
+        if "hk-brand" not in h and (SRC_B / p.parent.relative_to(OUT_B).parts[0] / "brand.json").exists(): probs.append("אין שכבת מיתוג")
         for pr in probs:
             bad += 1; log("❌", rel, pr)
     log("בדיקה:", "תקין" if not bad else "%d בעיות" % bad)

@@ -28,7 +28,7 @@
     var bad = data.name.length < 2 ? 'name' : !data.date ? 'date' : data.contact.length < 5 ? 'contact' : '';
     if (bad) { say(ERR[bad], true); return; }
     // הקישור לווטסאפ מוכן תמיד, גם אם השרת לא זמין
-    $('hk-wa').href = 'https://wa.me/972584049049?text=' + encodeURIComponent('בקשת הקדשה ב"לחופה": ' + text() + ', מתאריך ' + data.date.split('-').reverse().join('.') + '.');
+    $('hk-wa').href = 'https://wa.me/972584049049?text=' + encodeURIComponent('בקשת הקדשה ב"קשר לחיים": ' + text() + ', מתאריך ' + data.date.split('-').reverse().join('.') + '.');
     var btn = form.querySelector('[type="submit"]'); btn.disabled = true; say('שולח…');
     window.shApi('/hakdasha', data).then(function (j) {
       btn.disabled = false;
