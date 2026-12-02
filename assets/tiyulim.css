@@ -25,16 +25,16 @@
 .ty-item .acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.55rem;align-items:center}
 .ty-item .acts a,.ty-item .acts button{font:inherit;font-size:.88rem;padding:.3rem .65rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer;text-decoration:none}
 .ty-item .acts a:hover,.ty-item .acts button:hover{border-color:var(--gold-soft);color:var(--cream)}
-.ty-item .acts input{width:6.5rem;font:inherit;font-size:.9rem;padding:.28rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream)}
+.ty-item .acts input{width:6.5rem;font:inherit;font-size:.9rem;padding:.28rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream)}
 .ty-bar{height:.45rem;border-radius:999px;background:rgba(255,255,255,.08);margin-top:.45rem;overflow:hidden}
-.ty-bar i{display:block;height:100%;background:var(--gold)}
+.ty-bar i{display:block;height:100%;background:var(--cta)}
 /* לוח עליות: כרטיס לכל שבת */
 .ty-week{border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;margin-bottom:.7rem;background:rgba(255,255,255,.03)}
 .ty-week h3{font-family:var(--serif);color:var(--cream);font-size:1.12rem;margin:0 0 .5rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 .ty-week h3 span{color:var(--muted);font-size:.9rem;font-family:inherit}
 .ty-week .r{display:grid;grid-template-columns:7.5rem 1fr;gap:.5rem;align-items:center;margin:.3rem 0}
 .ty-week .r label{color:var(--parchment);font-size:.95rem}
-.ty-week select{font:inherit;font-size:.95rem;padding:.3rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream);width:100%}
+.ty-week select{font:inherit;font-size:.95rem;padding:.3rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);width:100%}
 /* הדף להדפסה, שלושה סגנונות */
 .ty-card{max-width:40rem;margin:1.2rem auto 0;border-radius:14px;padding:1.2rem 1.1rem;line-height:1.5;border:1px solid #d9cfb4;overflow-x:auto}
 .ty-card h3{font-family:var(--serif);font-size:1.5rem;text-align:center;margin:0}
@@ -59,19 +59,19 @@
 .k-form .res:empty{display:none}
 /* תוכנית האירוע: שורה לכל שלב */
 .ty-row{display:grid;grid-template-columns:5.6rem 1fr;gap:.4rem .5rem;border:1px solid var(--line);border-radius:14px;padding:.6rem .7rem;margin-bottom:.5rem;background:rgba(255,255,255,.03)}
-.ty-row input{font:inherit;font-size:.95rem;padding:.32rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream);width:100%;min-width:0}
+.ty-row input{font:inherit;font-size:.95rem;padding:.32rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);width:100%;min-width:0}
 .ty-row .who{grid-column:2}
 .ty-row .acts{grid-column:1/-1;display:flex;gap:.35rem;justify-content:flex-end}
 .ty-row .acts button,.ty-mini{font:inherit;font-size:.85rem;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer}
 .ty-team{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:.35rem;margin-bottom:.4rem}
-.ty-team input{font:inherit;font-size:.92rem;padding:.3rem .45rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream);min-width:0}
+.ty-team input{font:inherit;font-size:.92rem;padding:.3rem .45rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);min-width:0}
 @media (max-width:420px){.ty-team{grid-template-columns:1fr 1fr}.ty-team input:nth-child(3){grid-column:1/2}}
 /* סידור הושבה */
-.ty-pick{position:sticky;top:0;z-index:5;background:var(--gold);color:var(--ink);font-weight:700;text-align:center;border-radius:12px;padding:.5rem .7rem;margin:.6rem 0}
+.ty-pick{position:sticky;top:0;z-index:5;background:var(--cta);color:var(--ink);font-weight:700;text-align:center;border-radius:12px;padding:.5rem .7rem;margin:.6rem 0}
 .ty-chips2{display:flex;flex-wrap:wrap;gap:.35rem;min-height:2.2rem;padding:.3rem 0}
 .ty-g{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--parchment);border-radius:999px;padding:.3rem .7rem;font:inherit;font-size:.93rem;cursor:pointer;user-select:none;-webkit-user-select:none}
 .ty-g small{color:var(--muted);margin-inline-start:.25rem}
-.ty-g.sel{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
+.ty-g.sel{background:var(--cta);border-color:var(--gold);color:var(--ink);font-weight:700}
 .ty-g.sel small{color:var(--ink)}
 .ty-tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.6rem}
 .ty-t{border:1px solid var(--line);border-radius:14px;padding:.6rem .7rem;background:rgba(255,255,255,.03);cursor:pointer}
@@ -103,7 +103,7 @@
 .ty-phase.now{border-color:var(--gold);background:rgba(227,183,101,.07)}
 @media print{.ty-card .cols{columns:2}.ty-card .tbls{grid-template-columns:repeat(4,1fr)}}
 /* רשימת ציוד לטיול */
-.ty-meter{position:sticky;top:3.6rem;z-index:4;background:var(--ink);padding:.8rem 0 .7rem;border-bottom:1px solid var(--line)}
+.ty-meter{position:sticky;top:3.6rem;z-index:4;background:var(--bg);padding:.8rem 0 .7rem;border-bottom:1px solid var(--line)}
 .ty-meter .track{height:.5rem;border-radius:999px;background:var(--line);overflow:hidden}
 .ty-meter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold-soft),var(--gold));transition:width .4s}
 .ty-meter p{color:var(--gold);font-family:var(--serif);font-size:1.05rem;margin-top:.45rem;text-align:center}
@@ -126,7 +126,7 @@
 .ty-ex .who{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;color:var(--muted);font-size:.9rem}
 .ty-ex .who label{display:inline-flex;gap:.25rem;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.15rem .55rem;color:var(--parchment);cursor:pointer}
 .ty-ex .who input{accent-color:var(--gold)}
-.ty-pp input,.ty-ex input[type=text],.ty-ex input[type=number],.ty-ex select{font:inherit;font-size:.95rem;padding:.32rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream);width:100%;min-width:0}
+.ty-pp input,.ty-ex input[type=text],.ty-ex input[type=number],.ty-ex select{font:inherit;font-size:.95rem;padding:.32rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);width:100%;min-width:0}
 .ty-tr{border:1px solid var(--gold-soft);border-radius:14px;padding:.8rem .9rem;background:rgba(227,183,101,.07);color:var(--parchment)}
 .ty-tr div{display:flex;justify-content:space-between;gap:.5rem;padding:.3rem 0;border-bottom:1px dotted var(--line)}
 .ty-tr div:last-child{border-bottom:0}
@@ -137,7 +137,7 @@
 /* מסלול יומי */
 .ty-day{border:1px solid var(--line);border-radius:16px;padding:.8rem .8rem .5rem;margin-bottom:.9rem;background:rgba(255,255,255,.02)}
 .ty-day .hd{display:grid;grid-template-columns:1fr 9.5rem auto;gap:.4rem;align-items:center;margin-bottom:.5rem}
-.ty-day .hd input,.ty-day .meta input{font:inherit;font-size:.95rem;padding:.32rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream);width:100%;min-width:0}
+.ty-day .hd input,.ty-day .meta input{font:inherit;font-size:.95rem;padding:.32rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);width:100%;min-width:0}
 .ty-day .hd input[data-f=title]{font-family:var(--serif);font-size:1.08rem}
 .ty-day .meta{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.5rem}
 @media (max-width:420px){.ty-day .hd{grid-template-columns:1fr auto}.ty-day .hd input[type=date]{grid-column:1/2}.ty-day .meta{grid-template-columns:1fr}}

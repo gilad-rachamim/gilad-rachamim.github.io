@@ -1,7 +1,7 @@
 /* כלים לעסק קטן – מעל site.css ו-kelim.css. חם, ענברי, נוח לאצבע. */
-body.site-esek{--ink:#1c1712;--ink-2:#27201a;--gold:#e3aa4f;--gold-hi:#f0c272;--gold-soft:#94703a;--body:#e2d9cc;--muted:#b3a593;--parchment:#f4ece0;--cream:#fffaf2;--line:rgba(227,170,79,.22);--accent:#e9845a;
-  background:radial-gradient(120% 60% at 85% 0%,rgba(233,132,90,.11),transparent 60%),radial-gradient(90% 50% at 0% 100%,var(--line),transparent 60%),var(--ink)}
-html:has(body.site-esek){background:#1c1712}
+html[data-theme="dark"] body.site-esek{--ink:#1c1712;--ink-2:#27201a;--gold:#e3aa4f;--gold-hi:#f0c272;--gold-soft:#94703a;--body:#e2d9cc;--muted:#b3a593;--parchment:#f4ece0;--cream:#fffaf2;--line:rgba(227,170,79,.22);--accent:#e9845a;
+  background:radial-gradient(120% 60% at 85% 0%,rgba(233,132,90,.11),transparent 60%),radial-gradient(90% 50% at 0% 100%,var(--line),transparent 60%),var(--ink);--bg:var(--ink);--bg-2:var(--ink-2);--cta:var(--gold);--cta-hi:var(--gold-hi)}
+html[data-theme="dark"]:has(body.site-esek){background:#1c1712}
 .site-esek .brand img{border-radius:10px}
 @media (max-width:640px){body.site-esek{padding-bottom:0}}
 
@@ -12,7 +12,7 @@ html:has(body.site-esek){background:#1c1712}
 .es-hint code{background:rgba(0,0,0,.25);padding:0 .3rem;border-radius:5px;color:var(--parchment)}
 .es-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 1rem}
 .es-tabs button{flex:1 1 auto;min-width:5.5rem;padding:.55rem .6rem;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--parchment);font:inherit;font-size:1rem;cursor:pointer}
-.es-tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1c1712;font-weight:700}
+.es-tabs button[aria-pressed=true]{background:var(--cta);border-color:var(--gold);color:#1c1712;font-weight:700}
 #kc-print{display:none}
 
 /* תפריט – תצוגה למי שסורק */

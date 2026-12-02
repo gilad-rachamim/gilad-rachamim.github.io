@@ -25,6 +25,12 @@
     "/kodesh/boker/",
     "/kodesh/modeh-ani/",
     "/kodesh/nishmat-kol-chai/",
+    "/kodesh/al-hanisim/",
+    "/kodesh/tikun-haklali/",
+    "/kodesh/asher-yatzar/",
+    "/kodesh/hafrashat-challah/",
+    "/kodesh/sheva-brachot/",
+    "/kodesh/igeret-haramban/",
     "/kodesh/shema-",
     "/kodesh/tefillin/",
     "/kodesh/misheberach/",
@@ -187,7 +193,8 @@
     "/bait/",
     "/kelim/tiyulim/",
     "/kelim/briut/",
-    "/kelim/kesharim/"
+    "/kelim/kesharim/",
+    "/kelim/shiduchim/"
    ]
   },
   {
@@ -200,6 +207,7 @@
     "/kodesh/masach/",
     "/kodesh/kartis/",
     "/kodesh/qr/",
+    "/kelim/pirgun/",
     "/kelim/kehila/",
     "/kodesh/olpan/",
     "/kodesh/luach"
@@ -212,6 +220,7 @@
    "prefix": [
     "/kelim/miluim/",
     "/kelim/shikum/",
+    "/kelim/tipul-post-trauma/",
     "/kodesh/chayal/",
     "/kodesh/hodaot/",
     "/kodesh/tziyud/"
@@ -227,6 +236,7 @@
   }
  ],
  "info": [
+  "/kelim/madrichim/",
   "/kelim/katalog/", "/kelim/pratiut/",
   "/kelim/negishut/",
   "/kelim/shichva/",

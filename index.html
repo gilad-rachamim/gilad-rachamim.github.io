@@ -19,15 +19,18 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=cb1a2bbb">
-<link rel="stylesheet" href="/assets/search.css?v=2e9af83c">
+<link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="expect" href="#hk-search" blocking="render">
+<link rel="stylesheet" href="/assets/site.css?v=ca47a812">
+<link rel="stylesheet" href="/assets/search.css?v=33d98c9d">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4QR4583VST');</script>
-<script src="/assets/track.js?v=ca51c9e7" defer></script>
+<script src="/assets/track.js?v=a3522f84" defer></script>
 <script src="/assets/kishur.js?v=4ef65215" defer></script>
-<style>.home{max-width:32rem;margin:0 auto;padding:2.5rem 1.25rem 2rem;text-align:center}.me{width:7.5rem;height:7.5rem;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin:0 auto 1.5rem}.home h1{font-weight:700;font-size:clamp(2rem,8vw,2.8rem);color:var(--cream)}.tag{color:var(--muted);margin-top:.4rem}.doors{display:grid;gap:.9rem;margin-top:2.25rem;text-align:right}.card.soon{opacity:.55;border-style:dashed}.geula{margin-top:2.75rem}.geula h2{color:var(--gold);font-size:1.6rem}.geula p{color:var(--muted);margin:.35rem 0 1rem}</style><link rel="stylesheet" href="/assets/chanuka-games.css?v=65ab4461">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://hakelim.com/", "mainEntity": {"@type": "Person", "name": "גילעד רחמים אביעד", "jobTitle": "מוהל מוסמך", "url": "https://hakelim.com/mohel/", "image": "https://hakelim.com/mohel/gilad.jpg"}}</script><style>.home{max-width:32rem;margin:0 auto;padding:2.5rem 1.25rem 2rem;text-align:center}.me{width:7.5rem;height:7.5rem;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin:0 auto 1.5rem}.home h1{font-weight:700;font-size:clamp(2rem,8vw,2.8rem);color:var(--cream)}.tag{color:var(--muted);margin-top:.4rem}.doors{display:grid;gap:.9rem;margin-top:2.25rem;text-align:right}.card.soon{opacity:.55;border-style:dashed}.geula{margin-top:2.75rem}.geula h2{color:var(--gold);font-size:1.6rem}.geula p{color:var(--muted);margin:.35rem 0 1rem}</style><link rel="stylesheet" href="/assets/chanuka-games.css?v=65ab4461">
 </head>
-<body class="">
+<body class="is-hub">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <!-- איורי קו בזהב – מצוירים לאתר של גילעד רחמים המוהל. שימוש: <svg class="ic"><use href="/assets/icons.svg#kos"/></svg> -->
   <symbol id="kos" viewBox="0 0 48 48"><path d="M15 6h18c0 11-3 18-9 20-6-2-9-9-9-20Z"/><path d="M17 11c3 1.5 11 1.5 14 0"/><path d="M24 26v12"/><path d="M16 42c2-3 14-3 16 0"/><path d="M16 42h16"/></symbol>
@@ -56,7 +59,7 @@
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="topbar">
   <div class="in">
-    <a class="brand" href="/mohel/"><img src="/mohel/gilad.jpg" alt="" width="600" height="600"><b>גילעד רחמים המוהל</b></a>
+    <a class="brand" href="/mohel/" aria-label="גילעד רחמים המוהל"><img src="/mohel/gilad.jpg" alt="" width="600" height="600"><b>גילעד רחמים המוהל</b></a>
     <nav class="topnav" aria-label="ניווט ראשי">
       <a href="/mohel/yerushalaim/">מוהל בירושלים</a>
       <a href="/mohel/sipur/">הסיפור</a>
@@ -71,7 +74,53 @@
 <div id="hk-search" class="no-print"></div>
 
 <main id="main">
-<a class="cd-banner" id="cd-banner" href="/kodesh/chanuka/" hidden></a>
+<a class="cd-banner" id="cd-banner" href="/kodesh/chanuka/" hidden></a><script>/* חנוכה תשפ"ז: ספירה לאחור, "הלילה נר X" ובאנר עונתי שנעלם אחרי 13.12.2026 */
+(function () {
+  var NAMES = ['', 'ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שביעי', 'שמיני'];
+  var TARGET = Date.UTC(2026, 11, 4, 13, 45); /* 15:45 שעון ישראל, לפני כניסת השבת */
+  function ilParts(d) {
+    try {
+      var f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d).split('-');
+      return { y: +f[0], m: +f[1], d: +f[2] };
+    } catch (e) { return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }; }
+  }
+  function state(now) {
+    var p = ilParts(now);
+    if (p.y > 2026 || (p.y === 2026 && p.m > 12) || (p.y === 2026 && p.m === 12 && p.d >= 14)) return { k: 'over' };
+    if (p.y === 2026 && p.m === 12 && p.d >= 4 && p.d <= 11) return { k: 'night', n: p.d - 3 };
+    if (p.y === 2026 && p.m === 12 && (p.d === 12 || p.d === 13)) return { k: 'ninth' };
+    return { k: 'before', ms: TARGET - now.getTime() };
+  }
+  function link(n) { return '/kodesh/chanuka/nerot/#nerot-' + n; }
+  function days(ms) { return Math.max(0, Math.ceil(ms / 86400000)); }
+  var box = document.getElementById('cd-box'), ban = document.getElementById('cd-banner');
+  function render() {
+    var s = state(new Date());
+    if (box) {
+      if (s.k === 'before') {
+        var t = Math.max(0, s.ms), d = Math.floor(t / 86400000), h = Math.floor(t % 86400000 / 3600000), m = Math.floor(t % 3600000 / 60000), sec = Math.floor(t % 60000 / 1000);
+        box.innerHTML = '<b>עד הדלקת הנר הראשון</b><div class="cd-t" role="timer" aria-live="off"><span><em>' + d + '</em>ימים</span><span><em>' + h + '</em>שעות</span><span><em>' + m + '</em>דקות</span><span><em>' + sec + '</em>שניות</span></div>' +
+          '<p class="cg-st">ההדלקה ביום שישי, 4 בדצמבר 2026, לפני כניסת השבת. <a class="gold" href="/kodesh/chanuka/nerot/">הזמן המדויק לעיר שלכם</a>.</p>';
+      } else if (s.k === 'night') {
+        box.innerHTML = '<b>הלילה: נר ' + NAMES[s.n] + '</b><p>' + (s.n === 1 ? 'נר אחד ושמש' : s.n + ' נרות ושמש') + '. <a class="gold" href="' + link(s.n) + '">סדר ההדלקה והברכות של הלילה</a>.</p>' +
+          '<p class="cg-st"><a class="gold" href="/kodesh/chanuka/sipurim/?n=' + s.n + '">סיפור הלילה</a> · <a class="gold" href="/kodesh/chanuka/mischakim/hadlaka/">להתאמן בהדלקה</a></p>';
+      } else if (s.k === 'ninth') {
+        box.innerHTML = '<b>היום התשיעי</b><p>החג נגמר. <a class="gold" href="/kodesh/chanuka/tshii/">המדורה של היום התשיעי</a>.</p>';
+      } else { box.hidden = true; }
+    }
+    if (ban) {
+      var txt = '';
+      if (s.k === 'before') txt = '<b>חנוכה תשפ"ז בעוד ' + days(s.ms) + ' ימים</b> · משחקים, יצירה ושירים למשפחה ←';
+      else if (s.k === 'night') txt = '<b>הלילה נר ' + NAMES[s.n] + '</b> · סדר ההדלקה ←';
+      else if (s.k === 'ninth') txt = '<b>היום התשיעי</b> · המדורה והסיום ←';
+      if (txt) { ban.innerHTML = txt; ban.href = s.k === 'night' ? link(s.n) : (s.k === 'ninth' ? '/kodesh/chanuka/tshii/' : '/kodesh/chanuka/'); ban.hidden = false; }
+      else { ban.hidden = true; }
+    }
+    if (s.k === 'before' && box) setTimeout(render, 1000);
+  }
+  if (box || ban) render();
+})();
+</script>
 <div class="home">
   <img class="me" src="/mohel/gilad.jpg" alt="גילעד רחמים אביעד" width="600" height="600">
   <h1>גילעד רחמים אביעד</h1>
@@ -95,7 +144,7 @@
     </div>
   </section>
 </div>
-
+<style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/bait/">כלים למשפחה ולבית</a></li><li><a href="/bait/kniyot/">רשימת קניות שבועית</a></li><li><a href="/bait/matana/">מתנה קבוצתית</a></li><li><a href="/bait/mazgan/">שלט אוניברסלי למזגן ושלט למזגן מהטלפון</a></li><li><a href="/bait/mevi/">מי מביא מה</a></li><li><a href="/bait/mismachim/">המסמכים של הבית: תוקף דרכון, רישיון וביטוח</a></li><li><a href="/bait/shabat/">תפריט לשבת ומתכנן אורחים</a></li><li><a href="/bait/shigra/">לוח משימות לילדים: שגרת בוקר וערב</a></li><li><a href="/bait/toranut/">לוח תורנויות משפחתי</a></li><li><a href="/claude-kvutza/">פרומפטים לקלוד: 12 פרומפטים מוכנים להעתקה</a></li></ul></nav>
 </main>
 
 <footer class="site-foot">
@@ -112,8 +161,8 @@
   <a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%91%D7%A8%D7%99%D7%AA%20%D7%9E%D7%99%D7%9C%D7%94">ווטסאפ</a>
   <a class="btn btn-line" href="/mohel/madrich/">מדריך חינם</a>
 </nav>
-<script src="/assets/chanuka-countdown.js?v=cbcb021c" defer></script><script src="/assets/yt.js?v=41fc3d37" defer></script>
+<script src="/assets/yt.js?v=41fc3d37" defer></script>
 <script src="/assets/hakraa-daf.js?v=5b6fd0b2" defer></script>
-<script src="/assets/search.js?v=2cfdc150" defer></script>
+<script src="/assets/search.js?v=0f9dedf8" defer></script>
 </body>
 </html>

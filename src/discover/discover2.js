@@ -11,7 +11,7 @@
   function css() {
     if (d.getElementById('hk-nx-css')) return;
     var s = d.createElement('style'); s.id = 'hk-nx-css';
-    s.textContent = '.hk-nx{position:fixed;inset-inline:.6rem;bottom:.6rem;z-index:40;max-width:34rem;margin-inline:auto;display:flex;align-items:center;gap:.5rem;padding:.4rem .5rem .4rem .8rem;border-radius:.8rem;background:#1b1b1b;color:#f3ead2;border:1px solid #d8b35f;box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:.95rem;line-height:1.4;animation:hknx .25s ease-out}.hk-nx a{color:#f3d98c;font-weight:700}.hk-nx button{flex:none;min-width:44px;min-height:44px;margin-inline-start:auto;border:0;background:transparent;color:#f3ead2;font-size:1.3rem;cursor:pointer}.hk-nx button:focus-visible,.hk-nx a:focus-visible{outline:3px solid #f3d98c;outline-offset:2px}@keyframes hknx{from{transform:translateY(12px);opacity:0}}@media (prefers-reduced-motion:reduce){.hk-nx{animation:none}}@media print{.hk-nx{display:none}}';
+    s.textContent = '.hk-nx{position:fixed;inset-inline:.6rem;bottom:.6rem;z-index:40;max-width:34rem;margin-inline:auto;display:flex;align-items:center;gap:.5rem;padding:.4rem .5rem .4rem .8rem;border-radius:.8rem;background:#fff;color:#0f172a;border:2px solid #1d4ed8;box-shadow:0 6px 20px rgba(15,23,42,.25);font-size:.95rem;line-height:1.4;animation:hknx .25s ease-out}.hk-nx a{color:#1d4ed8;font-weight:700}.hk-nx button{flex:none;min-width:44px;min-height:44px;margin-inline-start:auto;border:0;background:transparent;color:#0f172a;font-size:1.3rem;cursor:pointer}.hk-nx button:focus-visible,.hk-nx a:focus-visible{outline:3px solid #c2410c;outline-offset:2px}@keyframes hknx{from{transform:translateY(12px);opacity:0}}@media (prefers-reduced-motion:reduce){@media(max-width:768px){.hk-nx{bottom:calc(64px + env(safe-area-inset-bottom))}}.hk-nx{animation:none}}@media print{.hk-nx{display:none}}';
     d.head.appendChild(s);
   }
   function show(html, src, to) {
@@ -20,7 +20,7 @@
     var b = d.createElement('div'); b.className = 'hk-nx'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'הצעה לכלי הבא');
     b.innerHTML = '<span>' + html + '</span><button type="button" aria-label="סגירה">×</button>';
     var bar = d.getElementById('install-bar');
-    if (bar && !bar.hidden && bar.offsetHeight) b.style.bottom = (bar.offsetHeight + 10) + 'px';
+    if (bar && !bar.hidden && bar.offsetHeight) b.style.bottom = (bar.offsetHeight + 10 + (innerWidth <= 768 ? 60 : 0)) + 'px';
     b.querySelector('button').onclick = function () { b.remove(); };
     b.querySelector('a').addEventListener('click', function () { gt('discover_click', { src: src, to: to }); });
     d.body.appendChild(b); return true;

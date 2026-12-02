@@ -7,11 +7,15 @@
   var stage = leaf === 'toda' ? 'toda' : leaf === 'shidrug' ? 'shidrug' : (leaf === 'toda-shidrug' || leaf === 'toda-kurs') ? 'toda-shidrug' : leaf === 'toda-kniya' ? 'toda-kniya' : leaf === 'asara' ? 'asara' : 'landing';
   function fb(type, data) { try { if (window.fbq) fbq('track', type, data || {}); } catch (e) {} }
   function ga(name, data) { try { if (window.gtag) gtag('event', name, data || {}); } catch (e) {} }
+  // 25.11.2026: תג Google Ads (חשבון 329-093-3309) – המרה 'ליד - מתנת קלוד' בשליחת הטופס בדף /matana/claude/
+  var AW = 'AW-649545728';
+  try { if (window.gtag) gtag('config', AW); } catch (e) {}
   function ev(name, ch) {
     var d = { page: slug, channel: ch, utm_content: q.get('utm_content') || '' };
     if (name === 'contact') fb('Contact', { content_name: 'matana_' + slug + '_' + ch });
     else fb('Lead', { content_name: 'matana_' + slug + '_' + ch });
     ga(name === 'contact' ? 'generate_lead' : name, d);
+    if (name === 'generate_lead' && ch === 'form' && slug === 'claude') { try { if (window.gtag) gtag('event', 'conversion', { send_to: AW + '/Iog2COfHl78dEICQ3bUC' }); } catch (e) {} }
   }
   // צפייה בתוכן: דף המתנה ודף המדרגות
   if (stage === 'landing' || stage === 'shidrug') fb('ViewContent', { content_name: 'matana_' + slug + '_' + stage });
@@ -38,7 +42,9 @@
     } catch (e) {}
   }
   var h1 = $('h1[data-h]');
-  if (h1) { try { var m = JSON.parse(h1.getAttribute('data-h')), c = q.get('utm_content'); if (c && m[c]) h1.textContent = m[c]; } catch (e) {} }
+  if (h1) { try { var m = JSON.parse(h1.getAttribute('data-h')), c = q.get('utm_content'); if (c && m[c]) { var fr = h1.querySelector('.free'); h1.textContent = m[c]; if (fr) { h1.insertBefore(document.createTextNode(' '), h1.firstChild); h1.insertBefore(fr, h1.firstChild); } } } catch (e) {} }
+  var sb = $('.mt-sub[data-h]');
+  if (sb) { try { var ms = JSON.parse(sb.getAttribute('data-h')), cs = q.get('utm_content'); if (cs && ms[cs]) sb.textContent = ms[cs]; } catch (e) {} }
   // קוד מקור בנוסח הווטסאפ (25.11.2026): "(קוד: קמפיין-מודעה)" בשורה אחרונה משלו, אחרי שורות המילוי, מה-utm, כדי שנדע מאיזו מודעה הגיע הליד. נקרא ב-tools/matana_reply.py
   (function () {
     var cl = function (v) { return (v || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 16); };
@@ -58,6 +64,8 @@
       if (f.elements._honey && f.elements._honey.value) return;
       var em = f.elements.email.value.trim(), nm = f.elements['שם'].value.trim(), er = $('.mt-err', f);
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { er.textContent = 'נא למלא מייל תקין'; return; }
+      var must = f.querySelector('input[data-must]');
+      if (must && !must.checked) { er.textContent = must.getAttribute('data-must'); must.focus(); return; }
       er.textContent = '';
       var b = $('button[type=submit]', f); b.disabled = true; b.textContent = 'שולח…';
       ev('generate_lead', 'form');
@@ -68,6 +76,8 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-wa]');
     if (a) ev('contact', 'wa_' + a.getAttribute('data-wa'));
+    var s = e.target.closest && e.target.closest('a[data-save]');
+    if (s) ev('contact', 'save_' + s.getAttribute('data-save'));
     var c = e.target.closest && e.target.closest('a[data-co]');
     if (c) {
       var val = parseFloat(c.getAttribute('data-co')) || 0, nm = c.getAttribute('data-name') || '';

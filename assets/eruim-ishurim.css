@@ -26,7 +26,7 @@
 .ish-glist li.ans{opacity:.75}
 .ish-glist .nm{color:var(--cream);font-weight:600;min-width:0;overflow-wrap:anywhere}
 .ish-glist .ph{grid-column:1/-1;font-size:.82rem;color:var(--muted);direction:ltr;text-align:right}
-.ish-glist .go{display:inline-flex;align-items:center;gap:.3rem;padding:.35rem .7rem;border-radius:999px;background:var(--gold);color:var(--ink);font:700 .85rem var(--sans);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.ish-glist .go{display:inline-flex;align-items:center;gap:.3rem;padding:.35rem .7rem;border-radius:999px;background:var(--cta);color:var(--ink);font:700 .85rem var(--sans);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
 .ish-glist .go.line{background:none;border:1px solid var(--gold-soft);color:var(--cream)}
 .ish-glist .go .ic{width:1em;height:1em}
 .ish-glist li.gh{display:block;border:0;padding:.7rem .2rem .1rem;font:700 .9rem var(--sans);color:var(--gold)}

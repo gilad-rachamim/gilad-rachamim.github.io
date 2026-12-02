@@ -31,7 +31,7 @@
     var h1 = document.querySelector("main h1");
     var lines = [(B.msg || "שלום, השתמשתי בכלי באתר שלכם ורציתי להמשיך."), ""];
     if (h1) lines.push(h1.textContent.trim());
-    var r = resultText(); if (r) { lines.push(""); lines.push(r); }
+    var r = window.hkResult ? window.hkResult() : resultText(); if (r) { lines.push(""); lines.push(r); }
     var num = String(B.whatsapp || "").replace(/\D/g, "");
     return "https://wa.me/" + num + "?text=" + encodeURIComponent(lines.join("\n"));
   }
@@ -50,6 +50,9 @@
     else if (mode === "free") body.classList.add("hk-free");
 
     var main = document.getElementById("main");
+    // סרטון ההדגמה של האתר מוזרק אחרי הטעינה: מסירים אותו מדף של לקוח
+    function dropVid() { var v = main && main.querySelectorAll(".dv-sec"); for (var i = 0; v && i < v.length; i++) v[i].parentNode.removeChild(v[i]); }
+    dropVid(); try { new MutationObserver(dropVid).observe(main, { childList: true }); } catch (e) { }
     var top = null;
     if (mode !== "free") {
       top = el("div", "hk-top");
@@ -104,7 +107,33 @@
     if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.documentElement);
     window.addEventListener("load", sendHeight); setInterval(sendHeight, 1500);
   }
+  // הצצה: המחשבון עולה עם דוגמה מלאה. לא נספר כשימוש, ושום דבר לא נשאר באחסון של הגולש.
+  function demoFill() {
+    var sets = [
+      { "pz-start": "2020-03-01", "pz-end": "2026-10-31", "pz-salary": "12000" },
+      { "mk-a": "40000", "mk-c": "3000", "mk-p": "6" }
+    ];
+    var set = sets.filter(function (s) { return Object.keys(s).every(function (id) { var el = document.getElementById(id); return el && !el.value; }); })[0];
+    if (!set) return;
+    var gt = window.gtag, tu = window.toolUsed, before = null, i, k;
+    try { before = {}; for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); before[k] = localStorage.getItem(k); } } catch (e) { before = null; }
+    window.gtag = window.toolUsed = function () {};
+    try {
+      var last;
+      Object.keys(set).forEach(function (id) { last = document.getElementById(id); last.value = set[id]; });
+      last.dispatchEvent(new Event("change", { bubbles: true }));
+    } finally {
+      window.gtag = gt; window.toolUsed = tu;
+      try {
+        if (before) {
+          var now = []; for (i = 0; i < localStorage.length; i++) now.push(localStorage.key(i));
+          now.forEach(function (k) { if (!(k in before)) localStorage.removeItem(k); else if (localStorage.getItem(k) !== before[k]) localStorage.setItem(k, before[k]); });
+        }
+      } catch (e) {}
+    }
+  }
   if (preview) {
+    demoFill();
     window.addEventListener("message", function (e) {
       if (e.origin !== location.origin || !e.data || !e.data.hkBrand) return;
       var n = e.data.hkBrand;

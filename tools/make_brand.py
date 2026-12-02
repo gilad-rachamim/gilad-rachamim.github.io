@@ -13,7 +13,7 @@ canonical לכלי המקורי), kelim/b/<slug>/index.html (דף מרכז), emb
 בלי לוגו או בלי צבע ב-brand.json: הצבעים מחולצים מהלוגו לבד וחוזרים ל-brand.json.
 slug בשם free = הטמעה חינם של הכלים הרגילים עם שורת קרדיט (בלי לוגו, בלי וואטסאפ).
 """
-import argparse, colorsys, datetime, html, json, pathlib, re, shutil, sys
+import argparse, colorsys, datetime, html, json, pathlib, re, shutil, sys, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC_B = ROOT / "src" / "pages" / "kelim" / "b"
@@ -91,6 +91,9 @@ def strip_page(h, brand, tool_path, tool_slug):
     h = re.sub(r"<nav class=\"crumbs\".*?</nav>", "", h, flags=re.S)
     h = re.sub(r"<div class=\"chesed[^\"]*\"[^>]*>.*?</div>", "", h, flags=re.S)
     h = re.sub(r"<section class=\"k-sec dv-sec.*?</section>", "", h, flags=re.S)  # סרטון הדגמה של האתר
+    h = re.sub(r"<div class=\"k-promo\"[^>]*></div>", "", h)  # סרטון קצר בראש הכלי
+    h = re.sub(r"<link rel=\"stylesheet\" href=\"/assets/promo-video\.css[^\"]*\">", "", h)
+    h = re.sub(r"<script src=\"/assets/promo-video\.js[^\"]*\" defer></script>", "", h)
     # מהסוף של הכלי עד סוף main: וידאו, טקסט SEO, שאלות ותשובות, כלים קשורים
     end = h.find("</main>")
     cuts = [i for i in (h.find("<style>.dv-sec"), h.find('<section class="k-sec seo-txt"')) if 0 < i < end]
@@ -99,8 +102,9 @@ def strip_page(h, brand, tool_path, tool_slug):
     h = h[:min(cuts)] + h[end:]
     h = re.sub(r"<section class=\"fb no-print\".*?</footer>", "", h, flags=re.S)
     h = re.sub(r"<div class=\"install-bar\".*?</div>\s*", "", h, flags=re.S)
+    h = re.sub(r"<nav class=\"hk-bnav.*?</nav>\s*", "", h, flags=re.S)  # הסרגל התחתון של האתר
     h = re.sub(r"<script>document\.addEventListener\('click',function\(e\)\{var a=e\.target\.closest\('\[data-ft\]'\).*?</script>", "", h, flags=re.S)
-    for js in ("hakraa-daf", "search", "discover", "discover2", "helper"):
+    for js in ("hakraa-daf", "search", "discover", "discover2", "helper", "madrich"):
         h = re.sub(r"<script src=\"/assets/%s\.js[^\"]*\" defer></script>\s*" % js, "", h)
     h = re.sub(r"<script>!function\(f,b,e,v,n,t,s\)\{if\(f\.fbq\).*?</script>", "", h, flags=re.S)  # בלי פיקסל מטא אצל לקוחות העסק
     h = re.sub(r"<noscript><img[^>]*facebook\.com/tr[^>]*></noscript>", "", h)
@@ -108,6 +112,22 @@ def strip_page(h, brand, tool_path, tool_slug):
     h = re.sub(r"<link rel=\"(manifest|apple-touch-icon|icon)\"[^>]*>", "", h)
     h = re.sub(r"<meta name=\"robots\"[^>]*>", "", h)
     h = re.sub(r"<link rel=\"stylesheet\" href=\"/assets/search\.css[^\"]*\">", "", h)
+    h = re.sub(r"<aside class=\"newsbar.*?</aside>", "", h, flags=re.S)  # פס החדשות של האתר
+    h = re.sub(r"<script src=\"/assets/(news-bar|kurs)\.js[^\"]*\" defer></script>\s*", "", h)
+    if tool_path.strip("/") == "kesef/mas-atzmai":  # רק המחשבון: בלי קישורי האתר ובלי "החזר מס"
+        h = re.sub(r"<nav class=\"gr-links\".*?</nav>", "", h, flags=re.S)
+        h = re.sub(r"<div class=\"share-row\">.*?</div>", "", h, flags=re.S)
+    if tool_path.strip("/") == "kelim/tamlul":  # בלי הבוט, הקישורים והסיפור של האתר אצל לקוחות העסק
+        h = h.replace('<div id="tl-text"', '<div id="tl-text" data-brand-result')  # בוואטסאפ נשלח התמלול עצמו
+        h = re.sub(r"<section class=\"mdr[ \"].*?</section>\s*", "", h, flags=re.S)  # בלי מדריך הווידאו של האתר
+        h = re.sub(r"<div class=\"panel tl-bot\".*?</a>\s*</div>", "", h, flags=re.S)
+        h = re.sub(r"<section class=\"k-sec\"[^>]*aria-labelledby=\"tl-lefi\">.*?</section>", "", h, flags=re.S)
+        h = re.sub(r"<li><strong>למה זה חינם</strong>.*?</li>", "", h, flags=re.S)
+        h = re.sub(r"<div class=\"share-row\">.*?</div>", "", h, flags=re.S)
+        h = re.sub(r"<div data-install-wrap.*?</p>\s*</div>", "", h, flags=re.S)
+        h = re.sub(r"(<p class=\"note\">התמלול בחינם ובלי הגבלה\. לחצו להמשיך ותמללו כמה שצריך\.)[^<]*(</p>)", r"\g<1>\g<2>", h)
+        h = re.sub(r"(data-unlimited>[^<]*</a>).*?(</div>)", r"\g<1>\g<2>", h, flags=re.S)
+        h = re.sub(r"(id=\"tl-(?:alon|shavua)\")", r"\g<1> hidden", h)
     return h
 
 
@@ -127,6 +147,56 @@ def inject(h, brand, tool_slug):
     # GA4: תג העסק על כל אירוע בדף
     h = h.replace("gtag('config','G-4QR4583VST');",
                   "gtag('config','G-4QR4583VST',{brand:'%s'});gtag('set',{brand:'%s'});" % (brand["slug"], brand["slug"]), 1)
+    return h
+
+
+# ---------- ערכת "פרו": כותרת גדולה, פרטי קשר ופס וואטסאפ קבוע (brand.json: "pro") ----------
+def pro_layer(h, cfg, slug, tool, logo_url, v):
+    pro = cfg["pro"]
+
+    def e(s):
+        return html.escape(s or "", quote=True)
+
+    wa = "https://wa.me/%s" % re.sub(r"\D", "", cfg.get("whatsapp", ""))
+    tel = re.sub(r"[^\d+]", "", cfg.get("phone", ""))
+    hero = ('<header class="k-hero pro-hero"><div class="pro-brand"><img src="%s" alt="הלוגו של %s" width="76" height="76">'
+            '<div><b>%s</b><span>%s</span></div></div><h1>%s <em>%s</em></h1><p>%s</p><ul class="pro-chips">%s</ul></header>') % (
+        e(logo_url), e(cfg["name"]), e(cfg["name"]), e(pro.get("kick")), e(pro["title"]), e(pro.get("title_em")), e(pro.get("sub")),
+        "".join("<li>%s</li>" % e(c) for c in pro.get("chips", [])))
+    h, n = re.subn(r'<header class="k-hero">.*?</header>', lambda m: hero, h, count=1, flags=re.S)
+    if not n:
+        raise SystemExit("ערכת פרו: לא נמצאה כותרת הכלי")
+    links = '<a class="pro-wa" href="%s" target="_blank" rel="noopener">💬 וואטסאפ</a><a href="tel:%s">📞 %s</a>' % (wa, tel, e(cfg.get("phone")))
+    if pro.get("address"):
+        links += '<a href="https://www.google.com/maps/search/?api=1&amp;query=%s" target="_blank" rel="noopener">📍 ניווט למשרד</a>' % (
+            urllib.parse.quote(pro["address"]))
+    if pro.get("site"):
+        links += '<a href="%s" target="_blank" rel="noopener">🌐 לאתר המשרד</a>' % e(pro["site"])
+    contact = '<section class="pro-contact" aria-labelledby="pro-c"><h2 id="pro-c">%s</h2><p>%s</p><div>%s</div></section>' % (
+        e(pro.get("contact_title", "מדברים איתנו")), e(pro.get("address")), links)
+    bar = ('<nav class="pro-bar" aria-label="יצירת קשר"><a class="pro-wa" href="%s" target="_blank" rel="noopener" data-idle="%s">%s</a>'
+           '<a class="pro-tel" href="tel:%s" aria-label="להתקשר">📞</a></nav>') % (wa, e(pro.get("bar")), e(pro.get("bar")), tel)
+    if "</main>" not in h or '<script src="/assets/brand.js' not in h:
+        raise SystemExit("ערכת פרו: מבנה הדף לא צפוי")
+    h = h.replace("</main>", "</main>" + contact, 1)
+    h = h.replace('<script src="/assets/brand.js',
+                  bar + '\n<script src="/assets/brand-pro.js?v=%s" defer></script>\n<script src="/assets/brand.js' % v, 1)
+    meta = {"og:title": pro.get("og_title"), "og:description": pro.get("og_description"),
+            "description": pro.get("og_description"), "og:site_name": cfg["name"],
+            "og:url": "%s/kelim/b/%s/%s/" % (SITE, slug, tool)}
+    og = SRC_B / slug / "og.jpg"
+    if og.exists():
+        shutil.copyfile(og, OUT_B / slug / "og.jpg")
+        meta["og:image"] = "%s/kelim/b/%s/og.jpg?v=%s" % (SITE, slug, v)
+    for k, val in meta.items():
+        if val:
+            h = re.sub(r'(<meta (?:property|name)="%s" content=")[^"]*(")' % re.escape(k),
+                       lambda m: m.group(1) + e(val) + m.group(2), h)
+    h = h.replace("</head>", '<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet">'
+                  '<link rel="stylesheet" href="/assets/brand-pro.css?v=%s">\n</head>' % v, 1)
+    h, n = re.subn(r'(<body\b[^>]*?class=")', lambda m: m.group(1) + "hk-pro ", h, count=1)
+    if not n:
+        raise SystemExit("ערכת פרו: ל-body אין class")
     return h
 
 
@@ -186,6 +256,10 @@ def build_brand(slug):
         brand = {"slug": slug, "mode": mode, "name": cfg.get("name", ""), "_v": v, "_pub": pub}
         h = strip_page(h, brand, t, s)
         h = inject(h, brand, s)
+        if cfg.get("pro"):
+            h = pro_layer(h, cfg, slug, s, logo_url, v)
+        elif mode != "free" and cfg.get("logo") and (src / cfg["logo"]).exists():
+            h = share_meta(h, cfg, slug, src / cfg["logo"], out, v)  # תצוגה מקדימה בוואטסאפ: הלוגו והשם של העסק
         d = out / s
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(h, encoding="utf-8")
@@ -197,27 +271,61 @@ def build_brand(slug):
     return made
 
 
+def share_meta(h, cfg, slug, logo, out, v):
+    """28.11.2026: בקישור שנשלח בוואטסאפ רואים את הלוגו ושם העסק, לא את תמונת השיתוף הכללית של האתר."""
+    from PIL import Image
+    card = Image.new("RGB", (1200, 630), "#ffffff")
+    c1 = cfg.get("color") or "#1d4e89"
+    card.paste(Image.new("RGB", (1200, 26), c1), (0, 0))
+    card.paste(Image.new("RGB", (1200, 26), cfg.get("color2") or c1), (0, 604))
+    im = Image.open(logo).convert("RGBA")
+    im.thumbnail((900, 440), Image.LANCZOS)
+    if im.width < 500 and im.height < 300:  # לוגו קטן: מגדילים עד פי שניים
+        k = min(2, 900 / im.width, 440 / im.height)
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    card.paste(im, ((1200 - im.width) // 2, (630 - im.height) // 2), im)
+    card.save(out / "og.jpg", quality=88, optimize=True)
+    name = html.escape(cfg.get("name", ""), quote=True)
+    img = "%s/kelim/b/%s/og.jpg?v=%s" % (SITE, slug, v)
+
+    def put(h, key, val, add=None):
+        return re.sub(r'(<meta (?:property|name)="%s" content=")([^"]*)(")' % re.escape(key),
+                      lambda m: m.group(1) + (add(m.group(2)) if add else val) + m.group(3), h)
+    h = put(h, "og:image", img)
+    h = put(h, "twitter:image", img)
+    h = put(h, "og:site_name", name)
+    return put(h, "og:title", "", lambda t: t if name in t else t + " – " + name)
+
+
 def write_hub(out, slug, cfg, made, mode, logo_url, v):
     pub = {"slug": slug, "mode": "hub", "name": cfg.get("name", ""), "phone": cfg.get("phone", ""), "color": cfg.get("color", "#1d4e89"),
            "color2": cfg.get("color2", "#f2b705"), "logo_url": logo_url, "credit": cfg.get("credit", "small"), "demo": bool(cfg.get("demo")),
            "canonical": SITE + "/kelim/"}
     cards = "".join('<a href="/kelim/b/%s/%s/">%s</a>' % (slug, s, html.escape(LABELS.get(t, s))) for s, t in made)
+    # 28.11.2026: גם לדף הכלים יש תצוגה מקדימה בוואטסאפ (לוגו, כותרת ותיאור)
+    name = html.escape(cfg.get("name", ""), quote=True)
+    desc = "בחינם, בלי הגבלה ובלי הרשמה: %s." % ", ".join(html.escape(LABELS.get(t, k), quote=True) for k, t in made)
+    og = [("og:type", "website"), ("og:locale", "he_IL"), ("og:site_name", name), ("og:title", name + ": הכלים שלנו"),
+          ("og:description", desc), ("og:url", "%s/kelim/b/%s/" % (SITE, slug))]
+    if (out / "og.jpg").exists():
+        og.append(("og:image", "%s/kelim/b/%s/og.jpg?v=%s" % (SITE, slug, v)))
+    social = '<meta name="description" content="%s">' % desc + "".join('<meta property="%s" content="%s">' % kv for kv in og)
     h = ('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
          "<title>%s: הכלים שלנו</title><meta name=\"robots\" content=\"noindex,follow\"><link rel=\"canonical\" href=\"%s/kelim/\">"
          '<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/kelim.css"><link rel="stylesheet" href="/assets/brand.css?v=%s">'
          "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST\"></script>"
          "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4QR4583VST',{brand:'%s'});</script>"
          "<script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=' hk-embed';</script>"
-         '<script type="application/json" id="hk-brand">%s</script></head>'
+         '<script type="application/json" id="hk-brand">%s</script>%s</head>'
          '<body class="site-kelim" data-brand="%s" data-tool="brand_hub"><main id="main"><header class="k-hero"><h1>%s: הכלים שלנו</h1>'
-         '<p class="sub">כלים חינמיים לחישוב, בלי הרשמה. בוחרים כלי ומתחילים.</p></header><div class="hk-hub">%s</div></main>'
+         '<p class="sub">כלים חינמיים, בלי הרשמה. בוחרים כלי ומתחילים.</p></header><div class="hk-hub">%s</div></main>'
          '<script src="/assets/brand.js?v=%s" defer></script></body></html>'
-         % (html.escape(cfg.get("name", "")), SITE, v, slug, json.dumps(pub, ensure_ascii=False).replace("</", "<\\/"), slug,
+         % (html.escape(cfg.get("name", "")), SITE, v, slug, json.dumps(pub, ensure_ascii=False).replace("</", "<\\/"), social, slug,
             html.escape(cfg.get("name", "")), cards, v))
     (out / "index.html").write_text(h, encoding="utf-8")
 
 
-LABELS = {"kesef/pidyon-chufsha": "מחשבון פדיון חופשה", "kesef/dmey-havraa": "מחשבון דמי הבראה", "kesef/shaot-nosafot": "מחשבון שעות נוספות", "kesef/zchuyot-pitorin": "מחשבון זכויות בפיטורין", "kesef/hodaa-mukdemet": "מחשבון הודעה מוקדמת", "kesef/pitzuyim-shaati": "מחשבון פיצויי פיטורין לעובד שעתי", "esek/tafrit": "תפריט דיגיטלי עם QR", "esek/tmchur-mana": "מחשבון תמחור מנה", "esek/hazmana-vatsap": "קישור הזמנה בוואטסאפ", "kesef/pitzuyim-pitorin": "מחשבון פיצויי פיטורין", "kesef/hechzer": "בדיקת החזר מס", "kelim/cheshbon/mikdamot": "מחשבון מקדמות מס הכנסה"}
+LABELS = {"kelim/tamlul": "תמלול הקלטות", "kesef/pidyon-chufsha": "מחשבון פדיון חופשה", "kesef/dmey-havraa": "מחשבון דמי הבראה", "kesef/shaot-nosafot": "מחשבון שעות נוספות", "kesef/zchuyot-pitorin": "מחשבון זכויות בפיטורין", "kesef/hodaa-mukdemet": "מחשבון הודעה מוקדמת", "kesef/pitzuyim-shaati": "מחשבון פיצויי פיטורין לעובד שעתי", "esek/tafrit": "תפריט דיגיטלי עם QR", "esek/tmchur-mana": "מחשבון תמחור מנה", "esek/hazmana-vatsap": "קישור הזמנה בוואטסאפ", "kesef/pitzuyim-pitorin": "מחשבון פיצויי פיטורין", "kesef/hechzer": "בדיקת החזר מס", "kelim/cheshbon/mikdamot": "מחשבון מקדמות מס הכנסה", "kesef/mas-atzmai": "מחשבון מס לעצמאי 2026"}
 
 
 def write_embed(src, slug, cfg, made):
@@ -244,7 +352,8 @@ def check():
         if "fbq(" in h: probs.append("פיקסל מטא")
         if "github.io" in h.replace("O=\"gilad-rachamim.github.io\"", ""): probs.append("קישור github.io")
         if 'class="topbar"' in h or 'class="site-foot' in h: probs.append("נשאר ניווט של האתר")
-        if "hk-brand" not in h: probs.append("אין שכבת מיתוג")
+        # דפי כרטיס ידניים (בלי brand.json, למשל כרטיס ביקור) אינם כלים ממותגים: אין להם שכבת מיתוג
+        if "hk-brand" not in h and (SRC_B / p.parent.relative_to(OUT_B).parts[0] / "brand.json").exists(): probs.append("אין שכבת מיתוג")
         for pr in probs:
             bad += 1; log("❌", rel, pr)
     log("בדיקה:", "תקין" if not bad else "%d בעיות" % bad)

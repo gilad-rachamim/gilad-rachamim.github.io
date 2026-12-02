@@ -1,6 +1,9 @@
 // מחשבון "כמה חוסכים בשנה": הנתונים נשארים בדפדפן.
 (function () {
   'use strict';
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a[data-start]') && window.toolUsed) window.toolUsed('esek_misadot', { how: 'start' });
+  });
   var f = document.getElementById('hs-form'); if (!f) return;
   function n(v) { v = parseFloat(String(v || '').replace(',', '.').replace(/[^\d.]/g, '')); return isFinite(v) ? v : 0; }
   function m(x) { return Math.round(x).toLocaleString('he-IL') + ' ₪'; }

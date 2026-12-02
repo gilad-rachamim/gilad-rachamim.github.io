@@ -25,16 +25,16 @@
 .kh-item .acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.55rem;align-items:center}
 .kh-item .acts a,.kh-item .acts button{font:inherit;font-size:.88rem;padding:.3rem .65rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer;text-decoration:none}
 .kh-item .acts a:hover,.kh-item .acts button:hover{border-color:var(--gold-soft);color:var(--cream)}
-.kh-item .acts input{width:6.5rem;font:inherit;font-size:.9rem;padding:.28rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream)}
+.kh-item .acts input{width:6.5rem;font:inherit;font-size:.9rem;padding:.28rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream)}
 .kh-bar{height:.45rem;border-radius:999px;background:rgba(255,255,255,.08);margin-top:.45rem;overflow:hidden}
-.kh-bar i{display:block;height:100%;background:var(--gold)}
+.kh-bar i{display:block;height:100%;background:var(--cta)}
 /* לוח עליות: כרטיס לכל שבת */
 .kh-week{border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;margin-bottom:.7rem;background:rgba(255,255,255,.03)}
 .kh-week h3{font-family:var(--serif);color:var(--cream);font-size:1.12rem;margin:0 0 .5rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 .kh-week h3 span{color:var(--muted);font-size:.9rem;font-family:inherit}
 .kh-week .r{display:grid;grid-template-columns:7.5rem 1fr;gap:.5rem;align-items:center;margin:.3rem 0}
 .kh-week .r label{color:var(--parchment);font-size:.95rem}
-.kh-week select{font:inherit;font-size:.95rem;padding:.3rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream);width:100%}
+.kh-week select{font:inherit;font-size:.95rem;padding:.3rem .5rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);width:100%}
 /* הדף להדפסה, שלושה סגנונות */
 .kh-card{max-width:40rem;margin:1.2rem auto 0;border-radius:14px;padding:1.2rem 1.1rem;line-height:1.5;border:1px solid #d9cfb4;overflow-x:auto}
 .kh-card h3{font-family:var(--serif);font-size:1.5rem;text-align:center;margin:0}

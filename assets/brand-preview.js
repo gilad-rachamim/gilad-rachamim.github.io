@@ -6,6 +6,12 @@
 
   var pv = $("[data-bp]");
   if (pv) {
+    // מדידה: פעם אחת בביקור, כשנוגעים בהצצה (בשדות המיתוג או בתוך המחשבון שבתוך הדף)
+    var usedPv = false;
+    function used(e) { if (usedPv || !e.isTrusted || !window.toolUsed) return; usedPv = true; window.toolUsed("", { how: "preview" }); }
+    pv.addEventListener("input", used); pv.addEventListener("change", used);
+    function watch() { try { var d = $("iframe", pv).contentDocument; d.addEventListener("input", used); d.addEventListener("change", used); } catch (e) {} }
+    $("iframe", pv).addEventListener("load", watch); watch();
     var fr = $("iframe", pv), st = { name: "", color: "#156556", color2: "#eb961e", phone: "", logoData: "" };
     function send() { try { fr.contentWindow.postMessage({ hkBrand: st }, location.origin); } catch (e) {} }
     fr.addEventListener("load", send);

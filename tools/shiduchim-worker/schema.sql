@@ -1,0 +1,40 @@
+CREATE TABLE IF NOT EXISTS waitlist (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE,
+  gender TEXT NOT NULL,
+  age INTEGER NOT NULL,
+  area TEXT NOT NULL,
+  code TEXT NOT NULL UNIQUE,
+  token TEXT NOT NULL UNIQUE,
+  ref TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'free',
+  created TEXT NOT NULL,
+  ip TEXT NOT NULL,
+  src TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS waitlist_ref ON waitlist (ref);
+CREATE INDEX IF NOT EXISTS waitlist_ip ON waitlist (ip, created);
+
+CREATE TABLE IF NOT EXISTS hakdasha (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  date TEXT NOT NULL,
+  span TEXT NOT NULL,
+  contact TEXT NOT NULL,
+  note TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'pending',
+  created TEXT NOT NULL,
+  ip TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS hakdasha_ip ON hakdasha (ip, created);
+
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  type TEXT NOT NULL,
+  src TEXT NOT NULL DEFAULT '',
+  day TEXT NOT NULL,
+  ip TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS events_day ON events (day, type);
+CREATE INDEX IF NOT EXISTS events_ip ON events (ip, day);

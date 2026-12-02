@@ -106,7 +106,7 @@ meta = {
     "site": "kodesh",
     "nav": "rabanim",
     "lang": "ru",
-    "alt": {"en": "/kodesh/kaddish/en/", "ru": "/kodesh/kaddish/ru/"},
+    "alt": {"he": "/kodesh/kaddish/", "en": "/kodesh/kaddish/en/", "ru": "/kodesh/kaddish/ru/"},
     "crumb_root": "Еврейские инструменты",
     "tool": "kaddish_ru",
     "no_hub": True,
@@ -142,7 +142,7 @@ body = f'''<header class="k-hero">
   <h1>Кадиш – текст на иврите и транслитерация русскими буквами</h1>
   <p class="lead">Кадиш скорбящего строка за строкой: арамейский текст с огласовками, те же слова русскими буквами, чтобы произнести их вслух, и короткое пояснение смысла. Ответы общины отмечены – видно, где сделать паузу.</p>
 </header>
-<nav class="gr-lang" aria-label="Language / Язык"><a href="/kodesh/kaddish/en/" lang="en" hreflang="en">English</a><a href="/kodesh/kaddish/ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a></nav>
+<nav class="gr-lang" aria-label="Language / Язык"><a href="/kodesh/kaddish/" lang="he" hreflang="he">עברית</a><a href="/kodesh/kaddish/en/" lang="en" hreflang="en">English</a><a href="/kodesh/kaddish/ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a></nav>
 
 <section class="k-sec kd-box no-print" aria-labelledby="kd-view-h">
   <h2 id="kd-view-h">Что показывать</h2>

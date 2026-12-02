@@ -5,9 +5,11 @@
  *  doPost   – מקבל טופס מהאתר (assets/lead.js), כותב שורה בגיליון "לידים",
  *             שולח להורה מייל עם המדריך, ולגילעד מייל + push ב-ntfy.
  *  doGet    – קישור "הסרה מהדיוור" (?u=<טוקן>) ובדיקת חיים (?ping=1).
- *  dailyNurture – טריגר יומי (10:00): שולח את מיילי ההמשך לפי הגיליון
+ *  dailyNurture – טריגר יומי (08:00, והשלמה ב-20:00): שולח את מיילי ההמשך לפי הגיליון
  *             "סדרת מיילים" – רק למי שסימן הסכמה, לא בשבת וחג, עד שהסטטוס
  *             נסגר (נקבע / לא רלוונטי / דיברנו) או עד שההורה הסיר את עצמו.
+ *  warmSend_ / warmReplies_ – חימום Sender: מייל שמבקש שם ומתנה שנייה למי שעונה (מתג WARMUP_ON).
+ *  גשר Gmail (מתג נפרד BRIDGE_ON): E1 מבקש תשובה לכתובת hakelim.com, וההערה "גשר <תאריך>" נקראת ב-warmReplies_.
  *  dailyWhatsappList – טריגר יומי (09:00): מייל לגילעד עם קישורי wa.me מוכנים
  *             לפניות ווטסאפ שהגיע זמנן (הוא לוחץ ושולח – בלי שליחה אוטומטית).
  *
@@ -39,6 +41,8 @@ var C = {}; COLS.forEach(function (n, i) { C[n] = i; });
 function doPost(e) {
   var p = (e && e.parameter) || {};
   try {
+    // הסרה בלחיצה אחת (RFC 8058): תוכנת המייל שולחת POST לקישור ההסרה
+    if (p.u && p['List-Unsubscribe'] === 'One-Click') { unsubscribe_(p.u); return txt('ok'); }
     if (p._honey) return txt('ok');                       // בוט
     if (p._bk) return txt(bakashaMail(p));                // בקשות כלים: מייל אישור / "הכלי מוכן"
     var name = clean(p['שם']), phone = normPhone(p['טלפון']), email = clean(p['email']).toLowerCase();
@@ -49,7 +53,6 @@ function doPost(e) {
     if (!name || !(phone || email || shipur)) return txt('missing');
     if (shipur && !(phone || email)) { if (tooMany('anon-shipur', 20)) return txt('ok'); }  // עד 20 הצעות אנונימיות ב-6 שעות
     else if (tooMany(email || phone)) return txt('ok');   // אותו אדם שולח שוב ושוב – לא כותבים ולא שולחים
-    var mailOk = underDailyCap();                          // מעל התקרה היומית: השורה נשמרת, בלי מייל להורה
     var ss = SpreadsheetApp.getActive();
     var sh = sheet(ss, CFG.SHEET_LEADS, COLS);
     var consent = p['מאשר/ת קבלת עדכונים'] ? 'כן' : 'לא';
@@ -73,31 +76,27 @@ function doPost(e) {
     sh.appendRow(row.map(sheetSafe));
     sh.getRange(sh.getLastRow(), C['טלפון'] + 1).setNumberFormat('@').setValue(phone); // לשמור את ה-0 המוביל
 
-    if (consent === 'כן' && gift) { sh.getRange(sh.getLastRow(), C['מייל הבא'] + 1).setValue(addDays(new Date(), 2)); }
+    if (isParasha_(clean(p['מקור']))) {}                       // ערכת הפרשה: בלי סדרת ימים, יוצאת בימי חמישי (parashaWeekly_)
+    else if (consent === 'כן' && gift) { sh.getRange(sh.getLastRow(), C['מייל הבא'] + 1).setValue(addDays(new Date(), 2)); }
     else if (consent === 'כן') { var nx = dueStep(row, new Date()).next; sh.getRange(sh.getLastRow(), C['מייל הבא'] + 1).setValue(nx ? nx[1] : ''); }
-    if (email && mailOk && gift) {
-      try { sendGiftEmail(name, email, token, consent, giftSlug_(clean(p['מקור']))); } catch (eG) { log('מייל מתנה נכשל: ' + eG + ' | ' + email); }
+    // מייל לנרשם: יוצא מיד. כשמכסת MailApp כמעט נגמרה – דרך Gmail API (30.11.2026).
+    // "ממתין למייל" (והריצה היומית משלימה) רק מעל התקרה היומית או כששתי הדרכים נכשלו
+    var src = clean(p['מקור']);
+    if (email && needsMail_(src)) {
+      // הרשמה חוזרת לאותו דף: המייל לא יוצא שוב
+      var late = mailedRecently_(sh.getDataRange().getValues(), email, String(row[C['מקור']]), token) ? DUP_MAIL
+        : underDailyCap() ? sendNow_(name, email, token, consent, src) : PENDING;
+      if (late) sh.getRange(sh.getLastRow(), C['הערות'] + 1).setValue(addNote_(row[C['הערות']], late));
+      else if (isParasha_(src)) parashaMark_(sh, sh.getLastRow());
     }
-    if (email && mailOk && /^כלים: יוטיוב בלי פרסומות/.test(clean(p['מקור']))) {   // הוראות הדף /kelim/yutub-bli-pirsomot/ (24.11.2026)
-      try { sendYoutubeEmail(name, email); } catch (eY) { log('מייל יוטיוב נכשל: ' + eY + ' | ' + email); }
-    }
-    if (email && mailOk && !kelim && !gift) {
-      var src = clean(p['מקור']);
-      if (src === 'מחולל הודעה לברית') sendHazmanaEmail(name, email);
-      else if (src === 'מחולל הודעה לזבד הבת') sendZevedEmail(name, email);
-      else if (src === 'מחולל הודעה לפדיון הבן') sendPidyonEmail(name, email);
-      else sendGuideEmail(name, email, token, consent);
-    }
-    notifyOwner(row, dup);
-    if (!kelim && !gift && isGuideLead_(clean(p['מקור']))) {        // ליד של המדריך → אנשי הקשר של גילעד (לא מפיל את הטופס אם נכשל)
-      try { saveLeadContact_({ name: name, phone: phone, email: email, due: row[C['מועד לידה']], city: row[C['עיר']], date: row[C['תאריך']] }, contactKeys_()); }
-      catch (eC) { log('שמירת איש קשר נכשלה: ' + eC + ' | ' + name); }
-    }
-    if (!mailOk) log('התקרה היומית (' + DAILY_CAP + ') עברה – לא נשלח מייל להורה: ' + email);
+    try { notifyOwner(row, dup); } catch (eO) { log('התראה לגילעד נכשלה: ' + eO); }
+    // כל נרשם → מיד לאנשי הקשר של גילעד, שם מלא + תיאור (30.11.2026). לא מפיל את הטופס; מה שנכשל מושלם בריצה היומית
+    try { saveLeadContact_({ name: name, phone: phone, email: email, due: row[C['מועד לידה']], city: row[C['עיר']], date: row[C['תאריך']], source: row[C['מקור']] }, contactKeys_()); }
+    catch (eC) { log('שמירת איש קשר נכשלה: ' + eC + ' | ' + name); }
     return txt('ok');
   } catch (err) {
     log('doPost error: ' + err + ' | ' + JSON.stringify(p));
-    try { MailApp.sendEmail(CFG.OWNER_EMAIL, 'שגיאה בצינור הלידים', String(err) + '\n\n' + JSON.stringify(p)); } catch (e2) {}
+    try { if (!tooMany('err-mail', 3)) ownerMail_({ subject: 'שגיאה בצינור הלידים', body: String(err) + '\n\n' + JSON.stringify(p) }); } catch (e2) {}
     return txt('error');
   }
 }
@@ -138,19 +137,23 @@ function bakashaMail(p) {
 }
 
 // ---------- הסרה / בדיקה ----------
+function unsubscribe_(token) {
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
+  var data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][C['טוקן']]) === token) {
+      sh.getRange(i + 1, C['הסכמה לדיוור'] + 1).setValue('הוסר');
+      sh.getRange(i + 1, C['מייל הבא'] + 1).setValue('');
+      return true;
+    }
+  }
+  return false;
+}
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha');
+  if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup');
   if (p.u) {
-    var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
-    var data = sh.getDataRange().getValues();
-    for (var i = 1; i < data.length; i++) {
-      if (String(data[i][C['טוקן']]) === p.u) {
-        sh.getRange(i + 1, C['הסכמה לדיוור'] + 1).setValue('הוסר');
-        sh.getRange(i + 1, C['מייל הבא'] + 1).setValue('');
-        return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
-      }
-    }
+    if (unsubscribe_(p.u)) return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
     return page('הקישור לא נמצא', 'אפשר פשוט להשיב למייל ולכתוב "הסרה".');
   }
   return page('גילעד רחמים המוהל', 'המדריך להורים: ' + CFG.SITE + '/mohel/madrich/');
@@ -159,7 +162,8 @@ function doGet(e) {
 // ---------- נוסחים (אושרו ע"י גילעד 2.11.2026) ----------
 // כל מייל: HTML קצר, בלי תמונות. {שם} מוחלף בשם הפרטי. קישורים עם utm_source=email.
 function link(path, label, code) {
-  var url = /^https?:/.test(path) ? path : CFG.SITE + path + (path.indexOf('?') > -1 ? '&' : '?') + 'utm_source=email&utm_medium=nurture&utm_campaign=' + code;
+  var h = path.split('#'); // התגיות לפני ה-# (אחרת הן נבלעות בעוגן)
+  var url = /^https?:/.test(path) ? path : CFG.SITE + h[0] + (h[0].indexOf('?') > -1 ? '&' : '?') + 'utm_source=email&utm_medium=nurture&utm_campaign=' + code + (h[1] ? '#' + h[1] : '');
   return '<a href="' + url + '" style="color:#1a5fb4;font-weight:bold">' + label + '</a>';
 }
 function gl(path, label) { return link(CFG.SITE + path + '?utm_source=madrich&utm_medium=email&utm_campaign=madrich-links', label); }
@@ -205,17 +209,33 @@ var SUBJECTS = {
   'E-3w': 'ארבע שאלות ששווה לשאול כל מוהל',
   'E-1w': 'שמונה ימים: מה עושים בכל יום, מהלידה ועד הברית',
   'E-birth': 'מזל טוב? (ואם עוד לא – הכול בסדר)',
-  'E-post': 'פרסומת: תודה – וימי ההחלמה'
+  'E-post': 'תודה – וימי ההחלמה'
 };
 function REVIEW_URL() { return PropertiesService.getScriptProperties().getProperty('REVIEW_URL') || ''; }
 
 function wrapHtml(inner, unsubUrl) {
-  return '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + inner +
+  return '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
+    '<div style="margin-top:18px"><a href="https://hakelim.com/mohel/kartis/gilad-rachamim-mohel.vcf" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">' + SIG + '</div>' +
     (unsubUrl ? '<div style="margin-top:10px;font-size:12px;color:#999">קיבלתם את המייל כי ביקשתם את המדריך באתר וסימנתם שתרצו טיפים. לא רוצים יותר? <a href="' + unsubUrl + '" style="color:#999">להסרה בלחיצה אחת</a> – ואני עדיין כאן לכל שאלה.</div>' : '') +
     '</div>';
 }
+// קישורים קצרים: כל קישור מוכר (באתר או ב-Payhip) -> hakelim.com/go/e/<שם>/?c=<קוד>. הטבלה נכתבת ע"י tools/go_short.py
+var GOE = {"/mohel/":"mohel","/mohel/#shira":"shira","/mohel/madrich/":"madrich","/mohel/madrich/hamadrich-lekrat-huledet-haben.pdf":"pdf","/mohel/kartis/gilad-rachamim-mohel.vcf":"kartis","/mohel/moed/":"moed","/mohel/checklist/":"checklist","/mohel/hazmana/":"hazmana","/mohel/hazmana/?k=zeved":"zeved","/mohel/hazmana/?k=pidyon":"hazmana-pidyon","/mohel/shirim/":"shirim","/mohel/hachana/yom/":"yom","/mohel/hachana/achrei/":"achrei","/mohel/hachana/pidyon/":"pidyon","/kelim/":"kelim","/kelim/eruim/ishurim/":"ishurim","/kelim/shemot/banim/":"shemot","/kelim/yutub-bli-pirsomot/":"yutub","/kelim/chalufot-chinam/":"chalufot","/kelim/tamlul/":"tamlul","/claude-kvutza/":"kvutza","/kelim/claude/kurs/":"kurs-claude","/kelim/claude/shutafim/":"shutafim","/matana/kelim/asara/":"asara","/kelim/mismachim-leroe-cheshbon/":"mismachim","/assets/mismachim-leroe-cheshbon.pdf":"mismachim-pdf","/kelim/mah-magia-leoved-sheputar/":"sheputar","/assets/mah-magia-leoved-sheputar.pdf":"sheputar-pdf","/assets/mohel-mapat-derech.pdf":"mapa","/kesef/hechzer/":"hechzer","/kelim/cheshbon/mikdamot/":"mikdamot","/kesef/bruto-neto/":"neto","/kesef/zchuyot-pitorin/":"zchuyot","/kesef/pitzuyim-pitorin/":"pitzuyim","/kesef/pitzuyim-shaati/":"shaati","/kesef/hodaa-mukdemet/":"hodaa","/kesef/pidyon-chufsha/":"chufsha","/kesef/dmey-havraa/":"havraa","/kesef/shaot-nosafot/":"shaot","/kesef/tlush/":"tlush","/esek/tafrit/":"tafrit","/esek/qr/":"qr","/esek/tmchur-mana/":"tmchur","/esek/mivtza/":"mivtza","/esek/hazmana-vatsap/":"vatsap","/kelim/tochen/":"tochen","/kelim/tochen/tirgum/":"tirgum","/kelim/tochen/hakraa/":"hakraa","/kelim/tochen/chaye/":"chaye","/kelim/tochen/mail/":"nisuach","/kelim/machshev/chatima/":"chatima","/kelim/machshev/fax/":"fax","/kelim/machshev/sader/":"sader","/kelim/briut/tizkorot/":"tizkorot","/kodesh/mohalim/":"mohalim","/kodesh/kartis-mohel/":"kartis-mohel","/matana/roe/shidrug/":"shidrug-roe","/matana/orchei-din/shidrug/":"shidrug-din","/matana/esek/shidrug/":"shidrug-esek","/matana/kelim/shidrug/":"shidrug-kelim","/matana/claude/shidrug/":"shidrug-claude","/matana/mohel-kurs/shidrug/":"shidrug-mohel","https://payhip.com/b/M5xC6":"p-m5xc6","https://payhip.com/b/8utXB":"p-8utxb","https://payhip.com/b/bPiCF":"p-bpicf","https://payhip.com/b/kNyeO":"p-knyeo","https://payhip.com/b/jaDfg":"p-jadfg","https://payhip.com/b/2sQ9Y":"p-2sq9y","https://payhip.com/b/uYQyE":"p-uyqye","https://payhip.com/b/08VGv":"p-08vgv","https://payhip.com/b/DI9mU":"p-di9mu"};
+function shortUrl(url) {
+  var u = url.replace(/&amp;/g, '&'), hash = '', i = u.indexOf('#');
+  if (i > -1) { hash = u.slice(i); u = u.slice(0, i); }
+  var q = u.split('?'), keep = [], utm = {};
+  (q[1] ? q[1].split('&') : []).forEach(function (p) { var m = p.match(/^utm_(\w+)=(.*)$/); if (m) utm[m[1]] = m[2]; else keep.push(p); });
+  var key = q[0].replace(CFG.SITE, '') + (keep.length ? '?' + keep.join('&') : '') + hash;
+  if (!GOE.hasOwnProperty(key)) return url; // יעד שלא בטבלה נשאר כמו שהוא
+  var c = utm.source === 'madrich' ? 'm' : utm.source === 'youtube-guide' ? 'y' : utm.campaign ? utm.campaign + (utm.content ? '.' + utm.content : '') : '';
+  return CFG.SITE + '/go/e/' + GOE[key] + '/' + (c ? '?c=' + c : '');
+}
+function shorten(html) { return html.replace(/href="(https:\/\/(?:hakelim|payhip)\.com[^"]*)"/g, function (m, u) { return 'href="' + shortUrl(u) + '"'; }); }
 function toText(html) {
+  // בטקסט הפשוט הקישור גלוי: ווטסאפ בלי ההודעה המוכנה הארוכה (בכפתור היא נשארת)
+  html = html.replace(/(href="https:\/\/wa\.me\/\d+)\?text=[^"]*"/g, '$1"');
   return html.replace(/<br\s*\/?>/g, '\n').replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g, '$2: $1').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
 }
 
@@ -236,7 +256,7 @@ function sendGuideEmail(name, email, token, consent) {
     'בברכת מזל טוב,<br>גילעד';
   var unsub = consent === 'כן' ? unsubLink(token) : '';
   var html = wrapHtml(inner, unsub);
-  MailApp.sendEmail({ to: email, subject: 'המדריך שלכם להכנה לקראת הולדת הבן 🙂', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: 'המדריך שלכם להכנה לקראת הולדת הבן 🙂', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
 }
 // מי שנרשם במחולל ההזמנות לברית: הבן כבר נולד, אז במקום מייל ההריון – מה שעוזר עד הברית ואחריה
 function sendHazmanaEmail(name, email) {
@@ -248,11 +268,11 @@ function sendHazmanaEmail(name, email) {
     '• <b>יום הברית</b> – מה קורה ביום עצמו ואיך מכינים את התינוק: ' + link('/mohel/hachana/yom/', 'יום הברית', 'H0') + '<br>' +
     '• <b>שירים לברית</b> – חמישה פלייליסטים לפי המנהג: ' + link('/mohel/shirim/', 'לבחירת הפלייליסט', 'H0') + '<br>' +
     '• <b>אחרי הברית</b> – הטיפול בימים הראשונים, צעד אחר צעד: ' + link('/mohel/hachana/achrei/', 'הטיפול אחרי הברית', 'H0') + '<br>' +
-    '• <b>המדריך המלא להורים</b> – 16 עמודים, כולל כיבודים ופדיון הבן: ' + link(CFG.PDF_URL, 'להורדה (PDF)') + '<br><br>' +
+    '• <b>המדריך המלא להורים</b> – 17 עמודים, כולל כיבודים ופדיון הבן: ' + link(CFG.PDF_URL, 'להורדה (PDF)') + '<br><br>' +
     'ואם עוד לא סגרתם מוהל, או שיש לכם שאלה – אני כאן ב' + link('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent('שלום גילעד, הכנתי באתר הזמנה לברית. '), 'ווטסאפ') + ', או פשוט ענו למייל הזה.<br><br>' +
     'שתזכו לגדל אותו לתורה, לחופה ולמעשים טובים,<br>גילעד';
   var html = wrapHtml(inner, '');
-  MailApp.sendEmail({ to: email, subject: 'מזל טוב! ההזמנה לברית מוכנה – וכמה דברים לימים הקרובים', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: 'מזל טוב! ההזמנה לברית מוכנה – וכמה דברים לימים הקרובים', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
 }
 // מי שנרשם במחולל לזבד הבת: נולדה בת, אין ברית ואין מדריך – ברכה קצרה, חזרה להודעה, ואיפה מוצאים אותי
 function sendZevedEmail(name, email) {
@@ -263,7 +283,7 @@ function sendZevedEmail(name, email) {
     'שאלה? פשוט ענו למייל הזה, או ב' + link('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent('שלום גילעד, הכנתי באתר הודעה לזבד הבת. '), 'ווטסאפ') + '.<br><br>' +
     'שתזכו לגדל אותה לתורה, לחופה ולמעשים טובים,<br>גילעד';
   var html = wrapHtml(inner, '');
-  MailApp.sendEmail({ to: email, subject: 'מזל טוב על הבת! ההודעה לזבד הבת מוכנה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: 'מזל טוב על הבת! ההודעה לזבד הבת מוכנה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
 }
 // מי שנרשם במחולל לפדיון הבן: הברית כבר מאחוריהם – ברכה, חזרה להודעה, הפרק על פדיון הבן
 function sendPidyonEmail(name, email) {
@@ -275,9 +295,11 @@ function sendPidyonEmail(name, email) {
     'שאלה? פשוט ענו למייל הזה, או ב' + link('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent('שלום גילעד, הכנתי באתר הודעה לפדיון הבן. '), 'ווטסאפ') + '.<br><br>' +
     'שתזכו לגדל אותו לתורה, לחופה ולמעשים טובים,<br>גילעד';
   var html = wrapHtml(inner, '');
-  MailApp.sendEmail({ to: email, subject: 'מזל טוב! ההודעה לפדיון הבן מוכנה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: 'מזל טוב! ההודעה לפדיון הבן מוכנה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
 }
-function unsubLink(token) { return ScriptApp.getService().getUrl() + '?u=' + token; }
+// כתובת קבועה: בהרצה מהעורך getUrl() מחזיר /dev, שעובד רק לבעל הסקריפט
+var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec';
+function unsubLink(token) { return WEBAPP_URL + '?u=' + token; }
 
 // ---------- חודש הלידה ותוכנית השליחה ----------
 var HE_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
@@ -296,7 +318,7 @@ function planFor(r) {
   var due = String(r[C['מועד לידה']] || ''), status = r[C['סטטוס']];
   var m = due.match(/^(\d{4})-(\d{2})$/), plan;
   if (m) {
-    var A = new Date(Number(m[1]), Number(m[2]) - 1, 15, 10);
+    var A = new Date(Number(m[1]), Number(m[2]) - 1, 15, 7);   // 07:00 – כדי שהמייל ייצא בריצת הבוקר (08:00)
     plan = [['E1', addDays(signup, 2)], ['E-6w', addDays(A, -42)], ['E-3w', addDays(A, -21)], ['E-1w', addDays(A, -7)], ['E-birth', addDays(A, 2)]];
     if (status === 'נקבע' || status === 'נערכה') plan = plan.filter(function (p) { return p[0] !== 'E-3w'; });
     if (status === 'נערכה') plan.push(['E-post', addDays(A, 24)]);
@@ -319,48 +341,183 @@ function dueStep(r, today) {
   return { step: ready.length ? ready[ready.length - 1] : null, next: nextFuture || null };
 }
 
-// ---------- סדרת מיילים (טריגר יומי 10:00) ----------
-function dailyNurture(dryRun) {
-  if (!dryRun && isShabbatOrHoliday(new Date())) return;
-  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
-  var data = sh.getDataRange().getValues(), today = new Date(), sent = [], closed = { 'מוהל אחר': 1, 'לא רלוונטי': 1 };
-  for (var i = 1; i < data.length && sent.length < 40; i++) {
+// ---------- מניעת כפילות לפי כתובת (1.12.2026) ----------
+function lastSentByEmail_(data) {                          // המייל האחרון לכל כתובת, בכל השורות שלה
+  var out = {};
+  data.forEach(function (x) {
+    var k = String(x[C['מייל']]).toLowerCase(), t = x[C['נשלח לאחרונה']];
+    if (t instanceof Date && (!out[k] || t > out[k])) out[k] = t;
+  });
+  return out;
+}
+// עותק של השורה עם המצב של הכתובת: השלב המתקדם ביותר וסטטוס נקבע/נערכה משורות אחרות שלה.
+// כך הרשמה חוזרת לא מתחילה את הסדרה מחדש. שורות שרחוקות יותר מ-270 יום (לידה אחרת) לא נספרות
+function nurtureState_(rows, r) {
+  var m = r.slice(), near = rows.filter(function (x) { return !(Math.abs(x[C['תאריך']] - r[C['תאריך']]) > 270 * 864e5); });
+  near.forEach(function (x) {
+    var st = x[C['סטטוס']];
+    if (st === 'נערכה' || (st === 'נקבע' && m[C['סטטוס']] !== 'נערכה')) m[C['סטטוס']] = st;
+  });
+  var codes = planFor(m).map(function (p) { return p[0]; }), top = codes.indexOf(String(m[C['שלב בסדרה']]));
+  near.forEach(function (x) {
+    var k = codes.indexOf(String(x[C['שלב בסדרה']]));
+    if (k > top) { top = k; m[C['שלב בסדרה']] = codes[k]; }
+  });
+  if (near.some(function (x) { return x[C['שלב בסדרה']] === 'done'; })) m[C['שלב בסדרה']] = 'done';
+  return m;
+}
+// האם לכתובת הזו כבר יצא (או ממתין לצאת) המייל של אותו דף ב-RESEND_DAYS הימים האחרונים, משורה קודמת
+var RESEND_DAYS = 7;
+var DUP_MAIL = 'כפול, המייל כבר נשלח';
+function mailedRecently_(data, email, src, token) {
+  if (email === CFG.OWNER_EMAIL) return false;             // בדיקות מהעורך
+  var since = Date.now() - RESEND_DAYS * 864e5;
+  for (var i = 1; i < data.length; i++) {
     var r = data[i];
+    if (r[C['טוקן']] === token) break;                     // רק שורות שלפני ההרשמה הנוכחית
+    if (String(r[C['מייל']]).toLowerCase() !== email || String(r[C['מקור']]) !== src) continue;
+    var note = String(r[C['הערות']] || '');
+    if (note.indexOf('מייל נכשל') > -1 || note.indexOf('כפול,') > -1) continue;   // לשורה הזו לא יצא
+    if (note.indexOf(PENDING) > -1) return true;           // בתור, יצא בריצה היומית
+    var at = note.indexOf('מייל נשלח באיחור') > -1 ? r[C['נשלח לאחרונה']] : r[C['תאריך']];
+    if (at instanceof Date && at.getTime() > since) return true;
+  }
+  return false;
+}
+
+// ---------- סדרת מיילים (טריגר יומי 08:00 + השלמה ב-20:00) ----------
+function dailyNurture(dryRun) {
+  dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
+  if (!dryRun && isShabbatOrHoliday(new Date())) return;
+  if (dryRun) return dailyNurtureRun_(true);
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) { log('dailyNurture: ריצה אחרת פעילה, יוצא'); return; }
+  var t0 = Date.now(), res = [], err0 = '';
+  STOP_BY_TIME = false;
+  try { clearContinueTriggers_(); } catch (eT) { log('clearContinueTriggers: ' + eT); }
+  try { res = dailyNurtureRun_(false); }
+  catch (e) { err0 = String(e); throw e; }
+  finally {
+    var secs = Math.round((Date.now() - t0) / 1000), left = SERIES_LEFT, cont = false;
+    try { if (STOP_BY_TIME && left > 0) cont = scheduleContinue_(); } catch (eS) { log('scheduleContinue: ' + eS); }
+    var status = err0 ? 'נפל: ' + err0 : !STOP_BY_TIME ? 'הושלם' : cont ? "נעצר בזמן, המשך בעוד 5 דק'" : 'נעצר בזמן, בלי המשך';
+    try { log('dailyNurture סיום: ' + secs + " שנ', נשלחו " + (res && res.length || 0) + ', נשאר בתקציב ' + left + ', ' + status); } catch (eL) {}
+    lock.releaseLock();
+  }
+  return res;
+}
+// ריצת המשך חד-פעמית כשהשליחה נעצרה בגלל זמן ונשאר תקציב יומי: עד 3 ביום, בין 08:00 ל-21:30
+function nurtureContinue() { return dailyNurture(); }
+function clearContinueTriggers_() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'nurtureContinue') ScriptApp.deleteTrigger(t); });
+}
+function scheduleContinue_() {
+  var hm = Utilities.formatDate(new Date(), CFG.TZ, 'HH:mm');
+  if (hm < '08:00' || hm >= '21:30') return false;
+  var p = PropertiesService.getScriptProperties(), key = 'nurture-cont:' + today_(), n = Number(p.getProperty(key) || 0);
+  if (n >= 3) return false;
+  p.setProperty(key, String(n + 1));
+  ScriptApp.newTrigger('nurtureContinue').timeBased().after(5 * 60 * 1000).create();
+  return true;
+}
+function dailyNurtureRun_(dryRun) {
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
+  var closed = { 'מוהל אחר': 1, 'לא רלוונטי': 1 }, sent = [], first_ = [];
+  if (!dryRun) {
+    SERIES_RUN = true;
+    SERIES_START = Date.now();
+    startBudget_();
+    try { queueMissed_(); } catch (eQ) { log('queueMissed: ' + eQ); }
+  }
+  // ערכת הפרשה (ימי חמישי) ראשונה, כדי ששום סדרה לא תגמור לפניה את המכסה
+  try { first_ = parashaWeekly_(dryRun); } catch (eP) { log('parashaWeekly: ' + eP); }
+  try { first_ = first_.concat(parashaFeedback_(dryRun)); } catch (eF) { log('parashaFeedback: ' + eF); }
+  if (!dryRun) {
+    try { first_ = first_.concat(catchUp_()); } catch (eU) { log('catchUp: ' + eU); }
+  }
+  try { first_ = first_.concat(buyerNurture(dryRun)); } catch (eB) { log('buyerNurture: ' + eB); }
+  var data = sh.getDataRange().getValues(), today = new Date(), blocked = removedEmails_(data);
+  var seen = {}, lastTo = lastSentByEmail_(data), byEmail = {};
+  data.slice(1).forEach(function (x) {                       // כל שורות סדרת הברית של כל כתובת
+    var k = String(x[C['מייל']]).toLowerCase();
+    if (!isGift_(x[C['מקור']])) (byEmail[k] = byEmail[k] || []).push(x);
+  });
+  for (var i = data.length - 1; i >= 1 && sent.length < 40; i--) {   // מהליד החדש לישן
+    var r = data[i], em = String(r[C['מייל']]).toLowerCase();
+    if (blocked[em]) continue;
     if (isGift_(r[C['מקור']])) continue;                  // לדפי המתנה יש סדרה משלהם (giftNurture)
+    if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
     if (r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']] || closed[r[C['סטטוס']]] || r[C['שלב בסדרה']] === 'done') continue;
-    var lastSent = r[C['נשלח לאחרונה']];
-    var ds = dueStep(r, today);
-    if (!ds.step) { sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(ds.next ? ds.next[1] : ''); continue; }
-    if (ds.step[0] !== 'E1' && lastSent instanceof Date && addDays(lastSent, 5) > today) continue; // מרווח 5 ימים
+    if (seen[em]) continue;                                // אותה כתובת בכמה שורות – רק השורה החדשה
+    seen[em] = 1;
+    if (byEmail[em].some(function (x) { return closed[x[C['סטטוס']]]; })) continue;   // נסגר בשורה אחת = נסגרה הכתובת
+    var state = nurtureState_(byEmail[em], r);
+    if (state[C['שלב בסדרה']] === 'done') continue;
+    var lastSent = lastTo[em];
+    var ds = dueStep(state, today);
+    if (!ds.step) { var nvx = ds.next ? ds.next[1] : ''; if (!dryRun && !sameNext_(r[C['מייל הבא']], nvx)) sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(nvx); continue; }
+    // מרווח מהמייל האחרון לכתובת, בכל השורות שלה: 5 ימים (פחות 3 שעות, כדי שמייל של בוקר יישאר בבוקר), ול-E1 לפחות 20 שעות
+    if (lastSent && today - lastSent < (ds.step[0] === 'E1' ? 20 * 3600e3 : 5 * 864e5 - 3 * 3600e3)) continue;
     if (ds.step[0] === 'E-post' && !REVIEW_URL()) continue; // מחכה לקישור הביקורת של Google Business
     var first = firstName(r[C['שם']]);
-    var html = wrapHtml(mailBody(ds.step[0], ds.step[2]).replace(/\{שם\}/g, first), unsubLink(r[C['טוקן']]));
-    if (dryRun) { sent.push((i + 1) + ':' + ds.step[0]); continue; }
+    var bridge = bridgeFor_(ds.step[0], byEmail[em]);          // גשר: רק במייל E1, פעם אחת לכתובת, כשהמתג דלוק
+    var inner = mailBody(ds.step[0], ds.step[2]).replace(/\{שם\}/g, first) + (bridge ? BRIDGE_LINE : '');
+    var html = wrapHtml(inner, unsubLink(r[C['טוקן']]));
+    if (dryRun) { sent.push((i + 1) + ':' + ds.step[0] + (bridge ? ':bridge' : '')); continue; }
+    if (!takeSeries_()) break;
     try {
-      MailApp.sendEmail({ to: r[C['מייל']], subject: SUBJECTS[ds.step[0]], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+      deliver_({ to: r[C['מייל']], subject: SUBJECTS[ds.step[0]], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: bridge ? SENDER_FROM : CFG.OWNER_EMAIL });
+      if (bridge) sh.getRange(i + 1, C['הערות'] + 1).setValue(addNote_(String(r[C['הערות']] || ''), 'גשר ' + today_()));
       sent.push((i + 1) + ':' + ds.step[0]);
-      sh.getRange(i + 1, C['שלב בסדרה'] + 1).setValue(ds.step[0]);
-      sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(ds.next ? ds.next[1] : '');
+      sh.getRange(i + 1, C['שלב בסדרה'] + 1, 1, 2).setValues([[ds.step[0], ds.next ? ds.next[1] : '']]);
       sh.getRange(i + 1, C['נשלח לאחרונה'] + 1).setValue(today);
     } catch (err) { log('nurture row ' + (i + 1) + ': ' + err); }
   }
   if (sent.length) log((dryRun ? 'dry ' : '') + 'dailyNurture: ' + sent.join(', '));
   try { sent = sent.concat(giftNurture(dryRun)); } catch (eN) { log('giftNurture: ' + eN); }
-  try { sent = sent.concat(buyerNurture(dryRun)); } catch (eB) { log('buyerNurture: ' + eB); }
-  return sent;
+  // זנב: הסיכום לגילעד ראשון (קצר), ואז חימום Sender (כבוי עד WARMUP_ON=1) ואנשי קשר; כל שלב רק אם נשאר זמן
+  var tailOk = function () { return dryRun || elapsed_() < TAIL_STOP_MS; };
+  if (!dryRun && tailOk()) { try { ownerDigest_(); } catch (eD) { log('ownerDigest: ' + eD); } }
+  if (tailOk()) { try { sent = sent.concat(warmReplies_(dryRun)); } catch (eR) { log('warmReplies: ' + eR); } }
+  if (tailOk()) { try { sent = sent.concat(warmSend_(dryRun)); } catch (eW) { log('warmSend: ' + eW); } }
+  if (!dryRun && elapsed_() < 270000) { try { backfillLeadContacts(2, SERIES_START + TAIL_STOP_MS + 20000); } catch (eC) { log('אנשי קשר: ' + eC); } }
+  return first_.concat(sent);
 }
 
 // ---------- רשימת ווטסאפ יומית לגילעד (09:00) ----------
 // WA-1 ליד חדש · WA-2 עשרה ימים לפני (דיברנו/נקבע) · WA-3 שלושה ימים אחרי העוגן (דיברנו/נקבע) · WA-4 אחרי הברית (נערכה)
 function waMessage(code, r) {
   var first = String(r[C['שם']]).split(' ')[0], due = String(r[C['מועד לידה']] || '');
-  if (code === 'WA-1') return 'שלום ' + first + ', מזל טוב מראש! 🙂 אני גילעד. קיבלתם את המדריך? ' +
-    (/^\d{4}-\d{2}$/.test(due) ? 'ראיתי שהלידה בערך ב' + dueLabel(due) + ' – אשמח לשמוע איפה אתם ומה כבר מוכן' : due === 'born' ? 'ראיתי שהבן כבר נולד – מזל טוב! אשמח לשמוע איפה אתם' : 'אשמח לשמוע מתי הלידה צפויה ואיפה אתם') +
-    ', ונדבר על הברית בנחת. אני כאן לכל שאלה.';
+  if (code === 'WA-1') {
+    var src = String(r[C['מקור']] || '');
+    var ask = /זבד הבת/.test(src) ? 'מזל טוב! מתי זבד הבת?' : /פדיון הבן/.test(src) ? 'מזל טוב! מתי פדיון הבן?' :
+      due === 'born' ? 'מזל טוב! 🎉 מתי מועד הברית?' : 'מזל טוב מראש! יש כבר מועד משוער לברית?';
+    return 'שלום' + waFirst_(r[C['שם']]) + 'כאן גילעד, מוהל מוסמך 🙂 ' + ask + ' אני כאן לכל שאלה, ולכל מה שצריך.';
+  }
   if (code === 'WA-2') return 'שלום ' + first + ', מתקרבים 🙂 רק מזכיר: כשהבן ייוולד, כתבו לי "נולד!" עם תאריך ושעת הלידה (לפני/אחרי השקיעה), ואחר כך צילום של מכתב השחרור. מכאן אני איתכם. שתהיה לידה קלה!';
   if (code === 'WA-3') return 'שלום ' + first + ', מה שלומכם? אם הבן נולד – מזל טוב ענק! 🎉 שלחו לי תאריך, שעה וצילום מכתב השחרור ואגיד לכם מתי הברית. ואם עוד לא – שיהיה בשעה טובה, ואני כאן.';
   if (code === 'WA-4') return 'שלום ' + first + ', איך הנסיך? אם הכול רגוע – נהדר, ככה זה אמור להיות. אם משהו מטריד – צלמו ושלחו, אני בודק.' +
     (REVIEW_URL() ? ' ואם בא לכם לכתוב משפט ב-Google, זה עוזר להורים אחרים למצוא מוהל שמלווה: ' + REVIEW_URL() + '.' : '') + ' תודה שזכיתי 🙏';
+}
+// " דנה, " לפי השם הפרטי; בלי שם (דפי מתנה) – פסיק בלבד: "שלום, כאן..."
+function waFirst_(name) {
+  var n = String(name || '').trim();
+  return !n || n === 'ללא שם' ? ', ' : ' ' + n.split(/\s+/)[0] + ', ';
+}
+// פנייה ראשונה לליד ממתנה (30.11.2026): בלי קישור, רק שואלים אם המייל הגיע
+var GIFT_WA = { 'roe': 'המתנות לרואי חשבון', 'orchei-din': 'המתנות לעורכי דין', 'esek': 'המתנות לבעלי עסקים',
+  'mohel-kurs': 'מפת הדרך "איך נהיים מוהל"', 'claude': '12 הפרומפטים ל-Claude', 'kelim': '10 הכלים החינמיים', 'parasha': 'ערכת שולחן השבת' };
+function waGiftFirst_(name, slug) {
+  return 'שלום' + waFirst_(name) + 'כאן גילעד מהכלים של גילעד רחמים 🙂\n' +
+    'השארת פרטים לקבלת ' + (GIFT_WA[slug] || 'המתנה') + '. המייל הגיע אליך? לפעמים זה נופל לספאם.\n' +
+    'אם לא, אפשר להשיב כאן ואשלח קישור ישיר.';
+}
+// ההודעה השנייה, אחרי שענו: קישור ישיר ומשפט על הסטטוס (מופיע במייל לגילעד להעתקה)
+function waGiftNext_(slug) {
+  var path = slug === 'parasha' ? '/matana/parasha/' : slug === 'kelim' ? '/kelim/' : slug === 'claude' ? '/claude-kvutza/' : slug === 'esek' ? '/esek/' :
+    MATANA[slug] && MATANA[slug].gifts[0] ? MATANA[slug].gifts[0][1] : '/kelim/';
+  return CFG.SITE + path + '?utm_source=whatsapp&utm_medium=pniya\n' +
+    'אם תרצה לראות טיפים בסטטוס, שמור את המספר שלי';
 }
 function waDue(r, today) {
   if (/^(כלים:|מתנה:)/.test(String(r[C['מקור']] || ''))) return '';
@@ -375,6 +532,7 @@ function waDue(r, today) {
   return '';
 }
 function dailyWhatsappList(dryRun) {
+  dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
   if (!dryRun && isShabbatOrHoliday(new Date())) return;
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
   var data = sh.getDataRange().getValues(), today = new Date(), lines = [];
@@ -387,7 +545,7 @@ function dailyWhatsappList(dryRun) {
   }
   if (!lines.length || dryRun) return lines.length;
   var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px">לחיצה על קישור פותחת את הצ\'אט עם ההודעה מוכנה – רק לשלוח (ולתקן מילה אם רוצים).<ul>' + lines.join('') + '</ul><a href="' + SpreadsheetApp.getActive().getUrl() + '">הגיליון</a> – אחרי שיחה, לעדכן סטטוס (דיברנו / נקבע / נערכה / מוהל אחר / לא רלוונטי).</div>';
-  MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: 'ווטסאפ להיום: ' + lines.length + ' הורים', htmlBody: html, body: toText(html), name: 'האתר – לידים' });
+  ownerMail_({ subject: 'ווטסאפ להיום: ' + lines.length + ' הורים', htmlBody: html, body: toText(html) });
   push('ווטסאפ להיום: ' + lines.length + ' הורים', 'הקישורים במייל');
   return lines.length;
 }
@@ -395,7 +553,10 @@ function dailyWhatsappList(dryRun) {
 // ---------- טריגרים ----------
 function setupTriggers() {
   ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger('dailyNurture').timeBased().atHour(10).everyDays(1).inTimezone(CFG.TZ).create();
+  // שעות השליחה (2.12.2026): 08:00 – שיא הפתיחות בבוקר (וגם שיא ההרשמות בגיליון); 20:00 – שיא הלחיצות בערב
+  ScriptApp.newTrigger('dailyNurture').timeBased().atHour(8).nearMinute(0).everyDays(1).inTimezone(CFG.TZ).create();
+  // ריצה שנייה: משלימה מה שלא נכנס ב-270 שניות; התקרה היומית משותפת
+  ScriptApp.newTrigger('dailyNurture').timeBased().atHour(20).nearMinute(0).everyDays(1).inTimezone(CFG.TZ).create();
   ScriptApp.newTrigger('dailyWhatsappList').timeBased().atHour(9).everyDays(1).inTimezone(CFG.TZ).create();
 }
 // בדיקה יבשה מהעורך: מה היה נשלח היום (בלי לשלוח) – נרשם ביומן
@@ -426,16 +587,27 @@ function contactKeys_() {
   } while (pt);
   return keys;
 }
+// התיאור שאחרי השם באנשי הקשר: מי הליד ומאיפה הגיע
+var CONTACT_TAGS = { 'roe': 'רו"ח', 'orchei-din': 'עו"ד', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים', 'parasha': 'פרשת שבוע' };
+function leadTag_(src) {
+  var s = String(src || '').trim();
+  if (isGift_(s)) return ' ליד מתנה ' + (CONTACT_TAGS[giftSlug_(s)] || giftSlug_(s));
+  if (/^כלים:/.test(s)) return ' ליד כלים ' + s.replace(/^כלים:\s*/, '').split('·')[0].trim().slice(0, 40);
+  if (/^מחולל הודעה/.test(s)) return ' ליד ' + s.replace('מחולל הודעה', 'מחולל').slice(0, 40);
+  return LEAD_TAG;
+}
 function saveLeadContact_(lead, keys) {
   var name = String(lead.name || '').trim(), phone = String(lead.phone || ''), em = String(lead.email || '').toLowerCase();
   var d = phone.replace(/\D/g, '').slice(-9);
+  if (name === 'ללא שם' || name === 'אנונימי') { if (d.length !== 9) return 'דילוג'; name = phone; }
   if (!name || /^בדיקה/.test(name) || (d.length !== 9 && !em)) return 'דילוג';
   if ((d.length === 9 && keys['p' + d]) || (em && keys['e' + em])) return 'קיים';
   var when = lead.date instanceof Date ? lead.date : new Date();
-  var bio = ['מדריך לקראת הולדת הבן', 'נרשם ' + Utilities.formatDate(when, CFG.TZ, 'dd.MM.yyyy')];
+  var tag = leadTag_(lead.source);
+  var bio = [tag === LEAD_TAG ? 'מדריך לקראת הולדת הבן' : 'מקור: ' + String(lead.source).trim().slice(0, 200), 'נרשם ' + Utilities.formatDate(when, CFG.TZ, 'dd.MM.yyyy')];
   if (lead.due) bio.push('מועד לידה: ' + (lead.due instanceof Date ? Utilities.formatDate(lead.due, CFG.TZ, 'dd.MM.yyyy') : lead.due));
   if (lead.city) bio.push('עיר: ' + lead.city);
-  var body = { names: [{ givenName: name + LEAD_TAG }], biographies: [{ value: bio.join(' · '), contentType: 'TEXT_PLAIN' }] };
+  var body = { names: [{ givenName: name + tag }], biographies: [{ value: bio.join(' · '), contentType: 'TEXT_PLAIN' }] };
   if (d.length === 9) body.phoneNumbers = [{ value: phone, type: 'mobile' }];
   if (em) body.emailAddresses = [{ value: em }];
   People.People.createContact(body);
@@ -443,22 +615,25 @@ function saveLeadContact_(lead, keys) {
   if (em) keys['e' + em] = 1;
   return 'נשמר';
 }
-// הרצה חד-פעמית מהעורך: כל לידי המדריך שכבר בגיליון → אנשי הקשר (בלי כפילויות). אפשר להריץ שוב בבטחה.
-function backfillLeadContacts() {
+// מהעורך: כל הלידים שבגיליון → אנשי הקשר (בלי כפילויות). אפשר להריץ שוב בבטחה.
+// בריצה היומית נקרא עם days (רק נרשמים מהימים האחרונים) ו-deadline, כדי להשלים שמירה שנכשלה בזמן ההרשמה.
+function backfillLeadContacts(days, deadline) {
+  var since = typeof days === 'number' ? Date.now() - days * 864e5 : 0;
   var data = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues();
-  var keys = contactKeys_(), n = { 'נשמר': 0, 'קיים': 0, 'דילוג': 0, 'שגיאה': 0 }, saved = [];
-  for (var i = 1; i < data.length; i++) {
+  var keys = contactKeys_(), n = { 'נשמר': 0, 'קיים': 0, 'דילוג': 0, 'שגיאה': 0 };
+  for (var i = data.length - 1; i >= 1; i--) {             // מהחדש לישן
     var r = data[i];
-    if (String(r[C['סטטוס']]) === 'כלים' || !isGuideLead_(r[C['מקור']])) continue;
+    if (since && !(r[C['תאריך']] instanceof Date && r[C['תאריך']].getTime() > since)) continue;
+    if (deadline && Date.now() > deadline) break;
     var res;
     try {
-      res = saveLeadContact_({ name: r[C['שם']], phone: normPhone(r[C['טלפון']]), email: clean(r[C['מייל']]), due: r[C['מועד לידה']], city: clean(r[C['עיר']]), date: r[C['תאריך']] }, keys);
-    } catch (e) { res = 'שגיאה'; log('השלמת אנשי קשר, שורה ' + (i + 1) + ': ' + e); }
+      res = saveLeadContact_({ name: r[C['שם']], phone: normPhone(r[C['טלפון']]), email: clean(r[C['מייל']]), due: r[C['מועד לידה']], city: clean(r[C['עיר']]), date: r[C['תאריך']], source: r[C['מקור']] }, keys);
+    } catch (e) { res = 'שגיאה'; log('השלמת אנשי קשר, שורה ' + (i + 1) + ': ' + e); if (/quota|rate/i.test(String(e))) break; }
     n[res]++;
-    if (res === 'נשמר') { saved.push(r[C['שם']]); Utilities.sleep(800); }
+    if (res === 'נשמר') Utilities.sleep(800);
   }
-  var msg = 'השלמת אנשי קשר: נשמרו ' + n['נשמר'] + ', כבר היו ' + n['קיים'] + ', דולגו ' + n['דילוג'] + ', שגיאות ' + n['שגיאה'] + (saved.length ? ' | ' + saved.join(', ') : '');
-  log(msg);
+  var msg = 'השלמת אנשי קשר: נשמרו ' + n['נשמר'] + ', כבר היו ' + n['קיים'] + ', דולגו ' + n['דילוג'] + ', שגיאות ' + n['שגיאה'];
+  if (n['נשמר'] || n['שגיאה'] || !since) log(msg);
   return msg;
 }
 
@@ -466,7 +641,7 @@ function backfillLeadContacts() {
 // מקור הטופס: "מתנה: <שם הדף>". המתנה יוצאת מיד גם בלי הסכמה; סדרת חמשת המיילים (ימים 2,4,7,10,14) רק למי שסימן הסכמה.
 // הנתונים (רשימת המתנות לכל דף) נוצרים מ-tools/data/matana-pages.json על ידי tools/matana_gs_patch.py.
 var MATANA = {"roe": {"gifts": [["מדריך: אילו מסמכים להביא לרואה חשבון", "/kelim/mismachim-leroe-cheshbon/", "גם כקובץ PDF להדפסה: /assets/mismachim-leroe-cheshbon.pdf"], ["מחשבון החזר מס", "/kesef/hechzer/", "בדיקה בשניות כמה אפשר לקבל בחזרה"], ["מחשבון מקדמות מס הכנסה", "/kelim/cheshbon/mikdamot/", "כמה לשלם בכל חודש"], ["מחשבון ברוטו-נטו", "/kesef/bruto-neto/", "מהמשכורת ברוטו לנטו"]]}, "orchei-din": {"gifts": [["מדריך: מה מגיע לעובד שפוטר", "/kelim/mah-magia-leoved-sheputar/", "גם כקובץ PDF להדפסה: /assets/mah-magia-leoved-sheputar.pdf"], ["זכויות בפיטורין ובהתפטרות", "/kesef/zchuyot-pitorin/", "מה מגיע ומתי"], ["פיצויי פיטורין", "/kesef/pitzuyim-pitorin/", "חישוב לפי ותק ושכר"], ["פיצויים לעובד שעתי", "/kesef/pitzuyim-shaati/", "כשהשכר לפי שעה"], ["הודעה מוקדמת", "/kesef/hodaa-mukdemet/", "כמה ימים מגיעים"], ["פדיון חופשה", "/kesef/pidyon-chufsha/", "כמה שווים ימי החופשה שנשארו"], ["דמי הבראה", "/kesef/dmey-havraa/", "הסכום לפי ותק"], ["שעות נוספות", "/kesef/shaot-nosafot/", "125% ו-150% בחישוב אחד"]]}, "esek": {"gifts": [["תפריט דיגיטלי עם QR", "/esek/tafrit/", "מקלידים מנות, בוחרים צבע ומדפיסים שלט"], ["יוצר קוד QR", "/esek/qr/", "קוד QR לכל קישור, להורדה"], ["תמחור מנה", "/esek/tmchur-mana/", "עלות, מחיר מומלץ ורווח חודשי"], ["מודעת מבצע לסטטוס", "/esek/mivtza/", "מודעה מוכנה לשיתוף"], ["הזמנות בווטסאפ עם QR", "/esek/hazmana-vatsap/", "לקוחות מזמינים אליכם ישר"]]}, "kelim": {"gifts": [["תמלול הקלטות", "/kelim/tamlul/", "הקלטה לטקסט בעברית"], ["תרגום", "/kelim/tochen/tirgum/", "תרגום טקסט ומסמכים"], ["הקראת טקסט בקול אנושי", "/kelim/tochen/hakraa/", "טקסט לקובץ שמע"], ["הנפשת תמונות", "/kelim/tochen/chaye/", "תמונה ישנה שמתחילה לזוז"], ["ניסוח מיילים", "/kelim/tochen/mail/", "נוסחים מוכנים לכל מצב"], ["חתימה על מסמכי PDF", "/kelim/machshev/chatima/", "בלי להדפיס ולסרוק"], ["פקס בחינם", "/kelim/machshev/fax/", "חלופה לפקס"], ["סידור תיקיות", "/kelim/machshev/sader/", "סדר בקבצים במחשב"], ["הבנת תלוש שכר", "/kesef/tlush/", "מה כתוב בכל שורה"], ["תזכורות", "/kelim/briut/tizkorot/", "תזכורות לתרופות ולמשימות"]]}, "claude": {"gifts": []}, "mohel-kurs": {"gifts": [["איך נהיים מוהל: מפת הדרך", "/assets/mohel-mapat-derech.pdf", "6 שלבים בקובץ אחד, להורדה"]]}};
-var GIFT_STEPS = [['G1', 1], ['T2', 2], ['T3', 3], ['G2', 4], ['G3', 7], ['G4', 10], ['G5', 14]];
+var GIFT_STEPS = [['G1', 1], ['G2', 4], ['G3', 7], ['G4', 10], ['G5', 14]];
 var CHESED = 'מיזם חסד, בחינם, בלי פרסומות ובלי כוונת רווח';
 var PAY = { branded: 'https://payhip.com/b/M5xC6', kit: 'https://payhip.com/b/8utXB', digital: 'https://payhip.com/b/bPiCF', group: 'https://payhip.com/b/kNyeO' };
 // מוצר זול לכל דף (39 ₪) – מתמלא בשלב ב' כשהמוצר חי ב-Payhip: { name: '', price: '39 ₪', url: '', what: ['..'] }
@@ -490,6 +665,7 @@ function markBuyer(email, product) {
   var data = sh.getDataRange().getValues(), n = 0;
   for (var i = 1; i < data.length; i++) {
     if (String(data[i][C['מייל']]).toLowerCase() !== String(email).toLowerCase()) continue;
+    if (isParasha_(data[i][C['מקור']])) continue;      // שורת הפרשה שומרת את הסימון השבועי שלה
     sh.getRange(i + 1, C['סטטוס'] + 1).setValue('קנה');
     sh.getRange(i + 1, C['שלב'] + 1).setValue(stage);
     sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(new Date());
@@ -508,7 +684,7 @@ function tzadokReport() {
     by[k] = (by[k] || 0) + 1; tot++;
   }
   var lines = Object.keys(by).map(function (k) { return k + ': ' + by[k]; });
-  MailApp.sendEmail(CFG.OWNER_EMAIL, 'דוח קורס המוהלים: ' + tot + ' לידים', lines.join(String.fromCharCode(10)) || 'עדיין אין לידים');
+  ownerMail_({ subject: 'דוח קורס המוהלים: ' + tot + ' לידים', body: lines.join(String.fromCharCode(10)) || 'עדיין אין לידים' });
   return tot;
 }
 // ---------- הוראות "יוטיוב בלי פרסומות" (דף כלים, 24.11.2026): מייל אחד, בלי סדרה ובלי מדריך ברית ----------
@@ -527,9 +703,10 @@ function sendYoutubeEmail(name, email) {
     'עוד בחינם: ' + ytLink_('/kelim/chalufot-chinam/', 'חלופות חינמיות למנויים בתשלום') + ' · ' + ytLink_('/kelim/tamlul/', 'תמלול בעברית') + ' · ' + ytLink_('/kelim/', 'כל הכלים') + '<br><br>' +
     '<b>נ.ב.</b> את הדף הזה ואת כל האתר בניתי עם Claude, בלי להיות מתכנת במקצועי. מי שרוצה ללמוד איך: ' + ytLink_('/claude-kvutza/', 'קבוצת ליווי ב-18 ₪') + ' או ' + ytLink_('/kelim/claude/kurs/', 'הקורס המלא') + '. ומי שרוצה להפיץ ולקבל חצי מכל מכירה: ' + ytLink_('/kelim/claude/shutafim/', 'תוכנית השותפים') + '.<br><br>' +
     'שיהיה לכם בהצלחה,<br>גילעד';
-  var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + inner +
+  var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
+    '<div style="margin-top:18px"><a href="https://hakelim.com/shmor/" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">גילעד רחמים אביעד · הכלים של גילעד רחמים · ' + CHESED + '<br>hakelim.com/kelim</div></div>';
-  MailApp.sendEmail({ to: email, subject: 'ההוראות: יוטיוב בלי פרסומות, גם ברקע ועם מסך כבוי', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: 'ההוראות: יוטיוב בלי פרסומות, גם ברקע ועם מסך כבוי', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME, replyTo: CFG.OWNER_EMAIL });
 }
 // מנהלים שעברו למעקב: סטטוס "קנה" = סדרת הקונים (בלי הצעות)
 function isGift_(src) { return /^מתנה:/.test(String(src || '')); }
@@ -540,15 +717,16 @@ function gBtn(url, label, green) {
 }
 function gWa(slug, text, label) { return gBtn('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent(text), label || 'שאלה? כתבו לי בווטסאפ', true); }
 function wrapGift(inner, unsub, slug, pre) {
-  return (pre ? '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' : '') + '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + inner +
+  return (pre ? '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' : '') + '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
+    '<div style="margin-top:18px"><a href="https://hakelim.com/shmor/" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">גילעד רחמים אביעד · הכלים של גילעד רחמים · ' + CHESED + '<br><a href="https://wa.me/' + CFG.WA_INTL + '">058-404-9049 (ווטסאפ)</a> · hakelim.com</div>' +
-    (unsub ? '<div style="margin-top:10px;font-size:12px;color:#999">קיבלתם את המייל כי ביקשתם מתנה באתר וסימנתם שתרצו טיפים וכלים. לא רוצים יותר? <a href="' + unsub + '" style="color:#999">להסרה בלחיצה אחת</a>.</div>' : '') +
+    (unsub ? '<div style="margin-top:10px;font-size:12px;color:#999">' + (slug === PARASHA_SLUG ? 'קיבלתם את המייל כי נרשמתם באתר לערכה השבועית לפרשה.' : 'קיבלתם את המייל כי ביקשתם מתנה באתר וסימנתם שתרצו טיפים וכלים.') + ' לא רוצים יותר? <a href="' + unsub + '" style="color:#999">להסרה בלחיצה אחת</a>.</div>' : '') +
     '</div>';
 }
 function giftSend(email, subject, html, slug) {
   // משפך קלוד נשלח מתיבת הכלים, בשם "גילעד רחמים – לומדים קלוד"
   var nm = slug === 'claude' ? 'גילעד רחמים – לומדים קלוד' : CFG.OWNER_NAME;
-  MailApp.sendEmail({ to: email, subject: subject, htmlBody: html, body: toText(html), name: nm, replyTo: CFG.OWNER_EMAIL });
+  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: nm, replyTo: CFG.OWNER_EMAIL });
 }
 
 // 12 הפרומפטים (מתנת Claude) – מועתקים מדף קבוצת Claude באתר
@@ -569,6 +747,7 @@ var GIFT_HEAD = {
   'kelim': ['10 הכלים החינמיים, כמו שביקשתם', 'הנה עשרת הכלים הכי שימושיים באתר, מסודרים לפי תחום. הכל בחינם ובלי הרשמה:']
 };
 function sendGiftEmail(name, email, token, consent, slug) {
+  if (slug === PARASHA_SLUG) { sendParashaGift_(name, email, token, consent); return; }
   var m = MATANA[slug], h = GIFT_HEAD[slug];
   if (!m || !h) { log('מתנה: דף לא מוכר ' + slug); return; }
   var inner = gHello(name) + ',<br><br>תודה שביקשתם. ' + h[1] + '<br><br>';
@@ -582,7 +761,7 @@ function sendGiftEmail(name, email, token, consent, slug) {
     if (slug === 'kelim') inner += link('/matana/kelim/asara/', 'כל עשרת הכלים בדף אחד, לשמירה', 'G0') + '<br><br>';
   }
   inner += 'שאלה, או משהו שחסר לכם? פשוט ענו למייל הזה, או ' + link('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent('שלום גילעד, קיבלתי את המתנה. '), 'כתבו לי בווטסאפ') + '.<br><br>' +
-    (consent === 'כן' ? '<b>מחר מתחילים:</b> שלושה ימים, כל יום הדרכה קצרה על ' + (slug === 'claude' ? 'פרומפט אחד, איך משתמשים בו נכון' : slug === 'mohel-kurs' ? 'שלב אחד בדרך' : 'כלי אחד, איך מפעילים אותו בשלושה צעדים') + '. אחר כך, מדי כמה ימים, טיפ או הצעה. אפשר להפסיק בכל רגע.<br><br>' : '') +
+    (consent === 'כן' ? '<b>מחר:</b> הדרכה קצרה על ' + (slug === 'claude' ? 'פרומפט אחד, איך משתמשים בו נכון' : slug === 'mohel-kurs' ? 'שלב אחד בדרך' : 'כלי אחד, איך מפעילים אותו בשלושה צעדים') + ', עם קישורים לעוד שתיים. אחר כך, מדי כמה ימים, טיפ או הצעה. אפשר להפסיק בכל רגע.<br><br>' : '') +
     'בברכה,<br>גילעד';
   giftSend(email, h[0], wrapGift(inner, consent === 'כן' ? unsubLink(token) : '', slug), slug);
 }
@@ -627,13 +806,15 @@ var ASK_LINE = 'יש שאלה על הפעלת הכלי? אני כאן – אפש
 function tutMail(slug, step) {
   var t = TUT[slug] && TUT[slug][step]; if (!t) return null;
   var BR = '<br><br>', u = tUrl(t.url, slug, step);
+  // G1 כולל גם קישורים לשתי ההדרכות הנוספות (הנרשמים הובטחו שלוש)
+  var more = step !== 'G1' ? '' : 'ועוד שתי הדרכות קצרות:<br>' + ['T2', 'T3'].map(function (k) { var x = TUT[slug][k]; return '• <a href="' + tUrl(x.url, slug, k) + '">' + x.cta + '</a>'; }).join('<br>') + BR;
   var body = 'שלום {שם},' + BR + t.intro + BR + '<b>' + (t.how || 'שלושה צעדים:') + '</b><ol style="padding-right:20px;margin:6px 0">' + t.steps.map(function (s) { return '<li style="margin:4px 0">' + s + '</li>'; }).join('') + '</ol>' +
     (t.ex ? '<b>דוגמה:</b> ' + t.ex + BR : '<br>') +
     '<div style="text-align:center">' + gBtn(u, t.cta).replace('display:inline-block', 'display:block;text-align:center') + '</div>' +
-    '<div style="font-size:13px;color:#666;margin-top:4px">או בקישור: <a href="' + u + '">' + t.cta + '</a></div>' + BR +
+    '<div style="font-size:13px;color:#666;margin-top:4px">או בקישור: <a href="' + u + '">' + t.cta + '</a></div>' + BR + more +
     (slug === 'claude' ? ASK_LINE.replace('הפעלת הכלי', 'הפרומפטים') : slug === 'mohel-kurs' ? ASK_LINE.replace('יש שאלה על הפעלת הכלי?', 'יש שאלה על הדרך?') : ASK_LINE) +
     '<br>' + gWa(slug, 'שלום גילעד, שאלה על ' + t.cta.replace(/^לפתוח את |^לפתוח /, '') + ': ', 'לכתוב לי בווטסאפ') + BR + 'גילעד';
-  return [t.subj[0], body, t.pre];
+  return [step === 'G1' ? t.subj[0].replace(/^יום 1: /, '') : t.subj[0], body, t.pre];
 }
 // יום 10 במשפכי העסקים: מסלול "לעשות לבד", הצעה אחת לקבוצת ה-18 ₪ (פעם אחת בלבד)
 function groupOfferMail(slug, step) {
@@ -677,34 +858,44 @@ function giftMail(slug, step) {
 }
 // כל השלבים בסדרה אחת (לבדיקה ולשליחת דוגמה)
 function giftSeries_(dryRun) {
+  dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
   if (!dryRun && isShabbatOrHoliday(new Date())) return [];
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
-  var data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {};
-  for (var i = 1; i < data.length && sent.length < 25; i++) {
+  var data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {}, blocked = removedEmails_(data), lastTo = lastSentByEmail_(data);
+  var reached = {};                                        // השלב המתקדם ביותר לכל כתובת ודף, בכל השורות
+  var gKey = function (x) { return String(x[C['מייל']]).toLowerCase() + '|' + giftSlug_(x[C['מקור']]); };
+  var stopped = {};                                        // סומן "לא רלוונטי" באחת השורות
+  data.forEach(function (x) {
+    if (isGift_(x[C['מקור']]) && x[C['סטטוס']] === 'לא רלוונטי') stopped[gKey(x)] = 1;
+    var n = GIFT_STEPS.map(function (s) { return s[0]; }).indexOf(String(x[C['שלב בסדרה']]));
+    if (isGift_(x[C['מקור']]) && n > -1 && !(reached[gKey(x)] > n)) reached[gKey(x)] = n;
+  });
+  for (var i = data.length - 1; i >= 1 && sent.length < seriesCap_(); i--) {   // מהליד החדש לישן
     var r = data[i];
-    if (!isGift_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']] || r[C['סטטוס']] !== 'מתנה') continue;
-    var last = String(r[C['שלב בסדרה']] || ''), idx = -1;
-    GIFT_STEPS.forEach(function (s, k) { if (s[0] === last) idx = k; });
+    if (!isGift_(r[C['מקור']]) || isParasha_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']] || r[C['סטטוס']] !== 'מתנה') continue;
+    var idx = reached.hasOwnProperty(gKey(r)) ? reached[gKey(r)] : -1;
     var nxt = GIFT_STEPS[idx + 1];
-    if (!nxt) continue;                                    // G5 נשלח – הסדרה הסתיימה
+    if (!nxt || stopped[gKey(r)]) continue;                // G5 נשלח – הסדרה הסתיימה, או שהכתובת נסגרה
     var em = String(r[C['מייל']]).toLowerCase();
-    if (seen[em]) continue;                                // אותו מייל בכמה שורות – פעם אחת בריצה
+    if (seen[em] || blocked[em]) continue;                 // אותו מייל בכמה שורות – רק השורה החדשה; מי שהוסר – אף פעם
+    seen[em] = 1;
     var signup = r[C['תאריך']] instanceof Date ? r[C['תאריך']] : today, due = addDays(signup, nxt[1]);
-    if (due > today) { if (!dryRun) sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(due); continue; }
-    var lastSent = r[C['נשלח לאחרונה']];
-    if (lastSent instanceof Date && today - lastSent < 20 * 3600e3) continue;   // לא יותר ממייל אחד ביום
+    if (due > today) { if (!dryRun && !sameNext_(r[C['מייל הבא']], due)) sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(due); continue; }
+    var lastSent = lastTo[em];
+    // ליד טרי (עד 3 ימים) בקצב של GIFT_STEPS; ליד ותיק עם שלבים באיחור – מייל אחד ביומיים
+    var gap = today - signup > 3 * 864e5 ? 44 : 20;
+    if (lastSent && today - lastSent < gap * 3600e3) continue;
     var slug = giftSlug_(r[C['מקור']]);
     if (!MATANA[slug]) continue;
-    if (!dryRun && MailApp.getRemainingDailyQuota() < 15) break;              // משאירים מקום למיילים החדשים
-    seen[em] = 1;
+    if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;           // קודם מייל המתנה
+    if (!dryRun && !takeSeries_()) break;
     var m = giftMail(slug, nxt[0]), html = wrapGift(m[1].replace(/שלום \{שם\}/g, gHello(r[C['שם']])), unsubLink(r[C['טוקן']]), slug, m[2]);
     if (dryRun) { sent.push((i + 1) + ':' + slug + ':' + nxt[0]); continue; }
     try {
       giftSend(r[C['מייל']], m[0], html, slug);
       sent.push((i + 1) + ':' + slug + ':' + nxt[0]);
-      sh.getRange(i + 1, C['שלב בסדרה'] + 1).setValue(nxt[0]);
       var after = GIFT_STEPS[idx + 2];
-      sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(after ? addDays(signup, after[1]) : '');
+      sh.getRange(i + 1, C['שלב בסדרה'] + 1, 1, 2).setValues([[nxt[0], after ? addDays(signup, after[1]) : '']]);
       sh.getRange(i + 1, C['נשלח לאחרונה'] + 1).setValue(today);
     } catch (err) { log('מתנות, שורה ' + (i + 1) + ': ' + err); }
   }
@@ -769,28 +960,28 @@ function partnerInviteMail(slug) {
   return ['רוצים להרוויח מלהמליץ?', 'שלום {שם},' + BR + 'אם זה עזר לכם, אתם מוזמנים להיות שותפים: מקבלים קישור אישי, ועל כל רכישה דרכו ' + PARTNER_PCT + ' מהסכום. ענו למייל הזה ואשלח את הפרטים והקישור.' + BR + 'אני כאן לכל שאלה בווטסאפ או במייל.<br>גילעד'];
 }
 function buyerNurture(dryRun) {
+  dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
   if (!BUYER_SERIES_ON && !dryRun) return [];
   if (!dryRun && isShabbatOrHoliday(new Date())) return [];
-  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {};
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), today = new Date(), sent = [], seen = {}, blocked = removedEmails_(data);
   for (var i = 1; i < data.length && sent.length < 25; i++) {
     var r = data[i], stage = r[C['שלב']], steps = BUYER_STEPS[stage];
     if (r[C['סטטוס']] !== 'קנה' || !steps || r[C['הסכמה לדיוור']] !== 'כן' || !r[C['מייל']]) continue;
-    var em = String(r[C['מייל']]).toLowerCase(); if (seen[em]) continue;
+    var em = String(r[C['מייל']]).toLowerCase(); if (seen[em] || blocked[em]) continue;
     var slug = stage === 'קנה קבוצה' ? 'claude' : giftSlug_(r[C['מקור']]); if (!BUYER_INFO[slug]) continue;
     var due = r[C['מייל הבא']]; if (!(due instanceof Date) || due > today) continue;
     var last = String(r[C['שלב בסדרה']] || ''), idx = -1;
     steps.forEach(function (s, k) { if (s[0] === last) idx = k; });
     var nxt = steps[idx + 1]; if (!nxt) continue;
-    if (!dryRun && MailApp.getRemainingDailyQuota() < 15) break;
+    if (!dryRun && !takeSeries_()) break;
     seen[em] = 1;
     var m = buyerMail(slug, nxt[0]), html = wrapGift(m[1].replace(/שלום \{שם\}/g, gHello(r[C['שם']])), unsubLink(r[C['טוקן']]), slug);
     if (dryRun) { sent.push((i + 1) + ':' + slug + ':' + nxt[0]); continue; }
     try {
       giftSend(r[C['מייל']], m[0], html, slug);
       sent.push((i + 1) + ':' + slug + ':' + nxt[0]);
-      sh.getRange(i + 1, C['שלב בסדרה'] + 1).setValue(nxt[0]);
       var after = steps[idx + 2];
-      sh.getRange(i + 1, C['מייל הבא'] + 1).setValue(after ? addDays(today, after[1] - nxt[1]) : '');
+      sh.getRange(i + 1, C['שלב בסדרה'] + 1, 1, 2).setValues([[nxt[0], after ? addDays(today, after[1] - nxt[1]) : '']]);
       sh.getRange(i + 1, C['נשלח לאחרונה'] + 1).setValue(today);
     } catch (err) { log('קונים, שורה ' + (i + 1) + ': ' + err); }
   }
@@ -807,15 +998,249 @@ function testSendBuyers() {
   });
 }
 
+// ---------- ערכת שולחן שבת לפרשה (/matana/parasha/, 1.12.2026) ----------
+// מייל מתנה מיד עם ערכת השבוע, ואחר כך ערכה אחת בכל יום חמישי (נקרא מ-dailyNurture, בלי טריגר נוסף).
+// לא נכנס לסדרות העסקים. בעמודה 'שלב בסדרה' נשמר "K<תאריך השבת>" = הערכה האחרונה שנשלחה.
+// שבוע חדש: מוסיפים שורה ל-PARASHA_KITS ופורסים. אין שורה לשבוע = לא שולחים, וגילעד מקבל התראה אחת.
+// הקדשה שהתקבלה: ממלאים dedication בשורת השבוע (למשל 'לעילוי נשמת ... בן ...') ופורסים; היא תופיע בראש המיילים של אותו שבוע.
+var PARASHA_SLUG = 'parasha';
+var PARASHA_FROM = 'גילעד רחמים – מיזם הכלים';
+var PARASHA_KITS = [
+  { date: '2026-12-12', name: 'מקץ', pdf: 'https://hakelim.com/assets/erka/miketz-5787.pdf', dedication: '' }
+];
+function isParasha_(src) { return isGift_(src) && giftSlug_(src) === PARASHA_SLUG; }
+// תאריך השבת של השבוע (ראשון עד שבת). בשבת מ-18:00 – כבר השבת הבאה
+function parashaWeek_(d) {
+  var u = Number(Utilities.formatDate(d, CFG.TZ, 'u')), h = Number(Utilities.formatDate(d, CFG.TZ, 'H'));
+  var n = u === 6 && h >= 18 ? 7 : (6 - u + 7) % 7;
+  var noon = new Date(Utilities.formatDate(d, CFG.TZ, 'yyyy-MM-dd') + 'T12:00:00Z');
+  return Utilities.formatDate(addDays(noon, n), CFG.TZ, 'yyyy-MM-dd');
+}
+function parashaKit_(d) {
+  var week = parashaWeek_(d);
+  return PARASHA_KITS.filter(function (k) { return k.date === week; })[0] || null;
+}
+// למייל שנשלח מיד עם ההרשמה: ערכת השבוע, ואם אין – הערכה של השבת שאחריה (1.12.2026: נרשמים לפני השבוע הראשון)
+function parashaNextKit_(d) {
+  var week = parashaWeek_(d), kit = parashaKit_(d);
+  if (kit) return kit;
+  var next = Utilities.formatDate(addDays(new Date(week + 'T12:00:00Z'), 7), CFG.TZ, 'yyyy-MM-dd');
+  return PARASHA_KITS.filter(function (k) { return k.date === next; })[0] || null;
+}
+// 'שלב בסדרה' של נרשם לפרשה: K<תאריך השבת של הערכה שקיבל>, ו-+F אחרי מייל "איך היה?"
+function parashaMarkDate_(v) { var m = String(v || '').match(/^K(\d{4}-\d{2}-\d{2})/); return m ? m[1] : ''; }
+function parashaMark_(sh, row) {
+  var kit = parashaNextKit_(new Date());
+  if (!kit) return;
+  var cell = sh.getRange(row, C['שלב בסדרה'] + 1), asked = /\+F/.test(String(cell.getValue()));
+  cell.setValue('K' + kit.date + (asked ? '+F' : ''));
+}
+// התראה אחת לגילעד לכל שבת שאין לה ערכה
+function parashaAlert_(week) {
+  var props = PropertiesService.getScriptProperties(), key = 'parasha-nokit-' + week;
+  if (props.getProperty(key)) return;
+  var day = week.split('-').reverse().join('.');
+  try {
+    ownerMail_({ subject: 'חסרה ערכת פרשה לשבת ' + day,
+      body: 'יש נרשמים לערכת שולחן השבת, ואין ערכה לשבת ' + day + '. לכן לא נשלחה ערכה.\n\nכדי לשלוח: להעלות את ה-PDF לאתר, להוסיף שורה ל-PARASHA_KITS בסקריפט ולפרוס. המשלוח יוצא ביום חמישי ב-08:00 וב-20:00.' });
+    props.setProperty(key, '1');
+  } catch (e) { log('התראת ערכה חסרה נכשלה: ' + e); }
+}
+function parashaButton_(kit) { return gBtn(kit.pdf, 'להורדת הערכה לפרשת ' + kit.name + ' (PDF)') + '<br>'; }
+function parashaDedicate_(code, label) {
+  return gBtn(pUrl(CFG.SITE + '/matana/parasha/toda/', PARASHA_SLUG, code) + '#hk-h', label || 'להקדשת דברי התורה של השבוע');
+}
+function parashaDedication_(kit) {
+  return kit && kit.dedication ? '<div style="background:#fff3a6;border-radius:8px;padding:10px 12px;font-weight:bold">🕯️ הערכה השבוע מוקדשת ' + esc(kit.dedication) + '</div><br>' : '';
+}
+function parashaLink_(path, code, label) { return '<a href="' + pUrl(CFG.SITE + path, PARASHA_SLUG, code) + '">' + label + '</a>'; }
+// נ.ב. מתחלף לפי שבוע הערכה (מקץ = הראשון)
+function parashaPs_(kit) {
+  var w = Math.round((Date.parse(kit.date + 'T12:00:00Z') - Date.parse('2026-12-12T12:00:00Z')) / (7 * 864e5));
+  return [
+    'מכירים משפחה שתשמח? שלחו לה את הקישור: ' + parashaLink_('/matana/parasha/', 'PS1', 'לדף הערכה'),
+    'רוצים להיות שותפים במיזם? התמיכה מחזיקה את השרתים ומפיצה את הערכה, כדי שתישאר בחינם לכולם. מיזם חסד, בלי כוונת רווח. ' + parashaLink_('/matana/parasha/toda/', 'PS2', 'להצטרף בכל סכום'),
+    'עוד כלי שימושי לשישי, בחינם: ' + parashaLink_('/kodesh/shabat/', 'PS3', 'כניסת ויציאת שבת לפי העיר שלכם'),
+    'שמרו אותי באנשי הקשר, כדי לראות את הסטטוסים עם כלים חדשים בחינם: ' + parashaLink_('/shmor/', 'PS4', 'לשמירת המספר')
+  ][((w % 4) + 4) % 4];
+}
+function parashaSend_(email, subject, inner, unsub) {
+  var html = wrapGift(inner, unsub, PARASHA_SLUG);
+  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: CFG.OWNER_EMAIL });
+}
+// המייל המיידי לנרשם
+function sendParashaGift_(name, email, token, consent) {
+  var BR = '<br><br>', kit = parashaNextKit_(new Date()), yes = consent === 'כן';
+  var inner = parashaDedication_(kit) + gHello(name) + ',' + BR + 'תודה שנרשמתם, איזה כיף שאתם כאן.' + BR;
+  if (kit) {
+    inner += 'ערכת שולחן השבת לפרשת ' + kit.name + ' (שבת ' + parashaDay_(kit) + ') מוכנה: 10 דברי תורה של דקה, חידון לילדים ושאלה שפותחת שיחה.<br>' + parashaButton_(kit) +
+      '<b>טיפ:</b> הדפיסו עוד הערב והניחו ליד הנרות, כדי שלא תשכחו.' + BR + (yes ? 'בשבועות הבאים אשלח לכם ביום חמישי את הערכה לפרשת אותו שבוע. אפשר להפסיק בכל רגע.' + BR : '');
+  } else {
+    inner += 'הערכה לשבת הקרובה עוד לא מוכנה, ולכן היא לא מצורפת כאן.' + (yes ? ' הערכה הבאה תגיע אליכם ביום חמישי, כשתהיה מוכנה.' : '') + BR;
+  }
+  inner += (kit && kit.dedication ? 'רוצים להקדיש את אחד השבועות הבאים' : 'רוצים להקדיש את דברי התורה של השבוע') + ', לעילוי נשמת, לרפואה או להצלחה? בכל סכום, ורק אם מתאים לכם:<br>' + parashaDedicate_('G0') + BR +
+    'שאלה או רעיון? פשוט ענו למייל הזה.' + BR + 'שבת שלום,<br>גילעד';
+  parashaSend_(email, kit ? 'הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת ' + kit.name : 'נרשמתם לערכת שולחן השבת', inner, yes ? unsubLink(token) : '');
+  if (!kit) parashaAlert_(parashaWeek_(new Date()));
+}
+function parashaDay_(kit) { var p = kit.date.split('-'); return Number(p[2]) + '.' + Number(p[1]); }
+// המייל השבועי: [נושא, גוף]. ההקדשה בראש; כשאין – הזמנה להקדיש את השבוע הבא; ובסוף נ.ב. מתחלף
+function parashaMail_(name, kit) {
+  var BR = '<br><br>';
+  var inner = parashaDedication_(kit) + gHello(name) + ',' + BR + 'הערכה לשולחן השבת לפרשת ' + kit.name + ' מוכנה, בחינם:<br>' + parashaButton_(kit) + 'כדאי להדפיס לפני שבת.' + BR +
+    'אשמח לשמוע איך היה בשולחן, פשוט ענו למייל הזה.' + BR + 'שבת שלום,<br>גילעד' + BR;
+  var nextDate = Utilities.formatDate(addDays(new Date(kit.date + 'T12:00:00Z'), 7), CFG.TZ, 'yyyy-MM-dd');
+  var next = PARASHA_KITS.filter(function (k) { return k.date === nextDate; })[0];
+  if (!kit.dedication && !(next && next.dedication)) {
+    inner += '<div style="border:1px dashed #ccc;border-radius:8px;padding:10px 12px">הערכה של השבוע הבא עוד לא הוקדשה. רוצים שתהיה לעילוי נשמת או לרפואת יקירכם? בכל סכום. מיזם חסד, בלי כוונת רווח.<br>' +
+      parashaDedicate_('W', 'להקדשת הערכה של השבוע הבא') + '</div><br>';
+  }
+  inner += '<b>נ.ב.</b> ' + parashaPs_(kit);
+  return ['שולחן השבת לפרשת ' + kit.name + ' מוכן 🕯️ (10 דברי תורה + חידון)', inner];
+}
+// "איך היה?": פעם אחת לכל כתובת, ביום ראשון שאחרי שבת שבה כבר הייתה לה ערכה, ולפחות יומיים מההרשמה
+function parashaFeedback_(dryRun) {
+  dryRun = dryRun === true;
+  var today = new Date();
+  if (Utilities.formatDate(today, CFG.TZ, 'u') !== '7') return [];
+  if (!dryRun && isShabbatOrHoliday(today)) return [];
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+  var day = Utilities.formatDate(today, CFG.TZ, 'yyyy-MM-dd');
+  var oldest = Utilities.formatDate(addDays(today, -2), CFG.TZ, 'yyyy-MM-dd');
+  var blocked = removedEmails_(data), done = {}, todo = [], sent = [];
+  var key = function (r) { return String(r[C['מייל']] || '').trim().toLowerCase(); };
+  data.forEach(function (r) { if (isParasha_(r[C['מקור']]) && /\+F/.test(String(r[C['שלב בסדרה']]))) done[key(r)] = 1; });
+  for (var i = data.length - 1; i >= 1; i--) {
+    var r = data[i], em = key(r), had = parashaMarkDate_(r[C['שלב בסדרה']]), joined = r[C['תאריך']];
+    if (!isParasha_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !em || r[C['סטטוס']] === 'לא רלוונטי') continue;
+    if (done[em] || blocked[em] || !had || had >= day) continue;
+    if (!joined || !joined.getTime || Utilities.formatDate(joined, CFG.TZ, 'yyyy-MM-dd') > oldest) continue;
+    done[em] = 1;
+    todo.push(i);
+  }
+  var next = parashaKit_(today), taken = !!(next && next.dedication), BR = '<br><br>';
+  for (var j = 0; j < todo.length; j++) {
+    var n = todo[j], row = data[n];
+    if (dryRun) { sent.push((n + 1) + ':parasha:F'); continue; }
+    if (!takeSeries_()) { log('parashaFeedback: נעצר (מכסה או זמן), נשארו ' + (todo.length - j)); break; }
+    try {
+      var inner = gHello(row[C['שם']]) + ',' + BR + '<b>איזה דבר תורה תפס?</b> פשוט השיבו למייל, אני קורא הכול.' + BR +
+        'אני גילעד, ואת הערכות והכלים אני בונה כמיזם חסד.<br>הכול בחינם ובלי פרסומות.<br>מי שרוצה, יכול להיות שותף במיזם.' + BR +
+        'בכל שבוע יש מקום להקדשה אחת: לעילוי נשמת, לרפואה או להצלחה, והשם מופיע בראש המייל עם הערכה, שנשלח לכל המשפחות. ' +
+        (taken ? 'השבוע הקרוב כבר הוקדש, ואפשר להקדיש את אחד הבאים.' : 'השבוע הקרוב עוד פנוי.') + ' בכל סכום שמתאים לכם.<br>' +
+        parashaDedicate_('F') + BR + 'גילעד<br>מיזם חסד, בלי כוונת רווח';
+      parashaSend_(String(row[C['מייל']]).trim(), 'איך היה בשולחן השבת?', inner, unsubLink(row[C['טוקן']]));
+      sent.push((n + 1) + ':parasha:F');
+      sh.getRange(n + 1, C['שלב בסדרה'] + 1).setValue(row[C['שלב בסדרה']] + '+F');
+      sh.getRange(n + 1, C['נשלח לאחרונה'] + 1).setValue(today);
+    } catch (err) { log('איך היה, שורה ' + (n + 1) + ': ' + err); }
+  }
+  if (sent.length) log((dryRun ? 'dry ' : '') + 'parashaFeedback: ' + sent.join(', '));
+  return sent;
+}
+// המשלוח השבועי: רק ביום חמישי, פעם אחת לכל כתובת. מה שלא נכנס ב-08:00 יוצא בריצה של 20:00
+function parashaWeekly_(dryRun) {
+  dryRun = dryRun === true;
+  var today = new Date();
+  if (Utilities.formatDate(today, CFG.TZ, 'u') !== '4') return [];
+  if (!dryRun && isShabbatOrHoliday(today)) return [];
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+  var week = parashaWeek_(today), blocked = removedEmails_(data), done = {}, todo = [], sent = [];
+  var key = function (r) { return String(r[C['מייל']] || '').trim().toLowerCase(); };
+  data.forEach(function (r) {   // כבר קיבל את השבוע (באחת מהשורות שלו), או שמייל המתנה שלו עוד ממתין
+    if (isParasha_(r[C['מקור']]) && (parashaMarkDate_(r[C['שלב בסדרה']]) >= week || String(r[C['הערות']] || '').indexOf(PENDING) > -1)) done[key(r)] = 1;
+  });
+  for (var i = data.length - 1; i >= 1; i--) {
+    var r = data[i], em = key(r);
+    if (!isParasha_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !em || r[C['סטטוס']] === 'לא רלוונטי') continue;
+    if (done[em] || blocked[em]) continue;
+    done[em] = 1;
+    todo.push(i);
+  }
+  if (!todo.length) return [];
+  var kit = parashaKit_(today);
+  if (!kit) {
+    if (!dryRun) parashaAlert_(week);
+    log((dryRun ? 'dry ' : '') + 'parashaWeekly: אין ערכה לשבת ' + week + ', ' + todo.length + ' ממתינים');
+    return [];
+  }
+  for (var j = 0; j < todo.length; j++) {
+    var n = todo[j], row = data[n];
+    if (dryRun) { sent.push((n + 1) + ':parasha:K' + week); continue; }
+    if (!takeSeries_()) { log('parashaWeekly: נעצר (מכסה או זמן), נשארו ' + (todo.length - j)); break; }
+    try {
+      var m = parashaMail_(row[C['שם']], kit);
+      parashaSend_(String(row[C['מייל']]).trim(), m[0], m[1], unsubLink(row[C['טוקן']]));
+      sent.push((n + 1) + ':parasha:K' + week);
+      sh.getRange(n + 1, C['שלב בסדרה'] + 1).setValue('K' + week + (/\+F/.test(String(row[C['שלב בסדרה']])) ? '+F' : ''));
+      sh.getRange(n + 1, C['נשלח לאחרונה'] + 1).setValue(today);
+    } catch (err) { log('פרשה, שורה ' + (n + 1) + ': ' + err); }
+  }
+  if (sent.length) log((dryRun ? 'dry ' : '') + 'parashaWeekly: ' + sent.join(', '));
+  return sent;
+}
+
 // ---------- הודעה לגילעד ----------
+// כל מייל לגילעד: MailApp, וכשהמכסה היומית נגמרה או שהשליחה נכשלה – Gmail API (30.11.2026)
+function ownerMail_(m) {
+  m.to = CFG.OWNER_EMAIL; m.name = m.name || 'האתר – לידים';
+  try { MailApp.sendEmail(m); return; }
+  catch (e) {
+    if (typeof Gmail === 'undefined' || PropertiesService.getScriptProperties().getProperty('GMAIL_API_ON') === '0') throw e;
+    // ב-Gmail API נשלח גם גוף HTML, ובו הקישורים נשארים לחיצים
+    if (!m.htmlBody) m.htmlBody = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;white-space:pre-wrap">' +
+      esc(m.body).replace(/https:\/\/\S+/g, function (u) { return '<a href="' + u + '">' + u + '</a>'; }) + '</div>';
+    gmailApiSend_(m);
+  }
+}
+
 function notifyOwner(row, dup) {
   var name = row[C['שם']], phone = row[C['טלפון']], email = row[C['מייל']], due = row[C['מועד לידה']], city = row[C['עיר']], source = row[C['מקור']];
   var line = (/^מתנה:/.test(String(source)) ? '🎁 ליד ממתנה: ' : /^כלים: שיפור/.test(String(source)) ? '💡 הצעה לשיפור כלי: ' : /^כלים: משפחת הכלים/.test(String(source)) ? 'הצטרפות למשפחת הכלים: ' : dup ? 'ליד חוזר: ' : 'ליד חדש: ') + name + (city ? ' · ' + city : '') + (due ? ' · ' + dueLabel(due) : '');
   var body = line + '\nטלפון: ' + phone + '\nמייל: ' + email + '\nמקור: ' + source +
-    (phone ? '\n\nווטסאפ מוכן:\n' + waLink(phone, /^(כלים:|מתנה:)/.test(String(source)) ? 'שלום ' + String(name).split(' ')[0] + ', כאן גילעד מהכלים של גילעד רחמים. תודה שכתבת לי! ' : waMessage('WA-1', row)) : '') +
+    (phone ? '\n\nווטסאפ – פנייה ראשונה שלך:\n' + waLink(phone, isGift_(source) ? waGiftFirst_(name, giftSlug_(source)) : /^כלים:/.test(String(source)) ? 'שלום' + waFirst_(name) + 'כאן גילעד מהכלים של גילעד רחמים. תודה שכתבת לי! ' : waMessage('WA-1', row)) : '') +
+    (phone && isGift_(source) ? '\n\nאחרי שענו – להעתקה:\n' + waGiftNext_(giftSlug_(source)) : '') +
     '\n\nהגיליון: ' + SpreadsheetApp.getActive().getUrl();
-  MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: line, body: body, name: 'האתר – לידים' });
+  // 29.11.2026: מייל מיידי גם על ליד ממתנה שהשאיר טלפון; כשל במייל לא מבטל את ה-push
+  if (phone && !/^כלים:/.test(String(source))) {
+    try { ownerMail_({ subject: line, body: body }); }
+    catch (eM) { log('מייל לגילעד על ליד נכשל: ' + eM); }
+  }
   push(line, 'טלפון ' + phone + (email ? ' · ' + email : ''));
+}
+
+// ---------- כל לידי המתנה עם טלפון, במייל אחד לגילעד (מריצים מהעורך) ----------
+// כפתור ווטסאפ עם פנייה ראשונה לכל ליד, וקובץ אנשי קשר (vcf) לייבוא בלחיצה. לא כותב לגיליון.
+function resendGiftLeads() {
+  var data = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues();
+  var tags = { 'roe': 'רואי חשבון', 'orchei-din': 'עורכי דין', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים', 'parasha': 'פרשת שבוע' };
+  var seen = {}, cards = [], vcf = [], NL = String.fromCharCode(13, 10);
+  for (var i = data.length - 1; i > 0; i--) {
+    var r = data[i], source = String(r[C['מקור']]), digits = String(r[C['טלפון']]).replace(/[^0-9]/g, '');
+    if (!isGift_(source) || digits.length < 9) continue;
+    var key = digits.slice(-9);
+    if (seen[key]) continue;
+    seen[key] = 1;
+    var slug = giftSlug_(source), local = '0' + key, raw = String(r[C['שם']]).replace(/0[0-9]{8,9}/g, '').trim();
+    var name = !raw || raw === 'ללא שם' || /^[0-9]+$/.test(raw) ? '' : raw;
+    var shown = (name || local) + ' ליד ' + (tags[slug] || slug);
+    var when = r[C['תאריך']] instanceof Date ? Utilities.formatDate(r[C['תאריך']], CFG.TZ, 'dd/MM HH:mm') : String(r[C['תאריך']]);
+    cards.push('<div style="border:1px solid #ddd;border-radius:10px;padding:10px 12px;margin:10px 0"><b>' + (cards.length + 1) + '. ' + esc(shown) + '</b><br>' +
+      '<span style="color:#666;font-size:14px">' + local + ' · ' + esc(when) + '</span><br>' +
+      '<a href="' + waLink(local, waGiftFirst_(name, slug)) + '" style="display:inline-block;margin-top:8px;background:#128c7e;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">פתיחת ווטסאפ עם ההודעה</a>' +
+      '<div style="margin-top:8px;font-size:13px;color:#666">אחרי שענו – להעתקה:<br>' + esc(waGiftNext_(slug)).replace(/\n/g, '<br>') + '</div></div>');
+    var v = shown.replace(/[;,]/g, ' '), mail = String(r[C['מייל']]).trim();
+    vcf.push(['BEGIN:VCARD', 'VERSION:3.0', 'N:;' + v + ';;;', 'FN:' + v, 'TEL;TYPE=CELL:+972' + key]
+      .concat(mail.indexOf('@') > 0 ? ['EMAIL:' + mail] : [], ['END:VCARD']).join(NL));
+  }
+  if (!cards.length) return 0;
+  var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px"><p><b>' + cards.length + ' לידים שביקשו מתנה והשאירו טלפון</b> (מהחדש לישן, בלי כפילויות).</p>' +
+    '<p><b>שמירה באנשי קשר:</b> פותחים את הקובץ המצורף lidim.vcf ומייבאים את כולם לחשבון Google. מי שכבר שמור יכול להופיע פעמיים, ואפשר למזג כפילויות.</p>' +
+    '<p><b>ווטסאפ:</b> הכפתור פותח את הצ׳אט עם הודעה מוכנה. עורכים אם רוצים ושולחים ביד. לחלקם כבר כתבת, אז כדאי להציץ בצ׳אט לפני השליחה, ולשלוח בהדרגה.</p>' + cards.join('') + '</div>';
+  MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: '🎁 לידי מתנה עם טלפון: ' + cards.length, htmlBody: html, body: toText(html), name: 'האתר – לידים',
+    attachments: [Utilities.newBlob('', 'text/vcard', 'lidim.vcf').setDataFromString(vcf.join(NL) + NL, 'UTF-8')] });
+  Logger.log('resendGiftLeads: ' + cards.length);
+  return cards.length;
 }
 
 // ---------- שבת וחג ----------
@@ -868,7 +1293,466 @@ function tooMany(who, max) {
   return n >= (max || 2);
 }
 // תקרה יומית למיילים להורים, כדי שהצפה של הטופס לא תגמור את מכסת ה-100 של Gmail
-var DAILY_CAP = 40;
+var DAILY_CAP = 150;      // מיילים מיידיים לנרשמים ביום, בשתי הדרכים יחד (הגנה מהצפת הטופס)
+var MAIL_RESERVE = 15;    // מכאן ומטה מכסת MailApp נשמרת להתראות לגילעד, והנרשם מקבל דרך Gmail API
+var NOW_API = false;      // true רק בזמן שליחת מייל מיידי דרך Gmail API
+var SERIES_BUDGET = 50;   // השלמות + סדרות בריצה היומית (Gmail)
+var SENDER_BUDGET = 150;  // אותה ריצה כשהשליחה דרך Sender
+var SERIES_LEFT = 0;
+var SERIES_START = 0;
+var SERIES_DAY = '';      // series-sent:<תאריך> – כמה יצאו היום ב-Gmail API, בכל הריצות יחד
+var SERIES_SENT = 0;
+function startBudget_() {
+  SERIES_DAY = ''; SERIES_SENT = 0;
+  if (!useGmailApi_()) { SERIES_LEFT = seriesCap_(); return; }
+  var p = PropertiesService.getScriptProperties();
+  SERIES_DAY = 'series-sent:' + today_();
+  SERIES_SENT = Number(p.getProperty(SERIES_DAY) || 0);
+  SERIES_LEFT = Math.max(0, apiCap_() - SERIES_SENT);
+}
+// כתיבת "מייל הבא" רק כשהערך באמת השתנה (תאריכים לפי getTime, ריק מול ריק)
+function sameNext_(cur, nv) {
+  var a = cur instanceof Date ? cur.getTime() : (cur === '' || cur == null ? '' : String(cur));
+  var b = nv instanceof Date ? nv.getTime() : (nv === '' || nv == null ? '' : String(nv));
+  return a === b;
+}
+function removedEmails_(data) {
+  var out = {};
+  data.forEach(function (r) { if (r[C['הסכמה לדיוור']] === 'הוסר' && r[C['מייל']]) out[String(r[C['מייל']]).toLowerCase()] = 1; });
+  return out;
+}
+// עוצרים לפני מגבלת 6 הדקות של Apps Script; השאר יוצאים בריצה הבאה
+function seriesCap_() { return useGmailApi_() ? apiCap_() : useSender_() ? SENDER_BUDGET : SERIES_BUDGET; }
+var PENDING = 'ממתין למייל';
+// תקציב זמן אחד לכל הריצה: שליחה עד SEND_STOP_MS, שלבי זנב לא מתחילים אחרי TAIL_STOP_MS, והמגבלה של Apps Script היא 360 שניות
+var SEND_STOP_MS = 240000;
+var TAIL_STOP_MS = 300000;
+var STOP_BY_TIME = false;   // takeSeries_ הדליק: השליחה נעצרה בגלל זמן (לא בגלל מכסה)
+function elapsed_() { return SERIES_START ? Date.now() - SERIES_START : 0; }
+function takeSeries_() {
+  if (SERIES_START && elapsed_() > SEND_STOP_MS) { STOP_BY_TIME = true; return false; }
+  if (SERIES_LEFT <= 0 || (!useGmailApi_() && !useSender_() && MailApp.getRemainingDailyQuota() <= 5)) return false;
+  SERIES_LEFT--;
+  if (SERIES_DAY && useGmailApi_()) PropertiesService.getScriptProperties().setProperty(SERIES_DAY, String(++SERIES_SENT));
+  return true;
+}
+// ---------- שליחת הסדרות וההשלמות דרך Sender (כבוי עד SENDER_ON=1) ----------
+// Script properties: SENDER_TOKEN (מפתח API, נשמר רק שם) · SENDER_ON = 1 להדלקה
+// המייל המיידי לנרשם והמיילים לגילעד נשארים ב-Gmail. תקלה ב-Sender -> חוזרים ל-Gmail באותה ריצה.
+var SENDER_FROM = 'gilad@hakelim.com';   // תשובות מגיעות לגילעד דרך ניתוב המייל של הדומיין
+var SERIES_RUN = false;                  // true רק בזמן הריצה היומית
+var SENDER_FAILED = false;
+function useSender_() {
+  if (!SERIES_RUN || SENDER_FAILED || useGmailApi_()) return false;
+  var p = PropertiesService.getScriptProperties();
+  return p.getProperty('SENDER_ON') === '1' && !!p.getProperty('SENDER_TOKEN');
+}
+function senderSend_(m) {
+  var msg = { from: { email: SENDER_FROM, name: m.name || CFG.OWNER_NAME }, to: { email: String(m.to) }, subject: m.subject, html: m.htmlBody, text: m.body };
+  var unsub = String(m.htmlBody).match(/href="([^"]+\?u=[^"]+)"/);
+  if (unsub) msg.headers = { 'List-Unsubscribe': '<' + unsub[1] + '>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' };
+  var r = UrlFetchApp.fetch('https://api.sender.net/v2/message/send', {
+    method: 'post', contentType: 'application/json', payload: JSON.stringify(msg), muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('SENDER_TOKEN'), Accept: 'application/json' }
+  });
+  var code = r.getResponseCode(), body = r.getContentText(), j = null;
+  try { j = JSON.parse(body); } catch (e) {}
+  if (code < 200 || code > 299 || (j && j.success === false)) throw new Error('Sender ' + code + ' ' + body.slice(0, 200));
+  return body;
+}
+// ---------- שליחת הסדרות וההשלמות דרך Gmail API (30.11.2026) ----------
+// לא נספר במכסת MailApp (100 ביום). דורש את השירות Gmail API בפרויקט. כיבוי: Script property GMAIL_API_ON = 0
+// חימום: ביום השליחה הראשון 50, ועולה בהדרגה. תקלה -> חוזרים לדרך הרגילה באותה ריצה
+var GMAIL_RAMP = [50, 80, 120, 160, 200, 250];
+var GMAIL_FAILED = false;
+function useGmailApi_() {
+  if (!SERIES_RUN || GMAIL_FAILED || typeof Gmail === 'undefined') return false;
+  return PropertiesService.getScriptProperties().getProperty('GMAIL_API_ON') !== '0';
+}
+function today_() { return Utilities.formatDate(new Date(), CFG.TZ, 'yyyy-MM-dd'); }
+function apiCap_() {
+  var p = PropertiesService.getScriptProperties(), days = Number(p.getProperty('gmail-api-days') || 0);
+  if (p.getProperty('gmail-api-last') === today_()) days--;       // היום כבר נספר
+  return GMAIL_RAMP[Math.max(0, Math.min(days, GMAIL_RAMP.length - 1))];
+}
+function countApiDay_() {
+  var p = PropertiesService.getScriptProperties(), d = today_();
+  if (p.getProperty('gmail-api-last') === d) return;
+  p.setProperty('gmail-api-days', String(Number(p.getProperty('gmail-api-days') || 0) + 1));
+  p.setProperty('gmail-api-last', d);
+}
+function oneLine_(v) { return String(v || '').replace(/[\r\n]+/g, ' ').trim(); }
+// כותרת בעברית: מילים מקודדות קצרות, בלי לחתוך אימוג'י באמצע
+function mimeWord_(v) {
+  var chars = oneLine_(v).match(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || [], out = [];
+  for (var i = 0; i < chars.length; i += 10) out.push('=?UTF-8?B?' + Utilities.base64Encode(chars.slice(i, i + 10).join(''), Utilities.Charset.UTF_8) + '?=');
+  return out.join('\r\n ');
+}
+function mimePart_(type, content) {
+  return ['Content-Type: ' + type + '; charset=UTF-8', 'Content-Transfer-Encoding: base64', '',
+    Utilities.base64Encode(String(content || ''), Utilities.Charset.UTF_8).replace(/.{76}/g, '$&\r\n')].join('\r\n');
+}
+function buildMime_(m) {
+  var b = 'kelim-' + Utilities.getUuid(), unsub = String(m.htmlBody).match(/href="(https:[^"]+\?u=[^"]+)"/);
+  var head = ['From: ' + mimeWord_(m.name || CFG.OWNER_NAME) + '\r\n <' + CFG.OWNER_EMAIL + '>', 'To: ' + oneLine_(m.to),
+    'Reply-To: ' + oneLine_(m.replyTo || CFG.OWNER_EMAIL), 'Subject: ' + mimeWord_(m.subject), 'MIME-Version: 1.0'];
+  if (unsub) head.push('List-Unsubscribe:\r\n <' + unsub[1] + '>', 'List-Unsubscribe-Post: List-Unsubscribe=One-Click');
+  head.push('Content-Type: multipart/alternative;\r\n boundary="' + b + '"');
+  return head.join('\r\n') + '\r\n\r\n--' + b + '\r\n' + mimePart_('text/plain', m.body) +
+    '\r\n--' + b + '\r\n' + mimePart_('text/html', m.htmlBody) + '\r\n--' + b + '--\r\n';
+}
+function gmailApiSend_(m) {
+  return Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(buildMime_(m), Utilities.Charset.UTF_8) }, 'me');
+}
+// בדיקה מהעורך (גם מבקשת את ההרשאה): המייל הראשון בסדרה, לגילעד בלבד. לא נוגע בגיליון
+function testGmailApi() {
+  var before = MailApp.getRemainingDailyQuota();
+  var html = wrapHtml(mailBody('E1').replace(/\{שם\}/g, 'גילעד'), unsubLink('test'));
+  var res = gmailApiSend_({ to: CFG.OWNER_EMAIL, subject: SUBJECTS['E1'], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME });
+  var line = 'testGmailApi id=' + res.id + ' before=' + before + ' after=' + MailApp.getRemainingDailyQuota();
+  Logger.log(line);
+  return line;
+}
+// "פרסומת" רק במייל עם קישור ישיר לדף מכירה: Payhip, דפי השדרוג ודף הקורס, גם דרך /go/e/ (1.12.2026)
+// כניסה למשפך (כולל דף הפרומפטים), תמיכה במיזם, כלים חינמיים וווטסאפ – בלי
+var SALES_LINK = /href=\"[^\"]*(payhip\.com\/b\/|\/shidrug\/|\/kelim\/claude\/kurs\/|\/go\/e\/(p-|shidrug-|kurs-claude\/))/;
+function adLabel_(m) {
+  if (SALES_LINK.test(String(m.htmlBody)) && String(m.subject).indexOf('פרסומת') < 0) m.subject = 'פרסומת: ' + m.subject;
+  return m;
+}
+function deliver_(m) {
+  adLabel_(m);
+  if (NOW_API) { gmailApiSend_(m); return; }               // מייל מיידי: לא נספר בימי החימום של הסדרות
+  if (useGmailApi_()) {
+    try { gmailApiSend_(m); countApiDay_(); return; }
+    catch (eG) {
+      if (/invalid (to|recipient)/i.test(String(eG))) throw eG;   // כתובת פסולה: רק השורה הזו נכשלת
+      GMAIL_FAILED = true;
+      SERIES_LEFT = Math.min(SERIES_LEFT, SERIES_BUDGET);
+      log('Gmail API נכשל, ממשיכים בדרך הרגילה: ' + eG);
+      if (!useSender_() && MailApp.getRemainingDailyQuota() <= 5) throw eG;
+    }
+  }
+  if (useSender_()) {
+    try { senderSend_(m); return; }
+    catch (e) {
+      SENDER_FAILED = true;
+      SERIES_LEFT = Math.min(SERIES_LEFT, SERIES_BUDGET);   // חזרה ל-Gmail: לא יותר מהתקציב שלו
+      log('Sender נכשל, ממשיכים ב-Gmail: ' + e);
+      if (MailApp.getRemainingDailyQuota() <= 5) throw e;
+    }
+  }
+  MailApp.sendEmail(m);
+}
+// בדיקה מהעורך: מייל אחד לגילעד דרך Sender (עובד גם כשהמתג כבוי)
+function testSender() {
+  var html = wrapHtml('שלום גילעד,<br><br>זה מייל ניסיון שיצא דרך Sender.', unsubLink('test'));
+  var out = senderSend_({ to: CFG.OWNER_EMAIL, subject: '[ניסיון Sender] מייל בדיקה', htmlBody: html, body: toText(html), name: CFG.OWNER_NAME });
+  Logger.log(out);
+  return out;
+}
+// בדיקה מהעורך: המייל הראשון האמיתי בסדרה (E1), לגילעד בלבד, דרך Sender. לא נוגע בגיליון
+function testSenderReal() {
+  var html = wrapHtml(mailBody('E1').replace(/\{שם\}/g, 'גילעד'), unsubLink('test'));
+  var out = senderSend_({ to: CFG.OWNER_EMAIL, subject: SUBJECTS['E1'], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME });
+  Logger.log(out);
+  return out;
+}
+// ---------- גשר Gmail: בקשת תשובה לכתובת hakelim.com (נכתב 1.12.2026, כבוי עד BRIDGE_ON=1) ----------
+// מתג נפרד מ-WARMUP_ON: Script property BRIDGE_ON = 1. המייל הראשון בסדרה (E1) יוצא מ-Gmail עם שורה שמבקשת תשובה,
+// Reply-To הוא gilad@hakelim.com, ובעמודת "הערות" נרשם "גשר <תאריך>". warmReplies_ קורא את התשובות
+// וה"מתנה השנייה" יוצאת מ-hakelim.com. מי שענה כתב לכתובת הזאת, וזה האות שמסייע למיילים הבאים ממנה להגיע לדואר הנכנס.
+// שימו לב: תשובה למייל שיצא מ-Gmail לא צוברת מוניטין ל-hakelim.com כשלעצמה. המוניטין נבנה מהמייל השני, שיוצא מהדומיין.
+var BRIDGE_LINE = '<br><br>ועוד דבר קטן: מעכשיו אכתוב לכם גם מהכתובת gilad@hakelim.com. ענו למייל הזה רק עם השם שלכם, ותקבלו ממני מתנה נוספת, באהבה.';
+function bridgeOn_() { return PropertiesService.getScriptProperties().getProperty('BRIDGE_ON') === '1'; }
+// האם להוסיף גשר למייל הזה: E1 בלבד, לא דרך Sender, ורק לכתובת שעוד לא קיבלה גשר או חימום
+function bridgeFor_(step, rows) {
+  if (step !== 'E1' || !bridgeOn_() || (useSender_() && !useGmailApi_())) return false;
+  return !(rows || []).some(function (x) { return /גשר|חימום[12]/.test(String(x[C['הערות']] || '')); });
+}
+// ---------- חימום Sender: מתנה שמבקשת שם, ומתנה שנייה למי שעונה (1.12.2026) ----------
+// מתג: Script property WARMUP_ON = 1. בלעדיו לא יוצא כלום ולא נקראות תשובות.
+// המצב נשמר בעמודת "הערות": "חימום1 <תאריך>" אחרי המייל הראשון, "חימום2" אחרי השני.
+var WARM_RAMP = [10, 15, 20, 30, 40, 50];     // כמה כתובות ביום, לפי ימי שליחה
+var WARM_SUBJECT = 'מתנה קטנה בשבילכם 🎁';
+var WARM_TEST_TO = [CFG.OWNER_EMAIL];         // testWarm שולח רק לכאן
+function warmOn_() { return PropertiesService.getScriptProperties().getProperty('WARMUP_ON') === '1'; }
+function warmLink_(path) { return '<a href="' + CFG.SITE + path + '?utm_source=email&utm_medium=nurture&utm_campaign=warmup">hakelim.com' + path + '</a>'; }
+function warmMail_(to, subject, inner, unsub) {
+  // עטיפה פשוטה, כמו מייל אישי (בלי כפתורים ותחתית) – כדי לנחות בדואר הנכנס
+  var html = '<div dir="rtl">' + shorten(inner) +
+    (unsub ? '<br><br><div style="font-size:12px;color:#888"><a href="' + unsub + '" style="color:#888">להסרה</a></div>' : '') + '</div>';
+  return { to: to, subject: subject, htmlBody: html, body: toText(html), name: CFG.OWNER_NAME };
+}
+function warmMail1_(to, unsub) {
+  return warmMail_(to, WARM_SUBJECT, 'שלום,<br><br>כאן גילעד, ממיזם הכלים. יש לי מתנה בשבילכם: כלי שהופך הקלטה לטקסט בעברית, בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות.<br><br>' +
+    warmLink_('/kelim/tamlul/') + '<br><br>ובקשה קטנה: ענו למייל הזה רק עם השם שלכם, כדי שאדע איך לקרוא לכם. מי שעונה מקבל ממני עוד מתנה.<br><br>גילעד', unsub);
+}
+function warmMail2_(to, name, unsub) {
+  return warmMail_(to, oneLine_(name) + ', הנה המתנה השנייה', esc(name) + ', כיף להכיר!<br><br>המתנה השנייה: כלי לניסוח מיילים. כותבים כמה מילים ומקבלים מייל מסודר, בחינם.<br><br>' +
+    warmLink_('/kelim/tochen/mail/') + '<br><br>בברכה,<br>גילעד', unsub);
+}
+function warmCap_() {
+  var p = PropertiesService.getScriptProperties(), days = Number(p.getProperty('warm-days') || 0);
+  if (p.getProperty('warm-last') === today_()) days--;       // היום כבר נספר
+  return WARM_RAMP[Math.max(0, Math.min(days, WARM_RAMP.length - 1))];
+}
+// פעם אחת לכתובת, רק בהסכמה 'כן', מהליד החדש לישן, ולא ביום שבו יצא לה מייל אחר
+function warmSend_(dryRun) {
+  var now = new Date();
+  if (!warmOn_() || (!dryRun && (isShabbatOrHoliday(now) || Number(Utilities.formatDate(now, CFG.TZ, 'H')) < 15))) return [];
+  var lock = LockService.getUserLock();
+  if (!lock.tryLock(1000)) return [];
+  try {
+    var p = PropertiesService.getScriptProperties(), day = today_(), key = 'warm-sent:' + day;
+    var count = Number(p.getProperty(key) || 0), cap = warmCap_(), sent = [];
+    var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+    var blocked = removedEmails_(data), lastTo = {}, skip = {};
+    var closed = { 'מוהל אחר': 1, 'לא רלוונטי': 1 };
+    data.slice(1).forEach(function (r) {
+      var em = String(r[C['מייל']]).trim().toLowerCase(), note = String(r[C['הערות']] || ''), t = r[C['תאריך']], last = r[C['נשלח לאחרונה']];
+      if (last instanceof Date && (!lastTo[em] || last > lastTo[em])) lastTo[em] = last;
+      // כבר קיבל · ממתין למייל · כתובת שנכשלה · סטטוס סגור · נרשם ביומיים האחרונים
+      if (/חימום[12]|גשר/.test(note) || note.indexOf(PENDING) > -1 || note.indexOf('מייל נכשל') > -1 || closed[r[C['סטטוס']]] || (t instanceof Date && now - t < 2 * 864e5)) skip[em] = 1;
+    });
+    for (var i = data.length - 1; i >= 1 && count < cap; i--) {
+      var r = data[i], em = String(r[C['מייל']]).trim().toLowerCase();
+      if (r[C['הסכמה לדיוור']] !== 'כן' || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/.test(em)) continue;
+      if (em === CFG.OWNER_EMAIL || blocked[em] || skip[em]) continue;
+      if (lastTo[em] && Utilities.formatDate(lastTo[em], CFG.TZ, 'yyyy-MM-dd') === day) continue;
+      skip[em] = 1;
+      if (dryRun) { sent.push((i + 1) + ':warm'); count++; continue; }
+      if (SERIES_START && elapsed_() > SEND_STOP_MS) break;
+      var cell = sh.getRange(i + 1, C['הערות'] + 1), note = String(cell.getValue() || '');
+      cell.setValue(addNote_(note, 'חימום1 ' + day));          // מסמנים לפני השליחה, כדי שלא יישלח פעמיים
+      try { senderSend_(warmMail1_(em, unsubLink(r[C['טוקן']]))); }
+      catch (e) {
+        var bad = /Sender 422|invalid (to|recipient|email)/i.test(String(e));
+        cell.setValue(bad ? addNote_(note, 'חימום1 נכשל') : note);
+        log('חימום, שורה ' + (i + 1) + ': ' + e);
+        if (bad) continue;
+        break;                                                 // תקלה ב-Sender: עוצרים להיום
+      }
+      p.setProperty(key, String(++count));
+      if (p.getProperty('warm-last') !== day) { p.setProperty('warm-days', String(Number(p.getProperty('warm-days') || 0) + 1)); p.setProperty('warm-last', day); }
+      sent.push((i + 1) + ':warm');
+    }
+    if (sent.length) log((dryRun ? 'dry ' : '') + 'warmSend: ' + sent.join(', '));
+    return sent;
+  } finally { lock.releaseLock(); }
+}
+// מה כתוב בתשובה: {name} = עד 3 מילים שנראות כמו שם · {unsub} = ביקשו להסיר · {} = נשאר לגילעד בתיבה
+var WARM_NOT_NAME = /^(כן|לא|תודה|תודות|רבה|מה|למה|איך|מי|זה|בסדר|אוקיי|אוקי|היי|הי|שלום|בוקר|ערב|טוב|מעולה|יפה|מצוין|מגניב|קיבלתי|אשמח|בבקשה|סבבה|חחח|יופי|וואו|אמן|מתנה|ok|okay|yes|no|thanks|thank|you|hi|hello|out|of|office|test|re)$/i;
+function warmNewText_(text) {
+  var out = [], lines = String(text || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\r/g, '').split('\n');
+  for (var i = 0; i < lines.length; i++) {
+    var l = lines[i].trim();
+    // תחילת ציטוט או חתימה אוטומטית של טלפון
+    if (/^(>|--|__)|^On .*\d|^(בתאריך|ביום) |^ב-.*\d|(wrote|כתב|כתבה|נכתב):$|^-{2,} ?(Original|Forwarded)|^(From|מאת):|^(Sent from|Sent via|Get Outlook)|^(נשלח מ|קבל את Outlook)/i.test(l)) break;
+    if (l) out.push(l);
+  }
+  return out.join(' ').trim();
+}
+function warmParseReply_(from, text) {
+  if (/mailer-daemon|postmaster|no-?reply/i.test(String(from))) return {};
+  var t = warmNewText_(text);
+  if (!t) return {};
+  if (t.split(/\s+/).length <= 6 && /(^|\s)(הסר|הסרה|הסירו|להסיר|תסירו|תסיר|הסירי|stop|remove|unsubscribe)([\s.,!?]|$)/i.test(t)) return { unsub: true };
+  if (/[?0-9@:\/<>=+]/.test(t)) return {};
+  t = t.replace(/^(שמי|קוראים לי|השם שלי( הוא)?|אני|my name is|i am|i'm)\s+/i, '')
+    .replace(/[^A-Za-z\u05D0-\u05EA\u0591-\u05C7'"\u05F3\u05F4\- ]/g, ' ')
+    .replace(/(^|\s)-+|-+(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
+  var words = t ? t.split(' ') : [];
+  if (!words.length || words.length > 3 || t.length > 30 || t.replace(/[^A-Za-z\u05D0-\u05EA]/g, '').length < 2) return {};
+  if (words.some(function (w) { return WARM_NOT_NAME.test(w); })) return {};
+  return { name: t };
+}
+// הטקסט הפשוט של הודעה מ-Gmail API (format: full)
+function warmText_(part) {
+  if (!part) return '';
+  if (part.parts) {
+    var plain = part.parts.filter(function (x) { return x.mimeType === 'text/plain'; })[0];
+    if (plain) return warmText_(plain);
+    for (var i = 0; i < part.parts.length; i++) { var s = warmText_(part.parts[i]); if (s) return s; }
+    return '';
+  }
+  var d = part.body && part.body.data;
+  if (!d) return '';
+  // שירות Gmail ב-Apps Script מחזיר את הגוף כמערך בתים, וה-API הגולמי כמחרוזת base64
+  var str = Utilities.newBlob(typeof d === 'string' ? Utilities.base64DecodeWebSafe(d) : d).getDataAsString('UTF-8');
+  return part.mimeType === 'text/html' ? str.replace(/<blockquote[\s\S]*/i, '').replace(/<br\s*\/?>|<\/(div|p)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ') : str;
+}
+function warmHeader_(msg, name) {
+  var h = ((msg.payload || {}).headers || []).filter(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })[0];
+  return h ? String(h.value) : '';
+}
+// תשובה ראשונה מכל כתובת שקיבלה את המייל הראשון ב-30 הימים האחרונים ועוד לא טופלה
+function warmReplies_(dryRun) {
+  var now = new Date();
+  if (!(warmOn_() || bridgeOn_()) || typeof Gmail === 'undefined' || (!dryRun && isShabbatOrHoliday(now))) return [];
+  var lock = LockService.getUserLock();
+  if (!lock.tryLock(1000)) return [];
+  try {
+    var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), blocked = removedEmails_(data), open = {}, done = {}, out = [];
+    var since = Utilities.formatDate(addDays(now, -30), CFG.TZ, 'yyyy-MM-dd');
+    for (var i = 1; i < data.length; i++) {
+      var note = String(data[i][C['הערות']] || ''), m = note.match(/(?:חימום1|גשר) (\d{4}-\d{2}-\d{2})/), em = String(data[i][C['מייל']]).trim().toLowerCase();
+      if (/חימום2|תשובה לגילעד/.test(note)) done[em] = 1;
+      else if (m && m[1] >= since && !blocked[em]) open[em] = i + 1;
+    }
+    if (!Object.keys(open).some(function (a) { return !done[a]; })) return [];
+    var list = Gmail.Users.Messages.list('me', { q: 'to:' + SENDER_FROM + ' -from:' + SENDER_FROM + ' newer_than:30d', maxResults: 200 });
+    var msgs = (list && list.messages) || [];
+    for (var k = msgs.length - 1; k >= 0; k--) {                // מהישנה לחדשה
+      if (SERIES_START && elapsed_() > SEND_STOP_MS) break;
+      var msg = Gmail.Users.Messages.get('me', msgs[k].id, { format: 'full' });
+      var from = warmHeader_(msg, 'From'), addr = ((from.match(/<([^>]+)>/) || [])[1] || from).trim().toLowerCase();
+      if (!open.hasOwnProperty(addr) || done[addr]) continue;
+      var auto = warmHeader_(msg, 'Auto-Submitted');
+      if ((auto && auto.toLowerCase() !== 'no') || warmHeader_(msg, 'X-Autoreply') || warmHeader_(msg, 'X-Autorespond')) continue;
+      var row = open[addr], r = data[row - 1], res = warmParseReply_(from, warmText_(msg.payload));
+      var cell = sh.getRange(row, C['הערות'] + 1), old = String(cell.getValue() || '');
+      done[addr] = 1;                                           // התשובה הראשונה של כל כתובת קובעת
+      if (dryRun) { out.push(row + ':reply:' + (res.name ? 'name' : res.unsub ? 'unsub' : 'owner')); continue; }
+      if (res.unsub) {
+        data.forEach(function (x) { if (String(x[C['מייל']]).trim().toLowerCase() === addr) unsubscribe_(String(x[C['טוקן']])); });
+        out.push(row + ':reply:unsub');
+      } else if (!res.name) {
+        cell.setValue(addNote_(old, 'תשובה לגילעד'));          // ארוך או שאלה: לא שולחים, נשאר בתיבה
+        out.push(row + ':reply:owner');
+      } else {
+        cell.setValue(addNote_(old, 'חימום2 · שם מהמייל: ' + res.name));
+        try { senderSend_(warmMail2_(addr, res.name, unsubLink(r[C['טוקן']]))); }
+        catch (e) { cell.setValue(old); log('חימום 2, שורה ' + row + ': ' + e); continue; }
+        var was = String(r[C['שם']] || '').trim();
+        if (!was || was === 'ללא שם') sh.getRange(row, C['שם'] + 1).setValue(sheetSafe(res.name));
+        out.push(row + ':warm2');
+      }
+    }
+    if (out.length) log((dryRun ? 'dry ' : '') + 'warmReplies: ' + out.join(', '));
+    return out;
+  } finally { lock.releaseLock(); }
+}
+// בדיקה מהעורך: שני מיילי החימום, לכתובות של גילעד בלבד. לא נוגע בגיליון ועובד גם כשהמתג כבוי
+function testWarm() {
+  var out = [];
+  WARM_TEST_TO.forEach(function (to) {
+    out.push(senderSend_(warmMail1_(to, unsubLink('test'))));
+    out.push(senderSend_(warmMail2_(to, 'גילעד', unsubLink('test'))));
+  });
+  Logger.log(out.join('\n'));
+  return out.join('\n');
+}
+// בדיקה מהעורך: האם יש הרשאה לקרוא תשובות (קריאה בלבד, בלי לשלוח ובלי לכתוב)
+function testWarmRead() {
+  var list = Gmail.Users.Messages.list('me', { q: 'to:' + SENDER_FROM + ' newer_than:30d', maxResults: 5 });
+  var lines = ((list && list.messages) || []).map(function (x) {
+    var msg = Gmail.Users.Messages.get('me', x.id, { format: 'full' }), res = warmParseReply_(warmHeader_(msg, 'From'), warmText_(msg.payload));
+    return res.name ? 'שם' : res.unsub ? 'הסרה' : 'לגילעד';
+  });
+  var line = 'testWarmRead: ' + lines.length + ' ' + lines.join(', ');
+  Logger.log(line);
+  return line;
+}
+function addNote_(old, note) { return old ? old + ' · ' + note : note; }
+function needsMail_(src) { return !/^כלים:/.test(src) || /^כלים: יוטיוב בלי פרסומות/.test(src); }
+function sendLeadMail_(name, email, token, consent, src) {
+  if (isGift_(src)) sendGiftEmail(name, email, token, consent, giftSlug_(src));
+  else if (/^כלים: יוטיוב בלי פרסומות/.test(src)) sendYoutubeEmail(name, email);
+  else if (src === 'מחולל הודעה לברית') sendHazmanaEmail(name, email);
+  else if (src === 'מחולל הודעה לזבד הבת') sendZevedEmail(name, email);
+  else if (src === 'מחולל הודעה לפדיון הבן') sendPidyonEmail(name, email);
+  else sendGuideEmail(name, email, token, consent);
+}
+// המייל המיידי לנרשם. מחזיר '' כשיצא, אחרת ההערה לשורה
+function sendNow_(name, email, token, consent, src) {
+  var api = typeof Gmail !== 'undefined' && PropertiesService.getScriptProperties().getProperty('GMAIL_API_ON') !== '0';
+  var err = null;
+  if (MailApp.getRemainingDailyQuota() > (api ? MAIL_RESERVE : 2)) {
+    try { sendLeadMail_(name, email, token, consent, src); return ''; }
+    catch (eM) { err = eM; log('מייל לנרשם נכשל: ' + eM + ' | ' + email); }
+    if (MailApp.getRemainingDailyQuota() >= 1) return 'מייל נכשל';   // לא עניין של מכסה
+  }
+  if (!api) return PENDING;
+  try { NOW_API = true; sendLeadMail_(name, email, token, consent, src); return ''; }
+  catch (eA) {
+    log('מייל לנרשם דרך Gmail API נכשל: ' + eA + ' | ' + email);
+    return /invalid (to|recipient)/i.test(String(eA)) ? 'מייל נכשל' : PENDING;
+  } finally { NOW_API = false; }
+}
+// חד-פעמי (27.11.2026): מסמן "ממתין למייל" את מי שלפי היומן לא קיבל מייל
+function queueMissed_() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('backfill-2711')) return 0;
+  var ss = SpreadsheetApp.getActive(), missed = {}, n = 0;
+  sheet(ss, CFG.SHEET_LOG, ['תאריך', 'הודעה']).getDataRange().getValues().forEach(function (l) {
+    var msg = String(l[1] || ''), m = msg.match(/לא נשלח מייל להורה: (\S+)/) || msg.match(/^מייל (?:מתנה|יוטיוב) נכשל: .*email\. \| (\S+)/);
+    if (m) missed[m[1].toLowerCase()] = 1;                // שגיאת doPost לבדה = ההתראה נכשלה, המייל לנרשם יצא (נבדק בדואר היוצא)
+  });
+  var sh = sheet(ss, CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    var r = data[i], em = String(r[C['מייל']] || '').toLowerCase();
+    if (!missed[em] || r[C['הסכמה לדיוור']] === 'הוסר' || !needsMail_(String(r[C['מקור']]))) continue;
+    delete missed[em];                                     // שורה אחת לכל כתובת
+    sh.getRange(i + 1, C['הערות'] + 1).setValue(addNote_(r[C['הערות']], PENDING));
+    n++;
+  }
+  props.setProperty('backfill-2711', String(n));
+  log('queueMissed: ' + n + ' ממתינים למייל');
+  return n;
+}
+function catchUp_() {
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), today = new Date(), sent = [], blocked = removedEmails_(data), got = {};
+  data.forEach(function (x) {                              // מי שכבר קיבל באיחור בריצה קודמת
+    var t = x[C['נשלח לאחרונה']];
+    if (String(x[C['הערות']] || '').indexOf('מייל נשלח באיחור') > -1 && t instanceof Date && today - t < RESEND_DAYS * 864e5)
+      got[String(x[C['מייל']] || '').toLowerCase() + '|' + x[C['מקור']]] = 1;
+  });
+  for (var i = data.length - 1; i >= 1; i--) {             // הלידים החדשים ראשונים
+    var r = data[i], note = String(r[C['הערות']] || ''), em = String(r[C['מייל']] || '').toLowerCase();
+    if (note.indexOf(PENDING) < 0 || !em || blocked[em]) continue;
+    var key = em + '|' + r[C['מקור']];
+    if (got[key]) {                                        // אותו אדם ואותו דף כבר קיבל
+      sh.getRange(i + 1, C['הערות'] + 1).setValue(note.replace(PENDING, DUP_MAIL));
+      continue;
+    }
+    if (!takeSeries_()) break;
+    var done = 'מייל נשלח באיחור ' + Utilities.formatDate(today, CFG.TZ, 'd.M');
+    try {
+      sendLeadMail_(r[C['שם']], r[C['מייל']], r[C['טוקן']], r[C['הסכמה לדיוור']], String(r[C['מקור']]));
+      sh.getRange(i + 1, C['נשלח לאחרונה'] + 1).setValue(today);
+      if (isParasha_(r[C['מקור']])) parashaMark_(sh, i + 1);
+      sent.push((i + 1) + ':late');
+      got[key] = 1;
+    } catch (err) {
+      log('השלמה, שורה ' + (i + 1) + ': ' + err);
+      if (!useGmailApi_() && !useSender_() && MailApp.getRemainingDailyQuota() < 1) break;
+      done = 'מייל נכשל';
+    }
+    sh.getRange(i + 1, C['הערות'] + 1).setValue(note.replace(PENDING, done));
+  }
+  if (sent.length) log('catchUp: ' + sent.join(', '));
+  return sent;
+}
+// סיכום יומי לגילעד: כל הלידים לפי מקור (כולל אלה בלי טלפון, שאין עליהם מייל מיידי)
+function ownerDigest_() {
+  var props = PropertiesService.getScriptProperties(), now = new Date();
+  if (props.getProperty('digest-day') === today_()) return;   // פעם אחת ביום, גם כשיש שתי ריצות
+  var since = Number(props.getProperty('digest-last')) || now.getTime() - 3 * 864e5;   // ריצה ראשונה: כולל שבת
+  var data = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues(), by = {}, total = 0, wait = 0;
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][C['הערות']] || '').indexOf(PENDING) > -1) wait++;
+    var d = data[i][C['תאריך']];
+    if (!(d instanceof Date) || d.getTime() <= since) continue;
+    var k = String(data[i][C['מקור']]).slice(0, 40); by[k] = (by[k] || 0) + 1; total++;
+  }
+  if (!total && !wait) return;
+  var body = 'לידים חדשים מאז הסיכום הקודם: ' + total + '\n' + Object.keys(by).map(function (k) { return '• ' + k + ': ' + by[k]; }).join('\n') +
+    '\n\nעדיין ממתינים למייל: ' + wait + '\n\nהגיליון: ' + SpreadsheetApp.getActive().getUrl();
+  ownerMail_({ subject: 'סיכום לידים: ' + total + ' חדשים, ' + wait + ' ממתינים', body: body });
+  props.setProperty('digest-last', String(now.getTime()));
+  props.setProperty('digest-day', today_());
+}
 function underDailyCap() {
   var lock = LockService.getScriptLock(), props = PropertiesService.getScriptProperties();
   try { lock.waitLock(5000); } catch (e) { return true; }

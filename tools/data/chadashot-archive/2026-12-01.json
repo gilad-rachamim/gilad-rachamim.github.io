@@ -1,0 +1,137 @@
+{
+ "day": "2026-12-01",
+ "editions": [
+  {
+   "name": "בוקר",
+   "time": "07:00",
+   "at": "2026-12-01T05:00:50.839Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״א כסלו תשפ״ז",
+    "day": "שלישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "מערכת חורפית משמעותית מתחילה בישראל, עם ירידה ניכרת בטמפרטורות, גשמים כבדים, סופות רעמים וחשש מהצפות ושיטפונות ברחבי הארץ.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/winter-storm-rain-flooding-forecast-israel"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/hyrmpajj7l"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1817932/"
+       }
+      ]
+     },
+     {
+      "text": "מגעים מתקדמים מתקיימים בין נפתלי בנט לגדי איזנקוט להקמת ממשלה, כולל פגישות שנערכו בין השניים לבחינת הסכם קואליציוני.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1817953/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/bennett-eisenkot-dramatic-meeting-agreement-tonigh"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/s19whviyxl"
+       }
+      ]
+     },
+     {
+      "text": "מליאת הכנסת אישרה בקריאה ראשונה הצעות חוק לביטול השינויים בסמכויות היועץ המשפטי לממשלה ובהרכב הוועדה לבחירת שופטים.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1817917/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1143349"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/b1grmciymg"
+       }
+      ]
+     },
+     {
+      "text": "לפי דיווחים, הנשיא דונלד טראמפ והממשל בארה״ב ביקשו מישראל להימנע מתקיפה באיראן בעת הזו, עד להקמת ממשלה יציבה.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017535-דיווח-זה-המועד-בו-טראמפ-שוקל-לתקוף"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565671"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/opinions/article-1393981"
+       }
+      ]
+     },
+     {
+      "text": "משרד הבריאות מזהיר את הציבור מפני צריכת תוסף התזונה \"סלק\" של המותג רוזלה, עקב חשד לנוכחות חומר תרופתי לטיפול בסוכרת.",
+      "sources": [
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383963893"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "במאמר ב״יתד נאמן\" הובהרה עמדת \"דגל התורה\" כי השמירה על עולם התורה והסדרת מעמד הלומדים קודמים לכל שיקול פוליטי של ימין או שמאל.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/degel-hatorah-torah-world-priority"
+       }
+      ]
+     },
+     {
+      "text": "צוות בכיר ממחוז מרכז של משרד הפנים צפוי להגיע השבוע לביקור דחוף בבני ברק, כדי לבחון את המצב התברואתי בעיר.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2775732/"
+       }
+      ]
+     },
+     {
+      "text": "צה״ל פרסם נתונים על מכלול פעילותו של חיל ההנדסה הקרבית בלחימה, הכוללת השמדת עשרות קילומטרים של מנהרות ברצועת עזה ובלבנון.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/engineering"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "הקפאת העדכון של מדרגות מס הכנסה ונקודות הזיכוי בהתאם למדד ממשיכה לשנתה השלישית, ומביאה לשחיקה מתמשכת בשכר הנטו של השכירים.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001565577"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  }
+ ]
+}

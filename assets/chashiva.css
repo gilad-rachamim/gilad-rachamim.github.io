@@ -84,7 +84,7 @@
 .sd-pad.pencil button{color:var(--gold-hi);font-size:1.05rem}
 
 /* ===== תשחצים ===== */
-.ts-grid{display:grid;margin:.5rem auto;gap:2px;width:max-content;max-width:100%;direction:rtl;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ts-grid{display:grid;margin:.5rem auto;gap:2px;width:max-content;max-width:100%;overflow-x:auto;direction:rtl;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .ts-grid .e{background:transparent}
 .ts-grid button{all:unset;box-sizing:border-box;background:#fbfaf2;border:1px solid #9aa49f;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#14211f;position:relative;cursor:pointer;font-family:var(--serif)}
 .ts-grid button sup{position:absolute;top:1px;right:3px;font-size:.5em;color:#56645f;font-family:system-ui,sans-serif;font-weight:600}
@@ -103,7 +103,7 @@
 .ts-clues li b{color:var(--gold-hi)}
 .ts-clues li small{color:var(--muted)}
 .ts-clues li .why{display:block;margin-top:.35rem;color:var(--accent);font-size:.93rem}
-.ts-cur{position:sticky;top:0;z-index:5;background:var(--ink);border:1px solid var(--gold-soft);border-radius:12px;padding:.5rem .7rem;color:var(--cream);margin:.5rem 0;text-align:center;min-height:2.6em}
+.ts-cur{position:sticky;top:0;z-index:5;background:var(--bg);border:1px solid var(--gold-soft);border-radius:12px;padding:.5rem .7rem;color:var(--cream);margin:.5rem 0;text-align:center;min-height:2.6em}
 .ts-cur small{color:var(--muted)}
 .ts-kb{display:flex;flex-direction:column;gap:.3rem;margin:.6rem auto;max-width:480px}
 .ts-kb div{display:flex;gap:.25rem;justify-content:center}
@@ -168,7 +168,7 @@
 .ch-vs{border:1px solid var(--accent);border-radius:14px;padding:.8rem;margin:0 0 1rem;background:rgba(95,191,166,.06);display:flex;flex-direction:column;gap:.45rem;text-align:right}
 .ch-vs b{color:var(--cream);font-size:1.08rem}
 .ch-vs span{color:var(--muted);font-size:.93rem}
-.ch-vs input{font:inherit;padding:.55rem .75rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream)}
+.ch-vs input{font:inherit;padding:.55rem .75rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream)}
 .ch-vs .actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
 
 /* ===== משחקי לוח (שחמט, דמקה) ===== */
@@ -260,7 +260,7 @@
 .tb-log li{border-bottom:1px dashed var(--line);padding:.25rem .2rem}
 .tb-log li:last-child{color:var(--cream);font-weight:600}
 .tb-names{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.35rem;margin:.4rem 0}
-.tb-names input,.tb-live input{font:inherit;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream)}
+.tb-names input,.tb-live input{font:inherit;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream)}
 .tb-live{border:1px solid var(--accent);border-radius:14px;padding:.8rem;background:rgba(95,191,166,.06);display:flex;flex-direction:column;gap:.45rem;color:var(--parchment)}
 .tb-live b{color:var(--cream);font-size:1.1rem}
 .tb-live .actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}

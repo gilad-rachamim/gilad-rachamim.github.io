@@ -6,8 +6,8 @@
  "start_url": "/kelim/?utm_source=pwa",
  "scope": "/kelim/",
  "display": "standalone",
- "background_color": "#0f1d1c",
- "theme_color": "#0f1d1c",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "dir": "rtl",
  "lang": "he",
  "icons": [

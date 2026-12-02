@@ -8,18 +8,45 @@
 הרצה:  python3 build.py
 """
 import json, os, re, pathlib, datetime, hashlib
+import urllib.parse
 import html as html_lib
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src" / "pages"
 LAYOUT = (ROOT / "src" / "layout.html").read_text(encoding="utf-8")
+# כותרת ארוכה (29.11.2026): גוגל חותך אחרי כ-60 תווים. מעל 60 תווים הסיומת הארוכה מוחלפת ב"| הכלים",
+# ואם גם כך ארוך מדי – יורדת. הביטוי הראשי (תחילת הכותרת) לא משתנה. חל רק על <title>.
+TITLE_SUFFIXES = ("הכלים של גילעד רחמים", "מיזם הכלים של גילעד רחמים", "כלי קודש", "גילעד רחמים המוהל", "כלים ללימודים",
+                  "כלים לכסף", "כלים למשפחה ולבית", "כלים לעסק קטן", "נפש ויום-יום")
+
+
+def short_title(title):
+    if len(title) <= 60 or " | " not in title:
+        return title
+    base, suffix = title.rsplit(" | ", 1)
+    if suffix not in TITLE_SUFFIXES:
+        return title
+    return base + " | הכלים" if len(base) + len(" | הכלים") <= 60 else base
+
+
+OG_V = "5"  # גרסת תמונות השיתוף של העיצוב החדש (2.12.2026); תואם ל-OG_V ב-tools/og_images.py. מחליפים כשמציירים מחדש.
+
+
+def og_versioned(img):
+    """תמונות השיתוף של אתר הכלים (assets/og/*.jpg ו-og-<תחום>.jpg) מקבלות ?v=OG_V אחיד, כדי לעקוף מטמון בווטסאפ ובפייסבוק."""
+    name = img.split("?")[0]
+    if name.startswith("og/") or re.fullmatch(r"og-(kelim|kodesh|nefesh|esek|bait|kesef|limudim|matana)\.jpg", name):
+        return name + "?v=" + OG_V
+    return img
+
+
 # תת-אתרים של "הכלים של גילעד רחמים" (meta "site"): תבנית משותפת, ניווט, צבעים ופוטר משלהם.
 # דף בלי "site" = אתר המוהל, בדיוק כמו קודם.
 LAYOUT_KELIM = (ROOT / "src" / "layout-kelim.html").read_text(encoding="utf-8")
 LAYOUT_MATANA = (ROOT / "src" / "layout-matana.html").read_text(encoding="utf-8")
 SITES = {
     "kelim": {
-        "name": "הכלים של גילעד רחמים", "brand": "מיזם הכלים של גילעד רחמים", "short": "הכלים", "home": "/kelim/", "theme": "#0f1d1c",
+        "name": "הכלים של גילעד רחמים", "brand": "מיזם הכלים של גילעד רחמים", "short": "הכלים", "home": "/kelim/", "theme": "#ffffff",
         "og": "og-kelim.jpg?v=4", "icon": "kelim",
         "desc": "כלים פשוטים, בחינם, לכל מי שצריך הנגשה",
         "nav": [("tchumim", "/kelim/#tchumim", "התחומים"), ("tamlul", "/kelim/tamlul/", "תמלול"),
@@ -27,7 +54,7 @@ SITES = {
                 ("litmoch", "/kelim/#litmoch", "לתמוך"), ("mi", "/kelim/#mi", "מי אני")],
     },
     "kodesh": {
-        "name": "כלי קודש", "short": "כלי קודש", "home": "/kodesh/", "theme": "#0e1628",
+        "name": "כלי קודש", "short": "כלי קודש", "home": "/kodesh/", "theme": "#ffffff",
         "og": "og-kodesh.jpg?v=4", "icon": "kodesh",
         "desc": "כלים דיגיטליים לאנשי קודש, בחינם",
         "nav": [("rabanim", "/kodesh/#rabanim", "לרבנים"), ("taarichim", "/kodesh/taarichim/", "מחשבון תאריכים"),
@@ -37,7 +64,7 @@ SITES = {
     # נפש ויום-יום: כלים להלומי קרב, לחרדה ולימים קשים, ולמשפחה שסביבם. כאן לא מרוויחים, תרומה בלבד.
     # כל הכלים עובדים גם בלי אינטרנט (sw.js שומר את כל הדפים), והנתונים נשארים בטלפון (localStorage).
     "nefesh": {
-        "name": "נפש ויום-יום", "short": "נפש ויום-יום", "home": "/nefesh/", "theme": "#1b1a24",
+        "name": "נפש ויום-יום", "short": "נפש ויום-יום", "home": "/nefesh/", "theme": "#ffffff",
         "og": "og-nefesh.jpg", "icon": "nefesh",
         "desc": "כלים שקטים לימים קשים: להלומי קרב, לחרדה, ולמשפחה שסביבם. בחינם.",
         "css": ["/assets/nefesh.css"], "js": ["/assets/nefesh.js"],
@@ -47,7 +74,7 @@ SITES = {
     },
     # כלים לעסק קטן: תפריט דיגיטלי עם QR, מודעת מבצע, QR מעוצב וצ'ק-ליסט לפתיחת עסק. הכול בטלפון, בלי שרת.
     "esek": {
-        "name": "כלים לעסק קטן", "short": "כלים לעסק", "home": "/esek/", "theme": "#1c1712",
+        "name": "כלים לעסק קטן", "short": "כלים לעסק", "home": "/esek/", "theme": "#ffffff",
         "og": "og-esek.jpg?v=4", "icon": "esek",
         "desc": "כלים חינמיים לעסק קטן: תפריט בקישור ו-QR, מודעת מבצע, QR מעוצב וצ'ק-ליסט לפתיחת עסק",
         "css": ["/assets/esek.css"],
@@ -57,7 +84,7 @@ SITES = {
     # משפחה ובית: קניות, תורנויות, שבת ואורחים, מי מביא מה. בלי שרת: הנתונים בטלפון (localStorage),
     # ושיתוף עם אחרים דרך ווטסאפ וקישור שמכיל את המצב (#d=...).
     "bait": {
-        "name": "כלים למשפחה ולבית", "short": "משפחה ובית", "home": "/bait/", "theme": "#1f1915",
+        "name": "כלים למשפחה ולבית", "short": "משפחה ובית", "home": "/bait/", "theme": "#ffffff",
         "og": "og-bait.jpg?v=4", "icon": "bait",
         "desc": "קניות, תורנויות, שבת ואורחים ומי מביא מה. בחינם, בלי הרשמה.",
         "css": ["/assets/bait.css"], "js": ["/assets/bait.js"],
@@ -67,7 +94,7 @@ SITES = {
     },
     # כלים לכסף: מחשבונים בלבד, לא ייעוץ. הכול בטלפון (localStorage), בלי שרת.
     "kesef": {
-        "name": "כלים לכסף", "short": "כלים לכסף", "home": "/kesef/", "theme": "#11201a",
+        "name": "כלים לכסף", "short": "כלים לכסף", "home": "/kesef/", "theme": "#ffffff",
         "og": "og-kesef.jpg?v=4", "icon": "kesef",
         "desc": "מחשבונים פשוטים לכסף של הבית: תקציב, הלוואה, מנויים וחיסכון עם הילדים. בחינם.",
         "css": ["/assets/kesef.css"], "js": ["/assets/kesef.js"],
@@ -77,7 +104,7 @@ SITES = {
     },
     # כלים ללימודים: כרטיסיות חזרה, מתכנן למבחן, טיימר למידה, לימוד יומי לסיום. הכול בטלפון (localStorage), בלי שרת.
     "limudim": {
-        "name": "כלים ללימודים", "short": "כלים ללימודים", "home": "/limudim/", "theme": "#141c2b",
+        "name": "כלים ללימודים", "short": "כלים ללימודים", "home": "/limudim/", "theme": "#ffffff",
         "og": "og-limudim.jpg?v=4", "icon": "limudim",
         "desc": "כלים פשוטים ללמידה: כרטיסיות חזרה, תוכנית למבחן, טיימר, ולימוד יומי לסיום התנ״ך והמשנה. בחינם.",
         "css": ["/assets/limudim.css"], "js": ["/assets/limudim.js"],
@@ -115,7 +142,7 @@ PIXEL = "" if not META_PIXEL_ID else f"""<script>!function(f,b,e,v,n,t,s){{if(f.
 MT_TEST = "<script>try{var mtq=new URLSearchParams(location.search).get('mt_test');if(mtq==='1')localStorage.setItem('mt_notrack','1');if(mtq==='0')localStorage.removeItem('mt_notrack');if(localStorage.getItem('mt_notrack')==='1'){window._mtq=[];window.fbq=window._fbq=function(){window._mtq.push([].slice.call(arguments))};}}catch(e){}</script>"
 def pixel_for(meta, url_path):
     # 24.11.2026: דפי מתנה קצרים (/matana/) – Lead נשלח מ-assets/matana.js בשליחת הטופס ובלחיצה על ווטסאפ
-    if url_path.startswith("/matana/"):
+    if url_path.startswith(("/matana/", "/kelim/matanot/")):
         # InitiateCheckout עם ערך ושם מוצר נשלח מ-assets/matana.js, ולכן מסירים את המאזין הכללי כדי שלא יישלח פעמיים
         # 24.11.2026: מתג בדיקות ?mt_test=1 (נשמר בדפדפן; ?mt_test=0 מבטל) – fbq מוחלף ברשימה מקומית window._mtq,
         # וקוד הפיקסל עוצר ב-if(f.fbq)return, כך ששום דבר (גם לא PageView) לא נשלח למטא מהבדיקות שלנו
@@ -125,7 +152,23 @@ def pixel_for(meta, url_path):
         return PIXEL.replace("</script>", ("if(location.pathname.indexOf('/mohel/todah')===0)fbq('track','Lead');" if url_path.startswith("/mohel/todah") else "") + "</script>")
     if not meta.get("site") or meta.get("no_ga") or meta.get("no_pixel") or url_path.startswith("/nefesh/"):
         return ""
-    return PIXEL
+    # טעינה דחויה (ראו LATER): התור של fbq נוצר מיד, והקובץ של Meta נטען אחר כך
+    now = "t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)"
+    assert now in PIXEL
+    return PIXEL.replace(now, "f.hkLater(v)")
+# טעינה דחויה של סקריפטי המעקב בדפי אתר הכלים (26.11.2026, ביצועים בנייד): gtag ו-fbq נשארים כתורים מקומיים מהרגע הראשון,
+# כך שכל אירוע נשמר, והקבצים החיצוניים נטענים בנגיעה/גלילה/הקשה הראשונה, ביציאה לרקע, או 3 שניות אחרי load.
+# טעינה מיידית: דפי תודה (אירועי רכישה), כניסה מפרסום או מקישור מסומן (gclid/fbclid/utm_). /mohel/ ו-/matana/ לא נדחים.
+LATER = r"""<script>(function(w,d){var q=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(){if(on)return;on=1;q.splice(0).forEach(add)}w.hkLater=function(s){if(on)add(s);else q.push(s)};if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=1;return}E.forEach(function(n){w.addEventListener(n,go,{once:true,passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(go,3000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
+"""
+def deferred(meta, url_path):
+    return bool(meta.get("site")) and not url_path.startswith(("/mohel/", "/matana/"))
+def ga_for(meta, url_path):
+    if not GA or not deferred(meta, url_path):
+        return GA
+    tag = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>' + chr(10)
+    assert tag in GA
+    return LATER + GA.replace(tag, "").replace("</script>", f"hkLater('https://www.googletagmanager.com/gtag/js?id={GA_ID}');</script>", 1)
 # קישור קצר בכל שיתוף מהאתר (assets/kishur.js): ווטסאפ, SMS, שיתוף בטלפון, העתקה
 KISHUR = '<script src="/assets/kishur.js" defer></script>\n'
 WA_TEXT = "שלום גילעד, אשמח לשמוע פרטים על ברית מילה"
@@ -251,6 +294,19 @@ def vurl(p):
         _VER[p] = hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else ""
     return p + ("?v=" + _VER[p] if _VER[p] else "")
 
+def lazy_posters(html):
+    """poster של <video> הופך ל-data-poster (לא בתוך <script>), ונוסף הסקריפט שטוען אותו בגלילה."""
+    parts = re.split(r"(<script\b.*?</script>)", html, flags=re.S)
+    found = 0
+    for i in range(0, len(parts), 2):
+        parts[i], n = re.subn(r"(<video\b[^>]*?\s)poster=", r"\1data-poster=", parts[i])
+        found += n
+    if not found:
+        return html
+    tag = version_assets('<script src="/assets/lazy-poster.js" defer></script>')
+    return "".join(parts).replace("</body>", tag + "</body>", 1)
+
+
 def version_assets(html):
     return re.sub(r'((?:src|href)=")(/assets/[^"?#]+\.(?:js|css))"', lambda m: m.group(1) + vurl(m.group(2)) + '"', html)
 
@@ -303,7 +359,7 @@ def shipurim_list():
 # ---------- קידום בגוגל: לכל כלי "תעודת זהות" (schema), בלוק "עוד כלים בחינם", ותמונת שיתוף משלו ----------
 # INDEX = כל דפי תתי-האתרים שפתוחים לגוגל. דף "מרכז" (hub) = בית של תת-אתר או דף שיש מתחתיו 3 דפים ומעלה.
 # דף שלא רוצים בו את הבלוק: "no_rel": true ב-meta. תמונות השיתוף נוצרות ב-tools/og_images.py אל assets/og/.
-SEO_SKIP = {"pratiut", "privacy", "shipurim", "hitkadmut", "negishut"}
+SEO_SKIP = {"pratiut", "privacy", "shipurim", "hitkadmut", "negishut", "sheli"}
 SEO_AUTHOR = {"@type": "Person", "name": "גילעד רחמים אביעד", "url": BASE + "/kelim/#mi"}
 # דפים בשפה אחרת (22.11.2026, גיור באנגלית וברוסית): "lang": "en"/"ru" ב-meta -> <html lang dir=ltr>, התוכן בשפה,
 # המסגרת של האתר (תפריט, משוב, תחתית) נשארת בעברית ומסומנת lang=he dir=rtl. "alt": {"he": ..., "en": ..., "ru": ...} -> hreflang.
@@ -398,6 +454,7 @@ def mohel_site_lang(html, meta, lang, url):
         return f'<a href="{h}"{cur}>{label}{mark}</a>'
     html = html.replace('<meta property="og:site_name" content="גילעד רחמים המוהל">', f'<meta property="og:site_name" content="{f["site"]}">', 1)
     html = re.sub(r'(<a class="brand"[^>]*>.*?<b>)[^<]*(</b>)', lambda m: m.group(1) + f["brand"] + m.group(2), html, count=1, flags=re.S)
+    html = html.replace('aria-label="גילעד רחמים המוהל"', 'aria-label="' + f["brand"] + '"', 1)
     langs = "".join(f'<a href="{alt[l]}" hreflang="{l}" lang="{l}"' + (' aria-current="true"' if l == lang else "") + f'>{n}</a>'
                     for l, n in (("he", "עברית"), ("en", "English"), ("ru", "Русский")) if l in alt)
     top = "".join(a(s, t, ' aria-current="page"' if meta.get("nav") == s else "") for s, t in f["top"])
@@ -470,6 +527,7 @@ def lang_page(html, meta, url):
                f'<a href="{wa}" rel="noopener">{f["write"]}</a>{langs}</nav>')
     html = re.sub(r'<nav class="topnav" aria-label="[^"]*">.*?</nav>', lambda m: nav, html, count=1, flags=re.S)
     html = re.sub(r'(<a class="brand"[^>]*>.*?<b>)[^<]*(</b>)', lambda m: m.group(1) + f["brand"] + m.group(2), html, count=1, flags=re.S)
+    html = html.replace('aria-label="גילעד רחמים המוהל"', 'aria-label="' + f["brand"] + '"', 1)
     html = re.sub(r'<a class="brand-sub"[^>]*>[^<]*</a>', "", html, count=1)
     html = html.replace('aria-label="לדף הראשי של מיזם הכלים"', 'aria-label="' + f["brand_label"] + '"', 1)
     html = html.replace('aria-label="חיפוש כלי"', 'aria-label="' + f["search_label"] + '"', 1)
@@ -564,6 +622,25 @@ def seo_ld(p, url):
              "isPartOf": {"@type": "WebSite", "name": site["name"], "url": BASE + site["home"]}}
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
 
+_TNAV = {}
+def tool_nav(p):
+    """"הכלי הקודם / הבא בתחום" (2.12.2026): קישורים סטטיים לשני הכלים הסמוכים באותו נושא, בסדר הקבוע של הקטלוג."""
+    if not _TNAV:
+        tp, out = catalog()
+        names = {t["id"]: t["n"] for t in tp["topics"]}
+        for t in names:
+            ts = sorted((x for x in out if x["g"] == t and x["ty"] == "tool" and x["l"] == "he" and not x["sf"]), key=lambda x: (-x["p"], x["n"]))
+            for i, x in enumerate(ts):
+                if len(ts) > 2:
+                    _TNAV[x["u"]] = (names[t], ts[i - 1], ts[(i + 1) % len(ts)])
+    r = _TNAV.get(p)
+    if not r:
+        return ""
+    e = lambda x: html_lib.escape(x.get("s") or x["n"], quote=False)
+    return (f'<nav class="tnav no-print" aria-label="ניווט בין כלים בתחום {html_lib.escape(r[0], quote=False)}">'
+            f'<a class="tn-prev" href="{r[1]["u"]}" rel="prev"><small>הכלי הקודם ב{html_lib.escape(r[0], quote=False)}</small><b>{e(r[1])}</b></a>'
+            f'<a class="tn-next" href="{r[2]["u"]}" rel="next"><small>הכלי הבא ב{html_lib.escape(r[0], quote=False)}</small><b>{e(r[2])}</b></a></nav>')
+
 def seo_related(p):
     meta = INDEX.get(p)
     if not meta or meta.get("no_rel") or seo_is_hub(p) or p.rstrip("/").rsplit("/", 1)[1] in SEO_SKIP:
@@ -632,15 +709,21 @@ def mapa_html():
             if seg == "" or len(g) < 2:
                 continue
             dhome = home + seg + "/"
-            dname = names.get(dhome, seg)
-            out.append(f'<details class="mp-dom" open><summary><a href="{dhome}">{html_lib.escape(dname, quote=False)}</a> <small>{len(g)}</small></summary><ul class="mp-list">'
+            # תחום בלי דף אב (למשל תחום שיש בו רק en/ru): שם הדף הראשון, בלי קישור שמוביל ל-404
+            dname = names.get(dhome, g[0][1])
+            dhead = html_lib.escape(dname, quote=False)
+            if dhome in names:
+                dhead = f'<a href="{dhome}">{dhead}</a>'
+            out.append(f'<details class="mp-dom" open><summary>{dhead} <small>{len(g)}</small></summary><ul class="mp-list">'
                        + "".join(f'<li><a href="{u}">{html_lib.escape(n, quote=False)}</a></li>' for u, n in g if u != dhome) + "</ul></details>")
         out.append("</section>")
     rest = [(u, n) for u, n in items if u not in used]
     if rest:
         out.append('<section class="mp-site" aria-labelledby="m-od"><h2 id="m-od">עוד דפים</h2><ul class="mp-list">'
                    + "".join(f'<li><a href="{u}">{html_lib.escape(n, quote=False)}</a></li>' for u, n in rest) + "</ul></section>")
-    return f'<p class="mp-count">{len(items)} דפים באתר, כולם בחינם.</p>\n' + "\n".join(out)
+    fresh = ('<section class="mp-site" aria-labelledby="m-new"><h2 id="m-new">חדש באתר</h2><ul class="mp-list">'
+             + "".join(f'<li><a href="{u}">{html_lib.escape(names.get(u, n), quote=False)}</a></li>' for u, n, _ in latest_pages()) + "</ul></section>")
+    return f'<p class="mp-count">{len(items)} דפים באתר, כולם בחינם.</p>\n' + fresh + "\n" + "\n".join(out)
 
 # ---------- "בחינם, ללא הגבלה ובלי פרסומות": פס קטן בראש כל דף בתתי-האתרים ----------
 # גילעד (11.11.2026): "אצלי זה גם בחינם גם ללא הגבלה וגם בלי פרסומות!! רק מרצון של חסד!!"
@@ -672,13 +755,25 @@ NEWSBAR_PAGES = {"/kelim/", "/kodesh/", "/kelim/tamlul/", "/kodesh/mohalim/", "/
 NEWSBAR_URL = "/kelim/machshev/chadashot/?utm_source=home"
 NEWSBAR_HTML = ('<aside class="newsbar no-print" data-newsbar aria-label="החדשות ב-3 דקות">'
                 f'<a class="nb-main" href="{NEWSBAR_URL}" data-nb="open"><span class="nb-ic" aria-hidden="true">📰</span>'
-                '<span class="nb-txt"><b>החדשות ב-3 דקות</b> <span class="nb-ed" data-nb-ed>– המהדורה האחרונה</span>'
+                '<span class="nb-txt"><b>החדשות ב-3 דקות</b> <span class="nb-ed" data-nb-ed>המהדורה האחרונה</span>'
                 '<span class="nb-sub">5 נקודות רגועות, 3 פעמים ביום</span></span><span class="nb-go" aria-hidden="true">←</span></a>'
                 f'<a class="nb-bell" href="{NEWSBAR_URL}#nw-push" data-nb="bell" aria-label="לקבל התראה כשהסיכום יוצא">🔔<span class="nb-bell-t"> לקבל התראה</span></a></aside>')
 
 
+# דפים שבהם הפס העונתי (discover.js) מוטמע מיד אחרי פס החדשות, כדי שלא ידחוף את הכותרת אחרי הטעינה (CLS)
+HUB_INLINE = {"/kodesh/"}
+# תמונות הפתיחה של סרטונים נטענות בכל האתר רק כשמתקרבים אליהן (lazy_posters, assets/lazy-poster.js).
+# חריגים: בדפים האלה הסרטון כבר במסך הראשון בטלפון (412px), ודחייה תאט את מה שרואים. דף כזה חדש – להוסיף לכאן.
+EAGER_POSTERS = {"/kelim/chashiva/kita/horim/", "/kelim/chashiva/kita/more/", "/kelim/claude/kurs/",
+                 "/kelim/hitkadmut/", "/kelim/shipurim/", "/kodesh/mohalim/bli-atar/",
+                 "/limudim/kita/horim/", "/limudim/kita/makren/", "/limudim/kita/talmidim/"}
+
+
 def news_bar(url_path):
-    return NEWSBAR_HTML if url_path in NEWSBAR_PAGES else ""
+    bar = NEWSBAR_HTML if url_path in NEWSBAR_PAGES else ""
+    if url_path in HUB_INLINE:
+        bar += "<script>" + (ROOT / "assets" / "discover.js").read_text(encoding="utf-8") + "</script>"
+    return bar
 
 
 CHESED_CODE = ('<details class="chesed-p"><summary>🤝 יש לי קוד שותף</summary><label>קוד השותף שקיבלתי '
@@ -739,6 +834,8 @@ def kurs_band(p, meta):
 DEMO_DIR = ROOT / "assets" / "demo"
 DEMO_SPECS = ROOT / "tools" / "demo_video" / "specs"
 
+NO_DEMO_VIDEO = {"/kelim/", "/kelim/apps/"}
+
 def demo_block(meta, url):
     tool = meta.get("tool", "")
     if not tool or not (DEMO_DIR / f"{tool}.mp4").exists():
@@ -766,6 +863,18 @@ def demo_block(meta, url):
     help_row = ('<p class="dv-help">💛 <b>באהבה ממיזם הכלים של גילעד רחמים</b> · מיזם חינמי להנגשה. לא הכול זה כסף: '
                 + ('מכירים מישהו שזה יעזור לו? שלחו לו את הדף.' if soft else
                    '<a href="/kelim/#truma">רעיון, תוכן או עזרה בהפצה</a>, או <a href="/kelim/#litmoch">שותפות במיזם</a>.') + '</p>')
+    # "replace_demo" ב-madrichim.json: מדריך היוטיוב מחליף את סרטון ההדגמה הישן בדף הכלי; הפרוספקט לשיתוף נשאר
+    mdr = MADRICHIM.get(tool) or {}
+    old = not (mdr.get("replace_demo") and mdr.get("youtube") and not meta.get("lang") and BASE + mdr.get("page", "") == url)
+    old = old and (bool(meta.get("lang")) or url.replace(BASE, "") not in VIDEOS_BY_PAGE)  # סרטון יוטיוב חדש בדף מחליף את ההדגמה הישנה
+    old = old and url.replace(BASE, "") not in NO_DEMO_VIDEO  # בדף יש כבר סרטון ידני אחר – בלי כפילות (1.12.2026)
+    video = (
+        f'<video class="dv-video{' dv-wide' if wide else ''}" controls playsinline preload="none" poster="{poster}" width="{1280 if wide else 720}" height="{720 if wide else 1280}" aria-label="{html_lib.escape(spec.get("description", name))}" data-dv-play="{tool}">'
+        f'<source src="{v}" type="video/mp4"></video>'
+        f'<div class="dv-acts"><button type="button" class="btn btn-gold" data-dv-share="{v}" data-dv-kind="video">💌 לשלוח את הסרטון לחבר</button>'
+        f'<a class="btn btn-line" href="{v}" download data-dv-dl="video">⬇️ להורדת הסרטון</a>'
+        + (f'<a class="btn btn-line" href="{html_lib.escape(yt)}" target="_blank" rel="noopener" data-dv-dl="youtube">▶️ לצפייה ביוטיוב</a>' if yt else '')
+        + '</div>')
     blk = (
         '<style>.dv-sec .dv-video{display:block;width:100%;max-width:20rem;aspect-ratio:9/16;height:auto;margin:.6rem auto 0;border-radius:1.2rem;background:#0e1628;box-shadow:0 8px 30px rgba(0,0,0,.35)}'
         '.dv-sec .dv-video.dv-wide{max-width:100%;aspect-ratio:16/9;border-radius:.8rem}'
@@ -773,13 +882,8 @@ def demo_block(meta, url):
         '.dv-fl{margin-top:1rem}.dv-fl summary{cursor:pointer;color:var(--gold);font-weight:700;text-align:center}'
         '.dv-fl img{display:block;width:100%;max-width:24rem;height:auto;margin:.8rem auto 0;border-radius:1rem}'
         '.dv-help{text-align:center;font-size:.95rem;margin-top:1rem;color:var(--muted,inherit)}</style>'
-        f'<section class="k-sec dv-sec no-print" aria-labelledby="dv-h"><h2 id="dv-h">🎬 {html_lib.escape(name)}</h2>'
-        f'<video class="dv-video{' dv-wide' if wide else ''}" controls playsinline preload="none" poster="{poster}" width="{1280 if wide else 720}" height="{720 if wide else 1280}" aria-label="{html_lib.escape(spec.get("description", name))}" data-dv-play="{tool}">'
-        f'<source src="{v}" type="video/mp4"></video>'
-        f'<div class="dv-acts"><button type="button" class="btn btn-gold" data-dv-share="{v}" data-dv-kind="video">💌 לשלוח את הסרטון לחבר</button>'
-        f'<a class="btn btn-line" href="{v}" download data-dv-dl="video">⬇️ להורדת הסרטון</a>'
-        + (f'<a class="btn btn-line" href="{html_lib.escape(yt)}" target="_blank" rel="noopener" data-dv-dl="youtube">▶️ לצפייה ביוטיוב</a>' if yt else '')
-        + f'</div>{fl}{help_row}'
+        f'<section class="k-sec dv-sec no-print" aria-labelledby="dv-h"><h2 id="dv-h">{"🎬 " + html_lib.escape(name) if old else "💌 לשתף את הכלי"}</h2>'
+        f'{video if old else ""}{fl}{help_row}'
         f'<script>window.DV_SHARE={json.dumps({"tool": tool, "text": share_txt, "url": url}, ensure_ascii=False)}</script>'
         '<script src="/assets/demo-share.js" defer></script></section>')
     ld = json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": name,
@@ -788,7 +892,7 @@ def demo_block(meta, url):
                      "uploadDate": spec.get("upload", "2026-11-14T12:00:00+02:00"), "duration": f"PT{round(dur)}S",
                      "inLanguage": "he", "publisher": {"@type": "Person", "name": "גילעד רחמים", "url": BASE + "/kelim/"},
                      **({"sameAs": yt} if yt else {})}, ensure_ascii=False)
-    return blk, f'<script type="application/ld+json">{ld}</script>'
+    return blk, f'<script type="application/ld+json">{ld}</script>' if old else ""
 
 def insert_demo(content, blk):
     if not blk:
@@ -799,6 +903,254 @@ def insert_demo(content, blk):
         return content.replace("<!--seo-txt-->", blk + "<!--seo-txt-->", 1)
     i = content.find("</header>")
     return content[: i + 9] + blk + content[i + 9:] if i >= 0 else blk + content
+
+# "עוד באותו נושא" (29.11.2026): בכל קבוצה (שפה + תחום עליון) הדפים מסודרים לפי כתובת, וכל דף מקשר ל-10 הבאים אחריו
+# במעגל. כך כל דף ציבורי מקבל לפחות 10 קישורים נכנסים, ורובם מאחים באותה תיקייה.
+RELATED_N = 10
+RELATED_HEAD = {"ru": "Ещё по этой теме", "en": "More on this topic"}
+_RELATED = None
+
+def _related_index():
+    groups, small = {}, {}
+    for f in sorted(SRC.rglob("index.html"), key=lambda p: p.parent.relative_to(SRC).as_posix()):
+        m = re.search(r"<!--meta\s*(\{.*?\})\s*-->", f.read_text(encoding="utf-8"), re.S)
+        if not m:
+            continue
+        meta = json.loads(m.group(1))
+        rel = f.parent.relative_to(SRC).as_posix()
+        u = "/" if rel == "." else f"/{rel}/"
+        if meta.get("noindex") or meta.get("bare") or meta.get("no_related") or u.startswith("/matana/") or u.endswith("/toda/"):
+            continue
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", f.read_text(encoding="utf-8"), re.S)
+        name = html_lib.unescape(re.sub(r"<[^>]+>", " ", h1.group(1))) if h1 else ""
+        name = re.sub(r"\s+", " ", name).strip()
+        if not name or len(name) > 60 or "{{" in name:
+            name = re.split(r"\s[–—|]\s|:\s|\s\|\s", meta["title"])[0].strip()
+        seg = rel.split("/")[0]
+        groups.setdefault((meta.get("lang", ""), seg), []).append((u, name))
+    # קבוצה קטנה מ-RELATED_N+1 לא יכולה לתת 10 קישורים: מצטרפת לקבוצה אחת לאותה שפה
+    out, rest = [], {}
+    for (lang, seg), rows in groups.items():
+        (out.append((lang, rows)) if len(rows) > RELATED_N else rest.setdefault(lang, []).extend(rows))
+    for lang, rows in rest.items():
+        big = [g for g in out if g[0] == lang]
+        if len(rows) > RELATED_N or not big:
+            out.append((lang, rows))
+        else:
+            max(big, key=lambda g: len(g[1]))[1].extend(rows)
+    idx = {}
+    for lang, rows in out:
+        n = len(rows)
+        for i, (u, _) in enumerate(rows):
+            idx[u] = [rows[(i + k) % n] for k in range(1, min(RELATED_N, n - 1) + 1)]
+    return idx
+
+def related_block(meta, url):
+    global _RELATED
+    if _RELATED is None:
+        _RELATED = _related_index()
+    rows = _RELATED.get(url.replace(BASE, ""))
+    if not rows:
+        return ""
+    head = RELATED_HEAD.get(str(meta.get("lang", ""))[:2], "עוד באותו נושא")
+    lis = "".join(f'<li><a href="{u}">{html_lib.escape(n, quote=False)}</a></li>' for u, n in rows)
+    return ('<style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}'
+            '.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style>'
+            f'<nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">{head}</h2><ul>{lis}</ul></nav>')
+
+# סרטוני הערוץ בדפים (1.12.2026): tools/videos.json (נבנה ב-tools/videos_sync.py) – כל סרטון ציבורי, הדפים שלו, פרקים ותמלול.
+# בכל דף סרטון ראשי אחד (נגן, פרקים, תמלול, VideoObject); שאר הסרטונים של הדף בכרטיסים קטנים. הנגן נטען רק בלחיצה
+# (assets/yt-embed.js). דף שכבר מציג את הסרטון (madrichim.json או בלוק ידני) מקבל רק תמלול. דף הקורס מציג כל שיעור במלואו.
+VIDEOS_FILE = ROOT / "tools" / "videos.json"
+VIDEOS = json.loads(VIDEOS_FILE.read_text(encoding="utf-8")) if VIDEOS_FILE.exists() else []
+VIDEOS_BY_PAGE = {}
+for _v in VIDEOS:
+    for _pg in _v["pages"]:
+        if _pg.startswith("/matana/"):
+            continue  # דף מתנה: יש כבר סרטון משלו (mt-vid, נמדד לממומן) – בלי נגן שני (1.12.2026)
+        VIDEOS_BY_PAGE.setdefault(_pg, []).append(_v)
+KURS_PAGE = "/kelim/claude/kurs/"
+YTE_ASSETS = '<link rel="stylesheet" href="/assets/yt-embed.css"><script src="/assets/yt-embed.js" defer></script>'
+
+def yt_thumb(vid, q="hqdefault"):
+    return f"https://i.ytimg.com/vi/{vid}/{q}.jpg"
+
+def video_data(v):
+    watch = f"https://www.youtube.com/watch?v={v['id']}"
+    d = {"@type": "VideoObject", "name": v["title"], "description": v["description"],
+         "thumbnailUrl": [yt_thumb(v["id"])], "uploadDate": v["upload"] + "T12:00:00+02:00", "duration": f'PT{v["duration"]}S',
+         "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}", "contentUrl": watch, "inLanguage": "he",
+         "publisher": {"@type": "Person", "name": "גילעד רחמים", "url": BASE + "/kelim/"}}
+    ch = v.get("chapters") or []
+    if len(ch) > 1:
+        ends = [c[0] for c in ch[1:]] + [v["duration"]]
+        d["hasPart"] = [{"@type": "Clip", "name": n, "startOffset": s, "endOffset": end, "url": f"{watch}&t={s}s"} for (s, n), end in zip(ch, ends)]
+    return d
+
+def ld_script(d):
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **d}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+def video_player(v, small=False):
+    e = html_lib.escape
+    cls = "yte" + (" yte-v" if v["short"] else "") + (" yte-s" if small else "")
+    w, h = (360, 640) if v["short"] else (640, 360)
+    return (f'<div class="{cls}" data-id="{v["id"]}" data-title="{e(v["title"])}"><img src="{yt_thumb(v["id"])}" alt="תמונה מתוך הסרטון: {e(v["title"])}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+            f'<button type="button" class="yte-play" aria-label="הפעלת הסרטון: {e(v["title"])}"><span aria-hidden="true">▶</span></button></div>')
+
+def video_text(v, chips=True):
+    """פרקים לחיצים ותמלול מקופל."""
+    e = html_lib.escape
+    out = ""
+    ch = v.get("chapters") or []
+    if chips and len(ch) > 1:
+        out += ('<ol class="yte-ch" aria-label="פרקים בסרטון">' + "".join(
+            f'<li><a href="https://www.youtube.com/watch?v={v["id"]}&amp;t={s}s" target="_blank" rel="noopener" data-yt-id="{v["id"]}" data-yt-sec="{s}"><b dir="ltr">{mdr_time(s)}</b> {e(n)}</a></li>'
+            for s, n in ch) + "</ol>")
+    if v.get("transcript"):
+        out += ('<details class="yte-tr"><summary>📄 תמלול הסרטון</summary>' + "".join(
+            "<p>" + (f"<b>{e(n)}:</b> " if n else "") + e(t) + "</p>" for n, t in v["transcript"]) + "</details>")
+    return out
+
+def video_nav(v, url_path):
+    near = [x for x in VIDEOS if x["group"] == v["group"] and url_path not in x["pages"] and not x["pages"][0].startswith("/matana/")]
+    link = ""
+    if near:
+        n = near[sum(map(ord, url_path)) % len(near)]
+        link = f'<a href="{n["pages"][0]}" data-yt-next>מדריך קרוב: {html_lib.escape(n["title"].split(":")[0].split(" – ")[0])}</a> · '
+    return f'<p class="yte-more">{link}<a href="/kelim/madrichim/">לכל מדריכי הווידאו</a></p>'
+
+def video_block(meta, url, content, shown):
+    """מחזיר (תוכן, ld, head). shown = מזהים שכבר מוצגים בנגן בדף (מדריך מעוצב)."""
+    path = url.replace(BASE, "")
+    vids = VIDEOS_BY_PAGE.get(path)
+    if not vids or meta.get("lang"):
+        return content.replace("<!--video-->", ""), "", ""
+    e = html_lib.escape
+    shown = set(shown) | set(re.findall(r'data-id="([\w-]{11})"', content))
+    ld, body = "", ""
+    if path == KURS_PAGE:
+        lessons = sorted((v for v in vids if v.get("lesson")), key=lambda v: v["lesson"])
+        extra = [v for v in vids if not v.get("lesson")]
+        jump = "".join(f'<a href="#v-{v["id"]}">שיעור {v["lesson"]}</a>' for v in lessons)
+        body = (f'<h2 id="yv-h">🎬 שיעורי הקורס שפתוחים לצפייה בחינם ({len(lessons)} שיעורים)</h2>'
+                f'<nav class="yte-jump" aria-label="בחירת שיעור">{jump}</nav>')
+        for i, v in enumerate(lessons + extra):
+            nxt = (f'<p class="yte-next"><a href="#v-{lessons[i + 1]["id"]}" data-yt-next>לשיעור הבא: שיעור {lessons[i + 1]["lesson"]} ←</a></p>' if i + 1 < len(lessons) else "")
+            body += f'<article class="yte-item" id="v-{v["id"]}"><h3>{e(v["title"])}</h3>{video_player(v)}{video_text(v)}{nxt}</article>'
+            ld += ld_script(video_data(v))
+    else:
+        main = next((v for v in vids if v["id"] in shown), None)
+        fresh = main is None
+        if fresh:
+            main = vids[0]
+            body = f'<h2 id="yv-h">🎬 {e(main["title"])}</h2><article class="yte-item" id="v-{main["id"]}">{video_player(main)}{video_text(main)}</article>'
+            ld = ld_script(video_data(main))
+        elif "yte-tr" not in content:  # הנגן כבר בדף: רק תמלול (ופרקים כשאין מדריך מעוצב שמציג אותם)
+            txt = video_text(main, chips=f'data-mdr-id="{main["id"]}"' not in content)
+            if txt:
+                body = f'<h2 id="yv-h">🎬 הסרטון בכתב: {e(main["title"])}</h2>{txt}'
+        others = [v for v in vids if v is not main and v["id"] not in shown]
+        if others:
+            body += ("" if body else '<h2 id="yv-h">🎬 עוד סרטונים בנושא</h2>') + '<div class="yte-row">' + "".join(
+                f'<figure id="v-{v["id"]}">{video_player(v, small=True)}<figcaption>{e(v["title"])}</figcaption></figure>' for v in others) + "</div>"
+        if body and not path.startswith("/matana/"):  # דף מתנה: בלי קישורים החוצה מהטופס
+            body += video_nav(main, path)
+    if not body:
+        return content.replace("<!--video-->", ""), "", ""
+    blk = f'<section class="k-sec yte-sec no-print" aria-labelledby="yv-h">{body}</section>'
+    head = "" if "yt-embed.js" in content else YTE_ASSETS
+    if "<!--video-->" in content:
+        content = content.replace("<!--video-->", blk, 1)
+    elif "<!--seo-txt-->" in content:
+        content = content.replace("<!--seo-txt-->", blk + "<!--seo-txt-->", 1)
+    else:
+        content += blk
+    return content, ld, head
+
+# מדריכי וידאו (25.11.2026): אזור מדריך מעוצב בכל דף כלי שיש לו סרטון ביוטיוב. הנתונים ב-tools/madrichim.json (מפתח = tool),
+# הבלוק נכנס אחרי ה-header הראשון (או במקום <!--madrich-->), והנגן נטען רק בלחיצה (assets/madrich.js).
+MADRICHIM_FILE = ROOT / "tools" / "madrichim.json"
+MADRICHIM = json.loads(MADRICHIM_FILE.read_text(encoding="utf-8")) if MADRICHIM_FILE.exists() else {}
+
+def mdr_time(sec):
+    return f"{sec // 60}:{sec % 60:02d}"
+
+def madrich_block(meta, url):
+    tool = meta.get("tool", "")
+    m = MADRICHIM.get(tool)
+    if not m or not m.get("youtube") or meta.get("lang") or BASE + m["page"] != url:  # רק בדף הראשי של הכלי, לא בדפים אחרים עם אותו tool
+        return "", "", ""
+    e = html_lib.escape
+    vid, title, name, dur = m["youtube"], m["title"], m["name"], m["duration"]
+    watch = f"https://www.youtube.com/watch?v={vid}"
+    slug = tool.replace("_", "-")  # קישור קצר מ-tools/go_short.py; בלי דף קצר - הקישור המלא
+    share = f"{BASE}/go/v/{slug}/" if (ROOT / "go" / "v" / slug / "index.html").exists() else f"{url}?utm_source=share&utm_medium=madrich#madrich"
+    wa = "https://wa.me/?text=" + urllib.parse.quote(f"מדריך וידאו קצר: {name} 👇\n{share}")
+    chips = "".join(f'<li><a href="{watch}&amp;t={s}s" target="_blank" rel="noopener" data-mdr-sec="{s}"><b>{mdr_time(s)}</b> {e(n)}</a></li>' for s, n in m["chapters"])
+    steps = "".join(f'<li><b>{e(t)}</b><span>{e(x)}</span></li>' for t, x in m["steps"])
+    blk = (
+        f'<section class="mdr no-print" id="madrich" aria-labelledby="mdr-h" data-mdr-tool="{tool}" data-mdr-id="{vid}" data-mdr-name="{e(title)}">'
+        f'<div class="mdr-top"><h2 id="mdr-h">🎬 מדריך וידאו: {e(name)}</h2><span class="mdr-dur">{mdr_time(dur)} דקות</span></div>'
+        '<p class="mdr-trust">בחינם · בלי הרשמה · בלי פרסומות</p>'
+        '<div class="mdr-grid"><div class="mdr-media"><div class="mdr-frame">'
+        f'<a class="mdr-play" href="{watch}" target="_blank" rel="noopener" data-mdr-play aria-label="הפעלת מדריך הווידאו: {e(title)}">'
+        f'<img src="/{m["thumb"]}.webp" alt="" width="1280" height="720" {"loading=\"lazy\" " if m.get("lazy") else ""}decoding="async"><span class="mdr-btn" aria-hidden="true"></span></a></div>'
+        f'<ul class="mdr-chips" aria-label="פרקים בסרטון">{chips}</ul></div>'
+        f'<div class="mdr-steps"><h3>הצעדים בקצרה</h3><ol>{steps}</ol></div></div>'
+        f'<div class="mdr-acts"><a class="btn btn-gold" href="{m["cta"]["anchor"]}" data-mdr-cta>{e(m["cta"]["text"])}</a>'
+        f'<a class="btn btn-line" href="{e(wa)}" target="_blank" rel="noopener" data-mdr-share="{e(share)}">💌 לשלוח את המדריך לחבר</a></div>'
+        '<p class="mdr-sig">הכנתי את המדריך בשבילכם. גילעד רחמים'
+        + (' · <a href="/kelim/madrichim/">לכל המדריכים</a>' if (SRC / "kelim" / "madrichim" / "index.html").exists() else '')
+        + '</p></section>')
+    head = '<link rel="stylesheet" href="/assets/madrich.css"><script src="/assets/madrich.js" defer></script>'
+    ends = [c[0] for c in m["chapters"][1:]] + [dur]
+    ld = json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": title, "description": m["description"],
+                     "thumbnailUrl": [f'{BASE}/{m["thumb"]}.jpg'], "uploadDate": m["upload"] + "T12:00:00+02:00", "duration": f"PT{dur}S",
+                     "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "contentUrl": watch, "inLanguage": "he",
+                     "publisher": {"@type": "Person", "name": "גילעד רחמים", "url": BASE + "/kelim/"},
+                     "hasPart": [{"@type": "Clip", "name": n, "startOffset": s, "endOffset": end, "url": f"{watch}&t={s}s"}
+                                 for (s, n), end in zip(m["chapters"], ends)]}, ensure_ascii=False)
+    return blk, f'<script type="application/ld+json">{ld}</script>', head
+
+def insert_madrich(content, blk):
+    if not blk:
+        return content.replace("<!--madrich-->", "")
+    if "<!--madrich-->" in content:
+        return content.replace("<!--madrich-->", blk, 1)
+    i = content.find("</header>")
+    return content[: i + 9] + blk + content[i + 9:] if i >= 0 else blk + content
+
+# דף "כל המדריכים": <!--madrich-hub--> מוחלף בכל סרטוני הערוץ לפי תחום (tools/videos.json), ועוד ItemList של VideoObject
+HUB_GROUPS = (("kodesh", "קודש: שבת, תפילות ולוח עברי"), ("phone", "טלפון: הקלטות, תמלול וקודים"), ("computer", "מחשב: תרגום, פקס ותמונות"),
+              ("money", "כסף, עבודה, עסק ובית"), ("study", "לימודים ומשחקים"), ("kurs", "קורס Claude Code בעברית"))
+
+def madrich_hub(content):
+    if "<!--madrich-hub-->" not in content:
+        return content, ""
+    e = html_lib.escape
+    guided = {m["youtube"] for m in MADRICHIM.values() if m.get("youtube")}
+    out = '<nav class="yte-jump" aria-label="תחומים">' + "".join(f'<a href="#g-{g}">{e(t.split(":")[0])}</a>' for g, t in HUB_GROUPS) + "</nav>"
+    items, n = [], 0
+    for g, title in HUB_GROUPS:
+        vids = sorted((v for v in VIDEOS if v["group"] == g), key=lambda v: v.get("lesson", 0))
+        if not vids:
+            continue
+        cards = ""
+        for v in vids:
+            target = v["pages"][0] + ("#madrich" if v["id"] in guided else f'#v-{v["id"]}')
+            if v["id"] in ("GUSwhYtTUSQ", "noNvRiM8MFk"):  # בלוק ידני בדף, בלי עוגן
+                target = v["pages"][0]
+            n += 1
+            cards += (f'<li><a class="mdr-card" href="{target}"><span class="mdr-card-img"><img src="{yt_thumb(v["id"], "mqdefault")}" alt="תמונה מתוך הסרטון: {e(v["title"])}" width="320" height="180" loading="{"eager" if n < 3 else "lazy"}" decoding="async">'
+                      f'<span class="mdr-dur">{mdr_time(v["duration"])}</span></span><b>{e(v["title"])}</b><span class="mdr-card-more">לצפייה ולכלי ←</span></a></li>')
+            vo = video_data(v)
+            vo.pop("hasPart", None)
+            vo["url"] = BASE + target
+            items.append(vo)
+        out += f'<h2 id="g-{g}">{e(title)}</h2><ul class="mdr-hub">{cards}</ul>'
+    ld = ld_script({"@type": "ItemList", "name": "מדריכי וידאו",
+                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": vo} for i, vo in enumerate(items)]})
+    return content.replace("<!--madrich-hub-->", out, 1), ld
 
 # ---------- הקטלוג המאוחד (assets/catalog.json): מזין חיפוש, "עוד כלים", דף הבית והעונות ----------
 def _git_added():
@@ -885,7 +1237,7 @@ def build_catalog():
             if k is None and kind in ("tool", "hub"):
                 errs.append(u)
             k = k or ""
-        soft = bool(re.search(r"^/nefesh/|azkara|avel|shiva|levaya|kadish|rega|tmicha", u))
+        soft = bool(re.search(r"^/nefesh/|azkara|avel|(?<!cha)shiva|levaya|kadish|rega|tmicha", u))
         added_d = added.get(r["src"], _today)
         e = next(t["e"] for t in tp["topics"] if t["id"] == g)
         out.append({"u": u, "n": r["n"], "d": r["d"], "t": r["t"], "s": r["s"], "g": g, "e": e, "k": "" if kind == "landing" else k, "ty": kind,
@@ -914,13 +1266,59 @@ def catalog():
         _CAT["tp"], _CAT["out"] = build_catalog()
     return _CAT["tp"], _CAT["out"]
 TOPIC_PAGES = {"/kelim/atzmaim/", "/kelim/machshev/kelei-pdf/"}  # דפי נושא ייעודיים שמקושרים מהקטלוג מעבר לעמוד הראשי של הנושא
+# מונה הכלים שמוצג באתר: רק כלים אמיתיים ונפרדים (בלי דפי מדריך/ריכוז, ודפי "שבוע להריון" נספרים פעם אחת)
+TEXT_TOOLS = ("/kodesh/modeh-ani/", "/kodesh/shlichei-tzibur/")  # נוסחי תפילה לקריאה – כלי גם בלי כפתורים
+def has_ui(src):
+    raw = (ROOT / src).read_text(encoding="utf-8")
+    m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", raw, re.S)
+    meta = json.loads(m.group(1))
+    if re.search(r"<(input|select|textarea|button|canvas)\b", raw[m.end():]):
+        return True
+    code = raw + meta.get("head", "") + meta.get("foot", "")
+    return bool(re.search(r'<script[^>]*src="/assets/|<!--inline-js:', code))
+def tool_count():
+    seen = set()
+    for x in catalog()[1]:
+        u = x["u"]
+        if x["ty"] != "tool" or x["l"] != "he" or u == "/kelim/katalog/":
+            continue
+        if u.startswith(TEXT_TOOLS) or has_ui("src/pages" + u + "index.html"):
+            seen.add(re.sub(r"^(/kelim/herayon/)shavua-\d+/$", r"\1", u))
+    return len(seen)
+def tool_perks(html, url_path, meta, site):
+    """דף כלי נקי: תגית תחום, שלושת היתרונות וכפתור מועדפים מתחת לכותרת (בבנייה, כדי שלא תהיה קפיצה)"""
+    if (not site or site == "kelim" and url_path == "/kelim/") or meta.get("lang") or meta.get("bare") or meta.get("noindex") or seo_is_hub(url_path):
+        return html
+    if "<main" not in html or "k-perks" in html or 'data-tool$="_home"' in html or str(meta.get("tool", "")).endswith("_home"):
+        return html
+    if url_path.rstrip("/").rsplit("/", 1)[-1] in SEO_SKIP or url_path.startswith(("/nefesh/rega/", "/kelim/pratiut", "/kelim/negishut")):
+        return html
+    i = html.find("<main")
+    j = html.find("</h1>", i)
+    if j < 0:
+        return html
+    login = "gsi/client" in html or "accounts.google.com" in html
+    perks = "בחינם · בלי פרסומות" + ("" if login else " · בלי הרשמה")
+    tag = SITES[site].get("short") or SITES[site]["name"]
+    bar = ('<p class="k-perks no-print"><a class="k-tag" href="%s">%s</a><span class="k-pk">✓ %s</span>'
+           '<button class="k-favtop" type="button" data-fav aria-pressed="false">☆ לשמור במועדפים</button></p>') % (SITES[site]["home"], tag, perks)
+    return html[:j + 5] + bar + html[j + 5:]
+def dom_counts(html):
+    """מספר כלים אמיתי מהקטלוג בכל כרטיס תחום בדף הבית (רק כשיש לפחות 2)"""
+    tools = [x["u"] for x in catalog()[1] if x["ty"] == "tool" and x["l"] == "he" and not x["sf"]]
+    def rep(m):
+        href = m.group(1)
+        n = sum(1 for u in tools if u.startswith(href) and u != href)
+        return m.group(0) + ('<span class="dom-n">%d כלים</span>' % n if n >= 2 else "")
+    return re.sub(r'<a href="(/[^"]+)"(?![^>]*hreflang)[^>]*><span class="badge[^"]*">[^<]*</span>', rep, html)
 def katalog_fill(html):
     cat = catalog()[1]
     tools = [x for x in cat if x["ty"] == "tool" and x["l"] == "he" and not x["sf"] and x["u"] != "/kelim/katalog/"]
     sh = lambda x: x["n"].split(":")[0].split(",")[0].split(" – ")[0].strip()[:60]
     esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     top = sorted(tools, key=lambda x: (-x["p"], x["u"]))[:12]
-    html = html.replace("<!--KATALOG-N-->", str(len(tools)))
+    if "<!--KATALOG-N-->" in html:
+        html = html.replace("<!--KATALOG-N-->", "%d+" % (tool_count() // 10 * 10))
     html = html.replace("<!--KATALOG-TOP-->", "".join('<li><a href="%s">%s</a></li>' % (x["u"], esc(sh(x))) for x in top))
     tp = catalog_topics()
     parts = []
@@ -934,7 +1332,7 @@ def katalog_fill(html):
         extra = [h for h in hubs[1:] if h["u"] in TOPIC_PAGES]
         if extra:
             hub += '<p class="kt-hub">עמודי נושא נוספים: %s</p>' % " · ".join('<a href="%s">%s</a>' % (h["u"], esc(h["n"])) for h in extra)
-        parts.append('<details class="kt-d"><summary>%s %s <small>(%d כלים)</small></summary>%s<ul class="kt-list">%s</ul></details>' % (
+        parts.append('<details class="kt-d"><summary>%s %s <small>(%d דפים)</small></summary>%s<ul class="kt-list">%s</ul></details>' % (
             t["e"], esc(t["n"]), len(ts), hub, "".join('<li><a href="%s">%s</a></li>' % (x["u"], esc(sh(x))) for x in ts)))
     return html.replace("<!--KATALOG-TOPICS-->", "".join(parts))
 def catalog_topics():
@@ -1081,11 +1479,35 @@ def write_discover2():
     if len(js.encode("utf-8")) > 14336:
         raise SystemExit("discover2.js גדול מ-14KB")
 write_discover2()
+def latest_pages(n=10):
+    """n הדפים העבריים האחרונים שנוספו לאתר (לפי git), עד 2 מאותה תיקייה, בלי ארכיון החדשות היומי ובלי דפים רגישים."""
+    added, today, rows = _git_added(), datetime.date.today().isoformat(), []
+    for _p in sorted(SRC.rglob("*.html")):
+        _raw = _p.read_text(encoding="utf-8")
+        _m = re.match(r"\s*<!--meta\s*(\{.*?\})\s*-->", _raw, re.S)
+        if not _m:
+            continue
+        meta = json.loads(_m.group(1))
+        rel = _p.relative_to(SRC).as_posix()
+        u = "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
+        if (not in_sitemap(meta) or meta.get("no_mapa") or meta.get("lang") or u.startswith("/mohel/") or "/chadashot/archion/" in u
+                or re.search(r"^/nefesh/|azkara|avel|shiva|levaya|kadish|rega|tmicha", u)):
+            continue
+        rows.append((added.get("src/pages/" + rel, today), u, meta))
+    out, per = [], {}
+    for _d, u, meta in sorted(rows, key=lambda r: (r[0], r[1]), reverse=True):
+        parent = u.rstrip("/").rsplit("/", 1)[0]
+        if per.get(parent, 0) < 2:
+            per[parent] = per.get(parent, 0) + 1
+            out.append((u, re.split(r"\s\|\s", meta["title"])[0].split(":")[0].split(" – ")[0].strip(), meta.get("description") or ""))
+        if len(out) == n:
+            break
+    return out
+
 def chadash_html():
-    out = catalog()[1]
-    fresh = sorted((x for x in out if x["ty"] == "tool" and x["l"] == "he" and not x["sf"] and x["nw"]), key=lambda x: (x["nw"], x["u"]), reverse=True)[:6]
-    cards = "".join('<a href="%s"><span class="badge">חדש</span><b>%s</b><span>%s</span></a>' % (x["u"], html_lib.escape(x["n"].split(":")[0].split(",")[0].strip(), quote=False), html_lib.escape(x["d"][:100], quote=False)) for x in fresh)
-    return '<p class="lead2">הכלים החדשים ביותר באתר:</p><div class="dom">' + cards + '</div>'
+    cards = "".join('<a href="%s"><span class="badge">חדש</span><b>%s</b><span>%s</span></a>' % (u, html_lib.escape(name, quote=False), html_lib.escape(d[:100], quote=False)) for u, name, d in latest_pages())
+    return '<p class="lead2">10 הדפים שנוספו לאחרונה:</p><div class="dom">' + cards + '</div>'
+
 pages = []
 TOOLS_JSON = []
 site_pages = {k: [] for k in SITES}
@@ -1111,32 +1533,43 @@ for path in sorted(SRC.rglob("*.html")):
     if meta.get("crumb_root"):  # דף בשפה אחרת: שם השורש בפירורי הלחם בשפת הדף
         root = (meta["crumb_root"], root[1])
     html = LAYOUT_MATANA if meta.get("bare") else (LAYOUT_KELIM if site else LAYOUT)
-    content += "" if meta.get("bare") else seo_related(url_path)
+    # סקריפט קטן שמשנה את ראש הדף נכתב בתוך הדף, כדי שלא יגיע באיחור וידחוף את התוכן
+    content = re.sub(r"<!--inline-js:([\w.-]+)-->", lambda m: "<script>" + (ROOT / "assets" / m[1]).read_text(encoding="utf-8") + "</script>", content)
+    content += "" if meta.get("bare") else seo_related(url_path) + (tool_nav(url_path) if site else "")
     dv_blk, dv_ld = demo_block(meta, url) if site else ("", "")
     content = insert_demo(content, dv_blk)
+    mdr_blk, mdr_ld, mdr_head = madrich_block(meta, url) if site else ("", "", "")
+    content = insert_madrich(content, mdr_blk)
+    content, mdr_list = madrich_hub(content)
+    content, yv_ld, yv_head = (video_block(meta, url, content, [MADRICHIM[meta["tool"]]["youtube"]] if mdr_blk else []) if site or "<!--video-->" in content
+                                else (content.replace("<!--video-->", ""), "", ""))
+    content += related_block(meta, url)
     og_own = "og/" + url_path.strip("/").replace("/", "-") + ".jpg"
     og_default = og_own + "?v=4" if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
+    # דפי המתנה (29.11.2026): הקישור נשלח בווטסאפ, ולכן צריך תמונת שיתוף של מיזם הכלים (חוץ מדפי המוהל)
+    if url_path.startswith("/matana/") and not url_path.startswith("/matana/mohel-kurs"):
+        og_default = "og-matana.jpg?v=1"  # בלי "בלי הרשמה": בדפים האלה משאירים מייל
     # תיאור השיתוף (og:description) פותח ב"בחינם, בלי הגבלה ובלי הרשמה" - גילעד 11.11.2026.
     # כלי עם מכסה (CHESED_PARTNER) לא מקבל "בלי הגבלה"; כלי עם כניסת גוגל לא מקבל "בלי הרשמה". נפש נשאר בטון הרך שלו.
     og_desc = meta["description"]
-    if site and meta.get("site") != "nefesh" and not meta.get("noindex") and not meta.get("lang"):
+    if site and meta.get("site") != "nefesh" and not meta.get("noindex") and not meta.get("lang") and not meta.get("no_og_lead"):  # no_og_lead: דף שנכנסים אליו בהזמנה
         limited = any(url_path.startswith(l) for l in CHESED_PARTNER)
         login = "gsi/client" in raw or "accounts.google.com" in raw
         free = [w for w, ok in (("בלי הגבלה", not limited), ("בלי הרשמה", not login)) if ok]
         lead = ("בחינם, " + free[0] + " ו" + free[1] if len(free) == 2 else "בחינם ו" + free[0] if free else "בחינם") + ". "
         og_desc = lead + re.sub(r"^בחינם[,.]?\s*", "", og_desc)
     rep = {
-        "title": meta["title"],
+        "title": short_title(meta["title"]),
         "og_description": og_desc,
         "description": meta["description"],
         "url": url,
         "base": BASE,
         "migrate": MIGRATE,
         "og_title": meta.get("og_title", meta["title"]),
-        "og_image": meta.get("og_image", og_default),
+        "og_image": og_versioned(meta.get("og_image", og_default)),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
-        "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else GA) + pixel_for(meta, url_path) + ("" if meta.get("bare") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + hreflang(meta),
-        "body_class": meta.get("body_class", ""),
+        "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
+        "body_class": (meta.get("body_class", "") + (" is-hub" if seo_is_hub(url_path) else "")).strip(),
         "sprite": SPRITE,
         "wa": WA,
         "crumbs": crumbs_html(meta.get("crumbs"), root),
@@ -1173,6 +1606,8 @@ for path in sorted(SRC.rglob("*.html")):
             site_pages[key].append(url_path)
     for k, v in rep.items():
         html = html.replace("{{" + k + "}}", v)
+    if url_path in HUB_INLINE:  # הסקריפט כבר מוטמע בראש התוכן: לא טוענים אותו פעם שנייה
+        html = html.replace('<script src="/assets/discover.js" defer></script>', "")
     for key in ["yerushalaim", "sipur", "hachana", "moed", "madrich", "kartis"]:
         html = html.replace("{{cur:" + key + "}}", ' aria-current="page"' if meta.get("nav") == key else "")
     if meta.get("manifest") or meta.get("manifest_of"):  # דף שמותקן כאפליקציה משלו (הגשר, הטרמפים): manifest נפרד ליד הדף
@@ -1190,9 +1625,14 @@ for path in sorted(SRC.rglob("*.html")):
         html = lang_page(html, meta, url)
     elif url_path.startswith("/kodesh/giur/") and '<section class="fb no-print"' in html:
         html = html.replace('<section class="fb no-print"', giur_cta("he", url_path) + '<section class="fb no-print"', 1)
+    html = tool_perks(html, url_path, meta, meta.get("site"))
+    if url_path == "/kelim/":
+        html = dom_counts(html)
     if "<!--KATALOG-" in html:
         html = katalog_fill(html)
     html = version_assets(html)
+    if url_path not in EAGER_POSTERS:
+        html = lazy_posters(html)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     if meta.get("manifest"):
@@ -1285,7 +1725,20 @@ for url, pr, path in pages:
     sm.append(f"  <url><loc>{url}</loc><lastmod>{lastmod(path)}</lastmod><priority>{pr}</priority></url>")
 sm.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
-(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /mohel/todah/\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8", newline="\n")
+# מפת וידאו: רק דפים שבמפת האתר (בלי noindex), לכל דף הסרטונים שמוטמעים בו
+_vsm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">']
+for url, pr, path in pages:
+    _vids = VIDEOS_BY_PAGE.get(url.replace(BASE, ""))
+    if not _vids:
+        continue
+    _vsm.append(f"  <url><loc>{url}</loc>" + "".join(
+        f'<video:video><video:thumbnail_loc>{yt_thumb(v["id"])}</video:thumbnail_loc><video:title>{html_lib.escape(v["title"][:100])}</video:title>'
+        f'<video:description>{html_lib.escape(v["description"][:2000])}</video:description><video:player_loc>https://www.youtube-nocookie.com/embed/{v["id"]}</video:player_loc>'
+        f'<video:duration>{v["duration"]}</video:duration><video:publication_date>{v["upload"]}T12:00:00+02:00</video:publication_date></video:video>' for v in _vids) + "</url>")
+_vsm.append("</urlset>")
+(ROOT / "video-sitemap.xml").write_text("\n".join(_vsm) + "\n", encoding="utf-8", newline="\n")
+print("video-sitemap:", len(_vsm) - 3, "pages")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /mohel/todah/\nDisallow: /kelim/apps/*.apk\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/video-sitemap.xml\n", encoding="utf-8", newline="\n")
 print("sitemap:", len(pages), "pages")
 # ---------- אינדקס חיפוש לכל האתר (assets/search-index.json) – נוצר בכל build, נטען בחיפוש שבראש כל דף ----------
 def write_search_index():
