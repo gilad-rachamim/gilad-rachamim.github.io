@@ -132,6 +132,8 @@ test('יום חמישי: נשלח פעם אחת, מסומן, וריצת 16:00 ל
   eq(m.subject, 'שולחן השבת לפרשת מקץ מוכן 🕯️ (10 דברי תורה + חידון)');
   assert(m.htmlBody.includes('https://hakelim.com/assets/erka/miketz-5787.pdf'));
   assert(m.htmlBody.includes('https://hakelim.com/shmor/'));
+  assert(/https:\/\/wa\.me\/972\d+\?text=[^"]*%D7%9E%D7%A7%D7%A5/.test(m.htmlBody), 'wa gift button with parasha name');
+  assert(m.htmlBody.includes('בקשו באהבה') && m.htmlBody.includes('זמני השבת'), 'wa gift box');
   assert(m.htmlBody.includes('?u=tok'), 'unsubscribe link');
   assert(m.htmlBody.includes('הערכה של השבוע הבא עוד לא הוקדשה') && m.htmlBody.includes('מיזם חסד, בלי כוונת רווח'));
   assert(m.htmlBody.includes('נ.ב.') && m.htmlBody.includes('מכירים משפחה'), 'first PS');
@@ -245,6 +247,7 @@ test('הרשמה: מייל מיידי עם PDF, הקדשה ושמירה; בלי 
   const m = t.sent()[0];
   eq(m.subject, 'הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת מקץ');
   assert(m.htmlBody.includes('הדפיסו עוד הערב'));
+  assert(/https:\/\/wa\.me\/972\d+\?text=/.test(m.htmlBody) && m.htmlBody.includes('בקשו באהבה'), 'wa gift box in signup mail');
   ['assets/erka/miketz-5787.pdf', 'https://hakelim.com/matana/parasha/toda/?utm_source=email', 'https://hakelim.com/shmor/', '?u='].forEach((s) => assert(m.htmlBody.includes(s), s));
   assert(!/שלושה ימים|מוהל|(^|[ >])רב /.test(m.htmlBody), 'no tutorial / mohel / rav');
   eq(t.cell(2, 'מייל הבא'), '');
