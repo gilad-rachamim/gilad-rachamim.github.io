@@ -61,7 +61,7 @@ function load() {
       sendEmail: (m) => { world.quota--; world.mails.push(Object.assign({}, m)); }
     },
     CacheService: { getScriptCache: () => ({ get: (k) => cache[k] || null, put: (k, v) => { cache[k] = v; } }) },
-    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, tryLock() { return true; }, releaseLock() {} }) },
     ContentService: { createTextOutput: (s) => ({ getContent: () => s }) },
     HtmlService: { createHtmlOutput: (s) => s },
     UrlFetchApp: { fetch: () => { throw new Error('network is blocked in tests'); } },
@@ -199,14 +199,17 @@ test('ארבעה נ.ב. שונים ומחזוריים, כולם עם utm', () =>
   assert(ps.every((p) => p.includes('utm_source=email')));
 });
 
-test('נרשם לפני השבוע הראשון (2.12): מקבל מיד את מקץ; בחמישי 3.12 ו-10.12 לא שוב ובלי התראה', () => {
+test('נרשם לפני השבוע הראשון (2.12): מקבל מיד את וישב; ב-3.12 לא שוב; ב-10.12 מקץ פעם אחת, בלי התראה', () => {
   const t = load(); t.at('2026-12-02T08:00:00+02:00'); t.post('early@x.test');
   eq(t.sent().length, 1);
-  assert(t.sent()[0].htmlBody.includes('miketz-5787.pdf') && t.sent()[0].htmlBody.includes('שבת 12.12'));
-  eq(t.cell(2, 'שלב בסדרה'), 'K2026-12-12');
+  assert(t.sent()[0].htmlBody.includes('vayeshev-5787.pdf') && t.sent()[0].htmlBody.includes('שבת 5.12'));
+  eq(t.cell(2, 'שלב בסדרה'), 'K2026-12-05');
   t.at('2026-12-03T10:00:00+02:00'); t.ctx.dailyNurture();
-  t.at(THU); t.ctx.dailyNurture();
   eq(t.sent().length, 1);
+  t.at(THU); t.ctx.dailyNurture(); t.at(THU16); t.ctx.dailyNurture();
+  eq(t.sent().length, 2);
+  assert(t.sent()[1].htmlBody.includes('miketz-5787.pdf'));
+  eq(t.cell(2, 'שלב בסדרה'), 'K2026-12-12');
   eq(t.toOwner(/חסרה ערכת פרשה/).length, 0);
 });
 
@@ -275,7 +278,7 @@ test('נרשמי הפרשה לא בסדרות העסקים; ליד עסקי של
   eq(Array.from(t.ctx.dailyNurture(true)), []);
   const biz = t.add({ 'מייל': 'both@x.test', 'מקור': 'מתנה: esek' });
   t.add({ 'מייל': 'both@x.test' });                 // שורת פרשה חדשה יותר לא חוסמת את הסדרה העסקית
-  eq(Array.from(t.ctx.giftSeries_(true)), [biz + ':esek:G1']);
+  eq(Array.from(t.ctx.giftSeries_(true)), [biz + ':esek:D1']);   // מ-3.12 הסדרה היומית (D1..D14) במקום G1
   t.ctx.dailyNurture();
   eq(t.sent().map((m) => m.to), ['both@x.test']);
 });
@@ -317,6 +320,24 @@ test('"פרסומת": רק עם קישור ישיר לדף מכירה, בלי כ
 });
 
 module.exports = { load };
+test('parashaSendOnce_: dryRun סופר בלי לשלוח; שליחה פעם אחת; ריצה שנייה 0; שלב בסדרה לא משתנה', () => {
+  const t = load(); t.at('2026-12-03T18:00:00+02:00');
+  const a = t.add({ 'מייל': 'a@x.test', 'שלב בסדרה': 'K2026-12-12' });
+  t.add({ 'מייל': 'A@x.test' });                                  // אותה כתובת – מייל אחד
+  t.add({ 'מייל': 'b@x.test', 'שלב בסדרה': 'K2026-12-12' });
+  t.add({ 'מייל': 'no@x.test', 'הסכמה לדיוור': 'לא' });
+  t.add({ 'מייל': 'biz@x.test', 'מקור': 'מתנה: esek' });
+  eq(Array.from(t.ctx.parashaSendOnce_('2026-12-05', true)).length, 2);
+  eq(t.sent().length, 0);
+  eq(Array.from(t.ctx.parashaSendOnce_('2026-12-05', false)).length, 2);
+  eq(t.sent().map((m) => m.to.toLowerCase()).sort(), ['a@x.test', 'b@x.test']);
+  assert(t.sent().every((m) => m.htmlBody.includes('vayeshev-5787.pdf')));
+  eq(Array.from(t.ctx.parashaSendOnce_('2026-12-05', false)).length, 0);
+  eq(t.sent().length, 2);
+  eq(t.cell(a, 'שלב בסדרה'), 'K2026-12-12');
+  eq(Array.from(t.ctx.parashaSendOnce_('2026-12-26', false)).length, 0);   // אין ערכה – כלום
+});
+
 if (require.main !== module) return;   // test_leads_dedupe.js משתמש בתחליפים בלבד
 
 let failed = 0;
