@@ -41,7 +41,7 @@ TALMUD = {"Shabbat": "שבת", "Sotah": "סוטה", "Megillah": "מגילה", "B
 MIDRASH = {"Bereshit Rabbah": "בראשית רבה", "Tanchuma": "תנחומא", "Midrash Tanchuma": "תנחומא", "Pirkei Avot": "אבות",
            "Mekhilta d'Rabbi Yishmael": "מכילתא", "Sifrei Devarim": "ספרי"}
 HALACHA = {"Shulchan Arukh, Orach Chayim": "שולחן ערוך אורח חיים", "Mishneh Torah, Scroll of Esther and Hanukkah": "רמבם הלכות חנוכה",
-           "Mishnah Berurah": "משנה ברורה"}
+           "Mishnah Berurah": "משנה ברורה", "Beit Yosef, Orach Chayim": "בית יוסף אורח חיים"}
 COMM = {"Rashi": "רשי", "Rashbam": "רשבם", "Ramban": "רמבן", "Ibn Ezra": "אבן עזרא", "Sforno": "ספורנו", "Radak": "רדק",
         "Chizkuni": "חזקוני", "Rabbeinu Bahya": "רבנו בחיי", "Onkelos": "אונקלוס", "Or HaChaim": "אור החיים",
         "Steinsaltz": "שטיינזלץ"}
@@ -83,6 +83,7 @@ def parse_label_part(part):
     p = re.sub(r"[״׳\"']", "", part)
     p = re.sub(r"\s+", " ", p.replace(",", " , ")).strip()
     p = re.sub(r"(?<![א-ת])רמא\s*,?\s*אורח חיים", "שולחן ערוך , אורח חיים", p)   # רמ"א = הגה בתוך השו"ע בספריא
+    p = re.sub(r"הלכות מגילה וחנוכה", "הלכות חנוכה", p)   # שם ההלכות המלא אצל הרמב"ם
     whos = []
     for en, he in COMM.items():
         if re.search(r"(?<![א-ת])ו?%s(?![א-ת])" % he, p):
@@ -375,7 +376,11 @@ def calendar(d, notes):
             errs.append("לוח: בערב שבת מדליקים %d נרות לפי hebcal, בערכה %s" % (real, claims["candles_friday"]))
     if "chanuka_day" in claims:
         sat_ev = [e for e in ev if e["title"].startswith("Chanukah:") and e["date"] == str(sat)]
-        day = (int(re.match(r"Chanukah: (\d+)", sat_ev[0]["title"]).group(1)) - 1) if sat_ev else None
+        day = None
+        if sat_ev:   # בשבת hebcal כותב "N Candles" לליל מוצ"ש (היום = N-1), וביום האחרון "8th Day"
+            t = sat_ev[0]["title"]
+            md = re.match(r"Chanukah: (\d+)(?:st|nd|rd|th) Day", t)
+            day = int(md.group(1)) if md else int(re.match(r"Chanukah: (\d+)", t).group(1)) - 1
         if claims["chanuka_day"] != day:
             errs.append("לוח: השבת היא יום %s של חנוכה לפי hebcal, בערכה %s" % (day, claims["chanuka_day"]))
     notes.append("לוח: %s · %s · נרות בערב שבת: %s" % (conv["hebrew"], par[0]["hebrew"] if par else "?", claims.get("candles_friday", "-")))
