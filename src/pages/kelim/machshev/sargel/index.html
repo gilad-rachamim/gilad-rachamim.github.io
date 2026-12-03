@@ -27,12 +27,12 @@
 
 <div class="tool" id="sr-tool">
   <p class="sr-status warn" id="sr-status" aria-live="polite">⚠️ עוד לא כיילתם: המידות בקירוב בלבד. כיול לוקח 10 שניות עם כרטיס אשראי.</p>
+  <div class="sr-wrap" id="sr-wrap" dir="ltr"><canvas id="sr-cv" tabindex="0" role="slider" aria-label="סרגל – לוחצים או גוררים כדי למדוד; חצים ימינה ושמאלה מזיזים מילימטר"></canvas></div>
+  <p class="sr-read" id="sr-read" aria-live="polite">📏 8.56 ס"מ (85.6 מ"מ) · 3.37 אינץ' – בדיוק האורך של כרטיס אשראי</p>
   <fieldset class="kd-modes"><legend>יחידות</legend>
     <label><input type="radio" name="sr-u" value="cm" checked> סנטימטרים ומילימטרים</label>
     <label><input type="radio" name="sr-u" value="in"> אינץ'</label>
   </fieldset>
-  <div class="sr-wrap" id="sr-wrap" dir="ltr"><canvas id="sr-cv" tabindex="0" role="slider" aria-label="סרגל – לוחצים או גוררים כדי למדוד; חצים ימינה ושמאלה מזיזים מילימטר"></canvas></div>
-  <p class="sr-read" id="sr-read" aria-live="polite">📏 8.56 ס"מ (85.6 מ"מ) · 3.37 אינץ' – בדיוק האורך של כרטיס אשראי</p>
   <p class="kd-safe">מניחים את החפץ צמוד לקו ה-0 משמאל, ולוחצים או גוררים על הסרגל עד הקצה השני שלו.</p>
   <div class="kd-row">
     <button class="btn btn-gold" type="button" id="sr-cal">💳 לכייל עם כרטיס אשראי</button>
