@@ -1,8 +1,8 @@
 // service worker של תת-אתר בהכלים של גילעד רחמים (נוצר ע"י build.py, לא לערוך את העותק בתיקיית האתר).
 // דפים: קודם רשת, ואם אין אינטרנט – מהשמור. קבצים קבועים (css/js/גופנים): קודם שמור.
 // בקשות לשרתים אחרים (התמלול, גוגל) לא נוגעים בהן.
-var CACHE = 'limudim-202612031857';
-var PRECACHE = ["/limudim/batei-sefer/", "/limudim/dapim/", "/limudim/haklada/", "/limudim/ilui/", "/limudim/", "/limudim/kahoot/", "/limudim/kartisiot/", "/limudim/kita/horim/", "/limudim/kita/", "/limudim/kita/makren/", "/limudim/kita/talmidim/", "/limudim/krav/", "/limudim/krav-anglit/", "/limudim/kvutza/", "/limudim/luach-hakefel/", "/limudim/maarach-shiur/", "/limudim/machberet/", "/limudim/machberet/kita/", "/limudim/machshevon/", "/limudim/machshevon-ragil/", "/limudim/maslul/", "/limudim/matematika/", "/limudim/memutza-bagrut/", "/limudim/mivchan/", "/limudim/olami/", "/limudim/poter/", "/limudim/shaon-etzer/", "/limudim/teoria/", "/limudim/timer/10-dakot/", "/limudim/timer/15-dakot/", "/limudim/timer/2-dakot/", "/limudim/timer/20-dakot/", "/limudim/timer/3-dakot/", "/limudim/timer/30-dakot/", "/limudim/timer/5-dakot/", "/limudim/timer/daka/", "/limudim/timer/", "/limudim/yomi/", "/assets/site.css?v=5dec4452", "/assets/kelim.css?v=1894806e", "/assets/kelim.js?v=a4f571d5", "/assets/hakraa-daf.js?v=5b6fd0b2", "/assets/track.js?v=a3522f84", "/assets/discover.js?v=2f413188", "/assets/discover2.js?v=fbcba71c", "/assets/helper.js?v=f3ed6378", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-limudim-192.png", "/assets/limudim.css?v=219d1fe8", "/assets/limudim.js?v=6f7a9e77"];
+var CACHE = 'limudim-202612032301';
+var PRECACHE = ["/limudim/batei-sefer/", "/limudim/dapim/", "/limudim/haklada/", "/limudim/ilui/", "/limudim/", "/limudim/kahoot/", "/limudim/kartisiot/", "/limudim/kita/horim/", "/limudim/kita/", "/limudim/kita/makren/", "/limudim/kita/talmidim/", "/limudim/krav/", "/limudim/krav-anglit/", "/limudim/kvutza/", "/limudim/luach-hakefel/", "/limudim/maarach-shiur/", "/limudim/machberet/", "/limudim/machberet/kita/", "/limudim/machshevon/", "/limudim/machshevon-ragil/", "/limudim/maslul/", "/limudim/matematika/", "/limudim/memutza-bagrut/", "/limudim/mivchan/", "/limudim/olami/", "/limudim/poter/", "/limudim/shaon-etzer/", "/limudim/shaon-olami/", "/limudim/teoria/", "/limudim/timer/10-dakot/", "/limudim/timer/15-dakot/", "/limudim/timer/2-dakot/", "/limudim/timer/20-dakot/", "/limudim/timer/3-dakot/", "/limudim/timer/30-dakot/", "/limudim/timer/5-dakot/", "/limudim/timer/daka/", "/limudim/timer/", "/limudim/yomi/", "/assets/site.css?v=5dec4452", "/assets/kelim.css?v=1894806e", "/assets/kelim.js?v=a4f571d5", "/assets/hakraa-daf.js?v=5b6fd0b2", "/assets/track.js?v=a3522f84", "/assets/discover.js?v=2f413188", "/assets/discover2.js?v=23ce9ad6", "/assets/helper.js?v=1f772140", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-limudim-192.png", "/assets/limudim.css?v=219d1fe8", "/assets/limudim.js?v=6f7a9e77"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }).catch(function () {}).then(function () { return self.skipWaiting(); }));
 });
@@ -62,7 +62,7 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   // קבצים גדולים (מודל הסרת הרקע של הסטודיו, 46MB): הכלי שומר אותם בעצמו, בלי הורדה חוזרת ברקע בכל שימוש
-  if (/^\/assets\/vendor\/(isnet|onnxruntime-web|pyodide|speaker|tesseract|libheif)\//.test(url.pathname)) return;
+  if (/^\/assets\/vendor\/(isnet|onnxruntime-web|pyodide|speaker|tesseract|libheif|zxing)\//.test(url.pathname)) return;
   if (/^\/assets\//.test(url.pathname)) {
     e.respondWith(caches.match(req).then(function (hit) {
       var net = fetch(req).then(function (r) {

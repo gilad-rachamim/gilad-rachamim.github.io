@@ -1,10 +1,21 @@
 <!--meta {
+ "ext": {
+  "accept": [
+   "png",
+   "jpg",
+   "jpeg",
+   "webp",
+   "gif"
+  ],
+  "input": "sq-file",
+  "menu": "לסרוק ברקוד או QR מהתמונה"
+ },
  "site": "kelim",
  "nav": "tchumim",
  "tool": "machshev_sorek_qr",
- "title": "טיוטה sorek-qr",
- "description": "טיוטה",
- "og_title": "טיוטה",
+ "title": "סריקת ברקוד וסורק QR אונליין – מהמצלמה או מתמונה, בחינם | הכלים של גילעד רחמים",
+ "description": "סריקת ברקוד וקוד QR בחינם בדפדפן: מכוונים מצלמה, או בוחרים תמונה וצילום מסך (גם Ctrl+V). שום דבר לא עולה לשרת – בלי אפליקציה, בלי הרשמה ובלי פרסומות.",
+ "og_title": "סריקת ברקוד וקוד QR – מהמצלמה או מצילום מסך, בחינם",
  "priority": "0.8",
  "crumbs": [
   [
@@ -12,17 +23,17 @@
    "/kelim/machshev/"
   ],
   [
-   "סורק QR",
+   "סריקת ברקוד ו-QR",
    null
   ]
  ],
- "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#f0a868}.kd-box .ok{color:#6fd28a}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.sq-big{font-size:1.15rem;min-height:52px;padding-inline:1.6rem}.sq-view{position:relative;margin:.6rem auto;max-width:480px}.sq-view video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#000}.sq-aim{position:absolute;top:12%;left:50%;width:56%;aspect-ratio:1;transform:translateX(-50%);border:3px solid var(--gold);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.25);pointer-events:none;max-height:62%}#sq-torch.on{background:var(--gold);color:#000}.sq-sample{display:flex;gap:.8rem;align-items:center;margin:.8rem 0}.sq-sample img{width:120px;height:120px;border-radius:8px;background:#fff;flex:none;object-fit:contain}.sq-card{border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.6rem 0}.sq-kind{font-weight:800;font-size:1.1rem;color:var(--gold);margin-bottom:.4rem}.sq-card dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.3rem 0}.sq-card dt{color:var(--muted)}.sq-card dd{margin:0;font-weight:700;overflow-wrap:anywhere}.sq-raw{font-family:monospace;font-size:.85rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.4rem .6rem;overflow-wrap:anywhere;margin:.4rem 0}.sq-warn{font-size:.9rem;color:#f0a868;margin:.4rem 0}.kd-info.ok{color:#6fd28a}.kd-info.warn{color:#f0a868}.sq-hist{margin-top:1rem;font-size:.92rem}.sq-hist ul{padding-inline-start:1.1rem;line-height:1.7;overflow-wrap:anywhere}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"שאלה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"תשובה.\"}}]}</script>",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#f0a868}.kd-box .ok{color:#6fd28a}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.sq-big{font-size:1.15rem;min-height:52px;padding-inline:1.6rem}.sq-view{position:relative;margin:.6rem auto;max-width:480px}.sq-view video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#000}.sq-aim{position:absolute;top:12%;left:50%;width:56%;aspect-ratio:1;transform:translateX(-50%);border:3px solid var(--gold);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.25);pointer-events:none;max-height:62%}#sq-torch.on{background:var(--gold);color:#000}.sq-sample{display:flex;gap:.8rem;align-items:center;margin:.8rem 0}.sq-sample img{width:120px;height:120px;border-radius:8px;background:#fff;flex:none;object-fit:contain}.sq-card{border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.6rem 0}.sq-kind{font-weight:800;font-size:1.1rem;color:var(--gold);margin-bottom:.4rem}.sq-card dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.3rem 0}.sq-card dt{color:var(--muted)}.sq-card dd{margin:0;font-weight:700;overflow-wrap:anywhere}.sq-raw{font-family:monospace;font-size:.85rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.4rem .6rem;overflow-wrap:anywhere;margin:.4rem 0}.sq-warn{font-size:.9rem;color:#f0a868;margin:.4rem 0}.kd-info.ok{color:#6fd28a}.kd-info.warn{color:#f0a868}.sq-hist{margin-top:1rem;font-size:.92rem}.sq-hist ul{padding-inline-start:1.1rem;line-height:1.7;overflow-wrap:anywhere}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך סורקים קוד QR מתמונה או מצילום מסך?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לוחצים על \\\"לסרוק מתמונה או מצילום מסך\\\" ובוחרים את התמונה. במחשב אפשר גם לגרור אותה לדף או להדביק עם Ctrl+V. התוצאה מוצגת מיד.\"}}, {\"@type\": \"Question\", \"name\": \"איך סורקים QR במחשב בלי מצלמה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מצלמים את המסך (בווינדוס Win+Shift+S) או שולחים לעצמכם צילום של הקוד מהטלפון, ובוחרים או מדביקים את התמונה בדף.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לסרוק ברקוד של מוצר בסופר?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. הסורק מזהה ברקודים EAN-13 ו-UPC של מוצרים ומציג את המספר. הברקוד מכיל רק מספר, לא שם או מחיר – את המספר אפשר לחפש בגוגל או באתר השוואת מחירים.\"}}, {\"@type\": \"Question\", \"name\": \"אילו סוגי ברקוד מזוהים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"QR, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF, Codabar, Data Matrix, PDF417 ו-Aztec.\"}}, {\"@type\": \"Question\", \"name\": \"התמונה עולה לשרת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הסריקה נעשית בדפדפן, במכשיר שלכם. התמונה מהמצלמה והתמונות שבוחרים לא נשמרות ולא נשלחות לשום מקום.\"}}, {\"@type\": \"Question\", \"name\": \"למה הסורק לא מזהה את הקוד?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בדרך כלל בגלל תאורה חלשה, השתקפות, מרחק גדול מדי או קוד מטושטש. מתקרבים, מדליקים פנס או אור, ומחזיקים יציב. בתמונה – בוחרים צילום חד שבו הקוד גדול ושלם.\"}}, {\"@type\": \"Question\", \"name\": \"איך סורקים QR באייפון ובאנדרואיד בלי אפליקציה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"פותחים את המצלמה המובנית ומכוונים לקוד. כשהקוד נמצא בתוך הטלפון, בתמונה או בצילום מסך, פותחים את הדף הזה ובוחרים את התמונה.\"}}, {\"@type\": \"Question\", \"name\": \"איך יודעים שקוד QR בטוח לפתיחה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"הסורק מראה את הכתובת לפני שפותחים. בודקים ששם האתר תואם למי ששלח, שאין אותיות מוחלפות, ושלא מבקשים פרטי אשראי או קוד אימות. בספק – לא פותחים.\"}}, {\"@type\": \"Question\", \"name\": \"איך מתחברים לוויפי מקוד QR?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"סורקים את הקוד, והסורק מציג את שם הרשת והסיסמה בנפרד. מעתיקים את הסיסמה ומתחברים מהגדרות הוויי-פיי של המכשיר.\"}}, {\"@type\": \"Question\", \"name\": \"איך יוצרים קוד QR משלי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בדף יצירת קוד QR באתר: מקלידים קישור, טקסט או פרטי וויי-פיי, ומורידים קוד מוכן להדפסה, בחינם.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לסרוק כמה קודים ברצף?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. אחרי כל תוצאה לוחצים שוב \\\"לסרוק במצלמה\\\". הסריקות האחרונות נשמרות ברשימה במכשיר הזה בלבד.\"}}]}</script>",
  "foot": "<script src=\"/assets/machshev-sorek-qr.js\" defer></script>"
 } -->
 
 <header class="k-hero">
-  <h1>טיוטה sorek-qr</h1>
-  <p class="sub">טיוטה</p>
+  <h1>סריקת ברקוד וקוד QR – סורקים מהמצלמה או מצילום מסך</h1>
+  <p class="sub">מכוונים מצלמה או בוחרים תמונה, ורואים מה בקוד לפני שפותחים. בלי אפליקציה ובלי העלאה.</p>
 </header>
 
 <div class="tool" id="sq-tool">
@@ -45,15 +56,63 @@
   </div>
   <div class="sq-hist" id="sq-hist-box" hidden><b>סרקתם לאחרונה (נשמר רק במכשיר הזה)</b><ul id="sq-hist"></ul><button type="button" class="btn btn-line btn-sm" id="sq-clear">למחוק את ההיסטוריה</button></div>
 </div>
-  <p class="disclaimer"></p>
-  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="x" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>
-  <nav class="gr-links" aria-label="כלים קרובים"></nav>
+  <p class="disclaimer">הפענוח נעשה בדפדפן: זיהוי הברקודים המובנה של המכשיר, או ZXing (קוד פתוח, Apache 2.0). שום תמונה לא נשלחת לשרת.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="סורק ברקוד וקוד QR בחינם, מהמצלמה או מצילום מסך, בלי אפליקציה: https://hakelim.com/kelim/machshev/sorek-qr/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>
+  <nav class="gr-links" aria-label="כלים קרובים"><a href="/esek/qr/">🔳 יצירת קוד QR</a> · <a href="/kelim/machshev/kitzur-kishurim/">קיצור קישורים</a> · <a href="/kelim/machshev/lens/">גוגל לנס</a> · <a href="/kelim/machshev/mehirut-internet/">בדיקת מהירות גלישה</a> · <a href="/kelim/machshev/">כל כלי המחשב והטלפון</a></nav>
 </div>
 
 <!--seo-txt-->
-<section class="k-sec seo-txt"><h2>טיוטה</h2><p>טיוטה.</p></section>
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">סריקת ברקוד וקוד QR – בלי אפליקציה ובלי העלאה</h2>
+  <p>קיבלתם קוד QR בווטסאפ ואין איך לסרוק אותו מאותו טלפון? צריך לדעת מה כתוב בברקוד של מוצר? יושבים מול המחשב ואין מצלמה? כאן סורקים בשתי דרכים: לוחצים "לסרוק במצלמה" ומכוונים לקוד, או בוחרים תמונה או צילום מסך שבו מופיע הקוד. התוצאה מוצגת מיד, בעברית ובצורה מסודרת: קישור, רשת וויי-פיי עם הסיסמה, איש קשר, טקסט או מספר ברקוד. בכניסה לדף כבר מחכה קוד QR לדוגמה של רשת וויי-פיי, כדי לראות איך נראית התוצאה.</p>
+  <p>הסריקה נעשית בתוך הדפדפן, במכשיר שלכם. התמונה מהמצלמה והתמונות שבוחרים לא נשמרות ולא נשלחות לשום שרת. בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות ובלי להתקין אפליקציה.</p>
+  <h2>סורק QR אונליין – עובד בכל דפדפן</h2>
+  <p>סורק QR אונליין שימושי בעיקר כשהמצלמה של הטלפון לא מספיקה: כשהקוד נמצא על המסך של אותו טלפון, כשעובדים במחשב, או כשרוצים לראות מה יש בקוד לפני שפותחים אותו. רוב האתרים שמציעים QR scanner online מעלים את התמונה לשרת שלהם, דורשים הרשמה או מציגים פרסומות. כאן הכול קורה במכשיר: בדפדפנים שתומכים בכך (כרום באנדרואיד, ספארי עדכני) נעשה שימוש בזיהוי הברקודים המובנה של המכשיר, ובשאר הדפדפנים נטען מפענח בקוד פתוח (ZXing) רק כשמתחילים לסרוק.</p>
+  <h2>סורק ברקוד – ברקוד מוצר EAN ו-UPC</h2>
+  <p>הסורק מזהה לא רק קוד QR אלא גם ברקוד רגיל של מוצר – הפסים שעל אריזה בסופר. ברקוד EAN-13 הוא הברקוד הנפוץ בישראל ובאירופה, 13 ספרות; UPC-A ו-UPC-E נפוצים במוצרים מארצות הברית. הסורק מציג את המספר המלא, ואפשר להעתיק אותו ולחפש את המוצר באתר השוואת מחירים או בגוגל. שימו לב: הברקוד עצמו מכיל רק מספר – לא את שם המוצר ולא את המחיר. את המידע הזה שומר כל עסק אצלו.</p>
+  <h2>סריקת ברקוד מתמונה – גם מצילום מסך</h2>
+  <p>לוחצים על "לסרוק מתמונה או מצילום מסך" ובוחרים את התמונה מהגלריה או מהקבצים. במחשב אפשר גם לגרור את התמונה לתוך המסגרת, או להעתיק תמונה ולהדביק אותה עם Ctrl+V. כך סורקים קוד QR שהגיע במייל, בהזמנה לאירוע, בכרטיס טיסה או בצילום מסך של אתר. הסורק מחפש את הקוד בכל התמונה, גם כשהוא קטן, מסובב או צולם בזווית.</p>
+  <h2>סריקת קוד QR – שלב אחר שלב</h2>
+  <ul>
+    <li><b>לוחצים "לסרוק במצלמה"</b> ומאשרים לדפדפן להשתמש במצלמה. ההרשאה היא רק לדף הזה, ואפשר לבטל אותה בכל רגע.</li>
+    <li><b>מכוונים את הקוד לתוך המסגרת</b> מרחק של 15–30 סנטימטר. בטלפון אפשר להחליף בין המצלמה הקדמית לאחורית, ובמכשירים שתומכים – להדליק פנס.</li>
+    <li><b>התוצאה מופיעה מיד</b>, והמצלמה נעצרת לבד. קישור לא נפתח אוטומטית – רואים קודם לאן הוא מוביל, ופותחים רק אם הוא נראה בסדר.</li>
+    <li><b>מעתיקים או פותחים</b> את התוצאה. הסריקות האחרונות נשמרות ברשימה במכשיר הזה בלבד, ואפשר למחוק אותן בלחיצה.</li>
+  </ul>
+  <h2>סריקת ברקוד במחשב – בלי מצלמה</h2>
+  <p>במחשב נייח בדרך כלל אין מצלמה, ובמחשב נייד המצלמה הקדמית לא נוחה לסריקה. הפתרון: סריקה מתמונה. מצלמים את הקוד בטלפון ושולחים לעצמכם, או – כשהקוד כבר על המסך – מצלמים מסך (בווינדוס: Win+Shift+S) ומדביקים כאן עם Ctrl+V. אין צורך להתקין "סורק QR למחשב"; הדפדפן עושה את העבודה.</p>
+  <h2>סריקת QR באנדרואיד ובאייפון</h2>
+  <p>באייפון ובאנדרואיד המצלמה המובנית יודעת לזהות קוד QR: פותחים את המצלמה, מכוונים, ונוגעים בהודעה שקופצת. באנדרואיד אפשר גם דרך Google Lens או דרך האריח "סריקת קוד QR" בתפריט ההגדרות המהירות. הבעיה מתחילה כשהקוד נמצא בתוך הטלפון עצמו – בתמונה בגלריה או בצילום מסך. כאן פותחים את הדף, בוחרים את התמונה, והקוד מפוענח. גם סריקת ברקוד באייפון של מוצר עובדת כאן, כשהמצלמה המובנית מזהה רק QR.</p>
+  <h2>קורא ברקודים – אילו סוגים מזוהים</h2>
+  <p>קורא הברקודים מזהה את הסוגים הנפוצים: קוד QR, ברקוד מוצר EAN-13 ו-EAN-8, UPC-A ו-UPC-E, Code 128 (משלוחים ומחסנים), Code 39, ITF, Codabar, Data Matrix (קודים קטנים על תרופות ורכיבים), PDF417 (כרטיסי טיסה ותעודות) ו-Aztec (כרטיסי רכבת). הסוג שזוהה מופיע ליד התוצאה.</p>
+  <h2>סורק ברקודים חינם – בלי להוריד כלום</h2>
+  <p>חנויות האפליקציות מלאות בסורקי ברקוד חינמיים, אבל רבים מהם מלאים בפרסומות, מבקשים הרשאות מיותרות או אוספים את מה שסרקתם. סורק בדפדפן לא מותקן בטלפון, לא רץ ברקע ולא מקבל גישה לאנשי הקשר או למיקום. אם רוצים אותו תמיד בהישג יד – מוסיפים את הדף למסך הבית מתפריט הדפדפן.</p>
+  <h2>מה עושים עם התוצאה: קישור, וויפי, איש קשר וטקסט</h2>
+  <ul>
+    <li><b>קישור</b> – מוצגת הכתובת המלאה והאתר שאליו היא מובילה, עם כפתור לפתיחה ולהעתקה.</li>
+    <li><b>רשת וויי-פיי</b> – שם הרשת, הסיסמה וסוג ההצפנה, בנפרד. מעתיקים את הסיסמה ומתחברים מהגדרות הוויי-פיי.</li>
+    <li><b>איש קשר (vCard)</b> – שם, טלפון, מייל וחברה, עם אפשרות לשמור לאנשי הקשר.</li>
+    <li><b>טלפון, מייל או SMS</b> – כפתור שפותח את החיוג, המייל או ההודעה, אחרי שאתם רואים את הפרטים.</li>
+    <li><b>טקסט או מספר</b> – מוצג כמו שהוא, עם כפתור העתקה.</li>
+  </ul>
+  <h2>קוד QR חשוד – איך לזהות הונאה לפני שפותחים</h2>
+  <p>נוכלים מדביקים קודי QR מזויפים על מדחנים, תחנות טעינה ותפריטים, ושולחים קודים בהודעות "חבילה ממתינה" או "חשבון לתשלום". לכן הסורק כאן לא פותח קישור לבד. לפני שלוחצים, בודקים: האם שם האתר תואם את מי ששלח את הקוד? האם יש אותיות מוחלפות או סיומת מוזרה? האם מבקשים מכם פרטי כרטיס אשראי או קוד אימות? אם משהו נראה לא בסדר – לא פותחים, ונכנסים לאתר הרשמי ישירות.</p>
+  <h2>רוצים ליצור QR משלכם?</h2>
+  <p>הדף הזה סורק קודים. כדי ליצור קוד QR לעסק, לרשת הוויי-פיי בבית או להזמנה – יש <a href="/esek/qr/">יצירת קוד QR</a> בחינם, עם הורדה בהדפסה איכותית. לקישור קצר עם קוד QR מוכן – <a href="/kelim/machshev/kitzur-kishurim/">קיצור קישורים</a>. צריכים לסרוק מסמך ולא קוד? <a href="/kelim/iphone/sricat-mismachim/">סריקת מסמכים באייפון</a>. ולזיהוי טקסט, מוצרים ומקומות מתמונה – <a href="/kelim/machshev/lens/">גוגל לנס</a>. כל הכלים נמצאים ב<a href="/kelim/machshev/">כלי המחשב והטלפון</a>, ושם גם <a href="/kelim/machshev/mehirut-internet/">בדיקת מהירות גלישה</a>.</p>
+  <p>סריקת ברקוד וקוד QR היא חלק ממיזם הכלים של גילעד רחמים: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות, מיזם חסד בלי כוונת רווח.</p>
+</section>
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
   <h2 id="seo-faq-h">שאלות ותשובות</h2>
-  <details><summary>שאלה?</summary><p>תשובה.</p></details>
+  <details><summary>איך סורקים קוד QR מתמונה או מצילום מסך?</summary><p>לוחצים על "לסרוק מתמונה או מצילום מסך" ובוחרים את התמונה. במחשב אפשר גם לגרור אותה לדף או להדביק עם Ctrl+V. התוצאה מוצגת מיד.</p></details>
+  <details><summary>איך סורקים QR במחשב בלי מצלמה?</summary><p>מצלמים את המסך (בווינדוס Win+Shift+S) או שולחים לעצמכם צילום של הקוד מהטלפון, ובוחרים או מדביקים את התמונה בדף.</p></details>
+  <details><summary>אפשר לסרוק ברקוד של מוצר בסופר?</summary><p>כן. הסורק מזהה ברקודים EAN-13 ו-UPC של מוצרים ומציג את המספר. הברקוד מכיל רק מספר, לא שם או מחיר – את המספר אפשר לחפש בגוגל או באתר השוואת מחירים.</p></details>
+  <details><summary>אילו סוגי ברקוד מזוהים?</summary><p>QR, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, ITF, Codabar, Data Matrix, PDF417 ו-Aztec.</p></details>
+  <details><summary>התמונה עולה לשרת?</summary><p>לא. הסריקה נעשית בדפדפן, במכשיר שלכם. התמונה מהמצלמה והתמונות שבוחרים לא נשמרות ולא נשלחות לשום מקום.</p></details>
+  <details><summary>למה הסורק לא מזהה את הקוד?</summary><p>בדרך כלל בגלל תאורה חלשה, השתקפות, מרחק גדול מדי או קוד מטושטש. מתקרבים, מדליקים פנס או אור, ומחזיקים יציב. בתמונה – בוחרים צילום חד שבו הקוד גדול ושלם.</p></details>
+  <details><summary>איך סורקים QR באייפון ובאנדרואיד בלי אפליקציה?</summary><p>פותחים את המצלמה המובנית ומכוונים לקוד. כשהקוד נמצא בתוך הטלפון, בתמונה או בצילום מסך, פותחים את הדף הזה ובוחרים את התמונה.</p></details>
+  <details><summary>איך יודעים שקוד QR בטוח לפתיחה?</summary><p>הסורק מראה את הכתובת לפני שפותחים. בודקים ששם האתר תואם למי ששלח, שאין אותיות מוחלפות, ושלא מבקשים פרטי אשראי או קוד אימות. בספק – לא פותחים.</p></details>
+  <details><summary>איך מתחברים לוויפי מקוד QR?</summary><p>סורקים את הקוד, והסורק מציג את שם הרשת והסיסמה בנפרד. מעתיקים את הסיסמה ומתחברים מהגדרות הוויי-פיי של המכשיר.</p></details>
+  <details><summary>איך יוצרים קוד QR משלי?</summary><p>בדף יצירת קוד QR באתר: מקלידים קישור, טקסט או פרטי וויי-פיי, ומורידים קוד מוכן להדפסה, בחינם.</p></details>
+  <details><summary>אפשר לסרוק כמה קודים ברצף?</summary><p>כן. אחרי כל תוצאה לוחצים שוב "לסרוק במצלמה". הסריקות האחרונות נשמרות ברשימה במכשיר הזה בלבד.</p></details>
 </section>
 <!--/seo-txt-->
