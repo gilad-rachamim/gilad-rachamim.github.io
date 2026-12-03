@@ -2,7 +2,7 @@
    Правила – btl.gov.il, «סכום התגמול – מילואים» (с 01.01.2026):
    дневная ставка = брутто за 3 месяца / 90; минимум 328,76 ₪, максимум 1 730,33 ₪ в день;
    надбавка по остатку дней от деления на 7: 0, 0,4, 0,8, 1,2, 1,6, 2, 1 дня;
-   полудневная служба – половина дневной ставки; самозанятому – ещё компенсация 25%.
+   полудневная служба – половина дневной ставки; самозанятому – ещё компенсация 25% (вместе не больше максимума).
    Всё считается в браузере, ничего не отправляется. */
 (function (root, f) {
   var api = f();
@@ -18,7 +18,7 @@
   function calc(type, monthly, days, half) {
     days = Math.max(0, Math.floor(days || 0)); half = Math.max(0, Math.floor(half || 0));
     var d = daily(type, monthly || 0), x = extra(days), paid = days + x;
-    var tag = d * paid + d * 0.5 * half, comp = type === 'a' ? tag * 0.25 : 0;
+    var tag = d * paid + d * 0.5 * half, comp = type === 'a' ? Math.max(0, Math.min(tag * 0.25, MAX * (paid + 0.5 * half) - tag)) : 0;
     return { daily: d, extra: x, paid: paid, tagmul: tag, comp: comp, total: tag + comp,
              raw: type === 'm' ? MIN : (monthly || 0) / 30, min: MIN, max: MAX };
   }
