@@ -165,7 +165,13 @@ def pixel_for(meta, url_path):
         return MT_TEST + PIXEL.replace("document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"payhip.com\"]');if(a&&window.fbq)fbq('track','InitiateCheckout');});", "")
     # 24.11.2026: דפי המוהל (/mohel/) – מודדים את מודעות מטא למדריך; Lead בדף התודה
     if url_path.startswith("/mohel/") and not (meta.get("no_ga") or meta.get("no_pixel")):
-        return PIXEL.replace("</script>", ("if(location.pathname.indexOf('/mohel/todah')===0)fbq('track','Lead');" if url_path.startswith("/mohel/todah") else "") + "</script>")
+        p = PIXEL.replace("</script>", ("if(location.pathname.indexOf('/mohel/todah')===0)fbq('track','Lead');" if url_path.startswith("/mohel/todah") else "") + "</script>")
+        if meta.get("defer_track"):
+            # 3.12.2026: דפי המוהל שסימנו defer_track (בית, סיפור, כרטיס) – אותה טעינה דחויה כמו באתר הכלים; כניסה מפרסום נטענת מיד
+            now0 = "t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)"
+            assert now0 in p
+            p = p.replace(now0, "f.hkLater(v)")
+        return p
     if not meta.get("site") or meta.get("no_ga") or meta.get("no_pixel") or url_path.startswith("/nefesh/"):
         return ""
     # טעינה דחויה (ראו LATER): התור של fbq נוצר מיד, והקובץ של Meta נטען אחר כך
@@ -178,6 +184,8 @@ def pixel_for(meta, url_path):
 LATER = r"""<script>(function(w,d){var q=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(){if(on)return;on=1;q.splice(0).forEach(add)}w.hkLater=function(s){if(on)add(s);else q.push(s)};if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=1;return}E.forEach(function(n){w.addEventListener(n,go,{once:true,passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(go,3000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
 """
 def deferred(meta, url_path):
+    if meta.get("defer_track"):
+        return True
     return bool(meta.get("site")) and not url_path.startswith(("/mohel/", "/matana/"))
 def ga_for(meta, url_path):
     if not GA or not deferred(meta, url_path):
