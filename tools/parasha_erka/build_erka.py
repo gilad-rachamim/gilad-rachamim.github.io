@@ -1,11 +1,13 @@
 """בונה את ה-PDF של "ערכת שולחן שבת" ובודק את הציטוטים מול ספריא.
 
-python -I -X utf8 tools/parasha_erka/build_erka.py tools/parasha_erka/miketz_5787.json [--no-check]
-פלט: assets/erka/<slug>.pdf (Chrome headless). בדיקה: כל ציטוט ב-checks ובפסוקי הפתיחה חייב להימצא
-במקור בספריא (בלי ניקוד, טעמים ופיסוק; כתיב מלא/חסר לא מנורמל). נכשל = יציאה בקוד 1 ובלי PDF.
+python -I -X utf8 tools/parasha_erka/build_erka.py tools/parasha_erka/miketz_5787.json
+פלט: assets/erka/<slug>.pdf (Chrome headless). לא בונה בלי שער הדיוק: <stem>.gate.json (erka_gate.py – שכבה א)
+ו-<stem>.review.json (שני מגיהים – שכבה ב) עם sha256 שתואם לתוכן הנוכחי (בלי dedication). בנוסף בודק שוב
+את checks ופסוקי הפתיחה מול ספריא. נכשל = יציאה בקוד 1 ובלי PDF. עד 6 עמודים.
 """
 import html, json, re, subprocess, sys, tempfile, urllib.parse, urllib.request
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[2]
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
@@ -63,7 +65,8 @@ def verify(d):
             else:
                 ok += 1
     for lv in d["quiz"]:
-        for q, a, ref in lv["qs"]:
+        for q in lv["qs"]:
+            ref = q[2] if len(q) > 2 else ""
             if ref:
                 sefaria(ref); ok += 1
     return ok, bad
@@ -180,6 +183,13 @@ footer p{margin:5px 0}
 def main():
     src = Path(sys.argv[1])
     d = json.loads(src.read_text(encoding="utf-8"))
+    from erka_gate import content_sha
+    sha = content_sha(d)
+    for kind, name in (("gate", "שער הדיוק (erka_gate.py)"), ("review", "סבב המגיהים (erka_gate.py --review-done)")):
+        f = src.with_suffix("." + kind + ".json")
+        if not f.exists() or json.loads(f.read_text(encoding="utf-8")).get("sha256") != sha:
+            print("סירוב: %s לא עבר על התוכן הנוכחי (%s חסר או לא תואם). לא בונים." % (name, f.name))
+            return 1
     ok, bad = verify(d)
     print("בדיקת מקורות: %d תקינים, %d נכשלו" % (ok, len(bad)))
     if bad:
@@ -194,7 +204,11 @@ def main():
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--user-data-dir=" + str(Path(td) / "p"),
                         "--virtual-time-budget=4000", "--print-to-pdf=" + str(out), page.as_uri()], check=True, capture_output=True, timeout=120)
     raw = out.read_bytes()
-    print("PDF: %s · %d KB · %d עמודים" % (out, len(raw) // 1024, len(re.findall(rb"/Type\s*/Page[^s]", raw))))
+    pages = len(re.findall(rb"/Type\s*/Page[^s]", raw))
+    print("PDF: %s · %d KB · %d עמודים" % (out, len(raw) // 1024, pages))
+    if pages > 6:
+        print("נכשל: יותר מ-6 עמודים. לקצר את גוף הדברים.")
+        out.unlink(); return 1
     words = [len(" ".join(i["body"]).split()) for i in d["items"]]
     print("מילים לדבר תורה:", words)
     return 0
