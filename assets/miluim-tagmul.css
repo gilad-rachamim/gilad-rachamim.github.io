@@ -1,0 +1,7 @@
+#tg-tool .field label{display:block}
+.tg-type{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.tg-type [aria-pressed="true"]{background:var(--cta);color:var(--ink);font-weight:700}
+.tg-tbl{width:100%;margin:.8rem 0}
+.tg-tbl td{text-align:end;font-variant-numeric:tabular-nums}
+.tg-actions{text-align:center;color:var(--body)}
+.seo-txt .ns-tbl{display:block;overflow-x:auto}
