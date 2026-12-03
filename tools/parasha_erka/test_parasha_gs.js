@@ -21,9 +21,11 @@ function load() {
   }
   function makeSheet() {
     const rows = [];
-    const cell = (r, c) => ({
+    const cell = (r, c, nr = 1, nc = 1) => ({
       getValue: () => (rows[r - 1] || [])[c - 1] || '',
       setValue(v) { while (rows.length < r) rows.push([]); rows[r - 1][c - 1] = v; return this; },
+      getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => { const v = (rows[r - 1 + i] || [])[c - 1 + j]; return v === undefined ? '' : v; })),
+      setValues(vs) { vs.forEach((row, i) => { while (rows.length < r + i) rows.push([]); row.forEach((v, j) => { rows[r - 1 + i][c - 1 + j] = v; }); }); return this; },
       setNumberFormat() { return this; }
     });
     return {

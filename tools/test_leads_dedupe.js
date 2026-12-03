@@ -58,14 +58,14 @@ test('סדרת המתנה: "לא רלוונטי" בשורה אחת עוצר את
 test('סדרת המתנה: ארבע שורות – כל שלב פעם אחת, גם אחרי ששורה חדשה סיימה', () => {
   const t = setup(); for (let i = 0; i < 4; i++) t.gift({ 'מייל': 'g@x.test' });
   for (let d = 2; d <= 31; d++) { t.run(d); t.run(d, 16); }
-  assert.strictEqual(t.sent().length, 5);
-  assert.strictEqual(new Set(t.sent().map((m) => m.subject)).size, 5);
+  assert.strictEqual(t.sent().length, 14);                         // הסדרה היומית D1..D14 (מ-3.12)
+  assert.strictEqual(new Set(t.sent().map((m) => m.subject)).size, 14);
 });
 
 test('סדרת המתנה: הרשמה חוזרת ממשיכה מהשלב שהגיעו אליו', () => {
   const t = setup(); t.gift({ 'מייל': 'g@x.test', 'שלב בסדרה': 'G2' });
   const b = t.gift({ 'מייל': 'g@x.test', 'תאריך': t.when(day(2)) });
-  t.run(10); assert.strictEqual(t.cell(b, 'שלב בסדרה'), 'G3');
+  t.run(10); assert.strictEqual(t.cell(b, 'שלב בסדרה'), 'D5');   // G2 = D4 בסדרה היומית (STEP_ALIAS)
 });
 
 test('הרשמה חוזרת לאותו דף בתוך שבוע: מייל המתנה יוצא פעם אחת', () => {
