@@ -114,7 +114,7 @@ def render(d):
 %(ded)s
 <p class="intro"><b>איך משתמשים?</b> %(intro)s</p>
 %(cards)s
-<section class="dis"><h2 class="sec">%(dtitle)s</h2><p>%(dlead)s</p><p class="three"><b>שלוש התשובות של הבית יוסף:</b></p><ol>%(dans)s</ol><p class="src">מקור: %(dsrc)s</p></section>
+<section class="dis"><h2 class="sec">%(dtitle)s</h2><p>%(dlead)s</p><p class="three"><b>%(dlabel)s</b></p><ol>%(dans)s</ol><p class="src">מקור: %(dsrc)s</p></section>
 <section class="quiz"><h2 class="sec">חידון לילדים</h2><p class="note">בוחרים רמה לפי הגיל. התשובות בעמוד האחרון – לא מציצים!</p>%(quiz)s</section>
 <section class="ans"><h2 class="sec">תשובות לחידון</h2><div class="cols">%(answers)s</div></section>
 <footer>
@@ -126,7 +126,7 @@ def render(d):
 </footer></body></html>""" % {
         "title": E(d["title"]), "sub": E(d["subtitle"]), "date": E(d["date"]), "intro": E(d["intro"]), "css": css,
         "nitems": len(d["items"]), "nlv": len(d["quiz"]), "ded": dedication_box(d), "qr": qr, "site": SITE, "hak": E(HAKDASHA),
-        "cards": "\n".join(cards), "quiz": "".join(quiz), "dtitle": E(dis["title"]), "dlead": E(dis["lead"]),
+        "cards": "\n".join(cards), "quiz": "".join(quiz), "dtitle": E(dis["title"]), "dlabel": E(dis.get("answers_label", "שלוש התשובות של הבית יוסף:")),"dlead": E(dis["lead"]),
         "dans": "".join("<li>%s</li>" % E(a) for a in dis["answers"]), "dsrc": E(dis["source"]), "answers": answers}
 
 
