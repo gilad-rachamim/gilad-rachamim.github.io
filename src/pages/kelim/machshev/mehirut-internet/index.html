@@ -1,0 +1,59 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "tool": "machshev_mehirut",
+ "title": "טיוטה mehirut-internet",
+ "description": "טיוטה",
+ "og_title": "טיוטה",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשב וטלפון",
+   "/kelim/machshev/"
+  ],
+  [
+   "בדיקת מהירות",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#f0a868}.kd-box .ok{color:#6fd28a}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.mi-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.6rem 0}.mi-card{border:1px solid var(--line);border-radius:14px;padding:.7rem .5rem;text-align:center;display:flex;flex-direction:column;gap:.1rem;min-height:7.4rem;justify-content:center}.mi-card b{font-size:2.3rem;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums;min-height:2.6rem}.mi-card:not(.mi-main){min-height:6rem}.mi-card:not(.mi-main) b{font-size:1.6rem;min-height:1.9rem}.mi-l{font-weight:700}.mi-u{font-size:.85rem;color:var(--muted)}.mi-mbs{font-size:.8rem;color:var(--muted);min-height:1.1em}.mi-go{font-size:1.15rem;min-height:52px;padding-inline:1.6rem}.mi-prog{width:100%;height:8px}.mi-name{margin:.4rem 0}.mi-name input{width:100%;min-height:44px}.mi-ipl{font-size:.92rem;color:var(--muted);text-align:center;min-height:2.6em;overflow-wrap:anywhere}.mi-verdict{text-align:start;list-style:none;padding:0;margin:.5rem 0;line-height:1.8}.mi-hist{margin-top:1rem;font-size:.92rem}.mi-hist ul{padding-inline-start:1.1rem;line-height:1.8}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"שאלה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"תשובה.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-mehirut.js\" defer></script>"
+} -->
+
+<header class="k-hero">
+  <h1>טיוטה mehirut-internet</h1>
+  <p class="sub">טיוטה</p>
+</header>
+
+<div class="tool" id="mi-tool">
+  <p class="kd-safe">🔌 המדידה מול שרת המהירות הציבורי של Cloudflare – לא דרכנו. שום תוצאה לא נשמרת אצלנו; ההיסטוריה נשמרת רק במכשיר שלכם.</p>
+  <div class="mi-grid">
+    <div class="mi-card mi-main"><span class="mi-l">⬇️ הורדה</span><b id="mi-down" dir="ltr">–</b><span class="mi-u">מגה-ביט לשנייה</span><span class="mi-mbs" id="mi-mbs"></span></div>
+    <div class="mi-card mi-main"><span class="mi-l">⬆️ העלאה</span><b id="mi-up" dir="ltr">–</b><span class="mi-u">מגה-ביט לשנייה</span><span class="mi-mbs"></span></div>
+    <div class="mi-card"><span class="mi-l">⏱️ פינג</span><b id="mi-ping" dir="ltr">–</b><span class="mi-u">אלפיות שנייה</span></div>
+    <div class="mi-card"><span class="mi-l">〰️ ג׳יטר</span><b id="mi-jit" dir="ltr">–</b><span class="mi-u">אלפיות שנייה</span></div>
+  </div>
+  <div class="field mi-name"><label for="mi-name">איפה בודקים? (לא חובה – כדי להשוות)</label><input id="mi-name" type="text" maxlength="30" placeholder="למשל: סלון בוויי-פיי" autocomplete="off"></div>
+  <div class="kd-row"><button class="btn btn-gold mi-go" type="button" id="mi-go">▶️ להתחיל בדיקת מהירות</button></div>
+  <progress id="mi-prog" class="mi-prog" hidden></progress>
+  <p class="kd-plan" id="mi-stage" aria-live="polite">הבדיקה לוקחת 20–40 שניות. כדי לקבל מספר אמיתי – לעצור הורדות וסרטונים במכשירים אחרים בבית.</p>
+  <p class="mi-ipl">כתובת ה-IP שלכם: <b id="mi-ip" dir="ltr">תוצג בזמן הבדיקה</b> <span id="mi-srv"></span></p>
+  <div class="kd-box" id="mi-box" hidden aria-live="polite">
+    <div class="kd-big">מה אפשר לעשות במהירות הזאת?</div>
+    <ul class="mi-verdict" id="mi-verdict"></ul>
+    <div class="kd-row"><button type="button" class="btn btn-line" id="mi-share">📤 לשלוח את התוצאה</button></div>
+  </div>
+  <div class="mi-hist" id="mi-hist-box" hidden><b>הבדיקות הקודמות שלכם (במכשיר הזה)</b><ul id="mi-hist"></ul><button type="button" class="btn btn-line btn-sm" id="mi-clear">למחוק את ההיסטוריה</button></div>
+</div>
+  <p class="disclaimer"></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="x" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>
+  <nav class="gr-links" aria-label="כלים קרובים"></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt"><h2>טיוטה</h2><p>טיוטה.</p></section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>שאלה?</summary><p>תשובה.</p></details>
+</section>
+<!--/seo-txt-->

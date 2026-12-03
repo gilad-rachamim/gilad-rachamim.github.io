@@ -1,0 +1,59 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "tool": "machshev_sorek_qr",
+ "title": "טיוטה sorek-qr",
+ "description": "טיוטה",
+ "og_title": "טיוטה",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשב וטלפון",
+   "/kelim/machshev/"
+  ],
+  [
+   "סורק QR",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#f0a868}.kd-box .ok{color:#6fd28a}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.sq-big{font-size:1.15rem;min-height:52px;padding-inline:1.6rem}.sq-view{position:relative;margin:.6rem auto;max-width:480px}.sq-view video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#000}.sq-aim{position:absolute;top:12%;left:50%;width:56%;aspect-ratio:1;transform:translateX(-50%);border:3px solid var(--gold);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.25);pointer-events:none;max-height:62%}#sq-torch.on{background:var(--gold);color:#000}.sq-sample{display:flex;gap:.8rem;align-items:center;margin:.8rem 0}.sq-sample img{width:120px;height:120px;border-radius:8px;background:#fff;flex:none;object-fit:contain}.sq-card{border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.6rem 0}.sq-kind{font-weight:800;font-size:1.1rem;color:var(--gold);margin-bottom:.4rem}.sq-card dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.3rem 0}.sq-card dt{color:var(--muted)}.sq-card dd{margin:0;font-weight:700;overflow-wrap:anywhere}.sq-raw{font-family:monospace;font-size:.85rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.4rem .6rem;overflow-wrap:anywhere;margin:.4rem 0}.sq-warn{font-size:.9rem;color:#f0a868;margin:.4rem 0}.kd-info.ok{color:#6fd28a}.kd-info.warn{color:#f0a868}.sq-hist{margin-top:1rem;font-size:.92rem}.sq-hist ul{padding-inline-start:1.1rem;line-height:1.7;overflow-wrap:anywhere}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"שאלה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"תשובה.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-sorek-qr.js\" defer></script>"
+} -->
+
+<header class="k-hero">
+  <h1>טיוטה sorek-qr</h1>
+  <p class="sub">טיוטה</p>
+</header>
+
+<div class="tool" id="sq-tool">
+  <p class="kd-safe">🔒 הסריקה נעשית בתוך הטלפון או המחשב שלכם. התמונה מהמצלמה לא נשמרת ולא נשלחת לשום מקום.</p>
+  <div class="kd-row"><button class="btn btn-gold sq-big" type="button" id="sq-cam">📷 לסרוק במצלמה</button></div>
+  <div class="sq-view" id="sq-view" hidden>
+    <video id="sq-video" playsinline muted aria-label="תצוגת המצלמה"></video><div class="sq-aim" aria-hidden="true"></div>
+    <div class="kd-row"><button type="button" class="btn btn-line btn-sm" id="sq-stop">⏹️ לעצור</button><button type="button" class="btn btn-line btn-sm" id="sq-flip">🔄 להחליף מצלמה</button><button type="button" class="btn btn-line btn-sm" id="sq-torch" hidden>🔦 פנס</button></div>
+  </div>
+  <label class="kd-drop" id="sq-drop" for="sq-file"><b>🖼️ לסרוק מתמונה או מצילום מסך</b>קוד QR שקיבלתם בווטסאפ או במייל? בוחרים את התמונה. במחשב אפשר גם לגרור לכאן או להדביק עם Ctrl+V.<input id="sq-file" type="file" accept="image/*" hidden></label>
+  <div class="sq-sample">
+    <img id="sq-img" src="/assets/demo/qr-dugma.png" width="312" height="312" alt="קוד QR לדוגמה: רשת Wi-Fi ביתית">
+    <div><p class="kd-info" id="sq-info" aria-live="polite">דוגמה: קוד QR של רשת Wi-Fi – כמו שתולים במסעדה או בבית. כך נראית התוצאה:</p>
+    <button type="button" class="btn btn-line btn-sm" id="sq-sample">🔍 לסרוק את הדוגמה</button></div>
+  </div>
+  <div class="sq-res" id="sq-res" aria-live="polite">
+    <div class="sq-card"><div class="sq-kind">📶 רשת Wi-Fi (תוצאת הדוגמה)</div>
+      <dl><dt>שם הרשת</dt><dd>הבית של משפחת כהן</dd><dt>סיסמה</dt><dd dir="ltr">shalom2026</dd><dt>הצפנה</dt><dd>WPA</dd></dl>
+      <div class="sq-raw" dir="ltr">WIFI:T:WPA;S:הבית של משפחת כהן;P:shalom2026;;</div></div>
+  </div>
+  <div class="sq-hist" id="sq-hist-box" hidden><b>סרקתם לאחרונה (נשמר רק במכשיר הזה)</b><ul id="sq-hist"></ul><button type="button" class="btn btn-line btn-sm" id="sq-clear">למחוק את ההיסטוריה</button></div>
+</div>
+  <p class="disclaimer"></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="x" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>
+  <nav class="gr-links" aria-label="כלים קרובים"></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt"><h2>טיוטה</h2><p>טיוטה.</p></section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>שאלה?</summary><p>תשובה.</p></details>
+</section>
+<!--/seo-txt-->
