@@ -21,9 +21,11 @@ function load() {
   }
   function makeSheet() {
     const rows = [];
-    const cell = (r, c) => ({
+    const cell = (r, c, nr = 1, nc = 1) => ({
       getValue: () => (rows[r - 1] || [])[c - 1] || '',
       setValue(v) { while (rows.length < r) rows.push([]); rows[r - 1][c - 1] = v; return this; },
+      getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => { const v = (rows[r - 1 + i] || [])[c - 1 + j]; return v === undefined ? '' : v; })),
+      setValues(vs) { vs.forEach((row, i) => { while (rows.length < r + i) rows.push([]); row.forEach((v, j) => { rows[r - 1 + i][c - 1 + j] = v; }); }); return this; },
       setNumberFormat() { return this; }
     });
     return {
@@ -130,6 +132,8 @@ test('יום חמישי: נשלח פעם אחת, מסומן, וריצת 16:00 ל
   eq(m.subject, 'שולחן השבת לפרשת מקץ מוכן 🕯️ (10 דברי תורה + חידון)');
   assert(m.htmlBody.includes('https://hakelim.com/assets/erka/miketz-5787.pdf'));
   assert(m.htmlBody.includes('https://hakelim.com/shmor/'));
+  assert(/https:\/\/wa\.me\/972\d+\?text=[^"]*%D7%9E%D7%A7%D7%A5/.test(m.htmlBody), 'wa gift button with parasha name');
+  assert(m.htmlBody.includes('בקשו באהבה') && m.htmlBody.includes('זמני השבת'), 'wa gift box');
   assert(m.htmlBody.includes('?u=tok'), 'unsubscribe link');
   assert(m.htmlBody.includes('הערכה של השבוע הבא עוד לא הוקדשה') && m.htmlBody.includes('מיזם חסד, בלי כוונת רווח'));
   assert(m.htmlBody.includes('נ.ב.') && m.htmlBody.includes('מכירים משפחה'), 'first PS');
@@ -243,6 +247,7 @@ test('הרשמה: מייל מיידי עם PDF, הקדשה ושמירה; בלי 
   const m = t.sent()[0];
   eq(m.subject, 'הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת מקץ');
   assert(m.htmlBody.includes('הדפיסו עוד הערב'));
+  assert(/https:\/\/wa\.me\/972\d+\?text=/.test(m.htmlBody) && m.htmlBody.includes('בקשו באהבה'), 'wa gift box in signup mail');
   ['assets/erka/miketz-5787.pdf', 'https://hakelim.com/matana/parasha/toda/?utm_source=email', 'https://hakelim.com/shmor/', '?u='].forEach((s) => assert(m.htmlBody.includes(s), s));
   assert(!/שלושה ימים|מוהל|(^|[ >])רב /.test(m.htmlBody), 'no tutorial / mohel / rav');
   eq(t.cell(2, 'מייל הבא'), '');
@@ -256,7 +261,7 @@ test('הרשמה ביום חמישי 10.12: לא מקבלים את מקץ פעם
 });
 
 test('הרשמה בשבוע בלי ערכה: מייל בלי PDF, בלי סימון, התראה אחת', () => {
-  const t = load(); t.at('2026-12-21T12:00:00+02:00');
+  const t = load(); t.at('2027-05-31T12:00:00+03:00');   // שבוע רחוק בלי ערכה (ערכות נבנות 3 שבתות מראש)
   t.post('late1@x.test'); t.post('late2@x.test');
   eq(t.sent().length, 2);
   assert(t.sent().every((m) => !m.htmlBody.includes('.pdf') && m.subject === 'נרשמתם לערכת שולחן השבת'));
@@ -335,7 +340,7 @@ test('parashaSendOnce_: dryRun סופר בלי לשלוח; שליחה פעם א�
   eq(Array.from(t.ctx.parashaSendOnce_('2026-12-05', false)).length, 0);
   eq(t.sent().length, 2);
   eq(t.cell(a, 'שלב בסדרה'), 'K2026-12-12');
-  eq(Array.from(t.ctx.parashaSendOnce_('2026-12-26', false)).length, 0);   // אין ערכה – כלום
+  eq(Array.from(t.ctx.parashaSendOnce_('2027-06-05', false)).length, 0);   // אין ערכה – כלום
 });
 
 if (require.main !== module) return;   // test_leads_dedupe.js משתמש בתחליפים בלבד

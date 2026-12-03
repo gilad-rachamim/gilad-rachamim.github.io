@@ -1142,7 +1142,8 @@ var PARASHA_SLUG = 'parasha';
 var PARASHA_FROM = 'גילעד רחמים – מיזם הכלים';
 var PARASHA_KITS = [
   { date: '2026-12-05', name: 'וישב', pdf: 'https://hakelim.com/assets/erka/vayeshev-5787.pdf', dedication: '' },
-  { date: '2026-12-12', name: 'מקץ', pdf: 'https://hakelim.com/assets/erka/miketz-5787.pdf', dedication: '' }
+  { date: '2026-12-12', name: 'מקץ', pdf: 'https://hakelim.com/assets/erka/miketz-5787.pdf', dedication: '' },
+  { date: '2026-12-26', name: 'ויחי', pdf: 'https://hakelim.com/assets/erka/vayechi-5787.pdf', dedication: '' }
 ];
 function isParasha_(src) { return isGift_(src) && giftSlug_(src) === PARASHA_SLUG; }
 // תאריך השבת של השבוע (ראשון עד שבת). בשבת מ-18:00 – כבר השבת הבאה
@@ -1200,6 +1201,12 @@ function parashaPs_(kit) {
     'שמרו אותי באנשי הקשר, כדי לראות את הסטטוסים עם כלים חדשים בחינם: ' + parashaLink_('/shmor/', 'PS4', 'לשמירת המספר')
   ][((w % 4) + 4) % 4];
 }
+// קופסת ווטסאפ למתנה נוספת (3.12.2026, גילעד): זמני שבת + דף לילדים. התשובות נשלחות ביד – אין כאן אוטומציה
+function parashaWa_(kit) {
+  var text = 'שלום גילעד, אשמח למתנה לשבת' + (kit ? ' – פרשת ' + kit.name : '');
+  return '<div style="background:#e9f9ee;border:1px solid #25D366;border-radius:8px;padding:10px 12px">🎁 <b>עוד מתנה לשבת, בחינם:</b> זמני השבת לעיר שלכם ודף פעילות לילדים. כתבו לי בווטסאפ ואשלח לכם:<br>' +
+    gWa(PARASHA_SLUG, text, 'לקבלת המתנה בווטסאפ') + '<br>וכל דבר אחר שתרצו – בקשו באהבה.</div><br>';
+}
 function parashaSend_(email, subject, inner, unsub) {
   var html = wrapGift(inner, unsub, PARASHA_SLUG);
   deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: CFG.OWNER_EMAIL });
@@ -1215,6 +1222,7 @@ function sendParashaGift_(name, email, token, consent) {
     inner += 'הערכה לשבת הקרובה עוד לא מוכנה, ולכן היא לא מצורפת כאן.' + (yes ? ' הערכה הבאה תגיע אליכם ביום חמישי, כשתהיה מוכנה.' : '') + BR;
   }
   inner += (kit && kit.dedication ? 'רוצים להקדיש את אחד השבועות הבאים' : 'רוצים להקדיש את דברי התורה של השבוע') + ', לעילוי נשמת, לרפואה או להצלחה? בכל סכום, ורק אם מתאים לכם:<br>' + parashaDedicate_('G0') + BR +
+    parashaWa_(kit) +
     'שאלה או רעיון? פשוט ענו למייל הזה.' + BR + 'שבת שלום,<br>גילעד';
   parashaSend_(email, kit ? 'הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת ' + kit.name : 'נרשמתם לערכת שולחן השבת', inner, yes ? unsubLink(token) : '');
   if (!kit) parashaAlert_(parashaWeek_(new Date()));
@@ -1224,6 +1232,7 @@ function parashaDay_(kit) { var p = kit.date.split('-'); return Number(p[2]) + '
 function parashaMail_(name, kit) {
   var BR = '<br><br>';
   var inner = parashaDedication_(kit) + gHello(name) + ',' + BR + 'הערכה לשולחן השבת לפרשת ' + kit.name + ' מוכנה, בחינם:<br>' + parashaButton_(kit) + 'כדאי להדפיס לפני שבת.' + BR +
+    parashaWa_(kit) +
     'אשמח לשמוע איך היה בשולחן, פשוט ענו למייל הזה.' + BR + 'שבת שלום,<br>גילעד' + BR;
   var nextDate = Utilities.formatDate(addDays(new Date(kit.date + 'T12:00:00Z'), 7), CFG.TZ, 'yyyy-MM-dd');
   var next = PARASHA_KITS.filter(function (k) { return k.date === nextDate; })[0];
