@@ -852,6 +852,55 @@ def kurs_band(p, meta):
     return KURS_BAND
 
 
+# בלוק אישי מהמייסד בסוף כל דף (3.12.2026, גילעד: "נימה אישית ממני מייסד המיזם מה עומד מאחוריו וזה למה גם כל הכלים בחינם").
+# HTML סטטי בלי JS חדש; הלחיצות נספרות ב-kurs.js (founder_click). מתג כללי FOUNDER_ON, ולדף בודד "no_founder": true.
+# אין בדפי guest ו-noindex. הקוד #atar-<tool> בסוף הודעת הווטסאפ מזהה שזו מילה טובה מהאתר - אין חובה לענות.
+FOUNDER_ON = True
+FOUNDER_TXT = {
+    "he": {"h": "למה הכול כאן בחינם",
+           "p1": "אני גילעד, נכה צה״ל, הלום קרב קשה. אחרי הפציעה במלחמה גם היום-יום הפשוט נהיה לי קשה. בעזרת Claude בניתי לעצמי כלים קטנים שהחזירו לי את היום-יום. כשראיתי כמה זה עוזר, החלטתי לפתוח הכול לכולם: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
+           "p2": "אני בונה את הכול לבד, ולא תמיד יש לי כוח לענות. אבל כל מילה טובה אני קורא, והיא מחזקת אותי יותר ממה שנדמה לכם.",
+           "praise": "💚 לשלוח לגילעד מילה טובה", "ask": "🛠 חסר לכם כלי? אבנה אותו",
+           "note": "אין צורך לחכות לתשובה. המילה שלכם כבר עשתה את שלה 💚",
+           "wa_tool": 'גילעד, השתמשתי ב"{name}" באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})',
+           "wa_gen": "גילעד, אני משתמש/ת באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})"},
+    "en": {"h": "Why everything here is free",
+           "p1": "I'm Gilad, a disabled IDF veteran living with severe combat PTSD. After I was wounded in the war, even simple everyday life became hard. With Claude I built myself small tools that gave me back my day-to-day. When I saw how much they helped, I decided to open everything to everyone: free, no limits, no sign-up, no ads. A non-profit project of kindness (chesed).",
+           "p2": "I build everything on my own, and I don't always have the strength to reply. But I read every kind word, and it strengthens me more than you'd think.",
+           "praise": "💚 Send Gilad a kind word", "ask": "🛠 Missing a tool? I'll build it",
+           "note": "No need to wait for a reply. Your words have already done their part 💚",
+           "wa_tool": 'Gilad, I used "{name}" on the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})',
+           "wa_gen": "Gilad, I use the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})"},
+    "ru": {"h": "Почему здесь всё бесплатно",
+           "p1": "Я Гилад, инвалид ЦАХАЛа с тяжёлой боевой травмой (ПТСР). После ранения на войне даже простая повседневная жизнь стала мне трудна. С помощью Claude я построил себе небольшие инструменты, которые вернули мне повседневность. Когда я увидел, как это помогает, я решил открыть всё для всех: бесплатно, без ограничений, без регистрации, без рекламы. Проект добра (хесед), без цели наживы.",
+           "p2": "Я делаю всё сам, и у меня не всегда есть силы отвечать. Но каждое доброе слово я читаю, и оно укрепляет меня больше, чем вам кажется.",
+           "praise": "💚 Отправить Гиладу доброе слово", "ask": "🛠 Не хватает инструмента? Я его сделаю",
+           "note": "Не нужно ждать ответа. Ваше слово уже сделало своё дело 💚",
+           "wa_tool": 'Гилад, я воспользовался(ась) «{name}» на сайте инструментов и хотел(а) сказать спасибо. То, что ты делаешь для всех, после всего пережитого, трогает и укрепляет 💚 (#atar-{code})',
+           "wa_gen": "Гилад, я пользуюсь сайтом инструментов и хотел(а) сказать спасибо. То, что ты делаешь для всех, после всего пережитого, трогает и укрепляет 💚 (#atar-{code})"},
+}
+
+
+def founder_block(p, meta):
+    if not FOUNDER_ON or meta.get("guest") or meta.get("noindex") or meta.get("no_founder"):
+        return ""
+    t = FOUNDER_TXT.get(meta.get("lang") or "he")
+    if not t:
+        return ""
+    tool = meta.get("tool") or ""
+    code = re.sub(r"[^a-z0-9_-]", "", (tool or p.strip("/").replace("/", "-") or "home").lower()) or "home"
+    crumbs = meta.get("crumbs") or []
+    name = crumbs[-1][0] if crumbs and crumbs[-1] and crumbs[-1][0] else ""
+    is_hub = not name or tool.endswith("_home") or seo_is_hub(p) or p.startswith("/kelim/bakasha/")
+    msg = (t["wa_gen"] if is_hub else t["wa_tool"]).format(name=name.replace('"', "״"), code=code)
+    praise = (f'<a class="btn btn-gold" href="https://wa.me/972584049049?text={quote(msg)}" target="_blank" rel="noopener" '
+              f'data-founder="praise">{t["praise"]}</a>')
+    ask = "" if p.startswith("/kelim/bakasha/") else f'<a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">{t["ask"]}</a>'
+    return (f'<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">{t["h"]}</h2>'
+            f'<p>{t["p1"]}</p><p>{t["p2"]}</p><div class="founder-btns">{praise}{ask}</div>'
+            f'<p class="founder-note">{t["note"]}</p></section>')
+
+
 # סרטון הדמיה + פרוספקט לשיתוף (14.11.2026, גילעד: "סרטוני הדמיה באתר לכל כלי... ודף פרוספקט מעוצב לכל כלי שאפשר לשתף").
 # נוצרים ב-tools/demo_video/render.py לתוך assets/demo/<tool>.*; כשהקבצים קיימים הבלוק נכנס לבד אחרי ה-header של דף הכלי,
 # או במקום <!--demo--> אם הדף שם אותו במקום אחר. המפרט (שם, תיאור, משך) נקרא מ-tools/demo_video/specs/<tool>.json.
@@ -1627,6 +1676,7 @@ for path in sorted(SRC.rglob("*.html")):
             "shipurim": shipurim_line(meta.get("tool", "")),
             "chesed": "" if meta.get("guest") else news_bar(url_path) + chesed_band(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw)),
             "kurs": "" if meta.get("guest") else kurs_band(url_path, meta),
+            "founder": founder_block(url_path, meta),
             "fb_note": fb_note(meta.get("tool", "")),
             "lead_endpoint": LEAD_ENDPOINT,
             "site_css": "".join(f'<link rel="stylesheet" href="{c}">' for c in site.get("css", [])),

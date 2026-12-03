@@ -31,6 +31,8 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-kurs]");
     if (a && window.gtag) gtag("event", "kurs_click", { placement: a.getAttribute("data-kurs"), shutaf: cur || "" });
+    var f = e.target.closest && e.target.closest("[data-founder]");
+    if (f && window.gtag) gtag("event", "founder_click", { placement: f.getAttribute("data-founder"), tool: document.body.getAttribute("data-tool") || location.pathname });
   });
   document.addEventListener("toggle", function (e) {
     var d = e.target;
