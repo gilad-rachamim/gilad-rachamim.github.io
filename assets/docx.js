@@ -1,5 +1,5 @@
 // קובץ docx אמיתי (ZIP בלי דחיסה). קובץ HTML עם סיומת doc לא נפתח באפליקציות וורד בטלפון.
-// kelimDocx(blocks, {rtl, landscape}) -> Blob. בלוק: {t: טקסט, size, bold, align: 'end'} או {rows: [[תא,...],...]} (שורה ראשונה = כותרת).
+// kelimDocx(blocks, {rtl, landscape}) -> Blob. בלוק: {t: טקסט, size, bold, align: 'end', rtl} או {rows: [[תא,...],...]} (שורה ראשונה = כותרת) או {pageBreak: true}.
 (function () {
   'use strict';
   var DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -46,7 +46,7 @@
   window.kelimDocx = function (blocks, o) {
     o = o || {};
     var rtl = o.rtl !== false;
-    var body = blocks.map(function (b) { return b.rows ? table(b.rows, rtl) : para(b, rtl); }).join('');
+    var body = blocks.map(function (b) { return b.pageBreak ? '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' : b.rows ? table(b.rows, rtl) : para(b, b.rtl == null ? rtl : b.rtl); }).join('');
     var page = o.landscape ? '<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>' : '<w:pgSz w:w="11906" w:h="16838"/>';
     return zip([
       ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="' + DOCX + '.main+xml"/></Types>'],
