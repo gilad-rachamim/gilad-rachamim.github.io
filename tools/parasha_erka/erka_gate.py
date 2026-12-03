@@ -38,7 +38,7 @@ TALMUD = {"Shabbat": "שבת", "Sotah": "סוטה", "Megillah": "מגילה", "B
           "Sanhedrin": "סנהדרין", "Bava Metzia": "בבא מציעא", "Bava Kamma": "בבא קמא", "Ketubot": "כתובות", "Sukkah": "סוכה",
           "Taanit": "תענית", "Rosh Hashanah": "ראש השנה", "Kiddushin": "קידושין", "Chullin": "חולין", "Makkot": "מכות",
           "Avodah Zarah": "עבודה זרה", "Bava Batra": "בבא בתרא", "Eruvin": "עירובין", "Beitzah": "ביצה", "Nedarim": "נדרים"}
-MIDRASH = {"Bereshit Rabbah": "בראשית רבה", "Tanchuma": "תנחומא", "Midrash Tanchuma": "תנחומא", "Pirkei Avot": "אבות",
+MIDRASH = {"Bereshit Rabbah": "בראשית רבה", "Shemot Rabbah": "שמות רבה", "Exodus Rabbah": "שמות רבה", "Tanchuma": "תנחומא", "Midrash Tanchuma": "תנחומא", "Pirkei Avot": "אבות",
            "Mekhilta d'Rabbi Yishmael": "מכילתא", "Sifrei Devarim": "ספרי"}
 HALACHA = {"Shulchan Arukh, Orach Chayim": "שולחן ערוך אורח חיים", "Mishneh Torah, Scroll of Esther and Hanukkah": "רמבם הלכות חנוכה",
            "Mishnah Berurah": "משנה ברורה", "Beit Yosef, Orach Chayim": "בית יוסף אורח חיים"}
