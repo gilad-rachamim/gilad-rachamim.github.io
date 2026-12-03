@@ -258,7 +258,7 @@ test('הרשמה ביום חמישי 10.12: לא מקבלים את מקץ פעם
 });
 
 test('הרשמה בשבוע בלי ערכה: מייל בלי PDF, בלי סימון, התראה אחת', () => {
-  const t = load(); t.at('2026-12-21T12:00:00+02:00');
+  const t = load(); t.at('2027-05-31T12:00:00+03:00');   // שבוע רחוק בלי ערכה (ערכות נבנות 3 שבתות מראש)
   t.post('late1@x.test'); t.post('late2@x.test');
   eq(t.sent().length, 2);
   assert(t.sent().every((m) => !m.htmlBody.includes('.pdf') && m.subject === 'נרשמתם לערכת שולחן השבת'));
@@ -337,7 +337,7 @@ test('parashaSendOnce_: dryRun סופר בלי לשלוח; שליחה פעם א�
   eq(Array.from(t.ctx.parashaSendOnce_('2026-12-05', false)).length, 0);
   eq(t.sent().length, 2);
   eq(t.cell(a, 'שלב בסדרה'), 'K2026-12-12');
-  eq(Array.from(t.ctx.parashaSendOnce_('2026-12-26', false)).length, 0);   // אין ערכה – כלום
+  eq(Array.from(t.ctx.parashaSendOnce_('2027-06-05', false)).length, 0);   // אין ערכה – כלום
 });
 
 if (require.main !== module) return;   // test_leads_dedupe.js משתמש בתחליפים בלבד
