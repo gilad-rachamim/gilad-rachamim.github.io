@@ -1,4 +1,4 @@
-/* גבאי בית כנסת (/kelim/kehila/gabai/): פרשת השבת הקרובה, שבת מברכים, יארצייטים בשמונת הימים הקרובים
+/* גבאי בית כנסת (/kelim/kehila/gabai/): פרשת השבת הקרובה, שבת מברכים, שבת חנוכה ושבתות מיוחדות, יארצייטים בשמונת הימים הקרובים
    (מתוך הרשימה של /kelim/kehila/azkarot/, מפתח kelim-kehila-azkarot), רשימת משימות לפני שבת,
    ובאפליקציה – תזכורת שבועית (HakelimApp.setEvents). הכול נשמר במכשיר בלבד. */
 (function () {
@@ -25,7 +25,37 @@
     var r = H.getSedra(sat.getFullYear(), true).lookup(sat);
     var name = r.parsha.map(heName).join('-'), rc = null, d = sat;
     for (var i = 0; i < 7; i++) { d = d.next(); if (d.getDate() === 1 && d.getMonth() !== 7) { rc = d; break; } }
-    return { sat: sat, greg: sat.greg(), chag: !!r.chag, name: name, rc: rc };
+    return { sat: sat, greg: sat.greg(), chag: !!r.chag, name: name, rc: rc, sp: special(sat) };
+  }
+  // שבתות מיוחדות: חנוכה, ארבע הפרשיות, הגדול, שובה, שירה, חזון, נחמו
+  var SP = {
+    'Shabbat Shekalim': 'שבת שקלים', 'Shabbat Zachor': 'שבת זכור', 'Shabbat Parah': 'שבת פרה', 'Shabbat HaChodesh': 'שבת החודש',
+    'Shabbat HaGadol': 'שבת הגדול', 'Shabbat Shuva': 'שבת שובה', 'Shabbat Shirah': 'שבת שירה', 'Shabbat Chazon': 'שבת חזון', 'Shabbat Nachamu': 'שבת נחמו'
+  };
+  var SPN = {
+    'Shabbat Shekalim': 'מוציאים שני ספרי תורה: מפטיר "כי תשא" (פרשת שקלים), והפטרת "ויכרות יהוידע".',
+    'Shabbat Zachor': 'מוציאים שני ספרי תורה: מפטיר "זכור את אשר עשה לך עמלק". לדאוג שכל הקהל ישמע את הקריאה. הפטרת "פקדתי".',
+    'Shabbat Parah': 'מוציאים שני ספרי תורה: מפטיר פרשת פרה אדומה, והפטרה ביחזקאל ("וזרקתי עליכם מים טהורים").',
+    'Shabbat HaChodesh': 'מוציאים שני ספרי תורה: מפטיר "החודש הזה לכם", והפטרה ביחזקאל מ"ה.',
+    'Shabbat HaGadol': 'הפטרת "וערבה לה׳", ודרשת שבת הגדול בהלכות פסח לפי מנהג המקום.',
+    'Shabbat Shuva': 'הפטרת "שובה ישראל", ודרשת שבת שובה לפי מנהג המקום.',
+    'Shabbat Shirah': 'קוראים את שירת הים (בעמידה, לפי המנהג), והפטרת שירת דבורה.',
+    'Shabbat Chazon': 'הפטרת "חזון ישעיהו" – השבת שלפני תשעה באב.',
+    'Shabbat Nachamu': 'הפטרת "נחמו נחמו עמי" – השבת שאחרי תשעה באב.'
+  };
+  function special(hd) {
+    var out = [], ev = [];
+    try { ev = H.HebrewCalendar.getHolidaysOnDate(hd, true) || []; } catch (e) {}
+    var k = new H.HDate(25, H.months.KISLEV, hd.getFullYear()), day = hd.abs() - k.abs() + 1;
+    if (day >= 1 && day <= 8) {
+      var rch = hd.getDate() === 1 || hd.getDate() === 30;
+      out.push({ t: 'שבת חנוכה', n: 'היום ה' + ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שביעי', 'שמיני'][day - 1] + ' של חנוכה. מוציאים ' + (rch ? 'שלושה ספרי תורה (ראש חודש וחנוכה)' : 'שני ספרי תורה') +
+        ': מפטיר בקריאת הנשיא של היום, והפטרת ' + (day === 8 ? '"ויעש חירום" (שבת שנייה של חנוכה)' : '"רני ושמחי"') +
+        '. אומרים הלל שלם ו"על הניסים". ביום שישי מדליקים נרות חנוכה לפני נרות שבת' +
+        (day < 8 ? ', ובמוצאי שבת בבית הכנסת מדליקים לפני הבדלה.' : '.') });
+    }
+    ev.forEach(function (e) { var d = e.getDesc(); if (SP[d]) out.push({ t: SP[d], n: SPN[d] }); });
+    return out;
   }
   function renderShabat() {
     if (!H) return;
@@ -34,7 +64,8 @@
     var w = weeks[0], hd = w.sat;
     var html = '<h2>' + (w.chag ? 'שבת ' + esc(w.name) : 'שבת פרשת ' + esc(w.name)) + '</h2>' +
       '<p class="pr-when">' + esc(H.gematriya(hd.getDate()) + ' ב' + heName(hd.getMonthName()) + ' ' + H.gematriya(hd.getFullYear() % 1000)) + ' · ' + esc(gdate(w.greg)) + '</p>';
-    if (hd.getDate() === 1 || hd.getDate() === 30) html += '<p><b>שבת ראש חודש.</b> קריאה מיוחדת למפטיר והפטרת "השמים כסאי", לפי מנהג המקום.</p>';
+    w.sp.forEach(function (x) { html += '<p><b>' + esc(x.t) + '.</b> ' + esc(x.n) + '</p>'; });
+    if (hd.getDate() === 1 || hd.getDate() === 30) html += '<p><b>שבת ראש חודש.</b> ' + (w.sp.length ? 'מוסיפים קריאת ראש חודש, וההפטרה של השבת המיוחדת דוחה את "השמים כסאי".' : 'קריאה מיוחדת למפטיר והפטרת "השמים כסאי", לפי מנהג המקום.') + '</p>';
     if (w.rc) html += '<p><b>שבת מברכים.</b> ראש חודש ' + esc(heName(w.rc.getMonthName())) + ' יחול ביום ' + DAYS[w.rc.greg().getDay()] + (w.rc.getDate() === 1 && w.rc.prev().getDate() === 30 ? ' (ויום ' + DAYS[w.rc.prev().greg().getDay()] + ' שלפניו)' : '') + '.</p>';
     if (w.chag) html += '<p>השבת קוראים קריאה של החג ולא את פרשת השבוע.</p>';
     else html += '<div class="pr-nav"><a class="btn btn-line" href="/kodesh/parasha/">הפרשה בקצרה ורעיון לדבר תורה</a><a class="btn btn-line" href="/kelim/kehila/aliyot/">לוח העליות</a></div>';
@@ -98,7 +129,7 @@
     var ev = [];
     if (st.on) weeks.forEach(function (w) {
       var d = new Date(w.greg.getTime()); d.setDate(d.getDate() - (6 - st.day));
-      ev.push({ date: iso(d), title: 'גבאי: ' + (w.chag ? 'שבת ' : 'שבת פרשת ') + w.name, text: (w.rc ? 'שבת מברכים. ' : '') + 'לבדוק יארצייטים, עליות ומי שברך לפני שבת.' });
+      ev.push({ date: iso(d), title: 'גבאי: ' + (w.chag ? 'שבת ' : 'שבת פרשת ') + w.name + (w.sp.length ? ' – ' + w.sp[0].t : ''), text: w.sp.map(function (x) { return x.t + '. '; }).join('') + (w.rc ? 'שבת מברכים. ' : '') + 'לבדוק יארצייטים, עליות ומי שברך לפני שבת.' });
     });
     try { A.setEvents(JSON.stringify(ev)); A.setReminder(!!st.on, st.h, st.m); } catch (e) {}
   }

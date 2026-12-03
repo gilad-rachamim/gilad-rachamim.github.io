@@ -306,11 +306,11 @@ body[data-site] .tip,body[data-site] .panel{background:#fff;border-color:var(--l
 body[data-site] .quote{background:#fff;border-color:var(--line)}
 body[data-site] .path li::before{background:var(--bg)}
 body[data-site] .path li:not(:last-child)::after{background:var(--line)}
-body[data-site] .field input,body[data-site] .field select,body[data-site] .field textarea{background:#fff;color:var(--ink);border:2px solid #b8c6e0}
+body[data-site] .field input,body[data-site] .field select,body[data-site] .field textarea{background-color:#fff;color:var(--ink);border:2px solid #b8c6e0}
 body[data-site] .field input::placeholder{color:#64748b}
-body[data-site] .field input:focus,body[data-site] .field select:focus{border-color:var(--brand);background:#fff}
+body[data-site] .field input:focus,body[data-site] .field select:focus{border-color:var(--brand);background-color:#fff}
 body[data-site] .field input[type=date],body[data-site] .field input[type=time]{color-scheme:light}
-body[data-site] .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23334155' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body[data-site] .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23334155' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left .95rem center;background-size:.8rem}
 body[data-site] .radios label{border-color:#b8c6e0;background:#fff}
 body[data-site] .radios label:has(input:checked){border-color:var(--brand);background:#e6efff}
 body[data-site] .dock{background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
