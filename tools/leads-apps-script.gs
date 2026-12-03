@@ -1141,6 +1141,7 @@ function testSendBuyers() {
 var PARASHA_SLUG = 'parasha';
 var PARASHA_FROM = 'גילעד רחמים – מיזם הכלים';
 var PARASHA_KITS = [
+  { date: '2026-12-05', name: 'וישב', pdf: 'https://hakelim.com/assets/erka/vayeshev-5787.pdf', dedication: '' },
   { date: '2026-12-12', name: 'מקץ', pdf: 'https://hakelim.com/assets/erka/miketz-5787.pdf', dedication: '' }
 ];
 function isParasha_(src) { return isGift_(src) && giftSlug_(src) === PARASHA_SLUG; }
@@ -1232,6 +1233,41 @@ function parashaMail_(name, kit) {
   }
   inner += '<b>נ.ב.</b> ' + parashaPs_(kit);
   return ['שולחן השבת לפרשת ' + kit.name + ' מוכן 🕯️ (10 דברי תורה + חידון)', inner];
+}
+// משלוח חד-פעמי (3.12.2026): ערכת dateStr לכל נרשמי הפרשה עם הסכמה, גם למי שכבר מסומן לשבוע מאוחר יותר.
+// לא משנה 'שלב בסדרה' (כדי שהמשלוח השבועי ימשיך כרגיל). נעילה לכל כתובת+תאריך ב-ScriptProperties נגד כפילות.
+// מריצים מהעורך: parashaOnceVayeshevDry (ספירה בלבד) ואז parashaOnceVayeshev.
+function parashaSendOnce_(dateStr, dryRun) {
+  dryRun = dryRun !== false;
+  var kit = PARASHA_KITS.filter(function (k) { return k.date === dateStr; })[0];
+  if (!kit) { log('parashaSendOnce: אין ערכה ל-' + dateStr); return []; }
+  var props = PropertiesService.getScriptProperties();
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+  var blocked = removedEmails_(data), seen = {}, sent = [], locked = 0;
+  if (!dryRun) { SERIES_START = Date.now(); startBudget_(); }
+  for (var i = 1; i < data.length; i++) {
+    var r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
+    if (!isParasha_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !em || r[C['סטטוס']] === 'לא רלוונטי') continue;
+    if (blocked[em] || seen[em] || String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
+    seen[em] = 1;
+    var lock = 'parasha-once:' + dateStr + ':' + em;
+    if (props.getProperty(lock)) { locked++; continue; }
+    if (dryRun) { sent.push(i + 1); continue; }
+    if (!takeSeries_()) { log('parashaSendOnce: נעצר (מכסה או זמן), נשלחו ' + sent.length); break; }
+    try {
+      var m = parashaMail_(r[C['שם']], kit);
+      parashaSend_(raw, m[0], m[1], unsubLink(r[C['טוקן']]));
+      props.setProperty(lock, new Date().toISOString());
+      sent.push(i + 1);
+    } catch (err) { log('parashaSendOnce, שורה ' + (i + 1) + ': ' + err); }
+  }
+  log((dryRun ? 'dry ' : '') + 'parashaSendOnce ' + dateStr + ': ' + sent.length + ' (כבר קיבלו: ' + locked + ') שורות ' + sent.join(', '));
+  return sent;
+}
+function parashaOnceVayeshevDry() { return parashaSendOnce_('2026-12-05', true); }
+function parashaOnceVayeshev() {
+  if (Date.now() > Date.parse('2026-12-04T13:00:00+02:00')) { log('parashaOnceVayeshev: עבר שישי 13:00 – לא שולחים'); return []; }
+  return parashaSendOnce_('2026-12-05', false);
 }
 // "איך היה?": פעם אחת לכל כתובת, ביום ראשון שאחרי שבת שבה כבר הייתה לה ערכה, ולפחות יומיים מההרשמה
 function parashaFeedback_(dryRun) {
