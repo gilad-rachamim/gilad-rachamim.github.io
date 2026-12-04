@@ -7,7 +7,6 @@
 // שני מצבים באותו קובץ: הלוח (#ish) ודף האורח (#ga, /kelim/eruim/ishurim/a/?e=ID&g=CODE&n=NAME).
 (function () {
   'use strict';
-  var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://eruim-rsvp.gilad4049.workers.dev';
   var BASE = '/kelim/eruim/ishurim/', HAZ = '/kelim/eruim/hazmana/';
   var STORE = 'eruim-ishurim-evs';
   var DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
@@ -15,12 +14,34 @@
   function $(s) { return document.querySelector(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function used(how, x) { try { if (window.toolUsed) window.toolUsed('eruim_ishurim', Object.assign({ how: how }, x || {})); } catch (e) {} }
-  function api(path, body) {
-    var o = { method: body ? 'POST' : 'GET', headers: {} };
+  // השרת: קודם rsvp.hakelim.com (עובר גם ברשתות מסוננות שחוסמות workers.dev), ואם לא עונה – הכתובת הישנה.
+  // כישלון רשת (חסימה, דף חסימה של סינון, תקיעה) עובר לכתובת הבאה; שגיאה אמיתית של השרת (JSON) לא.
+  var APIS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ['http://localhost:8788'] : ['https://rsvp.hakelim.com', 'https://eruim-rsvp.gilad4049.workers.dev'];
+  var API = APIS[0], apiOk = '';
+  var NET_ERR = 'לא הצלחנו להתחבר';
+  function api(path, body, method) {
+    var o = { method: method || (body ? 'POST' : 'GET'), headers: {} };
     if (body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
-    return fetch(API + path, o).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ('שגיאה ' + r.status)); return j; });
-    });
+    // שליחה (POST) אחרי שכבר ידוע איזה שרת עונה – רק אליו, כדי לא לרשום תשובה פעמיים
+    var list = apiOk ? (o.method !== 'GET' ? [apiOk] : [apiOk].concat(APIS.filter(function (b) { return b !== apiOk; }))) : APIS.slice();
+    function at(i) {
+      var base = list[i], ctl = window.AbortController ? new AbortController() : null, tm = 0, oo = Object.assign({}, o);
+      if (ctl) { oo.signal = ctl.signal; tm = setTimeout(function () { ctl.abort(); }, 9000); }
+      return fetch(base + path, oo).then(function (r) {
+        if (!/json/.test(r.headers.get('Content-Type') || '')) throw new Error('net');
+        return r.json().then(function (j) {
+          clearTimeout(tm); apiOk = API = base;
+          if (!r.ok) { var e = new Error(j.error || ('שגיאה ' + r.status)); e.api = 1; throw e; }
+          return j;
+        }, function () { throw new Error('net'); });
+      }).catch(function (x) {
+        clearTimeout(tm);
+        if (x && x.api) throw x;
+        if (i + 1 < list.length) return at(i + 1);
+        var e = new Error(NET_ERR); e.net = 1; throw e;
+      });
+    }
+    return at(0);
   }
   function copy(text, btn) {
     var done = function () { if (!btn) return; var o = btn.innerHTML; btn.textContent = 'הועתק ✓'; setTimeout(function () { btn.innerHTML = o; }, 1800); };
@@ -83,7 +104,7 @@
     var gcode = (q.get('g') || '').replace(/[^a-z0-9]/g, '').slice(0, 10), gname = (q.get('n') || '').slice(0, 60);
     if (!eid) { $('#ga-missing').hidden = false; return; }
     api('/ev/' + eid).then(function (j) { show(j); }, function (x) {
-      if (/לא נמצא|404/.test(x.message)) $('#ga-missing').hidden = false; else $('#ga-down').hidden = false;
+      if (!x.net && /לא נמצא|404/.test(x.message)) $('#ga-missing').hidden = false; else { $('#ga-down').hidden = false; used('down'); }
     });
     function show(j) {
       var d = j.d || {}, f = $('#ga-form'), done = $('#ga-done'), KEY = 'eruim-ishur-' + eid + (gcode ? '-' + gcode : ''), mine = null;
@@ -122,7 +143,7 @@
           mine = { aid: r.aid, n: body.n, c: +body.c, ok: body.ok, note: body.note };
           try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (x) {}
           showDone(mine); used('answer', { ok: body.ok, personal: gcode ? 1 : 0 });
-        }, function (x) { err.textContent = x.message || 'לא הצלחנו לשלוח. נסו שוב.'; err.hidden = false; }).then(function () { btn.disabled = false; btn.textContent = 'שליחת התשובה'; });
+        }, function (x) { err.textContent = x.net ? 'לא הצלחנו להתחבר לשרת האישורים. נסו שוב, או אשרו לבעלי השמחה בהודעה.' : (x.message || 'לא הצלחנו לשלוח. נסו שוב.'); err.hidden = false; }).then(function () { btn.disabled = false; btn.textContent = 'שליחת התשובה'; });
       });
       $('#ga-box').hidden = false;
     }
@@ -459,7 +480,8 @@
     if (ids.length) { st.cur = ids[0]; openEv(); } else newForm();
   }
   // השרת לא זמין (חסום ברשת, או נפל): מסתירים את הטופס ומציעים את הרשימה הפשוטה
-  fetch(API + '/ev/ping00').then(function (r) { if (!/json/.test(r.headers.get('Content-Type') || '')) throw 0; }).catch(function () {
+  api('/ev/ping00').catch(function (x) {
+    if (!x.net) return;
     $('#ish-off').hidden = false;
     if (!Object.keys(st.evs).length) form.hidden = true;
   });
