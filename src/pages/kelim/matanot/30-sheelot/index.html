@@ -11,20 +11,32 @@
  "foot": "<script src=\"/assets/matanot-30.js\" defer></script>"
 } -->
 <div class="m30">
-<h1>30 שאלות לפגישה ראשונה – מתנה להדפסה</h1>
-<p class="mt-sub">מתנה מ"מיזם הכלים של גילעד רחמים". בחינם, בלי הגבלה, בלי פרסומות.</p>
+<style>
+.m30 .m30-free{display:inline-block;background:#e11d48;color:#fff;font-weight:800;border-radius:999px;padding:3px 14px;font-size:1rem;margin:.2rem 0 0}
+.m30 h1{font-size:1.75rem}
+.m30 .mt-sub{color:var(--ink);font-size:1.02rem}
+.m30 .mt-form input[type=text]{min-height:50px;font-size:1.05rem}
+.m30 .mt-form input::placeholder{color:#b9cbc7;opacity:1}
+.m30 .mt-big{min-height:60px;font-size:1.25rem}
+.m30 .m30-kesher{background:#0e1a19;border:2px solid #e11d48;border-radius:14px;padding:12px;margin:.9rem 0 .2rem}
+.m30 .m30-kesher h3{margin:0 0 .25rem;font-size:1.1rem}
+</style>
+<p class="m30-free">🎁 מתנה · בחינם!</p>
+<h1 id="m30-h1">30 שאלות לפגישה ראשונה – שלא ייגמר על מה לדבר</h1>
+<p class="mt-sub" id="m30-sub">ממלאים שורה אחת, והרשימה נפתחת מיד על המסך. להדפסה או לשמירה בטלפון.</p>
 <section id="form-sec" aria-label="קבלת 30 השאלות">
 <form class="mt-form" id="form" novalidate>
 <div class="mt-hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" id="m30-honey" tabindex="-1" autocomplete="off"></label></div>
-<label class="f" for="m30-name">שם פרטי <input type="text" id="m30-name" autocomplete="given-name" required aria-required="true"></label>
-<label class="f" for="m30-contact">טלפון או מייל <input type="text" id="m30-contact" autocomplete="email" inputmode="email" dir="ltr" style="text-align:right" required aria-required="true"></label>
+<input type="text" id="m30-name" autocomplete="given-name" placeholder="שם פרטי" aria-label="שם פרטי" required aria-required="true">
+<input type="text" id="m30-contact" autocomplete="tel" inputmode="email" placeholder="טלפון או מייל" aria-label="טלפון או מייל" required aria-required="true">
 <label class="agree" for="m30-agree"><input type="checkbox" id="m30-agree" aria-required="true"><span>מסכים/ה לקבל מ"מיזם הכלים של גילעד רחמים" עדכונים ומתנות נוספות, כולל כלים לשידוכים. הסרה בהודעה אחת. <a href="/kelim/pratiut/">מה נשמר</a></span></label>
 <p class="mt-err" id="m30-err" role="alert"></p>
-<button class="mt-btn mt-gold mt-big" type="submit" id="m30-go">שלחו לי את 30 השאלות</button>
+<button class="mt-btn mt-gold mt-big" type="submit" id="m30-go">לקבל את 30 השאלות עכשיו</button>
+<p class="mt-micro">נפתח מיד על המסך. בלי תשלום ובלי כרטיס אשראי.</p>
 </form>
-<p class="mt-or">מעדיפים בווטסאפ? כתבו לי ותקבלו את 30 השאלות + מתנה נוספת</p>
-<a class="mt-btn mt-green" id="m30-wa2" rel="noopener" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%2030%20%D7%94%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9C%D7%A4%D7%92%D7%99%D7%A9%D7%94%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%94%20%D7%95%D7%9E%D7%AA%D7%A0%D7%94%20%D7%A0%D7%95%D7%A1%D7%A4%D7%AA">לכתוב לי בווטסאפ</a>
-<p class="mt-trust">מיזם חסד, בלי כוונת רווח · בחינם ובלי פרסומות</p>
+<p class="mt-or">או בלחיצה אחת בווטסאפ, עם מתנה נוספת:</p>
+<a class="mt-btn mt-green" id="m30-wa2" rel="noopener" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%2030%20%D7%94%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9C%D7%A4%D7%92%D7%99%D7%A9%D7%94%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%94%20%D7%95%D7%9E%D7%AA%D7%A0%D7%94%20%D7%A0%D7%95%D7%A1%D7%A4%D7%AA">לקבל את 30 השאלות בווטסאפ</a>
+<p class="mt-trust">מיזם חסד, בלי כוונת רווח · בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות</p>
 </section>
 
 <section id="gift" hidden tabindex="-1" aria-labelledby="gift-h">
@@ -37,25 +49,23 @@
 <a class="mt-btn mt-green" id="m30-wa" rel="noopener" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%A7%D7%99%D7%91%D7%9C%D7%AA%D7%99%20%D7%90%D7%AA%2030%20%D7%94%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9C%D7%A4%D7%92%D7%99%D7%A9%D7%94%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%94%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%9E%D7%AA%D7%A0%D7%94%20%D7%A0%D7%95%D7%A1%D7%A4%D7%AA">מתנה נוספת בווטסאפ</a>
 </div>
 <p class="hint no-print">הכפתור פותח הודעה מוכנה, ואתם שולחים אותה בעצמכם. גילעד עונה אישית.</p>
+<div class="m30-kesher no-print">
+<h3>מחפשים קשר רציני שמוביל לחתונה?</h3>
+<p>"קשר לחיים" הוא אתר השידוכים של המיזם, בחינם. המאגר בהקמה, ומי שמצטרף עכשיו לרשימת הפתיחה נכנס ראשון.</p>
+<a class="mt-btn mt-gold" id="m30-kesher" href="/kelim/shiduchim/?utm_source=matana30&amp;utm_medium=gift&amp;utm_campaign=sheelot_gift#join">להצטרף לרשימת הפתיחה</a>
+</div>
 </section>
 
 
 <section aria-labelledby="ex-h">
 <h2 id="ex-h">הצצה: 5 מתוך ה-30</h2>
 <ol class="ex"><li>מה עשה לך טוב השבוע?</li><li>איך נראה אצלך יום רגיל?</li><li>מה מצחיק אותך באמת?</li><li>איזו מסורת מהבית חשוב לך לשמור?</li><li>מה היית רוצה שאדע עליך ולא שאלתי?</li></ol>
-<a class="mt-btn mt-gold" href="#form">לקבלת כל 30 השאלות</a>
-</section>
-
-<section aria-labelledby="why-h">
-<h2 id="why-h">למה שאלות עוזרות בפגישה ראשונה</h2>
-<p>בפגישה ראשונה כמעט כולם מתרגשים. שתיקה קטנה נראית ארוכה, ומי שמנסה למלא אותה לפעמים מדבר יותר מדי על דברים שטחיים. שאלה טובה פותחת שיחה אחרת: היא מזמינה את האדם שמולך לספר משהו אמיתי, ואת עצמך להקשיב.</p>
-<p>הרשימה בנויה בהדרגה. הראשונות קלות ויומיומיות: מה עשה טוב השבוע, איך נראה יום רגיל, מה מצחיק. אחר כך באות שאלות על משפחה, על מסורת, על בית ועל כסף, ובסוף שאלות על חלומות ועל מה שחשוב באמת.</p>
+<a class="mt-btn mt-gold" href="#form">לקבל את כל ה-30 עכשיו</a>
 </section>
 
 <section aria-labelledby="how-h">
 <h2 id="how-h">איך משתמשים ב-30 השאלות</h2>
-<p>לא שואלים את כולן. בוחרים שתיים או שלוש שמתאימות לרגע, שואלים, ואז מקשיבים באמת: בלי לתכנן את התשובה הבאה, ובלי לנצח בשיחה. אם התשובה מעניינת, ממשיכים עליה עם "ספר/י לי עוד".</p>
-<p>אפשר להדפיס את הרשימה ולהשאיר אותה בבית, או לשמור אותה כתמונה בטלפון ולהציץ בה לפני שיוצאים. אם יש שאלה שלא נוחה לכם, מדלגים עליה. הרשימה שלכם.</p>
+<p>לא שואלים את כולן. בוחרים שתיים או שלוש שמתאימות לרגע, שואלים, ואז מקשיבים באמת. שאלה שלא נוחה לכם, מדלגים עליה.</p>
 </section>
 
 <section aria-labelledby="who-h">
