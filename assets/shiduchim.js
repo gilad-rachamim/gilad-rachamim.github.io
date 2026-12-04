@@ -84,6 +84,8 @@
       var b = e.target.closest('[data-g] button'); if (!b) return;
       Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     });
+    // מילוי מראש של המייל למי שהגיע מדף המתנה "30 שאלות" (4.12.2026)
+    try { var pm = get('sh-prefill'); if (pm && !form.elements.email.value) form.elements.email.value = pm; } catch (e) {}
     // מילוי מראש מהכרטיס שכבר נבנה בטלפון
     try {
       var k = JSON.parse(get('sh-kartis') || 'null');
@@ -105,7 +107,7 @@
         btn.disabled = false;
         if (j.error) { say(msg, ERR[j.error] || 'לא הצלחנו לשמור כרגע. נסו שוב בעוד כמה דקות.', true); return; }
         if (j.exists) { say(msg, 'המייל הזה כבר ברשימה. האזור האישי נפתח בטלפון שבו נרשמתם, או בקישור האישי ששמרתם.'); return; }
-        set('sh-me', j.token); used('join'); say(msg, ''); counter(); showMe(true);
+        set('sh-me', j.token); used('join'); set('sh-prefill', ''); try { if (window.gtag) gtag('event', 'sh_join', { src: get('sh-src') }); if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'kesher_lachaim_join' }); } catch (e2) {} say(msg, ''); counter(); showMe(true);
       }).catch(function () { btn.disabled = false; say(msg, 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.', true); });
     });
   }

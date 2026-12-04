@@ -53,6 +53,8 @@
       ga('lead', { page: 'matanot_30', campaign: q.get('utm_campaign') || '', content: q.get('utm_content') || '' });
       fb('Lead', { content_name: 'matanot_30_sheelot' });
       try { localStorage.setItem('m30_done', '1'); } catch (x) {}
+      // מילוי מראש של המייל בטופס רשימת הפתיחה של קשר לחיים (נשאר במכשיר בלבד, לא בכתובת)
+      try { if (mail) localStorage.setItem('sh-prefill', mail); } catch (x) {}
       showGift(true);
     };
     fetch(ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true }).then(done, function () {
