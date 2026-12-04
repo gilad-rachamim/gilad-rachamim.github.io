@@ -507,7 +507,7 @@ function waFirst_(name) {
 }
 // פנייה ראשונה לליד ממתנה (30.11.2026): בלי קישור, רק שואלים אם המייל הגיע
 var GIFT_WA = { 'roe': 'המתנות לרואי חשבון', 'orchei-din': 'המתנות לעורכי דין', 'esek': 'המתנות לבעלי עסקים',
-  'mohel-kurs': 'מפת הדרך "איך נהיים מוהל"', 'claude': '12 הפרומפטים ל-Claude', 'kelim': '10 הכלים החינמיים', 'parasha': 'ערכת שולחן השבת' };
+  'mohel-kurs': 'מפת הדרך "איך נהיים מוהל"', 'claude': '12 הפרומפטים ל-Claude', 'kelim': '10 הכלים החינמיים', 'parasha': 'ערכת שולחן השבת', 'sheelot': '30 השאלות לפגישה ראשונה' };
 function waGiftFirst_(name, slug) {
   return 'שלום' + waFirst_(name) + 'כאן גילעד מהכלים של גילעד רחמים 🙂\n' +
     'השארת פרטים לקבלת ' + (GIFT_WA[slug] || 'המתנה') + '. המייל הגיע אליך? לפעמים זה נופל לספאם.\n' +
@@ -515,7 +515,7 @@ function waGiftFirst_(name, slug) {
 }
 // ההודעה השנייה, אחרי שענו: קישור ישיר ומשפט על הסטטוס (מופיע במייל לגילעד להעתקה)
 function waGiftNext_(slug) {
-  var path = slug === 'parasha' ? '/matana/parasha/' : slug === 'kelim' ? '/kelim/' : slug === 'claude' ? '/claude-kvutza/' : slug === 'esek' ? '/esek/' :
+  var path = slug === 'parasha' ? '/matana/parasha/' : slug === 'sheelot' ? '/kelim/matanot/30-sheelot/' : slug === 'kelim' ? '/kelim/' : slug === 'claude' ? '/claude-kvutza/' : slug === 'esek' ? '/esek/' :
     MATANA[slug] && MATANA[slug].gifts[0] ? MATANA[slug].gifts[0][1] : '/kelim/';
   return CFG.SITE + path + '?utm_source=whatsapp&utm_medium=pniya\n' +
     'אם תרצה לראות טיפים בסטטוס, שמור את המספר שלי';
@@ -589,7 +589,7 @@ function contactKeys_() {
   return keys;
 }
 // התיאור שאחרי השם באנשי הקשר: מי הליד ומאיפה הגיע
-var CONTACT_TAGS = { 'roe': 'רו"ח', 'orchei-din': 'עו"ד', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים', 'parasha': 'פרשת שבוע' };
+var CONTACT_TAGS = { 'roe': 'רו"ח', 'orchei-din': 'עו"ד', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים', 'parasha': 'פרשת שבוע', 'sheelot': 'שאלות לפגישה' };
 function leadTag_(src) {
   var s = String(src || '').trim();
   if (isGift_(s)) return ' ליד מתנה ' + (CONTACT_TAGS[giftSlug_(s)] || giftSlug_(s));
@@ -749,6 +749,7 @@ var GIFT_HEAD = {
 };
 function sendGiftEmail(name, email, token, consent, slug) {
   if (slug === PARASHA_SLUG) { sendParashaGift_(name, email, token, consent); return; }
+  if (slug === SHEELOT_SLUG) { sendSheelotGift_(name, email, token, consent); return; }
   var m = MATANA[slug], h = GIFT_HEAD[slug];
   if (!m || !h) { log('מתנה: דף לא מוכר ' + slug); return; }
   var inner = gHello(name) + ',<br><br>תודה שביקשתם. ' + h[1] + '<br><br>';
@@ -945,6 +946,7 @@ function waBlock_(slug, step, name) {
 }
 // [נושא, גוף, תצוגה מקדימה] לשלב D בסדרה היומית
 function dailyMail_(slug, step, name) {
+  if (slug === SHEELOT_SLUG) return sheelotMail_(DAILY_STEPS.indexOf(step) + 1);   // סדרה קצרה משלו, בלי בלוקי ווטסאפ ומקור
   var plan = DAILY.plan[slug], it = plan && plan[DAILY_STEPS.indexOf(step)], m;
   if (!it) return null;
   if (it[0] === 'tut') m = tutMail(slug, it[1], true);
@@ -966,6 +968,38 @@ function originBlock_(slug, short) {
     'למילה טובה, שלחו לי ווטסאפ. זה מחזק אותי יותר ממה שנדמה לכם.<br>' +
     gBtn('https://wa.me/' + CFG.WA_INTL + '?text=' + encodeURIComponent(praise), '💚 לשלוח לגילעד מילה טובה', true) +
     '</div>';
+}
+// ---------- דף "30 שאלות לפגישה ראשונה" (sheelot): מייל מיידי + 4 מיילים, ואז הסדרה נגמרת ----------
+// מקור הטופס "מתנה: sheelot" (assets/matanot-30.js). הסדרה קצרה מ-14 השלבים של שאר הדפים, ולכן seriesLen_ ו-hasSeries_ למטה.
+var SHEELOT_SLUG = 'sheelot';
+var SHEELOT_MAILS = [
+  { subj: 'מתנה נוספת: כרטיס שידוכים מעוצב', text: 'כרטיס שידוכים טוב אומר מי אתם בכמה שורות, בלי להתאמץ. הכנו כלי שבונה אותו איתכם: שאלה אחת בכל מסך, נוסחים מוכנים, ועיצוב להורדה.', label: 'לבנות כרטיס שידוכים', path: '/kelim/shiduchim/kartis/' },
+  { subj: 'מה כותבים בהודעה הראשונה? 3 נוסחים מוכנים', text: 'ההודעה הראשונה היא הרגע שהכי קל להיתקע בו. כותבים מה ראיתם בכרטיס, ומקבלים שלושה נוסחים מכבדים לבחירה.', label: 'לקבל 3 נוסחים', path: '/kelim/shiduchim/hodaa-rishona/' },
+  { subj: 'תמונה טובה לכרטיס, ישר מהטלפון', text: 'לא צריך צלם. מעלים תמונה מהטלפון, והכלי חותך סביב הפנים, מבהיר ומנקה את הרקע. התמונה נשארת אצלכם במכשיר.', label: 'לסדר תמונה לכרטיס', path: '/kelim/shiduchim/tmuna/' },
+  { subj: 'מהפגישה הראשונה ועד החופה: ליווי בחינם', text: 'שאלות לכל שלב, יומן פגישות פרטי ונוסחים מוכנים למה שבא אחר כך. זה המייל האחרון בסדרה הזאת. בהצלחה גדולה, ושנשמע בשורות טובות.', label: 'לפתוח את הליווי', path: '/kelim/shiduchim/livui/' }
+];
+function seriesLen_(slug) { return slug === SHEELOT_SLUG ? SHEELOT_MAILS.length : DAILY_STEPS.length; }
+function hasSeries_(slug) { return slug === SHEELOT_SLUG || !!(MATANA[slug] && DAILY.plan[slug]); }
+// כתובת עם utm לפני העוגן: sheelot_m0 = המייל המיידי, sheelot_m1..4 = הסדרה
+function sheelotUrl_(path, n, hash) {
+  return CFG.SITE + path + '?utm_source=mail&utm_medium=series&utm_campaign=sheelot_m' + n + (hash || '');
+}
+function sheelotJoin_(n) {
+  return '<div style="margin-top:20px;padding:14px 16px;border:2px solid #e8b94a;border-radius:12px;background:#fff9e8">' +
+    '<b style="font-size:17px">עוד לא ברשימת הפתיחה של "קשר לחיים"?</b><br>' +
+    'אתר השידוכים של "מיזם הכלים של גילעד רחמים", רק למי שמחפש/ת קשר רציני שמוביל לחתונה. בחינם. חצי דקה: מייל, גיל ואזור.<br>' +
+    gBtn(sheelotUrl_('/kelim/shiduchim/', n, '#join'), 'להצטרף לרשימת הפתיחה') + '<br>' +
+    '<span style="font-size:13px;color:#666">כבר הצטרפתם? תודה רבה, אין צורך לעשות דבר.</span></div>';
+}
+// [נושא, גוף, תצוגה מקדימה] למייל n (1-4) בסדרה; null מעבר לסוף
+function sheelotMail_(n) {
+  var t = SHEELOT_MAILS[n - 1]; if (!t) return null;
+  return [t.subj, 'שלום {שם},<br><br>' + t.text + '<br><br>' + gBtn(sheelotUrl_(t.path, n), t.label) + sheelotJoin_(n), ''];
+}
+function sendSheelotGift_(name, email, token, consent) {
+  var inner = gHello(name) + ',<br><br>הנה 30 השאלות, שמורות לך גם כאן במייל. לא שואלים את כולן: בוחרים שתיים או שלוש, שואלים, ומקשיבים באמת.<br><br>' +
+    gBtn(sheelotUrl_('/kelim/matanot/30-sheelot/', 0, '#matana'), 'לפתוח את 30 השאלות') + sheelotJoin_(0);
+  giftSend(email, '30 השאלות שלך לפגישה ראשונה 🎁', wrapGift(inner, consent === 'כן' ? unsubLink(token) : '', SHEELOT_SLUG), SHEELOT_SLUG);
 }
 // הסדרה היומית: אוספים מי שמגיע לו מייל, ממיינים (D1 לחדשים קודם, אחר כך מי שחיכה הכי הרבה), ושולחים עד התקרה
 function giftSeries_(dryRun) {
@@ -996,9 +1030,9 @@ function giftSeries_(dryRun) {
     if (seen[em] || blocked[em]) continue;
     seen[em] = 1;
     var slug = giftSlug_(r[C['מקור']]);
-    if (!MATANA[slug] || !DAILY.plan[slug] || stopped[gKey(r)]) continue;
+    if (!hasSeries_(slug) || stopped[gKey(r)]) continue;
     var idx = reached.hasOwnProperty(gKey(r)) ? reached[gKey(r)] : -1;
-    if (idx >= DAILY_STEPS.length - 1) continue;           // D14 נשלח – הסדרה הסתיימה
+    if (idx >= seriesLen_(slug) - 1) continue;             // השלב האחרון נשלח – הסדרה הסתיימה (14 לרוב הדפים, 4 ל-sheelot)
     if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;   // קודם מייל המתנה
     var signup = r[C['תאריך']] instanceof Date ? r[C['תאריך']] : now, lastSent = lastTo[em];
     if (idx === -1) {                                      // D1: יום אחרי ההרשמה, כמו G1
@@ -1022,7 +1056,7 @@ function giftSeries_(dryRun) {
       giftSend(c.r[C['מייל']], m[0], html, c.slug);
       sent.push((c.i + 1) + ':' + c.slug + ':' + step);
       dailyBump_();
-      sh.getRange(c.i + 1, C['שלב בסדרה'] + 1, 1, 2).setValues([[step, c.idx + 2 < DAILY_STEPS.length ? addDays(now, 1) : '']]);
+      sh.getRange(c.i + 1, C['שלב בסדרה'] + 1, 1, 2).setValues([[step, c.idx + 2 < seriesLen_(c.slug) ? addDays(now, 1) : '']]);
       sh.getRange(c.i + 1, C['נשלח לאחרונה'] + 1).setValue(now);
     } catch (err) { log('מתנות, שורה ' + (c.i + 1) + ': ' + err); }
   }
@@ -1395,7 +1429,7 @@ function notifyOwner(row, dup) {
 // כפתור ווטסאפ עם פנייה ראשונה לכל ליד, וקובץ אנשי קשר (vcf) לייבוא בלחיצה. לא כותב לגיליון.
 function resendGiftLeads() {
   var data = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues();
-  var tags = { 'roe': 'רואי חשבון', 'orchei-din': 'עורכי דין', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים', 'parasha': 'פרשת שבוע' };
+  var tags = { 'roe': 'רואי חשבון', 'orchei-din': 'עורכי דין', 'esek': 'עסקים', 'mohel-kurs': 'קורס מוהלים', 'claude': 'קלוד', 'kelim': 'כלים', 'parasha': 'פרשת שבוע', 'sheelot': 'שאלות לפגישה' };
   var seen = {}, cards = [], vcf = [], NL = String.fromCharCode(13, 10);
   for (var i = data.length - 1; i > 0; i--) {
     var r = data[i], source = String(r[C['מקור']]), digits = String(r[C['טלפון']]).replace(/[^0-9]/g, '');

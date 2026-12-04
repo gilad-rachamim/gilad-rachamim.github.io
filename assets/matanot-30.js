@@ -1,5 +1,5 @@
 /* דף המתנה /kelim/matanot/30-sheelot/: טופס (שם + טלפון או מייל + הסכמה), המתנה על המסך, הדפסה, שמירה כתמונה, ווטסאפ בלחיצה בלבד.
-   הלידים נשמרים בצינור הלידים הקיים (tools/leads-apps-script.gs), מקור "כלים: ..." – בלי מייל אוטומטי ובלי סדרה. */
+   הלידים נשמרים בצינור הלידים הקיים (tools/leads-apps-script.gs), מקור "מתנה: sheelot": מייל מיידי + 4 מיילים (4.12.2026). */
 (function () {
   'use strict';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec';
@@ -26,6 +26,7 @@
   }
   tagWa($('m30-wa')); tagWa($('m30-wa2'));
   try { if (localStorage.getItem('m30_done') === '1') showGift(false); } catch (e) {}
+  if (location.hash === '#matana') showGift(false);   // קישור מהמייל: ישר ל-30 השאלות, בלי הטופס
 
   var f = $('form');
   f.addEventListener('submit', function (e) {
@@ -43,7 +44,7 @@
     var b = $('m30-go'); b.disabled = true; b.textContent = 'שולח…';
     var fd = new FormData();
     fd.append('שם', name); fd.append('טלפון', tel); fd.append('email', mail);
-    fd.append('מקור', 'כלים: 30 שאלות לפגישה ראשונה');
+    fd.append('מקור', 'מתנה: sheelot');
     fd.append('עיר', '30 שאלות · ' + CONSENT_VER);
     fd.append('הסכמה למשפחת הכלים', 'כן');
     fd.append('מאשר/ת קבלת עדכונים', 'כן');
