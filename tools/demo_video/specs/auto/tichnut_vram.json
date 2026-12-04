@@ -3,7 +3,7 @@
  "auto": true,
  "page": "/kelim/tichnut/vram/",
  "name": "מחשבון VRAM – ככה זה עובד",
- "description": "סרטון קצר: מה מחשבון VRAM עושה, איך משתמשים בו, ומה כלול. בוחרים מודל שפה (Llama, Qwen, Mistral...), דיוק (FP16, 8-bit, 4-bit) ואורך הקשר, ורואים כמה GB של VRAM צריך להרצה או לאימון LoRA, ואיזה כרטי",
+ "description": "סרטון קצר: מה מחשבון VRAM עושה, איך משתמשים בו, ומה כלול. מחשבון VRAM: בוחרים מודל שפה (Llama, Qwen, Mistral...), דיוק (FP16, 8-bit, 4-bit) ואורך הקשר, ורואים כמה GB של VRAM צריך להרצה או לאימון LoR",
  "mood": "bright",
  "size": [
   540,
