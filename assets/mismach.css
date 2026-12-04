@@ -30,3 +30,4 @@
   .md-doc{position:absolute;top:0;right:0;left:0;box-shadow:none;border-radius:0;padding:0;margin:0;font-size:12pt}
   .topbar,.site-foot,.crumbs,.install-bar,.no-print{display:none!important}
 }
+.md-tw{overflow-x:auto}.md-t{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.92rem}.md-t th,.md-t td{border:1px solid #999;padding:.3rem .4rem;text-align:right;color:#111}.md-t th{background:#eee}

@@ -29,6 +29,7 @@
       else if (b.n) { n++; b._n = n; h += '<p class="md-n"><b>' + n + '.</b> ' + esc(b.n) + '</p>'; }
       else if (b.sub) h += '<p class="md-sub">' + esc(b.sub) + '</p>';
       else if (b.sig) h += '<div class="md-sig">' + b.sig.map(function (s) { return '<div><span class="md-line"></span><b>' + esc(s[0]) + '</b><span>' + esc(s[1] || '') + '</span></div>'; }).join('') + '</div>';
+      else if (b.rows) h += '<div class="md-tw"><table class="md-t"><thead><tr>' + b.rows[0].map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + b.rows.slice(1).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
       else if (b.p) h += '<p' + (b.c ? ' class="md-c"' : '') + '>' + esc(b.p) + '</p>';
     });
     out.innerHTML = h;
@@ -45,6 +46,7 @@
       else if (b.n) { n++; L.push(n + '. ' + b.n); }
       else if (b.sub) L.push('   ' + b.sub);
       else if (b.sig) L.push('', b.sig.map(function (s) { return s[0] + ': ' + BL + (s[1] ? ' (' + s[1] + ')' : ''); }).join('\n'));
+      else if (b.rows) b.rows.forEach(function (r) { L.push(r.join(' | ')); });
       else if (b.p) L.push(b.p);
     });
     return L.join('\n');
@@ -60,6 +62,7 @@
         else if (b.n) { n++; B.push({ t: n + '. ' + b.n }); }
         else if (b.sub) B.push({ t: '    ' + b.sub });
         else if (b.sig) { B.push({ t: ' ', after: 240 }); B.push({ rows: [b.sig.map(function (s) { return s[0]; }), b.sig.map(function () { return '\n\n' + BL; }), b.sig.map(function (s) { return s[1] || ''; })] }); }
+        else if (b.rows) B.push({ rows: b.rows });
         else if (b.p) B.push({ t: b.p, align: b.c ? 'center' : null });
       });
       var blob = window.kelimDocx(B, { rtl: true }), a = document.createElement('a');
