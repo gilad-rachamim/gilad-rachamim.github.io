@@ -6,6 +6,9 @@ name = "eruim-rsvp"
 main = "eruim-rsvp.js"
 compatibility_date = "2026-09-01"
 workers_dev = true
+# כתובת תחת hakelim.com (Custom Domain): ברשתות מסוננות workers.dev נחסם לפעמים.
+# workers_dev נשאר פעיל – הדף מנסה קודם את rsvp.hakelim.com ואז את הכתובת הישנה.
+routes = [{ pattern = "rsvp.hakelim.com", custom_domain = true }]
 
 [[kv_namespaces]]
 binding = "ERSVP"

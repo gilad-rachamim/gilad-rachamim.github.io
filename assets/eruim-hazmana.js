@@ -13,13 +13,36 @@
   var CREDIT = 'הזמנה כזאת בחינם: hakelim.com/kelim/eruim/hazmana';
 
   // אישורי הגעה ולוח מעקב: Worker נפרד (tools/eruim-rsvp-worker). מקומית – wrangler dev על 8788.
-  var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://eruim-rsvp.gilad4049.workers.dev';
-  var EV_STORE = 'eruim-hazmana-ev'; // {סוג: {id, tok, sig}} – האירוע ברשת, רק בטלפון של בעלי השמחה
+  // השרת: קודם rsvp.hakelim.com (עובר גם ברשתות מסוננות שחוסמות workers.dev), ואם לא עונה – הכתובת הישנה.
+  // כישלון רשת (חסימה, דף חסימה של סינון, תקיעה) עובר לכתובת הבאה; שגיאה אמיתית של השרת (JSON) לא.
+  var APIS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ['http://localhost:8788'] : ['https://rsvp.hakelim.com', 'https://eruim-rsvp.gilad4049.workers.dev'];
+  var API = APIS[0], apiOk = '';
+  var NET_ERR = 'לא הצלחנו להתחבר';
   function api(path, body, method) {
     var o = { method: method || (body ? 'POST' : 'GET'), headers: {} };
     if (body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
-    return fetch(API + path, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || ('שגיאה ' + r.status)); return j; }); });
+    // שליחה (POST) אחרי שכבר ידוע איזה שרת עונה – רק אליו, כדי לא לרשום תשובה פעמיים
+    var list = apiOk ? (o.method !== 'GET' ? [apiOk] : [apiOk].concat(APIS.filter(function (b) { return b !== apiOk; }))) : APIS.slice();
+    function at(i) {
+      var base = list[i], ctl = window.AbortController ? new AbortController() : null, tm = 0, oo = Object.assign({}, o);
+      if (ctl) { oo.signal = ctl.signal; tm = setTimeout(function () { ctl.abort(); }, 9000); }
+      return fetch(base + path, oo).then(function (r) {
+        if (!/json/.test(r.headers.get('Content-Type') || '')) throw new Error('net');
+        return r.json().then(function (j) {
+          clearTimeout(tm); apiOk = API = base;
+          if (!r.ok) { var e = new Error(j.error || ('שגיאה ' + r.status)); e.api = 1; throw e; }
+          return j;
+        }, function () { throw new Error('net'); });
+      }).catch(function (x) {
+        clearTimeout(tm);
+        if (x && x.api) throw x;
+        if (i + 1 < list.length) return at(i + 1);
+        var e = new Error(NET_ERR); e.net = 1; throw e;
+      });
+    }
+    return at(0);
   }
+  var EV_STORE = 'eruim-hazmana-ev'; // {סוג: {id, tok, sig}} – האירוע ברשת, רק בטלפון של בעלי השמחה
   var evts = {};
   try { evts = JSON.parse(localStorage.getItem(EV_STORE) || '{}') || {}; } catch (e) { evts = {}; }
   function saveEvts() { try { localStorage.setItem(EV_STORE, JSON.stringify(evts)); } catch (e) {} }
@@ -719,7 +742,7 @@
     var eid = '';
     try { eid = (new URLSearchParams(location.search).get('e') || '').replace(/[^a-z0-9]/g, ''); } catch (e) {}
     if (eid) {
-      api('/ev/' + eid).then(function (j) { showGuest(j.d, eid); }, function () { $('#eh-missing').hidden = false; });
+      api('/ev/' + eid).then(function (j) { showGuest(j.d, eid); }, function (x) { if (x.net && $('#eh-down')) $('#eh-down').hidden = false; else $('#eh-missing').hidden = false; });
       return;
     }
     var gd0 = null;
@@ -776,7 +799,7 @@
         mine = { aid: j.aid, n: body.n, c: +body.c, ok: body.ok, note: body.note };
         try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (x) {}
         showDone(mine); used('rsvp_answer', gd.k);
-      }, function (x) { err.textContent = x.message || 'לא הצלחנו לשלוח. נסו שוב.'; err.hidden = false; }).then(function () { btn.disabled = false; btn.textContent = 'שליחת התשובה'; });
+      }, function (x) { err.textContent = x.net ? 'לא הצלחנו להתחבר לשרת האישורים. נסו שוב, או אשרו לבעלי השמחה בהודעה.' : (x.message || 'לא הצלחנו לשלוח. נסו שוב.'); err.hidden = false; }).then(function () { btn.disabled = false; btn.textContent = 'שליחת התשובה'; });
     });
     box.hidden = false;
   }
@@ -1076,7 +1099,7 @@
   build();
   rsvpUi(); syncEvent();
   // השרת לא זמין (עוד לא פרוס, או חסום ברשת): מסתירים את אישורי ההגעה, וכל השאר עובד כרגיל
-  if (!evts[cur]) fetch(API + '/ev/ping00').then(function (r) { if (!/json/.test(r.headers.get('Content-Type') || '')) throw 0; }).catch(function () { $('#eh-rsvp-panel').hidden = true; });
+  if (!evts[cur]) api('/ev/ping00').catch(function (x) { if (x.net) $('#eh-rsvp-panel').hidden = true; });
   window.__eh.read = read;
   window.__eh.data = function () { return data; };
   window.__eh.setKind = function (k) { cur = k; build(); rsvpUi(); };
