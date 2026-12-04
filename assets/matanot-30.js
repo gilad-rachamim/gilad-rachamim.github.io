@@ -56,15 +56,26 @@
       showGift(true);
     };
     fetch(ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true }).then(done, function () {
-      b.disabled = false; b.textContent = 'שלחו לי את 30 השאלות';
+      b.disabled = false; b.textContent = 'לקבל את 30 השאלות עכשיו';
       er.textContent = 'השליחה לא הצליחה. בדקו את החיבור ונסו שוב.';
     });
   });
 
   $('m30-print').addEventListener('click', function () { ga('print_click', { page: 'matanot_30' }); window.print(); });
+  // 4.12.2026: לחיצת ווטסאפ מעל הקפל נספרת כליד במטא, כמו בדפי /matana/ (matana.js). אחרי הטופס – Contact, כדי לא לספור פעמיים.
   [['m30-wa', 'after_form'], ['m30-wa2', 'above_fold']].forEach(function (p) {
-    $(p[0]).addEventListener('click', function () { ga('wa_click', { page: 'matanot_30', where: p[1], campaign: q.get('utm_campaign') || '' }); fb('Contact', { content_name: 'matanot_30_sheelot' }); });
+    $(p[0]).addEventListener('click', function () {
+      ga('wa_click', { page: 'matanot_30', where: p[1], campaign: q.get('utm_campaign') || '' });
+      fb(p[1] === 'above_fold' ? 'Lead' : 'Contact', { content_name: 'matanot_30_sheelot_wa' });
+    });
   });
+  var ks = $('m30-kesher');
+  if (ks) ks.addEventListener('click', function () { ga('kesher_click', { page: 'matanot_30', campaign: q.get('utm_campaign') || '' }); });
+  // כותרת לפי המודעה: מודעות dati_* מדברות על פגישה בשידוך
+  if (/^dati/.test(q.get('utm_content') || '')) {
+    $('m30-h1').textContent = '30 שאלות לפגישה בשידוך – שלא ייגמר על מה לדבר';
+    $('m30-sub').textContent = 'מהיום־יום ועד שבת, משפחה והבית שתקימו. ממלאים שורה אחת, והרשימה נפתחת מיד על המסך.';
+  }
   $('m30-img').addEventListener('click', function () {
     ga('save_image', { page: 'matanot_30' });
     var W = 1080, pad = 70, lh = 58, c = document.createElement('canvas'), x = c.getContext('2d');
