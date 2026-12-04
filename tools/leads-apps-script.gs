@@ -1143,6 +1143,7 @@ var PARASHA_FROM = 'גילעד רחמים – מיזם הכלים';
 var PARASHA_KITS = [
   { date: '2026-12-05', name: 'וישב', pdf: 'https://hakelim.com/assets/erka/vayeshev-5787.pdf', dedication: '' },
   { date: '2026-12-12', name: 'מקץ', pdf: 'https://hakelim.com/assets/erka/miketz-5787.pdf', dedication: '' },
+  { date: '2026-12-19', name: 'ויגש', pdf: 'https://hakelim.com/assets/erka/vayigash-5787.pdf', dedication: '' },
   { date: '2026-12-26', name: 'ויחי', pdf: 'https://hakelim.com/assets/erka/vayechi-5787.pdf', dedication: '' }
 ];
 function isParasha_(src) { return isGift_(src) && giftSlug_(src) === PARASHA_SLUG; }
