@@ -45,8 +45,9 @@ def render_video(page, spec, out_dir, fps):
     info = page.evaluate("s => DV.load(s)", spec)
     # צילום של הכלי (סצנת shot): לחכות שהתמונה תיטען, אחרת יוצא מסך לבן
     page.evaluate("Promise.all([...document.images].map(i => i.decode().catch(() => null)))")
-    for img in page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)"):
-        print("WARN image missing:", img, flush=True)
+    missing = page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)")
+    if missing:  # 4.12.2026: 350 סרטונים יצאו עם מסך לבן ב"ככה זה נראה" כי הצילום חסר. בלי תמונה לא מרנדרים – הסרטון הקודם נשאר
+        raise RuntimeError("image missing: " + ", ".join(missing))
     total, cuts = info["total"], info["cuts"]
     sid = spec["id"]
     tmp = Path(tempfile.mkdtemp(prefix="dv-"))
