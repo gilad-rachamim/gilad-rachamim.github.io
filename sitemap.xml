@@ -92,7 +92,7 @@
   <url><loc>https://hakelim.com/kelim/cheshbon/doch-maam/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/cheshbon/hakzaa/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/cheshbon/hamara/fahrenheit-letzelzius/</loc><lastmod>2026-11-17</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kelim/cheshbon/hamara/inch-lesm/</loc><lastmod>2026-11-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kelim/cheshbon/hamara/inch-lesm/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/cheshbon/hamara/pound-lekilo/</loc><lastmod>2026-11-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/cheshbon/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/cheshbon/mikdamot/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
@@ -256,7 +256,8 @@
   <url><loc>https://hakelim.com/kelim/machshev/heic/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/historia/</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/ichud-pdf/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/ip/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/kartisiot/</loc><lastmod>2026-11-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/kasher/</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/kav/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
@@ -270,8 +271,9 @@
   <url><loc>https://hakelim.com/kelim/machshev/kod-bamachshev/</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/kod-imut/</loc><lastmod>2026-11-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/lens/</loc><lastmod>2026-11-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/mad-raash/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/makom-bamachshev/</loc><lastmod>2026-11-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/mehirut-internet/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/mehirut-internet/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/mi-mitkasher/chul/</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/mi-mitkasher/</loc><lastmod>2026-11-18</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/mi-mitkasher/kidomot/</loc><lastmod>2026-11-22</lastmod><priority>0.7</priority></url>
@@ -284,6 +286,7 @@
   <url><loc>https://hakelim.com/kelim/machshev/pitzul-pdf/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/ptakim/</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/sader/</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/sargel/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/sidur-mailim/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/sisma/</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/sismaot/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
