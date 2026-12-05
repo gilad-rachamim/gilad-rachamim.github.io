@@ -47,7 +47,7 @@ function load() {
     new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23', weekday: 'short' })
       .formatToParts(new Date(d.getTime())).forEach((x) => { p[x.type] = x.value; });
     const u = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[p.weekday];
-    const map = { u: String(u), H: String(Number(p.hour)), d: String(Number(p.day)), 'yyyy-MM-dd': `${p.year}-${p.month}-${p.day}`, 'd.M': `${Number(p.day)}.${Number(p.month)}`, 'dd.MM.yyyy': `${p.day}.${p.month}.${p.year}` };
+    const map = { u: String(u), H: String(Number(p.hour)), d: String(Number(p.day)), M: String(Number(p.month)), 'yyyy-MM-dd': `${p.year}-${p.month}-${p.day}`, 'd.M': `${Number(p.day)}.${Number(p.month)}`, 'dd.MM.yyyy': `${p.day}.${p.month}.${p.year}` };
     if (!(f in map)) throw new Error('unknown format ' + f);
     return map[f];
   }
@@ -137,6 +137,8 @@ test('יום חמישי: נשלח פעם אחת, מסומן, וריצת 16:00 ל
   assert(m.htmlBody.includes('?u=tok'), 'unsubscribe link');
   assert(m.htmlBody.includes('הערכה של השבוע הבא עוד לא הוקדשה') && m.htmlBody.includes('מיזם חסד, בלי כוונת רווח'));
   assert(m.htmlBody.includes('נ.ב.') && m.htmlBody.includes('מכירים משפחה'), 'first PS');
+  assert(m.htmlBody.includes('קורס חינם: מה אומרים כשהילד לא מקשיב') && m.htmlBody.includes('hadrachat-horim'), 'horut course button');
+  assert(m.htmlBody.includes('/matana/parasha/?utm_source=share&utm_medium=email&utm_campaign=parasha'), 'share line');
   eq(t.cell(row, 'שלב בסדרה'), 'K2026-12-12');
   t.at(THU16); t.ctx.dailyNurture();
   eq(t.sent().length, 1);

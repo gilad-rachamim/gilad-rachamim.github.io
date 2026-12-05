@@ -5,10 +5,12 @@ const { load } = require('./parasha_erka/test_parasha_gs.js');
 const SRC = 'מתנה: sheelot';
 const tests = [], test = (n, f) => tests.push([n, f]);
 const day = (d, h = 10) => `2026-12-${String(d).padStart(2, '0')}T${String(h).padStart(2, '0')}:00:00+02:00`;
-const JOIN = (n) => `https://hakelim.com/kelim/shiduchim/?utm_source=mail&utm_medium=series&utm_campaign=sheelot_m${n}#join`;
+const JOIN = (n) => `https://hakelim.com/kelim/matanot/30-sheelot/?utm_source=mail&utm_medium=series&utm_campaign=sheelot_m${n}#kit`;
+const KS = 'קשר לחיים: הצטרפות';
 const common = (m, n) => {
   assert(m.htmlBody.includes(JOIN(n)), 'join link m' + n);
-  assert(m.htmlBody.includes('עוד לא ברשימת הפתיחה של "קשר לחיים"?'), 'join title');
+  assert(m.htmlBody.includes('מתנה שנייה מחכה לך: מה כותבים אחרי הפגישה?'), 'join title');
+  assert(m.htmlBody.includes('ערכת הפגישה השנייה'), 'second gift promised');
   assert(m.htmlBody.includes('כבר הצטרפתם? תודה רבה, אין צורך לעשות דבר.'), 'join small line');
   assert(m.htmlBody.includes('?u='), 'unsubscribe link');
   assert(!/^פרסומת/.test(m.subject), 'no ad label');
@@ -63,6 +65,61 @@ test('דף קיים (kelim): שלבים 1 ו-14 כמו קודם, והסדרה נ
   assert(!c.hasSeries_('לא-קיים'));
   t.at(day(8)); t.add({ 'מקור': 'מתנה: kelim', 'מייל': 'k@x.test' });
   assert.deepStrictEqual(Array.from(c.giftSeries_(true)), ['2:kelim:D1']);
+});
+
+test('הצטרפות לקשר לחיים: מייל המתנה השנייה בגרסת אישה, קישור אישי, סימון, ושורת תודה בסדרה', () => {
+  const t = load(); t.at(day(7));
+  t.ctx.doPost({ parameter: { 'שם': 'נועה', 'email': 'n@x.test', 'מקור': SRC, 'מאשר/ת קבלת עדכונים': 'כן' } }); t.clear();
+  assert.strictEqual(t.ctx.doPost({ parameter: { 'email': 'N@x.test', 'מקור': KS, 'מגדר': 'f', 'קוד': 'AbC123xyz789<b>' } }).getContent(), 'ok');
+  assert.strictEqual(t.sent().length, 1);
+  const m = t.sent()[0];
+  assert.strictEqual(m.subject, 'המתנה השנייה שלך: מה כותבים אחרי הפגישה');
+  assert(m.htmlBody.includes('שלום נועה'), 'name from sheet');
+  assert(m.htmlBody.includes('אני עדיין חושבת על הצחוק'), 'female version');
+  assert(!m.htmlBody.includes('[['), 'no raw tokens');
+  assert(m.htmlBody.includes('https://hakelim.com/kelim/shiduchim/#me=AbC123xyz789b'), 'personal link, cleaned');
+  assert.strictEqual((m.htmlBody.match(/<li>/g) || []).length, 20, '20 ideas');
+  assert(!/(^|[ >"])ה?רב([ <.,])|סגולה/.test(m.htmlBody.replace(/https?:\/\/\S+/g, '')), 'no forbidden words');
+  assert(t.cell(2, 'הערות').includes('הצטרף/ה לקשר לחיים'), 'gift row marked');
+  assert.strictEqual(t.cell(3, 'מקור'), KS);
+  assert(!JSON.stringify(t.world.sheets).includes('AbC123'), 'token not stored');
+  t.clear(); t.at(day(8)); t.ctx.dailyNurture();
+  assert.strictEqual(t.sent().length, 1, 'series continues');
+  assert(t.sent()[0].htmlBody.includes('תודה שהצטרפת לרשימת הפתיחה'), 'thank-you line');
+  assert(!t.sent()[0].htmlBody.includes('#kit'), 'no join block for joined');
+});
+
+test('הצטרפות: גרסת גבר, בלי קוד (כבר ברשימה) – בלי קישור אישי; מייל לא תקין נדחה', () => {
+  const t = load(); t.at(day(7));
+  t.ctx.doPost({ parameter: { 'email': 'm@x.test', 'מקור': KS, 'מגדר': 'm', 'קוד': '' } });
+  const m = t.sent()[0];
+  assert(m.htmlBody.includes('אני עדיין חושב על הצחוק'));
+  assert(!m.htmlBody.includes('#me='));
+  assert.strictEqual(t.ctx.doPost({ parameter: { 'email': 'bad', 'מקור': KS } }).getContent(), 'missing');
+});
+
+test('תוכן המתנה השנייה זהה בדף ובמייל', () => {
+  const fs = require('fs'), path = require('path');
+  const js = fs.readFileSync(path.join(__dirname, '..', 'assets', 'matanot-30.js'), 'utf8');
+  const t = load();
+  const grab = (n) => JSON.parse(js.match(new RegExp('var ' + n + ' = (\\[.*?\\]);'))[1]);
+  assert.deepStrictEqual(grab('KIT_MSGS'), JSON.parse(JSON.stringify(t.ctx.KIT_MSGS)));
+  assert.deepStrictEqual(grab('KIT_IDEAS'), JSON.parse(JSON.stringify(t.ctx.KIT_IDEAS)));
+  assert.strictEqual(t.ctx.KIT_MSGS.length, 10); assert.strictEqual(t.ctx.KIT_IDEAS.length, 20);
+});
+
+test('פנייה ראשונה בווטסאפ: בלי מייל – קישור ישיר (go/kesher), עם מייל – שאלת "המייל הגיע?"', () => {
+  const t = load();
+  const noMail = t.ctx.waGiftFirst_('מיכל', 'sheelot', '');
+  assert(noMail.includes('https://hakelim.com/go/kesher'), 'direct kesher link');
+  assert(!noMail.includes('המייל הגיע'), 'no mail question');
+  assert(noMail.includes('שמור את המספר שלי'), 'save-contact line');
+  const withMail = t.ctx.waGiftFirst_('מיכל', 'sheelot', 'a@x.test');
+  assert(withMail.includes('המייל הגיע'), 'mail question kept');
+  assert(!withMail.includes('http'), 'no link with mail');
+  const other = t.ctx.waGiftFirst_('', 'parasha', undefined);
+  assert(other.includes('https://hakelim.com/matana/parasha/?utm_source=whatsapp&utm_medium=pniya1'), 'parasha direct link');
+  assert.strictEqual(t.ctx.waGiftNext_('sheelot').split('\n')[0], 'https://hakelim.com/kelim/matanot/30-sheelot/?utm_source=whatsapp&utm_medium=pniya');
 });
 
 let fail = 0;

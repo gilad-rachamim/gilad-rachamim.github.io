@@ -72,8 +72,107 @@
       fb(p[1] === 'above_fold' ? 'Lead' : 'Contact', { content_name: 'matanot_30_sheelot_wa' });
     });
   });
-  var ks = $('m30-kesher');
-  if (ks) ks.addEventListener('click', function () { ga('kesher_click', { page: 'matanot_30', campaign: q.get('utm_campaign') || '' }); });
+  // ---------- 5.12.2026: הצטרפות ל"קשר לחיים" בתוך הדף, והמתנה השנייה (מה כותבים אחרי הפגישה) ----------
+  // שרת: tools/shiduchim-worker (כמו assets/shiduchim.js). המייל עם המתנה: צינור הלידים, מקור "קשר לחיים: הצטרפות".
+  var API = 'https://shiduchim.gilad4049.workers.dev';
+  var KESHER_SRC = 'קשר לחיים: הצטרפות';
+  var KIT_MSGS = [["נהניתי, אשמח להמשיך", "היי, רציתי להגיד תודה על הערב. היה לי ממש נעים לדבר איתך, ואשמח להיפגש שוב. מה דעתך?"], ["נהניתי, אשמח להמשיך", "נהניתי מאוד מהשיחה שלנו, במיוחד כשסיפרת על ___. אשמח להמשיך מאיפה שעצרנו. מתי נוח לך השבוע?"], ["נהניתי, אשמח להמשיך", "ערב טוב 🙂 אני עדיין [[חושב/חושבת]] על הצחוק שלנו על ___. אשמח לפגישה נוספת, אם גם [[את רוצה/אתה רוצה]]."], ["נהניתי, אשמח להמשיך", "תודה על הפגישה. הרגשתי שאפשר לדבר איתך בפשטות, וזה לא מובן מאליו. אשמח להכיר אותך יותר."], ["[[צריך/צריכה]] עוד פגישה כדי לדעת", "היה לי נעים איתך. אני עוד לא [[יודע/יודעת]] להגיד בדיוק מה אני [[מרגיש/מרגישה]], ואשמח לעוד פגישה כדי להכיר באמת. מתאים לך?"], ["[[צריך/צריכה]] עוד פגישה כדי לדעת", "בשבילי פגישה אחת זה מוקדם מדי לדעת. היה טוב, ואשמח לנסות עוד פעם, אולי במקום רגוע יותר. מה דעתך?"], ["לא מתאים, בכבוד ובחום", "תודה רבה על הערב ועל הפתיחות. חשבתי על זה בכנות, ואני [[מרגיש/מרגישה]] שזה לא הכיוון בשבילי. [[מאחל/מאחלת]] לך מכל הלב למצוא את [[מי שמתאימה/מי שמתאים]] לך."], ["לא מתאים, בכבוד ובחום", "היה נעים להכיר אותך. אני לא [[מרגיש/מרגישה]] שיש בינינו את החיבור שאני [[מחפש/מחפשת]], ורציתי להגיד לך את זה ישר ובכבוד. בהצלחה גדולה."], ["לא מתאים, בכבוד ובחום", "תודה על הזמן ועל השיחה הטובה. אחרי מחשבה, אני לא [[חושב/חושבת]] שנמשיך. [[את אישה מיוחדת/אתה אדם מיוחד]], ואני [[בטוח/בטוחה]] שהזיווג שלך בדרך."], ["כשקיבלת \"לא\"", "תודה שכתבת לי ישר, אני [[מעריך/מעריכה]] את זה. היה לי נעים להכיר אותך, ואני [[מאחל/מאחלת]] לך כל טוב ובשורות טובות."]];
+  var KIT_IDEAS = ["הליכה בטיילת או בפארק, עם קפה ביד", "ארוחת בוקר במקום שקט", "סיור בשכונה ישנה או בשוק", "מוזיאון קטן, ואחר כך שיחה על מה שכל אחד אהב", "פיקניק קטן עם משהו שהכנתם בעצמכם", "תצפית על השקיעה", "סדנה קצרה יחד: קרמיקה, בישול או אפייה", "חנות ספרים, וכל אחד בוחר ספר בשביל השני", "מסלול טבע קל עם מים", "גלידה וטיול ערב", "משחק קופסה בבית קפה", "סיור אוכל: שלוש עצירות קטנות", "קטיף עצמי בחווה, בעונה המתאימה", "גן בוטני או גן חיות", "התנדבות קצרה יחד, למשל חלוקת מזון", "הרצאה או שיעור פתוח בנושא שמעניין את שניכם", "נסיעה ברכבת לעיר אחרת, לשעתיים", "סירת פדלים או קיאק", "ערב של שאלות עומק: בוחרים שלוש שלא הספקתם בפעם הקודמת", "מקום שחשוב לאחד מכם, והסיפור שמאחוריו"];
+  var KERR = { gender: 'בחרו: גבר או אישה.', age: 'ההצטרפות מגיל 18.', area: 'בחרו אזור.', email: 'כתובת המייל לא נראית תקינה.',
+    agree: 'צריך לסמן את תיבת האישור כדי להצטרף.', limit: 'נרשמו הרבה מאותה רשת היום. נסו שוב מחר.' };
+  function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function kitG(t, g) { return t.replace(/\[\[([^\/\]]*)\/([^\]]*)\]\]/g, function (_, m, w) { return g === 'f' ? w : m; }); }
+  function copyText(t, b) {
+    var ok = function () { b.textContent = 'הועתק ✓'; setTimeout(function () { b.textContent = 'להעתיק'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { oldCopy(t); ok(); });
+    else { oldCopy(t); ok(); }
+    ga('kit_copy', { page: 'matanot_30' });
+  }
+  function oldCopy(t) { var x = el('textarea'); x.value = t; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); } catch (e) {} x.remove(); }
+  function showKit(g, token, note, focus) {
+    var box = $('m30-msgs'), grp = '';
+    box.textContent = '';
+    KIT_MSGS.forEach(function (m) {
+      var h = kitG(m[0], g), t = kitG(m[1], g), card = el('div', 'm30-msg'), b = el('button', 'mt-btn mt-ghost', 'להעתיק');
+      if (h !== grp) { grp = h; box.appendChild(el('h4', '', h)); }
+      b.type = 'button'; b.setAttribute('aria-label', 'להעתיק את ההודעה');
+      b.addEventListener('click', function () { copyText(t, b); });
+      card.appendChild(el('p', '', t)); card.appendChild(b); box.appendChild(card);
+    });
+    var ol = $('m30-ideas');
+    if (!ol.children.length) KIT_IDEAS.forEach(function (t) { ol.appendChild(el('li', '', t)); });
+    $('m30-kit-ok').textContent = note || '';
+    if (token) { $('m30-me').href = '/kelim/shiduchim/#me=' + token; $('m30-melink').hidden = false; }
+    $('m30-kesher-box').hidden = true;
+    $('m30-kit').hidden = false;
+    if (focus) { $('m30-kit').scrollIntoView(); $('m30-kit').focus({ preventScroll: true }); }
+  }
+  var kf = $('m30-kform'), kopen = $('m30-kesher');
+  function kPressed(gr) { var b = kf.querySelector('[data-g="' + gr + '"] [aria-pressed="true"]'); return b ? b.value : ''; }
+  function openK(scroll) {
+    kf.hidden = false; kopen.hidden = true; kopen.setAttribute('aria-expanded', 'true');
+    if (scroll) $('m30-kesher-box').scrollIntoView();
+    kf.querySelector('[data-g="gender"] button').focus({ preventScroll: !!scroll });
+  }
+  kopen.addEventListener('click', function () { ga('kesher_click', { page: 'matanot_30', campaign: q.get('utm_campaign') || '' }); openK(false); });
+  kf.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-g] button'); if (!b) return;
+    Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  });
+  function mailField(show) { $('m30-mailf').hidden = !show; $('m30-mailto').hidden = show; }
+  (function () { var pm = lsGet('sh-prefill'); if (pm) { $('m30-mail').value = pm; $('m30-mailv').textContent = pm; mailField(false); } })();
+  $('m30-mailch').addEventListener('click', function () { mailField(true); $('m30-mail').focus(); });
+  // המייל עם המתנה (והקישור האישי) – דרך צינור הלידים. לא עוצר את המסך אם נכשל
+  function kitMail(email, g, token) {
+    var fd = new FormData();
+    fd.append('email', email); fd.append('מקור', KESHER_SRC); fd.append('מגדר', g); fd.append('קוד', token || '');
+    fd.append('_page', location.pathname);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { fd.append(k, q.get(k) || ''); });
+    try { fetch(ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  kf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var er = $('m30-kerr'), btn = $('m30-kgo');
+    var d = { email: $('m30-mail').value.trim().toLowerCase(), gender: kPressed('gender'), age: parseInt($('m30-age').value, 10), area: $('m30-area').value,
+      shabbat: kPressed('shabbat'), status: 'free', agree: $('m30-kagree').checked, ref: lsGet('sh-ref'), src: 'matana30|sheelot_inline' };
+    var bad = !d.gender ? 'gender' : !(d.age >= 18 && d.age <= 99) ? 'age' : !d.area ? 'area' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) ? 'email' : !d.agree ? 'agree' : '';
+    if (bad) {
+      er.textContent = KERR[bad];
+      if (bad === 'email') { mailField(true); $('m30-mail').focus(); }
+      else if (bad === 'age') $('m30-age').focus(); else if (bad === 'area') $('m30-area').focus(); else if (bad === 'agree') $('m30-kagree').focus();
+      else kf.querySelector('[data-g="gender"] button').focus();
+      return;
+    }
+    er.textContent = ''; btn.disabled = true; btn.textContent = 'שומר…';
+    fetch(API + '/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        btn.disabled = false; btn.textContent = 'להצטרף ולקבל את המתנה';
+        if (!j || j.error) { er.textContent = KERR[j && j.error] || 'לא הצלחנו לשמור כרגע. נסו שוב בעוד כמה דקות.'; return; }
+        lsSet('m30-kg', d.gender); lsSet('sh-prefill', '');
+        if (j.token) {
+          lsSet('sh-me', j.token);
+          ga('sh_join', { src: d.src });
+          fb('CompleteRegistration', { content_name: 'kesher_lachaim_join' });
+        } else ga('sh_join_exists', { src: d.src });
+        kitMail(d.email, d.gender, j.token);
+        showKit(d.gender, j.token, j.token ? 'נרשמת לרשימת הפתיחה של "קשר לחיים" 💛 המתנה כאן, ועותק שלה בדרך למייל שלך.'
+          : 'המייל הזה כבר ברשימת הפתיחה 💛 הנה המתנה, ועותק שלה בדרך למייל שלך.', true);
+      }, function () { btn.disabled = false; btn.textContent = 'להצטרף ולקבל את המתנה'; er.textContent = 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.'; });
+  });
+  // מי שכבר ברשימה (בטלפון הזה): המתנה מוכנה בלי טופס. מגדר מהמכשיר, ואם אין – מהשרת
+  (function () {
+    var t = lsGet('sh-me');
+    if (t) {
+      var g = lsGet('m30-kg');
+      if (g) showKit(g, t, 'כבר ברשימת הפתיחה 💛 הנה המתנה השנייה שלך.', false);
+      else fetch(API + '/me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: t }) })
+        .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) { lsSet('m30-kg', j.gender); showKit(j.gender, t, 'כבר ברשימת הפתיחה 💛 הנה המתנה השנייה שלך.', false); } }).catch(function () {});
+      if (location.hash === '#kit') { showGift(false); $('m30-kit').scrollIntoView(); }
+    } else if (location.hash === '#kit') { showGift(false); openK(true); }
+  })();
   // כותרת לפי המודעה: מודעות dati_* מדברות על פגישה בשידוך
   if (/^dati/.test(q.get('utm_content') || '')) {
     $('m30-h1').textContent = '30 שאלות לפגישה בשידוך – שלא ייגמר על מה לדבר';

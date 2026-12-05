@@ -99,7 +99,7 @@
       e.preventDefault();
       var msg = $('sh-join-msg'), btn = form.querySelector('[type="submit"]');
       var d = { email: form.elements.email.value.trim(), gender: pressed('gender'), age: parseInt(form.elements.age.value, 10), area: form.elements.area.value,
-        status: pressed('status') || 'free', agree: form.elements.agree.checked, ref: get('sh-ref'), src: get('sh-src') };
+        status: pressed('status') || 'free', shabbat: pressed('shabbat'), agree: form.elements.agree.checked, ref: get('sh-ref'), src: get('sh-src') };
       var bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) ? 'email' : !d.gender ? 'gender' : !(d.age >= 18 && d.age <= 99) ? 'age' : !d.area ? 'area' : !d.agree ? 'agree' : '';
       if (bad) { say(msg, ERR[bad], true); return; }
       btn.disabled = true; say(msg, 'שומר…');
@@ -107,9 +107,19 @@
         btn.disabled = false;
         if (j.error) { say(msg, ERR[j.error] || 'לא הצלחנו לשמור כרגע. נסו שוב בעוד כמה דקות.', true); return; }
         if (j.exists) { say(msg, 'המייל הזה כבר ברשימה. האזור האישי נפתח בטלפון שבו נרשמתם, או בקישור האישי ששמרתם.'); return; }
-        set('sh-me', j.token); used('join'); set('sh-prefill', ''); try { if (window.gtag) gtag('event', 'sh_join', { src: get('sh-src') }); if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'kesher_lachaim_join' }); } catch (e2) {} say(msg, ''); counter(); showMe(true);
+        set('sh-me', j.token); set('m30-kg', d.gender); kitMail(d.email, d.gender, j.token); used('join'); set('sh-prefill', ''); try { if (window.gtag) gtag('event', 'sh_join', { src: get('sh-src') }); if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'kesher_lachaim_join' }); } catch (e2) {} say(msg, ''); counter(); showMe(true);
       }).catch(function () { btn.disabled = false; say(msg, 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.', true); });
     });
+  }
+
+  // 5.12.2026: המתנה השנייה (מה כותבים אחרי הפגישה) נשלחת גם במייל, דרך צינור הלידים (מקור "קשר לחיים: הצטרפות")
+  function kitMail(email, g, token) {
+    try {
+      var fd = new FormData();
+      fd.append('email', email); fd.append('מקור', 'קשר לחיים: הצטרפות'); fd.append('מגדר', g); fd.append('קוד', token || ''); fd.append('_page', location.pathname);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { fd.append(k, qs.get(k) || ''); });
+      fetch('https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec', { method: 'POST', body: fd, mode: 'no-cors', keepalive: true }).catch(function () {});
+    } catch (e) {}
   }
 
   // ---------- אזור אישי ----------
