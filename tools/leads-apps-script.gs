@@ -1466,12 +1466,20 @@ function isShabbatOrHoliday(d) {
   var day = Number(Utilities.formatDate(d, CFG.TZ, 'u')); // 1=שני ... 5=שישי, 6=שבת, 7=ראשון
   var hour = Number(Utilities.formatDate(d, CFG.TZ, 'H'));
   if (day === 5 && hour >= 13) return true;
-  if (day === 6 && hour < 21) return true;
+  var endHour = shabbatEndHour_(d);
+  if (day === 6 && hour < endHour) return true;
   var ymd = Utilities.formatDate(d, CFG.TZ, 'yyyy-MM-dd');
   var eve = Utilities.formatDate(new Date(d.getTime() + 864e5), CFG.TZ, 'yyyy-MM-dd');
-  if (HOLIDAYS.indexOf(ymd) >= 0 && hour < 21) return true;
+  if (HOLIDAYS.indexOf(ymd) >= 0 && hour < endHour) return true;
   if (HOLIDAYS.indexOf(eve) >= 0 && hour >= 13) return true;
   return false;
+}
+// השעה הראשונה אחרי צאת שבת/חג (20 דק' אחרי השקיעה, עם מרווח): חורף 19, מעבר 20, קיץ 21
+function shabbatEndHour_(d) {
+  var m = Number(Utilities.formatDate(d, CFG.TZ, 'M'));
+  if (m >= 11 || m <= 2) return 19;   // צאת שבת עד ~17:50
+  if (m === 3 || m === 10) return 20; // עד ~19:20
+  return 21;                          // אפריל-ספטמבר, עד ~20:30
 }
 function nextSendDate(from, days) {
   var d = new Date(from.getTime() + days * 864e5);
