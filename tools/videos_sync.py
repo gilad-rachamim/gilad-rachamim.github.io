@@ -58,6 +58,12 @@ V = [
     ("K0s7Rj5DJQE", "promo-limudim-v3", "study", ["/limudim/luach-hakefel/", "/limudim/"], ch((0, "לוח הכפל"), (5, "מתמטיקה ואנגלית"), (14, "מחשבון מדעי"))),
     ("cGYyz8yVoG8", "reel2-promo-atar-v4", "study", ["/limudim/matematika/"], ch((0, "תרגיל פתור עד הסוף"), (9, "רמזים ונושאים"))),
     ("Io_gd2pG2u8", "promo-games-v3", "study", ["/kelim/chashiva/sudoku/", "/kelim/chashiva/"], ch((0, "סודוקו יומי"), (5, "וורדל ושחמט"), (12, "שולה המוקשים"))),
+    # 6.12.2026: שיעורי הקורס הועלו מחדש (הישנים נמחקו) – המזהה נלקח מ-pack.json (None). ועוד ארבעה מדריכים לדפי כלים:
+    ("3ufA8JSnS4g", "snake-madrich-ofki", "study", ["/kelim/chashiva/snake/"], []),
+    ("6k4D97L0NVc", "soc-news", "computer", ["/kelim/machshev/chadashot/"], []),
+    ("9roG-a1G_w8", "yt:9roG-a1G_w8", "computer", ["/kelim/tochen/studio/"], []),
+    ("bjdIuqit5uc", "hakzaa-madrich-ofki", "money", ["/kelim/cheshbon/hakzaa/"], []),
+    ("1inP4eRUmnY", "reel2-yaniv_dec", "study", ["/kelim/chashiva/yaniv/"], []),
     # קורס תקשורת מקרבת (6.12.2026): שורט לכל דף שיעור
     ("svC94mi-Joc", "horut-01", "horut", ["/kelim/horut/"], []),
     ("90DtgP-bhPA", "horut-02", "horut", ["/kelim/horut/hadrachat-horim/"], []),
@@ -66,20 +72,20 @@ V = [
     ("FNVLTxVqDZ4", "horut-05", "horut", ["/kelim/horut/sinun-telefon/"], []),
     ("uB_2I9nmCKw", "horut-06", "horut", ["/kelim/horut/zugiut/"], []),
     ("imtNtZ0XqkA", "horut-07", "horut", ["/kelim/horut/haalaa/"], []),
-    ("nkC9l5mSCVc", "kurs-shiur-1", "kurs", [KURS], []),
-    ("dOz-r-zxyaY", "kurs-shiur-2", "kurs", [KURS], []),
-    ("l235iNRltEc", "kurs-shiur-3", "kurs", [KURS], []),
-    ("Sfg8bxDnqs0", "kurs-shiur-4", "kurs", [KURS], []),
-    ("lZkSELiJKHI", "kurs-shiur-5", "kurs", [KURS], []),
-    ("_3T9KreUL0Q", "kurs-shiur-6", "kurs", [KURS], []),
-    ("rSqCRQt1-_8", "kurs-shiur-7", "kurs", [KURS], []),
-    ("o428nxdwdOE", "kurs-shiur-8", "kurs", [KURS], []),
+    (None, "kurs-shiur-1", "kurs", [KURS], []),
+    (None, "kurs-shiur-2", "kurs", [KURS], []),
+    (None, "kurs-shiur-3", "kurs", [KURS], []),
+    (None, "kurs-shiur-4", "kurs", [KURS], []),
+    (None, "kurs-shiur-5", "kurs", [KURS], []),
+    (None, "kurs-shiur-6", "kurs", [KURS], []),
+    (None, "kurs-shiur-7", "kurs", [KURS], []),
+    (None, "kurs-shiur-8", "kurs", [KURS], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
     V.append((None, f"kurs-shiur-{n}", "kurs", [KURS], []))
 V += [
-    ("VEDdNceUMQI", "kurs-rezef", "kurs", [KURS, "/kelim/claude/kod-lamatchilim/"], []),
+    (None, "kurs-rezef", "kurs", [KURS, "/kelim/claude/kod-lamatchilim/"], []),
     ("_lmmMAtWArI", "short-matana-claude", "kurs", ["/kelim/claude/", "/matana/claude/"], ch((0, "בקשות מוכנות ל-Claude"), (9, "מעתיקים ומדביקים"))),
 ]
 
