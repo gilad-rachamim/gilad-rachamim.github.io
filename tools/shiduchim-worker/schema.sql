@@ -10,7 +10,8 @@ CREATE TABLE IF NOT EXISTS waitlist (
   status TEXT NOT NULL DEFAULT 'free',
   created TEXT NOT NULL,
   ip TEXT NOT NULL,
-  src TEXT NOT NULL DEFAULT ''
+  src TEXT NOT NULL DEFAULT '',
+  shabbat TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS waitlist_ref ON waitlist (ref);
 CREATE INDEX IF NOT EXISTS waitlist_ip ON waitlist (ip, created);

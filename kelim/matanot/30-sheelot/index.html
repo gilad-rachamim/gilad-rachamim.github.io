@@ -60,6 +60,27 @@
 .m30 .m30-kesher ul{margin:.4rem 0 .7rem;padding-inline-start:1.2rem;display:grid;gap:4px}
 .m30 .m30-kesher .mt-big{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#2a1f05}
 .m30 .m30-kesher .mt-micro{margin:.4rem 0 0}
+.m30 .m30-kesher p{margin:.2rem 0 .5rem}
+.m30 .m30-kform{display:grid;gap:12px;margin:.6rem 0 0}
+.m30 .m30-f{display:grid;gap:5px;font-weight:700;color:#fff}
+.m30 .m30-f input,.m30 .m30-f select{min-height:48px;font-size:1.05rem;border-radius:10px;border:1px solid #3a4f4c;padding:0 10px;background:#fff;color:#111}
+.m30 .m30-two{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.m30 .m30-chips{display:flex;flex-wrap:wrap;gap:8px}
+.m30 .m30-chips button{flex:1 1 40%;min-height:52px;font-size:1.1rem;font-weight:800;border-radius:12px;border:2px solid #e8b94a;background:transparent;color:#fff;cursor:pointer}
+.m30 .m30-chips button[aria-pressed=true]{background:#e8b94a;color:#2a1f05}
+.m30 .m30-opt .m30-chips button{min-height:44px;font-size:.95rem;font-weight:700;border-color:#7d8f8b}
+.m30 .m30-opt .m30-chips button[aria-pressed=true]{background:#cfe3df;border-color:#cfe3df;color:#0e1a19}
+.m30 .m30-opt small{font-weight:400;color:#cfdcd9}
+.m30 .m30-kesher .agree{color:#dfe9e7}
+.m30 .m30-link{background:none;border:0;color:#e8b94a;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.m30 .m30-kit{background:#0e1a19;border:2px solid #e8b94a;border-radius:14px;padding:16px;margin:1.1rem 0 .2rem}
+.m30 .m30-kit h3{margin:0 0 .3rem;font-size:1.25rem;color:#fff}
+.m30 .m30-kit h4{margin:1rem 0 .4rem;color:#e8b94a}
+.m30 .m30-msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+.m30 .m30-msg p{margin:0 0 6px}
+.m30 .m30-msg .mt-btn{min-height:40px;padding:6px 16px;font-size:.95rem}
+.m30 .m30-kit ol{padding-inline-start:1.4rem;display:grid;gap:4px}
+.m30 .m30-ok{font-weight:800;color:#9fe3b5}
 </style>
 <p class="m30-free">🎁 מתנה · בחינם!</p>
 <h1 id="m30-h1">30 שאלות לפגישה ראשונה – שלא ייגמר על מה לדבר</h1>
@@ -80,6 +101,38 @@
 </section>
 
 <section id="gift" hidden tabindex="-1" aria-labelledby="gift-h">
+<div class="m30-kesher no-print" id="m30-kesher-box">
+<h3>🎁 עוד מתנה, בחינם: מה כותבים אחרי הפגישה? 10 הודעות מוכנות + 20 רעיונות לפגישה שנייה</h3>
+<p>מצטרפים לרשימת הפתיחה של "קשר לחיים" בחצי דקה ומקבלים אותה מיד, כאן ובמייל.</p>
+<p>"קשר לחיים" הוא אתר השידוכים של "מיזם הכלים של גילעד רחמים", למי שמחפש/ת קשר רציני שמוביל לחתונה. גם גבר וגם אישה יכולים לפנות ראשונים.</p>
+<button type="button" class="mt-btn mt-gold mt-big" id="m30-kesher" aria-expanded="false" aria-controls="m30-kform">להצטרף ולקבל את המתנה</button>
+<form class="m30-kform" id="m30-kform" hidden novalidate>
+<div class="m30-f" role="group" aria-labelledby="m30-g-l"><span id="m30-g-l">אני</span>
+<div class="m30-chips" data-g="gender"><button type="button" value="m" aria-pressed="false">גבר</button><button type="button" value="f" aria-pressed="false">אישה</button></div></div>
+<div class="m30-two">
+<label class="m30-f">גיל<input id="m30-age" type="number" min="18" max="99" inputmode="numeric"></label>
+<label class="m30-f">אזור<select id="m30-area"><option value="">בחרו אזור</option><option>צפון</option><option>חיפה והקריות</option><option>שרון</option><option>מרכז</option><option>ירושלים והסביבה</option><option>יהודה ושומרון</option><option>שפלה</option><option>דרום</option><option>חו"ל</option></select></label>
+</div>
+<p class="m30-mailto" id="m30-mailto" hidden>המתנה תישלח ל-<b dir="ltr" id="m30-mailv"></b> · <button type="button" class="m30-link" id="m30-mailch">לשנות</button></p>
+<label class="m30-f" id="m30-mailf">מייל, לשליחת המתנה<input id="m30-mail" type="email" autocomplete="email" inputmode="email" dir="ltr" maxlength="120"></label>
+<div class="m30-f m30-opt" role="group" aria-labelledby="m30-s-l" aria-describedby="m30-s-d"><span id="m30-s-l">שמירת שבת <small>(לא חובה)</small></span>
+<div class="m30-chips" data-g="shabbat"><button type="button" value="shomer" aria-pressed="false">שומר/ת שבת</button><button type="button" value="masorti" aria-pressed="false">מסורתי/ת</button><button type="button" value="lo" aria-pressed="false">לא שומר/ת</button><button type="button" value="" aria-pressed="false">מעדיף/ה לא לענות</button></div>
+<small id="m30-s-d">רק כדי שנוכל להציע התאמות שמתאימות לאורח החיים שלך. אפשר לדלג.</small></div>
+<label class="agree" for="m30-kagree"><input type="checkbox" id="m30-kagree"><span>אני בן/בת 18 ומעלה, מחפש/ת קשר רציני שמוביל לחתונה, ומסכים/ה לקבל מייל על פתיחת המאגר. שמירת השבת היא רשות, ונמחקת יחד עם ההסרה. <a href="/kelim/pratiut/">מה נשמר</a></span></label>
+<p class="mt-err" id="m30-kerr" role="alert"></p>
+<button class="mt-btn mt-gold mt-big" type="submit" id="m30-kgo">להצטרף ולקבל את המתנה</button>
+</form>
+<p class="mt-micro">מיזם חסד, בלי כוונת רווח · בחינם: בלי מנוי ובלי תשלום על הודעה · אפשר להסיר את עצמך בכל רגע</p>
+</div>
+<div class="m30-kit no-print" id="m30-kit" hidden tabindex="-1" aria-labelledby="m30-kit-h">
+<h3 id="m30-kit-h">המתנה השנייה שלך: מה כותבים אחרי הפגישה</h3>
+<p class="m30-ok" id="m30-kit-ok" role="status"></p>
+<p>10 הודעות מוכנות לאחרי הפגישה הראשונה. בוחרים, לוחצים "להעתיק", ומחליפים את ___ במשהו שהיה בפגישה.</p>
+<div id="m30-msgs"></div>
+<h4>בונוס: 20 רעיונות לפגישה שנייה ושלישית</h4>
+<ol id="m30-ideas"></ol>
+<p id="m30-melink" hidden>האזור האישי שלך ב"קשר לחיים" (פנוי/תפוס, הזמנת חברים, הסרה): <a id="m30-me" href="/kelim/shiduchim/">לפתוח ולשמור את הקישור</a></p>
+</div>
 <h2 id="gift-h">30 השאלות שלך, מתנה מ"מיזם הכלים של גילעד רחמים"</h2>
 <ol id="gift-list"></ol>
 <p class="byline">מיזם הכלים של גילעד רחמים · hakelim.com · בחינם, בלי הגבלה, בלי פרסומות</p>
@@ -89,18 +142,6 @@
 <a class="mt-btn mt-green" id="m30-wa" rel="noopener" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%A7%D7%99%D7%91%D7%9C%D7%AA%D7%99%20%D7%90%D7%AA%2030%20%D7%94%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9C%D7%A4%D7%92%D7%99%D7%A9%D7%94%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%94%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%9E%D7%AA%D7%A0%D7%94%20%D7%A0%D7%95%D7%A1%D7%A4%D7%AA">מתנה נוספת בווטסאפ</a>
 </div>
 <p class="hint no-print">הכפתור פותח הודעה מוכנה, ואתם שולחים אותה בעצמכם. גילעד עונה אישית.</p>
-<div class="m30-kesher no-print" id="m30-kesher-box">
-<h3>ועכשיו ברצינות: מחפשים קשר שמוביל לחתונה?</h3>
-<p>"קשר לחיים" הוא אתר השידוכים של "מיזם הכלים של גילעד רחמים", ואני עומד מאחוריו אישית.</p>
-<ul>
-<li>רק למי שמחפש/ת קשר רציני שמוביל לחתונה.</li>
-<li>בחינם: בלי מנוי ובלי תשלום על הודעה.</li>
-<li>גם גבר וגם אישה יכולים לפנות ראשונים.</li>
-<li>המאגר בהקמה. מי שמצטרף עכשיו לרשימת הפתיחה נכנס ראשון ומקבל מתנות.</li>
-</ul>
-<a class="mt-btn mt-gold mt-big" id="m30-kesher" href="/kelim/shiduchim/?utm_source=matana30&amp;utm_medium=gift&amp;utm_campaign=sheelot_gift#join">להצטרף לרשימת הפתיחה</a>
-<p class="mt-micro">חצי דקה. רק מייל, גיל ואזור: בלי טלפון ובלי תמונה. מיזם חסד, בלי כוונת רווח.</p>
-</div>
 </section>
 
 
@@ -128,6 +169,6 @@
 </div>
 
 </main>
-<script src="/assets/matanot-30.js?v=18d329ca" defer></script>
+<script src="/assets/matanot-30.js?v=28282e21" defer></script>
 </body>
 </html>

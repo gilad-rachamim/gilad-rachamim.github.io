@@ -47,7 +47,7 @@ function load() {
     new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23', weekday: 'short' })
       .formatToParts(new Date(d.getTime())).forEach((x) => { p[x.type] = x.value; });
     const u = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[p.weekday];
-    const map = { u: String(u), H: String(Number(p.hour)), d: String(Number(p.day)), 'yyyy-MM-dd': `${p.year}-${p.month}-${p.day}`, 'd.M': `${Number(p.day)}.${Number(p.month)}`, 'dd.MM.yyyy': `${p.day}.${p.month}.${p.year}` };
+    const map = { u: String(u), H: String(Number(p.hour)), d: String(Number(p.day)), M: String(Number(p.month)), 'yyyy-MM-dd': `${p.year}-${p.month}-${p.day}`, 'd.M': `${Number(p.day)}.${Number(p.month)}`, 'dd.MM.yyyy': `${p.day}.${p.month}.${p.year}` };
     if (!(f in map)) throw new Error('unknown format ' + f);
     return map[f];
   }
