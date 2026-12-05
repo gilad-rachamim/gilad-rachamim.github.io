@@ -292,6 +292,10 @@ def shidrug(p):
 """
 
 
+# 5.12.2026: קורס השיווק הממומן במתנה לרוכשי קורס Claude
+CLAUDE_GIFT = '<p class="mt-center">רכשתם את הקורס המלא? 🎁 המתנה שלכם, קורס השיווק הממומן עם הפקודות להעתקה: <a href="/kelim/claude/shivuk-memuman/kurs/">לפתוח את הקורס</a></p>\n'
+
+
 def toda_shidrug(p):
     s = p["slug"]
     extra = "אם רכשתם את השלב שכולל קבוצה, אשלח לכם את הקישור אליה בהודעה אישית." if s in BIZ else "אחזור אליכם בהודעה אישית עם כל מה שצריך להתחיל."
@@ -299,7 +303,7 @@ def toda_shidrug(p):
     return meta("תודה על ההזמנה", "ההזמנה התקבלה.") + buy + f"""<p class="mt-ok" aria-hidden="true">✅</p>
 <h1 class="mt-center">תודה, ההזמנה התקבלה</h1>
 <p class="mt-center">הקבלה והקבצים נשלחו למייל. {extra}</p>
-<a class="mt-btn mt-green" data-wa="toda-shidrug" href="{wa('שלום גילעד, רכשתי ואני רוצה להתחיל')}" rel="noopener">לכתוב לי בווטסאפ</a>
+{CLAUDE_GIFT if s == "claude" else ""}<a class="mt-btn mt-green" data-wa="toda-shidrug" href="{wa('שלום גילעד, רכשתי ואני רוצה להתחיל')}" rel="noopener">לכתוב לי בווטסאפ</a>
 <p class="mt-trust">{esc(C['chesed'])}</p>
 """
 
@@ -403,7 +407,7 @@ def go(code):
 
 # 28.11.2026: דפים שמתוחזקים ביד (חוברת, שורת סמכות, הצצה לקורס) – המחולל לא כותב עליהם.
 # לשינוי בהם עורכים את ה-HTML ב-src/pages/matana/ ישירות.
-HAND_MADE = {"mohel-kurs", "mohel-kurs/toda"}
+HAND_MADE = {"mohel-kurs", "mohel-kurs/toda", "claude/toda", "claude/shidrug", "kelim/toda"}  # 5.12.2026: דף המכירה של הקורס (src/partials/claude-mechira.html)
 
 
 def write(rel, text):
