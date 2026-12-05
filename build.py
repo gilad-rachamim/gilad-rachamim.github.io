@@ -1609,7 +1609,8 @@ for path in sorted(SRC.rglob("*.html")):
     # סקריפט קטן שמשנה את ראש הדף נכתב בתוך הדף, כדי שלא יגיע באיחור וידחוף את התוכן
     content = re.sub(r"<!--inline-js:([\w.-]+)-->", lambda m: "<script>" + (ROOT / "assets" / m[1]).read_text(encoding="utf-8") + "</script>", content)
     # 5.12.2026: רכיב משותף <!--include:שם--> מתוך src/partials/שם.html (דף המכירה של הקורס בדפי התודה של /matana/)
-    content = re.sub(r"<!--include:([\w-]+)-->", lambda m: (ROOT / "src" / "partials" / (m[1] + ".html")).read_text(encoding="utf-8"), content)
+    for _ in range(2):  # רכיב בתוך רכיב (עומק אחד): הסילבוס בתוך דף המכירה
+        content = re.sub(r"<!--include:([\w-]+)-->", lambda m: (ROOT / "src" / "partials" / (m[1] + ".html")).read_text(encoding="utf-8"), content)
     content += "" if (meta.get("bare") or meta.get("guest")) else seo_related(url_path) + (tool_nav(url_path) if site else "")
     dv_blk, dv_ld = demo_block(meta, url) if site else ("", "")
     content = insert_demo(content, dv_blk)
