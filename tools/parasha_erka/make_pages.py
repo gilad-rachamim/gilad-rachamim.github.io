@@ -44,6 +44,18 @@ def wa(t):
     return "https://wa.me/972584049049?text=" + U.quote(t)
 
 
+def mekarev(name):
+    """המשפט המקרב של השבוע מתוך PARASHA_KITS בסקריפט הלידים (מקור אחד למייל ולדף). אין שורה = אין משפט."""
+    import re
+    gs = (ROOT / "tools" / "leads-apps-script.gs").read_text(encoding="utf-8")
+    m = re.search(r"name: '" + re.escape(name) + r"'[^}]*?mekarev: '([^']+)'", gs)
+    return m.group(1) if m else ""
+
+
+HORUT = "/kelim/horut/hadrachat-horim/?utm_source=parasha&utm_medium={}&utm_campaign=horut"
+SHARE = "https://hakelim.com/matana/parasha/?utm_source=share&utm_medium=whatsapp&utm_campaign=parasha-toda"
+
+
 it = d["items"][0]
 quiz = "".join(f"<li><b>{e(l['level'])} ({e(l['ages'])}):</b> {e(l['qs'][0][0])}</li>" for l in d["quiz"])
 titles = "".join(f"<li>{e(x['title'])}</li>" for x in d["items"])
@@ -76,7 +88,7 @@ landing = f"""
 
 <section class="pr-card" aria-labelledby="in-h">
 <h2 id="in-h">מה יש בערכה לפרשת {e(d['parasha'])}?</h2>
-<ul><li><b>10 דברי תורה של דקה</b>, כל אחד עם פסוק, רעיון למעשה ושאלה לשולחן</li><li><b>חידון לילדים</b>: {nq} שאלות ותשובות, בשלוש רמות גיל</li><li><b>שאלה לדיון</b>: למה חנוכה שמונה ימים?</li><li><b>6 עמודים מעוצבים להדפסה</b>, בצבע או בשחור-לבן</li></ul>
+<ul><li><b>10 דברי תורה של דקה</b>, כל אחד עם פסוק, רעיון למעשה ושאלה לשולחן</li><li><b>חידון לילדים</b>: {nq} שאלות ותשובות, בשלוש רמות גיל</li><li><b>שאלה לדיון</b>: למה חנוכה שמונה ימים?</li><li><b>6 עמודים מעוצבים להדפסה</b>, בצבע או בשחור-לבן</li><li><b>ובונוס להורים:</b> משפט אחד מקרב לשולחן השבת + קורס הדרכת הורים בחינם</li></ul>
 <details><summary>לכל עשרת הנושאים</summary><ol>{titles}</ol></details>
 </section>
 
@@ -107,17 +119,43 @@ landing = f"""
 <details><summary>מה מגיע בשבועות הבאים?</summary><p>ביום חמישי נשלחת למייל הערכה לפרשת אותו שבוע. אפשר להסיר את עצמכם בכל מייל.</p></details>
 <details><summary>לאילו גילים זה מתאים?</summary><p>החידון מחולק לקטנים (3 עד 6), לבינוניים (7 עד 10) ולגדולים (11 ומעלה). את דברי התורה קוראים לכל המשפחה.</p></details>
 </section>
+
+<section class="pr-card" aria-labelledby="hr-h">
+<h2 id="hr-h">🎁 גם להורים: קורס הדרכת הורים בחינם</h2>
+<p>מה אומרים כשהילד לא מקשיב או לא מסכים – משפטים מוכנים ומחולל שיחה. בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות.</p>
+<a class="mt-btn pr-line" data-ev="horut_landing" href="{HORUT.format('landing')}">לקורס החינמי</a>
+</section>
 <p class="mt-trust">מיזם הכלים של גילעד רחמים · מיזם חסד, בחינם, בלי פרסומות ובלי כוונת רווח</p>
 <p class="mt-priv">הפרטים נשמרים אצלי בלבד ולא מועברים לאף אחד. <a href="/kelim/pratiut/">פרטיות</a>.</p>
 <div class="mt-dock"><a class="mt-btn mt-gold" href="#form">לקבל את הערכה בחינם</a></div>
 """
 
-AHAVA = "שלום גילעד, קיבלתי את ערכת שולחן השבת, ושולחים לך תודה באהבה 💛"
+AHAVA = "שלום גילעד, קיבלתי את ערכת שולחן השבת ורציתי להגיד… "
+SHARE_TXT = f"מצאתי ערכת שולחן שבת בחינם לפרשת {d['parasha']}: 10 דברי תורה של דקה וחידון לילדים. נרשמים כאן ומקבלים למייל: {SHARE}"
+mk = mekarev(d["parasha"])
+mk_html = f"<p><b>המשפט המקרב של השבוע:</b></p><blockquote>“{e(mk)}”</blockquote>" if mk else ""
 thanks = f"""
 <p class="mt-ok" aria-hidden="true">🕯️</p>
 <h1 class="mt-center">הערכה בדרך למייל שלכם</h1>
 <p class="mt-center">אפשר להוריד אותה כבר עכשיו. המייל לא הגיע? כדאי להסתכל בספאם ובלשונית "קידומי מכירות".</p>
 <a class="mt-btn mt-gold" data-ev="download" href="{PDF}" target="_blank" rel="noopener">להוריד את הערכה לפרשת {e(d['parasha'])} (PDF)</a>
+
+<section class="pr-card" aria-labelledby="hr-h">
+<h2 id="hr-h">🎁 עוד מתנה להורים – קורס הדרכת הורים בחינם</h2>
+<p>מה אומרים כשהילד לא מקשיב או לא מסכים – משפטים מוכנים, בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות.</p>
+{mk_html}
+<a class="mt-btn mt-gold" data-ev="horut_toda" href="{HORUT.format('toda')}">לקורס החינמי</a>
+</section>
+
+<section class="pr-card" aria-labelledby="fg-h">
+<h2 id="fg-h">רוצים לפרגן? 30 שניות 💛</h2>
+<p><b>1. לשתף את הערכה עם חבר</b> – עוד משפחה תקבל שולחן שבת מוכן.</p>
+<a class="mt-btn mt-green" data-ev="share_wa" href="https://wa.me/?text={U.quote(SHARE_TXT)}" rel="noopener">לשתף בווטסאפ</a>
+<p><b>2. לכתוב לי מילה טובה</b> – איך היה בשולחן, איזו שאלה תפסה את הילדים, או סתם שלום.</p>
+<a class="mt-btn pr-line" data-wa="ahava" href="{wa(AHAVA)}" rel="noopener">לכתוב לגילעד בווטסאפ</a>
+<p><b>3. לתמוך במיזם</b> בכל סכום, או להקדיש את דברי התורה של השבוע. מיזם חסד, בלי כוונת רווח.</p>
+<a class="mt-btn pr-line" data-ev="support_toda" href="#hk-h">לתמיכה ולהקדשה</a>
+</section>
 
 <section class="pr-card" aria-labelledby="hk-h">
 <h2 id="hk-h">רוצים להקדיש את דברי התורה השבוע, בכל סכום?</h2>
@@ -129,12 +167,6 @@ thanks = f"""
 <a class="mt-btn pr-line" data-ev="donate_paypal" href="https://paypal.me/giladrachamim" target="_blank" rel="noopener">באשראי או ב-PayPal – מיזם חסד, בלי כוונת רווח</a></div>
 <p><b>2. כותבים את השם להקדשה:</b></p>
 <a class="mt-btn mt-gold" data-ev="hakdasha" href="/kodesh/parasha/hakdasha/">לטופס ההקדשה</a>
-</section>
-
-<section class="pr-card" aria-labelledby="wa-h">
-<h2 id="wa-h">אשמח לשמוע מכם 💛</h2>
-<p>שלחו לי ווטסאפ באהבה: איך היה בשולחן, איזו שאלה תפסה את הילדים, או סתם שלום.</p>
-<a class="mt-btn mt-green" data-wa="ahava" href="{wa(AHAVA)}" rel="noopener">לשלוח ווטסאפ באהבה</a>
 </section>
 
 <section class="pr-card" aria-labelledby="sv-h">

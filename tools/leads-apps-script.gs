@@ -1346,8 +1346,12 @@ function parashaMekarev_(kit) {
   if (!kit || !kit.mekarev) return '';
   return '<div style="background:#f3efff;border:1px solid #8b6fd6;border-radius:8px;padding:10px 12px">💬 <b>משפט מקרב לשולחן השבת:</b><br>' +
     '<span style="font-size:18px;font-weight:bold">"' + esc(kit.mekarev) + '"</span><br>' + esc(kit.mekarevWhy || '') + '<br>' +
-    'רוצים עוד משפטים כאלה? הדרכת הורים וקורס "תקשורת מקרבת" – בחינם, באהבה מהמיזם: ' +
-    parashaLink_(kit.mekarevLink || '/kelim/horut/', 'MK', 'לקורס ולהדרכה') + '</div><br>';
+    'רוצים עוד משפטים כאלה? הדרכת הורים וקורס "תקשורת מקרבת" – בחינם, בלי הרשמה, באהבה מהמיזם:<br>' +
+    gBtn(pUrl(CFG.SITE + (kit.mekarevLink || '/kelim/horut/'), PARASHA_SLUG, 'MK'), 'קורס חינם: מה אומרים כשהילד לא מקשיב') + '</div><br>';
+}
+// שורת שיתוף קבועה במייל השבועי (5.12.2026): הקישור לדף הנחיתה עם utm share/email
+function parashaShare_() {
+  return 'אהבתם? העבירו את הערכה לחבר: <a href="' + CFG.SITE + '/matana/parasha/?utm_source=share&utm_medium=email&utm_campaign=parasha">לדף הערכה</a>';
 }
 function parashaSend_(email, subject, inner, unsub) {
   var html = wrapGift(inner, unsub, PARASHA_SLUG);
@@ -1376,6 +1380,7 @@ function parashaMail_(name, kit) {
   var inner = parashaDedication_(kit) + gHello(name) + ',' + BR + 'הערכה לשולחן השבת לפרשת ' + kit.name + ' מוכנה, בחינם:<br>' + parashaButton_(kit) + 'כדאי להדפיס לפני שבת.' + BR +
     parashaMekarev_(kit) +
     parashaWa_(kit) +
+    parashaShare_() + BR +
     'אשמח לשמוע איך היה בשולחן, פשוט ענו למייל הזה.' + BR + 'שבת שלום,<br>גילעד' + BR;
   var nextDate = Utilities.formatDate(addDays(new Date(kit.date + 'T12:00:00Z'), 7), CFG.TZ, 'yyyy-MM-dd');
   var next = PARASHA_KITS.filter(function (k) { return k.date === nextDate; })[0];
