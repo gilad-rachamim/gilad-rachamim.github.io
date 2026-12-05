@@ -67,6 +67,8 @@
   /* ---------- מאגר המשפטים ---------- */
   var GR = [['kids', 'ילדים'], ['teen', 'מתבגרים'], ['zug', 'זוגיות'], ['work', 'עבודה'], ['friends', 'חברים ומשפחה']];
   var SIT = [['', 'כל המצבים'], ['masach', 'מסכים וטלפון'], ['sinun', 'סינון בטלפון'], ['chug', 'חוגים ובחירות'], ['school', 'בית ספר ושיעורים'], ['sheina', 'שינה ובוקר'], ['seder', 'סדר ועזרה בבית'], ['riv', 'מריבות וכעס'], ['torah', 'תפילה, לימוד ומסורת'], ['ochel', 'אוכל'], ['bakasha', 'בקשה בלי ביקורת'], ['lo', 'להגיד לא'], ['kesef', 'כסף ושכר']];
+  var SITN = {}; SIT.forEach(function (x) { SITN[x[0]] = x[1]; });
+  var SYN = { masach: 'מסך טאבלט משחקים מחשב', sinun: 'אינטרנט מסנן', chug: 'בחירה', school: 'שיעורי בית מורה ציונים לימודים', sheina: 'לישון מיטה לילה בוקר להתעורר', seder: 'לסדר חדר עזרה מטלות', riv: 'ריב לריב כועס צעקות', torah: 'תפילה בית כנסת שבת', ochel: 'לאכול ארוחה', bakasha: 'לבקש', lo: 'סירוב', kesef: 'משכורת העלאה' };
   var B = [
     { g: 'kids', s: 'masach', no: 'כבה את זה עכשיו!', yes: 'עוד חמש דקות נגמר זמן המסך. תרצה לסיים את השלב או לשמור ולהמשיך מחר?', w: 'התראה מראש ובחירה קטנה מורידות את מאבק הכוח. הוא מכבה בעצמו.' },
     { g: 'kids', s: 'masach', no: 'אתה מכור לטלפון הזה.', yes: 'שמתי לב שקשה להפסיק כשמשחקים. זה קורה גם לי. בוא נחשוב יחד מה יעזור לך לעצור בזמן.', w: 'הוא לא "מכור", הוא ילד מול מסך שנבנה כדי להחזיק אותו. כשאתם בצד שלו, הוא משתף פעולה.' },
@@ -214,11 +216,11 @@
   function cards() {
     var list = B.map(function (x, i) { x.i = i; return x; }).filter(function (x) {
       if (flt.g === 'fav') { if (fav.indexOf(x.i) < 0) return false; } else if (!flt.q && x.g !== flt.g) return false;
-      if (flt.s && x.s !== flt.s) return false;
-      if (flt.q && (x.no + x.yes + x.w).indexOf(flt.q) < 0) return false;
+      if (flt.s && !flt.q && x.s !== flt.s) return false;
+      if (flt.q && (x.no + x.yes + x.w + ' ' + (SITN[x.s] || '') + ' ' + (SYN[x.s] || '')).indexOf(flt.q) < 0) return false;
       return true;
     });
-    document.getElementById('hr-count').textContent = list.length ? list.length + ' משפטים' : (flt.g === 'fav' ? 'עוד לא שמרת משפטים. לוחצים על ⭐ ליד משפט.' : 'אין משפטים במצב הזה. נסו "כל המצבים" או קבוצה אחרת.');
+    document.getElementById('hr-count').textContent = list.length ? (list.length === 1 ? 'משפט אחד' : list.length + ' משפטים') : (flt.g === 'fav' ? 'עוד לא שמרת משפטים. לוחצים על ⭐ ליד משפט.' : 'אין משפטים במצב הזה. נסו "כל המצבים" או קבוצה אחרת.');
     document.getElementById('hr-cards').innerHTML = list.map(function (x) {
       return '<div class="hr-card"><p class="no">' + esc(x.no) + '</p><p class="yes">' + esc(x.yes) + '</p><p class="w">' + esc(x.w) + (x.src ? '<span class="src">מקור: ' + esc(x.src) + '</span>' : '') + '</p><div class="act"><button type="button" data-copy-i="' + x.i + '">📋 להעתיק</button><button type="button" data-fav="' + x.i + '" aria-pressed="' + (fav.indexOf(x.i) > -1) + '">⭐ לשמור</button></div></div>';
     }).join('');
