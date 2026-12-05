@@ -52,3 +52,4 @@
 .hr-dlg .p{font-weight:700;color:var(--brand)}
 .hr-dlg .c{font-weight:700;color:var(--calm)}
 @media print{.topbar,.site-foot,.crumbs,.no-print,.hr-tabs,.hr-f,.hr-chips,.hr-card .act,.hr-btns,.seo-txt,.seo-faq,.k-sec:not(.hr-print){display:none!important}.hr-out{border:0}}
+#hr-tool{min-height:100vh} /* 5.12.2026: המחולל נטען בדפדפן (כ-3,300px בטלפון) – שומרים מקום כדי שהטקסט מתחת לא יקפוץ (CLS) */

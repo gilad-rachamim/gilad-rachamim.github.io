@@ -5,7 +5,7 @@
 .hg-ages button{min-height:44px;padding:.35rem .9rem;font:inherit;font-size:1rem;border-radius:999px;border:2px solid #b8c6e0;background:#fff;color:var(--ink);cursor:pointer}
 .hg-ages button[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:#fff;font-weight:700}
 .hg-out{min-height:40rem}
-.hg-title{font-size:1.2rem;margin:1.1rem 0 .6rem;color:var(--ink)}
+h2.hg-title{font-size:1.2rem;margin:1.1rem 0 .6rem;color:var(--ink)}
 .hg-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:.85rem 1rem;margin:0 0 .75rem}
 .hg-card h3{margin:0 0 .4rem;font-size:1.1rem;color:var(--ink)}
 .hg-card p{margin:0 0 .4rem;line-height:1.6}
@@ -17,3 +17,6 @@
 .hg-src{display:inline-block;color:#6b5200;font-size:.92rem;min-height:24px}
 .hg-list{columns:2 14rem;padding-inline-start:1.2rem}
 @media print{.hg-ages,.share-row{display:none}}
+.hg-book{max-width:46rem;margin:1rem auto;padding:.9rem 1rem;border:2px solid var(--gold);border-radius:16px;background:#fffaf0;display:grid;gap:.4rem}
+.hg-book span{color:var(--ink);line-height:1.55}
+.hg-book .btn{justify-self:start;min-height:44px}
