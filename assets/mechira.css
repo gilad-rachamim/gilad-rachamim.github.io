@@ -1,0 +1,49 @@
+/* דף המכירה של קורס Claude בדפי התודה של /matana/ (5.12.2026) – צבעוני ובולט, טלפון קודם */
+.mc{margin:1.6rem -16px 0;color:#fff}
+.mc h2{font-size:1.55rem;line-height:1.2;margin:0 0 .7rem;font-weight:900}
+.mc p{margin:.5rem 0;line-height:1.65}
+.mc a{color:inherit}
+.mc-hero{background:linear-gradient(160deg,#4c1d95 0%,#6d28d9 55%,#a21caf 100%);padding:26px 18px 22px;border-radius:22px 22px 0 0}
+.mc-hero h2{font-size:1.95rem}
+.mc-kicker{display:inline-block;background:#facc15;color:#1a1300;font-weight:900;border-radius:99px;padding:4px 12px;font-size:.88rem;margin:0 0 .6rem}
+.mc-lead{font-size:1.08rem}
+.mc-ticks{list-style:none;padding:0;margin:.8rem 0;display:grid;gap:6px}
+.mc-ticks li{position:relative;padding-inline-start:1.7rem;font-weight:700}
+.mc-ticks li:before{content:"✓";position:absolute;inset-inline-start:0;background:#facc15;color:#1a1300;border-radius:50%;width:1.25rem;height:1.25rem;font-size:.8rem;line-height:1.25rem;text-align:center;top:.18rem}
+.mc-buy{display:flex;align-items:center;justify-content:center;min-height:62px;margin:1rem 0 .4rem;padding:10px 14px;border-radius:14px;background:#facc15;color:#1a1300!important;font:900 1.2rem/1.25 system-ui,sans-serif;text-align:center;text-decoration:none;box-shadow:0 6px 0 #a16207,0 10px 22px rgba(0,0,0,.35)}
+.mc-buy:active{transform:translateY(3px);box-shadow:0 3px 0 #a16207}
+.mc-small,.mc-note{font-size:.9rem;opacity:.92}
+.mc-sec{padding:24px 18px;background:#0b2a4a}
+.mc-sec:nth-of-type(odd){background:#12355c}
+.mc-proof{background:#0e7490!important}
+.mc-gifts{background:linear-gradient(170deg,#be123c,#9d174d)!important}
+.mc-me{background:#1e3a8a!important}
+.mc-offer{background:linear-gradient(160deg,#4c1d95,#6d28d9)!important;text-align:center;border-radius:0}
+.mc-founder{background:#14532d!important;border-radius:0 0 22px 22px}
+.mc-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.8rem 0}
+.mc-card{display:flex;flex-direction:column;gap:4px;background:#fff;color:#0f172a!important;border-radius:14px;padding:12px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.mc-card b{font-size:1.45rem;color:#6d28d9;line-height:1.1}
+.mc-card span{font-size:.9rem;line-height:1.4}
+.mc-list{padding-inline-start:1.2rem;margin:.6rem 0}
+.mc-list li{margin:.45rem 0;line-height:1.55}
+.mc-list a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.mc-ideas li::marker{content:"💡 "}
+.mc-who{display:grid;gap:10px}
+.mc-who div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px}
+.mc-who b{font-size:1.1rem;color:#fde047}
+.mc-stack{list-style:none;padding:0;margin:.6rem 0;counter-reset:g;display:grid;gap:10px}
+.mc-stack li{background:#fff;color:#1f2937;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.mc-stack b{font-size:1.05rem;color:#9d174d}
+.mc-stack span{font-size:.95rem;line-height:1.55}
+.mc-stack a{color:#6d28d9!important;font-weight:800}
+.mc-total{font-size:1.15rem;text-align:center}
+.mc-obj details,.mc details{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;margin:8px 0}
+.mc summary{cursor:pointer;font-weight:900;font-size:1.05rem;color:#fde047;min-height:32px}
+.mc-price{font-size:1.3rem;margin:.3rem 0}
+.mc-price s{opacity:.75}
+.mc-price b{font-size:2.6rem;color:#fde047;margin-inline-start:.4rem}
+.mc-trust{list-style:none;padding:0;margin:.8rem 0;text-align:start;display:grid;gap:6px;font-size:.95rem}
+.mc-hard{background:rgba(0,0,0,.25);border-radius:14px;padding:12px;margin-top:12px;text-align:start}
+.mc-wa{display:flex;align-items:center;justify-content:center;min-height:52px;margin:.6rem 0 0;border-radius:12px;background:#0f7f3e;color:#fff!important;font-weight:800;text-decoration:none;text-align:center;padding:8px 12px}
+.mc-sign{font-weight:800;color:#fde047}
+@media(min-width:520px){.mc{margin-inline:0}.mc-who{grid-template-columns:1fr 1fr}}
