@@ -59,6 +59,7 @@ def page(pages, slug):
 <section class="k-sec" aria-labelledby="more-h">
   <h2 id="more-h">עוד כלים למשפחה</h2>
   <p><a href="/kelim/mishpacha/">כלים לבית ולמשפחה</a> · <a href="/nefesh/">נפש ויום-יום</a> · <a href="/kelim/herayon/">מחשבון הריון</a> · <a href="/kelim/bakasha/">חסר כלי? בקשו ואבנה</a></p>
+  <p>🕯️ <a href="/matana/parasha/?utm_source=horut&amp;utm_medium=internal&amp;utm_campaign=parasha">ערכת שולחן שבת בחינם כל שבוע – עם משפט מקרב לפרשה</a></p>
   <p class="note">הקורס נכתב באהבה במסגרת מיזם הכלים של גילעד רחמים – בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. הוא לא מחליף ייעוץ או טיפול מקצועי.</p>
 </section>
 ''' % (json.dumps(meta, ensure_ascii=False, indent=1), html.escape(p['h1']), p['sub'], p['preset'], html.escape(share, quote=True),

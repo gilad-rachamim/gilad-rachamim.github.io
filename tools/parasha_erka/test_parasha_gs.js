@@ -137,6 +137,8 @@ test('יום חמישי: נשלח פעם אחת, מסומן, וריצת 16:00 ל
   assert(m.htmlBody.includes('?u=tok'), 'unsubscribe link');
   assert(m.htmlBody.includes('הערכה של השבוע הבא עוד לא הוקדשה') && m.htmlBody.includes('מיזם חסד, בלי כוונת רווח'));
   assert(m.htmlBody.includes('נ.ב.') && m.htmlBody.includes('מכירים משפחה'), 'first PS');
+  assert(m.htmlBody.includes('קורס חינם: מה אומרים כשהילד לא מקשיב') && m.htmlBody.includes('hadrachat-horim'), 'horut course button');
+  assert(m.htmlBody.includes('/matana/parasha/?utm_source=share&utm_medium=email&utm_campaign=parasha'), 'share line');
   eq(t.cell(row, 'שלב בסדרה'), 'K2026-12-12');
   t.at(THU16); t.ctx.dailyNurture();
   eq(t.sent().length, 1);

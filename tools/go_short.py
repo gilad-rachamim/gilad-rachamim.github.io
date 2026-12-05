@@ -26,6 +26,7 @@ SHARE = {  # שליחת המדריך להורים לחבר
     "zug": "/mohel/madrich/?utm_source=madrich&utm_medium=todah-share&utm_campaign=madrich-links",
     "metaplim": "/kelim/tipul-post-trauma/?utm_source=whatsapp&utm_medium=group&utm_campaign=ari",  # קבוצת ארי (1.12.2026)
     "kesher": "/kelim/matanot/30-sheelot/?utm_source=whatsapp&utm_medium=lead&utm_campaign=sheelot_join#matana",  # קשר לחיים (5.12.2026)
+    "horim": "/kelim/horut/hadrachat-horim/?utm_source=go&utm_medium=short&utm_campaign=horut",  # קורס הדרכת ההורים (5.12.2026)
 }
 MOHALIM = {
     "hazmana": "/mohel/hazmana/", "moed": "/mohel/moed/", "checklist": "/mohel/checklist/", "shirim": "/mohel/shirim/",
