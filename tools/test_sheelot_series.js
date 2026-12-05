@@ -108,6 +108,19 @@ test('תוכן המתנה השנייה זהה בדף ובמייל', () => {
   assert.strictEqual(t.ctx.KIT_MSGS.length, 10); assert.strictEqual(t.ctx.KIT_IDEAS.length, 20);
 });
 
+test('פנייה ראשונה בווטסאפ: בלי מייל – קישור ישיר (go/kesher), עם מייל – שאלת "המייל הגיע?"', () => {
+  const t = load();
+  const noMail = t.ctx.waGiftFirst_('מיכל', 'sheelot', '');
+  assert(noMail.includes('https://hakelim.com/go/kesher'), 'direct kesher link');
+  assert(!noMail.includes('המייל הגיע'), 'no mail question');
+  const withMail = t.ctx.waGiftFirst_('מיכל', 'sheelot', 'a@x.test');
+  assert(withMail.includes('המייל הגיע'), 'mail question kept');
+  assert(!withMail.includes('http'), 'no link with mail');
+  const other = t.ctx.waGiftFirst_('', 'parasha', undefined);
+  assert(other.includes('https://hakelim.com/matana/parasha/?utm_source=whatsapp&utm_medium=pniya1'), 'parasha direct link');
+  assert.strictEqual(t.ctx.waGiftNext_('sheelot').split('\n')[0], 'https://hakelim.com/kelim/matanot/30-sheelot/?utm_source=whatsapp&utm_medium=pniya');
+});
+
 let fail = 0;
 for (const [n, f] of tests) { try { f(); console.log('ok  - ' + n); } catch (e) { fail++; console.log('FAIL - ' + n + '\n' + (e.stack || e)); } }
 console.log((tests.length - fail) + '/' + tests.length + ' passed');
