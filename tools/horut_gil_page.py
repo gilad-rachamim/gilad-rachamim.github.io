@@ -31,10 +31,10 @@ def card(it, cur):
 def view(cur):
     now = [i for i in IT if i['L'] == cur]
     newly = [i for i in IT if i['L'] < cur and i['r'] == cur]
-    out = ['<h3 class="hg-title" id="hg-title">%s – מה טבעי בגיל הזה (%d)</h3>' % (AGES[cur], len(now))]
+    out = ['<h2 class="hg-title" id="hg-title">%s – מה טבעי בגיל הזה (%d)</h2>' % (AGES[cur], len(now))]
     out += [card(i, cur) for i in now]
     if newly:
-        out.append('<h3 class="hg-title">ומה הוא כבר מוכן ללמוד עכשיו (%d)</h3>' % len(newly))
+        out.append('<h2 class="hg-title">ומה הוא כבר מוכן ללמוד עכשיו (%d)</h2>' % len(newly))
         out += [card(i, cur) for i in newly]
     return '\n'.join(out)
 
@@ -61,6 +61,7 @@ def body():
 <h2>ילד בן 3 – מה טבעי בגיל הזה</h2>
 <p>בגיל 3 השפה מתפתחת מהר, והילד מתחיל להצטרף למשחק של ילדים אחרים – אבל תורות קבועים, הפסדים וחוקים עוד קשים לו. אלה הדברים שהכי מרגיזים הורים של ילד בן 3, ולכל אחד יש כרטיס בכלי (בוחרים "בן 3"):</p>
 %s
+<p>הכול על הגיל הזה בדף אחד: <a href="/kelim/horut/yeled-ben-3/">ילד בן 3 – מה מצפים בגיל הזה</a>.</p>
 
 <h2>ילד בן 4 – מה טבעי בגיל הזה</h2>
 <p>בגיל 4–5 ילדים מתחילים להשוות את עצמם לאחרים, לחכות דקה-שתיים ולבקש סליחה אמיתית אחרי שנרגעים. זה גם הגיל שבו יש חלון גדול להתפתחות שליטה עצמית. ההתנהגויות של ילד בן 4 שמופיעות בכלי:</p>
@@ -69,6 +70,7 @@ def body():
 <h2>ילד בן 5 – מה טבעי בגיל הזה</h2>
 <p>בגיל 5 ילדים משחקים לפי חוקים ובתורות, מתחילים להכיר אותיות ומילים של זמן, ומתקרבים לכיתה א'. מה שעוד מאתגר ילד בן 5:</p>
 %s
+<p>הכול על הגיל הזה בדף אחד: <a href="/kelim/horut/yeled-ben-5/">ילד בן 5 – מה מצפים בגיל הזה</a>.</p>
 
 <h2>למה הכלה קריטית – ולא רק "להיות נחמדים"</h2>
 <p><b>ילד שמרגיש שמבינים אותו – פתוח ללמוד.</b> במחקרים של ג'ון גוטמן על "אימון רגשי", הורים ששמים לב לרגש של הילד, נותנים לו שם ורק אחר כך מציבים גבול – מגדלים ילדים שנרגעים מהר יותר ומסתדרים טוב יותר עם חברים ובלימודים.</p>
@@ -98,35 +100,35 @@ def body():
 <p>אחרי שהבנתם מה מתאים לגיל, אפשר לבנות את השיחה עצמה במחולל השיחה של <a href="/kelim/horut/hadrachat-horim/">הדרכת הורים בתקשורת מקרבת</a>, או למצוא משפט מוכן ב<a href="/kelim/horut/">מאגר המשפטים של הקורס</a>.</p>
 ''' % (n, titles(3), titles(4), titles(5))
 
-def main():
+def render(slug, cur, title, desc, og, crumb, h1, sub, body_html, faq, share):
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
     meta = {
-        "site": "kelim", "nav": "tchumim", "tool": "horut_gil",
-        "title": "ילד בן 4, בן 3, בן 5 – מה מצפים בגיל הזה? כלי חינמי לפי גיל",
-        "description": "ילד בן 4, בן 3 או בן 5 – מה טבעי בגיל הזה ומה עוד מוקדם לדרוש? בוחרים גיל ומקבלים %d התנהגויות: מה אומרים במקום, מה עושים ומתי מלמדים. בחינם, בלי הרשמה." % len(IT),
-        "og_title": "ילד בן 4 – מה מצפים בגיל הזה?", "priority": "0.8",
-        "crumbs": [["תקשורת מקרבת", "/kelim/horut/"], ["מה מצפים בגיל הזה", None]],
+        "site": "kelim", "nav": "tchumim", "tool": "horut_gil" if slug == "ma-metzapim-bagil" else "horut_gil_" + slug.replace("-", "_"),
+        "title": title,
+        "description": desc,
+        "og_title": og, "priority": "0.8",
+        "crumbs": [["תקשורת מקרבת", "/kelim/horut/"], [crumb, None]],
         "head": '<link rel="stylesheet" href="/assets/seo-txt.css"><link rel="stylesheet" href="/assets/horut-gil.css"><script type="application/ld+json">%s</script>' % json.dumps(faq_ld, ensure_ascii=False),
         "foot": '<script src="/assets/horut-gil.js" defer></script>',
     }
-    chips = ''.join('<button type="button" data-a="%d" aria-pressed="%s">%s</button>' % (i, 'true' if i == DEF else 'false', a) for i, a in enumerate(AGES))
-    faq_html = '\n'.join('  <details><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in FAQ)
-    share = 'ילד בן 4, בן 3, בן 5 – מה טבעי בגיל הזה ומה עוד מוקדם לדרוש? כלי חינמי, בלי הרשמה:'
+    chips = ''.join('<button type="button" data-a="%d" aria-pressed="%s">%s</button>' % (i, 'true' if i == cur else 'false', a) for i, a in enumerate(AGES))
+    faq_html = '\n'.join('  <details><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in faq)
     page = '''<!--meta %s -->
 <header class="k-hero">
-  <h1>ילד בן 4 – מה מצפים בגיל הזה?</h1>
-  <p class="sub">וגם ילד בן 3, בן 5 ועד גיל 18. בוחרים גיל ורואים מה טבעי, מה אומרים במקום לכעוס, ומתי הוא כבר מוכן ללמוד.</p>
+  <h1>%s</h1>
+  <p class="sub">%s</p>
 </header>
 
 <section class="k-sec" aria-label="בחירת גיל והתנהגויות">
-  <div class="hg-tool" id="hg-tool">
+  <div class="hg-tool" id="hg-tool" data-def="%d">
     <p class="hg-lab" id="hg-lab">בן כמה הילד?</p>
     <div class="hg-ages" role="group" aria-labelledby="hg-lab">%s</div>
     <div class="hg-out" id="hg-out" aria-live="polite">
 %s
     </div>
   </div>
+  <div class="hg-book no-print"><b>📖 הספר המלא – בחינם להורדה</b><span>כל 107 המצבים, מגיל אפס ועד 18, בקובץ PDF אחד להדפסה (116 עמודים).</span><a class="btn btn-sm" href="/assets/ma-metzapim-bagil-sefer.pdf" download data-hg-book>להוריד את הספר (PDF, 1.7MB)</a></div>
   <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="%s" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לבן/בת הזוג</a></div>
   <p class="note">הגילים משוערים – כל ילד מתפתח בקצב שלו. משהו מדאיג? פונים לרופא הילדים או למכון להתפתחות הילד. בשאלות הלכה – לרב.</p>
 </section>
@@ -145,11 +147,21 @@ def main():
   <p><a href="/kelim/horut/">תקשורת מקרבת – הקורס המלא</a> · <a href="/kelim/horut/hadrachat-horim/">הדרכת הורים</a> · <a href="/kelim/horut/chanoch-lanaar/">חנוך לנער – לדבר עם מתבגר</a> · <a href="/kelim/horut/sinun-telefon/">שיחה על הטלפון</a> · <a href="/kelim/mishpacha/">כלים לבית ולמשפחה</a> · <a href="/kelim/bakasha/">חסר כלי? בקשו ואבנה</a></p>
   <p class="note">הכלי נבנה באהבה במסגרת מיזם הכלים של גילעד רחמים – בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. הוא לא מחליף ייעוץ או טיפול מקצועי.</p>
 </section>
-''' % (json.dumps(meta, ensure_ascii=False, indent=1), chips, view(DEF), e(share, quote=True), body().strip(), faq_html)
-    d = os.path.join(ROOT, 'src', 'pages', 'kelim', 'horut', 'ma-metzapim-bagil')
+''' % (json.dumps(meta, ensure_ascii=False, indent=1), e(h1), e(sub), cur, chips, view(cur), e(share, quote=True), body_html.strip(), faq_html)
+    d = os.path.join(ROOT, 'src', 'pages', 'kelim', 'horut', slug)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
-    print('wrote /kelim/horut/ma-metzapim-bagil/')
+    print('wrote /kelim/horut/%s/' % slug)
+
+def main():
+    render('ma-metzapim-bagil', 4, "ילד בן 4, בן 3, בן 5 – מה מצפים בגיל הזה? כלי חינמי לפי גיל",
+           "ילד בן 4, בן 3 או בן 5 – מה טבעי בגיל הזה ומה עוד מוקדם לדרוש? בוחרים גיל ומקבלים %d התנהגויות: מה אומרים במקום, מה עושים ומתי מלמדים. בחינם, בלי הרשמה." % len(IT),
+           "ילד בן 4 – מה מצפים בגיל הזה?", "מה מצפים בגיל הזה", "ילד בן 4 – מה מצפים בגיל הזה?",
+           "וגם ילד בן 3, בן 5 ועד גיל 18. בוחרים גיל ורואים מה טבעי, מה אומרים במקום לכעוס, ומתי הוא כבר מוכן ללמוד.",
+           body(), FAQ, 'ילד בן 4, בן 3, בן 5 – מה טבעי בגיל הזה ומה עוד מוקדם לדרוש? כלי חינמי, בלי הרשמה:')
+    import horut_gil_ages
+    for a in horut_gil_ages.PAGES:
+        render(a['slug'], a['cur'], a['title'], a['desc'], a['og'], a['crumb'], a['h1'], a['sub'], a['body'](titles, IT, L), a['faq'], a['share'])
 
 if __name__ == '__main__':
     main()

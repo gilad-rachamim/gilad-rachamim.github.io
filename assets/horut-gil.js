@@ -16,8 +16,8 @@
   }
   function view(d, cur) {
     var now = d.items.filter(function (i) { return i.L === cur; }), nw = d.items.filter(function (i) { return i.L < cur && i.r === cur; });
-    var h = '<h3 class="hg-title" id="hg-title">' + esc(AGES[cur]) + ' – מה טבעי בגיל הזה (' + now.length + ')</h3>' + now.map(function (i) { return card(i, cur); }).join('');
-    if (nw.length) h += '<h3 class="hg-title">ומה הוא כבר מוכן ללמוד עכשיו (' + nw.length + ')</h3>' + nw.map(function (i) { return card(i, cur); }).join('');
+    var h = '<h2 class="hg-title" id="hg-title">' + esc(AGES[cur]) + ' – מה טבעי בגיל הזה (' + now.length + ')</h2>' + now.map(function (i) { return card(i, cur); }).join('');
+    if (nw.length) h += '<h2 class="hg-title">ומה הוא כבר מוכן ללמוד עכשיו (' + nw.length + ')</h2>' + nw.map(function (i) { return card(i, cur); }).join('');
     return h;
   }
   function pick(cur, how) {
@@ -26,6 +26,7 @@
     try { localStorage.setItem(LS, String(cur)); } catch (e) {}
     if (how) try { if (window.toolUsed) window.toolUsed('horut_gil', { how: how, age: AGES[cur] }); } catch (e) {}
   }
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-hg-book]')) try { if (window.toolUsed) window.toolUsed('horut_gil', { how: 'book' }); } catch (x) {} });
   root.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b) return;
     pick(+b.getAttribute('data-a'), 'age');
@@ -33,6 +34,6 @@
   });
   var m = /^#ben-(\d+)$/.exec(location.hash), saved = null;
   try { saved = localStorage.getItem(LS); } catch (e) {}
-  var start = m ? +m[1] : (saved != null ? +saved : 4);
-  if (start >= 0 && start < AGES.length && start !== 4) pick(start, '');
+  var DEF = +(root.getAttribute('data-def') || 4), start = m ? +m[1] : DEF;
+  if (start >= 0 && start < AGES.length && start !== DEF) pick(start, '');
 })();
