@@ -1,0 +1,19 @@
+/* horut-gil – מה מצפים בגיל הזה */
+.hg-tool{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+.hg-lab{font-weight:800;font-size:1.1rem;margin:0 0 .5rem;color:var(--ink)}
+.hg-ages{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
+.hg-ages button{min-height:44px;padding:.35rem .9rem;font:inherit;font-size:1rem;border-radius:999px;border:2px solid #b8c6e0;background:#fff;color:var(--ink);cursor:pointer}
+.hg-ages button[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:#fff;font-weight:700}
+.hg-out{min-height:40rem}
+.hg-title{font-size:1.2rem;margin:1.1rem 0 .6rem;color:var(--ink)}
+.hg-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:.85rem 1rem;margin:0 0 .75rem}
+.hg-card h3{margin:0 0 .4rem;font-size:1.1rem;color:var(--ink)}
+.hg-card p{margin:0 0 .4rem;line-height:1.6}
+.hg-card .hg-b{color:#8a2d2d}
+.hg-card .hg-s{background:#f1f6ff;border-radius:10px;padding:.45rem .7rem;font-weight:600}
+.hg-card .hg-w{color:#5b4a00}
+.hg-ready summary{cursor:pointer;font-weight:700;color:#1d6b35;min-height:44px;display:flex;align-items:center}
+.hg-ready p{background:#eefaf1;border-radius:10px;padding:.5rem .7rem}
+.hg-src{display:inline-block;color:#6b5200;font-size:.92rem;min-height:24px}
+.hg-list{columns:2 14rem;padding-inline-start:1.2rem}
+@media print{.hg-ages,.share-row{display:none}}
