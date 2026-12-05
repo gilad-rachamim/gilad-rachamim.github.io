@@ -134,3 +134,9 @@
 #kapo-out{min-height:480px}
 @media (max-width:400px){#kapo-out{min-height:660px}}
 @media (min-width:700px){#milon{min-height:780px}}
+.ak-req{text-align:center;background:#fff7ed;border:2px solid #fdba74;border-radius:16px;padding:1rem .9rem}
+.ak-req-h{font-weight:800;font-size:1.15em;margin:0 0 .4rem;color:#7c2d12}
+.ak-req p{margin:.3rem 0}
+.ak-req-btn{background:#15803d;color:#fff;border-color:#15803d;margin:.5rem auto .2rem}
+.ak-req-note{font-size:.85em;color:#57534e}
+@media print{.ak-req{display:none}}

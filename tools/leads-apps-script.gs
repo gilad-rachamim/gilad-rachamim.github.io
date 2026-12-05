@@ -201,7 +201,9 @@ function mailBody(code, variant) {
     'E-post': 'תודה שזכיתי להיות המוהל של הבן שלכם. היה מרגש.<br><br>' +
       '<b>לימים הקרובים</b> (במדריך): אמבטיה פעמיים ביום חמישה ימים; משחה סביב מקום הברית פעמיים ביום שלושה ימים; מעט כתמי דם והפרשה לבנה-צהבהבה – טבעי. דימום שלא נעצר, חום, או שתן שלא מגיע שעות ארוכות – מתקשרים אליי מיד, בכל שעה.<br><br>' +
       'ושתי בקשות, רק אם נוח לכם:<br>1. <b>משפט ב-Google</b> – זה מה שעוזר להורים אחרים למצוא מוהל שמלווה: ' + link(REVIEW_URL() || CFG.SITE + '/mohel/', 'לכתיבת ביקורת') + ' (חצי דקה).<br>' +
-      '2. <b>מכירים מישהי בהריון?</b> המדריך חינם: hakelim.com/mohel/madrich<br><br>תגדלו אותו לתורה, לחופה ולמעשים טובים.<br>גילעד'
+      '2. <b>מכירים מישהי בהריון?</b> המדריך חינם: hakelim.com/mohel/madrich<br><br>' +
+      'ולדרך הארוכה: מה זה "חנוך לנער על פי דרכו", ואיך מדברים עם ילד כך שירצה להקשיב – שיעור קצר, בחינם, באהבה מהמיזם: ' + link('/kelim/horut/chanoch-lanaar/', 'חנוך לנער על פי דרכו', code) + '<br><br>' +
+      'תגדלו אותו לתורה, לחופה ולמעשים טובים.<br>גילעד'
   };
   var b = B[code];
   return /^שלום/.test(b) ? b : 'שלום {שם},<br><br>' + b;
@@ -1246,11 +1248,26 @@ function testSendBuyers() {
 var PARASHA_SLUG = 'parasha';
 var PARASHA_FROM = 'גילעד רחמים – מיזם הכלים';
 var PARASHA_KITS = [
-  { date: '2026-12-05', name: 'וישב', pdf: 'https://hakelim.com/assets/erka/vayeshev-5787.pdf', dedication: '' },
-  { date: '2026-12-12', name: 'מקץ', pdf: 'https://hakelim.com/assets/erka/miketz-5787.pdf', dedication: '' },
-  { date: '2026-12-19', name: 'ויגש', pdf: 'https://hakelim.com/assets/erka/vayigash-5787.pdf', dedication: '' },
-  { date: '2026-12-26', name: 'ויחי', pdf: 'https://hakelim.com/assets/erka/vayechi-5787.pdf', dedication: '' },
-  { date: '2027-01-02', name: 'שמות', pdf: 'https://hakelim.com/assets/erka/shemot-5787.pdf', dedication: '' }
+  { date: '2026-12-05', name: 'וישב', pdf: 'https://hakelim.com/assets/erka/vayeshev-5787.pdf', dedication: '',
+    mekarev: 'ספר לי מה עובר עליך, אני רוצה לשמוע.',
+    mekarevWhy: 'בפרשה יוסף מספר את חלומותיו, והאחים שומעים ומתרחקים. השבת אפשר לשאול כל ילד בשולחן שאלה אחת – ולהקשיב לתשובה עד הסוף.',
+    mekarevLink: '/kelim/horut/hadrachat-horim/' },
+  { date: '2026-12-12', name: 'מקץ', pdf: 'https://hakelim.com/assets/erka/miketz-5787.pdf', dedication: '',
+    mekarev: 'ספר לי עוד, אני מקשיב.',
+    mekarevWhy: 'בפרשה פרעה מספר ליוסף את חלומותיו, ויוסף שומע הכול לפני שהוא עונה. נסו השבת להקשיב לילד אחד בשולחן בלי לתקן ובלי למהר לענות.',
+    mekarevLink: '/kelim/horut/hadrachat-horim/' },
+  { date: '2026-12-19', name: 'ויגש', pdf: 'https://hakelim.com/assets/erka/vayigash-5787.pdf', dedication: '',
+    mekarev: 'אני רואה שזה חשוב לך.',
+    mekarevWhy: 'בפרשה יהודה ניגש ליוסף ומדבר מהלב על אביו ועל בנימין. ילד שמרגיש שרואים מה חשוב לו – פותח את הלב.',
+    mekarevLink: '/kelim/horut/' },
+  { date: '2026-12-26', name: 'ויחי', pdf: 'https://hakelim.com/assets/erka/vayechi-5787.pdf', dedication: '',
+    mekarev: 'מה שאני הכי אוהב אצלך זה...',
+    mekarevWhy: 'יעקב מברך כל אחד מבניו בברכה משלו: „איש אשר כברכתו ברך אתם” (בראשית מ״ט, כ״ח). השבת – תגידו לכל ילד בשולחן דבר אחד טוב שהוא רק שלו.',
+    mekarevLink: '/kelim/horut/chanoch-lanaar/' },
+  { date: '2027-01-02', name: 'שמות', pdf: 'https://hakelim.com/assets/erka/shemot-5787.pdf', dedication: '',
+    mekarev: 'ראיתי כמה השקעת.',
+    mekarevWhy: 'משה יוצא אל אחיו „וירא בסבלתם” (שמות ב׳, י״א) – הוא רואה אותם. ילדים צריכים שיראו את המאמץ שלהם, לא רק את התוצאה.',
+    mekarevLink: '/kelim/horut/hadrachat-horim/' }
 ];
 function isParasha_(src) { return isGift_(src) && giftSlug_(src) === PARASHA_SLUG; }
 // תאריך השבת של השבוע (ראשון עד שבת). בשבת מ-18:00 – כבר השבת הבאה
@@ -1314,6 +1331,15 @@ function parashaWa_(kit) {
   return '<div style="background:#e9f9ee;border:1px solid #25D366;border-radius:8px;padding:10px 12px">🎁 <b>עוד מתנה לשבת, בחינם:</b> זמני השבת לעיר שלכם ודף פעילות לילדים. כתבו לי בווטסאפ ואשלח לכם:<br>' +
     gWa(PARASHA_SLUG, text, 'לקבלת המתנה בווטסאפ') + '<br>וכל דבר אחר שתרצו – בקשו באהבה.</div><br>';
 }
+// פינה שבועית "משפט מקרב לשולחן השבת" (5.12.2026, גילעד): משפט אחד להורים מתוך הפרשה + גישה חינם להדרכת ההורים ולקורס.
+// לכל שורה ב-PARASHA_KITS: mekarev (המשפט), mekarevWhy (הקשר לפרשה; ציטוט רק מאומת בספריא), mekarevLink (דף בקורס). בלי mekarev – אין פינה.
+function parashaMekarev_(kit) {
+  if (!kit || !kit.mekarev) return '';
+  return '<div style="background:#f3efff;border:1px solid #8b6fd6;border-radius:8px;padding:10px 12px">💬 <b>משפט מקרב לשולחן השבת:</b><br>' +
+    '<span style="font-size:18px;font-weight:bold">"' + esc(kit.mekarev) + '"</span><br>' + esc(kit.mekarevWhy || '') + '<br>' +
+    'רוצים עוד משפטים כאלה? הדרכת הורים וקורס "תקשורת מקרבת" – בחינם, באהבה מהמיזם: ' +
+    parashaLink_(kit.mekarevLink || '/kelim/horut/', 'MK', 'לקורס ולהדרכה') + '</div><br>';
+}
 function parashaSend_(email, subject, inner, unsub) {
   var html = wrapGift(inner, unsub, PARASHA_SLUG);
   deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: CFG.OWNER_EMAIL });
@@ -1324,7 +1350,7 @@ function sendParashaGift_(name, email, token, consent) {
   var inner = parashaDedication_(kit) + gHello(name) + ',' + BR + 'תודה שנרשמתם, איזה כיף שאתם כאן.' + BR;
   if (kit) {
     inner += 'ערכת שולחן השבת לפרשת ' + kit.name + ' (שבת ' + parashaDay_(kit) + ') מוכנה: 10 דברי תורה של דקה, חידון לילדים ושאלה שפותחת שיחה.<br>' + parashaButton_(kit) +
-      '<b>טיפ:</b> הדפיסו עוד הערב והניחו ליד הנרות, כדי שלא תשכחו.' + BR + (yes ? 'בשבועות הבאים אשלח לכם ביום חמישי את הערכה לפרשת אותו שבוע. אפשר להפסיק בכל רגע.' + BR : '');
+      '<b>טיפ:</b> הדפיסו עוד הערב והניחו ליד הנרות, כדי שלא תשכחו.' + BR + parashaMekarev_(kit) + (yes ? 'בשבועות הבאים אשלח לכם ביום חמישי את הערכה לפרשת אותו שבוע. אפשר להפסיק בכל רגע.' + BR : '');
   } else {
     inner += 'הערכה לשבת הקרובה עוד לא מוכנה, ולכן היא לא מצורפת כאן.' + (yes ? ' הערכה הבאה תגיע אליכם ביום חמישי, כשתהיה מוכנה.' : '') + BR;
   }
@@ -1339,6 +1365,7 @@ function parashaDay_(kit) { var p = kit.date.split('-'); return Number(p[2]) + '
 function parashaMail_(name, kit) {
   var BR = '<br><br>';
   var inner = parashaDedication_(kit) + gHello(name) + ',' + BR + 'הערכה לשולחן השבת לפרשת ' + kit.name + ' מוכנה, בחינם:<br>' + parashaButton_(kit) + 'כדאי להדפיס לפני שבת.' + BR +
+    parashaMekarev_(kit) +
     parashaWa_(kit) +
     'אשמח לשמוע איך היה בשולחן, פשוט ענו למייל הזה.' + BR + 'שבת שלום,<br>גילעד' + BR;
   var nextDate = Utilities.formatDate(addDays(new Date(kit.date + 'T12:00:00Z'), 7), CFG.TZ, 'yyyy-MM-dd');
