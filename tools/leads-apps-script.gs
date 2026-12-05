@@ -153,6 +153,7 @@ function unsubscribe_(token) {
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.ping) return txt('alive ' + new Date() + ' · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup · daily-series · origin-block');
+  if (p.run === 'nurture') return txt(runNurtureNow_(p.key));
   if (p.u) {
     if (unsubscribe_(p.u)) return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
     return page('הקישור לא נמצא', 'אפשר פשוט להשיב למייל ולכתוב "הסרה".');
@@ -406,6 +407,20 @@ function dailyNurture(dryRun) {
     lock.releaseLock();
   }
   return res;
+}
+// הפעלה ידנית של פעימת מיילים מכל מקום (גילעד: "לפעמים אני רוצה להפעיל ריצה סתם ככה"):
+// ?run=nurture&key=... – המפתח שמור רק במחשב שלו (~/.claude/state/nurture_run.key), כאן רק הגיבוב שלו.
+// לא שולחת כאן: קובעת ריצת dailyNurture בעוד דקה, עם כל השמירות (שבת, תקציב יומי, נעילה).
+var RUN_KEY_SHA256 = '92b624a2c85dc440e6fbd7a4260a4d85eeda74b9ac57c22a20eef65d3ae9b5f0';
+function runNurtureNow_(key) {
+  var dg = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(key || ''), Utilities.Charset.UTF_8);
+  var hex = dg.map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+  if (hex !== RUN_KEY_SHA256) return 'forbidden';
+  if (isShabbatOrHoliday(new Date())) return 'shabbat - not scheduled';
+  clearContinueTriggers_();
+  ScriptApp.newTrigger('nurtureContinue').timeBased().after(60 * 1000).create();
+  try { log('הפעלה ידנית: dailyNurture בעוד דקה'); } catch (e) {}
+  return 'scheduled ' + Utilities.formatDate(new Date(Date.now() + 60000), CFG.TZ, 'HH:mm');
 }
 // ריצת המשך חד-פעמית כשהשליחה נעצרה בגלל זמן ונשאר תקציב יומי: עד 3 ביום, בין 08:00 ל-21:30
 function nurtureContinue() { return dailyNurture(); }
