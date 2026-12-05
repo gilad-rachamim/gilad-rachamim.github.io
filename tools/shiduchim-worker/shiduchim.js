@@ -3,6 +3,8 @@
 const ORIGINS = ['https://hakelim.com', 'https://www.hakelim.com', 'https://gilad-rachamim.github.io'];
 const AREAS = ['צפון', 'חיפה והקריות', 'שרון', 'מרכז', 'ירושלים והסביבה', 'יהודה ושומרון', 'שפלה', 'דרום', 'חו"ל'];
 const KINDS = ['zivug', 'refua', 'ilui', 'hodaya'];
+// שאלת רשות בלבד: שמירת שבת. כל ערך אחר נשמר ריק. נמחק יחד עם הרשומה בהסרה.
+const SHABBAT = ['shomer', 'masorti', 'lo'];
 const JOIN_PER_DAY = 10, HAK_PER_DAY = 5, EV_PER_DAY = 60;
 // אירועי מדידה: סוג בלבד + מקור + יום. בלי שם, מייל או טקסט חופשי. ip רק כ-hash להגבלת ספאם ולא יוצא החוצה.
 const EVENTS = ['card_built', 'card_download', 'share_click', 'join_click', 'meet_first', 'meet_continue', 'engaged', 'gift_click'];
@@ -65,8 +67,9 @@ async function join(req, env, d) {
   let ref = clip(d.ref, 12);
   if (ref && !(await env.DB.prepare('SELECT 1 AS x FROM waitlist WHERE code = ?').bind(ref).first())) ref = '';
   const code = rand(7), token = rand(18);
-  await env.DB.prepare('INSERT INTO waitlist (email, gender, age, area, code, token, ref, status, created, ip, src) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
-    .bind(email, d.gender, age, d.area, code, token, ref, d.status === 'taken' ? 'taken' : 'free', new Date().toISOString(), ip, cleanSrc(d.src)).run();
+  const shabbat = SHABBAT.includes(d.shabbat) ? d.shabbat : '';
+  await env.DB.prepare('INSERT INTO waitlist (email, gender, age, area, code, token, ref, status, created, ip, src, shabbat) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(email, d.gender, age, d.area, code, token, ref, d.status === 'taken' ? 'taken' : 'free', new Date().toISOString(), ip, cleanSrc(d.src), shabbat).run();
   await addEvent(env, 'join', cleanSrc(d.src), '');
   if (ref) await addEvent(env, 'invite_join', cleanSrc(d.src), '');
   return json(req, { ok: true, code, token });

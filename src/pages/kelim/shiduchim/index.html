@@ -37,6 +37,7 @@
     <ul>
       <li>עיצוב "מצטרפים" לכרטיס השידוכים, שלא פתוח לאחרים.</li>
       <li>30 שאלות לפגישה, להדפסה.</li>
+      <li>🎁 מיד עם ההצטרפות: מה כותבים אחרי הפגישה? 10 הודעות מוכנות + 20 רעיונות לפגישה שנייה, כאן ובמייל.</li>
       <li>כרטיס שידוכים זהוב: כששני חברים נרשמים דרך הקישור האישי שלכם.</li>
       <li>כלי האירועים שלנו לאירוסין ולחתונה, עם אישורי הגעה.</li>
     </ul></div>
@@ -50,7 +51,10 @@
     </div>
     <div class="sh-f" role="group" aria-label="המצב כרגע"><span>המצב כרגע</span>
       <div class="sh-chips" data-g="status"><button type="button" value="free" aria-pressed="true">פנוי/ה</button><button type="button" value="taken" aria-pressed="false">תפוס/ה כרגע</button></div></div>
-    <label class="sh-check"><input type="checkbox" name="agree"><span>אני בן/בת 18 ומעלה, נמצא/ת כאן כדי להתחתן, ומסכים/ה לקבל מייל על פתיחת המאגר (<a class="gold" href="/kelim/pratiut/">מה נשמר</a>).</span></label>
+    <div class="sh-f" role="group" aria-labelledby="sh-shab-l" aria-describedby="sh-shab-d"><span id="sh-shab-l">שמירת שבת (לא חובה)</span>
+      <div class="sh-chips" data-g="shabbat"><button type="button" value="shomer" aria-pressed="false">שומר/ת שבת</button><button type="button" value="masorti" aria-pressed="false">מסורתי/ת</button><button type="button" value="lo" aria-pressed="false">לא שומר/ת</button><button type="button" value="" aria-pressed="false">מעדיף/ה לא לענות</button></div>
+      <small id="sh-shab-d">רק כדי שנוכל להציע התאמות שמתאימות לאורח החיים שלך. אפשר לדלג.</small></div>
+    <label class="sh-check"><input type="checkbox" name="agree"><span>אני בן/בת 18 ומעלה, נמצא/ת כאן כדי להתחתן, ומסכים/ה לקבל מייל על פתיחת המאגר. שמירת השבת היא רשות, ונמחקת יחד עם ההסרה (<a class="gold" href="/kelim/pratiut/">מה נשמר</a>).</span></label>
     <button class="sh-big" type="submit">להצטרף בחינם ולקבל מתנות</button>
     <p class="sh-msg" id="sh-join-msg" role="status"></p>
   </form>
@@ -65,7 +69,8 @@
     <div class="sh-gifts">
       <div class="sh-gift"><b>מתנה 1: עיצוב "מצטרפים" לכרטיס</b><a href="/kelim/shiduchim/kartis/#matana=mitztaref">לפתוח את הכרטיס עם העיצוב</a></div>
       <div class="sh-gift"><b>מתנה 2: 30 שאלות לפגישה, להדפסה</b><button type="button" class="btn btn-line btn-sm" id="sh-print30">להדפיס את 30 השאלות</button></div>
-      <div class="sh-gift"><b>מתנה 3: כשתתארסו, כלי האירועים שלנו מחכים</b><a href="/kelim/eruim/hazmana/erusin/">הזמנה לאירוסין</a> · <a href="/kelim/eruim/hazmana/chatuna/">הזמנה לחתונה עם אישורי הגעה</a></div>
+      <div class="sh-gift"><b>מתנה 3: מה כותבים אחרי הפגישה? 10 הודעות מוכנות + 20 רעיונות לפגישה שנייה</b><a href="/kelim/matanot/30-sheelot/#kit">לפתוח את המתנה</a></div>
+      <div class="sh-gift"><b>מתנה 4: כשתתארסו, כלי האירועים שלנו מחכים</b><a href="/kelim/eruim/hazmana/erusin/">הזמנה לאירוסין</a> · <a href="/kelim/eruim/hazmana/chatuna/">הזמנה לחתונה עם אישורי הגעה</a></div>
       <div class="sh-gift" id="sh-gold" hidden><b>הכרטיס הזהוב נפתח לכם</b><a href="/kelim/shiduchim/kartis/#matana=zahav">לעבור לכרטיס הזהוב</a></div>
       <div class="sh-gift" id="sh-nogold"><b>אין לכם את מי להזמין?</b>דברו איתי ואשתדל להכין לכם את הכרטיס באהבה, כי זה מיזם חסד. <a id="sh-help" href="https://wa.me/972584049049" target="_blank" rel="noopener">לכתוב לגילעד</a></div>
     </div>
