@@ -4,9 +4,12 @@
   var SETS = {
     gitara: [['E', 'מי', 82.41], ['A', 'לה', 110], ['D', 'רה', 146.83], ['G', 'סול', 196], ['B', 'סי', 246.94], ['E', 'מי', 329.63]],
     ukulele: [['G', 'סול', 392], ['C', 'דו', 261.63], ['E', 'מי', 329.63], ['A', 'לה', 440]],
-    bass: [['E', 'מי', 41.2], ['A', 'לה', 55], ['D', 'רה', 73.42], ['G', 'סול', 98]]
+    bass: [['E', 'מי', 41.2], ['A', 'לה', 55], ['D', 'רה', 73.42], ['G', 'סול', 98]],
+    ukulow: [['G', 'סול', 196], ['C', 'דו', 261.63], ['E', 'מי', 329.63], ['A', 'לה', 440]],
+    ukud6: [['A', 'לה', 440], ['D', 'רה', 293.66], ['F#', 'פה דיאז', 369.99], ['B', 'סי', 493.88]],
+    bariton: [['D', 'רה', 146.83], ['G', 'סול', 196], ['B', 'סי', 246.94], ['E', 'מי', 329.63]]
   };
-  var set = 'gitara', ctx = null, an = null, buf = null, mic = false, raf = 0, osc = null, target = -1, stream = null;
+  var set = (SETS[$('gt').getAttribute('data-set')] && $('gt').getAttribute('data-set')) || 'gitara', ctx = null, an = null, buf = null, mic = false, raf = 0, osc = null, target = -1, stream = null;
   function ac() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
   function strs() {
     var S = SETS[set], h = '';
@@ -70,5 +73,6 @@
       [].forEach.call(document.querySelectorAll('#gt-set button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
     });
   });
+  [].forEach.call(document.querySelectorAll('#gt-set button'), function (x) { x.setAttribute('aria-pressed', String(x.dataset.s === set)); });
   strs();
 })();
