@@ -1,0 +1,18 @@
+/* hashpaa – כלי חלק ב' בקורס (השפעה באהבה). נשען על horut.css */
+.hs-tool{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+#hs-tool{min-height:62rem} /* שומרים מקום לכלי שנטען בדפדפן, כדי שהטקסט מתחת לא יקפוץ (CLS) */
+@media(min-width:640px){#hs-tool{min-height:44rem}}
+.hs-yesod{border-right:4px solid var(--gold);background:#fffaf0;border-radius:12px;padding:.6rem .9rem;margin:0 0 1rem;line-height:1.7;font-size:1rem}
+.hs-yesod cite{display:block;font-style:normal;color:#7a5a00;font-size:.9rem}
+.hs-tool [hidden]{display:none}
+.hs-tool .hr-f{margin-bottom:.6rem}
+.hs-lead{color:var(--muted);margin:.1rem 0 .7rem}
+.hs-need{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 .6rem;padding:.2rem .9rem}
+.hs-need summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;display:flex;align-items:center;font-size:1.05rem}
+.hs-need p{margin:.35rem 0 .15rem;line-height:1.6}
+.hs-need .sg{color:var(--muted)}
+.hs-need q{display:block;quotes:none;margin:.15rem 0 .5rem;font-size:1.06rem;line-height:1.65;color:var(--ink);background:#f1f6ff;border-radius:10px;padding:.5rem .7rem}
+.hs-no{margin:.6rem 0 .5rem;padding:.6rem .8rem;border-radius:12px;background:#fff3f3;color:var(--ink)}
+.hs-no ul{margin:.3rem 0 0;padding-inline-start:1.2rem}
+.hs-no li{color:var(--bad);line-height:1.6}
+@media print{.hs-tool .hr-f,.hs-yesod{display:none!important}.hs-need{border:0}.hs-need:not([open]) summary{display:block}}
