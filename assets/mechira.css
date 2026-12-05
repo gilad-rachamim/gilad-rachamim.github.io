@@ -47,3 +47,5 @@
 .mc-wa{display:flex;align-items:center;justify-content:center;min-height:52px;margin:.6rem 0 0;border-radius:12px;background:#0f7f3e;color:#fff!important;font-weight:800;text-decoration:none;text-align:center;padding:8px 12px}
 .mc-sign{font-weight:800;color:#fde047}
 @media(min-width:520px){.mc{margin-inline:0}.mc-who{grid-template-columns:1fr 1fr}}
+/* 6.12.2026: מקטעים מתחת לקפל לא מחושבים עד שמגיעים אליהם (פחות עבודת עיצוב בטלפון) */
+.mc-sec{content-visibility:auto;contain-intrinsic-size:auto 700px}
