@@ -41,6 +41,22 @@ def links(s, songs):
             ' · <a href="/kelim/shir/kivun-gitara/">🎵 כיוון גיטרה</a>' + others + '</nav>')
 
 
+def req_block(name):
+    """5.12.2026 (Gilad): a visitor who did not find a song or chord asks on WhatsApp; a gift on the way."""
+    import urllib.parse
+    msg = "שלום גילעד, הגעתי מדף " + name + " אקורדים באתר הכלים. אשמח לאקורדים לשיר: "
+    href = "https://wa.me/972584049049?text=" + urllib.parse.quote(msg)
+    nl = chr(10)
+    return nl.join([
+        '<div class="tool ak-req" id="bakasha">',
+        '  <p class="ak-req-h">🎸 לא מצאתם את השיר או את האקורד? כתבו לי</p>',
+        '  <p>שלחו לי בווטסאפ את שם השיר (או האקורד שמסתבך לכם), ואכין לכם אקורדים בגרסה קלה, בחינם. '
+        'ועל הדרך מתנה ממני: ערכת שולחן שבת לפרשת השבוע, מוכנה להדפסה.</p>',
+        f'  <a class="btn ak-req-btn" href="{href}" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לבקש שיר או אקורד בווטסאפ</a>',
+        '  <p class="ak-req-note">מיזם חסד, בלי כוונת רווח. בלי הרשמה ובלי פרסומות.</p>',
+        '</div>'])
+
+
 def page(s, songs):
     p = s["page"]
     title = p["title"]
@@ -71,6 +87,8 @@ def page(s, songs):
   {links(s, songs)}
   <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="{esc(p["share"])}" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את השיר לחבר</a></div>
 </div>
+
+{req_block(s["name"])}
 
 <!--seo-txt-->
 {secs}
