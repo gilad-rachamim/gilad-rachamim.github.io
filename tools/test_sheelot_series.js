@@ -113,6 +113,7 @@ test('פנייה ראשונה בווטסאפ: בלי מייל – קישור י�
   const noMail = t.ctx.waGiftFirst_('מיכל', 'sheelot', '');
   assert(noMail.includes('https://hakelim.com/go/kesher'), 'direct kesher link');
   assert(!noMail.includes('המייל הגיע'), 'no mail question');
+  assert(noMail.includes('שמור את המספר שלי'), 'save-contact line');
   const withMail = t.ctx.waGiftFirst_('מיכל', 'sheelot', 'a@x.test');
   assert(withMail.includes('המייל הגיע'), 'mail question kept');
   assert(!withMail.includes('http'), 'no link with mail');

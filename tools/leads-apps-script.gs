@@ -530,7 +530,8 @@ var GIFT_WA = { 'roe': 'המתנות לרואי חשבון', 'orchei-din': 'המ
 function waGiftFirst_(name, slug, email) {
   var hi = 'שלום' + waFirst_(name) + 'כאן גילעד מהכלים של גילעד רחמים 🙂\n';
   if (!/@/.test(String(email || ''))) return hi +
-    'השארת פרטים לקבלת ' + (GIFT_WA[slug] || 'המתנה') + ', הנה הקישור הישיר:\n' + giftUrl_(slug, 'pniya1');
+    'השארת פרטים לקבלת ' + (GIFT_WA[slug] || 'המתנה') + ', הנה הקישור הישיר:\n' + giftUrl_(slug, 'pniya1') +
+    '\nאם תרצה לראות טיפים בסטטוס, שמור את המספר שלי';
   return hi +
     'השארת פרטים לקבלת ' + (GIFT_WA[slug] || 'המתנה') + '. המייל הגיע אליך? לפעמים זה נופל לספאם.\n' +
     'אם לא, אפשר להשיב כאן ואשלח קישור ישיר.';
