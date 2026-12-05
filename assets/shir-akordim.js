@@ -90,18 +90,29 @@
     return 3;
   }
   // קאפו 0..max: מה מנגנים בכל שריג, וכמה זה קשה. החזרה: {best, table:[{capo, chords, cost, barre}]}
+  // barre = כמה אקורדים שונים דורשים בארה (F ו-Bm נספרים). ממליצים על קאפו רק כשהוא מוריד לפחות 2 אקורדי בארה,
+  // או כשבשיר 2+ אקורדי בארה והקאפו משאיר לכל היותר אחד. אחרת קאפו 0, ו-F/Bm בודד מוצג בתנוחה קלה.
   function capoTable(names, max, simple) {
     if (max === undefined) max = 7;
     var src = names.filter(isChord).map(function (x) { return simple === false ? x : simplify(x); });
     var table = [];
     for (var cp = 0; cp <= max; cp++) {
-      var sh = transposeList(src, -cp), sc = 0, barre = 0;
-      sh.forEach(function (x) { var v = cost(x); sc += v; if (v >= 2) barre++; });
+      var sh = transposeList(src, -cp), sc = 0;
+      sh.forEach(function (x) { sc += cost(x); });
+      var barre = uniq(sh).filter(function (x) { return cost(x) >= 2; }).length;
       table.push({ capo: cp, chords: sh, cost: sc, barre: barre });
     }
-    var best = table[0];
-    table.forEach(function (r) { if (r.cost < best.cost) best = r; });
+    var b0 = table[0].barre, best = table[0];
+    table.forEach(function (r) {
+      if (!r.capo) return;
+      var ok = (b0 - r.barre >= 2) || (b0 >= 2 && r.barre <= 1);
+      if (ok && (best === table[0] || r.cost < best.cost)) best = r;
+    });
     return { best: best, table: table };
+  }
+  // אקורדים שמוצגים בגרסה קלה בתנוחה בלי בארה (F, Bm...)
+  function easyShapes(names) {
+    return uniq(names.filter(isChord)).filter(function (x) { var c = parse(x); return cost(x) >= 2 && c && G_EASY[format({ root: c.root, q: c.q, bass: null }, false)]; });
   }
   function uniq(a) { var o = []; a.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
 
@@ -185,7 +196,7 @@
     if (st.easy && st.autoCapo !== false) capo = capoTable(transposeList(base, shift), st.maxCapo).best.capo;
     var shown = transposeList(base, shift - capo), map = {};
     src.forEach(function (x, i) { map[x] = shown[i]; });
-    return { capo: capo, map: map, fn: function (x) { return map[x] !== undefined ? map[x] : x; }, key: keyOf(shown) };
+    return { capo: capo, map: map, fn: function (x) { return map[x] !== undefined ? map[x] : x; }, key: keyOf(shown), easy: st.easy ? easyShapes(shown) : [] };
   }
   function toInline(model, fn) {
     fn = fn || function (x) { return x; };
@@ -209,7 +220,7 @@
   };
   // גרסה קלה לאקורד, בלי בארה מלאה
   var G_EASY = {
-    'F': [-1, -1, 3, 2, 1, 1], 'Bm': [-1, -1, 4, 4, 3, 2], 'B': [-1, -1, 4, 4, 4, 2], 'F#m': [-1, -1, 4, 2, 2, 2], 'Gm': [-1, -1, 0, 3, 3, 3],
+    'F': [-1, -1, 3, 2, 1, -1], 'Bm': [-1, -1, 4, 4, 3, 2], 'B': [-1, -1, 4, 4, 4, 2], 'F#m': [-1, -1, 4, 2, 2, 2], 'Gm': [-1, -1, 0, 3, 3, 3],
     'Cm': [-1, -1, 5, 5, 4, 3], 'A#': [-1, -1, 3, 3, 3, 1], 'C#m': [-1, -1, 2, 1, 2, 0], 'D#': [-1, -1, 1, 3, 4, 3], 'G#': [-1, -1, 1, 1, 1, 4],
     'F#': [-1, -1, 4, 3, 2, 2], 'G#m': [-1, -1, 1, 1, 0, 4], 'Fm': [-1, -1, 3, 1, 1, 1], 'D#m': [-1, -1, 1, 3, 4, 2], 'A#m': [-1, -1, 3, 3, 2, 1],
     'C#': [-1, -1, 3, 1, 2, 1]
@@ -256,7 +267,7 @@
   var A = {
     SHARP: SHARP, FLAT: FLAT, QUALS: Object.keys(IV), QNAME: QNAME,
     parse: parse, isChord: isChord, format: format, transpose: transpose, transposeList: transposeList, simplify: simplify,
-    cost: cost, capoTable: capoTable, keyOf: keyOf, keyName: keyName, parseSong: parseSong, viewMap: viewMap, toInline: toInline,
+    cost: cost, capoTable: capoTable, easyShapes: easyShapes, keyOf: keyOf, keyName: keyName, parseSong: parseSong, viewMap: viewMap, toInline: toInline,
     classify: classify, guitar: guitar, ukulele: ukulele, notes: notes, noteNames: noteNames, uniq: uniq, G_EASY: G_EASY
   };
   if (typeof module === 'object' && module.exports) { module.exports = A; return; }
@@ -315,7 +326,7 @@
   function diagram(name, inst, easy) {
     if (inst === 'piano') return svgPiano(name);
     if (inst === 'uke') { var u = ukulele(name); return u ? svgFrets(name, u.frets, 4, 0, 'תרשים ' + name + ' ליוקללה') : ''; }
-    var g = guitar(name, easy); return g ? svgFrets(name + (g.easy ? ' (קל)' : ''), g.frets, 6, g.barre, 'תרשים ' + name + ' לגיטרה' + (g.easy ? ', גרסה קלה בלי בארה' : '')) : '';
+    var g = guitar(name, easy); return g ? svgFrets(name + (g.easy ? ' (קל)' : ''), g.frets, 6, g.barre, 'תרשים ' + name + ' לגיטרה' + (g.easy ? ', גרסה קלה בלי בארה מלאה' : '')) : '';
   }
   A.diagram = diagram;
 
@@ -420,9 +431,10 @@
       var msg = [];
       if (vm.capo) msg.push('<b>קאפו בשריג ' + vm.capo + '</b>' + (S.easy ? ' – כך מנגנים באקורדים פתוחים וזה נשמע בדיוק בגובה המקורי' : ''));
       else if (S.easy) msg.push('<b>גרסה קלה</b> – בלי קאפו, רק אקורדים פשוטים');
+      if (S.easy && vm.easy.length) msg.push('· ' + vm.easy.map(esc).join(', ') + ' בתנוחה קלה בלי בארה מלאה (לוחצים על האקורד לתרשים)');
       info.innerHTML = msg.join(' '); info.hidden = !msg.length;
       var u = uniq(model.chords.map(fn));
-      used.innerHTML = u.length ? '<span class="ak-ul">האקורדים בשיר:</span> ' + u.map(function (c) { return '<button type="button" class="ak-c" data-c="' + esc(c) + '" aria-label="תרשים ' + esc(c) + '">' + esc(c) + '</button>'; }).join('') : '';
+      used.innerHTML = u.length ? '<span class="ak-ul">האקורדים בשיר:</span> ' + u.map(function (c) { var ez = vm.easy.indexOf(c) >= 0; return '<button type="button" class="ak-c' + (ez ? ' ak-ez' : '') + '" data-c="' + esc(c) + '" aria-label="תרשים ' + esc(c) + (ez ? ' בתנוחה קלה' : '') + '">' + esc(c) + (ez ? ' <small>קל</small>' : '') + '</button>'; }).join('') : '';
       sheet.style.fontSize = (S.fs / 100) + 'em';
       sheet.classList.toggle('ak-dark', !!S.dark);
       if (ed) { var ti = ed.querySelector('input[type=text]'), tx = ed.querySelector('textarea'); if (document.activeElement !== tx) tx.value = S.text; if (document.activeElement !== ti) ti.value = S.title; ed.querySelector('[data-a=mirror]').checked = S.mirror; mineList(); }
@@ -430,7 +442,8 @@
     }
     function showDiag(c, keep) {
       var easyAlt = S.inst === 'guitar' && G_EASY[format(Object.assign(parse(c) || { root: 0, q: '', bass: null }, { bass: null }), false)];
-      diag.innerHTML = '<div class="ak-dg">' + diagram(c, S.inst) + (easyAlt ? diagram(c, 'guitar', true) : '') + '</div><p class="ak-dn">' + esc(c) + ': ' + noteNames(c).join(' · ') + '</p>' +
+      var onlyEasy = easyAlt && S.easy && vm && vm.easy.indexOf(c) >= 0;
+      diag.innerHTML = '<div class="ak-dg">' + (onlyEasy ? '' : diagram(c, S.inst)) + (easyAlt ? diagram(c, 'guitar', true) : '') + '</div><p class="ak-dn">' + esc(c) + ': ' + noteNames(c).join(' · ') + '</p>' +
         '<div class="ak-row"><button type="button" class="btn btn-line btn-sm" data-a="hear" data-c="' + esc(c) + '">🔊 להשמיע</button><button type="button" class="btn btn-line btn-sm" data-a="close">סגירה</button></div>';
       diag.setAttribute('data-c', c); diag.hidden = false;
       if (!keep) { try { strum(c, 0, S.inst); } catch (e) {} }
@@ -444,7 +457,7 @@
     }
     function startScroll() { S.scrolling = true; lastT = 0; acc = 0; wakeOn(); rafId = requestAnimationFrame(step); setScrollBtn(); track('autoscroll'); }
     function stopScroll() { S.scrolling = false; cancelAnimationFrame(rafId); if (!playing) wakeOff(); setScrollBtn(); }
-    function setScrollBtn() { var b = bar.querySelector('[data-a=scroll]'); b.setAttribute('aria-pressed', S.scrolling); b.textContent = S.scrolling ? '⏸ עצירה' : '▶ גלילה'; }
+    function setScrollBtn() { el.classList.toggle('ak-scrolling', !!S.scrolling); var b = bar.querySelector('[data-a=scroll]'); b.setAttribute('aria-pressed', S.scrolling); b.textContent = S.scrolling ? '⏸ עצירה' : '▶ גלילה'; }
     // השמעת השיר: כל אקורד תיבה אחת (4 פריטות)
     var playing = null;
     function playSong() {
