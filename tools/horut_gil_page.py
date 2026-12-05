@@ -98,6 +98,7 @@ def body():
 <h2>איך משתמשים בכלי</h2>
 <p>בוחרים את גיל הילד בכפתורים – מגיל לידה ועד 18. הכרטיסים הראשונים הם מה שטבעי בגיל הזה. מתחתם – דברים מגילאים קטנים יותר שהילד כבר מוכן ללמוד עכשיו, עם הדרכה מאפס. כפתור "לשלוח לבן/בת הזוג" שולח את הדף בווטסאפ, כדי ששני ההורים יכוונו לאותו מקום. הגיל שבחרתם נשמר רק אצלכם במכשיר.</p>
 <p>אחרי שהבנתם מה מתאים לגיל, אפשר לבנות את השיחה עצמה במחולל השיחה של <a href="/kelim/horut/hadrachat-horim/">הדרכת הורים בתקשורת מקרבת</a>, או למצוא משפט מוכן ב<a href="/kelim/horut/">מאגר המשפטים של הקורס</a>.</p>
+<p>שני נושאים שמקבלים דף משלהם: <a href="/kelim/horut/hatkafei-zaam/">התקפי זעם אצל ילדים</a> ו<a href="/kelim/horut/hartavat-layla/">הרטבת לילה</a> – מה תקין בכל גיל ומתי לפנות.</p>
 ''' % (n, titles(3), titles(4), titles(5))
 
 def render(slug, cur, title, desc, og, crumb, h1, sub, body_html, faq, share):
@@ -162,6 +163,8 @@ def main():
     import horut_gil_ages
     for a in horut_gil_ages.PAGES:
         render(a['slug'], a['cur'], a['title'], a['desc'], a['og'], a['crumb'], a['h1'], a['sub'], a['body'](titles, IT, L), a['faq'], a['share'])
+    import horut_gil_topics
+    horut_gil_topics.render_all(ROOT, card, IT)
 
 if __name__ == '__main__':
     main()
