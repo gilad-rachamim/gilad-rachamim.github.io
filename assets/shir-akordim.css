@@ -55,7 +55,7 @@
 .ak-w{display:inline-block;white-space:nowrap;vertical-align:bottom}
 .ak-s{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:bottom}
 .ak-c{display:inline-block;color:#1d4ed8;font-weight:800;font-family:var(--sans,sans-serif);direction:ltr;unicode-bidi:isolate;cursor:pointer;white-space:nowrap}
-.ak-s>.ak-c{min-height:1.25em;padding-inline-end:.35em;font-size:.86em;line-height:1.25}
+.ak-s>.ak-c{min-height:24px;min-width:24px;padding-inline-end:.35em;font-size:.86em;line-height:1.25}
 .ak-c.ak-e{visibility:hidden;cursor:default}
 .ak-t{white-space:pre;line-height:1.35}
 .ak-nc .ak-s>.ak-c{display:none}
