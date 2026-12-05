@@ -1195,7 +1195,7 @@ def insert_madrich(content, blk):
 
 # דף "כל המדריכים": <!--madrich-hub--> מוחלף בכל סרטוני הערוץ לפי תחום (tools/videos.json), ועוד ItemList של VideoObject
 HUB_GROUPS = (("kodesh", "קודש: שבת, תפילות ולוח עברי"), ("phone", "טלפון: הקלטות, תמלול וקודים"), ("computer", "מחשב: תרגום, פקס ותמונות"),
-              ("money", "כסף, עבודה, עסק ובית"), ("study", "לימודים ומשחקים"), ("kurs", "קורס Claude Code בעברית"))
+              ("money", "כסף, עבודה, עסק ובית"), ("study", "לימודים ומשחקים"), ("horut", "הורות: תקשורת מקרבת"), ("kurs", "קורס Claude Code בעברית"))
 
 def madrich_hub(content):
     if "<!--madrich-hub-->" not in content:
