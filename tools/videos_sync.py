@@ -98,6 +98,12 @@ V = [
     ("qMwJl-mNXUs", "tefillin-short-v3", "kodesh", ["/kodesh/tefillin/"], ch((0, "סדר הנחת תפילין"), (6, "מתי מניחים לפי העיר"), (10, "הנחתי תפילין ורצף יומי"), (15, "הסדר והברכות שלב אחרי שלב"))),
     ("j6WZkyMrzM4", "tehillim-short-v3", "kodesh", ["/kodesh/tehillim/"], ch((0, "תהילים לרפואה: סיום בקישור"), (7, "לרפואה או לעילוי נשמה"), (13, "חלוקה לפי פרקים, ימים או ספרים"), (18, "קישור לקבוצה ורואים כמה נלקחו"))),
     ("bz0w663Trx4", "wordle-short-v3", "study", ["/kelim/chashiva/mila/"], ch((0, "וורדל בעברית"), (6, "מקלידים מילה בת חמש אותיות"), (13, "צבע לכל אות"), (20, "מילה ביום או ללא הגבלה"))),
+    # 7.12.2026: חמישה מדריכי רוחב לדפי הכלים
+    ("MZunCtSOQsE", "korot-madrich-ofki", "money", ["/kelim/avoda/korot/"], []),
+    ("TEjZiljdHcY", "sismaot-madrich-ofki", "computer", ["/kelim/machshev/sismaot/"], []),
+    ("9MNP7gxBov0", "hodaa-rishona-madrich-ofki", "money", ["/kelim/shiduchim/hodaa-rishona/"], []),
+    ("tMeZulQOQIo", "kishur-wa-madrich-ofki", "computer", ["/kelim/tochen/kishur-wa/"], []),
+    ("5mZsFs4sq90", "hakltat-sichot-madrich-ofki", "phone", ["/kelim/android/hakltat-sichot/"], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
