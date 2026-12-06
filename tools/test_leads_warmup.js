@@ -120,7 +120,8 @@ test('פענוח תשובות', () => {
   name('Sarah\n\nOn Mon, Dec 7, 2026 at 4:00 PM Gilad <gilad@hakelim.com> wrote:\n> hi', 'Sarah');
   name('אני בן-חיים 🙂', 'בן-חיים');
   name('קוראים לי ג׳ורג׳', 'ג׳ורג׳');
-  ['תודה רבה', 'מה זה?', 'מי אתה', 'כן', 'out of office', 'שלום, ראיתי את הכלי ויש לי שאלה', '052-1234567', 'http://x.test', 'א', '', '> רק ציטוט']
+  ['תודה רבה', 'כן', 'מתנה', 'אשמח למתנה', 'תודה רבה לך גילעד'].forEach((x) => assert.deepStrictEqual(p(x), { short: true }, x));
+  ['מה זה?', 'מי אתה', 'איך זה עובד', 'out of office', 'אני מחוץ למשרד עד יום ראשון', 'תודה רבה על כל המיילים, רציתי לספר לך משהו ארוך יותר', 'שלום, ראיתי את הכלי ויש לי שאלה', '052-1234567', 'http://x.test', 'א', '', '> רק ציטוט']
     .forEach((x) => assert.deepStrictEqual(p(x), {}, x));
   ['הסרה', 'נא להסיר אותי', 'stop', 'Unsubscribe'].forEach((x) => assert.deepStrictEqual(p(x), { unsub: true }, x));
   assert.deepStrictEqual(p('דנה', 'Mail Delivery <mailer-daemon@x.test>'), {});
@@ -154,6 +155,55 @@ test('שאלה: לא שולחים גם אם אחר כך הגיע שם. מענה 
   assert.strictEqual(t.world.api.length, 2);
   assert(t.cell(row, 'הערות').includes('תשובה לגילעד'));
   assert(!/חימום2/.test(t.cell(b, 'הערות')));
+});
+
+test('תשובה קצרה שאינה שם ("תודה"): מתנה שנייה בלי שם, והשם בגיליון לא משתנה', () => {
+  const t = setup(); const row = t.lead({ 'מייל': 'a@x.test' }); t.send(7);
+  t.reply('a@x.test', 'תודה רבה'); assert.deepStrictEqual(t.replies(8, 10), [row + ':warm2']);
+  const m = t.world.api[1];
+  assert.strictEqual(m.subject, 'הנה המתנה השנייה שלכם');
+  assert(m.text.includes('תודה שעניתם, כיף להכיר!') && /tochen\/mail|go\/e\/nisuach/.test(m.html));
+  assert.strictEqual(t.cell(row, 'שם'), 'ללא שם');
+  assert(/חימום2 · תשובה קצרה/.test(t.cell(row, 'הערות')));
+  t.reply('a@x.test', 'דנה'); assert.deepStrictEqual(t.replies(9, 10), []);
+});
+
+test('גשר בכל מייל: בקשת תשובה ו-Reply-To בסדרת המתנות, מתנה שנייה גם בלי הערה, ואחריה לא מבקשים שוב', () => {
+  const t = setup(false); t.world.props.BRIDGE_ON = '1';
+  const row = t.add({ 'מקור': 'מתנה: kelim', 'מייל': 'k@x.test', 'שם': 'ללא שם', 'תאריך': t.when(day(1)) });
+  t.at(day(7, 8)); t.ctx.dailyNurture();
+  const d1 = t.sent().filter((m) => m.to === 'k@x.test')[0];
+  assert(d1, 'D1 sent');
+  assert(d1.htmlBody.includes('ענו למייל הזה רק עם השם שלכם'), 'ask in D1');
+  assert.strictEqual(d1.replyTo, 'gilad@hakelim.com');
+  t.ctx.SERIES_START = 0;   // בייצור כל ריצה מתחילה נקייה
+  t.reply('k@x.test', 'יעל'); assert.deepStrictEqual(t.replies(7, 20), [row + ':warm2']);
+  assert.strictEqual(t.world.api[0].subject, 'יעל, הנה המתנה השנייה');
+  assert.strictEqual(t.cell(row, 'שם'), 'יעל');
+  t.clear(); t.at(day(8, 8)); t.ctx.dailyNurture();
+  const d2 = t.sent().filter((m) => m.to === 'k@x.test')[0];
+  assert(d2, 'D2 sent');
+  assert(!d2.htmlBody.includes('ענו למייל הזה רק עם השם שלכם'), 'no ask after reply');
+  assert.notStrictEqual(d2.replyTo, 'gilad@hakelim.com');
+});
+
+test('גשר כבוי: אין בקשת תשובה בסדרת המתנות, ו-Reply-To נשאר הרגיל', () => {
+  const t = setup(false);
+  t.add({ 'מקור': 'מתנה: kelim', 'מייל': 'k@x.test', 'תאריך': t.when(day(1)) });
+  t.at(day(7, 8)); t.ctx.dailyNurture();
+  const d1 = t.sent().filter((m) => m.to === 'k@x.test')[0];
+  assert(d1 && !d1.htmlBody.includes('רוצים עוד מתנה?'));
+  assert.notStrictEqual(d1.replyTo, 'gilad@hakelim.com');
+});
+
+test('מפתח Resend קיים: המתנה השנייה יוצאת דרך Resend מהדומיין', () => {
+  const t = setup(); const row = t.lead({ 'מייל': 'a@x.test' }); t.send(7);
+  t.world.props.RESEND_KEY = 'k'; const calls = [];
+  t.ctx.UrlFetchApp.fetch = (url, o) => { calls.push([url, JSON.parse(o.payload)]); return { getResponseCode: () => 200, getContentText: () => '{"id":"1"}' }; };
+  t.reply('a@x.test', 'דנה'); assert.deepStrictEqual(t.replies(8, 10), [row + ':warm2']);
+  assert.strictEqual(calls.length, 1);
+  assert.strictEqual(calls[0][0], 'https://api.resend.com/emails');
+  assert(calls[0][1].from.includes('<gilad@hakelim.com>') && calls[0][1].to[0] === 'a@x.test');
 });
 
 test('תשובת "הסרה" מסירה את כל השורות של הכתובת', () => {
