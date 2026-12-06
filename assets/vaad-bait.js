@@ -195,7 +195,7 @@
   function fit(el, base, sz) {
     var hi = (base || 1) * 1.45 * Math.pow(1.12, sz || 0), lo = 0.2, k = hi;
     function over(x) { el.style.setProperty('--k', x); return el.scrollHeight > el.clientHeight + 1; }
-    if (over(hi)) { for (var i = 0; i < 9; i++) { k = (lo + hi) / 2; if (over(k)) hi = k; else lo = k; } k = lo; }
+    if (over(hi)) { for (var i = 0; i < 6; i++) { k = Math.sqrt(lo * hi); if (over(k)) hi = k; else lo = k; } k = lo; }
     k *= 0.97; el.style.setProperty('--k', k);
     return k;
   }
@@ -398,9 +398,17 @@
 
   // ---------- פתיחה ----------
   $('vb-tpls').innerHTML = Object.keys(TEMPLATES).map(function (k) { return '<button type="button" class="vb-chip" data-t="' + k + '" aria-pressed="false">' + esc(TEMPLATES[k].n) + '</button>'; }).join('');
-  var raf = 0, drawNow = draw; draw = function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; drawNow(); }); };
-  fillForm(); drawNow();
-  window.addEventListener('resize', draw);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  var raf = 0, drawn = false, drawNow = function () { drawn = true; draw0(); };
+  var draw0 = draw;
+  draw = function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; drawNow(); }); };
+  fillForm(); renderCtx();
+  // התצוגה נמצאת מתחת לטופס: מציירים אותה רק כשמתקרבים אליה (חוסך עבודה בטעינה, במיוחד בטלפון)
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); if (!drawn) draw(); } }, { rootMargin: '700px 0px' });
+    io.observe(view);
+  } else drawNow();
+  window.addEventListener('resize', function () { if (drawn) draw(); });
+  window.addEventListener('beforeprint', function () { if (!drawn) drawNow(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (drawn) draw(); });
   window.__vaad = { get m() { return m; }, get profiles() { return profiles; }, draw: draw, mount: mount, fit: fit };
 })(typeof window !== 'undefined' ? window : globalThis);
