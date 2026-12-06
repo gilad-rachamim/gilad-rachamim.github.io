@@ -64,6 +64,9 @@ V = [
     ("9roG-a1G_w8", "yt:9roG-a1G_w8", "computer", ["/kelim/tochen/studio/"], []),
     ("bjdIuqit5uc", "hakzaa-madrich-ofki", "money", ["/kelim/cheshbon/hakzaa/"], []),
     ("1inP4eRUmnY", "reel2-yaniv_dec", "study", ["/kelim/chashiva/yaniv/"], []),
+    ("ub9x5FKyL2w", "biyutz-madrich-ofki", "money", ["/kelim/herayon/biyutz/"], []),
+    ("S1deZqIgK9c", "shemot-banim-madrich-ofki", "money", ["/kelim/shemot/banim/"], []),
+    ("y5t6Disuorw", "promo-robot-tt", "computer", ["/kelim/negishut/ani-lo-robot/"], []),
     # קורס תקשורת מקרבת (6.12.2026): שורט לכל דף שיעור
     ("svC94mi-Joc", "horut-01", "horut", ["/kelim/horut/"], []),
     ("90DtgP-bhPA", "horut-02", "horut", ["/kelim/horut/hadrachat-horim/"], []),
