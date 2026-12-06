@@ -171,7 +171,7 @@
           if (good) { ok++; var g = o.xpPer || 10; xp += g; b.classList.add('ok'); fb.className = 'gm-fb ok'; fb.innerHTML = '✅ נכון! +' + g + ' נקודות<br>' + GM.esc(q.why || '') + '<br>' + srcLine(q); GM.snd('ok'); GM.addXp(g, o.tool, b); }
           else { bad++; hearts--; b.classList.add('bad'); c.classList.add('gm-shake'); fb.className = 'gm-fb bad'; fb.innerHTML = '❌ לא בדיוק. ' + GM.esc(q.why || '') + '<br>' + srcLine(q); GM.snd('bad'); }
           if (q.key) GM.srsMark(q.key, good); if (o.onAnswer) o.onAnswer(q, good);
-          var nx = GM.$('#gm-nx', c); nx.hidden = false; nx.focus(); nx.onclick = function () { i++; if (hearts <= 0) return fin(true); show(); };
+          var nx = GM.$('#gm-nx', c); nx.hidden = false; nx.focus({ preventScroll: true }); nx.onclick = function () { i++; if (hearts <= 0) return fin(true); show(); };
         };
       });
     }
