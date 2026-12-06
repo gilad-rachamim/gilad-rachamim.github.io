@@ -55,7 +55,6 @@ V = [
     ("6kaqV_pPRx8", "promo-herayon-v3", "money", ["/kelim/herayon/"], ch((0, "מחשבון הריון"), (7, "מחשבון ביוץ"), (10, "שבוע אחרי שבוע ושמות"))),
     ("5yLNVz2U400", "short-matana-kelim", "money", ["/matana/kelim/"], ch((0, "עשרת הכלים"), (16, "הרשימה למייל"))),
     ("agmn2mqM0wY", "maarechet-shaot-short-v3", "study", ["/kelim/hadpasa/maarechet-shaot/"], ch((0, "מערכת שעות מלאה להדפסה"), (7, "שם לכל כיתה ומספר שיעורים"), (14, "כותבים שיעור בכל תא"), (20, "הדף נפתח על היום ושליחה"), (25, "הדפסה או שמירה כקובץ"))),
-    ("osqKrsTqsXY", "maarechet-shaot-short", "study", ["/kelim/hadpasa/maarechet-shaot/"], ch((0, "מה יש מחר?"), (8, "כותבים את המערכת"), (16, "הדף נפתח על היום"), (23, "כמה ילדים, שליחה והדפסה"))),
     ("K0s7Rj5DJQE", "promo-limudim-v3", "study", ["/limudim/luach-hakefel/", "/limudim/"], ch((0, "לוח הכפל"), (5, "מתמטיקה ואנגלית"), (14, "מחשבון מדעי"))),
     ("cGYyz8yVoG8", "reel2-promo-atar-v4", "study", ["/limudim/matematika/"], ch((0, "תרגיל פתור עד הסוף"), (9, "רמזים ונושאים"))),
     ("Io_gd2pG2u8", "promo-games-v3", "study", ["/kelim/chashiva/sudoku/", "/kelim/chashiva/"], ch((0, "סודוקו יומי"), (5, "וורדל ושחמט"), (12, "שולה המוקשים"))),
