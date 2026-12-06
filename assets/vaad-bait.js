@@ -407,6 +407,8 @@
     var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); if (!drawn) draw(); } }, { rootMargin: '700px 0px' });
     io.observe(view);
   } else drawNow();
+  // גיבוי להדפסה בלי לגלול (Ctrl+P): מציירים גם אחרי כמה שניות של שקט
+  setTimeout(function () { if (!drawn) draw(); }, 6000);
   window.addEventListener('resize', function () { if (drawn) draw(); });
   window.addEventListener('beforeprint', function () { if (!drawn) drawNow(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (drawn) draw(); });
