@@ -54,6 +54,7 @@ V = [
     ("MXKvevC2_os", "tafrit-digitali-short", "money", ["/esek/misadot/", "/esek/tafrit/"], ch((0, "תפריט דיגיטלי עם קוד סריקה"), (7, "כותבים מנות ומחירים"), (16, "בוחרים צבע"), (23, "מדפיסים שלט"))),
     ("6kaqV_pPRx8", "promo-herayon-v3", "money", ["/kelim/herayon/"], ch((0, "מחשבון הריון"), (7, "מחשבון ביוץ"), (10, "שבוע אחרי שבוע ושמות"))),
     ("5yLNVz2U400", "short-matana-kelim", "money", ["/matana/kelim/"], ch((0, "עשרת הכלים"), (16, "הרשימה למייל"))),
+    ("agmn2mqM0wY", "maarechet-shaot-short-v3", "study", ["/kelim/hadpasa/maarechet-shaot/"], ch((0, "מערכת שעות מלאה להדפסה"), (7, "שם לכל כיתה ומספר שיעורים"), (14, "כותבים שיעור בכל תא"), (20, "הדף נפתח על היום ושליחה"), (25, "הדפסה או שמירה כקובץ"))),
     ("osqKrsTqsXY", "maarechet-shaot-short", "study", ["/kelim/hadpasa/maarechet-shaot/"], ch((0, "מה יש מחר?"), (8, "כותבים את המערכת"), (16, "הדף נפתח על היום"), (23, "כמה ילדים, שליחה והדפסה"))),
     ("K0s7Rj5DJQE", "promo-limudim-v3", "study", ["/limudim/luach-hakefel/", "/limudim/"], ch((0, "לוח הכפל"), (5, "מתמטיקה ואנגלית"), (14, "מחשבון מדעי"))),
     ("cGYyz8yVoG8", "reel2-promo-atar-v4", "study", ["/limudim/matematika/"], ch((0, "תרגיל פתור עד הסוף"), (9, "רמזים ונושאים"))),
@@ -90,6 +91,14 @@ V = [
     ("wL2Mveyg9PU", "gimatria-short-v3", "kodesh", ["/kodesh/gimatria/"], ch((0, "מחשבון גימטריה"), (5, "מקלידים מילה או שם"), (13, "בוחרים שיטת חישוב"), (18, "מעתיקים ורואים מילים תואמות"))),
     ("jcd9juBSNuA", "hasarat-reka-short-v3", "computer", ["/kelim/machshev/hasarat-reka/"], ch((0, "הסרת רקע בלחיצה"), (6, "בוחרים תמונה"), (10, "הרקע נעלם תוך שניות"), (15, "רקע חדש והורדה"))),
     ("UbZcfP3uCjM", "edit-pdf-short-v3", "computer", ["/kelim/machshev/chatima/"], ch((0, "עריכת PDF בחינם"), (6, "בוחרים קובץ PDF"), (9, "ממלאים ומסמנים וי"), (15, "חותמים ושומרים"))),
+    # מדריכי רוחב שעלו ב-6.12.2026 ועדיין לא היו משויכים (נדרש כדי שהסנכרון ירוץ)
+    ("NkdyQublBdM", "dapei-tzvia-madrich-ofki", "study", ["/kelim/hadpasa/dapei-tzvia/"], []),
+    ("a7-Ceu4uhZY", "mi-mitkasher-madrich-ofki", "computer", ["/kelim/machshev/mi-mitkasher/"], []),
+    ("cBUvWolGLtQ", "miluim-madrich-ofki", "money", ["/kelim/miluim/yamim/"], []),
+    # 6.12.2026 (סבב 3): ארבעה מדריכים לדפי כלים
+    ("qMwJl-mNXUs", "tefillin-short-v3", "kodesh", ["/kodesh/tefillin/"], ch((0, "סדר הנחת תפילין"), (6, "מתי מניחים לפי העיר"), (10, "הנחתי תפילין ורצף יומי"), (15, "הסדר והברכות שלב אחרי שלב"))),
+    ("j6WZkyMrzM4", "tehillim-short-v3", "kodesh", ["/kodesh/tehillim/"], ch((0, "תהילים לרפואה: סיום בקישור"), (7, "לרפואה או לעילוי נשמה"), (13, "חלוקה לפי פרקים, ימים או ספרים"), (18, "קישור לקבוצה ורואים כמה נלקחו"))),
+    ("bz0w663Trx4", "wordle-short-v3", "study", ["/kelim/chashiva/mila/"], ch((0, "וורדל בעברית"), (6, "מקלידים מילה בת חמש אותיות"), (13, "צבע לכל אות"), (20, "מילה ביום או ללא הגבלה"))),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
