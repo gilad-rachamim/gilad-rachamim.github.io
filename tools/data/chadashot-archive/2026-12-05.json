@@ -1,0 +1,183 @@
+{
+ "day": "2026-12-05",
+ "editions": [
+  {
+   "name": "מה קרה בשבת",
+   "time": "18:45",
+   "at": "2026-12-05T16:45:50.691Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ה כסלו תשפ״ז",
+    "day": "שבת"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "גדי איזנקוט צפוי להודיע בקרוב אם עלה בידו להקים ממשלה, ברקע מגעים עם המפלגות החרדיות סביב מתווה הגיוס והצעות נוספות לממשלת אחדות.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2779630/"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017924-איזנקוט-לחרדים-אם-זה-לא-יקרה-אלך-לבחירות"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1825811/"
+       }
+      ]
+     },
+     {
+      "text": "כוחות צה״ל חיסלו חוליה של שישה מחבלים חמושים שנעה מאזור סוריה לעבר הגבול, וחילצו את גופותיהם מהשטח.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1825839/"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/sjotu211exl"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144061"
+       }
+      ]
+     },
+     {
+      "text": "מטוס קרב מסוג F-16 של צבא ארה״ב התרסק סמוך למצר הורמוז, והטייס חולץ בשלום. נסיבות האירוע נבדקות.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1825800/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144059"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017918-מטוס-קרב-אמריקני-התרסק-במצר-הורמוז"
+       }
+      ]
+     },
+     {
+      "text": "מערכת חורפית משמעותית מביאה עמה גשמים חזקים, חשש להצפות ושלג בחרמון. כמויות המשקעים בחלק מאזורי החוף הגיעו לשיא של עשרות שנים.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238136-0/"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017922-השירות-המטאורולוגי-עדכון-קריטי-לשבוע"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383964646"
+       }
+      ]
+     },
+     {
+      "text": "צה״ל והשב״כ חיסלו ברצועת עזה שני מחבלי חמאס, בהם סגן מפקד חוליית נוח׳בה, שפעלו לשיקום תשתיות הטרור.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/idf-shin-bet-eliminate-two-hamas-terrorists-gaza"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/ry8ugnzgxg"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017917-צהל-ושבכ-חיסלו-שני-מחבלים-שפעלו-לשיקום"
+       }
+      ]
+     },
+     {
+      "text": "אושרו עשרה תחומי שיפוט חדשים ביהודה ושומרון, לצד הרחבות של יישובים קיימים.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1825816/"
+       }
+      ]
+     },
+     {
+      "text": "משרד הבריאות פרסם הודעת החזרה (ריקול) לצנצנות סילאן טבעי 900 גרם של חברת 'טעמי הגליל', בעקבות חשש לשברי זכוכית.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017910-ריקול-למוצר-הסילאן-שברי-זכוכית-נמצאו"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA/1238128-0/"
+       }
+      ]
+     },
+     {
+      "text": "נשיא ארה״ב דונלד טראמפ הודיע על מינויו של שגריר ארה״ב באו״ם, מייק וולץ, לתפקיד דובר הבית הלבן הבא.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1825809/"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/world/article-1395478"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "איסתלק לבית עולמו הגאון הצדיק רבי ראובן גרוס זצ״ל, ראש ישיבת המקובלים 'שער השמים'.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746478"
+       }
+      ]
+     },
+     {
+      "text": "שני ילדים נפצעו בירושלים ובבני ברק כתוצאה מנפילה מטריבונות (פארנצ'עס) בבתי כנסת.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/boy-falls-synagogue-podium-jerusalem"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746482"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "מחיר הביטקוין רשם ירידות חדות והשלים צניחה של כ-66% משווי השיא שלו שנרשם בחודש אוקטובר.",
+      "sources": [
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144055"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/s1yyhswg7e"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566354"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  }
+ ]
+}
