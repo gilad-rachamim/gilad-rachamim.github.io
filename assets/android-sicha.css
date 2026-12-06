@@ -10,6 +10,8 @@
 .as-alt{border-top:1px solid var(--line);padding:.55rem 0}
 .as-alt p{margin:.2rem 0}
 #as-var{min-height:44px}
+/* body[data-site] makes --ink-2 dark in the light theme, so iphone.css gave dark text on a dark field */
+#as-var,#as-who,#as-tags{background:var(--bg-2,#1f1a14);color:var(--cream)}
 .as-in{width:100%;resize:vertical;line-height:1.5;field-sizing:content;min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--cream);font:inherit;padding:.4rem .6rem}
 #as-tasks li{display:flex;gap:.5rem;align-items:center;margin:.35rem 0}
 #as-tasks input[type=checkbox],.ys-tasks input[type=checkbox]{width:24px;height:24px;flex:0 0 24px;accent-color:var(--gold)}
