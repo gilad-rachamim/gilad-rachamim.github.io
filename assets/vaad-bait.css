@@ -1,0 +1,124 @@
+/* הודעה לדיירים (/bait/hodaa-ladayarim/): טופס, תצוגה מקדימה, הדף המעוצב (.vp), הדפסה ומסך לובי. כל המידות ביחידת --u = אחוז מרוחב הדף. */
+.vb-wrap{max-width:62rem;margin:0 auto;padding:0 1rem 1rem}
+.vb-form{display:grid;gap:1rem}
+.vb-fs{border:1px solid var(--line);border-radius:14px;padding:1rem 1rem .6rem;margin:0;min-width:0;display:grid;gap:.8rem}
+.vb-fs>legend{font-weight:800;padding:0 .4rem;color:var(--ink)}
+.vb-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+.vb-row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:flex-end}
+.vb-row .field{flex:1 1 14rem}
+.vb-btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.vb-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.vb-chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:.45rem .9rem;font:inherit;font-size:.95rem;cursor:pointer;min-height:44px}
+.vb-chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.vb-checks{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+.vb-chk{display:inline-flex;align-items:center;gap:.45rem;min-height:44px}
+.vb-chk input{width:1.25rem;height:1.25rem}
+.vb-radios{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+.vb-radios label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px}
+.vb-ex-row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:.4rem;margin-bottom:.4rem}
+.vb-redt{color:#b00000;font-weight:800}
+.vb-imp-f textarea{border-color:#c00000!important}
+.vb-red-btn{margin-top:.4rem}
+.vb-hint{font-size:.9rem;color:#475569;margin:.2rem 0}
+.vb-note{font-size:.92rem;color:#475569;margin:.5rem 0}
+.vb-lnk{background:none;border:0;color:var(--brand);text-decoration:underline;font:inherit;cursor:pointer;padding:.5rem}
+.vb-h{font-family:var(--serif);font-size:1.3rem;text-align:center;margin:1.4rem 0 .6rem}
+.vb-view{display:flex;justify-content:center;padding:.2rem 0 1rem}
+.vb-outs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center}
+.vb-lbs{display:inline-flex;gap:.4rem;align-items:center;font-size:.92rem}
+.vb-lbs input{width:4.2rem;padding:.4rem;border:2px solid #b8c6e0;border-radius:8px;font:inherit}
+.vb-ctx{margin:.8rem 0;text-align:center}
+.vb-ctx-a{display:inline-block;background:#fff8e1;border:1.5px solid #e6c36a;border-radius:12px;padding:.7rem 1rem;color:#4a3500;font-weight:700;text-decoration:none}
+.vb-after{background:#eef6ff;border:1.5px solid #b8d0f0;border-radius:14px;padding:.8rem 1rem;margin:.8rem 0}
+.vb-after h2{font-size:1.1rem;margin:0 0 .3rem}
+.vb-more{margin-top:1rem;padding:.6rem 1rem}
+.vb-more summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.vb-filebtn{cursor:pointer}
+.vb-sv{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.vb-sv li{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:.3rem 0}
+.vb-sv-b{display:flex;gap:.3rem}
+.vb-rel .bcards{display:grid;gap:.85rem}
+@media (min-width:700px){.vb-rel .bcards{grid-template-columns:1fr 1fr}}
+.vb-all{margin-top:1rem;text-align:center}
+.vb-rel{background:#f6f9ff;border-radius:18px;max-width:62rem;margin-top:.6rem}
+.vb-rel .bcards a{display:grid;grid-template-columns:3.2rem 1fr;gap:.2rem .9rem;align-items:start;padding:1rem;border-radius:16px;border:1.5px solid #b8c6e0;background:#fff;text-decoration:none;color:var(--ink)}
+.vb-rel .bcards a:hover,.vb-rel .bcards a:focus-visible{border-color:var(--brand)}
+.vb-rel .bcards .em{grid-row:span 2;font-size:2rem;display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:14px;background:#e8f0ff}
+.vb-rel .bcards b{font-size:1.1rem}
+.vb-rel .bcards .d{color:#334155;font-size:.95rem}
+
+/* ---------- הדף המעוצב ---------- */
+.vp{--u:4px;--k:1;--red:#c00000;--ink:#1b2430;--acc:#1f4e79;--bg:#fff;--soft:#eef3f8;--mu:#475569;--bd:var(--acc);
+  position:relative;box-sizing:border-box;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);direction:rtl;text-align:right;font-family:var(--sans,system-ui,Arial,sans-serif);
+  font-size:calc(var(--u) * 3 * var(--k));line-height:1.3;padding:calc(var(--u) * 4.5);border:calc(var(--u) * .7) solid var(--bd);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.vp *{box-sizing:border-box}
+.vb-view>.vp{contain:layout paint style}
+.vp-band{display:none}
+.vp-hd{display:flex;align-items:center;gap:.9em;font-size:.62em;margin-bottom:.7em;color:var(--mu)}
+.vp-logo{height:3em;width:auto;max-width:7em;object-fit:contain}
+.vp-bn b{display:block;font-size:1.2em;color:var(--acc)}
+.vp-bn span{display:block}
+.vp-t{font-size:2.6em;font-weight:900;line-height:1.08;margin:.05em 0 .3em;color:var(--acc);text-wrap:balance}
+.vp-when{background:var(--soft);border-radius:.4em;padding:.45em .75em;margin-bottom:.7em;display:flex;flex-wrap:wrap;gap:.1em 1.2em;align-items:baseline}
+.vp-d{font-size:1.25em;font-weight:900}
+.vp-h{font-size:.8em;color:var(--mu)}
+.vp-tm{font-size:1.25em;font-weight:900}
+.vp-pl{font-size:.95em;flex-basis:100%}
+.vp-cols{display:flex;flex-direction:column;gap:.65em}
+.vp-c2{order:-1}
+.vp p{margin:.25em 0}
+.vp-imp{border:.16em solid var(--red);border-radius:.4em;background:#fff1f1;padding:.45em .8em;color:var(--red)}
+.vp-ih{font-weight:900;font-size:1.3em;line-height:1.1}
+.vp-imp ul{margin:.25em 0 0;padding-inline-start:1.15em;font-weight:800;font-size:1.08em}
+.vp-imp li{margin:.12em 0}
+.rd{color:var(--red);font-weight:800}
+.vp-req h2{font-size:1em;margin:.5em 0 .1em;color:var(--acc);font-weight:900}
+.vp-req ul{margin:0;padding-inline-start:1.15em}
+.vp-ex{display:grid;grid-template-columns:auto 1fr;gap:.1em .8em;margin:.6em 0 0}
+.vp-ex dt{font-weight:800}
+.vp-ex dd{margin:0}
+.vp-sign{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:1em;border-top:.07em solid var(--bd);padding-top:.5em}
+.vp-sg b{display:block;font-size:1.1em}
+.vp-sg span{font-size:.8em;color:var(--mu)}
+.vp-qr{width:4.4em;height:4.4em;image-rendering:pixelated}
+.vp-ft{font-size:.5em;color:var(--mu);text-align:center;margin-top:.6em}
+/* סגנונות */
+.s-warm{--bg:#fff7e8;--acc:#8a4b12;--soft:#ffe9c2;--mu:#5f4b36;--bd:#d9a35b;border-radius:calc(var(--u) * 2)}
+.s-urgent{--acc:#1b2430;--bd:var(--red);--soft:#f3f4f6}
+.s-urgent .vp-band{display:block;background:var(--red);color:#fff;font-weight:900;text-align:center;font-size:1.2em;letter-spacing:.1em;margin:calc(var(--u) * -4.5) calc(var(--u) * -4.5) .5em;padding:.3em}
+.s-chag{--bg:linear-gradient(180deg,#fffbe6,#e9f1ff);--acc:#1a3a6e;--soft:rgba(255,255,255,.75);--bd:#c9a227;--mu:#3d4a63}
+.s-chag{border-style:double;border-width:calc(var(--u) * 1.2)}
+.s-bw{--bg:#fff;--acc:#000;--ink:#000;--red:#000;--soft:#fff;--mu:#222;--bd:#000}
+.s-bw .vp-imp{background:#fff;border-width:.28em}
+.s-bw .vp-ih{background:#000;color:#fff;padding:.1em .4em;display:inline-block;border-radius:.2em}
+.s-bw .rd{text-decoration:underline;text-decoration-thickness:.12em}
+.s-bw .vp-when{border:.08em solid #000}
+/* מסך רחב: שתי עמודות */
+.o-s .vp-cols{display:grid;grid-template-columns:1fr 1.15fr;gap:1.2em;align-items:start}
+.o-s .vp-cols.one{grid-template-columns:1fr}
+.o-s .vp-c2{order:-1}
+.o-s .vp-t{font-size:2.4em}
+
+/* ---------- מסך לובי ---------- */
+.vb-lobby{position:fixed;inset:0;background:#000;z-index:9999;display:grid;place-items:center}
+.vb-lb-stage{position:relative}
+.vb-lb-stage .vp-box{position:absolute;inset:0}
+.vb-lb-clock{position:absolute;top:10px;left:14px;color:#fff;background:rgba(0,0,0,.6);padding:.25em .8em;border-radius:12px;text-align:center;font-size:clamp(14px,2vw,30px);line-height:1.2;z-index:2}
+.vb-lb-clock b{display:block;font-size:1.5em}
+.vb-lb-x{position:absolute;bottom:10px;right:14px;background:rgba(0,0,0,.6);color:#fff;border:1px solid #fff;border-radius:10px;padding:.5em 1em;font:inherit;cursor:pointer;z-index:2;opacity:.35}
+.vb-lb-x:hover,.vb-lb-x:focus{opacity:1}
+
+/* ---------- הדפסה ---------- */
+#vb-sheet{display:none}
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important}
+  body>*:not(#vb-sheet){display:none!important}
+  #vb-sheet,#vb-sheet *{visibility:visible!important}
+  #vb-sheet{display:block!important}
+  .vp-sh{break-inside:avoid;overflow:hidden;box-sizing:border-box;page-break-after:avoid}
+  .vp-sh.cut{border-bottom:.3mm dashed #888}
+  .vp-sh .vp{width:100%;height:100%}
+}
+@media (max-width:520px){.vb-ex-row{grid-template-columns:1fr auto}.vb-ex-row input:nth-child(2){grid-column:1}}
