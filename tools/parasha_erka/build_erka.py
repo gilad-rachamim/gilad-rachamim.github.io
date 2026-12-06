@@ -73,6 +73,8 @@ def verify(d):
 
 
 E = html.escape
+import base64
+LOGO_IMG = '<img class="lgi" alt="" src="data:image/png;base64,%s">' % base64.b64encode((Path(__file__).resolve().parents[2] / "assets" / "icon-kelim-192.png").read_bytes()).decode()
 SITE = "https://hakelim.com/matana/parasha/"
 HAKDASHA = "https://hakelim.com/kodesh/parasha/hakdasha/?utm_source=pdf&utm_medium=hakdasha&utm_campaign=erka"
 FONTS = ROOT / "assets" / "fonts"
@@ -140,7 +142,7 @@ def render(d, zm=None):
     css = font("Assistant-wght.woff", "Assistant") + font("FrankRuhlLibre-wght.woff", "Frank Ruhl Libre") + CSS
     return """<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>%(title)s – %(sub)s</title><style>%(css)s</style></head><body>
 <header>
-<div class="top"><span class="logo">הכלים</span><span class="brand">מיזם הכלים של גילעד רחמים</span><span class="site">hakelim.com</span></div>
+<div class="top">LOGO_IMG_X<span class="brand">מיזם הכלים של גילעד רחמים</span><span class="site">hakelim.com</span></div>
 <p class="bsd">בס״ד</p>
 <h1>%(title)s</h1><p class="sub">%(sub)s</p><p class="date">%(date)s</p>
 %(zm)s
@@ -155,15 +157,15 @@ def render(d, zm=None):
 <footer>
 <div class="share">%(qr)s<div><b>קיבלתם את הערכה מחבר?</b><br>כל יום חמישי ערכה חדשה למייל, בחינם.<br>סורקים את הקוד או נכנסים: <a href="%(site)s?utm_source=pdf&amp;utm_medium=share&amp;utm_campaign=erka">hakelim.com/matana/parasha</a></div></div>
 <p class="give"><b>להקדיש את הערכה של שבוע הבא</b>, לעילוי נשמת, לרפואה או להצלחה, בכל סכום<br>ביט / פייבוקס 058-404-9049 · <a href="%(hak)s">לטופס ההקדשה</a></p>
-<p class="by"><span class="logo dark">הכלים</span> מיזם הכלים של גילעד רחמים · בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות · מיזם חסד, בלי כוונת רווח</p>
+<p class="by">LOGO_IMG_X מיזם הכלים של גילעד רחמים · בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות · מיזם חסד, בלי כוונת רווח</p>
 <p class="more">זמני השבת לפי Hebcal (ירושלים 40 דק׳ לפני השקיעה, חיפה 30, תל אביב ובאר שבע 18). עיר אחרת: <a href="%(zmu)s">hakelim.com/kodesh/shabat</a></p>
 <p class="more">עוד כלים בחינם לבית ולשבת: <a href="https://hakelim.com/kelim/?utm_source=pdf&amp;utm_medium=brand&amp;utm_campaign=erka">hakelim.com/kelim</a></p>
 <p class="gniza">הדף מכיל דברי תורה ופסוקים – נא לנהוג בו בכבוד ולהניחו בגניזה.</p>
-</footer></body></html>""" % {
+</footer></body></html>""".__mod__({
         "title": E(d["title"]), "sub": E(d["subtitle"]), "date": E(d["date"]), "intro": E(d["intro"]), "css": css,
         "nitems": len(d["items"]), "nlv": len(d["quiz"]), "ded": dedication_box(d), "zm": zmanim_box(zm) if zm else "", "zmu": E(ZMANIM_URL), "qr": qr, "site": SITE, "hak": E(HAKDASHA),
         "cards": "\n".join(cards), "quiz": "".join(quiz), "dtitle": E(dis["title"]), "dlabel": E(dis.get("answers_label", "שלוש התשובות של הבית יוסף:")),"dlead": E(dis["lead"]),
-        "dans": "".join("<li>%s</li>" % E(a) for a in dis["answers"]), "dsrc": E(dis["source"]), "answers": answers}
+        "dans": "".join("<li>%s</li>" % E(a) for a in dis["answers"]), "dsrc": E(dis["source"]), "answers": answers}).replace("LOGO_IMG_X", LOGO_IMG)
 
 
 CSS = """
@@ -176,7 +178,7 @@ header{position:relative;background:linear-gradient(135deg,#4b1d95,#c2185b 60%,#
 header:before,header:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
 header:before{width:170px;height:170px;top:-70px;left:-50px}header:after{width:230px;height:230px;bottom:-130px;right:-70px}
 .top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;color:#2a1250;border-radius:99px;padding:4px 6px 4px 14px;font-size:10.5pt;font-weight:700}
-.logo{background:#ffe600;color:#2a1250;border-radius:99px;padding:1px 12px;font-weight:900;font-size:11pt}.logo.dark{background:#4b1d95;color:#fff}
+.lgi{width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-inline-end:6px}.logo{background:#ffe600;color:#2a1250;border-radius:99px;padding:1px 12px;font-weight:900;font-size:11pt}.logo.dark{background:#4b1d95;color:#fff}
 .site{direction:ltr;font-weight:800;color:#4b1d95}
 .bsd{position:relative;margin:5px 0 0;font-size:9pt;text-align:right;opacity:.9}
 header h1{position:relative;font-size:35pt;margin:0;font-weight:900;line-height:1.1;letter-spacing:-.3pt}
