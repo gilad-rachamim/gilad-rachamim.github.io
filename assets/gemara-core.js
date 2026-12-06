@@ -158,7 +158,7 @@
       var end = GM.$('#gm-end', box); if (o.onDone) o.onDone({ ok: ok, total: tot, xp: xp + bonus, failed: failed, perfect: perfect, pc: pc }, end);
     }
     function show() {
-      GM._qi = i; if (i >= tot) return fin(false); var q = qs[i]; box.innerHTML = head() + '<div class="gm-card" id="gm-qc"></div>'; var c = GM.$('#gm-qc', box);
+      GM._qi = i; if (i >= tot) return fin(false); var q = qs[i]; box.innerHTML = head() + '<div class="gm-card" id="gm-qc"></div>'; var c = GM.$('#gm-qc', box); try { var rb = box.getBoundingClientRect(); if (rb.top < 0) window.scrollTo(0, window.scrollY + rb.top - 8); } catch (e) {}
       if (q.t === 'pairs') return pairs(q, c);
       var h = '<div class="gm-q">' + GM.esc(q.q) + '</div>'; if (q.w) h += '<div class="gm-w" lang="arc">' + GM.esc(q.w) + '</div>'; if (q.big) h += '<div class="gm-w" style="color:#1f2937">' + GM.esc(q.big) + '</div>';
       if (q.ex) { var ex = GM.esc(q.ex); if (q.exmark) ex = ex.replace(GM.esc(q.exmark), '<b class="gm-kw">' + GM.esc(q.exmark) + '</b>'); h += '<div class="gm-ex" lang="arc">' + ex + '</div>'; }
@@ -171,7 +171,7 @@
           if (good) { ok++; var g = o.xpPer || 10; xp += g; b.classList.add('ok'); fb.className = 'gm-fb ok'; fb.innerHTML = '✅ נכון! +' + g + ' נקודות<br>' + GM.esc(q.why || '') + '<br>' + srcLine(q); GM.snd('ok'); GM.addXp(g, o.tool, b); }
           else { bad++; hearts--; b.classList.add('bad'); c.classList.add('gm-shake'); fb.className = 'gm-fb bad'; fb.innerHTML = '❌ לא בדיוק. ' + GM.esc(q.why || '') + '<br>' + srcLine(q); GM.snd('bad'); }
           if (q.key) GM.srsMark(q.key, good); if (o.onAnswer) o.onAnswer(q, good);
-          var nx = GM.$('#gm-nx', c); nx.hidden = false; nx.focus(); nx.onclick = function () { i++; if (hearts <= 0) return fin(true); show(); };
+          var nx = GM.$('#gm-nx', c); nx.hidden = false; try { nx.focus({ preventScroll: true }); } catch (e) { nx.focus(); } nx.onclick = function () { i++; if (hearts <= 0) return fin(true); show(); };
         };
       });
     }
