@@ -25,7 +25,7 @@ h2.hg-title{font-size:1.2rem;margin:1.1rem 0 .6rem;color:var(--ink)}
 .hn-out{min-height:22rem}
 .hn-p{border:1px solid var(--line);border-radius:16px;background:#fff;padding:.9rem 1rem;margin:0 0 .9rem}
 .hn-p p{line-height:1.65;margin:0 0 .5rem}
-h3.hn-h{font-size:1.15rem;margin:0 0 .5rem;color:var(--ink)}
+h2.hn-h{font-size:1.15rem;margin:0 0 .5rem;color:var(--ink)}
 .hn-say{background:#f1f6ff;border-radius:10px;padding:.5rem .7rem}
 .hn-do{margin:.2rem 0 .7rem;padding-inline-start:1.3rem;line-height:1.6}
 .hn-p .hg-card{border-color:#dfe6f2;background:#fbfcff}
@@ -36,3 +36,4 @@ h3.hn-h{font-size:1.15rem;margin:0 0 .5rem;color:var(--ink)}
 .hn-res{border-radius:12px;padding:.6rem .8rem;background:#fff;line-height:1.6}
 .hn-res p{margin:0 0 .4rem}.hn-res ul{list-style:disc;padding-inline-start:1.2rem;margin:0}
 .hn-yel{background:#fff6d6}.hn-red{background:#fde8e8}
+.rel-all a.gold{display:inline-block;min-height:24px;padding:.2rem 0;line-height:1.5}

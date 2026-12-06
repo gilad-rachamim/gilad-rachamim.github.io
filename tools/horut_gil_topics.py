@@ -215,7 +215,7 @@ def panel(i, b, cur, card, IT, say):
     label, tag, text, line, todo, ids, u = b
     by = {it['id']: it for it in IT}
     cards = ''.join(card(by[n], by[n]['L']) for n in ids if n in by)
-    return ('<div class="hn-p" data-p="%d"%s>\n<h3 class="hn-h">%s – %s</h3>\n<p>%s %s</p>\n'
+    return ('<div class="hn-p" data-p="%d"%s>\n<h2 class="hn-h">%s – %s</h2>\n<p>%s %s</p>\n'
             '<p class="hn-say"><b>%s:</b> %s</p>\n<ul class="hn-do">%s</ul>\n%s</div>') % (
         i, '' if i == cur else ' hidden', e(label), e(tag), e(text), src(u), e(say), e(line),
         ''.join('<li>%s</li>' % e(t) for t in todo), cards)
