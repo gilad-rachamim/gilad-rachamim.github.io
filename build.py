@@ -89,6 +89,7 @@ SITES = {
         "desc": "קניות, תורנויות, שבת ואורחים ומי מביא מה. בחינם, בלי הרשמה.",
         "css": ["/assets/bait.css"], "js": ["/assets/bait.js"],
         "nav": [("kniyot", "/bait/kniyot/", "קניות"), ("toranut", "/bait/toranut/", "תורנויות"),
+                ("hodaa-ladayarim", "/bait/hodaa-ladayarim/", "הודעה לדיירים"),
                 ("shabat", "/bait/shabat/", "שבת ואורחים"), ("mevi", "/bait/mevi/", "מי מביא מה"),
                 ("kelim", "/kelim/", "כל הכלים")],
     },
