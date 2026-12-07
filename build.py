@@ -7,11 +7,12 @@
 
 הרצה:  python3 build.py
 """
-import json, os, re, pathlib, datetime, hashlib
+import json, os, re, sys, pathlib, datetime, hashlib
 import urllib.parse
 import html as html_lib
 
 ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tools")); import autolink
 SRC = ROOT / "src" / "pages"
 LAYOUT = (ROOT / "src" / "layout.html").read_text(encoding="utf-8")
 # כותרת ארוכה (29.11.2026): גוגל חותך אחרי כ-60 תווים. מעל 60 תווים הסיומת הארוכה מוחלפת ב"| הכלים",
@@ -1612,6 +1613,7 @@ for path in sorted(SRC.rglob("*.html")):
     # 5.12.2026: רכיב משותף <!--include:שם--> מתוך src/partials/שם.html (דף המכירה של הקורס בדפי התודה של /matana/)
     for _ in range(2):  # רכיב בתוך רכיב (עומק אחד): הסילבוס בתוך דף המכירה
         content = re.sub(r"<!--include:([\w-]+)-->", lambda m: (ROOT / "src" / "partials" / (m[1] + ".html")).read_text(encoding="utf-8"), content)
+    content = autolink.apply(url_path, meta, content, ROOT, {x["u"] for x in catalog()[1] if x["sf"]})  # קישורים בתוך הטקסט: tools/autolink.py
     content += "" if (meta.get("bare") or meta.get("guest")) else seo_related(url_path) + (tool_nav(url_path) if site else "")
     dv_blk, dv_ld = demo_block(meta, url) if site else ("", "")
     content = insert_demo(content, dv_blk)
@@ -1828,6 +1830,7 @@ _vsm.append("</urlset>")
 print("video-sitemap:", len(_vsm) - 3, "pages")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /mohel/todah/\nDisallow: /kelim/apps/*.apk\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/video-sitemap.xml\n", encoding="utf-8", newline="\n")
 print("sitemap:", len(pages), "pages")
+autolink.report(set(INDEX))
 # ---------- אינדקס חיפוש לכל האתר (assets/search-index.json) – נוצר בכל build, נטען בחיפוש שבראש כל דף ----------
 def write_search_index():
     out = []

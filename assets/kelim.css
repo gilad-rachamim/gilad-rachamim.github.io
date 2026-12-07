@@ -665,3 +665,5 @@ html[data-theme="dark"] .dom>a:hover{transform:none}
   body[data-site] .k-hero h1{color:#000!important}
   a{color:#000!important;text-decoration:underline}
 }
+/* קידום 7.12: הכלים הכי מבוקשים (דף הבית + תחתית) וקישורים בטקסט */
+.pop-links{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}.pop-links a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--bg-2)}.ft .ft-pop{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center;margin-top:1.2rem;font-size:.95rem}.ft .ft-pop a{display:inline-flex;align-items:center;min-height:28px}.k-sec a.al{text-decoration:underline;text-underline-offset:.15em}.al-more p{color:var(--muted)}
