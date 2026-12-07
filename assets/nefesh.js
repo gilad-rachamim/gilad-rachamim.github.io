@@ -62,41 +62,24 @@
   // =====================================================================
   // N1 רגע קשה
   // =====================================================================
+  // הנשימה עצמה ב-assets/rega-core.js (משותפת עם "קשה לי עכשיו" בתיק הרפואי)
   var br = $('breath');
-  if (br) {
-    var ball = br.querySelector('.ball'), say = br.querySelector('.say'), cap = $('breath-cap'), go = $('breath-go');
-    var PH = [['לשאוף באף', 4, 2.15], ['להחזיק', 7, 2.15], ['לנשוף לאט מהפה', 8, 1]];
-    var running = false, timer = null, cycle = 0, CYCLES = 4;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function stop(msg) {
-      running = false; clearTimeout(timer);
-      ball.style.transitionDuration = '1.2s'; ball.style.transform = 'scale(1)';
-      say.innerHTML = ''; go.textContent = cycle ? 'עוד סבב נשימות' : 'להתחיל לנשום ביחד';
-      cap.textContent = msg || '';
-    }
-    function phase(i, left) {
-      if (!running) return;
-      var p = PH[i];
-      if (left === p[1]) {
-        ball.style.transitionDuration = reduce ? '0s' : p[1] + 's';
-        ball.style.transform = 'scale(' + p[2] + ')';
-        cap.textContent = p[0] + ' (' + p[1] + ')' + '  ·  סבב ' + (cycle + 1) + ' מתוך ' + CYCLES;
-      }
-      say.innerHTML = '<span>' + esc(p[0].split(' ')[0]) + '<small>' + left + '</small></span>';
-      timer = setTimeout(function () {
-        if (left > 1) return phase(i, left - 1);
-        if (i < 2) return phase(i + 1, PH[i + 1][1]);
-        cycle++;
-        if (cycle >= CYCLES) { cycle = CYCLES; return stop('יפה. ארבעה סבבים. אפשר להמשיך לשבת רגע, או לנשום עוד סבב.'); }
-        phase(0, PH[0][1]);
-      }, 1000);
-    }
+  if (br && window.Rega) {
+    var go = $('breath-go');
+    var breath = window.Rega.breath(br, {
+      pattern: '478', cycles: 4, count: true, caption: $('breath-cap'),
+      doneText: 'יפה. ארבעה סבבים. אפשר להמשיך לשבת רגע, או לנשום עוד סבב.',
+      onStop: function (r) { go.textContent = r.cycle ? 'עוד סבב נשימות' : 'להתחיל לנשום ביחד'; }
+    });
     go.addEventListener('click', function () {
-      if (running) return stop('עצרנו. אפשר לחזור לזה בכל רגע.');
-      running = true; cycle = 0; go.textContent = 'לעצור';
-      phase(0, PH[0][1]);
+      if (breath.running()) return breath.stop('עצרנו. אפשר לחזור לזה בכל רגע.');
+      go.textContent = 'לעצור';
+      breath.start();
       used('breath');
     });
+  } else if (br) {
+    // הליבה לא נטענה: לא משאירים כפתור שלא עושה כלום בדף של רגע קשה
+    $('breath-go').addEventListener('click', function () { $('breath-cap').textContent = 'הנשימה לא נטענה. לרענן את הדף.'; });
   }
 
   var wordsBox = $('mywords');
@@ -109,7 +92,7 @@
         (list.length ? '' : '<p class="note" style="text-align:center">אלה משפטים לדוגמה. כשיהיה רגע טוב, אפשר לכתוב כאן את המשפטים שלך, במילים שלך.</p>');
       var pb = $('mypeople');
       var pl = people.filter(function (p) { return p && p.n && p.p; });
-      pb.innerHTML = pl.length ? pl.map(function (p) { return '<a href="' + esc(telHref(p.p)) + '" data-call><span>📞 ' + esc(p.n) + '</span><span class="ph">' + esc(p.p) + '</span></a>'; }).join('')
+      pb.innerHTML = pl.length ? pl.map(function (p) { return '<a href="#call" data-tel="' + esc(telHref(p.p)) + '" data-call><span>📞 ' + esc(p.n) + '</span><span class="ph">' + esc(p.p) + '</span></a>'; }).join('')
         : '<p class="note" style="text-align:center">עוד לא הוספת אנשים. כשיהיה רגע טוב, אפשר להוסיף כאן שלושה אנשים שאפשר להתקשר אליהם.</p>';
       // מכתב לעצמי (N5), אם יש
       var letters = load('letters', []), lb = $('rega-letter');
@@ -148,7 +131,9 @@
       flash($('rega-saved'), 'הועתקו מהמפה. לשמור למטה.');
     });
     document.addEventListener('click', function (e) {
-      if (e.target.closest('[data-call]')) used('call_person');
+      var call = e.target.closest('[data-call]');
+      // href="#call" כדי שמעקב הלחיצות באתר לא ישלח למדידה את שם איש הקשר והמספר
+      if (call) { e.preventDefault(); used('call_person'); location.href = call.getAttribute('data-tel'); }
       if (e.target.closest('[data-line]')) used('call_line', { line: e.target.closest('[data-line]').getAttribute('data-line') });
     });
     renderWords();
