@@ -101,7 +101,7 @@
       '<div class="tr-card"><h3>בדיקות והפניות</h3><p>' + (tasks.length ? tasks.length + ' פתוחות: ' + esc(tasks.map(function (k) { return k.text + (k.expires && M.num(k.expires) < M.num(C.today()) ? ' (פג תוקף)' : k.waiting ? ' (ממתינים לתשובה)' : ''); }).join(', ')) : 'אין בדיקות או הפניות פתוחות.') + '</p></div>' +
       '<div class="tr-card"><h3>הפרטים שלי וכרטיס חירום</h3><p class="tr-mute">תרופות, אלרגיות, אבחנות ואיש קשר – להדפסה לארנק או כתמונה למסך הנעילה.</p><div class="tr-row">' + btn('profile', 'הפרטים שלי', '', 'tr-sm') + btn('card_print', 'להדפיס כרטיס', '', 'tr-sm') + btn('card_img', 'לשמור כתמונה', '', 'tr-sm') + '</div></div>' +
       '<div class="tr-card"><h3>מצב מלווה</h3><label class="tr-check"><input type="checkbox" data-chg="companion"' + (p.companion ? ' checked' : '') + '> <span>בן/בת זוג או הורה רושמים עכשיו "מהצד" (יסומן כתצפית של מלווה)</span></label></div>' +
-      '<div class="tr-card"><h3>נעילה בקוד</h3><p class="tr-mute">מסתירה את התיק בטלפון משותף או מושאל. זו נעילת מסך, לא הצפנה של הטלפון.</p><div class="tr-row">' + (flag('tr-pin') ? btn('pin_off', 'לבטל נעילה', '', 'tr-sm') + btn('lock_now', 'לנעול עכשיו', '', 'tr-sm') : btn('pin_on', 'להגדיר קוד', '', 'tr-sm')) + '</div></div>' +
+      '<div class="tr-card"><h3>נעילה בקוד</h3><p class="tr-mute">לטלפון משותף או מושאל. הנעילה מסתירה את המסך, לא מצפינה את המידע.</p><div class="tr-row">' + (flag('tr-pin') ? btn('pin_off', 'לבטל נעילה', '', 'tr-sm') + btn('lock_now', 'לנעול עכשיו', '', 'tr-sm') : btn('pin_on', 'להגדיר קוד', '', 'tr-sm')) + '</div></div>' +
       '<div class="tr-card"><h3>גיבוי והעברה לטלפון אחר</h3><p class="' + (stale ? 'tr-warn' : 'tr-mute') + '"><b>ניקוי נתוני הדפדפן או החלפת טלפון מוחקים את התיק.</b> ' + (last ? 'גיבוי אחרון: ' + M.he(last) + '.' : 'עוד לא נעשה גיבוי.') + ' כדאי לגבות פעם בחודש.</p>' + storageLine() + '<div class="tr-row">' + btn('backup', 'לשמור קובץ גיבוי', '', 'tr-main') + '<label class="tr-b tr-file">לשחזר מגיבוי<input type="file" accept=".tik,application/octet-stream,text/plain" data-chg="restore"></label>' + btn('import_old', 'לייבא מכלים אחרים באתר', '', 'tr-sm') + btn('wipe', 'למחוק את כל התיק', '', 'tr-sm') + '</div></div>';
   };
   acts.month_wa = function () { var ms = M.monthSummary(S(), C.today()); C.used('month'); C.wa('החודש שלי: ' + M.ARROW[ms.overall] + '\n' + ms.lines.join('\n')); };
@@ -147,7 +147,7 @@
       if (!/^\d{4,10}$/.test(o.pin)) return 'ספרות בלבד, 4 לפחות.';
       if (o.pin !== o.again) return 'שני הקודים לא זהים.';
       hash(o.pin).then(function (h) { put('tr-pin', h); C.used('pin'); C.render(); C.toast('נעילה הופעלה'); });
-    }, { intro: '<p class="tr-mute">שוכחים את הקוד? אפשר רק למחוק את התיק ולשחזר מגיבוי.</p>' });
+    }, { intro: '<p class="tr-mute">הנעילה מסתירה את המסך, לא מצפינה את המידע. שוכחים את הקוד? משחזרים מקובץ גיבוי, או מוחקים את התיק אחרי המתנה של 24 שעות.</p>' });
   };
   acts.pin_off = function () { put('tr-pin', ''); C.render(); C.toast('הנעילה בוטלה'); };
   acts.lock_now = lock;
@@ -160,18 +160,48 @@
     C.closeSheet();
     var app = document.getElementById('tr-app');
     app.classList.add('locked');
-    var el = document.createElement('form');
+    var el = document.createElement('div');
     el.className = 'tr-lock tr-card';
-    el.innerHTML = '<h3>🔒 התיק נעול</h3><label class="tr-f">קוד <input type="password" inputmode="numeric" autocomplete="off"></label><p class="tr-err" aria-live="polite"></p><div class="tr-row"><button type="submit" class="tr-b tr-main">לפתוח</button><button type="button" class="tr-b tr-sm" data-forgot>שכחתי את הקוד</button></div>';
+    el.innerHTML = '<h3>🔒 התיק נעול</h3><form data-unlock><label class="tr-f">קוד <input type="password" data-pin inputmode="numeric" autocomplete="off"></label><p class="tr-err" data-pin-err aria-live="polite"></p><div class="tr-row"><button type="submit" class="tr-b tr-main">לפתוח</button><button type="button" class="tr-b tr-sm" data-forgot>שכחתי את הקוד</button></div></form>' +
+      '<div data-lost hidden><h4>לשחזר מקובץ גיבוי</h4><p class="tr-mute">התיק יוחלף במה שבקובץ, ונעילת הקוד תתבטל.</p><label class="tr-f">קובץ הגיבוי <input type="file" data-bk accept=".tik,application/octet-stream,text/plain"></label><label class="tr-f">הסיסמה של הקובץ <input type="password" data-bk-pass autocomplete="off"></label><p class="tr-err" data-bk-err aria-live="polite"></p><div class="tr-row"><button type="button" class="tr-b tr-main" data-bk-go>לשחזר</button></div>' +
+      '<h4>אין גיבוי? למחוק את התיק</h4><p class="tr-mute" data-wipe-info aria-live="polite"></p><label class="tr-f">כדי לאשר מקלידים "למחוק" <input type="text" data-wipe-word autocomplete="off"></label><p class="tr-err" data-wipe-err aria-live="polite"></p><div class="tr-row"><button type="button" class="tr-b tr-sm" data-wipe-go></button></div></div>';
     app.insertBefore(el, app.firstChild);
-    el.addEventListener('submit', function (e) {
+    var q = function (sel) { return el.querySelector(sel); };
+    q('[data-unlock]').addEventListener('submit', function (e) {
       e.preventDefault();
-      hash(el.querySelector('input').value).then(function (h) {
-        if (h === flag('tr-pin')) { el.remove(); app.classList.remove('locked'); waiting.splice(0).forEach(function (fn) { fn(); }); } else el.querySelector('.tr-err').textContent = 'קוד שגוי.';
+      hash(q('[data-pin]').value).then(function (h) {
+        if (h !== flag('tr-pin')) { q('[data-pin-err]').textContent = 'קוד שגוי.'; return; }
+        put('tr-wipe-at', ''); el.remove(); app.classList.remove('locked'); waiting.splice(0).forEach(function (fn) { fn(); });
       });
     });
-    el.querySelector('[data-forgot]').addEventListener('click', function () {
-      if (window.confirm('בלי הקוד אפשר רק למחוק את התיק מהטלפון (ואז לשחזר מגיבוי, אם יש). למחוק?') && window.confirm('בטוח? אי אפשר לבטל.')) DB.wipe().then(function () { put('tr-pin', ''); location.reload(); });
+    q('[data-forgot]').addEventListener('click', function () { q('[data-lost]').hidden = false; wipeText(); });
+
+    // שחזור: הקוד מתבטל רק אחרי שהקובץ נפתח בסיסמה ונשמר
+    q('[data-bk-go]').addEventListener('click', function () {
+      var f = q('[data-bk]').files && q('[data-bk]').files[0], pass = q('[data-bk-pass]').value.trim(), err = q('[data-bk-err]');
+      if (!f || !pass) { err.textContent = 'בוחרים קובץ ומקלידים את הסיסמה שלו.'; return; }
+      err.textContent = 'פותח…';
+      f.text().then(function (str) { return DB.importBackup(str, pass); }).then(function (s) {
+        return DB.save(s).then(function () { put('tr-pin', ''); put('tr-wipe-at', ''); C.used('restore'); location.reload(); }, function () { err.textContent = 'הקובץ נפתח, אבל לא הצלחתי לשמור. לרענן את הדף ולנסות שוב.'; });
+      }, function (e) { err.textContent = restoreError(e); });
+    });
+
+    // מחיקה: קודם בקשה, ורק 24 שעות אחריה אפשר למחוק. פתיחה עם הקוד מבטלת
+    function wipeText() {
+      var at = Number(flag('tr-wipe-at')) || 0, left = at - Date.now();
+      q('[data-wipe-info]').textContent = !at ? 'המחיקה אפשרית רק 24 שעות אחרי הבקשה, ואי אפשר לבטל אותה אחר כך. פתיחה עם הקוד מבטלת את הבקשה.'
+        : left > 0 ? 'ביקשתם למחוק. אפשר יהיה בעוד ' + Math.ceil(left / 3600000) + ' שעות. פתיחה עם הקוד מבטלת.'
+          : 'עברו 24 שעות. אפשר למחוק עכשיו, ואי אפשר יהיה לשחזר בלי קובץ גיבוי.';
+      q('[data-wipe-go]').textContent = at && left <= 0 ? 'למחוק עכשיו' : 'לבקש מחיקה';
+      q('[data-wipe-go]').disabled = left > 0;
+    }
+    q('[data-wipe-go]').addEventListener('click', function () {
+      var at = Number(flag('tr-wipe-at')) || 0, err = q('[data-wipe-err]');
+      if (at > Date.now()) return;
+      if (q('[data-wipe-word]').value.trim() !== 'למחוק') { err.textContent = 'מקלידים את המילה "למחוק".'; return; }
+      err.textContent = '';
+      if (!at) { put('tr-wipe-at', String(Date.now() + 86400000)); q('[data-wipe-word]').value = ''; wipeText(); return; }
+      DB.wipe().then(function () { put('tr-backup', ''); put('tr-pin', ''); put('tr-wipe-at', ''); location.reload(); }, function () { err.textContent = 'לא הצלחתי למחוק. לרענן את הדף ולנסות שוב.'; });
     });
   }
 
@@ -204,7 +234,7 @@
   };
   acts.wipe = function () {
     if (S().demo) { C.toast('זו דוגמה – אין מה למחוק.'); return; }
-    if (window.confirm('למחוק את כל התיק הרפואי מהטלפון הזה? אי אפשר לבטל.') && window.confirm('בטוח? מומלץ לגבות קודם.')) DB.wipe().then(function () { put('tr-backup', ''); put('tr-pin', ''); location.reload(); });
+    if (window.confirm('למחוק את כל התיק הרפואי מהטלפון הזה? אי אפשר לבטל.') && window.confirm('בטוח? מומלץ לגבות קודם.')) DB.wipe().then(function () { put('tr-backup', ''); put('tr-pin', ''); put('tr-wipe-at', ''); location.reload(); });
   };
 
   var boot = TR.afterBoot;

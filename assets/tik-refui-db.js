@@ -142,7 +142,19 @@
       }).then(function (body) { return JSON.parse(new TextDecoder().decode(body)); });
     });
   }
-  function code6() { var a = new Uint32Array(1); C.getRandomValues(a); return ('00000' + (a[0] % 1000000)).slice(-6); }
+  // קוד לקישור המוצפן: 10 תווים בלי דומים (0/O, 1/I/L). בית מעל הכפולה האחרונה נזרק, כדי שלא תהיה הטיה
+  var ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', FAIR = 256 - 256 % ABC.length;
+  function linkCode() {
+    var out = '', a = new Uint8Array(16);
+    while (out.length < 10) {
+      C.getRandomValues(a);
+      for (var i = 0; i < a.length && out.length < 10; i++) if (a[i] < FAIR) out += ABC[a[i] % ABC.length];
+    }
+    return out;
+  }
+  function showCode(code) { return code.slice(0, 5) + '-' + code.slice(5); }
+  // מה שהוקלד → מה שהוצפן: בלי מקף ורווחים, באותיות גדולות (קוד ישן של 6 ספרות נשאר כמו שהוא)
+  function cleanCode(typed) { return String(typed).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 
   // ---------- גיבוי: כל התיק כולל הקבצים, מוצפן בסיסמה ----------
   function toDataUrl(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(blob); }); }
@@ -243,6 +255,6 @@
     return s;
   }
 
-  var api = { VER: VER, newer: newer, adopt: adopt, empty: empty, normalize: normalize,uid: uid, load: load, save: save, putFile: putFile, getFile: getFile, delFile: delFile, wipe: wipe, seal: seal, unseal: unseal, code6: code6, exportBackup: exportBackup, importBackup: importBackup, oldData: oldData, importOld: importOld, demo: demo };
+  var api = { VER: VER, newer: newer, adopt: adopt, empty: empty, normalize: normalize,uid: uid, load: load, save: save, putFile: putFile, getFile: getFile, delFile: delFile, wipe: wipe, seal: seal, unseal: unseal, linkCode: linkCode, showCode: showCode, cleanCode: cleanCode,exportBackup: exportBackup, importBackup: importBackup, oldData: oldData, importOld: importOld, demo: demo };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (root.TR = root.TR || {}).db = api;
 })(typeof window !== 'undefined' ? window : this);
