@@ -997,8 +997,8 @@ function courseBlock_(slug, step) {
     '<b>רוצים שאלמד אתכם צעד-צעד?</b><br>קורס Claude המלא: 29 שיעורים, כולם מוכנים, 147 ₪ בתשלום חד-פעמי. בלי לדעת לתכנת, בקצב שלכם, בעברית פשוטה. המתנות כלולות, ויש החזר מלא תוך 14 יום.<br>' +
     gBtn(url, 'לפרטים על הקורס, 147 ₪') + '</div>';
 }
-// 7.12.2026: מייל מכירה חד-פעמי של קורס Claude לכל נרשמי המתנות. כבוי עד שגילעד מאשר את הנוסח (KURS_ONCE_ON = true).
-var KURS_ONCE_ON = false;
+// 7.12.2026: מייל מכירה חד-פעמי של קורס Claude לכל נרשמי המתנות. גילעד אישר את הנוסח והשליחה ב-7.12.
+var KURS_ONCE_ON = true;
 var KURS_ONCE_UNTIL = '2026-12-14';
 function kursOnceMail_(name) {
   var url = CFG.SITE + '/matana/claude/shidrug/?utm_source=mail&utm_medium=once&utm_campaign=kurs_once';
