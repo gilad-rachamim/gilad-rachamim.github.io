@@ -148,11 +148,103 @@
 
   function visitsOf(state, doctorId) { return (state.visits || []).filter(function (v) { return !doctorId || v.doctorId === doctorId; }).sort(function (a, b) { return num(b.date) - num(a.date); }); }
 
+  // ---------- ניקוי מידע שמגיע מבחוץ (קישור מוצפן או קובץ גיבוי) לפני שהוא נכנס למסך ----------
+  var DIRS = ['better', 'worse', 'same', 'few', 'up', 'down'];
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?$/;
+  var SWAP = { '<': '‹', '>': '›', '"': '״', "'": '׳', '`': '׳' };
+  var keepQuotes = false;
+  function cleanStr(s) { return String(s).replace(keepQuotes ? /[<>]/g : /[<>"'`]/g, function (c) { return SWAP[c]; }); }
+  // גיבוי של המשתמש עצמו: מירכאות נשארות כמו שנכתבו (מ"ג), הממשק ממילא מנטרל אותן בהצגה
+  function cleanBackup(v) { keepQuotes = true; try { return clean(v); } finally { keepQuotes = false; } }
+  function cleanId(s) { return String(s === undefined || s === null ? '' : s).replace(/[^A-Za-z0-9_-]/g, ''); }
+  function cleanDate(s) { return typeof s === 'string' && DATE_RE.test(s) ? s : ''; }
+  function cleanNum(v, bad) { if (v === null || v === undefined || v === '') return v; var n = Number(v); return isFinite(n) ? n : bad; }
+  function clean(v, k) {
+    k = k || '';
+    if (k === 'overall' || k === 'dir') return DIRS.indexOf(v) >= 0 ? v : 'few';
+    if (typeof v === 'boolean') return v;
+    if (/^(id|[a-z]+Id|track)$/.test(k)) return cleanId(v);
+    if (/^(date|start|stop|due|expires|doneAt|leftDate|since|next)$/.test(k)) return cleanDate(v);
+    if (/^(a|b|left)$/.test(k)) return cleanNum(v, null);
+    if (/^(from|span|perDay|pillsLeft|pack|up|down|same|count)$/.test(k)) return cleanNum(v, 0);
+    if (k === 'good') return v === 'down' ? 'down' : 'up';
+    if (Array.isArray(v)) {
+      if (k === 'doctorIds' || k === 'tracks') return v.map(cleanId).filter(Boolean);
+      if (k === 'dates') return v.map(cleanDate).filter(Boolean);
+      if (k === 's') return v.map(function (p) { p = p || []; return [Number(p[0]) || 0, Number(p[1]) || 0]; });
+      if (k === 'marks') return v.map(function (p) {
+        p = p || [];
+        if (typeof p[0] === 'string' && DATE_RE.test(p[0])) return [p[0], DIRS.indexOf(p[1]) >= 0 ? p[1] : 'same'];
+        return [Number(p[0]) || 0, cleanStr(p[1] || '')];
+      });
+      return v.map(function (x) { return k === 'metrics' && typeof x === 'string' ? cleanId(x) : clean(x); });
+    }
+    if (v && typeof v === 'object') {
+      var out = {};
+      Object.keys(v).forEach(function (key) {
+        if (!/^[A-Za-z0-9_-]+$/.test(key) || key === '__proto__' || key === 'constructor' || key === 'prototype') return;
+        if (k === 'values') { if (isFinite(Number(v[key]))) out[key] = Number(v[key]); }
+        else out[key] = clean(v[key], key);
+      });
+      return out;
+    }
+    if (typeof v === 'string') return cleanStr(v);
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    return v === null ? null : '';
+  }
+
+  // ---------- קו טיפול בשיחה / בתנועה: בלי תרופות, רק שורה אחת אם היה שינוי ----------
+  var GOAL = { up: 'התקדמות', same: 'בלי שינוי', down: 'נסיגה' };
+  var TALK_METRICS = ['mood', 'sleep', 'anxiety', 'func'];
+  function medNote(state, since) {
+    var s0 = num(since), changed = false, by = [];
+    (state.changes || []).forEach(function (c) {
+      var m = byId(state.meds, c.medId);
+      if (!m || m.kind === 'treatment' || !(num(c.date) >= s0)) return;
+      changed = true;
+      var d = byId(state.doctors, m.doctorId), n = d && d.kind !== 'talk' ? d.name : 'לא צוין';
+      if (by.indexOf(n) < 0) by.push(n);
+    });
+    return { changed: changed, by: by };
+  }
+  function medNoteText(n) { return 'שינוי תרופתי מאז הפגישה הקודמת: ' + (n && n.changed ? 'כן, אצל: ' + (n.by || []).join(', ') : 'לא'); }
+  function talkSummary(state, doc, lastV, today) {
+    var t = num(today), since = lastV ? lastV.date : fromNum(t - 28), s0 = num(since);
+    var from = Math.max(Math.min(s0, t - 41), t - 120);
+    var ms = TALK_METRICS.map(function (i) { return metric(state, i); }).map(function (m) {
+      var s = series(state.logs, m.id), cur = between(s, s0, t), prev = between(s, s0 - 21, s0 - 1);
+      var r = lastV && cur.length >= 2 && prev.length >= 2 ? compare(prev, cur, m.good) : trend(state.logs, m, today);
+      return { n: m.name, dir: r.dir, a: r.a, b: r.b, s: s.filter(function (p) { return p[0] >= from && p[0] <= t; }).map(function (p) { return [p[0] - from, p[1]]; }) };
+    });
+    var goals = (doc.goals || []).map(function (g) {
+      var marks = (g.marks || []).slice().sort(function (a, b) { return num(a[0]) - num(b[0]); });
+      var n = { n: g.text, dir: marks.length ? marks[marks.length - 1][1] : '', up: 0, same: 0, down: 0 };
+      marks.forEach(function (k) { if (num(k[0]) >= from && GOAL[k[1]]) n[k[1]]++; });
+      return n;
+    });
+    var tasks = (state.tasks || []).filter(function (k) { return k.doctorId === doc.id; });
+    var practice = tasks.filter(function (k) { return k.type === 'practice' && !k.done; }).map(function (k) { return { n: k.text, count: (k.dates || []).filter(function (d) { return num(d) >= s0 && num(d) <= t; }).length }; });
+    var events = (state.events || []).filter(function (e) { return e.show && num(e.date) >= t - 6 && num(e.date) <= t && (!e.doctorIds || !e.doctorIds.length || e.doctorIds.indexOf(doc.id) >= 0); })
+      .sort(function (a, b) { return num(b.date) - num(a.date); }).map(function (e) { return [he(e.date), e.text + (e.by === 'companion' ? ' (תצפית של מלווה)' : '')]; });
+    var p = state.profile || {};
+    return {
+      k: 'd', kind: 'talk', name: p.name || '', age: p.age || '', allergies: '',
+      doctorId: doc.id, doctor: doc.name, date: today, since: lastV ? lastV.date : '', from: from, span: t - from,
+      overall: overall(ms), metrics: ms, marks: [], meds: [], medNote: medNote(state, since),
+      goals: goals, practice: practice, top: (doc.top || []).filter(Boolean).slice(0, 3), events: events.slice(0, 7),
+      requests: (state.requests || []).filter(function (r) { return !r.got && r.doctorId === doc.id; }).map(function (r) { return r.item; }),
+      questions: (state.questions || []).filter(function (q) { return !q.done && q.doctorId === doc.id; }).map(function (q) { return q.text; }),
+      companion: (state.logs || []).some(function (l) { return l.by === 'companion' && num(l.date) >= s0; }),
+      last: { date: lastV ? lastV.date : '', decided: lastV ? lastV.decided || '' : '', came: lastV ? lastV.came || '' : '', took: lastV ? lastV.took || '' : '', tasks: [] }
+    };
+  }
+
   // כל מה שצריך לדף לפגישה ולדף למטפל, אצל רופא אחד
   function summary(state, doctorId, today) {
     today = today || iso();
     var t = num(today), doc = byId(state.doctors, doctorId) || { id: '', name: '', metrics: [] };
     var past = visitsOf(state, doc.id).filter(function (v) { return num(v.date) <= t; }), lastV = past[0];
+    if (doc.kind === 'talk') return talkSummary(state, doc, lastV, today);
     var since = lastV ? lastV.date : fromNum(t - 28), s0 = num(since);
     var ids = doc.metrics && doc.metrics.length ? doc.metrics : shown(state);
     var from = Math.min(s0, t - 41); from = Math.max(from, t - 120);
@@ -168,7 +260,7 @@
     var meds = taken.filter(function (m) { return !m.stop || num(m.stop) >= s0; }).map(function (m) {
       var st = stock(m, today), d = byId(state.doctors, m.doctorId);
       return {
-        n: m.name, d: m.dose || '', w: m.when || '', mine: m.doctorId === doc.id, by: d ? d.name : '', stop: !!m.stop,
+        n: m.name, d: m.dose || '', w: m.when || '', mine: m.doctorId === doc.id, by: d && d.kind !== 'talk' ? d.name : '', stop: !!m.stop,
         help: HELP[lastHelp(state, m.id)] || '', side: sideEffects(state, m.id, since), left: st ? st.days : null,
         ch: changesOf(state, m.id).filter(function (c) { return num(c.date) >= s0; }).map(function (c) { return he(c.date) + ' ' + CHANGE[c.type] + (c.dose ? ' ' + c.dose : '') + (c.reason ? ' (' + c.reason + ')' : ''); }),
         taken: m.adherence || ''
@@ -261,6 +353,6 @@
     return text.split('\n').map(function (l) { return l.split('').reverse().join('').replace(/[0-9A-Za-z][0-9A-Za-z.\/:\-]*/g, function (w) { return w.split('').reverse().join(''); }); }).join('\n');
   }
 
-  var api = { METRICS: METRICS, HELP: HELP, CHANGE: CHANGE, ARROW: ARROW, DRUGS: DRUGS, iso: iso, num: num, fromNum: fromNum, he: he, avg: avg, metrics: metrics, metric: metric, shown: shown, byId: byId, series: series, trend: trend, overall: overall, beforeAfter: beforeAfter, changesOf: changesOf, sideEffects: sideEffects, lastHelp: lastHelp, stock: stock, lowMood: lowMood, patterns: patterns, monthSummary: monthSummary, visitsOf: visitsOf, summary: summary, extract: extract, fixRtl: fixRtl };
+  var api = { METRICS: METRICS, HELP: HELP, CHANGE: CHANGE, ARROW: ARROW, DRUGS: DRUGS, iso: iso, num: num, fromNum: fromNum, he: he, avg: avg, metrics: metrics, metric: metric, shown: shown, byId: byId, series: series, trend: trend, overall: overall, beforeAfter: beforeAfter, changesOf: changesOf, sideEffects: sideEffects, lastHelp: lastHelp, stock: stock, lowMood: lowMood, patterns: patterns, monthSummary: monthSummary, visitsOf: visitsOf, summary: summary, clean: clean, cleanBackup: cleanBackup, cleanId: cleanId, GOAL: GOAL, medNote: medNote, medNoteText: medNoteText, extract: extract, fixRtl: fixRtl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (root.TR = root.TR || {}).m = api;
 })(typeof window !== 'undefined' ? window : this);

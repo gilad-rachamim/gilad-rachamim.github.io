@@ -15,7 +15,7 @@
   function ocr(images, onp) {
     var T = V + 'tesseract/';
     return (window.Tesseract ? Promise.resolve() : script(T + 'tesseract.min.js')).then(function () {
-      return window.Tesseract.createWorker('heb+eng', 1, { workerPath: T + 'worker.min.js', corePath: T + 'core/', langPath: T + 'lang', gzip: true, logger: function (m) { if (m && m.status === 'recognizing text') onp('מזהה אותיות… ' + Math.round(m.progress * 100) + '%'); } });
+      return window.Tesseract.createWorker('heb+eng', 1, { workerPath: T + 'worker.min.js', corePath: T + 'core/', langPath: T + 'lang', gzip: true, logger: function (m) { if (m && m.status === 'recognizing text') onp('מזהה אותיות… ' + Math.round(m.progress * 100) + ' מתוך 100'); } });
     }).then(function (w) {
       var out = [];
       return images.reduce(function (p, img) { return p.then(function () { return w.recognize(img).then(function (r) { out.push(r.data.text); }); }); }, Promise.resolve())
@@ -102,33 +102,71 @@
   acts.paste = function () {
     C.form('להדביק טקסט של סיכום', [{ k: 'text', l: 'הטקסט', t: 'area', rows: 9, req: true }], function (o, close) { close(); review(o.text, null, {}); return false; }, { ok: 'להמשיך' });
   };
+  var TITLES = /^(ד["״'׳]{1,2}ר|דוקטור|פרופ['׳]?|Dr\.?|Prof\.?|מר|גב['׳]?|פסיכיאטר(ית)?|פסיכולוג(ית)?|פיזיותרפיסט(ית)?|עו["״]ס|מומחה|מומחית|לדוגמה)$/i;
+  function words(name) { return String(name || '').split(/[\s,()\-]+/).filter(function (w) { return w.length > 1 && !TITLES.test(w); }); }
+  function read(text) {
+    var x = (window.TR.k && window.TR.k.extract ? window.TR.k.extract(text) : M.extract(text)) || {};
+    ['drugs', 'sections', 'goals', 'tasks'].forEach(function (k) { if (!Array.isArray(x[k])) x[k] = []; });
+    return x;
+  }
+  var CHANGES = { start: 'התחלה', up: 'העלאת מינון', down: 'הורדת מינון', stop: 'הפסקה' };
   function review(text, file, info) {
-    var x = M.extract(text);
-    var doctors = S().doctors, match = doctors.filter(function (d) { return x.doctor && x.doctor.split(' ').slice(1).some(function (w) { return w.length > 2 && d.name.indexOf(w) >= 0; }); })[0];
-    var have = S().meds.map(function (m) { return m.name.toLowerCase(); });
-    var drugs = x.drugs.filter(function (d) { return have.indexOf(d.name.toLowerCase()) < 0; }).slice(0, 15);
+    var x = read(text);
+    var found_ = words(x.doctor);
+    var match = S().doctors.filter(function (d) { var have = words(d.name); return found_.some(function (w) { return have.indexOf(w) >= 0; }); })[0];
+    var medBy = function (name) { return S().meds.filter(function (m) { return m.name.toLowerCase() === String(name).toLowerCase(); })[0]; };
+    var drugs = x.drugs.filter(function (d) { return d && d.name && !medBy(d.name); }).slice(0, 15);
+    var changes = x.drugs.filter(function (d) { return d && d.name && medBy(d.name) && /^(up|down|stop|start)$/.test(d.change || '') && !(d.change === 'start' && !medBy(d.name).stop); }).slice(0, 10);
     var note = info.failed || (file && text.replace(/\s/g, '').length < 25) ? '<p class="tr-warn">לא הצלחתי לקרוא טקסט מהקובץ. הוא יישמר כמו שהוא – כתבו 3 שורות עיקרים בתיבה.</p>'
       : info.ocr ? '<p class="tr-warn">הטקסט זוהה מתמונה ויכולות להיות טעויות. כדאי לעבור עליו.</p>' : '';
-    var recs = x.sections.filter(function (s) { return /המלצות|המשך|תוכנית|תכנית|הנחיות/.test(s.head); }).map(function (s) { return s.text; }).join('\n').slice(0, 500);
+    var recs = String(x.decided || x.sections.filter(function (s) { return /המלצות|המשך|תוכנית|תכנית|הנחיות/.test(s.head); }).map(function (s) { return s.text; }).join('\n')).slice(0, 500);
+    var next = String(x.next || '').trim(), nextDate = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(next) ? next : '';
+    var opts = function (list) { return list.map(function (t, i) { return [String(i), t]; }); };
     var fields = [
       { k: 'title', l: 'שם המסמך', v: file ? file.name.replace(/\.[a-z0-9]+$/i, '') : 'סיכום ' + (x.date ? M.he(x.date) : ''), req: true },
       { k: 'date', l: 'תאריך' + (x.date ? ' (מצאתי במסמך)' : ''), t: 'date', v: x.date || C.today() },
-      { k: 'doctorId', l: 'רופא' + (x.doctor ? ' (במסמך: ' + x.doctor + ')' : ''), t: 'select', o: C.docOptions().concat(x.doctor && !match ? [['new', '+ להוסיף את ' + x.doctor]] : []), v: match ? match.id : '' },
+      { k: 'doctorId', l: 'רופא או מטפל' + (x.doctor ? ' (במסמך: ' + x.doctor + ')' : ''), t: 'select', o: C.docOptions().concat(x.doctor && !match ? [['new', '+ להוסיף את ' + x.doctor]] : []), v: match ? match.id : '' },
       { k: 'visit', l: 'לרשום גם כביקור בציר הביקורים', t: 'check', v: !!x.date },
       { k: 'decided', l: 'מה הוחלט (לביקור)', t: 'area', v: recs },
       { k: 'text', l: 'הטקסט / העיקרים', t: 'area', rows: 6, v: text }
     ];
-    if (drugs.length) fields.push({ k: 'drugs', l: 'מצאתי תרופות – לסמן את מה שלהוסיף לתרופות (רק אם אתם באמת לוקחים)', t: 'checks', o: drugs.map(function (d, i) { return [String(i), d.name + (d.dose ? ' ' + d.dose : '')]; }) });
+    if (drugs.length) fields.push({ k: 'drugs', l: 'מצאתי תרופות – לסמן את מה שלהוסיף לתרופות (רק אם זה נכון)', t: 'checks', o: opts(drugs.map(function (d) { return d.name + (d.dose ? ' ' + d.dose : '') + (CHANGES[d.change] ? ' (במסמך: ' + CHANGES[d.change] + ')' : ''); })) });
+    if (changes.length) fields.push({ k: 'changes', l: 'שינויים בתרופות שכבר רשומות – לסמן מה לעדכן', t: 'checks', o: opts(changes.map(function (d) { return d.name + ': ' + CHANGES[d.change] + (d.dose && d.change !== 'stop' ? ' ל-' + d.dose : ''); })) });
+    if (x.goals.length) fields.push({ k: 'goals', l: 'יעדים שמצאתי – לסמן מה להוסיף', t: 'checks', o: opts(x.goals) });
+    if (x.tasks.length) fields.push({ k: 'tasks', l: 'משימות שמצאתי – לסמן מה להוסיף', t: 'checks', o: opts(x.tasks) });
+    if (next) fields.push({ k: 'next', l: nextDate ? 'לרשום פגישה הבאה: ' + M.he(nextDate) : 'להוסיף משימה: לקבוע את ההמשך (' + next.slice(0, 80) + ')', t: 'check' });
     C.form('לבדוק ולאשר', fields, function (o) {
       var did = o.doctorId;
-      if (did === 'new') { did = DB.uid(); S().doctors.push({ id: did, name: x.doctor, field: 'אחר', metrics: [], top: [] }); }
+      if (did === 'new') { did = DB.uid(); S().doctors.push({ id: did, name: x.doctor, kind: x.type === 'psychology' ? 'talk' : '', field: x.type === 'psychology' || x.type === 'psychiatry' ? 'נפש' : 'אחר', metrics: [], top: [] }); }
+      var d = C.doc(did), talk = !!d && d.kind === 'talk', by = talk ? '' : did;
       var rec = { id: DB.uid(), title: o.title, date: o.date, doctorId: did, text: o.text };
       if (o.visit) {
         var v = S().visits.filter(function (z) { return z.doctorId === did && z.date === o.date; })[0];
         if (!v) { v = { id: DB.uid(), doctorId: did, date: o.date, decided: o.decided }; S().visits.push(v); }
         rec.visitId = v.id;
       }
-      (o.drugs || []).forEach(function (i) { var d = drugs[+i]; S().meds.push({ id: DB.uid(), name: d.name, dose: d.dose, doctorId: did, rx: 'ok', metrics: [] }); });
+      var change = function (m, type, dose) { S().changes.push({ id: DB.uid(), medId: m.id, date: o.date, type: type, dose: type === 'stop' ? '' : dose || '' }); };
+      (o.drugs || []).forEach(function (i) {
+        var z = drugs[+i], m = { id: DB.uid(), name: z.name, dose: z.dose || '', doctorId: by, rx: 'ok', metrics: [] };
+        if (z.change === 'start') m.start = o.date;
+        if (z.change === 'stop') m.stop = o.date;
+        S().meds.push(m);
+        if (CHANGES[z.change]) change(m, z.change, z.dose);
+      });
+      (o.changes || []).forEach(function (i) {
+        var z = changes[+i], m = medBy(z.name);
+        change(m, z.change, z.dose);
+        if (z.change === 'stop') m.stop = o.date;
+        else { if (z.dose) m.dose = z.dose; if (z.change === 'start') m.stop = ''; }
+      });
+      var task = function (t, type) { S().tasks.push({ id: DB.uid(), doctorId: did, text: t, type: type, dates: [], done: false }); };
+      (o.goals || []).forEach(function (i) {
+        var t = x.goals[+i];
+        if (talk && (d.goals || []).length < 4) (d.goals = d.goals || []).push({ id: DB.uid(), text: t, marks: [] });
+        else task(t, 'other');
+      });
+      (o.tasks || []).forEach(function (i) { task(x.tasks[+i], talk ? 'practice' : 'other'); });
+      if (o.next) { if (nextDate && d) d.next = nextDate; else task('לקבוע את ההמשך: ' + (nextDate ? M.he(nextDate) : next), 'other'); }
       S().docs.push(rec);
       C.used(file ? 'doc_file' : 'doc_paste');
       if (file && !S().demo) {

@@ -13,11 +13,14 @@
   function normalize(x) {
     var s = empty();
     if (!x || typeof x !== 'object') return s;
-    LISTS.forEach(function (k) { if (Array.isArray(x[k])) s[k] = x[k]; });
+    LISTS.forEach(function (k) { if (Array.isArray(x[k])) s[k] = x[k].filter(function (o) { return o && typeof o === 'object'; }); });
+    s.events.forEach(function (e) { if (!Array.isArray(e.doctorIds)) e.doctorIds = []; });
     Object.keys(x.profile || {}).forEach(function (k) { s.profile[k] = x.profile[k]; });
     return s;
   }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  function megamot() { return typeof module !== 'undefined' && module.exports ? require('./tik-refui-megamot.js') : root.TR.m; }
 
   // ---------- IndexedDB ----------
   var dbp = null;
@@ -92,9 +95,10 @@
   function importBackup(str, pass) {
     return unseal(str, pass).then(function (o) {
       if (!o || o.app !== 'tik-refui') throw new Error('not-backup');
-      var ids = Object.keys(o.files || {});
+      // רק קבצים שמוטמעים בגיבוי עצמו (data:), כדי שגיבוי זדוני לא יגרום לפנייה לרשת
+      var ids = Object.keys(o.files || {}).filter(function (id) { return /^[A-Za-z0-9_-]+$/.test(id) && /^data:/.test(String(o.files[id])); });
       return ids.reduce(function (p, id) { return p.then(function () { return fetch(o.files[id]).then(function (r) { return r.blob(); }).then(function (b) { return putFile(id, b); }); }); }, Promise.resolve())
-        .then(function () { return normalize(o.state); });
+        .then(function () { return normalize(megamot().cleanBackup(o.state)); });
     });
   }
 
@@ -133,19 +137,23 @@
 
   // ---------- דוגמה מלאה (בדויה לגמרי) ----------
   function demo(today) {
-    var M = typeof module !== 'undefined' && module.exports ? require('./tik-refui-megamot.js') : root.TR.m;
+    var M = megamot();
     var t = M.num(today || M.iso()), d = function (back) { return M.fromNum(t - back); };
     var s = empty(); s.demo = true;
     s.profile.name = 'דוגמה – דני'; s.profile.age = '34'; s.profile.allergies = 'פניצילין'; s.profile.diagnoses = 'דוגמה: כאב גב כרוני, קשיי שינה';
-    s.profile.contactName = 'איש קשר לדוגמה'; s.profile.contactPhone = '050-0000000'; s.profile.metrics = ['mood', 'sleep', 'pain', 'func']; s.profile.tracks = ['btl'];
+    s.profile.contactName = 'איש קשר לדוגמה'; s.profile.contactPhone = '050-0000000'; s.profile.metrics = ['mood', 'sleep', 'pain', 'anxiety', 'func']; s.profile.tracks = ['btl'];
     s.doctors = [
       { id: 'd1', name: 'ד״ר לוי (לדוגמה)', field: 'נפש', place: 'מרפאה לדוגמה', freq: 'פעם בחודש', next: M.fromNum(t + 4) + 'T10:30', metrics: ['mood', 'sleep', 'func'], top: ['השינה', 'התרופה החדשה', 'מכתב לוועדה'] },
-      { id: 'd2', name: 'ד״ר כהן (לדוגמה)', field: 'כאב', place: 'מרפאת כאב לדוגמה', freq: 'כל 3 חודשים', next: M.fromNum(t + 18) + 'T09:00', metrics: ['pain', 'func'], top: [] }
+      { id: 'd2', name: 'ד״ר כהן (לדוגמה)', field: 'כאב', place: 'מרפאת כאב לדוגמה', freq: 'כל 3 חודשים', next: M.fromNum(t + 18) + 'T09:00', metrics: ['pain', 'func'], top: [] },
+      { id: 'd3', kind: 'talk', name: 'נועה (מטפלת בדויה לדוגמה)', field: 'נפש', other: 'עו״ס קלינית', place: 'קליניקה לדוגמה', freq: 'פעם בשבוע', next: M.fromNum(t + 6) + 'T17:00', metrics: ['mood', 'sleep', 'anxiety', 'func'], top: [],
+        goals: [{ id: 'o1', text: 'לצאת מהבית פעם ביום', marks: [[d(13), 'same'], [d(6), 'up']] }, { id: 'o2', text: 'שגרה רגועה לפני השינה', marks: [[d(13), 'down'], [d(6), 'same']] }] }
     ];
     s.visits = [
       { id: 'v1', doctorId: 'd2', date: d(70), decided: 'להמשיך פיזיותרפיה ולחזור בעוד 3 חודשים.' },
       { id: 'v2', doctorId: 'd1', date: d(52), decided: 'מעקב שינה ביומן.' },
-      { id: 'v3', doctorId: 'd1', date: d(22), decided: 'להתחיל תרופה לשינה ולמצב הרוח, לבדוק בעוד חודש.' }
+      { id: 'v3', doctorId: 'd1', date: d(22), decided: 'להתחיל תרופה לשינה ולמצב הרוח, לבדוק בעוד חודש.' },
+      { id: 'v4', doctorId: 'd3', date: d(13), came: 'הקושי לצאת מהבית', took: 'להתחיל בהליכה קצרה' },
+      { id: 'v5', doctorId: 'd3', date: d(6), came: 'הלילות והמתח לפני השינה', took: 'נשימה לפני שמכבים אור' }
     ];
     s.meds = [
       { id: 'm1', name: 'דולוקסטין', dose: '30 מ״ג', when: 'בוקר', doctorId: 'd1', reason: 'מצב רוח', start: d(21), perDay: 1, pillsLeft: 28, leftDate: d(22), rx: 'ok', metrics: ['mood', 'sleep'] },
@@ -160,15 +168,16 @@
     for (var i = 41; i >= 0; i--) {
       if (i % 7 === 3) continue;
       var after = i <= 20, w = (i * 7) % 3 - 1;
-      s.logs.push({ id: 'g' + i, date: d(i), by: 'me', values: { mood: (after ? 6 : 4) + w, sleep: (after ? 4 : 6) + (i % 2 ? 0 : w), pain: 6 + w, func: (after ? 6 : 5) + (i % 3 ? 0 : w) } });
+      s.logs.push({ id: 'g' + i, date: d(i), by: 'me', values: { mood: (after ? 6 : 4) + w, sleep: (after ? 4 : 6) + (i % 2 ? 0 : w), pain: 6 + w, anxiety: (after ? 5 : 6) + w, func: (after ? 6 : 5) + (i % 3 ? 0 : w) } });
     }
     s.events = [
       { id: 'e1', date: d(9), text: 'לילה כמעט בלי שינה, קמתי ארבע פעמים', show: true, doctorIds: ['d1'], by: 'me' },
-      { id: 'e2', date: d(5), text: 'כאב חזק אחרי ישיבה ארוכה', show: true, doctorIds: ['d2'], by: 'me' }
+      { id: 'e2', date: d(5), text: 'כאב חזק אחרי ישיבה ארוכה', show: true, doctorIds: ['d2'], by: 'me' },
+      { id: 'e3', date: d(2), text: 'יצאתי לקניות לבד, היה מלחיץ והצלחתי', show: true, doctorIds: ['d3'], by: 'me' }
     ];
-    s.tasks = [{ id: 't1', doctorId: 'd1', text: 'בדיקת דם', type: 'test', due: d(-3), done: false }, { id: 't2', doctorId: 'd2', text: 'הפניה לפיזיותרפיה', type: 'referral', due: d(-20), expires: d(-45), done: true, doneAt: d(40) }];
+    s.tasks = [{ id: 't1', doctorId: 'd1', text: 'בדיקת דם', type: 'test', due: d(-3), done: false }, { id: 't2', doctorId: 'd2', text: 'הפניה לפיזיותרפיה', type: 'referral', due: d(-20), expires: d(-45), done: true, doneAt: d(40) }, { id: 't3', doctorId: 'd3', text: 'נשימה של שלוש דקות לפני השינה', type: 'practice', dates: [d(5), d(3), d(1)], done: false }];
     s.docs = [{ id: 'x1', doctorId: 'd1', visitId: 'v3', date: d(22), title: 'סיכום ביקור (לדוגמה)', text: 'תאריך ביקור: לדוגמה\nתלונה עיקרית: קשיי שינה\nהמלצות: להתחיל דולוקסטין 30 מ״ג, מעקב בעוד חודש' }];
-    s.questions = [{ id: 'q1', doctorId: 'd1', text: 'כמה זמן עד שהתרופה אמורה להשפיע?', done: false }];
+    s.questions = [{ id: 'q1', doctorId: 'd1', text: 'כמה זמן עד שהתרופה אמורה להשפיע?', done: false }, { id: 'q2', doctorId: 'd3', text: 'איך מתמודדים עם תור בסופר', done: false }];
     return s;
   }
 

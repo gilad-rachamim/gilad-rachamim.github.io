@@ -8,17 +8,19 @@
   function S() { return TR.state; }
 
   var LETTER = 'מכתב רפואי עדכני עם אבחנה ופירוט תפקודי';
+  var T_SUM = 'סיכום טיפול מהמטפל/ת (פסיכולוג, עו״ס, פיזיותרפיסט)';
+  var T_FUNC = 'מכתב תפקודי מהמטפל/ת';
   var TRACKS = [
-    { id: 'btl', name: 'ביטוח לאומי – נכות כללית', items: [LETTER, 'סיכום מעקב (תדירות הטיפול ומה נוסה)', 'סיכום מידע רפואי ורשימת תרופות'] },
+    { id: 'btl', name: 'ביטוח לאומי – נכות כללית', items: [LETTER, 'סיכום מעקב (תדירות הטיפול ומה נוסה)', 'סיכום מידע רפואי ורשימת תרופות', T_SUM, T_FUNC] },
     { id: 'btl_s', name: 'ביטוח לאומי – שירותים מיוחדים', items: [LETTER, 'פירוט במה נדרשת עזרה ביום-יום (רחצה, לבוש, אכילה, ניידות בבית, השגחה)', 'המלצה למלווה, אם הרופא סבור שנדרש'] },
     { id: 'btl_n', name: 'ביטוח לאומי – ניידות', items: ['מכתב ממומחה על מצב הניידות', 'פירוט מרחק הליכה ושימוש באביזרי עזר', 'צילומים ובדיקות עדכניים לפי הנחיית הרופא'] },
-    { id: 'shikum', name: 'אגף השיקום', items: [LETTER, 'המלצה לטיפול או לשיקום', 'מכתב על החמרה, אם יש', 'טופס או הפניה לפי דרישת האגף'] },
+    { id: 'shikum', name: 'אגף השיקום', items: [LETTER, 'המלצה לטיפול או לשיקום', 'מכתב על החמרה, אם יש', 'טופס או הפניה לפי דרישת האגף', T_SUM, T_FUNC] },
     { id: 'tax', name: 'מס הכנסה', items: [LETTER, 'הטופס הרפואי הייעודי לוועדה הרפואית', 'סיכום מידע רפואי'] },
     { id: 'kupa', name: 'קופת חולים', items: ['בקשה לאישור תרופה חריגה עם נימוק', 'הפניה והתחייבות לבדיקה או לטיפול', 'המלצה לטיפול ממומחה'] },
     { id: 'tav', name: 'תו חניה לנכה', items: ['מכתב רפואי על מוגבלות בהליכה', 'סיכום מידע רפואי'] },
-    { id: 'work', name: 'עבודה או לימודים – התאמות', items: ['מכתב המלצה להתאמות (מה בדיוק, ולכמה זמן)', 'אישור מחלה לתקופה הנדרשת'] },
+    { id: 'work', name: 'עבודה או לימודים – התאמות', items: ['מכתב המלצה להתאמות (מה בדיוק, ולכמה זמן)', 'אישור מחלה לתקופה הנדרשת', T_SUM, T_FUNC] },
     { id: 'siud', name: 'סיעוד', items: ['מכתב רפואי עדכני עם פירוט תפקודי וקוגניטיבי', 'רשימת תרופות ואבחנות'] },
-    { id: 'vaada', name: 'ועדה רפואית קרובה', items: [LETTER, 'סיכום מעקב מכל מטפל', 'רשימה של כל הטיפולים שנוסו (נמצאת כאן: "כל הקווים שניסיתי")', 'תוצאות בדיקות עדכניות'] }
+    { id: 'vaada', name: 'ועדה רפואית קרובה', items: [LETTER, 'סיכום מעקב מכל מטפל', 'רשימה של כל הטיפולים שנוסו (נמצאת כאן: "כל הקווים שניסיתי")', 'תוצאות בדיקות עדכניות', T_SUM, T_FUNC] }
   ];
   var WORDS = [[/PTSD|פוסט.?טראומ|דחק בתר/i, ['shikum', 'btl'], 'פוסט טראומה'], [/פיברומיאלגי|fibromyalgia/i, ['btl', 'kupa'], 'פיברומיאלגיה'], [/ניידות|כיסא גלגלים|קביים|הליכון|מרחק הליכה/, ['btl_n', 'tav'], 'ניידות'], [/דמנציה|אלצהיימר|השגחה/, ['siud'], 'צורך בהשגחה'], [/נכה צה|אגף השיקום|משרד הביטחון/, ['shikum'], 'אגף השיקום'], [/סרטן|אונקולוג|טרשת|Crohn|קרוהן|קוליטיס/i, ['btl', 'tax'], 'מחלה ממושכת'], [/ADHD|הפרעת קשב|לקות למידה/i, ['work'], 'התאמות']];
 
@@ -28,6 +30,8 @@
     return out.slice(0, 4);
   }
   function request(track, item) {
+    if (item === T_SUM) return 'שלום, לצורך ' + track.name + ' אשמח לסיכום טיפול. אם אפשר, שייכתב בו: מאז מתי הטיפול, באיזו תדירות, על מה עובדים בקווים כלליים (רק מה שמתאים לשתף) ואיך הייתה ההתקדמות. תודה.';
+    if (item === T_FUNC) return 'שלום, לצורך ' + track.name + ' אשמח למכתב תפקודי. אם אפשר, שייכתב בו: איך הקושי משפיע על היום-יום, על עבודה או לימודים ועל קשרים, בדוגמאות ממה שראיתם בטיפול. תודה.';
     return 'שלום, לצורך ' + track.name + ' אני צריך מסמך שרק רופא מטפל יכול לתת: ' + item + '. חשוב שייכתב בו: האבחנה, מאז מתי, איך זה משפיע על התפקוד היומיומי, ואילו טיפולים כבר נוסו. תודה.';
   }
   views.rights = function () {
@@ -62,7 +66,8 @@
   acts.req_add = function (id) {
     var p = parse(id);
     if (!S().doctors.length) { C.toast('קודם מוסיפים רופא בלשונית "הרופאים".'); return; }
-    C.form('מאיזה רופא לבקש?', [{ k: 'doctorId', l: 'רופא', t: 'select', o: C.docOptions(false) }], function (o) {
+    var talk = S().doctors.filter(function (d) { return d.kind === 'talk'; })[0];
+    C.form('ממי לבקש?', [{ k: 'doctorId', l: 'רופא או מטפל', t: 'select', o: C.docOptions(false), v: talk && (p.item === T_SUM || p.item === T_FUNC) ? talk.id : '' }], function (o) {
       S().requests.push({ id: DB.uid(), doctorId: o.doctorId, track: p.t.id, item: p.item, got: false });
       C.used('req_add'); C.save('נוסף לדף לפגישה ✓');
     }, { ok: 'להוסיף' });
@@ -132,6 +137,10 @@
   };
   acts.pin_off = function () { put('tr-pin', ''); C.render(); C.toast('הנעילה בוטלה'); };
   acts.lock_now = lock;
+  // פעולות שמחכות עד שהתיק ייפתח (למשל סיכום שחזר מהמטפל)
+  var waiting = [];
+  TR.locked = function () { var a = document.getElementById('tr-app'); return a.classList.contains('locked'); };
+  TR.whenUnlocked = function (fn) { if (TR.locked()) waiting.push(fn); else fn(); };
   function lock() {
     if (!flag('tr-pin') || document.querySelector('.tr-lock')) return;
     C.closeSheet();
@@ -144,7 +153,7 @@
     el.addEventListener('submit', function (e) {
       e.preventDefault();
       hash(el.querySelector('input').value).then(function (h) {
-        if (h === flag('tr-pin')) { el.remove(); app.classList.remove('locked'); } else el.querySelector('.tr-err').textContent = 'קוד שגוי.';
+        if (h === flag('tr-pin')) { el.remove(); app.classList.remove('locked'); waiting.splice(0).forEach(function (fn) { fn(); }); } else el.querySelector('.tr-err').textContent = 'קוד שגוי.';
       });
     });
     el.querySelector('[data-forgot]').addEventListener('click', function () {
@@ -184,7 +193,7 @@
   };
 
   var boot = TR.afterBoot;
-  TR.afterBoot = function () { if (!/^#d=/.test(window.__trHash || '')) lock(); if (boot) boot(); };
+  TR.afterBoot = function () { lock(); if (boot) boot(); };
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { TR.hiddenAt = Date.now(); } else if (TR.hiddenAt && Date.now() - TR.hiddenAt > 120000) lock();
   });
