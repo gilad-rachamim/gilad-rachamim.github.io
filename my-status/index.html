@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>הסטטוסים שלי</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4QR4583VST')</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:#0f1d1c;color:#fff;font:17px/1.5 system-ui,Arial,sans-serif}
+main{max-width:520px;margin:auto}
+h1{font-size:24px;margin:4px 0}
+section{background:#fff;color:#111;border-radius:16px;padding:14px;margin:14px 0}
+section.done{opacity:.5}
+h2{font-size:20px;margin:0}
+.day{color:#8a3b00;font-weight:700;margin:0 0 8px}
+.imgs{display:flex;gap:6px}
+.imgs img{width:32%;height:auto;aspect-ratio:9/16;border-radius:8px}
+textarea{width:100%;height:120px;margin:8px 0;padding:8px;font:inherit;font-size:15px;border:1px solid #777;border-radius:8px}
+button{font:inherit;border:0;border-radius:10px;padding:8px 12px;background:#e8e8e8;color:#111}
+.go{display:block;width:100%;background:#0a6b3d;color:#fff;font-size:21px;font-weight:700;padding:14px;margin:8px 0}
+.go:disabled{background:#555}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.msg{font-weight:700;min-height:1.5em;margin:4px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>הסטטוסים שלי</h1>
+<p>לוחצים "לווטסאפ", בוחרים WhatsApp ואז "הסטטוס שלי". הכיתוב מועתק לבד: אם הוא לא מופיע, לחיצה ארוכה והדבקה.</p>
+<div id="list"></div>
+</main>
+<script>
+const DATA=[{"n": 2, "name": "ברכה לחנוכה", "day": "הערב, שני 7.12", "imgs": ["s2-1.jpg", "s2-2.jpg", "s2-3.jpg"], "caps": ["ברכה לחנוכה עם השם של כל אחד – בחינם: https://hakelim.com/kelim/kesharim/bracha-lechag/chanuka/?utm_source=whatsapp&utm_medium=status&utm_campaign=status2\nחנוכה שמח! 🕎"]}, {"n": 3, "name": "מחשבון מס", "day": "רביעי 9.12 (נדחה אם עולה האולפן)", "imgs": ["s3-1.jpg", "s3-2.jpg", "s3-3.jpg"], "caps": ["מחשבון מס לעצמאי – בחינם: https://hakelim.com/kesef/mas-atzmai/?utm_source=whatsapp&utm_medium=status&utm_campaign=status3\nכמה באמת נשאר אחרי המס? 🧮"]}, {"n": 5, "name": "פרשת מקץ", "day": "חמישי 10.12 · רק עד שבת", "imgs": ["s5-1.jpg", "s5-2.jpg", "s5-3.jpg"], "caps": ["שולחן שבת מוכן: 10 דברי תורה + חידון לילדים לשבת חנוכה, פרשת מקץ – בחינם: https://hakelim.com/matana/parasha/?utm_source=whatsapp&utm_medium=status&utm_campaign=status5\nערכה להדפסה שמגיעה למייל תוך דקות 🕯️", "מה אומרים ליד השולחן בשבת חנוכה? ערכה מוכנה: 10 דברי תורה של דקה, חידון לילדים בשלוש רמות ושאלה לדיון. בחינם: https://hakelim.com/matana/parasha/?utm_source=whatsapp&utm_medium=status&utm_campaign=status5\nשבת שלום 🕯️", "יש בבית ילדים בשבת? ערכה להדפסה לפרשת מקץ: חידון, דברי תורה קצרים ושאלה שפותחת שיחה. https://hakelim.com/matana/parasha/?utm_source=whatsapp&utm_medium=status&utm_campaign=status5\nמיזם חסד, בלי כוונת רווח 💚"]}, {"n": 4, "name": "תפריט לשבת", "day": "שישי 11.12 בבוקר", "imgs": ["s4-1.jpg", "s4-2.jpg", "s4-3.jpg"], "caps": ["תפריט לשבת ומתכנן אורחים – בחינם: https://hakelim.com/bait/shabat/?utm_source=whatsapp&utm_medium=status&utm_campaign=status4\nכמה לקנות וכמה להכין לשבת – בלחיצה 🕯️", "כמה חלות, כמה דג וכמה לקנות לשבת? מתכנן האורחים עושה את החשבון: https://hakelim.com/bait/shabat/?utm_source=whatsapp&utm_medium=status&utm_campaign=status4\nבחינם, בלי הרשמה 🕯️ שבת שלום", "מי שמארח בשבת – זה בשבילכם: מכניסים כמה סועדים ומקבלים רשימת קניות ולוח זמנים להכנות. https://hakelim.com/bait/shabat/?utm_source=whatsapp&utm_medium=status&utm_campaign=status4\nמיזם חסד, בלי כוונת רווח 💚"]}, {"n": 6, "name": "ברוטו נטו", "day": "שני 14.12", "imgs": ["s6-1.jpg", "s6-2.jpg", "s6-3.jpg"], "caps": ["מחשבון שכר ברוטו נטו – בחינם: https://hakelim.com/kesef/bruto-neto/?utm_source=whatsapp&utm_medium=status&utm_campaign=status6\nכמה באמת נשאר מהמשכורת אחרי כל הניכויים? 💰", "קיבלתם הצעת עבודה בברוטו? ככה רואים כמה זה בנטו: https://hakelim.com/kesef/bruto-neto/?utm_source=whatsapp&utm_medium=status&utm_campaign=status6\nבחינם, בלי הרשמה 💰", "כותבים את המשכורת ברוטו ורואים נטו, כמה הלך למס הכנסה, לביטוח לאומי, למס בריאות ולפנסיה. https://hakelim.com/kesef/bruto-neto/?utm_source=whatsapp&utm_medium=status&utm_campaign=status6\nמיזם חסד, בלי כוונת רווח 💚"]}, {"n": 7, "name": "ריבית דריבית", "day": "שלישי 15.12", "imgs": ["s7-1.jpg", "s7-2.jpg", "s7-3.jpg"], "caps": ["מחשבון ריבית דריבית – בחינם: https://hakelim.com/kesef/ribit-dribit/?utm_source=whatsapp&utm_medium=status&utm_campaign=status7\nכמה יצטבר עם הפקדה חודשית ועם השנים? 📈", "כמה יצטבר אם חוסכים כל חודש? סכום התחלתי, הפקדה וריבית – והמחשבון עושה את החשבון: https://hakelim.com/kesef/ribit-dribit/?utm_source=whatsapp&utm_medium=status&utm_campaign=status7\nבחינם, בלי הרשמה 📈", "רוצים לראות מה עושים הזמן והריבית לחיסכון? מחשבון פשוט, בלי הרשמה: https://hakelim.com/kesef/ribit-dribit/?utm_source=whatsapp&utm_medium=status&utm_campaign=status7\nזה מחשבון ולא ייעוץ. מיזם חסד, בלי כוונת רווח 💚"]}, {"n": 8, "name": "קצבת זקנה", "day": "רביעי 16.12", "imgs": ["s8-1.jpg", "s8-2.jpg", "s8-3.jpg"], "caps": ["מחשבון קצבת זקנה 2026 – בחינם: https://hakelim.com/kesef/kitzbat-zikna/?utm_source=whatsapp&utm_medium=status&utm_campaign=status8\nכמה קצבת זקנה מגיעה, לפי גיל, מצב משפחתי ושנות ביטוח? 🧓", "יש לכם הורים או סבא וסבתא? ככה רואים כמה קצבת זקנה משוערת מגיעה להם: https://hakelim.com/kesef/kitzbat-zikna/?utm_source=whatsapp&utm_medium=status&utm_campaign=status8\nבחינם, בלי הרשמה 🧓", "לבדוק כמה קצבת זקנה מגיעה לפי גיל, מצב משפחתי ושנות ביטוח לאומי: https://hakelim.com/kesef/kitzbat-zikna/?utm_source=whatsapp&utm_medium=status&utm_campaign=status8\nהערכה בלבד. מיזם חסד, בלי כוונת רווח 💚"]}, {"n": 9, "name": "משכנתא והלוואה", "day": "חמישי 17.12", "imgs": ["s9-1.jpg", "s9-2.jpg", "s9-3.jpg"], "caps": ["מחשבון משכנתא והלוואה – בחינם: https://hakelim.com/kesef/halvaa/?utm_source=whatsapp&utm_medium=status&utm_campaign=status9\nכמה יוצא כל חודש וכמה ריבית משלמים בסוף? 🏠", "לוקחים הלוואה או משכנתא? לפני שחותמים – רואים כמה יוצא כל חודש וכמה ריבית בסך הכול: https://hakelim.com/kesef/halvaa/?utm_source=whatsapp&utm_medium=status&utm_campaign=status9\nבחינם, בלי הרשמה 🏠", "מכניסים סכום, ריבית ושנים ורואים החזר חודשי וסך הריבית. https://hakelim.com/kesef/halvaa/?utm_source=whatsapp&utm_medium=status&utm_campaign=status9\nזה מחשבון ולא ייעוץ. מיזם חסד, בלי כוונת רווח 💚"]}];
+const store=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const el=(t,p,text)=>{const e=document.createElement(t);if(text)e.textContent=text;p&&p.appendChild(e);return e};
+for(const s of DATA){
+  const key='mystatus-done-'+s.n, box=el('section',document.getElementById('list'));
+  el('h2',box,s.name);
+  el('p',box,s.day).className='day';
+  const row=el('div',box);row.className='imgs';
+  s.imgs.forEach((f,i)=>{const im=el('img',row);im.src=f;im.alt=s.name+' – תמונה '+(i+1);im.loading='lazy'});
+  const ta=el('textarea',box);ta.value=s.caps[0];ta.setAttribute('aria-label','כיתוב');
+  if(s.caps.length>1){
+    const alts=el('div',box);alts.className='row';
+    s.caps.forEach((c,i)=>el('button',alts,'נוסח '+(i+1)).onclick=()=>ta.value=c);
+  }
+  const go=el('button',box,'טוען תמונות…');go.className='go';go.disabled=true;
+  const msg=el('p',null);msg.className='msg';msg.setAttribute('role','status');
+  const done=el('button',box);box.appendChild(msg);
+  const mark=v=>{box.classList.toggle('done',v);done.textContent=v?'✓ הועלה (לבטל)':'לסמן שהועלה';try{v?localStorage.setItem(key,'1'):localStorage.removeItem(key)}catch(e){}};
+  mark(store(key)==='1');
+  done.onclick=()=>mark(!box.classList.contains('done'));
+  let files=null;
+  const load=()=>{if(files)return;files=[];
+    Promise.all(s.imgs.map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new File([b],f,{type:'image/jpeg'}))))
+    .then(a=>{files=a;go.disabled=false;go.textContent='לווטסאפ'})
+    .catch(()=>{files=null;go.disabled=false;go.textContent='לנסות שוב'})};
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();load()}},{rootMargin:'600px'}).observe(box);
+  go.onclick=async()=>{
+    if(!files||!files.length){go.disabled=true;load();return}
+    const text=ta.value;
+    const copy=navigator.clipboard?navigator.clipboard.writeText(text).then(()=>true,()=>false):Promise.resolve(false);
+    if(!navigator.canShare||!navigator.canShare({files})){msg.textContent='הדפדפן הזה לא משתף תמונות. פותחים בכרום בטלפון.';return}
+    try{await navigator.share({files,text});mark(true);gtag('event','status_share',{status:s.n});
+      msg.textContent=(await copy)?'הכיתוב הועתק, אפשר להדביק':''}
+    catch(e){if(e.name!=='AbortError')msg.textContent='השיתוף לא הצליח, לנסות שוב'}
+  };
+}
+</script>
+</body>
+</html>
