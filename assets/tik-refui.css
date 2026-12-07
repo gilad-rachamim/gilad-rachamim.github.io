@@ -1,5 +1,5 @@
 /* התיק הרפואי. בעיצוב הנוכחי הרקע והכרטיס הם --bg ו---bg-2 (בכהה הם --ink ו---ink-2). */
-#tr-app,.tr-sheet,#tr-toast{
+#tr-app,.tr-sheet,#tr-toast,#tr-ring{
   --tr-page:var(--bg,var(--ink,#fff));--tr-card:var(--bg-2,var(--ink-2,#fff));
   --tr-text:var(--body,#334155);--tr-head:var(--cream,#0f172a);--tr-mute:var(--muted,#475569);--tr-line:var(--line,#d5deef);
   --tr-acc:#b45309;--tr-edge:color-mix(in srgb,var(--tr-text) 55%,var(--tr-card));
@@ -153,3 +153,10 @@
   body.tr-printing .tr-overall{font-size:12px}
   body.tr-printing .tr-wallet{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* תזכורות לתרופות */
+.tr-times{display:flex;flex-direction:column;gap:.4rem}
+.tr-times div{display:flex;gap:.5rem;align-items:center}
+.tr-times input{flex:1 1 8rem;min-width:0;min-height:44px;direction:ltr;font:inherit;padding:.3rem .6rem;border:1px solid var(--tr-edge);border-radius:10px;background:var(--tr-card);color:inherit}
+.tr-taken span{text-decoration:line-through;opacity:.75}
+#tr-ring{position:fixed;inset-inline:12px;bottom:16px;z-index:100000;max-width:520px;margin:0 auto;padding:.8rem 1rem;border-radius:14px;background:var(--tr-card);color:var(--tr-text);border:2px solid var(--tr-acc);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#tr-ring p{margin:0;font-weight:700;overflow-wrap:anywhere}

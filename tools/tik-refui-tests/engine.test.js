@@ -102,3 +102,66 @@ main().catch((e) => { console.error(e); process.exit(1); });
   assert.strictEqual(M.clean({ dose: 'מ"ג' }).dose, 'מ״ג');
   console.log('גיבוי: מירכאות נשמרות');
 }
+
+// תזכורות לתרופות: שעות, קובץ יומן, ניקוי
+{
+  const assert = require('assert');
+  const M = require('../../assets/tik-refui-megamot.js');
+  const DB = require('../../assets/tik-refui-db.js');
+  const TODAY = '2026-12-07'; // יום שני
+  const opts = (more) => Object.assign({ today: TODAY, now: new Date('2026-12-07T10:00:00Z') }, more);
+  const unfold = (s) => s.replace(/\r\n /g, '');
+
+  assert.deepStrictEqual(M.timesFromWhen('בוקר וערב'), ['08:00', '20:00']);
+  assert.deepStrictEqual(M.timesFromWhen('בוקר, צהריים, ערב, לפני השינה'), ['08:00', '13:00', '20:00', '22:00']);
+  assert.deepStrictEqual(M.timesFromWhen('פעמיים ביום'), ['08:00', '20:00']);
+  assert.deepStrictEqual(M.timesFromWhen('ב-7:30 וב-19:00'), ['07:30', '19:00']);
+  assert.deepStrictEqual(M.timesFromWhen('לפי הצורך בערב'), []);
+  assert.deepStrictEqual(M.timesFromWhen('פעם בשבוע בבוקר'), []);
+  assert.deepStrictEqual(M.medTimes({ when: 'בוקר' }), ['08:00'], 'רשומה ישנה');
+  assert.deepStrictEqual(M.medTimes({ when: 'בוקר', times: [] }), [], 'ביטול נשמר');
+
+  const med = { id: 'a1', name: 'שם ארוך מאוד של תרופה, עם פסיק; ועוד מילים כדי לשבור שורה', dose: '30 מ״ג', times: ['08:00', '20:00'], perDay: 2, pillsLeft: 20, leftDate: TODAY };
+  const r = M.medsIcs([med], opts());
+  assert.strictEqual(r.take, 2);
+  assert.strictEqual(r.renew, 2);
+  r.text.split('\r\n').forEach((l) => assert.ok(Buffer.byteLength(l, 'utf8') <= 75, l));
+  const flat = unfold(r.text);
+  assert.ok(flat.includes('UID:trm-a1-0800@hakelim.com') && flat.includes('UID:trm-a1-rx@hakelim.com') && flat.includes('UID:trm-a1-out@hakelim.com'));
+  assert.ok(flat.includes('DTSTART:20261207T080000\r\n') && flat.includes('RRULE:FREQ=DAILY') && flat.includes('TRIGGER:PT0M'));
+  assert.ok(flat.includes('DTSTART;VALUE=DATE:20261214') && flat.includes('DTSTART;VALUE=DATE:20261217'), 'לבקש 3 ימים לפני שנגמר');
+  assert.ok(flat.includes('תרופה\\,') && flat.includes('פסיק\\;'));
+  assert.ok(!/DTSTART:\d{8}T\d{6}Z/.test(flat), 'זמן מקומי');
+
+  const quiet = unfold(M.medsIcs([med], opts({ noName: true })).text);
+  assert.ok(!quiet.includes('שם ארוך') && !quiet.includes('30 מ') && quiet.includes('SUMMARY:לקחת: תרופה'));
+
+  const weekly = M.medsIcs([{ id: 'w', name: 'x', times: ['09:00'], days: [3, 5] }], opts()).text;
+  assert.ok(weekly.includes('RRULE:FREQ=WEEKLY;BYDAY=WE,FR') && weekly.includes('DTSTART:20261209T090000'), 'מתחילים ביום מתאים');
+
+  const stopped = M.medsIcs([Object.assign({}, med, { stop: TODAY, calTimes: ['08:00', '20:00'], calRx: true })], opts());
+  assert.strictEqual(stopped.take, 0);
+  assert.strictEqual(stopped.cancelled, 4);
+  assert.ok(stopped.text.includes('STATUS:CANCELLED') && !stopped.text.includes('RRULE') && !stopped.text.includes('VALARM'));
+  const moved = M.medsIcs([{ id: 'v', name: 'x', times: ['09:00'], calTimes: ['08:00'] }], opts());
+  assert.strictEqual(moved.take, 1);
+  assert.strictEqual(moved.cancelled, 1);
+  assert.strictEqual(M.medsIcs([med, { id: 'b', name: 'y', times: ['10:00'] }], opts({ only: 'b' })).take, 1);
+
+  const url = M.gcalUrl({ id: 'g', name: 'אבג', times: ['23:55'] }, '23:55', opts());
+  assert.ok(url.includes('dates=20261207T235500/20261208T000500') && url.includes('recur=' + encodeURIComponent('RRULE:FREQ=DAILY')));
+  assert.ok(!M.gcalUrl({ name: 'אבג' }, '08:00', opts({ noName: true })).includes(encodeURIComponent('אבג')));
+
+  const c = M.cleanBackup({ meds: [{ id: 'a', times: ['08:00', '25:00', '<x>', 5, '08:00'], calTimes: 'no', days: [1, '2', 9, -1, 'x'], remind: false }], profile: { took: { date: TODAY, keys: ['a-0800'] }, calNoName: true } });
+  assert.deepStrictEqual(c.meds[0].times, ['08:00']);
+  assert.deepStrictEqual(c.meds[0].calTimes, []);
+  assert.deepStrictEqual(c.meds[0].days, [1, 2]);
+  assert.strictEqual(c.meds[0].remind, false);
+  assert.deepStrictEqual(c.profile.took, { date: TODAY, keys: ['a-0800'] });
+
+  const demo = DB.demo(TODAY);
+  assert.ok(M.dueToday(demo, TODAY).length >= 3);
+  const d = M.medsIcs(demo.meds, opts());
+  assert.ok(d.take >= 3 && d.renew >= 4);
+  console.log('תזכורות לתרופות: עברו');
+}
