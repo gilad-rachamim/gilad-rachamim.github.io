@@ -101,6 +101,126 @@
     return { days: days, askBy: fromNum(num(today || iso()) + Math.max(0, days - 3)), low: days <= 7 };
   }
 
+  // ---------- תזכורות לתרופות: שעות, ימים וקובץ יומן. הכול נוצר בטלפון, שום דבר לא נשלח ----------
+  var TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+  var BYDAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+  var QUICK = [['בוקר', ['08:00']], ['צהריים', ['13:00']], ['ערב', ['20:00']], ['לילה', ['22:00']], ['פעמיים ביום', ['08:00', '20:00']]];
+  function cleanTimes(a) { return (Array.isArray(a) ? a : []).filter(function (t, i, all) { return typeof t === 'string' && TIME_RE.test(t) && all.indexOf(t) === i; }).sort(); }
+  function cleanDays(a) { return (Array.isArray(a) ? a : []).map(Number).filter(function (d, i, all) { return d >= 0 && d <= 6 && d === Math.floor(d) && all.indexOf(d) === i; }).sort(); }
+  // ניחוש שעות מתוך מה שנכתב ב"מתי לוקחים". כשלא ברור (לפי הצורך, פעם בשבוע) לא מנחשים
+  function timesFromWhen(text) {
+    var s = String(text || '');
+    if (/לפי הצורך|בעת הצורך|בשעת הצורך|במקרה|בשבוע|בחודש|SOS/i.test(s)) return [];
+    var out = (s.match(/\d{1,2}:\d{2}/g) || []).map(function (t) { return t.length === 4 ? '0' + t : t; });
+    if (out.length) return cleanTimes(out);
+    if (/בוקר/.test(s)) out.push('08:00');
+    if (/צהר/.test(s)) out.push('13:00');
+    if (/ערב/.test(s)) out.push('20:00');
+    if (/לילה|שינה/.test(s)) out.push('22:00');
+    if (/פעמיים ביום|פעמיים/.test(s) && out.length < 2) out = ['08:00', '20:00'];
+    return cleanTimes(out);
+  }
+  // רשומה ישנה בלי שעות: לפי הטקסט. רשימה ריקה שנשמרה = המשתמש ביטל
+  function medTimes(med) { return Array.isArray(med.times) ? cleanTimes(med.times) : timesFromWhen(med.when); }
+  function remindTimes(med) { return med.stop || med.remind === false ? [] : medTimes(med); }
+  function weekdayOf(date) { return new Date(num(date) * DAY).getUTCDay(); }
+  function onDay(med, date) { var d = cleanDays(med.days); return !d.length || d.indexOf(weekdayOf(date)) >= 0; }
+  function dueToday(state, today) {
+    var out = [];
+    (state.meds || []).forEach(function (m) {
+      if ((m.start && num(m.start) > num(today)) || !onDay(m, today)) return;
+      remindTimes(m).forEach(function (t) { out.push({ med: m, time: t, key: cleanId(m.id) + '-' + t.replace(':', '') }); });
+    });
+    return out.sort(function (a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; });
+  }
+  function renewal(med, today) {
+    var s = med.kind === 'treatment' ? null : stock(med, today);
+    return s ? { days: s.days, low: s.low, askBy: s.askBy, out: fromNum(num(today) + s.days) } : null;
+  }
+  function firstDay(med, today) {
+    var n = med.start && num(med.start) > num(today) ? num(med.start) : num(today);
+    for (var i = 0; i < 7; i++) if (onDay(med, fromNum(n + i))) return fromNum(n + i);
+    return fromNum(n);
+  }
+  function rrule(med) {
+    var d = cleanDays(med.days);
+    return d.length && d.length < 7 ? 'FREQ=WEEKLY;BYDAY=' + d.map(function (x) { return BYDAY[x]; }).join(',') : 'FREQ=DAILY';
+  }
+  function compact(date) { return date.replace(/-/g, ''); }
+  function floating(date, time) { return compact(date) + 'T' + time.replace(':', '') + '00'; }
+  function medLabel(med, noName) { return noName ? 'תרופה' : String(med.name || 'תרופה') + (med.dose ? ' ' + med.dose : ''); }
+  function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\r?\n|\r/g, '\\n'); }
+  // שורה בקובץ יומן עד 75 בתים; אות עברית היא 2 בתים ולא חותכים באמצע אות
+  function fold(line) {
+    var out = '', size = 0;
+    Array.from(line).forEach(function (ch) {
+      var c = ch.codePointAt(0), n = c < 128 ? 1 : c < 2048 ? 2 : c < 65536 ? 3 : 4;
+      if (size + n > 75) { out += '\r\n '; size = 1; }
+      out += ch; size += n;
+    });
+    return out;
+  }
+  // opts: {today, now (Date), noName, only (מזהה תרופה אחת), url}
+  function medsIcs(meds, opts) {
+    opts = opts || {};
+    var today = opts.today || iso(), now = opts.now || new Date();
+    var dtstamp = now.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+    var seq = Math.max(0, Math.floor((now.getTime() - Date.UTC(2026, 0, 1)) / 60000));
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hakelim.com//tik-refui//HE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    var res = { take: 0, renew: 0, cancelled: 0, stopped: [], meds: [] };
+    function event(uid, when, title, extra, alarm) {
+      lines.push('BEGIN:VEVENT', 'UID:' + uid + '@hakelim.com', 'DTSTAMP:' + dtstamp, 'SEQUENCE:' + seq);
+      lines = lines.concat(when);
+      lines.push('SUMMARY:' + icsText(title));
+      if (opts.url) lines.push('DESCRIPTION:' + icsText('נוצר בתיק הרפואי האישי: ' + opts.url));
+      lines = lines.concat(extra || []);
+      if (alarm) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(title), 'TRIGGER:' + alarm, 'END:VALARM');
+      lines.push('END:VEVENT');
+    }
+    function allDay(date) { return ['DTSTART;VALUE=DATE:' + compact(date), 'DTEND;VALUE=DATE:' + compact(fromNum(num(date) + 1)), 'TRANSP:TRANSPARENT']; }
+    (meds || []).forEach(function (m) {
+      var id = cleanId(m.id);
+      if (!id || (opts.only && id !== opts.only)) return;
+      var label = medLabel(m, opts.noName), times = remindTimes(m), r = renewal(m, today), start = firstDay(m, today), cancelled = 0;
+      times.forEach(function (t) {
+        event('trm-' + id + '-' + t.replace(':', ''), ['DTSTART:' + floating(start, t), 'DURATION:PT10M', 'RRULE:' + rrule(m)], 'לקחת: ' + label, null, 'PT0M');
+        res.take++;
+      });
+      cleanTimes(m.calTimes).filter(function (t) { return times.indexOf(t) < 0; }).forEach(function (t) {
+        event('trm-' + id + '-' + t.replace(':', ''), ['DTSTART:' + floating(today, t), 'DURATION:PT10M'], 'בוטל: ' + label, ['STATUS:CANCELLED']);
+        cancelled++;
+      });
+      if (r) {
+        event('trm-' + id + '-rx', allDay(r.askBy), 'לחדש מרשם: ' + label, null, 'PT9H');
+        event('trm-' + id + '-out', allDay(r.out), 'נגמר היום: ' + label, null, 'PT9H');
+        res.renew += 2;
+      } else if (m.calRx) {
+        event('trm-' + id + '-rx', allDay(today), 'בוטל: חידוש מרשם ' + label, ['STATUS:CANCELLED']);
+        event('trm-' + id + '-out', allDay(today), 'בוטל: ' + label, ['STATUS:CANCELLED']);
+        cancelled += 2;
+      }
+      res.cancelled += cancelled;
+      if (cancelled) res.stopped.push(String(m.name || 'תרופה'));
+      if (times.length || r || cancelled) res.meds.push({ id: m.id, times: times, rx: !!r });
+    });
+    lines.push('END:VCALENDAR');
+    res.text = lines.map(fold).join('\r\n') + '\r\n';
+    return res;
+  }
+  // קישור ליומן גוגל: שעה אחת של תרופה, או (בלי שעה) יום חידוש המרשם
+  function gcalUrl(med, time, opts) {
+    opts = opts || {};
+    var today = opts.today || iso(), label = medLabel(med, opts.noName), q = 'https://calendar.google.com/calendar/render?action=TEMPLATE';
+    if (!time) {
+      var r = renewal(med, today);
+      return r ? q + '&text=' + encodeURIComponent('לחדש מרשם: ' + label) + '&dates=' + compact(r.askBy) + '/' + compact(fromNum(num(r.askBy) + 1)) : '';
+    }
+    if (!TIME_RE.test(time)) return '';
+    var start = firstDay(med, today), mins = +time.slice(0, 2) * 60 + +time.slice(3) + 10;
+    var end = floating(fromNum(num(start) + Math.floor(mins / 1440)), ('0' + Math.floor(mins / 60) % 24).slice(-2) + ':' + ('0' + mins % 60).slice(-2));
+    return q + '&text=' + encodeURIComponent('לקחת: ' + label) + '&dates=' + floating(start, time) + '/' + end + '&recur=' + encodeURIComponent('RRULE:' + rrule(med));
+  }
+
   function lowMood(logs, today) {
     var s = series(logs, 'mood'), n = s.length;
     if (n < 2) return false;
@@ -168,6 +288,8 @@
     if (/^(a|b|left)$/.test(k)) return cleanNum(v, null);
     if (/^(from|span|perDay|pillsLeft|pack|up|down|same|count)$/.test(k)) return cleanNum(v, 0);
     if (k === 'good') return v === 'down' ? 'down' : 'up';
+    if (k === 'times' || k === 'calTimes') return cleanTimes(v);
+    if (k === 'days') return cleanDays(v);
     if (Array.isArray(v)) {
       if (k === 'doctorIds' || k === 'tracks') return v.map(cleanId).filter(Boolean);
       if (k === 'dates') return v.map(cleanDate).filter(Boolean);
@@ -353,6 +475,6 @@
     return text.split('\n').map(function (l) { return l.split('').reverse().join('').replace(/[0-9A-Za-z][0-9A-Za-z.\/:\-]*/g, function (w) { return w.split('').reverse().join(''); }); }).join('\n');
   }
 
-  var api = { METRICS: METRICS, HELP: HELP, CHANGE: CHANGE, ARROW: ARROW, DRUGS: DRUGS, iso: iso, num: num, fromNum: fromNum, he: he, avg: avg, metrics: metrics, metric: metric, shown: shown, byId: byId, series: series, trend: trend, overall: overall, beforeAfter: beforeAfter, changesOf: changesOf, sideEffects: sideEffects, lastHelp: lastHelp, stock: stock, lowMood: lowMood, patterns: patterns, monthSummary: monthSummary, visitsOf: visitsOf, summary: summary, clean: clean, cleanBackup: cleanBackup, cleanId: cleanId, GOAL: GOAL, medNote: medNote, medNoteText: medNoteText, extract: extract, fixRtl: fixRtl };
+  var api = { METRICS: METRICS, HELP: HELP, CHANGE: CHANGE, ARROW: ARROW, DRUGS: DRUGS, iso: iso, num: num, fromNum: fromNum, he: he, avg: avg, metrics: metrics, metric: metric, shown: shown, byId: byId, series: series, trend: trend, overall: overall, beforeAfter: beforeAfter, changesOf: changesOf, sideEffects: sideEffects, lastHelp: lastHelp, stock: stock, lowMood: lowMood, patterns: patterns, monthSummary: monthSummary, visitsOf: visitsOf, summary: summary, clean: clean, cleanBackup: cleanBackup, cleanId: cleanId, GOAL: GOAL, medNote: medNote, medNoteText: medNoteText, extract: extract, fixRtl: fixRtl, QUICK: QUICK, cleanTimes: cleanTimes, timesFromWhen: timesFromWhen, medTimes: medTimes, remindTimes: remindTimes, dueToday: dueToday, renewal: renewal, medsIcs: medsIcs, gcalUrl: gcalUrl, fold: fold };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (root.TR = root.TR || {}).m = api;
 })(typeof window !== 'undefined' ? window : this);

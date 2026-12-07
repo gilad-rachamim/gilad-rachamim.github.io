@@ -156,10 +156,11 @@
       { id: 'v5', doctorId: 'd3', date: d(6), came: 'הלילות והמתח לפני השינה', took: 'נשימה לפני שמכבים אור' }
     ];
     s.meds = [
-      { id: 'm1', name: 'דולוקסטין', dose: '30 מ״ג', when: 'בוקר', doctorId: 'd1', reason: 'מצב רוח', start: d(21), perDay: 1, pillsLeft: 28, leftDate: d(22), rx: 'ok', metrics: ['mood', 'sleep'] },
-      { id: 'm2', name: 'אטוריקוקסיב', dose: '60 מ״ג', when: 'בוקר', doctorId: 'd2', reason: 'כאב גב', start: d(70), rx: 'ok', metrics: ['pain', 'func'] },
+      { id: 'm1', name: 'דולוקסטין', dose: '30 מ״ג', when: 'בוקר', times: ['08:00'], doctorId: 'd1', reason: 'מצב רוח', start: d(21), perDay: 1, pillsLeft: 28, leftDate: d(22), rx: 'ok', metrics: ['mood', 'sleep'] },
+      { id: 'm2', name: 'אטוריקוקסיב', dose: '60 מ״ג', when: 'בוקר וערב', times: ['08:00', '20:00'], doctorId: 'd2', reason: 'כאב גב', start: d(70), perDay: 2, pillsLeft: 82, leftDate: d(22), rx: 'ok', metrics: ['pain', 'func'] },
       { id: 'm3', name: 'טרזודון', dose: '50 מ״ג', when: 'לפני השינה', doctorId: 'd1', reason: 'שינה', start: d(150), stop: d(60), stopReason: 'ישנוניות בבוקר', metrics: ['sleep'] }
     ];
+    s.profile.took = { date: d(0), keys: ['m1-0800'] };
     s.changes = [
       { id: 'c0', medId: 'm3', date: d(150), type: 'start', dose: '50 מ״ג' }, { id: 'c1', medId: 'm3', date: d(60), type: 'stop', reason: 'ישנוניות בבוקר' },
       { id: 'c2', medId: 'm2', date: d(70), type: 'start', dose: '60 מ״ג' }, { id: 'c3', medId: 'm1', date: d(21), type: 'start', dose: '30 מ״ג', reason: 'מצב רוח ושינה' }
