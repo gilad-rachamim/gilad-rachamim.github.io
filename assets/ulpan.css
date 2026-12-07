@@ -62,3 +62,10 @@ body.ul-recording .ul-vidw{border-color:#d8493a;box-shadow:0 0 0 2px rgba(216,73
 .ul-tiers .btn,.ul-partners .btn{min-height:44px;white-space:normal}
 .ul-gift{margin:1.1rem 0;padding:1rem 1.1rem;border:2px solid var(--gold);border-radius:16px}
 .ul-gift p{margin:.4rem 0}
+
+/* הגעה מבוט הקריוקי (7.12.2026): השיר כבר טעון, אין מסך בחירת מקור */
+.ul-other{display:none}
+.ul-frombot .ul-other{display:inline-block}
+.ul-frombot .k-hero,.ul-frombot .shr-steps,.ul-frombot #ul-src,.ul-frombot #ul-karhelp,.ul-frombot #ul-songs{display:none}
+/* בתוך טלגרם אי אפשר להוריד קבצים */
+.ul-tg #ul-s4 .ul-det,.ul-tg #ul-clip{display:none}
