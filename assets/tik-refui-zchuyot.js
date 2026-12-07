@@ -96,7 +96,7 @@
     var p = S().profile, ms = M.monthSummary(S(), C.today()), pats = M.patterns(S(), C.today());
     var last = flag('tr-backup'), stale = !S().demo && (!last || M.num(C.today()) - M.num(last) > 30);
     var tasks = S().tasks.filter(function (k) { return !k.done && (k.type === 'test' || k.type === 'referral'); });
-    return '<div class="tr-card"><h3>החודש שלך בשורה</h3><p><b>' + M.ARROW[ms.overall] + '</b></p><ul>' + ms.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul><div class="tr-row">' + btn('month_wa', 'לשתף עם מלווה', '', 'tr-sm') + '</div></div>' +
+    return '<div class="tr-card"><h3>החודש שלך בשורה</h3><p><b>' + ms.tally + '</b></p><ul>' + ms.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul><div class="tr-row">' + btn('month_wa', 'לשתף עם מלווה', '', 'tr-sm') + '</div></div>' +
       '<div class="tr-card"><h3>דפוסים שחוזרים</h3>' + (pats.length ? '<ul>' + pats.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '<p class="tr-mute">עוד אין דפוס ברור. ככל שרושמים יותר, קל יותר לראות.</p>') + '</div>' +
       '<div class="tr-card"><h3>בדיקות והפניות</h3><p>' + (tasks.length ? tasks.length + ' פתוחות: ' + esc(tasks.map(function (k) { return k.text + (k.expires && M.num(k.expires) < M.num(C.today()) ? ' (פג תוקף)' : k.waiting ? ' (ממתינים לתשובה)' : ''); }).join(', ')) : 'אין בדיקות או הפניות פתוחות.') + '</p></div>' +
       '<div class="tr-card"><h3>הפרטים שלי וכרטיס חירום</h3><p class="tr-mute">תרופות, אלרגיות, אבחנות ואיש קשר – להדפסה לארנק או כתמונה למסך הנעילה.</p><div class="tr-row">' + btn('profile', 'הפרטים שלי', '', 'tr-sm') + btn('card_print', 'להדפיס כרטיס', '', 'tr-sm') + btn('card_img', 'לשמור כתמונה', '', 'tr-sm') + '</div></div>' +
@@ -104,7 +104,7 @@
       '<div class="tr-card"><h3>נעילה בקוד</h3><p class="tr-mute">לטלפון משותף או מושאל. הנעילה מסתירה את המסך, לא מצפינה את המידע.</p><div class="tr-row">' + (flag('tr-pin') ? btn('pin_off', 'לבטל נעילה', '', 'tr-sm') + btn('lock_now', 'לנעול עכשיו', '', 'tr-sm') : btn('pin_on', 'להגדיר קוד', '', 'tr-sm')) + '</div></div>' +
       '<div class="tr-card"><h3>גיבוי והעברה לטלפון אחר</h3><p class="' + (stale ? 'tr-warn' : 'tr-mute') + '"><b>ניקוי נתוני הדפדפן או החלפת טלפון מוחקים את התיק.</b> ' + (last ? 'גיבוי אחרון: ' + M.he(last) + '.' : 'עוד לא נעשה גיבוי.') + ' כדאי לגבות פעם בחודש.</p>' + storageLine() + '<div class="tr-row">' + btn('backup', 'לשמור קובץ גיבוי', '', 'tr-main') + '<label class="tr-b tr-file">לשחזר מגיבוי<input type="file" accept=".tik,application/octet-stream,text/plain" data-chg="restore"></label>' + btn('import_old', 'לייבא מכלים אחרים באתר', '', 'tr-sm') + btn('wipe', 'למחוק את כל התיק', '', 'tr-sm') + '</div></div>';
   };
-  acts.month_wa = function () { var ms = M.monthSummary(S(), C.today()); C.used('month'); C.wa('החודש שלי: ' + M.ARROW[ms.overall] + '\n' + ms.lines.join('\n')); };
+  acts.month_wa = function () { var ms = M.monthSummary(S(), C.today()); C.used('month'); C.wa('החודש שלי: ' + ms.tally + '\n' + ms.lines.join('\n')); };
   acts.profile = function () {
     var p = S().profile;
     C.form('הפרטים שלי', [{ k: 'name', l: 'שם', v: p.name }, { k: 'age', l: 'גיל (לא חובה)', v: p.age }, { k: 'allergies', l: 'אלרגיות', v: p.allergies }, { k: 'diagnoses', l: 'אבחנות', t: 'area', v: p.diagnoses }, { k: 'contactName', l: 'איש קשר לחירום', v: p.contactName }, { k: 'contactPhone', l: 'הטלפון שלו', t: 'tel', v: p.contactPhone }],
