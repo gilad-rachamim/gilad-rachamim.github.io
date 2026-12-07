@@ -17,13 +17,28 @@
     ]
   ],
   "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך מקריאים טקסט בעברית?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מדביקים את הטקסט בתיבה או מעלים קובץ, בוחרים קול של גבר או אישה ולוחצים \\\"המר לקובץ קול\\\". אחרי כמה שניות אפשר להקשיב.\"}}, {\"@type\": \"Question\", \"name\": \"זה באמת בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בחינם, בלי הרשמה ובלי פרסומות. זה מיזם חסד.\"}}, {\"@type\": \"Question\", \"name\": \"אילו קבצים אפשר להעלות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"PDF עם טקסט, Word (docx) וקובץ טקסט (TXT). אפשר גם להדביק טקסט. PDF סרוק, שהוא תמונה של דף, אין בו טקסט לקרוא.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לבחור קול של גבר או של אישה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. לפני ההמרה בוחרים קול של גבר או קול של אישה.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להאיץ את ההקראה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בנגן בוחרים מהירות: מפי 0.75 ועד פי 3. הקול נשאר טבעי גם במהירות גבוהה.\"}}, {\"@type\": \"Question\", \"name\": \"הכלי עובד עם קורא מסך?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. הוא נבנה לעיוורים וללקויי ראייה: מקלדת בלבד, כפתורים עם שמות ברורים והודעות שמוקראות על ידי NVDA, JAWS, VoiceOver ו-TalkBack.\"}}, {\"@type\": \"Question\", \"name\": \"מה קורה אם המכסה היומית נגמרה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מה שכבר הומר נשמר במכשיר. אפשר להמשיך למחרת מאותה נקודה, ובינתיים לשמוע את הטקסט בקול המובנה של המכשיר.\"}}, {\"@type\": \"Question\", \"name\": \"ההקראה נשמרת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, במכשיר שלכם בלבד, תחת \\\"ההקראות שלי\\\". אפשר לחזור ולהקשיב גם בלי להמיר שוב, ולמחוק בלחיצה.\"}}]}</script><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"הקראת טקסט בעברית בקול אנושי – בחינם\", \"applicationCategory\": \"AccessibilityApplication\", \"operatingSystem\": \"Any\", \"inLanguage\": \"he\", \"isAccessibleForFree\": true, \"url\": \"https://hakelim.com/kelim/tochen/hakraa/\", \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"ILS\"}, \"accessibilityFeature\": [\"fullKeyboardControl\", \"ARIA\", \"highContrastDisplay\", \"largePrint\", \"ttsMarkup\"], \"accessibilityHazard\": \"none\"}</script>",
-  "foot": "<script src=\"/assets/tochen-hakraa.js\" defer></script>"
+  "foot": "<script src=\"/assets/tochen-hakraa.js\" defer></script><script src=\"/assets/hakraa-tzilum.js\" defer></script>"
 } -->
 <header class="k-hero">
   <h1>הקראת טקסט בעברית בקול אנושי</h1>
   <p class="sub">מעלים קובץ <bdi>PDF</bdi> או <bdi>Word</bdi>, או מדביקים טקסט, ומקבלים הקראה בעברית שנשמעת כמו אדם שקורא לכם. מקשיבים כאן או מורידים כקובץ <bdi>MP3</bdi>.</p>
   <p class="hk-free">חינם · בלי הרשמה · בלי פרסומות · נגיש לקורא מסך ולמקלדת</p>
 </header>
+<section class="tz" id="tz" aria-labelledby="tz-h">
+  <h2 id="tz-h">יש דף בספר? מצלמים ושומעים</h2>
+  <button type="button" class="tz-big" id="tz-pick">📷<span>לצלם דף ולשמוע</span></button>
+  <input type="file" id="tz-file" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+  <p class="tz-status" id="tz-status" role="status">לוחצים על הכפתור, מצלמים את הדף, ומאשרים. ההקראה מתחילה לבד.</p>
+  <div class="tz-ctl" id="tz-ctl" hidden>
+    <button type="button" class="tz-btn tz-main" id="tz-play">▶ להקריא</button>
+    <button type="button" class="tz-btn" id="tz-again">↺ מההתחלה</button>
+    <button type="button" class="tz-btn" id="tz-slow">🐢 לאט יותר</button>
+    <button type="button" class="tz-btn" id="tz-fast">🐇 מהר יותר</button>
+  </div>
+  <p class="tz-text" id="tz-text" dir="rtl"></p>
+  <p class="tz-note">בחינם. התמונה נשארת בטלפון. ההקראה בקול של המכשיר.</p>
+  <a class="tz-full" href="/kelim/tochen/hakraa/">לדף ההקראה המלא</a>
+</section>
 <div class="tool hk" id="hk-app">
   <section class="hk-step" aria-labelledby="hk-s1">
     <h2 id="hk-s1">1. הטקסט להקראה</h2>

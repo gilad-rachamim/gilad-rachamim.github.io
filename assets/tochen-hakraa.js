@@ -250,6 +250,7 @@
         j = await r.json();
       } catch (e) { j = { error: 'net' }; }
       if (j && j.error) {
+        if (/ 402$/.test(j.why || '')) throw new Error('paused');   // הקרדיט של הקול האנושי נגמר – אין טעם לנסות שוב
         if (j.error === 'busy' || j.error === 'net') { if (tries < 3) { await wait(8000 * (tries + 1)); continue; } }
         throw new Error(j.error);
       }
@@ -275,6 +276,7 @@
   }
   var MSG = {
     quota: 'המכסה היומית של הקול האנושי נגמרה להיום. מה שכבר הומר נשמר במכשיר, ואפשר להמשיך מחר מאותה נקודה. בינתיים אפשר לשמוע את הטקסט בקול של המכשיר.',
+    paused: 'הקול האנושי מושבת כרגע. לוחצים על "להקריא בקול של המכשיר" ושומעים מיד.',
     no_key: 'הקול האנושי עוד לא מחובר. בינתיים אפשר לשמוע את הטקסט בקול של המכשיר.',
     busy: 'שרת הקול עמוס כרגע. מה שהומר נשמר. נסו להמשיך בעוד כמה דקות, או הקשיבו בקול של המכשיר.',
     net: 'אין חיבור לאינטרנט. מה שהומר נשמר, ואפשר להמשיך כשהחיבור חוזר.',
@@ -308,6 +310,8 @@
       say(MSG[e.message] || 'משהו השתבש בהמרה. מה שהומר נשמר; אפשר ללחוץ שוב ולהמשיך.', true);
       bDevice.hidden = false;
       track('err_' + e.message);
+      if (!cur.done) autoDevice(0);
+      else if (wantNext >= 0 || audio.paused) autoDevice(wantNext >= 0 ? wantNext : idx);
     }
     running = false; stop.hidden = true; go.hidden = false;
     go.textContent = cur && cur.done < cur.segs.length && cur.done ? 'להמשיך את ההמרה' : 'המר לקובץ קול';
@@ -328,7 +332,7 @@
         var j = await r.json();
         if (j.error || !j.t) throw new Error(j.error || 'empty');
         body = j.t; name = 'סקירה: ' + name;
-      } catch (e) { go.disabled = false; say(MSG[e.message] || 'לא הצלחתי להכין סקירה כרגע. אפשר לבחור "הקראה מלאה".', true); return; }
+      } catch (e) { m = 'full'; body = text; say('הסקירה לא זמינה כרגע, אז מקריאים את כל הטקסט.'); }
       go.disabled = false;
     }
     var sp = split(body);
@@ -364,6 +368,7 @@
     var blob = cur.have[i] ? await getAud(cur.id, i) : null;
     if (!blob) {
       if (running && play) { wantNext = i; idx = i; showWhere(); say('הקטע הבא עוד בהמרה, ההקראה תמשיך מיד כשיהיה מוכן.'); }
+      else if (play && autoDevice(i)) return false;
       else if (play) say('הקטע הזה עוד לא הומר. לחצו "להמשיך את ההמרה".');
       setPlay(false);
       return false;
@@ -452,12 +457,33 @@
   function speakFrom(i) {
     if (!device || !cur || i >= cur.segs.length) { stopDevice(); return; }
     idx = i; showWhere();
-    var u = new SpeechSynthesisUtterance(cur.segs[i].t), vs = speechSynthesis.getVoices().filter(function (v) { return /^he|^iw/i.test(v.lang); });
-    u.lang = 'he-IL'; if (vs[0]) u.voice = vs[0];
-    u.rate = Math.min(+rate.value || 1, 3);
-    u.onend = function () { if (device) speakFrom(i + 1); };
-    u.onerror = function () { stopDevice(); };
-    speechSynthesis.speak(u);
+    var bits = [], vs = speechSynthesis.getVoices().filter(function (v) { return /^he|^iw/i.test(v.lang); }), n = 0;
+    (cur.segs[i].t.match(/[^.!?:;\n]+[.!?:;]*/g) || [cur.segs[i].t]).forEach(function (x) {
+      x = x.trim();
+      while (x.length > 170) { var c = x.lastIndexOf(' ', 170); if (c < 60) c = 170; bits.push(x.slice(0, c)); x = x.slice(c).trim(); }
+      if (x) bits.push(x);
+    });
+    (function next() {
+      if (!device) return;
+      if (n >= bits.length) { speakFrom(i + 1); return; }
+      var u = new SpeechSynthesisUtterance(bits[n++]);
+      u.lang = 'he-IL'; if (vs[0]) u.voice = vs[0];
+      u.rate = Math.min(+rate.value || 1, 3);
+      u.onend = next;
+      u.onerror = function () { stopDevice(); };
+      speechSynthesis.speak(u);
+    })();
+  }
+  // הקול האנושי לא זמין (נגמר קרדיט, מכסה, תקלה): הקול החינמי נכנס לבד, כדי שתמיד תהיה הקראה
+  function autoDevice(i) {
+    if (!cur || !('speechSynthesis' in window)) return false;
+    pause(); try { speechSynthesis.cancel(); } catch (e) {}
+    device = true; player.hidden = false; setPlay(true);
+    bDevice.hidden = false; bDevice.textContent = 'לעצור את קול המכשיר';
+    say('הקול האנושי לא זמין כרגע, אז ההקראה בקול של המכשיר, בחינם.');
+    track('auto_device');
+    speakFrom(i || 0);
+    return true;
   }
   bDevice.addEventListener('click', function () {
     if (device) { stopDevice(); return; }
@@ -508,7 +534,7 @@
   src.addEventListener('input', function () { counter(); if (!src.value.trim()) { docName = ''; fname.textContent = ''; } });
   app.addEventListener('dragover', function (e) { e.preventDefault(); });
   app.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer.files[0]) fromFile(e.dataTransfer.files[0]); });
-  go.addEventListener('click', start);
+  go.addEventListener('click', function () { try { if (!speechSynthesis.speaking) speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch (e) {} start(); });
   stop.addEventListener('click', function () { halt = true; say('עוצר אחרי הקטע הנוכחי…'); });
   bText.addEventListener('click', function () {
     var on = textBox.hidden; textBox.hidden = !on; bText.setAttribute('aria-expanded', on ? 'true' : 'false');
