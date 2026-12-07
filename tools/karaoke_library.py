@@ -24,20 +24,28 @@ SITE = " | הכלים של גילעד רחמים"
 BOT = "https://t.me/GiladKaraokeBot?start="
 U_K, U_LIB, U_NEW, U_Z = "/kelim/shir/karaoke/", "/kelim/shir/karaoke/shirim/", "/kelim/shir/karaoke/chadashim/", "/kelim/shir/karaoke/zamar/"
 # סרטון ההסבר ביוטיוב (ריק = בלי נגן) - מוטמע בדף הקריוקי הראשי ובדף השירים החדשים
-YT_ID = ""  # הסרטון Sw1I44R3Enk נמחק 26.11; להכניס מזהה חדש כשיעלה
-YT_NAME = "קריוקי שירים חדשים בחינם: בוט טלגרם, תוך דקות"
-YT_DESC = "סרטון קצר שמראה איך הבוט החינמי בטלגרם הופך כל שיר לקריוקי: מוזיקה בלי הקול של הזמר, ומילים על המסך שנצבעות בזמן. שולחים שם של שיר ומקבלים סרטון בכמה דקות."
+YT_ID = "d2bkUdY48pE"  # מדריך מלא 3:59, עלה 7.12.2026: קריוקי + אולפן הקלטות
+YT_NAME = "קריוקי חינם לכל שיר + אולפן הקלטות שלם! מדריך מלא"
+YT_DESC = "מדריך מלא לבוט הקריוקי בטלגרם: שולחים שם של שיר ומקבלים סרטון קריוקי, מוזיקה בלי הקול של הזמר ומילים על המסך. ויש גם אולפן הקלטות שלם: שרים על הפלייבק ומקבלים את הקול שלכם מעורבב עם המוזיקה."
 YT_LD = json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": YT_NAME, "description": YT_DESC,
-                    "thumbnailUrl": f"https://i.ytimg.com/vi/{YT_ID}/hqdefault.jpg", "uploadDate": "2026-11-25T12:00:00+02:00",
-                    "duration": "PT2M14S", "embedUrl": f"https://www.youtube-nocookie.com/embed/{YT_ID}",
+                    "thumbnailUrl": f"https://i.ytimg.com/vi/{YT_ID}/hqdefault.jpg", "uploadDate": "2026-12-07T20:00:00+02:00",
+                    "duration": "PT3M59S", "embedUrl": f"https://www.youtube-nocookie.com/embed/{YT_ID}",
                     "contentUrl": f"https://www.youtube.com/watch?v={YT_ID}"}, ensure_ascii=False)
-VIDEO_SEC = (f'<section class="k-sec ko-sec" id="video" aria-labelledby="ko-yt">\n<h2 id="ko-yt">איך זה עובד בדקה</h2>\n'
-             f'<p>סרטון קצר שמראה את הכול: פותחים את הבוט, כותבים שם של שיר, ומקבלים קריוקי.</p>\n'
+VIDEO_SEC = (f'<section class="k-sec ko-sec" id="video" aria-labelledby="ko-yt">\n<h2 id="ko-yt">קריוקי ואולפן הקלטות שלם: מדריך מלא</h2>\n'
+             f'<p>בסרטון של ארבע דקות רואים הכול: איך מקבלים קריוקי לכל שיר, ואיך משתמשים באולפן הקלטות שלם. שרים על הפלייבק, ומקבלים את הקול שלכם מעורבב עם המוזיקה.</p>\n'
              f'<div style="position:relative;max-width:44rem;margin:0 auto;aspect-ratio:16/9;border-radius:1rem;overflow:hidden;background:#0e1621">'
-             f'<iframe src="https://www.youtube-nocookie.com/embed/{YT_ID}" title="סרטון הסבר: קריוקי שירים חדשים בחינם בבוט טלגרם" loading="lazy" '
-             f'style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>\n'
+             # הנגן של יוטיוב נטען רק בלחיצה (מהירות בטלפון): עד אז תמונה וכפתור
+             f'<button type="button" id="ko-play" data-yt="{YT_ID}" aria-label="הפעלת הסרטון: קריוקי חינם לכל שיר ואולפן הקלטות שלם" '
+             f'style="position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#0e1621">'
+             f'<img src="https://i.ytimg.com/vi/{YT_ID}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block">'
+             f'<span aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#c00;color:#fff;border-radius:.8rem;padding:.5rem 1.5rem;font-size:1.6rem">▶</span>'
+             f'</button></div>\n'
+             '<script>(function(){var b=document.getElementById("ko-play");if(!b)return;b.addEventListener("click",function(){var f=document.createElement("iframe");'
+             'f.src="https://www.youtube-nocookie.com/embed/"+b.getAttribute("data-yt")+"?autoplay=1";f.title="מדריך מלא: קריוקי חינם לכל שיר ואולפן הקלטות שלם";'
+             'f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share";f.allowFullscreen=true;'
+             'f.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0";b.replaceWith(f);f.focus();});})();</script>\n'
              f'<script type="application/ld+json">{YT_LD}</script>\n</section>') if YT_ID else ""
-VIDEO_LINK = '<p class="ko-cap"><a href="/kelim/shir/karaoke/#video">▶️ איך זה עובד – סרטון קצר</a></p>' if YT_ID else ""
+VIDEO_LINK = '<p class="ko-cap"><a href="/kelim/shir/karaoke/#video">▶️ סרטון הדרכה: קריוקי ואולפן הקלטות שלם</a></p>' if YT_ID else ""
 # בדיקת "יש לשיר קריוקי במקום אחר?": {"checked": "YYYY-MM-DD", "none": [...], "yt_none": [...], "has": [...]} לפי מזהה יוטיוב
 CHK_PATH = DATA.with_name("karaoke-library.checks.json")
 CHK = json.loads(CHK_PATH.read_text(encoding="utf-8")) if CHK_PATH.exists() else {}
