@@ -118,12 +118,13 @@
   G.word = function (w, pool, type) {
     var hes = pool.filter(function (x) { return x.he !== w.he && x.w !== w.w; }), src = { sh: w.sh, ref: w.src, ex: w.ex }, key = 'w:' + w.w, why = w.w + ' = ' + w.he + (w.note ? ' (' + w.note + ')' : '');
     var heW = pick(Array.from(new Set(hes.map(function (x) { return x.he; }))), 3, [w.he]), arW = pick(hes.map(function (x) { return x.w; }), 3, [w.w]);
-    if (type === 'h2a') return mcq('איך אומרים בארמית: ' + w.he + '?', w.w, arW, { key: key, why: why, src: src, big: w.he });
-    if (type === 'ctx') return mcq('מה פירוש המילה "' + w.w + '" במשפט הזה מהגמרא?', w.he, heW, { key: key, why: why, src: src, ex: w.ex, exmark: w.w });
-    if (type === 'cloze') { var b = blank(w.ex, w.w); if (b) return mcq('איזו מילה חסרה במשפט מהגמרא?', w.w, arW, { key: key, why: why + ' – במשפט: ' + w.ex, src: src, ex: b }); }
+    var from = w.track ? 'מדברי הראשונים' : 'מהגמרא';
+    if (type === 'h2a') return mcq((w.track ? 'איזו מילה של הראשונים פירושה: ' : 'איך אומרים בארמית: ') + w.he + '?', w.w, arW, { key: key, why: why, src: src, big: w.he });
+    if (type === 'ctx') return mcq('מה פירוש המילה "' + w.w + '" במשפט הזה ' + from + '?', w.he, heW, { key: key, why: why, src: src, ex: w.ex, exmark: w.w });
+    if (type === 'cloze') { var b = blank(w.ex, w.w); if (b) return mcq('איזו מילה חסרה במשפט ' + from + '?', w.w, arW, { key: key, why: why + ' – במשפט: ' + w.ex, src: src, ex: b }); }
     return mcq('מה פירוש המילה?', w.he, heW, { key: key, why: why, src: src, w: w.w });
   };
-  G.wordPairs = function (ws) { return { t: 'pairs', q: 'חברו כל מילה בארמית לפירוש שלה', pairs: ws.map(function (w) { return [w.w, w.he]; }), keys: ws.map(function (w) { return 'w:' + w.w; }), why: ws.map(function (w) { return w.w + ' = ' + w.he; }).join(' · '), src: { sh: ws[0].sh, ref: ws[0].src } }; };
+  G.wordPairs = function (ws) { return { t: 'pairs', q: ws[0].track ? 'חברו כל מילה לפירוש שלה' : 'חברו כל מילה בארמית לפירוש שלה', pairs: ws.map(function (w) { return [w.w, w.he]; }), keys: ws.map(function (w) { return 'w:' + w.w; }), why: ws.map(function (w) { return w.w + ' = ' + w.he; }).join(' · '), src: { sh: ws[0].sh, ref: ws[0].src } }; };
   G.words = function (list, pool, n) {
     var types = ['a2h', 'cloze', 'h2a', 'ctx'], qs = [], i = 0;
     GM.shuffle(list).slice(0, n).forEach(function (w) { qs.push(G.word(w, pool, types[i++ % types.length])); });
