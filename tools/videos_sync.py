@@ -105,6 +105,12 @@ V = [
     ("tMeZulQOQIo", "kishur-wa-madrich-ofki", "computer", ["/kelim/tochen/kishur-wa/"], []),
     ("5mZsFs4sq90", "hakltat-sichot-madrich-ofki", "phone", ["/kelim/android/hakltat-sichot/"], []),
     ("9JqVOkiPZV0", "promo-maam-tt", "money", ["/kelim/cheshbon/doch-maam/"], []),
+    ("zCzAtQ6BOx0", "promo-mokshim-tt", "study", ["/kelim/chashiva/mokshim/"], ch((0, "שולה המוקשים בעברית"))),
+    # 7.12.2026 (סבב 4): ארבעה שורטים לדפי כלים
+    ("mwsE4eZ6mXY", "kartis-short-v3", "kodesh", ["/kodesh/kartis/"], ch((0, "כרטיס ביקור דיגיטלי"), (7, "ממלאים שם, תפקיד וטלפון"), (13, "הכרטיס נבנה מיד"), (19, "קישור קצר להעתקה ולשליחה"))),
+    ("K9UYMcDEQPg", "bar-mitzva-invitation-short-v3", "money", ["/kelim/eruim/hazmana/bar-mitzva/"], ch((0, "הזמנה לבר מצווה"), (7, "שם החוגג וההורים"), (12, "תאריך, שעה ומקום"), (17, "בוחרים עיצוב"), (22, "שולחים בווטסאפ"))),
+    ("22A1cFoXiTI", "bar-mitzva-calc-short-v3", "kodesh", ["/kodesh/taarichim/"], ch((0, "מחשבון בר מצווה"), (6, "מקלידים תאריך לידה"), (13, "בוחרים בן או בת"), (23, "מוסיפים ליומן ושולחים"))),
+    ("kLLfThyUpJg", "tamlul-whatsapp-short-v3", "phone", ["/kelim/tamlul/whatsapp/"], ch((0, "תמלול הודעות קוליות"), (6, "בוחרים את ההודעה"), (12, "הכלי מתמלל"), (15, "קוראים, מעתיקים ושולחים"))),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
