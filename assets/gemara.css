@@ -91,3 +91,13 @@
 
 .gm-ms{font:inherit;border:0;background:transparent;color:inherit;max-width:150px}
 label.gm-snd{display:inline-flex;align-items:center;gap:4px}
+@font-face{font-family:'GmRashi';src:url('/assets/fonts/NotoRashiHebrew-400.ttf') format('truetype');font-display:swap}
+.gm-rashi-f,.gm-rashi .gm-w{font-family:'GmRashi',serif;font-weight:400}
+.gm-abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:10px 0}
+.gm-abc span{display:flex;flex-direction:column;align-items:center;border:1px solid #d1d5db;border-radius:10px;padding:4px;background:#fff;color:#111827;font-size:1.5rem}
+.gm-abc small{font-size:.8rem;color:#374151}
+.gm-line{line-height:2.6;direction:rtl}
+.gm-line .gm-tk{font:inherit;font-size:1.15rem;min-height:40px;padding:2px 8px;border:1px solid #9ca3af;border-radius:8px;background:#fff;color:#111827;cursor:pointer}
+.gm-line .gm-tk.ok{background:#d1fae5;border-color:#047857}
+.gm-line .gm-tk.bad{background:#fee2e2;border-color:#b91c1c}
+@media print{body.gm-print *{visibility:hidden}body.gm-print .gm-abc,body.gm-print .gm-abc *{visibility:visible}body.gm-print .gm-abc{position:absolute;top:0;right:0;left:0;grid-template-columns:repeat(6,1fr)}}
