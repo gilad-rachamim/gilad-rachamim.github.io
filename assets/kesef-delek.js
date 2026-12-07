@@ -10,7 +10,7 @@
   var KEY = 'kesef-delek';
   var TOOL = document.body.getAttribute('data-tool') || 'delek';
   var LINK = 'https://hakelim.com/kesef/delek/';
-  var P = window.DELEK_PRICE || { b95: 7.35, label: '' };
+  var P = window.DELEK_PRICE || { b95: 7.61, label: '' };
   var IDS = ['km', 'pax', 'cons', 'price', 'mkm', 'ykm', 'ac', 'ap', 'bc', 'bp'];
   var st = { unit: 'kpl', rt: false, at: 'f', bt: 'e' };
 
