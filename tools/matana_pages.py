@@ -368,7 +368,7 @@ def thanks(p):
     return meta("תודה! המתנות בדרך אליכם", "המתנות נשלחו למייל שלכם.") + f"""<p class="mt-ok" aria-hidden="true">🎁</p>
 <h1 class="mt-center">המתנות בדרך למייל שלכם</h1>
 <p class="mt-center">זה יגיע תוך דקות. אם לא רואים, כדאי להסתכל גם בספאם ובלשונית "קידומי מכירות".</p>
-<a class="mt-btn mt-green" data-wa="thanks" href="{wa_gift(p, 'wa_thanks')}" rel="noopener">בונוס בווטסאפ: {esc(p['wa_bonus'])}</a>
+{'<p class="mt-center"><b>לא חייבים ווטסאפ, הכול כבר בדרך למייל.</b></p>' + chr(10) if s == "claude" else ""}<a class="mt-btn mt-green" data-wa="thanks" href="{wa_gift(p, 'wa_thanks')}" rel="noopener">בונוס בווטסאפ: {esc(p['wa_bonus'])}</a>
 <p class="mt-center">לא הגיע מייל? <a data-wa="lo-higia" href="{wa('שלום גילעד, נרשמתי ולא קיבלתי את המייל עם המתנה.')}" rel="noopener">כתבו לי בווטסאפ</a> ואשלח לכם.</p>
 <a class="mt-btn mt-gold" data-save="toda" href="/assets/gilad-kelim.vcf">📇 לשמור את המספר שלי</a>
 <p class="mt-trust">שמרתם? <a data-wa="shamarti-toda" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%A9%D7%9E%D7%A8%D7%AA%D7%99%21%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%9E%D7%AA%D7%A0%D7%94%20%D7%94%D7%A0%D7%95%D7%A1%D7%A4%D7%AA%20%F0%9F%8E%81" rel="noopener">כתבו לי "שמרתי"</a> ותקבלו מתנה נוספת 🎁 ובסטטוס שלי תראו כלים חדשים בחינם.</p>
