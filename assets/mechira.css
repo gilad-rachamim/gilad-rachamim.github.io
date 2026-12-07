@@ -47,3 +47,5 @@
 .mc-wa{display:flex;align-items:center;justify-content:center;min-height:52px;margin:.6rem 0 0;border-radius:12px;background:#0f7f3e;color:#fff!important;font-weight:800;text-decoration:none;text-align:center;padding:8px 12px}
 .mc-sign{font-weight:800;color:#fde047}
 @media(min-width:520px){.mc{margin-inline:0}.mc-who{grid-template-columns:1fr 1fr}}
+.mc-top{margin:.9rem 0 1.1rem}.mc-top .mc-hero{border-radius:18px;padding:18px 16px;text-align:center}.mc-top h2{font-size:1.5rem}
+.mc-bonus{background:#fff;color:#1a1300;border-radius:12px;padding:10px 12px;font-size:1.02rem}.mc .mc-bonus a{font-weight:800;text-decoration:underline}
