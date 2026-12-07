@@ -141,6 +141,7 @@
     var trends = ms.map(function (m) { var r = M.trend(state.logs, m, t); r.m = m; return r; });
     h += '<button type="button" class="tr-big" data-act="quick">✍️ רישום של 30 שניות</button>';
     if (M.lowMood(state.logs, t)) h += '<div class="tr-soft"><p>נראה שהימים האחרונים כבדים. לא חייבים לעבור את זה לבד.</p><div class="tr-row">' + btn('rega', 'רגע של נשימה') + btn('eran', 'להתקשר לער״ן 1201') + '</div></div>';
+    if (TR.homeMeds) h += TR.homeMeds();
     var next = nextDoctors()[0];
     h += '<div class="tr-card"><h3>הפגישה הקרובה</h3>' + (next ?
       '<p><b>' + esc(next.name) + '</b> · ' + inDays(next.next.slice(0, 10)) + ' (' + M.he(next.next) + (next.next.slice(11, 16) ? ' בשעה ' + next.next.slice(11, 16) : '') + ')</p><div class="tr-row">' + btn('prep', 'להכין את הדף לפגישה', next.id, 'tr-main') + '</div>'
@@ -148,9 +149,9 @@
     h += '<div class="tr-card"><h3>איפה אני עומד</h3><p class="tr-mute">שבועיים אחרונים מול השבועיים שלפניהם</p><ul class="tr-list">' + trends.map(function (r) {
       return '<li><span>' + esc(r.m.name) + (r.dir !== 'few' ? ' <small>' + r.a + ' ← ' + r.b + '</small>' : '') + '</span>' + arrow(r.dir) + '</li>';
     }).join('') + '</ul></div>';
-    var low = state.meds.map(function (m) { return { m: m, s: M.stock(m, t) }; }).filter(function (x) { return (x.s && x.s.low) || x.m.rx === 'need'; });
+    var low = state.meds.map(function (m) { return { m: m, s: M.renewal(m, t) }; }).filter(function (x) { return x.s || x.m.rx === 'need'; }).sort(function (a, b) { return (a.s ? a.s.askBy : '') < (b.s ? b.s.askBy : '') ? -1 : 1; });
     if (low.length) h += '<div class="tr-card"><h3>מרשמים</h3><ul class="tr-list">' + low.map(function (x) {
-      return '<li><span><b>' + esc(x.m.name) + '</b> <small>' + (x.s ? 'נשארו ' + x.s.days + ' ימים · לבקש מרשם עד יום ' + weekday(x.s.askBy) + ' ' + M.he(x.s.askBy) : 'סומן: צריך לבקש') + '</small></span>' + btn('rx', 'נוסח בקשה', x.m.id, 'tr-sm') + '</li>';
+      return '<li><span><b>' + esc(x.m.name) + '</b> <small>' + (x.s ? (x.s.low ? '⚠️ ' : '') + 'נשארו ' + x.s.days + ' ימים · לבקש מרשם עד יום ' + weekday(x.s.askBy) + ' ' + M.he(x.s.askBy) : 'סומן: צריך לבקש') + '</small></span>' + btn('rx', 'נוסח בקשה', x.m.id, 'tr-sm') + '</li>';
     }).join('') + '</ul></div>';
     var open = state.tasks.filter(function (k) { return !k.done; }).sort(function (a, b) { return (a.due || '9') < (b.due || '9') ? -1 : 1; });
     h += '<div class="tr-card"><h3>משימות פתוחות</h3>' + (open.length ? '<ul class="tr-list">' + open.map(taskLi).join('') + '</ul>' : '<p class="tr-mute">אין משימות פתוחות.</p>') + '<div class="tr-row">' + btn('task', '+ משימה / בדיקה / הפניה', '', 'tr-sm') + '</div></div>';
@@ -376,15 +377,17 @@
     var t = today();
     var h = '<div class="tr-row">' + btn('med_edit', '+ תרופה או טיפול', '', 'tr-main') + btn('lines', 'כל הקווים שניסיתי', '', 'tr-sm') + btn('allmeds', 'כל התרופות מכל הרופאים', '', 'tr-sm') + '</div>';
     var now = state.meds.filter(function (m) { return !m.stop; });
+    if (TR.calCard) h += TR.calCard();
     h += now.map(function (m) {
-      var st = M.stock(m, t), ba = M.beforeAfter(state, m, t), help = M.lastHelp(state, m.id);
+      var st = M.stock(m, t), rn = M.renewal(m, t), times = M.remindTimes(m), ba = M.beforeAfter(state, m, t), help = M.lastHelp(state, m.id);
       var due = !state.medlog.some(function (l) { return l.medId === m.id && M.num(t) - M.num(l.date) < 7; });
       return '<div class="tr-card"><h3>' + esc(m.name) + (m.dose ? ' <small>' + esc(m.dose) + '</small>' : '') + '</h3><p class="tr-mute">' + esc([m.when, m.reason && 'בשביל ' + m.reason, docName(m.doctorId) && 'רשם: ' + docName(m.doctorId), m.start && 'מ-' + M.he(m.start)].filter(Boolean).join(' · ')) + '</p>' +
-        (st ? '<p class="' + (st.low ? 'tr-warn' : '') + '">נשארו בערך ' + st.days + ' ימים</p>' : '') +
+        (st ? '<p class="' + (st.low ? 'tr-warn' : '') + '">נשארו בערך ' + st.days + ' ימים' + (rn ? ' · לחדש מרשם עד יום ' + weekday(rn.askBy) + ' ' + M.he(rn.askBy) : '') + '</p>' : '') +
+        '<p>⏰ ' + (times.length ? 'תזכורות: <b dir="ltr">' + times.join(' · ') + '</b>' : 'בלי תזכורות') + '</p>' +
         (m.kind === 'treatment' ? '' : '<label class="tr-f">מרשם <select data-chg="rxstate" data-id="' + m.id + '">' + RX.map(function (r) { return '<option value="' + r[0] + '"' + ((m.rx || 'ok') === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select></label>') +
         '<p>' + (help ? 'דיווח אחרון: <b>' + M.HELP[help] + '</b>' : 'עוד לא דיווחתם אם זה עוזר') + (due ? ' · <span class="tr-warn">הגיע הזמן לדווח השבוע</span>' : '') + '</p>' +
         (ba ? '<details class="tr-ba"><summary>לפני ואחרי – מאז ' + M.CHANGE[ba.type] + ' ב-' + M.he(ba.date) + '</summary><ul class="tr-list">' + ba.rows.map(function (r) { return '<li><span>' + esc(r.name) + (r.a !== null && r.b !== null ? ' <small>לפני ' + r.a + ' · מאז ' + r.b + '</small>' : '') + '</span>' + arrow(r.dir) + '</li>'; }).join('') + '</ul><p class="tr-q">' + esc(ba.question) + '</p><div class="tr-row">' + btn('addq', 'להוסיף את השאלה לפגישה', m.id, 'tr-sm') + btn('ask_up', 'לשאול על העלאה', m.id, 'tr-sm') + btn('ask_down', 'על הורדה', m.id, 'tr-sm') + btn('ask_stay', 'על להישאר', m.id, 'tr-sm') + '</div></details>' : '') +
-        '<div class="tr-row">' + btn('helps', 'זה עוזר לי?', m.id, 'tr-main') + btn('med_change', 'שינוי מינון / הפסקה', m.id, 'tr-sm') + (m.kind === 'treatment' ? '' : btn('rx', 'נוסח בקשת מרשם', m.id, 'tr-sm')) + btn('med_edit', 'עריכה', m.id, 'tr-sm') + '</div></div>';
+        '<div class="tr-row">' + btn('helps', 'זה עוזר לי?', m.id, 'tr-main') + btn('rem', '⏰ תזכורות ויומן', m.id, 'tr-sm') + btn('med_change', 'שינוי מינון / הפסקה', m.id, 'tr-sm') + (m.kind === 'treatment' ? '' : btn('rx', 'נוסח בקשת מרשם', m.id, 'tr-sm')) + btn('med_edit', 'עריכה', m.id, 'tr-sm') + '</div></div>';
     }).join('');
     if (!now.length) h += '<p class="tr-mute">אין תרופות פעילות.</p>';
     var old = state.meds.filter(function (m) { return m.stop; });
@@ -392,9 +395,10 @@
     return h;
   };
   acts.rxstate = function (id, el) {
-    var m = med(id); m.rx = el.value;
+    var m = med(id), before = TR.remSig(m); m.rx = el.value;
     if (el.value === 'got' && m.pack) { var st = M.stock(m, today()); m.pillsLeft = (st ? st.days * (+m.perDay || 0) : 0) + (+m.pack); m.leftDate = today(); }
     used('rx_state'); save();
+    TR.offerRem(m, before);
   };
   acts.med_edit = function (id, doctorId) {
     var m = id ? med(id) : {};
@@ -412,12 +416,13 @@
       { k: 'pillsLeft', l: 'כמה כדורים יש לי היום', t: 'number', v: id && M.stock(m, today()) ? M.stock(m, today()).days * m.perDay : m.pillsLeft },
       { k: 'pack', l: 'כמה כדורים בחבילה', t: 'number', v: m.pack },
       { k: 'metrics', l: 'על אילו מדדים זה אמור להשפיע', t: 'checks', o: metricOptions(), v: m.metrics || [] }
-    ], function (o) {
+    ], function (o, close) {
+      var before = id ? TR.remSig(m) : '', saved = m;
       // מספרים נשמרים כמספרים, כדי ששחזור מגיבוי יחזיר תיק זהה
       ['perDay', 'pillsLeft', 'pack'].forEach(function (k) { if (o[k] !== '') o[k] = +o[k] || 0; });
       o.leftDate = o.pillsLeft !== '' ? today() : '';
       if (!id) {
-        o.id = DB.uid(); o.rx = 'ok'; state.meds.push(o);
+        o.id = DB.uid(); o.rx = 'ok'; state.meds.push(o); saved = o;
         if (o.start) state.changes.push({ id: DB.uid(), medId: o.id, date: o.start, type: 'start', dose: o.dose });
         if (o.stop) state.changes.push({ id: DB.uid(), medId: o.id, date: o.stop, type: 'stop', reason: o.stopReason });
       } else {
@@ -425,7 +430,9 @@
         Object.assign(m, o);
       }
       used('med'); save('נשמר');
-    }, id ? { del: function () { state.meds = state.meds.filter(function (x) { return x.id !== id; }); state.changes = state.changes.filter(function (x) { return x.medId !== id; }); state.medlog = state.medlog.filter(function (x) { return x.medId !== id; }); save(); } } : {});
+      close(); TR.offerRem(saved, before);
+      return false;
+    }, id ? { del: function () { TR.offerCancel(m); state.meds = state.meds.filter(function (x) { return x.id !== id; }); state.changes = state.changes.filter(function (x) { return x.medId !== id; }); state.medlog = state.medlog.filter(function (x) { return x.medId !== id; }); save(); } } : {});
   };
   acts.med_change = function (id) {
     var m = med(id);
@@ -434,11 +441,14 @@
       { k: 'date', l: 'מתי', t: 'date', v: today(), req: true },
       { k: 'dose', l: 'המינון החדש', v: m.dose },
       { k: 'reason', l: 'למה', t: 'area', rows: 2 }
-    ], function (o) {
+    ], function (o, close) {
+      var before = TR.remSig(m);
       state.changes.push({ id: DB.uid(), medId: id, date: o.date, type: o.type, dose: o.type === 'stop' ? '' : o.dose, reason: o.reason });
       if (o.type === 'stop') { m.stop = o.date; m.stopReason = o.reason; }
       else { m.dose = o.dose; if (o.type === 'start') { m.stop = ''; m.start = m.start || o.date; } }
       used('med_change'); save('השינוי נרשם ✓');
+      close(); TR.offerRem(m, before);
+      return false;
     });
   };
   acts.helps = function (id) {
