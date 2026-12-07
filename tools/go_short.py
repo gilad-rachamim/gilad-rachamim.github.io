@@ -25,6 +25,9 @@ SHARE = {  # שליחת המדריך להורים לחבר
     "chaver": "/mohel/madrich/?utm_source=madrich&utm_medium=pdf-share&utm_campaign=madrich-links",
     "zug": "/mohel/madrich/?utm_source=madrich&utm_medium=todah-share&utm_campaign=madrich-links",
     "metaplim": "/kelim/tipul-post-trauma/?utm_source=whatsapp&utm_medium=group&utm_campaign=ari",  # קבוצת ארי (1.12.2026)
+    "kesher": "/kelim/matanot/30-sheelot/?utm_source=whatsapp&utm_medium=lead&utm_campaign=sheelot_join#matana",  # קשר לחיים (5.12.2026)
+    "hirshama": "/kelim/matanot/30-sheelot/?utm_source=whatsapp&utm_medium=lead&utm_campaign=hirshama#kit",  # הרשמה עצמית ל"קשר לחיים" (6.12.2026)
+    "horim": "/kelim/horut/hadrachat-horim/?utm_source=go&utm_medium=short&utm_campaign=horut",  # קורס הדרכת ההורים (5.12.2026)
 }
 MOHALIM = {
     "hazmana": "/mohel/hazmana/", "moed": "/mohel/moed/", "checklist": "/mohel/checklist/", "shirim": "/mohel/shirim/",
@@ -51,9 +54,18 @@ def preview(path):
     return title, desc, image
 
 
+OWN = {  # תצוגה מקדימה משלה (כותרת, תיאור, תמונה) – כשדף היעד מדבר על דבר אחר
+    "hirshama": ("קשר לחיים: הרשמה לרשימת הפתיחה, חצי דקה, בחינם",
+                 "אתר שידוכים בחינם לקשר רציני שמוביל לחתונה. נרשמים בחצי דקה, ומקבלים מיד את ערכת הפגישה השנייה: 20 שאלות, 20 רעיונות ו-10 הודעות מוכנות.",
+                 BASE + "/assets/og/kelim-shiduchim.jpg?v=5"),
+}
+
+
 def write(slug, target, own_title=None, own_image=None):
     path = target.split("?")[0].split("#")[0]
     title, desc, image = preview(path)
+    if slug in OWN:
+        own_title, desc, own_image = OWN[slug]
     title = own_title or title
     image = own_image or image
     e = lambda s: html.escape(s, quote=True)

@@ -113,6 +113,7 @@
    "prefix": [
     "/kesef/",
     "/kelim/cheshbon/",
+    "/kelim/mismach/",
     "/esek/",
     "/kelim/asakim/",
     "/kelim/avoda/",
@@ -190,6 +191,7 @@
    "n": "בית, משפחה וטיולים",
    "e": "🏠",
    "prefix": [
+    "/kelim/horut/",
     "/bait/",
     "/kelim/tiyulim/",
     "/kelim/briut/",

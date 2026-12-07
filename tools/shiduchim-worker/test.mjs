@@ -46,6 +46,12 @@ assert.equal((await call('/leave', { t: a.token }))[1].ok, true);
 assert.equal((await call('/me', { t: a.token }))[0], 404);
 assert.equal((await call('/count'))[1].n, 3);
 assert.equal((await call('/join', base, '1.1.1.1', 'https://evil.example'))[0], 403);
+// שמירת שבת: רשות, ערך לא מוכר נשמר ריק, ואי-מילוי לא חוסם
+assert.equal((await call('/join', { ...base, email: 'sh1@example.com', shabbat: 'masorti' }, '7.7.7.7'))[0], 200);
+assert.equal((await call('/join', { ...base, email: 'sh2@example.com', shabbat: 'zzz' }, '7.7.7.7'))[0], 200);
+assert.equal(db.prepare("SELECT shabbat FROM waitlist WHERE email='sh1@example.com'").get().shabbat, 'masorti');
+assert.equal(db.prepare("SELECT shabbat FROM waitlist WHERE email='sh2@example.com'").get().shabbat, '');
+db.exec("DELETE FROM waitlist WHERE email LIKE 'sh%@example.com'");
 for (let i = 0; i < 10; i++) await call('/join', { ...base, email: `l${i}@example.com` }, '2.2.2.2');
 assert.equal((await call('/join', { ...base, email: 'l11@example.com' }, '2.2.2.2'))[0], 429);
 const hak = { name: 'פלוני בן פלונית', kind: 'zivug', span: 'day', date: '2026-12-10', contact: 'c@example.com' };

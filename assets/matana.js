@@ -38,6 +38,8 @@
         localStorage.setItem(pk, String(now));
         localStorage.removeItem('mt_co');
         fb('Purchase', { value: val, currency: 'ILS', content_name: nm });
+        // 5.12.2026: גם GA4 purchase, כדי שהמשפך דף תודה ← התחלת תשלום ← רכישה יימדד גם ב-GA4
+        ga('purchase', { currency: 'ILS', value: val, transaction_id: slug + '_' + leaf + '_' + now, items: [{ item_name: nm, price: val, quantity: 1 }], page: slug });
       }
     } catch (e) {}
   }
@@ -83,7 +85,7 @@
       var val = parseFloat(c.getAttribute('data-co')) || 0, nm = c.getAttribute('data-name') || '';
       fb('InitiateCheckout', { value: val, currency: 'ILS', content_name: nm });
       try { localStorage.setItem('mt_co', JSON.stringify({ price: val, name: nm, ts: Date.now() })); } catch (e) {}
-      ga('begin_checkout', { currency: 'ILS', value: val, items: [{ item_name: nm, price: val }], page: slug });
+      ga('begin_checkout', { currency: 'ILS', value: val, items: [{ item_name: nm, price: val }], page: slug, stage: stage, placement: c.getAttribute('data-kurs') || '' });
     }
   });
   var v = $('.mt-vid[data-src]');

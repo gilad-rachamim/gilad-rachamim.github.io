@@ -74,7 +74,11 @@ jobs:
       - name: render shard
         run: |
           touch /tmp/marker
-          python tools/demo_video/render.py tools/demo_video/specs/auto \
+          # רק הכלים שנבחרו ב-only (רק להם יש צילום טרי). בלי זה רונדרו כל המפרטים בלי צילום = מסך לבן (4.12.2026)
+          ONLY="${{ github.event.inputs.only }}"
+          SPECS=tools/demo_video/specs/auto
+          if [ -n "$ONLY" ]; then SPECS=$(echo "$ONLY" | tr ',' ' ' | xargs -n1 | sed 's#.*#tools/demo_video/specs/auto/&.json#' | xargs); fi
+          python tools/demo_video/render.py $SPECS \
             ${{ github.event.inputs.force == 'true' && ' ' || '--changed' }} \
             ${{ github.event.inputs.part == 'flyer' && '--only flyer' || ' ' }} \
             --shard ${{ matrix.shard }}/${{ env.SHARDS }} --index-name index-${{ matrix.shard }}.json

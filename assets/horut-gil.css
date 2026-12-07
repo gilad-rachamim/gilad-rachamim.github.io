@@ -1,0 +1,39 @@
+/* horut-gil – מה מצפים בגיל הזה */
+.hg-tool{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+.hg-lab{font-weight:800;font-size:1.1rem;margin:0 0 .5rem;color:var(--ink)}
+.hg-ages{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
+.hg-ages button{min-height:44px;padding:.35rem .9rem;font:inherit;font-size:1rem;border-radius:999px;border:2px solid #b8c6e0;background:#fff;color:var(--ink);cursor:pointer}
+.hg-ages button[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:#fff;font-weight:700}
+.hg-out{min-height:40rem}
+h2.hg-title{font-size:1.2rem;margin:1.1rem 0 .6rem;color:var(--ink)}
+.hg-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:.85rem 1rem;margin:0 0 .75rem}
+.hg-card h3{margin:0 0 .4rem;font-size:1.1rem;color:var(--ink)}
+.hg-card p{margin:0 0 .4rem;line-height:1.6}
+.hg-card .hg-b{color:#8a2d2d}
+.hg-card .hg-s{background:#f1f6ff;border-radius:10px;padding:.45rem .7rem;font-weight:600}
+.hg-card .hg-w{color:#5b4a00}
+.hg-ready summary{cursor:pointer;font-weight:700;color:#1d6b35;min-height:44px;display:flex;align-items:center}
+.hg-ready p{background:#eefaf1;border-radius:10px;padding:.5rem .7rem}
+.hg-src{display:inline-block;color:#6b5200;font-size:.92rem;min-height:24px}
+.hg-list{columns:2 14rem;padding-inline-start:1.2rem}
+@media print{.hg-ages,.share-row{display:none}}
+.hg-book{max-width:46rem;margin:1rem auto;padding:.9rem 1rem;border:2px solid var(--gold);border-radius:16px;background:#fffaf0;display:grid;gap:.4rem}
+.hg-book span{color:var(--ink);line-height:1.55}
+.hg-book .btn{justify-self:start;min-height:44px}
+/* horut-nose – דפי נושא (התקפי זעם, הרטבת לילה) */
+.hn-tool{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+.hn-out{min-height:22rem}
+.hn-p{border:1px solid var(--line);border-radius:16px;background:#fff;padding:.9rem 1rem;margin:0 0 .9rem}
+.hn-p p{line-height:1.65;margin:0 0 .5rem}
+h2.hn-h{font-size:1.15rem;margin:0 0 .5rem;color:var(--ink)}
+.hn-say{background:#f1f6ff;border-radius:10px;padding:.5rem .7rem}
+.hn-do{margin:.2rem 0 .7rem;padding-inline-start:1.3rem;line-height:1.6}
+.hn-p .hg-card{border-color:#dfe6f2;background:#fbfcff}
+.hn-flags{border:2px solid #e3c87a;border-radius:16px;background:#fffaf0;padding:.4rem 1rem .9rem;margin:0 0 1rem}
+.hn-flags ul{list-style:none;padding:0;margin:0 0 .6rem}
+.hn-flags li label{display:flex;gap:.6rem;align-items:flex-start;min-height:44px;padding:.35rem 0;line-height:1.5;cursor:pointer}
+.hn-flags input{width:22px;height:22px;flex:none;margin-top:.15rem;accent-color:var(--brand)}
+.hn-res{border-radius:12px;padding:.6rem .8rem;background:#fff;line-height:1.6}
+.hn-res p{margin:0 0 .4rem}.hn-res ul{list-style:disc;padding-inline-start:1.2rem;margin:0}
+.hn-yel{background:#fff6d6}.hn-red{background:#fde8e8}
+.rel-all a.gold{display:inline-block;min-height:24px;padding:.2rem 0;line-height:1.5}

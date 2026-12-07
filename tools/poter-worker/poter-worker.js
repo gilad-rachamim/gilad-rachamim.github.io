@@ -8,6 +8,7 @@
 // פרטיות: לא שומרים שאלות ותמונות. נשמר רק מונה יומי (כתובת מגובבת, נמחק אחרי יום).
 
 import { runChecks } from './check.js';
+import { MAARACH_RULES, MAARACH_SCHEMA, maarachInput, maarachPrompt, tidyMaarach } from './maarach.js';
 import { DAF_RULES, DAF_SCHEMA, DAF_MAX_TEXT, dafPrompt, dafEditPrompt, tidyDaf } from './daf.js';
 
 const ALLOWED = ['https://gilad-rachamim.github.io', 'https://hakelim.com', 'https://www.hakelim.com'];
@@ -543,6 +544,33 @@ async function dafRoute(request, env, ctx, h) {
   });
 }
 
+// ============ מחולל מערכי שיעור (/maarach) – /limudim/maarach-shiur/ ============
+const MAARACH_PER = 20, MAARACH_CAP = 300;
+async function maarachRoute(request, env, ctx, h) {
+  const raw = await request.text();
+  if (raw.length > 8000) return json({ error: 'too_big' }, 413, h);
+  let b; try { b = JSON.parse(raw); } catch (_) { return json({ error: 'bad_json' }, 400, h); }
+  const i = maarachInput(b);
+  if (i.topic.length < 3) return json({ error: 'empty' }, 400, h);
+  const dg = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('maarach1|' + JSON.stringify(i)));
+  const k = [...new Uint8Array(dg)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const cache = env.QUOTA.get(env.QUOTA.idFromName('cache'));
+  const call = async (path, o) => { try { return await (await cache.fetch('https://q/' + path, { method: 'POST', body: JSON.stringify(Object.assign({ k }, o || {})) })).json(); } catch (_) { return {}; } };
+  if (!b.fresh) { const hit = await call('cget'); if (hit.v) { const out = JSON.parse(hit.v); out.cached = true; return json(out, 200, h); } }
+  const q = await takeQuota(env, 'maarach', request, MAARACH_PER, MAARACH_CAP);
+  if (!q.ok) return json({ error: 'quota' }, 200, h);
+  return streamed(ctx, h, async () => {
+    const r = await solver(env, MAARACH_RULES, [{ text: maarachPrompt(i) }], MAARACH_SCHEMA, { timeout: 120000 });
+    const out = tidyMaarach(r.data, i.minutes);
+    if (!out.sessions.length) return { error: 'ai' };
+    out.model = r.model;
+    const v = JSON.stringify(out);
+    if (v.length < 120000) await call('cput', { v, ok: true });
+    out.left = q.left;
+    return out;
+  });
+}
+
 async function ipHash(ip, day) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(day + '|' + ip + '|poter'));
   return [...new Uint8Array(b)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
@@ -562,6 +590,10 @@ export default {
     if ((url.pathname === '/hint' || url.pathname === '/check-proof') && request.method === 'POST') {
       if (!h) return json({ error: 'origin' }, 403);
       return machberet(request, env, ctx, h, url.pathname);
+    }
+    if (url.pathname === '/maarach' && request.method === 'POST') {
+      if (!h) return json({ error: 'origin' }, 403);
+      return maarachRoute(request, env, ctx, h);
     }
     if (url.pathname === '/daf' && request.method === 'POST') {
       if (!h) return json({ error: 'origin' }, 403);

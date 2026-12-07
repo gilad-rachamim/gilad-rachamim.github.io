@@ -21,9 +21,11 @@ function load() {
   }
   function makeSheet() {
     const rows = [];
-    const cell = (r, c) => ({
+    const cell = (r, c, nr = 1, nc = 1) => ({
       getValue: () => (rows[r - 1] || [])[c - 1] || '',
       setValue(v) { while (rows.length < r) rows.push([]); rows[r - 1][c - 1] = v; return this; },
+      getValues: () => Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => { const v = (rows[r - 1 + i] || [])[c - 1 + j]; return v === undefined ? '' : v; })),
+      setValues(vs) { vs.forEach((row, i) => { while (rows.length < r + i) rows.push([]); row.forEach((v, j) => { rows[r - 1 + i][c - 1 + j] = v; }); }); return this; },
       setNumberFormat() { return this; }
     });
     return {
@@ -45,7 +47,7 @@ function load() {
     new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23', weekday: 'short' })
       .formatToParts(new Date(d.getTime())).forEach((x) => { p[x.type] = x.value; });
     const u = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 }[p.weekday];
-    const map = { u: String(u), H: String(Number(p.hour)), d: String(Number(p.day)), 'yyyy-MM-dd': `${p.year}-${p.month}-${p.day}`, 'd.M': `${Number(p.day)}.${Number(p.month)}`, 'dd.MM.yyyy': `${p.day}.${p.month}.${p.year}` };
+    const map = { u: String(u), H: String(Number(p.hour)), d: String(Number(p.day)), M: String(Number(p.month)), 'yyyy-MM-dd': `${p.year}-${p.month}-${p.day}`, 'd.M': `${Number(p.day)}.${Number(p.month)}`, 'dd.MM.yyyy': `${p.day}.${p.month}.${p.year}` };
     if (!(f in map)) throw new Error('unknown format ' + f);
     return map[f];
   }
@@ -61,7 +63,7 @@ function load() {
       sendEmail: (m) => { world.quota--; world.mails.push(Object.assign({}, m)); }
     },
     CacheService: { getScriptCache: () => ({ get: (k) => cache[k] || null, put: (k, v) => { cache[k] = v; } }) },
-    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, tryLock() { return true; }, releaseLock() {} }) },
     ContentService: { createTextOutput: (s) => ({ getContent: () => s }) },
     HtmlService: { createHtmlOutput: (s) => s },
     UrlFetchApp: { fetch: () => { throw new Error('network is blocked in tests'); } },
@@ -130,9 +132,13 @@ test('יום חמישי: נשלח פעם אחת, מסומן, וריצת 16:00 ל
   eq(m.subject, 'שולחן השבת לפרשת מקץ מוכן 🕯️ (10 דברי תורה + חידון)');
   assert(m.htmlBody.includes('https://hakelim.com/assets/erka/miketz-5787.pdf'));
   assert(m.htmlBody.includes('https://hakelim.com/shmor/'));
+  assert(/https:\/\/wa\.me\/972\d+\?text=[^"]*%D7%9E%D7%A7%D7%A5/.test(m.htmlBody), 'wa gift button with parasha name');
+  assert(m.htmlBody.includes('בקשו באהבה') && m.htmlBody.includes('זמני השבת'), 'wa gift box');
   assert(m.htmlBody.includes('?u=tok'), 'unsubscribe link');
   assert(m.htmlBody.includes('הערכה של השבוע הבא עוד לא הוקדשה') && m.htmlBody.includes('מיזם חסד, בלי כוונת רווח'));
   assert(m.htmlBody.includes('נ.ב.') && m.htmlBody.includes('מכירים משפחה'), 'first PS');
+  assert(m.htmlBody.includes('קורס חינם: מה אומרים כשהילד לא מקשיב') && m.htmlBody.includes('hadrachat-horim'), 'horut course button');
+  assert(m.htmlBody.includes('/matana/parasha/?utm_source=share&utm_medium=email&utm_campaign=parasha'), 'share line');
   eq(t.cell(row, 'שלב בסדרה'), 'K2026-12-12');
   t.at(THU16); t.ctx.dailyNurture();
   eq(t.sent().length, 1);
@@ -168,10 +174,10 @@ test('חג ביום חמישי ושבת: אין משלוח', () => {
 
 test('אין ערכה לשבוע: לא נשלח, התראה אחת לגילעד', () => {
   const t = load(); const row = t.add({ 'מייל': 'a@x.test', 'שלב בסדרה': 'K2026-12-12' });
-  t.at('2026-12-17T10:00:00+02:00'); t.ctx.dailyNurture();
-  t.at('2026-12-17T16:00:00+02:00'); t.ctx.dailyNurture();
+  t.at('2027-01-14T10:00:00+02:00'); t.ctx.dailyNurture();
+  t.at('2027-01-14T16:00:00+02:00'); t.ctx.dailyNurture();
   eq(t.sent().length, 0);
-  eq(t.toOwner(/חסרה ערכת פרשה לשבת 19\.12\.2026/).length, 1);
+  eq(t.toOwner(/חסרה ערכת פרשה לשבת 16\.01\.2027/).length, 1);
   eq(t.cell(row, 'שלב בסדרה'), 'K2026-12-12');
 });
 
@@ -183,14 +189,14 @@ test('אין ערכה, dryRun: בלי התראה', () => {
 
 test('שבוע חדש: נשלח שוב; הקדשה מלאה בראש המייל בלי הזמנה; נ.ב. מתחלף', () => {
   const t = load(); const row = t.add({ 'מייל': 'a@x.test', 'שלב בסדרה': 'K2026-12-12+F' });
-  t.ctx.PARASHA_KITS.push({ date: '2026-12-19', name: 'ויגש', pdf: 'https://hakelim.com/assets/erka/test.pdf', dedication: 'לעילוי נשמת <בדיקה>' });
-  t.at('2026-12-17T10:00:00+02:00'); t.ctx.dailyNurture();
+  t.ctx.PARASHA_KITS.push({ date: '2027-01-16', name: 'שבוע בדיקה', pdf: 'https://hakelim.com/assets/erka/test.pdf', dedication: 'לעילוי נשמת <בדיקה>' });
+  t.at('2027-01-14T10:00:00+02:00'); t.ctx.dailyNurture();
   eq(t.sent().length, 1);
   const h = t.sent()[0].htmlBody;
   assert(h.indexOf('הערכה השבוע מוקדשת לעילוי נשמת &lt;בדיקה&gt;') > -1 && h.indexOf('מוקדשת') < h.indexOf('שלום'), 'dedication on top, escaped');
   assert(!h.includes('עוד לא הוקדשה'));
   assert(h.includes('שותפים במיזם') && h.includes('/matana/parasha/toda/'), 'second PS');
-  eq(t.cell(row, 'שלב בסדרה'), 'K2026-12-19+F');
+  eq(t.cell(row, 'שלב בסדרה'), 'K2027-01-16+F');
 });
 
 test('ארבעה נ.ב. שונים ומחזוריים, כולם עם utm', () => {
@@ -199,14 +205,17 @@ test('ארבעה נ.ב. שונים ומחזוריים, כולם עם utm', () =>
   assert(ps.every((p) => p.includes('utm_source=email')));
 });
 
-test('נרשם לפני השבוע הראשון (2.12): מקבל מיד את מקץ; בחמישי 3.12 ו-10.12 לא שוב ובלי התראה', () => {
+test('נרשם לפני השבוע הראשון (2.12): מקבל מיד את וישב; ב-3.12 לא שוב; ב-10.12 מקץ פעם אחת, בלי התראה', () => {
   const t = load(); t.at('2026-12-02T08:00:00+02:00'); t.post('early@x.test');
   eq(t.sent().length, 1);
-  assert(t.sent()[0].htmlBody.includes('miketz-5787.pdf') && t.sent()[0].htmlBody.includes('שבת 12.12'));
-  eq(t.cell(2, 'שלב בסדרה'), 'K2026-12-12');
+  assert(t.sent()[0].htmlBody.includes('vayeshev-5787.pdf') && t.sent()[0].htmlBody.includes('שבת 5.12'));
+  eq(t.cell(2, 'שלב בסדרה'), 'K2026-12-05');
   t.at('2026-12-03T10:00:00+02:00'); t.ctx.dailyNurture();
-  t.at(THU); t.ctx.dailyNurture();
   eq(t.sent().length, 1);
+  t.at(THU); t.ctx.dailyNurture(); t.at(THU16); t.ctx.dailyNurture();
+  eq(t.sent().length, 2);
+  assert(t.sent()[1].htmlBody.includes('miketz-5787.pdf'));
+  eq(t.cell(2, 'שלב בסדרה'), 'K2026-12-12');
   eq(t.toOwner(/חסרה ערכת פרשה/).length, 0);
 });
 
@@ -240,6 +249,7 @@ test('הרשמה: מייל מיידי עם PDF, הקדשה ושמירה; בלי 
   const m = t.sent()[0];
   eq(m.subject, 'הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת מקץ');
   assert(m.htmlBody.includes('הדפיסו עוד הערב'));
+  assert(/https:\/\/wa\.me\/972\d+\?text=/.test(m.htmlBody) && m.htmlBody.includes('בקשו באהבה'), 'wa gift box in signup mail');
   ['assets/erka/miketz-5787.pdf', 'https://hakelim.com/matana/parasha/toda/?utm_source=email', 'https://hakelim.com/shmor/', '?u='].forEach((s) => assert(m.htmlBody.includes(s), s));
   assert(!/שלושה ימים|מוהל|(^|[ >])רב /.test(m.htmlBody), 'no tutorial / mohel / rav');
   eq(t.cell(2, 'מייל הבא'), '');
@@ -253,7 +263,7 @@ test('הרשמה ביום חמישי 10.12: לא מקבלים את מקץ פעם
 });
 
 test('הרשמה בשבוע בלי ערכה: מייל בלי PDF, בלי סימון, התראה אחת', () => {
-  const t = load(); t.at('2026-12-21T12:00:00+02:00');
+  const t = load(); t.at('2027-05-31T12:00:00+03:00');   // שבוע רחוק בלי ערכה (ערכות נבנות 3 שבתות מראש)
   t.post('late1@x.test'); t.post('late2@x.test');
   eq(t.sent().length, 2);
   assert(t.sent().every((m) => !m.htmlBody.includes('.pdf') && m.subject === 'נרשמתם לערכת שולחן השבת'));
@@ -275,7 +285,7 @@ test('נרשמי הפרשה לא בסדרות העסקים; ליד עסקי של
   eq(Array.from(t.ctx.dailyNurture(true)), []);
   const biz = t.add({ 'מייל': 'both@x.test', 'מקור': 'מתנה: esek' });
   t.add({ 'מייל': 'both@x.test' });                 // שורת פרשה חדשה יותר לא חוסמת את הסדרה העסקית
-  eq(Array.from(t.ctx.giftSeries_(true)), [biz + ':esek:G1']);
+  eq(Array.from(t.ctx.giftSeries_(true)), [biz + ':esek:D1']);   // מ-3.12 הסדרה היומית (D1..D14) במקום G1
   t.ctx.dailyNurture();
   eq(t.sent().map((m) => m.to), ['both@x.test']);
 });
@@ -317,6 +327,24 @@ test('"פרסומת": רק עם קישור ישיר לדף מכירה, בלי כ
 });
 
 module.exports = { load };
+test('parashaSendOnce_: dryRun סופר בלי לשלוח; שליחה פעם אחת; ריצה שנייה 0; שלב בסדרה לא משתנה', () => {
+  const t = load(); t.at('2026-12-03T18:00:00+02:00');
+  const a = t.add({ 'מייל': 'a@x.test', 'שלב בסדרה': 'K2026-12-12' });
+  t.add({ 'מייל': 'A@x.test' });                                  // אותה כתובת – מייל אחד
+  t.add({ 'מייל': 'b@x.test', 'שלב בסדרה': 'K2026-12-12' });
+  t.add({ 'מייל': 'no@x.test', 'הסכמה לדיוור': 'לא' });
+  t.add({ 'מייל': 'biz@x.test', 'מקור': 'מתנה: esek' });
+  eq(Array.from(t.ctx.parashaSendOnce_('2026-12-05', true)).length, 2);
+  eq(t.sent().length, 0);
+  eq(Array.from(t.ctx.parashaSendOnce_('2026-12-05', false)).length, 2);
+  eq(t.sent().map((m) => m.to.toLowerCase()).sort(), ['a@x.test', 'b@x.test']);
+  assert(t.sent().every((m) => m.htmlBody.includes('vayeshev-5787.pdf')));
+  eq(Array.from(t.ctx.parashaSendOnce_('2026-12-05', false)).length, 0);
+  eq(t.sent().length, 2);
+  eq(t.cell(a, 'שלב בסדרה'), 'K2026-12-12');
+  eq(Array.from(t.ctx.parashaSendOnce_('2027-06-05', false)).length, 0);   // אין ערכה – כלום
+});
+
 if (require.main !== module) return;   // test_leads_dedupe.js משתמש בתחליפים בלבד
 
 let failed = 0;

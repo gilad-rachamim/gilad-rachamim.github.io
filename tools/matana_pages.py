@@ -187,6 +187,8 @@ for _k in ("roe", "orchei-din", "esek", "kelim"):
     LADDERS[_k] = BIZ_LADDER
 GROUP_LINE = ("קבוצת הליווי והערכה", 18, "kNyeO")
 BIZ = ("roe", "orchei-din", "esek", "kelim")
+KURS_ALSO = ("kelim",)
+KURS_INTRO = "רוצים ללמוד לבנות כלים כאלה בעצמכם? את כל הכלים באתר בניתי עם Claude, ובקורס אני מלמד איך לעבוד איתו צעד אחר צעד."
 
 
 def trust(refund=True, mode="sale"):
@@ -269,6 +271,11 @@ def shidrug(p):
     g = ""
     if s in BIZ:
         g = f'<p class="mt-small">רק רוצים ליווי והערכה? <a data-co="{GROUP_LINE[1]}" data-name="{GROUP_LINE[0]}" href="{PAYHIP}{GROUP_LINE[2]}" rel="noopener">{GROUP_LINE[0]} ב-{GROUP_LINE[1]} ₪, מחיר השקה</a></p>'
+    # גילעד 5.12.2026: בדף השדרוג של הכלים מוצע גם הקורס המלא (אותו מוצר ומחיר כמו בדף של Claude)
+    if s in KURS_ALSO:
+        n, pr, code, lines, _ = LADDERS["claude"][0]
+        li = "".join(f"<li>{esc(x)}</li>" for x in lines)
+        rows += f'<section class="mt-tier"><h2>{esc(n)}</h2><p>{esc(KURS_INTRO)}</p><p class="mt-big">{pr} ₪</p><ul>{li}</ul>{co(n, pr, code, "אני רוצה: הקורס המלא", "mt-ghost")}</section>'
     t = {"claude": "השלב הבא: הקורס המלא", "mohel-kurs": "השלב הבא: קורס מוהלים אונליין עם הרב דוד צדוק"}.get(s, "רוצים את זה בלוגו שלכם?")
     return meta("השלב הבא", "השלב הבא אחרי הרכישה.") + f"""<span class="mt-pill">השלב הבא</span>
 <h1 class="mt-center">{esc(t)}</h1>
@@ -285,6 +292,10 @@ def shidrug(p):
 """
 
 
+# 5.12.2026: קורס השיווק הממומן במתנה לרוכשי קורס Claude
+CLAUDE_GIFT = '<p class="mt-center">רכשתם את הקורס המלא? 🎁 המתנה שלכם, קורס השיווק הממומן עם הפקודות להעתקה: <a href="/kelim/claude/shivuk-memuman/kurs/">לפתוח את הקורס</a></p>\n'
+
+
 def toda_shidrug(p):
     s = p["slug"]
     extra = "אם רכשתם את השלב שכולל קבוצה, אשלח לכם את הקישור אליה בהודעה אישית." if s in BIZ else "אחזור אליכם בהודעה אישית עם כל מה שצריך להתחיל."
@@ -292,7 +303,7 @@ def toda_shidrug(p):
     return meta("תודה על ההזמנה", "ההזמנה התקבלה.") + buy + f"""<p class="mt-ok" aria-hidden="true">✅</p>
 <h1 class="mt-center">תודה, ההזמנה התקבלה</h1>
 <p class="mt-center">הקבלה והקבצים נשלחו למייל. {extra}</p>
-<a class="mt-btn mt-green" data-wa="toda-shidrug" href="{wa('שלום גילעד, רכשתי ואני רוצה להתחיל')}" rel="noopener">לכתוב לי בווטסאפ</a>
+{CLAUDE_GIFT if s == "claude" else ""}<a class="mt-btn mt-green" data-wa="toda-shidrug" href="{wa('שלום גילעד, רכשתי ואני רוצה להתחיל')}" rel="noopener">לכתוב לי בווטסאפ</a>
 <p class="mt-trust">{esc(C['chesed'])}</p>
 """
 
@@ -396,7 +407,7 @@ def go(code):
 
 # 28.11.2026: דפים שמתוחזקים ביד (חוברת, שורת סמכות, הצצה לקורס) – המחולל לא כותב עליהם.
 # לשינוי בהם עורכים את ה-HTML ב-src/pages/matana/ ישירות.
-HAND_MADE = {"mohel-kurs", "mohel-kurs/toda"}
+HAND_MADE = {"mohel-kurs", "mohel-kurs/toda", "claude/toda", "claude/shidrug", "kelim/toda"}  # 5.12.2026: דף המכירה של הקורס (src/partials/claude-mechira.html)
 
 
 def write(rel, text):

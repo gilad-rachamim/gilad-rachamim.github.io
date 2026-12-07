@@ -89,6 +89,7 @@ SITES = {
         "desc": "קניות, תורנויות, שבת ואורחים ומי מביא מה. בחינם, בלי הרשמה.",
         "css": ["/assets/bait.css"], "js": ["/assets/bait.js"],
         "nav": [("kniyot", "/bait/kniyot/", "קניות"), ("toranut", "/bait/toranut/", "תורנויות"),
+                ("hodaa-ladayarim", "/bait/hodaa-ladayarim/", "הודעה לדיירים"),
                 ("shabat", "/bait/shabat/", "שבת ואורחים"), ("mevi", "/bait/mevi/", "מי מביא מה"),
                 ("kelim", "/kelim/", "כל הכלים")],
     },
@@ -109,7 +110,7 @@ SITES = {
         "desc": "כלים פשוטים ללמידה: כרטיסיות חזרה, תוכנית למבחן, טיימר, ולימוד יומי לסיום התנ״ך והמשנה. בחינם.",
         "css": ["/assets/limudim.css"], "js": ["/assets/limudim.js"],
         "nav": [("kartisiot", "/limudim/kartisiot/", "כרטיסיות"), ("mivchan", "/limudim/mivchan/", "למבחן"),
-                ("timer", "/limudim/timer/", "טיימר"), ("yomi", "/limudim/yomi/", "לימוד יומי"), ("olami", "/limudim/olami/", "הדף היומי"), ("ilui", "/limudim/ilui/", "לעילוי נשמה"), ("kvutza", "/limudim/kvutza/", "בקבוצה"), ("matematika", "/limudim/matematika/", "מתמטיקה"), ("machshevon", "/limudim/machshevon/", "מחשבון"), ("maslul", "/limudim/maslul/", "המסלול שלי"), ("kahoot", "/limudim/kahoot/", "חידון Kahoot"),
+                ("timer", "/limudim/timer/", "טיימר"), ("yomi", "/limudim/yomi/", "לימוד יומי"), ("olami", "/limudim/olami/", "הדף היומי"), ("ilui", "/limudim/ilui/", "לעילוי נשמה"), ("kvutza", "/limudim/kvutza/", "בקבוצה"), ("siyum-masechet", "/limudim/siyum-masechet/", "סיום מסכת"), ("matematika", "/limudim/matematika/", "מתמטיקה"), ("machshevon", "/limudim/machshevon/", "מחשבון"), ("maslul", "/limudim/maslul/", "המסלול שלי"), ("kahoot", "/limudim/kahoot/", "חידון Kahoot"), ("gemara", "/limudim/gemara/", "מסע הגמרא"),
                 ("kelim", "/kelim/", "כל הכלים")],
     },
 }
@@ -140,6 +141,22 @@ META_PIXEL_ID = "4627297074222937"
 PIXEL = "" if not META_PIXEL_ID else f"""<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{META_PIXEL_ID}');fbq('track','PageView');document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*="payhip.com"]');if(a&&window.fbq)fbq('track','InitiateCheckout');}});</script>
 """
 MT_TEST = "<script>try{var mtq=new URLSearchParams(location.search).get('mt_test');if(mtq==='1')localStorage.setItem('mt_notrack','1');if(mtq==='0')localStorage.removeItem('mt_notrack');if(localStorage.getItem('mt_notrack')==='1'){window._mtq=[];window.fbq=window._fbq=function(){window._mtq.push([].slice.call(arguments))};}}catch(e){}</script>"
+def guest_clean(h):
+    """מסיר מדף אורח את כל מעטפת האתר; נשאר רק תוכן הדף וסקריפטי הדף עצמו."""
+    h = re.sub(r'<a class="skip" href="#main">.*?</a>\s*', "", h, flags=re.S)
+    h = re.sub(r'<header class="topbar">.*?</header>\s*', "", h, flags=re.S)
+    h = re.sub(r'<div id="hk-search"[^>]*></div>\s*', "", h)
+    h = re.sub(r'<section class="fb no-print".*?</footer>\s*', "", h, flags=re.S)
+    h = re.sub(r"<script>document\.addEventListener\('click',function\(e\)\{var a=e\.target\.closest\('\[data-ft\]'\).*?</script>\s*", "", h, flags=re.S)
+    h = re.sub(r'<nav class="hk-bnav.*?</nav>\s*', "", h, flags=re.S)
+    h = re.sub(r'<div class="install-bar".*?</div>\s*', "", h, flags=re.S)
+    h = re.sub(r'<script src="/assets/(kelim|kurs|hakraa-daf|search|discover|discover2|news-bar|helper|kishur)\.js[^"]*" defer></script>\s*', "", h)
+    h = re.sub(r'<link rel="stylesheet" href="/assets/search\.css[^"]*">', "", h)
+    h = re.sub(r'<link rel="manifest"[^>]*>', "", h)
+    h = re.sub(r'<link rel="expect" href="#hk-search"[^>]*>\s*', "", h)
+    return h
+
+
 def pixel_for(meta, url_path):
     # 24.11.2026: דפי מתנה קצרים (/matana/) – Lead נשלח מ-assets/matana.js בשליחת הטופס ובלחיצה על ווטסאפ
     if url_path.startswith(("/matana/", "/kelim/matanot/")):
@@ -149,7 +166,13 @@ def pixel_for(meta, url_path):
         return MT_TEST + PIXEL.replace("document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*=\"payhip.com\"]');if(a&&window.fbq)fbq('track','InitiateCheckout');});", "")
     # 24.11.2026: דפי המוהל (/mohel/) – מודדים את מודעות מטא למדריך; Lead בדף התודה
     if url_path.startswith("/mohel/") and not (meta.get("no_ga") or meta.get("no_pixel")):
-        return PIXEL.replace("</script>", ("if(location.pathname.indexOf('/mohel/todah')===0)fbq('track','Lead');" if url_path.startswith("/mohel/todah") else "") + "</script>")
+        p = PIXEL.replace("</script>", ("if(location.pathname.indexOf('/mohel/todah')===0)fbq('track','Lead');" if url_path.startswith("/mohel/todah") else "") + "</script>")
+        if meta.get("defer_track"):
+            # 3.12.2026: דפי המוהל שסימנו defer_track (בית, סיפור, כרטיס) – אותה טעינה דחויה כמו באתר הכלים; כניסה מפרסום נטענת מיד
+            now0 = "t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)"
+            assert now0 in p
+            p = p.replace(now0, "f.hkLater(v)")
+        return p
     if not meta.get("site") or meta.get("no_ga") or meta.get("no_pixel") or url_path.startswith("/nefesh/"):
         return ""
     # טעינה דחויה (ראו LATER): התור של fbq נוצר מיד, והקובץ של Meta נטען אחר כך
@@ -162,6 +185,8 @@ def pixel_for(meta, url_path):
 LATER = r"""<script>(function(w,d){var q=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(){if(on)return;on=1;q.splice(0).forEach(add)}w.hkLater=function(s){if(on)add(s);else q.push(s)};if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=1;return}E.forEach(function(n){w.addEventListener(n,go,{once:true,passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(go,3000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
 """
 def deferred(meta, url_path):
+    if meta.get("defer_track"):
+        return True
     return bool(meta.get("site")) and not url_path.startswith(("/mohel/", "/matana/"))
 def ga_for(meta, url_path):
     if not GA or not deferred(meta, url_path):
@@ -828,6 +853,55 @@ def kurs_band(p, meta):
     return KURS_BAND
 
 
+# בלוק אישי מהמייסד בסוף כל דף (3.12.2026, גילעד: "נימה אישית ממני מייסד המיזם מה עומד מאחוריו וזה למה גם כל הכלים בחינם").
+# HTML סטטי בלי JS חדש; הלחיצות נספרות ב-kurs.js (founder_click). מתג כללי FOUNDER_ON, ולדף בודד "no_founder": true.
+# אין בדפי guest ו-noindex. הקוד #atar-<tool> בסוף הודעת הווטסאפ מזהה שזו מילה טובה מהאתר - אין חובה לענות.
+FOUNDER_ON = True
+FOUNDER_TXT = {
+    "he": {"h": "למה הכול כאן בחינם",
+           "p1": "אני גילעד, נכה צה״ל, הלום קרב קשה. אחרי הפציעה במלחמה גם היום-יום הפשוט נהיה לי קשה. בעזרת Claude בניתי לעצמי כלים קטנים שהחזירו לי את היום-יום. כשראיתי כמה זה עוזר, החלטתי לפתוח הכול לכולם: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
+           "p2": "אני בונה את הכול לבד, ולא תמיד יש לי כוח לענות. אבל כל מילה טובה אני קורא, והיא מחזקת אותי יותר ממה שנדמה לכם.",
+           "praise": "💚 לשלוח לגילעד מילה טובה", "ask": "🛠 חסר לכם כלי? אבנה אותו",
+           "note": "אין צורך לחכות לתשובה. המילה שלכם כבר עשתה את שלה 💚",
+           "wa_tool": 'גילעד, השתמשתי ב"{name}" באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})',
+           "wa_gen": "גילעד, אני משתמש/ת באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})"},
+    "en": {"h": "Why everything here is free",
+           "p1": "I'm Gilad, a disabled IDF veteran living with severe combat PTSD. After I was wounded in the war, even simple everyday life became hard. With Claude I built myself small tools that gave me back my day-to-day. When I saw how much they helped, I decided to open everything to everyone: free, no limits, no sign-up, no ads. A non-profit project of kindness (chesed).",
+           "p2": "I build everything on my own, and I don't always have the strength to reply. But I read every kind word, and it strengthens me more than you'd think.",
+           "praise": "💚 Send Gilad a kind word", "ask": "🛠 Missing a tool? I'll build it",
+           "note": "No need to wait for a reply. Your words have already done their part 💚",
+           "wa_tool": 'Gilad, I used "{name}" on the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})',
+           "wa_gen": "Gilad, I use the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})"},
+    "ru": {"h": "Почему здесь всё бесплатно",
+           "p1": "Я Гилад, инвалид ЦАХАЛа с тяжёлой боевой травмой (ПТСР). После ранения на войне даже простая повседневная жизнь стала мне трудна. С помощью Claude я построил себе небольшие инструменты, которые вернули мне повседневность. Когда я увидел, как это помогает, я решил открыть всё для всех: бесплатно, без ограничений, без регистрации, без рекламы. Проект добра (хесед), без цели наживы.",
+           "p2": "Я делаю всё сам, и у меня не всегда есть силы отвечать. Но каждое доброе слово я читаю, и оно укрепляет меня больше, чем вам кажется.",
+           "praise": "💚 Отправить Гиладу доброе слово", "ask": "🛠 Не хватает инструмента? Я его сделаю",
+           "note": "Не нужно ждать ответа. Ваше слово уже сделало своё дело 💚",
+           "wa_tool": 'Гилад, я воспользовался(ась) «{name}» на сайте инструментов и хотел(а) сказать спасибо. То, что ты делаешь для всех, после всего пережитого, трогает и укрепляет 💚 (#atar-{code})',
+           "wa_gen": "Гилад, я пользуюсь сайтом инструментов и хотел(а) сказать спасибо. То, что ты делаешь для всех, после всего пережитого, трогает и укрепляет 💚 (#atar-{code})"},
+}
+
+
+def founder_block(p, meta):
+    if not FOUNDER_ON or meta.get("guest") or meta.get("noindex") or meta.get("no_founder"):
+        return ""
+    t = FOUNDER_TXT.get(meta.get("lang") or "he")
+    if not t:
+        return ""
+    tool = meta.get("tool") or ""
+    code = re.sub(r"[^a-z0-9_-]", "", (tool or p.strip("/").replace("/", "-") or "home").lower()) or "home"
+    crumbs = meta.get("crumbs") or []
+    name = crumbs[-1][0] if crumbs and crumbs[-1] and crumbs[-1][0] else ""
+    is_hub = not name or tool.endswith("_home") or seo_is_hub(p) or p.startswith("/kelim/bakasha/")
+    msg = (t["wa_gen"] if is_hub else t["wa_tool"]).format(name=name.replace('"', "״"), code=code)
+    praise = (f'<a class="btn btn-gold" href="https://wa.me/972584049049?text={quote(msg)}" target="_blank" rel="noopener" '
+              f'data-founder="praise">{t["praise"]}</a>')
+    ask = "" if p.startswith("/kelim/bakasha/") else f'<a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">{t["ask"]}</a>'
+    return (f'<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">{t["h"]}</h2>'
+            f'<p>{t["p1"]}</p><p>{t["p2"]}</p><div class="founder-btns">{praise}{ask}</div>'
+            f'<p class="founder-note">{t["note"]}</p></section>')
+
+
 # סרטון הדמיה + פרוספקט לשיתוף (14.11.2026, גילעד: "סרטוני הדמיה באתר לכל כלי... ודף פרוספקט מעוצב לכל כלי שאפשר לשתף").
 # נוצרים ב-tools/demo_video/render.py לתוך assets/demo/<tool>.*; כשהקבצים קיימים הבלוק נכנס לבד אחרי ה-header של דף הכלי,
 # או במקום <!--demo--> אם הדף שם אותו במקום אחר. המפרט (שם, תיאור, משך) נקרא מ-tools/demo_video/specs/<tool>.json.
@@ -1122,7 +1196,7 @@ def insert_madrich(content, blk):
 
 # דף "כל המדריכים": <!--madrich-hub--> מוחלף בכל סרטוני הערוץ לפי תחום (tools/videos.json), ועוד ItemList של VideoObject
 HUB_GROUPS = (("kodesh", "קודש: שבת, תפילות ולוח עברי"), ("phone", "טלפון: הקלטות, תמלול וקודים"), ("computer", "מחשב: תרגום, פקס ותמונות"),
-              ("money", "כסף, עבודה, עסק ובית"), ("study", "לימודים ומשחקים"), ("kurs", "קורס Claude Code בעברית"))
+              ("money", "כסף, עבודה, עסק ובית"), ("study", "לימודים ומשחקים"), ("horut", "הורות: תקשורת מקרבת"), ("kurs", "קורס Claude Code בעברית"))
 
 def madrich_hub(content):
     if "<!--madrich-hub-->" not in content:
@@ -1535,7 +1609,10 @@ for path in sorted(SRC.rglob("*.html")):
     html = LAYOUT_MATANA if meta.get("bare") else (LAYOUT_KELIM if site else LAYOUT)
     # סקריפט קטן שמשנה את ראש הדף נכתב בתוך הדף, כדי שלא יגיע באיחור וידחוף את התוכן
     content = re.sub(r"<!--inline-js:([\w.-]+)-->", lambda m: "<script>" + (ROOT / "assets" / m[1]).read_text(encoding="utf-8") + "</script>", content)
-    content += "" if meta.get("bare") else seo_related(url_path) + (tool_nav(url_path) if site else "")
+    # 5.12.2026: רכיב משותף <!--include:שם--> מתוך src/partials/שם.html (דף המכירה של הקורס בדפי התודה של /matana/)
+    for _ in range(2):  # רכיב בתוך רכיב (עומק אחד): הסילבוס בתוך דף המכירה
+        content = re.sub(r"<!--include:([\w-]+)-->", lambda m: (ROOT / "src" / "partials" / (m[1] + ".html")).read_text(encoding="utf-8"), content)
+    content += "" if (meta.get("bare") or meta.get("guest")) else seo_related(url_path) + (tool_nav(url_path) if site else "")
     dv_blk, dv_ld = demo_block(meta, url) if site else ("", "")
     content = insert_demo(content, dv_blk)
     mdr_blk, mdr_ld, mdr_head = madrich_block(meta, url) if site else ("", "", "")
@@ -1543,7 +1620,7 @@ for path in sorted(SRC.rglob("*.html")):
     content, mdr_list = madrich_hub(content)
     content, yv_ld, yv_head = (video_block(meta, url, content, [MADRICHIM[meta["tool"]]["youtube"]] if mdr_blk else []) if site or "<!--video-->" in content
                                 else (content.replace("<!--video-->", ""), "", ""))
-    content += related_block(meta, url)
+    content += "" if meta.get("guest") else related_block(meta, url)
     og_own = "og/" + url_path.strip("/").replace("/", "-") + ".jpg"
     og_default = og_own + "?v=4" if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
     # דפי המתנה (29.11.2026): הקישור נשלח בווטסאפ, ולכן צריך תמונת שיתוף של מיזם הכלים (חוץ מדפי המוהל)
@@ -1558,6 +1635,14 @@ for path in sorted(SRC.rglob("*.html")):
         free = [w for w, ok in (("בלי הגבלה", not limited), ("בלי הרשמה", not login)) if ok]
         lead = ("בחינם, " + free[0] + " ו" + free[1] if len(free) == 2 else "בחינם ו" + free[0] if free else "בחינם") + ". "
         og_desc = lead + re.sub(r"^בחינם[,.]?\s*", "", og_desc)
+    # תצוגת ווטסאפ חותכת תיאור ארוך: מקצרים ל-155 תווים בגבול מילה (ה-description של הגוגל לא משתנה)
+    if len(og_desc) > 155:
+        og_desc = og_desc[:155].rsplit(" ", 1)[0].rstrip(" ,.;:-–") + "…"
+    # כותרת שיתוף ארוכה (בעיקר ברוסית) נחתכת בתצוגה: מורידים את הסיומת אחרי " | " ואם עדיין ארוך – חותכים בגבול מילה
+    og_t = meta.get("og_title", meta["title"])
+    if len(og_t) > 70:
+        head = og_t.rsplit(" | ", 1)[0]
+        og_t = head if 30 <= len(head) <= 70 else og_t[:69].rsplit(" ", 1)[0].rstrip(" ,.;:-–|") + "…"
     rep = {
         "title": short_title(meta["title"]),
         "og_description": og_desc,
@@ -1565,7 +1650,7 @@ for path in sorted(SRC.rglob("*.html")):
         "url": url,
         "base": BASE,
         "migrate": MIGRATE,
-        "og_title": meta.get("og_title", meta["title"]),
+        "og_title": og_t,
         "og_image": og_versioned(meta.get("og_image", og_default)),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
         "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
@@ -1593,8 +1678,9 @@ for path in sorted(SRC.rglob("*.html")):
             "nav": "".join(f'<a href="{h}"' + (' aria-current="page"' if meta.get("nav") == k else "") + f'>{l}</a>' for k, h, l in site["nav"]),
             "tool": meta.get("tool", ""),
             "shipurim": shipurim_line(meta.get("tool", "")),
-            "chesed": news_bar(url_path) + chesed_band(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw)),
-            "kurs": kurs_band(url_path, meta),
+            "chesed": "" if meta.get("guest") else news_bar(url_path) + chesed_band(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw)),
+            "kurs": "" if meta.get("guest") else kurs_band(url_path, meta),
+            "founder": founder_block(url_path, meta),
             "fb_note": fb_note(meta.get("tool", "")),
             "lead_endpoint": LEAD_ENDPOINT,
             "site_css": "".join(f'<link rel="stylesheet" href="{c}">' for c in site.get("css", [])),
@@ -1606,6 +1692,8 @@ for path in sorted(SRC.rglob("*.html")):
             site_pages[key].append(url_path)
     for k, v in rep.items():
         html = html.replace("{{" + k + "}}", v)
+    if meta.get("guest"):  # דף אורח של אירוע (נשלח בווטסאפ): נקי לגמרי, בלי מעטפת האתר, עוזר, חיפוש, נגישות צפה או סרגל תחתון
+        html = guest_clean(html)
     if url_path in HUB_INLINE:  # הסקריפט כבר מוטמע בראש התוכן: לא טוענים אותו פעם שנייה
         html = html.replace('<script src="/assets/discover.js" defer></script>', "")
     for key in ["yerushalaim", "sipur", "hachana", "moed", "madrich", "kartis"]:
