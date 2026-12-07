@@ -986,7 +986,15 @@ function dailyMail_(slug, step, name, joined, ask) {
   else if (it[0] === 'ask') m = askMail_(slug, step);
   else m = newMail_(slug, step);
   if (!m) return null;
-  return [m[0], m[1] + (ask ? REPLY_ASK : '') + (it[0] === 'ask' ? '' : waBlock_(slug, step, name)) + originBlock_(slug, it[0] === 'story'), m[2] || ''];
+  return [m[0], m[1] + courseBlock_(slug, step) + (ask ? REPLY_ASK : '') + (it[0] === 'ask' ? '' : waBlock_(slug, step, name)) + originBlock_(slug, it[0] === 'story'), m[2] || ''];
+}
+// 7.12.2026: הצעת הקורס במייל 2 ו-3 ללידי Claude והכלים (שעות ותדירות לא משתנות)
+function courseBlock_(slug, step) {
+  if (!/^(claude|kelim)$/.test(slug) || (step !== 'D2' && step !== 'D3')) return '';
+  var url = CFG.SITE + '/matana/claude/shidrug/?utm_source=mail&utm_medium=series&utm_campaign=kurs_' + step;
+  return '<div style="margin-top:18px;padding:14px;border-radius:12px;background:#ede9fe;font-size:16px;line-height:1.6">' +
+    '<b>רוצים שאלמד אתכם צעד-צעד?</b><br>קורס Claude המלא: 29 שיעורים, כולם מוכנים, 147 ₪ בתשלום חד-פעמי. בלי לדעת לתכנת, בקצב שלכם, בעברית פשוטה. המתנות כלולות, ויש החזר מלא תוך 14 יום.<br>' +
+    gBtn(url, 'לפרטים על הקורס, 147 ₪') + '</div>';
 }
 // בלוק קבוע בתחתית כל מייל בסדרה (3.12.2026, בקשת גילעד): איך נולד המיזם + כפתור למילה טובה בווטסאפ
 function originBlock_(slug, short) {
