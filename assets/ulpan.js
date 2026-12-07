@@ -463,7 +463,7 @@
       var ch = [new Float32Array(ab.getChannelData(0)), new Float32Array(ab.getChannelData(1))];
       return work({ cmd: 'mp3', chans: ch, sr: ab.sampleRate, kbps: 160 }, [ch[0].buffer, ch[1].buffer], function (p) { prog(0.1 + 0.9 * p); }).then(function (d) { return { blob: d.blob, dur: ab.duration }; });
     }).then(function (r) {
-      busy = false; prog(null); msg('השיר מוכן! אפשר להוריד ולשתף.'); offer(r.blob, fileName('', 'mp3'));
+      busy = false; prog(null); msg('השיר מוכן! אפשר להוריד ולשתף.'); offer(r.blob, fileName('', 'mp3')); invite();
       if (music.kind === 'song' && music.songId) saveForClip(music.songId, r.blob, r.dur);
     }, function (e) { busy = false; prog(null); msg('משהו נכשל בהכנת הקובץ. מנסים שוב. (' + (e && e.message || '') + ')'); });
   }
@@ -476,6 +476,13 @@
     $('ul-file-out').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" href="' + url + '" download="' + esc(name) + '" id="ul-dl">⬇ להוריד MP3</a>' + (can ? '<button class="btn btn-line btn-sm" type="button" id="ul-share">לשתף</button>' : '') + '</div>';
     $('ul-dl').onclick = function () { used('download'); };
     if (can) $('ul-share').onclick = function () { used('share'); navigator.share({ files: [file], title: music.name || 'השיר שלי' }).catch(function () {}); };
+  }
+  // הזמנה עדינה לשותפות כשהשיר מוכן: פעם אחת בביקור, לא חוסמת את ההורדה, ולא באפליקציה
+  function invite() {
+    var box = $('ul-shutaf'); if (!box || !box.hidden || document.documentElement.classList.contains('in-app')) return;
+    try { if (sessionStorage.getItem('ul-shutaf')) return; sessionStorage.setItem('ul-shutaf', '1'); } catch (e) {}
+    box.hidden = false; if (window.kelimEv) window.kelimEv('support_shown', { tool: 'ulpan' });
+    $('ul-shutaf-a').onclick = function () { if (window.kelimEv) window.kelimEv('support_click', { tool: 'ulpan' }); };
   }
   function wav(x) { var n = x.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), i; function w(o, s) { for (var j = 0; j < s.length; j++) v.setUint8(o + j, s.charCodeAt(j)); } w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true); for (i = 0; i < n; i++) { var s = x[i]; s = s > 1 ? 1 : s < -1 ? -1 : s; v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true); } return new Blob([b], { type: 'audio/wav' }); }
   function dl(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500); }
