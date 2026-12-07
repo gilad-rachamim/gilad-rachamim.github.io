@@ -39,6 +39,31 @@ function setup(on = true) {
   return t;
 }
 
+test('מי שלא אישר דיוור וענה למייל המתנה: מתנה שנייה פעם אחת, בלי הסרה ובלי סדרה; הוסר נשאר חסום', () => {
+  const t = setup(false); t.world.props.BRIDGE_ON = '1';
+  const gift = { 'מקור': 'מתנה: claude', 'סטטוס': 'מתנה', 'הסכמה לדיוור': 'לא', 'תאריך': t.when(day(6, 18)) };
+  const row = t.lead(Object.assign({}, gift, { 'מייל': 'no@x.test' }));
+  t.lead(Object.assign({}, gift, { 'מייל': 'gone@x.test' })); t.lead({ 'מייל': 'gone@x.test', 'הסכמה לדיוור': 'הוסר' });
+  t.lead(Object.assign({}, gift, { 'מייל': 'old@x.test', 'תאריך': t.when(day(1)) }));          // לפני שהמייל ביקש תשובה
+  t.lead(Object.assign({}, gift, { 'מייל': 'guide@x.test', 'מקור': GUIDE }));                   // מייל המדריך לא מבקש תשובה
+  ['no', 'gone', 'old', 'guide'].forEach((a) => t.reply(a + '@x.test', 'דנה'));
+  assert.deepStrictEqual(t.replies(7), [row + ':warm2']);
+  const m = t.world.api[0];
+  assert.strictEqual(t.world.api.length, 1);
+  assert(!m.html.includes('?u=') && !m.text.includes('להסרה'), 'no unsubscribe');
+  assert(/חימום2/.test(t.cell(row, 'הערות')));
+  assert.strictEqual(t.cell(row, 'הסכמה לדיוור'), 'לא');
+  assert(!t.cell(row, 'מייל הבא') && !t.cell(row, 'שלב בסדרה'), 'no series');
+  assert.deepStrictEqual(t.replies(8), []);
+});
+
+test('שורה שכבר סומנה "תשובה לגילעד" לא מקבלת מייל אוטומטי', () => {
+  const t = setup(false); t.world.props.BRIDGE_ON = '1';
+  t.lead({ 'מייל': 'a@x.test', 'מקור': 'מתנה: claude', 'הסכמה לדיוור': 'לא', 'תאריך': t.when(day(6, 18)), 'הערות': 'תשובה לגילעד' });
+  t.reply('a@x.test', 'דנה');
+  assert.deepStrictEqual(t.replies(7), []);
+});
+
 test('מתג כבוי: לא יוצא כלום ולא נקראות תשובות', () => {
   const t = setup(false); t.lead({ 'מייל': 'a@x.test' }); t.reply('a@x.test', 'דנה');
   t.ctx.Gmail.Users.Messages.list = () => { throw new Error('read while off'); };

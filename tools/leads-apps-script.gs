@@ -1951,7 +1951,13 @@ function warmHeader_(msg, name) {
   var h = ((msg.payload || {}).headers || []).filter(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })[0];
   return h ? String(h.value) : '';
 }
-// תשובה ראשונה מכל כתובת שקיבלה את המייל הראשון ב-30 הימים האחרונים ועוד לא טופלה
+// מי שמייל המתנה המיידי ביקש ממנו תשובה (REPLY_ASK, מ-6.12.2026), גם בלי הסכמה לדיוור: ביקש, אז מקבל פעם אחת, בלי להיכנס לסדרה
+function askedAtSignup_(r, now) {
+  var src = r[C['מקור']], slug = giftSlug_(src), t = r[C['תאריך']];
+  return isGift_(src) && slug !== PARASHA_SLUG && slug !== SHEELOT_SLUG && !!(MATANA[slug] && GIFT_HEAD[slug]) &&
+    t instanceof Date && now - t < 30 * 864e5 && Utilities.formatDate(t, CFG.TZ, 'yyyy-MM-dd') >= '2026-12-06';
+}
+// תשובה ראשונה מכל כתובת שהתבקשה לענות ב-30 הימים האחרונים ועוד לא טופלה
 function warmReplies_(dryRun) {
   var now = new Date();
   if (!(warmOn_() || bridgeOn_()) || typeof Gmail === 'undefined' || (!dryRun && isShabbatOrHoliday(now))) return [];
@@ -1966,6 +1972,7 @@ function warmReplies_(dryRun) {
       else if (m && m[1] >= since && !blocked[em]) open[em] = i + 1;
       // גשר בכל מייל (6.12.2026): כל מי שהסכים לדיוור וקיבל מייל ב-30 הימים האחרונים יכול לענות, גם בלי הערה
       else if (bridgeOn_() && !blocked[em] && !open[em] && data[i][C['הסכמה לדיוור']] === 'כן' && data[i][C['נשלח לאחרונה']] instanceof Date && now - data[i][C['נשלח לאחרונה']] < 30 * 864e5) open[em] = i + 1;
+      else if (bridgeOn_() && !blocked[em] && !open[em] && askedAtSignup_(data[i], now)) open[em] = i + 1;
     }
     if (!Object.keys(open).some(function (a) { return !done[a]; })) return [];
     var list = Gmail.Users.Messages.list('me', { q: 'to:' + SENDER_FROM + ' -from:' + SENDER_FROM + ' newer_than:30d', maxResults: 200 });
@@ -1989,7 +1996,7 @@ function warmReplies_(dryRun) {
         out.push(row + ':reply:owner');
       } else {
         cell.setValue(addNote_(old, res.name ? 'חימום2 · שם מהמייל: ' + res.name : 'חימום2 · תשובה קצרה'));
-        try { domainSend_(warmMail2_(addr, res.name || '', unsubLink(r[C['טוקן']]))); }
+        try { domainSend_(warmMail2_(addr, res.name || '', r[C['הסכמה לדיוור']] === 'לא' ? '' : unsubLink(r[C['טוקן']]))); }   // בלי הסכמה: אינו ברשימה, אין ממה להסיר
         catch (e) { cell.setValue(old); done[addr] = 0; log('חימום 2, שורה ' + row + ': ' + e); continue; }
         var was = String(r[C['שם']] || '').trim();
         if (res.name && (!was || was === 'ללא שם')) sh.getRange(row, C['שם'] + 1).setValue(sheetSafe(res.name));
