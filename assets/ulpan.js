@@ -64,7 +64,9 @@
     $('ul-tgsend').onclick = function () {
       var b = this; b.disabled = true; b.textContent = 'שולח…'; used('tg_send');
       fetch(HUB + '/kf/studio-send', { method: 'POST', headers: { 'Content-Type': 'audio/mpeg', 'X-Tg-Init': TGDATA, 'X-Song': encodeURIComponent(music && music.name || '') }, body: blob })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); b.textContent = '✓ נשלח לצ\'אט עם הבוט'; msg('השיר מחכה לכם בצ\'אט.'); })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); b.textContent = '✓ נשלח לצ\'אט עם הבוט'; msg('השיר מחכה לכם בצ\'אט.');
+          // נסגרים לבד, כדי שרואים מיד את השיר בצ'אט בלי ללחוץ על X
+          setTimeout(function () { var w = window.Telegram && window.Telegram.WebApp; if (w && w.close) w.close(); }, 900); })
         .catch(function () { b.disabled = false; b.textContent = '📩 לנסות לשלוח שוב'; msg('השליחה לא הצליחה. בודקים אינטרנט ומנסים שוב.'); });
     };
   }
