@@ -160,6 +160,7 @@ body[data-site]{--sans:"Assistant UI",system-ui,sans-serif;--serif:"Frank Ruhl U
 .founder-btns .btn-gold{color:var(--ink)}
 .founder-band .founder-note{margin:.2rem 0 0;font-size:.92rem;color:var(--muted,inherit)}
 @media (max-width:560px){.founder-band{margin-inline:.6rem;padding:1.1rem .95rem}.founder-btns .btn{flex:1 1 100%}}
+.founder-band .founder-gift{margin:1rem 0 0;font-weight:700;color:var(--gold)}
 @media print{.founder-band{display:none!important}}
 
 /* ביצועים בנייד (26.11.2026): מקטעים שמתחת לקפל לא מחושבים עד שמתקרבים אליהם בגלילה */
