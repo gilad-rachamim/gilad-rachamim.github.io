@@ -31,7 +31,7 @@
 <link rel="expect" href="#hk-search" blocking="render">
 <link rel="stylesheet" href="/assets/site.css?v=5dec4452">
 <link rel="stylesheet" href="/assets/search.css?v=ac40f347">
-<link rel="stylesheet" href="/assets/kelim.css?v=9a2356de">
+<link rel="stylesheet" href="/assets/kelim.css?v=6861e455">
 <script>(function(){try{var r=document.documentElement,a=JSON.parse(localStorage.getItem("hk-a11y")||"{}");if(a.fs)r.setAttribute("data-fs",a.fs);if(a.ul)r.classList.add("a-ul");if(a.hc)r.classList.add("a-hc");if(a.rm)r.classList.add("a-rm");if(a.theme==="dark"||(a.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))r.setAttribute("data-theme","dark");if((JSON.parse(localStorage.getItem("hk-recent")||"[]")).length)r.classList.add("has-rc");if((JSON.parse(localStorage.getItem("hk-fav")||"[]")).length)r.classList.add("has-fav");}catch(e){}})();</script>
 <!-- באפליקציית Google Play (TWA): בלי תרומות, בלי קישורי תמיכה ובלי "שותפות במיזם" בתשלום (Play Billing). טקסט שמזכיר שותפות: class="no-app" -->
 <script>(function(){var k="kelim-in-app";try{if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)sessionStorage.setItem(k,"1");if(sessionStorage.getItem(k)==="1")document.documentElement.classList.add("in-app");}catch(e){if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)document.documentElement.classList.add("in-app");}})();</script>
@@ -221,7 +221,7 @@
   <p>מודעה טובה שמובילה לדף גרוע זה כסף שהולך. בדף הנחיתה שלנו הטופס נמצא למעלה, בלי לגלול. יש שלושה שדות לכל היותר, כותרת שחוזרת על הכותרת של המודעה, ושורה אחת שמסבירה מה מקבלים ומתי.</p>
   <h3>מה מודדים, ואיך</h3>
   <ul>
-    <li><b>תגיות UTM בכל קישור:</b> <code>utm_source=facebook&amp;utm_medium=paid&amp;utm_campaign=[משפך]&amp;utm_content=[מודעה]</code>. כך יודעים מאיזו מודעה הגיע כל ליד.</li>
+    <li><b>תגיות UTM בכל קישור:</b> <code dir="ltr">utm_source=facebook&amp;utm_medium=paid&amp;utm_campaign=[משפך]&amp;utm_content=[מודעה]</code>. כך יודעים מאיזו מודעה הגיע כל ליד.</li>
     <li><b>פיקסל של מטא עם אירוע LEAD</b> בשליחת הטופס. בלי זה מטא לא יודע את מי לחפש.</li>
     <li><b>גיליון לידים:</b> כל טופס נכתב לשורה בגיליון, עם עמודת המשפך. הגיליון הוא האמת. מטא רק מעריך.</li>
     <li><b>מצב בדיקה:</b> כשאנחנו בודקים את הדף בעצמנו מוסיפים לכתובת פרמטר שמשתיק את הפיקסל, כדי שהבדיקות שלנו לא ייספרו.</li>
@@ -286,7 +286,7 @@
 
 <section aria-labelledby="s7">
   <h2 id="s7">שיעור 7: מעקב לידים</h2>
-  <p>מטא מדווחת על "תוצאות", אבל היא מעריכה. האמת היא בגיליון: כמה אנשים באמת השאירו פרטים, מאיזה משפך ומאיזו מודעה. כל בוקר Claude סופר את השורות בגיליון לפי <code>utm_campaign</code> ומשווה למה שמטא מדווחת.</p>
+  <p>מטא מדווחת על "תוצאות", אבל היא מעריכה. האמת היא בגיליון: כמה אנשים באמת השאירו פרטים, מאיזה משפך ומאיזו מודעה. כל בוקר Claude סופר את השורות בגיליון לפי <code dir="ltr">utm_campaign</code> ומשווה למה שמטא מדווחת.</p>
   <ul>
     <li>הפער קטן: המדידה תקינה.</li>
     <li>מטא מדווחת הרבה יותר מהגיליון: אולי הפיקסל יורה פעמיים, או שהבדיקות שלנו נספרות.</li>
@@ -312,7 +312,7 @@
   <div class="ask" id="p8"><b>פקודה להעתקה</b><span class="t">תוסיף לסקריפט פקודת review:
 - טבלה בעברית לכל מודעה פעילה: הוצאה, חשיפות, שיעור הקלקה על קישור, צפיות בדף, לידים, עלות לליד, תדירות.
 - המלצה לכל שורה לפי הכללים: 600 חשיפות ושיעור הקלקה מתחת ל-1% – לעצור; פי 2 מיעד העלות בלי ליד – לעצור; שלושה ימים ראשונים – לא לגעת.
-- עם הדגל --apply: רק לעצור מודעות שעומדות בכלל. אף פעם לא להגדיל תקציב ולא להפעיל.
+- עם הדגל <bdi dir="ltr">--apply</bdi>: רק לעצור מודעות שעומדות בכלל. אף פעם לא להגדיל תקציב ולא להפעיל.
 אחר כך תקבע לזה הרצה יומית ב-8 בבוקר.</span></div>
 </section>
 
@@ -471,9 +471,9 @@
   <button class="x" type="button" data-install-close aria-label="סגירה">×</button>
 </div>
 <script src="/assets/kelim.js?v=a4f571d5" defer></script>
-<script src="/assets/kurs.js?v=342fdb76" defer></script>
+<script src="/assets/kurs.js?v=2ed8ae6c" defer></script>
 <script>document.querySelectorAll('.km .ask').forEach(function(a){var b=document.createElement('button');b.type='button';b.className='btn btn-line';b.textContent='להעתיק את הבקשה';b.addEventListener('click',function(){var t=a.querySelector('.t').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='הועתק ✓';if(window.gtag)gtag('event','memuman_copy_prompt',{prompt:a.id||''});setTimeout(function(){b.textContent='להעתיק את הבקשה'},2200)}).catch(function(){b.textContent='סמנו והעתיקו ידנית'})});a.appendChild(b)});</script>
-<script src="/assets/hakraa-daf.js?v=6eab31ec" defer></script>
+<script src="/assets/hakraa-daf.js?v=be92b1e9" defer></script>
 <script src="/assets/search.js?v=0f9dedf8" defer></script>
 <script src="/assets/discover.js?v=2f413188" defer></script>
 <script src="/assets/discover2.js?v=b7f8ebb4" defer></script>
