@@ -31,7 +31,7 @@
 <link rel="expect" href="#hk-search" blocking="render">
 <link rel="stylesheet" href="/assets/site.css?v=5dec4452">
 <link rel="stylesheet" href="/assets/search.css?v=ac40f347">
-<link rel="stylesheet" href="/assets/kelim.css?v=9a2356de">
+<link rel="stylesheet" href="/assets/kelim.css?v=ef913afd">
 <script>(function(){try{var r=document.documentElement,a=JSON.parse(localStorage.getItem("hk-a11y")||"{}");if(a.fs)r.setAttribute("data-fs",a.fs);if(a.ul)r.classList.add("a-ul");if(a.hc)r.classList.add("a-hc");if(a.rm)r.classList.add("a-rm");if(a.theme==="dark"||(a.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))r.setAttribute("data-theme","dark");if((JSON.parse(localStorage.getItem("hk-recent")||"[]")).length)r.classList.add("has-rc");if((JSON.parse(localStorage.getItem("hk-fav")||"[]")).length)r.classList.add("has-fav");}catch(e){}})();</script>
 <!-- באפליקציית Google Play (TWA): בלי תרומות, בלי קישורי תמיכה ובלי "שותפות במיזם" בתשלום (Play Billing). טקסט שמזכיר שותפות: class="no-app" -->
 <script>(function(){var k="kelim-in-app";try{if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)sessionStorage.setItem(k,"1");if(sessionStorage.getItem(k)==="1")document.documentElement.classList.add("in-app");}catch(e){if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)document.documentElement.classList.add("in-app");}})();</script>
@@ -102,13 +102,13 @@
   <h3>איך משתמשים בסקיל בשלוש שורות</h3>
   <ul>
   <li>מעתיקים את הסקיל או מורידים SKILL.md מהכרטיס.</li>
-  <li>שומרים אותו ב-<code>~/.claude/skills/שם-הסקיל/SKILL.md</code> (לכל הפרויקטים), או ב-<code>.claude/skills/</code> בתוך פרויקט אחד.</li>
+  <li>שומרים אותו ב-<code dir="ltr">~/.claude/skills/שם-הסקיל/SKILL.md</code> (לכל הפרויקטים), או ב-<code dir="ltr">.claude/skills/</code> בתוך פרויקט אחד.</li>
   <li>פותחים את קלוד קוד ומבקשים משהו שמתאים; הוא יזהה את הסקיל לבד.</li>
   </ul>
   <h3>שימוש ב-claude.ai</h3>
   <p>באתר ובאפליקציה של Claude מעלים סקיל כקובץ זיפ בהגדרות. בכל כרטיס יש כפתור zip ל-claude.ai שמכין זיפ עם התיקייה והקובץ במבנה הנכון. הזמינות תלויה בתוכנית שלכם, ולכן בודקים בהגדרות.</p>
   <h3>מה יש בספרייה</h3>
-  <p>שנים עשר סקילים כלליים: תאריך עברי ולוח שנה, מסמכי Word ו-PDF בעברית, תמלול והסבר סרטון יוטיוב, לולאת בדיקות עד שהכול ירוק, עבודה מסודרת עם Git, איתור תקלות שיטתי, יומן עבודה בסוף סשן, סיכום עבודה למי שלא טכני, רשימת בדיקה לפני העלאת אתר, בדיקת קידום אורגני לדף, מעקב טעויות שחוזרות ומפת ארכיטקטורה של פרויקט. כל אחד מתחיל בשורה שאומרת מתי להפעיל אותו.</p>
+  <p>שנים עשר סקילים כלליים: <a class="al" data-al="1" href="/kodesh/taarich-ivri/">תאריך עברי</a> ולוח שנה, מסמכי Word ו-PDF בעברית, תמלול והסבר סרטון יוטיוב, לולאת בדיקות עד שהכול ירוק, עבודה מסודרת עם Git, איתור תקלות שיטתי, יומן עבודה בסוף סשן, סיכום עבודה למי שלא טכני, רשימת בדיקה לפני העלאת אתר, בדיקת קידום אורגני לדף, מעקב טעויות שחוזרות ומפת ארכיטקטורה של פרויקט. כל אחד מתחיל בשורה שאומרת מתי להפעיל אותו.</p>
   <h3>איך לערוך סקיל לעצמכם</h3>
   <p>פותחים את SKILL.md בכל עורך טקסט ומשנים את ההוראות לשפה שלכם: למי אתם כותבים, באיזה טון, כמה אורך. אחר כך מוסיפים לשורת התיאור את המילים שאתם בדרך כלל אומרים, כדי שקלוד יזהה מתי להפעיל. אם אתם רוצים סקיל מאפס, <a class="gold" href="/kelim/claude/mecholel/">מחולל הסקילים</a> בונה לכם אחד מטופס.</p>
   <h3>מבנה של סקיל טוב</h3>
@@ -126,7 +126,7 @@
   <h3>למה בעברית</h3>
   <p>רוב הסקילים באינטרנט כתובים באנגלית. סקיל בעברית מכיל את המילים שאתם באמת אומרים, ולכן מופעל כשצריך, ומחזיר תשובות בטון שאתם רוצים. כך גם קל יותר לשתף עם עמיתים שלא קוראים אנגלית בקלות.</p>
   <h3>הורדה של כל הספרייה</h3>
-  <p>הכפתור בראש הרשימה מוריד זיפ אחד עם כל הסקילים, כל אחד בתיקייה משלו, כך שאפשר לחלץ אותו ישר אל <code>~/.claude/skills</code>. אם אתם רק מתחילים, עדיף להתחיל מסקיל אחד או שניים, ולראות איך קלוד משתמש בהם.</p>
+  <p>הכפתור בראש הרשימה מוריד זיפ אחד עם כל הסקילים, כל אחד בתיקייה משלו, כך שאפשר לחלץ אותו ישר אל <code dir="ltr">~/.claude/skills</code>. אם אתם רק מתחילים, עדיף להתחיל מסקיל אחד או שניים, ולראות איך קלוד משתמש בהם.</p>
   <h3>המשך הדרך</h3>
   <p>אם עוד לא התקנתם, התחילו ב<a class="gold" href="/kelim/claude/kod-lamatchilim/">מדריך קלוד קוד למתחילים</a>. בנוסף, <a class="gold" href="/kelim/tochen/">כלים ליצירת תוכן</a> ו<a class="gold" href="/kelim/tamlul/">תמלול</a> משלימים את העבודה עם טקסט, ו<a class="gold" href="/kelim/claude/">עמוד הבית של התחום</a> מציג את כל הכלים.</p>
   <h3>סקיל מול הוראה רגילה בשיחה</h3>
@@ -134,7 +134,7 @@
   <h3>איך בודקים שהסקיל עובד</h3>
   <p>מפעילים את קלוד קוד, מבקשים משימה שאמורה להפעיל את הסקיל, ובודקים שהתשובה נראית כמו שהגדרתם. אם לא, כמעט תמיד הבעיה בתיאור: הוא לא כולל את המילים שאמרתם. מוסיפים אותן לשורת התיאור ומנסים שוב. אפשר גם לשאול את קלוד "אילו סקילים יש לך", ולראות שהסקיל ברשימה.</p>
   <h3>לשתף סקילים בצוות</h3>
-  <p>סקיל בתיקיית הפרויקט, בתוך .claude/skills, עולה עם הקוד ל-Git, וכל מי שעובד בפרויקט מקבל אותו. כך כל הצוות כותב באותו סגנון ובודק באותם כללים. <a class="gold" href="/kelim/tichnut/git/">פקודות Git בעברית</a> מסבירות איך שומרים ומעלים.</p>
+  <p>סקיל בתיקיית הפרויקט, בתוך <bdi dir="ltr">.claude/skills</bdi>, עולה עם הקוד ל-Git, וכל מי שעובד בפרויקט מקבל אותו. כך כל הצוות כותב באותו סגנון ובודק באותם כללים. <a class="gold" href="/kelim/tichnut/git/">פקודות Git בעברית</a> מסבירות איך שומרים ומעלים.</p>
   <h3>סקילים שכדאי לכתוב ראשונים</h3>
   <ul>
   <li>משימה שאתם עושים כל שבוע, כמו סיכום או דוח.</li>
@@ -154,7 +154,7 @@
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
   <h2 id="seo-faq-h">שאלות ותשובות</h2>
   <details><summary>מה זה SKILL.md?</summary><p>קובץ טקסט שמלמד את קלוד משימה: כותרת עם תיאור ומתי להפעיל, ואחריה הוראות.</p></details>
-  <details><summary>איפה שמים את הסקיל?</summary><p>ב-~/.claude/skills/שם/SKILL.md לכל הפרויקטים, או ב-.claude/skills בתוך פרויקט.</p></details>
+  <details><summary>איפה שמים את הסקיל?</summary><p>ב-<bdi dir="ltr">~/.claude/skills/שם/SKILL.md</bdi> לכל הפרויקטים, או ב-<bdi dir="ltr">.claude/skills</bdi> בתוך פרויקט.</p></details>
   <details><summary>איך מעלים סקיל ל-claude.ai?</summary><p>מורידים את הכפתור zip ל-claude.ai ומעלים את הקובץ בהגדרות, אם התוכנית שלכם תומכת.</p></details>
   <details><summary>הסקילים בחינם?</summary><p>כן. ההורדה בחינם, בלי הרשמה ובלי פרסומות.</p></details>
   <details><summary>אפשר לערוך את הסקילים?</summary><p>כן, וכדאי. זה קובץ טקסט רגיל, ואפשר להתאים אותו לצרכים שלכם.</p></details>
@@ -165,6 +165,7 @@
   <details><summary>זה אתר רשמי של Anthropic?</summary><p>לא, זה אתר עצמאי שנבנה כמיזם חסד.</p></details>
 </section>
 <!--/seo-txt-->
+<section class="k-sec al-more no-print"><p>מי שהגיע לכאן משתמש גם ב: <a class="al" data-al="2" href="/kelim/claude/shivuk-memuman/">קורס פרסום ממומן</a></p></section>
 
 <section class="k-sec rel rel-v2 no-print" aria-labelledby="rel-h" data-rel="6">
   <h2 id="rel-h">עוד כלים שיעזרו לכם</h2>
@@ -220,6 +221,7 @@
     <div><b>להשתתף</b><a href="/kelim/bakasha/" data-ft="p_rotzim">רוצים כלי? ספרו לי</a><a href="/kelim/#litmoch" data-ft="p_litmoch">לתמוך במיזם</a><a href="/kelim/#truma" data-ft="p_truma">לעזור בזמן או ברעיון</a><a href="/kelim/shutafim/" data-ft="p_shutafim">שותפים במיזם</a><a class="no-app" href="/kelim/claude/kurs/?utm_source=footer" data-kurs="footer_link" data-ft="p_kurs">קורס: לבנות כלים עם Claude</a><a class="no-app" href="/kelim/claude/shutafim/" data-kurs="footer_shutaf" data-ft="p_kurs_shutaf">להרוויח כשותף</a><a href="https://t.me/HakelimBot?start=site" target="_blank" rel="noopener" data-ft="p_kelimbot">🤖 כל הכלים בבוט בטלגרם</a><a href="/kelim/#botim" data-ft="p_botim">הבוטים בטלגרם</a><span data-install-wrap hidden><button class="ft-link" type="button" data-install>להתקין כאפליקציה</button></span></div>
     <div><b>קשר ומידע</b><a href="https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q" rel="me noopener" target="_blank" data-ft="c_youtube">ערוץ היוטיוב של הכלים</a><a href="https://www.facebook.com/1394494510419888" rel="me noopener" target="_blank" data-ft="c_facebook">הכלים בפייסבוק</a><a href="https://www.instagram.com/hakelim.gilad/" rel="me noopener" target="_blank" data-ft="c_instagram">הכלים באינסטגרם</a><a href="https://www.tiktok.com/@hakelim.gilad" rel="me noopener" target="_blank" data-ft="c_tiktok">הכלים בטיקטוק</a><a href="https://wa.me/972584049049" data-ft="c_wa"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (ווטסאפ)</a><a href="mailto:gilad4049@gmail.com" data-ft="c_mail">gilad4049@gmail.com</a><a href="/mohel/" data-ft="c_mohel">אתר המוהל</a><a href="/kelim/pratiut/" data-ft="c_privacy">פרטיות ותנאי שימוש</a><a href="/kelim/negishut/" data-ft="c_negishut">הצהרת נגישות</a><a href="/kelim/machshev/kasher/" data-ft="c_kasher">גם בטלפון כשר ומסונן</a></div>
   </div>
+  <nav class="ft-pop" aria-label="הכלים הכי מבוקשים"><b>הכי מבוקשים:</b><a href="/kodesh/shabat/" data-ft="pop">כניסת שבת וצאת שבת</a><a href="/kodesh/luach-ivri/" data-ft="pop">לוח שנה עברי</a><a href="/kodesh/taarich-ivri/" data-ft="pop">תאריך עברי</a><a href="/kodesh/zmanim/" data-ft="pop">זמני היום</a><a href="/kodesh/tehillim/sefer/" data-ft="pop">תהילים</a><a href="/kesef/bruto-neto/" data-ft="pop">מחשבון ברוטו נטו</a><a href="/kesef/achuzim/" data-ft="pop">מחשבון אחוזים</a><a href="/kelim/herayon/" data-ft="pop">מחשבון הריון</a><a href="/kelim/briut/bmi/" data-ft="pop">מחשבון BMI</a><a href="/kelim/tochen/ktav-yad/digitalit/" data-ft="pop">חתימה דיגיטלית</a><a href="/limudim/timer/" data-ft="pop">טיימר אונליין</a><a href="/kelim/cheshbon/shaar/dolar-leshekel/" data-ft="pop">המרת דולר לשקל</a></nav>
   <ul class="ft-promise">
     <li>✓ הכול בחינם ובלי פרסומות</li><li>✓ בלי הרשמה ובלי סיסמה</li><li>✓ המידע נשמר רק אצלכם בטלפון</li><li>✓ עובד בטלפון ובמחשב</li>
   </ul>
@@ -239,9 +241,9 @@
   <button class="x" type="button" data-install-close aria-label="סגירה">×</button>
 </div>
 <script src="/assets/kelim.js?v=a4f571d5" defer></script>
-<script src="/assets/kurs.js?v=342fdb76" defer></script>
+<script src="/assets/kurs.js?v=2ed8ae6c" defer></script>
 <script src="/assets/claude-core.js?v=ba2e2239" defer></script><script src="/assets/claude-skilim-data.js?v=9f4969a2" defer></script><script src="/assets/claude-skilim.js?v=c64c570e" defer></script>
-<script src="/assets/hakraa-daf.js?v=6eab31ec" defer></script>
+<script src="/assets/hakraa-daf.js?v=be92b1e9" defer></script>
 <script src="/assets/search.js?v=0f9dedf8" defer></script>
 <script src="/assets/discover.js?v=2f413188" defer></script>
 <script src="/assets/discover2.js?v=b7f8ebb4" defer></script>

@@ -38,8 +38,9 @@
     $('mc-skill').hidden = st.mode !== 'skill'; $('mc-md').hidden = st.mode !== 'md';
     $('mc-out').textContent = out();
     $('mc-file').textContent = st.mode === 'skill' ? 'SKILL.md' : 'CLAUDE.md';
-    $('mc-where').textContent = st.mode === 'skill'
-      ? 'שומרים בתיקייה בשם הסקיל: ‎~/.claude/skills/' + slug(st.name) + '/SKILL.md ‎(לכל הפרויקטים) או ‎.claude/skills/' + slug(st.name) + '/SKILL.md ‎(לפרויקט אחד). ב-claude.ai: מעלים זיפ בהגדרות.'
+    var dir = slug(st.name) + '/SKILL.md</bdi>';  // slug() keeps only letters, digits and dashes
+    $('mc-where').innerHTML = st.mode === 'skill'
+      ? 'שומרים בתיקייה בשם הסקיל: <bdi dir="ltr">~/.claude/skills/' + dir + ' (לכל הפרויקטים) או <bdi dir="ltr">.claude/skills/' + dir + ' (לפרויקט אחד). ב-claude.ai: מעלים זיפ בהגדרות.'
       : 'שומרים בשורש הפרויקט בשם CLAUDE.md. קלוד קוד קורא אותו בתחילת כל שיחה בתיקייה.';
     $('mc-zip').hidden = st.mode !== 'skill';
     C.wa($('mc-wa'), (st.mode === 'skill' ? 'מחולל סקיל לקלוד בעברית, בחינם:' : 'מחולל CLAUDE.md בעברית, בחינם:') + '\nhttps://hakelim.com/kelim/claude/mecholel/');

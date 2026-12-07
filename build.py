@@ -7,11 +7,12 @@
 
 הרצה:  python3 build.py
 """
-import json, os, re, pathlib, datetime, hashlib
+import json, os, re, sys, pathlib, datetime, hashlib
 import urllib.parse
 import html as html_lib
 
 ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tools")); import autolink
 SRC = ROOT / "src" / "pages"
 LAYOUT = (ROOT / "src" / "layout.html").read_text(encoding="utf-8")
 # כותרת ארוכה (29.11.2026): גוגל חותך אחרי כ-60 תווים. מעל 60 תווים הסיומת הארוכה מוחלפת ב"| הכלים",
@@ -1628,6 +1629,7 @@ for path in sorted(SRC.rglob("*.html")):
     # 5.12.2026: רכיב משותף <!--include:שם--> מתוך src/partials/שם.html (דף המכירה של הקורס בדפי התודה של /matana/)
     for _ in range(2):  # רכיב בתוך רכיב (עומק אחד): הסילבוס בתוך דף המכירה
         content = re.sub(r"<!--include:([\w-]+)-->", lambda m: (ROOT / "src" / "partials" / (m[1] + ".html")).read_text(encoding="utf-8"), content)
+    content = autolink.apply(url_path, meta, content, ROOT, {x["u"] for x in catalog()[1] if x["sf"]})  # קישורים בתוך הטקסט: tools/autolink.py
     content += "" if (meta.get("bare") or meta.get("guest")) else seo_related(url_path) + (tool_nav(url_path) if site else "")
     dv_blk, dv_ld = demo_block(meta, url) if site else ("", "")
     content = insert_demo(content, dv_blk)
@@ -1669,7 +1671,7 @@ for path in sorted(SRC.rglob("*.html")):
         "og_title": og_t,
         "og_image": og_versioned(meta.get("og_image", og_default)),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
-        "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
+        "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
         "body_class": (meta.get("body_class", "") + (" is-hub" if seo_is_hub(url_path) else "")).strip(),
         "sprite": SPRITE,
         "wa": WA,
@@ -1710,6 +1712,8 @@ for path in sorted(SRC.rglob("*.html")):
         html = html.replace("{{" + k + "}}", v)
     if meta.get("guest"):  # דף אורח של אירוע (נשלח בווטסאפ): נקי לגמרי, בלי מעטפת האתר, עוזר, חיפוש, נגישות צפה או סרגל תחתון
         html = guest_clean(html)
+    if meta.get("no_hakraa"):  # דף עם מידע אישי רגיש (התיק הרפואי): ההקראה שולחת טקסט לשרת, ולכן לא נטענת
+        html = re.sub(r'<script src="/assets/hakraa-daf\.js[^"]*" defer></script>', "", html)
     if url_path in HUB_INLINE:  # הסקריפט כבר מוטמע בראש התוכן: לא טוענים אותו פעם שנייה
         html = html.replace('<script src="/assets/discover.js" defer></script>', "")
     for key in ["yerushalaim", "sipur", "hachana", "moed", "madrich", "kartis"]:
@@ -1844,6 +1848,7 @@ _vsm.append("</urlset>")
 print("video-sitemap:", len(_vsm) - 3, "pages")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /mohel/todah/\nDisallow: /kelim/apps/*.apk\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/video-sitemap.xml\n", encoding="utf-8", newline="\n")
 print("sitemap:", len(pages), "pages")
+autolink.report(set(INDEX))
 # ---------- אינדקס חיפוש לכל האתר (assets/search-index.json) – נוצר בכל build, נטען בחיפוש שבראש כל דף ----------
 def write_search_index():
     out = []
