@@ -13,6 +13,7 @@
 
 זכויות יוצרים: בדפים אין מילות שירים ואין סרטונים. רק שם השיר, שם הזמר וקישור לשיר המקורי ביוטיוב.
 """
+import subprocess
 import datetime, html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -154,6 +155,74 @@ def has_artist(song, name):
     return re.search(r"(?<![א-ת])ו?" + re.escape(name) + r"(?![א-ת])", song["artist"]) is not None
 
 
+# ---------- נתוני שירה (מספרים בלבד מתוך קובץ התזמון, בלי מילות השיר) ----------
+LRC_LINE = re.compile(r"^\[(\d+):(\d+(?:\.\d+)?)\](.*)$")
+LRC_TAG = re.compile(r"<(\d+):(\d+(?:\.\d+)?)>([^<]*)")
+
+
+def song_facts(mp4):
+    """מתי מתחילים לשיר, קצב, הפסקות והקטע הצפוף. None כשאין קובץ תזמון."""
+    mp4 = pathlib.Path(mp4)
+    lrc = mp4.with_suffix(".lrc")
+    if not lrc.exists():
+        return None
+    lines = []
+    for raw in lrc.read_text(encoding="utf-8-sig", errors="ignore").splitlines():
+        m = LRC_LINE.match(raw.strip())
+        if not m:
+            continue
+        tags = [(int(a) * 60 + float(b), w.strip()) for a, b, w in LRC_TAG.findall(m.group(3))]
+        ws = [(x, w) for x, w in tags if re.search(r"\w", w)]
+        if not ws:
+            continue
+        start, end = ws[0][0], max(x for x, _ in tags)
+        if end - start < 0.25 * len(ws):  # שורה שנדחסה בתזמון – לא סופרים
+            continue
+        lines.append((start, end, [x for x, _ in ws], " ".join(w for _, w in ws)))
+    if len(lines) < 4:
+        return None
+    lines.sort()
+    times = [x for l in lines for x in l[2]]
+    sung = sum(min(l[1] - l[0], 1.5 * len(l[2]) + 2) for l in lines)
+    texts = [l[3] for l in lines]
+    gaps = [[round(a[1]), round(b[0] - a[1])] for a, b in zip(lines, lines[1:]) if b[0] - a[1] >= 8]
+    best = max(times, key=lambda x: sum(1 for y in times if x <= y < x + 30))
+    for pause in (6, 4.5, 3.5, 2.5, 1.8, 1.2, 0.8):  # קטעי שירה לפי הפסקות קצרות: מחפשים חלוקה ל-4 קטעים לפחות
+        parts = [[lines[0]]]
+        for a, b in zip(lines, lines[1:]):
+            if b[0] - a[1] >= pause and len(parts[-1]) >= 3:
+                parts.append([])
+            parts[-1].append(b)
+        if len(parts) >= 4:
+            break
+    parts = [[round(x[0][0]), round(x[-1][1]), len(x), sum(len(l[2]) for l in x)] for x in parts]
+    dur = 0
+    if mp4.exists():
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)], capture_output=True, text=True)
+        dur = round(float(r.stdout.strip() or 0))
+    return {"start": round(lines[0][0]), "end": round(lines[-1][1]), "lines": len(lines), "words": len(times),
+            "pace": round(len(times) * 60 / sung), "gaps": gaps, "parts": parts, "rep": sum(1 for x in texts if texts.count(x) > 1),
+            "dense_at": round(best), "dense_n": sum(1 for y in times if best <= y < best + 30), "dur": dur}
+
+
+def mmss(x):
+    return f"{int(x) // 60}:{int(x) % 60:02d}"
+
+
+def entry(x):
+    return "מיד בהתחלה" if x <= 2 else f"ב-{mmss(x)}"
+
+
+def pace_share(f, songs):
+    """אחוז השירים במאגר שאיטיים מהשיר הזה."""
+    all_ = [x["facts"]["pace"] for x in songs if x.get("facts")]
+    return round(100 * sum(1 for p in all_ if p < f["pace"]) / max(1, len(all_)))
+
+
+def pace_word(share):
+    return "איטי" if share < 25 else "רגוע" if share < 50 else "בינוני־מהיר" if share < 75 else "מהיר"
+
+
 # ---------- תמונת המצב ----------
 def sync(queue_path, dates_path=None, pages_n=None, page_ids=()):
     q = json.loads(pathlib.Path(queue_path).read_text(encoding="utf-8"))
@@ -192,6 +261,10 @@ def sync(queue_path, dates_path=None, pages_n=None, page_ids=()):
                  "added": "" if first else today, "slug": slug, "page": False}
         if dates.get(x["vid"]):
             s["date"] = dates[x["vid"]]
+        mp4 = (x.get("info") or {}).get("mp4")
+        f = song_facts(mp4) if mp4 else None
+        if f:
+            s["facts"] = f
         songs.append(s)
     songs.sort(key=lambda s: -s["views"])
     if pages_n:
@@ -310,72 +383,115 @@ def meta_of(title, desc, og, crumbs, head, foot, priority="0.6", many=True):
 
 
 # ---------- דף שיר ----------
+RIGHTS_SHORT = '<p class="ko-cap">הזמנים נמדדו אוטומטית ומקורבים. לשימוש אישי. בעל זכויות? כתבו לנו ונסיר.</p>'
+
+
+def sing_blocks(s, songs):
+    """הסעיפים שנבנים מנתוני התזמון של השיר עצמו."""
+    f, eS = s["facts"], esc(s["song"])
+    share = pace_share(f, songs)
+    st, gaps = f["start"], f["gaps"]
+    if st <= 2:
+        start = f'אין פתיחה: ב{eS} השירה מתחילה כבר בשניות הראשונות, אז מחזיקים את המיקרופון מוכן לפני שלוחצים נגן.'
+    elif st <= 8:
+        start = f'כמעט בלי פתיחה: המילה הראשונה של {eS} מגיעה אחרי {st} שניות, אז מחזיקים את המיקרופון מוכן לפני שלוחצים נגן.'
+    elif st <= 22:
+        start = f'יש פתיחה קצרה: ב{eS} נכנסים לשיר בערך ב-{mmss(st)}, אחרי {st} שניות של מוזיקה.'
+    else:
+        start = f'הפתיחה של {eS} ארוכה: {st} שניות של נגינה, והכניסה הראשונה בערך ב-{mmss(st)}. יש זמן להעביר את המיקרופון.'
+    if share >= 75:
+        tip = f'כדאי להתאמן על {eS} פעם אחת עם קול הזמר ברקע לפני ששרים מול אנשים.'
+    elif share >= 40:
+        tip = f'מי שמכיר את {eS} מהרדיו יסתדר, ומי שפחות – יתחיל עם קול הזמר.'
+    else:
+        tip = f'ב{eS} יש אוויר בין המילים, ולכן הוא נוח גם למי ששר פעם ראשונה.'
+    pace = (f'בממוצע {f["pace"]} מילים בדקת שירה, {f["words"]} מילים ב-{f["lines"]} שורות. '
+            + (f'זה מהיר מ-{share}% מהשירים שמדדנו במאגר. ' if share >= 50 else f'{100 - share}% מהשירים שמדדנו במאגר מהירים ממנו או שווים לו. ') + tip)
+    if gaps:
+        long_ = max(gaps, key=lambda g: g[1])
+        gap = (f'ב{eS} יש ' + ("הפסקת נגינה אחת" if len(gaps) == 1 else f"{len(gaps)} הפסקות נגינה") + ' של 8 שניות ומעלה: '
+               + ", ".join(f'ב-{mmss(a)} ({b} שניות)' for a, b in gaps[:4]) + '. '
+               + (f'הארוכה ביניהן, {long_[1]} שניות, מתאימה להחליף זמר.' if len(gaps) > 1 else 'זה המקום להחליף זמר באמצע.'))
+    else:
+        gap = f'אין ב{eS} הפסקה של 8 שניות או יותר מהרגע שנכנסים ועד השורה האחרונה ב-{mmss(f["end"])}. כדאי להביא מים לפני.'
+    dense = (f'חצי הדקה העמוסה ביותר של {eS} מתחילה ב-{mmss(f["dense_at"])}: {f["dense_n"]} מילים ב-30 שניות. '
+             + (f'{f["rep"]} מתוך {f["lines"]} השורות חוזרות על עצמן, אז אחרי הפעם הראשונה כבר מכירים אותן.' if f["rep"] > 1
+                else f'כמעט אין ב{eS} שורות שחוזרות, ולכן העיניים נשארות על המסך.'))
+    return share, start, pace, gap, dense
+
+
 def song_page(s, songs, artists):
     S, A, Q = s["song"], s["artist"], s["artist"] + " - " + s["song"]
     eS, eA = esc(S), esc(A)
+    f = s.get("facts")
     title = fit_title([f"קריוקי {S} – {A}: בחינם, עם המילים", f"קריוקי {S} – {A}, בחינם", f"קריוקי {S} – {A}", f"קריוקי {S}"])
-    desc = fit([
+    desc = fit(([f"קריוקי {S} של {A} בחינם: נכנסים לשיר {entry(f['start'])}, {f['pace']} מילים בדקה. המוזיקה בלי הזמר והמילים על המסך, בטלגרם ובלי הרשמה."] if f else []) + [
         f"קריוקי {S} של {A} בחינם: סרטון עם המוזיקה בלי הזמר והמילים שנצבעות בזמן השירה, וגם גרסה עם קול הזמר. מקבלים מיד בטלגרם, בלי הרשמה.",
-        f"קריוקי {S} של {A} בחינם: המוזיקה בלי הזמר, המילים נצבעות על המסך, וגם גרסה עם קול הזמר. מיד בטלגרם, בלי הרשמה.",
         f"קריוקי {S} בחינם: המוזיקה בלי הזמר, המילים נצבעות על המסך, וגם גרסה עם קול הזמר. מקבלים מיד בטלגרם, בלי הרשמה ובלי פרסומות.",
-        f"קריוקי {S} של {A} בחינם: סרטון עם המוזיקה בלי הזמר והמילים שנצבעות על המסך בזמן השירה, וגם גרסה עם קול הזמר ברקע. מקבלים מיד בטלגרם, בלי הרשמה ובלי פרסומות.",
     ])
     mine = [a for a in artists if has_artist(s, a)]
-    same = [x for x in songs if x is not s and (x["artist"] == A or any(has_artist(x, a) for a in mine))][:8]
-    rank = songs.index(s)
-    near = [x for x in songs[max(0, rank - 6):rank + 9] if x is not s and x not in same and x["page"]][:7]
-    if len(near) < 5:
-        near = [x for x in songs if x is not s and x not in same and x["page"]][:7]
+    group = [x for x in songs if x["artist"] == A or any(has_artist(x, a) for a in mine)]
+    i = group.index(s)
+    same = (group[i + 1:] + group[:i])[:3]
     when = date_txt(s["date"])
-    about = (f'<p>"{eS}" הוא שיר של {eA}. הקליפ המקורי שלו נצפה ביוטיוב {views_txt(s["views"])} פעמים'
-             + (f', והוא עלה ליוטיוב ב{when}' if when else "") + ". "
-             f'<a href="https://www.youtube.com/watch?v={s["id"]}" target="_blank" rel="noopener">לשמוע את השיר המקורי ביוטיוב</a>.</p>'
-             f'<p>כדאי לשמוע את המקור פעם אחת לפני ששרים, כדי להיזכר במנגינה ובכניסות. אם קשה להיכנס לשיר, מתחילים עם הגרסה שבה הזמר שר בשקט ברקע, ואחר כך עוברים לגרסה בלי הזמר.</p>'
-             + {"none": f'<p>ל"{eS}" לא מצאנו קריוקי בשום מקום אחר: לא ביוטיוב, וגם לא באתר הקריוקי הגדול בתשלום (נבדק ב-{CHK_DAY}). כאן הוא מוכן, בחינם, בלי הזמר או עם הזמר בשקט ברקע.</p>',
-                "yt_none": f'<p>ל"{eS}" לא מצאנו קריוקי ביוטיוב (נבדק ב-{CHK_DAY}). כאן הוא מוכן, בחינם, בלי הזמר או עם הזמר בשקט ברקע.</p>',
-                "has": f'<p>הקריוקי של "{eS}" מוכן כאן בחינם, בשתי גרסאות: בלי הזמר, ועם הזמר בשקט ברקע. בלי הרשמה ובלי פרסומת שקוטעת את השיר.</p>',
-                }.get(chk(s), f'<p>כשבנינו את המאגר לא מצאנו ל"{eS}" קריוקי ביוטיוב. לכן הכנו אותו מראש, והוא מחכה מוכן לכל מי שמבקש.</p>'))
-    if same:
-        links = "".join(f'<li><a href="{U_Z}{artists[a]}/">כל שירי הקריוקי של {esc(a)}</a></li>' for a in mine)
-        more_h = f"עוד שירי קריוקי של {eA}" if len(A) < 28 else "עוד שירי קריוקי של אותם זמרים"
-        more = '<ul class="ko-list">' + "".join(song_li(x, "site_shir") for x in same) + "</ul>" + (f'<ul class="ko-chips">{links}</ul>' if links else "")
+    about = (f'<p>{eS} של {eA}: {views_txt(s["views"])} צפיות בקליפ המקורי ביוטיוב'
+             + (f', שעלה ב{when}' if when else "")
+             + (f'. מבין {len(group)} השירים של {eA} שבמאגר הוא במקום {i + 1} לפי צפיות' if len(group) > 1 else "")
+             + f', ובמקום {songs.index(s) + 1} מכל {len(songs)} השירים. '
+             f'<a href="https://www.youtube.com/watch?v={s["id"]}" target="_blank" rel="noopener">לשמוע את {eS} במקור</a>.</p>'
+             + {"none": f'<p>ב-{CHK_DAY} חיפשנו קריוקי ל{eS} ביוטיוב ובאתר הקריוקי הגדול בתשלום, ולא מצאנו.</p>',
+                "yt_none": f'<p>ב-{CHK_DAY} לא מצאנו ביוטיוב קריוקי ל{eS}.</p>'}.get(chk(s), ""))
+    blocks, faq = "", []
+    if f:
+        share, start, pace, gap, dense = sing_blocks(s, songs)
+        blocks = "\n".join([
+            sec("ko-start", f"מתי מתחילים לשיר את {eS}", f"<p>{start}</p>"),
+            sec("ko-pace", f"כמה מהר שרים את {eS}", f"<p>{pace}</p>"),
+            sec("ko-gaps", f"ההפסקות בשיר {eS}", f"<p>{gap}</p>"),
+            sec("ko-dense", f"הקטע הצפוף של {eS}", f"<p>{dense}</p>")]
+            + ([sec("ko-parts", f"מחלקים את {eS} בין זמרים", '<ul class="ko-list">'
+                    + "".join(f'<li><b>{mmss(a)}–{mmss(b)}</b><span>קטע {k}: {"שורה אחת" if n == 1 else str(n) + " שורות"}, {w} מילים</span></li>' for k, (a, b, n, w) in enumerate(f["parts"], 1))
+                    + "</ul>")] if len(f.get("parts", [])) > 1 else []))
+        faq = [
+            (f"אחרי כמה זמן נכנסים לשיר {eS}?", ("כבר בשניות הראשונות של ההקלטה." if f['start'] <= 2 else f"בערך ב-{mmss(f['start'])} מתחילת ההקלטה.") + f" השורה האחרונה נגמרת סביב {mmss(f['end'])}."),
+            (f"{eS} מתאים למתחילים?", f"מבחינת קצב הוא {pace_word(share)}: {f['pace']} מילים בדקת שירה."),
+            (f"כמה זמן נמשך הקריוקי של {eS}?", f"הסרטון באורך {mmss(f['dur'] or f['end'])} דקות, ובו {f['lines']} שורות שירה."),
+        ]
+        near = sorted([x for x in songs if x.get("facts") and x is not s and x not in same and x["page"]],
+                      key=lambda x: (abs(x["facts"]["pace"] - f["pace"]), abs(x["facts"]["start"] - f["start"])))[:3]
+        near_h = f"שירים בקצב דומה ל{eS}"
     else:
-        more_h = "עוד שירים שאוהבים לשיר בקריוקי"
-        more = '<ul class="ko-list">' + "".join(song_li(x, "site_shir") for x in [x for x in songs if x["page"] and x is not s and x not in near][:6]) + "</ul>"
-    faq = [
-        (f"הקריוקי של {eS} בחינם?", "כן. השיר נמצא במאגר של הבוט, ולכן מקבלים אותו בחינם ובלי הגבלה. בלי הרשמה ובלי פרסומות. צריך רק טלגרם."),
-        (f"איך מקבלים את הקריוקי של {eS}?", "לוחצים על הכפתור שבדף. שם השיר מועתק לבד, והבוט נפתח בטלגרם. מדביקים את השם, שולחים, והסרטון מגיע מיד."),
-        (f"יש גרסה עם הקול של {eA}?" if len(A) < 24 else "יש גרסה עם קול הזמר?", 'כן. מתחת לסרטון יש כפתור "גרסה עם קול הזמר": אותו שיר, עם הזמר בשקט ברקע. זה עוזר להיכנס למנגינה. גם זה בחינם.'),
-        (f"המילים של {eS} מופיעות על המסך?", 'כן. המילים מופיעות בסרטון ונצבעות בזמן הנכון. אם מצאתם מילה לא מדויקת, לוחצים "תיקון מילים" ומקבלים סרטון מתוקן. התיקון בחינם.'),
-        (f"אפשר לשיר את {eS} על הטלוויזיה?", "כן. הסרטון הוא קובץ וידאו רגיל. משדרים אותו מהטלפון לטלוויזיה חכמה, או פותחים את טלגרם במחשב שמחובר לטלוויזיה, ושרים על המסך הגדול."),
-        ("צריך להוריד אפליקציית קריוקי?", "לא. צריך רק טלגרם, בטלפון או במחשב. פותחים את הבוט, שולחים את שם השיר, ושרים."),
-        ("אפשר לקבל גם שיר שלא נמצא במאגר?", "כן. שולחים לבוט שם של כל שיר או קישור מיוטיוב, והוא מכין סרטון קריוקי בכמה דקות. עד 5 שירים חדשים ביום בחינם."),
+        near = [x for x in songs if x["page"] and x is not s and x not in same][:3]
+        near_h = "עוד שירים מוכנים"
+
+    def li(x):
+        g = x.get("facts")
+        return song_li(x, "site_shir", f' · {g["pace"]} מילים בדקה, כניסה {entry(g["start"])}' if g else "")
+    if f:
+        longest = max(f["gaps"], key=lambda g: g[1]) if f["gaps"] else None
+        faq.append((f"יש הפסקה באמצע {eS}?", f"כן, הארוכה ביותר מתחילה ב-{mmss(longest[0])} ונמשכת {longest[1]} שניות." if longest
+                    else f"לא. מ-{mmss(f['start'])} עד {mmss(f['end'])} אין הפסקה של 8 שניות או יותר."))
+    faq += [
+        (f"הקריוקי של {eS} בחינם?", f"כן. {eS} כבר מוכן במאגר, ולכן הוא בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות."),
+        (f"אפשר לשיר את {eS} עם קול הזמר?", f"כן. מתחת לסרטון של {eS} יש כפתור לגרסה שבה הקול של {eA if len(A) < 24 else 'הזמר'} נשמע בשקט ברקע."),
     ]
+    links = "".join(f'<li><a href="{U_Z}{artists[a]}/">כל שירי {esc(a)}</a></li>' for a in mine)
+    more = (sec("ko-more", f"עוד קריוקי של {eA}" if len(A) < 28 else "עוד שירים של אותם זמרים", '<ul class="ko-list">' + "".join(li(x) for x in same) + "</ul>"
+                + (f'<ul class="ko-chips">{links}</ul>' if links else "")) if same else "")
     body = f"""<header class="k-hero ko-hero">
 <h1>קריוקי {eS} – {eA}</h1>
-<p class="sub">סרטון קריוקי מוכן של "{eS}": המוזיקה בלי הזמר, והמילים נצבעות על המסך בזמן השירה. בחינם, בלי הרשמה ובלי פרסומות.</p>
-<div class="actions">{btn("site_shir", Q, "🎤 לקבל את הקריוקי בטלגרם", "karaoke_song")}</div>
-<p class="ko-cap" data-ko-hint>בלחיצה שם השיר מועתק לבד. בבוט מדביקים ושולחים, והסרטון מגיע.</p>
+<p class="sub">המוזיקה בלי הזמר, והמילים נצבעות על המסך. בחינם, בלי הרשמה ובלי פרסומות.</p>
+<div class="actions">{btn("site_shir", Q, "🎤 לקבל את הקריוקי בטלגרם", "karaoke_song")}<button type="button" class="btn btn-ghost" data-share-tool="wa" data-text="קריוקי {eS} – {eA}, בחינם. מקבלים סרטון עם המילים בטלגרם:">לשלוח לחבר</button></div>
+<p class="ko-cap" data-ko-hint>בלחיצה שם השיר מועתק. בבוט מדביקים ושולחים.</p>
 {VIDEO_LINK}
 </header>
-{sec("ko-how", f"איך מקבלים את הקריוקי של {eS}", f'''<ol class="ko-steps">
-<li>לוחצים על הכפתור "לקבל את הקריוקי בטלגרם". שם השיר מועתק לבד, והבוט נפתח.</li>
-<li>לוחצים "התחל", מדביקים את שם השיר ושולחים. אפשר גם להקליד: {esc(Q)}.</li>
-<li>השיר כבר מוכן במאגר, אז הסרטון מגיע מיד. מגבירים ושרים.</li>
-</ol>
-<p>שיר מהמאגר לא נספר במכסה היומית, ואפשר לבקש אותו כמה פעמים שרוצים. בשבת הבוט נח, ומה שנשלח מחכה למוצאי שבת.</p>''')}
-{sec("ko-what", "מה מקבלים בסרטון", WHAT, "ko-sec ko-why")}
+{blocks}
 {sec("ko-about", f"על השיר {eS}", about)}
-{sec("ko-more", more_h, more)}
-{sec("ko-near", "עוד שירים מוכנים במאגר", '<ul class="ko-list">' + "".join(song_li(x, "site_shir") for x in near) + f'</ul><p><a href="{U_LIB}">לכל שירי הקריוקי במאגר</a></p>')}
-{sec("ko-erev", f"לשיר את {eS} בערב קריוקי", f'<p>מתכננים יום הולדת, מסיבה או ערב חברים? ב<a href="{U_K}erev/">מדריך לערב קריוקי</a> יש הסבר איך מכינים רשימת שירים מראש ואיך מחברים לטלוויזיה. שותפים במיזם מקבלים עד 6 שירים בסרטון אחד, ברצף.</p><p>רוצים להקליט את עצמכם שרים את "{eS}"? שומרים את הסרטון בטלפון ופותחים את <a href="/kelim/shir/ulpan/">אולפן ההקלטות</a>. גם הוא בחינם.</p>')}
+{more}
+{sec("ko-near", near_h, '<ul class="ko-list">' + "".join(li(x) for x in near) + "</ul>")}
+{sec("ko-how", f"איך מקבלים את {eS}", f'<p>בבוט שולחים: {esc(Q)}. <a href="{U_LIB}">כל המאגר</a> · <a href="{U_NEW}">שירים חדשים</a> · <a href="{U_K}">על הבוט</a></p>')}
 {faq_html(faq)}
-{sec("ko-ask", "לא מצאתם שיר? מבקשים אותו", ASK)}
-<section class="k-sec ko-end" aria-labelledby="ko-go">
-<h2 id="ko-go">מוכנים לשיר?</h2>
-<div class="actions" style="justify-content:center">{btn("site_shir", Q, "🎤 לקבל את הקריוקי בטלגרם", "karaoke_song")}<button type="button" class="btn btn-ghost" data-share-tool="wa" data-text="קריוקי {eS} – {eA}, בחינם. מקבלים סרטון עם המילים בטלגרם:">לשלוח לחבר</button></div>
-</section>
-{RIGHTS}"""
+{RIGHTS_SHORT}"""
     crumbs = [["השיר שלי", "/kelim/shir/"], ["קריוקי", U_K], ["שירי קריוקי", U_LIB], [S, None]]
     return write("shirim/" + s["slug"], meta_of(title, desc, f"קריוקי {S} – {A}, בחינם", crumbs, STYLE + faq_ld(faq), COPY_JS), body)
 
@@ -398,40 +514,50 @@ def artist_page(a, slug, songs, artists):
         when = date_txt(s["date"])
         with_ = f" ({esc(s['artist'])})" if s["artist"] != a else ""
         link = f' <a href="{U_LIB}{s["slug"]}/">לדף הקריוקי של {eS}</a>.' if s["page"] else ""
-        blocks.append(f'<h3>קריוקי {eS}</h3><p>"{eS}"{with_}: הקליפ המקורי נצפה ביוטיוב {views_txt(s["views"])} פעמים'
-                      + (f", ועלה ב{when}" if when else "") + f'. הקריוקי מוכן במאגר, עם המילים על המסך, בלי הזמר או עם הזמר בשקט ברקע.{link}</p>'
+        text = f'<p>{eS}{with_}: {views_txt(s["views"])} צפיות בקליפ המקורי' + (f", שעלה ב{when}" if when else "") + f".{link}</p>"
+        # שיר משותף: הפירוט המלא רק בדף של הזמר שמופיע ראשון בשם, כדי לא לשכפל בין שני דפי זמר
+        first = min((x for x in artists if has_artist(s, x)), key=lambda x: s["artist"].find(x))
+        if first != a:
+            text += f'<p>הנתונים המלאים על {eS} בדף של <a href="{U_Z}{artists[first]}/">{esc(first)}</a>.</p>'
+        elif s.get("facts"):
+            _, start, pace, gap, dense = sing_blocks(s, songs)
+            text += f"<p>{start} {pace}</p><p>{gap} {dense}</p>"
+        blocks.append(f'<h3>קריוקי {eS}</h3>{text}'
                       f'<p><a class="ko-get" href="{BOT}site_zamar" target="_blank" rel="noopener" data-mv="karaoke_artist_get" data-ko-copy="{esc(Q)}">🎤 לקבל את {eS} בבוט</a></p>')
-    others = "".join(f'<li><a href="{U_Z}{sl}/">קריוקי {esc(x)}</a></li>' for x, sl in artists.items() if x != a)
-    faq = [
-        (f"הקריוקי של {eA} בחינם?", f"כן. {n} השירים שברשימה נמצאים במאגר, ומקבלים אותם בחינם ובלי הגבלה. בלי הרשמה ובלי פרסומות. צריך רק טלגרם."),
-        (f"אילו שירים של {eA} יש בקריוקי?", f"כרגע יש במאגר {n} שירים: " + ", ".join(esc(s["song"]) for s in mine) + ". כל שיר אחר אפשר לבקש מהבוט, והוא מכין אותו בכמה דקות."),
-        (f"איך מקבלים שיר של {eA}?", "לוחצים על הכפתור שליד השיר. שם השיר מועתק לבד, והבוט נפתח בטלגרם. מדביקים, שולחים, והסרטון מגיע."),
-        (f"אפשר לשיר יחד עם הקול של {eA}?", 'כן. מתחת לכל סרטון יש כפתור "גרסה עם קול הזמר": אותו שיר, עם הזמר בשקט ברקע. זה עוזר להיכנס למנגינה, וזה בחינם.'),
-        (f"מה עושים אם השיר שאני רוצה של {eA} לא ברשימה?", "שולחים לבוט את שם השיר ושם הזמר, או קישור מיוטיוב. הבוט מכין סרטון קריוקי בכמה דקות. עד 5 שירים חדשים ביום בחינם."),
-        ("המילים בקריוקי מדויקות?", 'המילים של שירי המאגר נבדקו מראש. אם בכל זאת מצאתם מילה לא נכונה, לוחצים "תיקון מילים" מתחת לסרטון ומקבלים סרטון מתוקן.'),
-        ("אפשר לשיר כמה שירים ברצף?", "כן. מבקשים שיר אחרי שיר, וכל סרטון נשמר בשיחה. שותפים במיזם מקבלים גם עד 6 שירים בסרטון אחד, ברצף."),
+    known = [s for s in mine if s.get("facts")]
+    summary, faq = "", []
+    if len(known) >= 2:
+        slow, fast = min(known, key=lambda s: s["facts"]["pace"]), max(known, key=lambda s: s["facts"]["pace"])
+        intro, quick = max(known, key=lambda s: s["facts"]["start"]), min(known, key=lambda s: s["facts"]["start"])
+        avg = round(sum(s["facts"]["pace"] for s in known) / len(known))
+        total = round(sum(s["facts"]["dur"] or s["facts"]["end"] for s in known) / 60)
+        summary = sec("ko-sum", f"איזה שיר של {eA} לבחור",
+                      f'<p>להתחלה: {esc(slow["song"])}, הרגוע ביותר ({slow["facts"]["pace"]} מילים בדקה). לאתגר: {esc(fast["song"])}, עם {fast["facts"]["pace"]} מילים בדקה. '
+                      f'הממוצע של {eA} במאגר הוא {avg} מילים בדקת שירה, וכל השירים שמדדנו יחד נמשכים בערך {total} דקות.</p>'
+                      f'<p>רוצים לנשום לפני הכניסה? ב{esc(intro["song"])} מתחילים לשיר רק {entry(intro["facts"]["start"])}. רוצים לשיר מיד? ב{esc(quick["song"])} הכניסה כבר {entry(quick["facts"]["start"])}.</p>')
+        faq = [
+            (f"איזה שיר של {eA} הכי קל לקריוקי?", f"מבחינת קצב: {esc(slow['song'])}, עם {slow['facts']['pace']} מילים בדקת שירה. את הטווח הקולי לא מדדנו."),
+            (f"מה השיר המהיר ביותר של {eA} במאגר?", f"{esc(fast['song'])}: {fast['facts']['pace']} מילים בדקה, {fast['facts']['words']} מילים בשיר כולו."),
+            (f"באיזה שיר של {eA} יש פתיחה ארוכה?", f"ב{esc(intro['song'])}: {intro['facts']['start']} שניות של נגינה לפני המילה הראשונה."),
+        ]
+    faq += [
+        (f"אילו שירים של {eA} יש בקריוקי?", f"כרגע {n}: " + ", ".join(esc(s["song"]) for s in mine) + "."),
+        (f"הקריוקי של {eA} בחינם?", f"כן. {n} השירים של {eA} שבמאגר מגיעים בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות."),
+        (f"אפשר לשיר יחד עם הקול של {eA}?", f"כן. מתחת לכל סרטון של {eA} יש כפתור לגרסה עם קול הזמר בשקט ברקע."),
+        (f"ושיר של {eA} שלא ברשימה?", f"שולחים לבוט את שם השיר ואת השם {eA}, והוא מכין אותו בכמה דקות. עד 5 שירים חדשים ביום בחינם."),
     ]
+    others = "".join(f'<li><a href="{U_Z}{sl}/">קריוקי {esc(x)}</a></li>' for x, sl in list(artists.items())[:8] if x != a)
     body = f"""<header class="k-hero ko-hero">
 <h1>קריוקי {eA} – {n} שירים, בחינם</h1>
 <p class="sub">כל שירי {eA} שמוכנים במאגר הקריוקי: המוזיקה בלי הזמר, והמילים נצבעות על המסך. בחינם, בלי הרשמה ובלי פרסומות.</p>
 <div class="actions">{btn("site_zamar", None, "🎤 לפתוח את הבוט בטלגרם", "karaoke_artist")}</div>
 <p class="ko-cap" data-ko-hint>בוחרים שיר מהרשימה. בלחיצה שם השיר מועתק, ובבוט מדביקים ושולחים.</p>
 </header>
-{sec("ko-songs", f"שירי הקריוקי של {eA} במאגר", f"<p>אלה השירים של {eA} שכבר מוכנים. הם מסודרים לפי מספר הצפיות בקליפ המקורי ביוטיוב, מהנצפה ביותר.</p>" + "".join(blocks), "ko-sec ko-song")}
-{sec("ko-how", "איך מקבלים שיר", '''<ol class="ko-steps">
-<li>בוחרים שיר ולוחצים "לקבל בבוט". שם השיר מועתק לבד, והבוט נפתח בטלגרם.</li>
-<li>לוחצים "התחל", מדביקים את שם השיר ושולחים.</li>
-<li>השיר כבר מוכן במאגר, אז הסרטון מגיע מיד. מגבירים ושרים.</li>
-</ol>
-<p>שירים מהמאגר לא נספרים במכסה היומית. אפשר לבקש את כולם, אחד אחרי השני. בשבת הבוט נח, ומה שנשלח מחכה למוצאי שבת.</p>''')}
-{sec("ko-what", "מה מקבלים בכל סרטון", WHAT, "ko-sec ko-why")}
-{sec("ko-why2", f"למה לשיר את {eA} דווקא כאן", f'''<p>לחלק גדול מהשירים בעברית אין קריוקי ביוטיוב, וגם כשיש, זו בדרך כלל גרסה אחת: בלי הזמר בכלל. כשבנינו את המאגר חיפשנו שירים אהובים ונצפים שלא מצאנו להם קריוקי ביוטיוב, והכנו אותם מראש.</p>
-<p>כאן מקבלים כל שיר בשתי דרכים: בלי הזמר, למי שמכיר את השיר היטב, ועם הזמר בשקט ברקע, למי שרוצה עזרה. אין פרסומת שקוטעת את הפזמון, ואין צורך להירשם או להתקין אפליקציה.</p>''')}
-{sec("ko-ask", f"שיר של {eA} שלא ברשימה?", ASK)}
-{sec("ko-erev", f"ערב קריוקי עם שירי {eA}", f'<p>רוצים ערב שלם של שירי {eA}? מבקשים את השירים מראש, והם נשמרים בשיחה עם הבוט. בערב עצמו רק לוחצים על הסרטון הבא. שותפים במיזם מקבלים עד 6 שירים בסרטון אחד, עם "השיר הבא" בין שיר לשיר.</p><p>ב<a href="{U_K}erev/">מדריך לערב קריוקי</a> יש הסבר איך מחברים לטלוויזיה ומה מכינים מראש. ומי שרוצה להקליט את עצמו שר, פותח את <a href="/kelim/shir/ulpan/">אולפן ההקלטות</a>.</p>')}
+{summary}
+{sec("ko-songs", f"שירי הקריוקי של {eA} במאגר", "".join(blocks), "ko-sec ko-song")}
 {faq_html(faq)}
-{sec("ko-others", "קריוקי של זמרים נוספים", f'<ul class="ko-chips">{others}</ul><p><a href="{U_LIB}">לכל שירי הקריוקי במאגר</a> · <a href="{U_NEW}">קריוקי שירים חדשים</a> · <a href="{U_K}">על בוט הקריוקי</a></p>')}
-{RIGHTS}"""
+{sec("ko-others", f"עוד זמרים ליד {eA}", f'<ul class="ko-chips">{others}</ul><p><a href="{U_LIB}">כל המאגר</a> · <a href="{U_NEW}">שירים חדשים</a> · <a href="{U_K}">על הבוט</a> · <a href="{U_K}erev/">ערב קריוקי</a></p>')}
+{RIGHTS_SHORT}"""
     crumbs = [["השיר שלי", "/kelim/shir/"], ["קריוקי", U_K], ["שירי קריוקי", U_LIB], [a, None]]
     return write("zamar/" + slug, meta_of(title, desc, f"קריוקי {a} – {n} שירים בחינם", crumbs, STYLE + faq_ld(faq), COPY_JS), body)
 
