@@ -104,6 +104,7 @@ V = [
     ("9MNP7gxBov0", "hodaa-rishona-madrich-ofki", "money", ["/kelim/shiduchim/hodaa-rishona/"], []),
     ("tMeZulQOQIo", "kishur-wa-madrich-ofki", "computer", ["/kelim/tochen/kishur-wa/"], []),
     ("5mZsFs4sq90", "hakltat-sichot-madrich-ofki", "phone", ["/kelim/android/hakltat-sichot/"], []),
+    ("odZR-HaBu5E", "doch-maam-madrich-ofki", "money", ["/kelim/cheshbon/doch-maam/"], []),
     ("9JqVOkiPZV0", "promo-maam-tt", "money", ["/kelim/cheshbon/doch-maam/"], []),
     ("zCzAtQ6BOx0", "promo-mokshim-tt", "study", ["/kelim/chashiva/mokshim/"], ch((0, "שולה המוקשים בעברית"))),
     # 7.12.2026 (סבב 4): ארבעה שורטים לדפי כלים
