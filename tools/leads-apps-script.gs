@@ -453,6 +453,7 @@ function dailyNurtureRun_(dryRun) {
   try { first_ = first_.concat(parashaFeedback_(dryRun)); } catch (eF) { log('parashaFeedback: ' + eF); }
   if (!dryRun) {
     try { first_ = first_.concat(catchUp_()); } catch (eU) { log('catchUp: ' + eU); }
+    try { first_ = first_.concat(kursOnce_(false)); } catch (eK) { log('kursOnce: ' + eK); }
   }
   try { first_ = first_.concat(buyerNurture(dryRun)); } catch (eB) { log('buyerNurture: ' + eB); }
   var data = sh.getDataRange().getValues(), today = new Date(), blocked = removedEmails_(data);
@@ -996,6 +997,49 @@ function courseBlock_(slug, step) {
     '<b>רוצים שאלמד אתכם צעד-צעד?</b><br>קורס Claude המלא: 29 שיעורים, כולם מוכנים, 147 ₪ בתשלום חד-פעמי. בלי לדעת לתכנת, בקצב שלכם, בעברית פשוטה. המתנות כלולות, ויש החזר מלא תוך 14 יום.<br>' +
     gBtn(url, 'לפרטים על הקורס, 147 ₪') + '</div>';
 }
+// 7.12.2026: מייל מכירה חד-פעמי של קורס Claude לכל נרשמי המתנות. גילעד אישר את הנוסח והשליחה ב-7.12.
+var KURS_ONCE_ON = true;
+var KURS_ONCE_UNTIL = '2026-12-14';
+function kursOnceMail_(name) {
+  var url = CFG.SITE + '/matana/claude/shidrug/?utm_source=mail&utm_medium=once&utm_campaign=kurs_once';
+  var first = String(name || '').trim().split(/\s+/)[0], BR = '<br><br>';
+  return ['מחיר מייסדים: קורס Claude המלא ב-147 ₪',
+    'שלום' + (first ? ' ' + first : '') + ',' + BR +
+    'קיבלתם ממני מתנה, ועכשיו הצעד הבא: <b>לבנות בעצמכם עם Claude, בלי לדעת לתכנת.</b>' + BR +
+    'קורס Claude המלא: 29 שיעורים, כולם מוכנים, בעברית פשוטה ובקצב שלכם.<br>🎁 המתנות כלולות: 12 הבקשות, 10 הכלים, ערכת 30 הבקשות וקורס שיווק.' + BR +
+    '<b>147 ₪ בלבד</b>, מחיר מייסדים ל-30 הנרשמים הראשונים. אחר כך 247 ₪.' + BR +
+    gBtn(url, 'אני רוצה את הקורס ב-147 ₪') + BR +
+    'החזר מלא תוך 14 יום, בלי שאלות. אם זה לא בשבילכם, לא הפסדתם כלום.<br>התשלום קשה לכם כרגע? השיבו למייל ואשלח קופון אישי.' + BR + 'גילעד' + BR +
+    'נ.ב. משלמים פעם אחת, והקורס מגיע למייל מיד.'];
+}
+function kursOnce_(dryRun) {
+  if (!KURS_ONCE_ON && !dryRun) return [];
+  var now = new Date();
+  if (!dryRun && (isShabbatOrHoliday(now) || Utilities.formatDate(now, CFG.TZ, 'yyyy-MM-dd') > KURS_ONCE_UNTIL)) return [];
+  var props = PropertiesService.getScriptProperties();
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+  var blocked = removedEmails_(data), seen = {}, skip = {}, sent = [];
+  data.forEach(function (x) { if (/^קנה/.test(String(x[C['סטטוס']])) || x[C['סטטוס']] === 'לא רלוונטי') skip[String(x[C['מייל']]).toLowerCase()] = 1; });
+  for (var i = data.length - 1; i >= 1; i--) {
+    var r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
+    if (!isGift_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !em || seen[em] || blocked[em] || skip[em]) continue;
+    if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
+    seen[em] = 1;
+    if (props.getProperty('kurs-once:' + em)) continue;
+    if (dryRun) { sent.push(i + 1); continue; }
+    if (!takeSeries_()) break;
+    try {
+      var m = kursOnceMail_(r[C['שם']]);
+      var html = wrapGift(m[1], unsubLink(r[C['טוקן']]), 'claude');
+      giftSend(raw, m[0], html, 'claude');
+      props.setProperty('kurs-once:' + em, '1');
+      sent.push(i + 1);
+    } catch (err) { log('kursOnce, שורה ' + (i + 1) + ': ' + err); }
+  }
+  log((dryRun ? 'dry ' : '') + 'kursOnce: ' + sent.length);
+  return sent;
+}
+function kursOnceDry() { return kursOnce_(true); }
 // בלוק קבוע בתחתית כל מייל בסדרה (3.12.2026, בקשת גילעד): איך נולד המיזם + כפתור למילה טובה בווטסאפ
 function originBlock_(slug, short) {
   var praise = 'גילעד, קיבלתי את המיילים שלך ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש. אתה גיבור, ממשיכים איתך 💚';
