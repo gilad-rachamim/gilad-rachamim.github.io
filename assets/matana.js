@@ -43,6 +43,24 @@
       }
     } catch (e) {}
   }
+  // 7.12.2026: פרטי הקמפיין נשמרים לשבוע ועוברים לקישור התשלום ב-Payhip, כדי לדעת מאיזו מודעה הגיעה מכירה
+  var UT = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  function utms() {
+    var o = {};
+    try {
+      if (q.get('utm_campaign')) { UT.forEach(function (k) { if (q.get(k)) o[k] = q.get(k); }); localStorage.setItem('mt_utm', JSON.stringify({ u: o, ts: Date.now() })); return o; }
+      var s = JSON.parse(localStorage.getItem('mt_utm') || 'null');
+      if (s && Date.now() - s.ts < 6048e5) return s.u || {};
+    } catch (e) {}
+    return o;
+  }
+  var saved = utms();
+  // תנועה מקמפיין המכירות (kursm1) מגיעה בלי שהשאירה פרטים: הפתיח מותאם לה
+  if (q.get('utm_campaign') === 'kursm1') {
+    var kk = $('.mc-kicker'); if (kk) kk.textContent = 'בלי לדעת לתכנת, בקצב שלכם';
+    var pl = $('main .mt-pill'); if (pl) pl.textContent = '29 שיעורים, כולם מוכנים';
+  }
+
   var h1 = $('h1[data-h]');
   if (h1) { try { var m = JSON.parse(h1.getAttribute('data-h')), c = q.get('utm_content'); if (c && m[c]) { var fr = h1.querySelector('.free'); h1.textContent = m[c]; if (fr) { h1.insertBefore(document.createTextNode(' '), h1.firstChild); h1.insertBefore(fr, h1.firstChild); } } } catch (e) {} }
   var sb = $('.mt-sub[data-h]');
@@ -82,6 +100,7 @@
     if (s) ev('contact', 'save_' + s.getAttribute('data-save'));
     var c = e.target.closest && e.target.closest('a[data-co]');
     if (c) {
+      if (/^https:\/\/payhip\.com\//.test(c.href)) { try { var pu = new URL(c.href); UT.forEach(function (k) { if (saved[k]) pu.searchParams.set(k, saved[k]); }); c.href = pu.toString(); } catch (x) {} }
       var val = parseFloat(c.getAttribute('data-co')) || 0, nm = c.getAttribute('data-name') || '';
       fb('InitiateCheckout', { value: val, currency: 'ILS', content_name: nm });
       try { localStorage.setItem('mt_co', JSON.stringify({ price: val, name: nm, ts: Date.now() })); } catch (e) {}
