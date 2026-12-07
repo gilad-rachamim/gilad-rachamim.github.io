@@ -116,6 +116,7 @@ V = [
     ("K9UYMcDEQPg", "bar-mitzva-invitation-short-v3", "money", ["/kelim/eruim/hazmana/bar-mitzva/"], ch((0, "הזמנה לבר מצווה"), (7, "שם החוגג וההורים"), (12, "תאריך, שעה ומקום"), (17, "בוחרים עיצוב"), (22, "שולחים בווטסאפ"))),
     ("22A1cFoXiTI", "bar-mitzva-calc-short-v3", "kodesh", ["/kodesh/taarichim/"], ch((0, "מחשבון בר מצווה"), (6, "מקלידים תאריך לידה"), (13, "בוחרים בן או בת"), (23, "מוסיפים ליומן ושולחים"))),
     ("kLLfThyUpJg", "tamlul-whatsapp-short-v3", "phone", ["/kelim/tamlul/whatsapp/"], ch((0, "תמלול הודעות קוליות"), (6, "בוחרים את ההודעה"), (12, "הכלי מתמלל"), (15, "קוראים, מעתיקים ושולחים"))),
+    ("d2bkUdY48pE", "karaoke-bot-madrich-ofki", "phone", ["/kelim/shir/karaoke/"], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
