@@ -22,6 +22,51 @@
   }
   function prog(p) { var b = $('ul-prog'); b.hidden = p == null; if (p != null) b.firstElementChild.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%'; }
 
+  // ---------- הגעה מבוט הקריוקי: השיר כבר בקישור (#song=…), ובתוך טלגרם (Mini App) ----------
+  var HUB = 'https://gilad-hub.gilad4049.workers.dev';
+  var HASH = window.__ulHash != null ? window.__ulHash : location.hash; // נשמר בראש הדף, לפני שהמעקב רואה את הכתובת
+  function hparam(k) { var m = new RegExp('[#&]' + k + '=([^&]*)').exec(HASH || ''); if (!m) return ''; try { return decodeURIComponent(m[1]); } catch (e) { return ''; } }
+  var SONG = /^[\w-]{10,400}\.[0-9a-f]{24}$/.test(hparam('song')) ? hparam('song') : '';
+  var TGDATA = hparam('tgWebAppData'), TG = !!TGDATA, kept = {};
+  function tgSetup() {
+    document.documentElement.classList.add('ul-tg');
+    var s = document.createElement('script'); s.src = 'https://telegram.org/js/telegram-web-app.js';
+    s.onload = function () { var w = window.Telegram && window.Telegram.WebApp; if (!w) return; try { w.ready(); w.expand(); if (w.disableVerticalSwipes) w.disableVerticalSwipes(); } catch (e) {} };
+    document.head.appendChild(s);
+    // בטלגרם באנדרואיד כל פתיחה של המיקרופון שואלת שוב, אז משאירים אותו פתוח עד שיוצאים
+    document.addEventListener('visibilitychange', function () { if (document.hidden && !rec) dropMic(); });
+  }
+  function dropMic() { Object.keys(kept).forEach(function (k) { kept[k].getTracks().forEach(function (t) { t.stop(); }); }); kept = {}; }
+  function loadBot() {
+    var name = (hparam('n') || 'שיר מבוט הקריוקי').slice(0, 60);
+    document.documentElement.classList.add('ul-frombot');
+    $('ul-mname').textContent = 'טוען את השיר…'; msg('טוען את השיר מבוט הקריוקי…'); busy = true;
+    return fetch(HUB + '/kf/wa/' + SONG).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+      busy = false; st.words = ''; st.wordsOf = null; $('ul-words').value = '';
+      return loadFile(new File([b], name + '.mp4', { type: 'video/mp4' })).then(function () {
+        if (!music) throw new Error('decode');
+        st.bot = SONG; save(); used('music_bot');
+        msg('השיר מוכן. שמים אוזניות ולוחצים ⏺ להקליט.');
+        try { $('ul-s2').scrollIntoView({ block: 'start' }); } catch (e) {}
+      });
+    }).catch(function () {
+      busy = false; document.documentElement.classList.remove('ul-frombot'); $('ul-mname').textContent = '';
+      msg('לא הצלחתי לטעון את השיר מהבוט. לוחצים שוב על הכפתור בטלגרם, או בוחרים כאן את הסרטון מהטלפון.');
+    });
+  }
+  // בתוך טלגרם אי אפשר להוריד קובץ: השיר המוכן נשלח לצ'אט עם הבוט, ורק כשלוחצים
+  function offerTg(blob) {
+    var url = URL.createObjectURL(blob);
+    msg('השיר מוכן! שומעים, ושולחים אותו לצ\'אט.');
+    $('ul-file-out').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start"><button class="btn btn-gold" type="button" id="ul-tgsend">📩 לשלוח את השיר אליי בטלגרם</button></div><p class="hint">רק בלחיצה הזאת השיר המוכן עובר לטלגרם שלכם.</p>';
+    $('ul-tgsend').onclick = function () {
+      var b = this; b.disabled = true; b.textContent = 'שולח…'; used('tg_send');
+      fetch(HUB + '/kf/studio-send', { method: 'POST', headers: { 'Content-Type': 'audio/mpeg', 'X-Tg-Init': TGDATA, 'X-Song': encodeURIComponent(music && music.name || '') }, body: blob })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); b.textContent = '✓ נשלח לצ\'אט עם הבוט'; msg('השיר מחכה לכם בצ\'אט.'); })
+        .catch(function () { b.disabled = false; b.textContent = '📩 לנסות לשלוח שוב'; msg('השליחה לא הצליחה. בודקים אינטרנט ומנסים שוב.'); });
+    };
+  }
+
   // ---------- שמירה בטלפון (IndexedDB) ----------
   var dbp = null;
   function idb() { if (!dbp) dbp = new Promise(function (res, rej) { var r = indexedDB.open('ulpan', 1); r.onupgradeneeded = function () { r.result.createObjectStore('kv'); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; }); return dbp; }
@@ -76,7 +121,7 @@
       for (var ch = 0; ch < c.ch.length; ch++) { var s = c.ch[ch], d = buf.getChannelData(ch), m = s.length - 1; for (var i = 0; i < n; i++) { var p = i * k, q = p | 0, f = p - q; d[i] = q < m ? (s[q] * (1 - f) + s[q + 1] * f) / 32768 : s[m] / 32768; } }
       return buf;
     }).then(function (buf) {
-      if (!keep) dropTakes();
+      if (!keep) { st.bot = ''; dropTakes(); }
       if (!st.words || st.wordsOf !== song.id) { st.words = S.sung(song).map(function (p) { return p.lines.join('\n'); }).join('\n\n'); st.wordsOf = song.id; $('ul-words').value = st.words; showWords(); }
       var mm = M.music(song), tn = M.tonic(mm), pcs = M.scale(mm).map(function (x) { return ((tn + x) % 12 + 12) % 12; });
       // המנגינה הידועה: [התחלה, אורך, תו, שורה] לכל הברה. לפיה האולפן מיישר ומתקן, לא רק לפי הסולם
@@ -94,7 +139,7 @@
     return file.arrayBuffer().then(decode).then(function (buf) {
       if (buf.duration > 600) throw new Error('long');
       if (buf.duration < 3) throw new Error('short');
-      if (!keep) { dropTakes(); dbPut('music', { blob: file, name: file.name }); }
+      if (!keep) { st.bot = ''; dropTakes(); dbPut('music', { blob: file, name: file.name }); }
       return setMusic(buf, file.name.replace(/\.[a-z0-9]{2,5}$/i, ''), 'file').then(function (r) { vidSet(file); return r; });
     }).then(function () { busy = false; msg(''); used('music_file'); }, function (e) {
       busy = false; var m = e && e.message;
@@ -248,7 +293,7 @@
         peak: function () { var p = peak; peak = 0; return p; },
         stop: function () {
           return new Promise(function (res) {
-            function fin(r) { try { src.disconnect(); node.disconnect(); mute.disconnect(); } catch (e) {} stream.getTracks().forEach(function (t) { t.stop(); }); res(r); }
+            function fin(r) { try { src.disconnect(); node.disconnect(); mute.disconnect(); } catch (e) {} if (!TG) stream.getTracks().forEach(function (t) { t.stop(); }); res(r); }
             if (node._sp) { node.onaudioprocess = null; fin(join()); } else { done = fin; node.port.postMessage('stop'); setTimeout(function () { if (done) { done = null; fin(join()); } }, 800); }
           });
         }
@@ -287,7 +332,9 @@
   function refreshMics() { return scanMics().then(showMics, function () { return null; }); }
   function openMic(id) {
     var a = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }; if (id) a.deviceId = { exact: id };
-    return navigator.mediaDevices.getUserMedia({ audio: a });
+    var k = id || '-', old = kept[k];
+    if (old && old.getAudioTracks().some(function (t) { return t.readyState === 'live'; })) return Promise.resolve(old);
+    return navigator.mediaDevices.getUserMedia({ audio: a }).then(function (s) { if (TG) kept[k] = s; return s; });
   }
   function getMic() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(new Error('nomic'));
@@ -471,6 +518,7 @@
     try { var r = indexedDB.open('shir', 1); r.onupgradeneeded = function () { r.result.createObjectStore('rec'); }; r.onsuccess = function () { try { r.result.transaction('rec', 'readwrite').objectStore('rec').put({ blob: blob, kind: 'voice', dur: dur, at: Date.now() }, 'mix:' + id); $('ul-clip').hidden = false; } catch (e) {} }; } catch (e) {}
   }
   function offer(blob, name) {
+    if (TG) { offerTg(blob); return; }
     var url = URL.createObjectURL(blob), file = null; try { file = new File([blob], name, { type: 'audio/mpeg' }); } catch (e) {}
     var can = file && navigator.canShare && navigator.canShare({ files: [file] });
     $('ul-file-out').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" href="' + url + '" download="' + esc(name) + '" id="ul-dl">⬇ להוריד MP3</a>' + (can ? '<button class="btn btn-line btn-sm" type="button" id="ul-share">לשתף</button>' : '') + '</div>';
@@ -502,7 +550,7 @@
   }
   function chipGroup(id, key, num, after) { $(id).onclick = function (e) { var b = e.target.closest('[data-v]'); if (!b || busy) return; var v = b.getAttribute('data-v'); st.set[key] = num ? +v : v; chips(); save(); used(key); if (after) after(); }; }
   function init() {
-    try { var o = JSON.parse(localStorage.getItem(LS) || 'null'); if (o && o.set) { for (var k in o.set) st.set[k] = o.set[k]; st.cal = o.cal || {}; st.words = o.words || ''; st.wordsOf = o.wordsOf; st.src = o.src || null; st.takes = o.takes || []; } } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem(LS) || 'null'); if (o && o.set) { for (var k in o.set) st.set[k] = o.set[k]; st.cal = o.cal || {}; st.words = o.words || ''; st.wordsOf = o.wordsOf; st.src = o.src || null; st.takes = o.takes || []; st.bot = o.bot || ''; } } catch (e) {}
     ctx(); drawSongs(); $('ul-words').value = st.words; $('ul-off').value = st.set.off; $('ul-bal').value = st.set.bal; chips(); showWords();
     chipGroup('ul-phones', 'phones', 1);
     chipGroup('ul-noise', 'noise', 1, reclean);
@@ -550,6 +598,13 @@
     window.addEventListener('resize', draw);
     refreshMics(); // אם כבר אישרו מיקרופון בעבר, יודעים מיד אילו אוזניות מחוברות
     try { navigator.mediaDevices.addEventListener('devicechange', function () { if (!rec) refreshMics(); }); } catch (e) {}
+    var more = $('ul-other'); if (more) more.onclick = function () { document.documentElement.classList.remove('ul-frombot'); draw(); };
+    if (TG) tgSetup();
+    // שיר שהגיע מהבוט קודם למה שנשמר בטלפון; אותו שיר שוב = ממשיכים עם ההקלטות
+    if (SONG && st.bot !== SONG) {
+      var old = st.takes || [];
+      if (!old.length || window.confirm('לפתוח את השיר החדש? ההקלטות של השיר הקודם יימחקו.')) { old.forEach(function (t) { dbDel('take:' + t.id); }); st.takes = []; loadBot(); return; }
+    } else if (SONG) document.documentElement.classList.add('ul-frombot');
     restore();
   }
   // פותחים מאיפה שהפסקנו: המוזיקה וההקלטות נשמרות בטלפון
