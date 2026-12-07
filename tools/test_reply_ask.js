@@ -23,7 +23,7 @@ assert.notStrictEqual(last().replyTo, 'gilad@hakelim.com');
 
 assert(ctx.dailyMail_('sheelot', 'D1', 'x', false, true)[1].includes('רוצים עוד מתנה?'));
 assert(!ctx.dailyMail_('sheelot', 'D1', 'x', false, false)[1].includes('רוצים עוד מתנה?'));
-assert.strictEqual(ctx.dailyMail_('sheelot', 'D5', 'x', false, true), null);
+assert.strictEqual(ctx.dailyMail_('sheelot', 'D5', 'x', false, true)[0], ctx.dailyMail_('kelim', 'D5', 'x', false, true)[0]);  // מ-D5 הסדרה של kelim
 
 ctx.sendSheelotGift_('x', 'a@x.test', 't', 'לא');
 assert(last().htmlBody.includes('רוצים עוד מתנה?'));

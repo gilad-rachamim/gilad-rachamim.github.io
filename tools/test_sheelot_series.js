@@ -1,7 +1,8 @@
 // בדיקה יבשה לסדרת "30 שאלות לפגישה ראשונה" (slug sheelot) ב-tools/leads-apps-script.gs. בלי רשת ובלי מיילים.
 // הרצה: node tools/test_sheelot_series.js
 const assert = require('assert');
-const { load } = require('./parasha_erka/test_parasha_gs.js');
+const { load: loadAll } = require('./parasha_erka/test_parasha_gs.js');
+const load = () => { const t = loadAll(); t.ctx.KURS_ONCE_ON = false; return t; };   // המייל החד-פעמי של הקורס (7.12) לא נבדק כאן
 const SRC = 'מתנה: sheelot';
 const tests = [], test = (n, f) => tests.push([n, f]);
 const day = (d, h = 10) => `2026-12-${String(d).padStart(2, '0')}T${String(h).padStart(2, '0')}:00:00+02:00`;
@@ -16,6 +17,16 @@ const common = (m, n) => {
   assert(!/^פרסומת/.test(m.subject), 'no ad label');
   assert(!/(^|[ >"])ה?רב([ <.,])|סגולה/.test(m.htmlBody.replace(/https?:\/\/\S+/g, '')), 'no forbidden words');
   assert(m.htmlBody.indexOf(JOIN(n)) < m.htmlBody.indexOf('?u='), 'join before footer');
+  extras(m, n, '');
+};
+const shareUrl = (m) => { const x = m.htmlBody.match(/href="https:\/\/wa\.me\/\?text=([^"]+)"/); assert(x, 'share button'); return decodeURIComponent(x[1]).split('\n')[1]; };
+const extras = (m, n, code) => {
+  assert(m.htmlBody.includes('להעביר לחבר/ה בווטסאפ'), 'share label');
+  assert.strictEqual(shareUrl(m), `https://hakelim.com/kelim/shiduchim/?utm_source=whatsapp&utm_medium=nirshamim&utm_campaign=mail_m${n}` + (code ? '&h=' + code : ''));
+  assert(m.htmlBody.includes('כל שותף במיזם, בכל סכום, מקבל ממני מתנה שווה'), 'partner line');
+  assert(m.htmlBody.includes(`https://hakelim.com/kelim/shutafim/?utm_source=mail&utm_medium=series&utm_campaign=sheelot_m${n}"`), 'partner link');
+  assert(m.htmlBody.includes(encodeURIComponent('שותף 💚 הצטרפתי כשותף במיזם הכלים (#shutaf-kesher)')), 'partner wa');
+  assert(m.htmlBody.includes('מיזם חסד, בלי כוונת רווח'), 'chesed');
 };
 
 test('מייל מיידי: נושא, פתיחה, כפתור עם utm לפני העוגן, בלוק הצטרפות והסרה', () => {
@@ -36,22 +47,50 @@ test('ליד בלי מייל (טלפון בלבד): נשמר בלי שגיאה �
   assert.strictEqual(t.cell(2, 'מקור'), SRC);
 });
 
-test('סדרה: 4 מיילים בארבעה ימים, אחר כך נגמר בלי שגיאה ובלי "dailyMail חסר"', () => {
+test('סדרה: 4 מיילים משלה, ואז D5-D14 מסדרת kelim, ונגמרת ב-14 בלי "dailyMail חסר"', () => {
   const t = load(); t.at(day(7)); t.post('a@x.test', { 'מקור': SRC }); t.clear();
-  const subj = [];
-  [8, 9, 10, 14, 15, 16].forEach((d, i) => {
-    t.at(day(d)); t.ctx.dailyNurture();
-    if (i < 4) { assert.strictEqual(t.sent().length, i + 1, 'day ' + d); }
-  });
-  assert.strictEqual(t.sent().length, 4, 'exactly 4 series mails');
-  t.sent().forEach((m, i) => { common(m, i + 1); subj.push(m.subject); });
-  assert.deepStrictEqual(subj, ['מתנה נוספת: כרטיס שידוכים מעוצב', 'מה כותבים בהודעה הראשונה? 3 נוסחים מוכנים', 'תמונה טובה לכרטיס, ישר מהטלפון', 'מהפגישה הראשונה ועד החופה: ליווי בחינם']);
+  [8, 9, 10, 14].forEach((d, i) => { t.at(day(d)); t.ctx.dailyNurture(); assert.strictEqual(t.sent().length, i + 1, 'day ' + d); });
+  t.sent().forEach((m, i) => common(m, i + 1));
+  assert.deepStrictEqual(t.sent().map((m) => m.subject), ['מתנה נוספת: כרטיס שידוכים מעוצב', 'מה כותבים בהודעה הראשונה? 3 נוסחים מוכנים', 'תמונה טובה לכרטיס, ישר מהטלפון', 'מהפגישה הראשונה ועד החופה: ליווי בחינם']);
+  const hk = 'https://hakelim.com/kelim/shiduchim/hakdasha/?utm_source=mail&utm_medium=series&utm_campaign=sheelot_m3';
+  assert.deepStrictEqual(t.sent().map((m) => m.htmlBody.includes(hk)), [false, false, true, false]);
+  assert(t.sent()[2].htmlBody.includes('אפשר להקדיש יום לזיווג של חבר/ה, בן או בת'));
   assert(t.sent()[2].htmlBody.includes('התמונה נשארת אצלכם במכשיר'));
+  assert(!t.sent()[3].htmlBody.includes('המייל האחרון'), 'm4 is no longer the last');
+  assert(t.sent()[3].htmlBody.includes('מכאן יגיעו אליכם כלים שימושיים מהמיזם'));
   assert.strictEqual(t.cell(2, 'שלב בסדרה'), 'D4');
+  assert.notStrictEqual(t.cell(2, 'מייל הבא'), '');
+  assert.strictEqual(t.ctx.seriesLen_('sheelot'), 14);
+  for (let i = 5; i <= 14; i++) {
+    const a = t.ctx.dailyMail_('sheelot', 'D' + i, 'x'), b = t.ctx.dailyMail_('kelim', 'D' + i, 'x');
+    assert(a && a[0] === b[0] && a[1] === b[1], 'D' + i);
+    assert(!/10 הכלים|עשרת הכלים/.test(a[1]), 'no kelim gift assumption D' + i);
+  }
+  t.clear();
+  for (let d = 15; d <= 31; d++) { t.at(day(d)); t.ctx.dailyNurture(); }
+  assert.strictEqual(t.sent().length, 10, 'D5-D14');
+  t.sent().forEach((m) => assert(m.htmlBody.includes('?u='), 'unsubscribe'));
+  assert.strictEqual(t.cell(2, 'שלב בסדרה'), 'D14');
   assert.strictEqual(t.cell(2, 'מייל הבא'), '');
   assert(!/dailyMail חסר/.test(t.log()), t.log());
-  assert.deepStrictEqual(Array.from(t.ctx.giftSeries_(true)), []);   // שלב 5: אין מועמדים
-  assert.strictEqual(t.ctx.dailyMail_('sheelot', 'D5', 'x'), null);
+  assert.deepStrictEqual(Array.from(t.ctx.giftSeries_(true)), []);
+});
+
+test('קוד הזמנה: נשמר בהערות, מופיע במייל המתנה השנייה ובקישורי השיתוף של הסדרה; קוד לא תקין נדחה', () => {
+  const t = load(); t.at(day(7));
+  t.post('i@x.test', { 'מקור': SRC }); t.clear();
+  t.ctx.doPost({ parameter: { 'email': 'i@x.test', 'מקור': KS, 'מגדר': 'm', 'קוד': 'AbC123xyz789', 'הזמנה': 'abc2345' } });
+  const m = t.sent()[0];
+  extras(m, 'kit', 'abc2345');
+  assert(t.cell(3, 'הערות').includes('קוד הזמנה: abc2345'), 'stored');
+  t.clear(); t.at(day(8)); t.ctx.dailyNurture();
+  extras(t.sent()[0], 1, 'abc2345');
+  t.clear();
+  ['ab', 'abc 2345', '<script>', 'a'.repeat(13)].forEach((bad, i) => {
+    t.ctx.doPost({ parameter: { 'email': `z${i}@x.test`, 'מקור': KS, 'הזמנה': bad } });
+  });
+  t.sent().forEach((x) => extras(x, 'kit', ''));
+  assert.strictEqual((JSON.stringify(t.world.sheets).match(/קוד הזמנה:/g) || []).length, 1);
 });
 
 test('דף קיים (kelim): שלבים 1 ו-14 כמו קודם, והסדרה נגמרת ב-14', () => {
