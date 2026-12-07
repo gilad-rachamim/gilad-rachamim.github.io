@@ -107,6 +107,10 @@ V = [
     ("odZR-HaBu5E", "doch-maam-madrich-ofki", "money", ["/kelim/cheshbon/doch-maam/"], []),
     ("9JqVOkiPZV0", "promo-maam-tt", "money", ["/kelim/cheshbon/doch-maam/"], []),
     ("zCzAtQ6BOx0", "promo-mokshim-tt", "study", ["/kelim/chashiva/mokshim/"], ch((0, "שולה המוקשים בעברית"))),
+    # 7.12.2026: מדריך רוחב לסריקת מסמכים באייפון
+    ("zp5JUj5m1EM", "sricat-mismachim-madrich-ofki", "phone", ["/kelim/iphone/sricat-mismachim/"], []),
+    # שורט מתוזמן שהפך לציבורי (נדרש כדי שהסנכרון ירוץ)
+    ("9dgB-fP-my8", "promo-kishurwa-tt", "computer", ["/kelim/tochen/kishur-wa/"], []),
     # 7.12.2026 (סבב 4): ארבעה שורטים לדפי כלים
     ("mwsE4eZ6mXY", "kartis-short-v3", "kodesh", ["/kodesh/kartis/"], ch((0, "כרטיס ביקור דיגיטלי"), (7, "ממלאים שם, תפקיד וטלפון"), (13, "הכרטיס נבנה מיד"), (19, "קישור קצר להעתקה ולשליחה"))),
     ("K9UYMcDEQPg", "bar-mitzva-invitation-short-v3", "money", ["/kelim/eruim/hazmana/bar-mitzva/"], ch((0, "הזמנה לבר מצווה"), (7, "שם החוגג וההורים"), (12, "תאריך, שעה ומקום"), (17, "בוחרים עיצוב"), (22, "שולחים בווטסאפ"))),
