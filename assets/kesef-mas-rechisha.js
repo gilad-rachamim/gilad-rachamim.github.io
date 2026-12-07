@@ -1,6 +1,6 @@
 /* מחשבון מס רכישה - הערכה בלבד. הכול מחושב בדפדפן, שום נתון לא נשלח.
    מקור: מדריך לרוכש זכות במקרקעין 2026 של רשות המסים (מהדורה 18, מעודכן ל-16.1.2026), עמ' 50-52 ו-61-62.
-   עדכון = החלפת הטבלאות הבאות. מדרגות דירה יחידה ודירה נוספת מוקפאות עד 15.1.2028 (דירה נוספת 8%/10% - הוראת שעה, ראו הערה בדף). */
+   עדכון = החלפת הטבלאות הבאות. הסכומים מוקפאים עד 15.1.2028. דירה נוספת 8%/10% - הוראת שעה בתוקף עד 10.2.2027, לבדוק לפני התאריך. */
 (function (root) {
   var TOP = 6055070, MID = 20183565;
   var T = {
@@ -37,6 +37,8 @@
   function num(i) { var v = parseFloat(String($(i).value).replace(/[,\s₪]/g, '')); return isFinite(v) && v > 0 ? v : 0; }
   function sh(v, d) { return '₪' + (Math.round(v * 100) / 100).toLocaleString('he-IL', { minimumFractionDigits: d ? 2 : 0, maximumFractionDigits: 2 }); }
   function pct(v) { return (Math.round(v * 10000) / 100).toLocaleString('he-IL') + '%'; }
+  var EXPIRED = Date.now() >= new Date(2027, 1, 11).getTime();
+  if (EXPIRED) $('mr-add').textContent = 'שימו לב: השיעורים לדירה נוספת כאן היו בתוקף עד 10.2.2027. לפני שמסתמכים על התוצאה בדקו באתר רשות המסים מה חל היום.';
   var KEY = 'kelim_mas_rechisha', type = 'single', summary = '', sent = {};
   function used(a) { if (sent[a]) return; sent[a] = 1; if (root.toolUsed) root.toolUsed('kesef_mas_rechisha', { action: a }); }
   function pressed(attr, v) {
@@ -64,7 +66,7 @@
       c.forEach(function (s, n) { var el = doc.createElement(n ? 'td' : 'th'); if (!n) el.setAttribute('scope', 'row'); el.textContent = s; tr.appendChild(el); });
       body.appendChild(tr);
     });
-    summary = 'מס רכישה (' + LABEL[type] + ', הערכה): שווי ' + sh(v) + ', מס ' + sh(r.tax, r.tax % 1 !== 0) + ' (' + pct(r.rate) + ').';
+    summary = 'מס רכישה (' + LABEL[type] + ', הערכה): שווי ' + sh(v) + ', מס ' + sh(r.tax, r.tax % 1 !== 0) + ' (' + pct(r.rate) + ').' + (type === 'additional' ? ' שיעורי דירה נוספת בתוקף עד 10.2.2027.' : '');
     try { root.localStorage.setItem(KEY, JSON.stringify({ v: $('mr-value').value, t: type })); } catch (e) {}
     used('calc');
   }
