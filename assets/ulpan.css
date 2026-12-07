@@ -53,3 +53,12 @@ body.ul-recording .ul-wave{border-color:#d8493a}
 body.ul-recording .ul-vidw{border-color:#d8493a;box-shadow:0 0 0 2px rgba(216,73,58,.35)}
 .ul-stage.ul-mini{min-height:0;padding:0;border:0;background:none}
 .ul-part b{color:var(--gold)}
+
+/* מדרגות השותפות (7.12.2026) */
+.ul-tiers{list-style:none;padding:0;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:.8rem 0}
+.ul-tiers li{display:flex;flex-direction:column;gap:.5rem;padding:.9rem;border:1px solid var(--gold-soft);border-radius:14px}
+.ul-tiers b{font-size:1.4rem;color:var(--gold)}
+.ul-tiers span{flex:1}
+.ul-tiers .btn,.ul-partners .btn{min-height:44px;white-space:normal}
+.ul-gift{margin:1.1rem 0;padding:1rem 1.1rem;border:2px solid var(--gold);border-radius:16px}
+.ul-gift p{margin:.4rem 0}
