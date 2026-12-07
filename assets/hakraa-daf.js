@@ -273,6 +273,7 @@
         var r = await fetch(API + '/tts', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: seg.t, voice: 'm', src: 'daf', pub: pub }) });
         j = await r.json();
       } catch (e) { j = { error: 'net' }; }
+      if (j && j.error && / 402$/.test(j.why || '')) throw new Error('quota');   // נגמר הקרדיט – עוברים מיד לקול המכשיר
       if (j && j.error) { if ((j.error === 'busy' || j.error === 'net') && !tries) { await wait(4000); continue; } throw new Error(j.error); }
       var parts = (j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [], a = null;
       for (var p = 0; p < parts.length; p++) if (parts[p].inlineData && parts[p].inlineData.data) a = parts[p].inlineData;
