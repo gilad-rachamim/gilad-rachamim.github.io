@@ -19,7 +19,7 @@
   acts.pickdoc = function (_, el) { ui.doctorId = el.value; C.render(); };
   var noDoc = '<p class="tr-mute">קודם מוסיפים רופא בלשונית "הרופאים".</p>';
   function list(items) { return '<ul>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
-  function change(m) { return m.dir === 'few' ? M.ARROW.few : M.ARROW[m.dir] + (m.a !== null && m.b !== null ? ' (' + m.a + ' ← ' + m.b + ')' : ''); }
+  function change(m) { return M.changeText(m); }
 
   // ========== 6. הדף לפגישה (למטופל) ==========
   views.visit = function () {
@@ -108,7 +108,7 @@
   // ========== 7. הדף למטפל ==========
   function sheetHtml(x) {
     var h = '<div class="tr-doc"><header><h2>' + esc(x.name || 'מטופל/ת') + (x.age ? ' · גיל ' + esc(x.age) : '') + '</h2><p>' + M.he(x.date) + (x.since ? ' · מאז הביקור ב-' + M.he(x.since) : ' · חודש אחרון') + (x.doctor ? ' · אל ' + esc(x.doctor) : '') + (x.allergies ? ' · <b>אלרגיות: ' + esc(x.allergies) + '</b>' : '') + '</p></header>';
-    h += '<p class="tr-overall d-' + x.overall + '">מצב כללי לפי דיווח המטופל: <b>' + M.ARROW[x.overall] + '</b></p>';
+    h += '<p class="tr-overall">המדדים לפי דיווח המטופל: <b>' + M.tallyText(x.metrics) + '</b></p>';
     if (x.top.length) h += '<section class="tr-top"><h3>מה חשוב לי להעלות</h3><ol>' + x.top.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></section>';
     if (x.kind === 'talk') return h + talkSheet(x);
     h += '<section><h3>מגמות (0–10)</h3>' + graphs(x) + (x.marks.length ? '<p class="tr-small">קו אנכי בגרף = שינוי תרופה: ' + x.marks.map(function (k) { return M.he(M.fromNum(x.from + k[0])) + ' ' + esc(k[1]); }).join(' · ') + '</p>' : '') + '</section>';
@@ -134,7 +134,7 @@
     return h + '<p class="tr-small">' + esc(M.medNoteText(x.medNote)) + '</p>' + foot(x);
   }
   TR.shortText = function (x) {
-    var t = ['סיכום לפגישה – ' + (x.name || '') + ' · ' + M.he(x.date), 'מצב כללי: ' + M.ARROW[x.overall]];
+    var t = ['סיכום לפגישה – ' + (x.name || '') + ' · ' + M.he(x.date), 'המדדים: ' + M.tallyText(x.metrics)];
     if (x.top.length) t.push('', 'חשוב לי להעלות:', x.top.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n'));
     var ms = x.metrics.filter(function (m) { return m.dir !== 'few'; });
     if (ms.length) t.push('', ms.map(function (m) { return m.n + ': ' + change(m); }).join('\n'));
@@ -160,12 +160,12 @@
   acts.room = function () { C.used('room'); C.sheet('לרופא', sheetHtml(M.summary(S(), ui.doctorId, C.today())), 'tr-full'); };
   acts.wa_short = function () { C.used('wa'); C.wa(TR.shortText(TR.x)); };
   acts.link = function () {
-    var x = M.summary(S(), ui.doctorId, C.today()), code = DB.code6();
+    var x = M.summary(S(), ui.doctorId, C.today()), code = DB.linkCode();
     DB.seal(x, code).then(function (blob) {
-      TR.link = PAGE + '#d=' + blob; TR.code = code;
+      TR.link = PAGE + '#d=' + blob; TR.code = DB.showCode(code);
       try { var sent = JSON.parse(localStorage.getItem('tr-sent') || '[]'); sent.unshift({ code: code, at: C.today(), doctorId: x.doctorId }); localStorage.setItem('tr-sent', JSON.stringify(sent.slice(0, 10))); } catch (e) {}
       C.used('link');
-      C.sheet('קישור מוצפן לרופא', '<p>הקוד לפתיחה: <b class="tr-code" dir="ltr">' + code + '</b></p><p class="tr-mute">את הקוד מוסרים לרופא בנפרד (בעל פה או בהודעה אחרת). רק התקציר שבדף נמצא בקישור, והוא לא נשמר באף שרת. מי שמחזיק גם את הקישור וגם את הקוד יכול לקרוא – שולחים רק למטפל.</p><div class="tr-row">' + btn('link_copy', 'להעתיק את הקישור', '', 'tr-main') + btn('link_wa', 'לשלוח בווטסאפ') + btn('code_copy', 'להעתיק את הקוד') + '</div>');
+      C.sheet('קישור מוצפן לרופא', '<p>הקוד לפתיחה: <b class="tr-code" dir="ltr">' + TR.code + '</b></p><p class="tr-mute">את הקוד מוסרים לרופא בנפרד (בעל פה, או בדרך אחרת מזו של הקישור). מי שמקבל את הקישור בלי הקוד לא יכול לקרוא – כל עוד הקוד לא נשלח באותה שיחה. רק התקציר שבדף נמצא בקישור, והוא לא נשמר באף שרת. מי שמחזיק גם את הקישור וגם את הקוד יכול לקרוא – שולחים רק למטפל.</p><div class="tr-row">' + btn('link_copy', 'להעתיק את הקישור', '', 'tr-main') + btn('link_wa', 'לשלוח בווטסאפ') + btn('code_copy', 'להעתיק את הקוד') + '</div>');
     }, function () { C.toast('הדפדפן הזה לא תומך בהצפנה. אפשר להדפיס או לשמור PDF.'); });
   };
   acts.link_copy = function () { C.copy(TR.link, 'הקישור הועתק'); };
@@ -188,13 +188,13 @@
     return x;
   }
   function askCode(blob, title, intro, done) {
-    C.form(title, [{ k: 'code', l: 'קוד בן 6 ספרות', t: 'text', req: true }], function (o) {
-      var box = document.querySelector('.tr-sheet .tr-err');
+    C.form(title, [{ k: 'code', l: 'הקוד לפתיחה', t: 'text', req: true }], function (o) {
+      var box = document.querySelector('.tr-sheet .tr-err'), code = DB.cleanCode(o.code);
       box.textContent = 'פותח…';
-      DB.unseal(blob, o.code.replace(/\D/g, '')).then(function (x) { C.closeSheet(); done(shape(M.clean(x)), o.code.replace(/\D/g, '')); }, function () { box.textContent = 'הקוד לא מתאים, או שהקישור נחתך.'; });
+      DB.unseal(blob, code).then(function (x) { C.closeSheet(); done(shape(M.clean(x)), code); }, function () { box.textContent = 'הקוד לא מתאים, או שהקישור נחתך.'; });
       return false;
     }, { ok: 'לפתוח', intro: '<p class="tr-mute">' + intro + '</p>' });
-    var inp = document.querySelector('.tr-sheet input'); inp.inputMode = 'numeric'; inp.dir = 'ltr'; inp.maxLength = 8; inp.autocomplete = 'off';
+    var inp = document.querySelector('.tr-sheet input'); inp.dir = 'ltr'; inp.maxLength = 20; inp.autocomplete = 'off'; inp.autocapitalize = 'characters'; inp.spellcheck = false;
   }
   function doctorView(x, code) {
     C.used('open_link');
