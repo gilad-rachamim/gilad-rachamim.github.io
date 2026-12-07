@@ -78,6 +78,20 @@
   // ========== 9. עוד ==========
   function flag(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function put(k, v) { try { if (v === '') localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  // שורה רגועה במסך הבית: 10 רישומים ויותר בלי שום גיבוי חדש
+  TR.homeBackup = function () {
+    var last = flag('tr-backup');
+    if (S().demo || S().logs.filter(function (l) { return !last || l.date > last; }).length < 10) return '';
+    return '<p class="tr-soft">כדאי לשמור עותק של התיק – דקה. ' + btn('backup', 'לשמור עותק', '', 'tr-sm') + '</p>';
+  };
+  // האם הדפדפן הבטיח לא למחוק, ומה עושים באייפון
+  function storageLine() {
+    if (S().demo) return '';
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    var home = navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    return (TR.persisted === undefined ? '' : '<p class="tr-mute">' + (TR.persisted ? '✔ האחסון מוגן: הדפדפן לא ימחק את התיק מעצמו.' : 'האחסון לא מוגן: הדפדפן עלול למחוק את התיק כשחסר מקום או כשלא נכנסים זמן רב.') + '</p>') +
+      (ios && !home ? '<p class="tr-mute">באייפון כדאי "להוסיף למסך הבית" (מכפתור השיתוף). קודם שומרים גיבוי, כי שם התיק עשוי להיפתח ריק ואז משחזרים.</p>' : '');
+  }
   views.more = function () {
     var p = S().profile, ms = M.monthSummary(S(), C.today()), pats = M.patterns(S(), C.today());
     var last = flag('tr-backup'), stale = !S().demo && (!last || M.num(C.today()) - M.num(last) > 30);
@@ -88,7 +102,7 @@
       '<div class="tr-card"><h3>הפרטים שלי וכרטיס חירום</h3><p class="tr-mute">תרופות, אלרגיות, אבחנות ואיש קשר – להדפסה לארנק או כתמונה למסך הנעילה.</p><div class="tr-row">' + btn('profile', 'הפרטים שלי', '', 'tr-sm') + btn('card_print', 'להדפיס כרטיס', '', 'tr-sm') + btn('card_img', 'לשמור כתמונה', '', 'tr-sm') + '</div></div>' +
       '<div class="tr-card"><h3>מצב מלווה</h3><label class="tr-check"><input type="checkbox" data-chg="companion"' + (p.companion ? ' checked' : '') + '> <span>בן/בת זוג או הורה רושמים עכשיו "מהצד" (יסומן כתצפית של מלווה)</span></label></div>' +
       '<div class="tr-card"><h3>נעילה בקוד</h3><p class="tr-mute">מסתירה את התיק בטלפון משותף או מושאל. זו נעילת מסך, לא הצפנה של הטלפון.</p><div class="tr-row">' + (flag('tr-pin') ? btn('pin_off', 'לבטל נעילה', '', 'tr-sm') + btn('lock_now', 'לנעול עכשיו', '', 'tr-sm') : btn('pin_on', 'להגדיר קוד', '', 'tr-sm')) + '</div></div>' +
-      '<div class="tr-card"><h3>גיבוי והעברה לטלפון אחר</h3><p class="' + (stale ? 'tr-warn' : 'tr-mute') + '"><b>ניקוי נתוני הדפדפן או החלפת טלפון מוחקים את התיק.</b> ' + (last ? 'גיבוי אחרון: ' + M.he(last) + '.' : 'עוד לא נעשה גיבוי.') + ' כדאי לגבות פעם בחודש.</p><div class="tr-row">' + btn('backup', 'לשמור קובץ גיבוי', '', 'tr-main') + '<label class="tr-b tr-file">לשחזר מגיבוי<input type="file" accept=".tik,application/octet-stream,text/plain" data-chg="restore"></label>' + btn('import_old', 'לייבא מכלים אחרים באתר', '', 'tr-sm') + btn('wipe', 'למחוק את כל התיק', '', 'tr-sm') + '</div></div>';
+      '<div class="tr-card"><h3>גיבוי והעברה לטלפון אחר</h3><p class="' + (stale ? 'tr-warn' : 'tr-mute') + '"><b>ניקוי נתוני הדפדפן או החלפת טלפון מוחקים את התיק.</b> ' + (last ? 'גיבוי אחרון: ' + M.he(last) + '.' : 'עוד לא נעשה גיבוי.') + ' כדאי לגבות פעם בחודש.</p>' + storageLine() + '<div class="tr-row">' + btn('backup', 'לשמור קובץ גיבוי', '', 'tr-main') + '<label class="tr-b tr-file">לשחזר מגיבוי<input type="file" accept=".tik,application/octet-stream,text/plain" data-chg="restore"></label>' + btn('import_old', 'לייבא מכלים אחרים באתר', '', 'tr-sm') + btn('wipe', 'למחוק את כל התיק', '', 'tr-sm') + '</div></div>';
   };
   acts.month_wa = function () { var ms = M.monthSummary(S(), C.today()); C.used('month'); C.wa('החודש שלי: ' + M.ARROW[ms.overall] + '\n' + ms.lines.join('\n')); };
   acts.profile = function () {
@@ -173,6 +187,7 @@
       });
     }, { ok: 'לשמור קובץ', intro: '<p class="tr-mute">בלי הסיסמה אי אפשר לפתוח את הקובץ. שומרים אותו במקום בטוח.</p>' });
   };
+  function restoreError(e) { return e && e.message === 'newer' ? 'הגיבוי נשמר בגרסה חדשה יותר – לרענן את הדף ולנסות שוב.' : 'הסיסמה לא מתאימה, או שזה לא קובץ גיבוי של התיק.'; }
   acts.restore = function (_, el) {
     var f = el.files && el.files[0];
     if (!f) return;
@@ -182,7 +197,7 @@
         err.textContent = 'פותח…';
         DB.importBackup(str, o.pass).then(function (s) {
           C.closeSheet(); TR.setState(s); C.save('התיק שוחזר ✓'); C.used('restore');
-        }, function () { err.textContent = 'הסיסמה לא מתאימה, או שזה לא קובץ גיבוי של התיק.'; });
+        }, function (e) { err.textContent = restoreError(e); });
         return false;
       }, { ok: 'לשחזר', intro: '<p class="tr-warn">השחזור מחליף את מה שיש עכשיו בתיק.</p>' });
     });

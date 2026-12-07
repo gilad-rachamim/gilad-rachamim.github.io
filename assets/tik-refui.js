@@ -18,10 +18,42 @@
     el.textContent = t; el.classList.add('on');
     clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('on'); }, 3500);
   }
+  var NEWER = 'יש גרסה חדשה – לרענן את הדף. מה שנעשה עכשיו לא נשמר.';
+  var DEMO = 'זו דוגמה – שום דבר לא נשמר. לתיק אמיתי לוחצים "להתחיל את התיק שלי".';
+  var demoBefore = null, demoFile = null; // הדוגמה לפני הכתיבה האחרונה, והקובץ שצורף בזמן הדוגמה
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function save(msg) {
-    if (state.demo) { toast('זו דוגמה – שום דבר לא נשמר. לתיק אמיתי לוחצים "להתחיל את התיק שלי".'); render(); return Promise.resolve(); }
+    if (state.demo) return saveFromDemo(msg);
+    if (DB.newer(state)) { toast(NEWER); return DB.load().then(function (s) { if (s) TR.setState(s); }); }
     render();
-    return DB.save(state).then(function () { if (msg) toast(msg); }, function () { toast('לא הצלחתי לשמור בטלפון (אולי גלישה פרטית או אין מקום).'); });
+    return write(msg);
+  }
+  function write(msg) {
+    return DB.save(state).then(function () { ensurePersist(); if (msg) toast(msg); }, function (e) {
+      toast(e && e.message === 'newer' ? NEWER : 'לא הצלחתי לשמור בטלפון (אולי גלישה פרטית או אין מקום).');
+    });
+  }
+  // כתיבה בדוגמה לא נבלעת: שואלים, ויוצרים תיק אמיתי עם מה שנכתב (קודם טוענים, כדי לא לדרוס תיק קיים)
+  function saveFromDemo(msg) {
+    var now = state, before = demoBefore, file = demoFile;
+    demoBefore = clone(now); demoFile = null;
+    render();
+    if (!DB.adopt(before, now, null).count || !window.confirm('לשמור את זה בתיק שלי?')) { toast(DEMO); return Promise.resolve(); }
+    return DB.load().then(function (mine) {
+      var r = DB.adopt(before, now, mine);
+      TR.state = state = r.state;
+      var rec = file && state.docs.filter(function (d) { return !before.docs.some(function (x) { return x.id === d.id; }) && !d.fileId; }).pop();
+      var kept = rec ? DB.putFile(rec.id, file).then(function () { rec.fileId = rec.id; rec.fileName = file.name; }, function () {}) : Promise.resolve();
+      return kept.then(function () { render(); used('start'); return write(msg || 'נשמר בתיק שלי ✓'); });
+    }, function () { toast('הדפדפן לא מאפשר לשמור (אולי גלישה פרטית).'); });
+  }
+  // בקשה מהדפדפן לא למחוק את התיק כשחסר מקום או כשלא נכנסים כמה ימים
+  var asked = false;
+  function ensurePersist() {
+    var st = navigator.storage;
+    if (asked || !st || !st.persist || !st.persisted) return;
+    asked = true;
+    st.persisted().then(function (on) { return on || st.persist(); }).then(function (on) { TR.persisted = on; if (ui.tab === 'more') render(); }).catch(function () {});
   }
   function btn(act, label, id, cls) { return '<button type="button" class="tr-b ' + (cls || '') + '" data-act="' + act + '"' + (id ? ' data-id="' + esc(id) + '"' : '') + '>' + label + '</button>'; }
   function today() { return M.iso(); }
@@ -140,6 +172,7 @@
     var ms = M.shown(state).map(function (i) { return M.metric(state, i); }).filter(Boolean);
     var trends = ms.map(function (m) { var r = M.trend(state.logs, m, t); r.m = m; return r; });
     h += '<button type="button" class="tr-big" data-act="quick">✍️ רישום של 30 שניות</button>';
+    if (TR.homeBackup) h += TR.homeBackup();
     if (M.lowMood(state.logs, t)) h += '<div class="tr-soft"><p>נראה שהימים האחרונים כבדים. לא חייבים לעבור את זה לבד.</p><div class="tr-row">' + btn('rega', 'רגע של נשימה') + btn('eran', 'להתקשר לער״ן 1201') + '</div></div>';
     if (TR.homeMeds) h += TR.homeMeds();
     var next = nextDoctors()[0];
@@ -519,8 +552,10 @@
     var nav = app.querySelector('.tr-tabs'), body = app.querySelector('.tr-body');
     nav.innerHTML = TABS.map(function (t) { return '<button type="button" role="tab" data-act="tab" data-id="' + t[0] + '" aria-selected="' + (ui.tab === t[0]) + '">' + t[1] + '</button>'; }).join('');
     var bar = '';
-    if (state.demo) {
-      bar = '<div class="tr-demo"><p><b>זו דוגמה בדויה</b> ("דני") כדי לראות איך זה עובד. שום דבר כאן לא נשמר.</p>' + btn('start', 'להתחיל את התיק שלי', '', 'tr-main') + '</div>';
+    if (DB.newer(state)) {
+      bar = '<div class="tr-demo"><p><b>יש גרסה חדשה – לרענן.</b> עד אז התיק לקריאה בלבד, והנתונים לא נמחקו.</p>' + btn('reload', 'לרענן', '', 'tr-main') + '</div>';
+    } else if (state.demo) {
+      bar = '<div class="tr-demo"><p><b>זו דוגמה בדויה</b> ("דני") כדי לראות איך זה עובד. אם תכתבו משהו, נשאל אם לשמור אותו בתיק שלכם.</p>' + btn('start', 'להתחיל את התיק שלי', '', 'tr-main') + '</div>';
     } else if (!state.doctors.length && !state.logs.length && !state.meds.length) {
       bar = '<div class="tr-demo"><p><b>התיק שלכם מוכן.</b> מתחילים בהוספת רופא ותרופות.' + (DB.oldData().any ? ' מצאתי נתונים שכבר רשמתם בכלים אחרים באתר.' : '') + '</p>' + (DB.oldData().any ? btn('import_old', 'לייבא את התרופות והמדדים שכבר רשמתי', '', 'tr-main') : '') + btn('doctor_edit', '+ רופא', '', 'tr-sm') + btn('med_edit', '+ תרופה', '', 'tr-sm') + '</div>';
     }
@@ -534,39 +569,55 @@
   acts.start = function () {
     DB.load().then(function (s) {
       TR.state = state = s || DB.empty();
-      ui.tab = 'home'; ui.doctorId = ''; save(); used('start');
+      ui.tab = 'home'; ui.doctorId = ''; save(); ensurePersist(); used('start');
       app.scrollIntoView();
     }, function () { toast('הדפדפן לא מאפשר לשמור (אולי גלישה פרטית).'); });
   };
+  acts.reload = function () { window.location.reload(); };
   acts.import_old = function () {
-    var n = DB.importOld(state, DB.oldData(), today());
-    used('import'); save('יובאו ' + n.meds + ' תרופות ו-' + n.events + ' רשומות. הכלים המקוריים נשארו כמו שהם.');
+    var run = function () {
+      var n = DB.importOld(state, DB.oldData(), today());
+      used('import'); save('יובאו ' + n.meds + ' תרופות ו-' + n.events + ' רשומות. הכלים המקוריים נשארו כמו שהם.');
+    };
+    if (!state.demo) { run(); return; }
+    // מדוגמה מייבאים ישר לתיק האמיתי, לא לתוך הנתונים הבדויים
+    if (!window.confirm('לשמור את זה בתיק שלי?')) return;
+    DB.load().then(function (mine) { TR.state = state = mine || DB.empty(); run(); }, function () { toast('הדפדפן לא מאפשר לשמור (אולי גלישה פרטית).'); });
   };
   function onClick(e) {
     var b = e.target.closest('[data-act]');
     if (!b || !acts[b.getAttribute('data-act')]) return;
     e.preventDefault();
+    if (b.getAttribute('data-act') === 'paste') demoFile = null;
     acts[b.getAttribute('data-act')](b.getAttribute('data-id') || '', b);
   }
   app.addEventListener('click', onClick);
   app.addEventListener('change', function (e) {
     var el = e.target.closest('[data-chg]');
-    if (el && acts[el.getAttribute('data-chg')]) acts[el.getAttribute('data-chg')](el.getAttribute('data-id') || '', el);
+    if (el && el.getAttribute('data-chg') === 'file_add') demoFile = state.demo && el.files && el.files[0] || null;
+    if (el &&acts[el.getAttribute('data-chg')]) acts[el.getAttribute('data-chg')](el.getAttribute('data-id') || '', el);
   });
 
   TR.core = { esc: esc, used: used, toast: toast, save: save, btn: btn, form: form, sheet: sheet, closeSheet: closeSheet, render: render, go: go, copy: copy, wa: wa, download: download, spark: spark, arrow: arrow, doc: doc, med: med, docName: docName, docOptions: docOptions, today: today, weekday: weekday, nextDoctors: nextDoctors, isTalk: isTalk, goalsHtml: goalsHtml, practiceBtn: practiceBtn };
-  TR.setState = function (s) { TR.state = state = s; render(); };
+  TR.setState = function (s) { TR.state = state = s; if (s.demo) demoBefore = clone(s); render(); };
 
   // הדפים האחרים (מסמכים, לפגישה, למטפל, זכויות, עוד) נטענים אחרי הקובץ הזה; מתחילים כשכולם כאן
   document.addEventListener('DOMContentLoaded', boot);
   var booted = false;
   function boot() {
     if (booted) return; booted = true;
-    DB.load().catch(function () { return null; }).then(function (s) {
+    DB.load().then(function (s) {
       TR.state = state = s || DB.demo();
+      if (state.demo) demoBefore = clone(state);
+      else if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(function (on) { TR.persisted = on; if (ui.tab === 'more') render(); }).catch(function () {});
       render();
       app.classList.add('ready');
       if (TR.afterBoot) TR.afterBoot();
+    }, function () {
+      // שגיאת טעינה אינה "אין תיק": לא מציגים דוגמה למי שאולי יש לו תיק
+      app.querySelector('.tr-tabs').innerHTML = '';
+      app.querySelector('.tr-body').innerHTML = '<div class="tr-card"><h3>לא הצלחתי לפתוח את התיק</h3><p>הנתונים לא נמחקו. סוגרים לשוניות אחרות של הכלי ומרעננים. בגלישה פרטית התיק לא נשמר.</p>' + btn('reload', 'לרענן', '', 'tr-main') + '</div>';
+      app.classList.add('ready');
     });
   }
   if (document.readyState === 'complete') setTimeout(boot, 0);
