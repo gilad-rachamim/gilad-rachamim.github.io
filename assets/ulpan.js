@@ -25,11 +25,13 @@
   // ---------- הגעה מבוט הקריוקי: השיר כבר בקישור (#song=…), ובתוך טלגרם (Mini App) ----------
   var HUB = 'https://gilad-hub.gilad4049.workers.dev';
   var HASH = window.__ulHash != null ? window.__ulHash : location.hash; // נשמר בראש הדף, לפני שהמעקב רואה את הכתובת
-  function hparam(k) { var m = new RegExp('[#&]' + k + '=([^&]*)').exec(HASH || ''); if (!m) return ''; try { return decodeURIComponent(m[1]); } catch (e) { return ''; } }
+  function hparam(k) { var re = new RegExp('[?#&]' + k + '=([^&#]*)'), m = re.exec(HASH || '') || re.exec(location.search); /* בטלגרם השיר בשאילתה */ if (!m) return ''; try { return decodeURIComponent(m[1]); } catch (e) { return ''; } }
   var SONG = /^[\w-]{10,400}\.[0-9a-f]{24}$/.test(hparam('song')) ? hparam('song') : '';
   var TGDATA = hparam('tgWebAppData'), TG = !!TGDATA, kept = {};
   function tgSetup() {
     document.documentElement.classList.add('ul-tg');
+    // הכתובת כבר נוקתה, אז נותנים לספרייה של טלגרם את הנתונים (בלי זה החלקה למטה סוגרת את האולפן באמצע הקלטה)
+    try { var p = {}; HASH.replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); }); sessionStorage.setItem('__telegram__initParams', JSON.stringify(p)); } catch (e) {}
     var s = document.createElement('script'); s.src = 'https://telegram.org/js/telegram-web-app.js';
     s.onload = function () { var w = window.Telegram && window.Telegram.WebApp; if (!w) return; try { w.ready(); w.expand(); if (w.disableVerticalSwipes) w.disableVerticalSwipes(); } catch (e) {} };
     document.head.appendChild(s);
