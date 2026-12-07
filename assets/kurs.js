@@ -33,6 +33,10 @@
     if (a && window.gtag) gtag("event", "kurs_click", { placement: a.getAttribute("data-kurs"), shutaf: cur || "" });
     var f = e.target.closest && e.target.closest("[data-founder]");
     if (f && window.gtag) gtag("event", "founder_click", { placement: f.getAttribute("data-founder"), tool: document.body.getAttribute("data-tool") || location.pathname });
+    var w = e.target.closest && e.target.closest("[data-shutaf-wa]");
+    if (w && window.gtag) gtag("event", "shutaf_wa_click", { source: w.getAttribute("data-shutaf-wa") });
+    var m = e.target.closest && e.target.closest("[data-shutaf]");
+    if (m && window.gtag) gtag("event", "shutaf_click", { amount: m.getAttribute("data-shutaf"), source: m.getAttribute("data-src") || "" });
   });
   document.addEventListener("toggle", function (e) {
     var d = e.target;
