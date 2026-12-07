@@ -153,7 +153,7 @@ function unsubscribe_(token) {
 }
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · reply-gift · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup · daily-series · origin-block');
+  if (p.ping) return txt('alive ' + new Date() + ' · reply-all · reply-gift · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup · daily-series · origin-block');
   if (p.run === 'nurture') return txt(runNurtureNow_(p.key));
   if (p.u) {
     if (unsubscribe_(p.u)) return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
@@ -976,7 +976,11 @@ function waBlock_(slug, step, name) {
 }
 // [נושא, גוף, תצוגה מקדימה] לשלב D בסדרה היומית
 function dailyMail_(slug, step, name, joined, ask) {
-  if (slug === SHEELOT_SLUG) return sheelotMail_(DAILY_STEPS.indexOf(step) + 1, joined);   // סדרה קצרה משלו, בלי בלוקי ווטסאפ ומקור
+  if (slug === SHEELOT_SLUG) {   // סדרה קצרה משלו, בלי בלוקי ווטסאפ ומקור
+    var s = sheelotMail_(DAILY_STEPS.indexOf(step) + 1, joined);
+    if (s && ask) s[1] += REPLY_ASK;
+    return s;
+  }
   var plan = DAILY.plan[slug], it = plan && plan[DAILY_STEPS.indexOf(step)], m;
   if (!it) return null;
   if (it[0] === 'tut') m = tutMail(slug, it[1], true);
@@ -1003,11 +1007,14 @@ var KURS_ONCE_UNTIL = '2026-12-14';
 function kursOnceMail_(name) {
   var url = CFG.SITE + '/matana/claude/shidrug/?utm_source=mail&utm_medium=once&utm_campaign=kurs_once';
   var first = String(name || '').trim().split(/\s+/)[0], BR = '<br><br>';
-  return ['מחיר מייסדים: קורס Claude המלא ב-147 ₪',
+  // דמי חנוכה (אושר 7.12): רק עד מוצ"ש 12.12, אחר כך נעלם לבד
+  var chanuka = Utilities.formatDate(new Date(), CFG.TZ, 'yyyy-MM-dd') <= '2026-12-12';
+  return [chanuka ? '🕎 חנוכה: קורס Claude ב-147 ₪, והשני במתנה' : 'מחיר מייסדים: קורס Claude המלא ב-147 ₪',
     'שלום' + (first ? ' ' + first : '') + ',' + BR +
     'קיבלתם ממני מתנה, ועכשיו הצעד הבא: <b>לבנות בעצמכם עם Claude, בלי לדעת לתכנת.</b>' + BR +
     'קורס Claude המלא: 29 שיעורים, כולם מוכנים, בעברית פשוטה ובקצב שלכם.<br>🎁 המתנות כלולות: 12 הבקשות, 10 הכלים, ערכת 30 הבקשות וקורס שיווק.' + BR +
     '<b>147 ₪ בלבד</b>, מחיר מייסדים ל-30 הנרשמים הראשונים. אחר כך 247 ₪.' + BR +
+    (chanuka ? '🕎 <b>דמי חנוכה:</b> מי שמצטרף עד מוצ"ש 12.12 מקבל קורס נוסף במתנה, לבן משפחה או לחבר. אחרי הרכישה משיבים למייל הזה עם הכתובת שלו.' + BR : '') +
     gBtn(url, 'אני רוצה את הקורס ב-147 ₪') + BR +
     'החזר מלא תוך 14 יום, בלי שאלות. אם זה לא בשבילכם, לא הפסדתם כלום.<br>התשלום קשה לכם כרגע? השיבו למייל ואשלח קופון אישי.' + BR + 'גילעד' + BR +
     'נ.ב. משלמים פעם אחת, והקורס מגיע למייל מיד.'];
@@ -1082,8 +1089,8 @@ function sheelotMail_(n, joined) {
 }
 function sendSheelotGift_(name, email, token, consent) {
   var inner = gHello(name) + ',<br><br>הנה 30 השאלות, שמורות לך גם כאן במייל. לא שואלים את כולן: בוחרים שתיים או שלוש, שואלים, ומקשיבים באמת.<br><br>' +
-    gBtn(sheelotUrl_('/kelim/matanot/30-sheelot/', 0, '#matana'), 'לפתוח את 30 השאלות') + sheelotJoin_(0);
-  giftSend(email, '30 השאלות שלך לפגישה ראשונה 🎁', wrapGift(inner, consent === 'כן' ? unsubLink(token) : '', SHEELOT_SLUG), SHEELOT_SLUG);
+    gBtn(sheelotUrl_('/kelim/matanot/30-sheelot/', 0, '#matana'), 'לפתוח את 30 השאלות') + sheelotJoin_(0) + (bridgeOn_() ? REPLY_ASK : '');
+  giftSend(email, '30 השאלות שלך לפגישה ראשונה 🎁', wrapGift(inner, consent === 'כן' ? unsubLink(token) : '', SHEELOT_SLUG), SHEELOT_SLUG, bridgeOn_() ? SENDER_FROM : '');
 }
 // ---------- "קשר לחיים: הצטרפות" (5.12.2026): מי שהצטרף לרשימת הפתיחה מדף המתנה מקבל מיד את המתנה השנייה במייל ----------
 // הרישום עצמו ב-D1 (tools/shiduchim-worker). כאן: מייל עם 10 ההודעות + 20 הרעיונות + הקישור האישי (לא נשמר בגיליון),
@@ -1183,8 +1190,8 @@ function giftSeries_(dryRun) {
   var cap = seriesCap_(), answered = bridgeOn_() ? replyDone_(data) : null;
   for (var k = 0; k < cand.length && sent.length < cap; k++) {
     var c = cand[k], step = DAILY_STEPS[c.idx + 1];
-    // בקשת תשובה בכל מייל (6.12.2026): עד שענו. לסדרת sheelot אין בלוקים
-    var ask = !!answered && c.slug !== SHEELOT_SLUG && !answered[String(c.r[C['מייל']]).trim().toLowerCase()];
+    // בקשת תשובה בכל מייל (6.12.2026; גם sheelot מ-7.12): עד שענו
+    var ask = !!answered && !answered[String(c.r[C['מייל']]).trim().toLowerCase()];
     var m = dailyMail_(c.slug, step, c.r[C['שם']], !!joined[String(c.r[C['מייל']]).toLowerCase()], ask);
     if (!m) { log('dailyMail חסר: ' + c.slug + ' ' + step); continue; }
     if (dryRun) { sent.push((c.i + 1) + ':' + c.slug + ':' + step); continue; }
@@ -1409,9 +1416,10 @@ function parashaMekarev_(kit) {
 function parashaShare_() {
   return 'אהבתם? העבירו את הערכה לחבר: <a href="' + CFG.SITE + '/matana/parasha/?utm_source=share&utm_medium=email&utm_campaign=parasha">לדף הערכה</a>';
 }
-function parashaSend_(email, subject, inner, unsub) {
-  var html = wrapGift(inner, unsub, PARASHA_SLUG);
-  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: CFG.OWNER_EMAIL });
+// ask: קופסת "ענו עם השם" (7.12.2026) והתשובה חוזרת ל-gilad@hakelim.com
+function parashaSend_(email, subject, inner, unsub, ask) {
+  var html = wrapGift(inner + (ask ? REPLY_ASK : ''), unsub, PARASHA_SLUG);
+  deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: ask ? SENDER_FROM : CFG.OWNER_EMAIL });
 }
 // המייל המיידי לנרשם
 function sendParashaGift_(name, email, token, consent) {
@@ -1426,7 +1434,7 @@ function sendParashaGift_(name, email, token, consent) {
   inner += (kit && kit.dedication ? 'רוצים להקדיש את אחד השבועות הבאים' : 'רוצים להקדיש את דברי התורה של השבוע') + ', לעילוי נשמת, לרפואה או להצלחה? בכל סכום, ורק אם מתאים לכם:<br>' + parashaDedicate_('G0') + BR +
     parashaWa_(kit) +
     'שאלה או רעיון? פשוט ענו למייל הזה.' + BR + 'שבת שלום,<br>גילעד';
-  parashaSend_(email, kit ? 'הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת ' + kit.name : 'נרשמתם לערכת שולחן השבת', inner, yes ? unsubLink(token) : '');
+  parashaSend_(email, kit ? 'הערכה שלכם בפנים 🕯️ שולחן השבת לפרשת ' + kit.name : 'נרשמתם לערכת שולחן השבת', inner, yes ? unsubLink(token) : '', bridgeOn_());
   if (!kit) parashaAlert_(parashaWeek_(new Date()));
 }
 function parashaDay_(kit) { var p = kit.date.split('-'); return Number(p[2]) + '.' + Number(p[1]); }
@@ -1456,7 +1464,7 @@ function parashaSendOnce_(dateStr, dryRun) {
   if (!kit) { log('parashaSendOnce: אין ערכה ל-' + dateStr); return []; }
   var props = PropertiesService.getScriptProperties();
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
-  var blocked = removedEmails_(data), seen = {}, sent = [], locked = 0;
+  var blocked = removedEmails_(data), seen = {}, sent = [], locked = 0, answered = bridgeOn_() ? replyDone_(data) : null;
   if (!dryRun) { SERIES_START = Date.now(); startBudget_(); }
   for (var i = 1; i < data.length; i++) {
     var r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
@@ -1469,7 +1477,7 @@ function parashaSendOnce_(dateStr, dryRun) {
     if (!takeSeries_()) { log('parashaSendOnce: נעצר (מכסה או זמן), נשלחו ' + sent.length); break; }
     try {
       var m = parashaMail_(r[C['שם']], kit);
-      parashaSend_(raw, m[0], m[1], unsubLink(r[C['טוקן']]));
+      parashaSend_(raw, m[0], m[1], unsubLink(r[C['טוקן']]), !!answered && !answered[em]);
       props.setProperty(lock, new Date().toISOString());
       sent.push(i + 1);
     } catch (err) { log('parashaSendOnce, שורה ' + (i + 1) + ': ' + err); }
@@ -1502,7 +1510,7 @@ function parashaFeedback_(dryRun) {
     done[em] = 1;
     todo.push(i);
   }
-  var next = parashaKit_(today), taken = !!(next && next.dedication), BR = '<br><br>';
+  var next = parashaKit_(today), taken = !!(next && next.dedication), BR = '<br><br>', answered = bridgeOn_() ? replyDone_(data) : null;
   for (var j = 0; j < todo.length; j++) {
     var n = todo[j], row = data[n];
     if (dryRun) { sent.push((n + 1) + ':parasha:F'); continue; }
@@ -1513,7 +1521,7 @@ function parashaFeedback_(dryRun) {
         'בכל שבוע יש מקום להקדשה אחת: לעילוי נשמת, לרפואה או להצלחה, והשם מופיע בראש המייל עם הערכה, שנשלח לכל המשפחות. ' +
         (taken ? 'השבוע הקרוב כבר הוקדש, ואפשר להקדיש את אחד הבאים.' : 'השבוע הקרוב עוד פנוי.') + ' בכל סכום שמתאים לכם.<br>' +
         parashaDedicate_('F') + BR + 'גילעד<br>מיזם חסד, בלי כוונת רווח';
-      parashaSend_(String(row[C['מייל']]).trim(), 'איך היה בשולחן השבת?', inner, unsubLink(row[C['טוקן']]));
+      parashaSend_(String(row[C['מייל']]).trim(), 'איך היה בשולחן השבת?', inner, unsubLink(row[C['טוקן']]), !!answered && !answered[key(row)]);
       sent.push((n + 1) + ':parasha:F');
       sh.getRange(n + 1, C['שלב בסדרה'] + 1).setValue(row[C['שלב בסדרה']] + '+F');
       sh.getRange(n + 1, C['נשלח לאחרונה'] + 1).setValue(today);
@@ -1548,13 +1556,14 @@ function parashaWeekly_(dryRun) {
     log((dryRun ? 'dry ' : '') + 'parashaWeekly: אין ערכה לשבת ' + week + ', ' + todo.length + ' ממתינים');
     return [];
   }
+  var answered = bridgeOn_() ? replyDone_(data) : null;
   for (var j = 0; j < todo.length; j++) {
     var n = todo[j], row = data[n];
     if (dryRun) { sent.push((n + 1) + ':parasha:K' + week); continue; }
     if (!takeSeries_()) { log('parashaWeekly: נעצר (מכסה או זמן), נשארו ' + (todo.length - j)); break; }
     try {
       var m = parashaMail_(row[C['שם']], kit);
-      parashaSend_(String(row[C['מייל']]).trim(), m[0], m[1], unsubLink(row[C['טוקן']]));
+      parashaSend_(String(row[C['מייל']]).trim(), m[0], m[1], unsubLink(row[C['טוקן']]), !!answered && !answered[key(row)]);
       sent.push((n + 1) + ':parasha:K' + week);
       sh.getRange(n + 1, C['שלב בסדרה'] + 1).setValue('K' + week + (/\+F/.test(String(row[C['שלב בסדרה']])) ? '+F' : ''));
       sh.getRange(n + 1, C['נשלח לאחרונה'] + 1).setValue(today);
@@ -2006,8 +2015,9 @@ function warmHeader_(msg, name) {
 // מי שמייל המתנה המיידי ביקש ממנו תשובה (REPLY_ASK, מ-6.12.2026), גם בלי הסכמה לדיוור: ביקש, אז מקבל פעם אחת, בלי להיכנס לסדרה
 function askedAtSignup_(r, now) {
   var src = r[C['מקור']], slug = giftSlug_(src), t = r[C['תאריך']];
-  return isGift_(src) && slug !== PARASHA_SLUG && slug !== SHEELOT_SLUG && !!(MATANA[slug] && GIFT_HEAD[slug]) &&
-    t instanceof Date && now - t < 30 * 864e5 && Utilities.formatDate(t, CFG.TZ, 'yyyy-MM-dd') >= '2026-12-06';
+  var own = slug === PARASHA_SLUG || slug === SHEELOT_SLUG;   // ביקשו תשובה רק מ-7.12.2026
+  return isGift_(src) && (own || !!(MATANA[slug] && GIFT_HEAD[slug])) &&
+    t instanceof Date && now - t < 30 * 864e5 && Utilities.formatDate(t, CFG.TZ, 'yyyy-MM-dd') >= (own ? '2026-12-07' : '2026-12-06');
 }
 // תשובה ראשונה מכל כתובת שהתבקשה לענות ב-30 הימים האחרונים ועוד לא טופלה
 function warmReplies_(dryRun) {
