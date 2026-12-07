@@ -882,8 +882,21 @@ FOUNDER_TXT = {
 }
 
 
+# מתנה לכל שותף במיזם (7.12.2026, גילעד: "לא משנה כמה הוא שותף הוא יקבל מתנה שווה"). משפט אחד קבוע, צמוד לבלוק המייסד.
+# הודעת הווטסאפ מתחילה ב"שותף" ומסתיימת בקוד #shutaf-<מקום> - כך lead_reply.py מזהה שותף חדש.
+SHUTAF_GIFT = {
+    "he": {"t": "כל שותף במיזם, בכל סכום, מקבל ממני מתנה שווה: כתבו לי בווטסאפ את המילה שותף.", "btn": "🎁 לכתוב לי: שותף"},
+    "en": {"t": "Every partner in the project, with any amount, gets a worthwhile gift from me: send me the word שותף (partner) on WhatsApp.", "btn": "🎁 Send me: partner"},
+    "ru": {"t": "Каждый партнёр проекта, с любой суммой, получает от меня достойный подарок: напишите мне в WhatsApp слово שותף (партнёр).", "btn": "🎁 Написать: партнёр"},
+}
+
+
+def shutaf_wa(code):
+    return "https://wa.me/972584049049?text=" + quote(f"שותף 💚 הצטרפתי כשותף במיזם הכלים (#shutaf-{code})")
+
+
 def founder_block(p, meta):
-    if not FOUNDER_ON or meta.get("guest") or meta.get("noindex") or meta.get("no_founder"):
+    if not FOUNDER_ON or meta.get("guest") or meta.get("noindex") or meta.get("no_founder") or p.startswith("/mohel/"):
         return ""
     t = FOUNDER_TXT.get(meta.get("lang") or "he")
     if not t:
@@ -897,9 +910,12 @@ def founder_block(p, meta):
     praise = (f'<a class="btn btn-gold" href="https://wa.me/972584049049?text={quote(msg)}" target="_blank" rel="noopener" '
               f'data-founder="praise">{t["praise"]}</a>')
     ask = "" if p.startswith("/kelim/bakasha/") else f'<a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">{t["ask"]}</a>'
+    g = SHUTAF_GIFT[meta.get("lang") or "he"]
+    gift = (f'<p class="founder-gift">{g["t"]}</p><div class="founder-btns"><a class="btn btn-line" href="{shutaf_wa(code)}" '
+            f'target="_blank" rel="noopener" data-shutaf-wa="{code}">{g["btn"]}</a></div>')
     return (f'<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">{t["h"]}</h2>'
             f'<p>{t["p1"]}</p><p>{t["p2"]}</p><div class="founder-btns">{praise}{ask}</div>'
-            f'<p class="founder-note">{t["note"]}</p></section>')
+            f'<p class="founder-note">{t["note"]}</p>{gift}</section>')
 
 
 # סרטון הדמיה + פרוספקט לשיתוף (14.11.2026, גילעד: "סרטוני הדמיה באתר לכל כלי... ודף פרוספקט מעוצב לכל כלי שאפשר לשתף").
