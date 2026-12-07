@@ -1,5 +1,5 @@
 """מתכנן הקישורים הפנימיים (7.12.2026). מריצים ידנית כשמשתנה רשימת העדיפות:
-  python -I -X utf8 tools/autolink_plan.py phrases.txt [linkgraph.json] [gsc-pages.tsv] [priority.tsv]
+  python -I -X utf8 tools/autolink_plan.py phrases.txt - [gsc-pages.tsv] [priority.tsv]   (אחרי build)
 phrases.txt: שורה לכל יעד "כתובת|משקל(1-3)|ביטוי;ביטוי".
 כותב src/discover/links.json ו-src/discover/al_extra.json (שורת "כדאי להכיר" לכל דף מקור).
 """
@@ -14,6 +14,7 @@ import autolink
 
 ROOT = Path(__file__).resolve().parent.parent
 PER_PAGE = 6
+AL = re.compile(r'<a\b[^>]*\bclass="al"[^>]*>.*?</a>', re.S)
 NO_SOURCE = re.compile(r"^/(kelim/(pratiut|shutafim|shipurim|bakasha|negishut|claude/kurs)|kelim/claude/shivuk-memuman/kurs|nefesh/)")
 TOP = {"/kelim/chashiva/sudoku/", "/kodesh/boker/", "/kodesh/luach-shana/", "/kodesh/brachon/", "/kodesh/shabat/", "/limudim/kahoot/",
        "/limudim/timer/", "/kelim/chashiva/tashchetz/", "/kelim/chashiva/chidon/", "/kelim/avoda/korot/", "/kesef/achuzim/", "/kesef/halvaa/",
@@ -48,16 +49,28 @@ def main(phrases, graph=None, gsc=None, prio=None):
     (disc / "links.json").write_text("[\n" + ",\n".join(json.dumps(i, ensure_ascii=False) for i in items) + "\n]\n", encoding="utf-8", newline="\n")
     (disc / "al_extra.json").write_text("{}\n", encoding="utf-8", newline="\n")
     soft = {x["u"] for x in json.loads((ROOT / "assets" / "catalog.json").read_text(encoding="utf-8"))["items"] if x.get("sf")}
-    cnt = json.loads(Path(graph).read_text(encoding="utf-8"))["cnt"] if graph else {}
 
     # מה המקשר בתוך הטקסט כבר נותן, ואילו יעדים כל דף כבר מקשר
-    text_in, linked = collections.Counter(), {}
+    text_in, linked, new_inline = collections.Counter(), {}, collections.Counter()
     autolink._S.clear()
     for u, (meta, body) in pages.items():
         out = autolink.apply(u, meta, body, ROOT, soft)
         linked[u] = set(re.findall(r'href="(?:https://hakelim\.com)?(/[^"#?]*)', out))
         for t in linked[u]:
             text_in[t] += 1
+        for t in set(re.findall(r'href="(?:https://hakelim\.com)?(/[^"#?]*)"[^>]*class="al"|class="al"[^>]*href="(?:https://hakelim\.com)?(/[^"#?]*)', out)):
+            new_inline[t[0] or t[1]] += 1
+
+    # מי כבר מקשר למי בדף הבנוי (בלי קישורי autolink עצמם) – כדי לספור "דפים מקשרים" אמיתיים
+    built, have = {}, collections.Counter()
+    for u in pages:
+        f = ROOT / u.strip("/") / "index.html"
+        h = AL.sub("", f.read_text(encoding="utf-8")) if f.exists() else ""
+        built[u] = set(re.findall(r'href="(?:https://hakelim\.com)?(/[^"#?]*)', h)) - {u}
+        for t in built[u]:
+            have[t] += 1
+    for u in pages:
+        built[u] |= linked[u]
 
     sources = [u for u, (meta, _) in pages.items() if autolink.eligible(u, meta) and not NO_SOURCE.match(u)]
     name = {u: toks(meta.get("title", "").split("|")[0]) for u, (meta, _) in pages.items()}
@@ -75,13 +88,12 @@ def main(phrases, graph=None, gsc=None, prio=None):
         u = i["u"]
         goal_all = 62 if u in TOP else (32 if i["w"] >= 2 else 30)
         goal_text = {3: 14, 2: 10, 1: 8}[i["w"]]
-        have_all = cnt.get(u, 10 ** 4 if graph else 12)   # יעד שבתבנית לא מופיע ב-cnt
-        return max(goal_all - have_all - text_in[u], goal_text - text_in[u], 0)
+        return max(goal_all - have[u] - new_inline[u], goal_text - text_in[u], 0)
 
     extra, load = collections.defaultdict(list), collections.Counter()
     order = sorted(items, key=lambda i: (-(i["u"] in TOP), -i["w"], i["u"]))
     want = {i["u"]: need(i) for i in order}
-    ranked = {u: sorted((s for s in sources if s != u and u not in linked[s] and (s in soft) == (u in soft)),
+    ranked = {u: sorted((s for s in sources if s != u and u not in built[s] and (s in soft) == (u in soft)),
                         key=lambda s: -score(s, u)) for u in want}
     pos = collections.Counter()
     # בסבבים, כדי שכל יעד יקבל קודם את הדפים הקרובים אליו
