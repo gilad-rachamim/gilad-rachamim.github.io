@@ -104,6 +104,7 @@ V = [
     ("9MNP7gxBov0", "hodaa-rishona-madrich-ofki", "money", ["/kelim/shiduchim/hodaa-rishona/"], []),
     ("tMeZulQOQIo", "kishur-wa-madrich-ofki", "computer", ["/kelim/tochen/kishur-wa/"], []),
     ("5mZsFs4sq90", "hakltat-sichot-madrich-ofki", "phone", ["/kelim/android/hakltat-sichot/"], []),
+    ("9JqVOkiPZV0", "promo-maam-tt", "money", ["/kelim/cheshbon/doch-maam/"], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):

@@ -25,7 +25,7 @@
 .ip-warn{border-inline-start:4px solid var(--gold);padding:.5rem .9rem;margin:.8rem 0;background:rgba(201,165,92,.06);border-radius:8px}
 .ip-test{font-size:.9rem;opacity:.8}
 .ip-field{display:flex;flex-direction:column;gap:.3rem;margin:.6rem 0}
-.ip-field input,.ip-field select,.ip-field textarea{min-height:44px;font:inherit;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--ink-2,#1f1a14);color:var(--cream)}
+.ip-field input,.ip-field select,.ip-field textarea{min-height:44px;font:inherit;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--bg-2,#1f1a14);color:var(--cream)}
 .ip-list{list-style:none;padding:0;margin:.5rem 0}
 .ip-list li{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line)}
 .ip-list li:last-child{border-bottom:0}
