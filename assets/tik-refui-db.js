@@ -101,7 +101,9 @@
     });
     Object.keys(now.profile || {}).forEach(function (k) {
       var a = before.profile[k], b = now.profile[k], cur = out.profile[k];
-      if (k === 'took' || JSON.stringify(a) === JSON.stringify(b)) return;
+      // סימונים על נתוני הדוגמה והגדרות תצוגה אינם "משהו שנכתב": לא שואלים עליהם
+      if (k === 'took' || k === 'did' || k === 'sv' || JSON.stringify(a) === JSON.stringify(b)) return;
+      if (k === 'settings') { if (!cur) out.profile[k] = copy(b); return; }
       if (k === 'custom' || k === 'tracks') {
         var old = (a || []).map(function (x) { return JSON.stringify(x); });
         b.forEach(function (x) { if (old.indexOf(JSON.stringify(x)) < 0 && (cur || []).indexOf(x) < 0) { (out.profile[k] = out.profile[k] || []).push(copy(x)); count++; } });
