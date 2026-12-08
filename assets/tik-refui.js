@@ -110,7 +110,12 @@
     if (f && !/date/.test(f.type)) f.focus();
     return dlg;
   }
+  // שדות נוספים שהמשתמש מגדיר (שם + ערך) לרופא, תרופה, ביקור ומסמך. נשמרים על הרשומה, לא נכנסים לדף למטפל
+  function extraRow(p) { p = p || {}; return '<div class="tr-exrow"><input name="ex_n" aria-label="שם השדה" placeholder="שם (למשל: מכשיר)" value="' + esc(p.n || '') + '"><input name="ex_v" aria-label="ערך" placeholder="ערך" value="' + esc(p.v || '') + '"></div>'; }
+  function extraText(list) { return (Array.isArray(list) ? list : []).map(function (p) { return p && (p.n || p.v) ? [p.n, p.v].filter(Boolean).join(': ') : ''; }).filter(Boolean).join(' · '); }
+  acts.ex_more = function (_, b) { b.insertAdjacentHTML('beforebegin', extraRow()); b.previousElementSibling.querySelector('input').focus(); };
   function fieldHtml(f, i) {
+    if (f.t === 'extra') return '<fieldset class="tr-f"><legend>' + esc(f.l) + '</legend>' + (f.v && f.v.length ? f.v : [{}]).map(extraRow).join('') + '<button type="button" class="tr-b tr-sm" data-act="ex_more">+ עוד שדה</button></fieldset>';
     var id = 'tr-f-' + i, v = f.v === undefined || f.v === null ? '' : f.v;
     var lab = '<label for="' + id + '">' + esc(f.l) + '</label>';
     if (f.t === 'select') return '<div class="tr-f">' + lab + '<select id="' + id + '" name="' + f.k + '">' + f.o.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(v) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
@@ -129,6 +134,7 @@
       fields.forEach(function (x) {
         if (x.t === 'checks') out[x.k] = [].map.call(f.querySelectorAll('[name="' + x.k + '"]:checked'), function (c) { return c.value; });
         else if (x.t === 'check') out[x.k] = f.querySelector('[name="' + x.k + '"]').checked;
+        else if (x.t === 'extra') out[x.k] = [].map.call(f.querySelectorAll('.tr-exrow'), function (r) { return { n: r.querySelector('[name="ex_n"]').value.trim(), v: r.querySelector('[name="ex_v"]').value.trim() }; }).filter(function (p) { return p.n || p.v; });
         else out[x.k] = f.querySelector('[name="' + x.k + '"]').value.trim();
       });
       var miss = fields.filter(function (x) { return x.req && !out[x.k]; })[0];
@@ -253,7 +259,7 @@
     form('אילו מדדים להציג', [
       { k: 'metrics', l: 'מדדים', t: 'checks', o: metricOptions(), v: M.shown(state) },
       { k: 'name', l: 'מדד אישי חדש (לא חובה)', ph: 'למשל: סחרחורת' },
-      { k: 'good', l: 'במדד החדש, מה טוב יותר?', t: 'select', o: [['down', 'מספר נמוך (כמו כאב)'], ['up', 'מספר גבוה (כמו אנרגיה)']], v: 'down' }
+      { k: 'good', l: 'במדד החדש, מה טוב יותר?', t: 'select', o: [['down', 'מספר נמוך (כמו כאב)'], ['up', 'מספר גבוה (כמו אנרגיה)'], ['none', 'בלי כיוון – רק "עלה" / "ירד"']], v: 'down' }
     ], function (o) {
       if (o.name) { var id = 'c' + DB.uid(); state.profile.custom.push({ id: id, name: o.name.slice(0, 24), good: o.good }); o.metrics.push(id); }
       state.profile.metrics = o.metrics; save('נשמר');
@@ -281,7 +287,7 @@
     h += state.doctors.map(function (d) {
       var vs = M.visitsOf(state, d.id), ms = state.meds.filter(function (m) { return m.doctorId === d.id && !m.stop; });
       if (d.kind === 'talk') return talkCard(d, vs);
-      return '<div class="tr-card"><h3>' + esc(d.name) + '</h3><p class="tr-mute">' + esc([d.field, d.other, d.place, d.freq].filter(Boolean).join(' · ')) + '</p>' +
+      return '<div class="tr-card"><h3>' + esc(d.name) + '</h3><p class="tr-mute">' + esc([d.field, d.other, d.place, d.freq, extraText(d.extra)].filter(Boolean).join(' · ')) + '</p>' +
         '<p>' + (d.next ? 'פגישה הבאה: <b>' + M.he(d.next) + ' ' + esc(d.next.slice(11, 16)) + '</b>' : 'אין פגישה רשומה') + ' · ' + vs.length + ' ביקורים' + (ms.length ? ' · תרופות: ' + esc(ms.map(function (m) { return m.name; }).join(', ')) : '') + '</p>' +
         '<div class="tr-row">' + btn('visit_new', 'מה סוכם בביקור', d.id, 'tr-main') + btn('prep', 'דף לפגישה', d.id, 'tr-sm') + btn('doctor_edit', 'עריכה', d.id, 'tr-sm') + (d.next ? btn('remind', 'תזכורת ליומן', d.id, 'tr-sm') : '') + '</div></div>';
     }).join('') || '';
@@ -301,7 +307,7 @@
   acts.filter = function (_, el) { ui.filter = el.value; render(); };
   function talkCard(d, vs) {
     var pr = state.tasks.filter(function (k) { return k.doctorId === d.id && k.type === 'practice' && !k.done; });
-    return '<div class="tr-card"><h3>' + esc(d.name) + '</h3><p class="tr-mute">' + esc(['טיפול בשיחה / בתנועה', d.other, d.place, d.freq].filter(Boolean).join(' · ')) + '</p>' +
+    return '<div class="tr-card"><h3>' + esc(d.name) + '</h3><p class="tr-mute">' + esc(['טיפול בשיחה / בתנועה', d.other, d.place, d.freq, extraText(d.extra)].filter(Boolean).join(' · ')) + '</p>' +
       '<p>' + (d.next ? 'פגישה הבאה: <b>' + M.he(d.next) + ' ' + esc(d.next.slice(11, 16)) + '</b>' : 'אין פגישה רשומה') + ' · ' + vs.length + ' פגישות</p>' +
       '<h4>היעדים שלי</h4>' + ((d.goals || []).length ? goalsHtml(d) : '<p class="tr-mute">כדאי לכתוב 2–4 יעדים ולסמן מדי פעם איך זה מתקדם.</p>') +
       (pr.length ? '<h4>תרגול בין הפגישות</h4><ul class="tr-list">' + pr.map(taskLi).join('') + '</ul>' : '') +
@@ -347,7 +353,7 @@
       used('session'); save('הפגישה נשמרה ✓');
     });
   };
-  function visitText(v) { return [v.came && 'מה עלה: ' + v.came, v.took && 'מה לקחתי: ' + v.took, v.decided].filter(Boolean).join(' · ') || 'לא נרשם'; }
+  function visitText(v) { return [v.came && 'מה עלה: ' + v.came, v.took && 'מה לקחתי: ' + v.took, v.decided, extraText(v.extra)].filter(Boolean).join(' · ') || 'לא נרשם'; }
   acts.doctor_edit = function (id) {
     var d = id ? doc(id) : {};
     form(id ? 'עריכת רופא' : 'רופא חדש', [
@@ -358,7 +364,8 @@
       { k: 'place', l: 'מקום', v: d.place },
       { k: 'freq', l: 'כל כמה זמן נפגשים', v: d.freq, ph: 'פעם בחודש' },
       { k: 'next', l: 'הפגישה הבאה', t: 'datetime-local', v: d.next },
-      { k: 'metrics', l: 'המדדים ששייכים אליו', t: 'checks', o: metricOptions(), v: d.metrics || [] }
+      { k: 'metrics', l: 'המדדים ששייכים אליו', t: 'checks', o: metricOptions(), v: d.metrics || [] },
+      { k: 'extra', l: 'שדות נוספים (רשות)', t: 'extra', v: d.extra }
     ], function (o) {
       if (!id) { o.id = DB.uid(); o.top = []; state.doctors.push(o); } else Object.assign(d, o);
       if (o.kind === 'talk') state.meds.forEach(function (m) { if (m.doctorId === (id || o.id)) m.doctorId = ''; });
@@ -380,9 +387,10 @@
     if (qs.length) fields.push({ k: 'asked', l: 'אילו שאלות כבר נשאלו? (מה שלא סומן עובר לפגישה הבאה)', t: 'checks', o: qs.map(function (q) { return [q.id, q.text]; }) });
     fields.push({ k: 'forgot', l: 'מה שכחתי לשאול (שורה לכל שאלה)', t: 'area' });
     if (myMeds.length) fields.push({ k: 'medchange', l: 'היה שינוי בתרופה? אחרי השמירה ייפתח טופס השינוי', t: 'select', o: [['', 'לא'], ['new', 'תרופה חדשה']].concat(myMeds.map(function (m) { return [m.id, 'שינוי ב' + m.name]; })) });
+    fields.push({ k: 'extra', l: 'שדות נוספים (רשות)', t: 'extra' });
     form('מה סוכם אצל ' + d.name, fields, function (o, close) {
       var vid = DB.uid();
-      state.visits.push({ id: vid, doctorId: doctorId, date: o.date, decided: o.decided });
+      state.visits.push({ id: vid, doctorId: doctorId, date: o.date, decided: o.decided, extra: o.extra });
       (o.tasks || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (x) { state.tasks.push({ id: DB.uid(), doctorId: doctorId, text: x, type: 'other', due: o.due, done: false }); });
       (o.asked || []).forEach(function (q) { var x = M.byId(state.questions, q); if (x) x.done = true; });
       (o.forgot || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (x) { state.questions.push({ id: DB.uid(), doctorId: doctorId, text: x, done: false }); });
@@ -399,6 +407,7 @@
     var fields = [{ k: 'date', l: 'תאריך', t: 'date', v: v.date, req: true }, { k: 'doctorId', l: 'רופא / מטפל', t: 'select', o: docOptions(), v: v.doctorId }];
     if (isTalk(v.doctorId)) fields.push({ k: 'came', l: 'מה עלה בפגישה', t: 'area', v: v.came, mic: true }, { k: 'took', l: 'מה לקחתי', t: 'area', v: v.took, mic: true });
     if (!isTalk(v.doctorId) || v.decided) fields.push({ k: 'decided', l: 'מה הוחלט', t: 'area', v: v.decided, mic: true });
+    fields.push({ k: 'extra', l: 'שדות נוספים (רשות)', t: 'extra', v: v.extra });
     form('עריכת ביקור', fields,
       function (o) { Object.assign(v, o); save('נשמר'); }, { del: function () { state.visits = state.visits.filter(function (x) { return x.id !== id; }); save(); } });
   };
@@ -414,7 +423,7 @@
     h += now.map(function (m) {
       var st = M.stock(m, t), rn = M.renewal(m, t), times = M.remindTimes(m), ba = M.beforeAfter(state, m, t), help = M.lastHelp(state, m.id);
       var due = !state.medlog.some(function (l) { return l.medId === m.id && M.num(t) - M.num(l.date) < 7; });
-      return '<div class="tr-card"><h3>' + esc(m.name) + (m.dose ? ' <small>' + esc(m.dose) + '</small>' : '') + '</h3><p class="tr-mute">' + esc([m.when, m.reason && 'בשביל ' + m.reason, docName(m.doctorId) && 'רשם: ' + docName(m.doctorId), m.start && 'מ-' + M.he(m.start)].filter(Boolean).join(' · ')) + '</p>' +
+      return '<div class="tr-card"><h3>' + esc(m.name) + (m.dose ? ' <small>' + esc(m.dose) + '</small>' : '') + '</h3><p class="tr-mute">' + esc([m.when, m.reason && 'בשביל ' + m.reason, docName(m.doctorId) && 'רשם: ' + docName(m.doctorId), m.start && 'מ-' + M.he(m.start), extraText(m.extra)].filter(Boolean).join(' · ')) + '</p>' +
         (st ? '<p class="' + (st.low ? 'tr-warn' : '') + '">נשארו בערך ' + st.days + ' ימים' + (rn ? ' · לחדש מרשם עד יום ' + weekday(rn.askBy) + ' ' + M.he(rn.askBy) : '') + '</p>' : '') +
         '<p>⏰ ' + (times.length ? 'תזכורות: <b dir="ltr">' + times.join(' · ') + '</b>' : 'בלי תזכורות') + '</p>' +
         (m.kind === 'treatment' ? '' : '<label class="tr-f">מרשם <select data-chg="rxstate" data-id="' + m.id + '">' + RX.map(function (r) { return '<option value="' + r[0] + '"' + ((m.rx || 'ok') === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select></label>') +
@@ -448,7 +457,8 @@
       { k: 'perDay', l: 'כמה כדורים ביום', t: 'number', v: m.perDay },
       { k: 'pillsLeft', l: 'כמה כדורים יש לי היום', t: 'number', v: id && M.stock(m, today()) ? M.stock(m, today()).days * m.perDay : m.pillsLeft },
       { k: 'pack', l: 'כמה כדורים בחבילה', t: 'number', v: m.pack },
-      { k: 'metrics', l: 'על אילו מדדים זה אמור להשפיע', t: 'checks', o: metricOptions(), v: m.metrics || [] }
+      { k: 'metrics', l: 'על אילו מדדים זה אמור להשפיע', t: 'checks', o: metricOptions(), v: m.metrics || [] },
+      { k: 'extra', l: 'שדות נוספים (רשות)', t: 'extra', v: m.extra }
     ], function (o, close) {
       var before = id ? TR.remSig(m) : '', saved = m;
       // מספרים נשמרים כמספרים, כדי ששחזור מגיבוי יחזיר תיק זהה
@@ -599,7 +609,7 @@
     if (el &&acts[el.getAttribute('data-chg')]) acts[el.getAttribute('data-chg')](el.getAttribute('data-id') || '', el);
   });
 
-  TR.core = { esc: esc, used: used, toast: toast, save: save, btn: btn, form: form, sheet: sheet, closeSheet: closeSheet, render: render, go: go, copy: copy, wa: wa, download: download, spark: spark, arrow: arrow, doc: doc, med: med, docName: docName, docOptions: docOptions, today: today, weekday: weekday, nextDoctors: nextDoctors, isTalk: isTalk, goalsHtml: goalsHtml, practiceBtn: practiceBtn };
+  TR.core = { extraText: extraText, esc: esc, used: used, toast: toast, save: save, btn: btn, form: form, sheet: sheet, closeSheet: closeSheet, render: render, go: go, copy: copy, wa: wa, download: download, spark: spark, arrow: arrow, doc: doc, med: med, docName: docName, docOptions: docOptions, today: today, weekday: weekday, nextDoctors: nextDoctors, isTalk: isTalk, goalsHtml: goalsHtml, practiceBtn: practiceBtn };
   TR.setState = function (s) { TR.state = state = s; if (s.demo) demoBefore = clone(s); render(); };
 
   // הדפים האחרים (מסמכים, לפגישה, למטפל, זכויות, עוד) נטענים אחרי הקובץ הזה; מתחילים כשכולם כאן

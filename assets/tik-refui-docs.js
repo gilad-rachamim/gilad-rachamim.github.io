@@ -131,7 +131,7 @@
   function item(d, q) {
       var snip = '', a = areaInfo(d), area = TR.k.AREAS.filter(function (z) { return z[0] === a.area; })[0][1] + (a.guess ? ' (משוער)' : '');
       if (q) { var i = d.text.toLowerCase().indexOf(q.toLowerCase()); if (i >= 0) snip = '…' + d.text.slice(Math.max(0, i - 30), i + 60).replace(/\n/g, ' ') + '…'; }
-      return '<li><span><b>' + esc(d.title) + '</b> <small>' + esc([d.date ? (d.dateSrc === 'file' ? '~ ' : '') + M.he(d.date) : '', area, C.docName(d.doctorId), snip].filter(Boolean).join(' · ')) + '</small></span>' + btn('file_open', 'לפתוח', d.id, 'tr-sm') + '</li>';
+      return '<li><span><b>' + esc(d.title) + '</b> <small>' + esc([d.date ? (d.dateSrc === 'file' ? '~ ' : '') + M.he(d.date) : '', area, C.docName(d.doctorId), C.extraText(d.extra), snip].filter(Boolean).join(' · ')) + '</small></span>' + btn('file_open', 'לפתוח', d.id, 'tr-sm') + '</li>';
   }
   document.getElementById('tr-app').addEventListener('input', function (e) {
     if (!e.target.hasAttribute('data-q')) return;
@@ -233,7 +233,7 @@
   }
   acts.file_open = function (id) {
     var d = M.byId(S().docs, id);
-    C.sheet(d.title, '<p class="tr-mute">' + esc([M.he(d.date), C.docName(d.doctorId)].filter(Boolean).join(' · ')) + '</p><pre class="tr-pre">' + esc(d.text || 'אין טקסט') + '</pre><div class="tr-row">' + (d.fileId ? btn('file_raw', 'לפתוח את הקובץ המקורי', id, 'tr-main') : '') + (d.text ? btn('file_extract', 'לחלץ פרטים', id) : '') + btn('file_edit', 'עריכה', id) + '</div>');
+    C.sheet(d.title, '<p class="tr-mute">' + esc([M.he(d.date), C.docName(d.doctorId), C.extraText(d.extra)].filter(Boolean).join(' · ')) + '</p><pre class="tr-pre">' + esc(d.text || 'אין טקסט') + '</pre><div class="tr-row">' + (d.fileId ? btn('file_raw', 'לפתוח את הקובץ המקורי', id, 'tr-main') : '') + (d.text ? btn('file_extract', 'לחלץ פרטים', id) : '') + btn('file_edit', 'עריכה', id) + '</div>');
   };
   acts.file_extract = function (id) {
     var d = M.byId(S().docs, id);
@@ -247,7 +247,7 @@
     var d = M.byId(S().docs, id);
     var K = TR.k, tip = d.area ? '' : K.classify(d.text, d.fileName).area;
     var areas = [['', 'לא נקבע' + (tip && tip !== 'iyun' ? ' (הצעה: ' + K.AREAS.filter(function (a) { return a[0] === tip; })[0][1] + ')' : '')]].concat(K.AREAS.map(function (a) { return [a[0], a[1]]; }));
-    C.form('עריכת מסמך', [{ k: 'title', l: 'שם', v: d.title, req: true }, { k: 'date', l: 'תאריך', t: 'date', v: d.date }, { k: 'area', l: 'תחום', t: 'select', o: areas, v: d.area || '' }, { k: 'doctorId', l: 'רופא', t: 'select', o: C.docOptions(), v: d.doctorId }, { k: 'text', l: 'טקסט', t: 'area', rows: 7, v: d.text }],
+    C.form('עריכת מסמך', [{ k: 'title', l: 'שם', v: d.title, req: true }, { k: 'date', l: 'תאריך', t: 'date', v: d.date }, { k: 'area', l: 'תחום', t: 'select', o: areas, v: d.area || '' }, { k: 'doctorId', l: 'רופא', t: 'select', o: C.docOptions(), v: d.doctorId }, { k: 'text', l: 'טקסט', t: 'area', rows: 7, v: d.text }, { k: 'extra', l: 'שדות נוספים (רשות)', t: 'extra', v: d.extra }],
       function (o) {
         if (o.date !== (d.date || '')) d.dateSrc = 'user';
         if (o.area === (d.area || '')) delete o.area; else { d.areaSrc = 'user'; d.why = ''; }
