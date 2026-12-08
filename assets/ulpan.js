@@ -525,7 +525,8 @@
     if (TG) { offerTg(blob); return; }
     var url = URL.createObjectURL(blob), file = null; try { file = new File([blob], name, { type: 'audio/mpeg' }); } catch (e) {}
     var can = file && navigator.canShare && navigator.canShare({ files: [file] });
-    $('ul-file-out').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" href="' + url + '" download="' + esc(name) + '" id="ul-dl">⬇ להוריד MP3</a>' + (can ? '<button class="btn btn-line btn-sm" type="button" id="ul-share">לשתף</button>' : '') + '</div>';
+    $('ul-file-out').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" href="' + url + '" download="' + esc(name) + '" id="ul-dl">⬇ להוריד MP3</a>' + (can ? '<button class="btn btn-line btn-sm" type="button" id="ul-share">לשתף</button>' : '') + '</div><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" id="ul-tgclip" href="https://t.me/GiladKaraokeBot?start=clip" target="_blank" rel="noopener">🎬 רוצה קליפ? ממשיכים בטלגרם</a></div><p class="hint">מורידים את ה-MP3 ושולחים אותו לבוט.</p>';
+    $('ul-tgclip').onclick = function () { used('tg_clip'); };
     $('ul-dl').onclick = function () { used('download'); };
     if (can) $('ul-share').onclick = function () { used('share'); navigator.share({ files: [file], title: music.name || 'השיר שלי' }).catch(function () {}); };
   }
