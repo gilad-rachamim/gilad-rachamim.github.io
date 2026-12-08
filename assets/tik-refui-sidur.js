@@ -26,6 +26,76 @@
   function byDate(a, b) { return (a.date || '') < (b.date || '') ? 1 : (a.date || '') > (b.date || '') ? -1 : 0; }
   function minutes(n) { var m = Math.max(1, Math.round(n * 20 / 60)); return m === 1 ? 'כדקה' : 'כ-' + m + ' דקות'; }
 
+  // ---------- מאיפה עוד לאסוף ----------
+  var COLLECT = [
+    ['mail', 'המייל', 'לחפש: "סיכום ביקור", "מצורף", pdf'],
+    ['kupa', 'קופת החולים', 'באתר או באפליקציה: סיכומים, בדיקות, מרשמים'],
+    ['shikum', 'אגף השיקום', 'באזור האישי: מסמכים, החלטות, פרוטוקולי ועדות'],
+    ['holim', 'בתי חולים', 'סיכומי אשפוז ומיון, דרך רשומות רפואיות'],
+    ['tzava', 'התיק הרפואי הצבאי', ''],
+    ['hadmaya', 'מכוני הדמיה ומעבדות', 'פענוחים ותוצאות'],
+    ['prati', 'מטפלים פרטיים', 'סיכומים וחוות דעת'],
+    ['phone', 'הגלריה והווטסאפ בטלפון', 'צילומים של מסמכים וקבצים ששלחו לכם']
+  ];
+  function collected() { var c = S().profile.collect || {}; return COLLECT.filter(function (x) { return c[x[0]]; }).length; }
+  function collectHtml(ro) {
+    var c = S().profile.collect || {};
+    return '<details class="tr-card sid-col" data-area="collect"' + (open.collect ? ' open' : '') + '><summary><b>מאיפה עוד לאסוף</b> <span class="sid-got">אספתי ' + collected() + ' מתוך ' + COLLECT.length + '</span></summary><ul class="sid-list">' + COLLECT.map(function (x) {
+      return '<li class="sid-row"><label class="tr-check"><input type="checkbox" data-chg="sid_collect" data-id="' + x[0] + '"' + (c[x[0]] ? ' checked' : '') + (ro ? ' disabled' : '') + '> <span><b>' + x[1] + '</b>' + (x[2] ? '<br><small>' + esc(x[2]) + '</small>' : '') + '</span></label>' +
+        (run || ro ? '' : '<label class="tr-b tr-sm tr-file">להוסיף מסמכים<input type="file" multiple accept="application/pdf,image/*" data-chg="sid_add" aria-label="להוסיף מסמכים: ' + x[1] + '"></label>') + '</li>';
+    }).join('') + '</ul></details>';
+  }
+  acts.sid_collect = function (key, el) {
+    if (DB.newer(S())) return;
+    var p = S().profile, c = Object.assign({}, p.collect);
+    if (el.checked) c[key] = true; else delete c[key];
+    p.collect = c;
+    var got = document.querySelector('.sid-got');
+    if (got) got.textContent = 'אספתי ' + collected() + ' מתוך ' + COLLECT.length;
+    if (!S().demo) persist().catch(function () {});
+  };
+
+  // ---------- להוריד את כל התיק ----------
+  var link = '', making = false;
+  function mb(n) { return n < 1048576 ? 'פחות מ-1MB' : Math.round(n / 1048576) + 'MB'; }
+  function info(d) { var a = TR.areaInfo(d); return { area: a.area, guess: a.guess, doctor: C.docName(d.doctorId) }; }
+  acts.arc_open = function () {
+    var docs = S().docs.filter(function (d) { return !d.draft; }), waiting = S().docs.length - docs.length;
+    if (!docs.length) { C.toast('אין עוד מסמכים להוריד.'); return; }
+    var by = K.AREAS.map(function (a) { var l = docs.filter(function (d) { return info(d).area === a[0]; }); return { key: a[0], label: a[1], n: l.length, guess: l.filter(function (d) { return info(d).guess; }).length }; }).filter(function (a) { return a.n; });
+    C.sheet('להוריד את כל התיק', '<p class="tr-warn">הארכיון לא מוצפן. מי שמקבל אותו רואה הכול.</p><p class="tr-mute">קובץ zip אחד: תיקייה לכל תחום, ואינדקס שנפתח בדפדפן. הוא נוצר בטלפון ולא עולה לשום מקום. זה לא תחליף לגיבוי – אי אפשר לשחזר ממנו את התיק.' + (waiting ? ' מסמכים שמחכים לאישור לא נכנסים.' : '') + '</p>' +
+      '<div class="tr-row">' + btn('arc_make', 'להוריד הכול (' + docs.length + ')', '', 'tr-main') + '</div><p>או רק תחום אחד:</p><div class="tr-row">' + by.map(function (a) { return btn('arc_make', a.label + ' (' + a.n + ')', a.key, 'tr-sm'); }).join('') + '</div>' +
+      (by.some(function (a) { return a.guess; }) ? '<p class="tr-mute">בחלק מהמסמכים התחום משוער. לפני ששולחים תחום אחד למישהו, כדאי לבדוק מה נכנס אליו.</p>' : '') +
+      '<p class="tr-status arc-status" aria-live="polite"></p><div class="tr-row arc-out"></div>');
+  };
+  acts.arc_make = function (only) {
+    if (making) return;
+    var status = document.querySelector('.arc-status'), out = document.querySelector('.arc-out');
+    if (!status || !TR.zip) return;
+    var say = function (t) { status.textContent = t; };
+    making = true;
+    if (link) URL.revokeObjectURL(link);
+    link = ''; out.innerHTML = '';
+    say('אוסף את המסמכים…');
+    var made;
+    TR.zip.archive(S().docs, K.AREAS, info, DB.getFile, C.today(), only).then(function (a) {
+      made = a;
+      return TR.zip.zipStore(a.entries, function (i, n) { say('מכין את הקובץ… ' + i + ' מתוך ' + n); });
+    }).then(function (blob) {
+      making = false;
+      // קישור שלוחצים עליו: בחלק מהטלפונים הורדה אוטומטית אחרי המתנה נחסמת
+      link = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.className = 'tr-b tr-main'; a.href = link; a.download = made.name; a.textContent = 'לשמור את הקובץ (' + mb(blob.size) + ')';
+      out.appendChild(a);
+      say('מוכן. ' + made.count + ' מסמכים.' + (made.missing ? ' ב-' + made.missing + ' מהם הקובץ המקורי לא נמצא.' : ''));
+      C.used('archive');
+    }).catch(function (e) {
+      making = false;
+      say(e && e.message === 'too-big' ? 'התיק גדול מדי לקובץ אחד. אפשר להוריד תחום אחד בכל פעם.' : 'לא הצלחתי להכין את הקובץ. אפשר לנסות תחום אחד בכל פעם, או לנסות ממחשב.');
+    });
+  };
+
   // ---------- המסך ----------
   function rowHtml(d) {
     var when = d.date ? (d.dateSrc === 'file' ? '~ ' : '') + M.he(d.date) : 'בלי תאריך';
@@ -47,7 +117,7 @@
     var head = '<div class="tr-card"><h3>לסדר הרבה מסמכים בבת אחת</h3><p class="tr-mute">בוחרים את כל הקבצים יחד. הכלי מציע תחום ותאריך, ואתם מאשרים. הכול נשאר בטלפון הזה.</p>' +
       (ro ? '<p class="tr-warn">התיק לקריאה בלבד עד לרענון.</p>' : run ? '' : '<div class="tr-row"><label class="tr-b tr-main tr-file">📂 לבחור קבצים<input type="file" multiple accept="application/pdf,image/*" data-chg="sid_add"></label>' + btn('tab', '→ למסמכים', 'files') + '</div>') +
       '<p class="tr-status sid-status" aria-live="polite">' + esc(run ? run.text : '') + '</p>' + (run ? '<div class="tr-row">' + btn('sid_stop', 'לעצור') + '</div>' : '') +
-      (report && !run ? '<p class="tr-soft sid-report">' + esc(report) + '</p>' : '') + '</div>';
+      (report && !run ? '<p class="tr-soft sid-report">' + esc(report) + '</p>' : '') + '</div>' + collectHtml(ro);
     if (!l.length) return head;
     var groups = ORDER.map(function (k) { return groupHtml(k, l.filter(function (d) { return areaOf(d) === k; })); }).join('');
     var tools = !run && !ro && scans ? '<div class="tr-card"><p>' + (scans === 1 ? 'קובץ אחד סרוק' : scans + ' קבצים סרוקים') + ' בלי טקסט. אפשר לזהות את האותיות כאן בטלפון, כדי להציע תחום ותאריך.</p>' + btn('sid_ocr', 'לזהות טקסט ב-' + scans + ' קבצים סרוקים (' + minutes(scans) + ')') + '</div>' : '';

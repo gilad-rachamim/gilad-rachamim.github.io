@@ -93,17 +93,45 @@
     var q = (ui.q || '').trim(), waiting = S().docs.length - kept().length;
     var sidur = '<div class="tr-card">' + (waiting ? '<p class="tr-warn">' + (waiting === 1 ? 'מסמך אחד מחכה לאישור' : 'יש ' + waiting + ' מסמכים שמחכים לאישור') + '</p>' + btn('sid_open', 'להמשיך לאשר', '', 'tr-main') : btn('sid_open', '📂 לסדר הרבה מסמכים בבת אחת')) + '</div>';
     return '<div class="tr-card"><h3>להוסיף סיכום רפואי</h3><p class="tr-mute">הקובץ נקרא ונשמר רק בטלפון הזה. שום דבר לא עולה לשרת.</p><div class="tr-row"><label class="tr-b tr-main tr-file">📄 PDF או צילום<input type="file" accept="application/pdf,image/*" data-chg="file_add"></label>' + btn('paste', 'להדביק טקסט') + '</div><p class="tr-status" aria-live="polite"></p></div>' + sidur +
-      (kept().length ? '<label class="tr-f">חיפוש בכל המסמכים <input type="search" data-q value="' + esc(q) + '" placeholder="אבחנה, תרופה, שם רופא"></label><div class="tr-found">' + found(q) + '</div>' : '<p class="tr-mute">עוד אין מסמכים.</p>');
+      (kept().length ? '<div class="tr-card">' + btn('arc_open', '⬇️ להוריד את כל התיק') + '</div><div class="tr-chips tr-areas" role="group" aria-label="סינון לפי תחום">' + chips() + '</div><label class="tr-f">חיפוש בכל המסמכים <input type="search" data-q value="' + esc(q) + '" placeholder="אבחנה, תרופה, שם רופא"></label><div class="tr-found">' + found(q) + '</div>' : '<p class="tr-mute">עוד אין מסמכים.</p>');
+  };
+  // תחום להצגה בלבד: מסמך ישן בלי תחום מקבל הצעה, ושום דבר לא נכתב לרשומה
+  var guesses = new WeakMap();
+  function areaInfo(d) {
+    var K = TR.k;
+    if (K.AREAS.some(function (a) { return a[0] === d.area; })) return { area: d.area, guess: false };
+    var g = guesses.get(d);
+    if (!g || g.text !== d.text) guesses.set(d, g = { text: d.text, area: K.classify(d.text, d.fileName).area });
+    return { area: g.area, guess: true };
+  }
+  TR.areaInfo = areaInfo;
+  function chips() {
+    var n = {};
+    kept().forEach(function (d) { var k = areaInfo(d).area; n[k] = (n[k] || 0) + 1; });
+    return [['', 'הכול', kept().length]].concat(TR.k.AREAS.map(function (a) { return [a[0], a[1], n[a[0]] || 0]; }))
+      .map(function (a) { var on = (ui.area || '') === a[0]; return '<button type="button" class="tr-b tr-sm' + (on ? ' tr-on' : '') + '" data-act="file_area" data-id="' + a[0] + '" aria-pressed="' + on + '">' + a[1] + ' (' + a[2] + ')</button>'; }).join('');
+  }
+  acts.file_area = function (key) {
+    ui.area = key;
+    document.querySelector('.tr-areas').innerHTML = chips();
+    document.querySelector('.tr-found').innerHTML = found((ui.q || '').trim());
   };
   function found(q) {
-    var l = kept().filter(function (d) { return !q || (d.title + ' ' + d.text + ' ' + C.docName(d.doctorId)).toLowerCase().indexOf(q.toLowerCase()) >= 0; })
+    var l = kept().filter(function (d) { return (!ui.area || areaInfo(d).area === ui.area) && (!q || (d.title + ' ' + d.text + ' ' + C.docName(d.doctorId)).toLowerCase().indexOf(q.toLowerCase()) >= 0); })
       .sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; });
     if (!l.length) return '<p class="tr-mute">לא נמצא.</p>';
-    return '<ul class="tr-list">' + l.map(function (d) {
-      var snip = '';
+    var years = [];
+    l.forEach(function (d) {
+      var y = /^\d{4}/.test(d.date || '') ? d.date.slice(0, 4) : 'בלי תאריך';
+      if (!years.length || years[years.length - 1].y !== y) years.push({ y: y, items: [] });
+      years[years.length - 1].items.push(d);
+    });
+    return years.map(function (g) { return '<h4 class="tr-year">' + g.y + '</h4><ul class="tr-list">' + g.items.map(function (d) { return item(d, q); }).join('') + '</ul>'; }).join('');
+  }
+  function item(d, q) {
+      var snip = '', a = areaInfo(d), area = TR.k.AREAS.filter(function (z) { return z[0] === a.area; })[0][1] + (a.guess ? ' (משוער)' : '');
       if (q) { var i = d.text.toLowerCase().indexOf(q.toLowerCase()); if (i >= 0) snip = '…' + d.text.slice(Math.max(0, i - 30), i + 60).replace(/\n/g, ' ') + '…'; }
-      return '<li><span><b>' + esc(d.title) + '</b> <small>' + esc([M.he(d.date), C.docName(d.doctorId), snip].filter(Boolean).join(' · ')) + '</small></span>' + btn('file_open', 'לפתוח', d.id, 'tr-sm') + '</li>';
-    }).join('') + '</ul>';
+      return '<li><span><b>' + esc(d.title) + '</b> <small>' + esc([d.date ? (d.dateSrc === 'file' ? '~ ' : '') + M.he(d.date) : '', area, C.docName(d.doctorId), snip].filter(Boolean).join(' · ')) + '</small></span>' + btn('file_open', 'לפתוח', d.id, 'tr-sm') + '</li>';
   }
   document.getElementById('tr-app').addEventListener('input', function (e) {
     if (!e.target.hasAttribute('data-q')) return;

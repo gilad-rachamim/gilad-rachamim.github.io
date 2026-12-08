@@ -160,12 +160,19 @@
 
   // ---------- גיבוי: כל התיק כולל הקבצים, מוצפן בסיסמה ----------
   function toDataUrl(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(blob); }); }
+  // הגיבוי נבנה כולו בזיכרון: מעל BACKUP_MAX הדפדפן לא יצליח להכין או לפתוח אותו
+  var BACKUP_BIG = 80 * 1048576, BACKUP_MAX = 250 * 1048576;
+  function filesSize(state) {
+    var total = 0;
+    return state.docs.reduce(function (p, d) { return p.then(function () { return d.fileId && !d.draft ? getFile(d.fileId).then(function (b) { total += b && b.size || 0; }) : null; }); }, Promise.resolve()).then(function () { return total; });
+  }
   function exportBackup(state, pass) {
     var files = {};
     // טיוטות שעוד לא אושרו לא נכנסות לגיבוי
     state = Object.assign({}, state, { docs: state.docs.filter(function (d) { return !d.draft; }) });
     var ids = state.docs.map(function (d) { return d.fileId; }).filter(Boolean);
-    return ids.reduce(function (p, id) { return p.then(function () { return getFile(id).then(function (b) { return b ? toDataUrl(b).then(function (u) { files[id] = u; }) : null; }); }); }, Promise.resolve())
+    return filesSize(state).then(function (n) { if (n > BACKUP_MAX) throw new Error('too-big'); })
+      .then(function () { return ids.reduce(function (p, id) { return p.then(function () { return getFile(id).then(function (b) { return b ? toDataUrl(b).then(function (u) { files[id] = u; }) : null; }); }); }, Promise.resolve()); })
       .then(function () { return seal({ app: 'tik-refui', at: new Date().toISOString(), state: state, files: files }, pass); });
   }
   function importBackup(str, pass) {
@@ -175,7 +182,14 @@
       // רק קבצים שמוטמעים בגיבוי עצמו (data:), כדי שגיבוי זדוני לא יגרום לפנייה לרשת
       var ids = Object.keys(o.files || {}).filter(function (id) { return /^[A-Za-z0-9_-]+$/.test(id) && /^data:/.test(String(o.files[id])); });
       return ids.reduce(function (p, id) { return p.then(function () { return fetch(o.files[id]).then(function (r) { return r.blob(); }).then(function (b) { return putFile(id, b); }); }); }, Promise.resolve())
-        .then(function () { return normalize(megamot().cleanBackup(o.state)); });
+        .then(load)
+        .then(function (now) {
+          var s = normalize(megamot().cleanBackup(o.state)), have = {};
+          s.docs.forEach(function (d) { have[d.id] = true; });
+          // מסמכים שמחכים לאישור לא נמצאים בגיבוי, ולכן השחזור לא מוחק אותם
+          if (now) now.docs.forEach(function (d) { if (d.draft && !have[d.id]) s.docs.push(d); });
+          return s;
+        });
     });
   }
 
@@ -259,6 +273,6 @@
     return s;
   }
 
-  var api = { VER: VER, newer: newer, adopt: adopt, empty: empty, normalize: normalize,uid: uid, load: load, save: save, putFile: putFile, getFile: getFile, delFile: delFile, wipe: wipe, seal: seal, unseal: unseal, linkCode: linkCode, showCode: showCode, cleanCode: cleanCode,exportBackup: exportBackup, importBackup: importBackup, oldData: oldData, importOld: importOld, demo: demo };
+  var api = { VER: VER, newer: newer, adopt: adopt, empty: empty, normalize: normalize,uid: uid, load: load, save: save, putFile: putFile, getFile: getFile, delFile: delFile, wipe: wipe, seal: seal, unseal: unseal, linkCode: linkCode, showCode: showCode, cleanCode: cleanCode,exportBackup: exportBackup, filesSize: filesSize, BACKUP_BIG: BACKUP_BIG, BACKUP_MAX: BACKUP_MAX, importBackup: importBackup, oldData: oldData, importOld: importOld, demo: demo };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (root.TR = root.TR || {}).db = api;
 })(typeof window !== 'undefined' ? window : this);
