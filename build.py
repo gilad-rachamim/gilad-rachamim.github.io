@@ -51,7 +51,7 @@ SITES = {
         "og": "og-kelim.jpg?v=4", "icon": "kelim",
         "desc": "כלים פשוטים, בחינם, לכל מי שצריך הנגשה",
         # התיק הרפואי: מסך הבית ו"קשה לי עכשיו" חייבים לעבוד גם בלי אינטרנט
-        "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/tik-refui-bayit.js", "/assets/tik-refui-bayit.css", "/assets/tik-refui-sidur.js", "/assets/tik-refui-zip.js", "/assets/tik-refui-megamot.js", "/assets/tik-refui-tizkorot.js", "/assets/tik-refui-merkaz.js", "/assets/tik-refui-maakavim.js"],
+        "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/tik-refui-bayit.js", "/assets/tik-refui-bayit.css", "/assets/tik-refui-sidur.js", "/assets/tik-refui-zip.js", "/assets/tik-refui-megamot.js", "/assets/tik-refui-tizkorot.js", "/assets/tik-refui-merkaz.js", "/assets/tik-refui-maakavim.js", "/assets/tik-refui-melave.js"],
         "nav": [("tchumim", "/kelim/#tchumim", "התחומים"), ("tamlul", "/kelim/tamlul/", "תמלול"),
                 ("kodesh", "/kodesh/", "כלי קודש"), ("rotzim", "/kelim/bakasha/", "רוצים כלי?"),
                 ("litmoch", "/kelim/#litmoch", "לתמוך"), ("mi", "/kelim/#mi", "מי אני")],
@@ -1058,6 +1058,18 @@ def _related_index():
             idx[u] = [rows[(i + k) % n] for k in range(1, min(RELATED_N, n - 1) + 1)]
     return idx
 
+# כלים אחים של התיק הרפואי: שורה אחת עם קישור חזרה אליו (בדפים שעוד אין בהם קישור)
+TIK_SIBLINGS = {"/kelim/briut/tizkorot/", "/kelim/machshev/tizkoret/", "/nefesh/koach/", "/nefesh/mishpacha/",
+                "/kelim/shikum/vaada/", "/kelim/shikum/tik/", "/kelim/shikum/yoman/", "/kelim/shikum/shaot/"}
+
+
+def tik_line(url):
+    if url.replace(BASE, "") not in TIK_SIBLINGS:
+        return ""
+    return ('<p style="max-width:46rem;margin:1.5rem auto 0;padding:0 1.1rem">הכול במקום אחד: '
+            '<a href="/kelim/briut/tik-refui/">התיק הרפואי שלי</a></p>')
+
+
 def related_block(meta, url):
     global _RELATED
     if _RELATED is None:
@@ -1660,7 +1672,7 @@ for path in sorted(SRC.rglob("*.html")):
     content, mdr_list = madrich_hub(content)
     content, yv_ld, yv_head = (video_block(meta, url, content, [MADRICHIM[meta["tool"]]["youtube"]] if mdr_blk else []) if site or "<!--video-->" in content
                                 else (content.replace("<!--video-->", ""), "", ""))
-    content += "" if meta.get("guest") else related_block(meta, url)
+    content += "" if meta.get("guest") else tik_line(url) + related_block(meta, url)
     og_own = "og/" + url_path.strip("/").replace("/", "-") + ".jpg"
     og_default = og_own + "?v=4" if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
     # דפי המתנה (29.11.2026): הקישור נשלח בווטסאפ, ולכן צריך תמונת שיתוף של מיזם הכלים (חוץ מדפי המוהל)
