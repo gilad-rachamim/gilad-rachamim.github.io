@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* Shabbat times for the USA (/kodesh/shabat/en/): candle lighting, Havdalah, Rabbeinu Tam, Yom Tov.
    זמני שבת לארה"ב. החישוב: hebcal-core (שקיעה, צאת הכוכבים 8.5°), הכל בדפדפן.
    אותו קוד רץ גם ב-node (tools/shabbat_en.js) כדי לכתוב לוח קבוע בתוך הדף לגוגל. */

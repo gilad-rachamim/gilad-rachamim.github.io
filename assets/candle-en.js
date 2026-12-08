@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* Candle lighting times for the whole year (/kodesh/shabat/en/candle-lighting/): every Shabbat, Yom Tov,
    Yom Kippur and Hanukkah lighting for a US city, with the blessing for each one, calendar file, copy, print.
    זמני הדלקת נרות לשנה שלמה. החישוב: hebcal-core, הערים מ-assets/shabbat-en.js (US_CITIES). הכל בדפדפן.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* Mikvah calendar and niddah (veset) calculator in English: /kodesh/tahara/en/
    Calculation module: assets/tahara-core.js (same rules and sources as the Hebrew tools, docs/tahara-rules.md).
    Everything runs in the browser; nothing is saved or sent. A calculation aid, not a halachic ruling. */

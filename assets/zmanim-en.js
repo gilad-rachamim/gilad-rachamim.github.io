@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* Zmanim (halachic times) for the USA (/kodesh/zmanim/en/).
    זמני היום לארה"ב. החישוב: hebcal-core, הכל בדפדפן. רשימת הערים: assets/shabbat-en.js (US_CITIES).
    אותו קוד רץ גם ב-node (tools/zmanim_en.js) כדי לכתוב לוח קבוע של ניו יורק בתוך הדף לגוגל. */

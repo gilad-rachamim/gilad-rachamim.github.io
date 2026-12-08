@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* Torah portion this week (/kodesh/parasha/en/): this Shabbat's parsha, the coming weeks, the year table,
    and "What is my Torah portion?" for a bar / bat mitzvah or a birth date.
    פרשת השבוע באנגלית. החישוב: hebcal-core (getSedra), חו"ל וישראל. טווחי הפסוקים: ספריא (tools/data/parshiot-sefaria.json).
