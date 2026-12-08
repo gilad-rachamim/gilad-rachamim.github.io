@@ -19,3 +19,14 @@ to use it.
 מותר לצפות באתר ולשתף קישורים אליו.
 
 Contact / ליצירת קשר: gilad4049@gmail.com
+
+Exception - third-party and open-source parts:
+Third-party components (for example in assets/vendor/) are under their own
+licenses. JavaScript files marked "SPDX-License-Identifier: GPL-3.0-or-later",
+and the inline scripts that use the @hebcal libraries, are under
+GPL-3.0-or-later (see assets/vendor/hebcal-bundle/LICENSE.txt). Everything above
+does not restrict any right granted by those licenses. Texts, design, images,
+audio and video remain all rights reserved.
+
+יוצא מן הכלל: רכיבים של צד שלישי וקוד שמסומן ברישיון קוד פתוח – לפי הרישיון
+שלהם. הטקסטים, העיצוב, התמונות, ההקלטות והסרטונים נשארים בכל הזכויות שמורות.
