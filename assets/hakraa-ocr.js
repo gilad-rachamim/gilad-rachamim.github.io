@@ -56,10 +56,10 @@
     }
     return { rows: rows, cols: cols, k: k };
   }
-  // דגימה קטנה מאמצע הצד הימני, לבדוק לאיזה כיוון הכתב נקרא
+  // דגימה מאמצע הדף, לבדוק לאיזה כיוון הכתב נקרא
   function score(w, c) {
-    var two = c.width > c.height * 1.2, x = c.width * (two ? 0.56 : 0.15), wd = c.width * (two ? 0.36 : 0.7);
-    var part = crop(c, x, c.height * 0.3, wd, c.height * 0.35);
+    
+    var part = crop(c, c.width * 0.08, c.height * 0.22, c.width * 0.84, c.height * 0.45);
     return w.recognize(part).then(function (r) { return String(r.data.text || '').replace(/[^א-ת]/g, '').length < 15 ? r.data.confidence / 2 : r.data.confidence; });
   }
   // מנסים את הכיוונים לפי הסדר, ועוצרים בראשון שנקרא טוב
@@ -68,7 +68,7 @@
     var best = 0, top = -1;
     return [0, 90, 270, 180].reduce(function (chain, deg) {
       return chain.then(function () {
-        if (top >= 75) return;
+        if (top >= 70) return;
         return score(w, rotate(src, deg)).then(function (s) { if (s > top) { top = s; best = deg; } });
       });
     }, Promise.resolve()).then(function () { state.deg = best; return best; });
@@ -82,7 +82,9 @@
       if (cols[i] < 0.02) { run++; if (run > best) { best = run; bestAt = i - run / 2; } } else run = 0;
       if (cols[i] > dark) { dark = cols[i]; darkAt = i; }
     }
-    var at = best >= 4 ? bestAt : (dark > 0.5 ? darkAt : cols.length / 2);
+    // בלי קפל ברור (רווח לבן רחב או פס שחור) זה עמוד אחד רחב, ולא חותכים באמצע השורות
+    if (best < cols.length * 0.03 && dark <= 0.5) return [c];
+    var at = best >= cols.length * 0.03 ? bestAt : darkAt;
     var x = Math.round(at / p.k);
     return [crop(c, x, 0, c.width - x, c.height), crop(c, 0, 0, x, c.height)];
   }
