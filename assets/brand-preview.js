@@ -49,10 +49,21 @@
     var sel = $("select", em), code = $("textarea", em), view = $("iframe", em), copy = $("[data-em-copy]", em), ok = $("[data-em-ok]", em);
     function render() {
       var o = sel.options[sel.selectedIndex], slug = o.value, title = o.textContent, h = o.getAttribute("data-h") || "640";
-      var src = "https://hakelim.com/kelim/b/free/" + slug + "/?embed=1";
+      var path = "/kelim/b/free/" + slug + "/?embed=1";
+      var w = o.getAttribute("data-w"), cityBox = $("[data-em-city]", em);
+      if (cityBox) cityBox.hidden = !w || w === "taarich";
+      if (w) {
+        var c = $("#em-city", em);
+        path = "/kelim/widget/luach/?w=" + w + (w === "taarich" ? "" : "&city=" + c.value) + "&emb=1";
+        if (w !== "taarich") title += " – " + c.options[c.selectedIndex].textContent;
+      }
+      var src = "https://hakelim.com" + path;
       code.value = '<iframe src="' + src + '" data-hk-embed title="' + title + '" loading="lazy" style="width:100%;max-width:720px;height:' + h + 'px;border:0;display:block;margin:0 auto"></iframe>\n<script src="https://hakelim.com/assets/hk-embed.js" defer></script>';
-      view.src = "/kelim/b/free/" + slug + "/?embed=1";
+      view.src = path;
+      view.style.height = h + "px";
     }
+    var citySel = $("#em-city", em);
+    if (citySel) citySel.addEventListener("change", render);
     sel.addEventListener("change", render); render();
     copy.addEventListener("click", function () {
       code.select();
