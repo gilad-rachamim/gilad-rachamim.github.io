@@ -23,6 +23,10 @@
   function every(r) { return Math.max(1, Math.min(99, parseInt(r.every, 10) || 1)); }
   // המופע הראשון של תזכורת אישית מתאריך from והלאה. '' = אין
   function nextOn(r, from) {
+    var d = anyNext(r, from);
+    return r.till && d > r.till ? '' : d;
+  }
+  function anyNext(r, from) {
     var start = r.date, n = every(r), i, d;
     if (!r.freq || r.freq === 'once') return start >= from ? start : '';
     if (r.freq === 'day') return start >= from ? start : add(start, Math.ceil((M.num(from) - M.num(start)) / n) * n);
@@ -142,6 +146,7 @@
       var days = []; for (var i = 28; i <= d; i++) days.push(i);
       q += (r.freq === 'year' ? ';BYMONTH=' + +r.date.slice(5, 7) : '') + ';BYMONTHDAY=' + days.join(',') + ';BYSETPOS=-1';
     }
+    if (r.till) q += ';UNTIL=' + r.till.replace(/-/g, '') + 'T235959';
     return q;
   }
   // האירועים שאינם תרופות (התרופות נבנות ב-M.medsIcs). alarms יחסית לתחילת האירוע

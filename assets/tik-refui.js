@@ -558,6 +558,7 @@
   };
 
   // ---------- ניווט ולוח ----------
+  function hasOld() { return TR.melave ? TR.melave.found(state, function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, today()).length > 0 : DB.oldData().any; }
   function render() {
     var nav = app.querySelector('.tr-tabs'), body = app.querySelector('.tr-body');
     nav.innerHTML = TABS.map(function (t) { return '<button type="button" role="tab" data-act="tab" data-id="' + t[0] + '" aria-selected="' + (ui.tab === t[0]) + '">' + t[1] + '</button>'; }).join('');
@@ -567,7 +568,7 @@
     } else if (state.demo) {
       bar = '<div class="tr-demo"><p><b>זו דוגמה בדויה</b> ("דני") כדי לראות איך זה עובד. אם תכתבו משהו, נשאל אם לשמור אותו בתיק שלכם.</p>' + btn('start', 'להתחיל את התיק שלי', '', 'tr-main') + '</div>';
     } else if (!state.doctors.length && !state.logs.length && !state.meds.length) {
-      bar = '<div class="tr-demo"><p><b>התיק שלכם מוכן.</b> מתחילים בהוספת רופא ותרופות.' + (DB.oldData().any ? ' מצאתי נתונים שכבר רשמתם בכלים אחרים באתר.' : '') + '</p>' + (DB.oldData().any ? btn('import_old', 'לייבא את התרופות והמדדים שכבר רשמתי', '', 'tr-main') : '') + btn('doctor_edit', '+ רופא', '', 'tr-sm') + btn('med_edit', '+ תרופה', '', 'tr-sm') + '</div>';
+      bar = '<div class="tr-demo"><p><b>התיק שלכם מוכן.</b> מתחילים בהוספת רופא ותרופות.' + (hasOld() ? ' מצאתי נתונים שכבר רשמתם בכלים אחרים באתר.' : '') + '</p>' + (hasOld() ? btn('import_old', 'להביא את מה שכבר רשמתי', '', 'tr-main') : '') + btn('doctor_edit', '+ רופא', '', 'tr-sm') + btn('med_edit', '+ תרופה', '', 'tr-sm') + '</div>';
     }
     body.innerHTML = bar + (views[ui.tab] || views.home)();
     var cur = nav.querySelector('[aria-selected=true]');

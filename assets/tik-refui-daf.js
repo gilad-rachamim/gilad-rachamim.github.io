@@ -245,9 +245,10 @@
   function handleHash() {
     var h = window.__trHash || '';
     window.__trHash = '';
-    var m = /^#([dr])=([A-Za-z0-9_-]+)/.exec(h);
+    var m = /^#([drm])=([A-Za-z0-9_-]+)/.exec(h);
     if (!m) return;
     if (m[1] === 'd') askCode(m[2], 'סיכום ממטופל', 'הסיכום מוצפן. את הקוד קיבלתם מהמטופל. שום דבר לא נשמר בשרת.', doctorView);
+    else if (m[1] === 'm') askCode(m[2], 'סיכום ששותף איתך', 'הסיכום מוצפן. את הקוד קיבלתם ממי ששלח. שום דבר לא נשמר.', function (x) { if (TR.showDigest) TR.showDigest(x); });
     else TR.whenUnlocked(function () { askCode(m[2], 'סיכום מהמטפל', 'זה אותו קוד שמסרתם כששלחתם את הקישור.', function (r) { patientReceive(r); }); });
   }
   window.addEventListener('tr-link', handleHash);
