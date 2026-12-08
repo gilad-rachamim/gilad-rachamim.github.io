@@ -5,6 +5,7 @@
 # לראות רשימה:   npx wrangler d1 execute shiduchim --remote --command "SELECT gender,age,area,status FROM waitlist"
 # לראות הקדשות:  npx wrangler d1 execute shiduchim --remote --command "SELECT * FROM hakdasha WHERE status='pending'"
 # בדיקה מקומית:  node test.mjs
+# פתיחת הדפדוף:  npx wrangler secret put OPEN  (הערך 1; כל ערך אחר או היעדר = סגור). סוד ולא [vars], כדי שפריסה לא תאפס.
 name = "shiduchim"
 main = "shiduchim.js"
 compatibility_date = "2026-09-01"

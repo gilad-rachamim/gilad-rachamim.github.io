@@ -1201,6 +1201,11 @@ function kesherMailBody_(j) {
     'הקישור אישי, לא להעביר אותו.' + BR + 'בהצלחה, בעזרת ה\',<br>גילעד' + out];
   if (j.kind === 'fix') return ['נשאר תיקון קטן בכרטיס', 'שלום,' + BR + 'נשאר תיקון קטן בכרטיס שלך. מה לתקן כתוב באזור האישי:<br>' +
     gBtn(mine, 'להיכנס ולתקן') + BR + 'הקישור אישי, לא להעביר אותו.' + BR + 'גילעד' + out];
+  // הצעה לשיחה ותשובה חיובית: שום פרט על הצד השני, רק קישור לאזור האישי
+  if (j.kind === 'offer') return ['מחכה לך בקשה לשיחה 💚', 'שלום,' + BR + 'מחכה לך בקשה לשיחה ב"קשר לחיים". הפרטים רק באזור האישי:<br>' +
+    gBtn(mine, 'לראות ולענות') + BR + 'הקישור אישי, לא להעביר אותו.' + BR + 'בהצלחה, בעזרת ה\',<br>גילעד' + out];
+  if (j.kind === 'match') return ['יש תשובה חיובית! 💚', 'שלום,' + BR + 'יש תשובה חיובית לבקשה ששלחת ב"קשר לחיים". הפרטים רק באזור האישי:<br>' +
+    gBtn(mine, 'להיכנס ולראות') + BR + 'הקישור אישי, לא להעביר אותו.' + BR + 'בהצלחה, בעזרת ה\',<br>גילעד' + out];
   if (j.kind === 'cards') {
     var up = home + 'kartis/?utm_source=mail&utm_medium=cards&utm_campaign=kesher_cards#maagar';
     return ['אפשר להעלות את הכרטיס שלך 💚', 'שלום,' + BR + 'היום נפתחה העלאת הכרטיסים ל"קשר לחיים".' + BR +
@@ -1233,7 +1238,7 @@ function kesherMailBody_(j) {
     'רוצים לשתף בסטטוס? יש כאן תמונה וסרטון מוכנים:<br>' + a(sheli + '#status') + BR +
     'אשמח שתענו לי במילה אחת: "בפנים".' + BR + 'גילעד' + out];
 }
-var KESHER_KINDS = ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards'];
+var KESHER_KINDS = ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards', 'offer', 'match', 'report'];
 function kesherMail_(p) {
   var nonce = String(p.nonce || '');
   if (!/^[A-Za-z0-9]{16,40}$/.test(nonce)) return 'missing';
@@ -1245,9 +1250,10 @@ function kesherMail_(p) {
     j = JSON.parse(r.getContentText());
   } catch (eC) { log('קשר לחיים: claim נכשל: ' + eC); return 'error'; }
   if (KESHER_KINDS.indexOf(j.kind) < 0) return 'kind';   // סוג לא מוכר לא יקבל את מייל הרשימה בטעות
-  if (j.kind === 'admin') {   // התראה לגילעד בלבד, בלי שום פרט של נרשם
-    var t = 'כרטיס חדש מחכה לאישור (' + Number(j.n) + ' בתור)';
-    try { MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: 'קשר לחיים: ' + t, body: t + '. לפתוח את "קשר לחיים – אישור כרטיסים" משולחן העבודה.' }); }
+  if (j.kind === 'admin' || j.kind === 'report') {   // התראה לגילעד בלבד, בלי שום פרט של נרשם
+    var t = j.kind === 'report' ? 'דיווח חדש במאגר (' + Number(j.n) + ' פתוחים)' : 'כרטיס חדש מחכה לאישור (' + Number(j.n) + ' בתור)';
+    var how = j.kind === 'report' ? '. לפתוח את "קשר לחיים – אישור כרטיסים" משולחן העבודה וללחוץ "דיווחים".' : '. לפתוח את "קשר לחיים – אישור כרטיסים" משולחן העבודה.';
+    try { MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: 'קשר לחיים: ' + t, body: t + how }); }
     catch (eA) { log('קשר לחיים: התראת מנהל נכשלה: ' + eA); return 'fail'; }
     return 'sent';
   }

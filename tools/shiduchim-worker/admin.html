@@ -27,7 +27,7 @@
   <h1>אישור כרטיסים</h1>
   <form id="f">
     <label>המפתח (או כל הקישור של לוח המעקב)<input id="k" type="password" autocomplete="off"></label>
-    <div class="row"><button class="ok" type="submit">לפתוח את התור</button><button type="button" id="all">כל הכרטיסים</button></div>
+    <div class="row"><button class="ok" type="submit">לפתוח את התור</button><button type="button" id="all">כל הכרטיסים</button><button type="button" id="rep">דיווחים</button></div>
   </form>
   <p id="msg" role="status"></p>
   <p class="warn">לפני אישור: תמונה צנועה של אדם אחד · בלי טלפון או שם משפחה בטקסט · בלי פרטים מזהים של אחרים · גיל 18 ומעלה. משהו חשוד? לבקש הבהרה במייל לפני אישור.</p>
@@ -50,7 +50,7 @@
     if (data) { init.method = 'POST'; init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(data); }
     return fetch(API + path, init).then(function (r) { return r.json(); });
   }
-  var more = document.getElementById('more'), page = 0;
+  var more = document.getElementById('more'), page = 0, view = null;   // view: הרשימה ש"לעמוד הבא" ממשיך
   var STATE = { pending: 'ממתין', approved: 'מאושר', rejected: 'הוחזר לתיקון', hidden: 'מוסתר' };
   // ממוזערת לדפדוף: 240 פיקסלים בצד הארוך, עד 20KB
   function shrink(src) {
@@ -84,6 +84,7 @@
   }
   function one(c) {
     var a = body(c);
+    if (c.reports) a.insertBefore(el('p', 'שימו לב: יש ' + c.reports + ' דיווחים פתוחים על הכרטיס. לבדוק ב"דיווחים" לפני אישור.', 'warn'), a.firstChild);
     if (c.edit) a.insertBefore(el('p', 'עריכה של כרטיס מאושר. הגרסה הקודמת מוצגת עד שמאשרים.', 'warn'), a.firstChild);
     a.appendChild(el('p', MODE[c.photoMode] + (c.suggest ? ' · רוצה הצעות אישיות' : '')));
     a.appendChild(el('p', 'מייל: ' + c.email + ' · נשלח ' + new Date(c.submitted).toLocaleString('he-IL')));
@@ -120,11 +121,44 @@
     return a;
   }
   function loadAll() {
+    view = loadAll;
     call('/admin/all?page=' + page).then(function (j) {
       list.textContent = ''; more.hidden = !j.more;
       if (j.error) { msg.textContent = j.error === 'auth' ? 'המפתח לא מתאים.' : 'השרת לא מוכן עדיין.'; return; }
       msg.textContent = 'כל הכרטיסים, עמוד ' + (page + 1);
       j.cards.forEach(function (c) { list.appendChild(any(c)); });
+    }).catch(function () { msg.textContent = 'אין חיבור לשרת.'; });
+  }
+  var REASON = { fake: 'כרטיס מזויף', photo: 'בעיה בתמונה', notfree: 'לא פנוי/ה', conduct: 'התנהגות לא ראויה', other: 'אחר' };
+  function reportItem(r) {
+    var a = el('article'), c = r.card, open = r.state !== 'done';
+    a.appendChild(el('p', (REASON[r.reason] || r.reason) + ' · ' + (open ? 'פתוח' : 'טופל') + ' · ' + new Date(r.created).toLocaleString('he-IL')));
+    if (r.text) a.appendChild(el('p', r.text, 'warn'));
+    a.appendChild(el('p', 'על: ' + (r.about ? (c ? c.name + ', ' + c.age + ' · ' : '') + (r.about_email || '') + (r.card_state ? ' · ' + STATE[r.card_state] : ' · בלי כרטיס') : 'חשבון שנמחק')));
+    a.appendChild(el('p', 'מדווח/ת: ' + (r.who_email || 'חשבון שנמחק')));
+    var row = el('div', null, 'row');
+    function button(label, cls, path, data, question) {
+      var b = el('button', label, cls);
+      b.onclick = function () {
+        if (question && !window.confirm(question)) return;
+        b.disabled = true;
+        call(path, data).then(function () { loadReports(); })
+          .catch(function () { b.disabled = false; msg.textContent = 'אין חיבור לשרת.'; });
+      };
+      row.appendChild(b);
+    }
+    if (open) button('טופל', 'ok', '/admin/reports', { id: r.id });
+    if (r.about && r.card_state && r.card_state !== 'hidden') button('להסתיר', 'no', '/admin/hide', { who: r.about, action: 'hide' }, 'להסתיר את הכרטיס מהמאגר?');
+    a.appendChild(row);
+    return a;
+  }
+  function loadReports() {
+    view = loadReports;
+    call('/admin/reports?page=' + page).then(function (j) {
+      list.textContent = ''; more.hidden = !j.more;
+      if (j.error) { msg.textContent = j.error === 'auth' ? 'המפתח לא מתאים.' : 'השרת לא מוכן עדיין.'; return; }
+      msg.textContent = j.reports.length ? 'דיווחים, עמוד ' + (page + 1) : 'אין דיווחים.';
+      j.reports.forEach(function (r) { list.appendChild(reportItem(r)); });
     }).catch(function () { msg.textContent = 'אין חיבור לשרת.'; });
   }
   function load() {
@@ -142,7 +176,8 @@
   }
   document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); readKey(); load(); });
   document.getElementById('all').addEventListener('click', function () { readKey(); page = 0; loadAll(); });
-  more.addEventListener('click', function () { page++; loadAll(); });
+  document.getElementById('rep').addEventListener('click', function () { readKey(); page = 0; loadReports(); });
+  more.addEventListener('click', function () { page++; view(); });
 })();
 </script>
 </body>
