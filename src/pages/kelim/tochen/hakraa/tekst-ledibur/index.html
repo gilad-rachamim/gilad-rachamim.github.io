@@ -21,7 +21,7 @@
     ]
   ],
   "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"מה זה טקסט לדיבור?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"תוכנה שמקבלת מילים כתובות ומשמיעה אותן. באנגלית Text to Speech או TTS. הגרסה כאן מדברת עברית, בקול זכר או נקבה.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להוריד את הדיבור כקובץ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בגמר ההמרה לוחצים \\\"להוריד כקובץ MP3\\\" ומקבלים קובץ שמע שמתנגן בטלפון, במחשב וברכב.\"}}, {\"@type\": \"Question\", \"name\": \"כמה טקסט אפשר להמיר בבת אחת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"אין תיבה שנחסמת אחרי מאות תווים. טקסט ארוך מחולק לקטעים. אם ההקצאה היומית המשותפת נגמרת באמצע, ממשיכים למחרת מאותו מקום.\"}}, {\"@type\": \"Question\", \"name\": \"איך מתקנים מילה שנהגית לא נכון?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מנקדים אותה, או כותבים אותה כמו שהיא נשמעת, וממירים שוב.\"}}, {\"@type\": \"Question\", \"name\": \"צריך מפתח API או חשבון?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. אין הרשמה, אין כרטיס אשראי ואין פרסומות. זה מיזם חסד.\"}}, {\"@type\": \"Question\", \"name\": \"הדיבור הוא של אדם אמיתי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. זה קול שנוצר בבינה מלאכותית, ונשמע קרוב מאוד לאדם שקורא.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לשמוע את התוצאה לאט יותר?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בנגן יש איטי, רגיל וכמה דרגות מואצות עד פי 3, בלי להמיר מחדש.\"}}]}</script><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"טקסט לדיבור בעברית – בחינם ובלי הרשמה\", \"applicationCategory\": \"AccessibilityApplication\", \"operatingSystem\": \"Any\", \"inLanguage\": \"he\", \"isAccessibleForFree\": true, \"url\": \"https://hakelim.com/kelim/tochen/hakraa/tekst-ledibur/\", \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"ILS\"}, \"accessibilityFeature\": [\"fullKeyboardControl\", \"ARIA\", \"highContrastDisplay\", \"largePrint\", \"ttsMarkup\"], \"accessibilityHazard\": \"none\"}</script>",
-  "foot": "<script src=\"/assets/tochen-hakraa.js\" defer></script>"
+  "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa.js\" defer></script>"
 }
 -->
 <header class="k-hero">
@@ -33,10 +33,13 @@
   <section class="hk-step" aria-labelledby="hk-s1">
     <h2 id="hk-s1">1. הטקסט להקראה</h2>
     <div class="hk-row">
-      <button type="button" class="btn btn-gold" id="hk-pick" aria-label="להעלות קובץ PDF או Word">להעלות קובץ <bdi>PDF</bdi> או <bdi>Word</bdi></button>
-      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+      <button type="button" class="btn btn-gold" id="hk-pick">להעלות קובץ או תמונות</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 לצלם דף</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
       <span class="hk-fname" id="hk-fname"></span>
     </div>
+    <p class="note">PDF (גם סרוק), Word, טקסט, או תמונות של דפים מהגלריה. סריקות ותמונות נקראות במכשיר שלכם.</p>
     <label for="hk-src">או מדביקים כאן טקסט:</label>
     <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
     <p class="hk-count" id="hk-count" aria-live="off"></p>

@@ -1,5 +1,5 @@
 /* הקראת טקסט בעברית בקול אנושי – /kelim/tochen/hakraa/
-   קובץ PDF, Word או טקסט -> קטעים -> שרת הקול (kelim-hakraa) -> MP3 בדפדפן -> נשמר במכשיר (IndexedDB).
+   קובץ PDF, Word, טקסט, סריקה או תמונות -> קטעים -> שרת הקול (kelim-hakraa) -> MP3 בדפדפן -> נשמר במכשיר (IndexedDB).
    הכול בנוי למקלדת ולקורא מסך: כפתורים אמיתיים, הודעות מצב קצרות, התקדמות שמוכרזת רק כל עשרה אחוזים. */
 (function () {
   'use strict';
@@ -83,17 +83,6 @@
     if (cur) outp.push(cur);
     return outp.join('\n').replace(/\n{3,}/g, '\n\n');
   }
-  async function pdfText(buf) {
-    if (!window.pdfjsLib) await loadScript('/assets/vendor/pdfjs/pdf.min.js');
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdfjs/pdf.worker.min.js';
-    var doc = await window.pdfjsLib.getDocument({ data: buf }).promise, pages = [], step = Math.max(1, Math.round(doc.numPages / 10));
-    for (var i = 1; i <= doc.numPages; i++) {
-      var tc = await (await doc.getPage(i)).getTextContent();
-      pages.push(reflow(tc.items.map(function (it) { return (it.str || '') + (it.hasEOL ? '\n' : ''); }).join('').replace(/[ \t]+\n/g, '\n').trim()));
-      if (i === 1 || i % step === 0) say('קורא את הקובץ, עמוד ' + i + ' מתוך ' + doc.numPages);
-    }
-    return pages.join('\n\n');
-  }
   async function zipEntry(buf, name) {
     var dv = new DataView(buf), e = buf.byteLength - 22;
     while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
@@ -128,20 +117,34 @@
     return out.join('\n\n').replace(/\n{3,}/g, '\n\n').trim();
   }
   var docName = '';
-  async function fromFile(file) {
-    if (!file) return;
-    var name = file.name || '', low = name.toLowerCase(), text = '';
+  async function fromFiles(list) {
+    var files = [].slice.call(list || []);
+    if (!files.length) return;
+    if (running) { say('קודם עוצרים את ההמרה שרצה עכשיו.', true); return; }
+    var imgs = files.filter(HKScan.isImage);
+    if (imgs.length) { pickImages(HKScan.sortImages(imgs)); return; }
+    var file = files[0], name = file.name || '', low = name.toLowerCase(), text = '';
+    dropJob(); orderBox.hidden = true;
     say('קורא את הקובץ…');
     try {
       var buf = await file.arrayBuffer();
-      if (/\.pdf$/.test(low) || file.type === 'application/pdf') text = await pdfText(buf);
+      if (HKScan.isPdf(file)) {
+        var pdf = await HKScan.openPdf(buf, function (i, n) { if (i === 1 || i % Math.max(1, Math.round(n / 10)) === 0) say('פותח את הקובץ, עמוד ' + i + ' מתוך ' + n); });
+        if (pdf.scanned) {
+          fname.textContent = 'הקובץ: ' + name;
+          await newScan('s' + hash(name + '|' + file.size), name.replace(/\.[a-z0-9]+$/i, ''), pdf.pages);
+          track('scan_pdf');
+          return;
+        }
+        text = pdf.texts.map(reflow).join('\n\n');
+      }
       else if (/\.docx$/.test(low)) text = await docxText(buf);
       else if (/\.txt$/.test(low) || /^text\//.test(file.type)) text = new TextDecoder().decode(buf);
       else if (/\.doc$/.test(low)) { say('קובץ Word ישן (doc) לא נתמך. שמרו אותו ב-Word כ-docx ונסו שוב.', true); return; }
-      else { say('אפשר להעלות קובץ PDF, Word (docx) או TXT.', true); return; }
+      else { say('אפשר להעלות קובץ PDF, Word (docx), TXT או תמונות של דפים.', true); return; }
     } catch (e) { say('לא הצלחתי לקרוא את הקובץ. נסו קובץ אחר, או הדביקו את הטקסט בתיבה.', true); return; }
     text = text.trim();
-    if (text.length < 20) { say('לא נמצא טקסט בקובץ. כנראה שהוא סרוק (תמונה של דף). אפשר להדביק את הטקסט בתיבה.', true); return; }
+    if (text.length < 20) { say('לא נמצא טקסט בקובץ. אפשר לצלם את הדפים ולהעלות כתמונות.', true); return; }
     docName = name.replace(/\.[a-z0-9]+$/i, '');
     src.value = text.slice(0, MAX_CHARS);
     fname.textContent = 'הקובץ: ' + name;
@@ -150,6 +153,133 @@
     track('file');
     go.focus();
   }
+
+  // ---------- סדר התמונות לפני שמתחילים ----------
+  var orderBox = document.createElement('div'), picked = [], thumbs = [];
+  orderBox.className = 'hk-order'; orderBox.hidden = true;
+  fname.parentNode.insertAdjacentElement('afterend', orderBox);
+  function pickImages(imgs) {
+    if (imgs.length === 1) { orderBox.hidden = true; startImages(imgs); return; }
+    picked = imgs; drawOrder();
+    say('בחרתם ' + imgs.length + ' תמונות. בודקים שהסדר נכון ולוחצים "להקריא".');
+  }
+  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function drawOrder() {
+    thumbs.forEach(function (u) { URL.revokeObjectURL(u); }); thumbs = [];
+    orderBox.textContent = ''; orderBox.hidden = !picked.length;
+    if (!picked.length) return;
+    var ol = mk('ol', 'hk-thumbs');
+    picked.forEach(function (f, i) {
+      var li = mk('li'), im = mk('img'), u = URL.createObjectURL(f);
+      thumbs.push(u); im.src = u; im.alt = 'דף ' + (i + 1); li.appendChild(im);
+      li.appendChild(mk('span', '', 'דף ' + (i + 1)));
+      [['⬆', -1, 'להקדים את דף '], ['⬇', 1, 'לאחר את דף '], ['✕', 0, 'להסיר את דף ']].forEach(function (a) {
+        var b = mk('button', 'btn btn-line btn-sm', a[0]); b.type = 'button'; b.setAttribute('aria-label', a[2] + (i + 1));
+        b.disabled = (a[1] < 0 && !i) || (a[1] > 0 && i === picked.length - 1);
+        b.addEventListener('click', function () {
+          if (!a[1]) picked.splice(i, 1); else picked.splice(i + a[1], 0, picked.splice(i, 1)[0]);
+          drawOrder();
+        });
+        li.appendChild(b);
+      });
+      ol.appendChild(li);
+    });
+    var ok = mk('button', 'btn btn-gold hk-go', 'להקריא את ' + picked.length + ' התמונות'); ok.type = 'button';
+    ok.addEventListener('click', function () { wake(); var list = picked; picked = []; drawOrder(); startImages(list); });
+    orderBox.appendChild(ol); orderBox.appendChild(ok);
+  }
+  function startImages(imgs) {
+    if (!imgs.length) return;
+    dropJob(); fname.textContent = '';
+    var key = 'p' + hash(imgs.map(function (f) { return f.name + ':' + f.size + ':' + f.lastModified; }).join('|'));
+    newScan(key, 'תמונות ' + new Date().toLocaleDateString('he-IL'), imgs.map(HKScan.imagePage));
+    track('scan_images');
+  }
+  // צילום נוסף מצטרף לאותה הקראה
+  function addShot(f) {
+    if (!f) return;
+    if (running) { say('קודם עוצרים את ההמרה שרצה עכשיו.', true); return; }
+    if (job && job.camera && cur === job.doc) {
+      job.pages.push(HKScan.imagePage(f)); cur.pages = job.pages.length;
+      if (!device) job.from = cur.segs.length;
+      runScan(job);
+    } else {
+      dropJob(); orderBox.hidden = true;
+      newScan('c' + Date.now().toString(36), 'צילום ' + new Date().toLocaleDateString('he-IL'), [HKScan.imagePage(f)]);
+      job.camera = true;
+    }
+    track('scan_camera');
+  }
+
+  // ---------- קריאת סריקה, עמוד אחרי עמוד ----------
+  var job = null;
+  function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); }
+  function dropJob() { if (job) job.dead = true; job = null; stop.hidden = true; go.disabled = false; stop.textContent = 'לעצור את ההמרה'; }
+  function newScan(key, name, pages) {
+    pause(); stopDevice();
+    var j = job = { pages: pages, state: {}, from: 0, running: false, doc: null };
+    return tx('docs', false, function (s) { return s.get(key); }).then(function (old) {
+      if (j !== job) return;
+      var d = old && old.scan ? old : { id: key, name: name, at: Date.now(), voice: voice(), mode: 'full', scan: true, text: '', body: '', carry: '',
+        segs: [], chapters: [{ title: 'כל הטקסט', from: 0 }], have: [], sec: [], done: 0, pagesDone: 0, pos: { i: 0, t: 0 } };
+      d.pages = pages.length; j.doc = d; docName = d.name;
+      src.value = d.text; counter(); open(d, true); player.hidden = false;
+      if (d.segs.length) { j.from = -1; autoDevice(Math.min(idx, d.segs.length - 1), 'ממשיכים מהמקום שבו עצרתם, בקול של המכשיר.'); }
+      return runScan(j);
+    });
+  }
+  function addText(d, t, last) {
+    t = ((d.carry ? d.carry + ' ' : '') + t).trim(); d.carry = '';
+    // משפט שנקטע בסוף העמוד מחכה להמשך שלו
+    if (!last) {
+      var m = t.match(/^([\s\S]*[.?!]["'״]?)\s+([^.?!]{1,300})$/);
+      if (m) { t = m[1]; d.carry = m[2].trim(); }
+    }
+    if (!t) return;
+    d.text = clean((d.text ? d.text + '\n' : '') + t); d.body = d.text;
+    split(t).segs.forEach(function (s) { d.segs.push({ t: s.t, ch: 0 }); });
+  }
+  async function runScan(j) {
+    var d = j.doc;
+    if (j.running || !d) return;
+    j.running = true; j.halt = false;
+    stop.hidden = false; stop.textContent = 'לעצור את קריאת הדפים'; go.disabled = true;
+    HKScan.awake(true);
+    var failed = false;
+    while (!j.dead && !j.halt && d.pagesDone < j.pages.length) {
+      var i = d.pagesDone, n = j.pages.length;
+      prog.hidden = false; prog.value = Math.round(100 * i / n); progT.textContent = 'קורא דף ' + (i + 1) + ' מתוך ' + n;
+      if (!device) say('קורא דף ' + (i + 1) + ' מתוך ' + n + '. ההקראה תתחיל מיד כשיהיה מוכן.');
+      var r;
+      try { r = await HKScan.readPage(j.pages[i], j.state); }
+      catch (e) {
+        if (e && e.message === 'load') { say('אין חיבור לאינטרנט, ולכן אי אפשר להתחיל לקרוא את הדפים. מנסים שוב כשהחיבור חוזר.', true); failed = true; break; }
+        r = { text: '' };
+      }
+      if (j.dead) return;
+      d.pagesDone++;
+      addText(d, r.text, d.pagesDone >= j.pages.length);
+      if (cur === d) {
+        src.value = d.text.slice(0, MAX_CHARS); counter(); textBox.textContent = d.body; showWhere();
+        if (j.from >= 0 && d.segs.length > j.from) { var from = j.from; j.from = -1; autoDevice(from, 'הדף מוכן, מקריאים בקול של המכשיר. שאר הדפים נקראים ברקע.'); }
+        else if (waitSeg >= 0 && d.segs.length > waitSeg) { var w = waitSeg; waitSeg = -1; speakFrom(w); }
+      }
+      if (d.segs.length) await putDoc(d);
+    }
+    j.running = false;
+    if (j.dead) return;
+    stop.hidden = true; go.disabled = false; stop.textContent = 'לעצור את ההמרה';
+    prog.value = Math.round(100 * d.pagesDone / j.pages.length); progT.textContent = d.pagesDone + ' מתוך ' + j.pages.length + ' דפים נקראו';
+    if (!failed) {
+      if (!d.segs.length) say('לא הצלחתי לקרוא את הדף. מצלמים שוב: באור טוב, וכל הדף בתוך התמונה.', true);
+      else if (j.halt) say('קריאת הדפים נעצרה. מה שנקרא נשמר; מעלים את אותו קובץ כדי להמשיך.');
+      else say('כל הדפים נקראו. אפשר להקשיב, לתקן טקסט בתיבה, או ללחוץ "המר לקובץ קול".');
+    }
+    if (waitSeg >= 0) { waitSeg = -1; stopDevice(); }
+    if (!device) HKScan.awake(false);
+    drawMine();
+  }
+
   function words(t) { return (t.trim().match(/\S+/g) || []).length.toLocaleString('he-IL'); }
   function counter() {
     var t = src.value.trim();
@@ -267,7 +397,7 @@
   var cur = null, running = false, halt = false, lastTen = -1;
   function pct() { return cur ? Math.round(100 * cur.done / cur.segs.length) : 0; }
   function showProg() {
-    if (!cur) return;
+    if (!cur || cur.scan) return;
     var p = pct();
     prog.hidden = false; prog.value = p; prog.textContent = p + '%';
     progT.textContent = p + '% · קטע ' + cur.done + ' מתוך ' + cur.segs.length;
@@ -349,8 +479,9 @@
   var idx = 0, url = '', wantNext = -1, device = false;
   function open(d, fresh) {
     cur = d; idx = (d.pos && d.pos.i) || 0;
-    title.textContent = d.name + ' · ' + (d.voice === 'f' ? 'קול אישה' : 'קול גבר');
-    player.hidden = !d.done; textBox.textContent = d.body || '';
+    title.textContent = d.name + ' · ' + (d.scan ? 'בקול של המכשיר' : d.voice === 'f' ? 'קול אישה' : 'קול גבר');
+    bDl.hidden = !!d.scan;
+    player.hidden = !d.done && !d.scan; textBox.textContent = d.body || '';
     bDl.textContent = d.done >= d.segs.length ? 'להוריד כקובץ MP3' : 'להוריד את מה שמוכן כ-MP3';
     go.textContent = d.done && d.done < d.segs.length ? 'להמשיך את ההמרה' : 'המר לקובץ קול';
     showProg(); drawChapters();
@@ -359,7 +490,7 @@
   }
   function chOf(i) { return cur.chapters[cur.segs[i].ch] || cur.chapters[0]; }
   function showWhere() {
-    if (!cur) return;
+    if (!cur || !cur.segs[idx]) { where.textContent = ''; return; }
     where.textContent = 'קטע ' + (idx + 1) + ' מתוך ' + cur.segs.length + (cur.chapters.length > 1 ? ' · ' + chOf(idx).title : '');
     [].forEach.call(chList.querySelectorAll('button'), function (b) { b.setAttribute('aria-current', +b.dataset.ch === cur.segs[idx].ch ? 'true' : 'false'); });
   }
@@ -396,11 +527,14 @@
   audio.addEventListener('timeupdate', function () { var n = Date.now(); if (n - lastSave > 5000) { lastSave = n; savePos(); } });
   bPlay.addEventListener('click', function () {
     if (device) { stopDevice(); return; }
+    if (!cur) return;
+    if (!cur.done) { autoDevice(idx, 'מקריא בקול של המכשיר.'); return; }
     if (!audio.src) { load(idx, (cur.pos && cur.pos.t) || 0, true); return; }
     if (audio.paused) audio.play().catch(function () {}); else audio.pause();
     track('play');
   });
   function jump(d) {
+    if (device) { var k = Math.max(0, Math.min(cur.segs.length - 1, idx + (d > 0 ? 1 : -1))); speakFrom(k); return; }
     var t = (audio.currentTime || 0) + d;
     if (t < 0 && idx > 0) { load(idx - 1, 0, !audio.paused); return; }
     if (audio.duration && t >= audio.duration) { if (idx + 1 < cur.segs.length) load(idx + 1, 0, !audio.paused); return; }
@@ -453,10 +587,22 @@
   });
 
   // ---------- קול של המכשיר (גיבוי) ----------
-  function stopDevice() { if (!device) return; device = false; try { speechSynthesis.cancel(); } catch (e) {} setPlay(false); bDevice.textContent = 'להקריא בקול של המכשיר'; }
+  var devToken = 0, waitSeg = -1;
+  function stopDevice() { if (!device) return; device = false; devToken++; waitSeg = -1; try { speechSynthesis.cancel(); } catch (e) {} setPlay(false); bDevice.textContent = 'להקריא בקול של המכשיר'; if (!job || !job.running) HKScan.awake(false); }
+  // דפדפנים בטלפון מתירים קול רק אחרי לחיצה
+  function wake() { try { if (!speechSynthesis.speaking) speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch (e) {} }
   function speakFrom(i) {
-    if (!device || !cur || i >= cur.segs.length) { stopDevice(); return; }
-    idx = i; showWhere();
+    if (!device || !cur) { stopDevice(); return; }
+    var mine = ++devToken;
+    try { speechSynthesis.cancel(); } catch (e) {}
+    if (i >= cur.segs.length) {
+      if (job && job.doc === cur && job.running) { waitSeg = i; say('רגע, קורא את הדף הבא.'); return; }
+      stopDevice();
+      if (cur.scan) { cur.pos = { i: 0, t: 0 }; idx = 0; putDoc(cur); say('ההקראה הסתיימה.'); }
+      return;
+    }
+    waitSeg = -1; idx = i; showWhere();
+    if (cur.id !== 'tmp') { cur.pos = { i: i, t: 0 }; if (cur.scan) putDoc(cur); }
     var bits = [], vs = speechSynthesis.getVoices().filter(function (v) { return /^he|^iw/i.test(v.lang); }), n = 0;
     (cur.segs[i].t.match(/[^.!?:;\n]+[.!?:;]*/g) || [cur.segs[i].t]).forEach(function (x) {
       x = x.trim();
@@ -464,24 +610,24 @@
       if (x) bits.push(x);
     });
     (function next() {
-      if (!device) return;
+      if (!device || mine !== devToken) return;
       if (n >= bits.length) { speakFrom(i + 1); return; }
       var u = new SpeechSynthesisUtterance(bits[n++]);
       u.lang = 'he-IL'; if (vs[0]) u.voice = vs[0];
       u.rate = Math.min(+rate.value || 1, 3);
       u.onend = next;
-      u.onerror = function () { stopDevice(); };
+      u.onerror = function () { if (mine === devToken) stopDevice(); };
       speechSynthesis.speak(u);
     })();
   }
   // הקול האנושי לא זמין (נגמר קרדיט, מכסה, תקלה): הקול החינמי נכנס לבד, כדי שתמיד תהיה הקראה
-  function autoDevice(i) {
+  function autoDevice(i, msg) {
     if (!cur || !('speechSynthesis' in window)) return false;
     pause(); try { speechSynthesis.cancel(); } catch (e) {}
     device = true; player.hidden = false; setPlay(true);
     bDevice.hidden = false; bDevice.textContent = 'לעצור את קול המכשיר';
-    say('הקול האנושי לא זמין כרגע, אז ההקראה בקול של המכשיר, בחינם.');
-    track('auto_device');
+    say(msg || 'הקול האנושי לא זמין כרגע, אז ההקראה בקול של המכשיר, בחינם.');
+    track('auto_device'); HKScan.awake(true);
     speakFrom(i || 0);
     return true;
   }
@@ -503,16 +649,17 @@
 
   // ---------- ההקראות שלי ----------
   async function drawMine() {
-    var list = (await allDocs()).filter(function (d) { return d.done; });
+    var list = (await allDocs()).filter(function (d) { return d.done || (d.scan && d.segs.length); });
     mineBox.hidden = !list.length;
     mine.textContent = '';
     list.forEach(function (d) {
       var li = document.createElement('li'), b = document.createElement('button'), x = document.createElement('button'), p = Math.round(100 * d.done / d.segs.length);
       b.type = 'button'; b.className = 'hk-mine-open';
-      b.textContent = d.name + ' · ' + (d.voice === 'f' ? 'קול אישה' : 'קול גבר') + ' · ' + (p >= 100 ? 'מוכן' : p + '% מוכן');
+      b.textContent = d.scan ? d.name + ' · נקראו ' + d.pagesDone + ' מתוך ' + d.pages + ' דפים'
+        : d.name + ' · ' + (d.voice === 'f' ? 'קול אישה' : 'קול גבר') + ' · ' + (p >= 100 ? 'מוכן' : p + '% מוכן');
       b.addEventListener('click', function () {
         if (running) { say('קודם עוצרים את ההמרה שרצה עכשיו.', true); return; }
-        pause(); stopDevice(); src.value = d.text || ''; docName = d.name; counter();
+        dropJob(); pause(); stopDevice(); src.value = d.text || ''; docName = d.name; counter();
         var rv = document.querySelector('input[name="hk-voice"][value="' + d.voice + '"]'); if (rv) rv.checked = true;
         var rm = document.querySelector('input[name="hk-mode"][value="' + d.mode + '"]'); if (rm) rm.checked = true;
         open(d, false);
@@ -521,6 +668,7 @@
       });
       x.type = 'button'; x.className = 'hk-mine-del'; x.textContent = 'למחוק'; x.setAttribute('aria-label', 'למחוק את ההקראה ' + d.name);
       x.addEventListener('click', async function () {
+        if (job && job.doc && job.doc.id === d.id) { dropJob(); stopDevice(); }
         if (cur && cur.id === d.id) { if (running) { say('קודם עוצרים את ההמרה.', true); return; } pause(); cur = null; player.hidden = true; prog.hidden = true; progT.textContent = ''; }
         await delDoc(d); say('ההקראה נמחקה מהמכשיר.'); drawMine();
       });
@@ -529,13 +677,18 @@
   }
 
   // ---------- אירועים ----------
-  $('hk-pick').addEventListener('click', function () { fileIn.click(); });
-  fileIn.addEventListener('change', function () { fromFile(fileIn.files[0]); fileIn.value = ''; });
+  $('hk-pick').addEventListener('click', function () { wake(); fileIn.click(); });
+  fileIn.addEventListener('change', function () { var f = [].slice.call(fileIn.files); fileIn.value = ''; fromFiles(f); });
+  var camIn = $('hk-camfile');
+  if (camIn) {
+    $('hk-cam').addEventListener('click', function () { wake(); camIn.click(); });
+    camIn.addEventListener('change', function () { var f = camIn.files[0]; camIn.value = ''; addShot(f); });
+  }
   src.addEventListener('input', function () { counter(); if (!src.value.trim()) { docName = ''; fname.textContent = ''; } });
   app.addEventListener('dragover', function (e) { e.preventDefault(); });
-  app.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer.files[0]) fromFile(e.dataTransfer.files[0]); });
+  app.addEventListener('drop', function (e) { e.preventDefault(); fromFiles(e.dataTransfer.files); });
   go.addEventListener('click', function () { try { if (!speechSynthesis.speaking) speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch (e) {} start(); });
-  stop.addEventListener('click', function () { halt = true; say('עוצר אחרי הקטע הנוכחי…'); });
+  stop.addEventListener('click', function () { if (job && job.running) { job.halt = true; say('עוצר אחרי הדף הנוכחי…'); return; } halt = true; say('עוצר אחרי הקטע הנוכחי…'); });
   bText.addEventListener('click', function () {
     var on = textBox.hidden; textBox.hidden = !on; bText.setAttribute('aria-expanded', on ? 'true' : 'false');
     bText.textContent = on ? 'להסתיר את הטקסט' : 'להציג את הטקסט שמוקרא';
