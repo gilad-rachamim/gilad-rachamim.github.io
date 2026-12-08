@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tamlul",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tamlul_en_voice",
+ "title": "Voice Message to Text: Free Voice Note Transcriber",
+ "description": "Voice message to text, free: save a WhatsApp or Telegram voice note and read it instead of listening. Copy or share the text. No sign-up, no ads.",
+ "og_title": "Voice message to text, free",
+ "priority": "0.7",
+ "no_chesed": true,
+ "no_founder": true,
+ "no_hakraa": true,
+ "no_pixel": true,
+ "no_rel": true,
+ "no_kurs": true,
+ "crumbs": [
+  [
+   "Audio to text",
+   "/kelim/tamlul/en/"
+  ],
+  [
+   "Voice message to text",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/lang-switch.css\"><link rel=\"stylesheet\" href=\"/assets/tamlul-en.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How to convert a WhatsApp voice message into text?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Save the voice message as a file on your phone or computer, choose that file on this page, and read the transcript. The page has no access to WhatsApp itself.\"}}, {\"@type\": \"Question\", \"name\": \"Can a WhatsApp voice message be converted to text?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. WhatsApp offers its own transcripts for certain languages and devices, and any voice message you can save as a file can also be transcribed here, free and without registration.\"}}, {\"@type\": \"Question\", \"name\": \"How do I get WhatsApp voice message to text?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"First look in WhatsApp under Settings, then Chats, for Voice message transcripts. If you do not see it or your language is missing, save the message as a file and pick it here.\"}}, {\"@type\": \"Question\", \"name\": \"How to transcribe voice notes on WhatsApp desktop?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In WhatsApp Web or the desktop app, open the menu on the voice message, download it, and drag the downloaded file onto the box at the top of this page.\"}}, {\"@type\": \"Question\", \"name\": \"Why is WhatsApp voice note to text not working?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The built-in feature may be switched off, not offered for your language or device, or the audio may be too noisy. If a saved file does not open here, update your browser or try a computer or an Android phone.\"}}, {\"@type\": \"Question\", \"name\": \"How long are audio files stored on your servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"We do not store them. The cloud provider that runs the speech model deletes the job automatically within about 30 minutes. History is kept only in your own browser.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tamlul-en.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>Voice message to text</h1>
+  <p class="sub">Read a voice note instead of listening to it. Save it as a file, choose it here.</p>
+</header>
+<div class="tool" id="tle">
+  <div class="panel te-pick" id="te-pick">
+    <input id="te-file" type="file" accept="audio/*,video/*,.opus,.ogg,.oga,.m4a,.mp3,.wav,.aac,.amr,.flac,.webm,.mp4">
+    <label class="up" for="te-file">📂 Choose a voice message<small>saved from WhatsApp, Telegram or your recorder</small></label>
+    <button class="btn btn-line btn-block" id="te-rec" type="button">🎙 Record now</button>
+    <div class="field"><label for="te-lang">Spoken language</label><select id="te-lang"><option value="">Detect automatically</option><option value="en">English</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="fr">French</option><option value="de">German</option><option value="it">Italian</option><option value="nl">Dutch</option><option value="pl">Polish</option><option value="ru">Russian</option><option value="uk">Ukrainian</option><option value="tr">Turkish</option><option value="ar">Arabic</option><option value="he">Hebrew</option><option value="fa">Persian</option><option value="hi">Hindi</option><option value="ur">Urdu</option><option value="id">Indonesian</option><option value="vi">Vietnamese</option><option value="th">Thai</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="sw">Swahili</option><option value="tl">Tagalog</option></select></div>
+  </div>
+  <p class="te-limits">Free, no sign-up, no ads. Daily limit: 15 files and 90 minutes, up to 20 minutes per file.</p>
+  <div id="te-status" role="status" aria-live="polite" hidden></div>
+  <div class="res" id="te-out">
+    <h2 id="te-name">Example transcript (your own text appears here)</h2>
+    <label class="check"><input type="checkbox" id="te-stamps"> <span>Show timestamps</span></label>
+    <label class="check"><input type="checkbox" id="te-credit" checked> <span>Add a credit line to copied, shared and TXT text</span></label>
+    <div id="te-text"><p dir="auto"><span data-s="0" data-e="3.5">Hey, it's me, I'm running about fifteen minutes late.</span></p><p dir="auto"><span data-s="3.8" data-e="8.4">Can you pick up bread and a bag of ice on your way?</span></p><p dir="auto"><span data-s="8.7" data-e="12.9">The door code is the same as last time. See you soon.</span></p></div>
+    <div class="te-acts">
+      <button class="btn btn-gold btn-sm" id="te-copy" type="button">Copy text</button>
+      <button class="btn btn-line btn-sm" id="te-share" type="button">Share</button>
+      <button class="btn btn-line btn-sm" id="te-txt" type="button">Download TXT</button>
+      <button class="btn btn-line btn-sm" id="te-srt" type="button">Download SRT</button>
+    </div>
+    <p class="note">Automatic transcripts contain mistakes. Check names and numbers before you rely on them.</p>
+  </div>
+  <details class="panel" id="te-history" hidden><summary><b>Your recent transcripts (saved only in this browser)</b></summary>
+    <ul id="te-hlist"></ul>
+    <button class="btn btn-line btn-sm" id="te-hclear" type="button">Delete all</button>
+  </details>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Turn a voice message into text</h2>
+<p>Someone sent a long voice note and you are on the bus, in a meeting, or you simply prefer reading. Save the message as a file, choose it above, and read it. You can also search the text for the address or the time you were looking for, without playing the whole thing again.</p>
+<p>The page cannot reach into your chats. It only receives the file you choose yourself.</p>
+
+<h2>How to save a WhatsApp voice message as a file</h2>
+<p>Menu names change between app versions and phones, so look for the closest option if yours reads a little differently.</p>
+<h3>Android</h3>
+<p>Press and hold the voice message, tap the share icon or the three dots and then "Share", and save it to your files app or to Drive. Come back here, tap "Choose a voice message" and pick it. Voice notes usually arrive as <code>.opus</code> or <code>.ogg</code> files.</p>
+<h3>iPhone</h3>
+<p>Press and hold the message, tap "Forward", then tap the share icon and choose "Save to Files". Open this page in Safari and select the saved file. If Safari will not open it, update iOS or use a computer, because older versions cannot read this audio format. There is more about the format on the <a href="/kelim/tamlul/en/ogg-to-text/">OGG to text page</a>.</p>
+<h3>Computer (WhatsApp Web or desktop)</h3>
+<p>Open the chat, move the mouse over the voice message, open the small menu and choose "Download". Then drag the downloaded file onto the box at the top of this page.</p>
+
+<h2>Voice notes from other apps</h2>
+<h3>Telegram</h3>
+<p>On a computer, right-click the voice message and save it. On a phone, the share or save option depends on the app version.</p>
+<h3>iPhone Voice Memos</h3>
+<p>Open the memo, tap the menu, choose "Share" and "Save to Files". Voice Memos are M4A files and work directly.</p>
+<h3>Voicemail, Messenger, Signal and others</h3>
+<p>The rule is the same everywhere: if the app lets you save or share the audio as a file, you can transcribe it. If it does not, play it aloud near a second device and press "Record now" there, in a quiet room. This is less accurate than using the original file.</p>
+
+<h2>Check your app's built-in option too</h2>
+<p>Some messaging apps can show a transcript inside the chat. WhatsApp has a voice message transcript setting for certain languages and devices. If it works for you, it is the quickest way. This page helps when your language is not offered there, when you are on a computer, when you want a file to keep, or when the message came from somewhere else.</p>
+
+<h2>When reading a voice message beats listening</h2>
+<p>A voice note is quick for the person who records it and slower for the person who receives it. Text can be skimmed in a few seconds, read silently in a library or an office, and searched later. It helps people who are hard of hearing, people learning the language who follow written words more easily, and anyone who needs to pass on one detail from a three-minute message without forwarding the whole thing.</p>
+<h3>Work messages and instructions</h3>
+<p>Turn a spoken list of tasks into text, copy it into your task app and tick items off. The transcript is a draft, so confirm amounts and deadlines with the audio.</p>
+<h3>Family and friends</h3>
+<p>Long stories from relatives are worth keeping. Download the TXT file and save it with your photos, so you can find the words again years later. Ask before you share someone's message with others.</p>
+
+<h2>If the voice message will not transcribe</h2>
+<p>If you cannot find the file after saving it, open your files app and look in recent downloads or documents. Pick the audio file itself, not a screenshot or a link to the chat. If this page says it cannot open the file, play it in your files app to make sure it is complete, then update your browser or try another device. If the page reports that the server is busy, leave it open: it retries by itself. If you reached the daily allowance, it resets at midnight UTC.</p>
+
+<h2>Reply faster with the text</h2>
+<p>Once the words are on screen, press "Share" to send them back to a chat, or "Copy text" to paste them into an email, a calendar entry or a task list. The credit line at the end can be switched off with one tick. For a voice note full of instructions, turn on timestamps so you can replay exactly the part you are unsure about.</p>
+
+<h2>Getting names and mumbled words right</h2>
+<p>Voice messages are often recorded while walking or driving, so expect some errors. Set the spoken language by hand when the note is only a few seconds long or mixes two languages. Always check numbers, dates and addresses against the audio before acting on them.</p>
+
+<h2>Privacy of other people's messages</h2>
+<p>A voice message belongs to a conversation, so handle it with care. The audio is converted in your browser and sent through our Cloudflare server to a cloud GPU at RunPod running the Whisper large-v3-turbo model. We do not save the audio or the text, and the provider deletes the job automatically within about 30 minutes. History is kept only in your browser; on a shared computer, press "Delete all" when you finish.</p>
+
+<h2>What it costs</h2>
+<p>Nothing. No sign-up, no ads and no paid version. To keep it available there is a daily allowance for each network address: 15 files and 90 minutes, with up to 20 minutes per file. Voice notes are short, so most people stay well inside it. For meetings, lectures or video files, see the main <a href="/kelim/tamlul/en/">audio to text page</a>. The tool is part of Gilad Rachamim's free tools project.</p>
+<h2>More free tools</h2>
+<ul><li><a href="/kelim/tamlul/en/">Transcribe audio to text</a></li><li><a href="/kelim/tamlul/en/ogg-to-text/">OGG to text</a></li><li><a href="/kelim/tamlul/">Transcription in Hebrew</a> (Hebrew page)</li><li><a href="/kelim/shir/kivun-yukalili/en/">Online ukulele tuner</a></li><li><a href="/kelim/machshev/chadashot/en/">Israel news digest in English</a></li><li><a href="/kelim/">All the free tools</a> (Hebrew)</li></ul>
+<h2>Questions and answers</h2>
+<h3>How to convert a WhatsApp voice message into text?</h3>
+<p>Save the voice message as a file on your phone or computer, choose that file on this page, and read the transcript. The page has no access to WhatsApp itself.</p>
+<h3>Can a WhatsApp voice message be converted to text?</h3>
+<p>Yes. WhatsApp offers its own transcripts for certain languages and devices, and any voice message you can save as a file can also be transcribed here, free and without registration.</p>
+<h3>How do I get WhatsApp voice message to text?</h3>
+<p>First look in WhatsApp under Settings, then Chats, for Voice message transcripts. If you do not see it or your language is missing, save the message as a file and pick it here.</p>
+<h3>How to transcribe voice notes on WhatsApp desktop?</h3>
+<p>In WhatsApp Web or the desktop app, open the menu on the voice message, download it, and drag the downloaded file onto the box at the top of this page.</p>
+<h3>Why is WhatsApp voice note to text not working?</h3>
+<p>The built-in feature may be switched off, not offered for your language or device, or the audio may be too noisy. If a saved file does not open here, update your browser or try a computer or an Android phone.</p>
+<h3>How long are audio files stored on your servers?</h3>
+<p>We do not store them. The cloud provider that runs the speech model deletes the job automatically within about 30 minutes. History is kept only in your own browser.</p>
+<div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Read voice messages as text, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</section>

@@ -531,6 +531,36 @@ def giur_cta(lang, url):
             f'<div class="gr-acts"><a class="gr-btn gold" href="{wa}" rel="noopener" data-gcta="wa">{b1}</a>'
             f'<a class="gr-btn" href="{base}brit-mila-lager/">{b2}</a></div></section>\n')
 
+def tamlul_en_page(html):
+    """מסגרת נקייה באנגלית לדפי /kelim/tamlul/en/: בלי חלקים בעברית (חיפוש, נגישות צפה, סרגל תחתון, מעקב ברשתות, התקנה)."""
+    base = "/kelim/tamlul/en/"
+    nav = (f'<nav class="topnav" aria-label="Main"><a href="{base}">Audio to text</a><a href="{base}ogg-to-text/">OGG to text</a>'
+           f'<a href="{base}voice-message-to-text/">Voice messages</a></nav>')
+    html = re.sub(r'<nav class="topnav" aria-label="[^"]*">.*?</nav>', lambda m: nav, html, count=1, flags=re.S)
+    html = re.sub(r'(<a class="brand"[^>]*>.*?<b>)[^<]*(</b>)', lambda m: m.group(1) + "Free Tools" + m.group(2), html, count=1, flags=re.S)
+    html = re.sub(r'<a class="brand" href="/kelim/" aria-label="[^"]*"', f'<a class="brand" href="{base}" aria-label="Free Tools: audio to text"', html, count=1)
+    for rx in (r'<a class="hk-sbtn[^>]*>.*?</a>\s*', r'<button class="hk-abtn.*?</button>\s*', r'<div id="hk-search"[^>]*></div>\s*',
+               r'<link rel="expect" href="#hk-search"[^>]*>\s*', r'<link rel="stylesheet" href="/assets/search\.css[^"]*">',
+               r'<aside class="flw.*?</aside>\s*', r'<section class="fb no-print".*?</section>\s*', r'<nav class="hk-bnav.*?</nav>\s*',
+               r'<div class="install-bar".*?</div>\s*',
+               r'<script src="/assets/(kurs|hakraa-daf|search|discover|discover2|news-bar|helper|kishur)\.js[^"]*" defer></script>\s*'):
+        html = re.sub(rx, "", html, flags=re.S)
+    foot = ('<footer class="site-foot ft"><div class="cols">'
+            f'<div><b>Transcription</b><a href="{base}">Audio to text</a><a href="{base}ogg-to-text/">OGG to text</a>'
+            f'<a href="{base}voice-message-to-text/">Voice message to text</a></div>'
+            f'<div><b>Contact</b><a href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a><a href="/kelim/tamlul/" hreflang="he">Hebrew transcription tool</a>'
+            '<a href="/kelim/" hreflang="he">All tools (Hebrew)</a></div></div>'
+            '<ul class="ft-promise"><li>✓ Free</li><li>✓ No ads</li><li>✓ No sign-up</li></ul>'
+            '<div class="end"><span>© 2026 Gilad Rachamim · hakelim.com</span><span><a class="ft-up" href="#" data-ft="up">Back to top ↑</a></span></div></footer>')
+    html = re.sub(r'<footer class="site-foot ft".*?</footer>', lambda m: foot, html, count=1, flags=re.S)
+    return tamlul_en_names(html)
+
+def tamlul_en_names(html):
+    """שמות האתר והיוצר במטא-נתונים של הדפים באנגלית."""
+    html = re.sub(r'(<meta property="og:site_name" content=")[^"]*', lambda m: m.group(1) + "Free Tools by Gilad Rachamim", html)
+    html = re.sub(r'(<meta name="apple-mobile-web-app-title" content=")[^"]*', lambda m: m.group(1) + "Free Tools", html)
+    return html.replace('"name": "גילעד רחמים אביעד"', '"name": "Gilad Rachamim"').replace('"name": "הכלים של גילעד רחמים"', '"name": "hakelim.com"')
+
 def lang_page(html, meta, url):
     """עוטף דף בשפה אחרת: html ltr, וכל המסגרת (תפריט, משוב, תחתית, התקנה) מתורגמת לשפת הדף."""
     from urllib.parse import quote
@@ -544,6 +574,8 @@ def lang_page(html, meta, url):
     html = html.replace('<nav class="crumbs" aria-label="פירורי לחם">', f'<nav class="crumbs" aria-label="{ui["crumbs"]}">', 1)
     if not meta.get("site"):  # אתר הברית להורים (src/layout.html)
         return mohel_site_lang(html, meta, lang, url)
+    if "/kelim/tamlul/" in url and lang == "en":  # תמלול באנגלית: לא מסגרת המוהל ולא "המידע נשאר בטלפון"
+        return tamlul_en_page(html)
     wa ="https://wa.me/972584049049?text=" + quote(GIUR_WA_TEXT[lang])
     giur = "/kodesh/giur/" in url
     base = f"/kodesh/giur/{lang}/" if giur else f"/kodesh/mohalim/{lang}/"

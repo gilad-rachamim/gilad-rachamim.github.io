@@ -505,4 +505,28 @@ const send = gs.slice(gs.indexOf('function kesherMail_('), gs.indexOf('var m = k
 assert.ok(send.includes("j.kind === 'report'") && send.includes('CFG.OWNER_EMAIL'));
 const known = gs.match(/KESHER_KINDS = \[([^\]]*)\]/)[1];
 for (const kind of ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards', 'offer', 'match', 'report']) assert.ok(known.includes(`'${kind}'`), kind);
+// מצב הבודק: כבוי בלי סוד; אסימון בודק נדחה בכל נתיב אמיתי, ואסימון נרשם נדחה ב-/review/*
+assert.equal((await call('/review/enter', { code: 'x' }, '9.9.9.1'))[0], 404);
+env.REVIEW_CODE = 'review-code-for-test';
+const rvMember = (await call('/join', { ...base, email: 'rv@example.com' }, '9.9.9.2'))[1].token;
+assert.ok(rvMember);
+assert.equal((await call('/review/enter', { code: 'wrong' }, '9.9.9.3'))[0], 403);
+const rt = (await call('/review/enter', { code: env.REVIEW_CODE }, '9.9.9.3'))[1].t;
+assert.ok(rt.startsWith('rv.'));
+const snapshot = () => JSON.stringify(['waitlist', 'cards', 'photos', 'proposals', 'reports', 'blocks', 'mailq'].map((x) => db.prepare('SELECT * FROM ' + x).all()));
+const before = snapshot();
+const shown = (await call('/review/browse', { t: rt }))[1];
+assert.equal(shown.cards.length, 6);
+assert.ok(shown.cards.every((c) => c.card.name.startsWith('דוגמה') && !('contact' in c.card)));
+for (const path of ['/me', '/status', '/leave', '/card/mine', '/card/save', '/card/delete', '/browse', '/photo', '/propose', '/answer', '/mine', '/close', '/report', '/block']) {
+  assert.deepEqual(await call(path, { t: rt, id: 1 }), [404, { error: 'token' }], path);
+}
+assert.equal((await call('/review/browse', { t: rvMember }))[0], 404);
+assert.equal((await call('/review/browse', { t: rt.slice(0, -1) + (rt.endsWith('0') ? '1' : '0') }))[0], 404);
+assert.equal((await call('/review/browse', { t: 'rv.1.' + rt.split('.')[2] }))[0], 404);
+assert.equal(snapshot(), before);
+for (let i = 0; i < 10; i++) await call('/review/enter', { code: 'wrong' }, '9.9.9.4');
+assert.equal((await call('/review/enter', { code: env.REVIEW_CODE }, '9.9.9.4'))[0], 429);
+delete env.REVIEW_CODE;
+assert.equal((await call('/review/browse', { t: rt }))[0], 404);
 console.log('כל הבדיקות עברו');
