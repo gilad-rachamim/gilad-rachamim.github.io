@@ -1,7 +1,8 @@
 // רשימת הפתיחה של "קשר לחיים" (/kelim/shiduchim/) ובקשות הקדשה. Cloudflare Worker + D1, נפרד מכל שרת אחר.
 // ברשימה נשמר: מייל, גבר/אישה, גיל, אזור, פנוי/תפוס, קוד הזמנה. כתובת IP רק כ-hash עם סוד (הגבלת ספאם).
-// שלב א של המאגר (8.12.2026): מי שבוחר מעלה כרטיס ותמונה, בהסכמה מפורשת. אף נקודת קצה ציבורית לא מחזירה אותם;
-// רק בעל הכרטיס (token) ורק גילעד (env.ADMIN, לאישור) רואים אותם.
+// שלב א של המאגר (8.12.2026): מי שבוחר מעלה כרטיס ותמונה, בהסכמה מפורשת. אף נקודת קצה ציבורית לא מחזירה אותם.
+// שלב ב: כל עוד env.OPEN אינו '1' רק בעל הכרטיס (token) ורק גילעד (env.ADMIN) רואים אותם. כשפתוח – גם נרשם
+// מאומת עם כרטיס מאושר מהמין השני, ודרך הקשר רק אחרי אישור הדדי.
 const ORIGINS = ['https://hakelim.com', 'https://www.hakelim.com', 'https://gilad-rachamim.github.io'];
 const AREAS = ['צפון', 'חיפה והקריות', 'שרון', 'מרכז', 'ירושלים והסביבה', 'יהודה ושומרון', 'שפלה', 'דרום', 'חו"ל'];
 const KINDS = ['zivug', 'refua', 'ilui', 'hodaya'];
@@ -60,8 +61,8 @@ async function recent(env, table, ip) {
 // הכתובת של צינור המיילים (Apps Script). נשלח אליה רק nonce חד-פעמי; את המייל עצמו היא מושכת מ-/claim
 const MAILER = 'https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec';
 const GIFT_EVERY = 3;
-// סוגי מייל שהם קישור כניסה: בקשת כניסה, "הכרטיס אושר", "צריך תיקון"
-const ENTRY = ['login', 'approved', 'fix'];
+// סוגי מייל שהם קישור כניסה: בקשת כניסה, "הכרטיס אושר", "צריך תיקון", "מחכה הצעה", "יש תשובה חיובית"
+const ENTRY = ['login', 'approved', 'fix', 'offer', 'match'];
 
 async function referrals(env, code) {
   const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist WHERE ref = ?').bind(code).first();
@@ -103,7 +104,7 @@ async function claim(req, env, d) {
     .bind(new Date().toISOString(), nonce).first();
   if (!q) return json(req, { error: 'nonce' }, 404);
   // התראה לגילעד: בלי שום פרט ובלי כתובת. הסקריפט שולח אותה רק לבעלים שלו
-  if (q.kind === 'admin') return json(req, { ok: true, kind: q.kind, n: q.n });
+  if (q.kind === 'admin' || q.kind === 'report') return json(req, { ok: true, kind: q.kind, n: q.n });
   if (ENTRY.includes(q.kind)) {
     // קישור כניסה: תקף יום. מחליף את הקישור הישן ברגע השליחה (אם דלף – מפסיק לעבוד), ומכאן המייל מאומת:
     // את הקישור החדש מקבלת רק תיבת הדואר. מי שכבר אומת לא מנותק בגלל מייל אישור או תיקון.
@@ -143,7 +144,7 @@ async function join(req, env, d, ctx) {
 async function byToken(env, t) {
   const token = clip(t, 24);
   if (token.length < 10) return null;
-  const me = await env.DB.prepare('SELECT id, code, status, gender, seen FROM waitlist WHERE token = ?').bind(token).first();
+  const me = await env.DB.prepare('SELECT id, code, status, gender, seen, mail_ok FROM waitlist WHERE token = ?').bind(token).first();
   if (me && me.seen !== day()) await env.DB.prepare('UPDATE waitlist SET seen = ? WHERE id = ?').bind(day(), me.id).run();
   return me;
 }
@@ -344,7 +345,11 @@ async function cardMode(req, env, d, me) {
   return json(req, { ok: true, photoMode: d.photoMode });
 }
 
+// מחיקת כרטיס: גם ההצעות והחסימות שלי. חסימות שאחרים שמו עליי והדיווחים עליי נשארים,
+// כדי שמחיקה והעלאה מחדש לא יחזירו אותי למי שחסם
 async function dropCard(env, id) {
+  await env.DB.prepare('DELETE FROM proposals WHERE lo = ?1 OR hi = ?1').bind(id).run();
+  await env.DB.prepare('DELETE FROM blocks WHERE who = ?').bind(id).run();
   await env.DB.prepare('DELETE FROM photos WHERE who = ?').bind(id).run();
   await env.DB.prepare('DELETE FROM cards WHERE who = ?').bind(id).run();
 }
@@ -359,6 +364,239 @@ async function login(req, env, d, ctx) {
     await queueMail(env, ctx, w.id, 'login', Date.now());
   }
   return json(req, { ok: true });
+}
+
+// ---------- שלב ב: דפדוף, הצעה לשיחה, דיווח וחסימה. סגור עד env.OPEN === '1' ----------
+const isOpen = (env) => env.OPEN === '1';
+const BROWSE = ['/browse', '/photo', '/propose', '/answer', '/mine', '/close', '/report', '/block'];
+const PER_PAGE = 12, VIEWS_PER_DAY = 40, PROPOSE_PER_DAY = 5, PENDING_MAX = 10, TALKS_MAX = 3, REPORT_PER_DAY = 5, HIDE_AT = 2, EXPIRE_DAYS = 10;
+const REASONS = ['fake', 'photo', 'notfree', 'conduct', 'other'];
+// רשימה לבנה: רק השדות האלה יוצאים לצד השני. contact לא כאן, ושדה חדש לא ידלוף מעצמו
+const PUBLIC = ['name', 'age', 'city', 'area', 'height', 'status', 'life', 'work', 'family', 'about', 'want', 'ages'];
+const publicCard = (c) => Object.fromEntries(PUBLIC.map((k) => [k, c[k] == null ? '' : c[k]]));
+const ago = (n) => new Date(Date.now() - n * 86400000).toISOString();
+const rows = async (env, sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results || [];
+
+// המצב של הצופה עצמו. רק 'open' רואה כרטיסים של אחרים
+async function viewer(env, me) {
+  const c = await env.DB.prepare('SELECT state, live, note FROM cards WHERE who = ?').bind(me.id).first();
+  if (!c) return { state: 'nocard' };
+  if (c.state === 'hidden') return { state: 'hidden' };
+  if (!c.live) return c.state === 'rejected' ? { state: 'fix', note: c.note } : { state: 'pending' };
+  if (!me.mail_ok) return { state: 'mail' };
+  if (!isOpen(env)) return { state: 'closed' };
+  const contact = JSON.parse(c.live).contact || '';
+  return { state: me.status === 'taken' ? 'taken' : 'open', member: true, contact };
+}
+
+// מי נראה למי: מין שני, גרסה מאושרת שלא הוסתרה, בלי חסימה באף כיוון. ?1 = הצופה, ?2 = המין שלו
+const SEEN_SQL = `SELECT c.who, c.live, c.photo_mode, w.status, w.seen, p.live IS NOT NULL AS has_photo
+  FROM cards c JOIN waitlist w ON w.id = c.who LEFT JOIN photos p ON p.who = c.who
+  WHERE c.live != '' AND c.state != 'hidden' AND w.gender != ?2
+  AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.who = ?1 AND b.whom = c.who) OR (b.who = c.who AND b.whom = ?1))`;
+const target = (env, me, id) => env.DB.prepare(SEEN_SQL + ' AND c.who = ?3').bind(me.id, me.gender, id).first();
+const pairOf = (env, a, b) => env.DB.prepare('SELECT * FROM proposals WHERE lo = ? AND hi = ?').bind(Math.min(a, b), Math.max(a, b)).first();
+const talks = async (env, id) => (await env.DB.prepare("SELECT COUNT(*) AS n FROM proposals WHERE state = 'open' AND (lo = ?1 OR hi = ?1)").bind(id).first()).n;
+// תפוגה בלי cron: מחושבת בכל קריאה להצעות
+const expire = (env) => env.DB.prepare("UPDATE proposals SET state = 'expired', closed = ? WHERE state = 'sent' AND created < ?")
+  .bind(new Date().toISOString(), ago(EXPIRE_DAYS)).run();
+// 'incoming' מחכה לי, 'sent' מחכה לצד השני, 'open' שני הצדדים אישרו, 'done' לא התקדם (בלי לומר למה)
+function relation(p, me) {
+  if (!p) return '';
+  if (p.state === 'open') return 'open';
+  if (p.state !== 'sent') return 'done';
+  return (p.lo === me ? p.lo_ok : p.hi_ok) ? 'sent' : 'incoming';
+}
+const photoFlag = (r, rel) => (!r.has_photo || r.photo_mode === 'none' ? 'none' : r.photo_mode === 'all' || rel === 'open' ? 'yes' : 'mutual');
+
+// תקרת צפיות: כרטיסים שונים ביום. רענון של אותו כרטיס לא נספר, ורשימת היום נמחקת למחרת
+async function viewedToday(env, me) {
+  await env.DB.prepare("DELETE FROM usage WHERE who = ? AND kind LIKE 'v:%' AND day != ?").bind(me.id, day()).run();
+  return new Set((await rows(env, "SELECT kind FROM usage WHERE who = ? AND kind LIKE 'v:%'", me.id)).map((r) => Number(r.kind.slice(2))));
+}
+async function canView(env, me, seen, id) {
+  if (seen.has(id)) return true;
+  if (seen.size >= VIEWS_PER_DAY) return false;
+  await take(env, me.id, 'v:' + id, day(), 1);
+  seen.add(id);
+  return true;
+}
+
+async function browse(req, env, d, me) {
+  const v = await viewer(env, me);
+  if (v.state !== 'open') return json(req, { ok: true, state: v.state, note: v.note, cards: [] });
+  const min = Number(d.ageMin) || 0, max = Number(d.ageMax) || 999;
+  const areas = Array.isArray(d.areas) ? d.areas.filter((a) => AREAS.includes(a)) : [];
+  const marital = Array.isArray(d.marital) ? d.marital.map(String) : [];
+  const all = (await rows(env, SEEN_SQL + " AND w.status = 'free' ORDER BY w.seen DESC, c.who DESC", me.id, me.gender))
+    .map((r) => ({ ...r, card: JSON.parse(r.live) }));
+  const match = all.filter((r) => r.card.age >= min && r.card.age <= max && (!areas.length || areas.includes(r.card.area))
+    && (!marital.length || marital.includes(r.card.status)));
+  const page = Math.max(0, Math.floor(Number(d.page) || 0));
+  const seen = await viewedToday(env, me), week = ago(6).slice(0, 10), cards = [];
+  let limit = false;
+  await expire(env);
+  for (const r of match.slice(page * PER_PAGE, (page + 1) * PER_PAGE)) {
+    if (!(await canView(env, me, seen, r.who))) { limit = true; continue; }
+    const rel = relation(await pairOf(env, me.id, r.who), me.id);
+    cards.push({ id: r.who, card: publicCard(r.card), photo: photoFlag(r, rel), active: r.seen >= week, rel });
+  }
+  // viewer: הקוד שמצויר על התמונות של מי שצופה
+  return json(req, { ok: true, state: 'open', viewer: me.code, total: all.length, found: match.length, page, more: match.length > (page + 1) * PER_PAGE, limit, cards });
+}
+
+// התמונה המאושרת בלבד (לא ההעלאה שממתינה), כבתים, בלי כתובת ציבורית ובלי מטמון
+async function photo(req, env, d, me) {
+  const v = await viewer(env, me);
+  if (!v.member) return json(req, { error: v.state }, 403);
+  await expire(env);
+  const id = Number(d.id) || 0, r = await target(env, me, id);
+  const rel = r ? relation(await pairOf(env, me.id, id), me.id) : '';
+  const talking = rel === 'open' || rel === 'incoming' || rel === 'sent';
+  // מי שתפוס או שהצופה תפוס: רק בתוך הצעה קיימת
+  if (!r || photoFlag(r, rel) !== 'yes' || (!talking && (v.state !== 'open' || r.status !== 'free'))) return json(req, { error: 'notfound' }, 404);
+  if (!talking && !(await canView(env, me, await viewedToday(env, me), id))) return json(req, { error: 'limit' }, 429);
+  const p = await env.DB.prepare(d.size === 'thumb' ? 'SELECT COALESCE(thumb, live) AS jpg FROM photos WHERE who = ?' : 'SELECT live AS jpg FROM photos WHERE who = ?').bind(id).first();
+  if (!p || !p.jpg) return json(req, { error: 'notfound' }, 404);
+  return new Response(new Uint8Array(p.jpg), { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, no-store', ...cors(req) } });
+}
+
+// מייל שירות בלי שום פרט על הצד השני. לכל היותר אחד ביום מכל סוג, וכשל לא מפיל את הפעולה
+async function serviceMail(env, ctx, who, kind, n) {
+  try { if (await take(env, who, 'mail-' + kind, day(), 1)) await queueMail(env, ctx, who, kind, n); } catch (e) {}
+}
+
+async function propose(req, env, d, me, ctx) {
+  const v = await viewer(env, me);
+  if (v.state !== 'open') return json(req, { error: v.state }, 403);
+  if (!v.contact) return json(req, { error: 'contact' }, 400);
+  await expire(env);
+  const id = Number(d.id) || 0, r = await target(env, me, id);
+  if (!r || r.status !== 'free') return json(req, { error: 'notfound' }, 404);
+  const old = await pairOf(env, me.id, id);
+  if (old) return json(req, { error: relation(old, me.id) === 'incoming' ? 'incoming' : 'exists' }, 409);
+  const pending = await env.DB.prepare("SELECT COUNT(*) AS n FROM proposals WHERE state = 'sent' AND by = ?").bind(me.id).first();
+  if (pending.n >= PENDING_MAX) return json(req, { error: 'pending-limit' }, 429);
+  if (await talks(env, me.id) >= TALKS_MAX) return json(req, { error: 'talks-limit' }, 429);
+  if (!(await take(env, me.id, 'propose', day(), PROPOSE_PER_DAY))) return json(req, { error: 'limit' }, 429);
+  const lo = Math.min(me.id, id), hi = Math.max(me.id, id);
+  const p = await env.DB.prepare('INSERT INTO proposals (lo, hi, by, lo_ok, hi_ok, created) VALUES (?,?,?,?,?,?) ON CONFLICT (lo, hi) DO NOTHING RETURNING id')
+    .bind(lo, hi, me.id, me.id === lo ? 1 : 0, me.id === hi ? 1 : 0, new Date().toISOString()).first();
+  if (!p) return json(req, { error: 'exists' }, 409);
+  await serviceMail(env, ctx, id, 'offer', p.id);
+  return json(req, { ok: true, id: p.id });
+}
+
+// ההצעה לפי מזהה, רק אם אני אחד משני הצדדים
+const myProposal = (env, me, id) => env.DB.prepare('SELECT * FROM proposals WHERE id = ?1 AND (lo = ?2 OR hi = ?2)').bind(Number(id) || 0, me.id).first();
+
+async function answer(req, env, d, me, ctx) {
+  const v = await viewer(env, me);
+  if (!v.member) return json(req, { error: v.state }, 403);
+  if (typeof d.yes !== 'boolean') return json(req, { error: 'yes' }, 400);
+  await expire(env);
+  const p = await myProposal(env, me, d.id);
+  if (!p || relation(p, me.id) !== 'incoming') return json(req, { error: 'notfound' }, 404);
+  const now = new Date().toISOString();
+  if (!d.yes) {
+    // סירוב נראה לצד השני בדיוק כמו תפוגה
+    await env.DB.prepare("UPDATE proposals SET state = 'expired', answered = ?1, closed = ?1 WHERE id = ?2 AND state = 'sent'").bind(now, p.id).run();
+    return json(req, { ok: true, rel: 'done' });
+  }
+  if (v.state !== 'open') return json(req, { error: v.state }, 403);
+  if (!v.contact) return json(req, { error: 'contact' }, 400);
+  const other = p.lo === me.id ? p.hi : p.lo;
+  const r = await target(env, me, other);
+  if (!r || r.status !== 'free') return json(req, { error: 'paused' }, 409);
+  if (await talks(env, me.id) >= TALKS_MAX) return json(req, { error: 'talks-limit' }, 429);
+  if (await talks(env, other) >= TALKS_MAX) return json(req, { error: 'busy' }, 409);
+  const u = await env.DB.prepare("UPDATE proposals SET lo_ok = 1, hi_ok = 1, state = 'open', answered = ? WHERE id = ? AND state = 'sent' RETURNING id").bind(now, p.id).first();
+  if (!u) return json(req, { error: 'notfound' }, 404);
+  await serviceMail(env, ctx, other, 'match', p.id);
+  return json(req, { ok: true, rel: 'open' });
+}
+
+// ההצעות והשיחות שלי. דרך הקשר (contact) רק בשיחה פתוחה, ומהגרסה המאושרת
+async function mine(req, env, me) {
+  const v = await viewer(env, me);
+  if (!v.member) return json(req, { ok: true, state: v.state, note: v.note, items: [] });
+  await expire(env);
+  const list = await rows(env, 'SELECT * FROM proposals WHERE lo = ?1 OR hi = ?1 ORDER BY created DESC LIMIT 50', me.id);
+  const items = [];
+  for (const p of list) {
+    const other = p.lo === me.id ? p.hi : p.lo;
+    const r = await target(env, me, other);
+    if (!r) continue; // נחסם, הוסתר או הוסר
+    const rel = relation(p, me.id);
+    const item = { id: p.id, who: other, rel, paused: r.status === 'taken' };
+    if (rel !== 'done') {
+      const card = JSON.parse(r.live);
+      item.card = publicCard(card);
+      item.photo = photoFlag(r, rel);
+      if (rel === 'open') item.contact = card.contact || '';
+    } else item.name = JSON.parse(r.live).name;
+    items.push(item);
+  }
+  return json(req, { ok: true, state: v.state, viewer: me.code, items });
+}
+
+// "לסיים בנעימות" או לבטל הצעה ששלחתי. מי שקיבל הצעה ו"סוגר" אותה נחשב כמו סירוב
+async function close(req, env, d, me) {
+  if (!me.mail_ok) return json(req, { error: 'mail' }, 403);
+  const p = await myProposal(env, me, d.id);
+  if (!p) return json(req, { error: 'notfound' }, 404);
+  await env.DB.prepare("UPDATE proposals SET state = CASE WHEN ?1 THEN 'expired' ELSE 'closed' END, closed = ?2 WHERE id = ?3 AND state IN ('sent','open')")
+    .bind(relation(p, me.id) === 'incoming' ? 1 : 0, new Date().toISOString(), p.id).run();
+  return json(req, { ok: true });
+}
+
+// צד שאפשר לדווח עליו או לחסום: מין שני, עם כרטיס
+const other = (env, me, id) => env.DB.prepare('SELECT c.who, c.live FROM cards c JOIN waitlist w ON w.id = c.who WHERE c.who = ? AND w.gender != ?').bind(id, me.gender).first();
+
+async function report(req, env, d, me, ctx) {
+  const v = await viewer(env, me);
+  if (!v.member) return json(req, { error: v.state }, 403);
+  const id = Number(d.id) || 0;
+  if (!REASONS.includes(d.reason)) return json(req, { error: 'reason' }, 400);
+  const r = await other(env, me, id);
+  if (!r || !(r.live || await pairOf(env, me.id, id))) return json(req, { error: 'notfound' }, 404);
+  if (await env.DB.prepare("SELECT 1 AS x FROM reports WHERE who = ? AND about = ? AND state = 'new'").bind(me.id, id).first()) return json(req, { ok: true });
+  if (!(await take(env, me.id, 'report', day(), REPORT_PER_DAY))) return json(req, { error: 'limit' }, 429);
+  await env.DB.prepare('INSERT INTO reports (who, about, reason, text, created) VALUES (?,?,?,?,?)').bind(me.id, id, d.reason, text(d.text, 300), new Date().toISOString()).run();
+  const n = await env.DB.prepare("SELECT COUNT(DISTINCT who) AS n FROM reports WHERE about = ? AND state = 'new' AND who != 0").bind(id).first();
+  if (n.n >= HIDE_AT) await env.DB.prepare("UPDATE cards SET state = 'hidden' WHERE who = ?").bind(id).run();
+  // התראה לגילעד: לכל היותר אחת לשעה, בלי שום פרט
+  try {
+    if (await take(env, 0, 'report-alert', new Date().toISOString().slice(0, 13), 1)) {
+      const open = await env.DB.prepare("SELECT COUNT(*) AS n FROM reports WHERE state = 'new'").first();
+      await queueMail(env, ctx, 0, 'report', open.n);
+    }
+  } catch (e) {}
+  return json(req, { ok: true });
+}
+
+// התשובה זהה תמיד, כדי שאי אפשר לגלות מזהים. חסימה סוגרת גם הצעה או שיחה ביניהם
+async function block(req, env, d, me) {
+  if (!me.mail_ok) return json(req, { error: 'mail' }, 403);
+  const id = Number(d.id) || 0;
+  if (await other(env, me, id)) {
+    await env.DB.prepare('INSERT OR IGNORE INTO blocks (who, whom) VALUES (?,?)').bind(me.id, id).run();
+    await env.DB.prepare("UPDATE proposals SET state = 'closed', closed = ? WHERE lo = ? AND hi = ? AND state IN ('sent','open')")
+      .bind(new Date().toISOString(), Math.min(me.id, id), Math.max(me.id, id)).run();
+  }
+  return json(req, { ok: true });
+}
+
+async function browsing(req, env, path, d, me, ctx) {
+  if (!isOpen(env) && path !== '/browse' && path !== '/mine') return json(req, { error: 'closed' }, 403);
+  if (path === '/browse') return browse(req, env, d, me);
+  if (path === '/photo') return photo(req, env, d, me);
+  if (path === '/propose') return propose(req, env, d, me, ctx);
+  if (path === '/answer') return answer(req, env, d, me, ctx);
+  if (path === '/mine') return mine(req, env, me);
+  if (path === '/close') return close(req, env, d, me);
+  if (path === '/report') return report(req, env, d, me, ctx);
+  return block(req, env, d, me);
 }
 
 // ---------- מנהל: תור האישורים. רק עם env.ADMIN ----------
@@ -431,7 +669,23 @@ async function adminHide(req, env, d) {
       WHERE who = ? AND state = 'hidden' RETURNING state`).bind(who).first();
   } else return json(req, { error: 'action' }, 400);
   if (!r) return json(req, { error: 'changed' }, 409);
+  // החזרה אחרי בדיקה סוגרת את הדיווחים, כדי שדיווח בודד חדש לא יסתיר שוב
+  if (d.action === 'unhide') await env.DB.prepare("UPDATE reports SET state = 'done' WHERE about = ?").bind(who).run();
   return json(req, { ok: true, state: r.state });
+}
+
+// דיווחים, הפתוחים קודם. about = 0: מי שדווח עליו כבר מחק את החשבון
+async function adminReports(req, env) {
+  const list = await rows(env, `SELECT r.id, r.who, r.about, r.reason, r.text, r.state, r.created, a.email AS about_email, b.email AS who_email,
+    c.state AS card_state, COALESCE(NULLIF(c.live, ''), c.data) AS card FROM reports r
+    LEFT JOIN waitlist a ON a.id = r.about LEFT JOIN waitlist b ON b.id = r.who LEFT JOIN cards c ON c.who = r.about
+    ORDER BY r.state = 'done', r.id DESC LIMIT ${PAGE + 1} OFFSET ?`, pageOf(req) * PAGE);
+  const reports = list.slice(0, PAGE).map((r) => ({ ...r, card: r.card ? JSON.parse(r.card) : null }));
+  return json(req, { ok: true, reports, more: list.length > PAGE });
+}
+async function adminReportDone(req, env, d) {
+  const r = await env.DB.prepare("UPDATE reports SET state = 'done' WHERE id = ? RETURNING id").bind(Number(d.id) || 0).first();
+  return r ? json(req, { ok: true }) : json(req, { error: 'notfound' }, 404);
 }
 
 // דף המנהל נפתח כקובץ מהמחשב (Origin: null). ההרשאה היא הסוד בכותרת בלבד, בלי עוגיות
@@ -442,6 +696,8 @@ async function admin(req, env, path, ctx) {
   else if (req.method === 'GET' && path === '/admin/all') res = await adminAll(req, env);
   else if (req.method === 'POST' && path === '/admin/review') res = await adminReview(req, env, await body(req, 40000), ctx);
   else if (req.method === 'POST' && path === '/admin/hide') res = await adminHide(req, env, await body(req));
+  else if (req.method === 'GET' && path === '/admin/reports') res = await adminReports(req, env);
+  else if (req.method === 'POST' && path === '/admin/reports') res = await adminReportDone(req, env, await body(req));
   else res = json(req, { error: 'notfound' }, 404);
   res.headers.set('Access-Control-Allow-Origin', '*');
   return res;
@@ -469,6 +725,11 @@ export default {
       if (o && cors(req)['Access-Control-Allow-Origin'] !== o) return json(req, { error: 'origin' }, 403);
       const d = await body(req, path === '/card/photo' ? 420000 : 4000);
       if (path === '/login') return await login(req, env, d, ctx);
+      if (BROWSE.includes(path)) {
+        const me = await byToken(env, d.t);
+        if (!me) return json(req, { error: 'token' }, 404);
+        return await browsing(req, env, path, d, me, ctx);
+      }
       if (path.startsWith('/card/')) {
         const me = await byToken(env, d.t);
         if (!me) return json(req, { error: 'token' }, 404);
@@ -491,6 +752,11 @@ export default {
           await dropCard(env, me.id);
           await env.DB.prepare('DELETE FROM usage WHERE who = ?').bind(me.id).run();
           await env.DB.prepare('DELETE FROM mailq WHERE who = ?').bind(me.id).run();
+          await env.DB.prepare('DELETE FROM blocks WHERE whom = ?').bind(me.id).run();
+          await env.DB.prepare('DELETE FROM usage WHERE kind = ?').bind('v:' + me.id).run();
+          // דיווחים נשארים בלי מזהה
+          await env.DB.prepare('UPDATE reports SET about = 0 WHERE about = ?').bind(me.id).run();
+          await env.DB.prepare('UPDATE reports SET who = 0 WHERE who = ?').bind(me.id).run();
           await env.DB.prepare('DELETE FROM waitlist WHERE id = ?').bind(me.id).run();
           return json(req, { ok: true });
         }

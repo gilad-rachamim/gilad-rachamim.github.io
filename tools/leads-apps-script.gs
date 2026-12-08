@@ -1233,7 +1233,7 @@ function kesherMailBody_(j) {
     'רוצים לשתף בסטטוס? יש כאן תמונה וסרטון מוכנים:<br>' + a(sheli + '#status') + BR +
     'אשמח שתענו לי במילה אחת: "בפנים".' + BR + 'גילעד' + out];
 }
-var KESHER_KINDS = ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards'];
+var KESHER_KINDS = ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards', 'offer', 'match', 'report'];
 function kesherMail_(p) {
   var nonce = String(p.nonce || '');
   if (!/^[A-Za-z0-9]{16,40}$/.test(nonce)) return 'missing';
