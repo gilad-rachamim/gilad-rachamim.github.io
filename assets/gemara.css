@@ -120,3 +120,4 @@ label.gm-snd{display:inline-flex;align-items:center;gap:4px}
 .gm-chip.used{visibility:hidden}
 .gm-ans .gm-chip:disabled{opacity:1;color:var(--ink)}
 
+.gm-gl{display:block;font-weight:400;font-size:.9em;color:#4b5563;margin-top:2px}
