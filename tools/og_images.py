@@ -88,6 +88,8 @@ def pages():
         name = name or re.split(r"\s[–—|-]\s|:\s", meta["title"])[0].strip()
         name = re.sub(r"[^\u0000-\u05ff\u2000-\u206f״׳]", "", name).strip()   # בלי אימוג'י (אין בגופן)
         key = p.parent.relative_to(SRC).as_posix().replace("/", "-")
+        if key in TAMLUL_EN:   # תמונות באנגלית: python tools/og_images.py --tamlul-en
+            continue
         if key in SITES:   # דף הבית של תת-אתר נשאר עם התמונה המעוצבת שלו
             continue
         url = "/" + p.parent.relative_to(SRC).as_posix() + "/"
@@ -249,8 +251,30 @@ def draw_dugma(key):
     im.save(OUT / f"dugma-{key}.jpg", quality=86, optimize=True)
 
 
+TAMLUL_EN = {"kelim-tamlul-en": "Audio to text", "kelim-tamlul-en-ogg-to-text": "OGG to text",
+             "kelim-tamlul-en-voice-message-to-text": "Voice message to text"}
+
+
+def draw_tamlul_en():
+    """תמונות שיתוף באנגלית (בלי היפוך עברי ובלי טענת "בלי הגבלה": יש מכסה יומית)."""
+    for key, title in TAMLUL_EN.items():
+        im = background(SITES["kelim"][1])
+        d = ImageDraw.Draw(im)
+        shadow_text(im, (W / 2, 215), title, font(FONT_BOLD, 124 if len(title) < 16 else 94))
+        d.rounded_rectangle([W / 2 - 410, 375, W / 2 + 410, 467], radius=46, fill=CTA, outline=WHITE, width=6)
+        d.text((W / 2, 422), "FREE  ·  NO SIGN-UP", font=font(FONT_BOLD, 56), fill=ON_CTA, anchor="mm")
+        d.rectangle([0, H - BAR, W, H], fill=WHITE)
+        d.rectangle([0, H - BAR, W, H - BAR + 6], fill=CTA)
+        d.text((W / 2, H - BAR / 2 + 3), DOMAIN, font=font(FONT_BOLD, 64), fill=INK, anchor="mm")
+        im.save(OUT / f"{key}.jpg", quality=84, optimize=True)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    if "--tamlul-en" in sys.argv:
+        draw_tamlul_en()
+        print("tamlul-en images:", len(TAMLUL_EN))
+        return
     if "--homes" in sys.argv:
         for site in HOMES:
             draw_home(site)
