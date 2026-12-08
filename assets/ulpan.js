@@ -17,7 +17,7 @@
   function ctx() { if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); sr = actx.sampleRate; } return actx; }
   function wake() { var c = ctx(); if (c.state === 'suspended') c.resume(); return c; }
   function save() {
-    st.takes = takes.map(function (t) { return { id: t.id, startS: t.startS, n: t.n, sr: sr, mode: t.mode, lag: t.lag, lagMs: t.lagMs, on: t.on }; });
+    st.takes = takes.map(function (t) { return { id: t.id, startS: t.startS, n: t.n, sr: sr, mode: t.mode, lag: t.lag, lagMs: t.lagMs, on: t.on, add: t.add }; });
     try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {}
   }
   function prog(p) { var b = $('ul-prog'); b.hidden = p == null; if (p != null) b.firstElementChild.style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + '%'; }
@@ -92,14 +92,41 @@
   // ---------- 1. המוזיקה ----------
   function monoOf(buf) { var n = buf.length, m = new Float32Array(n), nc = buf.numberOfChannels; for (var c = 0; c < nc; c++) { var d = buf.getChannelData(c); for (var i = 0; i < n; i++) m[i] += d[i] / nc; } return m; }
   function rmsOf(x) { var s = 0; for (var i = 0; i < x.length; i++) s += x[i] * x[i]; return Math.sqrt(s / Math.max(1, x.length)); }
+  // בלי מוזיקה (אקפלה): "מוזיקה" שקטה שהאורך שלה הוא אורך השירה. כל קטע = ההקלטה בלי השקט שמסביב, אחד אחרי השני.
+  function solo() { return !!music && music.kind === 'none'; }
+  // ההקלטה האחרונה שאינה "המשך", וכל ההמשכים שאחריה. הקודמות נשמרות, ומחיקה מחזירה אותן
+  function soloList() { var l = takes.filter(function (t) { return t.on && t.a != null; }), i = l.length; while (i > 0 && l[i - 1].add) i--; return l.slice(Math.max(0, i - 1)); }
+  function soloVoice(mode) {
+    var segs = soloList(), F = Math.round(sr * 0.02), gap = Math.round(sr * 0.15), n = 0, pos = 0;
+    var cut = segs.map(function (t) { var a = Math.max(0, Math.round(t.a * sr)), b = Math.min(t.n, Math.round(t.b * sr)); n += b - a + gap; return [a, b]; });
+    var v = new Float32Array(Math.max(sr, n));
+    segs.forEach(function (t, k) {
+      var src = mode === 'raw' ? f32(pcmOf[t.id], 0, t.n) : t.y, a = cut[k][0], b = cut[k][1]; t.at = pos / sr;
+      for (var i = a; i < b; i++) v[pos + i - a] = src[i] * Math.min(1, (i - a) / F, (b - i) / F);
+      pos += b - a + gap;
+    });
+    return v;
+  }
+  function soloFit() {
+    if (!solo()) return; comp = {};
+    var n = composite('final').v.length; music.buf = ctx().createBuffer(1, n, sr); music.dur = n / sr; head = 0;
+  }
+  function takeAt(t) { return solo() ? t.at || 0 : t.startS / sr + (t.a || 0); }
+  function loadSolo(keep) {
+    if (!keep) { st.bot = ''; dropTakes(); if (st.wordsOf) { st.words = ''; st.wordsOf = null; $('ul-words').value = ''; } }
+    vidSet(null);
+    return setMusic(ctx().createBuffer(1, sr, sr), 'השירה שלי', 'none').then(function () { msg(''); });
+  }
   function setMusic(buf, name, kind, songId, pcs, mel, cho) {
     stopAll();
     var mono = monoOf(buf), P = 600, peaks = new Float32Array(P), step = mono.length / P;
     for (var p = 0; p < P; p++) { var a = Math.floor(p * step), b = Math.min(mono.length, Math.floor((p + 1) * step)), mx = 0; for (var i = a; i < b; i += 8) { var v = Math.abs(mono[i]); if (v > mx) mx = v; } peaks[p] = mx; }
     music = { buf: buf, name: name, dur: buf.duration, kind: kind, songId: songId || null, rms: rmsOf(mono) || 0.05, peaks: peaks, key: null };
     head = 0; comp = {};
-    st.src = kind === 'song' ? { kind: 'song', id: songId } : { kind: 'file', name: name };
-    $('ul-mname').textContent = (kind === 'song' ? 'השיר: ' : 'הקובץ: ') + name + ' · ' + fmt(music.dur);
+    if (kind === 'none') music.rms = 0.11; // עוצמת הקול במיקס כשאין מוזיקה להשוות אליה
+    $('ul-root').classList.toggle('ul-solo', kind === 'none');
+    st.src = kind === 'song' ? { kind: 'song', id: songId } : { kind: kind, name: name };
+    $('ul-mname').textContent = kind === 'none' ? '✓ בלי מוזיקה: רק הקול שלכם. לוחצים למטה על ⏺ ושרים.' : (kind === 'song' ? 'השיר: ' : 'הקובץ: ') + name + ' · ' + fmt(music.dur);
     [].forEach.call($('ul-src').children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === kind); });
     $('ul-songs').hidden = kind !== 'song';
     draw(); drawTakes(); save();
@@ -164,7 +191,8 @@
     takes.forEach(function (t) { if (t.a == null) return; var a = (t.startS / sr + t.a) / music.dur * w, b = (t.startS / sr + t.b) / music.dur * w; g.fillStyle = t.on ? '#7fd1b0' : 'rgba(127,209,176,.3)'; g.fillRect(w - b, h - 9, Math.max(2, b - a), 5); });
     var hx = w - head / music.dur * w; g.fillStyle = '#fff'; g.fillRect(hx - 1, 0, 2, h);
     $('ul-time').textContent = fmt(head) + ' / ' + fmt(music.dur);
-    var rb = $('ul-rec'); if (rb && !rec) rb.textContent = head > 0.5 ? '⏺ להקליט מ-' + fmt(head) : '⏺ להקליט';
+    var rb = $('ul-rec'); if (rb && !rec) rb.textContent = solo() ? (takes.length ? '⏺ להקליט מחדש' : '⏺ להקליט') : head > 0.5 ? '⏺ להקליט מ-' + fmt(head) : '⏺ להקליט';
+    $('ul-add').hidden = !(solo() && takes.length && !rec);
   }
   function seekEv(e) { if (!music || rec) return; var r = $('ul-cv').getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left; var was = player && player.mode; stopAll(); head = Math.max(0, Math.min(music.dur - 0.05, (1 - x / r.width) * music.dur)); draw(); if (was) play(was); }
 
@@ -173,8 +201,8 @@
   // ערוץ הקול לאורך כל השיר. הקלטה מאוחרת יותר מחליפה את מה שהיה מתחתיה (כך מתקנים קטע).
   function composite(mode) {
     if (comp[mode]) return comp[mode];
-    var n = music.buf.length, v = new Float32Array(n), F = Math.round(sr * 0.02), offS = Math.round(st.set.off / 1000 * sr), ss = 0, cnt = 0;
-    takes.forEach(function (t) {
+    var one = solo(), v = one ? soloVoice(mode) : new Float32Array(music.buf.length), n = v.length, F = Math.round(sr * 0.02), offS = Math.round(st.set.off / 1000 * sr), ss = 0, cnt = 0;
+    if (!one) takes.forEach(function (t) {
       if (!t.on || !t.y || t.a == null) return;
       var src = mode === 'raw' ? f32(pcmOf[t.id], t.lag, t.n) : t.y, a = Math.max(0, Math.round(t.a * sr)), b = Math.min(t.n, Math.round(t.b * sr));
       for (var i = a; i < b; i++) { var q = t.startS + i - offS; if (q < 0 || q >= n) continue; var w = 1; if (i - a < F) w = (i - a) / F; if (b - i < F) w = Math.min(w, (b - i) / F); v[q] = v[q] * (1 - w) + src[i] * w; }
@@ -246,11 +274,12 @@
   function stopAll() { vidStop(); if (player) { player.stop(); player = null; } $('ul-play').textContent = '▶'; var l = $('ul-listen'); if (l) l.textContent = '▶ לשמוע את השיר'; }
   // קולות הליווי נבנים פעם אחת לכל השיר, רק כשבאמת צריך אותם (לפני שמיעה או הכנת הקובץ)
   var BACK_MSG = { double: 'מכפיל את הקול…', second: 'מוסיף קול שני…', choir: 'מוסיף מקהלה…' };
-  function backKey() { return st.set.voice2 + (st.set.v2cho && music && music.cho ? ':c' : ''); } // ':c' = הליווי רק בפזמון
-  function backNeeded() { var m = st.set.voice2; return !!m && m !== 'off' && !!music && takes.length > 0 && !(comp.back && comp.back.mode === backKey()); }
+  function v2() { var m = st.set.voice2; return solo() && m && m !== 'off' ? 'double' : m; }
+  function backKey() { return v2() + (st.set.v2cho && music && music.cho ? ':c' : ''); } // ':c' = הליווי רק בפזמון
+  function backNeeded() { var m = v2(); return !!m && m !== 'off' && !!music && takes.length > 0 && !(comp.back && comp.back.mode === backKey()); }
   function prepBack() {
     if (!backNeeded()) return Promise.resolve();
-    var m = st.set.voice2, key = backKey(), cp = composite('final'), c0 = comp;
+    var m = v2(), key = backKey(), cp = composite('final'), c0 = comp;
     if (!cp.rms) { c0.back = { mode: key, buf: null }; return Promise.resolve(); }
     var v = new Float32Array(cp.v);
     return work({ cmd: 'back', v: v, mode: m, zones: key !== m ? music.cho : null }, [v.buffer]).then(function (r) {
@@ -262,7 +291,7 @@
   function play(mode) {
     if (!music || rec) return;
     if (mode === 'final' && backNeeded()) {
-      if (busy) return; stopAll(); busy = true; var bm0 = BACK_MSG[st.set.voice2] || 'מעדכן…'; msg(bm0);
+      if (busy) return; stopAll(); busy = true; var bm0 = BACK_MSG[v2()] || 'מעדכן…'; msg(bm0);
       prepBack().then(function () { busy = false; if ($('ul-msg').textContent === bm0) msg(''); if (!backNeeded()) play(mode); });
       return;
     }
@@ -382,16 +411,16 @@
         : ' ההקלטה נשמעת כמו שיחת טלפון: כנראה הקליט מיקרופון של אוזניות בלוטות\'. לקול מלא מקליטים שוב בלי האוזניות, או עם אוזניות חוט.';
     });
   }
-  function showWords() { var w = (st.words || '').trim(), on = vidOn(); $('ul-lyrv').textContent = w || (on ? '' : 'שרים עם המוזיקה. כשמסיימים – לוחצים "לסיים".'); $('ul-lyrv').hidden = !w && on; $('ul-stage').classList.toggle('ul-mini', !w && on); }
-  function record() {
-    if (busy || rec) return; if (!music) { msg('קודם בוחרים מוזיקה.'); return; }
+  function showWords() { var w = (st.words || '').trim(), on = vidOn(); $('ul-lyrv').textContent = w || (on ? '' : (solo() ? 'שרים' : 'שרים עם המוזיקה') + '. כשמסיימים – לוחצים "לסיים".'); $('ul-lyrv').hidden = !w && on; $('ul-stage').classList.toggle('ul-mini', !w && on); }
+  function record(add) {
+    if (busy || rec) return; if (!music) { msg('קודם בוחרים מוזיקה, או לוחצים "בלי מוזיקה".'); return; }
     stopAll(); var c = wake(); busy = true; msg('מבקש גישה למיקרופון…');
     getMic().then(capture).then(function (cap) {
       busy = false; msg(''); used('rec');
-      var pos = head > 0.5 ? head : 0, pre = pos ? Math.min(3, pos) : 0, startPos = pos - pre, lead = pos ? 0.35 : 2.4, t0 = c.currentTime + lead;
+      var one = solo(), pos = !one && head > 0.5 ? head : 0, pre = pos ? Math.min(3, pos) : 0, startPos = pos - pre, lead = pos ? 0.35 : 2.4, t0 = c.currentTime + lead;
       var ms = c.createBufferSource(); ms.buffer = music.buf; var mg = c.createGain(); mg.gain.value = st.set.phones ? 0.9 : 0.7; ms.connect(mg); mg.connect(c.destination); ms.start(t0, startPos); vidGo(startPos, t0); if (vidOn()) { try { $('ul-vidw').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }
       var lock = null; try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { lock = l; }, function () {}); } catch (e) {}
-      rec = { cap: cap, t0: t0, startPos: startPos, ms: ms, done: false, mic: micNow };
+      rec = { cap: cap, t0: t0, startPos: startPos, ms: ms, done: false, mic: micNow }; $('ul-add').hidden = true;
       document.body.classList.add('ul-recording'); $('ul-rec').hidden = true; $('ul-stop').hidden = false; $('ul-stage').hidden = false; showWords();
       var cnt = $('ul-cnt'), raf, tm, clip = 0;
       function tick() {
@@ -400,7 +429,8 @@
         if (left > 0.05) { cnt.hidden = false; cnt.textContent = pos ? 'מתחילים לשיר בעוד ' + Math.ceil(left) : String(Math.max(1, Math.ceil(left / 0.8))); } else cnt.hidden = true;
         head = Math.max(0, startPos + Math.max(0, t)); draw(); if (t > 0.3) vidFix(head);
         var p = cap.peak(); if (p > 0.97) clip++; $('ul-lvl').style.width = Math.min(100, Math.round(Math.sqrt(p) * 100)) + '%';
-        if (head >= music.dur - 0.02) { finish(); return; }
+        if (one && left <= 0.05) $('ul-stop').textContent = '■ לסיים · ' + fmt(t);
+        if (head >= (one ? 600 : music.dur - 0.02)) { finish(); return; }
         raf = requestAnimationFrame(tick); clearTimeout(tm); tm = setTimeout(tick, 60);
       }
       function finish() {
@@ -409,11 +439,11 @@
         var sungFor = c.currentTime - t0 - pre;
         setTimeout(function () { // עוד רגע של הקלטה, כדי לא לחתוך את סוף המילה (וגם את האיחור של המכשיר)
           cap.stop().then(function (r) {
-            document.body.classList.remove('ul-recording'); $('ul-rec').hidden = false; $('ul-stop').hidden = true; $('ul-stage').hidden = true; cnt.hidden = true; $('ul-lvl').style.width = '0';
+            document.body.classList.remove('ul-recording'); $('ul-rec').hidden = false; $('ul-stop').hidden = true; $('ul-stop').textContent = '■ לסיים'; $('ul-stage').hidden = true; cnt.hidden = true; $('ul-lvl').style.width = '0';
             var i0 = Math.round(t0 * sr) - r.first, startPosNow = rec.startPos, mic = rec.mic; rec = null;
             if (sungFor < 1.5 || r.data.length - i0 < sr) { msg('ההקלטה קצרה מדי. מנסים שוב.'); draw(); return; }
             var data = i0 >= 0 ? r.data.subarray(i0) : (function () { var y = new Float32Array(r.data.length - i0); y.set(r.data, -i0); return y; })();
-            addTake(data, Math.round(startPosNow * sr), clip > 8, mic);
+            addTake(data, Math.round(startPosNow * sr), clip > 8, mic, one && add === true);
           });
         }, 450);
       }
@@ -424,21 +454,24 @@
     });
   }
   function toPcm(x) { var p = new Int16Array(x.length); for (var i = 0; i < x.length; i++) { var s = x[i]; s = s > 1 ? 1 : s < -1 ? -1 : s; p[i] = s < 0 ? s * 0x8000 : s * 0x7fff; } return p; }
-  function addTake(data, startS, clipped, mic) {
-    var t = { id: S.uid(), startS: startS, n: data.length, on: true, mic: mic || null }; pcmOf[t.id] = toPcm(data); takes.push(t);
+  function addTake(data, startS, clipped, mic, add) {
+    var t = { id: S.uid(), startS: startS, n: data.length, on: true, mic: mic || null, add: !!add };
+    if (solo()) { t.lag = 0; t.lagMs = 0; t.mode = 'solo'; } // אין מוזיקה להסתנכרן אליה
+    pcmOf[t.id] = toPcm(data); takes.push(t);
     dbPut('take:' + t.id, { pcm: pcmOf[t.id] }); head = startS / sr; drawTakes();
     processTake(t, data).then(function () {
       used('rec_done');
       var m = t.a == null ? 'לא שמעתי שירה בהקלטה. בודקים שהמיקרופון פתוח, ומנסים שוב.' : t.mode === 'bleed' ? 'מוכן! הקול סונכרן לבד למוזיקה ונוקה. לוחצים "לשמוע את השיר".' : t.stat && t.stat.sync === 'mel' ? 'מוכן! הקול סונכרן לבד לפי המנגינה של השיר. לוחצים "לשמוע את השיר".' : offerCal() ? 'מוכן! לוחצים "לשמוע את השיר". אוזניות בלוטות\' מאחרות אחרי המוזיקה: כדי שהקול יישב בדיוק, לוחצים "למדוד עכשיו" (בדיקה של 5 שניות).' : 'מוכן! לוחצים "לשמוע את השיר". אם הקול לא יושב בדיוק על המוזיקה – מזיזים ב"סנכרון" למטה.';
-      if (clipped) m += st.set.phones ? ' ההקלטה יצאה חזקה מדי – בפעם הבאה מרחיקים קצת את הטלפון מהפה.' : ' ההקלטה יצאה חזקה מדי – מנמיכים את עוצמת הטלפון ומקליטים שוב.';
+      if (solo() && t.a != null) m = 'מוכן! הקול נוקה. לוחצים "לשמוע את השיר", ואז "להכין את השיר" כדי להוריד ולשתף.';
+      if (clipped) m += st.set.phones || solo() ? ' ההקלטה יצאה חזקה מדי – בפעם הבאה מרחיקים קצת את הטלפון מהפה.' : ' ההקלטה יצאה חזקה מדי – מנמיכים את עוצמת הטלפון ומקליטים שוב.';
       else if (t.mode === 'bleed' && t.stat && t.stat.bleedDb > -2.5 && t.a != null) m += ' המוזיקה נכנסה חזק למיקרופון. לקול נקי יותר: מנמיכים קצת את העוצמה, או שרים עם אוזניות.';
-      if (!st.set.phones && t.mode !== 'bleed') m += ' לא שמעתי את המוזיקה בהקלטה – אם שרתם עם אוזניות, מסמנים "עם אוזניות".';
+      if (!st.set.phones && t.mode !== 'bleed' && !solo()) m += ' לא שמעתי את המוזיקה בהקלטה – אם שרתם עם אוזניות, מסמנים "עם אוזניות".';
       return micNote(t).then(function (x) { msg(isNarrow(t) ? x.trim() : m + x); chips(); drawTakes(); });
     });
   }
   // סנכרון + ניקוי (שלב א'), ואז קצב + זיופים (שלב ב')
   function processTake(t, data) {
-    busy = true; msg('מסנכרן את הקול למוזיקה ומנקה…'); prog(0);
+    busy = true; msg(solo() ? 'מנקה את הקול…' : 'מסנכרן את הקול למוזיקה ומנקה…'); prog(0);
     var o = { noise: st.set.noise, bleed: 2, lagGuess: Math.round(guessLat() * sr), trust: calMs() != null };
     if (calKey() === 'bt' && calMs() == null) { o.melMin = 2; o.melLo = -22; o.melHi = 14; } // בלוטות' שלא נמדד: הניחוש (200) באמצע הטווח, אז בשיר מהאתר מחפשים לפי המנגינה לשני הצדדים
     if (t.lag != null) { o.lagFixed = t.lag; o.speaker = t.mode === 'bleed'; }
@@ -449,10 +482,10 @@
     }).then(function () { busy = false; prog(null); save(); }, function (e) { busy = false; prog(null); msg('משהו נכשל בעיבוד. מנסים שוב. (' + (e && e.message || '') + ')'); });
   }
   function finishTake(t) {
-    return work({ cmd: 'finish', take: t.id, o: { tight: st.set.tight, tune: st.set.tune, shiftS: Math.round(st.set.off / 1000 * sr) } }).then(function (r) {
+    return work({ cmd: 'finish', take: t.id, o: { tight: solo() ? 0 : st.set.tight, tune: st.set.tune, shiftS: solo() ? 0 : Math.round(st.set.off / 1000 * sr), selfRef: solo() } }).then(function (r) {
       t.y = r.y; t.ph = r.phrases; t.notes = r.notes; t.cents = r.cents; t.moved = r.moved; t.mel = r.mel || 0; t.split = r.split || 0;
       if (r.phrases.length) { t.a = Math.max(0, r.phrases[0].a - 0.12); t.b = Math.min(t.n / sr, r.phrases[r.phrases.length - 1].b + 0.3); } else { t.a = t.b = null; }
-      comp = {}; draw(); drawTakes();
+      comp = {}; soloFit(); draw(); drawTakes();
     });
   }
   function refinish(label) { // אחרי שינוי בהגדרת קצב / זיופים / סנכרון
@@ -466,9 +499,11 @@
   function drawTakes() {
     var box = $('ul-takes'); $('ul-s3').hidden = $('ul-s4').hidden = !takes.length;
     if (!takes.length) { box.innerHTML = ''; return; }
+    var one = solo(), live = one ? soloList() : null;
     box.innerHTML = takes.map(function (t, i) {
       var a = t.startS / sr + (t.a || 0), b = t.startS / sr + (t.b || t.n / sr), info = t.y ? (t.a == null ? 'בלי שירה' : (t.mode === 'bleed' ? '✓ סונכרן לבד' : '✓ מוכן') + (t.notes && st.set.tune ? ' · ' + (t.notes === 1 ? 'תו אחד כוון' : t.notes + ' תווים כוונו') + (t.mel ? (t.mel === 1 ? ', אחד מהם הוחזר למנגינה' : ', ' + t.mel + ' מהם הוחזרו למנגינה') : '') : '') + (t.moved ? ' · ' + (t.moved === 1 ? 'משפט אחד יושר לקצב' : t.moved + ' משפטים יושרו לקצב') : '') + (isNarrow(t) ? ' · ⚠ נשמע כמו שיחת טלפון' : '')) : 'מעבד…';
-      return '<div class="pr' + (t.on ? '' : ' off') + '" data-id="' + esc(t.id) + '"><div><b>הקלטה ' + (i + 1) + '</b> <span class="ul-tt" dir="ltr">' + fmt(a) + '–' + fmt(b) + '</span><br><span class="ok">' + info + '</span></div><div class="ul-tb"><button class="shr-mini" type="button" data-act="play">▶ לשמוע</button><button class="shr-mini" type="button" data-act="del" aria-label="למחוק את ההקלטה">🗑</button></div></div>';
+      var old = one && t.a != null && live.indexOf(t) < 0; if (old) info = 'הוחלפה בהקלטה חדשה (מוחקים את החדשה כדי לחזור אליה)';
+      return '<div class="pr' + (t.on && !old ? '' : ' off') + '" data-id="' + esc(t.id) + '"><div><b>הקלטה ' + (i + 1) + '</b> <span class="ul-tt" dir="ltr">' + (one ? fmt(b - a) : fmt(a) + '–' + fmt(b)) + '</span><br><span class="ok">' + info + '</span></div><div class="ul-tb">' + (old ? '' : '<button class="shr-mini" type="button" data-act="play">▶ לשמוע</button>') + '<button class="shr-mini" type="button" data-act="del" aria-label="למחוק את ההקלטה">🗑</button></div></div>';
     }).join('');
   }
 
@@ -509,7 +544,7 @@
   function fileName(suf, ext) { return (music.name || 'השיר שלי').replace(/[\\/:*?"<>|]/g, '').slice(0, 60) + (suf ? ' - ' + suf : '') + '.' + ext; }
   function makeMp3() {
     if (busy || !music) return; if (!takes.some(function (t) { return t.on && t.a != null; })) { msg('עוד אין הקלטה. קודם שרים.'); return; }
-    stopAll(); busy = true; msg('מערבב את הקול עם המוזיקה ומכין קובץ…'); prog(0.05); used('mp3');
+    stopAll(); busy = true; msg(solo() ? 'מכין את הקובץ…' : 'מערבב את הקול עם המוזיקה ומכין קובץ…'); prog(0.05); used('mp3');
     render('final').then(function (ab) {
       var ch = [new Float32Array(ab.getChannelData(0)), new Float32Array(ab.getChannelData(1))];
       return work({ cmd: 'mp3', chans: ch, sr: ab.sampleRate, kbps: 160 }, [ch[0].buffer, ch[1].buffer], function (p) { prog(0.1 + 0.9 * p); }).then(function (d) { return { blob: d.blob, dur: ab.duration }; });
@@ -543,7 +578,7 @@
   // ---------- כפתורים ----------
   function chips() {
     var s = st.set;
-    [['ul-phones', s.phones], ['ul-noise', s.noise], ['ul-tight', s.tight], ['ul-tune', s.tune], ['ul-style', s.style], ['ul-voice2', s.voice2], ['ul-v2where', s.v2cho ? 1 : 0]].forEach(function (p) { [].forEach.call($(p[0]).children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === String(p[1])); }); });
+    [['ul-phones', s.phones], ['ul-noise', s.noise], ['ul-tight', s.tight], ['ul-tune', s.tune], ['ul-style', s.style], ['ul-voice2', v2()], ['ul-v2where', s.v2cho ? 1 : 0]].forEach(function (p) { [].forEach.call($(p[0]).children, function (b) { b.classList.toggle('on', b.getAttribute('data-v') === String(p[1])); }); });
     $('ul-offv').textContent = (s.off > 0 ? 'מקדימים את הקול ב-' + s.off : s.off < 0 ? 'מאחרים את הקול ב-' + (-s.off) : '0') + ' אלפיות שנייה';
     $('ul-ph-hint').textContent = !s.phones ? 'אפשר גם בלי: האולפן מוריד מההקלטה את המוזיקה שנכנסה למיקרופון. מנגנים בעוצמה בינונית.'
       : bt.manual ? 'בחרתם במיקרופון של אוזניות הבלוטות\': הקול יישמע כמו בשיחת טלפון. לקול מלא בוחרים ב"סנכרון ומיקרופון" את "האולפן בוחר לבד".'
@@ -571,32 +606,33 @@
     chipGroup('ul-style', 'style', 0, function () { if (player && player.mode !== 'none') play(player.mode); });
     function hearBack() { // שומעים מיד את ההבדל
       if (!takes.length) return; var on = player && player.mode !== 'none';
-      if (!on) { stopAll(); var t = takes[takes.length - 1]; head = Math.max(0, t.startS / sr + (t.a || 0) - 0.5); }
+      if (!on) { stopAll(); var t = takes[takes.length - 1]; head = Math.max(0, takeAt(t) - 0.5); }
       play('final');
     }
     chipGroup('ul-voice2', 'voice2', 0, hearBack);
     chipGroup('ul-v2where', 'v2cho', 1, hearBack);
     $('ul-src').onclick = function (e) {
       var b = e.target.closest('[data-v]'); if (!b || busy || rec) return;
-      if (b.getAttribute('data-v') === 'file' || b.getAttribute('data-v') === 'karaoke') { if (b.getAttribute('data-v') === 'karaoke') { used('music_karaoke'); $('ul-karhelp').hidden = false; } $('ul-file').click(); } else if (!music || music.kind !== 'song') { if (okToReplace()) { used('music_song'); loadSong(); } } else $('ul-songs').hidden = false;
+      if (b.getAttribute('data-v') === 'none') { if (!solo() && okToReplace()) { used('music_none'); loadSolo(); } if (solo()) $('ul-s2').scrollIntoView({ behavior: 'smooth' }); }
+      else if (b.getAttribute('data-v') === 'file' || b.getAttribute('data-v') === 'karaoke') { if (b.getAttribute('data-v') === 'karaoke') { used('music_karaoke'); $('ul-karhelp').hidden = false; } $('ul-file').click(); } else if (!music || music.kind !== 'song') { if (okToReplace()) { used('music_song'); loadSong(); } } else $('ul-songs').hidden = false;
     };
     $('ul-file').onchange = function () { var f = this.files && this.files[0]; this.value = ''; if (f && okToReplace()) loadFile(f); };
     $('ul-songs').onchange = function () { if (busy || rec) return; if (okToReplace()) { used('music_song'); loadSong(this.value); } else drawSongs(); };
     var cv = $('ul-cv'); cv.addEventListener('click', seekEv);
     $('ul-play').onclick = function () { if (player) stopAll(); else play('none'); };
     $('ul-rw').onclick = function () { var was = player && player.mode; stopAll(); head = 0; draw(); if (was) play(was); };
-    $('ul-rec').onclick = record; $('ul-stop').onclick = function () { if (rec && rec.finish) rec.finish(); };
+    $('ul-rec').onclick = function () { record(false); }; $('ul-add').onclick = function () { record(true); }; $('ul-stop').onclick = function () { if (rec && rec.finish) rec.finish(); };
     $('ul-words').oninput = function () { st.words = this.value; st.wordsOf = st.src && st.src.id; showWords(); save(); };
     $('ul-takes').onclick = function (e) {
       var b = e.target.closest('[data-act]'), row = e.target.closest('[data-id]'); if (!b || !row || busy || rec) return;
       var id = row.getAttribute('data-id'), t = takes.filter(function (x) { return x.id === id; })[0]; if (!t) return;
-      if (b.getAttribute('data-act') === 'play') { stopAll(); head = Math.max(0, t.startS / sr + (t.a || 0) - 1); play('final'); }
-      else if (window.confirm('למחוק את ההקלטה הזאת?')) { stopAll(); takes = takes.filter(function (x) { return x !== t; }); delete pcmOf[id]; dbDel('take:' + id); work({ cmd: 'drop', take: id }).catch(function () {}); comp = {}; draw(); drawTakes(); save(); used('take_del'); }
+      if (b.getAttribute('data-act') === 'play') { stopAll(); head = Math.max(0, takeAt(t) - 1); play('final'); }
+      else if (window.confirm('למחוק את ההקלטה הזאת?')) { stopAll(); takes = takes.filter(function (x) { return x !== t; }); delete pcmOf[id]; dbDel('take:' + id); work({ cmd: 'drop', take: id }).catch(function () {}); comp = {}; soloFit(); draw(); drawTakes(); save(); used('take_del'); }
     };
     $('ul-listen').onclick = function () { if (player && player.mode !== 'none') { stopAll(); return; } if (busy) return; used('listen'); if (head > music.dur - 2) head = 0; play('final'); };
     $('ul-ab').onclick = function () {
       if (busy || !takes.length) return; var next = player && player.mode === 'final' ? 'raw' : 'final', t = takes[takes.length - 1]; stopAll(); used('ab');
-      head = Math.max(0, t.startS / sr + (t.a || 0) - 0.5); play(next); msg(next === 'raw' ? 'עכשיו: לפני – ההקלטה כמו שהיא. לוחצים שוב לשמוע אחרי.' : 'עכשיו: אחרי – נקי, מיושר ומכוון. לוחצים שוב לשמוע לפני.');
+      head = Math.max(0, takeAt(t) - 0.5); play(next); msg(next === 'raw' ? 'עכשיו: לפני – ההקלטה כמו שהיא. לוחצים שוב לשמוע אחרי.' : 'עכשיו: אחרי – נקי, מיושר ומכוון. לוחצים שוב לשמוע לפני.');
     };
     $('ul-bal').oninput = function () { st.set.bal = +this.value; save(); };
     $('ul-bal').onchange = function () { used('bal'); if (player && player.mode !== 'none') play(player.mode); };
@@ -624,13 +660,14 @@
   function restore() {
     var src = st.src, p, savedTakes = st.takes || [];
     if (src && src.kind === 'file') p = dbGet('music').then(function (m) { return m && m.blob ? loadFile(new File([m.blob], m.name || 'מוזיקה', { type: m.blob.type || '' }), true) : loadSong(null, true); });
+    else if (src && src.kind === 'none') p = loadSolo(true);
     else p = loadSong(src && src.id, true);
     p.then(function () {
       var saved = savedTakes.filter(function (t) { return t.sr === sr; }); if (!music || !saved.length) return;
       msg('מחזיר את ההקלטות שלכם…');
       return saved.reduce(function (q, s) {
         return q.then(function () { return dbGet('take:' + s.id); }).then(function (r) {
-          if (!r || !r.pcm) return; var t = { id: s.id, startS: s.startS, n: r.pcm.length, mode: s.mode, lag: s.lag, lagMs: s.lagMs, on: s.on !== false }; pcmOf[t.id] = r.pcm; takes.push(t); drawTakes(); return processTake(t);
+          if (!r || !r.pcm) return; var t = { id: s.id, startS: s.startS, n: r.pcm.length, mode: s.mode, lag: s.lag, lagMs: s.lagMs, on: s.on !== false, add: s.add }; pcmOf[t.id] = r.pcm; takes.push(t); drawTakes(); return processTake(t);
         });
       }, Promise.resolve()).then(function () { msg(''); });
     });
