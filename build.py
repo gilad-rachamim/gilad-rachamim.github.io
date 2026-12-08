@@ -50,6 +50,8 @@ SITES = {
         "name": "הכלים של גילעד רחמים", "brand": "מיזם הכלים של גילעד רחמים", "short": "הכלים", "home": "/kelim/", "theme": "#ffffff",
         "og": "og-kelim.jpg?v=4", "icon": "kelim",
         "desc": "כלים פשוטים, בחינם, לכל מי שצריך הנגשה",
+        # התיק הרפואי: מסך הבית ו"קשה לי עכשיו" חייבים לעבוד גם בלי אינטרנט
+        "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/tik-refui-bayit.js", "/assets/tik-refui-bayit.css"],
         "nav": [("tchumim", "/kelim/#tchumim", "התחומים"), ("tamlul", "/kelim/tamlul/", "תמלול"),
                 ("kodesh", "/kodesh/", "כלי קודש"), ("rotzim", "/kelim/bakasha/", "רוצים כלי?"),
                 ("litmoch", "/kelim/#litmoch", "לתמוך"), ("mi", "/kelim/#mi", "מי אני")],
@@ -69,7 +71,7 @@ SITES = {
         "og": "og-nefesh.jpg", "icon": "nefesh",
         "desc": "כלים שקטים לימים קשים: להלומי קרב, לחרדה, ולמשפחה שסביבם. בחינם.",
         "css": ["/assets/nefesh.css"], "js": ["/assets/nefesh.js"],
-        "precache": ["/assets/rega-core.js"],  # נטען רק בדפים שצריכים אותו, אבל חייב לעבוד גם בלי אינטרנט
+        "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/neshima.js"],  # נטען רק בדפים שצריכים אותו, אבל חייב לעבוד גם בלי אינטרנט
         "nav": [("rega", "/nefesh/rega/", "רגע קשה"), ("hayom", "/nefesh/hayom/", "הדבר החשוב"),
                 ("koach", "/nefesh/koach/", "מד כוח"), ("yoman", "/nefesh/yoman/", "יומן קול"),
                 ("mishpacha", "/nefesh/mishpacha/", "למשפחה"), ("kelim", "/nefesh/#kelim", "כל הכלים")],
