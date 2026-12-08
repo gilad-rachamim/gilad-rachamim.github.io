@@ -1195,6 +1195,30 @@ function kesherMailBody_(j) {
   var sheli = home + 'sheli/?c=' + j.code + '&utm_source=mail&utm_medium=' + (j.kind === 'once' ? 'once' : 'gift') + '&utm_campaign=kesher_' + j.kind;
   var a = function (url) { return '<a href="' + url + '" style="color:#1a5fb4;font-weight:bold;word-break:break-all">' + url + '</a>'; };
   var out = '<div style="margin-top:22px;font-size:13px;color:#888">לא רוצים מיילים? להסרה מהרשימה: <a href="' + home + '#me=' + j.token + '" style="color:#888">' + home + '#me=' + j.token + '</a></div>';
+  // שלב ב של המאגר (8.12): אישור כרטיס, תיקון, ומייל "העלאת הכרטיסים נפתחה". שלושתם עם קישור כניסה אישי
+  var mine = home + '#me=' + j.token;
+  if (j.kind === 'approved') return ['הכרטיס שלך במאגר ✓', 'שלום,' + BR + 'הכרטיס שלך נשמר במאגר.' + BR + gBtn(mine, 'להיכנס לאזור האישי') + BR +
+    'הקישור אישי, לא להעביר אותו.' + BR + 'בהצלחה, בעזרת ה\',<br>גילעד' + out];
+  if (j.kind === 'fix') return ['נשאר תיקון קטן בכרטיס', 'שלום,' + BR + 'נשאר תיקון קטן בכרטיס שלך. מה לתקן כתוב באזור האישי:<br>' +
+    gBtn(mine, 'להיכנס ולתקן') + BR + 'הקישור אישי, לא להעביר אותו.' + BR + 'גילעד' + out];
+  // הצעה לשיחה ותשובה חיובית: שום פרט על הצד השני, רק קישור לאזור האישי
+  if (j.kind === 'offer') return ['מחכה לך בקשה לשיחה 💚', 'שלום,' + BR + 'מחכה לך בקשה לשיחה ב"קשר לחיים". הפרטים רק באזור האישי:<br>' +
+    gBtn(mine, 'לראות ולענות') + BR + 'הקישור אישי, לא להעביר אותו.' + BR + 'בהצלחה, בעזרת ה\',<br>גילעד' + out];
+  if (j.kind === 'match') return ['יש תשובה חיובית! 💚', 'שלום,' + BR + 'יש תשובה חיובית לבקשה ששלחת ב"קשר לחיים". הפרטים רק באזור האישי:<br>' +
+    gBtn(mine, 'להיכנס ולראות') + BR + 'הקישור אישי, לא להעביר אותו.' + BR + 'בהצלחה, בעזרת ה\',<br>גילעד' + out];
+  if (j.kind === 'cards') {
+    var up = home + 'kartis/?utm_source=mail&utm_medium=cards&utm_campaign=kesher_cards#maagar';
+    return ['אפשר להעלות את הכרטיס שלך 💚', 'שלום,' + BR + 'היום נפתחה העלאת הכרטיסים ל"קשר לחיים".' + BR +
+      'ועדכון כן: כתבתי שהמיזם ייפתח כבר היום. הדפדוף בכרטיסים עוד לא נפתח. הוא ייפתח ברגע שיהיו 3 כרטיסים מכל צד, וכרגע הוא מחכה לכרטיסים הראשונים.' + BR +
+      '<b>כבר בניתם כרטיס?</b> הוא שמור רק בטלפון שלכם. כדי שיופיע במאגר נכנסים מאותו טלפון ולוחצים "להעלות את הכרטיס שלי". לוקח דקה.<br>' +
+      gBtn(up, 'להעלות את הכרטיס שלי') + BR +
+      'לאזור האישי שלך:<br>' + gBtn(mine, 'להיכנס') + BR + 'גילעד' + out];
+  }
+  if (j.kind === 'login') {
+    var inUrl = home + '#me=' + j.token;
+    return ['קישור הכניסה שלך ל"קשר לחיים"', 'שלום,' + BR + 'ביקשת קישור כניסה. לוחצים כאן:<br>' + gBtn(inUrl, 'להיכנס לאזור האישי') + BR +
+      'הקישור אישי, לא להעביר אותו. הקישור הקודם הוחלף ולא יעבוד יותר.' + BR + 'לא ביקשת? הפרטים שלך לא השתנו. מעכשיו נכנסים עם הקישור הזה.' + BR + 'גילעד'];
+  }
   if (j.kind === 'gift') return ['מגיעה לך מתנה שווה 🎁', 'שלום,' + BR + 'איזה כיף: ' + Number(j.n) + ' כבר הצטרפו ל"קשר לחיים" בזכותך. מגיעה לך מתנה שווה, והיא מחכה בדף האישי שלך:<br>' +
     gBtn(sheli, 'לפתוח את המתנה') + BR + 'ועוד דבר: מעכשיו את/ה בין הראשונים להיכנס כשהמאגר נפתח.' + BR + 'תודה מכל הלב,<br>גילעד' + out];
   var total = Number(j.total), left = Math.max(0, KESHER_OPEN_AT - total);
@@ -1214,6 +1238,7 @@ function kesherMailBody_(j) {
     'רוצים לשתף בסטטוס? יש כאן תמונה וסרטון מוכנים:<br>' + a(sheli + '#status') + BR +
     'אשמח שתענו לי במילה אחת: "בפנים".' + BR + 'גילעד' + out];
 }
+var KESHER_KINDS = ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards', 'offer', 'match', 'report'];
 function kesherMail_(p) {
   var nonce = String(p.nonce || '');
   if (!/^[A-Za-z0-9]{16,40}$/.test(nonce)) return 'missing';
@@ -1224,6 +1249,14 @@ function kesherMail_(p) {
     if (r.getResponseCode() !== 200) return 'gone';
     j = JSON.parse(r.getContentText());
   } catch (eC) { log('קשר לחיים: claim נכשל: ' + eC); return 'error'; }
+  if (KESHER_KINDS.indexOf(j.kind) < 0) return 'kind';   // סוג לא מוכר לא יקבל את מייל הרשימה בטעות
+  if (j.kind === 'admin' || j.kind === 'report') {   // התראה לגילעד בלבד, בלי שום פרט של נרשם
+    var t = j.kind === 'report' ? 'דיווח חדש במאגר (' + Number(j.n) + ' פתוחים)' : 'כרטיס חדש מחכה לאישור (' + Number(j.n) + ' בתור)';
+    var how = j.kind === 'report' ? '. לפתוח את "קשר לחיים – אישור כרטיסים" משולחן העבודה וללחוץ "דיווחים".' : '. לפתוח את "קשר לחיים – אישור כרטיסים" משולחן העבודה.';
+    try { MailApp.sendEmail({ to: CFG.OWNER_EMAIL, subject: 'קשר לחיים: ' + t, body: t + how }); }
+    catch (eA) { log('קשר לחיים: התראת מנהל נכשלה: ' + eA); return 'fail'; }
+    return 'sent';
+  }
   var m = kesherMailBody_(j);
   try { giftSend(j.email, m[0], wrapGift(m[1], '', SHEELOT_SLUG), SHEELOT_SLUG, bridgeOn_() ? SENDER_FROM : ''); }
   catch (eM) { log('קשר לחיים: מייל ' + j.kind + ' נכשל: ' + eM); return 'fail'; }

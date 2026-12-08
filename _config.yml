@@ -2,3 +2,7 @@
 # שם assetlinks.json, שמאשר לאנדרואיד שאפליקציית הכלים ב-Google Play שייכת לאתר (בלי שורת כתובת באפליקציה).
 include:
   - .well-known
+
+# דף אישור הכרטיסים של "קשר לחיים" נפתח מהמחשב בלבד ולא מוגש באתר
+exclude:
+  - tools/shiduchim-worker/admin.html

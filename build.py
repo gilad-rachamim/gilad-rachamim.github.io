@@ -161,6 +161,10 @@ def guest_clean(h):
     return h
 
 
+# 8.12.2026: בתוך אפליקציות Google Play (גשר HakelimApp או כניסה עם utm_source=play_) לא טוענים GA4 ופיקסל,
+# כדי שהצהרת אבטחת הנתונים בחנות תהיה נכונה. בדפדפן רגיל אין שום שינוי. באפליקציה מוסתרים גם הדירוג וטופס ההצעות לשיפור.
+APP_GUARD = r"""<script>(function(w){var a=!!w.HakelimApp;try{if(/[?&]utm_source=play_/.test(location.search))sessionStorage.setItem('hk_app','1');if(sessionStorage.getItem('hk_app'))a=true}catch(e){}if(a){w.hkApp=1;w['ga-disable-__GA__']=true;w.fbq=function(){};var c=document.createElement('style');c.textContent='.fb-q,.fb-rate,.fb-thanks,.fb-more{display:none!important}';document.head.appendChild(c)}})(window)</script>
+""".replace("__GA__", GA_ID)
 def pixel_for(meta, url_path):
     # 24.11.2026: דפי מתנה קצרים (/matana/) – Lead נשלח מ-assets/matana.js בשליחת הטופס ובלחיצה על ווטסאפ
     if url_path.startswith(("/matana/", "/kelim/matanot/")):
@@ -186,7 +190,7 @@ def pixel_for(meta, url_path):
 # טעינה דחויה של סקריפטי המעקב בדפי אתר הכלים (26.11.2026, ביצועים בנייד): gtag ו-fbq נשארים כתורים מקומיים מהרגע הראשון,
 # כך שכל אירוע נשמר, והקבצים החיצוניים נטענים בנגיעה/גלילה/הקשה הראשונה, ביציאה לרקע, או 3 שניות אחרי load.
 # טעינה מיידית: דפי תודה (אירועי רכישה), כניסה מפרסום או מקישור מסומן (gclid/fbclid/utm_). /mohel/ ו-/matana/ לא נדחים.
-LATER = r"""<script>(function(w,d){var q=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(){if(on)return;on=1;q.splice(0).forEach(add)}w.hkLater=function(s){if(on)add(s);else q.push(s)};if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=1;return}E.forEach(function(n){w.addEventListener(n,go,{once:true,passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(go,3000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
+LATER = r"""<script>(function(w,d){var q=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){if(w.hkApp)return;var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(){if(on)return;on=1;q.splice(0).forEach(add)}w.hkLater=function(s){if(on)add(s);else q.push(s)};if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=1;return}E.forEach(function(n){w.addEventListener(n,go,{once:true,passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(go,3000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
 """
 def deferred(meta, url_path):
     if meta.get("defer_track"):
@@ -865,6 +869,7 @@ FOUNDER_TXT = {
     "he": {"h": "למה הכול כאן בחינם",
            "p1": "אני גילעד, נכה צה״ל, הלום קרב קשה. אחרי הפציעה במלחמה גם היום-יום הפשוט נהיה לי קשה. בעזרת Claude בניתי לעצמי כלים קטנים שהחזירו לי את היום-יום. כשראיתי כמה זה עוזר, החלטתי לפתוח הכול לכולם: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
            "p2": "אני בונה את הכול לבד, ולא תמיד יש לי כוח לענות. אבל כל מילה טובה אני קורא, והיא מחזקת אותי יותר ממה שנדמה לכם.",
+           "follow": "גם מעקב הוא שותפות במיזם, בלי לשלם שקל", "follow_names": ("יוטיוב", "אינסטגרם", "פייסבוק"),
            "praise": "💚 לשלוח לגילעד מילה טובה", "ask": "🛠 חסר לכם כלי? אבנה אותו",
            "note": "אין צורך לחכות לתשובה. המילה שלכם כבר עשתה את שלה 💚",
            "wa_tool": 'גילעד, השתמשתי ב"{name}" באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})',
@@ -872,6 +877,7 @@ FOUNDER_TXT = {
     "en": {"h": "Why everything here is free",
            "p1": "I'm Gilad, a disabled IDF veteran living with severe combat PTSD. After I was wounded in the war, even simple everyday life became hard. With Claude I built myself small tools that gave me back my day-to-day. When I saw how much they helped, I decided to open everything to everyone: free, no limits, no sign-up, no ads. A non-profit project of kindness (chesed).",
            "p2": "I build everything on my own, and I don't always have the strength to reply. But I read every kind word, and it strengthens me more than you'd think.",
+           "follow": "Following is also partnering in the project, without paying a thing", "follow_names": ("YouTube", "Instagram", "Facebook"),
            "praise": "💚 Send Gilad a kind word", "ask": "🛠 Missing a tool? I'll build it",
            "note": "No need to wait for a reply. Your words have already done their part 💚",
            "wa_tool": 'Gilad, I used "{name}" on the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})',
@@ -879,6 +885,7 @@ FOUNDER_TXT = {
     "ru": {"h": "Почему здесь всё бесплатно",
            "p1": "Я Гилад, инвалид ЦАХАЛа с тяжёлой боевой травмой (ПТСР). После ранения на войне даже простая повседневная жизнь стала мне трудна. С помощью Claude я построил себе небольшие инструменты, которые вернули мне повседневность. Когда я увидел, как это помогает, я решил открыть всё для всех: бесплатно, без ограничений, без регистрации, без рекламы. Проект добра (хесед), без цели наживы.",
            "p2": "Я делаю всё сам, и у меня не всегда есть силы отвечать. Но каждое доброе слово я читаю, и оно укрепляет меня больше, чем вам кажется.",
+           "follow": "Подписка — это тоже партнёрство в проекте, и платить ничего не нужно", "follow_names": ("YouTube", "Instagram", "Facebook"),
            "praise": "💚 Отправить Гиладу доброе слово", "ask": "🛠 Не хватает инструмента? Я его сделаю",
            "note": "Не нужно ждать ответа. Ваше слово уже сделало своё дело 💚",
            "wa_tool": 'Гилад, я воспользовался(ась) «{name}» на сайте инструментов и хотел(а) сказать спасибо. То, что ты делаешь для всех, после всего пережитого, трогает и укрепляет 💚 (#atar-{code})',
@@ -916,6 +923,19 @@ def kesher_band(p, meta):
             f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">{SHUTAF_GIFT["he"]["btn"]}</a></div></section>')
 
 
+# מעקב ברשתות כשותפות בלי כסף (8.12.2026). לא קושרים אליו את SHUTAF_GIFT: יוטיוב ומטא אוסרות תגמול על מעקב.
+# אותה שורה כתובה ידנית גם ב-src/pages/kelim/shutafim/. המדידה: founder_click ב-kurs.js, placement=follow_<רשת>.
+FOLLOW_LINKS = (("youtube", "https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q?sub_confirmation=1"),
+                ("instagram", "https://www.instagram.com/hakelim.gilad/"),
+                ("facebook", "https://www.facebook.com/1394494510419888"))
+
+
+def follow_row(t):
+    btns = "".join(f'<a class="btn btn-line" href="{url}" target="_blank" rel="noopener" data-founder="follow_{net}">{name}</a>'
+                   for (net, url), name in zip(FOLLOW_LINKS, t["follow_names"]))
+    return f'<p class="follow-h">{t["follow"]}</p><div class="follow-row">{btns}</div>'
+
+
 def founder_block(p, meta):
     if not FOUNDER_ON or meta.get("guest") or meta.get("noindex") or meta.get("no_founder") or p.startswith("/mohel/"):
         return ""
@@ -937,7 +957,7 @@ def founder_block(p, meta):
     if p.startswith("/kelim/shiduchim/"):  # שם המתנה לשותף כבר בבלוק של kesher_band
         gift = ""
     return (f'<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">{t["h"]}</h2>'
-            f'<p>{t["p1"]}</p><p>{t["p2"]}</p><div class="founder-btns">{praise}{ask}</div>'
+            f'<p>{t["p1"]}</p><p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
             f'<p class="founder-note">{t["note"]}</p>{gift}</section>')
 
 
@@ -1705,7 +1725,7 @@ for path in sorted(SRC.rglob("*.html")):
         "og_title": og_t,
         "og_image": og_versioned(meta.get("og_image", og_default)),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else '<meta name="robots" content="max-image-preview:large">',
-        "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
+        "head": meta.get("head_pre", "") + APP_GUARD + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
         "body_class": (meta.get("body_class", "") + (" is-hub" if seo_is_hub(url_path) else "")).strip(),
         "sprite": SPRITE,
         "wa": WA,

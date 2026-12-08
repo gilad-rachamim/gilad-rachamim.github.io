@@ -161,6 +161,10 @@ body[data-site]{--sans:"Assistant UI",system-ui,sans-serif;--serif:"Frank Ruhl U
 .founder-band .founder-note{margin:.2rem 0 0;font-size:.92rem;color:var(--muted,inherit)}
 @media (max-width:560px){.founder-band{margin-inline:.6rem;padding:1.1rem .95rem}.founder-btns .btn{flex:1 1 100%}}
 .founder-band .founder-gift{margin:1rem 0 0;font-weight:700;color:var(--gold)}
+.follow-h{margin:1rem 0 .5rem;font-weight:700;color:var(--cream,inherit)}
+.founder-band .follow-h{margin:1rem 0 .5rem}
+.follow-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;max-width:30rem}
+.follow-row .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .3rem;font-size:.95rem;text-align:center}
 @media print{.founder-band{display:none!important}}
 
 /* ביצועים בנייד (26.11.2026): מקטעים שמתחת לקפל לא מחושבים עד שמתקרבים אליהם בגלילה */
@@ -507,6 +511,7 @@ body[data-site] .er-item.done .top>span,body[data-site] .er-item button[data-del
 body[data-site] :is(.er-item,.er-task).done{opacity:1}
 body[data-site] .kv-ver-tag{color:#0f5c4e!important}
 body[data-site] button>small{color:#1e293b!important}
+html[data-theme="dark"] body[data-site] button>small{color:inherit!important}
 body[data-site] .bk-paper.dark small{color:#d9d2bd!important}
 body[data-site] .bsd{color:var(--muted)}
 body.is-hub .k-hero .bsd{color:#fff}
