@@ -58,8 +58,11 @@
     var out = [], c = cfg(s), did = (s.profile && s.profile.did) || {}, later = (s.profile && s.profile.later) || {};
     var took = s.profile && s.profile.took, taken = took && took.date === today ? took.keys || [] : [];
     function push(x) {
-      if (later[x.key] && later[x.key] > today) x.date = later[x.key];
-      else if (x.date < today) { x.late = true; x.date = today; }
+      // דחייה מזיזה רק קדימה, ושורה שנדחתה אומרת מה התאריך המקורי
+      if (later[x.key] > today && later[x.key] > x.date) {
+        x.sub = 'נדחה (במקור ' + M.he(x.date) + ')' + (x.sub ? ' · ' + x.sub : '');
+        x.date = later[x.key];
+      } else if (x.date < today) { x.late = true; x.date = today; }
       out.push(x);
     }
     var meds = (s.meds || []).filter(function (m) { return !m.stop; });
@@ -159,7 +162,7 @@
       if (k.done) return;
       var id = 'trt-' + safe(k.id);
       if (k.type === 'practice') { if (TIME.test(c.practiceTime || '')) ev(id + '-pr', today, c.practiceTime, 'תרגול: ' + k.text, 'FREQ=DAILY'); return; }
-      if (k.expires) { if (k.expires >= today) ev(id + '-exp', add(k.expires, -7) > today ? add(k.expires, -7) : today, '', 'התוקף נגמר ב-' + M.he(k.expires) + ': ' + k.text); }
+      if (k.expires) { if (k.expires >= today) { ev(id + '-exp', add(k.expires, -7) > today ? add(k.expires, -7) : today, '', 'התוקף נגמר ב-' + M.he(k.expires) + ': ' + k.text); out[out.length - 1].slide = true; } }
       else if (k.due && k.due >= today) ev(id + '-due', k.due, '', (k.waiting ? 'לבדוק אם הגיעה תשובה: ' : '') + k.text);
     });
     if (TIME.test(c.logTime || '')) ev('trl-log', today, c.logTime, 'רישום יומי: איך אני היום', 'FREQ=DAILY');
@@ -180,7 +183,7 @@
     return out;
   }
   // חתימה: מה שאם השתנה צריך לייצא שוב. תאריך ההתחלה של אירוע חוזר זז מעצמו ולכן לא נכלל
-  function sig(e, quiet) { return [e.rule ? '' : e.date, e.time, e.title, e.rule, e.alarms.join(' '), quiet ? 1 : 0].join('|'); }
+  function sig(e, quiet) { return [e.rule || e.slide ? '' : e.date, e.time, e.title, e.rule, e.alarms.join(' '), quiet ? 1 : 0].join('|'); }
   function medSig(m, today, quiet) {
     var r = M.renewal(m, today);
     return JSON.stringify([m.name, m.dose, m.stop || '', M.remindTimes(m), m.days || [], r && r.out, quiet ? 1 : 0]);
@@ -302,6 +305,7 @@
   acts.mz_done = function (key) {
     var x = find(key), s = S(), t = today();
     if (!x) { C.render(); return; }
+    if (s.profile.later) delete s.profile.later[key];
     if (x.kind === 'backup') { C.used('mz_done'); acts.backup(); return; }
     if (x.kind === 'log') { C.go('log'); return; }
     if (x.kind === 'med') {
@@ -330,12 +334,13 @@
   };
   acts.mz_undo = function () { if (!undo) return; undo(); undo = null; commit(); };
   acts.mz_later = function (key) {
-    C.sheet('לדחות', '<p>מתי להציג שוב?</p><div class="tr-row">' + [[1, 'מחר'], [3, 'בעוד 3 ימים'], [7, 'בעוד שבוע']].map(function (o) { return btn('mz_later_set', o[1], o[0] + ':' + key, o[0] === 1 ? 'tr-main' : ''); }).join('') + btn('close', 'ביטול') + '</div><p class="tr-mute">הדחייה היא כאן בתיק. תזכורת שכבר ביומן הטלפון לא זזה.</p>');
+    C.sheet('לדחות', '<p>בכמה לדחות?</p><div class="tr-row">' + [[1, 'ביום אחד'], [3, 'ב-3 ימים'], [7, 'בשבוע']].map(function (o) { return btn('mz_later_set', o[1], o[0] + ':' + key, o[0] === 1 ? 'tr-main' : ''); }).join('') + btn('close', 'ביטול') + '</div><p class="tr-mute">הדחייה היא כאן בתיק. תזכורת שכבר ביומן הטלפון לא זזה.</p>');
   };
   acts.mz_later_set = function (v) {
     var i = v.indexOf(':'), p = S().profile, later = p.later = p.later || {}, t = today();
     Object.keys(later).forEach(function (k) { if (later[k] <= t) delete later[k]; });
-    later[v.slice(i + 1)] = add(t, +v.slice(0, i));
+    var key = v.slice(i + 1), x = find(key);
+    later[key] = add(x && x.date > t ? x.date : t, +v.slice(0, i));
     undo = null; C.closeSheet(); C.used('mz_later'); commit('נדחה ✓');
   };
 

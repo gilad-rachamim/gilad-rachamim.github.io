@@ -69,4 +69,13 @@ assert.strictEqual(moved.cancelled, 2);
 assert.ok(moved.text.includes('STATUS:CANCELLED'));
 
 assert.ok(Z.gcalUrl(Z.events(state(), T)[0], true).includes(encodeURIComponent('תזכורת אישית')));
+// תוקף שמתקרב לא נחשב "השתנה" בכל יום
+const e1 = state();
+e1.profile.rem.sent = Z.calendar(e1, { today: '2026-12-15', now: NOW }).sent;
+e1.meds = [];
+const e2 = Z.calendar(e1, { today: '2026-12-16', now: NOW, onlyNew: true });
+assert.ok(!e2.text.includes('UID:trt-t1-exp@'));
+// דחייה לא מקדימה את המופע הבא
+const w = { profile: { later: { o_a: '2026-12-09' }, rem: { own: [{ id: 'a', text: 'x', date: T, freq: 'week', last: T }] } } };
+assert.strictEqual(Z.items(w, T, {})[0].date, '2026-12-15');
 console.log('merkaz: ok');
