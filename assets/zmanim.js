@@ -147,6 +147,18 @@
     (navigator.clipboard ? navigator.clipboard.writeText(lastText) : Promise.reject()).then(function () { b.textContent = 'הועתק ✓'; setTimeout(function () { b.textContent = 'להעתיק'; }, 1800); }).catch(function () {});
     if (window.toolUsed) window.toolUsed('zmanim', { how: 'copy' });
   });
-  function start() { H = window.hebcal; draw(); }
+  function sunTable() {  // טבלת 30 ימי השקיעה בדף עיר: מתחילה תמיד מהיום, כדי שלא תתיישן
+    var tb = document.querySelector('[aria-labelledby="zm-sun-h"] table');
+    var c = CITIES.filter(function (x) { return x[3] === FIXED; })[0];
+    if (!tb || !c) return;
+    var ll = c[0].split(',').map(Number), gl = new H.GeoLocation('', ll[0], ll[1], 0, 'Asia/Jerusalem');
+    var days = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'], d0 = parse(iso(new Date())), rows = [tb.rows[0].outerHTML];
+    for (var i = 0; i < 30; i++) {
+      var d = add(d0, i), z = new H.Zmanim(gl, d, false);
+      rows.push('<tr><td>יום ' + days[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + '</td><td class="t">' + t(z.sunset()) + '</td><td class="t">' + t(z.tzeit(8.5)) + '</td></tr>');
+    }
+    tb.innerHTML = rows.join('');
+  }
+  function start() { H = window.hebcal; draw(); sunTable(); }
   if (H) start(); else { var sc = document.querySelector('script[data-hebcal]'); if (sc) sc.addEventListener('load', start); }
 })();

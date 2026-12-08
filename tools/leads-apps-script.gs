@@ -154,7 +154,7 @@ function unsubscribe_(token) {
 }
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · reply-all · reply-gift · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup · daily-series · origin-block · follow');
+  if (p.ping) return txt('alive ' + new Date() + ' · api-pace · reply-all · reply-gift · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup · daily-series · origin-block · follow');
   if (p.run === 'nurture') return txt(runNurtureNow_(p.key));
   if (p.u) {
     if (unsubscribe_(p.u)) return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
@@ -1188,6 +1188,7 @@ function kesherJoin_(p) {
 // מגיע רק nonce. הכתובת נמשכת מהשרת (/claim, פעם אחת), כך שאי אפשר לשלוח מכאן לכתובת שרירותית. הטוקן לא נשמר ולא נרשם ביומן.
 var KESHER_MAIL_SRC = 'קשר לחיים: דואר';
 var KESHER_API = 'https://shiduchim.gilad4049.workers.dev';
+var KESHER_OPEN_AT = 20;   // סף פתיחת המאגר
 function kesherMailBody_(j) {
   var home = CFG.SITE + '/kelim/shiduchim/', BR = '<br><br>';
   var invite = home + '?h=' + j.code + '&utm_source=whatsapp&utm_medium=nirshamim';
@@ -1196,12 +1197,20 @@ function kesherMailBody_(j) {
   var out = '<div style="margin-top:22px;font-size:13px;color:#888">לא רוצים מיילים? להסרה מהרשימה: <a href="' + home + '#me=' + j.token + '" style="color:#888">' + home + '#me=' + j.token + '</a></div>';
   if (j.kind === 'gift') return ['מגיעה לך מתנה שווה 🎁', 'שלום,' + BR + 'איזה כיף: ' + Number(j.n) + ' כבר הצטרפו ל"קשר לחיים" בזכותך. מגיעה לך מתנה שווה, והיא מחכה בדף האישי שלך:<br>' +
     gBtn(sheli, 'לפתוח את המתנה') + BR + 'ועוד דבר: מעכשיו את/ה בין הראשונים להיכנס כשהמאגר נפתח.' + BR + 'תודה מכל הלב,<br>גילעד' + out];
-  var total = Number(j.total);
-  return ['אנחנו כבר ' + total + ', ואני צריך אתכם 💚', 'שלום,' + BR +
-    '"קשר לחיים" כבר ' + total + ' נרשמים. אני אדם אחד שמחזיק את זה לבד, וזו רק ההתחלה של המאגר. כל חבר או חברה שתצרפו מקרבים את הפתיחה ואולי גם חתונה.' + BR +
+  var total = Number(j.total), left = Math.max(0, KESHER_OPEN_AT - total);
+  var need = left === 1 ? 'חסר רק עוד אחד' : 'חסרים רק עוד ' + left;
+  var kartis = home + 'kartis/?utm_source=mail&utm_medium=once&utm_campaign=kesher_once';
+  return ['אנחנו כבר ' + total + (left ? ', ' + need + ' לפתיחה! 💚' : ', ופותחים! 💚'), 'שלום,' + BR +
+    '"קשר לחיים" כבר ' + total + ' נרשמים' + (left ? ', ו' + need + ' כדי לפתוח את המאגר!' : ', והגענו למספר שחיכינו לו!') + BR +
+    "<b>בעזרת ה', בזכותכם נוכל לפתוח את המיזם להתחלה כבר היום בצהריים!!</b>" + BR +
+    '<b>שלחו עכשיו לחברים ולחברות, בכל הכוח! 🎁 על כל 3 שמצטרפים דרככם מקבלים מתנה שווה נוספת.</b><br>' +
+    'כל מי שתצרפו מקרב את הפתיחה ואולי גם חתונה.<br>' +
+    gBtn('https://wa.me/?text=' + encodeURIComponent('קשר לחיים – שידוכים בחינם. מצטרפים כאן: ' + invite), 'לשלוח לחברים בווטסאפ') + BR +
+    '<b>☕ ולכל זוג שמחליט לצאת לפגישה ראשונה: הקפה הראשון עלינו, מתנה של 50 ₪, ועוד מתנה אישית לכל אחד בפרטי, ממני באהבה 💚</b>' + BR +
+    'ותכינו כבר עכשיו כרטיס שידוכים עם תמונה, בהקדם:<br>' + a(kartis) + BR +
     'זה הקישור האישי שלך:<br>' + a(invite) + BR +
     'בדף האישי שלך רואים כמה הצטרפו בזכותך:<br>' + a(sheli) + BR +
-    '- על כל 3 שהצטרפו דרכך מחכה לך מתנה שווה.<br>- מי שצירף 3 נכנס ראשון כשהמאגר נפתח.<br>- אם מישהו שהצטרף דרכך יתארס, נעדכן אותך. זו שותפות בזכות של בית בישראל.' + BR +
+    '- על כל 3 שהצטרפו דרכך מחכה לך מתנה שווה (גם ב-6 וב-9).<br>- מי שצירף 3 נכנס ראשון כשהמאגר נפתח.<br>- אם מישהו שהצטרף דרכך יתארס, נעדכן אותך. זו שותפות בזכות של בית בישראל.' + BR +
     'רוצים לשתף בסטטוס? יש כאן תמונה וסרטון מוכנים:<br>' + a(sheli + '#status') + BR +
     'אשמח שתענו לי במילה אחת: "בפנים".' + BR + 'גילעד' + out];
 }
@@ -1912,11 +1921,36 @@ function adLabel_(m) {
   if (SALES_LINK.test(String(m.htmlBody)) && String(m.subject).indexOf('פרסומת') < 0) m.subject = 'פרסומת: ' + m.subject;
   return m;
 }
+// Gmail API מגביל גם לדקה (כ-60 מיילים). שולחים בהפרשים, ובחסימת קצב ממתינים ומנסים שוב במקום לוותר (8.12.2026)
+var API_GAP_MS = 1300;     // כ-46 בדקה, עם מרווח לקריאות אחרות
+var API_RETRY_MS = 30000;
+var API_LAST = 0;
+function gmailApiPaced_(m) {
+  for (var t = 0; ; t++) {
+    var wait = API_LAST + API_GAP_MS - Date.now();
+    if (wait > 0) Utilities.sleep(wait);
+    API_LAST = Date.now();
+    try { return gmailApiSend_(m); }
+    catch (e) {
+      if (t >= 2 || elapsed_() > SEND_STOP_MS - API_RETRY_MS || !/per minute|rate.?limit/i.test(String(e))) throw e;
+      log('Gmail API: חסימת קצב, ממתינים ' + (API_RETRY_MS / 1000) + " שנ'");
+      Utilities.sleep(API_RETRY_MS);
+    }
+  }
+}
+// במייל מכירה אין שורת "מיזם חסד... בלי פרסומות" בחתימה: היא סותרת את הכותרת "פרסומת"
+function salesFooter_(m) {
+  if (!SALES_LINK.test(String(m.htmlBody))) return m;
+  m.htmlBody = String(m.htmlBody).split(' · ' + CHESED).join('');
+  if (m.body) m.body = String(m.body).split(' · ' + CHESED).join('');
+  return m;
+}
 function deliver_(m) {
   adLabel_(m);
+  salesFooter_(m);
   if (NOW_API) { gmailApiSend_(m); return; }               // מייל מיידי: לא נספר בימי החימום של הסדרות
   if (useGmailApi_()) {
-    try { gmailApiSend_(m); countApiDay_(); return; }
+    try { gmailApiPaced_(m); countApiDay_(); return; }
     catch (eG) {
       if (/invalid (to|recipient)/i.test(String(eG))) throw eG;   // כתובת פסולה: רק השורה הזו נכשלת
       GMAIL_FAILED = true;
