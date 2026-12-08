@@ -194,7 +194,8 @@
   }
   function compact(date) { return date.replace(/-/g, ''); }
   function floating(date, time) { return compact(date) + 'T' + time.replace(':', '') + '00'; }
-  function medLabel(med, noName) { return noName ? 'תרופה' : String(med.name || 'תרופה') + (med.dose ? ' ' + med.dose : ''); }
+  var QUIET = 'תזכורת אישית';
+  function medLabel(med, noName) { return noName ? QUIET : String(med.name || 'תרופה') + (med.dose ? ' ' + med.dose : ''); }
   function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\r?\n|\r/g, '\\n'); }
   // שורה בקובץ יומן עד 75 בתים; אות עברית היא 2 בתים ולא חותכים באמצע אות
   function fold(line) {
@@ -217,8 +218,9 @@
     function event(uid, when, title, extra, alarm) {
       lines.push('BEGIN:VEVENT', 'UID:' + uid + '@hakelim.com', 'DTSTAMP:' + dtstamp, 'SEQUENCE:' + seq);
       lines = lines.concat(when);
+      if (opts.noName) title = QUIET;
       lines.push('SUMMARY:' + icsText(title));
-      if (opts.url) lines.push('DESCRIPTION:' + icsText('נוצר בתיק הרפואי האישי: ' + opts.url));
+      if (opts.url && !opts.noName) lines.push('DESCRIPTION:' + icsText('נוצר בתיק הרפואי האישי: ' + opts.url));
       lines = lines.concat(extra || []);
       if (alarm) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(title), 'TRIGGER:' + alarm, 'END:VALARM');
       lines.push('END:VEVENT');
@@ -259,12 +261,12 @@
     var today = opts.today || iso(), label = medLabel(med, opts.noName), q = 'https://calendar.google.com/calendar/render?action=TEMPLATE';
     if (!time) {
       var r = renewal(med, today);
-      return r ? q + '&text=' + encodeURIComponent('לחדש מרשם: ' + label) + '&dates=' + compact(r.askBy) + '/' + compact(fromNum(num(r.askBy) + 1)) : '';
+      return r ? q + '&text=' + encodeURIComponent(opts.noName ? QUIET : 'לחדש מרשם: ' + label) + '&dates=' + compact(r.askBy) + '/' + compact(fromNum(num(r.askBy) + 1)) : '';
     }
     if (!TIME_RE.test(time)) return '';
     var start = firstDay(med, today), mins = +time.slice(0, 2) * 60 + +time.slice(3) + 10;
     var end = floating(fromNum(num(start) + Math.floor(mins / 1440)), ('0' + Math.floor(mins / 60) % 24).slice(-2) + ':' + ('0' + mins % 60).slice(-2));
-    return q + '&text=' + encodeURIComponent('לקחת: ' + label) + '&dates=' + floating(start, time) + '/' + end + '&recur=' + encodeURIComponent('RRULE:' + rrule(med));
+    return q + '&text=' + encodeURIComponent(opts.noName ? QUIET : 'לקחת: ' + label) + '&dates=' + floating(start, time) + '/' + end + '&recur=' + encodeURIComponent('RRULE:' + rrule(med));
   }
 
   function lowMood(logs, today) {
@@ -521,6 +523,6 @@
     return text.split('\n').map(function (l) { return l.split('').reverse().join('').replace(/[0-9A-Za-z][0-9A-Za-z.\/:\-]*/g, function (w) { return w.split('').reverse().join(''); }); }).join('\n');
   }
 
-  var api = { METRICS: METRICS, HELP: HELP, CHANGE: CHANGE, ARROW: ARROW, DRUGS: DRUGS, iso: iso, num: num, fromNum: fromNum, he: he, avg: avg, metrics: metrics, metric: metric, shown: shown, byId: byId, series: series, trend: trend, overall: overall, moveText: moveText, countText: countText, changeText: changeText, tallyText: tallyText, BA_NOTE: BA_NOTE, beforeAfter: beforeAfter, changesOf: changesOf, sideEffects: sideEffects, lastHelp: lastHelp, stock: stock, lowMood: lowMood, patterns: patterns, monthSummary: monthSummary, visitsOf: visitsOf, summary: summary, clean: clean, cleanBackup: cleanBackup, cleanId: cleanId, GOAL: GOAL, medNote: medNote, medNoteText: medNoteText, extract: extract, fixRtl: fixRtl, QUICK: QUICK, cleanTimes: cleanTimes, timesFromWhen: timesFromWhen, medTimes: medTimes, remindTimes: remindTimes, dueToday: dueToday, renewal: renewal, medsIcs: medsIcs, gcalUrl: gcalUrl, fold: fold };
+  var api = { icsText: icsText, icsFold: fold, METRICS: METRICS, HELP: HELP, CHANGE: CHANGE, ARROW: ARROW, DRUGS: DRUGS, iso: iso, num: num, fromNum: fromNum, he: he, avg: avg, metrics: metrics, metric: metric, shown: shown, byId: byId, series: series, trend: trend, overall: overall, moveText: moveText, countText: countText, changeText: changeText, tallyText: tallyText, BA_NOTE: BA_NOTE, beforeAfter: beforeAfter, changesOf: changesOf, sideEffects: sideEffects, lastHelp: lastHelp, stock: stock, lowMood: lowMood, patterns: patterns, monthSummary: monthSummary, visitsOf: visitsOf, summary: summary, clean: clean, cleanBackup: cleanBackup, cleanId: cleanId, GOAL: GOAL, medNote: medNote, medNoteText: medNoteText, extract: extract, fixRtl: fixRtl, QUICK: QUICK, cleanTimes: cleanTimes, timesFromWhen: timesFromWhen, medTimes: medTimes, remindTimes: remindTimes, dueToday: dueToday, renewal: renewal, medsIcs: medsIcs, gcalUrl: gcalUrl, fold: fold };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (root.TR = root.TR || {}).m = api;
 })(typeof window !== 'undefined' ? window : this);

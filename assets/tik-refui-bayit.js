@@ -112,7 +112,12 @@
       if (!exp && !due) return;
       out.push({ rank: 4, key: 't_' + k.id, kind: 'task', id: k.id, title: k.text, sub: exp ? 'בתוקף עד ' + M.he(k.expires) : 'לתאריך ' + M.he(k.due) });
     });
-    return out.filter(function (x) { return !(snoozed && snoozed(x.key)); }).sort(function (a, b) { return a.rank - b.rank; })[0] || null;
+    // תזכורות אישיות וועדה מהמרכז, ודחייה שנעשתה שם
+    var Z = node ? require('./tik-refui-merkaz.js') : root.TR && root.TR.merkaz, put = (s.profile && s.profile.later) || {};
+    if (Z) Z.items(s, today, {}).forEach(function (x) {
+      if ((x.kind === 'own' || x.kind === 'vaada') && x.date === today) out.push({ rank: 4, key: x.key, kind: x.kind, id: x.id, occ: x.occ, title: x.title, sub: x.time ? 'בשעה ' + x.time : x.sub });
+    });
+    return out.filter(function (x) { return !(put[x.key] > today) && !(snoozed && snoozed(x.key)); }).sort(function (a, b) { return a.rank - b.rank; })[0] || null;
   }
 
   var NIGHT_Q = [
@@ -266,6 +271,10 @@
       var p = M.byId(s.tasks, x.id);
       p.dates = p.dates || []; p.dates.push(t);
       undo = function () { p.dates = p.dates.filter(function (d) { return d !== t; }); };
+    } else if (x.kind === 'own') {
+      var r = s.profile.rem.own.filter(function (z) { return z.id === x.id; })[0], last = r.last;
+      r.last = x.occ > t ? x.occ : t;
+      undo = function () { r.last = last || ''; };
     } else if (x.take) {
       var was = s.profile.took, keys = was && was.date === t ? was.keys : [];
       s.profile.took = { date: t, keys: keys.concat(x.take) };
