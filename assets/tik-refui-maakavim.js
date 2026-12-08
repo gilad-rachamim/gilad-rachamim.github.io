@@ -11,6 +11,7 @@
   var FREQ = [['day', 'כל יום'], ['week', 'פעם בשבוע'], ['any', 'רק כשקורה']];
   function one(name, type, good, freq, extra) { return Object.assign({ name: name, type: type, good: good, freq: freq }, extra || {}); }
   var TEMPLATES = [
+    { k: 'mine', l: 'התסמינים שלי, במילים שלי', t: [one('התסמינים שלי', 'text', 'none', 'any')] },
     { k: 'sleep', l: 'שינה וסיוטים', t: [one('שעות שינה', 'number', 'none', 'day', { unit: 'שעות' }), one('סיוטים', 'count', 'down', 'any')] },
     { k: 'trigger', l: 'פלאשבקים וטריגרים', t: [one('פלאשבקים וטריגרים', 'count', 'down', 'any')] },
     { k: 'panic', l: 'התקפי חרדה', t: [one('התקפי חרדה', 'count', 'down', 'any')] },
@@ -135,7 +136,8 @@
   acts.mk_new = function () { edit(null); };
   acts.mk_edit = function (id) { var t = def(id); if (t) edit(t); };
   acts.mk_tpl = function () {
-    C.sheet('תבניות מוכנות', '<p class="tr-mute">נגיעה אחת מוסיפה את המעקב. אפשר לשנות הכול אחר כך.</p><div class="tr-row">' + TEMPLATES.map(function (x) { return btn('mk_use', x.l, x.k); }).join('') + '</div>');
+    C.sheet('תבניות מוכנות', '<p class="tr-mute">נגיעה אחת מוסיפה את המעקב. אפשר לשנות הכול אחר כך.</p><div class="tr-row">' + TEMPLATES.map(function (x) { return btn('mk_use', x.l, x.k); }).join('') + '</div>' +
+      '<p class="tr-mute"><a href="https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp" target="_blank" rel="noopener">הדף הרשמי של שאלון PCL-5</a> – באנגלית, ומיועד לאנשי מקצוע.</p>');
   };
   acts.mk_use = function (k) {
     var x = TEMPLATES.filter(function (z) { return z.k === k; })[0];
