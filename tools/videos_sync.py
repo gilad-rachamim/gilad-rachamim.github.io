@@ -134,6 +134,7 @@ V = [
     ("ehWPeP6t3Rw", "bmi-madrich-ofki", "money", ["/kelim/briut/bmi/"], []),
     # מדריך שהפך לציבורי באותו יום (נדרש כדי שהסנכרון ירוץ)
     ("ePyPXqzUC3Y", "achsun-google-madrich-ofki", "computer", ["/kelim/machshev/achsun-google/"], []),
+    ("0S8DdL8PDmc", "whatsapp-web-madrich-ofki", "computer", ["/kelim/machshev/whatsapp-web/"], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
