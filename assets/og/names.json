@@ -1,6 +1,4 @@
 {
-"kelim-shiduchim-netunim": "3f0305c102",
-"kelim-shiduchim-shadchanit-yerushalayim": "d5cf819a7f",
 "bait-hodaa-ladayarim": "9f0d9b6712",
 "bait-kniyot": "1a5438dc51",
 "bait-matana": "e6b06fbe04",
@@ -338,6 +336,8 @@
 "kelim-shiduchim-hodaa-rishona": "2b4d4e7ba3",
 "kelim-shiduchim-kartis": "954703b897",
 "kelim-shiduchim-livui": "5f0ec0cc94",
+"kelim-shiduchim-netunim": "3f0305c102",
+"kelim-shiduchim-shadchanit-yerushalayim": "d5cf819a7f",
 "kelim-shiduchim-tmuna": "95e5eb602e",
 "kelim-shikum": "1498eb29d7",
 "kelim-shikum-shaot": "8634c59b5f",
@@ -999,9 +999,12 @@
 "limudim-yomi": "5e2c192707",
 "mapa": "5732cde4b8",
 "nefesh-hayom": "33eded1f9d",
+"nefesh-hetkef-charada": "7ed4b1167c",
 "nefesh-koach": "0097ebcb2f",
 "nefesh-michtav": "5329fedc5f",
 "nefesh-mishpacha": "d0f90e69e6",
+"nefesh-neshima": "e54bb2f2fc",
+"nefesh-raash-lavan": "0d41e27c39",
 "nefesh-rega": "cfc274160d",
 "nefesh-tmicha": "9f120041b4",
 "nefesh-yoman": "3859875cc5"

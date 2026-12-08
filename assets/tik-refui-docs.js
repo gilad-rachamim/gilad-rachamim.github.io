@@ -12,16 +12,33 @@
   function pdfjs() {
     return (window.pdfjsLib ? Promise.resolve() : script(V + 'pdfjs/pdf.min.js')).then(function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = V + 'pdfjs/pdf.worker.min.js'; return window.pdfjsLib; });
   }
-  function ocr(images, onp) {
+  function ocrWorker(onp) {
     var T = V + 'tesseract/';
     return (window.Tesseract ? Promise.resolve() : script(T + 'tesseract.min.js')).then(function () {
       return window.Tesseract.createWorker('heb+eng', 1, { workerPath: T + 'worker.min.js', corePath: T + 'core/', langPath: T + 'lang', gzip: true, logger: function (m) { if (m && m.status === 'recognizing text') onp('מזהה אותיות… ' + Math.round(m.progress * 100) + ' מתוך 100'); } });
-    }).then(function (w) {
+    });
+  }
+  TR.ocrWorker = ocrWorker;
+  function ocr(images, onp) {
+    return ocrWorker(onp).then(function (w) {
       var out = [];
       return images.reduce(function (p, img) { return p.then(function () { return w.recognize(img).then(function (r) { out.push(r.data.text); }); }); }, Promise.resolve())
         .then(function () { w.terminate(); return out.join('\n'); }, function (e) { w.terminate(); throw e; });
     });
   }
+  // העמוד הראשון כתמונה לזיהוי אותיות (תמונה עוברת כמו שהיא)
+  TR.pageImage = function (blob, isPdf) {
+    if (!isPdf) return Promise.resolve(blob);
+    return pdfjs().then(function (lib) {
+      return blob.arrayBuffer().then(function (buf) { return lib.getDocument({ data: buf, isEvalSupported: false }).promise; });
+    }).then(function (pdf) {
+      return pdf.getPage(1).then(function (p) {
+        var vp = p.getViewport({ scale: 1.5 }), cv = document.createElement('canvas');
+        cv.width = vp.width; cv.height = vp.height;
+        return p.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function () { return cv; });
+      }).then(function (cv) { pdf.destroy(); return cv; }, function (e) { pdf.destroy(); throw e; });
+    });
+  };
   // שורות הטקסט לפי גובה בדף, ומימין לשמאל כשיש עברית
   function pageText(content) {
     var rows = [];
@@ -38,11 +55,14 @@
     }).filter(Boolean).join('\n');
   }
   TR.pageText = pageText;
-  function readPdf(file, onp) {
+  // opts: pages = כמה עמודים לקרוא, noOcr = סרוק חוזר מיד עם scan בלי זיהוי אותיות
+  function readPdf(file, onp, opts) {
+    opts = opts || {};
     return pdfjs().then(function (lib) {
       return file.arrayBuffer().then(function (buf) { return lib.getDocument({ data: buf, isEvalSupported: false }).promise; });
     }).then(function (pdf) {
-      var n = Math.min(pdf.numPages, 30), texts = [], i = 0;
+      var n = Math.min(pdf.numPages, opts.pages || 30), texts = [], i = 0;
+      var done = function (r) { pdf.destroy(); return r; }, fail = function (e) { pdf.destroy(); throw e; };
       function next() {
         if (++i > n) return texts.join('\n');
         onp('קורא עמוד ' + i + ' מתוך ' + n);
@@ -50,6 +70,7 @@
       }
       return next().then(function (text) {
         if (text.replace(/\s/g, '').length > 40) return { text: M.fixRtl(text), ocr: false };
+        if (opts.noOcr) return { text: '', scan: true };
         // סרוק בלי שכבת טקסט: מציירים עד 5 עמודים ומזהים אותיות
         var imgs = [], j = 0;
         function draw() {
@@ -61,26 +82,56 @@
           });
         }
         return draw().then(function (all) { return ocr(all, onp); }).then(function (t) { return { text: t, ocr: true }; });
-      });
+      }).then(done, fail);
     });
   }
   TR.readPdf = readPdf;
 
   // ========== 5. המסמכים ==========
+  function kept() { return S().docs.filter(function (d) { return !d.draft; }); }
   views.files = function () {
-    var q = (ui.q || '').trim();
-    return '<div class="tr-card"><h3>להוסיף סיכום רפואי</h3><p class="tr-mute">הקובץ נקרא ונשמר רק בטלפון הזה. שום דבר לא עולה לשרת.</p><div class="tr-row"><label class="tr-b tr-main tr-file">📄 PDF או צילום<input type="file" accept="application/pdf,image/*" data-chg="file_add"></label>' + btn('paste', 'להדביק טקסט') + '</div><p class="tr-status" aria-live="polite"></p></div>' +
-      (S().docs.length ? '<label class="tr-f">חיפוש בכל המסמכים <input type="search" data-q value="' + esc(q) + '" placeholder="אבחנה, תרופה, שם רופא"></label><div class="tr-found">' + found(q) + '</div>' : '<p class="tr-mute">עוד אין מסמכים.</p>');
+    var q = (ui.q || '').trim(), waiting = S().docs.length - kept().length;
+    var sidur = '<div class="tr-card">' + (waiting ? '<p class="tr-warn">' + (waiting === 1 ? 'מסמך אחד מחכה לאישור' : 'יש ' + waiting + ' מסמכים שמחכים לאישור') + '</p>' + btn('sid_open', 'להמשיך לאשר', '', 'tr-main') : btn('sid_open', '📂 לסדר הרבה מסמכים בבת אחת')) + '</div>';
+    return '<div class="tr-card"><h3>להוסיף סיכום רפואי</h3><p class="tr-mute">הקובץ נקרא ונשמר רק בטלפון הזה. שום דבר לא עולה לשרת.</p><div class="tr-row"><label class="tr-b tr-main tr-file">📄 PDF או צילום<input type="file" accept="application/pdf,image/*" data-chg="file_add"></label>' + btn('paste', 'להדביק טקסט') + '</div><p class="tr-status" aria-live="polite"></p></div>' + sidur +
+      (kept().length ? '<div class="tr-card">' + btn('arc_open', '⬇️ להוריד את כל התיק') + '</div><div class="tr-chips tr-areas" role="group" aria-label="סינון לפי תחום">' + chips() + '</div><label class="tr-f">חיפוש בכל המסמכים <input type="search" data-q value="' + esc(q) + '" placeholder="אבחנה, תרופה, שם רופא"></label><div class="tr-found">' + found(q) + '</div>' : '<p class="tr-mute">עוד אין מסמכים.</p>');
+  };
+  // תחום להצגה בלבד: מסמך ישן בלי תחום מקבל הצעה, ושום דבר לא נכתב לרשומה
+  var guesses = new WeakMap();
+  function areaInfo(d) {
+    var K = TR.k;
+    if (K.AREAS.some(function (a) { return a[0] === d.area; })) return { area: d.area, guess: false };
+    var g = guesses.get(d);
+    if (!g || g.text !== d.text) guesses.set(d, g = { text: d.text, area: K.classify(d.text, d.fileName).area });
+    return { area: g.area, guess: true };
+  }
+  TR.areaInfo = areaInfo;
+  function chips() {
+    var n = {};
+    kept().forEach(function (d) { var k = areaInfo(d).area; n[k] = (n[k] || 0) + 1; });
+    return [['', 'הכול', kept().length]].concat(TR.k.AREAS.map(function (a) { return [a[0], a[1], n[a[0]] || 0]; }))
+      .map(function (a) { var on = (ui.area || '') === a[0]; return '<button type="button" class="tr-b tr-sm' + (on ? ' tr-on' : '') + '" data-act="file_area" data-id="' + a[0] + '" aria-pressed="' + on + '">' + a[1] + ' (' + a[2] + ')</button>'; }).join('');
+  }
+  acts.file_area = function (key) {
+    ui.area = key;
+    document.querySelector('.tr-areas').innerHTML = chips();
+    document.querySelector('.tr-found').innerHTML = found((ui.q || '').trim());
   };
   function found(q) {
-    var l = S().docs.filter(function (d) { return !q || (d.title + ' ' + d.text + ' ' + C.docName(d.doctorId)).toLowerCase().indexOf(q.toLowerCase()) >= 0; })
+    var l = kept().filter(function (d) { return (!ui.area || areaInfo(d).area === ui.area) && (!q || (d.title + ' ' + d.text + ' ' + C.docName(d.doctorId)).toLowerCase().indexOf(q.toLowerCase()) >= 0); })
       .sort(function (a, b) { return (a.date || '') < (b.date || '') ? 1 : -1; });
     if (!l.length) return '<p class="tr-mute">לא נמצא.</p>';
-    return '<ul class="tr-list">' + l.map(function (d) {
-      var snip = '';
+    var years = [];
+    l.forEach(function (d) {
+      var y = /^\d{4}/.test(d.date || '') ? d.date.slice(0, 4) : 'בלי תאריך';
+      if (!years.length || years[years.length - 1].y !== y) years.push({ y: y, items: [] });
+      years[years.length - 1].items.push(d);
+    });
+    return years.map(function (g) { return '<h4 class="tr-year">' + g.y + '</h4><ul class="tr-list">' + g.items.map(function (d) { return item(d, q); }).join('') + '</ul>'; }).join('');
+  }
+  function item(d, q) {
+      var snip = '', a = areaInfo(d), area = TR.k.AREAS.filter(function (z) { return z[0] === a.area; })[0][1] + (a.guess ? ' (משוער)' : '');
       if (q) { var i = d.text.toLowerCase().indexOf(q.toLowerCase()); if (i >= 0) snip = '…' + d.text.slice(Math.max(0, i - 30), i + 60).replace(/\n/g, ' ') + '…'; }
-      return '<li><span><b>' + esc(d.title) + '</b> <small>' + esc([M.he(d.date), C.docName(d.doctorId), snip].filter(Boolean).join(' · ')) + '</small></span>' + btn('file_open', 'לפתוח', d.id, 'tr-sm') + '</li>';
-    }).join('') + '</ul>';
+      return '<li><span><b>' + esc(d.title) + '</b> <small>' + esc([d.date ? (d.dateSrc === 'file' ? '~ ' : '') + M.he(d.date) : '', area, C.docName(d.doctorId), C.extraText(d.extra), snip].filter(Boolean).join(' · ')) + '</small></span>' + btn('file_open', 'לפתוח', d.id, 'tr-sm') + '</li>';
   }
   document.getElementById('tr-app').addEventListener('input', function (e) {
     if (!e.target.hasAttribute('data-q')) return;
@@ -111,7 +162,7 @@
   }
   var CHANGES = { start: 'התחלה', up: 'העלאת מינון', down: 'הורדת מינון', stop: 'הפסקה' };
   function review(text, file, info) {
-    var x = read(text);
+    var x = read(text), old = info.existing;
     var found_ = words(x.doctor);
     var match = S().doctors.filter(function (d) { var have = words(d.name); return found_.some(function (w) { return have.indexOf(w) >= 0; }); })[0];
     var medBy = function (name) { return S().meds.filter(function (m) { return m.name.toLowerCase() === String(name).toLowerCase(); })[0]; };
@@ -123,10 +174,10 @@
     var next = String(x.next || '').trim(), nextDate = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(next) ? next : '';
     var opts = function (list) { return list.map(function (t, i) { return [String(i), t]; }); };
     var fields = [
-      { k: 'title', l: 'שם המסמך', v: file ? file.name.replace(/\.[a-z0-9]+$/i, '') : 'סיכום ' + (x.date ? M.he(x.date) : ''), req: true },
-      { k: 'date', l: 'תאריך' + (x.date ? ' (מצאתי במסמך)' : ''), t: 'date', v: x.date || C.today() },
-      { k: 'doctorId', l: 'רופא או מטפל' + (x.doctor ? ' (במסמך: ' + x.doctor + ')' : ''), t: 'select', o: C.docOptions().concat(x.doctor && !match ? [['new', '+ להוסיף את ' + x.doctor]] : []), v: match ? match.id : '' },
-      { k: 'visit', l: 'לרשום גם כביקור בציר הביקורים', t: 'check', v: !!x.date },
+      { k: 'title', l: 'שם המסמך', v: old ? old.title : file ? file.name.replace(/\.[a-z0-9]+$/i, '') : 'סיכום ' + (x.date ? M.he(x.date) : ''), req: true },
+      { k: 'date', l: 'תאריך' + (x.date ? ' (מצאתי במסמך)' : ''), t: 'date', v: old ? old.date || x.date || '' : x.date || C.today() },
+      { k: 'doctorId', l: 'רופא או מטפל' + (x.doctor ? ' (במסמך: ' + x.doctor + ')' : ''), t: 'select', o: C.docOptions().concat(x.doctor && !match ? [['new', '+ להוסיף את ' + x.doctor]] : []), v: old && old.doctorId ? old.doctorId : match ? match.id : '' },
+      { k: 'visit', l: 'לרשום גם כביקור בציר הביקורים', t: 'check', v: !!x.date && !(old && old.visitId) },
       { k: 'decided', l: 'מה הוחלט (לביקור)', t: 'area', v: recs },
       { k: 'text', l: 'הטקסט / העיקרים', t: 'area', rows: 6, v: text }
     ];
@@ -140,12 +191,16 @@
       if (did === 'new') { did = DB.uid(); S().doctors.push({ id: did, name: x.doctor, kind: x.type === 'psychology' ? 'talk' : '', field: x.type === 'psychology' || x.type === 'psychiatry' ? 'נפש' : 'אחר', metrics: [], top: [] }); }
       var d = C.doc(did), talk = !!d && d.kind === 'talk', by = talk ? '' : did;
       var rec = { id: DB.uid(), title: o.title, date: o.date, doctorId: did, text: o.text };
-      if (o.visit) {
+      if (old) {
+        if (o.date !== (old.date || '')) old.dateSrc = 'user';
+        rec = Object.assign(old, { title: o.title, date: o.date, doctorId: did, text: o.text });
+      }
+      if (o.visit && o.date) {
         var v = S().visits.filter(function (z) { return z.doctorId === did && z.date === o.date; })[0];
         if (!v) { v = { id: DB.uid(), doctorId: did, date: o.date, decided: o.decided }; S().visits.push(v); }
         rec.visitId = v.id;
       }
-      var change = function (m, type, dose) { S().changes.push({ id: DB.uid(), medId: m.id, date: o.date, type: type, dose: type === 'stop' ? '' : dose || '' }); };
+      var change = function (m, type, dose) { S().changes.push({ id: DB.uid(), medId: m.id, date: o.date || C.today(), type: type, dose: type === 'stop' ? '' : dose || '' }); };
       (o.drugs || []).forEach(function (i) {
         var z = drugs[+i], m = { id: DB.uid(), name: z.name, dose: z.dose || '', doctorId: by, rx: 'ok', metrics: [] };
         if (z.change === 'start') m.start = o.date;
@@ -167,6 +222,7 @@
       });
       (o.tasks || []).forEach(function (i) { task(x.tasks[+i], talk ? 'practice' : 'other'); });
       if (o.next) { if (nextDate && d) d.next = nextDate; else task('לקבוע את ההמשך: ' + (nextDate ? M.he(nextDate) : next), 'other'); }
+      if (old) { C.save('הפרטים נשמרו ✓'); return; }
       S().docs.push(rec);
       C.used(file ? 'doc_file' : 'doc_paste');
       if (file && !S().demo) {
@@ -177,7 +233,11 @@
   }
   acts.file_open = function (id) {
     var d = M.byId(S().docs, id);
-    C.sheet(d.title, '<p class="tr-mute">' + esc([M.he(d.date), C.docName(d.doctorId)].filter(Boolean).join(' · ')) + '</p><pre class="tr-pre">' + esc(d.text || 'אין טקסט') + '</pre><div class="tr-row">' + (d.fileId ? btn('file_raw', 'לפתוח את הקובץ המקורי', id, 'tr-main') : '') + btn('file_edit', 'עריכה', id) + '</div>');
+    C.sheet(d.title, '<p class="tr-mute">' + esc([M.he(d.date), C.docName(d.doctorId), C.extraText(d.extra)].filter(Boolean).join(' · ')) + '</p><pre class="tr-pre">' + esc(d.text || 'אין טקסט') + '</pre><div class="tr-row">' + (d.fileId ? btn('file_raw', 'לפתוח את הקובץ המקורי', id, 'tr-main') : '') + (d.text ? btn('file_extract', 'לחלץ פרטים', id) : '') + btn('file_edit', 'עריכה', id) + '</div>');
+  };
+  acts.file_extract = function (id) {
+    var d = M.byId(S().docs, id);
+    review(d.text, null, { existing: d, ocr: d.ocr });
   };
   acts.file_raw = function (id) {
     var d = M.byId(S().docs, id);
@@ -185,8 +245,14 @@
   };
   acts.file_edit = function (id) {
     var d = M.byId(S().docs, id);
-    C.form('עריכת מסמך', [{ k: 'title', l: 'שם', v: d.title, req: true }, { k: 'date', l: 'תאריך', t: 'date', v: d.date }, { k: 'doctorId', l: 'רופא', t: 'select', o: C.docOptions(), v: d.doctorId }, { k: 'text', l: 'טקסט', t: 'area', rows: 7, v: d.text }],
-      function (o) { Object.assign(d, o); C.save('נשמר'); },
+    var K = TR.k, tip = d.area ? '' : K.classify(d.text, d.fileName).area;
+    var areas = [['', 'לא נקבע' + (tip && tip !== 'iyun' ? ' (הצעה: ' + K.AREAS.filter(function (a) { return a[0] === tip; })[0][1] + ')' : '')]].concat(K.AREAS.map(function (a) { return [a[0], a[1]]; }));
+    C.form('עריכת מסמך', [{ k: 'title', l: 'שם', v: d.title, req: true }, { k: 'date', l: 'תאריך', t: 'date', v: d.date }, { k: 'area', l: 'תחום', t: 'select', o: areas, v: d.area || '' }, { k: 'doctorId', l: 'רופא', t: 'select', o: C.docOptions(), v: d.doctorId }, { k: 'text', l: 'טקסט', t: 'area', rows: 7, v: d.text }, { k: 'extra', l: 'שדות נוספים (רשות)', t: 'extra', v: d.extra }],
+      function (o) {
+        if (o.date !== (d.date || '')) d.dateSrc = 'user';
+        if (o.area === (d.area || '')) delete o.area; else { d.areaSrc = 'user'; d.why = ''; }
+        Object.assign(d, o); C.save('נשמר');
+      },
       { del: function () { if (d.fileId && !S().demo) DB.delFile(d.fileId); S().docs = S().docs.filter(function (z) { return z.id !== id; }); C.save(); } });
   };
 })();

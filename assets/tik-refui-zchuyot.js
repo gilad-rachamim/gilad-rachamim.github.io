@@ -25,7 +25,7 @@
   var WORDS = [[/PTSD|פוסט.?טראומ|דחק בתר/i, ['shikum', 'btl'], 'פוסט טראומה'], [/פיברומיאלגי|fibromyalgia/i, ['btl', 'kupa'], 'פיברומיאלגיה'], [/ניידות|כיסא גלגלים|קביים|הליכון|מרחק הליכה/, ['btl_n', 'tav'], 'ניידות'], [/דמנציה|אלצהיימר|השגחה/, ['siud'], 'צורך בהשגחה'], [/נכה צה|אגף השיקום|משרד הביטחון/, ['shikum'], 'אגף השיקום'], [/סרטן|אונקולוג|טרשת|Crohn|קרוהן|קוליטיס/i, ['btl', 'tax'], 'מחלה ממושכת'], [/ADHD|הפרעת קשב|לקות למידה/i, ['work'], 'התאמות']];
 
   function suggestions() {
-    var text = S().docs.map(function (d) { return d.text; }).join('\n') + '\n' + (S().profile.diagnoses || ''), have = S().profile.tracks || [], out = [];
+    var text = S().docs.filter(function (d) { return !d.draft; }).map(function (d) { return d.text; }).join('\n') + '\n' + (S().profile.diagnoses || ''), have = S().profile.tracks || [], out = [];
     WORDS.forEach(function (w) { if (w[0].test(text)) w[1].forEach(function (t) { if (have.indexOf(t) < 0 && !out.some(function (o) { return o.id === t; })) out.push({ id: t, why: w[2] }); }); });
     return out.slice(0, 4);
   }
@@ -78,19 +78,33 @@
   // ========== 9. עוד ==========
   function flag(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function put(k, v) { try { if (v === '') localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  // שורה רגועה במסך הבית: 10 רישומים ויותר בלי שום גיבוי חדש
+  TR.homeBackup = function () {
+    var last = flag('tr-backup');
+    if (S().demo || S().logs.filter(function (l) { return !last || l.date > last; }).length < 10) return '';
+    return '<p class="tr-soft">כדאי לשמור עותק של התיק – דקה. ' + btn('backup', 'לשמור עותק', '', 'tr-sm') + '</p>';
+  };
+  // האם הדפדפן הבטיח לא למחוק, ומה עושים באייפון
+  function storageLine() {
+    if (S().demo) return '';
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    var home = navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    return (TR.persisted === undefined ? '' : '<p class="tr-mute">' + (TR.persisted ? '✔ האחסון מוגן: הדפדפן לא ימחק את התיק מעצמו.' : 'האחסון לא מוגן: הדפדפן עלול למחוק את התיק כשחסר מקום או כשלא נכנסים זמן רב.') + '</p>') +
+      (ios && !home ? '<p class="tr-mute">באייפון כדאי "להוסיף למסך הבית" (מכפתור השיתוף). קודם שומרים גיבוי, כי שם התיק עשוי להיפתח ריק ואז משחזרים.</p>' : '');
+  }
   views.more = function () {
     var p = S().profile, ms = M.monthSummary(S(), C.today()), pats = M.patterns(S(), C.today());
     var last = flag('tr-backup'), stale = !S().demo && (!last || M.num(C.today()) - M.num(last) > 30);
     var tasks = S().tasks.filter(function (k) { return !k.done && (k.type === 'test' || k.type === 'referral'); });
-    return '<div class="tr-card"><h3>החודש שלך בשורה</h3><p><b>' + M.ARROW[ms.overall] + '</b></p><ul>' + ms.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul><div class="tr-row">' + btn('month_wa', 'לשתף עם מלווה', '', 'tr-sm') + '</div></div>' +
+    return '<div class="tr-card"><h3>החודש שלך בשורה</h3><p><b>' + ms.tally + '</b></p><ul>' + ms.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul><div class="tr-row">' + btn('month_wa', 'לשתף עם מלווה', '', 'tr-sm') + '</div></div>' +
       '<div class="tr-card"><h3>דפוסים שחוזרים</h3>' + (pats.length ? '<ul>' + pats.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '<p class="tr-mute">עוד אין דפוס ברור. ככל שרושמים יותר, קל יותר לראות.</p>') + '</div>' +
       '<div class="tr-card"><h3>בדיקות והפניות</h3><p>' + (tasks.length ? tasks.length + ' פתוחות: ' + esc(tasks.map(function (k) { return k.text + (k.expires && M.num(k.expires) < M.num(C.today()) ? ' (פג תוקף)' : k.waiting ? ' (ממתינים לתשובה)' : ''); }).join(', ')) : 'אין בדיקות או הפניות פתוחות.') + '</p></div>' +
       '<div class="tr-card"><h3>הפרטים שלי וכרטיס חירום</h3><p class="tr-mute">תרופות, אלרגיות, אבחנות ואיש קשר – להדפסה לארנק או כתמונה למסך הנעילה.</p><div class="tr-row">' + btn('profile', 'הפרטים שלי', '', 'tr-sm') + btn('card_print', 'להדפיס כרטיס', '', 'tr-sm') + btn('card_img', 'לשמור כתמונה', '', 'tr-sm') + '</div></div>' +
       '<div class="tr-card"><h3>מצב מלווה</h3><label class="tr-check"><input type="checkbox" data-chg="companion"' + (p.companion ? ' checked' : '') + '> <span>בן/בת זוג או הורה רושמים עכשיו "מהצד" (יסומן כתצפית של מלווה)</span></label></div>' +
-      '<div class="tr-card"><h3>נעילה בקוד</h3><p class="tr-mute">מסתירה את התיק בטלפון משותף או מושאל. זו נעילת מסך, לא הצפנה של הטלפון.</p><div class="tr-row">' + (flag('tr-pin') ? btn('pin_off', 'לבטל נעילה', '', 'tr-sm') + btn('lock_now', 'לנעול עכשיו', '', 'tr-sm') : btn('pin_on', 'להגדיר קוד', '', 'tr-sm')) + '</div></div>' +
-      '<div class="tr-card"><h3>גיבוי והעברה לטלפון אחר</h3><p class="' + (stale ? 'tr-warn' : 'tr-mute') + '"><b>ניקוי נתוני הדפדפן או החלפת טלפון מוחקים את התיק.</b> ' + (last ? 'גיבוי אחרון: ' + M.he(last) + '.' : 'עוד לא נעשה גיבוי.') + ' כדאי לגבות פעם בחודש.</p><div class="tr-row">' + btn('backup', 'לשמור קובץ גיבוי', '', 'tr-main') + '<label class="tr-b tr-file">לשחזר מגיבוי<input type="file" accept=".tik,application/octet-stream,text/plain" data-chg="restore"></label>' + btn('import_old', 'לייבא מכלים אחרים באתר', '', 'tr-sm') + btn('wipe', 'למחוק את כל התיק', '', 'tr-sm') + '</div></div>';
+      '<div class="tr-card"><h3>נעילה בקוד</h3><p class="tr-mute">לטלפון משותף או מושאל. הנעילה מסתירה את המסך, לא מצפינה את המידע.</p><div class="tr-row">' + (flag('tr-pin') ? btn('pin_off', 'לבטל נעילה', '', 'tr-sm') + btn('lock_now', 'לנעול עכשיו', '', 'tr-sm') : btn('pin_on', 'להגדיר קוד', '', 'tr-sm')) + '</div></div>' +
+      '<div class="tr-card"><h3>גיבוי והעברה לטלפון אחר</h3><p class="' + (stale ? 'tr-warn' : 'tr-mute') + '"><b>ניקוי נתוני הדפדפן או החלפת טלפון מוחקים את התיק.</b> ' + (last ? 'גיבוי אחרון: ' + M.he(last) + '.' : 'עוד לא נעשה גיבוי.') + ' כדאי לגבות פעם בחודש.</p>' + storageLine() + '<div class="tr-row">' + btn('backup', 'לשמור קובץ גיבוי', '', 'tr-main') + '<label class="tr-b tr-file">לשחזר מגיבוי<input type="file" accept=".tik,application/octet-stream,text/plain" data-chg="restore"></label>' + btn('import_old', 'לייבא מכלים אחרים באתר', '', 'tr-sm') + btn('wipe', 'למחוק את כל התיק', '', 'tr-sm') + '</div></div>';
   };
-  acts.month_wa = function () { var ms = M.monthSummary(S(), C.today()); C.used('month'); C.wa('החודש שלי: ' + M.ARROW[ms.overall] + '\n' + ms.lines.join('\n')); };
+  acts.month_wa = function () { var ms = M.monthSummary(S(), C.today()); C.used('month'); C.wa('החודש שלי: ' + ms.tally + '\n' + ms.lines.join('\n')); };
   acts.profile = function () {
     var p = S().profile;
     C.form('הפרטים שלי', [{ k: 'name', l: 'שם', v: p.name }, { k: 'age', l: 'גיל (לא חובה)', v: p.age }, { k: 'allergies', l: 'אלרגיות', v: p.allergies }, { k: 'diagnoses', l: 'אבחנות', t: 'area', v: p.diagnoses }, { k: 'contactName', l: 'איש קשר לחירום', v: p.contactName }, { k: 'contactPhone', l: 'הטלפון שלו', t: 'tel', v: p.contactPhone }],
@@ -133,7 +147,7 @@
       if (!/^\d{4,10}$/.test(o.pin)) return 'ספרות בלבד, 4 לפחות.';
       if (o.pin !== o.again) return 'שני הקודים לא זהים.';
       hash(o.pin).then(function (h) { put('tr-pin', h); C.used('pin'); C.render(); C.toast('נעילה הופעלה'); });
-    }, { intro: '<p class="tr-mute">שוכחים את הקוד? אפשר רק למחוק את התיק ולשחזר מגיבוי.</p>' });
+    }, { intro: '<p class="tr-mute">הנעילה מסתירה את המסך, לא מצפינה את המידע. שוכחים את הקוד? משחזרים מקובץ גיבוי, או מוחקים את התיק אחרי המתנה של 24 שעות.</p>' });
   };
   acts.pin_off = function () { put('tr-pin', ''); C.render(); C.toast('הנעילה בוטלה'); };
   acts.lock_now = lock;
@@ -146,33 +160,72 @@
     C.closeSheet();
     var app = document.getElementById('tr-app');
     app.classList.add('locked');
-    var el = document.createElement('form');
+    var el = document.createElement('div');
     el.className = 'tr-lock tr-card';
-    el.innerHTML = '<h3>🔒 התיק נעול</h3><label class="tr-f">קוד <input type="password" inputmode="numeric" autocomplete="off"></label><p class="tr-err" aria-live="polite"></p><div class="tr-row"><button type="submit" class="tr-b tr-main">לפתוח</button><button type="button" class="tr-b tr-sm" data-forgot>שכחתי את הקוד</button></div>';
+    el.innerHTML = '<h3>🔒 התיק נעול</h3><form data-unlock><label class="tr-f">קוד <input type="password" data-pin inputmode="numeric" autocomplete="off"></label><p class="tr-err" data-pin-err aria-live="polite"></p><div class="tr-row"><button type="submit" class="tr-b tr-main">לפתוח</button><button type="button" class="tr-b tr-sm" data-forgot>שכחתי את הקוד</button></div></form>' +
+      '<div data-lost hidden><h4>לשחזר מקובץ גיבוי</h4><p class="tr-mute">התיק יוחלף במה שבקובץ, ונעילת הקוד תתבטל.</p><label class="tr-f">קובץ הגיבוי <input type="file" data-bk accept=".tik,application/octet-stream,text/plain"></label><label class="tr-f">הסיסמה של הקובץ <input type="password" data-bk-pass autocomplete="off"></label><p class="tr-err" data-bk-err aria-live="polite"></p><div class="tr-row"><button type="button" class="tr-b tr-main" data-bk-go>לשחזר</button></div>' +
+      '<h4>אין גיבוי? למחוק את התיק</h4><p class="tr-mute" data-wipe-info aria-live="polite"></p><label class="tr-f">כדי לאשר מקלידים "למחוק" <input type="text" data-wipe-word autocomplete="off"></label><p class="tr-err" data-wipe-err aria-live="polite"></p><div class="tr-row"><button type="button" class="tr-b tr-sm" data-wipe-go></button></div></div>';
     app.insertBefore(el, app.firstChild);
-    el.addEventListener('submit', function (e) {
+    var q = function (sel) { return el.querySelector(sel); };
+    q('[data-unlock]').addEventListener('submit', function (e) {
       e.preventDefault();
-      hash(el.querySelector('input').value).then(function (h) {
-        if (h === flag('tr-pin')) { el.remove(); app.classList.remove('locked'); waiting.splice(0).forEach(function (fn) { fn(); }); } else el.querySelector('.tr-err').textContent = 'קוד שגוי.';
+      hash(q('[data-pin]').value).then(function (h) {
+        if (h !== flag('tr-pin')) { q('[data-pin-err]').textContent = 'קוד שגוי.'; return; }
+        put('tr-wipe-at', ''); el.remove(); app.classList.remove('locked'); waiting.splice(0).forEach(function (fn) { fn(); });
       });
     });
-    el.querySelector('[data-forgot]').addEventListener('click', function () {
-      if (window.confirm('בלי הקוד אפשר רק למחוק את התיק מהטלפון (ואז לשחזר מגיבוי, אם יש). למחוק?') && window.confirm('בטוח? אי אפשר לבטל.')) DB.wipe().then(function () { put('tr-pin', ''); location.reload(); });
+    q('[data-forgot]').addEventListener('click', function () { q('[data-lost]').hidden = false; wipeText(); });
+
+    // שחזור: הקוד מתבטל רק אחרי שהקובץ נפתח בסיסמה ונשמר
+    q('[data-bk-go]').addEventListener('click', function () {
+      var f = q('[data-bk]').files && q('[data-bk]').files[0], pass = q('[data-bk-pass]').value.trim(), err = q('[data-bk-err]');
+      if (!f || !pass) { err.textContent = 'בוחרים קובץ ומקלידים את הסיסמה שלו.'; return; }
+      err.textContent = 'פותח…';
+      f.text().then(function (str) { return DB.importBackup(str, pass); }).then(function (s) {
+        return DB.save(s).then(function () { put('tr-pin', ''); put('tr-wipe-at', ''); C.used('restore'); location.reload(); }, function () { err.textContent = 'הקובץ נפתח, אבל לא הצלחתי לשמור. לרענן את הדף ולנסות שוב.'; });
+      }, function (e) { err.textContent = restoreError(e); });
+    });
+
+    // מחיקה: קודם בקשה, ורק 24 שעות אחריה אפשר למחוק. פתיחה עם הקוד מבטלת
+    function wipeText() {
+      var at = Number(flag('tr-wipe-at')) || 0, left = at - Date.now();
+      q('[data-wipe-info]').textContent = !at ? 'המחיקה אפשרית רק 24 שעות אחרי הבקשה, ואי אפשר לבטל אותה אחר כך. פתיחה עם הקוד מבטלת את הבקשה.'
+        : left > 0 ? 'ביקשתם למחוק. אפשר יהיה בעוד ' + Math.ceil(left / 3600000) + ' שעות. פתיחה עם הקוד מבטלת.'
+          : 'עברו 24 שעות. אפשר למחוק עכשיו, ואי אפשר יהיה לשחזר בלי קובץ גיבוי.';
+      q('[data-wipe-go]').textContent = at && left <= 0 ? 'למחוק עכשיו' : 'לבקש מחיקה';
+      q('[data-wipe-go]').disabled = left > 0;
+    }
+    q('[data-wipe-go]').addEventListener('click', function () {
+      var at = Number(flag('tr-wipe-at')) || 0, err = q('[data-wipe-err]');
+      if (at > Date.now()) return;
+      if (q('[data-wipe-word]').value.trim() !== 'למחוק') { err.textContent = 'מקלידים את המילה "למחוק".'; return; }
+      err.textContent = '';
+      if (!at) { put('tr-wipe-at', String(Date.now() + 86400000)); q('[data-wipe-word]').value = ''; wipeText(); return; }
+      DB.wipe().then(function () { put('tr-backup', ''); put('tr-pin', ''); put('tr-wipe-at', ''); location.reload(); }, function () { err.textContent = 'לא הצלחתי למחוק. לרענן את הדף ולנסות שוב.'; });
     });
   }
 
   // ---------- גיבוי ושחזור ----------
+  var TOO_BIG = 'הקבצים בתיק גדולים מדי לגיבוי מוצפן בדפדפן. הגיבוי לא נשמר. בלשונית המסמכים אפשר "להוריד את כל התיק" כקובץ לא מוצפן.';
   acts.backup = function () {
     if (S().demo) { C.toast('זו דוגמה – אין מה לגבות.'); return; }
+    DB.filesSize(S()).then(ask, function () { ask(0); });
+  };
+  function ask(size) {
+    var mb = Math.round(size / 1048576);
+    if (size > DB.BACKUP_MAX) { C.sheet('גיבוי מוצפן', '<p class="tr-warn">' + C.esc(TOO_BIG) + '</p><p class="tr-mute">הקבצים: ' + mb + 'MB.</p>'); return; }
     C.form('גיבוי מוצפן', [{ k: 'pass', l: 'סיסמה לקובץ (6 תווים לפחות)', t: 'password', req: true }], function (o) {
       if (o.pass.length < 6) return 'לפחות 6 תווים.';
       C.toast('מכין את הקובץ…');
       DB.exportBackup(S(), o.pass).then(function (str) {
         C.download('tik-refui-' + C.today() + '.tik', new Blob([str], { type: 'application/octet-stream' }));
         put('tr-backup', C.today()); C.used('backup'); C.render();
+      }).catch(function (e) {
+        C.sheet('הגיבוי לא נשמר', '<p class="tr-warn">' + C.esc(e && e.message === 'too-big' ? TOO_BIG : 'לא הצלחתי להכין את קובץ הגיבוי, כנראה כי הקבצים גדולים מדי לטלפון הזה. אפשר לנסות ממחשב, או "להוריד את כל התיק" בלשונית המסמכים (לא מוצפן).') + '</p>');
       });
-    }, { ok: 'לשמור קובץ', intro: '<p class="tr-mute">בלי הסיסמה אי אפשר לפתוח את הקובץ. שומרים אותו במקום בטוח.</p>' });
-  };
+    }, { ok: 'לשמור קובץ', intro: '<p class="tr-mute">בלי הסיסמה אי אפשר לפתוח את הקובץ. שומרים אותו במקום בטוח.</p>' + (size > DB.BACKUP_BIG ? '<p class="tr-warn">הקבצים בתיק שוקלים ' + mb + 'MB. בטלפון הגיבוי עלול להיכשל. אם הדף נסגר או שלא ירד קובץ – אין גיבוי: לנסות ממחשב, או "להוריד את כל התיק" בלשונית המסמכים (לא מוצפן).</p>' : '') });
+  }
+  function restoreError(e) { return e && e.message === 'newer' ? 'הגיבוי נשמר בגרסה חדשה יותר – לרענן את הדף ולנסות שוב.' : 'הסיסמה לא מתאימה, או שזה לא קובץ גיבוי של התיק.'; }
   acts.restore = function (_, el) {
     var f = el.files && el.files[0];
     if (!f) return;
@@ -182,14 +235,14 @@
         err.textContent = 'פותח…';
         DB.importBackup(str, o.pass).then(function (s) {
           C.closeSheet(); TR.setState(s); C.save('התיק שוחזר ✓'); C.used('restore');
-        }, function () { err.textContent = 'הסיסמה לא מתאימה, או שזה לא קובץ גיבוי של התיק.'; });
+        }, function (e) { err.textContent = restoreError(e); });
         return false;
-      }, { ok: 'לשחזר', intro: '<p class="tr-warn">השחזור מחליף את מה שיש עכשיו בתיק.</p>' });
+      }, { ok: 'לשחזר', intro: '<p class="tr-warn">השחזור מחליף את מה שיש עכשיו בתיק. מסמכים שמחכים לאישור נשארים.</p>' });
     });
   };
   acts.wipe = function () {
     if (S().demo) { C.toast('זו דוגמה – אין מה למחוק.'); return; }
-    if (window.confirm('למחוק את כל התיק הרפואי מהטלפון הזה? אי אפשר לבטל.') && window.confirm('בטוח? מומלץ לגבות קודם.')) DB.wipe().then(function () { put('tr-backup', ''); put('tr-pin', ''); location.reload(); });
+    if (window.confirm('למחוק את כל התיק הרפואי מהטלפון הזה? אי אפשר לבטל.') && window.confirm('בטוח? מומלץ לגבות קודם.')) DB.wipe().then(function () { put('tr-backup', ''); put('tr-pin', ''); put('tr-wipe-at', ''); location.reload(); });
   };
 
   var boot = TR.afterBoot;

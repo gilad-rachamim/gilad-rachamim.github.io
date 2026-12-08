@@ -50,6 +50,8 @@ SITES = {
         "name": "הכלים של גילעד רחמים", "brand": "מיזם הכלים של גילעד רחמים", "short": "הכלים", "home": "/kelim/", "theme": "#ffffff",
         "og": "og-kelim.jpg?v=4", "icon": "kelim",
         "desc": "כלים פשוטים, בחינם, לכל מי שצריך הנגשה",
+        # התיק הרפואי: מסך הבית ו"קשה לי עכשיו" חייבים לעבוד גם בלי אינטרנט
+        "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/tik-refui-bayit.js", "/assets/tik-refui-bayit.css", "/assets/tik-refui-sidur.js", "/assets/tik-refui-zip.js", "/assets/tik-refui-megamot.js", "/assets/tik-refui-tizkorot.js", "/assets/tik-refui-merkaz.js", "/assets/tik-refui-maakavim.js", "/assets/tik-refui-melave.js"],
         "nav": [("tchumim", "/kelim/#tchumim", "התחומים"), ("tamlul", "/kelim/tamlul/", "תמלול"),
                 ("kodesh", "/kodesh/", "כלי קודש"), ("rotzim", "/kelim/bakasha/", "רוצים כלי?"),
                 ("litmoch", "/kelim/#litmoch", "לתמוך"), ("mi", "/kelim/#mi", "מי אני")],
@@ -69,7 +71,7 @@ SITES = {
         "og": "og-nefesh.jpg", "icon": "nefesh",
         "desc": "כלים שקטים לימים קשים: להלומי קרב, לחרדה, ולמשפחה שסביבם. בחינם.",
         "css": ["/assets/nefesh.css"], "js": ["/assets/nefesh.js"],
-        "precache": ["/assets/rega-core.js"],  # נטען רק בדפים שצריכים אותו, אבל חייב לעבוד גם בלי אינטרנט
+        "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/neshima.js", "/assets/hetkef.js", "/assets/raash.js"],  # נטען רק בדפים שצריכים אותו, אבל חייב לעבוד גם בלי אינטרנט
         "nav": [("rega", "/nefesh/rega/", "רגע קשה"), ("hayom", "/nefesh/hayom/", "הדבר החשוב"),
                 ("koach", "/nefesh/koach/", "מד כוח"), ("yoman", "/nefesh/yoman/", "יומן קול"),
                 ("mishpacha", "/nefesh/mishpacha/", "למשפחה"), ("kelim", "/nefesh/#kelim", "כל הכלים")],
@@ -977,7 +979,7 @@ def demo_block(meta, url):
     # "replace_demo" ב-madrichim.json: מדריך היוטיוב מחליף את סרטון ההדגמה הישן בדף הכלי; הפרוספקט לשיתוף נשאר
     mdr = MADRICHIM.get(tool) or {}
     old = not (mdr.get("replace_demo") and mdr.get("youtube") and not meta.get("lang") and BASE + mdr.get("page", "") == url)
-    old = old and (bool(meta.get("lang")) or url.replace(BASE, "") not in VIDEOS_BY_PAGE)  # סרטון יוטיוב חדש בדף מחליף את ההדגמה הישנה
+    old = old and (bool(meta.get("lang")) or url.replace(BASE, "") not in VIDEOS_BY_PAGE or url.replace(BASE, "") == "/kelim/shir/karaoke/")  # סרטון יוטיוב חדש בדף מחליף את ההדגמה הישנה
     old = old and url.replace(BASE, "") not in NO_DEMO_VIDEO  # בדף יש כבר סרטון ידני אחר – בלי כפילות (1.12.2026)
     video = (
         f'<video class="dv-video{' dv-wide' if wide else ''}" controls playsinline preload="none" poster="{poster}" width="{1280 if wide else 720}" height="{720 if wide else 1280}" aria-label="{html_lib.escape(spec.get("description", name))}" data-dv-play="{tool}">'
@@ -1055,6 +1057,18 @@ def _related_index():
         for i, (u, _) in enumerate(rows):
             idx[u] = [rows[(i + k) % n] for k in range(1, min(RELATED_N, n - 1) + 1)]
     return idx
+
+# כלים אחים של התיק הרפואי: שורה אחת עם קישור חזרה אליו (בדפים שעוד אין בהם קישור)
+TIK_SIBLINGS = {"/kelim/briut/tizkorot/", "/kelim/machshev/tizkoret/", "/nefesh/koach/", "/nefesh/mishpacha/",
+                "/kelim/shikum/vaada/", "/kelim/shikum/tik/", "/kelim/shikum/yoman/", "/kelim/shikum/shaot/"}
+
+
+def tik_line(url):
+    if url.replace(BASE, "") not in TIK_SIBLINGS:
+        return ""
+    return ('<p style="max-width:46rem;margin:1.5rem auto 0;padding:0 1.1rem">הכול במקום אחד: '
+            '<a href="/kelim/briut/tik-refui/">התיק הרפואי שלי</a></p>')
+
 
 def related_block(meta, url):
     global _RELATED
@@ -1137,7 +1151,7 @@ def video_block(meta, url, content, shown):
     if not vids or meta.get("lang"):
         return content.replace("<!--video-->", ""), "", ""
     e = html_lib.escape
-    shown = set(shown) | set(re.findall(r'data-id="([\w-]{11})"', content))
+    shown = set(shown) | set(re.findall(r'data-(?:id|yt)="([\w-]{11})"', content))
     ld, body = "", ""
     if path == KURS_PAGE:
         lessons = sorted((v for v in vids if v.get("lesson")), key=lambda v: v["lesson"])
@@ -1249,7 +1263,7 @@ def madrich_hub(content):
         cards = ""
         for v in vids:
             target = v["pages"][0] + ("#madrich" if v["id"] in guided else f'#v-{v["id"]}')
-            if v["id"] in ("GUSwhYtTUSQ", "noNvRiM8MFk"):  # בלוק ידני בדף, בלי עוגן
+            if v["id"] in ("GUSwhYtTUSQ", "noNvRiM8MFk", "d2bkUdY48pE"):  # בלוק ידני בדף, בלי עוגן
                 target = v["pages"][0]
             n += 1
             cards += (f'<li><a class="mdr-card" href="{target}"><span class="mdr-card-img"><img src="{yt_thumb(v["id"], "mqdefault")}" alt="תמונה מתוך הסרטון: {e(v["title"])}" width="320" height="180" loading="{"eager" if n < 3 else "lazy"}" decoding="async">'
@@ -1658,7 +1672,7 @@ for path in sorted(SRC.rglob("*.html")):
     content, mdr_list = madrich_hub(content)
     content, yv_ld, yv_head = (video_block(meta, url, content, [MADRICHIM[meta["tool"]]["youtube"]] if mdr_blk else []) if site or "<!--video-->" in content
                                 else (content.replace("<!--video-->", ""), "", ""))
-    content += "" if meta.get("guest") else related_block(meta, url)
+    content += "" if meta.get("guest") else tik_line(url) + related_block(meta, url)
     og_own = "og/" + url_path.strip("/").replace("/", "-") + ".jpg"
     og_default = og_own + "?v=4" if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
     # דפי המתנה (29.11.2026): הקישור נשלח בווטסאפ, ולכן צריך תמונת שיתוף של מיזם הכלים (חוץ מדפי המוהל)
@@ -1690,7 +1704,7 @@ for path in sorted(SRC.rglob("*.html")):
         "migrate": MIGRATE,
         "og_title": og_t,
         "og_image": og_versioned(meta.get("og_image", og_default)),
-        "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
+        "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else '<meta name="robots" content="max-image-preview:large">',
         "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
         "body_class": (meta.get("body_class", "") + (" is-hub" if seo_is_hub(url_path) else "")).strip(),
         "sprite": SPRITE,
@@ -1869,6 +1883,7 @@ print("video-sitemap:", len(_vsm) - 3, "pages")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /mohel/todah/\nDisallow: /kelim/apps/*.apk\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/video-sitemap.xml\n", encoding="utf-8", newline="\n")
 print("sitemap:", len(pages), "pages")
 autolink.report(set(INDEX))
+import llms_txt; llms_txt.write(ROOT, BASE, catalog()[0]["topics"], catalog()[1], tool_count())  # /llms.txt: tools/llms_txt.py
 # ---------- אינדקס חיפוש לכל האתר (assets/search-index.json) – נוצר בכל build, נטען בחיפוש שבראש כל דף ----------
 def write_search_index():
     out = []

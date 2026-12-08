@@ -101,3 +101,22 @@ label.gm-snd{display:inline-flex;align-items:center;gap:4px}
 .gm-line .gm-tk.ok{background:#d1fae5;border-color:#047857}
 .gm-line .gm-tk.bad{background:#fee2e2;border-color:#b91c1c}
 @media print{body.gm-print *{visibility:hidden}body.gm-print .gm-abc,body.gm-print .gm-abc *{visibility:visible}body.gm-print .gm-abc{position:absolute;top:0;right:0;left:0;grid-template-columns:repeat(6,1fr)}}
+/* הסבר מילה בתוך משפט והרכבת משפט */
+.gm-wc{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0 0;text-align:right;font-weight:400;direction:rtl}
+.gm-wc .hd{font-size:1.1em}.gm-wc .hd b{font-size:1.2em;color:#9a4b00}
+.gm-wc .tip{margin-top:4px}
+.gm-wc .sub{font-weight:800;margin-top:8px}
+.gm-wc .sense{font-weight:800;margin-top:8px;color:#14532d}
+.gm-wc.other{border-style:dashed}
+.gm-sn{background:var(--soft);border-radius:10px;padding:6px 10px;margin-top:4px;text-align:right;font-weight:400;direction:rtl}
+.gm-sn span{display:block}
+.gm-sn .mn{color:#5b4a2a;font-size:.95em;margin-top:2px}
+.gm-pick{font-weight:400;margin:8px 0 0}
+.gm-ans,.gm-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl}
+.gm-ans{min-height:68px;border:2px dashed #e7c783;border-radius:14px;padding:8px;margin:8px 0 12px;align-items:center}
+.gm-ans.ok{border:2px solid var(--g);background:#e9fbee}
+.gm-ans.bad{border:2px solid var(--r);background:#fff0f0}
+.gm-chip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-size:1.15em;font-weight:700;min-height:46px;cursor:pointer;color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.gm-chip.used{visibility:hidden}
+.gm-ans .gm-chip:disabled{opacity:1;color:var(--ink)}
+

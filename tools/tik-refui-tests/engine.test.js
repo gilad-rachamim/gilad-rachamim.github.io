@@ -134,7 +134,7 @@ main().catch((e) => { console.error(e); process.exit(1); });
   assert.ok(!/DTSTART:\d{8}T\d{6}Z/.test(flat), 'זמן מקומי');
 
   const quiet = unfold(M.medsIcs([med], opts({ noName: true })).text);
-  assert.ok(!quiet.includes('שם ארוך') && !quiet.includes('30 מ') && quiet.includes('SUMMARY:לקחת: תרופה'));
+  assert.ok(!quiet.includes('שם ארוך') && !quiet.includes('30 מ') && quiet.includes('SUMMARY:תזכורת אישית'));
 
   const weekly = M.medsIcs([{ id: 'w', name: 'x', times: ['09:00'], days: [3, 5] }], opts()).text;
   assert.ok(weekly.includes('RRULE:FREQ=WEEKLY;BYDAY=WE,FR') && weekly.includes('DTSTART:20261209T090000'), 'מתחילים ביום מתאים');

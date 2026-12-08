@@ -115,20 +115,59 @@
   function mcq(q, correct, wrongs, extra) { var o = GM.shuffle([correct].concat(wrongs)); var r = { t: 'mcq', q: q, opts: o, a: o.indexOf(correct) }; for (var k in extra) r[k] = extra[k]; return r; }
   function blank(ex, w) { var parts = ex.split(' '), wt = w.split(' '); for (var i = 0; i <= parts.length - wt.length; i++) { if (parts.slice(i, i + wt.length).join(' ') === w) { parts.splice(i, wt.length, '_____'); return parts.join(' '); } } return null; }
   var G = GM.G;
+  GM.X = { tips: {}, uses: {}, avoid: {}, build: [] };
+  GM.loadX = function () { return GM.load('milim-extra').then(function (x) { GM.X = x; return x; }, function () { return GM.X; }); };
+  function meanings(w) { var u = GM.X.uses[w.w]; return [w.he].concat(GM.X.avoid[w.w] || [], u ? u.list.map(function (x) { return x.he; }) : []); }
+  function clash(a, b) { var m = meanings(b); return meanings(a).some(function (x) { return m.indexOf(x) >= 0; }); }
   G.word = function (w, pool, type) {
-    var hes = pool.filter(function (x) { return x.he !== w.he && x.w !== w.w; }), src = { sh: w.sh, ref: w.src, ex: w.ex }, key = 'w:' + w.w, why = w.w + ' = ' + w.he + (w.note ? ' (' + w.note + ')' : '');
-    var heW = pick(Array.from(new Set(hes.map(function (x) { return x.he; }))), 3, [w.he]), arW = pick(hes.map(function (x) { return x.w; }), 3, [w.w]);
-    var from = w.track ? 'מדברי הראשונים' : 'מהגמרא';
-    if (type === 'h2a') return mcq((w.track ? 'איזו מילה של הראשונים פירושה: ' : 'איך אומרים בארמית: ') + w.he + '?', w.w, arW, { key: key, why: why, src: src, big: w.he });
-    if (type === 'ctx') return mcq('מה פירוש המילה "' + w.w + '" במשפט הזה ' + from + '?', w.he, heW, { key: key, why: why, src: src, ex: w.ex, exmark: w.w });
-    if (type === 'cloze') { var b = blank(w.ex, w.w); if (b) return mcq('איזו מילה חסרה במשפט ' + from + '?', w.w, arW, { key: key, why: why + ' – במשפט: ' + w.ex, src: src, ex: b }); }
-    return mcq('מה פירוש המילה?', w.he, heW, { key: key, why: why, src: src, w: w.w });
+    var hes = pool.filter(function (x) { return x.he !== w.he && x.w !== w.w && !clash(w, x); }), src = { sh: w.sh, ref: w.src, ex: w.ex }, key = 'w:' + w.w, why = w.w + ' = ' + w.he + (w.note ? ' (' + w.note + ')' : '');
+    var heW = pick(Array.from(new Set(hes.map(function (x) { return x.he; }))), 3, meanings(w)), arW = pick(hes.map(function (x) { return x.w; }), 3, [w.w]);
+    var from = w.track ? 'מדברי הראשונים' : 'מהגמרא', more = { key: key, why: why, src: src, word: w, pool: pool };
+    function q(text, correct, wrongs, extra) { for (var k in more) if (!(k in extra)) extra[k] = more[k]; return mcq(text, correct, wrongs, extra); }
+    if (type === 'h2a') return q((w.track ? 'איזו מילה של הראשונים פירושה: ' : 'איך אומרים בארמית: ') + w.he + '?', w.w, arW, { big: w.he, ar: 1 });
+    if (type === 'ctx') {
+      var u = !w.track && GM.X.uses[w.w];
+      if (u) {
+        var x = u.list[Math.floor(Math.random() * u.list.length)];
+        var other = pick(u.list.map(function (y) { return y.he; }), 1, [x.he]);
+        var rest = pick(Array.from(new Set(hes.map(function (y) { return y.he; }))), 3 - other.length, meanings(w));
+        return q('למילה "' + w.w + '" יש כמה שימושים. מה פירושה במשפט הזה?', x.he, other.concat(rest), { ex: x.ex, exmark: x.mark, use: x, why: w.w + ' כאן = ' + x.he, src: { sh: x.sh, ref: x.ref } });
+      }
+      return q('מה פירוש המילה "' + w.w + '" במשפט הזה ' + from + '?', w.he, heW, { ex: w.ex, exmark: w.w });
+    }
+    if (type === 'cloze') { var b = blank(w.ex, w.w); if (b) return q('איזו מילה חסרה במשפט ' + from + '?', w.w, arW, { ex: b, ar: 1 }); }
+    return q('מה פירוש המילה?', w.he, heW, { w: w.w });
   };
-  G.wordPairs = function (ws) { return { t: 'pairs', q: ws[0].track ? 'חברו כל מילה לפירוש שלה' : 'חברו כל מילה בארמית לפירוש שלה', pairs: ws.map(function (w) { return [w.w, w.he]; }), keys: ws.map(function (w) { return 'w:' + w.w; }), why: ws.map(function (w) { return w.w + ' = ' + w.he; }).join(' · '), src: { sh: ws[0].sh, ref: ws[0].src } }; };
+  /* ---------- הסבר: המילה בתוך משפט, שימושים נוספים, ומה שנבחר בטעות ---------- */
+  function marked(ex, m) { var h = ' ' + GM.esc(ex) + ' ', k = m && GM.esc(m); return (k ? h.replace(' ' + k + ' ', ' <b class="gm-kw">' + k + '</b> ') : h).trim(); }
+  function link(sh, ref) { return '<a href="' + GM.sefaria(ref) + '" target="_blank" rel="noopener">' + GM.esc(sh) + '</a>'; }
+  function sent(ex, m, sh, ref, mean) { return '<div class="gm-sn"><span lang="arc">' + marked(ex, m) + '</span>' + (mean ? '<span class="mn">' + GM.esc(mean) + '</span>' : '') + '<small>' + link(sh, ref) + '</small></div>'; }
+  GM.wordCard = function (w) {
+    var u = !w.track && GM.X.uses[w.w], tip = !w.track && ((u && u.tip) || GM.X.tips[w.w]);
+    var h = '<div class="gm-wc"><div class="hd"><b lang="arc">' + GM.esc(w.w) + '</b> ' + (u ? '– מילה עם כמה שימושים' : '= ' + GM.esc(w.he) + (w.note ? ' (' + GM.esc(w.note) + ')' : '')) + '</div>';
+    if (tip) h += '<div class="tip">💡 ' + GM.esc(tip) + '</div>';
+    if (u) h += '<div class="sub">כך המילה עובדת בכל משפט:</div>' + u.list.map(function (x, j) { return (j && u.list[j - 1].he === x.he ? '' : '<div class="sense">' + GM.esc(x.he) + '</div>') + sent(x.ex, x.mark, x.sh, x.ref, x.mean); }).join('');
+    else h += sent(w.ex, w.w, w.sh, w.src);
+    return h + '</div>';
+  };
+  function chosenCard(q, chosen) {
+    var w = q.word, u = !w.track && GM.X.uses[w.w];
+    if (q.use && u && u.list.some(function (x) { return x.he === chosen; })) return '<p class="gm-pick">בחרתם "' + GM.esc(chosen) + '". זה באמת אחד השימושים של "' + GM.esc(w.w) + '", אבל לא במשפט הזה.</p>';
+    var o = q.pool.filter(function (x) { return q.ar ? x.w === chosen : x.he === chosen; })[0];
+    if (!o || o.w === w.w) return '<p class="gm-pick">בחרתם "' + GM.esc(chosen) + '".</p>';
+    var tip = !o.track && GM.X.tips[o.w];
+    return '<div class="gm-wc other"><div class="sub">' + (q.ar ? 'ומה שבחרתם:' : 'את "' + GM.esc(chosen) + '" אומרים כך:') + '</div><div class="hd"><b lang="arc">' + GM.esc(o.w) + '</b> = ' + GM.esc(o.he) + '</div>' + (tip ? '<div class="tip">💡 ' + GM.esc(tip) + '</div>' : '') + sent(o.ex, o.w, o.sh, o.src) + '</div>';
+  }
+  G.build = function (level, n) {
+    var all = GM.X.build || [], l = all.filter(function (b) { return !level || b.level === level; });
+    if (l.length < n) l = all;
+    return GM.shuffle(l).slice(0, n).map(function (b) { return { t: 'build', q: 'הרכיבו את המשפט בארמית: לוחצים על המילים לפי הסדר', s: b.s, mean: b.mean, src: { sh: b.sh, ref: b.ref } }; });
+  };
+  G.wordPairs = function (ws) { return { t: 'pairs', q: ws[0].track ? 'חברו כל מילה לפירוש שלה' : 'חברו כל מילה בארמית לפירוש שלה', words: ws, pairs: ws.map(function (w) { return [w.w, w.he]; }), keys: ws.map(function (w) { return 'w:' + w.w; }), why: ws.map(function (w) { return w.w + ' = ' + w.he; }).join(' · '), src: { sh: ws[0].sh, ref: ws[0].src } }; };
   G.words = function (list, pool, n) {
     var types = ['a2h', 'cloze', 'h2a', 'ctx'], qs = [], i = 0;
     GM.shuffle(list).slice(0, n).forEach(function (w) { qs.push(G.word(w, pool, types[i++ % types.length])); });
-    if (list.length >= 4 && n >= 5) { var four = GM.shuffle(list).slice(0, 4); var seen = {}; if (four.every(function (w) { if (seen[w.he]) return false; seen[w.he] = 1; return true; })) qs.splice(Math.min(3, qs.length), 0, G.wordPairs(four)); }
+    if (list.length >= 4 && n >= 5) { var four = GM.shuffle(list).slice(0, 4); if (four.every(function (w, i) { return four.slice(0, i).every(function (v) { return v.he !== w.he && !clash(v, w); }); })) qs.splice(Math.min(3, qs.length), 0, G.wordPairs(four)); }
     return qs;
   };
   function signOf(p) { var m = [['סימן שאלה', '?'], ['סימן קריאה', '!'], ['נקודתיים', ':'], ['נקודה', '.'], ['פסיק', ',']], best = null, bi = 1e9; m.forEach(function (x) { var i = p.indexOf(x[0]); if (i >= 0 && i < bi) { bi = i; best = x; } }); return best; }
@@ -161,26 +200,49 @@
     function show() {
       GM._qi = i; if (i >= tot) return fin(false); var q = qs[i]; box.innerHTML = head() + '<div class="gm-card" id="gm-qc"></div>'; var c = GM.$('#gm-qc', box); try { var rb = box.getBoundingClientRect(); if (rb.top < 0) window.scrollTo(0, window.scrollY + rb.top - 8); } catch (e) {}
       if (q.t === 'pairs') return pairs(q, c);
+      if (q.t === 'build') return build(q, c);
       var h = '<div class="gm-q">' + GM.esc(q.q) + '</div>'; if (q.w) h += '<div class="gm-w" lang="arc">' + GM.esc(q.w) + '</div>'; if (q.big) h += '<div class="gm-w" style="color:#1f2937">' + GM.esc(q.big) + '</div>';
-      if (q.ex) { var ex = GM.esc(q.ex); if (q.exmark) ex = ex.replace(GM.esc(q.exmark), '<b class="gm-kw">' + GM.esc(q.exmark) + '</b>'); h += '<div class="gm-ex" lang="arc">' + ex + '</div>'; }
+      if (q.ex) { var ex = GM.esc(q.ex); if (q.exmark) ex = ex.replace(GM.esc(q.exmark), '<b class="gm-kw">' + GM.esc(q.exmark) + '</b>'); h += '<div class="gm-ex" lang="arc">' + (q.exmark ? marked(q.ex, q.exmark) : ex) + '</div>'; }
       h += '<div class="gm-opts" role="group" aria-label="תשובות">' + q.opts.map(function (t, k) { return '<button type="button" class="gm-opt" data-k="' + k + '">' + GM.esc(t) + '</button>'; }).join('') + '</div><div class="gm-fb" role="status" aria-live="polite"></div><div class="gm-row"><button type="button" class="gm-btn g" id="gm-nx" hidden>המשך ←</button></div>';
       c.innerHTML = h; var done = false;
       Array.prototype.forEach.call(c.querySelectorAll('.gm-opt'), function (b) {
         b.onclick = function () {
           if (done) return; done = true; var k = +b.getAttribute('data-k'), good = k === q.a, fb = GM.$('.gm-fb', c);
           Array.prototype.forEach.call(c.querySelectorAll('.gm-opt'), function (x, j) { x.disabled = true; if (j === q.a) x.classList.add('ok'); });
-          if (good) { ok++; var g = o.xpPer || 10; xp += g; b.classList.add('ok'); fb.className = 'gm-fb ok'; fb.innerHTML = '✅ נכון! +' + g + ' נקודות<br>' + GM.esc(q.why || '') + '<br>' + srcLine(q); GM.snd('ok'); GM.addXp(g, o.tool, b); }
-          else { bad++; hearts--; b.classList.add('bad'); c.classList.add('gm-shake'); fb.className = 'gm-fb bad'; fb.innerHTML = '❌ לא בדיוק. ' + GM.esc(q.why || '') + '<br>' + srcLine(q); GM.snd('bad'); }
+          if (good) { ok++; var g = o.xpPer || 10; xp += g; b.classList.add('ok'); fb.className = 'gm-fb ok'; fb.innerHTML = '✅ נכון! +' + g + ' נקודות<br>' + (q.word && !q.word.track && GM.X.uses[q.word.w] ? GM.wordCard(q.word) : GM.esc(q.why || '') + '<br>' + srcLine(q)); GM.snd('ok'); GM.addXp(g, o.tool, b); }
+          else { bad++; hearts--; b.classList.add('bad'); c.classList.add('gm-shake'); fb.className = 'gm-fb bad'; fb.innerHTML = q.word ? '❌ לא בדיוק. ' + (q.use ? 'במשפט הזה: ' + GM.esc(q.use.he) + '. ' + GM.esc(q.use.mean || '') : 'ככה זה עובד:') + GM.wordCard(q.word) + chosenCard(q, q.opts[k]) : '❌ לא בדיוק. ' + GM.esc(q.why || '') + '<br>' + srcLine(q); GM.snd('bad'); }
           if (q.key) GM.srsMark(q.key, good); if (o.onAnswer) o.onAnswer(q, good);
           var nx = GM.$('#gm-nx', c); nx.hidden = false; try { nx.focus({ preventScroll: true }); } catch (e) { nx.focus(); } nx.onclick = function () { i++; if (hearts <= 0) return fin(true); show(); };
         };
       });
     }
+    function build(q, c) {
+      var toks = q.s.split(' '), bank = GM.shuffle(toks.map(function (t, k) { return { t: t, k: k }; })), put = [], done = false;
+      for (var n = 0; n < 6 && bank.map(function (x) { return x.t; }).join(' ') === q.s; n++) bank = GM.shuffle(bank);
+      c.innerHTML = '<div class="gm-q">' + GM.esc(q.q) + '</div><div class="gm-ex">' + GM.esc(q.mean) + '</div><div class="gm-ans" id="gm-ans" lang="arc" aria-label="המשפט שהרכבתם" aria-live="polite"></div><div class="gm-bank" id="gm-bank" lang="arc" role="group" aria-label="מילים לבחירה"></div><div class="gm-fb" role="status" aria-live="polite"></div><div class="gm-row"><button type="button" class="gm-btn" id="gm-chk" disabled>לבדוק</button><button type="button" class="gm-btn g" id="gm-nx" hidden>המשך ←</button></div>';
+      var ans = GM.$('#gm-ans', c), bk = GM.$('#gm-bank', c), chk = GM.$('#gm-chk', c);
+      function chip(x, fn, used) { var b = GM.el('button', 'gm-chip' + (used ? ' used' : ''), GM.esc(x.t)); b.type = 'button'; b.disabled = !!used || done; b.onclick = fn; return b; }
+      function draw() {
+        ans.innerHTML = ''; bk.innerHTML = '';
+        put.forEach(function (x, j) { ans.appendChild(chip(x, function () { if (done) return; put.splice(j, 1); GM.snd('tap'); draw(); })); });
+        bank.forEach(function (x) { bk.appendChild(chip(x, function () { if (done) return; put.push(x); GM.snd('tap'); draw(); }, put.indexOf(x) >= 0)); });
+        chk.disabled = put.length !== toks.length;
+      }
+      draw();
+      chk.onclick = function () {
+        done = true; chk.hidden = true; var good = put.map(function (x) { return x.t; }).join(' ') === q.s, fb = GM.$('.gm-fb', c); draw();
+        var full = sent(q.s, null, q.src.sh, q.src.ref, q.mean);
+        if (good) { ok++; var g = o.xpPer || 10; xp += g; fb.className = 'gm-fb ok'; fb.innerHTML = '✅ נכון! +' + g + ' נקודות' + full; ans.classList.add('ok'); GM.snd('ok'); GM.addXp(g, o.tool, ans); }
+        else { bad++; hearts--; fb.className = 'gm-fb bad'; fb.innerHTML = '❌ לא בדיוק. כך כתוב בגמרא:' + full; ans.classList.add('bad'); c.classList.add('gm-shake'); GM.snd('bad'); }
+        if (o.onAnswer) o.onAnswer(q, good);
+        var nx = GM.$('#gm-nx', c); nx.hidden = false; try { nx.focus({ preventScroll: true }); } catch (e) {} nx.onclick = function () { i++; if (hearts <= 0) return fin(true); show(); };
+      };
+    }
     function pairs(q, c) {
       var L = GM.shuffle(q.pairs.map(function (p, k) { return [p[0], k]; })), R = GM.shuffle(q.pairs.map(function (p, k) { return [p[1], k]; })), sel = null, left = q.pairs.length, mist = 0;
       c.innerHTML = '<div class="gm-q">' + GM.esc(q.q) + '</div><div class="gm-opts" id="gm-pr"></div><div class="gm-fb" role="status" aria-live="polite"></div><div class="gm-row"><button type="button" class="gm-btn g" id="gm-nx" hidden>המשך ←</button></div>';
       var gr = GM.$('#gm-pr', c); var col1 = GM.el('div'), col2 = GM.el('div'); col1.style.cssText = col2.style.cssText = 'display:grid;gap:8px'; gr.appendChild(col1); gr.appendChild(col2);
-      function mk(arr, col, side) { arr.forEach(function (x) { var b = GM.el('button', 'gm-opt', GM.esc(x[0])); b.type = 'button'; b.setAttribute('data-k', x[1]); b.setAttribute('data-s', side); if (side === 'l') b.lang = 'arc'; col.appendChild(b); b.onclick = function () { if (b.classList.contains('ok')) return; GM.snd('tap'); if (side === 'l') { Array.prototype.forEach.call(col1.children, function (z) { z.style.outline = ''; }); sel = b; b.style.outline = '3px solid #1ea7fd'; return; } if (!sel) return; if (sel.getAttribute('data-k') === b.getAttribute('data-k')) { sel.classList.add('ok'); b.classList.add('ok'); sel.style.outline = ''; sel = null; left--; GM.snd('ok'); GM.addXp(3, o.tool, b); xp += 3; if (!left) { done(); } } else { b.classList.add('bad'); sel.style.outline = ''; sel = null; mist++; hearts--; GM.snd('bad'); setTimeout(function () { b.classList.remove('bad'); }, 500); if (hearts <= 0) { i = tot; fin(true); } } }; }); }
+      function mk(arr, col, side) { arr.forEach(function (x) { var b = GM.el('button', 'gm-opt', GM.esc(x[0])); b.type = 'button'; b.setAttribute('data-k', x[1]); b.setAttribute('data-s', side); if (side === 'l') b.lang = 'arc'; col.appendChild(b); b.onclick = function () { if (b.classList.contains('ok')) return; GM.snd('tap'); if (side === 'l') { Array.prototype.forEach.call(col1.children, function (z) { z.style.outline = ''; }); sel = b; b.style.outline = '3px solid #1ea7fd'; return; } if (!sel) return; if (sel.getAttribute('data-k') === b.getAttribute('data-k')) { sel.classList.add('ok'); b.classList.add('ok'); sel.style.outline = ''; sel = null; left--; GM.snd('ok'); GM.addXp(3, o.tool, b); xp += 3; if (!left) { done(); } } else { b.classList.add('bad'); var wr = q.words && q.words[+sel.getAttribute('data-k')]; if (wr) { var pf = GM.$('.gm-fb', c); pf.className = 'gm-fb bad'; pf.innerHTML = '❌ לא בדיוק. ככה זה עובד:' + GM.wordCard(wr); } sel.style.outline = ''; sel = null; mist++; hearts--; GM.snd('bad'); setTimeout(function () { b.classList.remove('bad'); }, 500); if (hearts <= 0) { i = tot; fin(true); } } }; }); }
       mk(L, col1, 'l'); mk(R, col2, 'r');
       function done() { if (mist === 0) ok++; else bad++; q.keys.forEach(function (k) { GM.srsMark(k, mist === 0); }); var fb = GM.$('.gm-fb', c); fb.className = 'gm-fb ok'; fb.innerHTML = '✅ כל הזוגות נכונים. ' + GM.esc(q.why) + '<br>' + srcLine(q); var nx = GM.$('#gm-nx', c); nx.hidden = false; nx.onclick = function () { i++; show(); }; }
     }
@@ -203,7 +265,7 @@
   /* ---------- מבחן, תעודה ופרס ---------- */
   GM.STAGES = [{ k: 1, n: 'מתחיל', w: [1, 4], t: 25, m: [0, 5] }, { k: 2, n: 'מתקדם', w: [5, 7], t: 73, m: [5, 10] }, { k: 3, n: 'בקיא', w: [8, 10], t: 73, m: [10, 15] }];
   GM.exam = function (box, st, back) {
-    Promise.all([GM.load('milim'), GM.load('munachim'), GM.load('mivne')]).then(function (d) {
+    Promise.all([GM.load('milim'), GM.load('munachim'), GM.load('mivne'), GM.loadX()]).then(function (d) {
       var W = d[0], T = d[1], M = d[2], wl = W.filter(function (w) { return w.level >= st.w[0] && w.level <= st.w[1]; }), tl = T.slice(0, st.t), qs = [];
       qs = qs.concat(G.words(wl, W, 9)).concat(G.terms(tl, T, 6));
       GM.shuffle(M.slice(st.m[0], st.m[1])).forEach(function (sg) { if (qs.length < 20) { var u = sg.units[Math.floor(Math.random() * sg.units.length)]; qs.push(G.role(sg, u)); } });

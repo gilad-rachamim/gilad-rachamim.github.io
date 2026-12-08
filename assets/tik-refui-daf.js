@@ -19,7 +19,7 @@
   acts.pickdoc = function (_, el) { ui.doctorId = el.value; C.render(); };
   var noDoc = '<p class="tr-mute">קודם מוסיפים רופא בלשונית "הרופאים".</p>';
   function list(items) { return '<ul>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
-  function change(m) { return m.dir === 'few' ? M.ARROW.few : M.ARROW[m.dir] + (m.a !== null && m.b !== null ? ' (' + m.a + ' ← ' + m.b + ')' : ''); }
+  function change(m) { return M.changeText(m); }
 
   // ========== 6. הדף לפגישה (למטופל) ==========
   views.visit = function () {
@@ -108,10 +108,12 @@
   // ========== 7. הדף למטפל ==========
   function sheetHtml(x) {
     var h = '<div class="tr-doc"><header><h2>' + esc(x.name || 'מטופל/ת') + (x.age ? ' · גיל ' + esc(x.age) : '') + '</h2><p>' + M.he(x.date) + (x.since ? ' · מאז הביקור ב-' + M.he(x.since) : ' · חודש אחרון') + (x.doctor ? ' · אל ' + esc(x.doctor) : '') + (x.allergies ? ' · <b>אלרגיות: ' + esc(x.allergies) + '</b>' : '') + '</p></header>';
-    h += '<p class="tr-overall d-' + x.overall + '">מצב כללי לפי דיווח המטופל: <b>' + M.ARROW[x.overall] + '</b></p>';
+    h += '<p class="tr-overall">המדדים לפי דיווח המטופל: <b>' + M.tallyText(x.metrics) + '</b></p>';
+    var mk = (x.maakav || []).length ? '<section><h3>מעקבים אישיים (' + (x.since ? 'מאז הפגישה הקודמת' : '4 השבועות האחרונים') + ')</h3>' + list(x.maakav.map(function (r) { return '<b>' + esc(r[0]) + '</b>: ' + esc(r[1]); })) + '</section>' : '';
     if (x.top.length) h += '<section class="tr-top"><h3>מה חשוב לי להעלות</h3><ol>' + x.top.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></section>';
-    if (x.kind === 'talk') return h + talkSheet(x);
+    if (x.kind === 'talk') return h + mk + talkSheet(x);
     h += '<section><h3>מגמות (0–10)</h3>' + graphs(x) + (x.marks.length ? '<p class="tr-small">קו אנכי בגרף = שינוי תרופה: ' + x.marks.map(function (k) { return M.he(M.fromNum(x.from + k[0])) + ' ' + esc(k[1]); }).join(' · ') + '</p>' : '') + '</section>';
+    h += mk;
     h += '<section><h3>תרופות היום</h3>' + (x.meds.length ? '<ul>' + x.meds.map(function (m) {
       var bits = [m.help && 'דיווח: ' + m.help, m.side.length && 'תופעות: ' + m.side.join(', '), m.ch.length && m.ch.join('; '), m.taken && 'היענות: ' + m.taken, m.stop && 'הופסקה', !m.mine && m.by && 'רשם: ' + m.by].filter(Boolean);
       return '<li' + (m.mine ? ' class="mine"' : '') + '><b>' + esc(m.n) + '</b> ' + esc([m.d, m.w].filter(Boolean).join(', ')) + (bits.length ? ' <small>– ' + esc(bits.join(' · ')) + '</small>' : '') + '</li>';
@@ -134,10 +136,11 @@
     return h + '<p class="tr-small">' + esc(M.medNoteText(x.medNote)) + '</p>' + foot(x);
   }
   TR.shortText = function (x) {
-    var t = ['סיכום לפגישה – ' + (x.name || '') + ' · ' + M.he(x.date), 'מצב כללי: ' + M.ARROW[x.overall]];
+    var t = ['סיכום לפגישה – ' + (x.name || '') + ' · ' + M.he(x.date), 'המדדים: ' + M.tallyText(x.metrics)];
     if (x.top.length) t.push('', 'חשוב לי להעלות:', x.top.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n'));
     var ms = x.metrics.filter(function (m) { return m.dir !== 'few'; });
     if (ms.length) t.push('', ms.map(function (m) { return m.n + ': ' + change(m); }).join('\n'));
+    if ((x.maakav || []).length) t.push('', x.maakav.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n'));
     var meds = x.meds.filter(function (m) { return !m.stop; });
     if (x.kind === 'talk') {
       if (x.goals.length) t.push('', 'יעדים:', x.goals.map(function (g) { return g.n + ': ' + (M.GOAL[g.dir] || 'עוד לא סומן'); }).join('\n'));
@@ -160,12 +163,12 @@
   acts.room = function () { C.used('room'); C.sheet('לרופא', sheetHtml(M.summary(S(), ui.doctorId, C.today())), 'tr-full'); };
   acts.wa_short = function () { C.used('wa'); C.wa(TR.shortText(TR.x)); };
   acts.link = function () {
-    var x = M.summary(S(), ui.doctorId, C.today()), code = DB.code6();
+    var x = M.summary(S(), ui.doctorId, C.today()), code = DB.linkCode();
     DB.seal(x, code).then(function (blob) {
-      TR.link = PAGE + '#d=' + blob; TR.code = code;
+      TR.link = PAGE + '#d=' + blob; TR.code = DB.showCode(code);
       try { var sent = JSON.parse(localStorage.getItem('tr-sent') || '[]'); sent.unshift({ code: code, at: C.today(), doctorId: x.doctorId }); localStorage.setItem('tr-sent', JSON.stringify(sent.slice(0, 10))); } catch (e) {}
       C.used('link');
-      C.sheet('קישור מוצפן לרופא', '<p>הקוד לפתיחה: <b class="tr-code" dir="ltr">' + code + '</b></p><p class="tr-mute">את הקוד מוסרים לרופא בנפרד (בעל פה או בהודעה אחרת). רק התקציר שבדף נמצא בקישור, והוא לא נשמר באף שרת. מי שמחזיק גם את הקישור וגם את הקוד יכול לקרוא – שולחים רק למטפל.</p><div class="tr-row">' + btn('link_copy', 'להעתיק את הקישור', '', 'tr-main') + btn('link_wa', 'לשלוח בווטסאפ') + btn('code_copy', 'להעתיק את הקוד') + '</div>');
+      C.sheet('קישור מוצפן לרופא', '<p>הקוד לפתיחה: <b class="tr-code" dir="ltr">' + TR.code + '</b></p><p class="tr-mute">את הקוד מוסרים לרופא בנפרד (בעל פה, או בדרך אחרת מזו של הקישור). מי שמקבל את הקישור בלי הקוד לא יכול לקרוא – כל עוד הקוד לא נשלח באותה שיחה. רק התקציר שבדף נמצא בקישור, והוא לא נשמר באף שרת. מי שמחזיק גם את הקישור וגם את הקוד יכול לקרוא – שולחים רק למטפל.</p><div class="tr-row">' + btn('link_copy', 'להעתיק את הקישור', '', 'tr-main') + btn('link_wa', 'לשלוח בווטסאפ') + btn('code_copy', 'להעתיק את הקוד') + '</div>');
     }, function () { C.toast('הדפדפן הזה לא תומך בהצפנה. אפשר להדפיס או לשמור PDF.'); });
   };
   acts.link_copy = function () { C.copy(TR.link, 'הקישור הועתק'); };
@@ -178,7 +181,7 @@
     x = x && typeof x === 'object' ? x : {};
     var arr = function (v) { return Array.isArray(v) ? v : []; };
     if (x.k === 'r') { x.tasks = arr(x.tasks); return x; }
-    ['metrics', 'meds', 'top', 'events', 'marks', 'requests', 'questions', 'goals', 'practice'].forEach(function (k) { x[k] = arr(x[k]); });
+    ['metrics', 'meds', 'top', 'events', 'marks', 'requests', 'questions', 'goals', 'practice', 'maakav'].forEach(function (k) { x[k] = arr(x[k]); });
     x.metrics.forEach(function (m) { m.s = arr(m.s); });
     x.meds.forEach(function (m) { m.side = arr(m.side); m.ch = arr(m.ch); });
     x.events = x.events.map(arr);
@@ -188,13 +191,13 @@
     return x;
   }
   function askCode(blob, title, intro, done) {
-    C.form(title, [{ k: 'code', l: 'קוד בן 6 ספרות', t: 'text', req: true }], function (o) {
-      var box = document.querySelector('.tr-sheet .tr-err');
+    C.form(title, [{ k: 'code', l: 'הקוד לפתיחה', t: 'text', req: true }], function (o) {
+      var box = document.querySelector('.tr-sheet .tr-err'), code = DB.cleanCode(o.code);
       box.textContent = 'פותח…';
-      DB.unseal(blob, o.code.replace(/\D/g, '')).then(function (x) { C.closeSheet(); done(shape(M.clean(x)), o.code.replace(/\D/g, '')); }, function () { box.textContent = 'הקוד לא מתאים, או שהקישור נחתך.'; });
+      DB.unseal(blob, code).then(function (x) { C.closeSheet(); done(shape(M.clean(x)), code); }, function () { box.textContent = 'הקוד לא מתאים, או שהקישור נחתך.'; });
       return false;
     }, { ok: 'לפתוח', intro: '<p class="tr-mute">' + intro + '</p>' });
-    var inp = document.querySelector('.tr-sheet input'); inp.inputMode = 'numeric'; inp.dir = 'ltr'; inp.maxLength = 8; inp.autocomplete = 'off';
+    var inp = document.querySelector('.tr-sheet input'); inp.dir = 'ltr'; inp.maxLength = 20; inp.autocomplete = 'off'; inp.autocapitalize = 'characters'; inp.spellcheck = false;
   }
   function doctorView(x, code) {
     C.used('open_link');
@@ -242,9 +245,10 @@
   function handleHash() {
     var h = window.__trHash || '';
     window.__trHash = '';
-    var m = /^#([dr])=([A-Za-z0-9_-]+)/.exec(h);
+    var m = /^#([drm])=([A-Za-z0-9_-]+)/.exec(h);
     if (!m) return;
     if (m[1] === 'd') askCode(m[2], 'סיכום ממטופל', 'הסיכום מוצפן. את הקוד קיבלתם מהמטופל. שום דבר לא נשמר בשרת.', doctorView);
+    else if (m[1] === 'm') askCode(m[2], 'סיכום ששותף איתך', 'הסיכום מוצפן. את הקוד קיבלתם ממי ששלח. שום דבר לא נשמר.', function (x) { if (TR.showDigest) TR.showDigest(x); });
     else TR.whenUnlocked(function () { askCode(m[2], 'סיכום מהמטפל', 'זה אותו קוד שמסרתם כששלחתם את הקישור.', function (r) { patientReceive(r); }); });
   }
   window.addEventListener('tr-link', handleHash);

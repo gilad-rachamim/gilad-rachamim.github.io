@@ -64,7 +64,9 @@
     $('ul-tgsend').onclick = function () {
       var b = this; b.disabled = true; b.textContent = 'שולח…'; used('tg_send');
       fetch(HUB + '/kf/studio-send', { method: 'POST', headers: { 'Content-Type': 'audio/mpeg', 'X-Tg-Init': TGDATA, 'X-Song': encodeURIComponent(music && music.name || '') }, body: blob })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); b.textContent = '✓ נשלח לצ\'אט עם הבוט'; msg('השיר מחכה לכם בצ\'אט.'); })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); b.textContent = '✓ נשלח לצ\'אט עם הבוט'; msg('השיר מחכה לכם בצ\'אט.');
+          // נסגרים לבד, כדי שרואים מיד את השיר בצ'אט בלי ללחוץ על X
+          setTimeout(function () { var w = window.Telegram && window.Telegram.WebApp; if (w && w.close) w.close(); }, 900); })
         .catch(function () { b.disabled = false; b.textContent = '📩 לנסות לשלוח שוב'; msg('השליחה לא הצליחה. בודקים אינטרנט ומנסים שוב.'); });
     };
   }
@@ -523,7 +525,8 @@
     if (TG) { offerTg(blob); return; }
     var url = URL.createObjectURL(blob), file = null; try { file = new File([blob], name, { type: 'audio/mpeg' }); } catch (e) {}
     var can = file && navigator.canShare && navigator.canShare({ files: [file] });
-    $('ul-file-out').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" href="' + url + '" download="' + esc(name) + '" id="ul-dl">⬇ להוריד MP3</a>' + (can ? '<button class="btn btn-line btn-sm" type="button" id="ul-share">לשתף</button>' : '') + '</div>';
+    $('ul-file-out').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" href="' + url + '" download="' + esc(name) + '" id="ul-dl">⬇ להוריד MP3</a>' + (can ? '<button class="btn btn-line btn-sm" type="button" id="ul-share">לשתף</button>' : '') + '</div><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" id="ul-tgclip" href="https://t.me/GiladKaraokeBot?start=clip" target="_blank" rel="noopener">🎬 רוצה קליפ? ממשיכים בטלגרם</a></div><p class="hint">מורידים את ה-MP3 ושולחים אותו לבוט.</p>';
+    $('ul-tgclip').onclick = function () { used('tg_clip'); };
     $('ul-dl').onclick = function () { used('download'); };
     if (can) $('ul-share').onclick = function () { used('share'); navigator.share({ files: [file], title: music.name || 'השיר שלי' }).catch(function () {}); };
   }

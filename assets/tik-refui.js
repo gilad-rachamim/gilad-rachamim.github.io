@@ -18,10 +18,42 @@
     el.textContent = t; el.classList.add('on');
     clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('on'); }, 3500);
   }
+  var NEWER = 'יש גרסה חדשה – לרענן את הדף. מה שנעשה עכשיו לא נשמר.';
+  var DEMO = 'זו דוגמה – שום דבר לא נשמר. לתיק אמיתי לוחצים "להתחיל את התיק שלי".';
+  var demoBefore = null, demoFile = null; // הדוגמה לפני הכתיבה האחרונה, והקובץ שצורף בזמן הדוגמה
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function save(msg) {
-    if (state.demo) { toast('זו דוגמה – שום דבר לא נשמר. לתיק אמיתי לוחצים "להתחיל את התיק שלי".'); render(); return Promise.resolve(); }
+    if (state.demo) return saveFromDemo(msg);
+    if (DB.newer(state)) { toast(NEWER); return DB.load().then(function (s) { if (s) TR.setState(s); }); }
     render();
-    return DB.save(state).then(function () { if (msg) toast(msg); }, function () { toast('לא הצלחתי לשמור בטלפון (אולי גלישה פרטית או אין מקום).'); });
+    return write(msg);
+  }
+  function write(msg) {
+    return DB.save(state).then(function () { ensurePersist(); if (msg) toast(msg); }, function (e) {
+      toast(e && e.message === 'newer' ? NEWER : 'לא הצלחתי לשמור בטלפון (אולי גלישה פרטית או אין מקום).');
+    });
+  }
+  // כתיבה בדוגמה לא נבלעת: שואלים, ויוצרים תיק אמיתי עם מה שנכתב (קודם טוענים, כדי לא לדרוס תיק קיים)
+  function saveFromDemo(msg) {
+    var now = state, before = demoBefore, file = demoFile;
+    demoBefore = clone(now); demoFile = null;
+    render();
+    if (!DB.adopt(before, now, null).count || !window.confirm('לשמור את זה בתיק שלי?')) { toast(DEMO); return Promise.resolve(); }
+    return DB.load().then(function (mine) {
+      var r = DB.adopt(before, now, mine);
+      TR.state = state = r.state;
+      var rec = file && state.docs.filter(function (d) { return !before.docs.some(function (x) { return x.id === d.id; }) && !d.fileId; }).pop();
+      var kept = rec ? DB.putFile(rec.id, file).then(function () { rec.fileId = rec.id; rec.fileName = file.name; }, function () {}) : Promise.resolve();
+      return kept.then(function () { render(); used('start'); return write(msg || 'נשמר בתיק שלי ✓'); });
+    }, function () { toast('הדפדפן לא מאפשר לשמור (אולי גלישה פרטית).'); });
+  }
+  // בקשה מהדפדפן לא למחוק את התיק כשחסר מקום או כשלא נכנסים כמה ימים
+  var asked = false;
+  function ensurePersist() {
+    var st = navigator.storage;
+    if (asked || !st || !st.persist || !st.persisted) return;
+    asked = true;
+    st.persisted().then(function (on) { return on || st.persist(); }).then(function (on) { TR.persisted = on; if (ui.tab === 'more') render(); }).catch(function () {});
   }
   function btn(act, label, id, cls) { return '<button type="button" class="tr-b ' + (cls || '') + '" data-act="' + act + '"' + (id ? ' data-id="' + esc(id) + '"' : '') + '>' + label + '</button>'; }
   function today() { return M.iso(); }
@@ -78,7 +110,12 @@
     if (f && !/date/.test(f.type)) f.focus();
     return dlg;
   }
+  // שדות נוספים שהמשתמש מגדיר (שם + ערך) לרופא, תרופה, ביקור ומסמך. נשמרים על הרשומה, לא נכנסים לדף למטפל
+  function extraRow(p) { p = p || {}; return '<div class="tr-exrow"><input name="ex_n" aria-label="שם השדה" placeholder="שם (למשל: מכשיר)" value="' + esc(p.n || '') + '"><input name="ex_v" aria-label="ערך" placeholder="ערך" value="' + esc(p.v || '') + '"></div>'; }
+  function extraText(list) { return (Array.isArray(list) ? list : []).map(function (p) { return p && (p.n || p.v) ? [p.n, p.v].filter(Boolean).join(': ') : ''; }).filter(Boolean).join(' · '); }
+  acts.ex_more = function (_, b) { b.insertAdjacentHTML('beforebegin', extraRow()); b.previousElementSibling.querySelector('input').focus(); };
   function fieldHtml(f, i) {
+    if (f.t === 'extra') return '<fieldset class="tr-f"><legend>' + esc(f.l) + '</legend>' + (f.v && f.v.length ? f.v : [{}]).map(extraRow).join('') + '<button type="button" class="tr-b tr-sm" data-act="ex_more">+ עוד שדה</button></fieldset>';
     var id = 'tr-f-' + i, v = f.v === undefined || f.v === null ? '' : f.v;
     var lab = '<label for="' + id + '">' + esc(f.l) + '</label>';
     if (f.t === 'select') return '<div class="tr-f">' + lab + '<select id="' + id + '" name="' + f.k + '">' + f.o.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(v) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
@@ -97,6 +134,7 @@
       fields.forEach(function (x) {
         if (x.t === 'checks') out[x.k] = [].map.call(f.querySelectorAll('[name="' + x.k + '"]:checked'), function (c) { return c.value; });
         else if (x.t === 'check') out[x.k] = f.querySelector('[name="' + x.k + '"]').checked;
+        else if (x.t === 'extra') out[x.k] = [].map.call(f.querySelectorAll('.tr-exrow'), function (r) { return { n: r.querySelector('[name="ex_n"]').value.trim(), v: r.querySelector('[name="ex_v"]').value.trim() }; }).filter(function (p) { return p.n || p.v; });
         else out[x.k] = f.querySelector('[name="' + x.k + '"]').value.trim();
       });
       var miss = fields.filter(function (x) { return x.req && !out[x.k]; })[0];
@@ -140,6 +178,7 @@
     var ms = M.shown(state).map(function (i) { return M.metric(state, i); }).filter(Boolean);
     var trends = ms.map(function (m) { var r = M.trend(state.logs, m, t); r.m = m; return r; });
     h += '<button type="button" class="tr-big" data-act="quick">✍️ רישום של 30 שניות</button>';
+    if (TR.homeBackup) h += TR.homeBackup();
     if (M.lowMood(state.logs, t)) h += '<div class="tr-soft"><p>נראה שהימים האחרונים כבדים. לא חייבים לעבור את זה לבד.</p><div class="tr-row">' + btn('rega', 'רגע של נשימה') + btn('eran', 'להתקשר לער״ן 1201') + '</div></div>';
     if (TR.homeMeds) h += TR.homeMeds();
     var next = nextDoctors()[0];
@@ -147,7 +186,7 @@
       '<p><b>' + esc(next.name) + '</b> · ' + inDays(next.next.slice(0, 10)) + ' (' + M.he(next.next) + (next.next.slice(11, 16) ? ' בשעה ' + next.next.slice(11, 16) : '') + ')</p><div class="tr-row">' + btn('prep', 'להכין את הדף לפגישה', next.id, 'tr-main') + '</div>'
       : '<p class="tr-mute">לא רשומה פגישה. מוסיפים אצל הרופא בלשונית "הרופאים".</p>') + '</div>';
     h += '<div class="tr-card"><h3>איפה אני עומד</h3><p class="tr-mute">שבועיים אחרונים מול השבועיים שלפניהם</p><ul class="tr-list">' + trends.map(function (r) {
-      return '<li><span>' + esc(r.m.name) + (r.dir !== 'few' ? ' <small>' + r.a + ' ← ' + r.b + '</small>' : '') + '</span>' + arrow(r.dir) + '</li>';
+      return '<li><span>' + esc(r.m.name) + ' <small>' + [M.moveText(r), M.countText(r)].filter(Boolean).join(' ') + '</small></span>' + arrow(r.dir) + '</li>';
     }).join('') + '</ul></div>';
     var low = state.meds.map(function (m) { return { m: m, s: M.renewal(m, t) }; }).filter(function (x) { return x.s || x.m.rx === 'need'; }).sort(function (a, b) { return (a.s ? a.s.askBy : '') < (b.s ? b.s.askBy : '') ? -1 : 1; });
     if (low.length) h += '<div class="tr-card"><h3>מרשמים</h3><ul class="tr-list">' + low.map(function (x) {
@@ -220,7 +259,7 @@
     form('אילו מדדים להציג', [
       { k: 'metrics', l: 'מדדים', t: 'checks', o: metricOptions(), v: M.shown(state) },
       { k: 'name', l: 'מדד אישי חדש (לא חובה)', ph: 'למשל: סחרחורת' },
-      { k: 'good', l: 'במדד החדש, מה טוב יותר?', t: 'select', o: [['down', 'מספר נמוך (כמו כאב)'], ['up', 'מספר גבוה (כמו אנרגיה)']], v: 'down' }
+      { k: 'good', l: 'במדד החדש, מה טוב יותר?', t: 'select', o: [['down', 'מספר נמוך (כמו כאב)'], ['up', 'מספר גבוה (כמו אנרגיה)'], ['none', 'בלי כיוון – רק "עלה" / "ירד"']], v: 'down' }
     ], function (o) {
       if (o.name) { var id = 'c' + DB.uid(); state.profile.custom.push({ id: id, name: o.name.slice(0, 24), good: o.good }); o.metrics.push(id); }
       state.profile.metrics = o.metrics; save('נשמר');
@@ -248,7 +287,7 @@
     h += state.doctors.map(function (d) {
       var vs = M.visitsOf(state, d.id), ms = state.meds.filter(function (m) { return m.doctorId === d.id && !m.stop; });
       if (d.kind === 'talk') return talkCard(d, vs);
-      return '<div class="tr-card"><h3>' + esc(d.name) + '</h3><p class="tr-mute">' + esc([d.field, d.other, d.place, d.freq].filter(Boolean).join(' · ')) + '</p>' +
+      return '<div class="tr-card"><h3>' + esc(d.name) + '</h3><p class="tr-mute">' + esc([d.field, d.other, d.place, d.freq, extraText(d.extra)].filter(Boolean).join(' · ')) + '</p>' +
         '<p>' + (d.next ? 'פגישה הבאה: <b>' + M.he(d.next) + ' ' + esc(d.next.slice(11, 16)) + '</b>' : 'אין פגישה רשומה') + ' · ' + vs.length + ' ביקורים' + (ms.length ? ' · תרופות: ' + esc(ms.map(function (m) { return m.name; }).join(', ')) : '') + '</p>' +
         '<div class="tr-row">' + btn('visit_new', 'מה סוכם בביקור', d.id, 'tr-main') + btn('prep', 'דף לפגישה', d.id, 'tr-sm') + btn('doctor_edit', 'עריכה', d.id, 'tr-sm') + (d.next ? btn('remind', 'תזכורת ליומן', d.id, 'tr-sm') : '') + '</div></div>';
     }).join('') || '';
@@ -268,7 +307,7 @@
   acts.filter = function (_, el) { ui.filter = el.value; render(); };
   function talkCard(d, vs) {
     var pr = state.tasks.filter(function (k) { return k.doctorId === d.id && k.type === 'practice' && !k.done; });
-    return '<div class="tr-card"><h3>' + esc(d.name) + '</h3><p class="tr-mute">' + esc(['טיפול בשיחה / בתנועה', d.other, d.place, d.freq].filter(Boolean).join(' · ')) + '</p>' +
+    return '<div class="tr-card"><h3>' + esc(d.name) + '</h3><p class="tr-mute">' + esc(['טיפול בשיחה / בתנועה', d.other, d.place, d.freq, extraText(d.extra)].filter(Boolean).join(' · ')) + '</p>' +
       '<p>' + (d.next ? 'פגישה הבאה: <b>' + M.he(d.next) + ' ' + esc(d.next.slice(11, 16)) + '</b>' : 'אין פגישה רשומה') + ' · ' + vs.length + ' פגישות</p>' +
       '<h4>היעדים שלי</h4>' + ((d.goals || []).length ? goalsHtml(d) : '<p class="tr-mute">כדאי לכתוב 2–4 יעדים ולסמן מדי פעם איך זה מתקדם.</p>') +
       (pr.length ? '<h4>תרגול בין הפגישות</h4><ul class="tr-list">' + pr.map(taskLi).join('') + '</ul>' : '') +
@@ -314,7 +353,7 @@
       used('session'); save('הפגישה נשמרה ✓');
     });
   };
-  function visitText(v) { return [v.came && 'מה עלה: ' + v.came, v.took && 'מה לקחתי: ' + v.took, v.decided].filter(Boolean).join(' · ') || 'לא נרשם'; }
+  function visitText(v) { return [v.came && 'מה עלה: ' + v.came, v.took && 'מה לקחתי: ' + v.took, v.decided, extraText(v.extra)].filter(Boolean).join(' · ') || 'לא נרשם'; }
   acts.doctor_edit = function (id) {
     var d = id ? doc(id) : {};
     form(id ? 'עריכת רופא' : 'רופא חדש', [
@@ -325,7 +364,8 @@
       { k: 'place', l: 'מקום', v: d.place },
       { k: 'freq', l: 'כל כמה זמן נפגשים', v: d.freq, ph: 'פעם בחודש' },
       { k: 'next', l: 'הפגישה הבאה', t: 'datetime-local', v: d.next },
-      { k: 'metrics', l: 'המדדים ששייכים אליו', t: 'checks', o: metricOptions(), v: d.metrics || [] }
+      { k: 'metrics', l: 'המדדים ששייכים אליו', t: 'checks', o: metricOptions(), v: d.metrics || [] },
+      { k: 'extra', l: 'שדות נוספים (רשות)', t: 'extra', v: d.extra }
     ], function (o) {
       if (!id) { o.id = DB.uid(); o.top = []; state.doctors.push(o); } else Object.assign(d, o);
       if (o.kind === 'talk') state.meds.forEach(function (m) { if (m.doctorId === (id || o.id)) m.doctorId = ''; });
@@ -347,9 +387,10 @@
     if (qs.length) fields.push({ k: 'asked', l: 'אילו שאלות כבר נשאלו? (מה שלא סומן עובר לפגישה הבאה)', t: 'checks', o: qs.map(function (q) { return [q.id, q.text]; }) });
     fields.push({ k: 'forgot', l: 'מה שכחתי לשאול (שורה לכל שאלה)', t: 'area' });
     if (myMeds.length) fields.push({ k: 'medchange', l: 'היה שינוי בתרופה? אחרי השמירה ייפתח טופס השינוי', t: 'select', o: [['', 'לא'], ['new', 'תרופה חדשה']].concat(myMeds.map(function (m) { return [m.id, 'שינוי ב' + m.name]; })) });
+    fields.push({ k: 'extra', l: 'שדות נוספים (רשות)', t: 'extra' });
     form('מה סוכם אצל ' + d.name, fields, function (o, close) {
       var vid = DB.uid();
-      state.visits.push({ id: vid, doctorId: doctorId, date: o.date, decided: o.decided });
+      state.visits.push({ id: vid, doctorId: doctorId, date: o.date, decided: o.decided, extra: o.extra });
       (o.tasks || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (x) { state.tasks.push({ id: DB.uid(), doctorId: doctorId, text: x, type: 'other', due: o.due, done: false }); });
       (o.asked || []).forEach(function (q) { var x = M.byId(state.questions, q); if (x) x.done = true; });
       (o.forgot || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (x) { state.questions.push({ id: DB.uid(), doctorId: doctorId, text: x, done: false }); });
@@ -366,6 +407,7 @@
     var fields = [{ k: 'date', l: 'תאריך', t: 'date', v: v.date, req: true }, { k: 'doctorId', l: 'רופא / מטפל', t: 'select', o: docOptions(), v: v.doctorId }];
     if (isTalk(v.doctorId)) fields.push({ k: 'came', l: 'מה עלה בפגישה', t: 'area', v: v.came, mic: true }, { k: 'took', l: 'מה לקחתי', t: 'area', v: v.took, mic: true });
     if (!isTalk(v.doctorId) || v.decided) fields.push({ k: 'decided', l: 'מה הוחלט', t: 'area', v: v.decided, mic: true });
+    fields.push({ k: 'extra', l: 'שדות נוספים (רשות)', t: 'extra', v: v.extra });
     form('עריכת ביקור', fields,
       function (o) { Object.assign(v, o); save('נשמר'); }, { del: function () { state.visits = state.visits.filter(function (x) { return x.id !== id; }); save(); } });
   };
@@ -381,12 +423,12 @@
     h += now.map(function (m) {
       var st = M.stock(m, t), rn = M.renewal(m, t), times = M.remindTimes(m), ba = M.beforeAfter(state, m, t), help = M.lastHelp(state, m.id);
       var due = !state.medlog.some(function (l) { return l.medId === m.id && M.num(t) - M.num(l.date) < 7; });
-      return '<div class="tr-card"><h3>' + esc(m.name) + (m.dose ? ' <small>' + esc(m.dose) + '</small>' : '') + '</h3><p class="tr-mute">' + esc([m.when, m.reason && 'בשביל ' + m.reason, docName(m.doctorId) && 'רשם: ' + docName(m.doctorId), m.start && 'מ-' + M.he(m.start)].filter(Boolean).join(' · ')) + '</p>' +
+      return '<div class="tr-card"><h3>' + esc(m.name) + (m.dose ? ' <small>' + esc(m.dose) + '</small>' : '') + '</h3><p class="tr-mute">' + esc([m.when, m.reason && 'בשביל ' + m.reason, docName(m.doctorId) && 'רשם: ' + docName(m.doctorId), m.start && 'מ-' + M.he(m.start), extraText(m.extra)].filter(Boolean).join(' · ')) + '</p>' +
         (st ? '<p class="' + (st.low ? 'tr-warn' : '') + '">נשארו בערך ' + st.days + ' ימים' + (rn ? ' · לחדש מרשם עד יום ' + weekday(rn.askBy) + ' ' + M.he(rn.askBy) : '') + '</p>' : '') +
         '<p>⏰ ' + (times.length ? 'תזכורות: <b dir="ltr">' + times.join(' · ') + '</b>' : 'בלי תזכורות') + '</p>' +
         (m.kind === 'treatment' ? '' : '<label class="tr-f">מרשם <select data-chg="rxstate" data-id="' + m.id + '">' + RX.map(function (r) { return '<option value="' + r[0] + '"' + ((m.rx || 'ok') === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select></label>') +
         '<p>' + (help ? 'דיווח אחרון: <b>' + M.HELP[help] + '</b>' : 'עוד לא דיווחתם אם זה עוזר') + (due ? ' · <span class="tr-warn">הגיע הזמן לדווח השבוע</span>' : '') + '</p>' +
-        (ba ? '<details class="tr-ba"><summary>לפני ואחרי – מאז ' + M.CHANGE[ba.type] + ' ב-' + M.he(ba.date) + '</summary><ul class="tr-list">' + ba.rows.map(function (r) { return '<li><span>' + esc(r.name) + (r.a !== null && r.b !== null ? ' <small>לפני ' + r.a + ' · מאז ' + r.b + '</small>' : '') + '</span>' + arrow(r.dir) + '</li>'; }).join('') + '</ul><p class="tr-q">' + esc(ba.question) + '</p><div class="tr-row">' + btn('addq', 'להוסיף את השאלה לפגישה', m.id, 'tr-sm') + btn('ask_up', 'לשאול על העלאה', m.id, 'tr-sm') + btn('ask_down', 'על הורדה', m.id, 'tr-sm') + btn('ask_stay', 'על להישאר', m.id, 'tr-sm') + '</div></details>' : '') +
+        (ba ? '<details class="tr-ba"><summary>לפני ואחרי – מאז ' + M.CHANGE[ba.type] + ' ב-' + M.he(ba.date) + '</summary><ul class="tr-list">' + ba.rows.map(function (r) { return '<li><span>' + esc(r.name) + ' <small>' + [M.moveText(r), M.countText(r, true)].filter(Boolean).join(' ') + '</small></span>' + arrow(r.dir) + '</li>'; }).join('') + '</ul>' + (ba.also.length ? '<p>באותה תקופה השתנתה גם: ' + esc(ba.also.join(', ')) + '</p>' : '') + '<p class="tr-mute">' + M.BA_NOTE + '</p><p class="tr-q">' + esc(ba.question) + '</p><div class="tr-row">' + btn('addq', 'להוסיף את השאלה לפגישה', m.id, 'tr-sm') + btn('ask_up', 'לשאול על העלאה', m.id, 'tr-sm') + btn('ask_down', 'על הורדה', m.id, 'tr-sm') + btn('ask_stay', 'על להישאר', m.id, 'tr-sm') + '</div></details>' : '') +
         '<div class="tr-row">' + btn('helps', 'זה עוזר לי?', m.id, 'tr-main') + btn('rem', '⏰ תזכורות ויומן', m.id, 'tr-sm') + btn('med_change', 'שינוי מינון / הפסקה', m.id, 'tr-sm') + (m.kind === 'treatment' ? '' : btn('rx', 'נוסח בקשת מרשם', m.id, 'tr-sm')) + btn('med_edit', 'עריכה', m.id, 'tr-sm') + '</div></div>';
     }).join('');
     if (!now.length) h += '<p class="tr-mute">אין תרופות פעילות.</p>';
@@ -415,7 +457,8 @@
       { k: 'perDay', l: 'כמה כדורים ביום', t: 'number', v: m.perDay },
       { k: 'pillsLeft', l: 'כמה כדורים יש לי היום', t: 'number', v: id && M.stock(m, today()) ? M.stock(m, today()).days * m.perDay : m.pillsLeft },
       { k: 'pack', l: 'כמה כדורים בחבילה', t: 'number', v: m.pack },
-      { k: 'metrics', l: 'על אילו מדדים זה אמור להשפיע', t: 'checks', o: metricOptions(), v: m.metrics || [] }
+      { k: 'metrics', l: 'על אילו מדדים זה אמור להשפיע', t: 'checks', o: metricOptions(), v: m.metrics || [] },
+      { k: 'extra', l: 'שדות נוספים (רשות)', t: 'extra', v: m.extra }
     ], function (o, close) {
       var before = id ? TR.remSig(m) : '', saved = m;
       // מספרים נשמרים כמספרים, כדי ששחזור מגיבוי יחזיר תיק זהה
@@ -515,18 +558,22 @@
   };
 
   // ---------- ניווט ולוח ----------
+  function hasOld() { return TR.melave ? TR.melave.found(state, function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, today()).length > 0 : DB.oldData().any; }
   function render() {
     var nav = app.querySelector('.tr-tabs'), body = app.querySelector('.tr-body');
     nav.innerHTML = TABS.map(function (t) { return '<button type="button" role="tab" data-act="tab" data-id="' + t[0] + '" aria-selected="' + (ui.tab === t[0]) + '">' + t[1] + '</button>'; }).join('');
     var bar = '';
-    if (state.demo) {
-      bar = '<div class="tr-demo"><p><b>זו דוגמה בדויה</b> ("דני") כדי לראות איך זה עובד. שום דבר כאן לא נשמר.</p>' + btn('start', 'להתחיל את התיק שלי', '', 'tr-main') + '</div>';
+    if (DB.newer(state)) {
+      bar = '<div class="tr-demo"><p><b>יש גרסה חדשה – לרענן.</b> עד אז התיק לקריאה בלבד, והנתונים לא נמחקו.</p>' + btn('reload', 'לרענן', '', 'tr-main') + '</div>';
+    } else if (state.demo) {
+      bar = '<div class="tr-demo"><p><b>זו דוגמה בדויה</b> ("דני") כדי לראות איך זה עובד. אם תכתבו משהו, נשאל אם לשמור אותו בתיק שלכם.</p>' + btn('start', 'להתחיל את התיק שלי', '', 'tr-main') + '</div>';
     } else if (!state.doctors.length && !state.logs.length && !state.meds.length) {
-      bar = '<div class="tr-demo"><p><b>התיק שלכם מוכן.</b> מתחילים בהוספת רופא ותרופות.' + (DB.oldData().any ? ' מצאתי נתונים שכבר רשמתם בכלים אחרים באתר.' : '') + '</p>' + (DB.oldData().any ? btn('import_old', 'לייבא את התרופות והמדדים שכבר רשמתי', '', 'tr-main') : '') + btn('doctor_edit', '+ רופא', '', 'tr-sm') + btn('med_edit', '+ תרופה', '', 'tr-sm') + '</div>';
+      bar = '<div class="tr-demo"><p><b>התיק שלכם מוכן.</b> מתחילים בהוספת רופא ותרופות.' + (hasOld() ? ' מצאתי נתונים שכבר רשמתם בכלים אחרים באתר.' : '') + '</p>' + (hasOld() ? btn('import_old', 'להביא את מה שכבר רשמתי', '', 'tr-main') : '') + btn('doctor_edit', '+ רופא', '', 'tr-sm') + btn('med_edit', '+ תרופה', '', 'tr-sm') + '</div>';
     }
     body.innerHTML = bar + (views[ui.tab] || views.home)();
     var cur = nav.querySelector('[aria-selected=true]');
     if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft += cur.getBoundingClientRect().left + cur.offsetWidth / 2 - nav.getBoundingClientRect().left - nav.clientWidth / 2;
+    if (TR.nav) TR.nav(ui.tab);
   }
   function go(tab) { ui.tab = tab; render(); var r = app.getBoundingClientRect(); if (r.top < 0) app.scrollIntoView(); }
   acts.tab = function (id) { go(id); used('tab_' + id); };
@@ -534,39 +581,55 @@
   acts.start = function () {
     DB.load().then(function (s) {
       TR.state = state = s || DB.empty();
-      ui.tab = 'home'; ui.doctorId = ''; save(); used('start');
+      ui.tab = 'home'; ui.doctorId = ''; save(); ensurePersist(); used('start');
       app.scrollIntoView();
     }, function () { toast('הדפדפן לא מאפשר לשמור (אולי גלישה פרטית).'); });
   };
+  acts.reload = function () { window.location.reload(); };
   acts.import_old = function () {
-    var n = DB.importOld(state, DB.oldData(), today());
-    used('import'); save('יובאו ' + n.meds + ' תרופות ו-' + n.events + ' רשומות. הכלים המקוריים נשארו כמו שהם.');
+    var run = function () {
+      var n = DB.importOld(state, DB.oldData(), today());
+      used('import'); save('יובאו ' + n.meds + ' תרופות ו-' + n.events + ' רשומות. הכלים המקוריים נשארו כמו שהם.');
+    };
+    if (!state.demo) { run(); return; }
+    // מדוגמה מייבאים ישר לתיק האמיתי, לא לתוך הנתונים הבדויים
+    if (!window.confirm('לשמור את זה בתיק שלי?')) return;
+    DB.load().then(function (mine) { TR.state = state = mine || DB.empty(); run(); }, function () { toast('הדפדפן לא מאפשר לשמור (אולי גלישה פרטית).'); });
   };
   function onClick(e) {
     var b = e.target.closest('[data-act]');
     if (!b || !acts[b.getAttribute('data-act')]) return;
     e.preventDefault();
+    if (b.getAttribute('data-act') === 'paste') demoFile = null;
     acts[b.getAttribute('data-act')](b.getAttribute('data-id') || '', b);
   }
   app.addEventListener('click', onClick);
   app.addEventListener('change', function (e) {
     var el = e.target.closest('[data-chg]');
-    if (el && acts[el.getAttribute('data-chg')]) acts[el.getAttribute('data-chg')](el.getAttribute('data-id') || '', el);
+    if (el && el.getAttribute('data-chg') === 'file_add') demoFile = state.demo && el.files && el.files[0] || null;
+    if (el &&acts[el.getAttribute('data-chg')]) acts[el.getAttribute('data-chg')](el.getAttribute('data-id') || '', el);
   });
 
-  TR.core = { esc: esc, used: used, toast: toast, save: save, btn: btn, form: form, sheet: sheet, closeSheet: closeSheet, render: render, go: go, copy: copy, wa: wa, download: download, spark: spark, arrow: arrow, doc: doc, med: med, docName: docName, docOptions: docOptions, today: today, weekday: weekday, nextDoctors: nextDoctors, isTalk: isTalk, goalsHtml: goalsHtml, practiceBtn: practiceBtn };
-  TR.setState = function (s) { TR.state = state = s; render(); };
+  TR.core = { extraText: extraText, esc: esc, used: used, toast: toast, save: save, btn: btn, form: form, sheet: sheet, closeSheet: closeSheet, render: render, go: go, copy: copy, wa: wa, download: download, spark: spark, arrow: arrow, doc: doc, med: med, docName: docName, docOptions: docOptions, today: today, weekday: weekday, nextDoctors: nextDoctors, isTalk: isTalk, goalsHtml: goalsHtml, practiceBtn: practiceBtn };
+  TR.setState = function (s) { TR.state = state = s; if (s.demo) demoBefore = clone(s); render(); };
 
   // הדפים האחרים (מסמכים, לפגישה, למטפל, זכויות, עוד) נטענים אחרי הקובץ הזה; מתחילים כשכולם כאן
   document.addEventListener('DOMContentLoaded', boot);
   var booted = false;
   function boot() {
     if (booted) return; booted = true;
-    DB.load().catch(function () { return null; }).then(function (s) {
+    DB.load().then(function (s) {
       TR.state = state = s || DB.demo();
+      if (state.demo) demoBefore = clone(state);
+      else if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(function (on) { TR.persisted = on; if (ui.tab === 'more') render(); }).catch(function () {});
       render();
       app.classList.add('ready');
       if (TR.afterBoot) TR.afterBoot();
+    }, function () {
+      // שגיאת טעינה אינה "אין תיק": לא מציגים דוגמה למי שאולי יש לו תיק
+      app.querySelector('.tr-tabs').innerHTML = '';
+      app.querySelector('.tr-body').innerHTML = '<div class="tr-card"><h3>לא הצלחתי לפתוח את התיק</h3><p>הנתונים לא נמחקו. סוגרים לשוניות אחרות של הכלי ומרעננים. בגלישה פרטית התיק לא נשמר.</p>' + btn('reload', 'לרענן', '', 'tr-main') + '</div>';
+      app.classList.add('ready');
     });
   }
   if (document.readyState === 'complete') setTimeout(boot, 0);
