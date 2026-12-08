@@ -511,6 +511,7 @@ body[data-site] .er-item.done .top>span,body[data-site] .er-item button[data-del
 body[data-site] :is(.er-item,.er-task).done{opacity:1}
 body[data-site] .kv-ver-tag{color:#0f5c4e!important}
 body[data-site] button>small{color:#1e293b!important}
+html[data-theme="dark"] body[data-site] button>small{color:inherit!important}
 body[data-site] .bk-paper.dark small{color:#d9d2bd!important}
 body[data-site] .bsd{color:var(--muted)}
 body.is-hub .k-hero .bsd{color:#fff}

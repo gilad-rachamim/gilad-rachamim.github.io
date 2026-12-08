@@ -56,15 +56,65 @@
     });
   }
   function load() { return tx('state', 'readonly', function (s) { return s.get('main'); }).then(function (x) { return x ? normalize(x) : null; }); }
-  // לא כותבים דוגמה, ולא דורסים תיק מגרסה חדשה (גם כשהלשונית הזאת עוד מחזיקה עותק ישן בזיכרון)
+  // rev = מספר השמירה. עותק ישן יותר ממה ששמור (או תיק שנמחק בינתיים) = נשמר בלשונית אחרת
+  function stale(old, state) { var mine = state.rev || 0; return old ? (old.rev || 0) > mine : mine > 0; }
+  var channel = null, hooks = { stale: null, changed: null };
+  function listen(onStale, onChanged) {
+    hooks.stale = onStale; hooks.changed = onChanged;
+    if (channel || typeof BroadcastChannel === 'undefined') return;
+    channel = new BroadcastChannel('tik-refui');
+    channel.onmessage = function () { if (hooks.changed) hooks.changed(); };
+  }
+  // לא כותבים דוגמה, לא דורסים תיק מגרסה חדשה, ולא דורסים מה שנשמר בלשונית אחרת
   function save(state) {
     if (state.demo) return Promise.reject(new Error('demo'));
     if (newer(state)) return Promise.reject(new Error('newer'));
-    var stop = false;
+    var stop = '', before = state.rev;
     return tx('state', 'readwrite', function (s) {
       var g = s.get('main');
-      g.onsuccess = function () { if (newer(g.result)) stop = true; else s.put(JSON.parse(JSON.stringify(state)), 'main'); };
-    }).then(function () { if (stop) throw new Error('newer'); });
+      g.onsuccess = function () {
+        if (newer(g.result)) stop = 'newer';
+        else if (stale(g.result, state)) stop = 'stale';
+        else { state.rev = (state.rev || 0) + 1; s.put(JSON.parse(JSON.stringify(state)), 'main'); }
+      };
+    }).then(function () {
+      if (!stop) { if (channel) channel.postMessage('saved'); return; }
+      if (stop === 'stale' && hooks.stale) hooks.stale();
+      throw new Error(stop);
+    }, function (e) { state.rev = before; throw e; });
+  }
+  // ---------- ביטול שחזור: המצב שלפני השחזור נשמר שבוע באותו מחסן ----------
+  var UNDO_MS = 7 * 86400000;
+  function rawState(k) { return tx('state', 'readonly', function (s) { return s.get(k); }); }
+  function keepPrev() {
+    return rawState('main').then(function (x) {
+      if (!x) return 0;
+      var at = Date.now();
+      return tx('state', 'readwrite', function (s) { s.put({ at: at, state: x }, 'prev'); }).then(function () { return at; });
+    });
+  }
+  function dropPrev() { return tx('state', 'readwrite', function (s) { s.delete('prev'); }); }
+  function fileIds(state) { return (state && state.docs || []).map(function (d) { return d.fileId; }).filter(Boolean); }
+  // אחרי שבוע: מוחקים את העותק, ואת הקבצים שרק הוא הצביע עליהם. מחזיר מתי נשמר, או 0
+  function prevAt() {
+    return rawState('prev').then(function (p) {
+      if (!p) return 0;
+      if (Date.now() - p.at < UNDO_MS) return p.at;
+      return rawState('main').then(function (now) {
+        var used = fileIds(now);
+        return fileIds(p.state).filter(function (id) { return used.indexOf(id) < 0; })
+          .reduce(function (q, id) { return q.then(function () { return delFile(id); }); }, Promise.resolve())
+          .then(dropPrev).then(function () { return 0; });
+      });
+    });
+  }
+  function undoRestore() {
+    return Promise.all([rawState('prev'), rawState('main')]).then(function (r) {
+      if (!r[0]) throw new Error('no-prev');
+      var s = normalize(r[0].state);
+      s.rev = r[1] && r[1].rev || 0;
+      return save(s).then(dropPrev).then(function () { return s; });
+    });
   }
   function writable() { return tx('state', 'readonly', function (s) { return s.get('main'); }).then(function (x) { if (newer(x)) throw new Error('newer'); }); }
   function putFile(id, blob) { return tx('files', 'readwrite', function (s) { s.put(blob, id); }); }
@@ -185,6 +235,9 @@
         .then(load)
         .then(function (now) {
           var s = normalize(megamot().cleanBackup(o.state)), have = {};
+          // השחזור ממשיך את ספירת השמירות של הטלפון הזה, לא של הטלפון שגיבה
+          delete s.rev;
+          if (now && now.rev) s.rev = now.rev;
           s.docs.forEach(function (d) { have[d.id] = true; });
           // מסמכים שמחכים לאישור לא נמצאים בגיבוי, ולכן השחזור לא מוחק אותם
           if (now) now.docs.forEach(function (d) { if (d.draft && !have[d.id]) s.docs.push(d); });
@@ -273,6 +326,6 @@
     return s;
   }
 
-  var api = { VER: VER, newer: newer, adopt: adopt, empty: empty, normalize: normalize,uid: uid, load: load, save: save, putFile: putFile, getFile: getFile, delFile: delFile, wipe: wipe, seal: seal, unseal: unseal, linkCode: linkCode, showCode: showCode, cleanCode: cleanCode,exportBackup: exportBackup, filesSize: filesSize, BACKUP_BIG: BACKUP_BIG, BACKUP_MAX: BACKUP_MAX, importBackup: importBackup, oldData: oldData, importOld: importOld, demo: demo };
+  var api = { VER: VER, stale: stale, listen: listen, keepPrev: keepPrev, dropPrev: dropPrev, prevAt: prevAt, undoRestore: undoRestore, newer: newer, adopt: adopt, empty: empty, normalize: normalize,uid: uid, load: load, save: save, putFile: putFile, getFile: getFile, delFile: delFile, wipe: wipe, seal: seal, unseal: unseal, linkCode: linkCode, showCode: showCode, cleanCode: cleanCode,exportBackup: exportBackup, filesSize: filesSize, BACKUP_BIG: BACKUP_BIG, BACKUP_MAX: BACKUP_MAX, importBackup: importBackup, oldData: oldData, importOld: importOld, demo: demo };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (root.TR = root.TR || {}).db = api;
 })(typeof window !== 'undefined' ? window : this);
