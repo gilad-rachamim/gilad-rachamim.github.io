@@ -66,7 +66,7 @@
 .sd-board{display:grid;grid-template-columns:repeat(9,1fr);grid-auto-rows:1fr;width:min(100%,460px);aspect-ratio:1;margin:.4rem auto;background:#14211f;border:3px solid #14211f;border-radius:8px;gap:1px;touch-action:manipulation;user-select:none;-webkit-user-select:none;overflow:hidden}
 .sd-board button{all:unset;box-sizing:border-box;background:#fbfaf2;display:flex;align-items:center;justify-content:center;font-size:clamp(1.15rem,5.4vw,1.75rem);color:#1d6f5f;font-weight:600;cursor:pointer;position:relative}
 .sd-board button.g{color:#14211f;font-weight:800}
-.sd-board button.c3{margin-left:2px}
+.sd-board button.c3{margin-right:2px}
 .sd-board button.r3{margin-bottom:2px}
 .sd-board button.peer{background:#ecefe4}
 .sd-board button.same{background:#f3e3b9}
