@@ -71,8 +71,20 @@ async function main() {
   stores.state.clear(); stores.files.clear();
   await assert.rejects(DB.save(DB.demo(TODAY)), /demo/);
 
+  // שתי לשוניות: עותק ישן לא דורס, ותיק שנמחק לא קם לתחייה
+  const a = DB.empty();
+  await DB.save(a);
+  const b = await DB.load();
+  a.profile.name = 'בוקר';
+  await DB.save(a);
+  await assert.rejects(DB.save(b), /stale/);
+  assert.strictEqual((await DB.load()).profile.name, 'בוקר');
+  stores.state.clear();
+  await assert.rejects(DB.save(a), /stale/);
+
   // גיבוי הלוך-חזור, כולל קובץ ושדה לא מוכר
   const src = clone(full);
+  delete src.rev; // מספר השמירה שייך לטלפון, לא לגיבוי
   src.docs[0].fileId = 'x1'; src.docs[0].fileName = 'a.txt';
   await DB.putFile('x1', new Blob(['שלום'], { type: 'text/plain' }));
   const str = await DB.exportBackup(src, 'sisma-123');
