@@ -42,7 +42,6 @@
 <script>(function(w,d){var q=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){if(w.hkApp)return;var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(){if(on)return;on=1;q.splice(0).forEach(add)}w.hkLater=function(s){if(on)add(s);else q.push(s)};if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=1;return}E.forEach(function(n){w.addEventListener(n,go,{once:true,passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(go,3000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4QR4583VST');hkLater('https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST');</script>
 <script src="/assets/track.js?v=a3522f84" defer></script>
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];f.hkLater(v)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','4627297074222937');fbq('track','PageView');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="payhip.com"]');if(a&&window.fbq)fbq('track','InitiateCheckout');});</script>
 <script src="/assets/kishur.js?v=4ef65215" defer></script>
 <link rel="stylesheet" href="/assets/shiduchim.css?v=c7eef71a"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "הכלים של גילעד רחמים", "item": "https://hakelim.com/kelim/"}, {"@type": "ListItem", "position": 2, "name": "שידוכים – קשר לחיים", "item": "https://hakelim.com/kelim/shiduchim/"}, {"@type": "ListItem", "position": 3, "name": "הדף האישי שלי", "item": "https://hakelim.com/kelim/shiduchim/sheli/"}]}</script>
 </head>
@@ -87,8 +86,28 @@
 
 <header class="k-hero">
   <h1>הדף האישי שלי ב"קשר לחיים"</h1>
-  <p class="sub">כאן רואים כמה הצטרפו בזכותך. מספר בלבד, בלי שמות ובלי שום פרט על אף אחד.</p>
+  <p class="sub">כאן רואים את הכרטיס שלכם במאגר, וכמה הצטרפו בזכותכם (מספר בלבד, בלי שמות ובלי שום פרט על אף אחד).</p>
 </header>
+
+<section class="k-sec" id="mycard" aria-labelledby="mc-h">
+  <h2 id="mc-h">הכרטיס שלי במאגר</h2>
+  <p class="sh-msg" id="mc-msg" role="status"></p>
+  <div id="mc-none" class="sh-note" hidden><b>עוד אין כרטיס שלכם במאגר.</b> <a class="gold" href="/kelim/shiduchim/kartis/#maagar">לבנות ולהעלות כרטיס</a>.</div>
+  <div id="mc-box" class="k-form" hidden>
+    <p class="done" id="mc-state"></p>
+    <div class="sh-chips" id="mc-modes" role="group" aria-label="למי להציג את התמונה"><button type="button" value="all">תמונה לכל מי שרואה את הכרטיס</button><button type="button" value="mutual">תמונה רק אחרי אישור הדדי</button><button type="button" value="none">למחוק את התמונה</button></div>
+    <p class="sh-msg" id="mc-nophoto" hidden>הכרטיס במאגר בלי תמונה.</p>
+    <div class="sh-row"><a class="sh-big" href="/kelim/shiduchim/kartis/#maagar">לערוך ולהעלות מחדש</a><button type="button" class="sh-link" id="mc-del">למחוק את הכרטיס מהמאגר</button></div>
+  </div>
+  <div id="mc-out" hidden>
+    <div class="sh-note"><b>כדי לראות את הכרטיס צריך להיכנס.</b> עוד לא ברשימה? <a class="gold" href="/kelim/shiduchim/#join">מצטרפים כאן בחינם</a>.</div>
+    <form class="k-form" id="ma-login" novalidate>
+      <label class="sh-f">כבר נרשמתם ופתחתם ממכשיר אחר? נשלח קישור כניסה<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="המייל שאיתו נרשמתם"></label>
+      <div class="sh-row"><button type="submit" class="btn btn-line">לשלוח לי קישור כניסה</button></div>
+      <p class="sh-msg" id="ma-login-msg" role="status"></p>
+    </form>
+  </div>
+</section>
 
 <section class="k-sec" aria-live="polite">
   <p class="sh-msg" id="sl-msg" role="status">טוען…</p>
@@ -104,7 +123,7 @@
 <section class="k-sec" id="sl-share" aria-labelledby="sl-share-h" hidden>
   <h2 id="sl-share-h">הקישור האישי שלך</h2>
   <div class="sh-row"><a class="sh-big" id="sl-wa" data-sh="share" href="#" target="_blank" rel="noopener">לשלוח בווטסאפ</a><button type="button" class="btn btn-line" id="sl-copy">להעתיק את הקישור</button></div>
-  <p class="sh-msg">על כל 3 שמצטרפים דרך הקישור הזה מחכה לך מתנה שווה. אם מישהו מהם יתארס, נעדכן אותך. זו שותפות בזכות של בית בישראל.</p>
+  <p class="sh-msg">על כל 3 שמצטרפים דרך הקישור הזה מחכה לך מתנה שווה. אם מישהו מהם יתארס, נעדכן אותך. זו שותפות בזכות של בית בישראל. כש-3 מצטרפים בזכותך, המתנה כוללת גם שדרוג אישי לכרטיס שלך: ליטוש הניסוח ובחירת התמונה.</p>
 </section>
 
 <section class="k-sec" id="status" aria-labelledby="sl-status-h">
@@ -117,6 +136,8 @@
   </div>
   <p style="text-align:center"><img src="/assets/kesher-status/kesher-lachaim-status.png" width="1080" height="1920" loading="lazy" style="width:100%;max-width:17rem;height:auto;border-radius:14px" alt="פלייר לסטטוס: מחפשים שידוך? קשר לחיים, בחינם. מתנה: כרטיס שידוכים מעוצב. hakelim.com/kelim/shiduchim"></p>
 </section>
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/takanon/">תקנון קשר לחיים</a> · <a class="gold" href="/kelim/pratiut/#kesher">פרטיות</a></p>
 
 
 
@@ -191,11 +212,11 @@
 </div>
 <script src="/assets/kelim.js?v=a4f571d5" defer></script>
 <script src="/assets/kurs.js?v=2ed8ae6c" defer></script>
-<script src="/assets/shiduchim.js?v=9e2e8caa" defer></script><script src="/assets/kesher-sheli.js?v=4e14cddf" defer></script>
+<script src="/assets/shiduchim.js?v=713cdb9f" defer></script><script src="/assets/kesher-sheli.js?v=4e14cddf" defer></script><script src="/assets/shiduchim-maagar.js?v=37810c5e" defer></script>
 <script src="/assets/hakraa-daf.js?v=be92b1e9" defer></script>
 <script src="/assets/search.js?v=0f9dedf8" defer></script>
 <script src="/assets/discover.js?v=2f413188" defer></script>
-<script src="/assets/discover2.js?v=a6567df1" defer></script>
-<script src="/assets/helper.js?v=60cf4e91" defer></script>
+<script src="/assets/discover2.js?v=0f211770" defer></script>
+<script src="/assets/helper.js?v=dc94b85b" defer></script>
 </body>
 </html>

@@ -123,10 +123,27 @@
       api('/join', d).then(function (j) {
         btn.disabled = false;
         if (j.error) { say(msg, ERR[j.error] || 'לא הצלחנו לשמור כרגע. נסו שוב בעוד כמה דקות.', true); return; }
-        if (j.exists) { say(msg, 'המייל הזה כבר ברשימה. האזור האישי נפתח בטלפון שבו נרשמתם, או בקישור האישי ששמרתם.'); return; }
-        set('sh-me', j.token); set('m30-kg', d.gender); kitMail(d.email, d.gender, j.token, j.code); used('join'); set('sh-prefill', ''); if (d.ref) ga('sh_ref_join', { src: get('sh-src') }); try { if (window.gtag) gtag('event', 'sh_join', { src: get('sh-src') }); if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'kesher_lachaim_join' }); } catch (e2) {} say(msg, ''); counter(); showMe(true);
+        if (j.exists) { say(msg, 'המייל הזה כבר ברשימה. האזור האישי נפתח בטלפון שבו נרשמתם, או בקישור שנשלח למייל.'); loginButton(msg, d.email); return; }
+        set('sh-me', j.token); set('m30-kg', d.gender); kitMail(d.email, d.gender, j.token, j.code); used('join'); set('sh-prefill', ''); if (d.ref) ga('sh_ref_join', { src: get('sh-src') }); try { if (window.gtag) gtag('event', 'sh_join', { src: get('sh-src') }); if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'kesher_lachaim_join' }); } catch (e2) {} say(msg, ''); counter(); showMe(true); goBack(msg);
       }).catch(function () { btn.disabled = false; say(msg, 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.', true); });
     });
+  }
+
+  // מי שהגיע להירשם מתוך בונה הכרטיס חוזר לשם להעלות אותו (השהיה קצרה כדי שהמדידה והמייל יישלחו)
+  function goBack(msg) {
+    if (get('sh-back') !== 'kartis') return;
+    set('sh-back', '');
+    if (msg) say(msg, 'נרשמתם! מחזירים אתכם לכרטיס…');
+    setTimeout(function () { location.href = '/kelim/shiduchim/kartis/#maagar'; }, 1500);
+  }
+  function loginButton(msg, email) {
+    var b = el('button', 'btn btn-line btn-sm', 'לשלוח לי קישור כניסה למייל'); b.type = 'button';
+    b.onclick = function () {
+      b.disabled = true;
+      api('/login', { email: email }).then(function (j) { say(msg, j.ok ? 'קישור כניסה בדרך למייל. בדקו גם בספאם.' : 'לא הצלחנו לשלוח כרגע. נסו שוב מאוחר יותר.', !j.ok); })
+        .catch(function () { b.disabled = false; });
+    };
+    msg.appendChild(document.createElement('br')); msg.appendChild(b);
   }
 
   // 5.12.2026: המתנה השנייה (מה כותבים אחרי הפגישה) נשלחת גם במייל, דרך צינור הלידים (מקור "קשר לחיים: הצטרפות")
@@ -145,7 +162,7 @@
     if (!me || !t) return;
     api('/me', { t: t }).then(function (j) {
       if (j._status === 404) { set('sh-me', ''); return; }
-      if (j.ok) render(j, t, scroll);
+      if (j.ok) { render(j, t, scroll); if (location.hash === '#me') goBack(); }
     }).catch(function () {});
   }
   function render(j, t, scroll) {

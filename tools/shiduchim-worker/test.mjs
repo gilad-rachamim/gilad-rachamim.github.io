@@ -130,4 +130,71 @@ assert.equal((await call('/status', { t: boss.token, status: 'free' }))[1].statu
 assert.equal(db.prepare("SELECT engaged FROM waitlist WHERE email='boss@example.com'").get().engaged, '');
 await call('/leave', { t: boss.token });
 assert.equal(db.prepare('SELECT COUNT(*) AS n FROM mailq').get().n, 0);
+// ---------- המאגר, שלב א: כרטיס, תמונה, הסכמות, מנהל, כניסה ----------
+db.exec('DELETE FROM waitlist; DELETE FROM mailq; DELETE FROM usage; DELETE FROM consents');
+const ADM = { 'X-Admin': 'test-admin-secret-123' };
+const u = (await call('/join', { ...base, email: 'card@example.com' }, '20.0.0.1'))[1];
+const card = { gender: 'm', name: 'בדיקה', age: '27', area: 'מרכז', status: 'רווק', about: 'שורה\nשנייה <b>', contact: 'דרך אמא' };
+const save = { t: u.token, card, publish: true, declare: true, photoOk: true, photoMode: 'all' };
+for (const k of ['publish', 'declare', 'photoOk']) assert.deepEqual(await call('/card/save', { ...save, [k]: false }), [400, { error: 'consent' }]);
+assert.deepEqual(await call('/card/save', { ...save, card: { ...card, age: 17 } }), [400, { error: 'age' }]);
+assert.deepEqual(await call('/card/save', { ...save, card: { ...card, gender: 'f' } }), [400, { error: 'gender' }]);
+assert.equal((await call('/card/save', { ...save, t: 'wrong-token-123' }))[0], 404);
+const jpg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(500, 7)]).toString('base64');
+assert.deepEqual(await call('/card/photo', { t: u.token, jpg }), [400, { error: 'consent' }]); // תמונה לפני הסכמה
+assert.equal((await call('/card/save', save))[1].state, 'pending');
+assert.deepEqual(await call('/card/photo', { t: u.token, jpg: Buffer.from('PNG-not-jpeg'.repeat(20)).toString('base64') }), [400, { error: 'photo' }]);
+assert.deepEqual(await call('/card/photo', { t: u.token, jpg: Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(310000)]).toString('base64') }), [400, { error: 'big' }]);
+assert.equal((await call('/card/photo', { t: u.token, jpg }))[1].ok, true);
+const got = (await call('/card/mine', { t: u.token }))[1];
+assert.equal(got.state, 'pending'); assert.equal(got.card.about, 'שורה\nשנייה  b'); assert.equal(got.photo, 'data:image/jpeg;base64,' + jpg);
+assert.equal(db.prepare('SELECT COUNT(*) AS n FROM consents').get().n, 3);
+assert.ok(!JSON.stringify(db.prepare('SELECT * FROM consents').all()).includes('@'));
+// כרטיס ממתין לא חוזר באף נקודת קצה ציבורית, ו-/stats לא מכיל כרטיסים
+for (const p of ['/count', '/netunim']) assert.ok(!JSON.stringify((await call(p))[1]).includes('בדיקה'), p);
+assert.ok(!JSON.stringify((await call('/sheli', { c: u.code }))[1]).includes('בדיקה'));
+const st2 = JSON.stringify((await call('/stats', null, '1.1.1.1', 'https://hakelim.com', ADM))[1]);
+assert.ok(!st2.includes('בדיקה') && !st2.includes('דרך אמא') && !st2.includes('data:image'));
+// מנהל
+assert.equal((await call('/admin/queue'))[0], 401);
+assert.equal((await call('/admin/review', { who: 1, action: 'approve' }))[0], 401);
+const q = (await call('/admin/queue', null, '1.1.1.1', 'null', ADM))[1];
+assert.equal(q.cards.length, 1); assert.equal(q.cards[0].email, 'card@example.com'); assert.ok(q.cards[0].photo);
+const rv = { who: q.cards[0].who, submitted: q.cards[0].submitted };
+assert.equal((await call('/admin/review', { ...rv, action: 'reject' }, '1.1.1.1', 'null', ADM))[0], 400);
+assert.equal((await call('/admin/review', { ...rv, submitted: '2000', action: 'approve' }, '1.1.1.1', 'null', ADM))[0], 409);
+assert.equal((await call('/admin/review', { ...rv, action: 'reject', note: 'תמונה לא ברורה' }, '1.1.1.1', 'null', ADM))[1].state, 'rejected');
+assert.equal((await call('/card/mine', { t: u.token }))[1].note, 'תמונה לא ברורה');
+assert.equal((await call('/card/save', save))[1].ok, true);
+const q2 = (await call('/admin/queue', null, '1.1.1.1', 'null', ADM))[1].cards[0];
+assert.equal((await call('/admin/review', { who: q2.who, submitted: q2.submitted, action: 'approve' }, '1.1.1.1', 'null', ADM))[1].state, 'approved');
+assert.equal((await call('/card/mode', { t: u.token, photoMode: 'mutual' }))[1].photoMode, 'mutual');
+assert.equal((await call('/card/mine', { t: u.token }))[1].state, 'approved');
+assert.equal((await call('/card/mode', { t: u.token, photoMode: 'none' }))[1].ok, true);
+assert.equal(db.prepare('SELECT COUNT(*) AS n FROM photos').get().n, 0);
+assert.equal((await call('/card/mode', { t: u.token, photoMode: 'all' }))[0], 400);
+assert.equal((await call('/card/save', save))[1].ok, true);   // שמירה שלישית היום
+assert.equal((await call('/card/save', save))[0], 429);       // רביעית נחסמת
+assert.equal((await call('/card/photo', { t: u.token, jpg }))[1].ok, true);
+// כניסה: אותה תשובה לרשום ולא רשום, הקישור הישן מוחלף רק בשליחה
+const mails = [];
+globalThis.fetch = async (_u, o) => { mails.push(o.body.get('nonce')); return new Response('ok'); };
+assert.deepEqual(await call('/login', { email: 'nobody@example.com' }, '30.0.0.1'), [200, { ok: true }]);
+assert.equal(mails.length, 0);
+for (let i = 0; i < 5; i++) assert.deepEqual(await call('/login', { email: 'CARD@example.com' }, '30.0.0.2'), [200, { ok: true }]);
+assert.equal(mails.length, 3);
+assert.equal((await call('/me', { t: u.token }))[0], 200);
+const li = (await call('/claim', { nonce: mails[2] }, '9.9.9.9', ''))[1];
+assert.equal(li.kind, 'login'); assert.notEqual(li.token, u.token);
+assert.equal((await call('/me', { t: u.token }))[0], 404);
+assert.equal((await call('/card/mine', { t: li.token }))[1].state, 'pending');
+db.prepare("UPDATE mailq SET created = '2000-01-01T00:00:00Z' WHERE nonce = ?").run(mails[1]);
+assert.equal((await call('/claim', { nonce: mails[1] }, '9.9.9.9', ''))[0], 404);
+for (let i = 0; i < 12; i++) await call('/login', { email: 'x@example.com' }, '30.0.0.3');
+assert.equal((await call('/login', { email: 'x@example.com' }, '30.0.0.3'))[0], 429);
+// /leave מוחק כרטיס ותמונה; תיעוד ההסכמה המגובב נשאר
+await call('/leave', { t: li.token });
+for (const tbl of ['cards', 'photos', 'waitlist', 'mailq']) assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${tbl}`).get().n, 0, tbl);
+assert.equal(db.prepare('SELECT COUNT(*) AS n FROM usage WHERE who != 0').get().n, 0);
+assert.ok(db.prepare('SELECT COUNT(*) AS n FROM consents').get().n > 0);
 console.log('כל הבדיקות עברו');

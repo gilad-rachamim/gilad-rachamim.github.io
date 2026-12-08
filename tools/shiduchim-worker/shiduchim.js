@@ -1,5 +1,7 @@
 // רשימת הפתיחה של "קשר לחיים" (/kelim/shiduchim/) ובקשות הקדשה. Cloudflare Worker + D1, נפרד מכל שרת אחר.
-// נשמר: מייל, גבר/אישה, גיל, אזור, פנוי/תפוס, קוד הזמנה. בלי שם, טלפון או תמונה. כתובת IP רק כ-hash עם סוד (הגבלת ספאם).
+// ברשימה נשמר: מייל, גבר/אישה, גיל, אזור, פנוי/תפוס, קוד הזמנה. כתובת IP רק כ-hash עם סוד (הגבלת ספאם).
+// שלב א של המאגר (8.12.2026): מי שבוחר מעלה כרטיס ותמונה, בהסכמה מפורשת. אף נקודת קצה ציבורית לא מחזירה אותם;
+// רק בעל הכרטיס (token) ורק גילעד (env.ADMIN, לאישור) רואים אותם.
 const ORIGINS = ['https://hakelim.com', 'https://www.hakelim.com', 'https://gilad-rachamim.github.io'];
 const AREAS = ['צפון', 'חיפה והקריות', 'שרון', 'מרכז', 'ירושלים והסביבה', 'יהודה ושומרון', 'שפלה', 'דרום', 'חו"ל'];
 const KINDS = ['zivug', 'refua', 'ilui', 'hodaya'];
@@ -43,9 +45,9 @@ async function addEvent(env, type, src, ip) {
   await env.DB.prepare('INSERT INTO events (type, src, day, ip) VALUES (?,?,?,?)').bind(type, src || '', day(), ip || '').run();
 }
 
-async function body(req) {
+async function body(req, max = 4000) {
   const t = await req.text();
-  if (t.length > 4000) throw new Error('big');
+  if (t.length > max) throw new Error('big');
   return JSON.parse(t || '{}');
 }
 
@@ -64,6 +66,11 @@ async function referrals(env, code) {
   return r.n;
 }
 
+async function poke(env, ctx, nonce) {
+  const send = fetch(env.MAILER || MAILER, { method: 'POST', body: new URLSearchParams({ 'מקור': 'קשר לחיים: דואר', nonce }) }).catch(() => {});
+  if (ctx && ctx.waitUntil) ctx.waitUntil(send); else await send;
+}
+
 // מתנה על כל 3 שהצטרפו דרך אותו קוד. כשל כאן לא מפיל את ההרשמה
 async function gift(env, ctx, ref) {
   try {
@@ -75,8 +82,7 @@ async function gift(env, ctx, ref) {
       .bind(rand(32), who.id, n, new Date().toISOString()).run();
     const q = await env.DB.prepare("SELECT nonce FROM mailq WHERE who = ? AND kind = 'gift' AND n = ? AND claimed = ''").bind(who.id, n).first();
     if (!q) return;
-    const send = fetch(env.MAILER || MAILER, { method: 'POST', body: new URLSearchParams({ 'מקור': 'קשר לחיים: דואר', nonce: q.nonce }) }).catch(() => {});
-    if (ctx && ctx.waitUntil) ctx.waitUntil(send); else await send;
+    await poke(env, ctx, q.nonce);
   } catch (e) {}
 }
 
@@ -91,9 +97,14 @@ async function sheli(req, env, d) {
 // פעם אחת לכל nonce: רק מי שמחזיק nonce שנוצר בשרת מקבל כתובת לשליחה
 async function claim(req, env, d) {
   const nonce = clip(d.nonce, 40);
-  const q = nonce.length >= 16 && await env.DB.prepare("UPDATE mailq SET claimed = ? WHERE nonce = ? AND claimed = '' RETURNING who, kind, n")
+  const q = nonce.length >= 16 && await env.DB.prepare("UPDATE mailq SET claimed = ? WHERE nonce = ? AND claimed = '' RETURNING who, kind, n, created")
     .bind(new Date().toISOString(), nonce).first();
   if (!q) return json(req, { error: 'nonce' }, 404);
+  if (q.kind === 'login') {
+    // קישור כניסה: תקף יום, ומחליף את הקישור הישן ברגע השליחה (אם דלף – מפסיק לעבוד)
+    if (Date.now() - Date.parse(q.created) > 86400000) return json(req, { error: 'old' }, 404);
+    await env.DB.prepare('UPDATE waitlist SET token = ? WHERE id = ?').bind(rand(18), q.who).run();
+  }
   const w = await env.DB.prepare('SELECT email, code, token FROM waitlist WHERE id = ?').bind(q.who).first();
   if (!w) return json(req, { error: 'gone' }, 404);
   const t = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist').first();
@@ -210,11 +221,166 @@ async function stats(req, env) {
   return json(req, { ok: true, minuf, day: d0, waitlist, taken, totals, byDay, bySrc, gender, area, topInviters: top, hakdasha: hak });
 }
 
+// ---------- המאגר, שלב א: העלאת כרטיס לאישור ----------
+const CONSENT_VER = '2026-12-08';
+const PHOTO_MAX = 300 * 1024;
+const SAVE_PER_DAY = 3, PHOTO_PER_DAY = 5, LOGIN_PER_HOUR = 3, LOGIN_IP_PER_DAY = 10;
+const CARD_MAX = { name: 24, city: 30, height: 8, life: 30, work: 80, family: 100, about: 240, want: 240, ages: 12, contact: 60 };
+const MARITAL = { m: ['רווק', 'גרוש', 'אלמן'], f: ['רווקה', 'גרושה', 'אלמנה'] };
+const MODES = ['all', 'mutual', 'none'];
+// כמו clip, אבל שומר ירידות שורה בטקסטים
+const text = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0009\u000b-\u001f<>]/g, ' ').trim().slice(0, n);
+
+// תקרה: מגדיל מונה ומחזיר אם עדיין בתוך המכסה לתקופה (יום או שעה)
+async function take(env, who, kind, period, cap) {
+  const r = await env.DB.prepare('INSERT INTO usage (who, day, kind, n) VALUES (?,?,?,1) ON CONFLICT (who, day, kind) DO UPDATE SET n = n + 1 RETURNING n')
+    .bind(who, period, kind).first();
+  return r.n <= cap;
+}
+async function mailHash(env, id) {
+  const w = await env.DB.prepare('SELECT email FROM waitlist WHERE id = ?').bind(id).first();
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode((env.SALT || 'dev') + '|' + w.email));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function logConsent(req, env, id, kinds) {
+  const hash = await mailHash(env, id), iph = await ipHash(req, env), at = new Date().toISOString();
+  for (const k of kinds) {
+    await env.DB.prepare('INSERT INTO consents (mailhash, kind, ver, at, iph) VALUES (?,?,?,?,?)').bind(hash, k, CONSENT_VER, at, iph).run();
+  }
+}
+
+async function cardSave(req, env, d, me) {
+  const c = d.card || {};
+  const mode = d.photoMode;
+  if (!MODES.includes(mode)) return json(req, { error: 'mode' }, 400);
+  if (d.publish !== true || d.declare !== true || (mode !== 'none' && d.photoOk !== true)) return json(req, { error: 'consent' }, 400);
+  if (c.gender !== me.gender) return json(req, { error: 'gender' }, 400);
+  const age = Number(c.age);
+  if (!Number.isInteger(age) || age < 18 || age > 99) return json(req, { error: 'age' }, 400);
+  if (!AREAS.includes(c.area)) return json(req, { error: 'area' }, 400);
+  const card = { gender: me.gender, age, area: c.area, status: MARITAL[me.gender].includes(c.status) ? c.status : '' };
+  for (const [k, n] of Object.entries(CARD_MAX)) card[k] = text(c[k], n);
+  if (card.name.length < 2) return json(req, { error: 'name' }, 400);
+  if (!(await take(env, me.id, 'card', day(), SAVE_PER_DAY))) return json(req, { error: 'limit' }, 429);
+  const now = new Date().toISOString(), suggest = d.suggest === true ? 1 : 0;
+  await env.DB.prepare(`INSERT INTO cards (who, data, state, photo_mode, suggest_ok, consent_ver, consent_at, submitted) VALUES (?,?,'pending',?,?,?,?,?)
+    ON CONFLICT (who) DO UPDATE SET data = excluded.data, state = 'pending', photo_mode = excluded.photo_mode, suggest_ok = excluded.suggest_ok,
+    consent_ver = excluded.consent_ver, consent_at = excluded.consent_at, submitted = excluded.submitted, reviewed = '', note = ''`)
+    .bind(me.id, JSON.stringify(card), mode, suggest, CONSENT_VER, now, now).run();
+  if (mode === 'none') await env.DB.prepare('DELETE FROM photos WHERE who = ?').bind(me.id).run();
+  await logConsent(req, env, me.id, ['publish', 'declare', ...(mode === 'none' ? [] : ['photo']), ...(suggest ? ['suggest'] : [])]);
+  return json(req, { ok: true, state: 'pending' });
+}
+
+async function cardPhoto(req, env, d, me) {
+  const c = await env.DB.prepare('SELECT photo_mode FROM cards WHERE who = ?').bind(me.id).first();
+  if (!c || c.photo_mode === 'none') return json(req, { error: 'consent' }, 400);
+  let bytes;
+  try {
+    const bin = atob(String(d.jpg || '').replace(/^data:image\/jpeg;base64,/, ''));
+    bytes = Uint8Array.from(bin, (x) => x.charCodeAt(0));
+  } catch (e) { return json(req, { error: 'photo' }, 400); }
+  if (bytes.length > PHOTO_MAX) return json(req, { error: 'big' }, 400);
+  if (bytes.length < 100 || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) return json(req, { error: 'photo' }, 400);
+  if (!(await take(env, me.id, 'photo', day(), PHOTO_PER_DAY))) return json(req, { error: 'limit' }, 429);
+  const now = new Date().toISOString();
+  await env.DB.prepare('INSERT OR REPLACE INTO photos (who, jpg, bytes, uploaded) VALUES (?,?,?,?)').bind(me.id, bytes, bytes.length, now).run();
+  await env.DB.prepare("UPDATE cards SET state = 'pending', submitted = ?, reviewed = '', note = '' WHERE who = ?").bind(now, me.id).run();
+  return json(req, { ok: true });
+}
+
+async function photoUrl(env, who) {
+  const p = await env.DB.prepare('SELECT jpg FROM photos WHERE who = ?').bind(who).first();
+  if (!p) return '';
+  const b = new Uint8Array(p.jpg);
+  let bin = '';
+  for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return 'data:image/jpeg;base64,' + btoa(bin);
+}
+
+async function cardMine(req, env, me) {
+  const c = await env.DB.prepare('SELECT data, state, photo_mode, suggest_ok, note FROM cards WHERE who = ?').bind(me.id).first();
+  if (!c) return json(req, { ok: true, card: null });
+  return json(req, { ok: true, card: JSON.parse(c.data), state: c.state, note: c.note, photoMode: c.photo_mode, suggest: !!c.suggest_ok, photo: await photoUrl(env, me.id) });
+}
+
+// שינוי הצגת התמונה בלי להעלות מחדש. "בלי תמונה" מוחק אותה; להחזיר תמונה אפשר רק בהעלאה עם הסכמה
+async function cardMode(req, env, d, me) {
+  const c = await env.DB.prepare('SELECT photo_mode FROM cards WHERE who = ?').bind(me.id).first();
+  if (!c || !MODES.includes(d.photoMode) || (c.photo_mode === 'none' && d.photoMode !== 'none')) return json(req, { error: 'mode' }, 400);
+  await env.DB.prepare('UPDATE cards SET photo_mode = ? WHERE who = ?').bind(d.photoMode, me.id).run();
+  if (d.photoMode === 'none') await env.DB.prepare('DELETE FROM photos WHERE who = ?').bind(me.id).run();
+  else if (d.photoMode !== c.photo_mode) await logConsent(req, env, me.id, ['photo-' + d.photoMode]);
+  return json(req, { ok: true, photoMode: d.photoMode });
+}
+
+async function dropCard(env, id) {
+  await env.DB.prepare('DELETE FROM photos WHERE who = ?').bind(id).run();
+  await env.DB.prepare('DELETE FROM cards WHERE who = ?').bind(id).run();
+}
+
+// קישור כניסה למייל. התשובה זהה תמיד, כדי שאי אפשר לגלות מי רשום
+async function login(req, env, d, ctx) {
+  const email = clip(d.email, 120).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(req, { error: 'email' }, 400);
+  if (!(await take(env, 0, 'login-' + await ipHash(req, env), day(), LOGIN_IP_PER_DAY))) return json(req, { error: 'limit' }, 429);
+  const w = await env.DB.prepare('SELECT id FROM waitlist WHERE email = ?').bind(email).first();
+  if (w && await take(env, w.id, 'login', new Date().toISOString().slice(0, 13), LOGIN_PER_HOUR)) {
+    const nonce = rand(32);
+    await env.DB.prepare("INSERT OR REPLACE INTO mailq (nonce, who, kind, n, created) VALUES (?,?,'login',?,?)")
+      .bind(nonce, w.id, Date.now(), new Date().toISOString()).run();
+    await poke(env, ctx, nonce);
+  }
+  return json(req, { ok: true });
+}
+
+// ---------- מנהל: תור האישורים. רק עם env.ADMIN ----------
+const isAdmin = (req, env) => { const a = req.headers.get('X-Admin') || ''; return !!env.ADMIN && a.length >= 12 && a === env.ADMIN; };
+
+async function adminQueue(req, env) {
+  const rows = (await env.DB.prepare(`SELECT c.who, c.data, c.photo_mode, c.suggest_ok, c.submitted, w.email, w.age AS reg_age FROM cards c
+    JOIN waitlist w ON w.id = c.who WHERE c.state = 'pending' ORDER BY c.submitted LIMIT 20`).all()).results || [];
+  const cards = [];
+  for (const r of rows) {
+    cards.push({ who: r.who, card: JSON.parse(r.data), photoMode: r.photo_mode, suggest: !!r.suggest_ok, submitted: r.submitted, email: r.email, regAge: r.reg_age, photo: await photoUrl(env, r.who) });
+  }
+  const counts = (await env.DB.prepare('SELECT state, COUNT(*) AS n FROM cards GROUP BY state').all()).results || [];
+  return json(req, { ok: true, cards, counts: Object.fromEntries(counts.map((x) => [x.state, x.n])) });
+}
+
+async function adminReview(req, env, d) {
+  const state = d.action === 'approve' ? 'approved' : d.action === 'reject' ? 'rejected' : '';
+  const note = text(d.note, 200);
+  if (!state) return json(req, { error: 'action' }, 400);
+  if (state === 'rejected' && !note) return json(req, { error: 'note' }, 400);
+  // submitted חייב להתאים: אם הכרטיס השתנה אחרי שנפתח בדף, לא מאשרים משהו שלא נראה
+  const r = await env.DB.prepare('UPDATE cards SET state = ?, note = ?, reviewed = ? WHERE who = ? AND submitted = ? RETURNING who')
+    .bind(state, state === 'rejected' ? note : '', new Date().toISOString(), Number(d.who) || 0, clip(d.submitted, 30)).first();
+  if (!r) return json(req, { error: 'changed' }, 409);
+  return json(req, { ok: true, state });
+}
+
+// דף המנהל נפתח כקובץ מהמחשב (Origin: null). ההרשאה היא הסוד בכותרת בלבד, בלי עוגיות
+async function admin(req, env, path) {
+  let res;
+  if (!isAdmin(req, env)) res = json(req, { error: 'auth' }, 401);
+  else if (req.method === 'GET' && path === '/admin/queue') res = await adminQueue(req, env);
+  else if (req.method === 'POST' && path === '/admin/review') res = await adminReview(req, env, await body(req));
+  else res = json(req, { error: 'notfound' }, 404);
+  res.headers.set('Access-Control-Allow-Origin', '*');
+  return res;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
-    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
+    if (req.method === 'OPTIONS') {
+      const h = cors(req);
+      if (path.startsWith('/admin/')) h['Access-Control-Allow-Origin'] = '*';
+      return new Response(null, { status: 204, headers: h });
+    }
     try {
+      if (path.startsWith('/admin/')) return await admin(req, env, path);
       if (req.method === 'GET' && path === '/count') {
         const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist').first();
         const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM events WHERE type = 'card_built'").first();
@@ -225,7 +391,18 @@ export default {
       if (req.method !== 'POST') return json(req, { error: 'notfound' }, 404);
       const o = req.headers.get('Origin');
       if (o && cors(req)['Access-Control-Allow-Origin'] !== o) return json(req, { error: 'origin' }, 403);
-      const d = await body(req);
+      const d = await body(req, path === '/card/photo' ? 420000 : 4000);
+      if (path === '/login') return await login(req, env, d, ctx);
+      if (path.startsWith('/card/')) {
+        const me = await byToken(env, d.t);
+        if (!me) return json(req, { error: 'token' }, 404);
+        if (path === '/card/save') return await cardSave(req, env, d, me);
+        if (path === '/card/photo') return await cardPhoto(req, env, d, me);
+        if (path === '/card/mine') return await cardMine(req, env, me);
+        if (path === '/card/mode') return await cardMode(req, env, d, me);
+        if (path === '/card/delete') { await dropCard(env, me.id); return json(req, { ok: true }); }
+        return json(req, { error: 'notfound' }, 404);
+      }
       if (path === '/join') return join(req, env, d, ctx);
       if (path === '/sheli') return sheli(req, env, d);
       if (path === '/claim') return claim(req, env, d);
@@ -235,6 +412,8 @@ export default {
         const me = await byToken(env, d.t);
         if (!me) return json(req, { error: 'token' }, 404);
         if (path === '/leave') {
+          await dropCard(env, me.id);
+          await env.DB.prepare('DELETE FROM usage WHERE who = ?').bind(me.id).run();
           await env.DB.prepare('DELETE FROM mailq WHERE who = ?').bind(me.id).run();
           await env.DB.prepare('DELETE FROM waitlist WHERE id = ?').bind(me.id).run();
           return json(req, { ok: true });

@@ -1195,6 +1195,11 @@ function kesherMailBody_(j) {
   var sheli = home + 'sheli/?c=' + j.code + '&utm_source=mail&utm_medium=' + (j.kind === 'once' ? 'once' : 'gift') + '&utm_campaign=kesher_' + j.kind;
   var a = function (url) { return '<a href="' + url + '" style="color:#1a5fb4;font-weight:bold;word-break:break-all">' + url + '</a>'; };
   var out = '<div style="margin-top:22px;font-size:13px;color:#888">לא רוצים מיילים? להסרה מהרשימה: <a href="' + home + '#me=' + j.token + '" style="color:#888">' + home + '#me=' + j.token + '</a></div>';
+  if (j.kind === 'login') {
+    var inUrl = home + '#me=' + j.token;
+    return ['קישור הכניסה שלך ל"קשר לחיים"', 'שלום,' + BR + 'ביקשת קישור כניסה. לוחצים כאן:<br>' + gBtn(inUrl, 'להיכנס לאזור האישי') + BR +
+      'הקישור אישי, לא להעביר אותו. הקישור הקודם הוחלף ולא יעבוד יותר.' + BR + 'לא ביקשת? הפרטים שלך לא השתנו. מעכשיו נכנסים עם הקישור הזה.' + BR + 'גילעד'];
+  }
   if (j.kind === 'gift') return ['מגיעה לך מתנה שווה 🎁', 'שלום,' + BR + 'איזה כיף: ' + Number(j.n) + ' כבר הצטרפו ל"קשר לחיים" בזכותך. מגיעה לך מתנה שווה, והיא מחכה בדף האישי שלך:<br>' +
     gBtn(sheli, 'לפתוח את המתנה') + BR + 'ועוד דבר: מעכשיו את/ה בין הראשונים להיכנס כשהמאגר נפתח.' + BR + 'תודה מכל הלב,<br>גילעד' + out];
   var total = Number(j.total), left = Math.max(0, KESHER_OPEN_AT - total);
@@ -1224,6 +1229,7 @@ function kesherMail_(p) {
     if (r.getResponseCode() !== 200) return 'gone';
     j = JSON.parse(r.getContentText());
   } catch (eC) { log('קשר לחיים: claim נכשל: ' + eC); return 'error'; }
+  if (j.kind !== 'once' && j.kind !== 'gift' && j.kind !== 'login') return 'kind';   // סוג לא מוכר לא יקבל את מייל הרשימה בטעות
   var m = kesherMailBody_(j);
   try { giftSend(j.email, m[0], wrapGift(m[1], '', SHEELOT_SLUG), SHEELOT_SLUG, bridgeOn_() ? SENDER_FROM : ''); }
   catch (eM) { log('קשר לחיים: מייל ' + j.kind + ' נכשל: ' + eM); return 'fail'; }
