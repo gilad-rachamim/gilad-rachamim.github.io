@@ -124,7 +124,7 @@
   var mine = $('mc-box');
   if (mine) (function () {
     var msg = $('mc-msg'), t = get('sh-me');
-    function out() { mine.hidden = true; $('mc-none').hidden = true; $('mc-out').hidden = false; say(msg, ''); }
+    function out() { mine.hidden = true; $('mc-none').hidden = true; $('mc-login').hidden = false; say(msg, ''); }
     function empty() { mine.hidden = true; $('mc-none').hidden = false; say(msg, ''); }
     function show(j) {
       say(msg, '');
