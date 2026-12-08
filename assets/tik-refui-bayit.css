@@ -12,6 +12,8 @@
 
 .tr-bb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;width:100%;min-height:76px;margin:0 0 .75rem;padding:.7rem 1rem;border:2px solid var(--tr-edge);border-radius:18px;background:var(--tr-card);color:var(--tr-head);font:inherit;font-size:1.35rem;font-weight:700;text-align:center;cursor:pointer;overflow-wrap:anywhere}
 #tr-app .tr-bb small{font-size:.95rem;font-weight:500}
+/* kelim.css כופה אפור כהה על button>small; כאן הטקסט מקבל את צבע הכפתור */
+body[data-site] #tr-app button.tr-bb>small{color:inherit!important}
 .tr-bb.tr-hard{border-color:#0f766e;background:color-mix(in srgb,#0f766e 14%,var(--tr-card))}
 .tr-bb.tr-primary{background:var(--tr-acc);border-color:var(--tr-acc);color:#fff}
 
@@ -29,3 +31,6 @@ html.tr-nomic [data-act=mic]{display:none}
 /* לילה: בלי תנועה */
 html.tr-night :is(#tr-app,.tr-sheet,#tr-toast),html.tr-night :is(#tr-app,.tr-sheet) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 @media (prefers-reduced-motion:reduce){#tr-app *,#tr-toast{transition:none!important;animation:none!important}}
+/* לילה: ניגודיות לתג ולכפתור המועדפים שבראש הדף (בדף הזה בלבד) */
+html[data-theme="dark"] .k-perks .k-tag{color:#0b1f4a}
+html[data-theme="dark"] .k-perks .k-favtop:not([aria-pressed="true"]){background:transparent}
