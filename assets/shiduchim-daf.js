@@ -2,7 +2,7 @@
 // אף כרטיס לא נמצא ב-HTML: הכול מגיע מהשרת אחרי כניסה. הקוד האישי ('sh-me') נשלח רק בגוף POST.
 (function () {
   'use strict';
-  var api = window.shApi, app = document.getElementById('mg-app');
+  var api = window.shApi, app = document.getElementById('mg-app'), demo = window.shDemo; // demo: מצב הבודק
   if (!api || !app) return;
   var API = 'https://shiduchim.gilad4049.workers.dev';
   try { var o = localStorage.getItem('sh-api'); if (o && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API = o; } catch (e) {}
@@ -15,7 +15,7 @@
   function link(cls, text, href) { var a = el('a', cls, text); a.href = href; return a; }
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
   function say(node, text, bad) { node.textContent = text; node.className = 'sh-msg' + (bad ? ' err' : ''); }
-  function ga(name) { try { if (window.gtag) gtag('event', name); } catch (e) {} }
+  function ga(name) { try { if (window.gtag && !demo) gtag('event', name); } catch (e) {} }
 
   var OFFLINE = 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.';
   var ERR = {
@@ -33,7 +33,7 @@
   var REL = { sent: 'שלחתם בקשה', incoming: 'מחכה לתשובה שלכם', open: 'שיחה פתוחה', done: 'לא התקדם הפעם' };
   var SAFE = 'פגישה ראשונה – במקום ציבורי, ולספר למישהו קרוב לאן הולכים.';
 
-  var token = get('sh-me');
+  var token = demo ? 'demo' : get('sh-me');
   var msg = $('mg-msg'), box = $('mg-state'), main = $('mg-main'), grid = $('mg-grid'), moreBtn = $('mg-more'), sheet = $('mg-sheet');
   var viewerCode = '', page = 0, filters = {};
 
@@ -80,6 +80,7 @@
 
   // ---------- תמונה: מצוירת על canvas עם קוד הצופה, בלי כתובת ציבורית ----------
   function drawPhoto(holder, id, size) {
+    if (demo) { demo.photo(holder); return; }
     fetch(API + '/photo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: token, id: id, size: size }) })
       .then(function (r) { if (!r.ok) throw new Error('photo'); return r.blob(); })
       .then(function (blob) {
@@ -274,7 +275,7 @@
       if (!window.confirm('לחסום? לא תראו זה את זה יותר.')) return;
       post('/block', { id: id }).then(function (j) {
         if (!j.ok) { say(note, errText(j), true); return; }
-        close(); refresh(); say(msg, 'נחסם. לא תראו זה את זה יותר.');
+        close(); if (!$('mg-p-offers').hidden) offers(); load(true).then(function () { say(msg, 'נחסם. לא תראו זה את זה יותר.'); });
       }).catch(fail(note));
     }));
     d.appendChild(r);
@@ -324,6 +325,7 @@
   var tj = $('mg-join');
   if (tj) tj.addEventListener('click', function () { set('sh-back', 'kartis'); });
 
+  if (demo) { demo.start = function () { app.hidden = false; load(true); }; return; }
   if (!token) { out(); return; }
   app.hidden = false;
   $('mg-out').hidden = true;
