@@ -3,6 +3,8 @@
 // שלב א של המאגר (8.12.2026): מי שבוחר מעלה כרטיס ותמונה, בהסכמה מפורשת. אף נקודת קצה ציבורית לא מחזירה אותם.
 // שלב ב: כל עוד env.OPEN אינו '1' רק בעל הכרטיס (token) ורק גילעד (env.ADMIN) רואים אותם. כשפתוח – גם נרשם
 // מאומת עם כרטיס מאושר מהמין השני, ודרך הקשר רק אחרי אישור הדדי.
+import { DEMO, reviewOn, reviewToken, reviewValid } from './review.js';
+
 const ORIGINS = ['https://hakelim.com', 'https://www.hakelim.com', 'https://gilad-rachamim.github.io'];
 const AREAS = ['צפון', 'חיפה והקריות', 'שרון', 'מרכז', 'ירושלים והסביבה', 'יהודה ושומרון', 'שפלה', 'דרום', 'חו"ל'];
 const KINDS = ['zivug', 'refua', 'ilui', 'hodaya'];
@@ -714,6 +716,20 @@ async function admin(req, env, path, ctx) {
   return res;
 }
 
+// מצב הבודק: נתיבי /review/* בלבד. אסימון של נרשם נדחה כאן, ואסימון בודק לא קיים באף טבלה
+async function review(req, env, path, d) {
+  if (!reviewOn(env)) return json(req, { error: 'notfound' }, 404);
+  if (path === '/review/enter') {
+    if (!(await take(env, 0, 'review:' + await ipHash(req, env), day(), 10))) return json(req, { error: 'limit' }, 429);
+    const t = await reviewToken(env, d.code);
+    return t ? json(req, { ok: true, t }) : json(req, { error: 'code' }, 403);
+  }
+  if (path === '/review/browse') {
+    return await reviewValid(env, d.t) ? json(req, { ok: true, cards: DEMO }) : json(req, { error: 'token' }, 404);
+  }
+  return json(req, { error: 'notfound' }, 404);
+}
+
 export default {
   async fetch(req, env, ctx) {
     const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
@@ -735,6 +751,7 @@ export default {
       const o = req.headers.get('Origin');
       if (o && cors(req)['Access-Control-Allow-Origin'] !== o) return json(req, { error: 'origin' }, 403);
       const d = await body(req, path === '/card/photo' ? 420000 : 4000);
+      if (path.startsWith('/review/')) return await review(req, env, path, d);
       if (path === '/login') return await login(req, env, d, ctx);
       if (BROWSE.includes(path)) {
         const me = await byToken(env, d.t);
