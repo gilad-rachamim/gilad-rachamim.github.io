@@ -42,6 +42,7 @@ V = [
     ("3hng97TTklo", "tamlul-dovrim-short", "phone", ["/kelim/tamlul/sicha/"], ch((0, "מי אמר מה"), (6, "מסמנים חלוקה לדוברים"), (13, "מעלים את הקובץ"), (28, "שמירה ודיוק"))),
     ("c0nJHamXdKA", "tamlul-haklatot-madrich-ofki", "phone", ["/kelim/tamlul/"], []),
     ("Md6TRvPfjxM", "tamlul-haklatot-madrich-anachi", "phone", ["/kelim/tamlul/shiur/"], ch((0, "הודעה קולית ארוכה?"), (7, "מעלים קובץ"), (15, "בוחרים שפה"), (23, "מקבלים טקסט"))),
+    ("Udm0qmTyCzM", "kod-imut-madrich-ofki", "phone", ["/kelim/machshev/kod-imut/"], []),
     ("gBgGZKWKtDI", "kod-imut-short-v3", "phone", ["/kelim/machshev/kod-imut/"], ch((0, "קוד אימות מתוך הודעה"), (5, "מדביקים את ההודעה"), (10, "הקוד מוצג בגדול"), (15, "מעתיקים וממלאים"))),
     ("RSrTbPCP87E", "shlichat-fax-short-v3", "computer", ["/kelim/machshev/fax/"], ch((0, "פקס מהטלפון"), (5, "מספר או גוף מהרשימה"), (10, "ממלאים פרטים"), (15, "מצרפים צילום ושולחים"))),
     ("L0t0rmt8CFM", "reel2-fax-chalufa-short", "computer", ["/kelim/machshev/fax/"], ch((0, "שליחת פקס בלי מכשיר"), (7, "מקבלים קובץ אחד ושולחים"))),
