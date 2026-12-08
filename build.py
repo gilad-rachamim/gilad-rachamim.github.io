@@ -1704,7 +1704,7 @@ for path in sorted(SRC.rglob("*.html")):
         "migrate": MIGRATE,
         "og_title": og_t,
         "og_image": og_versioned(meta.get("og_image", og_default)),
-        "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else "",
+        "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else '<meta name="robots" content="max-image-preview:large">',
         "head": meta.get("head_pre", "") + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
         "body_class": (meta.get("body_class", "") + (" is-hub" if seo_is_hub(url_path) else "")).strip(),
         "sprite": SPRITE,
@@ -1883,6 +1883,7 @@ print("video-sitemap:", len(_vsm) - 3, "pages")
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /mohel/todah/\nDisallow: /kelim/apps/*.apk\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/video-sitemap.xml\n", encoding="utf-8", newline="\n")
 print("sitemap:", len(pages), "pages")
 autolink.report(set(INDEX))
+import llms_txt; llms_txt.write(ROOT, BASE, catalog()[0]["topics"], catalog()[1], tool_count())  # /llms.txt: tools/llms_txt.py
 # ---------- אינדקס חיפוש לכל האתר (assets/search-index.json) – נוצר בכל build, נטען בחיפוש שבראש כל דף ----------
 def write_search_index():
     out = []

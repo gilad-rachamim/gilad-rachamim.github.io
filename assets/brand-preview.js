@@ -59,7 +59,7 @@
       }
       var src = "https://hakelim.com" + path;
       code.value = '<iframe src="' + src + '" data-hk-embed title="' + title + '" loading="lazy" style="width:100%;max-width:720px;height:' + h + 'px;border:0;display:block;margin:0 auto"></iframe>\n<script src="https://hakelim.com/assets/hk-embed.js" defer></script>';
-      view.src = path;
+      view.src = path.replace("&emb=1", "");  // התצוגה המקדימה לא נספרת כהטמעה
       view.style.height = h + "px";
     }
     var citySel = $("#em-city", em);
