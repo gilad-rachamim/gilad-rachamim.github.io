@@ -372,7 +372,8 @@ function splitByMel(nt, f, M, t0) {
 // מתקן כל תו כיחידה אחת: מזיז את כולו לתו הקרוב בסולם, והרטט והגלישות נשארים טבעיים
 // mel (שיר מהאתר, מתיקון "בינוני" ומעלה): {M: המנגינה הידועה, t0: הזמן בשיר של תחילת x}. שורה שבה באמת שרים את המנגינה
 // (70% מהזמן בטווח טון וחצי ממנה) מתוקנת לתו של המנגינה עצמה, גם כשהזמר נחת על התו השכן. שורה ששרים אחרת: לפי הסולם, כרגיל.
-function tune(x, sr, pcs, strength, mel) {
+// selfRef (בלי מוזיקה): אין סולם ואין כיוון חיצוני, אז מיישרים לחצאי טונים לפי הגובה שבו הזמר עצמו שר באותה סביבה (±8 שניות)
+function tune(x, sr, pcs, strength, mel, selfRef) {
   var f = pitchTrack(x, sr), n = f.length, sh = new Float32Array(n), has = new Uint8Array(n), k, i, notes = 0, sumAbs = 0, melN = 0, split = 0, edges = [];
   if (!strength) return { y: x, f: f, notes: 0, cents: 0, mel: 0, split: 0 };
   var nts = notesOf(f);
@@ -392,7 +393,7 @@ function tune(x, sr, pcs, strength, mel) {
     if (!mel.nosplit) { var out = []; nts.forEach(function (nt) { var sg = nt.lineOk ? splitByMel(nt, f, M, mel.t0) : null; if (sg) { split++; edges.push.apply(edges, sg.slice(1).map(function (q) { return q.st; })); out.push.apply(out, sg); } else out.push(nt); }); nts = out; }
   }
   nts.forEach(function (nt) {
-    var sc = scaleNote(nt.med, pcs), d = sc - nt.med; if (Math.abs(d) < 0.06) d = 0; d *= strength;
+    var sc = selfRef ? ownNote(nts, nt) : scaleNote(nt.med, pcs), d = sc - nt.med; if (Math.abs(d) < 0.06) d = 0; d *= strength;
     if (nt.follow && nt.mel !== sc) { d += nt.mel - sc; melN++; } // התו הנכון במנגינה הוא לא התו הקרוב בסולם: קופצים אליו
     for (i = nt.st; i <= nt.end; i++) { sh[i] = d; has[i] = 1; } notes++; sumAbs += Math.abs(d) * 100;
   });
@@ -405,6 +406,12 @@ function tune(x, sr, pcs, strength, mel) {
   return { y: psola(x, sr, f, ratio), f: f, notes: notes, cents: notes ? Math.round(sumAbs / notes) : 0, mel: melN, split: split };
 }
 // TD-PSOLA: מקטעים של שתי תקופות, מונחים מחדש במרווח תקופה/יחס. האורך והצבע של הקול נשמרים.
+function ownNote(nts, nt) {
+  var c = 0, s = 0;
+  nts.forEach(function (o) { if (Math.abs(o.st - nt.st) > 800) return; var w = o.end - o.st + 1, a = 2 * Math.PI * o.med; c += w * Math.cos(a); s += w * Math.sin(a); });
+  var off = Math.atan2(s, c) / (2 * Math.PI);
+  return Math.round(nt.med - off) + off;
+}
 function psola(x, sr, f, ratio) {
   var N = x.length, y = new Float32Array(N), ws = new Float32Array(N), hop = sr * 0.01, off = 0.02 * sr, nf = f.length, i;
   function fa(p) { var k = Math.round((p - off) / hop); return k < 0 ? 0 : k >= nf ? nf - 1 : k; }
@@ -596,7 +603,7 @@ function stageFinish(id, o) {
   var sr = T.sr, t0 = Math.round((T.start - (o.shiftS || 0)) / (sr * 0.01)), envM = envFrom(REF.env, t0), M = o.nomel ? null : REF.mel;
   var tg = tighten(T.a, sr, envM, o.tight || 0, 70, M ? envFrom(M.env, t0) : null, M ? M.range : 0);
   var key = REF.key, pcs = o.chromatic || !key.pcs || key.conf < 0.45 ? null : key.pcs;
-  var tn = tune(tg.y, sr, pcs, o.tune || 0, M ? { M: M, t0: (T.start - (o.shiftS || 0)) / sr, thr: o.melThr, nosplit: o.nosplit } : null);
+  var tn = tune(tg.y, sr, pcs, o.tune || 0, M ? { M: M, t0: (T.start - (o.shiftS || 0)) / sr, thr: o.melThr, nosplit: o.nosplit } : null, o.selfRef);
   var y = tn.y === T.a ? new Float32Array(tn.y) : tn.y;
   return { y: y, phrases: tg.phrases, notes: tn.notes, cents: tn.cents, mel: tn.mel, split: tn.split || 0, moved: tg.phrases.filter(function (p) { return p.ms; }).length };
 }
