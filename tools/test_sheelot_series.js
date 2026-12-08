@@ -146,11 +146,11 @@ test('קשר לחיים: דואר – claim לפי nonce, המייל החד-פע
   assert.strictEqual(post('short'), 'missing'); assert.strictEqual(asked.length, 0);
   assert.strictEqual(post('a'.repeat(32)), 'sent');
   const m = t.sent()[0];
-  assert.strictEqual(m.subject, 'אנחנו כבר 19, ואני צריך אתכם 💚');
+  assert.strictEqual(m.subject, 'אנחנו כבר 19, חסר רק עוד אחד לפתיחה! 💚');
   assert.strictEqual(m.to, 'q@x.test');
   ['https://hakelim.com/kelim/shiduchim/?h=abc2345&utm_source=whatsapp&utm_medium=nirshamim',
     'https://hakelim.com/kelim/shiduchim/sheli/?c=abc2345&utm_source=mail&utm_medium=once&utm_campaign=kesher_once',
-    'https://hakelim.com/kelim/shiduchim/#me=TOKENsecret12345', '"בפנים"', 'כבר 19 נרשמים'].forEach((s) => assert(m.htmlBody.includes(s), s));
+    'https://hakelim.com/kelim/shiduchim/#me=TOKENsecret12345', '"בפנים"', 'כבר 19 נרשמים', 'חסר רק עוד אחד כדי לפתוח', 'מתנה שווה נוספת', 'https://wa.me/?text=', 'shiduchim/kartis/?utm_source=mail'].forEach((s) => assert(m.htmlBody.includes(s), s));
   kind = 'gift'; assert.strictEqual(post('b'.repeat(32)), 'sent');
   assert.strictEqual(t.sent()[1].subject, 'מגיעה לך מתנה שווה 🎁');
   assert(t.sent()[1].htmlBody.includes('#me=TOKENsecret12345'));
