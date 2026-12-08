@@ -136,6 +136,8 @@ V = [
     # מדריך שהפך לציבורי באותו יום (נדרש כדי שהסנכרון ירוץ)
     ("ePyPXqzUC3Y", "achsun-google-madrich-ofki", "computer", ["/kelim/machshev/achsun-google/"], []),
     ("0S8DdL8PDmc", "whatsapp-web-madrich-ofki", "computer", ["/kelim/machshev/whatsapp-web/"], []),
+    # 8.12.2026: שיעור 1 "לימוד גמרא למתחילים"
+    ("kFvJyzyPjcs", "gemara-shiur1-madrich-ofki", "study", ["/limudim/gemara/milim/"], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
