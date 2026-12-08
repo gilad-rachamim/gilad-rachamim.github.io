@@ -52,6 +52,14 @@ function year(c) {  // 365 הימים הבאים
   return { riseE: by('rise', (x, y) => x < y), riseL: by('rise', (x, y) => x > y), setE: by('set', (x, y) => x < y), setL: by('set', (x, y) => x > y),
     shmaE: by('shma', (x, y) => x < y), shmaL: by('shma', (x, y) => x > y), longD, shortD, len };
 }
+function sunsets(c) {  // טבלה סטטית ל-30 הימים הבאים: תשובה ל"שעת השקיעה" גם בלי JavaScript
+  const rows = [];
+  for (let i = 0; i < 30; i++) {
+    const d = new Date(NOW); d.setDate(d.getDate() + i); const z = Z(c, d);
+    rows.push(`<tr><td>יום ${DAYS[d.getDay()]}, ${hdm(d)}</td><td class="t">${t(z.sunset())}</td><td class="t">${t(z.tzeit(8.5))}</td></tr>`);
+  }
+  return '<table class="zm-tbl"><tr><th scope="col">תאריך</th><th scope="col">שקיעה</th><th scope="col">צאת הכוכבים</th></tr>' + rows.join('') + '</table>';
+}
 function dur(m) { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h + ' שעות' + (r ? ' ו-' + r + ' דקות' : ''); }
 function secTxt(n) {  // "37 שניות מוקדם יותר" / "3 דקות ו-12 שניות מאוחר יותר"
   if (n === 0) return 'באותה שנייה';
@@ -163,6 +171,11 @@ CITIES.forEach(function (c, ci) {
   <p class="sub">הנץ החמה, סוף זמן קריאת שמע, מנחה, שקיעה וצאת הכוכבים ${loc}, להיום ולכל תאריך. לפי מרכז העיר, או לפי המקום המדויק שלכם.</p>
 </header>
 ${tool}
+<section class="k-sec" aria-labelledby="zm-sun-h">
+  <h2 id="zm-sun-h">שעת השקיעה ${loc}: 30 הימים הקרובים</h2>
+  <p class="lead2">${[`השקיעה וצאת הכוכבים במרכז ${c[1]}, יום אחר יום מ-${date}.`, `לוח קצר לתכנון קדימה: מתי שוקעת השמש ${loc} בכל אחד מהימים הבאים.`, `${c[1]}, חודש קדימה: שקיעה וצאת הכוכבים לפי תאריך.`][v(2)]} לשבת: <a href="${SHABAT}">זמני כניסת שבת וצאת שבת בכל הארץ</a>.</p>
+  ${sunsets(c)}
+</section>
 <section class="k-sec" aria-labelledby="zm-other-h">
   <h2 id="zm-other-h">זמני היום בערים נוספות</h2>
   ${chips(c[0])}

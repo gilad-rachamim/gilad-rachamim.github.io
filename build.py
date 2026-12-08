@@ -865,6 +865,7 @@ FOUNDER_TXT = {
     "he": {"h": "למה הכול כאן בחינם",
            "p1": "אני גילעד, נכה צה״ל, הלום קרב קשה. אחרי הפציעה במלחמה גם היום-יום הפשוט נהיה לי קשה. בעזרת Claude בניתי לעצמי כלים קטנים שהחזירו לי את היום-יום. כשראיתי כמה זה עוזר, החלטתי לפתוח הכול לכולם: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
            "p2": "אני בונה את הכול לבד, ולא תמיד יש לי כוח לענות. אבל כל מילה טובה אני קורא, והיא מחזקת אותי יותר ממה שנדמה לכם.",
+           "follow": "גם מעקב הוא שותפות במיזם, בלי לשלם שקל", "follow_names": ("יוטיוב", "אינסטגרם", "פייסבוק"),
            "praise": "💚 לשלוח לגילעד מילה טובה", "ask": "🛠 חסר לכם כלי? אבנה אותו",
            "note": "אין צורך לחכות לתשובה. המילה שלכם כבר עשתה את שלה 💚",
            "wa_tool": 'גילעד, השתמשתי ב"{name}" באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})',
@@ -872,6 +873,7 @@ FOUNDER_TXT = {
     "en": {"h": "Why everything here is free",
            "p1": "I'm Gilad, a disabled IDF veteran living with severe combat PTSD. After I was wounded in the war, even simple everyday life became hard. With Claude I built myself small tools that gave me back my day-to-day. When I saw how much they helped, I decided to open everything to everyone: free, no limits, no sign-up, no ads. A non-profit project of kindness (chesed).",
            "p2": "I build everything on my own, and I don't always have the strength to reply. But I read every kind word, and it strengthens me more than you'd think.",
+           "follow": "Following is also partnering in the project, without paying a thing", "follow_names": ("YouTube", "Instagram", "Facebook"),
            "praise": "💚 Send Gilad a kind word", "ask": "🛠 Missing a tool? I'll build it",
            "note": "No need to wait for a reply. Your words have already done their part 💚",
            "wa_tool": 'Gilad, I used "{name}" on the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})',
@@ -879,6 +881,7 @@ FOUNDER_TXT = {
     "ru": {"h": "Почему здесь всё бесплатно",
            "p1": "Я Гилад, инвалид ЦАХАЛа с тяжёлой боевой травмой (ПТСР). После ранения на войне даже простая повседневная жизнь стала мне трудна. С помощью Claude я построил себе небольшие инструменты, которые вернули мне повседневность. Когда я увидел, как это помогает, я решил открыть всё для всех: бесплатно, без ограничений, без регистрации, без рекламы. Проект добра (хесед), без цели наживы.",
            "p2": "Я делаю всё сам, и у меня не всегда есть силы отвечать. Но каждое доброе слово я читаю, и оно укрепляет меня больше, чем вам кажется.",
+           "follow": "Подписка — это тоже партнёрство в проекте, и платить ничего не нужно", "follow_names": ("YouTube", "Instagram", "Facebook"),
            "praise": "💚 Отправить Гиладу доброе слово", "ask": "🛠 Не хватает инструмента? Я его сделаю",
            "note": "Не нужно ждать ответа. Ваше слово уже сделало своё дело 💚",
            "wa_tool": 'Гилад, я воспользовался(ась) «{name}» на сайте инструментов и хотел(а) сказать спасибо. То, что ты делаешь для всех, после всего пережитого, трогает и укрепляет 💚 (#atar-{code})',
@@ -916,6 +919,19 @@ def kesher_band(p, meta):
             f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">{SHUTAF_GIFT["he"]["btn"]}</a></div></section>')
 
 
+# מעקב ברשתות כשותפות בלי כסף (8.12.2026). לא קושרים אליו את SHUTAF_GIFT: יוטיוב ומטא אוסרות תגמול על מעקב.
+# אותה שורה כתובה ידנית גם ב-src/pages/kelim/shutafim/. המדידה: founder_click ב-kurs.js, placement=follow_<רשת>.
+FOLLOW_LINKS = (("youtube", "https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q?sub_confirmation=1"),
+                ("instagram", "https://www.instagram.com/hakelim.gilad/"),
+                ("facebook", "https://www.facebook.com/1394494510419888"))
+
+
+def follow_row(t):
+    btns = "".join(f'<a class="btn btn-line" href="{url}" target="_blank" rel="noopener" data-founder="follow_{net}">{name}</a>'
+                   for (net, url), name in zip(FOLLOW_LINKS, t["follow_names"]))
+    return f'<p class="follow-h">{t["follow"]}</p><div class="follow-row">{btns}</div>'
+
+
 def founder_block(p, meta):
     if not FOUNDER_ON or meta.get("guest") or meta.get("noindex") or meta.get("no_founder") or p.startswith("/mohel/"):
         return ""
@@ -937,7 +953,7 @@ def founder_block(p, meta):
     if p.startswith("/kelim/shiduchim/"):  # שם המתנה לשותף כבר בבלוק של kesher_band
         gift = ""
     return (f'<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">{t["h"]}</h2>'
-            f'<p>{t["p1"]}</p><p>{t["p2"]}</p><div class="founder-btns">{praise}{ask}</div>'
+            f'<p>{t["p1"]}</p><p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
             f'<p class="founder-note">{t["note"]}</p>{gift}</section>')
 
 
