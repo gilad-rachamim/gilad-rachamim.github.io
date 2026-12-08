@@ -132,6 +132,10 @@ V = [
     ("ZJJg5pcDCjw", "kod-lamatchilim-madrich-ofki", "kurs", ["/kelim/claude/kod-lamatchilim/"], []),
     ("aI8OrmGbs-Y", "mecholel-madrich-ofki", "kurs", ["/kelim/claude/mecholel/"], []),
     (None, "hatraot-cherum-madrich-ofki", "phone", ["/kelim/iphone/hatraot-cherum/"], []),
+    ("akQOcls3tac", "tifzoret-madrich-ofki", "study", ["/kelim/chashiva/tifzoret/"], []),
+    ("ehWPeP6t3Rw", "bmi-madrich-ofki", "money", ["/kelim/briut/bmi/"], []),
+    # מדריך שהפך לציבורי באותו יום (נדרש כדי שהסנכרון ירוץ)
+    ("ePyPXqzUC3Y", "achsun-google-madrich-ofki", "computer", ["/kelim/machshev/achsun-google/"], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
