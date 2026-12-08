@@ -17,9 +17,6 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           git fetch -q --depth=1 origin "$BEFORE" || exit 0
-          for i in $(seq 1 20); do
-            LIVE=$(curl -fsS "https://hakelim.com/.mirror-of?t=$i" || true)
-            [ "$LIVE" = "$GITHUB_SHA" ] && break
-            sleep 30
-          done
-          python3 tools/indexnow.py "$BEFORE"
+          # hakelim.com מתעדכן כמה דקות אחרי ה-push (mirror ואז Pages); ניסיון שני אם המפתח עוד לא נקלט
+          sleep 300
+          python3 tools/indexnow.py "$BEFORE" || { sleep 300; python3 tools/indexnow.py "$BEFORE"; }
