@@ -44,21 +44,22 @@
     </form>
   </div>
   <form class="k-form" id="ma-form" novalidate hidden>
+    <p class="sh-msg"><b>לחיצה על "כן" למטה מאשרת את הכתוב כאן:</b></p>
     <p class="sh-msg">בטקסט של הכרטיס: בלי שם משפחה ובלי טלפון. דרך קשר כותבים רק בשדה "לאן לפנות".</p>
-    <label class="sh-check"><input type="checkbox" name="publish"><span>אני מבקש/ת לפרסם את הכרטיס שלי במאגר קשר לחיים. אני יודע/ת שכל מה שכתבתי בכרטיס יוצג לנרשמים מאושרים מהמין השני, שמחפשים להתחתן. (מה שכתוב ב"לאן לפנות" נחשף רק אחרי אישור של שני הצדדים.)</span></label>
+    <p class="sh-msg">• אני מבקש/ת לפרסם את הכרטיס שלי במאגר קשר לחיים. אני יודע/ת שכל מה שכתבתי בכרטיס יוצג לנרשמים מאושרים מהמין השני, שמחפשים להתחתן. (מה שכתוב ב"לאן לפנות" נחשף רק אחרי אישור של שני הצדדים.)</p>
     <div id="ma-photo" class="k-form" style="border:0;padding:0;background:none" hidden>
       <fieldset class="k-form" style="padding:.7rem .9rem"><legend>למי להציג את התמונה?</legend>
         <label class="sh-check"><input type="radio" name="mode" value="all" checked><span>לכל מי שרואה את הכרטיס</span></label>
         <label class="sh-check"><input type="radio" name="mode" value="mutual"><span>רק אחרי אישור של שני הצדדים</span></label>
         <label class="sh-check"><input type="radio" name="mode" value="none"><span>לא להעלות את התמונה</span></label>
       </fieldset>
-      <label class="sh-check" id="ma-photook"><input type="checkbox" name="photoOk"><span>אני מסכים/ה שהתמונה שלי תוצג יחד עם הכרטיס.</span></label>
+      <p class="sh-msg" id="ma-photook">• אני מסכים/ה שהתמונה שלי תוצג יחד עם הכרטיס.</p>
     </div>
     <p class="sh-msg" id="ma-nophoto" hidden>הכרטיס יעלה בלי תמונה. להוסיף תמונה אפשר בשאלה "תמונה" למעלה.</p>
-    <label class="sh-check"><input type="checkbox" name="declare"><span>התמונה והפרטים שלי ונכונים, אני בן/בת 18 ומעלה ופנוי/ה להינשא, וקראתי את <a class="gold" href="/kelim/shiduchim/takanon/" target="_blank" rel="noopener">התקנון</a> ואת <a class="gold" href="/kelim/pratiut/#kesher" target="_blank" rel="noopener">מדיניות הפרטיות</a>. ידוע לי שהכרטיס כולל פרטים רגישים (כמו אורח חיים דתי ומצב משפחתי), שאין לי חובה למסור אותם, ושאפשר למחוק הכול בלחיצה בכל רגע.</span></label>
+    <p class="sh-msg">• התמונה והפרטים שלי ונכונים, אני בן/בת 18 ומעלה ופנוי/ה להינשא, וקראתי את <a class="gold" href="/kelim/shiduchim/takanon/" target="_blank" rel="noopener">התקנון</a> ואת <a class="gold" href="/kelim/pratiut/#kesher" target="_blank" rel="noopener">מדיניות הפרטיות</a>. ידוע לי שהכרטיס כולל פרטים רגישים (כמו אורח חיים דתי ומצב משפחתי), שאין לי חובה למסור אותם, ושאפשר למחוק הכול בלחיצה בכל רגע.</p>
     <label class="sh-check"><input type="checkbox" name="suggest"><span>רשות: אשמח לקבל גם הצעות אישיות מגילעד (הוא יראה את הכרטיס שלי ויציע לי ולצד השני להכיר; רק אם שנינו נאשר – נקבל פרטי קשר).</span></label>
-    <p class="sh-msg">הכרטיס יעלה רק אחרי שגילעד רחמים, מפעיל המיזם, יעבור עליו ויאשר.</p>
-    <div class="sh-row"><button type="submit" class="sh-big">לאשר ולהעלות</button></div>
+    <p class="sh-msg">הכרטיס יוצג רק אחרי אישור.</p>
+    <div class="sh-row"><button type="submit" class="sh-big">כן, אני מאשר/ת. להעלות</button></div>
     <p class="sh-msg" id="ma-msg" role="status"></p>
   </form>
   <div class="sh-note" id="ma-done" hidden><b>הכרטיס התקבל ✓ הוא יעלה אחרי אישור.</b> לראות מה מצבו, לשנות או למחוק: <a class="gold" href="/kelim/shiduchim/sheli/">הדף האישי שלי</a>.</div>
@@ -69,8 +70,8 @@
   <p class="sh-msg" id="sk-lock" role="status"></p>
   <div class="sh-row" style="margin-top:1rem"><button type="button" class="sh-big" id="sk-png">להוריד כתמונה</button><button type="button" class="btn btn-line" id="sk-pdf">להוריד PDF</button><button type="button" class="btn btn-line" id="sk-share">לשלוח לשדכן</button></div>
   <p class="sh-msg" id="sk-msg2" role="status"></p>
-  <div class="sh-note" id="sk-ready" style="margin-top:1rem"><b>הכרטיס מוכן. עוד צעד אחד.</b> להצטרף לרשימת הפתיחה ולקבל את המתנות: עיצוב מצטרפים לכרטיס, 30 שאלות לפגישה, והכרטיס הזהוב.
-    <div class="sh-row" style="margin-top:.6rem"><a class="sh-big" id="sk-join" href="/kelim/shiduchim/#join">להצטרף ולקבל את המתנות</a></div></div>
+  <div class="sh-note" id="sk-ready" style="margin-top:1rem"><b>הכרטיס מוכן ✓ נשאר רק "כן".</b><div class="sh-row" style="margin:.6rem 0"><a class="sh-big" id="ma-yes" href="#maagar">כן, להעלות את הכרטיס למאגר</a></div>ועוד לא ברשימת הפתיחה? מצטרפים ומקבלים את המתנות: עיצוב מצטרפים לכרטיס, 30 שאלות לפגישה, והכרטיס הזהוב.
+    <div class="sh-row" style="margin-top:.6rem"><a class="btn btn-line" id="sk-join" href="/kelim/shiduchim/#join">להצטרף ולקבל את המתנות</a></div></div>
   <div class="sh-note" id="sk-friends" style="margin-top:1rem"><b>מכירים 2–3 רווקים או רווקות?</b> שלחו להם את הקישור. מה שמביא חתונות זה האנשים עצמם.
     <div class="sh-row" style="margin-top:.6rem"><a class="btn btn-line" id="sk-friends-wa" href="#" target="_blank" rel="noopener">לשלוח בווטסאפ</a></div></div>
   <div class="sh-row"><button type="button" class="sh-link" id="sk-reset">למחוק ולהתחיל מחדש</button></div>
