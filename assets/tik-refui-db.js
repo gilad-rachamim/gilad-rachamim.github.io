@@ -162,6 +162,8 @@
   function toDataUrl(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(blob); }); }
   function exportBackup(state, pass) {
     var files = {};
+    // טיוטות שעוד לא אושרו לא נכנסות לגיבוי
+    state = Object.assign({}, state, { docs: state.docs.filter(function (d) { return !d.draft; }) });
     var ids = state.docs.map(function (d) { return d.fileId; }).filter(Boolean);
     return ids.reduce(function (p, id) { return p.then(function () { return getFile(id).then(function (b) { return b ? toDataUrl(b).then(function (u) { files[id] = u; }) : null; }); }); }, Promise.resolve())
       .then(function () { return seal({ app: 'tik-refui', at: new Date().toISOString(), state: state, files: files }, pass); });

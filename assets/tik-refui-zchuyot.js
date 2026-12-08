@@ -25,7 +25,7 @@
   var WORDS = [[/PTSD|פוסט.?טראומ|דחק בתר/i, ['shikum', 'btl'], 'פוסט טראומה'], [/פיברומיאלגי|fibromyalgia/i, ['btl', 'kupa'], 'פיברומיאלגיה'], [/ניידות|כיסא גלגלים|קביים|הליכון|מרחק הליכה/, ['btl_n', 'tav'], 'ניידות'], [/דמנציה|אלצהיימר|השגחה/, ['siud'], 'צורך בהשגחה'], [/נכה צה|אגף השיקום|משרד הביטחון/, ['shikum'], 'אגף השיקום'], [/סרטן|אונקולוג|טרשת|Crohn|קרוהן|קוליטיס/i, ['btl', 'tax'], 'מחלה ממושכת'], [/ADHD|הפרעת קשב|לקות למידה/i, ['work'], 'התאמות']];
 
   function suggestions() {
-    var text = S().docs.map(function (d) { return d.text; }).join('\n') + '\n' + (S().profile.diagnoses || ''), have = S().profile.tracks || [], out = [];
+    var text = S().docs.filter(function (d) { return !d.draft; }).map(function (d) { return d.text; }).join('\n') + '\n' + (S().profile.diagnoses || ''), have = S().profile.tracks || [], out = [];
     WORDS.forEach(function (w) { if (w[0].test(text)) w[1].forEach(function (t) { if (have.indexOf(t) < 0 && !out.some(function (o) { return o.id === t; })) out.push({ id: t, why: w[2] }); }); });
     return out.slice(0, 4);
   }
