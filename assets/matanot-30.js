@@ -120,9 +120,30 @@
     if (token) { $('m30-me').href = '/kelim/shiduchim/#me=' + token; $('m30-melink').hidden = false; }
     $('m30-kesher-box').hidden = true;
     $('m30-kit').hidden = false;
+    shareBox(token);
     regWaAll();
     if (focus) { $('m30-kit').scrollIntoView(); $('m30-kit').focus({ preventScroll: true }); }
   }
+  // 7.12.2026: "העבירו לחבר/ה" עם הקוד האישי, ושותפים במיזם – במסך התודה
+  function shareHref(code) {
+    var u = 'https://hakelim.com/kelim/shiduchim/?h=' + code + '&utm_source=whatsapp&utm_medium=nirshamim';
+    return 'https://wa.me/?text=' + encodeURIComponent('נרשמתי ל"קשר לחיים", שידוכים בחינם למי שבאמת רוצה להתחתן. אולי גם לך מתאים? ' + u);
+  }
+  function shareBox(token) {
+    var box = $('m30-share'), a = $('m30-share-a'); if (!box || !a) return;
+    function show(c) { a.href = shareHref(c); box.hidden = false; }
+    var c = lsGet('sh-code');
+    if (c) return show(c);
+    if (token) fetch(API + '/me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: token }) })
+      .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) { lsSet('sh-code', j.code); show(j.code); } }).catch(function () {});
+  }
+  function count(t) {
+    try { fetch(API + '/ev', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: t, src: 'matana30' }) }).catch(function () {}); } catch (e) {}
+  }
+  [['m30-share-a', 'sh_share', 'share_click'], ['m30-shutaf-a', 'sh_shutaf_click', 'shutaf_click'], ['m30-shutaf-wa', 'sh_shutaf_click', 'shutaf_click'], ['m30-hak-a', 'sh_hakdasha_click', 'hakdasha_click']].forEach(function (x) {
+    var n = $(x[0]); if (n) n.addEventListener('click', function () { ga(x[1], { page: 'matanot_30' }); count(x[2]); });
+  });
+  if (q.get('utm_source') === 'mail') { ga('sh_mail_back', { page: 'matanot_30', campaign: q.get('utm_campaign') || '' }); count('mail_back'); }
   var kf = $('m30-kform'), kopen = $('m30-kesher');
   function kPressed(gr) { var b = kf.querySelector('[data-g="' + gr + '"] [aria-pressed="true"]'); return b ? b.value : ''; }
   function openK(scroll) {
@@ -139,9 +160,9 @@
   (function () { var pm = lsGet('sh-prefill'); if (pm) { $('m30-mail').value = pm; $('m30-mailv').textContent = pm; mailField(false); } })();
   $('m30-mailch').addEventListener('click', function () { mailField(true); $('m30-mail').focus(); });
   // המייל עם המתנה (והקישור האישי) – דרך צינור הלידים. לא עוצר את המסך אם נכשל
-  function kitMail(email, g, token) {
+  function kitMail(email, g, token, code) {
     var fd = new FormData();
-    fd.append('email', email); fd.append('מקור', KESHER_SRC); fd.append('מגדר', g); fd.append('קוד', token || '');
+    fd.append('email', email); fd.append('מקור', KESHER_SRC); fd.append('מגדר', g); fd.append('קוד', token || ''); fd.append('הזמנה', code || '');
     fd.append('_page', location.pathname);
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { fd.append(k, q.get(k) || ''); });
     try { fetch(ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
@@ -171,7 +192,9 @@
           ga('sh_join', { src: d.src });
           fb('CompleteRegistration', { content_name: 'kesher_lachaim_join' });
         } else ga('sh_join_exists', { src: d.src });
-        kitMail(d.email, d.gender, j.token);
+        if (j.code) lsSet('sh-code', j.code);
+        if (j.token && d.ref) ga('sh_ref_join', { src: d.src });
+        kitMail(d.email, d.gender, j.token, j.code);
         showKit(d.gender, j.token, j.token ? 'נרשמת לרשימת הפתיחה של "קשר לחיים" 💛 המתנה כאן, ועותק שלה בדרך למייל שלך.'
           : 'המייל הזה כבר ברשימת הפתיחה 💛 הנה המתנה, ועותק שלה בדרך למייל שלך.', true);
       }, function () { btn.disabled = false; btn.textContent = 'להצטרף ולקבל את המתנה'; er.textContent = 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.'; });

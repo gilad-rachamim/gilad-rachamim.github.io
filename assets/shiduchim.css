@@ -63,3 +63,12 @@
   body.sh-printing{background:#fff!important}
   .sh-banner{display:none}
 }
+
+/* מאגר בנתונים + סולם ההכנסה (7.12.2026) */
+.nt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin-top:1rem}
+.nt-box{border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;background:rgba(255,255,255,.04);min-height:8rem}
+.nt-box h3{margin:0 0 .4rem;font-size:1.05rem;color:var(--cream)}
+.nt-box dl{margin:0}
+.nt-box dl>div{display:flex;justify-content:space-between;gap:.6rem;padding:.25rem 0;border-bottom:1px solid var(--line);color:var(--parchment)}
+.nt-box dd{margin:0;font-weight:800}
+#sy-out{width:100%;box-sizing:border-box;line-height:1.6;font:inherit}
