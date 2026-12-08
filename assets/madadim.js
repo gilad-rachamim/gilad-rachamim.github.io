@@ -63,6 +63,25 @@
     var b = this;
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { b.textContent = 'הועתק ✓'; setTimeout(function () { b.textContent = 'להעתיק'; }, 1800); }).catch(function () {});
   });
+  // טבלה ריקה להדפסה: עותק עם 24 שורות ישירות תחת body, כדי שיודפס רק הוא
+  var sheet;
+  function done() { document.body.classList.remove('md-printing'); if (sheet) sheet.remove(); sheet = null; }
+  $('md-print').addEventListener('click', function () {
+    done();
+    var t = $('md-table').cloneNode(true), body = t.tBodies[0];
+    t.removeAttribute('id');
+    while (body.rows.length < 24) body.appendChild(body.rows[0].cloneNode(true));
+    sheet = document.createElement('div');
+    sheet.id = 'md-pr';
+    sheet.innerHTML = '<h2>טבלת מעקב לחץ דם</h2><p>שם: ______________________</p>';
+    sheet.appendChild(t);
+    sheet.insertAdjacentHTML('beforeend', '<p>hakelim.com/kelim/briut/madadim/</p>');
+    document.body.appendChild(sheet);
+    document.body.classList.add('md-printing');
+    if (window.toolUsed) window.toolUsed('madadim', { how: 'print' });
+    window.print();
+  });
+  window.addEventListener('afterprint', done);
   $('md-when').value = nowLocal();
   tabs(); draw();
 })();
