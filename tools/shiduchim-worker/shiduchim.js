@@ -60,6 +60,8 @@ async function recent(env, table, ip) {
 // הכתובת של צינור המיילים (Apps Script). נשלח אליה רק nonce חד-פעמי; את המייל עצמו היא מושכת מ-/claim
 const MAILER = 'https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec';
 const GIFT_EVERY = 3;
+// סוגי מייל שהם קישור כניסה: בקשת כניסה, "הכרטיס אושר", "צריך תיקון"
+const ENTRY = ['login', 'approved', 'fix'];
 
 async function referrals(env, code) {
   const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist WHERE ref = ?').bind(code).first();
@@ -100,10 +102,13 @@ async function claim(req, env, d) {
   const q = nonce.length >= 16 && await env.DB.prepare("UPDATE mailq SET claimed = ? WHERE nonce = ? AND claimed = '' RETURNING who, kind, n, created")
     .bind(new Date().toISOString(), nonce).first();
   if (!q) return json(req, { error: 'nonce' }, 404);
-  if (q.kind === 'login') {
-    // קישור כניסה: תקף יום, ומחליף את הקישור הישן ברגע השליחה (אם דלף – מפסיק לעבוד)
+  // התראה לגילעד: בלי שום פרט ובלי כתובת. הסקריפט שולח אותה רק לבעלים שלו
+  if (q.kind === 'admin') return json(req, { ok: true, kind: q.kind, n: q.n });
+  if (ENTRY.includes(q.kind)) {
+    // קישור כניסה: תקף יום. מחליף את הקישור הישן ברגע השליחה (אם דלף – מפסיק לעבוד), ומכאן המייל מאומת:
+    // את הקישור החדש מקבלת רק תיבת הדואר. מי שכבר אומת לא מנותק בגלל מייל אישור או תיקון.
     if (Date.now() - Date.parse(q.created) > 86400000) return json(req, { error: 'old' }, 404);
-    await env.DB.prepare('UPDATE waitlist SET token = ? WHERE id = ?').bind(rand(18), q.who).run();
+    await env.DB.prepare("UPDATE waitlist SET token = ?, mail_ok = 1 WHERE id = ? AND (mail_ok = 0 OR ? = 'login')").bind(rand(18), q.who, q.kind).run();
   }
   const w = await env.DB.prepare('SELECT email, code, token FROM waitlist WHERE id = ?').bind(q.who).first();
   if (!w) return json(req, { error: 'gone' }, 404);
@@ -138,7 +143,9 @@ async function join(req, env, d, ctx) {
 async function byToken(env, t) {
   const token = clip(t, 24);
   if (token.length < 10) return null;
-  return env.DB.prepare('SELECT id, code, status, gender FROM waitlist WHERE token = ?').bind(token).first();
+  const me = await env.DB.prepare('SELECT id, code, status, gender, seen FROM waitlist WHERE token = ?').bind(token).first();
+  if (me && me.seen !== day()) await env.DB.prepare('UPDATE waitlist SET seen = ? WHERE id = ?').bind(day(), me.id).run();
+  return me;
 }
 
 async function hakdasha(req, env, d) {
@@ -249,7 +256,21 @@ async function logConsent(req, env, id, kinds) {
   }
 }
 
-async function cardSave(req, env, d, me) {
+async function queueMail(env, ctx, who, kind, n) {
+  const nonce = rand(32);
+  await env.DB.prepare('INSERT OR REPLACE INTO mailq (nonce, who, kind, n, created) VALUES (?,?,?,?,?)').bind(nonce, who, kind, n, new Date().toISOString()).run();
+  await poke(env, ctx, nonce);
+}
+// "כרטיס חדש מחכה": לכל היותר אחת לשעה, רק מספר הממתינים. כשל כאן לא מפיל את השמירה
+async function alertAdmin(env, ctx) {
+  try {
+    if (!(await take(env, 0, 'admin-alert', new Date().toISOString().slice(0, 13), 1))) return;
+    const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM cards WHERE state = 'pending'").first();
+    await queueMail(env, ctx, 0, 'admin', r.n);
+  } catch (e) {}
+}
+
+async function cardSave(req, env, d, me, ctx) {
   const c = d.card || {};
   const mode = d.photoMode;
   if (!MODES.includes(mode)) return json(req, { error: 'mode' }, 400);
@@ -264,34 +285,43 @@ async function cardSave(req, env, d, me) {
   if (!(await take(env, me.id, 'card', day(), SAVE_PER_DAY))) return json(req, { error: 'limit' }, 429);
   const now = new Date().toISOString(), suggest = d.suggest === true ? 1 : 0;
   await env.DB.prepare(`INSERT INTO cards (who, data, state, photo_mode, suggest_ok, consent_ver, consent_at, submitted) VALUES (?,?,'pending',?,?,?,?,?)
-    ON CONFLICT (who) DO UPDATE SET data = excluded.data, state = 'pending', photo_mode = excluded.photo_mode, suggest_ok = excluded.suggest_ok,
+    ON CONFLICT (who) DO UPDATE SET data = excluded.data, state = CASE WHEN cards.state = 'hidden' THEN 'hidden' ELSE 'pending' END, photo_mode = excluded.photo_mode, suggest_ok = excluded.suggest_ok,
     consent_ver = excluded.consent_ver, consent_at = excluded.consent_at, submitted = excluded.submitted, reviewed = '', note = ''`)
     .bind(me.id, JSON.stringify(card), mode, suggest, CONSENT_VER, now, now).run();
   if (mode === 'none') await env.DB.prepare('DELETE FROM photos WHERE who = ?').bind(me.id).run();
   await logConsent(req, env, me.id, ['publish', 'declare', ...(mode === 'none' ? [] : ['photo']), ...(suggest ? ['suggest'] : [])]);
+  await alertAdmin(env, ctx);
   return json(req, { ok: true, state: 'pending' });
 }
 
-async function cardPhoto(req, env, d, me) {
+// JPEG ב-base64 → בתים, או null אם זה לא JPEG
+function jpegBytes(v) {
+  try {
+    const bin = atob(String(v || '').replace(/^data:image\/jpeg;base64,/, ''));
+    const b = Uint8Array.from(bin, (x) => x.charCodeAt(0));
+    return b.length >= 100 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? b : null;
+  } catch (e) { return null; }
+}
+
+async function cardPhoto(req, env, d, me, ctx) {
   const c = await env.DB.prepare('SELECT photo_mode FROM cards WHERE who = ?').bind(me.id).first();
   if (!c || c.photo_mode === 'none') return json(req, { error: 'consent' }, 400);
-  let bytes;
-  try {
-    const bin = atob(String(d.jpg || '').replace(/^data:image\/jpeg;base64,/, ''));
-    bytes = Uint8Array.from(bin, (x) => x.charCodeAt(0));
-  } catch (e) { return json(req, { error: 'photo' }, 400); }
+  const bytes = jpegBytes(d.jpg);
+  if (!bytes) return json(req, { error: 'photo' }, 400);
   if (bytes.length > PHOTO_MAX) return json(req, { error: 'big' }, 400);
-  if (bytes.length < 100 || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) return json(req, { error: 'photo' }, 400);
   if (!(await take(env, me.id, 'photo', day(), PHOTO_PER_DAY))) return json(req, { error: 'limit' }, 429);
   const now = new Date().toISOString();
-  await env.DB.prepare('INSERT OR REPLACE INTO photos (who, jpg, bytes, uploaded) VALUES (?,?,?,?)').bind(me.id, bytes, bytes.length, now).run();
-  await env.DB.prepare("UPDATE cards SET state = 'pending', submitted = ?, reviewed = '', note = '' WHERE who = ?").bind(now, me.id).run();
+  await env.DB.prepare(`INSERT INTO photos (who, jpg, bytes, uploaded) VALUES (?,?,?,?)
+    ON CONFLICT (who) DO UPDATE SET jpg = excluded.jpg, bytes = excluded.bytes, uploaded = excluded.uploaded`).bind(me.id, bytes, bytes.length, now).run();
+  await env.DB.prepare("UPDATE cards SET state = CASE WHEN state = 'hidden' THEN 'hidden' ELSE 'pending' END, submitted = ?, reviewed = '', note = '' WHERE who = ?").bind(now, me.id).run();
+  await alertAdmin(env, ctx);
   return json(req, { ok: true });
 }
 
-async function photoUrl(env, who) {
-  const p = await env.DB.prepare('SELECT jpg FROM photos WHERE who = ?').bind(who).first();
-  if (!p) return '';
+// col: קבוע מהקוד בלבד (jpg = מה שהועלה, thumb/live = מה שאושר)
+async function photoUrl(env, who, col = 'jpg') {
+  const p = await env.DB.prepare(`SELECT ${col} AS jpg FROM photos WHERE who = ?`).bind(who).first();
+  if (!p || !p.jpg) return '';
   const b = new Uint8Array(p.jpg);
   let bin = '';
   for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000));
@@ -326,10 +356,7 @@ async function login(req, env, d, ctx) {
   if (!(await take(env, 0, 'login-' + await ipHash(req, env), day(), LOGIN_IP_PER_DAY))) return json(req, { error: 'limit' }, 429);
   const w = await env.DB.prepare('SELECT id FROM waitlist WHERE email = ?').bind(email).first();
   if (w && await take(env, w.id, 'login', new Date().toISOString().slice(0, 13), LOGIN_PER_HOUR)) {
-    const nonce = rand(32);
-    await env.DB.prepare("INSERT OR REPLACE INTO mailq (nonce, who, kind, n, created) VALUES (?,?,'login',?,?)")
-      .bind(nonce, w.id, Date.now(), new Date().toISOString()).run();
-    await poke(env, ctx, nonce);
+    await queueMail(env, ctx, w.id, 'login', Date.now());
   }
   return json(req, { ok: true });
 }
@@ -337,35 +364,84 @@ async function login(req, env, d, ctx) {
 // ---------- מנהל: תור האישורים. רק עם env.ADMIN ----------
 const isAdmin = (req, env) => { const a = req.headers.get('X-Admin') || ''; return !!env.ADMIN && a.length >= 12 && a === env.ADMIN; };
 
-async function adminQueue(req, env) {
-  const rows = (await env.DB.prepare(`SELECT c.who, c.data, c.photo_mode, c.suggest_ok, c.submitted, w.email, w.age AS reg_age FROM cards c
-    JOIN waitlist w ON w.id = c.who WHERE c.state = 'pending' ORDER BY c.submitted LIMIT 20`).all()).results || [];
-  const cards = [];
-  for (const r of rows) {
-    cards.push({ who: r.who, card: JSON.parse(r.data), photoMode: r.photo_mode, suggest: !!r.suggest_ok, submitted: r.submitted, email: r.email, regAge: r.reg_age, photo: await photoUrl(env, r.who) });
-  }
-  const counts = (await env.DB.prepare('SELECT state, COUNT(*) AS n FROM cards GROUP BY state').all()).results || [];
-  return json(req, { ok: true, cards, counts: Object.fromEntries(counts.map((x) => [x.state, x.n])) });
+const PAGE = 20, THUMB_MAX = 20 * 1024;
+// טלפון שהוסתר בטקסט חופשי: 7 ספרות ומעלה, גם עם מקפים, נקודות או רווחים
+const hasPhone = (c) => ['about', 'want', 'family', 'work', 'life', 'city', 'name'].some((k) => /\d(?:[ .\-]?\d){6,}/.test(c[k] || ''));
+const pageOf = (req) => Math.max(0, Math.floor(Number(new URL(req.url).searchParams.get('page')) || 0));
+async function counts(env) {
+  const r = (await env.DB.prepare('SELECT state, COUNT(*) AS n FROM cards GROUP BY state').all()).results || [];
+  return Object.fromEntries(r.map((x) => [x.state, x.n]));
 }
 
-async function adminReview(req, env, d) {
+async function adminQueue(req, env) {
+  const rows = (await env.DB.prepare(`SELECT c.who, c.data, c.photo_mode, c.suggest_ok, c.submitted, c.live != '' AS has_live, w.email, w.age AS reg_age FROM cards c
+    JOIN waitlist w ON w.id = c.who WHERE c.state = 'pending' ORDER BY c.submitted LIMIT ${PAGE} OFFSET ?`).bind(pageOf(req) * PAGE).all()).results || [];
+  const cards = [];
+  for (const r of rows) {
+    const card = JSON.parse(r.data);
+    cards.push({ who: r.who, card, photoMode: r.photo_mode, suggest: !!r.suggest_ok, submitted: r.submitted, email: r.email, regAge: r.reg_age,
+      edit: !!r.has_live, phone: hasPhone(card), photo: await photoUrl(env, r.who) });
+  }
+  return json(req, { ok: true, cards, counts: await counts(env) });
+}
+
+// כל הכרטיסים, כדי שאפשר יהיה להסתיר גם כרטיס שכבר אושר. מוצגת הגרסה המאושרת אם יש
+async function adminAll(req, env) {
+  const rows = (await env.DB.prepare(`SELECT c.who, c.data, c.live, c.state, c.photo_mode, w.email, w.status, w.seen FROM cards c
+    JOIN waitlist w ON w.id = c.who ORDER BY c.submitted DESC LIMIT ${PAGE + 1} OFFSET ?`).bind(pageOf(req) * PAGE).all()).results || [];
+  const cards = [];
+  for (const r of rows.slice(0, PAGE)) {
+    const card = JSON.parse(r.live || r.data);
+    cards.push({ who: r.who, card, state: r.state, shown: !!r.live && r.state !== 'hidden', photoMode: r.photo_mode, email: r.email, taken: r.status === 'taken',
+      seen: r.seen, phone: hasPhone(card), photo: await photoUrl(env, r.who, r.live ? 'live' : 'jpg') });
+  }
+  return json(req, { ok: true, cards, more: rows.length > PAGE, counts: await counts(env) });
+}
+
+async function adminReview(req, env, d, ctx) {
   const state = d.action === 'approve' ? 'approved' : d.action === 'reject' ? 'rejected' : '';
   const note = text(d.note, 200);
   if (!state) return json(req, { error: 'action' }, 400);
   if (state === 'rejected' && !note) return json(req, { error: 'note' }, 400);
-  // submitted חייב להתאים: אם הכרטיס השתנה אחרי שנפתח בדף, לא מאשרים משהו שלא נראה
-  const r = await env.DB.prepare('UPDATE cards SET state = ?, note = ?, reviewed = ? WHERE who = ? AND submitted = ? RETURNING who')
-    .bind(state, state === 'rejected' ? note : '', new Date().toISOString(), Number(d.who) || 0, clip(d.submitted, 30)).first();
+  let thumb = null;
+  if (state === 'approved' && d.thumb) {
+    thumb = jpegBytes(d.thumb);
+    if (!thumb || thumb.length > THUMB_MAX) return json(req, { error: 'thumb' }, 400);
+  }
+  const now = new Date().toISOString();
+  // submitted חייב להתאים: אם הכרטיס השתנה אחרי שנפתח בדף, לא מאשרים משהו שלא נראה. כרטיס מוסתר לא חוזר דרך אישור.
+  // דחייה לא נוגעת ב-live: הגרסה המאושרת הקודמת נשארת
+  const r = await env.DB.prepare(`UPDATE cards SET state = ?1, note = ?2, reviewed = ?3, live = CASE WHEN ?1 = 'approved' THEN data ELSE live END,
+    live_at = CASE WHEN ?1 = 'approved' THEN ?3 ELSE live_at END WHERE who = ?4 AND submitted = ?5 AND state != 'hidden' RETURNING who`)
+    .bind(state, state === 'rejected' ? note : '', now, Number(d.who) || 0, clip(d.submitted, 30)).first();
   if (!r) return json(req, { error: 'changed' }, 409);
+  if (state === 'approved') await env.DB.prepare('UPDATE photos SET live = jpg, thumb = ? WHERE who = ?').bind(thumb, r.who).run();
+  await queueMail(env, ctx, r.who, state === 'approved' ? 'approved' : 'fix', Date.now());
   return json(req, { ok: true, state });
 }
 
+// הסתרה מיידית, והחזרה. מי שערך בזמן שהיה מוסתר חוזר לתור האישורים
+async function adminHide(req, env, d) {
+  const who = Number(d.who) || 0;
+  let r = null;
+  if (d.action === 'hide') {
+    r = await env.DB.prepare("UPDATE cards SET state = 'hidden' WHERE who = ? RETURNING state").bind(who).first();
+  } else if (d.action === 'unhide') {
+    r = await env.DB.prepare(`UPDATE cards SET state = CASE WHEN live = data AND reviewed != '' THEN 'approved' ELSE 'pending' END
+      WHERE who = ? AND state = 'hidden' RETURNING state`).bind(who).first();
+  } else return json(req, { error: 'action' }, 400);
+  if (!r) return json(req, { error: 'changed' }, 409);
+  return json(req, { ok: true, state: r.state });
+}
+
 // דף המנהל נפתח כקובץ מהמחשב (Origin: null). ההרשאה היא הסוד בכותרת בלבד, בלי עוגיות
-async function admin(req, env, path) {
+async function admin(req, env, path, ctx) {
   let res;
   if (!isAdmin(req, env)) res = json(req, { error: 'auth' }, 401);
   else if (req.method === 'GET' && path === '/admin/queue') res = await adminQueue(req, env);
-  else if (req.method === 'POST' && path === '/admin/review') res = await adminReview(req, env, await body(req));
+  else if (req.method === 'GET' && path === '/admin/all') res = await adminAll(req, env);
+  else if (req.method === 'POST' && path === '/admin/review') res = await adminReview(req, env, await body(req, 40000), ctx);
+  else if (req.method === 'POST' && path === '/admin/hide') res = await adminHide(req, env, await body(req));
   else res = json(req, { error: 'notfound' }, 404);
   res.headers.set('Access-Control-Allow-Origin', '*');
   return res;
@@ -380,7 +456,7 @@ export default {
       return new Response(null, { status: 204, headers: h });
     }
     try {
-      if (path.startsWith('/admin/')) return await admin(req, env, path);
+      if (path.startsWith('/admin/')) return await admin(req, env, path, ctx);
       if (req.method === 'GET' && path === '/count') {
         const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist').first();
         const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM events WHERE type = 'card_built'").first();
@@ -396,8 +472,8 @@ export default {
       if (path.startsWith('/card/')) {
         const me = await byToken(env, d.t);
         if (!me) return json(req, { error: 'token' }, 404);
-        if (path === '/card/save') return await cardSave(req, env, d, me);
-        if (path === '/card/photo') return await cardPhoto(req, env, d, me);
+        if (path === '/card/save') return await cardSave(req, env, d, me, ctx);
+        if (path === '/card/photo') return await cardPhoto(req, env, d, me, ctx);
         if (path === '/card/mine') return await cardMine(req, env, me);
         if (path === '/card/mode') return await cardMode(req, env, d, me);
         if (path === '/card/delete') { await dropCard(env, me.id); return json(req, { ok: true }); }
@@ -430,6 +506,8 @@ export default {
       }
       return json(req, { error: 'notfound' }, 404);
     } catch (e) {
+      // רק נתיב וסוג השגיאה. בשגיאת JSON ההודעה עלולה לכלול קטע ממה שנשלח, ולכן לא נרשמת
+      console.error('shiduchim', path, e && e.name, e && e.name !== 'SyntaxError' ? e.message : '');
       return json(req, { error: 'server' }, 500);
     }
   },
