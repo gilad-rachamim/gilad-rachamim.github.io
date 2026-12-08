@@ -129,9 +129,7 @@ V = [
     ("aI8OrmGbs-Y", "mecholel-madrich-ofki", "kurs", ["/kelim/claude/mecholel/"], []),
     ("pOElilfHueo", "hatraot-cherum-madrich-ofki", "phone", ["/kelim/iphone/hatraot-cherum/"], []),
     # 8.12.2026: מדריכי רוחב לדפי כלים
-    ("ZJJg5pcDCjw", "kod-lamatchilim-madrich-ofki", "kurs", ["/kelim/claude/kod-lamatchilim/"], []),
-    ("aI8OrmGbs-Y", "mecholel-madrich-ofki", "kurs", ["/kelim/claude/mecholel/"], []),
-    (None, "hatraot-cherum-madrich-ofki", "phone", ["/kelim/iphone/hatraot-cherum/"], []),
+    ("bjKNqiLr7gk", "maavar-madrich-ofki", "phone", ["/kelim/iphone/maavar/"], []),
     ("akQOcls3tac", "tifzoret-madrich-ofki", "study", ["/kelim/chashiva/tifzoret/"], []),
     ("ehWPeP6t3Rw", "bmi-madrich-ofki", "money", ["/kelim/briut/bmi/"], []),
     # מדריך שהפך לציבורי באותו יום (נדרש כדי שהסנכרון ירוץ)
@@ -222,6 +220,10 @@ def main():
         vid = vid or data.get("video_id")
         if vid in pub:
             rows.append((vid, pack, group, pages, chapters or [list(c) for c in data.get("chapters") or []]))
+    ids = [r[0] for r in rows]
+    twice = sorted({i for i in ids if ids.count(i) > 1})
+    if twice:
+        sys.exit("סרטונים שמופיעים פעמיים ב-V (להשאיר שורה אחת): " + " ".join(twice))
     missing = pub - {r[0] for r in rows}
     if missing:
         sys.exit("סרטונים ציבוריים בלי שיוך לדף (להוסיף ל-V): " + " ".join(sorted(missing)))
