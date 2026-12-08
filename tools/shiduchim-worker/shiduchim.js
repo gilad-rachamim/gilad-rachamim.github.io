@@ -7,7 +7,10 @@ const KINDS = ['zivug', 'refua', 'ilui', 'hodaya'];
 const SHABBAT = ['shomer', 'masorti', 'lo'];
 const JOIN_PER_DAY = 10, HAK_PER_DAY = 5, EV_PER_DAY = 60;
 // אירועי מדידה: סוג בלבד + מקור + יום. בלי שם, מייל או טקסט חופשי. ip רק כ-hash להגבלת ספאם ולא יוצא החוצה.
-const EVENTS = ['card_built', 'card_download', 'share_click', 'join_click', 'meet_first', 'meet_continue', 'engaged', 'gift_click'];
+const EVENTS = ['card_built', 'card_download', 'share_click', 'join_click', 'meet_first', 'meet_continue', 'engaged', 'gift_click',
+  'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back'];
+// פאנל "מינוף" בלוח: 7 הימים האחרונים מול 7 שלפניהם
+const MINUF = ['join', 'share_click', 'invite_join', 'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back'];
 
 function cors(req) {
   const o = req.headers.get('Origin') || '';
@@ -104,6 +107,35 @@ async function ev(req, env, d) {
   return json(req, { ok: true });
 }
 
+// ---------- GET /netunim: מספרים ציבוריים. ספירות מצטברות בלבד, ממד אחד בכל פעם (בלי חיתוכים), בלי שום שדה מזהה ----------
+const MIN_CELL = 5;
+// תא קטן מ-5 (כולל 0) מוחזר כ-"<5". אם רק תא אחד מוסתר אפשר לחשב אותו מהסך הכול, ולכן מסתירים גם את הקטן שאחריו.
+function mask(keys, counts) {
+  const out = keys.map((k) => ({ k, n: counts[k] || 0 }));
+  const hidden = out.filter((x) => x.n < MIN_CELL);
+  if (hidden.length === 1) {
+    const next = out.filter((x) => x.n >= MIN_CELL).sort((a, b) => a.n - b.n)[0];
+    if (next) hidden.push(next);
+  }
+  return Object.fromEntries(out.map((x) => [x.k, hidden.includes(x) ? '<5' : x.n]));
+}
+async function netunim(req, env) {
+  const rows = (await env.DB.prepare('SELECT gender, age, area, shabbat FROM waitlist').all()).results || [];
+  const by = (f) => rows.reduce((m, r) => { const k = f(r); m[k] = (m[k] || 0) + 1; return m; }, {});
+  const AGES = ['18-24', '25-29', '30-39', '40+'];
+  const body = {
+    total: rows.length < MIN_CELL ? '<5' : rows.length,
+    gender: mask(['m', 'f'], by((r) => r.gender)),
+    age: mask(AGES, by((r) => (r.age < 25 ? AGES[0] : r.age < 30 ? AGES[1] : r.age < 40 ? AGES[2] : AGES[3]))),
+    area: mask(AREAS, by((r) => r.area)),
+    shabbat: mask([...SHABBAT, 'none'], by((r) => (SHABBAT.includes(r.shabbat) ? r.shabbat : 'none'))),
+    updated: new Date().toISOString().slice(0, 13) + ':00Z',
+  };
+  const res = json(req, body);
+  res.headers.set('Cache-Control', 'public, max-age=3600');
+  return res;
+}
+
 // לוח המספרים של גילעד: רק עם הסוד (env.ADMIN). לא מחזיר מייל, קוד או כתובת – רק מספרים מצטברים.
 async function stats(req, env) {
   const a = req.headers.get('X-Admin') || '';
@@ -124,7 +156,12 @@ async function stats(req, env) {
   const top = await all("SELECT substr(code,1,3) AS c, COUNT(*) AS n FROM waitlist WHERE ref != '' GROUP BY ref ORDER BY n DESC LIMIT 5");
   const waitlist = (await one('SELECT COUNT(*) AS n FROM waitlist')).n;
   const hak = await all('SELECT status, COUNT(*) AS n FROM hakdasha GROUP BY status');
-  return json(req, { ok: true, day: d0, waitlist, taken, totals, byDay, bySrc, gender, area, topInviters: top, hakdasha: hak });
+  const minuf = {};
+  for (const t of MINUF) {
+    const week = await cnt(t, ago(6));
+    minuf[t] = { week, prev: (await cnt(t, ago(13))) - week, all: await cnt(t, '0000') };
+  }
+  return json(req, { ok: true, minuf, day: d0, waitlist, taken, totals, byDay, bySrc, gender, area, topInviters: top, hakdasha: hak });
 }
 
 export default {
@@ -138,6 +175,7 @@ export default {
         return json(req, { n: r.n, cards: c ? c.n : 0 });
       }
       if (req.method === 'GET' && path === '/stats') return stats(req, env);
+      if (req.method === 'GET' && path === '/netunim') return netunim(req, env);
       if (req.method !== 'POST') return json(req, { error: 'notfound' }, 404);
       const o = req.headers.get('Origin');
       if (o && cors(req)['Access-Control-Allow-Origin'] !== o) return json(req, { error: 'origin' }, 403);
