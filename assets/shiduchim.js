@@ -131,10 +131,11 @@
 
   // מי שהגיע להירשם מתוך בונה הכרטיס חוזר לשם להעלות אותו (השהיה קצרה כדי שהמדידה והמייל יישלחו)
   function goBack(msg) {
-    if (get('sh-back') !== 'kartis') return;
+    var to = { kartis: '/kelim/shiduchim/kartis/#maagar', maagar: '/kelim/shiduchim/maagar/' }[get('sh-back')];
+    if (!to) return;
     set('sh-back', '');
-    if (msg) say(msg, 'נרשמתם! מחזירים אתכם לכרטיס…');
-    setTimeout(function () { location.href = '/kelim/shiduchim/kartis/#maagar'; }, 1500);
+    if (msg) say(msg, 'נרשמתם! מחזירים אתכם…');
+    setTimeout(function () { location.href = to; }, 1500);
   }
   function loginButton(msg, email) {
     var b = el('button', 'btn btn-line btn-sm', 'לשלוח לי קישור כניסה למייל'); b.type = 'button';

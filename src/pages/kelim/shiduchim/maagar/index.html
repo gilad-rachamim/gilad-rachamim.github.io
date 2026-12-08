@@ -1,0 +1,134 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "title": "מאגר שידוכים בחינם לחתונה, בלי דמי שדכנות | קשר לחיים",
+ "description": "מאגר שידוכים בחינם למי שמחפשים להתחתן: כל כרטיס עובר אישור, דרך הקשר נפתחת רק כששני הצדדים אומרים כן, בלי מנוי, בלי דמי שדכנות ובלי פרסומות.",
+ "no_pixel": true,
+ "head": "<link rel=\"stylesheet\" href=\"/assets/shiduchim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"מאגר השידוכים בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. ההצטרפות, העלאת הכרטיס, הצפייה והבקשה לשיחה בחינם. אין מנוי, אין דמי שדכנות ואין פרסומות. מי שרוצה יכול להיות שותף במיזם, וזה לא נותן שום יתרון במאגר.\"}}, {\"@type\": \"Question\", \"name\": \"מי רואה את הכרטיס שלי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"רק מי שהכרטיס שלו עצמו אושר, מהמין השני, אחרי כניסה מהמייל. שום כרטיס לא מופיע בדף הציבורי, במפת האתר או בגוגל. המייל ודרך הקשר לא מוצגים.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להעלות כרטיס בלי תמונה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. אפשר לבחור תמונה שרואה כל מי שרואה את הכרטיס, תמונה שנפתחת רק אחרי ששניכם אמרתם כן, או כרטיס בלי תמונה.\"}}, {\"@type\": \"Question\", \"name\": \"איך מקבלים את הטלפון של הצד השני?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לוחצים \\\"אשמח לשיחה\\\". אם הצד השני אומר כן, לשניכם נפתחת דרך הקשר שכל אחד כתב בכרטיס שלו: טלפון, מייל, הורה או שדכן. לפני כן היא לא נחשפת.\"}}, {\"@type\": \"Question\", \"name\": \"מה קורה אם לא עונים לי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"אחרי עשרה ימים בלי תשובה הבקשה נסגרת, ומופיע רק \\\"לא התקדם הפעם\\\". אין הודעת דחייה ואין סיבה, כדי שאף אחד לא ייפגע.\"}}, {\"@type\": \"Question\", \"name\": \"איך מוחקים את הפרטים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בדף האישי יש מחיקה של הכרטיס והתמונה, ובאזור האישי יש הסרה מלאה מהרשימה. המחיקה מיידית. בגיבויים האוטומטיים של ספק השרת הנתונים נעלמים אחרי זמן קצר נוסף.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shiduchim.js\" defer></script><script src=\"/assets/shiduchim-maagar.js\" defer></script><script src=\"/assets/shiduchim-daf.js\" defer></script>",
+ "crumbs": [
+  [
+   "שידוכים – קשר לחיים",
+   "/kelim/shiduchim/"
+  ],
+  [
+   "מאגר השידוכים",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>מאגר שידוכים בחינם, למי שמחפשים להתחתן</h1>
+  <p class="sub">כרטיסים שעוברים אישור, ודרך קשר שנפתחת רק כששניכם אומרים כן. בלי מנוי, בלי דמי שדכנות ובלי פרסומות.</p>
+</header>
+
+<div class="mg">
+<section class="k-sec" id="mg-app" aria-label="המאגר שלי" hidden>
+  <p class="sh-msg" id="mg-msg" role="status" aria-live="polite"></p>
+  <div class="sh-note" id="mg-state" aria-live="polite" hidden></div>
+  <div id="mg-main" hidden>
+    <div class="mg-tabs" id="mg-tabs" role="tablist" aria-label="אזורי המאגר">
+      <button type="button" role="tab" value="grid" aria-selected="true">המאגר</button>
+      <button type="button" role="tab" value="offers" aria-selected="false">ההצעות והשיחות שלי</button>
+      <button type="button" role="tab" value="card" aria-selected="false">הכרטיס שלי</button>
+    </div>
+    <div id="mg-p-grid" role="tabpanel">
+      <details id="mg-filterbox"><summary>סינון: גיל, אזור ומצב משפחתי</summary>
+        <form class="k-form" id="mg-filter" novalidate>
+          <div class="sh-two">
+            <label class="sh-f">מגיל<input name="ageMin" type="number" min="18" max="99" inputmode="numeric"></label>
+            <label class="sh-f">עד גיל<input name="ageMax" type="number" min="18" max="99" inputmode="numeric"></label>
+          </div>
+          <div class="sh-f" role="group" aria-label="אזור"><span>אזור (אפשר כמה)</span><div class="sh-chips" data-f="areas"><button type="button" value="צפון" aria-pressed="false">צפון</button><button type="button" value="חיפה והקריות" aria-pressed="false">חיפה והקריות</button><button type="button" value="שרון" aria-pressed="false">שרון</button><button type="button" value="מרכז" aria-pressed="false">מרכז</button><button type="button" value="ירושלים והסביבה" aria-pressed="false">ירושלים והסביבה</button><button type="button" value="יהודה ושומרון" aria-pressed="false">יהודה ושומרון</button><button type="button" value="שפלה" aria-pressed="false">שפלה</button><button type="button" value="דרום" aria-pressed="false">דרום</button><button type="button" value="חו&quot;ל" aria-pressed="false">חו"ל</button></div></div>
+          <div class="sh-f" role="group" aria-label="מצב משפחתי"><span>מצב משפחתי</span><div class="sh-chips" data-f="marital"><button type="button" value="רווק,רווקה" aria-pressed="false">רווק/ה</button><button type="button" value="גרוש,גרושה" aria-pressed="false">גרוש/ה</button><button type="button" value="אלמן,אלמנה" aria-pressed="false">אלמן/ה</button></div></div>
+          <div class="sh-row"><button type="submit" class="sh-big">להציג</button><button type="button" class="sh-link" id="mg-clear">לנקות סינון</button></div>
+        </form>
+      </details>
+      <p class="sh-demo" id="mg-small" hidden></p>
+      <div class="mg-grid" id="mg-grid"></div>
+      <div class="sh-note" id="mg-empty" hidden><p id="mg-empty-t"></p><div class="sh-row"><button type="button" class="btn btn-line" id="mg-empty-clear">לנקות סינון</button></div></div>
+      <div class="sh-row"><button type="button" class="btn btn-line" id="mg-more" hidden>עוד כרטיסים</button></div>
+    </div>
+    <div id="mg-p-offers" role="tabpanel" hidden><div id="mg-offers"></div></div>
+    <div id="mg-p-card" role="tabpanel" hidden>
+      <div class="k-form">
+        <p>את הכרטיס עורכים, מסתירים את התמונה או מוחקים בדף האישי.</p>
+        <div class="sh-row"><a class="sh-big" href="/kelim/shiduchim/sheli/#mycard">לדף האישי שלי</a><button type="button" class="btn btn-line" id="mg-taken">אני תפוס/ה כרגע, להסתיר אותי</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="mg-sheet" id="mg-sheet" aria-labelledby="mg-sheet-h"><div id="mg-sheet-body"></div></dialog>
+
+<section class="k-sec" id="mg-out" aria-labelledby="mg-in-h">
+  <h2 id="mg-in-h">כניסה למאגר השידוכים</h2>
+  <form class="k-form" id="ma-login" novalidate>
+    <label class="sh-f">כבר נרשמתם? נשלח קישור כניסה, בלי סיסמה<input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="you@example.com"></label>
+    <div class="sh-row"><button type="submit" class="sh-big">לשלוח לי קישור כניסה</button></div>
+    <p class="sh-msg" id="ma-login-msg" role="status"></p>
+  </form>
+  <div class="sh-row" style="margin-top:.7rem"><a class="btn btn-line" id="mg-join" href="/kelim/shiduchim/#join">עוד לא ברשימה? מצטרפים בחינם</a></div>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-how-h">
+  <h2 id="mg-how-h">איך זה עובד, בארבעה צעדים</h2>
+  <ol class="sh-steps">
+    <li><b>מצטרפים לרשימה</b> מייל, גיל ואזור. מגיל 18, ורק מי שמחפשים להתחתן.</li>
+    <li><b>בונים כרטיס ומעלים אותו</b> ב<a class="gold" href="/kelim/shiduchim/kartis/">בונה כרטיס השידוכים</a> ממלאים שאלה אחת בכל מסך. הכרטיס עובר אישור לפני שמישהו רואה אותו.</li>
+    <li><b>רואים כרטיסים ומסננים</b> לפי גיל, אזור ומצב משפחתי. רואים רק כרטיסים מאושרים של המין השני.</li>
+    <li><b>לוחצים "אשמח לשיחה"</b> אם גם בצד השני אומרים כן, דרך הקשר נפתחת לשניכם. עד אז היא נשארת מוסתרת.</li>
+  </ol>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-ex-h">
+  <h2 id="mg-ex-h">כך נראה כרטיס שידוכים במאגר</h2>
+  <div class="mg-sample"><div class="mg-tile">
+    <div class="mg-ph">תמונה אחרי אישור הדדי</div>
+    <span class="mg-tx"><b>נועה</b><span>26 · מודיעין</span><span>דתי לאומי · רווקה</span><span class="mg-tag">דוגמה בלבד</span></span>
+  </div></div>
+  <p class="sh-demo">זו דוגמה, לא אדם אמיתי. בלחיצה על כרטיס אמיתי רואים גם עיסוק, משפחה, קצת עליי ומה מחפשים.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-safe-h">
+  <h2 id="mg-safe-h">בטוח כאן: מה שומר עליכם</h2>
+  <ul class="sh-q" style="columns:1">
+    <li>מגיל 18 בלבד, ולמטרת נישואין בלבד.</li>
+    <li>כל כרטיס וכל תמונה עוברים אישור לפני שהם מוצגים.</li>
+    <li>בכל כרטיס אפשר לדווח או לחסום. שני דיווחים מאנשים שונים מסתירים את הכרטיס עד בדיקה.</li>
+    <li>התמונה מוצגת עם קוד של מי שצופה בה, כדי להרתיע מהעברה. אי אפשר למנוע צילום מסך, ולכן מעלים רק מה שנוח לכם שיראו.</li>
+    <li>אין צ'אט באתר ואין תשלום, ואין לנו אימות תעודת זהות. בודקים לפני שנפגשים.</li>
+    <li>מחיקה בלחיצה, בכל רגע.</li>
+    <li>פגישה ראשונה – במקום ציבורי, ולספר למישהו קרוב לאן הולכים.</li>
+  </ul>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-diff-h">
+  <h2 id="mg-diff-h">מה שונה ממאגרי שידוכים אחרים</h2>
+  <p>יש מאגרי שידוכים שגובים מנוי, ויש שדכנים שגובים דמי שדכנות. כאן זה מיזם חסד, בלי כוונת רווח: אין תשלום בשום שלב ואין פרסומות. המאגר פתוח לכל מי שמחפשים קשר שמוביל לחתונה, דתיים, מסורתיים וחילונים, רווקים, גרושים ואלמנים, גם בפרק ב.</p>
+  <p>המאגר בתחילת דרכו, ואנחנו אומרים את זה בגלוי. הוא נפתח לצפייה כשיש לפחות שלושה כרטיסים מאושרים מכל צד. כל מי שמצטרף ומזמין חבר מקרב את זה.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-faq-h">
+  <h2 id="mg-faq-h">שאלות ותשובות על מאגר השידוכים</h2>
+  <details><summary>מאגר השידוכים בחינם?</summary><p>כן. ההצטרפות, העלאת הכרטיס, הצפייה והבקשה לשיחה בחינם. אין מנוי, אין דמי שדכנות ואין פרסומות. מי שרוצה יכול להיות שותף במיזם, וזה לא נותן שום יתרון במאגר.</p></details>
+  <details><summary>מי רואה את הכרטיס שלי?</summary><p>רק מי שהכרטיס שלו עצמו אושר, מהמין השני, אחרי כניסה מהמייל. שום כרטיס לא מופיע בדף הציבורי, במפת האתר או בגוגל. המייל ודרך הקשר לא מוצגים.</p></details>
+  <details><summary>אפשר להעלות כרטיס בלי תמונה?</summary><p>כן. אפשר לבחור תמונה שרואה כל מי שרואה את הכרטיס, תמונה שנפתחת רק אחרי ששניכם אמרתם כן, או כרטיס בלי תמונה.</p></details>
+  <details><summary>איך מקבלים את הטלפון של הצד השני?</summary><p>לוחצים "אשמח לשיחה". אם הצד השני אומר כן, לשניכם נפתחת דרך הקשר שכל אחד כתב בכרטיס שלו: טלפון, מייל, הורה או שדכן. לפני כן היא לא נחשפת.</p></details>
+  <details><summary>מה קורה אם לא עונים לי?</summary><p>אחרי עשרה ימים בלי תשובה הבקשה נסגרת, ומופיע רק "לא התקדם הפעם". אין הודעת דחייה ואין סיבה, כדי שאף אחד לא ייפגע.</p></details>
+  <details><summary>איך מוחקים את הפרטים?</summary><p>בדף האישי יש מחיקה של הכרטיס והתמונה, ובאזור האישי יש הסרה מלאה מהרשימה. המחיקה מיידית. בגיבויים האוטומטיים של ספק השרת הנתונים נעלמים אחרי זמן קצר נוסף.</p></details>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-more-h">
+  <h2 id="mg-more-h">עוד כלים לשידוך</h2>
+  <div class="sh-row">
+    <a class="btn btn-line" href="/kelim/shiduchim/">אתר השידוכים קשר לחיים</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/kartis/">כרטיס שידוכים למילוי</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/tmuna/">תמונה לכרטיס שידוכים</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/hodaa-rishona/">הודעה ראשונה</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/livui/">ליווי קשר: שאלות לפגישה</a>
+  </div>
+</section>
+</div>
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/takanon/">תקנון קשר לחיים</a> · <a class="gold" href="/kelim/pratiut/#kesher">פרטיות</a></p>
