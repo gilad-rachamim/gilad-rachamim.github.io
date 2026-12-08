@@ -21,7 +21,7 @@
     ]
   ],
   "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"יש מקריא טקסטים בעברית בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, זה הדף. מדביקים או מעלים מסמך ושומעים אותו, בלי הרשמה ובלי תשלום.\"}}, {\"@type\": \"Question\", \"name\": \"המקריא עובד גם באייפון ובאנדרואיד?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, ישירות מהדפדפן, בלי להוריד שום דבר מהחנות.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לראות את המילים בזמן שהן נאמרות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. \\\"להציג את הטקסט שמוקרא\\\" פותח את הקטע הנוכחי באותיות גדולות.\"}}, {\"@type\": \"Question\", \"name\": \"זה מתאים לילד עם דיסלקציה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"זה כלי עזר: הוא מאפשר לשמוע ולקרוא יחד ולשלוט בקצב. הוא לא מחליף אבחון או טיפול.\"}}, {\"@type\": \"Question\", \"name\": \"המקריא זוכר איפה הפסקתי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. ההקראות נשארות במכשיר תחת \\\"ההקראות שלי\\\", וממשיכים מאותה שנייה.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לבחור מי יקריא?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, מקריא או מקריאה, ובכל מסמך מחדש.\"}}, {\"@type\": \"Question\", \"name\": \"צריך אינטרנט?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"להכנת ההקראה כן. קובץ שכבר ירד למכשיר מתנגן גם בלי רשת.\"}}]}</script><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"מקריא טקסטים בעברית – בחינם\", \"applicationCategory\": \"AccessibilityApplication\", \"operatingSystem\": \"Any\", \"inLanguage\": \"he\", \"isAccessibleForFree\": true, \"url\": \"https://hakelim.com/kelim/tochen/hakraa/makri-tekstim/\", \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"ILS\"}, \"accessibilityFeature\": [\"fullKeyboardControl\", \"ARIA\", \"highContrastDisplay\", \"largePrint\", \"ttsMarkup\"], \"accessibilityHazard\": \"none\"}</script>",
-  "foot": "<script src=\"/assets/tochen-hakraa.js\" defer></script>"
+  "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa.js\" defer></script>"
 }
 -->
 <header class="k-hero">
@@ -33,10 +33,13 @@
   <section class="hk-step" aria-labelledby="hk-s1">
     <h2 id="hk-s1">1. הטקסט להקראה</h2>
     <div class="hk-row">
-      <button type="button" class="btn btn-gold" id="hk-pick" aria-label="להעלות קובץ PDF או Word">להעלות קובץ <bdi>PDF</bdi> או <bdi>Word</bdi></button>
-      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+      <button type="button" class="btn btn-gold" id="hk-pick">להעלות קובץ או תמונות</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 לצלם דף</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
       <span class="hk-fname" id="hk-fname"></span>
     </div>
+    <p class="note">PDF (גם סרוק), Word, טקסט, או תמונות של דפים מהגלריה. סריקות ותמונות נקראות במכשיר שלכם.</p>
     <label for="hk-src">או מדביקים כאן טקסט:</label>
     <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
     <p class="hk-count" id="hk-count" aria-live="off"></p>

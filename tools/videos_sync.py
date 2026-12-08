@@ -117,6 +117,21 @@ V = [
     ("22A1cFoXiTI", "bar-mitzva-calc-short-v3", "kodesh", ["/kodesh/taarichim/"], ch((0, "מחשבון בר מצווה"), (6, "מקלידים תאריך לידה"), (13, "בוחרים בן או בת"), (23, "מוסיפים ליומן ושולחים"))),
     ("kLLfThyUpJg", "tamlul-whatsapp-short-v3", "phone", ["/kelim/tamlul/whatsapp/"], ch((0, "תמלול הודעות קוליות"), (6, "בוחרים את ההודעה"), (12, "הכלי מתמלל"), (15, "קוראים, מעתיקים ושולחים"))),
     ("d2bkUdY48pE", "karaoke-bot-madrich-ofki", "phone", ["/kelim/shir/karaoke/"], []),
+    # 8.12.2026: מדריכי רוחב לדפי כלים
+    ("RmsetfhNskU", "widgetim-madrich-ofki", "phone", ["/kelim/iphone/widgetim/"], []),
+    ("eEZUwekP_qY", "zman-masach-madrich-ofki", "phone", ["/kelim/iphone/zman-masach/"], []),
+    ("hlPld3cDqbg", "sibuchiyut-madrich-ofki", "study", ["/kelim/tichnut/sibuchiyut/"], []),
+    ("4L4Iu1EQ4XE", "shemot-banot-madrich-ofki", "horut", ["/kelim/shemot/banot/"], []),
+    ("SSY51iYpuSI", "trempim-madrich-ofki", "money", ["/kelim/kehila/trempim/"], []),
+    ("qpMsW6ll848", "kod-bamachshev-madrich-ofki", "computer", ["/kelim/machshev/kod-bamachshev/"], []),
+    ("ZBSqXW6rMBU", "ulpan-short", "phone", ["/kelim/shir/ulpan/"], []),
+    ("ZJJg5pcDCjw", "kod-lamatchilim-madrich-ofki", "kurs", ["/kelim/claude/kod-lamatchilim/"], []),
+    ("aI8OrmGbs-Y", "mecholel-madrich-ofki", "kurs", ["/kelim/claude/mecholel/"], []),
+    ("pOElilfHueo", "hatraot-cherum-madrich-ofki", "phone", ["/kelim/iphone/hatraot-cherum/"], []),
+    # 8.12.2026: מדריכי רוחב לדפי כלים
+    ("ZJJg5pcDCjw", "kod-lamatchilim-madrich-ofki", "kurs", ["/kelim/claude/kod-lamatchilim/"], []),
+    ("aI8OrmGbs-Y", "mecholel-madrich-ofki", "kurs", ["/kelim/claude/mecholel/"], []),
+    (None, "hatraot-cherum-madrich-ofki", "phone", ["/kelim/iphone/hatraot-cherum/"], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):

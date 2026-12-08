@@ -1927,6 +1927,9 @@ def write_search_index():
     print("search-index:", len(out), "pages")
 write_search_index()
 write_catalog()
+# דף אישור הכרטיסים של קשר לחיים (8.12.2026): מקור אחד, בלי תבנית האתר ובלי מעקב כי מוצגים בו פרטי נרשמים. נעול במפתח בשרת.
+(ROOT / "kelim" / "shiduchim" / "ishur").mkdir(parents=True, exist_ok=True)
+(ROOT / "kelim" / "shiduchim" / "ishur" / "index.html").write_bytes((ROOT / "tools" / "shiduchim-worker" / "admin.html").read_bytes())
 rel_check()
 
 

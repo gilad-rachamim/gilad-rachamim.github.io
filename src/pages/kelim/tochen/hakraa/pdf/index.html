@@ -21,7 +21,7 @@
     ]
   ],
   "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך מקריאים קובץ PDF בעברית?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לוחצים \\\"להעלות קובץ PDF או Word\\\", מסמנים את המסמך ואז \\\"המר לקובץ קול\\\". הקטע הראשון מתנגן תוך שניות.\"}}, {\"@type\": \"Question\", \"name\": \"למה לא נמצא טקסט ב-PDF שלי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כמעט תמיד כי הוא סריקה. נסו לסמן מילה בעכבר: אם אי אפשר, זו תמונה.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להפוך PDF לקובץ MP3?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. אחרי ההמרה לוחצים \\\"להוריד כקובץ MP3\\\" ומעבירים לטלפון או לרכב.\"}}, {\"@type\": \"Question\", \"name\": \"העברית יוצאת הפוכה, מה עושים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"יש קבצים ישנים ששומרים אותיות בסדר חזותי. מנסים לייצא את המסמך מחדש מהמקור, או להעתיק ל-Word ולבדוק שהמשפטים תקינים.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להקריא רק כמה עמודים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן: מעתיקים אותם ומדביקים בתיבת הטקסט, או משתמשים ברשימת הפרקים.\"}}, {\"@type\": \"Question\", \"name\": \"קובץ עם סיסמה יעבוד?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. קודם שומרים עותק בלי הגנה, אם מותר לכם.\"}}, {\"@type\": \"Question\", \"name\": \"כמה עולה להקריא מסמך?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כלום. בלי הרשמה ובלי פרסומות; רק מכסת דיבור יומית משותפת.\"}}]}</script><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"הקראת PDF בעברית – בחינם\", \"applicationCategory\": \"AccessibilityApplication\", \"operatingSystem\": \"Any\", \"inLanguage\": \"he\", \"isAccessibleForFree\": true, \"url\": \"https://hakelim.com/kelim/tochen/hakraa/pdf/\", \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"ILS\"}, \"accessibilityFeature\": [\"fullKeyboardControl\", \"ARIA\", \"highContrastDisplay\", \"largePrint\", \"ttsMarkup\"], \"accessibilityHazard\": \"none\"}</script>",
-  "foot": "<script src=\"/assets/tochen-hakraa.js\" defer></script>"
+  "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa.js\" defer></script>"
 }
 -->
 <header class="k-hero">
@@ -33,10 +33,13 @@
   <section class="hk-step" aria-labelledby="hk-s1">
     <h2 id="hk-s1">1. הטקסט להקראה</h2>
     <div class="hk-row">
-      <button type="button" class="btn btn-gold" id="hk-pick" aria-label="להעלות קובץ PDF או Word">להעלות קובץ <bdi>PDF</bdi> או <bdi>Word</bdi></button>
-      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+      <button type="button" class="btn btn-gold" id="hk-pick">להעלות קובץ או תמונות</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 לצלם דף</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
       <span class="hk-fname" id="hk-fname"></span>
     </div>
+    <p class="note">PDF (גם סרוק), Word, טקסט, או תמונות של דפים מהגלריה. סריקות ותמונות נקראות במכשיר שלכם.</p>
     <label for="hk-src">או מדביקים כאן טקסט:</label>
     <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
     <p class="hk-count" id="hk-count" aria-live="off"></p>
