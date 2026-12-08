@@ -25,7 +25,7 @@
   var WORDS = [[/PTSD|פוסט.?טראומ|דחק בתר/i, ['shikum', 'btl'], 'פוסט טראומה'], [/פיברומיאלגי|fibromyalgia/i, ['btl', 'kupa'], 'פיברומיאלגיה'], [/ניידות|כיסא גלגלים|קביים|הליכון|מרחק הליכה/, ['btl_n', 'tav'], 'ניידות'], [/דמנציה|אלצהיימר|השגחה/, ['siud'], 'צורך בהשגחה'], [/נכה צה|אגף השיקום|משרד הביטחון/, ['shikum'], 'אגף השיקום'], [/סרטן|אונקולוג|טרשת|Crohn|קרוהן|קוליטיס/i, ['btl', 'tax'], 'מחלה ממושכת'], [/ADHD|הפרעת קשב|לקות למידה/i, ['work'], 'התאמות']];
 
   function suggestions() {
-    var text = S().docs.map(function (d) { return d.text; }).join('\n') + '\n' + (S().profile.diagnoses || ''), have = S().profile.tracks || [], out = [];
+    var text = S().docs.filter(function (d) { return !d.draft; }).map(function (d) { return d.text; }).join('\n') + '\n' + (S().profile.diagnoses || ''), have = S().profile.tracks || [], out = [];
     WORDS.forEach(function (w) { if (w[0].test(text)) w[1].forEach(function (t) { if (have.indexOf(t) < 0 && !out.some(function (o) { return o.id === t; })) out.push({ id: t, why: w[2] }); }); });
     return out.slice(0, 4);
   }
@@ -206,17 +206,25 @@
   }
 
   // ---------- גיבוי ושחזור ----------
+  var TOO_BIG = 'הקבצים בתיק גדולים מדי לגיבוי מוצפן בדפדפן. הגיבוי לא נשמר. בלשונית המסמכים אפשר "להוריד את כל התיק" כקובץ לא מוצפן.';
   acts.backup = function () {
     if (S().demo) { C.toast('זו דוגמה – אין מה לגבות.'); return; }
+    DB.filesSize(S()).then(ask, function () { ask(0); });
+  };
+  function ask(size) {
+    var mb = Math.round(size / 1048576);
+    if (size > DB.BACKUP_MAX) { C.sheet('גיבוי מוצפן', '<p class="tr-warn">' + C.esc(TOO_BIG) + '</p><p class="tr-mute">הקבצים: ' + mb + 'MB.</p>'); return; }
     C.form('גיבוי מוצפן', [{ k: 'pass', l: 'סיסמה לקובץ (6 תווים לפחות)', t: 'password', req: true }], function (o) {
       if (o.pass.length < 6) return 'לפחות 6 תווים.';
       C.toast('מכין את הקובץ…');
       DB.exportBackup(S(), o.pass).then(function (str) {
         C.download('tik-refui-' + C.today() + '.tik', new Blob([str], { type: 'application/octet-stream' }));
         put('tr-backup', C.today()); C.used('backup'); C.render();
+      }).catch(function (e) {
+        C.sheet('הגיבוי לא נשמר', '<p class="tr-warn">' + C.esc(e && e.message === 'too-big' ? TOO_BIG : 'לא הצלחתי להכין את קובץ הגיבוי, כנראה כי הקבצים גדולים מדי לטלפון הזה. אפשר לנסות ממחשב, או "להוריד את כל התיק" בלשונית המסמכים (לא מוצפן).') + '</p>');
       });
-    }, { ok: 'לשמור קובץ', intro: '<p class="tr-mute">בלי הסיסמה אי אפשר לפתוח את הקובץ. שומרים אותו במקום בטוח.</p>' });
-  };
+    }, { ok: 'לשמור קובץ', intro: '<p class="tr-mute">בלי הסיסמה אי אפשר לפתוח את הקובץ. שומרים אותו במקום בטוח.</p>' + (size > DB.BACKUP_BIG ? '<p class="tr-warn">הקבצים בתיק שוקלים ' + mb + 'MB. בטלפון הגיבוי עלול להיכשל. אם הדף נסגר או שלא ירד קובץ – אין גיבוי: לנסות ממחשב, או "להוריד את כל התיק" בלשונית המסמכים (לא מוצפן).</p>' : '') });
+  }
   function restoreError(e) { return e && e.message === 'newer' ? 'הגיבוי נשמר בגרסה חדשה יותר – לרענן את הדף ולנסות שוב.' : 'הסיסמה לא מתאימה, או שזה לא קובץ גיבוי של התיק.'; }
   acts.restore = function (_, el) {
     var f = el.files && el.files[0];
@@ -229,7 +237,7 @@
           C.closeSheet(); TR.setState(s); C.save('התיק שוחזר ✓'); C.used('restore');
         }, function (e) { err.textContent = restoreError(e); });
         return false;
-      }, { ok: 'לשחזר', intro: '<p class="tr-warn">השחזור מחליף את מה שיש עכשיו בתיק.</p>' });
+      }, { ok: 'לשחזר', intro: '<p class="tr-warn">השחזור מחליף את מה שיש עכשיו בתיק. מסמכים שמחכים לאישור נשארים.</p>' });
     });
   };
   acts.wipe = function () {

@@ -160,3 +160,13 @@
 .tr-taken span{text-decoration:line-through;opacity:.75}
 #tr-ring{position:fixed;inset-inline:12px;bottom:16px;z-index:100000;max-width:520px;margin:0 auto;padding:.8rem 1rem;border-radius:14px;background:var(--tr-card);color:var(--tr-text);border:2px solid var(--tr-acc);box-shadow:0 6px 24px rgba(0,0,0,.35)}
 #tr-ring p{margin:0;font-weight:700;overflow-wrap:anywhere}
+/* סידור הרבה מסמכים */
+.sid-grp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.5rem}
+.sid-list{list-style:none;margin:0;padding:0}
+.sid-row{border-top:1px solid var(--tr-line);padding:.6rem 0;min-width:0}
+.tr-b.sid-name{width:100%;justify-content:flex-start;text-align:start;overflow-wrap:anywhere;border:0;padding:.25rem 0;background:none;text-decoration:underline}
+.sid-date{min-height:44px;font:inherit;padding:.3rem .5rem;border:1px solid var(--tr-edge);border-radius:10px;background:var(--tr-card);color:var(--tr-text)}
+.sid-bar{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:.45rem;padding:.6rem 0 calc(.6rem + env(safe-area-inset-bottom));background:var(--tr-page);border-top:1px solid var(--tr-line)}
+.tr-areas{margin:.6rem 0}
+.tr-year{margin:.9rem 0 .2rem}
+.sid-col summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}

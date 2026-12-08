@@ -305,8 +305,7 @@
   };
   // מסמך מנהלי (הפניה, התחייבות, פרוטוקול ועדה) אינו ביקור אצל מטפל
   var ADMIN = /מס' הפניה|פרטי הזכאי|הצעת תוכנית לטיפול|פרוטוקול ועדה|כתב התחייבות|טופס התחייבות/;
-  function findType(text) {
-    if (ADMIN.test(text.slice(0, 900))) return 'other';
+  function typeScores(text) {
     var head = text.slice(0, 500), sign = text.slice(-300), score = {};
     Object.keys(KIND).forEach(function (k) {
       score[k] = 0;
@@ -314,6 +313,11 @@
         score[k] += Math.min((text.match(r[0]) || []).length, 3) * r[1] + ((head.match(r[0]) || []).length ? r[1] * 2 : 0) + ((sign.match(r[0]) || []).length ? r[1] : 0);
       });
     });
+    return score;
+  }
+  function findType(text) {
+    if (ADMIN.test(text.slice(0, 900))) return 'other';
+    var score = typeScores(text);
     var best = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; })[0];
     return score[best] >= 3 ? best : 'other';
   }
@@ -353,6 +357,61 @@
     };
   }
 
-  var api = { extract: extract, fixRtl: fixRtl, normalize: normalize, DRUGS: DRUGS, HEADMAP: HEADMAP };
+  // ---------- סידור מסמכים: אזור ותאריך (כללים בלבד, בלי רשת) ----------
+  var AREAS = [['guf', 'גוף', '01-גוף'], ['nefesh', 'נפש', '02-נפש'], ['vaadot', 'ועדות ואגף השיקום', '03-ועדות-ואגף-השיקום'], ['trufot', 'תרופות ומרשמים', '04-תרופות-ומרשמים'], ['iyun', 'לעיון', '05-לעיון']];
+  var VAADOT = /ועד(?:ה|ות) רפואי(?:ת|ות)|אגף (?:ה)?שיקום|קצין (?:ה)?תגמולים|אחוזי (?:ה)?נכות|דרגת (?:ה)?נכות|ערעור|התחייבות|משרד הביטחון|(?:ה)?ביטוח (?:ה)?לאומי/;
+  var RX = /מרשם|prescription|ניפוק|בית (?:ה)?מרקחת/i;
+  // בשם קובץ בלי טקסט: רק מילה חד-משמעית
+  var BY_NAME = [['vaadot', /ועדה|ועדות/], ['trufot', /מרשם|prescription/i], ['guf', /(?:^|[^A-Za-z])MRI(?![A-Za-z])/i], ['nefesh', /פסיכיאטר|psychiatr/i]];
+  function result(area, score, why) { return { area: area, score: score, why: why || '' }; }
+  function firstWord(text, rules) {
+    var best = null;
+    rules.forEach(function (r) {
+      var m = text.match(r[0]);
+      if (m && (!best || r[1] > best[1])) best = [m[0], r[1]];
+    });
+    return best ? best[0] : '';
+  }
+  function classify(text, fileName) {
+    var t = normalize(text), name = normalize(String(fileName || '').replace(/\.[A-Za-z0-9]{1,5}$/, '').replace(/[_.\-]+/g, ' '));
+    var m = ADMIN.exec(t.slice(0, 900)) || VAADOT.exec(t.slice(0, 900)) || VAADOT.exec(name) || ADMIN.exec(name);
+    if (m) return result('vaadot', 10, m[0]);
+    if (t.replace(/\s/g, '').length < 25) {
+      for (var i = 0; i < BY_NAME.length; i++) if ((m = BY_NAME[i][1].exec(name))) return result(BY_NAME[i][0], 3, m[0].replace(/^[^A-Za-zא-ת]+/, ''));
+      return result('iyun', 0, '');
+    }
+    if ((m = RX.exec(t.slice(0, 200).replace(/(?:ללא|בלי) מרשם/g, '')))) return result('trufot', 8, m[0]);
+    var drugs = findDrugs(t);
+    if (drugs.length >= 3 && !findSections(t).some(function (x) { return x.key !== 'meds' && x.key !== 'allergy'; })) return result('trufot', 6, drugs[0].name);
+    var sc = typeScores(t), mind = Math.max(sc.psychiatry, sc.psychology), body = sc.physical;
+    var top = Math.max(mind, body), low = Math.min(mind, body);
+    if (top < 3 || (low >= 3 && low >= top * 0.75)) return result('iyun', top, '');
+    if (body > mind) return result('guf', body, firstWord(t, KIND.physical));
+    return result('nefesh', mind, firstWord(t, KIND[sc.psychiatry >= sc.psychology ? 'psychiatry' : 'psychology']));
+  }
+  // תאריך מתוך שם הקובץ: 2031-03-01, 20310301 (גם IMG_...), 01.03.31
+  function dateFromName(name) {
+    var s = String(name || ''), m, d;
+    var tries = [
+      [/(^|\D)(20\d{2})([-_. ])(\d{1,2})\3(\d{1,2})(?!\d)/, function (x) { return mkDate(x[5], x[4], x[2]); }],
+      [/(^|\D)(20\d{2})(\d{2})(\d{2})(?!\d)/, function (x) { return mkDate(x[4], x[3], x[2]); }],
+      [/(^|\D)(\d{1,2})([-_.])(\d{1,2})\3(20\d{2}|\d{2})(?!\d)/, function (x) { return mkDate(x[2], x[4], x[5]); }]
+    ];
+    for (var i = 0; i < tries.length; i++) if ((m = tries[i][0].exec(s)) && (d = tries[i][1](m))) return d;
+    return '';
+  }
+  // שרשרת: מהמסמך, משם הקובץ, מזמן הקובץ (משוער). זמן קובץ של "עכשיו" הוא זמן הבחירה בטלפון, לא תאריך
+  function pickDate(text, fileName, lastModified, now) {
+    var d = findDate(normalize(text));
+    if (d) return { date: d, dateSrc: 'doc' };
+    if ((d = dateFromName(fileName))) return { date: d, dateSrc: 'name' };
+    if (lastModified && Math.abs((now || Date.now()) - lastModified) > 5 * 60000) {
+      var x = new Date(lastModified);
+      if ((d = mkDate(x.getDate(), x.getMonth() + 1, x.getFullYear()))) return { date: d, dateSrc: 'file' };
+    }
+    return { date: '', dateSrc: '' };
+  }
+
+  var api = { AREAS: AREAS, classify: classify, dateFromName: dateFromName, pickDate: pickDate, extract: extract, fixRtl: fixRtl, normalize: normalize, DRUGS: DRUGS, HEADMAP: HEADMAP };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (root.TR = root.TR || {}).k = api;
 })(typeof window !== 'undefined' ? window : this);
