@@ -1,5 +1,5 @@
 // בונה כרטיס שידוכים (/kelim/shiduchim/kartis/): שאלה אחת בכל מסך, תצוגה חיה על קנבס, הורדה כתמונה או PDF.
-// הכול נשמר רק בטלפון: 'sh-kartis' (שדות), 'sh-photo' (תמונה מוקטנת). מתנות: #matana=mitztaref / #matana=zahav.
+// הכול נשמר בטלפון (העלאה למאגר רק בבחירה מפורשת, shiduchim-maagar.js): 'sh-kartis' (שדות), 'sh-photo' (תמונה מוקטנת). מתנות: #matana=mitztaref / #matana=zahav.
 (function () {
   'use strict';
   var KEY = 'sh-kartis', PKEY = 'sh-photo';
@@ -159,7 +159,7 @@
       box.appendChild(wrap);
       if (s.free) box.appendChild(input(s, 'או במילים שלכם', 30));
     } else if (s.type === 'photo') {
-      var lab = document.createElement('label'); lab.className = 'sh-f'; lab.textContent = 'בחרו תמונה מהטלפון (היא נשארת אצלכם)';
+      var lab = document.createElement('label'); lab.className = 'sh-f'; lab.textContent = 'בחרו תמונה מהטלפון (היא נשארת אצלכם, אלא אם תעלו את הכרטיס למאגר)';
       var f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
       f.onchange = function () { takePhoto(f.files[0]); };
       lab.appendChild(f); box.appendChild(lab);

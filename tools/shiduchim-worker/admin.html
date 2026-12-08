@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>קשר לחיים – אישור כרטיסים</title>
+<style>
+  body{font-family:"Segoe UI",Arial,sans-serif;background:#f6f4ef;color:#1d2b29;margin:0;padding:1rem;line-height:1.6}
+  main{max-width:34rem;margin:0 auto}
+  input,textarea,button{font:inherit}
+  input,textarea{width:100%;box-sizing:border-box;padding:.6rem;border:1px solid #aaa;border-radius:10px}
+  button{border:0;border-radius:999px;padding:.65rem 1.4rem;cursor:pointer;background:#ddd}
+  .ok{background:#12795c;color:#fff;font-weight:700}
+  .no{background:#b3261e;color:#fff}
+  article{background:#fff;border-radius:16px;padding:1rem;margin:1rem 0;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+  img{max-width:100%;max-height:26rem;border-radius:12px;display:block;margin:0 auto}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem}
+  dt{font-weight:700}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
+  .warn{background:#fff3cd;border-radius:10px;padding:.5rem .8rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>אישור כרטיסים</h1>
+  <form id="f">
+    <label>המפתח (או כל הקישור של לוח המעקב)<input id="k" type="password" autocomplete="off"></label>
+    <div class="row"><button class="ok" type="submit">לפתוח את התור</button></div>
+  </form>
+  <p id="msg" role="status"></p>
+  <p class="warn">לפני אישור: תמונה צנועה של אדם אחד · בלי טלפון או שם משפחה בטקסט · בלי פרטים מזהים של אחרים · גיל 18 ומעלה. משהו חשוד? לבקש הבהרה במייל לפני אישור.</p>
+  <div id="list"></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://shiduchim.gilad4049.workers.dev';
+  var test = new URLSearchParams(location.search).get('api');
+  if (test && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(test)) API = test;
+  var key = '';   // רק בזיכרון של הדף: לא נשמר ולא נכתב לקובץ
+  var list = document.getElementById('list'), msg = document.getElementById('msg');
+  var NAMES = { name: 'שם פרטי', gender: 'מין', age: 'גיל', city: 'עיר', area: 'אזור', height: 'גובה', status: 'מצב משפחתי', life: 'אורח חיים', work: 'עיסוק', family: 'משפחה', about: 'קצת עליי', want: 'מחפש/ת', ages: 'טווח גילאים', contact: 'לאן לפנות' };
+  var MODE = { all: 'התמונה לכל מי שרואה את הכרטיס', mutual: 'התמונה רק אחרי אישור הדדי', none: 'בלי תמונה' };
+  function el(tag, text, cls) { var n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
+  function call(path, data) {
+    var init = { headers: { 'X-Admin': key }, cache: 'no-store' };
+    if (data) { init.method = 'POST'; init.headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(data); }
+    return fetch(API + path, init).then(function (r) { return r.json(); });
+  }
+  function one(c) {
+    var a = el('article'), dl = el('dl');
+    if (c.photo) { var im = el('img'); im.src = c.photo; im.alt = 'התמונה שנשלחה'; a.appendChild(im); }
+    else if (c.photoMode !== 'none') a.appendChild(el('p', 'ביקשו להעלות תמונה, אבל היא לא הגיעה.', 'warn'));
+    Object.keys(NAMES).forEach(function (k) {
+      var v = c.card[k]; if (!v) return;
+      if (k === 'gender') v = v === 'f' ? 'אישה' : 'גבר';
+      dl.appendChild(el('dt', NAMES[k])); dl.appendChild(el('dd', String(v)));
+    });
+    a.appendChild(dl);
+    a.appendChild(el('p', MODE[c.photoMode] + (c.suggest ? ' · רוצה הצעות אישיות' : '')));
+    a.appendChild(el('p', 'מייל: ' + c.email + ' · נשלח ' + new Date(c.submitted).toLocaleString('he-IL')));
+    if (Number(c.card.age) !== Number(c.regAge)) a.appendChild(el('p', 'שימו לב: בהרשמה נכתב גיל ' + c.regAge + '.', 'warn'));
+    var note = el('textarea'); note.placeholder = 'מה לתקן? (חובה לדחייה; הנרשם יראה את זה)'; note.maxLength = 200;
+    var row = el('div', null, 'row'), ok = el('button', 'לאשר', 'ok'), no = el('button', 'להחזיר לתיקון', 'no');
+    function send(action) {
+      if (action === 'reject' && !note.value.trim()) { note.focus(); msg.textContent = 'כדי לדחות צריך לכתוב מה לתקן.'; return; }
+      ok.disabled = no.disabled = true;
+      call('/admin/review', { who: c.who, submitted: c.submitted, action: action, note: note.value.trim() }).then(function (j) {
+        if (j.ok) { a.remove(); msg.textContent = action === 'approve' ? 'אושר ✓' : 'הוחזר לתיקון.'; if (!list.children.length) load(); }
+        else { msg.textContent = j.error === 'changed' ? 'הכרטיס השתנה בינתיים. טוען מחדש.' : 'לא נשמר.'; load(); }
+      }).catch(function () { ok.disabled = no.disabled = false; msg.textContent = 'אין חיבור לשרת.'; });
+    }
+    ok.onclick = function () { send('approve'); };
+    no.onclick = function () { send('reject'); };
+    row.appendChild(ok); row.appendChild(no); a.appendChild(note); a.appendChild(row);
+    return a;
+  }
+  function load() {
+    call('/admin/queue').then(function (j) {
+      list.textContent = '';
+      if (j.error) { msg.textContent = j.error === 'auth' ? 'המפתח לא מתאים.' : 'השרת לא מוכן עדיין.'; return; }
+      var n = j.counts;
+      msg.textContent = 'ממתינים: ' + (n.pending || 0) + ' · מאושרים: ' + (n.approved || 0) + ' · הוחזרו לתיקון: ' + (n.rejected || 0);
+      j.cards.forEach(function (c) { list.appendChild(one(c)); });
+    }).catch(function () { msg.textContent = 'אין חיבור לשרת.'; });
+  }
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('k').value.trim(), m = v.match(/[#&]k=([0-9A-Za-z_-]+)/);
+    key = m ? m[1] : v;
+    load();
+  });
+})();
+</script>
+</body>
+</html>

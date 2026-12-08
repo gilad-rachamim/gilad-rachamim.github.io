@@ -4,15 +4,36 @@
  "title": "הדף האישי שלי | קשר לחיים",
  "description": "כמה הצטרפו לקשר לחיים בזכותך, קישור אישי לשיתוף, תמונה וסרטון לסטטוס.",
  "noindex": true,
+ "no_pixel": true,
  "head_pre": "<script>try{var u=new URL(location.href),c=u.searchParams.get('c');if(c!==null){if(/^[0-9A-Za-z]{5,12}$/.test(c))localStorage.setItem('sh-sheli',c);u.searchParams.delete('c');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}</script>",
  "head": "<link rel=\"stylesheet\" href=\"/assets/shiduchim.css\">",
- "foot": "<script src=\"/assets/shiduchim.js\" defer></script><script src=\"/assets/kesher-sheli.js\" defer></script>",
+ "foot": "<script src=\"/assets/shiduchim.js\" defer></script><script src=\"/assets/kesher-sheli.js\" defer></script><script src=\"/assets/shiduchim-maagar.js\" defer></script>",
  "crumbs": [["שידוכים – קשר לחיים", "/kelim/shiduchim/"], ["הדף האישי שלי", null]]
 } -->
 <header class="k-hero">
   <h1>הדף האישי שלי ב"קשר לחיים"</h1>
-  <p class="sub">כאן רואים כמה הצטרפו בזכותך. מספר בלבד, בלי שמות ובלי שום פרט על אף אחד.</p>
+  <p class="sub">כאן רואים את הכרטיס שלכם במאגר, וכמה הצטרפו בזכותכם (מספר בלבד, בלי שמות ובלי שום פרט על אף אחד).</p>
 </header>
+
+<section class="k-sec" id="mycard" aria-labelledby="mc-h">
+  <h2 id="mc-h">הכרטיס שלי במאגר</h2>
+  <p class="sh-msg" id="mc-msg" role="status"></p>
+  <div id="mc-none" class="sh-note" hidden><b>עוד אין כרטיס שלכם במאגר.</b> <a class="gold" href="/kelim/shiduchim/kartis/#maagar">לבנות ולהעלות כרטיס</a>.</div>
+  <div id="mc-box" class="k-form" hidden>
+    <p class="done" id="mc-state"></p>
+    <div class="sh-chips" id="mc-modes" role="group" aria-label="למי להציג את התמונה"><button type="button" value="all">תמונה לכל מי שרואה את הכרטיס</button><button type="button" value="mutual">תמונה רק אחרי אישור הדדי</button><button type="button" value="none">למחוק את התמונה</button></div>
+    <p class="sh-msg" id="mc-nophoto" hidden>הכרטיס במאגר בלי תמונה.</p>
+    <div class="sh-row"><a class="sh-big" href="/kelim/shiduchim/kartis/#maagar">לערוך ולהעלות מחדש</a><button type="button" class="sh-link" id="mc-del">למחוק את הכרטיס מהמאגר</button></div>
+  </div>
+  <div id="mc-out" hidden>
+    <div class="sh-note"><b>כדי לראות את הכרטיס צריך להיכנס.</b> עוד לא ברשימה? <a class="gold" href="/kelim/shiduchim/#join">מצטרפים כאן בחינם</a>.</div>
+    <form class="k-form" id="ma-login" novalidate>
+      <label class="sh-f">כבר נרשמתם ופתחתם ממכשיר אחר? נשלח קישור כניסה<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="המייל שאיתו נרשמתם"></label>
+      <div class="sh-row"><button type="submit" class="btn btn-line">לשלוח לי קישור כניסה</button></div>
+      <p class="sh-msg" id="ma-login-msg" role="status"></p>
+    </form>
+  </div>
+</section>
 
 <section class="k-sec" aria-live="polite">
   <p class="sh-msg" id="sl-msg" role="status">טוען…</p>
@@ -28,7 +49,7 @@
 <section class="k-sec" id="sl-share" aria-labelledby="sl-share-h" hidden>
   <h2 id="sl-share-h">הקישור האישי שלך</h2>
   <div class="sh-row"><a class="sh-big" id="sl-wa" data-sh="share" href="#" target="_blank" rel="noopener">לשלוח בווטסאפ</a><button type="button" class="btn btn-line" id="sl-copy">להעתיק את הקישור</button></div>
-  <p class="sh-msg">על כל 3 שמצטרפים דרך הקישור הזה מחכה לך מתנה שווה. אם מישהו מהם יתארס, נעדכן אותך. זו שותפות בזכות של בית בישראל.</p>
+  <p class="sh-msg">על כל 3 שמצטרפים דרך הקישור הזה מחכה לך מתנה שווה. אם מישהו מהם יתארס, נעדכן אותך. זו שותפות בזכות של בית בישראל. כש-3 מצטרפים בזכותך, המתנה כוללת גם שדרוג אישי לכרטיס שלך: ליטוש הניסוח ובחירת התמונה.</p>
 </section>
 
 <section class="k-sec" id="status" aria-labelledby="sl-status-h">
@@ -41,3 +62,5 @@
   </div>
   <p style="text-align:center"><img src="/assets/kesher-status/kesher-lachaim-status.png" width="1080" height="1920" loading="lazy" style="width:100%;max-width:17rem;height:auto;border-radius:14px" alt="פלייר לסטטוס: מחפשים שידוך? קשר לחיים, בחינם. מתנה: כרטיס שידוכים מעוצב. hakelim.com/kelim/shiduchim"></p>
 </section>
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/takanon/">תקנון קשר לחיים</a> · <a class="gold" href="/kelim/pratiut/#kesher">פרטיות</a></p>
