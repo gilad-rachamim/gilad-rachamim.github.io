@@ -180,6 +180,7 @@
 /kelim/shir/karaoke/shirim/mara-shvura/
 /kelim/shir/karaoke/shirim/set-shel-mita-gami/
 /kelim/shir/karaoke/shirim/mishehu-sheyire-oti-beemet/
+/kelim/shir/karaoke/shirim/layla-tov/
 /kelim/shir/karaoke/shirim/partzufa-shel-hamedina/
 /kelim/shir/karaoke/shirim/higyena/
 /kelim/shir/karaoke/shirim/rove/
@@ -189,6 +190,10 @@
 /kelim/shir/karaoke/shirim/leet-erev/
 /kelim/shir/karaoke/shirim/stromae/
 /kelim/shir/karaoke/shirim/ey-sham-balev/
+/kelim/shir/karaoke/shirim/ani-maamin/
+/kelim/shir/karaoke/shirim/ein-li-siba-lihyot-atzuva/
+/kelim/shir/karaoke/shirim/zamar-shel-shir-echad/
+/kelim/shir/karaoke/shirim/bein-kol-haavudim/
 /kelim/shir/karaoke/shirim/yemey-binyamina/
 /kelim/shir/karaoke/shirim/harikud/
 /kelim/shir/karaoke/zamar/ravid-plotnik/
@@ -197,10 +202,10 @@
 /kelim/shir/karaoke/zamar/berry-sakharof/
 /kelim/shir/karaoke/zamar/peer-tasi/
 /kelim/shir/karaoke/zamar/eyal-golan/
+/kelim/shir/karaoke/zamar/eden-ben-zaken/
 /kelim/shir/karaoke/zamar/osher-cohen/
 /kelim/shir/karaoke/zamar/dudu-tassa/
 /kelim/shir/karaoke/zamar/itay-levi/
-/kelim/shir/karaoke/zamar/eden-ben-zaken/
 /kelim/shir/karaoke/zamar/yasmin-moallem/
 /kelim/shir/karaoke/zamar/eden-hason/
 /kelim/shir/karaoke/zamar/meir-ariel/
