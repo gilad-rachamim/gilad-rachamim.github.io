@@ -562,6 +562,7 @@
     body.innerHTML = bar + (views[ui.tab] || views.home)();
     var cur = nav.querySelector('[aria-selected=true]');
     if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft += cur.getBoundingClientRect().left + cur.offsetWidth / 2 - nav.getBoundingClientRect().left - nav.clientWidth / 2;
+    if (TR.nav) TR.nav(ui.tab);
   }
   function go(tab) { ui.tab = tab; render(); var r = app.getBoundingClientRect(); if (r.top < 0) app.scrollIntoView(); }
   acts.tab = function (id) { go(id); used('tab_' + id); };
