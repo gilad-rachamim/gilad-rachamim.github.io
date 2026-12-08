@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* חלון הלוח להטמעה באתרים: /kelim/widget/luach/?w=shabat|zmanim|taarich&city=<מזהה>&candle=<דקות>&emb=1
    אותו חישוב כמו assets/zmanim.js: הדלקה לפי מנהג העיר, צאת שבת כשהשמש 8.5 מעלות מתחת לאופק. */
 (function () {
