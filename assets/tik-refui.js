@@ -30,9 +30,23 @@
   }
   function write(msg) {
     return DB.save(state).then(function () { ensurePersist(); if (msg) toast(msg); }, function (e) {
+      if (e && e.message === 'stale') return; // ההודעה והטעינה מחדש ב-reloadState
       toast(e && e.message === 'newer' ? NEWER : 'לא הצלחתי לשמור בטלפון (אולי גלישה פרטית או אין מקום).');
     });
   }
+  // שתי לשוניות (או אפליקציה ודפדפן): טוענים את מה שנשמר בצד השני, ולא באמצע טופס פתוח
+  var behind = false;
+  function reloadState(msg) {
+    return DB.load().then(function (s) { TR.setState(s || DB.empty()); if (msg) setTimeout(function () { toast(msg); }, 0); }, function () {});
+  }
+  function catchUp() {
+    if (!behind || state.demo || document.querySelector('.tr-sheet')) return;
+    behind = false; reloadState();
+  }
+  DB.listen(function () { behind = false; closeSheet(); reloadState('התיק עודכן בלשונית אחרת וטענתי אותו. את הפעולה האחרונה צריך לעשות שוב.'); },
+    function () { behind = true; catchUp(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) catchUp(); });
+  document.addEventListener('focusin', catchUp);
   // כתיבה בדוגמה לא נבלעת: שואלים, ויוצרים תיק אמיתי עם מה שנכתב (קודם טוענים, כדי לא לדרוס תיק קיים)
   function saveFromDemo(msg) {
     var now = state, before = demoBefore, file = demoFile;
@@ -625,6 +639,7 @@
       render();
       app.classList.add('ready');
       if (TR.afterBoot) TR.afterBoot();
+      if (!state.demo) DB.prevAt().then(function (at) { TR.undoAt = at; if (at && ui.tab === 'more') render(); }).catch(function () {});
     }, function () {
       // שגיאת טעינה אינה "אין תיק": לא מציגים דוגמה למי שאולי יש לו תיק
       app.querySelector('.tr-tabs').innerHTML = '';

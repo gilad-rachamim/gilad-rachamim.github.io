@@ -102,7 +102,7 @@
       '<div class="tr-card"><h3>הפרטים שלי וכרטיס חירום</h3><p class="tr-mute">תרופות, אלרגיות, אבחנות ואיש קשר – להדפסה לארנק או כתמונה למסך הנעילה.</p><div class="tr-row">' + btn('profile', 'הפרטים שלי', '', 'tr-sm') + btn('card_print', 'להדפיס כרטיס', '', 'tr-sm') + btn('card_img', 'לשמור כתמונה', '', 'tr-sm') + '</div></div>' +
       '<div class="tr-card"><h3>מצב מלווה</h3><label class="tr-check"><input type="checkbox" data-chg="companion"' + (p.companion ? ' checked' : '') + '> <span>בן/בת זוג או הורה רושמים עכשיו "מהצד" (יסומן כתצפית של מלווה)</span></label></div>' +
       '<div class="tr-card"><h3>נעילה בקוד</h3><p class="tr-mute">לטלפון משותף או מושאל. הנעילה מסתירה את המסך, לא מצפינה את המידע.</p><div class="tr-row">' + (flag('tr-pin') ? btn('pin_off', 'לבטל נעילה', '', 'tr-sm') + btn('lock_now', 'לנעול עכשיו', '', 'tr-sm') : btn('pin_on', 'להגדיר קוד', '', 'tr-sm')) + '</div></div>' +
-      '<div class="tr-card"><h3>גיבוי והעברה לטלפון אחר</h3><p class="' + (stale ? 'tr-warn' : 'tr-mute') + '"><b>ניקוי נתוני הדפדפן או החלפת טלפון מוחקים את התיק.</b> ' + (last ? 'גיבוי אחרון: ' + M.he(last) + '.' : 'עוד לא נעשה גיבוי.') + ' כדאי לגבות פעם בחודש.</p>' + storageLine() + '<div class="tr-row">' + btn('backup', 'לשמור קובץ גיבוי', '', 'tr-main') + '<label class="tr-b tr-file">לשחזר מגיבוי<input type="file" accept=".tik,application/octet-stream,text/plain" data-chg="restore"></label>' + btn('import_old', 'לייבא מכלים אחרים באתר', '', 'tr-sm') + btn('wipe', 'למחוק את כל התיק', '', 'tr-sm') + '</div></div>';
+      '<div class="tr-card"><h3>גיבוי והעברה לטלפון אחר</h3><p class="' + (stale ? 'tr-warn' : 'tr-mute') + '"><b>ניקוי נתוני הדפדפן או החלפת טלפון מוחקים את התיק.</b> ' + (last ? 'גיבוי אחרון: ' + M.he(last) + '.' : 'עוד לא נעשה גיבוי.') + ' כדאי לגבות פעם בחודש.</p>' + storageLine() + '<div class="tr-row">' + btn('backup', 'לשמור קובץ גיבוי', '', 'tr-main') + '<label class="tr-b tr-file">לשחזר מגיבוי<input type="file" accept=".tik,application/octet-stream,text/plain" data-chg="restore"></label>' + (TR.undoAt ? btn('undo_restore', 'לבטל את השחזור האחרון', '', 'tr-sm') : '') + btn('import_old', 'לייבא מכלים אחרים באתר', '', 'tr-sm') + btn('wipe', 'למחוק את כל התיק', '', 'tr-sm') + '</div></div>';
   };
   acts.month_wa = function () { var ms = M.monthSummary(S(), C.today()); C.used('month'); C.wa('החודש שלי: ' + ms.tally + '\n' + ms.lines.join('\n')); };
   acts.profile = function () {
@@ -182,7 +182,7 @@
       if (!f || !pass) { err.textContent = 'בוחרים קובץ ומקלידים את הסיסמה שלו.'; return; }
       err.textContent = 'פותח…';
       f.text().then(function (str) { return DB.importBackup(str, pass); }).then(function (s) {
-        return DB.save(s).then(function () { put('tr-pin', ''); put('tr-wipe-at', ''); C.used('restore'); location.reload(); }, function () { err.textContent = 'הקובץ נפתח, אבל לא הצלחתי לשמור. לרענן את הדף ולנסות שוב.'; });
+        return DB.dropPrev().then(function () { return DB.save(s); }).then(function () { put('tr-pin', ''); put('tr-wipe-at', ''); C.used('restore'); location.reload(); }, function () { err.textContent = 'הקובץ נפתח, אבל לא הצלחתי לשמור. לרענן את הדף ולנסות שוב.'; });
       }, function (e) { err.textContent = restoreError(e); });
     });
 
@@ -234,11 +234,18 @@
         var err = document.querySelector('.tr-sheet .tr-err');
         err.textContent = 'פותח…';
         DB.importBackup(str, o.pass).then(function (s) {
-          C.closeSheet(); TR.setState(s); C.save('התיק שוחזר ✓'); C.used('restore');
+          DB.keepPrev().catch(function () { return 0; }).then(function (at) {
+            TR.undoAt = at; C.closeSheet(); TR.setState(s); C.save('התיק שוחזר ✓'); C.used('restore');
+          });
         }, function (e) { err.textContent = restoreError(e); });
         return false;
-      }, { ok: 'לשחזר', intro: '<p class="tr-warn">השחזור מחליף את מה שיש עכשיו בתיק. מסמכים שמחכים לאישור נשארים.</p>' });
+      }, { ok: 'לשחזר', intro: '<p class="tr-warn">השחזור מחליף את מה שיש עכשיו בתיק. מסמכים שמחכים לאישור נשארים. שבוע אחרי השחזור אפשר לבטל אותו.</p>' });
     });
+  };
+  acts.undo_restore = function () {
+    if (!window.confirm('להחזיר את התיק כמו שהיה לפני השחזור? מה שנרשם מאז השחזור יימחק.')) return;
+    DB.undoRestore().then(function (s) { TR.undoAt = 0; TR.setState(s); C.toast('חזרנו לתיק שלפני השחזור ✓'); C.used('undo_restore'); },
+      function () { C.toast('לא הצלחתי לבטל. לרענן את הדף ולנסות שוב.'); });
   };
   acts.wipe = function () {
     if (S().demo) { C.toast('זו דוגמה – אין מה למחוק.'); return; }
