@@ -315,7 +315,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </script>"""
 LIST_JS = """<script>
 (function(){var l=document.getElementById('ko-list'),f=document.getElementById('ko-find'),c=document.getElementById('ko-count');if(!l)return;var li=[].slice.call(l.children);
-li.forEach(function(x){var a=document.createElement('a');a.className='ko-get';a.href='%s';a.target='_blank';a.rel='noopener';a.setAttribute('data-ko-copy',x.getAttribute('data-q'));a.setAttribute('data-mv','karaoke_lib_get');a.textContent='לקבל בבוט';x.appendChild(a);});
+li.forEach(function(x){var a=document.createElement('a');a.className='ko-get';var v=x.getAttribute('data-v');a.href=v?'https://t.me/GiladKaraokeBot?start=v_'+v:'%s';a.target='_blank';a.rel='noopener';a.setAttribute('data-mv','karaoke_lib_get');a.textContent='לקבל בבוט';x.appendChild(a);});
 if(f)f.addEventListener('input',function(){var v=f.value.trim(),n=0;li.forEach(function(x){var ok=!v||x.getAttribute('data-q').indexOf(v)>-1;x.hidden=!ok;if(ok)n++;});c.textContent=v?(n?'נמצאו '+n+' שירים':'השיר עוד לא במאגר. אפשר לבקש אותו מהבוט, והוא יכין אותו.'):'';});})();
 </script>"""
 
@@ -349,14 +349,15 @@ def fit_title(cands, hi=62):
     return cands[-1][:hi]
 
 
-def btn(src, q=None, label="🎤 לפתוח את הבוט בטלגרם", mv="karaoke_lib"):
-    copy = f' data-ko-copy="{esc(q)}"' if q else ""
-    return f'<a class="btn btn-gold" href="{BOT}{src}" target="_blank" rel="noopener" data-mv="{mv}"{copy}>{label}</a>'
+def btn(src, q=None, label="🎤 לפתוח את הבוט בטלגרם", mv="karaoke_lib", vid=None):
+    copy = f' data-ko-copy="{esc(q)}"' if q and not vid else ""
+    link = "v_" + vid if vid else src   # v_<מזהה>: הבוט שולח את השיר ישר (8.12.2026)
+    return f'<a class="btn btn-gold" href="{BOT}{link}" target="_blank" rel="noopener" data-mv="{mv}"{copy}>{label}</a>'
 
 
 def song_li(s, src, more=""):
     name = f'<a href="{U_LIB}{s["slug"]}/">{esc(s["song"])}</a>' if s["page"] else f'<b>{esc(s["song"])}</b>'
-    return f'<li data-q="{esc(s["artist"] + " - " + s["song"])}">{name}<span>{esc(s["artist"])}{more}</span></li>'
+    return f'<li data-q="{esc(s["artist"] + " - " + s["song"])}" data-v="{s["id"]}">{name}<span>{esc(s["artist"])}{more}</span></li>'
 
 
 WHAT = """<ul>
@@ -433,7 +434,7 @@ def song_page(s, songs, artists):
     eS, eA = esc(S), esc(A)
     f = s.get("facts")
     title = fit_title([f"קריוקי {S} – {A}: בחינם, עם המילים", f"קריוקי {S} – {A}, בחינם", f"קריוקי {S} – {A}", f"קריוקי {S}"])
-    desc = fit(([f"קריוקי {S} של {A} בחינם: נכנסים לשיר {entry(f['start'])}, {f['pace']} מילים בדקה. המוזיקה בלי הזמר והמילים על המסך, בטלגרם ובלי הרשמה."] if f else []) + [
+    desc = fit(([f"קריוקי {S} של {A} בחינם: נכנסים לשיר {entry(f['start'])}, {f['pace']} מילים בדקה. {S} קריוקי עם המילים על המסך, בטלגרם ובלי הרשמה."] if f else []) + [
         f"קריוקי {S} של {A} בחינם: סרטון עם המוזיקה בלי הזמר והמילים שנצבעות בזמן השירה, וגם גרסה עם קול הזמר. מקבלים מיד בטלגרם, בלי הרשמה.",
         f"קריוקי {S} בחינם: המוזיקה בלי הזמר, המילים נצבעות על המסך, וגם גרסה עם קול הזמר. מקבלים מיד בטלגרם, בלי הרשמה ובלי פרסומות.",
     ])
@@ -489,8 +490,8 @@ def song_page(s, songs, artists):
     body = f"""<header class="k-hero ko-hero">
 <h1>קריוקי {eS} – {eA}</h1>
 <p class="sub">המוזיקה בלי הזמר, והמילים נצבעות על המסך. בחינם, בלי הרשמה ובלי פרסומות.</p>
-<div class="actions">{btn("site_shir", Q, "🎤 לקבל את הקריוקי בטלגרם", "karaoke_song")}<button type="button" class="btn btn-ghost" data-share-tool="wa" data-text="קריוקי {eS} – {eA}, בחינם. מקבלים סרטון עם המילים בטלגרם:">לשלוח לחבר</button></div>
-<p class="ko-cap" data-ko-hint>בלחיצה שם השיר מועתק. בבוט מדביקים ושולחים.</p>
+<div class="actions">{btn("site_shir", Q, "🎤 לקבל את הקריוקי בטלגרם", "karaoke_song", s["id"])}<button type="button" class="btn btn-ghost" data-share-tool="wa" data-text="קריוקי {eS} – {eA}, בחינם. מקבלים סרטון עם המילים בטלגרם:">לשלוח לחבר</button></div>
+<p class="ko-cap">הבוט נפתח, לוחצים "התחל" והשיר מגיע.</p>
 {VIDEO_LINK}
 </header>
 {blocks}
@@ -531,7 +532,7 @@ def artist_page(a, slug, songs, artists):
             _, start, pace, gap, dense = sing_blocks(s, songs)
             text += f"<p>{start} {pace}</p><p>{gap} {dense}</p>"
         blocks.append(f'<h3>קריוקי {eS}</h3>{text}'
-                      f'<p><a class="ko-get" href="{BOT}site_zamar" target="_blank" rel="noopener" data-mv="karaoke_artist_get" data-ko-copy="{esc(Q)}">🎤 לקבל את {eS} בבוט</a></p>')
+                      f'<p><a class="ko-get" href="{BOT}v_{s["id"]}" target="_blank" rel="noopener" data-mv="karaoke_artist_get">🎤 לקבל את {eS} בבוט</a></p>')
     known = [s for s in mine if s.get("facts")]
     summary, faq = "", []
     if len(known) >= 2:
@@ -559,7 +560,7 @@ def artist_page(a, slug, songs, artists):
 <h1>קריוקי {eA} – {n} שירים, בחינם</h1>
 <p class="sub">כל שירי {eA} שמוכנים במאגר הקריוקי: המוזיקה בלי הזמר, והמילים נצבעות על המסך. בחינם, בלי הרשמה ובלי פרסומות.</p>
 <div class="actions">{btn("site_zamar", None, "🎤 לפתוח את הבוט בטלגרם", "karaoke_artist")}</div>
-<p class="ko-cap" data-ko-hint>בוחרים שיר מהרשימה. בלחיצה שם השיר מועתק, ובבוט מדביקים ושולחים.</p>
+<p class="ko-cap">בוחרים שיר מהרשימה ולוחצים "התחל" בבוט. לא מצאתם שיר? כותבים לבוט את שמו, והוא מכין אותו.</p>
 </header>
 {summary}
 {sec("ko-songs", f"שירי הקריוקי של {eA} במאגר", "".join(blocks), "ko-sec ko-song")}
@@ -585,7 +586,7 @@ def library_page(songs, artists):
     faq = [
         ("שירי הקריוקי כאן באמת בחינם?", "כן. כל שיר שבמאגר מגיע בחינם ובלי הגבלה. שיר שעוד לא במאגר הבוט מכין לפי בקשה, עד 5 שירים חדשים ביום בחינם. בלי הרשמה ובלי פרסומות."),
         ("כמה שירי קריוקי יש במאגר?", f"כרגע יש במאגר {n} שירים בעברית של {n_art} זמרים ולהקות, והמאגר גדל כל הזמן. כל שיר שמישהו מבקש מהבוט נשמר, ומגיע מיד למי שיבקש אותו אחריו."),
-        ("איך מקבלים שיר מהרשימה?", 'לוחצים "לקבל בבוט" ליד השיר. שם השיר מועתק לבד, והבוט נפתח בטלגרם. מדביקים את השם, שולחים, והסרטון מגיע מיד.'),
+        ("איך מקבלים שיר מהרשימה?", 'לוחצים "לקבל בבוט" ליד השיר, הבוט נפתח בטלגרם, לוחצים "התחל" והסרטון מגיע.'),
         ("מה עושים אם השיר שלי לא ברשימה?", "שולחים לבוט את שם השיר, או קישור מיוטיוב. הבוט מכין סרטון קריוקי בכמה דקות, גם לשיר שיצא השבוע וגם לשיר ישן."),
         ("יש בקריוקי גם את הקול של הזמר?", 'אפשר לבחור. הסרטון הרגיל הוא בלי הזמר. מתחת לכל סרטון יש כפתור "גרסה עם קול הזמר", שבה הזמר שר בשקט ברקע ועוזר להיכנס למנגינה.'),
         ("אילו שירים נכנסו למאגר?", "שירים בעברית שאנשים אוהבים לשיר: מזרחית, פופ, רוק ישראלי, היפ הופ ושירים ישנים. בחרנו שירים נצפים שלא מצאנו להם קריוקי ביוטיוב."),
@@ -608,8 +609,8 @@ def library_page(songs, artists):
 </ul>
 </section>
 {sec("ko-how", "איך מקבלים שיר מהמאגר", '''<ol class="ko-steps">
-<li>מוצאים שיר ברשימה ולוחצים "לקבל בבוט". שם השיר מועתק לבד, והבוט נפתח בטלגרם.</li>
-<li>לוחצים "התחל", מדביקים את שם השיר ושולחים.</li>
+<li>מוצאים שיר ברשימה ולוחצים "לקבל בבוט". הבוט נפתח בטלגרם.</li>
+<li>לוחצים "התחל", והשיר מגיע. לא מצאתם שיר? כותבים לבוט את שמו ואת שם הזמר, והוא מכין אותו.</li>
 <li>השיר כבר מוכן, אז הסרטון מגיע מיד. מגבירים ושרים.</li>
 </ol>
 <p>שירים מהמאגר לא נספרים במכסה היומית, ואפשר לבקש כמה שרוצים. בשבת הבוט נח, ומה שנשלח מחכה למוצאי שבת.</p>''')}
@@ -682,8 +683,8 @@ def new_page(songs, artists):
 {sec("ko-ask", "יצא שיר חדש ואין לו קריוקי? מבקשים", f'''<p>לשיר חדש לוקח בדרך כלל שבועות עד שמישהו מכין לו קריוקי, ולשירים רבים אף אחד לא מכין בכלל. כאן לא מחכים: שולחים לבוט את שם השיר או קישור מיוטיוב, והוא מכין סרטון קריוקי בכמה דקות.</p>
 <p>עד 5 שירים חדשים ביום בחינם. הבוט בונה כל שיר לפי בקשה, ולפעמים נופלת טעות במילה או בתזמון, בעיקר בשיר שיצא ממש עכשיו. אפשר לתקן בלחיצה ולקבל סרטון מתוקן. למאגר הקבוע נכנס רק שיר שעבר בדיקה.</p>''')}
 {sec("ko-how", "איך מקבלים שיר", '''<ol class="ko-steps">
-<li>שיר מהרשימה: לוחצים "לקבל בבוט". שם השיר מועתק לבד, והבוט נפתח בטלגרם.</li>
-<li>לוחצים "התחל", מדביקים את שם השיר ושולחים. שיר שלא ברשימה פשוט מקלידים, עם שם הזמר.</li>
+<li>שיר מהרשימה: לוחצים "לקבל בבוט", ובבוט לוחצים "התחל".</li>
+<li>שיר שלא ברשימה: כותבים לבוט את שם השיר ואת שם הזמר, והוא מכין אותו.</li>
 <li>שיר מהמאגר מגיע מיד. שיר חדש לגמרי מגיע אחרי כמה דקות.</li>
 </ol>
 <p>בשבת הבוט נח, ומה שנשלח מחכה למוצאי שבת.</p>''')}
@@ -697,7 +698,7 @@ def new_page(songs, artists):
 
 
 NEW_JS = """<script>
-[].forEach.call(document.querySelectorAll('.ko-list li[data-q]'),function(x){var a=document.createElement('a');a.className='ko-get';a.href='%s';a.target='_blank';a.rel='noopener';a.setAttribute('data-ko-copy',x.getAttribute('data-q'));a.setAttribute('data-mv','karaoke_new_get');a.textContent='לקבל בבוט';x.appendChild(a);});
+[].forEach.call(document.querySelectorAll('.ko-list li[data-q]'),function(x){var a=document.createElement('a');a.className='ko-get';var v=x.getAttribute('data-v');a.href=v?'https://t.me/GiladKaraokeBot?start=v_'+v:'%s';a.target='_blank';a.rel='noopener';a.setAttribute('data-mv','karaoke_new_get');a.textContent='לקבל בבוט';x.appendChild(a);});
 </script>""" % (BOT + "site_chadashim")
 
 
