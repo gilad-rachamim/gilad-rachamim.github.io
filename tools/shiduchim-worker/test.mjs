@@ -194,7 +194,87 @@ for (let i = 0; i < 12; i++) await call('/login', { email: 'x@example.com' }, '3
 assert.equal((await call('/login', { email: 'x@example.com' }, '30.0.0.3'))[0], 429);
 // /leave מוחק כרטיס ותמונה; תיעוד ההסכמה המגובב נשאר
 await call('/leave', { t: li.token });
-for (const tbl of ['cards', 'photos', 'waitlist', 'mailq']) assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${tbl}`).get().n, 0, tbl);
+for (const tbl of ['cards', 'photos', 'waitlist']) assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${tbl}`).get().n, 0, tbl);
+assert.equal(db.prepare('SELECT COUNT(*) AS n FROM mailq WHERE who != 0').get().n, 0);
 assert.equal(db.prepare('SELECT COUNT(*) AS n FROM usage WHERE who != 0').get().n, 0);
 assert.ok(db.prepare('SELECT COUNT(*) AS n FROM consents').get().n > 0);
+// ---------- שלב ב, יסודות: גרסה מאושרת, התראה, מיילי אישור/תיקון, אימות מייל, כניסה אחרונה, הסתרה ----------
+db.exec('DELETE FROM waitlist; DELETE FROM mailq; DELETE FROM usage; DELETE FROM cards; DELETE FROM photos');
+const sent = [];
+globalThis.fetch = async (_u, o) => { sent.push(o.body.get('nonce')); return new Response('ok'); };
+const kindOf = (n) => db.prepare('SELECT kind FROM mailq WHERE nonce = ?').get(n).kind;
+const row = (sql) => db.prepare(sql).get();
+const adm = async (path, data) => call(path, data, '1.1.1.1', 'null', ADM);
+const queued = async () => (await adm('/admin/queue'))[1].cards[0];
+const claimIt = async (n) => (await call('/claim', { nonce: n }, '9.9.9.9', ''))[1];
+const v = (await call('/join', { ...base, email: 'live@example.com' }, '40.0.0.1'))[1];
+assert.equal(row('SELECT mail_ok, seen FROM waitlist').mail_ok, 0);
+const form = { t: v.token, card: { ...card, about: 'גרסה ראשונה' }, publish: true, declare: true, photoOk: true, photoMode: 'all' };
+await call('/card/save', form);
+await call('/card/photo', { t: v.token, jpg });
+assert.equal(row('SELECT seen FROM waitlist').seen, new Date().toISOString().slice(0, 10));
+// התראה אחת לשעה, בלי כתובת ובלי פרטים
+assert.deepEqual(sent.map(kindOf), ['admin']);
+assert.deepEqual(await claimIt(sent[0]), { ok: true, kind: 'admin', n: 1 });
+// אישור: live נשמר, ממוזערת, ומייל שהוא קישור כניסה מאמת
+const thumb = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(200, 3)]).toString('base64');
+let it = await queued();
+assert.equal(it.edit, false); assert.equal(it.phone, false);
+assert.equal((await adm('/admin/review', { ...it, action: 'approve', thumb: Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(21000)]).toString('base64') }))[0], 400);
+assert.equal((await adm('/admin/review', { who: it.who, submitted: it.submitted, action: 'approve', thumb }))[1].state, 'approved');
+assert.ok(row('SELECT live FROM cards').live.includes('גרסה ראשונה'));
+assert.equal(Buffer.from(row('SELECT live FROM photos').live).toString('base64'), jpg);
+assert.equal(Buffer.from(row('SELECT thumb FROM photos').thumb).toString('base64'), thumb);
+assert.equal(kindOf(sent[1]), 'approved');
+const ap = await claimIt(sent[1]);
+assert.notEqual(ap.token, v.token); assert.equal(ap.email, 'live@example.com');
+assert.equal(row('SELECT mail_ok FROM waitlist').mail_ok, 1);
+assert.equal((await call('/me', { t: v.token }))[0], 404);
+// עריכה: ממתינה לאישור, והגרסה המאושרת והתמונה שלה נשארות
+const jpg2 = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(500, 9)]).toString('base64');
+await call('/card/save', { ...form, t: ap.token, card: { ...card, about: 'גרסה שנייה 050-123-4567' } });
+await call('/card/photo', { t: ap.token, jpg: jpg2 });
+assert.equal(row('SELECT state FROM cards').state, 'pending');
+assert.ok(row('SELECT live FROM cards').live.includes('גרסה ראשונה'));
+assert.equal(Buffer.from(row('SELECT live FROM photos').live).toString('base64'), jpg);
+it = await queued();
+assert.equal(it.edit, true); assert.equal(it.phone, true); assert.equal(it.photo, 'data:image/jpeg;base64,' + jpg2);
+let all = (await adm('/admin/all'))[1];
+assert.ok(all.cards[0].shown); assert.equal(all.cards[0].card.about, 'גרסה ראשונה'); assert.equal(all.more, false);
+// דחיית עריכה: הקודמת נשארת; מי שכבר אומת לא מנותק
+assert.equal((await adm('/admin/review', { who: it.who, submitted: it.submitted, action: 'reject', note: 'להוריד טלפון' }))[1].state, 'rejected');
+assert.ok(row('SELECT live FROM cards').live.includes('גרסה ראשונה'));
+const fixMail = sent[sent.length - 1];
+assert.equal(kindOf(fixMail), 'fix');
+assert.equal((await claimIt(fixMail)).token, ap.token);
+// הסתרה: מיידית, עריכה ואישור ישן לא מחזירים; החזרה שולחת לתור
+assert.equal((await call('/admin/hide', { who: it.who, action: 'hide' }))[0], 401);
+assert.equal((await call('/admin/all'))[0], 401);
+assert.equal((await adm('/admin/hide', { who: it.who, action: 'hide' }))[1].state, 'hidden');
+await call('/card/save', { ...form, t: ap.token, card: { ...card, about: 'גרסה שלישית' } });
+assert.equal(row('SELECT state FROM cards').state, 'hidden');
+const stale = row('SELECT submitted FROM cards').submitted;
+assert.equal((await adm('/admin/review', { who: it.who, submitted: stale, action: 'approve' }))[0], 409);
+assert.equal((await adm('/admin/all'))[1].cards[0].shown, false);
+assert.equal((await adm('/admin/hide', { who: it.who, action: 'unhide' }))[1].state, 'pending');
+// "בלי תמונה" מוחק מיד גם את התמונה המאושרת
+await call('/card/mode', { t: ap.token, photoMode: 'none' });
+assert.equal(row('SELECT COUNT(*) AS n FROM photos').n, 0);
+// כשל בצינור המיילים לא מפיל שמירה או אישור
+globalThis.fetch = async () => { throw new Error('down'); };
+db.exec('DELETE FROM usage');
+assert.equal((await call('/card/save', { ...form, t: ap.token }))[0], 200);
+it = await queued();
+assert.equal((await adm('/admin/review', { who: it.who, submitted: it.submitted, action: 'approve' }))[0], 200);
+// נוסחי המיילים בסקריפט: כל סוג שהשרת שולח מוכר שם
+const gs = readFileSync(new URL('../leads-apps-script.gs', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const fn = gs.slice(gs.indexOf('function kesherMailBody_'), gs.indexOf('function kesherMail_('));
+const mailBody = new Function('CFG', 'gBtn', 'KESHER_OPEN_AT', fn + '; return kesherMailBody_;')({ SITE: 'https://hakelim.com' }, (u2, t) => `<a href="${u2}">${t}</a>`, 20);
+for (const kind of ['login', 'approved', 'fix', 'cards']) {
+  const [subject, html] = mailBody({ kind, token: 'TKN', code: 'CODE', n: 0, total: 20 });
+  assert.ok(subject && html.includes('#me=TKN'), kind);
+  assert.ok(!html.includes('undefined'), kind);
+}
+const known = gs.match(/KESHER_KINDS = \[([^\]]*)\]/)[1];
+for (const kind of ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards']) assert.ok(known.includes(`'${kind}'`), kind);
 console.log('כל הבדיקות עברו');
