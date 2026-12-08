@@ -2,7 +2,8 @@
 // שום דבר כאן לא נשלח לרשת. נטען גם ב-node לבדיקות (ההצפנה והדוגמה).
 (function (root) {
   'use strict';
-  var DB = 'kelim-tik-refui', VER = 1;
+  // IDB_VER = גרסת המסד (לא מעלים אותה: לשונית ישנה הייתה חוסמת). VER = גרסת התיק (state.v), לפיה עושים העברות.
+  var DB = 'kelim-tik-refui', IDB_VER = 1, VER = 1;
   var LISTS = ['doctors', 'visits', 'meds', 'changes', 'medlog', 'logs', 'events', 'tasks', 'docs', 'requests', 'questions'];
 
   function empty() {
@@ -16,8 +17,13 @@
     LISTS.forEach(function (k) { if (Array.isArray(x[k])) s[k] = x[k].filter(function (o) { return o && typeof o === 'object'; }); });
     s.events.forEach(function (e) { if (!Array.isArray(e.doctorIds)) e.doctorIds = []; });
     Object.keys(x.profile || {}).forEach(function (k) { s.profile[k] = x.profile[k]; });
+    // שדות שהקוד הזה לא מכיר (נוספו בגרסה חדשה) עוברים כמו שהם, כדי ששמירה לא תמחק אותם
+    Object.keys(x).forEach(function (k) { if (['v', 'demo', 'profile', '__proto__', 'constructor', 'prototype'].indexOf(k) < 0 && LISTS.indexOf(k) < 0) s[k] = x[k]; });
+    if (newer(x)) s.v = x.v;
     return s;
   }
+  // תיק שנשמר בגרסה חדשה יותר מהקוד שרץ: קוראים בלבד
+  function newer(x) { return !!x && typeof x.v === 'number' && isFinite(x.v) && x.v > VER; }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
   function megamot() { return typeof module !== 'undefined' && module.exports ? require('./tik-refui-megamot.js') : root.TR.m; }
@@ -27,10 +33,16 @@
   function open() {
     if (dbp) return dbp;
     dbp = new Promise(function (res, rej) {
-      var q = indexedDB.open(DB, VER);
+      var q = indexedDB.open(DB, IDB_VER), failed = false;
       q.onupgradeneeded = function () { var d = q.result; if (!d.objectStoreNames.contains('state')) d.createObjectStore('state'); if (!d.objectStoreNames.contains('files')) d.createObjectStore('files'); };
-      q.onsuccess = function () { res(q.result); };
+      q.onsuccess = function () {
+        var d = q.result;
+        if (failed) { d.close(); return; }
+        d.onversionchange = function () { d.close(); dbp = null; };
+        res(d);
+      };
       q.onerror = function () { dbp = null; rej(q.error); };
+      q.onblocked = function () { failed = true; dbp = null; rej(new Error('blocked')); };
     });
     return dbp;
   }
@@ -44,11 +56,59 @@
     });
   }
   function load() { return tx('state', 'readonly', function (s) { return s.get('main'); }).then(function (x) { return x ? normalize(x) : null; }); }
-  function save(state) { return tx('state', 'readwrite', function (s) { s.put(JSON.parse(JSON.stringify(state)), 'main'); }); }
+  // לא כותבים דוגמה, ולא דורסים תיק מגרסה חדשה (גם כשהלשונית הזאת עוד מחזיקה עותק ישן בזיכרון)
+  function save(state) {
+    if (state.demo) return Promise.reject(new Error('demo'));
+    if (newer(state)) return Promise.reject(new Error('newer'));
+    var stop = false;
+    return tx('state', 'readwrite', function (s) {
+      var g = s.get('main');
+      g.onsuccess = function () { if (newer(g.result)) stop = true; else s.put(JSON.parse(JSON.stringify(state)), 'main'); };
+    }).then(function () { if (stop) throw new Error('newer'); });
+  }
+  function writable() { return tx('state', 'readonly', function (s) { return s.get('main'); }).then(function (x) { if (newer(x)) throw new Error('newer'); }); }
   function putFile(id, blob) { return tx('files', 'readwrite', function (s) { s.put(blob, id); }); }
   function getFile(id) { return tx('files', 'readonly', function (s) { return s.get(id); }); }
-  function delFile(id) { return tx('files', 'readwrite', function (s) { s.delete(id); }); }
-  function wipe() { return tx('state', 'readwrite', function (s) { s.clear(); }).then(function () { return tx('files', 'readwrite', function (s) { s.clear(); }); }); }
+  function delFile(id) { return writable().then(function () { return tx('files', 'readwrite', function (s) { s.delete(id); }); }); }
+  function wipe() { return writable().then(function () { return tx('state', 'readwrite', function (s) { s.clear(); }); }).then(function () { return tx('files', 'readwrite', function (s) { s.clear(); }); }); }
+
+  // ---------- כתיבה בזמן שמוצגת הדוגמה: מה שהמשתמש הוסיף עובר לתיק שלו ----------
+  // before = הדוגמה לפני הכתיבה, now = אחריה, mine = התיק הקיים (או null). לא דורסים כלום, ושום דבר מהדוגמה לא עובר.
+  function adopt(before, now, mine) {
+    var copy = function (o) { return JSON.parse(JSON.stringify(o)); };
+    var out = normalize(copy(mine || empty())), count = 0, stand = {};
+    var ids = function (list) { var m = {}; (list || []).forEach(function (o) { m[o.id] = o; }); return m; };
+    var demoDocs = ids(before.doctors), demoMeds = ids(before.meds);
+    // שאלה, ביקור או בקשה חייבים מטפל כדי להופיע: במקום המטפל שבדוגמה נוצר "המטפל שלי"
+    function standIn(id) {
+      if (stand[id]) return stand[id];
+      var d = (now.doctors || []).filter(function (x) { return x.id === id; })[0] || demoDocs[id];
+      var n = { id: uid(), name: 'המטפל שלי (לעדכן שם)', kind: d.kind || '', field: 'אחר', metrics: [], top: [] };
+      if (d.next && d.next !== demoDocs[id].next) n.next = d.next;
+      out.doctors.push(n);
+      return (stand[id] = n.id);
+    }
+    LISTS.forEach(function (k) {
+      var was = ids(before[k]), have = ids(out[k]);
+      (now[k] || []).forEach(function (item) {
+        if (was[item.id] || have[item.id]) return;
+        var o = copy(item);
+        if ((k === 'changes' || k === 'medlog') && demoMeds[o.medId]) return;
+        if (o.doctorId && demoDocs[o.doctorId]) o.doctorId = k === 'questions' || k === 'visits' || k === 'requests' ? standIn(o.doctorId) : '';
+        if (o.doctorIds) o.doctorIds = o.doctorIds.filter(function (d) { return !demoDocs[d]; });
+        out[k].push(o); count++;
+      });
+    });
+    Object.keys(now.profile || {}).forEach(function (k) {
+      var a = before.profile[k], b = now.profile[k], cur = out.profile[k];
+      if (k === 'took' || JSON.stringify(a) === JSON.stringify(b)) return;
+      if (k === 'custom' || k === 'tracks') {
+        var old = (a || []).map(function (x) { return JSON.stringify(x); });
+        b.forEach(function (x) { if (old.indexOf(JSON.stringify(x)) < 0 && (cur || []).indexOf(x) < 0) { (out.profile[k] = out.profile[k] || []).push(copy(x)); count++; } });
+      } else if (!cur || (Array.isArray(cur) && !cur.length)) { out.profile[k] = copy(b); count++; }
+    });
+    return { state: out, count: count };
+  }
 
   // ---------- הצפנה: JSON → דחיסה → AES-GCM (מפתח מ-PBKDF2) → base64url ----------
   var C = typeof crypto !== 'undefined' ? crypto : require('crypto').webcrypto;
@@ -82,7 +142,19 @@
       }).then(function (body) { return JSON.parse(new TextDecoder().decode(body)); });
     });
   }
-  function code6() { var a = new Uint32Array(1); C.getRandomValues(a); return ('00000' + (a[0] % 1000000)).slice(-6); }
+  // קוד לקישור המוצפן: 10 תווים בלי דומים (0/O, 1/I/L). בית מעל הכפולה האחרונה נזרק, כדי שלא תהיה הטיה
+  var ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', FAIR = 256 - 256 % ABC.length;
+  function linkCode() {
+    var out = '', a = new Uint8Array(16);
+    while (out.length < 10) {
+      C.getRandomValues(a);
+      for (var i = 0; i < a.length && out.length < 10; i++) if (a[i] < FAIR) out += ABC[a[i] % ABC.length];
+    }
+    return out;
+  }
+  function showCode(code) { return code.slice(0, 5) + '-' + code.slice(5); }
+  // מה שהוקלד → מה שהוצפן: בלי מקף ורווחים, באותיות גדולות (קוד ישן של 6 ספרות נשאר כמו שהוא)
+  function cleanCode(typed) { return String(typed).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
 
   // ---------- גיבוי: כל התיק כולל הקבצים, מוצפן בסיסמה ----------
   function toDataUrl(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(blob); }); }
@@ -95,6 +167,7 @@
   function importBackup(str, pass) {
     return unseal(str, pass).then(function (o) {
       if (!o || o.app !== 'tik-refui') throw new Error('not-backup');
+      if (newer(o.state)) throw new Error('newer');
       // רק קבצים שמוטמעים בגיבוי עצמו (data:), כדי שגיבוי זדוני לא יגרום לפנייה לרשת
       var ids = Object.keys(o.files || {}).filter(function (id) { return /^[A-Za-z0-9_-]+$/.test(id) && /^data:/.test(String(o.files[id])); });
       return ids.reduce(function (p, id) { return p.then(function () { return fetch(o.files[id]).then(function (r) { return r.blob(); }).then(function (b) { return putFile(id, b); }); }); }, Promise.resolve())
@@ -182,6 +255,6 @@
     return s;
   }
 
-  var api = { empty: empty, normalize: normalize, uid: uid, load: load, save: save, putFile: putFile, getFile: getFile, delFile: delFile, wipe: wipe, seal: seal, unseal: unseal, code6: code6, exportBackup: exportBackup, importBackup: importBackup, oldData: oldData, importOld: importOld, demo: demo };
+  var api = { VER: VER, newer: newer, adopt: adopt, empty: empty, normalize: normalize,uid: uid, load: load, save: save, putFile: putFile, getFile: getFile, delFile: delFile, wipe: wipe, seal: seal, unseal: unseal, linkCode: linkCode, showCode: showCode, cleanCode: cleanCode,exportBackup: exportBackup, importBackup: importBackup, oldData: oldData, importOld: importOld, demo: demo };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else (root.TR = root.TR || {}).db = api;
 })(typeof window !== 'undefined' ? window : this);

@@ -977,7 +977,7 @@ def demo_block(meta, url):
     # "replace_demo" ב-madrichim.json: מדריך היוטיוב מחליף את סרטון ההדגמה הישן בדף הכלי; הפרוספקט לשיתוף נשאר
     mdr = MADRICHIM.get(tool) or {}
     old = not (mdr.get("replace_demo") and mdr.get("youtube") and not meta.get("lang") and BASE + mdr.get("page", "") == url)
-    old = old and (bool(meta.get("lang")) or url.replace(BASE, "") not in VIDEOS_BY_PAGE)  # סרטון יוטיוב חדש בדף מחליף את ההדגמה הישנה
+    old = old and (bool(meta.get("lang")) or url.replace(BASE, "") not in VIDEOS_BY_PAGE or url.replace(BASE, "") == "/kelim/shir/karaoke/")  # סרטון יוטיוב חדש בדף מחליף את ההדגמה הישנה
     old = old and url.replace(BASE, "") not in NO_DEMO_VIDEO  # בדף יש כבר סרטון ידני אחר – בלי כפילות (1.12.2026)
     video = (
         f'<video class="dv-video{' dv-wide' if wide else ''}" controls playsinline preload="none" poster="{poster}" width="{1280 if wide else 720}" height="{720 if wide else 1280}" aria-label="{html_lib.escape(spec.get("description", name))}" data-dv-play="{tool}">'
@@ -1137,7 +1137,7 @@ def video_block(meta, url, content, shown):
     if not vids or meta.get("lang"):
         return content.replace("<!--video-->", ""), "", ""
     e = html_lib.escape
-    shown = set(shown) | set(re.findall(r'data-id="([\w-]{11})"', content))
+    shown = set(shown) | set(re.findall(r'data-(?:id|yt)="([\w-]{11})"', content))
     ld, body = "", ""
     if path == KURS_PAGE:
         lessons = sorted((v for v in vids if v.get("lesson")), key=lambda v: v["lesson"])
@@ -1249,7 +1249,7 @@ def madrich_hub(content):
         cards = ""
         for v in vids:
             target = v["pages"][0] + ("#madrich" if v["id"] in guided else f'#v-{v["id"]}')
-            if v["id"] in ("GUSwhYtTUSQ", "noNvRiM8MFk"):  # בלוק ידני בדף, בלי עוגן
+            if v["id"] in ("GUSwhYtTUSQ", "noNvRiM8MFk", "d2bkUdY48pE"):  # בלוק ידני בדף, בלי עוגן
                 target = v["pages"][0]
             n += 1
             cards += (f'<li><a class="mdr-card" href="{target}"><span class="mdr-card-img"><img src="{yt_thumb(v["id"], "mqdefault")}" alt="תמונה מתוך הסרטון: {e(v["title"])}" width="320" height="180" loading="{"eager" if n < 3 else "lazy"}" decoding="async">'

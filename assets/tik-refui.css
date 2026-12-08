@@ -105,7 +105,7 @@
 .tr-head h3{margin:0}
 .tr-x{flex:0 0 44px;width:44px;height:44px;border:1px solid var(--tr-edge);border-radius:12px;background:var(--tr-card);color:var(--tr-text);font-size:1.6rem;line-height:1;cursor:pointer}
 .tr-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--tr-card);color:var(--tr-text);border:1px solid var(--tr-line);border-radius:10px;padding:.7rem;max-height:50vh;overflow:auto}
-.tr-code{display:inline-block;font-size:1.8rem;letter-spacing:.2em;color:var(--tr-head)}
+.tr-code{display:inline-block;white-space:nowrap;font-size:1.8rem;letter-spacing:.2em;color:var(--tr-head)}
 .tr-qr{background:#fff;padding:14px;border-radius:12px;width:fit-content;max-width:100%;margin:.7rem auto;color:#111}
 .tr-qr:empty{display:none}
 .tr-qr img,.tr-qr canvas{max-width:100%;height:auto}
