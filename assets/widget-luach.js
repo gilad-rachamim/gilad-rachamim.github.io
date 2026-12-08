@@ -78,7 +78,7 @@
   var links = { shabat: '/kodesh/shabat/' + (slug) + '/', zmanim: '/kodesh/zmanim/' + slug + '/', taarich: '/kodesh/taarich-ivri/' };
   $('cr').href = 'https://hakelim.com' + links[type] + '?utm_source=widget&utm_medium=referral';
   draw();
-  if (window.gtag) gtag('event', 'widget_view', { widget: type, city: slug, emb: Q.get('emb') === '1' ? 1 : 0 });
+  if (window.gtag && Q.get('emb') === '1') gtag('event', 'widget_view', { widget: type, city: slug });
   $('cr').addEventListener('click', function () { if (window.gtag) gtag('event', 'widget_credit_click', { widget: type }); });
   var shown = today().getTime();
   setInterval(function () { if (today().getTime() !== shown) { shown = today().getTime(); draw(); } }, 300000);
