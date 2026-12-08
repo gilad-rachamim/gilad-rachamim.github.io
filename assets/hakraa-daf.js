@@ -275,8 +275,7 @@
       } catch (e) { j = { error: 'net' }; }
       if (j && j.error && / 402$/.test(j.why || '')) throw new Error('quota');   // נגמר הקרדיט – עוברים מיד לקול המכשיר
       if (j && j.error) { if ((j.error === 'busy' || j.error === 'net') && !tries) { await wait(4000); continue; } throw new Error(j.error); }
-      var parts = (j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [], a = null;
-      for (var p = 0; p < parts.length; p++) if (parts[p].inlineData && parts[p].inlineData.data) a = parts[p].inlineData;
+      var a = j && j.audioContent ? { data: j.audioContent } : null;
       if (!a) { if (!tries) { await wait(2000); continue; } throw new Error('busy'); }
       var bin = atob(a.data), n = bin.length, u8 = new Uint8Array(n);
       for (var q = 0; q < n; q++) u8[q] = bin.charCodeAt(q);
@@ -310,7 +309,7 @@
       clearTimeout(slow);
       delete ses.aud[k];
       if (tok !== token || ses !== S || !ses.playing) return;
-      var code = /^(quota|no_key|origin)$/.test(e.message) ? 'quota' : e.message === 'net' ? 'net' : 'busy';
+      var code = /^(quota|month|paused|no_key|origin)$/.test(e.message) ? 'quota' : e.message === 'net' ? 'net' : 'busy';
       if (code === 'quota') humanOff = true;
       ev('human_' + e.message);
       if (hasDevice() && !devBroken) { ses.mode = 'd'; setVoiceBtn(); say(T.fb[code]); devSpeak(i, true); }

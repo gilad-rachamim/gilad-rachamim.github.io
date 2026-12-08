@@ -384,8 +384,7 @@
         if (j.error === 'busy' || j.error === 'net') { if (tries < 3) { await wait(8000 * (tries + 1)); continue; } }
         throw new Error(j.error);
       }
-      var parts = (j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [], a = null;
-      for (var k = 0; k < parts.length; k++) if (parts[k].inlineData && parts[k].inlineData.data) a = parts[k].inlineData;
+      var a = j && j.audioContent ? { data: j.audioContent } : null;
       if (!a) { if (tries < 2) { await wait(3000); continue; } throw new Error('empty'); }
       var p = toPcm(a);
       return await encode(p.pcm, p.sr);
@@ -406,6 +405,7 @@
   }
   var MSG = {
     quota: 'המכסה היומית של הקול האנושי נגמרה להיום. מה שכבר הומר נשמר במכשיר, ואפשר להמשיך מחר מאותה נקודה. בינתיים אפשר לשמוע את הטקסט בקול של המכשיר.',
+    month: 'המכסה החודשית החינמית של הקול האנושי נגמרה, והיא מתחדשת בתחילת החודש. מה שכבר הומר נשמר. אפשר לשמוע את הטקסט עכשיו בקול של המכשיר, בלי קובץ להורדה.',
     paused: 'הקול האנושי מושבת כרגע. לוחצים על "להקריא בקול של המכשיר" ושומעים מיד.',
     no_key: 'הקול האנושי עוד לא מחובר. בינתיים אפשר לשמוע את הטקסט בקול של המכשיר.',
     busy: 'שרת הקול עמוס כרגע. מה שהומר נשמר. נסו להמשיך בעוד כמה דקות, או הקשיבו בקול של המכשיר.',

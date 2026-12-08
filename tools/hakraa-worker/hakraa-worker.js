@@ -1,7 +1,7 @@
 // "הקראה בקול אנושי" – שרת הקול של /kelim/tochen/hakraa/ (Cloudflare Worker).
-//   POST /tts   {text, voice:'m'|'f'}  -> התשובה של Gemini כמו שהיא (JSON עם הקול ב-base64); הדפדפן מפענח וממיר ל-MP3
+//   POST /tts   {text, voice:'m'|'f'}  -> התשובה של Google Cloud TTS כמו שהיא ({audioContent}: WAV ב-base64); הדפדפן ממיר ל-MP3
 //               {src:'daf', pub:1}    -> הקראת דף באתר (כפתור "הקראה" בכל דף, assets/hakraa-daf.js): מכסה קטנה משלה בתוך התקרה,
-//                                        וטקסט ציבורי של האתר (pub) נשמר במטמון, כך שדף שכבר הוקרא לא עולה שוב כסף
+//                                        וטקסט ציבורי של האתר (pub) נשמר במטמון, כך שדף שכבר הוקרא לא נספר שוב
 //   POST /skira {text}                 -> {t}   סקירה קצרה בעברית מדוברת, להקראה
 //   GET  /ping
 // למה מעבירים את התשובה כמו שהיא: קטע קול הוא כמה מגה; פענוח בשרת היה שורף זמן מעבד. כך השרת רק שומר על המפתח ועל המכסה.
@@ -10,20 +10,18 @@
 
 const ALLOWED = ['https://gilad-rachamim.github.io', 'https://hakelim.com', 'https://www.hakelim.com'];
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-// תקציב של גילעד: 200 ₪ לחודש (23.11.2026), כלומר כ-6.6 ₪ ביום. קטע מלא (1200 תווים) עולה כ-0.09 ₪ עד סוף 2026
-// וכ-0.17 ₪ מ-1.1.2027 (המחיר של גוגל מוכפל). לכן התקרה היומית יורדת לבד בתחילת 2027.
-const TTS_PER = 30;                                              // קטעי קול לכתובת ביום
-const ttsCap = () => (Date.now() < Date.UTC(2027, 0, 1) ? 70 : 38); // קטעי קול לכל האתר ביום
-// הקראת דפים: חלק קטן מתוך התקרה (לא בנוסף לה), כדי שהכלי עצמו תמיד יישאר עם רוב המכסה. קטע מהמטמון לא נספר.
-const DAF_PER = 10;                                              // קטעי דף חדשים לכתובת ביום
-const dafCap = () => Math.round(ttsCap() * 0.36);                // 25 ביום ב-2026, 14 מ-2027
+// קול: Chirp 3 HD (Orus / Kore) ב-Google Cloud TTS, רק בתוך המכסה החינמית – מיליון תווים בחודש לחשבון (8.12.2026).
+// החשבון משותף לקריינות הסרטונים (tool-promo-video/scripts/voice.py, תקרה 450 אלף), לכן לאתר 450 אלף בלבד.
+// מעבר למכסה גוגל מחייבת כסף, ולכן התקרה כאן קשיחה: אם המונה לא זמין – לא מקריאים (הדף עובר לקול המכשיר).
+const GC_MONTH = 450000;                       // תווים לכל האתר בחודש (לפי שעון קליפורניה, כמו החיוב)
+const TTS_PER = 15000, TTS_DAY = 30000;        // תווים לכתובת ביום / לכל האתר ביום
+const DAF_PER = 3000, DAF_DAY = 6000;          // הקראת דפים: חלק קטן מתוך זה (לא בנוסף), כדי שהכלי עצמו יישאר עם הרוב
 const CACHE_DAYS = 30;
 const SK_PER = 30, SK_CAP = 1500;      // סקירות
 const MAX_TTS = 1600, MAX_SKIRA = 120000;
-const TTS = ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts'];
 const TEXT = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];   // 3.1 עמוס (503) – ירד לסוף (24.11.2026)
-const VOICES = { m: 'Charon', f: 'Kore' };
-// בלי הוראת סגנון: המנוע מקריא גם אותה בקול (נבדק 23.11.2026), לכן נשלח רק הטקסט עצמו.
+const VOICES = { m: 'Orus', f: 'Kore' };
+const MAX_SENT = 200;   // Chirp דוחה משפט ארוך מדי (400), למשל טקסט בלי נקודות
 
 function cors(origin) {
   const ok = ALLOWED.includes(origin) || LOCAL.test(origin || '');
@@ -33,7 +31,6 @@ function cors(origin) {
 const json = (o, status, h) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...(h || {}) } });
 function geminiKeys(env) { return String(env.GEMINI_KEYS || env.GEMINI_KEY || '').split(/[,\s]+/).filter(Boolean); }
 const pday = () => new Date(Date.now() - 8 * 3600e3).toISOString().slice(0, 10); // Gemini מתאפס בחצות של קליפורניה
-const spent = new Map();   // "מפתח|דגם" שנגמרה לו המכסה היום
 
 async function sha(s) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -52,6 +49,37 @@ async function take(env, request, kind, per, cap) {
   } catch (_) { return { ok: true, left: -1 }; }
 }
 
+// מונה תווים לקול: יומי לכתובת, יומי לאתר וחודשי לאתר. תקלה במונה = לא מקריאים.
+async function takeChars(env, request, n, daf) {
+  try {
+    const who = await sha((request.headers.get('cf-connecting-ip') || '?') + '|' + pday());
+    const stub = env.QUOTA.get(env.QUOTA.idFromName('gc'));
+    const r = await stub.fetch('https://q/chars', { method: 'POST', body: JSON.stringify({ day: pday(), who, n, daf,
+      per: TTS_PER, cap: TTS_DAY, dper: DAF_PER, dcap: DAF_DAY, mcap: GC_MONTH }) });
+    return await r.json();
+  } catch (_) { return { ok: false }; }
+}
+
+// להקראה: בלי ניקוד (Chirp משבש מילים מנוקדות), "כול" -> "כל", וכל שורה או רצף ארוך נסגרים בנקודה
+function forSpeech(t) {
+  t = t.replace(/[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]/g, '')
+    .replace(/(?<![א-ת])((?:ו|ש|וש)?(?:ה|ב|ל|מ|מה|שה)?)כול(?![א-ת])/g, '$1כל');
+  const out = [];
+  for (const line of t.split(/\n+/)) {
+    for (let s of line.split(/(?<=[.!?])\s+/)) {
+      s = s.trim();
+      while (s.length > MAX_SENT) {
+        let k = Math.max(s.lastIndexOf(', ', MAX_SENT), s.lastIndexOf(' ', MAX_SENT));
+        if (k < MAX_SENT / 3) k = MAX_SENT;
+        out.push(s.slice(0, k).replace(/[,;:]$/, '') + '.');
+        s = s.slice(k).replace(/^[,\s]+/, '');
+      }
+      if (s) out.push(/[.!?]$/.test(s) ? s : s.replace(/[,;:]$/, '') + '.');
+    }
+  }
+  return out.join(' ');
+}
+
 // ניקוי לפני הקראה: בלי ניקוד חריג, בלי תווי בקרה, רווחים מסודרים
 function clean(t) {
   return String(t || '').replace(/[‎‏‪-‮⁦-⁩]/g, '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ')
@@ -63,45 +91,40 @@ async function ttsRoute(request, env, h, ctx) {
   const text = clean(b.text), voice = VOICES[b.voice] || VOICES.m;
   if (!text) return json({ error: 'empty' }, 400, h);
   if (text.length > MAX_TTS) return json({ error: 'too_long' }, 413, h);
-  const keys = geminiKeys(env);
-  if (!keys.length) return json({ error: 'no_key' }, 200, h);
+  const key = String(env.GOOGLE_TTS_KEY || '').trim();
+  if (!key) return json({ error: 'no_key' }, 200, h);
   const daf = b.src === 'daf';
   let ckey = null;
   if (daf && b.pub) {
     try {
-      ckey = new Request(new URL('/c/' + await shaFull(voice + '|' + text), request.url).toString());
+      ckey = new Request(new URL('/c2/' + await shaFull(voice + '|' + text), request.url).toString());
       const hit = await caches.default.match(ckey);
       if (hit) return new Response(hit.body, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-cache': 'hit', ...h } });
     } catch (_) { ckey = null; }
   }
-  if (daf) { const q = await take(env, request, 'daf', DAF_PER, dafCap()); if (!q.ok) return json({ error: 'quota' }, 200, h); }
-  const quota = await take(env, request, 'tts', TTS_PER, ttsCap());
-  if (!quota.ok) return json({ error: 'quota' }, 200, h);
-  const body = JSON.stringify({
-    contents: [{ parts: [{ text: text }] }],
-    generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } }
-  });
-  let last = '';
-  for (const model of TTS) for (const key of keys) {
-    const tag = key.slice(-6) + '|' + model;
-    if (spent.get(tag) === pday()) continue;
-    let r;
-    try {
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST', signal: AbortSignal.timeout(90000), headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body
-      });
-    } catch (e) { last = model + ' ' + String(e && e.message || e).slice(0, 60); continue; }
-    if (r.ok && ckey && ctx) {
-      const [a, c] = r.body.tee();
-      ctx.waitUntil(caches.default.put(ckey, new Response(c, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + CACHE_DAYS * 86400 } })).catch(() => {}));
-      return new Response(a, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-left': String(quota.left), 'x-model': model, 'x-cache': 'miss', ...h } });
-    }
-    if (r.ok) return new Response(r.body, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-left': String(quota.left), 'x-model': model, ...h } });
-    last = model + ' ' + r.status;
-    if (r.status === 429) { const t = await r.text(); if (/PerDay|per day|limit: 0/i.test(t)) spent.set(tag, pday()); }
-    else await r.body?.cancel();
+  const spoken = forSpeech(text);
+  if (!spoken) return json({ error: 'empty' }, 400, h);
+  const quota = await takeChars(env, request, spoken.length, daf);   // גוגל מחייבת לפי מה שנשלח בפועל
+  if (!quota.ok) return json({ error: quota.month ? 'month' : 'quota' }, 200, h);
+  let r;
+  try {
+    r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', {
+      method: 'POST', signal: AbortSignal.timeout(90000), headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({ input: { text: spoken }, voice: { languageCode: 'he-IL', name: 'he-IL-Chirp3-HD-' + voice },
+        audioConfig: { audioEncoding: 'LINEAR16', sampleRateHertz: 24000 } })
+    });
+  } catch (e) { return json({ error: 'busy', why: 'gcloud ' + String(e && e.message || e).slice(0, 60) }, 200, h); }
+  if (!r.ok) {
+    await r.body?.cancel();
+    return json({ error: r.status === 401 || r.status === 403 ? 'paused' : 'busy', why: 'gcloud ' + r.status }, 200, h);
   }
-  return json({ error: /429/.test(last) || !last ? 'quota' : 'busy', why: last }, 200, h);
+  const head = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-left': String(quota.left), 'x-model': 'chirp3-hd-' + voice, ...h };
+  if (ckey && ctx) {
+    const [a, c] = r.body.tee();
+    ctx.waitUntil(caches.default.put(ckey, new Response(c, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + CACHE_DAYS * 86400 } })).catch(() => {}));
+    return new Response(a, { status: 200, headers: { ...head, 'x-cache': 'miss' } });
+  }
+  return new Response(r.body, { status: 200, headers: head });
 }
 
 function skiraRules() {
@@ -143,7 +166,7 @@ export default {
     const url = new URL(request.url);
     const h = cors(request.headers.get('origin'));
     if (request.method === 'OPTIONS') return h ? new Response('', { headers: h }) : new Response('', { status: 403 });
-    if (url.pathname === '/ping') return json({ ok: true, gemini: geminiKeys(env).length }, 200, h || {});
+    if (url.pathname === '/ping') return json({ ok: true, gemini: geminiKeys(env).length, voice: env.GOOGLE_TTS_KEY ? 1 : 0 }, 200, h || {});
     if (request.method === 'POST' && (url.pathname === '/tts' || url.pathname === '/skira')) {
       if (!h) return json({ error: 'origin' }, 403);
       return url.pathname === '/tts' ? ttsRoute(request, env, h, ctx) : skiraRoute(request, env, h);
@@ -152,11 +175,12 @@ export default {
   }
 };
 
-// מונה יומי בלבד: {day, all, who:{hash:count}}
+// מונים בלבד. /chars: {day, month, m, all, daf, who:{hash:[תווים, תווי דף]}} · אחרת: {day, all, who:{hash:count}}
 export class Quota {
   constructor(state) { this.s = state.storage; }
   async fetch(request) {
     const b = await request.json();
+    if (new URL(request.url).pathname === '/chars') return this.chars(b);
     let d = (await this.s.get('d')) || {};
     if (d.day !== b.day) d = { day: b.day, all: 0, who: {} };
     const n = d.who[b.who] || 0;
@@ -164,5 +188,19 @@ export class Quota {
     d.who[b.who] = n + 1; d.all++;
     await this.s.put('d', d);
     return Response.json({ ok: true, left: b.per - n - 1 });
+  }
+  async chars(b) {
+    const month = b.day.slice(0, 7);
+    let d = (await this.s.get('c')) || {};
+    if (d.month !== month) d = { month, m: 0 };
+    if (d.day !== b.day) { d.day = b.day; d.all = 0; d.daf = 0; d.who = {}; }
+    if (d.m + b.n > b.mcap) return Response.json({ ok: false, month: true });
+    const w = d.who[b.who] || [0, 0];
+    if (w[0] + b.n > b.per || d.all + b.n > b.cap) return Response.json({ ok: false });
+    if (b.daf && (w[1] + b.n > b.dper || d.daf + b.n > b.dcap)) return Response.json({ ok: false });
+    d.who[b.who] = [w[0] + b.n, w[1] + (b.daf ? b.n : 0)];
+    d.m += b.n; d.all += b.n; if (b.daf) d.daf += b.n;
+    await this.s.put('c', d);
+    return Response.json({ ok: true, left: b.per - w[0] - b.n });
   }
 }
