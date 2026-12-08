@@ -220,6 +220,10 @@ def main():
         vid = vid or data.get("video_id")
         if vid in pub:
             rows.append((vid, pack, group, pages, chapters or [list(c) for c in data.get("chapters") or []]))
+    ids = [r[0] for r in rows]
+    twice = sorted({i for i in ids if ids.count(i) > 1})
+    if twice:
+        sys.exit("סרטונים שמופיעים פעמיים ב-V (להשאיר שורה אחת): " + " ".join(twice))
     missing = pub - {r[0] for r in rows}
     if missing:
         sys.exit("סרטונים ציבוריים בלי שיוך לדף (להוסיף ל-V): " + " ".join(sorted(missing)))
