@@ -151,7 +151,7 @@ OSS_LABEL = {"en": "Open-source licenses", "ru": "Лицензии открыт�
 def oss_notice(html, lang):
     if "</body>" not in html or not ("vendor/hebcal" in html or any("/assets/" + n in html for n in OSS_JS)):
         return html
-    tag = ('<p class="oss-lic no-print" style="text-align:center;font-size:.8rem;margin:12px 0">'
+    tag = ('<p class="oss-lic no-print" style="text-align:center;font-size:.8rem;margin:12px 0 calc(84px + env(safe-area-inset-bottom))">'
            '<a href="/assets/vendor/hebcal-bundle/LICENSE.txt" style="color:inherit">' + OSS_LABEL.get(lang, "רישיונות קוד פתוח") + '</a></p>')
     before, after = html.rsplit("</body>", 1)
     return before + tag + "</body>" + after
