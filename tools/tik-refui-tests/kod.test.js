@@ -24,6 +24,7 @@ global.location = { reload: () => { reloads++; } };
 const fakeDB = {
   importBackup: (str, pass) => (pass === 'secret1' ? Promise.resolve({ from: str }) : Promise.reject(new Error('bad'))),
   save: (s) => { saved.push(s); return Promise.resolve(); },
+  dropPrev: () => Promise.resolve(), // שחזור מהמסך הנעול לא משאיר עותק לביטול
   wipe: () => { wipes++; return Promise.resolve(); }
 };
 global.window = { TR: { m: {}, db: fakeDB, views: {}, acts: {}, ui: {}, core: { esc: String, btn: () => '', closeSheet() {}, used() {} } } };

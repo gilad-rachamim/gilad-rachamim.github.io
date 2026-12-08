@@ -105,7 +105,7 @@
     if (on === 'date') more = '<div class="tr-row"><input type="date" class="sid-date" aria-label="תאריך המסמך" value="' + esc(d.date || '') + '">' + btn('sid_dsave', 'לשמור תאריך', d.id, 'tr-sm tr-main') + '</div>';
     return '<li class="sid-row" data-sid="' + esc(d.id) + '">' + btn('sid_file', esc(d.title), d.id, 'sid-name') +
       '<div class="tr-row">' + btn('sid_date', esc(when), d.id, 'tr-sm') + btn('sid_area', esc(LABEL[areaOf(d)]) + ' ▾', d.id, 'tr-sm') +
-      (d.why ? '<small>בגלל: ' + esc(d.why) + '</small>' : d.scan ? '<small>סרוק, בלי טקסט</small>' : '') + '</div>' + more + '</li>';
+      (d.why ? '<small>בגלל: ' + esc(d.why) + '</small>' : d.scan ? '<small>סרוק, בלי טקסט</small>' : d.unread ? '<small>לא הצלחתי לקרוא את הקובץ – כדאי לפתוח ולבדוק</small>' : '') + '</div>' + more + '</li>';
   }
   function groupHtml(key, list) {
     return '<details class="tr-card sid-grp" data-area="' + key + '"' + (open[key] ? ' open' : '') + (list.length ? '' : ' hidden') + '><summary><b>' + esc(LABEL[key]) + '</b> <span class="sid-n">' + list.length + '</span></summary>' +
@@ -167,7 +167,7 @@
   }
   function readText(f) {
     if (!isPdf(f.type, f.name)) return Promise.resolve({ text: '', scan: true });
-    return TR.readPdf(f, function () {}, { pages: 3, noOcr: true }).catch(function () { return { text: '', scan: false }; });
+    return TR.readPdf(f, function () {}, { pages: 3, noOcr: true }).catch(function () { return { text: '', scan: false, unread: true }; });
   }
   function addOne(f, batch) {
     var st = S(), id = DB.uid();
@@ -175,6 +175,7 @@
       var text = String(r.text || '').trim(), c = K.classify(text, f.name), when = K.pickDate(text, f.name, f.lastModified, Date.now());
       return DB.putFile(id, f).then(function () {
         var rec = { id: id, title: f.name.replace(/\.[a-z0-9]+$/i, '') || f.name, date: when.date, dateSrc: when.dateSrc, doctorId: '', text: text.slice(0, MAX_TEXT), fileId: id, fileName: f.name, size: f.size, mime: f.type || '', area: c.area, areaSrc: 'auto', why: c.why, draft: true, batch: batch, scan: !!r.scan };
+        if (r.unread) rec.unread = true;
         st.docs.push(rec);
         return persist().catch(function (e) {
           st.docs = st.docs.filter(function (d) { return d.id !== id; });
@@ -190,7 +191,7 @@
     if (S().demo) { report = 'זו דוגמה בדויה, ולכן לא קולטים כאן קבצים. לוחצים למעלה "להתחיל את התיק שלי" ובוחרים שוב.'; show(); return; }
     if (DB.newer(S())) { C.toast('יש גרסה חדשה – לרענן את הדף.'); return; }
     var files = all.slice(0, MAX_FILES), st = S(), batch = DB.uid();
-    var n = { ok: 0, dup: 0, big: 0, bad: 0 }, why = '';
+    var n = { ok: 0, dup: 0, big: 0, bad: 0, empty: 0 }, why = '';
     var job = run = { stop: false, text: 'מתכונן…' };
     report = ''; edit = null;
     show();
@@ -204,6 +205,7 @@
             say('קולט ' + (i + 1) + ' מתוך ' + files.length);
             var key = f.name + '|' + f.size;
             if (!isPdf(f.type, f.name) && !/^image\//.test(f.type)) { n.bad++; return; }
+            if (!f.size) { n.empty++; return; }
             if (f.size > MAX_SIZE) { n.big++; return; }
             if (have[key]) { n.dup++; return; }
             return addOne(f, batch).then(function () { have[key] = true; n.ok++; }, function () { why = 'לא הצלחתי לשמור את "' + f.name + '" (כנראה אין מקום), לכן עצרתי כאן.'; });
@@ -212,7 +214,7 @@
       });
     }).catch(function () { why = why || 'משהו השתבש בקליטה.'; }).then(function () {
       run = null;
-      report = [why || (job.stop ? 'עצרתי.' : ''), 'נקלטו ' + n.ok + ' קבצים.', n.dup ? n.dup + ' כבר בתיק, לא נוספו שוב.' : '', n.big ? n.big + ' גדולים מדי (מעל 25MB).' : '', n.bad ? n.bad + ' לא PDF ולא תמונה.' : '', all.length > MAX_FILES ? 'אפשר עד ' + MAX_FILES + ' בכל פעם – את השאר בוחרים שוב.' : ''].filter(Boolean).join(' ');
+      report = [why || (job.stop ? 'עצרתי.' : ''), 'נקלטו ' + n.ok + ' קבצים.', n.dup ? n.dup + ' כבר בתיק, לא נוספו שוב.' : '', n.big ? n.big + ' גדולים מדי (מעל 25MB).' : '', n.empty === 1 ? 'קובץ ריק אחד לא נוסף.' : n.empty ? n.empty + ' קבצים ריקים לא נוספו.' : '', n.bad ? n.bad + ' לא PDF ולא תמונה.' : '', all.length > MAX_FILES ? 'אפשר עד ' + MAX_FILES + ' בכל פעם – את השאר בוחרים שוב.' : ''].filter(Boolean).join(' ');
       if (n.ok) C.used('doc_batch');
       if (TR.ui.tab === 'sidur') C.render(); else C.toast('הקליטה הסתיימה: ' + n.ok + ' מסמכים מחכים לאישור.');
     });
