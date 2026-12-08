@@ -109,9 +109,11 @@
   function sheetHtml(x) {
     var h = '<div class="tr-doc"><header><h2>' + esc(x.name || 'מטופל/ת') + (x.age ? ' · גיל ' + esc(x.age) : '') + '</h2><p>' + M.he(x.date) + (x.since ? ' · מאז הביקור ב-' + M.he(x.since) : ' · חודש אחרון') + (x.doctor ? ' · אל ' + esc(x.doctor) : '') + (x.allergies ? ' · <b>אלרגיות: ' + esc(x.allergies) + '</b>' : '') + '</p></header>';
     h += '<p class="tr-overall">המדדים לפי דיווח המטופל: <b>' + M.tallyText(x.metrics) + '</b></p>';
+    var mk = (x.maakav || []).length ? '<section><h3>מעקבים אישיים (' + (x.since ? 'מאז הפגישה הקודמת' : '4 השבועות האחרונים') + ')</h3>' + list(x.maakav.map(function (r) { return '<b>' + esc(r[0]) + '</b>: ' + esc(r[1]); })) + '</section>' : '';
     if (x.top.length) h += '<section class="tr-top"><h3>מה חשוב לי להעלות</h3><ol>' + x.top.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></section>';
-    if (x.kind === 'talk') return h + talkSheet(x);
+    if (x.kind === 'talk') return h + mk + talkSheet(x);
     h += '<section><h3>מגמות (0–10)</h3>' + graphs(x) + (x.marks.length ? '<p class="tr-small">קו אנכי בגרף = שינוי תרופה: ' + x.marks.map(function (k) { return M.he(M.fromNum(x.from + k[0])) + ' ' + esc(k[1]); }).join(' · ') + '</p>' : '') + '</section>';
+    h += mk;
     h += '<section><h3>תרופות היום</h3>' + (x.meds.length ? '<ul>' + x.meds.map(function (m) {
       var bits = [m.help && 'דיווח: ' + m.help, m.side.length && 'תופעות: ' + m.side.join(', '), m.ch.length && m.ch.join('; '), m.taken && 'היענות: ' + m.taken, m.stop && 'הופסקה', !m.mine && m.by && 'רשם: ' + m.by].filter(Boolean);
       return '<li' + (m.mine ? ' class="mine"' : '') + '><b>' + esc(m.n) + '</b> ' + esc([m.d, m.w].filter(Boolean).join(', ')) + (bits.length ? ' <small>– ' + esc(bits.join(' · ')) + '</small>' : '') + '</li>';
@@ -138,6 +140,7 @@
     if (x.top.length) t.push('', 'חשוב לי להעלות:', x.top.map(function (s, i) { return (i + 1) + '. ' + s; }).join('\n'));
     var ms = x.metrics.filter(function (m) { return m.dir !== 'few'; });
     if (ms.length) t.push('', ms.map(function (m) { return m.n + ': ' + change(m); }).join('\n'));
+    if ((x.maakav || []).length) t.push('', x.maakav.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n'));
     var meds = x.meds.filter(function (m) { return !m.stop; });
     if (x.kind === 'talk') {
       if (x.goals.length) t.push('', 'יעדים:', x.goals.map(function (g) { return g.n + ': ' + (M.GOAL[g.dir] || 'עוד לא סומן'); }).join('\n'));
@@ -178,7 +181,7 @@
     x = x && typeof x === 'object' ? x : {};
     var arr = function (v) { return Array.isArray(v) ? v : []; };
     if (x.k === 'r') { x.tasks = arr(x.tasks); return x; }
-    ['metrics', 'meds', 'top', 'events', 'marks', 'requests', 'questions', 'goals', 'practice'].forEach(function (k) { x[k] = arr(x[k]); });
+    ['metrics', 'meds', 'top', 'events', 'marks', 'requests', 'questions', 'goals', 'practice', 'maakav'].forEach(function (k) { x[k] = arr(x[k]); });
     x.metrics.forEach(function (m) { m.s = arr(m.s); });
     x.meds.forEach(function (m) { m.side = arr(m.side); m.ch = arr(m.ch); });
     x.events = x.events.map(arr);

@@ -170,3 +170,7 @@
 .tr-areas{margin:.6rem 0}
 .tr-year{margin:.9rem 0 .2rem}
 .sid-col summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.tr-exrow{display:flex;gap:6px;margin-bottom:6px}
+.tr-exrow input{flex:1;min-width:0;min-height:44px}
+.tr-mk{border-top:1px solid rgba(128,128,128,.3);padding:8px 0}
+.tr-mk h4{margin:0 0 4px;font-size:1.05rem}
