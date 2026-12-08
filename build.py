@@ -552,7 +552,14 @@ def tamlul_en_page(html):
             '<a href="/kelim/" hreflang="he">All tools (Hebrew)</a></div></div>'
             '<ul class="ft-promise"><li>✓ Free</li><li>✓ No ads</li><li>✓ No sign-up</li></ul>'
             '<div class="end"><span>© 2026 Gilad Rachamim · hakelim.com</span><span><a class="ft-up" href="#" data-ft="up">Back to top ↑</a></span></div></footer>')
-    return re.sub(r'<footer class="site-foot ft".*?</footer>', lambda m: foot, html, count=1, flags=re.S)
+    html = re.sub(r'<footer class="site-foot ft".*?</footer>', lambda m: foot, html, count=1, flags=re.S)
+    return tamlul_en_names(html)
+
+def tamlul_en_names(html):
+    """שמות האתר והיוצר במטא-נתונים של הדפים באנגלית."""
+    html = re.sub(r'(<meta property="og:site_name" content=")[^"]*', lambda m: m.group(1) + "Free Tools by Gilad Rachamim", html)
+    html = re.sub(r'(<meta name="apple-mobile-web-app-title" content=")[^"]*', lambda m: m.group(1) + "Free Tools", html)
+    return html.replace('"name": "גילעד רחמים אביעד"', '"name": "Gilad Rachamim"').replace('"name": "הכלים של גילעד רחמים"', '"name": "hakelim.com"')
 
 def lang_page(html, meta, url):
     """עוטף דף בשפה אחרת: html ltr, וכל המסגרת (תפריט, משוב, תחתית, התקנה) מתורגמת לשפת הדף."""

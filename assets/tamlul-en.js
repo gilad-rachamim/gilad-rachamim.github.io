@@ -106,7 +106,10 @@
   function decode(blob) {
     return blob.arrayBuffer().then(function (buf) {
       var ctx = context();
-      return new Promise(function (res, rej) { ctx.decodeAudioData(buf, res, rej); }).then(function (ab) {
+      return new Promise(function (res, rej) {
+        var p = ctx.decodeAudioData(buf, res, rej);
+        if (p && p.catch) p.catch(function () {}); // the failure is already reported through rej
+      }).then(function (ab) {
         var chans = [], c, i, step = ab.sampleRate / RATE, total = Math.floor(ab.length / step), pcm = new Int16Array(total);
         for (c = 0; c < ab.numberOfChannels; c++) chans.push(ab.getChannelData(c));
         for (i = 0; i < total; i++) {
