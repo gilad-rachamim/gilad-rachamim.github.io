@@ -35,20 +35,20 @@
       var on = taken.indexOf(x.key) >= 0;
       return '<li><label class="tr-check' + (on ? ' tr-taken' : '') + '"><input type="checkbox" data-chg="took" data-id="' + esc(x.key) + '"' + (on ? ' checked' : '') + '> <span>' + ltr(x.time) + ' · ' + esc(x.med.name) + (x.med.dose ? ' <small>' + esc(x.med.dose) + '</small>' : '') + '</span></label></li>';
     }).join('') + '</ul><p class="tr-mute">הסימון מתאפס בכל יום. כשהדף פתוח תופיע כאן תזכורת בזמן. כשהוא סגור מצלצל רק היומן.</p>';
-    return h + '<div class="tr-row">' + btn('cal_all', 'להכניס את כל התזכורות ליומן', '', 'tr-main') + notifyBtn() + '</div></div>';
+    return h + '<div class="tr-row">' + btn('cal_all', 'תזכורות התרופות ליומן', '', 'tr-main') + btn('tab', 'כל התזכורות', 'reminders') + notifyBtn() + '</div></div>';
   };
   acts.took = function (key, el) { setTaken(key, el.checked); C.used('took'); C.save(); };
 
   // ---------- קובץ יומן ----------
   var HONEST = 'דף אינטרנט לא יכול לכתוב ליומן לבד: יורד קובץ, פותחים אותו ומאשרים "הוספה ליומן". אחרי שינוי מכניסים שוב. יש יומנים (ובהם ייבוא קובץ ביומן גוגל) שלא מעדכנים ולא מוחקים לפי הקובץ, או מתעלמים מהצלצול – כדאי להציץ ביומן אחרי ההוספה.';
   function nameCheck() {
-    return '<label class="tr-check"><input type="checkbox" data-chg="noname"' + (noName() ? ' checked' : '') + '> <span>בלי שם התרופה ביומן</span></label>' +
-      '<p class="tr-mute">יומן מסונכרן (גוגל, אפל, סמסונג) נשמר אצל ספק היומן. כשמסמנים, יהיה כתוב רק "תרופה".</p>';
+    return '<label class="tr-check"><input type="checkbox" data-chg="noname"' + (noName() ? ' checked' : '') + '> <span>כותרת דיסקרטית ביומן</span></label>' +
+      '<p class="tr-mute">יומן מסונכרן (גוגל, אפל, סמסונג) נשמר אצל ספק היומן. כשמסמנים, יהיה כתוב רק "תזכורת אישית".</p>';
   }
   acts.noname = function (_, el) { st().profile.calNoName = el.checked; persist(); };
   TR.calCard = function () {
     return '<div class="tr-card"><h3>⏰ תזכורות ביומן</h3><p>לקחת כל תרופה בשעה שלה, ולחדש מרשם לפני שנגמר.</p>' + nameCheck() +
-      '<div class="tr-row">' + btn('cal_all', 'להכניס את כל התזכורות ליומן', '', 'tr-main') + notifyBtn() + '</div><p class="tr-mute">' + HONEST + '</p></div>';
+      '<div class="tr-row">' + btn('cal_all', 'תזכורות התרופות ליומן', '', 'tr-main') + btn('tab', 'כל התזכורות', 'reminders') + notifyBtn() + '</div><p class="tr-mute">' + HONEST + '</p></div>';
   };
   // מוריד את הקובץ וזוכר מה נכנס, כדי שבפעם הבאה אפשר יהיה לבטל שעות שהוסרו
   function exportCal(meds, only) {
@@ -57,7 +57,7 @@
     C.download('trufot.ics', new Blob([r.text], { type: 'text/calendar;charset=utf-8' }));
     r.meds.forEach(function (x) {
       var m = C.med(x.id);
-      if (m) { m.calTimes = x.times; m.calRx = x.rx; }
+      if (m) { m.calTimes = x.times; m.calRx = x.rx; if (TR.merkaz) m.calSig = TR.merkaz.medSig(m, today(), noName()); }
     });
     persist();
     C.used('med_ics');
@@ -232,7 +232,7 @@
       closeRing();
     });
     document.body.appendChild(ring);
-    notify(due.map(function (x) { return (noName() ? 'תרופה' : x.med.name) + ' ' + x.time; }).join(', '));
+    notify(due.map(function (x) { return (noName() ? 'תזכורת אישית' : x.med.name) + ' ' + x.time; }).join(', '));
   };
   setInterval(function () { TR.tick(); }, 20000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) TR.tick(); });
