@@ -2,7 +2,9 @@
 # פריסה:      cd tools/hakraa-worker && npx wrangler deploy   (אותו חשבון כמו kelim-tirgum)
 # מפתח Gemini: סוד GEMINI_KEYS (פרויקט hakraa-1 ב-AI Studio; הסקיל gemini-key-for-worker).
 #              בלי מפתח השרת עונה no_key, והדף עובר לבד לקול של המכשיר.
-#              בחינם: 10 קטעים ביום לכל דגם קול. הפעלת חיוב על הפרויקט מסירה את המגבלה, בלי שינוי בקוד.
+#              (משמש רק לסקירה הקצרה.)
+# מפתח הקול: סוד GOOGLE_TTS_KEY (Google Cloud TTS, ~/.claude/secrets/google-tts.txt). תקרות התווים בקוד – לא להעלות
+#              בלי לבדוק את המכסה החינמית, מעבר לה יש חיוב.
 # הדף: https://hakelim.com/kelim/tochen/hakraa/
 name = "kelim-hakraa"
 main = "hakraa-worker.js"
