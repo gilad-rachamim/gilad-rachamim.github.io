@@ -141,7 +141,18 @@
   /* ---------- הסבר: המילה בתוך משפט, שימושים נוספים, ומה שנבחר בטעות ---------- */
   function marked(ex, m) { var h = ' ' + GM.esc(ex) + ' ', k = m && GM.esc(m); return (k ? h.replace(' ' + k + ' ', ' <b class="gm-kw">' + k + '</b> ') : h).trim(); }
   function link(sh, ref) { return '<a href="' + GM.sefaria(ref) + '" target="_blank" rel="noopener">' + GM.esc(sh) + '</a>'; }
-  function sent(ex, m, sh, ref, mean) { return '<div class="gm-sn"><span lang="arc">' + marked(ex, m) + '</span>' + (mean ? '<span class="mn">' + GM.esc(mean) + '</span>' : '') + '<small>' + link(sh, ref) + '</small></div>'; }
+  /* תרגום לעברית לכל משפט, ופירוש ליד כל אפשרות אחרי המענה (הצעות של איתן) */
+  GM.T = {}; GM.load('targum').then(function (t) { GM.T = t; }, function () {});
+  function after(q, why) { var s = q.src; return GM.esc(why) + (s && s.ex && GM.T[s.ex] ? sent(s.ex, q.word ? q.word.w : q.exmark, s.sh, s.ref) : '<br>' + srcLine(q)); }
+  function srcLine(q) { if (!q.src) return ''; return '<small>מקור: <a href="' + GM.sefaria(q.src.ref) + '" target="_blank" rel="noopener">' + GM.esc(q.src.sh) + ' בספריא</a></small>'; }
+  function gloss(q, t) {
+    var w = q.word, u = !w.track && GM.X.uses[w.w];
+    if (!q.ar && (t === q.opts[q.a] || (q.use && u && u.list.some(function (x) { return x.he === t; })))) return w.w;
+    if (q.ar && t === w.w) return w.he;
+    var o = q.pool.filter(function (x) { return q.ar ? x.w === t : x.he === t; })[0];
+    return o ? (q.ar ? o.he : o.w) : '';
+  }
+  function sent(ex, m, sh, ref, mean) { mean = mean || GM.T[ex]; return '<div class="gm-sn"><span lang="arc">' + marked(ex, m) + '</span>' + (mean ? '<span class="mn">' + GM.esc(mean) + '</span>' : '') + '<small>' + link(sh, ref) + '</small></div>'; }
   GM.wordCard = function (w) {
     var u = !w.track && GM.X.uses[w.w], tip = !w.track && ((u && u.tip) || GM.X.tips[w.w]);
     var h = '<div class="gm-wc"><div class="hd"><b lang="arc">' + GM.esc(w.w) + '</b> ' + (u ? '– מילה עם כמה שימושים' : '= ' + GM.esc(w.he) + (w.note ? ' (' + GM.esc(w.note) + ')' : '')) + '</div>';
@@ -188,7 +199,6 @@
   GM.quiz = function (box, qs, o) {
     o = o || {}; GM._qs = qs; GM._qi = 0; var i = 0, hearts = o.hearts == null ? 5 : o.hearts, ok = 0, bad = 0, tot = qs.length, xp = 0;
     function head() { return '<div class="gm-bar" aria-hidden="true"><i style="width:' + Math.round(i * 100 / tot) + '%"></i></div>' + (hearts < 99 ? '<div class="gm-hearts" aria-label="לבבות: ' + hearts + '">' + '❤️'.repeat(Math.max(0, hearts)) + '🖤'.repeat(Math.max(0, (o.hearts == null ? 5 : o.hearts) - hearts)) + '</div>' : ''); }
-    function srcLine(q) { if (!q.src) return ''; return '<small>מקור: <a href="' + GM.sefaria(q.src.ref) + '" target="_blank" rel="noopener">' + GM.esc(q.src.sh) + ' בספריא</a></small>'; }
     function fin(failed) {
       var perfect = !failed && bad === 0; if (perfect) { S.perfect = 1; }
       var bonus = failed ? 0 : (perfect ? 10 : 0); if (bonus) GM.addXp(bonus, o.tool); sv();
@@ -208,9 +218,9 @@
       Array.prototype.forEach.call(c.querySelectorAll('.gm-opt'), function (b) {
         b.onclick = function () {
           if (done) return; done = true; var k = +b.getAttribute('data-k'), good = k === q.a, fb = GM.$('.gm-fb', c);
-          Array.prototype.forEach.call(c.querySelectorAll('.gm-opt'), function (x, j) { x.disabled = true; if (j === q.a) x.classList.add('ok'); });
-          if (good) { ok++; var g = o.xpPer || 10; xp += g; b.classList.add('ok'); fb.className = 'gm-fb ok'; fb.innerHTML = '✅ נכון! +' + g + ' נקודות<br>' + (q.word && !q.word.track && GM.X.uses[q.word.w] ? GM.wordCard(q.word) : GM.esc(q.why || '') + '<br>' + srcLine(q)); GM.snd('ok'); GM.addXp(g, o.tool, b); }
-          else { bad++; hearts--; b.classList.add('bad'); c.classList.add('gm-shake'); fb.className = 'gm-fb bad'; fb.innerHTML = q.word ? '❌ לא בדיוק. ' + (q.use ? 'במשפט הזה: ' + GM.esc(q.use.he) + '. ' + GM.esc(q.use.mean || '') : 'ככה זה עובד:') + GM.wordCard(q.word) + chosenCard(q, q.opts[k]) : '❌ לא בדיוק. ' + GM.esc(q.why || '') + '<br>' + srcLine(q); GM.snd('bad'); }
+          Array.prototype.forEach.call(c.querySelectorAll('.gm-opt'), function (x, j) { x.disabled = true; if (j === q.a) x.classList.add('ok'); var gl = q.word && gloss(q, q.opts[j]); if (gl) x.insertAdjacentHTML('beforeend', '<span class="gm-gl">= ' + GM.esc(gl) + '</span>'); });
+          if (good) { ok++; var g = o.xpPer || 10; xp += g; b.classList.add('ok'); fb.className = 'gm-fb ok'; fb.innerHTML = '✅ נכון! +' + g + ' נקודות<br>' + (q.word && !q.word.track && GM.X.uses[q.word.w] ? GM.wordCard(q.word) : after(q, q.why || '')); GM.snd('ok'); GM.addXp(g, o.tool, b); }
+          else { bad++; hearts--; b.classList.add('bad'); c.classList.add('gm-shake'); fb.className = 'gm-fb bad'; fb.innerHTML = q.word ? '❌ לא בדיוק. ' + (q.use ? 'במשפט הזה: ' + GM.esc(q.use.he) + '. ' + GM.esc(q.use.mean || '') : 'ככה זה עובד:') + GM.wordCard(q.word) + chosenCard(q, q.opts[k]) : '❌ לא בדיוק. ' + after(q, q.why || ''); GM.snd('bad'); }
           if (q.key) GM.srsMark(q.key, good); if (o.onAnswer) o.onAnswer(q, good);
           var nx = GM.$('#gm-nx', c); nx.hidden = false; try { nx.focus({ preventScroll: true }); } catch (e) { nx.focus(); } nx.onclick = function () { i++; if (hearts <= 0) return fin(true); show(); };
         };
