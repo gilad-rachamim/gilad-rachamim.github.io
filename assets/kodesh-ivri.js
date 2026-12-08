@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // לוח שנה עברי לועזי (/kodesh/luach-ivri/) + תאריך עברי היום והמרת תאריכים (/kodesh/taarich-ivri/).
 // כל החישובים מ-@hebcal/core 6.14.7 (assets/vendor/hebcal-bundle), לפי מנהג ארץ ישראל. הכול רץ בדפדפן.
 // הקובץ נטען גם ב-node (tools/ivri_pages.js) כדי שהלוח והטבלאות שבתוך הדף עצמו ייצאו מאותו קוד.

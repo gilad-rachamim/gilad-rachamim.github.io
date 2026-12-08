@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* צאת השבת לפי עיר: רץ ב-Worker כדי שספריית hebcal לא תחסום את הדף. אותו חישוב כמו בדף כניסת השבת. */
 importScripts("/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js");
 function up(d) { return new Date(Math.ceil(d.getTime() / 60000) * 60000); }

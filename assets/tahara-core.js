@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* מודול החישוב של כלי טהרת המשפחה – חישוב טהור, בלי DOM ובלי שרת. הרעיון באדיבות אהרן גרינברג.
    כל כלל כאן מתועד עם מקור ב-docs/tahara-rules.md (מספרי הסעיפים בהערות). הנתונים האישיים לא יוצאים מהמכשיר.
    עובד בדפדפן (window.TaharaCore) וב-node (module.exports = factory) – מקבל את @hebcal/core מבחוץ.
