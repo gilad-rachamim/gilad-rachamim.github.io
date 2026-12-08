@@ -27,6 +27,10 @@
   }).then(function (j) {
     msg.hidden = true; $('lu-body').hidden = false;
     var t = j.totals;
+    var m = j.minuf || {};
+    tab($('lu-minuf'), ['מה נספר', 'השבוע', 'שבוע קודם', 'סה"כ'], [['נרשמים', 'join'], ['שיתופים', 'share_click'], ['הרשמות מקישור אישי', 'invite_join'], ['לחיצות שותף', 'shutaf_click'], ['לחיצות הקדשה', 'hakdasha_click'], ['מעבר לכלי אירועים', 'chupa_click'], ['חזרה מהמייל', 'mail_back']].map(function (r) {
+      var x = m[r[1]] || { week: 0, prev: 0, all: 0 }; return [r[0], x.week, x.prev, x.all];
+    }));
     big($('lu-cards'), [['כרטיסים היום', t.card_built.today], ['כרטיסים השבוע', t.card_built.week], ['כרטיסים סה"כ', t.card_built.all]]);
     var g = {}; j.gender.forEach(function (x) { g[x.gender] = x.n; });
     big($('lu-join'), [['במאגר (פותחים ב-20)', j.waitlist], ['הצטרפו היום', t.join.today], ['נשים · גברים', (g.f || 0) + ' · ' + (g.m || 0)]]);
