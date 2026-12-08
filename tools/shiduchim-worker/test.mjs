@@ -73,4 +73,30 @@ assert.ok(st.bySrc.some((r) => r.src === 'meta|test' && r.type === 'card_built')
 assert.ok(!JSON.stringify(st).includes('@'));
 for (let i = 0; i < 65; i++) await call('/ev', { t: 'share_click' }, '6.6.6.6');
 assert.ok((await call('/stats', null, '1.1.1.1', 'https://hakelim.com', { 'X-Admin': 'test-admin-secret-123' }))[1].totals.share_click.all <= 60);
+// מינוף: שבוע מול שבוע קודם
+await call('/ev', { t: 'shutaf_click' }, '8.8.8.8');
+await call('/ev', { t: 'chupa_click' }, '8.8.8.8');
+db.prepare("INSERT INTO events (type, src, day, ip) VALUES ('shutaf_click','',?, '')").run(new Date(Date.now() - 9 * 86400000).toISOString().slice(0, 10));
+const mi = (await call('/stats', null, '1.1.1.1', 'https://hakelim.com', { 'X-Admin': 'test-admin-secret-123' }))[1].minuf;
+assert.deepEqual(mi.shutaf_click, { week: 1, prev: 1, all: 2 });
+assert.equal(mi.chupa_click.week, 1);
+// /netunim ציבורי: רק מספרים, תאים קטנים מוסתרים, ובלי אפשרות לחשב תא מוסתר יחיד מהסך
+db.exec('DELETE FROM waitlist');
+const add = (i, g, age, area, sh) => db.prepare('INSERT INTO waitlist (email,gender,age,area,code,token,created,ip,shabbat) VALUES (?,?,?,?,?,?,?,?,?)')
+  .run(`n${i}@example.com`, g, age, area, 'c' + i, 'token-secret-' + i, '2026-12-07', 'iphash', sh);
+for (let i = 0; i < 12; i++) add(i, 'm', 27, 'מרכז', 'shomer');
+for (let i = 12; i < 19; i++) add(i, 'f', 33, 'ירושלים והסביבה', 'masorti');
+add(19, 'f', 45, 'דרום', '');
+const [ns, nj] = await call('/netunim');
+assert.equal(ns, 200); assert.equal(nj.total, 20);
+assert.deepEqual(nj.gender, { m: 12, f: 8 });
+assert.equal(nj.area['דרום'], '<5'); assert.equal(nj.area['צפון'], '<5'); assert.equal(nj.area['מרכז'], 12);
+assert.equal(nj.age['18-24'], '<5'); assert.equal(nj.age['40+'], '<5');
+const raw = JSON.stringify(nj);
+for (const bad of ['@', 'token-secret', 'iphash', 'example', '"c1"']) assert.ok(!raw.includes(bad), bad);
+db.exec('DELETE FROM waitlist');
+for (let i = 0; i < 9; i++) add(i, 'm', 27, 'מרכז', '');
+for (let i = 9; i < 11; i++) add(i, 'f', 27, 'מרכז', '');
+const g2 = (await call('/netunim'))[1].gender;
+assert.deepEqual(g2, { m: '<5', f: '<5' });
 console.log('כל הבדיקות עברו');
