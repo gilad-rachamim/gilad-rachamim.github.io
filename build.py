@@ -897,6 +897,23 @@ def shutaf_wa(code):
     return "https://wa.me/972584049049?text=" + quote(f"שותף 💚 הצטרפתי כשותף במיזם הכלים (#shutaf-{code})")
 
 
+# "קשר לחיים": סולם ההכנסה בתחתית כל דף שידוכים (7.12.2026) - כלי האירועים ("מהכרטיס עד החופה") ושותפים במיזם.
+# בלי מנוי ובלי פרסומות. הלחיצות נספרות ב-assets/shiduchim.js (sh_chupa_click, sh_shutaf_click). קוד המקור: #shutaf-kesher.
+def kesher_band(p, meta):
+    if not p.startswith("/kelim/shiduchim/") or meta.get("noindex"):
+        return ""
+    return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">מהכרטיס עד החופה</h2>'
+            '<p>כשיגיע ה"כן", הכלים לאירוע כבר מחכים:</p><div class="actions">'
+            '<a class="btn btn-line" href="/kelim/eruim/hazmana/erusin/">הזמנה לאירוסין</a>'
+            '<a class="btn btn-line" href="/kelim/eruim/hazmana/chatuna/">הזמנה לחתונה</a>'
+            '<a class="btn btn-line" href="/kelim/eruim/ishurim/">אישורי הגעה</a>'
+            '<a class="btn btn-line" href="/kelim/eruim/hazmana/sheva-brachot/">שבע ברכות</a></div></section>'
+            '<section class="k-sec sh-ladder no-print no-app" aria-labelledby="sh-shutaf-h"><h2 id="sh-shutaf-h">שותפים במיזם ומתנה שווה</h2>'
+            f'<div class="sh-note">{SHUTAF_GIFT["he"]["t"]} כך האתר נשאר בחינם לכל מי שמחפש להתחתן. מיזם חסד, בלי כוונת רווח.</div><div class="actions">'
+            '<a class="btn btn-gold" href="/kelim/shutafim/" data-sh="shutaf">להיות שותפים במיזם</a>'
+            f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">{SHUTAF_GIFT["he"]["btn"]}</a></div></section>')
+
+
 def founder_block(p, meta):
     if not FOUNDER_ON or meta.get("guest") or meta.get("noindex") or meta.get("no_founder") or p.startswith("/mohel/"):
         return ""
@@ -915,6 +932,8 @@ def founder_block(p, meta):
     g = SHUTAF_GIFT[meta.get("lang") or "he"]
     gift = (f'<p class="founder-gift">{g["t"]}</p><div class="founder-btns"><a class="btn btn-line" href="{shutaf_wa(code)}" '
             f'target="_blank" rel="noopener" data-shutaf-wa="{code}">{g["btn"]}</a></div>')
+    if p.startswith("/kelim/shiduchim/"):  # שם המתנה לשותף כבר בבלוק של kesher_band
+        gift = ""
     return (f'<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">{t["h"]}</h2>'
             f'<p>{t["p1"]}</p><p>{t["p2"]}</p><div class="founder-btns">{praise}{ask}</div>'
             f'<p class="founder-note">{t["note"]}</p>{gift}</section>')
@@ -1699,7 +1718,7 @@ for path in sorted(SRC.rglob("*.html")):
             "shipurim": shipurim_line(meta.get("tool", "")),
             "chesed": "" if meta.get("guest") else news_bar(url_path) + chesed_band(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw)),
             "kurs": "" if meta.get("guest") else kurs_band(url_path, meta),
-            "founder": founder_block(url_path, meta),
+            "founder": kesher_band(url_path, meta) + founder_block(url_path, meta),
             "fb_note": fb_note(meta.get("tool", "")),
             "lead_endpoint": LEAD_ENDPOINT,
             "site_css": "".join(f'<link rel="stylesheet" href="{c}">' for c in site.get("css", [])),
