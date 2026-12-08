@@ -163,6 +163,7 @@
     var text = 'הצטרפתי ל"קשר לחיים" – שידוכים למי שבאמת רוצה להתחתן, בחינם ובמתנות. מכירים אותי, אז אולי גם לכם מתאים? ' + invite;
     $('sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
     $('sh-help').href = HELP_WA;
+    if ($('sh-sheli')) $('sh-sheli').href = '/kelim/shiduchim/sheli/?c=' + j.code;
     $('sh-copy').onclick = function () { copy(text, this, 'הועתק ✓'); used('invite_copy'); ev('share_click'); };
     $('sh-copyme').onclick = function () { copy(personal, this, 'הקישור האישי הועתק ✓'); };
     $('sh-wa').onclick = function () { used('invite_wa'); ev('share_click'); };
@@ -181,6 +182,11 @@
         .catch(function () { $('sh-state').textContent = 'לא הצלחנו לעדכן כרגע. נסו שוב.'; });
       if (e.target.closest('#sh-leave') && window.confirm('להסיר אתכם מרשימת הפתיחה? הפרטים יימחקו.')) {
         api('/leave', { t: t }).then(function (j) { if (j.ok) { set('sh-me', ''); me.hidden = true; if (form) { form.hidden = false; form.reset(); say($('sh-join-msg'), 'הפרטים נמחקו. תמיד אפשר לחזור.'); } counter(); } }).catch(function () {});
+      }
+      // "התארסתי": סימון בלבד, לא נשלחת שום הודעה
+      if (e.target.closest('#sh-engaged') && window.confirm('מזל טוב! לסמן שהתארסתם?')) {
+        api('/status', { t: t, status: 'engaged' }).then(function (j) { if (j.ok) { render(j, t); $('sh-state').textContent = 'מזל טוב!! 🎉 שתזכו לבנות בית נאמן בישראל.'; used('engaged'); ev('engaged', true); } })
+          .catch(function () { $('sh-state').textContent = 'לא הצלחנו לעדכן כרגע. נסו שוב.'; });
       }
       if (e.target.closest('#sh-print30')) {
         document.body.appendChild($('sh-30'));

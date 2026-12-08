@@ -99,4 +99,35 @@ for (let i = 0; i < 9; i++) add(i, 'm', 27, 'מרכז', '');
 for (let i = 9; i < 11; i++) add(i, 'f', 27, 'מרכז', '');
 const g2 = (await call('/netunim'))[1].gender;
 assert.deepEqual(g2, { m: '<5', f: '<5' });
+// הדף האישי, מתנה על 3, claim פעם אחת, התארסתי
+db.exec('DELETE FROM waitlist; DELETE FROM mailq');
+const posted = [];
+globalThis.fetch = async (u, o) => { posted.push([String(u), o.body.get('מקור'), o.body.get('nonce')]); return new Response('ok'); };
+const boss = (await call('/join', { ...base, email: 'boss@example.com' }, '11.0.0.1'))[1];
+assert.deepEqual(await call('/sheli', { c: boss.code }), [200, { ok: true, joined: 0, first: false }]);
+assert.equal((await call('/sheli', { c: 'nope123' }))[0], 404);
+assert.equal((await call('/sheli', {}))[0], 404);
+for (const i of [1, 2]) await call('/join', { ...base, email: `r${i}@example.com`, ref: boss.code }, `11.0.1.${i}`);
+assert.equal(posted.length, 0);
+const r3 = (await call('/join', { ...base, email: 'r3@example.com', ref: boss.code }, '11.0.1.3'))[1];
+assert.equal(posted.length, 1); assert.equal(posted[0][1], 'קשר לחיים: דואר'); assert.ok(posted[0][2].length >= 16);
+const mine3 = (await call('/sheli', { c: boss.code }))[1];
+assert.deepEqual(mine3, { ok: true, joined: 3, first: true });
+const cl = (await call('/claim', { nonce: posted[0][2] }, '9.9.9.9', ''))[1];
+assert.deepEqual(cl, { ok: true, email: 'boss@example.com', code: boss.code, token: boss.token, kind: 'gift', n: 3, total: 4 });
+assert.equal((await call('/claim', { nonce: posted[0][2] }))[0], 404);
+assert.equal((await call('/claim', { nonce: 'x'.repeat(32) }))[0], 404);
+// מי שיצא וחזר לא מקבל את אותה מתנה פעמיים
+await call('/leave', { t: r3.token });
+await call('/join', { ...base, email: 'r4@example.com', ref: boss.code }, '11.0.1.4');
+assert.equal(posted.length, 1);
+// כשל בצינור המיילים לא מפיל הרשמה
+globalThis.fetch = async () => { throw new Error('down'); };
+for (const i of [5, 6, 7]) assert.equal((await call('/join', { ...base, email: `r${i}@example.com`, ref: boss.code }, `11.0.1.${i}`))[0], 200);
+assert.equal((await call('/status', { t: boss.token, status: 'engaged' }))[1].status, 'taken');
+assert.ok(db.prepare("SELECT engaged FROM waitlist WHERE email='boss@example.com'").get().engaged);
+assert.equal((await call('/status', { t: boss.token, status: 'free' }))[1].status, 'free');
+assert.equal(db.prepare("SELECT engaged FROM waitlist WHERE email='boss@example.com'").get().engaged, '');
+await call('/leave', { t: boss.token });
+assert.equal(db.prepare('SELECT COUNT(*) AS n FROM mailq').get().n, 0);
 console.log('כל הבדיקות עברו');

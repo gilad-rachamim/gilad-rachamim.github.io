@@ -137,6 +137,38 @@ test('הצטרפות: גרסת גבר, בלי קוד (כבר ברשימה) – �
   assert.strictEqual(t.ctx.doPost({ parameter: { 'email': 'bad', 'מקור': KS } }).getContent(), 'missing');
 });
 
+test('קשר לחיים: דואר – claim לפי nonce, המייל החד-פעמי ומייל המתנה, בלי שמירת טוקן', () => {
+  const t = load(); t.at(day(8));
+  const asked = []; let code = 200, kind = 'once';
+  t.ctx.UrlFetchApp = { fetch: (u, o) => { if (!/\/claim$/.test(u)) throw new Error('blocked'); asked.push(JSON.parse(o.payload).nonce);
+    return { getResponseCode: () => code, getContentText: () => JSON.stringify({ email: 'q@x.test', code: 'abc2345', token: 'TOKENsecret12345', kind, n: kind === 'gift' ? 3 : 0, total: 19 }) }; } };
+  const post = (nonce) => t.ctx.doPost({ parameter: { 'מקור': 'קשר לחיים: דואר', nonce } }).getContent();
+  assert.strictEqual(post('short'), 'missing'); assert.strictEqual(asked.length, 0);
+  assert.strictEqual(post('a'.repeat(32)), 'sent');
+  const m = t.sent()[0];
+  assert.strictEqual(m.subject, 'אנחנו כבר 19, ואני צריך אתכם 💚');
+  assert.strictEqual(m.to, 'q@x.test');
+  ['https://hakelim.com/kelim/shiduchim/?h=abc2345&utm_source=whatsapp&utm_medium=nirshamim',
+    'https://hakelim.com/kelim/shiduchim/sheli/?c=abc2345&utm_source=mail&utm_medium=once&utm_campaign=kesher_once',
+    'https://hakelim.com/kelim/shiduchim/#me=TOKENsecret12345', '"בפנים"', 'כבר 19 נרשמים'].forEach((s) => assert(m.htmlBody.includes(s), s));
+  kind = 'gift'; assert.strictEqual(post('b'.repeat(32)), 'sent');
+  assert.strictEqual(t.sent()[1].subject, 'מגיעה לך מתנה שווה 🎁');
+  assert(t.sent()[1].htmlBody.includes('#me=TOKENsecret12345'));
+  code = 404; assert.strictEqual(post('c'.repeat(32)), 'gone'); assert.strictEqual(t.sent().length, 2);
+  assert(!JSON.stringify(t.world.sheets).includes('TOKENsecret'), 'token not stored');
+});
+
+test('שורת "קשר לחיים" במיילים היומיים של שאר הלידים, ולא ב-sheelot 1-4', () => {
+  const t = load(); const c = t.ctx;
+  ['claude', 'kelim', 'esek', 'roe', 'orchei-din', 'mohel-kurs'].forEach((s) => {
+    for (let i = 1; i <= 14; i++) {
+      const m = c.dailyMail_(s, 'D' + i, 'x'); if (!m) continue;
+      assert.strictEqual(m[1].split('utm_campaign=kesher_' + s + '"').length, 2, s + ' D' + i);
+    }
+  });
+  for (let i = 1; i <= 4; i++) assert(!c.dailyMail_('sheelot', 'D' + i, 'x')[1].includes('utm_campaign=kesher_'), 'sheelot D' + i);
+});
+
 test('תוכן המתנה השנייה זהה בדף ובמייל', () => {
   const fs = require('fs'), path = require('path');
   const js = fs.readFileSync(path.join(__dirname, '..', 'assets', 'matanot-30.js'), 'utf8');

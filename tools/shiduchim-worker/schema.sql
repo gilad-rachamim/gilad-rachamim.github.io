@@ -11,7 +11,18 @@ CREATE TABLE IF NOT EXISTS waitlist (
   created TEXT NOT NULL,
   ip TEXT NOT NULL,
   src TEXT NOT NULL DEFAULT '',
-  shabbat TEXT NOT NULL DEFAULT ''
+  shabbat TEXT NOT NULL DEFAULT '',
+  first_in INTEGER NOT NULL DEFAULT 0,
+  engaged TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS mailq (
+  nonce TEXT PRIMARY KEY,
+  who INTEGER NOT NULL,
+  kind TEXT NOT NULL,
+  n INTEGER NOT NULL DEFAULT 0,
+  claimed TEXT NOT NULL DEFAULT '',
+  created TEXT NOT NULL,
+  UNIQUE (who, kind, n)
 );
 CREATE INDEX IF NOT EXISTS waitlist_ref ON waitlist (ref);
 CREATE INDEX IF NOT EXISTS waitlist_ip ON waitlist (ip, created);
