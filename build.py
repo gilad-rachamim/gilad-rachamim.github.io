@@ -145,6 +145,17 @@ META_PIXEL_ID = "4627297074222937"
 PIXEL = "" if not META_PIXEL_ID else f"""<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{META_PIXEL_ID}');fbq('track','PageView');document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*="payhip.com"]');if(a&&window.fbq)fbq('track','InitiateCheckout');}});</script>
 """
 MT_TEST = "<script>try{var mtq=new URLSearchParams(location.search).get('mt_test');if(mtq==='1')localStorage.setItem('mt_notrack','1');if(mtq==='0')localStorage.removeItem('mt_notrack');if(localStorage.getItem('mt_notrack')==='1'){window._mtq=[];window.fbq=window._fbq=function(){window._mtq.push([].slice.call(arguments))};}}catch(e){}</script>"
+# 8.12.2026: דף שמשתמש בספריית @hebcal (רישיון GPL) מקבל קישור לרישיון ולקוד המקור. תחת /assets/ כדי ש-bundle_site יארוז אותו באפליקציות.
+OSS_JS = [f.name for f in (ROOT / "assets").glob("*.js") if "SPDX-License-Identifier: GPL" in f.read_text(encoding="utf-8", errors="ignore")[:200]]
+OSS_LABEL = {"en": "Open-source licenses", "ru": "Лицензии открытого ПО"}
+def oss_notice(html, lang):
+    if "</body>" not in html or not ("vendor/hebcal" in html or any("/assets/" + n in html for n in OSS_JS)):
+        return html
+    tag = ('<p class="oss-lic no-print" style="text-align:center;font-size:.8rem;margin:12px 0">'
+           '<a href="/assets/vendor/hebcal-bundle/LICENSE.txt" style="color:inherit">' + OSS_LABEL.get(lang, "רישיונות קוד פתוח") + '</a></p>')
+    before, after = html.rsplit("</body>", 1)
+    return before + tag + "</body>" + after
+
 def guest_clean(h):
     """מסיר מדף אורח את כל מעטפת האתר; נשאר רק תוכן הדף וסקריפטי הדף עצמו."""
     h = re.sub(r'<a class="skip" href="#main">.*?</a>\s*', "", h, flags=re.S)
@@ -1825,6 +1836,7 @@ for path in sorted(SRC.rglob("*.html")):
         html = dom_counts(html)
     if "<!--KATALOG-" in html:
         html = katalog_fill(html)
+    html = oss_notice(html, meta.get("lang"))
     html = version_assets(html)
     if url_path not in EAGER_POSTERS:
         html = lazy_posters(html)

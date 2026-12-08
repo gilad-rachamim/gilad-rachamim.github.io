@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* Yahrzeit calculator in English (/kodesh/yahrzeit/en/).
    Uses the site's hebcal bundle (window.hebcal): HDate + HebrewCalendar.getYahrzeit, the same rules as the Hebrew page
    (/kodesh/yahrzeit/). Everything runs in the browser; names and dates stay on this device (localStorage). */
