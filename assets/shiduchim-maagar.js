@@ -60,6 +60,8 @@
       form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     openBtn.addEventListener('click', function () { ga('sh_card_open'); open(); });
+    var yes = $('ma-yes');
+    if (yes) yes.addEventListener('click', function (e) { e.preventDefault(); ga('sh_card_yes'); open(); $('maagar').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('ma-tojoin').addEventListener('click', function () { set('sh-back', 'kartis'); });
     if (lf) lf.addEventListener('submit', function () { set('sh-back', 'kartis'); });
 
@@ -88,7 +90,6 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = form.elements, m = mode(), t = get('sh-me'), btn = form.querySelector('[type="submit"]');
-      if (!f.publish.checked || !f.declare.checked || (m !== 'none' && !f.photoOk.checked)) { say(msg, ERR.consent, true); return; }
       btn.disabled = true; say(msg, 'מעלה את הכרטיס…');
       var fail = function (text) { btn.disabled = false; say(msg, text, true); };
       var ready = m === 'none' ? Promise.resolve('') : shrink(get('sh-photo'));
@@ -125,7 +126,12 @@
   if (mine) (function () {
     var msg = $('mc-msg'), t = get('sh-me');
     function out() { mine.hidden = true; $('mc-none').hidden = true; $('mc-login').hidden = false; say(msg, ''); }
-    function empty() { mine.hidden = true; $('mc-none').hidden = false; say(msg, ''); }
+    function empty() {
+      mine.hidden = true; $('mc-none').hidden = false; say(msg, '');
+      var k = {}; try { k = JSON.parse(get('sh-kartis') || 'null') || {}; } catch (e) {}
+      if (Object.keys(k).some(function (x) { return x !== 'theme' && k[x]; }))
+        $('mc-none').innerHTML = '<b>הכרטיס שלך מוכן בטלפון הזה ✓ נשאר רק "כן".</b><div class="sh-row" style="margin-top:.6rem"><a class="sh-big" href="/kelim/shiduchim/kartis/#maagar">כן, להעלות אותו</a></div>';
+    }
     function show(j) {
       say(msg, '');
       mine.hidden = false;
