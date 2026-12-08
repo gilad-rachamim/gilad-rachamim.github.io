@@ -404,6 +404,8 @@ const expire = (env) => env.DB.prepare("UPDATE proposals SET state = 'expired', 
 function relation(p, me) {
   if (!p) return '';
   if (p.state === 'open') return 'open';
+  // סירוב: אצל השולח ממשיך להיראות "נשלח" עד מועד התפוגה, כדי שגם התזמון לא יגלה שסירבו
+  if (p.state === 'expired' && p.by === me && p.created >= ago(EXPIRE_DAYS)) return 'sent';
   if (p.state !== 'sent') return 'done';
   return (p.lo === me ? p.lo_ok : p.hi_ok) ? 'sent' : 'incoming';
 }
@@ -475,7 +477,9 @@ async function propose(req, env, d, me, ctx) {
   if (!r || r.status !== 'free') return json(req, { error: 'notfound' }, 404);
   const old = await pairOf(env, me.id, id);
   if (old) return json(req, { error: relation(old, me.id) === 'incoming' ? 'incoming' : 'exists' }, 409);
-  const pending = await env.DB.prepare("SELECT COUNT(*) AS n FROM proposals WHERE state = 'sent' AND by = ?").bind(me.id).first();
+  // גם הצעה שסורבה נספרת עד מועד התפוגה (כמו שהיא נראית לשולח)
+  const pending = await env.DB.prepare("SELECT COUNT(*) AS n FROM proposals WHERE by = ? AND (state = 'sent' OR (state = 'expired' AND created >= ?))")
+    .bind(me.id, ago(EXPIRE_DAYS)).first();
   if (pending.n >= PENDING_MAX) return json(req, { error: 'pending-limit' }, 429);
   if (await talks(env, me.id) >= TALKS_MAX) return json(req, { error: 'talks-limit' }, 429);
   if (!(await take(env, me.id, 'propose', day(), PROPOSE_PER_DAY))) return json(req, { error: 'limit' }, 429);
@@ -509,7 +513,8 @@ async function answer(req, env, d, me, ctx) {
   const r = await target(env, me, other);
   if (!r || r.status !== 'free') return json(req, { error: 'paused' }, 409);
   if (await talks(env, me.id) >= TALKS_MAX) return json(req, { error: 'talks-limit' }, 429);
-  if (await talks(env, other) >= TALKS_MAX) return json(req, { error: 'busy' }, 409);
+  // אותה תשובה כמו "תפוס/ה": לא מגלים כמה שיחות פתוחות יש לצד השני
+  if (await talks(env, other) >= TALKS_MAX) return json(req, { error: 'paused' }, 409);
   const u = await env.DB.prepare("UPDATE proposals SET lo_ok = 1, hi_ok = 1, state = 'open', answered = ? WHERE id = ? AND state = 'sent' RETURNING id").bind(now, p.id).first();
   if (!u) return json(req, { error: 'notfound' }, 404);
   await serviceMail(env, ctx, other, 'match', p.id);
@@ -545,23 +550,28 @@ async function close(req, env, d, me) {
   if (!me.mail_ok) return json(req, { error: 'mail' }, 403);
   const p = await myProposal(env, me, d.id);
   if (!p) return json(req, { error: 'notfound' }, 404);
-  await env.DB.prepare("UPDATE proposals SET state = CASE WHEN ?1 THEN 'expired' ELSE 'closed' END, closed = ?2 WHERE id = ?3 AND state IN ('sent','open')")
-    .bind(relation(p, me.id) === 'incoming' ? 1 : 0, new Date().toISOString(), p.id).run();
+  // גם ביטול של הצעה שסורבה (ונראית לשולח "נשלח") נסגר כרגיל
+  await env.DB.prepare("UPDATE proposals SET state = CASE WHEN ?1 THEN 'expired' ELSE 'closed' END, closed = ?2 WHERE id = ?3 AND (state IN ('sent','open') OR (state = 'expired' AND by = ?4))")
+    .bind(relation(p, me.id) === 'incoming' ? 1 : 0, new Date().toISOString(), p.id, me.id).run();
   return json(req, { ok: true });
 }
 
 // צד שאפשר לדווח עליו או לחסום: מין שני, עם כרטיס
-const other = (env, me, id) => env.DB.prepare('SELECT c.who, c.live FROM cards c JOIN waitlist w ON w.id = c.who WHERE c.who = ? AND w.gender != ?').bind(id, me.gender).first();
+const other = (env, me, id) => env.DB.prepare('SELECT c.who FROM cards c JOIN waitlist w ON w.id = c.who WHERE c.who = ? AND w.gender != ?').bind(id, me.gender).first();
+
+const reportable = (env, me, id) => env.DB.prepare(`SELECT 1 AS x FROM cards c JOIN waitlist w ON w.id = c.who WHERE c.who = ?1 AND c.live != '' AND c.state != 'hidden'
+  AND w.status = 'free' AND NOT EXISTS (SELECT 1 FROM blocks b WHERE b.who = ?1 AND b.whom = ?2)`).bind(id, me.id).first();
 
 async function report(req, env, d, me, ctx) {
   const v = await viewer(env, me);
   if (!v.member) return json(req, { error: v.state }, 403);
   const id = Number(d.id) || 0;
   if (!REASONS.includes(d.reason)) return json(req, { error: 'reason' }, 400);
-  const r = await other(env, me, id);
-  if (!r || !(r.live || await pairOf(env, me.id, id))) return json(req, { error: 'notfound' }, 404);
   if (await env.DB.prepare("SELECT 1 AS x FROM reports WHERE who = ? AND about = ? AND state = 'new'").bind(me.id, id).first()) return json(req, { ok: true });
   if (!(await take(env, me.id, 'report', day(), REPORT_PER_DAY))) return json(req, { error: 'limit' }, 429);
+  // מדווחים רק על מי שהיה אפשר לראות (גם אחרי שחסמתי) או שיש בינינו הצעה. אחרת אותה תשובה ובלי רישום,
+  // כדי שלא יגלו מזהים ולא יסתירו כרטיסים לפי ניחוש
+  if (!(await other(env, me, id) && (await pairOf(env, me.id, id) || await reportable(env, me, id)))) return json(req, { ok: true });
   await env.DB.prepare('INSERT INTO reports (who, about, reason, text, created) VALUES (?,?,?,?,?)').bind(me.id, id, d.reason, text(d.text, 300), new Date().toISOString()).run();
   const n = await env.DB.prepare("SELECT COUNT(DISTINCT who) AS n FROM reports WHERE about = ? AND state = 'new' AND who != 0").bind(id).first();
   if (n.n >= HIDE_AT) await env.DB.prepare("UPDATE cards SET state = 'hidden' WHERE who = ?").bind(id).run();
@@ -612,13 +622,14 @@ async function counts(env) {
 }
 
 async function adminQueue(req, env) {
-  const rows = (await env.DB.prepare(`SELECT c.who, c.data, c.photo_mode, c.suggest_ok, c.submitted, c.live != '' AS has_live, w.email, w.age AS reg_age FROM cards c
+  const rows = (await env.DB.prepare(`SELECT c.who, c.data, c.photo_mode, c.suggest_ok, c.submitted, c.live != '' AS has_live, w.email, w.age AS reg_age,
+    (SELECT COUNT(*) FROM reports r WHERE r.about = c.who AND r.state = 'new') AS reports FROM cards c
     JOIN waitlist w ON w.id = c.who WHERE c.state = 'pending' ORDER BY c.submitted LIMIT ${PAGE} OFFSET ?`).bind(pageOf(req) * PAGE).all()).results || [];
   const cards = [];
   for (const r of rows) {
     const card = JSON.parse(r.data);
     cards.push({ who: r.who, card, photoMode: r.photo_mode, suggest: !!r.suggest_ok, submitted: r.submitted, email: r.email, regAge: r.reg_age,
-      edit: !!r.has_live, phone: hasPhone(card), photo: await photoUrl(env, r.who) });
+      edit: !!r.has_live, reports: r.reports, phone: hasPhone(card), photo: await photoUrl(env, r.who) });
   }
   return json(req, { ok: true, cards, counts: await counts(env) });
 }
