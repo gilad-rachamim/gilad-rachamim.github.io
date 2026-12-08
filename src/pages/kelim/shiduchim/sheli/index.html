@@ -26,7 +26,7 @@
     <p class="sh-msg" id="mc-nophoto" hidden>הכרטיס במאגר בלי תמונה.</p>
     <div class="sh-row"><a class="sh-big" href="/kelim/shiduchim/kartis/#maagar">לערוך ולהעלות מחדש</a><button type="button" class="sh-link" id="mc-del">למחוק את הכרטיס מהמאגר</button></div>
   </div>
-  <div id="mc-out" hidden>
+  <div id="mc-login" hidden>
     <div class="sh-note"><b>כדי לראות את הכרטיס צריך להיכנס.</b> עוד לא ברשימה? <a class="gold" href="/kelim/shiduchim/#join">מצטרפים כאן בחינם</a>.</div>
     <form class="k-form" id="ma-login" novalidate>
       <label class="sh-f">כבר נרשמתם ופתחתם ממכשיר אחר? נשלח קישור כניסה<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="המייל שאיתו נרשמתם"></label>
@@ -35,6 +35,8 @@
     </form>
   </div>
 </section>
+
+<script>try{if(!localStorage.getItem('sh-me'))document.getElementById('mc-login').hidden=false}catch(e){}</script>
 
 <section class="k-sec" aria-live="polite">
   <p class="sh-msg" id="sl-msg" role="status">טוען…</p>
@@ -46,6 +48,8 @@
     <div class="sh-gifts" id="sl-gifts"></div>
   </div>
 </section>
+
+<script>try{if(!localStorage.getItem('sh-sheli')&&!localStorage.getItem('sh-code')){document.getElementById('sl-msg').textContent='';document.getElementById('sl-none').hidden=false}}catch(e){}</script>
 
 <section class="k-sec" id="sl-share" aria-labelledby="sl-share-h" hidden>
   <h2 id="sl-share-h">הקישור האישי שלך</h2>
