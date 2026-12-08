@@ -154,7 +154,7 @@ function unsubscribe_(token) {
 }
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · reply-all · reply-gift · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup · daily-series · origin-block · follow');
+  if (p.ping) return txt('alive ' + new Date() + ' · api-pace · reply-all · reply-gift · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup · daily-series · origin-block · follow');
   if (p.run === 'nurture') return txt(runNurtureNow_(p.key));
   if (p.u) {
     if (unsubscribe_(p.u)) return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
@@ -1921,11 +1921,36 @@ function adLabel_(m) {
   if (SALES_LINK.test(String(m.htmlBody)) && String(m.subject).indexOf('פרסומת') < 0) m.subject = 'פרסומת: ' + m.subject;
   return m;
 }
+// Gmail API מגביל גם לדקה (כ-60 מיילים). שולחים בהפרשים, ובחסימת קצב ממתינים ומנסים שוב במקום לוותר (8.12.2026)
+var API_GAP_MS = 1300;     // כ-46 בדקה, עם מרווח לקריאות אחרות
+var API_RETRY_MS = 30000;
+var API_LAST = 0;
+function gmailApiPaced_(m) {
+  for (var t = 0; ; t++) {
+    var wait = API_LAST + API_GAP_MS - Date.now();
+    if (wait > 0) Utilities.sleep(wait);
+    API_LAST = Date.now();
+    try { return gmailApiSend_(m); }
+    catch (e) {
+      if (t >= 2 || elapsed_() > SEND_STOP_MS - API_RETRY_MS || !/per minute|rate.?limit/i.test(String(e))) throw e;
+      log('Gmail API: חסימת קצב, ממתינים ' + (API_RETRY_MS / 1000) + " שנ'");
+      Utilities.sleep(API_RETRY_MS);
+    }
+  }
+}
+// במייל מכירה אין שורת "מיזם חסד... בלי פרסומות" בחתימה: היא סותרת את הכותרת "פרסומת"
+function salesFooter_(m) {
+  if (!SALES_LINK.test(String(m.htmlBody))) return m;
+  m.htmlBody = String(m.htmlBody).split(' · ' + CHESED).join('');
+  if (m.body) m.body = String(m.body).split(' · ' + CHESED).join('');
+  return m;
+}
 function deliver_(m) {
   adLabel_(m);
+  salesFooter_(m);
   if (NOW_API) { gmailApiSend_(m); return; }               // מייל מיידי: לא נספר בימי החימום של הסדרות
   if (useGmailApi_()) {
-    try { gmailApiSend_(m); countApiDay_(); return; }
+    try { gmailApiPaced_(m); countApiDay_(); return; }
     catch (eG) {
       if (/invalid (to|recipient)/i.test(String(eG))) throw eG;   // כתובת פסולה: רק השורה הזו נכשלת
       GMAIL_FAILED = true;
