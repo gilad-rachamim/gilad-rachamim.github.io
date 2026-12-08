@@ -45,6 +45,7 @@ function doPost(e) {
     if (p.u && p['List-Unsubscribe'] === 'One-Click') { unsubscribe_(p.u); return txt('ok'); }
     if (p._honey) return txt('ok');                       // בוט
     if (p._bk) return txt(bakashaMail(p));                // בקשות כלים: מייל אישור / "הכלי מוכן"
+    if (clean(p['מקור']) === KESHER_MAIL_SRC) return txt(kesherMail_(p));   // "קשר לחיים": מתנה על 3 ומייל חד-פעמי, לפי nonce מהשרת
     if (clean(p['מקור']) === KESHER_SRC) return txt(kesherJoin_(p));   // הצטרפות ל"קשר לחיים" מדף המתנה: המתנה השנייה במייל
     var name = clean(p['שם']), phone = normPhone(p['טלפון']), email = clean(p['email']).toLowerCase();
     // הצעה לשיפור כלי ("כלים: שיפור ·"): מותר גם בלי שם ובלי פרטי קשר
@@ -993,7 +994,13 @@ function dailyMail_(slug, step, name, joined, ask, invite) {
   else if (it[0] === 'ask') m = askMail_(slug, step);
   else m = newMail_(slug, step);
   if (!m) return null;
-  return [m[0], m[1] + courseBlock_(slug, step) + (ask ? REPLY_ASK : '') + (it[0] === 'ask' ? '' : waBlock_(slug, step, name)) + originBlock_(slug, it[0] === 'story'), m[2] || ''];
+  return [m[0], m[1] + courseBlock_(slug, step) + (ask ? REPLY_ASK : '') + (it[0] === 'ask' ? '' : waBlock_(slug, step, name)) + kesherLine_(slug) + originBlock_(slug, it[0] === 'story'), m[2] || ''];
+}
+// 8.12.2026 (אישור גילעד): שורה אחת על "קשר לחיים" בתחתית המיילים היומיים. לא בפרשה ולא במיילים מיידיים או חד-פעמיים
+function kesherLine_(slug) {
+  if (!/^(claude|kelim|esek|roe|orchei-din|mohel-kurs)$/.test(slug)) return '';
+  return '<div style="margin-top:16px;font-size:15px">💍 מכירים רווק או רווקה? <a href="' + CFG.SITE + '/kelim/shiduchim/?utm_source=mail&utm_medium=series&utm_campaign=kesher_' + slug +
+    '" style="color:#1a5fb4;font-weight:bold">קשר לחיים – שידוכים בחינם</a></div>';
 }
 // 7.12.2026: הצעת הקורס במייל 2 ו-3 ללידי Claude והכלים (שעות ותדירות לא משתנות)
 function courseBlock_(slug, step) {
@@ -1176,6 +1183,42 @@ function kesherJoin_(p) {
   if (note) sh.getRange(sh.getLastRow(), C['הערות'] + 1).setValue(addNote_(row[C['הערות']], note));
   try { push('💛 הצטרפות לקשר לחיים מדף המתנה', (name || 'ללא שם') + (tok ? '' : ' (כבר היה/תה ברשימה)')); } catch (eP) {}
   return 'ok';
+}
+// ---------- "קשר לחיים: דואר" (8.12.2026): מתנה על כל 3 מצטרפים, ומייל חד-פעמי לרשימה (אישור גילעד 7.12) ----------
+// מגיע רק nonce. הכתובת נמשכת מהשרת (/claim, פעם אחת), כך שאי אפשר לשלוח מכאן לכתובת שרירותית. הטוקן לא נשמר ולא נרשם ביומן.
+var KESHER_MAIL_SRC = 'קשר לחיים: דואר';
+var KESHER_API = 'https://shiduchim.gilad4049.workers.dev';
+function kesherMailBody_(j) {
+  var home = CFG.SITE + '/kelim/shiduchim/', BR = '<br><br>';
+  var invite = home + '?h=' + j.code + '&utm_source=whatsapp&utm_medium=nirshamim';
+  var sheli = home + 'sheli/?c=' + j.code + '&utm_source=mail&utm_medium=' + (j.kind === 'once' ? 'once' : 'gift') + '&utm_campaign=kesher_' + j.kind;
+  var a = function (url) { return '<a href="' + url + '" style="color:#1a5fb4;font-weight:bold;word-break:break-all">' + url + '</a>'; };
+  var out = '<div style="margin-top:22px;font-size:13px;color:#888">לא רוצים מיילים? להסרה מהרשימה: <a href="' + home + '#me=' + j.token + '" style="color:#888">' + home + '#me=' + j.token + '</a></div>';
+  if (j.kind === 'gift') return ['מגיעה לך מתנה שווה 🎁', 'שלום,' + BR + 'איזה כיף: ' + Number(j.n) + ' כבר הצטרפו ל"קשר לחיים" בזכותך. מגיעה לך מתנה שווה, והיא מחכה בדף האישי שלך:<br>' +
+    gBtn(sheli, 'לפתוח את המתנה') + BR + 'ועוד דבר: מעכשיו את/ה בין הראשונים להיכנס כשהמאגר נפתח.' + BR + 'תודה מכל הלב,<br>גילעד' + out];
+  var total = Number(j.total);
+  return ['אנחנו כבר ' + total + ', ואני צריך אתכם 💚', 'שלום,' + BR +
+    '"קשר לחיים" כבר ' + total + ' נרשמים. אני אדם אחד שמחזיק את זה לבד, וזו רק ההתחלה של המאגר. כל חבר או חברה שתצרפו מקרבים את הפתיחה ואולי גם חתונה.' + BR +
+    'זה הקישור האישי שלך:<br>' + a(invite) + BR +
+    'בדף האישי שלך רואים כמה הצטרפו בזכותך:<br>' + a(sheli) + BR +
+    '- על כל 3 שהצטרפו דרכך מחכה לך מתנה שווה.<br>- מי שצירף 3 נכנס ראשון כשהמאגר נפתח.<br>- אם מישהו שהצטרף דרכך יתארס, נעדכן אותך. זו שותפות בזכות של בית בישראל.' + BR +
+    'רוצים לשתף בסטטוס? יש כאן תמונה וסרטון מוכנים:<br>' + a(sheli + '#status') + BR +
+    'אשמח שתענו לי במילה אחת: "בפנים".' + BR + 'גילעד' + out];
+}
+function kesherMail_(p) {
+  var nonce = String(p.nonce || '');
+  if (!/^[A-Za-z0-9]{16,40}$/.test(nonce)) return 'missing';
+  if (!underDailyCap()) return 'cap';                       // לפני claim: ה-nonce נשאר לשליחה מאוחרת
+  var j;
+  try {
+    var r = UrlFetchApp.fetch(KESHER_API + '/claim', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ nonce: nonce }), muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return 'gone';
+    j = JSON.parse(r.getContentText());
+  } catch (eC) { log('קשר לחיים: claim נכשל: ' + eC); return 'error'; }
+  var m = kesherMailBody_(j);
+  try { giftSend(j.email, m[0], wrapGift(m[1], '', SHEELOT_SLUG), SHEELOT_SLUG, bridgeOn_() ? SENDER_FROM : ''); }
+  catch (eM) { log('קשר לחיים: מייל ' + j.kind + ' נכשל: ' + eM); return 'fail'; }
+  return 'sent';
 }
 // הסדרה היומית: אוספים מי שמגיע לו מייל, ממיינים (D1 לחדשים קודם, אחר כך מי שחיכה הכי הרבה), ושולחים עד התקרה
 function giftSeries_(dryRun) {

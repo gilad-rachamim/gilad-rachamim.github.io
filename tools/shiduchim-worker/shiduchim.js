@@ -55,7 +55,52 @@ async function recent(env, table, ip) {
   return r ? r.n : 0;
 }
 
-async function join(req, env, d) {
+// הכתובת של צינור המיילים (Apps Script). נשלח אליה רק nonce חד-פעמי; את המייל עצמו היא מושכת מ-/claim
+const MAILER = 'https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec';
+const GIFT_EVERY = 3;
+
+async function referrals(env, code) {
+  const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist WHERE ref = ?').bind(code).first();
+  return r.n;
+}
+
+// מתנה על כל 3 שהצטרפו דרך אותו קוד. כשל כאן לא מפיל את ההרשמה
+async function gift(env, ctx, ref) {
+  try {
+    const n = await referrals(env, ref);
+    if (!n || n % GIFT_EVERY) return;
+    const who = await env.DB.prepare('SELECT id FROM waitlist WHERE code = ?').bind(ref).first();
+    await env.DB.prepare('UPDATE waitlist SET first_in = 1 WHERE id = ?').bind(who.id).run();
+    await env.DB.prepare("INSERT OR IGNORE INTO mailq (nonce, who, kind, n, created) VALUES (?,?,'gift',?,?)")
+      .bind(rand(32), who.id, n, new Date().toISOString()).run();
+    const q = await env.DB.prepare("SELECT nonce FROM mailq WHERE who = ? AND kind = 'gift' AND n = ? AND claimed = ''").bind(who.id, n).first();
+    if (!q) return;
+    const send = fetch(env.MAILER || MAILER, { method: 'POST', body: new URLSearchParams({ 'מקור': 'קשר לחיים: דואר', nonce: q.nonce }) }).catch(() => {});
+    if (ctx && ctx.waitUntil) ctx.waitUntil(send); else await send;
+  } catch (e) {}
+}
+
+// הדף האישי: מספרים בלבד. שום פרט על בעל הקוד או על המצטרפים
+async function sheli(req, env, d) {
+  const code = clip(d.c, 12);
+  const me = code && await env.DB.prepare('SELECT first_in FROM waitlist WHERE code = ?').bind(code).first();
+  if (!me) return json(req, { error: 'code' }, 404);
+  return json(req, { ok: true, joined: await referrals(env, code), first: !!me.first_in });
+}
+
+// פעם אחת לכל nonce: רק מי שמחזיק nonce שנוצר בשרת מקבל כתובת לשליחה
+async function claim(req, env, d) {
+  const nonce = clip(d.nonce, 40);
+  const q = nonce.length >= 16 && await env.DB.prepare("UPDATE mailq SET claimed = ? WHERE nonce = ? AND claimed = '' RETURNING who, kind, n")
+    .bind(new Date().toISOString(), nonce).first();
+  if (!q) return json(req, { error: 'nonce' }, 404);
+  const w = await env.DB.prepare('SELECT email, code, token FROM waitlist WHERE id = ?').bind(q.who).first();
+  if (!w) return json(req, { error: 'gone' }, 404);
+  const t = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist').first();
+  return json(req, { ok: true, email: w.email, code: w.code, token: w.token, kind: q.kind, n: q.n, total: t.n });
+}
+
+async function join(req, env, d, ctx) {
   const email = clip(d.email, 120).toLowerCase();
   const age = Number(d.age);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(req, { error: 'email' }, 400);
@@ -75,6 +120,7 @@ async function join(req, env, d) {
     .bind(email, d.gender, age, d.area, code, token, ref, d.status === 'taken' ? 'taken' : 'free', new Date().toISOString(), ip, cleanSrc(d.src), shabbat).run();
   await addEvent(env, 'join', cleanSrc(d.src), '');
   if (ref) await addEvent(env, 'invite_join', cleanSrc(d.src), '');
+  if (ref) await gift(env, ctx, ref);
   return json(req, { ok: true, code, token });
 }
 
@@ -165,7 +211,7 @@ async function stats(req, env) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
     try {
@@ -180,20 +226,25 @@ export default {
       const o = req.headers.get('Origin');
       if (o && cors(req)['Access-Control-Allow-Origin'] !== o) return json(req, { error: 'origin' }, 403);
       const d = await body(req);
-      if (path === '/join') return join(req, env, d);
+      if (path === '/join') return join(req, env, d, ctx);
+      if (path === '/sheli') return sheli(req, env, d);
+      if (path === '/claim') return claim(req, env, d);
       if (path === '/hakdasha') return hakdasha(req, env, d);
       if (path === '/ev') return ev(req, env, d);
       if (path === '/me' || path === '/status' || path === '/leave') {
         const me = await byToken(env, d.t);
         if (!me) return json(req, { error: 'token' }, 404);
         if (path === '/leave') {
+          await env.DB.prepare('DELETE FROM mailq WHERE who = ?').bind(me.id).run();
           await env.DB.prepare('DELETE FROM waitlist WHERE id = ?').bind(me.id).run();
           return json(req, { ok: true });
         }
         if (path === '/status') {
-          if (d.status !== 'free' && d.status !== 'taken') return json(req, { error: 'status' }, 400);
-          await env.DB.prepare('UPDATE waitlist SET status = ? WHERE id = ?').bind(d.status, me.id).run();
-          me.status = d.status;
+          if (!['free', 'taken', 'engaged'].includes(d.status)) return json(req, { error: 'status' }, 400);
+          // "התארסתי": סימון בלבד (תאריך + תפוס). לא שולחים שום הודעה
+          const st = d.status === 'free' ? 'free' : 'taken';
+          await env.DB.prepare('UPDATE waitlist SET status = ?, engaged = ? WHERE id = ?').bind(st, d.status === 'engaged' ? day() : '', me.id).run();
+          me.status = st;
         }
         const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist WHERE ref = ?').bind(me.code).first();
         return json(req, { ok: true, code: me.code, status: me.status, gender: me.gender, referrals: r.n });
