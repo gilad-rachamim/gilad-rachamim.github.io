@@ -67,6 +67,7 @@ V = [
     ("1inP4eRUmnY", "reel2-yaniv_dec", "study", ["/kelim/chashiva/yaniv/"], []),
     ("ub9x5FKyL2w", "biyutz-madrich-ofki", "money", ["/kelim/herayon/biyutz/"], []),
     ("S1deZqIgK9c", "shemot-banim-madrich-ofki", "money", ["/kelim/shemot/banim/"], []),
+    ("iH0KGHz7Hxk", "ani-lo-robot-madrich-ofki", "computer", ["/kelim/negishut/ani-lo-robot/"], []),
     ("y5t6Disuorw", "promo-robot-tt", "computer", ["/kelim/negishut/ani-lo-robot/"], []),
     # קורס תקשורת מקרבת (6.12.2026): שורט לכל דף שיעור
     ("svC94mi-Joc", "horut-01", "horut", ["/kelim/horut/"], []),
@@ -89,6 +90,7 @@ V = [
     ("QVmgX9o7jVI", "30-sheelot-short-v3", "kodesh", ["/kelim/matanot/30-sheelot/"], ch((0, "30 שאלות לדייט ראשון"), (6, "כותבים שם ופרט קשר"), (12, "כל השאלות נפתחות על המסך"), (17, "מדפיסים או שומרים כתמונה"))),
     ("7NwT5HQAcsE", "qr-short-v3", "money", ["/esek/qr/"], ch((0, "קוד QR לקישור"), (5, "מדביקים את הקישור"), (11, "כותרת, עיצוב וצבע"), (16, "שומרים או מדפיסים"))),
     ("wL2Mveyg9PU", "gimatria-short-v3", "kodesh", ["/kodesh/gimatria/"], ch((0, "מחשבון גימטריה"), (5, "מקלידים מילה או שם"), (13, "בוחרים שיטת חישוב"), (18, "מעתיקים ורואים מילים תואמות"))),
+    ("REiU40Fu_xc", "hasarat-reka-madrich-ofki", "computer", ["/kelim/machshev/hasarat-reka/"], []),
     ("jcd9juBSNuA", "hasarat-reka-short-v3", "computer", ["/kelim/machshev/hasarat-reka/"], ch((0, "הסרת רקע בלחיצה"), (6, "בוחרים תמונה"), (10, "הרקע נעלם תוך שניות"), (15, "רקע חדש והורדה"))),
     ("UbZcfP3uCjM", "edit-pdf-short-v3", "computer", ["/kelim/machshev/chatima/"], ch((0, "עריכת PDF בחינם"), (6, "בוחרים קובץ PDF"), (9, "ממלאים ומסמנים וי"), (15, "חותמים ושומרים"))),
     # מדריכי רוחב שעלו ב-6.12.2026 ועדיין לא היו משויכים (נדרש כדי שהסנכרון ירוץ)
@@ -150,6 +152,16 @@ V = [
     ("J_NgGg0vGCA", "kaloriot-madrich-ofki", "money", ["/kelim/briut/kaloriot/"], []),
     ("aEWBst2oF94", "skilim-madrich-ofki", "kurs", ["/kelim/claude/skilim/"], []),
     ("ZVLnDBDibIw", "tamlul-en-voice-message", "phone", ["/kelim/tamlul/en/voice-message-to-text/"], ch((0, "Voice message to text"))),
+    # 9.12.2026: מדריכי רוחב לדפי כלים, מנה שנייה
+    ("wlO_Dsxde0o", "hazmana-madrich-ofki", "money", ["/kelim/eruim/hazmana/"], []),
+    ("ja4skUEZEso", "pasport-online-madrich-ofki", "computer", ["/kelim/machshev/pasport-online/"], []),
+    ("FFBoj2vVNU0", "maslul-madrich-ofki", "money", ["/kelim/tiyulim/maslul/"], []),
+    ("DwuW1mij1FI", "tzilumim-madrich-ofki", "computer", ["/kelim/machshev/tzilumim/"], []),
+    ("-X3mjv-Uhy8", "ochel-madrich-ofki", "money", ["/kelim/tiyulim/ochel/"], []),
+    ("Y9nHZy5b3BY", "trufot-madrich-ofki", "money", ["/kelim/briut/trufot/"], []),
+    # שורטים ציבוריים שחסר להם שיוך (נדרש כדי שהסנכרון ירוץ)
+    ("jan-xflGOzE", "mavoch-short-v3", "study", ["/kelim/hadpasa/mavoch/"], []),
+    ("qBGFCDnnIxs", "kaloriot-short-v3", "money", ["/kelim/briut/kaloriot/"], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
