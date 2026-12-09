@@ -1,0 +1,31 @@
+/* סיפורים לפני השינה: הסיפור, סרגל ההקראה, מצב לילה ורשימות */
+.st-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;margin:0 0 1rem}
+.st-bar .btn{padding:.55rem .9rem;font-size:.95rem;cursor:pointer}
+.st-bar [aria-pressed="true"]{outline:2px solid var(--gold)}
+.st-timer{display:flex;gap:.4rem;align-items:center;color:var(--body);font-size:.95rem}
+.st-timer select{font:inherit;padding:.35rem .5rem;border-radius:8px;border:1px solid var(--line);background:#fff;color:#222}
+.st-streak{width:100%;text-align:center;margin:0;color:var(--gold);font-weight:700}
+.st{border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.1rem;max-width:42rem;margin:0 auto;min-height:30rem}
+.st-k{margin:0;font-size:.95rem;color:var(--body)}
+.st-t{margin:.2rem 0 .8rem;color:var(--gold);font-family:var(--serif)}
+.st-body p,.st-more p{font-size:1.18rem;line-height:1.9;margin:0 0 .9rem;color:var(--body)}
+.st-more{border-top:1px solid var(--line);margin-top:1.1rem;padding-top:.4rem}
+.st-more h3{color:var(--gold);font-size:1.15rem;margin:.8rem 0 .3rem}
+.st-more .st-gn{text-align:center;font-weight:700;margin-top:1rem}
+.st-src{font-size:.85rem;color:var(--body);margin:.8rem 0 0}
+.st-night .st{background:#1c130b;border-color:#4a3520}
+.st-night .st .st-body p,.st-night .st .st-more p,.st-night .st .st-k,.st-night .st .st-src{color:#f1d9b2}
+.st-night .st .st-t,.st-night .st .st-more h3{color:#e9b964}
+.st-night .st .st-body p,.st-night .st .st-more p{font-size:1.3rem}
+.st-big .st .st-body p,.st-big .st .st-more p{font-size:1.5rem;line-height:1.95}
+.st-dark{position:fixed;inset:0;z-index:999;background:#070402;color:#8a6a3c;border:0;font-size:1.5rem;cursor:pointer}
+.st-list{list-style:none;padding:0;margin:.6rem auto;max-width:42rem;display:grid;gap:.55rem}
+.st-list a{display:block;border:1px solid var(--line);border-radius:14px;padding:.75rem 1rem;text-decoration:none;color:inherit}
+.st-list b{display:block;font-size:1.08rem;color:var(--gold)}
+.st-list small{display:block;color:var(--body);margin-top:.15rem}
+.st-jump{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.st-more-lists details{max-width:42rem;margin:.5rem auto}
+.st-more-lists summary{cursor:pointer;font-weight:700;padding:.5rem 0}
+@media print{.st-bar,.st-dark{display:none}.st{border:0;min-height:0}.st p,.st h2,.st h3{color:#000!important}}
+/* סרטוני הסיפורים בהמשכים (assets/sipurim.js) */
+.sy-story{border:1px solid var(--line);border-radius:18px;padding:1rem 1rem 1.1rem;margin:1.2rem 0}.sy-story h2{margin:.1rem 0 .2rem;font-size:1.35rem}.sy-story .sy-about{opacity:.8;margin:0 0 .8rem;font-size:.95rem}.sy-eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}.sy-ep{display:flex;flex-direction:column;gap:.45rem}.sy-ep video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#000}.sy-ep b{font-size:1rem}.sy-ep .share-row{margin:0;gap:.35rem;flex-wrap:wrap}.sy-ep .share-row .btn{flex:1;justify-content:center;padding-inline:.5rem}.sy-ep details{font-size:.9rem;line-height:1.6}.sy-ep details p{white-space:pre-line;margin:.4rem 0 0}.sy-cta{text-align:center;margin:1.4rem 0}@media(max-width:600px){.sy-story{padding:.8rem .7rem}.sy-eps{grid-template-columns:1fr 1fr;gap:.6rem}.sy-ep .share-row .btn{font-size:.85rem}}
