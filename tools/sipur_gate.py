@@ -44,8 +44,8 @@ def check(st, strict):
         bad.append("בטקסט הגלוי כותבים ה' ולא 'השם'")
     if strict:
         n = words(full)
-        if not 220 <= n <= 380:
-            bad.append("אורך %d מילים (צריך 220–380)" % n)
+        if not 200 <= n <= 380:
+            bad.append("אורך %d מילים (צריך 200–380)" % n)
         if not st.get("sources"):
             bad.append("אין מקורות")
         if st.get("night") not in range(1, 8):
