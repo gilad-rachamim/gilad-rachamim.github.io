@@ -277,7 +277,8 @@
     var tp = e.target.closest && e.target.closest('.hk-tp'); if (tp) { showTopic(tp.getAttribute('data-g')); return; }
     if (e.target.closest && e.target.closest('.hk-back')) { home(); }
   });
-  document.addEventListener('click', function (e) { if (!box.contains(e.target) && out.innerHTML && !q.value) { out.innerHTML = ''; setOpen(false); } });
+  // isConnected: לחיצה על כפתור נושא מחליפה את התוכן, והכפתור כבר לא בתוך התיבה – בלי הבדיקה הרשימה נסגרה מיד
+  document.addEventListener('click', function (e) { if (e.target.isConnected && !box.contains(e.target) && out.innerHTML && !q.value) { out.innerHTML = ''; setOpen(false); } });
   // כפתור 🔍 בסרגל הנדבק וקיצור "/": קופצים לשורת החיפוש ושמים בה פוקוס (שורת החיפוש עצמה לא נדבקת, כדי לא לכסות כלים)
   function goSearch(e) {
     if (e) e.preventDefault();
