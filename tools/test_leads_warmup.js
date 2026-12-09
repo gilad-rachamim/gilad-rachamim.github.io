@@ -78,7 +78,7 @@ test('המייל הראשון: נוסח, קישור, הסרה, בלי "פרסו�
   const m = t.world.api[0];
   assert.strictEqual(m.subject, 'מתנה קטנה בשבילכם 🎁');
   assert.strictEqual(m.from.email, 'gilad@hakelim.com');
-  assert(m.text.includes('ענו למייל הזה רק עם השם שלכם'));
+  assert(m.text.includes('ענו למייל הזה במילה אחת: מתנה'));
   assert(/hakelim\.com\/(kelim\/tamlul|go\/e\/tamlul)\//.test(m.html), 'link');
   assert(m.html.includes('?u=tok') && m.headers['List-Unsubscribe'], 'unsubscribe');
   assert(m.html.startsWith('<div dir="rtl">') && !m.html.includes('shmor') && !m.html.includes('wa.me'), 'plain');
@@ -199,7 +199,7 @@ test('גשר בכל מייל: בקשת תשובה ו-Reply-To בסדרת המת�
   t.at(day(7, 8)); t.ctx.dailyNurture();
   const d1 = t.sent().filter((m) => m.to === 'k@x.test')[0];
   assert(d1, 'D1 sent');
-  assert(d1.htmlBody.includes('ענו למייל הזה רק עם השם שלכם'), 'ask in D1');
+  assert(d1.htmlBody.includes('ענו למייל הזה במילה אחת: מתנה'), 'ask in D1');
   assert.strictEqual(d1.replyTo, 'gilad@hakelim.com');
   t.ctx.SERIES_START = 0;   // בייצור כל ריצה מתחילה נקייה
   t.reply('k@x.test', 'יעל'); assert.deepStrictEqual(t.replies(7, 20), [row + ':warm2']);
@@ -208,7 +208,7 @@ test('גשר בכל מייל: בקשת תשובה ו-Reply-To בסדרת המת�
   t.clear(); t.at(day(8, 8)); t.ctx.dailyNurture();
   const d2 = t.sent().filter((m) => m.to === 'k@x.test')[0];
   assert(d2, 'D2 sent');
-  assert(!d2.htmlBody.includes('ענו למייל הזה רק עם השם שלכם'), 'no ask after reply');
+  assert(!d2.htmlBody.includes('ענו למייל הזה במילה אחת: מתנה'), 'no ask after reply');
   assert.notStrictEqual(d2.replyTo, 'gilad@hakelim.com');
 });
 
