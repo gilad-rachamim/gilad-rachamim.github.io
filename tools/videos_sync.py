@@ -138,6 +138,17 @@ V = [
     ("0S8DdL8PDmc", "whatsapp-web-madrich-ofki", "computer", ["/kelim/machshev/whatsapp-web/"], []),
     # 8.12.2026: שיעור 1 "לימוד גמרא למתחילים"
     ("kFvJyzyPjcs", "gemara-shiur1-madrich-ofki", "study", ["/limudim/gemara/milim/"], []),
+    # 9.12.2026: מדריכי רוחב לדפי כלים
+    ("nHZ0oeUxbUk", "tosaf-tirgum-chrome-madrich-ofki", "computer", ["/kelim/machshev/chatima/tosaf/"], []),
+    ("4cUie8SzBVc", "yoman-sichot-madrich-ofki", "phone", ["/kelim/android/yoman-sichot/"], []),
+    ("x-_zr7qUmpU", "tamlul-sicha-madrich-ofki", "phone", ["/kelim/tamlul/sicha/"], []),
+    ("IlTdneJ79Sg", "knisat-shabat-madrich-ofki", "kodesh", ["/kodesh/shabat/"], []),
+    # ציבוריים שחסר להם שיוך (נדרש כדי שהסנכרון ירוץ)
+    ("TLQJqeuBvMk", "birkat-hamazon-madrich-ofki", "kodesh", ["/kodesh/birkat-hamazon/"], []),
+    ("OaksDayvf3o", "tamlul-il-video", "phone", ["/kelim/tamlul/"], []),
+    ("w3_IeAsx80Q", "fax-chalufa-madrich-ofki", "computer", ["/kelim/machshev/fax/"], []),
+    ("J_NgGg0vGCA", "kaloriot-madrich-ofki", "money", ["/kelim/briut/kaloriot/"], []),
+    ("ZVLnDBDibIw", "tamlul-en-voice-message", "phone", ["/kelim/tamlul/en/voice-message-to-text/"], ch((0, "Voice message to text"))),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
