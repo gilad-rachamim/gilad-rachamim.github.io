@@ -649,6 +649,11 @@
     var more = $('ul-other'); if (more) more.onclick = function () { document.documentElement.classList.remove('ul-frombot'); draw(); };
     if (TG) tgSetup();
     else if (SONG) $('ul-rec').parentNode.insertAdjacentHTML('afterend', '<p class="hint">פתוח בתוך טלגרם? כדי שההורדה בסוף תעבוד, פותחים לפני ההקלטה בכרום או בספארי (דרך התפריט למעלה).</p>');
+    // קישור "בלי מוזיקה" (מהבוט, solo=1): נפתחים ישר במצב הזה; מי שכבר באמצע ממשיך עם ההקלטות
+    if (hparam('solo') && !SONG && !(st.src && st.src.kind === 'none')) {
+      var had = st.takes || [];
+      if (!had.length || window.confirm('לפתוח הקלטה בלי מוזיקה? ההקלטות הקודמות יימחקו.')) { had.forEach(function (t) { dbDel('take:' + t.id); }); st.takes = []; loadSolo().then(function () { $('ul-s2').scrollIntoView(); }); return; }
+    }
     // שיר שהגיע מהבוט קודם למה שנשמר בטלפון; אותו שיר שוב = ממשיכים עם ההקלטות
     if (SONG && st.bot !== SONG) {
       var old = st.takes || [];
