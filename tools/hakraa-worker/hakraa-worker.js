@@ -11,9 +11,11 @@
 const ALLOWED = ['https://gilad-rachamim.github.io', 'https://hakelim.com', 'https://www.hakelim.com'];
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 // קול: Chirp 3 HD (Orus / Kore) ב-Google Cloud TTS, רק בתוך המכסה החינמית – מיליון תווים בחודש לחשבון (8.12.2026).
-// החשבון משותף לקריינות הסרטונים (tool-promo-video/scripts/voice.py, תקרה 450 אלף), לכן לאתר 450 אלף בלבד.
+// החשבון משותף לקריינות הסרטונים (tool-promo-video/scripts/voice.py, תקרה 750 אלף), לכן לאתר 250 אלף בלבד.
 // מעבר למכסה גוגל מחייבת כסף, ולכן התקרה כאן קשיחה: אם המונה לא זמין – לא מקריאים (הדף עובר לקול המכשיר).
-const GC_MONTH = 450000;                       // תווים לכל האתר בחודש (לפי שעון קליפורניה, כמו החיוב)
+const GC_MONTH = 250000;                       // תווים לכל האתר בחודש (לפי שעון קליפורניה, כמו החיוב)
+// להמשיך ב-Orus מעבר לזה (בתשלום) - רק בהחלטה של גילעד: להוסיף ל-wrangler.toml  [vars] GC_MONTH = "600000"  ולפרוס
+const monthCap = env => Number(env.GC_MONTH) || GC_MONTH;
 const TTS_PER = 15000, TTS_DAY = 30000;        // תווים לכתובת ביום / לכל האתר ביום
 const DAF_PER = 3000, DAF_DAY = 6000;          // הקראת דפים: חלק קטן מתוך זה (לא בנוסף), כדי שהכלי עצמו יישאר עם הרוב
 const CACHE_DAYS = 30;
@@ -55,7 +57,7 @@ async function takeChars(env, request, n, daf) {
     const who = await sha((request.headers.get('cf-connecting-ip') || '?') + '|' + pday());
     const stub = env.QUOTA.get(env.QUOTA.idFromName('gc'));
     const r = await stub.fetch('https://q/chars', { method: 'POST', body: JSON.stringify({ day: pday(), who, n, daf,
-      per: TTS_PER, cap: TTS_DAY, dper: DAF_PER, dcap: DAF_DAY, mcap: GC_MONTH }) });
+      per: TTS_PER, cap: TTS_DAY, dper: DAF_PER, dcap: DAF_DAY, mcap: monthCap(env) }) });
     return await r.json();
   } catch (_) { return { ok: false }; }
 }
@@ -167,6 +169,12 @@ export default {
     const h = cors(request.headers.get('origin'));
     if (request.method === 'OPTIONS') return h ? new Response('', { headers: h }) : new Response('', { status: 403 });
     if (url.pathname === '/ping') return json({ ok: true, gemini: geminiKeys(env).length, voice: env.GOOGLE_TTS_KEY ? 1 : 0 }, 200, h || {});
+    if (url.pathname === '/quota') {   // מספרים בלבד, לבדיקה היומית (.github/workflows/orus-quota.yml)
+      const stub = env.QUOTA.get(env.QUOTA.idFromName('gc'));
+      const r = await stub.fetch('https://q/read', { method: 'POST', body: JSON.stringify({ day: pday() }) });
+      const d = await r.json();
+      return json({ month: d.month, used: d.used, cap: monthCap(env) }, 200, h || {});
+    }
     if (request.method === 'POST' && (url.pathname === '/tts' || url.pathname === '/skira')) {
       if (!h) return json({ error: 'origin' }, 403);
       return url.pathname === '/tts' ? ttsRoute(request, env, h, ctx) : skiraRoute(request, env, h);
@@ -180,7 +188,12 @@ export class Quota {
   constructor(state) { this.s = state.storage; }
   async fetch(request) {
     const b = await request.json();
-    if (new URL(request.url).pathname === '/chars') return this.chars(b);
+    const path = new URL(request.url).pathname;
+    if (path === '/chars') return this.chars(b);
+    if (path === '/read') {
+      const month = b.day.slice(0, 7), c = (await this.s.get('c')) || {};
+      return Response.json({ month, used: c.month === month ? c.m : 0 });
+    }
     let d = (await this.s.get('d')) || {};
     if (d.day !== b.day) d = { day: b.day, all: 0, who: {} };
     const n = d.who[b.who] || 0;
