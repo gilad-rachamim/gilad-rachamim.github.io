@@ -2022,11 +2022,11 @@ function testSenderReal() {
 // Reply-To הוא gilad@hakelim.com, ובעמודת "הערות" נרשם "גשר <תאריך>". warmReplies_ קורא את התשובות
 // וה"מתנה השנייה" יוצאת מ-hakelim.com. מי שענה כתב לכתובת הזאת, וזה האות שמסייע למיילים הבאים ממנה להגיע לדואר הנכנס.
 // שימו לב: תשובה למייל שיצא מ-Gmail לא צוברת מוניטין ל-hakelim.com כשלעצמה. המוניטין נבנה מהמייל השני, שיוצא מהדומיין.
-var BRIDGE_LINE = '<br><br>ועוד דבר קטן: מעכשיו אכתוב לכם גם מהכתובת gilad@hakelim.com. ענו למייל הזה רק עם השם שלכם, ותקבלו ממני מתנה נוספת, באהבה.';
+var BRIDGE_LINE = '<br><br>ועוד דבר קטן: מעכשיו אכתוב לכם גם מהכתובת gilad@hakelim.com. ענו למייל הזה במילה אחת: מתנה, ותקבלו ממני הפתעה נוספת שלא סיפרתי עליה, באהבה.';
 function bridgeOn_() { return PropertiesService.getScriptProperties().getProperty('BRIDGE_ON') === '1'; }
-var BRIDGE_LINE_NEXT = '<br><br>🎁 ועוד דבר קטן: ענו למייל הזה רק עם השם שלכם, ותקבלו ממני מתנה נוספת, באהבה.';
+var BRIDGE_LINE_NEXT = '<br><br>🎁 ועוד דבר קטן: ענו למייל הזה במילה אחת: מתנה, ותקבלו ממני הפתעה נוספת שלא סיפרתי עליה, באהבה.';
 // בקשת התשובה בסדרת המתנות (6.12.2026, גילעד: "כבר בהתחלה ובכל מייל... רק ישלחו את השם שלהם ואשלח להם מתנה נוספת")
-var REPLY_ASK = '<div style="margin-top:14px;padding:10px 12px;border:2px dashed #e8b94a;border-radius:10px;background:#fffaf0">🎁 <b>רוצים עוד מתנה?</b> ענו למייל הזה רק עם השם שלכם, מילה אחת מספיקה, ואשלח לכם מתנה נוספת.</div>';
+var REPLY_ASK = '<div style="margin-top:14px;padding:10px 12px;border:2px dashed #e8b94a;border-radius:10px;background:#fffaf0">🎁 <b>יש לי עוד הפתעה בשבילכם.</b> ענו למייל הזה במילה אחת: מתנה. ומחכה לכם הפתעה שעוד לא סיפרתי עליה.</div>';
 // כתובות שכבר ענו (קיבלו את המתנה השנייה, או שהתשובה שלהן מחכה לגילעד): להן לא מבקשים שוב
 function replyDone_(data) {
   var done = {};
@@ -2054,7 +2054,7 @@ function warmMail_(to, subject, inner, unsub) {
 }
 function warmMail1_(to, unsub) {
   return warmMail_(to, WARM_SUBJECT, 'שלום,<br><br>כאן גילעד, ממיזם הכלים. יש לי מתנה בשבילכם: כלי שהופך הקלטה לטקסט בעברית, בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות.<br><br>' +
-    warmLink_('/kelim/tamlul/') + '<br><br>ובקשה קטנה: ענו למייל הזה רק עם השם שלכם, כדי שאדע איך לקרוא לכם. מי שעונה מקבל ממני עוד מתנה.<br><br>גילעד', unsub);
+    warmLink_('/kelim/tamlul/') + '<br><br>ובקשה קטנה: ענו למייל הזה במילה אחת: מתנה. מי שעונה מקבל ממני הפתעה נוספת, וגם אדע שהמייל הגיע אליכם.<br><br>גילעד', unsub);
 }
 function warmMail2_(to, name, unsub) {
   return warmMail_(to, name ? oneLine_(name) + ', הנה המתנה השנייה' : 'הנה המתנה השנייה שלכם', (name ? esc(name) + ', כיף להכיר!' : 'תודה שעניתם, כיף להכיר!') + '<br><br>המתנה השנייה: כלי לניסוח מיילים. כותבים כמה מילים ומקבלים מייל מסודר, בחינם.<br><br>' +
