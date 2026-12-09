@@ -107,15 +107,6 @@
   <p class="lead2">המאגר מתחיל להתמלא. בשלב הזה אף נרשם לא רואה כרטיסים, וכל כרטיס עובר אישור לפני פרסום.</p>
   <div class="sh-row"><button type="button" class="sh-big" id="ma-open">להעלות את הכרטיס שלי למאגר</button></div>
   <p class="sh-msg" id="ma-state" role="status"></p>
-  <div id="ma-join" hidden>
-    <div class="sh-note"><b>קודם נרשמים, חצי דקה ובחינם.</b> אחרי ההרשמה תחזרו לכאן, והכרטיס שמילאתם יחכה.
-      <div class="sh-row" style="margin-top:.6rem"><a class="sh-big" id="ma-tojoin" href="/kelim/shiduchim/#join">להירשם ולחזור לכרטיס</a></div></div>
-    <form class="k-form" id="ma-login" novalidate>
-      <label class="sh-f">כבר נרשמתם ופתחתם ממכשיר אחר? נשלח קישור כניסה<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="המייל שאיתו נרשמתם"></label>
-      <div class="sh-row"><button type="submit" class="btn btn-line">לשלוח לי קישור כניסה</button></div>
-      <p class="sh-msg" id="ma-login-msg" role="status"></p>
-    </form>
-  </div>
   <form class="k-form" id="ma-form" novalidate hidden>
     <p class="sh-msg"><b>לחיצה על "כן" למטה מאשרת את הכתוב כאן:</b></p>
     <p class="sh-msg">בטקסט של הכרטיס: בלי שם משפחה ובלי טלפון. דרך קשר כותבים רק בשדה "לאן לפנות".</p>
@@ -132,10 +123,22 @@
     <p class="sh-msg">• התמונה והפרטים שלי ונכונים, אני בן/בת 18 ומעלה ופנוי/ה להינשא, וקראתי את <a class="gold" href="/kelim/shiduchim/takanon/" target="_blank" rel="noopener">התקנון</a> ואת <a class="gold" href="/kelim/pratiut/#kesher" target="_blank" rel="noopener">מדיניות הפרטיות</a>. ידוע לי שהכרטיס כולל פרטים רגישים (כמו אורח חיים דתי ומצב משפחתי), שאין לי חובה למסור אותם, ושאפשר למחוק הכול בלחיצה בכל רגע.</p>
     <label class="sh-check"><input type="checkbox" name="suggest"><span>רשות: אשמח לקבל גם הצעות אישיות מגילעד (הוא יראה את הכרטיס שלי ויציע לי ולצד השני להכיר; רק אם שנינו נאשר – נקבל פרטי קשר).</span></label>
     <p class="sh-msg">הכרטיס יוצג רק אחרי אישור.</p>
+    <div id="ma-new" class="k-form" style="border:0;padding:0;background:none" hidden>
+      <p class="sh-msg"><b>עוד לא רשומים?</b> אותה לחיצה גם מצרפת אתכם, בחינם. המין, הגיל והאזור נלקחים מהכרטיס.</p>
+      <label class="sh-f">מייל<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" dir="ltr"></label>
+      <label class="sh-check"><input type="checkbox" name="agree"><span>אני בן/בת 18 ומעלה, נמצא/ת כאן כדי להתחתן, ומסכים/ה לקבל מייל על פתיחת המאגר. שמירת השבת היא רשות, ונמחקת יחד עם ההסרה (<a class="gold" href="/kelim/pratiut/">מה נשמר</a>).</span></label>
+    </div>
     <div class="sh-row"><button type="submit" class="sh-big">כן, אני מאשר/ת. להעלות</button></div>
     <p class="sh-msg" id="ma-msg" role="status"></p>
   </form>
-  <div class="sh-note" id="ma-done" hidden><b>הכרטיס התקבל ✓ הוא יעלה אחרי אישור.</b> לראות מה מצבו, לשנות או למחוק: <a class="gold" href="/kelim/shiduchim/sheli/">הדף האישי שלי</a>.</div>
+  <div id="ma-join" hidden>
+    <form class="k-form" id="ma-login" novalidate>
+      <label class="sh-f">כבר נרשמתם ופתחתם ממכשיר אחר? נשלח קישור כניסה<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="המייל שאיתו נרשמתם"></label>
+      <div class="sh-row"><button type="submit" class="btn btn-line">לשלוח לי קישור כניסה</button></div>
+      <p class="sh-msg" id="ma-login-msg" role="status"></p>
+    </form>
+  </div>
+  <div class="sh-note" id="ma-done" hidden><b>הכרטיס התקבל ✓ הוא יעלה אחרי אישור.</b> <span id="ma-joined" hidden>וגם הצטרפתם, המתנות בדרך למייל.</span> לראות מה מצבו, לשנות או למחוק: <a class="gold" href="/kelim/shiduchim/sheli/">הדף האישי שלי</a>.</div>
 </section>
 <section class="k-sec" id="sk-done" aria-labelledby="sk-th">
   <h2 id="sk-th">לבחור עיצוב ולהוריד</h2>
@@ -143,8 +146,7 @@
   <p class="sh-msg" id="sk-lock" role="status"></p>
   <div class="sh-row" style="margin-top:1rem"><button type="button" class="sh-big" id="sk-png">להוריד כתמונה</button><button type="button" class="btn btn-line" id="sk-pdf">להוריד PDF</button><button type="button" class="btn btn-line" id="sk-share">לשלוח לשדכן</button></div>
   <p class="sh-msg" id="sk-msg2" role="status"></p>
-  <div class="sh-note" id="sk-ready" style="margin-top:1rem"><b>הכרטיס מוכן ✓ נשאר רק "כן".</b><div class="sh-row" style="margin:.6rem 0"><a class="sh-big" id="ma-yes" href="#maagar">כן, להעלות את הכרטיס למאגר</a></div>ועוד לא ברשימת הפתיחה? מצטרפים ומקבלים את המתנות: עיצוב מצטרפים לכרטיס, 30 שאלות לפגישה, והכרטיס הזהוב.
-    <div class="sh-row" style="margin-top:.6rem"><a class="btn btn-line" id="sk-join" href="/kelim/shiduchim/#join">להצטרף ולקבל את המתנות</a></div></div>
+  <div class="sh-note" id="sk-ready" style="margin-top:1rem"><b>הכרטיס מוכן ✓ נשאר רק "כן".</b><div class="sh-row" style="margin:.6rem 0"><a class="sh-big" id="ma-yes" href="#maagar">כן, להעלות את הכרטיס למאגר</a></div>ועוד לא ברשימת הפתיחה? אותה העלאה גם מצרפת אתכם, עם המתנות: עיצוב מצטרפים לכרטיס, 30 שאלות לפגישה, והכרטיס הזהוב.</div>
   <div class="sh-note" id="sk-friends" style="margin-top:1rem"><b>מכירים 2–3 רווקים או רווקות?</b> שלחו להם את הקישור. מה שמביא חתונות זה האנשים עצמם.
     <div class="sh-row" style="margin-top:.6rem"><a class="btn btn-line" id="sk-friends-wa" href="#" target="_blank" rel="noopener">לשלוח בווטסאפ</a></div></div>
   <div class="sh-row"><button type="button" class="sh-link" id="sk-reset">למחוק ולהתחיל מחדש</button></div>
@@ -277,7 +279,7 @@
 </div>
 <script src="/assets/kelim.js?v=a4f571d5" defer></script>
 <script src="/assets/kurs.js?v=2ed8ae6c" defer></script>
-<script src="/assets/shiduchim.js?v=d57754f6" defer></script><script src="/assets/shiduchim-kartis.js?v=377801c8" defer></script><script src="/assets/shiduchim-maagar.js?v=eff5b4b2" defer></script>
+<script src="/assets/shiduchim.js?v=55996251" defer></script><script src="/assets/shiduchim-kartis.js?v=377801c8" defer></script><script src="/assets/shiduchim-maagar.js?v=ca1978c4" defer></script>
 <script src="/assets/hakraa-daf.js?v=d0d9063c" defer></script>
 <script src="/assets/search.js?v=0f9dedf8" defer></script>
 <script src="/assets/discover.js?v=2f413188" defer></script>

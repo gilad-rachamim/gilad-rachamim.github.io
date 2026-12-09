@@ -120,14 +120,25 @@
       var bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) ? 'email' : !d.gender ? 'gender' : !(d.age >= 18 && d.age <= 99) ? 'age' : !d.area ? 'area' : !d.agree ? 'agree' : '';
       if (bad) { say(msg, ERR[bad], true); return; }
       btn.disabled = true; say(msg, 'שומר…');
-      api('/join', d).then(function (j) {
+      join(d).then(function (j) {
         btn.disabled = false;
         if (j.error) { say(msg, ERR[j.error] || 'לא הצלחנו לשמור כרגע. נסו שוב בעוד כמה דקות.', true); return; }
         if (j.exists) { say(msg, 'המייל הזה כבר ברשימה. האזור האישי נפתח בטלפון שבו נרשמתם, או בקישור שנשלח למייל.'); loginButton(msg, d.email); return; }
-        set('sh-me', j.token); set('m30-kg', d.gender); kitMail(d.email, d.gender, j.token, j.code); used('join'); set('sh-prefill', ''); if (d.ref) ga('sh_ref_join', { src: get('sh-src') }); try { if (window.gtag) gtag('event', 'sh_join', { src: get('sh-src') }); if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'kesher_lachaim_join' }); } catch (e2) {} say(msg, ''); counter(); showMe(true); goBack(msg);
+        say(msg, ''); counter(); showMe(true); goBack(msg);
       }).catch(function () { btn.disabled = false; say(msg, 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.', true); });
     });
   }
+
+  // הרשמה אחת לכל המקומות (דף הפתיחה, ובונה הכרטיס שרושם ומעלה בלחיצה אחת)
+  function join(d) {
+    return api('/join', d).then(function (j) {
+      if (j.error || j.exists) return j;
+      set('sh-me', j.token); set('m30-kg', d.gender); kitMail(d.email, d.gender, j.token, j.code); used('join'); set('sh-prefill', ''); if (d.ref) ga('sh_ref_join', { src: get('sh-src') }); try { if (window.gtag) gtag('event', 'sh_join', { src: get('sh-src') }); if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'kesher_lachaim_join' }); } catch (e2) {}
+      return j;
+    });
+  }
+  window.shJoin = join;
+  window.shJoinErr = ERR;
 
   // מי שהגיע להירשם מתוך בונה הכרטיס חוזר לשם להעלות אותו (השהיה קצרה כדי שהמדידה והמייל יישלחו)
   function goBack(msg) {
