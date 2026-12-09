@@ -144,6 +144,215 @@
     ],
     "good": []
    }
+  },
+  {
+   "name": "צהריים",
+   "time": "13:00",
+   "at": "2026-12-08T11:00:50.742Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ח כסלו תשפ״ז",
+    "day": "שלישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "פעוט כבן שנה וחצי מירושלים נפטר לאחר שנחנק ככל הנראה מחבל של וילון בביתו.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/b1spa8hg7l"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383965098"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/jerusalem-toddler-curtain-cord-dies"
+       }
+      ]
+     },
+     {
+      "text": "צוותי המשא ומתן של יהדות התורה ומפלגת ישר מנהלים דיונים לקראת חתימה על הסכם קואליציוני והשבעת ממשלה.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018226-בדלת-האחורית-הסעיף-הדרמטי-שעשוי-לגייס-את"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/asher-eisenkot-marathon-coalition-talks"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%99/1238352-0/"
+       }
+      ]
+     },
+     {
+      "text": "מועצת חכמי התורה של ש״ס צפויה לפרסם הודעה כי המפלגה לא תצטרף לממשלת איזנקוט המסתמנת.",
+      "sources": [
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144535"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/rjzgblsxmx"
+       }
+      ]
+     },
+     {
+      "text": "מערכת חורפית הביאה עמה גשמים ניכרים, זרימות בנחלים, הימלאות של מאגר בית זית ושלג ראשון ברמת הגולן.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%AA%D7%97%D7%91%D7%95%D7%A8%D7%94/1238354-0/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/bet-zayit-reservoir-fills-rain-aerial-view"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/israel/article-1396532"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "מקורבו של ראש הישיבה הגאון רבי דב לנדו חשף כי ראש הממשלה שלח מכתבים לבית הרב אך הם סורבו, ובמקביל נמשכת ההיערכות לשיחות בהוראת גדולי הישראל.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2781784/"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018221-מקורבו-של-הרב-לנדו-נגד-נתניהו-שיקר-עלינו"
+       }
+      ]
+     }
+    ],
+    "economy": [],
+    "good": []
+   }
+  },
+  {
+   "name": "ערב",
+   "time": "20:00",
+   "at": "2026-12-08T18:00:50.734Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ח כסלו תשפ״ז",
+    "day": "שלישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "מגעים מתקדמים להקמת ממשלה בראשות גדי איזנקוט, המשלבת את יהדות התורה ומפלגת הדמוקרטים שאישרה את ההצטרפות ברוב גדול.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/news/gadi-eisenkot-meets-miriam-peretz"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018276-ועידת-הדמוקרטים-אישרה-אלה-השרים-של"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144601"
+       }
+      ]
+     },
+     {
+      "text": "ראש הממשלה בנימין נתניהו הבהיר כי אינו הולך לשביתה פוליטית וכי ימשיך להוביל אופוזיציה נמרצת, וקרא לציבור להשתתף בהפגנה מול הכנסת.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238390-0/"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2782108/"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1832983/"
+       }
+      ]
+     },
+     {
+      "text": "נחשפו פרטים ממתווה הגיוס המתגבש בין איזנקוט ליהדות התורה, הכולל דחיית שירות ללומדי תורה ללא מכסות, דבר שעורר ביקורת ציבורית.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2782043/"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/politics/article-1396656"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/s1kqzcrl7x"
+       }
+      ]
+     },
+     {
+      "text": "מד״א פרסם קריאה דחופה לציבור להגיע ולתרום דם עקב מחסור חמור בכל סוגי הדם, ובמיוחד בסוג O.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/skgokasx7e"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018279-היערכות-למצב-חירום-מדא-בקריאה-דחופה"
+       }
+      ]
+     },
+     {
+      "text": "אתר החרמון ייפתח מחר למבקרים בחינם, לאחר שבפלס העליון נמדדו כ-40 ס״מ של שלג ובנמוך כ-20 ס״מ.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/weather/article-1396715"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383965135"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "לשכת ראש הממשלה ניסתה לתאם פגישה דחופה בבית ראש הישיבה הגר״ד לנדו, אך נענתה בשלילה מוחלטת.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/netanyahu-rabbi-landau-refuses-meeting"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "משרד האוצר ורשות המסים פרסמו תוכנית רפורמה הכוללת ביטול פטורים והטבות במס בסכום של כ-30 מיליארד שקל בשנה.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566699"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
   }
  ]
 }
