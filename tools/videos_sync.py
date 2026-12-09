@@ -148,6 +148,7 @@ V = [
     ("OaksDayvf3o", "tamlul-il-video", "phone", ["/kelim/tamlul/"], []),
     ("w3_IeAsx80Q", "fax-chalufa-madrich-ofki", "computer", ["/kelim/machshev/fax/"], []),
     ("J_NgGg0vGCA", "kaloriot-madrich-ofki", "money", ["/kelim/briut/kaloriot/"], []),
+    ("aEWBst2oF94", "skilim-madrich-ofki", "kurs", ["/kelim/claude/skilim/"], []),
     ("ZVLnDBDibIw", "tamlul-en-voice-message", "phone", ["/kelim/tamlul/en/voice-message-to-text/"], ch((0, "Voice message to text"))),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
