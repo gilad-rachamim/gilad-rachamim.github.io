@@ -1,13 +1,14 @@
 // החדשות ב-3 דקות – Cloudflare Worker שמסכם חדשות 3 פעמים ביום (07:00, 13:00, 20:00 שעון ישראל).
 // קורא כותרות ותקצירים מ-RSS ← מסנן לקו כשר ← Gemini כותב נקודות קצרות במילים שלו ← בדיקה שנייה מול המקור.
 // אין מפתח Gemini? יוצא "מצב כותרות": הכותרות הנבחרות עם קישור, בלי סיכום.
-// בשבת ובחג לא רץ (מהדלקת נרות בירושלים עד צאת הכוכבים). מוצ"ש בערב: סיכום "מה היה בשבת".
+// בשבת ובחג לא רץ (מהדלקת נרות בירושלים עד צאת הכוכבים). מוצ"ש: סיכום "מה קרה בשבת" 25 דקות אחרי השקיעה (יציאה = שקיעה+20), ו-20:00 יוצאת כרגיל.
 // התראות: Web Push בלי תוכן (לא צריך הצפנה) – ה-sw.js של הכלים מקבל את הדחיפה ומביא בעצמו את /latest.
 // חינם לכולם. נקודות הקצה: /latest  /history  /report (POST)  /reports?key=  /run?key=  /stats  /subscribe  /unsubscribe
 import { HDate, HebrewCalendar, Zmanim, GeoLocation, flags } from '@hebcal/core';
 
 const TZ = 'Asia/Jerusalem';
 const VERSION = 3;
+const HAVDALA_MIN = 20; // צאת שבת/חג = 20 דקות אחרי השקיעה בירושלים (כלל של גילעד)
 const RUN_HOURS = [7, 13, 20];
 const LATE_HOURS = [21, 22]; // ריצה מאוחרת רק אם הריצה של 20:00 נפלה על שבת/חג
 const JLM = new GeoLocation('ירושלים', 31.778, 35.235, 754, TZ);
@@ -15,7 +16,7 @@ const JLM = new GeoLocation('ירושלים', 31.778, 35.235, 754, TZ);
 // [מזהה, שם, נושא, כתובת]
 export const SOURCES = [
   ['ynet', 'ynet', 'כללי', 'https://www.ynet.co.il/Integration/StoryRss1854.xml'],
-  ['walla', 'וואלה', 'כללי', 'https://www.walla.co.il/rss/feed/news/israel'],
+  ['israelhayom', 'ישראל היום', 'כללי', 'https://www.israelhayom.co.il/rss.xml'],
   ['maariv', 'מעריב', 'כללי', 'https://www.maariv.co.il/rss/rsschadashot'],
   ['inn', 'ערוץ 7', 'כללי', 'https://www.inn.co.il/Rss.aspx'],
   ['c14', 'ערוץ 14', 'כללי', 'https://www.c14.co.il/feed/'],
@@ -24,8 +25,12 @@ export const SOURCES = [
   ['kikar', 'כיכר השבת', 'חרדי', 'https://www.kikar.co.il/feed'],
   ['bhol', 'בחדרי חרדים', 'חרדי', 'https://www.bhol.co.il/rss'],
   ['jdn', 'JDN', 'חרדי', 'https://www.jdn.co.il/feed/'],
+  ['emess', 'אמס', 'חרדי', 'https://www.emess.co.il/feed/'],
   ['globes', 'גלובס', 'כלכלה', 'https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2']
 ];
+
+// תקרת ידיעות למקור (ברירת מחדל 14): שאתר אחד לא ישתלט, והקו נשען על מקורות לאומיים ודתיים
+const CAPS = { ynet: 8, maariv: 8, kikar: 10, emess: 10 };
 
 // ---------- סינון לקו כשר ----------
 // ידיעה עם אחת המילים האלה לא נכנסת בכלל (גם לא לבינה)
@@ -84,16 +89,25 @@ async function fetchAll(sinceMs, cap = 14) {
     .sort((a, b) => b.t - a.t);
   // עד 14 ידיעות מכל מקור, כדי שמקור אחד לא ישתלט
   const per = {}, out = [];
-  for (const x of items) { per[x.src] = (per[x.src] || 0) + 1; if (per[x.src] <= cap) out.push(x); }
+  for (const x of items) { per[x.src] = (per[x.src] || 0) + 1; if (per[x.src] <= Math.round((CAPS[x.src] || 14) * cap / 14)) out.push(x); }
   out.forEach((x, i) => { x.id = i + 1; });
   return { items: out, failed };
 }
 
 // ---------- Gemini ----------
-const WRITE_TPL = `אתה עורך של "החדשות ב-3 דקות": סיכום חדשות רגוע לציבור החרדי, למי שרוצה להפסיק לרפרש אתרי חדשות.
+// קו העריכה (10.12.2026, בקשת גילעד): ימני ומכבד דת – בבחירה, בסדר ובמונחים בלבד, בלי לגעת בעובדות
+const EDITORIAL = `
+קו העריכה (הקוראים ברובם ימנים, דתיים, מסורתיים וחרדים):
+• סדר הנקודות: ביטחון וצה״ל, התיישבות וירושלים, עולם התורה והקהילה, כלכלה שנוגעת למשפחות, ואחר כך השאר. ידיעה חשובה ודחופה יותר קודמת תמיד.
+• מונחים: יהודה ושומרון (לא ״הגדה המערבית״), מתיישבים, מחבלים, לוחמי צה״ל, הר הבית, לומדי תורה. לא כינויי גנאי כמו ״משתמטים״.
+• על הדת, הרבנים, מוסדות התורה והציבור הדתי והחרדי כותבים בכבוד, עם תואר לרבנים, בלי הכללות על ציבור שלם, גם אם המקור כתב אחרת. מסגור עוין מהמקור לא מעתיקים.
+• כשכמה מקורות מדווחים על אותו דבר, מעדיפים את הזווית של מקור לאומי או דתי.
+• לא ממציאים, לא מוסיפים פרשנות ולא משמיטים עובדה מהותית גם כשהיא לא נוחה. בלי דעות ובלי לעג ליריבים. טענה או ביקורת מובאות רק בשם האומר.`;
+
+const WRITE_TPL = `אתה עורך של "החדשות ב-3 דקות": סיכום חדשות רגוע לציבור הדתי, המסורתי והחרדי, למי שרוצה להפסיק לרפרש אתרי חדשות.
 קיבלת רשימת ידיעות ממוספרות (כותרת, תקציר, מקור). כתוב:
 - main: __MAIN__ הנקודות הכי חשובות לכלל הציבור. כל נקודה משפט אחד או שניים, עד 30 מילים, במילים שלך.
-- haredi: עד __HAREDI__ נקודות מהציבור החרדי (רק מידיעות שמקורן כיכר השבת, בחדרי חרדים או JDN, ושלא נכנסו ל-main).
+- haredi: עד __HAREDI__ נקודות מהציבור החרדי (רק מידיעות שמקורן כיכר השבת, בחדרי חרדים, JDN או אמס, ושלא נכנסו ל-main).
 - economy: עד __ECON__ נקודות כלכלה שנוגעות לכיס של משפחה (מחירים, משכנתא, קצבאות, מיסים). אם אין – ריק.
 חוקים:
 1. רק עובדות שכתובות בידיעות. לא להוסיף שום פרט, מספר, שם או הערכה שלא מופיעים שם.
@@ -104,7 +118,7 @@ const WRITE_TPL = `אתה עורך של "החדשות ב-3 דקות": סיכום
 6. בלי פוליטיקה צועקת ובלי דעות. מה קרה, ומה זה אומר לאנשים.
 7. אם יש כמה ידיעות על אותו נושא – נקודה אחת עם כל ה-ids.
 8. ביטחון, פשע ואסונות: ניסוח שקט ועניני. מה קרה, איפה, ומה המצב עכשיו. בלי פעלים קשים ("נטבח", "נשחט", "מרחץ דמים"), בלי פרטי פציעות, בלי ציטוטים מפחידים. אם יש הנחיה לציבור (פיקוד העורף, משטרה) – לכתוב אותה.
-9. ראשי תיבות כותבים עם ״ (גרשיים עבריים), לא עם מירכאות: זצ״ל, חב״ד, צה״ל.`;
+9. ראשי תיבות כותבים עם ״ (גרשיים עבריים), לא עם מירכאות: זצ״ל, חב״ד, צה״ל.` + EDITORIAL;
 
 const rules = (main, haredi, econ) => WRITE_TPL.replace('__MAIN__', main).replace('__HAREDI__', haredi).replace('__ECON__', econ);
 const WRITE_RULES = rules('5', '3', '2');
@@ -112,7 +126,7 @@ const WRITE_RULES = rules('5', '3', '2');
 const SHABBAT_RULES = rules('8', '3', '1') + `
 10. זו מהדורה שמסכמת את כל השבת (או החג) ביחד: העדיפו את מה שקרה ומה שעוד חשוב עכשיו, בלי כפילויות, ובלי לפתוח ב"בשבת" בכל נקודה.`;
 // שישי בבוקר: מהנקודות שכבר נבדקו במהלך השבוע (הקלט הוא נקודות קיימות, לא כתבות)
-const WEEKLY_RULES = `אתה עורך של "השבוע ב-3 דקות": סיכום שבועי רגוע לציבור החרדי. קיבלת רשימת נקודות ממוספרות שכבר פורסמו השבוע (כל אחת עם שם המקור שלה).
+const WEEKLY_RULES = `אתה עורך של "השבוע ב-3 דקות": סיכום שבועי רגוע לציבור הדתי, המסורתי והחרדי. קיבלת רשימת נקודות ממוספרות שכבר פורסמו השבוע (כל אחת עם שם המקור שלה).
 כתוב:
 - main: 7 הנקודות הכי חשובות של השבוע, מהחשובה לפחות חשובה. כל נקודה משפט אחד או שניים, עד 30 מילים, במילים שלך. נושא שחזר כמה פעמים – נקודה אחת שמסכמת את מה שהיה בסוף.
 - good: בדיוק 3 נקודות "חדשות טובות מהשבוע": רק דברים שבאמת טובים (הצלה, החלמה, הישג, חסד, התקדמות, הקלה). בלי אסון, בלי פיגוע, בלי מחלה, בלי "למרות ש". אם אין 3 – כתוב פחות, אל תמציא.
@@ -121,7 +135,7 @@ const WEEKLY_RULES = `אתה עורך של "השבוע ב-3 דקות": סיכו�
 2. ניסוח פשוט ורגוע. בלי סימני קריאה, בלי "דרמטי", "סערה", "הלם".
 3. כל נקודה עם ids – מספרי הנקודות שעליהן היא מבוססת (לפחות אחת).
 4. ביטחון ואסונות: משפט עובדתי אחד, בלי תיאורים.
-5. ראשי תיבות כותבים עם ״ (גרשיים עבריים), לא עם מירכאות: זצ״ל, חב״ד, צה״ל.`;
+5. ראשי תיבות כותבים עם ״ (גרשיים עבריים), לא עם מירכאות: זצ״ל, חב״ד, צה״ל.` + EDITORIAL;
 const WEEKLY_SCHEMA = {
   type: 'OBJECT',
   properties: {
@@ -143,7 +157,7 @@ const WRITE_SCHEMA = {
 
 const CHECK_RULES = `אתה בודק עובדות. לכל נקודה מצורפים המקורות שלה (שם האתר, כותרת ותקציר).
 ok=false רק אם יש בנקודה עובדה ממשית שלא כתובה במקורות או סותרת אותם: שם, מספר, תאריך, מקום, תפקיד, ציטוט, או טענה מה קרה.
-מותר, ולא סיבה לפסול: ניסוח אחר במילים פשוטות; סיכום של כמה מקורות יחד; "לפי דיווח ב<שם האתר>" כששם האתר מופיע במקורות; "היום", "אתמול", "הלילה" כשהמקורות מדברים על אירוע עכשווי; תואר מוכר (נשיא, ראש הממשלה, ח״כ) של אדם ששמו במקור.
+מותר, ולא סיבה לפסול: ניסוח אחר במילים פשוטות; מונחי העריכה (יהודה ושומרון, מתיישבים, מחבלים, ״הרב״ לפני שם של רב); סיכום של כמה מקורות יחד; "לפי דיווח ב<שם האתר>" כששם האתר מופיע במקורות; "היום", "אתמול", "הלילה" כשהמקורות מדברים על אירוע עכשווי; תואר מוכר (נשיא, ראש הממשלה, ח״כ) של אדם ששמו במקור.
 ok=false גם אם הנקודה קטועה או לא מובנת.
 נקודה שמסומנת [חדשות טובות] חייבת להיות טובה באמת – הצלה, החלמה, הישג, חסד או הקלה. אם יש בה אסון, פיגוע, פגיעה, מחלה או עצב, או שהיא טובה רק בעיני צד אחד – ok=false.
 כש-ok=false: why קצר בעברית, ו-fix – הנקודה מתוקנת במשפט אחד או שניים שכל פרט בהם כתוב במקורות (בלי הפרט הבעייתי), או ריק אם אי אפשר.`;
@@ -183,6 +197,12 @@ async function gemini(env, system, user, schema) {
     // כל שגיאה (גם 400 של דגם אחד) – עוברים לדגם הבא; נכשלים רק כשכולם נפלו
     last = `${model} ${r.status} ${(await r.text()).slice(0, 200)}`;
   }
+  }
+  // "מיקום לא נתמך" תלוי בשרת של Cloudflare שבו רצנו: מנסים שוב מתוך אחסון החדשות, שיושב במקום קבוע
+  if (env.STORE && /location is not supported/i.test(String(last))) {
+    const r = await call(env, '/gemini', { system, user, schema });
+    if (r.data) return r;
+    last = r.error || last;
   }
   throw new Error(last);
 }
@@ -274,29 +294,29 @@ function isHoly(civil) { // civil = Date בצהרי היום בישראל
   if (civil.getDay() === 6) return true;
   return HebrewCalendar.getHolidaysOnDate(new HDate(civil), true)?.some(e => e.getFlags() & flags.CHAG) || false;
 }
-// האם עכשיו שבת או חג (מהדלקת נרות – 40 דק' לפני השקיעה בירושלים – עד צאת הכוכבים + מרווח)
+// האם עכשיו שבת או חג (מהדלקת נרות – 40 דק' לפני השקיעה בירושלים – עד 20 דקות אחרי השקיעה)
 export function holyNow(now = new Date()) {
   const p = israelParts(now);
   const today = new Date(p.y, p.m - 1, p.d, 12);
   const tomorrow = new Date(p.y, p.m - 1, p.d + 1, 12);
   const z = new Zmanim(JLM, today, false);
   const candle = new Date(z.sunset().getTime() - 40 * 60000);
-  const havdala = new Date(z.tzeit(8.5).getTime() + 10 * 60000);
+  const havdala = new Date(z.sunset().getTime() + HAVDALA_MIN * 60000);
   if (isHoly(today) && now < havdala) return true;
   if (isHoly(tomorrow) && now >= candle) return true;
   return false;
 }
-// מתי נגמרה השבת/החג של היום (הבדלה + 10 דק'); null אם היום לא היום האחרון של שבת/חג
+// מתי נגמרה השבת/החג של היום (שקיעה + 20 דק'); null אם היום לא היום האחרון של שבת/חג
 export function holyEndedAt(now = new Date()) {
   const p = israelParts(now);
   const today = new Date(p.y, p.m - 1, p.d, 12), tomorrow = new Date(p.y, p.m - 1, p.d + 1, 12);
   if (!isHoly(today) || isHoly(tomorrow)) return null;
-  return new Date(new Zmanim(JLM, today, false).tzeit(8.5).getTime() + 10 * 60000);
+  return new Date(new Zmanim(JLM, today, false).sunset().getTime() + HAVDALA_MIN * 60000);
 }
-// חלון מהדורת מוצאי שבת: 35 עד 100 דקות אחרי ההבדלה (ה-cron רץ בדקה 45 בכל שעה, אז תמיד יש פגיעה אחת)
+// חלון מהדורת מוצאי שבת: 5 עד 60 דקות אחרי היציאה. ה-cron רץ כל 5 דקות; כפילות נמנעת ב-/claim וב-/kind-latest
 export function shabbatDue(now = new Date()) {
   const h = holyEndedAt(now); if (!h) return false;
-  const m = (now - h) / 60000; return m >= 35 && m <= 100;
+  const m = (now - h) / 60000; return m >= 5 && m <= 60;
 }
 // כמה ימי שבת/חג רצופים היו ממש לפני היום (חג ושבת צמודים: מסתכלים עוד אחורה)
 function holyDaysBefore(now) {
@@ -327,13 +347,13 @@ export async function runEdition(env, { force = false, now = new Date(), push = 
       if (!isRun && !isLate) return { skipped: 'לא שעת ריצה' };
       const last = await call(env, '/latest');
       const lastAge = last?.at ? now - Date.parse(last.at) : Infinity;
-      if (lastAge < 90 * 60000) return { skipped: 'כבר יצא סיכום בשעה האחרונה' };
+      if (lastAge < 90 * 60000 && last?.kind !== 'shabbat') return { skipped: 'כבר יצא סיכום בשעה האחרונה' };
       if (isLate && lastAge < 10 * 3600000) return { skipped: 'אין צורך בריצה מאוחרת' };
-      if (last?.kind === 'shabbat' && lastAge < 5 * 3600000) return { skipped: 'יצאה מהדורת מוצאי שבת' };
     } else if (kind === 'shabbat') {
       if (!shabbatDue(now)) return { skipped: 'לא חלון מוצאי שבת' };
       const k = await call(env, '/kind-latest', { k: 'shabbat' });
       if (k?.at && now - Date.parse(k.at) < 5 * 3600000) return { skipped: 'מהדורת מוצאי שבת כבר יצאה' };
+      if (!(await call(env, '/claim', { k: 'shabbat', ms: 9 * 60000 })).ok) return { skipped: 'ריצת מוצאי שבת כבר בעבודה' };
     } else if (kind === 'weekly') {
       if (p.hour !== 9 || p.wd !== 'Fri') return { skipped: 'לא שישי 09:00' };
       const k = await call(env, '/kind-latest', { k: 'weekly' });
@@ -368,6 +388,8 @@ export async function runEdition(env, { force = false, now = new Date(), push = 
       try { ed = await summarize(env, items, kind === 'shabbat' ? { rules: SHABBAT_RULES } : {}); } catch (e) { ed = titlesOnly(items); ed.error = String(e.message || e).slice(0, 300); }
       if (ed.mode === 'summary' && ed.sections.main.length < 2) { const t = titlesOnly(items); t.error = 'מעט מדי נקודות עברו בדיקה' + (ed.checkError ? ' – ' + ed.checkError : ''); t.dropped = ed.dropped; ed = t; }
     } else ed = titlesOnly(items);
+    // במוצ"ש: אם הסיכום נכשל, מנסים שוב לפני שמוציאים כותרות בלבד
+    if (kind === 'shabbat' && !force && env.GEMINI_KEY && ed.mode === 'titles' && now - holyEndedAt(now) < 35 * 60000) return { skipped: 'הסיכום נכשל, ניסיון נוסף בעוד כמה דקות', error: ed.error };
   }
   const hd = new HDate(new Date(p.y, p.m - 1, p.d, 12));
   ed.at = now.toISOString();
@@ -394,7 +416,7 @@ export async function runEdition(env, { force = false, now = new Date(), push = 
 
 // ---------- מהדורה באנגלית: "Israel News in 3 Minutes" (24.11.2026) ----------
 // אותן נקודות בדיוק שכבר עברו בדיקה בעברית, מתורגמות ב-Gemini (בלי כתיבה מחדש ובלי מקורות חדשים).
-const EN_SRC = { 'ynet': 'Ynet', 'וואלה': 'Walla', 'מעריב': 'Maariv', 'ערוץ 7': 'Arutz Sheva (Channel 7)', 'ערוץ 14': 'Channel 14', 'סרוגים': 'Srugim', 'כיפה': 'Kipa', 'כיכר השבת': 'Kikar HaShabbat', 'בחדרי חרדים': 'BeChadrei Charedim', 'JDN': 'JDN', 'גלובס': 'Globes' };
+const EN_SRC = { 'ynet': 'Ynet', 'ישראל היום': 'Israel Hayom', 'אמס': 'Emess', 'וואלה': 'Walla', 'מעריב': 'Maariv', 'ערוץ 7': 'Arutz Sheva (Channel 7)', 'ערוץ 14': 'Channel 14', 'סרוגים': 'Srugim', 'כיפה': 'Kipa', 'כיכר השבת': 'Kikar HaShabbat', 'בחדרי חרדים': 'BeChadrei Charedim', 'JDN': 'JDN', 'גלובס': 'Globes' };
 const EN_NAMES = { 'בוקר': 'Morning edition', 'צהריים': 'Midday edition', 'ערב': 'Evening edition', 'מה היה בשבת ובחג': 'What happened over Shabbat and the holiday', 'מה קרה בשבת': 'What happened on Shabbat', 'מה קרה בחג': 'What happened on the holiday', 'השבוע ב-3 דקות': 'This week in 3 minutes' };
 const EN_SECTIONS = { main: 'Top stories', haredi: 'Haredi (ultra-Orthodox) community', economy: 'Economy and cost of living', good: '☀️ Good news of the week' };
 const EN_PAGE_URL = 'https://hakelim.com/kelim/machshev/chadashot/en/';
@@ -676,10 +698,10 @@ export default {
     return json({ name: 'החדשות ב-3 דקות', page: 'https://hakelim.com/kelim/machshev/chadashot/' });
   },
   async scheduled(event, env, ctx) {
-    // טריגר אחד בלבד (מסלול חינמי: 5 טריגרים לחשבון): "0,45 4-20 * * *", והשרת מחליט מה לעשות לפי השעה
+    // טריגר אחד בלבד (מסלול חינמי: 5 טריגרים לחשבון): "*/5 4-20 * * *", והשרת מחליט מה לעשות לפי השעה
     const t = new Date(event.scheduledTime || Date.now()), h = t.getUTCHours(), m = t.getUTCMinutes(), dow = t.getUTCDay();
     let kind = null;
-    if (m === 45 && h >= 15 && h <= 19) kind = 'shabbat';
+    if (h >= 14 && h <= 19 && shabbatDue(t)) kind = 'shabbat';
     else if (m === 0 && dow === 5 && (h === 6 || h === 7)) kind = 'weekly';
     else if (m === 0 && [4, 5, 10, 11, 17, 18, 19, 20].includes(h)) kind = '';
     if (kind === null) return;
@@ -797,7 +819,7 @@ async function vapidAuth(env, endpoint) {
   return `vapid t=${head}.${body}.${b64u(sig)}, k=${env.VAPID_PUBLIC}`;
 }
 export async function sendPush(env, endpoint) {
-  const r = await fetch(endpoint, { method: 'POST', headers: { authorization: await vapidAuth(env, endpoint), ttl: '21600', urgency: 'normal', 'content-length': '0' } });
+  const r = await fetch(endpoint, { method: 'POST', headers: { authorization: await vapidAuth(env, endpoint), ttl: '21600', urgency: 'high', 'content-length': '0' } });
   return r.status;
 }
 async function subKey(endpoint) { return 'sub:' + b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint))).slice(0, 32); }
@@ -832,6 +854,16 @@ export class Store {
       const kl = lt?.kind ? await this.s.get('kind:' + lt.kind) : null;
       if (kl?.at === body.at) { kl.en = body.en; await this.s.put('kind:' + lt.kind, kl); }
       return Response.json({ ok: !!(lt?.at === body.at) });
+    }
+    if (path === '/gemini') {
+      try { return Response.json(await gemini({ ...this.env, STORE: null }, body.system, body.user, body.schema)); }
+      catch (e) { return Response.json({ error: String(e.message || e).slice(0, 300) }); }
+    }
+    if (path === '/claim') { // נעילה קצרה כדי שריצות של כל 5 דקות לא יוציאו את אותה מהדורה פעמיים
+      const t = await this.s.get('claim:' + body.k);
+      if (t && Date.now() - t < body.ms) return Response.json({ ok: false });
+      await this.s.put('claim:' + body.k, Date.now());
+      return Response.json({ ok: true });
     }
     if (path === '/kind-latest') return Response.json((await this.s.get('kind:' + body.k)) || {});
     if (path === '/history') return Response.json((await this.s.get('history')) || []);

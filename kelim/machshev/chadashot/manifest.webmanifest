@@ -1,0 +1,27 @@
+{
+ "id": "/kelim/machshev/chadashot/",
+ "start_url": "/kelim/machshev/chadashot/?utm_source=pwa",
+ "scope": "/kelim/machshev/chadashot/",
+ "dir": "rtl",
+ "lang": "he",
+ "name": "החדשות ב-3 דקות",
+ "short_name": "חדשות",
+ "description": "סיכום חדשות רגוע 3 פעמים ביום. בחינם, מיזם חסד.",
+ "display": "standalone",
+ "background_color": "#0f1d1c",
+ "theme_color": "#0f1d1c",
+ "icons": [
+  {
+   "src": "/assets/icon-kelim-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-kelim-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
