@@ -66,6 +66,7 @@
       try { localStorage.setItem('m30_done', '1'); } catch (x) {}
       // מילוי מראש של המייל בטופס רשימת הפתיחה של קשר לחיים (נשאר במכשיר בלבד, לא בכתובת)
       try { if (mail) localStorage.setItem('sh-prefill', mail); } catch (x) {}
+      lsSet('m30-name', name); if (mail) { $('m30-mail').value = mail; $('m30-mailv').textContent = mail; mailField(false); }
       showGift(true);
     };
     fetch(ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true }).then(done, function () {
@@ -144,14 +145,8 @@
     var n = $(x[0]); if (n) n.addEventListener('click', function () { ga(x[1], { page: 'matanot_30' }); count(x[2]); });
   });
   if (q.get('utm_source') === 'mail') { ga('sh_mail_back', { page: 'matanot_30', campaign: q.get('utm_campaign') || '' }); count('mail_back'); }
-  var kf = $('m30-kform'), kopen = $('m30-kesher');
+  var kf = $('m30-kform');
   function kPressed(gr) { var b = kf.querySelector('[data-g="' + gr + '"] [aria-pressed="true"]'); return b ? b.value : ''; }
-  function openK(scroll) {
-    kf.hidden = false; kopen.hidden = true; kopen.setAttribute('aria-expanded', 'true');
-    if (scroll) $('m30-kesher-box').scrollIntoView();
-    kf.querySelector('[data-g="gender"] button').focus({ preventScroll: !!scroll });
-  }
-  kopen.addEventListener('click', function () { ga('kesher_click', { page: 'matanot_30', campaign: q.get('utm_campaign') || '' }); openK(false); });
   kf.addEventListener('click', function (e) {
     var b = e.target.closest('[data-g] button'); if (!b) return;
     Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
@@ -184,7 +179,7 @@
     fetch(API + '/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        btn.disabled = false; btn.textContent = 'להצטרף ולקבל את המתנה';
+        btn.disabled = false; btn.textContent = 'להצטרף ולקבל את המתנות';
         if (!j || j.error) { er.textContent = KERR[j && j.error] || 'לא הצלחנו לשמור כרגע. נסו שוב בעוד כמה דקות.'; return; }
         lsSet('m30-kg', d.gender); lsSet('sh-prefill', '');
         if (j.token) {
@@ -195,9 +190,60 @@
         if (j.code) lsSet('sh-code', j.code);
         if (j.token && d.ref) ga('sh_ref_join', { src: d.src });
         kitMail(d.email, d.gender, j.token, j.code);
+        prefillCard(d);
         showKit(d.gender, j.token, j.token ? 'נרשמת לרשימת הפתיחה של "קשר לחיים" 💛 המתנה כאן, ועותק שלה בדרך למייל שלך.'
           : 'המייל הזה כבר ברשימת הפתיחה 💛 הנה המתנה, ועותק שלה בדרך למייל שלך.', true);
-      }, function () { btn.disabled = false; btn.textContent = 'להצטרף ולקבל את המתנה'; er.textContent = 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.'; });
+      }, function () { btn.disabled = false; btn.textContent = 'להצטרף ולקבל את המתנות'; er.textContent = 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.'; });
+  });
+  // 10.12.2026: פרטי ההרשמה עוברים לכרטיס, וקישור הכרטיס פותח ישר את ההעלאה. כרטיס קיים בטלפון לא נדרס
+  function localCard() { try { return JSON.parse(lsGet('sh-kartis') || 'null') || {}; } catch (e) { return {}; } }
+  function prefillCard(d) {
+    if (Object.keys(localCard()).some(function (x) { return x !== 'theme' && localCard()[x]; })) return;
+    var k = localCard(); k.gender = d.gender; k.age = String(d.age); k.area = d.area;
+    lsSet('sh-kartis', JSON.stringify(k));
+    $('m30-cname').value = lsGet('m30-name');
+    composer(d.gender);
+    $('m30-cardf').hidden = false;
+  }
+  // עוזר הנוסח: לחיצות על תכונות -> "קצת עליי" ו"את מי מחפש/ת". מי שהקליד בעצמו – לא דורסים
+  var TRAITS = [['שמח', 'שמחה'], ['רגוע', 'רגועה'], ['חם', 'חמה'], ['משפחתי', 'משפחתית'], ['מצחיק', 'מצחיקה'], ['רציני', 'רצינית'], ['אנרגטי', 'אנרגטית'], ['שאפתן', 'שאפתנית']];
+  var LIKES = ['טיולים', 'מוזיקה', 'לימוד', 'אנשים', 'ספרים', 'ספורט', 'בישול', 'טבע'];
+  var WANTS = ['לב טוב', 'שמחת חיים', 'כנות', 'יציבות', 'חוש הומור', 'יראת שמיים', 'תקשורת פתוחה'];
+  function joinHe(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ו' + a[a.length - 1]; }
+  function composer(g) {
+    var about = $('m30-cabout'), want = $('m30-cwant');
+    function picked(id) { return Array.prototype.map.call($(id).querySelectorAll('[aria-pressed="true"]'), function (b) { return b.value; }); }
+    function write() {
+      var t = picked('m30-traits'), l = picked('m30-likes'), w = picked('m30-wants');
+      if (!about.dataset.own) about.value = [t.length ? 'אני ' + joinHe(t) + '.' : '', l.length ? (g === 'f' ? 'אוהבת ' : 'אוהב ') + joinHe(l) + '.' : ''].filter(String).join(' ');
+      if (!want.dataset.own) want.value = w.length ? (g === 'f' ? 'מחפשת בן זוג עם ' : 'מחפש בת זוג עם ') + joinHe(w) + (g === 'f' ? ', שרוצה לבנות בית.' : ', שרוצה לבנות בית.') : '';
+    }
+    [['m30-traits', TRAITS.map(function (x) { return x[g === 'f' ? 1 : 0]; })], ['m30-likes', LIKES], ['m30-wants', WANTS]].forEach(function (p) {
+      var box = $(p[0]); box.textContent = '';
+      p[1].forEach(function (t) {
+        var b = el('button', '', t); b.type = 'button'; b.value = t; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); write(); });
+        box.appendChild(b);
+      });
+    });
+    [about, want].forEach(function (x) { x.addEventListener('input', function () { x.dataset.own = x.value ? '1' : ''; }); });
+  }
+  $('m30-help').addEventListener('click', function () {
+    ga('sh_card_help', { page: 'matanot_30' });
+    this.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('שלום גילעד, אשמח לעזרה בכרטיס השידוכים 💍\nשם: ' + ($('m30-cname').value.trim() || lsGet('m30-name')) +
+      '\nגיל: \nאזור: \nעיסוק: \n3 מילים עליי: \nאת מי אני מחפש/ת: \n(את הנוסח הסופי אאשר לפני שעולה)');
+  });
+  $('m30-card-a').addEventListener('click', function () {
+    ga('sh_card_from_gift', { page: 'matanot_30' });
+    if (!$('m30-cardf').hidden) {
+      var k = localCard(), n = $('m30-cname').value.trim(), ab = $('m30-cabout').value.trim(), wt = $('m30-cwant').value.trim(), wk = $('m30-cwork').value.trim();
+      if (n) k.name = n;
+      if (ab) k.about = ab;
+      if (wt) k.want = wt;
+      if (wk) k.work = wk;
+      lsSet('sh-kartis', JSON.stringify(k));
+    }
+    if (lsGet('sh-kartis')) this.hash = 'maagar';
   });
   // מי שכבר ברשימה (בטלפון הזה): המתנה מוכנה בלי טופס. מגדר מהמכשיר, ואם אין – מהשרת
   (function () {
@@ -208,7 +254,7 @@
       else fetch(API + '/me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: t }) })
         .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) { lsSet('m30-kg', j.gender); showKit(j.gender, t, 'כבר ברשימת הפתיחה 💛 הנה המתנה השנייה שלך.', false); } }).catch(function () {});
       if (location.hash === '#kit') { showGift(false); $('m30-kit').scrollIntoView(); }
-    } else if (location.hash === '#kit') { showGift(false); openK(true); }
+    } else if (location.hash === '#kit') { showGift(false); $('m30-kesher-box').scrollIntoView(); }
   })();
   // כותרת לפי המודעה: מודעות dati_* מדברות על פגישה בשידוך
   if (/^dati/.test(q.get('utm_content') || '')) {

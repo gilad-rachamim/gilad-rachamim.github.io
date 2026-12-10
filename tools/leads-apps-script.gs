@@ -1088,7 +1088,8 @@ function sheelotUrl_(path, n, hash) {
 }
 // joined: המייל כבר ברשימת הפתיחה (שורת "קשר לחיים: הצטרפות" בגיליון) – שורת תודה במקום ההזמנה
 function sheelotJoin_(n, joined) {
-  if (joined) return '<div style="margin-top:20px;padding:12px 16px;border-radius:12px;background:#fff9e8">תודה שהצטרפת לרשימת הפתיחה של "קשר לחיים" 💛 אעדכן אותך במייל כשהמאגר נפתח.</div>';
+  if (joined) return '<div style="margin-top:20px;padding:12px 16px;border-radius:12px;background:#fff9e8">תודה שהצטרפת לרשימת הפתיחה של "קשר לחיים" 💛 אעדכן אותך במייל כשהמאגר נפתח.<br>' +
+    'עוד לא העלית כרטיס? זה לוקח דקה, ומקרב את הפתיחה:<br>' + gBtn(sheelotUrl_('/kelim/shiduchim/kartis/', n), 'להעלות את הכרטיס שלי') + '</div>';
   return '<div style="margin-top:20px;padding:14px 16px;border:2px solid #e8b94a;border-radius:12px;background:#fff9e8">' +
     '<b style="font-size:17px">🎁 מתנה שנייה מחכה לך: מה כותבים אחרי הפגישה?</b><br>' +
     'מצטרפים לרשימת הפתיחה של "קשר לחיים" ומקבלים מיד ערכת הפגישה השנייה: 10 הודעות מוכנות לאחרי הפגישה + 20 רעיונות לפגישה שנייה. ' +
@@ -1179,6 +1180,8 @@ function kesherJoin_(p) {
   else {
     var inner = gHello(name) + ',<br><br>תודה שהצטרפת לרשימת הפתיחה של "קשר לחיים" 💛 הנה המתנה השנייה, כמו שהבטחתי: ' +
       '10 הודעות מוכנות לאחרי הפגישה הראשונה, ו-20 רעיונות לפגישה שנייה ושלישית. מחליפים את ___ במשהו שהיה בפגישה, ושולחים.<br><br>' + kitHtml_(g) +
+      '<br><b style="font-size:17px">עוד צעד אחד: הכרטיס שלך 💍</b><br>מספיק שם, גיל ואזור. הכרטיס לא מופיע בגוגל, ועובר אישור לפני פרסום.<br>' +
+      gBtn(CFG.SITE + '/kelim/shiduchim/kartis/?utm_source=mail&utm_medium=series&utm_campaign=sheelot_kit' + (tok ? '#me=' + tok : ''), 'להעלות את הכרטיס שלי') +
       (tok ? '<br><b>האזור האישי שלך ב"קשר לחיים"</b><br>שם מסמנים פנוי/תפוס, מזמינים חברים, ואפשר להסיר את עצמך בכל רגע. הקישור אישי, כדאי לשמור אותו:<br>' +
         gBtn(CFG.SITE + '/kelim/shiduchim/#me=' + tok, 'לאזור האישי שלי') : '') +
       '<br><br>אעדכן אותך במייל כשהמאגר נפתח. מיזם חסד, בלי כוונת רווח.' + sheelotShare_('kit', invite) + sheelotShutaf_('kit');

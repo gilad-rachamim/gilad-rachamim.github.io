@@ -97,8 +97,11 @@
       if (!built()) { say(state, 'קודם ממלאים את הכרטיס שלמעלה (זו עדיין הדוגמה), ואז מעלים אותו.', true); return; }
       say(state, '');
       show();
+      preview(); setTimeout(preview, 900);
       form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    function preview() { var c = $('sk-canvas'), i = $('ma-preview'); if (!c || !i) return; try { i.src = c.toDataURL('image/jpeg', .85); i.hidden = false; } catch (e) {} }
+    ['input', 'click', 'change'].forEach(function (ev) { document.addEventListener(ev, function () { if (!form.hidden) setTimeout(preview, 150); }); });
     openBtn.addEventListener('click', function () { ga('sh_card_open'); open(); });
     var yes = $('ma-yes');
     if (yes) yes.addEventListener('click', function (e) { e.preventDefault(); ga('sh_card_yes'); open(); $('maagar').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
