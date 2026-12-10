@@ -30,6 +30,7 @@ SHARE = {  # שליחת המדריך להורים לחבר
     "metaplim": "/kelim/tipul-post-trauma/?utm_source=whatsapp&utm_medium=group&utm_campaign=ari",  # קבוצת ארי (1.12.2026)
     "kesher": "/kelim/matanot/30-sheelot/?utm_source=whatsapp&utm_medium=lead&utm_campaign=sheelot_join#matana",  # קשר לחיים (5.12.2026)
     "hirshama": "/kelim/matanot/30-sheelot/?utm_source=whatsapp&utm_medium=lead&utm_campaign=hirshama#kit",  # הרשמה עצמית ל"קשר לחיים" (6.12.2026)
+    "tosaf": "/kelim/machshev/chatima/tosaf/?utm_source=go&utm_medium=send_to_pc&utm_campaign=tosaf",  # שליחה מהטלפון למחשב (10.12.2026)
     "daf": "/kelim/tochen/hakraa/?tzilum=1&utm_source=whatsapp&utm_medium=share&utm_campaign=daf_tzilum",  # לצלם דף ולשמוע (7.12.2026)
     "horim": "/kelim/horut/hadrachat-horim/?utm_source=go&utm_medium=short&utm_campaign=horut",  # קורס הדרכת ההורים (5.12.2026)
 }
@@ -59,6 +60,9 @@ def preview(path):
 
 
 OWN = {  # תצוגה מקדימה משלה (כותרת, תיאור, תמונה) – כשדף היעד מדבר על דבר אחר
+    "tosaf": ("לפתוח במחשב: התוסף לכרום – חתימה על PDF בג׳ימייל",
+              "פותחים את הקישור במחשב ומוסיפים לכרום. כפתור ״למלא ולחתום״ ליד כל PDF בג׳ימייל. בחינם, בלי הרשמה ובלי פרסומות.",
+              BASE + "/assets/og/kelim-machshev-chatima-tosaf.jpg?v=5"),
     "hirshama": ("קשר לחיים: הרשמה לרשימת הפתיחה, חצי דקה, בחינם",
                  "אתר שידוכים בחינם לקשר רציני שמוביל לחתונה. נרשמים בחצי דקה, ומקבלים מיד את ערכת הפגישה השנייה: 20 שאלות, 20 רעיונות ו-10 הודעות מוכנות.",
                  BASE + "/assets/og/kelim-shiduchim.jpg?v=5"),
