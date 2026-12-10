@@ -22,6 +22,7 @@ GUIDE = {  # שם קצר -> נתיב היעד
     "kartis": "/mohel/kartis/gilad-rachamim-mohel.vcf",
 }
 SHARE = {  # שליחת המדריך להורים לחבר
+    "miketz": "/kodesh/sipurim/parasha/miketz/?utm_source=video&utm_medium=share&utm_campaign=miketz",  # הכתובת הצרובה בסרטון (10.12.2026)
     "ulpan-yt": "/kelim/shir/ulpan/?utm_source=youtube&utm_medium=video&utm_campaign=ulpan_minuf",  # מינוף האולפן (7.12.2026)
     "ulpan-fb": "/kelim/shir/ulpan/?utm_source=facebook&utm_medium=social&utm_campaign=ulpan_minuf",
     "ulpan-ig": "/kelim/shir/ulpan/?utm_source=instagram&utm_medium=social&utm_campaign=ulpan_minuf",

@@ -134,12 +134,28 @@ AHAVA = "שלום גילעד, קיבלתי את ערכת שולחן השבת ו�
 SHARE_TXT = f"מצאתי ערכת שולחן שבת בחינם לפרשת {d['parasha']}: 10 דברי תורה של דקה וחידון לילדים. נרשמים כאן ומקבלים למייל: {SHARE}"
 mk = mekarev(d["parasha"])
 mk_html = f"<p><b>המשפט המקרב של השבוע:</b></p><blockquote>“{e(mk)}”</blockquote>" if mk else ""
+def sipurim(name):
+    """כרטיס "7 סיפורים לילדים" בדף התודה – רק כשיש לפרשה סיפורים וסרטון."""
+    meta = json.loads((ROOT / "data" / "sipurim" / "parasha-meta.json").read_text(encoding="utf-8"))
+    key = next((k for k, v in meta.items() if v["name"] == name), "")
+    if not (key and (ROOT / "assets" / "sipurim" / f"sipur-{key}-hakelim.mp4").exists()):
+        return ""
+    return f"""
+<section class="pr-card" aria-labelledby="sp-h">
+<h2 id="sp-h">🕯️ וגם לילדים: 7 סיפורים על פרשת {e(name)} + סרטון מצויר</h2>
+<p>סיפור קצר לכל לילה, וסרטון שאפשר לשלוח לחברים. בחינם, בלי הרשמה ובלי פרסומות.</p>
+<a class="mt-btn mt-gold" data-ev="sipurim_toda" href="/kodesh/sipurim/parasha/{key}/?utm_source=toda&utm_medium=page&utm_campaign={key}">לסיפורים ולסרטון</a>
+</section>
+"""
+
+
+sp_html = sipurim(d["parasha"])
 thanks = f"""
 <p class="mt-ok" aria-hidden="true">🕯️</p>
 <h1 class="mt-center">הערכה בדרך למייל שלכם</h1>
 <p class="mt-center">אפשר להוריד אותה כבר עכשיו. המייל לא הגיע? כדאי להסתכל בספאם ובלשונית "קידומי מכירות".</p>
 <a class="mt-btn mt-gold" data-ev="download" href="{PDF}" target="_blank" rel="noopener">להוריד את הערכה לפרשת {e(d['parasha'])} (PDF)</a>
-
+{sp_html}
 <section class="pr-card" aria-labelledby="hr-h">
 <h2 id="hr-h">🎁 עוד מתנה להורים – קורס הדרכת הורים בחינם</h2>
 <p>מה אומרים כשהילד לא מקשיב או לא מסכים – משפטים מוכנים, בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות.</p>
