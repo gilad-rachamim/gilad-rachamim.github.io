@@ -967,7 +967,7 @@
   <url><loc>https://hakelim.com/kodesh/parasha/pinchas/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/reeh/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/shemini/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kodesh/parasha/shemot/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/parasha/shemot/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/shlach/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/shoftim/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/tazria/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
@@ -975,7 +975,7 @@
   <url><loc>https://hakelim.com/kodesh/parasha/tetzaveh/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/toldot/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/tzav/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kodesh/parasha/vaera/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/parasha/vaera/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/vaetchanan/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/vayakhel/</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/parasha/vayechi/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
@@ -1054,36 +1054,48 @@
   <url><loc>https://hakelim.com/kodesh/sipurim/laila/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/midot/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/parasha/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/parasha/shemot/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/parasha/vaera/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/parasha/vayechi/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/parasha/vayigash/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/ahron-sameach-balev/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/al-tira-ani-itcha/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/al-tiraeu/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/ananit-mechapeset-bayit/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/ani-achrai-al-ach-sheli/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/ani-yosef/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/arba-etzbaot/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/ari-vehachoshech/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/bein-hakanim/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/chalat-savta-rachel/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/chanukiya-bapetach/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/chanut-hachalomot/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/chataltula-bageshem/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/chaver-chadash-bagan/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/chemda-vehaboker/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/chidat-pua/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/dagi-holech-lishon/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/dubi-lo-nirdam/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/duvdevan-shomer/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/etz-shel-saba-eliyahu/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/gam-atah-gadol/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/gila-hagirafa/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/hadelet-hagdola/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/hahavtacha-shel-yosef/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/hakol-haya-letova/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/hamalach-hagoel/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/hapgisha/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/har-hamakshiv/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/hashir-shel-serach/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/hateiva-hakatana/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/havtacha-gam-lefaro/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/hayad-shehigia/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/hillel-hazaken/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/lekol-ach-bracha/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/matityahu-lo-mishtachave/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/meatim-mul-rabim/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/mi-rishon/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/moshe-vehagdi/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/nemali-vehayareach/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/ner-shel-shira/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/nesicha-vehasheket/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
@@ -1099,14 +1111,18 @@
   <url><loc>https://hakelim.com/kodesh/sipurim/s/shamash-shel-hakita/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/shema-yisrael-bapgisha/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/shema-yisrael-saviv-hamita/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/shira-vehamigdal/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/shnei-tsavim/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/shtei-bakashot/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/smicha-shel-yael/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/tali-hakivsa/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/tapuach-lo-mitgalgel/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/tapuach-shel-yoav/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/tzfardea-batanur/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/yareach-vepanas/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/yehudit-hachachama/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/yesimcha-elokim/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/sipurim/s/yoav-vehaberez/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/yosef-veechav/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/ziv-habalon/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/sipurim/s/zot-chanuka/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
