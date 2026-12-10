@@ -12,6 +12,7 @@ os.environ.setdefault('TTS_TAG', 'sipur-video')
 import voice
 
 FPS, SR, CEIL = 25, 48000, 675000
+MORE = 'עוד סיפור לשבת מחכה לכם. בקשו מאבא או מאמא.'
 TAGS = {'[שקט]': ('silence', 1.2), '[וואו]': ('wow', 1.3), '[נהנון]': ('silence', 0.5)}
 
 
@@ -77,7 +78,8 @@ def build(story, sc, vertical):
         voice_at.append((at, x))
 
     q = sc['hook']
-    x = tts(q)
+    tag = sc.get('open_tag')
+    x = tts((tag + '. ' if tag else '') + q)
     add(x, 0.25)
     t = max(3.0, len(x) / SR + 0.6)
     open_end = t
@@ -114,8 +116,12 @@ def build(story, sc, vertical):
         sub_at = t - end0
         x = tts(story['goodnight'])
         add(x, t)
-        t += len(x) / SR + 2.2
-        end = {'t0': end0, 'q': story['question'], 'sub': sc.get('end_sub', 'שבת שלום'), 'sub_at': sub_at}
+        t += len(x) / SR + 1.2
+        more_at = t - end0
+        x = tts(MORE)
+        add(x, t + 0.3)
+        t += max(6.5, len(x) / SR + 1.0)
+        end = {'t0': end0, 'q': story['question'], 'sub': sc.get('end_sub', 'שבת שלום'), 'sub_at': sub_at, 'more_at': more_at}
     total = t
     end['url'] = sc.get('end_url')
 
@@ -143,9 +149,9 @@ def build(story, sc, vertical):
         cuts.append(b)
         for j in range(len(cuts) - 1):
             m = list(sh.get('cam', [0, 1.05, 0, 1.15]))
-            if j % 2:  # זווית קרובה על הדמות המרכזית
+            if j % 2:  # זווית קרובה על הדמות המרכזית; cam2 = זווית מפורשת, כדי לא לחתוך דמויות
                 fx = sh.get('focus', m[0])
-                m = [fx, m[1] + 0.32, fx, m[3] + 0.36]
+                m = list(sh['cam2']) if sh.get('cam2') else [fx, m[1] + 0.32, fx, m[3] + 0.36]
             shots.append(dict(sh, t0=cuts[j], t1=cuts[j + 1], cam=m))
     longest = max(s['t1'] - s['t0'] for s in shots)
 
@@ -163,7 +169,7 @@ def build(story, sc, vertical):
         with open(os.path.join(ROOT, 'assets/fonts/studio/rubik-300_900-%s.woff2' % sub), 'rb') as f:
             fonts[fam] = base64.b64encode(f.read()).decode()
     data = {'vertical': vertical, 'fps': FPS, 'frames': n, 'shots': shots, 'caps': caps, 'wows': wows, 'env': env, 'fonts': fonts, 'mark': sc.get('mark'),
-            'open': {'t1': open_end, 'q': q, 'shot': sc['hook_shot']}, 'end': end}
+            'open': {'t1': open_end, 'q': q, 'tag': tag, 'shot': sc['hook_shot']}, 'end': end}
     audio = mix(track, shots, wows, end0)
     print('%s: %.1f שניות, %d שוטים (הארוך %.1f)' % ('9:16' if vertical else '16:9', total, len(shots), longest))
     return data, audio
@@ -233,6 +239,12 @@ def main():
         story = next(s for s in json.load(f) if s['slug'] == a.slug)
     with open(os.path.join(HERE, 'scenes', a.slug + '.json'), encoding='utf-8') as f:
         sc = json.load(f)
+    # שער לפני רינדור: הגייה, שמע, נרות, חיבוק, פתיחה – נעצר לפני שמוציאים קול או פריימים
+    sys.path.append(os.path.expanduser('~/.claude/skills/video-pack/scripts'))
+    import story_gate
+    bad = story_gate.pre_problems(story, sc)
+    if bad:
+        raise SystemExit('שער לפני רינדור נכשל:\n- ' + '\n- '.join(bad))
     a.out = a.out or os.path.expanduser('~/Videos/sipurim/' + os.path.splitext(os.path.basename(a.json))[0])
     os.makedirs(a.out, exist_ok=True)
     used0 = voice.gc_used()
@@ -253,7 +265,7 @@ def main():
 
             def thumb():
                 with open(os.path.join(a.out, 'thumbnail.jpg'), 'wb') as f:
-                    f.write(base64.b64decode(page.evaluate('t => thumb(t)', {'title': sc['thumb_title'], 'shot': sc['thumb_shot']})))
+                    f.write(base64.b64decode(page.evaluate('t => thumb(t)', {'title': sc['thumb_title'], 'shot': sc['thumb_shot'], 'pill': sc.get('thumb_pill'), 'free': sc.get('thumb_free')})))
 
             if a.mode == 'thumb':
                 thumb()

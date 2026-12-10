@@ -15,6 +15,29 @@
     A.ell(c, -2, -24, 14, 11, '#fff'); [-16, 0, 14].forEach(x => A.ell(c, x, -38, 5, 6, '#fff'));
     c.restore();
   }
+  function donkey(c, o) {
+    const s = o.s || 1, g = '#9a948c', d = '#6f6a63'; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s * (o.face || 1), s);
+    [-56, -34, 40, 62].forEach(x => { A.line(c, [x, -88, x, -6], g, 17); A.ell(c, x, -5, 12, 8, '#2b2320'); });
+    A.line(c, [-84, -118, -112, -60], d, 10); A.ell(c, 0, -112, 94, 46, g); A.line(c, [62, -122, 100, -178], g, 46);
+    A.ell(c, 108, -232, 11, 40, d, -0.2); A.ell(c, 136, -230, 11, 40, g, 0.25);
+    A.ell(c, 128, -180, 50, 28, g, 0.5); A.ell(c, 160, -162, 22, 20, '#e6ded2'); A.ell(c, 128, -192, 6, 7, '#2b2320');
+    for (let i = 0; i < 26; i++) A.line(c, [150 + (i * 23) % 90, -4 - (i % 4) * 9, 168 + (i * 31) % 90, -22 - (i % 5) * 8], i % 2 ? '#e8bd45' : '#c9962a', 6);
+    c.restore();
+  }
+  function basin(c, o) {
+    const s = o.s || 1; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+    A.ell(c, 0, 4, 118, 18, 'rgba(0,0,0,.22)');
+    A.P(c, 'M-110 -62 L110 -62 L82 0 L-82 0 Z', '#c58b3c'); A.ell(c, 0, -62, 110, 26, '#e3b062'); A.ell(c, 0, -62, 92, 18, '#4fb8f5');
+    [[-44, -92], [10, -112], [52, -88]].forEach(p => A.ell(c, p[0], p[1], 7, 11, '#9fdcff'));
+    c.restore();
+  }
+  function door(c, o) {
+    c.save(); c.translate(o.x || 0, o.y || 0);
+    A.rr(c, -190, -660, 380, 660, 24, '#6b4122'); A.rr(c, -160, -630, 320, 630, 14, '#1d2a52');
+    for (let i = 0; i < 9; i++) A.ell(c, -130 + (i * 97) % 270, -600 + (i * 61) % 230, 5, 5, '#fff3b0');
+    A.P(c, 'M160 -630 L262 -596 L262 22 L160 0 Z', '#a8692f'); A.ell(c, 244, -300, 11, 11, '#f1c232');
+    c.restore();
+  }
   function basket(c, o) {
     const s = o.s || 1, t = o.t || 0; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
     A.ell(c, 0, 0, 170, 20, 'rgba(0,0,0,.22)');
@@ -27,6 +50,49 @@
     A.rr(c, -160, -184, 320, 26, 13, '#a2652a');
     c.restore();
   }
+  function sock(c, o) {
+    const s = o.s || 1; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+    A.ell(c, 14, 6, 70, 10, 'rgba(0,0,0,.25)');
+    A.line(c, [-26, -58, -20, -14], '#e8433f', 36); A.line(c, [-20, -14, 48, -10], '#e8433f', 34);
+    A.line(c, [-40, -52, -12, -55], '#fff', 9); A.line(c, [-38, -36, -10, -39], '#fff', 9); A.ell(c, 50, -10, 17, 17, '#ffd166');
+    c.restore();
+  }
+  function curtain(c, o) {
+    c.save(); c.translate(o.x || 0, o.y || 0);
+    A.windowArch(c, 0, -230, 280, 420, A.DAYSKY, o.t || 0, false, true);
+    A.rr(c, -230, -700, 460, 18, 9, '#6e4526');
+    A.P(c, 'M-210 -690 L-40 -690 C-60 -470 -120 -330 -90 -30 L-220 -30 C-190 -300 -230 -500 -210 -690 Z', '#8e3b63');
+    A.P(c, 'M210 -690 L110 -690 C120 -470 170 -330 130 -30 L220 -30 C190 -300 230 -500 210 -690 Z', '#8e3b63');
+    [-180, -130, 175].forEach(x => A.line(c, [x, -660, x + 12, -360, x - 4, -60], '#a85480', 10));
+    c.restore();
+  }
+  function closet(c, o) {
+    c.save(); c.translate(o.x || 0, o.y || 0);
+    A.rr(c, -170, -620, 340, 620, 18, '#8a5a34'); A.rr(c, -148, -596, 296, 560, 8, '#4a2d18');
+    A.line(c, [-140, -540, 140, -540], '#d9b97a', 8);
+    [['#6aa9d8', -112], ['#ffd166', -46], ['#e8697d', 20], ['#8ac98a', 86]].forEach(a => { A.line(c, [a[1] + 22, -540, a[1] + 22, -512], '#d9b97a', 4); A.P(c, `M${a[1]} -514 L${a[1] + 46} -514 L${a[1] + 58} -300 L${a[1] - 12} -300 Z`, a[0]); });
+    A.rr(c, -134, -190, 268, 66, 10, '#a8692f'); A.rr(c, -134, -112, 268, 66, 10, '#a8692f'); A.ell(c, 0, -157, 10, 10, '#f1c232'); A.ell(c, 0, -79, 10, 10, '#f1c232');
+    A.P(c, 'M-170 -620 L-252 -590 L-252 22 L-170 0 Z', '#a8692f'); A.P(c, 'M170 -620 L252 -590 L252 22 L170 0 Z', '#a8692f');
+    A.ell(c, -234, -300, 10, 10, '#f1c232'); A.ell(c, 234, -300, 10, 10, '#f1c232');
+    c.restore();
+  }
+  function balcony(c, o) {
+    c.save(); c.translate(o.x || 0, o.y || 0);
+    A.rr(c, -180, -660, 360, 660, 20, '#fdf6e8'); c.fillStyle = A.lin(c, 0, -636, 0, -40, A.DAYSKY); c.fillRect(-154, -636, 308, 612);
+    A.glow(c, 70, -520, 140, 'rgba(255,210,110,.7)'); A.ell(c, 70, -520, 40, 40, '#ffd45e');
+    [[-154, 120, 150], [-34, 90, 210], [56, 98, 120]].forEach(a => A.rr(c, a[0], -230 - a[2], a[1], a[2] + 40, 4, '#f0d9a8'));
+    c.fillStyle = '#c9a97c'; c.fillRect(-154, -190, 308, 166);
+    A.line(c, [-154, -210, 154, -210], '#4a4f66', 16); for (let x = -130; x <= 130; x += 44) A.line(c, [x, -210, x, -30], '#4a4f66', 9);
+    A.rr(c, 100, -92, 46, 62, 8, '#b5603a'); [[104, -112], [124, -128], [142, -108]].forEach(p => A.ell(c, p[0], p[1], 18, 18, '#4f9a4a'));
+    A.line(c, [0, -636, 0, -214], '#fdf6e8', 12);
+    c.restore();
+  }
+  function foot(c, o) {
+    const s = o.s || 1; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+    A.line(c, [-60, 4, -6, -8], '#6aa9d8', 40); A.ell(c, 14, -22, 22, 34, '#f2c29a', 0.35);
+    [[10, -58, 10], [25, -53, 8], [36, -44, 7], [43, -33, 6]].forEach(p => A.ell(c, p[0], p[1], p[2], p[2], '#f2c29a'));
+    c.restore();
+  }
   function bigq(c, o, t) {
     c.save(); c.translate(o.x || 0, (o.y || 0) + Math.sin(t * 2.4) * 14); c.rotate(Math.sin(t * 1.7) * 0.08);
     c.font = FONT(220 * (o.s || 1)); c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = 30; c.strokeStyle = '#3a1768'; c.strokeText('?', 0, 0); c.fillStyle = '#ffe14d'; c.fillText('?', 0, 0); c.restore();
@@ -37,11 +103,20 @@
     const y = (it.y || 0) - (it.hop ? Math.abs(Math.sin(t * 5.2 + (it.x || 0))) * 46 : 0);
     const o = Object.assign({}, it, { x, y, t });
     switch (it.k) {
-      case 'hug': return A.hug(c, o);
       case 'cat': return A.cat(c, o);
-      case 'table': return A.shabbatTable(c, Object.assign(o, { y: undefined, w: (it.w || 1300) * Math.max(vx, 0.8) }));
+      case 'table': return A.shabbatTable(c, Object.assign(o, { y: undefined, w: (it.w || 1300) * Math.max(vx, 0.8), loaf: vx < 1 ? 0.55 : 0.86 }));
       case 'bed': return A.bed(c, o);
-      case 'cup': return A.cup(c, x, y, it.s || 1);
+      case 'hug': return A.hug(c, o);
+      case 'kidhug': return A.kidHug(c, o);
+      case 'sock': return sock(c, o);
+      case 'curtain': return curtain(c, o);
+      case 'closet': return closet(c, o);
+      case 'balcony': return balcony(c, o);
+      case 'foot': return foot(c, o);
+      case 'cup': return A.cup(c, x, y, it.s || 1, it.water ? '#4fb8f5' : null);
+      case 'donkey': return donkey(c, o);
+      case 'basin': return basin(c, o);
+      case 'door': return door(c, o);
       case 'bowl': return bowl(c, o);
       case 'basket': return basket(c, o);
       case 'q': return bigq(c, o, t);
@@ -58,7 +133,7 @@
     const V = D.vertical, base = (V ? 1.3 : 1) * W / (V ? 1080 : 1920), vx = V ? 0.55 : 1;
     const m = sh.cam || [0, 1.05, 0, 1.15], e = ease(clamp(k, 0, 1));
     const camx = (m[0] + (m[2] - m[0]) * e) * vx, zr = m[1] + (m[3] - m[1]) * e;
-    const fy = (V ? 1330 : 880) * H / (V ? 1920 : 1080) + (zr - 1) * 190 * base;
+    const fy = (V ? 1330 : 880) * H / (V ? 1920 : 1080) + (zr - 1) * 190 * base + (sh.dy || 0) * (V ? 0 : 1) * W / 1920;
     const bg = A.BG[sh.bg || 'shulchan'];
     const layer = (par, zk, fn) => {
       const z = (1 + (zr - 1) * zk) * base, lx = camx * par;
@@ -114,16 +189,24 @@
   function openCard(c, W, H, t) {
     const o = D.open, V = D.vertical;
     scene(c, W, H, o.shot, t / o.t1, t, 0);
-    const y = V ? 420 : 215;
-    band(c, W, y - (V ? 330 : 240), V ? 660 : 480, 0.86);
+    const y = V ? 1520 : 900;
+    band(c, W, y - (V ? 330 : 220), V ? 660 : 440, 0.9);
     const pop = 1 + 0.12 * (1 - ease(clamp(t / 0.35, 0, 1)));
     c.save(); c.translate(W / 2, y); c.scale(pop, pop);
-    block(c, o.q, 0, 0, V ? 170 : 165, W * 0.92, '#ffe600'); c.restore();
+    block(c, o.q, 0, 0, V ? 150 : 140, W * 0.94, '#ffe600'); c.restore();
+    if (o.tag) block(c, o.tag, V ? W / 2 : W - 380, V ? 250 : 130, V ? 120 : 108, W * 0.9, '#ffffff', '#d6246e');
   }
   function endCard(c, W, H, t) {
     const o = D.end, V = D.vertical, u = t - o.t0;
     const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#5b1fb0'); g.addColorStop(0.55, '#d6246e'); g.addColorStop(1, '#ff8a1f'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     const r = A.rnd(4); for (let i = 0; i < 70; i++) { c.save(); c.globalAlpha = 0.25 + 0.2 * Math.sin(t * 2 + i); A.star5(c, r() * W, r() * H, 8 + r() * 18, '#fff3a8'); c.restore(); }
+    if (o.more_at != null && u >= o.more_at) {
+      block(c, 'עוד סיפור לשבת', W / 2, V ? 600 : 260, V ? 150 : 160, W * 0.92, '#ffe600');
+      block(c, 'להורים: המקורות ועוד סיפורים באתר', W / 2, V ? 1000 : 560, V ? 90 : 76, W * 0.9, '#ffffff');
+      c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(W / 2 - 440, V ? 1300 : 720, 880, 170, 85); c.fill();
+      c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(110, 900); c.fillStyle = '#3a1768'; c.fillText('hakelim.com', W / 2, (V ? 1300 : 720) + 90); c.restore();
+      return;
+    }
     block(c, o.q, W / 2, V ? 560 : 300, V ? 108 : 100, W * 0.88, '#ffffff');
     if (u >= (o.sub_at || 0)) block(c, o.sub, W / 2, V ? 1060 : 640, V ? 150 : 170, W * 0.92, '#ffe600');
     c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(W / 2 - 330, V ? 1440 : 860, 660, 130, 65); c.fill();
@@ -180,8 +263,9 @@
     const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; scene(tmp.getContext('2d'), W, H, th.shot, 1, 1.3, 0); c.drawImage(tmp, 0, 0); c.restore();
     const g = c.createLinearGradient(W, 0, W * 0.3, 0); g.addColorStop(0, 'rgba(70,10,160,.96)'); g.addColorStop(0.7, 'rgba(210,20,110,.75)'); g.addColorStop(1, 'rgba(210,20,110,0)'); c.fillStyle = g; c.fillRect(W * 0.3, 0, W * 0.7, H);
     const draw = (txt, y, px, col) => { c.save(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; let p = px; c.font = FONT(p); while (c.measureText(txt).width > 660) { p -= 4; c.font = FONT(p); } stroked(c, txt, 910, y, col, p * 0.22, '#16052e'); c.restore(); };
-    draw(th.title[0], 185, 170, '#ffffff'); draw(th.title[1], 385, 230, '#ffe600');
-    c.save(); c.translate(950, 600); c.rotate(-0.06); c.fillStyle = '#00c853'; c.strokeStyle = '#fff'; c.lineWidth = 10; c.beginPath(); c.roundRect(-220, -68, 440, 136, 36); c.fill(); c.stroke(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(100); c.fillStyle = '#fff'; c.fillText('בחינם!', 0, 6); c.restore();
+    draw(th.title[0], 190, 260, '#ffe600'); draw(th.title[1], 430, 220, '#ffffff');
+    c.save(); c.translate(950, 600); c.rotate(-0.06); c.fillStyle = '#00c853'; c.strokeStyle = '#fff'; c.lineWidth = 10; c.beginPath(); c.roundRect(-220, -68, 440, 136, 36); c.fill(); c.stroke(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(th.pill ? 64 : 100); c.fillStyle = '#fff'; c.fillText(th.pill || 'בחינם!', 0, 6); c.restore();
+    if (th.free) { c.save(); c.translate(450, 92); c.rotate(-0.09); c.fillStyle = '#ffe600'; c.strokeStyle = '#16052e'; c.lineWidth = 10; c.beginPath(); c.roundRect(-128, -54, 256, 108, 30); c.fill(); c.stroke(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(68); c.fillStyle = '#16052e'; c.fillText('בחינם!', 0, 6); c.restore(); }
     return s.toDataURL('image/jpeg', 0.93).slice(23);
   };
 
