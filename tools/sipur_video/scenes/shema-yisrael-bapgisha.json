@@ -1,0 +1,1090 @@
+{
+ "hook": "לאן נעלמה מיצי?",
+ "hook_shot": {
+  "bg": "shulchan",
+  "cam": [
+   0,
+   1.05,
+   0,
+   1.22
+  ],
+  "a": [
+   {
+    "k": "yoav",
+    "x": -260,
+    "y": 150,
+    "s": 2.0,
+    "emotion": "worry",
+    "pose": "chin",
+    "look": 0.6
+   },
+   {
+    "k": "bowl",
+    "x": 250,
+    "y": 90,
+    "s": 2.3
+   },
+   {
+    "k": "q",
+    "x": 560,
+    "y": -130
+   }
+  ]
+ },
+ "thumb_title": [
+  "לאן נעלמה",
+  "מיצי?"
+ ],
+ "thumb_shot": {
+  "bg": "shulchan",
+  "cam": [
+   230,
+   1.2,
+   230,
+   1.2
+  ],
+  "a": [
+   {
+    "k": "yoav",
+    "x": -250,
+    "y": 160,
+    "s": 1.95,
+    "emotion": "wow",
+    "pose": "open"
+   },
+   {
+    "k": "bowl",
+    "x": 110,
+    "y": 120,
+    "s": 1.6
+   }
+  ]
+ },
+ "teaser_stop": "בין הבדים",
+ "teaser_q": "איפה מיצי מתחבאת?",
+ "shots": [
+  {
+   "at": "הקערה של מיצי",
+   "bg": "shulchan",
+   "cam": [
+    0,
+    1.05,
+    60,
+    1.3
+   ],
+   "focus": 130,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -210,
+     "y": 80,
+     "s": 1.5,
+     "emotion": "worry",
+     "pose": "chin",
+     "look": 0.8
+    },
+    {
+     "k": "bowl",
+     "x": 210,
+     "y": 60,
+     "s": 1.8
+    }
+   ]
+  },
+  {
+   "at": "עוד מעט נכנסת שבת",
+   "bg": "shulchan",
+   "cam": [
+    -80,
+    1,
+    80,
+    1.08
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ima",
+     "x": -230,
+     "pose": "reach",
+     "emotion": "warm",
+     "look": 0.5
+    },
+    {
+     "k": "abba",
+     "x": 330,
+     "pose": "reach",
+     "emotion": "warm",
+     "look": -0.5
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "יואב חיפש מתחת",
+   "bg": "cheder",
+   "cam": [
+    120,
+    1.08,
+    -40,
+    1.15
+   ],
+   "focus": -300,
+   "a": [
+    {
+     "k": "bed",
+     "x": 260
+    },
+    {
+     "k": "yoav",
+     "x": -300,
+     "from": -700,
+     "y": 20,
+     "s": 1.15,
+     "pose": "reach",
+     "emotion": "worry",
+     "look": 0.8
+    },
+    {
+     "k": "q",
+     "x": 80,
+     "y": -420,
+     "s": 0.7
+    }
+   ]
+  },
+  {
+   "at": "מיצי, איפה את",
+   "bg": "cheder",
+   "cam": [
+    -200,
+    1.35,
+    -200,
+    1.5
+   ],
+   "focus": -200,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -200,
+     "y": 30,
+     "s": 1.2,
+     "pose": "heart",
+     "emotion": "worry",
+     "talk": 1
+    }
+   ]
+  },
+  {
+   "at": "אחותו שירה",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.22
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -230,
+     "y": 20,
+     "s": 1.15,
+     "pose": "down",
+     "emotion": "worry",
+     "look": 0.7
+    },
+    {
+     "k": "shira",
+     "x": 230,
+     "from": 700,
+     "y": 20,
+     "s": 1.15,
+     "pose": "reach",
+     "emotion": "worry",
+     "look": -0.7
+    }
+   ]
+  },
+  {
+   "at": "פתאום שמעו",
+   "bg": "cheder",
+   "cam": [
+    60,
+    1.15,
+    220,
+    1.3
+   ],
+   "focus": 330,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -350,
+     "y": 20,
+     "s": 1.1,
+     "pose": "open",
+     "emotion": "wow",
+     "look": 0.9
+    },
+    {
+     "k": "shira",
+     "x": -100,
+     "y": 20,
+     "s": 1.1,
+     "pose": "chin",
+     "emotion": "wow",
+     "look": 0.9
+    },
+    {
+     "k": "basket",
+     "x": 330,
+     "y": 30,
+     "s": 1.25,
+     "tail": 1
+    }
+   ]
+  },
+  {
+   "at": "בין הבדים",
+   "bg": "cheder",
+   "cam": [
+    260,
+    1.4,
+    260,
+    1.62
+   ],
+   "focus": 260,
+   "a": [
+    {
+     "k": "basket",
+     "x": 260,
+     "y": 20,
+     "s": 1.5,
+     "cat": 1
+    },
+    {
+     "k": "shira",
+     "x": -180,
+     "y": 20,
+     "s": 1.1,
+     "pose": "heart",
+     "emotion": "joy",
+     "look": 0.9
+    }
+   ]
+  },
+  {
+   "at": "יואב קפץ",
+   "bg": "cheder",
+   "cam": [
+    -60,
+    1.1,
+    -60,
+    1.3
+   ],
+   "focus": -60,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -190,
+     "y": 20,
+     "s": 1.2,
+     "pose": "raise",
+     "emotion": "joy",
+     "hop": 1
+    },
+    {
+     "k": "shira",
+     "x": 80,
+     "y": 20,
+     "s": 1.2,
+     "pose": "raise",
+     "emotion": "joy",
+     "hop": 1
+    },
+    {
+     "k": "basket",
+     "x": 500,
+     "y": 20,
+     "cat": 1
+    }
+   ]
+  },
+  {
+   "at": "בסעודת השבת",
+   "bg": "shulchan",
+   "cam": [
+    0,
+    1,
+    0,
+    1.1
+   ],
+   "focus": 300,
+   "a": [
+    {
+     "k": "abba",
+     "x": -460,
+     "emotion": "warm",
+     "look": 0.6
+    },
+    {
+     "k": "ima",
+     "x": -160,
+     "emotion": "joy"
+    },
+    {
+     "k": "yoav",
+     "x": 150,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "joy"
+    },
+    {
+     "k": "shira",
+     "x": 420,
+     "y": -62,
+     "s": 1.1,
+     "pose": "raise",
+     "emotion": "joy",
+     "talk": 1
+    },
+    {
+     "k": "saba",
+     "x": 660,
+     "emotion": "joy",
+     "look": -0.8
+    },
+    {
+     "k": "table",
+     "x": 90
+    }
+   ]
+  },
+  {
+   "at": "צריך לחבק",
+   "bg": "shulchan",
+   "cam": [
+    120,
+    1.3,
+    150,
+    1.4
+   ],
+   "focus": 150,
+   "a": [
+    {
+     "k": "abba",
+     "x": -460,
+     "emotion": "warm",
+     "look": 0.6
+    },
+    {
+     "k": "ima",
+     "x": -160,
+     "emotion": "warm",
+     "look": 0.6
+    },
+    {
+     "k": "yoav",
+     "x": 150,
+     "y": -62,
+     "s": 1.1,
+     "pose": "heart",
+     "emotion": "joy",
+     "talk": 1
+    },
+    {
+     "k": "shira",
+     "x": 420,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "warm",
+     "look": -0.7
+    },
+    {
+     "k": "saba",
+     "x": 660,
+     "emotion": "joy",
+     "look": -0.8
+    },
+    {
+     "k": "table",
+     "x": 90
+    }
+   ]
+  },
+  {
+   "at": "אולי לספר",
+   "bg": "shulchan",
+   "cam": [
+    -150,
+    1.3,
+    -160,
+    1.4
+   ],
+   "focus": -160,
+   "a": [
+    {
+     "k": "abba",
+     "x": -460,
+     "emotion": "warm",
+     "look": 0.6
+    },
+    {
+     "k": "ima",
+     "x": -160,
+     "pose": "open",
+     "emotion": "joy",
+     "talk": 1
+    },
+    {
+     "k": "yoav",
+     "x": 150,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "warm",
+     "look": -0.7
+    },
+    {
+     "k": "saba",
+     "x": 660,
+     "emotion": "joy",
+     "look": -0.8
+    },
+    {
+     "k": "table",
+     "x": 90
+    }
+   ]
+  },
+  {
+   "at": "או פשוט לשיר",
+   "bg": "shulchan",
+   "cam": [
+    420,
+    1.25,
+    470,
+    1.4
+   ],
+   "focus": 560,
+   "a": [
+    {
+     "k": "yoav",
+     "x": 150,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "joy",
+     "look": 0.8
+    },
+    {
+     "k": "shira",
+     "x": 380,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "joy",
+     "look": 0.8
+    },
+    {
+     "k": "saba",
+     "x": 640,
+     "pose": "raise",
+     "emotion": "joy",
+     "talk": 1
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "אבא חייך",
+   "bg": "shulchan",
+   "cam": [
+    -280,
+    1.25,
+    -300,
+    1.45
+   ],
+   "focus": -300,
+   "a": [
+    {
+     "k": "abba",
+     "x": -300,
+     "pose": "gesture",
+     "emotion": "warm",
+     "talk": 1
+    },
+    {
+     "k": "yoav",
+     "x": 150,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "wow",
+     "look": -0.8
+    },
+    {
+     "k": "shira",
+     "x": 420,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "warm",
+     "look": -0.8
+    },
+    {
+     "k": "saba",
+     "x": 660,
+     "emotion": "joy",
+     "look": -0.8
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "אחרי עשרים",
+   "bg": "midbar",
+   "dream": 1,
+   "cam": [
+    0,
+    1,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "camel",
+     "x": -620,
+     "s": 0.9
+    },
+    {
+     "k": "yaakov",
+     "x": -150,
+     "from": -420,
+     "pose": "reach",
+     "emotion": "wow",
+     "look": 0.8
+    },
+    {
+     "k": "yosef",
+     "x": 150,
+     "from": 520,
+     "pose": "reach",
+     "emotion": "wow",
+     "look": -0.8
+    },
+    {
+     "k": "wagon",
+     "x": 660,
+     "s": 0.9
+    }
+   ]
+  },
+  {
+   "at": "יוסף נפל",
+   "bg": "midbar",
+   "dream": 1,
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.5
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "camel",
+     "x": -620,
+     "s": 0.9
+    },
+    {
+     "k": "hug",
+     "x": 0,
+     "s": 1.1
+    },
+    {
+     "k": "wagon",
+     "x": 660,
+     "s": 0.9
+    }
+   ]
+  },
+  {
+   "at": "ומה עשה יעקב",
+   "bg": "shulchan",
+   "cam": [
+    -100,
+    1.15,
+    -100,
+    1.25
+   ],
+   "focus": -300,
+   "a": [
+    {
+     "k": "abba",
+     "x": -300,
+     "pose": "open",
+     "emotion": "warm",
+     "talk": 1
+    },
+    {
+     "k": "yoav",
+     "x": 150,
+     "y": -62,
+     "s": 1.1,
+     "pose": "raise",
+     "emotion": "joy",
+     "look": -0.7
+    },
+    {
+     "k": "shira",
+     "x": 420,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "warm",
+     "look": -0.8
+    },
+    {
+     "k": "saba",
+     "x": 660,
+     "emotion": "joy",
+     "look": -0.8
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "מביא את דברי",
+   "bg": "shulchan",
+   "cam": [
+    -290,
+    1.4,
+    -300,
+    1.55
+   ],
+   "focus": -300,
+   "a": [
+    {
+     "k": "abba",
+     "x": -300,
+     "pose": "gesture",
+     "emotion": "warm",
+     "talk": 1
+    },
+    {
+     "k": "yoav",
+     "x": 150,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "wow",
+     "look": -0.8
+    },
+    {
+     "k": "saba",
+     "x": 660,
+     "emotion": "joy",
+     "look": -0.8
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "באותו רגע יעקב",
+   "bg": "kochavim",
+   "dream": 1,
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.45
+   ],
+   "focus": -80,
+   "a": [
+    {
+     "k": "yosef",
+     "x": 170,
+     "pose": "heart",
+     "emotion": "cry",
+     "look": -0.8
+    },
+    {
+     "k": "yaakov",
+     "x": -90,
+     "s": 1.15,
+     "pose": "eyes",
+     "emotion": "pray",
+     "talk": 1
+    }
+   ]
+  },
+  {
+   "at": "דווקא אז",
+   "bg": "shulchan",
+   "cam": [
+    250,
+    1.3,
+    260,
+    1.4
+   ],
+   "focus": 300,
+   "a": [
+    {
+     "k": "abba",
+     "x": -300,
+     "emotion": "warm",
+     "look": 0.6
+    },
+    {
+     "k": "yoav",
+     "x": 120,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "warm",
+     "look": 0.7
+    },
+    {
+     "k": "shira",
+     "x": 400,
+     "y": -62,
+     "s": 1.15,
+     "pose": "chin",
+     "emotion": "wow",
+     "talk": 1
+    },
+    {
+     "k": "saba",
+     "x": 660,
+     "emotion": "joy",
+     "look": -0.8
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "שמח מאוד",
+   "bg": "shulchan",
+   "cam": [
+    -250,
+    1.3,
+    -300,
+    1.5
+   ],
+   "focus": -300,
+   "a": [
+    {
+     "k": "abba",
+     "x": -300,
+     "pose": "heart",
+     "emotion": "joy",
+     "talk": 1
+    },
+    {
+     "k": "yoav",
+     "x": 150,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "warm",
+     "look": -0.8
+    },
+    {
+     "k": "shira",
+     "x": 420,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "warm",
+     "look": -0.8
+    },
+    {
+     "k": "saba",
+     "x": 660,
+     "emotion": "joy",
+     "look": -0.8
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "השולחן השתתק",
+   "bg": "shulchan",
+   "cam": [
+    0,
+    1,
+    0,
+    1.12
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "abba",
+     "x": -460,
+     "emotion": "warm",
+     "pose": "heart"
+    },
+    {
+     "k": "ima",
+     "x": -160,
+     "emotion": "warm"
+    },
+    {
+     "k": "yoav",
+     "x": 150,
+     "y": -62,
+     "s": 1.1,
+     "pose": "chin",
+     "emotion": "warm"
+    },
+    {
+     "k": "shira",
+     "x": 420,
+     "y": -62,
+     "s": 1.1,
+     "emotion": "warm",
+     "look": -0.7
+    },
+    {
+     "k": "saba",
+     "x": 660,
+     "emotion": "warm",
+     "look": -0.8
+    },
+    {
+     "k": "table",
+     "x": 90
+    }
+   ]
+  },
+  {
+   "at": "יואב חשב",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.05,
+    80,
+    1.25
+   ],
+   "focus": -60,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -60,
+     "y": -40,
+     "s": 1.15,
+     "pj": 1,
+     "pose": "chin",
+     "emotion": "warm"
+    },
+    {
+     "k": "bed",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "בלילה מיצי",
+   "bg": "cheder",
+   "cam": [
+    100,
+    1.2,
+    80,
+    1.4
+   ],
+   "focus": 80,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -60,
+     "y": -40,
+     "s": 1.15,
+     "pj": 1,
+     "pose": "open",
+     "emotion": "joy",
+     "look": 0.8
+    },
+    {
+     "k": "bed",
+     "x": 0
+    },
+    {
+     "k": "cat",
+     "x": 250,
+     "from": 700,
+     "y": -125,
+     "s": 0.95
+    }
+   ]
+  },
+  {
+   "at": "הוא כיסה",
+   "bg": "cheder",
+   "cam": [
+    -60,
+    1.35,
+    -60,
+    1.65
+   ],
+   "focus": -60,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -60,
+     "y": -40,
+     "s": 1.15,
+     "pj": 1,
+     "pose": "eyes",
+     "emotion": "pray",
+     "talk": 1
+    },
+    {
+     "k": "bed",
+     "x": 0
+    },
+    {
+     "k": "cat",
+     "x": 250,
+     "y": -125,
+     "s": 0.95,
+     "sleep": 1
+    }
+   ]
+  },
+  {
+   "at": "שירה לחשה",
+   "bg": "cheder",
+   "cam": [
+    180,
+    1.2,
+    220,
+    1.3
+   ],
+   "focus": 330,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -200,
+     "y": -40,
+     "s": 1.15,
+     "pj": 1,
+     "emotion": "warm",
+     "look": 0.8
+    },
+    {
+     "k": "bed",
+     "x": -170
+    },
+    {
+     "k": "cat",
+     "x": 50,
+     "y": -125,
+     "s": 0.8,
+     "sleep": 1
+    },
+    {
+     "k": "shira",
+     "x": 470,
+     "y": 20,
+     "s": 1.15,
+     "pj": 1,
+     "pose": "chin",
+     "emotion": "warm",
+     "look": -0.8,
+     "talk": 1
+    }
+   ]
+  },
+  {
+   "at": "זה תודה",
+   "bg": "cheder",
+   "cam": [
+    -60,
+    1.2,
+    -40,
+    1.45
+   ],
+   "focus": -60,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -90,
+     "y": -40,
+     "s": 1.15,
+     "pj": 1,
+     "pose": "heart",
+     "emotion": "joy",
+     "talk": 1
+    },
+    {
+     "k": "bed",
+     "x": 0
+    },
+    {
+     "k": "cat",
+     "x": 210,
+     "y": -125,
+     "s": 0.95,
+     "sleep": 1
+    }
+   ]
+  },
+  {
+   "at": "כשטוב לנו",
+   "bg": "kochavim",
+   "cam": [
+    0,
+    1,
+    0,
+    1.12
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "abba",
+     "x": -330,
+     "pose": "heart",
+     "emotion": "warm"
+    },
+    {
+     "k": "shira",
+     "x": -100,
+     "pose": "raise",
+     "emotion": "joy"
+    },
+    {
+     "k": "yoav",
+     "x": 120,
+     "pose": "raise",
+     "emotion": "joy"
+    },
+    {
+     "k": "ima",
+     "x": 350,
+     "pose": "heart",
+     "emotion": "warm"
+    }
+   ]
+  }
+ ],
+ "teaser_skip": [
+  "בדרך כלל",
+  "היא תחזור",
+  "אבל יואב לא",
+  "הוא חיפש מאחורי",
+  "הם הרימו"
+ ]
+}
