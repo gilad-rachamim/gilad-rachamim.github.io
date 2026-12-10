@@ -21,14 +21,14 @@
   <url><loc>https://hakelim.com/esek/tafrit/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/esek/tfutsa/</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/esek/tmchur-mana/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/al-hamizam/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/android/hakltat-sichot/</loc><lastmod>2026-11-19</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/android/</loc><lastmod>2026-11-19</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/android/maklit-sichot/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/android/xiaomi/</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/android/yoman-sichot/</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kelim/apps/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hakelim.com/kelim/apps/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kelim/asakim/</loc><lastmod>2026-11-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kelim/atzmaim/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/avoda/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
@@ -203,7 +203,7 @@
   <url><loc>https://hakelim.com/kelim/horut/yeled-ben-3/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/horut/yeled-ben-5/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/horut/zugiut/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kelim/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hakelim.com/kelim/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/kelim/iphone/hakltat-sichot/</loc><lastmod>2026-11-19</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/iphone/hatraot-cherum/</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/iphone/</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority></url>
@@ -238,35 +238,37 @@
   <url><loc>https://hakelim.com/kelim/kesharim/yomulda/</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/achsun-google/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/anshei-kesher/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-11/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-12/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-13/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-14/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-15/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-16/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-17/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-18/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-19/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-20/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-21/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-22/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-23/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-24/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-25/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-26/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-27/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-28/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-29/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-30/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-01/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-02/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-03/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-04/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-05/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-06/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-07/</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-08/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
-  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-11/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-12/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-13/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-14/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-15/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-16/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-17/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-18/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-19/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-20/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-21/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-22/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-23/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-24/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-25/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-26/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-27/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-28/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-29/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-11-30/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-01/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-02/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-03/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-04/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-05/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-06/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-07/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-08/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-09/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/2026-12-10/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/machshev/chadashot/archion/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/chadashot/en/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/chadashot/hatmaa/</loc><lastmod>2026-11-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/machshev/chadashot/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -341,7 +343,17 @@
   <url><loc>https://hakelim.com/kelim/machshev/yoman-ivri/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshevon-leorech-din/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/machshevon-leroe-cheshbon/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/madrichim/bmi/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/madrichim/doch-maam/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/madrichim/hakzaa/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
   <url><loc>https://hakelim.com/kelim/madrichim/</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kelim/madrichim/kaloriot/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/madrichim/mi-mitkasher/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/madrichim/shabat/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/madrichim/shemot-banim/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/madrichim/sismaot/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/madrichim/tifzoret/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://hakelim.com/kelim/madrichim/whatsapp-web/</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
   <url><loc>https://hakelim.com/kelim/mah-magia-leoved-sheputar/</loc><lastmod>2026-11-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/miluim/bait/</loc><lastmod>2026-11-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kelim/miluim/gibush/</loc><lastmod>2026-11-24</lastmod><priority>0.8</priority></url>
@@ -375,8 +387,8 @@
   <url><loc>https://hakelim.com/kelim/shichva/</loc><lastmod>2026-11-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/shiduchim/hakdasha/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/shiduchim/hodaa-rishona/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kelim/shiduchim/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kelim/shiduchim/kartis/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/shiduchim/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kelim/shiduchim/kartis/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/shiduchim/livui/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kelim/shiduchim/maagar/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kelim/shiduchim/netunim/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
@@ -722,7 +734,7 @@
   <url><loc>https://hakelim.com/kesef/achuzim/hanacha/</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kesef/achuzim/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/ashrai/</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kesef/bruto-neto/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kesef/bruto-neto/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kesef/bruto-neto/ru/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kesef/chashmal/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kesef/delek/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
@@ -774,7 +786,7 @@
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/bore-nefashot/</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/edot-hamizrach/</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/en/</loc><lastmod>2026-11-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kodesh/birkat-hamazon/</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/birkat-hamazon/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/meein-shalosh/</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/ru/</loc><lastmod>2026-11-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/birkat-hamazon/sefarad/</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
@@ -1477,7 +1489,7 @@
   <url><loc>https://hakelim.com/mohel/hazmana/kol-simcha/</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/mohel/hazmana/nusach/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/mohel/hazmana/privacy/</loc><lastmod>2026-11-06</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/mohel/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
+  <url><loc>https://hakelim.com/mohel/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
   <url><loc>https://hakelim.com/mohel/kibudim/</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
   <url><loc>https://hakelim.com/mohel/madrich/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/mohel/moed/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority></url>
@@ -1509,7 +1521,7 @@
   <url><loc>https://hakelim.com/mohel/shirim/</loc><lastmod>2026-11-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/mohel/sipur/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/mohel/sviva/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/mohel/yerushalaim/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hakelim.com/mohel/yerushalaim/</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
   <url><loc>https://hakelim.com/nefesh/hayom/</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/nefesh/hetkef-charada/</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/nefesh/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>

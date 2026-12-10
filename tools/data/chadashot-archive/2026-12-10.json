@@ -1,0 +1,149 @@
+{
+ "day": "2026-12-10",
+ "editions": [
+  {
+   "name": "בוקר",
+   "time": "07:00",
+   "at": "2026-12-10T05:00:50.869Z",
+   "mode": "summary",
+   "date": {
+    "he": "ל׳ כסלו תשפ״ז",
+    "day": "חמישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "ממשלת ישראל ה-38 בראשות גדי איזנקוט צפויה לעלות לאישור הכנסת, כאשר פורסם הרכב הממשלה הכולל 25 שרים לצד חלוקת התפקידים וההסכמים הקואליציוניים.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/eisenkot-government-haredi-split-vote"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018411-רגע-לפני-תמונת-המצב-לקראת-השבעת-הממשלה"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/politics/article-1397121"
+       }
+      ]
+     },
+     {
+      "text": "נשיא ארצות הברית טראמפ התייחס למאמצים למנוע מאיראן להשיג נשק גרעיני, בעוד ראש הסוכנות הבינלאומית לאנרגיה אטומית הזהיר מאי-חידוש הפיקוח על מלאי האורניום המועשר.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1836036/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144884"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/bjle9uvgml"
+       }
+      ]
+     },
+     {
+      "text": "צה״ל תגבר כוחות והעלה את רמת הכוננות ביישובים ברמת הגולן בעקבות אינדיקציה ביטחונית וחשש לחדירה באזור.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/military/article-1397128"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/rySmlHDlme"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238492-0/"
+       }
+      ]
+     },
+     {
+      "text": "מזג האוויר מוסיף להיות קר מהרגיל עם גשמים בצפון ובחוף ושלג בחרמון, ובסוף השבוע צפויה התחממות והתבהרות הדרגתית.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/north-snow-thunderstorms-flood-risk-forecast"
+       },
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383965392"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/sjjabipxxg"
+       }
+      ]
+     },
+     {
+      "text": "הסנאט בארצות הברית לא הצליח לקדם את הצעת החוק למניעת השבתת הממשל הפדרלי, לאחר שבית הנבחרים כבר אישר את הארכת המימון.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1836012/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144882"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/h1c4cvde7g"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "האדמו״ר מבעלזא הנחה את חבר הכנסת אליקים שטארק להצביע נגד הקמת הממשלה החדשה.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/belz-rebbe-shtark-vote-against-government"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746989"
+       }
+      ]
+     },
+     {
+      "text": "בבני ברק התקיימה הלוויית הגאון רבי צבי אליקים פדידה זצ״ל, ראש מוסדות 'היכל צבי - אור גאון'.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746978"
+       }
+      ]
+     },
+     {
+      "text": "לפי דיווח בכיכר השבת, יו״ר יהדות התורה טען כי סוכם על חילופים בתפקיד היועץ המשפטי לממשלה, אך בצה״ל הבהירו כי אין בידיהם ידיעה על כך.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/asher-liberman-deal-attorney-general"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "רפורמה שמקדמים באוצר וברשות המסים כוללת צעדים שעלולים להשפיע על תשלומי המס של מעמד הביניים והשכבות החלשות, על רקע נתונים שלפיהם פחות מחצית מהעובדים משלמים מס הכנסה.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566958"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  }
+ ]
+}

@@ -997,8 +997,13 @@ function dailyMail_(slug, step, name, joined, ask, invite) {
   return [m[0], m[1] + courseBlock_(slug, step) + (ask ? REPLY_ASK : '') + (it[0] === 'ask' ? '' : waBlock_(slug, step, name)) + kesherLine_(slug) + originBlock_(slug, it[0] === 'story'), m[2] || ''];
 }
 // 8.12.2026 (אישור גילעד): שורה אחת על "קשר לחיים" בתחתית המיילים היומיים. לא בפרשה ולא במיילים מיידיים או חד-פעמיים
-function kesherLine_(slug) {
+function kesherLine_(slug, now) {
   if (!/^(claude|kelim|esek|roe|orchei-din|mohel-kurs)$/.test(slug)) return '';
+  // נ.ב. חד-פעמי ללידי Claude במייל היומי של 11.12.2026 (אישור גילעד), במקום השורה הרגילה
+  if (slug === 'claude' && Utilities.formatDate(now || new Date(), CFG.TZ, 'yyyy-MM-dd') === '2026-12-11') {
+    return '<div style="margin-top:16px;font-size:15px">נ.ב. לא קשור ל-Claude: מכירים רווק או רווקה? ב"קשר לחיים" שידוכים בחינם: <a href="' + CFG.SITE +
+      '/kelim/shiduchim/?utm_source=mail&utm_medium=ps&utm_campaign=kesher_claude" style="color:#1a5fb4;font-weight:bold">hakelim.com/kelim/shiduchim</a></div>';
+  }
   return '<div style="margin-top:16px;font-size:15px">💍 מכירים רווק או רווקה? <a href="' + CFG.SITE + '/kelim/shiduchim/?utm_source=mail&utm_medium=series&utm_campaign=kesher_' + slug +
     '" style="color:#1a5fb4;font-weight:bold">קשר לחיים – שידוכים בחינם</a></div>';
 }
@@ -1214,6 +1219,14 @@ function kesherMailBody_(j) {
       gBtn(up, 'להעלות את הכרטיס שלי') + BR +
       'לאזור האישי שלך:<br>' + gBtn(mine, 'להיכנס') + BR + 'גילעד' + out];
   }
+  // תזכורת אחת בלבד להעלאת כרטיס (10.12.2026, אישור גילעד). נשלחת פעם אחת לכל נרשם בלי כרטיס
+  if (j.kind === 'tizkoret') {
+    var card = home + 'kartis/?utm_source=mail&utm_medium=reminder&utm_campaign=kesher_tizkoret#me=' + j.token;
+    return ['חסר כרטיס אחד מכל צד, והמאגר נפתח', 'שלום, חנוכה שמח!' + BR +
+      'כדי לפתוח את המאגר ב"קשר לחיים" חסרים רק שני כרטיסים: אחד של אישה ואחד של גבר. אולי שלך?' + BR +
+      gBtn(card, 'להעלות את הכרטיס שלי') + BR +
+      'מספיק שם, גיל ואזור. הכרטיס לא מופיע בגוגל, ועובר אישור לפני פרסום.' + BR + 'גילעד' + out];
+  }
   if (j.kind === 'login') {
     var inUrl = home + '#me=' + j.token;
     return ['קישור הכניסה שלך ל"קשר לחיים"', 'שלום,' + BR + 'ביקשת קישור כניסה. לוחצים כאן:<br>' + gBtn(inUrl, 'להיכנס לאזור האישי') + BR +
@@ -1238,7 +1251,7 @@ function kesherMailBody_(j) {
     'רוצים לשתף בסטטוס? יש כאן תמונה וסרטון מוכנים:<br>' + a(sheli + '#status') + BR +
     'אשמח שתענו לי במילה אחת: "בפנים".' + BR + 'גילעד' + out];
 }
-var KESHER_KINDS = ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards', 'offer', 'match', 'report'];
+var KESHER_KINDS = ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards', 'offer', 'match', 'report', 'tizkoret'];
 function kesherMail_(p) {
   var nonce = String(p.nonce || '');
   if (!/^[A-Za-z0-9]{16,40}$/.test(nonce)) return 'missing';
