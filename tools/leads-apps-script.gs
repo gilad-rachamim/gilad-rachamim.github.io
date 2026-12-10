@@ -1641,6 +1641,7 @@ function sipurimMiketzTest() {
   log('sipurimMiketzTest: נשלח לגילעד בלבד');
 }
 function sipurimMiketzCount() {
+  SERIES_RUN = true;   // אותו מסלול ותקציב כמו הסדרה היומית (Gmail API), ולא מכסת MailApp
   var n = parashaSendOnce_('2026-12-12', true, sipurimMiketzMail_, 'sipurim-miketz').length;
   startBudget_();
   log('sipurimMiketzCount: ממתינים ' + n + ', מכסה פנויה (SERIES_LEFT) ' + SERIES_LEFT);
@@ -1650,7 +1651,7 @@ function sipurimMiketzSend() {
   if (Date.now() > Date.parse('2026-12-11T16:00:00+02:00')) { log('sipurimMiketzSend: עבר שישי 16:00 – לא שולחים'); return []; }
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) { log('sipurimMiketzSend: ריצה אחרת פעילה, יוצא'); return []; }
-  try { return parashaSendOnce_('2026-12-12', false, sipurimMiketzMail_, 'sipurim-miketz'); }
+  try { SERIES_RUN = true; return parashaSendOnce_('2026-12-12', false, sipurimMiketzMail_, 'sipurim-miketz'); }
   finally { lock.releaseLock(); }
 }
 // "איך היה?": פעם אחת לכל כתובת, ביום ראשון שאחרי שבת שבה כבר הייתה לה ערכה, ולפחות יומיים מההרשמה
