@@ -5,7 +5,9 @@
   python tools/site_size.py --check    # שומר: נכשל אם מעל 800MB, נוסף סרטון כבד, או שדף מפנה למדיה שחסרה
 """
 import collections
+import fnmatch
 import pathlib
+import posixpath
 import re
 import subprocess
 import sys
@@ -38,7 +40,7 @@ def published(path, ex):
     if path.startswith("_"):
         return False
     for e in ex:
-        if path == e or path.startswith(e.rstrip("/") + "/") or ("*" in e and "/" not in path and pathlib.PurePath(path).match(e)):
+        if path == e or path.startswith(e.rstrip("/") + "/") or ("*" in e and posixpath.dirname(path) == posixpath.dirname(e) and fnmatch.fnmatch(path, e)):
             return False
     return True
 
