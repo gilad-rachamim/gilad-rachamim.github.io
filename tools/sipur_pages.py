@@ -8,10 +8,12 @@ import html
 import json
 import math
 import re
+import sys
 from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools")); import media  # noqa: E402
 DATA = ROOT / "data" / "sipurim"
 SRC = ROOT / "src" / "pages" / "kodesh" / "sipurim"
 URL = "/kodesh/sipurim/"
@@ -194,7 +196,7 @@ def story_page(st, pool, pmeta):
 def video_block(key, name):
     """סרטון מצויר לשליחה ולהורדה – רק לפרשה שיש לה קובץ ב-assets/sipurim."""
     mp4 = "/assets/sipurim/sipur-%s-hakelim.mp4" % key
-    if not (ROOT / mp4.lstrip("/")).exists():
+    if not media.exists(mp4):  # קיים כאן או במאגר המדיה (tools/media.py)
         return ""
     mp4 += "?v=2"  # הקובץ הוחלף באותו שם: לעקוף מטמון
     page = "%s%sparasha/%s/" % (BASE, URL, key)

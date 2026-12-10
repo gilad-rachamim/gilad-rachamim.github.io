@@ -4,6 +4,7 @@
 import json, sys, html, pathlib, urllib.parse as U
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools")); import media  # noqa: E402
 d = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 e = lambda s: html.escape(s, quote=False)
 PDF = f"/assets/erka/{d['slug']}.pdf"
@@ -138,7 +139,7 @@ def sipurim(name):
     """כרטיס "7 סיפורים לילדים" בדף התודה – רק כשיש לפרשה סיפורים וסרטון."""
     meta = json.loads((ROOT / "data" / "sipurim" / "parasha-meta.json").read_text(encoding="utf-8"))
     key = next((k for k, v in meta.items() if v["name"] == name), "")
-    if not (key and (ROOT / "assets" / "sipurim" / f"sipur-{key}-hakelim.mp4").exists()):
+    if not (key and media.exists(f"/assets/sipurim/sipur-{key}-hakelim.mp4")):
         return """
 <section class="pr-card" aria-labelledby="sp-h">
 <h2 id="sp-h">📖 ולילדים לפני השינה</h2>
