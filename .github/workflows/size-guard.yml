@@ -1,0 +1,17 @@
+# שומר הגודל (10.12.2026): ל-GitHub Pages תקרה של 1GB, והאתר כבר נתקע עליה פעם.
+# נכשל אם מה שמתפרסם מעל 800MB, אם נוסף סרטון כבד, או אם דף מפנה למדיה שלא קיימת. הפתרון: tools/MEDIA.md
+name: size-guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/site_size.py --check
