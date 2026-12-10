@@ -141,7 +141,8 @@
         o.code = cc;
         return gotCode(o);
       }
-      if (o.type === 'hello') return send({ type: 'ack', id: o.id, hello: true }, room);   // דופק יומי מהטלפון
+      if (o.type === 'hello') { gotInfo(o); return send({ type: 'ack', id: o.id, hello: true }, room); }   // דופק מהטלפון (אפליקציה 1.8.0+: סוללה ורשת)
+      if (o.type === 'call') return gotCall(o);
       if (o.type === 'bye') return forget(room, 'הטלפון ניתק את החיבור');
       if (o.type === 'clip' && typeof o.text === 'string') return gotClip(o);
       if (o.type === 'notif') return gotNotif(o);
@@ -589,6 +590,42 @@
     });
   }
 
+
+  // ---------- מצב הטלפון (hello 1.8.0: bat=% chg=טעינה net=wifi|cell|none) ושיחה נכנסת ----------
+  function gotInfo(o) {
+    var bat = typeof o.bat === 'number' && o.bat >= 0 && o.bat <= 100 ? Math.round(o.bat) : null;
+    if (bat === null && !o.net) return;
+    return chrome.storage.session.get('gInfo').then(function (x) {
+      var i = x.gInfo || {};
+      i[o._r] = { bat: bat, chg: !!o.chg, net: /^(wifi|cell|none)$/.test(o.net || '') ? o.net : '', at: Date.now() };
+      return chrome.storage.session.set({ gInfo: i });
+    });
+  }
+  function gotCall(o) {
+    var who = String(o.who || 'מספר חסוי').slice(0, 80);
+    if (o.end) { chrome.notifications.clear('gesher:call'); return send({ type: 'ack', id: o.id }, o._r); }
+    chrome.storage.session.set({ gCall: { room: o._r, key: String(o.key || ''), at: Date.now() } });
+    chrome.notifications.create('gesher:call', { type: 'basic', iconUrl: 'icon128.png', priority: 2, requireInteraction: true, title: '📞 שיחה נכנסת', message: who, buttons: o.reject ? [{ title: '✖ דחה' }] : [] });
+    return send({ type: 'ack', id: o.id }, o._r);
+  }
+  chrome.notifications.onButtonClicked.addListener(function (id, i) {
+    if (id !== 'gesher:call' || i !== 0) return;
+    chrome.storage.session.get('gCall').then(function (o) { if (o.gCall) queueOut({ type: 'call-reject', key: o.gCall.key, room: o.gCall.room }); });
+    chrome.notifications.clear(id);
+  });
+  var CMD_OK = { ring: 1, 'ring-stop': 1, photos: 1, dial: 1 };
+  function sendCmd(m) {
+    if (!CMD_OK[m.type]) return Promise.resolve({ ok: false, why: 'type' });
+    var w = { type: m.type };
+    if (m.type === 'dial') {
+      var num = String(m.number || '').replace(/[\s\-().]/g, '');
+      if (!/^\+?[0-9*#]{3,20}$/.test(num)) return Promise.resolve({ ok: false, why: 'number' });
+      w.number = num;
+    }
+    if (m.room) w.room = String(m.room);
+    return target().then(function (r) { return queueOut(Object.assign(w, m.room ? {} : { room: r })); }).then(function () { return { ok: true }; });
+  }
+
   // ---------- חיבורים לתוסף ----------
   chrome.runtime.onMessage.addListener(function (m, sender, reply) {
     if (!m || typeof m.t !== 'string' || m.t.indexOf('gesher-') !== 0) return;
@@ -602,17 +639,18 @@
     if (m.t === 'gesher-paired') { pairs = null; connect().then(function () { reply({ ok: true }); }); syncWatch(); syncClipWatch(); return true; }
     if (m.t === 'gesher-unpair') { unpair(m.room ? String(m.room) : undefined).then(function () { reply({ ok: true }); syncWatch(); syncClipWatch(); }); return true; }
     if (m.t === 'gesher-state') {
-      Promise.all([loadAll(), chrome.storage.session.get(['gState', 'gLast', 'gClip'])]).then(function (r) {
+      Promise.all([loadAll(), chrome.storage.session.get(['gState', 'gLast', 'gClip', 'gInfo'])]).then(function (r) {
         return Promise.all(r[0].map(function (p) { return S.get('seen:' + p.room); })).then(function (seen) { r.push(seen); return r; });
       }).then(function (r) {
         var a = r[0], main = pickRoom(a);
-        var phones = a.map(function (p, i) { return { room: p.room, name: p.name, since: p.at, seen: r[2][i] || null, online: isOpen(p.room), phone: !!(C[p.room] && C[p.room].phoneOn), main: p.room === main }; });
+        var phones = a.map(function (p, i) { return { room: p.room, name: p.name, since: p.at, seen: r[2][i] || null, online: isOpen(p.room), phone: !!(C[p.room] && C[p.room].phoneOn), info: (r[1].gInfo || {})[p.room] || null, main: p.room === main }; });
         var f = phones.filter(function (x) { return x.main; })[0] || phones[0] || {};
         reply({ paired: phones.length > 0, phones: phones, max: MAX_PHONES, name: f.name, since: f.since, online: phones.some(function (x) { return x.online; }), phone: phones.some(function (x) { return x.phone; }), state: r[1].gState || {}, last: r[1].gLast || null, clip: r[1].gClip || null });
       });
       connect();
       return true;
     }
+    if (m.t === 'gesher-cmd') { sendCmd(m).then(reply, function () { reply({ ok: false }); }); return true; }
     if (m.t === 'gesher-fill-last') { typeLast().then(reply); return true; }
     if (m.t === 'gesher-clip-local') { localClip(String(m.text || '')); return; }
     if (m.t === 'gesher-clip-sync') { syncClipWatch().then(function () { reply({ ok: true }); }); return true; }

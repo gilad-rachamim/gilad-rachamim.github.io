@@ -71,7 +71,7 @@ async function recv(file, secs) {
     if (!m) break;
     let o; try { o = (await G.open(k12, room, G.DIR_PC_TO_PHONE, m.bin, null)).obj; } catch (e) { got.push({ bad: true }); continue; }
     got.push(o);
-    if (o.type === 'clip' && o.id) {   // אישור – כך המחשב יודע שהטלפון הזה קיבל
+    if (['clip', 'dial', 'ring', 'ring-stop', 'photos', 'call-reject'].includes(o.type) && o.id) {   // אישור – כך המחשב יודע שהטלפון הזה קיבל
       st.ctr = G.nextCtr(st.ctr); fs.writeFileSync(file, JSON.stringify(st));
       c.ws.send(await G.seal(k21, room, G.DIR_PHONE_TO_PC, st.ctr, { type: 'ack', id: o.id, ok: true }));
     }
@@ -92,7 +92,7 @@ async function hello(file, junk) {
   const id = 'h' + Date.now();
   for (let i = 0; i < (junk ? 3 : 1); i++) {
     st.ctr = G.nextCtr(st.ctr); fs.writeFileSync(file, JSON.stringify(st));
-    c.ws.send(await G.seal(k21, room, G.DIR_PHONE_TO_PC, st.ctr, { type: 'hello', id: id + i, at: Date.now() }));
+    c.ws.send(await G.seal(k21, room, G.DIR_PHONE_TO_PC, st.ctr, { type: 'hello', id: id + i, at: Date.now(), bat: 77, chg: true, net: 'wifi' }));
   }
   if (junk) { await new Promise(r => setTimeout(r, 1500)); console.log('{}'); process.exit(0); }
   const a = await next(c, m => m.bin, 15000);

@@ -43,6 +43,7 @@
 <section id="on" class="card" hidden>
   <h2>✅ מחובר <bdi id="phone-name"></bdi></h2>
   <p class="status" id="one-status"><span id="dot" class="dot"></span> <span id="status-txt"></span></p>
+  <p class="small" id="phone-info" hidden></p>
   <ul id="phones" class="phones" hidden></ul>
   <div id="last" class="last" hidden></div>
   <label class="opt"><input type="checkbox" id="opt-copy"> להעתיק כל קוד גם ללוח (Ctrl+V)</label>
@@ -54,6 +55,21 @@
   </div>
   <p class="msg" id="on-msg" role="status"></p>
   <p class="small" id="add-note">אפשר לחבר עד 5 טלפונים למחשב הזה (למשל אייפון וגם אנדרואיד). כל אחד מוצפן בנפרד, וניתוק של אחד לא נוגע באחרים.</p>
+</section>
+
+<section id="tools" class="card" hidden>
+  <h2>📞 פעולות בטלפון</h2>
+  <div class="row">
+    <input type="tel" id="dial-num" inputmode="tel" dir="ltr" placeholder="מספר לחיוג" aria-label="מספר לחיוג">
+    <button type="button" id="dial-go" class="gold">📞 חיוג מהמחשב</button>
+  </div>
+  <div class="row">
+    <button type="button" id="ring-go">🔔 מצא את הטלפון (צלצול)</button>
+    <button type="button" id="ring-stop">🔕 עצור צלצול</button>
+    <button type="button" id="photos-go">🖼 התמונות האחרונות מהטלפון</button>
+  </div>
+  <p class="msg" id="tools-msg" role="status"></p>
+  <p class="small">חיוג, צלצול ותמונות אחרונות דורשים את האפליקציה "הכלים" בגרסה 1.8.0 ומעלה. החיוג פותח את החייגן בטלפון – הלחיצה על "חיוג" נשארת אצלכם.</p>
 </section>
 
 <section id="files" class="card" hidden>

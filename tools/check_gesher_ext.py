@@ -143,6 +143,32 @@ async def main():
             # ---- דופק יומי: hello → ack עם hello:true, ו"נראה לאחרונה" בדף ----
             rc, out = await asyncio.to_thread(phone, 'hello', str(state))
             ok(rc == 0, 'דופק יומי: המחשב עונה ack (hello:true) לטלפון', out)
+            # ---- פקודות מהמחשב לטלפון: חיוג, צלצול, עצירה, תמונות; מספר לא תקין נדחה ----
+            await pg.bring_to_front(); await pg.reload()
+            await pg.wait_for_selector('#on:not([hidden])', timeout=8000)
+            pi = ''
+            for _ in range(10):
+                pi = await pg.inner_text('#phone-info')
+                if '77' in pi: break
+                await asyncio.sleep(0.5)
+            ok('77' in pi, 'בדף הגשר מוצגים סוללה ורשת מהדופק: ' + pi, pi)
+            rcv = asyncio.create_task(asyncio.to_thread(phone, 'recv', str(state), '14', timeout=40))
+            await asyncio.sleep(2)
+            await pg.fill('#dial-num', 'abc')
+            await pg.click('#dial-go'); await asyncio.sleep(0.7)
+            ok('לא תקין' in await pg.inner_text('#tools-msg'), 'מספר לא תקין נדחה בתוסף', await pg.inner_text('#tools-msg'))
+            await pg.fill('#dial-num', '050-123 4567')
+            await pg.click('#dial-go'); await asyncio.sleep(0.5)
+            await pg.click('#ring-go'); await asyncio.sleep(0.5)
+            await pg.click('#ring-stop'); await asyncio.sleep(0.5)
+            await pg.click('#photos-go')
+            rc, out = await rcv
+            try: frames = json.loads(out)
+            except Exception: frames = []
+            types = [f.get('type') for f in frames]
+            ok(types == ['dial', 'ring', 'ring-stop', 'photos'], 'הטלפון קיבל בדיוק: חיוג, צלצול, עצירה, תמונות (ולא את המספר הלא תקין): ' + str(types), out[:300])
+            d = [f for f in frames if f.get('type') == 'dial']
+            ok(d and d[0].get('number') == '0501234567', 'המספר נוקה לפני השליחה: ' + (str(d[0].get('number')) if d else ''))
             # ---- 3 מסגרות במפתח שגוי → התראה "הצימוד לטלפון לא תואם" ----
             rc, out = await asyncio.to_thread(phone, 'junk', str(state))
             ids = []

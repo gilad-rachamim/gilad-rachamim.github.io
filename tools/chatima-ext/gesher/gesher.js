@@ -13,7 +13,7 @@
   // שהדפדפן לא ימחק את מפתחות הצימוד כשחסר מקום בדיסק
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 
-  function show(id) { ['off', 'pairing', 'on'].forEach(function (x) { $(x).hidden = x !== id; }); $('clip').hidden = id !== 'on'; $('inbox').hidden = id !== 'on'; $('files').hidden = id !== 'on'; }
+  function show(id) { ['off', 'pairing', 'on'].forEach(function (x) { $(x).hidden = x !== id; }); $('clip').hidden = id !== 'on'; $('inbox').hidden = id !== 'on'; $('files').hidden = id !== 'on'; $('tools').hidden = id !== 'on'; }
   function ask(m) { return chrome.runtime.sendMessage(m); }
 
   // ---------- מצב ----------
@@ -31,6 +31,9 @@
       $('dot').className = 'dot' + (st.online ? (phone ? ' ok' : ' half') : '');
       $('status-txt').textContent = (!st.online ? 'מתחבר לשרת…' : phone ? 'הטלפון מחובר עכשיו' : 'מחכה לטלפון (הוא מתחבר לבד כשמגיע קוד)')
         + (!many && ph[0] && ph[0].seen ? ' · הטלפון נראה לאחרונה: ' + when(ph[0].seen) : '');
+      var inf = st.phones && st.phones.filter(function (x) { return x.info; }).map(function (x) { return x.info; })[0];
+      $('phone-info').hidden = !inf;
+      if (inf) $('phone-info').textContent = '🔋 ' + (inf.bat === null ? '?' : inf.bat + '%') + (inf.chg ? ' בטעינה' : '') + (inf.net ? ' · ' + { wifi: 'ויי-פיי', cell: 'סלולר', none: 'בלי רשת' }[inf.net] : '') + ' · עודכן ' + when(inf.at);
       $('one-status').hidden = many;
       $('unpair').hidden = many;
       $('add').hidden = ph.length >= (st.max || MAX);
@@ -257,6 +260,19 @@
   chrome.storage.onChanged.addListener(function (c, area) { if ((area === 'local' && c.gesherOpts) || (area === 'session' && c.gClip)) clipView(); });
   clipView();
   setInterval(clipView, 5000);
+
+  // ---------- פעולות בטלפון ----------
+  function cmd(m, okMsg) {
+    $('tools-msg').textContent = 'שולח…';
+    return ask(Object.assign({ t: 'gesher-cmd' }, m)).then(function (r) {
+      $('tools-msg').textContent = r && r.ok ? okMsg + (last && last.phone ? '' : ' (יגיע כשהטלפון יתחבר – פתיחת נעילה)') : (r && r.why === 'number' ? 'המספר לא תקין.' : 'השליחה נכשלה.');
+    }).catch(function () { $('tools-msg').textContent = 'השליחה נכשלה.'; });
+  }
+  $('dial-go').addEventListener('click', function () { cmd({ type: 'dial', number: $('dial-num').value }, 'החייגן נפתח בטלפון עם המספר.'); });
+  $('dial-num').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('dial-go').click(); });
+  $('ring-go').addEventListener('click', function () { cmd({ type: 'ring' }, 'הטלפון יצלצל 30 שניות.'); });
+  $('ring-stop').addEventListener('click', function () { cmd({ type: 'ring-stop' }, 'ביקשתי להפסיק את הצלצול.'); });
+  $('photos-go').addEventListener('click', function () { cmd({ type: 'photos' }, 'בטלפון תופיע התראה "לבחור תמונות למחשב".'); });
 
   refresh();
   setInterval(refresh, 5000);
