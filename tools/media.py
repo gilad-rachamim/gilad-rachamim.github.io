@@ -13,8 +13,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MOVED = ROOT / "data" / "media-moved.json"
 DEMO_INDEX = ROOT / "assets" / "demo" / "index.json"
 SITE = "https://hakelim.com"
-# שלב המעבר: הסימון גובר על קובץ שעדיין קיים. אחרי המחיקה: True = קובץ מקומי גובר.
-PREFER_LOCAL = False
+# True = קובץ שקיים כאן גובר (סרטון חדש עובד מיד, ועובר למאגר המדיה בסבב הבא).
+PREFER_LOCAL = True
 
 PREFIXES = ("assets/demo/", "assets/promo/", "assets/sipurim/", "assets/kesher-status/", "kodesh/sipurim/vid/")
 KIT = re.compile(r"^assets/demo/([^/]+?)(\.mp4|\.jpg|-post\.png|-status\.png)$")
