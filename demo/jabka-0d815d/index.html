@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>דוגמה: אשף המשחק של ג'בקה</title>
+<style>
+:root{--p:#5b2bd9;--y:#ffd23f;--pink:#ff4d8d;--g:#0c7a4d;--ink:#1d1433;--bg:#f4f0ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:6px 10px}
+header{background:linear-gradient(135deg,var(--p),#8a2be2);color:#fff;text-align:center;padding:28px 18px 34px}
+h1{margin:0 0 8px;font-size:34px;line-height:1.15}
+header p{margin:0;font-size:18px}
+.proof{display:inline-block;margin-top:14px;background:var(--y);color:var(--ink);font-weight:700;border-radius:99px;padding:8px 16px;font-size:15px}
+main{max-width:560px;margin:0 auto;padding:0 14px 40px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 6px 20px rgba(60,20,140,.12)}
+h2{margin:0 0 12px;font-size:23px}
+label,legend{display:block;font-weight:700;margin:12px 0 4px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:2px solid var(--p);background:#fff;color:var(--p);border-radius:99px;padding:9px 14px;font:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--p);color:#fff}
+input,select{width:100%;font:inherit;font-size:17px;padding:11px;border:2px solid #cfc4ee;border-radius:12px;background:#fff;color:var(--ink)}
+.big{display:block;width:100%;margin-top:18px;border:0;border-radius:14px;padding:15px;font:inherit;font-size:20px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;background:var(--pink);color:var(--ink)}
+.wa{background:#25d366}
+.story{font-size:18px}
+.code{direction:rtl;font-size:34px;font-weight:800;letter-spacing:4px;background:var(--ink);color:var(--y);border-radius:12px;text-align:center;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+ol{padding-inline-start:22px;margin:8px 0}
+.row{display:flex;gap:8px;margin-top:10px}
+.row input{flex:1;min-width:0}
+.row button{border:0;border-radius:12px;background:var(--p);color:#fff;font:inherit;font-weight:700;padding:0 18px;cursor:pointer}
+.link{background:none;border:0;color:var(--p);text-decoration:underline;font:inherit;cursor:pointer;padding:8px 0}
+.msg{font-weight:800;min-height:1.5em;margin-top:6px}
+.ok{color:var(--g)} .no{color:#b3004a}
+.lock{font-size:30px;float:left}
+[hidden]{display:none!important}
+.err{color:#b3004a;font-weight:700;min-height:1.4em}
+</style>
+<meta property="og:title" content="טעימה מהמשחק שלכם תוך דקה (דוגמה)">
+<meta property="og:description" content="כתבו שם, מילה ושנה וקבלו שתי חידות לפתרון. דוגמה להצעה לג'בקה.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4QR4583VST');</script>
+</head>
+<body>
+<div class="demo">דוגמה להצעה בלבד – זה לא האתר הרשמי</div>
+<header>
+  <h1>טעימה מהמשחק שלכם<br>תוך דקה!</h1>
+  <p>ספרו לנו כמה פרטים, ותקבלו שתי חידות שנבנו רק בשבילכם.</p>
+  <span class="proof">ג'בקה יצרה ערכות בריחה ל-1,000 גנים בירושלים</span>
+</header>
+<main>
+  <form class="card" id="f" novalidate>
+    <h2>על מה חוגגים?</h2>
+    <fieldset>
+      <legend>סוג האירוע</legend>
+      <div class="chips" id="types"></div>
+    </fieldset>
+    <label for="name">שם בעל/ת השמחה או הצוות</label>
+    <input id="name" value="איתמר" maxlength="30">
+    <label for="word">מילה אחת שקשורה אליהם (תחביב, מקום, מאכל)</label>
+    <input id="word" value="כדורגל" maxlength="20">
+    <label for="year">שנה חשובה (לידה, חתונה, הקמה)</label>
+    <input id="year" value="2014" inputmode="numeric" maxlength="4">
+    <label for="people">כמה משתתפים?</label>
+    <select id="people">
+      <option>עד 8</option><option selected>9–20</option><option>21–50</option><option>יותר מ-50</option>
+    </select>
+    <label for="age">גיל המשתתפים</label>
+    <select id="age">
+      <option>ילדים</option><option>נוער</option><option>מבוגרים</option><option selected>כל המשפחה</option>
+    </select>
+    <div class="err" id="err" role="alert"></div>
+    <button class="big" type="submit">בנו לי חידות!</button>
+  </form>
+
+  <section class="card" id="g1">
+    <span class="lock" id="l1" aria-hidden="true">🔒</span>
+    <h2>מנעול ראשון: הכתב הסודי</h2>
+    <p class="story" id="s1"></p>
+    <div class="code" id="cipher"></div>
+    <p>רמז: זה אתב"ש. א מתחלפת עם ת, ב עם ש, וכן הלאה.</p>
+    <div class="row">
+      <input id="a1" aria-label="התשובה לכתב הסודי" placeholder="מה כתוב כאן?">
+      <button type="button" id="b1">פתח</button>
+    </div>
+    <div class="msg" id="m1" aria-live="polite"></div>
+    <button type="button" class="link" id="r1">תראו לי את התשובה</button>
+  </section>
+
+  <section class="card" id="g2">
+    <span class="lock" id="l2" aria-hidden="true">🔒</span>
+    <h2>מנעול שני: קוד בן 4 ספרות</h2>
+    <p class="story" id="s2"></p>
+    <ol id="clues"></ol>
+    <div class="row">
+      <input id="a2" aria-label="קוד המנעול" inputmode="numeric" maxlength="4" placeholder="הקוד">
+      <button type="button" id="b2">פתח</button>
+    </div>
+    <div class="msg" id="m2" aria-live="polite"></div>
+    <button type="button" class="link" id="r2">תראו לי את התשובה</button>
+  </section>
+
+  <section class="card">
+    <h2>וזו רק טעימה</h2>
+    <p class="story">הערכה המלאה נבנית מהתמונות, הסיפורים והבדיחות הפרטיות שלכם: תיבות בריחה, קלפים וחידות, עם הוראות הפעלה.</p>
+    <a class="big wa" id="wa" target="_blank" rel="noopener">רוצים משחק כזה? שלחו בווטסאפ</a>
+  </section>
+</main>
+<script>
+const TYPES={
+ 'בר/בת מצווה':n=>`חוגגים מצוות ל${n}, והתיבה עם המתנה נעולה.`,
+ 'יום הולדת':n=>`יום הולדת ל${n}, ומישהו נעל את ההפתעה!`,
+ 'יום צוות':n=>`הקובץ הכי חשוב של ${n} ננעל. רק עבודת צוות תפתח אותו.`,
+ 'חתונת זהב':n=>`אלבום הזיכרונות של ${n} מחכה בתיבה נעולה.`,
+ 'ערב זיכרון':n=>`הסיפורים על ${n} שמורים בתיבה, ופותחים אותה יחד.`,
+ 'תוכן לימודי':n=>`התחנה הבאה של ${n} נעולה, וצריך לפענח את הרמז.`
+};
+const DIGITS=['כמה פילים יושבים עכשיו על הספה בסלון','כמה ראשים יש לאדם','כמה לוחות ברית ירדו מהר סיני','כמה אבות לעם ישראל','כמה אמהות לעם ישראל','כמה חומשי תורה','כמה סדרי משנה','כמה ימים בשבוע','כמה נרות מדליקים בלילה האחרון של חנוכה (בלי השמש)','כמה ירחי לידה'];
+const ABC='אבגדהוזחטיכלמנסעפצקרשת';
+const FINALS={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+const norm=s=>[...s].map(c=>FINALS[c]||c).filter(c=>ABC.includes(c)).join('');
+const atbash=s=>s.trim().split(/\s+/).map(w=>[...norm(w)].map(c=>ABC[21-ABC.indexOf(c)]).join('')).join('  ');
+const $=id=>document.getElementById(id);
+let type=Object.keys(TYPES)[0], game={};
+
+for(const t of Object.keys(TYPES)){
+  const b=document.createElement('button');
+  b.type='button';b.textContent=t;b.setAttribute('aria-pressed',t===type);
+  b.onclick=()=>{type=t;for(const x of $('types').children)x.setAttribute('aria-pressed',x===b)};
+  $('types').append(b);
+}
+function build(){
+  const name=$('name').value.trim(), word=$('word').value.trim(), year=$('year').value.trim();
+  const problem=!name?'חסר שם':norm(word).length<2?'כתבו מילה בעברית, לפחות שתי אותיות':!/^\d{4}$/.test(year)?'השנה צריכה להיות 4 ספרות, למשל 2014':'';
+  $('err').textContent=problem;
+  if(problem)return false;
+  game={name,word,year};
+  $('s1').textContent=TYPES[type](name)+' על הפתק כתובה מילה בכתב משונה:';
+  $('cipher').textContent=atbash(word);
+  $('s2').textContent=`בתוך התיבה יש עוד מנעול. הקוד הוא שנה מיוחדת של ${name}:`;
+  $('clues').replaceChildren(...[...year].map(d=>{const li=document.createElement('li');li.textContent=DIGITS[+d]+'?';return li}));
+  for(const i of [1,2]){$('a'+i).value='';$('m'+i).textContent='';$('l'+i).textContent='🔒'}
+  const text=`היי! ניסיתי את הטעימה באתר ואשמח למשחק.\nאירוע: ${type}\nשם: ${name}\nמילה: ${word}\nשנה: ${year}\nמשתתפים: ${$('people').value}\nגילאים: ${$('age').value}`;
+  $('wa').href='https://wa.me/972528643003?text='+encodeURIComponent(text);
+  return true;
+}
+function check(i){
+  const v=$('a'+i).value;
+  const ok=i===1?norm(v)===norm(game.word):v.trim()===game.year;
+  $('m'+i).textContent=ok?'נפתח! כל הכבוד':'עוד לא, נסו שוב';
+  $('m'+i).className='msg '+(ok?'ok':'no');
+  $('l'+i).textContent=ok?'🔓':'🔒';
+}
+for(const i of [1,2]){
+  $('b'+i).onclick=()=>check(i);
+  $('a'+i).onkeydown=e=>{if(e.key==='Enter')check(i)};
+  $('r'+i).onclick=()=>{$('a'+i).value=i===1?game.word:game.year;check(i)};
+}
+$('f').onsubmit=e=>{e.preventDefault();if(build())$('g1').scrollIntoView({behavior:'smooth'})};
+build();
+</script>
+</body>
+</html>
