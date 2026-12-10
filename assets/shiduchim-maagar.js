@@ -52,6 +52,14 @@
     }
     form.addEventListener('change', syncPhoto);
     var newBox = $('ma-new');
+    // 10.12.2026: ברגע שיש מין, גיל, אזור ושם אפשר להעלות, בלי לעבור על כל השאלות
+    var now = $('ma-now');
+    if (now) {
+      var nowSync = function () { now.hidden = !!missing(local()) || !form.hidden; };
+      ['input', 'click', 'change'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(nowSync, 0); }); });
+      now.addEventListener('click', function () { ga('sh_card_now'); open(); });
+      setTimeout(nowSync, 0);
+    }
     // מי שעוד לא רשום: אותו טופס, עם מייל ותיבת ההסכמה של ההרשמה. קישור הכניסה מתחתיו למי שכבר רשום
     function show() {
       var guest = !get('sh-me');
@@ -72,7 +80,15 @@
       if (!form.elements.agree.checked) { fail(window.shJoinErr.agree); return Promise.resolve(false); }
       return window.shJoin({ email: email, gender: k.gender, age: parseInt(k.age, 10), area: k.area, status: k.taken ? 'taken' : 'free', shabbat: '', agree: true, ref: get('sh-ref'), src: get('sh-src') }).then(function (j) {
         if (j.error) { fail(window.shJoinErr[j.error] || OFFLINE); return false; }
-        if (j.exists) { set('sh-back', 'kartis'); lf.elements.email.value = email; fail('המייל הזה כבר רשום. לחצו למטה "לשלוח לי קישור כניסה", ופתחו אותו בטלפון הזה.'); return false; }
+        if (j.exists) {
+          // 10.12.2026: נרשם קיים בדפדפן חדש – קישור הכניסה נשלח לבד, בלי עוד לחיצה
+          set('sh-back', 'kartis'); lf.elements.email.value = email;
+          var manual = 'המייל הזה כבר רשום. לחצו למטה "לשלוח לי קישור כניסה", ופתחו אותו בטלפון הזה.';
+          return api('/login', { email: email }).then(function (l) {
+            fail(l.ok ? 'כבר נרשמתם 💛 שלחנו עכשיו קישור כניסה למייל. פתחו אותו בטלפון הזה, ואז העלו שוב.' : manual);
+            return false;
+          });
+        }
         newBox.hidden = true; joinBox.hidden = true; $('ma-joined').hidden = false;
         return true;
       });
