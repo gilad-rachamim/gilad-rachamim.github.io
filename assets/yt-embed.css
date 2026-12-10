@@ -18,3 +18,5 @@
 .yte-jump a{border:1px solid var(--gold,#e6b84a);border-radius:2rem;text-decoration:none;line-height:2.6rem}
 .yte-next a{font-weight:800}
 .yte-tr summary{min-height:2.75rem;line-height:2.75rem}
+.yte-watch .yte{margin-top:0}.yte-watch h2{font-size:1.2rem;margin-top:1.2rem}.yte-cta{margin:1rem 0 0}.yte-cta a{display:inline-block;min-height:3rem;font-weight:800}
+body:has(.yte-watch) .k-perks{display:none}
