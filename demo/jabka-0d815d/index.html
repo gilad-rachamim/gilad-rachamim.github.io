@@ -36,10 +36,19 @@ ol{padding-inline-start:22px;margin:8px 0}
 .ok{color:var(--g)} .no{color:#b3004a}
 .lock{font-size:30px;float:left}
 [hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.grid button{aspect-ratio:1;padding:0;border:0;border-radius:8px;background:#eee8ff;color:var(--ink);font:inherit;font-size:20px;font-weight:700;cursor:pointer}
+.grid button.sel{background:var(--y)}
+.grid button.found{background:var(--g);color:#fff}
+.words{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.words li{border:2px solid #cfc4ee;border-radius:99px;padding:3px 12px;font-weight:700}
+.words li.done{background:var(--g);border-color:var(--g);color:#fff;text-decoration:line-through}
+.qr{text-align:center}
+.qr svg{width:220px;max-width:100%;border-radius:12px;border:3px solid var(--p)}
 .err{color:#b3004a;font-weight:700;min-height:1.4em}
 </style>
 <meta property="og:title" content="טעימה מהמשחק שלכם תוך דקה (דוגמה)">
-<meta property="og:description" content="כתבו שם, מילה ושנה וקבלו שתי חידות לפתרון. דוגמה להצעה לג'בקה.">
+<meta property="og:description" content="כתבו שם, מילה ושנה וקבלו שלוש חידות לפתרון. דוגמה להצעה לג'בקה.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4QR4583VST');</script>
 </head>
@@ -47,17 +56,17 @@ ol{padding-inline-start:22px;margin:8px 0}
 <div class="demo">דוגמה להצעה בלבד – זה לא האתר הרשמי</div>
 <header>
   <h1>טעימה מהמשחק שלכם<br>תוך דקה!</h1>
-  <p>ספרו לנו כמה פרטים, ותקבלו שתי חידות שנבנו רק בשבילכם.</p>
-  <span class="proof">ג'בקה יצרה ערכות בריחה ל-1,000 גנים בירושלים</span>
+  <p>ספרו לנו כמה פרטים, ותקבלו שלוש חידות שנבנו רק בשבילכם.</p>
+  <span class="proof">נבנה מהסיפור שלכם, לא רק מהשם</span>
 </header>
 <main>
   <form class="card" id="f" novalidate>
-    <h2>על מה חוגגים?</h2>
+    <h2>מה מציינים?</h2>
     <fieldset>
       <legend>סוג האירוע</legend>
       <div class="chips" id="types"></div>
     </fieldset>
-    <label for="name">שם בעל/ת השמחה או הצוות</label>
+    <label for="name">שם: בעל/ת השמחה, מי שזוכרים, או הצוות</label>
     <input id="name" value="איתמר" maxlength="30">
     <label for="word">מילה אחת שקשורה אליהם (תחביב, מקום, מאכל)</label>
     <input id="word" value="כדורגל" maxlength="20">
@@ -75,10 +84,25 @@ ol{padding-inline-start:22px;margin:8px 0}
     <button class="big" type="submit">בנו לי חידות!</button>
   </form>
 
+  <section class="card" id="g0">
+    <span class="lock" id="l0" aria-hidden="true">🔒</span>
+    <h2>מנעול ראשון: התפזורת</h2>
+    <p class="story" id="s0"></p>
+    <p>לחצו על האות הראשונה של מילה, ואז על האחרונה.</p>
+    <ul class="words" id="words"></ul>
+    <div class="grid" id="grid"></div>
+    <div class="msg" id="m0" aria-live="polite"></div>
+    <button type="button" class="link" id="r0">תראו לי את התשובה</button>
+    <div class="qr" id="qr" hidden>
+      <p class="story">התפזורת הפכה לקוד! סורקים, או לוחצים עליו.</p>
+      <a id="qrlink" target="_blank" rel="noopener"><svg viewBox="0 0 29 29" role="img" aria-label="קוד QR לווטסאפ"><rect width="29" height="29" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM18 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM2 13h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM26 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM6 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM18 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM2 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM26 25h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1z" fill="#1d1433"/></svg></a>
+    </div>
+  </section>
+
   <section class="card" id="g1">
     <span class="lock" id="l1" aria-hidden="true">🔒</span>
-    <h2>מנעול ראשון: הכתב הסודי</h2>
-    <p class="story" id="s1"></p>
+    <h2>מנעול שני: הכתב הסודי</h2>
+    <p class="story" id="s1">על הפתק כתובה מילה בכתב משונה:</p>
     <div class="code" id="cipher"></div>
     <p>רמז: זה אתב"ש. א מתחלפת עם ת, ב עם ש, וכן הלאה.</p>
     <div class="row">
@@ -91,7 +115,7 @@ ol{padding-inline-start:22px;margin:8px 0}
 
   <section class="card" id="g2">
     <span class="lock" id="l2" aria-hidden="true">🔒</span>
-    <h2>מנעול שני: קוד בן 4 ספרות</h2>
+    <h2>מנעול שלישי: קוד בן 4 ספרות</h2>
     <p class="story" id="s2"></p>
     <ol id="clues"></ol>
     <div class="row">
@@ -114,9 +138,45 @@ const TYPES={
  'יום הולדת':n=>`יום הולדת ל${n}, ומישהו נעל את ההפתעה!`,
  'יום צוות':n=>`הקובץ הכי חשוב של ${n} ננעל. רק עבודת צוות תפתח אותו.`,
  'חתונת זהב':n=>`אלבום הזיכרונות של ${n} מחכה בתיבה נעולה.`,
- 'ערב זיכרון':n=>`הסיפורים על ${n} שמורים בתיבה, ופותחים אותה יחד.`,
+ 'אזכרה':n=>`לזכר ${n}: הסיפורים שמורים בתיבה, ופותחים אותה יחד.`,
  'תוכן לימודי':n=>`התחנה הבאה של ${n} נעולה, וצריך לפענח את הרמז.`
 };
+const EXTRA={'בר/בת מצווה':['מצווה','שמחה','משפחה'],'יום הולדת':['מתנה','שמחה','עוגה'],'יום צוות':['צוות','ביחד','הצלחה'],'חתונת זהב':['אהבה','זהב','משפחה'],'אזכרה':['זיכרון','אהבה','משפחה'],'תוכן לימודי':['לימוד','סקרנות','ביחד']};
+const SIZE=8;
+let ws={cells:[],words:[],start:null};
+function search(){
+  const own=[game.name,game.word].flatMap(t=>t.split(/\s+/));
+  const list=[...new Set([...own,...EXTRA[type]].map(norm).filter(w=>w.length>1&&w.length<=SIZE))].slice(0,5);
+  let g,placed;
+  for(let tries=0;tries<200;tries++){
+    g=Array(SIZE*SIZE).fill('');placed=[];
+    for(const w of [...list].sort((a,b)=>b.length-a.length)){
+      for(let k=0;k<100;k++){
+        const down=Math.random()<.5, r=Math.floor(Math.random()*(down?SIZE-w.length+1:SIZE)), c=Math.floor(Math.random()*(down?SIZE:SIZE-w.length+1));
+        const ids=[...w].map((_,i)=>(r+(down?i:0))*SIZE+c+(down?0:i));
+        if(ids.every((id,i)=>!g[id]||g[id]===w[i])){ids.forEach((id,i)=>g[id]=w[i]);placed.push({w,ids,done:false});break}
+      }
+    }
+    if(placed.length===list.length)break;
+  }
+  ws={words:placed,start:null,cells:g.map((ch,i)=>{const b=document.createElement('button');b.type='button';b.textContent=ch||ABC[Math.floor(Math.random()*22)];b.onclick=()=>pick(i);return b})};
+  $('grid').replaceChildren(...ws.cells);$('grid').hidden=false;$('qr').hidden=true;
+  $('words').replaceChildren(...placed.map(p=>{const li=document.createElement('li');li.textContent=p.w;p.li=li;return li}));
+  $('m0').textContent='';$('l0').textContent='🔒';
+}
+function mark(p){p.done=true;p.li.className='done';p.ids.forEach(i=>ws.cells[i].classList.add('found'))}
+function solved(){
+  if(!ws.words.every(p=>p.done))return;
+  $('l0').textContent='🔓';$('m0').textContent='מצאתם הכול!';$('m0').className='msg ok';
+  setTimeout(()=>{$('grid').hidden=true;$('qr').hidden=false},900);
+}
+function pick(i){
+  if(ws.start===null){ws.start=i;ws.cells[i].classList.add('sel');return}
+  const a=ws.start;ws.start=null;ws.cells[a].classList.remove('sel');
+  const p=ws.words.find(p=>!p.done&&((p.ids[0]===a&&p.ids.at(-1)===i)||(p.ids[0]===i&&p.ids.at(-1)===a)));
+  $('m0').textContent=p?'יפה!':'עוד לא, נסו שוב';$('m0').className='msg '+(p?'ok':'no');
+  if(p){mark(p);solved()}
+}
 const DIGITS=['כמה פילים יושבים עכשיו על הספה בסלון','כמה ראשים יש לאדם','כמה לוחות ברית ירדו מהר סיני','כמה אבות לעם ישראל','כמה אמהות לעם ישראל','כמה חומשי תורה','כמה סדרי משנה','כמה ימים בשבוע','כמה נרות מדליקים בלילה האחרון של חנוכה (בלי השמש)','כמה ירחי לידה'];
 const ABC='אבגדהוזחטיכלמנסעפצקרשת';
 const FINALS={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
@@ -137,13 +197,13 @@ function build(){
   $('err').textContent=problem;
   if(problem)return false;
   game={name,word,year};
-  $('s1').textContent=TYPES[type](name)+' על הפתק כתובה מילה בכתב משונה:';
+  $('s0').textContent=TYPES[type](name);search();
   $('cipher').textContent=atbash(word);
   $('s2').textContent=`בתוך התיבה יש עוד מנעול. הקוד הוא שנה מיוחדת של ${name}:`;
   $('clues').replaceChildren(...[...year].map(d=>{const li=document.createElement('li');li.textContent=DIGITS[+d]+'?';return li}));
   for(const i of [1,2]){$('a'+i).value='';$('m'+i).textContent='';$('l'+i).textContent='🔒'}
   const text=`היי! ניסיתי את הטעימה באתר ואשמח למשחק.\nאירוע: ${type}\nשם: ${name}\nמילה: ${word}\nשנה: ${year}\nמשתתפים: ${$('people').value}\nגילאים: ${$('age').value}`;
-  $('wa').href='https://wa.me/972528643003?text='+encodeURIComponent(text);
+  $('wa').href=$('qrlink').href='https://wa.me/972528643003?text='+encodeURIComponent(text);
   return true;
 }
 function check(i){
@@ -158,7 +218,8 @@ for(const i of [1,2]){
   $('a'+i).onkeydown=e=>{if(e.key==='Enter')check(i)};
   $('r'+i).onclick=()=>{$('a'+i).value=i===1?game.word:game.year;check(i)};
 }
-$('f').onsubmit=e=>{e.preventDefault();if(build())$('g1').scrollIntoView({behavior:'smooth'})};
+$('r0').onclick=()=>{ws.words.forEach(mark);solved()};
+$('f').onsubmit=e=>{e.preventDefault();if(build())$('g0').scrollIntoView({behavior:'smooth'})};
 build();
 </script>
 </body>
