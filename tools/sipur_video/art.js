@@ -29,6 +29,8 @@
     yosef:   { h: 1.02, robe: true, top: '#fbf6e9', sash: '#d9a21b', skin: '#e8b185', hair: '#3b2314', beard: 'trim', hat: 'nemes', cloth: '#2c6fbb', band: '#f1c232', collarGold: true, cape: '#b8323a' },
     yehuda:  { h: 1.04, robe: true, top: '#a2543a', sash: '#3d5a80', skin: '#dfa578', hair: '#2f1c10', beard: 'short', hat: 'keffiyeh', cloth: '#d8c49a', band: '#6b2d1a' },
     ach:     { h: 0.98, robe: true, top: '#5f8a52', sash: '#c9893a', skin: '#e6ad80', hair: '#4a2c18', beard: 'short', hat: 'keffiyeh', cloth: '#e9dcc0', band: '#40513b' },
+    ach2:    { h: 1.02, robe: true, top: '#3f6c8f', sash: '#d8a13a', skin: '#dfa578', hair: '#d9d4cc', beard: 'long', hat: 'keffiyeh', cloth: '#f1e6cc', band: '#7a3d22' },
+    ach3:    { h: 0.86, robe: true, top: '#c78a2e', sash: '#4f6d3a', skin: '#e9b48a', hair: '#6b3f26', hat: 'keffiyeh', cloth: '#b9d3c8', band: '#2d5a4a' },
     eved:    { h: 0.96, robe: true, top: '#e9dfc4', sash: '#2a9d8f', skin: '#c98e62', hair: '#1f140c', hat: 'egypt' },
     memune:  { h: 0.96, robe: true, top: '#e9dfc4', sash: '#2a9d8f', skin: '#c98e62', hair: '#1f140c', hat: 'keffiyeh', cloth: '#f7f4ea', band: '#2a9d8f' },
     paro:    { h: 1.04, robe: true, top: '#f7f0da', sash: '#1d6fa5', skin: '#cf9668', hair: '#1f140c', beard: 'paro', hat: 'crown', collarGold: true, cape: '#6d3aa0' },
@@ -129,7 +131,7 @@
     } else if (k.hat === 'keffiyeh') {
       P(c, 'M-92 -40 C-90 -132 90 -132 92 -40 Q0 -88 -92 -40 Z', k.cloth); line(c, [-90, -48, 0, -92, 90, -48], k.band, 14);
     } else if (k.hat === 'nemes') {
-      P(c, 'M-90 -42 C-90 -130 90 -130 90 -42 Q0 -78 -90 -42 Z', k.cloth); line(c, [-90, -44, 0, -80, 90, -44], k.band, 14); ell(c, 0, -66, 10, 12, '#d7263d');
+      P(c, 'M-90 -42 C-90 -130 90 -130 90 -42 Q0 -78 -90 -42 Z', k.cloth); line(c, [-90, -44, 0, -80, 90, -44], k.band, 14);
       for (let i = -2; i <= 2; i++) line(c, [i * 26, -80, i * 33, -108], k.band, 6);
     } else if (k.hat === 'crown') {
       P(c, 'M-70 -62 L-62 -150 C-40 -196 40 -196 62 -150 L70 -62 Q0 -88 -70 -62 Z', '#f6f1e2'); line(c, [-76, -58, 0, -86, 76, -58], '#f1c232', 18); ell(c, 0, -74, 11, 13, '#d7263d');
@@ -330,7 +332,7 @@
     c.save(); c.translate(x, y); c.scale(s, s);
     [-105, 105].forEach(dx => { challah(c, dx, 0, 0.9);
       P(c, `M${dx - 84} -4 C${dx - 84} -86 ${dx + 84} -86 ${dx + 84} -4 Z`, '#2c4f9e');
-      line(c, [dx - 80, -12, dx, -2, dx + 80, -12], '#f1c232', 8); star5(c, dx, -38, 17, '#f1c232'); });
+      line(c, [dx - 80, -12, dx, -2, dx + 80, -12], '#f1c232', 8); [1, -1].forEach(u => { c.beginPath(); c.moveTo(dx, -38 - 19 * u); c.lineTo(dx + 17, -38 + 10 * u); c.lineTo(dx - 17, -38 + 10 * u); c.closePath(); c.strokeStyle = '#f1c232'; c.lineWidth = 5; c.stroke(); }); });
     c.restore();
   }
   function cup(c, x, y, s, liq) {
@@ -346,9 +348,10 @@
     P(c, `M${-w / 2} ${y} L${w / 2} ${y} L${w / 2 + 34} ${y + 150} Q${w / 4} ${y + 186} 0 ${y + 152} Q${-w / 4} ${y + 188} ${-w / 2 - 34} ${y + 150} Z`, '#fdf9f0');
     for (let i = -4; i <= 4; i++) line(c, [i * w / 10, y + 26, i * w / 10 + 8, y + 90, i * w / 10 - 4, y + 150], '#e8ddc8', 6);
     rr(c, -w / 2 - 6, y - 12, w + 12, 26, 12, '#ffffff'); line(c, [-w / 2, y + 22, w / 2, y + 22], '#d9a21b', 7);
-    if (!o.plain) { candle(c, -w * 0.47, y - 4, 0.62, t, 0, o.unlit); candle(c, -w * 0.47 + 52, y - 4, 0.62, t, 2.1, o.unlit);
+    if (!o.plain) { candle(c, -w * 0.23, y - 4, 0.62, t, 0, o.unlit); candle(c, -w * 0.23 + 52, y - 4, 0.62, t, 2.1, o.unlit);
     coveredChallot(c, w * 0.02, y - 2, o.loaf || 0.86); cup(c, w * 0.45, y - 4, 1); }
-    [-w * 0.15, w * 0.38].forEach(x => { ell(c, x, y - 4, 58, 12, '#dfe6ee'); ell(c, x, y - 6, 38, 7, '#f6f8fb'); });
+    [-w * 0.36, w * 0.33].forEach(x => { ell(c, x, y - 4, 58, 12, '#dfe6ee'); ell(c, x, y - 6, 38, 7, '#f6f8fb'); });
+    if (o.plain) [-w * 0.25, -w * 0.08, w * 0.09, w * 0.22].forEach(x => challah(c, x, y - 2, 0.55));
     c.restore();
   }
   function bed(c, o) {
@@ -426,12 +429,12 @@
     ell(c, -4, -312, 17, 20, '#a8601f'); ell(c, 30, -308, 17, 20, '#8f4f16');
     c.restore();
   }
-  function windowArch(c, x, y, w, h, skyStops, t, moon, day) {
+  function windowArch(c, x, y, w, h, skyStops, t, moon, day, nosun) {
     c.save();
     c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(x - w / 2, y - h + w / 2); c.arc(x, y - h + w / 2, w / 2, Math.PI, 0); c.lineTo(x + w / 2, y); c.closePath();
     c.strokeStyle = '#6e4526'; c.lineWidth = 34; c.stroke(); c.clip();
     c.fillStyle = lin(c, 0, y - h, 0, y, skyStops); c.fillRect(x - w / 2, y - h, w, h);
-    if (day) { glow(c, x + w * 0.2, y - h * 0.36, 130, 'rgba(255,210,110,.7)'); ell(c, x + w * 0.2, y - h * 0.36, 34, 34, '#ffd45e'); }
+    if (day && !nosun) { glow(c, x + w * 0.2, y - h * 0.36, 130, 'rgba(255,210,110,.7)'); ell(c, x + w * 0.2, y - h * 0.36, 34, 34, '#ffd45e'); }
     const r = rnd(7); for (let i = 0; !day && i < 18; i++) { c.save(); c.globalAlpha = 0.5 + 0.5 * Math.sin(t * 2 + i); ell(c, x - w / 2 + r() * w, y - h + r() * h * 0.7, 3, 3, '#fff'); c.restore(); }
     if (moon) { glow(c, x + w * 0.18, y - h * 0.68, 150, 'rgba(255,240,180,.5)'); c.save(); ell(c, x + w * 0.18, y - h * 0.68, 46, 46, '#fff3c0'); ell(c, x + w * 0.18 + 20, y - h * 0.68 - 12, 40, 40, skyStops[0][1]); c.restore(); }
     hill(c, { l: x - w / 2, r: x + w / 2, b: y }, y - h * 0.2, 22, 0.02, 1, day ? '#6f9b55' : '#1d2a4d');
@@ -470,10 +473,12 @@
         c.fillStyle = lin(c, 0, V.t, 0, 0, [[0, '#8a4a2f'], [0.6, '#d98f55'], [1, '#e9ad6c']]); c.fillRect(V.l, V.t, V.r - V.l, V.b - V.t);
         for (let x = Math.floor(V.l / 120) * 120; x < V.r; x += 120) { c.fillStyle = 'rgba(255,240,210,.07)'; c.fillRect(x, V.t, 46, V.b - V.t); }
         const sk = w ? w.sky : [[0, '#2b2a6b'], [0.6, '#b0508a'], [1, '#ff9d5c']];
-        windowArch(c, -470, -290, 300, 430, sk, t, !!(w && w.moon), w && w.day);
-        windowArch(c, 470, -290, 300, 430, sk, t, false, w && w.day);
+        windowArch(c, -470, -290, 300, 430, sk, t, !!(w && w.moon), w && w.day, w && w.door);
+        if (!(w && w.door)) windowArch(c, 470, -290, 300, 430, sk, t, false, w && w.day, true);
+        c.save(); if (w && w.door) c.translate(-130, 0);
         // תמונה של ירושלים
         rr(c, -150, -760, 300, 200, 14, '#7a4c2c'); rr(c, -132, -742, 264, 164, 6, '#9fd0ee'); [[-112, 70], [-62, 104], [-4, 62], [44, 88]].forEach(a => rr(c, a[0], -578 - a[1], 54, a[1], 4, '#f0d9a8')); ell(c, 22, -682, 30, 26, '#f1c232'); rr(c, -132, -596, 264, 18, 2, '#d9b97a');
+        c.restore();
         [-300, 300].forEach(x => glow(c, x, -640, 260, 'rgba(255,190,90,.35)'));
       },
       mid(c, V) { floor(c, V, -24, '#7d4b28', '#7d4b28'); },
@@ -552,6 +557,7 @@
   };
   /* וריאציות לפי שעה: לפני שבת = אור אחר הצהריים; סעודת ליל שבת = לילה */
   BG.shulchan_yom = Object.assign({}, BG.shulchan, { back: (c, V, t) => BG.shulchan.back(c, V, t, { sky: DAYSKY, day: true }) });
+  BG.shulchan_delet = Object.assign({}, BG.shulchan, { back: (c, V, t) => BG.shulchan.back(c, V, t, { sky: DAYSKY, day: true, door: true }) });
   BG.shulchan_layla = Object.assign({}, BG.shulchan, { back: (c, V, t) => BG.shulchan.back(c, V, t, { sky: [[0, '#0d1440'], [1, '#34408a']], moon: true }) });
   BG.cheder_yom = { back: (c, V, t) => BG.cheder.back(c, V, t, true), mid: (c, V, t) => BG.cheder.mid(c, Object.assign({ day: true }, V), t), front: BG.cheder.front };
   /* קיר פנוי לאור יום, למקום שבו עומדים ארון ומרפסת */
