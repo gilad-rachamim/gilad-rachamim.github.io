@@ -1,0 +1,2 @@
+// נוצר ע"י tools/sipur_pages.py – לא לערוך ביד
+window.SIPUR_LUACH={"parasha":{"vayigash":["ani-achrai-al-ach-sheli","ani-yosef","hakol-haya-letova","hashir-shel-serach","al-tira-ani-itcha","hapgisha","shema-yisrael-bapgisha"],"vayechi":["hahavtacha-shel-yosef","hamalach-hagoel","gam-atah-gadol","lekol-ach-bracha","shema-yisrael-saviv-hamita","al-tiraeu","yesimcha-elokim"]},"chanuka":["matityahu-lo-mishtachave","meatim-mul-rabim","pach-hashemen","yehudit-hachachama","chanukiya-bapetach","shamash-shel-hakita","or-katan-bachoshech","zot-chanuka"]};
