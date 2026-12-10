@@ -198,7 +198,7 @@
     const pop = 1 + 0.12 * (1 - ease(clamp(t / 0.35, 0, 1)));
     c.save(); c.translate(W / 2, y); c.scale(pop, pop);
     block(c, o.q, 0, 0, V ? 150 : 140, W * 0.94, '#ffe600'); c.restore();
-    if (o.tag) block(c, o.tag, V ? W / 2 : W - 380, V ? 250 : 130, V ? 120 : 108, W * 0.9, '#ffffff', '#d6246e');
+    if (o.tag) block(c, o.tag, V ? W / 2 : W - 440, V ? 250 : 130, V ? 120 : 96, V ? W * 0.9 : 800, '#ffffff', '#d6246e');
   }
   function endCard(c, W, H, t) {
     const o = D.end, V = D.vertical, u = t - o.t0;
