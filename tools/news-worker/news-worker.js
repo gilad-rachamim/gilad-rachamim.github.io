@@ -1,13 +1,14 @@
 // החדשות ב-3 דקות – Cloudflare Worker שמסכם חדשות 3 פעמים ביום (07:00, 13:00, 20:00 שעון ישראל).
 // קורא כותרות ותקצירים מ-RSS ← מסנן לקו כשר ← Gemini כותב נקודות קצרות במילים שלו ← בדיקה שנייה מול המקור.
 // אין מפתח Gemini? יוצא "מצב כותרות": הכותרות הנבחרות עם קישור, בלי סיכום.
-// בשבת ובחג לא רץ (מהדלקת נרות בירושלים עד צאת הכוכבים). מוצ"ש בערב: סיכום "מה היה בשבת".
+// בשבת ובחג לא רץ (מהדלקת נרות בירושלים עד צאת הכוכבים). מוצ"ש: סיכום "מה קרה בשבת" 25 דקות אחרי השקיעה (יציאה = שקיעה+20), ו-20:00 יוצאת כרגיל.
 // התראות: Web Push בלי תוכן (לא צריך הצפנה) – ה-sw.js של הכלים מקבל את הדחיפה ומביא בעצמו את /latest.
 // חינם לכולם. נקודות הקצה: /latest  /history  /report (POST)  /reports?key=  /run?key=  /stats  /subscribe  /unsubscribe
 import { HDate, HebrewCalendar, Zmanim, GeoLocation, flags } from '@hebcal/core';
 
 const TZ = 'Asia/Jerusalem';
 const VERSION = 3;
+const HAVDALA_MIN = 20; // צאת שבת/חג = 20 דקות אחרי השקיעה בירושלים (כלל של גילעד)
 const RUN_HOURS = [7, 13, 20];
 const LATE_HOURS = [21, 22]; // ריצה מאוחרת רק אם הריצה של 20:00 נפלה על שבת/חג
 const JLM = new GeoLocation('ירושלים', 31.778, 35.235, 754, TZ);
@@ -274,29 +275,29 @@ function isHoly(civil) { // civil = Date בצהרי היום בישראל
   if (civil.getDay() === 6) return true;
   return HebrewCalendar.getHolidaysOnDate(new HDate(civil), true)?.some(e => e.getFlags() & flags.CHAG) || false;
 }
-// האם עכשיו שבת או חג (מהדלקת נרות – 40 דק' לפני השקיעה בירושלים – עד צאת הכוכבים + מרווח)
+// האם עכשיו שבת או חג (מהדלקת נרות – 40 דק' לפני השקיעה בירושלים – עד 20 דקות אחרי השקיעה)
 export function holyNow(now = new Date()) {
   const p = israelParts(now);
   const today = new Date(p.y, p.m - 1, p.d, 12);
   const tomorrow = new Date(p.y, p.m - 1, p.d + 1, 12);
   const z = new Zmanim(JLM, today, false);
   const candle = new Date(z.sunset().getTime() - 40 * 60000);
-  const havdala = new Date(z.tzeit(8.5).getTime() + 10 * 60000);
+  const havdala = new Date(z.sunset().getTime() + HAVDALA_MIN * 60000);
   if (isHoly(today) && now < havdala) return true;
   if (isHoly(tomorrow) && now >= candle) return true;
   return false;
 }
-// מתי נגמרה השבת/החג של היום (הבדלה + 10 דק'); null אם היום לא היום האחרון של שבת/חג
+// מתי נגמרה השבת/החג של היום (שקיעה + 20 דק'); null אם היום לא היום האחרון של שבת/חג
 export function holyEndedAt(now = new Date()) {
   const p = israelParts(now);
   const today = new Date(p.y, p.m - 1, p.d, 12), tomorrow = new Date(p.y, p.m - 1, p.d + 1, 12);
   if (!isHoly(today) || isHoly(tomorrow)) return null;
-  return new Date(new Zmanim(JLM, today, false).tzeit(8.5).getTime() + 10 * 60000);
+  return new Date(new Zmanim(JLM, today, false).sunset().getTime() + HAVDALA_MIN * 60000);
 }
-// חלון מהדורת מוצאי שבת: 35 עד 100 דקות אחרי ההבדלה (ה-cron רץ בדקה 45 בכל שעה, אז תמיד יש פגיעה אחת)
+// חלון מהדורת מוצאי שבת: 5 עד 60 דקות אחרי היציאה. ה-cron רץ כל 5 דקות; כפילות נמנעת ב-/claim וב-/kind-latest
 export function shabbatDue(now = new Date()) {
   const h = holyEndedAt(now); if (!h) return false;
-  const m = (now - h) / 60000; return m >= 35 && m <= 100;
+  const m = (now - h) / 60000; return m >= 5 && m <= 60;
 }
 // כמה ימי שבת/חג רצופים היו ממש לפני היום (חג ושבת צמודים: מסתכלים עוד אחורה)
 function holyDaysBefore(now) {
@@ -327,13 +328,13 @@ export async function runEdition(env, { force = false, now = new Date(), push = 
       if (!isRun && !isLate) return { skipped: 'לא שעת ריצה' };
       const last = await call(env, '/latest');
       const lastAge = last?.at ? now - Date.parse(last.at) : Infinity;
-      if (lastAge < 90 * 60000) return { skipped: 'כבר יצא סיכום בשעה האחרונה' };
+      if (lastAge < 90 * 60000 && last?.kind !== 'shabbat') return { skipped: 'כבר יצא סיכום בשעה האחרונה' };
       if (isLate && lastAge < 10 * 3600000) return { skipped: 'אין צורך בריצה מאוחרת' };
-      if (last?.kind === 'shabbat' && lastAge < 5 * 3600000) return { skipped: 'יצאה מהדורת מוצאי שבת' };
     } else if (kind === 'shabbat') {
       if (!shabbatDue(now)) return { skipped: 'לא חלון מוצאי שבת' };
       const k = await call(env, '/kind-latest', { k: 'shabbat' });
       if (k?.at && now - Date.parse(k.at) < 5 * 3600000) return { skipped: 'מהדורת מוצאי שבת כבר יצאה' };
+      if (!(await call(env, '/claim', { k: 'shabbat', ms: 9 * 60000 })).ok) return { skipped: 'ריצת מוצאי שבת כבר בעבודה' };
     } else if (kind === 'weekly') {
       if (p.hour !== 9 || p.wd !== 'Fri') return { skipped: 'לא שישי 09:00' };
       const k = await call(env, '/kind-latest', { k: 'weekly' });
@@ -368,6 +369,8 @@ export async function runEdition(env, { force = false, now = new Date(), push = 
       try { ed = await summarize(env, items, kind === 'shabbat' ? { rules: SHABBAT_RULES } : {}); } catch (e) { ed = titlesOnly(items); ed.error = String(e.message || e).slice(0, 300); }
       if (ed.mode === 'summary' && ed.sections.main.length < 2) { const t = titlesOnly(items); t.error = 'מעט מדי נקודות עברו בדיקה' + (ed.checkError ? ' – ' + ed.checkError : ''); t.dropped = ed.dropped; ed = t; }
     } else ed = titlesOnly(items);
+    // במוצ"ש: אם הסיכום נכשל, מנסים שוב לפני שמוציאים כותרות בלבד
+    if (kind === 'shabbat' && !force && env.GEMINI_KEY && ed.mode === 'titles' && now - holyEndedAt(now) < 35 * 60000) return { skipped: 'הסיכום נכשל, ניסיון נוסף בעוד כמה דקות', error: ed.error };
   }
   const hd = new HDate(new Date(p.y, p.m - 1, p.d, 12));
   ed.at = now.toISOString();
@@ -676,10 +679,10 @@ export default {
     return json({ name: 'החדשות ב-3 דקות', page: 'https://hakelim.com/kelim/machshev/chadashot/' });
   },
   async scheduled(event, env, ctx) {
-    // טריגר אחד בלבד (מסלול חינמי: 5 טריגרים לחשבון): "0,45 4-20 * * *", והשרת מחליט מה לעשות לפי השעה
+    // טריגר אחד בלבד (מסלול חינמי: 5 טריגרים לחשבון): "*/5 4-20 * * *", והשרת מחליט מה לעשות לפי השעה
     const t = new Date(event.scheduledTime || Date.now()), h = t.getUTCHours(), m = t.getUTCMinutes(), dow = t.getUTCDay();
     let kind = null;
-    if (m === 45 && h >= 15 && h <= 19) kind = 'shabbat';
+    if (h >= 14 && h <= 19 && shabbatDue(t)) kind = 'shabbat';
     else if (m === 0 && dow === 5 && (h === 6 || h === 7)) kind = 'weekly';
     else if (m === 0 && [4, 5, 10, 11, 17, 18, 19, 20].includes(h)) kind = '';
     if (kind === null) return;
@@ -797,7 +800,7 @@ async function vapidAuth(env, endpoint) {
   return `vapid t=${head}.${body}.${b64u(sig)}, k=${env.VAPID_PUBLIC}`;
 }
 export async function sendPush(env, endpoint) {
-  const r = await fetch(endpoint, { method: 'POST', headers: { authorization: await vapidAuth(env, endpoint), ttl: '21600', urgency: 'normal', 'content-length': '0' } });
+  const r = await fetch(endpoint, { method: 'POST', headers: { authorization: await vapidAuth(env, endpoint), ttl: '21600', urgency: 'high', 'content-length': '0' } });
   return r.status;
 }
 async function subKey(endpoint) { return 'sub:' + b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint))).slice(0, 32); }
@@ -832,6 +835,12 @@ export class Store {
       const kl = lt?.kind ? await this.s.get('kind:' + lt.kind) : null;
       if (kl?.at === body.at) { kl.en = body.en; await this.s.put('kind:' + lt.kind, kl); }
       return Response.json({ ok: !!(lt?.at === body.at) });
+    }
+    if (path === '/claim') { // נעילה קצרה כדי שריצות של כל 5 דקות לא יוציאו את אותה מהדורה פעמיים
+      const t = await this.s.get('claim:' + body.k);
+      if (t && Date.now() - t < body.ms) return Response.json({ ok: false });
+      await this.s.put('claim:' + body.k, Date.now());
+      return Response.json({ ok: true });
     }
     if (path === '/kind-latest') return Response.json((await this.s.get('kind:' + body.k)) || {});
     if (path === '/history') return Response.json((await this.s.get('history')) || []);
