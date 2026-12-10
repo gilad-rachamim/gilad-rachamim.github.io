@@ -39,6 +39,13 @@
 .m30 .m30-kit{background:#0e1a19;border:2px solid #e8b94a;border-radius:14px;padding:16px;margin:1.1rem 0 .2rem}
 .m30 .m30-kit h3{margin:0 0 .3rem;font-size:1.25rem;color:#fff}
 .m30 .m30-card{text-align:center;border-bottom:1px solid #e8b94a;padding-bottom:14px;margin-bottom:14px}
+.m30 .m30-card .mt-btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:#2a1f05}.m30 .m30-card .m30-kform{text-align:right;margin-bottom:10px}
+.m30 .m30-pick{display:flex;flex-wrap:wrap;gap:8px}
+.m30 .m30-pick button{min-height:44px;padding:0 14px;font:inherit;font-weight:700;border-radius:999px;border:2px solid #7d8f8b;background:transparent;color:#fff;cursor:pointer}
+.m30 .m30-pick button[aria-pressed=true]{background:#e8b94a;border-color:#e8b94a;color:#2a1f05}
+.m30 .m30-f textarea{font:inherit;font-weight:400;border-radius:10px;border:1px solid #3a4f4c;padding:8px 10px;background:#fff;color:#111}
+.m30 .m30-card input{min-height:48px}.m30 .m30-hint{font-size:.9rem;color:#cfdcd9;margin:.2rem 0}
+.m30 .m30-card .mt-green{display:flex;color:#fff}
 .m30 .m30-card b{font-size:1.4rem;color:#fff}
 .m30 .m30-kit h4{margin:1rem 0 .4rem;color:#e8b94a}
 .m30 .m30-msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
@@ -67,11 +74,12 @@
 
 <section id="gift" hidden tabindex="-1" aria-labelledby="gift-h">
 <div class="m30-kesher no-print" id="m30-kesher-box">
-<h3>💍 קשר לחיים: שידוכים בחינם. המאגר כמעט נפתח!</h3>
-<p><b>מצטרפים בחצי דקה, מעלים כרטיס, ומקבלים מתנה:</b> ערכת הפגישה השנייה, כאן ובמייל.</p>
+<p class="m30-ok">✅ 30 השאלות שלך מוכנות <a href="#gift-h">כאן למטה ↓</a></p>
+<h3>💍 עוד חצי דקה: נרשמים ל"קשר לחיים", שידוכים בחינם</h3>
+<p><b>המאגר כמעט נפתח, ומקבלים עוד מתנות:</b></p>
+<ul><li>ערכת הפגישה השנייה, כאן ובמייל</li><li>כרטיס שידוכים מעוצב, להורדה ולשליחה לשדכנים</li><li>עיצוב "מצטרפים" מיוחד לכרטיס</li></ul>
 <p>"קשר לחיים" הוא אתר השידוכים של "מיזם הכלים של גילעד רחמים", למי שמחפש/ת קשר רציני שמוביל לחתונה. גם גבר וגם אישה יכולים לפנות ראשונים.</p>
-<button type="button" class="mt-btn mt-gold mt-big" id="m30-kesher" aria-expanded="false" aria-controls="m30-kform">להצטרף ולקבל את המתנה</button>
-<form class="m30-kform" id="m30-kform" hidden novalidate>
+<form class="m30-kform" id="m30-kform" novalidate>
 <div class="m30-f" role="group" aria-labelledby="m30-g-l"><span id="m30-g-l">אני</span>
 <div class="m30-chips" data-g="gender"><button type="button" value="m" aria-pressed="false">גבר</button><button type="button" value="f" aria-pressed="false">אישה</button></div></div>
 <div class="m30-two">
@@ -85,12 +93,23 @@
 <small id="m30-s-d">רק כדי שנוכל להציע התאמות שמתאימות לאורח החיים שלך. אפשר לדלג.</small></div>
 <label class="agree" for="m30-kagree"><input type="checkbox" id="m30-kagree"><span>אני בן/בת 18 ומעלה, מחפש/ת קשר רציני שמוביל לחתונה, ומסכים/ה לקבל מייל על פתיחת המאגר. שמירת השבת היא רשות, ונמחקת יחד עם ההסרה. <a href="/kelim/pratiut/">מה נשמר</a></span></label>
 <p class="mt-err" id="m30-kerr" role="alert"></p>
-<button class="mt-btn mt-gold mt-big" type="submit" id="m30-kgo">להצטרף ולקבל את המתנה</button>
+<button class="mt-btn mt-gold mt-big" type="submit" id="m30-kgo">להצטרף ולקבל את המתנות</button>
 </form>
 <p class="mt-micro">מיזם חסד, בלי כוונת רווח · בחינם: בלי מנוי ובלי תשלום על הודעה (באתרים אחרים עד 129 ₪ בחודש) · אפשר להסיר את עצמך בכל רגע</p>
 </div>
 <div class="m30-kit no-print" id="m30-kit" hidden tabindex="-1" aria-labelledby="m30-kit-h">
-<div class="m30-card"><b>עוד צעד אחד: הכרטיס שלך 💍</b><p>חסרים רק כרטיסים בודדים כדי לפתוח את המאגר.</p><a class="mt-btn mt-gold mt-big" id="m30-card-a" href="/kelim/shiduchim/kartis/?utm_source=sheelot&amp;utm_medium=kit">לבנות ולהעלות כרטיס</a></div>
+<div class="m30-card"><b>עוד צעד אחד: הכרטיס שלך 💍</b><p>חסרים רק כרטיסים בודדים כדי לפתוח את המאגר.</p>
+<div id="m30-cardf" class="m30-kform" hidden><label class="m30-f">שם פרטי<input id="m30-cname" type="text" autocomplete="given-name" maxlength="24"></label><label class="m30-f">במה עוסקים או לומדים? (לא חובה)<input id="m30-cwork" type="text" maxlength="80"></label>
+<p class="m30-hint">לוחצים על מה שמתאים, והנוסח נכתב לבד.</p>
+<div class="m30-f" role="group" aria-labelledby="m30-t-l"><span id="m30-t-l">אני</span><div class="m30-pick" id="m30-traits"></div></div>
+<div class="m30-f" role="group" aria-labelledby="m30-l-l"><span id="m30-l-l">אוהב/ת</span><div class="m30-pick" id="m30-likes"></div></div>
+<div class="m30-f" role="group" aria-labelledby="m30-w-l"><span id="m30-w-l">חשוב לי אצל בן/בת הזוג</span><div class="m30-pick" id="m30-wants"></div></div>
+<label class="m30-f">קצת עליי (אפשר לשנות כל מילה)<textarea id="m30-cabout" rows="3" maxlength="240"></textarea></label>
+<label class="m30-f">את מי אני מחפש/ת<textarea id="m30-cwant" rows="3" maxlength="240"></textarea></label></div>
+<p><a class="mt-btn mt-gold mt-big" id="m30-card-a" href="/kelim/shiduchim/kartis/?utm_source=sheelot&amp;utm_medium=kit">לראות את הכרטיס המעוצב ולאשר</a></p>
+<p class="m30-hint">שום דבר לא מתפרסם בלי האישור שלכם.</p>
+<p>מעדיפים שאעזור? שלחו לי כמה פרטים קטנים, אכין נוסח ואשלח לאישורכם.</p>
+<p><a class="mt-btn mt-green" id="m30-help" rel="noopener" target="_blank" href="https://wa.me/972584049049">לקבל עזרה בכרטיס בווטסאפ</a></p></div>
 <h3 id="m30-kit-h">ערכת הפגישה השנייה שלך: 20 שאלות, 20 רעיונות ו-10 הודעות</h3>
 <p class="m30-ok" id="m30-kit-ok" role="status"></p>
 <div id="m30-share" hidden>
