@@ -18,7 +18,8 @@ PREFER_LOCAL = True
 
 PREFIXES = ("assets/demo/", "assets/promo/", "assets/sipurim/", "assets/kesher-status/", "kodesh/sipurim/vid/")
 KIT = re.compile(r"^assets/demo/([^/]+?)(\.mp4|\.jpg|-post\.png|-status\.png)$")
-REF = re.compile(r"(?:" + re.escape(SITE) + r")?/((?:" + "|".join(map(re.escape, PREFIXES))
+# ה-lookbehind: לא לתפוס את "/assets/..." שבתוך כתובת מלאה אחרת (למשל כתובת שכבר מצביעה למאגר המדיה)
+REF = re.compile(r"(?<![\w.\-/])(?:" + re.escape(SITE) + r")?/((?:" + "|".join(map(re.escape, PREFIXES))
                  + r")[^\"'\s?#<>()\\]+\.(?:mp4|mov|webm|jpg|png))")
 
 
