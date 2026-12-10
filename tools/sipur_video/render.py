@@ -115,8 +115,9 @@ def build(story, sc, vertical):
         x = tts(story['goodnight'])
         add(x, t)
         t += len(x) / SR + 2.2
-        end = {'t0': end0, 'q': story['question'], 'sub': 'שבת שלום', 'sub_at': sub_at}
+        end = {'t0': end0, 'q': story['question'], 'sub': sc.get('end_sub', 'שבת שלום'), 'sub_at': sub_at}
     total = t
+    end['url'] = sc.get('end_url')
 
     # שוטים לפי עוגני טקסט; שוט ארוך מ-7 שניות נחתך לזוויות
     starts = []
@@ -161,7 +162,7 @@ def build(story, sc, vertical):
     for fam, sub in (('RubikH', 'hebrew'), ('RubikL', 'latin')):
         with open(os.path.join(ROOT, 'assets/fonts/studio/rubik-300_900-%s.woff2' % sub), 'rb') as f:
             fonts[fam] = base64.b64encode(f.read()).decode()
-    data = {'vertical': vertical, 'fps': FPS, 'frames': n, 'shots': shots, 'caps': caps, 'wows': wows, 'env': env, 'fonts': fonts,
+    data = {'vertical': vertical, 'fps': FPS, 'frames': n, 'shots': shots, 'caps': caps, 'wows': wows, 'env': env, 'fonts': fonts, 'mark': sc.get('mark'),
             'open': {'t1': open_end, 'q': q, 'shot': sc['hook_shot']}, 'end': end}
     audio = mix(track, shots, wows, end0)
     print('%s: %.1f שניות, %d שוטים (הארוך %.1f)' % ('9:16' if vertical else '16:9', total, len(shots), longest))
@@ -225,13 +226,14 @@ def main():
     ap.add_argument('json'); ap.add_argument('slug')
     ap.add_argument('--mode', default='video', choices=['audio', 'sheet', 'video', 'thumb'])
     ap.add_argument('--only', choices=['wide', 'tall'])
-    ap.add_argument('--out', default=os.path.expanduser('~/Videos/sipurim/' + 'vayigash'))
+    ap.add_argument('--out', default=None)
     ap.add_argument('--pick', help='מספרי פריימים לגיליון, מופרדים בפסיק')
     a = ap.parse_args()
     with open(a.json, encoding='utf-8') as f:
         story = next(s for s in json.load(f) if s['slug'] == a.slug)
     with open(os.path.join(HERE, 'scenes', a.slug + '.json'), encoding='utf-8') as f:
         sc = json.load(f)
+    a.out = a.out or os.path.expanduser('~/Videos/sipurim/' + os.path.splitext(os.path.basename(a.json))[0])
     os.makedirs(a.out, exist_ok=True)
     used0 = voice.gc_used()
     kinds = [k for k in ('wide', 'tall') if a.only in (None, k)]

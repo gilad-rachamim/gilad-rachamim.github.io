@@ -41,6 +41,7 @@
       case 'cat': return A.cat(c, o);
       case 'table': return A.shabbatTable(c, Object.assign(o, { y: undefined, w: (it.w || 1300) * Math.max(vx, 0.8) }));
       case 'bed': return A.bed(c, o);
+      case 'cup': return A.cup(c, x, y, it.s || 1);
       case 'bowl': return bowl(c, o);
       case 'basket': return basket(c, o);
       case 'q': return bigq(c, o, t);
@@ -126,9 +127,17 @@
     block(c, o.q, W / 2, V ? 560 : 300, V ? 108 : 100, W * 0.88, '#ffffff');
     if (u >= (o.sub_at || 0)) block(c, o.sub, W / 2, V ? 1060 : 640, V ? 150 : 170, W * 0.92, '#ffe600');
     c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(W / 2 - 330, V ? 1440 : 860, 660, 130, 65); c.fill();
-    c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(82, 800); c.fillStyle = '#3a1768'; c.fillText('hakelim.com', W / 2, (V ? 1440 : 860) + 68); c.restore();
+    c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(o.url ? 58 : 82, 800); c.fillStyle = '#3a1768'; c.fillText(o.url || 'hakelim.com', W / 2, (V ? 1440 : 860) + 68); c.restore();
   }
 
+  /* כתובת צרובה: הסרטון מסתובב בווטסאפ בלי הדף, וכך חוזרים אלינו */
+  function mark(c, W) {
+    const V = D.vertical, px = V ? 46 : 40;
+    c.save(); c.direction = 'ltr'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = FONT(px, 800);
+    const w = c.measureText(D.mark).width, x = 28, y = V ? 96 : 52;
+    c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(x, y - px * 0.8, w + 40, px * 1.6, px * 0.8); c.fill();
+    c.fillStyle = '#3a1768'; c.fillText(D.mark, x + 20, y + 2); c.restore();
+  }
   function frameAt(c, W, H, t) {
     if (t < D.open.t1) return 'open';
     if (t >= D.end.t0) return 'end';
@@ -153,6 +162,7 @@
     }
     sparkle(cx, W, H, t);
     if (key !== 'open' && key !== 'end') caption(cx, W, H, t);
+    if (D.mark && key !== 'end') mark(cx, W);
   };
   window.jpg = n => { window.draw(n); return cv.toDataURL('image/jpeg', 0.92).slice(23); };
 
