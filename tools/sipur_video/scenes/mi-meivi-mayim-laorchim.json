@@ -1,0 +1,601 @@
+{
+ "hook": "מי יגיש כוס מים לאורח?",
+ "hook_shot": {
+  "bg": "shulchan",
+  "cam": [
+   0,
+   1.05,
+   0,
+   1.22
+  ],
+  "a": [
+   {
+    "k": "yoav",
+    "x": -330,
+    "emotion": "worry",
+    "pose": "open",
+    "look": 0.8
+   },
+   {
+    "k": "table",
+    "x": 0
+   },
+   {
+    "k": "cup",
+    "x": 0,
+    "y": -230,
+    "s": 2.2,
+    "water": 1
+   },
+   {
+    "k": "shira",
+    "x": 340,
+    "emotion": "worry",
+    "pose": "open",
+    "look": -0.8
+   }
+  ]
+ },
+ "thumb_title": [
+  "מקץ",
+  "לילדים"
+ ],
+ "thumb_shot": {
+  "bg": "shulchan",
+  "cam": [
+   230,
+   1.2,
+   230,
+   1.2
+  ],
+  "a": [
+   {
+    "k": "yoav",
+    "x": -330,
+    "y": 120,
+    "s": 1.6,
+    "emotion": "wow",
+    "pose": "open"
+   },
+   {
+    "k": "shira",
+    "x": 40,
+    "y": 140,
+    "s": 1.6,
+    "emotion": "worry",
+    "pose": "chin"
+   },
+   {
+    "k": "cup",
+    "x": -140,
+    "y": 30,
+    "s": 2.2,
+    "water": 1
+   }
+  ]
+ },
+ "mark": "hakelim.com/go/miketz",
+ "end_url": "hakelim.com/go/miketz",
+ "end_sub": "עוד 6 סיפורים בחינם!",
+ "teaser_stop": "אחר כך הוא נתן",
+ "teaser_q": "מי יגיש את המים?",
+ "shots": [
+  {
+   "at": "זה לא התור שלי",
+   "bg": "shulchan",
+   "cam": [
+    0,
+    1.05,
+    -60,
+    1.25
+   ],
+   "focus": -300,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -300,
+     "emotion": "worry",
+     "pose": "open",
+     "look": 0.8,
+     "talk": 1
+    },
+    {
+     "k": "shira",
+     "x": 320,
+     "emotion": "worry",
+     "look": -0.8
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "וגם לא שלי",
+   "bg": "shulchan",
+   "cam": [
+    60,
+    1.15,
+    100,
+    1.3
+   ],
+   "focus": 300,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -300,
+     "emotion": "worry",
+     "look": 0.8
+    },
+    {
+     "k": "shira",
+     "x": 300,
+     "emotion": "worry",
+     "pose": "gesture",
+     "look": -0.8,
+     "talk": 1
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "בעוד רגע יגיעו",
+   "bg": "shulchan",
+   "cam": [
+    0,
+    1.2,
+    0,
+    1.05
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "table",
+     "x": 0
+    },
+    {
+     "k": "cup",
+     "x": 0,
+     "y": -230,
+     "s": 2,
+     "water": 1
+    },
+    {
+     "k": "q",
+     "x": 0,
+     "y": -520,
+     "s": 0.8
+    }
+   ]
+  },
+  {
+   "at": "אבא הרים את העיניים",
+   "bg": "shulchan",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -400,
+     "emotion": "warm",
+     "look": 0.8
+    },
+    {
+     "k": "abba",
+     "x": 0,
+     "emotion": "warm",
+     "pose": "gesture",
+     "talk": 1
+    },
+    {
+     "k": "shira",
+     "x": 400,
+     "emotion": "warm",
+     "look": -0.8
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "האחים של יוסף הוזמנו",
+   "bg": "armon",
+   "cam": [
+    -80,
+    1.05,
+    80,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ach",
+     "x": -330,
+     "from": -900,
+     "emotion": "worry"
+    },
+    {
+     "k": "yehuda",
+     "x": -40,
+     "from": -700,
+     "emotion": "worry",
+     "pose": "chin"
+    },
+    {
+     "k": "ach",
+     "x": 260,
+     "from": -500,
+     "emotion": "worry",
+     "pose": "heart"
+    }
+   ]
+  },
+  {
+   "at": "בפתח הבית",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.1,
+    120,
+    1.25
+   ],
+   "focus": 260,
+   "a": [
+    {
+     "k": "ach",
+     "x": -370,
+     "emotion": "worry",
+     "look": 0.8
+    },
+    {
+     "k": "yehuda",
+     "x": -170,
+     "emotion": "worry",
+     "look": 0.8
+    },
+    {
+     "k": "eved",
+     "x": 300,
+     "emotion": "warm",
+     "pose": "open",
+     "look": -0.8,
+     "talk": 1
+    }
+   ]
+  },
+  {
+   "at": "אחר כך הוא נתן להם מים",
+   "bg": "armon",
+   "cam": [
+    60,
+    1.1,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yehuda",
+     "x": -260,
+     "emotion": "joy",
+     "pose": "reach",
+     "look": 0.8
+    },
+    {
+     "k": "eved",
+     "x": 260,
+     "emotion": "warm",
+     "pose": "open",
+     "look": -0.8
+    },
+    {
+     "k": "basin",
+     "x": -40,
+     "s": 1.4
+    }
+   ]
+  },
+  {
+   "at": "גם החמורים קיבלו אוכל",
+   "bg": "sade",
+   "cam": [
+    -40,
+    1.05,
+    40,
+    1.18
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "donkey",
+     "x": -330,
+     "s": 1.35
+    },
+    {
+     "k": "donkey",
+     "x": 170,
+     "s": 1.2
+    },
+    {
+     "k": "eved",
+     "x": 520,
+     "emotion": "warm",
+     "pose": "open",
+     "look": -0.8
+    }
+   ]
+  },
+  {
+   "at": "גם החמורים?",
+   "bg": "shulchan",
+   "cam": [
+    260,
+    1.2,
+    280,
+    1.35
+   ],
+   "focus": 300,
+   "a": [
+    {
+     "k": "abba",
+     "x": -200,
+     "emotion": "joy",
+     "look": 0.8
+    },
+    {
+     "k": "shira",
+     "x": 300,
+     "emotion": "wow",
+     "pose": "open",
+     "look": -0.8,
+     "talk": 1
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  },
+  {
+   "at": "ואז הגיע יוסף",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.25
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ach",
+     "x": -380,
+     "emotion": "warm",
+     "look": 0.8
+    },
+    {
+     "k": "yosef",
+     "x": 0,
+     "from": 800,
+     "emotion": "warm",
+     "pose": "open"
+    },
+    {
+     "k": "yehuda",
+     "x": 380,
+     "emotion": "warm",
+     "look": -0.8
+    }
+   ]
+  },
+  {
+   "at": "אחר כך ישבו לאכול",
+   "bg": "armon",
+   "cam": [
+    -100,
+    1.05,
+    100,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yehuda",
+     "x": -380,
+     "emotion": "wow"
+    },
+    {
+     "k": "ach",
+     "x": -130,
+     "emotion": "wow",
+     "pose": "chin"
+    },
+    {
+     "k": "ach",
+     "x": 120,
+     "emotion": "wow"
+    },
+    {
+     "k": "ach",
+     "x": 370,
+     "emotion": "wow",
+     "pose": "open"
+    },
+    {
+     "k": "table",
+     "x": 0,
+     "plain": 1
+    }
+   ]
+  },
+  {
+   "at": "יואב קם מהכיסא",
+   "bg": "shulchan",
+   "cam": [
+    -100,
+    1.15,
+    -60,
+    1.35
+   ],
+   "focus": -150,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -150,
+     "emotion": "joy",
+     "pose": "hold",
+     "talk": 1
+    },
+    {
+     "k": "cup",
+     "x": -20,
+     "y": -100,
+     "s": 1.2,
+     "water": 1
+    },
+    {
+     "k": "table",
+     "x": 400,
+     "w": 600
+    }
+   ]
+  },
+  {
+   "at": "שירה לקחה מפית",
+   "bg": "shulchan",
+   "cam": [
+    100,
+    1.15,
+    80,
+    1.3
+   ],
+   "focus": 200,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -220,
+     "emotion": "warm",
+     "pose": "hold",
+     "look": 0.8
+    },
+    {
+     "k": "shira",
+     "x": 220,
+     "emotion": "joy",
+     "pose": "heart",
+     "talk": 1
+    }
+   ]
+  },
+  {
+   "at": "דפיקה בדלת",
+   "bg": "shulchan",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "door",
+     "x": 250
+    },
+    {
+     "k": "yoav",
+     "x": -330,
+     "from": -800,
+     "emotion": "joy",
+     "pose": "reach"
+    },
+    {
+     "k": "cup",
+     "x": -190,
+     "y": -120,
+     "s": 1.2,
+     "water": 1
+    },
+    {
+     "k": "saba",
+     "x": 130,
+     "emotion": "joy",
+     "pose": "open",
+     "look": -0.8
+    },
+    {
+     "k": "savta",
+     "x": 370,
+     "emotion": "warm",
+     "look": -0.8
+    },
+    {
+     "k": "shira",
+     "x": -80,
+     "emotion": "joy",
+     "hop": 1
+    }
+   ]
+  },
+  {
+   "at": "אמרו שניהם",
+   "bg": "shulchan",
+   "cam": [
+    0,
+    1,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "saba",
+     "x": -150,
+     "emotion": "joy",
+     "pose": "heart"
+    },
+    {
+     "k": "cup",
+     "x": 0,
+     "y": -190,
+     "s": 1.2,
+     "water": 1
+    },
+    {
+     "k": "savta",
+     "x": 150,
+     "emotion": "joy"
+    },
+    {
+     "k": "yoav",
+     "x": -420,
+     "emotion": "joy",
+     "pose": "raise"
+    },
+    {
+     "k": "shira",
+     "x": 420,
+     "emotion": "joy",
+     "pose": "raise"
+    },
+    {
+     "k": "table",
+     "x": 0
+    }
+   ]
+  }
+ ],
+ "open_tag": "פרשת מקץ",
+ "thumb_pill": "התור של מי?"
+}

@@ -9,6 +9,7 @@ import json
 import math
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "sipurim"
@@ -190,6 +191,22 @@ def story_page(st, pool, pmeta):
                                       [["סיפורים לילדים", URL], [st["title"], None]], faq, extra_head=work), body)
 
 
+def video_block(key, name):
+    """סרטון מצויר לשליחה ולהורדה – רק לפרשה שיש לה קובץ ב-assets/sipurim."""
+    mp4 = "/assets/sipurim/sipur-%s-hakelim.mp4" % key
+    if not (ROOT / mp4.lstrip("/")).exists():
+        return ""
+    page = "%s%sparasha/%s/" % (BASE, URL, key)
+    text = "סרטון מצויר לילדים על פרשת %s, ועוד 6 סיפורים בחינם: %s?utm_source=share&utm_medium=whatsapp&utm_campaign=%s" % (name, page, key)
+    return ('<div class="tool st-video" data-video="%s"><h2>סרטון לילדים על פרשת %s</h2>'
+            '<video controls playsinline preload="none" width="1280" height="720" poster="/assets/sipurim/sipur-%s.jpg" '
+            'aria-label="סרטון מצויר לילדים על פרשת %s, עם כתוביות"><source src="%s" type="video/mp4"></video>'
+            '<p class="st-vbtn"><a class="btn btn-gold" data-send="%s" href="https://wa.me/?text=%s">לשלוח את הסרטון בווטסאפ</a>'
+            '<a class="btn btn-line" href="%s" download="sipur-%s-hakelim.mp4">להוריד לטלפון</a></p>'
+            '<p>מותר ומומלץ להעביר הלאה: לקבוצת ההורים, לגננת ולסבא וסבתא.</p></div>') % (
+        mp4, name, key, name, mp4, esc(text), quote(text), mp4, key)
+
+
 def parasha_page(key, stories, pmeta, keys):
     p = pmeta[key]
     items = [(surl(s), "%s: %s" % (NIGHT[s["night"]], s["title"]), "%s · %d דקות" % (" ו".join(s["midot"]), minutes(s)))
@@ -198,9 +215,14 @@ def parasha_page(key, stories, pmeta, keys):
     others += [(URL + "laila/", "הסיפור של הלילה", "נבחר לבד"), (URL, "סיפורים לפני השינה", "כל המאגר"),
                ("/kodesh/parasha/%s/" % key, "דברי תורה לפרשת %s" % p["name"], "להורים")]
     qs = "".join("<li>%s</li>" % esc(s["question"]) for s in stories)
+    video = video_block(key, p["name"])
+    erka = ('<p class="st-erka"><a class="gold" href="/matana/parasha/?utm_source=sipurim&utm_medium=page&utm_campaign=%s">'
+            'להורים: ערכת שולחן שבת בחינם, 10 דברי תורה וחידון לילדים</a></p>' % key) if video else ""
     body = (hero("פרשת %s לילדים – 7 סיפורים, אחד לכל לילה" % p["name"],
                  "פרשת %s (%s) בשבעה סיפורים קצרים להקראה לפני השינה. בחינם, בלי הרשמה ובלי פרסומות." % (p["name"], p["range"]))
-            + '<div class="tool">' + links(items, "st-list st-week") + '</div>'
+            + video
+            + '<div class="tool">' + links(items, "st-list st-week") + erka + '</div>'
+            + ('<!--demo-->' if video else '')
             + '<section class="k-sec seo-txt"><h2>פרשת %s בקצרה לילדים</h2>%s'
               % (p["name"], "".join("<p>%s</p>" % esc(t) for t in p["intro"]))
             + '<h2>שאלות לילדים על פרשת %s</h2><ul>%s</ul>' % (p["name"], qs)
@@ -209,7 +231,8 @@ def parasha_page(key, stories, pmeta, keys):
     write("parasha/" + key, meta_for("פרשת %s לילדים – 7 סיפורים, אחד לכל לילה" % p["name"], desc,
                                      "פרשת %s לילדים" % p["name"],
                                      [["סיפורים לילדים", URL], ["לפי פרשה", URL + "parasha/"], [p["name"], None]],
-                                     p["faq"], tool_js=False, priority="0.7"), body)
+                                     p["faq"], tool_js=False, priority="0.7",
+                                     extra_foot='<script src="/assets/sipur-video.js" defer></script>' if video else ""), body)
 
 
 def parasha_index(parashot, pmeta):
