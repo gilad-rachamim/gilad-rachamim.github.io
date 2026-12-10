@@ -34,6 +34,8 @@
     // הורדת אפליקציה (כרגע APK מהאתר; כשתעלה ל-Play הקישור יתחלף לחנות והאירוע יישאר): app_download{app, store}
     if (a.hasAttribute('data-app-dl')) { ev('app_download', { page: location.pathname, app: a.getAttribute('data-app-dl'), store: /play\.google\.com/.test(h) ? 'play' : 'apk' }); return; }
     if (/chromewebstore\.google\.com/.test(h)) {
+      // בטלפון אי אפשר להתקין תוסף: במקום לפתוח את החנות שולחים את הקישור למחשב (למטה).
+      if (window.hkPhone) { e.preventDefault(); window.hkSendToPc(a.getAttribute('data-store') || ''); return; }
       ev('tosaf_store_click', { page: location.pathname, from: a.getAttribute('data-store') || '' });
       if (document.body.getAttribute('data-tool') === 'machshev_chatima_tosaf' && window.toolUsed) window.toolUsed('', { how: 'store' });
       return;
@@ -102,4 +104,88 @@
       link_area: area, outbound: web && u.hostname !== location.hostname ? 'true' : 'false'
     });
   }, true);
+})();
+
+// תוסף הכרום (10.12.2026): בטלפון כפתור החנות הופך ל"שלחו לעצמכם למחשב" (אירוע send_to_pc, בלי איסוף כתובות);
+// במחשב (כרום/אדג') מופיע פס התקנה בדף הבית ובדפי כלים שיש להם פונקציה בתוסף.
+(function () {
+  var ua = navigator.userAgent || '', uad = navigator.userAgentData;
+  var phone = !!(uad && uad.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var LINK = 'https://hakelim.com/go/tosaf/', SEND = '📲 שלחו לעצמכם למחשב';
+  window.hkPhone = phone;
+  function note(text) {
+    var n = document.createElement('div');
+    n.setAttribute('role', 'status');
+    n.textContent = text;
+    n.style.cssText = 'position:fixed;left:1rem;right:1rem;bottom:5rem;z-index:90;padding:.8rem 1rem;border-radius:12px;background:#0f172a;color:#fff;font-weight:700;text-align:center';
+    document.body.appendChild(n);
+    setTimeout(function () { n.remove(); }, 6000);
+  }
+  function fallback(from) {
+    function mail(copied) {
+      if (window.gtag) window.gtag('event', 'send_to_pc', { page: location.pathname, from: from, how: copied ? 'copy_mail' : 'mail' });
+      note(copied ? 'הקישור הועתק. אפשר להדביק בהודעה לעצמכם או לשלוח במייל.' : 'פתחו במחשב: hakelim.com/go/tosaf');
+      location.href = 'mailto:?subject=' + encodeURIComponent('התוסף לכרום – לפתוח במחשב') + '&body=' + encodeURIComponent(LINK);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(LINK).then(function () { mail(true); }, function () { mail(false); });
+    else mail(false);
+  }
+  window.hkSendToPc = function (from) {
+    if (!navigator.share) { fallback(from); return; }
+    navigator.share({ title: 'התוסף לכרום של הכלים', text: 'לפתוח במחשב ולהוסיף לכרום (בחינם):', url: LINK }).then(function () {
+      if (window.gtag) window.gtag('event', 'send_to_pc', { page: location.pathname, from: from, how: 'share' });
+    }, function (err) {
+      if (err && err.name === 'AbortError') { if (window.gtag) window.gtag('event', 'send_to_pc_cancel', { page: location.pathname, from: from }); return; }
+      fallback(from);
+    });
+  };
+  // [שורה ראשית, שם המקום באירוע]
+  var BAR = {
+    '/kelim/': ['חתימה על PDF בג׳ימייל בלחיצה אחת – כפתור ״מלא וחתום״ ליד כל קובץ', 'bar_home'],
+    '/kelim/machshev/chatima/': ['קיבלתם PDF בג׳ימייל? כפתור ״מלא וחתום״ ליד הקובץ, בלי להוריד ולהעלות', 'bar_chatima'],
+    '/kelim/machshev/pdf/': ['PDF שהגיע בג׳ימייל? ממלאים וחותמים בלחיצה אחת, וגם מכווצים', 'bar_pdf'],
+    '/kelim/machshev/fax/': ['טופס שצריך לחתום ולשלוח? כפתור ״מלא וחתום״ ליד כל PDF בג׳ימייל', 'bar_fax'],
+    '/kelim/machshev/kartisiot/': ['שומרים ומסדרים את כל הכרטיסיות בלחיצה, ישר מכרום', 'bar_kartisiot'],
+    '/kelim/machshev/yoman-ivri/': ['תאריך עברי, חגים ופרשת השבוע בתוך יומן גוגל', 'bar_yoman'],
+    '/kelim/machshev/achsun-google/': ['מפנים מקום בג׳ימייל: כפתורי ניקוי ישר בתוך המייל', 'bar_achsun'],
+    '/kelim/machshev/gmail/': ['ניקוי ג׳ימייל וחתימה על PDF – כפתורים ישר בתוך המייל', 'bar_gmail']
+  };
+  function init() {
+    if (phone) {
+      Array.prototype.forEach.call(document.querySelectorAll('a[href*="chromewebstore.google.com"]'), function (a) {
+        a.removeAttribute('target');
+        if (a.classList.contains('btn')) { a.textContent = SEND; return; }
+        var done = false, walk = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), t;
+        while ((t = walk.nextNode())) {
+          var v = t.nodeValue.replace(/להוסיף( לכרום)?( בחינם)?( ←)?\s*$/, 'שלחו לעצמכם למחשב ←');
+          if (v !== t.nodeValue) { t.nodeValue = v; done = true; }
+        }
+        if (!done) a.appendChild(document.createTextNode(' (' + SEND + ')'));
+      });
+      return;
+    }
+    var item = BAR[location.pathname];
+    if (!item || !uad) return; // userAgentData קיים רק בדפדפני Chromium – רק שם אפשר להתקין
+    var h1 = document.querySelector('h1');
+    if (!h1) return;
+    var host = h1.closest('header') || h1;
+    var bar = document.createElement('aside');
+    bar.className = 'hk-extbar';
+    bar.setAttribute('aria-label', 'התוסף לכרום');
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.9rem;box-sizing:border-box;max-width:60rem;margin:.8rem auto;padding:.7rem 1rem;border-radius:14px;background:#0f172a;color:#fff;border:2px solid #f97316';
+    var text = document.createElement('b');
+    text.textContent = '🧩 ' + item[0];
+    var btn = document.createElement('a');
+    btn.href = 'https://chromewebstore.google.com/detail/ckjmijllmaoooihonpedfajaofhbegfg?utm_source=hakelim&utm_medium=' + item[1];
+    btn.target = '_blank';
+    btn.rel = 'noopener';
+    btn.setAttribute('data-store', item[1]);
+    btn.textContent = 'להוסיף לכרום – בחינם';
+    btn.style.cssText = 'display:inline-block;padding:.5rem 1.1rem;border-radius:999px;background:#f97316;color:#1a0d00;font-weight:800;text-decoration:none';
+    bar.appendChild(text);
+    bar.appendChild(btn);
+    host.parentNode.insertBefore(bar, host.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
