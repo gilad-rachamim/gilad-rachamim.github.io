@@ -42,7 +42,7 @@
     line(c, [sx, sy, ex, ey, hx, hy], sleeve, w);
     ell(c, hx, hy, w * 0.55, w * 0.55, skin);
   }
-  function armsFor(pose, side, t) {
+  function armsFor(pose, side, t, hand) {
     // מחזיר [מרפק, כף] יחסית לכתף; side=-1 שמאל, 1 ימין
     const s = side, sway = Math.sin(t * 1.7 + s) * 5;
     switch (pose) {
@@ -50,7 +50,8 @@
       case 'raise': return [[s * 82, -5], [s * 100 + sway, -92]];
       case 'open': return [[s * 66, 52], [s * 128, 36 + sway]];
       case 'heart': return s > 0 ? [[62, 78], [-30, 52]] : [[-38, 76], [-30, 140]];
-      case 'eyes': return s > 0 ? [[104, 22], [-14, -82]] : [[-38, 76], [-30, 140]];
+      // בשמע ישראל מכסים את העיניים ביד ימין של הדמות (hand), גם כשהדמות הפוכה
+      case 'eyes': return s === hand ? [[s * 96, -18], [s * -14, -132]] : [[s * 38, 76], [s * 30, 140]];
       case 'hold': return [[s * 52, 70], [s * 10, 78 + sway * 0.4]];
       case 'reach': return [[s * 40 + 40, 40], [s * 20 + 135, 30 + sway]];
       case 'chin': return s > 0 ? [[70, 80], [4, 4]] : [[-30, 70], [26, 100]];
@@ -209,13 +210,13 @@
     const st = { mouth: o.mouth || 0, blink: blinkAt(t, ph), emotion: o.emotion || 'warm', look: o.look || 0, t: t, pj: o.pj };
     torso(c, k, st);
     const col = st.pj && k.pajama ? k.pajama : (k.tzitzit ? '#f4f1e8' : k.top);
-    const front = [];
+    const front = [], rightHand = -(o.face || 1);
     [-1, 1].forEach(side => {
       const pose = o.pose || 'down';
-      const a = armsFor(pose, side, t + ph);
+      const a = armsFor(pose, side, t + ph, rightHand);
       const sx = side * 66, sy = -272;
       const draw = () => arm(c, sx, sy, sx + a[0][0], sy + a[0][1], sx + a[1][0], sy + a[1][1], col, k.skin, 38);
-      if (pose === 'eyes' && side > 0) front.push(draw); else draw();
+      if (pose === 'eyes' && side === rightHand) front.push(draw); else draw();
     });
     const tilt = (o.tilt || 0) + Math.sin(t * 0.9 + ph) * 0.035 + (o.mouth ? Math.sin(t * 3.4) * 0.018 : 0);
     c.save();
@@ -224,6 +225,14 @@
     head(c, k, st);
     c.restore();
     front.forEach(f => f());
+    if (o.pose === 'eyes') { // כף היד על שתי העיניים, צמודה לתנועת הראש
+      c.save();
+      c.translate(0, -318); c.rotate(tilt); c.translate(0, -84 + (o.mouth ? -o.mouth * 1.2 : 0));
+      if (k.kid) c.scale(1.14, 1.14);
+      ell(c, rightHand * 6, -4, 59, 27, shade(k.skin, -0.38)); ell(c, rightHand * 6, -4, 56, 24, k.skin);
+      [-9, 3, 15].forEach(y => line(c, [-rightHand * 44, y - 3, -rightHand * 10, y - 3], shade(k.skin, -0.18), 3));
+      c.restore();
+    }
     c.restore();
   }
   function blinkAt(t, ph) { const per = 3.4 + (ph % 1.3); const x = (t + ph * 1.7) % per; return x < 0.16 ? Math.sin(x / 0.16 * Math.PI) : 0; }
