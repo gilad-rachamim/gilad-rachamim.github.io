@@ -14,12 +14,22 @@
     "x": -330,
     "emotion": "worry",
     "pose": "open",
-    "look": 0.8
+    "look": 0.8,
+    "y": -100
+   },
+   {
+    "k": "shira",
+    "x": 340,
+    "emotion": "worry",
+    "pose": "open",
+    "look": -0.8,
+    "y": -100
    },
    {
     "k": "table",
     "x": 0,
-    "unlit": 1
+    "unlit": 1,
+    "w": 1180
    },
    {
     "k": "cup",
@@ -27,13 +37,6 @@
     "y": -230,
     "s": 2.2,
     "water": 1
-   },
-   {
-    "k": "shira",
-    "x": 340,
-    "emotion": "worry",
-    "pose": "open",
-    "look": -0.8
    }
   ]
  },
@@ -52,18 +55,18 @@
   "a": [
    {
     "k": "yoav",
-    "x": -330,
-    "y": 120,
-    "s": 1.6,
+    "x": -420,
+    "y": 60,
+    "s": 1.5,
     "emotion": "wow",
     "pose": "reach",
     "hold": "cup"
    },
    {
     "k": "shira",
-    "x": 80,
-    "y": 140,
-    "s": 1.6,
+    "x": -40,
+    "y": 70,
+    "s": 1.45,
     "emotion": "worry",
     "pose": "chin"
    }
@@ -71,7 +74,6 @@
  },
  "mark": "hakelim.com/go/miketz",
  "end_url": "hakelim.com/go/miketz",
- "end_sub": "עוד 6 סיפורים בחינם!",
  "teaser_stop": "אחר כך הוא נתן",
  "teaser_q": "מי יגיש את המים?",
  "shots": [
@@ -92,18 +94,21 @@
      "emotion": "worry",
      "pose": "open",
      "look": 0.8,
-     "talk": 1
+     "talk": 1,
+     "y": -100
     },
     {
      "k": "shira",
      "x": 320,
      "emotion": "worry",
-     "look": -0.8
+     "look": -0.8,
+     "y": -100
     },
     {
      "k": "table",
      "x": 0,
-     "unlit": 1
+     "unlit": 1,
+     "w": 1180
     }
    ]
   },
@@ -122,7 +127,8 @@
      "k": "yoav",
      "x": -300,
      "emotion": "worry",
-     "look": 0.8
+     "look": 0.8,
+     "y": -100
     },
     {
      "k": "shira",
@@ -130,12 +136,20 @@
      "emotion": "worry",
      "pose": "gesture",
      "look": -0.8,
-     "talk": 1
+     "talk": 1,
+     "y": -100
     },
     {
      "k": "table",
      "x": 0,
-     "unlit": 1
+     "unlit": 1,
+     "w": 1180
+    },
+    {
+     "k": "chanukiah",
+     "x": 300,
+     "y": -176,
+     "s": 0.9
     }
    ]
   },
@@ -153,7 +167,8 @@
     {
      "k": "table",
      "x": 0,
-     "unlit": 1
+     "unlit": 1,
+     "w": 1180
     },
     {
      "k": "cup",
@@ -185,7 +200,15 @@
      "k": "yoav",
      "x": -400,
      "emotion": "warm",
-     "look": 0.8
+     "look": 0.8,
+     "y": -100
+    },
+    {
+     "k": "shira",
+     "x": 400,
+     "emotion": "warm",
+     "look": -0.8,
+     "y": -100
     },
     {
      "k": "abba",
@@ -195,15 +218,10 @@
      "talk": 1
     },
     {
-     "k": "shira",
-     "x": 400,
-     "emotion": "warm",
-     "look": -0.8
-    },
-    {
      "k": "table",
      "x": 0,
-     "unlit": 1
+     "unlit": 1,
+     "w": 1180
     }
    ]
   },
@@ -333,6 +351,12 @@
    "focus": 0,
    "a": [
     {
+     "k": "ach3",
+     "x": -520,
+     "emotion": "warm",
+     "look": 0.8
+    },
+    {
      "k": "yehuda",
      "x": -260,
      "emotion": "joy",
@@ -348,8 +372,8 @@
     },
     {
      "k": "basin",
-     "x": -40,
-     "s": 1.4
+     "x": -260,
+     "s": 1.25
     }
    ]
   },
@@ -395,23 +419,25 @@
    "focus": 300,
    "a": [
     {
+     "k": "shira",
+     "x": 300,
+     "emotion": "wow",
+     "pose": "open",
+     "look": -0.8,
+     "talk": 1,
+     "y": -100
+    },
+    {
      "k": "abba",
      "x": -200,
      "emotion": "joy",
      "look": 0.8
     },
     {
-     "k": "shira",
-     "x": 300,
-     "emotion": "wow",
-     "pose": "open",
-     "look": -0.8,
-     "talk": 1
-    },
-    {
      "k": "table",
      "x": 0,
-     "unlit": 1
+     "unlit": 1,
+     "w": 1180
     }
    ]
   },
@@ -490,24 +516,28 @@
    "focus": 0,
    "a": [
     {
-     "k": "yehuda",
+     "k": "ach3",
      "x": -380,
+     "s": 1.0,
      "emotion": "wow"
     },
     {
      "k": "ach",
      "x": -130,
+     "s": 0.98,
      "emotion": "wow",
      "pose": "chin"
     },
     {
-     "k": "ach",
+     "k": "yehuda",
      "x": 120,
+     "s": 1.0,
      "emotion": "wow"
     },
     {
-     "k": "ach",
+     "k": "ach2",
      "x": 370,
+     "s": 1.08,
      "emotion": "wow",
      "pose": "open"
     },
@@ -529,6 +559,10 @@
    ],
    "focus": -150,
    "a": [
+    {
+     "k": "chair",
+     "x": -330
+    },
     {
      "k": "yoav",
      "x": -150,
@@ -577,7 +611,7 @@
   },
   {
    "at": "דפיקה בדלת",
-   "bg": "shulchan_yom",
+   "bg": "shulchan_delet",
    "cam": [
     0,
     1.05,
@@ -600,7 +634,6 @@
     {
      "k": "yoav",
      "x": -170,
-     "from": -620,
      "emotion": "joy",
      "pose": "reach",
      "hold": "cup"
@@ -628,7 +661,7 @@
   },
   {
    "at": "שירה מיהרה",
-   "bg": "shulchan_yom",
+   "bg": "shulchan_delet",
    "cam": [
     0,
     1.05,
@@ -688,6 +721,20 @@
    "focus": 0,
    "a": [
     {
+     "k": "yoav",
+     "x": -430,
+     "emotion": "joy",
+     "pose": "raise",
+     "y": -100
+    },
+    {
+     "k": "shira",
+     "x": 430,
+     "emotion": "joy",
+     "pose": "raise",
+     "y": -100
+    },
+    {
      "k": "saba",
      "x": -170,
      "emotion": "joy",
@@ -702,24 +749,13 @@
     {
      "k": "table",
      "x": 0,
-     "unlit": 1
-    },
-    {
-     "k": "yoav",
-     "x": -430,
-     "emotion": "joy",
-     "pose": "raise"
-    },
-    {
-     "k": "shira",
-     "x": 430,
-     "emotion": "joy",
-     "pose": "raise"
+     "unlit": 1,
+     "w": 1180
     }
    ]
   }
  ],
- "open_tag": "פרשת מקץ",
+ "open_tag": "פרשת מקץ לילדים",
  "thumb_pill": "התור של מי?",
  "more_url": "hakelim.com/go/miketz"
 }
