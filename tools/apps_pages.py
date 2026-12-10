@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""מחולל דף האפליקציות והבלוקים של Google Play, מתוך tools/apps_data.json.
+
+    python -X utf8 tools/apps_pages.py            # כותב את src/pages (בלי רשת)
+    python -X utf8 tools/apps_pages.py --icons    # גם מייצר assets/apps/icon-*.webp מקובצי המקור
+    python -X utf8 tools/apps_pages.py --verify   # בודק ברשת שכל קישור לחנות באתר הבנוי מחזיר 200
+
+אחרי הרצה: בנייה נקייה (kelim-build). קישור לחנות נוצר רק לאפליקציה במצב live.
+"""
+import datetime
+import html
+import io
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "tools" / "apps_data.json"
+ICONS = ROOT / "assets" / "apps"
+APPS_PAGE = ROOT / "src" / "pages" / "kelim" / "apps" / "index.html"
+HOME = ROOT / "src" / "pages" / "kelim" / "index.html"
+NEW_DAYS = 30
+STRIP_MAX = 8
+SCHEMA_CAT = {"kodesh": "LifestyleApplication", "kesef": "FinanceApplication",
+              "mishpacha": "EntertainmentApplication", "kehila": "UtilitiesApplication"}
+SLOGAN = "בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות"
+esc = html.escape
+
+
+def load():
+    return json.loads(DATA.read_text(encoding="utf-8"))
+
+
+def play_url(app, medium):
+    if app["status"] != "live":
+        raise ValueError(f"אין קישור לחנות לאפליקציה שאינה חיה: {app['slug']}")
+    return (f"https://play.google.com/store/apps/details?id=com.hakelim.{app['slug']}"
+            f"&referrer=utm_source%3Dhakelim%26utm_medium%3D{medium}%26utm_campaign%3D{app['slug']}_app")
+
+
+def dl_attrs(app, medium, where):
+    return (f'href="{esc(play_url(app, medium))}" target="_blank" rel="noopener" '
+            f'data-app-dl="{app["slug"]}" data-mv="app_{app["slug"]}_{where}"')
+
+
+def icon(app, size, alt):
+    s = app["slug"]
+    return (f'<img src="/assets/apps/icon-{s}-96.webp" srcset="/assets/apps/icon-{s}-96.webp 1x, '
+            f'/assets/apps/icon-{s}-192.webp 2x" width="{size}" height="{size}" loading="lazy" decoding="async" alt="{esc(alt)}">')
+
+
+def is_new(app):
+    return bool(app["live_since"]) and (datetime.date.today() - datetime.date.fromisoformat(app["live_since"])).days < NEW_DAYS
+
+
+def all_flag(apps, flag):
+    return bool(apps) and all(a["flags"].get(flag) for a in apps)
+
+
+def promise(live):
+    """הסיסמה המלאה רק אם ארבעת הדגלים אומתו לכל האפליקציות החיות."""
+    if all(all_flag(live, f) for f in ("free", "unlimited", "no_signup", "no_ads")):
+        return SLOGAN
+    parts = ["בחינם"]
+    if all_flag(live, "no_signup"):
+        parts.append("בלי הרשמה")
+    if all_flag(live, "no_ads"):
+        parts.append("בלי פרסומות")
+    return ", ".join(parts)
+
+
+def count_he(n):
+    return "אפליקציה אחת" if n == 1 else f"{n} אפליקציות"
+
+
+def tags(app):
+    f, out = app["flags"], []
+    if f.get("free"):
+        out.append("בחינם")
+    if f.get("no_ads"):
+        out.append("בלי פרסומות")
+    if f.get("no_signup"):
+        out.append("בלי הרשמה")
+    if f.get("offline") == "after_first":
+        out.append("בלי אינטרנט אחרי פתיחה ראשונה")
+    elif f.get("offline"):
+        out.append("עובד בלי אינטרנט")
+    return '<ul class="ap-tags">' + "".join(f"<li>{t}</li>" for t in out) + "</ul>"
+
+
+def split(apps):
+    live = sorted([a for a in apps if a["status"] == "live"], key=lambda a: a["live_since"], reverse=True)
+    return live, [a for a in apps if a["status"] == "soon"], [a for a in apps if a["status"] == "testing"]
+
+
+# ---------- דף האפליקציות ----------
+
+def card_live(a):
+    site = f'\n      <a class="ap-site" href="{a["tool"]}">לגרסה באתר</a>' if a["tool"] else ""
+    new = '<span class="ap-new">חדש!</span>\n      ' if is_new(a) else ""
+    return f'''    <li class="ap-card" style="--ap:{a["color"]}">
+      {new}{icon(a, 72, "אייקון האפליקציה " + a["name"])}
+      <h3>{esc(a["name"])}</h3>
+      <p>{esc(a["line"])}</p>
+      {tags(a)}
+      <a class="ap-dl" {dl_attrs(a, "apps_page", "apps")} aria-label="להורדה מ-Google Play: {esc(a["name"])}"><span aria-hidden="true">▶</span> להורדה מ-Google Play</a>{site}
+    </li>'''
+
+
+def card_soon(a):
+    site = f'\n      <a class="ap-site" href="{a["tool"]}" aria-label="בינתיים, באתר: {esc(a["name"])}">בינתיים, באתר</a>' if a["tool"] else ""
+    return f'''    <li class="ap-card is-soon">
+      <span class="ap-new">בקרוב</span>
+      {icon(a, 56, "אייקון האפליקציה " + a["name"])}
+      <h3>{esc(a["name"])}</h3>
+      <p>{esc(a["line"])}</p>{site}
+    </li>'''
+
+
+def faq(live, soon):
+    no_data = [a["name"] for a in live if a.get("no_data")]
+    notes = " ".join(a["privacy_note"] for a in live if a.get("privacy_note"))
+    privacy = "אין חשבון ואין סיסמה אצלנו. "
+    if no_data:
+        privacy += f"בדף החנות של {', '.join(no_data)} מוצהר שלא נאספים נתונים. "
+    if notes:
+        privacy += notes + " "
+    privacy += "הפירוט לכל אפליקציה נמצא בחנות תחת אבטחת נתונים, ובדף הפרטיות שלנו."
+    free = "כן. בלי תשלום" + (" ובלי פרסומות" if all_flag(live, "no_ads") else "") + \
+           ". זה מיזם חסד, בלי כוונת רווח, של גילעד רחמים, נכה צה\"ל."
+    q = [
+        ("האפליקציות באמת בחינם?", free),
+        ("איך מורידים?", "לוחצים על \"להורדה מ-Google Play\", נפתחת החנות בטלפון, ולוחצים על התקנה. אין צורך לפתוח חשבון אצלנו."),
+        ("מה ההבדל בין האפליקציה לאתר?", "יש דברים שדפדפן לא יודע לעשות היטב: ווידג'ט במסך הבית, התראה בזמן, מסך שנשאר דלוק ועבודה בלי אינטרנט. לכן בנינו אפליקציות נפרדות, והאתר נשאר פתוח לכולם."),
+        ("יש גרסה לאייפון?", "כרגע אנדרואיד בלבד. באייפון משתמשים באותם כלים בדפדפן, בכתובת hakelim.com, ואפשר להוסיף אותם למסך הבית."),
+        ("האפליקציות אוספות מידע עליי?", privacy),
+    ]
+    if soon:
+        q.append(("מתי יעלו שאר האפליקציות?", "הן בבדיקה של גוגל, ויעלו לחנות אחרי שיאושרו. הדף הזה מתעדכן, אז כדאי לחזור אליו."))
+    else:
+        q.append(("אפשר להציע אפליקציה שחסרה?", "כן. כותבים בדף הבקשות מה היה עוזר לכם, ומה שאפשר לבנות נבנה, בחינם, לכולם."))
+    return q
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def description(live):
+    tail = ". " + ("בלי פרסומות ובלי הרשמה. " if all_flag(live, "no_ads") and all_flag(live, "no_signup") else "") + \
+           "מיזם הכלים של גילעד רחמים."
+    for n in range(min(4, len(live)), 0, -1):
+        d = "אפליקציות יהודיות לאנדרואיד בחינם, כבר ב-Google Play: " + ", ".join(a["name"] for a in live[:n]) + tail
+        if len(d) <= 158:
+            return d
+    return d
+
+
+def join_block(testing):
+    if not testing:
+        return ""
+    links = "\n".join(
+        f'    <a href="https://play.google.com/apps/testing/com.hakelim.{a["slug"]}" target="_blank" rel="noopener" data-mv="apps_join"><span class="badge">להצטרפות</span><b>{esc(a["name"])}</b><span>{esc(a["line"])}</span></a>'
+        for a in testing)
+    return f'''
+<section class="k-sec">
+<details id="join" class="ap-join">
+  <summary>רוצים לעזור? מצטרפים כבודקים לאפליקציות הבאות</summary>
+  <p class="lead2"><b>קודם כול, הג'ימייל:</b> משתמשים בחשבון הג'ימייל שמחובר לחנות Google Play בטלפון. אותו חשבון בדיוק, אחרת הקישור יגיד שהאפליקציה לא זמינה.</p>
+  <div class="dom">
+    <a href="https://groups.google.com/g/hakelim-testers" target="_blank" rel="noopener" data-mv="apps_group"><span class="badge">צעד 1</span><b>מצטרפים לקבוצת הבודקים</b><span>פותחים ולוחצים על הצטרפות לקבוצה. פעם אחת בלבד, והיא משמשת לכל האפליקציות.</span></a>
+    <a href="#join-apps"><span class="badge">צעד 2</span><b>פותחים קישור של אפליקציה</b><span>בוחרים למטה את האפליקציה, ולוחצים על הקישור. נפתח דף של גוגל.</span></a>
+    <a href="#join-video"><span class="badge">צעד 3</span><b>לוחצים על להפוך לבודק</b><span>מחכים כמה שניות, לוחצים על הקישור להורדה בחנות, ומתקינים.</span></a>
+  </div>
+  <div class="dom" id="join-apps" style="margin-top:14px">
+{links}
+  </div>
+  <div id="join-video" style="margin-top:18px;text-align:center">
+    <video controls playsinline preload="none" poster="/assets/video/tester-join.jpg" style="max-width:100%;width:340px;border-radius:14px;background:#000" aria-label="סרטון: איך מצטרפים כבודק, חצי דקה"><source src="/assets/video/tester-join.mp4" type="video/mp4"></video>
+    <p class="disclaimer">סרטון של חצי דקה: איך מצטרפים כבודק.</p>
+  </div>
+</details>
+</section>
+<script>if(location.hash==='#join')document.getElementById('join').open=true</script>
+'''
+
+
+def apps_page(apps):
+    live, soon, testing = split(apps)
+    if not live:
+        raise SystemExit("אין אף אפליקציה חיה – לא בונים את הדף")
+    n, m, slogan = len(live), len(soon), promise(live)
+    q = faq(live, soon)
+    title = "אפליקציות יהודיות לאנדרואיד בחינם: להורדה מ-Google Play | הכלים של גילעד רחמים"
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]}
+    list_ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "item": {
+            "@type": "SoftwareApplication", "name": a["name"], "operatingSystem": "ANDROID",
+            "applicationCategory": SCHEMA_CAT[a["cat"]],
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"},
+            "installUrl": f"https://play.google.com/store/apps/details?id=com.hakelim.{a['slug']}",
+            "image": f"https://hakelim.com/assets/apps/icon-{a['slug']}-192.webp"}}
+        for i, a in enumerate(live, 1)]}
+    meta = {"site": "kelim", "nav": "tchumim", "tool": "apps_home", "title": title,
+            "description": description(live),
+            "head": '<link rel="stylesheet" href="/assets/seo-txt.css"><link rel="stylesheet" href="/assets/apps.css">' + ld(faq_ld) + ld(list_ld),
+            "og_title": "חדש! האפליקציות שלנו ב-Google Play, בחינם", "priority": "0.9",
+            "crumbs": [["האפליקציות שלנו", None]]}
+    stock = f"{count_he(n)} של מיזם הכלים של גילעד רחמים כבר בחנות" + (f", ועוד {m} בדרך" if m else "")
+    soon_sec = ""
+    if soon:
+        soon_sec = f'''
+<section class="k-sec" id="soon" aria-labelledby="soon-h">
+  <h2 id="soon-h">בדרך לחנות: עולות בקרוב</h2>
+  <p class="lead2">האפליקציות האלה בבדיקה של גוגל. ברגע שהן מאושרות הן עוברות לכאן למעלה.</p>
+  <ul class="ap-grid ap-small">
+{chr(10).join(card_soon(a) for a in soon)}
+  </ul>
+</section>
+'''
+    abouts = "\n\n".join(f'  <h3>{esc(a["about_h"])}</h3>\n  <p>{esc(a["about"])}' +
+                         (f' <a class="gold" href="{a["tool"]}">{esc(a["name"])} באתר</a>.' if a["tool"] else "") + "</p>"
+                         for a in live)
+    privacy = dict(q)["האפליקציות אוספות מידע עליי?"].replace(" ובדף הפרטיות שלנו.", ' וב<a class="gold" href="/kelim/pratiut/">דף הפרטיות</a> שלנו.')
+    faqs = "\n".join(f"  <details><summary>{esc(a)}</summary><p>{esc(b)}</p></details>" for a, b in q)
+    body = f'''<!-- נוצר על ידי tools/apps_pages.py – לא לערוך ביד -->
+<header class="k-hero">
+  <h1>אפליקציות יהודיות לאנדרואיד, בחינם: להורדה מ-Google Play</h1>
+  <p class="sub">{stock}. מתקינים בלחיצה, כמו כל אפליקציה. {slogan}.</p>
+  <div class="actions">
+    <a class="btn btn-gold" href="#live">להורדה מ-Google Play</a>
+    <a class="btn btn-line" href="#" data-share-tool="wa" data-text="האפליקציות של מיזם הכלים כבר ב-Google Play, בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לחברים</a>
+  </div>
+</header>
+
+<section class="k-sec" id="live" aria-labelledby="live-h">
+  <span id="apps"></span>
+  <h2 id="live-h">חדש! כבר ב-Google Play</h2>
+  <ul class="ap-grid">
+{chr(10).join(card_live(a) for a in live)}
+  </ul>
+</section>
+{soon_sec}
+<section class="k-sec" aria-labelledby="mi-h">
+  <h2 id="mi-h">מי בנה את זה, ולמה בחינם</h2>
+  <p class="lead2">אני גילעד רחמים, נכה צה"ל. נפצעתי בחאן יונס, ובזמן השיקום התחלתי לבנות כלים קטנים שהיו חסרים לי. היום זה מיזם חסד: הכול בחינם, לכל אחד, בלי הרשמה ובלי פרסומות. האפליקציות הן הדרך להביא את הכלים הכי שימושיים אל מסך הבית של הטלפון.</p>
+  <div class="actions"><a class="btn btn-gold" href="/kelim/bakasha/">להציע אפליקציה או תכונה</a><a class="btn btn-line" href="/kelim/">לכל הכלים באתר</a></div>
+</section>
+{join_block(testing)}
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">אפליקציות יהודיות לאנדרואיד: מה יש, ומה כל אחת נותנת</h2>
+  <p>מי שמחפש אפליקציות יהודיות לאנדרואיד מוצא בדרך כלל רשימות ארוכות, רבות מהן באנגלית, חלקן עם פרסומות וחלקן שמבקשות הרשמה. כאן הגישה הפוכה: כל אפליקציה עושה דבר אחד היטב, בעברית. הן נבנו מתוך השימוש היומיומי של אדם שומר מצוות, במיזם הכלים של גילעד רחמים.</p>
+
+{abouts}
+
+  <h3>מה ההבדל בין האפליקציה לאתר</h3>
+  <p>רוב הכלים שלנו פתוחים בדפדפן, ב<a class="gold" href="/kelim/">דף הבית של הכלים</a>, בלי להתקין כלום. אפליקציה שווה את ההתקנה כשצריך משהו שדפדפן מתקשה לתת: ווידג'ט במסך הבית, התראה בשעה קבועה, מסך שנשאר דלוק בזמן קריאה או עבודה בלי קליטה. מי שמשתמש בכלי פעם בכמה חודשים יסתדר מצוין עם האתר, ומי שפותח אותו כל יום ירוויח מהאייקון בטלפון.</p>
+
+  <h3>איך בוחרים אפליקציה שאפשר לסמוך עליה</h3>
+  <p>לפני שמתקינים אפליקציה כדאי לגלול בדף החנות אל אבטחת הנתונים, לראות אם יש סימון של מודעות או רכישות, ולבדוק אילו הרשאות היא מבקשת. מצאתם טעות בנוסח או בחישוב? כתבו לנו דרך <a class="gold" href="/kelim/bakasha/">דף הבקשות</a>. בענייני הלכה, מס ופנסיה האפליקציה היא כלי עזר בלבד, ולא תחליף לשאלת רב או לבדיקה של איש מקצוע.</p>
+
+  <h3>פרטיות: מה האפליקציות יודעות עליכם</h3>
+  <p>{privacy}</p>
+
+  <h3>ומה עם אייפון?</h3>
+  <p>האפליקציות הן לאנדרואיד בלבד. למשתמשי אייפון יש את אותם כלים בדפדפן, בלי התקנה, וגם <a class="gold" href="/kelim/iphone/">דף של כלים לאייפון</a>. בדפדפן אפשר להוסיף את האתר למסך הבית, והוא נפתח כמו אפליקציה.</p>
+
+  <h3>כמה זה עולה?</h3>
+  <p>כלום. {slogan}. מיזם חסד, בלי כוונת רווח. אם האפליקציות עזרו לכם, שלחו את הדף לחברים ולמשפחה, ואפשר גם להשאיר דירוג בחנות כדי שעוד אנשים ימצאו אותן.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+{faqs}
+</section>
+'''
+    return "<!--meta " + json.dumps(meta, ensure_ascii=False, indent=1) + " -->\n" + body
+
+
+# ---------- דף הבית ודפי הכלים ----------
+
+def between(text, name, content, where):
+    start, end = f"<!--{name}:start-->", f"<!--{name}:end-->"
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise SystemExit(f"חסר סמן {name} ב-{where}")
+    a, b = text.index(start) + len(start), text.index(end)
+    return text[:a] + content + text[b:]
+
+
+def home_blocks(apps):
+    live, soon, _ = split(apps)
+    n, m = len(live), len(soon)
+    no_ads = all_flag(live, "no_ads")
+    already = "אפליקציה אחת שלנו כבר" if n == 1 else f"{n} אפליקציות שלנו כבר"
+    hero = f'<a class="k-new no-app ap-promo" href="#apps-strip" data-mv="apps_hero"><span class="tag">חדש</span> 📲 {already} ב-Google Play. להורדה בחינם ←</a>'
+    items = "\n".join(
+        f'    <li><a {dl_attrs(a, "home_strip", "home")}>{icon(a, 56, "")}<b>{esc(a["name"])}</b><span>להורדה</span></a></li>'
+        for a in live[:STRIP_MAX])
+    more = f"ועוד {m} בדרך ←" if m else "לכל הפרטים ←"
+    strip = f'''
+<section class="ap-strip ap-promo no-app no-print" id="apps-strip" aria-labelledby="apps-strip-h">
+  <h2 id="apps-strip-h"><span class="ap-new">חדש!</span> האפליקציות שלנו ב-Google Play</h2>
+  <p>מתקינים בלחיצה. בחינם{", בלי פרסומות" if no_ads else ""}.</p>
+  <ul class="ap-row">
+{items}
+    <li><a class="ap-all" href="/kelim/apps/" data-mv="apps_strip_all"><b>כל האפליקציות</b><span>{more}</span></a></li>
+  </ul>
+</section>
+'''
+    names = ", ".join(a["name"] for a in live[:3])
+    card = (f'<a href="/kelim/apps/" class="no-app ap-promo"><span class="badge">חדש</span><b>האפליקציות שלנו לאנדרואיד</b>'
+            f'<span>{count_he(n)} כבר ב-Google Play: {esc(names)}. להורדה בחינם{", בלי פרסומות" if no_ads else ""}.</span></a>')
+    return hero, strip, card
+
+
+def tool_block(a):
+    if a["status"] != "live":
+        return ""
+    return f'''
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">{esc(a["name"])}: אפליקציה לאנדרואיד, להורדה בחינם</h2>
+  <div class="ap-card ap-one" style="--ap:{a["color"]}">
+    {icon(a, 72, "אייקון האפליקציה " + a["name"])}
+    <p>{esc(a["line"])}</p>
+    <a class="ap-dl" {dl_attrs(a, "tool_page", "tool")} aria-label="להורדה מ-Google Play: {esc(a["name"])}"><span aria-hidden="true">▶</span> להורדה מ-Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+'''
+
+
+def write_tool_pages(apps):
+    for a in apps:
+        if not a["tool"] or a.get("tool_block") in ("manual", "none"):
+            continue
+        page = ROOT / "src" / "pages" / a["tool"].strip("/") / "index.html"
+        text = page.read_text(encoding="utf-8")
+        if "<!--app-dl:start-->" not in text:
+            if a["status"] != "live":
+                continue
+            if "<!--seo-txt-->" not in text:
+                print(f"  אזהרה: אין <!--seo-txt--> ב-{page}, הבלוק לא נוסף")
+                continue
+            text = text.replace("<!--seo-txt-->", "<!--app-dl:start--><!--app-dl:end-->\n<!--seo-txt-->", 1)
+        page.write_text(between(text, "app-dl", tool_block(a), page), encoding="utf-8", newline="\n")
+
+
+def icons(apps):
+    from PIL import Image
+    ICONS.mkdir(parents=True, exist_ok=True)
+    for a in apps:
+        if a["status"] == "hidden":
+            continue
+        src = a["icon_src"]
+        if src.startswith("https://"):
+            with urllib.request.urlopen(src, timeout=30) as r:
+                img = Image.open(io.BytesIO(r.read()))
+        else:
+            img = Image.open(Path(src).expanduser())
+        img = img.convert("RGBA")
+        for size in (96, 192):
+            out = ICONS / f"icon-{a['slug']}-{size}.webp"
+            img.resize((size, size), Image.LANCZOS).save(out, "WEBP", quality=82, method=6)
+            print(f"{out.name} {out.stat().st_size} B")
+
+
+def check_icons(apps):
+    missing = [f"icon-{a['slug']}-{s}.webp" for a in apps if a["status"] != "hidden" for s in (96, 192)
+               if not (ICONS / f"icon-{a['slug']}-{s}.webp").is_file()]
+    if missing:
+        raise SystemExit("חסרים אייקונים (להריץ --icons): " + ", ".join(missing))
+
+
+def verify(apps):
+    live = {a["slug"] for a in apps if a["status"] == "live"}
+    seen, bad = {}, []
+    pages = [p for p in ROOT.rglob("*.html") if "src" not in p.relative_to(ROOT).parts[:1]
+             and "node_modules" not in p.parts]
+    for p in pages:
+        t = p.read_text(encoding="utf-8", errors="replace")
+        for slug in re.findall(r"play\.google\.com/store/apps/details\?id=com\.hakelim\.([a-z]+)", t):
+            seen.setdefault(slug, p.relative_to(ROOT).as_posix())
+    for slug, page in sorted(seen.items()):
+        url = f"https://play.google.com/store/apps/details?id=com.hakelim.{slug}&hl=iw&gl=IL"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+                code = r.status
+        except urllib.error.HTTPError as e:
+            code = e.code
+        print(f"{slug:<12} {code}  ({page})")
+        if code != 200 or slug not in live:
+            bad.append(slug)
+    for page in ("kelim/apps/index.html", "kelim/index.html"):
+        t = (ROOT / page).read_text(encoding="utf-8")
+        for slug in re.findall(r"details\?id=com\.hakelim\.([a-z]+)", t):
+            if slug not in live:
+                bad.append(f"{slug} ב-{page}")
+    print("תקין" if not bad else f"נכשל: {bad}")
+    sys.exit(1 if bad else 0)
+
+
+def main():
+    apps = load()
+    if "--verify" in sys.argv:
+        verify(apps)
+    if "--icons" in sys.argv:
+        icons(apps)
+    check_icons(apps)
+    APPS_PAGE.write_text(apps_page(apps), encoding="utf-8", newline="\n")
+    hero, strip, card = home_blocks(apps)
+    text = HOME.read_text(encoding="utf-8")
+    text = between(text, "apps-new", hero, HOME)
+    text = between(text, "apps-strip", strip, HOME)
+    text = between(text, "apps-card", card, HOME)
+    HOME.write_text(text, encoding="utf-8", newline="\n")
+    write_tool_pages(apps)
+    live, soon, testing = split(apps)
+    print(f"חיות {len(live)}: {', '.join(a['slug'] for a in live)} | בדרך {len(soon)} | בודקים {len(testing)}")
+
+
+if __name__ == "__main__":
+    main()
