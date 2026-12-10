@@ -40,6 +40,22 @@
       c.fillStyle = '#8fbf52'; c.fillRect(-160, -90, 320, 90);
     } else for (let i = 0; i < 9; i++) A.ell(c, -130 + (i * 97) % 270, -600 + (i * 61) % 230, 5, 5, '#fff3b0');
     A.P(c, 'M160 -630 L262 -596 L262 22 L160 0 Z', '#a8692f'); A.ell(c, 244, -300, 11, 11, '#f1c232');
+    c.save(); c.translate(-175, -535); c.rotate(0.22); A.rr(c, -15, -52, 30, 104, 12, '#2b1708'); A.rr(c, -11, -48, 22, 96, 9, '#f4f6fa'); A.line(c, [0, -34, 0, 34], '#d9a21b', 6); c.restore();
+    c.restore();
+  }
+  function chair(c, o) {
+    c.save(); c.translate(o.x || 0, o.y || 0);
+    A.ell(c, 0, 4, 110, 16, 'rgba(0,0,0,.2)');
+    [-80, 62].forEach(x => A.rr(c, x, -320, 18, 320, 8, '#7a4a24'));
+    [-300, -240].forEach(y => A.rr(c, -70, y, 140, 26, 10, '#a8692f'));
+    A.rr(c, -94, -112, 188, 26, 10, '#8a5a34');
+    c.restore();
+  }
+  function chanukiah(c, o) {
+    const s = o.s || 1; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+    A.rr(c, -50, -10, 100, 12, 6, '#c9a24a'); A.rr(c, -7, -50, 14, 42, 5, '#d9b45c'); A.rr(c, -128, -58, 256, 12, 6, '#e8c870');
+    [-112, -84, -56, -28, 28, 56, 84, 112].forEach(x => { A.rr(c, x - 5, -84, 10, 28, 4, '#d9b45c'); A.ell(c, x, -86, 11, 6, '#f1d58a'); });
+    A.rr(c, -6, -124, 12, 70, 5, '#d9b45c'); A.ell(c, 0, -126, 13, 7, '#f1d58a');
     c.restore();
   }
   function basket(c, o) {
@@ -123,6 +139,8 @@
       case 'door': return door(c, o);
       case 'bowl': return bowl(c, o);
       case 'basket': return basket(c, o);
+      case 'chair': return chair(c, o);
+      case 'chanukiah': return chanukiah(c, o);
       case 'q': return bigq(c, o, t);
       case 'camel': return A.camel(c, x, y, it.s || 1, t, it.ph || 0);
       case 'wagon': return A.wagon(c, x, y, it.s || 1, t);
@@ -206,20 +224,20 @@
     const r = A.rnd(4); for (let i = 0; i < 70; i++) { c.save(); c.globalAlpha = 0.25 + 0.2 * Math.sin(t * 2 + i); A.star5(c, r() * W, r() * H, 8 + r() * 18, '#fff3a8'); c.restore(); }
     if (o.more_at != null && u >= o.more_at) {
       block(c, 'עוד סיפור לשבת', W / 2, V ? 600 : 260, V ? 150 : 160, W * 0.92, '#ffe600');
-      block(c, 'להורים: המקורות ועוד סיפורים באתר', W / 2, V ? 1000 : 560, V ? 90 : 76, W * 0.9, '#ffffff');
+      block(c, 'להורים: המקורות ועוד סיפורים באתר', W / 2, V ? 1000 : 560, V ? 90 : 100, W * 0.92, '#ffffff');
       c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(W / 2 - 440, V ? 1300 : 720, 880, 170, 85); c.fill();
       c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(110, 900); c.fillStyle = '#3a1768'; if (o.more_url) c.font = FONT(64, 900); c.fillText(o.more_url || 'hakelim.com', W / 2, (V ? 1300 : 720) + 90); c.restore();
       return;
     }
     block(c, o.q, W / 2, V ? 560 : 300, V ? 108 : 100, W * 0.88, '#ffffff');
     if (u >= (o.sub_at || 0)) block(c, o.sub, W / 2, V ? 1060 : 640, V ? 150 : 170, W * 0.92, '#ffe600');
-    c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(W / 2 - 330, V ? 1440 : 860, 660, 130, 65); c.fill();
+    c.font = FONT(o.url ? 58 : 82, 800); const pw = Math.max(660, c.measureText(o.url || 'hakelim.com').width + 120); c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(W / 2 - pw / 2, V ? 1440 : 860, pw, 130, 65); c.fill();
     c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(o.url ? 58 : 82, 800); c.fillStyle = '#3a1768'; c.fillText(o.url || 'hakelim.com', W / 2, (V ? 1440 : 860) + 68); c.restore();
   }
 
   /* כתובת צרובה: הסרטון מסתובב בווטסאפ בלי הדף, וכך חוזרים אלינו */
   function mark(c, W) {
-    const V = D.vertical, px = V ? 46 : 40;
+    const V = D.vertical, px = V ? 56 : 68;
     c.save(); c.direction = 'ltr'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = FONT(px, 800);
     const w = c.measureText(D.mark).width, x = 28, y = V ? 96 : 52;
     c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(x, y - px * 0.8, w + 40, px * 1.6, px * 0.8); c.fill();
@@ -248,7 +266,7 @@
       cx.save(); cx.globalAlpha = 1 - ease((t - t0) / 0.3); cx.drawImage(off, 0, 0); cx.restore();
     }
     sparkle(cx, W, H, t);
-    if (key !== 'open' && key !== 'end') caption(cx, W, H, t);
+    if (key !== 'open' && key !== 'end' && t - D.open.t1 >= 0.3) caption(cx, W, H, t);
     if (D.mark && key !== 'end') mark(cx, W);
   };
   window.jpg = n => { window.draw(n); return cv.toDataURL('image/jpeg', 0.92).slice(23); };
@@ -265,11 +283,12 @@
     D.vertical = false;
     c.save(); c.filter = 'saturate(1.55) contrast(1.08) brightness(1.05)';
     const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; scene(tmp.getContext('2d'), W, H, th.shot, 1, 1.3, 0); c.drawImage(tmp, 0, 0); c.restore();
-    const g = c.createLinearGradient(W, 0, W * 0.3, 0); g.addColorStop(0, 'rgba(70,10,160,.96)'); g.addColorStop(0.7, 'rgba(210,20,110,.75)'); g.addColorStop(1, 'rgba(210,20,110,0)'); c.fillStyle = g; c.fillRect(W * 0.3, 0, W * 0.7, H);
+    const g = c.createLinearGradient(W, 0, W * 0.4, 0); g.addColorStop(0, 'rgba(70,10,160,.96)'); g.addColorStop(0.7, 'rgba(210,20,110,.75)'); g.addColorStop(1, 'rgba(210,20,110,0)'); c.fillStyle = g; c.fillRect(W * 0.4, 0, W * 0.6, H);
     const draw = (txt, y, px, col) => { c.save(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; let p = px; c.font = FONT(p); while (c.measureText(txt).width > 660) { p -= 4; c.font = FONT(p); } stroked(c, txt, 910, y, col, p * 0.22, '#16052e'); c.restore(); };
     draw(th.title[0], 190, 260, '#ffe600'); draw(th.title[1], 430, 220, '#ffffff');
-    c.save(); c.translate(950, 600); c.rotate(-0.06); c.fillStyle = '#00c853'; c.strokeStyle = '#fff'; c.lineWidth = 10; c.beginPath(); c.roundRect(-220, -68, 440, 136, 36); c.fill(); c.stroke(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(th.pill ? 64 : 100); c.fillStyle = '#fff'; c.fillText(th.pill || 'בחינם!', 0, 6); c.restore();
+    c.save(); c.translate(950, 600); c.rotate(-0.06); c.fillStyle = '#00c853'; c.strokeStyle = '#fff'; c.lineWidth = 10; c.beginPath(); c.roundRect(-220, -68, 440, 136, 36); c.fill(); c.stroke(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(th.pill ? 78 : 100); c.fillStyle = '#fff'; c.fillText(th.pill || 'בחינם!', 0, 6); c.restore();
     if (th.free) { c.save(); c.translate(450, 92); c.rotate(-0.09); c.fillStyle = '#ffe600'; c.strokeStyle = '#16052e'; c.lineWidth = 10; c.beginPath(); c.roundRect(-128, -54, 256, 108, 30); c.fill(); c.stroke(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(68); c.fillStyle = '#16052e'; c.fillText('בחינם!', 0, 6); c.restore(); }
+    if (!th.free) { c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(56, 900); c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(24, 24, 400, 88, 44); c.fill(); c.fillStyle = '#3a1768'; c.fillText('hakelim.com', 224, 71); c.restore(); }
     return s.toDataURL('image/jpeg', 0.93).slice(23);
   };
 
