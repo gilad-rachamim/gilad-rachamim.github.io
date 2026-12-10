@@ -30,6 +30,7 @@
     yehuda:  { h: 1.04, robe: true, top: '#a2543a', sash: '#3d5a80', skin: '#dfa578', hair: '#2f1c10', beard: 'short', hat: 'keffiyeh', cloth: '#d8c49a', band: '#6b2d1a' },
     ach:     { h: 0.98, robe: true, top: '#5f8a52', sash: '#c9893a', skin: '#e6ad80', hair: '#4a2c18', beard: 'short', hat: 'keffiyeh', cloth: '#e9dcc0', band: '#40513b' },
     eved:    { h: 0.96, robe: true, top: '#e9dfc4', sash: '#2a9d8f', skin: '#c98e62', hair: '#1f140c', hat: 'egypt' },
+    memune:  { h: 0.96, robe: true, top: '#e9dfc4', sash: '#2a9d8f', skin: '#c98e62', hair: '#1f140c', hat: 'keffiyeh', cloth: '#f7f4ea', band: '#2a9d8f' },
     paro:    { h: 1.04, robe: true, top: '#f7f0da', sash: '#1d6fa5', skin: '#cf9668', hair: '#1f140c', beard: 'paro', hat: 'crown', collarGold: true, cape: '#6d3aa0' },
     saba:    { h: 0.96, robe: false, top: '#7a6a58', pants: '#3b3b46', skin: SKIN, hair: '#e6e2da', beard: 'long', hat: 'kippa', kippa: '#222', collar: '#fff', strings: true },
     savta:   { h: 0.92, robe: true, top: '#4f7aa8', skin: '#f2c6a4', hair: '#d9d4cc', hat: 'mitpachat', cloth: '#a5c4b4', lashes: true },
@@ -227,6 +228,16 @@
     head(c, k, st);
     c.restore();
     front.forEach(f => f());
+    if (o.hold) { // חפץ ביד: נע ומתהפך יחד עם הדמות
+      const a = armsFor(o.pose || 'down', 1, t + ph, rightHand), hx = 66 + a[1][0], hy = -272 + a[1][1];
+      if (o.hold === 'cup') cup(c, hx, hy + 24, 1.3, '#4fb8f5');
+      else if (o.hold === 'napkin') {
+        P(c, `M${hx - 50} ${hy - 8} L${hx + 50} ${hy - 14} L${hx + 40} ${hy + 76} L${hx - 40} ${hy + 82} Z`, '#2f86d6');
+        P(c, `M${hx - 41} ${hy - 1} L${hx + 41} ${hy - 6} L${hx + 32} ${hy + 68} L${hx - 32} ${hy + 73} Z`, '#ffffff');
+        line(c, [hx, hy - 3, hx - 2, hy + 70], '#bcd9f2', 5);
+      }
+      ell(c, hx, hy, 21, 21, k.skin);
+    }
     if (o.pose === 'eyes') { // כף היד על שתי העיניים, צמודה לתנועת הראש
       c.save();
       c.translate(0, -318); c.rotate(tilt); c.translate(0, -84 + (o.mouth ? -o.mouth * 1.2 : 0));
