@@ -177,7 +177,35 @@ def guest_clean(h):
 # כדי שהצהרת אבטחת הנתונים בחנות תהיה נכונה. בדפדפן רגיל אין שום שינוי. באפליקציה מוסתרים גם הדירוג וטופס ההצעות לשיפור.
 APP_GUARD = r"""<script>(function(w){var a=!!w.HakelimApp;try{if(/[?&]utm_source=play_/.test(location.search))sessionStorage.setItem('hk_app','1');if(sessionStorage.getItem('hk_app'))a=true}catch(e){}if(a){w.hkApp=1;w['ga-disable-__GA__']=true;w.fbq=function(){};var c=document.createElement('style');c.textContent='.fb-q,.fb-rate,.fb-thanks,.fb-more{display:none!important}';document.head.appendChild(c)}})(window)</script>
 """.replace("__GA__", GA_ID)
+# 10.12.2026: הסכמה למדידה ופרסום. 'optout' = נמדד עד שמסרבים; 'optin' = שום דבר עד שמאשרים. הבחירה ב-localStorage 'hk-consent'.
+CONSENT_MODE = "optout"
+CONSENT = r"""<script>(function(w,d){var M='__MODE__',K='hk-consent',v=null,box=null,t=0,pad='';try{v=localStorage.getItem(K)}catch(e){}
+var gpc=!!navigator.globalPrivacyControl;
+function off(){w.hkNo=1;w['ga-disable-__GA__']=true}
+if(v==='no'||gpc||(M==='optin'&&v!=='yes')){off();w.fbq=w._fbq=function(){}}
+function app(){return w.hkApp||d.documentElement.classList.contains('in-app')}
+function place(){if(!box)return;var h=0;[].forEach.call(d.querySelectorAll('.hk-bnav,.dock,.install-bar'),function(e){var r=e.getBoundingClientRect();if(r.height&&getComputedStyle(e).position==='fixed'&&r.top>w.innerHeight/2&&r.top<w.innerHeight)h=Math.max(h,w.innerHeight-r.top)});
+box.style.bottom=h+'px';box.style.paddingBottom=h?'.5rem':'calc(.5rem + env(safe-area-inset-bottom,0px))';d.body.style.paddingBottom=(box.offsetHeight+h)+'px'}
+function close(){if(!box)return;clearInterval(t);w.removeEventListener('resize',place);box.remove();box=null;d.body.style.paddingBottom=pad}
+function choose(x){v=x;try{localStorage.setItem(K,x)}catch(e){}close();
+if(x==='no'){off();if(w.fbq)w.fbq('consent','revoke')}else if(w.hkNo&&!gpc)location.reload()}
+function show(){if(box||app()||!d.body)return;var l=(d.documentElement.lang||'he').slice(0,2),o=M==='optin';
+var T=l==='en'?[o?'We measure visits and ads only if you agree.':'We measure visits and ads. You can decline.','Privacy','Accept','Decline','Measurement consent']:l==='ru'?[o?'Мы измеряем посещения и рекламу, только если вы согласны.':'Мы измеряем посещения и рекламу. Можно отказаться.','Конфиденциальность','Согласен','Отказаться','Согласие на измерение']:[o?'אנחנו מודדים כניסות ופרסום רק אם תאשרו.':'אנחנו מודדים כניסות ופרסום. אפשר לסרב.','פרטיות','מאשרים','מסרבים','הסכמה למדידה'];
+if(!d.getElementById('hk-cs-css')){var c=d.createElement('style');c.id='hk-cs-css';c.textContent='#hk-cs{position:fixed;left:0;right:0;z-index:60;box-sizing:border-box;max-height:25vh;overflow:auto;padding:.5rem .75rem;background:#fff;color:#1a1a1a;border-top:1px solid #767676;box-shadow:0 -2px 8px rgba(0,0,0,.15);font-size:.9rem;line-height:1.35;text-align:center}#hk-cs p{margin:0 0 .4rem;padding:0;color:#1a1a1a;font-size:.9rem}#hk-cs a{color:#0b4f8a;text-decoration:underline}#hk-cs div{display:flex;gap:.5rem;justify-content:center}#hk-cs button{flex:1;max-width:12rem;min-height:max(44px,2.75rem);margin:0;padding:.25rem .5rem;border:2px solid #17324d;border-radius:.5rem;background:#17324d;color:#fff;font-family:inherit;font-weight:700;font-size:1rem;line-height:1.2;cursor:pointer}@media print{#hk-cs{display:none!important}}';d.head.appendChild(c)}
+box=d.createElement('div');box.id='hk-cs';box.className='no-print';box.dir=l==='en'||l==='ru'?'ltr':'rtl';box.setAttribute('role','region');box.setAttribute('aria-label',T[4]);box.setAttribute('data-nosnippet','');
+box.innerHTML='<p>'+T[0]+' <a href="/kelim/pratiut/">'+T[1]+'</a></p><div><button type="button" data-v="yes">'+T[2]+'</button><button type="button" data-v="no">'+T[3]+'</button></div>';
+box.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(b)choose(b.getAttribute('data-v'))});
+pad=d.body.style.paddingBottom;d.body.appendChild(box);place();t=setInterval(place,1000);w.addEventListener('resize',place)}
+d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-hk-consent]')){e.preventDefault();show()}});
+function start(){if(v!=='yes'&&v!=='no'&&!gpc)show()}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start()})(window,document)</script>
+""".replace("__GA__", GA_ID).replace("__MODE__", CONSENT_MODE)
+# דפים רגישים בלי פיקסל – כבוי עד החלטה
+SENSITIVE_NO_PIXEL = False
+SENSITIVE_PATHS = ("/kelim/shiduchim/", "/kelim/tipul-post-trauma", "/kelim/briut/tik-refui", "/kelim/briut/sikum-meida-refui")
 def pixel_for(meta, url_path):
+    if SENSITIVE_NO_PIXEL and url_path.startswith(SENSITIVE_PATHS):
+        return ""
     # 24.11.2026: דפי מתנה קצרים (/matana/) – Lead נשלח מ-assets/matana.js בשליחת הטופס ובלחיצה על ווטסאפ
     if url_path.startswith(("/matana/", "/kelim/matanot/")):
         # InitiateCheckout עם ערך ושם מוצר נשלח מ-assets/matana.js, ולכן מסירים את המאזין הכללי כדי שלא יישלח פעמיים
@@ -202,17 +230,23 @@ def pixel_for(meta, url_path):
 # טעינה דחויה של סקריפטי המעקב בדפי אתר הכלים (26.11.2026, ביצועים בנייד): gtag ו-fbq נשארים כתורים מקומיים מהרגע הראשון,
 # כך שכל אירוע נשמר, והקבצים החיצוניים נטענים בנגיעה/גלילה/הקשה הראשונה, ביציאה לרקע, או 3 שניות אחרי load.
 # טעינה מיידית: דפי תודה (אירועי רכישה), כניסה מפרסום או מקישור מסומן (gclid/fbclid/utm_). /mohel/ ו-/matana/ לא נדחים.
-LATER = r"""<script>(function(w,d){var q=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){if(w.hkApp)return;var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(){if(on)return;on=1;q.splice(0).forEach(add)}w.hkLater=function(s){if(on)add(s);else q.push(s)};if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=1;return}E.forEach(function(n){w.addEventListener(n,go,{once:true,passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(go,3000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
+LATER = r"""<script>(function(w,d){var q=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){if(w.hkApp||w.hkNo)return;var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(e){var t=e&&e.target;if(on||(t&&t.closest&&t.closest('#hk-cs')))return;on=1;q.splice(0).forEach(add)}w.hkLater=function(s){if(on)add(s);else q.push(s)};if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=1;return}E.forEach(function(n){w.addEventListener(n,go,{passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(go,3000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
 """
+def consent_head(meta, url_path):
+    t = ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path)
+    return (CONSENT if t and not meta.get("guest") else "") + t
 def deferred(meta, url_path):
     if meta.get("defer_track"):
         return True
     return bool(meta.get("site")) and not url_path.startswith(("/mohel/", "/matana/"))
 def ga_for(meta, url_path):
-    if not GA or not deferred(meta, url_path):
+    if not GA:
         return GA
     tag = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>' + chr(10)
     assert tag in GA
+    if not deferred(meta, url_path):
+        # טעינה מיידית, אלא אם סירבו למדידה (CONSENT)
+        return GA.replace(tag, f"<script>if(!window.hkNo){{var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={GA_ID}';document.head.appendChild(s)}}</script>" + chr(10))
     return LATER + GA.replace(tag, "").replace("</script>", f"hkLater('https://www.googletagmanager.com/gtag/js?id={GA_ID}');</script>", 1)
 # קישור קצר בכל שיתוף מהאתר (assets/kishur.js): ווטסאפ, SMS, שיתוף בטלפון, העתקה
 KISHUR = '<script src="/assets/kishur.js" defer></script>\n'
@@ -439,7 +473,7 @@ LANG_FRAME = {
            "cta_wa": "Write to Gilad on WhatsApp", "cta_more": "More about brit milah in conversion",
            "share_h": "Know someone who is converting? Send them this page.", "share_btn": "Share on WhatsApp", "share_text": "A free, step-by-step guide for converts (Hebrew, English, Russian):",
            "feedback": "Something missing or unclear? Tell me on WhatsApp", "fb_text": "Hello Gilad, a suggestion about the conversion pages:",
-           "contact": "Contact", "links": "Links", "wa_label": "(WhatsApp)", "heb": "The mohel site (Hebrew)", "tools": "All free tools (Hebrew)", "privacy": "Privacy (Hebrew)",
+           "contact": "Contact", "links": "Links", "wa_label": "(WhatsApp)", "heb": "The mohel site (Hebrew)", "tools": "All free tools (Hebrew)", "privacy": "Privacy (Hebrew)", "a11y": "Accessibility (Hebrew)", "takanon": "Terms (Hebrew)",
            "promise": ["Everything is free and ad-free", "No sign-up", "Your data stays on your phone", "Works on phone and computer"],
            "end": "Made by Gilad Rachamim Aviad, a disabled IDF veteran with severe combat PTSD. A chesed project: no profit intended.",
            "up": "Back to top", "install_t": "Install on your home screen like an app.", "install_b": "Install", "install_x": "Close", "install_l": "Install as an app"},
@@ -449,7 +483,7 @@ LANG_FRAME = {
            "cta_wa": "Написать Гиладу в WhatsApp", "cta_more": "Подробнее о брит-миле при гиюре",
            "share_h": "Знаете кого-то, кто проходит гиюр? Отправьте ему эту страницу.", "share_btn": "Отправить в WhatsApp", "share_text": "Бесплатный пошаговый путеводитель для проходящих гиюр (иврит, английский, русский):",
            "feedback": "Чего-то не хватает или непонятно? Напишите мне в WhatsApp", "fb_text": "Здравствуйте, Гилад, предложение по страницам о гиюре:",
-           "contact": "Контакты", "links": "Ссылки", "wa_label": "(WhatsApp)", "heb": "Сайт моэля (иврит)", "tools": "Все бесплатные инструменты (иврит)", "privacy": "Конфиденциальность (иврит)",
+           "contact": "Контакты", "links": "Ссылки", "wa_label": "(WhatsApp)", "heb": "Сайт моэля (иврит)", "tools": "Все бесплатные инструменты (иврит)", "privacy": "Конфиденциальность (иврит)", "a11y": "Доступность (иврит)", "takanon": "Условия (иврит)",
            "promise": ["Всё бесплатно и без рекламы", "Без регистрации", "Данные остаются только в вашем телефоне", "Работает в телефоне и на компьютере"],
            "end": "Автор: Гилад Рахамим Авиад, инвалид ЦАХАЛа с тяжёлым боевым ПТСР. Проект добра (хесед), без цели получить прибыль.",
            "up": "Наверх", "install_t": "Установите на главный экран, как приложение.", "install_b": "Установить", "install_x": "Закрыть", "install_l": "Установка как приложения"},
@@ -472,7 +506,7 @@ MOHEL_SITE_FRAME = {
            "cols": [("Brit milah", [("brit-mila", "Brit milah step by step"), ("hachana", "Preparing for the brit"), ("hachana/yom", "The day of the brit"), ("hachana/achrei", "Care after the brit"), ("hachana/keev", "Pain and soothing")]),
                     ("Preparation", [("hachana/kniyot", "Shopping list"), ("hachana/moed", "Brit date and jaundice"), ("hachana/tekes", "Preparing the ceremony"), ("hachana/sandak", "Sandek and honors"), ("hachana/mohel", "How to choose a mohel"), ("hachana/pidyon", "Pidyon haben")]),
                     ("Free tools", [("moed", "Brit date calculator"), ("checklist", "Preparation checklist"), ("madrich", "Guide for parents"), ("hazmana", "Brit invitation"), ("hazmana/brachot", "Blessings for a brit"), ("shirim", "Songs for a brit"), ("dapim", "Printable brit pages")])],
-           "contact": "Contact", "wa_label": "(WhatsApp)", "mohalim": "Tools for mohels", "privacy": "Privacy (Hebrew)", "a11y": "Accessibility (Hebrew)",
+           "contact": "Contact", "wa_label": "(WhatsApp)", "mohalim": "Tools for mohels", "privacy": "Privacy (Hebrew)", "a11y": "Accessibility (Hebrew)", "takanon": "Terms (Hebrew)",
            "end": "Gilad Rachamim Aviad, certified mohel · Jerusalem", "end2": "A brit with all the heart and soul",
            "copy": "© 2026 Gilad Rachamim Aviad · All rights reserved. Do not copy, reproduce or publish content, design or code from the site without written permission.",
            "share_h": "Know a family preparing for a brit? Send them this page.", "share_p": "Everything here is free, with no sign-up and no ads.",
@@ -484,7 +518,7 @@ MOHEL_SITE_FRAME = {
            "cols": [("Брит-мила", [("brit-mila", "Брит-мила шаг за шагом"), ("hachana", "Подготовка к брит-миле"), ("hachana/yom", "День брит-милы"), ("hachana/achrei", "Уход после брит-милы"), ("hachana/keev", "Боль и как успокоить")]),
                     ("Подготовка", [("hachana/kniyot", "Список покупок"), ("hachana/moed", "Дата брит-милы и желтуха"), ("hachana/tekes", "Подготовка церемонии"), ("hachana/sandak", "Сандак и почести"), ("hachana/mohel", "Как выбрать моэля"), ("hachana/pidyon", "Пидьон а-бен")]),
                     ("Бесплатные инструменты", [("moed", "Калькулятор даты брит-милы"), ("checklist", "Список подготовки"), ("madrich", "Гид для родителей"), ("hazmana", "Приглашение на брит-милу"), ("hazmana/brachot", "Поздравления на брит-милу"), ("shirim", "Песни для брит-милы"), ("dapim", "Страницы для печати")])],
-           "contact": "Контакты", "wa_label": "(WhatsApp)", "mohalim": "Инструменты для моэлей", "privacy": "Конфиденциальность (иврит)", "a11y": "Доступность (иврит)",
+           "contact": "Контакты", "wa_label": "(WhatsApp)", "mohalim": "Инструменты для моэлей", "privacy": "Конфиденциальность (иврит)", "a11y": "Доступность (иврит)", "takanon": "Условия (иврит)",
            "end": "Гилад Рахамим Авиад, сертифицированный моэль · Иерусалим", "end2": "Брит-мила от всего сердца и всей души",
            "copy": "© 2026 Гилад Рахамим Авиад · Все права защищены. Не копируйте, не воспроизводите и не публикуйте материалы, дизайн или код сайта без письменного разрешения.",
            "share_h": "Знаете семью, которая готовится к брит-миле? Отправьте им эту страницу.", "share_p": "Здесь всё бесплатно, без регистрации и без рекламы.",
@@ -525,7 +559,7 @@ def mohel_site_lang(html, meta, lang, url):
     foot = ('<footer class="site-foot"><div class="cols">' + cols +
             f'<div><b>{f["contact"]}</b><a href="{wa}"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> {f["wa_label"]}</a>'
             f'<a href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a><a href="/kodesh/mohalim/{lang}/">{f["mohalim"]}</a>'
-            f'<a href="/mohel/privacy/">{f["privacy"]}</a><a href="/mohel/negishut/">{f["a11y"]}</a></div></div>'
+            f'<a href="/mohel/privacy/">{f["privacy"]}</a><a href="/mohel/negishut/">{f["a11y"]}</a><a href="/kelim/takanon/">{f["takanon"]}</a></div></div>'
             f'<div class="end"><span><span lang="he" dir="rtl">בס"ד</span> · {f["end"]}</span><span>{f["end2"]}</span></div>'
             f'<p class="copy">{f["copy"]}</p></footer>')
     html = re.sub(r'<footer class="site-foot">.*?</footer>', lambda m: foot, html, count=1, flags=re.S)
@@ -571,7 +605,8 @@ def tamlul_en_page(html):
             f'<div><b>Transcription</b><a href="{base}">Audio to text</a><a href="{base}ogg-to-text/">OGG to text</a>'
             f'<a href="{base}voice-message-to-text/">Voice message to text</a></div>'
             f'<div><b>Contact</b><a href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a><a href="/kelim/tamlul/" hreflang="he">Hebrew transcription tool</a>'
-            '<a href="/kelim/" hreflang="he">All tools (Hebrew)</a></div></div>'
+            '<a href="/kelim/" hreflang="he">All tools (Hebrew)</a><a href="/kelim/pratiut/" hreflang="he">Privacy (Hebrew)</a>'
+            '<a href="/kelim/takanon/" hreflang="he">Terms (Hebrew)</a><a href="/kelim/negishut/" hreflang="he">Accessibility (Hebrew)</a></div></div>'
             '<ul class="ft-promise"><li>✓ Free</li><li>✓ No ads</li><li>✓ No sign-up</li></ul>'
             '<div class="end"><span>© 2026 Gilad Rachamim · hakelim.com</span><span><a class="ft-up" href="#" data-ft="up">Back to top ↑</a></span></div></footer>')
     html = re.sub(r'<footer class="site-foot ft".*?</footer>', lambda m: foot, html, count=1, flags=re.S)
@@ -637,7 +672,7 @@ def lang_page(html, meta, url):
     he_a = lambda href, t: f'<a href="{href}">{t}</a>'
     foot = ('<footer class="site-foot ft"><div class="cols">'
             f'<div><b>{f["contact"]}</b><a href="{wa}"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> {f["wa_label"]}</a><a href="mailto:{CONTACT_MAIL}">{CONTACT_MAIL}</a></div>'
-            f'<div><b>{f["links"]}</b>{he_a("/mohel/", f["heb"])}{he_a("/kelim/", f["tools"])}{he_a("/mohel/privacy/", f["privacy"])}</div></div>'
+            f'<div><b>{f["links"]}</b>{he_a("/mohel/", f["heb"])}{he_a("/kelim/", f["tools"])}{he_a("/mohel/privacy/", f["privacy"])}{he_a("/mohel/negishut/", f["a11y"])}{he_a("/kelim/takanon/", f["takanon"])}</div></div>'
             '<ul class="ft-promise">' + "".join(f"<li>✓ {t}</li>" for t in f["promise"]) + '</ul>'
             f'<div class="end"><span>{f["end"]}</span><span><a class="ft-up" href="#" data-ft="up">{f["up"]} ↑</a></span></div></footer>')
     html = re.sub(r'<footer class="site-foot ft".*?</footer>', lambda m: foot, html, count=1, flags=re.S)
@@ -900,7 +935,7 @@ KURS_SKIP_PREFIX = ("/nefesh/", "/mohel/", "/kodesh/giur/", "/kodesh/azkara/", "
                     "/kodesh/havdala/", "/kodesh/kiddush/", "/kodesh/birkat-hamazon/", "/kodesh/brachot/", "/kodesh/brachon/",
                     "/kodesh/nishmat-kol-chai/", "/kodesh/modeh-ani/", "/kodesh/hodaot/", "/kodesh/misheberach/", "/kodesh/tehillim/",
                     "/kodesh/dapei-tefila/", "/kodesh/tefilat-haderech/", "/kodesh/shut/", "/kodesh/tefillin/", "/kodesh/tahara/",
-                    "/kelim/claude/kurs/", "/kelim/claude/shutafim/", "/claude-kvutza/", "/kelim/shutafim/", "/kelim/pratiut/", "/kelim/negishut/",
+                    "/kelim/claude/kurs/", "/kelim/claude/shutafim/", "/claude-kvutza/", "/kelim/shutafim/", "/kelim/pratiut/", "/kelim/takanon/", "/kelim/negishut/",
                     "/kelim/bakasha/", "/kelim/katalog/", "/kelim/shipurim/")
 KURS_SKIP_EXACT = {"/kelim/"}  # דף הבית והקטלוג מקבלים מקטע משלהם, לא פס
 KURS_BAND = ('<aside class="kurs-band no-print no-app" aria-label="ללמוד לבנות כלים"><p>את הכלי הזה בניתי עם Claude, בלי להיות מתכנת. '
@@ -1510,7 +1545,7 @@ def tool_perks(html, url_path, meta, site):
         return html
     if "<main" not in html or "k-perks" in html or 'data-tool$="_home"' in html or str(meta.get("tool", "")).endswith("_home"):
         return html
-    if url_path.rstrip("/").rsplit("/", 1)[-1] in SEO_SKIP or url_path.startswith(("/nefesh/rega/", "/kelim/pratiut", "/kelim/negishut")):
+    if url_path.rstrip("/").rsplit("/", 1)[-1] in SEO_SKIP or url_path.startswith(("/nefesh/rega/", "/kelim/pratiut", "/kelim/takanon", "/kelim/negishut")):
         return html
     i = html.find("<main")
     j = html.find("</h1>", i)
@@ -1801,9 +1836,10 @@ for path in sorted(SRC.rglob("*.html")):
         "og_title": og_t,
         "og_image": og_versioned(meta.get("og_image", og_default)),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else '<meta name="robots" content="max-image-preview:large">',
-        "head": meta.get("head_pre", "") + APP_GUARD + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + watch_head + watch_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
+        "head": meta.get("head_pre", "") + APP_GUARD + consent_head(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + watch_head + watch_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
         "body_class": (meta.get("body_class", "") + (" is-hub" if seo_is_hub(url_path) else "")).strip(),
         "sprite": SPRITE,
+        "mt_legal": '<p class="no-print" style="text-align:center;font-size:.8rem;margin:1rem 0;padding:0 .75rem"><a href="/kelim/pratiut/" style="color:inherit">פרטיות</a> · <a href="/kelim/takanon/" style="color:inherit">תקנון</a> · <a href="/kelim/negishut/" style="color:inherit">הצהרת נגישות</a></p>' if url_path.startswith("/matana/") else "",
         "wa": WA,
         "crumbs": crumbs_html(meta.get("crumbs"), root),
         "content": content,
@@ -1883,7 +1919,7 @@ for path in sorted(SRC.rglob("*.html")):
         _sw = (ROOT / meta["sw_src"]).read_text(encoding="utf-8")
         _sw = _sw.replace("__CACHE__", url_path.strip("/").replace("/", "-") + "-" + datetime.datetime.now().strftime("%Y%m%d%H%M"))
         (out.parent / "sw.js").write_text(_sw, encoding="utf-8")
-    if site and not meta.get("noindex") and not meta.get("no_precache") and not meta.get("watch") and not meta.get("lang") and not re.search(r"/(pratiut|negishut|tosaf)/$", url_path):
+    if site and not meta.get("noindex") and not meta.get("no_precache") and not meta.get("watch") and not meta.get("lang") and not re.search(r"/(pratiut|takanon|negishut|tosaf)/$", url_path):
         # רשימת הכלים לתוסף הכרום (kelim/tools.json): כלי חדש באתר מופיע בתוסף בלי לשלוח גרסה לחנות
         cr = meta.get("crumbs") or []
         name = cr[-1][0] if cr else re.split(r"\s[–—|-]\s|:\s", meta["title"])[0].strip()
