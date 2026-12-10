@@ -1,7 +1,7 @@
 // service worker של תת-אתר בהכלים של גילעד רחמים (נוצר ע"י build.py, לא לערוך את העותק בתיקיית האתר).
 // דפים: קודם רשת, ואם אין אינטרנט – מהשמור. קבצים קבועים (css/js/גופנים): קודם שמור.
 // בקשות לשרתים אחרים (התמלול, גוגל) לא נוגעים בהן.
-var CACHE = 'nefesh-202612101208';
+var CACHE = 'nefesh-202612101255';
 var PRECACHE = ["/nefesh/hayom/", "/nefesh/hetkef-charada/", "/nefesh/", "/nefesh/koach/", "/nefesh/michtav/", "/nefesh/mishpacha/", "/nefesh/neshima/", "/nefesh/raash-lavan/", "/nefesh/rega/", "/nefesh/tmicha/", "/nefesh/yoman/", "/assets/site.css?v=5dec4452", "/assets/kelim.css?v=b3b10680", "/assets/kelim.js?v=a4f571d5", "/assets/hakraa-daf.js?v=d0d9063c", "/assets/track.js?v=a3522f84", "/assets/discover.js?v=2f413188", "/assets/discover2.js?v=754fd1cb", "/assets/helper.js?v=d963b971", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-nefesh-192.png", "/assets/nefesh.css?v=95ecbd05", "/assets/nefesh.js?v=ebc8b458", "/assets/rega-core.js?v=432ea686", "/assets/rega-core.css?v=e0034542", "/assets/neshima.js?v=7442202d", "/assets/hetkef.js?v=88d9d984", "/assets/raash.js?v=08b4e26a"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }).catch(function () {}).then(function () { return self.skipWaiting(); }));
@@ -79,13 +79,22 @@ self.addEventListener('push', function (e) {
   var page = '/kelim/machshev/chadashot/';
   e.waitUntil(fetch('https://kelim-news.gilad4049.workers.dev/latest?from=push', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (ed) {
     var first = ed && ed.sections && ed.sections.main && ed.sections.main[0];
-    return self.registration.showNotification('החדשות ב-3 דקות – סיכום ' + ((ed && ed.name) || 'חדש'), {
+    var n = (ed && ed.name) || 'סיכום חדש';
+    return self.registration.showNotification('החדשות ב-3 דקות – ' + (/^(בוקר|צהריים|ערב)$/.test(n) ? 'סיכום ' + n : n), {
       body: first ? first.text : 'הסיכום החדש מחכה לך', icon: '/assets/icon-kelim-192.png', badge: '/assets/icon-kelim-192.png',
       tag: 'kelim-news', lang: 'he', dir: 'rtl', data: { url: page }
     });
   }).catch(function () {
     return self.registration.showNotification('החדשות ב-3 דקות', { body: 'הסיכום החדש מחכה לך', icon: '/assets/icon-kelim-192.png', tag: 'kelim-news', lang: 'he', dir: 'rtl', data: { url: page } });
   }));
+});
+// הדפדפן החליף את המנוי: נרשמים מחדש כדי שההתראות לא ייפסקו בשקט
+self.addEventListener('pushsubscriptionchange', function (e) {
+  var old = e.oldSubscription;
+  if (!old) return;
+  e.waitUntil(self.registration.pushManager.subscribe(old.options).then(function (s) {
+    return fetch('https://kelim-news.gilad4049.workers.dev/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: s.endpoint }) });
+  }).catch(function () {}));
 });
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
