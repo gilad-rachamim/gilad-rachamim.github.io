@@ -135,6 +135,20 @@
   <h2 id="tlp-go">מתחילים?</h2>
   <div class="actions" style="justify-content:center"><a class="btn btn-gold" href="https://t.me/GiladTimlulBot?start=site_shiur" target="_blank" rel="noopener" data-bot="tamlul" data-mv="tamlul_shiur_bot">🤖 לפתוח את הבוט בטלגרם</a><a class="btn btn-line" href="/kelim/tamlul/" data-mv="tamlul_shiur_tool">🎙 לתמלל עכשיו באתר</a><a class="btn btn-line" href="#" data-share-tool="wa" data-text="תמלול שיעורים והרצאות בחינם, גם הקלטה של כמה שעות. שולחים הקלטה ומקבלים אותה כתובה:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לחבר שצריך את זה</a></div>
 </section>
+
+<!-- מצב נקי למי שהגיע מפורום תורני (10.12.2026): אישור ההנהלה מותנה בבלי פרסומות ובלי כוונת רווח -->
+<script>
+(function () {
+  var on = /[?&]utm_source=toraforum(&|$)/.test(location.search);
+  try { if (on) sessionStorage.setItem('hk-naki', '1'); else on = sessionStorage.getItem('hk-naki') === '1'; } catch (e) {}
+  if (!on) return;
+  var s = document.createElement('style');
+  s.textContent = '.kurs-band,.founder-band,.newsbar,[data-kurs],[data-donate],[data-ft="cta_kurs"],[data-ft="p_shutafim"],[data-ft^="p_kurs"],#tl-limit .tl-acts a:not([data-unlimited]){display:none!important}';
+  document.head.appendChild(s);
+  var p = document.querySelector('#tl-limit .note');
+  if (p) p.textContent = 'התמלול בחינם ובלי הגבלה. לחצו להמשיך ותמללו כמה שצריך.';
+})();
+</script>
 <section class="k-sec no-al"><p>אחרי שהשיעור מוקלד אפשר להכין ממנו <a href="/kelim/tochen/hakraa/sfarim-muklatim/">ספר מוקלט</a> ולחזור עליו בדרך.</p></section>
 <section class="k-sec al-more no-print"><p>אולי יעזרו לכם גם: <a class="al" data-al="2" href="/kelim/android/">מקליט שיחות</a> · <a class="al" data-al="2" href="/kelim/tamlul/nahalat-avot/">תמלול שיעורי תורה</a></p></section>
 
