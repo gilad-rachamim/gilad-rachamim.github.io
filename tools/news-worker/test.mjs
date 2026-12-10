@@ -9,20 +9,24 @@ assert.equal(holyNow(new Date('2026-11-14T12:00:00Z')), true, 'שבת בצהרי
 assert.equal(holyNow(new Date('2026-11-14T18:00:00Z')), false, 'מוצ"ש 20:00 – אחרי הבדלה');
 assert.equal(holyNow(new Date('2026-11-10T05:00:00Z')), false, 'יום שלישי רגיל');
 assert.equal(holyNow(new Date('2027-04-22T06:00:00Z')), true, 'פסח 2027 – יום טוב ראשון');
-assert.equal(holyNow(new Date('2027-07-17T17:10:00Z')), true, 'שבת בקיץ 20:10 – עדיין שבת');
+assert.equal(holyNow(new Date('2027-07-17T17:00:00Z')), true, 'שבת בקיץ 20:00 – עדיין שבת');
 console.log('✓ שבת וחג');
 
 // מהדורת מוצאי שבת: חלון 35-100 דקות אחרי ההבדלה, ובכל שעון (חורף וקיץ) יש cron של דקה 45 בתוכו
 assert.ok(holyEndedAt(new Date('2026-11-14T18:00:00Z')), 'מוצ"ש – יש הבדלה');
 assert.equal(holyEndedAt(new Date('2026-11-13T10:00:00Z')), null, 'שישי – אין');
-assert.equal(shabbatDue(new Date('2026-11-14T15:45:00Z')), false, 'חורף 17:45 – מוקדם מדי (הבדלה ~17:30)');
-assert.equal(shabbatDue(new Date('2026-11-14T16:45:00Z')), true, 'חורף 18:45 – בחלון');
-assert.equal(shabbatDue(new Date('2026-11-14T18:45:00Z')), false, 'חורף 20:45 – מאוחר מדי');
-assert.equal(shabbatDue(new Date('2027-07-17T18:45:00Z')), true, 'קיץ 21:45 – בחלון');
-assert.equal(shabbatDue(new Date('2027-07-17T17:45:00Z')), false, 'קיץ 20:45 – מוקדם מדי');
-for (const [d, label] of [['2026-11-14', 'חורף'], ['2027-07-17', 'קיץ'], ['2027-01-09', 'חורף2']]) {
-  const hits = [15, 16, 17, 18, 19].filter(h => shabbatDue(new Date(`${d}T${h}:45:00Z`)));
-  assert.equal(hits.length, 1, 'בדיוק ריצה אחת במוצ"ש ' + label + ': ' + hits);
+// 12.12.2026: שקיעה בירושלים ~16:38, יציאה ~16:58
+assert.equal(holyNow(new Date('2026-12-12T14:50:00Z')), true, '16:50 – עדיין שבת');
+assert.equal(holyNow(new Date('2026-12-12T15:05:00Z')), false, '17:05 – יצאה');
+assert.equal(shabbatDue(new Date('2026-12-12T15:00:00Z')), false, '17:00 – מוקדם');
+assert.equal(shabbatDue(new Date('2026-12-12T15:05:00Z')), true, '17:05 – יוצא הסיכום');
+assert.equal(shabbatDue(new Date('2026-12-12T18:00:00Z')), false, '20:00 – כבר לא מהדורת שבת');
+assert.equal(shabbatDue(new Date('2027-07-17T17:20:00Z')), true, 'קיץ 20:20 – בחלון');
+assert.equal(shabbatDue(new Date('2026-12-11T15:05:00Z')), false, 'שישי – אין');
+for (const d of ['2026-12-12', '2027-01-09', '2027-04-10', '2027-07-17']) {
+  const hits = [];
+  for (let h = 14; h <= 19; h++) for (let m = 0; m < 60; m += 5) if (shabbatDue(new Date(`${d}T${h}:${String(m).padStart(2, '0')}:00Z`))) hits.push(h);
+  assert.ok(hits.length >= 10, 'יש ריצות במוצ"ש ' + d);
 }
 // זנב העברה וקבוצה
 const ed0 = { name: 'בוקר', date: { day: 'שני', he: 'כ״ד' }, sections: { main: [{ text: 'נקודה אחת', sources: [] }], good: [{ text: 'חדשה טובה', sources: [] }] } };
