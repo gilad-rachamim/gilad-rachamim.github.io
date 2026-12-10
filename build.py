@@ -12,7 +12,8 @@ import urllib.parse
 import html as html_lib
 
 ROOT = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol
+sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media
+media.write_js()  # לפני שמחשבים ?v= : assets/media-split.js
 SRC = ROOT / "src" / "pages"
 LAYOUT = (ROOT / "src" / "layout.html").read_text(encoding="utf-8")
 # כותרת ארוכה (29.11.2026): גוגל חותך אחרי כ-60 תווים. מעל 60 תווים הסיומת הארוכה מוחלפת ב"| הכלים",
@@ -349,6 +350,16 @@ def lazy_posters(html):
         return html
     tag = version_assets('<script src="/assets/lazy-poster.js" defer></script>')
     return "".join(parts).replace("</body>", tag + "</body>", 1)
+
+
+def media_pages(html):
+    """כתובות מדיה שהועברה -> מאגר המדיה; ודף שמוריד ממנה (או מרכיב כתובת בדפדפן) מקבל את assets/media-split.js."""
+    new = media.rewrite(html)
+    js = re.search(r'<script src="/assets/(?:sipurim|promo-video)\.js', new)
+    if not js and (new == html or not re.search(r"<a [^>]*\sdownload\b", new)):
+        return new
+    tag = version_assets('<script src="/assets/media-split.js" defer></script>')
+    return new[: js.start()] + tag + new[js.start():] if js else new.replace("</body>", tag + "</body>", 1)
 
 
 def version_assets(html):
@@ -1014,7 +1025,7 @@ NO_DEMO_VIDEO = {"/kelim/", "/kelim/apps/"}
 
 def demo_block(meta, url):
     tool = meta.get("tool", "")
-    if not tool or not (DEMO_DIR / f"{tool}.mp4").exists():
+    if not tool or not media.exists(f"/assets/demo/{tool}.mp4"):  # קיים כאן או במאגר המדיה (tools/media.py)
         return "", ""
     sp = DEMO_SPECS / f"{tool}.json"
     if not sp.exists():
@@ -1026,13 +1037,13 @@ def demo_block(meta, url):
     yt = spec.get("youtube", "")  # קישור לסרטון ביוטיוב (Shorts) – כפתור צפייה + sameAs ב-VideoObject
     v, poster = f"/assets/demo/{tool}.mp4", f"/assets/demo/{tool}.jpg"
     post, status = f"/assets/demo/{tool}-post.png", f"/assets/demo/{tool}-status.png"
-    has_fl = (DEMO_DIR / f"{tool}-post.png").exists()
+    has_fl = media.exists(post)
     share_txt = meta.get("og_title", meta["title"]).split(" | ")[0]
     fl = (f'<details class="dv-fl"><summary>📄 פרוספקט לשיתוף – תמונה אחת שמסבירה הכול</summary>'
           f'<a href="{post}" target="_blank" rel="noopener"><img src="{post}" alt="פרוספקט: {html_lib.escape(name)}" loading="lazy" width="1080" height="1350"></a>'
           f'<div class="dv-acts"><button type="button" class="btn btn-gold" data-dv-share="{post}" data-dv-kind="flyer">💌 לשלוח את הפרוספקט</button>'
           f'<a class="btn btn-line" href="{post}" download data-dv-dl="flyer">⬇️ להורדה (פוסט)</a>'
-          + (f'<a class="btn btn-line" href="{status}" download data-dv-dl="status">⬇️ להורדה (סטטוס)</a>' if (DEMO_DIR / f"{tool}-status.png").exists() else "")
+          + (f'<a class="btn btn-line" href="{status}" download data-dv-dl="status">⬇️ להורדה (סטטוס)</a>' if media.exists(status) else "")
           + '</div></details>') if has_fl else ""
     # גילעד 15.11.2026: "הכל באהבה ממיזם הכלים... מיזם חינמי כדי להנגיש... לא הכל זה כסף!!" (בכלים רגישים בלי בקשת כסף)
     soft = re.search(r"^/nefesh/|azkara|avel|shiva|levaya|kadish|rega|tmicha", url.replace(BASE, ""))
@@ -1861,6 +1872,7 @@ for path in sorted(SRC.rglob("*.html")):
     html = version_assets(html)
     if url_path not in EAGER_POSTERS:
         html = lazy_posters(html)
+    html = media_pages(html)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     if meta.get("manifest"):

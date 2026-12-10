@@ -4,6 +4,7 @@
   var box = document.getElementById('sy-list');
   if (!box || !window.SIPUR_LIB) return;
   var VID = '/kodesh/sipurim/vid/';
+  var media = window.mediaUrl || function (p) { return p; };  // סרטון שעבר למאגר המדיה (assets/media-split.js)
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function used(how, extra) {
     if (!window.toolUsed) return;
@@ -18,10 +19,10 @@
     sec.appendChild(el('p', 'sy-about', s.about + ' · ' + s.chapters.length + ' פרקים'));
     var eps = el('div', 'sy-eps');
     s.chapters.forEach(function (text, i) {
-      var src = VID + s.id + '-' + (i + 1) + '.mp4', ep = el('div', 'sy-ep');
+      var src = media(VID + s.id + '-' + (i + 1) + '.mp4'), ep = el('div', 'sy-ep');
       ep.appendChild(el('b', null, 'פרק ' + (i + 1) + ' מתוך ' + s.chapters.length));
       var v = el('video'); v.controls = true; v.preload = 'none'; v.playsInline = true;
-      v.setAttribute('data-poster', VID + s.id + '-' + (i + 1) + '.jpg'); v.src = src;
+      v.setAttribute('data-poster', media(VID + s.id + '-' + (i + 1) + '.jpg')); v.src = src;
       v.addEventListener('play', function once() { v.removeEventListener('play', once); used('play', { story: s.id, chapter: i + 1 }); });
       ep.appendChild(v);
       var row = el('div', 'share-row');

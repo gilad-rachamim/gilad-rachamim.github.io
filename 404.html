@@ -78,6 +78,13 @@
 <div id="hk-search" class="no-print"></div>
 
 <main id="main">
+<script>/* קישור ישן לסרטון או לתמונה שעברו למאגר המדיה (tools/media.py): מעבירים לשם */
+(function(){var p=location.pathname.slice(1),r;try{r=decodeURIComponent(p)}catch(e){return}
+if(!/^(assets\/(demo|promo|sipurim|kesher-status)|kodesh\/sipurim\/vid)\/.+\.(mp4|jpg|png)$/.test(r))return;
+var kit=r.match(/^assets\/demo\/([^\/]+?)(\.mp4|\.jpg|-post\.png|-status\.png)$/);
+var get=function(u){return fetch(u,{cache:'no-cache'}).then(function(x){return x.json()})};
+Promise.all([get('/data/media-moved.json'),kit?get('/assets/demo/index.json'):null]).then(function(d){
+var k=kit?(d[1][kit[1]]||{}).m:d[0].files[r];if(k&&d[0].bases[k])location.replace(d[0].bases[k]+'/'+p+location.search)})})();</script>
 <header class="hero">
   <h1>הדף הזה לא נמצא</h1>
   <p class="sub">אולי הכתובת השתנתה, או שנפלה בה אות. הנה כמה מקומות טובים להמשיך מהם:</p>

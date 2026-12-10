@@ -322,7 +322,9 @@
   fetch('/assets/demo/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (idx) {
     var d = idx[tool]; if (!d || document.querySelector('.dv-sec')) return;
     var esc = function (s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
-    var b = '/assets/demo/' + tool, v = b + '.mp4?h=' + d.h, post = b + '-post.png?h=' + d.h, st = b + '-status.png?h=' + d.h;
+    // d.m = הערכה עברה למאגר מדיה (tools/media.py); בלי m = קובץ מקומי
+    var MB = { a: 'https://gilad-rachamim.github.io/hakelim-media', b: 'https://gilad-rachamim.github.io/hakelim-media-b' };
+    var b = (MB[d.m] || '') + '/assets/demo/' + tool, abs = (MB[d.m] ? '' : location.origin) + b, v = b + '.mp4?h=' + d.h, post = b + '-post.png?h=' + d.h, st = b + '-status.png?h=' + d.h;
     var soft = /^\/nefesh\/|azkara|avel|shiva|levaya|kadish|rega|tmicha/.test(location.pathname);
     var fl = d.post ? '<details class="dv-fl"><summary>📄 פרוספקט לשיתוף – תמונה אחת שמסבירה הכול</summary>' +
       '<a href="' + post + '" target="_blank" rel="noopener"><img src="' + post + '" alt="פרוספקט: ' + esc(d.name) + '" loading="lazy" width="1080" height="1350"></a>' +
@@ -357,10 +359,11 @@
     window.DV_SHARE = { tool: tool, text: document.title.split(' | ')[0], url: location.origin + location.pathname };
     var ld = document.createElement('script'); ld.type = 'application/ld+json';
     ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'VideoObject', name: d.name, description: d.desc || d.name,
-      thumbnailUrl: [location.origin + b + '.jpg'], contentUrl: location.origin + b + '.mp4', uploadDate: '2026-11-15T12:00:00+02:00',
+      thumbnailUrl: [abs + '.jpg'], contentUrl: abs + '.mp4', uploadDate: '2026-11-15T12:00:00+02:00',
       duration: 'PT' + (d.dur || 30) + 'S', inLanguage: 'he', publisher: { '@type': 'Person', name: 'גילעד רחמים', url: location.origin + '/kelim/' } });
     document.head.appendChild(ld);
     var s = document.createElement('script'); s.src = '/assets/demo-share.js'; s.defer = true; document.head.appendChild(s);
+    if (MB[d.m]) { var md = document.createElement('script'); md.src = '/assets/media-split.js'; document.head.appendChild(md); }
   }).catch(function () {});
 
   // ---------- שכלולים (2.12.2026): מועדפים, "המשך מאיפה שהפסקת", תפריט נגישות, QR והדפסה ----------

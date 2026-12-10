@@ -141,6 +141,18 @@ def spec_hash(spec_path):
     return hsh.hexdigest()[:12]
 
 
+def keep_moved(out_dir, sid, new):
+    """ערכה שעברה למאגר המדיה (שדה m, tools/media.py): רינדור חלקי לא מאבד את הסימון ואת הפרוספקט."""
+    ip = out_dir / "index.json"
+    old = (json.loads(ip.read_text(encoding="utf-8")) if ip.exists() else {}).get(sid, {})
+    if old.get("m"):
+        new["post"] = new.get("post") or old.get("post", False)
+        new["status"] = new.get("status") or old.get("status", False)
+        if not (out_dir / f"{sid}.mp4").exists():
+            new["m"] = old["m"]
+    return new
+
+
 def update_index(out_dir, spec, h, total):
     """assets/demo/index.json: מה יש לכל כלי. kelim.js קורא אותו ומכניס את הסרטון לדף גם בלי בנייה מחדש."""
     ip = out_dir / INDEX_NAME
@@ -149,6 +161,7 @@ def update_index(out_dir, spec, h, total):
     idx[sid] = {"h": h, "name": spec.get("name", "ככה זה עובד"), "desc": spec.get("description", ""),
                 "dur": round(total or idx.get(sid, {}).get("dur", 40)),
                 "post": (out_dir / f"{sid}-post.png").exists(), "status": (out_dir / f"{sid}-status.png").exists()}
+    keep_moved(out_dir, sid, idx[sid])
     ip.write_text(json.dumps(dict(sorted(idx.items())), ensure_ascii=False, indent=0), encoding="utf-8")
 
 
@@ -157,7 +170,8 @@ def reindex(out_dir):
     ip = out_dir / "index.json"
     idx = json.loads(ip.read_text(encoding="utf-8")) if ip.exists() else {}
     for part in out_dir.glob("index-*.json"):
-        idx.update(json.loads(part.read_text(encoding="utf-8")))
+        for sid, entry in json.loads(part.read_text(encoding="utf-8")).items():
+            idx[sid] = keep_moved(out_dir, sid, entry)
         part.unlink()
     for mp4 in out_dir.glob("*.mp4"):
         sid = mp4.stem
@@ -244,7 +258,8 @@ def main():
         if a.only == "flyer":  # פרוספקט בלבד: הסרטון נשאר, וה-hash מתעדכן כדי שלא ירונדר שוב סתם
             todo.append((p, spec, h))
             continue
-        if a.changed and idx.get(spec["id"], {}).get("h") == h and (out_dir / f"{spec['id']}.mp4").exists():
+        old = idx.get(spec["id"], {})
+        if a.changed and old.get("h") == h and (old.get("m") or (out_dir / f"{spec['id']}.mp4").exists()):
             continue
         todo.append((p, spec, h))
     print(f"to render: {len(todo)} of {len(paths)}", flush=True)
