@@ -218,14 +218,14 @@
   chrome.storage.local.get(['uses', 'installedAt', 'rateDone', 'rateLater']).then(function (o) {
     var uses = (+o.uses || 0) + 1, inst = o.installedAt || Date.now();
     chrome.storage.local.set({ uses: uses, installedAt: inst });
-    if (!o.rateDone && uses >= 8 && Date.now() - inst > 3 * 864e5 && !(o.rateLater > Date.now())) $('rate').hidden = false;
+    if (!o.rateDone && uses >= 3 && Date.now() - inst > 3 * 864e5 && !(o.rateLater > Date.now())) $('rate').hidden = false;
   });
   $('rate-go').addEventListener('click', function () { chrome.storage.local.set({ rateDone: true }); chrome.tabs.create({ url: STORE + '/reviews?utm_source=tosaf_rate' }); window.close(); });
   $('rate-note').addEventListener('click', function () { chrome.storage.local.set({ rateLater: Date.now() + 30 * 864e5 }); chrome.tabs.create({ url: 'https://hakelim.com/kelim/bakasha/?utm_source=tosaf_rate' }); window.close(); });
   $('rate-later').addEventListener('click', function () { chrome.storage.local.set({ rateLater: Date.now() + 14 * 864e5 }); $('rate').hidden = true; });
   $('share-btn').addEventListener('click', function (e) {
     e.preventDefault();
-    chrome.tabs.create({ url: 'https://wa.me/?text=' + encodeURIComponent('מצאתי תוסף חינמי לכרום בעברית (מיזם חסד, בלי פרסומות): מתרגם אתרים בלי לשבור אותם, מסדר כרטיסיות, מפנה מקום בגוגל, פתקים ועוד, ובלי לאסוף מידע 👇\n' + STORE + '?utm_source=share_popup') });
+    chrome.tabs.create({ url: 'https://wa.me/?text=' + encodeURIComponent('מצאתי תוסף חינמי לכרום בעברית (מיזם חסד, בלי פרסומות): חתימה על PDF ישר מג׳ימייל, תיקון טקסט שהוקלד באנגלית, לוח עברי ביומן, כרטיסיות ותרגום 👇\n' + STORE + '?utm_source=share_popup') });
     window.close();
   });
 
