@@ -200,8 +200,8 @@ d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[d
 function start(){if(v!=='yes'&&v!=='no'&&!gpc)show()}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start()})(window,document)</script>
 """.replace("__GA__", GA_ID).replace("__MODE__", CONSENT_MODE)
-# דפים רגישים בלי פיקסל – כבוי עד החלטה
-SENSITIVE_NO_PIXEL = False
+# דפים רגישים בלי פיקסל – אושר על ידי גילעד 11.12.2026
+SENSITIVE_NO_PIXEL = True
 SENSITIVE_PATHS = ("/kelim/shiduchim/", "/kelim/tipul-post-trauma", "/kelim/briut/tik-refui", "/kelim/briut/sikum-meida-refui")
 def pixel_for(meta, url_path):
     if SENSITIVE_NO_PIXEL and url_path.startswith(SENSITIVE_PATHS):
