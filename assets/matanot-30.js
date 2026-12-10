@@ -66,7 +66,7 @@
       try { localStorage.setItem('m30_done', '1'); } catch (x) {}
       // מילוי מראש של המייל בטופס רשימת הפתיחה של קשר לחיים (נשאר במכשיר בלבד, לא בכתובת)
       try { if (mail) localStorage.setItem('sh-prefill', mail); } catch (x) {}
-      lsSet('m30-name', name);
+      lsSet('m30-name', name); if (mail) { $('m30-mail').value = mail; $('m30-mailv').textContent = mail; mailField(false); }
       showGift(true);
     };
     fetch(ENDPOINT, { method: 'POST', body: fd, mode: 'no-cors', keepalive: true }).then(done, function () {
