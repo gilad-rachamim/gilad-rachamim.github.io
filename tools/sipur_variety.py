@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = ["vayigash", "vayechi", "shemot", "vaera", "bo", "beshalach", "yitro", "mishpatim",
+ORDER = ["miketz", "vayigash", "vayechi", "shemot", "vaera", "bo", "beshalach", "yitro", "mishpatim",
          "terumah", "tetzaveh", "ki-tisa", "vayakhel", "pekudei"]
 FORMS = {"שאלה של ילד", "חפץ אחד", "רגע אחד לאט", "דמות צדדית", "חידה", "פזמון חוזר", "מהיום אל אז",
          "שני חלונות", "אילו עמדת שם", "ספירה", "ויכוח ליד השולחן"}
