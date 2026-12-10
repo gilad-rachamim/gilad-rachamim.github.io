@@ -139,7 +139,13 @@ def sipurim(name):
     meta = json.loads((ROOT / "data" / "sipurim" / "parasha-meta.json").read_text(encoding="utf-8"))
     key = next((k for k, v in meta.items() if v["name"] == name), "")
     if not (key and (ROOT / "assets" / "sipurim" / f"sipur-{key}-hakelim.mp4").exists()):
-        return ""
+        return """
+<section class="pr-card" aria-labelledby="sp-h">
+<h2 id="sp-h">📖 ולילדים לפני השינה</h2>
+<p>סיפור קצר לכל לילה לפי פרשת השבוע, עם שאלה לשיחה. בחינם.</p>
+<a class="mt-btn mt-green" data-ev="sipurim_toda" href="/kodesh/sipurim/laila/?utm_source=parasha&utm_medium=toda&utm_campaign=sipurim">לסיפור של הלילה</a>
+</section>
+"""
     return f"""
 <section class="pr-card" aria-labelledby="sp-h">
 <h2 id="sp-h">🕯️ וגם לילדים: 7 סיפורים על פרשת {e(name)} + סרטון מצויר</h2>
