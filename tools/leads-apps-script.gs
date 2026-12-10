@@ -1562,7 +1562,7 @@ function sendParashaGift_(name, email, token, consent) {
   var inner = parashaDedication_(kit) + gHello(name) + ',' + BR + 'תודה שנרשמתם, איזה כיף שאתם כאן.' + BR;
   if (kit) {
     inner += 'ערכת שולחן השבת לפרשת ' + kit.name + ' (שבת ' + parashaDay_(kit) + ') מוכנה: 10 דברי תורה של דקה, חידון לילדים ושאלה שפותחת שיחה.<br>' + parashaButton_(kit) +
-      '<b>טיפ:</b> הדפיסו עוד הערב והניחו ליד הנרות, כדי שלא תשכחו.' + BR + parashaMekarev_(kit) + (yes ? 'בשבועות הבאים אשלח לכם ביום חמישי את הערכה לפרשת אותו שבוע. אפשר להפסיק בכל רגע.' + BR : '');
+      '<b>טיפ:</b> הדפיסו עוד הערב והניחו ליד הנרות, כדי שלא תשכחו.' + BR + (kit.date === '2026-12-12' ? SIPURIM_MIKETZ + '<br>' + sipurimMiketzButton_() + BR : '') + parashaMekarev_(kit) + (yes ? 'בשבועות הבאים אשלח לכם ביום חמישי את הערכה לפרשת אותו שבוע. אפשר להפסיק בכל רגע.' + BR : '');
   } else {
     inner += 'הערכה לשבת הקרובה עוד לא מוכנה, ולכן היא לא מצורפת כאן.' + (yes ? ' הערכה הבאה תגיע אליכם ביום חמישי, כשתהיה מוכנה.' : '') + BR;
   }
@@ -1593,7 +1593,7 @@ function parashaMail_(name, kit) {
 // משלוח חד-פעמי (3.12.2026): ערכת dateStr לכל נרשמי הפרשה עם הסכמה, גם למי שכבר מסומן לשבוע מאוחר יותר.
 // לא משנה 'שלב בסדרה' (כדי שהמשלוח השבועי ימשיך כרגיל). נעילה לכל כתובת+תאריך ב-ScriptProperties נגד כפילות.
 // מריצים מהעורך: parashaOnceVayeshevDry (ספירה בלבד) ואז parashaOnceVayeshev.
-function parashaSendOnce_(dateStr, dryRun) {
+function parashaSendOnce_(dateStr, dryRun, build, tag) {
   dryRun = dryRun !== false;
   var kit = PARASHA_KITS.filter(function (k) { return k.date === dateStr; })[0];
   if (!kit) { log('parashaSendOnce: אין ערכה ל-' + dateStr); return []; }
@@ -1606,13 +1606,13 @@ function parashaSendOnce_(dateStr, dryRun) {
     if (!isParasha_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !em || r[C['סטטוס']] === 'לא רלוונטי') continue;
     if (blocked[em] || seen[em] || String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
     seen[em] = 1;
-    var lock = 'parasha-once:' + dateStr + ':' + em;
+    var lock = 'parasha-once:' + (tag || dateStr) + ':' + em;
     if (props.getProperty(lock)) { locked++; continue; }
     if (dryRun) { sent.push(i + 1); continue; }
     if (!takeSeries_()) { log('parashaSendOnce: נעצר (מכסה או זמן), נשלחו ' + sent.length); break; }
     try {
-      var m = parashaMail_(r[C['שם']], kit);
-      parashaSend_(raw, m[0], m[1], unsubLink(r[C['טוקן']]), !!answered && !answered[em]);
+      var m = (build || parashaMail_)(r[C['שם']], kit);
+      parashaSend_(raw, m[0], m[1], unsubLink(r[C['טוקן']]), !build && !!answered && !answered[em]);
       props.setProperty(lock, new Date().toISOString());
       sent.push(i + 1);
     } catch (err) { log('parashaSendOnce, שורה ' + (i + 1) + ': ' + err); }
@@ -1624,6 +1624,34 @@ function parashaOnceVayeshevDry() { return parashaSendOnce_('2026-12-05', true);
 function parashaOnceVayeshev() {
   if (Date.now() > Date.parse('2026-12-04T13:00:00+02:00')) { log('parashaOnceVayeshev: עבר שישי 13:00 – לא שולחים'); return []; }
   return parashaSendOnce_('2026-12-05', false);
+}
+// משלוח חד-פעמי (10.12.2026): 7 סיפורים לפרשת מקץ לכל נרשמי הפרשה עם הסכמה. עד שישי 11.12 ב-16:00.
+// מריצים מהעורך: sipurimMiketzTest (רק לגילעד), sipurimMiketzCount (ספירה), ואז sipurimMiketzSend.
+var SIPURIM_MIKETZ = 'הכנתי לילדים 7 סיפורים קצרים על פרשת מקץ, לליל שישי, לשולחן השבת ולהמשך חנוכה. יש גם סרטון מצויר שאפשר לשלוח לחברים. בחינם, בלי הרשמה ובלי פרסומות.';
+function sipurimMiketzButton_() {
+  return gBtn(CFG.SITE + '/kodesh/sipurim/parasha/miketz/?utm_source=email&utm_medium=nurture&utm_campaign=miketz', 'לסיפורים של פרשת מקץ');
+}
+function sipurimMiketzMail_(name) {
+  var BR = '<br><br>';
+  return ['7 סיפורים לילדים לשבת מקץ 🕯️', gHello(name) + ',' + BR + 'שבת חנוכה בפתח. ' + SIPURIM_MIKETZ + '<br>' + sipurimMiketzButton_() + BR + 'שבת שלום וחנוכה שמח,<br>גילעד'];
+}
+function sipurimMiketzTest() {
+  var m = sipurimMiketzMail_('גילעד');
+  parashaSend_(CFG.OWNER_EMAIL, m[0], m[1], unsubLink('test'), false);
+  log('sipurimMiketzTest: נשלח לגילעד בלבד');
+}
+function sipurimMiketzCount() {
+  var n = parashaSendOnce_('2026-12-12', true, sipurimMiketzMail_, 'sipurim-miketz').length;
+  startBudget_();
+  log('sipurimMiketzCount: ממתינים ' + n + ', מכסה פנויה (SERIES_LEFT) ' + SERIES_LEFT);
+  return n;
+}
+function sipurimMiketzSend() {
+  if (Date.now() > Date.parse('2026-12-11T16:00:00+02:00')) { log('sipurimMiketzSend: עבר שישי 16:00 – לא שולחים'); return []; }
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) { log('sipurimMiketzSend: ריצה אחרת פעילה, יוצא'); return []; }
+  try { return parashaSendOnce_('2026-12-12', false, sipurimMiketzMail_, 'sipurim-miketz'); }
+  finally { lock.releaseLock(); }
 }
 // "איך היה?": פעם אחת לכל כתובת, ביום ראשון שאחרי שבת שבה כבר הייתה לה ערכה, ולפחות יומיים מההרשמה
 function parashaFeedback_(dryRun) {
