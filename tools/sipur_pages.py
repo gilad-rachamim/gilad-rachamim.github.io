@@ -222,6 +222,7 @@ def parasha_page(key, stories, pmeta, keys):
                  "פרשת %s (%s) בשבעה סיפורים קצרים להקראה לפני השינה. בחינם, בלי הרשמה ובלי פרסומות." % (p["name"], p["range"]))
             + video
             + '<div class="tool">' + links(items, "st-list st-week") + erka + '</div>'
+            + ('<!--demo-->' if video else '')
             + '<section class="k-sec seo-txt"><h2>פרשת %s בקצרה לילדים</h2>%s'
               % (p["name"], "".join("<p>%s</p>" % esc(t) for t in p["intro"]))
             + '<h2>שאלות לילדים על פרשת %s</h2><ul>%s</ul>' % (p["name"], qs)
