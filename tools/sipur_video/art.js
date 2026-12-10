@@ -314,8 +314,8 @@
     P(c, `M${-w / 2} ${y} L${w / 2} ${y} L${w / 2 + 34} ${y + 150} Q${w / 4} ${y + 186} 0 ${y + 152} Q${-w / 4} ${y + 188} ${-w / 2 - 34} ${y + 150} Z`, '#fdf9f0');
     for (let i = -4; i <= 4; i++) line(c, [i * w / 10, y + 26, i * w / 10 + 8, y + 90, i * w / 10 - 4, y + 150], '#e8ddc8', 6);
     rr(c, -w / 2 - 6, y - 12, w + 12, 26, 12, '#ffffff'); line(c, [-w / 2, y + 22, w / 2, y + 22], '#d9a21b', 7);
-    candle(c, -w * 0.33, y - 4, 0.92, t, 0); candle(c, -w * 0.33 + 78, y - 4, 0.92, t, 2.1);
-    challah(c, w * 0.04, y - 2, 1.06); cup(c, w * 0.26, y - 4, 1);
+    if (!o.plain) { candle(c, -w * 0.47, y - 4, 0.92, t, 0); candle(c, -w * 0.47 + 70, y - 4, 0.92, t, 2.1);
+    challah(c, w * 0.04, y - 2, 1.06); cup(c, w * 0.45, y - 4, 1); }
     [-w * 0.15, w * 0.38].forEach(x => { ell(c, x, y - 4, 58, 12, '#dfe6ee'); ell(c, x, y - 6, 38, 7, '#f6f8fb'); });
     c.restore();
   }
