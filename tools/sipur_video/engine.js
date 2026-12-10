@@ -34,7 +34,11 @@
   function door(c, o) {
     c.save(); c.translate(o.x || 0, o.y || 0);
     A.rr(c, -190, -660, 380, 660, 24, '#6b4122'); A.rr(c, -160, -630, 320, 630, 14, '#1d2a52');
-    for (let i = 0; i < 9; i++) A.ell(c, -130 + (i * 97) % 270, -600 + (i * 61) % 230, 5, 5, '#fff3b0');
+    if (o.day) { // אור יום בפתח: שמיים, שמש ודשא
+      c.fillStyle = A.lin(c, 0, -630, 0, 0, A.DAYSKY); c.fillRect(-160, -620, 320, 620);
+      A.glow(c, -70, -520, 150, 'rgba(255,220,110,.85)'); A.ell(c, -70, -520, 46, 46, '#ffd23f');
+      c.fillStyle = '#8fbf52'; c.fillRect(-160, -90, 320, 90);
+    } else for (let i = 0; i < 9; i++) A.ell(c, -130 + (i * 97) % 270, -600 + (i * 61) % 230, 5, 5, '#fff3b0');
     A.P(c, 'M160 -630 L262 -596 L262 22 L160 0 Z', '#a8692f'); A.ell(c, 244, -300, 11, 11, '#f1c232');
     c.restore();
   }
@@ -204,7 +208,7 @@
       block(c, 'עוד סיפור לשבת', W / 2, V ? 600 : 260, V ? 150 : 160, W * 0.92, '#ffe600');
       block(c, 'להורים: המקורות ועוד סיפורים באתר', W / 2, V ? 1000 : 560, V ? 90 : 76, W * 0.9, '#ffffff');
       c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(W / 2 - 440, V ? 1300 : 720, 880, 170, 85); c.fill();
-      c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(110, 900); c.fillStyle = '#3a1768'; c.fillText('hakelim.com', W / 2, (V ? 1300 : 720) + 90); c.restore();
+      c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(110, 900); c.fillStyle = '#3a1768'; if (o.more_url) c.font = FONT(64, 900); c.fillText(o.more_url || 'hakelim.com', W / 2, (V ? 1300 : 720) + 90); c.restore();
       return;
     }
     block(c, o.q, W / 2, V ? 560 : 300, V ? 108 : 100, W * 0.88, '#ffffff');

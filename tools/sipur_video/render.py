@@ -124,6 +124,7 @@ def build(story, sc, vertical):
         end = {'t0': end0, 'q': story['question'], 'sub': sc.get('end_sub', 'שבת שלום'), 'sub_at': sub_at, 'more_at': more_at}
     total = t
     end['url'] = sc.get('end_url')
+    end['more_url'] = sc.get('more_url')
 
     # שוטים לפי עוגני טקסט; שוט ארוך מ-7 שניות נחתך לזוויות
     starts = []

@@ -196,10 +196,11 @@ def video_block(key, name):
     mp4 = "/assets/sipurim/sipur-%s-hakelim.mp4" % key
     if not (ROOT / mp4.lstrip("/")).exists():
         return ""
+    mp4 += "?v=2"  # הקובץ הוחלף באותו שם: לעקוף מטמון
     page = "%s%sparasha/%s/" % (BASE, URL, key)
     text = "סרטון מצויר לילדים על פרשת %s, ועוד 6 סיפורים בחינם: %s?utm_source=share&utm_medium=whatsapp&utm_campaign=%s" % (name, page, key)
     return ('<div class="tool st-video" data-video="%s"><h2>סרטון לילדים על פרשת %s</h2>'
-            '<video controls playsinline preload="none" width="1280" height="720" poster="/assets/sipurim/sipur-%s.jpg" '
+            '<video controls playsinline preload="none" width="1280" height="720" poster="/assets/sipurim/sipur-%s.jpg?v=2" '
             'aria-label="סרטון מצויר לילדים על פרשת %s, עם כתוביות"><source src="%s" type="video/mp4"></video>'
             '<p class="st-vbtn"><a class="btn btn-gold" data-send="%s" href="https://wa.me/?text=%s">לשלוח את הסרטון בווטסאפ</a>'
             '<a class="btn btn-line" href="%s" download="sipur-%s-hakelim.mp4">להוריד לטלפון</a></p>'
