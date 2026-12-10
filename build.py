@@ -1175,6 +1175,24 @@ def video_data(v):
         d["hasPart"] = [{"@type": "Clip", "name": n, "startOffset": s, "endOffset": end, "url": f"{watch}&t={s}s"} for (s, n), end in zip(ch, ends)]
     return d
 
+# דפי צפייה (10.12.2026, פיילוט): src/pages/kelim/madrichim/<slug>/ עם <!--watch:ID-->. גוגל מכניס סרטון לאינדקס רק בדף שהסרטון
+# הוא עיקרו, ולכן ה-VideoObject ומפת הווידאו של הסרטון עוברים לדף הצפייה; בדף הכלי נשארים הנגן והתמלול, ונוסף קישור.
+WATCH = {m[1]: f"/kelim/madrichim/{p.parent.name}/" for p in sorted((SRC / "kelim" / "madrichim").glob("*/index.html"))
+         if (m := re.search(r"<!--watch:([\w-]{11})-->", p.read_text(encoding="utf-8")))}
+
+def watch_block(content):
+    m = re.search(r"<!--watch:([\w-]{11})-->", content)
+    if not m:
+        return content, "", ""
+    v = next(x for x in VIDEOS if x["id"] == m[1])
+    e = html_lib.escape
+    blk = (f'<section class="k-sec yte-sec yte-watch" aria-label="הסרטון"><div class="yte" data-id="{v["id"]}" data-title="{e(v["title"])}">'
+           f'<iframe src="https://www.youtube-nocookie.com/embed/{v["id"]}?rel=0&amp;hl=he" title="{e(v["title"])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+           f'<p class="yte-cta"><a class="btn btn-gold" href="{v["pages"][0]}" data-watch-cta>לפתוח את הכלי ולנסות בעצמכם ←</a></p>'
+           f'<h2>פרקים בסרטון ({mdr_time(v["duration"])} דקות)</h2>{video_text({**v, "transcript": []})}'
+           '<p class="yte-more"><a href="/kelim/madrichim/">לכל מדריכי הווידאו</a></p></section>')
+    return content.replace(m[0], blk, 1), ld_script(video_data(v)), YTE_ASSETS
+
 def ld_script(d):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **d}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
@@ -1232,7 +1250,7 @@ def video_block(meta, url, content, shown):
         if fresh:
             main = vids[0]
             body = f'<h2 id="yv-h">🎬 {e(main["title"])}</h2><article class="yte-item" id="v-{main["id"]}">{video_player(main)}{video_text(main)}</article>'
-            ld = ld_script(video_data(main))
+            ld = "" if main["id"] in WATCH else ld_script(video_data(main))
         elif "yte-tr" not in content:  # הנגן כבר בדף: רק תמלול (ופרקים כשאין מדריך מעוצב שמציג אותם)
             txt = video_text(main, chips=f'data-mdr-id="{main["id"]}"' not in content)
             if txt:
@@ -1241,6 +1259,7 @@ def video_block(meta, url, content, shown):
         if others:
             body += ("" if body else '<h2 id="yv-h">🎬 עוד סרטונים בנושא</h2>') + '<div class="yte-row">' + "".join(
                 f'<figure id="v-{v["id"]}">{video_player(v, small=True)}<figcaption>{e(v["title"])}</figcaption></figure>' for v in others) + "</div>"
+        body += "".join(f'<p class="yte-more"><a href="{WATCH[v["id"]]}">🎬 לצפייה במדריך הווידאו המלא</a></p>' for v in vids if v["id"] in WATCH)
         if body and not path.startswith("/matana/"):  # דף מתנה: בלי קישורים החוצה מהטופס
             body += video_nav(main, path)
     if not body:
@@ -1328,6 +1347,7 @@ def madrich_hub(content):
             target = v["pages"][0] + ("#madrich" if v["id"] in guided else f'#v-{v["id"]}')
             if v["id"] in ("GUSwhYtTUSQ", "noNvRiM8MFk", "d2bkUdY48pE"):  # בלוק ידני בדף, בלי עוגן
                 target = v["pages"][0]
+            target = WATCH.get(v["id"], target)
             n += 1
             cards += (f'<li><a class="mdr-card" href="{target}"><span class="mdr-card-img"><img src="{yt_thumb(v["id"], "mqdefault")}" alt="תמונה מתוך הסרטון: {e(v["title"])}" width="320" height="180" loading="{"eager" if n < 3 else "lazy"}" decoding="async">'
                       f'<span class="mdr-dur">{mdr_time(v["duration"])}</span></span><b>{e(v["title"])}</b><span class="mdr-card-more">לצפייה ולכלי ←</span></a></li>')
@@ -1370,7 +1390,7 @@ def build_catalog():
         if not _m:
             continue
         _meta = json.loads(_m.group(1))
-        if not in_sitemap(_meta) or _meta.get("no_mapa"):
+        if not in_sitemap(_meta) or _meta.get("no_mapa") or _meta.get("watch"):
             continue
         rel = _p.relative_to(SRC).as_posix()
         u = "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
@@ -1734,6 +1754,7 @@ for path in sorted(SRC.rglob("*.html")):
     mdr_blk, mdr_ld, mdr_head = madrich_block(meta, url) if site else ("", "", "")
     content = insert_madrich(content, mdr_blk)
     content, mdr_list = madrich_hub(content)
+    content, watch_ld, watch_head = watch_block(content)
     content, yv_ld, yv_head = (video_block(meta, url, content, [MADRICHIM[meta["tool"]]["youtube"]] if mdr_blk else []) if site or "<!--video-->" in content
                                 else (content.replace("<!--video-->", ""), "", ""))
     content += "" if meta.get("guest") else tik_line(url) + related_block(meta, url)
@@ -1769,7 +1790,7 @@ for path in sorted(SRC.rglob("*.html")):
         "og_title": og_t,
         "og_image": og_versioned(meta.get("og_image", og_default)),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else '<meta name="robots" content="max-image-preview:large">',
-        "head": meta.get("head_pre", "") + APP_GUARD + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
+        "head": meta.get("head_pre", "") + APP_GUARD + ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + watch_head + watch_ld + mdr_head + mdr_ld + mdr_list + hreflang(meta),
         "body_class": (meta.get("body_class", "") + (" is-hub" if seo_is_hub(url_path) else "")).strip(),
         "sprite": SPRITE,
         "wa": WA,
@@ -1850,7 +1871,7 @@ for path in sorted(SRC.rglob("*.html")):
         _sw = (ROOT / meta["sw_src"]).read_text(encoding="utf-8")
         _sw = _sw.replace("__CACHE__", url_path.strip("/").replace("/", "-") + "-" + datetime.datetime.now().strftime("%Y%m%d%H%M"))
         (out.parent / "sw.js").write_text(_sw, encoding="utf-8")
-    if site and not meta.get("noindex") and not meta.get("no_precache") and not meta.get("lang") and not re.search(r"/(pratiut|negishut|tosaf)/$", url_path):
+    if site and not meta.get("noindex") and not meta.get("no_precache") and not meta.get("watch") and not meta.get("lang") and not re.search(r"/(pratiut|negishut|tosaf)/$", url_path):
         # רשימת הכלים לתוסף הכרום (kelim/tools.json): כלי חדש באתר מופיע בתוסף בלי לשלוח גרסה לחנות
         cr = meta.get("crumbs") or []
         name = cr[-1][0] if cr else re.split(r"\s[–—|-]\s|:\s", meta["title"])[0].strip()
@@ -1934,8 +1955,10 @@ sm.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 # מפת וידאו: רק דפים שבמפת האתר (בלי noindex), לכל דף הסרטונים שמוטמעים בו
 _vsm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">']
+_watch_vids = {pg: [v for v in VIDEOS if v["id"] == i] for i, pg in WATCH.items()}
 for url, pr, path in pages:
-    _vids = VIDEOS_BY_PAGE.get(url.replace(BASE, ""))
+    _u = url.replace(BASE, "")
+    _vids = _watch_vids.get(_u) or [v for v in VIDEOS_BY_PAGE.get(_u, []) if v["id"] not in WATCH]
     if not _vids:
         continue
     _vsm.append(f"  <url><loc>{url}</loc>" + "".join(
