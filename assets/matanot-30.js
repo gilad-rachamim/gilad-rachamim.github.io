@@ -76,11 +76,11 @@
   });
 
   $('m30-print').addEventListener('click', function () { ga('print_click', { page: 'matanot_30' }); window.print(); });
-  // 4.12.2026: לחיצת ווטסאפ מעל הקפל נספרת כליד במטא, כמו בדפי /matana/ (matana.js). אחרי הטופס – Contact, כדי לא לספור פעמיים.
+  // 10.12.2026 (באישור גילעד): לחיצת ווטסאפ היא Contact ולא Lead, כדי שמטא תלמד ממי שממלא טופס
   [['m30-wa', 'after_form'], ['m30-wa2', 'above_fold']].forEach(function (p) {
     $(p[0]).addEventListener('click', function () {
       ga('wa_click', { page: 'matanot_30', where: p[1], campaign: q.get('utm_campaign') || '' });
-      fb(p[1] === 'above_fold' ? 'Lead' : 'Contact', { content_name: 'matanot_30_sheelot_wa' });
+      fb('Contact', { content_name: 'matanot_30_sheelot_wa' });
     });
   });
   // ---------- 5.12.2026: הצטרפות ל"קשר לחיים" בתוך הדף, והמתנה השנייה (מה כותבים אחרי הפגישה) ----------
