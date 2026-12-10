@@ -79,7 +79,7 @@ landing = f"""
 <div class="mt-hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <input type="email" name="email" autocomplete="email" placeholder="מייל (לכאן תגיע הערכה)" aria-label="מייל" dir="ltr" style="text-align:right" required>
 <input type="text" name="שם" autocomplete="given-name" placeholder="שם פרטי (לא חובה)" aria-label="שם פרטי, לא חובה">
-<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" data-must="כדי לקבל את הערכה צריך לסמן את התיבה"><span>מסכים/ה לקבל במייל את הערכה השבועית לפרשה, ומדי פעם עדכונים והצעות; אפשר להסיר בכל רגע</span></label>
+<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" data-must="כדי לקבל את הערכה צריך לסמן את התיבה"><span>הערכה נשלחת במייל כל שבוע, יחד עם עדכונים והצעות מדי פעם. מסכים/ה, ואפשר להסיר בכל רגע</span></label>
 <details class="mt-tel"><summary>להוסיף טלפון לווטסאפ (לא חובה)</summary><input type="tel" name="טלפון" autocomplete="tel" inputmode="tel" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"></details>
 <p class="mt-err" role="alert"></p>
 <button class="mt-btn" type="submit">שלחו לי את הערכה בחינם</button>
@@ -127,6 +127,7 @@ landing = f"""
 <a class="mt-btn pr-line" data-ev="horut_landing" href="{HORUT.format('landing')}">לקורס החינמי</a>
 </section>
 <p class="mt-trust">מיזם הכלים של גילעד רחמים · מיזם חסד, בחינם, בלי פרסומות ובלי כוונת רווח</p>
+<p class="mt-micro">הפרטים מגיעים לגילעד רחמים אביעד כדי לשלוח לכם את הערכה. אין חובה למסור. אפשר לבקש לעיין, לתקן או למחוק. <a href="/kelim/pratiut/">פרטיות</a></p>
 <p class="mt-priv">הפרטים נשמרים אצלי בלבד ולא מועברים לאף אחד. <a href="/kelim/pratiut/">פרטיות</a>.</p>
 <div class="mt-dock"><a class="mt-btn mt-gold" href="#form">לקבל את הערכה בחינם</a></div>
 """
