@@ -136,6 +136,8 @@
   }
 
   function init() {
+    // מי שהגיע מסטטוס או מקישור ששותף: ישר לכפתור ההצטרפות
+    if (/utm_source=(whatsapp|share|openchrome)/.test(location.search)) setTimeout(function () { $('nw-push').scrollIntoView({ block: 'center' }); }, 300);
     initPush();
     var t = load();
     document.querySelectorAll('#nw-topics input').forEach(function (cb) {
