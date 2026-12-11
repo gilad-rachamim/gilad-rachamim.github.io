@@ -9,10 +9,20 @@ const GUIDE = 'עמוד המדריך';
 const tests = [], test = (n, f) => tests.push([n, f]);
 const plain = (v) => JSON.parse(JSON.stringify(v));
 
+// MIME -> {to, from, subject, inReplyTo, references, threadId, html, text, raw}
+function decode(req) {
+  const raw = Buffer.from(req.raw, 'base64url').toString('utf8'), head = raw.split('\r\n\r\n')[0].replace(/\r\n /g, ' ');
+  const h = (name) => ((head.match(new RegExp('^' + name + ': (.*)$', 'm')) || [])[1] || '');
+  const word = (v) => v.replace(/\?= =\?UTF-8\?B\?/g, '?==?UTF-8?B?').replace(/=\?UTF-8\?B\?([^?]*)\?=/g, (m, b) => Buffer.from(b, 'base64').toString('utf8'));
+  const part = (type) => Buffer.from(raw.split('Content-Type: ' + type)[1].split('\r\n\r\n')[1].split('\r\n--')[0], 'base64').toString('utf8');
+  return { raw, head, to: h('To'), from: h('From'), subject: word(h('Subject')), inReplyTo: h('In-Reply-To'), references: h('References'),
+    threadId: req.threadId, html: part('text/html'), text: part('text/plain') };
+}
+
 function setup(on = true) {
   const t = load();
   const w = t.world;
-  w.api = []; w.inbox = []; w.senderCode = 200;
+  w.api = []; w.inbox = []; w.senderCode = 200; w.replies = []; w.gmailDown = false;
   w.props.SENDER_TOKEN = 'x';
   if (on) w.props.WARMUP_ON = '1';
   t.ctx.LockService.getUserLock = () => ({ tryLock: () => true, releaseLock() {} });
@@ -22,19 +32,32 @@ function setup(on = true) {
     return { getResponseCode: () => w.senderCode, getContentText: () => '{}' };
   };
   t.ctx.Utilities.newBlob = (b) => ({ getDataAsString: () => Buffer.from(b).toString('utf8') });
+  t.ctx.Utilities.getUuid = () => 'uuid';
+  t.ctx.Utilities.Charset = { UTF_8: 'utf8' };
+  t.ctx.Utilities.sleep = () => {};
+  t.ctx.Utilities.base64Encode = (s) => Buffer.from(s, 'utf8').toString('base64');
+  t.ctx.Utilities.base64EncodeWebSafe = (s) => Buffer.from(s, 'utf8').toString('base64url');
   t.ctx.Utilities.base64DecodeWebSafe = (s) => Array.from(Buffer.from(s, 'base64url'));
   t.when = (iso) => new t.ctx.Date(Date.parse(iso));
   t.lead = (o) => t.add(Object.assign({ 'מקור': GUIDE, 'סטטוס': 'חדש', 'שם': 'ללא שם', 'תאריך': t.when(day(1)) }, o));
   t.send = (d, h) => { t.at(day(d, h)); return plain(t.ctx.warmSend_(false)); };
   t.replies = (d, h) => { t.at(day(d, h)); return plain(t.ctx.warmReplies_(false)); };
+  let n = 0;
   t.reply = (from, text, headers = []) => {
-    w.inbox.unshift({ payload: { mimeType: 'multipart/alternative', headers: [{ name: 'From', value: from }].concat(headers),
+    const k = ++n;
+    w.inbox.unshift({ threadId: 'th' + k, payload: { mimeType: 'multipart/alternative', headers: [{ name: 'From', value: from },
+      { name: 'Subject', value: 'Re: מתנה קטנה' }, { name: 'Message-ID', value: `<m${k}@x.test>` }, { name: 'References', value: '<root@x.test>' }].concat(headers),
       parts: [{ mimeType: 'text/plain', body: { data: Array.from(Buffer.from(text, 'utf8')) } }] } });
   };
   t.ctx.Gmail = { Users: { Messages: {
     list: () => ({ messages: w.inbox.map((_, i) => ({ id: i })) }),
     get: (me, id) => w.inbox[id],
-    send: () => { throw new Error('warmup must go through Sender'); }
+    // רק תשובה בשרשור עוברת כאן; כל שליחה אחרת נכשלת כמו קודם (הסדרות נופלות ל-MailApp)
+    send: (req) => {
+      if ((!req.threadId && !w.gmailAny) || w.gmailDown) throw new Error('gmail api off in test');
+      w.replies.push(decode(req));
+      return { id: 'sent' };
+    }
   } } };
   return t;
 }
@@ -48,8 +71,9 @@ test('מי שלא אישר דיוור וענה למייל המתנה: מתנה �
   t.lead(Object.assign({}, gift, { 'מייל': 'guide@x.test', 'מקור': GUIDE }));                   // מייל המדריך לא מבקש תשובה
   ['no', 'gone', 'old', 'guide'].forEach((a) => t.reply(a + '@x.test', 'דנה'));
   assert.deepStrictEqual(t.replies(7), [row + ':warm2']);
-  const m = t.world.api[0];
-  assert.strictEqual(t.world.api.length, 1);
+  const m = t.world.replies[0];
+  assert.strictEqual(t.world.replies.length, 1);
+  assert.strictEqual(t.world.api.length, 0);
   assert(!m.html.includes('?u=') && !m.text.includes('להסרה'), 'no unsubscribe');
   assert(/חימום2/.test(t.cell(row, 'הערות')));
   assert.strictEqual(t.cell(row, 'הסכמה לדיוור'), 'לא');
@@ -155,13 +179,22 @@ test('פענוח תשובות', () => {
 test('תשובה עם שם: מתנה שנייה פעם אחת, שם נשמר', () => {
   const t = setup(); const row = t.lead({ 'מייל': 'a@x.test' }); t.send(7);
   t.reply('Dana <a@x.test>', 'דנה'); assert.deepStrictEqual(t.replies(8, 10), [row + ':warm2']);
-  const m = t.world.api[1];
-  assert.strictEqual(m.subject, 'דנה, הנה המתנה השנייה');
+  const m = t.world.replies[0];
+  assert.strictEqual(m.to, 'a@x.test');
+  assert(m.from.includes('<' + t.ctx.CFG.OWNER_EMAIL + '>'), m.from);
+  assert.strictEqual(m.threadId, 'th1');
+  assert.strictEqual(m.subject, 'Re: מתנה קטנה');
+  assert.strictEqual(m.inReplyTo, '<m1@x.test>');
+  assert.strictEqual(m.references, '<root@x.test> <m1@x.test>');
+  assert(!/List-Unsubscribe/.test(m.head) && !m.html.includes('?u=') && !m.html.includes('<img'), 'personal');
   assert(m.text.includes('דנה, כיף להכיר!') && /tochen\/mail|go\/e\/nisuach/.test(m.html));
+  assert(/<a href="https:\/\/hakelim\.com\/[^"]+">לכלי כתיבת המיילים<\/a>/.test(m.html), 'words as link text');
+  assert(/לכלי כתיבת המיילים: https:\/\/hakelim\.com\//.test(m.text), 'plain link');
   assert.strictEqual(t.cell(row, 'שם'), 'דנה');
   assert(/חימום2/.test(t.cell(row, 'הערות')));
   t.reply('a@x.test', 'דנה לוי'); t.replies(8); t.replies(9);
-  assert.strictEqual(t.world.api.length, 2);
+  assert.strictEqual(t.world.replies.length, 1);
+  assert.strictEqual(t.world.api.length, 1, 'second gift not through Sender');
 });
 
 test('שם קיים בגיליון לא נדרס', () => {
@@ -178,6 +211,7 @@ test('שאלה: לא שולחים גם אם אחר כך הגיע שם. מענה 
   t.reply('a@x.test', 'איך משתמשים בזה בטלפון?'); t.replies(8);
   t.reply('a@x.test', 'דנה'); t.replies(9);
   assert.strictEqual(t.world.api.length, 2);
+  assert.strictEqual(t.world.replies.length, 0);
   assert(t.cell(row, 'הערות').includes('תשובה לגילעד'));
   assert(!/חימום2/.test(t.cell(b, 'הערות')));
 });
@@ -185,8 +219,8 @@ test('שאלה: לא שולחים גם אם אחר כך הגיע שם. מענה 
 test('תשובה קצרה שאינה שם ("תודה"): מתנה שנייה בלי שם, והשם בגיליון לא משתנה', () => {
   const t = setup(); const row = t.lead({ 'מייל': 'a@x.test' }); t.send(7);
   t.reply('a@x.test', 'תודה רבה'); assert.deepStrictEqual(t.replies(8, 10), [row + ':warm2']);
-  const m = t.world.api[1];
-  assert.strictEqual(m.subject, 'הנה המתנה השנייה שלכם');
+  const m = t.world.replies[0];
+  assert.strictEqual(m.to, 'a@x.test');
   assert(m.text.includes('תודה שעניתם, כיף להכיר!') && /tochen\/mail|go\/e\/nisuach/.test(m.html));
   assert.strictEqual(t.cell(row, 'שם'), 'ללא שם');
   assert(/חימום2 · תשובה קצרה/.test(t.cell(row, 'הערות')));
@@ -203,7 +237,8 @@ test('גשר בכל מייל: בקשת תשובה ו-Reply-To בסדרת המת�
   assert.strictEqual(d1.replyTo, 'gilad@hakelim.com');
   t.ctx.SERIES_START = 0;   // בייצור כל ריצה מתחילה נקייה
   t.reply('k@x.test', 'יעל'); assert.deepStrictEqual(t.replies(7, 20), [row + ':warm2']);
-  assert.strictEqual(t.world.api[0].subject, 'יעל, הנה המתנה השנייה');
+  assert.strictEqual(t.world.replies[0].to, 'k@x.test');
+  assert(t.world.replies[0].text.includes('יעל, כיף להכיר!'));
   assert.strictEqual(t.cell(row, 'שם'), 'יעל');
   t.clear(); t.at(day(8, 8)); t.ctx.dailyNurture();
   const d2 = t.sent().filter((m) => m.to === 'k@x.test')[0];
@@ -217,23 +252,32 @@ test('גשר כבוי: אין בקשת תשובה בסדרת המתנות, ו-Re
   t.add({ 'מקור': 'מתנה: kelim', 'מייל': 'k@x.test', 'תאריך': t.when(day(1)) });
   t.at(day(7, 8)); t.ctx.dailyNurture();
   const d1 = t.sent().filter((m) => m.to === 'k@x.test')[0];
-  assert(d1 && !d1.htmlBody.includes('רוצים עוד מתנה?'));
+  assert(d1 && !d1.htmlBody.includes('ענו למייל הזה במילה אחת: מתנה'));
   assert.notStrictEqual(d1.replyTo, 'gilad@hakelim.com');
 });
 
-test('מפתח Resend קיים: המתנה השנייה יוצאת דרך Resend מהדומיין', () => {
+test('גם עם מפתח Resend: המתנה השנייה יוצאת רק מ-Gmail', () => {
   const t = setup(); const row = t.lead({ 'מייל': 'a@x.test' }); t.send(7);
-  t.world.props.RESEND_KEY = 'k'; const calls = [];
-  t.ctx.UrlFetchApp.fetch = (url, o) => { calls.push([url, JSON.parse(o.payload)]); return { getResponseCode: () => 200, getContentText: () => '{"id":"1"}' }; };
+  t.world.props.RESEND_KEY = 'k';
+  t.ctx.UrlFetchApp.fetch = () => { throw new Error('no domain send for the second gift'); };
   t.reply('a@x.test', 'דנה'); assert.deepStrictEqual(t.replies(8, 10), [row + ':warm2']);
-  assert.strictEqual(calls.length, 1);
-  assert.strictEqual(calls[0][0], 'https://api.resend.com/emails');
-  assert(calls[0][1].from.includes('<gilad@hakelim.com>') && calls[0][1].to[0] === 'a@x.test');
+  assert.strictEqual(t.world.replies.length, 1);
+});
+
+test('לא עונים לגילעד עצמו ולא לכתובת החזרה או no-reply', () => {
+  const t = setup(false); t.world.props.BRIDGE_ON = '1';
+  const bad = [t.ctx.CFG.OWNER_EMAIL, 'no-reply@x.test', 'mailer-daemon@x.test', 'bounce+1@x.test', 'gilad@hakelim.com'];
+  const rows = bad.map((em) => t.lead({ 'מייל': em, 'הערות': 'גשר 2026-12-06' }));
+  bad.forEach((em) => t.reply(em, 'דנה'));
+  t.replies(7);
+  assert.strictEqual(t.world.replies.length, 0); assert.strictEqual(t.world.api.length, 0);
+  rows.forEach((r) => assert(!/חימום2/.test(t.cell(r, 'הערות'))));
 });
 
 test('תשובת "הסרה" מסירה את כל השורות של הכתובת', () => {
   const t = setup(); const a = t.lead({ 'מייל': 'a@x.test' }), b = t.lead({ 'מייל': 'a@x.test' }); t.send(7);
   t.reply('a@x.test', 'הסרה'); t.replies(8);
+  assert.strictEqual(t.world.replies.length, 0);
   assert.strictEqual(t.cell(a, 'הסכמה לדיוור'), 'הוסר'); assert.strictEqual(t.cell(b, 'הסכמה לדיוור'), 'הוסר');
   assert.strictEqual(t.world.api.length, 1);
 });
@@ -241,16 +285,17 @@ test('תשובת "הסרה" מסירה את כל השורות של הכתובת'
 test('תקלה במייל השני: מנסים שוב בריצה הבאה; בשבת לא שולחים', () => {
   const t = setup(); t.lead({ 'מייל': 'a@x.test' }); t.send(7); t.reply('a@x.test', 'דנה');
   assert.deepStrictEqual(t.replies(12), []);
-  t.world.senderCode = 500; t.replies(13);
-  t.world.senderCode = 200; assert.strictEqual(t.replies(14).length, 1);
-  assert.strictEqual(t.world.api.length, 2);
+  t.world.gmailDown = true; assert.deepStrictEqual(t.replies(13), []);
+  t.world.gmailDown = false; assert.strictEqual(t.replies(14).length, 1);
+  assert.strictEqual(t.world.replies.length, 1);
 });
 
 test('testWarm: רק לכתובת של בעל האתר ובלי כתיבה בגיליון', () => {
   const t = setup(false); const row = t.lead({ 'מייל': 'a@x.test' });
-  t.ctx.testWarm();
+  t.world.gmailAny = true; t.ctx.testWarm();
   const me = t.ctx.CFG.OWNER_EMAIL;
-  assert.deepStrictEqual(t.world.api.map((m) => m.to.email), [me, me]);
+  assert.deepStrictEqual(t.world.api.map((m) => m.to.email), [me]);
+  assert.deepStrictEqual(t.world.replies.map((m) => m.to), [me]);
   assert.strictEqual(t.cell(row, 'הערות'), '');
 });
 

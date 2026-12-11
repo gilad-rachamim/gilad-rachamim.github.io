@@ -1925,20 +1925,6 @@ function senderSend_(m) {
   if (code < 200 || code > 299 || (j && j.success === false)) throw new Error('Sender ' + code + ' ' + body.slice(0, 200));
   return body;
 }
-// המתנה השנייה יוצאת מהדומיין hakelim.com: דרך Resend כשיש מפתח (Script property RESEND_KEY), אחרת דרך Sender (6.12.2026)
-function resendSend_(m) {
-  var msg = { from: (m.name || CFG.OWNER_NAME) + ' <' + SENDER_FROM + '>', to: [String(m.to)], subject: m.subject, html: m.htmlBody, text: m.body, reply_to: SENDER_FROM };
-  var unsub = String(m.htmlBody).match(/href="([^"]+\?u=[^"]+)"/);
-  if (unsub) msg.headers = { 'List-Unsubscribe': '<' + unsub[1] + '>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' };
-  var r = UrlFetchApp.fetch('https://api.resend.com/emails', {
-    method: 'post', contentType: 'application/json', payload: JSON.stringify(msg), muteHttpExceptions: true,
-    headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('RESEND_KEY') }
-  });
-  var code = r.getResponseCode(), body = r.getContentText();
-  if (code < 200 || code > 299) throw new Error('Resend ' + code + ' ' + body.slice(0, 200));
-  return body;
-}
-function domainSend_(m) { return PropertiesService.getScriptProperties().getProperty('RESEND_KEY') ? resendSend_(m) : senderSend_(m); }
 // ---------- שליחת הסדרות וההשלמות דרך Gmail API (30.11.2026) ----------
 // לא נספר במכסת MailApp (100 ביום). דורש את השירות Gmail API בפרויקט. כיבוי: Script property GMAIL_API_ON = 0
 // חימום: ביום השליחה הראשון 50, ועולה בהדרגה. תקלה -> חוזרים לדרך הרגילה באותה ריצה
@@ -1976,12 +1962,15 @@ function buildMime_(m) {
   var head = ['From: ' + mimeWord_(m.name || CFG.OWNER_NAME) + '\r\n <' + CFG.OWNER_EMAIL + '>', 'To: ' + oneLine_(m.to),
     'Reply-To: ' + oneLine_(m.replyTo || CFG.OWNER_EMAIL), 'Subject: ' + mimeWord_(m.subject), 'MIME-Version: 1.0'];
   if (unsub) head.push('List-Unsubscribe:\r\n <' + unsub[1] + '>', 'List-Unsubscribe-Post: List-Unsubscribe=One-Click');
+  if (m.inReplyTo) head.push('In-Reply-To: ' + m.inReplyTo, 'References: ' + (m.references || m.inReplyTo));
   head.push('Content-Type: multipart/alternative;\r\n boundary="' + b + '"');
   return head.join('\r\n') + '\r\n\r\n--' + b + '\r\n' + mimePart_('text/plain', m.body) +
     '\r\n--' + b + '\r\n' + mimePart_('text/html', m.htmlBody) + '\r\n--' + b + '--\r\n';
 }
 function gmailApiSend_(m) {
-  return Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(buildMime_(m), Utilities.Charset.UTF_8) }, 'me');
+  var req = { raw: Utilities.base64EncodeWebSafe(buildMime_(m), Utilities.Charset.UTF_8) };
+  if (m.threadId) req.threadId = m.threadId;                // תשובה בתוך שרשור קיים
+  return Gmail.Users.Messages.send(req, 'me');
 }
 // בדיקה מהעורך (גם מבקשת את ההרשאה): המייל הראשון בסדרה, לגילעד בלבד. לא נוגע בגיליון
 function testGmailApi() {
@@ -2065,8 +2054,7 @@ function testSenderReal() {
 // ---------- גשר Gmail: בקשת תשובה לכתובת hakelim.com (נכתב 1.12.2026, כבוי עד BRIDGE_ON=1) ----------
 // מתג נפרד מ-WARMUP_ON: Script property BRIDGE_ON = 1. המייל הראשון בסדרה (E1) יוצא מ-Gmail עם שורה שמבקשת תשובה,
 // Reply-To הוא gilad@hakelim.com, ובעמודת "הערות" נרשם "גשר <תאריך>". warmReplies_ קורא את התשובות
-// וה"מתנה השנייה" יוצאת מ-hakelim.com. מי שענה כתב לכתובת הזאת, וזה האות שמסייע למיילים הבאים ממנה להגיע לדואר הנכנס.
-// שימו לב: תשובה למייל שיצא מ-Gmail לא צוברת מוניטין ל-hakelim.com כשלעצמה. המוניטין נבנה מהמייל השני, שיוצא מהדומיין.
+// וה"מתנה השנייה" יוצאת כתשובה בתוך השרשור של הליד, מחשבון ה-Gmail של גילעד (11.12.2026: מיילים עם קישור דרך Sender נחתו בספאם).
 var BRIDGE_LINE = '<br><br>ועוד דבר קטן: מעכשיו אכתוב לכם גם מהכתובת gilad@hakelim.com. ענו למייל הזה במילה אחת: מתנה, ותקבלו ממני הפתעה נוספת שלא סיפרתי עליה, באהבה.';
 function bridgeOn_() { return PropertiesService.getScriptProperties().getProperty('BRIDGE_ON') === '1'; }
 var BRIDGE_LINE_NEXT = '<br><br>🎁 ועוד דבר קטן: ענו למייל הזה במילה אחת: מתנה, ותקבלו ממני הפתעה נוספת שלא סיפרתי עליה, באהבה.';
@@ -2101,9 +2089,25 @@ function warmMail1_(to, unsub) {
   return warmMail_(to, WARM_SUBJECT, 'שלום,<br><br>כאן גילעד, ממיזם הכלים. יש לי מתנה בשבילכם: כלי שהופך הקלטה לטקסט בעברית, בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות.<br><br>' +
     warmLink_('/kelim/tamlul/') + '<br><br>ובקשה קטנה: ענו למייל הזה במילה אחת: מתנה. מי שעונה מקבל ממני הפתעה נוספת, וגם אדע שהמייל הגיע אליכם.<br><br>גילעד', unsub);
 }
-function warmMail2_(to, name, unsub) {
+// המתנה השנייה: תשובה אישית פשוטה. טקסט הקישור הוא מילים, ולא כתובת שונה מהיעד
+function warmMail2_(to, name) {
+  var link2 = '<a href="' + CFG.SITE + '/kelim/tochen/mail/?utm_source=email&utm_medium=nurture&utm_campaign=warmup">לכלי כתיבת המיילים</a>';
   return warmMail_(to, name ? oneLine_(name) + ', הנה המתנה השנייה' : 'הנה המתנה השנייה שלכם', (name ? esc(name) + ', כיף להכיר!' : 'תודה שעניתם, כיף להכיר!') + '<br><br>המתנה השנייה: כלי לניסוח מיילים. כותבים כמה מילים ומקבלים מייל מסודר, בחינם.<br><br>' +
-    warmLink_('/kelim/tochen/mail/') + '<br><br>בברכה,<br>גילעד', unsub);
+    link2 + '<br><br>בברכה,<br>גילעד', '');
+}
+// הנמען הוא רק כתובת הליד מהשורה בגיליון: לא גילעד עצמו ולא כתובת החזרה או מענה אוטומטי
+function warmMayReply_(addr, r) {
+  return addr === String(r[C['מייל']]).trim().toLowerCase() && /^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/.test(addr) &&
+    addr !== String(CFG.OWNER_EMAIL).toLowerCase() && addr !== SENDER_FROM && !/mailer-daemon|postmaster|no-?reply|bounce/i.test(addr.split('@')[0]);
+}
+// הופך מייל לתשובה על ההודעה של הליד: אותו שרשור, אותו נושא, In-Reply-To ו-References
+function warmThread_(m, msg) {
+  var ids = function (name) { return warmHeader_(msg, name).match(/<[^<>\s]+>/g) || []; };
+  var id = ids('Message-ID')[0];
+  m.threadId = msg.threadId;
+  m.subject = 'Re: ' + oneLine_(warmHeader_(msg, 'Subject')).replace(/^(re:\s*)+/i, '');
+  if (id) { m.inReplyTo = id; m.references = ids('References').slice(-10).concat(id).join('\r\n '); }
+  return m;
 }
 function warmCap_() {
   var p = PropertiesService.getScriptProperties(), days = Number(p.getProperty('warm-days') || 0);
@@ -2242,12 +2246,12 @@ function warmReplies_(dryRun) {
       if (res.unsub) {
         data.forEach(function (x) { if (String(x[C['מייל']]).trim().toLowerCase() === addr) unsubscribe_(String(x[C['טוקן']])); });
         out.push(row + ':reply:unsub');
-      } else if (!res.name && !res.short) {
-        cell.setValue(addNote_(old, 'תשובה לגילעד'));          // ארוך או שאלה: לא שולחים, נשאר בתיבה
+      } else if ((!res.name && !res.short) || !warmMayReply_(addr, r)) {
+        cell.setValue(addNote_(old, 'תשובה לגילעד'));          // ארוך, שאלה או כתובת שלא עונים לה: נשאר בתיבה
         out.push(row + ':reply:owner');
       } else {
         cell.setValue(addNote_(old, res.name ? 'חימום2 · שם מהמייל: ' + res.name : 'חימום2 · תשובה קצרה'));
-        try { domainSend_(warmMail2_(addr, res.name || '', r[C['הסכמה לדיוור']] === 'לא' ? '' : unsubLink(r[C['טוקן']]))); }   // בלי הסכמה: אינו ברשימה, אין ממה להסיר
+        try { gmailApiPaced_(warmThread_(warmMail2_(addr, res.name || ''), msg)); }   // תשובה בשרשור מ-Gmail, לא דרך Sender
         catch (e) { cell.setValue(old); done[addr] = 0; log('חימום 2, שורה ' + row + ': ' + e); continue; }
         var was = String(r[C['שם']] || '').trim();
         if (res.name && (!was || was === 'ללא שם')) sh.getRange(row, C['שם'] + 1).setValue(sheetSafe(res.name));
@@ -2263,7 +2267,7 @@ function testWarm() {
   var out = [];
   WARM_TEST_TO.forEach(function (to) {
     out.push(senderSend_(warmMail1_(to, unsubLink('test'))));
-    out.push(senderSend_(warmMail2_(to, 'גילעד', unsubLink('test'))));
+    out.push(gmailApiSend_(warmMail2_(to, 'גילעד')).id);
   });
   Logger.log(out.join('\n'));
   return out.join('\n');
