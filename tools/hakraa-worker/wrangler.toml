@@ -18,3 +18,8 @@ class_name = "Quota"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Quota"]
+
+# 11.12.2026: בדצמבר 100 אלף תווים עברו חינם לסרטונים (850 + 150 = מיליון)
+[vars]
+GC_MONTH = "150000"
+GC_MONTH_FOR = "2026-12"
