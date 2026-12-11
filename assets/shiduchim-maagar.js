@@ -96,10 +96,19 @@
     function open() {
       if (!built()) { say(state, 'קודם ממלאים את הכרטיס שלמעלה (זו עדיין הדוגמה), ואז מעלים אותו.', true); return; }
       say(state, '');
-      show();
+      show(); ev('upload_open');
       preview(); setTimeout(preview, 900);
       form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    function ev(t) { if (window.shEv) window.shEv(t, true); }
+    // 11.12.2026: מי שהוריד או שלח את הכרטיס מקבל באותו רגע הצעה להעלות אותו
+    var after = $('sk-after'), uploaded = false;
+    ['sk-png', 'sk-pdf', 'sk-share'].forEach(function (id) {
+      var b = $(id);
+      if (b && after) b.addEventListener('click', function () { if (built() && !uploaded && form.hidden) after.hidden = false; });
+    });
+    var again = $('ma-after');
+    if (again) again.addEventListener('click', function (e) { e.preventDefault(); ga('sh_card_after'); after.hidden = true; open(); $('maagar').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     function preview() { var c = $('sk-canvas'), i = $('ma-preview'); if (!c || !i) return; try { i.src = c.toDataURL('image/jpeg', .85); i.hidden = false; } catch (e) {} }
     ['input', 'click', 'change'].forEach(function (ev) { document.addEventListener(ev, function () { if (!form.hidden) setTimeout(preview, 150); }); });
     openBtn.addEventListener('click', function () { ga('sh_card_open'); open(); });
@@ -133,7 +142,7 @@
       e.preventDefault();
       var f = form.elements, m = mode(), btn = form.querySelector('[type="submit"]');
       btn.disabled = true; say(msg, 'מעלה את הכרטיס…');
-      var fail = function (text) { btn.disabled = false; say(msg, text, true); };
+      var fail = function (text) { btn.disabled = false; say(msg, text, true); ev('upload_fail'); };
       var ready = m === 'none' ? Promise.resolve('') : shrink(get('sh-photo'));
       ready.then(function (jpg) {
         return ensureMe(fail).then(function (ok) {
@@ -146,7 +155,7 @@
             if (!p.ok) { fail('הפרטים נשמרו, אבל התמונה לא עלתה. ' + errText(p)); return; }
             btn.disabled = false; say(msg, ''); form.hidden = true; $('ma-done').hidden = false;
             $('ma-done').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            ga('sh_card_upload'); if (window.toolUsed) window.toolUsed('shiduchim_kartis', { how: 'maagar' });
+            ga('sh_card_upload'); ev('upload_done'); uploaded = true; if (after) after.hidden = true; if (window.toolUsed) window.toolUsed('shiduchim_kartis', { how: 'maagar' });
           });
         });
         });
