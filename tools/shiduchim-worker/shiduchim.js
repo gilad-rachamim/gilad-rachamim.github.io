@@ -13,7 +13,7 @@ const SHABBAT = ['shomer', 'masorti', 'lo'];
 const JOIN_PER_DAY = 10, HAK_PER_DAY = 5, EV_PER_DAY = 60;
 // אירועי מדידה: סוג בלבד + מקור + יום. בלי שם, מייל או טקסט חופשי. ip רק כ-hash להגבלת ספאם ולא יוצא החוצה.
 const EVENTS = ['card_built', 'card_download', 'share_click', 'join_click', 'meet_first', 'meet_continue', 'engaged', 'gift_click',
-  'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back'];
+  'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back', 'upload_open', 'upload_fail', 'upload_done'];
 // פאנל "מינוף" בלוח: 7 הימים האחרונים מול 7 שלפניהם
 const MINUF = ['join', 'share_click', 'invite_join', 'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back'];
 

@@ -108,7 +108,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
   <h1>כרטיס שידוכים לדוגמא ולמילוי, בחינם</h1><p class="k-perks no-print"><a class="k-tag" href="/kelim/">הכלים</a><span class="k-pk">✓ בחינם · בלי פרסומות · בלי הרשמה</span><button class="k-favtop" type="button" data-fav aria-pressed="false">☆ לשמור במועדפים</button></p>
   <p class="sub">עונים על שאלה אחת בכל פעם, רואים את הכרטיס מתעצב, ומורידים תמונה או PDF. בלי הגבלה, והפרטים נשארים בטלפון אלא אם תבחרו להעלות למאגר.</p>
 </header>
-<div class="sh-note"><b>💍 המאגר כמעט נפתח! חסרים רק כרטיסים בודדים.</b> מספיק שם, גיל ואזור כדי להעלות, ואת השאר משלימים אחר כך.</div>
+<div class="sh-note"><b>💍 המאגר נפתח ביום ראשון 13.12 בערב!</b> מי שהכרטיס שלו בפנים נכנס לסבב הראשון. מספיק שם, גיל ואזור כדי להעלות, ואת השאר משלימים אחר כך.</div>
 <a class="sh-banner" data-sh-banner href="/kelim/shiduchim/hakdasha/">היום פנוי להקדשה<small>להקדיש יום או שבוע – מיזם חסד, בלי כוונת רווח</small></a>
 <section class="k-sec" aria-label="הכרטיס">
   <p class="sh-demo" id="sk-demo">זו דוגמה מלאה. מתחילים להקליד – והכרטיס נהיה שלכם.</p>
@@ -126,7 +126,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
 </section>
 <section class="k-sec" id="maagar" aria-labelledby="ma-h">
   <h2 id="ma-h">להעלות את הכרטיס שלי למאגר</h2>
-  <p class="lead2">המאגר מתחיל להתמלא. בשלב הזה אף נרשם לא רואה כרטיסים, וכל כרטיס עובר אישור לפני פרסום.</p>
+  <p class="lead2">המאגר נפתח ביום ראשון 13.12 בערב. כל כרטיס עובר אישור לפני פרסום, ורק נרשמים מאושרים רואים אותו.</p>
   <div class="sh-row"><button type="button" class="sh-big" id="ma-open">להעלות את הכרטיס שלי למאגר</button></div>
   <p class="sh-msg" id="ma-state" role="status"></p>
   <form class="k-form" id="ma-form" novalidate hidden>
@@ -134,7 +134,13 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
     <p class="sh-msg">זה הכרטיס שלכם. לשנות משהו? <a class="gold" href="#sk-q">עורכים בשאלות שלמעלה</a>.</p>
     <p class="sh-msg"><b>לחיצה על "כן" למטה מאשרת את הכתוב כאן:</b></p>
     <p class="sh-msg">בטקסט של הכרטיס: בלי שם משפחה ובלי טלפון. דרך קשר כותבים רק בשדה "לאן לפנות".</p>
+    <p class="sh-msg">• לפרסם את הכרטיס: רואים אותו רק נרשמים מאושרים מהמין השני, ו"לאן לפנות" נחשף רק כששניכם אישרתם.</p>
+    <p class="sh-msg">• אני 18 ומעלה, פנוי/ה, והפרטים והתמונה שלי ונכונים.</p>
+    <p class="sh-msg">• קראתי את <a class="gold" href="/kelim/shiduchim/takanon/" target="_blank" rel="noopener">התקנון</a> ואת <a class="gold" href="/kelim/pratiut/#kesher" target="_blank" rel="noopener">מדיניות הפרטיות</a>. יש בכרטיס פרטים רגישים, אין חובה למסור אותם, ואפשר למחוק הכול בכל רגע.</p>
+    <details class="sh-msg"><summary>הנוסח המלא של מה שמאשרים</summary>
     <p class="sh-msg">• אני מבקש/ת לפרסם את הכרטיס שלי במאגר קשר לחיים. אני יודע/ת שכל מה שכתבתי בכרטיס יוצג לנרשמים מאושרים מהמין השני, שמחפשים להתחתן. (מה שכתוב ב"לאן לפנות" נחשף רק אחרי אישור של שני הצדדים.)</p>
+    <p class="sh-msg">• התמונה והפרטים שלי ונכונים, אני בן/בת 18 ומעלה ופנוי/ה להינשא, וקראתי את <a class="gold" href="/kelim/shiduchim/takanon/" target="_blank" rel="noopener">התקנון</a> ואת <a class="gold" href="/kelim/pratiut/#kesher" target="_blank" rel="noopener">מדיניות הפרטיות</a>. ידוע לי שהכרטיס כולל פרטים רגישים (כמו אורח חיים דתי ומצב משפחתי), שאין לי חובה למסור אותם, ושאפשר למחוק הכול בלחיצה בכל רגע.</p>
+    </details>
     <div id="ma-photo" class="k-form" style="border:0;padding:0;background:none" hidden>
       <fieldset class="k-form" style="padding:.7rem .9rem"><legend>למי להציג את התמונה?</legend>
         <label class="sh-check"><input type="radio" name="mode" value="all" checked><span>לכל מי שרואה את הכרטיס</span></label>
@@ -144,7 +150,6 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
       <p class="sh-msg" id="ma-photook">• אני מסכים/ה שהתמונה שלי תוצג יחד עם הכרטיס.</p>
     </div>
     <p class="sh-msg" id="ma-nophoto" hidden>הכרטיס יעלה בלי תמונה. להוסיף תמונה אפשר בשאלה "תמונה" למעלה.</p>
-    <p class="sh-msg">• התמונה והפרטים שלי ונכונים, אני בן/בת 18 ומעלה ופנוי/ה להינשא, וקראתי את <a class="gold" href="/kelim/shiduchim/takanon/" target="_blank" rel="noopener">התקנון</a> ואת <a class="gold" href="/kelim/pratiut/#kesher" target="_blank" rel="noopener">מדיניות הפרטיות</a>. ידוע לי שהכרטיס כולל פרטים רגישים (כמו אורח חיים דתי ומצב משפחתי), שאין לי חובה למסור אותם, ושאפשר למחוק הכול בלחיצה בכל רגע.</p>
     <label class="sh-check"><input type="checkbox" name="suggest"><span>רשות: אשמח לקבל גם הצעות אישיות מגילעד (הוא יראה את הכרטיס שלי ויציע לי ולצד השני להכיר; רק אם שנינו נאשר – נקבל פרטי קשר).</span></label>
     <p class="sh-msg">הכרטיס יוצג רק אחרי אישור.</p>
     <div id="ma-new" class="k-form" style="border:0;padding:0;background:none" hidden>
@@ -171,6 +176,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
   <p class="sh-msg" id="sk-lock" role="status"></p>
   <div class="sh-row" style="margin-top:1rem"><button type="button" class="btn btn-line" id="sk-png">להוריד כתמונה</button><button type="button" class="btn btn-line" id="sk-pdf">להוריד PDF</button><button type="button" class="btn btn-line" id="sk-share">לשלוח לשדכן</button></div>
   <p class="sh-msg" id="sk-msg2" role="status"></p>
+  <div class="sh-note" id="sk-after" style="margin-top:1rem" hidden><b>הכרטיס אצלך ✓ רוצה שיעבוד בשבילך גם במאגר?</b> בחינם, ורק נרשמים מאושרים רואים.<div class="sh-row" style="margin-top:.6rem"><a class="sh-big" id="ma-after" href="#maagar">כן, להעלות למאגר</a></div></div>
   <div class="sh-note" id="sk-friends" style="margin-top:1rem"><b>מכירים 2–3 רווקים או רווקות?</b> שלחו להם את הקישור. מה שמביא חתונות זה האנשים עצמם.
     <div class="sh-row" style="margin-top:.6rem"><a class="btn btn-line" id="sk-friends-wa" href="#" target="_blank" rel="noopener">לשלוח בווטסאפ</a></div></div>
   <div class="sh-row"><button type="button" class="sh-link" id="sk-reset">למחוק ולהתחיל מחדש</button></div>
@@ -303,7 +309,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
 </div>
 <script src="/assets/kelim.js?v=e7ba4ee6" defer></script>
 <script src="/assets/kurs.js?v=2ed8ae6c" defer></script>
-<script src="/assets/shiduchim.js?v=55996251" defer></script><script src="/assets/shiduchim-kartis.js?v=377801c8" defer></script><script src="/assets/shiduchim-maagar.js?v=d3b06fa7" defer></script>
+<script src="/assets/shiduchim.js?v=55996251" defer></script><script src="/assets/shiduchim-kartis.js?v=377801c8" defer></script><script src="/assets/shiduchim-maagar.js?v=2315dd80" defer></script>
 <script src="/assets/hakraa-daf.js?v=d0d9063c" defer></script>
 <script src="/assets/search.js?v=d72262fe" defer></script>
 <script src="/assets/discover.js?v=2f413188" defer></script>
