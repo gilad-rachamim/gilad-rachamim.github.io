@@ -162,6 +162,11 @@ V = [
     # שורטים ציבוריים שחסר להם שיוך (נדרש כדי שהסנכרון ירוץ)
     ("jan-xflGOzE", "mavoch-short-v3", "study", ["/kelim/hadpasa/mavoch/"], []),
     ("qBGFCDnnIxs", "kaloriot-short-v3", "money", ["/kelim/briut/kaloriot/"], []),
+    # 11.12.2026: מדריכי רוחב לדפי כלים
+    ("ERUVQ5liq-k", "ichud-pdf-madrich-ofki", "computer", ["/kelim/machshev/ichud-pdf/"], []),
+    ("sHS9ebrzLsI", "klafim-madrich-ofki", "study", ["/kelim/chashiva/klafim/"], []),
+    ("0wvQAHSLoRY", "tashbetz-madrich-ofki", "study", ["/kelim/chashiva/tashbetz/"], []),
+    ("xHMG7YPBEvQ", "tzviya-misparim-madrich-ofki", "study", ["/kelim/chashiva/tzviya-misparim/"], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
