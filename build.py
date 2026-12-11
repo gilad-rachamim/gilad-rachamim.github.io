@@ -1279,6 +1279,8 @@ def video_block(meta, url, content, shown):
         return content.replace("<!--video-->", ""), "", ""
     e = html_lib.escape
     shown = set(shown) | set(re.findall(r'data-(?:id|yt)="([\w-]{11})"', content))
+    if "st-video" in content:  # דף סיפורים: הסרטון כבר מתנגן מהאתר עצמו – בלי נגן יוטיוב שני, רק תמלול
+        shown |= {v["id"] for v in vids}
     ld, body = "", ""
     if path == KURS_PAGE:
         lessons = sorted((v for v in vids if v.get("lesson")), key=lambda v: v["lesson"])
