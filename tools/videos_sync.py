@@ -6,6 +6,7 @@
 הרצה:  python -I -X utf8 tools/videos_sync.py   ואז בנייה. סרטון ציבורי בלי שיוך לדף – הסקריפט עוצר ומדווח.
 """
 import json, re, subprocess, sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,6 +22,7 @@ def ch(*a):
 
 V = [
     ("3gmq1hciP4Y", "hanuka-nerot-short-v3", "kodesh", ["/kodesh/chanuka/nerot/"], ch((0, "מתי מדליקים"), (5, "בוחרים עיר"), (12, "תאריך ושעה לכל לילה"), (18, "ברכות, מעוז צור ותזכורת"))),
+    ("rGM_JjAfcCs", "chanuka-yt-short-1112", "kodesh", ["/kodesh/chanuka/nerot/"], []),
     ("qVCPM6FxNR8", "knisat-shabat-short-v3", "kodesh", ["/kodesh/shabat/"], ch((0, "מתי כניסת שבת"), (5, "בוחרים עיר או מיקום"), (14, "כניסה, יציאה ורבנו תם"), (22, "מנהג, טבלה ושליחה"))),
     ("Eu_N5lxo9Wk", "promo-shabat-v3", "kodesh", ["/kodesh/shabat/"], ch((0, "כניסת שבת וצאת שבת"), (6, "זמני היום"), (12, "פרשת השבוע ושליחה"))),
     ("USauIO1ael4", "parashat-hashavua-short-v3", "kodesh", ["/kodesh/parasha/"], ch((0, "פרשת השבוע"), (5, "תקציר הפרשה"), (12, "דבר תורה לפי נושא"), (18, "שאלה לילדים ושליחה"))),
@@ -160,6 +162,7 @@ V = [
     ("-X3mjv-Uhy8", "ochel-madrich-ofki", "money", ["/kelim/tiyulim/ochel/"], []),
     ("Y9nHZy5b3BY", "trufot-madrich-ofki", "money", ["/kelim/briut/trufot/"], []),
     # שורטים ציבוריים שחסר להם שיוך (נדרש כדי שהסנכרון ירוץ)
+    ("hgVEJ3Bb2H4", "mavoch-madrich-ofki", "study", ["/kelim/hadpasa/mavoch/"], []),
     ("jan-xflGOzE", "mavoch-short-v3", "study", ["/kelim/hadpasa/mavoch/"], []),
     ("qBGFCDnnIxs", "kaloriot-short-v3", "money", ["/kelim/briut/kaloriot/"], []),
     # 11.12.2026: מדריכי רוחב לדפי כלים
@@ -167,6 +170,12 @@ V = [
     ("sHS9ebrzLsI", "klafim-madrich-ofki", "study", ["/kelim/chashiva/klafim/"], []),
     ("0wvQAHSLoRY", "tashbetz-madrich-ofki", "study", ["/kelim/chashiva/tashbetz/"], []),
     ("xHMG7YPBEvQ", "tzviya-misparim-madrich-ofki", "study", ["/kelim/chashiva/tzviya-misparim/"], []),
+    ("eC3-xiy_FRo", "tzviya-misparim-short-v3", "study", ["/kelim/chashiva/tzviya-misparim/"], []),
+    ("kbTCY5DslJI", "kubiya-madrich-ofki", "study", ["/kelim/chashiva/kubiya/"], []),
+    ("TDol_MF-ESs", "kubiya-short-v3", "study", ["/kelim/chashiva/kubiya/"], []),
+    # פרשת מקץ: הרעיונות בדף הפרשה (דף המתנה לא מציג נגן), הסיפור בדף הסיפורים
+    ("MHCiE0jxqh4", "miketz-short-short-v3", "kodesh", ["/kodesh/parasha/miketz/"], []),
+    ("qw2XoZ5niV8", "sipur-miketz", "kodesh", ["/kodesh/sipurim/parasha/miketz/"], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
@@ -244,6 +253,22 @@ def describe(meta, group, chapters):
     return " ".join(keep[:2])[:400] or meta["title"]
 
 
+def pack_meta(vid, pack):
+    """גיבוי כשיוטיוב לא נותן ל-yt-dlp לקרוא סרטון ציבורי (qw2XoZ5niV8, 11.12.2026): הנתונים מהחבילה ומקובץ הווידאו."""
+    d = PACKS / pack
+    try:
+        p = json.loads((d / "pack.json").read_text(encoding="utf-8"))
+        if p.get("video_id") != vid:
+            return None
+        size = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", p["video_file"]],
+                              capture_output=True, text=True, check=False).stdout.strip().split(",")
+        day = datetime.fromisoformat(p["publish_at"]).astimezone(timezone.utc).strftime("%Y%m%d")
+        return {"title": p["title"], "description": (d / "description.txt").read_text(encoding="utf-8-sig"), "duration": int(p["duration"]),
+                "upload_date": day, "width": int(size[0]), "height": int(size[1])}
+    except (OSError, KeyError, ValueError, IndexError):
+        return None
+
+
 def main():
     pub = public_ids()
     rows = []
@@ -268,10 +293,13 @@ def main():
     for vid, pack, group, pages, chapters in rows:
         m = meta.get(vid)
         if not m:
-            if vid not in old:
+            if vid in old:
+                res.append(old[vid])
+                continue
+            m = pack_meta(vid, pack)
+            if not m:
                 sys.exit(f"אין נתונים על {vid}, לא כותבים כלום")
-            res.append(old[vid])
-            continue
+            print("אזהרה: יוטיוב לא נתן לקרוא, הנתונים מהחבילה", vid, pack)
         d = m["upload_date"]
         chapters = [c for c in chapters if c[0] < m["duration"]]
         item = {"id": vid, "group": group, "pages": pages, "title": m["title"], "description": describe(m, "kurs" if pack.startswith("kurs-") else "", chapters),
