@@ -15,7 +15,8 @@ const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 // מעבר למכסה גוגל מחייבת כסף, ולכן התקרה כאן קשיחה: אם המונה לא זמין – לא מקריאים (הדף עובר לקול המכשיר).
 const GC_MONTH = 250000;                       // תווים לכל האתר בחודש (לפי שעון קליפורניה, כמו החיוב)
 // להמשיך ב-Orus מעבר לזה (בתשלום) - רק בהחלטה של גילעד: להוסיף ל-wrangler.toml  [vars] GC_MONTH = "600000"  ולפרוס
-const monthCap = env => Number(env.GC_MONTH) || GC_MONTH;
+// GC_MONTH_FOR = "2026-12" מגביל את GC_MONTH לחודש הזה בלבד; בחודש הבא חוזרים ל-GC_MONTH שבקוד
+const monthCap = env => (!env.GC_MONTH_FOR || env.GC_MONTH_FOR === new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()).slice(0, 7)) && Number(env.GC_MONTH) || GC_MONTH;
 const TTS_PER = 15000, TTS_DAY = 30000;        // תווים לכתובת ביום / לכל האתר ביום
 const DAF_PER = 3000, DAF_DAY = 6000;          // הקראת דפים: חלק קטן מתוך זה (לא בנוסף), כדי שהכלי עצמו יישאר עם הרוב
 const CACHE_DAYS = 30;
