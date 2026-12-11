@@ -30,7 +30,7 @@
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 
   var S = { bytes: null, name: '', doc: null, pages: [], items: [], mode: 'text', zoom: 1, dirty: false, sample: false, sel: null, color: '#111111', id: 1, busy: false, pending: null, out: null };
-  var MODES = { text: 'לחצו על קו ריק או בכל מקום בדף – ומקלידים.', sig: 'לחצו במקום שבו צריך לחתום.', date: 'לחצו איפה לכתוב את התאריך של היום.', check: 'לחצו על תיבה או במקום שבו צריך וי.', white: 'לחצו על מה שצריך להסתיר – יופיע מלבן לבן שאפשר להגדיל.' };
+  var MODES = { text: 'לחצו על קו ריק או בכל מקום בדף – ומקלידים.', sig: 'לחצו במקום שבו צריך לחתום.', date: 'לחצו איפה לכתוב את התאריך של היום.', check: 'לחצו על תיבה או במקום שבו צריך וי.', white: 'לחצו על מה שרוצים לכסות. שימו לב: המלבן הלבן רק מכסה ולא מוחק – הטקסט שמתחתיו נשאר בקובץ.' };
   function msg(t, cls) { var m = $('ch-msg'); m.textContent = t || ''; m.className = 'ch-msg ' + (cls || ''); }
   function hint() { $('ch-hint').textContent = MODES[S.mode]; }
   function today() { var d = new Date(); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
