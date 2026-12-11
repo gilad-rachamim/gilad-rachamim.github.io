@@ -25,3 +25,11 @@
   .ms-tbl td,.ms-tbl th{height:56px}
   @page{margin:12mm}
 }
+/* טלפון: שמות הימים לא חופפים כשעמודת השעות פעילה (מסך בלבד) */
+@media screen and (max-width:420px){
+  .ms-tbl th{font-size:.7rem;padding:6px 0}
+  .ms-tbl th[style*="34px"]{width:22px!important}
+  .ms-tbl th[style*="70px"]{width:58px!important}
+  .ms-tbl input[dir=ltr]{font-size:.7rem;padding:2px 0;letter-spacing:-.02em}
+}
+@media screen and (max-width:340px){.ms-tbl th{font-size:.64rem}}
