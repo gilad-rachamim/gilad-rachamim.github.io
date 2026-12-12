@@ -102,7 +102,7 @@
    "n": "נפש, אבל ותמיכה",
    "e": "💙",
    "prefix": [
-    "/nefesh/",
+    "/kelim/maakav-hergelim/", "/nefesh/",
     "/kodesh/azkara/",
     "/kodesh/yahrzeit/",
     "/limudim/ilui/",
@@ -242,7 +242,7 @@
    ]
   }
  ],
- "info": [
+ "info": ["/kelim/sfarim/", 
   "/kelim/madrichim/",
   "/kelim/katalog/", "/kelim/pratiut/", "/kelim/takanon/",
   "/kelim/negishut/",
