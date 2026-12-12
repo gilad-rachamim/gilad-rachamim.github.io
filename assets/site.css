@@ -277,3 +277,13 @@ html.hkd-open{scroll-padding-bottom:8.5rem}
 @supports (animation-timeline:view()){.reveal{animation:rvl linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
 @keyframes rvl{from{transform:translateY(22px)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.reveal{animation:none!important}.halo::before{animation:none;opacity:.8}}
+
+/* מחליף ארבע השפות (tools/i18n.py): גובה קבוע, בלי JS */
+.hk-lang{display:flex;justify-content:center;align-items:center;gap:.15rem;min-height:46px;padding:2px 6px;border-bottom:1px solid var(--line,#8884);font-size:.92rem;box-sizing:border-box}
+.hk-lang a{display:inline-flex;align-items:center;min-height:40px;padding:0 .7rem;border:1px solid transparent;border-radius:99px;text-decoration:none;color:inherit;white-space:nowrap}
+.hk-lang a[aria-current=page]{border-color:currentColor;font-weight:700}
+.hk-lang a:hover,.hk-lang a:focus-visible{text-decoration:underline}
+.lang-hint{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:90;display:flex;gap:.6rem;align-items:center;justify-content:center;max-width:32rem;margin:0 auto;padding:.5rem .7rem;border-radius:14px;background:#14202b;color:#fff;box-shadow:0 6px 24px #0006;font-size:.95rem}
+.lang-hint a{color:#fff;font-weight:700;text-decoration:underline;min-height:40px;display:inline-flex;align-items:center}
+.lang-hint button{background:none;border:0;color:#fff;font-size:1.4rem;min-width:40px;min-height:40px;cursor:pointer}
+@media print{.lang-hint{display:none}}
