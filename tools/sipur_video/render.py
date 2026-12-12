@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.expanduser('~/.claude/skills/tool-promo-video/scripts
 os.environ.setdefault('TTS_TAG', 'sipur-video')
 import voice
 
-FPS, SR, CEIL = 25, 48000, 675000
+FPS, SR = 25, 48000
 MORE = 'עוד סיפור לשבת מחכה לכם. בקשו מאבא או מאמא.'
 TAGS = {'[שקט]': ('silence', 1.2), '[וואו]': ('wow', 1.3), '[נהנון]': ('silence', 0.5)}
 
@@ -45,8 +45,6 @@ def load_wav(p):
 
 def tts(text):
     s = speak(text)
-    if voice.gc_used() + len(s) > CEIL:
-        raise SystemExit('עצירה: מכסת Orus תעבור את %d' % CEIL)
     p, _ = voice.tts_raw(s)
     return load_wav(p)
 
