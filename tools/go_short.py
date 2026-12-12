@@ -30,6 +30,7 @@ SHARE = {  # שליחת המדריך להורים לחבר
     "sefer-taktziv": "/kesef/taktziv/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
     "sefer-shutafim": "/kelim/shutafim/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
     # ספר "לא חוסכים על החיים" (12.12.2026): כתובות קבועות – מחליפים כאן יעד בלי לגעת בספר
+    "sefer-kesef": "/kesef/sefer-kesef/?utm_source=sefer&utm_medium=share&utm_campaign=kesef_haim",
     "sefer-kesef-taktziv": "/kesef/taktziv/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
     "sefer-kesef-bruto": "/kesef/bruto-neto/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
     "sefer-kesef-tlush": "/kesef/tlush/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
