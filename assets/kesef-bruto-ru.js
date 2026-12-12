@@ -44,6 +44,8 @@
     $('br-pct').textContent = Math.round(r.net / gross * 100) + '% от брутто остаётся на руки';
     $('br-t').textContent = sh(r.tax); $('br-bl').textContent = sh(r.bl); $('br-he').textContent = sh(r.he);
     $('br-penv').textContent = sh(r.pen); $('br-ksv').textContent = sh(r.ks);
+    $('br-taxs').textContent = sh(r.tax + r.bl + r.he); $('br-saves').textContent = sh(r.pen + r.ks);
+    $('br-savel').textContent = r.pen + r.ks >= 1 ? 'И ещё ' + sh(r.pen + r.ks) + ' – накопления на ваше имя' : '';
     $('br-ny').textContent = sh(r.net * 12); $('br-gy').textContent = sh(gross * 12);
     $('br-ebl').textContent = sh(e.bl); $('br-epen').textContent = sh(e.pen); $('br-epit').textContent = sh(e.pit); $('br-etot').textContent = sh(e.total);
     var hrs = num($('br-hrs')) || 182; $('br-hr').textContent = (Math.round(r.net / hrs * 100) / 100).toLocaleString('ru-RU') + ' ₪';
