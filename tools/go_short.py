@@ -35,6 +35,7 @@ SHARE = {  # שליחת המדריך להורים לחבר
     "tosaf": "/kelim/machshev/chatima/tosaf/?utm_source=go&utm_medium=send_to_pc&utm_campaign=tosaf",  # שליחה מהטלפון למחשב (10.12.2026)
     "daf": "/kelim/tochen/hakraa/?tzilum=1&utm_source=whatsapp&utm_medium=share&utm_campaign=daf_tzilum",  # לצלם דף ולשמוע (7.12.2026)
     "horim": "/kelim/horut/hadrachat-horim/?utm_source=go&utm_medium=short&utm_campaign=horut",  # קורס הדרכת ההורים (5.12.2026)
+    "sefer-40": "/kelim/maakav-hergelim/?utm_source=sefer&utm_medium=pdf&utm_campaign=super-al",  # לוח 40 יום בסוף הספר (12.12.2026)
 }
 MOHALIM = {
     "hazmana": "/mohel/hazmana/", "moed": "/mohel/moed/", "checklist": "/mohel/checklist/", "shirim": "/mohel/shirim/",
