@@ -490,11 +490,27 @@ assert.equal(count('SELECT COUNT(*) AS n FROM reports WHERE who = ?1 OR about = 
 assert.equal(count('SELECT COUNT(*) AS n FROM reports WHERE who = 0 OR about = 0'), 2);
 for (const [tbl, col] of [['cards', 'who'], ['photos', 'who'], ['mailq', 'who'], ['waitlist', 'id']]) assert.equal(count(`SELECT COUNT(*) AS n FROM ${tbl} WHERE ${col} = ?`, him2.id), 0, tbl);
 delete env.OPEN;
+// פתיחה לפי שעה, מתג חירום, ומייל פתיחה רק עם OPEN_MAIL
+env.OPEN_AT = new Date(Date.now() - 60000).toISOString();
+assert.equal((await as(her, '/browse'))[1].state, 'open');
+env.OPEN = '0';
+assert.equal((await as(her, '/browse'))[1].state, 'closed');
+delete env.OPEN;
+const openRows = () => count("SELECT COUNT(*) AS n FROM mailq WHERE kind = 'open'");
+const visit = () => worker.fetch(new Request('https://x/count'), env);
+await visit(); assert.equal(openRows(), 0);
+env.OPEN_MAIL = '1';
+await visit(); await visit();
+assert.equal(openRows(), count("SELECT COUNT(*) AS n FROM waitlist WHERE status = 'free'"));
+delete env.OPEN_MAIL;
+env.OPEN_AT = new Date(Date.now() + 3600000).toISOString();
+assert.equal((await as(her, '/browse'))[1].state, 'closed');
+delete env.OPEN_AT;
 // נוסחי המיילים בסקריפט: כל סוג שהשרת שולח מוכר שם
 const gs = readFileSync(new URL('../leads-apps-script.gs', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const fn = gs.slice(gs.indexOf('function kesherMailBody_'), gs.indexOf('function kesherMail_('));
 const mailBody = new Function('CFG', 'gBtn', 'KESHER_OPEN_AT', fn + '; return kesherMailBody_;')({ SITE: 'https://hakelim.com' }, (u2, t) => `<a href="${u2}">${t}</a>`, 20);
-for (const kind of ['login', 'approved', 'fix', 'cards', 'offer', 'match']) {
+for (const kind of ['login', 'approved', 'fix', 'cards', 'offer', 'match', 'open']) {
   const [subject, html] = mailBody({ kind, token: 'TKN', code: 'CODE', n: 0, total: 20 });
   assert.ok(subject && html.includes('#me=TKN'), kind);
   assert.ok(!html.includes('undefined'), kind);
@@ -504,7 +520,7 @@ for (const kind of ['login', 'approved', 'fix', 'cards', 'offer', 'match']) {
 const send = gs.slice(gs.indexOf('function kesherMail_('), gs.indexOf('var m = kesherMailBody_(j)'));
 assert.ok(send.includes("j.kind === 'report'") && send.includes('CFG.OWNER_EMAIL'));
 const known = gs.match(/KESHER_KINDS = \[([^\]]*)\]/)[1];
-for (const kind of ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards', 'offer', 'match', 'report']) assert.ok(known.includes(`'${kind}'`), kind);
+for (const kind of ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards', 'offer', 'match', 'report', 'open']) assert.ok(known.includes(`'${kind}'`), kind);
 // מצב הבודק: כבוי בלי סוד; אסימון בודק נדחה בכל נתיב אמיתי, ואסימון נרשם נדחה ב-/review/*
 assert.equal((await call('/review/enter', { code: 'x' }, '9.9.9.1'))[0], 404);
 env.REVIEW_CODE = 'review-code-for-test';

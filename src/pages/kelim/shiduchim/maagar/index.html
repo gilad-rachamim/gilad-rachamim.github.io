@@ -4,6 +4,7 @@
  "title": "מאגר שידוכים בחינם לחתונה, בלי דמי שדכנות | קשר לחיים",
  "description": "מאגר שידוכים בחינם למי שמחפשים להתחתן: כל כרטיס עובר אישור, דרך הקשר נפתחת רק כששני הצדדים אומרים כן, בלי מנוי, בלי דמי שדכנות ובלי פרסומות.",
  "no_pixel": true,
+ "head_pre": "<script>try{var m=location.hash.match(/[#&]me=([0-9A-Za-z]{10,24})/);if(m){localStorage.setItem('sh-me',m[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}</script>",
  "head": "<link rel=\"stylesheet\" href=\"/assets/shiduchim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"מאגר השידוכים בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. ההצטרפות, העלאת הכרטיס, הצפייה והבקשה לשיחה בחינם. אין מנוי, אין דמי שדכנות ואין פרסומות. מי שרוצה יכול להיות שותף במיזם, וזה לא נותן שום יתרון במאגר.\"}}, {\"@type\": \"Question\", \"name\": \"מי רואה את הכרטיס שלי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"רק מי שהכרטיס שלו עצמו אושר, מהמין השני, אחרי כניסה מהמייל. שום כרטיס לא מופיע בדף הציבורי, במפת האתר או בגוגל. המייל ודרך הקשר לא מוצגים.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להעלות כרטיס בלי תמונה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. אפשר לבחור תמונה שרואה כל מי שרואה את הכרטיס, תמונה שנפתחת רק אחרי ששניכם אמרתם כן, או כרטיס בלי תמונה.\"}}, {\"@type\": \"Question\", \"name\": \"איך מקבלים את הטלפון של הצד השני?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לוחצים \\\"אשמח לשיחה\\\". אם הצד השני אומר כן, לשניכם נפתחת דרך הקשר שכל אחד כתב בכרטיס שלו: טלפון, מייל, הורה או שדכן. לפני כן היא לא נחשפת.\"}}, {\"@type\": \"Question\", \"name\": \"מה קורה אם לא עונים לי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"אחרי עשרה ימים בלי תשובה הבקשה נסגרת, ומופיע רק \\\"לא התקדם הפעם\\\". אין הודעת דחייה ואין סיבה, כדי שאף אחד לא ייפגע.\"}}, {\"@type\": \"Question\", \"name\": \"איך מוחקים את הפרטים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בדף האישי יש מחיקה של הכרטיס והתמונה, ובאזור האישי יש הסרה מלאה מהרשימה. המחיקה מיידית. בגיבויים האוטומטיים של ספק השרת הנתונים נעלמים אחרי זמן קצר נוסף.\"}}]}</script>",
  "foot": "<script src=\"/assets/shiduchim.js\" defer></script><script src=\"/assets/shiduchim-maagar.js\" defer></script><script src=\"/assets/shiduchim-daf.js\" defer></script>",
  "crumbs": [
@@ -45,9 +46,12 @@
         </form>
       </details>
       <p class="sh-demo" id="mg-small" hidden></p>
+      <p class="sh-demo">אנחנו בתחילת הדרך. כל כרטיס נבדק אישית, ועוד מצטרפים. שווה לחזור.</p>
       <div class="mg-grid" id="mg-grid"></div>
       <div class="sh-note" id="mg-empty" hidden><p id="mg-empty-t"></p><div class="sh-row"><button type="button" class="btn btn-line" id="mg-empty-clear">לנקות סינון</button></div></div>
       <div class="sh-row"><button type="button" class="btn btn-line" id="mg-more" hidden>עוד כרטיסים</button></div>
+      <div class="sh-note" style="margin-top:1rem"><b>לא מצאתם עדיין?</b> מי שחסר כאן נמצא אצל החברים שלכם.<div data-sh-invite="maagar" style="margin-top:.6rem"></div></div>
+      <p class="sh-demo">☕ נפגשתם דרך המאגר? 50 ₪ לקפה בפגישה הראשונה עליי, ומתנה אישית לכל אחד. כתבו לי.</p>
     </div>
     <div id="mg-p-offers" role="tabpanel" hidden><div id="mg-offers"></div></div>
     <div id="mg-p-card" role="tabpanel" hidden>
@@ -108,7 +112,7 @@
 <section class="k-sec" aria-labelledby="mg-diff-h">
   <h2 id="mg-diff-h">מה שונה ממאגרי שידוכים אחרים</h2>
   <p>יש מאגרי שידוכים שגובים מנוי, ויש שדכנים שגובים דמי שדכנות. כאן זה מיזם חסד, בלי כוונת רווח: אין תשלום בשום שלב ואין פרסומות. המאגר פתוח לכל מי שמחפשים קשר שמוביל לחתונה, דתיים, מסורתיים וחילונים, רווקים, גרושים ואלמנים, גם בפרק ב.</p>
-  <p>המאגר בתחילת דרכו, ואנחנו אומרים את זה בגלוי. הוא נפתח לצפייה כשיש לפחות שלושה כרטיסים מאושרים מכל צד. כל מי שמצטרף ומזמין חבר מקרב את זה.</p>
+  <p>המאגר בתחילת דרכו, ואנחנו אומרים את זה בגלוי. הוא פתוח מ-13.12.2026. כל מי שמצטרף ומזמין חבר מגדיל את הסיכוי של כולם.</p>
 </section>
 
 <section class="k-sec" aria-labelledby="mg-faq-h">
