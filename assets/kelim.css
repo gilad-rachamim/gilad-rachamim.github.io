@@ -171,6 +171,26 @@ body[data-site]{--sans:"Assistant UI",system-ui,sans-serif;--serif:"Frank Ruhl U
 @media screen{main>.seo-txt,main>.seo-faq,body>.site-foot{content-visibility:auto;contain-intrinsic-size:auto 60rem}}
 /* עמוד הכלים (27.11.2026): טקסט ההסבר גבוה מההערכה, והקישורים שבו "כיסו" את כותרות השאלות בבדיקת הנגישות */
 @media screen{body[data-tool="kelim_home"]>main>.seo-txt{contain-intrinsic-size:auto 120rem}}
+/* עמוד הכלים (12.12.2026): הדף ארוך (כ-27,000 פיקסלים) וחישוב העיצוב שלו תקע את הטלפון; מקטעים מתחת למסך הראשון מחושבים רק כשמתקרבים. הגובה נמדד ברוחב 412 */
+@media screen{
+  body[data-tool="kelim_home"] #movilim,body[data-tool="kelim_home"] #mevukashim,body[data-tool="kelim_home"] #sefer,body[data-tool="kelim_home"] #sirtonim,body[data-tool="kelim_home"] #sipur,body[data-tool="kelim_home"] #chadash,body[data-tool="kelim_home"] #tchumim,body[data-tool="kelim_home"] #shutafim,body[data-tool="kelim_home"] #kurs,body[data-tool="kelim_home"] #rotzim,body[data-tool="kelim_home"] #litmoch,body[data-tool="kelim_home"] #truma,body[data-tool="kelim_home"] #botim,body[data-tool="kelim_home"] #mi{content-visibility:auto;scroll-margin-top:5rem}
+  body[data-tool="kelim_home"] #movilim{contain-intrinsic-size:auto 5350px}
+  /* קפיצה לעוגן: מחשבים הכול לפני הגלילה, אחרת נוחתים במקום הלא נכון */
+  html.cv-off body[data-tool="kelim_home"] main>*{content-visibility:visible!important}
+  body[data-tool="kelim_home"] #mevukashim{contain-intrinsic-size:auto 760px}
+  body[data-tool="kelim_home"] #sefer{contain-intrinsic-size:auto 1400px}
+  body[data-tool="kelim_home"] #sirtonim{contain-intrinsic-size:auto 320px}
+  body[data-tool="kelim_home"] #sipur{contain-intrinsic-size:auto 550px}
+  body[data-tool="kelim_home"] #chadash{contain-intrinsic-size:auto 1450px}
+  body[data-tool="kelim_home"] #tchumim{contain-intrinsic-size:auto 5300px}
+  body[data-tool="kelim_home"] #shutafim{contain-intrinsic-size:auto 450px}
+  body[data-tool="kelim_home"] #kurs{contain-intrinsic-size:auto 370px}
+  body[data-tool="kelim_home"] #rotzim{contain-intrinsic-size:auto 250px}
+  body[data-tool="kelim_home"] #litmoch{contain-intrinsic-size:auto 1040px}
+  body[data-tool="kelim_home"] #truma{contain-intrinsic-size:auto 800px}
+  body[data-tool="kelim_home"] #botim{contain-intrinsic-size:auto 950px}
+  body[data-tool="kelim_home"] #mi{contain-intrinsic-size:auto 790px}
+}
 @media screen{body[data-tool="zmanim"]>main>.seo-txt{contain-intrinsic-size:auto 210rem}}
 /* פרשת השבוע (1.12.2026): כמה מקטעי הסבר ארוכים; ההערכה הקצרה הסתירה כותרות בבדיקת הנגישות */
 @media screen{body[data-tool="parasha"]>main>.seo-txt{content-visibility:visible}}
