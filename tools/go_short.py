@@ -23,6 +23,7 @@ GUIDE = {  # שם קצר -> נתיב היעד
 }
 SHARE = {  # שליחת המדריך להורים לחבר
     "miketz": "/kodesh/sipurim/parasha/miketz/?utm_source=video&utm_medium=share&utm_campaign=miketz",  # הכתובת הצרובה בסרטון (10.12.2026)
+    "shemot": "/kodesh/sipurim/parasha/shemot/?utm_source=video&utm_medium=share&utm_campaign=shemot",  # סרטון "התיבה הקטנה" (12.12.2026)
     "chadashot": "/kelim/machshev/chadashot/?utm_source=whatsapp&utm_medium=share&utm_campaign=news_push",  # החדשות ישר לטלפון (10.12.2026)
     "ulpan-yt": "/kelim/shir/ulpan/?utm_source=youtube&utm_medium=video&utm_campaign=ulpan_minuf",  # מינוף האולפן (7.12.2026)
     "ulpan-fb": "/kelim/shir/ulpan/?utm_source=facebook&utm_medium=social&utm_campaign=ulpan_minuf",
