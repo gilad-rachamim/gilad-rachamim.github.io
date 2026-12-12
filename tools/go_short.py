@@ -29,6 +29,16 @@ SHARE = {  # שליחת המדריך להורים לחבר
     "sefer-zugiut": "/kelim/horut/zugiut/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
     "sefer-taktziv": "/kesef/taktziv/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
     "sefer-shutafim": "/kelim/shutafim/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    # ספר "לא חוסכים על החיים" (12.12.2026): כתובות קבועות – מחליפים כאן יעד בלי לגעת בספר
+    "sefer-kesef-taktziv": "/kesef/taktziv/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-bruto": "/kesef/bruto-neto/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-tlush": "/kesef/tlush/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-ribit": "/kesef/ribit-dribit/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-halvaa": "/kesef/halvaa/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-zikna": "/kesef/kitzbat-zikna/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-minuyim": "/kesef/minuyim/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-yeladim": "/kesef/yeladim/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-kelim": "/kesef/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
     "miketz": "/kodesh/sipurim/parasha/miketz/?utm_source=video&utm_medium=share&utm_campaign=miketz",  # הכתובת הצרובה בסרטון (10.12.2026)
     "chadashot": "/kelim/machshev/chadashot/?utm_source=whatsapp&utm_medium=share&utm_campaign=news_push",  # החדשות ישר לטלפון (10.12.2026)
     "ulpan-yt": "/kelim/shir/ulpan/?utm_source=youtube&utm_medium=video&utm_campaign=ulpan_minuf",  # מינוף האולפן (7.12.2026)
