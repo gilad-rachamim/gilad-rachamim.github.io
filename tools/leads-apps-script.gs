@@ -1061,6 +1061,75 @@ function kursOnce_(dryRun) {
   return sent;
 }
 function kursOnceDry() { return kursOnce_(true); }
+// 12.12.2026: פעימה אחרונה של דמי חנוכה ללידי הקורס. גילעד אישר את הנוסח והשליחה. חד-פעמי, רק ב-12.12.
+var KURS_LAST_DAY = '2026-12-12';
+var KURS_LAST_CAP = 470;
+function kursLastMail_(name) {
+  var url = CFG.SITE + '/matana/claude/shidrug/?utm_source=mail&utm_medium=once&utm_campaign=kurs_last';
+  var first = String(name || '').trim().split(/\s+/)[0], BR = '<br><br>';
+  // שם ריק/ממלא מקום בגיליון ("ללא שם"), מייל או מספר – פונים בלי שם
+  if (!/^[א-תA-Za-z][א-תA-Za-z'"׳״-]+$/.test(first) || /^(ללא|חסר|לא|אנונימי|מתעניין|ליד|test|בדיקה)$/i.test(first)) first = '';
+  return ['🕎 הערב האחרון של דמי חנוכה: קורס שני במתנה לחבר',
+    'שלום' + (first ? ' ' + first : '') + ',' + BR +
+    'אני גילעד, מפעיל מיזם חסד, ולכן אני מאפשר מחיר סמלי בלבד, וגם קופון למי שקשה לו.' + BR +
+    '<b>הערב נגמרים דמי החנוכה:</b> מי שמצטרפים לקורס Claude עד הלילה מקבלים קורס שני במתנה לחבר. פשוט משיבים למייל עם הכתובת שלו.' + BR +
+    '147 ₪ זה באמת כלום לעומת מה שתקבלו: 29 שיעורים בעברית פשוטה, בלי לדעת לתכנת.' + BR +
+    'ולמה לא בחינם? כי מה שמקבלים בחינם נוטה להישאר בצד. את הסכום הסמלי אני מבקש כדי שזה באמת ישפיע עליכם ולא יעבור לידכם, וחבל.' + BR +
+    'את כל מה שבניתי במיזם בניתי ככה: ישבתי, השקעתי ולמדתי. מי שמשקיע הוא זה שמרוויח, ורק כך אפשר לבנות דבר כזה.' + BR +
+    gBtn(url, 'להצטרף לקורס ב-147 ₪') + BR +
+    '147 ₪ בתשלום חד-פעמי ל-30 הנרשמים הראשונים, אחר כך 247 ₪. לא התאים? החזר מלא תוך 14 יום.<br>קשה לכם כרגע? השיבו למייל ואשלח קופון אישי.' + BR +
+    'גילעד<br>מיזם חסד ללא כוונות רווח'];
+}
+// שולח לכולם; נעצר לפני מגבלת 6 הדקות וממשיך לבד בטריגר
+function kursLast() { return kursLast_(false); }
+function kursLastDry() { return kursLast_(true); }
+function kursLast_(dryRun) {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'kursLast') ScriptApp.deleteTrigger(t); });
+  var now = new Date(), start = now.getTime();
+  if (!dryRun && (isShabbatOrHoliday(now) && Number(Utilities.formatDate(now, CFG.TZ, 'H')) < 17 || today_() !== KURS_LAST_DAY)) { log('kursLast: לא עכשיו'); return 0; }
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) { log('kursLast: ריצה אחרת פעילה'); ScriptApp.newTrigger('kursLast').timeBased().after(2 * 60 * 1000).create(); return 0; }
+  var props = PropertiesService.getScriptProperties();
+  var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+  var blocked = removedEmails_(data), seen = {}, skip = {}, n = 0, fail = 0, more = false;
+  data.forEach(function (x) { if (/^קנה/.test(String(x[C['סטטוס']])) || x[C['סטטוס']] === 'לא רלוונטי') skip[String(x[C['מייל']]).toLowerCase()] = 1; });
+  var dayKey = 'series-sent:' + today_();
+  // לידי Claude קודם, כי Gmail מוגבל לכ-500 ביום והרשימה ארוכה מזה (מהחדש לישן)
+  var claude = [], rest = [];
+  for (var k = data.length - 1; k >= 1; k--) (giftSlug_(data[k][C['מקור']]) === 'claude' ? claude : rest).push(k);
+  var order = claude.concat(rest), nClaude = 0;
+  for (var q = 0; q < order.length; q++) {
+    var i = order[q], r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
+    if (!isGift_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !em || seen[em] || blocked[em] || skip[em]) continue;
+    if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
+    seen[em] = 1;
+    if (props.getProperty('kurs-last:' + em)) continue;
+    if (dryRun) { n++; if (giftSlug_(r[C['מקור']]) === 'claude') nClaude++; continue; }
+    if (Number(props.getProperty(dayKey) || 0) >= KURS_LAST_CAP) { log('kursLast: הגענו לתקרה היומית'); break; }
+    if (Date.now() - start > 270000) { more = true; break; }
+    try {
+      var m = kursLastMail_(r[C['שם']]);
+      var html = wrapGift(m[1], unsubLink(r[C['טוקן']]), 'claude');
+      var msg = { to: raw, subject: m[0], htmlBody: html, body: toText(html), name: 'גילעד רחמים – מיזם חסד', replyTo: CFG.OWNER_EMAIL };
+      adLabel_(msg); salesFooter_(msg);
+      var wait = API_LAST + API_GAP_MS - Date.now(); if (wait > 0) Utilities.sleep(wait);
+      API_LAST = Date.now();
+      gmailApiSend_(msg);
+      props.setProperty('kurs-last:' + em, '1');
+      props.setProperty('kurs-once:' + em, '1');
+      props.setProperty(dayKey, String(Number(props.getProperty(dayKey) || 0) + 1));
+      n++; fail = 0;
+    } catch (err) {
+      log('kursLast, שורה ' + (i + 1) + ': ' + err);
+      if (/per minute|rate.?limit/i.test(String(err))) { more = true; break; }
+      if (++fail >= 8 || /quota|per day|daily/i.test(String(err))) { log('kursLast: נעצר, ' + err); break; }
+    }
+  }
+  if (more) ScriptApp.newTrigger('kursLast').timeBased().after(60 * 1000).create();
+  log((dryRun ? 'dry ' : '') + 'kursLast: ' + n + (dryRun ? ' · claude ' + nClaude : '') + (more ? ' (ממשיך)' : ' (סיום)'));
+  lock.releaseLock();
+  return n;
+}
 // בלוק קבוע בתחתית כל מייל בסדרה (3.12.2026, בקשת גילעד): איך נולד המיזם + כפתור למילה טובה בווטסאפ
 function originBlock_(slug, short) {
   var praise = 'גילעד, קיבלתי את המיילים שלך ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש. אתה גיבור, ממשיכים איתך 💚';
