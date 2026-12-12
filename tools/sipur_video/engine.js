@@ -123,6 +123,10 @@
     const y = (it.y || 0) - (it.hop ? Math.abs(Math.sin(t * 5.2 + (it.x || 0))) * 46 : 0);
     const o = Object.assign({}, it, { x, y, t });
     switch (it.k) {
+      case 'baby': return A.baby(c, o);
+      case 'teiva': return A.teiva(c, o);
+      case 'reeds': return A.reeds(c, o);
+      case 'pot': return A.pot(c, o);
       case 'cat': return A.cat(c, o);
       case 'table': return A.shabbatTable(c, Object.assign(o, { y: undefined, w: (it.w || 1300) * Math.max(vx, 0.8), loaf: vx < 1 ? 0.55 : 0.86 }));
       case 'bed': return A.bed(c, o);
