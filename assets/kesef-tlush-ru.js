@@ -37,6 +37,8 @@
     $('tr-t').textContent = sh(r.tax); $('tr-cr').textContent = '−' + sh(r.credit);
     $('tr-bl').textContent = sh(r.bl); $('tr-he').textContent = sh(r.he);
     $('tr-penv').textContent = sh(r.pen); $('tr-ksv').textContent = sh(r.ks);
+    $('tr-saves').textContent = sh(r.pen + r.ks);
+    $('tr-savel').textContent = r.pen + r.ks >= 1 ? 'И ещё ' + sh(r.pen + r.ks) + ' – накопления на ваше имя' : '';
     $('tr-year').textContent = sh(r.year);
     var m = $('tr-min');
     if (r.belowMin) { m.className = 'tr-warn'; m.textContent = '⚠️ Брутто ниже минимальной зарплаты для ставки ' + job + '% (' + sh(r.minFor) + '). Если это полный месяц работы – стоит спросить работодателя.'; }
