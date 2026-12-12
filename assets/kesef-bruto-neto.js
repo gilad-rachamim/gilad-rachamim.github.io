@@ -20,6 +20,10 @@
     $('bn-pct').textContent = Math.round(net / gross * 100) + '% מהברוטו';
     $('bn-t').textContent = sh(t); $('bn-bl').textContent = sh(bl); $('bn-he').textContent = sh(he);
     $('bn-penv').textContent = sh(penAmt); $('bn-ksv').textContent = sh(ksAmt);
+    $('bn-taxs').textContent = sh(t + bl + he); $('bn-saves').textContent = sh(penAmt + ksAmt);
+    var emp = gross * (pen > 0 ? .125 : 0);
+    $('bn-emp').textContent = sh(emp); $('bn-all').textContent = sh(penAmt + ksAmt + emp);
+    $('bn-savel').textContent = penAmt + ksAmt >= 1 ? 'ועוד ' + sh(penAmt + ksAmt) + ' לחיסכון על שמכם' + (emp ? ', והמעסיק מוסיף בערך ' + sh(emp) : '') : '';
     $('bn-year').textContent = sh(net * 12);
     $('bn-out').hidden = false;
     try { localStorage.setItem('kelim_bruto_neto', JSON.stringify({ g: $('bn-g').value, p: $('bn-p').value, pen: $('bn-pen').value, ks: $('bn-ks').value })); } catch (e) {}
