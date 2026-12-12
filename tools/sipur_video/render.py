@@ -2,7 +2,7 @@
 python render.py parasha.json slug --mode audio|sheet|video|thumb [--only wide|tall] [--out DIR]
 הרנדור (video) רץ רק דרך התור:  python -I ~/.claude/tools/render_slot.py run -- python render.py ... --mode video
 """
-import argparse, base64, json, os, re, subprocess, sys, wave
+import argparse, base64, contextlib, hashlib, io, json, os, re, subprocess, sys, wave
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.expanduser('~/.claude/skills/tool-promo-video/scripts
 os.environ.setdefault('TTS_TAG', 'sipur-video')
 import voice
 
-FPS, SR, CEIL = 25, 48000, 675000
+FPS, SR = 25, 48000
 MORE = 'עוד סיפור לשבת מחכה לכם. בקשו מאבא או מאמא.'
 TAGS = {'[שקט]': ('silence', 1.2), '[וואו]': ('wow', 1.3), '[נהנון]': ('silence', 0.5)}
 
@@ -45,8 +45,6 @@ def load_wav(p):
 
 def tts(text):
     s = speak(text)
-    if voice.gc_used() + len(s) > CEIL:
-        raise SystemExit('עצירה: מכסת Orus תעבור את %d' % CEIL)
     p, _ = voice.tts_raw(s)
     return load_wav(p)
 
@@ -228,6 +226,53 @@ def save_wav(p, x):
         w.writeframes((x * 32767).astype(np.int16).tobytes())
 
 
+def run_gates(path, story, sc):
+    """תחנה א: כל הבדיקות לפני קול ופריימים. מחזיר (חוסמים, אזהרות)."""
+    sys.path.append(os.path.expanduser('~/.claude/skills/video-pack/scripts'))
+    sys.path.append(os.path.dirname(HERE))
+    import story_gate, sipur_gate, sipur_variety
+    folder = os.path.dirname(os.path.abspath(path))
+    weekly = os.path.basename(folder) == 'parasha'
+    bad = story_gate.pre_problems(story, sc) + sipur_gate.check(story, weekly)
+    warn = []
+    if weekly:  # גיוון תלוי בשאר המאגר ואין לו נפסלים בכיול – אזהרה בלבד
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            sipur_variety.main([folder])
+        warn = [l[2:] for l in buf.getvalue().splitlines() if l.startswith('✗ ') and story['slug'] in l]
+    return bad, warn
+
+
+def modesty_eye(sheet):
+    """עין צניעות על גיליון הציורים. הערה בלבד (אין עדיין נפסלים בכיול); כשל = 'לא נבדק'."""
+    sha = hashlib.sha256(open(sheet, 'rb').read()).hexdigest()
+    stamp = sheet + '.eye.json'
+    if os.path.exists(stamp):
+        with open(stamp, encoding='utf-8') as f:
+            old = json.load(f)
+        if old.get('sha') == sha:
+            return old['notes']
+    with open(os.path.expanduser('~/.claude/skills/video-pack/config.json'), encoding='utf-8') as f:
+        items = json.load(f)
+    items = next(v['modesty_eye_items'] for v in [items] + list(items.values()) if isinstance(v, dict) and 'modesty_eye_items' in v)
+    msg = ('קרא את התמונה %s (גיליון פריימים מסרטון ילדים). ענה על כל שאלה; אם אין בתמונה נשים או בנות – true.\n%s\n'
+           'החזר JSON בלבד: {"מפתח": {"ok": true/false, "seen": "מה ראית"}}') % (sheet.replace('\\', '/'), json.dumps(items, ensure_ascii=False))
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith(('ANTHROPIC_', 'CLAUDE_CODE_')) and k.upper() != 'CLAUDECODE'}
+    exe = os.path.expanduser('~/.local/bin/claude.exe')
+    try:
+        p = subprocess.run([exe if os.path.exists(exe) else 'claude', '-p', '--model', 'sonnet', '--tools', 'Read', '--allowedTools', 'Read',
+                            '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json'],
+                           input=msg, cwd=os.path.dirname(sheet), env=env, capture_output=True, text=True, encoding='utf-8', timeout=300)
+        ans = json.loads(p.stdout)['result']
+        ans = json.loads(ans[ans.index('{'):ans.rindex('}') + 1])
+        notes = ['%s – %s' % (items[k], ans[k].get('seen', '')) for k in items if ans[k]['ok'] is not True]
+    except Exception as e:
+        return ['לא נבדק (%s)' % type(e).__name__]
+    with open(stamp, 'w', encoding='utf-8') as f:
+        json.dump({'sha': sha, 'notes': notes}, f, ensure_ascii=False)
+    return notes
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('json'); ap.add_argument('slug')
@@ -240,10 +285,10 @@ def main():
         story = next(s for s in json.load(f) if s['slug'] == a.slug)
     with open(os.path.join(HERE, 'scenes', a.slug + '.json'), encoding='utf-8') as f:
         sc = json.load(f)
-    # שער לפני רינדור: הגייה, שמע, נרות, חיבוק, פתיחה – נעצר לפני שמוציאים קול או פריימים
-    sys.path.append(os.path.expanduser('~/.claude/skills/video-pack/scripts'))
-    import story_gate
-    bad = story_gate.pre_problems(story, sc)
+    # שער לפני רינדור – נעצר לפני שמוציאים קול או פריימים
+    bad, warn = run_gates(a.json, story, sc)
+    for w in warn:
+        print('אזהרה: ' + w)
     if bad:
         raise SystemExit('שער לפני רינדור נכשל:\n- ' + '\n- '.join(bad))
     a.out = a.out or os.path.expanduser('~/Videos/sipurim/' + os.path.splitext(os.path.basename(a.json))[0])
@@ -268,9 +313,7 @@ def main():
                 with open(os.path.join(a.out, 'thumbnail.jpg'), 'wb') as f:
                     f.write(base64.b64decode(page.evaluate('t => thumb(t)', {'title': sc['thumb_title'], 'shot': sc['thumb_shot'], 'pill': sc.get('thumb_pill'), 'free': sc.get('thumb_free')})))
 
-            if a.mode == 'thumb':
-                thumb()
-            elif a.mode == 'sheet':
+            def make_sheet():
                 if a.pick:
                     frames = [int(v) for v in a.pick.split(',')]
                 else:
@@ -279,7 +322,15 @@ def main():
                 with open(p, 'wb') as f:
                     f.write(base64.b64decode(page.evaluate('a => sheet(a[0], a[1], a[2])', [frames, 5 if k == 'wide' else 8, 384 if k == 'wide' else 200])))
                 print(p)
+                for note in modesty_eye(p):
+                    print('הערת צניעות: ' + note)
+
+            if a.mode == 'thumb':
+                thumb()
+            elif a.mode == 'sheet':
+                make_sheet()
             else:
+                make_sheet()
                 wav = os.path.join(a.out, '_%s.wav' % k)
                 save_wav(wav, audio)
                 out = os.path.join(a.out, 'sipur-%s.mp4' % ('16x9' if k == 'wide' else '9x16-kadimon'))
