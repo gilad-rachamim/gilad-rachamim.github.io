@@ -373,15 +373,13 @@ async function login(req, env, d, ctx) {
 // פתיחה: הסוד OPEN=1 פותח מיד, OPEN=0 סוגר (מתג חירום), ובלי סוד – נפתח לבד בשעה שב-OPEN_AT
 const isOpen = (env) => env.OPEN === '1' || (env.OPEN === undefined && Date.parse(env.OPEN_AT || '') <= Date.now());
 
-// מייל "המאגר נפתח" לכל הפנויים. רץ רק כשגילעד הגדיר OPEN_MAIL=1. שורה אחת לכל נרשם, ומי שלא נמשך נדקר שוב בריצה הבאה
+// מייל "המאגר נפתח" לכל הפנויים. רץ רק כשגילעד הגדיר OPEN_MAIL=1. שורה אחת לכל נרשם, בלי cron (מגבלת החשבון): רץ מהביקור הראשון בדף אחרי הפתיחה
 async function openMail(env, ctx) {
   if (env.OPEN_MAIL !== '1' || !isOpen(env) || Date.now() - Date.parse(env.OPEN_AT || '') > 86400000) return;
-  const now = new Date().toISOString();
-  const who = await rows(env, "SELECT id FROM waitlist WHERE status = 'free' AND id NOT IN (SELECT who FROM mailq WHERE kind = 'open')");
-  for (const w of who) {
-    await env.DB.prepare("INSERT OR IGNORE INTO mailq (nonce, who, kind, n, created) VALUES (?,?,'open',0,?)").bind(rand(32), w.id, now).run();
-  }
-  const q = await rows(env, "SELECT nonce FROM mailq WHERE kind = 'open' AND claimed = '' LIMIT 40");
+  await env.DB.prepare(`INSERT OR IGNORE INTO mailq (nonce, who, kind, n, created)
+    SELECT lower(hex(randomblob(16))), id, 'open', 0, ? FROM waitlist WHERE status = 'free'`).bind(new Date().toISOString()).run();
+  // עד 20 בכל קריאה (מגבלת הבקשות היוצאות של Cloudflare). מי שלא נמשך נדקר שוב בקריאה הבאה
+  const q = await rows(env, "SELECT nonce FROM mailq WHERE kind = 'open' AND claimed = '' LIMIT 20");
   for (const r of q) await poke(env, ctx, r.nonce);
 }
 const BROWSE = ['/browse', '/photo', '/propose', '/answer', '/mine', '/close', '/report', '/block'];
@@ -757,6 +755,8 @@ export default {
       if (req.method === 'GET' && path === '/count') {
         const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist').first();
         const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM events WHERE type = 'card_built'").first();
+        const later = openMail(env, ctx).catch(() => console.error('shiduchim openMail'));
+        if (ctx && ctx.waitUntil) ctx.waitUntil(later); else await later;
         return json(req, { n: r.n, cards: c ? c.n : 0, open: isOpen(env) });
       }
       if (req.method === 'GET' && path === '/stats') return stats(req, env);
@@ -819,5 +819,4 @@ export default {
       return json(req, { error: 'server' }, 500);
     }
   },
-  async scheduled(event, env, ctx) { await openMail(env, ctx); },
 };
