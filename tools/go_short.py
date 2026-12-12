@@ -22,6 +22,13 @@ GUIDE = {  # שם קצר -> נתיב היעד
     "kartis": "/mohel/kartis/gilad-rachamim-mohel.vcf",
 }
 SHARE = {  # שליחת המדריך להורים לחבר
+    # ספר "הסופר-על שבך" (12.12.2026): הקישורים וקודי ה-QR שב-PDF
+    "sefer-kelim": "/kelim/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    "sefer-bmi": "/kelim/briut/bmi/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    "sefer-masach": "/kelim/iphone/zman-masach/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    "sefer-zugiut": "/kelim/horut/zugiut/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    "sefer-taktziv": "/kesef/taktziv/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    "sefer-shutafim": "/kelim/shutafim/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
     "miketz": "/kodesh/sipurim/parasha/miketz/?utm_source=video&utm_medium=share&utm_campaign=miketz",  # הכתובת הצרובה בסרטון (10.12.2026)
     "chadashot": "/kelim/machshev/chadashot/?utm_source=whatsapp&utm_medium=share&utm_campaign=news_push",  # החדשות ישר לטלפון (10.12.2026)
     "ulpan-yt": "/kelim/shir/ulpan/?utm_source=youtube&utm_medium=video&utm_campaign=ulpan_minuf",  # מינוף האולפן (7.12.2026)
