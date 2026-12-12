@@ -1067,6 +1067,8 @@ var KURS_LAST_CAP = 470;
 function kursLastMail_(name) {
   var url = CFG.SITE + '/matana/claude/shidrug/?utm_source=mail&utm_medium=once&utm_campaign=kurs_last';
   var first = String(name || '').trim().split(/\s+/)[0], BR = '<br><br>';
+  // שם ריק/ממלא מקום בגיליון ("ללא שם"), מייל או מספר – פונים בלי שם
+  if (!/^[א-תA-Za-z][א-תA-Za-z'"׳״-]+$/.test(first) || /^(ללא|חסר|לא|אנונימי|מתעניין|ליד|test|בדיקה)$/i.test(first)) first = '';
   return ['🕎 הערב האחרון של דמי חנוכה: קורס שני במתנה לחבר',
     'שלום' + (first ? ' ' + first : '') + ',' + BR +
     'אני גילעד, מפעיל מיזם חסד, ולכן אני מאפשר מחיר סמלי בלבד, וגם קופון למי שקשה לו.' + BR +
