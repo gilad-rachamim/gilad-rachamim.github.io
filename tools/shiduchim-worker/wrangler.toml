@@ -5,11 +5,15 @@
 # לראות רשימה:   npx wrangler d1 execute shiduchim --remote --command "SELECT gender,age,area,status FROM waitlist"
 # לראות הקדשות:  npx wrangler d1 execute shiduchim --remote --command "SELECT * FROM hakdasha WHERE status='pending'"
 # בדיקה מקומית:  node test.mjs
-# פתיחת הדפדוף:  npx wrangler secret put OPEN  (הערך 1; כל ערך אחר או היעדר = סגור). סוד ולא [vars], כדי שפריסה לא תאפס.
+# פתיחת הדפדוף: אוטומטית בשעה OPEN_AT. סוד OPEN=1 פותח מיד, OPEN=0 סוגר (חירום).
+# מייל "המאגר נפתח": רק אחרי "כן" – npx wrangler secret put OPEN_MAIL (הערך 1); יוצא בביקור הראשון בדף אחרי הפתיחה.
 name = "shiduchim"
 main = "shiduchim.js"
 compatibility_date = "2026-09-01"
 workers_dev = true
+
+[vars]
+OPEN_AT = "2026-12-13T18:00:00Z"
 
 [[d1_databases]]
 binding = "DB"

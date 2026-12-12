@@ -64,7 +64,7 @@ async function recent(env, table, ip) {
 const MAILER = 'https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec';
 const GIFT_EVERY = 3;
 // סוגי מייל שהם קישור כניסה: בקשת כניסה, "הכרטיס אושר", "צריך תיקון", "מחכה הצעה", "יש תשובה חיובית"
-const ENTRY = ['login', 'approved', 'fix', 'offer', 'match'];
+const ENTRY = ['login', 'approved', 'fix', 'offer', 'match', 'open'];
 
 async function referrals(env, code) {
   const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist WHERE ref = ?').bind(code).first();
@@ -285,6 +285,7 @@ async function cardSave(req, env, d, me, ctx) {
   const card = { gender: me.gender, age, area: c.area, status: MARITAL[me.gender].includes(c.status) ? c.status : '' };
   for (const [k, n] of Object.entries(CARD_MAX)) card[k] = text(c[k], n);
   if (card.name.length < 2) return json(req, { error: 'name' }, 400);
+  if (card.contact.length < 5) return json(req, { error: 'contact' }, 400);
   if (!(await take(env, me.id, 'card', day(), SAVE_PER_DAY))) return json(req, { error: 'limit' }, 429);
   const now = new Date().toISOString(), suggest = d.suggest === true ? 1 : 0;
   await env.DB.prepare(`INSERT INTO cards (who, data, state, photo_mode, suggest_ok, consent_ver, consent_at, submitted) VALUES (?,?,'pending',?,?,?,?,?)
@@ -369,7 +370,18 @@ async function login(req, env, d, ctx) {
 }
 
 // ---------- שלב ב: דפדוף, הצעה לשיחה, דיווח וחסימה. סגור עד env.OPEN === '1' ----------
-const isOpen = (env) => env.OPEN === '1';
+// פתיחה: הסוד OPEN=1 פותח מיד, OPEN=0 סוגר (מתג חירום), ובלי סוד – נפתח לבד בשעה שב-OPEN_AT
+const isOpen = (env) => env.OPEN === '1' || (env.OPEN === undefined && Date.parse(env.OPEN_AT || '') <= Date.now());
+
+// מייל "המאגר נפתח" לכל הפנויים. רץ רק כשגילעד הגדיר OPEN_MAIL=1. שורה אחת לכל נרשם, בלי cron (מגבלת החשבון): רץ מהביקור הראשון בדף אחרי הפתיחה
+async function openMail(env, ctx) {
+  if (env.OPEN_MAIL !== '1' || !isOpen(env) || Date.now() - Date.parse(env.OPEN_AT || '') > 86400000) return;
+  await env.DB.prepare(`INSERT OR IGNORE INTO mailq (nonce, who, kind, n, created)
+    SELECT lower(hex(randomblob(16))), id, 'open', 0, ? FROM waitlist WHERE status = 'free'`).bind(new Date().toISOString()).run();
+  // עד 20 בכל קריאה (מגבלת הבקשות היוצאות של Cloudflare). מי שלא נמשך נדקר שוב בקריאה הבאה
+  const q = await rows(env, "SELECT nonce FROM mailq WHERE kind = 'open' AND claimed = '' LIMIT 20");
+  for (const r of q) await poke(env, ctx, r.nonce);
+}
 const BROWSE = ['/browse', '/photo', '/propose', '/answer', '/mine', '/close', '/report', '/block'];
 const PER_PAGE = 12, VIEWS_PER_DAY = 40, PROPOSE_PER_DAY = 5, PENDING_MAX = 10, TALKS_MAX = 3, REPORT_PER_DAY = 5, HIDE_AT = 2, EXPIRE_DAYS = 10;
 const REASONS = ['fake', 'photo', 'notfree', 'conduct', 'other'];
@@ -446,7 +458,7 @@ async function browse(req, env, d, me) {
     cards.push({ id: r.who, card: publicCard(r.card), photo: photoFlag(r, rel), active: r.seen >= week, rel });
   }
   // viewer: הקוד שמצויר על התמונות של מי שצופה
-  return json(req, { ok: true, state: 'open', viewer: me.code, total: all.length, found: match.length, page, more: match.length > (page + 1) * PER_PAGE, limit, cards });
+  return json(req, { ok: true, state: 'open', viewer: me.code, noContact: !v.contact, total: all.length, found: match.length, page, more: match.length > (page + 1) * PER_PAGE, limit, cards });
 }
 
 // התמונה המאושרת בלבד (לא ההעלאה שממתינה), כבתים, בלי כתובת ציבורית ובלי מטמון
@@ -743,7 +755,9 @@ export default {
       if (req.method === 'GET' && path === '/count') {
         const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist').first();
         const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM events WHERE type = 'card_built'").first();
-        return json(req, { n: r.n, cards: c ? c.n : 0 });
+        const later = openMail(env, ctx).catch(() => console.error('shiduchim openMail'));
+        if (ctx && ctx.waitUntil) ctx.waitUntil(later); else await later;
+        return json(req, { n: r.n, cards: c ? c.n : 0, open: isOpen(env) });
       }
       if (req.method === 'GET' && path === '/stats') return stats(req, env);
       if (req.method === 'GET' && path === '/netunim') return netunim(req, env);

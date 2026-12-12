@@ -72,7 +72,7 @@
     else if (s === 'pending') state('הכרטיס התקבל ומחכה לאישור.', 'כשיאושר יגיע אליכם מייל.', card('לצפות בכרטיס שלי'));
     else if (s === 'fix') state('צריך תיקון קטן לפני אישור.', j.note || '', card('לתקן את הכרטיס'));
     else if (s === 'mail') state('הכרטיס אושר ✓ נשאר לוודא שהמייל שלכם.', 'נשלח קישור כניסה למייל, ופותחים אותו בטלפון הזה.', btn('sh-big', 'שלחו לי קישור כניסה', sendLogin));
-    else if (s === 'closed') state('הכרטיס שלכם מוכן ✓', 'המאגר ייפתח כשיהיו 3 כרטיסים מאושרים מכל צד, ואז תקבלו מייל.', link('sh-big', 'להזמין חברים ולקרב את הפתיחה', '/kelim/shiduchim/sheli/'));
+    else if (s === 'closed') state('הכרטיס שלכם מוכן ✓', 'המאגר נפתח ביום ראשון 13.12 בשעה 20:00.', link('sh-big', 'להזמין חברים ולקרב את הפתיחה', '/kelim/shiduchim/sheli/'));
     else if (s === 'taken') state('הכרטיס שלכם מוסתר כי סימנתם "תפוס/ה".', '', btn('sh-big', 'לחזור למאגר', backFree));
     else if (s === 'hidden') state('הכרטיס שלכם מוסתר כרגע לבדיקה.', 'אפשר לכתוב לנו בכל שאלה.', link('sh-big', 'לדף האישי שלי', '/kelim/shiduchim/sheli/'));
     else box.hidden = true;
@@ -149,9 +149,9 @@
       }
       viewerCode = j.viewer;
       box.hidden = true; main.hidden = false;
+      if (j.noContact) state('חסרה בכרטיס דרך לפניות.', 'בלי זה אי אפשר לשלוח או לקבל בקשה לשיחה. מוסיפים "לאן לפנות" ומעלים שוב.', card('להוסיף עכשיו'));
       var small = $('mg-small');
-      small.hidden = j.total >= 20;
-      small.textContent = j.total === 1 ? 'המאגר בתחילת דרכו: כרגע כרטיס אחד.' : 'המאגר בתחילת דרכו: כרגע ' + j.total + ' כרטיסים.';
+      small.hidden = true;
       j.cards.forEach(function (it) { grid.appendChild(tile(it)); });
       var empty = $('mg-empty');
       empty.hidden = !!grid.firstChild;
@@ -202,6 +202,7 @@
   function openSheet(it) {
     var b = clear($('mg-sheet-body')), c = it.card, note = el('p', 'sh-msg');
     note.setAttribute('role', 'status');
+    var x = btn('mg-x', '✕', close); x.setAttribute('aria-label', 'סגירה'); b.appendChild(x);
     b.appendChild(photoBox(it, it.id, ''));
     var h = el('h2', '', c.name); h.id = 'mg-sheet-h'; b.appendChild(h);
     b.appendChild(el('p', 'mg-sub', [c.age, c.city, c.area].filter(Boolean).join(' · ')));
@@ -217,7 +218,9 @@
       n.appendChild(el('b', '', 'שניכם אמרתם כן. דרך לפניות:'));
       n.appendChild(el('p', 'mg-contact', it.contact || 'מופיעה ב"ההצעות והשיחות שלי"'));
       n.appendChild(el('p', '', SAFE));
+      n.appendChild(el('p', '', '☕ נפגשים? 50 ₪ לקפה בפגישה הראשונה עליי, ומתנה אישית לכל אחד. כתבו לי.'));
       n.appendChild(link('gold', 'עזרה להודעה הראשונה', '/kelim/shiduchim/hodaa-rishona/'));
+      n.appendChild(link('gold', 'שאלות ומלווה לפגישה', '/kelim/shiduchim/livui/'));
       b.appendChild(n);
     }
     var row = el('div', 'sh-row');

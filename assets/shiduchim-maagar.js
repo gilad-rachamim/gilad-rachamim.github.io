@@ -20,6 +20,7 @@
     limit: 'הגעתם למספר העדכונים להיום. אפשר שוב מחר.'
   };
   var OFFLINE = 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.';
+  ERR.contact = 'כתבו לאן לפנות אליכם (טלפון, מייל, הורה או שדכן).';
   function errText(j) { return ERR[j.error] || 'לא הצלחנו לשמור כרגע. נסו שוב בעוד כמה דקות.'; }
 
   // ---------- קישור כניסה למייל (בשני הדפים) ----------
@@ -97,6 +98,7 @@
       if (!built()) { say(state, 'קודם ממלאים את הכרטיס שלמעלה (זו עדיין הדוגמה), ואז מעלים אותו.', true); return; }
       say(state, '');
       show(); ev('upload_open');
+      if (!form.elements.contact.value) form.elements.contact.value = local().contact || '';
       preview(); setTimeout(preview, 900);
       form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -141,6 +143,9 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = form.elements, m = mode(), btn = form.querySelector('[type="submit"]');
+      var contact = f.contact.value.trim();
+      if (contact.length < 5) { say(msg, 'כתבו לאן לפנות אליכם (טלפון, מייל, הורה או שדכן). בלי זה אי אפשר להכיר.', true); f.contact.focus(); return; }
+      var k0 = local(); k0.contact = contact; set('sh-kartis', JSON.stringify(k0));
       btn.disabled = true; say(msg, 'מעלה את הכרטיס…');
       var fail = function (text) { btn.disabled = false; say(msg, text, true); ev('upload_fail'); };
       var ready = m === 'none' ? Promise.resolve('') : shrink(get('sh-photo'));
@@ -192,7 +197,7 @@
       mine.hidden = false;
       var S = {
         pending: 'הכרטיס התקבל ומחכה לאישור.',
-        approved: 'הכרטיס אושר ✓ הוא שמור ויופיע כשהמאגר ייפתח.',
+        approved: 'הכרטיס אושר ✓ הוא מוצג במאגר (מ-13.12 בערב).',
         rejected: 'צריך תיקון קטן לפני אישור: ' + j.note,
         hidden: 'הכרטיס מוסתר כרגע לבדיקה.'
       };
