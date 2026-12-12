@@ -36,6 +36,8 @@
     paro:    { h: 1.04, robe: true, top: '#f7f0da', sash: '#1d6fa5', skin: '#cf9668', hair: '#1f140c', beard: 'paro', hat: 'crown', collarGold: true, cape: '#6d3aa0' },
     saba:    { h: 0.96, robe: false, top: '#7a6a58', pants: '#3b3b46', skin: SKIN, hair: '#e6e2da', beard: 'long', hat: 'kippa', kippa: '#222', collar: '#fff', strings: true },
     savta:   { h: 0.92, robe: true, top: '#4f7aa8', skin: '#f2c6a4', hair: '#d9d4cc', hat: 'mitpachat', cloth: '#a5c4b4', lashes: true },
+    yocheved: { h: 0.97, robe: true, top: '#3f7a6a', sash: '#c9893a', skin: '#e9b48a', hair: '#4a2c18', hat: 'mitpachat', cloth: '#b5485f', lashes: true },
+    miriam:  { h: 0.66, robe: true, top: '#d9803a', sash: '#3d5a80', skin: '#e9b48a', hair: '#4a2c18', hat: 'pony', bow: '#2a9d8f', lashes: true, kid: true },
     child:   { h: 0.58, robe: true, top: '#e9a23b', sash: '#a2543a', skin: '#e8b185', hair: '#4a2c18', hat: 'none', kid: true }
   };
 
@@ -408,6 +410,53 @@
     c.restore();
   }
 
+  /* ---------- שמות: תינוק עטוף, תיבת גומא, קנים וכלי מריחה ---------- */
+  function baby(c, o) {
+    const s = o.s || 1, t = o.t || 0; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s); c.rotate(Math.sin(t * 1.3) * 0.03);
+    ell(c, 24, 0, 82, 42, '#f7f1e3'); line(c, [-4, -36, 22, 2, 8, 38], '#8fc3e8', 11); line(c, [44, -38, 68, 0, 52, 37], '#8fc3e8', 11);
+    ell(c, -56, -6, 45, 43, '#f7f1e3'); ell(c, -56, -3, 34, 33, SKIN);
+    if (o.cry) { line(c, [-73, -12, -66, -6, -59, -12], INK, 4); line(c, [-52, -12, -45, -6, -38, -12], INK, 4); ell(c, -56, 14, 10, 12, '#7c2320'); }
+    else { line(c, [-73, -8, -66, -14, -59, -8], INK, 4); line(c, [-52, -8, -45, -14, -38, -8], INK, 4); line(c, [-64, 9, -56, 17, -48, 9], '#8a2f2a', 4); }
+    ell(c, -76, 6, 7, 5, 'rgba(239,111,108,.5)'); ell(c, -36, 6, 7, 5, 'rgba(239,111,108,.5)');
+    c.restore();
+  }
+  function teiva(c, o) {
+    const s = o.s || 1, t = o.t || 0; c.save(); c.translate(o.x || 0, (o.y || 0) + (o.rock ? Math.sin(t * 1.8) * 9 : 0)); c.scale(s, s);
+    if (o.rock) c.rotate(Math.sin(t * 1.3) * 0.08);
+    ell(c, 0, 2, 180, 18, 'rgba(0,0,0,.22)');
+    const body = o.tar ? '#3f2c22' : '#c9a258', weave = o.tar ? '#6a503c' : '#8f6b2c', top = o.weave ? -70 : -110;
+    const open = o.lid !== 'on';
+    if (open) ell(c, 0, top, 168, 32, o.clay ? '#b0713f' : '#8f6b2c');
+    if (o.baby) baby(c, { x: 0, y: top - 14, s: 1.05, t: t });
+    P(c, `M-168 ${top} Q0 ${top + 58} 168 ${top} C160 -30 128 0 90 0 L-90 0 C-128 0 -160 -30 -168 ${top} Z`, body);
+    for (let y = top + 48; y < -8; y += 22) line(c, [-148, y - 16, 0, y + 14, 148, y - 16], weave, 7);
+    for (let x = -120; x <= 120; x += 40) line(c, [x, top + 34, x * 0.82, -8], weave, 5);
+    line(c, [-168, top, 0, top + 58, 168, top], o.tar ? '#2a1c15' : '#a2782f', 16);
+    if (o.weave) for (let i = -4; i <= 4; i++) line(c, [i * 36, top + 24, i * 40 + Math.sin(t * 2 + i) * 6, top - 90 - (i & 1) * 40], '#b7a24e', 10);
+    if (o.lid) {
+      c.save(); c.translate(168, top);
+      if (o.lid === 'ajar') c.rotate(0.55 + Math.sin(t * 1.6) * 0.05);
+      P(c, 'M-340 4 C-330 -100 -6 -100 4 4 Q-168 36 -340 4 Z', body);
+      line(c, [-300, -34, -168, -10, -36, -34], weave, 7); line(c, [-250, -60, -168, -48, -86, -60], weave, 7); line(c, [-340, 4, -168, 36, 4, 4], o.tar ? '#2a1c15' : '#a2782f', 12);
+      c.restore();
+    }
+    c.restore();
+  }
+  function reeds(c, o) {
+    const s = o.s || 1, t = o.t || 0, r = rnd(o.seed || 13), w = o.w || 260, n = o.n || 16;
+    c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+    for (let i = 0; i < n; i++) { const x = (r() - 0.5) * w, h = 150 + r() * 190, sw = Math.sin(t * 1.3 + i) * 14 + (r() - 0.5) * 50;
+      line(c, [x, 0, x, -h * 0.6, x + sw, -h], i % 2 ? '#3d7a3a' : '#5c9a44', 10); if (i % 3 === 0) ell(c, x + sw, -h - 22, 12, 30, '#8a5a2b'); }
+    c.restore();
+  }
+  function pot(c, o) {
+    const s = o.s || 1; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+    ell(c, 0, 0, 70, 12, 'rgba(0,0,0,.22)');
+    P(c, 'M-48 -92 C-88 -60 -70 0 -36 0 L36 0 C70 0 88 -60 48 -92 Z', '#b5603a'); ell(c, 0, -92, 52, 15, '#8a4526'); ell(c, 0, -92, 40, 10, o.col || '#2a1c15');
+    line(c, [6, -96, 62, -176], '#7a4a22', 11); ell(c, 4, -93, 14, 8, o.col || '#2a1c15');
+    c.restore();
+  }
+
   /* ---------- רקעים: back / mid / front. V = גבולות נראים בעולם ---------- */
   function sky(c, V, stops) { c.fillStyle = lin(c, 0, V.t, 0, 0, stops); c.fillRect(V.l, V.t, V.r - V.l, V.b - V.t); }
   function stars(c, V, t, n, seed, maxy) {
@@ -566,6 +615,21 @@
     mid(c, V) { floor(c, V, -36, '#8a6248', '#8a6248'); ell(c, 0, 40, 620, 78, '#b5485f'); ell(c, 0, 40, 520, 60, '#d9707f'); },
     front() {}
   };
+  /* בית לבנים של פעם (שמות) */
+  function bayit(night) {
+    return {
+      back(c, V, t) {
+        c.fillStyle = lin(c, 0, V.t, 0, 0, night ? [[0, '#4a3350'], [1, '#8a5a48']] : [[0, '#c98f55'], [1, '#ecc184']]); c.fillRect(V.l, V.t, V.r - V.l, V.b - V.t);
+        for (let y = -40, j = 0; y > V.t; y -= 74, j++) { line(c, [V.l, y, V.r, y], 'rgba(90,50,20,.22)', 4); for (let x = Math.floor(V.l / 170) * 170 + (j % 2) * 85; x < V.r; x += 170) line(c, [x, y, x, y - 74], 'rgba(90,50,20,.22)', 4); }
+        windowArch(c, -520, -330, 190, 270, night ? [[0, '#0d1440'], [1, '#34408a']] : DAYSKY, t, night, !night);
+        rr(c, 380, -500, 300, 22, 8, '#7a4c2c'); [[430, '#b5603a'], [525, '#c9975a'], [615, '#a4532f']].forEach(a => { ell(c, a[0], -542, 34, 44, a[1]); rr(c, a[0] - 18, -596, 36, 18, 6, a[1]); });
+        if (night) glow(c, 520, -640, 380, 'rgba(255,180,80,.45)');
+      },
+      mid(c, V) { floor(c, V, -30, '#9a6a42'); rr(c, -520, -14, 1040, 92, 40, '#b5804f'); for (let i = -6; i <= 6; i++) line(c, [i * 78, -8, i * 80, 70], '#d9a86a', 8); },
+      front() {}
+    };
+  }
+  BG.bayit = bayit(false); BG.bayit_layla = bayit(true);
   function column(c, x, y) {
     rr(c, x - 62, y - 26, 124, 34, 8, '#a4703c'); rr(c, x - 46, y - 620, 92, 600, 10, '#e8c98c'); c.fillStyle = 'rgba(120,70,30,.22)'; c.fillRect(x + 16, y - 620, 26, 596);
     [-90, -122, -540, -572].forEach((q, i) => { c.fillStyle = i % 2 ? '#c1483c' : '#2c6fbb'; c.fillRect(x - 47, y + q, 94, 22); });
@@ -573,5 +637,5 @@
     [-60, -20, 20, 60].forEach(d => line(c, [x + d * .5, y - 620, x + d, y - 700], '#f1c232', 8)); rr(c, x - 116, y - 740, 232, 30, 8, '#b9854a');
   }
 
-  window.ART = { BG, CAST, person, hug, kidHug, DAYSKY, windowArch, cat, candle, challah, cup, shabbatTable, bed, camel, wagon, horse, chariot, kinor, star5, glow, rnd, lin, rad, ell, rr, line, P, poly, shade };
+  window.ART = { baby, teiva, reeds, pot, BG, CAST, person, hug, kidHug, DAYSKY, windowArch, cat, candle, challah, cup, shabbatTable, bed, camel, wagon, horse, chariot, kinor, star5, glow, rnd, lin, rad, ell, rr, line, P, poly, shade };
 })();

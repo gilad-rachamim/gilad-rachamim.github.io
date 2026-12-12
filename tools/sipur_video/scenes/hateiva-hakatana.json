@@ -1,0 +1,32 @@
+{
+ "hook": "מי שוכב בתוך התיבה הקטנה?",
+ "hook_shot": {"bg": "yeor", "cam": [0, 1.05, 0, 1.22], "a": [{"k": "reeds", "x": 0, "y": -40, "w": 700, "n": 26, "seed": 5}, {"k": "teiva", "x": 0, "y": 0, "s": 1.5, "tar": 1, "lid": "ajar", "rock": 1}, {"k": "q", "x": 520, "y": -300}]},
+ "open_tag": "פרשת שמות לילדים",
+ "thumb_title": ["שמות", "לילדים"],
+ "thumb_pill": "מי בתיבה?",
+ "thumb_shot": {"bg": "yeor", "cam": [230, 1.2, 230, 1.2], "a": [{"k": "reeds", "x": -120, "y": -20, "w": 700, "n": 22, "seed": 5}, {"k": "miriam", "x": -430, "y": 90, "s": 1.75, "emotion": "wow", "pose": "chin", "look": 0.8}, {"k": "teiva", "x": -20, "y": 60, "s": 1.55, "tar": 1, "baby": 1}]},
+ "teaser_stop": "אז היא לקחה",
+ "teaser_q": "מה אמא תעשה עכשיו?",
+ "shots": [
+  {"at": "קנה ועוד קנה", "bg": "sade", "cam": [0, 1.05, 40, 1.25], "focus": 60, "a": [{"k": "yocheved", "x": -300, "pose": "reach", "look": 0.8, "emotion": "warm"}, {"k": "reeds", "x": 560, "w": 200, "n": 12}, {"k": "teiva", "x": 120, "y": 0, "s": 1.25, "weave": 1}]},
+  {"at": "לאמא קוראים", "bg": "bayit", "cam": [0, 1.05, 0, 1.3], "focus": 0, "a": [{"k": "yocheved", "x": 0, "pose": "hold", "emotion": "joy"}, {"k": "baby", "x": 0, "y": -196, "s": 0.95}]},
+  {"at": "שלושה חודשים", "bg": "bayit_layla", "cam": [-60, 1.15, -80, 1.32], "focus": -80, "a": [{"k": "yocheved", "x": -80, "pose": "hold", "emotion": "warm", "talk": 1}, {"k": "baby", "x": -80, "y": -196, "s": 0.95}]},
+  {"at": "אבל התינוק גדל", "bg": "bayit", "cam": [0, 1.05, 60, 1.15], "focus": 60, "a": [{"k": "yocheved", "x": -300, "pose": "open", "emotion": "worry", "look": 0.8}, {"k": "baby", "x": 220, "y": -50, "s": 1.6, "cry": 1}]},
+  {"at": "ופרעה גזר", "bg": "armon", "cam": [0, 0.97, 0, 1.05], "focus": 0, "a": [{"k": "paro", "x": 0, "pose": "gesture", "emotion": "worry"}], "cam2": [0, 1.0, 0, 1.08]},
+  {"at": "כבר אי אפשר", "bg": "bayit", "cam": [0, 1.15, 0, 1.35], "focus": 0, "a": [{"k": "yocheved", "x": 0, "pose": "hold", "emotion": "worry"}, {"k": "baby", "x": 0, "y": -196, "s": 0.95}]},
+  {"at": "אז היא לקחה", "bg": "yeor", "cam": [0, 1.02, 60, 1.15], "focus": 100, "a": [{"k": "reeds", "x": 260, "y": 0, "w": 420, "n": 22, "s": 1.1}, {"k": "yocheved", "x": -260, "pose": "reach", "look": 0.8, "emotion": "warm"}]},
+  {"at": "למה דווקא צמח רך", "bg": "yeor", "cam": [0, 1.08, 30, 1.2], "focus": 90, "a": [{"k": "reeds", "x": 320, "y": 10, "w": 300, "n": 16, "s": 1.25, "seed": 4}, {"k": "yocheved", "x": -60, "pose": "chin", "look": 0.8, "emotion": "wow"}]},
+  {"at": "אחר כך היא מרחה", "bg": "sade", "cam": [0, 1.02, 60, 1.12], "focus": 60, "a": [{"k": "yocheved", "x": -420, "pose": "reach", "look": 0.8}, {"k": "teiva", "x": 40, "s": 1.25, "tar": 1, "clay": 1}, {"k": "pot", "x": 420, "col": "#b0713f"}, {"k": "pot", "x": 580, "col": "#1d130e"}]},
+  {"at": "מורחים ובודקים", "bg": "sade", "cam": [0, 1.2, 0, 1.4], "focus": -60, "a": [{"k": "teiva", "x": -80, "s": 1.6, "tar": 1, "clay": 1}, {"k": "pot", "x": 380, "col": "#1d130e", "s": 1.2}]},
+  {"at": "ולמה הזפת", "bg": "sade", "cam": [0, 1.05, 0, 1.18], "focus": 0, "a": [{"k": "yocheved", "x": -430, "pose": "chin", "look": 0.8}, {"k": "teiva", "x": 20, "s": 1.4, "tar": 1, "lid": "on"}, {"k": "pot", "x": 470, "col": "#1d130e"}, {"k": "q", "x": 440, "y": -360, "s": 0.7}]},
+  {"at": "אפילו ברגע כזה", "bg": "sade", "cam": [20, 1.1, 80, 1.3], "focus": 100, "a": [{"k": "yocheved", "x": -400, "pose": "heart", "look": 0.8, "emotion": "warm"}, {"k": "teiva", "x": 120, "s": 1.45, "tar": 1, "clay": 1, "baby": 1}]},
+  {"at": "היא השכיבה", "bg": "bayit", "cam": [0, 1.1, 40, 1.3], "focus": 60, "a": [{"k": "yocheved", "x": -360, "pose": "reach", "look": 0.8, "emotion": "warm"}, {"k": "teiva", "x": 80, "y": 20, "s": 1.5, "tar": 1, "clay": 1, "baby": 1}]},
+  {"at": "ואז סגרה", "bg": "bayit_layla", "cam": [0, 1.08, 40, 1.25], "focus": 40, "a": [{"k": "yocheved", "x": -390, "pose": "reach", "look": 0.8, "emotion": "warm"}, {"k": "teiva", "x": 60, "y": 20, "s": 1.5, "tar": 1, "clay": 1, "baby": 1, "lid": "ajar"}]},
+  {"at": "את התיבה היא שמה", "bg": "yeor", "cam": [0, 1.02, 40, 1.14], "focus": 90, "a": [{"k": "reeds", "x": 170, "y": -40, "w": 520, "n": 22, "seed": 5}, {"k": "teiva", "x": 170, "y": -20, "s": 0.9, "tar": 1, "lid": "on"}, {"k": "reeds", "x": 170, "y": 40, "s": 0.45, "w": 900, "n": 18, "seed": 8}, {"k": "yocheved", "x": -420, "pose": "reach", "look": 0.8, "emotion": "warm"}]},
+  {"at": "אולי הידיים שלה", "bg": "yeor", "cam": [-60, 1.1, -20, 1.22], "focus": -250, "a": [{"k": "reeds", "x": 170, "y": -40, "w": 520, "n": 22, "seed": 5}, {"k": "teiva", "x": 170, "y": -20, "s": 0.9, "tar": 1, "lid": "on"}, {"k": "reeds", "x": 170, "y": 40, "s": 0.45, "w": 900, "n": 18, "seed": 8}, {"k": "yocheved", "x": -380, "pose": "open", "look": 0.8, "emotion": "pray"}]},
+  {"at": "והתינוק לא נשאר", "bg": "yeor", "cam": [-40, 1.0, 0, 1.08], "focus": -200, "a": [{"k": "reeds", "x": 170, "y": -40, "w": 520, "n": 22, "seed": 5}, {"k": "teiva", "x": 170, "y": -20, "s": 0.9, "tar": 1, "lid": "on"}, {"k": "reeds", "x": 170, "y": 40, "s": 0.45, "w": 900, "n": 18, "seed": 8}, {"k": "miriam", "x": -520, "look": 0.9, "emotion": "warm", "s": 0.9}], "cam2": [-40, 1.08, -20, 1.16]},
+  {"at": "היא רצתה לדעת", "bg": "yeor", "cam": [-120, 1.15, -100, 1.3], "focus": -240, "a": [{"k": "miriam", "x": -260, "look": 0.9, "emotion": "wow", "pose": "chin", "s": 1.1}, {"k": "reeds", "x": 250, "y": -40, "w": 300, "n": 14, "seed": 5}, {"k": "teiva", "x": 250, "y": -30, "s": 0.7, "tar": 1, "lid": "on"}]},
+  {"at": "דמיינו את המים", "bg": "yeor", "cam": [60, 1.1, 120, 1.35], "focus": 170, "a": [{"k": "reeds", "x": 170, "y": -40, "w": 520, "n": 22, "seed": 5}, {"k": "teiva", "x": 170, "y": -20, "s": 0.9, "tar": 1, "lid": "on", "rock": 1}, {"k": "reeds", "x": 170, "y": 40, "s": 0.45, "w": 900, "n": 18, "seed": 8}, {"k": "miriam", "x": -300, "look": 0.9, "s": 0.9}]},
+  {"at": "כשקשה לי", "bg": "yeor", "cam": [0, 1.0, 0, 1.1], "focus": 0, "a": [{"k": "reeds", "x": 170, "y": -40, "w": 520, "n": 22, "seed": 5}, {"k": "teiva", "x": 170, "y": -20, "s": 0.9, "tar": 1, "lid": "on", "rock": 1}, {"k": "reeds", "x": 170, "y": 40, "s": 0.45, "w": 900, "n": 18, "seed": 8}, {"k": "yocheved", "x": -500, "pose": "heart", "emotion": "pray", "look": 0.6}, {"k": "miriam", "x": -260, "look": 0.9, "s": 0.9}], "cam2": [0, 1.06, 0, 1.14]}
+ ]
+}
