@@ -31,7 +31,7 @@
 <link rel="expect" href="#hk-search" blocking="render">
 <link rel="stylesheet" href="/assets/site.css?v=5dec4452">
 <link rel="stylesheet" href="/assets/search.css?v=ac40f347">
-<link rel="stylesheet" href="/assets/kelim.css?v=561d3cc2">
+<link rel="stylesheet" href="/assets/kelim.css?v=ca84fddd">
 <script>(function(){try{var r=document.documentElement,a=JSON.parse(localStorage.getItem("hk-a11y")||"{}");if(a.fs)r.setAttribute("data-fs",a.fs);if(a.ul)r.classList.add("a-ul");if(a.hc)r.classList.add("a-hc");if(a.rm)r.classList.add("a-rm");if(a.theme==="dark"||(a.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))r.setAttribute("data-theme","dark");if((JSON.parse(localStorage.getItem("hk-recent")||"[]")).length)r.classList.add("has-rc");if((JSON.parse(localStorage.getItem("hk-fav")||"[]")).length)r.classList.add("has-fav");}catch(e){}})();</script>
 <!-- באפליקציית Google Play (TWA): בלי תרומות, בלי קישורי תמיכה ובלי "שותפות במיזם" בתשלום (Play Billing). טקסט שמזכיר שותפות: class="no-app" -->
 <script>(function(){var k="kelim-in-app";try{if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)sessionStorage.setItem(k,"1");if(sessionStorage.getItem(k)==="1")document.documentElement.classList.add("in-app");}catch(e){if((document.referrer||"").indexOf("android-app://com.hakelim.kelim")===0)document.documentElement.classList.add("in-app");}})();</script>
@@ -147,11 +147,11 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
       <label class="field"><span>ברוטו <small class="note">"סך הכל תשלומים"</small></span><input id="p-g" class="num-in" inputmode="decimal" placeholder="₪"></label>
       <label class="field"><span>נטו <small class="note">"שכר נטו לתשלום"</small></span><input id="p-n" class="num-in" inputmode="decimal" placeholder="₪"></label>
       <label class="field"><span>שעות נוספות ונסיעות <small class="note">סכום ביחד</small></span><input id="p-x" class="num-in" inputmode="decimal" placeholder="₪"></label>
-      <label class="field"><span>פנסיה, ניכוי ממך <small class="note">"קרן פנסיה / תגמולי עובד"</small></span><input id="p-ee" class="num-in" inputmode="decimal" placeholder="₪"></label>
-      <label class="field"><span>פנסיה, מהמעסיק <small class="note">"תגמולי מעביד"</small></span><input id="p-er" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>פנסיה, ניכוי ממך <small class="note">"קרן פנסיה / תגמולי עובד"</small><small style="color:var(--good);font-weight:700">💰 חיסכון שלך, לא הוצאה</small></span><input id="p-ee" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>פנסיה, מהמעסיק <small class="note">"תגמולי מעביד"</small><small style="color:var(--good);font-weight:700">💰 חיסכון על שמך, מהמעסיק</small></span><input id="p-er" class="num-in" inputmode="decimal" placeholder="₪"></label>
       <label class="field"><span>פיצויים, מהמעסיק <small class="note">"פיצויים"</small></span><input id="p-pz" class="num-in" inputmode="decimal" placeholder="₪"></label>
-      <label class="field"><span>קרן השתלמות, ממך</span><input id="p-he" class="num-in" inputmode="decimal" placeholder="₪ (אם יש)"></label>
-      <label class="field"><span>קרן השתלמות, מהמעסיק</span><input id="p-hr" class="num-in" inputmode="decimal" placeholder="₪ (אם יש)"></label>
+      <label class="field"><span>קרן השתלמות, ממך<small style="color:var(--good);font-weight:700">💰 חיסכון שלך, לא הוצאה</small></span><input id="p-he" class="num-in" inputmode="decimal" placeholder="₪ (אם יש)"></label>
+      <label class="field"><span>קרן השתלמות, מהמעסיק<small style="color:var(--good);font-weight:700">💰 חיסכון על שמך, מהמעסיק</small></span><input id="p-hr" class="num-in" inputmode="decimal" placeholder="₪ (אם יש)"></label>
       <label class="field"><span>יתרת ימי חופש</span><input id="p-vac" class="num-in" inputmode="decimal" placeholder="ימים"></label>
       <label class="field"><span>יתרת ימי מחלה</span><input id="p-sick" class="num-in" inputmode="decimal" placeholder="ימים"></label>
     </div>
@@ -187,6 +187,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
   <button class="big-btn soft" type="button" id="p-print">להדפיס או לשמור כ-PDF</button>
 
   <div class="local-note"><span class="ic2">ℹ️</span><span>לפי החוק בישראל, נכון לנובמבר 2026: שכר מינימום 6,443.85 ₪ למשרה מלאה, 35.40 ₪ לשעה (מאפריל 2026). פנסיה חובה: 6% מהעובד, 6.5% תגמולים ועוד 6% פיצויים מהמעסיק. בענף שיש בו הסכם קיבוצי או צו הרחבה, יכול להגיע יותר.</span></div>
+  <div class="local-note"><span class="ic2">💰</span><span>פנסיה וקרן השתלמות הן חיסכון על שמך. חלק מהכסף שבפנסיה משמש לדמי ניהול ולביטוח.</span></div>
   <div class="local-note"><span class="ic2">📅</span><span>שכר המינימום מתעדכן כל שנה ב-1 באפריל. בתלוש של אפריל ואחריו, כדאי לבדוק שהמספר כאן עדכני.</span></div>
   <div class="local-note"><span class="ic2">🔒</span><span>נשמר רק בטלפון שלך. התלוש עצמו לא עולה לשום מקום.</span></div>
   <div class="data-acts"><a class="linkish" href="https://www.kolzchut.org.il/he/%D7%AA%D7%9C%D7%95%D7%A9_%D7%A9%D7%9B%D7%A8" target="_blank" rel="noopener">על תלוש שכר בכל-זכות</a><button class="linkish" type="button" data-wipe="tlush">למחוק מהטלפון</button></div>
@@ -229,7 +230,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
 
 <section class="k-sec rel rel-v2 no-print" aria-labelledby="rel-h" data-rel="6">
   <h2 id="rel-h">עוד כלים שיעזרו לכם</h2>
-  <div class="dom"><div class="rc" data-slot="sib"><a href="/kesef/tsua/">מחשבון תשואה</a><span>מחשבון תשואה בחינם: כותבים סכום התחלה, סכום סיום ושנים ומקבלים תשואה שנתית ממוצעת, תשואה…</span></div><div class="rc" data-slot="sib"><a href="/kesef/yeladim/">מחשבון חיסכון לכל ילד</a><span>חיסכון לכל ילד – מחשבון בחינם: רושמים את הילדים, כמה שמים כל חודש ובאיזו תשואה, ורואים כמה…</span></div><div class="rc" data-slot="rel"><a href="/kelim/machshev/sisma/">מחולל סיסמאות ובודק חוזק סיסמה</a><span>מחולל סיסמאות: בודקים כמה חזקה הסיסמה וכמה זמן ייקח לנחש אותה, ומקבלים בלחיצה סיסמה חזקה חדשה…</span></div><div class="rc" data-slot="rel"><a href="/kelim/machshev/ip/">My IP – מה ה-IP שלי עכשיו?</a><span>My IP: מה ה-IP שלי עכשיו? כתובת ה-IP הציבורית מיד, IPv4 ו-IPv6, מדינה ובדיקת VPN, עם הסבר…</span></div><div class="rc" data-slot="top"><a href="/esek/tafrit/">תפריט דיגיטלי ו-QR</a><span>בונים תפריט דיגיטלי בחינם: מקלידים מנות ומחירים, בוחרים צבע ומקבלים קישור ו-QR להדפסה לשולחן…</span></div><div class="rc" data-slot="new"><a href="/kelim/shiduchim/maagar/">מאגר שידוכים בחינם, למי שמחפשים להתחתן</a><span class="badge">חדש</span><span>מאגר שידוכים בחינם למי שמחפשים להתחתן: כל כרטיס עובר אישור, דרך הקשר נפתחת רק כששני הצדדים…</span></div></div>
+  <div class="dom"><div class="rc" data-slot="sib"><a href="/kesef/tsua/">מחשבון תשואה</a><span>מחשבון תשואה בחינם: כותבים סכום התחלה, סכום סיום ושנים ומקבלים תשואה שנתית ממוצעת, תשואה…</span></div><div class="rc" data-slot="sib"><a href="/kesef/yeladim/">מחשבון חיסכון לכל ילד</a><span>חיסכון לכל ילד – מחשבון בחינם: רושמים את הילדים, כמה שמים כל חודש ובאיזו תשואה, ורואים כמה…</span></div><div class="rc" data-slot="rel"><a href="/kelim/machshev/sisma/">מחולל סיסמאות ובודק חוזק סיסמה</a><span>מחולל סיסמאות: בודקים כמה חזקה הסיסמה וכמה זמן ייקח לנחש אותה, ומקבלים בלחיצה סיסמה חזקה חדשה…</span></div><div class="rc" data-slot="rel"><a href="/kelim/machshev/ip/">My IP – מה ה-IP שלי עכשיו?</a><span>My IP: מה ה-IP שלי עכשיו? כתובת ה-IP הציבורית מיד, IPv4 ו-IPv6, מדינה ובדיקת VPN, עם הסבר…</span></div><div class="rc" data-slot="top"><a href="/esek/tafrit/">תפריט דיגיטלי ו-QR</a><span>בונים תפריט דיגיטלי בחינם: מקלידים מנות ומחירים, בוחרים צבע ומקבלים קישור ו-QR להדפסה לשולחן…</span></div><div class="rc" data-slot="new"><a href="/kelim/maakav-hergelim/">מעקב הרגלים: לוח 40 יום להרגל אחד</a><span class="badge">חדש</span><span>מעקב הרגלים בעברית, בחינם ובלי הרשמה: לוח 40 יום להרגל אחד, גרסה קטנה ליום קשה, גיבוי, תזכורת…</span></div></div>
   <p class="rel-all"><a class="gold" href="/kesef/">לכל הכלים בנושא ←</a></p>
 </section>
 <nav class="tnav no-print" aria-label="ניווט בין כלים בתחום כסף, שכר ועסקים"><a class="tn-prev" href="/kelim/mismachim-leroe-cheshbon/" rel="prev"><small>הכלי הקודם בכסף, שכר ועסקים</small><b>מסמכים לרואה חשבון</b></a><a class="tn-next" href="/kelim/bniyat-machshevon/" rel="next"><small>הכלי הבא בכסף, שכר ועסקים</small><b>בניית מחשבון לאתר</b></a></nav><style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/kesef/tsua/">מחשבון תשואה</a></li><li><a href="/kesef/yeladim/">מחשבון חיסכון לכל ילד</a></li><li><a href="/kesef/zchuyot-pitorin/">מחשבון זכויות בפיטורין</a></li><li><a href="/kesef/">כלים לכסף</a></li><li><a href="/kesef/achuzim/">מחשבון אחוזים</a></li><li><a href="/kesef/achuzim/hanacha/">מחשבון הנחה</a></li><li><a href="/kesef/ashrai/">פירוט אשראי: סריקת דף פירוט החיובים</a></li><li><a href="/kesef/bruto-neto/">מחשבון שכר ברוטו נטו</a></li><li><a href="/kesef/chashmal/">מחשבון חשמל</a></li><li><a href="/kesef/delek/">מחשבון דלק: כמה עולה הנסיעה?</a></li></ul></nav>
@@ -310,7 +311,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
 <script src="/assets/hakraa-daf.js?v=d0d9063c" defer></script>
 <script src="/assets/search.js?v=d72262fe" defer></script>
 <script src="/assets/discover.js?v=2f413188" defer></script>
-<script src="/assets/discover2.js?v=754fd1cb" defer></script>
-<script src="/assets/helper.js?v=d963b971" defer></script>
+<script src="/assets/discover2.js?v=df7afe5c" defer></script>
+<script src="/assets/helper.js?v=9c34c725" defer></script>
 <script src="/assets/lazy-poster.js?v=d7d1fab5" defer></script><script src="/assets/media-split.js?v=8853f94e" defer></script></body>
 </html>
