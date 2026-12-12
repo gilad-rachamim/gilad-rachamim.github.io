@@ -40,6 +40,7 @@ SHARE = {  # שליחת המדריך להורים לחבר
     "sefer-kesef-yeladim": "/kesef/yeladim/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
     "sefer-kesef-kelim": "/kesef/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
     "miketz": "/kodesh/sipurim/parasha/miketz/?utm_source=video&utm_medium=share&utm_campaign=miketz",  # הכתובת הצרובה בסרטון (10.12.2026)
+    "shemot": "/kodesh/sipurim/parasha/shemot/?utm_source=video&utm_medium=share&utm_campaign=shemot",  # סרטון "התיבה הקטנה" (12.12.2026)
     "chadashot": "/kelim/machshev/chadashot/?utm_source=whatsapp&utm_medium=share&utm_campaign=news_push",  # החדשות ישר לטלפון (10.12.2026)
     "ulpan-yt": "/kelim/shir/ulpan/?utm_source=youtube&utm_medium=video&utm_campaign=ulpan_minuf",  # מינוף האולפן (7.12.2026)
     "ulpan-fb": "/kelim/shir/ulpan/?utm_source=facebook&utm_medium=social&utm_campaign=ulpan_minuf",
@@ -52,6 +53,7 @@ SHARE = {  # שליחת המדריך להורים לחבר
     "tosaf": "/kelim/machshev/chatima/tosaf/?utm_source=go&utm_medium=send_to_pc&utm_campaign=tosaf",  # שליחה מהטלפון למחשב (10.12.2026)
     "daf": "/kelim/tochen/hakraa/?tzilum=1&utm_source=whatsapp&utm_medium=share&utm_campaign=daf_tzilum",  # לצלם דף ולשמוע (7.12.2026)
     "horim": "/kelim/horut/hadrachat-horim/?utm_source=go&utm_medium=short&utm_campaign=horut",  # קורס הדרכת ההורים (5.12.2026)
+    "sefer-40": "/kelim/maakav-hergelim/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",  # לוח 40 יום בסוף הספר (12.12.2026)
 }
 MOHALIM = {
     "hazmana": "/mohel/hazmana/", "moed": "/mohel/moed/", "checklist": "/mohel/checklist/", "shirim": "/mohel/shirim/",
