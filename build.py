@@ -226,11 +226,11 @@ def pixel_for(meta, url_path):
     # טעינה דחויה (ראו LATER): התור של fbq נוצר מיד, והקובץ של Meta נטען אחר כך
     now = "t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)"
     assert now in PIXEL
-    return PIXEL.replace(now, "f.hkLater(v)")
+    return PIXEL.replace(now, "f.hkLater(v,1)")
 # טעינה דחויה של סקריפטי המעקב בדפי אתר הכלים (26.11.2026, ביצועים בנייד): gtag ו-fbq נשארים כתורים מקומיים מהרגע הראשון,
-# כך שכל אירוע נשמר, והקבצים החיצוניים נטענים בנגיעה/גלילה/הקשה הראשונה, ביציאה לרקע, או 3 שניות אחרי load.
+# כך שכל אירוע נשמר, והקבצים החיצוניים נטענים בנגיעה/גלילה/הקשה הראשונה, ביציאה לרקע, או 3 שניות אחרי load (פיקסל Meta: 10 שניות, 12.12.2026, כדי לא לתקוע את הטלפון).
 # טעינה מיידית: דפי תודה (אירועי רכישה), כניסה מפרסום או מקישור מסומן (gclid/fbclid/utm_). /mohel/ ו-/matana/ לא נדחים.
-LATER = r"""<script>(function(w,d){var q=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){if(w.hkApp||w.hkNo)return;var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(e){var t=e&&e.target;if(on||(t&&t.closest&&t.closest('#hk-cs')))return;on=1;q.splice(0).forEach(add)}w.hkLater=function(s){if(on)add(s);else q.push(s)};if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=1;return}E.forEach(function(n){w.addEventListener(n,go,{passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(go,3000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
+LATER = r"""<script>(function(w,d){var q=[],z=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){if(w.hkApp||w.hkNo)return;var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(e){var t=e&&e.target;if(on>1||(t&&t.closest&&t.closest('#hk-cs'))||(e&&e.type==='scroll'&&t!==d))return;on=2;q.splice(0).concat(z.splice(0)).forEach(add)}w.hkLater=function(s,slow){if(on>1||on&&!slow)add(s);else (slow?z:q).push(s)};function soon(){if(!on){on=1;q.splice(0).forEach(add)}}if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=2;return}E.forEach(function(n){w.addEventListener(n,go,{passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(soon,3000);setTimeout(go,10000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
 """
 def consent_head(meta, url_path):
     t = ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path)
