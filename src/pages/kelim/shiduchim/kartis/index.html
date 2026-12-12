@@ -16,7 +16,7 @@
   <h1>כרטיס שידוכים לדוגמא ולמילוי, בחינם</h1>
   <p class="sub">עונים על שאלה אחת בכל פעם, רואים את הכרטיס מתעצב, ומורידים תמונה או PDF. בלי הגבלה, והפרטים נשארים בטלפון אלא אם תבחרו להעלות למאגר.</p>
 </header>
-<div class="sh-note"><b>💍 המאגר נפתח ביום ראשון 13.12 בערב!</b> מי שהכרטיס שלו בפנים נכנס לסבב הראשון. מספיק שם, גיל ואזור כדי להעלות, ואת השאר משלימים אחר כך.</div>
+<div class="sh-note"><b>💍 <span data-sh-when="closed">המאגר נפתח ביום ראשון 13.12 בשעה 20:00!</span><span data-sh-when="open" hidden>המאגר פתוח!</span></b> מספיק שם, גיל, אזור ודרך קשר כדי להעלות, ואת השאר משלימים אחר כך. <a class="gold" href="/kelim/shiduchim/maagar/">כבר העליתם? כניסה למאגר</a></div>
 <a class="sh-banner" data-sh-banner href="/kelim/shiduchim/hakdasha/">היום פנוי להקדשה<small>להקדיש יום או שבוע – מיזם חסד, בלי כוונת רווח</small></a>
 <section class="k-sec" aria-label="הכרטיס">
   <p class="sh-demo" id="sk-demo">זו דוגמה מלאה. מתחילים להקליד – והכרטיס נהיה שלכם.</p>
@@ -34,7 +34,7 @@
 </section>
 <section class="k-sec" id="maagar" aria-labelledby="ma-h">
   <h2 id="ma-h">להעלות את הכרטיס שלי למאגר</h2>
-  <p class="lead2">המאגר נפתח ביום ראשון 13.12 בערב. כל כרטיס עובר אישור לפני פרסום, ורק נרשמים מאושרים רואים אותו.</p>
+  <p class="lead2"><span data-sh-when="closed">המאגר נפתח ביום ראשון 13.12 בערב.</span><span data-sh-when="open" hidden>המאגר פתוח.</span> כל כרטיס עובר אישור לפני פרסום, ורק נרשמים מאושרים רואים אותו.</p>
   <div class="sh-row"><button type="button" class="sh-big" id="ma-open">להעלות את הכרטיס שלי למאגר</button></div>
   <p class="sh-msg" id="ma-state" role="status"></p>
   <form class="k-form" id="ma-form" novalidate hidden>
@@ -59,6 +59,7 @@
     </div>
     <p class="sh-msg" id="ma-nophoto" hidden>הכרטיס יעלה בלי תמונה. להוסיף תמונה אפשר בשאלה "תמונה" למעלה.</p>
     <label class="sh-check"><input type="checkbox" name="suggest"><span>רשות: אשמח לקבל גם הצעות אישיות מגילעד (הוא יראה את הכרטיס שלי ויציע לי ולצד השני להכיר; רק אם שנינו נאשר – נקבל פרטי קשר).</span></label>
+    <label class="sh-f" id="ma-contact-l">לאן לפנות אליכם? (חובה: טלפון, מייל, הורה או שדכן. נחשף רק כששניכם אמרתם כן)<input name="contact" maxlength="60" autocomplete="tel" required></label>
     <p class="sh-msg">הכרטיס יוצג רק אחרי אישור.</p>
     <div id="ma-new" class="k-form" style="border:0;padding:0;background:none" hidden>
       <p class="sh-msg"><b>עוד לא רשומים?</b> אותה לחיצה גם מצרפת אתכם, בחינם. המין, הגיל והאזור נלקחים מהכרטיס.</p>
@@ -75,10 +76,10 @@
       <p class="sh-msg" id="ma-login-msg" role="status"></p>
     </form>
   </div>
-  <div class="sh-note" id="ma-done" hidden><b>הכרטיס התקבל ✓ הוא יעלה אחרי אישור.</b> <span id="ma-joined" hidden>וגם הצטרפתם, המתנות בדרך למייל.</span> לראות מה מצבו, לשנות או למחוק: <a class="gold" href="/kelim/shiduchim/sheli/">הדף האישי שלי</a>.</div>
+  <div class="sh-note" id="ma-done" hidden><b>הכרטיס התקבל ✓ הוא יעלה אחרי אישור.</b> <span id="ma-joined" hidden>וגם הצטרפתם, המתנות בדרך למייל.</span> לראות מה מצבו, לשנות או למחוק: <a class="gold" href="/kelim/shiduchim/sheli/">הדף האישי שלי</a>.<div data-sh-invite="upload" style="margin-top:.8rem"></div></div>
 </section>
 <section class="k-sec" id="sk-done" aria-labelledby="sk-th">
-  <div class="sh-note" id="sk-ready" style="margin-bottom:1.2rem"><b>הכרטיס מוכן ✓ נשאר רק "כן".</b><div class="sh-row" style="margin:.6rem 0"><a class="sh-big" id="ma-yes" href="#maagar">כן, להעלות את הכרטיס למאגר</a></div>ועוד לא ברשימת הפתיחה? אותה העלאה גם מצרפת אתכם, עם המתנות: עיצוב מצטרפים לכרטיס, 30 שאלות לפגישה, והכרטיס הזהוב.</div>
+  <div class="sh-note" id="sk-ready" style="margin-bottom:1.2rem"><b>הכרטיס מוכן ✓ נשאר רק "כן".</b><div class="sh-row" style="margin:.6rem 0"><a class="sh-big" id="ma-yes" href="#maagar">כן, להעלות את הכרטיס למאגר</a></div>ועוד לא רשומים? אותה העלאה גם מצרפת אתכם, עם המתנות: עיצוב מצטרפים לכרטיס, 30 שאלות לפגישה, והכרטיס הזהוב.</div>
     <h2 id="sk-th">לבחור עיצוב ולהוריד</h2>
   <div class="sh-themes" id="sk-themes" role="group" aria-label="עיצוב הכרטיס"></div>
   <p class="sh-msg" id="sk-lock" role="status"></p>
