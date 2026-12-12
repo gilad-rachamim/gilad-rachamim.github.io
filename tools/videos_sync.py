@@ -66,6 +66,7 @@ V = [
     ("6k4D97L0NVc", "soc-news", "computer", ["/kelim/machshev/chadashot/"], []),
     ("9roG-a1G_w8", "yt:9roG-a1G_w8", "computer", ["/kelim/tochen/studio/"], []),
     ("bjdIuqit5uc", "hakzaa-madrich-ofki", "money", ["/kelim/cheshbon/hakzaa/"], []),
+    ("I8UaYjq047E", "yaniv-madrich-ofki", "study", ["/kelim/chashiva/yaniv/"], []),
     ("1inP4eRUmnY", "reel2-yaniv_dec", "study", ["/kelim/chashiva/yaniv/"], []),
     ("ub9x5FKyL2w", "biyutz-madrich-ofki", "money", ["/kelim/herayon/biyutz/"], []),
     ("S1deZqIgK9c", "shemot-banim-madrich-ofki", "money", ["/kelim/shemot/banim/"], []),
@@ -94,6 +95,7 @@ V = [
     ("wL2Mveyg9PU", "gimatria-short-v3", "kodesh", ["/kodesh/gimatria/"], ch((0, "מחשבון גימטריה"), (5, "מקלידים מילה או שם"), (13, "בוחרים שיטת חישוב"), (18, "מעתיקים ורואים מילים תואמות"))),
     ("REiU40Fu_xc", "hasarat-reka-madrich-ofki", "computer", ["/kelim/machshev/hasarat-reka/"], []),
     ("jcd9juBSNuA", "hasarat-reka-short-v3", "computer", ["/kelim/machshev/hasarat-reka/"], ch((0, "הסרת רקע בלחיצה"), (6, "בוחרים תמונה"), (10, "הרקע נעלם תוך שניות"), (15, "רקע חדש והורדה"))),
+    ("4W711EIQk-E", "chatima-madrich-ofki", "computer", ["/kelim/machshev/chatima/"], []),
     ("UbZcfP3uCjM", "edit-pdf-short-v3", "computer", ["/kelim/machshev/chatima/"], ch((0, "עריכת PDF בחינם"), (6, "בוחרים קובץ PDF"), (9, "ממלאים ומסמנים וי"), (15, "חותמים ושומרים"))),
     # מדריכי רוחב שעלו ב-6.12.2026 ועדיין לא היו משויכים (נדרש כדי שהסנכרון ירוץ)
     ("NkdyQublBdM", "dapei-tzvia-madrich-ofki", "study", ["/kelim/hadpasa/dapei-tzvia/"], []),
