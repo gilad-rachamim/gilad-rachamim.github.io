@@ -1063,6 +1063,7 @@ function kursOnce_(dryRun) {
 function kursOnceDry() { return kursOnce_(true); }
 // 12.12.2026: פעימה אחרונה של דמי חנוכה ללידי הקורס. גילעד אישר את הנוסח והשליחה. חד-פעמי, רק ב-12.12.
 var KURS_LAST_DAY = '2026-12-12';
+var KURS_LAST_CAP = 470;
 function kursLastMail_(name) {
   var url = CFG.SITE + '/matana/claude/shidrug/?utm_source=mail&utm_medium=once&utm_campaign=kurs_last';
   var first = String(name || '').trim().split(/\s+/)[0], BR = '<br><br>';
@@ -1091,13 +1092,18 @@ function kursLast_(dryRun) {
   var blocked = removedEmails_(data), seen = {}, skip = {}, n = 0, fail = 0, more = false;
   data.forEach(function (x) { if (/^קנה/.test(String(x[C['סטטוס']])) || x[C['סטטוס']] === 'לא רלוונטי') skip[String(x[C['מייל']]).toLowerCase()] = 1; });
   var dayKey = 'series-sent:' + today_();
-  for (var i = data.length - 1; i >= 1; i--) {
-    var r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
+  // לידי Claude קודם, כי Gmail מוגבל לכ-500 ביום והרשימה ארוכה מזה (מהחדש לישן)
+  var claude = [], rest = [];
+  for (var k = data.length - 1; k >= 1; k--) (giftSlug_(data[k][C['מקור']]) === 'claude' ? claude : rest).push(k);
+  var order = claude.concat(rest), nClaude = 0;
+  for (var q = 0; q < order.length; q++) {
+    var i = order[q], r = data[i], raw = String(r[C['מייל']] || '').trim(), em = raw.toLowerCase();
     if (!isGift_(r[C['מקור']]) || r[C['הסכמה לדיוור']] !== 'כן' || !em || seen[em] || blocked[em] || skip[em]) continue;
     if (String(r[C['הערות']] || '').indexOf(PENDING) > -1) continue;
     seen[em] = 1;
     if (props.getProperty('kurs-last:' + em)) continue;
-    if (dryRun) { n++; continue; }
+    if (dryRun) { n++; if (giftSlug_(r[C['מקור']]) === 'claude') nClaude++; continue; }
+    if (Number(props.getProperty(dayKey) || 0) >= KURS_LAST_CAP) { log('kursLast: הגענו לתקרה היומית'); break; }
     if (Date.now() - start > 270000) { more = true; break; }
     try {
       var m = kursLastMail_(r[C['שם']]);
@@ -1118,7 +1124,7 @@ function kursLast_(dryRun) {
     }
   }
   if (more) ScriptApp.newTrigger('kursLast').timeBased().after(60 * 1000).create();
-  log((dryRun ? 'dry ' : '') + 'kursLast: ' + n + (more ? ' (ממשיך)' : ' (סיום)'));
+  log((dryRun ? 'dry ' : '') + 'kursLast: ' + n + (dryRun ? ' · claude ' + nClaude : '') + (more ? ' (ממשיך)' : ' (סיום)'));
   lock.releaseLock();
   return n;
 }
