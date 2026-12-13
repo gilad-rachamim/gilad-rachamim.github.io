@@ -28,6 +28,27 @@ SCHEMA_CAT = {"kodesh": "LifestyleApplication", "kesef": "FinanceApplication",
               "mishpacha": "EntertainmentApplication", "kehila": "UtilitiesApplication"}
 SLOGAN = "בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות"
 esc = html.escape
+SHOT_SRC = {"birkon": "~/kelim-android/shots-2026-11-19/store-birkon/shot-1.png",
+            "miluim": "~/kelim-android/shots-miluim/store/shot-1.png"}
+CAT_H = {"kodesh": "אפליקציות יהודיות לאנדרואיד: תפילה, ברכות וימי זיכרון",
+         "kesef": "אפליקציות שימושיות בעברית: כסף ושעות עבודה",
+         "mishpacha": "אפליקציות בעברית לבית ולמשפחה",
+         "kehila": "אפליקציות ישראליות לקהילה ולמילואים"}
+
+
+def shot_path(app):
+    return ICONS / f"shot-{app['slug']}.webp"
+
+
+def shot(app):
+    p = shot_path(app)
+    if not p.is_file():
+        return ""
+    from PIL import Image
+    with Image.open(p) as im:
+        w, h = im.size
+    return (f'\n  <img class="ap-shot" src="/assets/apps/{p.name}" width="{w // 2}" height="{h // 2}" loading="lazy" '
+            f'decoding="async" alt="{esc("צילום מסך מהאפליקציה " + app["name"])}">')
 
 
 def load():
@@ -133,6 +154,7 @@ def faq(live, soon):
            ". זה מיזם חסד, בלי כוונת רווח, של גילעד רחמים, נכה צה\"ל."
     q = [
         ("האפליקציות באמת בחינם?", free),
+        ("האפליקציות ישראליות?", "כן. הן נבנו בישראל, בעברית ומימין לשמאל, על ידי גילעד רחמים, במסגרת מיזם הכלים."),
         ("איך מורידים?", "לוחצים על \"להורדה מ-Google Play\", נפתחת החנות בטלפון, ולוחצים על התקנה. אין צורך לפתוח חשבון אצלנו."),
         ("מה ההבדל בין האפליקציה לאתר?", "יש דברים שדפדפן לא יודע לעשות היטב: ווידג'ט במסך הבית, התראה בזמן, מסך שנשאר דלוק ועבודה בלי אינטרנט. לכן בנינו אפליקציות נפרדות, והאתר נשאר פתוח לכולם."),
         ("יש גרסה לאייפון?", "כרגע אנדרואיד בלבד. באייפון משתמשים באותם כלים בדפדפן, בכתובת hakelim.com, ואפשר להוסיף אותם למסך הבית."),
@@ -150,13 +172,8 @@ def ld(obj):
 
 
 def description(live):
-    tail = ". " + ("בלי פרסומות ובלי הרשמה. " if all_flag(live, "no_ads") and all_flag(live, "no_signup") else "") + \
-           "מיזם הכלים של גילעד רחמים."
-    for n in range(min(4, len(live)), 0, -1):
-        d = "אפליקציות יהודיות לאנדרואיד בחינם, כבר ב-Google Play: " + ", ".join(a["name"] for a in live[:n]) + tail
-        if len(d) <= 158:
-            return d
-    return d
+    return (f"אפליקציות ישראליות לאנדרואיד: {len(live)} אפליקציות בעברית {promise(live)}. "
+            "מורידים מ-Google Play ומתחילים מיד. מיזם הכלים של גילעד רחמים.")
 
 
 def join_block(testing):
@@ -194,7 +211,7 @@ def apps_page(apps):
         raise SystemExit("אין אף אפליקציה חיה – לא בונים את הדף")
     n, m, slogan = len(live), len(soon), promise(live)
     q = faq(live, soon)
-    title = "אפליקציות יהודיות לאנדרואיד בחינם: להורדה מ-Google Play | הכלים של גילעד רחמים"
+    title = f"אפליקציות ישראליות בחינם: {n} אפליקציות בעברית בלי פרסומות | הכלים של גילעד רחמים"
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]}
     list_ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
@@ -222,14 +239,22 @@ def apps_page(apps):
   </ul>
 </section>
 '''
-    abouts = "\n\n".join(f'  <h3>{esc(a["about_h"])}</h3>\n  <p>{esc(a["about"])}' +
-                         (f' <a class="gold" href="{a["tool"]}">{esc(a["name"])} באתר</a>.' if a["tool"] else "") + "</p>"
-                         for a in live)
+    groups = []
+    for cat, head in CAT_H.items():
+        items = "\n\n".join(
+            f'  <h3>{esc(a["about_h"])}</h3>\n  <p>{esc(a["about"])}' +
+            (f' <a class="gold" href="{a["tool"]}">{esc(a["name"])} באתר</a>.' if a["tool"] else "") + "</p>" +
+            shot(a) +
+            f'\n  <p><a class="gold" {dl_attrs(a, "apps_page", "apps_text")}>להורדת {esc(a["name"])} מ-Google Play</a></p>'
+            for a in live if a["cat"] == cat)
+        if items:
+            groups.append(f"  <h2>{head}</h2>\n{items}")
+    abouts = "\n\n".join(groups)
     privacy = dict(q)["האפליקציות אוספות מידע עליי?"].replace(" ובדף הפרטיות שלנו.", ' וב<a class="gold" href="/kelim/pratiut/">דף הפרטיות</a> שלנו.')
     faqs = "\n".join(f"  <details><summary>{esc(a)}</summary><p>{esc(b)}</p></details>" for a, b in q)
     body = f'''<!-- נוצר על ידי tools/apps_pages.py – לא לערוך ביד -->
 <header class="k-hero">
-  <h1>אפליקציות יהודיות לאנדרואיד, בחינם: להורדה מ-Google Play</h1>
+  <h1>אפליקציות ישראליות בחינם – {n} אפליקציות בעברית לאנדרואיד</h1>
   <p class="sub">{stock}. מתקינים בלחיצה, כמו כל אפליקציה. {slogan}.</p>
   <div class="actions">
     <a class="btn btn-gold" href="#live">להורדה מ-Google Play</a>
@@ -253,24 +278,28 @@ def apps_page(apps):
 {join_block(testing)}
 <!--seo-txt-->
 <section class="k-sec seo-txt" aria-labelledby="seo-h">
-  <h2 id="seo-h">אפליקציות יהודיות לאנדרואיד: מה יש, ומה כל אחת נותנת</h2>
-  <p>מי שמחפש אפליקציות יהודיות לאנדרואיד מוצא בדרך כלל רשימות ארוכות, רבות מהן באנגלית, חלקן עם פרסומות וחלקן שמבקשות הרשמה. כאן הגישה הפוכה: כל אפליקציה עושה דבר אחד היטב, בעברית. הן נבנו מתוך השימוש היומיומי של אדם שומר מצוות, במיזם הכלים של גילעד רחמים.</p>
+  <h2 id="seo-h">אפליקציות בעברית לאנדרואיד: מה יש כאן</h2>
+  <p>מי שמחפש אפליקציות ישראליות מוצא בדרך כלל רשימות של חברות גדולות, ומי שמחפש אפליקציות בעברית נתקל לא פעם בתרגום חלקי, בפרסומות ובבקשה להירשם. כאן הגישה הפוכה: {count_he(n)} שנבנו בישראל, בעברית ומימין לשמאל, וכל אחת עושה דבר אחד היטב. הן צמחו מתוך השימוש היומיומי של אדם שומר מצוות: ברכת המזון, תזכורת תפילין, רשימת קניות, הוצאות הבית, שעות עבודה ועוד.</p>
+  <p>לכל אפליקציה יש כאן הסבר קצר, צילום מהמסך כשיש, וקישור ישיר לדף שלה ב-Google Play.</p>
 
 {abouts}
 
-  <h3>מה ההבדל בין האפליקציה לאתר</h3>
+  <h2>הורדת אפליקציות בחינם לאנדרואיד – בלי הרשמה ובלי פרסומות</h2>
+  <p>ההורדה נעשית מהחנות הרשמית של גוגל בלבד, בלי קובצי APK מאתרים זרים ובלי לפתוח אצלנו חשבון. לוחצים על הקישור בטלפון, לוחצים על התקנה, ופותחים. אם אתם במחשב, אפשר להיכנס לחנות עם אותו חשבון ג'ימייל ולבחור להתקין בטלפון.</p>
+
+  <h2>מה ההבדל בין האפליקציה לאתר</h2>
   <p>רוב הכלים שלנו פתוחים בדפדפן, ב<a class="gold" href="/kelim/">דף הבית של הכלים</a>, בלי להתקין כלום. אפליקציה שווה את ההתקנה כשצריך משהו שדפדפן מתקשה לתת: ווידג'ט במסך הבית, התראה בשעה קבועה, מסך שנשאר דלוק בזמן קריאה או עבודה בלי קליטה. מי שמשתמש בכלי פעם בכמה חודשים יסתדר מצוין עם האתר, ומי שפותח אותו כל יום ירוויח מהאייקון בטלפון.</p>
 
-  <h3>איך בוחרים אפליקציה שאפשר לסמוך עליה</h3>
+  <h2>איך בוחרים אפליקציה שאפשר לסמוך עליה</h2>
   <p>לפני שמתקינים אפליקציה כדאי לגלול בדף החנות אל אבטחת הנתונים, לראות אם יש סימון של מודעות או רכישות, ולבדוק אילו הרשאות היא מבקשת. מצאתם טעות בנוסח או בחישוב? כתבו לנו דרך <a class="gold" href="/kelim/bakasha/">דף הבקשות</a>. בענייני הלכה, מס ופנסיה האפליקציה היא כלי עזר בלבד, ולא תחליף לשאלת רב או לבדיקה של איש מקצוע.</p>
 
-  <h3>פרטיות: מה האפליקציות יודעות עליכם</h3>
+  <h2>פרטיות: מה האפליקציות יודעות עליכם</h2>
   <p>{privacy}</p>
 
-  <h3>ומה עם אייפון?</h3>
+  <h2>ומה עם אייפון?</h2>
   <p>האפליקציות הן לאנדרואיד בלבד. למשתמשי אייפון יש את אותם כלים בדפדפן, בלי התקנה, וגם <a class="gold" href="/kelim/iphone/">דף של כלים לאייפון</a>. בדפדפן אפשר להוסיף את האתר למסך הבית, והוא נפתח כמו אפליקציה.</p>
 
-  <h3>כמה זה עולה?</h3>
+  <h2>כמה זה עולה?</h2>
   <p>כלום. {slogan}. מיזם חסד, בלי כוונת רווח. אם האפליקציות עזרו לכם, שלחו את הדף לחברים ולמשפחה, ואפשר גם להשאיר דירוג בחנות כדי שעוד אנשים ימצאו אותן.</p>
 </section>
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
@@ -369,6 +398,21 @@ def icons(apps):
             print(f"{out.name} {out.stat().st_size} B")
 
 
+def shots(apps):
+    from PIL import Image
+    for a in apps:
+        if a["status"] != "live":
+            continue
+        src = Path(SHOT_SRC.get(a["slug"], f"~/kelim-android/store/{a['slug']}/shot-1.png")).expanduser()
+        if not src.is_file():
+            print(f"  אין צילום: {a['slug']}")
+            continue
+        img = Image.open(src).convert("RGB")
+        img = img.resize((540, round(img.height * 540 / img.width)), Image.LANCZOS)
+        img.save(shot_path(a), "WEBP", quality=72, method=6)
+        print(f"{shot_path(a).name} {shot_path(a).stat().st_size} B")
+
+
 def check_icons(apps):
     missing = [f"icon-{a['slug']}-{s}.webp" for a in apps if a["status"] != "hidden" for s in (96, 192)
                if not (ICONS / f"icon-{a['slug']}-{s}.webp").is_file()]
@@ -410,6 +454,7 @@ def main():
         verify(apps)
     if "--icons" in sys.argv:
         icons(apps)
+        shots(apps)
     check_icons(apps)
     APPS_PAGE.write_text(apps_page(apps), encoding="utf-8", newline="\n")
     hero, strip, card = home_blocks(apps)
