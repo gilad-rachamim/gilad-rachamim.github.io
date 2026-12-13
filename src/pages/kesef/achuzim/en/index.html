@@ -1,0 +1,155 @@
+<!--meta {
+ "site": "kesef",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "achuzim_en",
+ "title": "Percentage Calculator: Increase, Decrease, Difference",
+ "description": "Percentage calculator: find a percent of a number, increase, decrease or original value, with the working shown as you type. Free and no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-tbl.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#achuzim [hidden]{display:none!important} .az-nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.2rem} .az-nav a{padding:.45rem .8rem;border-radius:99px;border:1px solid var(--line);color:var(--parchment);text-decoration:none;font-size:.95rem} .az-nav a:hover{border-color:var(--gold);color:var(--cream)} #achuzim .box{scroll-margin-top:4.5rem} .az-q{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .5rem;margin-top:.7rem;font-size:1.12rem;color:var(--cream);line-height:1.5} .az-q input{width:6.6rem;min-width:0;flex:0 1 6.6rem;padding:.6rem .55rem;font-size:1.15rem} .az-q .w{white-space:nowrap} .az-res{margin-top:.85rem;padding:.8rem .9rem;border-radius:16px;border:1px solid var(--gold-soft);background:linear-gradient(170deg,rgba(220,183,99,.14),rgba(220,183,99,.02) 70%);text-align:center} .az-res .lbl{color:var(--gold);font-weight:700;font-size:.95rem} .az-res .big{font-family:var(--serif);font-weight:700;color:var(--cream);font-size:clamp(1.8rem,9vw,2.4rem);line-height:1.2;direction:ltr;overflow-wrap:anywhere} .az-res .big.up{color:var(--good)} .az-res .big.down{color:var(--bad)} .az-res .more{color:var(--parchment);margin-top:.15rem} .az-res .more b{color:var(--cream)} .az-res.empty .big{color:var(--muted);font-size:1.2rem;font-family:var(--sans);font-weight:500;direction:rtl} .az-way{margin-top:.55rem;color:var(--body);font-size:.98rem;line-height:1.6;overflow-wrap:anywhere} .az-way .t{color:var(--muted);font-size:.9rem} .az-way .ex{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;font-size:1.02rem} .az-acts{display:flex;gap:.5rem;margin-top:.7rem} .az-acts>*{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.9rem;padding:.4rem .6rem;border-radius:14px;font:700 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--cream)} .az-acts a{background:var(--cta,var(--gold));color:var(--ink);border-color:var(--gold)} .az-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem} .az-chips button{font:inherit;font-size:.95rem;padding:.4rem .7rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer} .az-chips button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(220,183,99,.14)} @media (max-width:380px){.az-q{font-size:1.05rem}.az-q input{width:5.8rem;flex-basis:5.8rem}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I calculate a percentage of a number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"To find X percent of an amount, multiply the amount by X and divide by 100. For example, 12% of 250: 250 × 12 ÷ 100 = 30. It is the same as multiplying by 0.12.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate a discount?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiply the price by (1 minus the discount percentage). For example, 20% off ₪350: 350 × 0.8 = ₪280, and the discount itself is ₪70. To find the price before the discount, divide: 280 ÷ 0.8 = ₪350.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate percentage increase?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Subtract the old value from the new one, divide by the old value and multiply by 100. For example, from 250 to 280: (280 − 250) ÷ 250 × 100 = a 12% increase. If the result is negative, it is a percentage decrease.\"}}, {\"@type\": \"Question\", \"name\": \"How do I add VAT to a price?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"VAT in Israel is 18% (since January 2025). To add VAT, multiply by 1.18: a price of ₪100 before VAT is ₪118 with VAT. To remove VAT from a price that includes it, divide by 1.18: 118 ÷ 1.18 = 100.\"}}, {\"@type\": \"Question\", \"name\": \"How do I find what percent one number is of another?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divide the part by the whole and multiply by 100. For example, 30 out of 250: 30 ÷ 250 × 100 = 12%. This is how you work out a grade as a percentage, a share of a budget, or what percentage of your salary goes on rent.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between a percent and a percentage point?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A percentage point is the simple difference between two percentages. If interest rose from 4% to 5%, it rose by one percentage point, but by 25% (because 1 is a quarter of 4). So “rose by one percent” and “rose by one percentage point” are not the same thing.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate percentages without a calculator?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Start from 10%: move the decimal point one place to the left. 5% is half of that, 20% is double, and 15% is 10% plus 5%.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate a grade as a percentage?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divide the points you got by the maximum and multiply by 100. For example, 42 out of 60: 42 ÷ 60 × 100 = 70%.\"}}, {\"@type\": \"Question\", \"name\": \"What is the percentage formula?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Part = whole × percentage ÷ 100. And the other way round: percentage = part ÷ whole × 100.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between percentage change and percentage difference?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Percentage change compares a new value with an old one, so you divide by the old value. Percentage difference compares two values with neither one as the starting point: divide the gap between them by their average and multiply by 100. For 250 and 280 the change is 12%, while the difference is 30 ÷ 265 × 100, about 11.3%. The calculator shows the change; for the difference, enter the gap and the average in “What percent is one number of another?”.\"}}]}</script><style>#achuzim .az-way .ex{text-align:left} #achuzim .az-res.empty .big{direction:ltr}</style>",
+ "foot": "<script src=\"/assets/kesef-achuzim.js\" defer></script>",
+ "og_title": "Percentage Calculator: Increase, Decrease, Difference",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Percentage calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Percentage Calculator</h1>
+  <p class="sub">A percent of an amount, what percent one number is of another, percentage change, discount and VAT. Just type, and the answer appears at once with the working.</p>
+  <nav class="az-nav" aria-label="Types of calculation">
+    <a href="#az-1">Percent of an amount</a>
+    <a href="#az-2">What percent</a>
+    <a href="#az-3">Percentage change</a>
+    <a href="#az-4">Discount or VAT</a>
+    <a href="#az-5">Original price</a>
+  </nav>
+</header>
+
+<div class="tool" id="achuzim">
+  <section class="box" id="az-1" aria-labelledby="az-1-h">
+    <h2 id="az-1-h">Percentage of a number</h2>
+    <div class="az-q">
+      <span class="w">What is</span>
+      <input id="a1-p" class="num-in" type="text" inputmode="decimal" placeholder="12" aria-label="Percentage">
+      <span class="w">% of</span>
+      <input id="a1-n" class="num-in" type="text" inputmode="decimal" placeholder="250" aria-label="Amount">
+      <span class="w">?</span>
+    </div>
+    <div class="az-res" aria-live="polite"><div class="big" id="a1-r"></div><div class="more" id="a1-m"></div></div>
+    <p class="az-way" id="a1-w"></p>
+    <div class="az-acts no-print"><button type="button" data-az-copy="1">📋 Copy</button><a href="#" data-az-wa="1" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> WhatsApp</a></div>
+  </section>
+
+  <section class="box" id="az-2" aria-labelledby="az-2-h">
+    <h2 id="az-2-h">What percent is one number of another?</h2>
+    <div class="az-q">
+      <input id="a2-x" class="num-in" type="text" inputmode="decimal" placeholder="30" aria-label="The part">
+      <span class="w">is what percent of</span>
+      <input id="a2-n" class="num-in" type="text" inputmode="decimal" placeholder="250" aria-label="The whole">
+      <span class="w">?</span>
+    </div>
+    <div class="az-res" aria-live="polite"><div class="big" id="a2-r"></div><div class="more" id="a2-m"></div></div>
+    <p class="az-way" id="a2-w"></p>
+    <div class="az-acts no-print"><button type="button" data-az-copy="2">📋 Copy</button><a href="#" data-az-wa="2" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> WhatsApp</a></div>
+  </section>
+
+  <section class="box" id="az-3" aria-labelledby="az-3-h">
+    <h2 id="az-3-h">Percentage increase and decrease calculator</h2>
+    <div class="az-q">
+      <span class="w">From</span>
+      <input id="a3-a" class="num-in" type="text" inputmode="decimal" placeholder="250" aria-label="Old value">
+      <span class="w">to</span>
+      <input id="a3-b" class="num-in" type="text" inputmode="decimal" placeholder="280" aria-label="New value">
+    </div>
+    <div class="az-res" aria-live="polite"><div class="big" id="a3-r"></div><div class="more" id="a3-m"></div></div>
+    <p class="az-way" id="a3-w"></p>
+    <div class="az-acts no-print"><button type="button" data-az-copy="3">📋 Copy</button><a href="#" data-az-wa="3" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> WhatsApp</a></div>
+  </section>
+
+  <section class="box" id="az-4" aria-labelledby="az-4-h">
+    <h2 id="az-4-h">Add or subtract a percentage (VAT, discount)</h2>
+    <div class="seg" id="a4-d" role="group" aria-label="Add or subtract">
+      <button type="button" data-v="add" aria-pressed="true">➕ Add (VAT)</button>
+      <button type="button" data-v="sub" aria-pressed="false">➖ Subtract (discount)</button>
+    </div>
+    <div class="az-q">
+      <input id="a4-n" class="num-in" type="text" inputmode="decimal" placeholder="250" aria-label="Number or price">
+      <span class="w" id="a4-sign">plus</span>
+      <input id="a4-p" class="num-in" type="text" inputmode="decimal" placeholder="18" aria-label="Percentage">
+      <span class="w">%</span>
+    </div>
+    <div class="az-chips" id="a4-chips" aria-label="Common percentages">
+      <button type="button" data-p="10">10%</button><button type="button" data-p="15">15%</button><button type="button" data-p="17">17%</button><button type="button" data-p="18">18% VAT</button><button type="button" data-p="20">20%</button><button type="button" data-p="25">25%</button><button type="button" data-p="30">30%</button><button type="button" data-p="50">50%</button>
+    </div>
+    <p class="az-way"><span class="t">Only need VAT? There is a <a href="/kesef/maam/">VAT calculator (Hebrew)</a> that adds and removes VAT.</span></p>
+    <div class="az-res" aria-live="polite"><div class="lbl" id="a4-l"></div><div class="big" id="a4-r"></div><div class="more" id="a4-m"></div></div>
+    <p class="az-way" id="a4-w"></p>
+    <div class="az-acts no-print"><button type="button" data-az-copy="4">📋 Copy</button><a href="#" data-az-wa="4" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> WhatsApp</a></div>
+  </section>
+
+  <section class="box" id="az-5" aria-labelledby="az-5-h">
+    <h2 id="az-5-h">Original price before the discount</h2>
+    <div class="az-q">
+      <span class="w">I paid</span>
+      <input id="a5-f" class="num-in" type="text" inputmode="decimal" placeholder="280" aria-label="Price after the discount">
+      <span class="w">after a discount of</span>
+      <input id="a5-p" class="num-in" type="text" inputmode="decimal" placeholder="20" aria-label="Discount percentage">
+      <span class="w">%</span>
+    </div>
+    <div class="az-res" aria-live="polite"><div class="lbl">Original price</div><div class="big" id="a5-r"></div><div class="more" id="a5-m"></div></div>
+    <p class="az-way" id="a5-w"></p>
+    <div class="az-acts no-print"><button type="button" data-az-copy="5">📋 Copy</button><a href="#" data-az-wa="5" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> WhatsApp</a></div>
+  </section>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>Everything is calculated on your device and no number is sent anywhere. You can type decimals (12.5) and negative numbers. A comma between thousands (1,250) is read as 1250.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" id="az-reset">Back to the example</button><button class="linkish" type="button" data-wipe="achuzim">Clear</button></div>
+</div>
+
+<p class="not-advice"><b>This is a calculator, not advice.</b> It does the math on the numbers you enter. For prices, VAT and taxes, check against the invoice or with a professional.</p>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Percentage calculator online: the five everyday calculations</h2>
+  <p>A percent is one part in a hundred. 12% means 12 parts out of 100, or 0.12. Almost every everyday percentage calculation is one of five: a percent of an amount, what percent one number is of another, by what percent something went up or down, a price after adding VAT or taking off a discount, and the price before the discount. The calculator above does all five and shows the working for each, so you can both understand and check it.</p>
+  <h3>Percent of an amount</h3>
+  <p>Multiply the amount by the percentage and divide by 100. 12% of 250 is 250 × 12 ÷ 100 = 30. A shortcut: turn the percentage into a decimal (12% = 0.12) and multiply: 250 × 0.12 = 30. A mental trick: 10% means moving the decimal point one place to the left (10% of 250 = 25), and 5% is half of that.</p>
+  <h3>What percent is it?</h3>
+  <p>Divide the part by the whole and multiply by 100. If you got 30 points out of 250, that is 30 ÷ 250 × 100 = 12%. This is how you work out a grade as a percentage, how much of your salary goes on rent, or how much of the budget has been spent.</p>
+  <h3>Percentage change calculator</h3>
+  <p>Subtract the old value from the new one, divide by the old value and multiply by 100. A price that rose from 250 to 280 went up by (280 − 250) ÷ 250 × 100 = 12%. Note that the calculation is not symmetrical: if the price falls back from 280 to 250, that is a drop of only about 10.7%, because you divide by 280 and not by 250.</p>
+  <h2>Discount and VAT calculator</h2>
+  <p>In the calculator above, under “Add or subtract a percentage”, choose “Subtract (discount)”, type the price and the discount percentage, and see at once what you pay. To do it yourself: to add a percentage, multiply by (1 + the percentage): a price of ₪250 before VAT, with 18% VAT, is 250 × 1.18 = ₪295. To take off a discount, multiply by (1 − the percentage): 20% off ₪350 is 350 × 0.8 = ₪280. And two discounts one after the other do not add up: 20% and then 10% make a 28% discount, not 30%, because the second discount comes off the already reduced price.</p>
+  <h3>Price before the discount</h3>
+  <p>This is where the most common mistake happens: if you paid ₪280 after a 20% discount, the original price is not 280 plus 20%. You divide: 280 ÷ 0.8 = ₪350. You remove VAT from a price that includes it the same way: 295 ÷ 1.18 = ₪250. For quick VAT calculations in both directions, at 18% or 17%, there is a <a href="/kesef/maam/">VAT calculator (Hebrew)</a>.</p>
+  <p>The calculator is free, unlimited, with no ads and no sign-up. You can copy any result or send it on WhatsApp, and the numbers are stored only on your device.</p>
+<h2>Percentage table: common answers at a glance</h2>
+  <p>Sometimes you do not need a calculator, just a look at a table. Rows: common amounts. Columns: common percentages, including 18% VAT (the rate in Israel since January 2025). For example, 15% of ₪200 is ₪30, and 18% VAT on ₪500 is ₪90.</p>
+  <div class="seo-tbl-wrap"><table class="seo-tbl"><caption>What is X percent of an amount (in shekels)</caption><thead><tr><th scope="col">Amount</th><th scope="col">5%</th><th scope="col">10%</th><th scope="col">15%</th><th scope="col">18%</th><th scope="col">20%</th><th scope="col">25%</th><th scope="col">30%</th><th scope="col">50%</th></tr></thead><tbody><tr><th scope="row">₪50</th><td>2.5</td><td>5</td><td>7.5</td><td>9</td><td>10</td><td>12.5</td><td>15</td><td>25</td></tr><tr><th scope="row">₪100</th><td>5</td><td>10</td><td>15</td><td>18</td><td>20</td><td>25</td><td>30</td><td>50</td></tr><tr><th scope="row">₪200</th><td>10</td><td>20</td><td>30</td><td>36</td><td>40</td><td>50</td><td>60</td><td>100</td></tr><tr><th scope="row">₪250</th><td>12.5</td><td>25</td><td>37.5</td><td>45</td><td>50</td><td>62.5</td><td>75</td><td>125</td></tr><tr><th scope="row">₪500</th><td>25</td><td>50</td><td>75</td><td>90</td><td>100</td><td>125</td><td>150</td><td>250</td></tr><tr><th scope="row">₪1,000</th><td>50</td><td>100</td><td>150</td><td>180</td><td>200</td><td>250</td><td>300</td><td>500</td></tr></tbody></table></div>
+  <h2>How to calculate percentages without a calculator: three tricks</h2>
+  <p><b>10% means moving the decimal point.</b> 10% of 340 is 34. From here it is all easy: 5% is half of that (17), 20% is double (68), and 15% is 10% plus 5% (34 + 17 = 51). <b>1% means moving the point twice.</b> 1% of 340 is 3.4, so 3% is 10.2. <b>Percentages can be swapped.</b> 8% of 50 is exactly the same as 50% of 8, which is 4. When one of the numbers is a round one, swap the order and you can do it in your head.</p>
+  <h3>The percentage formula</h3>
+  <p>Every percentage calculation rests on one formula: <b>part = whole × percentage ÷ 100</b>. To find what percent a number is of a whole: <b>percentage = part ÷ whole × 100</b>. And to find a percentage change: <b>(new − old) ÷ old × 100</b>. The calculator above does all three and shows the working in every answer.</p>
+  <h3>Grade percentage calculator</h3>
+  <p>Got 42 points out of 60 on a test? That is 42 ÷ 60 × 100 = 70%. In the “What percent is one number of another?” section, type the points you got and the maximum, and the grade appears at once. Teachers marking a test that is not out of 100 use this to convert every score. To average several grades there is a <a href="/limudim/machshevon/">scientific calculator (Hebrew)</a> with a statistics tab.</p>
+  <p>Only want to work out a discount? <a class="gold" href="/kesef/achuzim/en/hanacha/">The discount calculator</a> opens ready to subtract a percentage: the price after the discount, how much you saved, and the price before it.</p>
+  <p>An amount in dollars? <a class="gold" href="/kelim/cheshbon/shaar/dolar-leshekel/">Dollar to shekel converter (Hebrew)</a> at the representative rate of the Bank of Israel.</p>
+  <p>More money tools: <a class="gold" href="/kesef/bruto-neto/en/">gross to net salary calculator</a>, <a class="gold" href="/kesef/tlush/en/">payslip checker</a>, <a class="gold" href="/kesef/mivtza/">family saving challenge (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I calculate a percentage of a number?</summary><p>To find X percent of an amount, multiply the amount by X and divide by 100. For example, 12% of 250: 250 × 12 ÷ 100 = 30. It is the same as multiplying by 0.12.</p></details>
+  <details><summary>How do I calculate a discount?</summary><p>Multiply the price by (1 minus the discount percentage). For example, 20% off ₪350: 350 × 0.8 = ₪280, and the discount itself is ₪70. To find the price before the discount, divide: 280 ÷ 0.8 = ₪350.</p></details>
+  <details><summary>How do I calculate percentage increase?</summary><p>Subtract the old value from the new one, divide by the old value and multiply by 100. For example, from 250 to 280: (280 − 250) ÷ 250 × 100 = a 12% increase. If the result is negative, it is a percentage decrease.</p></details>
+  <details><summary>How do I add VAT to a price?</summary><p>VAT in Israel is 18% (since January 2025). To add VAT, multiply by 1.18: a price of ₪100 before VAT is ₪118 with VAT. To remove VAT from a price that includes it, divide by 1.18: 118 ÷ 1.18 = 100.</p></details>
+  <details><summary>How do I find what percent one number is of another?</summary><p>Divide the part by the whole and multiply by 100. For example, 30 out of 250: 30 ÷ 250 × 100 = 12%. This is how you work out a grade as a percentage, a share of a budget, or what percentage of your salary goes on rent.</p></details>
+  <details><summary>What is the difference between a percent and a percentage point?</summary><p>A percentage point is the simple difference between two percentages. If interest rose from 4% to 5%, it rose by one percentage point, but by 25% (because 1 is a quarter of 4). So “rose by one percent” and “rose by one percentage point” are not the same thing.</p></details>
+  <details><summary>How do I calculate percentages without a calculator?</summary><p>Start from 10%: move the decimal point one place to the left. 5% is half of that, 20% is double, and 15% is 10% plus 5%.</p></details>
+  <details><summary>How do I calculate a grade as a percentage?</summary><p>Divide the points you got by the maximum and multiply by 100. For example, 42 out of 60: 42 ÷ 60 × 100 = 70%.</p></details>
+  <details><summary>What is the percentage formula?</summary><p>Part = whole × percentage ÷ 100. And the other way round: percentage = part ÷ whole × 100.</p></details>
+  <details><summary>What is the difference between percentage change and percentage difference?</summary><p>Percentage change compares a new value with an old one, so you divide by the old value. Percentage difference compares two values with neither one as the starting point: divide the gap between them by their average and multiply by 100. For 250 and 280 the change is 12%, while the difference is 30 ÷ 265 × 100, about 11.3%. The calculator shows the change; for the difference, enter the gap and the average in “What percent is one number of another?”.</p></details>
+</section>
+<!--/seo-txt-->
+
