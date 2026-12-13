@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>צו השעה: חומר להפצה</title>
-<meta property="og:title" content="צו השעה: חומר להפצה בשתי לחיצות"><meta property="og:image" content="https://hakelim.com/assets/og-tzav.jpg">
+<meta property="og:title" content="צו השעה: חומר להפצה בשתי לחיצות"><meta property="og:image" content="https://hakelim.com/assets/og-tzav.jpg?v=2">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4QR4583VST')</script>
 <style>
-body{margin:0;background:#0f1f8f;color:#fff;font-family:Assistant,Arial,sans-serif;font-size:1.06rem;line-height:1.55}
+body{margin:0;background:#7d0000;color:#fff;font-family:Assistant,Arial,sans-serif;font-size:1.06rem;line-height:1.55}
 main{max-width:560px;margin:0 auto;padding:16px}
 h1{color:#ffe14d;font-size:2rem;margin:8px 0}h2{font-size:1.35rem;margin:28px 0 8px}
-.card{background:#fff;color:#111a55;border-radius:16px;padding:14px;margin:12px 0}
+.card{background:#fff;color:#5a0000;border-radius:16px;padding:14px;margin:12px 0}
 .card p{margin:0 0 12px;white-space:pre-line}
 .btn{display:block;width:100%;box-sizing:border-box;min-height:56px;border:0;border-radius:14px;background:#3ddc84;color:#062b16;font:inherit;font-weight:800;font-size:1.15rem;text-align:center;text-decoration:none;line-height:56px;cursor:pointer}
 .imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -22,12 +22,15 @@ a{color:#ffe14d}
 <div class="card"><p id="upd">טוען את המספרים…</p><a class="btn" id="updbtn" data-k="update" href="#" target="_blank" rel="noopener">לשלוח בווטסאפ</a></div>
 <h2>הודעות לקבוצות</h2>
 <div id="msgs"></div>
+<h2>סרטון ולוגו</h2>
+<p><a class="btn" href="/assets/tzav-video.mp4" download="tzav.mp4">להוריד את הסרטון לסטטוס</a></p>
+<p><a class="btn" href="/assets/tzav-logo.jpg" download="tzav-logo.jpg">להוריד את הלוגו</a></p>
 <h2>סטטוס</h2>
 <p>לוחצים "לסטטוס", בוחרים ווטסאפ ואז "הסטטוס שלי".</p>
 <div class="imgs">
-<div><img src="/assets/tzav-s1.jpg" alt="צו השעה! לומדים עד שתיפול" width="1080" height="1920"><button class="btn" data-img="1">לסטטוס</button></div>
-<div><img src="/assets/tzav-s2.jpg" alt="חמש דקות. ספר שלם." width="1080" height="1920"><button class="btn" data-img="2">לסטטוס</button></div>
-<div><img src="/assets/tzav-s3.jpg" alt="כמה נשאר לסיים?" width="1080" height="1920"><button class="btn" data-img="3">לסטטוס</button></div>
+<div><img src="/assets/tzav-s1.jpg?v=da875be6" alt="צו השעה! לומדים תורה עד שהממשלה הרעה תיפול" width="1080" height="1920"><button class="btn" data-img="1">לסטטוס</button></div>
+<div><img src="/assets/tzav-s2.jpg?v=d1b5d8d0" alt="חמש דקות. ספר שלם." width="1080" height="1920"><button class="btn" data-img="2">לסטטוס</button></div>
+<div><img src="/assets/tzav-s3.jpg?v=720bec2e" alt="כמה נשאר לסיים?" width="1080" height="1920"><button class="btn" data-img="3">לסטטוס</button></div>
 </div>
 <p>מתי: מוצ״ש בערב פתיחת שבוע, שלישי תזכורת, חמישי "כמה נשאר". <a id="board" href="/tzav/">ללוח</a></p>
 </main>
@@ -56,10 +59,10 @@ set('צו השעה: כמה נשאר עד מוצ״ש\n'+(lines.join('\n')||'תנ�
 ub.onclick=function(){used('update')};
 // התמונות נטענות מראש, כדי שהשיתוף ייפתח בלחיצה אחת
 var files={};
-[1,2,3].forEach(function(n){fetch('/assets/tzav-s'+n+'.jpg').then(function(x){return x.blob()}).then(function(b){files[n]=new File([b],'tzav-'+n+'.jpg',{type:'image/jpeg'})}).catch(function(){})});
+[1,2,3].forEach(function(n){fetch('/assets/tzav-s'+n+'.jpg?v=2').then(function(x){return x.blob()}).then(function(b){files[n]=new File([b],'tzav-'+n+'.jpg',{type:'image/jpeg'})}).catch(function(){})});
 Array.prototype.forEach.call(document.querySelectorAll('[data-img]'),function(b){b.onclick=function(){
 var n=b.getAttribute('data-img'),f=files[n];used('status');
 if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:LINK}).catch(function(){});
-else{var a=document.createElement('a');a.href='/assets/tzav-s'+n+'.jpg';a.download='tzav-'+n+'.jpg';a.click()}}});
+else{var a=document.createElement('a');a.href='/assets/tzav-s'+n+'.jpg?v=2';a.download='tzav-'+n+'.jpg';a.click()}}});
 })();
 </script></body></html>
