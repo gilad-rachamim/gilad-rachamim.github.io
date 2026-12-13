@@ -7,20 +7,21 @@
 //   POST /b/:id/done         {t, k:[...]}             -> {ok}        "למדתי"
 //   POST /b/:id/free         {t, k:[...]}             -> {ok}        החזרת חלק
 //   POST /b/:id/forget       {t}                      -> {ok}        מחיקת הנתונים שלי
-//   POST /b/:id/admin        {a, op:'delete'} · {a, op:'hide', k} הסתרת כינוי · {a, op:'board', on} הסתרת הטבלה
+//   POST /b/:id/admin        {a, op:'delete'} · {a, op:'hide', k} הסתרת כינוי · {a, op:'board', on} הסתרת הטבלה · {a, op:'sets', sets:[...]} הוספת סוגי לימוד (בלי הסרה)
 // פעילים: 20 נקודות על מצטרף שלמד לראשונה (עד 10 בשבוע), 5 על שבוע רצוף. "למדתי" מהיר מ-45 שניות לא מזכה.
 //   GET  /j/:id                                       -> דף שיתוף (כותרת ותמונה לווטסאפ) ומעבר ללוח
 //
 // שבוע: מראשון 00:00 שעון ישראל עד מוצ"ש 24:00. מפתח חלק: "<סוג>.<סבב>.<מספר>".
 // מה שלא סומן עד חמישי 20:00 חוזר למאגר בתג "דחוף" (בבדיקה בזמן קריאה, בלי משימה מתוזמנת).
 
-export const SETS = { avot: 6, tehillim: 150, mishnah: 525, teshuva: 10, deot: 7, peirush: 525 };
+export const SETS = { avot: 6, tehillim: 150, mishnah: 525, teshuva: 10, deot: 7, peirush: 525,
+  torah: 187, neviim: 380, ketuvim: 362, bavli: 2684, rambam: 1006, orach: 697, yoreh: 403, ezer: 178, choshen: 427 };
 const ORIGINS = ['https://gilad-rachamim.github.io', 'https://hakelim.com', 'https://www.hakelim.com'];
 const PAGE = 'https://hakelim.com/limudim/chaluka/';
 const ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789';
 const MAX_OPEN = 3;
 const MAX_ROUNDS = 100;
-const MAX_UNITS_WEEK = 4000;
+const MAX_UNITS_WEEK = 10000; // כל השבוע נשמר כערך אחד, עד 2MB
 const KEEP_MS = 180 * 864e5;
 const NEW_PER_HOUR = 8;
 const MIN_LEARN_MS = 45e3;
@@ -244,6 +245,11 @@ export class Board {
       st.noBoard = b.on ? 0 : 1;
       await this.ctx.storage.put('st', st);
       return json({ ok: true });
+    }
+    if (b.op === 'sets') {
+      st.m.sets = Object.keys(SETS).filter(s => st.m.sets.includes(s) || (Array.isArray(b.sets) && b.sets.includes(s)));
+      await this.ctx.storage.put('st', st);
+      return json({ ok: true, sets: st.m.sets });
     }
     if (b.op !== 'delete') return json({ error: 'פעולה לא מוכרת' }, 400);
     await this.ctx.storage.deleteAll();

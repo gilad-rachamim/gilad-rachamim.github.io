@@ -17,33 +17,71 @@
   var B = window.LIMUD_BOOKS, EN = window.LIMUD_EN;
   var H = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], T = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], C = ['', 'ק', 'ר', 'ש', 'ת'];
   function gem(n) {
-    var h = C[Math.floor(n / 100)] || '', r = n % 100;
+    var q = Math.floor(n / 100), h = '', r = n % 100;
+    while (q > 4) { h += 'ת'; q -= 4; }
+    h += C[q];
     return h + (r === 15 ? 'טו' : r === 16 ? 'טז' : T[Math.floor(r / 10)] + H[r % 10]);
   }
-  // כל פרקי המשנה ברצף: [מסכת, פרק]
-  var MISH = [];
-  B.mishnah.forEach(function (m, i) { for (var p = 1; p <= m[1]; p++) MISH.push([i, p]); });
-  function mishRef(i, commentary) {
-    var x = MISH[i], en = EN.mishnah[x[0]].replace(/ /g, '_');
-    if (commentary) en = 'Rambam_on_' + (/Avot/.test(en) ? 'Pirkei_Avot' : en);
-    return en + '.' + x[1];
-  }
   var SEF = 'https://www.sefaria.org/';
+  var us = function (t) { return t.replace(/ /g, '_'); };
+  // סוג לימוד שמחולק לספרים / מסכתות: כל חלק הוא [ספר, מספר בתוך הספר]. נבנה רק כשצריך אותו.
+  function booked(name, books, o) {
+    var n = books.reduce(function (a, x) { return a + x[1]; }, 0), at = null;
+    function pos(i) {
+      if (!at) { at = []; books.forEach(function (x, b) { for (var p = 0; p < x[1]; p++) at.push([b, p]); }); }
+      return at[i];
+    }
+    return { name: name, n: n, books: books, full: o.full, chunk: o.chunk,
+      unit: function (i) { var x = pos(i); return gem(x[1] + (books[x[0]][2] || 1)); },
+      label: function (i) { var x = pos(i), k = x[1] + (books[x[0]][2] || 1); return o.label(books[x[0]][0], gem(k)); },
+      url: function (i) { var x = pos(i), bk = books[x[0]]; return SEF + o.ref(bk[3], x[1] + (bk[2] || 1)); } };
+  }
+  function flat(name, n, label, ref) { return { name: name, n: n, label: function (i) { return label + ' ' + gem(i + 1); }, url: function (i) { return SEF + ref + '.' + (i + 1); } }; }
+  // ספר = [שם, כמות חלקים, מספר ראשון, שם בספריא]
+  function fromData(key, part) {
+    return B[key].map(function (x, i) { return [x[0], x[1], key === 'bavli' ? x[3] : 1, us(EN[key][i]), x[2]]; }).filter(function (x) { return !part || x[4] === part; });
+  }
+  var chapter = function (b, g) { return b + ' פרק ' + g; };
+  var dot = function (en, k) { return en + '.' + k; };
+  var MISHNAH = fromData('mishnah');
+  function tanakh(name, part) { return booked(name, fromData('tanakh', part), { full: 'ספר ', label: chapter, ref: dot }); }
+  // שולחן ערוך: סימנים בקבוצות של 50, כדי שלא יוצגו מאות כפתורים בבת אחת
+  function sa(name, en, n) {
+    var books = [];
+    for (var f = 1; f <= n; f += 50) books.push(['סימנים ' + gem(f) + '–' + gem(Math.min(f + 49, n)), Math.min(50, n - f + 1), f, 'Shulchan_Arukh,_' + en]);
+    return booked('שולחן ערוך, ' + name, books, { chunk: true, label: function (b, g) { return name + ' סימן ' + g; }, ref: dot });
+  }
   var SETS = {
-    avot: { name: 'פרקי אבות', n: 6, label: function (i) { return 'אבות פרק ' + gem(i + 1); }, url: function (i) { return SEF + 'Pirkei_Avot.' + (i + 1); } },
-    tehillim: { name: 'תהילים', n: 150, label: function (i) { return 'תהילים פרק ' + gem(i + 1); }, url: function (i) { return SEF + 'Psalms.' + (i + 1); } },
-    mishnah: { name: 'משנה', n: 525, label: function (i) { return 'משנה ' + B.mishnah[MISH[i][0]][0] + ' פרק ' + gem(MISH[i][1]); }, url: function (i) { return SEF + mishRef(i); } },
-    teshuva: { name: 'הלכות תשובה (רמב״ם)', n: 10, label: function (i) { return 'הלכות תשובה פרק ' + gem(i + 1); }, url: function (i) { return SEF + 'Mishneh_Torah,_Repentance.' + (i + 1); } },
-    deot: { name: 'הלכות דעות (רמב״ם)', n: 7, label: function (i) { return 'הלכות דעות פרק ' + gem(i + 1); }, url: function (i) { return SEF + 'Mishneh_Torah,_Human_Dispositions.' + (i + 1); } },
-    peirush: { name: 'פירוש המשניות לרמב״ם', n: 525, label: function (i) { return 'רמב״ם על ' + B.mishnah[MISH[i][0]][0] + ' פרק ' + gem(MISH[i][1]); }, url: function (i) { return SEF + mishRef(i, true); } }
+    avot: flat('פרקי אבות', 6, 'אבות פרק', 'Pirkei_Avot'),
+    tehillim: flat('תהילים', 150, 'תהילים פרק', 'Psalms'),
+    mishnah: booked('משנה', MISHNAH, { full: 'מסכת ', label: function (b, g) { return 'משנה ' + b + ' פרק ' + g; }, ref: dot }),
+    teshuva: flat('הלכות תשובה (רמב״ם)', 10, 'הלכות תשובה פרק', 'Mishneh_Torah,_Repentance'),
+    deot: flat('הלכות דעות (רמב״ם)', 7, 'הלכות דעות פרק', 'Mishneh_Torah,_Human_Dispositions'),
+    peirush: booked('פירוש המשניות לרמב״ם', MISHNAH, { full: 'פירוש הרמב״ם על ', label: function (b, g) { return 'רמב״ם על ' + b + ' פרק ' + g; },
+      ref: function (en, k) { return 'Rambam_on_' + (/Avot/.test(en) ? 'Pirkei_Avot' : en) + '.' + k; } }),
+    torah: tanakh('תורה', 'torah'),
+    neviim: tanakh('נביאים', 'neviim'),
+    ketuvim: tanakh('כתובים', 'ketuvim'),
+    // מסכת תמיד מתחילה בדף כ״ה עמוד ב׳
+    bavli: booked('גמרא (תלמוד בבלי)', fromData('bavli'), { full: 'מסכת ', label: function (b, g) { return b + ' דף ' + g; }, ref: function (en, k) { return en + '.' + k + (en === 'Tamid' && k === 25 ? 'b' : 'a'); } }),
+    rambam: booked('משנה תורה לרמב״ם', fromData('rambam'), { full: '', label: chapter, ref: dot }),
+    orach: sa('אורח חיים', 'Orach_Chayim', 697),
+    yoreh: sa('יורה דעה', "Yoreh_De'ah", 403),
+    ezer: sa('אבן העזר', 'Even_HaEzer', 178),
+    choshen: sa('חושן משפט', 'Choshen_Mishpat', 427)
   };
+  var GROUPS = [['תנ״ך', ['tehillim', 'torah', 'neviim', 'ketuvim']], ['ש״ס (תלמוד בבלי)', ['bavli']], ['משנה', ['mishnah', 'avot', 'peirush']], ['הלכה ורמב״ם', ['rambam', 'teshuva', 'deot', 'orach', 'yoreh', 'ezer', 'choshen']]];
+  // סימן קס״ט ביורה דעה חסר בספריא, ולכן הוא נפתח בוויקיטקסט
+  var yd = SETS.yoreh.url;
+  SETS.yoreh.url = function (i) { return i === 168 ? 'https://he.wikisource.org/wiki/' + encodeURIComponent('שולחן_ערוך_יורה_דעה_קסט') : yd(i); };
+  window.CHALUKA_SETS = SETS;
 
   var app = $('ch-app');
   if (!app) return;
   var qs = new URLSearchParams(location.search), ID = /^[a-z0-9]{8}$/.test(qs.get('b') || '') ? qs.get('b') : '';
-  var S = null, busy = false, WIN = null;
+  var S = null, busy = false, WIN = null, openGrp = {};
   var NEXT = (function () { var a = String(qs.get('next') || '').split('.'), i = +a[1]; return SETS[a[0]] && /^\d+$/.test(a[1] || '') && i < SETS[a[0]].n ? { set: a[0], i: i } : null; })();
-  var MINS = { avot: 5, tehillim: 2, mishnah: 4, teshuva: 8, deot: 8, peirush: 10 };
+  var MINS = { avot: 5, tehillim: 2, mishnah: 4, teshuva: 8, deot: 8, peirush: 10, torah: 8, neviim: 6, ketuvim: 5, bavli: 45, rambam: 8, orach: 5, yoreh: 8, ezer: 10, choshen: 8 };
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var REF = null; try { REF = sessionStorage.getItem('chaluka-ref'); } catch (e) {}
 
@@ -56,6 +94,8 @@
   // ---------- לוח חדש ----------
   var form = $('ch-new');
   function showHome() {
+    var all = $('ch-all');
+    if (all) all.addEventListener('change', function () { Array.prototype.forEach.call(form.querySelectorAll('input[name=set]'), function (c) { c.checked = all.checked; }); });
     if (form) form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       if (busy) return;
@@ -80,14 +120,21 @@
   }
 
   // ---------- לוח ----------
+  // סוג לימוד שהדף הזה עוד לא מכיר (גרסה ישנה במטמון) לא שובר את הלוח
+  function take(s) {
+    s.m.sets = s.m.sets.filter(function (k) { return SETS[k]; });
+    s.mine = s.mine.filter(function (m) { return SETS[parse(m[0]).set]; });
+    if (s.last && !SETS[parse(s.last[0]).set]) s.last = null;
+    S = s;
+  }
   function load() {
-    return call('/b/' + ID + '?t=' + TOK).then(function (d) { S = d.s; draw(); });
+    return call('/b/' + ID + '?t=' + TOK).then(function (d) { take(d.s); draw(); });
   }
   function act(op, body, after) {
     if (busy) return;
     busy = true; say('');
     body.t = TOK;
-    call('/b/' + ID + '/' + op, body).then(function (d) { busy = false; if (d.s) S = d.s; draw(); if (after) after(d); })
+    call('/b/' + ID + '/' + op, body).then(function (d) { busy = false; if (d.s) take(d.s); draw(); if (after) after(d); })
       .catch(function (e) { busy = false; say(e.message); });
   }
   function left() {
@@ -100,7 +147,7 @@
     return d ? (d === 1 ? 'יום' : d + ' ימים') + ' ו-' + h + ' שעות' : h + ' שעות ו-' + (min % 60) + ' דקות';
   }
   // לוחות עם כתובת קצרה משלהם: התצוגה המקדימה בווטסאפ מציגה את שם הלוח, ומסך הפעילים פתוח
-  var SHORT = { h6rsbwr2: { url: 'https://hakelim.com/tzav/', text: '🔥 צו השעה! לומדים עד שתיפול\nלוקחים חלק קטן: פרק תהילים, משנה, אבות או רמב״ם. לומדים, מסמנים "למדתי", ויחד משלימים ספרים שלמים.\nכמה דקות, כל אחד בקצב שלו.\nבחינם, בלי הרשמה, בלי פרסומות.\nבחרו חלק והצטרפו:\n' } };
+  var SHORT = { h6rsbwr2: { url: 'https://hakelim.com/tzav/', text: '🔥 צו השעה! לומדים עד שתיפול\nלוקחים חלק קטן: תנ״ך, משנה, דף גמרא, הלכה או רמב״ם. לומדים, מסמנים "למדתי", ויחד משלימים ספרים שלמים.\nכמה דקות, כל אחד בקצב שלו.\nבחינם, בלי הרשמה, בלי פרסומות.\nבחרו חלק והצטרפו:\n' } };
   var actOpen = !!SHORT[ID];
   function link() {
     if (SHORT[ID]) return SHORT[ID].url + (S && S.me ? '?ref=' + S.me : '');
@@ -112,19 +159,20 @@
   }
   function parse(k) { var a = k.split('.'); return { set: a[0], i: +a[2] }; }
 
-  // מה שהושלם יחד בשלמותו: מסכת, או ספר/אוסף שלם
+  var twos = function (str) { return str.split('2').length - 1; };
+  // כל ספר / מסכת בסוג לימוד, עם מה שנלמד בו בסבב הנוכחי
+  function eachBook(k, str, fn) {
+    var at = 0;
+    SETS[k].books.forEach(function (bk, b) { fn(bk, b, str.substr(at, bk[1]), at); at += bk[1]; });
+  }
+
+  // מה שהושלם יחד בשלמותו: מסכת / ספר, או אוסף שלם
   function completed(st) {
     var out = [];
     st.m.sets.forEach(function (k) {
-      var d = st.sets[k];
-      if (k === 'mishnah' || k === 'peirush') {
-        var i = 0;
-        B.mishnah.forEach(function (m) {
-          if (d.taken.substr(i, m[1]) === new Array(m[1] + 1).join('2')) out.push((k === 'peirush' ? 'פירוש הרמב״ם על ' : 'מסכת ') + m[0]);
-          i += m[1];
-        });
-      }
-      if (d.rounds) out.push(SETS[k].name + (d.rounds > 1 ? ' (' + d.rounds + ' פעמים)' : ''));
+      var d = st.sets[k], s = SETS[k];
+      if (s.books && !s.chunk) eachBook(k, d.taken, function (bk, b, part) { if (twos(part) === bk[1]) out.push(s.full + bk[0]); });
+      if (d.rounds) out.push(s.name + (d.rounds > 1 ? ' (' + d.rounds + ' פעמים)' : ''));
     });
     return out;
   }
@@ -183,17 +231,21 @@
       '<button class="ch-btn line" data-story>תמונה לסטטוס</button><button class="ch-x" data-ics>להזכיר לי בשבוע הבא</button></section>';
   }
 
-  // היעד הקרוב: הספר שהכי קרוב לסיום
+  // היעד הקרוב: הספר או המסכת שהכי קרובים לסיום
   function goal(st) {
     var best = null;
     st.m.sets.forEach(function (k) {
-      var d = st.sets[k], got = d.taken.split('2').length - 1, rem = SETS[k].n - got;
-      if (got && rem > 0 && (!best || rem < best.rem)) best = { k: k, rem: rem, got: got, round: d.rounds };
+      var d = st.sets[k], s = SETS[k];
+      function see(name, str, n) {
+        var got = twos(str), rem = n - got;
+        if (got && rem > 0 && (!best || rem < best.rem)) best = { name: name, n: n, rem: rem, got: got, round: d.rounds };
+      }
+      if (s.books && !s.chunk) eachBook(k, d.taken, function (bk, b, part) { see(s.full + bk[0], part, bk[1]); });
+      else see(s.name, d.taken, s.n);
     });
     if (!best) return '';
-    var n = SETS[best.k].n;
-    return '<div class="ch-goal"><p>' + (best.rem <= 5 ? '<strong>מי סוגר את הסיום?</strong> ' : '') + 'חסרים <b>' + best.rem + '</b> לסיום ' + SETS[best.k].name + (best.round ? ' בפעם ה-' + (best.round + 1) : '') + '</p>' +
-      '<div class="ch-bar" role="img" aria-label="' + best.got + ' מתוך ' + n + '"><i style="width:' + Math.round(best.got / n * 100) + '%"></i></div></div>';
+    return '<div class="ch-goal"><p>' + (best.rem <= 5 ? '<strong>מי סוגר את הסיום?</strong> ' : '') + 'חסרים <b>' + best.rem + '</b> לסיום ' + best.name + (best.round ? ' בפעם ה-' + (best.round + 1) : '') + '</p>' +
+      '<div class="ch-bar" role="img" aria-label="' + best.got + ' מתוך ' + best.n + '"><i style="width:' + Math.round(best.got / best.n * 100) + '%"></i></div></div>';
   }
 
   function pulse(st) {
@@ -248,13 +300,7 @@
     h += '<section class="ch-take"><h2>' + (mineDone ? 'קחו עוד חלק' : 'קחו חלק') + '</h2>' +
       (st.urgent ? '<p class="ch-urgent">' + st.urgent + ' חלקים חזרו למאגר ומחכים. דחוף!</p>' : '') +
       '<label class="ch-field">כינוי (לא חובה, לא שם מלא)<input id="ch-nick" maxlength="30" autocomplete="nickname" value="' + esc(ls('chaluka-name') || '') + '"></label>' +
-      st.m.sets.map(function (k) {
-        var s = SETS[k], d = st.sets[k];
-        var free = d.taken.split('').filter(function (c) { return c === '0'; }).length;
-        return '<div class="ch-set"><button class="ch-btn big" data-take="' + k + '">תן לי ' + s.name + '</button>' +
-          '<p>כ-' + MINS[k] + ' דקות · ' + free + ' פנויים מתוך ' + s.n + (d.rounds ? ' · הושלמו ' + d.rounds + ' סבבים' : '') + (d.round ? ' · סבב ' + (d.round + 1) : '') + '</p>' +
-          '<details data-pick="' + k + '"><summary>לבחור חלק בעצמי</summary><div class="ch-grid"></div></details></div>';
-      }).join('') +
+      takeList(st) +
       '<p class="ch-rep">כבר לקחו ואתם רוצים ללמוד גם? בחרו חלק תפוס ברשימה: הוא נספר כלימוד נוסף' + (st.rep ? ' (השבוע: ' + st.rep + ')' : '') + '.</p></section>';
 
     h += '<section class="ch-share"><h2>צרפו חברים</h2>' + (st.brought ? '<p class="ch-brought">' + st.brought + ' הצטרפו דרך הקישור שלכם!</p>' : '') +
@@ -267,15 +313,39 @@
     app.innerHTML = h;
   }
 
-  function fillGrid(det) {
-    var k = det.getAttribute('data-pick'), s = SETS[k], str = S.sets[k].taken, out = [], last = '';
-    for (var i = 0; i < s.n; i++) {
-      var mish = k === 'mishnah' || k === 'peirush';
-      if (mish) { var name = B.mishnah[MISH[i][0]][0]; if (name !== last) { out.push('<strong>' + name + '</strong>'); last = name; } }
-      var c = str.charAt(i);
-      out.push('<button class="ch-c s' + c + '" data-cell="' + k + '" data-i="' + i + '" aria-label="' + s.label(i) + (c === '0' ? ' פנוי' : ' תפוס') + '">' + gem(mish ? MISH[i][1] : i + 1) + '</button>');
-    }
-    det.querySelector('.ch-grid').innerHTML = out.join('');
+  function freeIn(str) { return str.split('0').length - 1; }
+  function takeSet(st, k) {
+    var s = SETS[k], d = st.sets[k];
+    return '<div class="ch-set"><button class="ch-btn big" data-take="' + k + '">תן לי ' + s.name + '</button>' +
+      '<p>כ-' + MINS[k] + ' דקות · ' + freeIn(d.taken) + ' פנויים מתוך ' + s.n + (d.rounds ? ' · הושלמו ' + d.rounds + ' סבבים' : '') + (d.round ? ' · סבב ' + (d.round + 1) : '') + '</p>' +
+      '<details data-pick="' + k + '"><summary>לבחור חלק בעצמי</summary><div class="ch-grid"></div></details></div>';
+  }
+  // בלוח עם הרבה סוגי לימוד הם מקובצים תחת כותרות סגורות
+  function takeList(st) {
+    if (st.m.sets.length <= 4) return st.m.sets.map(function (k) { return takeSet(st, k); }).join('');
+    return GROUPS.map(function (g) {
+      var has = g[1].filter(function (k) { return st.m.sets.indexOf(k) > -1; });
+      return has.length ? '<details class="ch-grp" data-grp="' + g[0] + '"' + (openGrp[g[0]] ? ' open' : '') + '><summary>' + g[0] + '</summary>' + has.map(function (k) { return takeSet(st, k); }).join('') + '</details>' : '';
+    }).join('');
+  }
+
+  function cell(k, i, str, text) {
+    var c = str.charAt(i);
+    return '<button class="ch-c s' + c + '" data-cell="' + k + '" data-i="' + i + '" aria-label="' + SETS[k].label(i) + (c === '0' ? ' פנוי' : ' תפוס') + '">' + text + '</button>';
+  }
+  // בסוגים הגדולים בוחרים בשני שלבים: קודם ספר או מסכת, ואז את החלק
+  function fillGrid(det, book) {
+    var k = det.getAttribute('data-pick'), s = SETS[k], str = S.sets[k].taken, box = det.querySelector('.ch-grid'), out = [];
+    if (!s.books) for (var i = 0; i < s.n; i++) out.push(cell(k, i, str, gem(i + 1)));
+    else eachBook(k, str, function (bk, b, part, at) {
+      if (book === undefined) out.push('<button class="ch-bk' + (twos(part) === bk[1] ? ' s2' : freeIn(part) ? '' : ' s1') + '" data-bk="' + b + '">' + bk[0] + ' <small>' + freeIn(part) + ' פנויים</small></button>');
+      else if (b === book) {
+        out.push('<button class="ch-x ch-back" data-bk="-1">→ חזרה לרשימה</button><strong>' + bk[0] + '</strong>');
+        for (var p = 0; p < bk[1]; p++) out.push(cell(k, at + p, str, s.unit(at + p)));
+      }
+    });
+    box.innerHTML = out.join('');
+    box.scrollTop = 0;
   }
 
   // תמונה לסטטוס (1080x1920)
@@ -344,7 +414,8 @@
     if (!el) return;
     var d = el.dataset, nick = function () { var n = $('ch-nick') ? $('ch-nick').value.trim() : ''; ls('chaluka-name', n); return n; };
     var mineNow = function () { var m = app.querySelector('.ch-mine'); if (m) m.scrollIntoView({ block: 'start' }); };
-    if (d.take) { WIN = null; act('take', { set: d.take, w: nick(), ref: REF }, function () { used('take'); mineNow(); }); }
+    if (d.bk !== undefined) fillGrid(el.closest('details[data-pick]'), +d.bk < 0 ? undefined : +d.bk);
+    else if (d.take) { WIN = null; act('take', { set: d.take, w: nick(), ref: REF }, function () { used('take'); mineNow(); }); }
     else if (el.hasAttribute('data-next')) { var nx = NEXT; NEXT = null; act('take', { set: nx.set, i: nx.i, w: nick(), ref: REF }, function () { used('next'); mineNow(); }); }
     else if (el.hasAttribute('data-ics')) { used('ics'); ics(); }
     else if (d.cell) {
@@ -377,9 +448,9 @@
     app.hidden = false;
     app.innerHTML = '<p class="ch-load">טוען את הלוח…</p>';
     app.addEventListener('click', onClick);
-    app.addEventListener('toggle', function (ev) { var d = ev.target; if (d.open && d.hasAttribute('data-pick')) fillGrid(d); if (d.hasAttribute('data-act')) actOpen = d.open; }, true);
+    app.addEventListener('toggle', function (ev) { var d = ev.target; if (d.open && d.hasAttribute('data-pick')) fillGrid(d); if (d.hasAttribute('data-act')) actOpen = d.open; if (d.hasAttribute('data-grp')) openGrp[d.getAttribute('data-grp')] = d.open; }, true);
     load().catch(function (e) { app.innerHTML = '<p class="ch-msg">' + esc(e.message) + '</p><p class="ch-own"><a href="' + PAGE + '">לפתוח לוח חדש</a></p>'; });
     // רענון שקט, רק כשלא באמצע בחירה
-    setInterval(function () { if (!document.hidden && !busy && S && !app.querySelector('details[data-pick][open]') && document.activeElement !== $('ch-nick')) load().catch(function () {}); }, 60000);
+    setInterval(function () { if (!document.hidden && !busy && S && !app.querySelector('details[data-pick][open],.ch-grp[open]') && document.activeElement !== $('ch-nick')) load().catch(function () {}); }, 60000);
   } else showHome();
 })();

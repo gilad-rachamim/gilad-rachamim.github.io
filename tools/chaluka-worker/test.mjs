@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const src = fs.readFileSync(new URL('./chaluka-worker.js', import.meta.url), 'utf8');
-const { Board, week } = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
+const { Board, week, SETS } = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
 
 const mem = new Map();
 const copy = v => v === undefined ? v : structuredClone(v);
@@ -126,5 +126,41 @@ assert.equal((await call('get')).status, 404);
   assert.match((await mine()).me.name, /^לומד/);
   await call('forget', { t: L });
   assert.equal((await mine()).me.pts, 0);
+}
+// גדלי הסוגים בשרת זהים ללקוח, וכל קישור וחלוקה לספרים תקינים
+{
+  const vm = await import('node:vm');
+  const read = f => fs.readFileSync(new URL('../../assets/' + f, import.meta.url), 'utf8');
+  const window = {};
+  const ctx = vm.createContext({ window, location: { hostname: 'x', search: '' }, localStorage: { getItem: () => null, setItem() {} }, crypto, URLSearchParams, document: { getElementById: () => null } });
+  vm.runInContext(read('limudim-data.js'), ctx);
+  vm.runInContext(read('chaluka.js'), ctx);
+  const C = window.CHALUKA_SETS;
+  assert.deepEqual(Object.fromEntries(Object.entries(C).map(([k, s]) => [k, s.n])), SETS);
+  for (const [k, s] of Object.entries(C)) {
+    if (s.books) assert.equal(s.books.reduce((a, b) => a + b[1], 0), s.n, k);
+    for (let i = 0; i < s.n; i++) { assert.ok(!/undefined|NaN/.test(s.label(i) + s.url(i)), k + ' ' + i); }
+  }
+  assert.equal(C.torah.n + C.neviim.n + C.ketuvim.n, 929);
+  assert.equal(C.bavli.url(0), 'https://www.sefaria.org/Berakhot.2a');
+  assert.ok([...Array(C.bavli.n).keys()].some(i => C.bavli.url(i).endsWith('/Tamid.25b')));
+  assert.equal(C.orach.label(696), 'אורח חיים סימן תרצז');
+  assert.equal(C.orach.url(696), 'https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.697');
+  const hf = fs.readFileSync(new URL('../../tzav/hafatza/index.html', import.meta.url), 'utf8');
+  const names = vm.runInNewContext('(' + hf.match(/var NAMES=(\{[\s\S]*?\});/)[1] + ')');
+  assert.deepEqual(Object.fromEntries(Object.entries(names).map(([k, v]) => [k, v[1]])), { ...SETS });
+}
+// הוספת סוגי לימוד ללוח קיים: רק מוסיפה
+{
+  mem.clear();
+  const m = await call('create', { m: { title: 'צו', sets: ['tehillim', 'avot'] } }, '?id=abcdefgh');
+  assert.equal((await call('admin', { a: 'x', op: 'sets', sets: ['bavli'] })).status, 403);
+  let x = await call('admin', { a: m.a, op: 'sets', sets: ['bavli', 'junk', '__proto__'] });
+  assert.deepEqual(x.sets, ['avot', 'tehillim', 'bavli']);
+  x = await call('admin', { a: m.a, op: 'sets', sets: [] });
+  assert.deepEqual(x.sets, ['avot', 'tehillim', 'bavli']);
+  x = await call('admin', { a: m.a, op: 'sets', sets: Object.keys(SETS) });
+  assert.deepEqual(x.sets, Object.keys(SETS));
+  assert.equal((await call('take', { t: 'token-dddddddd', set: 'bavli', i: 2683 })).got, 'bavli.0.2683');
 }
 console.log('עבר');
