@@ -90,3 +90,18 @@ body.ch{margin:0;background:#0f1f8f;color:#fff;font-family:Assistant,Arial,sans-
 @media (prefers-reduced-motion:no-preference){.ch-pulse i{animation:chp 1.4s infinite}.ch-win{animation:chw .35s ease-out}}
 @keyframes chp{50%{opacity:.25}}
 @keyframes chw{from{transform:scale(.85);opacity:0}}
+
+/* צו השעה: אדום וצועק */
+body.ch.tz{background:#7d0000}
+.ch.tz .ch-brand{background:#3a0000}
+.tz-hero{max-width:40rem;margin:0 auto;padding:0 8px}
+.tz-hero canvas{display:block;width:100%;height:auto;border-radius:18px;border:4px solid #ffe14d;box-sizing:border-box}
+.tz-ctl{display:flex;gap:8px;justify-content:center;margin:8px 0 0}
+.tz-ctl button{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.tz-made{text-align:center;font-size:.9rem;color:#ffe3e3;margin:6px 0}
+.ch.tz .ch-by,.ch.tz .ch-stats,.ch.tz .ch-clock,.ch.tz .ch-fine,.ch.tz .ch-rep,.ch.tz .ch-x{color:#ffe3e3}
+.ch.tz .ch-set,.ch.tz .ch-item,.ch.tz .ch-card{background:rgba(0,0,0,.28)}
+.ch.tz .ch-msg,.ch.tz .ch-urgent{background:#ffe14d;color:#5a0000}
+.ch.tz .ch-btn.huge,.ch.tz a.ch-btn{color:#5a0000}
+.ch.tz a.ch-btn.line{color:#fff}
+.ch.tz .ch-btn.go,.ch.tz a.ch-btn.go{color:#062b16}
