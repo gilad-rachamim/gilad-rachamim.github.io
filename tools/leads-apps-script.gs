@@ -1343,6 +1343,7 @@ var KESHER_KINDS = ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards'
 function kesherMail_(p) {
   var nonce = String(p.nonce || '');
   if (!/^[A-Za-z0-9]{16,40}$/.test(nonce)) return 'missing';
+  if (MailApp.getRemainingDailyQuota() < 1) return 'cap';   // אין מכסה: בלי claim ובלי לספור בתקרה היומית
   if (!underDailyCap()) return 'cap';                       // לפני claim: ה-nonce נשאר לשליחה מאוחרת
   var j;
   try {
@@ -1360,7 +1361,15 @@ function kesherMail_(p) {
   }
   var m = kesherMailBody_(j);
   try { giftSend(j.email, m[0], wrapGift(m[1], '', SHEELOT_SLUG), SHEELOT_SLUG, bridgeOn_() ? SENDER_FROM : ''); }
-  catch (eM) { log('קשר לחיים: מייל ' + j.kind + ' נכשל: ' + eM); return 'fail'; }
+  catch (eM) {
+    log('קשר לחיים: מייל ' + j.kind + ' נכשל: ' + eM);
+    // מייל הפתיחה חוזר לתור (כתובת פסולה לא, כדי שלא תנוסה שוב ושוב)
+    if (j.kind === 'open' && !/invalid (to|recipient|email)/i.test(String(eM))) {
+      try { UrlFetchApp.fetch(KESHER_API + '/unclaim', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ nonce: nonce }), muteHttpExceptions: true }); }
+      catch (eU) { log('קשר לחיים: unclaim נכשל: ' + eU); }
+    }
+    return 'fail';
+  }
   return 'sent';
 }
 // הסדרה היומית: אוספים מי שמגיע לו מייל, ממיינים (D1 לחדשים קודם, אחר כך מי שחיכה הכי הרבה), ושולחים עד התקרה
@@ -1945,6 +1954,8 @@ function tooMany(who, max) {
 // תקרה יומית למיילים להורים, כדי שהצפה של הטופס לא תגמור את מכסת ה-100 של Gmail
 var DAILY_CAP = 150;      // מיילים מיידיים לנרשמים ביום, בשתי הדרכים יחד (הגנה מהצפת הטופס)
 var MAIL_RESERVE = 15;    // מכאן ומטה מכסת MailApp נשמרת להתראות לגילעד, והנרשם מקבל דרך Gmail API
+var OPEN_RESERVE = 60;    // עד OPEN_RESERVE_UNTIL נשמרת מכסת MailApp למייל "המאגר נפתח"
+var OPEN_RESERVE_UNTIL = Date.parse('2026-12-13T18:30:00Z');   // 13.12.2026 20:30 בירושלים; אחר כך חוזרים לבד לרגיל
 var NOW_API = false;      // true רק בזמן שליחת מייל מיידי דרך Gmail API
 var SERIES_BUDGET = 50;   // השלמות + סדרות בריצה היומית (Gmail)
 var SENDER_BUDGET = 150;  // אותה ריצה כשהשליחה דרך Sender
@@ -2387,7 +2398,9 @@ function sendLeadMail_(name, email, token, consent, src) {
 function sendNow_(name, email, token, consent, src) {
   var api = typeof Gmail !== 'undefined' && PropertiesService.getScriptProperties().getProperty('GMAIL_API_ON') !== '0';
   var err = null;
-  if (MailApp.getRemainingDailyQuota() > (api ? MAIL_RESERVE : 2)) {
+  var keep = api ? MAIL_RESERVE : 2;
+  if (Date.now() < OPEN_RESERVE_UNTIL) keep = Math.max(keep, OPEN_RESERVE);
+  if (MailApp.getRemainingDailyQuota() > keep) {
     try { sendLeadMail_(name, email, token, consent, src); return ''; }
     catch (eM) { err = eM; log('מייל לנרשם נכשל: ' + eM + ' | ' + email); }
     if (MailApp.getRemainingDailyQuota() >= 1) return 'מייל נכשל';   // לא עניין של מכסה
