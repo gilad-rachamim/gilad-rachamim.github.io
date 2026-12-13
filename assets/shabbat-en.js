@@ -120,7 +120,7 @@
     'Vayikra': 'Vayikra', 'Tzav': 'Tsav', 'Shmini': 'Chemini', 'Tazria': 'Tazria', 'Metzora': 'Métsora', 'Achrei Mot': 'A’haré Mot', 'Kedoshim': 'Kédochim', 'Emor': 'Emor', 'Behar': 'Béhar', 'Bechukotai': 'Bé’houkotaï',
     'Bamidbar': 'Bamidbar', 'Nasso': 'Nasso', "Beha'alotcha": 'Béhaalotékha', "Sh'lach": 'Chéla’h Lékha', 'Korach': 'Kora’h', 'Chukat': '‘Houkat', 'Balak': 'Balak', 'Pinchas': 'Pin’has', 'Matot': 'Matot', 'Masei': 'Massé',
     'Devarim': 'Devarim', 'Vaetchanan': 'Vaét’hanane', 'Eikev': 'Ekev', "Re'eh": 'Réé', 'Shoftim': 'Choftim', 'Ki Teitzei': 'Ki Tétsé', 'Ki Tavo': 'Ki Tavo', 'Nitzavim': 'Nitsavim', 'Vayeilech': 'Vayélekh', "Ha'azinu": 'Haazinou',
-    'Rosh Hashana': 'Roch Hachana', 'Yom Kippur': 'Yom Kippour', 'Sukkot': 'Souccot', 'Shmini Atzeret': 'Chémini Atséret', 'Simchat Torah': 'Sim’hat Torah', 'Pesach': 'Pessa’h', 'Shavuot': 'Chavouot'
+    'Rosh Hashana': 'Roch Hachana', 'Yom Kippur': 'Yom Kippour', 'Sukkot': 'Souccot', 'Shmini Atzeret': 'Chémini Atséret', 'Simchat Torah': 'Sim’hat Torah', 'Pesach': 'Pessah', 'Shavuot': 'Chavouot'
   };
   function frParsha(desc) {
     var n = desc.replace(/^Parashat /, '');
@@ -179,12 +179,12 @@
   root.US_CITIES = LIST; // לשימוש של דף זמני היום (assets/zmanim-en.js) – רשימת הערים לפי שפת הדף
   var S = FR ? {
     mine: 'Ma position', day: ' jour', days: ' jours', hour: ' heure', hours: ' heures', soon: 'moins d’une minute',
-    begins: 'Chabbat commence dans ', on: 'Chabbat Chalom ! Il se termine à ', ytBegins: 'Yom Tov commence dans ', ytOn: '‘Hag Saméa’h ! La fête se termine à ',
-    candle: 'Allumage des bougies', before: ' min avant le coucher du soleil', ends: 'Sortie de Chabbat (Havdala)', stars: 'nuit tombée, 3 étoiles', rt: 'Rabbénou Tam : ',
-    second: 'Deuxième soir : allumez après ', flame: ', à partir d’une flamme déjà allumée.', cap: 'Horaires de Chabbat et des fêtes pour ',
-    share: function (n, c, e) { return 'Horaires de Chabbat à ' + n + ' : allumage des bougies ' + c + ', sortie de Chabbat ' + e + '. Gratuit, sans publicité :'; },
+    begins: 'Chabbat commence dans ', on: 'Chabbat Chalom ! Il se termine à ', ytBegins: 'Yom Tov commence dans ', ytOn: '‘Hag Saméa’h ! La fête se termine à ',
+    candle: 'Allumage des bougies', before: ' min avant le coucher du soleil', ends: 'Sortie de Chabbat (Havdala)', stars: 'nuit tombée, 3 étoiles', rt: 'Rabbénou Tam : ',
+    second: 'Deuxième soir : allumez après ', flame: ', à partir d’une flamme déjà allumée.', cap: 'Horaires de Chabbat et des fêtes pour ',
+    share: function (n, c, e) { return 'Horaires de Chabbat à ' + n + ' : allumage des bougies ' + c + ', sortie de Chabbat ' + e + '. Gratuit, sans publicité :'; },
     noGeo: 'Ce navigateur ne peut pas partager la position. Choisissez votre ville dans la liste.', finding: 'Recherche de votre position…',
-    denied: 'La position n’a pas été partagée. Choisissez votre ville dans la liste.', head: 'Horaires de Chabbat – ', candles: ' : bougies ', endsAt: ', sortie ',
+    denied: 'La position n’a pas été partagée. Choisissez votre ville dans la liste.', head: 'Horaires de Chabbat – ', candles: ' : bougies ', endsAt: ', sortie ',
     copied: 'Copié ✓', failed: 'Échec de la copie'
   } : {
     mine: 'My location', day: ' day', days: ' days', hour: ' hour', hours: ' hours', soon: 'less than a minute',

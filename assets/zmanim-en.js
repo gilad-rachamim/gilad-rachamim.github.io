@@ -81,11 +81,11 @@
   var FR = LANG === 'fr', HOME_CITY = FR ? 'paris' : 'new-york', HOME_TZ = FR ? 'Europe/Paris' : 'America/New_York';
   if (FR) ZMANIM = ZMANIM_FR;
   var S = FR ? {
-    mine: 'Ma position', hour: ' heure ', hours: ' heures ', sunrise: 'Lever du soleil', shema: 'Fin du Chema : ', sunset: 'Coucher du soleil', night: 'Nuit : ',
-    next: 'Prochain : ', at: ' à ', inn: ', dans ', cap: 'Zmanim pour ',
-    share: function (n, a, b, c, d) { return 'Zmanim du jour à ' + n + ' : lever du soleil ' + a + ', fin du Chema ' + b + ' / ' + c + ', coucher ' + d + '. Gratuit, sans publicité :'; },
+    mine: 'Ma position', hour: ' heure ', hours: ' heures ', sunrise: 'Lever du soleil', shema: 'Fin du Chema : ', sunset: 'Coucher du soleil', night: 'Nuit : ',
+    next: 'Prochain : ', at: ' à ', inn: ', dans ', cap: 'Zmanim pour ',
+    share: function (n, a, b, c, d) { return 'Zmanim du jour à ' + n + ' : lever du soleil ' + a + ', fin du Chema ' + b + ' / ' + c + ', coucher ' + d + '. Gratuit, sans publicité :'; },
     noGeo: 'Ce navigateur ne peut pas partager la position. Choisissez votre ville dans la liste.', finding: 'Recherche de votre position…',
-    denied: 'La position n’a pas été partagée. Choisissez votre ville dans la liste.', colon: ' : ', copied: 'Copié ✓', failed: 'Échec de la copie'
+    denied: 'La position n’a pas été partagée. Choisissez votre ville dans la liste.', colon: ' : ', copied: 'Copié ✓', failed: 'Échec de la copie'
   } : {
     mine: 'My location', hour: ' hour ', hours: ' hours ', sunrise: 'Sunrise', shema: 'Latest Shema: ', sunset: 'Sunset', night: 'Nightfall: ',
     next: 'Next: ', at: ' at ', inn: ', in ', cap: 'Zmanim for ',
