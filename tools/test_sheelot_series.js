@@ -124,7 +124,7 @@ test('הצטרפות לקשר לחיים: מייל המתנה השנייה בג�
   assert(!JSON.stringify(t.world.sheets).includes('AbC123'), 'token not stored');
   t.clear(); t.at(day(8)); t.ctx.dailyNurture();
   assert.strictEqual(t.sent().length, 1, 'series continues');
-  assert(t.sent()[0].htmlBody.includes('תודה שהצטרפת לרשימת הפתיחה'), 'thank-you line');
+  assert(t.sent()[0].htmlBody.includes('תודה שהצטרפת ל"קשר לחיים"'), 'thank-you line');
   assert(!t.sent()[0].htmlBody.includes('#kit'), 'no join block for joined');
 });
 
