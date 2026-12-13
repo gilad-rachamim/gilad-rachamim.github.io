@@ -448,6 +448,12 @@ function scheduleContinue_() {
   ScriptApp.newTrigger('nurtureContinue').timeBased().after(5 * 60 * 1000).create();
   return true;
 }
+// כמה מיילים של סדרת הברית בריצה: בלי SES כמו תמיד (40); עם SES – היתרה היומית מתחלקת בין הריצות שנותרו (8:00 ו-20:00), בין 20 ל-150 (עצירת הזמן)
+function nurtureCap_(dryRun) {
+  if (dryRun || !sesOn_()) return 40;
+  var runsLeft = Number(Utilities.formatDate(new Date(), CFG.TZ, 'H')) < 14 ? 2 : 1;
+  return Math.max(20, Math.min(150, Math.floor(SERIES_LEFT / runsLeft)));
+}
 function dailyNurtureRun_(dryRun) {
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
   var closed = { 'מוהל אחר': 1, 'לא רלוונטי': 1 }, sent = [], first_ = [];
@@ -472,7 +478,8 @@ function dailyNurtureRun_(dryRun) {
     var k = String(x[C['מייל']]).toLowerCase();
     if (!isGift_(x[C['מקור']])) (byEmail[k] = byEmail[k] || []).push(x);
   });
-  for (var i = data.length - 1; i >= 1 && sent.length < 40; i--) {   // מהליד החדש לישן
+  var perRun = nurtureCap_(dryRun);
+  for (var i = data.length - 1; i >= 1 && sent.length < perRun; i--) {   // מהליד החדש לישן
     var r = data[i], em = String(r[C['מייל']]).toLowerCase();
     if (blocked[em]) continue;
     if (isGift_(r[C['מקור']])) continue;                  // לדפי המתנה יש סדרה משלהם (giftNurture)

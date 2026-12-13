@@ -109,6 +109,17 @@ test('catchUp: שורה ממתינה לא נשלחת אם שורה אחרת קי
   assert.ok(String(t.cell(b, 'הערות')).includes('כפול'));
 });
 
+test('kursOnce: ארבע שורות לאותה כתובת – קידום אחד בלבד; הוסר ואחרי 14.12 לא מקבלים', () => {
+  const run = (d, rows) => {
+    const t = setup(); t.ctx.KURS_ONCE_ON = true; rows.forEach((o) => t.gift(o));
+    t.at(day(d, 10)); t.ctx.startBudget_(); t.ctx.kursOnce_(false); t.at(day(d, 16)); t.ctx.startBudget_(); t.ctx.kursOnce_(false); return t.sent().length;
+  };
+  const four = Array(4).fill({ 'מייל': 'k@x.test' });
+  assert.strictEqual(run(14, four), 1);
+  assert.strictEqual(run(15, four), 0);
+  assert.strictEqual(run(14, [{ 'מייל': 'k@x.test', 'סטטוס': 'לא רלוונטי' }, { 'מייל': 'k@x.test' }]), 0);
+});
+
 let failed = 0;
 for (const [name, fn] of tests) {
   try { fn(); console.log('PASS  ' + name); } catch (e) { failed++; console.log('FAIL  ' + name + '\n      ' + (e.stack || e.message).split('\n').slice(0, 6).join('\n      ')); }
