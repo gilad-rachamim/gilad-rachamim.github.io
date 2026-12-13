@@ -1177,13 +1177,13 @@ function sheelotUrl_(path, n, hash) {
 }
 // joined: המייל כבר ברשימת הפתיחה (שורת "קשר לחיים: הצטרפות" בגיליון) – שורת תודה במקום ההזמנה
 function sheelotJoin_(n, joined) {
-  if (joined) return '<div style="margin-top:20px;padding:12px 16px;border-radius:12px;background:#fff9e8">תודה שהצטרפת לרשימת הפתיחה של "קשר לחיים" 💛 אעדכן אותך במייל כשהמאגר נפתח.<br>' +
-    'עוד לא העלית כרטיס? זה לוקח דקה, ומקרב את הפתיחה:<br>' + gBtn(sheelotUrl_('/kelim/shiduchim/kartis/', n), 'להעלות את הכרטיס שלי') + '</div>';
+  if (joined) return '<div style="margin-top:20px;padding:12px 16px;border-radius:12px;background:#fff9e8">תודה שהצטרפת ל"קשר לחיים" 💛 <b>המאגר פתוח!</b><br>' +
+    'עוד לא העלית כרטיס? מעלים, ואחרי אישור נכנסים ורואים כרטיסים:<br>' + gBtn(sheelotUrl_('/kelim/shiduchim/kartis/', n), 'להעלות את הכרטיס שלי') + '</div>';
   return '<div style="margin-top:20px;padding:14px 16px;border:2px solid #e8b94a;border-radius:12px;background:#fff9e8">' +
     '<b style="font-size:17px">🎁 מתנה שנייה מחכה לך: מה כותבים אחרי הפגישה?</b><br>' +
-    'מצטרפים לרשימת הפתיחה של "קשר לחיים" ומקבלים מיד ערכת הפגישה השנייה: 10 הודעות מוכנות לאחרי הפגישה + 20 רעיונות לפגישה שנייה. ' +
+    '<b>"קשר לחיים" נפתח!</b> מצטרפים, מעלים כרטיס, ואחרי אישור רואים כרטיסים. ומקבלים מיד ערכת הפגישה השנייה: 10 הודעות מוכנות לאחרי הפגישה + 20 רעיונות לפגישה שנייה. ' +
     '"קשר לחיים" הוא אתר השידוכים של "מיזם הכלים של גילעד רחמים", למי שמחפש/ת קשר רציני שמוביל לחתונה. חצי דקה: גבר או אישה, גיל ואזור. בחינם: בלי מנוי ובלי תשלום על הודעה.<br>' +
-    gBtn(sheelotUrl_('/kelim/matanot/30-sheelot/', n, '#kit'), 'להצטרף ולקבל את המתנה') + '<br>' +
+    gBtn(sheelotUrl_('/kelim/matanot/30-sheelot/', n, '#kit'), 'להצטרף ולהעלות כרטיס') + '<br>' +
     '<span style="font-size:13px;color:#666">כבר הצטרפתם? תודה רבה, אין צורך לעשות דבר.</span></div>';
 }
 // קוד ההזמנה האישי (?h=) שנשמר בהערות בעת ההצטרפות, לפי מייל
@@ -1258,7 +1258,7 @@ function kesherJoin_(p) {
   var utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(function (k) { return p[k] ? k + '=' + clean(p[k]) : ''; }).filter(String).join('&');
   var row = [];
   row[C['תאריך']] = new Date(); row[C['שם']] = name; row[C['טלפון']] = ''; row[C['מייל']] = email;
-  row[C['מקור']] = KESHER_SRC; row[C['הסכמה לדיוור']] = 'רק פתיחת המאגר'; row[C['סטטוס']] = 'קשר לחיים';
+  row[C['מקור']] = KESHER_SRC; row[C['הסכמה לדיוור']] = 'מיילים על המאגר והכרטיס'; row[C['סטטוס']] = 'קשר לחיים';
   row[C['הערות']] = tok ? 'נרשם/ה חדש/ה' : 'כבר היה/תה ברשימה';
   if (invite) row[C['הערות']] = addNote_(row[C['הערות']], 'קוד הזמנה: ' + invite);
   else invite = inviteCodes_(data)[email] || '';
@@ -1267,13 +1267,13 @@ function kesherJoin_(p) {
   var note = '';
   if (!underDailyCap()) note = 'מייל המתנה השנייה לא נשלח: תקרה יומית';
   else {
-    var inner = gHello(name) + ',<br><br>תודה שהצטרפת לרשימת הפתיחה של "קשר לחיים" 💛 הנה המתנה השנייה, כמו שהבטחתי: ' +
+    var inner = gHello(name) + ',<br><br>תודה שהצטרפת ל"קשר לחיים" 💛 המאגר פתוח! הנה המתנה השנייה, כמו שהבטחתי: ' +
       '10 הודעות מוכנות לאחרי הפגישה הראשונה, ו-20 רעיונות לפגישה שנייה ושלישית. מחליפים את ___ במשהו שהיה בפגישה, ושולחים.<br><br>' + kitHtml_(g) +
-      '<br><b style="font-size:17px">עוד צעד אחד: הכרטיס שלך 💍</b><br>מספיק שם, גיל ואזור. הכרטיס לא מופיע בגוגל, ועובר אישור לפני פרסום.<br>' +
+      '<br><b style="font-size:17px">עוד צעד אחד: הכרטיס שלך 💍</b><br>מספיק שם, גיל ואזור. הכרטיס לא מופיע בגוגל, ועובר אישור לפני פרסום. אחרי האישור נכנסים ורואים כרטיסים.<br>' +
       gBtn(CFG.SITE + '/kelim/shiduchim/kartis/?utm_source=mail&utm_medium=series&utm_campaign=sheelot_kit' + (tok ? '#me=' + tok : ''), 'להעלות את הכרטיס שלי') +
       (tok ? '<br><b>האזור האישי שלך ב"קשר לחיים"</b><br>שם מסמנים פנוי/תפוס, מזמינים חברים, ואפשר להסיר את עצמך בכל רגע. הקישור אישי, כדאי לשמור אותו:<br>' +
         gBtn(CFG.SITE + '/kelim/shiduchim/#me=' + tok, 'לאזור האישי שלי') : '') +
-      '<br><br>אעדכן אותך במייל כשהמאגר נפתח. מיזם חסד, בלי כוונת רווח.' + sheelotShare_('kit', invite) + sheelotShutaf_('kit');
+      '<br><br>בהצלחה, בעזרת ה\'. מיזם חסד, בלי כוונת רווח.' + sheelotShare_('kit', invite) + sheelotShutaf_('kit');
     try { giftSend(email, 'מה כותבים אחרי הפגישה? המתנה השנייה', wrapGift(inner, '', SHEELOT_SLUG, '10 הודעות מוכנות + 20 רעיונות לפגישה שנייה'), SHEELOT_SLUG); }
     catch (eM) { note = 'מייל המתנה השנייה נכשל'; log(note + ': ' + eM + ' | ' + email); }
   }
@@ -1333,7 +1333,7 @@ function kesherMailBody_(j) {
       'הקישור אישי, לא להעביר אותו. הקישור הקודם הוחלף ולא יעבוד יותר.' + BR + 'לא ביקשת? הפרטים שלך לא השתנו. מעכשיו נכנסים עם הקישור הזה.' + BR + 'גילעד'];
   }
   if (j.kind === 'gift') return ['מגיעה לך מתנה שווה 🎁', 'שלום,' + BR + 'איזה כיף: ' + Number(j.n) + ' כבר הצטרפו ל"קשר לחיים" בזכותך. מגיעה לך מתנה שווה, והיא מחכה בדף האישי שלך:<br>' +
-    gBtn(sheli, 'לפתוח את המתנה') + BR + 'ועוד דבר: מעכשיו את/ה בין הראשונים להיכנס כשהמאגר נפתח.' + BR + 'תודה מכל הלב,<br>גילעד' + out];
+    gBtn(sheli, 'לפתוח את המתנה') + BR + 'ועוד דבר: המאגר פתוח! עוד אין כרטיס? מעלים באזור האישי, ואחרי אישור רואים כרטיסים.' + BR + 'תודה מכל הלב,<br>גילעד' + out];
   var total = Number(j.total), left = Math.max(0, KESHER_OPEN_AT - total);
   var need = left === 1 ? 'חסר רק עוד אחד' : 'חסרים רק עוד ' + left;
   var kartis = home + 'kartis/?utm_source=mail&utm_medium=once&utm_campaign=kesher_once';
