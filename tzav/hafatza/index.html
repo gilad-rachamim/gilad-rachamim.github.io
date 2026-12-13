@@ -40,18 +40,19 @@ function wa(t){return 'https://wa.me/?text='+encodeURIComponent(t+'\n'+LINK)}
 function used(k){if(window.gtag)gtag('event','tzav_share',{kind:k})}
 var MSG=[
 ['קצרה','צו השעה! לומדים עד שתיפול\nלוקחים חלק קטן, לומדים, מסמנים.\nיחד משלימים ספרים שלמים כל שבוע.\nבחינם, בלי הרשמה.\nאיזה חלק אתה לוקח?'],
-['רגילה','חמש דקות שלך משלימות ספר שלם\n"צו השעה! לומדים עד שתיפול":\nבוחרים חלק קטן: פרק תהילים, משנה, פרקי אבות או רמב״ם.\nלומדים, מסמנים "למדתי", והחלק נרשם.\nכל אחד בקצב שלו, ויחד מסיימים ספרים.\nבחינם, בלי הרשמה.'],
+['רגילה','חמש דקות שלך משלימות ספר שלם\n"צו השעה! לומדים עד שתיפול":\nבוחרים חלק קטן: תנ״ך, משנה, דף גמרא, הלכה או רמב״ם.\nלומדים, מסמנים "למדתי", והחלק נרשם.\nכל אחד בקצב שלו, ויחד מסיימים ספרים.\nבחינם, בלי הרשמה.'],
 ['לקראת שבת','כמה נשאר לסיים לפני שבת?\nבלוח רואים אילו חלקים עוד פנויים השבוע.\nמי שיכול לוקח חלק קטן, לומד ומסמן.\nגם פרק אחד מקרב אותנו לסיום.\nבחינם, בלי הרשמה.']];
 var box=document.getElementById('msgs');
 MSG.forEach(function(m){var d=document.createElement('div');d.className='card';var p=document.createElement('p');p.textContent=m[1];var a=document.createElement('a');a.className='btn';a.href=wa(m[1]);a.target='_blank';a.rel='noopener';a.textContent='לשלוח בווטסאפ ('+m[0]+')';a.onclick=function(){used('msg')};d.appendChild(p);d.appendChild(a);box.appendChild(d)});
 // עדכון חי: רק מספרים אמיתיים מהלוח
-var NAMES={avot:['פרקי אבות',6],tehillim:['תהילים',150],mishnah:['משנה',525],teshuva:['הלכות תשובה',10],deot:['הלכות דעות',7],peirush:['פירוש הרמב״ם',525]};
+var NAMES={avot:['פרקי אבות',6],tehillim:['תהילים',150],mishnah:['משנה',525],teshuva:['הלכות תשובה',10],deot:['הלכות דעות',7],peirush:['פירוש הרמב״ם',525],
+torah:['תורה',187],neviim:['נביאים',380],ketuvim:['כתובים',362],bavli:['דפי גמרא',2684],rambam:['משנה תורה',1006],orach:['שו״ע אורח חיים',697],yoreh:['שו״ע יורה דעה',403],ezer:['שו״ע אבן העזר',178],choshen:['שו״ע חושן משפט',427]};
 var upd=document.getElementById('upd'),ub=document.getElementById('updbtn');
 function set(t){upd.textContent=t;ub.href=wa(t)}
 set('עדכון צו השעה: קחו חלק והשלימו איתנו עד מוצ״ש.');
 fetch('https://kelim-chaluka.gilad4049.workers.dev/b/h6rsbwr2').then(function(x){return x.json()}).then(function(x){
-var s=x.s,lines=s.m.sets.map(function(k){var got=s.sets[k].taken.split('2').length-1;return '• '+NAMES[k][0]+': נשארו '+(NAMES[k][1]-got)});
-set('צו השעה: כמה נשאר עד מוצ״ש\n'+lines.join('\n')+'\nנלמדו השבוע: '+s.done+'\nכל אחד לוקח חלק אחד:')}).catch(function(){});
+var s=x.s,lines=[];s.m.sets.forEach(function(k){if(!NAMES[k])return;var got=s.sets[k].taken.split('2').length-1;if(got)lines.push('• '+NAMES[k][0]+': נשארו '+(NAMES[k][1]-got))});
+set('צו השעה: כמה נשאר עד מוצ״ש\n'+(lines.join('\n')||'תנ״ך, ש״ס, משנה והלכה: הכול פתוח השבוע')+'\nנלמדו השבוע: '+s.done+'\nכל אחד לוקח חלק אחד:')}).catch(function(){});
 ub.onclick=function(){used('update')};
 // התמונות נטענות מראש, כדי שהשיתוף ייפתח בלחיצה אחת
 var files={};

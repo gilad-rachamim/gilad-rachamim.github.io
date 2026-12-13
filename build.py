@@ -226,7 +226,7 @@ def pixel_for(meta, url_path):
     # 24.11.2026: דפי המוהל (/mohel/) – מודדים את מודעות מטא למדריך; Lead בדף התודה
     if url_path.startswith("/mohel/") and not (meta.get("no_ga") or meta.get("no_pixel")):
         p = PIXEL.replace("</script>", ("if(location.pathname.indexOf('/mohel/todah')===0)fbq('track','Lead');" if url_path.startswith("/mohel/todah") else "") + "</script>")
-        if meta.get("defer_track"):
+        if deferred(meta, url_path):
             # 3.12.2026: דפי המוהל שסימנו defer_track (בית, סיפור, כרטיס) – אותה טעינה דחויה כמו באתר הכלים; כניסה מפרסום נטענת מיד
             now0 = "t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)"
             assert now0 in p
@@ -240,14 +240,19 @@ def pixel_for(meta, url_path):
     return PIXEL.replace(now, "f.hkLater(v,1)")
 # טעינה דחויה של סקריפטי המעקב בדפי אתר הכלים (26.11.2026, ביצועים בנייד): gtag ו-fbq נשארים כתורים מקומיים מהרגע הראשון,
 # כך שכל אירוע נשמר, והקבצים החיצוניים נטענים בנגיעה/גלילה/הקשה הראשונה, ביציאה לרקע, או 3 שניות אחרי load (פיקסל Meta: 10 שניות, 12.12.2026, כדי לא לתקוע את הטלפון).
-# טעינה מיידית: דפי תודה (אירועי רכישה), כניסה מפרסום או מקישור מסומן (gclid/fbclid/utm_). /mohel/ ו-/matana/ לא נדחים.
+# טעינה מיידית: דפי תודה (אירועי רכישה), כניסה מפרסום או מקישור מסומן (gclid/fbclid/utm_). /matana/ לא נדחה.
 LATER = r"""<script>(function(w,d){var q=[],z=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){if(w.hkApp||w.hkNo)return;var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(e){var t=e&&e.target;if(on>1||(t&&t.closest&&t.closest('#hk-cs'))||(e&&e.type==='scroll'&&t!==d))return;on=2;q.splice(0).concat(z.splice(0)).forEach(add)}w.hkLater=function(s,slow){if(on>1||on&&!slow)add(s);else (slow?z:q).push(s)};function soon(){if(!on){on=1;q.splice(0).forEach(add)}}if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=2;return}E.forEach(function(n){w.addEventListener(n,go,{passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(soon,3000);setTimeout(go,10000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
 """
 def consent_head(meta, url_path):
     t = ("" if meta.get("no_ga") else ga_for(meta, url_path)) + pixel_for(meta, url_path)
     return (CONSENT if t and not meta.get("guest") else "") + t
+# 13.12.2026: בדפי המוהל, מי שנכנס מפרסום נטען מיד גם בדפים הבאים של אותו ביקור (המזהה כבר לא בכתובת)
+AD_TEST = r"/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)"
+assert AD_TEST in LATER
+LATER_MOHEL = LATER.replace(AD_TEST, r"(function(){var a=/[?&](gclid|gbraid|wbraid|gad_source|fbclid|utm_[a-z]+)=/.test(location.search);try{if(a)sessionStorage.setItem('hk-ad','1');else a=!!sessionStorage.getItem('hk-ad')}catch(e){}return a})()")
 def deferred(meta, url_path):
-    if meta.get("defer_track"):
+    # 13.12.2026: כל דפי המוהל בטעינה דחויה (ביצועים בנייד, אושר על ידי גילעד). כניסה מפרסום ודף תודה נטענים מיד
+    if meta.get("defer_track") or url_path.startswith("/mohel/"):
         return True
     return bool(meta.get("site")) and not url_path.startswith(("/mohel/", "/matana/"))
 def ga_for(meta, url_path):
@@ -258,7 +263,7 @@ def ga_for(meta, url_path):
     if not deferred(meta, url_path):
         # טעינה מיידית, אלא אם סירבו למדידה (CONSENT)
         return GA.replace(tag, f"<script>if(!window.hkNo){{var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={GA_ID}';document.head.appendChild(s)}}</script>" + chr(10))
-    return LATER + GA.replace(tag, "").replace("</script>", f"hkLater('https://www.googletagmanager.com/gtag/js?id={GA_ID}');</script>", 1)
+    return (LATER_MOHEL if url_path.startswith("/mohel/") else LATER) + GA.replace(tag, "").replace("</script>", f"hkLater('https://www.googletagmanager.com/gtag/js?id={GA_ID}');</script>", 1)
 # קישור קצר בכל שיתוף מהאתר (assets/kishur.js): ווטסאפ, SMS, שיתוף בטלפון, העתקה
 KISHUR = '<script src="/assets/kishur.js" defer></script>\n'
 WA_TEXT = "שלום גילעד, אשמח לשמוע פרטים על ברית מילה"

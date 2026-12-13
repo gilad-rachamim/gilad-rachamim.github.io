@@ -39,12 +39,30 @@
 <label class="ch-field">משפט קצר (לא חובה)<input name="sub" maxlength="140" placeholder="למשל: עד יום השלושים"></label>
 <label class="ch-field">מי פותח (לא חובה)<input name="by" maxlength="40"></label>
 <fieldset class="ch-checks"><legend>מה לומדים?</legend>
-<label><input type="checkbox" name="set" value="avot" checked> פרקי אבות (6 פרקים)</label>
+<label><input type="checkbox" id="ch-all"> לסמן הכול (תנ״ך, ש״ס, משנה והלכה)</label>
+<details open><summary>תנ״ך</summary>
 <label><input type="checkbox" name="set" value="tehillim" checked> תהילים (150 פרקים)</label>
+<label><input type="checkbox" name="set" value="torah"> תורה (187 פרקים)</label>
+<label><input type="checkbox" name="set" value="neviim"> נביאים (380 פרקים)</label>
+<label><input type="checkbox" name="set" value="ketuvim"> כתובים (362 פרקים)</label>
+</details>
+<details><summary>ש״ס</summary>
+<label><input type="checkbox" name="set" value="bavli"> תלמוד בבלי לפי דפים (2,684 דפים)</label>
+</details>
+<details open><summary>משנה</summary>
 <label><input type="checkbox" name="set" value="mishnah" checked> משנה (525 פרקים)</label>
+<label><input type="checkbox" name="set" value="avot" checked> פרקי אבות (6 פרקים)</label>
+<label><input type="checkbox" name="set" value="peirush"> פירוש המשניות לרמב״ם</label>
+</details>
+<details><summary>הלכה ורמב״ם</summary>
+<label><input type="checkbox" name="set" value="rambam"> משנה תורה לרמב״ם (1,006 פרקים)</label>
 <label><input type="checkbox" name="set" value="teshuva"> הלכות תשובה לרמב״ם</label>
 <label><input type="checkbox" name="set" value="deot"> הלכות דעות לרמב״ם</label>
-<label><input type="checkbox" name="set" value="peirush"> פירוש המשניות לרמב״ם</label>
+<label><input type="checkbox" name="set" value="orach"> שולחן ערוך, אורח חיים (697 סימנים)</label>
+<label><input type="checkbox" name="set" value="yoreh"> שולחן ערוך, יורה דעה (403 סימנים)</label>
+<label><input type="checkbox" name="set" value="ezer"> שולחן ערוך, אבן העזר (178 סימנים)</label>
+<label><input type="checkbox" name="set" value="choshen"> שולחן ערוך, חושן משפט (427 סימנים)</label>
+</details>
 </fieldset>
 <button type="submit" class="ch-btn big">לפתוח לוח</button>
 <p id="ch-newmsg" role="alert"></p>
@@ -74,6 +92,9 @@
 
 <h2>חלוקת הש״ס לשלושים ולאזכרה</h2>
 <p>לקראת השלושים או יום השנה נוהגים רבים לסיים יחד את כל ששת סדרי המשנה. כדי להגיע לזה בזמן, כדאי לפתוח את הלוח כמה שבועות מראש, ולשלוח את הקישור לכל המשפחה. אם יש שלושים משתתפים, כל אחד לומד בממוצע כ-18 פרקים; אם יש מאה, כחמישה. אפשר לקחת חלק, ללמוד, לסמן ולקחת עוד. כל אחד מחזיק עד שלושה חלקים פתוחים בכל רגע, כדי שהלוח לא ייתפס על ידי מי שלא יספיק ללמוד. שימו לב שהלוח מתחיל שבוע חדש בכל מוצאי שבת, ולכן לסיום ארוך של חודש נוח להחליט מראש על סדר אחד לכל שבוע.</p>
+
+<h2>חלוקת ש״ס גמרא, תנ״ך ורמב״ם</h2>
+<p>אפשר לחלק בלוח גם את התלמוד הבבלי לפי דפים (37 מסכתות), את התנ״ך לפי פרקים (תורה, נביאים וכתובים), את כל משנה תורה לרמב״ם ואת ארבעת חלקי השולחן ערוך לפי סימנים. בוחרים מסכת או ספר ואז את הדף או הפרק, או לוחצים על הכפתור ומקבלים את החלק הפנוי הבא. כשמסכת או ספר נלמדו כולם, הלוח מציג שהשלמתם אותם יחד.</p>
 
 <h2>לימוד לעילוי נשמת הנפטר: מה כדאי לבחור?</h2>
 <p>משנה היא הבחירה הנפוצה, כי המילה ״משנה״ היא אותן אותיות של ״נשמה״. מי שקשה לו עם משנה יכול לקחת פרק תהילים או פרק מפרקי אבות, ושניהם קצרים ומתאימים גם לילדים. למתקדמים אפשר להוסיף את הלכות תשובה והלכות דעות לרמב״ם, ואת פירוש המשניות לרמב״ם. כל חלק נפתח בספריא, בטקסט מלא ובחינם, כך שלא צריך ספר בבית. בסיום הלימוד נוהגים לומר ״לעילוי נשמת״ ואת שם הנפטר ושם אמו או אביו, וכל קהילה ומנהגה.</p>
