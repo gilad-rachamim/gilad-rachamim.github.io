@@ -179,7 +179,7 @@
     fetch(API + '/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        btn.disabled = false; btn.textContent = 'להצטרף ולקבל את המתנות';
+        btn.disabled = false; btn.textContent = 'להצטרף ולהעלות כרטיס';
         if (!j || j.error) { er.textContent = KERR[j && j.error] || 'לא הצלחנו לשמור כרגע. נסו שוב בעוד כמה דקות.'; return; }
         lsSet('m30-kg', d.gender); lsSet('sh-prefill', '');
         if (j.token) {
@@ -191,9 +191,9 @@
         if (j.token && d.ref) ga('sh_ref_join', { src: d.src });
         kitMail(d.email, d.gender, j.token, j.code);
         prefillCard(d);
-        showKit(d.gender, j.token, j.token ? 'נרשמת לרשימת הפתיחה של "קשר לחיים" 💛 המתנה כאן, ועותק שלה בדרך למייל שלך.'
-          : 'המייל הזה כבר ברשימת הפתיחה 💛 הנה המתנה, ועותק שלה בדרך למייל שלך.', true);
-      }, function () { btn.disabled = false; btn.textContent = 'להצטרף ולקבל את המתנות'; er.textContent = 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.'; });
+        showKit(d.gender, j.token, j.token ? 'הצטרפת ל"קשר לחיים" 💛 המאגר פתוח: מעלים כרטיס ונכנסים. המתנה כאן, ועותק שלה בדרך למייל שלך.'
+          : 'המייל הזה כבר רשום 💛 המאגר פתוח. הנה המתנה, ועותק שלה בדרך למייל שלך.', true);
+      }, function () { btn.disabled = false; btn.textContent = 'להצטרף ולהעלות כרטיס'; er.textContent = 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.'; });
   });
   // 10.12.2026: פרטי ההרשמה עוברים לכרטיס, וקישור הכרטיס פותח ישר את ההעלאה. כרטיס קיים בטלפון לא נדרס
   function localCard() { try { return JSON.parse(lsGet('sh-kartis') || 'null') || {}; } catch (e) { return {}; } }
@@ -250,9 +250,9 @@
     var t = lsGet('sh-me');
     if (t) {
       var g = lsGet('m30-kg');
-      if (g) showKit(g, t, 'כבר ברשימת הפתיחה 💛 הנה המתנה השנייה שלך.', false);
+      if (g) showKit(g, t, 'כבר הצטרפת 💛 המאגר פתוח. הנה המתנה השנייה שלך.', false);
       else fetch(API + '/me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: t }) })
-        .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) { lsSet('m30-kg', j.gender); showKit(j.gender, t, 'כבר ברשימת הפתיחה 💛 הנה המתנה השנייה שלך.', false); } }).catch(function () {});
+        .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) { lsSet('m30-kg', j.gender); showKit(j.gender, t, 'כבר הצטרפת 💛 המאגר פתוח. הנה המתנה השנייה שלך.', false); } }).catch(function () {});
       if (location.hash === '#kit') { showGift(false); $('m30-kit').scrollIntoView(); }
     } else if (location.hash === '#kit') { showGift(false); $('m30-kesher-box').scrollIntoView(); }
   })();
