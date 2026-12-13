@@ -139,6 +139,7 @@
       (me.next ? 'עוד ' + me.next[0] + ' לומדים דרככם לדרגת ' + me.next[1] + '.' : 'הגעתם לדרגה הגבוהה ביותר.') +
       (me.streak > 1 ? ' רצף: ' + me.streak + ' שבועות.' : '') + '</p>' +
       '<a class="ch-btn go" data-wa href="https://wa.me/?text=' + encodeURIComponent(shareText()) + '" target="_blank" rel="noopener">לשתף בקישור האישי שלי</a>' +
+      (SHORT[ID] ? '<a class="ch-btn line" href="/tzav/hafatza/' + (st.me ? '?ref=' + st.me : '') + '">חומר להפצה</a>' : '') +
       (me.rank ? '<button class="ch-btn line" data-cert>תעודת ' + me.rank + '</button>' : '') +
       '<ul class="ch-rules"><li>20 נקודות על כל חבר שהצטרף דרככם וסימן "למדתי" (עד 10 בשבוע).</li><li>5 נקודות על כל שבוע רצוף של לימוד.</li><li>שותף: 3 לומדים · מוביל: 10 · ראש חבורה: 25.</li><li>נקודות ניתנות רק על לימוד, לא על לקיחת חלק. בלי כסף.</li></ul>';
     if (a.hidden) h += '<p>הטבלה מוסתרת כרגע.</p>';
