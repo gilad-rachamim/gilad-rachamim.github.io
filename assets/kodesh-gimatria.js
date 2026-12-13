@@ -1,16 +1,19 @@
 // מחשבון גימטריה (/kodesh/gimatria/) – מקלידים מילה, שם או משפט, ומקבלים את הגימטריה תוך כדי הקלדה.
 // שלוש שיטות: מספר הכרחי (רגיל, סופיות כרגילות), סופיות גדולות (ך=500 … ץ=900), ומספר קטן (בלי האפסים: י=1, ק=1).
 // ניקוד, טעמים, גרש, גרשיים ומרכאות נמחקים לפני החישוב; כל תו שאינו אות עברית מפריד בין מילים.
+// הסריקה בתנ"ך רצה ב-Web Worker (אותו קובץ), ומתחילה רק כשהמשתמש נוגע, גולל או מתקרב לרשימה – כדי שהדף לא ייתקע בטלפון.
 // הכול בטלפון, בלי שרת. נשמר רק ב-localStorage במפתח kodesh-gimatria (הכפתור data-wipe מוחק אותו).
 // innerHTML נבנה רק מאותיות עבריות ומספרים שעברו סינון, אף פעם לא מטקסט גולמי של המשתמש.
 // מדידה: window.toolUsed(tool, {action}) מ-kelim.js – type / method / num / pick / copy / wa / reset, פעם אחת לכל פעולה בביקור.
 (function () {
   'use strict';
-  var root = document.getElementById('gimatria');
-  if (!root) return;
+  var IN_WORKER = typeof document === 'undefined';
+  var SRC = IN_WORKER ? '' : (document.currentScript || {}).src;
+  var root = IN_WORKER ? null : document.getElementById('gimatria');
+  if (!IN_WORKER && !root) return;
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'kodesh-gimatria';
-  var TOOL = document.body.getAttribute('data-tool') || 'gimatria';
+  var TOOL = (!IN_WORKER && document.body.getAttribute('data-tool')) || 'gimatria';
   var LINK = 'https://hakelim.com/kodesh/gimatria/';
   var DEF = { t: 'שלום עליכם', m: 'reg', n: '' };
   var MAX_ROWS = 30;
@@ -21,7 +24,7 @@
   var BIG = { 'ך': 500, 'ם': 600, 'ן': 700, 'ף': 800, 'ץ': 900 };
   var NAMES = { reg: 'מספר הכרחי', big: 'סופיות גדולות', small: 'מספר קטן' };
   // הדף באנגלית (/kodesh/gimatria/en/) מגדיר window.GM_L עם הטקסטים באנגלית ושמות הספרים. בלי GM_L הכול נשאר בעברית.
-  var EN = window.GM_L || null;
+  var EN = IN_WORKER ? null : window.GM_L || null;
   if (EN) { NAMES = EN.names; LINK = EN.link; KEY = EN.key; DEF = EN.def; }
 
   // ערך של אות בשיטה: reg / big / small
@@ -91,7 +94,7 @@
   var MAXW = 120, PAGE = 100, CAP = 8000;
   var BAN_RE = /יהוה|אלהי|אלוה/, BAN_X = { 'יה': 1, 'אדני': 1, 'שדי': 1, 'אל': 1 };
   var T = null, tState = 'idle'; // idle / loading / ready / fail
-  function loadTanach() {
+  function loadTanach(done, fail) {
     if (tState !== 'idle') return;
     tState = 'loading';
     fetch(TANACH_URL).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); }).then(function (txt) {
@@ -115,8 +118,8 @@
       }
       var uw = Array.from(freq.keys()).sort(function (a, c) { return freq.get(c) - freq.get(a); }); // הנפוצות קודם
       T = { tok: tok, tv: tv, books: books, vb: vb, vc: vc, vn: vn, chap: chap, ban: ban, uw: uw, vals: {}, uvals: {} };
-      tState = 'ready'; cache = {}; calc(); byNum();
-    }).catch(function () { tState = 'fail'; calc(); byNum(); });
+      tState = 'ready'; cache = {}; done();
+    }).catch(function () { tState = 'fail'; fail(); });
   }
   function tVals(m) {
     if (!T.vals[m]) {
@@ -129,9 +132,10 @@
     return T.vals[m];
   }
   function plain(n) { return hebNum(n).replace(/[׳״]/g, ''); }
-  function ref(vi) {
-    if (EN) return (EN.books[T.vb[vi]] || T.books[T.vb[vi]]) + ' ' + T.vc[vi] + ':' + T.vn[vi];
-    return T.books[T.vb[vi]] + ' ' + plain(T.vc[vi]) + ', ' + plain(T.vn[vi]);
+  function ref(vi) { return [T.vb[vi], T.books[T.vb[vi]], T.vc[vi], T.vn[vi]]; }
+  function refText(r) { // [מספר ספר, שם, פרק, פסוק]
+    if (EN) return (EN.books[r[0]] || r[1]) + ' ' + r[2] + ':' + r[3];
+    return r[1] + ' ' + plain(r[2]) + ', ' + plain(r[3]);
   }
   // כל המילים והרצפים בערך n: קודם מהרשימה המוכרת, אחר כך מילים מהתנ"ך (הנפוצות קודם), ואז רצפים (הקצרים קודם).
   // כל הערכים חיוביים, ולכן חלון זז (two pointers) מוצא בכל פרק את כל הרצפים בסכום n במעבר אחד.
@@ -164,6 +168,48 @@
     return not ? out.filter(function (x) { return x.t !== not; }) : out;
   }
 
+  // בתוך ה-Worker: מקבלים {key, n, m, not, k} ומחזירים רק את k ההתאמות הראשונות (לא את כל המילון).
+  if (IN_WORKER) {
+    var queue = [];
+    var answer = function (q) { var all = matches(q.n, q.m, q.not); self.postMessage({ key: q.key, base: q.base, cnt: all.length, items: all.slice(0, q.k) }); };
+    self.onmessage = function (e) { if (tState === 'ready') answer(e.data); else queue.push(e.data); };
+    loadTanach(function () { self.postMessage({ ready: true }); queue.forEach(answer); queue = []; }, function () { self.postMessage({ fail: true }); });
+    return;
+  }
+
+  // הפעלת הסריקה: פעם אחת, במגע/גלילה/הקלדה ראשונה או כשהרשימה מתקרבת למסך. בלי Worker – באותו thread, כמו קודם.
+  var worker = null, started = false, got = {}, last = {}, asked = {};
+  function redraw() { calc(); byNum(); }
+  function inPage() { worker = null; tState = 'idle'; loadTanach(redraw, redraw); }
+  function start() {
+    if (started) return;
+    started = true;
+    if (!window.Worker || !SRC) return inPage();
+    try { worker = new Worker(SRC); } catch (e) { return inPage(); }
+    tState = 'loading';
+    worker.onerror = function () { if (worker) { worker.terminate(); inPage(); } };
+    worker.onmessage = function (e) {
+      var d = e.data;
+      if (d.ready) tState = 'ready';
+      else if (d.fail) { tState = 'fail'; worker.terminate(); worker = null; }
+      else got[d.key] = last[d.base] = d;
+      redraw();
+    };
+    redraw();
+  }
+  // מחזיר {cnt, items}, או null כשהתשובה מה-Worker עוד בדרך (ואז משאירים את הרשימה שעל המסך)
+  function find(n, m, not, k) {
+    if (worker) {
+      var base = m + ':' + n + ':' + (not || ''), key = base + ':' + k;
+      if (got[key]) return got[key];
+      if (!asked[key]) { asked[key] = 1; worker.postMessage({ key: key, base: base, n: n, m: m, not: not, k: k }); }
+      if (last[base]) return last[base];
+      if (tState === 'ready') return null;
+    }
+    var all = matches(n, m, not);
+    return { cnt: all.length, items: all.slice(0, k) };
+  }
+
   function load() { try { var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
   function store() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   var sent = {};
@@ -183,15 +229,17 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function chips(list) {
     return list.map(function (x) {
-      return '<button type="button" data-w="' + esc(x.t) + '">' + esc(x.t) + (x.r ? '<small>' + esc(x.r) + '</small>' : '') + '</button>';
+      return '<button type="button" data-w="' + esc(x.t) + '">' + esc(x.t) + (x.r ? '<small>' + esc(refText(x.r)) + '</small>' : '') + '</button>';
     }).join('');
   }
   // רשימת ההתאמות: 100 בכל פעם, וכפתור "עוד 100"
   var shown = { main: PAGE, num: PAGE }, lastKey = { main: '', num: '' };
   function list(where, n, m, not) {
-    var all = matches(n, m, not), key = m + ':' + n;
+    var key = m + ':' + n;
     if (lastKey[where] !== key) { lastKey[where] = key; shown[where] = PAGE; }
-    var cnt = all.length, k = Math.min(shown[where], cnt);
+    var f = find(n, m, not, shown[where]);
+    if (!f) return null;
+    var cnt = f.cnt, all = f.items, k = all.length;
     if (EN) return listEn(where, n, cnt, k, all);
     var head = cnt
       ? 'נמצאו ' + b(fmt(cnt)) + ' מילים ורצפי מילים בגימטריה ' + b(fmt(n)) + (cnt > k ? '. מוצגים ' + b(fmt(k)) + ', מהקצרים לארוכים:' : ':')
@@ -257,7 +305,8 @@
 
     // מילים ורצפים עם אותו ערך
     $('gm-same').hidden = false;
-    $('gm-same').innerHTML = list('main', n, m, words.join(' '));
+    var html = list('main', n, m, words.join(' '));
+    if (html !== null) $('gm-same').innerHTML = html;
 
     var joined = words.join(' ');
     text = joined + (EN ? '\nGematria (' : '\nגימטריה (') + NAMES[m] + '): ' + fmt(n) + (hebNum(n) ? ' (' + hebNum(n) + ')' : '') +
@@ -273,8 +322,9 @@
     if (raw === '') { box.innerHTML = ''; return; }
     var n = /^\d+$/.test(raw) ? Number(raw) : NaN;
     if (!(n > 0)) { box.innerHTML = '<p class="gm-none">' + (EN ? 'Type a whole number, for example 26.' : 'מקלידים מספר שלם, למשל 26.') + '</p>'; return; }
-    var h = hebNum(n);
-    box.innerHTML = (h ? '<p class="gm-none">' + b(fmt(n)) + (EN ? ' in Hebrew letters: ' : ' בכתיב עברי: ') + '<b class="gm-hn" lang="he">' + h + '</b></p>' : '') + list('num', n, st.m);
+    var h = hebNum(n), found = list('num', n, st.m);
+    if (found === null) return;
+    box.innerHTML = (h ? '<p class="gm-none">' + b(fmt(n)) + (EN ? ' in Hebrew letters: ' : ' בכתיב עברי: ') + '<b class="gm-hn" lang="he">' + h + '</b></p>' : '') + found;
   }
 
   function fill() { inT.value = st.t; inN.value = st.n || ''; }
@@ -314,9 +364,14 @@
   // לבדיקות: window.__gm.calc('שלום', 'reg')
   window.__gm = {
     calc: function (t, m) { return parse(t).words.reduce(function (s, w) { return s + wordVal(w, m || 'reg'); }, 0); }, heb: hebNum, parse: parse,
-    matches: function (n, m) { return matches(n, m || 'reg'); }, state: function () { return tState; }
+    matches: function (n, m) { return matches(n, m || 'reg'); }, start: start, state: function () { return tState; }
   };
   calc(); byNum();
-  // התנ"ך נטען ברקע, אחרי שהדף כבר מוצג
-  if (window.requestIdleCallback) requestIdleCallback(loadTanach, { timeout: 1500 }); else setTimeout(loadTanach, 600);
+  // scroll על window בלבד: גלילה של קרוסלה בתוך הדף לא מפעילה
+  ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(function (ev) { window.addEventListener(ev, start, { once: true, passive: true }); });
+  root.addEventListener('focusin', start);
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); start(); } }, { rootMargin: '200px' });
+    io.observe($('gm-same'));
+  } else start();
 })();
