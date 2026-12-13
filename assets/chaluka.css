@@ -32,6 +32,15 @@ body.ch{margin:0;background:#0f1f8f;color:#fff;font-family:Assistant,Arial,sans-
 .ch-c{width:46px;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;cursor:pointer}
 .ch-c.s1{background:#ffe14d;color:#111a55}
 .ch-c.s2{background:#3ddc84;color:#062b16}
+.ch-grp{margin:12px 0;border:2px solid rgba(255,255,255,.45);border-radius:16px;padding:4px 10px}
+.ch .ch-grp>summary{font-weight:800;font-size:1.3rem;color:#ffe14d;min-height:52px;padding-top:12px}
+.ch-bk{flex:1 1 calc(50% - 6px);min-height:52px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;font-weight:700;line-height:1.25;padding:4px;cursor:pointer}
+.ch-bk small{display:block;font-weight:400;font-size:.8rem}
+.ch-bk.s1{background:#ffe14d;color:#111a55}
+.ch-bk.s2{background:#3ddc84;color:#062b16}
+.ch-back{flex:1 1 100%;text-align:right}
+.ch-checks details{border-bottom:1px solid rgba(255,255,255,.25)}
+.ch .ch-checks summary{text-align:right;font-weight:800}
 .ch-field{display:block;margin:10px 0;font-weight:700}
 .ch-field input{display:block;width:100%;min-height:48px;margin-top:4px;padding:.4rem .8rem;border-radius:12px;border:0;font:inherit;font-weight:400;background:#fff;color:#111}
 .ch-checks{border:0;padding:0;margin:10px 0}
