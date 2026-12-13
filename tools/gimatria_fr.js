@@ -17,7 +17,7 @@ const LET = 'אבגדהוזחטיכלמנסעפצקרשת';
 const VAL = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400];
 const FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
 const BIG = { 'ך': 500, 'ם': 600, 'ן': 700, 'ף': 800, 'ץ': 900 };
-const NM = ['Aleph', 'Beth', 'Guimel', 'Daleth', 'Hé', 'Vav', 'Zayin', '‘Heth', 'Teth', 'Youd', 'Kaf', 'Lamed', 'Mem', 'Noun', 'Samekh', 'Ayin', 'Pé', 'Tsadé', 'Qouf', 'Rèch', 'Chine', 'Tav'];
+const NM = ['Aleph', 'Beth', 'Guimel', 'Daleth', 'Hé', 'Vav', 'Zayin', '‘Heth', 'Teth', 'Youd', 'Kaf', 'Lamed', 'Mem', 'Noun', 'Samekh', 'Ayin', 'Pé', 'Tsadé', 'Qouf', 'Rèch', 'Chin', 'Tav'];
 const FNM = { 'ך': 'Kaf final', 'ם': 'Mem final', 'ן': 'Noun final', 'ף': 'Pé final', 'ץ': 'Tsadé final' };
 const LNAME = {}; LET.split('').forEach((c, i) => { LNAME[c] = NM[i]; }); Object.assign(LNAME, FNM);
 function val(ch, m) {
@@ -72,7 +72,7 @@ const qa = [
   ['Comment calculer la gematria ?', 'Écrivez le mot en lettres hébraïques et additionnez la valeur de chaque lettre. Avec ce calculateur, il suffit de taper le mot dans la case, ou de toucher les lettres du clavier hébreu placé en dessous. Le total s’affiche pendant la saisie, selon trois méthodes, avec la valeur de chaque lettre.'],
   ['Comment calculer la gematria d’un nom ou d’un prénom ?', 'Écrivez votre prénom en hébreu, tel qu’il figure sur votre ketouba, sur vos documents hébraïques ou sur un certificat de bar ou bat-mitsva, puis tapez-le dans la case. Si vous n’êtes pas sûr de l’orthographe, demandez à votre rav : des orthographes différentes donnent des valeurs différentes. Le tableau des prénoms de cette page donne des exemples courants.'],
   ['Que signifie le mot « gématrie » ?', 'La gématrie désigne le calcul par les lettres : on rapproche des mots qui ont la même valeur pour y voir une allusion. La Michna des Pirké Avot (chapitre 3) appelle les guématriot des « desserts de la sagesse » : elles ajoutent de la saveur à l’étude sans remplacer le sens simple du texte.'],
-  ['Quelle est la valeur numérique des lettres hébraïques ?', 'Aleph à Teth valent de 1 à 9, Youd à Tsadé de 10 à 90 de dix en dix, et Qouf, Rèch, Chine et Tav valent 100, 200, 300 et 400. Les cinq lettres finales (ך ם ן ף ץ) ont la même valeur que les lettres ordinaires dans la méthode standard, et de 500 à 900 dans la méthode des grandes finales.'],
+  ['Quelle est la valeur numérique des lettres hébraïques ?', 'Aleph à Teth valent de 1 à 9, Youd à Tsadé de 10 à 90 de dix en dix, et Qouf, Rèch, Chin et Tav valent 100, 200, 300 et 400. Les cinq lettres finales (ך ם ן ף ץ) ont la même valeur que les lettres ordinaires dans la méthode standard, et de 500 à 900 dans la méthode des grandes finales.'],
   ['Quelle différence entre valeur standard, grandes finales et petite valeur ?', 'La valeur standard (mispar hekhré’hi) compte les lettres finales comme les autres. Les grandes finales (mispar gadol) poursuivent le compte après Tav : Kaf final 500, Mem final 600, Noun final 700, Pé final 800, Tsadé final 900. La petite valeur (mispar katan) supprime les zéros : Youd vaut 1, Qouf 1 et Rèch 2. Le calculateur affiche les trois.'],
   ['Pourquoi donne-t-on des multiples de 18 ?', `Parce que 18 est la guématria de ${he('חי')} (‘haï), « vie ». Un don ou un cadeau de 18, 36 ou 180 porte un souhait de vie. Beaucoup portent un pendentif « ‘Haï » pour la même raison.`],
   ['Que signifie 666 en gematria ?', `En lettres hébraïques, 666 s’écrit ${he(hebNum(666))} : Tav 400 + Rèch 200 + Samekh 60 + Vav 6. Saisissez 666 dans la case des nombres de cette page pour voir les mots et expressions du Tanakh dont les lettres font 666.`],
@@ -194,7 +194,7 @@ const body = nb(`<header class="k-hero">
   <h3>Grandes finales (mispar gadol)</h3>
   <p>Ici, les cinq lettres finales poursuivent le compte après Tav : Kaf final 500, Mem final 600, Noun final 700, Pé final 800 et Tsadé final 900. Les mots sans lettre finale ont la même valeur dans les deux méthodes.</p>
   <h3>Petite valeur (mispar katan)</h3>
-  <p>On supprime les zéros, chaque lettre vaut donc de 1 à 9 : Youd vaut 1, Kaf 2, Qouf 1, Rèch 2, Chine 3 et Tav 4. Cette méthode donne de petits nombres faciles à comparer.</p>
+  <p>On supprime les zéros, chaque lettre vaut donc de 1 à 9 : Youd vaut 1, Kaf 2, Qouf 1, Rèch 2, Chin 3 et Tav 4. Cette méthode donne de petits nombres faciles à comparer.</p>
 
   <h2>Exemples célèbres de guématria</h2>
   <p><strong>‘Haï, la vie :</strong> ${ex('חי', '‘haï')}. C’est pourquoi l’on fait des dons et des cadeaux par multiples de 18.</p>

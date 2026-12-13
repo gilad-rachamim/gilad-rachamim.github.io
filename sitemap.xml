@@ -870,6 +870,7 @@
   <url><loc>https://hakelim.com/kodesh/dapei-tefila/</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/dvar-torah/</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/gimatria/en/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/gimatria/fr/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/gimatria/</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/giur/ahavat-hager/</loc><lastmod>2026-11-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/giur/brachot/</loc><lastmod>2026-11-24</lastmod><priority>0.85</priority></url>
@@ -905,9 +906,10 @@
   <url><loc>https://hakelim.com/kodesh/hachlama/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/hachlama/ru/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/hafrashat-challah/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kodesh/havdala/en/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kodesh/havdala/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kodesh/havdala/ru/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/havdala/en/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/havdala/fr/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/havdala/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/havdala/ru/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/hodaot/</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/igeret-haramban/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
@@ -929,7 +931,7 @@
   <url><loc>https://hakelim.com/kodesh/kivun-yerushalayim/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach/</loc><lastmod>2026-11-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/en/holidays/hanukkah/</loc><lastmod>2026-11-23</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hakelim.com/kodesh/luach-ivri/en/holidays/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/en/holidays/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/en/holidays/passover/</loc><lastmod>2026-11-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/en/holidays/purim/</loc><lastmod>2026-11-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/en/holidays/rosh-hashanah/</loc><lastmod>2026-11-23</lastmod><priority>0.7</priority></url>
@@ -938,6 +940,8 @@
   <url><loc>https://hakelim.com/kodesh/luach-ivri/en/holidays/tu-bishvat/</loc><lastmod>2026-11-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/en/holidays/yom-kippur/</loc><lastmod>2026-11-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/en/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/holidays/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/ru/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/ru/prazdniki/chanuka/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
@@ -1195,6 +1199,7 @@
   <url><loc>https://hakelim.com/kodesh/taarich-ivri/ru/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/taarichim/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tahara/en/</loc><lastmod>2026-11-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/tahara/fr/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tahara/hefsek-tahara/</loc><lastmod>2026-11-20</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/tahara/</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/tahara/leil-tevila/</loc><lastmod>2026-11-20</lastmod><priority>0.8</priority></url>
@@ -1595,9 +1600,9 @@
   <url><loc>https://hakelim.com/kesef/en/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/fr/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/ru/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kodesh/en/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/en/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/fr/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kodesh/ru/</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/ru/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/mohel/en/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/mohel/fr/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/mohel/ru/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
