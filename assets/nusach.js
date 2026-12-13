@@ -28,7 +28,7 @@
     }
     e.preventDefault();
     ev('nusach_copy', { id: id, page: location.pathname });
-    var done = function () { flash(btn, T({ he: 'הועתק ✓', ru: 'Скопировано ✓', en: 'Copied ✓' })); };
+    var done = function () { flash(btn, T({ he: 'הועתק ✓', ru: 'Скопировано ✓', en: 'Copied ✓', fr: 'Copié ✓' })); };
     var fallback = function () {
       var ta = document.createElement('textarea');
       ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-999px';
