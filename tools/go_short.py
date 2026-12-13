@@ -63,6 +63,8 @@ _PLAYLIST = "https://www.youtube.com/playlist?list=" + _PL
 for _slug, _vid in (("mavo", "I35c-rAT7Gs"), ("1", "7-R_EJRHx-g"), ("2", None), ("3", "m-3osVDVYk0"), ("4", "xRhIDATiFSY"),
                     ("5", None), ("6", "fm6C6nk-IT0"), ("7", None), ("8", None), ("9", "c_0Awoxq0Ik"), ("10", None)):
     SHARE["sefer-" + _slug] = "https://www.youtube.com/watch?v=%s&list=%s" % (_vid, _PL) if _vid else _PLAYLIST
+# פרק 16 (גיבוש) – הפלייליסט של שורטי הגיבוש בערוץ @superalbook
+SHARE["sefer-gibush"] = "https://www.youtube.com/playlist?list=PLVFS5VN04ZQc"
 MOHALIM = {
     "hazmana": "/mohel/hazmana/", "moed": "/mohel/moed/", "checklist": "/mohel/checklist/", "shirim": "/mohel/shirim/",
     "dapim": "/mohel/dapim/", "brachot": "/mohel/hazmana/brachot/", "madrich": "/mohel/madrich/",
@@ -89,6 +91,8 @@ def preview(path):
 
 
 OWN = {  # תצוגה מקדימה משלה (כותרת, תיאור, תמונה) – כשדף היעד מדבר על דבר אחר
+    "sefer-gibush": ("הסופר-על שבך: כלים לראש לפני גיבוש – הסרטונים ביוטיוב",
+                     "עשרה שורטים קצרים להכנה מנטלית לגיבוש, מהערוץ של הספר הסופר-על שבך.", None),
     "tosaf": ("לפתוח במחשב: התוסף לכרום – חתימה על PDF בג׳ימייל",
               "פותחים את הקישור במחשב ומוסיפים לכרום. כפתור ״למלא ולחתום״ ליד כל PDF בג׳ימייל. בחינם, בלי הרשמה ובלי פרסומות.",
               BASE + "/assets/og/kelim-machshev-chatima-tosaf.jpg?v=5"),
