@@ -1,0 +1,23 @@
+/* פיתוח קול */
+#kv [data-pane][hidden],#kv [hidden]{display:none!important}
+#kv select{width:100%;min-height:2.8rem;font:inherit;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--body);padding:.4rem .6rem;margin:.3rem 0 .7rem}
+#kv select option{color:#000}
+#kv label{display:block}
+#kv .btn-block{margin:.4rem 0}
+.kv-big{font-size:clamp(3.2rem,18vw,5.6rem);font-weight:800;color:var(--cream);text-align:center;line-height:1.1}
+.kv-sub{display:block;text-align:center;color:var(--muted);direction:ltr;min-height:1.4em}
+#kv-trail{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;direction:ltr}
+#kv-target,#kv-now{font-size:2.4rem;font-weight:800;text-align:center;color:var(--cream)}
+#kv-live,#kv-count,#kv-game-msg,#kv-step{text-align:center;min-height:1.5em}
+#kv-step{font-size:1.1rem;color:var(--cream)}
+#kv-res{text-align:center;margin:.6rem 0}
+.kv-score{font-size:2.6rem;color:var(--gold-hi)}
+#kv-result{text-align:center;border:1px solid var(--gold);border-radius:14px;padding:.8rem;margin-top:.8rem}
+.kv-demo{color:var(--muted);margin:0}
+.kv-oct{font-size:1.35rem}.kv-oct b{font-size:2.4rem;color:var(--gold-hi)}
+.kv-type{font-size:1.3rem}
+.kv-keys{display:flex;direction:ltr;height:3.6rem;gap:1px;margin:.6rem 0 1.4rem}
+.kv-keys i{flex:1;background:#e9e4d6;border-radius:0 0 3px 3px;position:relative}
+.kv-keys i.b{background:#3a3a44;height:62%}
+.kv-keys i.on{background:#e0b34a}.kv-keys i.b.on{background:#a67c1f}
+.kv-keys small{position:absolute;top:100%;left:0;font-size:.7rem;color:var(--muted);font-style:normal;white-space:nowrap}
