@@ -53,3 +53,31 @@ body.ch{margin:0;background:#0f1f8f;color:#fff;font-family:Assistant,Arial,sans-
 @media print{body.ch{background:#fff;color:#000;font-size:11pt}.ch h1,.ch h2,.ch a{color:#000}.ch-table th,.ch-table td{border-color:#000}.ch main>div>*:not(.ch-table),.ch-brand,.ch-fine{display:none}}
 .ch-joint{text-align:center;font-size:1.15rem;font-weight:700;margin:.6em 0 0}
 .ch-full{background:#3ddc84;color:#062b16;border-radius:12px;padding:8px 12px;text-align:center;font-weight:800}
+
+.ch-act{margin:18px 0;padding:14px;border:2px solid #ffe14d;border-radius:16px;background:rgba(255,255,255,.08)}
+.ch-act summary{cursor:pointer;font-weight:800;font-size:1.2rem}
+.ch-pts{font-size:1.15rem}
+.ch-pts b{font-size:2rem}
+.ch-rules{padding-inline-start:20px;line-height:1.6}
+.ch-top{padding-inline-start:24px}
+.ch-top li{margin:6px 0}
+.ch-top li span{margin-inline-end:10px}
+.ch-top li.me{font-weight:800}
+
+.ch-go{text-align:center;margin:18px 0}
+.ch-btn.huge{width:100%;min-height:76px;font-size:1.5rem;border-radius:20px;box-shadow:0 8px 0 #b89b00;margin-bottom:8px}
+.ch-btn.huge:active{transform:translateY(4px);box-shadow:0 4px 0 #b89b00}
+.ch-win{text-align:center;margin:18px 0;padding:16px;border-radius:20px;background:#fff;color:#111a55}
+.ch-win h2{color:#111a55;margin:0;font-size:2rem}
+.ch-win .ch-btn{margin:5px}
+.ch .ch-win .ch-btn.line,.ch-win .ch-btn.line{color:#111a55;border-color:#111a55}
+.ch-win .ch-x{color:#111a55;display:block;margin:4px auto}
+.ch-goal{margin:12px 0}
+.ch-goal p{margin:0 0 6px}
+.ch-goal b{font-size:1.5rem;color:#ffe14d}
+.ch-pulse{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}
+.ch-pulse i{width:10px;height:10px;border-radius:50%;background:#3ddc84}
+.ch-fx{position:fixed;inset:0;pointer-events:none;z-index:99}
+@media (prefers-reduced-motion:no-preference){.ch-pulse i{animation:chp 1.4s infinite}.ch-win{animation:chw .35s ease-out}}
+@keyframes chp{50%{opacity:.25}}
+@keyframes chw{from{transform:scale(.85);opacity:0}}

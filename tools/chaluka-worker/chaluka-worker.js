@@ -7,7 +7,8 @@
 //   POST /b/:id/done         {t, k:[...]}             -> {ok}        "למדתי"
 //   POST /b/:id/free         {t, k:[...]}             -> {ok}        החזרת חלק
 //   POST /b/:id/forget       {t}                      -> {ok}        מחיקת הנתונים שלי
-//   POST /b/:id/admin        {a, op:'delete'}
+//   POST /b/:id/admin        {a, op:'delete'} · {a, op:'hide', k} הסתרת כינוי · {a, op:'board', on} הסתרת הטבלה
+// פעילים: 20 נקודות על מצטרף שלמד לראשונה (עד 10 בשבוע), 5 על שבוע רצוף. "למדתי" מהיר מ-45 שניות לא מזכה.
 //   GET  /j/:id                                       -> דף שיתוף (כותרת ותמונה לווטסאפ) ומעבר ללוח
 //
 // שבוע: מראשון 00:00 שעון ישראל עד מוצ"ש 24:00. מפתח חלק: "<סוג>.<סבב>.<מספר>".
@@ -22,6 +23,13 @@ const MAX_ROUNDS = 100;
 const MAX_UNITS_WEEK = 4000;
 const KEEP_MS = 180 * 864e5;
 const NEW_PER_HOUR = 8;
+const MIN_LEARN_MS = 45e3;
+const BRING_PTS = 20;
+const STREAK_PTS = 5;
+const BRING_CAP = 10;
+const MAX_PLAYERS = 5000;
+export const RANKS = [[3, 'שותף'], [10, 'מוביל'], [25, 'ראש חבורה']];
+const BAD_NICK = /[0-9@]|זונה|שרמוט|מניאק|בן ?זונה|כוס|זין|תחת|fuck|sex/i;
 
 // ---------- זמן (שעון ישראל) ----------
 export function ilParts(ms) {
@@ -113,6 +121,14 @@ export class Board {
         if (!key) return json({ error: 'החלק הזה כבר נלקח. בחרו אחר.' }, 409);
         const urgent = w.back && w.back[key] ? 1 : 0;
         w.u[key] = [clean(body.w, 30), t, 0, now];
+        const pl = (await this.ctx.storage.get('pl')) || {};
+        const me = await tag(t);
+        if (pl[me] || Object.keys(pl).length < MAX_PLAYERS) {
+          const p = pl[me] = pl[me] || {};
+          const nick = nickname(body.w);
+          if (nick) p.n = nick;
+          await this.ctx.storage.put('pl', pl);
+        }
         if (urgent) delete w.back[key];
         const ref = clean(body.ref, 12);
         if (ref && ref !== await tag(t)) {
@@ -122,15 +138,16 @@ export class Board {
         dirty = true; extra = { got: key, urgent };
       }
     } else if (op === 'done' || op === 'free') {
-      let n = 0;
+      let n = 0, real = 0, fast = 0;
       for (const k of (Array.isArray(body.k) ? body.k : []).slice(0, 50)) {
         const e = Object.prototype.hasOwnProperty.call(w.u, k) ? w.u[k] : null;
         if (!e || e[1] !== t || e[2]) continue;
-        if (op === 'done') { e[2] = 1; st.total = (st.total || 0) + 1; }
+        if (op === 'done') { e[2] = 1; st.total = (st.total || 0) + 1; w.last = [k, now]; if (now - e[3] >= MIN_LEARN_MS) real++; else fast++; }
         else delete w.u[k];
         n++;
       }
       if (n) { dirty = true; if (op === 'done') await this.ctx.storage.put('st', st); }
+      if (real || fast) await this.score(t, real, fast, now, wk);
       extra = { n };
     } else if (op === 'forget') {
       if (t.length < 8) return json({ error: 'חסר מזהה' }, 400);
@@ -143,6 +160,9 @@ export class Board {
       }
       const joined = await this.ctx.storage.get('ref');
       if (joined && joined[t]) { delete joined[t]; await this.ctx.storage.put('ref', joined); }
+      const pl = await this.ctx.storage.get('pl');
+      const gone = await tag(t);
+      if (pl && pl[gone]) { delete pl[gone]; await this.ctx.storage.put('pl', pl); }
       extra = { ok: true };
     } else if (op !== 'get') return json({ error: 'not found' }, 404);
 
@@ -152,7 +172,42 @@ export class Board {
     }
     const joined = (await this.ctx.storage.get('ref')) || {};
     const me = t ? await tag(t) : '';
-    return json({ ...extra, s: view(st, w, wk, t, me, me ? Object.values(joined).filter(r => r === me).length : 0) });
+    const pl = (await this.ctx.storage.get('pl')) || {};
+    const s = view(st, w, wk, t, me, me ? Object.values(joined).filter(r => r === me).length : 0);
+    s.act = activists(st, pl, me, now);
+    // מתי ומה נלמד לאחרונה (רק בשעה האחרונה), בלי שום פרט על מי
+    s.last = w.last && now - w.last[1] < 3600e3 ? [w.last[0], Math.max(1, Math.round((now - w.last[1]) / 60e3))] : null;
+    // החבורה: מי שהצטרף דרך אותו קישור אישי כמוני (או דרכי), ומה נלמד שם השבוע
+    s.circle = circle(w, joined, t, me);
+    return json({ ...extra, s });
+  }
+
+  // ניקוד: רק על לימוד אמיתי. מצטרף מזכה את מי שהביא אותו פעם אחת בלבד.
+  async score(t, real, fast, now, wk) {
+    const pl = (await this.ctx.storage.get('pl')) || {};
+    const me = await tag(t);
+    if (!pl[me] && Object.keys(pl).length >= MAX_PLAYERS) return;
+    const p = pl[me] = pl[me] || {};
+    if (fast) p.sus = (p.sus || 0) + fast;
+    if (real) {
+      const month = monthKey(now);
+      if (!p.l) {
+        p.l = 1;
+        const joined = (await this.ctx.storage.get('ref')) || {};
+        const r = joined[t] && joined[t] !== me ? pl[joined[t]] : null;
+        if (r) {
+          if (!r.qw || r.qw[0] !== wk.key) r.qw = [wk.key, 0];
+          if (r.qw[1] < BRING_CAP) { r.qw[1]++; r.q = (r.q || 0) + 1; addPoints(r, month, BRING_PTS); }
+        }
+      }
+      if (p.wk !== wk.key) {
+        const prev = new Date(Date.parse(wk.key) - 7 * 864e5).toISOString().slice(0, 10);
+        p.st = p.wk === prev ? (p.st || 1) + 1 : 1;
+        p.wk = wk.key;
+        if (p.st >= 2) addPoints(p, month, STREAK_PTS);
+      }
+    }
+    await this.ctx.storage.put('pl', pl);
   }
 
   async rateLimit() {
@@ -177,12 +232,65 @@ export class Board {
 
   async admin(st, b) {
     if (!b.a || (await sha(clean(b.a, 40))) !== st.ah) return json({ error: 'אין הרשאה' }, 403);
+    if (b.op === 'hide') {
+      const pl = (await this.ctx.storage.get('pl')) || {};
+      const k = clean(b.k, 10);
+      if (!Object.prototype.hasOwnProperty.call(pl, k)) return json({ error: 'לא נמצא' }, 404);
+      pl[k].h = 1;
+      await this.ctx.storage.put('pl', pl);
+      return json({ ok: true });
+    }
+    if (b.op === 'board') {
+      st.noBoard = b.on ? 0 : 1;
+      await this.ctx.storage.put('st', st);
+      return json({ ok: true });
+    }
     if (b.op !== 'delete') return json({ error: 'פעולה לא מוכרת' }, 400);
     await this.ctx.storage.deleteAll();
     return json({ ok: true, deleted: true });
   }
 
   async alarm() { await this.ctx.storage.deleteAll(); }
+}
+
+// כינוי לטבלה הציבורית: בלי ספרות (טלפון) ובלי מילים פוגעניות, ועד 14 תווים
+export function nickname(s) {
+  const n = clean(s, 30);
+  return !n || BAD_NICK.test(n) ? '' : n.slice(0, 14).trim();
+}
+export const autoName = k => 'לומד ' + (parseInt(k.slice(0, 6), 16) % 900 + 100);
+export function monthKey(ms) { const p = ilParts(ms); return p.year + '-' + p.month; }
+function addPoints(p, month, n) {
+  p.pts = (p.pts || 0) + n;
+  p.m = p.m && p.m[0] === month ? [month, p.m[1] + n] : [month, n];
+}
+export const rankOf = q => RANKS.reduce((r, [need, name]) => q >= need ? name : r, '');
+
+export function circle(w, joined, t, me) {
+  if (!t) return null;
+  const code = joined[t] || me;
+  const people = new Set(Object.keys(joined).filter(x => joined[x] === code));
+  if (!people.size) return null;
+  if (code === me) people.add(t);
+  const done = Object.values(w.u).filter(e => e[2] && people.has(e[1])).length;
+  return { done, people: people.size };
+}
+
+// מסך הפעילים: מה שלי, וטבלת החודש בכינויים בלבד
+export function activists(st, pl, me, now) {
+  const month = monthKey(now);
+  const mp = p => p.m && p.m[0] === month ? p.m[1] : 0;
+  const name = k => !pl[k].h && pl[k].n ? pl[k].n : autoName(k);
+  const p = (me && pl[me]) || {};
+  const q = p.q || 0;
+  const next = RANKS.find(r => q < r[0]);
+  const top = st.noBoard ? [] : Object.keys(pl).filter(k => mp(pl[k]) > 0)
+    .sort((a, b) => mp(pl[b]) - mp(pl[a])).slice(0, 10)
+    .map(k => ({ k, n: name(k), p: mp(pl[k]), r: rankOf(pl[k].q || 0) }));
+  return {
+    me: { name: me ? (p.n && !p.h ? p.n : autoName(me)) : '', pts: p.pts || 0, month: mp(p), q, streak: p.st || 0, rank: rankOf(q), next: next ? [next[0] - q, next[1]] : null },
+    top, hidden: !!st.noBoard,
+  };
 }
 
 // חלקים שנתפסו ולא סומנו חוזרים למאגר, פעם אחת בשבוע (חמישי 20:00)

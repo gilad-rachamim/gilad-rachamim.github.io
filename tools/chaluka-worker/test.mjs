@@ -77,4 +77,54 @@ assert.match((await call('og')).html, /noindex/);
 assert.equal((await call('admin', { a: 'wrong', op: 'delete' })).status, 403);
 assert.equal((await call('admin', { a: made.a, op: 'delete' })).deleted, true);
 assert.equal((await call('get')).status, 404);
+// פעילים: נקודות רק על לימוד אמיתי
+{
+  mem.clear();
+  clock = Date.parse('2026-12-14T10:00:00+02:00');
+  const m = await call('create', { m: { title: 'צו', sets: ['tehillim'] } }, '?id=abcdefgh');
+  const L = 'leader-aaaaaaa';
+  let x = await call('take', { t: L, set: 'tehillim', w: 'יוסי 0501234567' });
+  const code = x.s.me;
+  assert.match(x.s.act.me.name, /^לומד \d{3}$/, 'כינוי עם ספרות מוחלף');
+  const join = async (tok, wait = 60e3) => {
+    const t = await call('take', { t: tok, set: 'tehillim', ref: code, w: 'דני' });
+    clock += wait;
+    return call('done', { t: tok, k: [t.got] });
+  };
+  const mine = async () => (await call('get', null, '?t=' + L)).s.act;
+  await call('take', { t: 'join-000000000', set: 'tehillim', ref: code });
+  assert.equal((await mine()).me.pts, 0, 'לקיחה בלבד לא מזכה');
+  await join('join-fast00000', 5e3);
+  assert.equal((await mine()).me.q, 0, 'סימון מהיר לא מזכה');
+  await join('join-fast00000');
+  assert.equal((await mine()).me.pts, 20, 'לימוד אמיתי אחרי זה מזכה');
+  await join('join-fast00000');
+  assert.equal((await mine()).me.pts, 20, 'פעם אחת לכל מצטרף');
+  for (let i = 1; i <= 12; i++) await join('join-many' + String(i).padStart(5, '0'));
+  let a = await mine();
+  assert.equal(a.me.q, 10, 'תקרה שבועית'); assert.equal(a.me.rank, 'מוביל'); assert.deepEqual(a.me.next, [15, 'ראש חבורה']);
+  assert.equal(a.top[0].n.startsWith('לומד'), true); assert.equal(a.top[0].p, 200);
+  // רצף שבועות
+  const own = async () => { const t = await call('take', { t: L, set: 'tehillim' }); clock += 60e3; await call('done', { t: L, k: [t.got] }); };
+  await own();
+  clock += 7 * 864e5; await own();
+  assert.equal((await mine()).me.pts, 205);
+  // דופק חי וחבורה
+  let v = (await call('get', null, '?t=' + L)).s;
+  assert.equal(v.last[0].startsWith('tehillim.'), true);
+  assert.equal(v.circle.people, 15); // 14 מצטרפים ואני
+  assert.ok(v.circle.done >= 1);
+  assert.equal((await call('get', null, '?t=nobody-000000')).s.circle, null);
+  // ניהול
+  assert.equal((await call('admin', { a: 'x', op: 'board', on: 0 })).status, 403);
+  await call('admin', { a: m.a, op: 'board', on: 0 });
+  assert.equal((await mine()).hidden, true); assert.equal((await mine()).top.length, 0);
+  await call('admin', { a: m.a, op: 'board', on: 1 });
+  await call('take', { t: L, set: 'tehillim', w: 'אריה' });
+  assert.equal((await mine()).me.name, 'אריה');
+  await call('admin', { a: m.a, op: 'hide', k: code });
+  assert.match((await mine()).me.name, /^לומד/);
+  await call('forget', { t: L });
+  assert.equal((await mine()).me.pts, 0);
+}
 console.log('עבר');
