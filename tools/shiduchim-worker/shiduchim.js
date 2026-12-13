@@ -119,6 +119,14 @@ async function claim(req, env, d) {
   return json(req, { ok: true, email: w.email, code: w.code, token: w.token, kind: q.kind, n: q.n, total: t.n });
 }
 
+// שליחת מייל הפתיחה נכשלה: ה-nonce חוזר לתור, ו-openMail ידקור אותו שוב. רק kind='open'
+async function unclaim(req, env, d) {
+  const nonce = clip(d.nonce, 40);
+  const q = nonce.length >= 16 && await env.DB.prepare("UPDATE mailq SET claimed = '' WHERE nonce = ? AND kind = 'open' AND claimed != '' RETURNING nonce")
+    .bind(nonce).first();
+  return q ? json(req, { ok: true }) : json(req, { error: 'nonce' }, 404);
+}
+
 async function join(req, env, d, ctx) {
   const email = clip(d.email, 120).toLowerCase();
   const age = Number(d.age);
@@ -785,6 +793,7 @@ export default {
       if (path === '/join') return join(req, env, d, ctx);
       if (path === '/sheli') return sheli(req, env, d);
       if (path === '/claim') return claim(req, env, d);
+      if (path === '/unclaim') return unclaim(req, env, d);
       if (path === '/hakdasha') return hakdasha(req, env, d);
       if (path === '/ev') return ev(req, env, d);
       if (path === '/me' || path === '/status' || path === '/leave') {

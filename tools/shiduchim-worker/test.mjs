@@ -502,6 +502,27 @@ await visit(); assert.equal(openRows(), 0);
 env.OPEN_MAIL = '1';
 await visit(); await visit();
 assert.equal(openRows(), count("SELECT COUNT(*) AS n FROM waitlist WHERE status = 'free'"));
+// שליחה שנכשלה: unclaim מחזיר לתור, והביקור הבא דוקר שוב. רק kind='open'
+{
+  const n = db.prepare("SELECT nonce, who FROM mailq WHERE kind = 'open' LIMIT 1").get();
+  const claimed = () => db.prepare('SELECT claimed FROM mailq WHERE nonce = ?').get(n.nonce).claimed;
+  assert.equal((await call('/unclaim', { nonce: n.nonce }, '9.9.9.9', ''))[0], 404);   // עוד לא נמשך
+  assert.equal((await call('/claim', { nonce: n.nonce }, '9.9.9.9', ''))[0], 200);
+  assert.deepEqual(await call('/unclaim', { nonce: n.nonce }, '9.9.9.9', ''), [200, { ok: true }]);
+  assert.equal(claimed(), '');
+  const poked = [], realFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { poked.push(o.body.get('nonce')); return new Response('ok'); };
+  await visit();
+  globalThis.fetch = realFetch;
+  assert.ok(poked.includes(n.nonce));
+  const again = (await call('/claim', { nonce: n.nonce }, '9.9.9.9', ''))[1];
+  assert.equal(again.token, db.prepare('SELECT token FROM waitlist WHERE id = ?').get(n.who).token);
+  db.prepare("INSERT INTO mailq (nonce, who, kind, n, claimed, created) VALUES (?, ?, 'gift', 99, 'x', 'x')").run('g'.repeat(32), n.who);
+  assert.equal((await call('/unclaim', { nonce: 'g'.repeat(32) }))[0], 404);
+  assert.equal(db.prepare('SELECT claimed FROM mailq WHERE nonce = ?').get('g'.repeat(32)).claimed, 'x');
+  assert.equal((await call('/unclaim', { nonce: 'z'.repeat(32) }))[0], 404);
+  db.prepare("DELETE FROM mailq WHERE nonce = ?").run('g'.repeat(32));
+}
 delete env.OPEN_MAIL;
 env.OPEN_AT = new Date(Date.now() + 3600000).toISOString();
 assert.equal((await as(her, '/browse'))[1].state, 'closed');
