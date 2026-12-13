@@ -96,7 +96,7 @@ body.ch.tz{background:#7d0000}
 .ch.tz .ch-brand{background:#3a0000}
 .tz-hero{max-width:40rem;margin:0 auto;padding:0 8px}
 .tz-hero canvas{display:block;width:100%;height:auto;border-radius:18px;border:4px solid #ffe14d;box-sizing:border-box}
-.tz-ctl{display:flex;gap:8px;justify-content:center;margin:8px 0 0}
+.tz-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 0}
 .tz-ctl button{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .tz-made{text-align:center;font-size:.9rem;color:#ffe3e3;margin:6px 0}
 .ch.tz .ch-by,.ch.tz .ch-stats,.ch.tz .ch-clock,.ch.tz .ch-fine,.ch.tz .ch-rep,.ch.tz .ch-x{color:#ffe3e3}

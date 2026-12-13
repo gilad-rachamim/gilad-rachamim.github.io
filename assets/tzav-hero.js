@@ -171,7 +171,7 @@
   box.className = 'tz-hero';
   box.setAttribute('aria-label', 'צו השעה: לומדים תורה עד שהממשלה הרעה תיפול');
   box.innerHTML = '<canvas width="720" height="900" role="img" aria-label="אנימציה: המוני לומדים תורה, וכיסא הממשלה רועד, נסדק ונופל"></canvas>' +
-    '<div class="tz-ctl"><button type="button" data-skip>לדלג אל הלימוד ⬇</button><button type="button" data-again>לצפות שוב ↻</button></div>' +
+    '<div class="tz-ctl"><button type="button" data-sound>🔊 לצפות עם קול</button><button type="button" data-skip>לדלג אל הלימוד ⬇</button><button type="button" data-again>לצפות שוב ↻</button></div>' +
     '<p class="tz-made">איור להמחשה · נבנה באהבה ובחינם ב<a href="/kelim/">מיזם הכלים</a></p>';
   var main = document.getElementById('main');
   main.parentNode.insertBefore(box, main);
@@ -186,6 +186,9 @@
   function play() { cancelAnimationFrame(raf); start = 0; raf = requestAnimationFrame(tick); }
   function go() { if (calm) frame(x, c.width, c.height, LEN); else play(); }
   if (document.fonts && document.fonts.load) document.fonts.load('800 40px Assistant', 'צו').then(go, go); else go();
-  box.querySelector('[data-again]').onclick = play;
-  box.querySelector('[data-skip]').onclick = function () { main.scrollIntoView({ behavior: 'smooth' }); };
+  var au = new Audio('/assets/tzav-sound.m4a');
+  au.preload = 'none';
+  box.querySelector('[data-sound]').onclick = function () { au.currentTime = 0; var p = au.play(); if (p) p.catch(function () {}); play(); };
+  box.querySelector('[data-again]').onclick = function () { au.pause(); play(); };
+  box.querySelector('[data-skip]').onclick = function () { au.pause(); main.scrollIntoView({ behavior: 'smooth' }); };
 })();
