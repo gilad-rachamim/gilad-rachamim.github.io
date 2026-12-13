@@ -82,7 +82,7 @@
   function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
   function save(d) { try { localStorage.setItem(LS, JSON.stringify(d)); } catch (e) {} }
   function today() { var d = new Date(); return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(); }
-  function used(how) { if (w.toolUsed) w.toolUsed('kol_pituach', { how: how }); }
+  function used(how) { if (w.toolUsed) w.toolUsed(document.getElementById('kv') ? 'kol_pituach' : 'kol_chimum', { how: how }); }
   function $(id) { return document.getElementById(id); }
   function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
 
@@ -126,7 +126,8 @@
 
   // ---------- צליל ----------
   function ac() {
-    if (!ctx) { try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {} ctx = new AC(); }
+    try { if (navigator.audioSession) navigator.audioSession.type = $('kch-mic').checked ? 'play-and-record' : 'playback'; } catch (e) {}
+    if (!ctx) ctx = new AC();
     if (ctx.state !== 'running') ctx.resume();
     return ctx;
   }
