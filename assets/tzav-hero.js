@@ -148,6 +148,11 @@
     text(x, o.title, W / 2, H * (logo ? 0.16 : 0.11), W * 0.22, '#ffe14d', W * (logo ? 0.74 : 0.9));
     if (o.line1) text(x, o.line1, W / 2, H * (logo ? 0.64 : 0.21), W * (logo ? 0.11 : 0.09), '#fff', W * (logo ? 0.76 : 0.92));
     if (o.line2) text(x, o.line2, W / 2, H * 0.27, W * 0.07, '#ffe14d', W * 0.92);
+    if (o.badge) {
+      x.fillStyle = '#ffe14d'; x.fillRect(W * 0.3, H * 0.73, W * 0.4, H * 0.11);
+      text(x, o.badge, W / 2, H * 0.787, W * 0.09, '#5a0000', W * 0.36, false);
+      text(x, 'hakelim.com/tzav', W / 2, H * 0.9, W * 0.055, '#fff', W * 0.55);
+    }
     if (o.cta) {
       x.fillStyle = '#ffe14d'; x.fillRect(W * 0.08, H * 0.85, W * 0.84, H * 0.07);
       text(x, o.cta, W / 2, H * 0.886, W * 0.078, '#5a0000', W * 0.78, false);
