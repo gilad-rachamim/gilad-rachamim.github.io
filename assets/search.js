@@ -30,7 +30,7 @@
   function skel(w) { return w.length > 3 ? w.charAt(0) + w.slice(1).replace(/[וי]/g, '') : w; }
   function forms(w) {
     var o = {}, a = [w, stem(w)];
-    a.concat([suf(a[0]), suf(a[1])]).forEach(function (x) { o[x] = 1; var k = skel(x); if (k.length > 1) o[k] = 1; });
+    a.concat([suf(a[0]), suf(a[1])]).forEach(function (x) { o[x] = 1; var k = skel(x); if (k.length > 3 || k === x) o[k] = 1; });
     return Object.keys(o);
   }
   function skelAll(t) { return t.split(' ').map(skel).join(' '); }
@@ -78,7 +78,7 @@
     function add(list, mult) { list.forEach(function (c) { var i = c >> 3, wt = (c & 7) * mult, h = hits[i]; if (!h) h = hits[i] = { w: 0, nm: 0 }; if (wt > h.w) h.w = wt; if ((c & 7) === 6) h.nm = 1; found = true; }); }
     forms(w).forEach(function (f) { if (post[f]) add(post[f], 1); });
     if (!found && isLast && w.length >= 3) vkeys.forEach(function (k) { if (k.indexOf(w) === 0) add(post[k], .6); });
-    if (!found && w.length >= 4) vkeys.forEach(function (k) { if (lev1(k, w)) add(post[k], .5); });
+    if (!found && w.length >= 6) vkeys.forEach(function (k) { if (lev1(k, w)) add(post[k], .5); });
     return hits;
   }
   function search(text, lang) {
@@ -93,7 +93,7 @@
         if (t.c < min || it.l !== lang) continue;
         if (it.ty === 'landing' && t.nm < min) continue;
         var s = t.s + t.c * 2 + (t.c === words.length ? 4 : 0);
-        if (nq.length > 3 && (it._nn.indexOf(nq) > -1 || it._nk.indexOf(nq) > -1)) s += 6;
+        if (nq.length > 3 ? (it._nn.indexOf(nq) > -1 || it._nk.indexOf(nq) > -1) : (nq.length === 3 && (' ' + it._nk + ' ').indexOf(' ' + nq + ' ') > -1)) s += 6;
         s += t.nm * 1.5;
         if (it._ns && (it._ns === nq || skelAll(it._ns) === skelAll(nq))) s += 8; // השם הקצר הוא בדיוק מה שחיפשו (גם בכתיב חסר/מלא)
         s += it.ty === 'tool' ? 2 : it.ty === 'hub' ? 1 : it.ty === 'landing' ? -2 : 0;
@@ -102,6 +102,11 @@
       }
     }
     collect(need); if (!res.length && need > 1) collect(1);
+    // מילה אחת: דף ראשי של משפחה (תרגום, הקראה) קודם לדפי המשנה שלו
+    if (words.length === 1) res.forEach(function (r) {
+      var u = r[1].u, kids = res.filter(function (x) { return x[1].u !== u && x[1].u.indexOf(u) === 0; }).length;
+      if (kids >= 2 && skelAll(r[1]._nn).indexOf(skelAll(nq).replace(/[הת]$/, '')) > -1) r[0] += 7;
+    });
     return res.sort(function (a, b) { return b[0] - a[0]; });
   }
 

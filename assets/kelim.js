@@ -36,7 +36,7 @@
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
   function showInstall() {
     document.querySelectorAll('[data-install-wrap]').forEach(function (w) { w.hidden = false; });
-    if (bar && !closed) bar.hidden = false;
+    if (bar && !closed && visits >= 2) bar.hidden = false; // בביקור הראשון לא מקפיצים פס
   }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; showInstall(); });
   if (ios && !standalone) {
