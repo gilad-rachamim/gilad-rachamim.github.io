@@ -1,0 +1,133 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_chatima_fr",
+ "title": "Signer un PDF gratuit : remplir et signer sans inscription",
+ "description": "Signer un PDF gratuitement : remplissez le formulaire, signez sur téléphone ou PC et renvoyez-le. Sans inscription, sans envoi du fichier à un serveur.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machshev-chatima.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment signer un PDF sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ouvrez la page sur le téléphone, choisissez le fichier PDF, touchez « Signature » puis l’endroit où il faut signer. Signez avec le doigt et la signature s’insère dans la page. À la fin, touchez « Enregistrer le PDF signé » et téléchargez-le, ou envoyez-le par WhatsApp ou par mail.\"}}, {\"@type\": \"Question\", \"name\": \"Comment remplir un PDF sans l’imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’outil trouve tout seul les lignes vides du formulaire et les signale. Cliquez sur une ligne et tapez : les lettres s’adaptent à la taille de la ligne. Vous pouvez aussi cliquer n’importe où ailleurs sur la page et y écrire.\"}}, {\"@type\": \"Question\", \"name\": \"Mon fichier est-il envoyé sur internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout se passe dans votre téléphone ou votre ordinateur. Le fichier et la signature ne sont envoyés à aucun serveur.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ouvrir un PDF directement depuis le mail ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sur ordinateur, une extension Chrome ajoute un bouton « remplir et signer » à côté des PDF dans Gmail, et sur téléphone on partage le fichier depuis l’application de messagerie vers l’application Hakelim après avoir installé le site sur l’écran d’accueil. L’extension, le partage et « Ouvrir avec » ouvrent la version en hébreu de la page.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce une signature électronique certifiée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est une signature comme celle que l’on appose à la main sur une page scannée, et c’est ainsi que la plupart des bureaux acceptent les formulaires. Ce n’est pas une signature électronique certifiée avec certificat. Si un organisme exige expressément une signature électronique certifiée, il faut utiliser l’outil qu’il fournit.\"}}, {\"@type\": \"Question\", \"name\": \"Le rectangle blanc supprime-t-il le texte du fichier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il le masque seulement à l’écran et à l’impression. Le texte en dessous reste dans le fichier enregistré et peut être copié ou extrait. C’est pourquoi il ne faut pas l’utiliser pour cacher des informations sensibles.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on signer un PDF gratuitement sans inscription ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. C’est gratuit, sans inscription, sans filigrane et sans limite sur le nombre de fichiers.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-chatima.js\" defer></script>",
+ "og_title": "Un formulaire PDF reçu par mail ? Remplissez-le et signez-le au téléphone",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone (en hébreu)",
+   "/kelim/machshev/"
+  ],
+  [
+   "Signer un PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Signer un PDF en ligne gratuit : remplir et signer un formulaire</h1>
+  <p class="sub">Vous avez reçu un formulaire PDF par mail et vous n’avez pas d’imprimante ? Ouvrez-le ici, écrivez sur les lignes, signez avec le doigt et renvoyez-le. Sans imprimer, sans scanner et sans le téléverser sur un site.</p>
+</header>
+<div class="tool ch-tool" id="ch-app">
+  <p class="tm-safe">🔒 Le fichier et la signature ne sont envoyés nulle part : tout se passe dans votre téléphone ou votre ordinateur.</p>
+  <label class="ch-pick" for="ch-file"><b>📄 Choisir un fichier PDF</b>sur le téléphone ou l’ordinateur (vous pouvez aussi le glisser ici)<input id="ch-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <p class="ch-sample" id="ch-sample" hidden>👀 Voici un formulaire d’exemple pour essayer. Nous y avons déjà écrit un nom et une coche. Choisissez votre fichier ci-dessus.</p>
+  <p class="ch-fname" id="ch-fname"></p>
+  <div class="ch-tools" id="ch-tools">
+    <div class="ch-modes" id="ch-modes" role="group" aria-label="Que voulez-vous ajouter à la page">
+      <button type="button" data-m="text" aria-pressed="true"><span aria-hidden="true">✏️</span> Texte</button>
+      <button type="button" data-m="sig" aria-pressed="false"><span aria-hidden="true">✍️</span> Signature</button>
+      <button type="button" data-m="date" aria-pressed="false"><span aria-hidden="true">📅</span> Date</button>
+      <button type="button" data-m="check" aria-pressed="false"><span aria-hidden="true">✔️</span> Coche</button>
+      <button type="button" data-m="white" aria-pressed="false"><span aria-hidden="true">⬜</span> Masquer</button>
+    </div>
+    <div class="ch-row2">
+      <span class="ch-color" id="ch-color" role="group" aria-label="Couleur">
+        <button type="button" data-c="#111111" aria-pressed="true" aria-label="Noir"><i style="background:#111"></i></button>
+        <button type="button" data-c="#1b3a8f" aria-pressed="false" aria-label="Bleu"><i style="background:#1b3a8f"></i></button>
+      </span>
+      <button type="button" id="ch-zout" aria-label="Réduire l’affichage">🔍−</button>
+      <button type="button" id="ch-zin" aria-label="Agrandir l’affichage">🔍+</button>
+      <button type="button" id="ch-undo">↶ Annuler</button>
+      <label class="ch-chk"><input type="checkbox" id="ch-showb" checked> Repérer les champs à remplir</label>
+    </div>
+    <p class="ch-hint" id="ch-hint" aria-live="polite"></p>
+  </div>
+  <div class="ch-pages" id="ch-pages"></div>
+  <p class="ch-msg" id="ch-msg" role="status" aria-live="polite"></p>
+  <div class="actions ch-actions">
+    <button class="btn btn-gold" type="button" id="ch-save">💾 Enregistrer le PDF signé</button>
+    <label class="btn btn-line" for="ch-file2">Autre fichier<input id="ch-file2" type="file" accept="application/pdf,.pdf" hidden></label>
+  </div>
+  <div class="share-row ch-out" id="ch-out" hidden>
+    <a class="btn btn-gold btn-sm" id="ch-dl" href="#" download>⬇ Télécharger le fichier signé</a>
+    <button class="btn btn-line btn-sm" type="button" id="ch-share" hidden>Envoyer (WhatsApp, mail…)</button>
+  </div>
+  <p class="disclaimer">L’outil ne modifie pas le texte déjà écrit dans le fichier. Il ajoute par-dessus ce que vous avez tapé, la signature, la date et les coches, et tout le reste reste exactement comme avant. Votre fichier d’origine n’est pas modifié.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un formulaire PDF à remplir et signer ? Faites-le au téléphone, sans imprimer et sans le téléverser, gratuitement :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<dialog class="ch-dlg" id="ch-sigdlg" aria-labelledby="ch-sig-h">
+  <h2 id="ch-sig-h">Votre signature</h2>
+  <div id="ch-saved-w" hidden><p class="note">Une signature que vous avez enregistrée, en un clic :</p><div class="ch-saved" id="ch-saved"></div></div>
+  <p class="note">Signez dans le cadre avec le doigt ou la souris :</p>
+  <canvas class="ch-pad" id="ch-pad" aria-label="Zone de signature : dessinez votre signature"></canvas>
+  <div class="ch-padrow">
+    <span class="ch-color" id="ch-pen" role="group" aria-label="Couleur du stylo">
+      <button type="button" data-c="#1b3a8f" aria-pressed="true" aria-label="Stylo bleu"><i style="background:#1b3a8f"></i></button>
+      <button type="button" data-c="#111111" aria-pressed="false" aria-label="Stylo noir"><i style="background:#111"></i></button>
+    </span>
+    <button type="button" class="btn btn-line btn-sm" id="ch-sig-clear">Effacer</button>
+  </div>
+  <label class="ch-typed-l" for="ch-typed">Ou écrivez votre nom au lieu de dessiner :</label>
+  <input type="text" id="ch-typed" dir="auto" autocomplete="name" placeholder="Par exemple : Jean Dupont">
+  <label class="ch-chk"><input type="checkbox" id="ch-keep" checked> Enregistrer la signature sur cet appareil (chez vous seulement, supprimable)</label>
+  <p class="ch-msg bad" id="ch-sig-msg" aria-live="polite"></p>
+  <div class="actions"><button type="button" class="btn btn-gold" id="ch-sig-ok">Insérer la signature</button><button type="button" class="btn btn-line" id="ch-sig-cancel">Annuler</button></div>
+</dialog>
+
+<section class="k-sec ch-ext" id="tosaf" aria-labelledby="ext-h">
+  <h2 id="ext-h">Ouvrir un PDF directement depuis le mail</h2>
+  <div class="ch-ways">
+    <div>
+      <h3>💻 Sur ordinateur : extension Chrome</h3>
+      <p>L’extension ajoute un bouton doré « remplir et signer » (libellé en hébreu) à côté de chaque fichier PDF dans Gmail. Un clic, et le fichier s’ouvre prêt à signer. Vous pouvez aussi faire un clic droit sur un lien PDF, ou cliquer sur le bouton de l’extension quand un PDF est ouvert dans Chrome. À noter : l’extension ouvre la version en hébreu de cette page.</p>
+      <p>La même extension réunit tous les outils du site : recherche et favoris, réduction d’images et compression de PDF avant envoi, envoi en guise de fax, mot de passe robuste et code QR de la page ouverte. Les nouveaux outils du site y apparaissent automatiquement. <a class="gold" href="/kelim/machshev/chatima/tosaf/">Ce que contient l’extension (en hébreu)</a></p>
+      <div class="actions"><a class="btn btn-gold" href="https://chromewebstore.google.com/detail/ckjmijllmaoooihonpedfajaofhbegfg?utm_source=hakelim&amp;utm_medium=chatima_tosaf" target="_blank" rel="noopener" data-store="chatima_tosaf">🧩 Ajouter à Chrome, gratuitement</a></div>
+      <p class="note">La boutique officielle Chrome Web Store s’ouvre. Cliquez sur « Ajouter à Chrome », puis épinglez l’extension avec l’icône puzzle 🧩 à côté de la barre d’adresse.</p>
+      <p class="note">L’extension ne collecte aucune information. Elle transmet seulement à l’outil le fichier que vous avez choisi, à l’intérieur de votre ordinateur. <a class="gold" href="/kelim/machshev/chatima/tosaf/">Confidentialité et autorisations (en hébreu)</a></p>
+    </div>
+    <div>
+      <h3>📱 Sur téléphone : « Partager » depuis le mail</h3>
+      <p>Installez le site d’outils sur l’écran d’accueil (dans le menu du navigateur : « Ajouter à l’écran d’accueil »). Ensuite, pour tout PDF dans Gmail ou WhatsApp, touchez « Partager » et choisissez l’application du site (son nom, Hakelim, s’affiche en hébreu). Attention : le partage ouvre la version en hébreu de cette page.</p>
+      <h3>🖥 Sur ordinateur sans l’extension</h3>
+      <p>Après avoir installé le site comme application (dans Chrome ou Edge : icône d’installation dans la barre d’adresse), vous pouvez faire un clic droit sur un PDF → « Ouvrir avec » → l’application Hakelim. « Ouvrir avec » ouvre aussi la version en hébreu de cette page.</p>
+    </div>
+  </div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Remplir et signer un PDF sans imprimante ni scanner</h2>
+  <p>Un formulaire du Bitouah Leoumi (assurance nationale), de la koupat holim, de l’école ou de l’employeur arrive par mail en PDF avec la mention « à remplir, signer et retourner ». Sans logiciel particulier, la méthode habituelle est d’imprimer, écrire à la main, signer, scanner et envoyer. Cet outil vous évite tout ce détour : ouvrez le fichier sur le téléphone ou l’ordinateur, écrivez sur les lignes, signez avec le doigt et renvoyez. Gratuit, sans inscription et sans filigrane.</p>
+  <h3>Comment remplir un formulaire PDF</h3>
+  <p>Une fois le fichier choisi, l’outil analyse chaque page et encadre en doré les endroits à remplir : lignes vides, suites de tirets bas, petites cases à cocher, et champs de formulaire si le document en contient. Cliquez sur une ligne et tapez. La taille des lettres suit la hauteur de la ligne, et si le texte est long, les lettres rétrécissent d’elles-mêmes pour que tout tienne. Vous pouvez aussi cliquer ailleurs sur la page pour y écrire, déplacer une ligne avec le bouton ✥ et agrandir ou réduire les lettres.</p>
+  <h3>Comment signer un PDF</h3>
+  <p>Choisissez « Signature », puis cliquez sur la page à l’endroit où il faut signer. Une zone de signature s’ouvre, vous signez avec le doigt ou la souris, et la signature se place exactement sur la ligne. Vous pouvez enregistrer la signature sur l’appareil, et la fois suivante elle vous attend en un clic. Vous pouvez aussi écrire votre nom au lieu de dessiner. Le bouton « Date » inscrit la date du jour et le bouton « Coche » coche une case.</p>
+  <h3>Modifier un PDF : ajouter, masquer et corriger</h3>
+  <p>En plus de remplir, vous pouvez ajouter du texte n’importe où sur la page, et masquer par un rectangle blanc une ligne ou une marque que vous ne voulez pas montrer. Attention : le rectangle masque seulement, il n’efface pas. Le texte en dessous reste dans le fichier enregistré et peut être copié ou extrait, ne l’utilisez donc pas pour cacher des informations sensibles. L’outil ne modifie pas le texte déjà écrit dans le fichier : le document reste net et lisible et pèse presque autant que l’original.</p>
+  <h2>Signer un PDF sans envoyer le fichier</h2>
+  <p>La plupart des sites de signature de PDF envoient le document sur leur serveur. Pas ici. Le fichier s’ouvre dans votre navigateur, il est modifié et enregistré chez vous, et la signature enregistrée reste elle aussi uniquement sur votre appareil, supprimable en un clic. Vous pouvez donc remplir ici sereinement des formulaires médicaux, des fiches de paie et des documents personnels.</p>
+  <h3>Autres outils pour vos documents</h3>
+  <p>Fichier signé trop lourd pour un formulaire en ligne ? <a class="gold" href="/kelim/machshev/pdf/">La compression de PDF (en hébreu)</a> le réduit. Vous avez des photos d’un formulaire et non un PDF ? <a class="gold" href="/kelim/machshev/tzilumim/">Des photos vers un seul PDF (en hébreu)</a> les réunit. Et il faut l’envoyer à un bureau qui demande encore un fax ? Il existe une <a class="gold" href="/kelim/machshev/fax/">alternative gratuite au fax (en hébreu)</a>. Tous les outils font partie du projet d’outils de Gilad Rahamim : des outils gratuits, sans inscription et sans publicité, pour ceux qui ont besoin qu’on leur facilite les choses.</p>
+  <p>Il vous faut d’abord un fichier de la signature elle-même ? <a class="gold" href="/kelim/tochen/ktav-yad/digitalit/">Signature numérique gratuite (en hébreu)</a> : signez avec le doigt et téléchargez un PNG transparent.</p>
+  <p class="ip-cluster">📱 Sur iPhone : commencez par <a class="gold" href="/kelim/iphone/sricat-mismachim/">scanner le document avec l’appareil photo (en hébreu)</a>, puis signez-le ici. Vous pouvez aussi placer la signature sur l’écran d’accueil avec <a class="gold" href="/kelim/iphone/widgetim/">votre propre icône (en hébreu)</a>. Tous les <a class="gold" href="/kelim/iphone/">outils pour iPhone (en hébreu)</a> sont sur une seule page.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Signer un PDF : questions et réponses</h2>
+  <details><summary>Comment signer un PDF sur téléphone ?</summary><p>Ouvrez la page sur le téléphone, choisissez le fichier PDF, touchez « Signature » puis l’endroit où il faut signer. Signez avec le doigt et la signature s’insère dans la page. À la fin, touchez « Enregistrer le PDF signé » et téléchargez-le, ou envoyez-le par WhatsApp ou par mail.</p></details>
+  <details><summary>Comment remplir un PDF sans l’imprimer ?</summary><p>L’outil trouve tout seul les lignes vides du formulaire et les signale. Cliquez sur une ligne et tapez : les lettres s’adaptent à la taille de la ligne. Vous pouvez aussi cliquer n’importe où ailleurs sur la page et y écrire.</p></details>
+  <details><summary>Mon fichier est-il envoyé sur internet ?</summary><p>Non. Tout se passe dans votre téléphone ou votre ordinateur. Le fichier et la signature ne sont envoyés à aucun serveur.</p></details>
+  <details><summary>Peut-on ouvrir un PDF directement depuis le mail ?</summary><p>Oui. Sur ordinateur, une extension Chrome ajoute un bouton « remplir et signer » à côté des PDF dans Gmail, et sur téléphone on partage le fichier depuis l’application de messagerie vers l’application Hakelim après avoir installé le site sur l’écran d’accueil. L’extension, le partage et « Ouvrir avec » ouvrent la version en hébreu de la page.</p></details>
+  <details><summary>Est-ce une signature électronique certifiée ?</summary><p>C’est une signature comme celle que l’on appose à la main sur une page scannée, et c’est ainsi que la plupart des bureaux acceptent les formulaires. Ce n’est pas une signature électronique certifiée avec certificat. Si un organisme exige expressément une signature électronique certifiée, il faut utiliser l’outil qu’il fournit.</p></details>
+  <details><summary>Le rectangle blanc supprime-t-il le texte du fichier ?</summary><p>Non. Il le masque seulement à l’écran et à l’impression. Le texte en dessous reste dans le fichier enregistré et peut être copié ou extrait. C’est pourquoi il ne faut pas l’utiliser pour cacher des informations sensibles.</p></details>
+  <details><summary>Peut-on signer un PDF gratuitement sans inscription ?</summary><p>Oui. C’est gratuit, sans inscription, sans filigrane et sans limite sur le nombre de fichiers.</p></details>
+</section>
+<!--/seo-txt-->

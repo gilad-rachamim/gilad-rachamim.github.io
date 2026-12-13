@@ -1,0 +1,120 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "bruto_neto_en",
+ "title": "Israel Tax Calculator 2026: Salary Gross to Net",
+ "description": "Israel tax calculator for 2026: enter your gross salary and see net pay with income tax, Bituach Leumi, health tax and pension. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is the pension money lost?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. These are savings in your name, which is great news: at least 6% of your insured salary is taken from your pay, and your employer adds at least 6.5% of its own to pension benefits and 6% to severance. The money is meant for retirement, part of it goes to management fees and insurance (disability and survivors), and withdrawing it before retirement usually means paying tax. A keren hishtalmut (study fund), if your employer contributes to one, is also in your name: usually you can withdraw it tax-free after 6 years, or after 3 years for studies or at retirement age, on contributions up to the ceiling.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate net salary from gross salary in Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Take the gross salary and subtract income tax (after tax credit points), Bituach Leumi, health tax and your pension contribution. The calculator does this for you and shows every line.\"}}, {\"@type\": \"Question\", \"name\": \"How much net is ₪10,000 gross?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For a man with 2.25 tax credit points and a 6 percent pension contribution, about ₪8,426. For a woman with 2.75 points, about ₪8,547. This is an estimate.\"}}, {\"@type\": \"Question\", \"name\": \"How much is a tax credit point worth in 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"₪242 a month, which is ₪2,904 a year.\"}}, {\"@type\": \"Question\", \"name\": \"How much National Insurance does an employee pay?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Up to ₪7,703 a month: 4.27 percent including health tax. Above that and up to ₪51,910: 12.17 percent.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator accurate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It gives a good estimate for an employee with one job. The exact amount is on your payslip, because it includes personal details the calculator does not know.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator suitable for the self-employed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The self-employed pay different National Insurance rates and have deductible expenses. The calculator is meant for salaried employees.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free and unlimited, with no sign-up and no ads, and your numbers are not sent anywhere.\"}}, {\"@type\": \"Question\", \"name\": \"How much tax do you pay in Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on your salary and tax credit points. On ₪12,000 gross, a man with 2.25 points and a 6 percent pension contribution pays about ₪734 income tax, ₪381 National Insurance and ₪471 health tax. This is an estimate.\"}}, {\"@type\": \"Question\", \"name\": \"What are the income tax brackets in Israel for 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On monthly salary: 10% up to ₪7,010, then 14% up to ₪10,060, 20% up to ₪19,000, 31% up to ₪25,100, 35% up to ₪46,690, 47% up to ₪60,130 and 50% above that. Each rate applies only to the slice in its bracket.\"}}, {\"@type\": \"Question\", \"name\": \"Does Israel have income tax?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Salaried employees pay income tax in brackets, reduced by tax credit points, plus Bituach Leumi (National Insurance) and health tax.\"}}, {\"@type\": \"Question\", \"name\": \"What is the tax rate in Israel on salary?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Income tax rates on salary run from 10% to 50% by bracket. National Insurance and health tax together are 4.27% up to ₪7,703 a month and 12.17% from there up to ₪51,910.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-bruto-neto.js\" defer></script>",
+ "og_title": "Israel salary: how much is left after tax?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Gross to net",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel Tax Calculator: Gross to Net Salary 2026</h1>
+  <p class="sub">Enter your monthly gross salary and see how much net pay is left, and where every shekel went. Updated for 2026.</p>
+</header>
+
+<div class="tool" id="bn-tool">
+<div id="bn">
+    <div class="field"><label for="bn-g">Gross monthly salary (₪)</label><input id="bn-g" type="text" inputmode="decimal" autocomplete="off" placeholder="12000" dir="ltr"></div>
+    <div class="ns-chips" id="bn-quick" role="group" aria-label="Sample salaries"><button type="button" data-v="6444">Minimum wage</button><button type="button" data-v="8000">8,000</button><button type="button" data-v="10000">10,000</button><button type="button" data-v="12000">12,000</button><button type="button" data-v="15000">15,000</button><button type="button" data-v="20000">20,000</button><button type="button" data-v="30000">30,000</button></div>
+    <div class="ns-grid2">
+      <div class="field"><label for="bn-p">Tax credit points</label><input id="bn-p" type="text" inputmode="decimal" value="2.25" dir="ltr">
+        <div class="ns-chips" id="bn-pts" role="group" aria-label="Common tax credit points"><button type="button" data-v="2.25">Man: 2.25</button><button type="button" data-v="2.75">Woman: 2.75</button></div></div>
+      <div class="field"><label for="bn-pen">Pension, employee's share (%)</label><input id="bn-pen" type="text" inputmode="decimal" value="6" dir="ltr"></div>
+    </div>
+    <div class="field"><label for="bn-ks">Keren hishtalmut (study fund), employee's share (%)</label><input id="bn-ks" type="text" inputmode="decimal" value="0" dir="ltr" aria-describedby="bn-ks-h"><small id="bn-ks-h">No study fund? Leave it at 0. The usual rate is 2.5%.</small></div>
+    <div id="bn-out" hidden aria-live="polite">
+      <div class="ns-res"><span>Your net salary is about:</span><br><b class="ns-big" id="bn-net"></b><br><span id="bn-pct"></span><br><span id="bn-savel"></span></div>
+      <table class="ns-tbl"><thead><tr><th>Where the money goes</th><th>Per month</th></tr></thead><tbody>
+        <tr><th colspan="2">Taxes and National Insurance</th></tr>
+        <tr><td>Income tax</td><td id="bn-t"></td></tr>
+        <tr><td>Bituach Leumi (National Insurance)</td><td id="bn-bl"></td></tr>
+        <tr><td>Health tax</td><td id="bn-he"></td></tr>
+        <tr><td><b>Total taxes and National Insurance</b></td><td><b id="bn-taxs"></b></td></tr>
+        <tr><th colspan="2">Savings in your name (not an expense)</th></tr>
+        <tr><td>Pension</td><td id="bn-penv"></td></tr>
+        <tr><td>Study fund</td><td id="bn-ksv"></td></tr>
+        <tr><td><b>Deducted from your pay into savings</b></td><td><b id="bn-saves"></b></td></tr>
+        <tr><td>Your employer adds to pension and severance (6.5% + 6%)</td><td id="bn-emp"></td></tr>
+        <tr><td><b>Total in your name</b></td><td><b id="bn-all"></b></td></tr>
+        <tr><th colspan="2">Bottom line</th></tr>
+        <tr><td><b>Net per year</b></td><td id="bn-year"></td></tr>
+      </tbody></table>
+      <p>The employer's share comes on top of your gross salary, and it is calculated here at the minimum rates: in practice it depends on the insured salary and your employment agreement. Part of the pension money goes to management fees and insurance.</p>
+    </div>
+  </div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kesef/bruto-neto/en/">💼 Gross to net</a> · <a href="/kesef/shaot-avoda/">⏱️ Work hours (Hebrew)</a> · <a href="/kesef/gil/">🎂 Age calculator (Hebrew)</a> · <a href="/kesef/tlush/en/">🧾 Payslip check</a> · <a href="/kesef/tlush/ru/" lang="ru">🇷🇺 Тлуш на русском</a> · <a href="/kesef/achuzim/en/">％ Percentages</a> · <a href="/kesef/taktziv/">Budget (Hebrew)</a> · <a href="/mapa/">Site map (Hebrew)</a></nav>
+  <p class="disclaimer">An estimate only, for a salaried employee with one job. The exact amount is on your payslip. This is not tax advice.</p>
+  <p class="disclaimer">Updated for 2026. We will update the 2027 figures once they are officially published.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Israel salary calculator, gross to net:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Gross to net calculator: free Android app (in Hebrew)</h2>
+  <div class="ap-card ap-one" style="--ap:#0f766e">
+    <img src="/assets/apps/icon-brutoneto-96.webp" srcset="/assets/apps/icon-brutoneto-96.webp 1x, /assets/apps/icon-brutoneto-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Gross to net calculator app icon">
+    <p>Net salary, compound interest, loan and pension. Estimates only. The app is in Hebrew.</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.brutoneto&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dbrutoneto_app" target="_blank" rel="noopener" data-app-dl="brutoneto" data-mv="app_brutoneto_tool" aria-label="Get the gross to net calculator on Google Play"><span aria-hidden="true">▶</span> Get it on Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Israel salary calculator: how gross pay becomes net</h2>
+  <p>Gross salary is the pay you agreed on, before any deductions. Net salary is what actually reaches your bank account. On the way from gross to net there are four main deductions: income tax, Bituach Leumi (National Insurance), health tax and your own pension contribution. The calculator above does the whole calculation with the 2026 figures and shows every deduction on its own line, so you can see where each shekel went.</p>
+  <h3>What is the difference between gross and net?</h3>
+  <p>Gross is the number written in your employment contract and at the top of your payslip. Net is what is left after the compulsory deductions. The higher the salary, the larger the share that is deducted: at minimum wage you keep about 90 percent of your gross pay, and on a salary of ₪20,000 about 73 percent.</p>
+  <h3>Israel income tax calculator: tax brackets 2026</h3>
+  <p>Income tax is calculated in brackets: each slice of your salary is taxed at a different rate. Your whole salary is not taxed at the highest rate you reach, only the slice that falls into that bracket.</p>
+  <table class="ns-tbl"><thead><tr><th>Slice of monthly salary</th><th>Tax rate</th></tr></thead><tbody>
+  <tr><td>Up to ₪7,010</td><td>10%</td></tr><tr><td>₪7,011 to ₪10,060</td><td>14%</td></tr><tr><td>₪10,061 to ₪19,000</td><td>20%</td></tr>
+  <tr><td>₪19,001 to ₪25,100</td><td>31%</td></tr><tr><td>₪25,101 to ₪46,690</td><td>35%</td></tr><tr><td>₪46,691 to ₪60,130</td><td>47%</td></tr><tr><td>Over ₪60,130</td><td>50%</td></tr></tbody></table>
+  <h3>Tax credit points</h3>
+  <p>A tax credit point is a reduction in your tax. In 2026 each point is worth ₪242 a month, and it comes straight off the tax worked out above. An Israeli resident gets 2.25 points, and a woman gets an extra half point, making 2.75. There are additional points for parents, discharged soldiers, new immigrants, degree holders and others. You can see your own number on your payslip, and that is the number to enter in the calculator.</p>
+  <h3>Bituach Leumi and health tax</h3>
+  <p>According to the National Insurance Institute, on salary up to ₪7,703 a month the employee pays a reduced rate: 1.04 percent National Insurance and 3.23 percent health tax. On the part above ₪7,703 and up to ₪51,910 the full rate applies: 7 percent National Insurance and 5.17 percent health tax. Nothing is paid on salary above the ceiling.</p>
+  <h3>Pension and keren hishtalmut (study fund)</h3>
+  <p>Pension contributions are compulsory, and the employee's share is at least 6 percent of salary. This money comes out of your net pay, but it stays yours, as savings. The contribution also earns a 35 percent tax credit, up to a ceiling, and the calculator takes it into account. A study fund is not compulsory, and those who have one usually contribute 2.5 percent.</p>
+  <p>Want to see <a href="/kesef/ribit-dribit/">how a monthly deposit grows over the years (Hebrew)</a>? In the compound interest calculator you can enter the amount, management fees and an assumed return.</p>
+  <h3>Example: net salary from ₪12,000 gross</h3>
+  <p>A man with 2.25 tax credit points and a 6 percent pension contribution: income tax about ₪734, National Insurance about ₪381, health tax about ₪471 and pension ₪720. About ₪9,694 net is left. Tap the “12,000” button above to see the full calculation.</p>
+  <h3>Why is the result different from my payslip?</h3>
+  <p>The calculator gives an estimate for an employee with one job. A real payslip has more things that affect the result: the taxable value of a car or meals, overtime, sick days, contributions to disability insurance, special tax credit points, tax coordination for people with two jobs, and tax benefits for residents of certain towns. So the exact amount is always the one on your payslip.</p>
+  <h3>Minimum wage 2026</h3>
+  <p>From 1 April 2026 the minimum wage is ₪6,443.85 a month for a full-time job, and ₪35.40 an hour. At this level you pay almost no income tax, thanks to the tax credit points.</p>
+  <h3>How to raise your net pay</h3>
+  <p>Check that you receive all the tax credit points you are entitled to: for children, for a degree, for military or national service and for living in an eligible town. If you worked only part of the year or changed jobs, you can apply for a tax refund. And if you work in two places you need to arrange tax coordination, otherwise tax is deducted at the maximum rate from the second job.</p>
+  <h3>More salary and money tools</h3>
+  <p>Got a payslip and want to make sure it is in order? There is a <a href="/kesef/tlush/en/">payslip checker</a>. Self-employed? There is a <a href="/kesef/mas-atzmai/">self-employed tax calculator (Hebrew)</a>. Paid by the hour? There is a <a href="/kesef/shaot-avoda/">work hours calculator (Hebrew)</a>. And for managing money at home: <a href="/kesef/taktziv/">family budget (Hebrew)</a>, <a href="/kesef/halvaa/">mortgage and loan calculator (Hebrew)</a>, <a href="/kesef/achuzim/en/">percentage calculator</a> and the rest of the tools in <a href="/kesef/">My Money (Hebrew)</a>.</p>
+  <h3>Free, no sign-up and no ads</h3>
+  <p>The calculator is free and unlimited, with no sign-up and no ads. Everything is calculated in your browser, and no number is sent to any server. It is part of a charitable project of free tools.</p>
+  <p>For Russian speakers: <a href="/kesef/tlush/ru/" hreflang="ru" lang="ru">тлуш маскорет на русском</a> – a sample payslip, a calculator and a glossary of payslip lines.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is the pension money lost?</summary><p>No. These are savings in your name, which is great news: at least 6% of your insured salary is taken from your pay, and your employer adds at least 6.5% of its own to pension benefits and 6% to severance. The money is meant for retirement, part of it goes to management fees and insurance (disability and survivors), and withdrawing it before retirement usually means paying tax. A keren hishtalmut (study fund), if your employer contributes to one, is also in your name: usually you can withdraw it tax-free after 6 years, or after 3 years for studies or at retirement age, on contributions up to the ceiling.</p></details>
+  <details><summary>How do I calculate net salary from gross salary in Israel?</summary><p>Take the gross salary and subtract income tax (after tax credit points), Bituach Leumi, health tax and your pension contribution. The calculator does this for you and shows every line.</p></details>
+  <details><summary>How much net is ₪10,000 gross?</summary><p>For a man with 2.25 tax credit points and a 6 percent pension contribution, about ₪8,426. For a woman with 2.75 points, about ₪8,547. This is an estimate.</p></details>
+  <details><summary>How much is a tax credit point worth in 2026?</summary><p>₪242 a month, which is ₪2,904 a year.</p></details>
+  <details><summary>How much National Insurance does an employee pay?</summary><p>Up to ₪7,703 a month: 4.27 percent including health tax. Above that and up to ₪51,910: 12.17 percent.</p></details>
+  <details><summary>Is the calculator accurate?</summary><p>It gives a good estimate for an employee with one job. The exact amount is on your payslip, because it includes personal details the calculator does not know.</p></details>
+  <details><summary>Is the calculator suitable for the self-employed?</summary><p>No. The self-employed pay different National Insurance rates and have deductible expenses. The calculator is meant for salaried employees.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free and unlimited, with no sign-up and no ads, and your numbers are not sent anywhere.</p></details>
+  <details><summary>How much tax do you pay in Israel?</summary><p>It depends on your salary and tax credit points. On ₪12,000 gross, a man with 2.25 points and a 6 percent pension contribution pays about ₪734 income tax, ₪381 National Insurance and ₪471 health tax. This is an estimate.</p></details>
+  <details><summary>What are the income tax brackets in Israel for 2026?</summary><p>On monthly salary: 10% up to ₪7,010, then 14% up to ₪10,060, 20% up to ₪19,000, 31% up to ₪25,100, 35% up to ₪46,690, 47% up to ₪60,130 and 50% above that. Each rate applies only to the slice in its bracket.</p></details>
+  <details><summary>Does Israel have income tax?</summary><p>Yes. Salaried employees pay income tax in brackets, reduced by tax credit points, plus Bituach Leumi (National Insurance) and health tax.</p></details>
+  <details><summary>What is the tax rate in Israel on salary?</summary><p>Income tax rates on salary run from 10% to 50% by bracket. National Insurance and health tax together are 4.27% up to ₪7,703 a month and 12.17% from there up to ₪51,910.</p></details>
+</section>
+<!--/seo-txt-->
