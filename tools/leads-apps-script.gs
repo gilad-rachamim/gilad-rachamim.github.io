@@ -396,10 +396,13 @@ function mailedRecently_(data, email, src, token) {
 }
 
 // ---------- סדרת מיילים (טריגר יומי 08:00 + השלמה ב-20:00) ----------
+var SERIES_HOLD_DAY = '2026-12-13';
 function dailyNurture(dryRun) {
   dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
   if (!dryRun && isShabbatOrHoliday(new Date())) return;
   if (dryRun) return dailyNurtureRun_(true);
+  // 13.12.2026 בלבד: ביום פתיחת המאגר ריצת הסדרות לא יוצאת, כדי שלא תאכל את מכסת השליחה של מייל הפתיחה. ממחר פועלת כרגיל
+  if (today_() === SERIES_HOLD_DAY) { log('dailyNurture: מושהה היום (' + SERIES_HOLD_DAY + ')'); return; }
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) { log('dailyNurture: ריצה אחרת פעילה, יוצא'); return; }
   var t0 = Date.now(), res = [], err0 = '';
