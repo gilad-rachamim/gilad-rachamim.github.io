@@ -44,6 +44,7 @@ function doPost(e) {
     // הסרה בלחיצה אחת (RFC 8058): תוכנת המייל שולחת POST לקישור ההסרה
     if (p.u && p['List-Unsubscribe'] === 'One-Click') { unsubscribe_(p.u); return txt('ok'); }
     if (p._honey) return txt('ok');                       // בוט
+    if (isBlocked_(p)) return txt('ok');                // כתובת או טלפון בלשונית "חסומים": בלי שורה, בלי מייל, בלי התראה
     if (p._bk) return txt(bakashaMail(p));                // בקשות כלים: מייל אישור / "הכלי מוכן"
     if (clean(p['מקור']) === KESHER_MAIL_SRC) return txt(kesherMail_(p));   // "קשר לחיים": מתנה על 3 ומייל חד-פעמי, לפי nonce מהשרת
     if (clean(p['מקור']) === KESHER_SRC) return txt(kesherJoin_(p));   // הצטרפות ל"קשר לחיים" מדף המתנה: המתנה השנייה במייל
@@ -396,10 +397,13 @@ function mailedRecently_(data, email, src, token) {
 }
 
 // ---------- סדרת מיילים (טריגר יומי 08:00 + השלמה ב-20:00) ----------
+var SERIES_HOLD_DAY = '2026-12-13';
 function dailyNurture(dryRun) {
   dryRun = dryRun === true;                               // טריגר זמן מעביר אובייקט אירוע
   if (!dryRun && isShabbatOrHoliday(new Date())) return;
   if (dryRun) return dailyNurtureRun_(true);
+  // 13.12.2026 בלבד: ביום פתיחת המאגר ריצת הסדרות לא יוצאת, כדי שלא תאכל את מכסת השליחה של מייל הפתיחה. ממחר פועלת כרגיל
+  if (today_() === SERIES_HOLD_DAY) { log('dailyNurture: מושהה היום (' + SERIES_HOLD_DAY + ')'); return; }
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) { log('dailyNurture: ריצה אחרת פעילה, יוצא'); return; }
   var t0 = Date.now(), res = [], err0 = '';
@@ -451,6 +455,7 @@ function dailyNurtureRun_(dryRun) {
     SERIES_RUN = true;
     SERIES_START = Date.now();
     startBudget_();
+    try { sesSync_(); } catch (eS) { log('sesSync: ' + eS); }
     try { queueMissed_(); } catch (eQ) { log('queueMissed: ' + eQ); }
   }
   // ערכת הפרשה (ימי חמישי) ראשונה, כדי ששום סדרה לא תגמור לפניה את המכסה
@@ -1965,11 +1970,12 @@ var SERIES_DAY = '';      // series-sent:<תאריך> – כמה יצאו היו
 var SERIES_SENT = 0;
 function startBudget_() {
   SERIES_DAY = ''; SERIES_SENT = 0;
-  if (!useGmailApi_()) { SERIES_LEFT = seriesCap_(); return; }
+  SES_LEFT = sesOn_() ? Math.max(0, sesCap_() - sesSentToday_()) : 0;
+  if (!useGmailApi_()) { SERIES_LEFT = seriesCap_() + SES_LEFT; return; }
   var p = PropertiesService.getScriptProperties();
   SERIES_DAY = 'series-sent:' + today_();
   SERIES_SENT = Number(p.getProperty(SERIES_DAY) || 0);
-  SERIES_LEFT = Math.max(0, apiCap_() - SERIES_SENT);
+  SERIES_LEFT = Math.max(0, apiCap_() - (SERIES_SENT - sesSentToday_())) + SES_LEFT;   // שליחות SES לא אוכלות את מכסת Gmail
 }
 // כתיבת "מייל הבא" רק כשהערך באמת השתנה (תאריכים לפי getTime, ריק מול ריק)
 function sameNext_(cur, nv) {
@@ -1992,7 +1998,7 @@ var STOP_BY_TIME = false;   // takeSeries_ הדליק: השליחה נעצרה �
 function elapsed_() { return SERIES_START ? Date.now() - SERIES_START : 0; }
 function takeSeries_() {
   if (SERIES_START && elapsed_() > SEND_STOP_MS) { STOP_BY_TIME = true; return false; }
-  if (SERIES_LEFT <= 0 || (!useGmailApi_() && !useSender_() && MailApp.getRemainingDailyQuota() <= 5)) return false;
+  if (SERIES_LEFT <= 0 || (!useGmailApi_() && !useSender_() && !useSes_() && MailApp.getRemainingDailyQuota() <= 5)) return false;
   SERIES_LEFT--;
   if (SERIES_DAY && useGmailApi_()) PropertiesService.getScriptProperties().setProperty(SERIES_DAY, String(++SERIES_SENT));
   return true;
@@ -2020,6 +2026,130 @@ function senderSend_(m) {
   try { j = JSON.parse(body); } catch (e) {}
   if (code < 200 || code > 299 || (j && j.success === false)) throw new Error('Sender ' + code + ' ' + body.slice(0, 200));
   return body;
+}
+// ---------- שליחת הסדרות דרך Amazon SES (כבוי עד SES_ON=1) ----------
+// Script properties (רק שם, לא בקוד): SES_KEY_ID · SES_SECRET · SES_ON = 1 להדלקה.
+// הרשאות המפתח: ses:SendEmail, ses:SendRawEmail, ses:ListSuppressedDestinations בלבד.
+// ה-SES לוקח את המכה הראשונה של כל יום לפי לוח החימום; מה שמעבר לזה ממשיך ב-Gmail כרגיל.
+// חזרות ותלונות: SES שומר אותן ברשימת החסימה של החשבון, וכל ריצה יומית מושכת אותן ל'חסומים' ולגיליון (sesSync_).
+var SES_HOST = 'email.eu-central-1.amazonaws.com';
+var SES_REGION = 'eu-central-1';
+var SES_FROM = 'gilad@mail.hakelim.com';
+var SES_RAMP = [50, 50, 50, 100, 125, 150, 300, 300, 300, 600, 600, 600, 1000, 1500];   // לפי יום שליחה, לא לפי תאריך
+var SES_FAILED = false;
+var SES_LEFT = 0;
+var SES_PAUSE_BOUNCE = 0.02, SES_PAUSE_COMPLAINT = 0.001;
+function sesKeys_() {
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty('SES_KEY_ID'), secret = p.getProperty('SES_SECRET');
+  return id && secret ? { id: id, secret: secret } : null;
+}
+function sesOn_() {
+  var p = PropertiesService.getScriptProperties();
+  return p.getProperty('SES_ON') === '1' && !p.getProperty('SES_PAUSED') && !!sesKeys_();
+}
+function sesCap_() {
+  var p = PropertiesService.getScriptProperties(), days = Number(p.getProperty('ses-days') || 0);
+  if (p.getProperty('ses-last') === today_()) days--;
+  return SES_RAMP[Math.max(0, Math.min(days, SES_RAMP.length - 1))];
+}
+function sesSentToday_() { return Number(PropertiesService.getScriptProperties().getProperty('ses-sent:' + today_()) || 0); }
+function sesCount_() {
+  var p = PropertiesService.getScriptProperties(), d = today_();
+  if (p.getProperty('ses-last') !== d) {
+    p.setProperty('ses-days', String(Number(p.getProperty('ses-days') || 0) + 1));
+    p.setProperty('ses-last', d);
+  }
+  p.setProperty('ses-sent:' + d, String(sesSentToday_() + 1));
+}
+function useSes_() { return SERIES_RUN && !SES_FAILED && SES_LEFT > 0 && sesOn_(); }
+// ---------- חתימת AWS (SigV4) ----------
+function sesBytes_(s) { return Utilities.newBlob(s).getBytes(); }
+function sesHex_(bytes) { return bytes.map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join(''); }
+function sesSha_(s) { return sesHex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)); }
+function sesUri_(s) { return encodeURIComponent(s).replace(/[!'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); }); }
+// r: {method, path, query (כבר ממוין ומקודד), headers (שמות באותיות קטנות), payload, region, service, amzDate}
+function sigV4_(r, keys) {
+  var names = Object.keys(r.headers).sort(), day = r.amzDate.slice(0, 8), scope = day + '/' + r.region + '/' + r.service + '/aws4_request';
+  var canonical = [r.method, r.path, r.query, names.map(function (n) { return n + ':' + String(r.headers[n]).trim() + '\n'; }).join(''), names.join(';'), sesSha_(r.payload)].join('\n');
+  var toSign = ['AWS4-HMAC-SHA256', r.amzDate, scope, sesSha_(canonical)].join('\n');
+  var key = sesBytes_('AWS4' + keys.secret);
+  [day, r.region, r.service, 'aws4_request'].forEach(function (x) { key = Utilities.computeHmacSha256Signature(sesBytes_(x), key); });
+  return 'AWS4-HMAC-SHA256 Credential=' + keys.id + '/' + scope + ', SignedHeaders=' + names.join(';') +
+    ', Signature=' + sesHex_(Utilities.computeHmacSha256Signature(sesBytes_(toSign), key));
+}
+function sesFetch_(method, path, query, payload) {
+  var keys = sesKeys_(), amzDate = Utilities.formatDate(new Date(), 'UTC', "yyyyMMdd'T'HHmmss'Z'");
+  var auth = sigV4_({ method: method, path: path, query: query, headers: { host: SES_HOST, 'x-amz-date': amzDate }, payload: payload, region: SES_REGION, service: 'ses', amzDate: amzDate }, keys);
+  var o = { method: method.toLowerCase(), muteHttpExceptions: true, headers: { 'X-Amz-Date': amzDate, Authorization: auth } };
+  if (payload) { o.payload = payload; o.contentType = 'application/json'; }
+  return UrlFetchApp.fetch('https://' + SES_HOST + path + (query ? '?' + query : ''), o);
+}
+// שגיאה מ-SES עם קוד (המייל בוודאות לא יצא). תקלת רשת / timeout נזרקת בלי קוד: ייתכן שיצא, ולכן לא שולחים שוב דרך Gmail
+function sesSend_(m) {
+  var mime = buildMime_(m, SES_FROM);
+  var r = sesFetch_('POST', '/v2/email/outbound-emails', '', JSON.stringify({
+    FromEmailAddress: SES_FROM, Destination: { ToAddresses: [oneLine_(m.to)] },
+    Content: { Raw: { Data: Utilities.base64Encode(mime, Utilities.Charset.UTF_8) } } }));
+  var code = r.getResponseCode();
+  if (code < 200 || code > 299) { var e = new Error('SES ' + code + ' ' + String(r.getContentText()).slice(0, 200)); e.sesCode = code; throw e; }
+}
+// ---------- חזרות ותלונות: מרשימת החסימה של SES אל 'חסומים' ----------
+function sesSuppressed_(sinceMs) {
+  var out = [], token = '';
+  for (var page = 0; page < 20; page++) {
+    var q = (token ? 'NextToken=' + sesUri_(token) + '&' : '') + 'PageSize=100&StartDate=' + sesUri_(new Date(sinceMs).toISOString());
+    var r = sesFetch_('GET', '/v2/email/suppression/addresses', q, '');
+    if (r.getResponseCode() !== 200) throw new Error('SES suppression ' + r.getResponseCode() + ' ' + String(r.getContentText()).slice(0, 200));
+    var j = JSON.parse(r.getContentText());
+    (j.SuppressedDestinationSummaries || []).forEach(function (x) { out.push({ email: String(x.EmailAddress).toLowerCase(), reason: x.Reason, at: Number(x.LastUpdateTime) * 1000 }); });
+    token = j.NextToken || '';
+    if (!token) break;
+  }
+  return out;
+}
+function sesSync_() {
+  if (!sesKeys_()) return 0;
+  var now = Date.now(), list = sesSuppressed_(now - 30 * 864e5);
+  if (!list.length) return 0;
+  var ss = SpreadsheetApp.getActive(), bl = sheet(ss, 'חסומים', ['כתובת או טלפון', 'סיבה', 'תאריך']);
+  var have = {}, hit = {};
+  bl.getDataRange().getValues().forEach(function (r) { have[String(r[0]).trim().toLowerCase()] = 1; });
+  list.forEach(function (x) {
+    hit[x.email] = 1;
+    if (!have[x.email]) { have[x.email] = 1; bl.appendRow([x.email, x.reason === 'COMPLAINT' ? 'תלונת ספאם (SES)' : 'כתובת שחזרה (SES)', new Date()]); }
+  });
+  var sh = sheet(ss, CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues(), n = 0;
+  for (var i = 1; i < data.length; i++) {
+    if (!hit[String(data[i][C['מייל']]).toLowerCase()] || data[i][C['הסכמה לדיוור']] === 'הוסר') continue;
+    sh.getRange(i + 1, C['הסכמה לדיוור'] + 1).setValue('הוסר');
+    sh.getRange(i + 1, C['מייל הבא'] + 1).setValue('');
+    n++;
+  }
+  try { CacheService.getScriptCache().remove('blocked'); } catch (e) {}
+  sesGuard_(list, now);
+  if (n) log('sesSync: ' + n + ' שורות סומנו הוסר');
+  return n;
+}
+// עצירה אוטומטית: מעל 2% חזרות או 0.1% תלונות בשלושת הימים האחרונים. ממשיכים רק אחרי מחיקת SES_PAUSED ביד
+function sesGuard_(list, now) {
+  var p = PropertiesService.getScriptProperties();
+  if (p.getProperty('SES_PAUSED')) return;
+  var sent = 0;
+  for (var d = 0; d < 3; d++) sent += Number(p.getProperty('ses-sent:' + Utilities.formatDate(new Date(now - d * 864e5), CFG.TZ, 'yyyy-MM-dd')) || 0);
+  if (sent < 50) return;
+  var recent = list.filter(function (x) { return x.at >= now - 3 * 864e5; });
+  var bounces = recent.filter(function (x) { return x.reason !== 'COMPLAINT'; }).length, complaints = recent.length - bounces;
+  if (bounces / sent <= SES_PAUSE_BOUNCE && complaints / sent <= SES_PAUSE_COMPLAINT) return;
+  var t = 'חזרות ' + bounces + ', תלונות ' + complaints + ' מתוך ' + sent + ' (3 ימים)';
+  p.setProperty('SES_PAUSED', today_() + ' ' + t);
+  log('SES נעצר: ' + t);
+  try { ownerMail_({ subject: 'השליחה מאמזון נעצרה', body: t + '\n\nהמיילים ממשיכים דרך Gmail. לחידוש: למחוק את SES_PAUSED ב-Script properties.' }); } catch (e) {}
+}
+// בדיקה מהעורך: מייל אחד מ-SES לבעל האתר בלבד. לא נוגע בגיליון ולא נספר בחימום
+function testSes() {
+  var html = wrapHtml(mailBody('E1').replace(/\{שם\}/g, 'גילעד'), unsubLink('test'));
+  sesSend_({ to: CFG.OWNER_EMAIL, subject: '[בדיקת SES] ' + SUBJECTS['E1'], htmlBody: html, body: toText(html), name: CFG.OWNER_NAME });
+  return 'testSes: נשלח';
 }
 // ---------- שליחת הסדרות וההשלמות דרך Gmail API (30.11.2026) ----------
 // לא נספר במכסת MailApp (100 ביום). דורש את השירות Gmail API בפרויקט. כיבוי: Script property GMAIL_API_ON = 0
@@ -2053,9 +2183,9 @@ function mimePart_(type, content) {
   return ['Content-Type: ' + type + '; charset=UTF-8', 'Content-Transfer-Encoding: base64', '',
     Utilities.base64Encode(String(content || ''), Utilities.Charset.UTF_8).replace(/.{76}/g, '$&\r\n')].join('\r\n');
 }
-function buildMime_(m) {
+function buildMime_(m, from) {
   var b = 'kelim-' + Utilities.getUuid(), unsub = String(m.htmlBody).match(/href="(https:[^"]+\?u=[^"]+)"/);
-  var head = ['From: ' + mimeWord_(m.name || CFG.OWNER_NAME) + '\r\n <' + CFG.OWNER_EMAIL + '>', 'To: ' + oneLine_(m.to),
+  var head = ['From: ' + mimeWord_(m.name || CFG.OWNER_NAME) + '\r\n <' + (from || CFG.OWNER_EMAIL) + '>', 'To: ' + oneLine_(m.to),
     'Reply-To: ' + oneLine_(m.replyTo || CFG.OWNER_EMAIL), 'Subject: ' + mimeWord_(m.subject), 'MIME-Version: 1.0'];
   if (unsub) head.push('List-Unsubscribe:\r\n <' + unsub[1] + '>', 'List-Unsubscribe-Post: List-Unsubscribe=One-Click');
   if (m.inReplyTo) head.push('In-Reply-To: ' + m.inReplyTo, 'References: ' + (m.references || m.inReplyTo));
@@ -2117,6 +2247,14 @@ function deliver_(m) {
 }
 function sendOut_(m) {
   if (NOW_API) { gmailApiSend_(m); return; }               // מייל מיידי: לא נספר בימי החימום של הסדרות
+  if (useSes_() && !m.threadId) {                          // תשובה בתוך שרשור נשארת ב-Gmail
+    try { sesSend_(m); SES_LEFT--; sesCount_(); return; }
+    catch (eS) {
+      if (!eS.sesCode || eS.sesCode === 400) { SES_LEFT--; throw eS; }   // אולי יצא, או כתובת פסולה: רק השורה הזו
+      SES_FAILED = true;
+      log('SES נכשל, ממשיכים דרך Gmail: ' + eS);
+    }
+  }
   if (useGmailApi_()) {
     try { gmailApiPaced_(m); countApiDay_(); return; }
     catch (eG) {
@@ -2517,6 +2655,30 @@ function encodeRfc2047(s) { return '=?UTF-8?B?' + Utilities.base64Encode(s, Util
 function log(msg) {
   try { sheet(SpreadsheetApp.getActive(), CFG.SHEET_LOG, ['תאריך', 'הודעה']).appendRow([new Date(), msg]); } catch (e) {}
 }
+// חסימה מהרשמה (13.12.2026): לשונית "חסומים" בגיליון, עמודה A – מייל או טלפון בשורה. שום פרט אישי לא בקוד
+function blockKey_(v) {
+  var s = String(v || '').replace(/[‎‏‪-‮⁦-⁩]/g, '').trim().toLowerCase();
+  if (/^[^\s@]+@[^\s@]+$/.test(s)) {
+    var at = s.lastIndexOf('@'), user = s.slice(0, at).split('+')[0], host = s.slice(at + 1);
+    if (host === 'gmail.com' || host === 'googlemail.com') { user = user.replace(/\./g, ''); host = 'gmail.com'; }
+    return user + '@' + host;
+  }
+  var digits = s.replace(/\D/g, '');
+  return /^[\d\s+().-]+$/.test(s) && digits.length >= 9 ? digits.slice(-9) : '';
+}
+function isBlocked_(p) {
+  try {
+    var cache = CacheService.getScriptCache(), raw = cache.get('blocked');
+    if (raw === null) {
+      var sh = SpreadsheetApp.getActive().getSheetByName('חסומים');
+      raw = JSON.stringify(sh ? sh.getDataRange().getValues().map(function (r) { return blockKey_(r[0]); }).filter(String) : []);
+      cache.put('blocked', raw, 300);
+    }
+    var list = JSON.parse(raw);
+    return list.length > 0 && Object.keys(p).some(function (k) { var key = blockKey_(p[k]); return key !== '' && list.indexOf(key) > -1; });
+  } catch (e) { return false; }   // תקלה ברשימה לא מפילה הרשמות
+}
+
 function txt(s) { return ContentService.createTextOutput(s); }
 function page(h, p) {
   return HtmlService.createHtmlOutput('<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:Arial,sans-serif;background:#16130f;color:#f5ecda;padding:3rem 1.5rem;text-align:center"><h1 style="color:#c9a55c">' + h + '</h1><p style="font-size:1.1rem">' + p + '</p></body></html>');

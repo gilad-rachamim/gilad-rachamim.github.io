@@ -318,9 +318,10 @@
      startAbs = יום תחילת הראייה (יום 1). minDays = ימי ההמתנה כולל יום הראייה (4 ספרדים, 5 אשכנז).
      hefsek = start + minDays − 1; נקיים = hef+1..hef+7; טבילה בליל hef+8, אחרי צאת הכוכבים.
      יום הכיפורים / תשעה באב – נדחית ללילה הבא (ו). */
-  function holidayKinds(abs) {
+  // il=false: לוח חוץ לארץ (יום טוב שני) – רק הדף בצרפתית מעביר; ברירת המחדל ארץ ישראל.
+  function holidayKinds(abs, il) {
     var out = [];
-    (H.HebrewCalendar.getHolidaysOnDate(new H.HDate(abs), true) || []).forEach(function (ev) {
+    (H.HebrewCalendar.getHolidaysOnDate(new H.HDate(abs), il !== false) || []).forEach(function (ev) {
       var d = ev.getDesc(), f = ev.getFlags();
       if (d === 'Yom Kippur') out.push('yom_kippur');
       else if (/^Tish'a B'Av/.test(d)) out.push('tisha_bav');
@@ -328,17 +329,17 @@
     });
     return out;
   }
-  function mikveh(startAbs, preset, hefsekAbs) {
+  function mikveh(startAbs, preset, hefsekAbs, il) {
     preset = preset || PRESETS.sephardi_ovadia;
     var minDays = preset.minDays || 5;
     var earliest = startAbs + minDays - 1;
     var hef = hefsekAbs != null ? Math.max(hefsekAbs, earliest) : earliest;
     var cleanFirst = hef + 1, cleanLast = hef + 7, tev = hef + 8, original = null;
     var alerts = [];
-    if (holidayKinds(hef).indexOf('yom_tov') >= 0) alerts.push('hefsek_yom_tov');
+    if (holidayKinds(hef, il).indexOf('yom_tov') >= 0) alerts.push('hefsek_yom_tov');
     if (new H.HDate(hef).getDay() === 6) alerts.push('hefsek_shabbat');
     for (var k = 0; k < 3; k++) {
-      var hk = holidayKinds(tev);
+      var hk = holidayKinds(tev, il);
       if (hk.indexOf('yom_kippur') >= 0 || hk.indexOf('tisha_bav') >= 0) {
         if (original == null) original = { day: describe(tev, 'night'), why: hk.indexOf('yom_kippur') >= 0 ? 'yom_kippur' : 'tisha_bav' };
         tev++;
@@ -348,7 +349,7 @@
     var dow = new H.HDate(tev).getDay();
     if (dow === 6) alerts.push('leil_shabbat');
     if (dow === 0) alerts.push('motzei_shabbat');
-    if (holidayKinds(tev).indexOf('yom_tov') >= 0) alerts.push('yom_tov');
+    if (holidayKinds(tev, il).indexOf('yom_tov') >= 0) alerts.push('yom_tov');
     return {
       minDays: minDays,
       earliestHefsek: describe(earliest, 'day'),
