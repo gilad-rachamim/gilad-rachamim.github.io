@@ -63,7 +63,8 @@
     "/bait/shabat/",
     "/kodesh/havdala/",
     "/kodesh/kiddush/",
-    "/kodesh/omer/"
+    "/kodesh/omer/",
+    "/kodesh/seder-tu-bishvat/"
    ]
   },
   {
@@ -231,6 +232,14 @@
     "/kodesh/chayal/",
     "/kodesh/hodaot/",
     "/kodesh/tziyud/"
+   ]
+  },
+  {
+   "id": "rechev",
+   "n": "רכב",
+   "e": "🚗",
+   "prefix": [
+    "/kelim/rechev/"
    ]
   },
   {

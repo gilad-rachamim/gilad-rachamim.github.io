@@ -48,6 +48,8 @@ def og_versioned(img):
 # דף בלי "site" = אתר המוהל, בדיוק כמו קודם.
 LAYOUT_KELIM = (ROOT / "src" / "layout-kelim.html").read_text(encoding="utf-8")
 LAYOUT_MATANA = (ROOT / "src" / "layout-matana.html").read_text(encoding="utf-8")
+# 13.12.2026: דף "neutral" (חלוקת לימוד) – מסגרת בלי שם, בלי תפריטים ובלי קידומים; לוחות שנפתחים בו שייכים למי שפתח
+LAYOUT_NEUTRAL = (ROOT / "src" / "layout-neutral.html").read_text(encoding="utf-8")
 SITES = {
     "kelim": {
         "name": "הכלים של גילעד רחמים", "brand": "מיזם הכלים של גילעד רחמים", "short": "הכלים", "home": "/kelim/", "theme": "#ffffff",
@@ -730,6 +732,7 @@ def seo_ld(p, url):
     if not meta or p.rstrip("/").rsplit("/", 1)[1] in SEO_SKIP:
         return ""
     site = SITES[meta["site"]]
+    author = {"@type": "Organization", "name": "hakelim.com", "url": BASE + "/kelim/"} if meta.get("neutral") else SEO_AUTHOR
     desc = meta["description"].replace('"', "״")
     if seo_is_hub(p):
         d = {"@context": "https://schema.org", "@type": "CollectionPage", "name": meta["_name"], "description": desc,
@@ -745,7 +748,7 @@ def seo_ld(p, url):
              "url": url, "inLanguage": meta.get("lang", "he"), "applicationCategory": cat, "operatingSystem": "Any",
              "browserRequirements": LANG_UI.get(meta.get("lang"), {}).get("browser", "דפדפן רגיל בטלפון או במחשב, בלי התקנה."),
              "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"},
-             "author": SEO_AUTHOR, "publisher": SEO_AUTHOR,
+             "author": author, "publisher": author,
              "isPartOf": {"@type": "WebSite", "name": site["name"], "url": BASE + site["home"]}}
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
 
@@ -1802,7 +1805,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     root = (site["name"], site["home"]) if site else ("עמוד המוהל", "/mohel/")
     if meta.get("lang"):  # דף בשפה אחרת: שם השורש בפירורי הלחם בשפת הדף, והקישור למרכז באותה שפה
         root = (meta.get("crumb_root") or i18n.T[meta["lang"]]["gen"]["brand"], I18N.home(url_path, meta["lang"]))
-    html = LAYOUT_MATANA if meta.get("bare") else (LAYOUT_KELIM if site else LAYOUT)
+    html = LAYOUT_NEUTRAL if meta.get("neutral") else LAYOUT_MATANA if meta.get("bare") else (LAYOUT_KELIM if site else LAYOUT)
     # סקריפט קטן שמשנה את ראש הדף נכתב בתוך הדף, כדי שלא יגיע באיחור וידחוף את התוכן
     content = re.sub(r"<!--inline-js:([\w.-]+)-->", lambda m: "<script>" + (ROOT / "assets" / m[1]).read_text(encoding="utf-8") + "</script>", content)
     # 5.12.2026: רכיב משותף <!--include:שם--> מתוך src/partials/שם.html (דף המכירה של הקורס בדפי התודה של /matana/)
@@ -1810,7 +1813,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         content = re.sub(r"<!--include:([\w-]+)-->", lambda m: (ROOT / "src" / "partials" / (m[1] + ".html")).read_text(encoding="utf-8"), content)
     content = eshkol.apply(url_path, content)  # אשכולות נושא: tools/eshkol.py
     content = autolink.apply(url_path, meta, content, ROOT, {x["u"] for x in catalog()[1] if x["sf"]})  # קישורים בתוך הטקסט: tools/autolink.py
-    content += "" if (meta.get("bare") or meta.get("guest")) else seo_related(url_path) + (tool_nav(url_path) if site else "")
+    content += "" if (meta.get("bare") or meta.get("guest") or meta.get("neutral")) else seo_related(url_path) + (tool_nav(url_path) if site else "")
     dv_blk, dv_ld = demo_block(meta, url) if site else ("", "")
     content = insert_demo(content, dv_blk)
     mdr_blk, mdr_ld, mdr_head = madrich_block(meta, url) if site else ("", "", "")
@@ -1819,7 +1822,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     content, watch_ld, watch_head = watch_block(content)
     content, yv_ld, yv_head = (video_block(meta, url, content, [MADRICHIM[meta["tool"]]["youtube"]] if mdr_blk else []) if site or "<!--video-->" in content
                                 else (content.replace("<!--video-->", ""), "", ""))
-    content += "" if meta.get("guest") else tik_line(url) + related_block(meta, url)
+    content += "" if (meta.get("guest") or meta.get("neutral")) else tik_line(url) + related_block(meta, url)
     og_own = "og/" + url_path.strip("/").replace("/", "-") + ".jpg"
     og_default = og_own + "?v=4" if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
     # דפי המתנה (29.11.2026): הקישור נשלח בווטסאפ, ולכן צריך תמונת שיתוף של מיזם הכלים (חוץ מדפי המוהל)

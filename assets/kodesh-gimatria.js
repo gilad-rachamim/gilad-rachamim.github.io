@@ -26,6 +26,8 @@
   // הדף באנגלית (/kodesh/gimatria/en/) מגדיר window.GM_L עם הטקסטים באנגלית ושמות הספרים. בלי GM_L הכול נשאר בעברית.
   var EN = IN_WORKER ? null : window.GM_L || null;
   if (EN) { NAMES = EN.names; LINK = EN.link; KEY = EN.key; DEF = EN.def; }
+  // דף בשפה נוספת (צרפתית): assets/gematria-en.js ממלא את GM_L.tx. בלי זה נשארים הטקסטים באנגלית.
+  var X = (EN && EN.tx) || {}, LOC = (EN && EN.locale) || 'en-US';
 
   // ערך של אות בשיטה: reg / big / small
   function val(ch, m) {
@@ -215,7 +217,7 @@
   var sent = {};
   function used(a) { if (sent[a]) return; sent[a] = 1; if (window.toolUsed) window.toolUsed(TOOL, { action: a }); }
   function b(s) { return '<bdi>' + s + '</bdi>'; }
-  function fmt(n) { return n.toLocaleString('en-US'); }
+  function fmt(n) { return n.toLocaleString(LOC); }
 
   var st = Object.assign({}, DEF, load() || {});
   if (!NAMES[st.m]) st.m = 'reg';
@@ -253,22 +255,22 @@
   }
 
   function listEn(where, n, cnt, k, all) {
-    var head = cnt
+    var head = X.head ? X.head(cnt ? fmt(cnt) : '', fmt(n), cnt > k ? fmt(k) : '') : cnt
       ? 'Found ' + fmt(cnt) + ' words and phrases with the gematria ' + fmt(n) + (cnt > k ? '. Showing ' + fmt(k) + ', shortest first:' : ':')
       : 'No word or phrase found with the gematria ' + fmt(n) + '.';
     var note = '';
-    if (tState === 'loading' || tState === 'idle') note = '<p class="gm-load">Loading more words and phrases from the whole Tanach…</p>';
-    else if (tState === 'fail') note = '<p class="gm-load">The Tanach text did not load (maybe no internet), so only the short word list is shown.</p>';
-    else if (cnt < PAGE) note = '<p class="gm-load">A small value like ' + fmt(n) + ' has few matches in the Tanach, so the list is short.</p>';
+    if (tState === 'loading' || tState === 'idle') note = '<p class="gm-load">' + (X.loading || 'Loading more words and phrases from the whole Tanach…') + '</p>';
+    else if (tState === 'fail') note = '<p class="gm-load">' + (X.fail || 'The Tanach text did not load (maybe no internet), so only the short word list is shown.') + '</p>';
+    else if (cnt < PAGE) note = '<p class="gm-load">' + (X.small ? X.small(fmt(n)) : 'A small value like ' + fmt(n) + ' has few matches in the Tanach, so the list is short.') + '</p>';
     return '<p class="gm-sh">' + head + '</p>' + (cnt ? '<div class="gm-chips" lang="he" dir="rtl">' + chips(all.slice(0, k)) + '</div>' : '') +
-      (cnt > k ? '<button type="button" class="gm-morebtn" data-more="' + where + '">Show ' + fmt(Math.min(PAGE, cnt - k)) + ' more</button>' : '') + note;
+      (cnt > k ? '<button type="button" class="gm-morebtn" data-more="' + where + '">' + (X.more ? X.more(fmt(Math.min(PAGE, cnt - k))) : 'Show ' + fmt(Math.min(PAGE, cnt - k)) + ' more') + '</button>' : '') + note;
   }
 
   function calc() {
     var m = st.m, p = parse(st.t), words = p.words;
     Array.prototype.forEach.call(segBtns, function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === m ? 'true' : 'false'); });
     var res = root.querySelector('.gm-res');
-    var sk = !p.skipped.length ? '' : EN
+    var sk = !p.skipped.length ? '' : X.skipped ? X.skipped(p.skipped.length, fmt(p.skipped.length)) : EN
       ? 'Skipped ' + fmt(p.skipped.length) + ' character' + (p.skipped.length === 1 ? '' : 's') + ' that ' + (p.skipped.length === 1 ? 'is' : 'are') + ' not Hebrew letters (English letters or digits). Hebrew gematria counts Hebrew letters only – use the Hebrew keyboard below the box.'
       : 'דילגנו על ' + b(fmt(p.skipped.length)) + ' ' + (p.skipped.length === 1 ? 'תו שאינו' : 'תווים שאינם') + ' אות עברית (אותיות לועזיות או ספרות).';
     $('gm-skip').innerHTML = sk;
@@ -276,7 +278,7 @@
     if (EN && EN.onText) EN.onText(st.t, p);
     if (!words.length) {
       res.classList.add('empty');
-      $('gm-b').textContent = EN ? (p.skipped.length ? 'No Hebrew letters here yet' : 'Type a Hebrew word, name or verse') : p.skipped.length ? 'אין כאן אותיות עבריות' : 'מקלידים מילה, שם או משפט';
+      $('gm-b').textContent = X.noHe ? (p.skipped.length ? X.noHe : X.empty) : EN ? (p.skipped.length ? 'No Hebrew letters here yet' : 'Type a Hebrew word, name or verse') : p.skipped.length ? 'אין כאן אותיות עבריות' : 'מקלידים מילה, שם או משפט';
       $('gm-h').textContent = '';
       $('gm-words').innerHTML = ''; $('gm-same').hidden = true;
       text = ''; setWa(); return;
@@ -285,13 +287,13 @@
     var tot = { reg: 0, big: 0, small: 0 }, letters = 0;
     words.forEach(function (w) { letters += w.length; for (var k in tot) tot[k] += wordVal(w, k); });
     var n = tot[m];
-    $('gm-l').textContent = EN ? 'Gematria (' + NAMES[m] + ')' : 'הגימטריה (' + NAMES[m] + ')';
+    $('gm-l').textContent = X.label ? X.label(NAMES[m]) : EN ? 'Gematria (' + NAMES[m] + ')' : 'הגימטריה (' + NAMES[m] + ')';
     $('gm-b').innerHTML = b(fmt(n));
     $('gm-h').textContent = hebNum(n);
     $('gm-reg').innerHTML = b(fmt(tot.reg));
     $('gm-big').innerHTML = b(fmt(tot.big));
     $('gm-small').innerHTML = b(fmt(tot.small));
-    $('gm-cnt').innerHTML = EN ? fmt(words.length) + ' word' + (words.length === 1 ? '' : 's') + ' · ' + fmt(letters) + ' letters'
+    $('gm-cnt').innerHTML = X.count ? X.count(words.length, fmt(words.length), fmt(letters)) : EN ? fmt(words.length) + ' word' + (words.length === 1 ? '' : 's') + ' · ' + fmt(letters) + ' letters'
       : b(fmt(words.length)) + ' ' + (words.length === 1 ? 'מילה' : 'מילים') + ' · ' + b(fmt(letters)) + ' אותיות';
 
     // פירוט לכל מילה ולכל אות
@@ -300,7 +302,7 @@
       for (var i = 0; i < w.length; i++) parts.push('<span class="gm-ch"><b>' + w[i] + '</b>' + (EN ? '<i>' + EN.lname[w[i]] + '</i>' : '') + b(fmt(val(w[i], m))) + '</span>');
       return '<li><div class="gm-wt"><span class="gm-w" lang="he">' + w + '</span><span class="gm-wv">' + b(fmt(wordVal(w, m))) + '</span></div><div class="gm-chs"' + (EN ? ' dir="rtl"' : '') + '>' + parts.join('') + '</div></li>';
     });
-    if (words.length > MAX_ROWS) rows.push('<li class="gm-more">' + (EN ? 'And ' + fmt(words.length - MAX_ROWS) + ' more words. The total above includes them all.' : 'ועוד ' + b(fmt(words.length - MAX_ROWS)) + ' מילים. הסכום למעלה כולל את כולן.') + '</li>');
+    if (words.length > MAX_ROWS) rows.push('<li class="gm-more">' + (X.andMore ? X.andMore(fmt(words.length - MAX_ROWS)) : EN ? 'And ' + fmt(words.length - MAX_ROWS) + ' more words. The total above includes them all.' : 'ועוד ' + b(fmt(words.length - MAX_ROWS)) + ' מילים. הסכום למעלה כולל את כולן.') + '</li>');
     $('gm-words').innerHTML = rows.join('');
 
     // מילים ורצפים עם אותו ערך
@@ -309,8 +311,8 @@
     if (html !== null) $('gm-same').innerHTML = html;
 
     var joined = words.join(' ');
-    text = joined + (EN ? '\nGematria (' : '\nגימטריה (') + NAMES[m] + '): ' + fmt(n) + (hebNum(n) ? ' (' + hebNum(n) + ')' : '') +
-      (m !== 'reg' ? (EN ? '\nStandard: ' : '\nמספר הכרחי: ') + fmt(tot.reg) : '') +
+    text = joined + (X.copyHead || (EN ? '\nGematria (' : '\nגימטריה (')) + NAMES[m] + (X.colon || '): ') + fmt(n) + (hebNum(n) ? ' (' + hebNum(n) + ')' : '') +
+      (m !== 'reg' ? (X.copyStd || (EN ? '\nStandard: ' : '\nמספר הכרחי: ')) + fmt(tot.reg) : '') +
       (words.length > 1 && words.length <= 12 ? '\n' + words.map(function (w) { return w + ' = ' + fmt(wordVal(w, m)); }).join('\n') : '');
     setWa();
   }
@@ -321,10 +323,10 @@
     var box = $('gm-nr');
     if (raw === '') { box.innerHTML = ''; return; }
     var n = /^\d+$/.test(raw) ? Number(raw) : NaN;
-    if (!(n > 0)) { box.innerHTML = '<p class="gm-none">' + (EN ? 'Type a whole number, for example 26.' : 'מקלידים מספר שלם, למשל 26.') + '</p>'; return; }
+    if (!(n > 0)) { box.innerHTML = '<p class="gm-none">' + (X.whole || (EN ? 'Type a whole number, for example 26.' : 'מקלידים מספר שלם, למשל 26.')) + '</p>'; return; }
     var h = hebNum(n), found = list('num', n, st.m);
     if (found === null) return;
-    box.innerHTML = (h ? '<p class="gm-none">' + b(fmt(n)) + (EN ? ' in Hebrew letters: ' : ' בכתיב עברי: ') + '<b class="gm-hn" lang="he">' + h + '</b></p>' : '') + found;
+    box.innerHTML = (h ? '<p class="gm-none">' + b(fmt(n)) + (X.inHeb || (EN ? ' in Hebrew letters: ' : ' בכתיב עברי: ')) + '<b class="gm-hn" lang="he">' + h + '</b></p>' : '') + found;
   }
 
   function fill() { inT.value = st.t; inN.value = st.n || ''; }
@@ -349,7 +351,7 @@
   $('gm-copy').addEventListener('click', function () {
     if (!text) return;
     used('copy');
-    if (window.kelimCopy) window.kelimCopy(text, $('gm-copy'), EN ? 'Copied ✓' : 'הועתק ✓');
+    if (window.kelimCopy) window.kelimCopy(text, $('gm-copy'), X.copied || (EN ? 'Copied ✓' : 'הועתק ✓'));
     else if (navigator.clipboard) navigator.clipboard.writeText(text);
   });
   $('gm-wa').addEventListener('click', function () { used('wa'); });
@@ -357,7 +359,7 @@
   $('gm-reset').addEventListener('click', function () { st = Object.assign({}, DEF); store(); used('reset'); fill(); calc(); byNum(); });
   root.addEventListener('click', function (e) {
     var w = e.target.closest('[data-wipe]'); if (!w) return;
-    if (!confirm(EN ? 'Delete what this tool saved on your device? This cannot be undone.' : 'למחוק מהטלפון את מה ששמרת בכלי הזה? אי אפשר להחזיר.')) return;
+    if (!confirm(X.wipe || (EN ? 'Delete what this tool saved on your device? This cannot be undone.' : 'למחוק מהטלפון את מה ששמרת בכלי הזה? אי אפשר להחזיר.'))) return;
     try { localStorage.removeItem(KEY); } catch (er) {}
     location.reload();
   });

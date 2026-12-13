@@ -80,7 +80,7 @@
       if (typeof j.n !== 'number') return;
       cnt.textContent = '';
       if (!j.n) { cnt.textContent = 'הרשימה נפתחה עכשיו. אפשר להיות מהראשונים.'; }
-      else { cnt.appendChild(el('b', '', String(j.n))); cnt.appendChild(document.createTextNode(j.open ? ' כבר הצטרפו' : ' כבר ברשימת הפתיחה')); }
+      else { cnt.appendChild(el('b', '', String(j.n))); cnt.appendChild(document.createTextNode(j.open ? ' כבר הצטרפו' : ' כבר הצטרפו')); }
       cnt.hidden = false;
       var cc = $('sh-cards');
       if (cc && j.cards >= 20) { cc.textContent = ''; cc.appendChild(el('b', '', String(j.cards))); cc.appendChild(document.createTextNode(' כרטיסי שידוכים כבר נבנו כאן')); cc.hidden = false; }

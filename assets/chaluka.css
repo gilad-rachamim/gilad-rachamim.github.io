@@ -1,0 +1,55 @@
+/* חלוקת לימוד משותפת – רקע רווי, אותיות ענק */
+body.ch{margin:0;background:#0f1f8f;color:#fff;font-family:Assistant,Arial,sans-serif;font-size:1.06rem;line-height:1.6;direction:rtl}
+@font-face{font-family:Assistant;src:url(/assets/fonts/Assistant-wght.woff) format("woff");font-weight:200 800;font-display:swap}
+.ch *{box-sizing:border-box}
+.ch a{color:#ffe14d}
+.ch-brand{display:block;text-align:center;padding:10px;font-weight:800;text-decoration:none}
+.ch main{max-width:40rem;margin:0 auto;padding:0 14px 40px}
+.ch h1{font-size:clamp(2rem,8.5vw,3rem);line-height:1.15;margin:.3em 0 .2em;text-align:center;color:#ffe14d;overflow-wrap:anywhere}
+.ch h2{font-size:1.5rem;margin:1.6em 0 .5em;line-height:1.25}
+.ch h3{font-size:1.15rem;margin:1.2em 0 .3em}
+.ch-sub{text-align:center;font-size:1.25rem;margin:.2em 0;overflow-wrap:anywhere}
+.ch-by,.ch-stats,.ch-clock{text-align:center;margin:.2em 0;color:#dbe1ff}
+.ch-count{text-align:center;margin:.3em 0}
+.ch-count b{display:block;font-size:6rem;line-height:1;font-weight:800}
+.ch-count span{font-size:1.2rem}
+.ch-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.ch-bar i{display:block;height:100%;background:#3ddc84}
+.ch-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.5rem 1.2rem;border-radius:14px;border:2px solid transparent;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;background:#ffe14d;color:#111a55}
+.ch a.ch-btn{color:#111a55}
+.ch-btn.big{width:100%;font-size:1.5rem;min-height:64px}
+.ch-btn.go,.ch a.ch-btn.go{background:#3ddc84;color:#062b16}
+.ch-btn.line,.ch a.ch-btn.line{background:transparent;border-color:#fff;color:#fff}
+.ch-x{background:none;border:0;color:#dbe1ff;text-decoration:underline;font:inherit;font-size:.95rem;min-height:44px;cursor:pointer}
+.ch-set,.ch-item,.ch-card{background:rgba(255,255,255,.1);border-radius:16px;padding:12px;margin:12px 0}
+.ch-set p{margin:.4em 0;text-align:center}
+.ch-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ch-item b{flex:1 1 100%;font-size:1.25rem}
+.ch-ok{color:#3ddc84;font-weight:800}
+.ch summary{cursor:pointer;text-align:center;min-height:44px;padding-top:8px}
+.ch-grid{display:flex;flex-wrap:wrap;gap:6px;max-height:60vh;overflow:auto;padding:6px 0}
+.ch-grid strong{flex:1 1 100%;margin-top:8px}
+.ch-c{width:46px;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;cursor:pointer}
+.ch-c.s1{background:#ffe14d;color:#111a55}
+.ch-c.s2{background:#3ddc84;color:#062b16}
+.ch-field{display:block;margin:10px 0;font-weight:700}
+.ch-field input{display:block;width:100%;min-height:48px;margin-top:4px;padding:.4rem .8rem;border-radius:12px;border:0;font:inherit;font-weight:400;background:#fff;color:#111}
+.ch-checks{border:0;padding:0;margin:10px 0}
+.ch-checks legend{font-weight:700}
+.ch-checks label{display:flex;gap:10px;align-items:center;min-height:44px}
+.ch-checks input{width:22px;height:22px}
+.ch-share{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ch-share h2,.ch-share p{flex:1 1 100%;margin-bottom:0}
+.ch-msg,.ch-urgent{background:#ff5a36;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700}
+.ch-msg a{color:#fff}
+.ch-own,.ch-fine,.ch-load{text-align:center}
+.ch-fine{font-size:.9rem;color:#dbe1ff}
+.ch-rep{font-size:.95rem;color:#dbe1ff}
+.ch details.ch-q{background:rgba(255,255,255,.08);border-radius:12px;padding:4px 12px;margin:8px 0}
+.ch details.ch-q summary{text-align:right;font-weight:700}
+.ch [hidden]{display:none!important}
+.ch-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.ch-table th,.ch-table td{border:1px solid rgba(255,255,255,.35);padding:6px 8px;text-align:right;vertical-align:top}
+@media print{body.ch{background:#fff;color:#000;font-size:11pt}.ch h1,.ch h2,.ch a{color:#000}.ch-table th,.ch-table td{border-color:#000}.ch main>div>*:not(.ch-table),.ch-brand,.ch-fine{display:none}}
+.ch-joint{text-align:center;font-size:1.15rem;font-weight:700;margin:.6em 0 0}
+.ch-full{background:#3ddc84;color:#062b16;border-radius:12px;padding:8px 12px;text-align:center;font-weight:800}
