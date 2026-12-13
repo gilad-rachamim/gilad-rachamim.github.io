@@ -176,7 +176,7 @@
   box.className = 'tz-hero';
   box.setAttribute('aria-label', 'צו השעה: לומדים תורה עד שהממשלה הרעה תיפול');
   box.innerHTML = '<canvas width="720" height="900" role="img" aria-label="אנימציה: המוני לומדים תורה, וכיסא הממשלה רועד, נסדק ונופל"></canvas>' +
-    '<div class="tz-ctl"><button type="button" data-sound>🔊 לצפות עם קול</button><button type="button" data-skip>לדלג אל הלימוד ⬇</button><button type="button" data-again>לצפות שוב ↻</button></div>' +
+    '<p class="tz-tap">👆 לחצו על האנימציה וקחו חלק</p><div class="tz-ctl"><button type="button" data-sound>🔊 לצפות עם קול</button><button type="button" data-skip>לדלג אל הלימוד ⬇</button><button type="button" data-again>לצפות שוב ↻</button></div>' +
     '<p class="tz-made">איור להמחשה · נבנה באהבה ובחינם ב<a href="/kelim/">מיזם הכלים</a></p>';
   var main = document.getElementById('main');
   main.parentNode.insertBefore(box, main);
@@ -233,6 +233,12 @@
   clock(); goal(); setInterval(clock, 1000); setInterval(goal, 60000);
   var c = box.querySelector('canvas'), x = c.getContext('2d'), start = 0, raf = 0;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  c.style.cursor = 'pointer';
+  c.onclick = function () {
+    var el = document.querySelector('[data-act]') && document.getElementById('main');
+    el = document.querySelector('#main .ch-grp, #main .ch-go, #main .ch-item') || el || document.getElementById('main');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
   function tick(now) {
     if (!start) start = now;
     var t = (now - start) / 1000;
