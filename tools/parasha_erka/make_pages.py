@@ -65,10 +65,10 @@ body_txt = "".join(f"<p>{e(p)}</p>" for p in it["body"])
 # כותרת לפי המודעה (utm_content). תאריך השבת בשורת המשנה: שדה "shabbat" בקובץ התוכן, למשל "12.12"
 when = f" ({d['shabbat']})" if d.get("shabbat") else ""
 lead = "לשבת חנוכה, " if d.get("chanuka") else "ל"
-data_h = html.escape(json.dumps({"a": "שוב כולם בטלפון בשולחן שבת? ערכה שמחזירה את השיחה", "b": "שבת חנוכה: מה מספרים לילדים סביב השולחן?", "c": "10 דברי תורה של דקה, מוכנים לשולחן שבת", "d": "שולחן השבת שלכם מוכן במייל, כל יום חמישי"}, ensure_ascii=False))
+data_h = html.escape(json.dumps({"a": "שוב כולם בטלפון בשולחן שבת? ערכה שמחזירה את השיחה", "b": "שבת חנוכה: מה מספרים לילדים סביב השולחן?" if d.get("chanuka") else "מה מספרים לילדים סביב שולחן השבת?", "c": "10 דברי תורה של דקה, מוכנים לשולחן שבת", "d": "שולחן השבת שלכם מוכן במייל, כל יום חמישי"}, ensure_ascii=False))
 
 landing = f"""
-<span class="mt-pill">🕯️ פרשת {e(d['parasha'])} · שבת חנוכה · מיזם חסד</span>
+<span class="mt-pill">🕯️ פרשת {e(d['parasha'])}{' · שבת חנוכה' if d.get('chanuka') else ''} · מיזם חסד</span>
 <h1 data-h="{data_h}"><span class="free">בחינם!</span> שולחן שבת מוכן: 10 דברי תורה + חידון לילדים</h1>
 <p class="mt-sub">ערכה להדפסה {lead}פרשת {e(d['parasha'])}{when}: דברי תורה של דקה, חידון בשלוש רמות גיל ושאלה שפותחת שיחה.</p>
 <img class="pr-shot" src="/assets/erka/{d['slug']}-preview.webp" width="720" height="631" alt="העמוד הראשון של ערכת שולחן שבת לפרשת {e(d['parasha'])}: דברי תורה של דקה עם פסוק, מסר ושאלה" fetchpriority="high" decoding="async">
@@ -89,7 +89,7 @@ landing = f"""
 
 <section class="pr-card" aria-labelledby="in-h">
 <h2 id="in-h">מה יש בערכה לפרשת {e(d['parasha'])}?</h2>
-<ul><li><b>10 דברי תורה של דקה</b>, כל אחד עם פסוק, רעיון למעשה ושאלה לשולחן</li><li><b>חידון לילדים</b>: {nq} שאלות ותשובות, בשלוש רמות גיל</li><li><b>שאלה לדיון</b>: למה חנוכה שמונה ימים?</li><li><b>6 עמודים מעוצבים להדפסה</b>, בצבע או בשחור-לבן</li><li><b>ובונוס להורים:</b> משפט אחד מקרב לשולחן השבת + קורס הדרכת הורים בחינם</li></ul>
+<ul><li><b>10 דברי תורה של דקה</b>, כל אחד עם פסוק, רעיון למעשה ושאלה לשולחן</li><li><b>חידון לילדים</b>: {nq} שאלות ותשובות, בשלוש רמות גיל</li><li><b>שאלה לדיון</b>: {e(d['discussion']['title'].split(':', 1)[-1].strip())}</li><li><b>6 עמודים מעוצבים להדפסה</b>, בצבע או בשחור-לבן</li><li><b>ובונוס להורים:</b> משפט אחד מקרב לשולחן השבת + קורס הדרכת הורים בחינם</li></ul>
 <details><summary>לכל עשרת הנושאים</summary><ol>{titles}</ol></details>
 </section>
 
@@ -204,7 +204,7 @@ thanks = f"""
 
 common = {"noindex": True, "bare": True, "no_cta": True, "og_image": "og/matana-parasha.jpg?v=1"}
 page("matana/parasha", {"title": "בחינם! שולחן שבת מוכן: 10 דברי תורה + חידון לילדים",
-     "description": f"ערכת שולחן שבת לפרשת {d['parasha']} וחנוכה: 10 דברי תורה של דקה וחידון לילדים בשלוש רמות גיל, למייל ובחינם.",
+     "description": f"ערכת שולחן שבת לפרשת {d['parasha']}{' וחנוכה' if d.get('chanuka') else ''}: 10 דברי תורה של דקה וחידון לילדים בשלוש רמות גיל, למייל ובחינם.",
      **common, "head": CSS, "foot": JS}, landing)
 page("matana/parasha/toda", {"title": "תודה! הערכה בדרך אליכם", "description": "להורדת ערכת שולחן השבת ולהקדשת דברי התורה של השבוע.",
      **common, "head": CSS, "foot": JS + '<script src="/assets/matana-parasha.js?v=0112" defer></script>'}, thanks)
