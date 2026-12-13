@@ -21,3 +21,22 @@
 .kv-keys i.b{background:#3a3a44;height:62%}
 .kv-keys i.on{background:#e0b34a}.kv-keys i.b.on{background:#a67c1f}
 .kv-keys small{position:absolute;top:100%;left:0;font-size:.7rem;color:var(--muted);font-style:normal;white-space:nowrap}
+
+/* חימום קול */
+#kch [hidden]{display:none!important}
+#kch select{width:100%;min-height:2.8rem;font:inherit;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--body);padding:.4rem .6rem;margin:.3rem 0 .7rem}
+#kch select option{color:#000}
+#kch label{display:block;margin:.35rem 0}
+#kch .btn-block{margin:.4rem 0}
+.kch-list{padding-inline-start:1.3rem;font-size:.95rem}.kch-list li{margin:.35rem 0}
+.kch-top{display:flex;justify-content:space-between;color:var(--muted);margin:0}
+.kch-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:.3rem 0}
+.kch-bar i{display:block;height:100%;background:var(--gold-hi)}
+#kch-name{text-align:center;margin:.5rem 0 .2rem}
+.kch-how,.kch-you,.kch-note{text-align:center;min-height:1.5em;margin:.3rem 0}
+.kch-phase{text-align:center;font-size:1.25rem;font-weight:700;min-height:1.5em;margin:.3rem 0;color:var(--gold-hi)}
+.kch-phase.me{color:#4cc38a}
+.kch-big{font-size:clamp(2.6rem,13vw,4rem);font-weight:800;text-align:center;color:var(--cream);line-height:1.2;transition:transform .2s linear}
+.kch-note{font-size:1.2rem}
+#kch-cv{width:100%;height:auto;direction:ltr;border:1px solid var(--line);border-radius:12px}
+.kch-ctl{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:.6rem 0}
