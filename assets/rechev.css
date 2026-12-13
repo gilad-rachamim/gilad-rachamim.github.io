@@ -13,5 +13,6 @@
 .bl input{width:1.3rem;height:1.3rem;margin-top:.25rem;accent-color:var(--gold)}
 .bl small{display:block;color:var(--muted)}
 .bl-q{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
-.bl-q button[aria-pressed=true]{background:var(--gold);color:var(--ink,#fff)}
+.bl-q button[aria-pressed=true]{background:var(--gold);color:#fff}
+html[data-theme="dark"] .bl-q button[aria-pressed=true]{color:#0b1f4a}
 @media print{.topbar,.site-foot,.crumbs,.no-print,.skip,.seo-txt,.share-row,.k-hero .sub,.rb{display:none!important}body{background:#fff!important;color:#000!important}.rb-out{border:1px solid #999;padding:.6rem}}
