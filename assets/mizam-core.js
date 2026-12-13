@@ -45,6 +45,35 @@
     x.save(); x.translate(cx, cy); x.scale(r, r); x.fillStyle = color; x.beginPath(); (ICONS[id] || ICONS.star).f(x); x.fill('nonzero'); x.restore();
   }
 
+  // הלוגו של המשתמש: נשמר מוקטן בדפדפן, ומחליף את הסמל בסרטון ובפרוספקט
+  var logo = null, logoCbs = [];
+  function setLogo(dataUrl) {
+    if (!dataUrl) { logo = null; save({ logo: '' }); logoCbs.forEach(function (f) { f(); }); return; }
+    var im = new Image(); im.onload = function () { logo = im; save({ logo: dataUrl }); logoCbs.forEach(function (f) { f(); }); }; im.src = dataUrl;
+  }
+  function loadLogoFile(file) {
+    var im = new Image(), url = URL.createObjectURL(file);
+    im.onload = function () {
+      var k = Math.min(1, 500 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); setLogo(c.toDataURL('image/png'));
+    };
+    im.src = url;
+  }
+  function mark(x, id, cx, cy, r, color) {
+    if (!logo || r <= 0) return icon(x, id, cx, cy, r, color);
+    var k = r * 2.3 / Math.max(logo.width, logo.height), w = logo.width * k, h = logo.height * k;
+    x.save(); x.fillStyle = '#ffffff'; roundRect(x, cx - w / 2 - r * 0.15, cy - h / 2 - r * 0.15, w + r * 0.3, h + r * 0.3, r * 0.3); x.fill();
+    x.drawImage(logo, cx - w / 2, cy - h / 2, w, h); x.restore();
+  }
+  // שדה "הלוגו שלי": קובץ וכפתור הסרה
+  function logoInput(input, remove, redraw) {
+    logoCbs.push(function () { remove.hidden = !logo; redraw(); });
+    input.addEventListener('change', function () { if (this.files[0]) loadLogoFile(this.files[0]); this.value = ''; });
+    remove.addEventListener('click', function () { setLogo(''); });
+    remove.hidden = true; if (load().logo) setLogo(load().logo);
+  }
+
   function roundRect(x, l, t, w, h, r) {
     x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
   }
@@ -134,5 +163,5 @@
 
   window.Mizam = { F: F, PALETTES: PALETTES, pal: pal, ICONS: ICONS, icon: icon, roundRect: roundRect, wrap: wrap, fit: fit, text: text, bg: bg,
     load: load, save: save, png: png, share: share, shareBlob: shareBlob, saveBlob: saveBlob, fontsReady: fontsReady, event: event,
-    picker: picker, palettePicker: palettePicker, iconPicker: iconPicker };
+    picker: picker, mark: mark, setLogo: setLogo, logoInput: logoInput, palettePicker: palettePicker, iconPicker: iconPicker };
 })();

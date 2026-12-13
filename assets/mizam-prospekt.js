@@ -33,7 +33,7 @@
     g.save(); g.clip(); g.translate(W / 2, hh * 0.4); g.globalAlpha = 0.09; g.fillStyle = '#ffffff';
     for (var i = 0; i < 14; i++) { g.rotate(Math.PI / 7); g.beginPath(); g.moveTo(0, 0); g.lineTo(W, -W * 0.07); g.lineTo(W, W * 0.07); g.fill(); }
     g.restore();
-    M.icon(g, st.icon, W / 2, hh * 0.2, hh * 0.12, p.id === 'sun' ? '#ffffff' : p.id === 'clean' ? '#ffffff' : p.acc);
+    M.mark(g, st.icon, W / 2, hh * 0.2, hh * 0.12, p.id === 'sun' ? '#ffffff' : p.id === 'clean' ? '#ffffff' : p.acc);
     M.text(g, st.name, W / 2, hh * 0.52, { size: u * 13, w: W * 0.9, lines: 2, h: hh * 0.36, color: headInk });
     M.text(g, st.slogan, W / 2, hh * 0.8, { size: u * 5, w: W * 0.84, lines: 2, h: hh * 0.18, color: headInk, weight: 600 });
 
@@ -90,8 +90,24 @@
     st[k] = el.value;
     el.addEventListener('input', function () { st[k] = el.value; if (SHARED[k]) { var o = {}; o[k] = el.value; M.save(o); } draw(); });
   });
-  M.palettePicker($('pr-pals'), st.pal, function (v) { st.pal = v; M.save({ pal: v }); draw(); });
+  var TPL = [
+    { id: 'food', n: 'מאפייה ביתית', pal: 'orange', icon: 'flame', v: ['המאפייה של רותי', 'חלות ומאפים טריים לשבת', 'אופים בבוקר של אותו יום, בבית, מחומרי גלם טובים. מזמינים בווטסאפ ואוספים ביום שישי.', 'חלות, עוגות ומאפים', 'הזמנה עד יום רביעי', 'אפשרות בלי סוכר', 'משלוח בשכונה', 'להזמנות בווטסאפ'] },
+    { id: 'fix', n: 'בעל מקצוע', pal: 'blue', icon: 'house', v: ['יוסי תיקונים', 'אינסטלציה, חשמל ותיקונים בבית', 'מגיעים בזמן, מסבירים מה התקלה, ונותנים מחיר לפני שמתחילים. עובדים בכל האזור.', 'הצעת מחיר בחינם', 'מגיעים באותו יום', 'אחריות על העבודה', 'תשלום בביט או מזומן', 'התקשרו עכשיו'] },
+    { id: 'class', n: 'חוג או שיעורים', pal: 'purple', icon: 'star', v: ['חוג ציור לילדים', 'יום שלישי אחר הצהריים', 'קבוצות קטנות, חומרים כלולים, וכל ילד יוצא עם יצירה הביתה. מתאים לכיתות א עד ו.', 'שיעור ניסיון בחינם', 'עד 8 ילדים בקבוצה', 'כל החומרים כלולים', 'הנחה לאחים', 'להרשמה'] },
+    { id: 'gmach', n: 'גמ"ח וחסד', pal: 'red', icon: 'heart', v: ['גמ"ח השכונה', 'משאילים, עוזרים, ביחד', 'ציוד לתינוקות, כיסאות ושולחנות לאירוע וציוד רפואי. לוקחים, משתמשים ומחזירים.', 'השאלה בלי תשלום', 'תיאום בהודעה', 'תרומות ציוד בשמחה', 'מתנדבים מוזמנים', 'לתיאום השאלה'] },
+    { id: 'group', n: 'קבוצת שכנים', pal: 'green', icon: 'chat', v: ['שכנים מרחוב הגפן', 'קבוצת הווטסאפ של הרחוב', 'מוסרים, שואלים, ממליצים ועוזרים. נכנסים לקבוצה בסריקת הקוד.', 'המלצות על בעלי מקצוע', 'חפצים למסירה', 'עזרה בין שכנים', 'בלי פרסומות', 'להצטרף לקבוצה'] }
+  ];
+  M.picker($('pr-tpl'), TPL.map(function (t) { return { id: t.id, label: t.n }; }), '', function (id) {
+    var t = TPL.filter(function (q) { return q.id === id; })[0];
+    ['name', 'slogan', 'about', 'b1', 'b2', 'b3', 'b4', 'cta'].forEach(function (k, i) { st[k] = $('pr-' + k).value = t.v[i]; });
+    st.pal = t.pal; st.icon = t.icon; pick(); draw(); M.event('template', { tpl: id });
+  });
+  M.logoInput($('pr-logo'), $('pr-logo-x'), draw);
+  function pick() {
+    M.palettePicker($('pr-pals'), st.pal, function (v) { st.pal = v; M.save({ pal: v }); draw(); });
   M.iconPicker($('pr-icons'), st.icon, function (v) { st.icon = v; M.save({ icon: v }); draw(); });
+  }
+  pick();
   M.picker($('pr-look'), [{ id: 'cards', label: 'כרטיסים' }, { id: 'list', label: 'רשימה' }], st.look, function (v) { st.look = v; draw(); });
   $('pr-size').addEventListener('change', function () { st.size = this.value; draw(); });
   $('pr-dl').addEventListener('click', function () { M.png(cv, 'prospekt-hakelim.png'); });

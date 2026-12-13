@@ -14,6 +14,10 @@
       ['אתם מוזמנים!', 'ערב קהילתי\nיום חמישי בשעה 20:00', 'אשרו הגעה'], ['שמרו את התאריך', 'חוגגים יחד\nכל המשפחה מוזמנת', 'נשמח לראותכם'], ['הערב זה קורה', 'מוזיקה, אוכל ואנשים טובים', 'בואו']] },
     { id: 'chesed', n: 'חסד ותרומה', style: 'hearts', pal: 'red', icon: 'heart', msgs: [
       ['עוזרים יחד', 'משפחה בשכונה צריכה אותנו\nכל שקל עושה הבדל', 'להצטרף לחסד'], ['אפשר לעזור?', 'מחפשים מתנדבים\nלשעה אחת בשבוע', 'שלחו הודעה'], ['תודה מהלב', 'בזכותכם\nהמיזם ממשיך', 'שתפו הלאה']] },
+    { id: 'group', n: 'קבוצת ווטסאפ', style: 'confetti', pal: 'green', icon: 'chat', msgs: [
+      ['ברוכים הבאים!', 'שמחים שהצטרפתם\nכאן עוזרים אחד לשני', 'תציגו את עצמכם'], ['תזכורת', 'מחר בשעה 19:00\nאסיפת הורים', 'סמנו שקראתם'], ['כללי הקבוצה', 'בלי פרסום ובלי שרשראות\nמדברים בכבוד', 'תודה לכולם']] },
+    { id: 'biz', n: 'בעל עסק: שירות ושעות', style: 'rays', pal: 'orange', icon: 'check', msgs: [
+      ['צריכים תיקון?', 'מגיעים עד אליכם\nהצעת מחיר בחינם', 'התקשרו עכשיו'], ['טרי כל בוקר', 'חלות ומאפים לשבת\nהזמנות עד חמישי', 'להזמנות בווטסאפ'], ['שעות חדשות', 'פתוח גם במוצאי שבת\nנשמח לראותכם', 'בואו לבקר']] },
     { id: 'torah', n: 'שיעור ולימוד תורה', style: 'letters', pal: 'night', icon: 'book', msgs: [
       ['בואו ללמוד', 'שיעור שבועי\nבבית הכנסת', 'מצטרפים'], ['לומדים יחד', 'כל אחד לוקח פרק\nומסיימים את הספר', 'לבחור פרק'], ['סיום מסכת!', 'מוזמנים לשמוח איתנו', 'בואו בשמחה']] },
     { id: 'sale', n: 'מבצע ומכירה', style: 'burst', pal: 'sun', icon: 'bolt', msgs: [
@@ -110,7 +114,7 @@
       var out = seg(t, 2.8, 3.2);
       x.save(); x.globalAlpha = 1 - out; x.translate(0, -out * H * 0.1);
       var k = back(seg(t, 0, 0.6));
-      M.icon(x, st.icon, W / 2, H * (wide ? 0.24 : 0.28), u * 13 * k * (1 + 0.05 * Math.sin(t * 5)), p.acc);
+      M.mark(x, st.icon, W / 2, H * (wide ? 0.24 : 0.28), u * 13 * k * (1 + 0.05 * Math.sin(t * 5)), p.acc);
       var z = back(seg(t, 0.25, 0.85));
       if (z > 0.01) {
         x.translate(W / 2, H * (wide ? 0.62 : 0.53)); x.scale(z, z);
@@ -139,7 +143,7 @@
     // סצנה 3 (6.8–10): שם, כפתור פועם ופרטי קשר
     if (t >= 6.8) {
       var a3 = back(seg(t, 6.8, 7.4));
-      M.icon(x, st.icon, W / 2, H * (wide ? 0.17 : 0.22), u * 9 * a3, p.acc);
+      M.mark(x, st.icon, W / 2, H * (wide ? 0.17 : 0.22), u * 9 * a3, p.acc);
       x.save(); x.translate(W / 2, H * (wide ? 0.4 : 0.39)); x.scale(a3, a3);
       M.text(x, st.name || st.head, 0, 0, { size: u * 13, w: TW, lines: 2, h: H * 0.2, color: p.ink, stroke: stroke });
       x.restore();
@@ -278,6 +282,7 @@
     var el = $('an-' + k); if (k === 'name' || k === 'contact') el.value = st[k];
     el.addEventListener('input', function () { st[k] = el.value; if (k === 'name' || k === 'contact') { var o = {}; o[k] = el.value; M.save(o); } });
   });
+  M.logoInput($('an-logo'), $('an-logo-x'), function () { restart(); });
   $('an-size').addEventListener('change', function () { st.size = this.value; restart(); });
   $('an-music').addEventListener('change', function () { st.music = this.checked; });
   $('an-again').addEventListener('click', function () {
