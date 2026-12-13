@@ -82,6 +82,19 @@
       if (window.toolUsed) window.toolUsed('tehillim_shem', { kind: val('k'), letters: s.length });
     });
   }
+  // דוגמה מלאה בכניסה בלי שם: לא נוגעת בטופס, בכתובת, בזיכרון או בספירת השימושים
+  function demo() {
+    var box = $('th-demo-body');
+    if (!box) return;
+    window.TehillimText.load('Psalms.119').then(function (ps) {
+      if (!ps) { box.innerHTML = '<p class="th-wait">לא הצלחתי לטעון את הדוגמה מספריא. כותבים שם ולוחצים "להציג את הפסוקים".</p>'; return; }
+      var name = letters('אברהם');
+      box.innerHTML = name.concat(letters('נשמה')).map(function (l, n) {
+        var i = AB.indexOf(l);
+        return '<section class="th-sec"><h3>' + l + ' · ' + NAMES[i] + (n === name.length ? ' <small>– אותיות נשמה</small>' : '') + '</h3>' + ps.slice(i * 8, i * 8 + 8).map(function (v) { return '<p><sup>' + N(v.v) + '</sup>' + esc(v.t) + '</p>'; }).join('') + '</section>';
+      }).join('');
+    });
+  }
   // מצב התחלתי: מהקישור, ואם אין – מהביקור הקודם
   var q = new URLSearchParams(location.search);
   if (!q.get('n')) { try { q = new URLSearchParams(localStorage.getItem('kodesh-tehillim-shem') || ''); } catch (e) {} }
@@ -95,7 +108,7 @@
   $('th-go').addEventListener('click', show);
   $('th-print').addEventListener('click', function () {
     var go = function () { window.print(); if (window.toolUsed) window.toolUsed('tehillim_shem', { how: 'print' }); };
-    if (!out.querySelector('.th-sec')) { show(); var w = setInterval(function () { if (out.querySelector('.th-sec')) { clearInterval(w); setTimeout(go, 200); } }, 300); setTimeout(function () { clearInterval(w); }, 15000); }
+    if ($('th-demo') || !out.querySelector('.th-sec')) { show(); var w = setInterval(function () { if (out.querySelector('.th-sec')) { clearInterval(w); setTimeout(go, 200); } }, 300); setTimeout(function () { clearInterval(w); }, 15000); }
     else go();
   });
   $('th-copy').addEventListener('click', function () {
@@ -107,4 +120,6 @@
   $('th-wa').addEventListener('click', function () { if (window.toolUsed) window.toolUsed('tehillim_shem', { how: 'wa' }); });
   preview();
   if (new URLSearchParams(location.search).get('n')) show();
+  else if (!val('n')) demo();
+  else if ($('th-demo')) $('th-demo').remove();
 })();
