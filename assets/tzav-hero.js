@@ -99,6 +99,8 @@
   }
 
   function frame(x, W, H, t) {
+    var hit = t >= 9.15 && t < 10.6 ? 1 - (t - 9.15) / 1.45 : 0;
+    x.save(); x.translate(Math.sin(t * 90) * hit * W * 0.035, Math.cos(t * 70) * hit * W * 0.025);
     bg(x, W, H, t);
     var p = seg(t, 1.5, 7.5);
     var shake = seg(t, 4, 8.6) * (t < 9.2 ? 1 : 0), crack = seg(t, 6, 8.8), fall = seg(t, 9, 10.2);
@@ -123,8 +125,11 @@
       text(x, 'לומדים עד שתיפול!', W / 2, H * 0.46, W * 0.12, '#ffe14d', W * 0.92);
       x.fillStyle = '#ffe14d'; x.fillRect(W * 0.12, H * 0.53, W * 0.76, H * 0.085);
       text(x, 'קחו חלק עכשיו ⬇', W / 2, H * 0.574, W * 0.085, '#5a0000', W * 0.7, false);
+      text(x, 'hakelim.com/tzav', W / 2, H * 0.68, W * 0.1, '#fff', W * 0.9);
       x.globalAlpha = 1;
     }
+    x.restore();
+    if (t >= 9.15 && t < 9.6) { x.globalAlpha = (9.6 - t) / 0.45; x.fillStyle = '#fff6cf'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
   }
 
   /* תמונה קבועה: לוגו (ריבוע), שיתוף (רוחב) או סטטוס (גבוה) */
@@ -175,6 +180,57 @@
     '<p class="tz-made">איור להמחשה · נבנה באהבה ובחינם ב<a href="/kelim/">מיזם הכלים</a></p>';
   var main = document.getElementById('main');
   main.parentNode.insertBefore(box, main);
+  // שלושה דברים מתחת לאנימציה: סרטון לסטטוס, פס יעד וספירה לאחור
+  var extra = document.createElement('div');
+  extra.className = 'tz-extra';
+  extra.innerHTML = '<button type="button" class="tz-status">📲 לשתף את הסרטון לסטטוס</button>' +
+    '<div class="tz-goal"><p data-goal>טוען את המונה…</p><div class="ch-bar"><i style="width:0"></i></div></div>' +
+    '<p class="tz-left" data-left></p>';
+  box.insertBefore(extra, box.querySelector('.tz-made'));
+  var VIDEO = '/assets/tzav-video.mp4?v=3', file = null, loading = null;
+  function load() {
+    if (!loading) loading = fetch(VIDEO).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+      .then(function (b) { file = new File([b], 'tzav.mp4', { type: 'video/mp4' }); }).catch(function () { loading = null; });
+    return loading;
+  }
+  if (navigator.canShare) setTimeout(load, 4000);
+  var sb = extra.querySelector('.tz-status');
+  sb.onclick = function () {
+    if (window.gtag) window.gtag('event', 'tzav_share', { kind: 'video' });
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], text: 'צו השעה! לומדים עד שתיפול: https://hakelim.com/tzav/' }).catch(function () {});
+    } else if (navigator.canShare && !file) {
+      sb.textContent = 'מכין את הסרטון…';
+      load().then(function () { sb.textContent = file ? '📲 מוכן! לחצו שוב לשיתוף' : 'לא נטען, נסו שוב'; });
+    } else {
+      var l = document.createElement('a'); l.href = VIDEO; l.download = 'tzav.mp4'; l.click();
+    }
+  };
+  var left = null;
+  function clock() {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).forEach(function (q) { p[q.type] = q.value; });
+    var dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+    var sec = (7 - dow) * 86400 - (+p.hour) * 3600 - (+p.minute) * 60 - (+p.second);
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    var d = Math.floor(sec / 86400);
+    extra.querySelector('[data-left]').innerHTML = '⏳ עד מוצ״ש: <b>' + (d === 1 ? 'יום ו-' : d ? d + ' ימים ו-' : '') +
+      '<span dir="ltr">' + two(Math.floor(sec % 86400 / 3600)) + ':' + two(Math.floor(sec % 3600 / 60)) + ':' + two(sec % 60) + '</span></b>' +
+      (left === null ? '' : '<br>נשארו ' + left + ' חלקים ליעד');
+  }
+  function goal() {
+    if (document.hidden) return;
+    fetch('https://kelim-chaluka.gilad4049.workers.dev/b/h6rsbwr2').then(function (r) { return r.json(); }).then(function (r) {
+      var done = r.s.done || 0;
+      var target = [50, 150, 300, 600, 1000, 2500, 5000].filter(function (n) { return n > done; })[0] || done + 1000;
+      left = target - done;
+      extra.querySelector('[data-goal]').innerHTML = '🎯 נלמדו השבוע <b>' + done + '</b> מתוך יעד של <b>' + target + '</b> חלקים';
+      extra.querySelector('.ch-bar i').style.width = Math.max(2, Math.round(done / target * 100)) + '%';
+      clock();
+    }).catch(function () { if (left === null) extra.querySelector('.tz-goal').hidden = true; });
+  }
+  clock(); goal(); setInterval(clock, 1000); setInterval(goal, 60000);
   var c = box.querySelector('canvas'), x = c.getContext('2d'), start = 0, raf = 0;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tick(now) {
