@@ -1,0 +1,154 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tlush",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tlush_en",
+ "title": "Minimum Wage Israel 2026: Check Your Payslip (Tlush)",
+ "description": "Minimum wage Israel 2026: type a few numbers from your Hebrew payslip and check pay, pension and vacation days in plain English. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What does the tool check on the payslip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Whether your pay is above the minimum wage, whether there is a pension contribution, how much was deducted from your gross pay, and your vacation and sick day balances. It also suggests questions for your employer.\"}}, {\"@type\": \"Question\", \"name\": \"Is my payslip uploaded to the internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The payslip is not uploaded anywhere, and the numbers are saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Can I fill in from a PDF payslip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. There is a button that tries to fill in the fields from a PDF file of your payslip. Check that the numbers are correct.\"}}, {\"@type\": \"Question\", \"name\": \"Does this check replace legal advice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is a general check. For questions about your rights, turn to Kol Zchut, the Histadrut or an employment lawyer.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on a phone or a computer, and there is nothing to install.\"}}, {\"@type\": \"Question\", \"name\": \"What is the minimum wage in Israel in 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From April 2026 it is ₪6,443.85 a month for a full-time job, or ₪35.40 an hour.\"}}, {\"@type\": \"Question\", \"name\": \"What is the minimum salary in Israel for a part-time job?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The checker takes ₪6,443.85 in proportion to your percentage of a full job: at 50 percent, half of it.\"}}, {\"@type\": \"Question\", \"name\": \"Does Israel have a minimum wage?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, it is set by law and updated every year on 1 April. Youth and apprentices have a different minimum.\"}}, {\"@type\": \"Question\", \"name\": \"How do I read an Israeli payslip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Start with gross ( סך הכל תשלומים ), net ( שכר נטו לתשלום ) and the pension lines. Then look for your vacation and sick day balances.\"}}, {\"@type\": \"Question\", \"name\": \"What is the minimum hourly wage in Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"₪35.40 an hour, from April 2026.\"}}, {\"@type\": \"Question\", \"name\": \"How many vacation days should I get in Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on seniority. In the first years it is at least 12 working days a year in a 5-day week.\"}}]}</script>",
+ "og_title": "Israeli payslip checker",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Payslip checker",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Minimum Wage Israel 2026: Check Your Tlush</h1>
+  <p class="sub">Copy a few numbers from your tlush (payslip) and see whether the important things are in place: minimum wage, pension, vacation and sick days. Plus what to ask your employer.</p>
+</header>
+
+<div class="tool" id="tlush">
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="p-lbl">Result</div>
+    <div class="big" id="p-big">Fill in below</div>
+    <div class="sub2" id="p-sub"></div>
+    <div class="stats">
+      <div><b id="p-gross">₪0</b><span>Gross</span></div>
+      <div><b id="p-net">₪0</b><span>Net</span></div>
+      <div><b id="p-cut">-</b><span>Deducted from gross</span></div>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Your job</h2>
+    <div class="seg" id="p-kind" role="group" aria-label="Type of job">
+      <button type="button" data-v="full" aria-pressed="true">Full time</button>
+      <button type="button" data-v="part" aria-pressed="false">Part time</button>
+      <button type="button" data-v="hour" aria-pressed="false">Hourly</button>
+    </div>
+    <div class="grid2" style="margin-top:.7rem">
+      <label class="field" id="p-pct-w" hidden><span>Percent of full time</span><input id="p-pct" class="num-in" inputmode="decimal" placeholder="50"></label>
+      <label class="field" id="p-hours-w" hidden><span>Hours per month</span><input id="p-hours" class="num-in" inputmode="decimal" placeholder="120"></label>
+      <label class="field"><span>How many months have you worked there?</span><input id="p-months" class="num-in" inputmode="numeric" placeholder="14"></label>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>The numbers from your payslip</h2>
+    <p class="note">Line names on a payslip differ between employers. Next to each field you will find what it is usually called, in Hebrew.</p>
+    <label class="add" for="p-pdf" style="display:block;text-align:center;margin-top:.6rem">📄 I have my payslip as a PDF – try to fill in from it</label>
+    <input type="file" id="p-pdf" accept=".pdf,application/pdf" hidden>
+    <div class="cancel-box" id="p-pdf-out" hidden role="status"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <label class="field"><span>Gross <small class="note"><span lang="he" dir="rtl">"סך הכל תשלומים"</span></small></span><input id="p-g" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Net <small class="note"><span lang="he" dir="rtl">"שכר נטו לתשלום"</span></small></span><input id="p-n" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Overtime and travel <small class="note">total of both</small></span><input id="p-x" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Pension, deducted from you <small class="note"><span lang="he" dir="rtl">"קרן פנסיה / תגמולי עובד"</span></small><small style="color:var(--good);font-weight:700">💰 Your own savings, not an expense</small></span><input id="p-ee" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Pension, from employer <small class="note"><span lang="he" dir="rtl">"תגמולי מעביד"</span></small><small style="color:var(--good);font-weight:700">💰 Savings in your name, from your employer</small></span><input id="p-er" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Severance, from employer <small class="note"><span lang="he" dir="rtl">"פיצויים"</span></small></span><input id="p-pz" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Study fund, from you<small style="color:var(--good);font-weight:700">💰 Your own savings, not an expense</small></span><input id="p-he" class="num-in" inputmode="decimal" placeholder="₪ (if any)"></label>
+      <label class="field"><span>Study fund, from employer<small style="color:var(--good);font-weight:700">💰 Savings in your name, from your employer</small></span><input id="p-hr" class="num-in" inputmode="decimal" placeholder="₪ (if any)"></label>
+      <label class="field"><span>Vacation days balance</span><input id="p-vac" class="num-in" inputmode="decimal" placeholder="Days"></label>
+      <label class="field"><span>Sick days balance</span><input id="p-sick" class="num-in" inputmode="decimal" placeholder="Days"></label>
+    </div>
+  </section>
+
+  <section class="box" id="p-res" hidden>
+    <h2>What we found</h2>
+    <ul class="why" id="p-list"></ul>
+  </section>
+
+  <section class="cancel-box" id="p-ask" hidden>
+    <b>What to ask your employer (or whoever prepares the payslips)</b>
+    <ul id="p-ask-list"></ul>
+  </section>
+
+  <section class="box">
+    <h2>Month by month</h2>
+    <p class="note">Save each month's payslip and see what changed since the previous month.</p>
+    <div class="grid2" style="margin-top:.6rem;align-items:end">
+      <label class="field"><span>Month of this payslip</span><input type="month" id="p-month"></label>
+      <button class="big-btn" type="button" id="p-keep" style="margin:0">Save this month</button>
+    </div>
+    <p class="saved" id="p-kept" role="status"></p>
+    <div id="p-hist-box" hidden>
+      <div class="cancel-box" id="p-diff" style="margin-top:.6rem"></div>
+      <div class="whatif"><table>
+        <thead><tr><th>Month</th><th>Gross</th><th>Net</th><th></th></tr></thead>
+        <tbody id="p-hist"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <button class="big-btn soft" type="button" id="p-print">Print or save as PDF</button>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>Under Israeli law, as of November 2026: minimum wage ₪6,443.85 for a full-time job, ₪35.40 an hour (from April 2026). Compulsory pension: 6% from the employee, 6.5% for pension benefits and another 6% severance from the employer. In a sector with a collective agreement or an extension order, you may be entitled to more.</span></div>
+  <div class="local-note"><span class="ic2">💰</span><span>Pension and study fund are savings in your name. Part of the pension money goes to management fees and insurance.</span></div>
+  <div class="local-note"><span class="ic2">📅</span><span>The minimum wage is updated every year on 1 April. On a payslip for April or later, check that the figure here is current.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Saved only on your phone. The payslip itself is not uploaded anywhere.</span></div>
+  <div class="data-acts"><a class="linkish" href="https://www.kolzchut.org.il/he/%D7%AA%D7%9C%D7%95%D7%A9_%D7%A9%D7%9B%D7%A8" target="_blank" rel="noopener">About payslips on Kol Zchut (Hebrew)</a><button class="linkish" type="button" data-wipe="tlush">Delete from this phone</button></div>
+</div>
+
+<p class="not-advice"><b>This is a calculator, not advice.</b> The check is general and based on what you entered. For questions about your rights: Kol Zchut, the Histadrut or an employment lawyer.</p>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to read an Israeli payslip</h2>
+  <p>A tlush maskoret (salary slip) is full of numbers and abbreviations, and most people only look at the last line. This tool helps you check that the important things are in place. It suits young people in a first job, hourly workers and anyone who wants to understand what is written on their payslip.</p>
+  <h3>How to check</h3>
+  <p>Choose the type of job: full time, part time or hourly. Then copy a few numbers from your payslip: gross, net, the pension contributions from you and from your employer, severance, and your vacation and sick day balances. Line names differ between employers, so next to each field you will find what it is usually called. If you have the payslip as a PDF file, you can try filling in from it.</p>
+  <h3>What you get</h3>
+  <p>The tool shows in plain English what it found: whether your pay is above the minimum wage, whether there is a pension contribution, and how much was deducted from your gross pay. It also prepares a list of questions worth asking your employer or whoever prepares the payslips. You can save each month's payslip to see what changed since the previous month, and print or save as PDF.</p>
+  <h3>Good to know</h3>
+  <p>The check is general, based on the numbers you entered and on the rules listed on this page with the date they were updated. The minimum wage is updated every year, and sectors with a collective agreement may have additional rights. This is a calculator and not advice: for questions about your rights, turn to Kol Zchut, the Histadrut or an employment lawyer. The payslip itself is not uploaded anywhere, and everything is saved only on your phone. Free, with no sign-up.</p>
+  <p>Want to check whether it is worth applying for a tax refund? <a class="gold" href="/kesef/hechzer/">Check your tax refund in a few questions (Hebrew)</a>.</p>
+  <h3>What you see on a payslip</h3>
+  <p>Vacation days, pension contributions and tax credit points.</p>
+  <p>Know someone who reads Russian and cannot make sense of their payslip? There is a <a href="/kesef/tlush/ru/#obrazec" hreflang="ru">sample payslip explained in Russian</a> (<span lang="ru" dir="ltr">Тлуш маскорет: образец</span>).</p>
+  <h2>Israel minimum wage per hour and per month</h2>
+  <p>As this page states, under Israeli law as of November 2026 the minimum wage is ₪6,443.85 a month for a full-time job and ₪35.40 an hour, from April 2026. For a part-time position the checker scales the monthly minimum by your percentage of a full job: at 50 percent, it compares your pay with half of ₪6,443.85. For hourly work it multiplies ₪35.40 by the number of hours you enter. Youth and apprentices have a different minimum wage.</p>
+  <p>The minimum wage is updated every year on 1 April. If your payslip is from April or later, check that the figure shown here is still current.</p>
+  <h3>What the checker compares on your payslip</h3>
+  <p>For the minimum wage test, the tool first takes overtime and travel out of your gross pay, because it compares only the pay that remains. For pension it looks at three lines: your own contribution (at least 6 percent), the employer's pension benefits (at least 6.5 percent) and severance (at least 6 percent). With a new employer the contributions must start after 6 months, or from the first day if you already had a pension fund, and the employer then makes up the earlier months.</p>
+  <p>It also shows your study fund if there is one, checks that vacation and sick day balances appear, reminds you about recuperation pay after a year on the job, and shows how much was deducted between gross and net.</p>
+  <h3>Israeli payslip words: Hebrew to English</h3>
+  <ul>
+    <li>Gross, total payments: <span lang="he" dir="rtl">סך הכל תשלומים</span></li>
+    <li>Net salary to be paid: <span lang="he" dir="rtl">שכר נטו לתשלום</span></li>
+    <li>Your pension contribution: <span lang="he" dir="rtl">קרן פנסיה / תגמולי עובד</span></li>
+    <li>Employer's pension contribution: <span lang="he" dir="rtl">תגמולי מעביד</span></li>
+    <li>Severance: <span lang="he" dir="rtl">פיצויים</span></li>
+  </ul>
+  <h3>What if you are paid below the minimum?</h3>
+  <p>Check first that the numbers you typed are correct and that overtime and travel are entered separately. Then ask your employer, or whoever prepares the payslips, why your base pay is below the minimum. For questions about your rights, turn to Kol Zchut, the Histadrut or an employment lawyer. To see how a gross salary turns into take-home pay, use the <a href="/kesef/bruto-neto/en/">gross to net salary calculator</a>, and for percentages use the <a href="/kesef/achuzim/en/">percentage calculator</a>. For the household, there is a <a href="/kesef/taktziv/">family budget (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What does the tool check on the payslip?</summary><p>Whether your pay is above the minimum wage, whether there is a pension contribution, how much was deducted from your gross pay, and your vacation and sick day balances. It also suggests questions for your employer.</p></details>
+  <details><summary>Is my payslip uploaded to the internet?</summary><p>No. The payslip is not uploaded anywhere, and the numbers are saved only on your phone.</p></details>
+  <details><summary>Can I fill in from a PDF payslip?</summary><p>Yes. There is a button that tries to fill in the fields from a PDF file of your payslip. Check that the numbers are correct.</p></details>
+  <details><summary>Does this check replace legal advice?</summary><p>No. It is a general check. For questions about your rights, turn to Kol Zchut, the Histadrut or an employment lawyer.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes. The page opens in the browser on a phone or a computer, and there is nothing to install.</p></details>
+  <details><summary>What is the minimum wage in Israel in 2026?</summary><p>From April 2026 it is ₪6,443.85 a month for a full-time job, or ₪35.40 an hour.</p></details>
+  <details><summary>What is the minimum salary in Israel for a part-time job?</summary><p>The checker takes ₪6,443.85 in proportion to your percentage of a full job: at 50 percent, half of it.</p></details>
+  <details><summary>Does Israel have a minimum wage?</summary><p>Yes, it is set by law and updated every year on 1 April. Youth and apprentices have a different minimum.</p></details>
+  <details><summary>How do I read an Israeli payslip?</summary><p>Start with gross (<span lang="he" dir="rtl">סך הכל תשלומים</span>), net (<span lang="he" dir="rtl">שכר נטו לתשלום</span>) and the pension lines. Then look for your vacation and sick day balances.</p></details>
+  <details><summary>What is the minimum hourly wage in Israel?</summary><p>₪35.40 an hour, from April 2026.</p></details>
+  <details><summary>How many vacation days should I get in Israel?</summary><p>It depends on seniority. In the first years it is at least 12 working days a year in a 5-day week.</p></details>
+</section>
+<!--/seo-txt-->
