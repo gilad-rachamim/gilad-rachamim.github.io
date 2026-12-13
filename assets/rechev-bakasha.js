@@ -5,6 +5,14 @@
   var data = document.getElementById('rb-data');
   if (!box || !data) return;
   var C = JSON.parse(data.textContent), KEY = C.key, st = {}, used = 0;
+  var LG = (document.documentElement.lang || 'he').slice(0, 2);
+  var TX = {
+    he: { pick: 'בוחרים…', demo: '(דוגמה – ממלאים למעלה והנוסח מתעדכן)', guard: 'קודם ממלאים לפחות שדה אחד, כדי שלא תישלח הדוגמה.', copied: 'הועתק ✓', clear: 'לנקות את כל מה שמילאתם כאן?' },
+    en: { pick: 'Choose…', demo: '(Example – fill in the form above and the text updates)', guard: 'Fill in at least one field first, so the example is not sent.', copied: 'Copied ✓', clear: 'Clear everything you filled in here?' },
+    fr: { pick: 'Choisissez…', demo: '(Exemple – remplissez le formulaire ci-dessus et le texte se met à jour)', guard: 'Remplissez d’abord au moins un champ, pour ne pas envoyer l’exemple.', copied: 'Copié ✓', clear: 'Effacer tout ce que vous avez saisi ici ?' },
+    ru: { pick: 'Выберите…', demo: '(Пример – заполните форму выше, и текст обновится)', guard: 'Сначала заполните хотя бы одно поле, чтобы не отправить пример.', copied: 'Скопировано ✓', clear: 'Очистить всё, что вы здесь заполнили?' }
+  };
+  var T = TX[LG] || TX.he;
   try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function field(f) {
@@ -16,7 +24,7 @@
       }).join('') + '</div></div>';
     }
     var inner = type === 'select'
-      ? '<select data-id="' + id + '"><option value="">בוחרים…</option>' + opts.map(function (o) { return '<option' + (v === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>'
+      ? '<select data-id="' + id + '"><option value="">' + T.pick + '</option>' + opts.map(function (o) { return '<option' + (v === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>'
       : type === 'area'
         ? '<textarea rows="3" data-id="' + id + '" placeholder="' + esc(opts[0] || '') + '">' + esc(v) + '</textarea>'
         : '<input type="text" data-id="' + id + '" value="' + esc(v) + '" placeholder="' + esc(opts[0] || '') + '">';
@@ -26,7 +34,7 @@
   function filled() { return Object.keys(st).some(function (k) { return st[k] && st[k].length; }); }
   function text() {
     var demo = !filled(), v = demo ? C.example : st, out = [];
-    if (demo) out.push('(דוגמה – ממלאים למעלה והנוסח מתעדכן)');
+    if (demo) out.push(T.demo);
     out.push('*' + C.title + '*', C.intro);
     C.sections.forEach(function (s) {
       var rows = s[1].map(function (f) {
@@ -60,17 +68,17 @@
   box.addEventListener('change', change);
   function guard(e) {
     if (filled()) return true;
-    e.preventDefault(); $('rb-msg').textContent = 'קודם ממלאים לפחות שדה אחד, כדי שלא תישלח הדוגמה.'; return false;
+    e.preventDefault(); $('rb-msg').textContent = T.guard; return false;
   }
   $('rb-wa').addEventListener('click', function (e) { if (guard(e)) use('wa'); });
   $('rb-mail').addEventListener('click', function (e) { if (guard(e)) use('mail'); });
   $('rb-copy').addEventListener('click', function (e) {
     if (!guard(e)) return;
-    navigator.clipboard.writeText(text()).then(function () { $('rb-msg').textContent = 'הועתק ✓'; use('copy'); });
+    navigator.clipboard.writeText(text()).then(function () { $('rb-msg').textContent = T.copied; use('copy'); });
   });
   $('rb-print').addEventListener('click', function (e) { if (guard(e)) { use('print'); window.print(); } });
   $('rb-clear').addEventListener('click', function () {
-    if (!confirm('לנקות את כל מה שמילאתם כאן?')) return;
+    if (!confirm(T.clear)) return;
     st = {}; try { localStorage.removeItem(KEY); } catch (err) {}
     location.reload();
   });
