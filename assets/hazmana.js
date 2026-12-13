@@ -976,7 +976,7 @@
     document.title = u[3] + T({ he: ' | גילעד רחמים המוהל', ru: ' | Гилад Рахамим · моэль', en: ' | Gilad Rachamim · mohel', fr: ' | Gilad Rachamim · mohel' });
     if (switched) ev('hazmana_kind', { kind: k });
   }
-  var timer = null, cached = null;
+  var timer = null, cached = null, drawRun = 0;
   function render() {
     data = read();
     applyKind();
@@ -988,11 +988,16 @@
       fontsReady.then(function () {
         draw(big, data);
         cached = null; big.toBlob(function (b) { cached = b; }, 'image/png');
-        document.querySelectorAll('.hz-mini canvas').forEach(function (c) {
-          var dd = Object.assign({}, data, { st: c.getAttribute('data-st') });
-          draw(c, dd);
-        });
-        if (poster && !acts.hidden) drawPoster(poster, data, guestUrl(data));
+        // כל ציור מוקטן במשימה נפרדת, כדי שהטלפון לא ייתקע בטעינה (13.12.2026)
+        var run = ++drawRun, minis = [].slice.call(document.querySelectorAll('.hz-mini canvas'));
+        (function next() {
+          setTimeout(function () {
+            if (run !== drawRun) return;
+            var c = minis.shift();
+            if (c) { draw(c, Object.assign({}, data, { st: c.getAttribute('data-st') })); next(); return; }
+            if (poster && !acts.hidden) drawPoster(poster, data, guestUrl(data));
+          }, 0);
+        })();
       });
     }, 120);
   }
