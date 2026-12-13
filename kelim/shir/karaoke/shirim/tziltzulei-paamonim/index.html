@@ -50,10 +50,10 @@ function close(){if(!box)return;clearInterval(t);w.removeEventListener('resize',
 function choose(x){v=x;try{localStorage.setItem(K,x)}catch(e){}close();
 if(x==='no'){off();if(w.fbq)w.fbq('consent','revoke')}else if(w.hkNo&&!gpc)location.reload()}
 function show(){if(box||app()||!d.body)return;var l=(d.documentElement.lang||'he').slice(0,2),o=M==='optin';
-var T=l==='en'?[o?'We measure visits and ads only if you agree.':'We measure visits and ads. You can decline.','Privacy','Accept','Decline','Measurement consent']:l==='ru'?[o?'Мы измеряем посещения и рекламу, только если вы согласны.':'Мы измеряем посещения и рекламу. Можно отказаться.','Конфиденциальность','Согласен','Отказаться','Согласие на измерение']:[o?'אנחנו מודדים כניסות ופרסום רק אם תאשרו.':'אנחנו מודדים כניסות ופרסום. אפשר לסרב.','פרטיות','מאשרים','מסרבים','הסכמה למדידה'];
+var T=l==='en'?[o?'We measure visits and ads only if you agree.':'We measure visits and ads. You can decline.','Privacy','Accept','Decline','Measurement consent']:l==='fr'?[o?'Nous ne mesurons les visites et la publicité qu’avec votre accord.':'Nous mesurons les visites et la publicité. Vous pouvez refuser.','Confidentialité','Accepter','Refuser','Consentement à la mesure']:l==='ru'?[o?'Мы измеряем посещения и рекламу, только если вы согласны.':'Мы измеряем посещения и рекламу. Можно отказаться.','Конфиденциальность','Согласен','Отказаться','Согласие на измерение']:[o?'אנחנו מודדים כניסות ופרסום רק אם תאשרו.':'אנחנו מודדים כניסות ופרסום. אפשר לסרב.','פרטיות','מאשרים','מסרבים','הסכמה למדידה'];
 if(!d.getElementById('hk-cs-css')){var c=d.createElement('style');c.id='hk-cs-css';c.textContent='#hk-cs{position:fixed;left:0;right:0;z-index:60;box-sizing:border-box;max-height:25vh;overflow:auto;padding:.5rem .75rem;background:#fff;color:#1a1a1a;border-top:1px solid #767676;box-shadow:0 -2px 8px rgba(0,0,0,.15);font-size:.9rem;line-height:1.35;text-align:center}#hk-cs p{margin:0 0 .4rem;padding:0;color:#1a1a1a;font-size:.9rem}#hk-cs a{color:#0b4f8a;text-decoration:underline}#hk-cs div{display:flex;gap:.5rem;justify-content:center}#hk-cs button{flex:1;max-width:12rem;min-height:max(44px,2.75rem);margin:0;padding:.25rem .5rem;border:2px solid #17324d;border-radius:.5rem;background:#17324d;color:#fff;font-family:inherit;font-weight:700;font-size:1rem;line-height:1.2;cursor:pointer}@media print{#hk-cs{display:none!important}}';d.head.appendChild(c)}
-box=d.createElement('div');box.id='hk-cs';box.className='no-print';box.dir=l==='en'||l==='ru'?'ltr':'rtl';box.setAttribute('role','region');box.setAttribute('aria-label',T[4]);box.setAttribute('data-nosnippet','');
-box.innerHTML='<p>'+T[0]+' <a href="/kelim/pratiut/">'+T[1]+'</a></p><div><button type="button" data-v="yes">'+T[2]+'</button><button type="button" data-v="no">'+T[3]+'</button></div>';
+box=d.createElement('div');box.id='hk-cs';box.className='no-print';box.dir=l==='en'||l==='fr'||l==='ru'?'ltr':'rtl';box.setAttribute('role','region');box.setAttribute('aria-label',T[4]);box.setAttribute('data-nosnippet','');
+box.innerHTML='<p>'+T[0]+' <a href="/kelim/'+(l==='en'||l==='fr'||l==='ru'?l+'/':'')+'pratiut/">'+T[1]+'</a></p><div><button type="button" data-v="yes">'+T[2]+'</button><button type="button" data-v="no">'+T[3]+'</button></div>';
 box.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(b)choose(b.getAttribute('data-v'))});
 pad=d.body.style.paddingBottom;d.body.appendChild(box);place();t=setInterval(place,1000);w.addEventListener('resize',place)}
 d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-hk-consent]')){e.preventDefault();show()}});
@@ -123,7 +123,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
     <button class="hk-abtn no-print" type="button" aria-label="התאמות נגישות: גודל טקסט וניגודיות" aria-haspopup="dialog" aria-expanded="false" data-a11y><span aria-hidden="true">Aא</span></button>
   </div>
 </header>
-<nav class="hk-lang no-print" dir="ltr" aria-label="בחירת שפה"><a href="/kelim/shir/karaoke/shirim/tziltzulei-paamonim/" lang="he" hreflang="he" data-real aria-current="page">עברית</a><a href="/kelim/en/" lang="en">English</a><a href="/fr/" lang="fr">Français</a><a href="/kelim/ru/" lang="ru">Русский</a></nav>
+<nav class="hk-lang no-print" dir="ltr" aria-label="בחירת שפה"><a href="/kelim/shir/karaoke/shirim/tziltzulei-paamonim/" lang="he" hreflang="he" data-real aria-current="page">עברית</a><a href="/kelim/en/" lang="en">English</a><a href="/kelim/fr/" lang="fr">Français</a><a href="/kelim/ru/" lang="ru">Русский</a></nav>
 <script src="/assets/lang-hint.js?v=d837db81" defer></script>
 <div id="hk-search" class="no-print"></div>
 <nav class="crumbs" aria-label="פירורי לחם"><a href="/kelim/">הכלים של גילעד רחמים</a><span><a href="/kelim/shir/">השיר שלי</a></span><span><a href="/kelim/shir/karaoke/">קריוקי</a></span><span><a href="/kelim/shir/karaoke/shirim/">שירי קריוקי</a></span><span>צלצולי פעמונים</span></nav>
@@ -257,7 +257,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
   <button class="btn btn-gold btn-sm" type="button" data-install>להתקין</button>
   <button class="x" type="button" data-install-close aria-label="סגירה">×</button>
 </div>
-<script src="/assets/kelim.js?v=e7ba4ee6" defer></script>
+<script src="/assets/kelim.js?v=738c97c5" defer></script>
 <script src="/assets/kurs.js?v=2ed8ae6c" defer></script>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ko-copy]');if(!a)return;var t=a.getAttribute('data-ko-copy');try{navigator.clipboard.writeText(t)}catch(_){}var h=document.querySelector('[data-ko-hint]');if(h)h.textContent='שם השיר הועתק: '+t+'. בבוט מדביקים ושולחים.';});

@@ -156,7 +156,7 @@
       var wrap = document.createElement('span');
       wrap.className = 'share-alts';
       var lg = (document.documentElement.lang || 'he').slice(0, 2);
-      var lb = lg === 'en' ? ['SMS', 'Copy link'] : lg === 'ru' ? ['SMS', 'Копировать ссылку'] : ['ב-SMS', 'להעתיק קישור'];
+      var lb = { en: ['SMS', 'Copy link'], fr: ['SMS', 'Copier le lien'], ru: ['SMS', 'Копировать ссылку'] }[lg] || ['ב-SMS', 'להעתיק קישור'];
       wrap.innerHTML = '<a class="btn btn-line btn-sm" href="sms:" data-share-tool="sms">📱 ' + lb[0] + '</a><button class="btn btn-line btn-sm" type="button" data-share-tool="copy">🔗 ' + lb[1] + '</button>';
       if (t) wrap.querySelectorAll('[data-share-tool]').forEach(function (b) { b.setAttribute('data-text', t); });
       a.insertAdjacentElement('afterend', wrap);

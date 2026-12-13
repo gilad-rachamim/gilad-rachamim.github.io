@@ -192,10 +192,10 @@ function close(){if(!box)return;clearInterval(t);w.removeEventListener('resize',
 function choose(x){v=x;try{localStorage.setItem(K,x)}catch(e){}close();
 if(x==='no'){off();if(w.fbq)w.fbq('consent','revoke')}else if(w.hkNo&&!gpc)location.reload()}
 function show(){if(box||app()||!d.body)return;var l=(d.documentElement.lang||'he').slice(0,2),o=M==='optin';
-var T=l==='en'?[o?'We measure visits and ads only if you agree.':'We measure visits and ads. You can decline.','Privacy','Accept','Decline','Measurement consent']:l==='ru'?[o?'Мы измеряем посещения и рекламу, только если вы согласны.':'Мы измеряем посещения и рекламу. Можно отказаться.','Конфиденциальность','Согласен','Отказаться','Согласие на измерение']:[o?'אנחנו מודדים כניסות ופרסום רק אם תאשרו.':'אנחנו מודדים כניסות ופרסום. אפשר לסרב.','פרטיות','מאשרים','מסרבים','הסכמה למדידה'];
+var T=l==='en'?[o?'We measure visits and ads only if you agree.':'We measure visits and ads. You can decline.','Privacy','Accept','Decline','Measurement consent']:l==='fr'?[o?'Nous ne mesurons les visites et la publicité qu’avec votre accord.':'Nous mesurons les visites et la publicité. Vous pouvez refuser.','Confidentialité','Accepter','Refuser','Consentement à la mesure']:l==='ru'?[o?'Мы измеряем посещения и рекламу, только если вы согласны.':'Мы измеряем посещения и рекламу. Можно отказаться.','Конфиденциальность','Согласен','Отказаться','Согласие на измерение']:[o?'אנחנו מודדים כניסות ופרסום רק אם תאשרו.':'אנחנו מודדים כניסות ופרסום. אפשר לסרב.','פרטיות','מאשרים','מסרבים','הסכמה למדידה'];
 if(!d.getElementById('hk-cs-css')){var c=d.createElement('style');c.id='hk-cs-css';c.textContent='#hk-cs{position:fixed;left:0;right:0;z-index:60;box-sizing:border-box;max-height:25vh;overflow:auto;padding:.5rem .75rem;background:#fff;color:#1a1a1a;border-top:1px solid #767676;box-shadow:0 -2px 8px rgba(0,0,0,.15);font-size:.9rem;line-height:1.35;text-align:center}#hk-cs p{margin:0 0 .4rem;padding:0;color:#1a1a1a;font-size:.9rem}#hk-cs a{color:#0b4f8a;text-decoration:underline}#hk-cs div{display:flex;gap:.5rem;justify-content:center}#hk-cs button{flex:1;max-width:12rem;min-height:max(44px,2.75rem);margin:0;padding:.25rem .5rem;border:2px solid #17324d;border-radius:.5rem;background:#17324d;color:#fff;font-family:inherit;font-weight:700;font-size:1rem;line-height:1.2;cursor:pointer}@media print{#hk-cs{display:none!important}}';d.head.appendChild(c)}
-box=d.createElement('div');box.id='hk-cs';box.className='no-print';box.dir=l==='en'||l==='ru'?'ltr':'rtl';box.setAttribute('role','region');box.setAttribute('aria-label',T[4]);box.setAttribute('data-nosnippet','');
-box.innerHTML='<p>'+T[0]+' <a href="/kelim/pratiut/">'+T[1]+'</a></p><div><button type="button" data-v="yes">'+T[2]+'</button><button type="button" data-v="no">'+T[3]+'</button></div>';
+box=d.createElement('div');box.id='hk-cs';box.className='no-print';box.dir=l==='en'||l==='fr'||l==='ru'?'ltr':'rtl';box.setAttribute('role','region');box.setAttribute('aria-label',T[4]);box.setAttribute('data-nosnippet','');
+box.innerHTML='<p>'+T[0]+' <a href="/kelim/'+(l==='en'||l==='fr'||l==='ru'?l+'/':'')+'pratiut/">'+T[1]+'</a></p><div><button type="button" data-v="yes">'+T[2]+'</button><button type="button" data-v="no">'+T[3]+'</button></div>';
 box.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(b)choose(b.getAttribute('data-v'))});
 pad=d.body.style.paddingBottom;d.body.appendChild(box);place();t=setInterval(place,1000);w.addEventListener('resize',place)}
 d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-hk-consent]')){e.preventDefault();show()}});
@@ -761,10 +761,33 @@ def tool_nav(p):
             f'<a class="tn-prev" href="{r[1]["u"]}" rel="prev"><small>הכלי הקודם ב{html_lib.escape(r[0], quote=False)}</small><b>{e(r[1])}</b></a>'
             f'<a class="tn-next" href="{r[2]["u"]}" rel="next"><small>הכלי הבא ב{html_lib.escape(r[0], quote=False)}</small><b>{e(r[2])}</b></a></nav>')
 
+def lang_related(p, lang):
+    """"עוד כלים" בדף בשפה אחרת: רק דפים באותה שפה מאותו אתר, ואם אין – מכל השפה."""
+    mine = sorted(c for c, m in INDEX.items() if m.get("lang") == lang and c != p and c not in I18N.virtual and c.rstrip("/").rsplit("/", 1)[1] not in SEO_SKIP)
+    dom = p.split("/")[1]
+    pool = [c for c in mine if c.split("/")[1] == dom]
+    pool = pool if len(pool) >= 3 else mine
+    if not pool:
+        return ""
+    i = sum(map(ord, p)) % len(pool)
+    pick = [pool[(i + k) % len(pool)] for k in range(min(4, len(pool)))]
+
+    def card(c):
+        d = INDEX[c]["description"]
+        d = d if len(d) <= 95 else d[:95].rsplit(" ", 1)[0].rstrip(" ,.:;–-(") + "…"
+        return f'<a href="{c}"><b>{html_lib.escape(INDEX[c]["_name"], quote=False)}</b><span>{html_lib.escape(d, quote=False)}</span></a>'
+    ui, hub = LANG_UI[lang], I18N.home(p, lang)
+    name = i18n.T[lang]["gen"]["domains"].get(dom, dom)
+    return ('\n<section class="k-sec rel no-print" aria-labelledby="rel-h">\n  <h2 id="rel-h">' + ui["rel"] + '</h2>\n  <div class="dom">'
+            + "".join(card(c) for c in pick) + f'</div>\n  <p class="rel-all"><a class="gold" href="{hub}">{ui["all"]} “{name}” →</a></p>\n</section>\n')
+
+
 def seo_related(p):
     meta = INDEX.get(p)
     if not meta or meta.get("no_rel") or seo_is_hub(p) or p.rstrip("/").rsplit("/", 1)[1] in SEO_SKIP:
         return ""
+    if meta.get("lang"):
+        return lang_related(p, meta["lang"])
     v2 = seo_related_v2(p, meta)
     if v2 is not None:
         return v2
@@ -1426,7 +1449,7 @@ def build_catalog():
         u = "/" + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
         if u in ("/mapa/", "/") or u.startswith("/mohel/"):
             continue
-        if any(u.startswith(i) for i in tp["info"]):
+        if any(i18n.he_of(u).startswith(i) for i in tp["info"]):  # גם הגרסאות בשפות (פרטיות, תקנון, נגישות)
             continue
         _h1 = re.search(r"<h1[^>]*>(.*?)</h1>", _raw, re.S)
         h1 = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _h1.group(1))).strip() if _h1 else ""
