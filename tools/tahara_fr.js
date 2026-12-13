@@ -15,7 +15,7 @@ const tyHtml = s => s.replace(/>([^<]+)</g, (m, t) => '>' + ty(t) + '<');
 const qa = [
   ['Qu’est-ce qu’un calendrier mikvé ?', 'Un calendrier mikvé est un calculateur qui détermine les dates clés des lois de la pureté familiale (taharat hamichpaha) : les jours où il faut être vigilante face à de nouvelles règles (le veset, ou onah), le jour le plus tôt pour le hefsek tahara, les sept jours propres et la nuit de l’immersion au mikvé. Cette page le fait gratuitement dans votre navigateur, pour cinq coutumes.'],
   ['Quand aller au mikvé ?', 'L’immersion a lieu la nuit, après la tombée de la nuit, à la suite du hefsek tahara et des sept jours propres. Si le premier jour des saignements est le jour 1, le hefsek tahara se fait au plus tôt le jour 4 ou 5 selon la coutume, les jours propres sont les sept jours qui suivent, et la nuit du mikvé est le soir qui suit le septième jour propre. Le calculateur ci-dessus indique le soir exact pour vos dates.'],
-  ['Combien de jours attendre avant le hefsek tahara ?', 'Cela dépend de la coutume. Dans les sources utilisées ici, le hefsek tahara se fait au plus tôt le jour 4 pour les communautés séfarades et marocaines qui suivent le Rav Ovadia Yossef, et le jour 5 pour les Ashkénazes, les Habad et le Ben Ich ‘Haï / Rav Mordekhaï Eliahou. Le premier jour des saignements compte comme jour 1. Quand une coutume n’a pas été vérifiée dans les sources écrites, la page affiche le chiffre le plus strict et indique de demander à un rav.'],
+  ['Combien de jours attendre avant le hefsek tahara ?', 'Cela dépend de la coutume. Dans les sources utilisées ici, le hefsek tahara se fait au plus tôt le jour 4 pour les communautés séfarades et marocaines qui suivent le Rav Ovadia Yossef, et le jour 5 pour les Ashkénazes, les Habad et selon le Ben Ich ‘Haï / Rav Mordekhaï Eliahou. Le premier jour des saignements compte comme jour 1. Quand une coutume n’a pas été vérifiée dans les sources écrites, la page affiche le chiffre le plus strict et indique de demander à un rav.'],
   ['Qu’est-ce que le veset (ou onah) ?', 'Un veset est un moment où une femme peut s’attendre à ses règles, et une onah est chaque demi-journée (le jour ou la nuit) pendant laquelle on les guette. Les principaux sont le 30e jour à partir des dernières règles (onah beinonit), la même date hébraïque le mois suivant (veset ha’hodech) et le même intervalle qu’entre les deux dernières règles (veset haflaga). Ce sont les jours où l’on évite les rapports, sauf instructions claires d’un rav.'],
   ['Que faire si le soir du mikvé tombe Chabbat ou Yom Kippour ?', 'Le calculateur signale ces cas. Si le septième jour propre se termine à Yom Kippour ou à Ticha Béav, l’immersion est repoussée à la nuit suivante. Si la nuit du mikvé tombe un vendredi soir, un soir de Yom Tov ou le samedi soir, la page affiche une remarque, et pour savoir précisément quoi faire, adressez-vous à votre rav ou à votre madrikhat kala (enseignante des futures mariées).'],
   ['Ce calculateur remplace-t-il la question au rav ?', 'Non. C’est une aide au calcul et à la mémoire, pas une décision de halakha. Partout où les sources ne donnent pas de réponse claire, ou si la situation est inhabituelle (un veset fixe, grossesse, allaitement, traitement hormonal, une tache douteuse), la page indique de demander à un rav ou à une madrikhat kala qualifiée.'],
@@ -30,7 +30,7 @@ const faqHtml = '<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">\n  
   qa.map(([q, a]) => `  <details><summary>${q}</summary><p>${a}</p></details>`).join('\n') + '\n</section>';
 
 const src = [
-  ['Onah beinonit : le 30e jour après les règles', 'Choul’han Aroukh Yoré Déa 189:1 ; ‘Hokhmat Adam 112:5'],
+  ['Onah beinonit : le 30e jour à partir des règles', 'Choul’han Aroukh Yoré Déa 189:1 ; ‘Hokhmat Adam 112:5'],
   ['Veset ha’hodech : même date hébraïque le mois suivant', 'Choul’han Aroukh Yoré Déa 189:2, 6'],
   ['Veset haflaga : le même intervalle à nouveau', 'Choul’han Aroukh Yoré Déa 189:2 ; ‘Hokhmat Adam 112:7'],
   ['Or zaroua : l’onah qui précède le veset', 'Chakh Yoré Déa 184, note 7'],
@@ -66,7 +66,7 @@ const body = `<header class="k-hero no-print">
     <div class="tm-form">
       <label for="tm-start">Premier jour des saignements<input type="date" id="tm-start"></label>
       <label for="tm-method">Votre coutume<select id="tm-method"></select></label>
-      <label for="tm-hefsek">Hefsek tahara, s’il est plus tardif que le plus tôt possible <span class="opt">(facultatif)</span><input type="date" id="tm-hefsek"></label>
+      <label for="tm-hefsek">Hefsek tahara, s’il a été fait après la date au plus tôt <span class="opt">(facultatif)</span><input type="date" id="tm-hefsek"></label>
     </div>
     <div id="tm-out" aria-live="polite"><p class="tm-hint">Choisissez le jour où les règles ont commencé, et le résultat s’affiche ici.</p></div>
     <p class="no-print"><button class="btn btn-line btn-sm" type="button" id="tm-reset">Effacer</button> <button class="btn btn-line btn-sm" type="button" onclick="window.print()">Imprimer</button></p>
@@ -102,7 +102,7 @@ const body = `<header class="k-hero no-print">
   <h3>Qu’est-ce que le mikvé, le bain rituel juif ?</h3>
   <p>Un mikvé (ou mikveh) est un bassin d’eau, en partie de pluie ou de source naturelle, construit selon les prescriptions de la loi juive. Il sert à plusieurs usages : aux femmes mariées après les jours de nidda, à ceux qui se convertissent au judaïsme et à certains hommes avant Chabbat et les fêtes. On y immerge aussi la vaisselle neuve.</p>
   <h3>Mikvé femme à Paris, en France ou en Israël : où aller</h3>
-  <p>Presque chaque communauté juive a un mikvé, supervisé par un rav, et un rav local ou le bureau de la communauté peut vous dire où il se trouve et quand il est ouvert. Beaucoup de responsables du mikvé (balaniyot) sont des femmes chaleureuses et discrètes qui aident à ce que la visite se passe bien. Demandez à votre rav ou à votre madrikhat kala avant votre première visite.</p>
+  <p>Presque chaque communauté juive a un mikvé, supervisé par un rav, et un rav local ou le bureau de la communauté peut vous dire où il se trouve et quand il est ouvert. Beaucoup de préposées au mikvé (balaniyot) sont des femmes chaleureuses et discrètes qui aident à ce que la visite se passe bien. Demandez à votre rav ou à votre madrikhat kala avant votre première visite.</p>
   <h3>Se préparer au mikvé</h3>
   <p>Avant l’immersion, la femme se lave, se lave les cheveux, nettoie ses ongles et retire tout ce qui pourrait faire écran entre elle et l’eau, comme les bijoux, le vernis et les pansements. Chaque mikvé a sa propre salle de préparation et ses propres consignes, et une madrikhat kala peut en revoir les détails avec vous. Le calculateur donne uniquement des dates ; la préparation et la manière de s’immerger s’apprennent auprès d’une enseignante.</p>
   <h3>Les sources du calculateur</h3>

@@ -276,7 +276,7 @@
     }
     function nextHolidayText(d) {
       var n = nextHoliday(d); if (!n) return '';
-      return (L ? L.inDays(n.days) : n.days === 1 ? 'מחר' : 'בעוד ' + n.days + ' ימים') + ': ' + n.name + ' (' + wd(n.a) + ', ' + ltr(dmy(n.a)) + ')';
+      return (L ? L.inDays(n.days) : n.days === 1 ? 'מחר' : 'בעוד ' + n.days + ' ימים') + (L && L.colon || ': ') + n.name + ' (' + wd(n.a) + ', ' + ltr(dmy(n.a)) + ')';
     }
     function upcomingHtml(d, n) {   // n המועדים הקרובים עם ספירת ימים (דף החגים)
       var hy = new HD(d).getFullYear(), rows = holidays(hy).concat(holidays(hy + 1)), k = key(d), out = [];
@@ -378,7 +378,7 @@
         (lines.length ? '\n' + lines.join(' · ') : '') + (p && hdate.getDay() !== 6 ? '\nפרשת השבוע: ' + p : '') + '\n\nתאריך עברי והמרת תאריכים: ' + url;
     }
     function todayLine(t) {   // שורה אחת, לראש דף הלוח
-      return wd(t.civ) + ', ' + greg(t.civ) + ' · ' + heb(t.hdDay) + (t.after ? tr(' (אחרי השקיעה: כבר ') + heb(t.hd, true) + ')' : '');
+      return wd(t.civ) + (L && L.wdSep || ', ') + greg(t.civ) + ' · ' + heb(t.hdDay) + (t.after ? tr(' (אחרי השקיעה: כבר ') + heb(t.hd, true) + ')' : '');
     }
     function nextDaysHtml(civ, n, stat) {
       var map = evMap(civ, add(civ, n)), h = '<table class="iv-tbl"><thead><tr><th scope="col">יום</th><th scope="col">תאריך עברי</th></tr></thead><tbody>';

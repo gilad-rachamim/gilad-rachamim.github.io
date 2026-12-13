@@ -110,7 +110,7 @@ const block = ([id, who, resp, note]) => [
 ].filter(Boolean).join('\n');
 
 const END = TR.h6.slice(TR.h6.lastIndexOf('Baroukh')).replace(/\.$/, '');
-const tail = k => TR[k].slice(TR[k].indexOf('boré')).replace(/\.$/, '');
+const tail = k => { const i = TR[k].indexOf('Boré'); assert(i >= 0, k); return TR[k].slice(i).replace(/^B/, 'b').replace(/\.$/, ''); };
 
 const FAQ = [
   ['Comment s’appelle la prière de la Havdala en français ?',
@@ -192,7 +192,7 @@ ${ROWS.map(block).join('\n')}
   <p>La dernière bénédiction énumère ce que Dieu a séparé : le saint du profane, la lumière des ténèbres, Israël des nations, le septième jour des six jours de travail. En la disant, nous reconnaissons que tous les temps ne se valent pas et que la sainteté de Chabbat est à part.</p>
 
   <h2>Havdala phonétique : comment la lire</h2>
-  <p>Les mots sont écrits comme on les prononce dans la plupart des synagogues en Israël, à la manière française. « kh » est le son guttural de la jota espagnole (les lettres <span lang="he" dir="rtl">ח</span> et <span lang="he" dir="rtl">כ</span>) ; « ch » se lit comme dans « chat » ; « ou » comme dans « nous » ; « gu » est toujours dur ; « h » se prononce en soufflant légèrement. Toutes les consonnes finales se prononcent et il n’y a pas de voyelle nasale : « an », « èm » se lisent « ane », « ème ». « aï » se dit comme « ail » sans le l mouillé. L’apostrophe sépare deux sons. Le Nom de Dieu est écrit avec un trait d’union (A-donaï) par respect. Dans beaucoup de communautés achkénazes, certains mots se prononcent autrement, par exemple « boroukh » au lieu de « baroukh » : les deux sont justes. Les quatre bénédictions finissent par « boré peri hagafène » (vin), « ${tail('h4')} » (épices), « ${tail('h5')} » (feu) et « hamavdil bène kodèch lekhol » (séparation).</p>
+  <p>Les mots sont écrits comme on les prononce dans la plupart des synagogues en Israël, à la manière française. « kh » est le son guttural de la jota espagnole (les lettres <span lang="he" dir="rtl">ח</span> et <span lang="he" dir="rtl">כ</span>) ; « ch » se lit comme dans « chat » ; « ou » comme dans « nous » ; « gu » est toujours dur ; « h » se prononce en soufflant légèrement. Toutes les consonnes finales se prononcent et il n’y a pas de voyelle nasale : « an », « èm » se lisent « ane », « ème ». « aï » se prononce comme le mot « ail ». L’apostrophe sépare deux sons. Le Nom de Dieu est écrit avec un trait d’union (A-donaï) par respect. Dans beaucoup de communautés achkénazes, certains mots se prononcent autrement, par exemple « boroukh » au lieu de « baroukh » : les deux sont justes. Les quatre bénédictions finissent par « boré peri hagafène » (vin), « ${tail('h4')} » (épices), « ${tail('h5')} » (feu) et « hamavdil béne kodèch lekhol » (séparation).</p>
 
   <h2>Autres outils juifs gratuits</h2>
   <ul>

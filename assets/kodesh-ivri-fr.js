@@ -53,10 +53,10 @@
     'Erev Shavuot': ['Veille de Chavouot', 'Veille de Chavouot'],
     'Tzom Tammuz': ['17 Tamouz', 'Jeûne du 17 Tamouz'],
     'Shabbat Chazon': ['Chabbat ‘Hazon', 'Chabbat ‘Hazon'],
-    "Erev Tish'a B'Av": ['Veille du 9 Av', 'Veille de Ticha BeAv'],
-    "Tish'a B'Av": ['Ticha BeAv', 'Ticha BeAv (jeûne du 9 Av)'],
+    "Erev Tish'a B'Av": ['Veille du 9 Av', 'Veille de Ticha Béav'],
+    "Tish'a B'Av": ['Ticha Béav', 'Ticha Béav (jeûne du 9 Av)'],
     'Shabbat Nachamu': ['Chabbat Na’hamou', 'Chabbat Na’hamou'],
-    "Tu B'Av": ['Tou BeAv', 'Tou BeAv'],
+    "Tu B'Av": ['Tou Béav', 'Tou Béav'],
     'Leil Selichot': ['Seli’hot', 'Premières Seli’hot (usage ashkénaze), samedi soir']
   };
   // noms des parachiot (mêmes orthographes que assets/shabbat-en.js, FR_NAMES)
@@ -73,7 +73,7 @@
     'אין בחודש הזה חגים או מועדים מיוחדים.': 'Pas de fête ni de jour particulier ce mois-ci.',
     'פרשת השבוע: ': 'Paracha de la semaine : ',
     'התאריך העברי מתחיל כבר בערב שלפני, עם השקיעה.': 'La date hébraïque commence la veille au soir, au coucher du soleil.',
-    'ערב החג:': 'La fête commence au soir :', 'הצום נכנס בערב': 'Le jeûne commence au soir :', 'נר ראשון: בערב': 'Première bougie au soir :', 'ליל הסדר: בערב': 'Soir du Séder :',
+    'ערב החג:': 'La fête commence le soir :', 'הצום נכנס בערב': 'Le jeûne commence le soir :', 'נר ראשון: בערב': 'Première bougie le soir :', 'ליל הסדר: בערב': 'Soir du Séder :',
     'נדחה ביום': 'décalé d’un jour', 'השנה המועד הוזז ביום, בגלל השבת': 'cette année la date est décalée d’un jour à cause de Chabbat',
     'חג או מועד': 'Fête', 'תאריך לועזי': 'Date', 'שבתון': 'chômé', 'יום טוב': 'Yom Tov',
     ' (אחרי השקיעה: כבר ': ' (après le coucher du soleil, nous sommes déjà le ',
@@ -87,7 +87,7 @@
     'יום הזיכרון לשואה ולגבורה': 'Yom HaShoah (souvenir de la Shoah)', 'יום הזיכרון לחללי מערכות ישראל': 'Yom HaZikaron (jour du souvenir en Israël)',
     'יום העצמאות': 'Yom Haatsmaout (indépendance d’Israël)', 'ל״ג בעומר': 'Lag Baomer', 'יום ירושלים': 'Jour de Jérusalem', 'שבועות': 'Chavouot',
     'שמיני עצרת': 'Chemini Atséret', 'שמחת תורה': 'Sim’hat Torah', 'שביעי ואחרון של פסח': 'Derniers jours de Pessah',
-    'צום י״ז בתמוז': 'Jeûne du 17 Tamouz', 'תשעה באב': 'Ticha BeAv (jeûne du 9 Av)', 'ט״ו באב': 'Tou BeAv'
+    'צום י״ז בתמוז': 'Jeûne du 17 Tamouz', 'תשעה באב': 'Ticha Béav (jeûne du 9 Av)', 'ט״ו באב': 'Tou Béav'
   };
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function mon(m, leap) { return m === 12 && leap ? 'Adar I' : HMN[m]; }
@@ -97,7 +97,7 @@
   function dm(d) { return day(d.getDate()) + ' ' + GS[d.getMonth()]; }
   function plur(n, w) { return n + ' ' + w + (n > 1 ? 's' : ''); }
   var L = {
-    lang: 'fr', ws: 1, dia: true, GM: GM.map(cap), WD: WD, COL: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'], PARSHA: PARSHA, T: T,
+    lang: 'fr', colon: '\u00a0: ', wdSep: ' ', ws: 1, dia: true, GM: GM.map(cap), WD: WD, COL: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'], PARSHA: PARSHA, T: T,
     place: function (dia) {
       return dia ? { slug: 'paris', name: 'Paris', loc: 'à Paris', lat: 48.8566, lon: 2.3522, tz: 'Europe/Paris' }
         : { slug: 'yerushalaim', name: 'Jérusalem', loc: 'à Jérusalem', lat: 31.778, lon: 35.235, tz: 'Asia/Jerusalem' };
