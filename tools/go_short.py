@@ -35,6 +35,7 @@ SHARE = {  # שליחת המדריך להורים לחבר
     "sefer-kesef-taktziv": "/kesef/taktziv/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
     "sefer-kesef-bruto": "/kesef/bruto-neto/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
     "sefer-kesef-tlush": "/kesef/tlush/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-sirtonim": "https://www.youtube.com/playlist?list=PLdx6pCHaDiqM",  # 6 שורטים מהספר (13.12.2026)
     "sefer-kesef-ribit": "/kesef/ribit-dribit/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
     "sefer-kesef-halvaa": "/kesef/halvaa/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
     "sefer-kesef-zikna": "/kesef/kitzbat-zikna/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
