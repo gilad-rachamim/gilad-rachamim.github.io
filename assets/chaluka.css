@@ -96,7 +96,7 @@ body.ch.tz{background:#7d0000}
 .ch.tz .ch-brand{background:#3a0000}
 .tz-hero{max-width:40rem;margin:0 auto;padding:0 8px}
 .tz-hero canvas{display:block;width:100%;height:auto;border-radius:18px;border:4px solid #ffe14d;box-sizing:border-box}
-.tz-ctl{display:flex;gap:8px;justify-content:center;margin:8px 0 0}
+.tz-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 0}
 .tz-ctl button{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .tz-made{text-align:center;font-size:.9rem;color:#ffe3e3;margin:6px 0}
 .ch.tz .ch-by,.ch.tz .ch-stats,.ch.tz .ch-clock,.ch.tz .ch-fine,.ch.tz .ch-rep,.ch.tz .ch-x{color:#ffe3e3}
@@ -105,3 +105,12 @@ body.ch.tz{background:#7d0000}
 .ch.tz .ch-btn.huge,.ch.tz a.ch-btn{color:#5a0000}
 .ch.tz a.ch-btn.line{color:#fff}
 .ch.tz .ch-btn.go,.ch.tz a.ch-btn.go{color:#062b16}
+
+.tz-extra{margin:10px 0;padding:12px;border-radius:16px;background:rgba(0,0,0,.3);text-align:center}
+.tz-status{width:100%;min-height:60px;border:0;border-radius:14px;background:#3ddc84;color:#062b16;font:inherit;font-weight:800;font-size:1.25rem;cursor:pointer}
+.tz-goal p{margin:12px 0 6px;font-size:1.15rem;font-weight:700}
+.tz-goal b,.tz-left b{color:#ffe14d;font-size:1.4rem}
+.tz-goal .ch-bar{height:18px}
+.tz-left{margin:10px 0 0;font-size:1.15rem;font-weight:700}
+
+.tz-tap{text-align:center;margin:8px 0 0;font-weight:800;font-size:1.15rem;color:#ffe14d}
