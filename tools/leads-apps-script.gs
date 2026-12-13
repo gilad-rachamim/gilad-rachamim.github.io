@@ -44,6 +44,7 @@ function doPost(e) {
     // הסרה בלחיצה אחת (RFC 8058): תוכנת המייל שולחת POST לקישור ההסרה
     if (p.u && p['List-Unsubscribe'] === 'One-Click') { unsubscribe_(p.u); return txt('ok'); }
     if (p._honey) return txt('ok');                       // בוט
+    if (isBlocked_(p)) return txt('ok');                // כתובת או טלפון בלשונית "חסומים": בלי שורה, בלי מייל, בלי התראה
     if (p._bk) return txt(bakashaMail(p));                // בקשות כלים: מייל אישור / "הכלי מוכן"
     if (clean(p['מקור']) === KESHER_MAIL_SRC) return txt(kesherMail_(p));   // "קשר לחיים": מתנה על 3 ומייל חד-פעמי, לפי nonce מהשרת
     if (clean(p['מקור']) === KESHER_SRC) return txt(kesherJoin_(p));   // הצטרפות ל"קשר לחיים" מדף המתנה: המתנה השנייה במייל
@@ -2520,6 +2521,30 @@ function encodeRfc2047(s) { return '=?UTF-8?B?' + Utilities.base64Encode(s, Util
 function log(msg) {
   try { sheet(SpreadsheetApp.getActive(), CFG.SHEET_LOG, ['תאריך', 'הודעה']).appendRow([new Date(), msg]); } catch (e) {}
 }
+// חסימה מהרשמה (13.12.2026): לשונית "חסומים" בגיליון, עמודה A – מייל או טלפון בשורה. שום פרט אישי לא בקוד
+function blockKey_(v) {
+  var s = String(v || '').replace(/[‎‏‪-‮⁦-⁩]/g, '').trim().toLowerCase();
+  if (/^[^\s@]+@[^\s@]+$/.test(s)) {
+    var at = s.lastIndexOf('@'), user = s.slice(0, at).split('+')[0], host = s.slice(at + 1);
+    if (host === 'gmail.com' || host === 'googlemail.com') { user = user.replace(/\./g, ''); host = 'gmail.com'; }
+    return user + '@' + host;
+  }
+  var digits = s.replace(/\D/g, '');
+  return /^[\d\s+().-]+$/.test(s) && digits.length >= 9 ? digits.slice(-9) : '';
+}
+function isBlocked_(p) {
+  try {
+    var cache = CacheService.getScriptCache(), raw = cache.get('blocked');
+    if (raw === null) {
+      var sh = SpreadsheetApp.getActive().getSheetByName('חסומים');
+      raw = JSON.stringify(sh ? sh.getDataRange().getValues().map(function (r) { return blockKey_(r[0]); }).filter(String) : []);
+      cache.put('blocked', raw, 300);
+    }
+    var list = JSON.parse(raw);
+    return list.length > 0 && Object.keys(p).some(function (k) { var key = blockKey_(p[k]); return key !== '' && list.indexOf(key) > -1; });
+  } catch (e) { return false; }   // תקלה ברשימה לא מפילה הרשמות
+}
+
 function txt(s) { return ContentService.createTextOutput(s); }
 function page(h, p) {
   return HtmlService.createHtmlOutput('<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:Arial,sans-serif;background:#16130f;color:#f5ecda;padding:3rem 1.5rem;text-align:center"><h1 style="color:#c9a55c">' + h + '</h1><p style="font-size:1.1rem">' + p + '</p></body></html>');
