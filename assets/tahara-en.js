@@ -28,8 +28,8 @@
   };
   var EN = {
     methods: METHODS, alert: ALERT, unv: UNV,
-    night: function (g, h) { return 'Night: evening of ' + g + ' (after nightfall) &middot; ' + h; },
-    day: function (g, h) { return 'Day: ' + g + ' &middot; ' + h; },
+    night: function (g, h) { return 'Night: evening of ' + g + ' (after nightfall) · ' + h; },
+    day: function (g, h) { return 'Day: ' + g + ' · ' + h; },
     hintM: 'Choose the day the period began, and the result appears here.',
     hintV: 'Enter the start of the last period, and the days to be careful appear here.',
     earliest: 'Earliest hefsek tahara',
@@ -37,7 +37,7 @@
     yours: 'Your hefsek tahara', clean: 'Seven clean days', to: function (a, b) { return a + ' to ' + b; },
     cleanNote: 'Counted from the day after the hefsek tahara',
     mikvah: 'Mikvah night', eve: function (g) { return 'Evening of ' + g; },
-    begins: function (h) { return 'After nightfall &middot; the night that begins ' + h; },
+    begins: function (h) { return 'After nightfall · the night that begins ' + h; },
     mNote: 'Dates assume the bleeding stopped and the hefsek tahara and every one of the seven days were kept as your rabbi taught you. If anything differs, ask a rabbi.',
     beinonit: 'Onah beinonit (the 30th day)', beinonitN: 'Day 30 counting the day of the period as day 1.',
     chodesh: 'Veset hachodesh (same Hebrew date next month)',
@@ -46,6 +46,7 @@
     haflaga: 'Veset haflagah (same interval again)',
     haflagaN: function (n) { return 'The interval between the last two periods was ' + n + ' days, counting both days.'; },
     from: 'From the period that began: ',
+    morocco: 'Moroccan custom: 5 days, as instructed by Rabbi Shaul Azriel. The original North African custom was 7 days; if that is your practice, count 7. Important: the 5 days are the preferred practice (lechatchila). In pressing circumstances there is much room to be lenient, following the Shulchan Aruch: (a) 4 days suffice, with the hefsek tahara on day 4 (counted by the Shulchan Aruch from the day of relations, YD 196:11); (b) even without waiting 4 days, wash that place well with warm water (or wipe it thoroughly), make the hefsek tahara as soon as the bleeding stops, and start the seven clean days the next day (YD 196:13). In practice, ask a rabbi.',
     orZarua: function (rec, w) { return 'Or zarua: the onah just before each of these ' + (rec ? 'is recommended as a stricter practice' : 'is also kept') + ' in your custom (' + w + ' before the 30th day).'; },
     d31: 'Ashkenazi custom: the 31st day is kept in addition to the 30th, so a full month shows two days to be careful.',
     h24: 'Chabad custom: the whole 24 hours of the 30th day.',
@@ -92,6 +93,7 @@
     haflaga: 'Veset haflaga (le même intervalle à nouveau)',
     haflagaN: function (n) { return 'L’intervalle entre les deux dernières règles était de ' + n + ' jours, les deux jours compris.'; },
     from: 'À partir des règles commencées\u00a0: ',
+    morocco: 'Coutume marocaine\u00a0: 5 jours, selon l’instruction du Rav Chaoul Azriel. La coutume d’origine en Afrique du Nord était de 7 jours\u00a0; si vous la suivez, comptez 7. Important\u00a0: les 5 jours sont la pratique a priori (lekhatekhila). En cas de nécessité pressante, il y a largement place pour être indulgent, selon le Choul’han Aroukh\u00a0: (a) 4 jours suffisent, avec le hefsek tahara le 4e jour (le Choul’han Aroukh compte à partir du jour des rapports, YD 196,11)\u00a0; (b) même sans attendre 4 jours, bien laver cet endroit à l’eau chaude (ou l’essuyer soigneusement), faire le hefsek tahara dès que le saignement cesse et commencer les sept jours propres le lendemain (YD 196,13). En pratique, demandez à un rav.',
     orZarua: function (rec, w) { return 'Or zaroua\u00a0: l’onah qui précède immédiatement chacune de ces dates ' + (rec ? 'est recommandée comme pratique plus stricte' : 'est également observée') + ' selon votre coutume (avant le 30e jour\u00a0: ' + w + ').'; },
     d31: 'Coutume ashkénaze\u00a0: le 31e jour est observé en plus du 30e, si bien qu’un mois plein donne deux jours de vigilance.',
     h24: 'Coutume Habad\u00a0: les 24 heures entières du 30e jour.',
@@ -146,6 +148,7 @@
       notes.push(t);
     });
     (p.unverified || []).forEach(function (u) { if (S.unv[u]) notes.push(S.unv[u]); });
+    if (p.id === 'morocco') notes.push(S.morocco);
     if (notes.length) h += '<ul class="tm-warn">' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
     h += '<p class="tm-note">' + S.mNote + '</p>';
     out.innerHTML = h;

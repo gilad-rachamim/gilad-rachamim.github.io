@@ -67,6 +67,7 @@ test('מרוקו: כמו ספרדים בחישוב', () => {
   const b = T.compute([day('2026-10-12'), day('2026-11-13')], P.sephardi_ovadia).onot.map(o => o.ymd + o.type).join();
   assert.equal(a, b);
 });
+test('מרוקו: הפסק מהיום החמישי (הרב עזריאל)', () => { assert.equal(P.morocco.minDays, 5); assert.ok(!P.morocco.unverified.includes('min_days')); });
 test('אין ראיות – אין עונות', () => assert.equal(T.compute([], P.ashkenaz).onot.length, 0));
 test('סדר הראיות לא משנה', () => {
   const a = T.compute([day('2026-10-12'), day('2026-11-13')], P.sephardi_ovadia).onot.map(o => o.ymd + o.type).join();
