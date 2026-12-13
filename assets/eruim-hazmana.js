@@ -674,6 +674,21 @@
 
   // ---------- PDF (jsPDF מקומי; העברית היא תמונה, הקישורים מעליה) ----------
   var CREDIT_URL = 'https://hakelim.com/kelim/eruim/hazmana/?utm_source=pdf&utm_medium=eruim_hazmana';
+  // jsPDF (360KB) נטען רק כשמתקרבים להפקה: נגיעה/מיקוד ראשון בדף, או לחיצה על כפתור PDF (13.12.2026)
+  var pdfLib = null;
+  function loadPdf() {
+    if (window.jspdf) return Promise.resolve();
+    if (!pdfLib) pdfLib = new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = '/assets/vendor/jspdf/jspdf-2.5.1.umd.min.js';
+      s.integrity = 'sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==';
+      s.crossOrigin = 'anonymous';
+      s.onload = res;
+      s.onerror = function () { pdfLib = null; s.remove(); rej(new Error('jspdf')); };
+      document.head.appendChild(s);
+    });
+    return pdfLib;
+  }
   function jsPdf() { return window.jspdf && window.jspdf.jsPDF ? new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true }) : null; }
   function linkStrip(th, bgColor, items) {
     var c = document.createElement('canvas'); c.width = W; c.height = 130;
@@ -1009,8 +1024,8 @@
       fontsReady.then(function () {
         draw(big, data);
         cached = null; try { big.toBlob(function (b) { cached = b; }, 'image/png'); } catch (e) {}
-        form.querySelectorAll('.eh-mini canvas').forEach(function (c) { draw(c, Object.assign({}, data, { st: c.getAttribute('data-st') })); });
-        drawPoster(poster, data, guestUrl(data));
+        form.querySelectorAll('.eh-mini canvas').forEach(function (c) { var d = Object.assign({}, data, { st: c.getAttribute('data-st') }); lazyDraw(c, function () { draw(c, d); }); });
+        var pd = data; lazyDraw(poster, function () { drawPoster(poster, pd, guestUrl(pd)); });
       });
     }, first ? 0 : 140);
   }
@@ -1045,14 +1060,22 @@
     if (cached) go(cached); else blob().then(go);
   });
   on('#a-down', 'img', function () { blob().then(download); });
-  on('#a-pdf', 'pdf', function () {
-    var doc = messagePdf(big, data);
-    if (doc) doc.save(fileName('pdf')); else alert('ה-PDF לא נטען. רעננו את הדף ונסו שוב.');
-  });
-  on('#a-poster', 'pdf', function () {
-    var doc = posterPdf(data, guestUrl(data));
-    if (doc) doc.save('modaa-' + fileName('pdf')); else alert('ה-PDF לא נטען. רעננו את הדף ונסו שוב.');
-  });
+  function savePdf(make, name) {
+    loadPdf().then(function () { var doc = make(); if (!doc) throw new Error('jspdf'); doc.save(name); })
+      .catch(function () { alert('ה-PDF לא נטען. רעננו את הדף ונסו שוב.'); });
+  }
+  on('#a-pdf', 'pdf', function () { savePdf(function () { return messagePdf(big, data); }, fileName('pdf')); });
+  on('#a-poster', 'pdf', function () { savePdf(function () { return posterPdf(data, guestUrl(data)); }, 'modaa-' + fileName('pdf')); });
+  ['pointerdown', 'keydown', 'focusin'].forEach(function (n) { document.addEventListener(n, function () { loadPdf().catch(function () {}); }, { once: true, capture: true }); });
+  // תמונות ממוזערות ומודעה מצוירות רק כשמתקרבים אליהן
+  var inView = new WeakSet(), jobs = new WeakMap();
+  var io = window.IntersectionObserver && new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) { inView.delete(e.target); return; }
+      inView.add(e.target); var f = jobs.get(e.target); jobs.delete(e.target); if (f) f();
+    });
+  }, { rootMargin: '200px' });
+  function lazyDraw(c, fn) { if (!io || inView.has(c)) return fn(); jobs.set(c, fn); io.observe(c); }
   on('#a-wa', 'wa', function (e) { e.currentTarget.href = 'https://wa.me/?text=' + encodeURIComponent(waText(data)); });
   on('#a-text', 'wa', function (e) { copy(waText(data), e.currentTarget); });
   on('#a-link', 'link', function (e) { copy(guestUrl(data), e.currentTarget); });

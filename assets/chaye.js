@@ -313,11 +313,22 @@
   // ---------- תצוגה חיה ----------
   var previewOn = false, pStart = 0;
   function secs() { return +val('secs') || 7; }
+  // הלולאה מתחילה רק בנגיעה/גלילה/הקשה הראשונה, ונחה כשהקנבס מחוץ למסך (13.12.2026: בטלפון חלש היא תקעה את הדף)
+  var awake = false, inView = true;
+  ['pointerdown', 'keydown', 'touchstart', 'scroll', 'wheel', 'change'].forEach(function (n) {
+    window.addEventListener(n, function wake() {
+      window.removeEventListener(n, wake, true);
+      if (awake) return; awake = true;
+      if (previewOn) { previewOn = false; setTimeout(preview, 60); }
+    }, { capture: true, passive: true });
+  });
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; }).observe(cv);
   function preview() {
+    if (!awake) { previewOn = true; var T0 = secs(); frame(T0 * 0.6, T0); return; }
     if (previewOn) return; previewOn = true; pStart = performance.now();
     (function tick() {
       if (!previewOn) return;
-      if (!recording) { var T = secs(); frame(((performance.now() - pStart) / 1000) % T, T); }
+      if (!recording && inView && !document.hidden) { var T = secs(); frame(((performance.now() - pStart) / 1000) % T, T); }
       var done = false, go = function () { if (!done) { done = true; tick(); } };
       requestAnimationFrame(go); setTimeout(go, 40);
     })();
