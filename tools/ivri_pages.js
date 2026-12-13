@@ -247,7 +247,7 @@ require('./ivri_ru_hag.js')({ I, H, L: require(path.join(ROOT, 'assets/kodesh-iv
 // ======================= הלוח באנגלית, וממיר התאריכים ברוסית ובאנגלית =======================
 require('./ivri_en.js')({ I, H, L: require(path.join(ROOT, 'assets/kodesh-ivri-en.js')), T, CIV, HY, ROOT, path, write, faqLd, faqHtml, strip, WA, ALT, LANGNAV });
 // ======================= דף החגים באנגלית (חוץ לארץ) =======================
-require('./ivri_en_hag.js')({ I, H, L: require(path.join(ROOT, 'assets/kodesh-ivri-en.js')), T, CIV, HY, ROOT, path, write, faqLd, faqHtml, WA, LANGNAV, ALT3: { he: '/kodesh/luach-ivri/', ru: '/kodesh/luach-ivri/ru/prazdniki/', en: '/kodesh/luach-ivri/en/holidays/' } });
+require('./ivri_en_hag.js')({ I, H, L: require(path.join(ROOT, 'assets/kodesh-ivri-en.js')), T, CIV, HY, ROOT, path, write, faqLd, faqHtml, WA, LANGNAV, ALT3: { he: '/kodesh/luach-ivri/holidays/', ru: '/kodesh/luach-ivri/ru/prazdniki/', en: '/kodesh/luach-ivri/en/holidays/' } });
 // ======================= דף נפרד לכל חג באנגלית =======================
 require('./ivri_en_chag_each.js')({ I, H, L: require(path.join(ROOT, 'assets/kodesh-ivri-en.js')), CIV, HY, ROOT, path, write, faqLd, faqHtml, WA });
 require('./ivri_ru_chag_each.js')({ I, H, L: require(path.join(ROOT, 'assets/kodesh-ivri-ru.js')), CIV, HY, ROOT, path, write, faqLd, faqHtml, WA });
