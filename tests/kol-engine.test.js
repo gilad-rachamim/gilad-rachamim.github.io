@@ -73,5 +73,22 @@ ok(K.classify(53, 76, 'f').best.id === 'alto', 'alto');
 ok(/^בס [12]$/.test(K.classify(43, 65, 'm').part), 'choir part');
 ok(K.classify(55, 80, 'child').best === null, 'child not classified');
 
+const C = require('../assets/kol-chimum.js');
+for (const [lo, hi] of [C.DEF.m, C.DEF.f, C.DEF.child, [43, 73], [52, 63], [48, 58]]) {
+  for (const min of [5, 10]) {
+    const p = C.plan(min, lo, hi), tot = C.total(p);
+    ok(Math.abs(tot - min * 60) <= 45, `warm ${min} min length ${lo}-${hi}: ${Math.round(tot)}s`);
+    for (const x of p) {
+      if (!x.segs) continue;
+      const tops = x.roots.map((r) => r + Math.max(...x.segs.map((s) => Math.max(s.m0, s.m1))));
+      const lows = x.roots.map((r) => r + Math.min(...x.segs.map((s) => Math.min(s.m0, s.m1))));
+      if (hi - lo >= 12) ok(Math.max(...tops) <= hi && Math.min(...lows) >= lo, `warm ${x.id} inside ${lo}-${hi}: ${Math.min(...lows)}-${Math.max(...tops)}`);
+      ok(x.roots.every((r, i) => i === 0 || Math.abs(r - x.roots[i - 1]) <= 1), 'half tone steps ' + x.id);
+    }
+  }
+}
+ok(C.roots(48, 50, 6).join() === '48,49,50,49,48,49', 'up then down');
+ok(C.targetAt([{ t0: 0, t1: 2, m0: 0, m1: 4, syl: 'a' }], 1).m === 2, 'glide target');
+
 console.log((n - bad) + '/' + n + ' passed');
 process.exit(bad ? 1 : 0);

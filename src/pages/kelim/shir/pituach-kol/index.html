@@ -17,17 +17,18 @@
     ]
   ],
   "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kol.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"אפשר לעשות פיתוח קול לבד?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"אפשר להתחיל לבד עם תרגילי נשימה, זמזום ודיוק בתווים. מורה יעזור בטכניקה ובהרגלים שלא שומעים לבד.\"}}, {\"@type\": \"Question\", \"name\": \"איך יודעים אם אני מזייף?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"שרים תו מול הכלי. אם הסטייה גדולה מ-50 סנט, שמתם תו אחר. הכלי מראה אם להרים או להוריד.\"}}, {\"@type\": \"Question\", \"name\": \"איזה תו אני שר עכשיו?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"במסך 'איזה תו אני שר' שם התו מופיע בזמן אמת, בעברית ובאותיות.\"}}, {\"@type\": \"Question\", \"name\": \"כמה זמן ביום להתאמן?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"עשר עד עשרים דקות. עקביות חשובה יותר ממשך.\"}}, {\"@type\": \"Question\", \"name\": \"צריך אוזניות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. התו מושמע ורק אחריו הכלי מקשיב. בחדר רועש אוזניות עם מיקרופון עוזרות.\"}}, {\"@type\": \"Question\", \"name\": \"למה הכלי לא שומע אותי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בודקים שאישרתם מיקרופון, מתקרבים לטלפון ושרים חזק מספיק. סוגרים אפליקציות אחרות שמשתמשות במיקרופון.\"}}, {\"@type\": \"Question\", \"name\": \"זה מתאים לילדים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בוחרים 'קול של ילד' והתווים יהיו גבוהים יותר. מתרגלים קצר ובלי לאמץ.\"}}, {\"@type\": \"Question\", \"name\": \"זה עובד באייפון ובאנדרואיד?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, בדפדפן, בלי להתקין אפליקציה.\"}}, {\"@type\": \"Question\", \"name\": \"זה בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. מיזם חסד, בלי כוונת רווח.\"}}, {\"@type\": \"Question\", \"name\": \"ההקלטה נשמרת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הקול לא נשמר ולא נשלח. רק הציונים נשמרים בטלפון שלכם.\"}}]}</script>",
-  "foot": "<script src=\"/assets/kol-engine.js\" defer></script><script src=\"/assets/kol.js\" defer></script>"
+  "foot": "<script src=\"/assets/kol-engine.js\" defer></script><script src=\"/assets/kol-chimum.js\" defer></script><script src=\"/assets/kol.js\" defer></script>"
 } -->
 <header class="k-hero">
   <h1>פיתוח קול אונליין: תרגול שירה עם המיקרופון</h1>
   <p class="sub">שומעים תו, שרים אותו, והטלפון אומר אם פגעתם, אם הייתם נמוכים או גבוהים ובכמה. ההקלטה לא נשמרת ולא נשלחת.</p>
 </header>
 
-<div class="tool" id="kv" data-start="game">
+<div class="tool" id="kv" data-start="chimum">
   <div class="ns-chips" role="group" aria-label="מה עושים">
+    <button type="button" data-tab="chimum" aria-pressed="true">🔥 חימום קול</button>
     <button type="button" data-tab="range" aria-pressed="false">📏 המנעד שלי</button>
-    <button type="button" data-tab="game" aria-pressed="true">🎯 לפגוע בתו</button>
+    <button type="button" data-tab="game" aria-pressed="false">🎯 לפגוע בתו</button>
     <button type="button" data-tab="free" aria-pressed="false">🎵 איזה תו אני שר</button>
     <button type="button" data-tab="history" aria-pressed="false">📈 ההתקדמות שלי</button>
   </div>
@@ -42,7 +43,10 @@
     <div id="kv-result" hidden></div>
   </div>
 
-  <div data-pane="game">
+  <div data-pane="chimum"><div id="kch"></div></div>
+
+  <div data-pane="game" hidden>
+    <button type="button" class="btn btn-line btn-block" data-tab="chimum">🔥 קודם חימום קול (5 דקות)</button>
     <label for="kv-ex">תרגיל</label>
     <select id="kv-ex"><option value="random">תווים אקראיים בטווח שלי</option><option value="scale">סולם דו רה מי</option></select>
     <label for="kv-level-voice">טווח התרגיל (אם עוד לא בדקתם מנעד)</label>
@@ -86,6 +90,8 @@
 <p>במסך הזה פשוט שרים או מזמזמים, ורואים בזמן אמת את שם התו, כמה אתם רחוקים ממנו, וקו שמצייר את הגובה. תו ארוך ויציב ייראה כקו ישר. קו שמתנדנד מראה שצריך לעבוד על הנשימה.</p>
 <h2>מה זה סנט, ומה נחשב זיוף</h2>
 <p>סנט הוא מאית של חצי טון. עד 10 סנט מהתו זה מדויק, עד 25 זה טוב מאוד, עד 50 קרוב, ומעבר לזה האוזן כבר שומעת תו אחר. לא צריך להגיע לאפס: גם זמרים מקצועיים נעים מעט סביב התו, במיוחד בוויברטו.</p>
+<h2>חימום קולי לפני שירה</h2>
+<p>מתחילים כל תרגול בלשונית "חימום קול": הטלפון מנגן תבנית, אתם שרים אחריו, ובכל סבב עולים חצי טון בתוך המנעד שלכם. יש מסלול של 5 דקות ומסלול של 10. ההסבר המלא על כל תרגיל נמצא בדף <a href="/kelim/shir/chimum-kol/">חימום קולי לפני שירה</a>.</p>
 <h2>תרגילי פיתוח קול להתחלה</h2>
 <h3>נשימה</h3>
 <p>שואפים דרך האף כך שהבטן מתרחבת והכתפיים לא עולות. נושפים על "ססס" ארוך ואחיד. מתחילים מעשר שניות ומוסיפים בהדרגה.</p>

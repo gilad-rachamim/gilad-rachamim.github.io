@@ -58,6 +58,7 @@
   // ---------- לשוניות ----------
   function tab(id) {
     stopAll();
+    document.dispatchEvent(new CustomEvent('kol:tab', { detail: id }));
     [].forEach.call(root.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.tab === id)); });
     [].forEach.call(root.querySelectorAll('[data-pane]'), function (p) { p.hidden = p.dataset.pane !== id; });
     if (id === 'history') drawHistory();
@@ -236,6 +237,7 @@
     var d = load(), h = '';
     if (d.ranges && d.ranges.length) h += '<h3>מנעד</h3><ul>' + d.ranges.slice(-8).reverse().map(function (r) { return '<li>' + r.d + ': ' + K.octaves(r.lo, r.hi) + ' אוקטבות (' + K.note(r.lo).he + ' עד ' + K.note(r.hi).he + ')</li>'; }).join('') + '</ul>';
     if (d.games && d.games.length) h += '<h3>דיוק בתרגילים</h3><ul>' + d.games.slice(-8).reverse().map(function (g) { return '<li>' + g.d + ': ' + g.avg + ' מתוך 100</li>'; }).join('') + '</ul>';
+    if (d.warmups && d.warmups.length) h += '<h3>חימום קול</h3><ul>' + d.warmups.slice(-8).reverse().map(function (x) { return '<li>' + x.d + ': ' + x.min + ' דקות</li>'; }).join('') + '</ul>';
     $('kv-history').innerHTML = h || '<p class="ns-sub">אחרי בדיקת מנעד או תרגיל, התוצאות יופיעו כאן. הן נשמרות רק בטלפון שלכם.</p>';
   }
 
@@ -252,5 +254,7 @@
 
   var saved = load().range;
   if (saved) showRange(saved.lo, saved.hi, saved.sex, null, false); else showRange(43, 73, 'm', null, true);
-  tab(root.dataset.start || 'range');
+  var start = root.dataset.start || 'range';
+  if (start === 'chimum' && load().warm === today()) start = 'game'; // כבר התחממו היום
+  tab(start);
 })();
