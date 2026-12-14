@@ -22,7 +22,7 @@
   function showBub() {
     if (bubShown || panel || window.__hkSlot) return; bubShown = true;
     try { if (sessionStorage.getItem('hk-hbub') || now - (+localStorage.getItem(OFF) || 0) < 30 * 864e5) return; sessionStorage.setItem('hk-hbub', '1'); localStorage.setItem(OFF, String(now)); } catch (e) {}
-    bub = d.createElement('div'); bub.className = 'hk-hq'; bub.setAttribute('role', 'status');
+    bub = d.createElement('button'); bub.type = 'button'; bub.className = 'hk-hq'; bub.style.font = 'inherit'; bub.style.cursor = 'pointer'; bub.onclick = function () { open(); };
     bub.textContent = 'מחפשים משהו? תארו במילים שלכם ואמצא כלי';
     var h = btn.style.bottom; bub.style.bottom = (parseInt(h, 10) + 62) + 'px'; d.body.appendChild(bub);
     setTimeout(closeBub, 12000);

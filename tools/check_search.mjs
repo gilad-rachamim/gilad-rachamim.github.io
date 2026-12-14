@@ -13,7 +13,7 @@ globalThis.location = { pathname: '/kelim/' };
 globalThis.localStorage = { getItem: () => null, setItem() {} };
 globalThis.matchMedia = () => ({ matches: false });
 globalThis.fetch = async () => ({ json: async () => JSON.parse(catalog) });
-globalThis.document = { documentElement: { lang: 'he' }, getElementById: () => stub(), querySelector: () => null, addEventListener() {} };
+globalThis.document = { documentElement: { lang: 'he' }, getElementById: () => stub(), querySelector: () => null, querySelectorAll: () => [], addEventListener() {} };
 await import(pathToFileURL(path.join(root, 'assets/search.js')).href);
 await eng.load();
 
@@ -69,6 +69,13 @@ const Q = [
   ['ברכה לחג', ['/kelim/kesharim/bracha-lechag/']],
   ['מחשבון משכנתה', ['/kesef/halvaa/']],
   ['תרגום קולי', ['/kelim/tochen/tirgum/koli/']],
+  // 13.12.2026: תקלות שנמצאו בסריקת החיפוש בטלפון
+  ['להמיר pdf לוורד', ['/kelim/machshev/pdf-word/']],
+  ['חישוב ימים בין תאריכים', ['/kodesh/taarichim/']],
+  ['תרגום', ['/kelim/tochen/tirgum/']],
+  ['הקראה', ['/kelim/tochen/hakraa/']],
+  ['קו"ח', ['/kelim/avoda/korot/']],
+  ['משכנתה', ['/kesef/halvaa/']],
 ];
 let ok = 0; const bad = [];
 for (const [q, want] of Q) {
