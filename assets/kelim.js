@@ -365,7 +365,10 @@
     var s = document.createElement('script'); s.src = '/assets/demo-share.js'; s.defer = true; document.head.appendChild(s);
     if (MB[d.m]) { var md = document.createElement('script'); md.src = '/assets/media-split.js'; document.head.appendChild(md); }
   }).catch(function () {});
+})();
 
+// בלוק נפרד: היציאה המוקדמת של סרטון ההדגמה לא תבטל את המועדפים, האחרונים והנגישות
+(function () {
   // ---------- שכלולים (2.12.2026): מועדפים, "המשך מאיפה שהפסקת", תפריט נגישות, QR והדפסה ----------
   var ev = function (n, o) { if (window.kelimEv) window.kelimEv(n, o); };
   function lsGet(k, d) { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } }
