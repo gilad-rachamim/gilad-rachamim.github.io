@@ -1355,7 +1355,10 @@ var KESHER_KINDS = ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards'
 function kesherMail_(p) {
   var nonce = String(p.nonce || '');
   if (!/^[A-Za-z0-9]{16,40}$/.test(nonce)) return 'missing';
-  if (MailApp.getRemainingDailyQuota() < 1) return 'cap';   // אין מכסה: בלי claim ובלי לספור בתקרה היומית
+  // מכסת MailApp נגמרה או שמורה: שולחים דרך Gmail API, כמו המייל המיידי לנרשם (14.12.2026: קישורי כניסה נתקעו בתור)
+  var api = typeof Gmail !== 'undefined' && PropertiesService.getScriptProperties().getProperty('GMAIL_API_ON') !== '0';
+  var quota = MailApp.getRemainingDailyQuota();
+  if (quota < 1 && !api) return 'cap';   // אין שום דרך לשלוח: בלי claim ובלי לספור בתקרה היומית
   if (!underDailyCap()) return 'cap';                       // לפני claim: ה-nonce נשאר לשליחה מאוחרת
   var j;
   try {
@@ -1372,7 +1375,10 @@ function kesherMail_(p) {
     return 'sent';
   }
   var m = kesherMailBody_(j);
-  try { giftSend(j.email, m[0], wrapGift(m[1], '', SHEELOT_SLUG), SHEELOT_SLUG, bridgeOn_() ? SENDER_FROM : ''); }
+  try {
+    NOW_API = api && quota <= MAIL_RESERVE;
+    giftSend(j.email, m[0], wrapGift(m[1], '', SHEELOT_SLUG), SHEELOT_SLUG, bridgeOn_() ? SENDER_FROM : '');
+  }
   catch (eM) {
     log('קשר לחיים: מייל ' + j.kind + ' נכשל: ' + eM);
     // מייל הפתיחה חוזר לתור (כתובת פסולה לא, כדי שלא תנוסה שוב ושוב)
@@ -1381,7 +1387,7 @@ function kesherMail_(p) {
       catch (eU) { log('קשר לחיים: unclaim נכשל: ' + eU); }
     }
     return 'fail';
-  }
+  } finally { NOW_API = false; }
   return 'sent';
 }
 // הסדרה היומית: אוספים מי שמגיע לו מייל, ממיינים (D1 לחדשים קודם, אחר כך מי שחיכה הכי הרבה), ושולחים עד התקרה
