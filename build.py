@@ -525,7 +525,7 @@ def giur_cta(lang, url):
     from urllib.parse import quote
     if "/brit-mila-lager/" in url or "/kodesh/giur/" not in url:
         return ""
-    base = {"he": "/kodesh/giur/", "en": "/kodesh/giur/en/", "ru": "/kodesh/giur/ru/"}[lang]
+    base = "/kodesh/giur/" if lang == "he" else f"/kodesh/giur/{lang}/"
     wa = "https://wa.me/972584049049?text=" + quote(GIUR_WA_TEXT[lang])
     if lang == "he":
         h, pp, b1, b2 = ("צריכים ברית מילה למבוגרים או הטפת דם ברית?",
