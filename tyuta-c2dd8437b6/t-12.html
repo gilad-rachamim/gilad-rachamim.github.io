@@ -607,7 +607,7 @@ function fin(s){return s.replace(/["'״׳]/g,'').replace(/ך/g,'כ').replace(/ם
 function forms(w){var o=[w],i,x=w;for(i=0;i<2&&x.length>2&&'והבכלמש'.indexOf(x[0])>=0;i++){x=x.slice(1);o.push(x)}
 o.slice().forEach(function(y){var s=y.replace(/(ימ|ינ|ות)$/,'');if(s!==y&&s.length>1){o.push(s);o.push(s+'ה')}else if(/ה$/.test(y)&&y.length>2)o.push(y.slice(0,-1))});return o}
 function load(){return IX||(IX=fetch('shut-ix.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-SYN=d.syn.map(function(g){return g.map(fin)});d.rows.forEach(function(r){r.t=fin(r[1]);r.g=fin(r[2]);r.p=fin(d.nodes[r[3]]||'')});return d})
+SYN=d.syn.map(function(g){return g.map(fin)});d.rows.forEach(function(r){r.t=fin(r[1]);r.g=fin(r[2]);r.s=fin(r[4]);r.p=fin(d.nodes[r[3]]||'')});return d})
 .catch(function(x){IX=null;throw x}))}
 function concepts(q){var s=' '+fin(q).replace(/[^א-ת0-9a-z]+/gi,' ').trim()+' ',out=[];
 SYN.forEach(function(g){for(var i=0;i<g.length;i++){if(g[i].indexOf(' ')>0&&s.indexOf(' '+g[i]+' ')>=0){out.push(g);s=s.replace(' '+g[i]+' ',' ');return}}});
@@ -616,8 +616,8 @@ SYN.forEach(function(g){if(alts.some(function(a){return g.indexOf(a)>=0}))alts=a
 function has(text,alts){return alts.some(function(a){return a.length>1&&(' '+text).indexOf(a)>=0})}
 function go(){var q=box.value.trim(),mine=++run;res.textContent='';if(q.length<2){msg.textContent='';return}msg.textContent='מחפש…';
 load().then(function(d){if(mine!==run)return;var rows=SC?d.rows.filter(function(r){return (r[3]+'.').indexOf(SC+'.')===0}):d.rows,C=concepts(q);
-var W=C.map(function(c){var n=0;rows.forEach(function(r){if(has(r.t,c)||has(r.g,c))n++});return Math.log(1+rows.length/(n+1))});
-var hits=[];rows.forEach(function(r){var s=0,m=0;C.forEach(function(c,i){var v=has(r.t,c)?4:has(r.g,c)?3:has(r.p,c)?2:0;if(v){m++;s+=v*W[i]}});if(m)hits.push([m,s,r])});
+var W=C.map(function(c){var n=0;rows.forEach(function(r){if(has(r.t,c)||has(r.g,c)||has(r.s,c))n++});return Math.log(1+rows.length/(n+1))});
+var hits=[];rows.forEach(function(r){var s=0,m=0;C.forEach(function(c,i){var v=has(r.t,c)?4:has(r.g,c)?3:has(r.s,c)?2:has(r.p,c)?1.5:0;if(v){m++;s+=v*W[i]}});if(m)hits.push([m,s,r])});
 hits.sort(function(a,b){return b[0]-a[0]||b[1]-a[1]});hits=hits.slice(0,8);
 msg.textContent=hits.length?'התשובות המתאימות ביותר:':'לא נמצאה תשובה. נסו במילים אחרות, או שאלו את הרב ישירות:';
 hits.forEach(function(h){var r=h[2],det=document.createElement('details'),sm=document.createElement('summary'),sp=document.createElement('small'),b=document.createElement('div');
