@@ -1668,13 +1668,19 @@ function parashaSend_(email, subject, inner, unsub, ask) {
   var html = wrapGift(inner + (ask ? REPLY_ASK : ''), unsub, PARASHA_SLUG);
   deliver_({ to: email, subject: subject, htmlBody: html, body: toText(html), name: PARASHA_FROM, replyTo: ask ? SENDER_FROM : CFG.OWNER_EMAIL });
 }
+// סיפור פרשה בהמשכים לילדים (14.12.2026): רק בערכה של שבת 19.12 (ויגש) – הסיפור על פרשת ויחי נפתח במוצ"ש שאחריה
+function sipurShavua_(kit) {
+  if (!kit || kit.date !== '2026-12-19') return '';
+  return '🎧 <b>חדש לילדים: סיפור פרשה בהמשכים</b><br>ממוצאי שבת, בכל יום פרק קצר להאזנה על פרשת ויחי, ובשישי הסוף. בחינם, בלי הרשמה.<br>' +
+    gBtn(CFG.SITE + '/kodesh/sipurim/shavua/?utm_source=email&utm_medium=nurture&utm_campaign=shavua', 'לסיפור של השבוע') + '<br><br>';
+}
 // המייל המיידי לנרשם
 function sendParashaGift_(name, email, token, consent) {
   var BR = '<br><br>', kit = parashaNextKit_(new Date()), yes = consent === 'כן';
   var inner = parashaDedication_(kit) + gHello(name) + ',' + BR + 'תודה שנרשמתם, איזה כיף שאתם כאן.' + BR;
   if (kit) {
     inner += 'ערכת שולחן השבת לפרשת ' + kit.name + ' (שבת ' + parashaDay_(kit) + ') מוכנה: 10 דברי תורה של דקה, חידון לילדים ושאלה שפותחת שיחה.<br>' + parashaButton_(kit) +
-      '<b>טיפ:</b> הדפיסו עוד הערב והניחו ליד הנרות, כדי שלא תשכחו.' + BR + (kit.date === '2026-12-12' ? SIPURIM_MIKETZ + '<br>' + sipurimMiketzButton_() + BR : '') + parashaMekarev_(kit) + (yes ? 'בשבועות הבאים אשלח לכם ביום חמישי את הערכה לפרשת אותו שבוע. אפשר להפסיק בכל רגע.' + BR : '');
+      '<b>טיפ:</b> הדפיסו עוד הערב והניחו ליד הנרות, כדי שלא תשכחו.' + BR + (kit.date === '2026-12-12' ? SIPURIM_MIKETZ + '<br>' + sipurimMiketzButton_() + BR : '') + sipurShavua_(kit) + parashaMekarev_(kit) + (yes ? 'בשבועות הבאים אשלח לכם ביום חמישי את הערכה לפרשת אותו שבוע. אפשר להפסיק בכל רגע.' + BR : '');
   } else {
     inner += 'הערכה לשבת הקרובה עוד לא מוכנה, ולכן היא לא מצורפת כאן.' + (yes ? ' הערכה הבאה תגיע אליכם ביום חמישי, כשתהיה מוכנה.' : '') + BR;
   }
@@ -1689,6 +1695,7 @@ function parashaDay_(kit) { var p = kit.date.split('-'); return Number(p[2]) + '
 function parashaMail_(name, kit) {
   var BR = '<br><br>';
   var inner = parashaDedication_(kit) + gHello(name) + ',' + BR + 'הערכה לשולחן השבת לפרשת ' + kit.name + ' מוכנה, בחינם:<br>' + parashaButton_(kit) + 'כדאי להדפיס לפני שבת.' + BR +
+    sipurShavua_(kit) +
     parashaMekarev_(kit) +
     parashaWa_(kit) +
     parashaShare_() + BR +
