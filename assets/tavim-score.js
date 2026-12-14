@@ -29,10 +29,17 @@
       for (i = 0; i < 12; i++) { var x = h[mod(t + i, 12)] - mh, y = prof[i] - mp; a += x * y; b += x * x; c += y * y; }
       return b ? a / Math.sqrt(b * c) : 0;
     }
-    var best = { t: 0, mode: 'maj', r: -2 };
+    // תו שלא שייך לסולם מוריד את הציון: אחרת מנגינה עם הרבה סול ופה טבעי נראית כמו סול מז'ור
+    var total = h.reduce(function (s, v) { return s + v; }, 0) || 1;
+    function fit(prof, t, sc) {
+      var out = 0;
+      for (var k = 0; k < 12; k++) if (sc.indexOf(k) < 0) out += h[mod(t + k, 12)];
+      return corr(prof, t) - 2 * out / total;
+    }
+    var best = { t: 0, mode: 'maj', r: -Infinity };
     for (var t = 0; t < 12; t++) {
-      var r = corr(MAJ, t); if (r > best.r) best = { t: t, mode: 'maj', r: r };
-      r = corr(MIN, t); if (r > best.r) best = { t: t, mode: 'min', r: r };
+      var r = fit(MAJ, t, SCALE.maj); if (r > best.r) best = { t: t, mode: 'maj', r: r };
+      r = fit(MIN, t, SCALE.min.concat(11)); if (r > best.r) best = { t: t, mode: 'min', r: r }; // במינור גם הטון המוביל
     }
     return { tonic: best.t, mode: best.mode };
   }
@@ -84,13 +91,23 @@
     return out;
   }
 
+  // מתחיל: ההעברה שמשאירה הכי מעט תווים מחוץ לקלידים הלבנים (כדי לא לשנות את המנגינה); בשוויון, לפי הסולם
+  function whiteShift(q, byKey) {
+    function out(s) {
+      return q.reduce(function (sum, n) { return n.midi != null && SCALE.maj.indexOf(mod(n.midi + s, 12)) < 0 ? sum + n.units : sum; }, 0);
+    }
+    var best = byKey;
+    for (var s = -6; s < 6; s++) if (out(s) < out(best)) best = s;
+    return best;
+  }
+
   // רמה: החלפת סולם, תווים זרים לתוך הסולם (במתחיל) וקיפול לאוקטבה
   function arrange(notes, bpm, level) {
     var q = quantize(notes, bpm, level);
     var key = findKey(q.length ? q : notes), shift = 0;
     if (level === 'easy') {
       var t = key.mode === 'min' ? 9 : 0;
-      shift = shiftTo(key.tonic, t); key = { tonic: t, mode: key.mode };
+      shift = whiteShift(q, shiftTo(key.tonic, t)); key = { tonic: t, mode: key.mode };
     } else if (level === 'mid' && Math.abs(fifthsOf(key)) > 2) {
       var bestT = null;
       for (var c = 0; c < 12; c++) {
