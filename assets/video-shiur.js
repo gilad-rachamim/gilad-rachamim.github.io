@@ -833,7 +833,7 @@
   function month() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1); }
   function q() { var o = {}; try { o = JSON.parse(localStorage.getItem('kelim-tamlul') || '{}'); } catch (e) {} if (o.m !== month()) o = { m: month(), used: 0, free: o.free }; return o; }
   function qsave(o) { try { localStorage.setItem('kelim-tamlul', JSON.stringify(o)); } catch (e) {} }
-  function quota() { var o = q(); $('vs-quota').textContent = o.free ? '' : 'תמלול בחינם ובלי הגבלה.'; }
+  function quota() { var o = q(); $('vs-quota').textContent = o.free ? '' : 'תמלול בחינם, עד 5 שעות הקלטה ביום.'; }
   quota();
   function b64(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1] || ''); }; r.onerror = rej; r.readAsDataURL(blob); }); }
   function wav(pcm) {
@@ -993,7 +993,7 @@
         lock(false); gotSegs(all, false);
       }).catch(function (e) {
         lock(false);
-        if (e && e.message === 'limit') say('⚠️ הגעתם למספר התמלולים המקסימלי להיום. נסו שוב מחר.');
+        if (e && e.message === 'limit') say('⚠️ הגעתם לתקרה היומית של הדף: 5 שעות הקלטה ביום. אפשר להמשיך עכשיו <a class="gold" href="https://t.me/GiladTimlulBot" target="_blank" rel="noopener">בבוט בטלגרם</a>: 5 שעות הקלטה ביום, ולשותפים בלי הגבלה יומית אישית. או לנסות שוב מחר.');
         else if (e && e.message === 'empty') say('⚠️ לא נשמע דיבור בסרטון.');
         else say('⚠️ התמלול לא הצליח. בדקו את החיבור לאינטרנט ונסו שוב.');
         used('tamlul_fail', { err: e && e.message || '' });
