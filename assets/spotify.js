@@ -13,7 +13,7 @@
       var style = L === 'he' ? btn.getAttribute('data-style') : (h && h.textContent.trim());
       var f = document.createElement('iframe');
       f.src = 'https://open.spotify.com/embed/playlist/' + btn.getAttribute('data-sp') + '?utm_source=generator&theme=0';
-      f.title = T({ he: 'נגן ספוטיפי: ', ru: 'Плеер Spotify: ', en: 'Spotify player: ' }) + (style || T({ he: 'פלייליסט', ru: 'плейлист', en: 'playlist' }));
+      f.title = T({ he: 'נגן ספוטיפי: ', ru: 'Плеер Spotify: ', en: 'Spotify player: ', fr: 'Lecteur Spotify : ' }) + (style || T({ he: 'פלייליסט', ru: 'плейлист', en: 'playlist', fr: 'playlist' }));
       f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
       f.loading = 'eager';
       slot.appendChild(f);
