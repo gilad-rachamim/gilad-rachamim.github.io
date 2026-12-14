@@ -70,6 +70,21 @@ footer{padding-bottom:130px}
 .cards li{display:flex;flex-direction:column}.cards li>a:first-child{flex:1;height:auto}.cards a.dl{height:auto;text-align:center;font-weight:700;color:#fff;background:var(--wine);border:0;border-radius:40px;padding:9px;margin-top:6px}.cards a.dl::before,.cards a.dl::after{content:none}
 .cards img{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:8px}
 .tag{display:inline-block;font:700 12px/1.5 Assistant,Arial,sans-serif;background:#f3e3c8;color:#7a1f2b;border:1px dashed #a5632f;border-radius:20px;padding:0 7px;margin-inline-start:5px;vertical-align:middle}
+.don-top{font-weight:700;font-size:19px;text-decoration:none;color:#3a1400;background:linear-gradient(#ffd75e,#f3a712);border-radius:40px;padding:9px 22px;box-shadow:0 4px 14px rgba(243,167,18,.55)}
+.don-band{text-align:center;color:#fff;background:linear-gradient(135deg,#8e0f24,#c2410c);border-block:6px solid #ffc933;padding:40px 20px;margin:48px 0}
+.hero+.don-band{margin:0 0 48px}
+.don-band h2{font-size:clamp(28px,5vw,46px);line-height:1.25;font-weight:900;margin:0 auto 8px;max-width:820px}
+.don-band p{font-size:21px;margin:0 0 20px;font-weight:600}.don-band small{display:block;margin-top:14px;font-size:15px}
+.don-btn{display:inline-block;font-weight:700;font-size:22px;text-decoration:none;color:#3a1400!important;background:linear-gradient(#ffd75e,#f3a712);border-radius:40px;padding:14px 36px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.hero .don-btn{margin-top:22px;font-size:25px}
+.don-card{background:var(--paper);border:3px double #c99a63;border-radius:16px;padding:24px;margin-top:32px;text-align:center;font-size:21px}
+.don-card h2{color:var(--wine);margin:0 0 8px}
+.don-ways{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.don-ways li{background:var(--paper);border:1px solid var(--line);border-top:6px solid #f3a712;border-radius:14px;padding:22px;text-align:center}
+.don-ways b{display:block;font:700 27px "Frank Ruhl Libre",serif;color:var(--navy)}
+.don-ways span{display:block;margin-bottom:10px}.don-ways strong{font-size:23px}
+.don-legal{text-align:center}
+@media(max-width:640px){.don-top{font-size:17px;padding:7px 16px}}
 @media(max-width:640px){.side{left:0;right:0;bottom:0;flex-direction:row;gap:0}.side a{flex:1;border-radius:0;text-align:center;font-size:14px;padding:11px 6px}}
 
 :root{--ink:#1a1a24;--navy:#0b1a3a;--wine:#8a1c2c;--copper:#b98a2a;--cream:#f7f2e6;--line:#e7d7ab}
@@ -138,6 +153,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:30px;backgro
 <div class="draft">טיוטה לאישור הרב – עדיין לא פורסמה. מה שמסומן ״לדוגמה״ עדיין לא פעיל.</div>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".5" stop-color="#c8972f"/><stop offset="1" stop-color="#f6dc8c"/></linearGradient></defs><path d="M14 116V56C6 34 28 6 60 4c32 2 54 30 46 52v60z" fill="#0b1a3a" stroke="url(#g)" stroke-width="5"/><rect x="36.0" y="42.0" width="48.1" height="48.1" fill="none" stroke="url(#g)" stroke-width="2.5"/><rect x="36.0" y="42.0" width="48.1" height="48.1" fill="none" stroke="url(#g)" stroke-width="2.5" transform="rotate(45 60 66)"/><circle cx="60" cy="66" r="24" fill="#0b1a3a" stroke="url(#g)" stroke-width="1.5"/><text x="60" y="76" text-anchor="middle" font-family="Frank Ruhl Libre,David,serif" font-weight="900" font-size="28" fill="url(#g)">ש״ע</text></svg><span><b>הרב שאול עזריאל <i>ס״ט</i></b><small>תורה, הלכה, השקפה, מנהג ותשובות</small><em>לפי רבותינו הקדמונים וחכמי מרוקו</em></span></a>
+<a class="don-top" href="truma.html">♥ לתרומה</a>
 <nav aria-label="ניווט ראשי"><a href="index.html">בית</a><a href="halachot.html">הלכות לפי נושא</a><a href="shut.html">כל התשובות</a><a href="parasha.html">פרשת השבוע<i class="tag">לדוגמה</i></a><a href="hashkafa.html">השקפה</a><a href="shiurim.html">שיעורים</a><a href="sfarim.html">ספרים<i class="tag">לדוגמה</i></a><a href="sifriya.html">ספרייה ספרדית</a><a href="odot.html">אודות<i class="tag">לדוגמה</i></a><a href="shaal.html">שאל את הרב</a></nav>
 </div></header>
 <main id="main">
@@ -166,9 +182,11 @@ footer::before{content:"";position:absolute;inset:0 0 auto 0;height:30px;backgro
 ולכן במקרה שכתבת חובה עליו לברך קודם על הקפה.
 יום טוב</p></div><time>29.10.2024</time></article><article class="qa" id="q10"><h2 class="q">שלום הרב,  בגד חדש שלא ברכו עליו שהחיינו בלבישה הראשונה יכול לברך גם בלבישה השניה אם עדיין שמח ?</h2><div class="a"><span class="who">תשובת הרב</span><p>באופן עקרוני אחרי הלבישה הראשונה אין עוד אפשרות לברך שהחיינו על הבגד.
 יום טוב</p></div><time>29.07.2026</time></article><p class="note">התשובות נכתבו לשואל מסוים ובנסיבותיו, ומובאות כלשונן; הושמטה רק שורת הפתיחה שבה שם השואל. בשאלה למעשה – כתבו לרב.</p><p class="ask-line">בשאלה למעשה – <a href="https://wa.me/972525439581?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9B%D7%91%D7%95%D7%93%20%D7%94%D7%A8%D7%91%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%3A%20">כתבו כאן לרב בוואטסאפ</a></p><div class="ask"><b>לא מצאתם את השאלה שלכם?</b><a class="btn" href="shaal.html">שאל את הרב</a></div><h2 class="sec">עוד בתפילה וברכות</h2><ul class="cards"><li><a href="netilat-yadaim.html"><b>נטילת ידיים שחרית</b><span>12 תשובות · מנהג מרוקו</span></a></li><li><a href="birkat-hamazon.html"><b>ברכת המזון</b><span>10 תשובות · שאלות ותשובות</span></a></li><li><a href="bracha-acharona.html"><b>ברכה אחרונה</b><span>12 תשובות · שאלות ותשובות</span></a></li><li><a href="kaddish.html"><b>קדיש</b><span>11 תשובות · נוסח ומנהגים</span></a></li></ul></div>
+<aside class="don-band" aria-label="תרומה"><h2>קחו חלק בחיזוק הפסיקה המרוקאית בארץ ישראל</h2><p>שותפים בחיזוק ההלכה – לפי רבותינו הקדמונים וחכמי מרוקו</p><a class="don-btn" href="truma.html">לתרומה ולהשתתפות</a><small>עמותת שמש המערב (ע״ר 580658391) · התרומה מוכרת לצורכי מס לפי סעיף 46</small></aside>
 </main>
 <footer><div class="wrap">
 <p class="sign">שאול עזריאל ס״ט</p>
+<p><a class="don-btn" href="truma.html">לתרומה לחיזוק הפסיקה המרוקאית</a></p>
 <p>תורה, הלכה, השקפה ומנהג – לפי רבותינו הקדמונים וחכמי מרוקו</p>
 <p class="ask-line">בשאלה למעשה – <a href="https://wa.me/972525439581?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9B%D7%91%D7%95%D7%93%20%D7%94%D7%A8%D7%91%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%3A%20">כתבו כאן לרב בוואטסאפ</a></p>
 <p><a href="https://wa.me/972525439581?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%9B%D7%91%D7%95%D7%93%20%D7%94%D7%A8%D7%91%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C%D7%A7%D7%91%D7%95%D7%A6%D7%AA%20%D7%94%D7%95%D7%95%D7%90%D7%98%D7%A1%D7%90%D7%A4%20%D7%A9%D7%9C%20%D7%94%D7%A8%D7%91.">להצטרפות לקבוצת הוואטסאפ של הרב – כתבו לרב</a></p>
