@@ -1016,7 +1016,15 @@
   <url><loc>https://hakelim.com/kodesh/luach-ivri/en/holidays/tu-bishvat/</loc><lastmod>2026-11-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/en/holidays/yom-kippur/</loc><lastmod>2026-11-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/en/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/holidays/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/holidays/hanukkah/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/holidays/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/holidays/passover/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/holidays/purim/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/holidays/rosh-hashanah/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/holidays/shavuot/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/holidays/sukkot/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/holidays/tu-bishvat/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/holidays/yom-kippur/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/fr/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://hakelim.com/kodesh/luach-ivri/ru/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -1700,7 +1708,7 @@
   <url><loc>https://hakelim.com/kesef/fr/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kesef/ru/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/en/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://hakelim.com/kodesh/fr/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://hakelim.com/kodesh/fr/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/kodesh/ru/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/mohel/en/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://hakelim.com/mohel/fr/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
