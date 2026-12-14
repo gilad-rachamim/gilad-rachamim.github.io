@@ -331,7 +331,7 @@ def hub(golden, parashot, pmeta, groups):
             + '<div class="tool" data-tonight>' + BAR + article(golden, pmeta) + '</div>'
             + '<div class="tool"><h2>סיפורים לפי פרשת השבוע</h2>' + links(weeks)
             + '<p class="sy-cta"><a class="btn btn-gold" href="%slaila/">הסיפור של הלילה, בדף משלו</a> '
-              '<a class="btn btn-line" href="%smidot/">סיפורים לפי מידה</a></p>' % (URL, URL)
+              '<a class="btn btn-line" href="%smidot/">סיפורים לפי מידה</a> <a class="btn btn-line" href="%sshavua/">סיפור להאזנה: פרק לכל יום</a></p>' % (URL, URL, URL)
             + '<h2>עוד סיפורים לפני השינה</h2><div class="st-more-lists">' + more + '</div></div>'
             + '<div class="tool"><h2>סיפורים בהמשכים, בסרטונים</h2><div id="sy-list"></div>'
               '<p class="sy-cta"><a class="btn btn-line" href="/kodesh/chanuka/sipurim/">לחנוכה: סיפור לכל לילה</a> '
