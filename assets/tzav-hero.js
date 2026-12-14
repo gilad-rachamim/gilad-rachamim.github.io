@@ -177,7 +177,7 @@
   box.setAttribute('aria-label', 'צו השעה: לומדים תורה עד שהממשלה הרעה תיפול');
   box.innerHTML = '<canvas width="720" height="900" role="img" aria-label="אנימציה: המוני לומדים תורה, וכיסא הממשלה רועד, נסדק ונופל"></canvas>' +
     '<p class="tz-tap">👆 לחצו על האנימציה וקחו חלק</p><div class="tz-ctl"><button type="button" data-sound>🔊 לצפות עם קול</button><button type="button" data-skip>לדלג אל הלימוד ⬇</button><button type="button" data-again>לצפות שוב ↻</button></div>' +
-    '<p class="tz-made">איור להמחשה · נבנה באהבה ובחינם ב<a href="/kelim/">מיזם הכלים</a></p>';
+    '<p class="tz-made">איור להמחשה. האנימציה לא צוירה ביד במיוחד: כמו כל צו השעה, היא נוצרה בכלים של <a href="/kelim/">מיזם הכלים</a>. רוצים אחת כזאת? <a href="/esek/animatzia/">ליצור אנימציה בחינם</a></p>';
   var main = document.getElementById('main');
   main.parentNode.insertBefore(box, main);
   // שלושה דברים מתחת לאנימציה: סרטון לסטטוס, פס יעד וספירה לאחור
