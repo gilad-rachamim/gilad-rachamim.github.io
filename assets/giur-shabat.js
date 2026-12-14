@@ -4,6 +4,7 @@
   var G = window.GIUR, box = G.$('sr-box'); if (!box) return;
   var T = G.t({ he: { a: 'שלום, אני מתכונן לשבת הראשונה שלי (', b: ' הכנות):', f: 'רשימה בחינם: ', r: 'לאפס את כל הסימונים?' },
     en: { a: 'Hello, I am preparing for my first Shabbat (', b: ' preparations):', f: 'Free checklist: ', r: 'Reset all the marks?' },
+    fr: { a: 'Bonjour, je prépare mon premier Chabbat (', b: ' préparatifs) :', f: 'Liste gratuite : ', r: 'Effacer toutes les coches ?' },
     ru: { a: 'Здравствуйте, я готовлюсь к своему первому шаббату (', b: ' пунктов):', f: 'Бесплатный список: ', r: 'Сбросить все отметки?' } });
   var KEY = 'shabat';
   function all() { return [].slice.call(box.querySelectorAll('input[type=checkbox][data-k]')); }

@@ -5,6 +5,7 @@
   var terms = [].slice.call(list.querySelectorAll('.gr-term')), q = G.$('ms-q'), used = false;
   var T = G.t({ he: { n: function (n) { return 'נמצאו ' + n + ' מושגים'; }, a: 'רשימת מסמכים לפתיחת בקשה לגיור (לפי האתר הרשמי gov.il):', r: 'לאפס את הסימונים?' },
     en: { n: function (n) { return n + ' terms found'; }, a: 'Documents for opening a conversion application (per the official gov.il site):', r: 'Reset the marks?' },
+    fr: { n: function (n) { return 'Termes trouvés : ' + n; }, a: 'Documents pour ouvrir une demande de conversion (d’après le site officiel gov.il) :', r: 'Effacer les coches ?' },
     ru: { n: function (n) { return 'Найдено терминов: ' + n; }, a: 'Документы для открытия дела о гиюре (по официальному сайту gov.il):', r: 'Сбросить отметки?' } });
   function filter() {
     var v = q.value.trim().toLowerCase(), n = 0;

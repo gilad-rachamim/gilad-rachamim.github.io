@@ -12,7 +12,7 @@
   G.t = function (d) { return d[G.lang] || d.he; };
   G.lk = function (k) { return G.lang === 'he' ? k : k + '-' + G.lang; };
   G.url = function (h) { return 'https://hakelim.com' + location.pathname.replace(/index\.html$/, '') + (h || ''); };
-  G.of = function () { return G.t({ he: ' מתוך ', en: ' of ', ru: ' из ' }); };
+  G.of = function () { return G.t({ he: ' מתוך ', en: ' of ', ru: ' из ', fr: ' sur ' }); };
   G.bar = function (fill, cnt, done, total) {
     var p = total ? Math.round(done * 100 / total) : 0;
     if (fill) fill.style.width = p + '%';
