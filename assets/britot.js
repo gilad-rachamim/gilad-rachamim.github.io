@@ -25,6 +25,25 @@
       addQ: 'Добавить эту брит-милу в журнал?\n\n', noname: 'Без имени',
       weekday: function (d, h) { return d + ', ' + h; }
     },
+    fr: {
+      days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
+      months: { tishri: 'Tichri', tishrei: 'Tichri', heshvan: '’Hechvan', cheshvan: '’Hechvan', kislev: 'Kislev', tevet: 'Tévet', shevat: 'Chevat', 'adar i': 'Adar I', 'adar ii': 'Adar II', adar: 'Adar', nisan: 'Nissan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tamouz', av: 'Av', elul: 'Eloul' },
+      today: 'aujourd’hui', tomorrow: 'demain', yesterday: 'hier', inN: function (n) { return 'dans ' + n + ' jours'; }, agoN: function (n) { return 'il y a ' + n + ' jours'; },
+      saveFail: 'Impossible d’enregistrer sur le téléphone. Mieux vaut sauvegarder maintenant dans un fichier.',
+      newBrit: 'Nouvelle brit', editBrit: 'Modification d’une brit', needName: 'Indiquez au moins les noms des parents ou le prénom du bébé.',
+      sBrit: 'Brit : ', sDate: 'Date : ', sPlace: 'Lieu : ', sSandak: 'Sandak : ', sPhone: 'Téléphone : ', sSaw: 'J’ai vu le bébé : ', sBand: 'Pansement retiré le lendemain : ', yes: 'oui', notyet: 'pas encore', sPid: 'Pidyon haben : ', sNotes: 'Notes : ',
+      calBand: 'Retirer le pansement – ', calPid: 'Pidyon haben – ',
+      tBand: 'Retirer le pansement', tSaw: 'Voir le bébé', tPid: 'Pidyon haben', done: '✓ Coché',
+      stM: 'ce mois-ci', stY: 'cette année', stAll: 'dans le carnet',
+      hiHello: 'Bonjour', hiMid: function (n) { return ', comment va ' + n + ' ? Je voulais prendre des nouvelles après la brit.'; }, baby: 'le bébé',
+      chipSaw: 'Bébé vu', chipBand: 'Pansement retiré', toParents: 'Aux parents', call: '📞 Appeler', summary: 'Résumé', remind: '📅 Rappel', remPid: '📅 Pidyon haben', edit: 'Modifier', del: 'Supprimer',
+      none: 'Aucun résultat. Essayez un autre mot.', delQ: function (n) { return 'Supprimer la brit de ' + n + ' ? Elle ne pourra être restaurée qu’à partir d’une sauvegarde.'; },
+      cDate: 'Date (civile)', cHeb: 'Date (hébraïque)', cTime: 'Heure', cBaby: 'Prénom du bébé', cPar: 'Parents', cPhone: 'Téléphone', cPlace: 'Lieu', cSan: 'Sandak', cSaw: 'Bébé vu', cBand: 'Pansement retiré le lendemain', cPid: 'Pidyon haben', cNotes: 'Notes', no: 'non',
+      fnCsv: 'brit-', fnBak: 'brit-backup-', title: 'Mon carnet de brits',
+      added: function (n) { return n + ' brits ajoutées depuis la sauvegarde.'; }, badFile: 'Ce fichier ne ressemble pas à une sauvegarde du carnet.',
+      linkBad: 'Le lien est incomplet. Vous pouvez copier les informations du message et les ajouter à la main.', noDate: 'Le lien ne contient pas la date de la brit. Ajoutez-la à la main.', already: 'Cette brit est déjà dans le carnet.',
+      addQ: 'Ajouter cette brit au carnet ?\n\n', noname: 'Sans nom'
+    },
     en: {
       days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       months: { tishri: 'Tishrei', tishrei: 'Tishrei', heshvan: 'Cheshvan', cheshvan: 'Cheshvan', kislev: 'Kislev', tevet: 'Tevet', shevat: 'Shevat', 'adar i': 'Adar I', 'adar ii': 'Adar II', adar: 'Adar', nisan: 'Nisan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tammuz', av: 'Av', elul: 'Elul' },
