@@ -10,6 +10,7 @@
   }
   var T = G.t({ he: { a: 'שלום, אלה שאלות שאני רוצה לברר לגבי שלב ברית המילה בהליך שלי:', r: 'לאפס את הסימונים?' },
     en: { a: 'Hello, these are the questions I want to clarify about the brit milah stage in my process:', r: 'Reset the marks?' },
+    fr: { a: 'Bonjour, voici les questions que je souhaite éclaircir sur l’étape de la brit mila dans mon processus :', r: 'Effacer les coches ?' },
     ru: { a: 'Здравствуйте, вот вопросы, которые я хочу выяснить об этапе обрезания (брит мила) в моём процессе:', r: 'Сбросить отметки?' } });
   G.checklist(box, 'brit', refresh);
   G.$('bm-share').addEventListener('click', function () {

@@ -4,9 +4,11 @@
   var G = window.GIUR, box = G.$('mz-box'); if (!box) return;
   var NAMES = { shabat: 'שבת', kashrut: 'כשרות', brachot: 'ברכות', tefila: 'תפילה', chagim: 'חגים', bein: 'בין אדם לחברו' };
   if (G.lang === 'en') NAMES = { shabat: 'Shabbat', kashrut: 'Kashrut', brachot: 'Blessings', tefila: 'Prayer', chagim: 'Holidays', bein: 'Between people' };
+  if (G.lang === 'fr') NAMES = { shabat: 'Chabbat', kashrut: 'Cacherout', brachot: 'Bénédictions', tefila: 'Prière', chagim: 'Fêtes', bein: 'Envers autrui' };
   if (G.lang === 'ru') NAMES = { shabat: 'Шаббат', kashrut: 'Кашрут', brachot: 'Благословения', tefila: 'Молитва', chagim: 'Праздники', bein: 'Между людьми' };
   var T = G.t({ he: { all: 'סימנתם הכול, כל הכבוד! אפשר לשתף את הרב המלווה ולשאול מה הצעד הבא.', a: 'שלום, זה מצב ההתקדמות שלי במצוות (', b: ' צעדים):', f: 'מעקב בחינם: ', r: 'לאפס את כל הסימונים?' },
     en: { all: 'You marked everything, well done! You can share it with your accompanying rabbi and ask what the next step is.', a: 'Hello, this is my progress with the mitzvot (', b: ' steps):', f: 'Free tracker: ', r: 'Reset all the marks?' },
+    fr: { all: 'Vous avez tout coché, bravo ! Partagez-le avec votre rav accompagnateur et demandez quelle est l’étape suivante.', a: 'Bonjour, voici mon avancée dans les mitsvot (', b: ' pas) :', f: 'Suivi gratuit : ', r: 'Effacer toutes les coches ?' },
     ru: { all: 'Вы отметили всё, молодец! Можно поделиться с сопровождающим раввином и спросить, какой следующий шаг.', a: 'Здравствуйте, вот мой прогресс в заповедях (', b: ' шагов):', f: 'Бесплатный трекер: ', r: 'Сбросить все отметки?' } });
   var KEY = 'mitzvot';
   function all() { return [].slice.call(box.querySelectorAll('input[type=checkbox][data-k]')); }
