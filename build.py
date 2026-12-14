@@ -1624,7 +1624,8 @@ def top10_html(tools, sh, esc):
     # מחולל ההזמנות מוצמד ידנית לראש; אחריו תשעה לפי השימוש
     pin = "/kelim/eruim/hazmana/"
     rest = [x for x in sorted(tools, key=lambda x: (-x["p"], x["u"])) if "chanuka" not in x["u"] and x["u"] != pin]
-    pick = ([x for x in tools if x["u"] == pin] + rest)[:10]
+    # המחולל רשום בקטלוג כדף מרכז (hub) ולא ככלי, ולכן לא נלקח מ-tools
+    pick = [{"u": pin}] + rest[:9]
     li = "".join('<li><a href="%s" data-mv="top10">%s</a></li>' % (x["u"], esc(TOP10_NAMES.get(x["u"]) or sh(x))) for x in pick)
     return ('<nav class="k-top10 no-print" id="top10" aria-labelledby="top10-h"><h2 id="top10-h">עשרת הכלים הכי שימושיים</h2>'
             '<ul>%s</ul><p><a href="/kelim/katalog/" data-mv="top10_all">לכל הכלים בקטלוג ←</a></p></nav>' % li)
