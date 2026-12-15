@@ -1,8 +1,8 @@
 // service worker של תת-אתר בהכלים של גילעד רחמים (נוצר ע"י build.py, לא לערוך את העותק בתיקיית האתר).
 // דפים: קודם רשת, ואם אין אינטרנט – מהשמור. קבצים קבועים (css/js/גופנים): קודם שמור.
 // בקשות לשרתים אחרים (התמלול, גוגל) לא נוגעים בהן.
-var CACHE = 'esek-202612140117';
-var PRECACHE = ["/esek/animatzia/", "/esek/hazmana-vatsap/", "/esek/", "/esek/logo/", "/esek/misadot/", "/esek/mivtza/", "/esek/prospekt/", "/esek/ptiha/", "/esek/qr/", "/esek/seo/", "/esek/tafrit/", "/esek/tfutsa/", "/esek/tmchur-mana/", "/esek/tmunat-profil/", "/assets/site.css?v=416f172f", "/assets/kelim.css?v=ca84fddd", "/assets/kelim.js?v=738c97c5", "/assets/hakraa-daf.js?v=d0d9063c", "/assets/track.js?v=23aa1bf6", "/assets/discover.js?v=2f413188", "/assets/discover2.js?v=8d12eb67", "/assets/helper.js?v=4222eaab", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-esek-192.png", "/assets/esek.css?v=57a23893"];
+var CACHE = 'esek-202612151345';
+var PRECACHE = ["/esek/animatzia/", "/esek/hazmana-vatsap/", "/esek/", "/esek/logo/", "/esek/misadot/", "/esek/mivtza/", "/esek/prospekt/", "/esek/ptiha/", "/esek/qr/", "/esek/seo/", "/esek/status/", "/esek/tafrit/", "/esek/tfutsa/", "/esek/tmchur-mana/", "/esek/tmunat-profil/", "/assets/site.css?v=416f172f", "/assets/kelim.css?v=fc6db9fc", "/assets/kelim.js?v=26ed10ae", "/assets/hakraa-daf.js?v=d0d9063c", "/assets/track.js?v=23aa1bf6", "/assets/discover.js?v=2f413188", "/assets/discover2.js?v=943d7c2e", "/assets/helper.js?v=01d3a17f", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-esek-192.png", "/assets/esek.css?v=57a23893"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }).catch(function () {}).then(function () { return self.skipWaiting(); }));
 });

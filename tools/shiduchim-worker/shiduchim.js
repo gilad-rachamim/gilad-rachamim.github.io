@@ -433,6 +433,13 @@ function relation(p, me) {
 }
 const photoFlag = (r, rel) => (!r.has_photo || r.photo_mode === 'none' ? 'none' : r.photo_mode === 'all' || rel === 'open' ? 'yes' : 'mutual');
 
+async function teaser(env, me) {
+  const mine = await env.DB.prepare('SELECT age FROM waitlist WHERE id = ?').bind(me.id).first();
+  const all = await rows(env, SEEN_SQL + " AND w.status = 'free'", me.id, me.gender);
+  const near = all.filter((r) => Math.abs(JSON.parse(r.live).age - mine.age) <= 5).length;
+  return { waiting: all.length, near };
+}
+
 // תקרת צפיות: כרטיסים שונים ביום. רענון של אותו כרטיס לא נספר, ורשימת היום נמחקת למחרת
 async function viewedToday(env, me) {
   await env.DB.prepare("DELETE FROM usage WHERE who = ? AND kind LIKE 'v:%' AND day != ?").bind(me.id, day()).run();
@@ -447,7 +454,9 @@ async function canView(env, me, seen, id) {
 }
 
 async function browse(req, env, d, me) {
+  // הצצה למי שאין כרטיס (14.12.2026): רק מספרים, בלי שום פרט על מי מחכה
   const v = await viewer(env, me);
+  if (v.state === 'nocard') return json(req, { ok: true, state: v.state, cards: [], ...await teaser(env, me) });
   if (v.state !== 'open') return json(req, { ok: true, state: v.state, note: v.note, cards: [] });
   const min = Number(d.ageMin) || 0, max = Number(d.ageMax) || 999;
   const areas = Array.isArray(d.areas) ? d.areas.filter((a) => AREAS.includes(a)) : [];

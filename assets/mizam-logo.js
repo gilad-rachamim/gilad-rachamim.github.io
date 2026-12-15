@@ -84,6 +84,10 @@
     M.iconPicker($('lg-icons'), st.icon, function (v) { st.icon = v; M.save({ icon: v }); redraw(); });
     M.picker($('lg-back'), [{ id: 'white', label: 'רקע לבן' }, { id: 'color', label: 'רקע צבעוני' }, { id: 'none', label: 'בלי רקע (שקוף)' }], st.back, function (v) { st.back = v; cv.classList.toggle('mz-check', v === 'none'); redraw(); });
     $('lg-dl').addEventListener('click', function () { M.png(cv, 'logo-hakelim.png'); });
+    $('lg-use').addEventListener('click', function () {
+      var c = document.createElement('canvas'); draw(c, 500, 500, st.layout, st.back === 'color' ? 'color' : 'none');
+      M.setLogo(c.toDataURL('image/png')); $('lg-used').textContent = 'נשמר. עכשיו הלוגו הזה יופיע בסרטון ובפרוספקט.'; M.event('logo_use', {});
+    });
     $('lg-share').addEventListener('click', function () { M.share(cv, 'logo-hakelim.png'); });
     M.fontsReady().then(redraw);
   }
@@ -139,6 +143,7 @@
     };
     var modes = function () { M.picker($('pf-mode'), [{ id: 'text', label: 'שם או מילים' }, { id: 'initials', label: 'אותיות ראשונות' }, { id: 'icon', label: 'סמל' }, { id: 'photo', label: 'תמונה שלי' }], ps.mode, setMode); };
     modes();
+    M.picker($('pf-quick'), ['ועד בית', 'כיתה ג׳2', 'משפחת כהן', 'שכנים', 'גמ"ח', 'פתוח!'].map(function (t) { return { id: t, label: t }; }), '', function (v) { ps.text = $('pf-text').value = v; setMode('text'); });
     M.picker($('pf-deco'), [{ id: 'rays', label: 'קרניים' }, { id: 'stars', label: 'כוכבים' }, { id: 'circles', label: 'עיגולים' }, { id: 'none', label: 'חלק' }], ps.deco, function (v) { ps.deco = v; pdraw(); });
     M.picker($('pf-ring'), [{ id: 'ring', label: 'מסגרת צבעונית' }, { id: 'white', label: 'מסגרת לבנה' }, { id: 'none', label: 'בלי מסגרת' }], ps.ring, function (v) { ps.ring = v; pdraw(); });
     $('pf-file').addEventListener('change', function () {

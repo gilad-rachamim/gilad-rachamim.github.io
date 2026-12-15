@@ -26,7 +26,14 @@
   function show(el, on) { if (el) el.hidden = !on; }
   // בזמן עבודה הטופס והכפתור נעלמים, כדי שיהיה ברור שלא צריך ללחוץ על שום דבר (23.11.2026)
   function showForm(on) { form.style.display = on ? '' : 'none'; }
-  function fail(text) { err.textContent = text; show(err, true); show(box, false); go.disabled = false; showForm(true); }
+  function fail(text, upload) {
+    err.textContent = text;
+    if (upload) {                       // השרת לא נגיש: מציעים העלאת קובץ, מסלול אחר שלא עובר ביוטיוב
+      var a = document.createElement('a'); a.href = '/kelim/tamlul/shiur/'; a.textContent = 'להעלות קובץ הקלטה';
+      err.appendChild(document.createTextNode(' יש לכם את ההקלטה כקובץ? אפשר ')); err.appendChild(a); err.appendChild(document.createTextNode('.'));
+    }
+    show(err, true); show(box, false); go.disabled = false; showForm(true);
+  }
   function fmtDur(s) { s = s | 0; var h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? h + ' שעות ו-' + m + ' דקות' : m + ' דקות'; }
 
   function normalize(v) {
@@ -115,7 +122,7 @@
         try { history.replaceState(null, '', location.pathname + location.search + '#t=' + j.id); } catch (e) { location.hash = 't=' + j.id; }
         poll(j.id);
       })
-      .catch(function () { fail('אין חיבור לשרת התמלול כרגע. אפשר לנסות שוב בעוד רגע. אם זה חוזר, ייתכן שסינון האינטרנט אצלכם חוסם אותו.'); });
+      .catch(function () { fail('לא הצלחנו להגיע לשרת התמלול. אפשר לנסות שוב בעוד רגע. אם זה חוזר, כנראה שסינון האינטרנט אצלכם חוסם את ' + (NA ? 'הכלי.' : 'התמלול מיוטיוב.'), true); });
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); submit(normalize(inp.value)); });

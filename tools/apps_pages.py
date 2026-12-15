@@ -331,7 +331,7 @@ def home_blocks(apps):
         for a in live[:STRIP_MAX])
     more = f"ועוד {m} בדרך ←" if m else "לכל הפרטים ←"
     strip = f'''
-<section class="ap-strip ap-promo no-app no-print" id="apps-strip" aria-labelledby="apps-strip-h">
+<section class="ap-strip no-print" id="apps-strip" aria-labelledby="apps-strip-h">
   <h2 id="apps-strip-h"><span class="ap-new">חדש!</span> האפליקציות שלנו ב-Google Play</h2>
   <p>מתקינים בלחיצה. בחינם{", בלי פרסומות" if no_ads else ""}.</p>
   <ul class="ap-row">

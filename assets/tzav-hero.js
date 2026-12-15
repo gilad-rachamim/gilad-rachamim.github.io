@@ -177,7 +177,7 @@
   box.setAttribute('aria-label', 'צו השעה: לומדים תורה עד שהממשלה הרעה תיפול');
   box.innerHTML = '<canvas width="720" height="900" role="img" aria-label="אנימציה: המוני לומדים תורה, וכיסא הממשלה רועד, נסדק ונופל"></canvas>' +
     '<p class="tz-tap">👆 לחצו על האנימציה וקחו חלק</p><div class="tz-ctl"><button type="button" data-sound>🔊 לצפות עם קול</button><button type="button" data-skip>לדלג אל הלימוד ⬇</button><button type="button" data-again>לצפות שוב ↻</button></div>' +
-    '<p class="tz-made">איור להמחשה · נבנה באהבה ובחינם ב<a href="/kelim/">מיזם הכלים</a></p>';
+    '<p class="tz-made">איור להמחשה. האנימציה לא צוירה ביד במיוחד: כמו כל צו השעה, היא נוצרה בכלים של <a href="/kelim/">מיזם הכלים</a>. רוצים אחת כזאת? <a href="/esek/animatzia/">ליצור אנימציה בחינם</a></p>';
   var main = document.getElementById('main');
   main.parentNode.insertBefore(box, main);
   // שלושה דברים מתחת לאנימציה: סרטון לסטטוס, פס יעד וספירה לאחור
@@ -187,7 +187,7 @@
     '<div class="tz-goal"><p data-goal>טוען את המונה…</p><div class="ch-bar"><i style="width:0"></i></div></div>' +
     '<p class="tz-left" data-left></p>';
   box.insertBefore(extra, box.querySelector('.tz-made'));
-  var VIDEO = '/assets/tzav-video.mp4?v=6', file = null, loading = null;
+  var VIDEO = '/assets/tzav-video.mp4?v=7', file = null, loading = null;
   function load() {
     if (!loading) loading = fetch(VIDEO).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
       .then(function (b) { file = new File([b], 'tzav.mp4', { type: 'video/mp4' }); }).catch(function () { loading = null; });
@@ -248,7 +248,7 @@
   function play() { cancelAnimationFrame(raf); start = 0; raf = requestAnimationFrame(tick); }
   function go() { if (calm) frame(x, c.width, c.height, LEN); else play(); }
   if (document.fonts && document.fonts.load) document.fonts.load('800 40px Assistant', 'צו').then(go, go); else go();
-  var au = new Audio('/assets/tzav-sound.m4a?v=6');
+  var au = new Audio('/assets/tzav-sound.m4a?v=7');
   au.preload = 'none';
   box.querySelector('[data-sound]').onclick = function () { au.currentTime = 0; var p = au.play(); if (p) p.catch(function () {}); play(); };
   box.querySelector('[data-again]').onclick = function () { au.pause(); play(); };

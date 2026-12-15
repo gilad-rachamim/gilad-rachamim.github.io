@@ -319,7 +319,7 @@
     window.addEventListener(n, function wake() {
       window.removeEventListener(n, wake, true);
       if (awake) return; awake = true;
-      if (previewOn) { previewOn = false; setTimeout(preview, 60); }
+      prepare();
     }, { capture: true, passive: true });
   });
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; }).observe(cv);
@@ -350,7 +350,32 @@
   function loadImg(url) {
     return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { rej(new Error('img')); }; im.src = url; });
   }
+  // בכניסה מציירים רק את תמונת הדוגמה; עומק, WebGL והנפשה מתחילים בנגיעה הראשונה (13.12.2026: בטלפון חלש הם תקעו את הדף)
+  var userPicked = false, demoP = null;
+  function poster() {
+    return loadImg('/assets/chaye-demo.jpg').then(function (im) {
+      if (src || userPicked) return;
+      var s = val('size'), w = im.naturalWidth, h = im.naturalHeight, k = 1280 / Math.max(w, h), W = Math.round(w * k / 2) * 2, H = Math.round(h * k / 2) * 2;
+      if (s === 'story') { W = 720; H = 1280; } if (s === 'square') { W = H = 1080; }
+      cv.width = W; cv.height = H;
+      var fw = W, fh = W * h / w; if (fh > H) { fh = H; fw = H * w / h; }
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.drawImage(im, (W - fw) / 2, (H - fh) / 2, fw, fh);
+    });
+  }
+  function prepare() {
+    if (!demoP && !src && !userPicked) demoP = loadDemo().catch(function () { demoP = null; });
+    return demoP || Promise.resolve();
+  }
+  // לחיצה על "ליצור" לפני שהדוגמה מוכנה: מחכים לה ולוחצים שוב
+  ['ch-make', 'ch-ai-go'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) {
+      if (src || userPicked) return;
+      e.stopImmediatePropagation(); e.preventDefault();
+      var b = this; prepare().then(function () { if (src) b.click(); });
+    });
+  });
   function ready(c, D, demo) {
+    if (demo && userPicked) return;
     src = c; depth = smooth(D); isDemo = demo; result = null; $('ch-result').hidden = true;
     if (!upload()) { info('הדפדפן הזה לא תומך בתלת-ממד (WebGL). נסו בכרום או בספארי מעודכנים.'); return; }
     setBusy(false); preview(); warmEncoder();
@@ -365,8 +390,9 @@
       ready(toCanvas(a[0]), { w: dc.width, h: dc.height, data: u }, true);
     });
   }
-  $('ch-demo').addEventListener('click', function () { if (busy || recording) return; loadDemo(); used('demo'); });
+  $('ch-demo').addEventListener('click', function () { if (busy || recording) return; userPicked = false; loadDemo(); used('demo'); });
   $('ch-file').addEventListener('change', function () {
+    userPicked = true;
     var f = this.files && this.files[0]; this.value = '';
     if (!f || busy || recording) return;
     busy = true; info(''); setBusy(true, 'פותח את התמונה…', null);
@@ -573,5 +599,5 @@
   placeholder('טוען את התמונה לדוגמה…');
   hasCached().then(function (h) { $('ch-first').hidden = h; });
   var fontsReady = (document.fonts && document.fonts.load) ? document.fonts.load('700 40px "Frank Ruhl Libre"').catch(function () {}) : Promise.resolve();
-  fontsReady.then(loadDemo).catch(function () { placeholder('בוחרים תמונה, ורואים כאן את הסרטון'); });
+  fontsReady.then(poster).catch(function () { placeholder('בוחרים תמונה, ורואים כאן את הסרטון'); });
 })();

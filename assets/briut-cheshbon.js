@@ -17,7 +17,7 @@
       if (b < 18.5) { cat = 'תת-משקל'; cls = 'lo'; } else if (b < 25) { cat = 'משקל תקין'; cls = 'ok'; } else if (b < 30) { cat = 'עודף משקל'; cls = 'mid'; } else { cat = 'השמנה'; cls = 'hi'; }
       var lo = 18.5 * m * m, hi = 24.9 * m * m, pos = Math.max(0, Math.min(100, (b - 15) / (40 - 15) * 100));
       out.hidden = false;
-      out.innerHTML = '<h3>ה-BMI שלכם</h3><p class="big">' + b.toFixed(1) + ' <span class="bm-cat ' + cls + '">' + cat + '</span></p>' +
+      out.innerHTML = '<h2>ה-BMI שלכם</h2><p class="big">' + b.toFixed(1) + ' <span class="bm-cat ' + cls + '">' + cat + '</span></p>' +
         '<div class="bm-scale" aria-hidden="true"><i style="inset-inline-start:' + pos + '%"></i></div>' +
         '<div class="bm-legend" aria-hidden="true"><span>תת-משקל</span><span>תקין</span><span>עודף</span><span>השמנה</span></div>' +
         '<ul><li>בגובה ' + h + ' ס"מ, טווח המשקל שנחשב תקין הוא בערך <b>' + Math.round(lo) + '–' + Math.round(hi) + ' ק"ג</b>.</li>' +
@@ -38,7 +38,7 @@
       var bmr = 10 * w + 6.25 * h - 5 * a + (sex === 'f' ? -161 : 5), tdee = bmr * act, r = function (x) { return Math.round(x / 10) * 10; };
       var minK = sex === 'f' ? 1200 : 1500, lose = Math.max(minK, tdee - 500);
       out.hidden = false;
-      out.innerHTML = '<h3>כמה קלוריות ביום</h3><p class="big">' + r(tdee).toLocaleString('he-IL') + ' <span class="g">קלוריות לשמירה על המשקל</span></p>' +
+      out.innerHTML = '<h2>כמה קלוריות ביום</h2><p class="big">' + r(tdee).toLocaleString('he-IL') + ' <span class="g">קלוריות לשמירה על המשקל</span></p>' +
         '<ul><li>לירידה הדרגתית במשקל (בערך חצי קילו בשבוע): <b>' + r(lose).toLocaleString('he-IL') + '</b> ביום.</li>' +
         '<li>לעלייה הדרגתית במשקל: <b>' + r(tdee + 300).toLocaleString('he-IL') + '</b> ביום.</li>' +
         '<li>הגוף שורף במנוחה מלאה (BMR) בערך <b>' + r(bmr).toLocaleString('he-IL') + '</b> ביום.</li></ul>';

@@ -58,7 +58,7 @@
     teshuva: flat('הלכות תשובה (רמב״ם)', 10, 'הלכות תשובה פרק', 'Mishneh_Torah,_Repentance'),
     deot: flat('הלכות דעות (רמב״ם)', 7, 'הלכות דעות פרק', 'Mishneh_Torah,_Human_Dispositions'),
     peirush: booked('פירוש המשניות לרמב״ם', MISHNAH, { full: 'פירוש הרמב״ם על ', label: function (b, g) { return 'רמב״ם על ' + b + ' פרק ' + g; },
-      ref: function (en, k) { return 'Rambam_on_' + (/Avot/.test(en) ? 'Pirkei_Avot' : en) + '.' + k; } }),
+      ref: function (en, k) { return 'Rambam_on_' + (/Avot/.test(en) ? 'Pirkei_Avot' : en.replace("Ta'anit", 'Taanit')) + '.' + k; } }),
     torah: tanakh('תורה', 'torah'),
     neviim: tanakh('נביאים', 'neviim'),
     ketuvim: tanakh('כתובים', 'ketuvim'),
@@ -84,6 +84,81 @@
   var MINS = { avot: 5, tehillim: 2, mishnah: 4, teshuva: 8, deot: 8, peirush: 10, torah: 8, neviim: 6, ketuvim: 5, bavli: 45, rambam: 8, orach: 5, yoreh: 8, ezer: 10, choshen: 8 };
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var REF = null; try { REF = sessionStorage.getItem('chaluka-ref'); } catch (e) {}
+
+
+  // ---------- קריאה בתוך הכלי (טקסט מספריא, בלי לצאת מהדף) ----------
+  var TXT = {};
+  function clean(h) {
+    var t = document.createElement('template'); t.innerHTML = String(h == null ? '' : h);
+    Array.prototype.forEach.call(t.content.querySelectorAll('sup,i.footnote,.footnote,.footnote-marker,script,style'), function (e) { e.remove(); });
+    (function walk(n) {
+      Array.prototype.slice.call(n.childNodes).forEach(function (c) {
+        if (c.nodeType === 8) { c.remove(); return; }
+        if (c.nodeType !== 1) return;
+        walk(c);
+        var tag = c.tagName.toLowerCase();
+        if (/^(b|big|small|strong|i)$/.test(tag)) { while (c.attributes.length) c.removeAttribute(c.attributes[0].name); }
+        else if (tag === 'br') { /* ok */ } else { while (c.firstChild) n.insertBefore(c.firstChild, c); c.remove(); }
+      });
+    })(t.content);
+    return t.innerHTML.replace(/&thinsp;/g, ' ');
+  }
+  function flatTxt(a) { return Array.isArray(a) ? a.map(flatTxt).filter(Boolean).join(' ') : String(a == null ? '' : a); }
+  // משנה: נוסח מנוקד ברישיון פתוח; אם פרק חסר בו – נוסח רום (דומיין ציבורי). פירוש כהתי מוגן ולכן לא מוצג.
+  var VERS = function (ref) { return /^Mishnah_/.test(ref) ? ['hebrew|Torat Emet 357', 'hebrew|Mishnah, ed. Romm, Vilna 1913'] : ['hebrew']; };
+  function getText(ref) {
+    if (TXT[ref]) return TXT[ref];
+    function one(vs) {
+      return fetch('https://www.sefaria.org/api/v3/texts/' + ref + '?version=' + encodeURIComponent(vs[0])).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        var v = d.versions && d.versions[0];
+        if (!v || /copyright/i.test(v.license || '') || !v.text || (Array.isArray(v.text) && !v.text.length)) throw 0;
+        return { text: Array.isArray(v.text) ? v.text : [v.text], title: v.versionTitle, lic: v.license, src: v.versionSource };
+      }).catch(function (e) { if (vs.length > 1) return one(vs.slice(1)); throw e; });
+    }
+    TXT[ref] = one(VERS(ref));
+    TXT[ref].catch(function () { delete TXT[ref]; });
+    return TXT[ref];
+  }
+  var RD = null, rdSize = +(ls('chaluka-fs') || 0) || 1.35;
+  function openReader(key) {
+    var x = parse(key), set = SETS[x.set], url = set.url(x.i), ref = url.slice(SEF.length);
+    if (!RD) {
+      RD = document.createElement('dialog'); RD.className = 'ch-rd'; RD.setAttribute('aria-label', 'קריאה בתוך הכלי');
+      RD.addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-rd]'); if (!b) { if (ev.target === RD) RD.close(); return; }
+        var a = b.getAttribute('data-rd');
+        if (a === 'close') RD.close();
+        else if (a === 'big' || a === 'small') { rdSize = Math.max(1, Math.min(2.4, rdSize + (a === 'big' ? .2 : -.2))); ls('chaluka-fs', rdSize); RD.querySelector('.ch-rd-t').style.fontSize = rdSize + 'rem'; }
+        else if (a === 'rashi') { RD._rashi = !RD._rashi; b.setAttribute('aria-pressed', RD._rashi); b.classList.toggle('on', RD._rashi); paint(); }
+        else if (a === 'done') { RD.close(); var d = app.querySelector('[data-done="' + RD._key + '"]'); if (d) d.click(); }
+      });
+      document.body.appendChild(RD);
+    }
+    RD._key = key; RD._rashi = false; RD._data = null; RD._r = null;
+    var isG = x.set === 'bavli', isDone = !app.querySelector('[data-done="' + key + '"]');
+    RD.innerHTML = '<div class="ch-rd-h"><b>' + esc(set.label(x.i)) + '</b><span><button data-rd="small" aria-label="הקטנת גופן">א-</button><button data-rd="big" aria-label="הגדלת גופן">א+</button>' +
+      (isG ? '<button data-rd="rashi" aria-pressed="false">עם רש״י</button>' : '') + '<button data-rd="close" aria-label="סגירה">✕</button></span></div>' +
+      '<div class="ch-rd-t" style="font-size:' + rdSize + 'rem" lang="he" dir="rtl"><p class="ch-rd-w">טוען את הטקסט…</p></div>' +
+      '<div class="ch-rd-f">' + (isDone ? '' : '<button class="ch-btn go" data-rd="done">סיימתי ללמוד – למדתי</button>') + '<a class="ch-btn line" href="' + url + '" target="_blank" rel="noopener">לפתוח בספריא</a><p class="ch-rd-src"></p></div>';
+    if (!RD.open) RD.showModal();
+    used('read');
+    getText(ref).then(function (d) { RD._data = d; paint(); if (isG) getText('Rashi_on_' + ref).then(function (r) { RD._r = r; paint(); }, function () { var b = RD.querySelector('[data-rd=rashi]'); if (b) b.hidden = true; }); },
+      function () { RD.querySelector('.ch-rd-t').innerHTML = '<p class="ch-rd-w">אין כאן טקסט זמין לחלק הזה (או שהחיבור נכשל). אפשר לבדוק בספריא בכפתור למטה.</p>'; });
+    function paint() {
+      if (!RD._data) return;
+      var d = RD._data, r = RD._rashi && RD._r ? RD._r.text : null, h = '';
+      d.text.forEach(function (seg, i) {
+        var t = clean(flatTxt(seg)); if (!t) return;
+        h += '<p class="ch-rd-p">' + (isG ? '' : '<span class="ch-rd-n">' + gem(i + 1) + '</span> ') + t + '</p>';
+        if (r && r[i]) { var rt = clean(flatTxt(r[i])); if (rt) h += '<p class="ch-rd-r"><span>רש״י</span> ' + rt + '</p>'; }
+      });
+      RD.querySelector('.ch-rd-t').innerHTML = h || '<p class="ch-rd-w">אין טקסט להצגה.</p>';
+      var src = RD.querySelector('.ch-rd-src'), parts = ['מקור הטקסט: ספריא – ' + d.title + (d.lic ? ' (' + d.lic + ')' : '')];
+      if (r && RD._r) parts.push('רש״י: ' + RD._r.title);
+      src.textContent = parts.join(' · ');
+    }
+  }
+  document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-read]'); if (b) { ev.preventDefault(); openReader(b.getAttribute('data-read')); } });
 
   function call(path, body) {
     return fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined)
@@ -292,7 +367,7 @@
     if (st.mine.length) {
       h += '<section class="ch-mine"><h2>החלקים שלי</h2>' + st.mine.map(function (m) {
         var x = parse(m[0]), s = SETS[x.set];
-        return '<div class="ch-item' + (m[1] ? ' ok' : '') + '"><b>' + s.label(x.i) + '</b><a class="ch-btn line" href="' + s.url(x.i) + '" target="_blank" rel="noopener">ללמוד עכשיו</a>' +
+        return '<div class="ch-item' + (m[1] ? ' ok' : '') + '"><b>' + s.label(x.i) + '</b>' + (s.url(x.i).indexOf(SEF) === 0 && !/wikisource/.test(s.url(x.i)) ? '<button class="ch-btn read" data-read="' + m[0] + '">📖 לקרוא כאן, בלי לצאת מהדף</button>' : '') + '<a class="ch-btn line" href="' + s.url(x.i) + '" target="_blank" rel="noopener">' + (s.url(x.i).indexOf(SEF) === 0 ? 'לפתוח בספריא' : 'ללמוד עכשיו') + '</a>' +
           (m[1] ? '<span class="ch-ok">✓ למדתי</span>' : '<button class="ch-btn go" data-done="' + m[0] + '">למדתי</button><button class="ch-x" data-free="' + m[0] + '">להחזיר</button>') + '</div>';
       }).join('') + '</section>';
     }
