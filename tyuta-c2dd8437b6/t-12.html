@@ -467,37 +467,30 @@ function open(){var d=location.hash&&document.getElementById(location.hash.slice
 if(f)f.addEventListener('input',function(){var w=f.value.trim().split(/\s+/).filter(Boolean),n=0;
 all.forEach(function(d){var ok=w.every(function(x){return d.textContent.indexOf(x)>=0});d.hidden=!ok;if(ok)n++});none.hidden=n>0});
 window.addEventListener('hashchange',open);open()})();
-</script><script>
+</script><script src="search-core.js?v=1"></script><script>
 (function(){
 var box=document.getElementById('s'),res=document.getElementById('res'),msg=document.getElementById('msg'),
-    scope=document.body.querySelector('[data-scope]'),SC=scope?scope.getAttribute('data-scope'):'',IX,SYN,timer,run=0;
-var FILL={};"האם מותר אסור אפשר צריך מה הדין לגבי בעניין שאלה שאלתי כבוד הרב רב שלום תודה רבה יש אין איך מתי למה כמה בבקשה רציתי לדעת לשאול אני אנחנו שלי לי ניתן חייב חייבים צריכים מותרת בסדר אצלנו אצל לפי גם רק אותה אותו על עם או כן לא של את אם כי זה זו כמו יכול יכולה עושים עד איזה איזו לעשות".split(' ').forEach(function(w){FILL[fin(w)]=1});
-function fin(s){return s.replace(/["'״׳]/g,'').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ')}
-function forms(w){var o=[w],i,x=w;for(i=0;i<2&&x.length>2&&'והבכלמש'.indexOf(x[0])>=0;i++){x=x.slice(1);o.push(x)}
-o.slice().forEach(function(y){var s=y.replace(/(ימ|ינ|ות)$/,'');if(s!==y&&s.length>1){o.push(s);o.push(s+'ה')}else if(/ה$/.test(y)&&y.length>2)o.push(y.slice(0,-1))});return o}
-function load(){return IX||(IX=fetch('shut-ix.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-SYN=d.syn.map(function(g){return g.map(fin)});d.rows.forEach(function(r){r.t=fin(r[1]);r.g=fin(r[2]);r.s=fin(r[4]);r.p=fin(d.nodes[r[3]]||'')});return d})
-.catch(function(x){IX=null;throw x}))}
-function concepts(q){var s=' '+fin(q).replace(/[^א-ת0-9a-z]+/gi,' ').trim()+' ',out=[];
-SYN.forEach(function(g){for(var i=0;i<g.length;i++){if(g[i].indexOf(' ')>0&&s.indexOf(' '+g[i]+' ')>=0){out.push(g);s=s.replace(' '+g[i]+' ',' ');return}}});
-var w=s.trim().split(' ').filter(Boolean),k=w.filter(function(x){return !FILL[x]});(k.length?k:w).forEach(function(x){var alts=forms(x);
-SYN.forEach(function(g){if(alts.some(function(a){return g.indexOf(a)>=0}))alts=alts.concat(g)});out.push(alts)});return out}
-function has(text,alts){return alts.some(function(a){return a.length>1&&(' '+text).indexOf(a)>=0})}
-function go(){var q=box.value.trim(),mine=++run;if(q.length>=2)try{sessionStorage.setItem('azq',JSON.stringify({q:q,t:Date.now()}))}catch(e){};res.textContent='';if(q.length<2){msg.textContent='';return}msg.textContent='מחפש…';
-load().then(function(d){if(mine!==run)return;var rows=SC?d.rows.filter(function(r){return (r[3]+'.').indexOf(SC+'.')===0}):d.rows,C=concepts(q);
-var W=C.map(function(c){var n=0;rows.forEach(function(r){if(has(r.t,c)||has(r.g,c)||has(r.s,c))n++});return Math.log(1+rows.length/(n+1))});
-var hits=[];rows.forEach(function(r){var s=0,m=0;C.forEach(function(c,i){var v=has(r.t,c)?4:has(r.g,c)?3:has(r.s,c)?2:has(r.p,c)?1.5:0;if(v){m++;s+=v*W[i]}});if(m)hits.push([m,s,r])});
-hits.sort(function(a,b){return b[0]-a[0]||b[1]-a[1]});hits=hits.slice(0,8);
-msg.textContent=hits.length?'התשובות המתאימות ביותר:':'לא נמצאה תשובה. נסו במילים אחרות, או שאלו את הרב ישירות:';
-hits.forEach(function(h){var r=h[2],det=document.createElement('details'),sm=document.createElement('summary'),sp=document.createElement('small'),b=document.createElement('div');
-det.className='t';sm.textContent=r[1];sp.textContent=d.nodes[r[3]]||'';sm.appendChild(sp);det.appendChild(sm);det.appendChild(b);res.appendChild(det);
-det.addEventListener('toggle',function(){if(!det.open||b.firstChild)return;b.textContent='טוען…';
-fetch('t-'+r[3]+'.html').then(function(x){return x.text()}).then(function(h){var t=new DOMParser().parseFromString(h,'text/html').getElementById('q'+r[0]);
-b.textContent='';[].slice.call(t.children,1).forEach(function(c){b.appendChild(document.importNode(c,true))});
-var l=document.createElement('a');l.href='t-'+r[3]+'.html';l.textContent='לכל הנושא ←';b.appendChild(l)}).catch(function(){b.textContent='הטעינה נכשלה. נסו שוב.'})})})
-var ask=document.createElement('div'),al=document.createElement('a');ask.className='ask';al.className='btn';al.href='https://wa.me/972525439581?text='+encodeURIComponent('שלום כבוד הרב, קודם כל תודה רבה על כל ההשקעה ועל כל מה שהרב עושה. רציתי לשאול לגבי: '+q);al.target='_blank';al.rel='noopener';al.textContent='לא מצאתם? שאלו את הרב עכשיו בוואטסאפ';ask.appendChild(al);var cl=document.createElement('a');cl.className='btn';cl.href='tel:+972525439581';cl.textContent='📞 או שיחת טלפון עם הרב';ask.appendChild(cl);res.appendChild(ask);
-}).catch(function(){if(mine===run)msg.textContent='הטעינה נכשלה. נסו שוב.'})}
-box.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(go,300)});
+    scope=document.body.querySelector('[data-scope]'),SCOPE=scope?scope.getAttribute('data-scope'):'',IX,timer,run=0,FILLER="האם מותר אסור אפשר צריך מה הדין לגבי בעניין שאלה שאלתי כבוד הרב רב שלום תודה רבה יש אין איך מתי למה כמה בבקשה רציתי לדעת לשאול אני אנחנו שלי לי ניתן חייב חייבים צריכים מותרת בסדר אצלנו אצל לפי גם רק אותה אותו על עם או כן לא של את אם כי זה זו כמו יכול יכולה עושים עד איזה איזו לעשות";
+var WA='https://wa.me/972525439581?text=',INTRO='שלום כבוד הרב, קודם כל תודה רבה על כל ההשקעה ועל כל מה שהרב עושה. רציתי לשאול לגבי: ';
+function load(){return IX||(IX=fetch('shut-ix.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){SC.init(d.rows,d.df,d.N,d.syn,d.weak,FILLER,d.nodes);return d}).catch(function(x){IX=null;throw x}))}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+var live=el('div','ask ask-live');live.hidden=true;var la=el('a','btn','📩 לא מצאתם? שלחו את השאלה לרב בוואטסאפ'),lc=el('a','btn','📞 או שיחת טלפון עם הרב');lc.href='tel:+972525439581';la.target='_blank';la.rel='noopener';live.appendChild(la);live.appendChild(lc);
+box.form.parentNode.insertBefore(live,box.form.nextSibling);
+function ask(q){la.href=WA+encodeURIComponent(INTRO+q)}
+function go(){var q=box.value.trim(),mine=++run;if(q.length>=2)try{sessionStorage.setItem('azq',JSON.stringify({q:q,t:Date.now()}))}catch(e){}
+ res.textContent='';if(q.length<2){msg.textContent='';live.hidden=true;return}
+ ask(q);live.hidden=false;msg.textContent='מחפש…';
+ load().then(function(d){if(mine!==run)return;var r=SC.search(q,SCOPE,8);res.textContent='';
+  msg.textContent=r.hits.length?'התשובות המתאימות ביותר:':'לא נמצאה תשובה מתאימה. אפשר לנסות במילים אחרות, או לשלוח את השאלה לרב בכפתור שלמעלה.';
+  r.hits.forEach(function(h){var row=h.row,det=el('details','t'),sm=el('summary','',row[1]),sp=el('small','',d.nodes[row[3]]||''),b=el('div');
+   sm.appendChild(sp);det.appendChild(sm);det.appendChild(b);res.appendChild(det);
+   det.addEventListener('toggle',function(){if(!det.open||b.firstChild)return;b.textContent='טוען…';
+    fetch('t-'+row[3]+'.html').then(function(x){return x.text()}).then(function(h){var t=new DOMParser().parseFromString(h,'text/html').getElementById('q'+row[0]);
+     b.textContent='';[].slice.call(t.children,1).forEach(function(c){b.appendChild(document.importNode(c,true))});
+     var l=el('a','','לכל הנושא ←');l.href='t-'+row[3]+'.html';b.appendChild(l)}).catch(function(){b.textContent='הטעינה נכשלה. נסו שוב.'})})});
+  var a2=el('div','ask'),al=el('a','btn','שלחו את השאלה לרב בוואטסאפ'),cl=el('a','btn','📞 שיחת טלפון עם הרב');al.href=WA+encodeURIComponent(INTRO+q);al.target='_blank';al.rel='noopener';cl.href='tel:+972525439581';a2.appendChild(al);a2.appendChild(cl);res.appendChild(a2)
+ }).catch(function(){if(mine===run)msg.textContent='הטעינה נכשלה. נסו שוב.'})}
+box.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(go,220)});
 box.form.addEventListener('submit',function(ev){ev.preventDefault();go()});
 box.value=new URLSearchParams(location.search).get('s')||'';if(box.value)go();
 })();
