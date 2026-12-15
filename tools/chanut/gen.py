@@ -71,6 +71,23 @@ PAGE_CSS = """
 .ch details{border-bottom:1px solid var(--line);padding:.8rem 0}
 .ch summary{cursor:pointer;font-weight:700;color:var(--cream);min-height:44px;display:flex;align-items:center}
 .ch ul.ok li{margin:.4rem 0;line-height:1.7}
+.stage{perspective:1100px;margin:1.2rem 0 .4rem;overflow:hidden}
+.worlds{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.2rem 1rem 1.6rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.worlds::-webkit-scrollbar{display:none}
+.world{flex:0 0 min(78vw,19rem);scroll-snap-align:center;text-decoration:none;color:#fff;border-radius:26px;position:relative;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 18px 40px -18px color-mix(in srgb,var(--c2) 70%,#000);animation:flt 6s ease-in-out infinite}
+.world:nth-child(2){animation-delay:-1.5s}.world:nth-child(3){animation-delay:-3s}.world:nth-child(4){animation-delay:-4.5s}
+@keyframes flt{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.world .cv{min-height:21rem;border-radius:26px;border:1px solid var(--c2)}
+.world .wn{position:absolute;inset-inline:1.2rem;bottom:1.1rem;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--c2);transform:translateZ(40px)}
+.world .wn span{background:var(--c2);color:#0b1020;border-radius:99px;padding:.3rem .9rem;min-height:36px;display:inline-flex;align-items:center}
+.world:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.hint{text-align:center;font-size:.95rem;color:var(--muted,inherit);margin:0 0 .6rem}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 36px -22px var(--gold)}
+@media(min-width:44rem){.worlds{justify-content:center;overflow:visible}.world{flex-basis:15.5rem}}
+@media(prefers-reduced-motion:reduce){.world{animation:none}.js .rv{opacity:1;transform:none;transition:none}.card:hover{transform:none}}
 .sticky{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:#0b1020f2;border-top:1px solid var(--gold)}
 .sticky span{font-weight:700;color:var(--cream);font-size:.95rem;line-height:1.3}
 .sticky .btn{min-height:46px;white-space:nowrap}
@@ -78,6 +95,12 @@ PAGE_CSS = """
 """
 
 JS = """
+
+(function(){document.documentElement.classList.add('js');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm){document.querySelectorAll('.world').forEach(function(w){w.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=w.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w.style.transform='rotateY('+(x*16)+'deg) rotateX('+(-y*12)+'deg)';});w.addEventListener('pointerleave',function(){w.style.transform='';});});}
+var els=document.querySelectorAll('.rv');if('IntersectionObserver' in window&&!rm){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e);});}else{els.forEach(function(e){e.classList.add('in');});}
+var wr=document.querySelector('.worlds');if(wr&&wr.children.length){var mid=wr.children[Math.min(1,wr.children.length-1)];if(wr.scrollWidth>wr.clientWidth+4){wr.scrollLeft=0;}}
+})();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-ch]');if(!a||!window.gtag)return;
 var t=a.getAttribute('data-ch');gtag('event',t,{product:a.getAttribute('data-p')||'',place:a.getAttribute('data-pl')||''});});
 """
@@ -106,13 +129,17 @@ def card_html(p, wide=False):
         row.append(f'<a class="btn btn-gold" href="{page}" data-ch="chanut_product" data-p="{pid}" data-pl="card">לפרטים</a>')
     row.append(f'<a class="btn" href="{buy_url(p, "card")}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="card">{"להורדה" if p.get("free") else "לרכישה"}</a>')
     row.append(f'<a class="btn" href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="card">שאלו אותי בווטסאפ</a>')
-    return (f'<article class="card{" wide" if wide else ""}" id="p-{pid}">{cover(p)}<div class="cb">{labels}'
+    return (f'<article class="card rv{" wide" if wide else ""}" id="p-{pid}">{cover(p)}<div class="cb">{labels}'
             f'<div class="pr">{pr}</div><div class="row">{"".join(row)}</div></div></article>')
 
 
 def build_shop():
     cats = D["categories"]
     nav = "".join(f'<a href="#c-{c["id"]}">{esc(c["name"])}</a>' for c in cats)
+
+    worlds = "".join(
+        f'<a class="world" href="#c-{c["id"]}" aria-label="{esc(c["name"])}">' + cover([p for p in D["products"] if p["cat"] == c["id"]][0], False).replace('<span class="cv-k">', '<span class="cv-k" aria-hidden="true">') +
+        f'<div class="wn"><span>{esc(c["name"])}</span><b>{len([p for p in D["products"] if p["cat"] == c["id"]])}</b></div></a>' for c in cats)
     secs = []
     for c in cats:
         ps = [p for p in D["products"] if p["cat"] == c["id"]]
@@ -142,6 +169,7 @@ def build_shop():
   <h1>ספרים וקורסים דיגיטליים בעברית</h1>
   <p class="sub">הספרים, הקורסים והכלים האישיים של מיזם הכלים של גילעד רחמים, במקום אחד. קורס קלוד בעברית, ערכות לעסק קטן וספרים קצרים שנכתבו מניסיון.</p>
 </header>
+<div class="stage"><p class="hint">בחרו עולם: ספרים, קורסים, ערכות לעסק</p><div class="worlds">{worlds}</div></div>
 <div class="ch">
 <p class="chesed"><b>מיזם חסד, בלי כוונת רווח</b> – המחיר קיים כדי שנתחייב ללמוד ולעשות. הכסף לא חוסם אף אחד.</p>
 <nav class="catnav" aria-label="קטגוריות החנות">{nav}</nav>
