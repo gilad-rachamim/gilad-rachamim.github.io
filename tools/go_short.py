@@ -62,9 +62,10 @@ SHARE = {  # שליחת המדריך להורים לחבר
 # סרטוני הליווי של "הסופר-על שבך" ביוטיוב (13.12.2026): פרק בלי סרטון מפנה לרשימה – כשיעלה מחליפים כאן בלבד
 _PL = "PLcU05OVRvXw4"
 _PLAYLIST = "https://www.youtube.com/playlist?list=" + _PL
-for _slug, _vid in (("mavo", "I35c-rAT7Gs"), ("1", "7-R_EJRHx-g"), ("2", None), ("3", "m-3osVDVYk0"), ("4", "xRhIDATiFSY"),
-                    ("5", None), ("6", "fm6C6nk-IT0"), ("7", None), ("8", None), ("9", "c_0Awoxq0Ik"), ("10", None)):
-    SHARE["sefer-" + _slug] = "https://www.youtube.com/watch?v=%s&list=%s" % (_vid, _PL) if _vid else _PLAYLIST
+# 16.12.2026: הסרטונים הישנים נמחקו והוחלפו בקול חדש (6 תרגילים של דקה) – כל הפרקים מפנים לרשימה כולה
+for _slug in ("mavo", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"):
+    SHARE["sefer-" + _slug] = _PLAYLIST
+SHARE["sefer"] = _PLAYLIST
 # פרק 16 (גיבוש) – הפלייליסט של שורטי הגיבוש בערוץ @superalbook
 SHARE["sefer-gibush"] = "https://www.youtube.com/playlist?list=PLVFS5VN04ZQc"
 MOHALIM = {
@@ -93,6 +94,8 @@ def preview(path):
 
 
 OWN = {  # תצוגה מקדימה משלה (כותרת, תיאור, תמונה) – כשדף היעד מדבר על דבר אחר
+    "sefer": ("מוטיבציה ומשמעת עצמית: 6 תרגילים של דקה | הסופר-על שבך",
+              "שישה סרטונים קצרים, תרגיל של דקה בכל אחד, מהספר הסופר-על שבך. ביוטיוב, בחינם.", None),
     "sefer-gibush": ("הסופר-על שבך: כלים לראש לפני גיבוש – הסרטונים ביוטיוב",
                      "עשרה שורטים קצרים להכנה מנטלית לגיבוש, מהערוץ של הספר הסופר-על שבך.", None),
     "tosaf": ("לפתוח במחשב: התוסף לכרום – חתימה על PDF בג׳ימייל",
