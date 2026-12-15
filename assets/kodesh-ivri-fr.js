@@ -145,7 +145,7 @@
   };
   // mots du convertisseur de dates (assets/kodesh-taarich-l.js)
   L.TI = {
-    CITY: { 'paris': ['Paris', 'à Paris'], 'yerushalaim': ['Jérusalem', 'à Jérusalem'] },
+    CITY: { 'paris': ['Paris', 'à Paris'], 'yerushalaim': ['Jérusalem', 'à Jérusalem'], 'tel-aviv': ['Tel-Aviv', 'à Tel-Aviv'], 'haifa': ['Haïfa', 'à Haïfa'], 'beer-sheva': ['Beer-Chéva', 'à Beer-Chéva'], 'netanya': ['Netanya', 'à Netanya'], 'ashdod': ['Ashdod', 'à Ashdod'], 'tveria': ['Tibériade', 'à Tibériade'], 'tzfat': ['Safed', 'à Safed'], 'kiryat-shmona': ['Kiryat Shmona', 'à Kiryat Shmona'], 'eilat': ['Eilat', 'à Eilat'] },
     here: 'là où vous êtes',
     at: function (time, city) { return ' (' + time + ' ' + city + ')'; },
     shabbat: 'Chabbat',
