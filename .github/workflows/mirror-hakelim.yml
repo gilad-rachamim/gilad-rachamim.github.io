@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  issues: write
 concurrency:
   group: mirror-hakelim
   cancel-in-progress: true
@@ -54,3 +55,11 @@ jobs:
             sleep $((i*5))
           done
           rm -f ~/.ssh/hakelim
+      # כישלון בבנייה או בדחיפה משאיר את hakelim.com על גרסה ישנה: פותחים משימה (מגיע למייל) במקום לשתוק
+      - name: alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "mirror-hakelim נכשל: hakelim.com לא התעדכן ($(git rev-parse --short HEAD 2>/dev/null || echo main))" \
+            --body "ההרצה נכשלה: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. האתר נשאר על הגרסה הקודמת עד שההרצה הבאה תצליח." || true

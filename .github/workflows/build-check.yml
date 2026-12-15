@@ -1,5 +1,5 @@
 # בדיקת בנייה על כל PR (15.12.2026, שלב א'): ה-PR חייב להיבנות, ובשלב ב' גם לא לגעת בקבצים בנויים.
-# עד שגילעד מאשר את שלב ב' (הוצאת הקבצים הבנויים מ-git) הבדיקה על "קבצים בנויים" רק מזהירה: ENFORCE=0.
+# הבדיקה על "קבצים בנויים" נאכפת (ENFORCE=1): PR שנוגע בהם נכשל; הם נבנים ב-mirror-hakelim אחרי מיזוג.
 name: build-check
 on:
   pull_request:
@@ -24,7 +24,7 @@ jobs:
           test -n "$M" && echo "SITE_CONTACT_EMAIL=$M" >> "$GITHUB_ENV"
       - name: PR must not touch built files
         env:
-          ENFORCE: "0"   # שלב ב': להחליף ל-"1"
+          ENFORCE: "1"   # PR לא נוגע בקבצים בנויים (הם נבנים ב-mirror אחרי מיזוג)
         run: python tools/ci/ci_build.py check-pr "origin/${{ github.base_ref }}"
       - name: full build
         run: python build.py > "$RUNNER_TEMP/build.log" 2>&1 || { tail -50 "$RUNNER_TEMP/build.log"; exit 1; }
