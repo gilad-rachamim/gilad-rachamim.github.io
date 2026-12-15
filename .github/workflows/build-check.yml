@@ -1,0 +1,58 @@
+# בדיקת בנייה על כל PR (15.12.2026, שלב א'): ה-PR חייב להיבנות, ובשלב ב' גם לא לגעת בקבצים בנויים.
+# הבדיקה על "קבצים בנויים" נאכפת (ENFORCE=1): PR שנוגע בהם נכשל; הם נבנים ב-mirror-hakelim אחרי מיזוג.
+name: build-check
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+permissions:
+  contents: read
+concurrency:
+  group: build-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # build.py לוקח את lastmod ואת "נוסף לאחרונה" מההיסטוריה של git
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: contact email from the live pages (build.py needs it; it is public on the site, never written in code)
+        run: |
+          M=$(curl -fsSL https://hakelim.com/kelim/ | grep -oh 'mailto:[^"?]*' | head -1 | sed 's/^mailto://')
+          test -n "$M" && echo "SITE_CONTACT_EMAIL=$M" >> "$GITHUB_ENV"
+      - name: PR must not touch built files
+        env:
+          ENFORCE: "1"   # PR לא נוגע בקבצים בנויים (הם נבנים ב-mirror אחרי מיזוג)
+        run: python tools/ci/ci_build.py check-pr "origin/${{ github.base_ref }}"
+      - name: full build
+        run: python build.py > "$RUNNER_TEMP/build.log" 2>&1 || { tail -50 "$RUNNER_TEMP/build.log"; exit 1; }
+      - name: build is deterministic for this PR (no timestamps in output)
+        run: python tools/ci/ci_build.py determinism
+      - name: size guard on the built tree (what will really be published)
+        env:
+          SITE_SIZE_WORKTREE: "1"
+        run: python tools/site_size.py --check
+      - name: tail of build log
+        if: always()
+        run: tail -15 "$RUNNER_TEMP/build.log" || true
+  # מיזוג אוטומטי אחרי בנייה ירוקה, רק ל-PR שסומן בתווית automerge (gh pr edit N --add-label automerge).
+  # אין הגנת ענף על main (בוטים דוחפים אליו ישר), ולכן המיזוג נעשה כאן ולא ב-auto-merge של GitHub.
+  # מיזוג ע"י GITHUB_TOKEN לא מפעיל workflows אחרים, ולכן מפעילים את ה-mirror ידנית.
+  automerge:
+    needs: build
+    if: github.event.pull_request.draft == false && contains(github.event.pull_request.labels.*.name, 'automerge')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: squash merge and trigger the mirror
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr merge ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --squash
+          gh workflow run mirror-hakelim.yml --repo ${{ github.repository }} --ref main

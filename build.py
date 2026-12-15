@@ -13,6 +13,13 @@ import html as html_lib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "tools"))
 import i18n
 
+# --lang <he|en|fr|ru>: בונה רק את הדפים של שפה אחת (לגלי תרגום, בדיקה מקומית מהירה). בלי הדגל: בנייה מלאה.
+# עם הדגל לא נכתבים הקבצים המשותפים (sitemap, sw.js, catalog...): הם נבנים רק בבנייה מלאה, ב-CI אחרי מיזוג.
+import argparse
+_ap = argparse.ArgumentParser(add_help=False)
+_ap.add_argument("--lang", choices=("he",) + tuple(i18n.FOREIGN), default=os.environ.get("HK_LANG") or None)
+LANG = _ap.parse_known_args()[0].lang
+
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media
 media.write_js()  # לפני שמחשבים ?v= : assets/media-split.js
@@ -1812,6 +1819,8 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if not m:
         raise SystemExit(f"{path}: חסר בלוק meta")
     meta = json.loads(m.group(1))
+    if LANG and (meta.get("lang") or "he") != LANG:
+        continue
     content = leadforms(raw[m.end():]).replace("{{shipurim_list}}", shipurim_list())
     content = re.sub(r'<nav class="gr-lang[^"]*"[^>]*>.*?</nav>\s*', "", content, flags=re.S)  # המחליף הישן שבתוך הדף: התבנית שמה אחד
     if "{{mapa}}" in content:
@@ -1961,7 +1970,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         (out.parent / "manifest.webmanifest").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
     if meta.get("sw_src"):  # service worker משלו לאפליקציה של הדף (טווח = תיקיית הדף), למשל התראות הטרמפים
         _sw = (ROOT / meta["sw_src"]).read_text(encoding="utf-8")
-        _sw = _sw.replace("__CACHE__", url_path.strip("/").replace("/", "-") + "-" + datetime.datetime.now().strftime("%Y%m%d%H%M"))
+        _sw = _sw.replace("__CACHE__", url_path.strip("/").replace("/", "-") + "-" + hashlib.md5(_sw.encode("utf-8")).hexdigest()[:10])  # טביעת תוכן, לא שעה: בנייה זהה = קובץ זהה
         (out.parent / "sw.js").write_text(_sw, encoding="utf-8")
     if site and not meta.get("noindex") and not meta.get("no_precache") and not meta.get("watch") and not meta.get("lang") and not re.search(r"/(pratiut|takanon|negishut|tosaf)/$", url_path):
         # רשימת הכלים לתוסף הכרום (kelim/tools.json): כלי חדש באתר מופיע בתוסף בלי לשלוח גרסה לחנות
@@ -1976,6 +1985,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         pages.append((url, meta.get("priority", "0.6"), path))
     print("built", url_path)
 
+if LANG:
+    print(f"--lang {LANG}: נבנו רק דפי השפה; קבצים משותפים לא נכתבו (בנייה מלאה ב-CI)")
+    sys.exit(0)
 # PWA לכל תת-אתר: manifest + service worker בתיקייה של התת-אתר (הטווח שלו = התיקייה).
 SW_SRC = (ROOT / "src" / "sw.js").read_text(encoding="utf-8")
 for key, site in SITES.items():
@@ -2002,7 +2014,7 @@ for key, site in SITES.items():
                              "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff",
                              f"/assets/icon-{site['icon']}-192.png"] + site.get("css", []) + site.get("js", []) + site.get("precache", [])
     pre = [vurl(p) if re.search(r"^/assets/.*\.(js|css)$", p) else p for p in pre]
-    ver = datetime.datetime.now().strftime("%Y%m%d%H%M")
+    ver = hashlib.md5((SW_SRC + json.dumps(pre)).encode("utf-8")).hexdigest()[:10]  # טביעת תוכן (קבצים קבועים עם ?v= + רשימת הדפים), לא שעת הבנייה: בנייה זהה = sw.js זהה
     (d / "sw.js").write_text(SW_SRC.replace("__CACHE__", f"{key}-{ver}").replace("__PRECACHE__", json.dumps(pre)), encoding="utf-8")
     print(f"pwa {key}: {len(site_pages[key])} pages")
 
