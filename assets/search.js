@@ -30,7 +30,7 @@
   function skel(w) { return w.length > 3 ? w.charAt(0) + w.slice(1).replace(/[וי]/g, '') : w; }
   function forms(w) {
     var o = {}, a = [w, stem(w)];
-    a.concat([suf(a[0]), suf(a[1])]).forEach(function (x) { o[x] = 1; var k = skel(x); if (k.length > 1) o[k] = 1; });
+    a.concat([suf(a[0]), suf(a[1])]).forEach(function (x) { o[x] = 1; var k = skel(x); if (k.length > 3 || k === x) o[k] = 1; });
     return Object.keys(o);
   }
   function skelAll(t) { return t.split(' ').map(skel).join(' '); }
@@ -78,7 +78,7 @@
     function add(list, mult) { list.forEach(function (c) { var i = c >> 3, wt = (c & 7) * mult, h = hits[i]; if (!h) h = hits[i] = { w: 0, nm: 0 }; if (wt > h.w) h.w = wt; if ((c & 7) === 6) h.nm = 1; found = true; }); }
     forms(w).forEach(function (f) { if (post[f]) add(post[f], 1); });
     if (!found && isLast && w.length >= 3) vkeys.forEach(function (k) { if (k.indexOf(w) === 0) add(post[k], .6); });
-    if (!found && w.length >= 4) vkeys.forEach(function (k) { if (lev1(k, w)) add(post[k], .5); });
+    if (!found && w.length >= 6) vkeys.forEach(function (k) { if (lev1(k, w)) add(post[k], .5); });
     return hits;
   }
   function search(text, lang) {
@@ -93,7 +93,7 @@
         if (t.c < min || it.l !== lang) continue;
         if (it.ty === 'landing' && t.nm < min) continue;
         var s = t.s + t.c * 2 + (t.c === words.length ? 4 : 0);
-        if (nq.length > 3 && (it._nn.indexOf(nq) > -1 || it._nk.indexOf(nq) > -1)) s += 6;
+        if (nq.length > 3 ? (it._nn.indexOf(nq) > -1 || it._nk.indexOf(nq) > -1) : (nq.length === 3 && (' ' + it._nk + ' ').indexOf(' ' + nq + ' ') > -1)) s += 6;
         s += t.nm * 1.5;
         if (it._ns && (it._ns === nq || skelAll(it._ns) === skelAll(nq))) s += 8; // השם הקצר הוא בדיוק מה שחיפשו (גם בכתיב חסר/מלא)
         s += it.ty === 'tool' ? 2 : it.ty === 'hub' ? 1 : it.ty === 'landing' ? -2 : 0;
@@ -102,6 +102,11 @@
       }
     }
     collect(need); if (!res.length && need > 1) collect(1);
+    // מילה אחת: דף ראשי של משפחה (תרגום, הקראה) קודם לדפי המשנה שלו
+    if (words.length === 1) res.forEach(function (r) {
+      var u = r[1].u, kids = res.filter(function (x) { return x[1].u !== u && x[1].u.indexOf(u) === 0; }).length;
+      if (kids >= 2 && skelAll(r[1]._nn).indexOf(skelAll(nq).replace(/[הת]$/, '')) > -1) r[0] += 7;
+    });
     return res.sort(function (a, b) { return b[0] - a[0]; });
   }
 
@@ -185,7 +190,8 @@
       '<div class="hk-sg"><textarea rows="2" maxlength="160" aria-label="מה הכלי שחסר">' + esc(text) + '</textarea>' +
       '<input type="email" placeholder="מייל, אם רוצים הודעה כשהכלי מוכן (לא חובה)" maxlength="120" dir="ltr">' +
       '<input class="hk-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<button type="button">שלחו את ההצעה</button><p class="hk-msg" role="status"></p></div>' +
+      '<button type="button">שלחו את ההצעה</button><p class="hk-msg" role="status"></p>' +
+      '<p style="font-size:.85rem;margin:0">הפרטים מגיעים לגילעד רחמים אביעד כדי לטפל בהצעה ולעדכן אתכם. ההצעה עצמה מתפרסמת בלוח הבקשות, בלי שם. אין חובה למסור. אפשר לבקש לעיין, לתקן או למחוק. <a href="/kelim/pratiut/">פרטיות</a></p></div>' +
       '<p class="hk-bot">🤖 אפשר גם לכתוב לבוט הכלים בטלגרם, במילים שלכם: <a href="https://t.me/HakelimBot?start=search" target="_blank" rel="noopener">לפתוח את הבוט</a></p></div>';
     wireAsk(text);
     var d = out.querySelector('.hk-sg'), ta = d.querySelector('textarea'), em = d.querySelector('input[type=email]'), hp = d.querySelector('.hk-hp'), b = d.querySelector('button'), m = d.querySelector('.hk-msg');
@@ -277,7 +283,8 @@
     var tp = e.target.closest && e.target.closest('.hk-tp'); if (tp) { showTopic(tp.getAttribute('data-g')); return; }
     if (e.target.closest && e.target.closest('.hk-back')) { home(); }
   });
-  document.addEventListener('click', function (e) { if (!box.contains(e.target) && out.innerHTML && !q.value) { out.innerHTML = ''; setOpen(false); } });
+  // isConnected: לחיצה על כפתור נושא מחליפה את התוכן, והכפתור כבר לא בתוך התיבה – בלי הבדיקה הרשימה נסגרה מיד
+  document.addEventListener('click', function (e) { if (e.target.isConnected && !box.contains(e.target) && out.innerHTML && !q.value) { out.innerHTML = ''; setOpen(false); } });
   // כפתור 🔍 בסרגל הנדבק וקיצור "/": קופצים לשורת החיפוש ושמים בה פוקוס (שורת החיפוש עצמה לא נדבקת, כדי לא לכסות כלים)
   function goSearch(e) {
     if (e) e.preventDefault();

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* ממשק כלי טהרת המשפחה (/kodesh/tahara/...). הרעיון באדיבות אהרן גרינברג.
    החישוב כולו ב-assets/tahara-core.js (עם מקורות ב-docs/tahara-rules.md). כאן רק ממשק, שמירה ושיתוף.
    הנתונים נשמרים רק בטלפון (localStorage, ואפשר בהצפנה עם קוד). לא נשלח שום נתון אישי לשרת או לאנליטיקס.
@@ -15,7 +16,7 @@
   ];
   var DESC = {
     sephardi_ovadia: 'עונה בינונית ביום ל׳ בעונה שבה ראתה, בלי אור זרוע. הפסק טהרה ביום הרביעי.',
-    morocco: 'כמו ספרדים בחישוב העונות. בשאלות שלא נמצא להן מקור מתועד – מסומן לשאול את הרב.',
+    morocco: 'כמו ספרדים בחישוב העונות; הפסק טהרה מהיום החמישי. בשאלות שלא נמצא להן מקור מתועד – מסומן לשאול את הרב.',
     ben_ish_chai: 'עונה בינונית ביום ל׳, אור זרוע "ראוי להחמיר". הפסק ביום החמישי – לאמת עם הרב.',
     ashkenaz: 'יום ל׳ וגם וסת החודש (חכמת אדם), עם אור זרוע. הפסק טהרה ביום החמישי (רמ"א).',
     chabad: 'עונה בינונית מעת לעת – הלילה והיום של יום ל׳. ההפלגה נספרת מסוף הראייה.'
@@ -261,6 +262,7 @@
     else {
       info = '<p>השיטה: <b>' + esc(p2.name) + '</b>. ימים עד הפסק טהרה: ' + p2.minDays + ' (כולל יום הראייה).</p>';
       if (p2.sources) info += '<details><summary>המקורות לשיטה הזאת</summary><ul>' + Object.keys(p2.sources).map(function (k) { return '<li>' + esc(p2.sources[k]) + '</li>'; }).join('') + '</ul></details>';
+      if (p2.id === 'morocco') info += '<p class="th-alert">' + esc(p2.dochak) + '</p>';
       (p2.notes || []).forEach(function (n) { info += '<p class="th-note">' + esc(n) + '</p>'; });
       if ((p2.unverified || []).length) info += '<div class="th-unv"><b>מה לא אומת בשיטה הזאת</b> (מוצג לחומרה, ושואלים רב):<ul>' + p2.unverified.map(function (k) { return '<li>' + esc(C.RAV[k] || k) + '</li>'; }).join('') + '</ul></div>';
     }
@@ -396,7 +398,7 @@
     if (S.cycle.start == null) { box.innerHTML = '<p class="th-empty">בוחרים את היום הראשון של הראייה.</p>'; return; }
     var m = TEV = C.mikveh(S.cycle.start, p, S.cycle.hefsek);
     var zH = zm(m.hefsek.greg), zT = zm(m.tevila.gregEve);
-    var h = '<div class="res th-tres"><p class="th-k">ליל הטבילה</p><p class="th-big">ליל ' + esc(m.tevila.hebrew) + '</p>' +
+    var h = (p.id === 'morocco' ? '<p class="th-alert">' + esc(p.dochak) + '</p>' : '') + '<div class="res th-tres"><p class="th-k">ליל הטבילה</p><p class="th-big">ליל ' + esc(m.tevila.hebrew) + '</p>' +
       '<p class="th-sub">מוצאי יום ' + C.DOW[m.tevila.dowEve] + ', ' + bd(m.tevila.gregEve) + ', אחרי צאת הכוכבים (בערך ' + hm(zT.tzeit()) + ' ב' + esc(city(S.city)[1]) + ')</p></div>' +
       '<ol class="th-steps">' +
       '<li><b>הפסק טהרה:</b> יום ' + C.DOW[m.hefsek.dow] + ', ' + esc(m.hefsek.hebrew) + ' (' + bd(m.hefsek.greg) + '), לפני השקיעה (' + hm(zH.sunset()) + ') ולכתחילה לפני ערבית של הקהל.' +
@@ -405,7 +407,7 @@
       '<li><b>טבילה:</b> בלילה שאחרי היום השביעי, אחרי צאת הכוכבים. לא טובלים ביום השביעי.</li></ol>';
     if (m.postponedFrom) h += '<p class="th-alert">הלילה המקורי היה ליל ' + esc(m.postponedFrom.hebrew) + '.</p>';
     m.alerts.forEach(function (a) { if (ALERT[a]) h += '<p class="th-alert">' + esc(ALERT[a]) + '</p>'; });
-    h += '<details><summary>למה?</summary><p>ימי ההמתנה לפני ההפסק: באשכנז 5 ימים עם יום הראייה (רמ"א יו"ד קצו:יא). לספרדים 4 ימים כולל יום הראייה, לפי טהרת הבית (מקור משני). בשיטה שלא אומתה – 5 לחומרה, ולאמת עם רב. שבעה נקיים מתחילים ממחרת ההפסק (שו"ע קצו:א), והטבילה בלילה שאחרי השביעי (שו"ע קצז:ג).</p>' +
+    h += '<details><summary>למה?</summary><p>ימי ההמתנה לפני ההפסק: באשכנז 5 ימים עם יום הראייה (רמ"א יו"ד קצו:יא). לספרדים 4 ימים כולל יום הראייה, לפי טהרת הבית (מקור משני). למנהג מרוקו 5 ימים לכתחילה (הרב שאול עזריאל), ובדוחק יש מקום להקל כמרן. בשיטה שלא אומתה – 5 לחומרה, ולאמת עם רב. שבעה נקיים מתחילים ממחרת ההפסק (שו"ע קצו:א), והטבילה בלילה שאחרי השביעי (שו"ע קצז:ג).</p>' +
       '<p>ראית דם בתוך השבעה, אפילו בסוף היום השביעי – מתחילים מחדש מהפסק טהרה (שו"ע קצו:י). מזינים את התאריך החדש למעלה.</p></details>';
     box.innerHTML = h;
   }

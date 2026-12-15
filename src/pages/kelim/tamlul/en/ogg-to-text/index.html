@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tamlul",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tamlul_en_ogg",
+ "title": "OGG to Text: Free OGG and Opus Converter, No Sign-Up",
+ "description": "OGG to text online, free: transcribe .ogg and .opus audio without converting to MP3. Copy the text or save TXT and SRT. No sign-up, no ads.",
+ "og_title": "OGG to text, free",
+ "priority": "0.7",
+ "no_chesed": true,
+ "no_founder": true,
+ "no_hakraa": true,
+ "no_pixel": true,
+ "no_rel": true,
+ "no_kurs": true,
+ "crumbs": [
+  [
+   "Audio to text",
+   "/kelim/tamlul/en/"
+  ],
+  [
+   "OGG to text",
+   null
+  ]
+ ],
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/lang-switch.css\"><link rel=\"stylesheet\" href=\"/assets/tamlul-en.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How to convert OGG to text?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose the OGG file at the top of this page. Your browser reads it, the speech model writes the words, and you copy or download them. You do not need to convert it to MP3 first.\"}}, {\"@type\": \"Question\", \"name\": \"How to convert Opus to text?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The same way. Files ending in .opus, .ogg and .oga are accepted, and they usually contain Opus or Vorbis audio.\"}}, {\"@type\": \"Question\", \"name\": \"Can I convert OGG to TXT, Word or SRT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"TXT and SRT download directly. There is no Word export, but a TXT file opens in Word, or you can copy the text and paste it into a document.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up to transcribe for free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. There is no account, no email and no ads. There is a daily allowance of 15 files and 90 minutes for each network address, with up to 20 minutes per file.\"}}, {\"@type\": \"Question\", \"name\": \"What languages can I transcribe my OGG file to?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The text is written in the language that is spoken, because the tool does not translate. Detection is automatic by default, and you can also pick a language such as English, Spanish, French, German, Russian, Arabic or Hebrew.\"}}, {\"@type\": \"Question\", \"name\": \"Can I upload OGG files from other platforms?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It does not matter which app or device made the file, as long as your browser can open it and it is no longer than 20 minutes.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tamlul-en.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>OGG to text converter</h1>
+  <p class="sub">Drop an .ogg or .opus file and get what was said as text. No MP3 conversion first.</p>
+</header>
+<div class="tool" id="tle">
+  <div class="panel te-pick" id="te-pick">
+    <input id="te-file" type="file" accept="audio/*,video/*,.opus,.ogg,.oga,.m4a,.mp3,.wav,.aac,.amr,.flac,.webm,.mp4">
+    <label class="up" for="te-file">📂 Choose an OGG or Opus file<small>.ogg, .opus or .oga, or drag it here</small></label>
+    <button class="btn btn-line btn-block" id="te-rec" type="button">🎙 Record now</button>
+    <div class="field"><label for="te-lang">Spoken language</label><select id="te-lang"><option value="">Detect automatically</option><option value="en">English</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="fr">French</option><option value="de">German</option><option value="it">Italian</option><option value="nl">Dutch</option><option value="pl">Polish</option><option value="ru">Russian</option><option value="uk">Ukrainian</option><option value="tr">Turkish</option><option value="ar">Arabic</option><option value="he">Hebrew</option><option value="fa">Persian</option><option value="hi">Hindi</option><option value="ur">Urdu</option><option value="id">Indonesian</option><option value="vi">Vietnamese</option><option value="th">Thai</option><option value="zh">Chinese</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="sw">Swahili</option><option value="tl">Tagalog</option></select></div>
+  </div>
+  <p class="te-limits">Free, no sign-up, no ads. Daily limit: 15 files and 90 minutes, up to 20 minutes per file.</p>
+  <div id="te-status" role="status" aria-live="polite" hidden></div>
+  <div class="res" id="te-out">
+    <h2 id="te-name">Example transcript (your own text appears here)</h2>
+    <label class="check"><input type="checkbox" id="te-stamps"> <span>Show timestamps</span></label>
+    <label class="check"><input type="checkbox" id="te-credit" checked> <span>Add a credit line to copied, shared and TXT text</span></label>
+    <div id="te-text"><p dir="auto"><span data-s="0" data-e="4.1">Field note, Tuesday morning, north side of the building.</span></p><p dir="auto"><span data-s="4.4" data-e="9.0">The second window frame is cracked and the drain is blocked with leaves.</span></p><p dir="auto"><span data-s="9.3" data-e="13.6">Order two new seals and ask the plumber to come before the weekend.</span></p></div>
+    <div class="te-acts">
+      <button class="btn btn-gold btn-sm" id="te-copy" type="button">Copy text</button>
+      <button class="btn btn-line btn-sm" id="te-share" type="button">Share</button>
+      <button class="btn btn-line btn-sm" id="te-txt" type="button">Download TXT</button>
+      <button class="btn btn-line btn-sm" id="te-srt" type="button">Download SRT</button>
+    </div>
+    <p class="note">Automatic transcripts contain mistakes. Check names and numbers before you rely on them.</p>
+  </div>
+  <details class="panel" id="te-history" hidden><summary><b>Your recent transcripts (saved only in this browser)</b></summary>
+    <ul id="te-hlist"></ul>
+    <button class="btn btn-line btn-sm" id="te-hclear" type="button">Delete all</button>
+  </details>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Convert OGG to text in three steps</h2>
+<p>An OGG file holds sound, not words, so turning it into text means running speech recognition on it. Choose the <code>.ogg</code>, <code>.oga</code> or <code>.opus</code> file above, pick the spoken language or leave it on automatic, and read the result a moment later. There is nothing to rename and no need to convert the file to MP3 first.</p>
+<p>When the text is ready you can copy it, share it, save it as TXT, or save it as SRT with the timing of every line.</p>
+
+<h2>What is an OGG file?</h2>
+<p>OGG is a container: a wrapper that can carry audio compressed in different ways. The two you are most likely to meet are <b>Opus</b> and <b>Vorbis</b>. Opus is designed for speech and low bit rates, which is why chat and calling apps like it: a minute of talking takes very little space. Vorbis is older and is common in games and in open-source software.</p>
+<h3>OGG or .opus: what is the difference?</h3>
+<p>Usually only the file name. A <code>.opus</code> file is normally Opus audio inside an OGG container, and a voice note saved from a messaging app often ends in <code>.opus</code> or <code>.ogg</code> for the same kind of sound. This page accepts both endings.</p>
+<h3>Where OGG files come from</h3>
+<p>Typical sources are voice notes exported from WhatsApp or Telegram, recordings from Linux and Android recorder apps, game audio, open-source editors such as Audacity, and some call recording systems. If yours came from a chat, the <a href="/kelim/tamlul/en/voice-message-to-text/">voice message to text guide</a> explains how to save it as a file.</p>
+
+<h2>If your OGG file does not open</h2>
+<p>The conversion happens in your browser before anything is uploaded, so the browser has to understand the file. Chrome, Edge and Firefox on computers and Android handle OGG well. Support in Safari is newer: an iPhone or Mac that has not been updated may refuse the file. In that case update the system, or open this page on an Android phone or a computer.</p>
+<h3>The file is damaged or only half downloaded</h3>
+<p>Play it first. If your media player cannot play it either, save or download it again from the original app. A file with the right ending but the wrong content will not open here.</p>
+<h3>The recording is longer than 20 minutes</h3>
+<p>One file can be up to 20 minutes. Cut a long OGG into parts in an audio editor and transcribe them one after another. Each part counts as one file in your daily allowance of 15 files and 90 minutes.</p>
+
+<h2>Transcript quality with low bit rate audio</h2>
+<p>Opus keeps speech clear even in small files, so a small file size is usually not a problem. What lowers accuracy is what was recorded: wind, street noise, a phone in a pocket, people talking over each other, or a voice far from the microphone. Choosing the language by hand helps with very short clips. Do not re-encode the file to a bigger format hoping for better text, because converting cannot bring back sound that was never captured.</p>
+
+<h2>OGG to SRT for subtitles</h2>
+<p>If the OGG file is the sound track of a video, press "Download SRT" after transcribing. You get numbered subtitle lines with start and end times that most video editors and players can import. Check the lines against the video, fix names, and you have captions without typing them from scratch.</p>
+<h3>Plain text with timestamps</h3>
+<p>For notes rather than subtitles, tick "Show timestamps" and download TXT. Each paragraph starts with the time in the recording, so you can jump back and listen to the exact moment again.</p>
+
+<h2>Is it safe to upload an OGG here?</h2>
+<p>Your browser turns the OGG into a simple mono WAV stream and sends it through our Cloudflare server to a cloud GPU at RunPod, where the Whisper large-v3-turbo model writes the text. We do not save the audio or the transcript, and the provider deletes the job automatically within about 30 minutes. The original file never changes and stays on your device. Your list of recent transcripts lives only in this browser. As with any online service, think twice before uploading recordings of other people without their permission.</p>
+
+<h2>Free, with no account</h2>
+<p>The converter is part of Gilad Rachamim's free tools project. It shows no ads and asks for no sign-up. If you have other formats such as MP3, M4A or video, use the main <a href="/kelim/tamlul/en/">audio to text page</a>, which works the same way.</p>
+<h2>More free tools</h2>
+<ul><li><a href="/kelim/tamlul/en/">Transcribe audio to text</a></li><li><a href="/kelim/tamlul/en/voice-message-to-text/">Voice message to text</a></li><li><a href="/kelim/tamlul/">Transcription in Hebrew</a> (Hebrew page)</li><li><a href="/kelim/shir/kivun-yukalili/en/">Online ukulele tuner</a></li><li><a href="/kelim/machshev/chadashot/en/">Israel news digest in English</a></li><li><a href="/kelim/">All the free tools</a> (Hebrew)</li></ul>
+<h2>Questions and answers</h2>
+<h3>How to convert OGG to text?</h3>
+<p>Choose the OGG file at the top of this page. Your browser reads it, the speech model writes the words, and you copy or download them. You do not need to convert it to MP3 first.</p>
+<h3>How to convert Opus to text?</h3>
+<p>The same way. Files ending in .opus, .ogg and .oga are accepted, and they usually contain Opus or Vorbis audio.</p>
+<h3>Can I convert OGG to TXT, Word or SRT?</h3>
+<p>TXT and SRT download directly. There is no Word export, but a TXT file opens in Word, or you can copy the text and paste it into a document.</p>
+<h3>Do I need to sign up to transcribe for free?</h3>
+<p>No. There is no account, no email and no ads. There is a daily allowance of 15 files and 90 minutes for each network address, with up to 20 minutes per file.</p>
+<h3>What languages can I transcribe my OGG file to?</h3>
+<p>The text is written in the language that is spoken, because the tool does not translate. Detection is automatic by default, and you can also pick a language such as English, Spanish, French, German, Russian, Arabic or Hebrew.</p>
+<h3>Can I upload OGG files from other platforms?</h3>
+<p>Yes. It does not matter which app or device made the file, as long as your browser can open it and it is no longer than 20 minutes.</p>
+<div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Free OGG to text converter:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</section>

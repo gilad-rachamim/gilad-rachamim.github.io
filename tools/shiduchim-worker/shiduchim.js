@@ -3,6 +3,8 @@
 // שלב א של המאגר (8.12.2026): מי שבוחר מעלה כרטיס ותמונה, בהסכמה מפורשת. אף נקודת קצה ציבורית לא מחזירה אותם.
 // שלב ב: כל עוד env.OPEN אינו '1' רק בעל הכרטיס (token) ורק גילעד (env.ADMIN) רואים אותם. כשפתוח – גם נרשם
 // מאומת עם כרטיס מאושר מהמין השני, ודרך הקשר רק אחרי אישור הדדי.
+import { DEMO, reviewOn, reviewToken, reviewValid } from './review.js';
+
 const ORIGINS = ['https://hakelim.com', 'https://www.hakelim.com', 'https://gilad-rachamim.github.io'];
 const AREAS = ['צפון', 'חיפה והקריות', 'שרון', 'מרכז', 'ירושלים והסביבה', 'יהודה ושומרון', 'שפלה', 'דרום', 'חו"ל'];
 const KINDS = ['zivug', 'refua', 'ilui', 'hodaya'];
@@ -11,7 +13,7 @@ const SHABBAT = ['shomer', 'masorti', 'lo'];
 const JOIN_PER_DAY = 10, HAK_PER_DAY = 5, EV_PER_DAY = 60;
 // אירועי מדידה: סוג בלבד + מקור + יום. בלי שם, מייל או טקסט חופשי. ip רק כ-hash להגבלת ספאם ולא יוצא החוצה.
 const EVENTS = ['card_built', 'card_download', 'share_click', 'join_click', 'meet_first', 'meet_continue', 'engaged', 'gift_click',
-  'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back'];
+  'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back', 'upload_open', 'upload_fail', 'upload_done'];
 // פאנל "מינוף" בלוח: 7 הימים האחרונים מול 7 שלפניהם
 const MINUF = ['join', 'share_click', 'invite_join', 'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back'];
 
@@ -62,7 +64,7 @@ async function recent(env, table, ip) {
 const MAILER = 'https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2genZZyvAcf0hpHw_AHkgvQAqDop-XjdURdARYNx-Q/exec';
 const GIFT_EVERY = 3;
 // סוגי מייל שהם קישור כניסה: בקשת כניסה, "הכרטיס אושר", "צריך תיקון", "מחכה הצעה", "יש תשובה חיובית"
-const ENTRY = ['login', 'approved', 'fix', 'offer', 'match'];
+const ENTRY = ['login', 'approved', 'fix', 'offer', 'match', 'open'];
 
 async function referrals(env, code) {
   const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist WHERE ref = ?').bind(code).first();
@@ -115,6 +117,14 @@ async function claim(req, env, d) {
   if (!w) return json(req, { error: 'gone' }, 404);
   const t = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist').first();
   return json(req, { ok: true, email: w.email, code: w.code, token: w.token, kind: q.kind, n: q.n, total: t.n });
+}
+
+// שליחת מייל הפתיחה נכשלה: ה-nonce חוזר לתור, ו-openMail ידקור אותו שוב. רק kind='open'
+async function unclaim(req, env, d) {
+  const nonce = clip(d.nonce, 40);
+  const q = nonce.length >= 16 && await env.DB.prepare("UPDATE mailq SET claimed = '' WHERE nonce = ? AND kind = 'open' AND claimed != '' RETURNING nonce")
+    .bind(nonce).first();
+  return q ? json(req, { ok: true }) : json(req, { error: 'nonce' }, 404);
 }
 
 async function join(req, env, d, ctx) {
@@ -283,6 +293,7 @@ async function cardSave(req, env, d, me, ctx) {
   const card = { gender: me.gender, age, area: c.area, status: MARITAL[me.gender].includes(c.status) ? c.status : '' };
   for (const [k, n] of Object.entries(CARD_MAX)) card[k] = text(c[k], n);
   if (card.name.length < 2) return json(req, { error: 'name' }, 400);
+  if (card.contact.length < 5) return json(req, { error: 'contact' }, 400);
   if (!(await take(env, me.id, 'card', day(), SAVE_PER_DAY))) return json(req, { error: 'limit' }, 429);
   const now = new Date().toISOString(), suggest = d.suggest === true ? 1 : 0;
   await env.DB.prepare(`INSERT INTO cards (who, data, state, photo_mode, suggest_ok, consent_ver, consent_at, submitted) VALUES (?,?,'pending',?,?,?,?,?)
@@ -367,7 +378,18 @@ async function login(req, env, d, ctx) {
 }
 
 // ---------- שלב ב: דפדוף, הצעה לשיחה, דיווח וחסימה. סגור עד env.OPEN === '1' ----------
-const isOpen = (env) => env.OPEN === '1';
+// פתיחה: הסוד OPEN=1 פותח מיד, OPEN=0 סוגר (מתג חירום), ובלי סוד – נפתח לבד בשעה שב-OPEN_AT
+const isOpen = (env) => env.OPEN === '1' || (env.OPEN === undefined && Date.parse(env.OPEN_AT || '') <= Date.now());
+
+// מייל "המאגר נפתח" לכל הפנויים. רץ רק כשגילעד הגדיר OPEN_MAIL=1. שורה אחת לכל נרשם, בלי cron (מגבלת החשבון): רץ מהביקור הראשון בדף אחרי הפתיחה
+async function openMail(env, ctx) {
+  if (env.OPEN_MAIL !== '1' || !isOpen(env) || Date.now() - Date.parse(env.OPEN_AT || '') > 86400000) return;
+  await env.DB.prepare(`INSERT OR IGNORE INTO mailq (nonce, who, kind, n, created)
+    SELECT lower(hex(randomblob(16))), id, 'open', 0, ? FROM waitlist WHERE status = 'free'`).bind(new Date().toISOString()).run();
+  // עד 20 בכל קריאה (מגבלת הבקשות היוצאות של Cloudflare). מי שלא נמשך נדקר שוב בקריאה הבאה
+  const q = await rows(env, "SELECT nonce FROM mailq WHERE kind = 'open' AND claimed = '' LIMIT 20");
+  for (const r of q) await poke(env, ctx, r.nonce);
+}
 const BROWSE = ['/browse', '/photo', '/propose', '/answer', '/mine', '/close', '/report', '/block'];
 const PER_PAGE = 12, VIEWS_PER_DAY = 40, PROPOSE_PER_DAY = 5, PENDING_MAX = 10, TALKS_MAX = 3, REPORT_PER_DAY = 5, HIDE_AT = 2, EXPIRE_DAYS = 10;
 const REASONS = ['fake', 'photo', 'notfree', 'conduct', 'other'];
@@ -411,6 +433,13 @@ function relation(p, me) {
 }
 const photoFlag = (r, rel) => (!r.has_photo || r.photo_mode === 'none' ? 'none' : r.photo_mode === 'all' || rel === 'open' ? 'yes' : 'mutual');
 
+async function teaser(env, me) {
+  const mine = await env.DB.prepare('SELECT age FROM waitlist WHERE id = ?').bind(me.id).first();
+  const all = await rows(env, SEEN_SQL + " AND w.status = 'free'", me.id, me.gender);
+  const near = all.filter((r) => Math.abs(JSON.parse(r.live).age - mine.age) <= 5).length;
+  return { waiting: all.length, near };
+}
+
 // תקרת צפיות: כרטיסים שונים ביום. רענון של אותו כרטיס לא נספר, ורשימת היום נמחקת למחרת
 async function viewedToday(env, me) {
   await env.DB.prepare("DELETE FROM usage WHERE who = ? AND kind LIKE 'v:%' AND day != ?").bind(me.id, day()).run();
@@ -425,7 +454,9 @@ async function canView(env, me, seen, id) {
 }
 
 async function browse(req, env, d, me) {
+  // הצצה למי שאין כרטיס (14.12.2026): רק מספרים, בלי שום פרט על מי מחכה
   const v = await viewer(env, me);
+  if (v.state === 'nocard') return json(req, { ok: true, state: v.state, cards: [], ...await teaser(env, me) });
   if (v.state !== 'open') return json(req, { ok: true, state: v.state, note: v.note, cards: [] });
   const min = Number(d.ageMin) || 0, max = Number(d.ageMax) || 999;
   const areas = Array.isArray(d.areas) ? d.areas.filter((a) => AREAS.includes(a)) : [];
@@ -444,7 +475,7 @@ async function browse(req, env, d, me) {
     cards.push({ id: r.who, card: publicCard(r.card), photo: photoFlag(r, rel), active: r.seen >= week, rel });
   }
   // viewer: הקוד שמצויר על התמונות של מי שצופה
-  return json(req, { ok: true, state: 'open', viewer: me.code, total: all.length, found: match.length, page, more: match.length > (page + 1) * PER_PAGE, limit, cards });
+  return json(req, { ok: true, state: 'open', viewer: me.code, noContact: !v.contact, total: all.length, found: match.length, page, more: match.length > (page + 1) * PER_PAGE, limit, cards });
 }
 
 // התמונה המאושרת בלבד (לא ההעלאה שממתינה), כבתים, בלי כתובת ציבורית ובלי מטמון
@@ -714,6 +745,20 @@ async function admin(req, env, path, ctx) {
   return res;
 }
 
+// מצב הבודק: נתיבי /review/* בלבד. אסימון של נרשם נדחה כאן, ואסימון בודק לא קיים באף טבלה
+async function review(req, env, path, d) {
+  if (!reviewOn(env)) return json(req, { error: 'notfound' }, 404);
+  if (path === '/review/enter') {
+    if (!(await take(env, 0, 'review:' + await ipHash(req, env), day(), 10))) return json(req, { error: 'limit' }, 429);
+    const t = await reviewToken(env, d.code);
+    return t ? json(req, { ok: true, t }) : json(req, { error: 'code' }, 403);
+  }
+  if (path === '/review/browse') {
+    return await reviewValid(env, d.t) ? json(req, { ok: true, cards: DEMO }) : json(req, { error: 'token' }, 404);
+  }
+  return json(req, { error: 'notfound' }, 404);
+}
+
 export default {
   async fetch(req, env, ctx) {
     const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
@@ -727,7 +772,9 @@ export default {
       if (req.method === 'GET' && path === '/count') {
         const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist').first();
         const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM events WHERE type = 'card_built'").first();
-        return json(req, { n: r.n, cards: c ? c.n : 0 });
+        const later = openMail(env, ctx).catch(() => console.error('shiduchim openMail'));
+        if (ctx && ctx.waitUntil) ctx.waitUntil(later); else await later;
+        return json(req, { n: r.n, cards: c ? c.n : 0, open: isOpen(env) });
       }
       if (req.method === 'GET' && path === '/stats') return stats(req, env);
       if (req.method === 'GET' && path === '/netunim') return netunim(req, env);
@@ -735,6 +782,7 @@ export default {
       const o = req.headers.get('Origin');
       if (o && cors(req)['Access-Control-Allow-Origin'] !== o) return json(req, { error: 'origin' }, 403);
       const d = await body(req, path === '/card/photo' ? 420000 : 4000);
+      if (path.startsWith('/review/')) return await review(req, env, path, d);
       if (path === '/login') return await login(req, env, d, ctx);
       if (BROWSE.includes(path)) {
         const me = await byToken(env, d.t);
@@ -754,6 +802,7 @@ export default {
       if (path === '/join') return join(req, env, d, ctx);
       if (path === '/sheli') return sheli(req, env, d);
       if (path === '/claim') return claim(req, env, d);
+      if (path === '/unclaim') return unclaim(req, env, d);
       if (path === '/hakdasha') return hakdasha(req, env, d);
       if (path === '/ev') return ev(req, env, d);
       if (path === '/me' || path === '/status' || path === '/leave') {

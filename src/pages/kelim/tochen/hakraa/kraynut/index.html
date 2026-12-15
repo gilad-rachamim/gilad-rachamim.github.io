@@ -21,7 +21,7 @@
     ]
   ],
   "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"יש קריינות AI בעברית בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. מקלידים תסריט, בוחרים קריין או קריינית ומורידים MP3, בלי להירשם ובלי לקנות דקות.\"}}, {\"@type\": \"Question\", \"name\": \"מותר להשתמש בקריינות בסרטון שלי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"הקובץ שהפקתם שלכם: לסרטון, למצגת או לתא קולי. האחריות על תוכן התסריט היא שלכם, ובפלטפורמות שדורשות סימון של תוכן מלאכותי יש לסמן.\"}}, {\"@type\": \"Question\", \"name\": \"באיזה פורמט מגיעה הקריינות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"MP3 אחד לכל התסריט, שנכנס לכל תוכנת עריכה נפוצה.\"}}, {\"@type\": \"Question\", \"name\": \"איך מוסיפים הפסקה ארוכה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"הדרך הבטוחה: מפיקים כל חלק בנפרד ומשאירים רווח ביניהם בעריכה.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר מוזיקת רקע?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"הכלי מפיק דיבור בלבד. את המוזיקה מוסיפים בעריכה, רק קטעים שמותר לכם להשתמש בהם.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לשבט את הקול שלי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. יש שני קולות מוכנים, גבר ואישה.\"}}, {\"@type\": \"Question\", \"name\": \"זה מתאים לפרסומת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לספוט קצר ברשתות כן. לשידור גדול מומלץ להשוות מול קריין מקצועי.\"}}]}</script><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"קריינות AI בעברית – בחינם\", \"applicationCategory\": \"AccessibilityApplication\", \"operatingSystem\": \"Any\", \"inLanguage\": \"he\", \"isAccessibleForFree\": true, \"url\": \"https://hakelim.com/kelim/tochen/hakraa/kraynut/\", \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"ILS\"}, \"accessibilityFeature\": [\"fullKeyboardControl\", \"ARIA\", \"highContrastDisplay\", \"largePrint\", \"ttsMarkup\"], \"accessibilityHazard\": \"none\"}</script>",
-  "foot": "<script src=\"/assets/tochen-hakraa.js\" defer></script>"
+  "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa.js\" defer></script>"
 }
 -->
 <header class="k-hero">
@@ -33,10 +33,13 @@
   <section class="hk-step" aria-labelledby="hk-s1">
     <h2 id="hk-s1">1. הטקסט להקראה</h2>
     <div class="hk-row">
-      <button type="button" class="btn btn-gold" id="hk-pick" aria-label="להעלות קובץ PDF או Word">להעלות קובץ <bdi>PDF</bdi> או <bdi>Word</bdi></button>
-      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+      <button type="button" class="btn btn-gold" id="hk-pick">להעלות קובץ או תמונות</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 לצלם דף</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
       <span class="hk-fname" id="hk-fname"></span>
     </div>
+    <p class="note">PDF (גם סרוק), Word, טקסט, או תמונות של דפים מהגלריה. סריקות ותמונות נקראות במכשיר שלכם.</p>
     <label for="hk-src">או מדביקים כאן טקסט:</label>
     <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
     <p class="hk-count" id="hk-count" aria-live="off"></p>

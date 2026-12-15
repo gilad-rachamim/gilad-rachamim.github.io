@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* מודול החישוב של כלי טהרת המשפחה – חישוב טהור, בלי DOM ובלי שרת. הרעיון באדיבות אהרן גרינברג.
    כל כלל כאן מתועד עם מקור ב-docs/tahara-rules.md (מספרי הסעיפים בהערות). הנתונים האישיים לא יוצאים מהמכשיר.
    עובד בדפדפן (window.TaharaCore) וב-node (module.exports = factory) – מקבל את @hebcal/core מבחוץ.
@@ -23,10 +24,12 @@
       unverified: ['old_haflagot']
     },
     morocco: {
-      id: 'morocco', name: 'מרוקו (כמו ספרדים, עם הערות)',
-      beinonit: 'onah', orZarua: false, haflagaFrom: 'start', oldHaflagot: 'ask', minDays: 4, chodesh30: 'ask',
-      notes: ['לא נמצא הבדל מתועד בין מנהג מרוקו לספרדים בחישוב העונות; בשאלות של ימי ההמתנה ושל ליל שבת – לשאול את הרב.'],
-      unverified: ['old_haflagot', 'min_days', 'leil_shabbat']
+      id: 'morocco', name: 'מרוקו (עונות כמו ספרדים, הפסק מהיום החמישי)',
+      beinonit: 'onah', orZarua: false, haflagaFrom: 'start', oldHaflagot: 'ask', minDays: 5, chodesh30: 'ask',
+      dochak: 'חשוב: 5 ימים – זה לכתחילה. במקרה של דוחק יש מקום גדול להקל כדעת מרן השולחן ערוך: (א) מספיקים 4 ימים – הפסק טהרה ביום הרביעי וספירה מהחמישי (מרן מונה מיום התשמיש, יו"ד קצו, יא). (ב) ואף בלי לחכות 4 ימים – לרחוץ היטב את אותו מקום במים חמים (או לקנח יפה), ומיד כשפסקה הראייה לעשות הפסק טהרה ולספור שבעה נקיים מהיום שלמחרת (יו"ד קצו, יג). ואם לא שימשה – למרן אינה ממתינה כלל (יו"ד קצו, יא). למעשה – שואלים רב.',
+      sources: { minDays: 'שו"ת הרב שאול עזריאל, 7.10.2020 ו-31.3.2022' },
+      notes: ['ימי ההמתנה: 5, לפי הוראת הרב שאול עזריאל. המנהג המקורי בצפון אפריקה היה 7 ימים; מי שנוהגת כך תבחר "הגדרה אישית". בספק שואלים רב.', 'לא נמצא הבדל מתועד בין מנהג מרוקו לספרדים בחישוב העונות; בשאלות של ליל שבת – לשאול את הרב.'],
+      unverified: ['old_haflagot', 'leil_shabbat']
     },
     ben_ish_chai: {
       id: 'ben_ish_chai', name: 'בן איש חי / הרב מרדכי אליהו',
@@ -317,9 +320,10 @@
      startAbs = יום תחילת הראייה (יום 1). minDays = ימי ההמתנה כולל יום הראייה (4 ספרדים, 5 אשכנז).
      hefsek = start + minDays − 1; נקיים = hef+1..hef+7; טבילה בליל hef+8, אחרי צאת הכוכבים.
      יום הכיפורים / תשעה באב – נדחית ללילה הבא (ו). */
-  function holidayKinds(abs) {
+  // il=false: לוח חוץ לארץ (יום טוב שני) – רק הדף בצרפתית מעביר; ברירת המחדל ארץ ישראל.
+  function holidayKinds(abs, il) {
     var out = [];
-    (H.HebrewCalendar.getHolidaysOnDate(new H.HDate(abs), true) || []).forEach(function (ev) {
+    (H.HebrewCalendar.getHolidaysOnDate(new H.HDate(abs), il !== false) || []).forEach(function (ev) {
       var d = ev.getDesc(), f = ev.getFlags();
       if (d === 'Yom Kippur') out.push('yom_kippur');
       else if (/^Tish'a B'Av/.test(d)) out.push('tisha_bav');
@@ -327,17 +331,17 @@
     });
     return out;
   }
-  function mikveh(startAbs, preset, hefsekAbs) {
+  function mikveh(startAbs, preset, hefsekAbs, il) {
     preset = preset || PRESETS.sephardi_ovadia;
     var minDays = preset.minDays || 5;
     var earliest = startAbs + minDays - 1;
     var hef = hefsekAbs != null ? Math.max(hefsekAbs, earliest) : earliest;
     var cleanFirst = hef + 1, cleanLast = hef + 7, tev = hef + 8, original = null;
     var alerts = [];
-    if (holidayKinds(hef).indexOf('yom_tov') >= 0) alerts.push('hefsek_yom_tov');
+    if (holidayKinds(hef, il).indexOf('yom_tov') >= 0) alerts.push('hefsek_yom_tov');
     if (new H.HDate(hef).getDay() === 6) alerts.push('hefsek_shabbat');
     for (var k = 0; k < 3; k++) {
-      var hk = holidayKinds(tev);
+      var hk = holidayKinds(tev, il);
       if (hk.indexOf('yom_kippur') >= 0 || hk.indexOf('tisha_bav') >= 0) {
         if (original == null) original = { day: describe(tev, 'night'), why: hk.indexOf('yom_kippur') >= 0 ? 'yom_kippur' : 'tisha_bav' };
         tev++;
@@ -347,7 +351,7 @@
     var dow = new H.HDate(tev).getDay();
     if (dow === 6) alerts.push('leil_shabbat');
     if (dow === 0) alerts.push('motzei_shabbat');
-    if (holidayKinds(tev).indexOf('yom_tov') >= 0) alerts.push('yom_tov');
+    if (holidayKinds(tev, il).indexOf('yom_tov') >= 0) alerts.push('yom_tov');
     return {
       minDays: minDays,
       earliestHefsek: describe(earliest, 'day'),

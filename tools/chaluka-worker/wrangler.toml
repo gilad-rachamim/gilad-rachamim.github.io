@@ -1,0 +1,15 @@
+# חלוקת לימוד משותפת – Cloudflare Worker + Durable Object (חינמי). מחובר ל-/limudim/chaluka/.
+# פריסה (רק אחרי "כן" של גילעד):  cd tools/chaluka-worker && npx wrangler@4 deploy
+# בדיקה מקומית: npx wrangler@4 dev --local --port 8789     ·  בדיקות לוגיקה: node test.mjs
+name = "kelim-chaluka"
+main = "chaluka-worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "BOARD"
+class_name = "Board"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Board"]

@@ -22,6 +22,16 @@
       kLong: 'Это длинная ссылка: данные находятся внутри неё и у меня не сохраняются.', kFall: 'На этот раз получилась длинная ссылка (сервер не ответил). Она работает точно так же.',
       toShort: 'Вернуться к короткой ссылке', toLong: 'Предпочитаете длинную ссылку, без хранения у меня?', copied: 'Скопировано ✓', textCopied: 'Текст скопирован ✓'
     },
+    fr: {
+      credit: 'Créé avec amour par Gilad Rachamim, mohel', suf: ' – mohel', country: 'Israël', mohel: 'mohel', sample: 'Moshé Cohen', smicha: 'Mohel certifié',
+      wa: function (n) { return 'Bonjour' + (n ? ' ' + n : '') + ', j’ai vu votre carte et j’aimerais vous poser une question sur la brit mila.'; },
+      call: '📞 Appeler', waBtn: '💬 WhatsApp', vcf: '👤 Enregistrer le contact', share: '↗️ Partager la carte',
+      fname: 'Carte-', title: ' – carte de visite', noCode: 'Le code apparaîtra ici', scan: 'Scannez et enregistrez le contact',
+      opening: 'Ouverture de la carte…', fail: 'Impossible d’ouvrir la carte. Vérifiez votre connexion et réessayez, ou demandez un nouveau lien au mohel.',
+      mine: 'Ma carte : ', kShort: 'Voici le lien court. La carte est conservée chez moi uniquement pour que le lien l’ouvre, et vous pouvez me demander de la supprimer à tout moment.',
+      kLong: 'Voici le lien long : les informations sont dans le lien lui-même et ne sont pas conservées chez moi.', kFall: 'Cette fois, c’est un lien long (le serveur n’a pas répondu). Il fonctionne exactement de la même façon.',
+      toShort: 'Revenir au lien court', toLong: 'Vous préférez un lien long, sans rien de conservé chez moi ?', copied: 'Copié ✓', textCopied: 'Texte copié ✓'
+    },
     en: {
       credit: 'Built with love by Gilad Rachamim, mohel', suf: ' – mohel', country: 'Israel', mohel: 'mohel', sample: 'Moshe Cohen', smicha: 'Certified mohel',
       wa: function (n) { return 'Hello' + (n ? ' ' + n : '') + ', I came from your card and would like to ask about a brit milah.'; },

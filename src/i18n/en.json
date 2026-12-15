@@ -1,0 +1,275 @@
+{
+ "oss": "Open-source licenses",
+ "ui": {
+  "locale": "en_US",
+  "skip": "Skip to content",
+  "crumbs": "Breadcrumb",
+  "browser": "Any phone or computer browser, no install.",
+  "rel": "More free tools that may help",
+  "all": "All tools in",
+  "chips": [
+   "Free",
+   "No limits",
+   "No ads"
+  ],
+  "sub": "Many tools like this online are limited and full of ads. Not here: no sign-up and no ads, out of a wish to do kindness (chesed)."
+ },
+ "giur_wa": "Hello Gilad, I would like to ask about brit milah in conversion",
+ "frame": {
+  "brand_label": "Home page of the tools project",
+  "search_label": "Search tools",
+  "brand": "Jewish Tools",
+  "navlabel": "Main navigation",
+  "roadmap": "Conversion roadmap",
+  "brit": "Adult brit milah",
+  "write": "Write to Gilad",
+  "cta_h": "Need adult brit milah or hatafat dam brit?",
+  "cta_p": "Write to me, Gilad, on WhatsApp. I will listen, explain and connect you with a professional, experienced mohel in a proper clinic. No commitment.",
+  "cta_wa": "Write to Gilad on WhatsApp",
+  "cta_more": "More about brit milah in conversion",
+  "share_h": "Know someone who is converting? Send them this page.",
+  "share_btn": "Share on WhatsApp",
+  "share_text": "A free, step-by-step guide for converts (Hebrew, English, Russian):",
+  "feedback": "Something missing or unclear? Tell me on WhatsApp",
+  "fb_text": "Hello Gilad, a suggestion about the conversion pages:",
+  "contact": "Contact",
+  "links": "Links",
+  "wa_label": "(WhatsApp)",
+  "heb": "The mohel site (Hebrew)",
+  "tools": "All free tools (Hebrew)",
+  "privacy": "Privacy (Hebrew)",
+  "a11y": "Accessibility (Hebrew)",
+  "takanon": "Terms (Hebrew)",
+  "promise": [
+   "Everything is free and ad-free",
+   "No sign-up",
+   "Your data stays on your phone",
+   "Works on phone and computer"
+  ],
+  "end": "Made by Gilad Rachamim Aviad, a disabled IDF veteran with severe combat PTSD. A chesed project: no profit intended.",
+  "up": "Back to top",
+  "install_t": "Install on your home screen like an app.",
+  "install_b": "Install",
+  "install_x": "Close",
+  "install_l": "Install as an app"
+ },
+ "mohel": {
+  "tools": "Tools for mohels",
+  "wa_text": "Hello Gilad, I saw the tools for mohels. I wanted to write to you: ",
+  "share_h": "Know a mohel who could use this? Send them this page.",
+  "share_text": "Free tools for mohels and for families before a brit milah:",
+  "feedback": "Something to fix or add? Tell me on WhatsApp",
+  "fb_text": "Hello Gilad, a correction or suggestion about the tools for mohels: "
+ },
+ "mohel_site": {
+  "site": "Gilad Rachamim, mohel",
+  "brand": "Gilad Rachamim · mohel",
+  "nav": "Main navigation",
+  "dock": "Quick actions",
+  "heb": "Hebrew",
+  "wa_text": "Hello Gilad, I am reading the brit milah pages for parents. I wanted to ask: ",
+  "top": [
+   [
+    "hachana",
+    "Brit preparation"
+   ],
+   [
+    "moed",
+    "Date calculator"
+   ],
+   [
+    "madrich",
+    "Parents' guide"
+   ],
+   [
+    "hazmana",
+    "Invitation"
+   ]
+  ],
+  "cols": [
+   [
+    "Brit milah",
+    [
+     [
+      "brit-mila",
+      "Brit milah step by step"
+     ],
+     [
+      "hachana",
+      "Preparing for the brit"
+     ],
+     [
+      "hachana/yom",
+      "The day of the brit"
+     ],
+     [
+      "hachana/achrei",
+      "Care after the brit"
+     ],
+     [
+      "hachana/keev",
+      "Pain and soothing"
+     ]
+    ]
+   ],
+   [
+    "Preparation",
+    [
+     [
+      "hachana/kniyot",
+      "Shopping list"
+     ],
+     [
+      "hachana/moed",
+      "Brit date and jaundice"
+     ],
+     [
+      "hachana/tekes",
+      "Preparing the ceremony"
+     ],
+     [
+      "hachana/sandak",
+      "Sandek and honors"
+     ],
+     [
+      "hachana/mohel",
+      "How to choose a mohel"
+     ],
+     [
+      "hachana/pidyon",
+      "Pidyon haben"
+     ]
+    ]
+   ],
+   [
+    "Free tools",
+    [
+     [
+      "moed",
+      "Brit date calculator"
+     ],
+     [
+      "checklist",
+      "Preparation checklist"
+     ],
+     [
+      "madrich",
+      "Guide for parents"
+     ],
+     [
+      "hazmana",
+      "Brit invitation"
+     ],
+     [
+      "hazmana/brachot",
+      "Blessings for a brit"
+     ],
+     [
+      "shirim",
+      "Songs for a brit"
+     ],
+     [
+      "dapim",
+      "Printable brit pages"
+     ]
+    ]
+   ]
+  ],
+  "contact": "Contact",
+  "wa_label": "(WhatsApp)",
+  "mohalim": "Tools for mohels",
+  "privacy": "Privacy (Hebrew)",
+  "a11y": "Accessibility (Hebrew)",
+  "takanon": "Terms (Hebrew)",
+  "end": "Gilad Rachamim Aviad, certified mohel · Jerusalem",
+  "end2": "A brit with all the heart and soul",
+  "copy": "© 2026 Gilad Rachamim Aviad · All rights reserved. Do not copy, reproduce or publish content, design or code from the site without written permission.",
+  "share_h": "Know a family preparing for a brit? Send them this page.",
+  "share_p": "Everything here is free, with no sign-up and no ads.",
+  "share_btn": "Send on WhatsApp",
+  "share_text": "Free brit milah guide for parents:",
+  "fb": "A correction or suggestion? Write to Gilad",
+  "fb_text": "Hello Gilad, a correction or suggestion about the brit pages for parents: ",
+  "dock_def": "Parents' guide",
+  "wa": "WhatsApp"
+ },
+ "founder": {
+  "h": "Why everything here is free",
+  "p1": "I'm Gilad, a disabled IDF veteran living with severe combat PTSD. After I was wounded in the war, even simple everyday life became hard. With Claude I built myself small tools that gave me back my day-to-day. When I saw how much they helped, I decided to open everything to everyone: free, no limits, no sign-up, no ads. A non-profit project of kindness (chesed).",
+  "p2": "I build everything on my own, and I don't always have the strength to reply. But I read every kind word, and it strengthens me more than you'd think.",
+  "follow": "Following is also partnering in the project, without paying a thing",
+  "follow_names": [
+   "YouTube",
+   "Instagram",
+   "Facebook"
+  ],
+  "praise": "💚 Send Gilad a kind word",
+  "ask": "🛠 Missing a tool? I'll build it",
+  "note": "No need to wait for a reply. Your words have already done their part 💚",
+  "wa_tool": "Gilad, I used \"{name}\" on the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})",
+  "wa_gen": "Gilad, I use the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})"
+ },
+ "shutaf": {
+  "t": "Every partner in the project, with any amount, gets a worthwhile gift from me: send me the word <span lang=\"he\" dir=\"rtl\">שותף</span> (partner) on WhatsApp.",
+  "btn": "🎁 Send me: partner"
+ },
+ "related_head": "More on this topic",
+ "gen": {
+  "name": "English",
+  "heb_mark": "Hebrew",
+  "brand": "Free Tools",
+  "brand_label": "Home page of the free tools project",
+  "navlabel": "Main navigation",
+  "nav_home": "All tools",
+  "nav_write": "Write to Gilad",
+  "switch_label": "Choose a language",
+  "share_h": "Know someone this could help? Send them this page.",
+  "share_btn": "Share on WhatsApp",
+  "share_text": "A free tool, no sign-up and no ads:",
+  "feedback": "Something missing or unclear? Tell me on WhatsApp",
+  "fb_text": "Hello Gilad, a suggestion about the tools site: ",
+  "wa_text": "Hello Gilad, I am using the tools site and wanted to write to you: ",
+  "contact": "Contact",
+  "links": "Links",
+  "wa_label": "(WhatsApp)",
+  "heb_home": "All free tools in Hebrew",
+  "privacy": "Privacy",
+  "takanon": "Terms",
+  "a11y": "Accessibility",
+  "promise": [
+   "Free",
+   "No ads",
+   "No sign-up",
+   "Works on phone and computer"
+  ],
+  "end": "Made by Gilad Rachamim Aviad, a disabled IDF veteran with severe combat PTSD. A chesed project: no profit intended.",
+  "up": "Back to top",
+  "hint": "This page is also available in English",
+  "hint_go": "Open",
+  "hint_close": "Close",
+  "domains": {
+   "kelim": "Everyday tools",
+   "kodesh": "Jewish tools",
+   "kesef": "Money and pay",
+   "limudim": "Study",
+   "nefesh": "Mind and daily life",
+   "bait": "Family and home",
+   "esek": "Small business",
+   "mohel": "Brit milah",
+   "horim": "Parents",
+   "matana": "Gifts",
+   "mapa": "Site map"
+  },
+  "home_title": "Free Online Tools: Israel, Jewish Life and Everyday Tasks",
+  "home_h1": "Free online tools",
+  "home_desc": "Free online tools from Israel: money and pay, Hebrew dates, Jewish life and everyday tasks. No sign-up, no ads, works on any phone.",
+  "home_intro": "Free tools for daily life in Israel and in Jewish life. No sign-up, no ads. A non-profit project of kindness by Gilad Rachamim.",
+  "hub_title": "{domain}: Free Online Tools",
+  "hub_h1": "{domain}: free tools",
+  "hub_desc": "Free online tools for {domain}: no sign-up, no ads, works on any phone or computer. A non-profit project by Gilad Rachamim.",
+  "hub_intro": "All the tools in this area that are available in English. More are being translated.",
+  "all_home": "All free tools",
+  "more_hebrew": "Many more tools are available in Hebrew.",
+  "meanwhile": "Meanwhile, available in English"
+ }
+}

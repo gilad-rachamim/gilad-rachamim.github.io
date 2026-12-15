@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* פרשת השבוע (/kodesh/parasha/): מסמן את פרשת השבת הקרובה, מעתיק אותה לראש הדף, מציג את השבתות הבאות,
    ובאפליקציה – תזכורת שבועית (HakelimApp.setEvents). החישוב: hebcal-core (getSedra), לוח ארץ ישראל. */
 (function () {

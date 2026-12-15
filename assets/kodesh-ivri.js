@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // לוח שנה עברי לועזי (/kodesh/luach-ivri/) + תאריך עברי היום והמרת תאריכים (/kodesh/taarich-ivri/).
 // כל החישובים מ-@hebcal/core 6.14.7 (assets/vendor/hebcal-bundle), לפי מנהג ארץ ישראל. הכול רץ בדפדפן.
 // הקובץ נטען גם ב-node (tools/ivri_pages.js) כדי שהלוח והטבלאות שבתוך הדף עצמו ייצאו מאותו קוד.
@@ -40,6 +41,8 @@
   function core(H, L) {   // L = מפת שפה (assets/kodesh-ivri-ru.js); בלי L הכול בעברית
     var HD = H.HDate, F = H.flags, G = L ? L.GM : GM;
     function tr(t) { return L && L.T[t] != null ? L.T[t] : t; }
+    var WS = L && L.ws || 0;              // היום הראשון בשורה (צרפתית: 1 = שני)
+    var ILC = !(L && L.dia);              // הלוח והפרשות: ארץ ישראל; בחבילת שפה עם dia – חוץ לארץ
     function num(n) { return L ? String(n) : gem(n); }
     function noon(y, m, d) { var x = new Date(2000, 0, 1, 12); x.setFullYear(y, m, d); return x; }
     function clean(d) { return noon(d.getFullYear(), d.getMonth(), d.getDate()); }
@@ -69,7 +72,7 @@
     function label(e) {
       var f = e.getFlags(), raw = e.getDesc(), ds = raw.replace(/ \(observed\)$/, ''), moved = ds !== raw, m, nm, kind;
       if ((f & F.PARSHA_HASHAVUA) || SKIP.test(ds)) return null;
-      if (L) return L.label(ds, moved, (f & F.CHAG) ? 'chag' : (f & (F.MAJOR_FAST | F.MINOR_FAST)) ? 'fast' : (f & F.MODERN_HOLIDAY) ? 'modern' : (f & F.SPECIAL_SHABBAT) ? 'special' : (f & F.EREV) ? 'erev' : 'holiday');
+      if (L) return L.label(ds, moved, (f & F.CHAG) ? 'chag' : (f & (F.MAJOR_FAST | F.MINOR_FAST)) ? 'fast' : (f & F.MODERN_HOLIDAY) ? 'modern' : (f & F.SPECIAL_SHABBAT) ? 'special' : (f & F.EREV) ? 'erev' : 'holiday', ILC);
       if ((m = /^Chanukah: (\d) Candles?$/.exec(ds))) {
         var n = +m[1];
         return n === 1 ? { kind: 'holiday', short: 'ערב חנוכה', txt: 'ערב חנוכה: בערב מדליקים נר ראשון' }
@@ -93,7 +96,7 @@
     }
     function evMap(start, end) {
       var by = {};
-      H.HebrewCalendar.calendar({ start: start, end: end, il: true, sedrot: false }).forEach(function (e) {
+      H.HebrewCalendar.calendar({ start: start, end: end, il: ILC, sedrot: false }).forEach(function (e) {
         var l = label(e); if (!l) return;
         var k = key(e.getDate().greg());
         (by[k] = by[k] || []).push(l);
@@ -103,7 +106,7 @@
     // פרשת השבוע של שבת נתונה ('' כשבשבת הזו קוראים קריאה של חג)
     function parsha(sat) {
       try {
-        var hd = new HD(sat), sd = H.getSedra(hd.getFullYear(), true).lookup(hd);
+        var hd = new HD(sat), sd = H.getSedra(hd.getFullYear(), ILC).lookup(hd);
         if (sd.chag) return '';
         return sd.parsha.map(function (p) { if (L) return L.PARSHA[p] || p; var s = fixHe(H.Locale.gettext(p, 'he-x-NoNikud')); return PFIX[s] || s; }).join('-');
       } catch (x) { return ''; }
@@ -149,8 +152,8 @@
     function gridHtml(mo, todayKey, map) {
       map = map || evMap(mo.days[0], mo.days[mo.days.length - 1]);
       var h = '<table class="iv-cal"><caption class="vh">' + mo.title + ', ' + mo.sub + '</caption><thead><tr>' +
-        (L ? L.COL : COL).map(function (c, i) { return '<th scope="col"' + (i === 6 ? ' class="sh"' : '') + '><span class="vh">' + (L ? L.WD[i] : i === 6 ? 'שבת' : 'יום ' + WD[i]) + '</span><span aria-hidden="true">' + c + '</span></th>'; }).join('') + '</tr></thead><tbody><tr>';
-      var lead = mo.days[0].getDay(), i, col = 0;
+        [0, 1, 2, 3, 4, 5, 6].map(function (n) { var i = (n + WS) % 7, c = (L ? L.COL : COL)[i]; return '<th scope="col"' + (i === 6 ? ' class="sh"' : '') + '><span class="vh">' + (L ? L.WD[i] : i === 6 ? 'שבת' : 'יום ' + WD[i]) + '</span><span aria-hidden="true">' + c + '</span></th>'; }).join('') + '</tr></thead><tbody><tr>';
+      var lead = (mo.days[0].getDay() - WS + 7) % 7, i, col = 0;
       for (i = 0; i < lead; i++, col++) h += '<td class="e"></td>';
       mo.days.forEach(function (d, ix) {
         if (col === 7) { h += '</tr><tr>'; col = 0; }
@@ -186,8 +189,9 @@
     }
 
     // ---------- חגי ישראל בשנה עברית ----------
-    var DIA = false;   // true = מועדי חוץ לארץ (שני ימים טובים), לדף החגים באנגלית
+    var DIA = !ILC;    // true = מועדי חוץ לארץ (שני ימים טובים), לדף החגים באנגלית ולדפים בצרפתית
     function setDia(v) { DIA = !!v; }
+    function setCal(dia) { ILC = !dia; DIA = !!dia; }   // גם הלוח והפרשות (בורר ישראל/תפוצות)
     function holidays(hy) {
       var evs = H.HebrewCalendar.calendar({ year: hy, isHebrewYear: true, il: !DIA, sedrot: false }), rows = [];
       function gd(e) { return clean(e.getDate().greg()); }
@@ -272,7 +276,7 @@
     }
     function nextHolidayText(d) {
       var n = nextHoliday(d); if (!n) return '';
-      return (L ? L.inDays(n.days) : n.days === 1 ? 'מחר' : 'בעוד ' + n.days + ' ימים') + ': ' + n.name + ' (' + wd(n.a) + ', ' + ltr(dmy(n.a)) + ')';
+      return (L ? L.inDays(n.days) : n.days === 1 ? 'מחר' : 'בעוד ' + n.days + ' ימים') + (L && L.colon || ': ') + n.name + ' (' + wd(n.a) + ', ' + ltr(dmy(n.a)) + ')';
     }
     function upcomingHtml(d, n) {   // n המועדים הקרובים עם ספירת ימים (דף החגים)
       var hy = new HD(d).getFullYear(), rows = holidays(hy).concat(holidays(hy + 1)), k = key(d), out = [];
@@ -374,7 +378,7 @@
         (lines.length ? '\n' + lines.join(' · ') : '') + (p && hdate.getDay() !== 6 ? '\nפרשת השבוע: ' + p : '') + '\n\nתאריך עברי והמרת תאריכים: ' + url;
     }
     function todayLine(t) {   // שורה אחת, לראש דף הלוח
-      return wd(t.civ) + ', ' + greg(t.civ) + ' · ' + heb(t.hdDay) + (t.after ? tr(' (אחרי השקיעה: כבר ') + heb(t.hd, true) + ')' : '');
+      return wd(t.civ) + (L && L.wdSep || ', ') + greg(t.civ) + ' · ' + heb(t.hdDay) + (t.after ? tr(' (אחרי השקיעה: כבר ') + heb(t.hd, true) + ')' : '');
     }
     function nextDaysHtml(civ, n, stat) {
       var map = evMap(civ, add(civ, n)), h = '<table class="iv-tbl"><thead><tr><th scope="col">יום</th><th scope="col">תאריך עברי</th></tr></thead><tbody>';
@@ -432,7 +436,7 @@
     return {
       noon: noon, clean: clean, add: add, key: key, fromKey: fromKey, gem: gem, mon: mon, heb: heb, greg: greg, dm: dm, dmy: dmy, wd: wd, hgreg: hgreg,
       evMap: evMap, parsha: parsha, nextSat: nextSat, day: day, dayLines: dayLines, month: month, hmonths: hmonths, okMonth: okMonth,
-      setDia: setDia, gridHtml: gridHtml, listHtml: listHtml, dayHtml: dayHtml, holidays: holidays, holidaysHtml: holidaysHtml, nextHoliday: nextHoliday, nextHolidayText: nextHolidayText, upcomingHtml: upcomingHtml, span: span, yearInfo: yearInfo,
+      setDia: setDia, setCal: setCal, gridHtml: gridHtml, listHtml: listHtml, dayHtml: dayHtml, holidays: holidays, holidaysHtml: holidaysHtml, nextHoliday: nextHoliday, nextHolidayText: nextHolidayText, upcomingHtml: upcomingHtml, span: span, yearInfo: yearInfo,
       g2h: g2h, hcheck: hcheck, h2g: h2g, parseYear: parseYear, inRange: inRange, bday: bday, mitzva: mitzva, birthdays: birthdays,
       tzDate: tzDate, sunset: sunset, today: today, place: place, todayHtml: todayHtml, todayText: todayText, todayLine: todayLine, nextDaysHtml: nextDaysHtml,
       g2hHtml: g2hHtml, g2hText: g2hText, h2gHtml: h2gHtml, h2gText: h2gText, bmHtml: bmHtml, bmText: bmText, HD: HD, G: G, tr: tr, num: num, hebHe: hebHe, ltr: ltr, H: H, HY_MIN: HY_MIN, HY_MAX: HY_MAX, GY_MIN: GY_MIN, GY_MAX: GY_MAX, L: L || null
@@ -456,7 +460,10 @@
     usedAt[k] = now;
     if (window.toolUsed) window.toolUsed(tool, { how: how });
   }
-  function pl() { return st.gps ? { name: 'המיקום שלי', loc: 'במקום שלכם', lat: st.gps[0], lon: st.gps[1], tz: '' } : C.place(st.city); }
+  function pl() {
+    if (st.gps) return { name: 'המיקום שלי', loc: 'במקום שלכם', lat: st.gps[0], lon: st.gps[1], tz: '' };
+    return C.L && C.L.place ? C.L.place(!st.frIl) : C.place(st.city);   // צרפתית: פריז, ובבחירת ישראל – ירושלים
+  }
   function copyBtn(b, getText) {
     b.addEventListener('click', function () {
       var old = b.textContent;
@@ -510,8 +517,19 @@
       $('li-hag0').innerHTML = C.holidaysHtml(hy, t.civ); $('li-hag1').innerHTML = C.holidaysHtml(hy + 1, null);
     }
     function go(ny, nm, how) { if (!C.okMonth(mode, ny)) return; y = ny; m = nm; shownDay = ''; $('li-day').hidden = true; render(); setHash(); used('luach_ivri', how); }
+    var regs = document.querySelectorAll('input[name="li-reg"]');   // רק בדף הצרפתי
+    if (regs.length) C.setCal(!st.frIl);
     if (!readHash()) toToday();
     head(); render();
+    [].forEach.call(regs, function (r) {
+      r.checked = (r.value === 'il') === !!st.frIl;
+      r.addEventListener('change', function () {
+        if (!r.checked) return;
+        st.frIl = r.value === 'il' ? 1 : 0; save(); C.setCal(!st.frIl);
+        shownDay = ''; $('li-day').hidden = true; head(); render(); used('luach_ivri', 'region');
+        if ($('li-cv')) $('li-cv').dispatchEvent(new Event('iv-region'));
+      });
+    });
     $('li-prev').addEventListener('click', function () { var mo = C.month(mode, y, m); go(mo.prev.y, mo.prev.m, 'nav'); });
     $('li-next').addEventListener('click', function () { var mo = C.month(mode, y, m); go(mo.next.y, mo.next.m, 'nav'); });
     $('li-now').addEventListener('click', function () { toToday(); shownDay = ''; $('li-day').hidden = true; render(); try { history.replaceState(null, '', location.pathname); } catch (e) {} used('luach_ivri', 'today'); });
@@ -670,9 +688,35 @@
     }
   }
 
+  // ---------------- ממיר קצר בתוך דף הלוח (צרפתית) ----------------
+  function initConv() {
+    var V = root.KODESH_TL(C, C.L), M = V.M, t = C.today(new Date(), pl());
+    var gd = $('li-cv-g'), ga = $('li-cv-after'), hday = $('li-cv-hd'), hmon = $('li-cv-hm'), hyear = $('li-cv-hy');
+    function drawG(user) {
+      var d = C.fromKey(gd.value);
+      $('li-cv-g-res').innerHTML = d ? V.g2hHtml(d, ga.checked) : '<p class="iv-err">' + M.pickG + '</p>';
+      if (user) used('luach_ivri', 'g2h');
+    }
+    function drawH(user) {
+      var y = C.parseYear(hyear.value), keep = +hmon.value || 7, ok = y >= HY_MIN && y <= HY_MAX, list = C.hmonths(ok ? y : 5787);
+      hmon.innerHTML = list.map(function (k) { return '<option value="' + k + '">' + C.mon(k, ok ? y : 5787) + '</option>'; }).join('');
+      hmon.value = String(list.indexOf(keep) >= 0 ? keep : keep === 13 ? 12 : 7);
+      $('li-cv-h-res').innerHTML = isNaN(y) ? '<p class="iv-err">' + M.yearErr + '</p>' : V.h2gHtml(y, +hmon.value, +hday.value);
+      if (user) used('luach_ivri', 'h2g');
+    }
+    gd.value = C.key(t.civ);
+    hyear.value = t.hdDay.getFullYear(); hmon.innerHTML = '<option value="' + t.hdDay.getMonth() + '"></option>'; hday.value = String(t.hdDay.getDate());
+    ['input', 'change'].forEach(function (ev) { gd.addEventListener(ev, function () { drawG(true); }); });
+    ga.addEventListener('change', function () { drawG(true); });
+    hday.addEventListener('change', function () { drawH(true); }); hmon.addEventListener('change', function () { drawH(true); });
+    hyear.addEventListener('input', function () { drawH(true); });
+    $('li-cv').addEventListener('iv-region', function () { drawG(false); drawH(false); });
+    drawG(false); drawH(false);
+  }
+
   // ---------------- דף החגים: "היום" והמועדים הקרובים מתעדכנים בכל כניסה ----------------
   function initHag() {
-    var t = C.today(new Date(), C.place('yerushalaim'));
+    var t = C.today(new Date(), C.L && C.L.place ? C.L.place(true) : C.place('yerushalaim'));
     if ($('pr').getAttribute('data-dia')) C.setDia(true);
     $('pr-today').innerHTML = C.tr('<b>היום:</b> ') + C.todayLine(t);
     $('pr-up').innerHTML = C.upcomingHtml(C.hgreg(t.hd), 6);
@@ -680,7 +724,7 @@
 
   function start() {
     C = core(window.hebcal, window.KODESH_IVRI_L || null);
-    try { if ($('li')) initLuach(); if ($('ti')) initTaarich(); if ($('pr')) initHag(); } catch (e) { if (window.console) console.error(e); }
+    try { if ($('li')) initLuach(); if ($('ti')) initTaarich(); if ($('pr')) initHag(); if ($('li-cv') && root.KODESH_TL) initConv(); } catch (e) { if (window.console) console.error(e); }
   }
   if (!$('li') && !$('ti') && !$('pr')) return;
   if (window.hebcal) start(); else { var sc = document.querySelector('script[data-hebcal]'); if (sc) sc.addEventListener('load', start); }

@@ -6,6 +6,7 @@
 הרצה:  python -I -X utf8 tools/videos_sync.py   ואז בנייה. סרטון ציבורי בלי שיוך לדף – הסקריפט עוצר ומדווח.
 """
 import json, re, subprocess, sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,6 +22,7 @@ def ch(*a):
 
 V = [
     ("3gmq1hciP4Y", "hanuka-nerot-short-v3", "kodesh", ["/kodesh/chanuka/nerot/"], ch((0, "מתי מדליקים"), (5, "בוחרים עיר"), (12, "תאריך ושעה לכל לילה"), (18, "ברכות, מעוז צור ותזכורת"))),
+    ("rGM_JjAfcCs", "chanuka-yt-short-1112", "kodesh", ["/kodesh/chanuka/nerot/"], []),
     ("qVCPM6FxNR8", "knisat-shabat-short-v3", "kodesh", ["/kodesh/shabat/"], ch((0, "מתי כניסת שבת"), (5, "בוחרים עיר או מיקום"), (14, "כניסה, יציאה ורבנו תם"), (22, "מנהג, טבלה ושליחה"))),
     ("Eu_N5lxo9Wk", "promo-shabat-v3", "kodesh", ["/kodesh/shabat/"], ch((0, "כניסת שבת וצאת שבת"), (6, "זמני היום"), (12, "פרשת השבוע ושליחה"))),
     ("USauIO1ael4", "parashat-hashavua-short-v3", "kodesh", ["/kodesh/parasha/"], ch((0, "פרשת השבוע"), (5, "תקציר הפרשה"), (12, "דבר תורה לפי נושא"), (18, "שאלה לילדים ושליחה"))),
@@ -42,6 +44,7 @@ V = [
     ("3hng97TTklo", "tamlul-dovrim-short", "phone", ["/kelim/tamlul/sicha/"], ch((0, "מי אמר מה"), (6, "מסמנים חלוקה לדוברים"), (13, "מעלים את הקובץ"), (28, "שמירה ודיוק"))),
     ("c0nJHamXdKA", "tamlul-haklatot-madrich-ofki", "phone", ["/kelim/tamlul/"], []),
     ("Md6TRvPfjxM", "tamlul-haklatot-madrich-anachi", "phone", ["/kelim/tamlul/shiur/"], ch((0, "הודעה קולית ארוכה?"), (7, "מעלים קובץ"), (15, "בוחרים שפה"), (23, "מקבלים טקסט"))),
+    ("Udm0qmTyCzM", "kod-imut-madrich-ofki", "phone", ["/kelim/machshev/kod-imut/"], []),
     ("gBgGZKWKtDI", "kod-imut-short-v3", "phone", ["/kelim/machshev/kod-imut/"], ch((0, "קוד אימות מתוך הודעה"), (5, "מדביקים את ההודעה"), (10, "הקוד מוצג בגדול"), (15, "מעתיקים וממלאים"))),
     ("RSrTbPCP87E", "shlichat-fax-short-v3", "computer", ["/kelim/machshev/fax/"], ch((0, "פקס מהטלפון"), (5, "מספר או גוף מהרשימה"), (10, "ממלאים פרטים"), (15, "מצרפים צילום ושולחים"))),
     ("L0t0rmt8CFM", "reel2-fax-chalufa-short", "computer", ["/kelim/machshev/fax/"], ch((0, "שליחת פקס בלי מכשיר"), (7, "מקבלים קובץ אחד ושולחים"))),
@@ -63,9 +66,11 @@ V = [
     ("6k4D97L0NVc", "soc-news", "computer", ["/kelim/machshev/chadashot/"], []),
     ("9roG-a1G_w8", "yt:9roG-a1G_w8", "computer", ["/kelim/tochen/studio/"], []),
     ("bjdIuqit5uc", "hakzaa-madrich-ofki", "money", ["/kelim/cheshbon/hakzaa/"], []),
+    ("I8UaYjq047E", "yaniv-madrich-ofki", "study", ["/kelim/chashiva/yaniv/"], []),
     ("1inP4eRUmnY", "reel2-yaniv_dec", "study", ["/kelim/chashiva/yaniv/"], []),
     ("ub9x5FKyL2w", "biyutz-madrich-ofki", "money", ["/kelim/herayon/biyutz/"], []),
     ("S1deZqIgK9c", "shemot-banim-madrich-ofki", "money", ["/kelim/shemot/banim/"], []),
+    ("iH0KGHz7Hxk", "ani-lo-robot-madrich-ofki", "computer", ["/kelim/negishut/ani-lo-robot/"], []),
     ("y5t6Disuorw", "promo-robot-tt", "computer", ["/kelim/negishut/ani-lo-robot/"], []),
     # קורס תקשורת מקרבת (6.12.2026): שורט לכל דף שיעור
     ("svC94mi-Joc", "horut-01", "horut", ["/kelim/horut/"], []),
@@ -88,7 +93,9 @@ V = [
     ("QVmgX9o7jVI", "30-sheelot-short-v3", "kodesh", ["/kelim/matanot/30-sheelot/"], ch((0, "30 שאלות לדייט ראשון"), (6, "כותבים שם ופרט קשר"), (12, "כל השאלות נפתחות על המסך"), (17, "מדפיסים או שומרים כתמונה"))),
     ("7NwT5HQAcsE", "qr-short-v3", "money", ["/esek/qr/"], ch((0, "קוד QR לקישור"), (5, "מדביקים את הקישור"), (11, "כותרת, עיצוב וצבע"), (16, "שומרים או מדפיסים"))),
     ("wL2Mveyg9PU", "gimatria-short-v3", "kodesh", ["/kodesh/gimatria/"], ch((0, "מחשבון גימטריה"), (5, "מקלידים מילה או שם"), (13, "בוחרים שיטת חישוב"), (18, "מעתיקים ורואים מילים תואמות"))),
+    ("REiU40Fu_xc", "hasarat-reka-madrich-ofki", "computer", ["/kelim/machshev/hasarat-reka/"], []),
     ("jcd9juBSNuA", "hasarat-reka-short-v3", "computer", ["/kelim/machshev/hasarat-reka/"], ch((0, "הסרת רקע בלחיצה"), (6, "בוחרים תמונה"), (10, "הרקע נעלם תוך שניות"), (15, "רקע חדש והורדה"))),
+    ("4W711EIQk-E", "chatima-madrich-ofki", "computer", ["/kelim/machshev/chatima/"], []),
     ("UbZcfP3uCjM", "edit-pdf-short-v3", "computer", ["/kelim/machshev/chatima/"], ch((0, "עריכת PDF בחינם"), (6, "בוחרים קובץ PDF"), (9, "ממלאים ומסמנים וי"), (15, "חותמים ושומרים"))),
     # מדריכי רוחב שעלו ב-6.12.2026 ועדיין לא היו משויכים (נדרש כדי שהסנכרון ירוץ)
     ("NkdyQublBdM", "dapei-tzvia-madrich-ofki", "study", ["/kelim/hadpasa/dapei-tzvia/"], []),
@@ -117,6 +124,60 @@ V = [
     ("22A1cFoXiTI", "bar-mitzva-calc-short-v3", "kodesh", ["/kodesh/taarichim/"], ch((0, "מחשבון בר מצווה"), (6, "מקלידים תאריך לידה"), (13, "בוחרים בן או בת"), (23, "מוסיפים ליומן ושולחים"))),
     ("kLLfThyUpJg", "tamlul-whatsapp-short-v3", "phone", ["/kelim/tamlul/whatsapp/"], ch((0, "תמלול הודעות קוליות"), (6, "בוחרים את ההודעה"), (12, "הכלי מתמלל"), (15, "קוראים, מעתיקים ושולחים"))),
     ("d2bkUdY48pE", "karaoke-bot-madrich-ofki", "phone", ["/kelim/shir/karaoke/"], []),
+    # 8.12.2026: מדריכי רוחב לדפי כלים
+    ("RmsetfhNskU", "widgetim-madrich-ofki", "phone", ["/kelim/iphone/widgetim/"], []),
+    ("eEZUwekP_qY", "zman-masach-madrich-ofki", "phone", ["/kelim/iphone/zman-masach/"], []),
+    ("hlPld3cDqbg", "sibuchiyut-madrich-ofki", "study", ["/kelim/tichnut/sibuchiyut/"], []),
+    ("4L4Iu1EQ4XE", "shemot-banot-madrich-ofki", "horut", ["/kelim/shemot/banot/"], []),
+    ("SSY51iYpuSI", "trempim-madrich-ofki", "money", ["/kelim/kehila/trempim/"], []),
+    ("qpMsW6ll848", "kod-bamachshev-madrich-ofki", "computer", ["/kelim/machshev/kod-bamachshev/"], []),
+    ("ZBSqXW6rMBU", "ulpan-short", "phone", ["/kelim/shir/ulpan/"], []),
+    ("ZJJg5pcDCjw", "kod-lamatchilim-madrich-ofki", "kurs", ["/kelim/claude/kod-lamatchilim/"], []),
+    ("aI8OrmGbs-Y", "mecholel-madrich-ofki", "kurs", ["/kelim/claude/mecholel/"], []),
+    ("pOElilfHueo", "hatraot-cherum-madrich-ofki", "phone", ["/kelim/iphone/hatraot-cherum/"], []),
+    # 8.12.2026: מדריכי רוחב לדפי כלים
+    ("bjKNqiLr7gk", "maavar-madrich-ofki", "phone", ["/kelim/iphone/maavar/"], []),
+    ("akQOcls3tac", "tifzoret-madrich-ofki", "study", ["/kelim/chashiva/tifzoret/"], []),
+    ("ehWPeP6t3Rw", "bmi-madrich-ofki", "money", ["/kelim/briut/bmi/"], []),
+    # מדריך שהפך לציבורי באותו יום (נדרש כדי שהסנכרון ירוץ)
+    ("ePyPXqzUC3Y", "achsun-google-madrich-ofki", "computer", ["/kelim/machshev/achsun-google/"], []),
+    ("0S8DdL8PDmc", "whatsapp-web-madrich-ofki", "computer", ["/kelim/machshev/whatsapp-web/"], []),
+    # 8.12.2026: שיעור 1 "לימוד גמרא למתחילים"
+    ("kFvJyzyPjcs", "gemara-shiur1-madrich-ofki", "study", ["/limudim/gemara/milim/"], []),
+    # 9.12.2026: מדריכי רוחב לדפי כלים
+    ("nHZ0oeUxbUk", "tosaf-tirgum-chrome-madrich-ofki", "computer", ["/kelim/machshev/chatima/tosaf/"], []),
+    ("4cUie8SzBVc", "yoman-sichot-madrich-ofki", "phone", ["/kelim/android/yoman-sichot/"], []),
+    ("x-_zr7qUmpU", "tamlul-sicha-madrich-ofki", "phone", ["/kelim/tamlul/sicha/"], []),
+    ("IlTdneJ79Sg", "knisat-shabat-madrich-ofki", "kodesh", ["/kodesh/shabat/"], []),
+    # ציבוריים שחסר להם שיוך (נדרש כדי שהסנכרון ירוץ)
+    ("TLQJqeuBvMk", "birkat-hamazon-madrich-ofki", "kodesh", ["/kodesh/birkat-hamazon/"], []),
+    ("OaksDayvf3o", "tamlul-il-video", "phone", ["/kelim/tamlul/"], []),
+    ("w3_IeAsx80Q", "fax-chalufa-madrich-ofki", "computer", ["/kelim/machshev/fax/"], []),
+    ("J_NgGg0vGCA", "kaloriot-madrich-ofki", "money", ["/kelim/briut/kaloriot/"], []),
+    ("aEWBst2oF94", "skilim-madrich-ofki", "kurs", ["/kelim/claude/skilim/"], []),
+    ("ZVLnDBDibIw", "tamlul-en-voice-message", "phone", ["/kelim/tamlul/en/voice-message-to-text/"], ch((0, "Voice message to text"))),
+    # 9.12.2026: מדריכי רוחב לדפי כלים, מנה שנייה
+    ("wlO_Dsxde0o", "hazmana-madrich-ofki", "money", ["/kelim/eruim/hazmana/"], []),
+    ("ja4skUEZEso", "pasport-online-madrich-ofki", "computer", ["/kelim/machshev/pasport-online/"], []),
+    ("FFBoj2vVNU0", "maslul-madrich-ofki", "money", ["/kelim/tiyulim/maslul/"], []),
+    ("DwuW1mij1FI", "tzilumim-madrich-ofki", "computer", ["/kelim/machshev/tzilumim/"], []),
+    ("-X3mjv-Uhy8", "ochel-madrich-ofki", "money", ["/kelim/tiyulim/ochel/"], []),
+    ("Y9nHZy5b3BY", "trufot-madrich-ofki", "money", ["/kelim/briut/trufot/"], []),
+    # שורטים ציבוריים שחסר להם שיוך (נדרש כדי שהסנכרון ירוץ)
+    ("hgVEJ3Bb2H4", "mavoch-madrich-ofki", "study", ["/kelim/hadpasa/mavoch/"], []),
+    ("jan-xflGOzE", "mavoch-short-v3", "study", ["/kelim/hadpasa/mavoch/"], []),
+    ("qBGFCDnnIxs", "kaloriot-short-v3", "money", ["/kelim/briut/kaloriot/"], []),
+    # 11.12.2026: מדריכי רוחב לדפי כלים
+    ("ERUVQ5liq-k", "ichud-pdf-madrich-ofki", "computer", ["/kelim/machshev/ichud-pdf/"], []),
+    ("sHS9ebrzLsI", "klafim-madrich-ofki", "study", ["/kelim/chashiva/klafim/"], []),
+    ("0wvQAHSLoRY", "tashbetz-madrich-ofki", "study", ["/kelim/chashiva/tashbetz/"], []),
+    ("xHMG7YPBEvQ", "tzviya-misparim-madrich-ofki", "study", ["/kelim/chashiva/tzviya-misparim/"], []),
+    ("eC3-xiy_FRo", "tzviya-misparim-short-v3", "study", ["/kelim/chashiva/tzviya-misparim/"], []),
+    ("kbTCY5DslJI", "kubiya-madrich-ofki", "study", ["/kelim/chashiva/kubiya/"], []),
+    ("TDol_MF-ESs", "kubiya-short-v3", "study", ["/kelim/chashiva/kubiya/"], []),
+    # פרשת מקץ: הרעיונות בדף הפרשה (דף המתנה לא מציג נגן), הסיפור בדף הסיפורים
+    ("MHCiE0jxqh4", "miketz-short-short-v3", "kodesh", ["/kodesh/parasha/miketz/"], []),
+    ("qw2XoZ5niV8", "sipur-miketz", "kodesh", ["/kodesh/sipurim/parasha/miketz/"], []),
 ]
 # שיעורים 9-29: המזהה נלקח מה-pack.json (יכול להשתנות בהעלאה מחדש); נכנסים רק כשהם ציבוריים
 for n in range(9, 30):
@@ -124,6 +185,7 @@ for n in range(9, 30):
 V += [
     (None, "kurs-rezef", "kurs", [KURS, "/kelim/claude/kod-lamatchilim/"], []),
     ("_lmmMAtWArI", "short-matana-claude", "kurs", ["/kelim/claude/", "/matana/claude/"], ch((0, "בקשות מוכנות ל-Claude"), (9, "מעתיקים ומדביקים"))),
+    ("cU8ZtTdiico", "hamlatzot", "computer", ["/kelim/hamlatzot/"], []),
 ]
 
 
@@ -194,6 +256,22 @@ def describe(meta, group, chapters):
     return " ".join(keep[:2])[:400] or meta["title"]
 
 
+def pack_meta(vid, pack):
+    """גיבוי כשיוטיוב לא נותן ל-yt-dlp לקרוא סרטון ציבורי (qw2XoZ5niV8, 11.12.2026): הנתונים מהחבילה ומקובץ הווידאו."""
+    d = PACKS / pack
+    try:
+        p = json.loads((d / "pack.json").read_text(encoding="utf-8"))
+        if p.get("video_id") != vid:
+            return None
+        size = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", p["video_file"]],
+                              capture_output=True, text=True, check=False).stdout.strip().split(",")
+        day = datetime.fromisoformat(p["publish_at"]).astimezone(timezone.utc).strftime("%Y%m%d")
+        return {"title": p["title"], "description": (d / "description.txt").read_text(encoding="utf-8-sig"), "duration": int(p["duration"]),
+                "upload_date": day, "width": int(size[0]), "height": int(size[1])}
+    except (OSError, KeyError, ValueError, IndexError):
+        return None
+
+
 def main():
     pub = public_ids()
     rows = []
@@ -203,6 +281,10 @@ def main():
         vid = vid or data.get("video_id")
         if vid in pub:
             rows.append((vid, pack, group, pages, chapters or [list(c) for c in data.get("chapters") or []]))
+    ids = [r[0] for r in rows]
+    twice = sorted({i for i in ids if ids.count(i) > 1})
+    if twice:
+        sys.exit("סרטונים שמופיעים פעמיים ב-V (להשאיר שורה אחת): " + " ".join(twice))
     missing = pub - {r[0] for r in rows}
     if missing:
         sys.exit("סרטונים ציבוריים בלי שיוך לדף (להוסיף ל-V): " + " ".join(sorted(missing)))
@@ -214,10 +296,13 @@ def main():
     for vid, pack, group, pages, chapters in rows:
         m = meta.get(vid)
         if not m:
-            if vid not in old:
+            if vid in old:
+                res.append(old[vid])
+                continue
+            m = pack_meta(vid, pack)
+            if not m:
                 sys.exit(f"אין נתונים על {vid}, לא כותבים כלום")
-            res.append(old[vid])
-            continue
+            print("אזהרה: יוטיוב לא נתן לקרוא, הנתונים מהחבילה", vid, pack)
         d = m["upload_date"]
         chapters = [c for c in chapters if c[0] < m["duration"]]
         item = {"id": vid, "group": group, "pages": pages, "title": m["title"], "description": describe(m, "kurs" if pack.startswith("kurs-") else "", chapters),

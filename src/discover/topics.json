@@ -24,6 +24,9 @@
     "/kodesh/tefilat-haderech/",
     "/kodesh/boker/",
     "/kodesh/modeh-ani/",
+    "/kodesh/parashat-haman/",
+    "/kodesh/perek-shira/",
+    "/kodesh/pitum-haketoret/",
     "/kodesh/nishmat-kol-chai/",
     "/kodesh/al-hanisim/",
     "/kodesh/tikun-haklali/",
@@ -60,7 +63,8 @@
     "/bait/shabat/",
     "/kodesh/havdala/",
     "/kodesh/kiddush/",
-    "/kodesh/omer/"
+    "/kodesh/omer/",
+    "/kodesh/seder-tu-bishvat/"
    ]
   },
   {
@@ -99,7 +103,7 @@
    "n": "נפש, אבל ותמיכה",
    "e": "💙",
    "prefix": [
-    "/nefesh/",
+    "/kelim/maakav-hergelim/", "/nefesh/",
     "/kodesh/azkara/",
     "/kodesh/yahrzeit/",
     "/limudim/ilui/",
@@ -174,7 +178,9 @@
     "/kelim/bakasha/",
     "/kelim/shipurim/",
     "/kelim/shutafim/",
+    "/kelim/hamlatzot/",
     "/kelim/al-hamizam/",
+    "/kelim/itonut/",
     "/kelim/shichva/",
     "/kodesh/mikledet/"
    ]
@@ -230,6 +236,14 @@
    ]
   },
   {
+   "id": "rechev",
+   "n": "רכב",
+   "e": "🚗",
+   "prefix": [
+    "/kelim/rechev/"
+   ]
+  },
+  {
    "id": "giur",
    "n": "גיור",
    "e": "✡️",
@@ -238,13 +252,15 @@
    ]
   }
  ],
- "info": [
+ "info": ["/kelim/sfarim/", 
   "/kelim/madrichim/",
-  "/kelim/katalog/", "/kelim/pratiut/",
+  "/kelim/katalog/", "/kelim/pratiut/", "/kelim/takanon/",
   "/kelim/negishut/",
   "/kelim/shichva/",
   "/kelim/shutafim/",
+  "/kelim/hamlatzot/",
   "/kelim/al-hamizam/",
+  "/kelim/itonut/",
   "/kelim/shipurim/",
   "/kelim/bakasha/",
   "/mohel/"

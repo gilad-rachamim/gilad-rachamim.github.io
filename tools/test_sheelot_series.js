@@ -51,7 +51,7 @@ test('סדרה: 4 מיילים משלה, ואז D5-D14 מסדרת kelim, ונג�
   const t = load(); t.at(day(7)); t.post('a@x.test', { 'מקור': SRC }); t.clear();
   [8, 9, 10, 14].forEach((d, i) => { t.at(day(d)); t.ctx.dailyNurture(); assert.strictEqual(t.sent().length, i + 1, 'day ' + d); });
   t.sent().forEach((m, i) => common(m, i + 1));
-  assert.deepStrictEqual(t.sent().map((m) => m.subject), ['מתנה נוספת: כרטיס שידוכים מעוצב', 'מה כותבים בהודעה הראשונה? 3 נוסחים מוכנים', 'תמונה טובה לכרטיס, ישר מהטלפון', 'מהפגישה הראשונה ועד החופה: ליווי בחינם']);
+  assert.deepStrictEqual(t.sent().map((m) => m.subject), ['מתנה נוספת: כרטיס שידוכים מעוצב', 'מה כותבים בהודעה הראשונה? 3 נוסחים', 'תמונה טובה לכרטיס, ישר מהטלפון', 'מהפגישה הראשונה ועד החופה: ליווי בחינם']);
   const hk = 'https://hakelim.com/kelim/shiduchim/hakdasha/?utm_source=mail&utm_medium=series&utm_campaign=sheelot_m3';
   assert.deepStrictEqual(t.sent().map((m) => m.htmlBody.includes(hk)), [false, false, true, false]);
   assert(t.sent()[2].htmlBody.includes('אפשר להקדיש יום לזיווג של חבר/ה, בן או בת'));
@@ -112,7 +112,7 @@ test('הצטרפות לקשר לחיים: מייל המתנה השנייה בג�
   assert.strictEqual(t.ctx.doPost({ parameter: { 'email': 'N@x.test', 'מקור': KS, 'מגדר': 'f', 'קוד': 'AbC123xyz789<b>' } }).getContent(), 'ok');
   assert.strictEqual(t.sent().length, 1);
   const m = t.sent()[0];
-  assert.strictEqual(m.subject, 'המתנה השנייה שלך: מה כותבים אחרי הפגישה');
+  assert.strictEqual(m.subject, 'מה כותבים אחרי הפגישה? המתנה השנייה');
   assert(m.htmlBody.includes('שלום נועה'), 'name from sheet');
   assert(m.htmlBody.includes('אני עדיין חושבת על הצחוק'), 'female version');
   assert(!m.htmlBody.includes('[['), 'no raw tokens');
@@ -124,7 +124,7 @@ test('הצטרפות לקשר לחיים: מייל המתנה השנייה בג�
   assert(!JSON.stringify(t.world.sheets).includes('AbC123'), 'token not stored');
   t.clear(); t.at(day(8)); t.ctx.dailyNurture();
   assert.strictEqual(t.sent().length, 1, 'series continues');
-  assert(t.sent()[0].htmlBody.includes('תודה שהצטרפת לרשימת הפתיחה'), 'thank-you line');
+  assert(t.sent()[0].htmlBody.includes('תודה שהצטרפת ל"קשר לחיים"'), 'thank-you line');
   assert(!t.sent()[0].htmlBody.includes('#kit'), 'no join block for joined');
 });
 

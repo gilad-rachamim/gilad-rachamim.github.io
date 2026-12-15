@@ -40,7 +40,10 @@
   var API = 'https://shiduchim.gilad4049.workers.dev';
   var test = new URLSearchParams(location.search).get('api');
   if (test && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(test)) API = test;
-  var key = '';   // רק בזיכרון של הדף: לא נשמר ולא נכתב לקובץ
+  var key = '';   // הדף עצמו לא שומר את המפתח ולא כותב אותו לקובץ
+  // באתר (/kelim/shiduchim/ishur/): קוראים את המפתח שלוח המעקב כבר שמר במכשיר הזה
+  var saved = '';
+  try { if (location.protocol === 'https:') saved = localStorage.getItem('sh-admin') || ''; } catch (e) {}
   var list = document.getElementById('list'), msg = document.getElementById('msg');
   var NAMES = { name: 'שם פרטי', gender: 'מין', age: 'גיל', city: 'עיר', area: 'אזור', height: 'גובה', status: 'מצב משפחתי', life: 'אורח חיים', work: 'עיסוק', family: 'משפחה', about: 'קצת עליי', want: 'מחפש/ת', ages: 'טווח גילאים', contact: 'לאן לפנות' };
   var MODE = { all: 'התמונה לכל מי שרואה את הכרטיס', mutual: 'התמונה רק אחרי אישור הדדי', none: 'בלי תמונה' };
@@ -164,7 +167,7 @@
   function load() {
     call('/admin/queue').then(function (j) {
       list.textContent = ''; more.hidden = true;
-      if (j.error) { msg.textContent = j.error === 'auth' ? 'המפתח לא מתאים.' : 'השרת לא מוכן עדיין.'; return; }
+      if (j.error) { keyBox.hidden = false; msg.textContent = j.error === 'auth' ? 'המפתח לא מתאים.' : 'השרת לא מוכן עדיין.'; return; }
       var n = j.counts;
       msg.textContent = 'ממתינים: ' + (n.pending || 0) + ' · מאושרים: ' + (n.approved || 0) + ' · הוחזרו לתיקון: ' + (n.rejected || 0);
       j.cards.forEach(function (c) { list.appendChild(one(c)); });
@@ -172,12 +175,14 @@
   }
   function readKey() {
     var v = document.getElementById('k').value.trim(), m = v.match(/[#&]k=([0-9A-Za-z_-]+)/);
-    key = m ? m[1] : v;
+    key = m ? m[1] : v || saved;
   }
   document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); readKey(); load(); });
   document.getElementById('all').addEventListener('click', function () { readKey(); page = 0; loadAll(); });
   document.getElementById('rep').addEventListener('click', function () { readKey(); page = 0; loadReports(); });
   more.addEventListener('click', function () { page++; view(); });
+  var keyBox = document.querySelector('#f label');
+  if (saved) { keyBox.hidden = true; key = saved; load(); }
 })();
 </script>
 </body>

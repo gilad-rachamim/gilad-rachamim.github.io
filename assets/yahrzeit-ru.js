@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* Калькулятор йорцайта на русском (/kodesh/yahrzeit/ru/).
    Same engine as /kodesh/yahrzeit/en/: the site's hebcal bundle (window.hebcal), HDate + HebrewCalendar.getYahrzeit.
    Everything runs in the browser; names and dates stay on this device (localStorage). */

@@ -43,15 +43,19 @@
     <div class="field"><label for="tr-job">Процент ставки (אחוז משרה)</label><input id="tr-job" type="text" inputmode="decimal" value="100" dir="ltr"></div>
   </div>
   <div id="tr-out" hidden aria-live="polite">
-    <div class="ns-res"><span>Нетто на руки, примерно:</span><br><b class="ns-big" id="tr-net"></b><br><span id="tr-pct"></span></div>
+    <div class="ns-res"><span>Нетто на руки, примерно:</span><br><b class="ns-big" id="tr-net"></b><br><span id="tr-pct"></span><br><span id="tr-savel"></span></div>
     <p id="tr-min"></p>
     <table class="ns-tbl"><thead><tr><th>Куда ушли деньги</th><th>В месяц</th></tr></thead><tbody>
+      <tr><th colspan="2">Налоги и взносы</th></tr>
       <tr><td>Подоходный налог (מס הכנסה)</td><td id="tr-t"></td></tr>
       <tr><td>из них налоговые баллы уменьшили налог на</td><td id="tr-cr"></td></tr>
       <tr><td>Битуах леуми (ביטוח לאומי)</td><td id="tr-bl"></td></tr>
       <tr><td>Налог на здоровье (מס בריאות)</td><td id="tr-he"></td></tr>
-      <tr><td>Пенсия (копится на вашем счёте)</td><td id="tr-penv"></td></tr>
-      <tr><td>Керен иштальмут (копится для вас)</td><td id="tr-ksv"></td></tr>
+      <tr><th colspan="2">Накопления на ваше имя (это не расход)</th></tr>
+      <tr><td>Пенсия</td><td id="tr-penv"></td></tr>
+      <tr><td>Керен иштальмут</td><td id="tr-ksv"></td></tr>
+      <tr><td><b>Всего накоплений на ваше имя</b></td><td><b id="tr-saves"></b></td></tr>
+      <tr><th colspan="2">Итого</th></tr>
       <tr><td><b>Нетто за год</b></td><td id="tr-year"></td></tr>
     </tbody></table>
   </div>

@@ -22,6 +22,30 @@ GUIDE = {  # שם קצר -> נתיב היעד
     "kartis": "/mohel/kartis/gilad-rachamim-mohel.vcf",
 }
 SHARE = {  # שליחת המדריך להורים לחבר
+    "top": "/kelim/?utm_source=go&utm_medium=short&utm_campaign=top10#top10",  # עשרת הכלים הנפוצים (13.12.2026)
+    "super-al": "/kelim/sfarim/super-al/?utm_source=go&utm_medium=share&utm_campaign=sefer_super_al",  # דף המכירה של הספר (12.12.2026)
+    # ספר "הסופר-על שבך" (12.12.2026): הקישורים וקודי ה-QR שב-PDF
+    "sefer-kelim": "/kelim/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    "sefer-bmi": "/kelim/briut/bmi/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    "sefer-masach": "/kelim/iphone/zman-masach/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    "sefer-zugiut": "/kelim/horut/zugiut/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    "sefer-taktziv": "/kesef/taktziv/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    "sefer-shutafim": "/kelim/shutafim/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",
+    # ספר "לא חוסכים על החיים" (12.12.2026): כתובות קבועות – מחליפים כאן יעד בלי לגעת בספר
+    "sefer-kesef": "/kesef/sefer-kesef/?utm_source=sefer&utm_medium=share&utm_campaign=kesef_haim",
+    "sefer-kesef-taktziv": "/kesef/taktziv/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-bruto": "/kesef/bruto-neto/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-tlush": "/kesef/tlush/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-sirtonim": "https://www.youtube.com/playlist?list=PLdx6pCHaDiqM",  # 6 שורטים מהספר (13.12.2026)
+    "sefer-kesef-ribit": "/kesef/ribit-dribit/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-halvaa": "/kesef/halvaa/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-zikna": "/kesef/kitzbat-zikna/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-minuyim": "/kesef/minuyim/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-yeladim": "/kesef/yeladim/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "sefer-kesef-kelim": "/kesef/?utm_source=sefer&utm_medium=pdf&utm_campaign=kesef_haim",
+    "miketz": "/kodesh/sipurim/parasha/miketz/?utm_source=video&utm_medium=share&utm_campaign=miketz",  # הכתובת הצרובה בסרטון (10.12.2026)
+    "shemot": "/kodesh/sipurim/parasha/shemot/?utm_source=video&utm_medium=share&utm_campaign=shemot",  # סרטון "התיבה הקטנה" (12.12.2026)
+    "chadashot": "/kelim/machshev/chadashot/?utm_source=whatsapp&utm_medium=share&utm_campaign=news_push",  # החדשות ישר לטלפון (10.12.2026)
     "ulpan-yt": "/kelim/shir/ulpan/?utm_source=youtube&utm_medium=video&utm_campaign=ulpan_minuf",  # מינוף האולפן (7.12.2026)
     "ulpan-fb": "/kelim/shir/ulpan/?utm_source=facebook&utm_medium=social&utm_campaign=ulpan_minuf",
     "ulpan-ig": "/kelim/shir/ulpan/?utm_source=instagram&utm_medium=social&utm_campaign=ulpan_minuf",
@@ -30,9 +54,19 @@ SHARE = {  # שליחת המדריך להורים לחבר
     "metaplim": "/kelim/tipul-post-trauma/?utm_source=whatsapp&utm_medium=group&utm_campaign=ari",  # קבוצת ארי (1.12.2026)
     "kesher": "/kelim/matanot/30-sheelot/?utm_source=whatsapp&utm_medium=lead&utm_campaign=sheelot_join#matana",  # קשר לחיים (5.12.2026)
     "hirshama": "/kelim/matanot/30-sheelot/?utm_source=whatsapp&utm_medium=lead&utm_campaign=hirshama#kit",  # הרשמה עצמית ל"קשר לחיים" (6.12.2026)
+    "tosaf": "/kelim/machshev/chatima/tosaf/?utm_source=go&utm_medium=send_to_pc&utm_campaign=tosaf",  # שליחה מהטלפון למחשב (10.12.2026)
     "daf": "/kelim/tochen/hakraa/?tzilum=1&utm_source=whatsapp&utm_medium=share&utm_campaign=daf_tzilum",  # לצלם דף ולשמוע (7.12.2026)
     "horim": "/kelim/horut/hadrachat-horim/?utm_source=go&utm_medium=short&utm_campaign=horut",  # קורס הדרכת ההורים (5.12.2026)
+    "sefer-40": "/kelim/maakav-hergelim/?utm_source=sefer&utm_medium=pdf&utm_campaign=sefer_super_al",  # לוח 40 יום בסוף הספר (12.12.2026)
 }
+# סרטוני הליווי של "הסופר-על שבך" ביוטיוב (13.12.2026): פרק בלי סרטון מפנה לרשימה – כשיעלה מחליפים כאן בלבד
+_PL = "PLcU05OVRvXw4"
+_PLAYLIST = "https://www.youtube.com/playlist?list=" + _PL
+for _slug, _vid in (("mavo", "I35c-rAT7Gs"), ("1", "7-R_EJRHx-g"), ("2", None), ("3", "m-3osVDVYk0"), ("4", "xRhIDATiFSY"),
+                    ("5", None), ("6", "fm6C6nk-IT0"), ("7", None), ("8", None), ("9", "c_0Awoxq0Ik"), ("10", None)):
+    SHARE["sefer-" + _slug] = "https://www.youtube.com/watch?v=%s&list=%s" % (_vid, _PL) if _vid else _PLAYLIST
+# פרק 16 (גיבוש) – הפלייליסט של שורטי הגיבוש בערוץ @superalbook
+SHARE["sefer-gibush"] = "https://www.youtube.com/playlist?list=PLVFS5VN04ZQc"
 MOHALIM = {
     "hazmana": "/mohel/hazmana/", "moed": "/mohel/moed/", "checklist": "/mohel/checklist/", "shirim": "/mohel/shirim/",
     "dapim": "/mohel/dapim/", "brachot": "/mohel/hazmana/brachot/", "madrich": "/mohel/madrich/",
@@ -59,23 +93,37 @@ def preview(path):
 
 
 OWN = {  # תצוגה מקדימה משלה (כותרת, תיאור, תמונה) – כשדף היעד מדבר על דבר אחר
-    "hirshama": ("קשר לחיים: הרשמה לרשימת הפתיחה, חצי דקה, בחינם",
-                 "אתר שידוכים בחינם לקשר רציני שמוביל לחתונה. נרשמים בחצי דקה, ומקבלים מיד את ערכת הפגישה השנייה: 20 שאלות, 20 רעיונות ו-10 הודעות מוכנות.",
+    "sefer-gibush": ("הסופר-על שבך: כלים לראש לפני גיבוש – הסרטונים ביוטיוב",
+                     "עשרה שורטים קצרים להכנה מנטלית לגיבוש, מהערוץ של הספר הסופר-על שבך.", None),
+    "tosaf": ("לפתוח במחשב: התוסף לכרום – חתימה על PDF בג׳ימייל",
+              "פותחים את הקישור במחשב ומוסיפים לכרום. כפתור ״למלא ולחתום״ ליד כל PDF בג׳ימייל. בחינם, בלי הרשמה ובלי פרסומות.",
+              BASE + "/assets/og/kelim-machshev-chatima-tosaf.jpg?v=5"),
+    "hirshama": ("קשר לחיים נפתח! מצטרפים ומעלים כרטיס, בחינם",
+                 "אתר שידוכים בחינם לקשר רציני שמוביל לחתונה. מצטרפים בחצי דקה, מעלים כרטיס, ומקבלים מיד את ערכת הפגישה השנייה: 20 שאלות, 20 רעיונות ו-10 הודעות מוכנות.",
                  BASE + "/assets/og/kelim-shiduchim.jpg?v=5"),
 }
 
 
 def write(slug, target, own_title=None, own_image=None):
+    external = target.startswith("https://")
     path = target.split("?")[0].split("#")[0]
-    title, desc, image = preview(path)
+    if external:  # יוטיוב: תצוגה מקדימה לפי דף הספר, עם שם הפרק
+        name = slug.split("-")[-1]
+        part = "מבוא" if name == "mavo" else "פרק " + name
+        title, desc, image = preview("/kelim/sfarim/super-al/")
+        title = "הסופר-על שבך, %s: %s ביוטיוב" % (part, "הסרטון" if "watch?" in target else "רשימת הסרטונים")
+        desc = "סרטוני הליווי לספר הסופר-על שבך."
+    else:
+        title, desc, image = preview(path)
     if slug in OWN:
         own_title, desc, own_image = OWN[slug]
     title = own_title or title
     image = own_image or image
     e = lambda s: html.escape(s, quote=True)
     js = json.dumps(target)
-    if path.endswith(".vcf"):  # לקובץ אין Google Analytics משלו - מודדים כאן לפני ההפניה
-        q = dict(p.split("=") for p in target.split("?")[1].split("&"))
+    if external or path.endswith(".vcf"):  # ליעד אין Google Analytics שלנו - מודדים כאן לפני ההפניה
+        q = ({"utm_source": "sefer", "utm_medium": "pdf", "utm_campaign": "sefer_super_al"} if external
+             else dict(p.split("=") for p in target.split("?")[1].split("&")))
         params = json.dumps({"campaign_source": q["utm_source"], "campaign_medium": q["utm_medium"], "campaign_name": q["utm_campaign"]})
         head = ('<meta http-equiv="refresh" content="2;url=%s">'
                 '<script async src="https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"></script>'
@@ -91,7 +139,7 @@ def write(slug, target, own_title=None, own_image=None):
             '<meta property="og:description" content="%(d)s"><meta property="og:image" content="%(i)s">%(w)s'
             '<meta property="og:url" content="%(u)s"><meta name="twitter:card" content="summary_large_image">%(h)s</head>'
             '<body><p><a href="%(a)s">%(t)s</a></p></body></html>\n') % {
-        "t": e(title), "d": e(desc), "c": e(BASE + path), "i": e(image), "u": e("%s/go/%s/" % (BASE, slug)), "h": head, "a": e(target),
+        "t": e(title), "d": e(desc), "c": e(target if external else BASE + path), "i": e(image), "u": e("%s/go/%s/" % (BASE, slug)), "h": head, "a": e(target),
         "w": ('<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
               '<meta property="og:image:alt" content="%s">' % e(title)) if own_image else ""}
     out = ROOT / "go" / slug / "index.html"

@@ -15,18 +15,18 @@ ctx.unsubLink = () => 'https://x.test/u';
 const last = () => out[out.length - 1];
 
 ctx.parashaSend_('a@x.test', 's', 'גוף', '', true);
-assert(last().htmlBody.includes('רוצים עוד מתנה?'));
+assert(last().htmlBody.includes('ענו למייל הזה במילה אחת: מתנה'));
 assert.strictEqual(last().replyTo, 'gilad@hakelim.com');
 ctx.parashaSend_('a@x.test', 's', 'גוף', '', false);
-assert(!last().htmlBody.includes('רוצים עוד מתנה?'));
+assert(!last().htmlBody.includes('ענו למייל הזה במילה אחת: מתנה'));
 assert.notStrictEqual(last().replyTo, 'gilad@hakelim.com');
 
-assert(ctx.dailyMail_('sheelot', 'D1', 'x', false, true)[1].includes('רוצים עוד מתנה?'));
-assert(!ctx.dailyMail_('sheelot', 'D1', 'x', false, false)[1].includes('רוצים עוד מתנה?'));
+assert(ctx.dailyMail_('sheelot', 'D1', 'x', false, true)[1].includes('ענו למייל הזה במילה אחת: מתנה'));
+assert(!ctx.dailyMail_('sheelot', 'D1', 'x', false, false)[1].includes('ענו למייל הזה במילה אחת: מתנה'));
 assert.strictEqual(ctx.dailyMail_('sheelot', 'D5', 'x', false, true)[0], ctx.dailyMail_('kelim', 'D5', 'x', false, true)[0]);  // מ-D5 הסדרה של kelim
 
 ctx.sendSheelotGift_('x', 'a@x.test', 't', 'לא');
-assert(last().htmlBody.includes('רוצים עוד מתנה?'));
+assert(last().htmlBody.includes('ענו למייל הזה במילה אחת: מתנה'));
 assert.strictEqual(last().replyTo, 'gilad@hakelim.com');
 
 // מי שנרשם מ-7.12 זכאי למתנה השנייה גם בלי הסכמה לדיוור; מי שנרשם קודם לא התבקש

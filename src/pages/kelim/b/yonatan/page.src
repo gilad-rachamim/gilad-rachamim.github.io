@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>להקת להודות והניגון שבלב – בקשת תאריך בוואטסאפ</title>
+<meta name="description" content="להקת להודות לחתונות והתוועדויות הניגון שבלב: בוחרים תאריך וסוג אירוע ושולחים ליונתן בוואטסאפ.">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://hakelim.com/kelim/b/yonatan/">
+<meta property="og:title" content="להקת להודות 🔥 בואו נקבע תאריך">
+<meta property="og:description" content="חתונה או התוועדות: בוחרים, ושולחים ליונתן בוואטסאפ בלחיצה">
+<meta property="og:image" content="https://hakelim.com/kelim/b/yonatan/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4QR4583VST');</script>
+<style>
+:root{--teal:#274a55;--gold:#8a5c14;--olive:#5c5930;--cream:#f8f1e8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Segoe UI",Arial,sans-serif;background:var(--cream);color:#1f2a2d;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:0 14px 28px}
+header{background:#fff;text-align:center}
+header img{width:100%;max-width:460px;height:auto}
+.hero{display:block;width:100%;height:auto;border-radius:20px;margin:14px 0}
+h1{font-size:1.9rem;text-align:center;color:var(--teal);margin-top:14px}
+.sub{text-align:center;font-size:1.1rem;color:var(--olive);font-weight:700}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.tabs button{font:inherit;font-weight:800;font-size:1.05rem;padding:14px 6px;border-radius:16px;border:3px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff}
+section{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 24px #0001}
+fieldset{border:0;margin-bottom:14px}
+legend,label.l{font-weight:800;color:var(--teal);margin-bottom:6px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:9px 15px;border-radius:99px;border:2px solid #d9c9b2;font-weight:700}
+.chips input:checked+span{background:var(--gold);border-color:var(--gold);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--teal)}
+input[type=text],input[type=date]{width:100%;font:inherit;padding:12px;border:2px solid #d9c9b2;border-radius:12px;background:#fff;color:inherit;min-height:50px;margin-bottom:12px}
+.heb{font-weight:800;color:var(--gold);margin:-6px 0 12px;min-height:1.5em}
+.prev{background:#e4f7d9;border-radius:14px;padding:12px;white-space:pre-wrap;margin:14px 0}
+.send{display:block;text-align:center;background:#0b6b3a;color:#fff;font-weight:900;font-size:1.25rem;padding:16px;border-radius:99px;text-decoration:none}
+[hidden]{display:none!important}
+footer{text-align:center;margin-top:22px;font-size:.92rem}
+footer a{color:var(--teal);font-weight:700}
+</style>
+</head>
+<body>
+<header><img src="logo.jpg" width="853" height="640" alt="להקת להודות – שבעה נגנים, שלושה קולות, ה' אחד"></header>
+<main>
+<h1>בואו נקבע תאריך 🔥</h1>
+<p class="sub">שתי דקות, והכול מגיע ליונתן בוואטסאפ</p>
+<div class="tabs" role="tablist">
+<button type="button" role="tab" id="t-w" aria-selected="true">💃 חתונה<br>להקת להודות</button>
+<button type="button" role="tab" id="t-n" aria-selected="false">❤️ התוועדות<br>הניגון שבלב</button>
+</div>
+<img class="hero" id="img-w" src="dance.jpg" width="923" height="607" alt="רחבת ריקודים מלאה בחתונה עם להקת להודות">
+<img class="hero" id="img-n" src="nigun.jpg" width="737" height="715" alt="הניגון שבלב – אחיה ויונתן: מוזיקה, נשמה, חיבור" hidden>
+<section>
+<form id="f" onsubmit="return false">
+<div id="w">
+<fieldset><legend>מה הכי חשוב לכם?</legend><div class="chips" data-k="חשוב לנו">
+<label><input type="checkbox" value="שמחה בטירוף" checked><span>שמחה בטירוף</span></label>
+<label><input type="checkbox" value="קדושה ורגש" checked><span>קדושה ורגש</span></label>
+<label><input type="checkbox" value="מחיר נוח"><span>מחיר נוח</span></label></div></fieldset>
+<fieldset><legend>על מה לדבר?</legend><div class="chips" data-k="נשמח לדבר על">
+<label><input type="checkbox" value="קבלת פנים"><span>קבלת פנים</span></label>
+<label><input type="checkbox" value="חופה"><span>חופה</span></label>
+<label><input type="checkbox" value="ריקודים" checked><span>ריקודים</span></label></div></fieldset>
+</div>
+<div id="n" hidden>
+<fieldset><legend>בשביל מי?</legend><div class="chips" data-k="בשביל">
+<label><input type="radio" name="who" value="ישיבה" checked><span>ישיבה</span></label>
+<label><input type="radio" name="who" value="אולפנה"><span>אולפנה</span></label>
+<label><input type="radio" name="who" value="מדרשה"><span>מדרשה</span></label>
+<label><input type="radio" name="who" value="נוער יישובי"><span>נוער יישובי</span></label>
+<label><input type="radio" name="who" value="משפחה"><span>משפחה</span></label>
+<label><input type="radio" name="who" value="קהילה"><span>קהילה</span></label></div></fieldset>
+<fieldset><legend>איזה ערב?</legend><div class="chips" data-k="סוג הערב">
+<label><input type="checkbox" value="התוועדות" checked><span>התוועדות</span></label>
+<label><input type="checkbox" value="הלל מוזיקלי"><span>הלל מוזיקלי</span></label>
+<label><input type="checkbox" value="ערב שירה"><span>ערב שירה</span></label>
+<label><input type="checkbox" value="הכנה לחג"><span>הכנה לחג</span></label>
+<label><input type="checkbox" value="אירוע קהילתי"><span>אירוע קהילתי</span></label></div></fieldset>
+<fieldset><legend>להוסיף כלים?</legend><div class="chips" data-k="כלים נוספים">
+<label><input type="checkbox" value="קלרינט"><span>קלרינט</span></label>
+<label><input type="checkbox" value="עוד"><span>עוּד</span></label>
+<label><input type="checkbox" value="קמנצ'ה"><span>קמנצ'ה</span></label></div></fieldset>
+</div>
+<label class="l" for="date">תאריך</label><input type="date" id="date">
+<p class="heb" id="heb" aria-live="polite"></p>
+<label class="l" for="place">איפה?</label><input type="text" id="place" placeholder="אולם / יישוב">
+<label class="l" for="who">שם</label><input type="text" id="who" placeholder="איך קוראים לכם?">
+</form>
+<div class="prev" id="prev"></div>
+<a class="send" id="send" target="_blank" rel="noopener" href="https://wa.me/972502488882">שליחה ליונתן בוואטסאפ 💬</a>
+</section>
+<footer>נבנה באהבה עם Claude ב<a href="https://hakelim.com/kelim/?utm_source=matana&utm_medium=yonatan">מיזם הכלים של גילעד רחמים</a><br>מיזם חסד, בלי כוונת רווח</footer>
+</main>
+<script>
+var mode='w',$=function(i){return document.getElementById(i)};
+function heb(v){if(!v)return'';try{var d=new Date(v+'T12:00'),p=new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).formatToParts(d),g={};p.forEach(function(x){g[x.type]=x.value});
+var n=+g.day,y=+g.year%1000;
+function gem(n){var s='';[[400,'ת'],[300,'ש'],[200,'ר'],[100,'ק']].forEach(function(a){while(n>=a[0]){s+=a[1];n-=a[0]}});if(n==15)s+='טו';else if(n==16)s+='טז';else{s+=['','י','כ','ל','מ','נ','ס','ע','פ','צ'][Math.floor(n/10)];s+=['','א','ב','ג','ד','ה','ו','ז','ח','ט'][n%10]}return s.length>1?s.slice(0,-1)+'״'+s.slice(-1):s+'׳'}
+return gem(n)+' ב'+g.month+' '+gem(y)}catch(e){return''}}
+function update(){
+var L=[mode=='w'?'היי יונתן! נשמח לשמוע על להקת להודות לחתונה שלנו 💃':'היי יונתן! נשמח לערב של הניגון שבלב ❤️'];
+document.querySelectorAll('#'+mode+' .chips').forEach(function(c){var v=[].map.call(c.querySelectorAll('input:checked'),function(i){return i.value});if(v.length)L.push(c.dataset.k+': '+v.join(', '))});
+var d=$('date').value,h=heb(d);$('heb').textContent=h;
+if(d)L.push('תאריך: '+d.split('-').reverse().join('.')+(h?' ('+h+')':''));
+if($('place').value.trim())L.push('מקום: '+$('place').value.trim());
+if($('who').value.trim())L.push('שם: '+$('who').value.trim());
+$('prev').textContent=L.join('\n');
+$('send').href='https://wa.me/972502488882?text='+encodeURIComponent(L.join('\n'))}
+function pick(m){mode=m;['w','n'].forEach(function(k){$(k).hidden=k!=m;$('img-'+k).hidden=k!=m;$('t-'+k).setAttribute('aria-selected',k==m)});update()}
+$('t-w').onclick=function(){pick('w')};$('t-n').onclick=function(){pick('n')};
+$('f').addEventListener('input',update);
+$('send').addEventListener('click',function(){gtag('event','matana_send',{page:'yonatan',kind:mode})});
+if(location.hash=='#nigun')pick('n');else update();
+</script>
+</body>
+</html>

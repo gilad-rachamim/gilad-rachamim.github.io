@@ -6,3 +6,65 @@ include:
 # דף אישור הכרטיסים של "קשר לחיים" נפתח מהמחשב בלבד ולא מוגש באתר
 exclude:
   - tools/shiduchim-worker/admin.html
+  # קבצי מקור שלא צריך להגיש (10.12.2026, תקרת 1GB). tools/leads-apps-script.gs נשאר מוגש: apps-script-deploy מושך אותו מהאתר.
+  - src
+  - tests
+  - docs
+  - build.py
+  - "תכנית עבודה - אתר המוהל.md"
+  # חבילות נוסחים לאישור: נשארות במאגר, לא מתפרסמות
+  - "חבילות אישור"
+  - tools/__pycache__
+  - tools/android_pages_data
+  - tools/ask-worker
+  - tools/bakasha-worker
+  - tools/calc-worker
+  - tools/chanuka-worker
+  - tools/chanuka_plus
+  - tools/chashiva-live-worker
+  - tools/chatima-ext
+  - tools/chaye-worker
+  - tools/data
+  - tools/demo_video
+  - tools/eruim-rsvp-worker
+  - tools/gesher-worker
+  - tools/gibush-worker
+  - tools/giur-daily
+  - tools/giur-mishpacha-worker
+  - tools/giur-shaal-worker
+  - tools/hakraa-worker
+  - tools/iphone_pages_data
+  - tools/ishi-ext
+  - tools/kabala-worker
+  - tools/kabalot-auto-worker
+  - tools/kartis-worker
+  - tools/kishur-worker
+  - tools/kita-worker
+  - tools/krav-worker
+  - tools/kvutzot
+  - tools/kvutzot-worker
+  - tools/machberet
+  - tools/machol-worker
+  - tools/metaplim-worker
+  - tools/news-reel
+  - tools/news-worker
+  - tools/parasha_erka
+  - tools/phone-worker
+  - tools/pirgun-worker
+  - tools/poter-worker
+  - tools/rsvp-worker
+  - tools/shaar-worker
+  - tools/shichva-worker
+  - tools/shiduchim-worker
+  - tools/shir-worker
+  - tools/sipur_video
+  - tools/studio-worker
+  - tools/tahara
+  - tools/tefillin-worker
+  - tools/tehillim-worker
+  - tools/tik-refui-tests
+  - tools/tirgum-worker
+  - tools/tosaf_promo
+  - tools/trempim-worker
+  - tools/yutub-worker
+  - "tools/*.py"

@@ -20,6 +20,7 @@
     limit: 'הגעתם למספר העדכונים להיום. אפשר שוב מחר.'
   };
   var OFFLINE = 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.';
+  ERR.contact = 'כתבו לאן לפנות אליכם (טלפון, מייל, הורה או שדכן).';
   function errText(j) { return ERR[j.error] || 'לא הצלחנו לשמור כרגע. נסו שוב בעוד כמה דקות.'; }
 
   // ---------- קישור כניסה למייל (בשני הדפים) ----------
@@ -51,16 +52,70 @@
       $('ma-photook').hidden = mode() === 'none';
     }
     form.addEventListener('change', syncPhoto);
-    function needJoin() { form.hidden = true; joinBox.hidden = false; openBtn.parentNode.hidden = true; }
+    var newBox = $('ma-new');
+    // 10.12.2026: ברגע שיש מין, גיל, אזור ושם אפשר להעלות, בלי לעבור על כל השאלות
+    var now = $('ma-now');
+    if (now) {
+      var nowSync = function () { now.hidden = !!missing(local()) || !form.hidden; };
+      ['input', 'click', 'change'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(nowSync, 0); }); });
+      now.addEventListener('click', function () { ga('sh_card_now'); open(); });
+      setTimeout(nowSync, 0);
+    }
+    // מי שעוד לא רשום: אותו טופס, עם מייל ותיבת ההסכמה של ההרשמה. קישור הכניסה מתחתיו למי שכבר רשום
+    function show() {
+      var guest = !get('sh-me');
+      newBox.hidden = !guest; joinBox.hidden = !guest; form.hidden = false; openBtn.parentNode.hidden = true;
+      if (guest && !form.elements.email.value) form.elements.email.value = get('sh-prefill');
+      syncPhoto();
+    }
+    // בודקים את הכרטיס לפני שרושמים, כדי שלא יירשמו וההעלאה תיפול
+    function missing(k) {
+      return k.gender !== 'm' && k.gender !== 'f' ? 'מי' : !(+k.age >= 18 && +k.age <= 99) ? 'age' : !k.area ? 'area' : String(k.name || '').trim().length < 2 ? 'name' : '';
+    }
+    // מחזיר Promise: true כשיש קוד אישי ואפשר להעלות
+    function ensureMe(fail) {
+      if (get('sh-me')) return Promise.resolve(true);
+      var k = local(), bad = missing(k), email = form.elements.email.value.trim();
+      if (bad) { fail(bad === 'מי' ? 'צריך לבחור בכרטיס "גבר" או "אישה" (השאלה הראשונה).' : ERR[bad]); return Promise.resolve(false); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fail(window.shJoinErr.email); return Promise.resolve(false); }
+      if (!form.elements.agree.checked) { fail(window.shJoinErr.agree); return Promise.resolve(false); }
+      return window.shJoin({ email: email, gender: k.gender, age: parseInt(k.age, 10), area: k.area, status: k.taken ? 'taken' : 'free', shabbat: '', agree: true, ref: get('sh-ref'), src: get('sh-src') }).then(function (j) {
+        if (j.error) { fail(window.shJoinErr[j.error] || OFFLINE); return false; }
+        if (j.exists) {
+          // 10.12.2026: נרשם קיים בדפדפן חדש – קישור הכניסה נשלח לבד, בלי עוד לחיצה
+          set('sh-back', 'kartis'); lf.elements.email.value = email;
+          var manual = 'המייל הזה כבר רשום. לחצו למטה "לשלוח לי קישור כניסה", ופתחו אותו בטלפון הזה.';
+          return api('/login', { email: email }).then(function (l) {
+            fail(l.ok ? 'כבר נרשמתם 💛 שלחנו עכשיו קישור כניסה למייל. פתחו אותו בטלפון הזה, ואז העלו שוב.' : manual);
+            return false;
+          });
+        }
+        newBox.hidden = true; joinBox.hidden = true; $('ma-joined').hidden = false;
+        return true;
+      });
+    }
     function open() {
       if (!built()) { say(state, 'קודם ממלאים את הכרטיס שלמעלה (זו עדיין הדוגמה), ואז מעלים אותו.', true); return; }
       say(state, '');
-      if (!get('sh-me')) { needJoin(); return; }
-      joinBox.hidden = true; form.hidden = false; openBtn.parentNode.hidden = true; syncPhoto();
+      show(); ev('upload_open');
+      if (!form.elements.contact.value) form.elements.contact.value = local().contact || '';
+      preview(); setTimeout(preview, 900);
       form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    function ev(t) { if (window.shEv) window.shEv(t, true); }
+    // 11.12.2026: מי שהוריד או שלח את הכרטיס מקבל באותו רגע הצעה להעלות אותו
+    var after = $('sk-after'), uploaded = false;
+    ['sk-png', 'sk-pdf', 'sk-share'].forEach(function (id) {
+      var b = $(id);
+      if (b && after) b.addEventListener('click', function () { if (built() && !uploaded && form.hidden) after.hidden = false; });
+    });
+    var again = $('ma-after');
+    if (again) again.addEventListener('click', function (e) { e.preventDefault(); ga('sh_card_after'); after.hidden = true; open(); $('maagar').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    function preview() { var c = $('sk-canvas'), i = $('ma-preview'); if (!c || !i) return; try { i.src = c.toDataURL('image/jpeg', .85); i.hidden = false; } catch (e) {} }
+    ['input', 'click', 'change'].forEach(function (ev) { document.addEventListener(ev, function () { if (!form.hidden) setTimeout(preview, 150); }); });
     openBtn.addEventListener('click', function () { ga('sh_card_open'); open(); });
-    $('ma-tojoin').addEventListener('click', function () { set('sh-back', 'kartis'); });
+    var yes = $('ma-yes');
+    if (yes) yes.addEventListener('click', function (e) { e.preventDefault(); ga('sh_card_yes'); open(); $('maagar').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     if (lf) lf.addEventListener('submit', function () { set('sh-back', 'kartis'); });
 
     // התמונה מצוירת מחדש (מוחק נתוני מיקום) ומוקטנת: עד 800 פיקסלים ועד 150KB
@@ -87,21 +142,27 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var f = form.elements, m = mode(), t = get('sh-me'), btn = form.querySelector('[type="submit"]');
-      if (!f.publish.checked || !f.declare.checked || (m !== 'none' && !f.photoOk.checked)) { say(msg, ERR.consent, true); return; }
+      var f = form.elements, m = mode(), btn = form.querySelector('[type="submit"]');
+      var contact = f.contact.value.trim();
+      if (contact.length < 5) { say(msg, 'כתבו לאן לפנות אליכם (טלפון, מייל, הורה או שדכן). בלי זה אי אפשר להכיר.', true); f.contact.focus(); return; }
+      var k0 = local(); k0.contact = contact; set('sh-kartis', JSON.stringify(k0));
       btn.disabled = true; say(msg, 'מעלה את הכרטיס…');
-      var fail = function (text) { btn.disabled = false; say(msg, text, true); };
+      var fail = function (text) { btn.disabled = false; say(msg, text, true); ev('upload_fail'); };
       var ready = m === 'none' ? Promise.resolve('') : shrink(get('sh-photo'));
       ready.then(function (jpg) {
+        return ensureMe(fail).then(function (ok) {
+        if (!ok) return;
+        var t = get('sh-me');
         return api('/card/save', { t: t, card: local(), publish: true, declare: true, photoOk: m !== 'none', photoMode: m, suggest: f.suggest.checked }).then(function (j) {
-          if (j.error === 'token') { noToken(); needJoin(); btn.disabled = false; return; }
+          if (j.error === 'token') { noToken(); show(); fail('צריך מייל כדי להעלות.'); return; }
           if (!j.ok) { fail(errText(j)); return; }
           return (jpg ? api('/card/photo', { t: t, jpg: jpg }) : Promise.resolve({ ok: true })).then(function (p) {
             if (!p.ok) { fail('הפרטים נשמרו, אבל התמונה לא עלתה. ' + errText(p)); return; }
             btn.disabled = false; say(msg, ''); form.hidden = true; $('ma-done').hidden = false;
             $('ma-done').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            ga('sh_card_upload'); if (window.toolUsed) window.toolUsed('shiduchim_kartis', { how: 'maagar' });
+            ga('sh_card_upload'); ev('upload_done'); uploaded = true; if (after) after.hidden = true; if (window.toolUsed) window.toolUsed('shiduchim_kartis', { how: 'maagar' });
           });
+        });
         });
       }).catch(function () { fail(OFFLINE); });
     });
@@ -124,14 +185,19 @@
   var mine = $('mc-box');
   if (mine) (function () {
     var msg = $('mc-msg'), t = get('sh-me');
-    function out() { mine.hidden = true; $('mc-none').hidden = true; $('mc-out').hidden = false; say(msg, ''); }
-    function empty() { mine.hidden = true; $('mc-none').hidden = false; say(msg, ''); }
+    function out() { mine.hidden = true; $('mc-none').hidden = true; $('mc-login').hidden = false; say(msg, ''); }
+    function empty() {
+      mine.hidden = true; $('mc-none').hidden = false; say(msg, '');
+      var k = {}; try { k = JSON.parse(get('sh-kartis') || 'null') || {}; } catch (e) {}
+      if (Object.keys(k).some(function (x) { return x !== 'theme' && k[x]; }))
+        $('mc-none').innerHTML = '<b>הכרטיס שלך מוכן בטלפון הזה ✓ נשאר רק "כן".</b><div class="sh-row" style="margin-top:.6rem"><a class="sh-big" href="/kelim/shiduchim/kartis/#maagar">כן, להעלות אותו</a></div>';
+    }
     function show(j) {
       say(msg, '');
       mine.hidden = false;
       var S = {
         pending: 'הכרטיס התקבל ומחכה לאישור.',
-        approved: 'הכרטיס אושר ✓ הוא שמור ויופיע כשהמאגר ייפתח.',
+        approved: 'הכרטיס אושר ✓ הוא מוצג במאגר.',
         rejected: 'צריך תיקון קטן לפני אישור: ' + j.note,
         hidden: 'הכרטיס מוסתר כרגע לבדיקה.'
       };

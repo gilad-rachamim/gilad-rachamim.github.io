@@ -69,3 +69,10 @@ body.ul-recording .ul-vidw{border-color:#d8493a;box-shadow:0 0 0 2px rgba(216,73
 .ul-frombot .k-hero,.ul-frombot .shr-steps,.ul-frombot #ul-src,.ul-frombot #ul-karhelp,.ul-frombot #ul-songs{display:none}
 /* בתוך טלגרם אי אפשר להוריד קבצים */
 .ul-tg #ul-s4 .ul-det,.ul-tg #ul-clip{display:none}
+/* בלי מוזיקה (אקפלה) */
+#ul-src .ul-nomusic{flex-basis:100%;font-size:1.12rem;font-weight:700;padding:.8rem 1rem;border:2px solid var(--gold);background:var(--cta);color:var(--ink)}
+#ul-src .ul-nomusic.on{box-shadow:0 0 0 3px rgba(127,209,176,.9)}
+.ul-only{display:none}
+#ul-root.ul-solo .ul-only{display:block}
+#ul-root.ul-solo .ul-mus{display:none!important}
+#ul-add[hidden]{display:none}

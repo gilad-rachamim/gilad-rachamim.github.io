@@ -1,0 +1,107 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "maarechet_shaot_en",
+ "title": "Timetable Maker: Free School Class Schedule Maker",
+ "description": "Timetable maker with no login: type your class schedule once and it opens on today. Several kids, bell times, print or share. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/hadpasa.css\"><link rel=\"stylesheet\" href=\"/assets/maarechet-yom.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a class timetable to print?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type the subjects straight into the table, choose a color and the number of lessons, then press Print.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print a blank timetable?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Leave the table empty, print it and fill it in by hand.\"}}, {\"@type\": \"Question\", \"name\": \"Is my timetable saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on your device only. Next time you open the page on the same device it will be there as you left it.\"}}, {\"@type\": \"Question\", \"name\": \"Can I save it as a PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In the print window choose “Save as PDF”.\"}}, {\"@type\": \"Question\", \"name\": \"Can I remove Friday?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Untick “Friday” and the table shows five days.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"How many children can I add?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Up to eight separate timetables, each with its own name, color and number of lessons.\"}}, {\"@type\": \"Question\", \"name\": \"Which days does the table show?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sunday to Friday, following the Israeli school week. Untick “Friday” to show Sunday to Thursday only.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hadpasa-maarechet.js\" defer></script>",
+ "og_title": "Timetable maker for school, no login",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Printables (Hebrew)",
+   "/kelim/hadpasa/"
+  ],
+  [
+   "Timetable maker",
+   null
+  ]
+ ]
+} -->
+<style>#ms-profiles:empty{min-height:49px}#ms-today:empty{min-height:100vh}</style>
+<header class="k-hero">
+  <h1>Timetable Maker for School</h1>
+  <p class="sub">Type your timetable once. It is saved on your device and opens straight on today. No login and no sign-up. Works for several children, with bell times, and you can print it too.</p>
+</header>
+
+<div class="tool" id="ms-tool">
+  <div class="ns-chips ms-profiles" id="ms-profiles" role="group" aria-label="Choose a timetable"></div>
+  <div class="ch-tabs ms-views" id="ms-views" role="tablist"><button type="button" role="tab" data-t="today" aria-selected="true">📅 Today</button><button type="button" role="tab" data-t="week" aria-selected="false">✏️ Weekly timetable</button></div>
+
+  <div id="ms-pane-today">
+    <div id="ms-today" aria-live="polite"></div>
+    <div class="ns-row"><button class="btn btn-gold btn-sm" type="button" id="ms-wa-day"><svg class="ic"><use href="#wa"/></svg> Send today on WhatsApp</button><button class="btn btn-line btn-sm" type="button" id="ms-wa-week">Send the whole week</button></div>
+    <div class="ms-rem" id="ms-rem" hidden>
+      <label><input type="checkbox" id="ms-rem-on"> Morning reminder: what's on today</label>
+      <label>At <input type="time" id="ms-rem-time" value="07:00"></label>
+    </div>
+  </div>
+
+  <div id="ms-pane-week" hidden>
+    <div class="ns-grid2">
+      <div class="field"><label for="ms-rows">Lessons per day</label><select id="ms-rows"><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option></select></div>
+      <div class="field"><span id="ms-col-l">Color</span><div class="ns-chips" id="ms-colors" role="group" aria-labelledby="ms-col-l"><button type="button" data-v="#e8f0ff" aria-label="Blue">&nbsp;</button><button type="button" data-v="#ffe9f1" aria-label="Pink">&nbsp;</button><button type="button" data-v="#e6f6e6" aria-label="Green">&nbsp;</button><button type="button" data-v="#fff3c9" aria-label="Yellow">&nbsp;</button><button type="button" data-v="#efe6ff" aria-label="Purple">&nbsp;</button><button type="button" data-v="#ffffff" aria-label="White, saves ink">&nbsp;</button></div></div>
+    </div>
+    <p><label><input type="checkbox" id="ms-fri" checked> Friday</label> &nbsp; <label><input type="checkbox" id="ms-hours"> Time column (bell times)</label></p>
+    <div class="pr-area"><input class="ms-name" id="ms-name" type="text" placeholder="Child or class name, for example: Noa, grade 4" aria-label="Child or class name"><div id="ms-host"></div><p class="pr-foot">hakelim.com · Gilad Rachamim's tools</p></div>
+    <div class="ns-row"><button class="btn btn-gold btn-sm" type="button" id="ms-print">🖨️ Print</button><button class="btn btn-line btn-sm" type="button" id="ms-clear">Clear this timetable</button><button class="btn btn-line btn-sm" type="button" id="ms-del" hidden>Delete timetable</button></div>
+  </div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/hadpasa/mavoch/">🌀 Printable maze (Hebrew)</a> · <a href="/kelim/hadpasa/maarechet-shaot/">🗓️ Timetable maker</a> · <a href="/kelim/hadpasa/dapei-tzvia/">🖍️ Coloring pages (Hebrew)</a> · <a href="/kelim/hadpasa/">All printables (Hebrew)</a> · <a href="/kelim/chashiva/">Brain games (Hebrew)</a> · <a href="/mapa/">Site map (Hebrew)</a></nav>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Printable school timetable:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Timetable maker: how to use it</h2>
+  <p>This is a timetable that needs no login, password or sign-up. Open the “Weekly timetable” tab, type the subjects into the table, then go back to “Today”: from now on the app or the page opens straight on today's list of lessons. The timetable is saved on your own device only, so there is no server that can break or ask you to log in.</p>
+  <h3>A timetable for several children</h3>
+  <p>Press “+ Add child / class”, give it a name and fill in a separate timetable. Switch between timetables with one tap. Useful for parents of several children and for teachers who teach several classes.</p>
+  <h3>Bell times</h3>
+  <p>Tick “Time column” and write the lesson times. They then appear next to each subject in today's list.</p>
+  <h3>Sending it on WhatsApp</h3>
+  <p>One button sends today's timetable or the whole week, so that grandma, the driver or the after-school teacher can see exactly what is on.</p>
+  <h3>Printable class schedule</h3>
+  <p>Tap a cell in the table and type the subject. In the line above, write a name and class. Choose how many lessons there are per day, whether there is school on Friday and which color you want, then press “Print”. What you typed is saved on the device, so next time the timetable will be waiting for you, and you can fix it and print again when it changes.</p>
+  <h3>Blank timetable to print</h3>
+  <p>Prefer to fill it in by hand? Just leave the table empty and print. You get a tidy blank timetable that children can fill in and decorate themselves. This is especially handy at the start of the school year, when the timetable is still changing.</p>
+  <h3>Time column</h3>
+  <p>Tick “Time column” and you get an extra column for lesson times, for example 8:00 to 8:45. It helps middle school and high school pupils, university students, and anyone building a daily routine or an activity schedule.</p>
+  <h3>Not only for school</h3>
+  <p>The same table works as a weekly schedule of after-school activities, a chore rota at home, a holiday routine, a kindergarten timetable, a small shift board or a study plan before exams. Change the heading and write whatever you need.</p>
+  <h3>Tips for a good timetable</h3>
+  <p>Hang it where you see it every morning: on the fridge, by the desk or inside the wardrobe door. Print a spare copy for the school bag. Young children can color each subject differently so it is easy to find.</p>
+  <h3>How to print</h3>
+  <p>Press the print button and choose a printer in the window that opens. Only the timetable page itself is printed, without the menus and the text around it. No printer at home? Choose “Save as PDF” and print the file at work or in a print shop. On a phone the button opens the device's print menu, where you can use a wireless printer or save a file.</p>
+  <h3>More printables and study tools</h3>
+  <p>You will also find <a href="/kelim/hadpasa/mavoch/">printable mazes (Hebrew)</a>, <a href="/kelim/hadpasa/dapei-tzvia/">coloring pages (Hebrew)</a> and the other <a href="/kelim/hadpasa/">printables (Hebrew)</a>. For pupils: <a href="/limudim/haklada/">touch typing practice (Hebrew)</a>, <a href="/limudim/memutza-bagrut/">a matriculation average calculator (Hebrew)</a> and the other <a href="/limudim/">study tools (Hebrew)</a>.</p>
+  <h3>Free, no sign-up, no ads</h3>
+  <p>Everything here is free, unlimited, with no sign-up and no ads. There are no pop-ups and nothing to download: the page is built on your device and you print straight from the browser. It is part of a charitable project of free tools.</p>
+  <h2>What you get with this timetable maker</h2>
+  <p>It is one simple page rather than a design program: no templates to hunt through and no account to open. You type, and the timetable is ready. It was built for the daily question at home, “what do we have today?”, as much as for printing a neat sheet once a year.</p>
+  <h3>Today view and weekly view</h3>
+  <p>The “Today” tab lists only the lessons of the current day, numbered in order, and lets you move to the previous or next day with one tap. The “Weekly timetable” tab is the full table, where you write and edit. If there is no school on the day you are looking at, one button jumps to the next school day.</p>
+  <h3>Set it up your way</h3>
+  <ul>
+    <li>From five to ten lessons a day.</li>
+    <li>A school week of Sunday to Friday, as in Israel, with the option to hide Friday.</li>
+    <li>Six background colors, including white to save ink.</li>
+    <li>Up to eight separate timetables, one for each child or class.</li>
+  </ul>
+  <h3>Changes during the year</h3>
+  <p>Schedules change: a teacher moves a lesson, an activity is added, the second term begins. Open the weekly view, correct the cell and it is saved immediately. There is no save button to remember. “Clear this timetable” empties one timetable without touching the others, and a timetable you no longer need can be deleted.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I make a class timetable to print?</summary><p>Type the subjects straight into the table, choose a color and the number of lessons, then press Print.</p></details>
+  <details><summary>Can I print a blank timetable?</summary><p>Yes. Leave the table empty, print it and fill it in by hand.</p></details>
+  <details><summary>Is my timetable saved?</summary><p>Yes, on your device only. Next time you open the page on the same device it will be there as you left it.</p></details>
+  <details><summary>Can I save it as a PDF?</summary><p>Yes. In the print window choose “Save as PDF”.</p></details>
+  <details><summary>Can I remove Friday?</summary><p>Yes. Untick “Friday” and the table shows five days.</p></details>
+  <details><summary>Do I need to sign up?</summary><p>No. It is free, with no sign-up and no ads.</p></details>
+  <details><summary>How many children can I add?</summary><p>Up to eight separate timetables, each with its own name, color and number of lessons.</p></details>
+  <details><summary>Which days does the table show?</summary><p>Sunday to Friday, following the Israeli school week. Untick “Friday” to show Sunday to Thursday only.</p></details>
+</section>
+<!--/seo-txt-->

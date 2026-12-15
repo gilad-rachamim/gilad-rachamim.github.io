@@ -13,10 +13,13 @@ TOOL = """<div class="tool hk" id="hk-app">
   <section class="hk-step" aria-labelledby="hk-s1">
     <h2 id="hk-s1">1. הטקסט להקראה</h2>
     <div class="hk-row">
-      <button type="button" class="btn btn-gold" id="hk-pick" aria-label="להעלות קובץ PDF או Word">להעלות קובץ <bdi>PDF</bdi> או <bdi>Word</bdi></button>
-      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+      <button type="button" class="btn btn-gold" id="hk-pick">להעלות קובץ או תמונות</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 לצלם דף</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
       <span class="hk-fname" id="hk-fname"></span>
     </div>
+    <p class="note">PDF (גם סרוק), Word, טקסט, או תמונות של דפים מהגלריה. סריקות ותמונות נקראות במכשיר שלכם.</p>
     <label for="hk-src">או מדביקים כאן טקסט:</label>
     <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
     <p class="hk-count" id="hk-count" aria-live="off"></p>
@@ -121,6 +124,8 @@ SHARED = [
      "לפעמים רוצים קודם לדעת מה כתוב במסמך. בוחרים \"סקירה קולית קצרה\", והכלי מכין סיכום של דקה או שתיים בעברית פשוטה ומקריא אותו: מה המסמך, מה הנקודות העיקריות ומה השורה התחתונה. אחר כך מחליטים אם להקשיב למסמך המלא."),
     ("פרטיות, מחיר ומכסה",
      "הכלי בחינם, בלי הרשמה ובלי פרסומות. הקובץ עצמו נקרא בדפדפן שלכם ולא עולה לשום מקום. רק הטקסט נשלח, קטע אחרי קטע, לשרת הקול של גוגל כדי להפוך לקול, ולא נשמר אצלנו; לכן לא כדאי להעלות מסמך סודי. לקול האנושי יש מכסה יומית משותפת לכל המשתמשים. כשהיא נגמרת, מה שכבר הומר נשמר, אפשר להמשיך למחרת מאותה נקודה, ובינתיים אפשר לשמוע בקול המובנה של המכשיר. הפרטים המלאים ב<a class=\"gold\" href=\"/kelim/pratiut/\">דף הפרטיות</a>."),
+    ("הקראת PDF סרוק ותמונות מהטלפון",
+     "מקבלים דפים סרוקים, או שיש ספר מודפס? מעלים את ה-PDF הסרוק, בוחרים כמה תמונות מהגלריה או מצלמים דף אחרי דף. הכלי מסובב דף ששוכב על הצד, מפריד סריקה של שני עמודים וקורא אותם לפי הסדר. ההקראה מתחילה אחרי הדף הראשון, והשאר נקראים ברקע. הכול נעשה במכשיר שלכם, בקול של המכשיר. כדאי לצלם באור טוב וקרוב, ויכולות להיות טעויות זיהוי קטנות."),
     ("להטמיע את הכלי באתר שלכם",
      "עמותה, ספרייה, מוסד לימודים או רשות שרוצים לתת את ההקראה לקהל שלהם יכולים לשבץ את הכלי באתר שלהם בשורת קוד אחת, בחינם. לוחצים למטה בכלי על \"להטמיע את הכלי באתר שלכם\" ומעתיקים את השורה."),
     ("עוד כלים שעוזרים",
@@ -129,7 +134,7 @@ SHARED = [
 
 SHARED_FAQ = [
     ("זה באמת בחינם?", "כן. בחינם, בלי הרשמה ובלי פרסומות. זה מיזם חסד."),
-    ("אילו קבצים אפשר להעלות?", "PDF עם טקסט, Word (docx) וקובץ טקסט (TXT). אפשר גם להדביק טקסט. PDF סרוק, שהוא תמונה של דף, אין בו טקסט לקרוא."),
+    ("אילו קבצים אפשר להעלות?", "PDF (גם PDF סרוק), Word (docx), קובץ טקסט (TXT) ותמונות של דפים מהטלפון. אפשר גם להדביק טקסט. סריקות ותמונות נקראות במכשיר ומוקראות בקול של המכשיר, ולפעמים יש בהן טעויות קטנות."),
     ("אפשר לבחור קול של גבר או של אישה?", "כן. לפני ההמרה בוחרים קול של גבר או קול של אישה."),
     ("אפשר להאיץ את ההקראה?", "כן. בנגן בוחרים מהירות: מפי 0.75 ועד פי 3. הקול נשאר טבעי גם במהירות גבוהה."),
     ("הכלי עובד עם קורא מסך?", "כן. הוא נבנה לעיוורים וללקויי ראייה: מקלדת בלבד, כפתורים עם שמות ברורים והודעות שמוקראות על ידי NVDA, JAWS, VoiceOver ו-TalkBack."),
@@ -261,7 +266,7 @@ def main():
             "head": '<link rel="stylesheet" href="/assets/tochen-hakraa.css"><link rel="stylesheet" href="/assets/seo-txt.css">'
                     '<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>'
                     % (json.dumps(ld, ensure_ascii=False), json.dumps(app, ensure_ascii=False)),
-            "foot": '<script src="/assets/tochen-hakraa.js" defer></script>',
+            "foot": '<script src="/assets/hakraa-ocr.js" defer></script><script src="/assets/tochen-hakraa.js" defer></script>',
         }
         h = ["<!--meta " + json.dumps(meta, ensure_ascii=False, indent=2) + " -->"]
         h.append('<header class="k-hero">\n  <h1>%s</h1>\n  <p class="sub">%s</p>\n  <p class="hk-free">חינם · בלי הרשמה · בלי פרסומות · נגיש לקורא מסך ולמקלדת</p>\n</header>' % (p["h1"], p["sub"]))

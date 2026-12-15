@@ -10,9 +10,10 @@
     var wide = fmt === 'wide' ? true : fmt === 'tall' ? false : window.matchMedia('(min-width:720px)').matches;
     var base = '/assets/promo/' + pre + '-' + n + (wide ? '-wide' : '');
     var v = document.createElement('video');
-    v.controls = true; v.preload = 'none'; v.playsInline = true; v.poster = base + '.jpg';
+    var media = window.mediaUrl || function (p) { return p; };
+    v.controls = true; v.preload = 'none'; v.playsInline = true; v.poster = media(base + '.jpg');
     v.setAttribute('playsinline', ''); v.setAttribute('aria-label', b.getAttribute('data-label') || 'סרטון הדגמה');
-    v.innerHTML = '<source src="' + base + '.mp4" type="video/mp4">';
+    v.innerHTML = '<source src="' + media(base + '.mp4') + '" type="video/mp4">';
     var sent = false;
     v.addEventListener('play', function () {
       if (sent) return; sent = true;

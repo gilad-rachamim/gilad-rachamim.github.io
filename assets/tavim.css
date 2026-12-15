@@ -1,0 +1,29 @@
+/* מנגינה לתווים */
+.tv-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.tv-row label{display:flex;gap:6px;align-items:center}
+.tv-row input[type=range]{width:min(220px,60vw)}
+.tv-btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid #1f3a5f;background:#fff;color:#1f3a5f;font:inherit;cursor:pointer;display:inline-flex;align-items:center}
+.tv-btn[aria-pressed=true]{background:#1f3a5f;color:#fff}
+.tv-main{background:#1f3a5f;color:#fff;font-size:1.2rem;font-weight:700;min-width:160px;justify-content:center}
+.tv-main.on{background:#a4161a;border-color:#a4161a}
+.tv-beat{width:18px;height:18px;border-radius:50%;background:#d8dee8;display:inline-block}
+.tv-beat.hit{animation:tv-hit .25s}
+@keyframes tv-hit{0%{background:#a4161a;transform:scale(1.5)}100%{background:#d8dee8;transform:scale(1)}}
+#tv-live{font-size:1.6rem;font-weight:700;min-width:3em;text-align:center}
+#tv-status{text-align:center;min-height:1.5em}
+#tv-sheet{background:#fff;color:#000;border:1px solid #d8dee8;border-radius:10px;direction:ltr;overflow:hidden}
+#tv-names{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:flex-start;margin:10px 0}
+.tv-n{min-width:48px;min-height:48px;border:1px solid #c5cedb;border-radius:8px;background:#fff;color:#111;font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 6px}
+.tv-n small{font-weight:400;font-size:.7rem;color:#555;direction:rtl}
+.tv-n.rest{color:#777}
+.tv-n.doubt{border:2px dashed #b45309}
+.tv-n.on{outline:3px solid #a4161a}
+.tv-n.now{background:#ffe08a}
+.tv-btn[hidden]{display:none}
+.tv-alt{border-color:#b45309;font-weight:700}
+.tv-input-file{position:absolute;width:1px;height:1px;opacity:0}
+@media print{
+  body *{visibility:hidden}
+  #tv-sheet,#tv-sheet *{visibility:visible}
+  #tv-sheet{position:absolute;top:0;left:0;right:0;border:0}
+}

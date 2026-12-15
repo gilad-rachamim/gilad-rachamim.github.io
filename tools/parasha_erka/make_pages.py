@@ -4,6 +4,7 @@
 import json, sys, html, pathlib, urllib.parse as U
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools")); import media  # noqa: E402
 d = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
 e = lambda s: html.escape(s, quote=False)
 PDF = f"/assets/erka/{d['slug']}.pdf"
@@ -64,10 +65,10 @@ body_txt = "".join(f"<p>{e(p)}</p>" for p in it["body"])
 # כותרת לפי המודעה (utm_content). תאריך השבת בשורת המשנה: שדה "shabbat" בקובץ התוכן, למשל "12.12"
 when = f" ({d['shabbat']})" if d.get("shabbat") else ""
 lead = "לשבת חנוכה, " if d.get("chanuka") else "ל"
-data_h = html.escape(json.dumps({"a": "שוב כולם בטלפון בשולחן שבת? ערכה שמחזירה את השיחה", "b": "שבת חנוכה: מה מספרים לילדים סביב השולחן?", "c": "10 דברי תורה של דקה, מוכנים לשולחן שבת", "d": "שולחן השבת שלכם מוכן במייל, כל יום חמישי"}, ensure_ascii=False))
+data_h = html.escape(json.dumps({"a": "שוב כולם בטלפון בשולחן שבת? ערכה שמחזירה את השיחה", "b": "שבת חנוכה: מה מספרים לילדים סביב השולחן?" if d.get("chanuka") else "מה מספרים לילדים סביב שולחן השבת?", "c": "10 דברי תורה של דקה, מוכנים לשולחן שבת", "d": "שולחן השבת שלכם מוכן במייל, כל יום חמישי"}, ensure_ascii=False))
 
 landing = f"""
-<span class="mt-pill">🕯️ פרשת {e(d['parasha'])} · שבת חנוכה · מיזם חסד</span>
+<span class="mt-pill">🕯️ פרשת {e(d['parasha'])}{' · שבת חנוכה' if d.get('chanuka') else ''} · מיזם חסד</span>
 <h1 data-h="{data_h}"><span class="free">בחינם!</span> שולחן שבת מוכן: 10 דברי תורה + חידון לילדים</h1>
 <p class="mt-sub">ערכה להדפסה {lead}פרשת {e(d['parasha'])}{when}: דברי תורה של דקה, חידון בשלוש רמות גיל ושאלה שפותחת שיחה.</p>
 <img class="pr-shot" src="/assets/erka/{d['slug']}-preview.webp" width="720" height="631" alt="העמוד הראשון של ערכת שולחן שבת לפרשת {e(d['parasha'])}: דברי תורה של דקה עם פסוק, מסר ושאלה" fetchpriority="high" decoding="async">
@@ -78,7 +79,7 @@ landing = f"""
 <div class="mt-hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <input type="email" name="email" autocomplete="email" placeholder="מייל (לכאן תגיע הערכה)" aria-label="מייל" dir="ltr" style="text-align:right" required>
 <input type="text" name="שם" autocomplete="given-name" placeholder="שם פרטי (לא חובה)" aria-label="שם פרטי, לא חובה">
-<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" data-must="כדי לקבל את הערכה צריך לסמן את התיבה"><span>מסכים/ה לקבל במייל את הערכה השבועית לפרשה, ומדי פעם עדכונים והצעות; אפשר להסיר בכל רגע</span></label>
+<label class="chk"><input type="checkbox" name="מאשר/ת קבלת עדכונים" value="כן" data-must="כדי לקבל את הערכה צריך לסמן את התיבה"><span>הערכה נשלחת במייל כל שבוע, יחד עם עדכונים והצעות מדי פעם. מסכים/ה, ואפשר להסיר בכל רגע</span></label>
 <details class="mt-tel"><summary>להוסיף טלפון לווטסאפ (לא חובה)</summary><input type="tel" name="טלפון" autocomplete="tel" inputmode="tel" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"></details>
 <p class="mt-err" role="alert"></p>
 <button class="mt-btn" type="submit">שלחו לי את הערכה בחינם</button>
@@ -88,7 +89,7 @@ landing = f"""
 
 <section class="pr-card" aria-labelledby="in-h">
 <h2 id="in-h">מה יש בערכה לפרשת {e(d['parasha'])}?</h2>
-<ul><li><b>10 דברי תורה של דקה</b>, כל אחד עם פסוק, רעיון למעשה ושאלה לשולחן</li><li><b>חידון לילדים</b>: {nq} שאלות ותשובות, בשלוש רמות גיל</li><li><b>שאלה לדיון</b>: למה חנוכה שמונה ימים?</li><li><b>6 עמודים מעוצבים להדפסה</b>, בצבע או בשחור-לבן</li><li><b>ובונוס להורים:</b> משפט אחד מקרב לשולחן השבת + קורס הדרכת הורים בחינם</li></ul>
+<ul><li><b>10 דברי תורה של דקה</b>, כל אחד עם פסוק, רעיון למעשה ושאלה לשולחן</li><li><b>חידון לילדים</b>: {nq} שאלות ותשובות, בשלוש רמות גיל</li><li><b>שאלה לדיון</b>: {e(d['discussion']['title'].split(':', 1)[-1].strip())}</li><li><b>6 עמודים מעוצבים להדפסה</b>, בצבע או בשחור-לבן</li><li><b>ובונוס להורים:</b> משפט אחד מקרב לשולחן השבת + קורס הדרכת הורים בחינם</li></ul>
 <details><summary>לכל עשרת הנושאים</summary><ol>{titles}</ol></details>
 </section>
 
@@ -126,6 +127,7 @@ landing = f"""
 <a class="mt-btn pr-line" data-ev="horut_landing" href="{HORUT.format('landing')}">לקורס החינמי</a>
 </section>
 <p class="mt-trust">מיזם הכלים של גילעד רחמים · מיזם חסד, בחינם, בלי פרסומות ובלי כוונת רווח</p>
+<p class="mt-micro">הפרטים מגיעים לגילעד רחמים אביעד כדי לשלוח לכם את הערכה. אין חובה למסור. אפשר לבקש לעיין, לתקן או למחוק. <a href="/kelim/pratiut/">פרטיות</a></p>
 <p class="mt-priv">הפרטים נשמרים אצלי בלבד ולא מועברים לאף אחד. <a href="/kelim/pratiut/">פרטיות</a>.</p>
 <div class="mt-dock"><a class="mt-btn mt-gold" href="#form">לקבל את הערכה בחינם</a></div>
 """
@@ -134,12 +136,34 @@ AHAVA = "שלום גילעד, קיבלתי את ערכת שולחן השבת ו�
 SHARE_TXT = f"מצאתי ערכת שולחן שבת בחינם לפרשת {d['parasha']}: 10 דברי תורה של דקה וחידון לילדים. נרשמים כאן ומקבלים למייל: {SHARE}"
 mk = mekarev(d["parasha"])
 mk_html = f"<p><b>המשפט המקרב של השבוע:</b></p><blockquote>“{e(mk)}”</blockquote>" if mk else ""
+def sipurim(name):
+    """כרטיס "7 סיפורים לילדים" בדף התודה – רק כשיש לפרשה סיפורים וסרטון."""
+    meta = json.loads((ROOT / "data" / "sipurim" / "parasha-meta.json").read_text(encoding="utf-8"))
+    key = next((k for k, v in meta.items() if v["name"] == name), "")
+    if not (key and media.exists(f"/assets/sipurim/sipur-{key}-hakelim.mp4")):
+        return """
+<section class="pr-card" aria-labelledby="sp-h">
+<h2 id="sp-h">📖 ולילדים לפני השינה</h2>
+<p>סיפור קצר לכל לילה לפי פרשת השבוע, עם שאלה לשיחה. בחינם.</p>
+<a class="mt-btn mt-green" data-ev="sipurim_toda" href="/kodesh/sipurim/laila/?utm_source=parasha&utm_medium=toda&utm_campaign=sipurim">לסיפור של הלילה</a>
+</section>
+"""
+    return f"""
+<section class="pr-card" aria-labelledby="sp-h">
+<h2 id="sp-h">🕯️ וגם לילדים: 7 סיפורים על פרשת {e(name)} + סרטון מצויר</h2>
+<p>סיפור קצר לכל לילה, וסרטון שאפשר לשלוח לחברים. בחינם, בלי הרשמה ובלי פרסומות.</p>
+<a class="mt-btn mt-gold" data-ev="sipurim_toda" href="/kodesh/sipurim/parasha/{key}/?utm_source=toda&utm_medium=page&utm_campaign={key}">לסיפורים ולסרטון</a>
+</section>
+"""
+
+
+sp_html = sipurim(d["parasha"])
 thanks = f"""
 <p class="mt-ok" aria-hidden="true">🕯️</p>
 <h1 class="mt-center">הערכה בדרך למייל שלכם</h1>
 <p class="mt-center">אפשר להוריד אותה כבר עכשיו. המייל לא הגיע? כדאי להסתכל בספאם ובלשונית "קידומי מכירות".</p>
 <a class="mt-btn mt-gold" data-ev="download" href="{PDF}" target="_blank" rel="noopener">להוריד את הערכה לפרשת {e(d['parasha'])} (PDF)</a>
-
+{sp_html}
 <section class="pr-card" aria-labelledby="hr-h">
 <h2 id="hr-h">🎁 עוד מתנה להורים – קורס הדרכת הורים בחינם</h2>
 <p>מה אומרים כשהילד לא מקשיב או לא מסכים – משפטים מוכנים, בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות.</p>
@@ -180,7 +204,7 @@ thanks = f"""
 
 common = {"noindex": True, "bare": True, "no_cta": True, "og_image": "og/matana-parasha.jpg?v=1"}
 page("matana/parasha", {"title": "בחינם! שולחן שבת מוכן: 10 דברי תורה + חידון לילדים",
-     "description": f"ערכת שולחן שבת לפרשת {d['parasha']} וחנוכה: 10 דברי תורה של דקה וחידון לילדים בשלוש רמות גיל, למייל ובחינם.",
+     "description": f"ערכת שולחן שבת לפרשת {d['parasha']}{' וחנוכה' if d.get('chanuka') else ''}: 10 דברי תורה של דקה וחידון לילדים בשלוש רמות גיל, למייל ובחינם.",
      **common, "head": CSS, "foot": JS}, landing)
 page("matana/parasha/toda", {"title": "תודה! הערכה בדרך אליכם", "description": "להורדת ערכת שולחן השבת ולהקדשת דברי התורה של השבוע.",
      **common, "head": CSS, "foot": JS + '<script src="/assets/matana-parasha.js?v=0112" defer></script>'}, thanks)

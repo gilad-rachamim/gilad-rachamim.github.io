@@ -49,7 +49,7 @@ html[data-theme="dark"]:has(body.site-kodesh){background:#0e1628}
 /* כלי: תיבת תוצאה */
 .tool{max-width:40rem;margin:0 auto;padding:0 1.25rem}
 .res{margin-top:1rem;padding:1.2rem 1.15rem;border:1px solid var(--gold-soft);border-radius:16px;background:linear-gradient(170deg,rgba(216,179,95,.13),rgba(216,179,95,.02) 60%)}
-.res h3,body[data-tool^="zmanim"] .res h2{font-family:var(--serif);color:var(--cream);font-size:1.25rem}
+.res h3,.res h2,body[data-tool^="zmanim"] .res h2{font-family:var(--serif);color:var(--cream);font-size:1.25rem}
 .res .big{font-family:var(--serif);font-weight:700;color:var(--cream);font-size:clamp(1.4rem,6vw,1.9rem);line-height:1.3;margin-top:.25rem}
 .res .g{color:var(--gold);font-size:1.15rem}
 .res ul{list-style:none;display:grid;gap:.4rem;margin-top:.7rem;color:var(--body);font-size:1rem}
@@ -171,6 +171,26 @@ body[data-site]{--sans:"Assistant UI",system-ui,sans-serif;--serif:"Frank Ruhl U
 @media screen{main>.seo-txt,main>.seo-faq,body>.site-foot{content-visibility:auto;contain-intrinsic-size:auto 60rem}}
 /* עמוד הכלים (27.11.2026): טקסט ההסבר גבוה מההערכה, והקישורים שבו "כיסו" את כותרות השאלות בבדיקת הנגישות */
 @media screen{body[data-tool="kelim_home"]>main>.seo-txt{contain-intrinsic-size:auto 120rem}}
+/* עמוד הכלים (12.12.2026): הדף ארוך (כ-27,000 פיקסלים) וחישוב העיצוב שלו תקע את הטלפון; מקטעים מתחת למסך הראשון מחושבים רק כשמתקרבים. הגובה נמדד ברוחב 412 */
+@media screen{
+  body[data-tool="kelim_home"] #movilim,body[data-tool="kelim_home"] #mevukashim,body[data-tool="kelim_home"] #sefer,body[data-tool="kelim_home"] #sirtonim,body[data-tool="kelim_home"] #sipur,body[data-tool="kelim_home"] #chadash,body[data-tool="kelim_home"] #tchumim,body[data-tool="kelim_home"] #shutafim,body[data-tool="kelim_home"] #kurs,body[data-tool="kelim_home"] #rotzim,body[data-tool="kelim_home"] #litmoch,body[data-tool="kelim_home"] #truma,body[data-tool="kelim_home"] #botim,body[data-tool="kelim_home"] #mi{content-visibility:auto;scroll-margin-top:5rem}
+  body[data-tool="kelim_home"] #movilim{contain-intrinsic-size:auto 5350px}
+  /* קפיצה לעוגן: מחשבים הכול לפני הגלילה, אחרת נוחתים במקום הלא נכון */
+  html.cv-off body[data-tool="kelim_home"] main>*{content-visibility:visible!important}
+  body[data-tool="kelim_home"] #mevukashim{contain-intrinsic-size:auto 760px}
+  body[data-tool="kelim_home"] #sefer{contain-intrinsic-size:auto 1400px}
+  body[data-tool="kelim_home"] #sirtonim{contain-intrinsic-size:auto 320px}
+  body[data-tool="kelim_home"] #sipur{contain-intrinsic-size:auto 550px}
+  body[data-tool="kelim_home"] #chadash{contain-intrinsic-size:auto 1450px}
+  body[data-tool="kelim_home"] #tchumim{contain-intrinsic-size:auto 5300px}
+  body[data-tool="kelim_home"] #shutafim{contain-intrinsic-size:auto 450px}
+  body[data-tool="kelim_home"] #kurs{contain-intrinsic-size:auto 370px}
+  body[data-tool="kelim_home"] #rotzim{contain-intrinsic-size:auto 250px}
+  body[data-tool="kelim_home"] #litmoch{contain-intrinsic-size:auto 1040px}
+  body[data-tool="kelim_home"] #truma{contain-intrinsic-size:auto 800px}
+  body[data-tool="kelim_home"] #botim{contain-intrinsic-size:auto 950px}
+  body[data-tool="kelim_home"] #mi{contain-intrinsic-size:auto 790px}
+}
 @media screen{body[data-tool="zmanim"]>main>.seo-txt{contain-intrinsic-size:auto 210rem}}
 /* פרשת השבוע (1.12.2026): כמה מקטעי הסבר ארוכים; ההערכה הקצרה הסתירה כותרות בבדיקת הנגישות */
 @media screen{body[data-tool="parasha"]>main>.seo-txt{content-visibility:visible}}
@@ -338,7 +358,7 @@ body[data-site] .k-form .done{background:#e8f7ee;border-color:#86d3a1;color:var(
 body[data-site] .flag{background:#fff;border-color:var(--gold-soft)}
 body[data-site] .dom>*{background:#fff;border:2px solid var(--line);border-radius:var(--ds-r);box-shadow:var(--ds-shadow)}
 body[data-site] .res{background:#e6f0ff;border:2px solid #9db9ee;color:#0b2a7a}
-body[data-site] .res h3,body[data-site] .res .big,body[data-site] .res .g{color:#0b2a7a}
+body[data-site] .res h3,body[data-site] .res h2,body[data-site] .res .big,body[data-site] .res .g{color:#0b2a7a}
 body[data-site] .res ul,body[data-site] .res li{color:#0b2a7a}
 body[data-site] .res li{border-inline-start-color:#6b8fe0}
 body[data-site] .tabs button{background:#fff;color:var(--body);border:2px solid #b8c6e0;min-height:44px}

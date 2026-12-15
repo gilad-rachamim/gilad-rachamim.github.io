@@ -72,6 +72,9 @@ function load() {
   };
   vm.createContext(ctx);
   vm.runInContext(CODE, ctx);
+  // מתגים חד-פעמיים שתלויים בתאריך – כבויים בבדיקות: קידום הקורס (עד 14.12) והשהיית הסדרות (13.12)
+  ctx.KURS_ONCE_ON = false;
+  ctx.SERIES_HOLD_DAY = '';
 
   const C = ctx.C;
   const leads = () => ctx.sheet(ss, ctx.CFG.SHEET_LEADS, ctx.COLS);
@@ -129,7 +132,7 @@ test('יום חמישי: נשלח פעם אחת, מסומן, וריצת 16:00 ל
   t.ctx.dailyNurture();
   eq(t.sent().length, 1);
   const m = t.sent()[0];
-  eq(m.subject, 'שולחן השבת לפרשת מקץ מוכן 🕯️ (10 דברי תורה + חידון)');
+  eq(m.subject, 'פרשת מקץ: שולחן השבת מוכן 🕯️');
   assert(m.htmlBody.includes('https://hakelim.com/assets/erka/miketz-5787.pdf'));
   assert(m.htmlBody.includes('https://hakelim.com/shmor/'));
   assert(/https:\/\/wa\.me\/972\d+\?text=[^"]*%D7%9E%D7%A7%D7%A5/.test(m.htmlBody), 'wa gift button with parasha name');

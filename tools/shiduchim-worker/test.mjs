@@ -327,6 +327,8 @@ assert.equal((await call('/browse', { t: 'wrong-token-123' }))[0], 404);
 for (const [m, state] of [[raw1, 'mail'], [none, 'nocard'], [waiting, 'pending']]) {
   const j = (await as(m, '/browse'))[1];
   assert.equal(j.state, state); assert.deepEqual(j.cards, []);
+  if (state === 'nocard') { assert.ok(j.waiting >= 1 && j.near <= j.waiting); assert.ok(!JSON.stringify(j).includes(her.name)); }
+  else assert.equal(j.waiting, undefined);
   assert.deepEqual((await as(m, '/mine'))[1].items, []);
   assert.equal((await photoOf(m, her)).status, 403, state);
   assert.equal((await as(m, '/propose', { id: her.id }))[0], 403, state);
@@ -490,11 +492,48 @@ assert.equal(count('SELECT COUNT(*) AS n FROM reports WHERE who = ?1 OR about = 
 assert.equal(count('SELECT COUNT(*) AS n FROM reports WHERE who = 0 OR about = 0'), 2);
 for (const [tbl, col] of [['cards', 'who'], ['photos', 'who'], ['mailq', 'who'], ['waitlist', 'id']]) assert.equal(count(`SELECT COUNT(*) AS n FROM ${tbl} WHERE ${col} = ?`, him2.id), 0, tbl);
 delete env.OPEN;
+// פתיחה לפי שעה, מתג חירום, ומייל פתיחה רק עם OPEN_MAIL
+env.OPEN_AT = new Date(Date.now() - 60000).toISOString();
+assert.equal((await as(her, '/browse'))[1].state, 'open');
+env.OPEN = '0';
+assert.equal((await as(her, '/browse'))[1].state, 'closed');
+delete env.OPEN;
+const openRows = () => count("SELECT COUNT(*) AS n FROM mailq WHERE kind = 'open'");
+const visit = () => worker.fetch(new Request('https://x/count'), env);
+await visit(); assert.equal(openRows(), 0);
+env.OPEN_MAIL = '1';
+await visit(); await visit();
+assert.equal(openRows(), count("SELECT COUNT(*) AS n FROM waitlist WHERE status = 'free'"));
+// שליחה שנכשלה: unclaim מחזיר לתור, והביקור הבא דוקר שוב. רק kind='open'
+{
+  const n = db.prepare("SELECT nonce, who FROM mailq WHERE kind = 'open' LIMIT 1").get();
+  const claimed = () => db.prepare('SELECT claimed FROM mailq WHERE nonce = ?').get(n.nonce).claimed;
+  assert.equal((await call('/unclaim', { nonce: n.nonce }, '9.9.9.9', ''))[0], 404);   // עוד לא נמשך
+  assert.equal((await call('/claim', { nonce: n.nonce }, '9.9.9.9', ''))[0], 200);
+  assert.deepEqual(await call('/unclaim', { nonce: n.nonce }, '9.9.9.9', ''), [200, { ok: true }]);
+  assert.equal(claimed(), '');
+  const poked = [], realFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { poked.push(o.body.get('nonce')); return new Response('ok'); };
+  await visit();
+  globalThis.fetch = realFetch;
+  assert.ok(poked.includes(n.nonce));
+  const again = (await call('/claim', { nonce: n.nonce }, '9.9.9.9', ''))[1];
+  assert.equal(again.token, db.prepare('SELECT token FROM waitlist WHERE id = ?').get(n.who).token);
+  db.prepare("INSERT INTO mailq (nonce, who, kind, n, claimed, created) VALUES (?, ?, 'gift', 99, 'x', 'x')").run('g'.repeat(32), n.who);
+  assert.equal((await call('/unclaim', { nonce: 'g'.repeat(32) }))[0], 404);
+  assert.equal(db.prepare('SELECT claimed FROM mailq WHERE nonce = ?').get('g'.repeat(32)).claimed, 'x');
+  assert.equal((await call('/unclaim', { nonce: 'z'.repeat(32) }))[0], 404);
+  db.prepare("DELETE FROM mailq WHERE nonce = ?").run('g'.repeat(32));
+}
+delete env.OPEN_MAIL;
+env.OPEN_AT = new Date(Date.now() + 3600000).toISOString();
+assert.equal((await as(her, '/browse'))[1].state, 'closed');
+delete env.OPEN_AT;
 // נוסחי המיילים בסקריפט: כל סוג שהשרת שולח מוכר שם
 const gs = readFileSync(new URL('../leads-apps-script.gs', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const fn = gs.slice(gs.indexOf('function kesherMailBody_'), gs.indexOf('function kesherMail_('));
 const mailBody = new Function('CFG', 'gBtn', 'KESHER_OPEN_AT', fn + '; return kesherMailBody_;')({ SITE: 'https://hakelim.com' }, (u2, t) => `<a href="${u2}">${t}</a>`, 20);
-for (const kind of ['login', 'approved', 'fix', 'cards', 'offer', 'match']) {
+for (const kind of ['login', 'approved', 'fix', 'cards', 'offer', 'match', 'open']) {
   const [subject, html] = mailBody({ kind, token: 'TKN', code: 'CODE', n: 0, total: 20 });
   assert.ok(subject && html.includes('#me=TKN'), kind);
   assert.ok(!html.includes('undefined'), kind);
@@ -504,5 +543,29 @@ for (const kind of ['login', 'approved', 'fix', 'cards', 'offer', 'match']) {
 const send = gs.slice(gs.indexOf('function kesherMail_('), gs.indexOf('var m = kesherMailBody_(j)'));
 assert.ok(send.includes("j.kind === 'report'") && send.includes('CFG.OWNER_EMAIL'));
 const known = gs.match(/KESHER_KINDS = \[([^\]]*)\]/)[1];
-for (const kind of ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards', 'offer', 'match', 'report']) assert.ok(known.includes(`'${kind}'`), kind);
+for (const kind of ['once', 'gift', 'login', 'approved', 'fix', 'admin', 'cards', 'offer', 'match', 'report', 'open']) assert.ok(known.includes(`'${kind}'`), kind);
+// מצב הבודק: כבוי בלי סוד; אסימון בודק נדחה בכל נתיב אמיתי, ואסימון נרשם נדחה ב-/review/*
+assert.equal((await call('/review/enter', { code: 'x' }, '9.9.9.1'))[0], 404);
+env.REVIEW_CODE = 'review-code-for-test';
+const rvMember = (await call('/join', { ...base, email: 'rv@example.com' }, '9.9.9.2'))[1].token;
+assert.ok(rvMember);
+assert.equal((await call('/review/enter', { code: 'wrong' }, '9.9.9.3'))[0], 403);
+const rt = (await call('/review/enter', { code: env.REVIEW_CODE }, '9.9.9.3'))[1].t;
+assert.ok(rt.startsWith('rv.'));
+const snapshot = () => JSON.stringify(['waitlist', 'cards', 'photos', 'proposals', 'reports', 'blocks', 'mailq'].map((x) => db.prepare('SELECT * FROM ' + x).all()));
+const before = snapshot();
+const shown = (await call('/review/browse', { t: rt }))[1];
+assert.equal(shown.cards.length, 6);
+assert.ok(shown.cards.every((c) => c.card.name.startsWith('דוגמה') && !('contact' in c.card)));
+for (const path of ['/me', '/status', '/leave', '/card/mine', '/card/save', '/card/delete', '/browse', '/photo', '/propose', '/answer', '/mine', '/close', '/report', '/block']) {
+  assert.deepEqual(await call(path, { t: rt, id: 1 }), [404, { error: 'token' }], path);
+}
+assert.equal((await call('/review/browse', { t: rvMember }))[0], 404);
+assert.equal((await call('/review/browse', { t: rt.slice(0, -1) + (rt.endsWith('0') ? '1' : '0') }))[0], 404);
+assert.equal((await call('/review/browse', { t: 'rv.1.' + rt.split('.')[2] }))[0], 404);
+assert.equal(snapshot(), before);
+for (let i = 0; i < 10; i++) await call('/review/enter', { code: 'wrong' }, '9.9.9.4');
+assert.equal((await call('/review/enter', { code: env.REVIEW_CODE }, '9.9.9.4'))[0], 429);
+delete env.REVIEW_CODE;
+assert.equal((await call('/review/browse', { t: rt }))[0], 404);
 console.log('כל הבדיקות עברו');

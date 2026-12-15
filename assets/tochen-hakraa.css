@@ -64,3 +64,11 @@
 html.tz-only,html.tz-only body{overflow:hidden}
 html.tz-only .tz{position:fixed;inset:0;z-index:2147483000;max-width:none;margin:0;border:0;border-radius:0;overflow:auto;padding:20px 16px 48px}
 html.tz-only .tz-full{display:inline-block;margin-top:18px}
+
+.tz-gal{width:100%;margin-top:10px}
+.hk-order{margin:12px 0}
+.hk-thumbs{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.hk-thumbs li{display:flex;align-items:center;gap:8px}
+.hk-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #888}
+.hk-thumbs span{flex:1}
+.hk-thumbs button{min-width:48px;min-height:48px}

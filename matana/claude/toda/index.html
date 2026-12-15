@@ -22,9 +22,35 @@
 <style>.mt-brand{display:flex;align-items:center;gap:10px;justify-content:center;padding:12px 16px 0;text-decoration:none;color:inherit;font-weight:800;font-size:1.05rem}.mt-brand img{width:40px;height:40px;border-radius:10px;display:block}</style>
 <link rel="stylesheet" href="/assets/matana.css?v=43f67418">
 <script>(function(w){var a=!!w.HakelimApp;try{if(/[?&]utm_source=play_/.test(location.search))sessionStorage.setItem('hk_app','1');if(sessionStorage.getItem('hk_app'))a=true}catch(e){}if(a){w.hkApp=1;w['ga-disable-G-4QR4583VST']=true;w.fbq=function(){};var c=document.createElement('style');c.textContent='.fb-q,.fb-rate,.fb-thanks,.fb-more{display:none!important}';document.head.appendChild(c)}})(window)</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"></script>
+<script>(function(w,d){var M='optout',K='hk-consent',S='hk-consent-seen',v=null,box=null,t=0,tm=0;try{v=localStorage.getItem(K)}catch(e){}
+var gpc=!!navigator.globalPrivacyControl,z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+var o=M==='optin'||/^(Europe\/|Atlantic\/(Canary|Madeira|Reykjavik|Azores|Faroe)|Africa\/Ceuta|Asia\/(Nicosia|Famagusta))/.test(z);
+function off(){w.hkNo=1;w['ga-disable-G-4QR4583VST']=true}
+if(v==='no'||gpc||(o&&v!=='yes')){off();w.fbq=w._fbq=function(){}}
+function app(){return w.hkApp||d.documentElement.classList.contains('in-app')}
+function place(){if(!box)return;var h=0;[].forEach.call(d.querySelectorAll('.hk-bnav,.dock,.install-bar'),function(e){var r=e.getBoundingClientRect();if(r.height&&getComputedStyle(e).position==='fixed'&&r.top>w.innerHeight/2&&r.top<w.innerHeight)h=Math.max(h,w.innerHeight-r.top)});
+box.style.bottom='calc('+(h+8)+'px + '+(h?'0px':'env(safe-area-inset-bottom,0px)')+')'}
+function close(){if(!box)return;clearInterval(t);clearTimeout(tm);w.removeEventListener('resize',place);w.removeEventListener('scroll',sc);w.removeEventListener('pagehide',close);box.remove();box=null}
+function busy(){return box&&(box.matches(':hover')||box.contains(d.activeElement))}
+function hide(){if(busy())tm=setTimeout(hide,3000);else close()}
+function sc(){if(w.scrollY>300&&!busy())close()}
+function choose(x){v=x;try{localStorage.setItem(K,x)}catch(e){}close();
+if(x==='no'){off();if(w.fbq)w.fbq('consent','revoke')}else if(w.hkNo&&!gpc)location.reload()}
+function show(auto){if(box||app()||!d.body)return;var l=(d.documentElement.lang||'he').slice(0,2),two=o||!auto;
+var T=l==='en'?['We measure visits and ads.','May we measure visits and ads?','Privacy','Decline','Yes','No','Close','Measurement consent']:l==='fr'?['Nous mesurons les visites et la publicité.','Pouvons-nous mesurer les visites et la publicité ?','Confidentialité','Refuser','Oui','Non','Fermer','Consentement à la mesure']:l==='ru'?['Измеряем посещения и рекламу.','Можно измерять посещения и рекламу?','Подробнее','Отказ','Да','Нет','Закрыть','Согласие на измерение']:['מודדים כניסות ופרסום.','למדוד כניסות ופרסום?','פרטיות','לסרב','כן','לא','סגירה','הסכמה למדידה'];
+if(!d.getElementById('hk-cs-css')){var c=d.createElement('style');c.id='hk-cs-css';c.textContent='#hk-cs{position:fixed;left:8px;z-index:60;box-sizing:border-box;max-width:min(260px,calc(100vw - 16px));display:flex;flex-wrap:wrap;align-items:center;gap:0 .5rem;margin:0;padding:2px 8px;background:#fff;color:#333;border:1px solid #bbb;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.14);font-size:12px;line-height:1.3;text-align:start}#hk-cs a,#hk-cs button{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;margin:0;padding:0 2px;border:0;background:none;color:#0b4f8a;font:inherit;text-decoration:underline;cursor:pointer}#hk-cs button.x{color:#444;text-decoration:none;font-size:14px}@media print{#hk-cs{display:none!important}}';d.head.appendChild(c)}
+box=d.createElement('div');box.id='hk-cs';box.className='no-print';box.dir=l==='en'||l==='fr'||l==='ru'?'ltr':'rtl';box.setAttribute('role','region');box.setAttribute('aria-label',T[7]);box.setAttribute('data-nosnippet','');
+function B(v,t){return '<button type="button" data-v="'+v+'">'+t+'</button>'}
+box.innerHTML='<span>'+T[two?1:0]+'</span><a href="/kelim/'+(l==='en'||l==='fr'||l==='ru'?l+'/':'')+'pratiut/">'+T[2]+'</a>'+(two?B('yes',T[4])+B('no',T[5]):B('no',T[3])+'<button type="button" class="x" data-v="x" aria-label="'+T[6]+'">✕</button>');
+box.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var x=b.getAttribute('data-v');if(x==='x')close();else choose(x)});
+d.body.appendChild(box);place();t=setInterval(place,1000);w.addEventListener('resize',place);w.addEventListener('pagehide',close);
+if(auto&&!o){tm=setTimeout(hide,8000);w.addEventListener('scroll',sc,{passive:true})}}
+d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-hk-consent]')){e.preventDefault();close();show()}});
+function start(){if(v==='yes'||v==='no'||gpc||app())return;try{if(localStorage.getItem(S))return;localStorage.setItem(S,'1')}catch(e){}show(1)}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start()})(window,document)</script>
+<script>if(!window.hkNo){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST';document.head.appendChild(s)}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4QR4583VST');</script>
-<script src="/assets/track.js?v=a3522f84" defer></script>
+<script src="/assets/track.js?v=23aa1bf6" defer></script>
 <script>try{var mtq=new URLSearchParams(location.search).get('mt_test');if(mtq==='1')localStorage.setItem('mt_notrack','1');if(mtq==='0')localStorage.removeItem('mt_notrack');if(localStorage.getItem('mt_notrack')==='1'){window._mtq=[];window.fbq=window._fbq=function(){window._mtq.push([].slice.call(arguments))};}}catch(e){}</script><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','4627297074222937');fbq('track','PageView');</script>
 <link rel="stylesheet" href="/assets/mechira.css?v=2f06830c">
 </head>
@@ -51,7 +77,7 @@
 <section class="mc-hero" aria-labelledby="mc-h">
 <p class="mc-kicker">רגע לפני שאתם סוגרים את הדף</p>
 <h2 id="mc-h">הכלי שבונה את כל הכלים: Claude, בעברית, צעד אחר צעד</h2>
-<p class="mc-lead">את כל מה שתראו בדף הזה בניתי לבד, בלי לדעת לתכנת: אתר עם <b>480+ כלים</b> בפחות מחודש, בוטים, אפליקציות, חשבונות ברשתות וקמפיינים ממומנים. בקורס אני מראה לכם בדיוק איך, ונותן לכם במתנה גם את <b>קורס השיווק הממומן</b> שלי, עם פקודות מוכנות להעתקה.</p>
+<p class="mc-lead">את כל מה שתראו בדף הזה בניתי לבד, בלי לדעת לתכנת: אתר עם <b>510+ כלים</b> בפחות מחודש, בוטים, אפליקציות, חשבונות ברשתות וקמפיינים ממומנים. בקורס אני מראה לכם בדיוק איך, ונותן לכם במתנה גם את <b>קורס השיווק הממומן</b> שלי, עם פקודות מוכנות להעתקה.</p>
 <ul class="mc-ticks">
 <li>הקורס המלא: 29 שיעורים, כולם מוכנים, מיד במייל</li>
 <li>במתנה: שני קורסי שיווק, אורגני וממומן, ש-Claude מנהל איתכם</li>
@@ -60,6 +86,7 @@
 </ul>
 <p class="mc-chanuka" hidden style="background:#ffd60a;color:#111;border-radius:12px;padding:14px;margin:14px 0;font-size:1.1rem;line-height:1.5">🕎 <b>דמי חנוכה: קורס אחד, שניים מקבלים.</b> מי שמצטרף עד מוצ"ש 12.12 מקבל קורס נוסף במתנה, לבן משפחה או לחבר. אחרי הרכישה שולחים את הכתובת שלו אל <a href="mailto:gilad@hakelim.com" style="color:#111;text-decoration:underline">gilad@hakelim.com</a></p>
 <a class="mc-buy" data-co="147" data-name="הקורס המלא: לעבוד עם Claude" data-kurs-buy="kurs" data-kurs="mechira_hero" href="https://payhip.com/b/mXida" rel="noopener">אני רוצה את הקורס + המתנות: 147 ₪</a>
+<p class="mc-small">נתקעתם בתשלום, או מעדיפים לשלם בביט? <a data-wa="mechira-tashlum-hero" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1%20%28147%20%E2%82%AA%29%2C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9C%D7%9D%20%D7%91%D7%91%D7%99%D7%98%20%D7%90%D7%95%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D.%20%D7%AA%D7%95%D7%93%D7%94%21" rel="noopener">כתבו לי בווטסאפ ואעזור אישית</a></p>
 <p class="mc-small">מחיר מייסדים ל-30 הנרשמים הראשונים. אחר כך 247 ₪. תשלום חד-פעמי, בלי מנוי.</p>
 <p class="mc-bonus">🎁 <b>המתנות כלולות:</b> 12 הבקשות, <a href="/matana/kelim/asara/">10 הכלים</a> וערכת 30 הבקשות. בלי לדעת לתכנת, בקצב שלכם, בעברית פשוטה.</p>
 </section>
@@ -74,7 +101,7 @@
 <h2 id="mc-built">מה בניתי עם Claude מאז 7.11: פחות מחודש</h2>
 <p>לא צריך להאמין לי. הכול פתוח, ואפשר ללחוץ ולבדוק עכשיו:</p>
 <div class="mc-cards">
-<a class="mc-card" href="/kelim/" data-kurs="mechira_proof_atar"><b>480+</b><span>כלים פתוחים באתר הכלים. האתר עלה ב-7.11.2026.</span></a>
+<a class="mc-card" href="/kelim/" data-kurs="mechira_proof_atar"><b>510+</b><span>כלים פתוחים באתר הכלים. האתר עלה ב-7.11.2026.</span></a>
 <a class="mc-card" href="/kelim/botim/" data-kurs="mechira_proof_botim"><b>3 בוטים</b><span>בטלגרם, בעברית, עובדים עכשיו: תמלול, קריוקי וכלים.</span></a>
 <a class="mc-card" href="/kelim/apps/" data-kurs="mechira_proof_apps"><b>אפליקציות</b><span>לאנדרואיד: זמני שבת, ברכון, תפילין ועוד. בבדיקה, בדרך ל-Google Play.</span></a>
 <a class="mc-card" href="https://www.instagram.com/hakelim.gilad/" rel="noopener" data-kurs="mechira_proof_ig"><b>רשתות</b><span>אינסטגרם וטיקטוק של המיזם, עם רילס שנכתבו ונערכו בעזרת Claude.</span></a>
@@ -186,9 +213,9 @@
 
 <section class="mc-sec mc-obj" aria-labelledby="mc-obj-h">
 <h2 id="mc-obj-h">"כן, אבל..." – התשובות שלי</h2>
-<details open><summary>"אני לא טכני. זה לא בשבילי"</summary><p>גם אני לא. לא למדתי תכנות אף פעם. את כל 480+ הכלים באתר בניתי בשיחה בעברית: כתבתי מה אני רוצה, Claude בנה, ואני בדקתי. ככה נראית בקשה כזאת: <q>תבנה לי מחשבון BMI בעברית: מזינים גובה ומשקל, ומקבלים את התוצאה עם הסבר קצר מה היא אומרת. שיעבוד טוב בטלפון.</q> וזה <a href="/kelim/briut/bmi/" data-kurs="mechira_obj_bmi">מה שיוצא ממשפט כזה</a>, בדיוק התרגיל של שיעור 2. השיעור הראשון מתחיל מהתקנת האפליקציה, צעד אחרי צעד. מי שיודע לשלוח הודעה בווטסאפ יודע מספיק כדי להתחיל. וכל שיעור נגמר ב"אם זה לא עבד", כי ידעתי שזה יקרה.</p></details>
+<details open><summary>"אני לא טכני. זה לא בשבילי"</summary><p>גם אני לא. לא למדתי תכנות אף פעם. את כל 510+ הכלים באתר בניתי בשיחה בעברית: כתבתי מה אני רוצה, Claude בנה, ואני בדקתי. ככה נראית בקשה כזאת: <q>תבנה לי מחשבון BMI בעברית: מזינים גובה ומשקל, ומקבלים את התוצאה עם הסבר קצר מה היא אומרת. שיעבוד טוב בטלפון.</q> וזה <a href="/kelim/briut/bmi/" data-kurs="mechira_obj_bmi">מה שיוצא ממשפט כזה</a>, בדיוק התרגיל של שיעור 2. השיעור הראשון מתחיל מהתקנת האפליקציה, צעד אחרי צעד. מי שיודע לשלוח הודעה בווטסאפ יודע מספיק כדי להתחיל. וכל שיעור נגמר ב"אם זה לא עבד", כי ידעתי שזה יקרה.</p></details>
 <details><summary>"אין לי זמן"</summary><p>בגלל זה בדיוק. השיעורים קצרים, וחצי שעה בשבוע מספיקה כדי להתקדם. אבל האמת החשובה יותר: כל כלי שתבנו חוסך לכם זמן כל יום מכאן והלאה. אצלי Claude בודק כל בוקר את הקמפיינים ומכין דוח, במקום שאני אשב על זה שעה. הזמן שתשקיעו בקורס חוזר אליכם.</p></details>
-<details><summary>"יש לי כבר ChatGPT"</summary><p>ChatGPT טוב לשאלות ולטקסטים. הקורס מלמד את Claude Code: Claude שעובד אצלכם במחשב, יוצר קבצים, בונה אתר שלם, בודק אותו ומעלה אותו לאוויר. זה ההבדל בין מישהו שנותן לכם עצה לבין מישהו שעושה את העבודה. האתר עם 480+ הכלים נבנה כך, לא בהעתק-הדבק מצ'אט.</p></details>
+<details><summary>"יש לי כבר ChatGPT"</summary><p>ChatGPT טוב לשאלות ולטקסטים. הקורס מלמד את Claude Code: Claude שעובד אצלכם במחשב, יוצר קבצים, בונה אתר שלם, בודק אותו ומעלה אותו לאוויר. זה ההבדל בין מישהו שנותן לכם עצה לבין מישהו שעושה את העבודה. האתר עם 510+ הכלים נבנה כך, לא בהעתק-הדבק מצ'אט.</p></details>
 <details><summary>"ומה אם לא אסתדר?"</summary><p>שלוש רשתות ביטחון: כל שיעור מסתיים בפתרון לתקלות הנפוצות; בקבוצת הווטסאפ אני עונה בכתב על מה שנתקעתם בו; ואם בכל זאת זה לא בשבילכם, יש 14 יום להחזר מלא, בלי שאלות. לא הספקתם לבדוק? כתבו לי ואאריך לכם, באהבה.</p></details>
 <details><summary>"למה זה עולה כסף, כשכל האתר בחינם?"</summary><p>כל הכלים באתר נשארים בחינם, בלי הרשמה ובלי פרסומות. הקורס הוא החלק היחיד בתשלום, וההכנסה ממנו מחזיקה את המיזם. ולמדתי גם שמה שמקבלים בחינם נשאר בצד. תשלום קטן גורם לפתוח, לנסות ולהשתמש באמת, וזו כל המטרה שלי.</p></details>
 <details><summary>"כמה זה עולה לי חוץ מהקורס?"</summary><p>Claude Code דורש מנוי Pro ומעלה של Claude, שירות של Anthropic: נכון ל-24.11.2026, 20$ לחודש. המסלול החינמי לא כולל אותו. ובשביל זה בדיוק יש במתנה את קורס השיווק "מחזירים את המנוי": המטרה שלו שהמנוי יחזיר את עצמו. זו מטרה ושיטה, לא הבטחה.</p></details>
@@ -202,6 +229,7 @@
 <p>הקורס המלא (29 שיעורים) + בונוס "מחזירים את המנוי" + קורס השיווק הממומן המלא + סקיל הליווי החי + ערכת 30 הבקשות + קבוצת הווטסאפ + כל העדכונים לכל החיים. מחיר מייסדים ל-30 הנרשמים הראשונים.</p>
 <p class="mc-chanuka" hidden style="background:#ffd60a;color:#111;border-radius:12px;padding:14px;margin:14px 0;font-size:1.1rem;line-height:1.5">🕎 <b>דמי חנוכה: קורס אחד, שניים מקבלים.</b> מי שמצטרף עד מוצ"ש 12.12 מקבל קורס נוסף במתנה, לבן משפחה או לחבר. אחרי הרכישה שולחים את הכתובת שלו אל <a href="mailto:gilad@hakelim.com" style="color:#111;text-decoration:underline">gilad@hakelim.com</a></p>
 <a class="mc-buy" data-co="147" data-name="הקורס המלא: לעבוד עם Claude" data-kurs-buy="kurs" data-kurs="mechira_offer" href="https://payhip.com/b/mXida" rel="noopener">להירשם עכשיו: 147 ₪</a>
+<p class="mc-small">נתקעתם בתשלום, או מעדיפים לשלם בביט? <a data-wa="mechira-tashlum-offer" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A8%D7%9B%D7%95%D7%A9%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%A8%D7%A1%20%28147%20%E2%82%AA%29%2C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9C%D7%9D%20%D7%91%D7%91%D7%99%D7%98%20%D7%90%D7%95%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D.%20%D7%AA%D7%95%D7%93%D7%94%21" rel="noopener">כתבו לי בווטסאפ ואעזור אישית</a></p>
 <ul class="mc-trust">
 <li>🔒 תשלום מאובטח ב-Payhip: כרטיס אשראי או PayPal. הדף באנגלית: לוחצים Buy Now, ממלאים מייל ומשלמים.</li>
 <li>📩 מיד אחרי התשלום: הכול במייל, כולל הקישור לקבוצה.</li>
@@ -237,6 +265,7 @@
 <p class="mt-trust">מיזם חסד, בחינם, בלי פרסומות ובלי כוונת רווח</p>
 <p class="mt-priv"><a href="/kelim/pratiut/">פרטיות</a></p>
 
+<p class="no-print" style="text-align:center;font-size:.8rem;margin:1rem 0;padding:0 .75rem"><a href="/kelim/pratiut/" style="color:inherit">פרטיות</a> · <a href="/kelim/takanon/" style="color:inherit">תקנון</a> · <a href="/kelim/negishut/" style="color:inherit">הצהרת נגישות</a></p>
 </main>
 <script src="/assets/matana.js?v=09b0d03f" defer></script><script src="/assets/kurs.js?v=2ed8ae6c" defer></script>
 </body>

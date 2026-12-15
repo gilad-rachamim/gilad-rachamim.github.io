@@ -80,13 +80,65 @@
       if (typeof j.n !== 'number') return;
       cnt.textContent = '';
       if (!j.n) { cnt.textContent = 'הרשימה נפתחה עכשיו. אפשר להיות מהראשונים.'; }
-      else { cnt.appendChild(el('b', '', String(j.n))); cnt.appendChild(document.createTextNode(' כבר ברשימת הפתיחה')); }
+      else { cnt.appendChild(el('b', '', String(j.n))); cnt.appendChild(document.createTextNode(j.open ? ' כבר הצטרפו' : ' כבר הצטרפו')); }
       cnt.hidden = false;
       var cc = $('sh-cards');
       if (cc && j.cards >= 20) { cc.textContent = ''; cc.appendChild(el('b', '', String(j.cards))); cc.appendChild(document.createTextNode(' כרטיסי שידוכים כבר נבנו כאן')); cc.hidden = false; }
     }).catch(function () {});
   }
   counter();
+
+  // טקסטים שמתחלפים בפתיחה: השרת אומר אם המאגר פתוח
+  var when = document.querySelectorAll('[data-sh-when]');
+  if (when.length) api('/count').then(function (j) {
+    if (!j.open) return;
+    Array.prototype.forEach.call(when, function (n) { n.hidden = n.getAttribute('data-sh-when') !== 'open'; });
+  }).catch(function () {});
+
+  // ---------- להזמין: ווטסאפ, העתקה ומודעה לסטטוס, עם הקישור האישי ----------
+  var SHARE = 'נפתח "קשר לחיים": מאגר היכרויות לנישואין, בחינם, וכל כרטיס נבדק אישית. חשבתי עליך 💚 ';
+  function poster(done) {
+    var c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = 1080; c.height = 1920;
+    var g = x.createLinearGradient(0, 0, 1080, 1920); g.addColorStop(0, '#d6185e'); g.addColorStop(1, '#ff8a3d');
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+    x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#fff';
+    function line(t, y, size) { x.font = '800 ' + size + 'px Heebo, Arial, sans-serif'; x.fillText(t, 540, y, 980); }
+    line('מחפשים', 330, 150); line('להתחתן?', 500, 170);
+    x.fillStyle = '#ffe14d'; line('בחינם!', 760, 240);
+    x.fillStyle = '#fff'; line('קשר לחיים 💍', 1000, 120);
+    line('מאגר שידוכים לקשר רציני', 1120, 66); line('כל כרטיס נבדק אישית', 1220, 66);
+    line('בלי מנוי, בלי פרסומות', 1320, 66); line('☕ הקפה הראשון עלינו', 1420, 66);
+    x.fillStyle = '#fff'; x.fillRect(90, 1530, 900, 150);
+    x.fillStyle = '#b1104c'; x.direction = 'ltr'; line('hakelim.com/kelim/shiduchim', 1630, 58);
+    x.direction = 'rtl'; x.fillStyle = '#fff'; line('מיזם חסד, בלי כוונת רווח', 1800, 50);
+    c.toBlob(done, 'image/png');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sh-invite]'), function (box) {
+    var where = box.getAttribute('data-sh-invite'), row = el('div', 'sh-row'), note = el('p', 'sh-msg', '');
+    function url() { return window.shInvite(where); }
+    var wa = el('a', 'sh-big', 'לשלוח לחבר בווטסאפ'); wa.target = '_blank'; wa.rel = 'noopener';
+    function fill() { wa.href = 'https://wa.me/?text=' + encodeURIComponent(SHARE + url()); }
+    fill(); wa.addEventListener('click', function () { fill(); ev('share_click'); });
+    var cp = el('button', 'btn btn-line', 'להעתיק קישור'); cp.type = 'button';
+    cp.addEventListener('click', function () {
+      ev('share_click');
+      var u = url();
+      if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { note.textContent = 'הקישור הועתק ✓'; }, function () { note.textContent = u; });
+      else note.textContent = u;
+    });
+    var ad = el('button', 'btn btn-line', 'מודעה לסטטוס'); ad.type = 'button';
+    ad.addEventListener('click', function () {
+      poster(function (b) {
+        ev('share_click');
+        var f = new File([b], 'kesher-lachaim.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: SHARE + url() }).catch(function () {}); return; }
+        var a = el('a'); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+        note.textContent = 'המודעה ירדה למכשיר. מעלים לסטטוס ומוסיפים את הקישור.';
+      });
+    });
+    row.appendChild(wa); row.appendChild(cp); row.appendChild(ad); box.appendChild(row); box.appendChild(note);
+  });
 
   // ---------- הצטרפות ----------
   var form = $('sh-join'), me = $('sh-mebox');
@@ -120,21 +172,33 @@
       var bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email) ? 'email' : !d.gender ? 'gender' : !(d.age >= 18 && d.age <= 99) ? 'age' : !d.area ? 'area' : !d.agree ? 'agree' : '';
       if (bad) { say(msg, ERR[bad], true); return; }
       btn.disabled = true; say(msg, 'שומר…');
-      api('/join', d).then(function (j) {
+      join(d).then(function (j) {
         btn.disabled = false;
         if (j.error) { say(msg, ERR[j.error] || 'לא הצלחנו לשמור כרגע. נסו שוב בעוד כמה דקות.', true); return; }
         if (j.exists) { say(msg, 'המייל הזה כבר ברשימה. האזור האישי נפתח בטלפון שבו נרשמתם, או בקישור שנשלח למייל.'); loginButton(msg, d.email); return; }
-        set('sh-me', j.token); set('m30-kg', d.gender); kitMail(d.email, d.gender, j.token, j.code); used('join'); set('sh-prefill', ''); if (d.ref) ga('sh_ref_join', { src: get('sh-src') }); try { if (window.gtag) gtag('event', 'sh_join', { src: get('sh-src') }); if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'kesher_lachaim_join' }); } catch (e2) {} say(msg, ''); counter(); showMe(true); goBack(msg);
+        say(msg, ''); counter(); showMe(true); goBack(msg);
       }).catch(function () { btn.disabled = false; say(msg, 'אין חיבור לשרת כרגע. נסו שוב בעוד כמה דקות.', true); });
     });
   }
 
+  // הרשמה אחת לכל המקומות (דף הפתיחה, ובונה הכרטיס שרושם ומעלה בלחיצה אחת)
+  function join(d) {
+    return api('/join', d).then(function (j) {
+      if (j.error || j.exists) return j;
+      set('sh-me', j.token); set('m30-kg', d.gender); kitMail(d.email, d.gender, j.token, j.code); used('join'); set('sh-prefill', ''); if (d.ref) ga('sh_ref_join', { src: get('sh-src') }); try { if (window.gtag) gtag('event', 'sh_join', { src: get('sh-src') }); if (window.fbq) fbq('track', 'CompleteRegistration', { content_name: 'kesher_lachaim_join' }); } catch (e2) {}
+      return j;
+    });
+  }
+  window.shJoin = join;
+  window.shJoinErr = ERR;
+
   // מי שהגיע להירשם מתוך בונה הכרטיס חוזר לשם להעלות אותו (השהיה קצרה כדי שהמדידה והמייל יישלחו)
   function goBack(msg) {
-    if (get('sh-back') !== 'kartis') return;
+    var to = { kartis: '/kelim/shiduchim/kartis/#maagar', maagar: '/kelim/shiduchim/maagar/' }[get('sh-back')];
+    if (!to) return;
     set('sh-back', '');
-    if (msg) say(msg, 'נרשמתם! מחזירים אתכם לכרטיס…');
-    setTimeout(function () { location.href = '/kelim/shiduchim/kartis/#maagar'; }, 1500);
+    if (msg) say(msg, 'נרשמתם! מחזירים אתכם…');
+    setTimeout(function () { location.href = to; }, 1500);
   }
   function loginButton(msg, email) {
     var b = el('button', 'btn btn-line btn-sm', 'לשלוח לי קישור כניסה למייל'); b.type = 'button';

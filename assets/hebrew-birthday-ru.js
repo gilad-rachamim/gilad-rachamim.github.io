@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* Калькулятор еврейского дня рождения (/kodesh/taarich-ivri/ru/den-rozhdeniya/).
    Uses the site's hebcal bundle (window.hebcal): HDate + HebrewCalendar.getBirthdayOrAnniversary,
    which applies the usual rules for Adar in leap years and 30 Cheshvan / 30 Kislev.

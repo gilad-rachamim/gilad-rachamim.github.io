@@ -25,13 +25,39 @@
 <link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
 <link rel="expect" href="#hk-search" blocking="render">
-<link rel="stylesheet" href="/assets/site.css?v=5dec4452">
+<link rel="stylesheet" href="/assets/site.css?v=416f172f">
 <link rel="stylesheet" href="/assets/search.css?v=ac40f347">
 <script>(function(w){var a=!!w.HakelimApp;try{if(/[?&]utm_source=play_/.test(location.search))sessionStorage.setItem('hk_app','1');if(sessionStorage.getItem('hk_app'))a=true}catch(e){}if(a){w.hkApp=1;w['ga-disable-G-4QR4583VST']=true;w.fbq=function(){};var c=document.createElement('style');c.textContent='.fb-q,.fb-rate,.fb-thanks,.fb-more{display:none!important}';document.head.appendChild(c)}})(window)</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4QR4583VST');</script>
-<script src="/assets/track.js?v=a3522f84" defer></script>
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','4627297074222937');fbq('track','PageView');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="payhip.com"]');if(a&&window.fbq)fbq('track','InitiateCheckout');});</script>
+<script>(function(w,d){var M='optout',K='hk-consent',S='hk-consent-seen',v=null,box=null,t=0,tm=0;try{v=localStorage.getItem(K)}catch(e){}
+var gpc=!!navigator.globalPrivacyControl,z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+var o=M==='optin'||/^(Europe\/|Atlantic\/(Canary|Madeira|Reykjavik|Azores|Faroe)|Africa\/Ceuta|Asia\/(Nicosia|Famagusta))/.test(z);
+function off(){w.hkNo=1;w['ga-disable-G-4QR4583VST']=true}
+if(v==='no'||gpc||(o&&v!=='yes')){off();w.fbq=w._fbq=function(){}}
+function app(){return w.hkApp||d.documentElement.classList.contains('in-app')}
+function place(){if(!box)return;var h=0;[].forEach.call(d.querySelectorAll('.hk-bnav,.dock,.install-bar'),function(e){var r=e.getBoundingClientRect();if(r.height&&getComputedStyle(e).position==='fixed'&&r.top>w.innerHeight/2&&r.top<w.innerHeight)h=Math.max(h,w.innerHeight-r.top)});
+box.style.bottom='calc('+(h+8)+'px + '+(h?'0px':'env(safe-area-inset-bottom,0px)')+')'}
+function close(){if(!box)return;clearInterval(t);clearTimeout(tm);w.removeEventListener('resize',place);w.removeEventListener('scroll',sc);w.removeEventListener('pagehide',close);box.remove();box=null}
+function busy(){return box&&(box.matches(':hover')||box.contains(d.activeElement))}
+function hide(){if(busy())tm=setTimeout(hide,3000);else close()}
+function sc(){if(w.scrollY>300&&!busy())close()}
+function choose(x){v=x;try{localStorage.setItem(K,x)}catch(e){}close();
+if(x==='no'){off();if(w.fbq)w.fbq('consent','revoke')}else if(w.hkNo&&!gpc)location.reload()}
+function show(auto){if(box||app()||!d.body)return;var l=(d.documentElement.lang||'he').slice(0,2),two=o||!auto;
+var T=l==='en'?['We measure visits and ads.','May we measure visits and ads?','Privacy','Decline','Yes','No','Close','Measurement consent']:l==='fr'?['Nous mesurons les visites et la publicité.','Pouvons-nous mesurer les visites et la publicité ?','Confidentialité','Refuser','Oui','Non','Fermer','Consentement à la mesure']:l==='ru'?['Измеряем посещения и рекламу.','Можно измерять посещения и рекламу?','Подробнее','Отказ','Да','Нет','Закрыть','Согласие на измерение']:['מודדים כניסות ופרסום.','למדוד כניסות ופרסום?','פרטיות','לסרב','כן','לא','סגירה','הסכמה למדידה'];
+if(!d.getElementById('hk-cs-css')){var c=d.createElement('style');c.id='hk-cs-css';c.textContent='#hk-cs{position:fixed;left:8px;z-index:60;box-sizing:border-box;max-width:min(260px,calc(100vw - 16px));display:flex;flex-wrap:wrap;align-items:center;gap:0 .5rem;margin:0;padding:2px 8px;background:#fff;color:#333;border:1px solid #bbb;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.14);font-size:12px;line-height:1.3;text-align:start}#hk-cs a,#hk-cs button{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;margin:0;padding:0 2px;border:0;background:none;color:#0b4f8a;font:inherit;text-decoration:underline;cursor:pointer}#hk-cs button.x{color:#444;text-decoration:none;font-size:14px}@media print{#hk-cs{display:none!important}}';d.head.appendChild(c)}
+box=d.createElement('div');box.id='hk-cs';box.className='no-print';box.dir=l==='en'||l==='fr'||l==='ru'?'ltr':'rtl';box.setAttribute('role','region');box.setAttribute('aria-label',T[7]);box.setAttribute('data-nosnippet','');
+function B(v,t){return '<button type="button" data-v="'+v+'">'+t+'</button>'}
+box.innerHTML='<span>'+T[two?1:0]+'</span><a href="/kelim/'+(l==='en'||l==='fr'||l==='ru'?l+'/':'')+'pratiut/">'+T[2]+'</a>'+(two?B('yes',T[4])+B('no',T[5]):B('no',T[3])+'<button type="button" class="x" data-v="x" aria-label="'+T[6]+'">✕</button>');
+box.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var x=b.getAttribute('data-v');if(x==='x')close();else choose(x)});
+d.body.appendChild(box);place();t=setInterval(place,1000);w.addEventListener('resize',place);w.addEventListener('pagehide',close);
+if(auto&&!o){tm=setTimeout(hide,8000);w.addEventListener('scroll',sc,{passive:true})}}
+d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-hk-consent]')){e.preventDefault();close();show()}});
+function start(){if(v==='yes'||v==='no'||gpc||app())return;try{if(localStorage.getItem(S))return;localStorage.setItem(S,'1')}catch(e){}show(1)}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start()})(window,document)</script>
+<script>(function(w,d){var q=[],z=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){if(w.hkApp||w.hkNo)return;var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(e){var t=e&&e.target;if(on>1||(t&&t.closest&&t.closest('#hk-cs'))||(e&&e.type==='scroll'&&t!==d))return;on=2;q.splice(0).concat(z.splice(0)).forEach(add)}w.hkLater=function(s,slow){if(on>1||on&&!slow)add(s);else (slow?z:q).push(s)};function soon(){if(!on){on=1;q.splice(0).forEach(add)}}if(/\/todah?(\/|$)/.test(location.pathname)||(function(){var a=/[?&](gclid|gbraid|wbraid|gad_source|fbclid|utm_[a-z]+)=/.test(location.search);try{if(a)sessionStorage.setItem('hk-ad','1');else a=!!sessionStorage.getItem('hk-ad')}catch(e){}return a})()){on=2;return}E.forEach(function(n){w.addEventListener(n,go,{passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(soon,3000);setTimeout(go,10000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4QR4583VST');hkLater('https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST');</script>
+<script src="/assets/track.js?v=23aa1bf6" defer></script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];f.hkLater(v)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','4627297074222937');fbq('track','PageView');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="payhip.com"]');if(a&&window.fbq)fbq('track','InitiateCheckout');});</script>
 <script src="/assets/kishur.js?v=4ef65215" defer></script>
 <style>.town{padding:1.2rem 1.25rem;border:1px solid rgba(201,165,92,.28);border-radius:14px;margin-top:1rem}.town h2{margin:0 0 .4rem;font-size:1.45rem}.town .km{color:var(--gold);font-family:var(--serif);font-size:.98rem;display:block;margin-bottom:.5rem}.town p{color:var(--body);font-size:1.03rem;line-height:1.65}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "עמוד המוהל", "item": "https://hakelim.com/mohel/"}, {"@type": "ListItem", "position": 2, "name": "מוהל בירושלים", "item": "https://hakelim.com/mohel/yerushalaim/"}, {"@type": "ListItem", "position": 3, "name": "והסביבה", "item": "https://hakelim.com/mohel/sviva/"}]}</script>
 </head>
@@ -76,6 +102,8 @@
     </nav>
   </div>
 </header>
+<nav class="hk-lang no-print" dir="ltr" aria-label="בחירת שפה"><a href="/mohel/sviva/" lang="he" hreflang="he" data-real aria-current="page">עברית</a><a href="/mohel/en/" lang="en">English</a><a href="/mohel/fr/" lang="fr">Français</a><a href="/mohel/ru/" lang="ru">Русский</a></nav>
+<script src="/assets/lang-hint.js?v=3ae8cf0d" defer></script>
 <div id="hk-search" class="no-print"></div>
 <nav class="crumbs" aria-label="פירורי לחם"><a href="/mohel/">עמוד המוהל</a><span><a href="/mohel/yerushalaim/">מוהל בירושלים</a></span><span>והסביבה</span></nav>
 <main id="main">
@@ -173,17 +201,17 @@
     <div><b>ברית מילה</b><a href="/mohel/">עמוד המוהל</a><a href="/mohel/yerushalaim/">מוהל בירושלים</a><a href="/mohel/sviva/">ירושלים והסביבה</a><a href="/mohel/brit-mila/">ברית מילה, שלב אחרי שלב</a><a href="/mohel/sipur/">הסיפור שלי</a><a href="/mohel/kartis/">כרטיס ביקור</a></div>
     <div><b>הכנה לברית</b><a href="/mohel/hachana/kniyot/">רשימת קניות</a><a href="/mohel/hachana/moed/">מועד הברית וצהבת</a><a href="/mohel/hachana/tekes/">הכנות לטקס</a><a href="/mohel/hachana/yom/">יום הברית</a><a href="/mohel/hachana/sandak/">סנדק וכיבודים</a><a href="/mohel/hachana/mohel/">איך בוחרים מוהל</a><a href="/mohel/hachana/achrei/">טיפול אחרי הברית</a><a href="/mohel/hachana/pidyon/">פדיון הבן</a></div>
     <div><b>כלים חינם</b><a href="/mohel/moed/">מחשבון מועד הברית</a><a href="/mohel/checklist/">רשימת ההכנה</a><a href="/mohel/madrich/">המדריך להורים</a><a href="/mohel/hazmana/">הזמנה לברית</a><a href="/mohel/hazmana/brachot/">ברכות לברית</a><a href="/mohel/shirim/">שירים לברית</a><a href="/mohel/dapim/">דפי הברית להורדה</a></div>
-    <div><b>יצירת קשר</b><a href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%91%D7%A8%D7%99%D7%AA%20%D7%9E%D7%99%D7%9C%D7%94"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (ווטסאפ)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a><a href="/">גילעד רחמים אביעד</a><a href="/kelim/">הכלים של גילעד רחמים – מיזם חסד</a><a href="/mapa/">מפת האתר</a><a href="/mohel/privacy/">פרטיות</a><a href="/mohel/negishut/">הצהרת נגישות</a></div>
+    <div><b>יצירת קשר</b><a href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%91%D7%A8%D7%99%D7%AA%20%D7%9E%D7%99%D7%9C%D7%94"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (ווטסאפ)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a><a href="/">גילעד רחמים אביעד</a><a href="/kelim/">הכלים של גילעד רחמים – מיזם חסד</a><a href="/mapa/">מפת האתר</a><a href="/mohel/privacy/">פרטיות</a><a href="/kelim/takanon/">תקנון</a><a href="/mohel/negishut/">הצהרת נגישות</a></div>
   </div>
   <div class="end"><span>בס"ד · גילעד רחמים אביעד, מוהל מוסמך · ירושלים</span><span>ברית מכל הלב והנשמה</span></div>
-  <p class="copy">© 2026 גילעד רחמים אביעד · כל הזכויות שמורות. אין להעתיק, לשכפל או לפרסם תוכן, עיצוב או קוד מהאתר בלי אישור בכתב.</p>
+  <p class="copy">© 2026 גילעד רחמים אביעד · שם העסק הרשום: אביעד גילעד רחמים (המוהל גילעד רחמים) · כל הזכויות שמורות. אין להעתיק, לשכפל או לפרסם תוכן, עיצוב או קוד מהאתר בלי אישור בכתב. · <a href="/kelim/takanon/">תקנון</a></p>
 </footer>
 <nav class="dock" aria-label="פעולות מהירות">
   <a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%91%D7%A8%D7%99%D7%AA%20%D7%9E%D7%99%D7%9C%D7%94">ווטסאפ</a>
   <a class="btn btn-line" href="/mohel/madrich/">מדריך חינם</a>
 </nav>
 
-<script src="/assets/hakraa-daf.js?v=be92b1e9" defer></script>
-<script src="/assets/search.js?v=0f9dedf8" defer></script>
+<script src="/assets/hakraa-daf.js?v=d0d9063c" defer></script>
+<script src="/assets/search.js?v=810bec46" defer></script>
 </body>
 </html>

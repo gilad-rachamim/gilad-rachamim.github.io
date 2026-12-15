@@ -3,7 +3,12 @@
 (function () {
   var host = document.getElementById('ms-host'); if (!host) return;
   var OLD = 'kelim_maarechet_shaot', KEY = 'kelim_maarechet_v2';
-  var DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+  var LG = (document.documentElement.lang || 'he').slice(0, 2);
+  function tx(d) { return d[LG] !== undefined ? d[LG] : d.he; }
+  var DAYS = tx({ he: ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'],
+    en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    fr: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
+    ru: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"] });
   function blank(name) { return { name: name || '', rows: 8, fri: true, hours: false, color: '#e8f0ff', c: {} }; }
   var S = { v: 2, cur: 0, ps: [blank()], rem: { on: false, h: 7, m: 0 } };
   function load() {
@@ -17,7 +22,7 @@
   load();
   function P() { return S.ps[S.cur] || S.ps[0]; }
   function esc(v) { return String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
-  function used(how) { try { window.toolUsed && window.toolUsed('maarechet_shaot', { how: how }); } catch (e) {} }
+  function used(how) { try { window.toolUsed && window.toolUsed('maarechet_shaot' + (LG === 'he' ? '' : '_' + LG), { how: how }); } catch (e) {} }
 
   // ---------- שיעורים של יום ----------
   function lessons(p, d) {
@@ -62,9 +67,9 @@
   function drawProfiles() {
     var h = '';
     S.ps.forEach(function (p, i) {
-      h += '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.cur) + '">' + esc(p.name || ('מערכת ' + (i + 1))) + '</button>';
+      h += '<button type="button" data-i="' + i + '" aria-pressed="' + (i === S.cur) + '">' + esc(p.name || (tx({ he: 'מערכת ', en: 'Timetable ', fr: 'Emploi du temps ', ru: 'Расписание ' }) + (i + 1))) + '</button>';
     });
-    h += '<button type="button" data-add="1" class="ms-add" aria-label="הוספת ילד או כיתה">+ עוד ילד / כיתה</button>';
+    h += '<button type="button" data-add="1" class="ms-add" aria-label="' + tx({ he: 'הוספת ילד או כיתה', en: 'Add a child or class', fr: 'Ajouter un enfant ou une classe', ru: 'Добавить ребёнка или класс' }) + '">' + tx({ he: '+ עוד ילד / כיתה', en: '+ Add child / class', fr: '+ Enfant / classe', ru: '+ Ребёнок / класс' }) + '</button>';
     profEl.innerHTML = h;
   }
   profEl.addEventListener('click', function (e) {
@@ -78,20 +83,22 @@
   var delBtn = document.getElementById('ms-del');
   delBtn.addEventListener('click', function () {
     if (S.ps.length < 2) return;
-    if (!confirm('למחוק את המערכת "' + (P().name || 'ללא שם') + '"?')) return;
+    if (!confirm(tx({ he: 'למחוק את המערכת "', en: 'Delete the timetable “', fr: 'Supprimer l\'emploi du temps « ', ru: 'Удалить расписание «' }) + (P().name || tx({ he: 'ללא שם', en: 'untitled', fr: 'sans nom', ru: 'без названия' })) + tx({ he: '"?', en: '”?', fr: ' » ?', ru: '»?' }))) return;
     S.ps.splice(S.cur, 1); S.cur = 0; save(); syncControls(); drawAll();
   });
 
   function drawToday() {
     var p = P(), d = view, L = lessons(p, d), label = DAYS[d];
     var isToday = d === todayD;
-    var h = '<div class="ms-daynav"><button type="button" class="btn btn-line btn-sm" data-go="1" aria-label="היום הבא">היום הבא ›</button>' +
-      '<div class="ms-dayname"><b>' + (isToday ? 'היום · ' : '') + 'יום ' + label + '</b>' + (p.name ? '<span>' + esc(p.name) + '</span>' : '') + '</div>' +
-      '<button type="button" class="btn btn-line btn-sm" data-go="-1" aria-label="היום הקודם">‹ היום הקודם</button></div>';
+    var navNext = '<button type="button" class="btn btn-line btn-sm" data-go="1" aria-label="' + tx({ he: 'היום הבא', en: 'Next day', fr: 'Jour suivant', ru: 'Следующий день' }) + '">' + tx({ he: 'היום הבא', en: 'Next day', fr: 'Jour suivant', ru: 'Следующий' }) + ' ›</button>';
+    var navPrev = '<button type="button" class="btn btn-line btn-sm" data-go="-1" aria-label="' + tx({ he: 'היום הקודם', en: 'Previous day', fr: 'Jour précédent', ru: 'Предыдущий день' }) + '">‹ ' + tx({ he: 'היום הקודם', en: 'Previous day', fr: 'Jour précédent', ru: 'Предыдущий' }) + '</button>';
+    var h = '<div class="ms-daynav">' + (LG === 'he' ? navNext : navPrev) +
+      '<div class="ms-dayname"><b>' + (isToday ? tx({ he: 'היום · ', en: 'Today · ', fr: 'Aujourd\'hui · ', ru: 'Сегодня · ' }) : '') + tx({ he: 'יום ', en: '', fr: '', ru: '' }) + label + '</b>' + (p.name ? '<span>' + esc(p.name) + '</span>' : '') + '</div>' +
+      (LG === 'he' ? navPrev : navNext) + '</div>';
     if (d > 5 || (d === 5 && !p.fri)) {
-      h += '<p class="ms-empty">אין לימודים ביום ' + label + '. <button type="button" class="btn btn-gold btn-sm" data-go="next">להראות את היום הבא עם לימודים</button></p>';
+      h += '<p class="ms-empty">' + tx({ he: 'אין לימודים ביום ', en: 'No school on ', fr: 'Pas de cours le ', ru: 'Нет занятий: ' }) + label + '. <button type="button" class="btn btn-gold btn-sm" data-go="next">' + tx({ he: 'להראות את היום הבא עם לימודים', en: 'Show the next school day', fr: 'Afficher le prochain jour de cours', ru: 'Показать следующий учебный день' }) + '</button></p>';
     } else if (!L.length) {
-      h += '<p class="ms-empty">עוד לא כתבתם מקצועות ליום ' + label + '. <button type="button" class="btn btn-gold btn-sm" data-edit="1">למלא את המערכת</button></p>';
+      h += '<p class="ms-empty">' + tx({ he: 'עוד לא כתבתם מקצועות ליום ', en: 'No subjects entered yet for ', fr: 'Aucune matière saisie pour : ', ru: 'Предметы ещё не вписаны: ' }) + label + '. <button type="button" class="btn btn-gold btn-sm" data-edit="1">' + tx({ he: 'למלא את המערכת', en: 'Fill in the timetable', fr: 'Remplir l\'emploi du temps', ru: 'Заполнить расписание' }) + '</button></p>';
     } else {
       h += '<ol class="ms-list">';
       L.forEach(function (l) { h += '<li><span class="ms-ln">' + l.n + '</span><b>' + esc(l.t) + '</b>' + (l.h ? '<em dir="ltr">' + esc(l.h) + '</em>' : '') + '</li>'; });
@@ -109,13 +116,13 @@
   function drawTable() {
     var p = P(), days = p.fri ? DAYS.slice(0, 6) : DAYS.slice(0, 5);
     var h = '<table class="ms-tbl" style="--ms-c:' + p.color + '"><thead><tr><th style="width:34px">#</th>';
-    if (p.hours) h += '<th style="width:70px">שעה</th>';
+    if (p.hours) h += '<th style="width:70px">' + tx({ he: 'שעה', en: 'Time', fr: 'Heure', ru: 'Время' }) + '</th>';
     days.forEach(function (d) { h += '<th>' + d + '</th>'; });
     h += '</tr></thead><tbody>';
     for (var r = 0; r < p.rows; r++) {
       h += '<tr><td class="ms-n">' + (r + 1) + '</td>';
-      if (p.hours) h += '<td><input data-k="h' + r + '" value="' + esc(p.c['h' + r]) + '" aria-label="שעה, שיעור ' + (r + 1) + '" dir="ltr"></td>';
-      days.forEach(function (d, i) { h += '<td><input data-k="' + r + '_' + i + '" value="' + esc(p.c[r + '_' + i]) + '" aria-label="יום ' + d + ', שיעור ' + (r + 1) + '"></td>'; });
+      if (p.hours) h += '<td><input data-k="h' + r + '" value="' + esc(p.c['h' + r]) + '" aria-label="' + tx({ he: 'שעה, שיעור ', en: 'Time, lesson ', fr: 'Heure, cours ', ru: 'Время, урок ' }) + (r + 1) + '" dir="ltr"></td>';
+      days.forEach(function (d, i) { h += '<td><input data-k="' + r + '_' + i + '" value="' + esc(p.c[r + '_' + i]) + '" aria-label="' + tx({ he: 'יום ', en: '', fr: '', ru: '' }) + d + tx({ he: ', שיעור ', en: ', lesson ', fr: ', cours ', ru: ', урок ' }) + (r + 1) + '"></td>'; });
       h += '</tr>';
     }
     host.innerHTML = h + '</tbody></table>';
@@ -151,18 +158,18 @@
   });
   document.getElementById('ms-print').addEventListener('click', function () { used('print'); window.print(); });
   document.getElementById('ms-clear').addEventListener('click', function () {
-    if (confirm('למחוק את כל מה שכתבתם במערכת הזאת?')) { var p = P(); p.c = {}; p.name = ''; save(); syncControls(); drawAll(); }
+    if (confirm(tx({ he: 'למחוק את כל מה שכתבתם במערכת הזאת?', en: 'Delete everything you typed in this timetable?', fr: 'Effacer tout ce que vous avez saisi dans cet emploi du temps ?', ru: 'Удалить всё, что вы вписали в это расписание?' }))) { var p = P(); p.c = {}; p.name = ''; save(); syncControls(); drawAll(); }
   });
 
   // ---------- שיתוף בווטסאפ ----------
   function shareText(whole) {
-    var p = P(), t = '🗓️ ' + (p.name || 'מערכת שעות') + '\n';
+    var p = P(), t = '🗓️ ' + (p.name || tx({ he: 'מערכת שעות', en: 'School timetable', fr: 'Emploi du temps', ru: 'Расписание уроков' })) + '\n';
     var from = whole ? 0 : view, to = whole ? (p.fri ? 5 : 4) : view;
     for (var d = from; d <= to; d++) {
       var L = lessons(p, d); if (!L.length) continue;
-      t += '\nיום ' + DAYS[d] + ':\n' + L.map(function (l) { return l.n + '. ' + l.t + (l.h ? ' (' + l.h + ')' : ''); }).join('\n') + '\n';
+      t += '\n' + tx({ he: 'יום ', en: '', fr: '', ru: '' }) + DAYS[d] + ':\n' + L.map(function (l) { return l.n + '. ' + l.t + (l.h ? ' (' + l.h + ')' : ''); }).join('\n') + '\n';
     }
-    return t + '\nhttps://hakelim.com/kelim/hadpasa/maarechet-shaot/';
+    return t + '\nhttps://hakelim.com/kelim/hadpasa/' + (LG === 'he' ? '' : LG + '/') + 'maarechet-shaot/';
   }
   function wa(whole) {
     used(whole ? 'wa_week' : 'wa_day');

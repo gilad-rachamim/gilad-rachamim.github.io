@@ -61,7 +61,7 @@ H.append('''<header class="k-hero">
     ''' + btn('kod_bamachshev_hero') + '''
     <a class="btn btn-line" href="#today-h">מה אפשר כבר היום</a>
   </div>
-  <p class="muted" style="font-size:.92rem;margin:.6rem 0 0">❤ מיזם חסד של מיזם הכלים: בחינם, בלי פרסומות ובלי לאסוף מידע. מהחנות הרשמית של כרום – וכרום מעדכן את התוסף לבד.</p>
+  <p class="muted" style="font-size:.92rem;margin:.6rem 0 0">❤ מיזם חסד: בחינם, בלי פרסומות ובלי לאסוף מידע. מהחנות הרשמית של כרום – וכרום מעדכן את התוסף לבד.</p>
 </header>''')
 
 H.append('''<section class="k-sec" aria-labelledby="how-h">
