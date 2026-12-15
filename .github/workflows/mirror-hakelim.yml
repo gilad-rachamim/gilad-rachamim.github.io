@@ -11,7 +11,7 @@ permissions:
   issues: write
 concurrency:
   group: mirror-hakelim
-  cancel-in-progress: true
+  cancel-in-progress: false  # ריצה אחת מסתיימת ורק האחרונה ממתינה; רצף מיזוגים לא מבטל פריסה באמצע
 jobs:
   sync:
     runs-on: ubuntu-latest
