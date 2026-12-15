@@ -34,12 +34,13 @@ const ROWS = [
   ['עלות השחר', z => z.alotHaShachar()], ['זמן ציצית ותפילין (משיכיר)', z => z.misheyakir()], ['הנץ החמה', z => z.sunrise(), 1],
   ['סוף זמן קריאת שמע', z => z.sofZmanShma(), 0, z => z.sofZmanShmaMGA()], ['סוף זמן תפילה', z => z.sofZmanTfilla(), 0, z => z.sofZmanTfillaMGA()],
   ['חצות היום', z => z.chatzot()], ['מנחה גדולה', z => z.minchaGedola()], ['מנחה קטנה', z => z.minchaKetana()],
-  ['פלג המנחה', z => z.plagHaMincha()], ['שקיעה', z => z.sunset(), 1], ['צאת הכוכבים', z => z.tzeit(8.5)]
+  ['פלג המנחה', z => z.plagHaMincha()], ['שקיעה', z => z.sunset(), 1], ['צאת הכוכבים', z => z.tzeit(8.5)],
+  ['צאת הכוכבים לרבנו תם (72 דקות)', z => new Date(z.sunset().getTime() + 72 * 60000)]
 ];
 const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
 function table(c) {
   const z = Z(c, NOW);
-  return `<h3>יום ${DAYS[NOW.getDay()]}, ${new H.HDate(NOW).renderGematriya(true)} (${hdm(NOW)})</h3><p class="zm-st">${c[1]}, מרכז העיר</p><table class="zm-tbl">` +
+  return `<h2>יום ${DAYS[NOW.getDay()]}, ${new H.HDate(NOW).renderGematriya(true)} (${hdm(NOW)})</h2><p class="zm-st">${c[1]}, מרכז העיר</p><table class="zm-tbl">` +
     ROWS.map(r => `<tr${r[2] ? ' class="hl"' : ''}><td>${r[0]}${r[3] ? ' <small>מג״א: ' + t(r[3](z)) + '</small>' : ''}</td><td class="t">${t(r[1](z))}</td></tr>`).join('') + '</table>';
 }
 function year(c) {  // 365 הימים הבאים
@@ -50,6 +51,14 @@ function year(c) {  // 365 הימים הבאים
   const longD = out.reduce((a, b) => len(b) > len(a) ? b : a), shortD = out.reduce((a, b) => len(b) < len(a) ? b : a);
   return { riseE: by('rise', (x, y) => x < y), riseL: by('rise', (x, y) => x > y), setE: by('set', (x, y) => x < y), setL: by('set', (x, y) => x > y),
     shmaE: by('shma', (x, y) => x < y), shmaL: by('shma', (x, y) => x > y), longD, shortD, len };
+}
+function sunsets(c) {  // טבלה סטטית ל-30 הימים הבאים: תשובה ל"שעת השקיעה" גם בלי JavaScript
+  const rows = [];
+  for (let i = 0; i < 30; i++) {
+    const d = new Date(NOW); d.setDate(d.getDate() + i); const z = Z(c, d);
+    rows.push(`<tr><td>יום ${DAYS[d.getDay()]}, ${hdm(d)}</td><td class="t">${t(z.sunset())}</td><td class="t">${t(z.tzeit(8.5))}</td></tr>`);
+  }
+  return '<table class="zm-tbl"><tr><th scope="col">תאריך</th><th scope="col">שקיעה</th><th scope="col">צאת הכוכבים</th></tr>' + rows.join('') + '</table>';
 }
 function dur(m) { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h + ' שעות' + (r ? ' ו-' + r + ' דקות' : ''); }
 function secTxt(n) {  // "37 שניות מוקדם יותר" / "3 דקות ו-12 שניות מאוחר יותר"
@@ -146,8 +155,8 @@ CITIES.forEach(function (c, ci) {
   ];
   const meta = {
     site: 'kodesh', tool: 'zmanim_ir',
-    title: `זמני היום ${loc}: הנץ, סוף זמן קריאת שמע, שקיעה וצאת הכוכבים | כלי קודש`,
-    description: `זמני היום ${loc} להיום ולכל תאריך: עלות השחר, הנץ החמה, סוף זמן קריאת שמע ותפילה (גר״א ומג״א), חצות, מנחה, פלג המנחה, שקיעה וצאת הכוכבים. גם לפי המיקום המדויק שלכם בעיר, עם שקיעה בשניות. בחינם.`,
+    title: `שעת השקיעה היום ${loc} וזמני היום: הנץ וצאת הכוכבים | כלי קודש`,
+    description: `שעת השקיעה היום ${loc} וכל זמני היום: הנץ החמה, סוף זמן קריאת שמע ותפילה, חצות, מנחה, פלג המנחה וצאת הכוכבים. להיום ולכל תאריך, גם לפי המיקום המדויק שלכם. בחינם.`,
     og_title: `זמני היום ${loc}`,
     priority: '0.6',
     crumbs: [['זמני היום', HOME], [c[1], null]],
@@ -158,10 +167,15 @@ CITIES.forEach(function (c, ci) {
     .replace('<label for="zm-place">או לבחור עיר</label>', '<label for="zm-place">עיר</label>');
   if (tool.indexOf('data-city=') < 0 || tool.indexOf('zm-tbl') < 0) throw new Error('הטופס בדף הראשי השתנה – לעדכן את zmanim_pages.js');
   const body = `<header class="k-hero">
-  <h1>זמני היום ${loc}</h1>
+  <h1>זמני היום ${loc}: שעת השקיעה היום, הנץ וצאת הכוכבים</h1>
   <p class="sub">הנץ החמה, סוף זמן קריאת שמע, מנחה, שקיעה וצאת הכוכבים ${loc}, להיום ולכל תאריך. לפי מרכז העיר, או לפי המקום המדויק שלכם.</p>
 </header>
 ${tool}
+<section class="k-sec" aria-labelledby="zm-sun-h">
+  <h2 id="zm-sun-h">שעת השקיעה ${loc}: 30 הימים הקרובים</h2>
+  <p class="lead2">${[`השקיעה וצאת הכוכבים במרכז ${c[1]}, יום אחר יום מ-${date}.`, `לוח קצר לתכנון קדימה: מתי שוקעת השמש ${loc} בכל אחד מהימים הבאים.`, `${c[1]}, חודש קדימה: שקיעה וצאת הכוכבים לפי תאריך.`][v(2)]} לשבת: <a href="${SHABAT}">זמני כניסת שבת וצאת שבת בכל הארץ</a>.</p>
+  ${sunsets(c)}
+</section>
 <section class="k-sec" aria-labelledby="zm-other-h">
   <h2 id="zm-other-h">זמני היום בערים נוספות</h2>
   ${chips(c[0])}

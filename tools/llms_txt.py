@@ -1,0 +1,25 @@
+"""/llms.txt: מי אנחנו, התחומים והכלים המובילים, לחיפוש בבינה מלאכותית. נקרא מסוף build.py."""
+import json
+import re
+
+TOP = 40
+
+
+def write(root, base, topics, items, count):
+    pop_file = root / "src" / "pop.json"
+    pop = json.loads(pop_file.read_text(encoding="utf-8")) if pop_file.exists() else {}
+    tools = [x for x in items if x["ty"] == "tool" and x["l"] == "he" and not x["sf"] and x["u"] != "/kelim/katalog/"]
+    tools.sort(key=lambda x: (-pop.get(x["u"], 0), x["u"]))
+    out = ["# מיזם הכלים של גילעד רחמים (hakelim.com)", "",
+           f"> יותר מ-{count // 10 * 10} כלים דיגיטליים בעברית: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
+           "", f"על המיזם, מי בונה אותו ואיך נבדקים הכלים: {base}/kelim/al-hamizam/", "", "## תחומים", ""]
+    out += [f"- {t['n']}" for t in topics if t.get("show", True)]
+    out += ["", f"קטלוג כל הכלים: {base}/kelim/katalog/", f"מפת האתר: {base}/sitemap.xml", "", "## הכלים המובילים", ""]
+    for x in tools[:TOP]:
+        desc = x["d"].strip()
+        # התיאור בקטלוג חתוך באורך קבוע: חוזרים לסוף המשפט האחרון
+        if not desc.endswith("."):
+            desc = re.sub(r"[.!?][^.!?]*$", ".", desc) if re.search(r"[.!?] ", desc) else desc.rsplit(" ", 1)[0]
+        out.append(f"- [{x['n']}]({base}{x['u']}): {desc}")
+    (root / "llms.txt").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+    print("llms.txt:", min(TOP, len(tools)), "tools")

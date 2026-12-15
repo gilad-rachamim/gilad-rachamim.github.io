@@ -11,15 +11,22 @@
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="גילעד רחמים המוהל">
 <meta property="og:title" content="{{og_title}}">
-<meta property="og:description" content="{{description}}">
+<meta property="og:description" content="{{og_description}}">
 <meta property="og:image" content="{{base}}/assets/{{og_image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{og_title}}">
 <meta property="og:url" content="{{url}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#16130f">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="expect" href="#hk-search" blocking="render">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/search.css">
 {{head}}
 </head>
 <body class="{{body_class}}">
@@ -27,7 +34,7 @@
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="topbar">
   <div class="in">
-    <a class="brand" href="/mohel/"><img src="/mohel/gilad.jpg" alt="" width="600" height="600"><b>גילעד רחמים המוהל</b></a>
+    <a class="brand" href="/mohel/" aria-label="גילעד רחמים המוהל"><img src="/mohel/gilad.jpg" alt="" width="600" height="600"><b>גילעד רחמים המוהל</b></a>
     <nav class="topnav" aria-label="ניווט ראשי">
       <a href="/mohel/yerushalaim/"{{cur:yerushalaim}}>מוהל בירושלים</a>
       <a href="/mohel/sipur/"{{cur:sipur}}>הסיפור</a>
@@ -39,6 +46,8 @@
     </nav>
   </div>
 </header>
+{{langs}}
+<div id="hk-search" class="no-print"></div>
 {{crumbs}}
 <main id="main">
 {{content}}
@@ -49,15 +58,17 @@
     <div><b>ברית מילה</b><a href="/mohel/">עמוד המוהל</a><a href="/mohel/yerushalaim/">מוהל בירושלים</a><a href="/mohel/sviva/">ירושלים והסביבה</a><a href="/mohel/brit-mila/">ברית מילה, שלב אחרי שלב</a><a href="/mohel/sipur/">הסיפור שלי</a><a href="/mohel/kartis/">כרטיס ביקור</a></div>
     <div><b>הכנה לברית</b><a href="/mohel/hachana/kniyot/">רשימת קניות</a><a href="/mohel/hachana/moed/">מועד הברית וצהבת</a><a href="/mohel/hachana/tekes/">הכנות לטקס</a><a href="/mohel/hachana/yom/">יום הברית</a><a href="/mohel/hachana/sandak/">סנדק וכיבודים</a><a href="/mohel/hachana/mohel/">איך בוחרים מוהל</a><a href="/mohel/hachana/achrei/">טיפול אחרי הברית</a><a href="/mohel/hachana/pidyon/">פדיון הבן</a></div>
     <div><b>כלים חינם</b><a href="/mohel/moed/">מחשבון מועד הברית</a><a href="/mohel/checklist/">רשימת ההכנה</a><a href="/mohel/madrich/">המדריך להורים</a><a href="/mohel/hazmana/">הזמנה לברית</a><a href="/mohel/hazmana/brachot/">ברכות לברית</a><a href="/mohel/shirim/">שירים לברית</a><a href="/mohel/dapim/">דפי הברית להורדה</a></div>
-    <div><b>יצירת קשר</b><a href="{{wa}}"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (ווטסאפ)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a><a href="/">גילעד רחמים אביעד</a><a href="/kelim/">הכלים של גילעד רחמים – מיזם חסד</a><a href="/mapa/">מפת האתר</a><a href="/mohel/privacy/">פרטיות</a><a href="/mohel/negishut/">הצהרת נגישות</a></div>
+    <div><b>יצירת קשר</b><a href="{{wa}}"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (ווטסאפ)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a><a href="/">גילעד רחמים אביעד</a><a href="/kelim/">הכלים של גילעד רחמים – מיזם חסד</a><a href="/mapa/">מפת האתר</a><a href="/mohel/privacy/">פרטיות</a><a href="/kelim/takanon/">תקנון</a><a href="/mohel/negishut/">הצהרת נגישות</a></div>
   </div>
   <div class="end"><span>בס"ד · גילעד רחמים אביעד, מוהל מוסמך · ירושלים</span><span>ברית מכל הלב והנשמה</span></div>
-  <p class="copy">© 2026 גילעד רחמים אביעד · כל הזכויות שמורות. אין להעתיק, לשכפל או לפרסם תוכן, עיצוב או קוד מהאתר בלי אישור בכתב.</p>
+  <p class="copy">© 2026 גילעד רחמים אביעד · שם העסק הרשום: אביעד גילעד רחמים (המוהל גילעד רחמים) · כל הזכויות שמורות. אין להעתיק, לשכפל או לפרסם תוכן, עיצוב או קוד מהאתר בלי אישור בכתב. · <a href="/kelim/takanon/">תקנון</a></p>
 </footer>
 <nav class="dock" aria-label="פעולות מהירות">
   <a class="btn btn-gold" href="{{wa}}">ווטסאפ</a>
   <a class="btn btn-line" href="{{dock_href}}">{{dock_label}}</a>
 </nav>
 {{foot}}
+<script src="/assets/hakraa-daf.js" defer></script>
+<script src="/assets/search.js" defer></script>
 </body>
 </html>

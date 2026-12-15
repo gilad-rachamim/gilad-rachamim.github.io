@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "esek",
+ "nav": "animatzia",
+ "tool": "esek_animatzia",
+ "title": "סרטון תדמית בחינם: יצירת סרטון אנימציה אונליין | כלים לעסק",
+ "description": "סרטון תדמית בחינם ויצירת סרטון אנימציה בעברית: בוחרים קטגוריה ומסר, בוחרים סגנון, ומורידים סרטון קצר לסטטוס, לרילס או ליוטיוב. בלי הרשמה ובלי סימן מים.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mizam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך יוצרים סרטון אנימציה בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בוחרים קטגוריה ומסר, בוחרים סגנון וצבעים, ולוחצים ליצור. הסרטון יורד לטלפון או למחשב, בלי הרשמה ובלי תשלום.\"}}, {\"@type\": \"Question\", \"name\": \"יש סימן מים על הסרטון?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. אין סימן מים, אין לוגו שלנו ואין הגבלה על מספר הסרטונים.\"}}, {\"@type\": \"Question\", \"name\": \"כמה זמן לוקח להכין סרטון?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"הסרטון באורך עשר שניות, וההקלטה שלו לוקחת בערך אותו זמן. כל התהליך, כולל כתיבת המסר, לוקח דקה או שתיים.\"}}, {\"@type\": \"Question\", \"name\": \"איזה קובץ מקבלים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ברוב המכשירים MP4 שמתאים לווטסאפ, לאינסטגרם וליוטיוב. בדפדפנים מסוימים מתקבל WEBM.\"}}, {\"@type\": \"Question\", \"name\": \"צריך להתקין תוכנה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הכול רץ בדפדפן של הטלפון או המחשב.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לכתוב מסר משלי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. המסרים המוכנים הם רק התחלה. אפשר לשנות את הכותרת, את המסר, את כפתור הסיום, את השם ואת הטלפון.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להשתמש בסרטון לפרסום ממומן?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. הסרטון שלכם, והמוזיקה נוצרת בדף ואין עליה זכויות של אחרים.\"}}]}</script>",
+ "og_title": "סרטון תדמית ואנימציה בחינם, בדקה",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "סרטון אנימציה",
+   null
+  ]
+ ],
+ "foot": "<script src=\"/assets/kcard.js\" defer></script><script src=\"/assets/mizam-core.js\" defer></script><script src=\"/assets/mizam-anim.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>סרטון תדמית בחינם: יצירת סרטון אנימציה</h1>
+  <p class="sub">בוחרים מה רוצים להגיד, ומקבלים סרטון מונפש של 10 שניות להורדה. בעברית, בטלפון, בלי הרשמה.</p>
+</header>
+<div class="tool">
+<form class="k-form lead-form" onsubmit="return false">
+<span class="mz-label" id="an-cats-l">1. על מה הסרטון?</span><div class="mz-picks" id="an-cats" role="group" aria-labelledby="an-cats-l"></div>
+<span class="mz-label" id="an-msgs-l">2. בוחרים מסר מוכן (ואפשר לשנות)</span><div class="mz-picks" id="an-msgs" role="group" aria-labelledby="an-msgs-l"></div>
+<div class="field"><label for="an-head">כותרת פתיחה</label><input id="an-head" type="text" maxlength="30" placeholder="" value=""></div>
+<div class="field"><label for="an-msg">המסר</label><textarea id="an-msg" rows="3" maxlength="120"></textarea></div>
+<div class="es-row"><div class="field"><label for="an-cta">כפתור בסוף</label><input id="an-cta" type="text" maxlength="28" placeholder="" value=""></div></div>
+<div class="es-row"><div class="field"><label for="an-name">שם המיזם או העסק</label><input id="an-name" type="text" maxlength="40" placeholder="מיזם הבית הפתוח" value=""></div><div class="field"><label for="an-contact">טלפון או אתר</label><input id="an-contact" type="text" maxlength="50" placeholder="050-0000000" value=""></div></div>
+<div class="field"><label for="an-size">צורה</label><select id="an-size"><option value="story">לגובה 9:16 (סטטוס, רילס, טיקטוק, שורטס)</option><option value="feed">4:5 (פיד באינסטגרם ובפייסבוק)</option><option value="square">ריבוע 1:1</option><option value="wide">לרוחב 16:9 (יוטיוב, מסך באירוע)</option></select></div>
+</form>
+<canvas id="an-canvas" class="mz-canvas" width="720" height="1280" role="img" aria-label="תצוגה מקדימה של האנימציה"></canvas>
+<p><button type="button" class="btn btn-line btn-sm" id="an-again">▶ לנגן מההתחלה</button> <label class="check"><input type="checkbox" id="an-music" checked> <span>עם מוזיקה</span></label></p>
+<span class="mz-label" id="an-styles-l">3. סגנון אנימציה</span><div class="mz-picks" id="an-styles" role="group" aria-labelledby="an-styles-l"></div>
+<span class="mz-label" id="an-pals-l">צבעים</span><div class="mz-picks" id="an-pals" role="group" aria-labelledby="an-pals-l"></div>
+<span class="mz-label" id="an-icons-l">סמל</span><div class="mz-picks" id="an-icons" role="group" aria-labelledby="an-icons-l"></div><div class="field"><label for="an-logo">יש לכם לוגו? מעלים אותו (נשאר אצלכם)</label><input id="an-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="an-logo-x" hidden>להסיר את הלוגו</button></div><div class="field"><label for="an-logo">יש לכם לוגו? מעלים אותו (נשאר אצלכם)</label><input id="an-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="an-logo-x" hidden>להסיר את הלוגו</button></div>
+<button type="button" class="btn btn-gold mz-big" id="an-make">🎬 ליצור את הסרטון להורדה</button>
+<p class="mz-status" id="an-status" role="status"></p>
+<div id="an-done" hidden><video id="an-video" class="mz-video" controls playsinline></video>
+<div class="share-row"><button type="button" class="btn btn-gold btn-sm" id="an-share"><svg class="ic"><use href="#wa"/></svg> לשתף</button> <button type="button" class="btn btn-line btn-sm" id="an-dl">להוריד את הסרטון</button></div></div>
+<p><button type="button" class="btn btn-line btn-sm" id="an-png">להוריד גם כתמונה</button></p>
+<p class="mz-label">אותו שם ואותם צבעים, ממשיכים בלחיצה:</p><div class="mz-next"><a class="btn btn-line" href="/esek/status/">📱 סטטוס לפרסום</a><a class="btn btn-line" href="/esek/logo/">✒️ לוגו</a><a class="btn btn-line" href="/esek/tmunat-profil/">🙂 תמונת פרופיל</a><a class="btn btn-line" href="/esek/prospekt/">📄 פרוספקט</a></div>
+<p class="disclaimer">הסרטון נוצר אצלכם בטלפון. שום טקסט ושום קובץ לא נשלחים לשרת.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">יצירת סרטון אנימציה למיזם ולעסק</h2>
+<h3>איך יוצרים סרטון אנימציה בחינם בשלושה צעדים</h3>
+<p>יצירת סרטון אנימציה לא דורשת תוכנה, קורס או מעצב. בוחרים על מה הסרטון, בוחרים אחד המסרים המוכנים או כותבים מסר משלכם, ובוחרים סגנון וצבעים. התצוגה המקדימה זזה מיד, כך שרואים בדיוק מה יתקבל. לחיצה אחת על "ליצור את הסרטון" ואחרי כעשר שניות יש קובץ וידאו להורדה או לשיתוף.</p>
+<h3>אילו סגנונות אנימציה יש</h3>
+<ul><li><b>קרני אור</b> – רקע מסתובב וכותרת שקופצת. מתאים להשקה של מיזם או עסק חדש.</li><li><b>קונפטי</b> – חגיגה שלמה על המסך. לאירוע, הזמנה או יום הולדת של העסק.</li><li><b>לבבות</b> – רך וחם, לחסד, תרומה והתנדבות.</li><li><b>אותיות עולות</b> – אותיות בעברית שעולות מלמטה. לשיעור, ללימוד משותף ולקריאה לציבור.</li><li><b>פיצוץ מבצע</b> – טבעות וברקים, כשרוצים שיעצרו לגלול.</li><li><b>שמי כוכבים</b> – רגוע וחגיגי, לברכה ולחג.</li></ul>
+<h3>סרטון תדמית קצר: מה כותבים בו</h3>
+<p>סרטון תדמית לרשתות צריך להיות קצר. הסרטון כאן בנוי משלושה חלקים, כמו שעושים בסרטוני פרסום: שלוש שניות של פתיחה עם מילה גדולה שעוצרת את העין, ארבע שניות של המסר עצמו בשורות קצרות, ושלוש שניות של שם, כפתור קריאה לפעולה ופרטי קשר.</p>
+<p>בפתיחה כותבים שתיים או שלוש מילים בלבד. במסר כותבים תועלת אחת ברורה: מה הצופה מרוויח. בסוף כותבים פעולה אחת: להתקשר, להצטרף, להזמין או להיכנס לאתר. מסר אחד בסרטון עובד טוב יותר משלושה.</p>
+<h3>דוגמאות למסרים שעובדים</h3>
+<ul><li>למיזם חסד: "אפשר לעזור?" ואחריו "מחפשים מתנדבים לשעה אחת בשבוע", ובסוף "שלחו הודעה".</li><li>לעסק: "מבצע!" ואחריו "1+1 על הכול רק עד יום חמישי", ובסוף מספר להזמנות.</li><li>לשיעור תורה: "בואו ללמוד" ואחריו יום, שעה ומקום.</li><li>לאירוע: "שמרו את התאריך" ואחריו מה חוגגים ומתי.</li></ul>
+<h3>סרטון לקבוצת ווטסאפ ולבעלי עסקים</h3>
+<p>מנהלים קבוצה? בקטגוריה "קבוצת ווטסאפ" יש ברוכים הבאים, תזכורת לאסיפה וכללי הקבוצה. סרטון קצר נקרא יותר מהודעה ארוכה. בעלי עסקים ימצאו מסרים לשירות, לשעות פתיחה ולמבצע, ואפשר להעלות את הלוגו של העסק והוא יופיע בסרטון.</p>
+<h3>לאן להעלות את הסרטון</h3>
+<p>לסטטוס בווטסאפ, לרילס, לטיקטוק ולשורטס בוחרים צורה לגובה. לפיד של אינסטגרם ופייסבוק מתאים 4:5. למסך באירוע, למצגת או ליוטיוב בוחרים לרוחב. אפשר להכין את אותו סרטון בכל הצורות: משנים רק את הבחירה ויוצרים שוב, בלי להקליד מחדש.</p>
+<h3>פרטיות, איכות וטיפים</h3>
+<p>הסרטון מצויר ומוקלט בתוך הדפדפן שלכם, ולכן שום דבר לא עולה לשרת. כדאי להשאיר את המסך פתוח בזמן ההכנה. ברוב הטלפונים והמחשבים מתקבל קובץ MP4, ובדפדפנים מסוימים WEBM. כדי לקבל MP4 פותחים בכרום או בספארי מעודכן.</p>
+<p>המוזיקה נוצרת בדף עצמו ואינה שיר מוכר, כך שאין בעיה של זכויות יוצרים.</p>
+<h3>משלימים את המראה של המיזם</h3>
+<p>אחרי הסרטון כדאי שהכול ייראה אותו דבר: <a class="gold" href="/esek/logo/">עיצוב לוגו בחינם</a>, <a class="gold" href="/esek/tmunat-profil/">תמונת פרופיל לוואטסאפ</a> ו<a class="gold" href="/esek/prospekt/">פרוספקט לעסק</a> שומרים את השם והצבעים שבחרתם. יש גם <a class="gold" href="/kelim/tochen/matzeget/">מצגת מתמונות לאירוע</a>, <a class="gold" href="/kelim/tochen/chaye/">הנפשת תמונה</a> ו<a class="gold" href="/esek/mivtza/">מודעת מבצע</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">שאלות ותשובות</h2>
+<details><summary>איך יוצרים סרטון אנימציה בחינם?</summary><p>בוחרים קטגוריה ומסר, בוחרים סגנון וצבעים, ולוחצים ליצור. הסרטון יורד לטלפון או למחשב, בלי הרשמה ובלי תשלום.</p></details>
+<details><summary>יש סימן מים על הסרטון?</summary><p>לא. אין סימן מים, אין לוגו שלנו ואין הגבלה על מספר הסרטונים.</p></details>
+<details><summary>כמה זמן לוקח להכין סרטון?</summary><p>הסרטון באורך עשר שניות, וההקלטה שלו לוקחת בערך אותו זמן. כל התהליך, כולל כתיבת המסר, לוקח דקה או שתיים.</p></details>
+<details><summary>איזה קובץ מקבלים?</summary><p>ברוב המכשירים MP4 שמתאים לווטסאפ, לאינסטגרם וליוטיוב. בדפדפנים מסוימים מתקבל WEBM.</p></details>
+<details><summary>צריך להתקין תוכנה?</summary><p>לא. הכול רץ בדפדפן של הטלפון או המחשב.</p></details>
+<details><summary>אפשר לכתוב מסר משלי?</summary><p>כן. המסרים המוכנים הם רק התחלה. אפשר לשנות את הכותרת, את המסר, את כפתור הסיום, את השם ואת הטלפון.</p></details>
+<details><summary>אפשר להשתמש בסרטון לפרסום ממומן?</summary><p>כן. הסרטון שלכם, והמוזיקה נוצרת בדף ואין עליה זכויות של אחרים.</p></details>
+</section>
+<!--/seo-txt-->

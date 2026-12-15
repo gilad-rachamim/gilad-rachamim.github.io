@@ -7,7 +7,7 @@
 .ns-range{width:100%;accent-color:var(--gold);margin:.4rem 0;direction:ltr}
 .ns-dots{display:flex;gap:.7rem;justify-content:center;margin:1rem 0;direction:ltr}
 .ns-dots i{width:1.5rem;height:1.5rem;border-radius:50%;border:2px solid var(--line);background:transparent;transition:background .05s}
-.ns-dots i.on{background:var(--gold);border-color:var(--gold)}.ns-dots i.on.first{background:#7fe0c4;border-color:#7fe0c4}
+.ns-dots i.on{background:var(--cta);border-color:var(--gold)}.ns-dots i.on.first{background:#7fe0c4;border-color:#7fe0c4}
 .ns-chips{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.6rem 0}
 .ns-chips button{padding:.5rem .85rem;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--body);font:inherit;cursor:pointer;min-height:2.6rem}
 .ns-chips button[aria-pressed=true]{border-color:var(--gold);color:var(--gold-hi);font-weight:700}

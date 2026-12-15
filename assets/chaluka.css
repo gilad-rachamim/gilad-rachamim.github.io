@@ -1,0 +1,146 @@
+/* חלוקת לימוד משותפת – רקע רווי, אותיות ענק */
+body.ch{margin:0;background:#0f1f8f;color:#fff;font-family:Assistant,Arial,sans-serif;font-size:1.06rem;line-height:1.6;direction:rtl}
+@font-face{font-family:Assistant;src:url(/assets/fonts/Assistant-wght.woff) format("woff");font-weight:200 800;font-display:swap}
+.ch *{box-sizing:border-box}
+.ch a{color:#ffe14d}
+.ch-brand{display:block;text-align:center;padding:10px;font-weight:800;text-decoration:none}
+.ch main{max-width:40rem;margin:0 auto;padding:0 14px 40px}
+.ch h1{font-size:clamp(2rem,8.5vw,3rem);line-height:1.15;margin:.3em 0 .2em;text-align:center;color:#ffe14d;overflow-wrap:anywhere}
+.ch h2{font-size:1.5rem;margin:1.6em 0 .5em;line-height:1.25}
+.ch h3{font-size:1.15rem;margin:1.2em 0 .3em}
+.ch-sub{text-align:center;font-size:1.25rem;margin:.2em 0;overflow-wrap:anywhere}
+.ch-by,.ch-stats,.ch-clock{text-align:center;margin:.2em 0;color:#dbe1ff}
+.ch-count{text-align:center;margin:.3em 0}
+.ch-count b{display:block;font-size:6rem;line-height:1;font-weight:800}
+.ch-count span{font-size:1.2rem}
+.ch-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.ch-bar i{display:block;height:100%;background:#3ddc84}
+.ch-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.5rem 1.2rem;border-radius:14px;border:2px solid transparent;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;background:#ffe14d;color:#111a55}
+.ch a.ch-btn{color:#111a55}
+.ch-btn.big{width:100%;font-size:1.5rem;min-height:64px}
+.ch-btn.go,.ch a.ch-btn.go{background:#3ddc84;color:#062b16}
+.ch-btn.line,.ch a.ch-btn.line{background:transparent;border-color:#fff;color:#fff}
+.ch-x{background:none;border:0;color:#dbe1ff;text-decoration:underline;font:inherit;font-size:.95rem;min-height:44px;cursor:pointer}
+.ch-set,.ch-item,.ch-card{background:rgba(255,255,255,.1);border-radius:16px;padding:12px;margin:12px 0}
+.ch-set p{margin:.4em 0;text-align:center}
+.ch-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ch-item b{flex:1 1 100%;font-size:1.25rem}
+.ch-ok{color:#3ddc84;font-weight:800}
+.ch summary{cursor:pointer;text-align:center;min-height:44px;padding-top:8px}
+.ch-grid{display:flex;flex-wrap:wrap;gap:6px;max-height:60vh;overflow:auto;padding:6px 0}
+.ch-grid strong{flex:1 1 100%;margin-top:8px}
+.ch-c{width:46px;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;cursor:pointer}
+.ch-c.s1{background:#ffe14d;color:#111a55}
+.ch-c.s2{background:#3ddc84;color:#062b16}
+.ch-grp{margin:12px 0;border:2px solid rgba(255,255,255,.45);border-radius:16px;padding:4px 10px}
+.ch .ch-grp>summary{font-weight:800;font-size:1.3rem;color:#ffe14d;min-height:52px;padding-top:12px}
+.ch-bk{flex:1 1 calc(50% - 6px);min-height:52px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;font-weight:700;line-height:1.25;padding:4px;cursor:pointer}
+.ch-bk small{display:block;font-weight:400;font-size:.8rem}
+.ch-bk.s1{background:#ffe14d;color:#111a55}
+.ch-bk.s2{background:#3ddc84;color:#062b16}
+.ch-back{flex:1 1 100%;text-align:right}
+.ch-checks details{border-bottom:1px solid rgba(255,255,255,.25)}
+.ch .ch-checks summary{text-align:right;font-weight:800}
+.ch-field{display:block;margin:10px 0;font-weight:700}
+.ch-field input{display:block;width:100%;min-height:48px;margin-top:4px;padding:.4rem .8rem;border-radius:12px;border:0;font:inherit;font-weight:400;background:#fff;color:#111}
+.ch-checks{border:0;padding:0;margin:10px 0}
+.ch-checks legend{font-weight:700}
+.ch-checks label{display:flex;gap:10px;align-items:center;min-height:44px}
+.ch-checks input{width:22px;height:22px}
+.ch-share{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ch-share h2,.ch-share p{flex:1 1 100%;margin-bottom:0}
+.ch-msg,.ch-urgent{background:#ff5a36;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700}
+.ch-msg a{color:#fff}
+.ch-own,.ch-fine,.ch-load{text-align:center}
+.ch-fine{font-size:.9rem;color:#dbe1ff}
+.ch-rep{font-size:.95rem;color:#dbe1ff}
+.ch details.ch-q{background:rgba(255,255,255,.08);border-radius:12px;padding:4px 12px;margin:8px 0}
+.ch details.ch-q summary{text-align:right;font-weight:700}
+.ch [hidden]{display:none!important}
+.ch-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.ch-table th,.ch-table td{border:1px solid rgba(255,255,255,.35);padding:6px 8px;text-align:right;vertical-align:top}
+@media print{body.ch{background:#fff;color:#000;font-size:11pt}.ch h1,.ch h2,.ch a{color:#000}.ch-table th,.ch-table td{border-color:#000}.ch main>div>*:not(.ch-table),.ch-brand,.ch-fine{display:none}}
+.ch-joint{text-align:center;font-size:1.15rem;font-weight:700;margin:.6em 0 0}
+.ch-full{background:#3ddc84;color:#062b16;border-radius:12px;padding:8px 12px;text-align:center;font-weight:800}
+
+.ch-act{margin:18px 0;padding:14px;border:2px solid #ffe14d;border-radius:16px;background:rgba(255,255,255,.08)}
+.ch-act summary{cursor:pointer;font-weight:800;font-size:1.2rem}
+.ch-pts{font-size:1.15rem}
+.ch-pts b{font-size:2rem}
+.ch-rules{padding-inline-start:20px;line-height:1.6}
+.ch-top{padding-inline-start:24px}
+.ch-top li{margin:6px 0}
+.ch-top li span{margin-inline-end:10px}
+.ch-top li.me{font-weight:800}
+
+.ch-go{text-align:center;margin:18px 0}
+.ch-btn.huge{width:100%;min-height:76px;font-size:1.5rem;border-radius:20px;box-shadow:0 8px 0 #b89b00;margin-bottom:8px}
+.ch-btn.huge:active{transform:translateY(4px);box-shadow:0 4px 0 #b89b00}
+.ch-win{text-align:center;margin:18px 0;padding:16px;border-radius:20px;background:#fff;color:#111a55}
+.ch-win h2{color:#111a55;margin:0;font-size:2rem}
+.ch-win .ch-btn{margin:5px}
+.ch .ch-win .ch-btn.line,.ch-win .ch-btn.line{color:#111a55;border-color:#111a55}
+.ch-win .ch-x{color:#111a55;display:block;margin:4px auto}
+.ch-goal{margin:12px 0}
+.ch-goal p{margin:0 0 6px}
+.ch-goal b{font-size:1.5rem;color:#ffe14d}
+.ch-pulse{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0}
+.ch-pulse i{width:10px;height:10px;border-radius:50%;background:#3ddc84}
+.ch-fx{position:fixed;inset:0;pointer-events:none;z-index:99}
+@media (prefers-reduced-motion:no-preference){.ch-pulse i{animation:chp 1.4s infinite}.ch-win{animation:chw .35s ease-out}}
+@keyframes chp{50%{opacity:.25}}
+@keyframes chw{from{transform:scale(.85);opacity:0}}
+
+/* צו השעה: אדום וצועק */
+body.ch.tz{background:#7d0000}
+.ch.tz .ch-brand{background:#3a0000}
+.tz-hero{max-width:40rem;margin:0 auto;padding:0 8px}
+.tz-hero canvas{display:block;width:100%;height:auto;border-radius:18px;border:4px solid #ffe14d;box-sizing:border-box}
+.tz-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 0}
+.tz-ctl button{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.tz-made{text-align:center;font-size:.9rem;color:#ffe3e3;margin:6px 0}
+.ch.tz .ch-by,.ch.tz .ch-stats,.ch.tz .ch-clock,.ch.tz .ch-fine,.ch.tz .ch-rep,.ch.tz .ch-x{color:#ffe3e3}
+.ch.tz .ch-set,.ch.tz .ch-item,.ch.tz .ch-card{background:rgba(0,0,0,.28)}
+.ch.tz .ch-msg,.ch.tz .ch-urgent{background:#ffe14d;color:#5a0000}
+.ch.tz .ch-btn.huge,.ch.tz a.ch-btn{color:#5a0000}
+.ch.tz a.ch-btn.line{color:#fff}
+.ch.tz .ch-btn.go,.ch.tz a.ch-btn.go{color:#062b16}
+
+.tz-extra{margin:10px 0;padding:12px;border-radius:16px;background:rgba(0,0,0,.3);text-align:center}
+.tz-status{width:100%;min-height:60px;border:0;border-radius:14px;background:#3ddc84;color:#062b16;font:inherit;font-weight:800;font-size:1.25rem;cursor:pointer}
+.tz-goal p{margin:12px 0 6px;font-size:1.15rem;font-weight:700}
+.tz-goal b,.tz-left b{color:#ffe14d;font-size:1.4rem}
+.tz-goal .ch-bar{height:18px}
+.tz-left{margin:10px 0 0;font-size:1.15rem;font-weight:700}
+
+.tz-tap{text-align:center;margin:8px 0 0;font-weight:800;font-size:1.15rem;color:#ffe14d}
+
+/* קריאה בתוך הכלי */
+.ch-rd{width:min(720px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;background:#fffdf7;color:#1a1a1a;display:flex;flex-direction:column}
+.ch-rd::backdrop{background:rgba(0,0,0,.6)}
+.ch-rd[open]{display:flex}
+.ch-rd-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#8b0000;color:#fff;font-size:1.1rem;flex-wrap:wrap}
+.ch-rd-h span{display:flex;gap:6px}
+.ch-rd-h button{min-width:44px;min-height:44px;border:1px solid #fff;border-radius:10px;background:transparent;color:#fff;font:inherit;cursor:pointer;padding:0 10px}
+.ch-rd-h button.on{background:#fff;color:#8b0000}
+.ch-rd-t{flex:1;overflow:auto;padding:14px 16px;line-height:1.9;font-family:"Frank Ruhl Libre","David Libre",serif}
+.ch-rd-p{margin:0 0 .7em}
+.ch-rd-n{font-size:.6em;color:#8b0000;font-weight:700;margin-inline-end:4px}
+.ch-rd-r{margin:0 0 .9em;padding:6px 12px;background:#f3ead6;border-radius:10px;font-size:.85em}
+.ch-rd-r span{font-weight:700;color:#8b0000;margin-inline-end:4px}
+.ch-rd-w{color:#555}
+.ch-rd-f{padding:10px 14px;border-top:1px solid #ddd;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ch-rd-f .ch-btn.line{color:#8b0000;border-color:#8b0000}
+.ch-rd-src{flex:1 1 100%;margin:0;font-size:.75rem;color:#555}
+.ch-btn.read,.ch a.ch-btn.read,.ch.tz .ch-btn.read{flex:1 1 100%;min-height:64px;font-size:1.3rem;background:#ffe14d;color:#5a0000;box-shadow:0 6px 0 #b89b00}
+.ch-btn.read:active{transform:translateY(3px);box-shadow:0 3px 0 #b89b00}
+.ch-btn:focus-visible,.ch-rd button:focus-visible,.ch-rd a:focus-visible{outline:4px solid #0a58ff;outline-offset:2px}
+.ch-rd-h{position:sticky;top:0;z-index:1;font-weight:800}
+.ch-rd-h b{font-size:1.25rem}
+.ch-rd-t{font-size:1.35rem;background:#fffdf7}
+.ch-rd-p{padding-bottom:.5em;border-bottom:1px solid #eee3cc}
+.ch-rd-f .ch-btn.go{flex:1 1 100%;min-height:60px;font-size:1.2rem}
+.ch-rd-f .ch-btn.line{background:#fff;color:#8b0000;border-color:#8b0000}
+.ch-rd-src{color:#4a4a4a}
+@media (max-width:480px){.ch-rd{width:100vw}.ch-rd-t{padding:12px}}
+@media (prefers-reduced-motion:no-preference){.ch-rd[open]{animation:chrd .18s ease-out}@keyframes chrd{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}

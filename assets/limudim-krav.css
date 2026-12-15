@@ -5,7 +5,7 @@
 .kv-chips{display:flex;gap:.4rem;flex-wrap:wrap}
 .kv-chips button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--parchment);border-radius:999px;padding:.5rem 1rem;font:inherit;font-size:1rem;cursor:pointer;min-height:44px}
 .kv-chips button[aria-pressed=true]{background:rgba(216,179,95,.2);border-color:var(--gold);color:var(--cream);font-weight:700}
-.kv-nick{width:100%;font:inherit;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream);margin-top:.2rem}
+.kv-nick{width:100%;font:inherit;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);margin-top:.2rem}
 .kv-go{margin-top:1rem;width:100%;font-size:1.15rem;padding:.8rem}
 .kv-small,.kv-note{color:var(--muted);font-size:.9rem;margin:.5rem 0 0}
 .kv-msg{text-align:center;color:var(--gold-hi)}
@@ -13,7 +13,7 @@
 .kv-banner p{margin:.2rem 0 .5rem}
 .kv-banner b{color:var(--cream)}
 .kv-joinrow{display:flex;gap:.5rem;flex-wrap:wrap}
-.kv-joinrow input{flex:1 1 10rem;font:inherit;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream)}
+.kv-joinrow input{flex:1 1 10rem;font:inherit;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream)}
 .kv-resume{border:1px solid var(--gold);border-radius:14px;padding:.6rem .8rem;margin:.6rem 0;color:var(--parchment);display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 /* לוח תוצאות */
 .kv-board{border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem;margin:.6rem 0;background:rgba(0,0,0,.15);text-align:right}
@@ -43,7 +43,7 @@
 .kv-step .mx-math{font-size:1.25rem;text-align:center;margin:.2rem 0 .4rem;overflow-wrap:anywhere}
 .kv-sq{color:var(--cream);margin:.2rem 0 .5rem;font-weight:600}
 .kv-form{display:flex;gap:.5rem}
-.kv-form input{flex:1;min-width:0;font:inherit;font-size:1.25rem;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream);text-align:center}
+.kv-form input{flex:1;min-width:0;font:inherit;font-size:1.25rem;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);text-align:center}
 .kv-stepn{color:var(--muted);font-size:.82rem;margin:.4rem 0 0}
 .kv-fb{min-height:1.3em;margin:.5rem 0 0;font-weight:600;text-align:center}
 .kv-fb.ok{color:#7fd1a8}
@@ -75,12 +75,12 @@
 .kv-recent li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:10px;color:var(--parchment);font-size:.95rem}
 .kv-how{color:var(--parchment);line-height:1.7}
 .kv-how li{margin:.2rem 0}
-.kv-cat{font:inherit;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream);max-width:100%}
+.kv-cat{font:inherit;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);max-width:100%}
 /* שליחת קישור (בלי .ch-vs: את המחלקה הזאת המנוע מחווט לבד) */
 .kv-vs{border:1px solid var(--accent);border-radius:14px;padding:.8rem;margin:0 0 1rem;background:rgba(95,191,166,.06);display:flex;flex-direction:column;gap:.45rem;text-align:right}
 .kv-vs b{color:var(--cream);font-size:1.08rem}
 .kv-vs span{color:var(--muted);font-size:.93rem}
-.kv-vs input{font:inherit;padding:.55rem .75rem;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--cream)}
+.kv-vs input{font:inherit;padding:.55rem .75rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream)}
 .kv-vs .actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
 /* הנקודות שלי */
 .pts-box{border:1px solid var(--gold);border-radius:16px;padding:.7rem .9rem;margin:.8rem 0;background:linear-gradient(180deg,rgba(216,179,95,.12),rgba(216,179,95,.03));text-align:right}

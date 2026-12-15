@@ -1,0 +1,38 @@
+name: orus-quota
+# בדיקה יומית של מכסת הקול Orus בהקראת האתר. ב-90% וב-100% נפתחת פנייה שמשויכת לגילעד (ומגיעה אליו במייל).
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'פתיחת פנייה לבדיקה'
+        type: boolean
+        default: false
+permissions:
+  issues: write
+jobs:
+  check:
+    if: github.repository == 'gilad-rachamim/gilad-rachamim.github.io'
+    runs-on: ubuntu-latest
+    steps:
+      - name: check quota
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TEST: ${{ inputs.test }}
+        run: |
+          set -euo pipefail
+          q=$(curl -fsS -m 30 https://kelim-hakraa.gilad4049.workers.dev/quota)
+          used=$(echo "$q" | jq -r .used); cap=$(echo "$q" | jq -r .cap); month=$(echo "$q" | jq -r .month)
+          pct=$(( used * 100 / cap ))
+          echo "used=$used cap=$cap pct=$pct"
+          level=""
+          if [ "$pct" -ge 90 ]; then level="90%"; fi
+          if [ "$pct" -ge 99 ]; then level="נגמרה"; fi
+          if [ "${TEST:-false}" = "true" ]; then level="בדיקה"; fi
+          [ -z "$level" ] && exit 0
+          title="מכסת Orus באתר: $level ($month)"
+          if gh issue list --state all --limit 100 --json title -q '.[].title' | grep -qxF "$title"; then exit 0; fi
+          body="נוצלו $used תווים מתוך $cap החודש בהקראת האתר. כשהמכסה נגמרת האתר עובר לקול המכשיר. כדי להמשיך ב-Orus בתשלום (כ-1 ש\"ח ל-10 אלף תווים) כתבו ל-Claude: תמשיך עם אורוס באתר."
+          gh issue create --title "$title" --body "$body" --assignee gilad-rachamim

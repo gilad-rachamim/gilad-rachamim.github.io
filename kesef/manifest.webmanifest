@@ -6,8 +6,8 @@
  "start_url": "/kesef/?utm_source=pwa",
  "scope": "/kesef/",
  "display": "standalone",
- "background_color": "#11201a",
- "theme_color": "#11201a",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "dir": "rtl",
  "lang": "he",
  "icons": [

@@ -10,7 +10,7 @@
 .mk-c{aspect-ratio:1;border:0;border-radius:4px;background:#2b4a46;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);font:700 clamp(.75rem,3.6vw,1.05rem)/1 system-ui,sans-serif;color:var(--cream);padding:0;cursor:pointer;-webkit-touch-callout:none}
 .mk-c:hover{background:#355a55}.mk-c.o{background:#13221f;box-shadow:none;cursor:default}.mk-c.boom{background:#7a2b25}
 .mk-c.n1{color:#7cc4ff}.mk-c.n2{color:#7fe0a0}.mk-c.n3{color:#ff8f80}.mk-c.n4{color:#c9a0ff}.mk-c.n5{color:#ffb35c}.mk-c.n6{color:#5fe0e0}.mk-c.n7,.mk-c.n8{color:#fff}
-#mk-flag[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#mk-flag[aria-pressed=true]{background:var(--cta);color:var(--ink);border-color:var(--gold)}
 /* נחש */
 .sn-wrap{max-width:480px;margin:0 auto}
 #sn-cv{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);touch-action:none}

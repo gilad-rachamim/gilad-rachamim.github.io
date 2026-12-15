@@ -12,5 +12,5 @@
 .hk-row span{flex:1 1 0;max-width:48px;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;font-size:1.05rem;color:var(--body);background:rgba(255,255,255,.04);position:relative}
 .hk-row span.bump::after{content:"";position:absolute;bottom:5px;width:10px;height:2px;background:var(--muted);border-radius:2px}
 .hk-row span.space{max-width:260px;aspect-ratio:auto;height:38px;font-size:.85rem;color:var(--muted)}
-.hk-row span.next{background:var(--gold);color:#1b1b1b;border-color:var(--gold);font-weight:700}
+.hk-row span.next{background:var(--cta);color:#1b1b1b;border-color:var(--gold);font-weight:700}
 .hk-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}

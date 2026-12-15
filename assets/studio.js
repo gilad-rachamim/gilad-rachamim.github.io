@@ -1234,9 +1234,9 @@
         '<div class="sd-row"><button type="button" class="btn btn-line btn-sm" data-pick="bg">תמונת רקע</button>' + (b.img ? '<button type="button" data-bgx="1">להסיר את תמונת הרקע</button>' : '') + '</div>' +
         (b.img ? range('bg.dim', 'הכהיית התמונה (כדי שהטקסט ייקרא)', b.dim || 0, 0, 0.85, 0.05) : '');
     }
-    if (tab === 'size') return '<h3>גודל העיצוב</h3><p class="sd-tip">עכשיו: ' + P.w + ' × ' + P.h + '. כשמשנים גודל, כל מה שבעיצוב מסתדר מחדש בערך באותו מקום. בסטטוס, בסטורי וברילס מסומן בוורוד איפה האפליקציה מכסה – לא לשים שם טקסט (הסימון לא נשמר בתמונה).</p><div class="sd-sizes">' +
-      SIZES.map(s => '<button type="button" data-size="' + s[0] + '"' + (P.dest === s[0] ? ' class="on"' : '') + '><i style="aspect-ratio:' + s[2] + '/' + s[3] + '"></i>' + s[1] + '<small>' + s[2] + '×' + s[3] + '</small></button>').join('') + '</div>' +
-      '<label class="sd-lb">גודל אחר (פיקסלים)</label><div class="sd-row"><input type="number" id="sd-cw" min="200" max="4000" value="' + P.w + '" aria-label="רוחב"> × <input type="number" id="sd-ch" min="200" max="6000" value="' + P.h + '" aria-label="גובה"><button type="button" data-size="custom">לשנות</button></div>';
+    if (tab === 'size') return '<h3>גודל העיצוב</h3><p class="sd-tip">עכשיו: <bdi dir="ltr">' + P.w + ' × ' + P.h + '</bdi>. כשמשנים גודל, כל מה שבעיצוב מסתדר מחדש בערך באותו מקום. בסטטוס, בסטורי וברילס מסומן בוורוד איפה האפליקציה מכסה – לא לשים שם טקסט (הסימון לא נשמר בתמונה).</p><div class="sd-sizes">' +
+      SIZES.map(s => '<button type="button" data-size="' + s[0] + '"' + (P.dest === s[0] ? ' class="on"' : '') + '><i style="aspect-ratio:' + s[2] + '/' + s[3] + '"></i>' + s[1] + '<small dir="ltr">' + s[2] + '×' + s[3] + '</small></button>').join('') + '</div>' +
+      '<label class="sd-lb">גודל אחר (פיקסלים)</label><div class="sd-row"><span class="sd-wh" dir="ltr"><input type="number" id="sd-cw" min="200" max="4000" value="' + P.w + '" aria-label="רוחב"> × <input type="number" id="sd-ch" min="200" max="6000" value="' + P.h + '" aria-label="גובה"></span><button type="button" data-size="custom">לשנות</button></div>';
     if (tab === 'layers') return '<h3>שכבות</h3><p class="sd-tip">למעלה = הכי קדימה. גוררים ב-⋮⋮ לשינוי סדר. 🔒 נועל במקום, 👁 מסתיר.</p><ul class="sd-layers" id="sd-layers"></ul>';
     if (tab === 'qr') {
       const ph = { link: 'למשל: hakelim.com', tel: 'למשל: 050-1234567', wa: 'מספר הווטסאפ, למשל 050-1234567' }[qrType];

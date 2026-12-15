@@ -63,7 +63,7 @@
 .hz-admin textarea{width:100%;min-height:6.5rem;font:400 1.05rem/1.4 var(--sans);color:var(--cream);background:rgba(239,230,210,.06);border:1px solid rgba(201,165,92,.35);border-radius:10px;padding:.8rem .9rem;resize:vertical}
 .hz-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0 .6rem}
 .hz-tabs button{background:none;border:1px solid rgba(201,165,92,.35);color:var(--muted);border-radius:999px;padding:.35rem .8rem;font:600 .9rem var(--sans);cursor:pointer}
-.hz-tabs button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+.hz-tabs button[aria-pressed=true]{color:var(--ink);background:var(--cta);border-color:var(--gold)}
 .hz-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .hz-row{display:grid;grid-template-columns:1fr auto;gap:.3rem .6rem;align-items:center;padding:.7rem .8rem;border:1px solid rgba(201,165,92,.2);border-radius:12px;background:rgba(239,230,210,.04)}
 .hz-row .who{font-weight:600;color:var(--cream)}

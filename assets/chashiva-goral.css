@@ -20,7 +20,7 @@
 .gr-two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .gr-chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .gr-chips button{font:inherit;font-size:.98rem;padding:.45rem .85rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer}
-.gr-chips button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.gr-chips button[aria-pressed=true]{background:var(--cta);color:var(--ink);border-color:var(--gold);font-weight:700}
 .gr-chips button:hover{border-color:var(--gold-soft)}
 .gr-checks{display:grid;gap:.45rem}
 .gr-checks label{display:flex;gap:.5rem;align-items:center;color:var(--body)}

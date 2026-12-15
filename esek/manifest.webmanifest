@@ -6,8 +6,8 @@
  "start_url": "/esek/?utm_source=pwa",
  "scope": "/esek/",
  "display": "standalone",
- "background_color": "#1c1712",
- "theme_color": "#1c1712",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "dir": "rtl",
  "lang": "he",
  "icons": [

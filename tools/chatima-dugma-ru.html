@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- מקור הטופס לדוגמה של הכלי "עריכת PDF וחתימה" (/kelim/machshev/chatima/).
+     יוצר את assets/machshev-chatima-dugma-ru.pdf:
+     msedge --headless=new --no-pdf-header-footer --print-to-pdf=assets/machshev-chatima-dugma-ru.pdf tools/chatima-dugma-ru.html -->
+<html lang="ru" dir="ltr"><head><meta charset="utf-8"><title>Образец формы</title>
+<style>
+@page{size:A4;margin:0}
+body{margin:0;font-family:Arial,"Segoe UI",sans-serif;color:#111}
+.p{width:210mm;height:296mm;box-sizing:border-box;padding:22mm 20mm}
+h1{font-size:22pt;margin:0 0 2mm}
+.sub{color:#555;font-size:11pt;margin:0 0 10mm}
+.row{display:flex;gap:8mm;margin:0 0 9mm;align-items:flex-end;font-size:12.5pt}
+.row label{white-space:nowrap}
+.ln{flex:1;border-bottom:1.2px solid #222;height:8mm}
+h2{font-size:14pt;margin:12mm 0 5mm;border-bottom:2px solid #222;padding-bottom:2mm}
+.cb{display:flex;gap:4mm;align-items:center;margin:0 0 5mm;font-size:12.5pt}
+.cb i{display:inline-block;width:5mm;height:5mm;border:1.2px solid #222}
+.us{font-size:12.5pt;margin:0 0 9mm}
+.sig{display:flex;gap:14mm;margin-top:16mm;font-size:12.5pt}
+.sig div{flex:1}
+.sig .ln{height:14mm;margin-top:2mm}
+.foot{margin-top:18mm;color:#777;font-size:9.5pt}
+</style></head><body><div class="p">
+<h1>Форма заявления (образец)</h1>
+<p class="sub">Это образец формы, чтобы попробовать инструмент. Выберите свой файл на странице.</p>
+<div class="row"><label>Имя и фамилия:</label><div class="ln"></div><label>Номер удостоверения:</label><div class="ln"></div></div>
+<div class="row"><label>Телефон:</label><div class="ln"></div><label>Эл. почта:</label><div class="ln"></div></div>
+<div class="row"><label>Адрес:</label><div class="ln"></div></div>
+<h2>Детали заявления</h2>
+<p class="us">Суть заявления: ________________________________________</p>
+<p class="us">Примечания: ___________________________________________</p>
+<div class="cb"><i></i> Подтверждаю, что данные верны</div>
+<div class="cb"><i></i> Прошу ответить по эл. почте</div>
+<div class="sig"><div>Дата:<div class="ln"></div></div><div>Подпись:<div class="ln"></div></div></div>
+<p class="foot">Бесплатные инструменты Гилада Рахамима · hakelim.com/kelim · только образец</p>
+</div></body></html>

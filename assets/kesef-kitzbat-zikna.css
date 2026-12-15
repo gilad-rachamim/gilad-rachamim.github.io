@@ -1,0 +1,8 @@
+#kz-tool .field label{display:block}
+#kz-tool select{width:100%}
+.kz-tbl{width:100%;margin:.8rem 0}
+.kz-tbl caption{text-align:start;color:var(--body);font-size:.9rem;padding-bottom:.3rem}
+.kz-tbl td{text-align:end;font-variant-numeric:tabular-nums}
+.kz-tbl tfoot th,.kz-tbl tfoot td{color:var(--cream);font-weight:700}
+.kz-actions{text-align:center;color:var(--body)}
+.seo-txt .ns-tbl{display:block;overflow-x:auto}

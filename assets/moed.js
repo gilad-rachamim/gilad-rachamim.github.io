@@ -2,7 +2,48 @@
 // בלי ספריות: תאריך עברי דרך Intl (מובנה בדפדפן), שקיעה בירושלים לפי נוסחת NOAA.
 (function () {
   'use strict';
+  var L = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
+  var T = function (d) { return d[L] || d.he; };
   var DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+  var DAYS_I = {
+    ru: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
+    ruAcc: ['воскресенье', 'понедельник', 'вторник', 'среду', 'четверг', 'пятницу', 'субботу'],
+    en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    fr: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
+  };
+  // שם היום לתצוגה: בעברית "יום X" כמו תמיד; ברוסית acc = יחסה למשפט "на ..."
+  function dayW(d, acc, cap) {
+    var i = d.getDay();
+    if (L === 'ru') { var s = (acc ? DAYS_I.ruAcc : DAYS_I.ru)[i]; return cap ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+    if (L === 'en') return DAYS_I.en[i];
+    if (L === 'fr') { var f = DAYS_I.fr[i]; return cap ? f.charAt(0).toUpperCase() + f.slice(1) : f; }
+    return 'יום ' + DAYS[i];
+  }
+  // חודש עברי בתעתיק, לרוסית ולאנגלית
+  var MONTHS_T = {
+    ru: { tishri: 'тишрея', tishrei: 'тишрея', heshvan: 'хешвана', cheshvan: 'хешвана', kislev: 'кислева', tevet: 'тевета', shevat: 'швата', 'adar i': 'адара I', 'adar ii': 'адара II', adar: 'адара', nisan: 'нисана', iyar: 'ияра', sivan: 'сивана', tamuz: 'тамуза', av: 'ава', elul: 'элуля' },
+    en: { tishri: 'Tishrei', tishrei: 'Tishrei', heshvan: 'Cheshvan', cheshvan: 'Cheshvan', kislev: 'Kislev', tevet: 'Tevet', shevat: 'Shevat', 'adar i': 'Adar I', 'adar ii': 'Adar II', adar: 'Adar', nisan: 'Nisan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tammuz', av: 'Av', elul: 'Elul' },
+    fr: { tishri: 'Tichri', tishrei: 'Tichri', heshvan: '’Hechvan', cheshvan: '’Hechvan', kislev: 'Kislev', tevet: 'Tévet', shevat: 'Chevat', 'adar i': 'Adar I', 'adar ii': 'Adar II', adar: 'Adar', nisan: 'Nissan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tamouz', av: 'Av', elul: 'Eloul' }
+  };
+  var HOL = {
+    'ראש השנה': ['Рош а-Шана', 'Rosh Hashanah', 'Roch Hachana'], 'יום הכיפורים': ['Йом-Кипур', 'Yom Kippur', 'Yom Kippour'], 'סוכות': ['Суккот', 'Sukkot', 'Souccot'],
+    'שמחת תורה': ['Симхат Тора', 'Simchat Torah', 'Sim’hat Torah'], 'חול המועד סוכות': ['Хол а-моэд Суккот', 'Chol Hamoed Sukkot', '’Hol Hamoèd Souccot'],
+    'פסח': ['Песах', 'Pesach', 'Pessah'], 'שביעי של פסח': ['седьмой день Песаха', 'the seventh day of Pesach', 'le septième jour de Pessah'],
+    'חול המועד פסח': ['Хол а-моэд Песах', 'Chol Hamoed Pesach', '’Hol Hamoèd Pessah'], 'שבועות': ['Шавуот', 'Shavuot', 'Chavouot']
+  };
+  function holName(h) { var x = HOL[h]; return L === 'ru' && x ? x[0] : (L === 'en' && x ? x[1] : (L === 'fr' && x ? x[2] : h)); }
+  var CITY = {
+    'ירושלים': ['Иерусалим', 'Jerusalem'], 'תל אביב': ['Тель-Авив', 'Tel Aviv'], 'רמת גן': ['Рамат-Ган', 'Ramat Gan'],
+    'פתח תקווה': ['Петах-Тиква', 'Petah Tikva'], 'צריפין': ['Црифин', 'Tzrifin'], 'רחובות': ['Реховот', 'Rehovot'],
+    'כפר סבא': ['Кфар-Саба', 'Kfar Saba'], 'נתניה': ['Нетания', 'Netanya'], 'חדרה': ['Хадера', 'Hadera'],
+    'אשדוד': ['Ашдод', 'Ashdod'], 'אשקלון': ['Ашкелон', 'Ashkelon'], 'באר שבע': ['Беэр-Шева', 'Beersheba'],
+    'חיפה': ['Хайфа', 'Haifa'], 'נהריה': ['Нагария', 'Nahariya'], 'נצרת': ['Назарет', 'Nazareth'],
+    'עפולה': ['Афула', 'Afula'], 'טבריה': ['Тверия', 'Tiberias'], 'צפת': ['Цфат', 'Safed'], 'אילת': ['Эйлат', 'Eilat']
+  };
+  function cityName(c) { var x = CITY[c]; return L === 'ru' && x ? x[0] : (L === 'en' && x ? x[1] : (L === 'fr' && x ? (FR_CITY[c] || x[1]) : c)); }
+  var FR_CITY = { 'ירושלים': 'Jérusalem', 'תל אביב': 'Tel-Aviv', 'צריפין': 'Tsrifin', 'באר שבע': 'Beer-Sheva', 'חיפה': 'Haïfa', 'עפולה': 'Afoula', 'טבריה': 'Tibériade' };
+  // קישור פנימי לגרסת השפה של הדף
+  function P(path) { return L === 'he' ? path : path.replace('/mohel/', '/mohel/' + L + '/'); }
   var LAT = 31.778, LON = 35.235; // ירושלים
 
   // ---------- תאריך עברי ----------
@@ -22,6 +63,15 @@
     var mon = MONTHS[h.month] || h.month;
     return gem(h.day) + ' ב' + mon + ' ' + gem(h.year % 1000);
   }
+  // תאריך עברי בתעתיק (רוסית/אנגלית): "19 кислева 5787"
+  function hebLat(d) {
+    var h = heParts(d), m = MONTHS_T[L] || {};
+    return h.day + ' ' + (m[h.month] || h.month) + ' ' + h.year;
+  }
+  // לתצוגה ב-HTML: בעברית כמו תמיד; ברוסית/אנגלית העברית עטופה ב-lang="he" ואחריה תעתיק
+  function hebHtml(d) { return L === 'he' ? hebrew(d) : '<span lang="he" dir="rtl">' + hebrew(d) + '</span> (' + hebLat(d) + ')'; }
+  // לטקסט פשוט (ווטסאפ, יומן)
+  function hebText(d) { return L === 'he' ? hebrew(d) : hebLat(d); }
   function heParts(d) {
     var o = {};
     enFmt.formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
@@ -119,13 +169,14 @@
     var pl = placeIn.value.split(','), opt = placeIn.options[placeIn.selectedIndex];
     var s = sunset(d, +pl[0], +pl[1]);
     birthInfo.city = opt.getAttribute('data-city'); birthInfo.sunset = s.text;
-    var txt = 'השקיעה ב' + birthInfo.city + ' בתאריך הזה: ' + s.text;
+    var cd = cityName(birthInfo.city);
+    var txt = T({ he: 'השקיעה ב' + birthInfo.city + ' בתאריך הזה: ', ru: 'Закат в эту дату (' + cd + '): ', en: 'Sunset on this date (' + cd + '): ', fr: 'Coucher du soleil ce jour-là (' + cd + ') : ' }) + s.text;
     if (timeIn.value) {
       var t = timeIn.value.split(':'), mins = (+t[0]) * 60 + (+t[1]);
       var sm = s.h * 60 + s.m;
-      if (mins >= sm - 20 && mins <= sm + 25) { birthInfo.state = 'near'; txt += ' · הלידה סמוכה לשקיעה (בין השמשות) – כדאי שנדבר על זה'; }
-      else if (mins > sm) { birthInfo.state = 'after'; txt += ' · הלידה הייתה אחרי השקיעה'; form.querySelector('[name=when][value=after]').checked = true; whenRow.hidden = true; }
-      else { birthInfo.state = 'before'; txt += ' · הלידה הייתה לפני השקיעה'; form.querySelector('[name=when][value=before]').checked = true; whenRow.hidden = true; }
+      if (mins >= sm - 20 && mins <= sm + 25) { birthInfo.state = 'near'; txt += T({ he: ' · הלידה סמוכה לשקיעה (בין השמשות) – כדאי שנדבר על זה', ru: ' · роды близко к закату (бейн а-шмашот) – об этом стоит поговорить', en: ' · the birth was close to sunset (bein hashmashot) – worth talking about', fr: ' · la naissance était proche du coucher du soleil (bein hachemachot) : parlons-en' }); }
+      else if (mins > sm) { birthInfo.state = 'after'; txt += T({ he: ' · הלידה הייתה אחרי השקיעה', ru: ' · роды были после заката', en: ' · the birth was after sunset', fr: ' · la naissance a eu lieu après le coucher du soleil' }); form.querySelector('[name=when][value=after]').checked = true; whenRow.hidden = true; }
+      else { birthInfo.state = 'before'; txt += T({ he: ' · הלידה הייתה לפני השקיעה', ru: ' · роды были до заката', en: ' · the birth was before sunset', fr: ' · la naissance a eu lieu avant le coucher du soleil' }); form.querySelector('[name=when][value=before]').checked = true; whenRow.hidden = true; }
     }
     sunsetNote.textContent = txt;
   }
@@ -135,30 +186,43 @@
 
   function renderResult(born, halachic, r, mode) {
     var lines = [];
-    var britHe = hebrew(r.brit);
+    var britHe = hebHtml(r.brit);
     var main = r.postponed || r.brit;
+    var cd = cityName(birthInfo.city);
+    var sunThat = T({ he: 'השקיעה ב' + birthInfo.city + ' באותו יום: ', ru: 'закат в тот день (' + cd + '): ', en: 'sunset that day (' + cd + '): ', fr: 'coucher du soleil ce jour-là (' + cd + ') : ' });
     var html = '<div class="res">';
-    html += '<div class="res-k">' + (mode === 'born' ? 'הברית, בעזרת ה\':' : 'אם הבן ייוולד ב-' + fmtG(born) + ', הברית:') + '</div>';
-    html += '<div class="res-d">יום ' + DAYS[r.brit.getDay()] + ', ' + britHe + '</div>';
+    html += '<div class="res-k">' + (mode === 'born' ? T({ he: 'הברית, בעזרת ה\':', ru: 'Брит-мила, с помощью Всевышнего:', en: 'The brit, with God\'s help:', fr: 'La brit, avec l’aide de D.ieu :' }) : T({ he: 'אם הבן ייוולד ב-' + fmtG(born) + ', הברית:', ru: 'Если сын родится ' + fmtG(born) + ', брит-мила:', en: 'If your son is born on ' + fmtG(born) + ', the brit:', fr: 'Si votre fils naît le ' + fmtG(born) + ', la brit :' })) + '</div>';
+    html += '<div class="res-d">' + dayW(r.brit, false, true) + ', ' + britHe + '</div>';
     html += '<div class="res-g">' + fmtG(r.brit) + '</div>';
-    if (r.shabbat) lines.push('הברית חלה בשבת. ברית בזמנה נעשית גם בשבת (חוץ מאחרי ניתוח קיסרי). יש הכנות מיוחדות – נדבר.');
-    if (r.holiday) lines.push('הברית חלה ב' + r.holiday + '. ' + (isYomTov(r.holiday) ? 'ברית בזמנה נעשית גם ביום טוב (חוץ מאחרי ניתוח קיסרי). נתאם את הפרטים.' : 'אפשר לערוך ברית בחול המועד, בשמחה.'));
-    if (r.postponed) lines.push('אחרי ניתוח קיסרי הברית לא דוחה שבת ויום טוב, ולכן היא נדחית ל<b>יום ' + DAYS[r.postponed.getDay()] + ', ' + hebrew(r.postponed) + ' (' + fmtG(r.postponed) + ')</b>.');
-    if (mode === 'born' && birthInfo.state === 'near') lines.push('<b>הלידה סמוכה לשקיעה</b> (השקיעה ב' + birthInfo.city + ' באותו יום: ' + birthInfo.sunset + '). המועד תלוי בבדיקה מדויקת, אז כתבו לי ונברר יחד.');
-    else if (mode === 'born' && birthInfo.state) lines.push('<b>הלידה הייתה ' + (birthInfo.state === 'after' ? 'אחרי' : 'לפני') + ' השקיעה</b> (השקיעה ב' + birthInfo.city + ' באותו יום: ' + birthInfo.sunset + ').');
-    if (mode === 'born') lines.push('יום הלידה ההלכתי: יום ' + DAYS[halachic.getDay()] + ', ' + hebrew(halachic) + '. הברית ביום השמיני – שבוע אחרי, באותו יום בשבוע.');
-    lines.push('כל זה בתנאי שהתינוק בריא וכשיר לברית. בדיקת צהבת והבדיקה שלי לפני הברית יקבעו סופית.');
+    if (r.shabbat) lines.push(T({ he: 'הברית חלה בשבת. ברית בזמנה נעשית גם בשבת (חוץ מאחרי ניתוח קיסרי). יש הכנות מיוחדות – נדבר.', ru: 'Брит-мила выпадает на шабат. Брит-милу в свой срок делают и в шабат (кроме как после кесарева сечения). Есть особые приготовления – поговорим.', en: 'The brit falls on Shabbat. A brit on its proper day is held even on Shabbat (except after a Caesarean). There are special preparations – we will talk.', fr: 'La brit tombe un Chabbat. Une brit à son jour exact a lieu même Chabbat (sauf après une césarienne). Il y a des préparatifs particuliers : nous en parlerons.' }));
+    if (r.holiday) lines.push(T({ he: 'הברית חלה ב' + r.holiday + '. ', ru: 'Брит-мила выпадает на ' + holName(r.holiday) + '. ', en: 'The brit falls on ' + holName(r.holiday) + '. ', fr: 'La brit tombe à ' + holName(r.holiday) + '. ' }) + (isYomTov(r.holiday) ? T({ he: 'ברית בזמנה נעשית גם ביום טוב (חוץ מאחרי ניתוח קיסרי). נתאם את הפרטים.', ru: 'Брит-милу в свой срок делают и в йом тов (кроме как после кесарева сечения). Согласуем детали.', en: 'A brit on its proper day is held even on Yom Tov (except after a Caesarean). We will coordinate the details.', fr: 'Une brit à son jour exact a lieu même Yom Tov (sauf après une césarienne). Nous réglerons les détails.' }) : T({ he: 'אפשר לערוך ברית בחול המועד, בשמחה.', ru: 'В Хол а-моэд брит-милу можно провести, в радости.', en: 'A brit can be held on Chol Hamoed, with joy.', fr: 'On peut faire une brit à ’Hol Hamoèd, dans la joie.' })));
+    if (r.postponed) lines.push(T({ he: 'אחרי ניתוח קיסרי הברית לא דוחה שבת ויום טוב, ולכן היא נדחית ל', ru: 'После кесарева сечения брит-мила не отменяет шабат и йом тов, поэтому она переносится на ', en: 'After a Caesarean the brit does not override Shabbat and Yom Tov, so it is moved to ', fr: 'Après une césarienne, la brit ne repousse ni Chabbat ni Yom Tov : elle est reportée au ' }) + '<b>' + dayW(r.postponed, true) + ', ' + hebHtml(r.postponed) + ' (' + fmtG(r.postponed) + ')</b>.');
+    if (mode === 'born' && birthInfo.state === 'near') lines.push('<b>' + T({ he: 'הלידה סמוכה לשקיעה', ru: 'Роды близко к закату', en: 'The birth was close to sunset', fr: 'La naissance était proche du coucher du soleil' }) + '</b> (' + sunThat + birthInfo.sunset + '). ' + T({ he: 'המועד תלוי בבדיקה מדויקת, אז כתבו לי ונברר יחד.', ru: 'Дата зависит от точной проверки, поэтому напишите мне, и мы выясним вместе.', en: 'The date depends on an exact check, so write to me and we will look into it together.', fr: 'La date dépend d’une vérification précise : écrivez-moi et nous regarderons ensemble.' }));
+    else if (mode === 'born' && birthInfo.state) lines.push('<b>' + T({ he: 'הלידה הייתה ' + (birthInfo.state === 'after' ? 'אחרי' : 'לפני') + ' השקיעה', ru: 'Роды были ' + (birthInfo.state === 'after' ? 'после' : 'до') + ' заката', en: 'The birth was ' + (birthInfo.state === 'after' ? 'after' : 'before') + ' sunset', fr: 'La naissance a eu lieu ' + (birthInfo.state === 'after' ? 'après' : 'avant') + ' le coucher du soleil' }) + '</b> (' + sunThat + birthInfo.sunset + ').');
+    if (mode === 'born') lines.push(T({ he: 'יום הלידה ההלכתי: ', ru: 'Галахический день рождения: ', en: 'Halachic day of birth: ', fr: 'Jour de naissance selon la halakha : ' }) + dayW(halachic) + ', ' + hebHtml(halachic) + T({ he: '. הברית ביום השמיני – שבוע אחרי, באותו יום בשבוע.', ru: '. Брит-мила – на восьмой день: через неделю, в тот же день недели.', en: '. The brit is on the eighth day – one week later, on the same weekday.', fr: '. La brit a lieu le huitième jour : une semaine plus tard, le même jour de la semaine.' }));
+    lines.push(T({ he: 'כל זה בתנאי שהתינוק בריא וכשיר לברית. בדיקת צהבת והבדיקה שלי לפני הברית יקבעו סופית.', ru: 'Всё это – при условии, что малыш здоров и готов к брит-миле. Анализ на желтуху и моя проверка перед брит-милой решат окончательно.', en: 'All this assumes the baby is healthy and fit for the brit. The jaundice test and my check before the brit will make the final decision.', fr: 'Tout cela à condition que le bébé soit en bonne santé et apte. Le test de jaunisse et mon examen avant la brit décideront.' }));
     html += '<ul class="res-notes">' + lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>';
 
-    var wa = 'שלום גילעד 🙂 ' + (mode === 'born' ? 'הבן נולד ב-' + fmtG(born) : 'הלידה צפויה ב-' + fmtG(born)) +
-      (mode === 'born' ? (halachic.getTime() !== born.getTime() ? ' אחרי השקיעה' : ' לפני השקיעה') : '') +
-      ', ולפי המחשבון הברית יוצאת ביום ' + DAYS[main.getDay()] + ', ' + hebrew(main) + ' (' + fmtG(main) + '). אשמח לדבר על הברית.';
+    var aft = halachic.getTime() !== born.getTime();
+    var wa = T({
+      he: 'שלום גילעד 🙂 ' + (mode === 'born' ? 'הבן נולד ב-' + fmtG(born) : 'הלידה צפויה ב-' + fmtG(born)) +
+      (mode === 'born' ? (aft ? ' אחרי השקיעה' : ' לפני השקיעה') : '') +
+      ', ולפי המחשבון הברית יוצאת ביום ' + DAYS[main.getDay()] + ', ' + hebrew(main) + ' (' + fmtG(main) + '). אשמח לדבר על הברית.',
+      ru: 'Здравствуйте, Гилад 🙂 ' + (mode === 'born' ? 'Сын родился ' + fmtG(born) : 'Роды ожидаются ' + fmtG(born)) +
+      (mode === 'born' ? (aft ? ' после заката' : ' до заката') : '') +
+      ', и по калькулятору брит-мила выпадает на ' + dayW(main, true) + ', ' + hebText(main) + ' (' + fmtG(main) + '). Хотелось бы поговорить о брит-миле.',
+      en: 'Hello Gilad 🙂 ' + (mode === 'born' ? 'Our son was born on ' + fmtG(born) : 'The birth is expected on ' + fmtG(born)) +
+      (mode === 'born' ? (aft ? ' after sunset' : ' before sunset') : '') +
+      ', and according to the calculator the brit falls on ' + dayW(main) + ', ' + hebText(main) + ' (' + fmtG(main) + '). I would love to talk about the brit.', fr: 'Bonjour Gilad 🙂 ' + (mode === 'born' ? 'Notre fils est né le ' + fmtG(born) : 'La naissance est prévue le ' + fmtG(born)) +
+      (mode === 'born' ? (aft ? ' après le coucher du soleil' : ' avant le coucher du soleil') : '') +
+      ', et selon le calculateur la brit tombe le ' + dayW(main) + ', ' + hebText(main) + ' (' + fmtG(main) + '). J’aimerais parler de la brit.'
+    });
     html += '<div class="actions" style="margin-top:1.4rem">';
-    html += '<a class="btn btn-gold" href="https://wa.me/972584049049?text=' + encodeURIComponent(wa) + '"><svg class="ic"><use href="#wa"/></svg> שלחו לי את התאריך בווטסאפ</a>';
-    html += '<button class="btn btn-line" type="button" id="ics"><svg class="ic"><use href="#cal"/></svg> הוסיפו ליומן</button>';
+    html += '<a class="btn btn-gold" href="https://wa.me/972584049049?text=' + encodeURIComponent(wa) + '"><svg class="ic"><use href="#wa"/></svg> ' + T({ he: 'שלחו לי את התאריך בווטסאפ', ru: 'Отправьте мне дату в WhatsApp', en: 'Send me the date on WhatsApp', fr: 'Envoyez-moi la date sur WhatsApp' }) + '</a>';
+    html += '<button class="btn btn-line" type="button" id="ics"><svg class="ic"><use href="#cal"/></svg> ' + T({ he: 'הוסיפו ליומן', ru: 'Добавить в календарь', en: 'Add to calendar', fr: 'Ajouter au calendrier' }) + '</button>';
     html += '</div>';
-    html += '<p class="note" style="margin-top:1rem;text-align:center">רוצים שאשמור לכם את התאריך? שלחו לי אותו, ואחזור אליכם עם כל מה שצריך לדעת.</p>';
-    if (mode === 'born') html += '<p class="note" style="margin-top:.6rem;text-align:center">יש תאריך? <a class="gold" href="/mohel/hazmana/">מכינים הזמנה מעוצבת לברית, עם אישורי הגעה ומעקב מוזמנים, בחינם, תוך דקה</a></p>';
+    html += '<p class="note" style="margin-top:1rem;text-align:center">' + T({ he: 'רוצים שאשמור לכם את התאריך? שלחו לי אותו, ואחזור אליכם עם כל מה שצריך לדעת.', ru: 'Хотите, чтобы я сохранил вашу дату? Пришлите её мне, и я вернусь к вам со всем, что нужно знать.', en: 'Want me to keep the date for you? Send it to me, and I will get back to you with everything you need to know.', fr: 'Voulez-vous que je garde la date ? Envoyez-la-moi et je reviendrai vers vous avec tout ce qu’il faut savoir.' }) + '</p>';
+    if (mode === 'born') html += '<p class="note" style="margin-top:.6rem;text-align:center">' + T({ he: 'יש תאריך? ', ru: 'Есть дата? ', en: 'Have a date? ', fr: 'Vous avez une date ? ' }) + '<a class="gold" href="' + P('/mohel/hazmana/') + '">' + T({ he: 'מכינים הזמנה מעוצבת לברית, עם אישורי הגעה ומעקב מוזמנים, בחינם, תוך דקה', ru: 'Сделайте красивое приглашение на брит-милу с подтверждением прихода и списком гостей – бесплатно, за минуту', en: 'Make a designed brit invitation with RSVPs and guest tracking – free, in a minute', fr: 'Créez une belle invitation de brit avec réponses et suivi des invités : gratuit, en une minute' }) + '</a></p>';
     html += '</div>';
     out.innerHTML = html;
     out.hidden = false;
@@ -169,9 +233,9 @@
       var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hakelim.com//moed//HE', 'BEGIN:VEVENT',
         'UID:brit-' + d1 + '@hakelim.com', 'DTSTAMP:' + iso(new Date()).replace(/-/g, '') + 'T090000',
         'DTSTART;VALUE=DATE:' + d1, 'DTEND;VALUE=DATE:' + d2,
-        'SUMMARY:ברית מילה בעז"ה – ' + hebrew(main),
-        'DESCRIPTION:חושב במחשבון מועד הברית של גילעד רחמים המוהל. לתיאום: 058-404-9049 (ווטסאפ) wa.me/972584049049 · https://hakelim.com/mohel/',
-        'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:מחר הברית בעז"ה', 'END:VALARM',
+        'SUMMARY:' + T({ he: 'ברית מילה בעז"ה – ', ru: 'Брит-мила с помощью Всевышнего – ', en: 'Brit milah, with God\'s help – ', fr: 'Brit mila, avec l’aide de D.ieu – ' }) + hebText(main),
+        'DESCRIPTION:' + T({ he: 'חושב במחשבון מועד הברית של גילעד רחמים המוהל. לתיאום: 058-404-9049 (ווטסאפ) wa.me/972584049049 · https://hakelim.com/mohel/', ru: 'Рассчитано в калькуляторе даты брит-милы Гилада Рахамима, сертифицированного моэля. Для согласования: 058-404-9049 (WhatsApp) wa.me/972584049049 · https://hakelim.com/mohel/ru/moed/', en: 'Calculated with the brit milah date calculator of Gilad Rachamim, a certified mohel. To arrange: 058-404-9049 (WhatsApp) wa.me/972584049049 · https://hakelim.com/mohel/en/moed/', fr: 'Calculé avec le calculateur de date de brit mila de Gilad Rachamim, mohel certifié. Pour convenir : 058-404-9049 (WhatsApp) wa.me/972584049049 · https://hakelim.com/mohel/fr/moed/' }),
+        'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:' + T({ he: 'מחר הברית בעז"ה', ru: 'Завтра брит-мила, с помощью Всевышнего', en: 'The brit is tomorrow, with God\'s help', fr: 'La brit est demain, avec l’aide de D.ieu' }), 'END:VALARM',
         'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
       var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'brit-mila.ics'; document.body.appendChild(a); a.click(); a.remove();
@@ -179,18 +243,18 @@
   }
 
   function renderRange(expected, caesarean) {
-    var html = '<div class="res"><div class="res-k">הברית לפי תאריך הלידה (אם הלידה לפני השקיעה):</div><table class="rng"><thead><tr><th>אם ייוולד ב</th><th>הברית</th></tr></thead><tbody>';
+    var html = '<div class="res"><div class="res-k">' + T({ he: 'הברית לפי תאריך הלידה (אם הלידה לפני השקיעה):', ru: 'Брит-мила по дате рождения (если роды до заката):', en: 'The brit by date of birth (if born before sunset):', fr: 'La brit selon la date de naissance (si né avant le coucher du soleil) :' }) + '</div><table class="rng"><thead><tr><th>' + T({ he: 'אם ייוולד ב', ru: 'Если родится', en: 'If born on', fr: 'Naissance le' }) + '</th><th>' + T({ he: 'הברית', ru: 'Брит-мила', en: 'The brit', fr: 'La brit' }) + '</th></tr></thead><tbody>';
     for (var i = -3; i <= 3; i++) {
       var b = addDays(expected, i);
       var r = compute(b, caesarean);
       var m = r.postponed || r.brit;
-      var flag = r.postponed ? ' <small>(נדחית אחרי קיסרי)</small>' : (r.shabbat ? ' <small>(שבת)</small>' : (r.holiday ? ' <small>(' + r.holiday + ')</small>' : ''));
-      html += '<tr' + (i === 0 ? ' class="now"' : '') + '><td>יום ' + DAYS[b.getDay()] + ' ' + fmtG(b) + '</td><td>יום ' + DAYS[m.getDay()] + ', ' + hebrew(m) + '<br><span>' + fmtG(m) + '</span>' + flag + '</td></tr>';
+      var flag = r.postponed ? ' <small>(' + T({ he: 'נדחית אחרי קיסרי', ru: 'перенос после кесарева', en: 'moved after Caesarean', fr: 'reportée après césarienne' }) + ')</small>' : (r.shabbat ? ' <small>(' + T({ he: 'שבת', ru: 'шабат', en: 'Shabbat', fr: 'Chabbat' }) + ')</small>' : (r.holiday ? ' <small>(' + holName(r.holiday) + ')</small>' : ''));
+      html += '<tr' + (i === 0 ? ' class="now"' : '') + '><td>' + dayW(b, false, true) + ' ' + fmtG(b) + '</td><td>' + dayW(m, false, true) + ', ' + hebHtml(m) + '<br><span>' + fmtG(m) + '</span>' + flag + '</td></tr>';
     }
     html += '</tbody></table>';
-    html += '<ul class="res-notes"><li>לידה אחרי השקיעה נחשבת ליום המחרת, והברית מתאחרת ביום.</li><li>ברגע שהבן ייוולד, חזרו לכאן עם התאריך המדויק, או פשוט כתבו לי.</li></ul>';
-    var wa = 'שלום גילעד 🙂 הלידה צפויה בסביבות ' + fmtG(expected) + '. אשמח להכיר ולדבר על הברית מראש.';
-    html += '<div class="actions" style="margin-top:1.4rem"><a class="btn btn-gold" href="https://wa.me/972584049049?text=' + encodeURIComponent(wa) + '"><svg class="ic"><use href="#wa"/></svg> נדבר כבר עכשיו</a><a class="btn btn-line" href="/mohel/madrich/">המדריך להכנה</a></div></div>';
+    html += '<ul class="res-notes"><li>' + T({ he: 'לידה אחרי השקיעה נחשבת ליום המחרת, והברית מתאחרת ביום.', ru: 'Роды после заката считаются следующим днём, и брит-мила сдвигается на день.', en: 'A birth after sunset counts as the next day, and the brit moves one day later.', fr: 'Une naissance après le coucher du soleil compte pour le lendemain, et la brit se décale d’un jour.' }) + '</li><li>' + T({ he: 'ברגע שהבן ייוולד, חזרו לכאן עם התאריך המדויק, או פשוט כתבו לי.', ru: 'Как только сын родится, вернитесь сюда с точной датой или просто напишите мне.', en: 'Once your son is born, come back here with the exact date, or just write to me.', fr: 'Dès que votre fils est né, revenez avec la date exacte, ou écrivez-moi.' }) + '</li></ul>';
+    var wa = T({ he: 'שלום גילעד 🙂 הלידה צפויה בסביבות ' + fmtG(expected) + '. אשמח להכיר ולדבר על הברית מראש.', ru: 'Здравствуйте, Гилад 🙂 Роды ожидаются около ' + fmtG(expected) + '. Хотелось бы познакомиться и заранее поговорить о брит-миле.', en: 'Hello Gilad 🙂 The birth is expected around ' + fmtG(expected) + '. I would love to get acquainted and talk about the brit in advance.', fr: 'Bonjour Gilad 🙂 La naissance est prévue vers le ' + fmtG(expected) + '. J’aimerais faire connaissance et parler de la brit à l’avance.' });
+    html += '<div class="actions" style="margin-top:1.4rem"><a class="btn btn-gold" href="https://wa.me/972584049049?text=' + encodeURIComponent(wa) + '"><svg class="ic"><use href="#wa"/></svg> ' + T({ he: 'נדבר כבר עכשיו', ru: 'Поговорим уже сейчас', en: 'Let\'s talk now', fr: 'Parlons-en dès maintenant' }) + '</a><a class="btn btn-line" href="' + P('/mohel/madrich/') + '">' + T({ he: 'המדריך להכנה', ru: 'Руководство по подготовке', en: 'The preparation guide', fr: 'Le guide de préparation' }) + '</a></div></div>';
     out.innerHTML = html; out.hidden = false; out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -211,11 +275,11 @@
       var born = r.value === 'born';
       whenRow.hidden = !born;
       document.getElementById('time-row').hidden = !born;
-      form.querySelector('button[type=submit]').textContent = born ? 'מתי הברית?' : 'הראו לי את התאריכים';
+      form.querySelector('button[type=submit]').textContent = born ? T({ he: 'מתי הברית?', ru: 'Когда брит-мила?', en: 'When is the brit?', fr: 'Quand a lieu la brit ?' }) : T({ he: 'הראו לי את התאריכים', ru: 'Покажите даты', en: 'Show me the dates', fr: 'Montrez-moi les dates' });
       if (born) updateSunset();
     });
   });
 
   // לבדיקות אוטומטיות
-  window.__moed = { compute: compute, hebrew: hebrew, sunset: sunset, holiday: holiday };
+  window.__moed = { compute: compute, hebrew: hebrew, sunset: sunset, holiday: holiday, hebHtml: hebHtml, dayW: dayW, holName: holName, cityName: cityName, lang: L };
 })();

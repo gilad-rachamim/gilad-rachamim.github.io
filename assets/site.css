@@ -60,6 +60,7 @@ p + p{margin-top:.9rem}
 .topnav a[aria-current=page]{color:var(--gold);border-color:rgba(201,165,92,.35)}
 .topnav .wa{color:var(--ink);background:var(--gold);font-weight:600}
 @media (max-width:640px){.topnav .wa{display:none}.brand b{font-size:1rem}}
+@media (max-width:640px){.topbar .brand{flex:0 1 auto;min-width:0}.brand img{flex:none}.brand b{min-width:0;overflow:hidden;text-overflow:ellipsis}}
 
 /* ===== hero משותף ===== */
 .hero{position:relative;padding:3rem 1.25rem 2.25rem;text-align:center;max-width:38rem;margin:0 auto;overflow:hidden}
@@ -216,3 +217,73 @@ html{scroll-padding-top:5rem;scroll-padding-bottom:6.5rem}
 .topnav a,.crumbs a,.site-foot .cols a{min-height:24px}
 /* קלט קובץ מוסתר: כשהוא בפוקוס, המסגרת מופיעה על הכפתור/התווית שרואים */
 label:has(+ input[type=file]:focus-visible),input[type=file]:focus-visible + label,label:has(input[type=file]:focus-visible){outline:3px solid var(--gold)!important;outline-offset:2px}
+/* ---------- hakraa-daf: page reading button + player (assets/hakraa-daf.js) ---------- */
+.hkd-top{flex:none;display:inline-flex;align-items:center;gap:.35rem;margin-inline-start:.6rem;padding:.3rem .75rem;min-height:36px;border:1px solid var(--gold,#c9a55c);border-radius:999px;background:transparent;color:var(--gold-hi,#e6c98a);font:inherit;font-size:.9rem;font-weight:700;line-height:1.2;cursor:pointer;white-space:nowrap}
+.hkd-top:hover,.hkd-open .hkd-top{background:var(--gold,#c9a55c);color:#16130f}
+html.hk-embed .hkd-top,html.hk-embed .hkd{display:none}
+.hkd{position:fixed;inset-inline:0;bottom:0;z-index:70;background:#1f1a14;color:#fbf5e7;border-top:2px solid var(--gold,#c9a55c);padding:.5rem .75rem calc(.55rem + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 22px rgba(0,0,0,.35);font-size:.95rem}
+.hkd[hidden]{display:none}
+.hkd-st{margin:0 auto .4rem;max-width:60rem;text-align:center;color:#fbf5e7;font-size:.9rem;line-height:1.4;min-height:1.3em}
+.hkd-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;max-width:60rem;margin:0 auto}
+.hkd-b{min-height:40px;min-width:40px;padding:.35rem .8rem;border:1px solid #c9a55c;border-radius:10px;background:transparent;color:#fbf5e7;font:inherit;font-weight:700;cursor:pointer;line-height:1.2}
+.hkd-b[hidden]{display:none}
+.hkd-b:hover{background:rgba(201,165,92,.2)}
+.hkd-play{background:#c9a55c;color:#16130f;min-width:6.2rem}
+.hkd-play:hover{background:#e6c98a}
+.hkd-rate{display:inline-flex;align-items:center;gap:.35rem;color:#fbf5e7;font-weight:700}
+.hkd-rate select{min-height:40px;padding:.2rem .4rem;border:1px solid #c9a55c;border-radius:10px;background:#16130f;color:#fbf5e7;font:inherit}
+.hkd-now{outline:2px solid #c9a55c;outline-offset:4px;border-radius:4px;scroll-margin-top:90px;scroll-margin-bottom:150px}
+html.hkd-open body{padding-bottom:7.5rem}
+html.hkd-open{scroll-padding-bottom:8.5rem}
+@media (max-width:560px){.hkd-top{margin-inline-start:.4rem;padding:.3rem .55rem;font-size:.85rem}.hkd-rate span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hkd-b{padding:.35rem .6rem}}
+@media (max-width:360px){.hkd-top-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (max-width:480px){html:not([lang|=he]) .hkd-top-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media print{.hkd,.hkd-top{display:none!important}.hkd-now{outline:0}}
+
+/* ===== שדרוג 3.12.2026: מדורים מתחלפים כהה/בהיר, חסד ותשלום "מכל הלב" ===== */
+.band{padding:0}
+.band>.wrap{padding-top:.25rem;padding-bottom:.25rem}
+.band section{border-top:0;padding:3.1rem 0}
+.band h2{font-size:clamp(1.8rem,7vw,2.3rem);margin-bottom:1.25rem}
+.band-light{background:linear-gradient(180deg,#fbf3e0,#f3e7cb);color:#2b2217;border-block:1px solid rgba(138,116,68,.35);
+  --gold:#7a5712;--gold-hi:#6b4c0e;--gold-soft:#9a7a3a;--cream:#2a2015;--parchment:#2b2217;--body:#3b3123;--muted:#5e5340;--ink:#f6ecd6;--line:rgba(122,87,18,.28)}
+.band-light .lead{color:#2a2015}
+.band-light .btn-gold{background:#c9a55c;color:#16130f}
+.band-light .btn-gold:hover{background:#dcbb74}
+.band-light .btn-line{border-color:#8a6a24;color:#2b2217}
+.band-light .btn-line:hover{border-color:#5e430a;color:#16130f;background:rgba(201,165,92,.18)}
+.band-light .four div{background:rgba(255,255,255,.55);border-color:rgba(122,87,18,.3)}
+.band-light .quote{background:rgba(255,255,255,.5)}
+.band-light .path li:not(:last-child)::after{background:rgba(122,87,18,.4)}
+.band-light .path li::before{background:#fbf3e0}
+.band-light details summary{color:#2a2015}
+.band-glow{background:radial-gradient(90% 70% at 50% 0%,rgba(201,165,92,.22),transparent 70%),linear-gradient(180deg,#1f1a14,#16130f)}
+.band-glow h2{color:var(--gold-hi)}
+.chesed .lead{font-size:1.3rem}
+.chesed .actions{justify-content:flex-start;margin-top:1.6rem}
+.heartcard{position:relative;text-align:center;padding:2.4rem 1.4rem 2.2rem;border-radius:22px;background:linear-gradient(170deg,#fffaf0,#f7ecd2);border:1px solid #c9a55c;box-shadow:0 18px 40px rgba(60,40,0,.18)}
+.heartcard h2{margin-bottom:1.2rem}
+.heartcard p{font-family:var(--serif);font-size:1.3rem;line-height:1.75;color:#2a2015}
+.heartcard p+p{margin-top:.8rem}
+.heartcard .blessing{font-size:clamp(2.1rem,9vw,3rem);font-weight:700;line-height:1.2;color:#7a5712;margin-top:1.4rem}
+.heartcard .heart{display:block;width:2.6rem;height:2.6rem;margin:0 auto 1rem;color:#b08a3c;fill:none;stroke:currentColor;stroke-width:1.4}
+.bigquote{position:relative;margin:2rem 0;padding:1.6rem 1.3rem 1.3rem;border:0!important;border-radius:18px;background:linear-gradient(170deg,rgba(201,165,92,.16),rgba(201,165,92,.04))!important;font-family:var(--serif);font-size:clamp(1.35rem,5.4vw,1.75rem);line-height:1.6;color:var(--cream)}
+.bigquote::before{content:"״";position:absolute;top:-.35rem;inset-inline-start:.9rem;font-size:4.5rem;line-height:1;color:var(--gold);opacity:.7}
+.bigquote cite{display:block;margin-top:.7rem;font:400 .95rem var(--sans);font-style:normal;color:var(--muted)}
+.halo{position:relative;width:11rem;height:11rem;margin:0 auto 1.5rem;display:grid;place-items:center}
+.halo::before{content:"";position:absolute;inset:-1.6rem;border-radius:50%;background:radial-gradient(circle,rgba(220,187,116,.55),rgba(201,165,92,.15) 55%,transparent 72%);animation:breathe 5s ease-in-out infinite;pointer-events:none}
+.halo .portrait,.halo .photo{position:relative;margin:0!important;width:100%;height:100%}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+@supports (animation-timeline:view()){.reveal{animation:rvl linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@keyframes rvl{from{transform:translateY(22px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none!important}.halo::before{animation:none;opacity:.8}}
+
+/* מחליף ארבע השפות (tools/i18n.py): גובה קבוע, בלי JS */
+.hk-lang{display:flex;justify-content:center;align-items:center;gap:.15rem;min-height:46px;padding:2px 6px;border-bottom:1px solid var(--line,#8884);font-size:.92rem;box-sizing:border-box}
+.hk-lang a{display:inline-flex;align-items:center;min-height:40px;padding:0 .7rem;border:1px solid transparent;border-radius:99px;text-decoration:none;color:inherit;white-space:nowrap}
+.hk-lang a[aria-current=page]{border-color:currentColor;font-weight:700}
+.hk-lang a:hover,.hk-lang a:focus-visible{text-decoration:underline}
+.lang-hint{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:90;display:flex;gap:.6rem;align-items:center;justify-content:center;max-width:32rem;margin:0 auto;padding:.5rem .7rem;border-radius:14px;background:#14202b;color:#fff;box-shadow:0 6px 24px #0006;font-size:.95rem}
+.lang-hint a{color:#fff;font-weight:700;text-decoration:underline;min-height:40px;display:inline-flex;align-items:center}
+.lang-hint button{background:none;border:0;color:#fff;font-size:1.4rem;min-width:40px;min-height:40px;cursor:pointer}
+@media print{.lang-hint{display:none}}

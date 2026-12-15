@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // זמנים לבסיס: זמני היום ושבת לפי GPS או קואורדינטות, מ-@hebcal/core 6.14.7 (jsdelivr), כמו בלוח השבועי.
 // המיקום האחרון נשמר בטלפון (localStorage) ולא נשלח לשום מקום.
 (function () {
@@ -21,7 +22,8 @@
     ['מנחה קטנה', function (z) { return z.minchaKetana(); }],
     ['פלג המנחה', function (z) { return z.plagHaMincha(); }],
     ['שקיעה', function (z) { return z.sunset(); }, 1],
-    ['צאת הכוכבים', function (z) { return z.tzeit(8.5); }]
+    ['צאת הכוכבים', function (z) { return z.tzeit(8.5); }],
+    ['צאת הכוכבים לרבנו תם (72 דקות)', function (z) { return new Date(z.sunset().getTime() + 72 * 60000); }]
   ];
   var st = { place: CITIES[0][0], name: 'ירושלים', candle: 'auto', elev: '' };
   try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) Object.keys(sv).forEach(function (k) { st[k] = sv[k]; }); } catch (e) {}
@@ -130,9 +132,9 @@
       var main = t(x[1](z)), alt = x[3] ? ' <small>מג״א: ' + t(x[3](z)) + '</small>' : '';
       return '<tr' + (x[2] ? ' class="hl"' : '') + '><td>' + x[0] + alt + '</td><td class="t">' + main + '</td></tr>';
     }).join('');
-    res.innerHTML = '<h3>יום ' + DAYS[d.getDay()] + ', ' + hd + '</h3><p class="zm-st">' + where + '</p>' +
+    res.innerHTML = '<h2>יום ' + DAYS[d.getDay()] + ', ' + hd + '</h2><p class="zm-st">' + where + '</p>' +
       '<table class="zm-tbl">' + rows + '</table>' + exact(gl, d, ll, city) +
-      '<h3 style="margin-top:1.2rem">שבת' + (parsha ? ' ' + parsha : '') + '</h3>' +
+      '<h2 style="margin-top:1.2rem">שבת' + (parsha ? ' ' + parsha : '') + '</h2>' +
       '<div class="zm-shab"><div><b>' + t(candle) + '</b><span>הדלקת נרות, שישי<br>(' + mins + ' דק׳ לפני השקיעה)</span></div><div><b>' + t(havdala) + '</b><span>צאת השבת</span></div></div>';
     lastText = 'זמני היום – יום ' + DAYS[d.getDay()] + ', ' + hd + '\n' + where + '\n\n' +
       ZM.map(function (x) { return x[0] + ': ' + t(x[1](z)); }).join('\n') +
@@ -146,6 +148,18 @@
     (navigator.clipboard ? navigator.clipboard.writeText(lastText) : Promise.reject()).then(function () { b.textContent = 'הועתק ✓'; setTimeout(function () { b.textContent = 'להעתיק'; }, 1800); }).catch(function () {});
     if (window.toolUsed) window.toolUsed('zmanim', { how: 'copy' });
   });
-  function start() { H = window.hebcal; draw(); }
+  function sunTable() {  // טבלת 30 ימי השקיעה בדף עיר: מתחילה תמיד מהיום, כדי שלא תתיישן
+    var tb = document.querySelector('[aria-labelledby="zm-sun-h"] table');
+    var c = CITIES.filter(function (x) { return x[3] === FIXED; })[0];
+    if (!tb || !c) return;
+    var ll = c[0].split(',').map(Number), gl = new H.GeoLocation('', ll[0], ll[1], 0, 'Asia/Jerusalem');
+    var days = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'], d0 = parse(iso(new Date())), rows = [tb.rows[0].outerHTML];
+    for (var i = 0; i < 30; i++) {
+      var d = add(d0, i), z = new H.Zmanim(gl, d, false);
+      rows.push('<tr><td>יום ' + days[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + '</td><td class="t">' + t(z.sunset()) + '</td><td class="t">' + t(z.tzeit(8.5)) + '</td></tr>');
+    }
+    tb.innerHTML = rows.join('');
+  }
+  function start() { H = window.hebcal; draw(); sunTable(); }
   if (H) start(); else { var sc = document.querySelector('script[data-hebcal]'); if (sc) sc.addEventListener('load', start); }
 })();

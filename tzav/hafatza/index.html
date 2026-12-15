@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>צו השעה: חומר להפצה</title>
+<meta property="og:title" content="צו השעה: חומר להפצה בשתי לחיצות"><meta property="og:image" content="https://hakelim.com/assets/og-tzav.jpg?v=2">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4QR4583VST')</script>
+<style>
+body{margin:0;background:#7d0000;color:#fff;font-family:Assistant,Arial,sans-serif;font-size:1.06rem;line-height:1.55}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{color:#ffe14d;font-size:2rem;margin:8px 0}h2{font-size:1.35rem;margin:28px 0 8px}
+.card{background:#fff;color:#5a0000;border-radius:16px;padding:14px;margin:12px 0}
+.card p{margin:0 0 12px;white-space:pre-line}
+.btn{display:block;width:100%;box-sizing:border-box;min-height:56px;border:0;border-radius:14px;background:#3ddc84;color:#062b16;font:inherit;font-weight:800;font-size:1.15rem;text-align:center;text-decoration:none;line-height:56px;cursor:pointer}
+.imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.imgs img{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:8px}
+.imgs .btn{font-size:1rem}
+a{color:#ffe14d}
+</style></head><body><main>
+<h1>חומר להפצה</h1>
+<p>לוחצים על הכפתור הירוק, בוחרים למי, ושולחים.</p>
+<h2>עדכון להכרזות: כמה נשאר</h2>
+<div class="card"><p id="upd">טוען את המספרים…</p><a class="btn" id="updbtn" data-k="update" href="#" target="_blank" rel="noopener">לשלוח בווטסאפ</a></div>
+<h2>הודעות לקבוצות</h2>
+<div id="msgs"></div>
+<h2>סרטון ולוגו</h2>
+<p><a class="btn" href="/assets/tzav-video.mp4?v=7" download="tzav.mp4">להוריד את הסרטון (עם קול)</a></p>
+<p>הסרטון לא צויר ביד במיוחד: כמו כל צו השעה, הוא נוצר בכלים של <a href="/kelim/">מיזם הכלים</a>. אפשר <a href="/esek/animatzia/">ליצור אנימציה בחינם</a> גם לעסק או לקבוצה שלכם.</p>
+<p><a class="btn" href="/assets/tzav-logo.jpg" download="tzav-logo.jpg">להוריד את הלוגו</a></p>
+<h2>סטטוס</h2>
+<p>לוחצים "לסטטוס", בוחרים ווטסאפ ואז "הסטטוס שלי".</p>
+<div class="imgs">
+<div><img src="/assets/tzav-s1.jpg?v=da875be6" alt="צו השעה! לומדים תורה עד שהממשלה הרעה תיפול" width="1080" height="1920"><button class="btn" data-img="1">לסטטוס</button></div>
+<div><img src="/assets/tzav-s2.jpg?v=d1b5d8d0" alt="חמש דקות. ספר שלם." width="1080" height="1920"><button class="btn" data-img="2">לסטטוס</button></div>
+<div><img src="/assets/tzav-s3.jpg?v=720bec2e" alt="כמה נשאר לסיים?" width="1080" height="1920"><button class="btn" data-img="3">לסטטוס</button></div>
+</div>
+<p>מתי: מוצ״ש בערב פתיחת שבוע, שלישי תזכורת, חמישי "כמה נשאר". <a id="board" href="/tzav/">ללוח</a></p>
+</main>
+<script>
+(function(){
+var r=new URLSearchParams(location.search).get('ref')||'';
+var LINK='https://hakelim.com/tzav/?utm_source=whatsapp&utm_medium=share&utm_campaign=tzav-video'+(/^[0-9a-f]{10}$/.test(r)?'&ref='+r:'');
+document.getElementById('board').href=LINK.replace('https://hakelim.com','');
+function wa(t){return 'https://wa.me/?text='+encodeURIComponent(t+'\n'+LINK)}
+function used(k){if(window.gtag)gtag('event','tzav_share',{kind:k})}
+var MSG=[
+['קצרה','צו השעה! לומדים עד שתיפול\nלוקחים חלק קטן, לומדים, מסמנים.\nיחד משלימים ספרים שלמים כל שבוע.\nבחינם, בלי הרשמה.\nאיזה חלק אתה לוקח?'],
+['רגילה','חמש דקות שלך משלימות ספר שלם\n"צו השעה! לומדים עד שתיפול":\nבוחרים חלק קטן: תנ״ך, משנה, דף גמרא, הלכה או רמב״ם.\nלומדים, מסמנים "למדתי", והחלק נרשם.\nכל אחד בקצב שלו, ויחד מסיימים ספרים.\nבחינם, בלי הרשמה.'],
+['לקבוצת הפעילים (עם הסרטון)','צו השעה! הסרטון החדש כאן 🎬\nשולחים אותו לסטטוס ולקבוצות, ובכל הודעה שמים את הקישור.\nכל מי שמצטרף דרככם נספר לכם.\nלומדים עד שתיפול.'],
+['לקראת שבת','כמה נשאר לסיים לפני שבת?\nבלוח רואים אילו חלקים עוד פנויים השבוע.\nמי שיכול לוקח חלק קטן, לומד ומסמן.\nגם פרק אחד מקרב אותנו לסיום.\nבחינם, בלי הרשמה.']];
+var box=document.getElementById('msgs');
+MSG.forEach(function(m){var d=document.createElement('div');d.className='card';var p=document.createElement('p');p.textContent=m[1];var a=document.createElement('a');a.className='btn';a.href=wa(m[1]);a.target='_blank';a.rel='noopener';a.textContent='לשלוח בווטסאפ ('+m[0]+')';a.onclick=function(){used('msg')};d.appendChild(p);d.appendChild(a);box.appendChild(d)});
+// עדכון חי: רק מספרים אמיתיים מהלוח
+var NAMES={avot:['פרקי אבות',6],tehillim:['תהילים',150],mishnah:['משנה',525],teshuva:['הלכות תשובה',10],deot:['הלכות דעות',7],peirush:['פירוש הרמב״ם',525],
+torah:['תורה',187],neviim:['נביאים',380],ketuvim:['כתובים',362],bavli:['דפי גמרא',2684],rambam:['משנה תורה',1006],orach:['שו״ע אורח חיים',697],yoreh:['שו״ע יורה דעה',403],ezer:['שו״ע אבן העזר',178],choshen:['שו״ע חושן משפט',427]};
+var upd=document.getElementById('upd'),ub=document.getElementById('updbtn');
+function set(t){upd.textContent=t;ub.href=wa(t)}
+set('עדכון צו השעה: קחו חלק והשלימו איתנו עד מוצ״ש.');
+fetch('https://kelim-chaluka.gilad4049.workers.dev/b/h6rsbwr2').then(function(x){return x.json()}).then(function(x){
+var s=x.s,lines=[];s.m.sets.forEach(function(k){if(!NAMES[k])return;var got=s.sets[k].taken.split('2').length-1;if(got)lines.push('• '+NAMES[k][0]+': נשארו '+(NAMES[k][1]-got))});
+set('צו השעה: כמה נשאר עד מוצ״ש\n'+(lines.join('\n')||'תנ״ך, ש״ס, משנה והלכה: הכול פתוח השבוע')+'\nנלמדו השבוע: '+s.done+'\nכל אחד לוקח חלק אחד:')}).catch(function(){});
+ub.onclick=function(){used('update')};
+// התמונות נטענות מראש, כדי שהשיתוף ייפתח בלחיצה אחת
+var files={};
+[1,2,3].forEach(function(n){fetch('/assets/tzav-s'+n+'.jpg?v=2').then(function(x){return x.blob()}).then(function(b){files[n]=new File([b],'tzav-'+n+'.jpg',{type:'image/jpeg'})}).catch(function(){})});
+Array.prototype.forEach.call(document.querySelectorAll('[data-img]'),function(b){b.onclick=function(){
+var n=b.getAttribute('data-img'),f=files[n];used('status');
+if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:LINK}).catch(function(){});
+else{var a=document.createElement('a');a.href='/assets/tzav-s'+n+'.jpg?v=2';a.download='tzav-'+n+'.jpg';a.click()}}});
+})();
+</script></body></html>

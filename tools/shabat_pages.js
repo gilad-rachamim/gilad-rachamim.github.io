@@ -92,18 +92,25 @@ const SHARE = '<div class="share-row"><a class="btn btn-line btn-sm" href="#" da
     og_title: 'מתי נכנסת השבת ומתי יוצאת? לפי העיר שלכם',
     priority: '0.8',
     crumbs: [[TOOL_NAME, null]],
-    head: HEAD + faqLd(qa), foot: FOOT
+    alt: { he: '/kodesh/shabat/', en: '/kodesh/shabat/en/', ru: '/kodesh/shabat/ru/' },
+    head: '<link rel="stylesheet" href="/assets/lang-switch.css">' + HEAD + faqLd(qa), foot: FOOT
   };
   const body = `<header class="k-hero">
   <h1>צאת שבת וכניסת שבת השבוע</h1>
   <p class="sub">מתי נכנסת השבת ומתי יוצאת שבת השבוע, לפי העיר שלכם. מתעדכן לבד בכל שבוע.</p>
 </header>
+<nav class="gr-lang no-print" aria-label="Language / שפה / Язык"><a href="/kodesh/shabat/" lang="he" hreflang="he" aria-current="page">עברית</a><a href="/kodesh/shabat/en/" lang="en" hreflang="en">English</a><a href="/kodesh/shabat/ru/" lang="ru" hreflang="ru">Русский</a></nav>
 ${tool(null)}
 <section class="k-sec" aria-labelledby="sb-cities-h">
   <h2 id="sb-cities-h">זמני השבת בכל הערים</h2>
   <p class="lead2">לוחצים על שם העיר ומקבלים את הדף שלה, עם השבתות הבאות.</p>
   <div id="sb-cities">${C.citiesHtml(fri)}</div>
   ${SHARE}
+</section>
+<section class="k-sec" aria-labelledby="sb-zm-h">
+  <h2 id="sb-zm-h">שעת השקיעה וזמני היום בכל עיר</h2>
+  <p class="lead2">ביום שישי בודקים גם את השקיעה עצמה, ובשאר השבוע את הנץ, קריאת שמע ומנחה. לכל עיר יש לוח משלה:</p>
+  <nav class="sb-chips" aria-label="זמני היום לפי עיר">${CITIES.map(c => `<a href="/kodesh/zmanim/${c[0]}/">זמני היום ב${c[1]}</a>`).join('')}</nav>
 </section>
 <!--seo-txt-->
 <section class="k-sec seo-txt" aria-labelledby="seo-h">
@@ -123,6 +130,7 @@ ${tool(null)}
   <p>לכל אחת מ-${CITIES.length} הערים יש דף משלה עם זמני השבת הקרובה, פרשת השבוע ולוח לשבתות הבאות. הדפים מתעדכנים לבד בכל שבוע, כך שאפשר לשמור את הקישור ולחזור אליו. בין הערים: ירושלים, תל אביב, חיפה, באר שבע, בני ברק, פתח תקווה, אשדוד, נתניה, ראשון לציון, בית שמש, מודיעין, צפת, טבריה, חברון, אילת ועוד.</p>
   <h3>שבת בחו"ל ובדרכים</h3>
   <p>בחופשה או בנסיעה לחו"ל הזמנים משתנים מאוד. בצפון אירופה בקיץ השבת יכולה להיכנס אחרי 21:00. הכפתור "המיקום שלי" מחשב את הזמנים לכל מקום בעולם לפי הטלפון. כדאי לבדוק לפני יום שישי, כשיש עדיין קליטה.</p>
+  <p>פרשת השבוע: <a href="/kodesh/parasha/">דבר תורה לפרשת השבוע, הפטרת השבוע ועליות</a>.</p>
 </section>
 ${faqHtml(qa)}
 <!--/seo-txt-->

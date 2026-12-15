@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // T – הלוח השבועי לבית הכנסת ביחידה (כלי קודש, רבנות צבאית). גם לכל בית כנסת.
 // זמני היום, פרשה וחגים מ-@hebcal/core (נטען מ-jsdelivr). התוכן של הרב נשמר בטלפון (localStorage).
 (function () {

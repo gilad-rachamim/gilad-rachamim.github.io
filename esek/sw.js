@@ -1,8 +1,8 @@
 // service worker של תת-אתר בהכלים של גילעד רחמים (נוצר ע"י build.py, לא לערוך את העותק בתיקיית האתר).
 // דפים: קודם רשת, ואם אין אינטרנט – מהשמור. קבצים קבועים (css/js/גופנים): קודם שמור.
 // בקשות לשרתים אחרים (התמלול, גוגל) לא נוגעים בהן.
-var CACHE = 'esek-202611191849';
-var PRECACHE = ["/esek/", "/esek/mivtza/", "/esek/ptiha/", "/esek/qr/", "/esek/seo/", "/esek/tafrit/", "/esek/tfutsa/", "/assets/site.css?v=b4546dc2", "/assets/kelim.css?v=f8bd50a8", "/assets/kelim.js?v=d9a3fa1f", "/assets/track.js?v=434e0942", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-esek-192.png", "/assets/esek.css?v=c4c0dedb"];
+var CACHE = 'esek-202612160034';
+var PRECACHE = ["/esek/animatzia/", "/esek/hazmana-vatsap/", "/esek/", "/esek/logo/", "/esek/misadot/", "/esek/mivtza/", "/esek/prospekt/", "/esek/ptiha/", "/esek/qr/", "/esek/seo/", "/esek/status/", "/esek/tafrit/", "/esek/tfutsa/", "/esek/tmchur-mana/", "/esek/tmunat-profil/", "/assets/site.css?v=416f172f", "/assets/kelim.css?v=fc6db9fc", "/assets/kelim.js?v=26ed10ae", "/assets/hakraa-daf.js?v=d0d9063c", "/assets/track.js?v=23aa1bf6", "/assets/discover.js?v=2f413188", "/assets/discover2.js?v=a5382cd9", "/assets/helper.js?v=77d66a87", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-esek-192.png", "/assets/esek.css?v=57a23893"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }).catch(function () {}).then(function () { return self.skipWaiting(); }));
 });
@@ -62,7 +62,7 @@ self.addEventListener('fetch', function (e) {
     return;
   }
   // קבצים גדולים (מודל הסרת הרקע של הסטודיו, 46MB): הכלי שומר אותם בעצמו, בלי הורדה חוזרת ברקע בכל שימוש
-  if (/^\/assets\/vendor\/(isnet|onnxruntime-web|pyodide)\//.test(url.pathname)) return;
+  if (/^\/assets\/vendor\/(isnet|onnxruntime-web|pyodide|speaker|tesseract|libheif|zxing)\//.test(url.pathname)) return;
   if (/^\/assets\//.test(url.pathname)) {
     e.respondWith(caches.match(req).then(function (hit) {
       var net = fetch(req).then(function (r) {
@@ -79,13 +79,22 @@ self.addEventListener('push', function (e) {
   var page = '/kelim/machshev/chadashot/';
   e.waitUntil(fetch('https://kelim-news.gilad4049.workers.dev/latest?from=push', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (ed) {
     var first = ed && ed.sections && ed.sections.main && ed.sections.main[0];
-    return self.registration.showNotification('החדשות ב-3 דקות – סיכום ' + ((ed && ed.name) || 'חדש'), {
+    var n = (ed && ed.name) || 'סיכום חדש';
+    return self.registration.showNotification('החדשות ב-3 דקות – ' + (/^(בוקר|צהריים|ערב)$/.test(n) ? 'סיכום ' + n : n), {
       body: first ? first.text : 'הסיכום החדש מחכה לך', icon: '/assets/icon-kelim-192.png', badge: '/assets/icon-kelim-192.png',
       tag: 'kelim-news', lang: 'he', dir: 'rtl', data: { url: page }
     });
   }).catch(function () {
     return self.registration.showNotification('החדשות ב-3 דקות', { body: 'הסיכום החדש מחכה לך', icon: '/assets/icon-kelim-192.png', tag: 'kelim-news', lang: 'he', dir: 'rtl', data: { url: page } });
   }));
+});
+// הדפדפן החליף את המנוי: נרשמים מחדש כדי שההתראות לא ייפסקו בשקט
+self.addEventListener('pushsubscriptionchange', function (e) {
+  var old = e.oldSubscription;
+  if (!old) return;
+  e.waitUntil(self.registration.pushManager.subscribe(old.options).then(function (s) {
+    return fetch('https://kelim-news.gilad4049.workers.dev/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: s.endpoint }) });
+  }).catch(function () {}));
 });
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();

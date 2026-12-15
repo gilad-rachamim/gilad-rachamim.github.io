@@ -24,14 +24,6 @@
    ]
   },
   {
-   "type": "shot",
-   "dur": 6.5,
-   "title": "ככה זה *נראה*",
-   "img": "shots/auto/eruim_hazmana.jpg",
-   "scroll": -831,
-   "caption": "חתונה, בר מצווה, חינה, יום הולדת או חנוכת בית"
-  },
-  {
    "type": "cards",
    "dur": 7.5,
    "title": "מה יש *בתחום?*",

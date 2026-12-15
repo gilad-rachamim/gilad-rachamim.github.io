@@ -1,0 +1,19 @@
+{
+ "logo": "logo.png",
+ "demo": true,
+ "color": "#156556",
+ "color2": "#eb961e",
+ "name": "לוי ושות', רואי חשבון (עסק לדוגמה)",
+ "phone": "050-000-0000",
+ "whatsapp": "972584049049",
+ "tools": [
+  "kesef/mas-atzmai"
+ ],
+ "cta": "יש שאלה על המס שלכם? כתבו לנו.",
+ "msg": "שלום, חישבתי במחשבון המס לעצמאי שלכם ויש לי שאלה.",
+ "plan": "290",
+ "credit": "gift",
+ "gift": true,
+ "kind": "roe-atzmai",
+ "gift_date": "2026-11-29"
+}

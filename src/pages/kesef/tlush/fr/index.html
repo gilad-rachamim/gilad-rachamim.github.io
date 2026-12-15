@@ -1,0 +1,154 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tlush",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tlush_fr",
+ "title": "Salaire minimum Israël 2026 : vérifiez votre fiche de paie",
+ "description": "Salaire minimum Israël 2026 : recopiez quelques chiffres de votre fiche de paie et vérifiez salaire, retraite et congés. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Que vérifie l'outil sur la fiche de paie ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Si le salaire dépasse le salaire minimum, s'il y a un versement pour la retraite, combien a été retenu sur le brut, et les soldes de congés et de maladie. Il propose aussi des questions à poser à l'employeur.\"}}, {\"@type\": \"Question\", \"name\": \"Ma fiche de paie est-elle envoyée sur Internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La fiche de paie n'est envoyée nulle part, et les chiffres sont enregistrés uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on remplir les champs à partir d'une fiche de paie en PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Un bouton essaie de remplir les champs à partir du fichier PDF de la fiche de paie. Vérifiez que les chiffres sont corrects.\"}}, {\"@type\": \"Question\", \"name\": \"La vérification remplace-t-elle un conseil juridique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C'est une vérification générale. Pour une question sur vos droits, adressez-vous à Kol Zchut, à la Histadrout ou à un avocat en droit du travail.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela fonctionne aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s'ouvre dans le navigateur du téléphone comme de l'ordinateur, et il n'y a rien à installer.\"}}, {\"@type\": \"Question\", \"name\": \"Quel est le salaire minimum en Israël ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depuis avril 2026, 6 443,85 ₪ par mois à temps plein, soit 35,40 ₪ de l’heure.\"}}, {\"@type\": \"Question\", \"name\": \"Quel est le salaire horaire minimum en Israël ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"35,40 ₪ de l’heure depuis avril 2026. L’outil compare ce chiffre au salaire avant retenues, hors heures supplémentaires et transport.\"}}, {\"@type\": \"Question\", \"name\": \"Comment lire une fiche de paie israélienne (tlouch) ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Commencez par le brut ( סך הכל תשלומים ), le net ( שכר נטו לתשלום ) et les lignes de retraite. Cherchez ensuite les soldes de congés et de maladie.\"}}, {\"@type\": \"Question\", \"name\": \"La retraite est-elle obligatoire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui : au moins 6 % à la charge du salarié, et, à la charge de l’employeur, 6,5 % de cotisation retraite et 6 % d’indemnité de licenciement. Chez un nouvel employeur, les versements commencent après 6 mois, ou dès le premier jour si vous aviez déjà une caisse.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire si je suis payé sous le minimum ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vérifiez les chiffres, puis demandez une explication à l’employeur. Pour vos droits, adressez-vous à Kol Zchut, à la Histadrout ou à un avocat en droit du travail.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de jours de congé a-t-on en Israël ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cela dépend de l’ancienneté. Les premières années, au moins 12 jours ouvrés par an pour une semaine de 5 jours.\"}}]}</script>",
+ "og_title": "Vérification de fiche de paie israélienne",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Fiche de paie",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Salaire minimum Israël : vérifiez votre tlouch</h1>
+  <p class="sub">Recopiez quelques chiffres de votre tlouch (fiche de paie) et voyez si l'essentiel est en place : salaire minimum, retraite, congés et maladie. Et quoi demander à votre employeur.</p>
+</header>
+
+<div class="tool" id="tlush">
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="p-lbl">Résultat</div>
+    <div class="big" id="p-big">Remplissez ci-dessous</div>
+    <div class="sub2" id="p-sub"></div>
+    <div class="stats">
+      <div><b id="p-gross">₪0</b><span>Brut</span></div>
+      <div><b id="p-net">₪0</b><span>Net</span></div>
+      <div><b id="p-cut">-</b><span>Retenu sur le brut</span></div>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Votre emploi</h2>
+    <div class="seg" id="p-kind" role="group" aria-label="Type de poste">
+      <button type="button" data-v="full" aria-pressed="true">Temps plein</button>
+      <button type="button" data-v="part" aria-pressed="false">Temps partiel</button>
+      <button type="button" data-v="hour" aria-pressed="false">À l'heure</button>
+    </div>
+    <div class="grid2" style="margin-top:.7rem">
+      <label class="field" id="p-pct-w" hidden><span>Taux d'activité (%)</span><input id="p-pct" class="num-in" inputmode="decimal" placeholder="50"></label>
+      <label class="field" id="p-hours-w" hidden><span>Heures par mois</span><input id="p-hours" class="num-in" inputmode="decimal" placeholder="120"></label>
+      <label class="field"><span>Depuis combien de mois y travaillez-vous ?</span><input id="p-months" class="num-in" inputmode="numeric" placeholder="14"></label>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Les chiffres de la fiche de paie</h2>
+    <p class="note">Les intitulés changent d'un employeur à l'autre. À côté de chaque champ figure le nom habituel de la ligne, en hébreu.</p>
+    <label class="add" for="p-pdf" style="display:block;text-align:center;margin-top:.6rem">📄 J'ai ma fiche de paie en PDF – essayer de remplir à partir du fichier</label>
+    <input type="file" id="p-pdf" accept=".pdf,application/pdf" hidden>
+    <div class="cancel-box" id="p-pdf-out" hidden role="status"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <label class="field"><span>Brut <small class="note"><span lang="he" dir="rtl">"סך הכל תשלומים"</span></small></span><input id="p-g" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Net <small class="note"><span lang="he" dir="rtl">"שכר נטו לתשלום"</span></small></span><input id="p-n" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Heures sup. et transport <small class="note">total des deux</small></span><input id="p-x" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Retraite, retenue sur vous <small class="note"><span lang="he" dir="rtl">"קרן פנסיה / תגמולי עובד"</span></small><small style="color:var(--good);font-weight:700">💰 Votre épargne, pas une dépense</small></span><input id="p-ee" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Retraite, part employeur <small class="note"><span lang="he" dir="rtl">"תגמולי מעביד"</span></small><small style="color:var(--good);font-weight:700">💰 Épargne à votre nom, versée par l'employeur</small></span><input id="p-er" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Indemnité (pitsouim), employeur <small class="note"><span lang="he" dir="rtl">"פיצויים"</span></small></span><input id="p-pz" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <label class="field"><span>Keren hishtalmout, votre part<small style="color:var(--good);font-weight:700">💰 Votre épargne, pas une dépense</small></span><input id="p-he" class="num-in" inputmode="decimal" placeholder="₪ (si présent)"></label>
+      <label class="field"><span>Keren hishtalmout, employeur<small style="color:var(--good);font-weight:700">💰 Épargne à votre nom, versée par l'employeur</small></span><input id="p-hr" class="num-in" inputmode="decimal" placeholder="₪ (si présent)"></label>
+      <label class="field"><span>Solde de jours de congé</span><input id="p-vac" class="num-in" inputmode="decimal" placeholder="Jours"></label>
+      <label class="field"><span>Solde de jours de maladie</span><input id="p-sick" class="num-in" inputmode="decimal" placeholder="Jours"></label>
+    </div>
+  </section>
+
+  <section class="box" id="p-res" hidden>
+    <h2>Ce que nous avons trouvé</h2>
+    <ul class="why" id="p-list"></ul>
+  </section>
+
+  <section class="cancel-box" id="p-ask" hidden>
+    <b>Quoi demander à l'employeur (ou à la personne qui établit les fiches de paie)</b>
+    <ul id="p-ask-list"></ul>
+  </section>
+
+  <section class="box">
+    <h2>D'un mois à l'autre</h2>
+    <p class="note">Enregistrez la fiche de paie de chaque mois et voyez ce qui a changé depuis le mois précédent.</p>
+    <div class="grid2" style="margin-top:.6rem;align-items:end">
+      <label class="field"><span>Mois de la fiche de paie</span><input type="month" id="p-month"></label>
+      <button class="big-btn" type="button" id="p-keep" style="margin:0">Enregistrer le mois</button>
+    </div>
+    <p class="saved" id="p-kept" role="status"></p>
+    <div id="p-hist-box" hidden>
+      <div class="cancel-box" id="p-diff" style="margin-top:.6rem"></div>
+      <div class="whatif"><table>
+        <thead><tr><th>Mois</th><th>Brut</th><th>Net</th><th></th></tr></thead>
+        <tbody id="p-hist"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <button class="big-btn soft" type="button" id="p-print">Imprimer ou enregistrer en PDF</button>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>Selon la loi israélienne, à jour en novembre 2026 : salaire minimum de 6 443,85 ₪ à temps plein, 35,40 ₪ de l'heure (depuis avril 2026). Retraite obligatoire : 6 % à la charge du salarié ; à la charge de l'employeur, 6,5 % de cotisation retraite et 6 % d'indemnité de licenciement. Dans une branche couverte par une convention collective ou un arrêté d'extension, vous pouvez avoir droit à davantage.</span></div>
+  <div class="local-note"><span class="ic2">💰</span><span>La retraite et la keren hishtalmout sont une épargne à votre nom. Une partie de l'argent de la retraite sert aux frais de gestion et à l'assurance.</span></div>
+  <div class="local-note"><span class="ic2">📅</span><span>Le salaire minimum est actualisé chaque année au 1er avril. Sur une fiche de paie d'avril ou postérieure, vérifiez que le chiffre indiqué ici est à jour.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Enregistré uniquement sur votre téléphone. La fiche de paie elle-même n'est envoyée nulle part.</span></div>
+  <div class="data-acts"><a class="linkish" href="https://www.kolzchut.org.il/he/%D7%AA%D7%9C%D7%95%D7%A9_%D7%A9%D7%9B%D7%A8" target="_blank" rel="noopener">La fiche de paie sur Kol Zchut (en hébreu)</a><button class="linkish" type="button" data-wipe="tlush">Effacer du téléphone</button></div>
+</div>
+
+<p class="not-advice"><b>Ceci est un calculateur, pas un conseil.</b> La vérification est générale et se base sur ce que vous avez saisi. Pour une question sur vos droits : Kol Zchut, la Histadrout ou un avocat en droit du travail.</p>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment lire une fiche de paie israélienne (tlouch)</h2>
+  <p>Un tlouch maskoret (fiche de paie) est rempli de chiffres et d'abréviations, et la plupart des gens ne regardent que la dernière ligne. Cet outil aide à vérifier que l'essentiel est en place. Il convient aux jeunes qui occupent un premier emploi, aux salariés payés à l'heure et à tous ceux qui veulent comprendre ce qui est écrit sur leur fiche de paie.</p>
+  <h3>Comment vérifier</h3>
+  <p>Choisissez le type de poste : temps plein, temps partiel ou à l'heure. Recopiez ensuite quelques chiffres de la fiche de paie : brut, net, les versements retraite du salarié et de l'employeur, l'indemnité de licenciement et les soldes de congés et de maladie. Les intitulés changent d'un employeur à l'autre : à côté de chaque champ figure donc le nom habituel de la ligne. Si vous avez la fiche de paie en PDF, vous pouvez essayer de remplir les champs à partir du fichier.</p>
+  <h3>Ce que vous obtenez</h3>
+  <p>L'outil présente en français simple ce qu'il a trouvé : si le salaire dépasse le salaire minimum, s'il y a un versement pour la retraite et combien a été retenu sur le brut. Il prépare aussi une liste de questions à poser à l'employeur ou à la personne qui établit les fiches de paie. Vous pouvez enregistrer la fiche de chaque mois pour voir ce qui a changé depuis le mois précédent, et imprimer ou enregistrer en PDF.</p>
+  <h3>Bon à savoir</h3>
+  <p>La vérification est générale : elle se base sur les chiffres que vous avez saisis et sur les règles détaillées sur cette page, avec leur date de mise à jour. Le salaire minimum est actualisé chaque année, et les branches couvertes par une convention collective peuvent prévoir des droits supplémentaires. C'est un calculateur et non un conseil : pour une question sur vos droits, adressez-vous à Kol Zchut, à la Histadrout ou à un avocat en droit du travail. La fiche de paie elle-même n'est envoyée nulle part et tout est enregistré uniquement sur votre téléphone. Gratuit et sans inscription.</p>
+  <p>Vous voulez savoir s'il vaut la peine de demander un remboursement d'impôt ? <a class="gold" href="/kesef/hechzer/">Vérifiez votre remboursement d'impôt en quelques questions (en hébreu)</a>.</p>
+  <h3>Ce que l'on voit sur une fiche de paie</h3>
+  <p>Jours de congé, versements retraite et points de crédit d'impôt.</p>
+  <p>Vous connaissez quelqu'un qui lit le russe et ne comprend pas sa fiche de paie ? Il existe un <a href="/kesef/tlush/ru/#obrazec" hreflang="ru">exemple de fiche de paie expliqué en russe</a> (<span lang="ru" dir="ltr">Тлуш маскорет: образец</span>).</p>
+  <h2>Salaire minimum en Israël (smic) : par heure et par mois</h2>
+  <p>Selon la loi israélienne, à jour en novembre 2026, le salaire minimum est de 6 443,85 ₪ par mois à temps plein et de 35,40 ₪ de l’heure, depuis avril 2026. Pour un temps partiel, l’outil réduit le minimum mensuel selon votre taux d’activité : à 50 %, il compare votre salaire à la moitié de 6 443,85 ₪. Pour un travail à l’heure, il multiplie 35,40 ₪ par le nombre d’heures saisi. Les jeunes et les apprentis ont un autre salaire minimum.</p>
+  <p>Le salaire minimum est actualisé chaque année au 1er avril. Si votre fiche de paie date d’avril ou d’après, vérifiez que le chiffre indiqué ici est toujours à jour.</p>
+  <h3>Ce que l’outil compare sur votre fiche de paie</h3>
+  <p>Pour le salaire minimum, l’outil retire d’abord du brut les heures supplémentaires et le transport, car seul le reste du salaire est comparé. Pour la retraite, il regarde trois lignes : votre versement (au moins 6 %), le versement retraite de l’employeur (au moins 6,5 %) et l’indemnité de licenciement (au moins 6 %). Chez un nouvel employeur, les versements doivent commencer après 6 mois, ou dès le premier jour si vous aviez déjà une caisse de retraite, et l’employeur complète ensuite les mois précédents.</p>
+  <p>Il affiche aussi la keren hishtalmout s’il y en a une, vérifie que les soldes de congés et de maladie figurent, rappelle la prime de convalescence après un an de travail et montre combien a été retenu entre le brut et le net.</p>
+  <h3>Fiche de paie en Israël : les mots hébreux</h3>
+  <ul>
+    <li>Brut, total des versements : <span lang="he" dir="rtl">סך הכל תשלומים</span></li>
+    <li>Salaire net à payer : <span lang="he" dir="rtl">שכר נטו לתשלום</span></li>
+    <li>Votre versement retraite : <span lang="he" dir="rtl">קרן פנסיה / תגמולי עובד</span></li>
+    <li>Versement retraite de l’employeur : <span lang="he" dir="rtl">תגמולי מעביד</span></li>
+    <li>Indemnité de licenciement : <span lang="he" dir="rtl">פיצויים</span></li>
+  </ul>
+  <h3>Que faire si vous êtes payé sous le minimum ?</h3>
+  <p>Vérifiez d’abord que les chiffres saisis sont exacts et que les heures supplémentaires et le transport sont indiqués à part. Demandez ensuite à l’employeur, ou à la personne qui établit les fiches de paie, pourquoi votre salaire de base est inférieur au minimum. Pour une question sur vos droits, adressez-vous à Kol Zchut, à la Histadrout ou à un avocat en droit du travail. Pour voir comment un brut devient un net, utilisez le <a href="/kesef/bruto-neto/fr/">calculateur de salaire brut net</a>, et pour les pourcentages la <a href="/kesef/achuzim/fr/">calculatrice de pourcentage</a>. Pour la maison, il y a un <a href="/kesef/taktziv/">budget familial (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Que vérifie l'outil sur la fiche de paie ?</summary><p>Si le salaire dépasse le salaire minimum, s'il y a un versement pour la retraite, combien a été retenu sur le brut, et les soldes de congés et de maladie. Il propose aussi des questions à poser à l'employeur.</p></details>
+  <details><summary>Ma fiche de paie est-elle envoyée sur Internet ?</summary><p>Non. La fiche de paie n'est envoyée nulle part, et les chiffres sont enregistrés uniquement sur votre téléphone.</p></details>
+  <details><summary>Peut-on remplir les champs à partir d'une fiche de paie en PDF ?</summary><p>Oui. Un bouton essaie de remplir les champs à partir du fichier PDF de la fiche de paie. Vérifiez que les chiffres sont corrects.</p></details>
+  <details><summary>La vérification remplace-t-elle un conseil juridique ?</summary><p>Non. C'est une vérification générale. Pour une question sur vos droits, adressez-vous à Kol Zchut, à la Histadrout ou à un avocat en droit du travail.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Est-ce que cela fonctionne aussi sur téléphone ?</summary><p>Oui. La page s'ouvre dans le navigateur du téléphone comme de l'ordinateur, et il n'y a rien à installer.</p></details>
+  <details><summary>Quel est le salaire minimum en Israël ?</summary><p>Depuis avril 2026, 6 443,85 ₪ par mois à temps plein, soit 35,40 ₪ de l’heure.</p></details>
+  <details><summary>Quel est le salaire horaire minimum en Israël ?</summary><p>35,40 ₪ de l’heure depuis avril 2026. L’outil compare ce chiffre au salaire avant retenues, hors heures supplémentaires et transport.</p></details>
+  <details><summary>Comment lire une fiche de paie israélienne (tlouch) ?</summary><p>Commencez par le brut (<span lang="he" dir="rtl">סך הכל תשלומים</span>), le net (<span lang="he" dir="rtl">שכר נטו לתשלום</span>) et les lignes de retraite. Cherchez ensuite les soldes de congés et de maladie.</p></details>
+  <details><summary>La retraite est-elle obligatoire ?</summary><p>Oui : au moins 6 % à la charge du salarié, et, à la charge de l’employeur, 6,5 % de cotisation retraite et 6 % d’indemnité de licenciement. Chez un nouvel employeur, les versements commencent après 6 mois, ou dès le premier jour si vous aviez déjà une caisse.</p></details>
+  <details><summary>Que faire si je suis payé sous le minimum ?</summary><p>Vérifiez les chiffres, puis demandez une explication à l’employeur. Pour vos droits, adressez-vous à Kol Zchut, à la Histadrout ou à un avocat en droit du travail.</p></details>
+  <details><summary>Combien de jours de congé a-t-on en Israël ?</summary><p>Cela dépend de l’ancienneté. Les premières années, au moins 12 jours ouvrés par an pour une semaine de 5 jours.</p></details>
+</section>
+<!--/seo-txt-->

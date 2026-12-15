@@ -7,7 +7,10 @@
 // (file_handlers + launchQueue), או מתוסף הכרום (postMessage מסוג hakelim-chatima-pdf).
 (function () {
   'use strict';
-  var TOOL = 'machshev_chatima', V = '/assets/vendor/', SAMPLE = '/assets/machshev-chatima-dugma.pdf';
+  // שפת הדף (13.12.2026): הדף העברי מתנהג כמו קודם; en/fr/ru מקבלים טקסטים, טופס לדוגמה ופריסה משמאל לימין.
+  var LANG = (document.documentElement.lang || 'he').slice(0, 2), RTL = LANG !== 'en' && LANG !== 'fr' && LANG !== 'ru', SFX = RTL ? '' : '_' + LANG;
+  function tr(d) { return d[LANG] || d.he; }
+  var TOOL = 'machshev_chatima' + SFX, V = '/assets/vendor/', SAMPLE = '/assets/machshev-chatima-dugma' + (RTL ? '' : '-' + LANG) + '.pdf';
   var $ = function (id) { return document.getElementById(id); };
   var root = $('ch-app'); if (!root) return;
   var sent = {};
@@ -30,21 +33,21 @@
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 
   var S = { bytes: null, name: '', doc: null, pages: [], items: [], mode: 'text', zoom: 1, dirty: false, sample: false, sel: null, color: '#111111', id: 1, busy: false, pending: null, out: null };
-  var MODES = { text: 'לחצו על קו ריק או בכל מקום בדף – ומקלידים.', sig: 'לחצו במקום שבו צריך לחתום.', date: 'לחצו איפה לכתוב את התאריך של היום.', check: 'לחצו על תיבה או במקום שבו צריך וי.', white: 'לחצו על מה שצריך להסתיר – יופיע מלבן לבן שאפשר להגדיל.' };
+  var MODES = { text: tr({ he: 'לחצו על קו ריק או בכל מקום בדף – ומקלידים.', en: 'Click a blank line or anywhere on the page and type.', fr: 'Cliquez sur une ligne vide ou n’importe où sur la page, puis tapez.', ru: 'Нажмите на пустую строку или в любое место страницы и печатайте.' }), sig: tr({ he: 'לחצו במקום שבו צריך לחתום.', en: 'Click where you need to sign.', fr: 'Cliquez à l’endroit où il faut signer.', ru: 'Нажмите там, где нужно подписаться.' }), date: tr({ he: 'לחצו איפה לכתוב את התאריך של היום.', en: 'Click where today’s date should go.', fr: 'Cliquez là où écrire la date du jour.', ru: 'Нажмите там, где нужно вписать сегодняшнюю дату.' }), check: tr({ he: 'לחצו על תיבה או במקום שבו צריך וי.', en: 'Click a checkbox or the spot that needs a tick.', fr: 'Cliquez sur une case ou là où il faut une coche.', ru: 'Нажмите на квадратик или туда, где нужна галочка.' }), white: tr({ he: 'לחצו על מה שרוצים לכסות. שימו לב: המלבן הלבן רק מכסה ולא מוחק – הטקסט שמתחתיו נשאר בקובץ.', en: 'Click on what you want to cover. Note: the white box only covers, it does not delete. The text underneath stays in the file.', fr: 'Cliquez sur ce que vous voulez masquer. Attention : le rectangle blanc masque seulement, il n’efface pas. Le texte en dessous reste dans le fichier.', ru: 'Нажмите на то, что хотите закрыть. Внимание: белый прямоугольник только закрывает, а не удаляет. Текст под ним остаётся в файле.' }) };
   function msg(t, cls) { var m = $('ch-msg'); m.textContent = t || ''; m.className = 'ch-msg ' + (cls || ''); }
   function hint() { $('ch-hint').textContent = MODES[S.mode]; }
-  function today() { var d = new Date(); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
+  function today() { var d = new Date(); var sep = LANG === 'ru' ? '.' : '/'; return ('0' + d.getDate()).slice(-2) + sep + ('0' + (d.getMonth() + 1)).slice(-2) + sep + d.getFullYear(); }
   function isHeb(t) { return /[֐-׿]/.test(t); }
 
   // ---------- טעינת קובץ ----------
   function loadFile(file, how) {
     if (!file) return;
-    if (!/pdf$/i.test(file.type || '') && !/\.pdf$/i.test(file.name || '')) { msg('זה לא קובץ PDF. בחרו קובץ שהשם שלו נגמר ב-‎.pdf', 'bad'); return; }
-    if (S.dirty && !S.sample && !confirm('יש שינויים שלא נשמרו בקובץ הקודם. לפתוח קובץ חדש בכל זאת?')) return;
-    file.arrayBuffer().then(function (buf) { open(new Uint8Array(buf), file.name || 'מסמך.pdf', false, how); });
+    if (!/pdf$/i.test(file.type || '') && !/\.pdf$/i.test(file.name || '')) { msg(tr({ he: 'זה לא קובץ PDF. בחרו קובץ שהשם שלו נגמר ב-‎.pdf', en: 'This is not a PDF file. Choose a file whose name ends in .pdf', fr: 'Ce n’est pas un fichier PDF. Choisissez un fichier dont le nom se termine par .pdf', ru: 'Это не PDF-файл. Выберите файл, имя которого заканчивается на .pdf' }), 'bad'); return; }
+    if (S.dirty && !S.sample && !confirm(tr({ he: 'יש שינויים שלא נשמרו בקובץ הקודם. לפתוח קובץ חדש בכל זאת?', en: 'The previous file has unsaved changes. Open a new file anyway?', fr: 'Le fichier précédent contient des modifications non enregistrées. Ouvrir quand même un nouveau fichier ?', ru: 'В предыдущем файле есть несохранённые изменения. Всё равно открыть новый файл?' }))) return;
+    file.arrayBuffer().then(function (buf) { open(new Uint8Array(buf), file.name || tr({ he: 'מסמך.pdf', en: 'document.pdf', fr: 'document.pdf', ru: 'документ.pdf' }), false, how); });
   }
   function open(bytes, name, sample, how) {
-    msg('פותחים את הקובץ…');
+    msg(tr({ he: 'פותחים את הקובץ…', en: 'Opening the file…', fr: 'Ouverture du fichier…', ru: 'Открываем файл…' }));
     return loadLibs().then(function () {
       return window.pdfjsLib.getDocument({ data: bytes.slice(0), isEvalSupported: false }).promise;
     }).then(function (doc) {
@@ -54,12 +57,12 @@
       root.classList.add('has-doc');
       return renderAll();
     }).then(function () {
-      msg(sample ? '' : 'הקובץ פתוח. ' + MODES[S.mode], sample ? '' : 'ok');
+      msg(sample ? '' : tr({ he: 'הקובץ פתוח. ', en: 'The file is open. ', fr: 'Le fichier est ouvert. ', ru: 'Файл открыт. ' }) + MODES[S.mode], sample ? '' : 'ok');
       if (!sample) { used('open', { src: how || 'file' }); }
-      if (sample && !ls('chatima-seen')) { demo(); ls('chatima-seen', '1'); }
+      if (sample && !ls('chatima-seen' + SFX)) { demo(); ls('chatima-seen' + SFX, '1'); }
     }).catch(function (e) {
       var pw = e && e.name === 'PasswordException';
-      msg(pw ? 'הקובץ מוגן בסיסמה. פתחו אותו קודם עם הסיסמה ושמרו עותק בלי סיסמה.' : 'לא הצלחנו לפתוח את הקובץ. אולי הוא פגום, או שזה לא PDF.', 'bad');
+      msg(pw ? tr({ he: 'הקובץ מוגן בסיסמה. פתחו אותו קודם עם הסיסמה ושמרו עותק בלי סיסמה.', en: 'The file is password-protected. Open it with the password first and save a copy without one.', fr: 'Le fichier est protégé par un mot de passe. Ouvrez-le d’abord avec le mot de passe et enregistrez une copie sans mot de passe.', ru: 'Файл защищён паролем. Сначала откройте его с паролем и сохраните копию без пароля.' }) : tr({ he: 'לא הצלחנו לפתוח את הקובץ. אולי הוא פגום, או שזה לא PDF.', en: 'We could not open the file. It may be damaged, or it is not a PDF.', fr: 'Impossible d’ouvrir le fichier. Il est peut-être endommagé, ou ce n’est pas un PDF.', ru: 'Не удалось открыть файл. Возможно, он повреждён или это не PDF.' }), 'bad');
     });
   }
 
@@ -77,7 +80,7 @@
     var vp1 = page.getViewport({ scale: 1 }), k = pagesWidth() * S.zoom / vp1.width, dpr = Math.min(window.devicePixelRatio || 1, 2), px = Math.min(k * dpr, 3600 / vp1.width);
     var el = document.createElement('div'); el.className = 'ch-page'; el.style.width = Math.round(vp1.width * k) + 'px'; el.style.height = Math.round(vp1.height * k) + 'px';
     var cv = document.createElement('canvas'), vp = page.getViewport({ scale: px }); cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
-    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'עמוד ' + num + ' מתוך ' + S.doc.numPages);
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', tr({ he: 'עמוד ', en: 'Page ', fr: 'Page ', ru: 'Страница ' }) + num + tr({ he: ' מתוך ', en: ' of ', fr: ' sur ', ru: ' из ' }) + S.doc.numPages);
     var layer = document.createElement('div'); layer.className = 'ch-layer'; el.appendChild(cv); el.appendChild(layer);
     var tag = document.createElement('span'); tag.className = 'ch-pn'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = num + ' / ' + S.doc.numPages; el.appendChild(tag);
     $('ch-pages').appendChild(el);
@@ -174,7 +177,7 @@
   function drawBlanks(P) {
     (P.blanks || []).forEach(function (b, i) {
       var el = document.createElement('button'); el.type = 'button'; el.className = 'ch-blank ch-b-' + b.type;
-      el.setAttribute('aria-label', b.type === 'cb' ? 'תיבת סימון – לסמן וי' : 'מקום למילוי – לכתוב כאן');
+      el.setAttribute('aria-label', b.type === 'cb' ? tr({ he: 'תיבת סימון – לסמן וי', en: 'Checkbox: add a tick', fr: 'Case à cocher : ajouter une coche', ru: 'Квадратик: поставить галочку' }) : tr({ he: 'מקום למילוי – לכתוב כאן', en: 'Field to fill: type here', fr: 'Champ à remplir : écrire ici', ru: 'Поле для заполнения: пишите здесь' }));
       // אזור לחיצה של 24 פיקסלים לפחות (נגישות לאצבע), והמסגרת שרואים בגודל האמיתי של הקו
       var w = b.w * P.k, h = b.h * P.k, W = Math.max(24, w), H = Math.max(24, h);
       el.style.left = (b.x * P.k - (W - w) / 2) + 'px'; el.style.top = (b.y * P.k - (H - h) / 2) + 'px'; el.style.width = W + 'px'; el.style.height = H + 'px';
@@ -203,7 +206,7 @@
     if (b.type === 'cb') { add({ page: P.num - 1, type: 'check', x: b.x, y: b.y, w: b.w, h: b.h, blank: b }); b.taken = 1; syncBlanks(); return; }
     var h = b.h, w = b.w;
     if (S.mode === 'sig') return askSig({ page: P.num - 1, x: b.x, y: b.y, w: w, h: h, blank: b, fit: true });
-    if (S.mode === 'check') { var c = Math.min(h, 16); add({ page: P.num - 1, type: 'check', x: b.x + w - c - 4, y: b.y + h - c, w: c, h: c }); return; }
+    if (S.mode === 'check') { var c = Math.min(h, 16); add({ page: P.num - 1, type: 'check', x: RTL ? b.x + w - c - 4 : b.x + 4, y: b.y + h - c, w: c, h: c }); return; }
     if (S.mode === 'white') { add({ page: P.num - 1, type: 'white', x: b.x, y: b.y, w: w, h: h }); return; }
     var size = Math.max(7, Math.min(13, h * 0.72));
     var t = S.mode === 'date' ? today() : (b.value || '');
@@ -217,7 +220,8 @@
     if (S.mode === 'sig') return askSig({ page: P.num - 1, x: x - 60, y: y - 25, w: 120, h: 50 });
     if (S.mode === 'check') return add({ page: P.num - 1, type: 'check', x: x - 7, y: y - 7, w: 14, h: 14 });
     if (S.mode === 'white') return add({ page: P.num - 1, type: 'white', x: x - 40, y: y - 8, w: 80, h: 16 });
-    var w = Math.min(170, pw - 8), xr = Math.min(pw - 4, x + 8), x0 = Math.max(4, xr - w);
+    // בעברית התיבה נפתחת מהלחיצה שמאלה; בשפות משמאל לימין – מהלחיצה ימינה
+    var w = Math.min(170, pw - 8), xr = RTL ? Math.min(pw - 4, x + 8) : Math.min(pw - 4, Math.max(4, x - 4) + w), x0 = Math.max(4, xr - w);
     add({ page: P.num - 1, type: 'text', x: x0, y: y - 9, w: xr - x0, h: 18, text: S.mode === 'date' ? today() : '', size: 12, base: 12 }, true);
   }
   function fitText(it) {
@@ -231,23 +235,24 @@
     if (it.el) it.el.remove();
     var el = document.createElement('div'); el.className = 'ch-it ch-' + it.type; it.el = el;
     if (it.type === 'text') {
-      var inp = document.createElement('input'); inp.type = 'text'; inp.dir = 'auto'; inp.value = it.text || ''; inp.setAttribute('aria-label', 'טקסט על הדף');
+      var inp = document.createElement('input'); inp.type = 'text'; inp.dir = 'auto'; inp.value = it.text || ''; inp.setAttribute('aria-label', tr({ he: 'טקסט על הדף', en: 'Text on the page', fr: 'Texte sur la page', ru: 'Текст на странице' }));
       inp.style.color = it.color || S.color;
       inp.addEventListener('input', function () { it.text = inp.value; fitText(it); inp.style.fontSize = (it.size * S.pages[it.page].k) + 'px'; S.dirty = true; S.out = null; $('ch-out').hidden = true; });
       inp.addEventListener('focus', function () { select(it); });
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); select(null); } });
       el.appendChild(inp); fitText(it); inp.style.fontSize = (it.size * P.k) + 'px';
     } else if (it.type === 'sig') {
-      var im = new Image(); im.src = it.img; im.alt = 'חתימה'; im.draggable = false; el.appendChild(im);
+      var im = new Image(); im.src = it.img; im.alt = tr({ he: 'חתימה', en: 'Signature', fr: 'Signature', ru: 'Подпись' }); im.draggable = false; el.appendChild(im);
     } else if (it.type === 'check') {
       el.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 4.5" fill="none" stroke="' + (it.color || S.color) + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'סימון וי');
+      el.setAttribute('role', 'img'); el.setAttribute('aria-label', tr({ he: 'סימון וי', en: 'Tick mark', fr: 'Coche', ru: 'Галочка' }));
     }
     place(el, it, P.k);
     var bar = document.createElement('div'); bar.className = 'ch-bar';
-    bar.innerHTML = '<button type="button" class="mv" aria-label="להזיז">✥</button>' +
-      (it.type === 'text' ? '<button type="button" data-a="-" aria-label="להקטין אותיות">א-</button><button type="button" data-a="+" aria-label="להגדיל אותיות">א+</button>' : '<button type="button" data-a="-" aria-label="להקטין">−</button><button type="button" data-a="+" aria-label="להגדיל">+</button>') +
-      '<button type="button" data-a="x" aria-label="למחוק">🗑</button>';
+    var btn = function (attr, label, face) { return '<button type="button" ' + attr + ' aria-label="' + label + '">' + face + '</button>'; }, A = tr({ he: 'א', en: 'A', fr: 'A', ru: 'A' });
+    bar.innerHTML = btn('class="mv"', tr({ he: 'להזיז', en: 'Move', fr: 'Déplacer', ru: 'Переместить' }), '✥') +
+      (it.type === 'text' ? btn('data-a="-"', tr({ he: 'להקטין אותיות', en: 'Smaller text', fr: 'Réduire le texte', ru: 'Уменьшить шрифт' }), A + '-') + btn('data-a="+"', tr({ he: 'להגדיל אותיות', en: 'Larger text', fr: 'Agrandir le texte', ru: 'Увеличить шрифт' }), A + '+') : btn('data-a="-"', tr({ he: 'להקטין', en: 'Make smaller', fr: 'Réduire', ru: 'Уменьшить' }), '−') + btn('data-a="+"', tr({ he: 'להגדיל', en: 'Make larger', fr: 'Agrandir', ru: 'Увеличить' }), '+')) +
+      btn('data-a="x"', tr({ he: 'למחוק', en: 'Delete', fr: 'Supprimer', ru: 'Удалить' }), '🗑');
     el.appendChild(bar);
     var rs = document.createElement('span'); rs.className = 'ch-rs'; rs.setAttribute('aria-hidden', 'true'); el.appendChild(rs);
     bar.addEventListener('click', function (e) {
@@ -328,7 +333,7 @@
     $('ch-saved-w').hidden = !list.length;
     list.forEach(function (s, i) {
       var b = document.createElement('span'); b.className = 'ch-sv';
-      b.innerHTML = '<button type="button" class="use" aria-label="להשתמש בחתימה השמורה"><img alt="" src="' + s.url + '"></button><button type="button" class="del" aria-label="למחוק את החתימה השמורה">×</button>';
+      b.innerHTML = '<button type="button" class="use" aria-label="' + tr({ he: 'להשתמש בחתימה השמורה', en: 'Use the saved signature', fr: 'Utiliser la signature enregistrée', ru: 'Использовать сохранённую подпись' }) + '"><img alt="" src="' + s.url + '"></button><button type="button" class="del" aria-label="' + tr({ he: 'למחוק את החתימה השמורה', en: 'Delete the saved signature', fr: 'Supprimer la signature enregistrée', ru: 'Удалить сохранённую подпись' }) + '">×</button>';
       b.querySelector('.use').addEventListener('click', function () { useSig(s); });
       b.querySelector('.del').addEventListener('click', function () { var l = savedSigs(); l.splice(i, 1); ls('chatima-sigs', l.length ? JSON.stringify(l) : null); drawSaved(); });
       box.appendChild(b);
@@ -346,7 +351,7 @@
     var w = S.pending; closeSig(); if (!w) return;
     var W = w.w, H = W * s.ratio;
     if (w.fit) { H = Math.min(w.h * 1.6, 60); W = H / s.ratio; if (W > w.w) { W = w.w; H = W * s.ratio; } }
-    var x = w.fit ? w.x + w.w - W - 4 : w.x + (w.w - W) / 2, y = w.fit ? w.y + w.h - H + H * 0.18 : w.y + (w.h - H) / 2;
+    var x = w.fit ? (RTL ? w.x + w.w - W - 4 : w.x + 4) : w.x + (w.w - W) / 2, y = w.fit ? w.y + w.h - H + H * 0.18 : w.y + (w.h - H) / 2;
     add({ page: w.page, type: 'sig', x: x, y: y, w: W, h: H, img: s.url, blank: w.blank });
     if (w.blank) { w.blank.taken = 1; syncBlanks(); }
     used('sign'); S.pending = null;
@@ -358,7 +363,7 @@
       g.font = 'italic 600 110px "Frank Ruhl Libre", serif'; g.fillStyle = pen; g.direction = isHeb(typed) ? 'rtl' : 'ltr'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(typed, 450, 115); s = trimmed(c);
     } else s = inked ? trimmed(pad) : null;
-    if (!s) { $('ch-sig-msg').textContent = 'חתמו באצבע או בעכבר בתוך המסגרת, או כתבו את השם.'; return; }
+    if (!s) { $('ch-sig-msg').textContent = tr({ he: 'חתמו באצבע או בעכבר בתוך המסגרת, או כתבו את השם.', en: 'Sign inside the box with your finger or mouse, or type your name.', fr: 'Signez dans le cadre avec le doigt ou la souris, ou écrivez votre nom.', ru: 'Распишитесь в рамке пальцем или мышью или напишите своё имя.' }); return; }
     $('ch-sig-msg').textContent = '';
     if ($('ch-keep').checked) { var l = savedSigs(); l.unshift(s); ls('chatima-sigs', JSON.stringify(l.slice(0, 3))); }
     useSig(s);
@@ -388,8 +393,8 @@
   function save() {
     if (S.busy || !S.doc) return;
     var items = S.items.filter(function (it) { return it.type !== 'text' || (it.text || '').trim(); });
-    if (!items.length) { msg('עוד לא הוספתם כלום לדף. לחצו על קו ריק כדי לכתוב, או על "חתימה".', 'bad'); return; }
-    S.busy = true; $('ch-save').disabled = true; msg('מכינים את הקובץ…');
+    if (!items.length) { msg(tr({ he: 'עוד לא הוספתם כלום לדף. לחצו על קו ריק כדי לכתוב, או על "חתימה".', en: 'You have not added anything yet. Click a blank line to type, or choose "Signature".', fr: 'Vous n’avez encore rien ajouté. Cliquez sur une ligne vide pour écrire, ou sur « Signature ».', ru: 'Вы ещё ничего не добавили. Нажмите на пустую строку, чтобы писать, или выберите «Подпись».' }), 'bad'); return; }
+    S.busy = true; $('ch-save').disabled = true; msg(tr({ he: 'מכינים את הקובץ…', en: 'Preparing the file…', fr: 'Préparation du fichier…', ru: 'Готовим файл…' }));
     var PL, pdf, flat = false;
     loadLibs().then(function () { return document.fonts && document.fonts.load ? Promise.all([document.fonts.load('20px Assistant'), document.fonts.load('italic 20px "Frank Ruhl Libre"')]).catch(function () {}) : null; })
       .then(function () { return Promise.all(items.map(loadImg)); })
@@ -418,17 +423,17 @@
         return chain;
       }).then(function () { return pdf.save(); })
       .then(function (out) {
-        var nm = (S.sample ? 'טופס-לדוגמה' : S.name.replace(/\.pdf$/i, '')) + '-חתום.pdf';
+        var nm = (S.sample ? tr({ he: 'טופס-לדוגמה', en: 'sample-form', fr: 'formulaire-exemple', ru: 'образец-формы' }) : S.name.replace(/\.pdf$/i, '')) + tr({ he: '-חתום.pdf', en: '-signed.pdf', fr: '-signe.pdf', ru: '-подписано.pdf' });
         var blob = new Blob([out], { type: 'application/pdf' });
         S.out = new File([blob], nm, { type: 'application/pdf' });
         var a = $('ch-dl'); if (a.href && a.href.indexOf('blob:') === 0) URL.revokeObjectURL(a.href);
         a.href = URL.createObjectURL(blob); a.download = nm;
         $('ch-share').hidden = !(navigator.canShare && navigator.canShare({ files: [S.out] }));
         $('ch-out').hidden = false; S.dirty = false;
-        msg((flat ? 'הקובץ היה נעול לעריכה, אז שמרנו כל עמוד כתמונה. ' : '') + 'מוכן! הקובץ החתום: ' + nm + ' (' + Math.max(1, Math.round(out.length / 1024)) + ' ק״ב).', 'ok');
+        msg((flat ? tr({ he: 'הקובץ היה נעול לעריכה, אז שמרנו כל עמוד כתמונה. ', en: 'The file was locked for editing, so each page was saved as an image. ', fr: 'Le fichier était verrouillé, chaque page a donc été enregistrée comme image. ', ru: 'Файл был защищён от редактирования, поэтому каждая страница сохранена как картинка. ' }) : '') + tr({ he: 'מוכן! הקובץ החתום: ', en: 'Done! Your signed file: ', fr: 'C’est prêt ! Votre fichier signé : ', ru: 'Готово! Подписанный файл: ' }) + nm + ' (' + Math.max(1, Math.round(out.length / 1024)) + tr({ he: ' ק״ב).', en: ' KB).', fr: ' Ko).', ru: ' КБ).' }), 'ok');
         used('save', { n: items.length, flat: flat ? 1 : 0, sample: S.sample ? 1 : 0 });
         $('ch-out').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }).catch(function () { msg('משהו נתקע בשמירה. נסו שוב, ואם זה חוזר – ספרו לי בבקשת כלי.', 'bad'); })
+      }).catch(function () { msg(tr({ he: 'משהו נתקע בשמירה. נסו שוב, ואם זה חוזר – ספרו לי בבקשת כלי.', en: 'Something went wrong while saving. Try again, and if it keeps happening, tell us through the tool request form.', fr: 'Un problème est survenu pendant l’enregistrement. Réessayez et, si cela se reproduit, signalez-le-nous via le formulaire de demande d’outil.', ru: 'При сохранении что-то пошло не так. Попробуйте ещё раз, а если повторится, сообщите нам через форму запроса инструмента.' }), 'bad'); })
       .then(function () { S.busy = false; $('ch-save').disabled = false; });
   }
   // קובץ שאי אפשר לערוך (נעול/פגום): בונים PDF חדש מתמונות של העמודים, באותו גודל
@@ -486,16 +491,16 @@
   // דוגמה מלאה בכניסה הראשונה
   function demo() {
     var P = S.pages[0]; if (!P || !P.blanks) return;
-    var lines = P.blanks.filter(function (b) { return b.type === 'ln'; }).sort(function (a, b) { return a.y - b.y || b.x - a.x; });
+    var lines = P.blanks.filter(function (b) { return b.type === 'ln'; }).sort(function (a, b) { return a.y - b.y || (RTL ? b.x - a.x : a.x - b.x); });
     var cbs = P.blanks.filter(function (b) { return b.type === 'cb'; });
-    if (lines[0]) { onBlank(P, lines[0]); var it = S.items[S.items.length - 1]; it.text = 'ישראל ישראלי'; fitText(it); drawItem(it); }
+    if (lines[0]) { onBlank(P, lines[0]); var it = S.items[S.items.length - 1]; it.text = tr({ he: 'ישראל ישראלי', en: 'John Smith', fr: 'Jean Dupont', ru: 'Иван Иванов' }); fitText(it); drawItem(it); }
     if (cbs[0]) onBlank(P, cbs[0]);
     select(null); S.dirty = false;
   }
 
   // ---------- מאיפה מגיע קובץ ----------
   var got = false, lastExt = null;
-  function fromBytes(buf, name, how) { got = true; open(new Uint8Array(buf), name || 'מסמך.pdf', false, how); }
+  function fromBytes(buf, name, how) { got = true; open(new Uint8Array(buf), name || tr({ he: 'מסמך.pdf', en: 'document.pdf', fr: 'document.pdf', ru: 'документ.pdf' }), false, how); }
   window.addEventListener('message', function (e) {
     if (e.source !== window || e.origin !== location.origin) return;
     var d = e.data; if (!d || d.type !== 'hakelim-chatima-pdf' || !d.data) return;
@@ -511,7 +516,7 @@
   if (q.has('share') && window.caches) boot = caches.open('chatima-share').then(function (c) {
     return c.match('/chatima-share/0').then(function (r) {
       if (!r) return;
-      var name = decodeURIComponent(r.headers.get('x-name') || 'מסמך.pdf');
+      var name = decodeURIComponent(r.headers.get('x-name') || tr({ he: 'מסמך.pdf', en: 'document.pdf', fr: 'document.pdf', ru: 'документ.pdf' }));
       return r.arrayBuffer().then(function (b) { caches.delete('chatima-share'); fromBytes(b, name, 'share'); });
     });
   }).catch(function () {});
@@ -520,7 +525,7 @@
   boot.then(function () {
     setTimeout(function () {
       if (got || S.doc) return;
-      fetch(SAMPLE).then(function (r) { return r.arrayBuffer(); }).then(function (b) { if (!got && !S.doc) open(new Uint8Array(b), 'טופס לדוגמה.pdf', true); }).catch(function () {});
+      fetch(SAMPLE).then(function (r) { return r.arrayBuffer(); }).then(function (b) { if (!got && !S.doc) open(new Uint8Array(b), tr({ he: 'טופס לדוגמה.pdf', en: 'sample form.pdf', fr: 'formulaire exemple.pdf', ru: 'образец формы.pdf' }), true); }).catch(function () {});
     }, q.has('ext') ? 1500 : 150);
   });
 })();

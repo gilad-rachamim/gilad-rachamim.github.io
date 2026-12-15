@@ -19,13 +19,50 @@
   letters.innerHTML = '<button type="button" data-l="" aria-pressed="true">הכול</button>' + L.filter(function (l) { return all.some(function (x) { return x.n[0] === l; }); })
     .map(function (l) { return '<button type="button" data-l="' + l + '" aria-pressed="false">' + l + '</button>'; }).join('');
   function norm(s) { return s.replace(/[ךםןףץ]/g, function (c) { return 'כמנפצ'['ךםןףץ'.indexOf(c)]; }); }
-  function render() {
-    var t = norm(q.value.trim()), r = all.filter(function (x) {
-      if (flt.letter && x.n[0] !== flt.letter) return false;
-      if (flt.src && x.s !== flt.src) return false;
-      if (flt.short && x.n.replace(/ /g, '').length > 3) return false;
-      return !t || norm(x.n).indexOf(t) >= 0 || norm(x.m).indexOf(t) >= 0;
+  // חיפוש לפי משמעות: בלי תלות בכתיב מלא או חסר (כוח/כח, גיבור/גבור), ועם מילים נרדפות
+  function loose(s) { return norm(s).replace(/[\u0591-\u05C7״׳"']/g, '').replace(/[וי]/g, ''); }
+  var SYN = [
+    ['כוח', 'כח', 'חזק', 'חוזק', 'גבורה', 'גבור', 'גיבור', 'עוז', 'עוצמה', 'אומץ', 'אמיץ', 'לוחם', 'איתן', 'יציב'],
+    ['שמחה', 'שמח', 'צחוק', 'ששון', 'רינה', 'רנן', 'גילה', 'עליזות'],
+    ['אור', 'מאיר', 'זוהר', 'נוגה', 'ניצוץ', 'ברק', 'זריחה', 'בהיר'],
+    ['שלום', 'שלווה', 'שלמות', 'שלם'],
+    ['אהבה', 'אהוב', 'אהובה', 'ידיד', 'חיבה'],
+    ['יופי', 'יפה', 'נוי', 'נעים', 'נעימות', 'נאה'],
+    ['אמונה', 'נאמן', 'ביטחון', 'בטחון'],
+    ['ברכה', 'ברוך', 'מבורך'],
+    ['חכמה', 'חכם', 'בינה', 'נבון', 'דעת'],
+    ['מלך', 'מלכה', 'מלכות', 'נסיך', 'נסיכה'],
+    ['טבע', 'פרח', 'שושנה', 'ורד', 'אילן'],
+    ['אלוהים', 'אל', 'יה', 'ה\'', 'השם']
+  ];
+  function terms(t) {
+    var l = loose(t), ts = { t: t, s: [t], l: l.length >= 3 ? [l] : [], w: [] };
+    SYN.forEach(function (g) {
+      if (!g.some(function (w) { return norm(w) === t || (t.length >= 3 && loose(w) === l); })) return;
+      if (t.length < 3) ts.s = ts.s.filter(function (w) { return w !== t; });
+      g.forEach(function (w) { var a = norm(w); if (a.length < 3) { if (ts.w.indexOf(a) < 0) ts.w.push(a); } else if (ts.s.indexOf(a) < 0) ts.s.push(a); });
     });
+    return ts;
+  }
+  function hit(x, ts, lz) {
+    var n = norm(x.n), m = norm(x.m);
+    if (!lz && n.indexOf(ts.t) >= 0) return true;
+    if (lz) { var ln = loose(x.n), lm = loose(x.m); return ts.l.some(function (w) { return ln.indexOf(w) >= 0 || lm.indexOf(w) >= 0; }); }
+    return ts.s.some(function (w) { return n.indexOf(w) >= 0 || m.indexOf(w) >= 0; }) ||
+      ts.w.some(function (w) { return (' ' + m.replace(/[,.;:()\-–]/g, ' ') + ' ').indexOf(' ' + w + ' ') >= 0; });
+  }
+  function render() {
+    var t = norm(q.value.trim()), ts = t ? terms(t) : null;
+    function pick(lz) {
+      return all.filter(function (x) {
+        if (flt.letter && x.n[0] !== flt.letter) return false;
+        if (flt.src && x.s !== flt.src) return false;
+        if (flt.short && x.n.replace(/ /g, '').length > 3) return false;
+        return !t || hit(x, ts, lz);
+      });
+    }
+    // כתיב מלא או חסר (גיבור/גבור) – רק כשבכתיב המדויק אין אף תוצאה
+    var r = pick(false); if (!r.length && ts && ts.l.length) r = pick(true);
     cnt.textContent = r.length + ' שמות';
     list.innerHTML = r.map(function (x) {
       var on = fav.indexOf(x.n) >= 0;

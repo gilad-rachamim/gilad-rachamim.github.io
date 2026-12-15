@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חנות שכולה שלנו – הצעה לדיון בקהילה</title>
+<meta name="description" content="רעיון לחנות מקוונת למוצרים שהחברים מכינים: איך זה יכול להיראות, אילו תפקידים נפתחים ושלוש דרכים להתחיל.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hakelim.com/kelim/b/chanut-shelanu/">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
+<meta property="og:title" content="חנות שכולה שלנו – הצעה לדיון בקהילה">
+<meta property="og:description" content="איך זה יכול להיראות, מי עושה מה, ושלוש דרכים להתחיל. במתנה.">
+<meta property="og:url" content="https://hakelim.com/kelim/b/chanut-shelanu/">
+<meta property="og:image" content="https://hakelim.com/kelim/b/chanut-shelanu/og.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0F766E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-4QR4583VST');
+document.addEventListener('click',function(e){var a=e.target.closest('[data-b]');if(a)gtag('event','tool_use',{tool:'chanut_matana',button:a.getAttribute('data-b')})})</script>
+<style>
+:root{--cream:#FBF6EC;--ink:#1F2A37;--teal:#0F766E;--coral:#E2674A;--coral-d:#B4442A;--sun:#F2B33D;--night:#12343B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Heebo,"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:18px;line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:"Frank Ruhl Libre","David",serif;line-height:1.15}
+h1{font-size:clamp(46px,11vw,92px);font-weight:900;color:var(--night)}
+h2{font-size:clamp(34px,7vw,52px);font-weight:900;color:var(--night);text-align:center;margin-bottom:10px}
+h3{font-size:24px}
+section,.hero{position:relative;z-index:1;padding:58px 18px;max-width:980px;margin:auto}
+.sub{text-align:center;max-width:620px;margin:0 auto 30px}
+.card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 34px rgba(18,52,59,.10)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn{display:inline-block;background:var(--coral-d);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(180,68,42,.32);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+#awn{display:block;width:100%;height:74px;transform-origin:top;animation:sway 7s ease-in-out infinite}
+@keyframes sway{50%{transform:scaleY(1.09)}}
+.hero{text-align:center;padding-top:44px}
+.tag{display:inline-block;background:var(--sun);border-radius:999px;padding:4px 16px;font-weight:700;font-size:16px;margin-bottom:16px}
+.hero p{max-width:600px;margin:18px auto 28px;font-size:20px}
+#thread{position:absolute;top:0;right:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.38}
+#wrap{position:relative}
+.why .card{text-align:center;border-top:7px solid var(--teal)}.why .card:nth-child(2){border-color:var(--coral)}.why .card:nth-child(3){border-color:var(--sun)}
+.emo{font-size:46px;line-height:1.3}
+.phone{max-width:352px;margin:auto;background:var(--night);border-radius:42px;padding:11px;box-shadow:0 30px 60px rgba(18,52,59,.32)}
+.screen{background:var(--cream);border-radius:32px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--teal);color:#fff;font-weight:700}
+.cart{background:#fff;color:var(--night);border-radius:999px;padding:1px 12px}
+.cart.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.28)}}
+.stripes{height:16px;background:repeating-linear-gradient(90deg,var(--coral) 0 24px,var(--cream) 24px 48px)}
+.prod{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;background:#fff;border-radius:18px;margin:12px;padding:12px}
+.prod svg{width:84px;height:84px;border-radius:14px}
+.prod.pop{animation:pop .45s}@keyframes pop{40%{transform:scale(1.04) rotate(-1deg)}}
+.prod b{display:block;line-height:1.35}.demo{font-size:13px;background:#FDEBC4;border-radius:6px;padding:0 8px}
+.add{margin-top:6px;border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.flow{margin-top:24px;text-align:center;min-height:118px}
+.flow ol{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.flow li{background:#fff;border:2px dashed #9bb8b4;border-radius:999px;padding:5px 15px;font-weight:500;transition:.3s}
+.flow li.on{background:var(--teal);border:2px solid var(--teal);color:#fff;transform:scale(1.07)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{background:#fff;border:2px solid #d7e5e2;border-radius:999px;padding:10px 18px;font-weight:500;transition:.2s}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip[aria-pressed=true]::after{content:" ✓"}
+.mine{margin:24px auto 0;max-width:600px;text-align:center}
+.mine ul{list-style:none;margin:8px 0 14px;text-align:right}.mine li{padding:6px 0;border-bottom:1px solid #eee7d8}
+.slider{max-width:420px;margin:0 auto 26px;text-align:center}
+.slider input{width:100%;accent-color:var(--teal);height:34px}
+.marks{display:flex;justify-content:space-between;font-size:30px}
+.way{text-align:center;transition:.35s}
+.way svg{width:130px;height:130px;margin:auto;display:block}
+.way dt{font-weight:700;color:var(--teal);margin-top:10px}
+@media(max-width:720px){.ways .way{display:none}.ways .way.sel{display:block;animation:slide .4s}}
+@media(min-width:721px){.way{opacity:.55}.way.sel{opacity:1;transform:translateY(-10px);box-shadow:0 22px 48px rgba(15,118,110,.25)}}
+@keyframes slide{from{opacity:0;transform:translateX(-30px)}}
+details{background:#fff;border-radius:16px;margin:0 auto 12px;max-width:640px;box-shadow:0 6px 20px rgba(18,52,59,.07)}
+summary{cursor:pointer;padding:16px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--coral-d);font-size:24px;line-height:1}details[open] summary::after{content:"–"}
+details textarea{display:block;width:calc(100% - 32px);margin:0 16px 16px;min-height:84px;border:2px solid #d7e5e2;border-radius:12px;padding:10px;font:inherit}
+.soft{text-align:center;margin-top:20px;font-family:"Frank Ruhl Libre",serif;font-size:26px;font-weight:700;color:var(--teal)}
+.tools{text-align:center;margin-top:22px}
+.ghost{background:#fff;border:2px solid var(--night);border-radius:999px;padding:11px 24px;font-weight:700}
+footer{position:relative;z-index:1;background:var(--night);color:var(--cream);text-align:center;padding:62px 20px 44px}
+footer h2{color:var(--cream)}footer p{max-width:620px;margin:16px auto}footer a{color:var(--sun)}
+footer .btn{color:#fff;margin-top:10px}
+small{display:block;font-size:15px;margin-top:14px;opacity:.85}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff;font-size:12pt}#thread,#awn,.phone,.flow,.slider,.tools,.btn,.sub.screenonly,#show{display:none!important}
+section,.hero{padding:12px 0}.ways .way{display:block!important;opacity:1!important;transform:none!important}.way svg{display:none}
+.card,details{box-shadow:none;border:1px solid #bbb;break-inside:avoid}footer{background:#fff;color:#000;padding:16px 0}footer h2{color:#000}details textarea{height:60px}}
+</style></head><body class="hk-brand">
+<svg id="awn" viewBox="0 0 400 74" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="wrap">
+<svg id="thread" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path id="tp" fill="none" stroke="#E2674A" stroke-width="3" vector-effect="non-scaling-stroke" d="M88 0 C 100 90, 6 110, 8 210 S 98 320, 94 430 S 4 540, 8 650 S 96 760, 90 860 S 50 940, 50 1000"/></svg>
+<main>
+<div class="hero">
+<span class="tag">הצעה לדיון בקהילה</span>
+<h1>חנות<br>שכולה שלנו</h1>
+<p>רעיון של נורית: חנות מקוונת למוצרים שהחברים מכינים, מוצרים שמעודדים תקשורת מיטיבה ומעלים מודעות.</p>
+<a class="btn" href="#show" data-b="start">בואו נראה איך זה יכול להיראות ↓</a>
+</div>
+
+<section class="why"><h2>למה חנות?</h2>
+<div class="grid">
+<div class="card"><div class="emo" aria-hidden="true">🧵</div><h3>עבודה אמיתית</h3><p>היום שלנו בנוי סביב עבודה. חנות מוסיפה עבודה שיש לה קונה בצד השני.</p></div>
+<div class="card"><div class="emo" aria-hidden="true">💬</div><h3>מסר שיוצא החוצה</h3><p>כל מוצר נושא משהו ממה שאנחנו מאמינים בו.</p></div>
+<div class="card"><div class="emo" aria-hidden="true">🤝</div><h3>ביחד</h3><p>צוות וחברים בונים, מחליטים ומפעילים יחד.</p></div>
+</div></section>
+
+<section id="show"><h2>כך זה יכול להיראות</h2>
+<p class="sub">דוגמה להמחשה בלבד. את המוצרים האמיתיים תבחרו יחד. נסו להוסיף לסל.</p>
+<div class="phone"><div class="screen">
+<div class="bar"><span>החנות שלנו</span><span class="cart" id="cart" aria-live="polite">🛒 0</span></div>
+<div class="stripes"></div>
+<div class="prod"><svg viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" fill="#DCEFEB"/><rect x="18" y="20" width="36" height="48" rx="6" fill="#0F766E" transform="rotate(-12 36 44)"/><rect x="32" y="18" width="36" height="48" rx="6" fill="#fff" stroke="#E2674A" stroke-width="3" transform="rotate(9 50 42)"/><circle cx="50" cy="42" r="9" fill="#F2B33D"/></svg><div><b>קלפי שיחה</b><span class="demo">דוגמה</span><br><button class="add" type="button" data-b="add">הוספה לסל</button></div></div>
+<div class="prod"><svg viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" fill="#FDEBC4"/><path d="M28 10h28v62l-14-12-14 12z" fill="#E2674A"/><rect x="34" y="24" width="16" height="4" rx="2" fill="#fff"/><rect x="34" y="34" width="16" height="4" rx="2" fill="#fff"/></svg><div><b>סימנייה עם משפט טוב</b><span class="demo">דוגמה</span><br><button class="add" type="button" data-b="add">הוספה לסל</button></div></div>
+<div class="prod"><svg viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" fill="#FBE0D8"/><rect x="14" y="20" width="56" height="44" rx="6" fill="#fff"/><path d="M42 53C27 43 31 31 38 32c3 0 4 3 4 3s1-3 4-3c7-1 11 11-4 21z" fill="#0F766E"/></svg><div><b>כרטיס ברכה</b><span class="demo">דוגמה</span><br><button class="add" type="button" data-b="add">הוספה לסל</button></div></div>
+</div></div>
+<div class="flow" aria-live="polite"><p id="flowt">כל קנייה מפעילה אנשים. הוסיפו מוצר ותראו את מי.</p>
+<ol id="flow"><li>📸 צילום</li><li>📦 אריזה</li><li>🚚 משלוח</li><li>💌 תודה ללקוח</li></ol></div>
+</section>
+
+<section><h2>איפה אני בחנות?</h2>
+<p class="sub">חנות היא הרבה תפקידים קטנים. בחרו מה מושך אתכם.</p>
+<div class="chips" id="chips">
+<button type="button" class="chip" aria-pressed="false" data-b="role" data-d="מכינים את המוצרים">✂️ יצירה</button>
+<button type="button" class="chip" aria-pressed="false" data-b="role" data-d="מצלמים כל מוצר באור טוב">📸 צילום</button>
+<button type="button" class="chip" aria-pressed="false" data-b="role" data-d="מספרים בכמה מילים מה זה ולמה">✍️ כתיבת תיאורים</button>
+<button type="button" class="chip" aria-pressed="false" data-b="role" data-d="אורזים יפה ושולחים בזמן">📦 אריזה ומשלוח</button>
+<button type="button" class="chip" aria-pressed="false" data-b="role" data-d="עונים לפניות בסבלנות">💌 שירות לקוחות</button>
+<button type="button" class="chip" aria-pressed="false" data-b="role" data-d="עוקבים אחרי הזמנות, מלאי וכסף">🧮 הזמנות וחשבון</button>
+<button type="button" class="chip" aria-pressed="false" data-b="role" data-d="מספרים את הסיפור שמאחורי החנות">📣 סיפור ורשתות</button>
+<button type="button" class="chip" aria-pressed="false" data-b="role" data-d="בודקים שהכול תקין לפני שיוצא">🔍 בקרת איכות</button>
+</div>
+<div class="card mine" aria-live="polite"><h3>התפקידים שבחרתי</h3><ul id="mine"><li>עוד לא בחרתם. לחצו על תפקיד.</li></ul>
+<button type="button" class="ghost" id="copy" data-b="copy">העתקה לדיון</button></div>
+</section>
+
+<section><h2>שלוש דרכים להתחיל</h2>
+<p class="sub">אפשר להתחיל קטן, ולגדול רק אם תרצו.</p>
+<div class="slider"><div class="marks" aria-hidden="true"><span>🌱</span><span>🌿</span><span>🌳</span></div>
+<input type="range" id="range" min="0" max="2" value="0" step="1" aria-label="בחירת דרך להתחלה"></div>
+<div class="grid ways">
+<div class="card way sel"><svg viewBox="0 0 130 130" aria-hidden="true"><ellipse cx="65" cy="112" rx="44" ry="9" fill="#C98B5B"/><path d="M65 110V78" stroke="#0F766E" stroke-width="7" stroke-linecap="round"/><path d="M65 86C45 86 40 70 40 66c18-2 26 8 25 20zm0-6c0-14 9-24 26-22 0 14-10 23-26 22z" fill="#2FA58F"/></svg><h3>דף אחד</h3><p>מוצר אחד או שניים, דף פשוט, הזמנה בהודעה.</p><dl><dt>מה נדרש</dt><dd>מעט ידיים, מעט זמן</dd><dt>מה לומדים</dt><dd>האם זה מעניין אנשים</dd></dl></div>
+<div class="card way"><svg viewBox="0 0 130 130" aria-hidden="true"><ellipse cx="65" cy="112" rx="44" ry="9" fill="#C98B5B"/><path d="M65 110V44" stroke="#0F766E" stroke-width="8" stroke-linecap="round"/><g fill="#2FA58F"><circle cx="65" cy="38" r="20"/><circle cx="42" cy="68" r="15"/><circle cx="88" cy="62" r="17"/></g></svg><h3>חנות קטנה</h3><p>קטלוג קצר, סל קניות ותשלום מקוון.</p><dl><dt>מה נדרש</dt><dd>צוות קבוע לכל תפקיד</dd><dt>מה לומדים</dt><dd>לנהל הזמנות מההתחלה עד הסוף</dd></dl></div>
+<div class="card way"><svg viewBox="0 0 130 130" aria-hidden="true"><ellipse cx="65" cy="112" rx="52" ry="9" fill="#C98B5B"/><path d="M65 110V60M65 82 40 62M65 74l26-20" stroke="#8A5A36" stroke-width="9" stroke-linecap="round" fill="none"/><g fill="#0F766E"><circle cx="65" cy="36" r="29"/><circle cx="35" cy="54" r="23"/><circle cx="96" cy="49" r="24"/></g><g fill="#F2B33D"><circle cx="52" cy="30" r="5"/><circle cx="92" cy="40" r="5"/><circle cx="34" cy="60" r="5"/><circle cx="74" cy="52" r="5"/></g></svg><h3>חנות משותפת</h3><p>חנות אחת לארבעת הקלאבהאוסים בארץ, אם ירצו להצטרף.</p><dl><dt>מה נדרש</dt><dd>תיאום בין הקהילות</dd><dt>מה מרוויחים</dt><dd>יותר מוצרים, יותר ידיים</dd></dl></div>
+</div></section>
+
+<section><h2>מה אנחנו חושבים?</h2>
+<p class="sub screenonly">פתחו שאלה, ואם תרצו כתבו לעצמכם. מה שנכתב נשאר רק במסך הזה.</p>
+<details><summary>האם זה מתאים לנו עכשיו?</summary><textarea aria-label="תשובה"></textarea></details>
+<details><summary>אילו מוצרים היינו גאים למכור?</summary><textarea aria-label="תשובה"></textarea></details>
+<details><summary>מי רוצה לקחת חלק, ובמה?</summary><textarea aria-label="תשובה"></textarea></details>
+<details><summary>מאיזו דרך מתחילים?</summary><textarea aria-label="תשובה"></textarea></details>
+<details><summary>מה עושים עם ההכנסות?</summary><textarea aria-label="תשובה"></textarea></details>
+<details><summary>מה יכול להקשות, ואיך נתמוך זה בזה?</summary><textarea aria-label="תשובה"></textarea></details>
+<p class="soft">כל תשובה טובה. גם "לא עכשיו".</p>
+<div class="tools"><button type="button" class="ghost" id="print" data-b="print">🖨️ להדפסה לפני הדיון</button></div>
+</section>
+</main>
+<footer>
+<h2>מי בנה את הדף הזה</h2>
+<p>שמי גילעד רחמים אביעד. אני הלום קרב, ובונה כלים ואתרים בעזרת Claude Code. את הדף הזה בניתי במתנה לנורית ולקהילה, כדי שיהיה קל לדבר על הרעיון.</p>
+<p>ההחלטה כולה שלכם. אם תחליטו לצאת לדרך ותרצו מישהו שיבנה לצידכם, או ילמד את החברים לבנות בעצמם עם Claude שכבר יש לעמותה, אשמח לעשות את זה כשירות בתשלום. ואם לא, הדף נשאר שלכם באהבה.</p>
+<a class="btn" data-b="wa" href="https://wa.me/972584049049?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%A8%D7%90%D7%99%D7%A0%D7%95%20%D7%90%D7%AA%20%D7%93%D7%A3%20%D7%94%D7%97%D7%A0%D7%95%D7%AA">לכתוב לגילעד</a>
+<small>בלי התחייבות. קודם תחליטו ביניכם.</small>
+<small><a data-b="kelim" href="https://hakelim.com/kelim/">עוד דברים שבניתי: מיזם הכלים של גילעד רחמים</a></small>
+</footer>
+</div>
+<script>
+(function(){
+var s='';for(var i=0;i<10;i++){var c=i%2?'#FFF1DC':'#E2674A';s+='<path d="M'+i*40+' 0h40v50a20 22 0 0 1-40 0z" fill="'+c+'"/>'}
+document.getElementById('awn').innerHTML=s;
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,p=document.getElementById('tp'),w=document.getElementById('wrap');
+function draw(){var r=w.getBoundingClientRect(),f=Math.min(1,Math.max(0,(innerHeight-r.top)/r.height));p.style.clipPath='inset(0 0 '+(100-f*100)+'% 0)'}
+if(!calm){addEventListener('scroll',draw,{passive:true});draw()}
+var n=0,cart=document.getElementById('cart'),steps=[].slice.call(document.querySelectorAll('#flow li')),timers=[];
+[].forEach.call(document.querySelectorAll('.add'),function(b){b.onclick=function(){
+cart.textContent='🛒 '+(++n);var pr=b.closest('.prod');[cart,pr].forEach(function(e,i){var k=i?'pop':'bump';e.classList.remove(k);void e.offsetWidth;e.classList.add(k)});
+document.getElementById('flowt').textContent='ההזמנה עוברת עכשיו בין החברים:';timers.forEach(clearTimeout);
+steps.forEach(function(l){l.classList.remove('on')});timers=steps.map(function(l,i){return setTimeout(function(){l.classList.add('on')},300*(i+1))})}});
+var chips=[].slice.call(document.querySelectorAll('.chip')),mine=document.getElementById('mine');
+function picked(){return chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'})}
+chips.forEach(function(c){c.onclick=function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');
+var l=picked();mine.innerHTML=l.length?l.map(function(x){return '<li><b>'+x.textContent+'</b>: '+x.dataset.d+'</li>'}).join(''):'<li>עוד לא בחרתם. לחצו על תפקיד.</li>'}});
+var cp=document.getElementById('copy');
+cp.onclick=function(){var l=picked();if(!l.length){cp.textContent='בחרו קודם תפקיד';return}
+var t='בחנות שלנו הייתי רוצה: '+l.map(function(x){return x.textContent}).join(', ');
+navigator.clipboard.writeText(t).then(function(){cp.textContent='הועתק ✓'},function(){cp.textContent='לא הצלחתי להעתיק'});
+setTimeout(function(){cp.textContent='העתקה לדיון'},2500)};
+var ways=[].slice.call(document.querySelectorAll('.way')),range=document.getElementById('range');
+function sel(i){ways.forEach(function(x,j){x.classList.toggle('sel',i===j)});range.value=i}
+range.oninput=function(){sel(+range.value)};ways.forEach(function(x,i){x.onclick=function(){sel(i)}});
+document.getElementById('print').onclick=function(){[].forEach.call(document.querySelectorAll('details'),function(d){d.open=true});print()};
+})();
+</script>
+</body></html>

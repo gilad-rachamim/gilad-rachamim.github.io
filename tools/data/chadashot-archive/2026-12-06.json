@@ -1,0 +1,424 @@
+{
+ "day": "2026-12-06",
+ "editions": [
+  {
+   "name": "בוקר",
+   "time": "07:00",
+   "at": "2026-12-06T05:00:50.769Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ו כסלו תשפ״ז",
+    "day": "ראשון"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "שישה חברי כנסת שהתפצלו מסיעתו של נפתלי בנט הודיעו על הצטרפותם למפלגת \"ישר\" בראשות גדי איזנקוט, לקראת תום המנדט להרכבת הממשלה.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017947-6-הפורשים-מצטרפים-לאיזנקוט-זה-התפקיד"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1826356/"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566366"
+       }
+      ]
+     },
+     {
+      "text": "גדולי ישראל והנהגת המפלגות החרדיות קיימו התייעצויות ממושכות בנוגע למתווה הגיוס ולתמיכה בממשלה בראשות איזנקוט, אך טרם נמסרה הכרעה רשמית.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/eisenkot-mandate-ends-torah-sages-undecided"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1826325/"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/hykz9egeqx"
+       }
+      ]
+     },
+     {
+      "text": "צה״ל והשב״כ תקפו מחבל בכיר בארגון חמאס ברצועת עזה, ובמערכת הביטחון הודיעו כי באזור יישמעו רעשי ירי ופיצוצים.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1826360/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/rare-strike-targets-senior-hamas-militant"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101017946-תקיפה-ברצועה-צהל-ושבכ-תקפו-מחבל-בכיר"
+       }
+      ]
+     },
+     {
+      "text": "מזג האוויר יוסיף להיות חורפי וקר עם גשמים בצפון ובמרכז, כאשר קיימת אזהרת הצפות במישור החוף וחשש משיטפונות בנחלי המזרח.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/rjbledfgxl"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1826353/"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/weather/article-1395576"
+       }
+      ]
+     },
+     {
+      "text": "שני בני אדם נהרגו הלילה בשתי תאונות דרכים נפרדות, בכביש 1 סמוך למעלה אדומים ובכביש 808 ברמת הגולן.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/highway-1-motorcyclist-killed-truck-collision"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/bygoqwgxxe"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144131"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "הראשון לציון הרב יצחק יוסף חתם מסע חיזוק והרבצת תורה בקרב הקהילה היהודית בבואנוס איירס שבארגנטינה.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/chief-rabbi-yosef-torah-mission-argentina"
+       }
+      ]
+     },
+     {
+      "text": "מעמד הנחת אבן הפינה לבית המדרש החדש של חסידות ויז'ניץ בלייקווד נערך במעונו של האדמו״ר בבני ברק.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746510"
+       }
+      ]
+     },
+     {
+      "text": "באשדוד נפטר בסוף השבוע הגאון רבי ידידיה אסרף זצ״ל, אשר עמד בראש כוללים והרביץ תורה בעיר.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746514"
+       }
+      ]
+     }
+    ],
+    "economy": [],
+    "good": []
+   }
+  },
+  {
+   "name": "צהריים",
+   "time": "13:00",
+   "at": "2026-12-06T11:00:50.687Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ו כסלו תשפ״ז",
+    "day": "ראשון"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "כוחות הביטחון חיסלו בעזה את נאפז סביח, ראש הזרוע הצבאית של חמאס, בתקיפה שבוצעה באמצעות חימוש מדויק.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566364"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2779940/"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/hyhcx5zexg"
+       }
+      ]
+     },
+     {
+      "text": "חמישה אזרחים וחייל נעצרו בחשד שקיימו קשר עם סוכן איראני וביצעו משימות ריגול ותיעוד של מתקנים רגישים.",
+      "sources": [
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144177"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/syvrqkmlql"
+       }
+      ]
+     },
+     {
+      "text": "דוח של הביטוח הלאומי מעלה כי כ-2.9 מיליון ישראלים, בהם כמיליון ילדים, חיו בשנת 2025 באי-ביטחון תזונתי.",
+      "sources": [
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383964749"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144178"
+       }
+      ]
+     },
+     {
+      "text": "מערך הסייבר הלאומי פרסם אזהרה לחברות וארגונים להאיץ את המעבר לשיטות הצפנה מתקדמות לנוכח התפתחויות בבינה מלאכותית.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566384"
+       }
+      ]
+     },
+     {
+      "text": "השירות המטאורולוגי עדכן כי פתיחת עונת הגשמים הנוכחית היא הגשומה ביותר ב-30 עד 35 השנים האחרונות באזורים רבים.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/world-news/el-nino-climate-phenomenon-explained"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "בקהילת ארחות תורה בבני ברק חנכו את בית המדרש וערכו סיומים על מסכת בכורות במלאת תשע שנים להסתלקותו של מרן הגראי״ל שטיינמן זצ״ל.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/j_world/2779973/"
+       }
+      ]
+     },
+     {
+      "text": "בבחדרי חרדים פורסם על אסון בכביש 808 סמוך לחיספין שבו נהרג הבחור שלמה וסרמן ז״ל, בן 20 מקרית יובל.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746544"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "ענקית המזון תנובה פועלת להכניס משקיע לרכישת מניות המוחזקות בידי ברייטפוד הסינית והקיבוצים לפי שווי מוערך של 12 מיליארד שקל.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001566406"
+       }
+      ]
+     },
+     {
+      "text": "מפלס הכנרת עלה בסוף השבוע בשלושה סנטימטרים, והוא עומד על 213.72 מטרים מתחת לפני הים.",
+      "sources": [
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383964741"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2779967/"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/sjxkz5fx7e"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "ערב",
+   "time": "20:00",
+   "at": "2026-12-06T18:00:50.680Z",
+   "mode": "summary",
+   "date": {
+    "he": "כ״ו כסלו תשפ״ז",
+    "day": "ראשון"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "לקראת פקיעת המנדט בחצות, גדי איזנקוט מכנס את סיעת ישר לדיון חירום בזום כדי להכריע אם להודיע על הרכבת ממשלה או לבקש ארכה.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1828386/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/general/eisenkot-emergency-zoom-yashar-members"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018036-לקראת-הכרעה-איזנקוט-יכנס-את-חברי-ישר"
+       }
+      ]
+     },
+     {
+      "text": "מספר חברי כנסת מסיעת ישר, ובראשם חילי טרופר, מתנגדים לממשלה המתגבשת ושוקלים להתפטר מהכנסת.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A4%D7%95%D7%9C%D7%99%D7%98%D7%99/1238221-0/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/news/tropper-opposes-minority-government-meets-eisenkot"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1828392/"
+       }
+      ]
+     },
+     {
+      "text": "יו״ר הכנסת מתן כהנא הודיע כי יתמוך בממשלת מיעוט הנשענת על המפלגות הערביות, בתנאי שהממשלה תורחב או שיוכרז על בחירות בתוך שבועות ספורים.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/news/kahana-ready-rely-on-arabs-with-condition"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1144248"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/h1pouzxxqx"
+       }
+      ]
+     },
+     {
+      "text": "בליכוד ובגוש הימין מפעילים לחץ כבד על חברי הכנסת המתלבטים, קוראים להם שלא להתפטר ודורשים מהם להצביע נגד הקמת הממשלה.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1828409/"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/ryjv00z7xqg"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018046-הליכוד-מאיים-נעשה-הכל-כדי-להפיל-ממשלה"
+       }
+      ]
+     },
+     {
+      "text": "מערכת חורפית סוערת פקדה את הארץ עם כמויות גשם גדולות, רוחות עזות והצפות מקומיות שגרמו לנזקים משמעותיים.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1828339/"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018035-הסערה-תימשך-קור-קיצוני-שלג-והצפות-תחזית"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/economy/2780289/"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "מרן מנהיג הדור הגר״ד לנדו יצא למסע חיזוק נרחב בהיכלי הישיבות במודיעין עילית, בירושלים ובפתח תקווה.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2780356/"
+       }
+      ]
+     },
+     {
+      "text": "ברוך דיין האמת: הגאון רבי ישועה ביטון זצ״ל, מזקני תלמידי החכמים בירושלים ואביו של ח״כ חיים ביטון, הלך לעולמו בגיל 86.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018043-ברוך-דיין-האמת-הרב-ישועה-ביטון-הלך"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/j_world/2780297/"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1746604"
+       }
+      ]
+     },
+     {
+      "text": "בפלגים החרדיים נמשכים הדיונים סביב מתווה הגיוס וההסכמים הקואליציוניים, כאשר יהדות התורה דורשת הבטחות ברורות טרם מתן תשובה.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/asher-warns-eisenkot-minority-government"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/h1800pgxexl"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018044-איזנקוט-בבעיה-החרדים-בולמים-הכרזת-ממשלה"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "נתוני הביטוח הלאומי מעלים כי כ-2.9 מיליון ישראלים, בהם כמיליון ילדים, חיו בשנת 2025 באי-ביטחון תזונתי.",
+      "sources": [
+       {
+        "name": "וואלה",
+        "link": "https://www.walla.co.il/news/israel/383964749"
+       }
+      ]
+     },
+     {
+      "text": "פורסם כי תרכובת המזון לתינוקות נוטרילון תתייקר בחודש ינואר בשיעור של 9 אחוזים.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/hyiv1e7gxe"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  }
+ ]
+}

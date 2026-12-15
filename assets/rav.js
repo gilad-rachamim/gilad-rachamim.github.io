@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // האתר של הרב (כלי קודש): העורך /kodesh/atar/ והדף האישי /kodesh/r/.
 // כל ההגדרות יושבות בתוך הקישור: #z= (JSON דחוס, deflate) או #d= (בלי דחיסה). אין שרת שמחזיק את הדף.
 // קישור קצר (#k=XXXXXX): אותו קוד נשמר ב-Worker של כרטיס הביקור (tools/kartis-worker, KV), ואם הוא לא עונה – הקישור הארוך.

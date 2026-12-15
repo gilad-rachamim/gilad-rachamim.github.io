@@ -1,14 +1,14 @@
 /* ברכות השחר, ברכות התורה והנחת תפילין (כלי קודש) */
-.bk-bar{padding:.6rem .7rem .55rem;background:rgba(14,22,40,.96);border:1px solid var(--line);border-radius:16px}
+.bk-bar{padding:.6rem .7rem .55rem;background:var(--bg-2,rgba(14,22,40,.96));border:1px solid var(--line);border-radius:16px}
 .bk-bar>*+*{margin-top:.5rem}
 /* שורה צפה בזמן הקריאה: קפיצה לחלקים וגודל אות (fixed, כדי שהדף לא יקפוץ) */
-.bk-float{position:fixed;top:var(--bk-top,3.6rem);inset-inline:0;z-index:5;display:flex;gap:.4rem;align-items:center;padding:.4rem .6rem;background:rgba(14,22,40,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .2s;pointer-events:none}
+.bk-float{position:fixed;top:var(--bk-top,3.6rem);inset-inline:0;z-index:5;display:flex;gap:.4rem;align-items:center;padding:.4rem .6rem;background:var(--bg-2,rgba(14,22,40,.96));backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .2s;pointer-events:none}
 .bk-float.on{transform:none;pointer-events:auto}
 .bk-float .bk-nav{flex:1;min-width:0}
 .bk-float .bk-ic{min-width:40px;min-height:38px;font-size:.95rem;padding:.2rem .5rem}
 .bk-seg{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;background:rgba(0,0,0,.25);border-radius:12px;padding:.25rem}
 .bk-seg button{font:inherit;font-size:1rem;padding:.55rem .4rem;border:0;border-radius:9px;background:transparent;color:var(--body);cursor:pointer;min-height:44px}
-.bk-seg button[aria-pressed=true]{background:var(--gold);color:var(--ink);font-weight:700}
+.bk-seg button[aria-pressed=true]{background:var(--cta);color:var(--ink);font-weight:700}
 .bk-tools{display:flex;gap:.4rem;flex-wrap:wrap}
 .bk-ic{font:inherit;font-size:1.05rem;min-width:46px;min-height:44px;padding:.3rem .7rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--cream);cursor:pointer}
 .bk-ic[aria-pressed=true]{border-color:var(--gold);background:rgba(212,176,98,.16)}

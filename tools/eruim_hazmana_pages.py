@@ -8,8 +8,7 @@ import html, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "pages" / "kelim" / "eruim" / "hazmana"
 BASE = "/kelim/eruim/hazmana/"
-VENDOR = ('<script src="/assets/vendor/jspdf/jspdf-2.5.1.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>'
-          '<script src="/assets/vendor/qrcodejs/qrcode-1.0.0.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>')
+VENDOR = ('<script src="/assets/vendor/qrcodejs/qrcode-1.0.0.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>')
 FREE = "בחינם, בלי הרשמה, בלי פרסומות. נבנה כדי לעזור."
 
 # סדר הדפים = סדר הכרטיסים בדף המרכזי
@@ -315,9 +314,12 @@ def faq_html(faq):
 def others(cur):
     links = [f'<a href="{BASE}{p["slug"]}/">{esc(p["short"])}</a>' for p in PAGES if p["slug"] != cur]
     links.append('<a href="/mohel/hazmana/">ברית, זבד הבת, פדיון הבן</a>')
+    sh = ''
+    if cur in ('erusin', 'chatuna'):
+        sh = '  <p class="rel-all"><a class="gold" href="/kelim/shiduchim/">מכירים מישהו שעוד מחפש? קשר לחיים – כלים למשודכים, בחינם</a></p>\n'
     return ('<section class="k-sec" aria-labelledby="oth-h">\n  <h2 id="oth-h">הזמנות לשמחות אחרות, גם בחינם</h2>\n'
             f'  <p class="eh-other">{" · ".join(links)}</p>\n'
-            f'  <p class="rel-all"><a class="gold" href="{BASE}">למחולל ההזמנות המרכזי ←</a></p>\n</section>\n')
+            f'{sh}  <p class="rel-all"><a class="gold" href="{BASE}">למחולל ההזמנות המרכזי ←</a></p>\n</section>\n')
 
 
 def kind_page(p):

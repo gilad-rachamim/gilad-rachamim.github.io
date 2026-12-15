@@ -1,0 +1,38 @@
+# פרגון – רשת חברתית נקייה (kelim/pirgun). Cloudflare Worker + D1 + R2.
+# פרוס מ-29.11.2026: https://pirgun.gilad4049.workers.dev
+# ההקמה (בוצעה):
+#   npx wrangler d1 create pirgun              (ומדביקים את ה-database_id למטה)
+#   npx wrangler d1 execute pirgun --remote --file schema.sql
+#   npx wrangler r2 bucket create pirgun-files (בלי כתובת ציבורית ובלי r2.dev)
+#   npx wrangler secret put SESSION_SECRET     (מחרוזת אקראית ארוכה)
+#   npx wrangler secret put ADMIN_EMAILS       (המייל של נאמן הרשת – כסוד, כי המאגר ציבורי; רצוי שניים, בפסיק)
+#   npx wrangler secret put BACKUP_CONTACT     (לא חובה: אדם מחוץ לרשת, למקרה שאין מי שיבדוק דיווח)
+#   node make-vapid.mjs                       (לא חובה: התראות לטלפון למנהלים; פעם אחת)
+#   npx wrangler deploy
+# עדכון גל 0 למסד שבאוויר (פעם אחת, לפני deploy):
+#   npx wrangler d1 execute pirgun --remote --file migrations/002-gal0.sql
+# בדיקות: node tests/test-local.mjs   (בלי רשת ובלי חשבון)
+# הרצה מקומית: node tests/dev-server.mjs   (שרת + דף על המחשב בלבד)
+name = "pirgun"
+main = "pirgun-worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+# בלי לוגים שומרי תוכן
+[observability]
+enabled = false
+
+[vars]
+GOOGLE_CLIENT_ID = "811978831024-vp67lekd6gmffh9sq07jqapvjvmdpudn.apps.googleusercontent.com"
+MODERATOR_ENGINE = "human"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pirgun"
+database_id = "33b3f26c-e3b4-48a9-b31a-a34b1fd660c6"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "pirgun-files"
+
+# הניקוי היומי (תמונות שנדחו, מונים ישנים) רץ עם הבקשה הראשונה בכל יום – בלי cron,
+# כי בחשבון החינמי יש עד 5 תזמונים וכולם תפוסים

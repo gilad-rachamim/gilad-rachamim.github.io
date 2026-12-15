@@ -1,0 +1,275 @@
+{
+ "oss": "Licences open source",
+ "ui": {
+  "locale": "fr_FR",
+  "skip": "Aller au contenu",
+  "crumbs": "Fil d’Ariane",
+  "browser": "Sur n’importe quel navigateur, téléphone ou ordinateur, sans installation.",
+  "rel": "D’autres outils gratuits qui peuvent vous aider",
+  "all": "Tous les outils de la rubrique",
+  "chips": [
+   "Gratuit",
+   "Sans limites",
+   "Sans publicité"
+  ],
+  "sub": "Beaucoup d’outils de ce genre en ligne sont limités et remplis de publicités. Pas ici : sans inscription et sans publicité, par désir de faire le bien (hessed)."
+ },
+ "giur_wa": "Bonjour Gilad, je voudrais vous poser une question sur la brit mila dans le cadre du guiyour",
+ "frame": {
+  "brand_label": "Page d’accueil du projet d’outils",
+  "search_label": "Rechercher des outils",
+  "brand": "Outils juifs",
+  "navlabel": "Navigation principale",
+  "roadmap": "Les étapes du guiyour",
+  "brit": "Brit mila adulte",
+  "write": "Écrire à Gilad",
+  "cta_h": "Besoin d’une brit mila adulte ou d’une hatafat dam brit ?",
+  "cta_p": "C’est moi, Gilad : écrivez-moi sur WhatsApp. Je vous écouterai, je vous expliquerai et je vous mettrai en relation avec un mohel professionnel et expérimenté, dans une clinique adaptée. Sans engagement.",
+  "cta_wa": "Écrire à Gilad sur WhatsApp",
+  "cta_more": "En savoir plus sur la brit mila dans le guiyour",
+  "share_h": "Vous connaissez quelqu’un qui se convertit ? Envoyez-lui cette page.",
+  "share_btn": "Partager sur WhatsApp",
+  "share_text": "Un guide gratuit, étape par étape, pour les candidats à la conversion (hébreu, anglais, russe, français) :",
+  "feedback": "Il manque quelque chose ou ce n’est pas clair ? Dites-le-moi sur WhatsApp",
+  "fb_text": "Bonjour Gilad, voici une suggestion au sujet des pages sur le guiyour :",
+  "contact": "Contact",
+  "links": "Liens",
+  "wa_label": "(WhatsApp)",
+  "heb": "Le site du mohel (en hébreu)",
+  "tools": "Tous les outils gratuits (en hébreu)",
+  "privacy": "Confidentialité (en hébreu)",
+  "a11y": "Accessibilité (en hébreu)",
+  "takanon": "Conditions d’utilisation (en hébreu)",
+  "promise": [
+   "Tout est gratuit et sans publicité",
+   "Sans inscription",
+   "Vos données restent sur votre téléphone",
+   "Fonctionne sur téléphone et ordinateur"
+  ],
+  "end": "Réalisé par Gilad Rachamim Aviad, invalide de Tsahal souffrant d’un grave stress post-traumatique de combat. Un projet de hessed, à but non lucratif.",
+  "up": "Haut de page",
+  "install_t": "Ajoutez-le à votre écran d’accueil, comme une application.",
+  "install_b": "Installer",
+  "install_x": "Fermer",
+  "install_l": "Installer comme application"
+ },
+ "mohel": {
+  "tools": "Outils pour les mohalim",
+  "wa_text": "Bonjour Gilad, j’ai vu les outils pour les mohalim. Je voulais vous écrire : ",
+  "share_h": "Vous connaissez un mohel à qui cela pourrait servir ? Envoyez-lui cette page.",
+  "share_text": "Des outils gratuits pour les mohalim et pour les familles avant une brit mila :",
+  "feedback": "Quelque chose à corriger ou à ajouter ? Dites-le-moi sur WhatsApp",
+  "fb_text": "Bonjour Gilad, voici une correction ou une suggestion au sujet des outils pour les mohalim : "
+ },
+ "mohel_site": {
+  "site": "Gilad Rachamim, mohel",
+  "brand": "Gilad Rachamim · mohel",
+  "nav": "Navigation principale",
+  "dock": "Actions rapides",
+  "heb": "hébreu",
+  "wa_text": "Bonjour Gilad, je lis les pages sur la brit mila destinées aux parents. Je voulais vous demander : ",
+  "top": [
+   [
+    "hachana",
+    "Préparer la brit"
+   ],
+   [
+    "moed",
+    "Calcul de la date"
+   ],
+   [
+    "madrich",
+    "Guide des parents"
+   ],
+   [
+    "hazmana",
+    "Invitation"
+   ]
+  ],
+  "cols": [
+   [
+    "Brit mila",
+    [
+     [
+      "brit-mila",
+      "La brit mila étape par étape"
+     ],
+     [
+      "hachana",
+      "Se préparer à la brit"
+     ],
+     [
+      "hachana/yom",
+      "Le jour de la brit"
+     ],
+     [
+      "hachana/achrei",
+      "Les soins après la brit"
+     ],
+     [
+      "hachana/keev",
+      "Douleur et apaisement"
+     ]
+    ]
+   ],
+   [
+    "Préparation",
+    [
+     [
+      "hachana/kniyot",
+      "Liste des achats"
+     ],
+     [
+      "hachana/moed",
+      "Date de la brit et jaunisse"
+     ],
+     [
+      "hachana/tekes",
+      "Préparer la cérémonie"
+     ],
+     [
+      "hachana/sandak",
+      "Sandak et honneurs"
+     ],
+     [
+      "hachana/mohel",
+      "Comment choisir un mohel"
+     ],
+     [
+      "hachana/pidyon",
+      "Pidyon haben"
+     ]
+    ]
+   ],
+   [
+    "Outils gratuits",
+    [
+     [
+      "moed",
+      "Calcul de la date de la brit"
+     ],
+     [
+      "checklist",
+      "Liste de préparation"
+     ],
+     [
+      "madrich",
+      "Guide pour les parents"
+     ],
+     [
+      "hazmana",
+      "Invitation à la brit"
+     ],
+     [
+      "hazmana/brachot",
+      "Vœux pour une brit"
+     ],
+     [
+      "shirim",
+      "Chants pour une brit"
+     ],
+     [
+      "dapim",
+      "Feuillets de brit à imprimer"
+     ]
+    ]
+   ]
+  ],
+  "contact": "Contact",
+  "wa_label": "(WhatsApp)",
+  "mohalim": "Outils pour les mohalim",
+  "privacy": "Confidentialité (en hébreu)",
+  "a11y": "Accessibilité (en hébreu)",
+  "takanon": "Conditions d’utilisation (en hébreu)",
+  "end": "Gilad Rachamim Aviad, mohel diplômé · Jérusalem",
+  "end2": "Une brit de tout cœur et de toute âme",
+  "copy": "© 2026 Gilad Rachamim Aviad · Tous droits réservés. Il est interdit de copier, de reproduire ou de publier le contenu, le design ou le code du site sans autorisation écrite.",
+  "share_h": "Vous connaissez une famille qui prépare une brit ? Envoyez-lui cette page.",
+  "share_p": "Ici, tout est gratuit, sans inscription et sans publicité.",
+  "share_btn": "Envoyer sur WhatsApp",
+  "share_text": "Guide gratuit de la brit mila pour les parents :",
+  "fb": "Une correction ou une suggestion ? Écrivez à Gilad",
+  "fb_text": "Bonjour Gilad, voici une correction ou une suggestion au sujet des pages sur la brit destinées aux parents : ",
+  "dock_def": "Guide des parents",
+  "wa": "WhatsApp"
+ },
+ "founder": {
+  "h": "Pourquoi tout est gratuit ici",
+  "p1": "Je m’appelle Gilad. Invalide de Tsahal, je vis avec un grave stress post-traumatique de combat. Depuis ma blessure à la guerre, même la vie quotidienne la plus simple est devenue difficile. Avec Claude, je me suis fabriqué de petits outils qui m’ont rendu mon quotidien. Quand j’ai vu à quel point cela aidait, j’ai décidé de tout mettre à la disposition de tous : gratuitement, sans limites, sans inscription, sans publicité. Un projet de hessed, à but non lucratif.",
+  "p2": "Je construis tout moi-même, et je n’ai pas toujours la force de répondre. Mais je lis chaque mot gentil, et il me donne plus de force que vous ne l’imaginez.",
+  "follow": "Nous suivre, c’est aussi être partenaire du projet, sans rien payer",
+  "follow_names": [
+   "YouTube",
+   "Instagram",
+   "Facebook"
+  ],
+  "praise": "💚 Envoyer un mot gentil à Gilad",
+  "ask": "🛠 Il vous manque un outil ? Je le créerai",
+  "note": "Inutile d’attendre une réponse. Vos mots ont déjà fait leur effet 💚",
+  "wa_tool": "Gilad, j’ai utilisé « {name} » sur le site d’outils et je voulais vous dire merci. Ce que vous faites pour tout le monde, à partir de ce que vous avez vécu, est émouvant et donne de la force 💚 (#atar-{code})",
+  "wa_gen": "Gilad, j’utilise le site d’outils et je voulais vous dire merci. Ce que vous faites pour tout le monde, à partir de ce que vous avez vécu, est émouvant et donne de la force 💚 (#atar-{code})"
+ },
+ "shutaf": {
+  "t": "Chaque partenaire du projet, quel que soit le montant, reçoit de ma part un beau cadeau : envoyez-moi le mot <span lang=\"he\" dir=\"rtl\">שותף</span> (partenaire) sur WhatsApp.",
+  "btn": "🎁 Envoyez-moi : partenaire"
+ },
+ "related_head": "Plus sur ce sujet",
+ "gen": {
+  "name": "Français",
+  "heb_mark": "hébreu",
+  "brand": "Outils gratuits",
+  "brand_label": "Page d’accueil du projet d’outils gratuits",
+  "navlabel": "Navigation principale",
+  "nav_home": "Tous les outils",
+  "nav_write": "Écrire à Gilad",
+  "switch_label": "Choisir une langue",
+  "share_h": "Vous connaissez quelqu’un que cela pourrait aider ? Envoyez-lui cette page.",
+  "share_btn": "Partager sur WhatsApp",
+  "share_text": "Un outil gratuit, sans inscription et sans publicité :",
+  "feedback": "Il manque quelque chose ou ce n’est pas clair ? Dites-le-moi sur WhatsApp",
+  "fb_text": "Bonjour Gilad, voici une suggestion au sujet du site d’outils : ",
+  "wa_text": "Bonjour Gilad, j’utilise le site d’outils et je voulais vous écrire : ",
+  "contact": "Contact",
+  "links": "Liens",
+  "wa_label": "(WhatsApp)",
+  "heb_home": "Tous les outils gratuits en hébreu",
+  "privacy": "Confidentialité",
+  "takanon": "Conditions d’utilisation",
+  "a11y": "Accessibilité",
+  "promise": [
+   "Gratuit",
+   "Sans publicité",
+   "Sans inscription",
+   "Fonctionne sur téléphone et ordinateur"
+  ],
+  "end": "Réalisé par Gilad Rachamim Aviad, invalide de Tsahal souffrant d’un grave stress post-traumatique de combat. Un projet de hessed, à but non lucratif.",
+  "up": "Haut de page",
+  "hint": "Cette page existe aussi en français",
+  "hint_go": "Ouvrir",
+  "hint_close": "Fermer",
+  "domains": {
+   "kelim": "Outils du quotidien",
+   "kodesh": "Outils juifs",
+   "kesef": "Argent et salaire",
+   "limudim": "Études",
+   "nefesh": "Esprit et vie quotidienne",
+   "bait": "Famille et maison",
+   "esek": "Petites entreprises",
+   "mohel": "Brit mila",
+   "horim": "Parents",
+   "matana": "Cadeaux",
+   "mapa": "Plan du site"
+  },
+  "home_title": "Outils gratuits en ligne : Israël, vie juive et quotidien",
+  "home_h1": "Outils gratuits en ligne",
+  "home_desc": "Outils gratuits en ligne venus d’Israël : salaire et argent, dates hébraïques, vie juive et quotidien. Sans inscription ni publicité, sur tous les téléphones.",
+  "home_intro": "Des outils gratuits pour la vie quotidienne en Israël et la vie juive. Sans inscription, sans publicité. Un projet de hessed à but non lucratif, par Gilad Rachamim.",
+  "hub_title": "{domain} : outils gratuits en ligne",
+  "hub_h1": "{domain} : outils gratuits",
+  "hub_desc": "Outils gratuits en ligne, rubrique « {domain} » : sans inscription ni publicité, sur téléphone ou ordinateur. Projet non lucratif de Gilad Rachamim.",
+  "hub_intro": "Tous les outils de cette rubrique disponibles en français. D’autres sont en cours de traduction.",
+  "all_home": "Tous les outils gratuits",
+  "more_hebrew": "Bien d’autres outils sont disponibles en hébreu.",
+  "meanwhile": "En attendant, ces outils sont disponibles en anglais"
+ }
+}

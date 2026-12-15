@@ -1,0 +1,120 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "tool": "tochen_memim",
+ "title": "מחולל ממים בעברית: יוצרים מם מתמונה, בלי סימן מים | הכלים של גילעד רחמים",
+ "description": "מחולל ממים בעברית: מעלים תמונה או בוחרים תבנית, כותבים, גוררים את הטקסט ומורידים בלי סימן מים. בחינם, בלי הרשמה ובלי פרסומות.",
+ "og_title": "מחולל ממים בעברית – בלי סימן מים",
+ "crumbs": [
+  [
+   "כלים לתוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "מחולל ממים",
+   null
+  ]
+ ],
+ "priority": "0.8",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tochen-memim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך יוצרים מם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מעלים תמונה או בוחרים תבנית, כותבים את הטקסט, גוררים כל כיתוב למקומו, ולוחצים על ״הורדת המם״ או על ״שיתוף״.\"}}, {\"@type\": \"Question\", \"name\": \"מה זה מם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מם הוא תמונה עם כיתוב קצר, בדרך כלל מצחיק, שאנשים משתפים ומשנים. אותה תמונה מקבלת בכל פעם משפט חדש על מצב מוכר.\"}}, {\"@type\": \"Question\", \"name\": \"יש סימן מים על התמונה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. התמונה יורדת נקייה, בלי לוגו ובלי חותמת.\"}}, {\"@type\": \"Question\", \"name\": \"התמונה שלי נשלחת לשרת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. העריכה נעשית כולה בדפדפן, והתמונה נשארת במכשיר שלכם.\"}}, {\"@type\": \"Question\", \"name\": \"זה עובד בטלפון?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בוחרים תמונה מהגלריה, מקלידים בעברית וגוררים את הטקסט באצבע.\"}}, {\"@type\": \"Question\", \"name\": \"המחולל בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-memim.js\" defer></script>"
+} -->
+<header class="k-hero mm-hero">
+  <h1>מחולל ממים בעברית</h1>
+</header>
+
+<div class="tool mm-wrap">
+  <div class="mm-stage">
+    <canvas id="mm-canvas" width="1080" height="1080" tabindex="0" role="img" aria-label="תצוגה של המם"></canvas>
+  </div>
+  <div class="mm-actions">
+    <button type="button" class="btn btn-gold" id="mm-down">הורדת המם</button>
+    <button type="button" class="btn btn-line" id="mm-share">שיתוף</button>
+  </div>
+  <p id="mm-msg" class="mm-msg" role="status"></p>
+  <div class="mm-panel">
+    <div>
+      <label for="mm-file">תמונה משלכם</label>
+      <input type="file" id="mm-file" class="mm-file" accept="image/*">
+    </div>
+    <div id="mm-tabs" class="mm-tabs" role="group" aria-label="בחירת כיתוב לעריכה"></div>
+    <div>
+      <label for="mm-text">הכיתוב המסומן</label>
+      <textarea id="mm-text" rows="2"></textarea>
+    </div>
+    <div>
+      <label for="mm-size">גודל האותיות</label>
+      <input type="range" id="mm-size" min="30" max="140" value="76">
+    </div>
+    <div class="mm-row">
+      <div>
+        <label for="mm-color">צבע</label>
+        <select id="mm-color">
+          <option value="#ffffff">לבן</option>
+          <option value="#111111">שחור</option>
+          <option value="#ffd23f">צהוב</option>
+          <option value="#ef4444">אדום</option>
+          <option value="#22d3ee">תכלת</option>
+        </select>
+      </div>
+      <div>
+        <label for="mm-style">סגנון</label>
+        <select id="mm-style">
+          <option value="outline">עם קו מתאר</option>
+          <option value="box">על רקע</option>
+          <option value="plain">חלק</option>
+        </select>
+      </div>
+    </div>
+    <div class="mm-row">
+      <button type="button" class="btn btn-line" id="mm-add">הוספת כיתוב</button>
+      <button type="button" class="btn btn-line" id="mm-del">מחיקת הכיתוב</button>
+    </div>
+    <label class="mm-check"><input type="checkbox" id="mm-bar"> פס לבן עם כיתוב למעלה</label>
+    <div>
+      <p class="note">או בוחרים תבנית מוכנה:</p>
+      <div id="mm-tpls" class="mm-tpls" role="group" aria-label="תבניות מוכנות"></div>
+    </div>
+  </div>
+  <p class="sub">מעלים תמונה או בוחרים תבנית, כותבים בעברית, גוררים את הטקסט למקום ומורידים בלי סימן מים. <strong>בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות.</strong></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">יצירת ממים בעברית, בארבעה צעדים</h2>
+  <p>הרבה כלים לממים נבנו לאנגלית, ובהם העברית מתהפכת, סימני הפיסוק קופצים לצד הלא נכון והגופן נראה זר. כאן הכתיבה מימין לשמאל מההתחלה. התצוגה מתעדכנת בזמן ההקלדה, ומה שרואים על המסך הוא מה שיורד למכשיר.</p>
+  <h3>1. בוחרים תמונה</h3>
+  <p>מעלים תמונה מהטלפון או מהמחשב בפורמט JPG, PNG או WebP, או מדביקים תמונה שהעתקתם. אין תמונה מתאימה? יש תבניות שציירנו בעצמנו: מופתע, לא וכן, יום ראשון, חושד, הכול רגוע, חגיגה, ציפייה מול מציאות ורקע חלק. כל תבנית מגיעה עם דוגמה כתובה, ומחליפים אותה בבדיחה שלכם.</p>
+  <h3>2. כותבים את הטקסט</h3>
+  <p>בוחרים כיתוב, כותבים בתיבה, ומוסיפים כמה כיתובים שצריך. לכל אחד אפשר לקבוע גודל, צבע וסגנון: קו מתאר שנקרא על כל רקע, טקסט על רקע, או טקסט חלק.</p>
+  <h3>3. גוררים למקום</h3>
+  <p>נוגעים בכיתוב שעל התמונה וגוררים אותו באצבע או בעכבר. מי שעובד במקלדת יכול לסמן את התמונה ולהזיז את הכיתוב המסומן בחצים.</p>
+  <h3>4. מורידים או משתפים</h3>
+  <p>"הורדת המם" שומרת קובץ תמונה בלי סימן מים ובלי לוגו. כפתור השיתוף פותח בטלפון את רשימת האפליקציות, ובהן ווטסאפ. בדפדפן שאינו תומך בשיתוף ישיר התמונה יורדת, ומצרפים אותה כרגיל.</p>
+
+  <h2>meme generator בעברית: למה כאן</h2>
+  <p>מי שמקליד meme generator מגיע לרוב לאתרים באנגלית עם פרסומות, הרשמה או חותמת על התמונה. המחולל הזה עובד אחרת: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. התמונה שבחרתם לא עולה לשום שרת, וכל העריכה נעשית בדפדפן שלכם. הכיתובים נשמרים במכשיר, כך שאפשר לחזור אליהם, והתמונה האישית נבחרת מחדש בכל כניסה.</p>
+
+  <h2>מחולל מימז לכיתה, למשפחה ולעסק</h2>
+  <p>מחפשים מחולל מימז לקבוצה המשפחתית? תמונה מהטיול ושורה אחת מספיקות. מורים יכולים לפתוח שיעור במם על החומר, תלמידים יכולים להכין מם לסיכום פרק, ועסק קטן יכול להודיע על שעות פתיחה או מבצע בדרך שאנשים עוצרים לקרוא. לפוסט מסודר עם עיצוב נוסף אפשר לעבור ל<a class="gold" href="/kelim/tochen/studio/">סטודיו לעיצוב פוסטים</a>.</p>
+
+  <h2>יצירת מם שאנשים מבינים מיד</h2>
+  <h3>קצר עדיף</h3>
+  <p>שורה עליונה שמציבה מצב ושורה תחתונה עם התגובה. אם צריך לקרוא פעמיים, מקצרים.</p>
+  <h3>קריאות בטלפון</h3>
+  <p>רוב הצופים רואים את התמונה על מסך קטן. אותיות גדולות עם קו מתאר נקראות גם על רקע עמוס. כשהרקע מפריע, מסמנים "פס לבן עם כיתוב למעלה", והמשפט מקבל מקום משלו מעל התמונה.</p>
+  <h3>כבוד לאנשים</h3>
+  <p>לפני שמעלים תמונה של מישהו, מבקשים את רשותו, ולא צוחקים על חשבון אדם. בדיחה טובה היא כזאת שגם מי שמופיע בה ישתף. כדאי להשתמש בתמונות שצילמתם בעצמכם או בתבניות שבדף.</p>
+
+  <h2>אחרי שהמם מוכן</h2>
+  <p>רוצים להתאים את התמונה למידות של סטטוס, פוסט או כריכה? ראו <a class="gold" href="/kelim/tochen/gdalim/">גדלי תמונה לרשתות</a>. כדי להוציא דמות מהרקע ולהדביק אותה במקום אחר יש <a class="gold" href="/kelim/machshev/hasarat-reka/">הסרת רקע מתמונה</a>, ומי שמכינים תוכן להכתרה ימצאו עוד כלים ב<a class="gold" href="/kelim/shichva/">פורטל השכבה</a>. כל כלי הכתיבה והעיצוב מרוכזים בעמוד <a class="gold" href="/kelim/tochen/">כלים לתוכן</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>איך יוצרים מם?</summary><p>מעלים תמונה או בוחרים תבנית, כותבים את הטקסט, גוררים כל כיתוב למקומו, ולוחצים על ״הורדת המם״ או על ״שיתוף״.</p></details>
+  <details><summary>מה זה מם?</summary><p>מם הוא תמונה עם כיתוב קצר, בדרך כלל מצחיק, שאנשים משתפים ומשנים. אותה תמונה מקבלת בכל פעם משפט חדש על מצב מוכר.</p></details>
+  <details><summary>יש סימן מים על התמונה?</summary><p>לא. התמונה יורדת נקייה, בלי לוגו ובלי חותמת.</p></details>
+  <details><summary>התמונה שלי נשלחת לשרת?</summary><p>לא. העריכה נעשית כולה בדפדפן, והתמונה נשארת במכשיר שלכם.</p></details>
+  <details><summary>זה עובד בטלפון?</summary><p>כן. בוחרים תמונה מהגלריה, מקלידים בעברית וגוררים את הטקסט באצבע.</p></details>
+  <details><summary>המחולל בחינם?</summary><p>כן. בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות.</p></details>
+</section>
+<!--/seo-txt-->

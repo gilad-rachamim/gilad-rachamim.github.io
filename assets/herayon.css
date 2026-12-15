@@ -72,7 +72,7 @@
 .bz-grid .d.p1{border-color:rgba(232,140,140,.55)}
 .bz-grid .d.tst{background:rgba(150,170,230,.16)}
 .bz-grid .d.fert{background:rgba(95,191,166,.22)}
-.bz-grid .d.ov{background:var(--gold)}
+.bz-grid .d.ov{background:var(--cta)}
 .bz-grid .d.ov b,.bz-grid .d.ov small{color:var(--ink)}
 .bz-grid .d.today{outline:2px solid var(--cream);outline-offset:-2px}
 .bz-leg{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.6rem 0;font-size:.85rem;color:var(--body)}
@@ -80,7 +80,7 @@
 .bz-leg .l-p1{border:2px solid rgba(232,140,140,.7)}
 .bz-leg .l-tst{background:rgba(150,170,230,.4)}
 .bz-leg .l-fert{background:rgba(95,191,166,.5)}
-.bz-leg .l-ov{background:var(--gold)}
+.bz-leg .l-ov{background:var(--cta)}
 .bz-steps{padding-inline-start:1.3rem;line-height:1.8}
 /* שיבוץ ביומן והכנות ללידה */
 .hr-cal{margin:1.2rem 0;padding:1rem 1.1rem;border-radius:16px;border:1px solid rgba(95,191,166,.45);background:rgba(95,191,166,.07)}

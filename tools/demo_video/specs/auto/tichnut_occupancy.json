@@ -3,7 +3,7 @@
  "auto": true,
  "page": "/kelim/tichnut/occupancy/",
  "name": "CUDA Occupancy – ככה זה עובד",
- "description": "סרטון קצר: מה CUDA Occupancy עושה, איך משתמשים בו, ומה כלול. מזינים Compute Capability, threads בבלוק, רגיסטרים ו-shared memory, ורואים את ה-occupancy, מה מגביל אותו, ואיזה גודל בלוק הכי טוב. מחליף את ",
+ "description": "סרטון קצר: מה CUDA Occupancy עושה, איך משתמשים בו, ומה כלול. מחשבון CUDA Occupancy: מזינים Compute Capability, threads בבלוק, רגיסטרים ו-shared memory, ורואים את ה-occupancy, מה מגביל אותו, ואיזה גודל ",
  "mood": "bright",
  "size": [
   540,
@@ -28,7 +28,7 @@
    "dur": 6.5,
    "title": "ככה זה *נראה*",
    "img": "shots/auto/tichnut_occupancy.jpg",
-   "scroll": -850,
+   "scroll": -882,
    "caption": "כמה מה-SM הקרנל שלכם באמת ממלא, מה עוצר אותו"
   },
   {

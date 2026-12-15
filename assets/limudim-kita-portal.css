@@ -133,7 +133,7 @@ button.kp-card{cursor:pointer}button.kp-card:hover{border-color:var(--gold-soft)
 .kp-tbl b{color:var(--cream)}
 
 /* חלון מחשבון / סרטון */
-.kp-dlg{width:min(860px,96vw);height:min(88vh,860px);padding:0;border:1px solid var(--gold-soft);border-radius:18px;background:var(--ink);color:var(--body)}
+.kp-dlg{width:min(860px,96vw);height:min(88vh,860px);padding:0;border:1px solid var(--gold-soft);border-radius:18px;background:var(--bg);color:var(--body)}
 .kp-dlg[open]{display:flex;flex-direction:column}
 .kp-dlg::backdrop{background:rgba(5,8,15,.72)}
 .kp-dlg-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.55rem .8rem;border-bottom:1px solid var(--line)}

@@ -1,16 +1,24 @@
 /* כיוון גיטרה: זיהוי גובה צליל מהמיקרופון (אוטו-קורלציה) וצלילי ייחוס */
 (function () {
   var $ = function (i) { return document.getElementById(i); };
+  var EN = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2) === 'en';
+  var T = function (he, en) { return EN ? en : he; };
+  var NN = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  function sci(f) { var n = Math.round(12 * Math.log(f / 440) / Math.LN2) + 57; return NN[n % 12] + Math.floor(n / 12); }
+  function lab(s) { return EN ? sci(s[2]) : s[1]; }
   var SETS = {
     gitara: [['E', 'מי', 82.41], ['A', 'לה', 110], ['D', 'רה', 146.83], ['G', 'סול', 196], ['B', 'סי', 246.94], ['E', 'מי', 329.63]],
     ukulele: [['G', 'סול', 392], ['C', 'דו', 261.63], ['E', 'מי', 329.63], ['A', 'לה', 440]],
-    bass: [['E', 'מי', 41.2], ['A', 'לה', 55], ['D', 'רה', 73.42], ['G', 'סול', 98]]
+    bass: [['E', 'מי', 41.2], ['A', 'לה', 55], ['D', 'רה', 73.42], ['G', 'סול', 98]],
+    ukulow: [['G', 'סול', 196], ['C', 'דו', 261.63], ['E', 'מי', 329.63], ['A', 'לה', 440]],
+    ukud6: [['A', 'לה', 440], ['D', 'רה', 293.66], ['F#', 'פה דיאז', 369.99], ['B', 'סי', 493.88]],
+    bariton: [['D', 'רה', 146.83], ['G', 'סול', 196], ['B', 'סי', 246.94], ['E', 'מי', 329.63]]
   };
-  var set = 'gitara', ctx = null, an = null, buf = null, mic = false, raf = 0, osc = null, target = -1, stream = null;
+  var set = (SETS[$('gt').getAttribute('data-set')] && $('gt').getAttribute('data-set')) || 'gitara', ctx = null, an = null, buf = null, mic = false, raf = 0, osc = null, target = -1, stream = null;
   function ac() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
   function strs() {
     var S = SETS[set], h = '';
-    for (var i = 0; i < S.length; i++) h += '<button type="button" data-i="' + i + '" aria-label="מיתר ' + (S.length - i) + ', ' + S[i][1] + '">' + S[i][0] + '<small>' + S[i][1] + '</small></button>';
+    for (var i = 0; i < S.length; i++) h += '<button type="button" data-i="' + i + '" aria-label="' + T('מיתר ', 'String ') + (S.length - i) + ', ' + lab(S[i]) + '">' + S[i][0] + '<small>' + lab(S[i]) + '</small></button>';
     $('gt-strs').style.gridTemplateColumns = 'repeat(' + S.length + ',1fr)'; $('gt-strs').innerHTML = h; target = -1;
   }
   function tone(i) {
@@ -43,24 +51,24 @@
       if (Math.abs(cents) < 400) {
         var cl = Math.max(-50, Math.min(50, cents));
         nd.style.left = (50 + cl) + '%'; nd.className = 'gt-needle ' + (Math.abs(cents) < 5 ? 'ok' : 'off');
-        $('gt-note').textContent = S[k][0] + ' · ' + S[k][1];
-        $('gt-msg').textContent = Math.abs(cents) < 5 ? '✓ מכוון' : (cents < 0 ? 'נמוך מדי: למתוח את המיתר' : 'גבוה מדי: לשחרר את המיתר');
+        $('gt-note').textContent = S[k][0] + ' · ' + lab(S[k]);
+        $('gt-msg').textContent = Math.abs(cents) < 5 ? T('✓ מכוון', '✓ In tune') : (cents < 0 ? T('נמוך מדי: למתוח את המיתר', 'Too low: tighten the string') : T('גבוה מדי: לשחרר את המיתר', 'Too high: loosen the string'));
         [].forEach.call($('gt-strs').children, function (b, q) { b.className = q === k ? 'on' : ''; });
       }
     }
     raf = requestAnimationFrame(loop);
   }
   function micOn() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('gt-msg').textContent = 'הדפדפן הזה לא נותן גישה למיקרופון. אפשר לכוון לפי הצלילים למטה.'; return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('gt-msg').textContent = T('הדפדפן הזה לא נותן גישה למיקרופון. אפשר לכוון לפי הצלילים למטה.', 'This browser does not allow microphone access. You can tune by ear with the notes below.'); return; }
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (st) {
       stream = st; var c = ac(), src = c.createMediaStreamSource(st);
       an = c.createAnalyser(); an.fftSize = 4096; buf = new Float32Array(an.fftSize); src.connect(an);
-      mic = true; $('gt-mic').textContent = '⏹ לכבות את המיקרופון'; $('gt-msg').textContent = 'מנגנים מיתר אחד, קרוב לטלפון…'; loop();
-    }).catch(function () { $('gt-msg').textContent = 'אין גישה למיקרופון. מאשרים בהגדרות הדפדפן, או מכוונים לפי הצלילים למטה.'; });
+      mic = true; $('gt-mic').textContent = T('⏹ לכבות את המיקרופון', '⏹ Turn off the microphone'); $('gt-msg').textContent = T('מנגנים מיתר אחד, קרוב לטלפון…', 'Play one string, close to the phone…'); loop();
+    }).catch(function () { $('gt-msg').textContent = T('אין גישה למיקרופון. מאשרים בהגדרות הדפדפן, או מכוונים לפי הצלילים למטה.', 'No microphone access. Allow it in your browser settings, or tune by ear with the notes below.'); });
   }
   function micOff() {
     mic = false; cancelAnimationFrame(raf); if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
-    $('gt-mic').textContent = '🎤 לכוון עם המיקרופון'; $('gt-msg').textContent = ''; $('gt-note').textContent = '–';
+    $('gt-mic').textContent = T('🎤 לכוון עם המיקרופון', '🎤 Tune with the microphone'); $('gt-msg').textContent = ''; $('gt-note').textContent = '–';
   }
   $('gt-mic').addEventListener('click', function () { mic ? micOff() : micOn(); });
   $('gt-strs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) tone(+b.dataset.i); });
@@ -70,5 +78,6 @@
       [].forEach.call(document.querySelectorAll('#gt-set button'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
     });
   });
+  [].forEach.call(document.querySelectorAll('#gt-set button'), function (x) { x.setAttribute('aria-pressed', String(x.dataset.s === set)); });
   strs();
 })();

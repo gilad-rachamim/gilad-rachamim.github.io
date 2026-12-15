@@ -1,0 +1,63 @@
+<!--meta {
+ "site": "esek",
+ "nav": "tmunat-profil",
+ "tool": "esek_profil",
+ "title": "תמונת פרופיל לוואטסאפ: יצירה ועיצוב בחינם | כלים לעסק",
+ "description": "תמונת פרופיל לוואטסאפ בחינם: שם, אותיות ראשונות, סמל או התמונה שלכם, עם צבעים ומסגרת. רואים איך זה נראה בעיגול ושומרים. בלי הרשמה.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mizam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איך מחליפים תמונת פרופיל בוואטסאפ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"נכנסים להגדרות, לוחצים על התמונה, בוחרים לערוך, ובוחרים מהגלריה את התמונה ששמרתם.\"}}, {\"@type\": \"Question\", \"name\": \"מה הגודל המומלץ לתמונת פרופיל?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"תמונה מרובעת. כאן היא יוצאת 1080 על 1080, שמתאים לכל הרשתות.\"}}, {\"@type\": \"Question\", \"name\": \"התמונה שלי עולה לאיזה שרת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. העריכה נעשית בטלפון בלבד והתמונה לא נשלחת לשום מקום.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להכין תמונה בלי תמונה שלי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. אפשר שם, אותיות ראשונות או סמל על רקע צבעוני.\"}}, {\"@type\": \"Question\", \"name\": \"למה הפינות נחתכות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כי ווטסאפ ורוב הרשתות מציגות את התמונה בעיגול. התצוגה הקטנה למעלה מראה בדיוק איך זה ייראה.\"}}, {\"@type\": \"Question\", \"name\": \"זה בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, בלי הרשמה, בלי פרסומות ובלי סימן מים.\"}}]}</script>",
+ "og_title": "תמונת פרופיל לוואטסאפ, מעוצבת בדקה",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "תמונת פרופיל",
+   null
+  ]
+ ],
+ "foot": "<script src=\"/assets/kcard.js\" defer></script><script src=\"/assets/mizam-core.js\" defer></script><script src=\"/assets/mizam-logo.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>תמונת פרופיל לוואטסאפ: מעצבים בחינם</h1>
+  <p class="sub">שם, אותיות, סמל או תמונה שלכם, בצבעים בולטים ובעיגול מושלם.</p>
+</header>
+<div class="tool">
+<div class="mz-circle"><canvas id="pf-preview" width="96" height="96" style="width:56px;height:56px" role="img" aria-label="כך זה ייראה בעיגול קטן"></canvas><span>כך רואים את זה ברשימת הצ'אטים</span></div>
+<canvas id="pf-canvas" class="mz-canvas" width="1080" height="1080" role="img" aria-label="תמונת הפרופיל"></canvas>
+<div class="share-row"><button type="button" class="btn btn-gold btn-sm" id="pf-share"><svg class="ic"><use href="#wa"/></svg> לשתף</button> <button type="button" class="btn btn-gold btn-sm" id="pf-dl">לשמור את התמונה</button></div>
+<form class="k-form lead-form" onsubmit="return false">
+<span class="mz-label" id="pf-mode-l">מה בתמונה?</span><div class="mz-picks" id="pf-mode" role="group" aria-labelledby="pf-mode-l"></div>
+<div class="field"><label for="pf-text">שם או כמה מילים</label><input id="pf-text" type="text" maxlength="30" placeholder="השם שלכם" value=""></div><span class="mz-label" id="pf-quick-l">תמונה לקבוצת ווטסאפ, בלחיצה</span><div class="mz-picks" id="pf-quick" role="group" aria-labelledby="pf-quick-l"></div>
+<div id="pf-photo-box" hidden><div class="field"><label for="pf-file">בוחרים תמונה (נשארת אצלכם)</label><input id="pf-file" type="file" accept="image/*"></div>
+<div class="field"><label for="pf-zoom">הגדלה (ואפשר לגרור את התמונה באצבע)</label><input id="pf-zoom" type="range" min="1" max="3" step="0.05" value="1"></div></div>
+<div id="pf-icon-box" hidden><span class="mz-label" id="pf-icons-l">סמל</span><div class="mz-picks" id="pf-icons" role="group" aria-labelledby="pf-icons-l"></div></div>
+<span class="mz-label" id="pf-pals-l">צבעים</span><div class="mz-picks" id="pf-pals" role="group" aria-labelledby="pf-pals-l"></div>
+<span class="mz-label" id="pf-deco-l">רקע</span><div class="mz-picks" id="pf-deco" role="group" aria-labelledby="pf-deco-l"></div>
+<span class="mz-label" id="pf-ring-l">מסגרת</span><div class="mz-picks" id="pf-ring" role="group" aria-labelledby="pf-ring-l"></div>
+</form>
+<p class="mz-label">אותו שם ואותם צבעים, ממשיכים בלחיצה:</p><div class="mz-next"><a class="btn btn-line" href="/esek/animatzia/">🎬 סרטון אנימציה</a><a class="btn btn-line" href="/esek/status/">📱 סטטוס לפרסום</a><a class="btn btn-line" href="/esek/logo/">✒️ לוגו</a><a class="btn btn-line" href="/esek/prospekt/">📄 פרוספקט</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">יצירת תמונת פרופיל לוואטסאפ ולרשתות</h2>
+<h3>איך מכינים תמונת פרופיל לוואטסאפ</h3>
+<p>בוחרים מה יהיה בתמונה: שם או כמה מילים, אותיות ראשונות, סמל, או תמונה שלכם. בוחרים צבעים, רקע ומסגרת, ושומרים. בווטסאפ נכנסים להגדרות, לוחצים על תמונת הפרופיל ובוחרים את התמונה מהגלריה.</p>
+<h3>איזה גודל תמונה מתאים</h3>
+<p>התמונה כאן יוצאת מרובעת בגודל 1080 על 1080, ולכן היא חדה בווטסאפ, בטלגרם, באינסטגרם ובפייסבוק. כל הרשתות חותכות אותה לעיגול, ולכן הטקסט והסמל כבר נמצאים במרכז ולא נחתכים בפינות.</p>
+<h3>תמונה לקבוצת ווטסאפ</h3>
+<p>לקבוצת ועד בית, כיתה, משפחה או שכנים מספיקות מילה או שתיים גדולות. לוחצים על אחת הדוגמאות המוכנות, בוחרים צבע, ושומרים. בקבוצה: נכנסים לפרטי הקבוצה ולוחצים על התמונה.</p>
+<h3>תמונת פרופיל לעסק</h3>
+<p>בוואטסאפ עסקי אנשים רואים את התמונה בעיגול קטן מאוד. לכן עדיף לוגו, שתי אותיות או מילה אחת גדולה, על צבע אחד חזק. אם יש כבר לוגו, בוחרים "תמונה שלי" ומעלים אותו. אין עדיין? <a class="gold" href="/esek/logo/">מעצבים לוגו בחינם</a>.</p>
+<h3>תמונה אישית עם שם או משפט</h3>
+<p>אפשר להעלות תמונה שלכם ולהוסיף פס צבעוני עם שם, או להכין תמונה של מילים בלבד: ברכה לחג, משפט מחזק או תמיכה במיזם. מחליפים בחג ומחזירים אחריו, בחינם ובלי הגבלה.</p>
+<h3>עוד כלים לתמונה</h3>
+<p>צריכים להסיר רקע? <a class="gold" href="/kelim/machshev/hasarat-reka/">הסרת רקע מתמונה</a>. כמה תמונות יחד: <a class="gold" href="/kelim/tochen/collage/">קולאז' תמונות</a>. גודל אחר: <a class="gold" href="/kelim/tochen/gdalim/">שינוי גודל תמונה</a>. לעסק: <a class="gold" href="/esek/animatzia/">סרטון אנימציה לסטטוס</a> ו<a class="gold" href="/esek/prospekt/">פרוספקט</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">שאלות ותשובות</h2>
+<details><summary>איך מחליפים תמונת פרופיל בוואטסאפ?</summary><p>נכנסים להגדרות, לוחצים על התמונה, בוחרים לערוך, ובוחרים מהגלריה את התמונה ששמרתם.</p></details>
+<details><summary>מה הגודל המומלץ לתמונת פרופיל?</summary><p>תמונה מרובעת. כאן היא יוצאת 1080 על 1080, שמתאים לכל הרשתות.</p></details>
+<details><summary>התמונה שלי עולה לאיזה שרת?</summary><p>לא. העריכה נעשית בטלפון בלבד והתמונה לא נשלחת לשום מקום.</p></details>
+<details><summary>אפשר להכין תמונה בלי תמונה שלי?</summary><p>כן. אפשר שם, אותיות ראשונות או סמל על רקע צבעוני.</p></details>
+<details><summary>למה הפינות נחתכות?</summary><p>כי ווטסאפ ורוב הרשתות מציגות את התמונה בעיגול. התצוגה הקטנה למעלה מראה בדיוק איך זה ייראה.</p></details>
+<details><summary>זה בחינם?</summary><p>כן, בלי הרשמה, בלי פרסומות ובלי סימן מים.</p></details>
+</section>
+<!--/seo-txt-->

@@ -3,7 +3,7 @@
 .kh-grp>b{color:var(--muted);font-size:.92rem;font-weight:600}
 .kh-chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .kh-chips button{font:inherit;font-size:.98rem;padding:.5rem .85rem;border-radius:99px;border:1px solid var(--gold-soft);background:rgba(220,183,105,.06);color:var(--body);cursor:pointer;min-height:44px}
-.kh-chips button[aria-pressed="true"]{background:var(--gold);color:#141c2b;border-color:var(--gold);font-weight:700}
+.kh-chips button[aria-pressed="true"]{background:var(--cta);color:#141c2b;border-color:var(--gold);font-weight:700}
 .kh-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 .kh-row select,.kh-title{width:100%;font:inherit;font-size:1.05rem;color:var(--cream);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:.7rem .75rem;min-height:46px}
 .kh-row label,.kh-lbl{display:block;color:var(--muted);font-size:.92rem;margin-bottom:.3rem}

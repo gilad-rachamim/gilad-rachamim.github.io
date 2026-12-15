@@ -31,7 +31,7 @@
 .av-item .next{margin-top:.45rem;padding-top:.45rem;border-top:1px dashed var(--line)}
 .av-item .acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.55rem;align-items:center}
 .av-item .acts a,.av-item .acts button,.av-item .acts select{font:inherit;font-size:.88rem;padding:.3rem .65rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer;text-decoration:none}
-.av-item .acts select{background:var(--ink)}
+.av-item .acts select{background:var(--bg)}
 .av-item .acts a:hover,.av-item .acts button:hover{border-color:var(--gold-soft);color:var(--cream)}
 .av-item.late{border-color:#c98a5c}
 .av-item .due{color:#e8b48c}

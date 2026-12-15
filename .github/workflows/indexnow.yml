@@ -1,0 +1,22 @@
+# אחרי כל שינוי ב-main: מחכים שהגרסה תגיע ל-hakelim.com ומודיעים ל-IndexNow על הדפים שהשתנו.
+name: indexnow
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: wait for hakelim.com, then submit changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch -q --depth=1 origin "$BEFORE" || exit 0
+          # hakelim.com מתעדכן כמה דקות אחרי ה-push (mirror ואז Pages); ניסיון שני אם המפתח עוד לא נקלט
+          sleep 300
+          python3 tools/indexnow.py "$BEFORE" || { sleep 300; python3 tools/indexnow.py "$BEFORE"; }
