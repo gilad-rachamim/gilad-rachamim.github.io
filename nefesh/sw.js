@@ -1,7 +1,7 @@
 // service worker של תת-אתר בהכלים של גילעד רחמים (נוצר ע"י build.py, לא לערוך את העותק בתיקיית האתר).
 // דפים: קודם רשת, ואם אין אינטרנט – מהשמור. קבצים קבועים (css/js/גופנים): קודם שמור.
 // בקשות לשרתים אחרים (התמלול, גוגל) לא נוגעים בהן.
-var CACHE = 'nefesh-202612152234';
+var CACHE = 'nefesh-202612152319';
 var PRECACHE = ["/nefesh/hayom/", "/nefesh/hetkef-charada/", "/nefesh/", "/nefesh/koach/", "/nefesh/michtav/", "/nefesh/mishpacha/", "/nefesh/neshima/", "/nefesh/raash-lavan/", "/nefesh/rega/", "/nefesh/tmicha/", "/nefesh/yoman/", "/assets/site.css?v=416f172f", "/assets/kelim.css?v=fc6db9fc", "/assets/kelim.js?v=26ed10ae", "/assets/hakraa-daf.js?v=d0d9063c", "/assets/track.js?v=23aa1bf6", "/assets/discover.js?v=2f413188", "/assets/discover2.js?v=5ec7d728", "/assets/helper.js?v=65d8d8c9", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-nefesh-192.png", "/assets/nefesh.css?v=95ecbd05", "/assets/nefesh.js?v=ebc8b458", "/assets/rega-core.js?v=432ea686", "/assets/rega-core.css?v=e0034542", "/assets/neshima.js?v=7442202d", "/assets/hetkef.js?v=88d9d984", "/assets/raash.js?v=08b4e26a"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }).catch(function () {}).then(function () { return self.skipWaiting(); }));
