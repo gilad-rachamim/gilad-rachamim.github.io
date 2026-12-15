@@ -1,0 +1,145 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "mohalim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "britot_fr",
+ "title": "Carnet de brit mila pour mohel : suivre chaque brit, gratuit",
+ "description": "Carnet de brit mila pour mohel : notez chaque brit en une minute (parents, date hébraïque et civile, lieu, sandak) et cochez ce qui est fait. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/lang-switch.css\"><style>.bt-top{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:.4rem 0 1rem}.bt-stats{display:flex;justify-content:center;gap:1.4rem;color:var(--muted);margin:.2rem 0 1rem}.bt-stats b{display:block;text-align:center;font-family:var(--serif);font-size:1.6rem;color:var(--cream)}.bt-todo{margin:0 0 1.2rem;padding:1rem 1.1rem;border:1px solid var(--gold-soft);border-radius:16px;background:linear-gradient(170deg,rgba(216,179,95,.13),rgba(216,179,95,.02) 60%)}.bt-todo h2{font-family:var(--serif);color:var(--cream);font-size:1.25rem;margin-bottom:.5rem}.bt-todo ul{list-style:none;display:grid;gap:.5rem;color:var(--body)}.bt-todo li{padding-inline-start:.8rem;border-inline-start:2px solid var(--gold)}.bt-todo .due{color:var(--gold)}.mini{font:inherit;font-size:.88rem;margin-inline-start:.3rem;padding:.15rem .6rem;border-radius:99px;border:1px solid var(--gold-soft);background:transparent;color:var(--parchment);cursor:pointer}.bt-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.bt-heb{color:var(--gold);font-size:.95rem;min-height:1.2em}.bt-checks{display:grid;gap:.55rem;padding:.8rem .9rem;border:1px dashed var(--line);border-radius:12px}.bt-q{width:100%;font:inherit;font-size:1.05rem;color:var(--cream);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:.65rem .85rem;margin-bottom:.8rem}.bt-list{display:grid;gap:.8rem}.bt-card{padding:1rem 1rem .9rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}.bt-card h3{font-family:var(--serif);color:var(--cream);font-size:1.3rem;line-height:1.3}.bt-card h3 small{font-family:inherit;font-size:1rem;color:var(--muted);font-weight:400}.bt-meta{color:var(--body);font-size:.98rem;line-height:1.65;margin-top:.3rem}.bt-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}.chip{font:inherit;font-size:.95rem;padding:.35rem .8rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}.chip.on{background:rgba(95,191,166,.15);border-color:rgba(95,191,166,.55);color:var(--cream)}.bt-acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}.bt-acts .btn{display:inline-flex}.bt-del{opacity:.7}.bt-none,.bt-empty{color:var(--muted);text-align:center;padding:1rem}.bt-more{display:grid;gap:.8rem;margin-top:1rem}.bt-more .tip{margin:0}.bt-wa{white-space:pre-wrap;font-size:1rem;line-height:1.7;padding:.9rem 1rem;border-radius:12px;background:#0b2a22;color:#e9f5ee;border:1px solid rgba(95,191,166,.35);margin-top:.6rem}#bt-printarea{display:none}@media (max-width:520px){.bt-row{grid-template-columns:1fr}}@media print{body *{visibility:hidden}.topbar,.site-foot,.crumbs,.install-bar{display:none!important}#bt-printarea,#bt-printarea *{visibility:visible}#bt-printarea{display:block;position:absolute;top:0;right:0;left:0;background:#fff;color:#000}#bt-printarea table{width:100%}@page{size:A4 landscape;margin:10mm}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment un mohel suit-il ses brits ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez chaque brit dans le carnet, cochez ce qui est fait et voyez dans la liste ce qui reste.\"}}, {\"@type\": \"Question\", \"name\": \"Les informations sont-elles envoyées à quelqu’un ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le carnet n’est conservé que sur le téléphone. Sauvegardez-le de temps en temps dans un fichier pour ne pas le perdre.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on exporter vers Excel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, et aussi vers Word ou PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un rappel pour le pidyon haben ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Cochez « premier-né de la mère » et le carnet calcule le 31e jour après la naissance.\"}}, {\"@type\": \"Question\", \"name\": \"Le carnet me rappelle-t-il le pidyon haben ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Pour le premier-né d’une mère, cochez l’option et le carnet affiche la date du pidyon haben, au 31e jour après la naissance.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit, sans inscription ni publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Fonctionne-t-elle aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur d’un téléphone ou d’un ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/britot.js\" defer></script><script>document.addEventListener('click',function(e){var b=e.target.closest('[data-copy-tpl]');if(!b)return;var t=document.getElementById('bt-tpl').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent=\"Copié ✓ collez-le dans WhatsApp\";}).catch(function(){b.textContent=\"Sélectionnez le texte et copiez-le\";});if(window.kelimEv)window.kelimEv('britot_export',{tool:'britot_en',how:'wa_template'});});</script>",
+ "og_title": "Carnet de brit mila pour mohel – suivez vos brits sur votre téléphone",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Outils pour les mohalim",
+   "/kodesh/mohalim/fr/"
+  ],
+  [
+   "Mon carnet de brits",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Carnet de brit mila pour mohel, sur votre téléphone</h1>
+  <p class="sub">Notez chaque brit en une minute depuis votre téléphone et gardez tout en ordre : ce qui reste à faire, les rappels et un fichier pour Excel et Word. Tout reste sur votre téléphone uniquement.</p>
+</header>
+<div class="tool">
+  <div class="bt-top">
+    <button class="btn btn-gold" type="button" id="bt-new">+ Nouvelle brit</button>
+  </div>
+  <div class="bt-stats" id="bt-stats" hidden></div>
+
+  <section class="bt-todo" id="bt-todo" hidden aria-labelledby="bt-todo-h">
+    <h2 id="bt-todo-h">Reste à faire</h2>
+    <ul id="bt-todo-list"></ul>
+  </section>
+
+  <section id="bt-formbox" hidden aria-labelledby="bt-form-h">
+    <form class="k-form" id="bt-form" novalidate autocomplete="off">
+      <h2 id="bt-form-h" style="font-family:var(--serif);color:var(--cream);font-size:1.35rem">Nouvelle brit</h2>
+      <input type="hidden" name="id_">
+      <div class="field"><label for="bt-parents">Noms des parents</label><input id="bt-parents" name="parents" type="text" maxlength="80" placeholder="Par exemple : Moshé et Rachel Cohen"></div>
+      <div class="bt-row">
+        <div class="field"><label for="bt-date">Date de la brit</label><input id="bt-date" name="date" type="date" required><span class="bt-heb" id="bt-heb"></span></div>
+        <div class="field"><label for="bt-time">Heure de la brit</label><input id="bt-time" name="time" type="time"></div>
+      </div>
+      <div class="field"><label for="bt-place">Lieu de la brit</label><input id="bt-place" name="place" type="text" maxlength="100" placeholder="Synagogue, salle, ville"></div>
+      <div class="bt-checks">
+        <label class="check"><input type="checkbox" name="saw"> <span>J’ai vu le bébé</span></label>
+        <label class="check"><input type="checkbox" name="bandage"> <span>J’ai retiré le pansement le lendemain</span></label>
+      </div>
+      <div class="bt-row">
+        <div class="field"><label for="bt-baby">Prénom du bébé <span class="opt">(facultatif)</span></label><input id="bt-baby" name="baby" type="text" maxlength="40"></div>
+        <div class="field"><label for="bt-phone">Téléphone des parents <span class="opt">(facultatif)</span></label><input id="bt-phone" name="phone" type="tel" inputmode="tel" maxlength="20" dir="ltr" placeholder="050-0000000"></div>
+      </div>
+      <div class="bt-row">
+        <div class="field"><label for="bt-sandak">Sandak <span class="opt">(facultatif)</span></label><input id="bt-sandak" name="sandak" type="text" maxlength="60"></div>
+        <div class="field"><label for="bt-birth">Date de naissance <span class="opt">(facultatif)</span></label><input id="bt-birth" name="birth" type="date"></div>
+      </div>
+      <label class="check"><input type="checkbox" name="bechor"> <span>Premier-né de la mère : me rappeler la date du pidyon haben <span class="opt">(31e jour après la naissance ; sans date de naissance, on la compte sept jours avant la brit)</span></span></label>
+      <div class="field"><label for="bt-notes">Notes <span class="opt">(facultatif)</span></label><textarea id="bt-notes" name="notes" rows="3" maxlength="500" placeholder="Jaunisse, poids, consignes données, à vérifier à la visite"></textarea></div>
+      <div class="share-row" style="justify-content:flex-start;margin:0">
+        <button class="btn btn-gold" type="submit">Enregistrer</button>
+        <button class="btn btn-line" type="button" id="bt-cancel">Annuler</button>
+      </div>
+    </form>
+  </section>
+
+  <p class="bt-empty" id="bt-empty">Aucune brit dans le carnet pour l’instant. Appuyez sur « Nouvelle brit » pour commencer.</p>
+  <input class="bt-q" id="bt-q" type="search" placeholder="Rechercher par nom, lieu, sandak…" aria-label="Rechercher dans le carnet">
+  <div class="bt-list" id="bt-list"></div>
+
+  <div id="bt-tools" hidden>
+    <div class="share-row">
+      <button class="btn btn-line btn-sm" type="button" id="bt-csv">Télécharger pour Excel</button>
+      <button class="btn btn-line btn-sm" type="button" id="bt-doc">Télécharger pour Word</button>
+      <button class="btn btn-line btn-sm" type="button" id="bt-print">Imprimer / PDF</button>
+    </div>
+  </div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="bt-backup">Sauvegarder dans un fichier</button>
+    <label class="btn btn-line btn-sm" style="cursor:pointer">Restaurer une sauvegarde<input type="file" id="bt-restore" accept=".json,application/json" hidden></label>
+  </div>
+  <p class="disclaimer" id="bt-bnote" hidden>Un mois s’est écoulé depuis la dernière sauvegarde. Appuyez sur « Sauvegarder dans un fichier », puis enregistrez le fichier sur Google Drive ou envoyez-le-vous.</p>
+  <p class="disclaimer">Le carnet n’est conservé que sur ce téléphone. Aucune information n’est envoyée au site ni à moi. Pour ne pas le perdre, sauvegardez-le de temps en temps dans un fichier.</p>
+
+  <section class="bt-more" aria-labelledby="bt-more-h">
+    <h2 id="bt-more-h" style="font-family:var(--serif);color:var(--cream);font-size:1.4rem;text-align:center;margin-top:1.4rem">Sans site : un fichier Word ou un modèle WhatsApp</h2>
+    <div class="tip"><b>Un fichier Word à remplir (en anglais)</b><p>Un tableau clair avec toutes les informations, à remplir à l’ordinateur ou à la main après impression.</p>
+      <div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" href="/kodesh/britot/yoman-britot-en.docx" download data-share="britot_docx">Télécharger le fichier Word (en anglais)</a></div></div>
+    <div class="tip"><b>Un modèle WhatsApp</b><p>Gardez-le dans une conversation avec vous-même. Pour chaque brit, copiez-le, remplissez-le et envoyez-le-vous. Quand vous avez vu le bébé ou retiré le pansement, répondez au message avec ✅. La recherche WhatsApp retrouvera chaque brit par le nom.</p>
+      <div class="bt-wa" id="bt-tpl" dir="auto">*🍼 Brit mila – carnet*
+━━━━━━━━━━
+👨‍👩‍👦 *Noms des parents :*
+📅 *Date de la brit :*
+🕰️ *Heure :*
+📍 *Lieu :*
+👶 *Prénom du bébé :*
+📞 *Téléphone :*
+🤝 *Sandak :*
+━━━━━━━━━━
+👀 *J’ai vu le bébé :* ⬜
+🩹 *Pansement retiré le lendemain :* ⬜
+📝 *Notes :*
+━━━━━━━━━━
+_Carnet de brits par Gilad Rachamim, mohel certifié · +972-58-404-9049_</div>
+      <div class="share-row" style="justify-content:flex-start"><button class="btn btn-gold btn-sm" type="button" data-copy-tpl>Copier le modèle</button></div></div>
+  </section>
+  <p class="disclaimer">Fait partie des <a class="gold" href="/kodesh/mohalim/fr/">outils pour les mohalim</a>. Créé à la demande d’un mohel du forum des mohalim. Vous voulez que j’ajoute quelque chose ? <a class="gold" href="https://wa.me/972584049049?text=Hello Gilad, I saw the brit log. ">Écrivez-moi</a>.</p>
+</div>
+<div id="bt-printarea" dir="ltr"></div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Carnet de brit mila sur votre téléphone</h2>
+  <p>Notez chaque brit en une minute : noms des parents, date et heure, lieu, sandak, prénom du bébé et téléphone. Cochez que vous avez vu le bébé et retiré le pansement le lendemain, et voyez à tout moment ce qui reste à faire.</p>
+  <h3>Pidyon haben et fichiers</h3>
+  <p>Pour le premier-né d’une mère, le carnet vous rappelle la date du pidyon haben. Téléchargez vers Excel ou Word, imprimez et sauvegardez dans un fichier. Si vous préférez travailler sans le site, la page propose aussi un fichier Word à remplir et un modèle WhatsApp.</p>
+  <p>Le carnet n’est conservé que sur votre téléphone et aucune information n’est envoyée. Il a été créé à la demande d’un mohel du forum des mohalim. Aussi pour les mohalim : le <a class="gold" href="/kodesh/tofes-brit/fr/">formulaire de brit mila</a> et le <a class="gold" href="/kodesh/britot-meyuchadot/fr/">calendrier des brits particulières</a>.</p>
+  <h3>Le suivi de chaque brit</h3>
+  <p>Chaque brit a deux cases : « J’ai vu le bébé » et « J’ai retiré le pansement le lendemain ». Vous voyez ainsi à tout moment ce qui est encore ouvert. Vous pouvez aussi noter le sandak, le prénom du bébé, le téléphone des parents et des remarques.</p>
+  <h3>Quand a lieu le pidyon haben</h3>
+  <p>Pour le premier-né d’une mère, cochez la case et le carnet vous rappelle la date du pidyon haben, au 31e jour après la naissance. Sans date de naissance, on la compte sept jours avant la brit.</p>
+  <h3>Sauvegarde et changement de téléphone</h3>
+  <p>Le carnet n’est conservé que sur le téléphone. Téléchargez-le vers Excel ou Word, imprimez-le ou enregistrez un PDF, et gardez un fichier de sauvegarde. Quand vous changez de téléphone, chargez la sauvegarde et tout revient.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. L’outil est un acte de bienveillance, sans publicité ni collecte d’informations. Utilisez-le autant que vous voulez et envoyez-le au gabbaï, au rav ou à vos amis.</p>
+  <h3>En fin d’année</h3>
+  <p>Vous voyez combien de brits il y a eu chaque mois.</p>
+  <h3>Pourquoi un mohel tient un carnet de brit mila</h3>
+  <p>Un mohel qui fait beaucoup de brits doit se rappeler qui il a visité, quand rappeler les parents et quelle famille a un pidyon haben qui approche. Le carnet réunit tout cela dans une seule liste sur le téléphone et donne en fin d’année un résumé clair de chaque brit.</p>
+  <h3>Conçu pour la discrétion</h3>
+  <p>Rien de ce qui est dans le carnet n’est envoyé à un serveur ni partagé. Tout reste sur votre téléphone jusqu’à ce que vous l’exportiez.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment un mohel suit-il ses brits ?</summary><p>Notez chaque brit dans le carnet, cochez ce qui est fait et voyez dans la liste ce qui reste.</p></details>
+  <details><summary>Les informations sont-elles envoyées à quelqu’un ?</summary><p>Non. Le carnet n’est conservé que sur le téléphone. Sauvegardez-le de temps en temps dans un fichier pour ne pas le perdre.</p></details>
+  <details><summary>Peut-on exporter vers Excel ?</summary><p>Oui, et aussi vers Word ou PDF.</p></details>
+  <details><summary>Y a-t-il un rappel pour le pidyon haben ?</summary><p>Oui. Cochez « premier-né de la mère » et le carnet calcule le 31e jour après la naissance.</p></details>
+  <details><summary>Le carnet me rappelle-t-il le pidyon haben ?</summary><p>Oui. Pour le premier-né d’une mère, cochez l’option et le carnet affiche la date du pidyon haben, au 31e jour après la naissance.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit, sans inscription ni publicité.</p></details>
+  <details><summary>Fonctionne-t-elle aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur d’un téléphone ou d’un ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->
