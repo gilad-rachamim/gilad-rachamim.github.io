@@ -187,7 +187,7 @@
     '<div class="tz-goal"><p data-goal>טוען את המונה…</p><div class="ch-bar"><i style="width:0"></i></div></div>' +
     '<p class="tz-left" data-left></p>';
   box.insertBefore(extra, box.querySelector('.tz-made'));
-  var VIDEO = '/assets/tzav-video.mp4?v=6', file = null, loading = null;
+  var VIDEO = '/assets/tzav-video.mp4?v=7', file = null, loading = null;
   function load() {
     if (!loading) loading = fetch(VIDEO).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
       .then(function (b) { file = new File([b], 'tzav.mp4', { type: 'video/mp4' }); }).catch(function () { loading = null; });
@@ -248,7 +248,7 @@
   function play() { cancelAnimationFrame(raf); start = 0; raf = requestAnimationFrame(tick); }
   function go() { if (calm) frame(x, c.width, c.height, LEN); else play(); }
   if (document.fonts && document.fonts.load) document.fonts.load('800 40px Assistant', 'צו').then(go, go); else go();
-  var au = new Audio('/assets/tzav-sound.m4a?v=6');
+  var au = new Audio('/assets/tzav-sound.m4a?v=7');
   au.preload = 'none';
   box.querySelector('[data-sound]').onclick = function () { au.currentTime = 0; var p = au.play(); if (p) p.catch(function () {}); play(); };
   box.querySelector('[data-again]').onclick = function () { au.pause(); play(); };
