@@ -35,8 +35,8 @@ const HEAD = '<link rel="stylesheet" href="/assets/seo-txt.css"><link rel="style
 const FOOT = '<script src="/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js" data-hebcal defer></script><script src="/assets/kodesh-ivri.js" defer></script>';
 // שפות הלוח: עברית ורוסית. הקישור בין השפות נכתב כאן, כדי שהרענון השבועי ישמור עליו.
 const ALT = { he: '/kodesh/luach-ivri/', ru: '/kodesh/luach-ivri/ru/', en: '/kodesh/luach-ivri/en/' };
-const ALT2 = { he: '/kodesh/taarich-ivri/', ru: '/kodesh/taarich-ivri/ru/', en: '/kodesh/taarich-ivri/en/' };   // ממיר התאריכים
-const LANGNAV = (cur, alt) => '<nav class="gr-lang no-print" aria-label="Language / שפה / Язык">' + [['he', 'עברית'], ['ru', 'Русский'], ['en', 'English']].map(([l, n]) =>
+const ALT2 = { he: '/kodesh/taarich-ivri/', ru: '/kodesh/taarich-ivri/ru/', en: '/kodesh/taarich-ivri/en/', fr: '/kodesh/taarich-ivri/fr/' };   // ממיר התאריכים
+const LANGNAV = (cur, alt) => '<nav class="gr-lang no-print" aria-label="Language / שפה / Язык">' + [['he', 'עברית'], ['ru', 'Русский'], ['en', 'English'], ['fr', 'Français']].filter(([l]) => (alt || ALT)[l]).map(([l, n]) =>
   `<a href="${(alt || ALT)[l]}" lang="${l}" hreflang="${l}"${l === cur ? ' aria-current="page"' : ''}>${n}</a>`).join('') + '</nav>';
 const WA = '<svg class="ic"><use href="#wa"/></svg>';
 const strip = s => s.replace(/<[^>]+>/g, '');
@@ -251,5 +251,5 @@ require('./ivri_en_hag.js')({ I, H, L: require(path.join(ROOT, 'assets/kodesh-iv
 // ======================= דף נפרד לכל חג באנגלית =======================
 require('./ivri_en_chag_each.js')({ I, H, L: require(path.join(ROOT, 'assets/kodesh-ivri-en.js')), CIV, HY, ROOT, path, write, faqLd, faqHtml, WA });
 require('./ivri_ru_chag_each.js')({ I, H, L: require(path.join(ROOT, 'assets/kodesh-ivri-ru.js')), CIV, HY, ROOT, path, write, faqLd, faqHtml, WA });
-for (const lg of ['ru', 'en']) require('./ivri_taarich_l.js')({ I, H, L: require(path.join(ROOT, 'assets/kodesh-ivri-' + lg + '.js')), T, CIV, HY, ROOT, path, write, faqLd, faqHtml, WA, ALT2, LANGNAV }, lg);
+for (const lg of ['ru', 'en', 'fr']) require('./ivri_taarich_l.js')({ I, H, L: require(path.join(ROOT, 'assets/kodesh-ivri-' + lg + '.js')), T, CIV, HY, ROOT, path, write, faqLd, faqHtml, WA, ALT2, LANGNAV }, lg);
 console.log('נכתבו 24 דפים · היום', C.dmy(CIV), C.heb(T.hdDay));
