@@ -517,7 +517,7 @@ function dailyNurtureRun_(dryRun) {
   if (!dryRun && tailOk()) { try { ownerDigest_(); } catch (eD) { log('ownerDigest: ' + eD); } }
   if (tailOk()) { try { sent = sent.concat(warmReplies_(dryRun)); } catch (eR) { log('warmReplies: ' + eR); } }
   if (tailOk()) { try { sent = sent.concat(warmSend_(dryRun)); } catch (eW) { log('warmSend: ' + eW); } }
-  if (!dryRun && elapsed_() < 270000) { try { backfillLeadContacts(2, SERIES_START + TAIL_STOP_MS + 20000); } catch (eC) { log('אנשי קשר: ' + eC); } }
+  if (!dryRun && tailOk()) { try { backfillLeadContacts(2, SERIES_START + TAIL_STOP_MS + 20000); } catch (eC) { log('אנשי קשר: ' + eC); } }
   return first_.concat(sent);
 }
 
@@ -1999,8 +1999,8 @@ function removedEmails_(data) {
 function seriesCap_() { return useGmailApi_() ? apiCap_() : useSender_() ? SENDER_BUDGET : SERIES_BUDGET; }
 var PENDING = 'ממתין למייל';
 // תקציב זמן אחד לכל הריצה: שליחה עד SEND_STOP_MS, שלבי זנב לא מתחילים אחרי TAIL_STOP_MS, והמגבלה של Apps Script היא 360 שניות
-var SEND_STOP_MS = 240000;
-var TAIL_STOP_MS = 300000;
+var SEND_STOP_MS = 180000;
+var TAIL_STOP_MS = 240000;
 var STOP_BY_TIME = false;   // takeSeries_ הדליק: השליחה נעצרה בגלל זמן (לא בגלל מכסה)
 function elapsed_() { return SERIES_START ? Date.now() - SERIES_START : 0; }
 function takeSeries_() {
