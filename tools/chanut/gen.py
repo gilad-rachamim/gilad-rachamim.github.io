@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+# מייצר את דפי החנות מ-products.json אל src/pages/kelim/chanut/ (ואז build.py בונה אותם).
+# הרצה:  python -X utf8 tools/chanut/gen.py
+import json, html, os, urllib.parse, shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "src", "pages", "kelim", "chanut")
+D = json.load(open(os.path.join(ROOT, "tools", "chanut", "products.json"), encoding="utf-8"))
+WA = D["wa"]
+esc = html.escape
+
+
+def fix_link(u):
+    return u.replace("/chanut/", "/kelim/chanut/") if u.startswith("/chanut/") else u
+
+
+def buy_url(p, place):
+    return f"https://payhip.com/b/{p['payhip']}?utm_source=hakelim&utm_medium=chanut&utm_campaign={p['slug']}&utm_content={place}"
+
+
+def wa_url(text):
+    return f"https://wa.me/{WA}?text=" + urllib.parse.quote(text)
+
+
+def price_txt(p):
+    if p.get("free"):
+        return "חינם"
+    pr = p["price"]
+    return pr + " ₪" if pr.startswith("מ-") is False else pr + " ₪"
+
+
+def cover(p, big=False):
+    stats = "".join(f"<i>{esc(s)}</i>" for s in p["stats"])
+    return (f'<div class="cv{" cv-big" if big else ""}" style="--c1:{p["c1"]};--c2:{p["c2"]}" role="img" aria-label="שער: {esc(p["name"])}">'
+            f'<span class="cv-k">{esc(CATN[p["cat"]])}</span><b>{esc(p["name"])}</b><em>{esc(p["tag"])}</em>'
+            f'<span class="cv-s">{stats}</span><span class="cv-u">hakelim.com</span></div>')
+
+
+CATN = {c["id"]: c["name"] for c in D["categories"]}
+PAGE_CSS = """
+.ch{max-width:64rem;margin:0 auto;padding:0 1rem 5rem}
+.ch h2{margin-top:2.2rem}
+.chesed{background:linear-gradient(90deg,rgba(216,179,95,.16),rgba(216,179,95,.05));border:1px solid var(--gold);border-radius:14px;padding:.8rem 1rem;text-align:center;margin:1rem 0;line-height:1.7}
+.catnav{position:sticky;top:0;z-index:20;display:flex;gap:.5rem;overflow-x:auto;padding:.6rem .2rem;background:var(--bg,#0b1020);border-bottom:1px solid var(--line);scrollbar-width:none}
+.catnav a{flex:0 0 auto;padding:.55rem 1rem;border:1px solid var(--line);border-radius:99px;color:var(--cream);text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.catnav a:focus-visible,.btn:focus-visible,.card a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cat{scroll-margin-top:4rem}
+.grid{display:grid;grid-template-columns:1fr;gap:1.1rem;margin-top:1rem}
+@media(min-width:44rem){.grid{grid-template-columns:1fr 1fr}.grid .card.wide{grid-column:1/-1}}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.03);display:flex;flex-direction:column}
+.card .cb{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card .pr{font-size:1.5rem;font-weight:700;color:var(--cream)}
+.card .pr small{font-size:.95rem;font-weight:400;color:var(--muted,inherit)}
+.card .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.card .row .btn{flex:1 1 9rem;text-align:center;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.lab{display:inline-block;align-self:flex-start;padding:.2rem .7rem;border-radius:99px;background:rgba(216,179,95,.14);border:1px solid var(--gold);font-size:.9rem;color:var(--cream)}
+.cv{position:relative;display:flex;flex-direction:column;gap:.5rem;justify-content:flex-end;min-height:15rem;padding:1.2rem 1.2rem 1rem;color:#fff;background:radial-gradient(120% 90% at 85% 0%,color-mix(in srgb,var(--c2) 30%,transparent),transparent 60%),linear-gradient(160deg,var(--c1),#070a14);border-bottom:3px solid var(--c2);overflow:hidden}
+.cv-big{min-height:19rem;border-radius:20px;border:1px solid var(--c2)}
+.cv-k{position:absolute;top:1rem;inset-inline-start:1.2rem;font-size:.85rem;letter-spacing:.04em;color:var(--c2);font-weight:700}
+.cv b{font-family:var(--serif,inherit);font-size:1.7rem;line-height:1.2;color:#fff}
+.cv-big b{font-size:2.1rem}
+.cv em{font-style:normal;color:#e9e3d2;line-height:1.55;font-size:1rem}
+.cv-s{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
+.cv-s i{font-style:normal;font-size:.85rem;padding:.2rem .65rem;border-radius:99px;border:1px solid var(--c2);color:var(--c2)}
+.cv-u{position:absolute;top:1rem;inset-inline-end:1.2rem;font-size:.8rem;opacity:.7}
+.pbox{border:1px solid var(--gold);border-radius:18px;padding:1.1rem 1.2rem;background:rgba(216,179,95,.07);margin:1.2rem 0;text-align:center}
+.pbox .price{font-size:2.3rem;font-weight:700;color:var(--cream);margin:.1rem 0}
+.pbox .btn{min-height:50px;margin:.3rem .2rem}
+.quiet{display:block;margin-top:.6rem;font-size:.95rem;color:var(--muted,inherit)}
+.quiet a{color:inherit;text-decoration:underline}
+.ch details{border-bottom:1px solid var(--line);padding:.8rem 0}
+.ch summary{cursor:pointer;font-weight:700;color:var(--cream);min-height:44px;display:flex;align-items:center}
+.ch ul.ok li{margin:.4rem 0;line-height:1.7}
+.sticky{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:#0b1020f2;border-top:1px solid var(--gold)}
+.sticky span{font-weight:700;color:var(--cream);font-size:.95rem;line-height:1.3}
+.sticky .btn{min-height:46px;white-space:nowrap}
+@media(min-width:44rem){.sticky{display:none}}
+"""
+
+JS = """
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-ch]');if(!a||!window.gtag)return;
+var t=a.getAttribute('data-ch');gtag('event',t,{product:a.getAttribute('data-p')||'',place:a.getAttribute('data-pl')||''});});
+"""
+
+
+def meta_block(m):
+    return "<!--meta " + json.dumps(m, ensure_ascii=False, indent=1) + " -->\n"
+
+
+def jsonld(o):
+    return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>"
+
+
+def card_html(p, wide=False):
+    pid = p["slug"]
+    page = p.get("existing") or (f"/kelim/chanut/{pid}/" if p.get("h1") else None)
+    wa = wa_url(f"שלום גילעד, אשמח לשמוע עוד על \"{p['name']}\" (מהחנות באתר)")
+    labels = ""
+    if p.get("free_label"):
+        labels = '<span class="lab">מחולק בחינם באהבה למי שקשה לו</span>'
+    if p.get("free"):
+        labels = '<span class="lab">ספר חינם</span>'
+    pr = "חינם" if p.get("free") else f'{esc(p["price"])} <small>₪</small>'
+    row = []
+    if page:
+        row.append(f'<a class="btn btn-gold" href="{page}" data-ch="chanut_product" data-p="{pid}" data-pl="card">לפרטים</a>')
+    row.append(f'<a class="btn" href="{buy_url(p, "card")}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="card">{"להורדה" if p.get("free") else "לרכישה"}</a>')
+    row.append(f'<a class="btn" href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="card">שאלו אותי בווטסאפ</a>')
+    return (f'<article class="card{" wide" if wide else ""}" id="p-{pid}">{cover(p)}<div class="cb">{labels}'
+            f'<div class="pr">{pr}</div><div class="row">{"".join(row)}</div></div></article>')
+
+
+def build_shop():
+    cats = D["categories"]
+    nav = "".join(f'<a href="#c-{c["id"]}">{esc(c["name"])}</a>' for c in cats)
+    secs = []
+    for c in cats:
+        ps = [p for p in D["products"] if p["cat"] == c["id"]]
+        cards = "".join(card_html(p, wide=(i == 0 and c["id"] == "claude")) for i, p in enumerate(ps))
+        extra = ""
+        if c["id"] == "mohel":
+            extra = '<p class="fine">מוצרי המוהל נמכרים ב-Payhip. לשאלות על התאמה, כתבו לי בווטסאפ.</p>'
+        secs.append(f'<section class="cat" id="c-{c["id"]}" aria-labelledby="h-{c["id"]}"><h2 id="h-{c["id"]}">{esc(c["name"])}</h2><p>{esc(c["intro"])}</p>{extra}<div class="grid">{cards}</div></section>')
+    faq = [
+        ("למה המחירים נמוכים כל כך?", "כי זה מיזם חסד. המחיר קיים כדי שנתחייב ללמוד ולעשות, כדי שיצא שינוי אמיתי, ולא כדי להרוויח. הכסף לא אמור לחסום אף אחד."),
+        ("קשה לי כלכלית. מה עושים?", "כותבים לי בווטסאפ ואשמח לתת קופון. בספרים אפשר לקבל את הספר בחינם באהבה."),
+        ("איך מקבלים את המוצר אחרי התשלום?", "הרכישה נעשית ב-Payhip, והקבצים מגיעים מיד למייל. במוצרים שנבנים בשבילכם, כמו כלי ממותג, יש דף צעדים קצר ואחר כך מסירה בווטסאפ."),
+        ("יש החזר כספי?", "במרבית המוצרים יש החזר מלא תוך 14 יום מהרכישה. הפרטים מופיעים בדף כל מוצר."),
+        ("הכלים באתר באמת בחינם?", "כן. מאות כלים באתר נשארים בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. החנות היא לספרים, לקורסים ולכלים שנבנים אישית."),
+    ]
+    items = [{"@type": "ListItem", "position": i + 1, "name": p["name"], "url": D["site"] + (p.get("existing") or f"/kelim/chanut/{p['slug']}/")} for i, p in enumerate([p for p in D["products"] if p.get("existing") or p.get("h1")])]
+    m = {"site": "kelim", "nav": "tchumim", "tool": "chanut_home",
+         "title": "ספרים וקורסים דיגיטליים בעברית: החנות של מיזם הכלים | הכלים של גילעד רחמים",
+         "description": "ספרים וקורסים דיגיטליים בעברית: קורס Claude, ערכות כלים לעסק קטן, ספרי הכנה לגיבוש, כסף ומוטיבציה. מיזם חסד, בלי כוונת רווח, והמחיר לא חוסם אף אחד.",
+         "og_title": "ספרים וקורסים דיגיטליים בעברית | החנות של מיזם הכלים", "priority": "0.9", "no_chesed": True, "no_kurs": True,
+         "crumbs": [["החנות", None]],
+         "head": "<style>" + PAGE_CSS + "</style>" + jsonld({"@context": "https://schema.org", "@type": "ItemList", "name": "החנות של מיזם הכלים", "itemListElement": items}) + jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}),
+         "foot": "<script>" + JS + "</script>"}
+    body = f"""
+<header class="k-hero">
+  <h1>ספרים וקורסים דיגיטליים בעברית</h1>
+  <p class="sub">הספרים, הקורסים והכלים האישיים של מיזם הכלים של גילעד רחמים, במקום אחד. קורס קלוד בעברית, ערכות לעסק קטן וספרים קצרים שנכתבו מניסיון.</p>
+</header>
+<div class="ch">
+<p class="chesed"><b>מיזם חסד, בלי כוונת רווח</b> – המחיר קיים כדי שנתחייב ללמוד ולעשות. הכסף לא חוסם אף אחד.</p>
+<nav class="catnav" aria-label="קטגוריות החנות">{nav}</nav>
+{"".join(secs)}
+<section aria-labelledby="h-why"><h2 id="h-why">למה חנות במיזם חינם</h2>
+<p>מאות הכלים באתר נשארים בחינם, תמיד. החנות היא בשביל מה שדורש עבודה אישית או לימוד מסודר: קורס שמלמד לבנות עם Claude, ערכות שמתאימות לעסק שלכם, וספרים שנכתבו מחיים אמיתיים.</p>
+<p>המחירים נמוכים בכוונה. אנחנו מאמינים שמי שמשלם משהו, אפילו סמלי, גם קורא ועושה, ואז יוצא שינוי אמיתי. ומי שקשה לו, פשוט כותב לי.</p>
+<p><a class="btn btn-gold" href="{wa_url('שלום גילעד, יש לי שאלה על החנות באתר')}" rel="noopener" data-ch="chanut_wa" data-p="shop" data-pl="shop-bottom">שאלו אותי בווטסאפ על כל דבר</a></p></section>
+<section aria-labelledby="h-faq"><h2 id="h-faq">שאלות נפוצות על החנות</h2>
+{"".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)}
+<p class="fine">הקורסים והספרים הם של גילעד רחמים, מוהל מוסמך ויוצר מיזם הכלים. השירות עצמאי ואינו מטעם Anthropic. <a href="/kelim/">לכל הכלים החינמיים</a> · <a href="/kelim/claude/">קלוד קוד בעברית</a></p></section>
+</div>
+"""
+    return meta_block(m) + body
+
+
+def build_product(p):
+    pid = p["slug"]
+    cat = CATN[p["cat"]]
+    pr = p["price"]
+    wa = wa_url(f"שלום גילעד, אשמח לשמוע עוד על \"{p['name']}\" (מדף המוצר באתר)")
+    faq = p["faq"]
+    ptype = "Book" if p["kind"] == "book" else "Product"
+    low = pr.replace("מ-", "")
+    ld = {"@context": "https://schema.org", "@type": ptype, "name": p["name"], "description": p["desc"], "inLanguage": "he",
+          "url": f"{D['site']}/kelim/chanut/{pid}/", "brand": {"@type": "Organization", "name": "מיזם הכלים של גילעד רחמים"},
+          "offers": {"@type": "Offer", "price": low, "priceCurrency": "ILS", "availability": "https://schema.org/InStock", "url": buy_url(p, "ld"),
+                     "seller": {"@type": "Person", "name": "גילעד רחמים"}}}
+    if ptype == "Book":
+        ld["author"] = {"@type": "Person", "name": "גילעד רחמים אביעד"}
+    m = {"site": "kelim", "nav": "tchumim", "tool": "chanut_" + pid.replace("-", "_"), "title": p["title"], "description": p["desc"],
+         "og_title": p["h1"], "priority": "0.8", "no_chesed": True, "no_kurs": True,
+         "crumbs": [["החנות", "/kelim/chanut/"], [p["name"], None]],
+         "head": "<style>" + PAGE_CSS + "</style>" + jsonld(ld) + jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}),
+         "foot": "<script>" + JS + "</script>"}
+    label = '<p class="lab">מחולק בחינם באהבה למי שקשה לו</p>' if p.get("free_label") else ""
+    secs = "".join(f"<section><h2>{esc(s['h'])}</h2>" + "".join(f"<p>{esc(t)}</p>" for t in s["p"]) + "</section>" for s in p["sections"])
+    related = "".join(f'<li><a href="{fix_link(u)}">{esc(t)}</a></li>' for u, t in p["related"])
+    price_line = f'<div class="price">{esc(pr)} ₪</div>'
+    pw = '<p class="fine">מחיר מינימום. מי שרוצה לתת יותר, מחזיק את המיזם.</p>' if p.get("pwyw") else ""
+    body = f"""
+<header class="k-hero">
+  <h1>{esc(p['h1'])}</h1>
+  <p class="sub">{esc(p['lead'])}</p>
+</header>
+<div class="ch">
+<p class="chesed"><b>מיזם חסד, בלי כוונת רווח</b> – המחיר קיים כדי שנתחייב ללמוד ולעשות.</p>
+{cover(p, True)}
+<div class="pbox" id="buy">{label}{price_line}{pw}
+<a class="btn btn-gold" href="{buy_url(p, 'top')}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="top">לרכישה מאובטחת ב-Payhip</a>
+<a class="btn" href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="top">שאלו אותי בווטסאפ</a>
+<span class="quiet">קשה כלכלית? <a href="{wa_url('שלום גילעד, קשה לי כלכלית כרגע ואשמח לדעת אם יש קופון עבור ' + p['name'])}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="coupon">כתבו לי בווטסאפ ואשמח לתת קופון</a></span></div>
+<section><h2>מה כלול</h2><ul class="ok">{"".join(f"<li>{esc(x)}</li>" for x in p['includes'])}</ul></section>
+<section><h2>למי זה מתאים</h2><ul class="ok">{"".join(f"<li>{esc(x)}</li>" for x in p['forwho'])}</ul></section>
+{secs}
+<section aria-labelledby="h-faq"><h2 id="h-faq">שאלות נפוצות</h2>
+{"".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)}</section>
+<section><h2>עוד מהחנות</h2><ul class="ok">{related}<li><a href="/kelim/chanut/">כל הספרים והקורסים בחנות</a></li></ul>
+<p class="fine">{esc(cat)} · מאת גילעד רחמים, מוהל מוסמך ויוצר מיזם הכלים. הרכישה נעשית ב-Payhip ונשלחת למייל.</p></section>
+</div>
+<div class="sticky"><span>{esc(p['name'])}</span><a class="btn btn-gold" href="{buy_url(p, 'sticky')}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="sticky">לרכישה</a></div>
+"""
+    return meta_block(m) + body
+
+
+def main():
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(build_shop())
+    n = 1
+    for p in D["products"]:
+        if p.get("h1"):
+            d = os.path.join(OUT, p["slug"])
+            os.makedirs(d)
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(build_product(p))
+            n += 1
+    print("OK:", n, "pages ->", OUT)
+
+
+main()
