@@ -66,9 +66,14 @@
   function backFree() {
     api('/status', { t: token, status: 'free' }).then(function (j) { if (j.ok) location.reload(); else say(msg, errText(j), true); }).catch(fail());
   }
+  // כמה כרטיסים מהמין השני מחכים, קודם בגילאים קרובים
+  function teaser(j) {
+    var n = j.near || j.waiting;
+    return (n === 1 ? 'כרטיס אחד כבר מחכה לכם כאן' : n + ' כרטיסים כבר מחכים לכם כאן') + (j.near ? ', בגילאים קרובים לשלכם 💛' : ' 💛');
+  }
   function showState(j) {
     var s = j.state;
-    if (s === 'nocard') state('עוד אין כרטיס שלכם במאגר.', 'רואים כרטיסים של אחרים רק אחרי שגם שלכם נמצא כאן.', card('לבנות ולהעלות כרטיס'));
+    if (s === 'nocard') state(j.waiting ? teaser(j) : 'עוד אין כרטיס שלכם במאגר.', 'רואים כרטיסים של אחרים רק אחרי שגם שלכם נמצא כאן.', card('לבנות ולהעלות כרטיס'));
     else if (s === 'pending') state('הכרטיס התקבל ומחכה לאישור.', 'כשיאושר יגיע אליכם מייל.', card('לצפות בכרטיס שלי'));
     else if (s === 'fix') state('צריך תיקון קטן לפני אישור.', j.note || '', card('לתקן את הכרטיס'));
     else if (s === 'mail') state('הכרטיס אושר ✓ נשאר לוודא שהמייל שלכם.', 'נשלח קישור כניסה למייל, ופותחים אותו בטלפון הזה.', btn('sh-big', 'שלחו לי קישור כניסה', sendLogin));
