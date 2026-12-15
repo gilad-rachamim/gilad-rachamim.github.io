@@ -133,6 +133,7 @@
     }
     function run() {
       var q = input.value.trim();
+      if (q.length >= 2) { try { sessionStorage.setItem('azq', JSON.stringify({ q: q, t: Date.now() })); } catch (e) {} }
       res.textContent = ''; count.textContent = ''; if (sec) sec.textContent = '';
       if (!q) return;
       var a = sec ? search(pages, q) : { hits: [], full: true }, b = search(qa, q);
