@@ -1,0 +1,289 @@
+{
+ "day": "2026-12-15",
+ "editions": [
+  {
+   "name": "בוקר",
+   "time": "07:00",
+   "at": "2026-12-15T05:00:57.251Z",
+   "mode": "summary",
+   "date": {
+    "he": "ה׳ טבת תשפ״ז",
+    "day": "שלישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "חיל האוויר תקף יעדים תת-קרקעיים של חזבאללה בבקעא שביצעו פעילות לשיקום יכולות הארגון.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238852-0/"
+       },
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1981582"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747492"
+       }
+      ]
+     },
+     {
+      "text": "כוחות כיבוי השגו שליטה מלאה על שריפה במגדל העיר בירושלים. באירוע נפגעו 23 בני אדם שפונו לבית החולים, בהם שניים במצב קשה.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018887-29-נפגעים-בשריפה-בירושלים-שניים-מורדמים"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1145845"
+       },
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1981596"
+       }
+      ]
+     },
+     {
+      "text": "מליאת הכנסת אישרה בקריאה שנייה ושלישית את ביטול החוק לצמצום סמכויות היועץ המשפטי לממשלה.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/haredi-mks-help-repeal-attorney-general-law"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018886-הכנסת-אישרה-סופית-זה-החוק-שבוטל-הלילה"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1145841"
+       }
+      ]
+     },
+     {
+      "text": "דוח העוני האלטרנטיבי של ארגון לתת לשנת 2026 מעלה כי יותר משלושה מיליון ישראלים חיים בעוני, מתוכם למעלה ממיליון ילדים.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567487"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018888-יותר-מ-3-מיליון-ישראלים-חיים-בעוני"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/hjoa3nae7e"
+       }
+      ]
+     },
+     {
+      "text": "הממשלה אישרה את הקמתה של ועדת חקירה ממלכתית לחקר טבח 7 באוקטובר.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/opinions/article-1398748"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567423"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747481"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "ראש הישיבה הגאון רבי דוד לנדו התייחס בשיחה עם חבר הכנסת משה רוזנטל לסוגיית השותפות הממשלתית והדגיש את הדאגה לעם שבשדות.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2786483/"
+       }
+      ]
+     },
+     {
+      "text": "שר הבינוי והשיכון יצחק גולדקנופף התייחס בטקס חילופי השרים להסדרת מעמד בני הישיבות ולהורדת מחירי הדירות.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747486"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "לפי דוח ארגון לתת, כ-21.4% מהילדים בישראל מתמודדים עם אי-ביטחון תזונתי ומחסור חמור במזון.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567487"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/hjoa3nae7e"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1145842"
+       }
+      ]
+     },
+     {
+      "text": "במשרד האוצר בוחנים אפשרות לגבייה נפרדת מהארנונה למימון מתקני טיפול באשפה, הכוללת חיוב לפי נפח הפסולת הלא ממוינת.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747470"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "צהריים",
+   "time": "13:00",
+   "at": "2026-12-15T11:00:57.252Z",
+   "mode": "summary",
+   "date": {
+    "he": "ה׳ טבת תשפ״ז",
+    "day": "שלישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "חיל האוויר תקף אתרי טילים של חיזבאללה בעומק 70 קילומטרים מהגבול.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/idf-strikes-hezbollah-bekaa-valley-residents-tip"
+       }
+      ]
+     },
+     {
+      "text": "שר הביטחון אביגדור ליברמן הודיע למזכירו הצבאי, תת-אלוף הישאם אבראהים, על סיום תפקידו באישור הרמטכ״ל.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/liberman-dismisses-military-secretary-habraham"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238892-0/"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018932-אחרי-איזנקוט-גם-ליברמן-מדיח-קצין-בכיר"
+       }
+      ]
+     },
+     {
+      "text": "כוחות צה״ל עצרו בשכם חשוד המזוהה עם חמאס, אשר התמוטט במהלך המעצר והוחזר להכרה הודות לפעולות החייאה של הכוחות.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/syoeikremg"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/security-news/shechem-hamas-suspect-collapse-arrest"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%9E%D7%91%D7%96%D7%A7%D7%99%D7%9D/1238884-0/"
+       }
+      ]
+     },
+     {
+      "text": "שריפה גדולה פרצה במגדל העיר בירושלים ובמהלכה חולצו 82 לכודים ועשרות פונו לטיפול רפואי; המשטרה וכבאות והצלה בודקים חשד להצתה לאחר שאיתרו חומר דליק בזירה.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/israel-news/jerusalem-migdal-hair-fire-investigation"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/municipal/2786974/"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747525"
+       }
+      ]
+     },
+     {
+      "text": "מרפסת קרסה במהלך עבודות ברחוב בן איש חי בבית שמש, וגבר כבן 30 פונה לבית החולים כשמצבו מוגדר קשה והוא מחוסר הכרה.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/municipal/2787116/"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018936-מרפסת-קרסה-בבית-שמש-בן-30-מחוסר-הכרה"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%9E%D7%91%D7%96%D7%A7%D7%99%D7%9D/1238895-0/"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "ח״כ מיכאל מלכיאלי תקף בחריפות את התנהלות המשטרה בהפגנת הימין במוצאי שבת, והאשים אותה באכיפה בררנית ובהפעלת מכת״זיות ופרשים שהופעלו בעבר בעיקר נגד הציבור החרדי.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2787068/"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747526"
+       }
+      ]
+     },
+     {
+      "text": "הממשלה ביקשה מבג״ץ ארכה של 45 ימים לבחינת ביטול ההטבות לחרדים שאינם מתגייסים, בהסכמת היועצת המשפטית לממשלה.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2787078/"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "מניות חברות הבנייה רשמו עליות שערים בעקבות דיווחים על אפשרות להפחתת מס הרכישה על דירות.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567434"
+       }
+      ]
+     },
+     {
+      "text": "נגיד בנק ישראל, פרופ' אמיר ירון, הזהיר כי גידול בתקציב הביטחון עלול להעלות את יחס החוב לתוצר ולדרוש התאמות פיסקליות רחבות.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567497"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  }
+ ]
+}
