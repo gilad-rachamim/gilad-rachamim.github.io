@@ -1,5 +1,6 @@
 // מסלול "קלוד קוד למתחילים": רשימת וי שנשמרת במכשיר, בורר מערכת הפעלה וכפתורי העתקה.
 (function () {
+  var t = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
   var C = window.CLAUDE, TOOL = 'claude_maslul', KEY = 'claude_maslul';
   var st = C.load(KEY, { os: /Mac/i.test(navigator.platform) ? 'mac' : /Linux/i.test(navigator.platform) ? 'linux' : 'win', done: {} });
   var CMD = {
@@ -7,11 +8,11 @@
     mac: 'curl -fsSL https://claude.ai/install.sh | bash',
     linux: 'curl -fsSL https://claude.ai/install.sh | bash'
   };
-  var NAME = { win: 'Windows (PowerShell)', mac: 'Mac (מסוף)', linux: 'Linux או WSL' };
+  var NAME = { win: 'Windows (PowerShell)', mac: t({ he: 'Mac (מסוף)', fr: 'Mac (Terminal)' }), linux: t({ he: 'Linux או WSL', fr: 'Linux ou WSL' }) };
   function mark() {
     var boxes = document.querySelectorAll('.ms-step input[type=checkbox]'), n = 0;
     boxes.forEach(function (b) { var on = !!st.done[b.id]; b.checked = on; if (on) n++; b.closest('.ms-step').classList.toggle('ok', on); });
-    document.getElementById('ms-prog').textContent = n + ' מתוך ' + boxes.length + ' שלבים';
+    document.getElementById('ms-prog').textContent = n + t({ he: ' מתוך ', fr: ' sur ' }) + boxes.length + t({ he: ' שלבים', fr: ' étapes' });
     document.getElementById('ms-bar').style.width = Math.round(100 * n / boxes.length) + '%';
   }
   function os() {
@@ -32,7 +33,7 @@
   });
   var r = document.getElementById('ms-reset');
   if (r) r.addEventListener('click', function () { st.done = {}; C.save(KEY, st); mark(); });
-  C.wa(document.getElementById('ms-wa'), 'מדריך קלוד קוד למתחילים בעברית, עם התקנה צעד אחר צעד. בחינם:\nhttps://hakelim.com/kelim/claude/kod-lamatchilim/');
+  C.wa(document.getElementById('ms-wa'), t({ he: 'מדריך קלוד קוד למתחילים בעברית, עם התקנה צעד אחר צעד. בחינם:\nhttps://hakelim.com/kelim/claude/kod-lamatchilim/', fr: 'Installer Claude Code, guide pas à pas et gratuit :\nhttps://hakelim.com/kelim/claude/kod-lamatchilim/fr/' }));
   document.getElementById('ms-wa').addEventListener('click', function () { C.used(TOOL, 'wa'); });
   os(); mark();
 })();
