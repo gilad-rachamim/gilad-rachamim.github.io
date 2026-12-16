@@ -64,3 +64,19 @@
 #hk-search .hk-asl a{display:block;min-height:44px;box-sizing:border-box;padding:.5rem .6rem;border-radius:.4rem;color:#1b1b1b;text-decoration:none}
 #hk-search .hk-asl a:hover,#hk-search .hk-asl a:focus-visible{background:#f0ead7}
 #hk-search .hk-asl span{display:block;font-size:.85rem;color:#555}
+
+/* גרסה 3 (16.12.2026): הצעות השלמה עם תווית סוג, הדגשת התאמה, חיפושים קודמים */
+#hk-search .hk-sug{padding:.4rem;background:rgba(255,255,255,.97);color:#1b1b1b;border-radius:.6rem;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#hk-search .hk-sug a.hk-opt{display:flex;align-items:center;gap:.6rem;min-height:44px;box-sizing:border-box;padding:.4rem .6rem;border-radius:.4rem;color:#1b1b1b;text-decoration:none}
+#hk-search .hk-sug a.hk-opt:hover,#hk-search .hk-sug a.hk-opt:focus{background:#f0ead7}
+#hk-search .hk-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+#hk-search .hk-tx b{font-weight:600;overflow-wrap:anywhere}
+#hk-search .hk-to{font-size:.8rem;color:#555;margin-top:.1rem}
+#hk-search .hk-ty{flex:none;min-width:2.9rem;text-align:center;font-size:.75rem;font-weight:700;padding:.1rem .45rem;border-radius:1rem;background:#f3e9c6;color:#5a4410;border:1px solid #d9c27a}
+#hk-search .hk-ty-hub{background:#e4eefb;color:#1f3f66;border-color:#b3cbe8}
+#hk-search .hk-ty-landing{background:#eee;color:#444;border-color:#ccc}
+#hk-search .hk-all{display:block!important;font-weight:700;color:#6b5314!important;border-top:1px solid #e5dcc0;margin-top:.2rem}
+#hk-search mark{background:#ffe48a;color:inherit;padding:0 .08em;border-radius:.2em}
+#hk-search .hk-prev,#hk-search .hk-clr{font:inherit;font-weight:600;font-size:.92rem;min-height:44px;padding:.3rem .8rem;border-radius:2rem;border:1px solid rgba(100,100,100,.55);background:#fff;color:#1b1b1b;cursor:pointer}
+#hk-search .hk-clr{min-height:44px;margin-inline-start:.4rem;border:0;background:transparent;color:#6b5314;text-decoration:underline;font-weight:700;padding:.3rem .5rem}
+#hk-search .hk-prev.hk-act,#hk-search .hk-clr.hk-act,#hk-search .hk-all.hk-act{background:#f0ead7;outline:2px solid #6b5314;outline-offset:-2px}
