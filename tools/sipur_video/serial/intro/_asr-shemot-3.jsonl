@@ -1,0 +1,4 @@
+{"duration": 4.98, "engine": "runpod ivrit-ai/whisper-large-v3-turbo-ct2"}
+{"start": 0.0, "end": 1.34, "text": "פרשת שמות לילדים,", "words": [{"word": " פרשת", "start": 0.0, "end": 0.42, "probability": 0.997}, {"word": " שמות", "start": 0.42, "end": 0.76, "probability": 1.0}, {"word": " לילדים,", "start": 0.76, "end": 1.34, "probability": 1.0}]}
+{"start": 1.5, "end": 2.92, "text": "סיפור בהמשכים", "words": [{"word": " סיפור", "start": 1.5, "end": 2.24, "probability": 1.0}, {"word": " בהמשכים", "start": 2.24, "end": 2.92, "probability": 1.0}]}
+{"start": 3.62, "end": 4.98, "text": "מה תענה בת פרעה?", "words": [{"word": " מה", "start": 3.34, "end": 3.78, "probability": 0.1}, {"word": " תענה", "start": 3.78, "end": 4.22, "probability": 0.996}, {"word": " בת", "start": 4.22, "end": 4.5, "probability": 0.988}, {"word": " פרעה?", "start": 4.5, "end": 4.98, "probability": 0.988}]}
