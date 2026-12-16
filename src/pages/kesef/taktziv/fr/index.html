@@ -1,0 +1,120 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "taktziv",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "taktziv_fr",
+ "title": "Budget mensuel familial gratuit : combien reste-t-il ? | Kelim",
+ "description": "Budget mensuel familial, gratuit et sans inscription : notez revenus et dépenses fixes et voyez ce qu'il reste par mois, par semaine et par jour.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Faut-il Excel pour utiliser l'outil ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Vous saisissez les chiffres directement sur la page. Si vous le souhaitez, vous pouvez enregistrer un fichier qui s'ouvre dans Excel.\"}}, {\"@type\": \"Question\", \"name\": \"Mes chiffres sont-ils conservés chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le budget est enregistré uniquement sur votre téléphone et aucun chiffre n'est envoyé nulle part.\"}}, {\"@type\": \"Question\", \"name\": \"Comment savoir ce qu'il reste par semaine ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Après avoir noté les revenus et les dépenses fixes, l'outil calcule ce qu'il reste par mois, par semaine et par jour.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription ni publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre le prévu et le réel dans le budget ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans le prévu, vous notez combien vous pensiez dépenser, et dans le réel combien est vraiment sorti. L'écart montre où il vaut la peine de changer.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ouvrir le budget dans Excel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Enregistrez un fichier qui s'ouvre dans Excel ou dans Google Sheets.\"}}]}</script>",
+ "og_title": "Budget familial simple – combien nous reste-t-il par semaine",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Budget familial",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Budget mensuel familial</h1>
+  <p class="sub">Ce qui rentre, ce qui sort en dépenses fixes et combien il nous reste par semaine. Sans tableaux compliqués.</p>
+</header>
+
+<div class="tool" id="taktziv">
+  <section class="box" aria-labelledby="in-h">
+    <h2 id="in-h">Ce qui rentre chaque mois <small id="t-in-sum">₪0</small></h2>
+    <p class="note">Salaires, allocations, loyers perçus. Après impôts, ce qui arrive sur le compte.</p>
+    <div class="lrows" id="t-in"></div>
+    <button class="add" type="button" data-add="in">+ Ajouter un revenu</button>
+  </section>
+
+  <section class="box" aria-labelledby="fix-h">
+    <h2 id="fix-h">Ce qui sort chaque mois en dépenses fixes <small id="t-fix-sum">₪0</small></h2>
+    <p class="note">Loyer ou prêt immobilier, factures, assurances, crèche, prêts, abonnements. Tout ce qui est prélevé chaque mois.</p>
+    <div class="chips" id="t-fix-chips" aria-label="Ajouter vite">
+      <button type="button">Loyer / prêt immobilier</button><button type="button">Électricité</button><button type="button">Eau</button><button type="button">Arnona (taxe d'habitation)</button><button type="button">Charges de copropriété</button><button type="button">Gaz</button><button type="button">Téléphone et internet</button><button type="button">Assurances</button><button type="button">Crèche / garderie</button><button type="button">Activités des enfants</button><button type="button">Essence et transports</button><button type="button">Remboursement de prêt</button><button type="button">Épargne fixe</button>
+    </div>
+    <div class="lrows" id="t-fix"></div>
+    <button class="add" type="button" data-add="fix">+ Ajouter une dépense fixe</button>
+  </section>
+
+  <section class="box" aria-labelledby="spent-h">
+    <h2 id="spent-h">Ce que nous avons déjà dépensé ce mois-ci</h2>
+    <p class="note">Alimentation, courses, sorties. Facultatif : si vous le remplissez, le calcul par semaine portera sur ce qui reste jusqu'à la fin du mois.</p>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="t-spent">Dépensé à ce jour</label><input id="t-spent" class="num-in" type="text" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label for="t-save">À mettre de côté</label><input id="t-save" class="num-in" type="text" inputmode="decimal" placeholder="0"></div>
+    </div>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="t-week-lbl">Il nous reste par semaine</div>
+    <div class="big" id="t-week">₪0</div>
+    <div class="sub2" id="t-week-sub"></div>
+    <div class="bar2" id="t-bar" aria-hidden="true"></div>
+    <div class="stats">
+      <div><b id="t-left">₪0</b><span>Reste pour le mois</span></div>
+      <div><b id="t-day">₪0</b><span>Par jour</span></div>
+      <div><b id="t-fixpct">0%</b><span>Du revenu part en dépenses fixes</span></div>
+    </div>
+  </section>
+
+  <section class="box" id="t-plan-box" hidden>
+    <h2>Prévu et réel <small id="t-plan-m"></small></h2>
+    <p class="note">Ce qui est sorti par catégorie, d'après l'outil « analyse de relevé de carte de crédit ». Indiquez à côté de chaque catégorie combien vous prévoyez, et voyez où vous avez dépassé.</p>
+    <p class="sub2" id="t-plan-sum" style="margin:.5rem 0"></p>
+    <div class="ykids" id="t-plan"></div>
+    <button class="add" type="button" id="t-plan-fill">Remplir le prévisionnel d'après ce mois</button>
+    <button class="add" type="button" id="t-plan-spent">Reporter les dépenses variables dans « Dépensé à ce jour »</button>
+    <p class="saved" id="t-plan-msg" role="status"></p>
+  </section>
+
+  <button class="big-btn" type="button" id="t-csv">Enregistrer un fichier qui s'ouvre dans Excel</button>
+  <button class="big-btn soft" type="button" id="t-print">Imprimer</button>
+  <p class="saved" id="t-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Enregistré automatiquement sur votre téléphone uniquement. Aucun chiffre n'est envoyé nulle part.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="taktziv">Effacer du téléphone</button></div>
+</div>
+
+<p class="not-advice"><b>C'est une calculette, pas un conseil.</b> Le calcul repose uniquement sur les chiffres que vous avez saisis.</p>
+
+<p class="k-next no-print">🏢 Vous gérez la caisse d'une copropriété ? <a href="/bait/hodaa-ladayarim/">Message aux résidents sur le paiement des charges, mis en page pour l'impression et WhatsApp (en hébreu)</a>.</p>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Suivi des dépenses et budget : application Android gratuite (en hébreu)</h2>
+  <div class="ap-card ap-one" style="--ap:#9f1239">
+    <img src="/assets/apps/icon-hotzaot-96.webp" srcset="/assets/apps/icon-hotzaot-96.webp 1x, /assets/apps/icon-hotzaot-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Icône de l'application Suivi des dépenses et budget">
+    <p>Notez une dépense en une seconde et voyez ce qu'il reste ce mois-ci</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.hotzaot&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dhotzaot_app" target="_blank" rel="noopener" data-app-dl="hotzaot" data-mv="app_hotzaot_tool" aria-label="Télécharger sur Google Play : Suivi des dépenses et budget"><span aria-hidden="true">▶</span> Télécharger sur Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un budget familial sans tableaux compliqués</h2>
+  <p>La plupart des familles n'ont pas besoin d'un logiciel compliqué. Elles ont besoin de savoir une seule chose : combien nous reste-t-il cette semaine. L'outil convient aux jeunes couples, aux familles qui veulent mettre de l'ordre et à ceux qui ont essayé un tableau Excel et ont abandonné en route.</p>
+  <h3>Comment construire le budget</h3>
+  <p>Notez d'abord ce qui rentre chaque mois : salaires, allocations et loyers perçus, après impôts. Notez ensuite les dépenses fixes : loyer ou prêt immobilier, électricité, eau, arnona (taxe d'habitation), téléphone et internet, assurances, crèche, activités des enfants, essence, remboursements de prêts et épargne fixe. La liste est déjà prête : il suffit de saisir les montants et d'ajouter ce qui manque. Vous voyez immédiatement ce qu'il reste par mois, par semaine et par jour, et quelle part du revenu part en dépenses fixes.</p>
+  <h3>Au milieu du mois</h3>
+  <p>Vous pouvez noter combien vous avez déjà dépensé ce mois-ci en alimentation, courses et sorties, et combien vous voulez mettre de côté. Le calcul par semaine se met alors à jour selon ce qui reste jusqu'à la fin du mois. Il y a aussi une partie « prévu et réel » : indiquez à côté de chaque catégorie combien vous prévoyez, et voyez où vous avez dépassé.</p>
+  <h3>Sauvegarde et confidentialité</h3>
+  <p>Le budget est enregistré automatiquement sur votre téléphone uniquement, et aucun chiffre n'est envoyé nulle part. Vous pouvez enregistrer un fichier qui s'ouvre dans Excel, ou imprimer. C'est une calculette, pas un conseil, et le calcul repose uniquement sur les chiffres saisis. L'outil est gratuit, sans inscription ni publicité. Vous voulez voir où part l'argent ? L'outil « analyse de relevé de carte de crédit » répartit les dépenses par catégories.</p>
+  <h3>Comment faire un budget familial en trois étapes</h3>
+  <p><b>1. Les revenus :</b> salaires nets, allocations et tout ce qui rentre régulièrement. <b>2. Les dépenses fixes :</b> loyer ou prêt immobilier, arnona, factures, assurances, crèche, transports et abonnements. <b>3. Ce qui reste :</b> l'outil le répartit par mois, par semaine et par jour. La somme par jour est le chiffre le plus utile, car on la retient facilement au supermarché. En fin de mois, comparez le prévu avec ce qui s'est réellement passé et corrigez. Pour les dépenses annuelles qui surprennent, il y a les <a class="gold" href="/kesef/shana/">dépenses sur l'année (en hébreu)</a>.</p>
+  <p>Avant de construire un budget, il est utile de parcourir le <a class="gold" href="/kesef/ashrai/">relevé de carte de crédit (en hébreu)</a> pour voir où part l'argent.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Faut-il Excel pour utiliser l'outil ?</summary><p>Non. Vous saisissez les chiffres directement sur la page. Si vous le souhaitez, vous pouvez enregistrer un fichier qui s'ouvre dans Excel.</p></details>
+  <details><summary>Mes chiffres sont-ils conservés chez vous ?</summary><p>Non. Le budget est enregistré uniquement sur votre téléphone et aucun chiffre n'est envoyé nulle part.</p></details>
+  <details><summary>Comment savoir ce qu'il reste par semaine ?</summary><p>Après avoir noté les revenus et les dépenses fixes, l'outil calcule ce qu'il reste par mois, par semaine et par jour.</p></details>
+  <details><summary>L'outil est-il gratuit ?</summary><p>Oui. Gratuit, sans inscription ni publicité.</p></details>
+  <details><summary>Quelle différence entre le prévu et le réel dans le budget ?</summary><p>Dans le prévu, vous notez combien vous pensiez dépenser, et dans le réel combien est vraiment sorti. L'écart montre où il vaut la peine de changer.</p></details>
+  <details><summary>Peut-on ouvrir le budget dans Excel ?</summary><p>Oui. Enregistrez un fichier qui s'ouvre dans Excel ou dans Google Sheets.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:תקציב משפחתי פשוט: הכנסות, הוצאות קבועות, וכמה נשאר לנו לשבוע. כלי חינמי}}

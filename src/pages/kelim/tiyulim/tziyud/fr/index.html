@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tiyulim_tziyud_fr",
+ "title": "Liste valise voyage gratuite : camping, gîte, avion | Kelim",
+ "description": "Liste valise voyage gratuite : journée, camping, gîte, avion ou enfants. Cochez ce qui est prêt, ajoutez vos objets et envoyez sur WhatsApp ce qui manque.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tiyulim.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Pour quels voyages la liste convient-elle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Excursion d'une journée, nuit en pleine nature, gîte ou hôtel, étranger et voyage avec des enfants. Vous pouvez choisir plusieurs types à la fois.\"}}, {\"@type\": \"Question\", \"name\": \"Que prendre pour une excursion d'une journée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Beaucoup d'eau, un chapeau et de la crème solaire, des chaussures fermées, un tee-shirt de rechange, un téléphone chargé et une batterie externe, et une petite trousse de premiers secours. Choisissez « Excursion d'une journée » et la liste est prête.\"}}, {\"@type\": \"Question\", \"name\": \"Que faut-il pour camper avec des enfants ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Nuit en pleine nature » et « Avec des enfants ». La liste ajoute tente, sacs de couchage et lampe, et pour les enfants des vêtements de rechange, des en-cas, un chapeau et un papier avec le téléphone des parents.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une liste pour l'avion ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Étranger » et la liste ajoute le nécessaire pour le vol : passeport valide, billets d'avion et confirmations d'hôtel, assurance voyage, adaptateur de prise et plus. Vous pouvez la combiner avec « Avec des enfants ».\"}}, {\"@type\": \"Question\", \"name\": \"Que prendre pour un gîte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La confirmation de réservation, les chargeurs, des vêtements et une trousse de toilette, et pour Chabbat des bougies, du vin, des 'halot et une plaque chauffante. Vérifiez à l'avance ce qui est déjà sur place.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ajouter ses propres objets ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Ajoutez tout objet qui manque, il est conservé dans la liste.\"}}, {\"@type\": \"Question\", \"name\": \"Comment partager la liste ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envoyez sur WhatsApp toute la liste, ou seulement ce qui n'est pas encore emballé.\"}}, {\"@type\": \"Question\", \"name\": \"La liste est-elle conservée pour le prochain voyage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Elle reste sur le téléphone, et après le voyage vous décochez tout et la réutilisez. Les objets que vous avez ajoutés restent.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout ici est gratuit, sans inscription ni publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Fonctionne-t-elle aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s'ouvre dans le navigateur du téléphone et de l'ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tiyulim-tziyud.js\" defer></script>",
+ "og_title": "Liste valise voyage – qu'est-ce qui est déjà dans le sac ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils de voyage",
+   "/kelim/tiyulim/fr/"
+  ],
+  [
+   "Liste valise voyage",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Liste valise voyage : ne rien oublier</h1>
+  <p class="sub">Choisissez le type de voyage et la liste s'adapte. Cochez ce qui est déjà dans le sac et envoyez à votre conjoint ou à vos amis ce qui manque. La prochaine fois, la liste vous attend sur le téléphone.</p>
+</header>
+<div class="tool">
+  <div class="ty-note" id="ty-demo" hidden><span>Ceci est un exemple avec des noms fictifs : un camping avec des enfants. Modifiez-le pour votre voyage, ou effacez-le et commencez.</span><button class="btn btn-line btn-sm" type="button" id="ty-demo-x">Effacer et commencer</button></div>
+  <div class="k-form">
+    <div class="field"><label for="ty-title">Quel voyage ? <span class="opt">(facultatif)</span></label><input id="ty-title" type="text" maxlength="60" placeholder="Week-end dans le Nord"></div>
+    <div class="field"><label>Type de voyage <span class="opt">(plusieurs choix possibles)</span></label>
+      <div class="ty-chips" id="ty-types"><button type="button" data-k="yom">Excursion d'une journée</button><button type="button" data-k="laila">Nuit en pleine nature</button><button type="button" data-k="tzimer">Gîte ou hôtel</button><button type="button" data-k="chul">Étranger</button><button type="button" data-k="yeladim">Avec des enfants</button></div></div>
+  </div>
+  <div class="ty-meter"><div class="track"><div class="fill" id="ty-bar"></div></div><p id="ty-txt">0 sur 0</p></div>
+  <div id="ty-list"></div>
+  <form class="ty-add field" id="ty-add"><input id="ty-new" type="text" maxlength="60" placeholder="Ajouter mon propre objet…" aria-label="Nouvel objet"><button class="btn btn-gold btn-sm" type="submit">Ajouter</button></form>
+  <div class="ty-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="ty-wa-miss" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer ce qui manque</a>
+    <a class="btn btn-line btn-sm" href="#" id="ty-wa-all" target="_blank" rel="noopener">Envoyer toute la liste</a>
+    <button class="btn btn-line btn-sm" type="button" id="ty-reset">Décocher (pour le prochain voyage)</button>
+  </div>
+  <p class="disclaimer">La liste est un aide-mémoire, pas une consigne de sécurité. Avant un itinéraire sur le terrain, vérifiez la météo et les consignes. Les coches sont enregistrées uniquement sur ce téléphone.</p>
+  <p class="k-next no-print">Pour le voyage aussi : 🗺️ <a class="gold" href="/kelim/tiyulim/maslul/">Itinéraire jour par jour</a> · 💸 <a class="gold" href="/kelim/tiyulim/hotzaot/">Partage des dépenses</a> · 🎉 <a class="gold" href="/bait/mevi/">Qui apporte quoi (en hébreu)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="רשימת ציוד לטיול לפי סוג הטיול, מסמנים מה ארוז ונשמר בטלפון. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Que mettre dans la valise : une liste qui s'adapte</h2>
+  <p>On oublie toujours quelque chose : chargeur, chapeau, papiers. La liste convient aux familles qui partent en vacances, aux amis qui partent camper, à ceux qui prennent l'avion et aux parents qui font les bagages de plusieurs enfants à la fois. La prochaine fois, elle vous attend déjà sur le téléphone.</p>
+  <h3>Comment l'utiliser</h3>
+  <p>Choisissez le type de voyage, plusieurs à la fois si vous voulez : excursion d'une journée, nuit en pleine nature, gîte ou hôtel, étranger, avec des enfants. La liste s'adapte à votre choix. À l'ouverture, un exemple apparaît, un camping avec des enfants, que vous pouvez modifier ou effacer. Cochez chaque objet déjà dans le sac et voyez ce qu'il reste. Il manque un objet important pour vous ? Ajoutez-le à la liste.</p>
+  <h3>Faire les bagages à plusieurs</h3>
+  <p>Un bouton envoie sur WhatsApp uniquement ce qui manque encore, à votre conjoint ou à vos amis, et un autre envoie toute la liste. Ainsi, chacun sait ce qu'il reste à emballer et l'on n'achète pas deux fois. Après le voyage, décochez tout, et la liste est prête pour le suivant.</p>
+  <h2>Liste pour une excursion d'une journée</h2>
+  <p>Même pour une seule journée, il faut un sac bien préparé : beaucoup d'eau, un chapeau et de la crème solaire, des chaussures confortables et fermées, un tee-shirt de rechange, un téléphone chargé et une batterie externe, et une petite trousse de premiers secours. Sur le terrain, enregistrez l'itinéraire sur le téléphone à l'avance, car il n'y a pas toujours de réseau. Et s'il y a de l'eau sur le parcours, ajoutez maillot de bain et serviette.</p>
+  <h2>Liste pour le camping et la nuit en pleine nature</h2>
+  <p>Choisissez « Nuit en pleine nature » et la liste ajoute le nécessaire pour dormir dehors : tente et piquets, sac de couchage et matelas, lampe frontale et piles, réchaud et vaisselle, et des vêtements chauds pour le soir, car même en été la nuit sur le terrain peut être froide. À la fin, laissez l'endroit propre et rapportez les déchets chez vous.</p>
+  <h3>Pour un gîte ou un hôtel</h3>
+  <p>En gîte, la liste est plus courte, mais il y a des choses qu'on oublie toujours : la confirmation de réservation et le téléphone du lieu, les chargeurs de tous les appareils et, pour Chabbat, des bougies, du vin, des 'halot et une plaque chauffante. Vérifiez à l'avance ce qu'il y a sur place, comme des serviettes, une bouilloire électrique ou de la vaisselle, pour ne pas transporter l'inutile.</p>
+  <h3>Voyage avec des enfants</h3>
+  <p>Cochez aussi « Avec des enfants » : s'ajoutent des vêtements de rechange pour chaque enfant, des en-cas et à boire pour chacun, un chapeau pour chacun, une poussette ou un porte-bébé pour les petits, et un jeu ou un livre pour la route. Glissez dans la poche de chaque enfant un papier avec le téléphone des parents. Avec plusieurs enfants, il est pratique de préparer un petit sac par enfant et de le cocher quand il est prêt.</p>
+  <h2>Liste pour un voyage en avion à l'étranger</h2>
+  <p>Quand vous choisissez « Étranger », la liste ajoute ce qu'on oublie facilement avant un vol : un passeport valide, les billets d'avion et les confirmations d'hôtel sur le téléphone et imprimés, une assurance voyage, de la monnaie locale et une carte de crédit, un adaptateur de prise, un forfait internet et les médicaments pour tous les jours. Vérifiez la validité du passeport des mois à l'avance et gardez-en une photo sur le téléphone et dans votre messagerie.</p>
+  <h3>Ce qu'on oublie le plus souvent</h3>
+  <ul>
+    <li>Le chargeur du téléphone, ou un câble qui convient à l'appareil des enfants.</li>
+    <li>Les médicaments habituels, avec quelques jours de plus que le voyage en cas de retard.</li>
+    <li>Un chapeau et de la crème solaire, même en hiver.</li>
+    <li>Un sac pour les déchets et les vêtements mouillés.</li>
+    <li>De la petite monnaie pour le parking ou l'entrée.</li>
+  </ul>
+  <h3>Bon à savoir</h3>
+  <p>La liste est un aide-mémoire et non une consigne de sécurité. Avant un itinéraire sur le terrain, vérifiez la météo et les consignes. Les coches sont enregistrées uniquement sur ce téléphone, sans inscription. L'outil est gratuit, sans inscription ni publicité. Pour le même voyage, il y a aussi l' <a class="gold" href="/kelim/tiyulim/maslul/">itinéraire jour par jour</a>, <a class="gold" href="/kelim/tiyulim/hotzaot/">partage des dépenses entre amis</a> et le<a class="gold" href="/kelim/tiyulim/ochel/">menu et liste de courses pour le voyage (en hébreu)</a>.</p>
+  <p>Avant un vol, ouvrez une fois la <a class="gold" href="/kodesh/tefilat-haderech/tisa/">prière du voyageur en avion (en hébreu)</a>: elle s'ouvrira ensuite même en mode avion, sans internet.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Pour quels voyages la liste convient-elle ?</summary><p>Excursion d'une journée, nuit en pleine nature, gîte ou hôtel, étranger et voyage avec des enfants. Vous pouvez choisir plusieurs types à la fois.</p></details>
+  <details><summary>Que prendre pour une excursion d'une journée ?</summary><p>Beaucoup d'eau, un chapeau et de la crème solaire, des chaussures fermées, un tee-shirt de rechange, un téléphone chargé et une batterie externe, et une petite trousse de premiers secours. Choisissez « Excursion d'une journée » et la liste est prête.</p></details>
+  <details><summary>Que faut-il pour camper avec des enfants ?</summary><p>Choisissez « Nuit en pleine nature » et « Avec des enfants ». La liste ajoute tente, sacs de couchage et lampe, et pour les enfants des vêtements de rechange, des en-cas, un chapeau et un papier avec le téléphone des parents.</p></details>
+  <details><summary>Y a-t-il une liste pour l'avion ?</summary><p>Oui. Choisissez « Étranger » et la liste ajoute le nécessaire pour le vol : passeport valide, billets d'avion et confirmations d'hôtel, assurance voyage, adaptateur de prise et plus. Vous pouvez la combiner avec « Avec des enfants ».</p></details>
+  <details><summary>Que prendre pour un gîte ?</summary><p>La confirmation de réservation, les chargeurs, des vêtements et une trousse de toilette, et pour Chabbat des bougies, du vin, des 'halot et une plaque chauffante. Vérifiez à l'avance ce qui est déjà sur place.</p></details>
+  <details><summary>Peut-on ajouter ses propres objets ?</summary><p>Oui. Ajoutez tout objet qui manque, il est conservé dans la liste.</p></details>
+  <details><summary>Comment partager la liste ?</summary><p>Envoyez sur WhatsApp toute la liste, ou seulement ce qui n'est pas encore emballé.</p></details>
+  <details><summary>La liste est-elle conservée pour le prochain voyage ?</summary><p>Oui. Elle reste sur le téléphone, et après le voyage vous décochez tout et la réutilisez. Les objets que vous avez ajoutés restent.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout ici est gratuit, sans inscription ni publicité.</p></details>
+  <details><summary>Fonctionne-t-elle aussi sur téléphone ?</summary><p>Oui. La page s'ouvre dans le navigateur du téléphone et de l'ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

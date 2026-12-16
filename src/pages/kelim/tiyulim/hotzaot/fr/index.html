@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tiyulim_hotzaot_fr",
+ "title": "Partage des dépenses entre amis : qui doit combien ? | Kelim",
+ "description": "Partage des dépenses entre amis, gratuit : voyage, gîte ou colocation. Notez qui a payé quoi et voyez qui rembourse qui, en un minimum de virements.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tiyulim.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment calculer qui doit combien après un voyage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez les amis et les dépenses : quoi, combien et qui a payé. L'outil calcule qui rembourse qui, avec le moins de virements possible.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire si tout le monde n'a pas participé à une dépense ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour chaque dépense, décochez ceux qui n'ont pas participé, et elle ne se partage qu'entre les autres.\"}}, {\"@type\": \"Question\", \"name\": \"Comment partager quand les familles n'ont pas la même taille ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez un nom par personne qui paie une part, par exemple quatre noms pour une famille de quatre, puis additionnez les virements de la famille à la fin. S'il est convenu d'une part par famille, notez un seul nom.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil transfère-t-il de l'argent ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il calcule seulement. Vous faites les virements vous-mêmes, de la manière qui vous convient.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il s'inscrire ou installer une application ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L'outil fonctionne dans le navigateur du téléphone ou de l'ordinateur, gratuitement, sans inscription ni publicité, et les données restent sur le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Convient-il aussi à une colocation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Notez les factures et les achats communs du mois, et l'outil montre qui rembourse qui.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire d'un acompte payé avant le voyage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez-le comme une dépense ordinaire, au nom de celui qui l'a payé. Il fait partie du voyage comme l'essence et les courses.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de virements y aura-t-il à la fin ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Au plus un de moins que le nombre d'amis. Dans un groupe de six, pas plus de cinq virements, et souvent moins.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tiyulim-hotzaot.js\" defer></script>",
+ "og_title": "Partage des dépenses entre amis – qui rembourse qui",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils de voyage",
+   "/kelim/tiyulim/fr/"
+  ],
+  [
+   "Partage des dépenses",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Partage des dépenses entre amis</h1>
+  <p class="sub">L'un a payé le gîte, un autre l'essence, la troisième les courses. Notez qui a payé quoi et l'outil dit qui rembourse qui, avec le moins de virements possible. Sans disputes et sans calculette.</p>
+</header>
+<div class="tool">
+  <div class="ty-note" id="hz-demo" hidden><span>Ceci est un exemple avec des noms fictifs. Modifiez-le pour votre voyage, ou effacez-le et commencez.</span><button class="btn btn-line btn-sm" type="button" id="hz-demo-x">Effacer et commencer</button></div>
+  <form class="k-form" id="hz-form" novalidate>
+    <div class="field"><label for="hz-title">Quel est le compte ? <span class="opt">(facultatif)</span></label><input id="hz-title" type="text" maxlength="60" placeholder="Week-end dans le Nord"></div>
+    <p class="res" id="hz-msg" aria-live="polite"></p>
+  </form>
+  <section class="ty-sec"><h2>Les amis</h2>
+    <div id="hz-people"></div>
+    <div class="ty-tools" style="margin-top:.4rem"><button class="btn btn-line btn-sm" type="button" id="hz-padd">+ Ajouter un ami</button></div></section>
+  <section class="ty-sec"><h2>Les dépenses</h2>
+    <p class="ty-hint">Quoi, combien et qui a payé. Si tout le monde n'a pas participé, décochez ceux qui n'en étaient pas.</p>
+    <div id="hz-list"></div>
+    <div class="ty-tools" style="margin-top:.4rem"><button class="btn btn-line btn-sm" type="button" id="hz-add">+ Ajouter une dépense</button></div></section>
+  <section class="ty-sec"><h2>Qui rembourse qui</h2>
+    <div class="ty-sum" id="hz-sum"></div>
+    <div class="ty-tr" id="hz-tr"></div>
+    <p class="ty-hint" style="margin-top:.8rem">Le solde de chacun (plus = reçoit, moins = verse) :</p>
+    <div class="ty-bal" id="hz-bal"></div></section>
+  <div class="ty-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="hz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer au groupe</a>
+    <button class="btn btn-line btn-sm" type="button" id="hz-copy">Copier</button>
+  </div>
+  <p class="disclaimer">L'outil calcule seulement ce que vous saisissez et ne transfère aucun argent. Faites les virements comme cela vous convient. Tout est enregistré uniquement sur ce téléphone.</p>
+  <p class="k-next no-print">Pour le voyage aussi : 🎒 <a class="gold" href="/kelim/tiyulim/tziyud/">Liste d'équipement</a> · 🗺️ <a class="gold" href="/kelim/tiyulim/maslul/">Itinéraire jour par jour</a> · 🎁 <a class="gold" href="/bait/matana/">Cadeau commun (en hébreu)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="חלוקת הוצאות בין חברים: רושמים מי שילם על מה, והכלי אומר מי מעביר למי, בכמה שפחות העברות. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Partager les dépenses entre amis, sans disputes</h2>
+  <p>L'un a payé le gîte, un autre l'essence et la troisième les courses. À la fin du voyage, personne ne se rappelle qui doit à qui, et chacun calcule un peu différemment. L'outil convient aux amis qui partent en voyage, aux familles qui prennent des vacances ensemble, aux colocataires et à tout groupe qui paie ensemble. Il est gratuit, sans inscription ni publicité.</p>
+  <h3>Comment l'utiliser</h3>
+  <p>À l'ouverture, un exemple avec des noms fictifs montre comment cela fonctionne. Adaptez-le à votre voyage, ou effacez-le et commencez. Notez les amis, puis chaque dépense : quoi, combien et qui a payé. Si tout le monde n'a pas participé à une dépense, décochez ceux qui n'en étaient pas, par exemple celui qui n'a pas mangé au restaurant. L'outil calcule le solde de chacun et montre qui rembourse qui.</p>
+  <h3>Exemple chiffré : quatre amis, un week-end dans le Nord</h3>
+  <p>Noam a payé 1 200 ₪ pour le gîte, Yaël 400 ₪ d'essence et Tal 400 ₪ au supermarché. Ori n'a rien payé. Total : 2 000 ₪, soit 500 ₪ par personne.</p>
+  <ul>
+    <li>Noam a payé 700 ₪ de plus que sa part : on lui doit donc 700 ₪.</li>
+    <li>Yaël et Tal ont payé chacun 100 ₪ de moins et versent chacun 100 ₪ à Noam.</li>
+    <li>Ori verse 500 ₪ à Noam.</li>
+  </ul>
+  <p>Trois virements, et tout le monde est quitte. Sans tableau, sans calculette et sans « attends, qui a payé le café ? ».</p>
+  <h3>Qu'est-ce que le minimum de virements</h3>
+  <p>Au lieu que chacun rembourse chacun, l'outil arrange les comptes pour qu'il y ait le moins de virements possible. À chaque fois, celui qui doit le plus verse à celui à qui l'on doit le plus. Dans un groupe de six amis, il y a quinze paires possibles, mais il ne faut jamais plus de cinq virements, et souvent moins.</p>
+  <h3>Une dépense à laquelle tout le monde n'a pas participé</h3>
+  <p>Toutes les dépenses ne concernent pas tout le monde. Celui qui n'a pas bu de vin n'a pas à le payer, et celui qui n'est arrivé que le deuxième jour ne paie pas la première nuit. Pour chaque dépense, choisissez entre qui elle se partage, et le calcul se met à jour tout seul. Mieux vaut se mettre d'accord dans le groupe avant le voyage, et non à la fin, quand tout le monde est fatigué.</p>
+  <h3>Familles avec enfants et couples</h3>
+  <p>L'outil partage chaque dépense à parts égales entre les noms cochés. Si vous voulez qu'une famille de quatre paie quatre parts, notez quatre noms, par exemple « Cohen 1 » à « Cohen 4 », puis additionnez leurs virements à la fin. S'il est décidé que chaque famille paie une part, notez un seul nom par famille. L'essentiel est de décider à l'avance, pour que personne ne se sente lésé.</p>
+  <h3>Les erreurs fréquentes quand on partage les dépenses</h3>
+  <ul>
+    <li>Ne noter qu'à la fin du voyage. Le plus simple est de noter chaque dépense dès qu'on paie, sur le téléphone.</li>
+    <li>Oublier l'acompte du gîte versé des semaines avant. C'est aussi une dépense du voyage.</li>
+    <li>Arrondir chaque dépense séparément. Mieux vaut noter le montant exact et n'arrondir qu'au virement.</li>
+    <li>Partager même ce sur quoi tout le monde ne s'est pas mis d'accord. Pour une grosse dépense non convenue, mieux vaut demander dans le groupe.</li>
+  </ul>
+  <h3>De quoi convenir dans le groupe avant de partir</h3>
+  <p>Trois courtes questions évitent la plupart des disputes. D'abord, qu'est-ce qui se partage entre tous et qu'est-ce que chacun paie seul, par exemple les souvenirs, les cigarettes ou l'alcool. Ensuite, comment compter les enfants : une part entière, ou seulement les adultes. Enfin, qui est chargé de noter les dépenses dans l'outil. Quand une seule personne note tout et envoie le récapitulatif au groupe à la fin, aucune dépense n'est oubliée et tout le monde voit les mêmes chiffres.</p>
+  <h3>Pour une colocation</h3>
+  <p>En colocation, notez les factures et les achats du mois : électricité, eau, internet, produits d'entretien et courses pour la maison. À la fin du mois, on voit qui rembourse qui, et on ouvre un nouveau compte. Ainsi, les petites dettes ne traînent pas d'un mois à l'autre.</p>
+  <h3>Partage et confidentialité</h3>
+  <p>Envoyez le récapitulatif au groupe WhatsApp ou copiez-le. L'outil calcule seulement ce que vous saisissez et ne transfère aucun argent : faites les virements comme cela vous convient, par Bit, PayBox ou en espèces. Tout est enregistré uniquement sur ce téléphone. Pour le même voyage, il y a aussi l' <a class="gold" href="/kelim/tiyulim/maslul/">itinéraire jour par jour</a>, <a class="gold" href="/kelim/tiyulim/ochel/">le menu et la liste de courses (en hébreu)</a> et la<a class="gold" href="/kelim/tiyulim/tziyud/">liste d'équipement</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment calculer qui doit combien après un voyage ?</summary><p>Notez les amis et les dépenses : quoi, combien et qui a payé. L'outil calcule qui rembourse qui, avec le moins de virements possible.</p></details>
+  <details><summary>Que faire si tout le monde n'a pas participé à une dépense ?</summary><p>Pour chaque dépense, décochez ceux qui n'ont pas participé, et elle ne se partage qu'entre les autres.</p></details>
+  <details><summary>Comment partager quand les familles n'ont pas la même taille ?</summary><p>Notez un nom par personne qui paie une part, par exemple quatre noms pour une famille de quatre, puis additionnez les virements de la famille à la fin. S'il est convenu d'une part par famille, notez un seul nom.</p></details>
+  <details><summary>L'outil transfère-t-il de l'argent ?</summary><p>Non. Il calcule seulement. Vous faites les virements vous-mêmes, de la manière qui vous convient.</p></details>
+  <details><summary>Faut-il s'inscrire ou installer une application ?</summary><p>Non. L'outil fonctionne dans le navigateur du téléphone ou de l'ordinateur, gratuitement, sans inscription ni publicité, et les données restent sur le téléphone.</p></details>
+  <details><summary>Convient-il aussi à une colocation ?</summary><p>Oui. Notez les factures et les achats communs du mois, et l'outil montre qui rembourse qui.</p></details>
+  <details><summary>Que faire d'un acompte payé avant le voyage ?</summary><p>Notez-le comme une dépense ordinaire, au nom de celui qui l'a payé. Il fait partie du voyage comme l'essence et les courses.</p></details>
+  <details><summary>Combien de virements y aura-t-il à la fin ?</summary><p>Au plus un de moins que le nombre d'amis. Dans un groupe de six, pas plus de cinq virements, et souvent moins.</p></details>
+</section>
+<!--/seo-txt-->

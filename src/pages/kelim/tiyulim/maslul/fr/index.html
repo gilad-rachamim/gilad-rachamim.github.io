@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tiyulim_maslul_fr",
+ "title": "Planificateur d'itinéraire de voyage gratuit, jour par jour | Kelim",
+ "description": "Planificateur d'itinéraire voyage gratuit : chaque jour ses étapes, ses horaires et ses conducteurs. Une page à imprimer ou à envoyer sur WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tiyulim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment planifier l'itinéraire d'un voyage en famille ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ajoutez des jours, et pour chaque jour des étapes avec les horaires, qui conduit et ce qu'on emporte. Avec des enfants, prévoyez moins d'étapes et laissez de la marge entre deux.\"}}, {\"@type\": \"Question\", \"name\": \"Les étapes se classent-elles toutes seules selon l'heure ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Ajoutez une étape avec une heure et elle se place au bon endroit dans la journée.\"}}, {\"@type\": \"Question\", \"name\": \"Comment envoyer l'itinéraire à tous les participants ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur « Envoyer aux participants » et l'itinéraire part sous forme de message bien rangé sur WhatsApp. Vous pouvez aussi le copier en texte.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer l'itinéraire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, en trois styles : blanc économique en encre, vert olive et parchemin.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil vérifie-t-il la météo ou les horaires d'ouverture ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Avant de partir, vérifiez vous-même la météo, les horaires d'ouverture et les consignes, et en hiver les alertes de crues.\"}}, {\"@type\": \"Question\", \"name\": \"Combien d'étapes prévoir par jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cela dépend des distances et des participants. En famille, une randonnée et deux ou trois courtes étapes font en général une journée pleine.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on planifier un voyage de plusieurs jours ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Ajoutez autant de jours qu'il le faut, chaque jour a son conducteur, son équipement et ses étapes. Il est bon que le premier et le dernier jour soient plus légers, à cause de la route et du départ.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil est-il payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L'outil est gratuit, sans inscription ni publicité, et fonctionne sur téléphone et ordinateur sans rien installer.\"}}, {\"@type\": \"Question\", \"name\": \"L'itinéraire est-il conservé si l'on ferme la page ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est enregistré sur ce téléphone : vous pouvez revenir, modifier et renvoyer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tiyulim-maslul.js\" defer></script>",
+ "og_title": "Itinéraire jour par jour – tout le monde sait ce qui se passe",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils de voyage",
+   "/kelim/tiyulim/fr/"
+  ],
+  [
+   "Itinéraire quotidien",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Planificateur d'itinéraire voyage, jour par jour</h1>
+  <p class="sub">Quand on part, où l'on s'arrête, qui conduit et ce qu'on emporte. Quand tout le monde a la même page, personne ne demande toutes les demi-heures « on part quand ? ».</p>
+</header>
+<div class="tool no-print">
+  <div class="ty-note" id="ms-demo" hidden><span>Ceci est un exemple avec des noms fictifs : un voyage en famille de deux jours. Modifiez-le pour votre voyage, ou effacez-le et commencez.</span><button class="btn btn-line btn-sm" type="button" id="ms-demo-x">Effacer et commencer</button></div>
+  <form class="k-form" id="ms-form" novalidate>
+    <div class="field"><label for="ms-title">Nom du voyage</label><input id="ms-title" type="text" maxlength="60" placeholder="Voyage en famille en Galilée"></div>
+  </form>
+  <section class="ty-sec"><h2>Les jours</h2>
+    <p class="ty-hint">Pour chaque jour : qui conduit, ce qu'on emporte et les étapes avec l'heure. Les étapes se classent toutes seules selon l'heure.</p>
+    <div id="ms-days"></div>
+    <div class="ty-tools" style="margin-top:.3rem"><button class="btn btn-line btn-sm" type="button" id="ms-dadd">+ Ajouter un jour</button></div></section>
+  <div class="field" style="margin-top:1rem"><label>Style de la page à imprimer</label>
+    <div class="ty-chips" id="ms-theme"><button type="button" data-t="lavan">Blanc (économise l'encre)</button><button type="button" data-t="zayit">Vert olive</button><button type="button" data-t="klaf">Parchemin</button></div></div>
+  <div class="ty-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="ms-print">Imprimer</button>
+    <a class="btn btn-line btn-sm" href="#" id="ms-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer aux participants</a>
+    <button class="btn btn-line btn-sm" type="button" id="ms-copy">Copier</button>
+  </div>
+</div>
+<div id="ms-card" class="ty-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Avant un itinéraire sur le terrain, vérifiez la météo, les horaires d'ouverture et les consignes. Tout est enregistré uniquement sur ce téléphone, et rien n'est envoyé tant que vous n'avez pas appuyé sur WhatsApp.</p>
+  <p class="k-next no-print">Pour le voyage aussi : 🎒 <a class="gold" href="/kelim/tiyulim/tziyud/">Liste d'équipement</a> · 💸 <a class="gold" href="/kelim/tiyulim/hotzaot/">Partage des dépenses</a> · 🎶 <a class="gold" href="/kelim/tochen/shiron/">Recueil de chants (en hébreu)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מסלול יומי לטיול: תחנות ושעות, מי נוהג ומה לוקחים, דף אחד להדפסה. בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Planifier un voyage sur une page : jours, étapes et horaires</h2>
+  <p>Un bon voyage commence par un plan simple : quand on part, où l'on s'arrête, qui conduit et ce qu'on emporte. L'outil le construit pour vous, jour après jour, et produit une page que tous les participants voient. Il est gratuit, sans inscription ni publicité, et fonctionne dans le navigateur du téléphone.</p>
+  <h3>Comment construire un itinéraire</h3>
+  <p>Donnez un nom au voyage et ajoutez des jours. Pour chaque jour, écrivez qui conduit et ce qu'on emporte, puis ajoutez des étapes avec l'heure : départ de la maison, début de la randonnée, déjeuner, lieu où l'on dort. Chaque étape peut recevoir une courte remarque, par exemple « environ 3 heures, adapté aux enfants ». Les étapes se classent selon l'heure, même si vous les avez ajoutées dans un autre ordre.</p>
+  <h3>Exemple d'une journée bien organisée</h3>
+  <ul>
+    <li>07:00 Départ de la maison. Conducteurs : Moché et Dana.</li>
+    <li>08:30 Pause café et prière du voyageur.</li>
+    <li>09:30 Arrivée au parking et début de la randonnée.</li>
+    <li>13:00 Déjeuner au bord de l'eau.</li>
+    <li>15:30 Route vers le lieu où l'on dort, entrée au zimmer (gîte).</li>
+    <li>19:00 Barbecue et soirée de chants.</li>
+  </ul>
+  <p>Faites attention aux marges : entre deux étapes, il faut du temps pour se garer, aller aux toilettes et pour l'enfant qui a perdu sa chaussure. Un programme trop chargé finit en course et en énervement.</p>
+  <h3>Règles pratiques pour planifier une journée sur le terrain</h3>
+  <ul>
+    <li>En été, partez tôt et marchez le matin. Gardez les heures chaudes pour la route, l'eau ou le repos à l'ombre.</li>
+    <li>Regardez à quelle heure le soleil se couche et terminez la marche avant, avec de la marge.</li>
+    <li>Sur le site de la réserve ou du lieu, vérifiez les horaires d'ouverture et l'heure de dernière entrée, parfois plus tôt que la fermeture.</li>
+    <li>En hiver, avant une randonnée dans les oueds ou le désert, consultez les prévisions et les alertes de crues. S'il y a une alerte, changez d'itinéraire.</li>
+    <li>Le vendredi, prévoyez le retour bien avant l'entrée de Chabbat et vérifiez à quelle heure les magasins et les restaurants ferment sur la route.</li>
+  </ul>
+  <h3>Voyage en famille et voyage en groupe</h3>
+  <p>Pour un voyage de plusieurs familles, une page claire évite beaucoup de messages. Chaque famille sait quand on part, où l'on se retrouve et qui apporte quoi. Avec de jeunes enfants, mieux vaut prévoir moins d'étapes par jour et une courte randonnée avec un but clair : une source, un point de vue ou un endroit pour jouer. Pour un groupe ou une synagogue, imprimez la page et distribuez-en une par voiture.</p>
+  <h3>Voyage de plusieurs jours</h3>
+  <p>Pour un voyage de plusieurs jours, chaque jour a sa propre partie, avec le conducteur, l'équipement et les étapes de ce jour. Il est bon que le premier jour soit léger, car on arrive fatigué de la route, et que le dernier jour ait une étape de moins, car il faut libérer le gîte et rentrer. Si le programme change en cours de route, corrigez sur le téléphone et renvoyez-le.</p>
+  <h3>Qui conduit et ce qu'on emporte</h3>
+  <p>Chaque jour a un champ « qui conduit ». Pour un long trajet, mieux vaut noter deux conducteurs et se relayer au milieu, par exemple à la pause café. Dans le champ « ce qu'on emporte », n'écrivez que ce qui est propre à ce jour : un maillot de bain pour une journée à l'eau, des vêtements pudiques pour la vieille ville, de la petite monnaie pour le parking ou l'entrée. L'équipement permanent de tout le voyage va dans la liste d'équipement, pour que l'itinéraire reste court et lisible.</p>
+  <h3>Les erreurs fréquentes quand on planifie un voyage</h3>
+  <ul>
+    <li>Prévoir trop. Mieux vaut moins d'étapes et profiter de chacune que courir entre cinq.</li>
+    <li>Oublier le temps de route entre les étapes, surtout les embouteillages en quittant la ville et au retour à la sortie de Chabbat ou à la fin d'une fête.</li>
+    <li>Ne pas noter le lieu de rendez-vous. « On se retrouve là-bas » n'est pas un lieu. Écrivez le nom d'un parking ou d'un carrefour.</li>
+    <li>Ne rien prévoir en cas de pluie. Il est utile de noter en remarque une étape de repli couverte, par exemple un musée ou un centre d'accueil.</li>
+  </ul>
+  <h3>Imprimer et partager dans le groupe WhatsApp</h3>
+  <p>Trois styles d'impression : blanc qui économise l'encre, vert olive et parchemin. « Envoyer aux participants » envoie tout l'itinéraire sous forme de message bien rangé sur WhatsApp, et « Copier » le copie en texte à coller n'importe où. Quand tout le monde a la même page, personne ne demande toutes les demi-heures « on part quand ? ».</p>
+  <h3>Ce qu'il faut encore pour le voyage</h3>
+  <p>Une fois l'itinéraire prêt, il reste à faire les bagages, à nourrir tout le monde et à régler les comptes. Pour cela, il y a la <a class="gold" href="/kelim/tiyulim/tziyud/">liste d'équipement de voyage</a>, <a class="gold" href="/kelim/tiyulim/ochel/">menu et liste de courses (en hébreu)</a> et le<a class="gold" href="/kelim/tiyulim/hotzaot/">partage des dépenses entre amis</a>. Pour la route, il y a aussi la <a class="gold" href="/kodesh/tefilat-haderech/">prière du voyageur (en anglais)</a>. Il manque quelque chose ? Vous pouvez <a class="gold" href="/kelim/bakasha/">nous dire ce qui manque (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment planifier l'itinéraire d'un voyage en famille ?</summary><p>Ajoutez des jours, et pour chaque jour des étapes avec les horaires, qui conduit et ce qu'on emporte. Avec des enfants, prévoyez moins d'étapes et laissez de la marge entre deux.</p></details>
+  <details><summary>Les étapes se classent-elles toutes seules selon l'heure ?</summary><p>Oui. Ajoutez une étape avec une heure et elle se place au bon endroit dans la journée.</p></details>
+  <details><summary>Comment envoyer l'itinéraire à tous les participants ?</summary><p>Appuyez sur « Envoyer aux participants » et l'itinéraire part sous forme de message bien rangé sur WhatsApp. Vous pouvez aussi le copier en texte.</p></details>
+  <details><summary>Peut-on imprimer l'itinéraire ?</summary><p>Oui, en trois styles : blanc économique en encre, vert olive et parchemin.</p></details>
+  <details><summary>L'outil vérifie-t-il la météo ou les horaires d'ouverture ?</summary><p>Non. Avant de partir, vérifiez vous-même la météo, les horaires d'ouverture et les consignes, et en hiver les alertes de crues.</p></details>
+  <details><summary>Combien d'étapes prévoir par jour ?</summary><p>Cela dépend des distances et des participants. En famille, une randonnée et deux ou trois courtes étapes font en général une journée pleine.</p></details>
+  <details><summary>Peut-on planifier un voyage de plusieurs jours ?</summary><p>Oui. Ajoutez autant de jours qu'il le faut, chaque jour a son conducteur, son équipement et ses étapes. Il est bon que le premier et le dernier jour soient plus légers, à cause de la route et du départ.</p></details>
+  <details><summary>L'outil est-il payant ?</summary><p>Non. L'outil est gratuit, sans inscription ni publicité, et fonctionne sur téléphone et ordinateur sans rien installer.</p></details>
+  <details><summary>L'itinéraire est-il conservé si l'on ferme la page ?</summary><p>Oui. Tout est enregistré sur ce téléphone : vous pouvez revenir, modifier et renvoyer.</p></details>
+</section>
+<!--/seo-txt-->
