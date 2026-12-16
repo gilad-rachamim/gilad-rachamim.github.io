@@ -2,6 +2,9 @@
    הליבה (ZH) נבדקת ב-tools/test_zchuyot.js; הממשק מופעל לפי האלמנט שבדף. כל החישוב בדפדפן. */
 (function (root) {
   'use strict';
+  var L = (typeof document !== 'undefined' && document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
+  function T(d) { var s = d[L] || d.he; return L === 'fr' ? s.replace(/ :/g, '\u00a0:').replace(/ ([?!;%])/g, '\u202f$1') : s; }
+  function N(x) { return L === 'fr' ? String(x).replace('.', ',') : x; }
   var CONST = {
     HAVRA_DAY: 451.5,          // יום הבראה במגזר הפרטי לשנת 2026 (כל זכות, עודכן 18.08.2026)
     WEEK_HOURS: 42,            // שבוע עבודה מלא במגזר הפרטי
@@ -11,7 +14,7 @@
   function r2(x) { return Math.round(x * 100) / 100; }
   function r1(x) { return Math.round(x * 10) / 10; }
   function fl1(x) { return Math.floor(x * 10 + 1e-9) / 10; }
-  function nis(x) { return '₪' + Number(r2(x)).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+  function nis(x) { if (L === 'fr') return Number(r2(x)).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + '\u00a0₪'; return '₪' + Number(r2(x)).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
   function pd(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; }
   function dim(y) { return ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) ? 366 : 365; }
 
@@ -31,8 +34,8 @@
   function vacation(inp) {
     var steps = [], out = { ok: false, steps: steps };
     var s = pd(inp.start), e = pd(inp.end);
-    if (!s || !e) { out.error = 'חסר תאריך'; return out; }
-    if (e < s) { out.error = 'תאריך הסיום קודם לתאריך ההתחלה'; return out; }
+    if (!s || !e) { out.error = T({ he: 'חסר תאריך', fr: 'Date manquante' }); return out; }
+    if (e < s) { out.error = T({ he: 'תאריך הסיום קודם לתאריך ההתחלה', fr: 'La date de fin précède la date de début' }); return out; }
     var week = +inp.week === 6 ? 6 : 5, ext = inp.ext !== false;
     var y0 = s.getUTCFullYear(), y1 = e.getUTCFullYear(), total = 0, rows = [];
     for (var y = y0; y <= y1; y++) {
@@ -41,7 +44,7 @@
       var full = vacDays(k, week, ext), got = f >= 0.999 ? full : fl1(full * f);
       rows.push({ year: y, seniority: k, fraction: f, days: got, full: full });
       total += got;
-      steps.push('שנת ' + y + ' (שנת ותק ' + k + '): ' + full + ' ימים' + (f >= 0.999 ? '' : ' × ' + r2(f) + ' (חלק מהשנה) = ' + got));
+      steps.push(T({ he: 'שנת ' + y + ' (שנת ותק ' + k + '): ' + full + ' ימים' + (f >= 0.999 ? '' : ' × ' + r2(f) + ' (חלק מהשנה) = ' + got), fr: 'Année ' + y + ' (année d’ancienneté ' + k + ') : ' + full + ' jours' + (f >= 0.999 ? '' : ' × ' + N(r2(f)) + ' (part de l’année) = ' + N(got)) }));
     }
     total = r1(total);
     var used = Math.max(0, +inp.used || 0);
@@ -51,12 +54,12 @@
     if (!(dv > 0) && +inp.salary > 0) {
       var div = inp.divisor > 0 ? +inp.divisor : (week === 6 ? 25 : 21.67);
       dv = +inp.salary / div;
-      steps.push('ערך יום: ' + nis(+inp.salary) + ' ÷ ' + div + ' ימי עבודה בחודש = ' + nis(dv));
+      steps.push(T({ he: 'ערך יום: ' + nis(+inp.salary) + ' ÷ ' + div + ' ימי עבודה בחודש = ' + nis(dv), fr: 'Valeur d’un jour : ' + nis(+inp.salary) + ' ÷ ' + N(div) + ' jours travaillés par mois = ' + nis(dv) }));
     }
     out.dayValue = r2(dv);
-    steps.push('צבירה כוללת: ' + total + ' ימים, נוצלו ' + used + ', יתרה ' + bal);
+    steps.push(T({ he: 'צבירה כוללת: ' + total + ' ימים, נוצלו ' + used + ', יתרה ' + bal, fr: 'Total acquis : ' + N(total) + ' jours, pris : ' + N(used) + ', solde : ' + N(bal) }));
     out.payout = (dv > 0 && bal > 0) ? r2(bal * dv) : 0;
-    if (out.payout) steps.push('פדיון: ' + bal + ' ימים × ' + nis(dv) + ' = ' + nis(out.payout));
+    if (out.payout) steps.push(T({ he: 'פדיון: ' + bal + ' ימים × ' + nis(dv) + ' = ' + nis(out.payout), fr: 'Rachat : ' + N(bal) + ' jours × ' + nis(dv) + ' = ' + nis(out.payout) }));
     out.ok = true;
     return out;
   }
@@ -67,8 +70,8 @@
   function havra(inp) {
     var steps = [], out = { ok: false, steps: steps };
     var s = pd(inp.start), e = pd(inp.end);
-    if (!s || !e) { out.error = 'חסר תאריך'; return out; }
-    if (e < s) { out.error = 'תאריך הסיום קודם לתאריך ההתחלה'; return out; }
+    if (!s || !e) { out.error = T({ he: 'חסר תאריך', fr: 'Date manquante' }); return out; }
+    if (e < s) { out.error = T({ he: 'תאריך הסיום קודם לתאריך ההתחלה', fr: 'La date de fin précède la date de début' }); return out; }
     var e1 = new Date(e.getTime() + 86400000);
     var months = (e1.getUTCFullYear() - s.getUTCFullYear()) * 12 + e1.getUTCMonth() - s.getUTCMonth() - (e1.getUTCDate() < s.getUTCDate() ? 1 : 0);
     var years = Math.round((e1 - s) / 86400000 / 365.25 * 100) / 100;
@@ -78,7 +81,7 @@
     var scope = wh / CONST.WEEK_HOURS;
     out.scope = scope; out.value = val;
     if (months < 12) {
-      steps.push('פחות מ-12 חודשי עבודה אצל אותו מעסיק: עדיין אין זכאות לדמי הבראה. מרגע שמשלימים שנה הם מגיעים רטרואקטיבית.');
+      steps.push(T({ he: 'פחות מ-12 חודשי עבודה אצל אותו מעסיק: עדיין אין זכאות לדמי הבראה. מרגע שמשלימים שנה הם מגיעים רטרואקטיבית.', fr: 'Moins de 12 mois de travail chez le même employeur : pas encore de droit à l’indemnité de convalescence. Dès qu’une année est complète, elle est due rétroactivement.' }));
       out.days = 0; out.total = 0; out.ok = true; out.eligible = false; return out;
     }
     var paid = Math.max(0, Math.floor(+inp.paidYears || 0)), n = Math.ceil(years - 1e-9), tot = 0, rows = [];
@@ -88,12 +91,12 @@
       if (f <= 0) continue;
       var d = r2(havraDays(i) * f);
       rows.push({ year: i, days: d }); tot += d;
-      steps.push('שנת עבודה ' + i + ': ' + havraDays(i) + ' ימים' + (f < 0.999 ? ' × ' + r2(f) + ' (חלק מהשנה)' : '') + ' = ' + d);
+      steps.push(T({ he: 'שנת עבודה ' + i + ': ' + havraDays(i) + ' ימים' + (f < 0.999 ? ' × ' + r2(f) + ' (חלק מהשנה)' : '') + ' = ' + d, fr: 'Année de travail ' + i + ' : ' + havraDays(i) + ' jours' + (f < 0.999 ? ' × ' + N(r2(f)) + ' (part de l’année)' : '') + ' = ' + N(d) }));
     }
     out.ok = true; out.eligible = true; out.rows = rows; out.days = r2(tot);
     out.total = r2(tot * val * scope);
-    steps.push('סה"כ ' + out.days + ' ימים × ' + nis(val) + (scope < 1 ? ' × ' + r2(scope) + ' (היקף משרה)' : '') + ' = ' + nis(out.total));
-    if (n - 6 > paid + 1) steps.push('נלקחו בחשבון שבע שנות העבודה האחרונות בלבד (התיישנות).');
+    steps.push(T({ he: 'סה"כ ' + out.days + ' ימים × ' + nis(val) + (scope < 1 ? ' × ' + r2(scope) + ' (היקף משרה)' : '') + ' = ' + nis(out.total), fr: 'Total : ' + N(out.days) + ' jours × ' + nis(val) + (scope < 1 ? ' × ' + N(r2(scope)) + ' (taux d’emploi)' : '') + ' = ' + nis(out.total) }));
+    if (n - 6 > paid + 1) steps.push(T({ he: 'נלקחו בחשבון שבע שנות העבודה האחרונות בלבד (התיישנות).', fr: 'Seules les sept dernières années de travail sont prises en compte (prescription).' }));
     return out;
   }
 
@@ -124,12 +127,12 @@
     var hoursSpecial = out.h125 + out.h150 + s150 + s175 + s200;
     out.gross = r2(pay);
     out.premium = r2(pay - hoursSpecial * rate);
-    steps.push('סף יומי: ' + (week === 5 ? '8.6 שעות (8:36)' : '8 שעות, ובשישי 7') + '; סף שבועי: ' + CONST.WEEK_HOURS + ' שעות.');
-    steps.push('שעות נוספות ביום חול: ' + r2(t125) + ' ב-125% ו-' + r2(t150) + ' ב-150%.');
-    if (wExtra > 0) steps.push('שעות נוספות שבועיות (מעל ' + CONST.WEEK_HOURS + ' שעות ושלא נספרו כבר ביום): ' + r2(wExtra) + '.');
-    if (s150 + s175 + s200 > 0) steps.push('עבודה בשבת: ' + r2(s150) + ' שעות ב-150%, ' + r2(s175) + ' ב-175%, ' + r2(s200) + ' ב-200%.');
+    steps.push(T({ he: 'סף יומי: ' + (week === 5 ? '8.6 שעות (8:36)' : '8 שעות, ובשישי 7') + '; סף שבועי: ' + CONST.WEEK_HOURS + ' שעות.', fr: 'Seuil journalier : ' + (week === 5 ? '8,6 heures (8 h 36)' : '8 heures, et 7 le vendredi') + ' ; seuil hebdomadaire : ' + CONST.WEEK_HOURS + ' heures.' }));
+    steps.push(T({ he: 'שעות נוספות ביום חול: ' + r2(t125) + ' ב-125% ו-' + r2(t150) + ' ב-150%.', fr: 'Heures supplémentaires en semaine : ' + N(r2(t125)) + ' à 125 % et ' + N(r2(t150)) + ' à 150 %.' }));
+    if (wExtra > 0) steps.push(T({ he: 'שעות נוספות שבועיות (מעל ' + CONST.WEEK_HOURS + ' שעות ושלא נספרו כבר ביום): ' + r2(wExtra) + '.', fr: 'Heures supplémentaires hebdomadaires (au-delà de ' + CONST.WEEK_HOURS + ' heures et non déjà comptées à la journée) : ' + N(r2(wExtra)) + '.' }));
+    if (s150 + s175 + s200 > 0) steps.push(T({ he: 'עבודה בשבת: ' + r2(s150) + ' שעות ב-150%, ' + r2(s175) + ' ב-175%, ' + r2(s200) + ' ב-200%.', fr: 'Travail de Chabbat : ' + N(r2(s150)) + ' heures à 150 %, ' + N(r2(s175)) + ' à 175 %, ' + N(r2(s200)) + ' à 200 %.' }));
     out.ok = rate > 0;
-    if (!(rate > 0)) out.error = 'חסר שכר לשעה';
+    if (!(rate > 0)) out.error = T({ he: 'חסר שכר לשעה', fr: 'Salaire horaire manquant' });
     return out;
   }
 
@@ -143,9 +146,9 @@
   function val(id) { var e = $(id); return e ? e.value : ''; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function steps(list) { return '<div class="pz-steps"><b>איך חישבנו:</b><ol>' + list.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div>'; }
-  var HINT = '<p class="pz-hint">הערכה כללית ואינה ייעוץ משפטי. חוזה אישי או הסכם קיבוצי עשויים לשנות את התוצאה.</p>';
-  function ga(tool) { if (window.gtag) try { gtag('event', 'calc_result', { tool: tool }); } catch (e) {} }
+  function steps(list) { return T({ he: '<div class="pz-steps"><b>איך חישבנו:</b><ol>', fr: '<div class="pz-steps"><b>Comment nous avons calculé :</b><ol>' }) + list.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div>'; }
+  var HINT = T({ he: '<p class="pz-hint">הערכה כללית ואינה ייעוץ משפטי. חוזה אישי או הסכם קיבוצי עשויים לשנות את התוצאה.</p>', fr: '<p class="pz-hint">Estimation générale, ce n’est pas un conseil juridique. Un contrat individuel ou une convention collective peuvent changer le résultat.</p>' });
+  function ga(tool) { if (window.gtag) try { gtag('event', 'calc_result', { tool: L === 'fr' ? tool + '_fr' : tool }); } catch (e) {} }
   function wire(rootId, runFn, clearIds, todayId, todayTarget) {
     var r = $(rootId); if (!r) return false;
     r.addEventListener('input', runFn); r.addEventListener('change', runFn);
@@ -161,11 +164,11 @@
     var o = $('vc-res');
     var r = vacation({ start: val('vc-start'), end: val('vc-end'), week: val('vc-week'), ext: $('vc-ext').checked,
       used: val('vc-used'), dayValue: val('vc-day'), salary: val('vc-sal') });
-    if (r.error) { o.innerHTML = '<p class="pz-hint">ממלאים תאריך תחילת עבודה ותאריך סיום.</p>'; return; }
-    var h = '<p>יתרת ימי החופשה:</p><div class="pz-big">' + r.balance + ' ימים</div>';
-    h += '<table class="ns-tbl"><tbody><tr><td>נצברו בסך הכול</td><td>' + r.accrued + ' ימים</td></tr><tr><td>נוצלו</td><td>' + r.used + ' ימים</td></tr>';
-    if (r.dayValue > 0) h += '<tr><td>ערך יום</td><td>' + nis(r.dayValue) + '</td></tr>';
-    h += r.payout > 0 ? '<tr class="pz-strong"><td>פדיון חופשה (הערכה)</td><td>' + nis(r.payout) + '</td></tr>' : '<tr><td>פדיון חופשה</td><td>' + (r.dayValue > 0 ? 'אין יתרה לפדיון' : 'מוסיפים שכר חודשי או ערך יום') + '</td></tr>';
+    if (r.error) { o.innerHTML = T({ he: '<p class="pz-hint">ממלאים תאריך תחילת עבודה ותאריך סיום.</p>', fr: '<p class="pz-hint">Indiquez la date d’embauche et la date de fin.</p>' }); return; }
+    var h = T({ he: '<p>יתרת ימי החופשה:</p><div class="pz-big">' + r.balance + ' ימים</div>', fr: '<p>Solde de congés payés :</p><div class="pz-big">' + N(r.balance) + ' jours</div>' });
+    h += T({ he: '<table class="ns-tbl"><tbody><tr><td>נצברו בסך הכול</td><td>' + r.accrued + ' ימים</td></tr><tr><td>נוצלו</td><td>' + r.used + ' ימים</td></tr>', fr: '<table class="ns-tbl"><tbody><tr><td>Acquis au total</td><td>' + N(r.accrued) + ' jours</td></tr><tr><td>Pris</td><td>' + N(r.used) + ' jours</td></tr>' });
+    if (r.dayValue > 0) h += T({ he: '<tr><td>ערך יום</td><td>' + nis(r.dayValue) + '</td></tr>', fr: '<tr><td>Valeur d’un jour</td><td>' + nis(r.dayValue) + '</td></tr>' });
+    h += r.payout > 0 ? T({ he: '<tr class="pz-strong"><td>פדיון חופשה (הערכה)</td><td>' + nis(r.payout) + '</td></tr>', fr: '<tr class="pz-strong"><td>Rachat des congés (estimation)</td><td>' + nis(r.payout) + '</td></tr>' }) : T({ he: '<tr><td>פדיון חופשה</td><td>' + (r.dayValue > 0 ? 'אין יתרה לפדיון' : 'מוסיפים שכר חודשי או ערך יום') + '</td></tr>', fr: '<tr><td>Rachat des congés</td><td>' + (r.dayValue > 0 ? 'Aucun solde à racheter' : 'Ajoutez le salaire mensuel ou la valeur d’un jour') + '</td></tr>' });
     h += '</tbody></table>' + steps(r.steps) + HINT;
     o.innerHTML = h; ga('pdyon_chufsha');
   }, ['vc-start', 'vc-end', 'vc-used', 'vc-day', 'vc-sal'], 'vc-today', 'vc-end');
@@ -174,10 +177,10 @@
   wire('hv', function () {
     var o = $('hv-res');
     var r = havra({ start: val('hv-start'), end: val('hv-end'), weeklyHours: val('hv-hours'), dayValue: val('hv-val'), paidYears: val('hv-paid') });
-    if (r.error) { o.innerHTML = '<p class="pz-hint">ממלאים תאריך תחילת עבודה ותאריך סיום.</p>'; return; }
+    if (r.error) { o.innerHTML = T({ he: '<p class="pz-hint">ממלאים תאריך תחילת עבודה ותאריך סיום.</p>', fr: '<p class="pz-hint">Indiquez la date d’embauche et la date de fin.</p>' }); return; }
     var h;
-    if (!r.eligible) h = '<p>עדיין אין זכאות לדמי הבראה (פחות מ-12 חודשי עבודה).</p>';
-    else h = '<p>דמי ההבראה שמגיעים:</p><div class="pz-big">' + nis(r.total) + '</div><table class="ns-tbl"><tbody><tr><td>ימי הבראה</td><td>' + r.days + '</td></tr><tr><td>ערך יום</td><td>' + nis(r.value) + '</td></tr></tbody></table>';
+    if (!r.eligible) h = T({ he: '<p>עדיין אין זכאות לדמי הבראה (פחות מ-12 חודשי עבודה).</p>', fr: '<p>Pas encore de droit à l’indemnité de convalescence (moins de 12 mois de travail).</p>' });
+    else h = T({ he: '<p>דמי ההבראה שמגיעים:</p><div class="pz-big">' + nis(r.total) + '</div><table class="ns-tbl"><tbody><tr><td>ימי הבראה</td><td>' + r.days + '</td></tr><tr><td>ערך יום</td><td>' + nis(r.value) + '</td></tr></tbody></table>', fr: '<p>Indemnité de convalescence due :</p><div class="pz-big">' + nis(r.total) + '</div><table class="ns-tbl"><tbody><tr><td>Jours de havraa</td><td>' + N(r.days) + '</td></tr><tr><td>Valeur d’un jour</td><td>' + nis(r.value) + '</td></tr></tbody></table>' });
     h += steps(r.steps) + HINT;
     o.innerHTML = h; ga('dmey_havraa');
   }, ['hv-start', 'hv-end', 'hv-hours', 'hv-val', 'hv-paid'], 'hv-today', 'hv-end');
@@ -188,16 +191,16 @@
     for (var i = 0; i < 7; i++) hrs.push(val('ot-d' + i));
     var rate = +val('ot-rate') || (+val('ot-sal') > 0 ? +val('ot-sal') / CONST.MONTH_HOURS : 0);
     var r = overtime({ week: val('ot-week'), hours: hrs, rate: rate });
-    if (r.error) { o.innerHTML = '<p class="pz-hint">ממלאים שעות לכל יום ושכר לשעה (או שכר חודשי).</p>'; return; }
-    var h = '<p>תשלום על שעות הגמול השבוע:</p><div class="pz-big">' + nis(r.gross) + '</div>';
+    if (r.error) { o.innerHTML = T({ he: '<p class="pz-hint">ממלאים שעות לכל יום ושכר לשעה (או שכר חודשי).</p>', fr: '<p class="pz-hint">Saisissez les heures de chaque jour et le salaire horaire (ou le salaire mensuel).</p>' }); return; }
+    var h = T({ he: '<p>תשלום על שעות הגמול השבוע:</p><div class="pz-big">' + nis(r.gross) + '</div>', fr: '<p>Paiement des heures majorées cette semaine :</p><div class="pz-big">' + nis(r.gross) + '</div>' });
     h += '<table class="ns-tbl"><tbody>';
-    if (r.h125) h += '<tr><td>שעות ב-125%</td><td>' + r.h125 + '</td></tr>';
-    if (r.h150) h += '<tr><td>שעות ב-150%</td><td>' + r.h150 + '</td></tr>';
-    if (r.s150) h += '<tr><td>שבת עד סף יומי (150%)</td><td>' + r.s150 + '</td></tr>';
-    if (r.s175) h += '<tr><td>שבת ב-175%</td><td>' + r.s175 + '</td></tr>';
-    if (r.s200) h += '<tr><td>שבת ב-200%</td><td>' + r.s200 + '</td></tr>';
-    h += '<tr class="pz-strong"><td>התוספת מעל שכר רגיל</td><td>' + nis(r.premium) + '</td></tr>';
-    h += '<tr><td>הערכה לחודש (× 4.33 שבועות)</td><td>' + nis(r.gross * 4.33) + '</td></tr></tbody></table>';
+    if (r.h125) h += T({ he: '<tr><td>שעות ב-125%</td><td>' + r.h125 + '</td></tr>', fr: '<tr><td>Heures à 125 %</td><td>' + N(r.h125) + '</td></tr>' });
+    if (r.h150) h += T({ he: '<tr><td>שעות ב-150%</td><td>' + r.h150 + '</td></tr>', fr: '<tr><td>Heures à 150 %</td><td>' + N(r.h150) + '</td></tr>' });
+    if (r.s150) h += T({ he: '<tr><td>שבת עד סף יומי (150%)</td><td>' + r.s150 + '</td></tr>', fr: '<tr><td>Chabbat jusqu’au seuil journalier (150 %)</td><td>' + N(r.s150) + '</td></tr>' });
+    if (r.s175) h += T({ he: '<tr><td>שבת ב-175%</td><td>' + r.s175 + '</td></tr>', fr: '<tr><td>Chabbat à 175 %</td><td>' + N(r.s175) + '</td></tr>' });
+    if (r.s200) h += T({ he: '<tr><td>שבת ב-200%</td><td>' + r.s200 + '</td></tr>', fr: '<tr><td>Chabbat à 200 %</td><td>' + N(r.s200) + '</td></tr>' });
+    h += T({ he: '<tr class="pz-strong"><td>התוספת מעל שכר רגיל</td><td>' + nis(r.premium) + '</td></tr>', fr: '<tr class="pz-strong"><td>Majoration au-delà du salaire normal</td><td>' + nis(r.premium) + '</td></tr>' });
+    h += T({ he: '<tr><td>הערכה לחודש (× 4.33 שבועות)</td><td>' + nis(r.gross * 4.33) + '</td></tr></tbody></table>', fr: '<tr><td>Estimation mensuelle (× 4,33 semaines)</td><td>' + nis(r.gross * 4.33) + '</td></tr></tbody></table>' });
     h += steps(r.steps) + HINT;
     o.innerHTML = h; ga('shaot_nosafot');
   }, ['ot-d0', 'ot-d1', 'ot-d2', 'ot-d3', 'ot-d4', 'ot-d5', 'ot-d6', 'ot-rate', 'ot-sal']);
@@ -205,27 +208,27 @@
   // סיכום זכויות בפיטורין
   wire('zk', function () {
     var o = $('zk-res'), PZ = window.PZ;
-    if (!PZ) { o.innerHTML = '<p class="pz-hint">טוען…</p>'; return; }
+    if (!PZ) { o.innerHTML = T({ he: '<p class="pz-hint">טוען…</p>', fr: '<p class="pz-hint">Chargement…</p>' }); return; }
     var start = val('zk-start'), end = val('zk-end'), sal = +val('zk-sal');
-    if (!start || !end || !(sal > 0)) { o.innerHTML = '<p class="pz-hint">ממלאים תאריכים ושכר חודשי אחרון.</p>'; return; }
+    if (!start || !end || !(sal > 0)) { o.innerHTML = T({ he: '<p class="pz-hint">ממלאים תאריכים ושכר חודשי אחרון.</p>', fr: '<p class="pz-hint">Indiquez les dates et le dernier salaire mensuel.</p>' }); return; }
     var week = +val('zk-week') === 6 ? 6 : 5, rows = [], sum = 0, st = [];
     var p = PZ.calc({ reason: val('zk-reason'), start: start, end: end, payType: 'monthly', salary: sal, sec14: val('zk-sec14') });
     if (p.error) { o.innerHTML = '<p class="pz-hint">' + p.error + '</p>'; return; }
     var sev = p.payable !== undefined ? p.payable : (p.full || 0);
-    rows.push(['פיצויי פיטורין' + (val('zk-sec14') !== 'none' ? ' (אחרי סעיף 14)' : ''), sev]); sum += sev;
+    rows.push([T({ he: 'פיצויי פיטורין' + (val('zk-sec14') !== 'none' ? ' (אחרי סעיף 14)' : ''), fr: 'Indemnités de licenciement' + (val('zk-sec14') !== 'none' ? ' (après l’article 14)' : '') }), sev]); sum += sev;
     var nd = PZ.noticeDays(p.period.months, true), given = +val('zk-given') || 0, miss = Math.max(0, nd - given);
     var np = r2(sal / 30 * miss);
-    rows.push(['הודעה מוקדמת: ' + r1(nd) + ' ימים מגיעים, חסרים ' + r1(miss), np]); sum += np;
+    rows.push([T({ he: 'הודעה מוקדמת: ' + r1(nd) + ' ימים מגיעים, חסרים ' + r1(miss), fr: 'Préavis : ' + N(r1(nd)) + ' jours dus, il manque ' + N(r1(miss)) }), np]); sum += np;
     var v = vacation({ start: start, end: end, week: week, ext: true, used: val('zk-used'), salary: sal });
-    var vp = v.ok ? v.payout : 0; rows.push(['פדיון חופשה (' + (v.ok ? v.balance : 0) + ' ימים)', vp]); sum += vp;
+    var vp = v.ok ? v.payout : 0; rows.push([T({ he: 'פדיון חופשה (' + (v.ok ? v.balance : 0) + ' ימים)', fr: 'Rachat des congés payés (' + N(v.ok ? v.balance : 0) + ' jours)' }), vp]); sum += vp;
     var hv = havra({ start: start, end: end, paidYears: val('zk-paid') });
-    var hp = hv.ok ? hv.total : 0; rows.push(['דמי הבראה (' + (hv.ok ? hv.days : 0) + ' ימים)', hp]); sum += hp;
-    var h = '<p>הערכת סך הזכויות בסיום העבודה:</p><div class="pz-big">' + nis(sum) + '</div><table class="ns-tbl"><tbody>';
+    var hp = hv.ok ? hv.total : 0; rows.push([T({ he: 'דמי הבראה (' + (hv.ok ? hv.days : 0) + ' ימים)', fr: 'Indemnité de convalescence (' + N(hv.ok ? hv.days : 0) + ' jours)' }), hp]); sum += hp;
+    var h = T({ he: '<p>הערכת סך הזכויות בסיום העבודה:</p><div class="pz-big">' + nis(sum) + '</div><table class="ns-tbl"><tbody>', fr: '<p>Estimation du total de vos droits en fin de contrat :</p><div class="pz-big">' + nis(sum) + '</div><table class="ns-tbl"><tbody>' });
     rows.forEach(function (r) { h += '<tr><td>' + r[0] + '</td><td>' + nis(r[1]) + '</td></tr>'; });
     h += '</tbody></table>';
     if (p.steps) st = st.concat(p.steps.slice(0, 4));
     st = st.concat(v.ok ? v.steps.slice(-3) : []);
-    h += steps(st) + '<p class="pz-hint">לא נכללו: שכר על ימי עבודה בחודש האחרון, גמול שעות נוספות, החזר נסיעות וכספי פנסיה שנצברו בקופה. הערכה כללית ואינה ייעוץ משפטי.</p>';
+    h += steps(st) + T({ he: '<p class="pz-hint">לא נכללו: שכר על ימי עבודה בחודש האחרון, גמול שעות נוספות, החזר נסיעות וכספי פנסיה שנצברו בקופה. הערכה כללית ואינה ייעוץ משפטי.</p>', fr: '<p class="pz-hint">Non inclus : le salaire des jours travaillés du dernier mois, les heures supplémentaires, le remboursement des transports et l’épargne retraite accumulée dans la caisse. Estimation générale, ce n’est pas un conseil juridique.</p>' });
     o.innerHTML = h; ga('zchuyot_pitorin');
   }, ['zk-start', 'zk-end', 'zk-sal', 'zk-given', 'zk-used', 'zk-paid'], 'zk-today', 'zk-end');
 
