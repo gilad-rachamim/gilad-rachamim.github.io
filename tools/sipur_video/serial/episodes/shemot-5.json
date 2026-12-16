@@ -27,7 +27,14 @@
      "k": "moshe",
      "x": -250,
      "emotion": "wow",
-     "pose": "raise"
+     "pose": "raise",
+     "barefoot": true
+    },
+    {
+     "k": "sandals",
+     "x": -70,
+     "y": 0,
+     "s": 1.35
     }
    ]
   }
@@ -87,7 +94,8 @@
      "k": "moshe",
      "x": -260,
      "emotion": "wow",
-     "pose": "raise"
+     "pose": "raise",
+     "barefoot": true
     },
     {
      "k": "gedi",
@@ -100,6 +108,12 @@
      "x": 560,
      "y": -470,
      "s": 0.7
+    },
+    {
+     "k": "sandals",
+     "x": -80,
+     "y": 0,
+     "s": 1.35
     }
    ]
   }
@@ -503,7 +517,14 @@
      "x": -380,
      "emotion": "wow",
      "s": 0.95,
-     "look": 0.7
+     "look": 0.7,
+     "barefoot": true
+    },
+    {
+     "k": "sandals",
+     "x": -200,
+     "y": 0,
+     "s": 1.35
     }
    ]
   },
@@ -530,13 +551,20 @@
      "emotion": "wow",
      "pose": "raise",
      "walk": 1,
-     "look": 0.7
+     "look": 0.7,
+     "barefoot": true
     },
     {
      "k": "cat",
      "x": -540,
      "y": 0,
      "s": 0.6
+    },
+    {
+     "k": "sandals",
+     "x": -120,
+     "y": 0,
+     "s": 1.35
     }
    ]
   },
@@ -563,7 +591,14 @@
      "emotion": "pray",
      "pose": "raise",
      "look": 0.7,
-     "s": 1.05
+     "s": 1.05,
+     "barefoot": true
+    },
+    {
+     "k": "sandals",
+     "x": -70,
+     "y": 0,
+     "s": 1.35
     }
    ]
   },
@@ -589,7 +624,14 @@
      "x": -260,
      "emotion": "worry",
      "pose": "down",
-     "s": 1.0
+     "s": 1.0,
+     "barefoot": true
+    },
+    {
+     "k": "sandals",
+     "x": -80,
+     "y": 0,
+     "s": 1.35
     }
    ]
   },
@@ -614,13 +656,20 @@
      "k": "moshe",
      "x": -240,
      "emotion": "wow",
-     "pose": "cheeks"
+     "pose": "cheeks",
+     "barefoot": true
     },
     {
      "k": "mateh",
      "x": -480,
      "y": 0,
      "s": 0.8
+    },
+    {
+     "k": "sandals",
+     "x": -60,
+     "y": 0,
+     "s": 1.35
     }
    ],
    "off": [
@@ -644,13 +693,20 @@
      "emotion": "worry",
      "pose": "raise",
      "talk": 1,
-     "s": 1.05
+     "s": 1.05,
+     "barefoot": true
     },
     {
      "k": "sneh",
      "x": 380,
      "y": 0,
      "s": 0.8
+    },
+    {
+     "k": "sandals",
+     "x": 80,
+     "y": 0,
+     "s": 1.35
     }
    ]
   },
@@ -707,13 +763,20 @@
      "k": "moshe",
      "x": -80,
      "emotion": "worry",
-     "pose": "cheeks"
+     "pose": "cheeks",
+     "barefoot": true
     },
     {
      "k": "sneh",
      "x": 440,
      "y": 0,
      "s": 0.6
+    },
+    {
+     "k": "sandals",
+     "x": 100,
+     "y": 0,
+     "s": 1.35
     }
    ]
   }

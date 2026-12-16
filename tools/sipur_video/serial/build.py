@@ -56,7 +56,7 @@ def apply_patch(spec, n, words, track_v):
     return nw, out
 
 
-NON_PERSON = {'cat', 'q', 'tzon', 'teiva', 'reeds', 'beer', 'sneh', 'bowl', 'mateh', 'gedi', 'arisa', 'kubiyot', 'lapid', 'choshen', 'baby', 'camel', 'wagon', 'foot'}
+NON_PERSON = {'cat', 'q', 'tzon', 'teiva', 'reeds', 'beer', 'sneh', 'bowl', 'mateh', 'gedi', 'arisa', 'kubiyot', 'lapid', 'choshen', 'baby', 'camel', 'wagon', 'foot', 'sandals'}
 
 
 def cast_heights():
@@ -114,7 +114,8 @@ def caption_groups(tokens, words, off, hide=()):
         left = len(ts) - i - 1
         gap = (ts[i + 1]['t0'] - w['t1']) if left else 9
         stop = w['w'][-1] in ',.!?:"' or gap > 0.35
-        if left == 0 or (len(cur) >= 2 and stop and left != 1) or (len(cur) >= 3 and left != 1) or len(cur) >= 4:
+        sent = bool(left) and (w['w'].rstrip('"')[-1:] in ('.', '?', '!') or ts[i + 1]['w'].startswith('"'))  # סוף משפט / פתיחת ציטוט: תמיד כתובית חדשה
+        if sent or left == 0 or (len(cur) >= 2 and stop and left != 1) or (len(cur) >= 3 and left != 1) or len(cur) >= 4:
             groups.append({'t0': cur[0]['t0'], 't1': cur[-1]['t1'] + 0.05, 'words': cur})
             cur = []
     return groups

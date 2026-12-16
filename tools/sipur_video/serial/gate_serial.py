@@ -35,7 +35,7 @@ def run(*a):
 
 def frame_cuts(info):
     H_OF = {m.group(1): float(m.group(2)) for m in re.finditer(r"\n    (\w+):\s*\{ h: ([\d.]+)", open(os.path.join(os.path.dirname(HERE), 'art.js'), encoding='utf-8').read())}
-    NON = {'cat', 'q', 'tzon', 'teiva', 'reeds', 'beer', 'sneh', 'bowl', 'mateh', 'gedi', 'arisa', 'kubiyot', 'lapid', 'choshen', 'baby', 'camel', 'wagon', 'foot'}
+    NON = {'cat', 'q', 'tzon', 'teiva', 'reeds', 'beer', 'sneh', 'bowl', 'mateh', 'gedi', 'arisa', 'kubiyot', 'lapid', 'choshen', 'baby', 'camel', 'wagon', 'foot', 'sandals'}
     W_, H_ = 1920, 1080
     cut = []
     for sg in info['shots']:

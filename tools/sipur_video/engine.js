@@ -124,6 +124,7 @@
     const o = Object.assign({}, it, { x, y, t });
     switch (it.k) {
       case 'baby': return A.baby(c, o);
+      case 'sandals': return A.sandals(c, o);
       case 'teiva': return A.teiva(c, o);
       case 'reeds': return A.reeds(c, o);
       case 'pot': return A.pot(c, o);
@@ -194,12 +195,12 @@
     lines.forEach((l, i) => stroked(c, l, x, y + (i - (lines.length - 1) / 2) * px * 1.12, col, px * 0.2, stroke));
     c.restore(); return lines.length * px * 1.12;
   }
-  const sh = w => w.replace(/([.,?!:"]+)$/, '\u2009\u2009$1').replace(/^(["]+)/, '$1\u2009');
+  const sh = w => w;  /* פיסוק ומירכאות צמודים למילה; ההפרדה מ-ו' נעשית בריווח אותיות (letterSpacing), לא ברווח */
   function caption(c, W, H, t) {
     const cap = D.caps.find(q => t >= q.t0 && t < q.t1); if (!cap) return;
     let px = D.vertical ? 98 : (cap.intro ? 120 : 92); const y = D.vertical ? 1540 : (cap.intro ? 1000 : 1005);
     c.save(); c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
-    const meas = () => { c.font = FONT(px); const sp = px * 0.3, ws = cap.words.map(w => c.measureText(sh(w.w)).width); return { sp, ws, tot: ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1) }; };
+    const meas = () => { c.font = FONT(px); c.letterSpacing = Math.round(px * 0.05) + 'px'; const sp = px * 0.3, ws = cap.words.map(w => c.measureText(sh(w.w)).width); return { sp, ws, tot: ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1) }; };
     let m = meas(); while (m.tot > W * 0.9 && px > 40) { px -= 4; m = meas(); }
     let x = W / 2 + m.tot / 2;
     const pop = 1 + 0.07 * (1 - clamp((t - cap.t0) / 0.14, 0, 1));
@@ -241,10 +242,10 @@
     const r = A.rnd(9); for (let i = 0; i < 40; i++) { c.save(); c.globalAlpha = 0.35 + 0.35 * Math.sin(t * 3 + i); A.star5(c, r() * W, r() * H, 8 + r() * 16, '#ffffff'); c.restore(); }
     scene(c, W, H, Object.assign({}, o.shot, { nobg: true, dy: 40, cam: [0, 0.75, 0, 0.78] }), t / o.t1, t, 0);
     const pop = 1 + 0.1 * (1 - ease(clamp(t / 0.35, 0, 1)));
-    if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 205, V ? 130 : 140, W * 0.94, '#ffffff', '#5b1fb0');
-    const qy = V ? 560 : 345;
+    if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 215, V ? 130 : 130, W * 0.94, '#ffffff', '#5b1fb0');
+    const qy = V ? 560 : 350;
     c.save(); c.translate(W / 2, qy); c.scale(pop, pop);
-    line1(c, o.q, 0, 0, V ? 150 : 180, W * 0.82, '#ffe600', '#5b1fb0'); c.restore();
+    line1(c, o.q, 0, 0, V ? 150 : 170, W * 0.82, '#ffe600', '#5b1fb0'); c.restore();
   }
   function endCard(c, W, H, t) {
     const o = D.end, V = D.vertical, u = t - o.t0;
@@ -277,7 +278,7 @@
 
   /* כתובת צרובה: הסרטון מסתובב בווטסאפ בלי הדף, וכך חוזרים אלינו */
   function mark(c, W) {
-    const V = D.vertical, px = V ? 56 : 100;
+    const V = D.vertical, px = V ? 56 : 92;
     c.save(); c.direction = 'ltr'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = FONT(px, 800);
     const w = c.measureText(D.mark).width, x = V ? 28 : W - w - 68, y = V ? 96 : 64;
     c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(x, y - px * 0.8, w + 40, px * 1.6, px * 0.8); c.fill();
@@ -293,7 +294,7 @@
     else if (key === 'end') endCard(c, W, H, t);
     else {
       const s = D.shots[key]; scene(c, W, H, s, (t - s.t0) / (s.t1 - s.t0), t, mouth);
-      if (s.banner) { const V = D.vertical; { const bx = V ? W / 2 : W * 0.4, by = V ? 240 : 78, px = V ? 100 : 84; c.save(); c.font = FONT(px); const bw = Math.min(W * 0.62, c.measureText(s.banner).width + 90); c.fillStyle = 'rgba(91,31,176,.94)'; c.beginPath(); c.roundRect(bx - bw / 2, by - px * 0.75, bw, px * 1.5, px * 0.75); c.fill(); c.restore(); line1(c, s.banner, bx, by, px, bw - 70, '#ffffff', '#d6246e'); } }
+      if (s.banner) { const V = D.vertical; { const bx = V ? W / 2 : W * 0.36, by = V ? 240 : 212, px = V ? 100 : 84; c.save(); c.font = FONT(px); const bw = Math.min(W * 0.56, c.measureText(s.banner).width + 90); c.fillStyle = 'rgba(91,31,176,.94)'; c.beginPath(); c.roundRect(bx - bw / 2, by - px * 0.75, bw, px * 1.5, px * 0.75); c.fill(); c.restore(); line1(c, s.banner, bx, by, px, bw - 70, '#ffffff', '#d6246e'); } }
     }
   }
 
@@ -317,7 +318,7 @@
     const W = cv.width, c = cx; let worst = 0;
     c.save(); c.direction = 'rtl';
     D.caps.forEach(cap => { let px = D.vertical ? 98 : (cap.intro ? 120 : 92); const meas = () => { c.font = FONT(px); return cap.words.reduce((a, w) => a + c.measureText(sh(w.w)).width, 0) + px * 0.3 * (cap.words.length - 1); };
-      let m = meas(); while (m > W * 0.9 && px > 40) { px -= 4; m = meas(); } worst = Math.max(worst, (m + 28) / W); });
+      c.letterSpacing = Math.round(px * 0.05) + 'px'; let m = meas(); while (m > W * 0.9 && px > 40) { px -= 4; m = meas(); } worst = Math.max(worst, (m + 28) / W); });
     c.restore(); return worst;
   };
   window.jpg = n => { window.draw(n); return cv.toDataURL('image/jpeg', 0.92).slice(23); };
@@ -336,7 +337,7 @@
     const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const tc = tmp.getContext('2d');
     const acts = (th.shot.a || []).filter(a => a.k !== 'q'); const xs = acts.map(a => a.x || 0);
     const mean = xs.reduce((a, b) => a + b, 0) / (xs.length || 1), dev = Math.max(...xs.map(x => Math.abs(x - mean)), 1);
-    const zt = Math.max(0.7, Math.min(1.15, 300 / (dev + 190)));
+    const zt = Math.max(0.7, Math.min(1.15, 300 / (dev + 240)));
     const sh = Object.assign({}, th.shot, { a: acts, dy: -20, cam: [mean + (640 - 350) / zt, zt, mean + (640 - 350) / zt, zt] });
     c.save(); c.filter = 'saturate(1.4) contrast(1.06)'; scene(tc, W, H, sh, 1, 1.3, 0); c.drawImage(tmp, 0, 0); c.restore();
     c.fillStyle = '#3a1768'; c.fillRect(700, 0, 580, H);

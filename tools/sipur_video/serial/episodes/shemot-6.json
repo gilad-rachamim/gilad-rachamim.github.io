@@ -4,7 +4,7 @@
  "title": "שמחה בלב",
  "cold_open": {
   "dur": 3.0,
-  "q": "מה יאמר משה לפרעה?",
+  "q": "למה אהרן שמח בליבו?",
   "tag": "פרשת שמות · פרק 6",
   "shot": {
    "at": "",
@@ -27,7 +27,8 @@
      "k": "aharon",
      "x": 120,
      "emotion": "joy",
-     "pose": "open"
+     "pose": "open",
+     "choshen": true
     }
    ]
   }
@@ -36,7 +37,7 @@
  "table_question": "על איזו שמחה של אח, אחות או חבר, גם אתם יכולים לשמוח?",
  "recap": "אתמול משה ביקש שישלחו מישהו אחר, ויואב התפלא.",
  "driving_question": {
-  "text": "מה יאמר משה לפרעה?",
+  "text": "למה אהרן שמח בליבו?",
   "asked_at": "ועוד לפניהם",
   "answer_episode": 7,
   "asked_in": "cold_open"
@@ -87,19 +88,8 @@
      "k": "aharon",
      "x": 220,
      "emotion": "joy",
-     "pose": "open"
-    },
-    {
-     "k": "choshen",
-     "x": 20,
-     "y": -120,
-     "s": 0.8
-    },
-    {
-     "k": "q",
-     "x": 560,
-     "y": -430,
-     "s": 0.7
+     "pose": "open",
+     "choshen": true
     }
    ]
   }
@@ -164,7 +154,8 @@
      "x": 120,
      "emotion": "warm",
      "pose": "open",
-     "talk": 1
+     "talk": 1,
+     "choshen": true
     },
     {
      "k": "tzon",
@@ -199,7 +190,8 @@
      "k": "aharon",
      "x": 200,
      "emotion": "warm",
-     "pose": "hold"
+     "pose": "hold",
+     "choshen": true
     },
     {
      "k": "cat",
@@ -230,7 +222,8 @@
      "k": "aharon",
      "x": 220,
      "emotion": "worry",
-     "look": -0.5
+     "look": -0.5,
+     "choshen": true
     }
    ]
   },
@@ -278,7 +271,8 @@
      "from": 700,
      "emotion": "joy",
      "walk": 1,
-     "pose": "raise"
+     "pose": "raise",
+     "choshen": true
     },
     {
      "k": "moshe",
@@ -307,7 +301,8 @@
      "emotion": "joy",
      "pose": "hold",
      "s": 1.0,
-     "talk": 1
+     "talk": 1,
+     "choshen": true
     }
    ]
   },
@@ -327,13 +322,8 @@
      "x": -120,
      "emotion": "joy",
      "pose": "open",
-     "s": 1.05
-    },
-    {
-     "k": "choshen",
-     "x": 20,
-     "y": -90,
-     "s": 0.85
+     "s": 1.05,
+     "choshen": true
     }
    ]
   },
@@ -362,7 +352,8 @@
      "emotion": "joy",
      "pose": "open",
      "face": -1,
-     "s": 1.0
+     "s": 1.0,
+     "choshen": true
     },
     {
      "k": "cat",
@@ -393,7 +384,8 @@
      "k": "aharon",
      "x": 120,
      "emotion": "warm",
-     "walk": 1
+     "walk": 1,
+     "choshen": true
     },
     {
      "k": "memune",
@@ -420,7 +412,8 @@
      "x": -260,
      "emotion": "warm",
      "pose": "gesture",
-     "talk": 1
+     "talk": 1,
+     "choshen": true
     },
     {
      "k": "memune",
@@ -468,7 +461,8 @@
     {
      "k": "aharon",
      "x": 380,
-     "emotion": "joy"
+     "emotion": "joy",
+     "choshen": true
     }
    ]
   },
@@ -493,7 +487,8 @@
      "k": "aharon",
      "x": 130,
      "emotion": "warm",
-     "walk": 1
+     "walk": 1,
+     "choshen": true
     }
    ]
   },
