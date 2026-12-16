@@ -1,16 +1,17 @@
+var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
 // מחשבון סיבוכיות: לכל O(...) – כמה פעולות וכמה זמן עבור n, ועד איזה n עוד נכנסים במגבלת זמן.
 (function () {
   var T = window.TICHNUT, KEY = 'tichnut_sibuchiyut', $ = function (id) { return document.getElementById(id); };
   var C = [
-    ['O(1)', function () { return 1; }, 'גישה למערך לפי אינדקס, חיפוש ב-hash'],
-    ['O(log n)', function (n) { return Math.log2(Math.max(n, 1)); }, 'חיפוש בינארי, פעולה בעץ מאוזן'],
-    ['O(√n)', function (n) { return Math.sqrt(n); }, 'בדיקת ראשוניות נאיבית'],
-    ['O(n)', function (n) { return n; }, 'מעבר אחד על המערך'],
-    ['O(n log n)', function (n) { return n * Math.log2(Math.max(n, 2)); }, 'מיון טוב (merge, heap, quick בממוצע)'],
-    ['O(n²)', function (n) { return n * n; }, 'שתי לולאות מקוננות, bubble sort'],
-    ['O(n³)', function (n) { return n * n * n; }, 'כפל מטריצות נאיבי, Floyd–Warshall'],
-    ['O(2ⁿ)', function (n) { return Math.pow(2, n); }, 'כל תת-הקבוצות'],
-    ['O(n!)', function (n) { var r = 1; for (var i = 2; i <= n && r < 1e300; i++) r *= i; return r; }, 'כל הסידורים (פרמוטציות)']
+    ['O(1)', function () { return 1; }, L10N({ he: 'גישה למערך לפי אינדקס, חיפוש ב-hash', fr: 'Accès à un tableau par indice, recherche dans une table de hachage' })],
+    ['O(log n)', function (n) { return Math.log2(Math.max(n, 1)); }, L10N({ he: 'חיפוש בינארי, פעולה בעץ מאוזן', fr: 'Recherche dichotomique, opération dans un arbre équilibré' })],
+    ['O(√n)', function (n) { return Math.sqrt(n); }, L10N({ he: 'בדיקת ראשוניות נאיבית', fr: 'Test de primalité naïf' })],
+    ['O(n)', function (n) { return n; }, L10N({ he: 'מעבר אחד על המערך', fr: 'Un seul parcours du tableau' })],
+    ['O(n log n)', function (n) { return n * Math.log2(Math.max(n, 2)); }, L10N({ he: 'מיון טוב (merge, heap, quick בממוצע)', fr: 'Bon tri (fusion, tas, rapide en moyenne)' })],
+    ['O(n²)', function (n) { return n * n; }, L10N({ he: 'שתי לולאות מקוננות, bubble sort', fr: 'Deux boucles imbriquées, tri à bulles' })],
+    ['O(n³)', function (n) { return n * n * n; }, L10N({ he: 'כפל מטריצות נאיבי, Floyd–Warshall', fr: 'Produit matriciel naïf, Floyd–Warshall' })],
+    ['O(2ⁿ)', function (n) { return Math.pow(2, n); }, L10N({ he: 'כל תת-הקבוצות', fr: 'Tous les sous-ensembles' })],
+    ['O(n!)', function (n) { var r = 1; for (var i = 2; i <= n && r < 1e300; i++) r *= i; return r; }, L10N({ he: 'כל הסידורים (פרמוטציות)', fr: 'Tous les arrangements (permutations)' })]
   ];
   var st = T.load(KEY, { n: 100000, ops: 1e8, lim: 1 });
   function fmt(x) {
@@ -19,15 +20,15 @@
     var e = Math.floor(Math.log10(x)); return e < 7 ? Math.round(x).toLocaleString('en') : (x / Math.pow(10, e)).toFixed(1) + '×10^' + e;
   }
   function dur(s) {
-    if (!isFinite(s) || s > 1e15 * 3.15e7) return 'יותר מגיל היקום';
-    if (s < 1e-6) return 'פחות ממיקרו-שנייה';
-    if (s < 1e-3) return Math.round(s * 1e6) + ' מיקרו-שניות';
-    if (s < 1) return Math.round(s * 1000) + ' מילי-שניות';
-    if (s < 60) return s.toFixed(1) + ' שניות';
-    if (s < 3600) return Math.round(s / 60) + ' דקות';
-    if (s < 86400) return Math.round(s / 3600) + ' שעות';
-    if (s < 3.15e7) return Math.round(s / 86400) + ' ימים';
-    return fmt(s / 3.15e7) + ' שנים';
+    if (!isFinite(s) || s > 1e15 * 3.15e7) return L10N({ he: 'יותר מגיל היקום', fr: 'Plus que l’âge de l’univers' });
+    if (s < 1e-6) return L10N({ he: 'פחות ממיקרו-שנייה', fr: 'Moins d’une microseconde' });
+    if (s < 1e-3) return Math.round(s * 1e6) + L10N({ he: ' מיקרו-שניות', fr: ' microsecondes' });
+    if (s < 1) return Math.round(s * 1000) + L10N({ he: ' מילי-שניות', fr: ' millisecondes' });
+    if (s < 60) return s.toFixed(1) + L10N({ he: ' שניות', fr: ' secondes' });
+    if (s < 3600) return Math.round(s / 60) + L10N({ he: ' דקות', fr: ' minutes' });
+    if (s < 86400) return Math.round(s / 3600) + L10N({ he: ' שעות', fr: ' heures' });
+    if (s < 3.15e7) return Math.round(s / 86400) + L10N({ he: ' ימים', fr: ' jours' });
+    return fmt(s / 3.15e7) + L10N({ he: ' שנים', fr: ' ans' });
   }
   function maxN(f) { // חיפוש בינארי על n: הכי גדול שעוד עומד במגבלה
     var budget = st.ops * st.lim; if (f(1) > budget) return 0;
