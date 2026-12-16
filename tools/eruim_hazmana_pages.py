@@ -8,8 +8,7 @@ import html, json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "pages" / "kelim" / "eruim" / "hazmana"
 BASE = "/kelim/eruim/hazmana/"
-VENDOR = ('<script src="/assets/vendor/jspdf/jspdf-2.5.1.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>'
-          '<script src="/assets/vendor/qrcodejs/qrcode-1.0.0.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>')
+VENDOR = ('<script src="/assets/vendor/qrcodejs/qrcode-1.0.0.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>')
 FREE = "בחינם, בלי הרשמה, בלי פרסומות. נבנה כדי לעזור."
 
 # סדר הדפים = סדר הכרטיסים בדף המרכזי

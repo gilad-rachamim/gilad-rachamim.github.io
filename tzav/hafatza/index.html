@@ -23,7 +23,8 @@ a{color:#ffe14d}
 <h2>הודעות לקבוצות</h2>
 <div id="msgs"></div>
 <h2>סרטון ולוגו</h2>
-<p><a class="btn" href="/assets/tzav-video.mp4?v=2" download="tzav.mp4">להוריד את הסרטון (עם קול)</a></p>
+<p><a class="btn" href="/assets/tzav-video.mp4?v=7" download="tzav.mp4">להוריד את הסרטון (עם קול)</a></p>
+<p>הסרטון לא צויר ביד במיוחד: כמו כל צו השעה, הוא נוצר בכלים של <a href="/kelim/">מיזם הכלים</a>. אפשר <a href="/esek/animatzia/">ליצור אנימציה בחינם</a> גם לעסק או לקבוצה שלכם.</p>
 <p><a class="btn" href="/assets/tzav-logo.jpg" download="tzav-logo.jpg">להוריד את הלוגו</a></p>
 <h2>סטטוס</h2>
 <p>לוחצים "לסטטוס", בוחרים ווטסאפ ואז "הסטטוס שלי".</p>
@@ -37,13 +38,14 @@ a{color:#ffe14d}
 <script>
 (function(){
 var r=new URLSearchParams(location.search).get('ref')||'';
-var LINK='https://hakelim.com/tzav/'+(/^[0-9a-f]{10}$/.test(r)?'?ref='+r:'');
+var LINK='https://hakelim.com/tzav/?utm_source=whatsapp&utm_medium=share&utm_campaign=tzav-video'+(/^[0-9a-f]{10}$/.test(r)?'&ref='+r:'');
 document.getElementById('board').href=LINK.replace('https://hakelim.com','');
 function wa(t){return 'https://wa.me/?text='+encodeURIComponent(t+'\n'+LINK)}
 function used(k){if(window.gtag)gtag('event','tzav_share',{kind:k})}
 var MSG=[
 ['קצרה','צו השעה! לומדים עד שתיפול\nלוקחים חלק קטן, לומדים, מסמנים.\nיחד משלימים ספרים שלמים כל שבוע.\nבחינם, בלי הרשמה.\nאיזה חלק אתה לוקח?'],
 ['רגילה','חמש דקות שלך משלימות ספר שלם\n"צו השעה! לומדים עד שתיפול":\nבוחרים חלק קטן: תנ״ך, משנה, דף גמרא, הלכה או רמב״ם.\nלומדים, מסמנים "למדתי", והחלק נרשם.\nכל אחד בקצב שלו, ויחד מסיימים ספרים.\nבחינם, בלי הרשמה.'],
+['לקבוצת הפעילים (עם הסרטון)','צו השעה! הסרטון החדש כאן 🎬\nשולחים אותו לסטטוס ולקבוצות, ובכל הודעה שמים את הקישור.\nכל מי שמצטרף דרככם נספר לכם.\nלומדים עד שתיפול.'],
 ['לקראת שבת','כמה נשאר לסיים לפני שבת?\nבלוח רואים אילו חלקים עוד פנויים השבוע.\nמי שיכול לוקח חלק קטן, לומד ומסמן.\nגם פרק אחד מקרב אותנו לסיום.\nבחינם, בלי הרשמה.']];
 var box=document.getElementById('msgs');
 MSG.forEach(function(m){var d=document.createElement('div');d.className='card';var p=document.createElement('p');p.textContent=m[1];var a=document.createElement('a');a.className='btn';a.href=wa(m[1]);a.target='_blank';a.rel='noopener';a.textContent='לשלוח בווטסאפ ('+m[0]+')';a.onclick=function(){used('msg')};d.appendChild(p);d.appendChild(a);box.appendChild(d)});

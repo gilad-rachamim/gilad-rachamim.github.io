@@ -185,6 +185,7 @@ for n in range(9, 30):
 V += [
     (None, "kurs-rezef", "kurs", [KURS, "/kelim/claude/kod-lamatchilim/"], []),
     ("_lmmMAtWArI", "short-matana-claude", "kurs", ["/kelim/claude/", "/matana/claude/"], ch((0, "בקשות מוכנות ל-Claude"), (9, "מעתיקים ומדביקים"))),
+    ("cU8ZtTdiico", "hamlatzot", "computer", ["/kelim/hamlatzot/"], []),
 ]
 
 

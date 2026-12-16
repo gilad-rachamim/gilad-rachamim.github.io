@@ -1,6 +1,6 @@
 /* עוזר צף "עזרה במציאת כלי": כפתור קטן, בועה אחת בביקור, ושיחה קצרה מול /ask. הטקסט נשלח רק בלחיצה על "מצאו לי". */
 (function () {
-  var NEW = [["/limudim/chaluka/","חלוקת משניות לעילוי נשמה ולימוד משותף בק"],["/kodesh/seder-tu-bishvat/","סדר ט\"ו בשבט להדפסה"],["/kesef/sefer-kesef/","ספר על כסף לזוגות צעירים"],["/kelim/shir/tavim/","המרת שיר לתווים"],["/kelim/shir/pituach-kol/","פיתוח קול אונליין"],["/kelim/shir/metronom/","מטרונום"],["/kelim/shir/menad-kol/","בדיקת מנעד קולי"],["/kelim/shir/kivun-gitara/","כיוון גיטרה"],["/kelim/shir/chimum-kol/","חימום קולי לפני שירה"],["/kelim/rechev/hatzaat-mechir/","הצעת מחיר לביטוח רכב"],["/kelim/rechev/haskara-bechul/","השכרת רכב בחו\"ל"],["/kelim/rechev/haavarat-baalut/","העברת בעלות על רכב"]], SF = ["/kodesh/azkara/","/kodesh/tahara/shiva-nekiyim/","/nefesh/","/nefesh/hayom/","/nefesh/hetkef-charada/","/nefesh/koach/","/nefesh/michtav/","/nefesh/mishpacha/","/nefesh/neshima/","/nefesh/raash-lavan/","/nefesh/rega/","/nefesh/tmicha/","/nefesh/yoman/"];
+  var NEW = [["/kelim/shir/metronom/","מטרונום"],["/kelim/shir/kivun-gitara/","כיוון גיטרה"],["/kelim/kesharim/sidur/","סידור אנשי קשר"],["/kodesh/tehilim-yomi/","תהילים יומי"],["/kelim/chanut/sefer-kesef-lezugot/","ספר על כסף לזוגות צעירים"],["/kelim/chanut/kli-mamutag-lesek/","תפריט דיגיטלי לעסק"],["/kelim/chanut/hasuper-al-shebach/","ספר מוטיבציה ודחיינות"],["/kelim/chanut/gibush/","הכנה מנטלית לגיבוש"],["/kelim/chanut/gibush-livui/","ליווי אישי לגיבוש"],["/kelim/chanut/esek-digitali/","עסק דיגיטלי בלי אתר מלא"],["/kelim/chanut/ereches-kelim-lesek/","ערכת כלים לעסק"],["/esek/tmunat-profil/","תמונת פרופיל לוואטסאפ"]], SF = ["/kodesh/azkara/","/kodesh/tahara/shiva-nekiyim/","/nefesh/","/nefesh/hayom/","/nefesh/hetkef-charada/","/nefesh/koach/","/nefesh/michtav/","/nefesh/mishpacha/","/nefesh/neshima/","/nefesh/raash-lavan/","/nefesh/rega/","/nefesh/tmicha/","/nefesh/yoman/"];
   var ASK = 'https://kelim-ask.gilad4049.workers.dev/ask', p = location.pathname, d = document;
   if (!d.body || d.documentElement.classList.contains('in-app') || SF.indexOf(p) > -1 || /^\/(nefesh|go|k|s|horim|mohel)\/|azkara|avel|shiva|levaya|kadish|rega|tmicha|nefesh/.test(p)) return;
   var OFF = 'hk-hbub-ts', now = Date.now();
@@ -22,7 +22,7 @@
   function showBub() {
     if (bubShown || panel || window.__hkSlot) return; bubShown = true;
     try { if (sessionStorage.getItem('hk-hbub') || now - (+localStorage.getItem(OFF) || 0) < 30 * 864e5) return; sessionStorage.setItem('hk-hbub', '1'); localStorage.setItem(OFF, String(now)); } catch (e) {}
-    bub = d.createElement('div'); bub.className = 'hk-hq'; bub.setAttribute('role', 'status');
+    bub = d.createElement('button'); bub.type = 'button'; bub.className = 'hk-hq'; bub.style.font = 'inherit'; bub.style.cursor = 'pointer'; bub.onclick = function () { open(); };
     bub.textContent = 'מחפשים משהו? תארו במילים שלכם ואמצא כלי';
     var h = btn.style.bottom; bub.style.bottom = (parseInt(h, 10) + 62) + 'px'; d.body.appendChild(bub);
     setTimeout(closeBub, 12000);

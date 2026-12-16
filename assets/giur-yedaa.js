@@ -81,6 +81,8 @@
       w: function (t, o) { return 'שלום, אני מתרגל ידע ביהדות. תרגלתי ' + t + ' שאלות, ו-' + o + ' מהן נכון בפעם הראשונה. '; } },
     en: { c: function (t, o) { return 'You practiced ' + t + ' questions, ' + o + ' of them right the first time. Any pace is fine.'; }, ok: 'Correct, well done! ', no: 'Almost, and that is completely fine. ', all: 'All',
       w: function (t, o) { return 'Hello, I am practicing Jewish knowledge. I practiced ' + t + ' questions, ' + o + ' of them right the first time. '; } },
+    fr: { c: function (t, o) { return 'Questions faites : ' + t + ', dont ' + o + ' réussies du premier coup. Tous les rythmes sont bons.'; }, ok: 'Exact, bravo ! ', no: 'Presque, et c’est tout à fait normal. ', all: 'Tout',
+      w: function (t, o) { return 'Bonjour, je m’entraîne sur le judaïsme. Questions faites : ' + t + ', dont ' + o + ' réussies du premier coup. '; } },
     ru: { c: function (t, o) { return 'Вы ответили на ' + t + ' вопросов, из них ' + o + ' верно с первого раза. Любой темп – это нормально.'; }, ok: 'Верно, молодец! ', no: 'Почти, и это совершенно нормально. ', all: 'Все',
       w: function (t, o) { return 'Здравствуйте, я тренирую знания по иудаизму. Я ответил на ' + t + ' вопросов, из них ' + o + ' верно с первого раза. '; } } });
   var KEY = G.lk('yedaa');

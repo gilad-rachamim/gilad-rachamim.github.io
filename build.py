@@ -13,6 +13,13 @@ import html as html_lib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "tools"))
 import i18n
 
+# --lang <he|en|fr|ru>: בונה רק את הדפים של שפה אחת (לגלי תרגום, בדיקה מקומית מהירה). בלי הדגל: בנייה מלאה.
+# עם הדגל לא נכתבים הקבצים המשותפים (sitemap, sw.js, catalog...): הם נבנים רק בבנייה מלאה, ב-CI אחרי מיזוג.
+import argparse
+_ap = argparse.ArgumentParser(add_help=False)
+_ap.add_argument("--lang", choices=("he",) + tuple(i18n.FOREIGN), default=os.environ.get("HK_LANG") or None)
+LANG = _ap.parse_known_args()[0].lang
+
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media
 media.write_js()  # לפני שמחשבים ?v= : assets/media-split.js
@@ -525,7 +532,7 @@ def giur_cta(lang, url):
     from urllib.parse import quote
     if "/brit-mila-lager/" in url or "/kodesh/giur/" not in url:
         return ""
-    base = {"he": "/kodesh/giur/", "en": "/kodesh/giur/en/", "ru": "/kodesh/giur/ru/"}[lang]
+    base = "/kodesh/giur/" if lang == "he" else f"/kodesh/giur/{lang}/"
     wa = "https://wa.me/972584049049?text=" + quote(GIUR_WA_TEXT[lang])
     if lang == "he":
         h, pp, b1, b2 = ("צריכים ברית מילה למבוגרים או הטפת דם ברית?",
@@ -889,7 +896,7 @@ def mapa_html():
 # CHESED_PARTNER = כלי עם מכסה שיש בו מסלול שותפות שפותח אותה -> "ללא הגבלה" + שורה על שותפים.
 # CHESED_NO_PATH = כלי עם מכסה בלי מסלול שותפות (עדיין) -> בלי "ללא הגבלה". כשמוסיפים לו קוד שותף ב-Worker: להעביר ל-CHESED_PARTNER.
 # הגנה מספאם (X פעולות ברצף) או משחק יומי היא לא מכסה.
-# תמלול ווידאו-שיעור יצאו מכאן (11.11.2026): בלי הגבלה לכולם, אחרי 60 דקות לחיצה אחת "להמשיך לתמלל".
+# תמלול ווידאו-שיעור יצאו מכאן (11.11.2026): תקרה של 5 שעות ביום נגד ניצול (כתובה בדף, 14.12.2026), אחרי 60 דקות לחיצה אחת "להמשיך לתמלל".
 CHESED_PARTNER = {
     "/kelim/shir/karaoke/": "5 שירים חדשים ביום; שותפות בבוט = ללא הגבלה",
     "/kelim/tochen/chaye/": "2 החייאות ביום; קוד שותף (partner_codes.py) = ללא הגבלה",
@@ -928,7 +935,8 @@ EAGER_POSTERS = {"/kelim/chashiva/kita/horim/", "/kelim/chashiva/kita/more/", "/
 
 
 def news_bar(url_path):
-    bar = NEWSBAR_HTML if url_path in NEWSBAR_PAGES else ""
+    # בדף הבית הפס מוטמע בגוף הדף, אחרי הכלים המובילים (<!--NEWSBAR-->)
+    bar = NEWSBAR_HTML if url_path in NEWSBAR_PAGES and url_path != "/kelim/" else ""
     if url_path in HUB_INLINE:
         bar += "<script>" + (ROOT / "assets" / "discover.js").read_text(encoding="utf-8") + "</script>"
     return bar
@@ -1596,6 +1604,9 @@ def katalog_fill(html):
     if "<!--KATALOG-N-->" in html:
         html = html.replace("<!--KATALOG-N-->", "%d+" % (tool_count() // 10 * 10))
     html = html.replace("<!--KATALOG-TOP-->", "".join('<li><a href="%s">%s</a></li>' % (x["u"], esc(sh(x))) for x in top))
+    html = html.replace("<!--NEWSBAR-->", NEWSBAR_HTML)
+    if "<!--TOP10-->" in html:
+        html = html.replace("<!--TOP10-->", top10_html(tools, sh, esc))
     tp = catalog_topics()
     parts = []
     for t in tp:
@@ -1611,6 +1622,20 @@ def katalog_fill(html):
         parts.append('<details class="kt-d"><summary>%s %s <small>(%d דפים)</small></summary>%s<ul class="kt-list">%s</ul></details>' % (
             t["e"], esc(t["n"]), len(ts), hub, "".join('<li><a href="%s">%s</a></li>' % (x["u"], esc(sh(x))) for x in ts)))
     return html.replace("<!--KATALOG-TOPICS-->", "".join(parts))
+# עשרת הכלים הנפוצים בראש דף הבית, לפי השימוש (src/pop.json); שם קצר וברור לכפתור
+TOP10_NAMES = {"/kelim/tamlul/": "תמלול הקלטות", "/kelim/tochen/hakraa/tekst-ledibur/": "הקראת טקסט", "/kodesh/shabat/": "זמני שבת",
+               "/kelim/kehila/gabai/": "כלים לגבאי", "/kelim/hadpasa/maarechet-shaot/": "מערכת שעות", "/kodesh/tehillim/": "תהילים",
+               "/kelim/eruim/hazmana/": "הזמנה ואישורי הגעה",
+               "/kelim/shir/ulpan/": "אולפן שירה", "/kelim/machshev/chatima/": "חתימה על PDF"}
+def top10_html(tools, sh, esc):
+    # מחולל ההזמנות מוצמד ידנית לראש; אחריו תשעה לפי השימוש
+    pin = "/kelim/eruim/hazmana/"
+    rest = [x for x in sorted(tools, key=lambda x: (-x["p"], x["u"])) if "chanuka" not in x["u"] and x["u"] != pin]
+    # המחולל רשום בקטלוג כדף מרכז (hub) ולא ככלי, ולכן לא נלקח מ-tools
+    pick = [{"u": pin}] + rest[:9]
+    li = "".join('<li><a href="%s" data-mv="top10">%s</a></li>' % (x["u"], esc(TOP10_NAMES.get(x["u"]) or sh(x))) for x in pick)
+    return ('<nav class="k-top10 no-print" id="top10" aria-labelledby="top10-h"><h2 id="top10-h">עשרת הכלים הכי שימושיים</h2>'
+            '<ul>%s</ul><p><a href="/kelim/katalog/" data-mv="top10_all">לכל הכלים בקטלוג ←</a></p></nav>' % li)
 def catalog_topics():
     return [t for t in json.loads((ROOT / "src" / "discover" / "topics.json").read_text(encoding="utf-8"))["topics"] if t.get("show", True)]
 def write_catalog():
@@ -1794,6 +1819,8 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if not m:
         raise SystemExit(f"{path}: חסר בלוק meta")
     meta = json.loads(m.group(1))
+    if LANG and (meta.get("lang") or "he") != LANG:
+        continue
     content = leadforms(raw[m.end():]).replace("{{shipurim_list}}", shipurim_list())
     content = re.sub(r'<nav class="gr-lang[^"]*"[^>]*>.*?</nav>\s*', "", content, flags=re.S)  # המחליף הישן שבתוך הדף: התבנית שמה אחד
     if "{{mapa}}" in content:
@@ -1837,7 +1864,8 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     # כלי עם מכסה (CHESED_PARTNER) לא מקבל "בלי הגבלה"; כלי עם כניסת גוגל לא מקבל "בלי הרשמה". נפש נשאר בטון הרך שלו.
     og_desc = meta["description"]
     if site and meta.get("site") != "nefesh" and not meta.get("noindex") and not meta.get("lang") and not meta.get("no_og_lead"):  # no_og_lead: דף שנכנסים אליו בהזמנה
-        limited = any(url_path.startswith(l) for l in CHESED_PARTNER)
+        # תמלול: תקרה של 5 שעות ביום (14.12.2026), לכן בלי "בלי הגבלה" בשיתוף.
+        limited = url_path.startswith("/kelim/tamlul/") or any(url_path.startswith(l) for l in CHESED_PARTNER)
         login = "gsi/client" in raw or "accounts.google.com" in raw
         free = [w for w, ok in (("בלי הגבלה", not limited), ("בלי הרשמה", not login)) if ok]
         lead = ("בחינם, " + free[0] + " ו" + free[1] if len(free) == 2 else "בחינם ו" + free[0] if free else "בחינם") + ". "
@@ -1942,7 +1970,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         (out.parent / "manifest.webmanifest").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
     if meta.get("sw_src"):  # service worker משלו לאפליקציה של הדף (טווח = תיקיית הדף), למשל התראות הטרמפים
         _sw = (ROOT / meta["sw_src"]).read_text(encoding="utf-8")
-        _sw = _sw.replace("__CACHE__", url_path.strip("/").replace("/", "-") + "-" + datetime.datetime.now().strftime("%Y%m%d%H%M"))
+        _sw = _sw.replace("__CACHE__", url_path.strip("/").replace("/", "-") + "-" + hashlib.md5(_sw.encode("utf-8")).hexdigest()[:10])  # טביעת תוכן, לא שעה: בנייה זהה = קובץ זהה
         (out.parent / "sw.js").write_text(_sw, encoding="utf-8")
     if site and not meta.get("noindex") and not meta.get("no_precache") and not meta.get("watch") and not meta.get("lang") and not re.search(r"/(pratiut|takanon|negishut|tosaf)/$", url_path):
         # רשימת הכלים לתוסף הכרום (kelim/tools.json): כלי חדש באתר מופיע בתוסף בלי לשלוח גרסה לחנות
@@ -1957,6 +1985,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         pages.append((url, meta.get("priority", "0.6"), path))
     print("built", url_path)
 
+if LANG:
+    print(f"--lang {LANG}: נבנו רק דפי השפה; קבצים משותפים לא נכתבו (בנייה מלאה ב-CI)")
+    sys.exit(0)
 # PWA לכל תת-אתר: manifest + service worker בתיקייה של התת-אתר (הטווח שלו = התיקייה).
 SW_SRC = (ROOT / "src" / "sw.js").read_text(encoding="utf-8")
 for key, site in SITES.items():
@@ -1983,7 +2014,7 @@ for key, site in SITES.items():
                              "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff",
                              f"/assets/icon-{site['icon']}-192.png"] + site.get("css", []) + site.get("js", []) + site.get("precache", [])
     pre = [vurl(p) if re.search(r"^/assets/.*\.(js|css)$", p) else p for p in pre]
-    ver = datetime.datetime.now().strftime("%Y%m%d%H%M")
+    ver = hashlib.md5((SW_SRC + json.dumps(pre)).encode("utf-8")).hexdigest()[:10]  # טביעת תוכן (קבצים קבועים עם ?v= + רשימת הדפים), לא שעת הבנייה: בנייה זהה = sw.js זהה
     (d / "sw.js").write_text(SW_SRC.replace("__CACHE__", f"{key}-{ver}").replace("__PRECACHE__", json.dumps(pre)), encoding="utf-8")
     print(f"pwa {key}: {len(site_pages[key])} pages")
 

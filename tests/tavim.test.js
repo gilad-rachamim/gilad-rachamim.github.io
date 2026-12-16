@@ -57,4 +57,19 @@ assert(got.every(function (n) { return Math.abs(n.dev) <= 0.5; }));
 var fast = [0, 0.33, 0.66, 0.99, 1.32, 1.65].map(function (on) { return { on: on, off: on + 0.3, midi: 60 }; });
 assert.strictEqual(S.guessBpm(fast), 182);
 assert.strictEqual(S.quantize([{ on: 0, off: 0.2, midi: 60 }, { on: 0.2, off: 0.4, midi: 62 }, { on: 1, off: 1.4, midi: 64 }], 100, 'easy').filter(function (n) { return n.midi != null; }).length, 3);
+// הדוגמה "יונתן הקטן": דו מז'ור, ובכל הרמות אותה מנגינה בלי שינוי צלילים
+var yon = [[67, 4], [64, 4], [64, 8], [65, 4], [62, 4], [62, 8], [60, 4], [62, 4], [64, 4], [65, 4], [67, 4], [67, 4], [67, 8]], at = 0;
+var demo = yon.map(function (n) { var on = at; at += n[1] * 0.15; return { midi: n[0], on: on, off: at - 0.02 }; });
+function pitches(r) { return r.notes.filter(function (n) { return n.midi != null; }).map(function (n) { return n.midi; }); }
+var yonMidi = yon.map(function (n) { return n[0]; });
+['easy', 'mid', 'orig'].forEach(function (lv) {
+  var r = S.arrange(demo, 100, lv);
+  assert.deepStrictEqual(r.key, { tonic: 0, mode: 'maj' }, lv);
+  assert.deepStrictEqual(pitches(r), yonMidi, lv);
+});
+// בכל גובה שירה: מתחיל שומר על המנגינה
+for (var tr = -6; tr < 6; tr++) {
+  var moved = demo.map(function (n) { return { on: n.on, off: n.off, midi: n.midi + tr }; });
+  assert.deepStrictEqual(pitches(S.arrange(moved, 100, 'easy')), yonMidi, 'tr ' + tr);
+}
 console.log('tavim: ok');

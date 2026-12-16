@@ -99,6 +99,8 @@
   }
 
   function frame(x, W, H, t) {
+    var hit = t >= 9.15 && t < 10.6 ? 1 - (t - 9.15) / 1.45 : 0;
+    x.save(); x.translate(Math.sin(t * 90) * hit * W * 0.035, Math.cos(t * 70) * hit * W * 0.025);
     bg(x, W, H, t);
     var p = seg(t, 1.5, 7.5);
     var shake = seg(t, 4, 8.6) * (t < 9.2 ? 1 : 0), crack = seg(t, 6, 8.8), fall = seg(t, 9, 10.2);
@@ -123,8 +125,11 @@
       text(x, 'לומדים עד שתיפול!', W / 2, H * 0.46, W * 0.12, '#ffe14d', W * 0.92);
       x.fillStyle = '#ffe14d'; x.fillRect(W * 0.12, H * 0.53, W * 0.76, H * 0.085);
       text(x, 'קחו חלק עכשיו ⬇', W / 2, H * 0.574, W * 0.085, '#5a0000', W * 0.7, false);
+      text(x, 'hakelim.com/tzav', W / 2, H * 0.68, W * 0.1, '#fff', W * 0.9);
       x.globalAlpha = 1;
     }
+    x.restore();
+    if (t >= 9.15 && t < 9.6) { x.globalAlpha = (9.6 - t) / 0.45; x.fillStyle = '#fff6cf'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
   }
 
   /* תמונה קבועה: לוגו (ריבוע), שיתוף (רוחב) או סטטוס (גבוה) */
@@ -171,12 +176,74 @@
   box.className = 'tz-hero';
   box.setAttribute('aria-label', 'צו השעה: לומדים תורה עד שהממשלה הרעה תיפול');
   box.innerHTML = '<canvas width="720" height="900" role="img" aria-label="אנימציה: המוני לומדים תורה, וכיסא הממשלה רועד, נסדק ונופל"></canvas>' +
-    '<div class="tz-ctl"><button type="button" data-sound>🔊 לצפות עם קול</button><button type="button" data-skip>לדלג אל הלימוד ⬇</button><button type="button" data-again>לצפות שוב ↻</button></div>' +
-    '<p class="tz-made">איור להמחשה · נבנה באהבה ובחינם ב<a href="/kelim/">מיזם הכלים</a></p>';
+    '<p class="tz-tap">👆 לחצו על האנימציה וקחו חלק</p><div class="tz-ctl"><button type="button" data-sound>🔊 לצפות עם קול</button><button type="button" data-skip>לדלג אל הלימוד ⬇</button><button type="button" data-again>לצפות שוב ↻</button></div>' +
+    '<p class="tz-made">איור להמחשה. האנימציה לא צוירה ביד במיוחד: כמו כל צו השעה, היא נוצרה בכלים של <a href="/kelim/">מיזם הכלים</a>. רוצים אחת כזאת? <a href="/esek/animatzia/">ליצור אנימציה בחינם</a></p>';
   var main = document.getElementById('main');
   main.parentNode.insertBefore(box, main);
+  // שלושה דברים מתחת לאנימציה: סרטון לסטטוס, פס יעד וספירה לאחור
+  var extra = document.createElement('div');
+  extra.className = 'tz-extra';
+  extra.innerHTML = '<button type="button" class="tz-status">📲 לשתף את הסרטון לסטטוס</button>' +
+    '<div class="tz-goal"><p data-goal>טוען את המונה…</p><div class="ch-bar"><i style="width:0"></i></div></div>' +
+    '<p class="tz-left" data-left></p>';
+  box.insertBefore(extra, box.querySelector('.tz-made'));
+  var VIDEO = '/assets/tzav-video.mp4?v=7', file = null, loading = null;
+  function load() {
+    if (!loading) loading = fetch(VIDEO).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+      .then(function (b) { file = new File([b], 'tzav.mp4', { type: 'video/mp4' }); }).catch(function () { loading = null; });
+    return loading;
+  }
+  if (navigator.canShare) setTimeout(load, 4000);
+  var sb = extra.querySelector('.tz-status');
+  sb.onclick = function () {
+    if (window.gtag) window.gtag('event', 'tzav_share', { kind: 'video' });
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], text: 'צו השעה! לומדים עד שתיפול: https://hakelim.com/tzav/' }).catch(function () {});
+    } else if (navigator.canShare && !file) {
+      sb.textContent = 'מכין את הסרטון…';
+      load().then(function () { sb.textContent = file ? '📲 מוכן! לחצו שוב לשיתוף' : 'לא נטען, נסו שוב'; });
+    } else {
+      var l = document.createElement('a'); l.href = VIDEO; l.download = 'tzav.mp4'; l.click();
+    }
+  };
+  var left = null;
+  function clock() {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).forEach(function (q) { p[q.type] = q.value; });
+    var dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+    var sec = (7 - dow) * 86400 - (+p.hour) * 3600 - (+p.minute) * 60 - (+p.second);
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    var d = Math.floor(sec / 86400);
+    extra.querySelector('[data-left]').innerHTML = '⏳ עד מוצ״ש: <b>' + (d === 1 ? 'יום ו-' : d ? d + ' ימים ו-' : '') +
+      '<span dir="ltr">' + two(Math.floor(sec % 86400 / 3600)) + ':' + two(Math.floor(sec % 3600 / 60)) + ':' + two(sec % 60) + '</span></b>' +
+      (left === null ? '' : '<br>נשארו ' + left + ' חלקים ליעד');
+  }
+  function goal() {
+    if (document.hidden) return;
+    fetch('https://kelim-chaluka.gilad4049.workers.dev/b/h6rsbwr2').then(function (r) { return r.json(); }).then(function (r) {
+      // נטו: רק חלקים שכרגע במצב "נלקח" או "נלמד" השבוע; חלק שהוחזר חוזר לפנוי ויורד מהספירה (השרת מוחק אותו)
+      var net = r.s.taken || 0;
+      // היעד נקבע פעם אחת בשבוע לפי הנטו שנמדד (25 ומעלה: 100, מתחת: 70); שבוע שלא ברשימה ממשיך ביעד האחרון, בלי להעלות מעצמו
+      var TARGETS = { '2026-12-13': 100 }, wk = Object.keys(TARGETS).sort().filter(function (k) { return k <= r.s.week; }).pop() || '2026-12-13';
+      var target = TARGETS[wk], siyum = Math.floor(net / target), cur = net - siyum * target;
+      left = target - cur;
+      var ORD = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי'], nm = function (i) { return ORD[i - 1] || i; };
+      extra.querySelector('[data-goal]').innerHTML = (siyum ? '🎉 <b>סיום ' + nm(siyum) + ' הושלם! מתחילים סיום ' + nm(siyum + 1) + '</b><br>' : '') +
+        '🎯 נלקחו ונלמדו השבוע <b>' + (siyum ? cur : net) + '</b> מתוך יעד של <b>' + target + '</b> חלקים' + (siyum ? ' בסיום ה' + nm(siyum + 1) : '');
+      extra.querySelector('.ch-bar i').style.width = Math.max(2, Math.round(cur / target * 100)) + '%';
+      clock();
+    }).catch(function () { if (left === null) extra.querySelector('.tz-goal').hidden = true; });
+  }
+  clock(); goal(); setInterval(clock, 1000); setInterval(goal, 60000);
   var c = box.querySelector('canvas'), x = c.getContext('2d'), start = 0, raf = 0;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  c.style.cursor = 'pointer';
+  c.onclick = function () {
+    var el = document.querySelector('[data-act]') && document.getElementById('main');
+    el = document.querySelector('#main .ch-grp, #main .ch-go, #main .ch-item') || el || document.getElementById('main');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
   function tick(now) {
     if (!start) start = now;
     var t = (now - start) / 1000;
@@ -186,7 +253,7 @@
   function play() { cancelAnimationFrame(raf); start = 0; raf = requestAnimationFrame(tick); }
   function go() { if (calm) frame(x, c.width, c.height, LEN); else play(); }
   if (document.fonts && document.fonts.load) document.fonts.load('800 40px Assistant', 'צו').then(go, go); else go();
-  var au = new Audio('/assets/tzav-sound.m4a');
+  var au = new Audio('/assets/tzav-sound.m4a?v=7');
   au.preload = 'none';
   box.querySelector('[data-sound]').onclick = function () { au.currentTime = 0; var p = au.play(); if (p) p.catch(function () {}); play(); };
   box.querySelector('[data-again]').onclick = function () { au.pause(); play(); };

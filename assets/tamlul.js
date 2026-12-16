@@ -1,10 +1,11 @@
 // תמלול מהטלפון (T-1) – הכלים של גילעד רחמים.
 // הקובץ נשלח ל-Worker (gilad-hub), שמעביר לענן (RunPod, מודל עברית של ivrit.ai) ומחזיר טקסט. המפתח לא בדפדפן.
 // קובץ קטן נשלח כמו שהוא; קובץ גדול נחתך בטלפון לחלקים של 2.5 דקות (WAV 16kHz) שרצים במקביל.
-// בלי הגבלה (גילעד 11.11.2026). אחרי 60 דקות בחודש: קופסה עם "להמשיך לתמלל" בלחיצה אחת + ווטסאפ באהבה.
+// תקרה יומית לכל כתובת נאכפת ב-Worker (כתובה בדף, גילעד 14.12.2026). אחרי 60 דקות בחודש: קופסה עם "להמשיך לתמלל" בלחיצה אחת + ווטסאפ באהבה.
 (function () {
   'use strict';
   var API = 'https://gilad-hub.gilad4049.workers.dev/tamlul';
+  var LIMIT_MSG = 'הגעתם לתקרה היומית של הדף: 5 שעות הקלטה ביום. אפשר להמשיך עכשיו <a class="gold" href="https://t.me/GiladTimlulBot" target="_blank" rel="noopener">בבוט בטלגרם</a>: 5 שעות הקלטה ביום, ולשותפים בלי הגבלה יומית אישית. או לנסות שוב מחר.';
   var RAW_MAX = 6.8e6, PIECE = 150, FREE_SEC = 3600;
   var $ = function (id) { return document.getElementById(id); };
   var root = $('tamlul');
@@ -19,7 +20,7 @@
   function save(o) { try { localStorage.setItem('kelim-tamlul', JSON.stringify(o)); } catch (e) {} }
   function showQuota() {
     var o = q();
-    quotaEl.innerHTML = o.free ? 'ללא הגבלה. בהצלחה 💛' : 'תמלול בחינם ובלי הגבלה 💛';
+    quotaEl.innerHTML = o.free ? 'ממשיכים. בהצלחה 💛' : 'תמלול בחינם, עד 5 שעות הקלטה ביום 💛';
   }
   root.addEventListener('click', function (e) {
     if (e.target.closest('[data-unlimited]')) {
@@ -27,7 +28,7 @@
       var o = q(); o.free = true; save(o); showQuota();
       $('tl-limit').hidden = true;
       if (window.kelimEv) window.kelimEv('tamlul_unlimited', {});
-      if (pending) { var pb = pending; pending = null; go(pb[0], pb[1]); }   // ממשיכים מיד את ההקלטה שנעצרה
+      if (pending) { var pb = pending; pending = null; if (pb.many) goMany(pb.many); else go(pb[0], pb[1]); }   // ממשיכים מיד את ההקלטה שנעצרה
     }
   });
   showQuota();
@@ -112,9 +113,9 @@
   fileIn.addEventListener('click', warm);   // גם לחיצה על התווית "לבחור קובץ" מגיעה לכאן
 
   // ---------- שליחה לענן ----------
-  function run(blob, lang, words) {
+  function run(blob, lang, words, sec) {   // sec: אורך קובץ שנשלח כמו שהוא, לחשבון 5 השעות בשרת
     return b64(blob).then(function (data) {
-      return fetch(API + '/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b64: data, lang: lang, words: words || undefined }) });
+      return fetch(API + '/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b64: data, lang: lang, words: words || undefined, sec: sec > 0 && isFinite(sec) ? Math.round(sec) : undefined }) });
     }).then(function (r) {
       if (r.status === 429) throw new Error('limit');
       return r.json();
@@ -137,18 +138,21 @@
 
   function mmss(s) { s = Math.round(s); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); }
   var last = [];
-  function render() {
-    var stamps = $('tl-stamps').checked, paras = [], cur = [], prevEnd = 0;
-    last.forEach(function (s, i) {
+  function parasOf(segs, stamps) {
+    var paras = [], cur = [], prevEnd = 0;
+    segs.forEach(function (s) {
       if (cur.length && (s.start - prevEnd > 2 || cur.length >= 6 || s.spk !== cur[0].spk)) { paras.push(cur); cur = []; }
       cur.push(s); prevEnd = s.end;
     });
     if (cur.length) paras.push(cur);
+    return paras.map(function (p) {
+      return (stamps ? '[' + mmss(p[0].start) + '] ' : '') + (p[0].spk ? 'דובר ' + p[0].spk + ': ' : '') + p.map(function (s) { return s.text; }).join(' ');
+    });
+  }
+  function render() {
     textEl.innerHTML = '';
-    paras.forEach(function (p) {
-      var el = document.createElement('p');
-      el.textContent = (stamps ? '[' + mmss(p[0].start) + '] ' : '') + (p[0].spk ? 'דובר ' + p[0].spk + ': ' : '') + p.map(function (s) { return s.text; }).join(' ');
-      textEl.appendChild(el);
+    parasOf(last, $('tl-stamps').checked).forEach(function (t) {
+      var p = document.createElement('p'); p.textContent = t; textEl.appendChild(p);
     });
   }
   function plain() { return Array.prototype.map.call(textEl.querySelectorAll('p'), function (p) { return p.textContent; }).join('\n\n'); }
@@ -226,7 +230,7 @@
       var small = blob.size <= RAW_MAX && (!isFinite(sec) || sec <= 40 * 60);
       if (spk) spkStart();
       var kept = null;   // הפענוח של קובץ גדול משמש גם לחלוקה לפי דוברים
-      var prep = small ? Promise.resolve([{ off: 0, blob: blob }]) : (say('מכין את ההקלטה (קובץ גדול נחתך לחלקים)…', true), decode(blob).then(function (pcm) {
+      var prep = small ? Promise.resolve([{ off: 0, blob: blob, sec: sec }]) : (say('מכין את ההקלטה (קובץ גדול נחתך לחלקים)…', true), decode(blob).then(function (pcm) {
         if (spk) kept = pcm;
         return pieces(pcm);
       }));
@@ -234,7 +238,7 @@
         var done = 0, all = [];
         say(list.length > 1 ? 'שולח לענן ' + list.length + ' חלקים…' : 'שולח לענן…', true);
         return Promise.all(list.map(function (p) {
-          return run(p.blob, lang, spk).then(function (tok) {
+          return run(p.blob, lang, spk, p.sec).then(function (tok) {
             return poll(tok, function (st) {
               say((st === 'IN_QUEUE' ? 'בתור בענן. בפעם הראשונה ההתחלה יכולה לקחת דקה-שתיים…' : 'מתמלל…') + (list.length > 1 ? ' (' + done + ' מתוך ' + list.length + ' חלקים מוכנים)' : ''), true);
             });
@@ -263,13 +267,135 @@
     }).catch(function (e) {
       var m = String(e && e.message || e);
       spkStop();
-      fail(m === 'limit' ? 'הגעתם למספר הבקשות להיום. אפשר לנסות שוב מחר.'
+      fail(m === 'limit' ? LIMIT_MSG
         : /decode|EncodingError|Unable/i.test(m) ? 'לא הצלחתי לפתוח את הקובץ בטלפון. אפשר לנסות קובץ שמע אחר (mp3, m4a, ogg).'
         : 'משהו השתבש בדרך לענן. אפשר לנסות שוב בעוד רגע. אם זה חוזר, כתבו לי בווטסאפ.');
     });
   }
 
-  fileIn.addEventListener('change', function () { var f = fileIn.files[0]; if (f) go(f, f.name.replace(/\.[^.]+$/, '')); });
+  // ---------- כמה קבצים יחד (14.12.2026): עד 3 מתומללים במקביל, השאר מחכים; לכל קובץ שורה, העתקה ווורד משלו ----------
+  var MANY = 3, multiBox = $('tl-multi'), rows = [], decodeChain = Promise.resolve();
+  function decodeOne(blob) {   // פענוח קובץ גדול אחד בכל פעם, כדי לא לפוצץ את הזיכרון בטלפון
+    var p = decodeChain.then(function () { return decode(blob); });
+    decodeChain = p.catch(function () {});
+    return p;
+  }
+  function textOf(r) { return parasOf(r.segs, $('tl-stamps-m').checked).join('\n\n'); }
+  function footLine() { return 'תומלל בכלי התמלול של הכלים של גילעד רחמים · hakelim.com/kelim/tamlul/'; }
+  function saveDoc(title, paras) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(docx(title, paras, footLine()));
+    a.download = title.replace(/[\/:*?"<>|]/g, '') + ' - תמלול.docx';
+    document.body.appendChild(a); a.click(); a.remove();
+    if (window.kelimEv) window.kelimEv('tamlul_export', { how: 'word' });
+  }
+  function rowSay(r, t, busy) { r.state.innerHTML = (busy ? '<span class="spin" aria-hidden="true"></span> ' : '') + t; }
+  function fileJob(r, lang) {
+    var blob = r.file;
+    r.acts.hidden = true; r.more.hidden = true; r.retry.hidden = true;
+    rowSay(r, 'מכין…', true);
+    if (window.kelimEv) window.kelimEv('tamlul_file', { kb: Math.round(blob.size / 1024), type: blob.type || '', multi: 1 });
+    return duration(blob).then(function (sec) {
+      var need = isFinite(sec) ? sec : blob.size / 16000;
+      var small = blob.size <= RAW_MAX && (!isFinite(sec) || sec <= 40 * 60);
+      var prep = small ? Promise.resolve([{ off: 0, blob: blob, sec: sec }]) : decodeOne(blob).then(pieces);
+      return prep.then(function (list) {
+        var done = 0, all = [];
+        rowSay(r, 'שולח לענן…', true);
+        return Promise.all(list.map(function (p) {
+          return run(p.blob, lang, false, p.sec).then(function (tok) {
+            return poll(tok, function (st) {
+              rowSay(r, (st === 'IN_QUEUE' ? 'בתור בענן…' : 'מתמלל…') + (list.length > 1 ? ' (' + done + ' מתוך ' + list.length + ' חלקים מוכנים)' : ''), true);
+            });
+          }).then(function (segs) {
+            done++;
+            segs.forEach(function (s) { all.push({ start: s.start + p.off, end: s.end + p.off, text: s.text }); });
+          });
+        })).then(function () {
+          all.sort(function (a, b) { return a.start - b.start; });
+          r.segs = all.filter(function (s) { return s.text; });
+          if (!r.segs.length) { r.retry.hidden = false; return rowSay(r, '⚠️ לא נשמע דיבור בהקלטה.'); }
+          var o = q(); o.used += need; save(o); showQuota();
+          rowSay(r, '✓ מוכן');
+          r.text.textContent = textOf(r);
+          r.acts.hidden = false; r.more.hidden = false;
+          if (window.toolUsed) window.toolUsed('tamlul', { minutes: Math.round(need / 60), lang: lang || 'auto', pieces: list.length });
+        });
+      });
+    }).catch(function (e) {
+      var m = String(e && e.message || e);
+      if (window.kelimEv) window.kelimEv('tamlul_fail', { why: m.slice(0, 80) });
+      r.retry.hidden = false;
+      rowSay(r, m === 'limit' ? '⚠️ ' + LIMIT_MSG
+        : /decode|EncodingError|Unable/i.test(m) ? '⚠️ לא הצלחתי לפתוח את הקובץ. אפשר לנסות קובץ שמע אחר (mp3, m4a, ogg).'
+        : '⚠️ משהו השתבש בדרך לענן. אפשר לנסות שוב.');
+    });
+  }
+  var waiting = [], active = 0;
+  function pump() {
+    while (active < MANY && waiting.length) {
+      var r = waiting.shift(); active++;
+      fileJob(r, $('tl-lang').value).then(function () { active--; pump(); });
+    }
+    var busy = active > 0 || waiting.length > 0;
+    fileIn.disabled = busy; recBtn.disabled = busy;
+    $('tl-all').hidden = busy || rows.filter(function (r) { return r.segs && r.segs.length; }).length < 2;
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function makeRow(file) {
+    var r = { file: file, name: file.name.replace(/\.[^.]+$/, ''), segs: null };
+    var box = el('div', 'tl-row');
+    var copy = el('button', 'btn btn-gold btn-sm', 'להעתיק'), word = el('button', 'btn btn-line btn-sm', 'לשמור כוורד');
+    copy.type = word.type = 'button';
+    r.state = el('p', 'tl-state'); r.acts = el('div', 'tl-acts'); r.more = el('details'); r.text = el('div', 'tl-rowtext');
+    r.retry = el('button', 'btn btn-line btn-sm', 'לנסות שוב'); r.retry.type = 'button';
+    r.acts.hidden = r.more.hidden = r.retry.hidden = true;
+    r.more.appendChild(el('summary', '', 'להציג את הטקסט')); r.more.appendChild(r.text);
+    r.acts.appendChild(copy); r.acts.appendChild(word);
+    [el('h4', '', r.name), r.state, r.acts, r.more, r.retry].forEach(function (x) { box.appendChild(x); });
+    copy.addEventListener('click', function () {
+      navigator.clipboard.writeText(textOf(r)).then(function () { copy.textContent = 'הועתק ✓'; setTimeout(function () { copy.textContent = 'להעתיק'; }, 2000); });
+    });
+    word.addEventListener('click', function () { saveDoc(r.name, textOf(r).split('\n\n')); });
+    r.retry.addEventListener('click', function () { rowSay(r, 'מחכה בתור…'); r.retry.hidden = true; waiting.push(r); pump(); });
+    $('tl-rows').appendChild(box);
+    rowSay(r, 'מחכה בתור…');
+    return r;
+  }
+  function goMany(files) {
+    spkStop(); outBox.hidden = true; status.hidden = true;
+    fileIn.disabled = true; recBtn.disabled = true;
+    Promise.all(files.map(duration)).then(function (secs) {
+      var total = secs.reduce(function (sum, s, i) { return sum + (isFinite(s) ? s : files[i].size / 16000); }, 0), o = q();
+      if (!o.free && o.used + total > FREE_SEC) {
+        pending = { many: files };
+        $('tl-limit').hidden = false; $('tl-limit').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return fail('ביחד זה יותר מ-60 דקות החודש. לחצו "להמשיך לתמלל" והתמלול ימשיך.');
+      }
+      $('tl-rows').textContent = ''; multiBox.hidden = false;
+      $('tl-spk-many').hidden = !spkOn();
+      rows = files.map(makeRow);
+      waiting = rows.slice();
+      pump();
+      multiBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  if (multiBox) {
+    $('tl-stamps-m').addEventListener('change', function () { rows.forEach(function (r) { if (r.segs) r.text.textContent = textOf(r); }); });
+    $('tl-all').addEventListener('click', function () {
+      var paras = [];
+      rows.forEach(function (r) { if (r.segs && r.segs.length) paras = paras.concat(['— ' + r.name + ' —'], textOf(r).split('\n\n')); });
+      saveDoc('כל התמלולים', paras);
+    });
+  }
+
+  fileIn.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(fileIn.files);
+    if (!files.length) return;
+    if (files.length > 1 && multiBox) goMany(files);
+    else { if (multiBox) multiBox.hidden = true; go(files[0], files[0].name.replace(/\.[^.]+$/, '')); }
+    fileIn.value = '';
+  });
 
   // ---------- קובץ ששותף מאפליקציה אחרת, למשל הודעה קולית מווטסאפ (share_target – ה-service worker שומר אותו רגע ב-Cache) ----------
   if (/[?&]share=1/.test(location.search) && window.caches) {

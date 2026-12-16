@@ -34,6 +34,33 @@
       mkmsg: 'Мазаль тов! 🎉\nЧтобы я мог всё подготовить к брит-миле, пожалуйста, заполните данные по ссылке. Это пара минут, и данные придут мне прямо в WhatsApp:\n',
       copied: 'Скопировано ✓', selLink: 'Выделите ссылку и скопируйте', copiedTpl: 'Скопировано ✓ Теперь вставьте в WhatsApp', selTxt: 'Выделите текст и скопируйте'
     },
+    fr: {
+      days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
+      months: { tishri: 'Tichri', tishrei: 'Tichri', heshvan: '’Hechvan', cheshvan: '’Hechvan', kislev: 'Kislev', tevet: 'Tévet', shevat: 'Chevat', 'adar i': 'Adar I', 'adar ii': 'Adar II', adar: 'Adar', nisan: 'Nissan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tamouz', av: 'Av', elul: 'Eloul' },
+      hol: { 'ראש השנה': 'Roch Hachana', 'יום הכיפורים': 'Yom Kippour', 'סוכות': 'Souccot', 'שמחת תורה': 'Sim’hat Torah', 'חול המועד סוכות': '’Hol Hamoed Souccot', 'פסח': 'Pessa’h', 'שביעי של פסח': 'le septième jour de Pessa’h', 'חול המועד פסח': '’Hol Hamoed Pessa’h', 'שבועות': 'Chavouot' },
+      formof: function (n) { return 'Le formulaire de ' + n; },
+      formdef: 'Le formulaire de votre mohel',
+      sendto: function (n) { return 'Envoyer à ' + n + ' sur WhatsApp'; },
+      sendmohel: 'Envoyer au mohel sur WhatsApp',
+      near: function (t) { return 'La naissance était proche du coucher du soleil (ce jour-là : ' + t + '). Le mohel vérifiera la date exacte avec vous.'; },
+      after: function (t) { return 'La naissance a eu lieu après le coucher du soleil (' + t + '), le jour hébraïque est donc déjà le suivant.'; },
+      notime: 'Aucune heure de naissance indiquée : le calcul suppose une naissance avant le coucher du soleil.',
+      postp: 'Après une césarienne, la brit n’a pas lieu le Chabbat ni un jour de fête : elle est reportée au prochain jour de semaine.',
+      shabbat: 'La brit tombe un Chabbat. Le mohel organisera les préparatifs avec vous.',
+      onhol: function (h) { return 'La brit tombe pendant : ' + h + '.'; },
+      moedk: 'Date de la brit selon le calcul, si D.ieu veut :',
+      final: 'La date définitive est fixée par le mohel, quand le bébé est en bonne santé et tout à fait prêt.',
+      done: 'Mesuré', jwhen: ' · mesuré ', atT: ' à ',
+      title: 'Informations pour la brit', parents: 'Parents', phone: 'Téléphone', birth: 'Naissance', hosp: 'Hôpital', weight: 'Poids', jaund: 'Jaunisse', cs: 'Né par césarienne',
+      britcalc: 'Brit selon le calcul', btime: 'Heure de la brit', place: 'Lieu de la brit', nusach: 'Rite (noussa’h)', sandak: 'Sandak', notes: 'Notes',
+      nearbuild: function (t) { return '⚠️ Naissance proche du coucher du soleil (' + t + '), date à vérifier'; },
+      atTime: ' · à ', gram: ' g', kg: ' kg',
+      addlog: '➕ Ajouter au carnet de brits :', sentfrom: '_Envoyé depuis le formulaire de brit · hakelim.com/kodesh/tofes-brit/fr/_',
+      pbirthtime: 'heure de naissance ', pweight: 'poids ', pjaund: 'jaunisse ', pcs: 'césarienne', pnear: 'naissance proche du coucher du soleil', pnusach: 'rite ',
+      aBirth: 'Indiquez la date de naissance.', aParents: 'Indiquez les noms des parents.', aClear: 'Effacer tout ce que vous avez rempli ?',
+      mkmsg: 'Mazal tov ! 🎉\nPour que je puisse tout préparer pour la brit, merci de remplir les informations par ce lien. Cela prend quelques minutes et elles m’arrivent directement sur WhatsApp :\n',
+      copied: 'Copié ✓', selLink: 'Sélectionnez le lien et copiez-le', copiedTpl: 'Copié ✓ collez-le dans WhatsApp', selTxt: 'Sélectionnez le texte et copiez-le'
+    },
     en: {
       days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       months: { tishri: 'Tishrei', tishrei: 'Tishrei', heshvan: 'Cheshvan', cheshvan: 'Cheshvan', kislev: 'Kislev', tevet: 'Tevet', shevat: 'Shevat', 'adar i': 'Adar I', 'adar ii': 'Adar II', adar: 'Adar', nisan: 'Nisan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tammuz', av: 'Av', elul: 'Elul' },
@@ -62,7 +89,7 @@
       copied: 'Copied ✓', selLink: 'Select the link and copy', copiedTpl: 'Copied ✓ now paste it in WhatsApp', selTxt: 'Select the text and copy'
     }
   };
-  var S = SS[L] || null;
+  var S = SS[L] || null; var LNG = L;
   function x(k, he) { return S ? S[k] : he; }
   var DAYS = S ? S.days : ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
   var SITE = 'https://hakelim.com';
@@ -254,7 +281,7 @@
     row('📝', x('notes', 'הערות'), F('notes'));
     L.push(line);
     L.push(x('addlog', '➕ להכניס ליומן הבריתות:'));
-    L.push(SITE + '/kodesh/britot/' + (S ? L + '/' : '') + '?add=' + b64(payload(r)));
+    L.push(SITE + '/kodesh/britot/' + (S ? LNG + '/' : '') + '?add=' + b64(payload(r)));
     L.push(x('sentfrom', '_נשלח מטופס פרטי הברית · hakelim.com/kodesh/tofes-brit_'));
     return L.join('\n');
   }

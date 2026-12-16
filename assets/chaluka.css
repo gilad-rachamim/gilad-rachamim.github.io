@@ -105,3 +105,42 @@ body.ch.tz{background:#7d0000}
 .ch.tz .ch-btn.huge,.ch.tz a.ch-btn{color:#5a0000}
 .ch.tz a.ch-btn.line{color:#fff}
 .ch.tz .ch-btn.go,.ch.tz a.ch-btn.go{color:#062b16}
+
+.tz-extra{margin:10px 0;padding:12px;border-radius:16px;background:rgba(0,0,0,.3);text-align:center}
+.tz-status{width:100%;min-height:60px;border:0;border-radius:14px;background:#3ddc84;color:#062b16;font:inherit;font-weight:800;font-size:1.25rem;cursor:pointer}
+.tz-goal p{margin:12px 0 6px;font-size:1.15rem;font-weight:700}
+.tz-goal b,.tz-left b{color:#ffe14d;font-size:1.4rem}
+.tz-goal .ch-bar{height:18px}
+.tz-left{margin:10px 0 0;font-size:1.15rem;font-weight:700}
+
+.tz-tap{text-align:center;margin:8px 0 0;font-weight:800;font-size:1.15rem;color:#ffe14d}
+
+/* קריאה בתוך הכלי */
+.ch-rd{width:min(720px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border:0;background:#fffdf7;color:#1a1a1a;display:flex;flex-direction:column}
+.ch-rd::backdrop{background:rgba(0,0,0,.6)}
+.ch-rd[open]{display:flex}
+.ch-rd-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#8b0000;color:#fff;font-size:1.1rem;flex-wrap:wrap}
+.ch-rd-h span{display:flex;gap:6px}
+.ch-rd-h button{min-width:44px;min-height:44px;border:1px solid #fff;border-radius:10px;background:transparent;color:#fff;font:inherit;cursor:pointer;padding:0 10px}
+.ch-rd-h button.on{background:#fff;color:#8b0000}
+.ch-rd-t{flex:1;overflow:auto;padding:14px 16px;line-height:1.9;font-family:"Frank Ruhl Libre","David Libre",serif}
+.ch-rd-p{margin:0 0 .7em}
+.ch-rd-n{font-size:.6em;color:#8b0000;font-weight:700;margin-inline-end:4px}
+.ch-rd-r{margin:0 0 .9em;padding:6px 12px;background:#f3ead6;border-radius:10px;font-size:.85em}
+.ch-rd-r span{font-weight:700;color:#8b0000;margin-inline-end:4px}
+.ch-rd-w{color:#555}
+.ch-rd-f{padding:10px 14px;border-top:1px solid #ddd;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ch-rd-f .ch-btn.line{color:#8b0000;border-color:#8b0000}
+.ch-rd-src{flex:1 1 100%;margin:0;font-size:.75rem;color:#555}
+.ch-btn.read,.ch a.ch-btn.read,.ch.tz .ch-btn.read{flex:1 1 100%;min-height:64px;font-size:1.3rem;background:#ffe14d;color:#5a0000;box-shadow:0 6px 0 #b89b00}
+.ch-btn.read:active{transform:translateY(3px);box-shadow:0 3px 0 #b89b00}
+.ch-btn:focus-visible,.ch-rd button:focus-visible,.ch-rd a:focus-visible{outline:4px solid #0a58ff;outline-offset:2px}
+.ch-rd-h{position:sticky;top:0;z-index:1;font-weight:800}
+.ch-rd-h b{font-size:1.25rem}
+.ch-rd-t{font-size:1.35rem;background:#fffdf7}
+.ch-rd-p{padding-bottom:.5em;border-bottom:1px solid #eee3cc}
+.ch-rd-f .ch-btn.go{flex:1 1 100%;min-height:60px;font-size:1.2rem}
+.ch-rd-f .ch-btn.line{background:#fff;color:#8b0000;border-color:#8b0000}
+.ch-rd-src{color:#4a4a4a}
+@media (max-width:480px){.ch-rd{width:100vw}.ch-rd-t{padding:12px}}
+@media (prefers-reduced-motion:no-preference){.ch-rd[open]{animation:chrd .18s ease-out}@keyframes chrd{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}

@@ -327,6 +327,8 @@ assert.equal((await call('/browse', { t: 'wrong-token-123' }))[0], 404);
 for (const [m, state] of [[raw1, 'mail'], [none, 'nocard'], [waiting, 'pending']]) {
   const j = (await as(m, '/browse'))[1];
   assert.equal(j.state, state); assert.deepEqual(j.cards, []);
+  if (state === 'nocard') { assert.ok(j.waiting >= 1 && j.near <= j.waiting); assert.ok(!JSON.stringify(j).includes(her.name)); }
+  else assert.equal(j.waiting, undefined);
   assert.deepEqual((await as(m, '/mine'))[1].items, []);
   assert.equal((await photoOf(m, her)).status, 403, state);
   assert.equal((await as(m, '/propose', { id: her.id }))[0], 403, state);

@@ -24,6 +24,17 @@
       g: function (d) { return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear(); },
       gs: function (d) { return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2); }
     },
+    fr: {
+      days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Chabbat'],
+      monN: { tishrei: 'Tichri', cheshvan: 'Hechvan', kislev: 'Kislev', tevet: 'Tévet', shvat: 'Chevat', adar: 'Adar', 'adar i': 'Adar I', 'adar ii': 'Adar II', nisan: 'Nissan', iyyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tamouz', av: 'Av', elul: 'Eloul' },
+      monG: { tishrei: 'Tichri', cheshvan: 'Hechvan', kislev: 'Kislev', tevet: 'Tévet', shvat: 'Chevat', adar: 'Adar', 'adar i': 'Adar I', 'adar ii': 'Adar II', nisan: 'Nissan', iyyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tamouz', av: 'Av', elul: 'Eloul' },
+      yk: 'Yom Kippour', tb: 'Ticha BeAv', tbN: 'Ticha BeAv (reporté)', purim: 'Pourim', shushan: 'Chouchan Pourim (Pourim à Jérusalem)', sat: 'Chabbat', tbS: '9 Av un Chabbat',
+      shab: function (p) { return 'Chabbat ' + p; }, chan: function (n) { return 'Hanoucca, jour ' + n; }, dayN: function (n) { return ', jour ' + n; },
+      chag: { 'Rosh Hashana': 'Roch Hachana', 'Sukkot': 'Souccot', 'Shmini Atzeret': 'Chemini Atséret', 'Simchat Torah': 'Simhat Torah', 'Pesach': 'Pessah', 'Shavuot': 'Chavouot' },
+      fast: { tzomgedaliah: 'Jeûne de Guedalia', asarabtevet: 'Jeûne du 10 Tévet', taanitesther: 'Jeûne d’Esther', tzomtammuz: 'Jeûne du 17 Tamouz' },
+      g: function (d) { return d.getDate() + ' ' + ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][d.getMonth()] + ' ' + d.getFullYear(); },
+      gs: function (d) { return d.getDate() + ' ' + ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][d.getMonth()]; }
+    },
     en: {
       days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       monN: { tishrei: 'Tishrei', cheshvan: 'Cheshvan', kislev: 'Kislev', tevet: 'Tevet', shvat: 'Shevat', adar: 'Adar', 'adar i': 'Adar I', 'adar ii': 'Adar II', nisan: 'Nisan', iyyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tammuz', av: 'Av', elul: 'Elul' },
@@ -52,7 +63,7 @@
     function fastName(desc) { return X.fast[desc.toLowerCase().replace(/[^a-z]/g, '')] || desc; }
     function parshaName(desc) {
       var n = desc.replace(/^Parashat\s+/, '');
-      if (LG === 'en') return n;
+      if (LG === 'en' || LG === 'fr') return n;
       var k = n.toLowerCase().replace(/[^a-z]/g, '');
       if (PARSHA_RU[k]) return PARSHA_RU[k];
       return n.split('-').map(function (p) { return PARSHA_RU[p.toLowerCase().replace(/[^a-z]/g, '')] || p; }).join(' – ');
@@ -291,6 +302,65 @@
         'Милу не делают, пока он не выздоровеет. При болезни всего тела ждут семь полных суток после выздоровления. Такую милу не делают в субботу и в праздник.'],
         s: 'Шулхан арух, Йоре деа 262:2; 266:2' }
     },
+    fr: {
+      shabbat: { t: 'Brit le Chabbat', p: [
+        'La brit du huitième jour repousse le Chabbat : la mila, la peria et la metsitsa, puis la pose du pansement.',
+        'Tout ce qui peut être préparé le vendredi l’est le vendredi : le couteau, les pansements et la poudre, apportés au lieu de la brit avant Chabbat (là où il n’y a pas d’érouv).',
+        'Une brit reportée (qui n’a pas lieu le huitième jour) ne se fait pas le Chabbat.',
+        'Un bébé né au crépuscule ou par césarienne n’est pas circoncis le Chabbat (voir plus bas).',
+        'Un mohel qui n’a jamais pratiqué de brit ne doit pas faire sa première le Chabbat.',
+        'Moment de la brit : avant le coucher du soleil, avec une marge de sécurité.'],
+        s: 'Choul’han Aroukh, Yoré Déa 266:2–3, 7–10 ; Orah Haïm 331:1, 4–6' },
+      yt: { t: 'Brit un jour de fête', p: [
+        'La brit du huitième jour repousse aussi la fête, comme le Chabbat.',
+        'Les instruments de la mila qu’on aurait pu préparer avant la fête ne la repoussent pas.',
+        'En cas de doute (naissance au crépuscule), on ne circoncit pas un jour de fête, même le second jour de fête en diaspora.'],
+        s: 'Choul’han Aroukh, Yoré Déa 266:2, 6, 8' },
+      yk: { t: 'Brit à Yom Kippour', p: [
+        'La mila se fait entre Cha’harit et Moussaf, après la lecture de la Torah, puis on dit Achré (le Rema : la coutume est de faire la mila après Achré).',
+        'La coupe : selon le Choul’han Aroukh, la bénédiction se dit sans coupe. Selon le Rema, elle se dit sur une coupe que l’on donne au bébé circoncis, et telle est la coutume.',
+        'Il n’y a pas de repas le jour du jeûne. Certains font la brit assez près du coucher du soleil, et le repas de fête le soir, après le jeûne.'],
+        s: 'Choul’han Aroukh, Orah Haïm 621:2–3 ; Yoré Déa 265:4' },
+      tb: { t: 'Brit à Ticha BeAv', p: [
+        'La mila se fait après la fin des Kinot (certains attendent l’après-midi). La bénédiction se dit sans aromates.',
+        'La coupe : si la mère est présente et entend la bénédiction, elle en boit. Sinon, on la donne à des enfants.',
+        'Les maîtres de l’alliance (le père, le mohel et le sandak) revêtent des habits de Chabbat après les Kinot, mais pas entièrement blancs.',
+        'Il n’y a pas de repas le jour du jeûne. Certains font la brit assez près du coucher du soleil, et le repas de fête le soir, après le jeûne.'],
+        s: 'Choul’han Aroukh, Orah Haïm 559:7–8 ; Yoré Déa 265:4' },
+      tbNidche: { t: 'Ticha BeAv reporté au dimanche', p: [
+        'Quand Ticha BeAv tombe un Chabbat et est reporté au dimanche, le père du bébé prie Min’ha alors qu’il fait encore grand jour, se lave et mange, et ne termine pas le jeûne, car c’est pour lui un jour de fête.'],
+        s: 'Choul’han Aroukh, Orah Haïm 559:9' },
+      tbShabbat: { t: '9 Av un Chabbat', p: [
+        'Le jeûne est reporté au dimanche, et la brit du Chabbat se déroule comme tout Chabbat.'],
+        s: 'Choul’han Aroukh, Orah Haïm 559:1, 9' },
+      fast: { t: 'Brit un jour de jeûne', p: [
+        'On dit les Seli’hot et la confession comme d’habitude, mais on ne dit pas « Vehou Ra’houm » et on ne fait pas la chute sur la face dans les Ta’hanounim.',
+        'La coupe : lors des jeûnes que la mère n’observe pas, elle peut boire si elle a entendu la bénédiction. Selon le Rema, la bénédiction se dit sur une coupe que l’on donne à des enfants.',
+        'Il n’y a pas de repas le jour du jeûne. Certains font la brit assez près du coucher du soleil, et le repas de fête le soir, après le jeûne.'],
+        s: 'Choul’han Aroukh, Yoré Déa 265:4, 13' },
+      chanuka: { t: 'Brit à Hanoucca', p: [
+        'Les lois de la brit ne changent pas.',
+        'Au sujet des repas de Hanoucca, le Rema a écrit qu’ils ont quelque chose d’une mitsva, et qu’avec des chants et des louanges ils sont un repas de mitsva. Un repas de brit à Hanoucca est une double joie.'],
+        s: 'Rema, Orah Haïm 670:2' },
+      purim: { t: 'Brit à Pourim', p: [
+        'Quand il y a une brit à Pourim, on circoncit le bébé avant la lecture de la Méguila.',
+        'Le mot « vessassone » (וששון) du Livre d’Esther désigne la mila.'],
+        s: 'Rema, Orah Haïm 693:4 ; Méguila 16b' },
+      shushan: { t: 'Chouchan Pourim', p: [
+        'À Jérusalem, c’est le jour de Pourim. Ailleurs dans le pays, c’est un jour ordinaire.'],
+        s: '' },
+      bh: { t: 'Né au crépuscule', p: [
+        'On doute s’il fait jour ou nuit : on compte à partir de la nuit, et le bébé est circoncis le neuvième jour, qui est un huitième douteux.',
+        'Si cela tombe un Chabbat ou une fête (y compris le second jour de fête en diaspora), la mila ne se fait pas, car on ne repousse pas le Chabbat à cause d’un doute. Le bébé est donc parfois circoncis le dixième ou le onzième jour.',
+        'La durée du crépuscule est discutée. Demandez au rabbin.'],
+        s: 'Choul’han Aroukh, Yoré Déa 262:4 ; 266:8–9' },
+      cs: { t: 'Né par césarienne', p: [
+        'Le bébé est circoncis le huitième jour, mais pas un Chabbat, une fête ou Yom Kippour. Si le huitième jour tombe l’un de ces jours, la mila se fait le premier jour suivant qui n’est ni Chabbat ni fête.'],
+        s: 'Choul’han Aroukh, Yoré Déa 262:3 ; 266:10 ; Orah Haïm 331:5' },
+      sick: { t: 'Un bébé qui n’est pas en bonne santé', p: [
+        'On ne fait pas la mila avant sa guérison. Pour une maladie de tout le corps, on attend sept jours entiers après la guérison. Une telle brit ne se fait ni le Chabbat ni un jour de fête.'],
+        s: 'Choul’han Aroukh, Yoré Déa 262:2 ; 266:2' }
+    },
     en: {
       shabbat: { t: 'Brit on Shabbat', p: [
         'A brit on the eighth day overrides Shabbat: the milah, the peri\'ah and the metzitzah, and a dressing is applied.',
@@ -387,6 +457,28 @@
       plain: 'Восьмой день не приходится на субботу, праздник, пост, Хануку или Пурим.',
       sickAsk: 'Если младенец нездоров – решают врач и моэль. В любом сомнении спрашивайте раввина.',
       stuck: 'Что-то пошло не так при расчёте. Обновите страницу.'
+    },
+    fr: {
+      cities: ['Jérusalem', 'Tel-Aviv', 'Haïfa', 'Beer-Sheva', 'Safed', 'Tibériade', 'Eilat', 'Hébron', 'Modiin', 'Petah Tikva', 'Ashdod', 'Netanya', 'Goush Etsion', 'Samarie', 'Pourtour de Gaza', 'Kiryat Shmona', 'Ashkelon', 'Kfar Saba', 'Bat Yam'],
+      loc: 'fr-FR', sep: ', ', year: function (y) { return String(y); },
+      title: function (y) { return 'Calendrier des brits particulières – année ' + y; },
+      sub: function (il, city) { return 'Quand le huitième jour tombe un Chabbat, une fête, Yom Kippour, Ticha BeAv, Hanoucca, Pourim ou un jeûne · ' + (il ? 'Terre d’Israël' : 'diaspora (y compris le second jour de fête)') + ' · coucher du soleil à ' + city; },
+      th: ['Né le', 'Huitième jour', 'Particularité'],
+      alt: function (gs, day, heb, gs2) { return 'Césarienne, ou naissance au crépuscule le soir du ' + gs + ' : la brit a lieu ' + day + ', ' + heb + ' (' + gs2 + ')'; },
+      born: function (a, b) { return a + ' avant le coucher du soleil, ou ' + b + ' après la tombée de la nuit'; },
+      sunset: ' · coucher du soleil ', none: 'Rien n’est sélectionné. Cochez ci-dessus ce qu’il faut afficher.', rules: 'Les lois en bref',
+      ask: 'Ceci est un résumé pour l’étude et la préparation. Dans chaque cas, demandez au rabbin.',
+      foot: 'Un cadeau avec affection de Gilad Rachamim, mohel certifié · +972-58-404-9049 · hakelim.com/kodesh/britot-meyuchadot/fr/',
+      src: 'Source : ', sat: 'le Chabbat', yt: 'un jour de fête', yk: 'Yom Kippour', tb: 'Ticha BeAv', chan: 'à Hanoucca', purim: 'Pourim', fast: 'les jours de jeûne',
+      count: function (n, parts) { return n + ' jours de brit particuliers' + (parts.length ? ' : ' + parts.join(', ') : ''); },
+      needTime: 'Saisissez l’heure de naissance, ou choisissez « avant le coucher du soleil » / « après la tombée de la nuit ».',
+      whenNote: function (city, ss, tz, t, w) { return 'À ' + city + ' ce jour-là : coucher du soleil ' + ss + ', tombée de la nuit ' + tz + '. Une naissance à ' + t + ' est ' + (w === 'day' ? 'avant le coucher du soleil.' : w === 'night' ? 'après la tombée de la nuit, c’est-à-dire déjà le jour hébraïque suivant.' : 'entre le coucher du soleil et la tombée de la nuit : un doute.'); },
+      special: 'Une brit particulière', usual: 'Une brit ordinaire', born2: 'Né le : ', doubt: function (a, b) { return 'doute : ' + a + ' ou ' + b; }, brit: 'La brit : ', dayN: function (n) { return ' · <b>jour ' + n + '</b>'; },
+      why: function (day, heb, names, doubt) { return 'Le huitième jour (' + day + ', ' + heb + ', ' + names + ') ' + (doubt ? 'est douteux, et un doute ne repousse ni le Chabbat ni la fête.' : 'ne convient pas, car une brit après césarienne ne repousse ni le Chabbat, ni une fête, ni Yom Kippour.'); },
+      sunDay: function (city, t) { return 'Coucher du soleil à ' + city + ' le jour de la brit : ' + t + '. Faites la brit avant, avec une marge de sécurité.'; },
+      plain: 'Le huitième jour ne tombe ni un Chabbat, ni une fête, ni un jeûne, ni Hanoucca, ni Pourim.',
+      sickAsk: 'Pour un bébé qui n’est pas en bonne santé, on suit le médecin et le mohel. En cas de doute, demandez au rabbin.',
+      stuck: 'Une erreur s’est produite dans le calcul. Veuillez actualiser la page.'
     },
     en: {
       cities: ['Jerusalem', 'Tel Aviv', 'Haifa', 'Beer Sheva', 'Safed', 'Tiberias', 'Eilat', 'Hebron', 'Modiin', 'Petah Tikva', 'Ashdod', 'Netanya', 'Gush Etzion', 'Samaria', 'Gaza border area', 'Kiryat Shmona', 'Ashkelon', 'Kfar Saba', 'Bat Yam'],

@@ -140,6 +140,273 @@
     ],
     "good": []
    }
+  },
+  {
+   "name": "צהריים",
+   "time": "13:00",
+   "at": "2026-12-13T11:00:57.216Z",
+   "mode": "summary",
+   "date": {
+    "he": "ג׳ טבת תשפ״ז",
+    "day": "ראשון"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "שב״כ וימ״מ חשפו תשתית להברחת אמצעי לחימה מסוריה לישראל, הכוללת עשרות כלי נשק, רימונים וטילי RPG. בפרשה מעורבים אזרחים סורים, וכן אב ושני בניו המשרתים כחיילים בצה״ל.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567160"
+       },
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/law/article-1398112"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2784997/"
+       }
+      ]
+     },
+     {
+      "text": "ראש הממשלה גדי איזנקוט שוחח עם נשיא בית המשפט העליון יצחק עמית, ועדכן אותו כי הממשלה תאשר מחר את הקמת ועדת החקירה הממלכתית לחקר טבח שבעה באוקטובר.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238662-0/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/political-news/eisenkot-amit-inquiry-committee-call"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2785034/"
+       }
+      ]
+     },
+     {
+      "text": "יו״ר ההסתדרות ארנון בר-דוד הורה לעובדי רשות המסים לשוב לעבודה לאחר שעיצומים שקיימו כללו חסימה של מעברי גבול ונמלים, וזאת לקראת פגישת משא ומתן שתיקבע מול משרד האוצר.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567179"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/economy/2785020/"
+       },
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1839848/"
+       }
+      ]
+     },
+     {
+      "text": "שרת החינוך עדי אלטשולר ושר החוץ יאיר לפיד הגישו מכתבי התפטרות מהכנסת במסגרת החוק הנורווגי, וימשיכו לכהן בתפקידיהם בממשלה.",
+      "sources": [
+       {
+        "name": "ערוץ 14",
+        "link": "https://www.c14.co.il/article/1839874/"
+       }
+      ]
+     },
+     {
+      "text": "צעירה בת 23 נפלה מסוס בשטח פתוח סמוך לבית אורן בכרמל, ופונתה על ידי מד״א לבית החולים בני ציון במצב בינוני עם חבלות בגפיים.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%9E%D7%91%D7%96%D7%A7%D7%99%D7%9D/1238666-0/"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1145427"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "ראש עיריית בית שמש שמואל גרינברג גינה בחריפות את ריסוס כתובת הנאצה על ברזנט בפתח בית הכנסת בית יצחק בשכונת בר אילן בעיר.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/municipal/2784998/"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "רשות המים אישרה התייקרות ממוצעת של 5.8% בתעריפי המים והביוב החל מחודש ינואר, צעד שצפוי להוסיף לעלויות המשפחתיות סכום של למעלה ממאה שקלים בשנה.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%9B%D7%A1%D7%A3/1238657-0/"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567180"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747260"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
+  },
+  {
+   "name": "ערב",
+   "time": "20:00",
+   "at": "2026-12-13T18:00:57.204Z",
+   "mode": "summary",
+   "date": {
+    "he": "ג׳ טבת תשפ״ז",
+    "day": "ראשון"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "ראש הממשלה גדי איזנקוט צפוי להמריא בשבוע הבא לארה״ב לפגישה עם נשיא ארה״ב דונלד טראמפ באחוזתו במאר-א-לאגו.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/rjupw8hgqx"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/news/white-house-confirms-eisenkot-meeting-trump"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018735-מהר-מהצפוי-איזנקוט-וטראמפ-במגעים-לפגישה"
+       }
+      ]
+     },
+     {
+      "text": "ראש הממשלה איזנקוט הודיע על מינויו של האלוף במיל׳ ניצן אלון לתפקיד ראש המטה לביטחון לאומי, במקום שמואל בן עזרא.",
+      "sources": [
+       {
+        "name": "מעריב",
+        "link": "https://www.maariv.co.il/news/politics/article-1398295"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/news/netanyahu-fires-national-security-council-head"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%9E%D7%91%D7%96%D7%A7%D7%99%D7%9D/1238729-0/"
+       }
+      ]
+     },
+     {
+      "text": "בחור ישיבה המוגדר כעריק נעצר באזור מושב תפרח והוסגר למשטרה הצבאית. שר הבינוי והשיכון יצחק גולדקנופף הגדיר את המעצר חרפה למדינה יהודית.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/bjxk5shxmg"
+       },
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/1238727-0/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/haredi-man-handed-to-military-police-tifrach"
+       }
+      ]
+     },
+     {
+      "text": "ראש האופוזיציה בנימין נתניהו קרא למפגיני הימין להמשיך להיאבק בממשלה אך לעשות זאת ללא אלימות.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018737-אחרי-ההפגנה-בתל-אביב-נתניהו-מודיע-מה"
+       },
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/b134xu3gxg"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747317"
+       }
+      ]
+     },
+     {
+      "text": "שר הביטחון אביגדור ליברמן נפגש עם הרמטכ״ל רב-אלוף אייל זמיר ועם אלוף במיל׳ אליעזר שקדי לדיון בגיבוש חוק הגיוס.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2785258/"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747306"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "בראשי ישיבות, אדמו״רים ורבנים השתתפו בשמחת אירוסי בנו של הגאון רבי שמעון יוסף מלר, מחבר סדרת הספרים על בית בריסק ותולדות ישיבת חברון.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim-news/brisk-city"
+       }
+      ]
+     },
+     {
+      "text": "ראש ישיבת חברון לצעירים, הגאון רבי דוד כהן, השתתף במעמד מרומם בהיכל הישיבה לרגל ימי החנוכה.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747304"
+       }
+      ]
+     },
+     {
+      "text": "חסידי ויז'ניץ זכו לחסות בצילו של האדמו״ר במעמדי הדלקת נרות חנוכה וקבלת חנוכה געלט, טרם המראתו לארה״ב.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/hasidism/vizhnitz-hanukkah-before-us-trip"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "מועצת רשות המים אישרה העלאה חדה של כ-5.8% בתעריפי המים והביוב החל מחודש ינואר, לאחר שנתיים שבהן נבלמו התייקרויות.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567263"
+       },
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1980664"
+       }
+      ]
+     },
+     {
+      "text": "נתונים שפרסם בנק ישראל מעלים כי היקף ביצועי המשכנתאות מתחילת השנה הגיע ל-107.5 מיליארד שקלים, המהווה זינוק של 14%.",
+      "sources": [
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747308"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
   }
  ]
 }

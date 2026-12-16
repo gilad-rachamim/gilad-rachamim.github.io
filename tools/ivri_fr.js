@@ -21,7 +21,7 @@ const GY = CIV.getFullYear(), NEXTG = GY + 1, TK = C.key(CIV);
 const yrs = i => i.start.getFullYear() + '–' + i.end.getFullYear();
 // en décembre, l'année qui vient passe en tête du titre
 const YEARS = CIV.getMonth() === 11 ? NEXTG + ' et ' + GY : GY + ' et ' + NEXTG;
-const CAL = '/kodesh/luach-ivri/fr/', HAG = '/kodesh/luach-ivri/fr/holidays/', CONV = '/kodesh/taarich-ivri/en/';
+const CAL = '/kodesh/luach-ivri/fr/', HAG = '/kodesh/luach-ivri/fr/holidays/', CONV = '/kodesh/taarich-ivri/fr/';
 const WA = '<svg class="ic"><use href="#wa"/></svg>';
 const strip = s => s.replace(/<[^>]+>/g, '');
 const he = s => '<span lang="he" dir="rtl">' + s + '</span>';
