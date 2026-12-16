@@ -134,16 +134,21 @@ def card_html(p, wide=False):
             f'<div class="pr">{pr}</div><div class="row">{"".join(row)}</div></div></article>')
 
 
+def listed():
+    # מוצר עם "hidden" נשאר עם דף חי וקישור Payhip, אבל לא משווק באתר (17.12.2026)
+    return [p for p in D["products"] if not p.get("hidden")]
+
+
 def build_shop():
     cats = D["categories"]
     nav = "".join(f'<a href="#c-{c["id"]}">{esc(c["name"])}</a>' for c in cats)
 
     worlds = "".join(
-        f'<a class="world" href="#c-{c["id"]}" aria-label="{esc(c["name"])}">' + cover([p for p in D["products"] if p["cat"] == c["id"]][0], False).replace('<span class="cv-k">', '<span class="cv-k" aria-hidden="true">') +
-        f'<div class="wn"><span>{esc(c["name"])}</span><b>{len([p for p in D["products"] if p["cat"] == c["id"]])}</b></div></a>' for c in cats)
+        f'<a class="world" href="#c-{c["id"]}" aria-label="{esc(c["name"])}">' + cover([p for p in listed() if p["cat"] == c["id"]][0], False).replace('<span class="cv-k">', '<span class="cv-k" aria-hidden="true">') +
+        f'<div class="wn"><span>{esc(c["name"])}</span><b>{len([p for p in listed() if p["cat"] == c["id"]])}</b></div></a>' for c in cats)
     secs = []
     for c in cats:
-        ps = [p for p in D["products"] if p["cat"] == c["id"]]
+        ps = [p for p in listed() if p["cat"] == c["id"]]
         cards = "".join(card_html(p, wide=(i == 0 and c["id"] == "claude")) for i, p in enumerate(ps))
         extra = ""
         if c["id"] == "mohel":
@@ -157,10 +162,10 @@ def build_shop():
         ("איך יודעים איזה מוצר מתאים לי?", "כתבו לי בווטסאפ מה אתם צריכים ואמליץ בכנות, גם אם ההמלצה היא על הכלי החינמי באתר."),
         ("הכלים באתר באמת בחינם?", "כן. מאות כלים באתר נשארים בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. החנות היא לספרים, לקורסים ולכלים שנבנים אישית."),
     ]
-    items = [{"@type": "ListItem", "position": i + 1, "name": p["name"], "url": D["site"] + (p.get("existing") or f"/kelim/chanut/{p['slug']}/")} for i, p in enumerate([p for p in D["products"] if p.get("existing") or p.get("h1")])]
+    items = [{"@type": "ListItem", "position": i + 1, "name": p["name"], "url": D["site"] + (p.get("existing") or f"/kelim/chanut/{p['slug']}/")} for i, p in enumerate([p for p in listed() if p.get("existing") or p.get("h1")])]
     m = {"site": "kelim", "nav": "tchumim", "tool": "chanut_home",
          "title": "ספרים וקורסים דיגיטליים בעברית: החנות של מיזם הכלים | הכלים של גילעד רחמים",
-         "description": "ספרים וקורסים דיגיטליים בעברית: קורס Claude, ערכות כלים לעסק קטן, ספרי הכנה לגיבוש, כסף ומוטיבציה. מיזם חסד, בלי כוונת רווח, והמחיר לא חוסם אף אחד.",
+         "description": "ספרים וקורסים דיגיטליים בעברית: קורס Claude, ערכות כלים לעסק קטן, ספרים על כסף ומוטיבציה. מיזם חסד, בלי כוונת רווח, והמחיר לא חוסם אף אחד.",
          "og_title": "ספרים וקורסים דיגיטליים בעברית | החנות של מיזם הכלים", "priority": "0.9", "no_chesed": True, "no_kurs": True,
          "crumbs": [["החנות", None]],
          "head": "<style>" + PAGE_CSS + "</style>" + jsonld({"@context": "https://schema.org", "@type": "ItemList", "name": "החנות של מיזם הכלים", "itemListElement": items}) + jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}),
@@ -211,7 +216,8 @@ def build_product(p):
          "foot": "<script>" + JS + "</script>"}
     label = '<p class="lab">מחולק בחינם באהבה למי שקשה לו</p>' if p.get("free_label") else ""
     secs = "".join(f"<section><h2>{esc(s['h'])}</h2>" + "".join(f"<p>{esc(t)}</p>" for t in s["p"]) + "</section>" for s in p["sections"])
-    related = "".join(f'<li><a href="{fix_link(u)}">{esc(t)}</a></li>' for u, t in p["related"])
+    hid = {f"/kelim/chanut/{x['slug']}/" for x in D["products"] if x.get("hidden")}
+    related = "".join(f'<li><a href="{fix_link(u)}">{esc(t)}</a></li>' for u, t in p["related"] if fix_link(u) not in hid)
     price_line = f'<div class="price">{esc(pr)} ₪</div>'
     pw = '<p class="fine">מחיר מינימום. מי שרוצה לתת יותר, מחזיק את המיזם.</p>' if p.get("pwyw") else ""
     body = f"""

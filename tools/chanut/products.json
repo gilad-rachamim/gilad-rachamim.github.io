@@ -407,7 +407,7 @@
       "card_only": true
     },
     {
-      "slug": "gibush",
+      "slug": "gibush", "hidden": true,
       "cat": "books",
       "payhip": "tsOuF",
       "price": "מ-18",
@@ -500,7 +500,7 @@
       ]
     },
     {
-      "slug": "gibush-livui",
+      "slug": "gibush-livui", "hidden": true,
       "cat": "books",
       "payhip": "m5qib",
       "price": "מ-290",
@@ -806,7 +806,7 @@
       "c2": "#f2e08a"
     },
     {
-      "slug": "kurs-mohalim",
+      "slug": "kurs-mohalim", "hidden": true,
       "cat": "mohel",
       "payhip": "DI9mU",
       "price": "597",
