@@ -242,7 +242,7 @@
     if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 215, V ? 130 : 150, W * 0.94, '#ffffff', '#5b1fb0');
     const qy = V ? 560 : 410;
     c.save(); c.translate(W / 2, qy); c.scale(pop, pop);
-    line1(c, o.q, 0, 0, V ? 150 : 180, W * 0.94, '#ffe600', '#5b1fb0'); c.restore();
+    line1(c, o.q, 0, 0, V ? 150 : 180, W * 0.82, '#ffe600', '#5b1fb0'); c.restore();
   }
   function endCard(c, W, H, t) {
     const o = D.end, V = D.vertical, u = t - o.t0;
@@ -301,7 +301,7 @@
     const t0 = key === 'open' ? 0 : key === 'end' ? D.end.t0 : D.shots[key].t0;
     cx.clearRect(0, 0, W, H);
     paint(cx, W, H, key, t, mouth);
-    if (t0 > 0 && t - t0 < 0.3 && key !== 'end') {
+    if (t0 > 0 && t - t0 < 0.3 && key !== 'end' && frameAt(cx, W, H, t0 - 0.001) !== 'open') {
       const pk = frameAt(cx, W, H, t0 - 0.001);
       ox.clearRect(0, 0, W, H); paint(ox, W, H, pk, t0 - 0.001, 0);
       cx.save(); cx.globalAlpha = 1 - ease((t - t0) / 0.3); cx.drawImage(off, 0, 0); cx.restore();
