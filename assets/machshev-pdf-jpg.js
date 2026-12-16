@@ -9,6 +9,7 @@
   var SAMPLE = { url: '/assets/mismachim-leroe-cheshbon.pdf', name: 'מסמכים לרואה חשבון.pdf', pages: 6 };
 
   // ---- פענוח עמודים: "1-3, 5, 8-" -> [1,2,3,5,8..n] (בלי כפילויות, לפי הסדר). מחזיר {pages} או {error} בעברית.
+  function pagesText(n) { return n === 1 ? 'עמוד אחד' : n + ' עמודים'; }
   function parse(text, n) {
     var t = String(text || '').replace(/[–—־‐]/g, '-').replace(/עד/g, '-').replace(/[;\n،]/g, ',').replace(/\s+/g, '');
     if (!t) return { error: 'כתבו אילו עמודים, למשל 1-3, 5' };
@@ -22,7 +23,7 @@
       } else if (/^\d+$/.test(parts[i])) { a = b = +parts[i]; }
       else return { error: 'לא הבנו את "' + parts[i] + '". כותבים מספרי עמודים ומקפים, למשל 1-3, 5' };
       if (a < 1 || b < 1) return { error: 'אין עמוד 0. העמוד הראשון הוא 1.' };
-      if (a > n || b > n) return { error: 'בקובץ יש רק ' + n + ' עמודים, ו"' + parts[i] + '" יוצא מהקובץ.' };
+      if (a > n || b > n) return { error: 'בקובץ יש רק ' + pagesText(n) + ', ו"' + parts[i] + '" יוצא מהקובץ.' };
       if (a > b) { k = a; a = b; b = k; }
       for (k = a; k <= b; k++) if (!seen[k]) { seen[k] = 1; out.push(k); }
     }
@@ -66,7 +67,7 @@
   }
   function preview() {
     $('pj-rf').hidden = which() === 'all';
-    $('pj-info').textContent = (isSample ? 'קובץ דוגמה: ' + SAMPLE.name : file.name) + (pages ? ' · ' + pages + ' עמודים' : '');
+    $('pj-info').textContent = (isSample ? 'קובץ דוגמה: ' + SAMPLE.name : file.name) + (pages ? ' · ' + pagesText(pages) : '');
     var p = pages ? plan() : null, el = $('pj-plan');
     if (!p) { el.textContent = 'סופרים עמודים…'; el.className = 'kd-plan'; }
     else if (p.error) { el.textContent = p.error; el.className = 'kd-plan warn'; }
@@ -169,7 +170,7 @@
       a.textContent = outs.length > 1 ? '⬇️ להוריד את כל ' + outs.length + ' התמונות (ZIP)' : '⬇️ להוריד את התמונה';
       var files = outs.map(function (o) { return new File([o.blob], o.name, { type: o.blob.type }); });
       $('pj-share').hidden = !(navigator.canShare && files.length <= 10 && navigator.canShare({ files: files }));
-      $('pj-size').textContent = outs.length + (outs.length > 1 ? ' תמונות' : ' תמונה') + ' · ' + mb(bl.size);
+      $('pj-size').textContent = (outs.length > 1 ? outs.length + ' תמונות' : 'תמונה אחת') + ' · ' + mb(bl.size);
       msg((isSample ? 'מוכן! זו הייתה דוגמה – עכשיו בוחרים את הקובץ שלכם למעלה.' : 'מוכן! ההמרה נעשתה אצלכם במכשיר, שום דבר לא עלה לאינטרנט.') +
         (outs.length > 1 ? ' אפשר גם ללחוץ על תמונה אחת כדי להוריד רק אותה.' : '') +
         (shrunk ? ' עמוד גדול במיוחד הוקטן קצת, כדי שהמכשיר יעמוד בו.' : ''), 'ok');

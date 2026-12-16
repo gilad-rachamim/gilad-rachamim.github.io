@@ -79,6 +79,7 @@
       })();
     }).then(function () { return out.save(); });
   }
+  function pagesText(n) { return n === 1 ? 'עמוד אחד' : n + ' עמודים'; }
   function shrink() {
     if (!file || busy) return;
     busy = true; var my = ++run; result = null; $('pd-out').hidden = true;
@@ -116,7 +117,7 @@
       var a = file.size, b = blob.size;
       $('pd-size-out').innerHTML = '<s>' + mb(a) + '</s> ← ' + mb(b);
       if (limB && b > limB) msg('גם בגודל הכי קטן הקובץ יצא ' + mb(b) + '. אפשר לשלוח בשני חלקים, או לבחור מגבלה גדולה יותר.', 'pd-err');
-      else if (b < a) msg(n + ' עמודים. חיסכון של ' + Math.round((1 - b / a) * 100) + '%.' + (limB ? ' נכנס במגבלה של ' + st.l + ' מ״ב.' + (tryNo > 1 ? ' (הכלי הוריד חדות לבד כדי להיכנס.)' : '') : (b > 2 * 1048576 && st.d !== 90 ? ' עדיין כבד לטופס? לבחור למעלה "עד 2 מ״ב".' : '')), 'pd-ok');
+      else if (b < a) msg(pagesText(n) + '. חיסכון של ' + Math.round((1 - b / a) * 100) + '%.' + (limB ? ' נכנס במגבלה של ' + st.l + ' מ״ב.' + (tryNo > 1 ? ' (הכלי הוריד חדות לבד כדי להיכנס.)' : '') : (b > 2 * 1048576 && st.d !== 90 ? ' עדיין כבד לטופס? לבחור למעלה "עד 2 מ״ב".' : '')), 'pd-ok');
       else msg('הקובץ המקורי כבר היה קל יותר. עדיף לשלוח אותו כמו שהוא.', 'pd-err');
       if (window.toolUsed) window.toolUsed('machshev_pdf', { how: 'shrink', pages: n, d: used[0], q: used[1], l: st.l, tries: tryNo, pct: Math.round((1 - b / a) * 100) });
     }).catch(function (e) {
