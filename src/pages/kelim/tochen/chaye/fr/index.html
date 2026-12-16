@@ -1,0 +1,154 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tochen_chaye_fr",
+ "title": "Animer une photo gratuitement : photo en vidéo 3D | Gilad",
+ "description": "Animer une photo gratuitement : transformez une photo de famille, de maison ou de paysage en courte vidéo 3D avec lumière et musique, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chaye.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment transformer une photo en vidéo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Importez une photo, choisissez le mouvement de la caméra et appuyez sur « Créer la vidéo ».\"}}, {\"@type\": \"Question\", \"name\": \"La photo est-elle envoyée sur internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour la vidéo 3D, non. Pour l’animation IA, seulement quand vous la lancez, elle est envoyée au cloud pour traitement.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle photo convient ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une photo nette avec du proche et du lointain : des personnes devant un paysage, une maison avec une allée, une pièce avec de la profondeur.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on animer une vieille photo de grand-père et grand-mère ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Photographiez la photo imprimée bien droit et avec une bonne lumière, puis importez-la. Pour le mouvement de caméra, choisissez une intensité douce ; pour l’animation IA, préférez une photo où les visages sont bien visibles.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi la photo ne bouge-t-elle presque pas ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elle manque sans doute de profondeur, par exemple un mur, un document ou un très gros plan. Essayez une photo avec quelque chose de proche et quelque chose de lointain.\"}}, {\"@type\": \"Question\", \"name\": \"Combien d’animations IA peut-on faire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu’à 2 par jour, et sans limite pour les partenaires du projet.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chaye-fr.js\" defer></script>",
+ "og_title": "Animer une photo – une vidéo 3D à partir de n’importe quelle photo",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "Animer une photo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Animer une photo : votre image prend vie</h1>
+  <p class="sub">Importez une photo – de la famille, de la maison, d’un paysage ou de tout autre chose – et recevez une courte vidéo en 3D : la caméra entre lentement dans la photo, et le proche et le lointain bougent chacun à son rythme, comme au cinéma. La photo ne quitte pas votre téléphone. Et plus bas, découvrez aussi <a class="gold" href="#ch-ai">l’animation par IA</a> : les personnes sur la photo se sourient et bougent.</p>
+</header>
+<div class="tool no-print" id="ch-tool">
+  <div class="ch-add">
+    <label class="btn btn-gold" for="ch-file">📷 Choisir une photo</label>
+    <input id="ch-file" type="file" accept="image/*" hidden>
+    <button class="btn btn-line btn-sm" type="button" id="ch-demo">La photo d’exemple</button>
+  </div>
+  <p class="ch-hint" id="ch-first" hidden>La première fois, l’outil télécharge le « moteur de profondeur » (42 Mo, une seule fois – il reste ensuite enregistré sur le téléphone). De préférence en Wi-Fi.</p>
+
+  <div id="ch-stage" class="ch-stage">
+    <canvas id="ch-canvas" width="1280" height="960" role="img" aria-label="Aperçu de la vidéo"></canvas>
+    <div id="ch-busy" class="ch-busy" hidden><div class="ch-spin" aria-hidden="true"></div><p id="ch-busy-t">Calcul de la profondeur de la photo…</p><progress id="ch-busy-p" max="1" value="0"></progress></div>
+  </div>
+  <p id="ch-info" class="ch-info" aria-live="polite"></p>
+
+  <form class="k-form ch-opts" id="ch-form" novalidate>
+    <div class="field"><span class="lbl" id="ch-mv-l">Mouvement de la caméra</span>
+      <div class="ch-chips" role="radiogroup" aria-labelledby="ch-mv-l">
+        <label><input type="radio" name="move" value="in" checked><span>On entre dans la photo</span></label>
+        <label><input type="radio" name="move" value="side"><span>D’un côté à l’autre</span></label>
+        <label><input type="radio" name="move" value="orbit"><span>Rotation douce</span></label>
+        <label><input type="radio" name="move" value="rise"><span>On monte</span></label>
+        <label><input type="radio" name="move" value="vertigo"><span>Vertigo, comme au cinéma</span></label>
+      </div>
+    </div>
+    <div class="ch-row">
+      <div class="field"><label for="ch-power">Intensité de la 3D</label><select id="ch-power" name="power"><option value="0.7">Douce</option><option value="1" selected>Normale</option><option value="1.4">Forte</option></select></div>
+      <div class="field"><label for="ch-secs">Durée</label><select id="ch-secs" name="secs"><option value="5">5 secondes</option><option value="7" selected>7 secondes</option><option value="10">10 secondes, au calme</option></select></div>
+    </div>
+    <div class="ch-row">
+      <div class="field"><label for="ch-fx">Ambiance</label><select id="ch-fx" name="fx"><option value="dust" selected>Particules de lumière flottantes</option><option value="glow">Rayon de lumière qui passe</option><option value="warm">Chaud et doux, comme un souvenir</option><option value="none">Sobre, sans ajouts</option></select></div>
+      <div class="field"><label for="ch-music">Musique</label><select id="ch-music" name="music"><option value="calm" selected>Calme et douce</option><option value="joy">Joyeuse</option><option value="none">Sans musique</option></select></div>
+    </div>
+    <div class="ch-row">
+      <div class="field"><label for="ch-size">Format</label><select id="ch-size" name="size"><option value="orig">Comme la photo</option><option value="story">Vertical (statut)</option><option value="square">Carré</option></select></div>
+      <div class="field"><label for="ch-title">Texte à la fin <span class="opt">(facultatif)</span></label><input id="ch-title" name="title" type="text" maxlength="50" placeholder="Famille Cohen · Hanouka 5787"></div>
+    </div>
+  </form>
+
+  <div class="share-row">
+    <button class="btn btn-gold" type="button" id="ch-make">🎬 Créer la vidéo</button>
+  </div>
+  <progress id="ch-prog" max="1" value="0" hidden></progress>
+  <div id="ch-result" hidden>
+    <video id="ch-video" controls playsinline loop></video>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="ch-share"><svg class="ic"><use href="#wa"/></svg> Partager sur WhatsApp</button>
+      <button class="btn btn-line btn-sm" type="button" id="ch-dl">Enregistrer la vidéo</button>
+    </div>
+    <p class="ios-tip" id="ch-tip" hidden>La vidéo est enregistrée. Ouvrez maintenant WhatsApp et joignez-la depuis la galerie ou les fichiers.</p>
+    <p class="disclaimer" id="ch-fmt"></p>
+  </div>
+  <p class="disclaimer">La vidéo est créée sur votre téléphone en temps réel : une vidéo de 7 secondes prend donc environ 7 secondes. Restez sur la page, écran allumé, jusqu’à ce qu’elle soit prête.</p>
+  <p class="disclaimer">Le plus beau résultat : une photo avec du proche et du lointain – des personnes devant un paysage, une maison avec une allée, une pièce avec de la profondeur. Une photo plate d’un mur ou d’un document ne bougera presque pas.</p>
+
+  <section class="ch-ai" id="ch-ai" aria-labelledby="ch-ai-h">
+    <h2 id="ch-ai-h">✨ Animation IA : les personnages sourient et bougent</h2>
+    <p class="ch-ai-sub">Ici, une intelligence artificielle dans le cloud crée à partir de la photo une vraie vidéo de 5 secondes : les personnes se sourient, font signe de la main ou rient ensemble – et dans un paysage, les feuilles et les nuages bougent. Cela prend environ une minute.</p>
+    <div class="ch-chips" role="radiogroup" aria-label="Ce qui se passera dans la vidéo">
+      <label><input type="radio" name="aist" value="smile" checked><span>😊 Ils se sourient</span></label>
+      <label><input type="radio" name="aist" value="wave"><span>👋 Un signe de la main</span></label>
+      <label><input type="radio" name="aist" value="joy"><span>😄 Ils rient ensemble</span></label>
+      <label><input type="radio" name="aist" value="nature"><span>🍃 Vent et mouvement dans le paysage</span></label>
+    </div>
+    <label class="check ch-ok"><input type="checkbox" id="ch-ok"> <span>J’ai l’autorisation d’utiliser la photo, et les personnes qui y figurent sont d’accord.</span></label>
+    <div class="share-row"><button class="btn btn-gold" type="button" id="ch-ai-go">✨ Animer la photo avec l’IA</button></div>
+    <p id="ch-ai-info" class="ch-info" aria-live="polite"></p>
+    <progress id="ch-ai-prog" max="1" value="0" hidden></progress>
+    <div id="ch-ai-result" hidden>
+      <video id="ch-ai-video" controls playsinline loop></video>
+      <div class="share-row">
+        <button class="btn btn-gold btn-sm" type="button" id="ch-ai-share"><svg class="ic"><use href="#wa"/></svg> Partager sur WhatsApp</button>
+        <button class="btn btn-line btn-sm" type="button" id="ch-ai-dl">Enregistrer la vidéo</button>
+      </div>
+    </div>
+    <p class="disclaimer no-app">Jusqu’à 2 vidéos d’animation IA par jour et par personne, et sans limite pour les partenaires. Chacune de ces vidéos me coûte de l’argent dans le cloud, et je l’offre gratuitement et avec amour. La vidéo 3D ci-dessus est sans limite pour tous.</p>
+    <details class="ch-partner" id="ch-partner"><summary>🤝 Vous voulez un accès sans limite ? Devenez partenaire du service cloud</summary>
+      <p>Pour participer aux frais du cloud : 20 ₪ par Bit ou PayBox au numéro <b dir="ltr" style="white-space:nowrap">058-404-9049</b>, puis envoyez-moi un message sur WhatsApp. Je vous enverrai un code partenaire personnel, qui donne l’animation IA sans limite.</p>
+      <div class="actions"><button class="btn btn-gold btn-sm" type="button" data-donate="copy" data-num="0584049049">Copier le numéro</button><a class="btn btn-line btn-sm" href="https://wa.me/972584049049?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%94%D7%A2%D7%91%D7%A8%D7%AA%D7%99%2020%20%E2%82%AA%20%D7%9C%D7%A9%D7%99%D7%A8%D7%95%D7%AA%20%D7%94%D7%A2%D7%A0%D7%9F%20%D7%A9%D7%9C%20%22%D7%AA%D7%9E%D7%95%D7%A0%D7%94%20%D7%A9%D7%9E%D7%AA%D7%A2%D7%95%D7%A8%D7%A8%D7%AA%22%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%95%D7%93%20%D7%A9%D7%95%D7%AA%D7%A3" target="_blank" rel="noopener">M’envoyer un message</a></div>
+      <div class="field"><label for="ch-code">Vous avez un code partenaire ?</label><input id="ch-code" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="000-00000" dir="ltr"></div>
+    </details>
+    <p class="disclaimer"><b>Confidentialité de l’animation IA :</b> Seulement ici, et seulement quand vous appuyez sur le bouton, la photo est envoyée à un serveur de traitement dans le cloud (Runpod) pour créer la vidéo. Elle n’est pas conservée chez nous. La vidéo créée est gardée dans le cloud sous un lien secret pendant 7 jours au maximum, puis supprimée.</p>
+  </section>
+</div>
+
+<div class="tool no-print">
+  <details class="disclaimer"><summary>Confidentialité : qu’est-ce qui sort du téléphone ?</summary>
+    <p><b>Pour la vidéo 3D – rien.</b> (Pour l’animation IA, et seulement quand vous la lancez, la photo est envoyée au cloud pour traitement – voir plus haut.) La photo est ouverte uniquement dans votre navigateur. Le « moteur de profondeur » (un petit modèle d’intelligence artificielle appelé Depth Anything) tourne lui aussi sur le téléphone, et la vidéo y est créée. Aucune photo n’est envoyée à un serveur ni conservée chez nous, et quand vous fermez la page elle en est effacée. Seuls vos choix (mouvement, durée, musique) sont gardés sur le téléphone, pour ne pas avoir à les refaire.</p>
+    <p>La musique est créée dans le navigateur : des notes simples écrites pour les outils du site. La photo d’exemple : une ruelle de la vieille ville de Safed, issue du site Pikiwiki, domaine public (Wikimedia Commons).</p>
+  </details>
+  <p class="disclaimer">Fait partie des <a class="gold" href="/kelim/tochen/">outils de création de contenu (en hébreu)</a>. Voir aussi : <a class="gold" href="/kelim/tochen/matzeget/">diaporama et album pour un événement (en hébreu)</a> · <a class="gold" href="/kelim/tochen/gdalim/fr/">une image pour tous les écrans</a> · <a class="gold" href="/kelim/tochen/studio/">studio de design (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Animer une photo : une vidéo 3D à partir d’une photo ordinaire</h2>
+  <p>Importez une photo de la famille, de la maison ou d’un paysage et recevez une courte vidéo : la caméra entre lentement dans la photo, se déplace d’un côté à l’autre ou tourne. Choisissez le mouvement, l’intensité, la durée, l’effet de lumière et la musique.</p>
+  <h3>Animation dans le cloud</h3>
+  <p>Il existe aussi l’animation IA : une intelligence artificielle dans le cloud crée à partir de la photo une vidéo de 5 secondes où les personnes sourient, font signe ou rient. Jusqu’à 2 vidéos d’animation par jour et par personne, et sans limite pour les partenaires du projet. N’utilisez qu’une photo que vous avez le droit d’utiliser.</p>
+  <p>Pour la vidéo 3D, rien ne sort du téléphone. Pour l’animation IA, et seulement quand vous la lancez, la photo est envoyée au cloud pour traitement. Le mieux : une photo avec du proche et du lointain. Tous les outils de contenu : <a class="gold" href="/kelim/">les outils de Gilad Rahamim (en hébreu)</a>.</p>
+  <h2>Animer une photo : deux méthodes</h2>
+  <p>La première méthode est le mouvement de caméra. L’outil calcule ce qui est proche et ce qui est loin dans la photo, puis la caméra avance, se déplace d’un côté à l’autre, tourne doucement ou monte, et le proche et le lointain bougent chacun à son rythme. La deuxième méthode est l’animation IA : une intelligence artificielle crée une courte vidéo où les personnes de la photo bougent et sourient. La première se déroule entièrement sur le téléphone, la seconde dans le cloud.</p>
+  <h3>Quand choisir chaque méthode</h3>
+  <p>Pour un paysage, une maison, une pièce ou une grande photo de groupe, le mouvement de caméra paraît le plus naturel : la photo reste telle quelle et gagne seulement en profondeur. Pour la photo d’une personne seule ou d’un couple, quand on veut que les visages « s’éveillent », l’animation IA convient. On peut aussi faire les deux à partir de la même photo et garder la plus belle.</p>
+  <h2>Transformer une photo en vidéo pour le statut ou la famille</h2>
+  <p>Choisissez une durée de 5, 7 ou 10 secondes, une ambiance comme des particules de lumière ou une lumière chaude et douce, une musique calme ou joyeuse, et un format : comme la photo, vertical pour le statut, ou carré. Vous pouvez ajouter un texte à la fin, par exemple un nom et une date. Enregistrez la vidéo sur le téléphone et envoyez-la sur WhatsApp. C’est idéal pour une vieille photo de grand-père et grand-mère, une photo de mariage ou un paysage de vacances.</p>
+  <h3>Comment choisir une photo qui s’anime bien</h3>
+  <ul>
+    <li>Elle contient du proche et du lointain : des personnes devant un paysage, un chemin qui mène à une maison, une pièce avec de la profondeur.</li>
+    <li>Elle est nette, et ce n’est pas une petite capture d’écran ni une photo transférée plusieurs fois sur WhatsApp qui a perdu en qualité.</li>
+    <li>Les visages sont bien visibles et de face, si vous voulez l’animation IA.</li>
+    <li>Une vieille photo imprimée ? Photographiez-la bien droit, à la lumière du jour et sans reflets, puis recadrez les bords.</li>
+  </ul>
+  <h3>Les erreurs fréquentes</h3>
+  <p>Une intensité de mouvement trop forte étire les bords et déforme les personnes. Commencez avec une intensité faible et augmentez seulement si nécessaire. Un mouvement simple, comme une lente avancée, rend presque toujours mieux qu’une forte rotation. Et pour une vidéo de statut, choisissez le format vertical afin d’éviter les bandes noires.</p>
+  <h3>Bon à savoir</h3>
+  <p>La première fois, l’outil télécharge un moteur de profondeur d’environ 42 Mo : mieux vaut être en Wi-Fi. Il reste ensuite enregistré sur le téléphone. Une photo plate, comme un mur ou un document, ne bougera presque pas. Sans inscription et sans publicité. Vous voulez mettre la vidéo dans le diaporama d’un événement ? Il y a aussi le <a class="gold" href="/kelim/tochen/matzeget/">diaporama pour bar-mitsva et mariage (en hébreu)</a>, et pour adapter la photo à chaque écran <a class="gold" href="/kelim/tochen/gdalim/fr/">redimensionner une image</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment transformer une photo en vidéo ?</summary><p>Importez une photo, choisissez le mouvement de la caméra et appuyez sur « Créer la vidéo ».</p></details>
+  <details><summary>La photo est-elle envoyée sur internet ?</summary><p>Pour la vidéo 3D, non. Pour l’animation IA, seulement quand vous la lancez, elle est envoyée au cloud pour traitement.</p></details>
+  <details><summary>Quelle photo convient ?</summary><p>Une photo nette avec du proche et du lointain : des personnes devant un paysage, une maison avec une allée, une pièce avec de la profondeur.</p></details>
+  <details><summary>Peut-on animer une vieille photo de grand-père et grand-mère ?</summary><p>Oui. Photographiez la photo imprimée bien droit et avec une bonne lumière, puis importez-la. Pour le mouvement de caméra, choisissez une intensité douce ; pour l’animation IA, préférez une photo où les visages sont bien visibles.</p></details>
+  <details><summary>Pourquoi la photo ne bouge-t-elle presque pas ?</summary><p>Elle manque sans doute de profondeur, par exemple un mur, un document ou un très gros plan. Essayez une photo avec quelque chose de proche et quelque chose de lointain.</p></details>
+  <details class="no-app"><summary>Combien d’animations IA peut-on faire ?</summary><p>Jusqu’à 2 par jour, et sans limite pour les partenaires du projet.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
