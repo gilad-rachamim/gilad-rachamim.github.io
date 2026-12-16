@@ -64,23 +64,40 @@ def cast_heights():
     return {m.group(1): float(m.group(2)) for m in re.finditer(r"\n    (\w+):\s*\{ h: ([\d.]+)", open(os.path.join(PIL, 'art.js'), encoding='utf-8').read())}
 
 
+FEET_MAX = 885   # קו הרצפה המקסימלי (פיקסלים): נשאר רווח של 40+ עד תיבת הכתובית
+TOP_MIN = 16
+
+
 def fit_cam(cam, actors, dy, H_OF):
-    """מקטין זום של שוט עד שאף דמות לא נחתכת בגבולות הפריים (אותה גיאומטריה כמו gate_serial.frame_cuts)."""
+    """מקטין זום ומזיז את הקרקע (dy) כך שבכל שוט: אין דמות שנחתכת בפריים ורגליה מעל קו הכתוביות (אותה גיאומטריה כמו gate_serial.frame_cuts).
+    מחזיר (cam, dy)."""
     cam = list(cam)
+    ps = [a for a in actors if a['k'] not in NON_PERSON and a['k'] in H_OF]
     for idx in (1, 3):
-        z = cam[idx]
-        cx = cam[0] if idx == 1 else cam[2]
-        for a in actors:
-            if a['k'] in NON_PERSON or a['k'] not in H_OF:
-                continue
+        z = cam[idx]; cx = cam[0] if idx == 1 else cam[2]
+        for a in ps:
             sc = a.get('s', 1) * H_OF[a['k']]
-            coef = 120 + a.get('y', 0) - 620 * sc
-            if coef < 0:
-                z = min(z, (720 + dy - 16) / -coef)   # top >= 6
-            d = abs(a.get('x', 0) - cx) + 140 * sc
-            z = min(z, 950 / d)
-        cam[idx] = max(0.9, round(min(cam[idx], z), 3))
-    return cam
+            z = min(z, 950 / (abs(a.get('x', 0) - cx) + 140 * sc))
+        cam[idx] = z
+    for _ in range(80):
+        ok = True
+        need = None
+        for z in (cam[1], cam[3]):
+            for a in ps:
+                sc = a.get('s', 1) * H_OF[a['k']]
+                lo = TOP_MIN + 620 * sc * z - a.get('y', 0) * z          # fy מינימלי כדי שהראש לא ייחתך
+                hi = FEET_MAX - a.get('y', 0) * z                # fy מקסימלי: הרגליים מעל הכתוביות
+                need = (lo, hi) if need is None else (max(need[0], lo), min(need[1], hi))
+        if need is None:
+            break
+        dys = [need[0] - (720 + 120 * z) for z in (cam[1], cam[3])]
+        dym = [need[1] - (720 + 120 * z) for z in (cam[1], cam[3])]
+        # dy אחד לכל השוט: צריך max(dys) <= min(dym)
+        if max(dys) <= min(dym) + 1e-6 and need[0] <= need[1]:
+            dy = max(dy, max(dys)); dy = min(dy, min(dym)); break
+        cam[1] *= 0.97; cam[3] *= 0.97
+    cam = [cam[0], max(0.85, round(cam[1], 3)), cam[2], max(0.85, round(cam[3], 3))]
+    return cam, round(dy, 1)
 
 
 def decode(mp3):
@@ -140,8 +157,8 @@ def build(spec, src, n, vertical=False):
             if q % 2:
                 fx = sh.get('focus', cam[0])
                 cam = list(sh['cam2']) if sh.get('cam2') else [fx, cam[1] + 0.3, fx, cam[3] + 0.34]
-            cam = fit_cam(cam, sh.get('a', []), sh.get('dy', 0), H_OF)
-            seg.append(dict(sh, t0=cuts[q], t1=cuts[q + 1], cam=cam, src_i=i, seg=q))
+            cam, dy_ = fit_cam(cam, sh.get('a', []), sh.get('dy', 0), H_OF)
+            seg.append(dict(sh, t0=cuts[q], t1=cuts[q + 1], cam=cam, dy=dy_, src_i=i, seg=q))
     n_f = int(total * FPS) + 1
     track = np.zeros(int(total * SR) + SR, np.float32)
     i0 = int(pre * SR)

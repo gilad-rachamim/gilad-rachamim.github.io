@@ -50,6 +50,9 @@ def frame_cuts(info):
                 sx = W_ / 2 + (a.get('x', 0) - cx) * zr
                 top = fy + a.get('y', 0) * zr - 620 * sc * zr
                 half = 140 * sc * zr
+                feet = fy + a.get('y', 0) * zr
+                if feet > 885.5:
+                    cut.append('%s@%.0fs רגליים נמוכות מדי (%.0f)' % (a['k'], sg['t0'], feet))
                 if top < 16 or sx - half < 0 or sx + half > W_:
                     cut.append('%s@%.0fs(%s) top=%.0f x=%.0f..%.0f' % (a['k'], sg['t0'], 'התחלה' if e == 0 else 'סוף', top, sx - half, sx + half))
     return cut

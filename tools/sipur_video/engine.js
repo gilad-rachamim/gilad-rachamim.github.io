@@ -194,10 +194,10 @@
     lines.forEach((l, i) => stroked(c, l, x, y + (i - (lines.length - 1) / 2) * px * 1.12, col, px * 0.2, stroke));
     c.restore(); return lines.length * px * 1.12;
   }
-  const sh = w => w.replace(/([.,?!:])$/, '\u2009\u2009$1');
+  const sh = w => w.replace(/([.,?!:"]+)$/, '\u2009\u2009$1').replace(/^(["]+)/, '$1\u2009');
   function caption(c, W, H, t) {
     const cap = D.caps.find(q => t >= q.t0 && t < q.t1); if (!cap) return;
-    let px = D.vertical ? 98 : (cap.intro ? 120 : 92); const y = D.vertical ? 1540 : (cap.intro ? 985 : 1005);
+    let px = D.vertical ? 98 : (cap.intro ? 120 : 92); const y = D.vertical ? 1540 : (cap.intro ? 1000 : 1005);
     c.save(); c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
     const meas = () => { c.font = FONT(px); const sp = px * 0.3, ws = cap.words.map(w => c.measureText(sh(w.w)).width); return { sp, ws, tot: ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1) }; };
     let m = meas(); while (m.tot > W * 0.9 && px > 40) { px -= 4; m = meas(); }
@@ -239,7 +239,7 @@
     const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#ffd400'); g.addColorStop(0.5, '#ff8a1f'); g.addColorStop(1, '#ff2e74'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     burst(c, W, H, t, W / 2, H * 0.62, 'rgba(255,255,255,.17)');
     const r = A.rnd(9); for (let i = 0; i < 40; i++) { c.save(); c.globalAlpha = 0.35 + 0.35 * Math.sin(t * 3 + i); A.star5(c, r() * W, r() * H, 8 + r() * 16, '#ffffff'); c.restore(); }
-    scene(c, W, H, Object.assign({}, o.shot, { nobg: true, dy: 90, cam: [0, 0.8, 0, 0.84] }), t / o.t1, t, 0);
+    scene(c, W, H, Object.assign({}, o.shot, { nobg: true, dy: 40, cam: [0, 0.75, 0, 0.78] }), t / o.t1, t, 0);
     const pop = 1 + 0.1 * (1 - ease(clamp(t / 0.35, 0, 1)));
     if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 205, V ? 130 : 140, W * 0.94, '#ffffff', '#5b1fb0');
     const qy = V ? 560 : 345;
