@@ -1,0 +1,144 @@
+<!--meta {
+ "site": "kesef",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "delek_fr",
+ "title": "Calcul carburant trajet : coût et consommation d'essence",
+ "description": "Calcul carburant trajet gratuit : coût selon la distance et la consommation, partage entre passagers, budget mensuel. Sans inscription ni publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#delek [hidden]{display:none!important}.dk-row{display:flex;flex-wrap:wrap;gap:.7rem;margin:.6rem 0}.dk-row .field{flex:1 1 9rem;margin:0}.dk-row input,.dk-row select{width:100%;min-height:44px}.dk-seg{display:flex;gap:.4rem;margin:.3rem 0}.dk-seg button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--parchment);cursor:pointer}.dk-seg button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(216,178,90,.14)}.dk-chk{display:flex;align-items:center;gap:.5rem;margin:.5rem 0;min-height:44px}.dk-res{margin-top:.8rem}.dk-res .big{font-size:2rem}.dk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.5rem}.dk-grid div{border:1px solid var(--line);border-radius:12px;padding:.6rem;text-align:center}.dk-grid b{display:block;font-size:1.25rem;color:var(--cream)}.dk-grid span{font-size:.85rem;color:var(--parchment)}.dk-acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}.dk-acts button,.dk-acts a{min-height:44px;padding:.5rem .9rem;border-radius:99px;border:1px solid var(--gold);color:var(--cream);background:transparent;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}.dk-price{font-size:.92rem;color:var(--parchment);margin:.4rem 0}.dk-cars{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}@media(max-width:520px){.dk-cars{grid-template-columns:1fr}}.dk-cars .box2{border:1px solid var(--line);border-radius:12px;padding:.7rem}.dk-cars h3{margin:.1rem 0 .4rem;font-size:1.05rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment calculer le coût du carburant d'un trajet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divisez la distance en km par la consommation de la voiture (km par litre), puis multipliez par le prix du litre. Par exemple, 100 km à 15 km par litre font environ 6,7 litres, soit environ 51 ₪ au prix de 7,61 ₪ le litre.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer la consommation de carburant de sa voiture ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Faites le plein jusqu'au bout, remettez à zéro le compteur journalier, roulez quelques jours et refaites le plein jusqu'au bout. Divisez les kilomètres parcourus par les litres ajoutés : c'est votre consommation réelle en km par litre.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre km par litre et litres aux 100 km ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est la même mesure sous deux formes. En Israël, on parle habituellement de km par litre ; dans les fiches des constructeurs et en Europe, de litres aux 100 km. 15 km par litre font environ 6,7 litres aux 100 km. Le calculateur comporte un sélecteur pour passer de l'une à l'autre.\"}}, {\"@type\": \"Question\", \"name\": \"Quel prix du carburant le calculateur utilise-t-il ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le prix de l'essence 95 en libre-service, soit le prix réglementé du ministère de l'Énergie pour le mois en cours, TVA comprise. Vous pouvez le remplacer par n'importe quel autre prix, par exemple pour le service complet, le gazole ou une station moins chère.\"}}, {\"@type\": \"Question\", \"name\": \"Comment partager le coût du carburant entre passagers ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Indiquez combien de personnes voyagent dans la voiture (conducteur compris, ou sans lui s'il ne participe pas), et le calculateur divise le coût du trajet à parts égales. Vous pouvez envoyer le récapitulatif aux autres passagers sur WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on comparer une voiture électrique à une voiture à essence ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Dans la comparaison entre deux véhicules, choisissez « Électrique » pour l'un d'eux, saisissez les kWh aux 100 km et le prix du kWh selon votre facture d'électricité, et voyez ce que coûte chaque véhicule par an.\"}}, {\"@type\": \"Question\", \"name\": \"Mes données sont-elles envoyées quelque part ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le calcul se fait dans le téléphone, et les données sont enregistrées uniquement dans votre navigateur pour vous éviter de les saisir à nouveau.\"}}, {\"@type\": \"Question\", \"name\": \"Le calculateur est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il est gratuit, sans limite, sans inscription et sans publicité, dans le cadre d'un projet de bienfaisance.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-delek-price-fr.js\" defer></script><script src=\"/assets/kesef-delek-fr.js\" defer></script>",
+ "og_title": "Calcul carburant trajet : combien coûte la route, à partager",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Calculateur de carburant",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calcul carburant trajet : combien coûte la route ?</h1>
+  <p class="sub">Saisissez la distance et la consommation, et voyez aussitôt combien coûte le trajet, combien paie chaque passager, et ce que cela représente par mois et par an. Vous pouvez aussi comparer deux véhicules, y compris une voiture électrique.</p>
+</header>
+
+<div class="tool" id="delek">
+  <section class="box" aria-labelledby="dk-h1">
+    <h2 id="dk-h1">Coût du trajet</h2>
+    <div class="dk-row">
+      <label class="field"><span>Distance (km)</span><input id="dk-km" class="num-in" inputmode="decimal" placeholder="100"></label>
+      <label class="field"><span>Passagers</span><input id="dk-pax" class="num-in" inputmode="numeric" placeholder="1"></label>
+    </div>
+    <label class="dk-chk"><input id="dk-rt" type="checkbox"> Aller-retour</label>
+    <div class="dk-seg" role="group" aria-label="Unité de consommation">
+      <button type="button" id="dk-u1" aria-pressed="true">km par litre</button>
+      <button type="button" id="dk-u2" aria-pressed="false">litres aux 100 km</button>
+    </div>
+    <div class="dk-row">
+      <label class="field"><span id="dk-clbl">Consommation de carburant (km par litre)</span><input id="dk-cons" class="num-in" inputmode="decimal" placeholder="15"></label>
+      <label class="field"><span>Prix au litre (₪)</span><input id="dk-price" class="num-in" inputmode="decimal" placeholder="7.61"></label>
+    </div>
+    <p class="dk-price" id="dk-pnote"></p>
+    <div class="dk-res" aria-live="polite">
+      <div class="lbl">Coût du trajet</div>
+      <div class="big" id="dk-cost">-</div>
+      <div class="dk-grid">
+        <div><b id="dk-liters">-</b><span>Litres</span></div>
+        <div><b id="dk-per">-</b><span>Par passager</span></div>
+        <div><b id="dk-perkm">-</b><span>Coût au km</span></div>
+        <div><b id="dk-dist">-</b><span>Distance totale</span></div>
+      </div>
+      <p class="note" id="dk-way"></p>
+    </div>
+    <div class="dk-acts no-print">
+      <button type="button" id="dk-copy">📋 Copier</button>
+      <a href="#" id="dk-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer sur WhatsApp</a>
+      <a href="/kelim/kehila/trempim/">🚗 Covoiturage (en hébreu)</a>
+    </div>
+  </section>
+
+  <section class="box" aria-labelledby="dk-h2">
+    <h2 id="dk-h2">Dépense mensuelle et annuelle</h2>
+    <div class="dk-row">
+      <label class="field"><span>km par mois</span><input id="dk-mkm" class="num-in" inputmode="decimal" placeholder="1500"></label>
+    </div>
+    <div class="dk-grid" aria-live="polite">
+      <div><b id="dk-month">-</b><span>Par mois</span></div>
+      <div><b id="dk-year">-</b><span>Par an</span></div>
+    </div>
+    <p class="note">Selon la consommation et le prix indiqués ci-dessus.</p>
+  </section>
+
+  <section class="box" aria-labelledby="dk-h3">
+    <h2 id="dk-h3">Comparaison entre deux véhicules</h2>
+    <div class="dk-row">
+      <label class="field"><span>km par an</span><input id="dk-ykm" class="num-in" inputmode="decimal" placeholder="18000"></label>
+    </div>
+    <div class="dk-cars">
+      <div class="box2">
+        <h3>Véhicule A</h3>
+        <label class="field"><span>Type</span><select id="dk-at"><option value="f">Carburant</option><option value="e">Électrique</option></select></label>
+        <label class="field"><span id="dk-al">km par litre</span><input id="dk-ac" class="num-in" inputmode="decimal" placeholder="12"></label>
+        <label class="field" id="dk-ap-w" hidden><span>Prix du kWh (₪)</span><input id="dk-ap" class="num-in" inputmode="decimal" placeholder="Selon la facture d'électricité"></label>
+      </div>
+      <div class="box2">
+        <h3>Véhicule B</h3>
+        <label class="field"><span>Type</span><select id="dk-bt"><option value="f">Carburant</option><option value="e" selected>Électrique</option></select></label>
+        <label class="field"><span id="dk-bl">kWh aux 100 km</span><input id="dk-bc" class="num-in" inputmode="decimal" placeholder="16"></label>
+        <label class="field" id="dk-bp-w"><span>Prix du kWh (₪)</span><input id="dk-bp" class="num-in" inputmode="decimal" placeholder="Selon la facture d'électricité"></label>
+      </div>
+    </div>
+    <div class="dk-res" aria-live="polite">
+      <div class="dk-grid"><div><b id="dk-ca">-</b><span>Véhicule A par an</span></div><div><b id="dk-cb">-</b><span>Véhicule B par an</span></div></div>
+      <p class="note" id="dk-diff"></p>
+    </div>
+    <p class="note">Le tarif de l'électricité varie selon le compteur du domicile ou la borne de recharge, il n'y a donc pas ici de prix fixe du kWh. Saisissez le tarif figurant sur votre facture.</p>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Ce que vous saisissez n'est envoyé nulle part. Le calcul se fait sur le téléphone, et les données sont enregistrées uniquement dans votre navigateur.</span></div>
+</div>
+
+<p class="not-advice"><b>C'est un calculateur, pas un conseil.</b> Le résultat est une estimation d'après les données saisies. La consommation réelle dépend de la conduite, de la charge et de la météo.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Calculateur de carburant : combien coûte la route</h2>
+  <p>Le calculateur de carburant répond à la question la plus simple avant chaque trajet : combien cela va-t-il me coûter ? Saisissez le nombre de kilomètres à parcourir, la consommation de votre voiture et le prix du litre : le calculateur donne le coût du trajet, la quantité de carburant nécessaire et le coût par kilomètre. Il sert aussi bien pour le trajet vers le travail que pour une excursion en Israël ou un voyage à un mariage à l'autre bout du pays.</p>
+  <h3>Comment calculer le coût du carburant d'un trajet</h3>
+  <p>La formule est simple : la distance divisée par la consommation en km par litre, multipliée par le prix du litre. Si la voiture fait 15 km par litre et que vous roulez 100 km, il vous faudra environ 6,7 litres. Au prix de 7,61 ₪ le litre, cela fait environ 51 ₪. Un aller-retour double la distance : il est donc généralement utile de cocher la case « Aller-retour » quand vous rentrez le même jour.</p>
+  <h3>Calcul de consommation : combien consomme ma voiture</h3>
+  <p>La valeur publiée par le constructeur est une consommation mesurée en laboratoire, et la consommation réelle est généralement plus élevée de 10 % à 25 %. La méthode précise pour la mesurer : faites le plein jusqu'au bout, remettez à zéro le compteur journalier et, après quelques jours de conduite, refaites le plein jusqu'au bout. Divisez les kilomètres parcourus par le nombre de litres ajoutés, et vous obtenez votre consommation en km par litre. Vous mesurez ainsi votre propre conduite, et non le chiffre de la brochure.</p>
+  <h3>km par litre ou litres aux 100 km</h3>
+  <p>En Israël, on parle généralement de km par litre ; dans les fiches des constructeurs et en Europe, de litres aux 100 km. Il s'agit de la même mesure : 100 divisé par la consommation en km par litre donne la consommation en litres aux 100 km. Une voiture qui fait 12,5 km par litre consomme 8 litres aux 100 km. Le calculateur comporte un sélecteur pour passer d'une unité à l'autre, de sorte que vous pouvez saisir ce qui figure sur votre fiche technique.</p>
+  <h3>Partager le coût du trajet entre les passagers</h3>
+  <p>Vous voyagez ensemble pour aller au travail, en excursion ou à un événement, et vous voulez partager l'essence équitablement ? Indiquez le nombre de passagers et le calculateur divise le coût à parts égales. Vous pouvez envoyer le récapitulatif sur WhatsApp à tous ceux qui voyagent avec vous, pour que personne n'ait à calculer de tête. Pour les trajets réguliers avec des voisins ou des collègues, il existe aussi <a class="gold" href="/kelim/kehila/trempim/">un tableau de covoiturage (en hébreu)</a> gratuit.</p>
+  <h2>Le prix du carburant utilisé</h2>
+  <p>Le calculateur part du prix réglementé de l'essence 95 en libre-service, tel que le ministère de l'Énergie le publie au début de chaque mois, TVA comprise. Le prix est actualisé chaque mois, et le calculateur indique à quel mois il se rapporte. Certaines stations vendent moins cher et le service complet coûte plus cher : vous pouvez donc remplacer le prix par la valeur de votre choix, y compris pour le gazole.</p>
+  <h3>Pourquoi le prix de l'essence change chaque mois</h3>
+  <p>En Israël, le prix de l'essence est réglementé et fixé chaque mois selon le prix du carburant sur le marché mondial, le cours du dollar, l'accise et la TVA. Quand le prix mondial baisse, le prix à la pompe baisse aussi au début du mois suivant. Le coût d'un même itinéraire change donc d'un mois à l'autre, et il vaut la peine de refaire le calcul quand on prépare un long trajet.</p>
+  <h2>Dépense mensuelle et annuelle en carburant</h2>
+  <p>Si vous savez combien de kilomètres vous parcourez par mois, le calculateur montre ce que cela représente par mois et par an. C'est utile pour vérifier les frais de voiture dans le budget familial, et avant de décider s'il vaut la peine de travailler près de chez soi. Pour aller plus loin dans la gestion de l'argent : <a class="gold" href="/kesef/taktziv/fr/">Budget</a>, <a class="gold" href="/kesef/achuzim/fr/">Calculateur de pourcentages</a> et<a class="gold" href="/kesef/fr/">Tous les outils pour l'argent</a>.</p>
+  <h3>Comparaison entre une voiture à essence et une voiture électrique</h3>
+  <p>Pour comparer deux véhicules, saisissez le nombre de kilomètres que vous parcourez par an et la consommation de chaque véhicule. Pour une voiture électrique, saisissez les kWh aux 100 km et le prix du kWh selon votre facture d'électricité, car le tarif à domicile diffère de celui d'une borne de recharge publique. Le calculateur montre ce que coûte chaque véhicule par an et l'écart entre les deux. C'est une comparaison du carburant et de l'électricité uniquement : elle n'inclut ni l'assurance, ni la taxe d'immatriculation, ni l'entretien, ni la décote.</p>
+  <h3>Comment réduire ses dépenses de carburant</h3>
+  <p>Quelques habitudes simples économisent du carburant : accélérer en douceur, maintenir une bonne pression des pneus, ne pas transporter de poids inutile, couper le moteur lors d'un long arrêt et organiser ses déplacements pour ne pas traverser la moitié de la ville pour une seule course. Partager les trajets avec d'autres réduit aussi nettement le coût pour chacun.</p>
+  <h3>Conduite en ville, sur route interurbaine et dans les embouteillages</h3>
+  <p>La consommation n'est pas constante : en ville, avec de nombreux arrêts et redémarrages, la voiture consomme plus qu'en conduite continue sur une voie rapide à vitesse raisonnable. Si vous roulez surtout dans les embouteillages, mieux vaut saisir des km par litre inférieurs à ceux de la fiche technique. Vous pouvez faire le calcul deux fois, une fois avec la consommation urbaine et une fois avec la consommation interurbaine, pour obtenir une fourchette de coûts réaliste pour un trajet qui combine les deux types de routes.</p>
+  <h3>Remboursement des frais de déplacement d'un salarié</h3>
+  <p>De nombreux employeurs remboursent les frais de déplacement au kilomètre ou selon un barème fixé par accord. Le calculateur ne donne qu'une estimation du coût du carburant lui-même : il convient donc pour une vérification approximative, mais ne remplace pas le barème officiel de votre contrat de travail ou du règlement de votre organisme.</p>
+  <h3>Source du prix du carburant</h3>
+  <p>La source du prix est la publication de l'Administration des carburants et du gaz du ministère de l'Énergie sur le prix maximal au consommateur. Si le prix de votre station est différent, saisissez-le dans le champ du prix, et le calcul est mis à jour.</p>
+  <h3>Pourquoi c'est gratuit</h3>
+  <p>Le calculateur fait partie du projet d'outils de Gilad Rahamim : sans limite, sans inscription et sans publicité. Ce que vous saisissez n'est envoyé à aucun serveur. Autres outils sur les transports : <a class="gold" href="/kelim/kehila/trempim/">Covoiturage entre localités (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment calculer le coût du carburant d'un trajet ?</summary><p>Divisez la distance en km par la consommation de la voiture (km par litre), puis multipliez par le prix du litre. Par exemple, 100 km à 15 km par litre font environ 6,7 litres, soit environ 51 ₪ au prix de 7,61 ₪ le litre.</p></details>
+  <details><summary>Comment calculer la consommation de carburant de sa voiture ?</summary><p>Faites le plein jusqu'au bout, remettez à zéro le compteur journalier, roulez quelques jours et refaites le plein jusqu'au bout. Divisez les kilomètres parcourus par les litres ajoutés : c'est votre consommation réelle en km par litre.</p></details>
+  <details><summary>Quelle différence entre km par litre et litres aux 100 km ?</summary><p>C'est la même mesure sous deux formes. En Israël, on parle habituellement de km par litre ; dans les fiches des constructeurs et en Europe, de litres aux 100 km. 15 km par litre font environ 6,7 litres aux 100 km. Le calculateur comporte un sélecteur pour passer de l'une à l'autre.</p></details>
+  <details><summary>Quel prix du carburant le calculateur utilise-t-il ?</summary><p>Le prix de l'essence 95 en libre-service, soit le prix réglementé du ministère de l'Énergie pour le mois en cours, TVA comprise. Vous pouvez le remplacer par n'importe quel autre prix, par exemple pour le service complet, le gazole ou une station moins chère.</p></details>
+  <details><summary>Comment partager le coût du carburant entre passagers ?</summary><p>Indiquez combien de personnes voyagent dans la voiture (conducteur compris, ou sans lui s'il ne participe pas), et le calculateur divise le coût du trajet à parts égales. Vous pouvez envoyer le récapitulatif aux autres passagers sur WhatsApp.</p></details>
+  <details><summary>Peut-on comparer une voiture électrique à une voiture à essence ?</summary><p>Oui. Dans la comparaison entre deux véhicules, choisissez « Électrique » pour l'un d'eux, saisissez les kWh aux 100 km et le prix du kWh selon votre facture d'électricité, et voyez ce que coûte chaque véhicule par an.</p></details>
+  <details><summary>Mes données sont-elles envoyées quelque part ?</summary><p>Non. Le calcul se fait dans le téléphone, et les données sont enregistrées uniquement dans votre navigateur pour vous éviter de les saisir à nouveau.</p></details>
+  <details><summary>Le calculateur est-il gratuit ?</summary><p>Oui. Il est gratuit, sans limite, sans inscription et sans publicité, dans le cadre d'un projet de bienfaisance.</p></details>
+</section>
+<!--/seo-txt-->
+
