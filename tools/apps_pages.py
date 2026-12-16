@@ -275,7 +275,7 @@ def apps_page(apps):
   <p class="lead2">אני גילעד רחמים, נכה צה"ל. נפצעתי בחאן יונס, ובזמן השיקום התחלתי לבנות כלים קטנים שהיו חסרים לי. היום זה מיזם חסד: הכול בחינם, לכל אחד, בלי הרשמה ובלי פרסומות. האפליקציות הן הדרך להביא את הכלים הכי שימושיים אל מסך הבית של הטלפון.</p>
   <div class="actions"><a class="btn btn-gold" href="/kelim/bakasha/">להציע אפליקציה או תכונה</a><a class="btn btn-line" href="/kelim/">לכל הכלים באתר</a></div>
 </section>
-{join_block(testing)}
+{join_block([a for a in apps if a["status"] == "testing" or a.get("join")])}
 <!--seo-txt-->
 <section class="k-sec seo-txt" aria-labelledby="seo-h">
   <h2 id="seo-h">אפליקציות בעברית לאנדרואיד: מה יש כאן</h2>
