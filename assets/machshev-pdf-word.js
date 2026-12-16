@@ -127,6 +127,7 @@
   ['dragleave', 'drop'].forEach(function (e) { drop.addEventListener(e, function () { drop.classList.remove('on'); }); });
   drop.addEventListener('drop', function (ev) { ev.preventDefault(); if (ev.dataTransfer && ev.dataTransfer.files) useFile(ev.dataTransfer.files[0]); });
 
+  function pagesText(n) { return n === 1 ? 'עמוד אחד' : n + ' עמודים'; }
   function convert() {
     if (busy) return;
     busy = true; $('pw-go').disabled = true; reset(); $('pw-box').hidden = false; msg('קוראים את הטקסט מה-PDF…'); $('pw-size').textContent = '';
@@ -151,7 +152,7 @@
       text = r.blocks.filter(function (b) { return !b.pageBreak; }).map(function (b) { return b.t; }).join('\n\n');
       var a = $('pw-dl'); a.href = url; a.download = outName; a.hidden = false;
       $('pw-share').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([blob], outName, { type: blob.type })] }));
-      $('pw-size').textContent = nPages + ' עמודים · ' + mb(blob.size);
+      $('pw-size').textContent = pagesText(nPages) + ' · ' + mb(blob.size);
       var pv = $('pw-prev'); pv.innerHTML = '';
       r.blocks.slice(0, 40).forEach(function (b) {
         if (b.pageBreak) { pv.appendChild(document.createElement('hr')); return; }

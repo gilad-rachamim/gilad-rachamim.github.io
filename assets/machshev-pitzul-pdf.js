@@ -23,7 +23,7 @@
       } else if (/^\d+$/.test(parts[i])) { a = b = +parts[i]; }
       else return { error: 'לא הבנו את "' + parts[i] + '". כותבים מספרי עמודים ומקפים, למשל 1-3, 5, 8-' };
       if (a < 1 || b < 1) return { error: 'אין עמוד 0. העמוד הראשון הוא 1.' };
-      if (a > n || b > n) return { error: 'בקובץ יש רק ' + n + ' עמודים, ו"' + parts[i] + '" יוצא מהקובץ.' };
+      if (a > n || b > n) return { error: 'בקובץ יש רק ' + pagesText(n) + ', ו"' + parts[i] + '" יוצא מהקובץ.' };
       if (a > b) { k = a; a = b; b = k; }
       g = []; for (k = a; k <= b; k++) g.push(k);
       groups.push(g);
@@ -65,15 +65,16 @@
     }
     return r;
   }
+  function pagesText(n) { return n === 1 ? 'עמוד אחד' : n + ' עמודים'; }
   function label(g) {
     if (g.length === 1) return 'עמוד ' + g[0];
     var run = true; for (var i = 1; i < g.length; i++) if (g[i] !== g[i - 1] + 1) run = false;
-    return run ? 'עמודים ' + g[0] + '-' + g[g.length - 1] : g.length + ' עמודים';
+    return run ? 'עמודים ' + g[0] + '-' + g[g.length - 1] : pagesText(g.length);
   }
   function preview() {
     var m = mode();
     $('pz-rf').hidden = m === 'each';
-    $('pz-info').textContent = (isSample ? 'קובץ דוגמה: ' : '') + (isSample ? SAMPLE.name : file.name) + (pages ? ' · ' + pages + ' עמודים' : '');
+    $('pz-info').textContent = (isSample ? 'קובץ דוגמה: ' : '') + (isSample ? SAMPLE.name : file.name) + (pages ? ' · ' + pagesText(pages) : '');
     var p = pages ? plan() : null, el = $('pz-plan');
     if (!p) { el.textContent = 'סופרים עמודים…'; el.className = 'pz-plan'; }
     else if (p.error) { el.textContent = p.error; el.className = 'pz-plan warn'; }
@@ -206,7 +207,7 @@
       var a = $('pz-dl'); a.href = url; a.download = outName; a.hidden = false;
       a.textContent = outs.length > 1 ? '⬇️ להוריד ' + outs.length + ' קבצים (ZIP)' : '⬇️ להוריד את הקובץ';
       $('pz-share').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([blob], outName, { type: blob.type })] }));
-      $('pz-size').textContent = mb(blob.size) + ' · ' + (outs.length > 1 ? outs.length + ' קבצים' : outs[0].g.length + ' עמודים');
+      $('pz-size').textContent = mb(blob.size) + ' · ' + (outs.length > 1 ? outs.length + ' קבצים' : pagesText(outs[0].g.length));
       msg(isSample ? 'מוכן! זו הייתה דוגמה – עכשיו בוחרים את הקובץ שלכם למעלה.' : 'מוכן! הפיצול נעשה אצלכם במכשיר, שום דבר לא עלה לאינטרנט.', 'ok');
       try { localStorage.setItem(KEY, JSON.stringify({ mode: mode(), ranges: $('pz-ranges').value })); } catch (e) {}
       if (isSample && thumbFor !== 'sample') thumbs(srcBuf, 'sample');
