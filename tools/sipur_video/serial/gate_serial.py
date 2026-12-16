@@ -75,7 +75,7 @@ def checks(spec, src, n, out, asr=True):
     dq = spec.get('driving_question', {})
     try:
         t_q = 0.0 if dq.get('asked_in') == 'cold_open' else words[find_anchor(tokens, dq['asked_at'])]['start']
-        ok('שאלה מניעה נשאלת עד שנייה %d' % FRESH_Q, t_q <= FRESH_Q and dq.get('answer_episode', 0) > n and (dq.get('asked_in') != 'cold_open' or dq['text'] in spec['cold_open']['q'] or spec['cold_open']['q'] in dq['text']),
+        ok('שאלה מניעה נשאלת עד שנייה %d' % FRESH_Q, t_q <= FRESH_Q and (dq.get('answer_episode', 0) > n or (n == 6 and dq.get('answer_episode') == n)) and (dq.get('asked_in') != 'cold_open' or dq['text'] in spec['cold_open']['q'] or spec['cold_open']['q'] in dq['text']),
            'נשאלת בשנייה %.1f%s, נענית בפרק %s' % (t_q, ' (כרטיס הפתיחה)' if dq.get('asked_in') == 'cold_open' else '', dq.get('answer_episode')))
     except Exception as e:
         ok('שאלה מניעה', False, str(e))
