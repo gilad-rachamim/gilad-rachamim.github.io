@@ -1,8 +1,10 @@
 /* מטרונום: תזמון מדויק ב-Web Audio, הקשת קצב, משקלים */
 (function () {
+  var FR = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2) === 'fr';
+  function t(o) { return FR ? o.fr : o.he; }
   var $ = function (i) { return document.getElementById(i); };
   var bpm = 100, beats = 4, ctx = null, on = false, next = 0, n = 0, timer = null, lock = null, taps = [];
-  var NAMES = [[40, 'גראבה: איטי מאוד'], [60, 'לרגו: איטי ורחב'], [76, 'אדג\'ו: איטי ורגוע'], [108, 'אנדנטה: קצב הליכה'], [120, 'מודראטו: בינוני'], [156, 'אלגרו: מהיר ועליז'], [176, 'ויואצ\'ה: מהיר ותוסס'], [400, 'פרסטו: מהיר מאוד']];
+  var NAMES = [[40, t({ he: 'גראבה: איטי מאוד', fr: 'Grave : très lent' })], [60, t({ he: 'לרגו: איטי ורחב', fr: 'Largo : lent et ample' })], [76, t({ he: 'אדג\'ו: איטי ורגוע', fr: 'Adagio : lent et calme' })], [108, t({ he: 'אנדנטה: קצב הליכה', fr: 'Andante : allure de marche' })], [120, t({ he: 'מודראטו: בינוני', fr: 'Moderato : modéré' })], [156, t({ he: 'אלגרו: מהיר ועליז', fr: 'Allegro : rapide et joyeux' })], [176, t({ he: 'ויואצ\'ה: מהיר ותוסס', fr: 'Vivace : rapide et vif' })], [400, t({ he: 'פרסטו: מהיר מאוד', fr: 'Presto : très rapide' })]];
   try { var s = JSON.parse(localStorage.getItem('kelim_metronom') || '{}'); if (s.bpm) bpm = s.bpm; if (s.beats) beats = s.beats; } catch (e) {}
   function save() { try { localStorage.setItem('kelim_metronom', JSON.stringify({ bpm: bpm, beats: beats })); } catch (e) {} }
   function name() { for (var i = 0; i < NAMES.length; i++) if (bpm <= NAMES[i][0]) return NAMES[i][1]; return ''; }
@@ -34,11 +36,11 @@
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === 'suspended') ctx.resume();
     on = true; n = 0; next = ctx.currentTime + 0.08; timer = setInterval(sched, 25); sched();
-    $('mt-go').textContent = '⏸ לעצור'; $('mt-go').setAttribute('aria-pressed', 'true');
+    $('mt-go').textContent = t({ he: '⏸ לעצור', fr: '⏸ Arrêter' }); $('mt-go').setAttribute('aria-pressed', 'true');
     if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () {});
   }
   function stop() {
-    on = false; clearInterval(timer); $('mt-go').textContent = '▶ להפעיל'; $('mt-go').setAttribute('aria-pressed', 'false');
+    on = false; clearInterval(timer); $('mt-go').textContent = t({ he: '▶ להפעיל', fr: '▶ Démarrer' }); $('mt-go').setAttribute('aria-pressed', 'false');
     if (lock) { lock.release().catch(function () {}); lock = null; }
     var d = $('mt-dots').children; for (var k = 0; k < d.length; k++) d[k].className = '';
   }
@@ -49,10 +51,10 @@
     b.addEventListener('click', function () { beats = +b.dataset.b; n = 0; dots(); show(); save(); });
   });
   $('mt-tap').addEventListener('click', function () {
-    var t = performance.now(); if (taps.length && t - taps[taps.length - 1] > 2500) taps = [];
-    taps.push(t); if (taps.length > 6) taps.shift();
+    var now = performance.now(); if (taps.length && now - taps[taps.length - 1] > 2500) taps = [];
+    taps.push(now); if (taps.length > 6) taps.shift();
     if (taps.length >= 2) set(60000 / ((taps[taps.length - 1] - taps[0]) / (taps.length - 1)));
-    $('mt-name').textContent = taps.length < 2 ? 'עוד הקשה…' : name();
+    $('mt-name').textContent = taps.length < 2 ? t({ he: 'עוד הקשה…', fr: 'Encore un tap…' }) : name();
   });
   document.addEventListener('keydown', function (e) {
     if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
