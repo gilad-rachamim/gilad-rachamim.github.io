@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "rofe_fr",
+ "title": "Préparer sa consultation médicale : quoi dire, quoi demander",
+ "description": "Préparer sa consultation médicale : symptômes, questions, médicaments, allergies. Remplissez chez vous, montrez au cabinet. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment se préparer à une consultation chez le médecin ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez à l’avance ce que vous ressentez et depuis quand, ce qui soulage et ce qui aggrave, ainsi que vos questions. Apportez une liste de médicaments. Dans la page, tout est rangé par champs.\"}}, {\"@type\": \"Question\", \"name\": \"Que demander au médecin ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Par exemple : quelle en est la cause, quels examens sont nécessaires, quel est le traitement et quels sont les effets secondaires, et quand revenir. Écrivez vos questions, une par ligne.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on préparer la page pour ses parents ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous choisissez pour qui est la consultation et vous remplissez la page pour eux.\"}}, {\"@type\": \"Question\", \"name\": \"Conservez-vous mes informations ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elles restent uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Quelles questions poser lors d’une consultation médicale ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le diagnostic, les examens nécessaires, les options de traitement et les effets secondaires, et quand revenir. Écrivez vos questions à l’avance, la plus importante en premier.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/rofe.js\" defer></script>",
+ "og_title": "Préparer sa consultation médicale : ne rien oublier",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Santé",
+   "/kelim/briut/fr/"
+  ],
+  [
+   "Préparer sa consultation",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Préparer sa consultation médicale : quoi dire, quoi demander</h1>
+  <p class="sub">Dans le cabinet du médecin, on oublie tout. Remplissez cette page chez vous, puis montrez-la simplement pendant la consultation, ou envoyez-la avant.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" id="rf-form" novalidate>
+    <div class="field"><label for="rf-who">Pour qui est la consultation ?</label><input id="rf-who" name="who" type="text" maxlength="40" placeholder="Moi / maman / Yossi, 6 ans"></div>
+    <div class="field"><label for="rf-doc">Chez qui et quand ? <span class="opt">(facultatif)</span></label><input id="rf-doc" name="doc" type="text" maxlength="60" placeholder="Dr Lévy, médecin de famille, mardi 10 h 30"></div>
+    <div class="field"><label for="rf-what">Qu’est-ce que vous ressentez ?</label><textarea id="rf-what" name="what" maxlength="600" placeholder="Mal de tête côté droit, surtout le matin"></textarea></div>
+    <div class="field"><label for="rf-since">Depuis quand, et combien de fois ?</label><input id="rf-since" name="since" type="text" maxlength="80" placeholder="Deux semaines, presque tous les jours"></div>
+    <div class="field"><label for="rf-better">Qu’est-ce qui soulage, qu’est-ce qui aggrave ? <span class="opt">(facultatif)</span></label><input id="rf-better" name="better" type="text" maxlength="120" placeholder="Le paracétamol aide un peu, les écrans aggravent"></div>
+    <div class="field"><label for="rf-q">Questions pour le médecin <span class="opt">(une question par ligne)</span></label><textarea id="rf-q" name="q" maxlength="600" placeholder="Faut-il une prise de sang ? Cela peut-il venir du nouveau médicament ? Quand revenir si cela ne passe pas ?"></textarea></div>
+    <div class="field"><label for="rf-meds">Médicaments habituels</label><textarea id="rf-meds" name="meds" maxlength="400" placeholder="Eltroxin 50 le matin"></textarea></div>
+    <div class="field"><label for="rf-allerg">Allergies</label><input id="rf-allerg" name="allerg" type="text" maxlength="100" placeholder="Pénicilline / aucune"></div>
+    <div class="field"><label for="rf-docs">Quoi apporter <span class="opt">(facultatif)</span></label><input id="rf-docs" name="docs" type="text" maxlength="120" placeholder="Résultats de prise de sang, lettre de sortie, ordonnance d’orientation"></div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="rf-print">Imprimer / enregistrer en PDF</button>
+    <a class="btn btn-line btn-sm" href="#" id="rf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer par WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="rf-new">Nouvelle consultation (effacer)</button>
+  </div>
+  <h2 class="lv-h" style="text-align:center;font-family:var(--serif);color:var(--cream);margin-top:1rem">Voici à quoi ressemblera la page</h2>
+</div>
+<div id="rf-card" class="mp-card"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Cet outil aide à organiser ce que vous direz et ce que vous demanderez. Il ne donne pas de conseil médical. En cas d’urgence : Magen David Adom <span dir="ltr">101</span>. Ce que vous écrivez reste uniquement sur ce téléphone.</p>
+  <p class="k-next no-print">💊 Apportez aussi au médecin votre <a class="gold" href="/kelim/briut/trufot/fr/">liste de médicaments</a> et votre <a class="gold" href="/kelim/briut/madadim/">journal de mesures (en hébreu)</a> (tension, glycémie, poids). Les deux sont gratuits et restent uniquement chez vous.</p>
+  <p class="k-next no-print">🗂 Plusieurs médecins et documents ? <a class="gold" href="/kelim/briut/tik-refui/">Dossier médical personnel (en hébreu)</a> · <a class="gold" href="/kelim/briut/sikum-meida-refui/">Comment obtenir un résumé de dossier médical (en hébreu)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Une fiche pour préparer sa consultation médicale et ne rien oublier dans le cabinet. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Que demander au médecin, et comment ne rien oublier</h2>
+  <p>On attend des semaines pour un rendez-vous, et dans le cabinet tout s’efface. La page de préparation organise à l’avance ce qui compte pour vous et ce que vous voulez demander, pour que vous repartiez avec des réponses.</p>
+  <h3>Ce que vous remplissez</h3>
+  <p>Ce que vous ressentez, depuis quand et combien de fois, ce qui soulage et ce qui aggrave, vos questions pour le médecin (une par ligne), vos médicaments habituels, vos allergies et ce qu’il faut apporter. Vous pouvez aussi la remplir pour un parent ou un enfant.</p>
+  <h3>Dans le cabinet, vous montrez la page</h3>
+  <p>Imprimez-la, enregistrez-la en PDF ou envoyez-la par WhatsApp avant la consultation. L’outil aide à organiser ce que vous direz et demanderez, et ne donne pas de conseil médical. En cas d’urgence, appelez Magen David Adom au 101.</p>
+  <p>Apportez aussi votre <a class="gold" href="/kelim/briut/trufot/fr/">liste de médicaments</a> et votre <a class="gold" href="/kelim/briut/madadim/">journal de mesures (en hébreu)</a>. Ce que vous écrivez reste uniquement sur ce téléphone.</p>
+  <h3>Comment la remplir</h3>
+  <p>Indiquez pour qui est la consultation et chez qui. Puis ce que vous ressentez, depuis quand et combien de fois, et ce qui soulage ou aggrave. Dans les questions pour le médecin, écrivez une question par ligne, la plus importante en premier. Ajoutez vos médicaments habituels, vos allergies et ce qu’il faut apporter, comme des examens précédents ou une lettre de sortie.</p>
+  <h3>Quelles questions poser</h3>
+  <p>Quel est le diagnostic, en mots simples ? Quels examens faut-il, et pourquoi ? Quelles sont les options de traitement, et quels sont les effets secondaires ? Quand revenir, et quand consulter tout de suite ? Notez les réponses sur la page pendant la consultation, ou demandez à la personne qui vous accompagne de le faire.</p>
+  <h3>Quand vous accompagnez un parent âgé</h3>
+  <p>Vous pouvez remplir la page pour votre père, votre mère ou un enfant, et l’imprimer avant le rendez-vous. Celui qui accompagne un parent âgé arrive avec une liste en ordre, et n’oublie pas ce que le parent a raconté à la maison.</p>
+  <h3>Gratuit, et sans inscription</h3>
+  <p>Il n’y a ni abonnement, ni version premium, ni publicité. L’outil est fait par bonté, pour tous ceux qui en ont besoin, et fonctionne dans votre navigateur. La meilleure façon d’aider est d’envoyer le lien à quelqu’un à qui cela peut faire gagner du temps, ou de <a class="gold" href="/kelim/bakasha/">nous dire ce qui manque encore (en hébreu)</a>.</p>
+  <h3>Juste avant d’entrer</h3>
+  <p>Apportez votre liste de médicaments à jour, les résultats d’examens récents et les comptes rendus des consultations précédentes. Vous pouvez gérer votre liste de médicaments dans<a class="gold" href="/kelim/briut/trufot/fr/">Mes médicaments</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment se préparer à une consultation chez le médecin ?</summary><p>Notez à l’avance ce que vous ressentez et depuis quand, ce qui soulage et ce qui aggrave, ainsi que vos questions. Apportez une liste de médicaments. Dans la page, tout est rangé par champs.</p></details>
+  <details><summary>Que demander au médecin ?</summary><p>Par exemple : quelle en est la cause, quels examens sont nécessaires, quel est le traitement et quels sont les effets secondaires, et quand revenir. Écrivez vos questions, une par ligne.</p></details>
+  <details><summary>Peut-on préparer la page pour ses parents ?</summary><p>Oui. Vous choisissez pour qui est la consultation et vous remplissez la page pour eux.</p></details>
+  <details><summary>Conservez-vous mes informations ?</summary><p>Non. Elles restent uniquement sur votre téléphone.</p></details>
+  <details><summary>Quelles questions poser lors d’une consultation médicale ?</summary><p>Le diagnostic, les examens nécessaires, les options de traitement et les effets secondaires, et quand revenir. Écrivez vos questions à l’avance, la plus importante en premier.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

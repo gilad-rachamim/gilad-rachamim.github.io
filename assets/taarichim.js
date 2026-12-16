@@ -2,31 +2,35 @@
 // ברית · פדיון הבן · בר/בת מצווה · שבעה · שלושים · יארצייט · שקיעה לפי מקום.
 (function () {
   'use strict';
-  var DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+  var KL = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
+  function tt(d) { return d[KL] !== undefined ? d[KL] : d.he; }
+  var JER = tt({ he: 'ירושלים', fr: 'Jérusalem' });
+  var DAYS = tt({ he: ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'], fr: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'chabbat'] });
   var fmt = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' });
-  var MON = { tishri: 'תשרי', tishrei: 'תשרי', heshvan: 'חשוון', cheshvan: 'חשוון', kislev: 'כסלו', tevet: 'טבת', shevat: 'שבט', 'adar i': 'אדר א׳', 'adar ii': 'אדר ב׳', adar: 'אדר', nisan: 'ניסן', iyar: 'אייר', sivan: 'סיוון', tamuz: 'תמוז', av: 'אב', elul: 'אלול' };
+  var MON = { 'tishri': tt({ he: 'תשרי', fr: 'Tichri' }), 'tishrei': tt({ he: 'תשרי', fr: 'Tichri' }), 'heshvan': tt({ he: 'חשוון', fr: 'Hechvan' }), 'cheshvan': tt({ he: 'חשוון', fr: 'Hechvan' }), 'kislev': tt({ he: 'כסלו', fr: 'Kislev' }), 'tevet': tt({ he: 'טבת', fr: 'Tévet' }), 'shevat': tt({ he: 'שבט', fr: 'Chevat' }), 'adar i': tt({ he: 'אדר א׳', fr: 'Adar I' }), 'adar ii': tt({ he: 'אדר ב׳', fr: 'Adar II' }), 'adar': tt({ he: 'אדר', fr: 'Adar' }), 'nisan': tt({ he: 'ניסן', fr: 'Nissan' }), 'iyar': tt({ he: 'אייר', fr: 'Iyar' }), 'sivan': tt({ he: 'סיוון', fr: 'Sivan' }), 'tamuz': tt({ he: 'תמוז', fr: 'Tamouz' }), 'av': tt({ he: 'אב', fr: 'Av' }), 'elul': tt({ he: 'אלול', fr: 'Eloul' }) };
   var NEXT = { heshvan: 'kislev', cheshvan: 'kislev', kislev: 'tevet', 'adar i': 'adar ii' };
 
+  var GD = tt({ he: [['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], ['', 'ק', 'ר', 'ש', 'ת'], ['׳', '״']], fr: [] });
   function gem(n) {
-    var ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], hunds = ['', 'ק', 'ר', 'ש', 'ת'];
+    var ones = GD[0], tens = GD[1], hunds = GD[2];
     var s = '';
-    while (n >= 400) { s += 'ת'; n -= 400; }
+    while (n >= 400) { s += hunds[4]; n -= 400; }
     s += hunds[Math.floor(n / 100)]; n %= 100;
-    if (n === 15) s += 'טו'; else if (n === 16) s += 'טז'; else { s += tens[Math.floor(n / 10)]; s += ones[n % 10]; }
-    return s.length === 1 ? s + '׳' : s.slice(0, -1) + '״' + s.slice(-1);
+    if (n === 15) s += ones[9] + ones[6]; else if (n === 16) s += ones[9] + ones[7]; else { s += tens[Math.floor(n / 10)]; s += ones[n % 10]; }
+    return s.length === 1 ? s + GD[3][0] : s.slice(0, -1) + GD[3][1] + s.slice(-1);
   }
   function parts(d) {
     var o = {};
     fmt.formatToParts(new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12)).forEach(function (p) { o[p.type] = p.value; });
     return { day: +o.day, month: (o.month || '').toLowerCase(), year: +o.year };
   }
-  function heb(d) { var h = parts(d); return gem(h.day) + ' ב' + (MON[h.month] || h.month) + ' ' + gem(h.year % 1000); }
+  function heb(d) { var h = parts(d); if (KL === 'fr') return h.day + (h.day === 1 ? 'er ' : ' ') + (MON[h.month] || h.month) + ' ' + h.year; return gem(h.day) + tt({ he: ' ב', fr: ' ' }) + (MON[h.month] || h.month) + ' ' + gem(h.year % 1000); }
   function leap(y) { return ((7 * y + 1) % 19) < 7; }
   function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
-  function g(d) { return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(); }
+  function g(d) { var sp = KL === 'fr' ? '/' : '.'; return d.getDate() + sp + (d.getMonth() + 1) + sp + d.getFullYear(); }
   function iso(d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
   function parseDate(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
-  function line(d) { return 'יום ' + DAYS[d.getDay()] + ', ' + heb(d) + ' · ' + g(d); }
+  function line(d) { return tt({ he: 'יום ', fr: '' }) + DAYS[d.getDay()] + ', ' + heb(d) + ' · ' + g(d); }
 
   // היום בשנה העברית targetYear שבו חל day/month (חיפוש סביב התאריך המשוער)
   function find(y, month, day, near) {
@@ -41,14 +45,14 @@
     var h = parts(from), y = h.year + years, near = addDays(from, Math.round(years * 365.2468));
     var months = [h.month], notes = [];
     if (h.month === 'adar' && leap(y)) {
-      if (kind === 'mitzva') { months = ['adar ii']; notes.push('נולד באדר בשנה רגילה, והשנה מעוברת: בר/בת המצווה באדר ב׳.'); }
-      else { months = ['adar ii', 'adar i']; notes.push('נפטר באדר בשנה רגילה, והשנה מעוברת: לפי השולחן ערוך באדר ב׳, ולפי הרמ״א באדר א׳ (ויש הנוהגים בשניהם).'); }
+      if (kind === 'mitzva') { months = ['adar ii']; notes.push(tt({ he: 'נולד באדר בשנה רגילה, והשנה מעוברת: בר/בת המצווה באדר ב׳.', fr: 'Né en Adar d’une année ordinaire, et cette année est embolismique : la bar ou bat mitsva a lieu en Adar II.' })); }
+      else { months = ['adar ii', 'adar i']; notes.push(tt({ he: 'נפטר באדר בשנה רגילה, והשנה מעוברת: לפי השולחן ערוך באדר ב׳, ולפי הרמ״א באדר א׳ (ויש הנוהגים בשניהם).', fr: 'Décès en Adar d’une année ordinaire, et cette année est embolismique : selon le Choulhan Aroukh, en Adar II ; selon le Rama, en Adar I (certains observent les deux).' })); }
     } else if ((h.month === 'adar i' || h.month === 'adar ii') && !leap(y)) months = ['adar'];
     var out = months.map(function (m) {
       var d = find(y, m, h.day, near);
       if (!d && h.day === 30) { // ל׳ חשוון/כסלו/אדר א׳ שאין בשנה הזאת
         d = kind === 'mitzva' ? find(y, NEXT[m] || m, 1, near) : find(y, m, 29, near);
-        notes.push(kind === 'mitzva' ? 'אין השנה יום ל׳ בחודש, לכן בא׳ בחודש שאחריו.' : 'אין השנה יום ל׳ בחודש. נהגים שונים: כ״ט בחודש או א׳ בחודש שאחריו – כדאי לשאול את הרב.');
+        notes.push(kind === 'mitzva' ? tt({ he: 'אין השנה יום ל׳ בחודש, לכן בא׳ בחודש שאחריו.', fr: 'Cette année, le mois n’a pas de 30e jour : on prend donc le 1er du mois suivant.' }) : tt({ he: 'אין השנה יום ל׳ בחודש. נהגים שונים: כ״ט בחודש או א׳ בחודש שאחריו – כדאי לשאול את הרב.', fr: 'Cette année, le mois n’a pas de 30e jour. Les usages diffèrent : le 29 du mois ou le 1er du mois suivant ; mieux vaut demander au rabbin.' }));
       }
       return d;
     }).filter(Boolean);
@@ -58,12 +62,12 @@
   // ---------- חגים ושבת ----------
   function holiday(d) {
     var h = parts(d), m = h.month, n = h.day;
-    if (/^tishr/.test(m)) { if (n === 1 || n === 2) return 'ראש השנה'; if (n === 10) return 'יום הכיפורים'; if (n === 15) return 'סוכות'; if (n === 22) return 'שמחת תורה'; if (n > 15 && n < 22) return 'חול המועד סוכות'; }
-    if (m === 'nisan') { if (n === 15) return 'פסח'; if (n === 21) return 'שביעי של פסח'; if (n > 15 && n < 21) return 'חול המועד פסח'; }
-    if (m === 'sivan' && n === 6) return 'שבועות';
+    if (/^tishr/.test(m)) { if (n === 1 || n === 2) return tt({ he: 'ראש השנה', fr: 'Roch Hachana' }); if (n === 10) return tt({ he: 'יום הכיפורים', fr: 'Yom Kippour' }); if (n === 15) return tt({ he: 'סוכות', fr: 'Souccot' }); if (n === 22) return tt({ he: 'שמחת תורה', fr: 'Sim’hat Torah' }); if (n > 15 && n < 22) return tt({ he: 'חול המועד סוכות', fr: 'Hol hamoed Souccot' }); }
+    if (m === 'nisan') { if (n === 15) return tt({ he: 'פסח', fr: 'Pessah' }); if (n === 21) return tt({ he: 'שביעי של פסח', fr: 'Septième jour de Pessah' }); if (n > 15 && n < 21) return tt({ he: 'חול המועד פסח', fr: 'Hol hamoed Pessah' }); }
+    if (m === 'sivan' && n === 6) return tt({ he: 'שבועות', fr: 'Chavouot' });
     return '';
   }
-  function yomTov(d) { var x = holiday(d); return x && !/חול המועד/.test(x) ? x : ''; }
+  function yomTov(d) { var x = holiday(d); return x && !/חול המועד|Hol hamoed/.test(x) ? x : ''; }
 
   // ---------- שקיעה (NOAA, כמו moed.js) ----------
   function israelOffset(d) {
@@ -116,7 +120,7 @@
       navigator.geolocation.getCurrentPosition(function (p) {
         var o = sel.querySelector('option[value=gps]');
         o.value = p.coords.latitude.toFixed(3) + ',' + p.coords.longitude.toFixed(3);
-        o.setAttribute('data-city', 'המיקום שלך');
+        o.setAttribute('data-city', tt({ he: 'המיקום שלך', fr: 'Votre position' }));
         sel.value = o.value;
       }, function () { sel.selectedIndex = 0; });
     });
@@ -125,22 +129,22 @@
   function halachic(form) {
     var d = parseDate(form.querySelector('[name=date]').value), pl = place(form.querySelector('[data-place]'));
     var s = sunset(d, pl.lat, pl.lon), t = form.querySelector('[name=time]').value, when = form.querySelector('[name=when]:checked');
-    var after = when && when.value === 'after', note = 'השקיעה ב' + pl.name + ' באותו יום: ' + s.text + '.';
+    var after = when && when.value === 'after', note = tt({ he: 'השקיעה ב', fr: 'Coucher du soleil à ' }) + pl.name + tt({ he: ' באותו יום: ', fr: ' ce jour-là : ' }) + s.text + '.';
     if (t) {
       var mins = +t.split(':')[0] * 60 + +t.split(':')[1];
-      if (Math.abs(mins - s.mins) <= 20) note += ' השעה קרובה מאוד לשקיעה (בין השמשות) – כדאי לשאול את הרב.';
+      if (Math.abs(mins - s.mins) <= 20) note += tt({ he: ' השעה קרובה מאוד לשקיעה (בין השמשות) – כדאי לשאול את הרב.', fr: ' L’heure est très proche du coucher du soleil (crépuscule, bein hachmachot) : mieux vaut demander au rabbin.' });
       after = mins > s.mins;
     }
     return { d: after ? addDays(d, 1) : d, civil: d, after: after, note: note };
   }
   function card(title, d, sub, notes) {
     return '<div class="res"><h3>' + title + '</h3><div class="big">' + (d ? heb(d) : '') + '</div>' +
-      (d ? '<div class="g">יום ' + DAYS[d.getDay()] + ' · ' + g(d) + '</div>' : '') + (sub ? '<p class="note">' + sub + '</p>' : '') +
+      (d ? '<div class="g">' + tt({ he: 'יום ', fr: '' }) + DAYS[d.getDay()] + ' · ' + g(d) + '</div>' : '') + (sub ? '<p class="note">' + sub + '</p>' : '') +
       (notes && notes.length ? '<ul>' + notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>' : '') +
-      (d ? '<p style="margin-top:.7rem"><button class="btn btn-line btn-sm" type="button" data-ics="' + iso(d) + '" data-title="' + title.replace(/"/g, '') + '">להוסיף ליומן</button></p>' : '') + '</div>';
+      (d ? '<p style="margin-top:.7rem"><button class="btn btn-line btn-sm" type="button" data-ics="' + iso(d) + '" data-title="' + title.replace(/"/g, '') + '">' + tt({ he: 'להוסיף ליומן', fr: 'Ajouter à l’agenda' }) + '</button></p>' : '') + '</div>';
   }
   function show(html, tool) {
-    out.innerHTML = html + '<div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="מחשבון תאריכים לרב: ברית, פדיון הבן, בר מצווה, שלושים ויארצייט, בחינם" target="_blank" rel="noopener">לשלוח לחבר בווטסאפ</a></div>';
+    out.innerHTML = html + '<div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="' + tt({ he: 'מחשבון תאריכים לרב: ברית, פדיון הבן, בר מצווה, שלושים ויארצייט, בחינם', fr: 'Calcul de dates hébraïques : brit mila, pidyon haben, bar mitsva, trente jours et yartsaït, gratuit' }) + '" target="_blank" rel="noopener">' + tt({ he: 'לשלוח לחבר בווטסאפ', fr: 'Envoyer à un ami sur WhatsApp' }) + '</a></div>';
     out.hidden = false;
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (window.toolUsed) window.toolUsed('taarichim', { calc: tool });
@@ -151,25 +155,25 @@
     var f = e.target;
     if (!f.reportValidity()) return;
     var hb = halachic(f), boy = f.querySelector('[name=sex]:checked').value === 'boy', cs = f.querySelector('[name=cs]').checked;
-    var h = '<div class="res"><h3>תאריך הלידה העברי</h3><div class="big">' + heb(hb.d) + '</div><p class="note">' + hb.note + (hb.after ? ' הלידה אחרי השקיעה, ולכן התאריך העברי הוא של היום שאחרי.' : '') + '</p></div>';
+    var h = '<div class="res"><h3>' + tt({ he: 'תאריך הלידה העברי', fr: 'Date hébraïque de la naissance' }) + '</h3><div class="big">' + heb(hb.d) + '</div><p class="note">' + hb.note + (hb.after ? tt({ he: ' הלידה אחרי השקיעה, ולכן התאריך העברי הוא של היום שאחרי.', fr: ' La naissance a eu lieu après le coucher du soleil : la date hébraïque est donc celle du lendemain.' }) : '') + '</p></div>';
     if (boy) {
       var brit = addDays(hb.d, 7), bn = [], hol = holiday(brit);
-      if (brit.getDay() === 6) bn.push(cs ? 'יוצא בשבת. ברית אחרי ניתוח קיסרי לא נעשית בשבת – נדחית ליום ראשון.' : 'יוצא בשבת. ברית בזמנה נעשית גם בשבת.');
-      if (hol) bn.push('יוצא ב' + hol + '.' + (cs && yomTov(brit) ? ' אחרי ניתוח קיסרי – לא ביום טוב, ליום החול הבא.' : ''));
-      if (cs && (brit.getDay() === 6 || yomTov(brit))) { var x = addDays(brit, 1); while (x.getDay() === 6 || yomTov(x)) x = addDays(x, 1); bn.push('המועד בפועל: ' + line(x) + '.'); }
-      bn.push('ברית נעשית רק כשהתינוק בריא. צהבת או משקל נמוך דוחים אותה, לפי המוהל והרופא.');
-      h += card('ברית מילה (היום השמיני)', brit, '', bn);
+      if (brit.getDay() === 6) bn.push(cs ? tt({ he: 'יוצא בשבת. ברית אחרי ניתוח קיסרי לא נעשית בשבת – נדחית ליום ראשון.', fr: 'Tombe un chabbat. Après une césarienne, le brit n’a pas lieu le chabbat : il est reporté au dimanche.' }) : tt({ he: 'יוצא בשבת. ברית בזמנה נעשית גם בשבת.', fr: 'Tombe un chabbat. Le brit à sa date a lieu même le chabbat.' }));
+      if (hol) bn.push(tt({ he: 'יוצא ב', fr: 'Tombe pendant : ' }) + hol + '.' + (cs && yomTov(brit) ? tt({ he: ' אחרי ניתוח קיסרי – לא ביום טוב, ליום החול הבא.', fr: ' Après une césarienne, pas un jour de fête : on le reporte au prochain jour ordinaire.' }) : ''));
+      if (cs && (brit.getDay() === 6 || yomTov(brit))) { var x = addDays(brit, 1); while (x.getDay() === 6 || yomTov(x)) x = addDays(x, 1); bn.push(tt({ he: 'המועד בפועל: ', fr: 'Date effective : ' }) + line(x) + '.'); }
+      bn.push(tt({ he: 'ברית נעשית רק כשהתינוק בריא. צהבת או משקל נמוך דוחים אותה, לפי המוהל והרופא.', fr: 'Le brit n’a lieu que si le bébé est en bonne santé. Une jaunisse ou un poids trop bas le reportent, selon le mohel et le médecin.' }));
+      h += card(tt({ he: 'ברית מילה (היום השמיני)', fr: 'Brit mila (huitième jour)' }), brit, '', bn);
       var pid = addDays(hb.d, 30), pn = [];
-      while (pid.getDay() === 6 || yomTov(pid)) { pn.push('היום ה-31 יוצא ב' + (pid.getDay() === 6 ? 'שבת' : yomTov(pid)) + ', ולכן הפדיון נדחה למחרת.'); pid = addDays(pid, 1); }
-      pn.push(cs ? 'נולד בניתוח קיסרי: אין חיוב פדיון הבן.' : 'פדיון הבן נוהג בבן בכור לאמו, שנולד בלידה רגילה, כשהאב אינו כהן או לוי והאם אינה בת כהן או לוי. בכל ספק – שואלים את הרב.');
-      h += card('פדיון הבן (היום ה-31)', cs ? null : pid, '', pn);
+      while (pid.getDay() === 6 || yomTov(pid)) { pn.push(tt({ he: 'היום ה-31 יוצא ב', fr: 'Le 31e jour tombe pendant : ' }) + (pid.getDay() === 6 ? tt({ he: 'שבת', fr: 'chabbat' }) : yomTov(pid)) + tt({ he: ', ולכן הפדיון נדחה למחרת.', fr: ', le pidyon est donc reporté au lendemain.' })); pid = addDays(pid, 1); }
+      pn.push(cs ? tt({ he: 'נולד בניתוח קיסרי: אין חיוב פדיון הבן.', fr: 'Né par césarienne : il n’y a pas d’obligation de pidyon haben.' }) : tt({ he: 'פדיון הבן נוהג בבן בכור לאמו, שנולד בלידה רגילה, כשהאב אינו כהן או לוי והאם אינה בת כהן או לוי. בכל ספק – שואלים את הרב.', fr: 'Le pidyon haben concerne un fils premier-né de sa mère, né par voie naturelle, lorsque le père n’est ni cohen ni lévi et que la mère n’est pas fille de cohen ou de lévi. En cas de doute, demandez au rabbin.' }));
+      h += card(tt({ he: 'פדיון הבן (היום ה-31)', fr: 'Pidyon haben (31e jour)' }), cs ? null : pid, '', pn);
     }
     var bm = anniversary(hb.d, boy ? 13 : 12, 'mitzva');
-    bm.notes.push('המצוות מתחילות כבר בלילה שלפני, מצאת הכוכבים.');
-    h += card(boy ? 'בר מצווה (13 שנים)' : 'בת מצווה (12 שנים)', bm.dates[0], '', bm.notes);
+    bm.notes.push(tt({ he: 'המצוות מתחילות כבר בלילה שלפני, מצאת הכוכבים.', fr: 'Les commandements commencent dès la nuit précédente, à l’apparition des étoiles.' }));
+    h += card(boy ? tt({ he: 'בר מצווה (13 שנים)', fr: 'Bar mitsva (13 ans)' }) : tt({ he: 'בת מצווה (12 שנים)', fr: 'Bat mitsva (12 ans)' }), bm.dates[0], '', bm.notes);
     var now = new Date(), age = parts(now).year - parts(hb.d).year, bd = anniversary(hb.d, age, 'mitzva').dates[0];
     if (!bd || bd < addDays(now, -1)) bd = anniversary(hb.d, age + 1, 'mitzva').dates[0];
-    h += card('יום ההולדת העברי הבא', bd, '', []);
+    h += card(tt({ he: 'יום ההולדת העברי הבא', fr: 'Prochain anniversaire hébraïque' }), bd, '', []);
     show(h, 'lida');
   });
 
@@ -178,18 +182,18 @@
     var f = e.target;
     if (!f.reportValidity()) return;
     var hb = halachic(f), bv = f.querySelector('[name=kvura]').value, kv = bv ? parseDate(bv) : hb.civil;
-    var h = '<div class="res"><h3>תאריך הפטירה העברי</h3><div class="big">' + heb(hb.d) + '</div><p class="note">' + hb.note + (hb.after ? ' הפטירה אחרי השקיעה, ולכן התאריך העברי הוא של היום שאחרי.' : '') + '</p></div>';
-    h += card('קימה מהשבעה (בבוקר היום השביעי)', addDays(kv, 6), 'סופרים מיום הקבורה. שבת נספרת בשבעה.', ['חג באמצע השבעה מפסיק אותה – במקרה כזה שואלים את הרב.']);
-    h += card('סיום השלושים (בבוקר היום ה-30)', addDays(kv, 29), 'סופרים מיום הקבורה.', ['חג יכול לקצר את השלושים – שואלים את הרב.']);
+    var h = '<div class="res"><h3>' + tt({ he: 'תאריך הפטירה העברי', fr: 'Date hébraïque du décès' }) + '</h3><div class="big">' + heb(hb.d) + '</div><p class="note">' + hb.note + (hb.after ? tt({ he: ' הפטירה אחרי השקיעה, ולכן התאריך העברי הוא של היום שאחרי.', fr: ' Le décès a eu lieu après le coucher du soleil : la date hébraïque est donc celle du lendemain.' }) : '') + '</p></div>';
+    h += card(tt({ he: 'קימה מהשבעה (בבוקר היום השביעי)', fr: 'Fin de la shiva (le matin du septième jour)' }), addDays(kv, 6), tt({ he: 'סופרים מיום הקבורה. שבת נספרת בשבעה.', fr: 'On compte à partir du jour de l’inhumation. Le chabbat compte dans la shiva.' }), [tt({ he: 'חג באמצע השבעה מפסיק אותה – במקרה כזה שואלים את הרב.', fr: 'Une fête pendant la shiva l’interrompt ; dans ce cas, demandez au rabbin.' })]);
+    h += card(tt({ he: 'סיום השלושים (בבוקר היום ה-30)', fr: 'Fin des trente jours (le matin du 30e jour)' }), addDays(kv, 29), tt({ he: 'סופרים מיום הקבורה.', fr: 'On compte à partir du jour de l’inhumation.' }), [tt({ he: 'חג יכול לקצר את השלושים – שואלים את הרב.', fr: 'Une fête peut raccourcir les trente jours ; demandez au rabbin.' })]);
     var yz = '', notes = [];
     for (var i = 1; i <= 3; i++) {
       var a = anniversary(hb.d, i, 'yahrzeit');
-      a.dates.forEach(function (d) { yz += '<li><b>' + ['', 'השנה הראשונה', 'השנה השנייה', 'השנה השלישית'][i] + ':</b> ' + line(d) + ' <button class="btn btn-line btn-sm" type="button" data-ics="' + iso(d) + '" data-title="יארצייט">ליומן</button></li>'; });
+      a.dates.forEach(function (d) { yz += '<li><b>' + ['', tt({ he: 'השנה הראשונה', fr: 'Première année' }), tt({ he: 'השנה השנייה', fr: 'Deuxième année' }), tt({ he: 'השנה השלישית', fr: 'Troisième année' })][i] + ':</b> ' + line(d) + ' <button class="btn btn-line btn-sm" type="button" data-ics="' + iso(d) + '" data-title="' + tt({ he: 'יארצייט', fr: 'Yartsaït' }) + '">' + tt({ he: 'ליומן', fr: 'À l’agenda' }) + '</button></li>'; });
       a.notes.forEach(function (n) { if (notes.indexOf(n) < 0) notes.push(n); });
     }
-    notes.push('היארצייט מתחיל בערב שלפני (נרות, קדיש בערבית).');
-    if (bv && Math.round((kv - hb.civil) / 864e5) >= 3) notes.push('הקבורה הייתה שלושה ימים או יותר אחרי הפטירה: יש שנוהגים בשנה הראשונה לפי יום הקבורה – שואלים את הרב.');
-    h += '<div class="res"><h3>היארצייט (יום השנה)</h3><div class="big">' + heb(hb.d).replace(/ [^ ]+$/, '') + '</div><ul>' + yz + '</ul><ul>' + notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul></div>';
+    notes.push(tt({ he: 'היארצייט מתחיל בערב שלפני (נרות, קדיש בערבית).', fr: 'Le yartsaït commence la veille au soir (bougie, kaddish à l’office du soir).' }));
+    if (bv && Math.round((kv - hb.civil) / 864e5) >= 3) notes.push(tt({ he: 'הקבורה הייתה שלושה ימים או יותר אחרי הפטירה: יש שנוהגים בשנה הראשונה לפי יום הקבורה – שואלים את הרב.', fr: 'L’inhumation a eu lieu trois jours ou plus après le décès : certains suivent, la première année, le jour de l’inhumation ; demandez au rabbin.' }));
+    h += '<div class="res"><h3>' + tt({ he: 'היארצייט (יום השנה)', fr: 'Yartsaït (date anniversaire)' }) + '</h3><div class="big">' + heb(hb.d).replace(/ [^ ]+$/, '') + '</div><ul>' + yz + '</ul><ul>' + notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul></div>';
     show(h, 'avel');
   });
 
@@ -198,9 +202,9 @@
     var f = e.target;
     if (!f.reportValidity()) return;
     var d = parseDate(f.querySelector('[name=date]').value), pl = place(f.querySelector('[data-place]')), s = sunset(d, pl.lat, pl.lon), notes = [];
-    if (d.getDay() === 5) notes.push('יום שישי: הדלקת נרות בערך ' + hm(s.mins - (pl.name === 'ירושלים' ? 40 : 20)) + ' (' + (pl.name === 'ירושלים' ? '40 דקות לפני השקיעה, כמנהג ירושלים' : '20 דקות לפני השקיעה') + ').');
-    notes.push('שקיעה מישורית לפי חישוב אסטרונומי, בדיוק של דקה-שתיים. לזמנים מדויקים להלכה – לוח של בית הכנסת.');
-    var h = '<div class="res"><h3>השקיעה ב' + pl.name + '</h3><div class="big">' + s.text + '</div><div class="g">יום ' + DAYS[d.getDay()] + ', ' + heb(d) + ' · ' + g(d) + '</div><ul>' + notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul><p class="note" style="margin-top:.5rem">אחרי השקיעה מתחיל כבר ' + heb(addDays(d, 1)) + '.</p></div>';
+    if (d.getDay() === 5) notes.push(tt({ he: 'יום שישי: הדלקת נרות בערך ', fr: 'Vendredi : allumage des bougies vers ' }) + hm(s.mins - (pl.name === JER ? 40 : 20)) + ' (' + (pl.name === JER ? tt({ he: '40 דקות לפני השקיעה, כמנהג ירושלים', fr: '40 minutes avant le coucher du soleil, selon l’usage de Jérusalem' }) : tt({ he: '20 דקות לפני השקיעה', fr: '20 minutes avant le coucher du soleil' })) + ').');
+    notes.push(tt({ he: 'שקיעה מישורית לפי חישוב אסטרונומי, בדיוק של דקה-שתיים. לזמנים מדויקים להלכה – לוח של בית הכנסת.', fr: 'Coucher du soleil sur un horizon plat, selon un calcul astronomique, à une ou deux minutes près. Pour les horaires précis selon la halakha, consultez le calendrier de la synagogue.' }));
+    var h = '<div class="res"><h3>' + tt({ he: 'השקיעה ב', fr: 'Coucher du soleil à ' }) + pl.name + '</h3><div class="big">' + s.text + '</div><div class="g">' + tt({ he: 'יום ', fr: '' }) + DAYS[d.getDay()] + ', ' + heb(d) + ' · ' + g(d) + '</div><ul>' + notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul><p class="note" style="margin-top:.5rem">' + tt({ he: 'אחרי השקיעה מתחיל כבר ', fr: 'Après le coucher du soleil commence déjà le ' }) + '' + heb(addDays(d, 1)) + '.</p></div>';
     show(h, 'shkia');
   });
 
@@ -212,7 +216,7 @@
     var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hakelim.com//kodesh//HE', 'BEGIN:VEVENT',
       'UID:' + d1 + '-' + Math.random().toString(36).slice(2) + '@hakelim.com', 'DTSTAMP:' + iso(new Date()) + 'T090000',
       'DTSTART;VALUE=DATE:' + d1, 'DTEND;VALUE=DATE:' + d2, 'SUMMARY:' + b.getAttribute('data-title'),
-      'DESCRIPTION:מחשבון התאריכים של כלי קודש · https://hakelim.com/kodesh/taarichim/', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      'DESCRIPTION:' + tt({ he: 'מחשבון התאריכים של כלי קודש · ', fr: 'Calculateur de dates hébraïques · ' }) + 'https://hakelim.com/kodesh/taarichim/' + (KL === 'he' ? '' : KL + '/'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
     a.download = 'taarich.ics'; document.body.appendChild(a); a.click(); a.remove();

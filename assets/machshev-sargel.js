@@ -4,6 +4,7 @@
 // מדידה: window.toolUsed – calibrate / fullscreen / print / measure, פעם אחת לכל פעולה בביקור.
 (function () {
   'use strict';
+  var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
   var $ = function (id) { return document.getElementById(id); };
   if (!$('sr-cv')) return;
   var KEY = 'kelim-machshev-sargel', CARD_W = 85.6, CARD_H = 53.98;
@@ -18,13 +19,13 @@
   function fmt(n, d) { return n.toFixed(d).replace(/\.0+$/, ''); }
   function lenText(mm) {
     var cm = mm / 10, inch = mm / 25.4;
-    return unit === 'cm' ? fmt(cm, 2) + ' ס"מ (' + fmt(mm, 1) + ' מ"מ) · ' + fmt(inch, 2) + ' אינץ\''
-                         : fmt(inch, 2) + ' אינץ\' · ' + fmt(cm, 2) + ' ס"מ';
+    return unit === 'cm' ? fmt(cm, 2) + L10N({ he: ' ס"מ (', fr: ' cm (' }) + fmt(mm, 1) + L10N({ he: ' מ"מ) · ', fr: ' mm) · ' }) + fmt(inch, 2) + L10N({ he: ' אינץ\'', fr: ' po' })
+                         : fmt(inch, 2) + L10N({ he: ' אינץ\' · ', fr: ' po · ' }) + fmt(cm, 2) + L10N({ he: ' ס"מ', fr: ' cm' });
   }
   function status() {
     var s = $('sr-status');
-    if (saved()) { s.textContent = '✅ הסרגל מכויל למסך הזה – המידות בגודל אמיתי.'; s.className = 'sr-status ok'; }
-    else { s.textContent = '⚠️ עוד לא כיילתם: המידות בקירוב בלבד. כיול לוקח 10 שניות עם כרטיס אשראי.'; s.className = 'sr-status warn'; }
+    if (saved()) { s.textContent = L10N({ he: '✅ הסרגל מכויל למסך הזה – המידות בגודל אמיתי.', fr: '✅ La règle est calibrée pour cet écran : les mesures sont à taille réelle.' }); s.className = 'sr-status ok'; }
+    else { s.textContent = L10N({ he: '⚠️ עוד לא כיילתם: המידות בקירוב בלבד. כיול לוקח 10 שניות עם כרטיס אשראי.', fr: '⚠️ Pas encore calibrée : les mesures sont approximatives. Le calibrage prend 10 secondes avec une carte bancaire.' }); s.className = 'sr-status warn'; }
   }
 
   // ---------- ציור סרגל על קנבס ----------
@@ -59,7 +60,7 @@
         if (i % 16 === 0 && i > 0) label(c, vertical, p, depth * 0.58, String(i / 16));
       }
     }
-    c.save(); c.globalAlpha = .7; label(c, vertical, unit === 'cm' ? 0.45 * k * 10 : 0.5 * 25.4 * k, depth * 0.8, unit === 'cm' ? 'ס"מ' : 'אינץ\''); c.restore();
+    c.save(); c.globalAlpha = .7; label(c, vertical, unit === 'cm' ? 0.45 * k * 10 : 0.5 * 25.4 * k, depth * 0.8, unit === 'cm' ? L10N({ he: 'ס"מ', fr: 'cm' }) : L10N({ he: 'אינץ\'', fr: 'po' })); c.restore();
     if (mark != null) {
       c.strokeStyle = '#d0342c'; c.lineWidth = 2.5; c.beginPath();
       if (vertical) { c.moveTo(0, mark * k); c.lineTo(w, mark * k); } else { c.moveTo(mark * k, 0); c.lineTo(mark * k, h); }
@@ -78,7 +79,7 @@
   function render() {
     var wrap = $('sr-wrap'), w = wrap.clientWidth || 320;
     draw($('sr-cv'), w, coarse ? 96 : 88, false, markMm);
-    $('sr-read').textContent = '📏 ' + lenText(markMm) + (Math.abs(markMm - CARD_W) < 0.05 ? ' – בדיוק האורך של כרטיס אשראי' : '');
+    $('sr-read').textContent = '📏 ' + lenText(markMm) + (Math.abs(markMm - CARD_W) < 0.05 ? L10N({ he: ' – בדיוק האורך של כרטיס אשראי', fr: ' – exactement la longueur d’une carte bancaire' }) : '');
     if (fs) renderFs();
   }
   function posToMm(cv, e, vertical) {
@@ -123,7 +124,7 @@
     var s = store(); s[sig()] = Math.round(calPx * 10000) / 10000;
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
     calPx = null; $('sr-calbox').hidden = true; used('calibrate'); status(); render();
-    $('sr-status').textContent = '✅ נשמר! הסרגל מכויל למסך הזה – המידות בגודל אמיתי.';
+    $('sr-status').textContent = L10N({ he: '✅ נשמר! הסרגל מכויל למסך הזה – המידות בגודל אמיתי.', fr: '✅ Enregistré ! La règle est calibrée pour cet écran : les mesures sont à taille réelle.' });
   });
   $('sr-reset').addEventListener('click', function () {
     var s = store(); delete s[sig()];
@@ -139,13 +140,13 @@
     if (vertical) { cv.style.left = '0'; cv.style.top = '0'; draw(cv, Math.min(110, w * 0.32), h, true, fs.mark); }
     else { cv.style.left = '0'; cv.style.top = '0'; draw(cv, w, Math.min(110, h * 0.32), false, fs.mark); }
     var lenMm = (vertical ? h : w) / k;
-    fs.read.textContent = (fs.mark != null ? lenText(fs.mark) : 'נוגעים בסרגל כדי למדוד') + ' · אורך המסך: ' + fmt(lenMm / 10, 1) + ' ס"מ';
+    fs.read.textContent = (fs.mark != null ? lenText(fs.mark) : L10N({ he: 'נוגעים בסרגל כדי למדוד', fr: 'Touchez la règle pour mesurer' })) + L10N({ he: ' · אורך המסך: ', fr: ' · longueur de l’écran : ' }) + fmt(lenMm / 10, 1) + L10N({ he: ' ס"מ', fr: ' cm' });
   }
   function openFs() {
-    var o = document.createElement('div'); o.className = 'sr-fs'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'סרגל במסך מלא');
+    var o = document.createElement('div'); o.className = 'sr-fs'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', L10N({ he: 'סרגל במסך מלא', fr: 'Règle en plein écran' }));
     var cv = document.createElement('canvas'); cv.className = 'sr-fs-cv'; cv.dir = 'ltr';
     var read = document.createElement('p'); read.className = 'sr-fs-read'; read.setAttribute('aria-live', 'polite');
-    var x = document.createElement('button'); x.type = 'button'; x.className = 'btn btn-gold sr-fs-x'; x.textContent = '✕ לסגור';
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'btn btn-gold sr-fs-x'; x.textContent = L10N({ he: '✕ לסגור', fr: '✕ Fermer' });
     o.appendChild(cv); o.appendChild(read); o.appendChild(x); document.body.appendChild(o);
     fs = { el: o, cv: cv, read: read, mark: null, vertical: false };
     dragOn(cv, false, function () {});
