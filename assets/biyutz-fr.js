@@ -14,7 +14,7 @@
   var GM = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
   var fmt; try { fmt = new Intl.DateTimeFormat('fr-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
   function hp(d) { var o = {}; if (fmt) fmt.formatToParts(d).forEach(function (p) { o[p.type] = p.value; }); return { day: o.day || '', mon: o.month || '', year: o.year || '' }; }
-  function heb(d) { return fmt ? fmt.format(d).replace(/^1 /, '1er ') : ''; }
+  function heb(d) { return fmt ? fmt.format(d).replace(/^1 /, '1er ').replace(/\s*A\.\s*M\.$/, '') : ''; }
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }

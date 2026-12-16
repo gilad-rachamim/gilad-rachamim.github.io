@@ -91,7 +91,7 @@
     if (score > st.best) { st.best = score; save(); }
     $('kf-quiz').hidden = true; $('kf-end').hidden = false; $('kf-start').hidden = false; $('kf-start').textContent = T({ he: 'עוד סבב', fr: 'Encore un tour' });
     $('kf-sum').innerHTML = '<b>' + score + T({ he: ' מתוך ', fr: ' sur ' }) + LEN + '</b> · ' + sec + T({ he: ' שניות', fr: ' secondes' }) + (score === LEN ? T({ he: ' · מושלם! ⭐', fr: ' · Parfait ! ⭐' }) : '') +
-      T({ he: '<br>השיא שלך: ', fr: '<br>Ton record : ' }) + st.best + (wrong.length ? T({ he: '<br>לחזור על: ', fr: '<br>À revoir : ' }) + wrong.map(function (w) { return '<span class="kf-w">' + w + '</span>'; }).join(' ') : '');
+      T({ he: '<br>השיא שלך: ', fr: '<br>Votre record : ' }) + st.best + (wrong.length ? T({ he: '<br>לחזור על: ', fr: '<br>À revoir : ' }) + wrong.map(function (w) { return '<span class="kf-w">' + w + '</span>'; }).join(' ') : '');
     used('quiz_end');
   }
   $('kf-start').addEventListener('click', start);

@@ -14,12 +14,12 @@
 
   // date hebraique (calendrier hebreu du navigateur, noms de mois en francais)
   var fmt; try { fmt = new Intl.DateTimeFormat('fr-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
-  function heb(d) { return fmt ? fmt.format(d).replace(/^1 /, '1er ') : ''; }
+  function heb(d) { return fmt ? fmt.format(d).replace(/^1 /, '1er ').replace(/\s*A\.\s*M\.$/, '') : ''; }
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
-  // "וסת אחרונה" אפקטיבית, שממנה סופרים את השבועות. תאריך משוער = היא + 280.
+  // dernieres regles effectives : terme = elles + 280
   function base(st) {
     var d = parse(st.d); if (!d) return null;
     if (st.m === 'edd') return add(d, -280);
@@ -57,7 +57,7 @@
   ];
   MILES.sort(function (a, b) { return a[1] - b[1]; });
 
-  // ---- שיבוץ ביומן: בדיקה = תזכורת לקבוע תור 21 יום לפני + החלון עצמו; ועוד הכנות ללידה ----
+  // ---- agenda : rappel de prise de rendez-vous 21 jours avant, puis la periode ; preparatifs
   var BOOK = 21;
   var TESTS = [
     ['Clarté nucale et dépistage du premier trimestre', 77, 97],
