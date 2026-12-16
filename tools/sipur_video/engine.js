@@ -237,12 +237,12 @@
     const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#ffd400'); g.addColorStop(0.5, '#ff8a1f'); g.addColorStop(1, '#ff2e74'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     burst(c, W, H, t, W / 2, H * 0.62, 'rgba(255,255,255,.17)');
     const r = A.rnd(9); for (let i = 0; i < 40; i++) { c.save(); c.globalAlpha = 0.35 + 0.35 * Math.sin(t * 3 + i); A.star5(c, r() * W, r() * H, 8 + r() * 16, '#ffffff'); c.restore(); }
-    scene(c, W, H, Object.assign({}, o.shot, { nobg: true, dy: 70 }), t / o.t1, t, 0);
+    scene(c, W, H, Object.assign({}, o.shot, { nobg: true, dy: 190, cam: [0, 0.95, 0, 1.02] }), t / o.t1, t, 0);
     const pop = 1 + 0.1 * (1 - ease(clamp(t / 0.35, 0, 1)));
-    if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 120, V ? 130 : 170, W * 0.94, '#ffffff', '#5b1fb0');
-    const qy = V ? 560 : 330;
+    if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 195, V ? 130 : 150, W * 0.94, '#ffffff', '#5b1fb0');
+    const qy = V ? 560 : 370;
     c.save(); c.translate(W / 2, qy); c.scale(pop, pop);
-    block(c, o.q, 0, 0, V ? 150 : 190, W * 0.94, '#ffe600', '#5b1fb0'); c.restore();
+    line1(c, o.q, 0, 0, V ? 150 : 180, W * 0.94, '#ffe600', '#5b1fb0'); c.restore();
   }
   function endCard(c, W, H, t) {
     const o = D.end, V = D.vertical, u = t - o.t0;
