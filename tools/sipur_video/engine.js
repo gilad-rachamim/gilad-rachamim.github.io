@@ -291,7 +291,7 @@
     else if (key === 'end') endCard(c, W, H, t);
     else {
       const s = D.shots[key]; scene(c, W, H, s, (t - s.t0) / (s.t1 - s.t0), t, mouth);
-      if (s.banner) { const V = D.vertical; band(c, W, V ? 90 : 60, V ? 300 : 190, 0.88); block(c, s.banner, W / 2, V ? 240 : 150, V ? 110 : 108, W * 0.9, '#ffffff', '#d6246e'); }
+      if (s.banner) { const V = D.vertical; band(c, W, V ? 90 : 120, V ? 300 : 240, 0.88); block(c, s.banner, W / 2, V ? 240 : 235, V ? 110 : 108, W * 0.9, '#ffffff', '#d6246e'); }
     }
   }
 
