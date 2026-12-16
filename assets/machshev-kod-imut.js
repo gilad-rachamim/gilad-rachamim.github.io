@@ -2,6 +2,20 @@
  * פרטיות: ההודעה והקוד לא נשלחים לשום מקום ולא נשמרים. ל-GA הולך רק "השתמשו בכלי" ואיך (הדבקה/שיתוף/מיקרופון), בלי תוכן. */
 (function () {
   'use strict';
+  var LANG = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
+  var T = function (d) { return d[LANG] || d.he; };
+  // צרפתית: קוד שנאמר במילים ("quatre sept un neuf") הופך לספרות לפני הזיהוי
+  var FR = { 'zéro': 0, zero: 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9 };
+  var FR_W = '(?:zéro|zero|une|un|deux|trois|quatre|cinq|six|sept|huit|neuf|[0-9])';
+  var FR_RUN = new RegExp('(^|[^A-Za-zÀ-ÿ0-9])(' + FR_W + '(?:[ ,.\\-]+' + FR_W + '){3,7})(?![A-Za-zÀ-ÿ0-9])', 'gi');
+  function prep(s) {
+    if (LANG !== 'fr') return s;
+    return s.replace(FR_RUN, function (m, p, run) {
+      var ws = run.split(/[ ,.\-]+/);
+      if (!ws.some(function (w) { return w.length > 1; })) return m;
+      return p + ws.map(function (w) { var k = w.toLowerCase(); return k in FR ? FR[k] : w; }).join('');
+    });
+  }
   var $ = function (id) { return document.getElementById(id); };
   var text = $('ki-text'), box = $('ki-result'), codeEl = $('ki-code'), label = $('ki-label'), from = $('ki-from');
   var copyBtn = $('ki-copy'), linkA = $('ki-link'), copied = $('ki-copied');
@@ -19,7 +33,7 @@
   function copy(code, auto) {
     if (!code) return;
     var done = function (ok) {
-      copied.textContent = ok ? '✓ הקוד ' + code + ' הועתק – מדביקים אותו בשדה' : 'לוחצים "להעתיק את הקוד"';
+      copied.textContent = ok ? T({ he: '✓ הקוד ', fr: '✓ Le code ' }) + code + T({ he: ' הועתק – מדביקים אותו בשדה', fr: ' est copié – collez-le dans le champ' }) : T({ he: 'לוחצים "להעתיק את הקוד"', fr: 'Appuyez sur « Copier le code »' });
     };
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -38,24 +52,24 @@
 
   function show(src, how, autoCopy) {
     box.classList.remove('demo');
-    var r = window.KodImut ? window.KodImut.detect(src) : null;
+    var r = window.KodImut ? window.KodImut.detect(prep(src)) : null;
     current = r && r.code ? r.code : null;
     copied.textContent = '';
     if (r && r.code) {
-      label.textContent = r.confidence === 'high' ? 'הקוד שלכם:' : 'נראה שזה הקוד:';
+      label.textContent = r.confidence === 'high' ? T({ he: 'הקוד שלכם:', fr: 'Votre code :' }) : T({ he: 'נראה שזה הקוד:', fr: 'Voici sans doute le code :' });
       codeEl.textContent = r.code; codeEl.className = 'ki-code';
-      from.textContent = r.sender ? 'מאת ' + r.sender : '';
+      from.textContent = r.sender ? T({ he: 'מאת ', fr: 'De ' }) + r.sender : '';
       copyBtn.hidden = false;
     } else if (r && r.link) {
-      label.textContent = 'בהודעה יש קישור אימות:';
-      codeEl.textContent = 'אין קוד – יש קישור'; codeEl.className = 'ki-code none';
-      from.textContent = 'בודקים שהקישור באמת מהאתר שביקשתם ממנו, ורק אז פותחים.';
+      label.textContent = T({ he: 'בהודעה יש קישור אימות:', fr: 'Le message contient un lien de vérification :' });
+      codeEl.textContent = T({ he: 'אין קוד – יש קישור', fr: 'Pas de code – un lien' }); codeEl.className = 'ki-code none';
+      from.textContent = T({ he: 'בודקים שהקישור באמת מהאתר שביקשתם ממנו, ורק אז פותחים.', fr: 'Vérifiez que le lien vient bien du site auquel vous avez fait la demande, puis ouvrez-le.' });
       copyBtn.hidden = true;
     } else {
       label.textContent = '';
-      codeEl.textContent = src.trim() ? 'לא מצאתי קוד בהודעה הזאת' : 'מחכה להודעה';
+      codeEl.textContent = src.trim() ? T({ he: 'לא מצאתי קוד בהודעה הזאת', fr: 'Je n’ai pas trouvé de code dans ce message' }) : T({ he: 'מחכה להודעה', fr: 'En attente du message' });
       codeEl.className = 'ki-code none';
-      from.textContent = src.trim() ? 'אפשר להדביק את כל ההודעה, או להקליד רק את הקוד.' : '';
+      from.textContent = src.trim() ? T({ he: 'אפשר להדביק את כל ההודעה, או להקליד רק את הקוד.', fr: 'Vous pouvez coller tout le message, ou taper seulement le code.' }) : '';
       copyBtn.hidden = true;
     }
     if (r && r.link) { linkA.href = r.link; linkA.hidden = false; } else { linkA.hidden = true; linkA.href = '#'; }
@@ -66,11 +80,11 @@
 
   // הדבקה בלחיצה
   $('ki-paste').addEventListener('click', function () {
-    if (!navigator.clipboard || !navigator.clipboard.readText) { text.focus(); copied.textContent = 'לוחצים לחיצה ארוכה בתיבה ← "הדבק"'; return; }
+    if (!navigator.clipboard || !navigator.clipboard.readText) { text.focus(); copied.textContent = T({ he: 'לוחצים לחיצה ארוכה בתיבה ← "הדבק"', fr: 'Appui long dans la case → « Coller »' }); return; }
     navigator.clipboard.readText().then(function (t) {
-      if (!t || !t.trim()) { copied.textContent = 'הלוח ריק. מעתיקים קודם את ההודעה עם הקוד.'; return; }
+      if (!t || !t.trim()) { copied.textContent = T({ he: 'הלוח ריק. מעתיקים קודם את ההודעה עם הקוד.', fr: 'Le presse-papiers est vide. Copiez d’abord le message qui contient le code.' }); return; }
       text.value = t; show(t, 'paste', true);
-    }, function () { text.focus(); copied.textContent = 'הדפדפן לא נתן לקרוא את הלוח. לחיצה ארוכה בתיבה ← "הדבק".'; });
+    }, function () { text.focus(); copied.textContent = T({ he: 'הדפדפן לא נתן לקרוא את הלוח. לחיצה ארוכה בתיבה ← "הדבק".', fr: 'Le navigateur n’a pas autorisé la lecture du presse-papiers. Appui long dans la case → « Coller ».' }); });
   });
 
   var typing;
@@ -93,37 +107,37 @@
       if (rec) { rec.stop(); return; }
       heard = '';
       rec = new SR();
-      rec.lang = /^en/i.test(navigator.language || '') ? 'en-US' : 'he-IL';
+      rec.lang = LANG === 'fr' ? 'fr-FR' : /^en/i.test(navigator.language || '') ? 'en-US' : 'he-IL';
       rec.continuous = true; rec.interimResults = true;
-      mic.classList.add('on'); mic.textContent = '⏹ להפסיק להקשיב';
-      micNote.hidden = false; micNote.textContent = 'מקשיב… שימו את השיחה על רמקול, קרוב לטלפון.';
+      mic.classList.add('on'); mic.textContent = T({ he: '⏹ להפסיק להקשיב', fr: '⏹ Arrêter l’écoute' });
+      micNote.hidden = false; micNote.textContent = T({ he: 'מקשיב… שימו את השיחה על רמקול, קרוב לטלפון.', fr: 'J’écoute… Mettez l’appel sur haut-parleur, près du téléphone.' });
       rec.onresult = function (e) {
         var all = '';
         for (var i = 0; i < e.results.length; i++) all += e.results[i][0].transcript + ' ';
         heard = all;
-        var r = window.KodImut.detect(all);
+        var r = window.KodImut.detect(prep(all));
         if (r && r.code) { text.value = all.trim(); show(all, 'mic', true); try { rec.stop(); } catch (x) {} }
       };
       rec.onerror = function (e) {
-        micNote.textContent = e.error === 'not-allowed' ? 'צריך לאשר גישה למיקרופון (בסמל המנעול ליד הכתובת).' : 'לא הצלחתי לשמוע. נסו שוב, קרוב יותר לרמקול.';
+        micNote.textContent = e.error === 'not-allowed' ? T({ he: 'צריך לאשר גישה למיקרופון (בסמל המנעול ליד הכתובת).', fr: 'Autorisez l’accès au micro (icône du cadenas à côté de l’adresse).' }) : T({ he: 'לא הצלחתי לשמוע. נסו שוב, קרוב יותר לרמקול.', fr: 'Je n’ai rien entendu. Réessayez, plus près du haut-parleur.' });
       };
       rec.onend = function () {
-        rec = null; mic.classList.remove('on'); mic.textContent = '🎤 להקשיב לקוד';
+        rec = null; mic.classList.remove('on'); mic.textContent = T({ he: '🎤 להקשיב לקוד', fr: '🎤 Écouter le code' });
         if (!current && heard.trim()) { text.value = heard.trim(); show(heard, null, false); }
-        if (current) micNote.textContent = 'שמעתי את הקוד. הקול לא נשמר.';
+        if (current) micNote.textContent = T({ he: 'שמעתי את הקוד. הקול לא נשמר.', fr: 'J’ai entendu le code. Le son n’est pas enregistré.' });
       };
-      try { rec.start(); } catch (x) { micNote.textContent = 'המיקרופון לא זמין כרגע.'; }
+      try { rec.start(); } catch (x) { micNote.textContent = T({ he: 'המיקרופון לא זמין כרגע.', fr: 'Le micro n’est pas disponible pour le moment.' }); }
     });
   } else {
     micNote.hidden = false;
-    micNote.textContent = 'הקשבה לקוד קולי עובדת בכרום ובספארי. בדפדפן הזה – מקלידים את הקוד או מדביקים.';
+    micNote.textContent = T({ he: 'הקשבה לקוד קולי עובדת בכרום ובספארי. בדפדפן הזה – מקלידים את הקוד או מדביקים.', fr: 'L’écoute d’un code vocal fonctionne dans Chrome et Safari. Dans ce navigateur, tapez ou collez le code.' });
   }
 
   // קוד לבוני אתרים
   var dev = $('ki-dev-copy');
   if (dev) dev.addEventListener('click', function () {
     var t = $('ki-dev-1').textContent;
-    try { navigator.clipboard.writeText(t); dev.textContent = '✓ הועתק'; } catch (e) {}
+    try { navigator.clipboard.writeText(t); dev.textContent = T({ he: '✓ הועתק', fr: '✓ Copié' }); } catch (e) {}
   });
 
   // הגיע משיתוף: מה-service worker (POST) או מכתובת ?text= (נשמר ב-sessionStorage ונמחק מהכתובת עוד לפני המעקב)
