@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "madadim_fr",
+ "title": "Carnet de tension artérielle gratuit | Outils Gilad Rahamim",
+ "description": "Carnet de tension artérielle sur le téléphone : tension, glycémie, poids, pouls, température, à envoyer au médecin. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.md-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}.md-row .field{min-width:0}.md-list{list-style:none;display:grid;gap:.35rem;margin-top:.6rem}.md-list li{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.md-list .v{font-family:var(--serif);font-size:1.3rem;color:var(--cream);direction:ltr}.md-list small{display:block;color:var(--muted);font-size:.88rem}.md-list .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.md-paper{margin-top:1.6rem}.md-paper h2{font-family:var(--serif);color:var(--cream);font-size:1.3rem}.md-paper p{color:var(--parchment)}.md-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:.6rem 0 .8rem;font-size:.85rem;color:var(--parchment)}.md-table th,.md-table td{border:1px solid var(--muted);padding:.3rem .15rem;text-align:center;height:1.9rem;overflow-wrap:anywhere}#md-pr{display:none}@media print{body.md-printing{background:#fff!important}body.md-printing>*{display:none!important}body.md-printing>#md-pr{display:block!important;direction:rtl;color:#000;background:#fff}#md-pr h2{font-size:18pt;margin:0 0 3mm;color:#000}#md-pr p{font-size:11pt;margin:0 0 3mm;color:#000}#md-pr .md-table{color:#000;font-size:11pt;margin:0 0 3mm}#md-pr th,#md-pr td{border:1px solid #000;height:8.4mm;padding:0 1mm}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment tenir un carnet de tension ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez chaque mesure avec la date et l'heure, et ajoutez une remarque si nécessaire. Avec cet outil, cela prend une seconde, et vous envoyez toute la liste au médecin.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil dit-il si la tension est normale ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il se contente de noter. Ce qui est normal pour vous, demandez-le au médecin.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on aussi noter la glycémie et le poids ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui : tension, glycémie, poids, pouls et température.\"}}, {\"@type\": \"Question\", \"name\": \"Les données sont-elles conservées chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elles sont enregistrées uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"À quel moment de la journée prendre sa tension ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"À la même heure chaque jour, selon la demande du médecin. Beaucoup de médecins demandent une mesure le matin et le soir.\"}}, {\"@type\": \"Question\", \"name\": \"Comment envoyer toutes les mesures au médecin ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur « Envoyer » et toute la liste part en un seul message par WhatsApp ou par e-mail, avec la date et l'heure de chaque mesure.\"}}]}</script>",
+ "foot": "<script src=\"/assets/madadim-fr.js\" defer></script>",
+ "og_title": "Carnet de tension artérielle – envoyez toutes vos mesures au médecin",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Santé",
+   "/kelim/briut/fr/"
+  ],
+  [
+   "Carnet de santé",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Carnet de tension artérielle : suivi de la tension, de la glycémie et du poids</h1>
+  <p class="sub">Notez une mesure en une seconde et, quand le médecin pose la question, envoyez-lui toute la liste. Tout reste enregistré uniquement sur votre téléphone.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="md-form" novalidate>
+    <div class="tabs" id="md-type" role="tablist"></div>
+    <div class="md-row" id="md-vals"></div>
+    <div class="field"><label for="md-when">Quand ?</label><input id="md-when" type="datetime-local"></div>
+    <div class="field"><label for="md-note">Remarque <span class="opt">(facultatif)</span></label><input id="md-note" type="text" maxlength="60" placeholder="À jeun / après la marche / avant le comprimé"></div>
+    <button class="btn btn-gold btn-block" type="submit">Noter</button>
+    <p class="note" id="md-msg" aria-live="polite"></p>
+  </form>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.4rem" id="md-h">Les mesures</h2>
+  <ul class="md-list" id="md-list"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="md-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer au médecin</a>
+    <button class="btn btn-line btn-sm" type="button" id="md-copy">Copier</button>
+  </div>
+  <p class="disclaimer">L'outil se contente de noter et n'interprète pas les chiffres. Ce qui est normal pour vous, demandez-le au médecin. En cas d'urgence : Magen David Adom <span dir="ltr">101</span>.</p>
+  <section class="md-paper" id="md-paper" aria-labelledby="md-paper-h">
+    <h2 id="md-paper-h">Tableau de suivi de la tension à imprimer</h2>
+    <p>Vous préférez noter sur papier ? Imprimez un tableau vierge d'une page, ou enregistrez-le en PDF.</p>
+    <table class="md-table" id="md-table">
+      <thead><tr><th scope="col">Date</th><th scope="col">Heure</th><th scope="col">Systolique</th><th scope="col">Diastolique</th><th scope="col">Pouls</th><th scope="col">Remarque</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <button class="btn btn-gold btn-block" type="button" id="md-print">Imprimer un tableau vierge</button>
+  </section>
+  <p class="k-next no-print">🩺 Un rendez-vous chez le médecin ? <a class="gold" href="/kelim/briut/rofe/fr/">Fiche de préparation à la consultation</a> · 💊 <a class="gold" href="/kelim/briut/trufot/fr/">Liste des médicaments</a></p>
+  <p class="k-next no-print">🗂 Plusieurs médecins et documents ? <a class="gold" href="/kelim/briut/tik-refui/">Dossier médical personnel (en hébreu)</a> · <a class="gold" href="/kelim/briut/sikum-meida-refui/">Comment obtenir un résumé de dossier médical (en hébreu)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un carnet de santé sur le téléphone : tension, glycémie, poids. On envoie toute la liste au médecin. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un proche</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Carnet de tension et de glycémie, sans application</h2>
+  <p>Le médecin vous a demandé de prendre votre tension chaque matin pendant deux semaines, ou de surveiller votre glycémie ? Au lieu d'un tableau de tension sur papier, de petits mots et de photos de l'appareil, notez ici chaque mesure en une seconde : tension, glycémie, poids, pouls ou température, avec la date et l'heure.</p>
+  <h3>Envoyez toute la liste au médecin</h3>
+  <p>Quand le médecin demande « Comment s'est passée la semaine ? », envoyez-lui toutes vos mesures d'un coup par WhatsApp, ou copiez-les dans un e-mail. Vous pouvez ajouter une remarque à chaque mesure, par exemple « après le repas » ou « avant le médicament ».</p>
+  <h3>Il note, il n'interprète pas</h3>
+  <p>L'outil ne fait que noter et ne dit pas si le chiffre est normal. Ce qui est normal pour vous, demandez-le au médecin. En cas d'urgence, appelez le Magen David Adom au 101. Tout reste enregistré uniquement sur votre téléphone. Avant un rendez-vous : <a class="gold" href="/kelim/briut/rofe/fr/">la fiche de préparation à la consultation médicale</a> et<a class="gold" href="/kelim/briut/trufot/fr/">la liste de mes médicaments</a>.</p>
+  <h2>Carnet de tension artérielle : que noter ?</h2>
+  <p>À chaque prise, notez ce qu'affiche l'appareil, avec la date et l'heure. Une courte remarque aide le médecin à comprendre la situation : après un repos, après un repas, avant un médicament ou après un effort. Le nombre de mesures et les heures sont fixés par le médecin ou l'infirmière. Ici, on note seulement, pour qu'aucune mesure ne se perde. Il en va de même pour la glycémie, le poids, le pouls et la température : choisissez le type de mesure et notez.</p>
+  <h3>Téléphone ou feuille sur le réfrigérateur</h3>
+  <p>Un tableau sur papier reste à la maison quand on va chez le médecin, et il se perd parfois. La liste sur le téléphone est toujours avec vous, et vous pouvez l'envoyer au médecin par WhatsApp ou la copier dans un e-mail avant le rendez-vous. Et si vous êtes plus à l'aise avec un stylo, vous trouverez aussi ici <a class="gold" href="#md-paper">un tableau vierge à imprimer</a>. Convient aussi à ceux qui accompagnent un parent âgé et notent pour lui. Vous arrivez ainsi au rendez-vous avec toutes les données.</p>
+  <h3>Pourquoi c'est gratuit et sans inscription</h3>
+  <p>Les mesures de santé sont des informations privées. C'est pourquoi il n'y a ni inscription ni compte, et les mesures sont enregistrées uniquement sur votre téléphone et ne nous sont pas envoyées. Pas de publicité et rien à payer. L'outil fait partie du projet d'outils de Gilad Rahamim.</p>
+  <h3>Conseils pour mesurer sa tension à la maison</h3>
+  <p>Mesurez à la même heure chaque jour, après cinq minutes assis au calme, le dos appuyé et le bras posé sur une table à hauteur du cœur. Ne mesurez pas juste après un café, une cigarette ou un effort. Il est conseillé de mesurer deux fois à une minute d'intervalle et de noter les deux résultats. Ce que signifient les chiffres et quel est votre objectif, c'est le médecin qui le détermine.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Comment utiliser ce carnet de santé</h2>
+<p>Choisissez d'abord le type de mesure : tension, glycémie, poids, pouls ou température. Pour la tension, saisissez le chiffre systolique (le plus haut) et le chiffre diastolique (le plus bas) ; le pouls est facultatif. La glycémie se note en mg/dL, le poids en kg, le pouls en battements par minute et la température en degrés. Indiquez quand la mesure a été prise, ajoutez une remarque si vous le souhaitez, puis appuyez sur « Noter ».</p>
+<h3>Corriger une erreur de saisie</h3>
+<p>Si un chiffre manque ou semble peu plausible, l'outil affiche un message pour que vous puissiez vérifier. Une mesure notée par erreur peut être supprimée avec le bouton × à côté d'elle, et une confirmation vous est demandée avant la suppression.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment tenir un carnet de tension ?</summary><p>Notez chaque mesure avec la date et l'heure, et ajoutez une remarque si nécessaire. Avec cet outil, cela prend une seconde, et vous envoyez toute la liste au médecin.</p></details>
+  <details><summary>L'outil dit-il si la tension est normale ?</summary><p>Non. Il se contente de noter. Ce qui est normal pour vous, demandez-le au médecin.</p></details>
+  <details><summary>Peut-on aussi noter la glycémie et le poids ?</summary><p>Oui : tension, glycémie, poids, pouls et température.</p></details>
+  <details><summary>Les données sont-elles conservées chez vous ?</summary><p>Non. Elles sont enregistrées uniquement sur votre téléphone.</p></details>
+  <details><summary>À quel moment de la journée prendre sa tension ?</summary><p>À la même heure chaque jour, selon la demande du médecin. Beaucoup de médecins demandent une mesure le matin et le soir.</p></details>
+  <details><summary>Comment envoyer toutes les mesures au médecin ?</summary><p>Appuyez sur « Envoyer » et toute la liste part en un seul message par WhatsApp ou par e-mail, avec la date et l'heure de chaque mesure.</p></details>
+</section>
+<!--/seo-txt-->
