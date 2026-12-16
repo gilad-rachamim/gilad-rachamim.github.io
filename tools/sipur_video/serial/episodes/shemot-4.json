@@ -774,20 +774,20 @@
      "pose": "cheeks"
     },
     {
-     "k": "achot",
+     "k": "achot3",
      "x": -170,
      "emotion": "worry",
      "pose": "cheeks"
     },
     {
-     "k": "ach",
+     "k": "roeh",
      "x": 250,
      "emotion": "angry",
      "pose": "point",
      "s": 1.0
     },
     {
-     "k": "ach2",
+     "k": "roeh2",
      "x": 500,
      "emotion": "angry",
      "pose": "hips",
