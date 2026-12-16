@@ -35,8 +35,8 @@
   if (!elValue) return;
   function $(i) { return doc.getElementById(i); }
   function num(i) { var v = parseFloat(String($(i).value).replace(/[,\s₪]/g, '')); return isFinite(v) && v > 0 ? v : 0; }
-  function sh(v, d) { return '₪' + (Math.round(v * 100) / 100).toLocaleString('he-IL', { minimumFractionDigits: d ? 2 : 0, maximumFractionDigits: 2 }); }
-  function pct(v) { return (Math.round(v * 10000) / 100).toLocaleString('he-IL') + '%'; }
+  function sh(v, d) { return '₪' + (Math.round(v * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: d ? 2 : 0, maximumFractionDigits: 2 }); }
+  function pct(v) { return (Math.round(v * 10000) / 100).toLocaleString('fr-FR') + '%'; }
   var EXPIRED = Date.now() >= new Date(2027, 1, 11).getTime();
   if (EXPIRED) $('mr-add').textContent = 'Attention : les taux indiqués ici pour un logement supplémentaire étaient en vigueur jusqu’au 10.2.2027. Avant de vous fier au résultat, vérifiez sur le site de l’Autorité des impôts ce qui s’applique aujourd’hui.';
   var KEY = 'kelim_mas_rechisha', type = 'single', summary = '', sent = {};

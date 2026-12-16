@@ -28,7 +28,7 @@
     $('sa-tot').textContent = hm(tot); $('sa-dec').textContent = (tot / 60).toFixed(2);
     $('sa-reg').textContent = hm(reg); $('sa-125').textContent = hm(o125); $('sa-150').textContent = hm(o150); $('sa-days').textContent = days;
     var pay = wage * (reg / 60 + o125 / 60 * 1.25 + o150 / 60 * 1.5);
-    $('sa-payrow').hidden = !wage; $('sa-pay').textContent = '₪' + pay.toLocaleString('he-IL', { maximumFractionDigits: 2 });
+    $('sa-payrow').hidden = !wage; $('sa-pay').textContent = '₪' + pay.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
     try { localStorage.setItem('kelim_shaot_avoda', JSON.stringify({ r: keep, std: $('sa-std').value, w: $('sa-w').value })); } catch (e) {}
   }
   box.addEventListener('input', run); $('sa-std').addEventListener('input', run); $('sa-w').addEventListener('input', run);

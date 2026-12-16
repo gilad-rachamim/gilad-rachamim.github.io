@@ -77,8 +77,8 @@
   if (!doc.getElementById('nz-kids')) return;
   function $(i) { return doc.getElementById(i); }
   function nv(i) { var v = parseInt(String($(i).value).replace(/\D/g, ''), 10); return isFinite(v) ? v : 0; }
-  function sh(v) { return '₪' + Math.round(v).toLocaleString('he-IL'); }
-  function pts(v) { return (Math.round(v * 100) / 100).toLocaleString('he-IL'); }
+  function sh(v) { return '₪' + Math.round(v).toLocaleString('fr-FR'); }
+  function pts(v) { return (Math.round(v * 100) / 100).toLocaleString('fr-FR'); }
   var KEY = 'kelim_nekudot_zikui', sent = {}, woman = false, col1 = true, summary = '';
   var FIELDS = ['nz-kids', 'nz-ay', 'nz-am', 'nz-sy', 'nz-sm', 'nz-smo', 'nz-dtype', 'nz-dy', 'nz-miluim'];
   function used(a) { if (sent[a]) return; sent[a] = 1; if (root.toolUsed) root.toolUsed('kesef_nekudot_zikui', { action: a }); }
