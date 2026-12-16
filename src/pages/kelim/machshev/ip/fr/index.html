@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_ip_fr",
+ "title": "Mon adresse IP : quelle est mon IP publique ? IPv4, IPv6 et VPN",
+ "description": "Mon adresse IP : quelle est mon IP publique maintenant ? IPv4, IPv6, pays et test VPN, avec des explications simples. Gratuit, sans inscription ni publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#92400e}.kd-box .ok{color:#166534}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.ip-main{text-align:center;border:1px solid var(--line);border-radius:16px;padding:1rem .6rem;min-height:11.5rem}.ip-l{display:block;font-weight:700}#ip-addr{display:block;font-size:clamp(1.15rem,5.4vw,2.2rem);line-height:1.25;color:var(--gold);margin:.4rem 0 .2rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;min-height:2.8rem}.ip-ver{display:block;color:var(--muted);font-size:.9rem;min-height:1.3em}.ip-vpn{text-align:center;margin:.8rem 0;min-height:1.4em}.ip-list{margin:.6rem 0;display:grid;gap:.1rem}.ip-list>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .8rem;border-bottom:1px solid var(--line);padding:.5rem .2rem}.ip-list dt{font-weight:700}.ip-list dd{margin:0;overflow-wrap:anywhere;color:var(--parchment)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle est mon adresse IP ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L'adresse affichée en haut de la page est votre adresse IP publique, celle que voit chaque site. Touchez « Copier l'adresse » pour la coller dans un message ou un réglage.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre IP publique et IP locale ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L'IP publique est l'adresse de la maison ou de la connexion vis-à-vis d'Internet, la même pour tous les appareils de la maison. L'IP locale est l'adresse de chaque appareil à l'intérieur du réseau domestique, par exemple 192.168.1.5, et on ne la voit que dans les réglages de l'appareil.\"}}, {\"@type\": \"Question\", \"name\": \"Comment trouver l'adresse IP de mon ordinateur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sous Windows, ouvrez l'invite de commandes (cmd), tapez ipconfig et regardez la ligne « Adresse IPv4 ». Sur un téléphone : dans les réglages Wi-Fi, les détails du réseau connecté.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi une longue adresse avec des deux-points s'affiche-t-elle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est une adresse IPv6, la nouvelle méthode. C'est tout à fait normal. Si vous avez aussi une IPv4, elle apparaît à la ligne en dessous.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on savoir où j'habite grâce à l'IP ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L'IP permet en général de connaître le pays et le fournisseur, parfois la région. L'adresse exacte et le nom ne sont connus que du fournisseur, qui ne les communique que sur décision de justice.\"}}, {\"@type\": \"Question\", \"name\": \"Comment vérifier que le VPN fonctionne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vérifiez une fois sans VPN et une fois avec (bouton « Vérifier à nouveau »). Si l'adresse et le pays ont changé, le VPN fonctionne. L'outil vous avertit aussi quand l'horloge de l'appareil est en Israël et que la connexion sort d'un autre pays.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi mon adresse IP change-t-elle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La plupart des abonnements à domicile donnent une adresse dynamique, qui change après un redémarrage de la box ou de temps en temps. En réseau mobile, elle change encore plus. Les fournisseurs proposent une adresse fixe moyennant un supplément.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est l'adresse IP de ma box ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Généralement une adresse comme 192.168.1.1. Sous Windows, elle apparaît avec ipconfig à la ligne « Passerelle par défaut » ; sur un téléphone, dans les détails du réseau Wi-Fi sous « Routeur ».\"}}, {\"@type\": \"Question\", \"name\": \"Conservez-vous mon adresse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La vérification se fait depuis votre navigateur directement auprès de Cloudflare, et le résultat n'est affiché que chez vous. Nous n'avons aucun serveur qui le voie ou le conserve.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-ip.js\" defer></script>",
+ "og_title": "Mon adresse IP : quelle est mon IP maintenant ?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone (en hébreu)",
+   "/kelim/machshev/"
+  ],
+  [
+   "Mon adresse IP",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Mon adresse IP : quelle est mon IP publique ?</h1>
+  <p class="sub">Votre adresse IP publique, IPv4 et IPv6, le pays d'où sort la connexion et un test VPN : en une seconde, sans rien installer.</p>
+</header>
+
+<div class="tool" id="ip-tool">
+  <div class="ip-main">
+    <span class="ip-l">Votre adresse IP publique</span>
+    <b id="ip-addr" dir="ltr">Vérification…</b>
+    <span class="ip-ver" id="ip-ver"></span>
+    <div class="kd-row"><button class="btn btn-gold" type="button" id="ip-copy">📋 Copier l'adresse</button><button class="btn btn-line" type="button" id="ip-again">🔄 Vérifier à nouveau</button></div>
+  </div>
+  <p class="kd-plan warn" id="ip-err" hidden>La vérification a échoué : pas de connexion Internet, ou un bloqueur de publicités ou un pare-feu bloque Cloudflare. Réessayez, ou utilisez un autre navigateur.</p>
+  <p class="ip-vpn" id="ip-vpn" aria-live="polite"></p>
+  <dl class="ip-list">
+    <div id="ip-r-v4"><dt>Adresse IPv4</dt><dd dir="ltr">…</dd></div>
+    <div id="ip-r-v6"><dt>Adresse IPv6</dt><dd dir="ltr">…</dd></div>
+    <div id="ip-r-loc"><dt>Pays selon la connexion</dt><dd>…</dd></div>
+    <div id="ip-r-colo"><dt>Serveur Cloudflare le plus proche</dt><dd>…</dd></div>
+    <div id="ip-r-tz" hidden><dt>Fuseau horaire de l'appareil</dt><dd dir="ltr"></dd></div>
+    <div id="ip-r-br" hidden><dt>Navigateur et système</dt><dd></dd></div>
+    <div id="ip-r-scr" hidden><dt>Écran</dt><dd dir="ltr"></dd></div>
+    <div id="ip-r-lang" hidden><dt>Langues du navigateur</dt><dd dir="ltr"></dd></div>
+  </dl>
+  <p class="kd-safe">🔒 La vérification se fait directement auprès de Cloudflare, depuis votre navigateur. Nous ne voyons pas l'adresse et nous ne la conservons pas. C'est exactement ce que voit chaque site que vous visitez.</p>
+</div>
+  <p class="disclaimer">La vérification utilise cdn-cgi/trace de Cloudflare (un tiers). Le pays est déduit de l'adresse et peut être faux, surtout avec un VPN ou en réseau mobile.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Mon adresse IP : vérifiez votre IP, IPv6 et VPN en une seconde : https://hakelim.com/kelim/machshev/ip/fr/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+  <nav class="gr-links" aria-label="Outils proches"><a href="/kelim/machshev/mehirut-internet/">📶 Test de débit Internet (en hébreu)</a> · <a href="/kelim/machshev/sorek-qr/">📷 Scanner un QR code (en hébreu)</a> · <a href="/kelim/machshev/sisma/">Générateur de mots de passe (en hébreu)</a> · <a href="/kelim/machshev/sargel/fr/">Règle en ligne</a> · <a href="/kelim/machshev/">Tous les outils ordinateur et téléphone (en hébreu)</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Quelle est mon adresse IP : ce que montre cette page</h2>
+  <p>En haut de la page s'affiche votre adresse IP publique, celle sous laquelle votre connexion est vue par tous les sites d'Internet. À côté se trouve un bouton pour la copier, et en dessous : s'il s'agit d'une adresse IPv4 ou IPv6, les deux adresses quand vous les avez toutes les deux, le pays d'où sort la connexion et le serveur Cloudflare le plus proche de vous. La page montre aussi ce que le navigateur révèle sur l'appareil à n'importe quel site : le type de navigateur et le système d'exploitation, la taille de l'écran, le fuseau horaire et les langues. La vérification part de votre navigateur directement vers Cloudflare, et nous ne voyons ni ne conservons l'adresse. Gratuit, sans inscription et sans publicité.</p>
+  <h2>Adresse IP : qu'est-ce que c'est ?</h2>
+  <p>L'adresse IP (Internet Protocol) est le numéro qui identifie une connexion sur un réseau, un peu comme l'adresse d'une maison : chaque demande envoyée par l'appareil (ouvrir un site, envoyer un message, regarder une vidéo) part avec son adresse, pour que la réponse sache où revenir. L'adresse appartient à la connexion, pas à la personne ni à l'appareil : le même téléphone recevra une adresse sur le Wi-Fi de la maison, une autre en réseau mobile et une autre dans un café.</p>
+  <h2>Adresse IP publique ou adresse IP locale</h2>
+  <p>Une maison a en général une seule adresse publique, que le fournisseur d'accès attribue à la box. Tous les appareils de la maison (téléphones, ordinateurs, télévision) sortent sur Internet par la box avec cette même adresse publique. À l'intérieur de la maison, chaque appareil a sa propre adresse locale, distribuée par la box, généralement de la forme 192.168.x.x ou 10.x.x.x. L'outil affiche ici l'adresse publique, car c'est la seule visible de l'extérieur. Les sites ne voient pas l'adresse locale : on la trouve donc dans les réglages de l'appareil.</p>
+  <h2>Comment trouver l'adresse IP de mon ordinateur (adresse locale)</h2>
+  <ul>
+    <li><b>Windows:</b> Appuyez sur la touche Windows, tapez cmd et ouvrez l'« Invite de commandes ». Tapez ipconfig et appuyez sur Entrée. L'adresse locale figure à la ligne « Adresse IPv4 », et l'adresse de la box à la ligne « Passerelle par défaut ».</li>
+    <li><b>Mac:</b> Réglages Système → Réseau → le réseau connecté → Détails. L'adresse figure sous « Adresse IP ».</li>
+    <li><b>Android :</b> Paramètres → Connexions ou Réseau → Wi-Fi → touchez la roue dentée à côté du réseau connecté. Sur certains téléphones, il faut toucher « Voir plus » ou « Avancé ».</li>
+    <li><b>iPhone :</b> Réglages → Wi-Fi → touchez ⓘ à côté du réseau connecté. L'adresse figure sous « Adresse IP ».</li>
+  </ul>
+  <h2>Quelle est l'adresse IP de ma box (routeur) ?</h2>
+  <p>La box est la « passerelle » de la maison, et elle a elle aussi une adresse locale, souvent du type 192.168.1.1 ou 192.168.0.1. Le moyen le plus sûr de la trouver : sur un ordinateur Windows, lancez ipconfig et regardez la ligne « Passerelle par défaut » ; sur iPhone et Android, elle apparaît dans les détails du réseau Wi-Fi sous le nom « Routeur » ou « Passerelle ». Tapez l'adresse dans la barre d'adresse du navigateur pour accéder aux réglages de la box : changer le mot de passe du Wi-Fi, voir qui est connecté ou redémarrer.</p>
+  <h2>IPv4 et IPv6 : pourquoi ai-je deux adresses ?</h2>
+  <p>IPv4 est l'ancienne méthode : quatre nombres séparés par des points, comme 213.57.122.242. Il n'existe qu'environ 4 milliards d'adresses de ce type dans le monde, et elles sont presque épuisées. IPv6 est la nouvelle méthode : une adresse longue avec des deux-points, comme 2a02:5080:1a2b::1, avec un nombre d'adresses quasiment infini. De nombreux fournisseurs en Israël donnent déjà les deux, et l'appareil choisit tout seul. Si l'outil affiche une adresse IPv6 en haut, c'est tout à fait normal, et l'adresse IPv4 apparaît aussi en dessous, si vous en avez une. Quand on vous demande « l'IP » pour un réglage, comme un accès à un serveur ou une liste d'autorisation au travail, il s'agit généralement de l'IPv4.</p>
+  <h2>Adresse IP et localisation : que savent les sites sur vous ?</h2>
+  <p>L'adresse IP permet en général de connaître le pays, le fournisseur d'accès et parfois la région, mais pas votre adresse postale, ni votre nom, ni la maison exacte. La position que les services affichent à partir de l'IP est le plus souvent le lieu où le fournisseur a enregistré la plage d'adresses : elle n'est donc pas précise. Seul le fournisseur sait à quel client appartenait l'adresse à un instant donné, et il ne communique cette information que sur décision de justice. L'outil affiche uniquement le pays : exactement ce que les sites voient facilement.</p>
+  <h2>Test VPN : mon VPN fonctionne-t-il ?</h2>
+  <p>Un VPN fait passer toute la connexion par un serveur situé ailleurs : les sites voient alors l'adresse IP du serveur à la place de la vôtre. Pour vérifier que le VPN fonctionne : ouvrez la page sans VPN et notez l'adresse et le pays, activez le VPN et touchez « Vérifier à nouveau ». Si l'adresse et le pays ont changé, le VPN fonctionne. L'outil compare aussi de lui-même le fuseau horaire de l'appareil avec le pays d'où sort la connexion : quand l'horloge de l'appareil est à l'heure d'Israël mais que la connexion sort d'un autre pays, un message indique qu'il y a probablement un VPN ou un proxy.</p>
+  <h2>Adresse IP fixe ou dynamique</h2>
+  <p>Avec la plupart des abonnements à domicile, l'adresse publique est « dynamique » : elle peut changer quand la box redémarre, après une coupure ou de temps en temps. Une adresse fixe (statique) est proposée par les fournisseurs moyennant un supplément, surtout aux entreprises, par exemple pour se connecter à distance à des caméras, à un serveur ou à l'ordinateur du bureau. En réseau mobile, l'adresse change souvent, et de nombreux clients partagent parfois la même adresse publique.</p>
+  <h2>Quand a-t-on besoin de connaître son adresse IP ?</h2>
+  <ul>
+    <li><b>Assistance technique</b> : le conseiller du fournisseur ou l'informaticien au travail demande l'adresse.</li>
+    <li><b>Liste d'autorisation</b> : un serveur, un système au travail ou un compte cloud qui n'accepte que certaines adresses.</li>
+    <li><b>Accès à distance</b> : caméras de sécurité, serveur à la maison ou jeu entre amis.</li>
+    <li><b>Test VPN</b> : vérifier que la connexion sort bien du pays que vous avez choisi.</li>
+    <li><b>Blocage sur un site</b> : un site qui a bloqué « votre adresse » après de nombreuses tentatives de connexion.</li>
+  </ul>
+  <h2>Comment masquer son adresse IP</h2>
+  <p>Les moyens courants : un VPN, le navigateur Tor ou un relais privé comme iCloud Private Relay sur iPhone. Tous remplacent l'adresse que voient les sites, sans la supprimer : le fournisseur d'accès ou le service VPN sait toujours qui vous êtes. Pour une navigation ordinaire à la maison, il n'est pas nécessaire de masquer l'adresse ; il est plus important d'avoir un mot de passe solide pour le Wi-Fi et la box. Pour en créer un : <a href="/kelim/machshev/sisma/">Générateur de mots de passe (en hébreu)</a>.</p>
+  <h2>Autres outils pour le réseau et l'ordinateur</h2>
+  <p>Pour mesurer la vitesse de votre Internet, avec le ping et un verdict (en hébreu) : <a href="/kelim/machshev/mehirut-internet/">Test de débit Internet</a>. Pour scanner le QR code d'un réseau Wi-Fi : <a href="/kelim/machshev/sorek-qr/">Scanner code-barres et QR code (en hébreu)</a>. Pour mesurer un petit objet sur l'écran : <a href="/kelim/machshev/sargel/fr/">Règle en ligne</a>. Tous les outils :<a href="/kelim/machshev/">Ordinateur et téléphone (en hébreu)</a>.</p>
+  <p>L'outil fait partie du projet d'outils de Gilad Rahamim : gratuit, sans limite, sans inscription et sans publicité, un projet bénévole à but non lucratif.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelle est mon adresse IP ?</summary><p>L'adresse affichée en haut de la page est votre adresse IP publique, celle que voit chaque site. Touchez « Copier l'adresse » pour la coller dans un message ou un réglage.</p></details>
+  <details><summary>Quelle différence entre IP publique et IP locale ?</summary><p>L'IP publique est l'adresse de la maison ou de la connexion vis-à-vis d'Internet, la même pour tous les appareils de la maison. L'IP locale est l'adresse de chaque appareil à l'intérieur du réseau domestique, par exemple 192.168.1.5, et on ne la voit que dans les réglages de l'appareil.</p></details>
+  <details><summary>Comment trouver l'adresse IP de mon ordinateur ?</summary><p>Sous Windows, ouvrez l'invite de commandes (cmd), tapez ipconfig et regardez la ligne « Adresse IPv4 ». Sur un téléphone : dans les réglages Wi-Fi, les détails du réseau connecté.</p></details>
+  <details><summary>Pourquoi une longue adresse avec des deux-points s'affiche-t-elle ?</summary><p>C'est une adresse IPv6, la nouvelle méthode. C'est tout à fait normal. Si vous avez aussi une IPv4, elle apparaît à la ligne en dessous.</p></details>
+  <details><summary>Peut-on savoir où j'habite grâce à l'IP ?</summary><p>Non. L'IP permet en général de connaître le pays et le fournisseur, parfois la région. L'adresse exacte et le nom ne sont connus que du fournisseur, qui ne les communique que sur décision de justice.</p></details>
+  <details><summary>Comment vérifier que le VPN fonctionne ?</summary><p>Vérifiez une fois sans VPN et une fois avec (bouton « Vérifier à nouveau »). Si l'adresse et le pays ont changé, le VPN fonctionne. L'outil vous avertit aussi quand l'horloge de l'appareil est en Israël et que la connexion sort d'un autre pays.</p></details>
+  <details><summary>Pourquoi mon adresse IP change-t-elle ?</summary><p>La plupart des abonnements à domicile donnent une adresse dynamique, qui change après un redémarrage de la box ou de temps en temps. En réseau mobile, elle change encore plus. Les fournisseurs proposent une adresse fixe moyennant un supplément.</p></details>
+  <details><summary>Quelle est l'adresse IP de ma box ?</summary><p>Généralement une adresse comme 192.168.1.1. Sous Windows, elle apparaît avec ipconfig à la ligne « Passerelle par défaut » ; sur un téléphone, dans les détails du réseau Wi-Fi sous « Routeur ».</p></details>
+  <details><summary>Conservez-vous mon adresse ?</summary><p>Non. La vérification se fait depuis votre navigateur directement auprès de Cloudflare, et le résultat n'est affiché que chez vous. Nous n'avons aucun serveur qui le voie ou le conserve.</p></details>
+</section>
+<!--/seo-txt-->
