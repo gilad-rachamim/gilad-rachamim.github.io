@@ -42,6 +42,7 @@ V = [
     ("3Vtp3sG1Hf4", "yoman-sichot-short-v3", "phone", ["/kelim/android/yoman-sichot/"], ch((0, "יומן שיחות"), (4, "מדביקים תמלול"), (8, "משימות ותזכורות"), (14, "שומרים ביומן"))),
     ("XJ9MpTePvBo", "tamlul-sicha-short-v3", "phone", ["/kelim/tamlul/sicha/"], ch((0, "תמלול שיחה מהטלפון"), (6, "בוחרים קובץ"), (10, "בוחרים שפה"), (14, "מעתיקים או שומרים"))),
     ("3hng97TTklo", "tamlul-dovrim-short", "phone", ["/kelim/tamlul/sicha/"], ch((0, "מי אמר מה"), (6, "מסמנים חלוקה לדוברים"), (13, "מעלים את הקובץ"), (28, "שמירה ודיוק"))),
+    ("Pmp_0Mp2wcQ", "tamlul-haklatot-mekif-madrich-ofki", "phone", ["/kelim/tamlul/"], ch((0, "תמלול הקלטות"), (21, "פותחים את הכלי"), (38, "בוחרים שפה"), (49, "חלוקה לדוברים"), (63, "מקבלים טקסט"), (73, "כמה זמן זה לוקח"), (84, "להראות זמנים"), (100, "הודעה קולית מווטסאפ"), (118, "תמלול מדויק יותר"), (130, "חינם או בתשלום"), (141, "פרטיות"), (152, "עוד דרכים"), (173, "סיכום"))),
     ("c0nJHamXdKA", "tamlul-haklatot-madrich-ofki", "phone", ["/kelim/tamlul/"], []),
     ("Md6TRvPfjxM", "tamlul-haklatot-madrich-anachi", "phone", ["/kelim/tamlul/shiur/"], ch((0, "הודעה קולית ארוכה?"), (7, "מעלים קובץ"), (15, "בוחרים שפה"), (23, "מקבלים טקסט"))),
     ("Udm0qmTyCzM", "kod-imut-madrich-ofki", "phone", ["/kelim/machshev/kod-imut/"], []),

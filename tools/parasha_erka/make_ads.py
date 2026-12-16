@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """תמונות לממומן (9:16, 4:5) ותמונת השיתוף של הדף.
-הרצה: python -I -X utf8 tools/parasha_erka/make_ads.py tools/parasha_erka/miketz_5787.json OUTDIR"""
+הרצה: python -X utf8 tools/parasha_erka/make_ads.py tools/parasha_erka/miketz_5787.json OUTDIR [--og-only]
+make_pages.py מריץ את --og-only בעצמו, כדי שהתמונה לא תישאר של פרשה ישנה."""
 import json, sys, html, pathlib
 from playwright.sync_api import sync_playwright
 
@@ -46,7 +47,7 @@ og = {"w": 1200, "h": 630, "pad": "24px 40px", "body": f"""
 <div class="plus" style="font-size:52px;padding:10px 34px;margin-top:18px">10 דברי תורה + חידון לילדים</div>
 <div class="brand" style="font-size:34px;margin-top:22px">פרשת {e(d['parasha'])} · hakelim.com</div>"""}
 
-jobs = {"ad-9x16.png": tall(1080, 1920, "170px 50px 370px", 0.95, 24),
+jobs = {"og.png": og} if "--og-only" in sys.argv else {"ad-9x16.png": tall(1080, 1920, "170px 50px 370px", 0.95, 24),
         "ad-4x5.png": tall(1080, 1350, "20px 40px", 0.82, 20),
         "og.png": og}
 bad = 0

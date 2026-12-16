@@ -60,15 +60,18 @@
   function offerTg(blob) {
     var url = URL.createObjectURL(blob);
     msg('השיר מוכן! שומעים, ושולחים אותו לצ\'אט.');
-    $('ul-file-out').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start"><button class="btn btn-gold" type="button" id="ul-tgsend">📩 לשלוח את השיר אליי בטלגרם</button></div><p class="hint">רק בלחיצה הזאת השיר המוכן עובר לטלגרם שלכם.</p>';
-    $('ul-tgsend').onclick = function () {
-      var b = this; b.disabled = true; b.textContent = 'שולח…'; used('tg_send');
-      fetch(HUB + '/kf/studio-send', { method: 'POST', headers: { 'Content-Type': 'audio/mpeg', 'X-Tg-Init': TGDATA, 'X-Song': encodeURIComponent(music && music.name || '') }, body: blob })
+    $('ul-file-out').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start"><button class="btn btn-gold" type="button" id="ul-tgsend">📩 לשלוח את השיר אליי בטלגרם</button></div><div class="share-row" style="justify-content:flex-start"><button class="btn btn-gold" type="button" id="ul-tgsendclip">🎬 לשלוח + קליפ בחינם, בלחיצה אחת</button></div><p class="hint">רק בלחיצה על אחד הכפתורים השיר המוכן עובר לטלגרם שלכם.</p>';
+    function sendTg(b, clip) {
+      b.disabled = true; b.textContent = 'שולח…'; used(clip ? 'tg_send_clip' : 'tg_send');
+      var h = { 'Content-Type': 'audio/mpeg', 'X-Tg-Init': TGDATA, 'X-Song': encodeURIComponent(music && music.name || '') }; if (clip) h['X-Clip'] = '1';
+      fetch(HUB + '/kf/studio-send', { method: 'POST', headers: h, body: blob })
         .then(function (r) { if (!r.ok) throw new Error(r.status); b.textContent = '✓ נשלח לצ\'אט עם הבוט'; msg('השיר מחכה לכם בצ\'אט.');
           // נסגרים לבד, כדי שרואים מיד את השיר בצ'אט בלי ללחוץ על X
           setTimeout(function () { var w = window.Telegram && window.Telegram.WebApp; if (w && w.close) w.close(); }, 900); })
         .catch(function () { b.disabled = false; b.textContent = '📩 לנסות לשלוח שוב'; msg('השליחה לא הצליחה. בודקים אינטרנט ומנסים שוב.'); });
-    };
+    }
+    $('ul-tgsend').onclick = function () { sendTg(this, false); };
+    $('ul-tgsendclip').onclick = function () { sendTg(this, true); };
   }
 
   // ---------- שמירה בטלפון (IndexedDB) ----------
@@ -560,8 +563,17 @@
     if (TG) { offerTg(blob); return; }
     var url = URL.createObjectURL(blob), file = null; try { file = new File([blob], name, { type: 'audio/mpeg' }); } catch (e) {}
     var can = file && navigator.canShare && navigator.canShare({ files: [file] });
-    $('ul-file-out').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" href="' + url + '" download="' + esc(name) + '" id="ul-dl">⬇ להוריד MP3</a>' + (can ? '<button class="btn btn-line btn-sm" type="button" id="ul-share">לשתף</button>' : '') + '</div><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" id="ul-tgclip" href="https://t.me/GiladKaraokeBot?start=clip" target="_blank" rel="noopener">🎬 רוצה קליפ? ממשיכים בטלגרם</a></div><p class="hint">מורידים את ה-MP3 ושולחים אותו לבוט.</p>';
-    $('ul-tgclip').onclick = function () { used('tg_clip'); };
+    $('ul-file-out').innerHTML = '<audio controls src="' + url + '" style="width:100%;margin-top:.6rem"></audio><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" href="' + url + '" download="' + esc(name) + '" id="ul-dl">⬇ להוריד MP3</a>' + (can ? '<button class="btn btn-line btn-sm" type="button" id="ul-share">לשתף</button>' : '') + '</div><div class="share-row" style="justify-content:flex-start"><a class="btn btn-gold btn-sm" id="ul-tgclip" href="https://t.me/GiladKaraokeBot?start=clip" target="_blank" rel="noopener">🎬 רוצה קליפ? ממשיכים בטלגרם</a></div><p class="hint">לחיצה אחת: השיר עובר לבוט בטלגרם והקליפ מתחיל, בלי להוריד ולהעלות.</p>';
+    // 15.12: בלחיצה בלבד מעלים את ה-MP3 לשרת (נמחק אחרי שעה או אחרי השימוש) והבוט מקבל אותו בלי שצריך להוריד ולהעלות ידנית
+    $('ul-tgclip').onclick = function (e) {
+      used('tg_clip'); var a = this, base = a.getAttribute('href');
+      if (a.getAttribute('data-busy')) { e.preventDefault(); return; }
+      e.preventDefault(); a.setAttribute('data-busy', '1'); var old = a.textContent; a.textContent = 'מכין את השיר לטלגרם…';
+      fetch(HUB + '/kf/clip-drop', { method: 'POST', headers: { 'Content-Type': 'audio/mpeg', 'X-Song': encodeURIComponent(music && music.name || '') }, body: blob })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) { if (!j || !j.token) throw new Error('no token'); a.removeAttribute('data-busy'); a.textContent = old; location.href = base + '_' + j.token; })
+        .catch(function () { a.removeAttribute('data-busy'); a.textContent = old; location.href = base; });   // נכשל: הדרך הישנה (שולחים את הקובץ בבוט)
+    };
     $('ul-dl').onclick = function () { used('download'); };
     if (can) $('ul-share').onclick = function () { used('share'); navigator.share({ files: [file], title: music.name || 'השיר שלי' }).catch(function () {}); };
   }

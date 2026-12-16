@@ -1,6 +1,7 @@
 // מנוע קטן ומשותף לכלי "טקסט → תמונה" בכלי קודש (חג בבסיס, פוסט מעוצב): רקע, מסגרת, שבירת שורות, שמירה ושיתוף.
 (function () {
   'use strict';
+  var KL = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
   var SERIF = '"Frank Ruhl Libre", "David Libre", David, serif', SANS = '"Assistant", Arial, sans-serif';
   var THEMES = {
     night: { bg1: '#0e1628', bg2: '#1b2a4a', frame: '#d4b062', title: '#e6c57e', text: '#eef0f6', sub: '#d4b062', foot: '#9aa6bf' },
@@ -58,14 +59,14 @@
       var M = H < 800 ? 40 : 60;
       ctx.strokeStyle = th.frame; ctx.lineWidth = 3; ctx.strokeRect(M / 2, M / 2, W - M, H - M);
       ctx.lineWidth = 1; ctx.strokeRect(M / 2 + 10, M / 2 + 10, W - M - 20, H - M - 20);
-      ctx.direction = 'rtl';
+      ctx.direction = KL === 'he' ? 'rtl' : 'ltr';
       if (o.bsd !== false) { ctx.textAlign = 'right'; ctx.fillStyle = th.sub; ctx.font = '600 26px ' + SANS; ctx.fillText('בס"ד', W - M - 20, M + 40); }
       ctx.textAlign = 'center';
       if (o.decor) o.decor(api, th, W, H, M);
       o.draw(api, th, W, H, M);
       if (o.foot === false) return;
       ctx.textAlign = 'center'; ctx.fillStyle = th.foot; ctx.font = '400 22px ' + SANS;
-      ctx.fillText(val('foot') || 'נוצר בחינם בכלי קודש', W / 2, H - M - (H < 800 ? 18 : 30));
+      ctx.fillText(val('foot') || (KL === 'fr' ? 'Créé gratuitement avec les outils de Guilad Rahamim' : 'נוצר בחינם בכלי קודש'), W / 2, H - M - (H < 800 ? 18 : 30));
     }
     var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('700 40px "Frank Ruhl Libre"'), document.fonts.load('600 40px "Frank Ruhl Libre"'), document.fonts.load('400 40px "Assistant"'), document.fonts.load('700 40px "Assistant"')]).catch(function () {}) : Promise.resolve();
     try { var st = JSON.parse(localStorage.getItem(o.key) || '{}'); (o.keep || []).forEach(function (k) { var el = form.querySelector('[name=' + k + ']'); if (el && st[k]) el.value = st[k]; }); } catch (e) {}
@@ -80,7 +81,7 @@
     fontsReady.then(function () { if (o.onChange) o.onChange(api); draw(); });
 
     function blob() { return new Promise(function (res) { cv.toBlob(res, 'image/png'); }); }
-    function fname() { return (o.fname ? o.fname(api) : 'כלי-קודש').replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 50) + '.png'; }
+    function fname() { return (o.fname ? o.fname(api) : (KL === 'fr' ? 'outils-hakelim' : 'כלי-קודש')).replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 50) + '.png'; }
     function used(how) { if (window.toolUsed) window.toolUsed(o.tool, { how: how, theme: val('theme'), size: val('size') }); }
     function download(b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); }
     function ok() { if (!o.valid || o.valid(api) !== false) return true; form.reportValidity(); return false; }
@@ -97,7 +98,7 @@
     });
     if (ids.text && $(ids.text)) $(ids.text).addEventListener('click', function () {
       var b = this;
-      (navigator.clipboard ? navigator.clipboard.writeText(o.text(api)) : Promise.reject()).then(function () { b.textContent = o.copied || 'הטקסט הועתק ✓'; used('copy_text'); });
+      (navigator.clipboard ? navigator.clipboard.writeText(o.text(api)) : Promise.reject()).then(function () { b.textContent = o.copied || (KL === 'fr' ? 'Texte copié ✓' : 'הטקסט הועתק ✓'); used('copy_text'); });
     });
     // הדפסה: התמונה (בגודל A5) נכנסת ל-#kc-print, וה-CSS של הדף מדפיס רק אותה
     if (ids.print && $(ids.print)) $(ids.print).addEventListener('click', function () {
@@ -123,7 +124,7 @@
     var M = 60;
     ctx.strokeStyle = th.frame; ctx.lineWidth = 3; ctx.strokeRect(M / 2, M / 2, W - M, H - M);
     ctx.lineWidth = 1; ctx.strokeRect(M / 2 + 10, M / 2 + 10, W - M - 20, H - M - 20);
-    ctx.direction = 'rtl';
+    ctx.direction = KL === 'he' ? 'rtl' : 'ltr';
     ctx.textAlign = 'right'; ctx.fillStyle = th.sub; ctx.font = '600 26px ' + SANS; ctx.fillText('בס"ד', W - M - 20, M + 40);
     if (o.tag) { ctx.textAlign = 'left'; ctx.font = '600 24px ' + SANS; ctx.fillText(o.tag, M + 20, M + 40); }
     function wrap(text, font, maxW) {

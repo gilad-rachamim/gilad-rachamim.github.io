@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "esek",
+ "nav": "qr",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "esek_qr_fr",
+ "title": "Créer un QR code gratuit : lien, WhatsApp, Wi-Fi, texte",
+ "description": "Créer un QR code gratuit, sans inscription : lien, WhatsApp, téléphone, texte ou Wi-Fi, avec titre et design. Image à partager et page à imprimer.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Le générateur de QR code est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on créer un QR code pour le Wi-Fi ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez le nom du réseau et le mot de passe, et la personne qui scanne se connecte sans rien taper. Le mot de passe n’est pas enregistré sur le site.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on créer un QR code qui ouvre une conversation WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez le numéro de téléphone, et vous pouvez ajouter un message qui apparaîtra tout prêt pour la personne qui scanne.\"}}, {\"@type\": \"Question\", \"name\": \"Comment imprimer le code ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez la taille « À imprimer » et cliquez sur « Imprimer ». Vous pouvez aussi l’enregistrer comme image ou le partager.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce la même chose que créer un code-barres ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le QR code est le carré que beaucoup appellent code-barres : vous le scannez avec l’appareil photo du téléphone, et il ouvre un lien, une conversation ou un réseau. L’outil ne crée pas de code-barres à lignes, comme ceux des produits en magasin.\"}}, {\"@type\": \"Question\", \"name\": \"Un QR code a-t-il une date d’expiration ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le code ici est permanent : l’information est écrite dans le code lui-même, il n’expire donc pas et le nombre de scans n’est pas limité. Si le lien vers lequel il mène est supprimé, le code ne mènera plus nulle part.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on mettre un logo au centre du QR code ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez une image dans le champ « Logo au centre du code ». Le code est alors créé avec un niveau élevé de correction d’erreurs, et il se scanne même avec le logo. Testez le scan avant d’imprimer.\"}}, {\"@type\": \"Question\", \"name\": \"Comment faire un QR code pour PayBox ou Bit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Copiez le lien de paiement depuis l’application, choisissez « Lien » ici et collez-le. Le code ouvrira la page de paiement sur le téléphone de la personne qui scanne.\"}}, {\"@type\": \"Question\", \"name\": \"Le code cessera-t-il de fonctionner au bout d’un moment ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C’est un code statique : le lien est écrit dans le code lui-même, sans serveur intermédiaire, et il fonctionne donc pour toujours et sans limite de scans.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard.js\" defer></script><script src=\"/assets/esek-qr.js\" defer></script>",
+ "og_title": "QR code personnalisé avec titre – pour un lien, WhatsApp et le Wi-Fi",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "QR code personnalisé",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Créer un QR code gratuit et personnalisé</h1>
+  <p class="sub">Un code à scanner avec titre et design : pour un lien, un téléphone, WhatsApp ou le Wi-Fi de votre commerce. Une image à partager et une page à imprimer pour le comptoir.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="qr-form" novalidate>
+    <input type="hidden" name="type" id="qr-type" value="link">
+    <div class="es-tabs" role="group" aria-label="Type de code">
+      <button type="button" data-qt="link" aria-pressed="true">🔗 Lien</button>
+      <button type="button" data-qt="wa" aria-pressed="false">💬 WhatsApp</button>
+      <button type="button" data-qt="tel" aria-pressed="false">📞 Téléphone</button>
+      <button type="button" data-qt="wifi" aria-pressed="false">📶 Wi-Fi</button>
+      <button type="button" data-qt="text" aria-pressed="false">📝 Texte</button>
+    </div>
+    <div data-qf="link" class="field"><label for="qr-url">Le lien</label><input id="qr-url" name="url" type="url" inputmode="url" maxlength="1200" placeholder="https://..." dir="ltr" style="text-align:right"><p class="es-hint">Page Facebook, Instagram, Google Business, avis, ou <a class="gold" href="/esek/tafrit/">le menu digital que vous avez créé (en hébreu)</a>.</p></div>
+    <div data-qf="wa tel" class="field" hidden><label for="qr-phone">Numéro de téléphone</label><input id="qr-phone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="050-0000000" dir="ltr" style="text-align:right"></div>
+    <div data-qf="wa" class="field" hidden><label for="qr-msg">Message qui apparaîtra tout prêt <span class="opt">(facultatif)</span></label><input id="qr-msg" name="msg" type="text" maxlength="120" placeholder="Bonjour, je voudrais commander"></div>
+    <div data-qf="wifi" class="field" hidden><label for="qr-ssid">Nom du réseau</label><input id="qr-ssid" name="ssid" type="text" maxlength="40" placeholder="Pizza-Moshe" dir="ltr" style="text-align:right"></div>
+    <div data-qf="wifi" class="es-row" hidden>
+      <div class="field"><label for="qr-pass">Mot de passe</label><input id="qr-pass" name="pass" type="text" maxlength="63" autocomplete="off" dir="ltr" style="text-align:right"></div>
+      <div class="field"><label for="qr-sec">Sécurité</label><select id="qr-sec" name="sec"><option value="WPA">WPA / WPA2 (la plupart des réseaux)</option><option value="WEP">WEP (ancien)</option><option value="nopass">Sans mot de passe</option></select></div>
+    </div>
+    <div data-qf="wifi" hidden><label class="check"><input type="checkbox" id="qr-showpass"> <span>Écrire aussi le mot de passe en toutes lettres sous le code</span></label></div>
+    <div data-qf="text" class="field" hidden><label for="qr-text">Le texte</label><textarea id="qr-text" name="text" maxlength="600" placeholder="N’importe quel texte qui s’affichera pour celui qui scanne"></textarea></div>
+    <div class="field"><label for="qr-logo">Logo au centre du code <span class="opt">(facultatif – image ou logo de votre commerce)</span></label><input id="qr-logo" type="file" accept="image/*"><button class="btn btn-line btn-sm" type="button" id="qr-logo-rm" hidden style="margin-top:.4rem">Retirer le logo</button></div>
+    <div class="field"><label for="qr-title">Titre au-dessus du code</label><input id="qr-title" name="title" type="text" maxlength="40" placeholder="Notre menu"></div>
+    <div class="field"><label for="qr-sub">Ligne sous le code <span class="opt">(facultatif)</span></label><input id="qr-sub" name="sub" type="text" maxlength="70" placeholder="Scannez avec l’appareil photo du téléphone"></div>
+    <div class="es-row">
+      <div class="field"><label for="qr-theme">Design</label><select id="qr-theme" name="theme"><option value="white">Blanc épuré</option><option value="black">Noir et or</option><option value="tomato">Rouge</option><option value="fresh">Vert</option><option value="coffee">Brun café</option><option value="sunny">Jaune</option><option value="sky">Bleu ciel</option></select></div>
+      <div class="field"><label for="qr-size">Taille</label><select id="qr-size" name="size"><option value="a5">À imprimer (page à poser)</option><option value="square">Carré (pour partager)</option><option value="story">En hauteur (statut)</option></select></div>
+    </div>
+    <input type="hidden" name="foot" value="">
+  </form>
+  <canvas id="qr-canvas" class="es-canvas" width="1240" height="1754" role="img" aria-label="Aperçu du QR code"></canvas>
+  <p class="es-hint" id="qr-err" hidden style="color:var(--accent)"></p>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="qr-print">🖨️ Imprimer</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-share"><svg class="ic"><use href="#wa"/></svg> Partager l’image</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-dl">Enregistrer l’image</button>
+  </div>
+  <p class="ios-tip" id="qr-tip" hidden>L’image a été enregistrée sur le téléphone, dans la galerie.</p>
+  <p class="disclaimer">Avant d’imprimer en nombre : scannez une fois depuis l’écran avec un autre téléphone et vérifiez que le code s’ouvre correctement. Le code est créé sur votre téléphone et rien n’est enregistré chez nous (pas même le mot de passe du Wi-Fi).</p>
+  <p class="disclaimer">Fait partie des<a class="gold" href="/esek/fr/">outils pour petite entreprise</a>. Vous voulez un autre type de code ? <a class="gold" href="/kelim/bakasha/">Dites-le-moi (en hébreu)</a>.</p>
+</div>
+
+<p class="sub" style="text-align:center">Vous avez reçu un QR code et vous voulez savoir ce qu’il contient ? <a href="/kelim/machshev/sorek-qr/">Scanner un code-barres et un QR code (en hébreu)</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment créer un QR code gratuit</h2>
+  <p>Un QR code est un carré que l’on scanne avec l’appareil photo du téléphone, et qui ouvre un lien, une conversation ou un réseau Wi-Fi. Ce générateur convient aux petits commerçants qui veulent une affichette pour le comptoir, aux organisateurs d’événements, aux responsables de lieux de culte et aux enseignants, et à toute personne qui veut que les gens arrivent au bon endroit sans rien taper.</p>
+  <h3>Cinq types de codes</h3>
+  <p>Lien : vers une page Facebook, Instagram, les avis Google ou un menu. WhatsApp : celui qui scanne entre directement dans une conversation avec vous, et vous pouvez lui préparer un message tout prêt. Téléphone : un scan qui lance l’appel vers vous. Wi-Fi : les clients se connectent au réseau sans taper le mot de passe. Texte : n’importe quel texte.</p>
+  <h3>Comment personnaliser et imprimer</h3>
+  <p>Écrivez un titre au-dessus du code et, si vous le souhaitez, une ligne en dessous. Choisissez un design : blanc épuré, noir et or, rouge, vert, brun café, jaune ou bleu ciel. Choisissez une taille : une page à imprimer et à poser sur le comptoir, un carré à partager, ou en hauteur pour un statut. Ensuite, imprimez, partagez ou enregistrez l’image.</p>
+  <h3>Conseil avant d’imprimer</h3>
+  <p>Avant d’imprimer de nombreux exemplaires, scannez une fois depuis l’écran avec un autre téléphone et vérifiez que le code s’ouvre correctement. Le code est créé sur votre téléphone et rien n’est enregistré sur le site, pas même le mot de passe du Wi-Fi. Vous avez un restaurant ou un stand ? L’outil « menu digital » crée un menu accessible par un lien, avec un code pour la table. Tout est gratuit et sans inscription.</p>
+  <h2>Générateur de QR code : un code permanent, sans date d’expiration</h2>
+  <p>Le code créé ici est un code permanent : le lien, le numéro ou le texte sont écrits dans le code lui-même, sans serveur intermédiaire. Il n’a donc pas de date d’expiration et le nombre de scans n’est pas limité ; il continuera de fonctionner tant que le lien lui-même existe. En revanche, vous ne pouvez pas modifier le lien après l’impression, et les scans ne sont pas comptés. Besoin d’un autre lien ? Vous créez un nouveau code, gratuitement.</p>
+  <h2>Créer un code pour un commerce : où placer le code</h2>
+  <p>Les commerçants placent le code sur le comptoir, en vitrine, sur une carte de visite ou sur un flyer. Lors d’un événement, on place un code qui mène à l’adresse ou à l’album photo, et dans une synagogue, un code qui mène aux horaires. Il vaut mieux écrire au-dessus du code ce que l’on obtient en scannant, par exemple « Scannez pour le menu », car les gens scannent quand ils comprennent pourquoi.</p>
+<h2>QR code avec un logo au centre</h2>
+  <p>Vous pouvez ajouter au centre du code le logo de votre commerce, ou n’importe quelle image : choisissez un fichier dans le champ « Logo au centre du code », et il apparaît dans un petit carré blanc. Quand il y a un logo, le code est créé avec le plus haut niveau de correction d’erreurs (H), qui permet au téléphone de lire le code même si environ 30 % de sa surface est couverte. Ici, le logo ne couvre qu’environ 7 %, il y a donc une grande marge de sécurité. Malgré tout, après avoir ajouté un logo, scannez une fois avec un téléphone avant d’imprimer des centaines d’exemplaires.</p>
+  <h3>QR code pour PayBox et Bit (applications de paiement israéliennes)</h3>
+  <p>Vous voulez que les clients paient en scannant ? Dans PayBox et Bit, vous pouvez créer un lien de paiement ou un lien vers un groupe. Copiez le lien depuis l’application, choisissez « Lien » ici, et collez-le. Le code obtenu ouvre la page de paiement directement sur le téléphone du client. Vous pouvez écrire au-dessus du code « Paiement ici par PayBox » et le coller près de la caisse.</p>
+  <h3>Un QR code qui n’expire pas</h3>
+  <p>De nombreux sites proposent gratuitement un code « dynamique », et après quelques semaines le code cesse de fonctionner tant qu’on ne paie pas un abonnement. Ici, le code est « statique » : le lien lui-même est écrit dans le code, sans serveur intermédiaire, et il fonctionne donc pour toujours et sans limite de scans. Le seul inconvénient : si le lien change, il faut créer un nouveau code.</p>
+  <p>Une fois que les clients arrivent sur votre site, cela vaut la peine de lancer un <a class="gold" href="/esek/seo/">audit SEO de votre site (en hébreu)</a> , gratuit.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Le générateur de QR code est-il gratuit ?</summary><p>Oui. Gratuit et sans inscription.</p></details>
+  <details><summary>Peut-on créer un QR code pour le Wi-Fi ?</summary><p>Oui. Écrivez le nom du réseau et le mot de passe, et la personne qui scanne se connecte sans rien taper. Le mot de passe n’est pas enregistré sur le site.</p></details>
+  <details><summary>Peut-on créer un QR code qui ouvre une conversation WhatsApp ?</summary><p>Oui. Écrivez le numéro de téléphone, et vous pouvez ajouter un message qui apparaîtra tout prêt pour la personne qui scanne.</p></details>
+  <details><summary>Comment imprimer le code ?</summary><p>Choisissez la taille « À imprimer » et cliquez sur « Imprimer ». Vous pouvez aussi l’enregistrer comme image ou le partager.</p></details>
+  <details><summary>Est-ce la même chose que créer un code-barres ?</summary><p>Le QR code est le carré que beaucoup appellent code-barres : vous le scannez avec l’appareil photo du téléphone, et il ouvre un lien, une conversation ou un réseau. L’outil ne crée pas de code-barres à lignes, comme ceux des produits en magasin.</p></details>
+  <details><summary>Un QR code a-t-il une date d’expiration ?</summary><p>Non. Le code ici est permanent : l’information est écrite dans le code lui-même, il n’expire donc pas et le nombre de scans n’est pas limité. Si le lien vers lequel il mène est supprimé, le code ne mènera plus nulle part.</p></details>
+  <details><summary>Peut-on mettre un logo au centre du QR code ?</summary><p>Oui. Choisissez une image dans le champ « Logo au centre du code ». Le code est alors créé avec un niveau élevé de correction d’erreurs, et il se scanne même avec le logo. Testez le scan avant d’imprimer.</p></details>
+  <details><summary>Comment faire un QR code pour PayBox ou Bit ?</summary><p>Copiez le lien de paiement depuis l’application, choisissez « Lien » ici et collez-le. Le code ouvrira la page de paiement sur le téléphone de la personne qui scanne.</p></details>
+  <details><summary>Le code cessera-t-il de fonctionner au bout d’un moment ?</summary><p>Non. C’est un code statique : le lien est écrit dans le code lui-même, sans serveur intermédiaire, et il fonctionne donc pour toujours et sans limite de scans.</p></details>
+</section>
+<!--/seo-txt-->

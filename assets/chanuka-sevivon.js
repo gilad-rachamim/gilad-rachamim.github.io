@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var KEY = 'chanuka_sevivon_v1';
+  var KL = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
+  function tt(d) { return d[KL] || d.he; }
   function $(id) { return document.getElementById(id); }
   function used(how) { try { if (window.toolUsed) window.toolUsed('chanuka_sevivon', { how: how }); } catch (e) {} }
   function rnd(n) {
@@ -12,8 +14,8 @@
   try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object') { st.abroad = !!sv.abroad; st.game = sv.game || null; } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ abroad: st.abroad, game: st.game })); } catch (e) {} }
 
-  function letters() { return ['נ', 'ג', 'ה', st.abroad ? 'ש' : 'פ']; }
-  var WORDS = function () { return ['נס', 'גדול', 'היה', st.abroad ? 'שם' : 'פה']; };
+  function letters() { return [tt({ he: 'נ', fr: 'נ' }), tt({ he: 'ג', fr: 'ג' }), tt({ he: 'ה', fr: 'ה' }), st.abroad ? tt({ he: 'ש', fr: 'ש' }) : tt({ he: 'פ', fr: 'פ' })]; }
+  var WORDS = function () { return [tt({ he: 'נס', fr: 'Nès' }), tt({ he: 'גדול', fr: 'Gadol' }), tt({ he: 'היה', fr: 'Haya' }), st.abroad ? tt({ he: 'שם', fr: 'Cham' }) : tt({ he: 'פה', fr: 'Po' })]; };
 
   /* ---------- הציור: מנסרה מרובעת שמסתובבת (שני פאות נראות) ---------- */
   var W = 120, CX = 150, TOP = 92, H = 104;
@@ -86,7 +88,7 @@
     try { if (navigator.vibrate) navigator.vibrate(35); } catch (e) {}
     var line = '<b>' + L + '</b> – ' + w;
     if (st.game) line += '<br><span>' + applyRule(res) + '</span>';
-    else line += '<br><span>' + ['לא קורה כלום', 'לוקחים את כל הקופה', 'לוקחים חצי מהקופה', 'מוסיפים אחד לקופה'][res] + '</span>';
+    else line += '<br><span>' + [tt({ he: 'לא קורה כלום', fr: 'Rien ne se passe' }), tt({ he: 'לוקחים את כל הקופה', fr: 'On prend toute la cagnotte' }), tt({ he: 'לוקחים חצי מהקופה', fr: 'On prend la moitié de la cagnotte' }), tt({ he: 'מוסיפים אחד לקופה', fr: 'On ajoute un à la cagnotte' })][res] + '</span>';
     $('sv-res').innerHTML = line;
     $('sv-res').classList.add('on');
     $('sv-spin').disabled = !!(st.game && st.game.over);
@@ -101,7 +103,7 @@
       if (p.out) return;
       if (p.coins > 0) { p.coins--; g.pot++; } else { p.out = true; note.push(p.name); }
     });
-    return note.length ? ' ' + note.join(', ') + ' ' + (note.length > 1 ? 'יצאו' : 'יצא/ה') + ' מהמשחק.' : '';
+    return note.length ? ' ' + note.join(', ') + ' ' + tt({ he: (note.length > 1 ? 'יצאו' : 'יצא/ה') + ' מהמשחק.', fr: note.length > 1 ? 'sont éliminé(e)s.' : 'est éliminé(e).' }) : '';
   }
   function nextTurn(g) {
     var n = g.players.length, k;
@@ -114,16 +116,16 @@
   }
   function applyRule(res) {
     var g = st.game, p = g.players[g.turn], msg = '', got;
-    if (res === 0) msg = p.name + ': נ – לא קורה כלום.';
-    else if (res === 1) { got = g.pot; p.coins += got; g.pot = 0; msg = p.name + ' לוקח/ת את כל הקופה! (' + got + ')'; }
-    else if (res === 2) { got = Math.ceil(g.pot / 2); p.coins += got; g.pot -= got; msg = p.name + ' לוקח/ת חצי: ' + got + '.'; }
+    if (res === 0) msg = p.name + tt({ he: ': נ – לא קורה כלום.', fr: ' : נ – rien ne se passe.' });
+    else if (res === 1) { got = g.pot; p.coins += got; g.pot = 0; msg = p.name + tt({ he: ' לוקח/ת את כל הקופה! (', fr: ' prend toute la cagnotte ! (' }) + got + ')'; }
+    else if (res === 2) { got = Math.ceil(g.pot / 2); p.coins += got; g.pot -= got; msg = p.name + tt({ he: ' לוקח/ת חצי: ', fr: ' prend la moitié : ' }) + got + '.'; }
     else {
-      if (p.coins > 0) { p.coins--; g.pot++; msg = p.name + ' מוסיף/ה אחד לקופה.'; }
-      else { p.out = true; msg = p.name + ' צריך/ה לשלם ואין לו/ה, ולכן יוצא/ת מהמשחק.'; }
+      if (p.coins > 0) { p.coins--; g.pot++; msg = p.name + tt({ he: ' מוסיף/ה אחד לקופה.', fr: ' ajoute un à la cagnotte.' }); }
+      else { p.out = true; msg = p.name + tt({ he: ' צריך/ה לשלם ואין לו/ה, ולכן יוצא/ת מהמשחק.', fr: ' doit payer mais n’a plus rien : il ou elle est éliminé(e).' }); }
     }
-    if (!checkEnd(g) && g.pot <= 1) msg += ' הקופה כמעט ריקה: כל אחד שם אחד.' + ante(g);
+    if (!checkEnd(g) && g.pot <= 1) msg += tt({ he: ' הקופה כמעט ריקה: כל אחד שם אחד.', fr: ' La cagnotte est presque vide : chacun en remet un.' }) + ante(g);
     if (!checkEnd(g)) nextTurn(g);
-    else { var w = active(g)[0]; msg += w ? ' 🏆 ' + w.name + ' ניצח/ה עם ' + w.coins + '!' : ''; used('game_over'); }
+    else { var w = active(g)[0]; msg += w ? ' 🏆 ' + w.name + tt({ he: ' ניצח/ה עם ', fr: ' gagne avec ' }) + w.coins + '!' : ''; used('game_over'); }
     save();
     return msg;
   }
@@ -131,47 +133,47 @@
     var g = st.game, box = $('sv-board');
     $('sv-setup').hidden = !!g;
     box.hidden = !g;
-    if (!g) { $('sv-spin').textContent = 'לסובב!'; return; }
-    var cur = g.players[g.turn], h = '<p class="sv-pot">בקופה: <b>' + g.pot + '</b> ' + g.unit + '</p><ul class="sv-pl">';
+    if (!g) { $('sv-spin').textContent = tt({ he: 'לסובב!', fr: 'Tourner !' }); return; }
+    var cur = g.players[g.turn], h = '<p class="sv-pot">' + tt({ he: 'בקופה:', fr: 'Dans la cagnotte :' }) + ' <b>' + g.pot + '</b> ' + g.unit + '</p><ul class="sv-pl">';
     g.players.forEach(function (p, i) {
       h += '<li class="' + (p.out ? 'out' : '') + (i === g.turn && !g.over ? ' now' : '') + '"><span></span><b>' + p.coins + '</b></li>';
     });
     box.querySelector('.sv-g').innerHTML = h + '</ul>';
     var lis = box.querySelectorAll('.sv-pl li span');
-    g.players.forEach(function (p, i) { lis[i].textContent = (i === g.turn && !g.over ? '👉 ' : '') + p.name + (p.out ? ' (יצא/ה)' : ''); });
-    $('sv-spin').textContent = g.over ? 'המשחק נגמר' : 'תור ' + cur.name + ': לסובב!';
+    g.players.forEach(function (p, i) { lis[i].textContent = (i === g.turn && !g.over ? '👉 ' : '') + p.name + (p.out ? tt({ he: ' (יצא/ה)', fr: ' (éliminé(e))' }) : ''); });
+    $('sv-spin').textContent = g.over ? tt({ he: 'המשחק נגמר', fr: 'La partie est terminée' }) : (tt({ he: 'תור ', fr: 'Au tour de ' }) + cur.name + tt({ he: ': לסובב!', fr: ' : tourner !' }));
     $('sv-spin').disabled = busy || !!g.over;
   }
   function startGame() {
     var names = [].map.call(document.querySelectorAll('.sv-nm'), function (i) { return i.value.trim(); }).filter(Boolean);
-    if (names.length < 2) { $('sv-err').textContent = 'צריך לפחות שני שחקנים'; return; }
+    if (names.length < 2) { $('sv-err').textContent = tt({ he: 'צריך לפחות שני שחקנים', fr: 'Il faut au moins deux joueurs.' }); return; }
     var coins = Math.max(2, Math.min(100, parseInt($('sv-coins').value, 10) || 10));
     var g = { players: names.map(function (n) { return { name: n.slice(0, 20), coins: coins, out: false }; }), pot: 0, turn: 0, over: false, unit: $('sv-unit').value };
     ante(g);
     st.game = g; save();
     $('sv-err').textContent = '';
-    $('sv-res').innerHTML = 'כל אחד שם אחד בקופה. ' + g.players[0].name + ' מתחיל/ה.';
+    $('sv-res').innerHTML = tt({ he: 'כל אחד שם אחד בקופה. ', fr: 'Chacun met un objet dans la cagnotte. ' }) + g.players[0].name + tt({ he: ' מתחיל/ה.', fr: ' commence.' });
     $('sv-res').classList.add('on');
     renderGame(); used('game_start');
     $('sv-top').scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
   function endGame() {
-    if (st.game && !st.game.over && !confirm('לסיים את המשחק?')) return;
+    if (st.game && !st.game.over && !confirm(tt({ he: 'לסיים את המשחק?', fr: 'Terminer la partie ?' }))) return;
     st.game = null; save(); $('sv-res').innerHTML = '&nbsp;'; $('sv-res').classList.remove('on'); renderGame(); used('game_end');
   }
   function addRow(v) {
     var list = $('sv-names');
     if (list.children.length >= 8) return;
     var i = document.createElement('input');
-    i.className = 'sv-nm'; i.type = 'text'; i.maxLength = 20; i.placeholder = 'שם שחקן ' + (list.children.length + 1); i.value = v || '';
+    i.className = 'sv-nm'; i.type = 'text'; i.maxLength = 20; i.placeholder = tt({ he: 'שם שחקן ', fr: 'Prénom du joueur ' }) + (list.children.length + 1); i.value = v || '';
     list.appendChild(i);
   }
 
   function setAbroad(v) {
     st.abroad = v; save();
     var ls = document.querySelectorAll('.sv-p'), k;
-    for (k = 0; k < ls.length; k++) ls[k].textContent = v ? 'ש' : 'פ';
-    var ws = document.querySelectorAll('.sv-pw'); for (k = 0; k < ws.length; k++) ws[k].textContent = v ? 'שם' : 'פה';
+    for (k = 0; k < ls.length; k++) ls[k].textContent = v ? tt({ he: 'ש', fr: 'ש' }) : tt({ he: 'פ', fr: 'פ' });
+    var ws = document.querySelectorAll('.sv-pw'); for (k = 0; k < ws.length; k++) ws[k].textContent = v ? tt({ he: 'שם', fr: 'cham' }) : tt({ he: 'פה', fr: 'po' });
     draw(angle, 0);
   }
 
@@ -183,7 +185,7 @@
     $('sv-top').onclick = spin;
     $('sv-ab').checked = st.abroad; setAbroad(st.abroad);
     $('sv-ab').onchange = function () { setAbroad(this.checked); used('abroad'); };
-    ['אבא', 'אמא', 'ילד/ה'].forEach(function (n) { addRow(n); });
+    [tt({ he: 'אבא', fr: 'Papa' }), tt({ he: 'אמא', fr: 'Maman' }), tt({ he: 'ילד/ה', fr: 'Enfant' })].forEach(function (n) { addRow(n); });
     $('sv-add').onclick = function () { addRow(); };
     $('sv-start').onclick = startGame;
     $('sv-end').onclick = endGame;

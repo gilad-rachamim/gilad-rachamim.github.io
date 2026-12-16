@@ -38,6 +38,7 @@
     "/kodesh/tefillin/",
     "/kodesh/misheberach/",
     "/kodesh/tehillim/",
+    "/kodesh/tehilim-yomi/",
     "/kodesh/shlichei-tzibur/",
     "/kodesh/brachot/",
     "/kodesh/dapei-tefila/",
@@ -141,6 +142,9 @@
     "/kodesh/shut/",
     "/kodesh/alon/",
     "/kodesh/alefbet/"
+   ],
+   "exact": [
+    "/kelim/arvit-medubberet/"
    ]
   },
   {
@@ -173,6 +177,7 @@
     "/kelim/tichnut/",
     "/kelim/bonei-atarim/",
     "/kelim/claude/",
+    "/kelim/chanut/",
     "/claude-kvutza/",
     "/kelim/apps/",
     "/kelim/bakasha/",

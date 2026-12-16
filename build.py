@@ -13,6 +13,13 @@ import html as html_lib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "tools"))
 import i18n
 
+# --lang <he|en|fr|ru>: בונה רק את הדפים של שפה אחת (לגלי תרגום, בדיקה מקומית מהירה). בלי הדגל: בנייה מלאה.
+# עם הדגל לא נכתבים הקבצים המשותפים (sitemap, sw.js, catalog...): הם נבנים רק בבנייה מלאה, ב-CI אחרי מיזוג.
+import argparse
+_ap = argparse.ArgumentParser(add_help=False)
+_ap.add_argument("--lang", choices=("he",) + tuple(i18n.FOREIGN), default=os.environ.get("HK_LANG") or None)
+LANG = _ap.parse_known_args()[0].lang
+
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media
 media.write_js()  # לפני שמחשבים ?v= : assets/media-split.js
@@ -39,6 +46,8 @@ OG_V = "5"  # גרסת תמונות השיתוף של העיצוב החדש (2.1
 def og_versioned(img):
     """תמונות השיתוף של אתר הכלים (assets/og/*.jpg ו-og-<תחום>.jpg) מקבלות ?v=OG_V אחיד, כדי לעקוף מטמון בווטסאפ ובפייסבוק."""
     name = img.split("?")[0]
+    if name == "og/matana-parasha.jpg":  # מתחלפת כל שבוע: הגרסה לפי התוכן, אחרת ווטסאפ מציג פרשה ישנה
+        return name + "?v=" + hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
     if name.startswith("og/") or re.fullmatch(r"og-(kelim|kodesh|nefesh|esek|bait|kesef|limudim|matana)\.jpg", name):
         return name + "?v=" + OG_V
     return img
@@ -50,6 +59,7 @@ LAYOUT_KELIM = (ROOT / "src" / "layout-kelim.html").read_text(encoding="utf-8")
 LAYOUT_MATANA = (ROOT / "src" / "layout-matana.html").read_text(encoding="utf-8")
 # 13.12.2026: דף "neutral" (חלוקת לימוד) – מסגרת בלי שם, בלי תפריטים ובלי קידומים; לוחות שנפתחים בו שייכים למי שפתח
 LAYOUT_NEUTRAL = (ROOT / "src" / "layout-neutral.html").read_text(encoding="utf-8")
+IN_APP = (ROOT / "src" / "partials" / "in-app.html").read_text(encoding="utf-8")
 SITES = {
     "kelim": {
         "name": "הכלים של גילעד רחמים", "brand": "מיזם הכלים של גילעד רחמים", "short": "הכלים", "home": "/kelim/", "theme": "#ffffff",
@@ -59,6 +69,7 @@ SITES = {
         "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/tik-refui-bayit.js", "/assets/tik-refui-bayit.css", "/assets/tik-refui-sidur.js", "/assets/tik-refui-zip.js", "/assets/tik-refui-megamot.js", "/assets/tik-refui-tizkorot.js", "/assets/tik-refui-merkaz.js", "/assets/tik-refui-maakavim.js", "/assets/tik-refui-melave.js"],
         "nav": [("tchumim", "/kelim/#tchumim", "התחומים"), ("tamlul", "/kelim/tamlul/", "תמלול"),
                 ("kodesh", "/kodesh/", "כלי קודש"), ("rotzim", "/kelim/bakasha/", "רוצים כלי?"),
+                ("chanut", "/kelim/chanut/", "חנות"),
                 ("litmoch", "/kelim/#litmoch", "לתמוך"), ("mi", "/kelim/#mi", "מי אני")],
     },
     "kodesh": {
@@ -975,8 +986,10 @@ KURS_SKIP_PREFIX = ("/nefesh/", "/mohel/", "/kodesh/giur/", "/kodesh/azkara/", "
                     "/kelim/claude/kurs/", "/kelim/claude/shutafim/", "/claude-kvutza/", "/kelim/shutafim/", "/kelim/pratiut/", "/kelim/takanon/", "/kelim/negishut/",
                     "/kelim/bakasha/", "/kelim/katalog/", "/kelim/shipurim/")
 KURS_SKIP_EXACT = {"/kelim/"}  # דף הבית והקטלוג מקבלים מקטע משלהם, לא פס
-KURS_BAND = ('<aside class="kurs-band no-print no-app" aria-label="ללמוד לבנות כלים"><p>את הכלי הזה בניתי עם Claude, בלי להיות מתכנת. '
-             'רוצים לבנות כלי כזה בעצמכם? <a href="/kelim/claude/kurs/?utm_source=tool" data-kurs="band">להכיר את הקורס ←</a></p></aside>')
+KURS_BAND = ('<aside class="kurs-band no-print no-app" aria-label="ללמוד לבנות כלים"><p><b>🛠️ את הכלי הזה בניתי עם Claude, בלי להיות מתכנת.</b> '
+             'רוצים לבנות כלי כזה בעצמכם? </p>'
+             '<p class="kurs-band-go"><a class="btn btn-gold" href="/kelim/claude/kurs/?utm_source=tool" data-kurs="band">להכיר את הקורס ←</a> '
+             '<a class="kurs-band-store" href="/kelim/chanut/" data-kurs="band_store">לספרים ולקורסים בחנות</a></p></aside>')
 
 
 def kurs_band(p, meta):
@@ -1812,6 +1825,8 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if not m:
         raise SystemExit(f"{path}: חסר בלוק meta")
     meta = json.loads(m.group(1))
+    if LANG and (meta.get("lang") or "he") != LANG:
+        continue
     content = leadforms(raw[m.end():]).replace("{{shipurim_list}}", shipurim_list())
     content = re.sub(r'<nav class="gr-lang[^"]*"[^>]*>.*?</nav>\s*', "", content, flags=re.S)  # המחליף הישן שבתוך הדף: התבנית שמה אחד
     if "{{mapa}}" in content:
@@ -1953,6 +1968,8 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if url_path not in EAGER_POSTERS:
         html = lazy_posters(html)
     html = media_pages(html)
+    # בתוך אפליקציית Play בלי תשלומים: כל דף, בכל אחת מהמסגרות (src/partials/in-app.html)
+    html = html.replace("</head>", IN_APP + "</head>", 1)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     if meta.get("manifest"):
@@ -1961,7 +1978,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         (out.parent / "manifest.webmanifest").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
     if meta.get("sw_src"):  # service worker משלו לאפליקציה של הדף (טווח = תיקיית הדף), למשל התראות הטרמפים
         _sw = (ROOT / meta["sw_src"]).read_text(encoding="utf-8")
-        _sw = _sw.replace("__CACHE__", url_path.strip("/").replace("/", "-") + "-" + datetime.datetime.now().strftime("%Y%m%d%H%M"))
+        _sw = _sw.replace("__CACHE__", url_path.strip("/").replace("/", "-") + "-" + hashlib.md5(_sw.encode("utf-8")).hexdigest()[:10])  # טביעת תוכן, לא שעה: בנייה זהה = קובץ זהה
         (out.parent / "sw.js").write_text(_sw, encoding="utf-8")
     if site and not meta.get("noindex") and not meta.get("no_precache") and not meta.get("watch") and not meta.get("lang") and not re.search(r"/(pratiut|takanon|negishut|tosaf)/$", url_path):
         # רשימת הכלים לתוסף הכרום (kelim/tools.json): כלי חדש באתר מופיע בתוסף בלי לשלוח גרסה לחנות
@@ -1976,6 +1993,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         pages.append((url, meta.get("priority", "0.6"), path))
     print("built", url_path)
 
+if LANG:
+    print(f"--lang {LANG}: נבנו רק דפי השפה; קבצים משותפים לא נכתבו (בנייה מלאה ב-CI)")
+    sys.exit(0)
 # PWA לכל תת-אתר: manifest + service worker בתיקייה של התת-אתר (הטווח שלו = התיקייה).
 SW_SRC = (ROOT / "src" / "sw.js").read_text(encoding="utf-8")
 for key, site in SITES.items():
@@ -2002,7 +2022,7 @@ for key, site in SITES.items():
                              "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff",
                              f"/assets/icon-{site['icon']}-192.png"] + site.get("css", []) + site.get("js", []) + site.get("precache", [])
     pre = [vurl(p) if re.search(r"^/assets/.*\.(js|css)$", p) else p for p in pre]
-    ver = datetime.datetime.now().strftime("%Y%m%d%H%M")
+    ver = hashlib.md5((SW_SRC + json.dumps(pre)).encode("utf-8")).hexdigest()[:10]  # טביעת תוכן (קבצים קבועים עם ?v= + רשימת הדפים), לא שעת הבנייה: בנייה זהה = sw.js זהה
     (d / "sw.js").write_text(SW_SRC.replace("__CACHE__", f"{key}-{ver}").replace("__PRECACHE__", json.dumps(pre)), encoding="utf-8")
     print(f"pwa {key}: {len(site_pages[key])} pages")
 
@@ -2089,6 +2109,8 @@ def write_search_index():
     print("search-index:", len(out), "pages")
 write_search_index()
 write_catalog()
+import make_suggest  # הקובץ הקטן של החיפוש (assets/search-suggest.json): tools/make_suggest.py
+make_suggest.write()
 # דף אישור הכרטיסים של קשר לחיים (8.12.2026): מקור אחד, בלי תבנית האתר ובלי מעקב כי מוצגים בו פרטי נרשמים. נעול במפתח בשרת.
 (ROOT / "kelim" / "shiduchim" / "ishur").mkdir(parents=True, exist_ok=True)
 (ROOT / "kelim" / "shiduchim" / "ishur" / "index.html").write_bytes((ROOT / "tools" / "shiduchim-worker" / "admin.html").read_bytes())

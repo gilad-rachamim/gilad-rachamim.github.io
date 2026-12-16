@@ -46,3 +46,46 @@
     }
   }, true);
 })();
+
+/* חלון תחתון לקורס (16.12.2026, גילעד). רק אחרי שכלי הצליח (toolUsed) ואחרי נגיעה של המשתמש, לעולם לא בכניסה לדף.
+   מוצג רק בדפים שיש בהם פס הקורס (kurs-band) – כך כל ההחרגות (מצוקה, תפילה, אבל, שפות, אפליקציה) חלות גם כאן.
+   פעם ב-30 יום. אירועים: kurs_pop (show / yes / no / store). */
+(function () {
+  var K = "hk-kurs-pop", EVERY = 30 * 864e5, orig = window.toolUsed, touched = false, queued = false;
+  if (!orig) return;
+  document.addEventListener("pointerdown", function () { touched = true; }, { once: true, capture: true });
+  document.addEventListener("keydown", function () { touched = true; }, { once: true, capture: true });
+  function ev(a) { if (window.gtag) gtag("event", "kurs_pop", { action: a, tool: document.body.getAttribute("data-tool") || location.pathname }); }
+  function recent() { try { return Date.now() - (+localStorage.getItem(K) || 0) < EVERY; } catch (e) { return true; } }
+  function show() {
+    var band = document.querySelector(".kurs-band");
+    if (!band || !band.offsetParent || recent()) return;
+    try { localStorage.setItem(K, String(Date.now())); } catch (e) { return; }
+    var box = document.createElement("aside");
+    box.className = "kurs-pop no-print";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-labelledby", "kurs-pop-h");
+    box.innerHTML = '<button type="button" class="kurs-pop-x" data-p="no" aria-label="סגירה">×</button>' +
+      '<b id="kurs-pop-h">רוצים את הכלי האולטימטיבי, זה שבנה את כל הכלים כאן?</b>' +
+      '<p>קורס Claude בעברית, 147 ₪. מחיר סמלי, כדי שנתחייב ללמוד ולעשות. קשה לכם? כתבו לי ואשמח לתת קופון.</p>' +
+      '<div class="kurs-pop-btns"><a class="kurs-pop-yes" data-p="yes" data-kurs="popup" href="/kelim/claude/kurs/">כן, ספרו לי</a>' +
+      '<button type="button" class="kurs-pop-no" data-p="no">לא עכשיו</button></div>' +
+      '<a class="kurs-pop-store" data-p="store" href="/kelim/chanut/">לכל הספרים והקורסים בחנות ←</a>';
+    var nav = document.querySelector(".hk-bnav");
+    if (nav && nav.offsetHeight) box.style.bottom = (nav.offsetHeight + 8) + "px";
+    box.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-p]");
+      if (!t) return;
+      ev(t.getAttribute("data-p"));
+      if (t.tagName === "BUTTON") box.remove();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.remove(); });
+    document.body.appendChild(box);
+    ev("show");
+  }
+  window.toolUsed = function () {
+    var r = orig.apply(this, arguments);
+    if (touched && !queued) { queued = true; setTimeout(show, 6000); }
+    return r;
+  };
+})();

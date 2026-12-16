@@ -6,6 +6,7 @@
 """
 import collections
 import fnmatch
+import os
 import pathlib
 import posixpath
 import re
@@ -46,6 +47,12 @@ def published(path, ex):
 
 
 def files():
+    if os.environ.get("SITE_SIZE_WORKTREE") == "1":  # אחרי build.py ב-CI: גם קבצים בנויים שאינם ב-git (שלב ב')
+        for p in git("ls-files", "-co", "--exclude-standard").splitlines():
+            f = ROOT / p
+            if f.is_file():
+                yield p, f.stat().st_size
+        return
     for line in git("ls-tree", "-r", "-l", "HEAD").splitlines():
         meta, path = line.split("\t", 1)
         size = meta.split()[3]
@@ -55,7 +62,7 @@ def files():
 
 def missing_media():
     """דף בנוי שמפנה לקובץ מדיה מקומי שלא קיים (למשל אחרי העברה בלי בנייה)."""
-    tracked = set(git("ls-files").splitlines())
+    tracked = set(git("ls-files", "-co", "--exclude-standard").splitlines() if os.environ.get("SITE_SIZE_WORKTREE") == "1" else git("ls-files").splitlines())
     out = []
     for p in tracked:
         if not p.endswith(".html") or p.startswith(("src/", "tools/", "tests/", "docs/")):

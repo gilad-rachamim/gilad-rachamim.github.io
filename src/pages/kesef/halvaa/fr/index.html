@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "halvaa",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "halvaa_fr",
+ "title": "Calcul mensualité prêt immobilier en Israël : intérêts totaux",
+ "description": "Calcul mensualité prêt immobilier en Israël : montant, taux et durée donnent la mensualité, les intérêts totaux et l'effet d'un taux qui monte. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle différence entre Spitzer et capital constant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avec Spitzer, vous payez le même montant chaque mois, c’est la méthode la plus courante. Avec le capital constant, la mensualité commence haute puis diminue.\"}}, {\"@type\": \"Question\", \"name\": \"La calculatrice convient-elle à un vrai crédit immobilier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elle aide à comprendre l’ordre de grandeur. Le calcul est à taux fixe, sans indexation sur l'indice des prix et sans frais, alors qu’un vrai crédit comporte plusieurs tranches.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on voir ce qui se passe si le taux monte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Dans la partie « Et si ? », modifiez le taux, la durée ou le versement mensuel supplémentaire et voyez ce qui change.\"}}, {\"@type\": \"Question\", \"name\": \"La calculatrice est-elle un conseil financier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C’est seulement une calculatrice. Avant un prêt ou un crédit immobilier, demandez une offre à la banque et consultez un conseiller qualifié.\"}}, {\"@type\": \"Question\", \"name\": \"Combien économise-t-on en raccourcissant la durée du prêt ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cela dépend du montant et du taux. Changez le nombre d’années dans l’outil et voyez aussitôt la mensualité et le total des intérêts.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calcule-t-on la mensualité d’un crédit immobilier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"À partir du montant emprunté, du taux annuel et du nombre d’années. La calculatrice fait le calcul et affiche la mensualité et le total des intérêts.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce qui pèse le plus sur les intérêts : le taux ou la durée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les deux pèsent lourd. Plus la durée est longue, plus vous payez d’années d’intérêts, et un point de taux en plus finit par représenter une grosse somme. La calculatrice permet de modifier chacun et de voir la différence.\"}}, {\"@type\": \"Question\", \"name\": \"La calculatrice de crédit immobilier est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuite, sans inscription et sans publicité, et aucune donnée personnelle n’est demandée.\"}}]}</script>",
+ "og_title": "Calcul de prêt immobilier – mensualité et « et si ? »",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Calcul de prêt",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calcul mensualité prêt immobilier en Israël</h1>
+  <p class="sub">Combien vous payez chaque mois, combien d’intérêts au total, et ce qui se passe quand on change un paramètre.</p>
+</header>
+
+<div class="tool" id="halvaa">
+  <section class="box">
+    <div class="field"><label for="h-amt">Montant du prêt (₪)</label><input id="h-amt" class="num-in" type="text" inputmode="decimal" placeholder="500 000"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="h-rate">Taux d’intérêt annuel (%)</label><input id="h-rate" class="num-in" type="text" inputmode="decimal" placeholder="4,5"></div>
+      <div class="field"><label for="h-years">Durée en années</label><input id="h-years" class="num-in" type="text" inputmode="decimal" placeholder="25"></div>
+    </div>
+    <div class="field" style="margin-top:.8rem"><span class="label">Méthode de remboursement</span>
+      <div class="seg" id="h-method" role="group" aria-label="Méthode de remboursement">
+        <button type="button" data-m="spitzer" aria-pressed="true">Spitzer (mensualité fixe)</button>
+        <button type="button" data-m="keren" aria-pressed="false">Capital constant</button>
+      </div>
+      <p class="note" id="h-method-note" style="margin-top:.3rem">Spitzer : le même montant chaque mois. C’est la méthode la plus courante.</p>
+    </div>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="h-pay-lbl">Mensualité</div>
+    <div class="big" id="h-pay">0 ₪</div>
+    <div class="sub2" id="h-pay-sub"></div>
+    <div class="bar2" id="h-bar" aria-hidden="true"></div>
+    <div class="stats">
+      <div><b id="h-int">0 ₪</b><span>Total des intérêts</span></div>
+      <div><b id="h-total">0 ₪</b><span>Total remboursé</span></div>
+      <div><b id="h-ratio">0</b><span>pour chaque 1 ₪ emprunté</span></div>
+    </div>
+  </section>
+
+  <section class="box whatif" aria-labelledby="wi-h">
+    <h2 id="wi-h">Et si ?</h2>
+    <p class="note">Déplacez les curseurs et voyez ce qui change par rapport à vos chiffres ci-dessus.</p>
+    <div class="slide"><label for="h-wrate">Taux <b id="h-wrate-v"></b></label><input id="h-wrate" type="range" min="-3" max="3" step="0.25" value="1"></div>
+    <div class="slide"><label for="h-wyears">Années <b id="h-wyears-v"></b></label><input id="h-wyears" type="range" min="-15" max="10" step="1" value="-5"></div>
+    <div class="slide"><label for="h-wextra">Versement supplémentaire chaque mois <b id="h-wextra-v"></b></label><input id="h-wextra" type="range" min="0" max="3000" step="100" value="500"></div>
+    <table>
+      <thead><tr><th></th><th>Mensualité</th><th>Intérêts totaux</th><th>Terminé après</th></tr></thead>
+      <tbody id="h-table"></tbody>
+    </table>
+  </section>
+
+  <details class="years box"><summary>Détail année par année</summary>
+    <div class="whatif"><table><thead><tr><th>Année</th><th>Payé</th><th>Dont intérêts</th><th>Dette restante</th></tr></thead><tbody id="h-years-t"></tbody></table></div>
+  </details>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>Le calcul est fait à taux fixe, sans indexation sur l'indice des prix et sans frais. Un vrai crédit immobilier comporte plusieurs tranches, et chacune se comporte différemment. Ces chiffres servent à comprendre l’ordre de grandeur.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="halvaa">effacer</button></div>
+</div>
+
+<p class="not-advice"><b>Ceci est une calculatrice, pas un conseil.</b> Avant de prendre un prêt ou un crédit immobilier, demandez une offre écrite à la banque et consultez un conseiller qualifié.</p>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Calcul de la mensualité d’un prêt ou d’un crédit immobilier</h2>
+  <p>Avant d’emprunter, mieux vaut savoir ce que le prêt coûtera vraiment. La calculatrice s’adresse aux couples qui envisagent un crédit immobilier, à ceux qui pensent à un prêt auto ou travaux, et à ceux qui remboursent déjà un prêt et veulent comprendre combien d’intérêts ils paient. Elle ne remplace pas l’offre de la banque, mais elle aide à saisir l’ordre de grandeur.</p>
+  <h3>Comment l’utiliser</h3>
+  <p>Saisissez trois chiffres : le montant du prêt, le taux annuel et la durée en années. Vous voyez aussitôt la mensualité, le total des intérêts et ce que vous remboursez au total pour chaque shekel emprunté. En dessous, un détail par année : ce que vous avez payé, la part d’intérêts et la dette restante.</p>
+  <h3>Spitzer ou capital constant</h3>
+  <p>Avec la méthode Spitzer, vous payez le même montant chaque mois, et c’est la méthode la plus courante. Avec le capital constant, la mensualité commence haute puis diminue. Choisissez une méthode dans la calculatrice et comparez.</p>
+  <h3>Et si ?</h3>
+  <p>Dans la partie « Et si ? », modifiez le taux, la durée ou ajoutez un montant fixe chaque mois, et voyez ce qui change : la mensualité, le total des intérêts et la date de fin du prêt. Vous voyez par exemple ce qu’un raccourcissement de quelques années permet d’économiser.</p>
+  <h3>À savoir</h3>
+  <p>Le calcul se fait à taux fixe, sans indexation sur l'indice des prix et sans frais. Un vrai crédit immobilier comporte plusieurs tranches qui se comportent différemment. C’est une calculatrice et non un conseil : avant d’emprunter, demandez une offre écrite à la banque et consultez un conseiller qualifié. La calculatrice est gratuite, sans inscription et sans publicité.</p>
+  <h3>Spitzer ou capital constant ?</h3>
+  <p>En<b>Spitzer</b> , la mensualité reste fixe pendant toute la durée, et au début elle sert surtout à payer les intérêts. En<b>capital constant</b> , vous remboursez chaque mois la même part du capital : la mensualité commence haute puis diminue, et vous payez moins d’intérêts au total. Spitzer convient à un budget fixe, le capital constant coûte moins cher à qui peut assumer une mensualité élevée au début. L’outil montre les deux. C’est une calculatrice, pas un conseil : les conditions exactes se vérifient auprès de la banque.</p>
+  <h3>Ce que montre le résultat</h3>
+  <p>La mensualité, la somme de tous les versements sur la durée et la part des intérêts. Plus la durée est longue, plus la mensualité est basse mais plus les intérêts sont élevés, et la calculatrice chiffre ce coût. Vous pouvez ainsi comparer une durée courte à mensualité élevée et une durée longue à mensualité basse, puis choisir selon vos revenus.</p>
+  <h3>Avant de prendre un crédit immobilier</h3>
+  <p>Un vrai crédit immobilier (mashkanta) est généralement composé de plusieurs tranches, chacune avec son taux ; certaines sont indexées sur l'indice des prix ou à taux variable. La calculatrice sert à comprendre les ordres de grandeur : la mensualité approximative, et le coût de chaque point de taux ou de cinq années de plus. Calculez chaque tranche séparément puis additionnez les mensualités. L’offre vient de la banque : comparez plusieurs banques et consultez un conseiller en crédit immobilier. La calculatrice est une aide, pas un conseil financier.</p>
+  <h3>Astuce : vérifiez ce qui se passe si le taux monte</h3>
+  <p>Avant de vous engager, augmentez le taux d’un ou deux points dans la calculatrice et voyez si la nouvelle mensualité reste supportable. Si elle est déjà juste aujourd’hui, une hausse des taux risque de vous mettre en difficulté. De la même façon, raccourcissez la durée pour voir les intérêts économisés.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelle différence entre Spitzer et capital constant ?</summary><p>Avec Spitzer, vous payez le même montant chaque mois, c’est la méthode la plus courante. Avec le capital constant, la mensualité commence haute puis diminue.</p></details>
+  <details><summary>La calculatrice convient-elle à un vrai crédit immobilier ?</summary><p>Elle aide à comprendre l’ordre de grandeur. Le calcul est à taux fixe, sans indexation sur l'indice des prix et sans frais, alors qu’un vrai crédit comporte plusieurs tranches.</p></details>
+  <details><summary>Peut-on voir ce qui se passe si le taux monte ?</summary><p>Oui. Dans la partie « Et si ? », modifiez le taux, la durée ou le versement mensuel supplémentaire et voyez ce qui change.</p></details>
+  <details><summary>La calculatrice est-elle un conseil financier ?</summary><p>Non. C’est seulement une calculatrice. Avant un prêt ou un crédit immobilier, demandez une offre à la banque et consultez un conseiller qualifié.</p></details>
+  <details><summary>Combien économise-t-on en raccourcissant la durée du prêt ?</summary><p>Cela dépend du montant et du taux. Changez le nombre d’années dans l’outil et voyez aussitôt la mensualité et le total des intérêts.</p></details>
+  <details><summary>Comment calcule-t-on la mensualité d’un crédit immobilier ?</summary><p>À partir du montant emprunté, du taux annuel et du nombre d’années. La calculatrice fait le calcul et affiche la mensualité et le total des intérêts.</p></details>
+  <details><summary>Qu’est-ce qui pèse le plus sur les intérêts : le taux ou la durée ?</summary><p>Les deux pèsent lourd. Plus la durée est longue, plus vous payez d’années d’intérêts, et un point de taux en plus finit par représenter une grosse somme. La calculatrice permet de modifier chacun et de voir la différence.</p></details>
+  <details><summary>La calculatrice de crédit immobilier est-elle gratuite ?</summary><p>Oui. Gratuite, sans inscription et sans publicité, et aucune donnée personnelle n’est demandée.</p></details>
+</section>
+<!--/seo-txt-->
+<div class="tool-foot">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Calcul de prêt immobilier : mensualité, intérêts totaux et « et si ? » :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a></div>
+  <div data-install-wrap hidden><button class="btn btn-line btn-sm" type="button" data-install>Installer sur le téléphone, comme une application</button>
+    <p class="ios-tip" id="ios-tip" hidden>Sur iPhone : touchez le bouton de partage <b>⬆︎</b> en bas de Safari, puis « Sur l’écran d’accueil ».</p></div>
+  <p class="note" style="margin-top:.8rem"><a class="gold" href="/kesef/fr/">Tous les outils argent</a> · Gratuit · Sans inscription · Vos données restent sur votre téléphone</p>
+</div>

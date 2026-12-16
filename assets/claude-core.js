@@ -1,12 +1,13 @@
 // כלי עזר משותפים לתחום "קלוד": שמירה במכשיר, העתקה, הורדת קובץ, זיפ קטן בדפדפן, מדידה.
 (function () {
+  var t = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
   var C = window.CLAUDE = {
     load: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     save: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
     used: function (tool, how) { try { if (window.toolUsed) window.toolUsed(tool, { how: how }); } catch (e) {} },
     wa: function (a, text) { a.href = 'https://wa.me/?text=' + encodeURIComponent(text); },
     copy: function (text, btn, label) {
-      var done = function () { if (btn) { var o = label || btn.getAttribute('data-l') || btn.textContent; btn.setAttribute('data-l', o); btn.textContent = 'הועתק ✓'; setTimeout(function () { btn.textContent = o; }, 1500); } };
+      var done = function () { if (btn) { var o = label || btn.getAttribute('data-l') || btn.textContent; btn.setAttribute('data-l', o); btn.textContent = t({ he: 'הועתק ✓', fr: 'Copié ✓' }); setTimeout(function () { btn.textContent = o; }, 1500); } };
       try { navigator.clipboard.writeText(text).then(done, function () { C.fallback(text); done(); }); }
       catch (e) { C.fallback(text); done(); }
     },

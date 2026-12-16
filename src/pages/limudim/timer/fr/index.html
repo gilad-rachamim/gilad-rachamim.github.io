@@ -1,0 +1,161 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "timer",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "timer_fr",
+ "title": "Minuteur en ligne gratuit : études, chrono et Pomodoro",
+ "description": "Minuteur en ligne gratuit pour toute durée : 1, 5, 10 ou 30 minutes avec sonnerie, chronomètre à tours et Pomodoro 25/5. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-shaon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment lancer un minuteur de 10 minutes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur « 10 min » puis sur « Démarrer ». Vous pouvez aussi saisir toute autre durée, en heures, minutes et secondes.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une sonnerie à la fin ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Une sonnerie retentit à la fin, et sur Android le téléphone vibre aussi. Si vous autorisez les notifications, vous en recevez une également.\"}}, {\"@type\": \"Question\", \"name\": \"Le minuteur continue-t-il quand l'écran est éteint ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il se base sur l'horloge, donc le temps est juste à votre retour. Pour entendre la sonnerie écran éteint, activez les notifications ; le plus sûr est de laisser l'écran allumé.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il aussi un chronomètre ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. L'onglet « Chronomètre » mesure le temps au centième de seconde, avec des tours, et permet d'envoyer les résultats sur WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que la méthode Pomodoro (25/5) ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On étudie 25 minutes sans interruption, puis on se repose 5 minutes. Après quatre cycles, on fait une longue pause. Vous pouvez aussi choisir 50/10, 15/3 pour un jour difficile, ou vos propres durées.\"}}, {\"@type\": \"Question\", \"name\": \"Le minuteur est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription et sans publicité, et les données ne sont enregistrées que sur l'appareil.\"}}, {\"@type\": \"Question\", \"name\": \"Comment régler un minuteur sur 5 minutes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur 5 minutes dans le choix rapide, ou saisissez 5 dans le champ des minutes et appuyez sur « Démarrer ».\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on projeter le minuteur en classe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Ouvrez la page sur l'ordinateur relié au projecteur et cliquez sur « Plein écran ». Les chiffres sont grands et lisibles par toute la classe.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre un minuteur et un chronomètre ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un minuteur compte à rebours, de la durée choisie jusqu'à zéro. Un chronomètre compte à partir de zéro et mesure le temps écoulé.\"}}, {\"@type\": \"Question\", \"name\": \"À quoi sert l'écran de concentration ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L'« écran de concentration » cache tout le reste et ne laisse que l'horloge, pendant l'étude avec la méthode Pomodoro.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-shaon.js\" defer></script>",
+ "og_title": "Minuteur en ligne, chronomètre et Pomodoro",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Minuteur",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Minuteur en ligne</h1>
+  <p class="sub">Un minuteur pour toute durée, un chronomètre et un minuteur d'étude selon la méthode Pomodoro. Choisissez, cliquez, c'est parti.</p>
+</header>
+
+<div class="tool">
+  <div class="modes tk-tabs hide-focus" role="group" aria-label="Choix de l'horloge">
+    <button type="button" data-kind="ft" aria-pressed="true">⏲ Minuteur</button><button type="button" data-kind="sw" aria-pressed="false">⏱ Chronomètre</button><button type="button" data-kind="pomo" aria-pressed="false">📚 Pomodoro d'étude</button>
+  </div>
+
+  <div id="tk-ft" role="group" aria-label="Minuteur">
+    <div class="modes hide-focus" role="group" aria-label="Durée">
+      <button type="button" data-mins="1">1 min</button><button type="button" data-mins="3">3 min</button><button type="button" data-mins="5">5 min</button><button type="button" data-mins="10">10 min</button><button type="button" data-mins="15">15 min</button><button type="button" data-mins="20">20 min</button><button type="button" data-mins="30">30 min</button><button type="button" data-mins="45">45 min</button><button type="button" data-mins="60">1 h</button>
+    </div>
+    <div class="clock" id="ft-clock" style="margin-top:.8rem">
+      <div class="lbl" id="ft-lbl">Minuteur</div>
+      <div class="t" id="ft-t">05:00</div>
+      <div class="ring"><i id="ft-ring"></i></div>
+    </div>
+    <p class="vh" id="ft-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="ft-go">Démarrer ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="ft-plus">+ 1 min</button><button class="btn btn-line btn-sm" type="button" id="ft-reset">Remettre à zéro</button><button class="btn btn-line btn-sm" type="button" data-full>Plein écran</button></div>
+    <div class="panel hide-focus">
+      <div class="ft-hms">
+        <div class="field"><label for="ft-h">Heures</label><input id="ft-h" type="number" min="0" max="99" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-m">Minutes</label><input id="ft-m" type="number" min="0" max="999" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-s">Secondes</label><input id="ft-s" type="number" min="0" max="59" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="ft-label">Ce minuteur est pour quoi ? <span class="opt">(facultatif)</span></label>
+        <input id="ft-label" type="text" maxlength="60" placeholder="Par exemple : le gâteau au four"></div>
+      <div class="checks"><label><input type="checkbox" id="ft-sound"> Sonnerie à la fin</label></div>
+      <button class="btn btn-line btn-sm" type="button" id="ft-notif" style="justify-self:start">Activer les notifications (même écran éteint)</button>
+      <p class="note">Le minuteur se base sur l'horloge : le temps reste juste même si vous fermez la page et revenez. Pour entendre la sonnerie à temps, le plus sûr est de laisser l'écran allumé. Pendant qu'il tourne, la page demande à l'écran de ne pas s'éteindre.</p>
+    </div>
+  </div>
+
+  <div id="tk-sw" role="group" aria-label="Chronomètre" hidden>
+    <div class="clock" id="sw-clock">
+      <div class="lbl" id="sw-lbl">Chronomètre</div>
+      <div class="t long" id="sw-t"><span id="sw-main">00:00</span><small id="sw-cs">.00</small></div>
+    </div>
+    <p class="vh" id="sw-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="sw-go">Démarrer ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="sw-lap" disabled>🏁 Tour</button><button class="btn btn-line btn-sm" type="button" id="sw-reset" disabled>Remettre à zéro</button><button class="btn btn-line btn-sm" type="button" data-full>Plein écran</button></div>
+    <div id="sw-laps"></div>
+    <div class="share-row hide-focus" id="sw-share" hidden>
+      <a class="btn btn-gold btn-sm" href="#" id="sw-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer les résultats</a>
+      <button class="btn btn-line btn-sm" type="button" id="sw-copy">Copier</button>
+    </div>
+    <p class="note hide-focus" style="margin-top:1rem">Le bouton « Tour » enregistre un temps intermédiaire sans arrêter l'horloge. Le chronomètre continue de tourner même si vous fermez la page et revenez.</p>
+  </div>
+
+  <div id="tk-pomo" role="group" aria-label="Pomodoro d'étude" hidden>
+    <div class="panel hide-focus">
+      <div class="field"><label for="tm-why">Pourquoi est-ce que j'étudie ? <span class="opt">(une phrase à vous, affichée sous vos yeux)</span></label>
+        <input id="tm-why" type="text" maxlength="120" placeholder="Par exemple : pour réussir l'examen et aider les gens"></div>
+      <div class="modes" role="group" aria-label="Durée du cycle">
+        <button type="button" data-mode="25"><span dir="ltr">25 / 5</span></button><button type="button" data-mode="50"><span dir="ltr">50 / 10</span></button><button type="button" data-mode="15"><span dir="ltr">15 / 3</span> (jour difficile)</button><button type="button" data-mode="custom">Autre</button>
+      </div>
+      <div class="row2" id="tm-custom" hidden>
+        <div class="field"><label for="tm-cf">Minutes d'étude</label><input id="tm-cf" type="number" min="1" max="180" inputmode="numeric"></div>
+        <div class="field"><label for="tm-cb">Minutes de pause</label><input id="tm-cb" type="number" min="1" max="60" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="clock" id="tm-clock" style="margin-top:1rem" aria-live="off">
+      <div class="lbl" id="tm-lbl">Temps d'étude</div>
+      <div class="t" id="tm-t">25:00</div>
+      <div class="why" id="tm-whyshow"></div>
+      <div class="ring"><i id="tm-ring"></i></div>
+      <div class="dots" id="tm-dots" role="img" aria-label="Cycles"></div>
+    </div>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="tm-go">Commencer à étudier ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="tm-skip">Passer ⏭</button><button class="btn btn-line btn-sm" type="button" id="tm-reset">Recommencer</button><button class="btn btn-line btn-sm" type="button" id="tm-full">Écran de concentration (sans le reste)</button></div>
+
+    <div class="panel hide-focus">
+      <h3>Réglages</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="tm-sound"> Sonnerie à la fin de chaque étape</label>
+        <label><input type="checkbox" id="tm-wake"> Laisser l'écran allumé pendant l'étude</label>
+        <label><input type="checkbox" id="tm-noise"> Bruit de fond discret pour se concentrer</label>
+        <label><input type="checkbox" id="tm-auto"> Après la pause, reprendre l'étude automatiquement</label>
+      </div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-notif" style="justify-self:start">Activer les notifications (même écran éteint)</button>
+      <p class="note">Quand l'écran est éteint, le téléphone met parfois la page « en veille ». Le minuteur se base sur l'horloge : à votre retour, le temps est toujours juste. Pour entendre la sonnerie même écran éteint : activez les notifications ; sur Android, le bruit de fond aide aussi la page à rester éveillée. Le plus sûr : laisser l'écran allumé.</p>
+    </div>
+
+    <div class="panel hide-focus">
+      <h3>Ce que vous avez étudié</h3>
+      <div class="stat3"><div><b id="tm-s-today">0</b><span>minutes aujourd'hui</span></div><div><b id="tm-s-n">0</b><span>cycles aujourd'hui</span></div><div><b id="tm-s-week">0</b><span>minutes cette semaine</span></div></div>
+      <div id="tm-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="hide-focus">
+    <div class="local-note"><span>🔒</span><span>Tout est enregistré sur cet appareil uniquement.</span></div>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Minuteur en ligne gratuit : minuteur, chronomètre et Pomodoro pour étudier" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/">Tous les outils d'étude (en hébreu)</a> · gratuit · sans inscription</p>
+  </div>
+</div>
+
+<nav class="gr-links tm-links" aria-label="Autres minuteurs"><a href="/limudim/timer/">⏲ Minuteur pour toute durée</a><a href="/limudim/timer/daka/">Minuteur 1 minute (en hébreu)</a><a href="/limudim/timer/2-dakot/">Minuteur 2 minutes (en hébreu)</a><a href="/limudim/timer/3-dakot/">Minuteur 3 minutes (en hébreu)</a><a href="/limudim/timer/5-dakot/">Minuteur 5 minutes (en hébreu)</a><a href="/limudim/timer/10-dakot/">Minuteur 10 minutes (en hébreu)</a><a href="/limudim/timer/15-dakot/">Minuteur 15 minutes (en hébreu)</a><a href="/limudim/timer/20-dakot/">Minuteur 20 minutes (en hébreu)</a><a href="/limudim/timer/30-dakot/">Minuteur 30 minutes (en hébreu)</a><a href="/limudim/shaon-etzer/">⏱ Chronomètre (en hébreu)</a></nav>
+
+<p class="sub" style="text-align:center">Un cours ou une réunion avec l'étranger ? <a href="/limudim/shaon-olami/">Horloge mondiale (en hébreu)</a> avec le décalage horaire avec Israël</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Minuteur en ligne gratuit, pour toute durée, avec sonnerie à la fin</h2>
+  <p>Besoin d'un minuteur de 5 minutes, 10 minutes ou une heure ? Choisissez une durée en un clic, ou saisissez heures, minutes et secondes, puis appuyez sur « Démarrer ». À la fin, une sonnerie retentit. Le minuteur sert pour la cuisine et la pâtisserie, les exercices et l'entraînement, les jeux de société, une pause en classe, le temps d'écran des enfants et tout ce qu'il faut chronométrer.</p>
+  <h3>Chronomètre avec tours</h3>
+  <p>L'onglet « Chronomètre » mesure le temps à partir de zéro, au centième de seconde. Le bouton « Tour » enregistre un temps intermédiaire sans arrêter l'horloge, par exemple pour chaque tour de course ou chaque question d'un examen. À la fin, vous pouvez envoyer les résultats sur WhatsApp. Il existe aussi <a href="/limudim/shaon-etzer/">une page dédiée au chronomètre (en hébreu)</a>.</p>
+  <h3>Minuteur d'étude avec la méthode Pomodoro</h3>
+  <p>Difficile de rester deux heures d'affilée à étudier. Il est bien plus facile de s'asseoir 25 minutes. Avec la méthode Pomodoro, on étudie 25 minutes sans interruption, on se repose 5 minutes, et après quatre cycles on fait une longue pause. Dans l'onglet « Pomodoro d'étude », écrivez une phrase : pourquoi j'étudie, et elle reste sous vos yeux. Choisissez le rythme : 25 et 5, 50 et 10, 15 et 3 pour un jour difficile, ou vos propres durées. Le minuteur compte les minutes et les cycles étudiés aujourd'hui, et les minutes de la semaine. L'« écran de concentration » cache tout le reste et ne laisse que l'horloge.</p>
+  <h3>Le temps reste juste, même écran éteint</h3>
+  <p>Le minuteur et le chronomètre se basent sur l'horloge de l'appareil. Le temps reste donc juste même si le téléphone met la page « en veille », ou si vous la fermez et revenez. Tout est enregistré sur l'appareil uniquement, gratuitement et sans inscription. Besoin de compter les jours jusqu'à une date ? Il y a <a href="/kelim/eruim/sfira/fr/">un compte à rebours pour un anniversaire, des vacances ou tout événement</a>. Vous voulez aussi un programme ? <a href="/limudim/mivchan/">Le planificateur de révisions (en hébreu)</a> répartit la matière sur les jours.</p>
+  <h2>Minuteur 1, 5, 10 ou 30 minutes</h2>
+  <p>La plupart des gens ont besoin d'un minuteur à durée fixe : une minute pour se brosser les dents, 5 minutes de pause, 10 minutes pour un exercice en classe, 15 minutes pour un petit contrôle, 30 minutes pour les devoirs ou la cuisine. Choisissez la durée en un clic et le compte à rebours commence. Quand le temps est écoulé, un son net retentit : vous pouvez poser le téléphone et faire autre chose.</p>
+  <h3>Minuteur pour la classe et les enseignants</h3>
+  <p>Les enseignants projettent le minuteur au tableau pour que toute la classe voie le temps qui reste pour le travail, le contrôle ou la pause. Les chiffres sont grands et lisibles même du fond de la salle. Un compte à rebours visible par tous réduit les « il reste combien de temps ? » et aide les enfants à gérer leur temps eux-mêmes.</p>
+  <h3>Minuteur pour la cuisine, le sport et la maison</h3>
+  <p>En cuisine, le minuteur surveille les œufs, le riz et le gâteau. À l'entraînement, il compte le temps d'un exercice, d'un repos ou d'une planche. À la maison, il aide avec les enfants : « encore 10 minutes d'écran », « 5 minutes pour ranger la chambre ». Pour mesurer combien de temps prend une chose, sans compte à rebours, utilisez le<a href="/limudim/shaon-etzer/">chronomètre (en hébreu)</a>.</p>
+  <h3>Minuteur en ligne ou minuteur du téléphone</h3>
+  <p>Le téléphone a un minuteur intégré, mais il est petit et difficile à projeter. Celui-ci s'ouvre dans n'importe quel navigateur, sur ordinateur, tablette et téléphone, en plein écran avec de grands chiffres, sans installation et sans publicité. Vous pouvez l'ajouter à l'écran d'accueil et l'ouvrir comme une application.</p>
+  <h3>Pomodoro : étudier par tranches de temps</h3>
+  <p>La méthode Pomodoro est simple : on étudie 25 minutes en pleine concentration, on se repose 5 minutes, et après quatre cycles on prend une longue pause de 15 à 30 minutes. Elle aide les étudiants avant un examen, les élèves à l'attention courte et ceux qui travaillent à la maison. Le minuteur enchaîne les cycles tout seul, avec un son à la fin de chacun.</p>
+  <h3>Compte à rebours pour les événements et les jeux</h3>
+  <p>Dans les jeux de société, les quiz et les concours, le minuteur garantit l'équité : chacun a le même temps pour répondre. En conférence ou lors d'un événement, il montre à l'orateur le temps qui lui reste.</p>
+  <p>Après une activité avec le minuteur, vous pouvez conclure avec<a class="gold" href="/limudim/kahoot/">un quiz Kahoot prêt à jouer en hébreu (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment lancer un minuteur de 10 minutes ?</summary><p>Cliquez sur « 10 min » puis sur « Démarrer ». Vous pouvez aussi saisir toute autre durée, en heures, minutes et secondes.</p></details>
+  <details><summary>Y a-t-il une sonnerie à la fin ?</summary><p>Oui. Une sonnerie retentit à la fin, et sur Android le téléphone vibre aussi. Si vous autorisez les notifications, vous en recevez une également.</p></details>
+  <details><summary>Le minuteur continue-t-il quand l'écran est éteint ?</summary><p>Il se base sur l'horloge, donc le temps est juste à votre retour. Pour entendre la sonnerie écran éteint, activez les notifications ; le plus sûr est de laisser l'écran allumé.</p></details>
+  <details><summary>Y a-t-il aussi un chronomètre ?</summary><p>Oui. L'onglet « Chronomètre » mesure le temps au centième de seconde, avec des tours, et permet d'envoyer les résultats sur WhatsApp.</p></details>
+  <details><summary>Qu'est-ce que la méthode Pomodoro (25/5) ?</summary><p>On étudie 25 minutes sans interruption, puis on se repose 5 minutes. Après quatre cycles, on fait une longue pause. Vous pouvez aussi choisir 50/10, 15/3 pour un jour difficile, ou vos propres durées.</p></details>
+  <details><summary>Le minuteur est-il gratuit ?</summary><p>Oui. Gratuit, sans inscription et sans publicité, et les données ne sont enregistrées que sur l'appareil.</p></details>
+  <details><summary>Comment régler un minuteur sur 5 minutes ?</summary><p>Cliquez sur 5 minutes dans le choix rapide, ou saisissez 5 dans le champ des minutes et appuyez sur « Démarrer ».</p></details>
+  <details><summary>Peut-on projeter le minuteur en classe ?</summary><p>Oui. Ouvrez la page sur l'ordinateur relié au projecteur et cliquez sur « Plein écran ». Les chiffres sont grands et lisibles par toute la classe.</p></details>
+  <details><summary>Quelle est la différence entre un minuteur et un chronomètre ?</summary><p>Un minuteur compte à rebours, de la durée choisie jusqu'à zéro. Un chronomètre compte à partir de zéro et mesure le temps écoulé.</p></details>
+  <details><summary>À quoi sert l'écran de concentration ?</summary><p>L'« écran de concentration » cache tout le reste et ne laisse que l'horloge, pendant l'étude avec la méthode Pomodoro.</p></details>
+</section>
+<!--/seo-txt-->

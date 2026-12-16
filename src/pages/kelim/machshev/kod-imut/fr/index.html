@@ -1,0 +1,125 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_kod_imut_fr",
+ "title": "Code de vérification SMS : trouvez-le et copiez-le en un clic",
+ "description": "Code de vérification SMS : collez le message reçu par SMS, WhatsApp ou e-mail et le code s'affiche en grand, déjà copié. Gratuit, tout reste sur le téléphone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machshev-kod-imut.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Code de vérification non reçu, que faire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Attendez une minute et redemandez une seule fois. Vérifiez que le numéro est correct, que vous avez du réseau, que l’opérateur ne bloque pas les messages de numéros professionnels (surtout sur un téléphone cacher) et que l’e-mail n’est pas dans les spams. Si un appel vocal est possible, choisissez-le.\"}}, {\"@type\": \"Question\", \"name\": \"Est-il sûr de coller ici le message avec le code ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La reconnaissance se fait uniquement sur votre téléphone : le message et le code ne sont envoyés nulle part, ni enregistrés ni mesurés.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’un OTP ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One Time Password, mot de passe à usage unique : un code court envoyé pour une seule connexion, qui expire après quelques minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Le code peut-il se remplir tout seul, sans cliquer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sur Android, oui, dans l’application du projet d’outils (bientôt sur la boutique) : le code de la notification est saisi tout seul dans le champ. Sur le site, un seul clic. Sur iPhone, le clavier propose déjà le code du message au-dessus des touches.\"}}, {\"@type\": \"Question\", \"name\": \"Code de vérification vocal : comment ça marche ici ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mettez l’appel sur haut-parleur, appuyez sur « Écouter le code », et l’outil entend les chiffres et les affiche. Le son n’est pas enregistré.\"}}, {\"@type\": \"Question\", \"name\": \"À qui ne faut-il pas donner un code de vérification ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"À personne. Même pas à quelqu’un qui se présente comme un conseiller de la banque, de WhatsApp ou de la police. Qui vous demande le code au téléphone essaie presque toujours de voler le compte.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kod-imut.js\" defer></script><script src=\"/assets/machshev-kod-imut.js\" defer></script>",
+ "og_title": "Code de vérification SMS en un clic",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone (en hébreu)",
+   "/kelim/machshev/"
+  ],
+  [
+   "Code de vérification",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Code de vérification SMS : identifié, copié et saisi en un clic</h1>
+  <p class="sub">Un code est arrivé par SMS, WhatsApp, e-mail ou appel vocal ? Collez le message : le code s’affiche en grand et il est copié. Plus besoin de retenir des chiffres.</p>
+</header>
+<div class="tool">
+  <div class="ki-actions">
+    <button class="btn btn-gold ki-big" type="button" id="ki-paste">📋 Coller le message</button>
+    <button class="btn btn-line ki-big" type="button" id="ki-mic" hidden>🎤 Écouter le code</button>
+  </div>
+  <p class="note ki-mic-note" id="ki-mic-note" hidden></p>
+
+  <div class="field">
+    <label for="ki-text">Ou collez le message ici</label>
+    <textarea id="ki-text" rows="4" autocomplete="off" spellcheck="false" placeholder="Par exemple : Votre code de vérification est 482913. Ne le communiquez à personne"></textarea>
+  </div>
+
+  <div class="ki-result" id="ki-result" aria-live="polite">
+    <p class="ki-label" id="ki-label">Exemple – voici le résultat :</p>
+    <div class="ki-code" id="ki-code" dir="ltr">482913</div>
+    <p class="ki-from" id="ki-from">Extrait de : « Votre code de vérification est 482913 »</p>
+    <div class="share-row ki-row">
+      <button class="btn btn-gold" type="button" id="ki-copy">Copier le code</button>
+      <a class="btn btn-line" id="ki-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Ouvrir le lien de vérification</a>
+      <button class="btn btn-line" type="button" id="ki-clear">Effacer</button>
+    </div>
+    <p class="ki-copied" id="ki-copied" role="status"></p>
+  </div>
+
+  <p class="ki-safe">🔒 La reconnaissance se fait uniquement sur votre téléphone. Le message et le code ne sont envoyés nulle part, ni enregistrés ni mesurés. Et le code, on ne le donne à personne, même à un « conseiller ».</p>
+
+  <div class="app-only ki-app">
+    <b>Dans l’application : le code se remplit tout seul</b>
+    <p>Activez-le une fois ; ensuite, chaque code reçu en notification (SMS, WhatsApp, e-mail) est copié, et dans un champ de code il est saisi et l’écran continue.</p>
+    <a class="btn btn-gold" href="intent://kod-imut#Intent;scheme=hakelim;package=com.hakelim.kelim;end">Activer le remplissage automatique</a>
+  </div>
+
+  <h2 class="ki-h2">Trois méthodes, selon la façon dont le code est arrivé</h2>
+  <ol class="ki-ways">
+    <li><b>Message écrit</b> (SMS, WhatsApp, e-mail, notification) : copiez tout le message et appuyez sur « Coller ». L’outil trouve le code même si le message contient un montant, une date, un téléphone ou les 4 chiffres d’une carte.</li>
+    <li class="no-ios"><b>Partage</b> (Android, après « Ajouter à l’écran d’accueil ») : appui long sur le message → Partager → « <span lang="he" dir="rtl">הכלים</span> » (Les outils). Le code est déjà à l’écran.</li>
+    <li><b>Appel vocal</b> : mettez l’appel sur haut-parleur et appuyez sur « Écouter le code ». Même « quatre sept un neuf » dit en toutes lettres devient des chiffres.</li>
+  </ol>
+
+  <h2 class="ki-h2">Ce que votre téléphone fait déjà</h2>
+  <div class="ki-os">
+    <div class="ki-os-card">
+      <b>Android</b>
+      <p>Dans Messages de Google et sur le clavier Gboard, le code est proposé au-dessus du clavier. Vérifiez : Paramètres → Google → Saisie automatique → « Codes de vérification par SMS », activé.</p>
+      <p>Vous voulez que le code soit aussi saisi tout seul depuis WhatsApp et l’e-mail, sans clic ? C’est ce que fait l’application du projet d’outils. <span class="no-app">L’application Android arrive bientôt sur Google Play.</span></p>
+    </div>
+    <div class="ki-os-card">
+      <b>iPhone</b>
+      <p>Apple propose déjà le code reçu par SMS ou e-mail au-dessus du clavier : un appui suffit. Pour que les messages contenant des codes soient supprimés après usage : Réglages → Général → Remplissage auto et mots de passe → « Supprimer après utilisation » (anciennes versions : Réglages → Mots de passe → Options des mots de passe).</p>
+      <p>Ce qui marche ici sur iPhone : coller en un clic et le micro. Ce qui ne marche pas : pas de partage vers le site ni de remplissage dans d’autres applications, car Apple ne le permet à aucun site ni application.</p>
+    </div>
+  </div>
+
+  <details class="ki-dev">
+    <summary>Pour les créateurs de sites : un champ de code que le téléphone remplit seul</summary>
+    <p>Deux lignes, et tous vos visiteurs voient le code au-dessus du clavier (Android et iPhone) :</p>
+    <pre dir="ltr" id="ki-dev-1">&lt;input name="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*"&gt;</pre>
+    <p>Et à la fin du SMS que vous envoyez, une dernière ligne dans ce format : Chrome sur Android remplira le code tout seul (WebOTP) :</p>
+    <pre dir="ltr" id="ki-dev-2">Your code is 123456.
+
+@your-site.co.il #123456</pre>
+    <button class="btn btn-line btn-sm" type="button" id="ki-dev-copy">Copier le code</button>
+  </details>
+
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Code de vérification en un clic : collez le message et le code est déjà copié. Tout reste sur le téléphone, gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+  <p class="note"><a href="/kelim/machshev/sisma/">Et après le code : testeur et générateur de mots de passe ← (en hébreu)</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Code de vérification non reçu ? 8 points à vérifier avant d’abandonner</h2>
+  <ol>
+    <li><b>Attendez une minute, puis redemandez une seule fois.</b> Plusieurs demandes à la suite bloquent l’envoi pendant quelques minutes.</li>
+    <li><b>Vérifiez le numéro.</b> Une erreur d’un chiffre, ou un ancien numéro que vous n’avez plus, sont les causes les plus fréquentes.</li>
+    <li><b>Réseau et mode avion.</b> Sans réseau, le SMS attend. Une nouvelle eSIM ou un changement d’opérateur prennent aussi parfois quelques heures.</li>
+    <li><b>Téléphone cacher ou filtré.</b> De nombreux opérateurs bloquent les messages de numéros professionnels ou portant un nom (comme « Google »). Demandez à l’opérateur d’autoriser les messages de vérification, ou choisissez « appel vocal ».</li>
+    <li><b>Blocage de la publicité.</b> Si vous avez bloqué les « messages publicitaires » chez l’opérateur ou dans les réglages des messages, vérifiez-y, ainsi que dans le dossier « spam » ou « bloqués ».</li>
+    <li><b>Par e-mail :</b> Cherchez dans les spams et les promotions, avec le mot « code ».</li>
+    <li><b>À l’étranger :</b> Il faut l’itinérance activée pour recevoir un SMS israélien. Mieux vaut choisir un code par e-mail ou par application d’authentification.</li>
+    <li><b>Appel vocal.</b> Presque partout, il existe « appelez-moi ». Mettez le haut-parleur et appuyez ici sur « Écouter le code ».</li>
+  </ol>
+  <h2>OTP, mot de passe à usage unique et code de vérification : de quoi s’agit-il ?</h2>
+  <p>Code de vérification, code à usage unique, mot de passe à usage unique et OTP (One Time Password) désignent la même chose : un nombre court, en général de 4 à 8 chiffres, que le site vous envoie pour s’assurer que c’est bien vous. Il sert à une seule connexion et expire après quelques minutes. Il arrive par SMS, WhatsApp, e-mail, appel vocal qui le lit, ou application d’authentification. C’est la « validation en deux étapes » : un mot de passe que vous connaissez, et un code sur le téléphone que vous seul possédez.</p>
+  <h3>Comment l’outil trouve le code dans le message</h3>
+  <p>Un message de banque peut contenir un montant, une date, un numéro de renseignements, les 4 derniers chiffres de la carte, un numéro de commande, et aussi le code. L’outil cherche un nombre de 4 à 8 chiffres (ou des lettres et des chiffres, comme G-482913) placé près de mots comme « code », « vérification », « mot de passe à usage unique » ou OTP, et ignore les montants, les heures, les dates, les téléphones et les numéros de carte. Il est testé sur plus de cent messages dans le style des banques, caisses maladie, gov.il, Bitouah Leoumi, Google, WhatsApp, PayPal et opérateurs mobiles, ainsi que sur des messages sans code, pour ne pas en inventer.</p>
+  <h3>Le plus important : ne donnez jamais un code à personne</h3>
+  <p>Un code de vérification est la clé de votre compte. Aucune banque, caisse maladie, WhatsApp ou police ne vous demandera de le dicter au téléphone. Qui le demande cherche à voler le compte. Saisissez le code uniquement sur un site ou une application que vous avez ouvert vous-même.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Code de vérification non reçu, que faire ?</summary><p>Attendez une minute et redemandez une seule fois. Vérifiez que le numéro est correct, que vous avez du réseau, que l’opérateur ne bloque pas les messages de numéros professionnels (surtout sur un téléphone cacher) et que l’e-mail n’est pas dans les spams. Si un appel vocal est possible, choisissez-le.</p></details>
+  <details><summary>Est-il sûr de coller ici le message avec le code ?</summary><p>Oui. La reconnaissance se fait uniquement sur votre téléphone : le message et le code ne sont envoyés nulle part, ni enregistrés ni mesurés.</p></details>
+  <details><summary>Qu’est-ce qu’un OTP ?</summary><p>One Time Password, mot de passe à usage unique : un code court envoyé pour une seule connexion, qui expire après quelques minutes.</p></details>
+  <details><summary>Le code peut-il se remplir tout seul, sans cliquer ?</summary><p>Sur Android, oui, dans l’application du projet d’outils (bientôt sur la boutique) : le code de la notification est saisi tout seul dans le champ. Sur le site, un seul clic. Sur iPhone, le clavier propose déjà le code du message au-dessus des touches.</p></details>
+  <details><summary>Code de vérification vocal : comment ça marche ici ?</summary><p>Mettez l’appel sur haut-parleur, appuyez sur « Écouter le code », et l’outil entend les chiffres et les affiche. Le son n’est pas enregistré.</p></details>
+  <details><summary>À qui ne faut-il pas donner un code de vérification ?</summary><p>À personne. Même pas à quelqu’un qui se présente comme un conseiller de la banque, de WhatsApp ou de la police. Qui vous demande le code au téléphone essaie presque toujours de voler le compte.</p></details>
+</section>
+<!--/seo-txt-->

@@ -6,11 +6,13 @@
 // נשמר בטלפון רק הגודל שבחרו (localStorage).
 (function () {
   'use strict';
+  var LG = (document.documentElement.lang || 'he').slice(0, 2);
+  function T(d) { return d[LG] !== undefined ? d[LG] : d.he; }
   var $ = function (id) { return document.getElementById(id); };
   var inp = $('vd-file');
   if (!inp) return;
   var KEY = 'kelim-machshev-video';
-  var SIZES = { 480: { vb: 900000, note: 'הכי קל. מספיק לצפייה בטלפון ולטופס שמגביל גודל.' }, 720: { vb: 1800000, note: 'ברור גם במחשב. שוקל בערך פי שניים מ"קטן".' } };
+  var SIZES = { 480: { vb: 900000, note: T({ he: 'הכי קל. מספיק לצפייה בטלפון ולטופס שמגביל גודל.', fr: "Le plus léger. Suffit pour le téléphone et pour un formulaire qui limite la taille." }) }, 720: { vb: 1800000, note: T({ he: 'ברור גם במחשב. שוקל בערך פי שניים מ"קטן".', fr: "Net aussi sur ordinateur. Pèse environ le double de « Petite »." }) } };
   var AB = 96000;
   var st = { h: 480, l: 0 };
   var LIMS = [0, 10, 25, 50];
@@ -26,13 +28,13 @@
   }
   if (!ok) {
     $('vd-no').hidden = false;
-    $('vd-no').textContent = 'הדפדפן הזה לא יודע להקליט סרטון, ולכן הכלי לא יעבוד כאן. ' +
-      (/iPhone|iPad/.test(navigator.userAgent) ? 'באייפון זה קורה בגרסאות ישנות של iOS. אפשר לנסות במחשב, בכרום או ב-Edge.' : 'אפשר לנסות בכרום או ב-Edge מעודכנים.');
+    $('vd-no').textContent = T({ he: 'הדפדפן הזה לא יודע להקליט סרטון, ולכן הכלי לא יעבוד כאן. ', fr: "Ce navigateur ne sait pas enregistrer de vidéo, l'outil ne peut donc pas fonctionner ici. " }) +
+      (/iPhone|iPad/.test(navigator.userAgent) ? T({ he: 'באייפון זה קורה בגרסאות ישנות של iOS. אפשר לנסות במחשב, בכרום או ב-Edge.', fr: "Sur iPhone, cela arrive avec les anciennes versions d'iOS. Essayez sur ordinateur, avec Chrome ou Edge." }) : T({ he: 'אפשר לנסות בכרום או ב-Edge מעודכנים.', fr: "Essayez avec une version récente de Chrome ou d'Edge." }));
   }
 
   var file = null, meta = null, job = null, url = null, result = null;
-  function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(b >= 104857600 ? 0 : 1) + ' מ״ב' : Math.max(1, Math.round(b / 1024)) + ' ק״ב'; }
-  function dur(s) { s = Math.round(s); var m = Math.floor(s / 60), r = s % 60; return m ? m + ':' + (r < 10 ? '0' : '') + r + ' דקות' : s + ' שניות'; }
+  function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(b >= 104857600 ? 0 : 1).replace('.', LG === 'fr' ? ',' : '.') + T({ he: ' מ״ב', fr: "\u00a0Mo" }) : Math.max(1, Math.round(b / 1024)) + T({ he: ' ק״ב', fr: "\u00a0Ko" }); }
+  function dur(s) { s = Math.round(s); var m = Math.floor(s / 60), r = s % 60; return m ? m + ':' + (r < 10 ? '0' : '') + r + T({ he: ' דקות', fr: " min" }) : s + T({ he: ' שניות', fr: " s" }); }
   function msg(t, cls) { var m = $('vd-msg'); m.textContent = t; m.className = cls || ''; }
   function bar(p) { $('vd-barw').hidden = p < 0; $('vd-bar').style.width = Math.max(0, p) + '%'; }
   // תוכנית: גובה, קצב וידאו וקצב קול. עם מגבלה – מחשבים קצב שייכנס, ומורידים רזולוציה אם הקצב נמוך.
@@ -60,10 +62,10 @@
     [].forEach.call($('vd-lim').children, function (b) { b.setAttribute('aria-selected', String(+b.getAttribute('data-l') === st.l)); });
     var pl = plan();
     $('vd-snote').textContent = SIZES[st.h].note + (meta ? ' (' + dims(meta.w, meta.h).w + '×' + dims(meta.w, meta.h).h + ')' : '') +
-      (pl.over ? ' ⚠️ הסרטון ארוך מדי למגבלה של ' + st.l + ' מ״ב. כדאי לבחור מגבלה גדולה יותר, או לחלק אותו.' : (pl.tight ? ' כדי להיכנס ב-' + st.l + ' מ״ב האיכות תהיה נמוכה יותר.' : ''));
+      (pl.over ? T({ he: ' ⚠️ הסרטון ארוך מדי למגבלה של ', fr: " ⚠️ La vidéo est trop longue pour la limite de " }) + st.l + T({ he: ' מ״ב. כדאי לבחור מגבלה גדולה יותר, או לחלק אותו.', fr: " Mo. Choisissez une limite plus grande ou coupez la vidéo." }) : (pl.tight ? T({ he: ' כדי להיכנס ב-', fr: " Pour tenir dans " }) + st.l + T({ he: ' מ״ב האיכות תהיה נמוכה יותר.', fr: " Mo, la qualité sera plus basse." }) : ''));
     $('vd-go').hidden = !!job; $('vd-stop').hidden = !job;
     $('vd-go').disabled = !ok || !meta;
-    $('vd-go').textContent = result ? 'להקטין שוב' : 'להקטין';
+    $('vd-go').textContent = result ? T({ he: 'להקטין שוב', fr: "Compresser à nouveau" }) : T({ he: 'להקטין', fr: "Compresser" });
     if (meta) {
       $('vd-time').textContent = dur(meta.d * 1.05 + 2);
       var e = est();
@@ -129,41 +131,41 @@
     }
     function vis() {
       if (j.stop) return;
-      if (document.hidden) { v.pause(); if (rec.state === 'recording') rec.pause(); msg('הדף ברקע, ההקטנה עצרה. לחזור לדף כדי להמשיך.', 'pd-err'); }
-      else { if (rec.state === 'paused') rec.resume(); v.play().catch(function () {}); msg('מקטין… להשאיר את הדף פתוח.'); }
+      if (document.hidden) { v.pause(); if (rec.state === 'recording') rec.pause(); msg(T({ he: 'הדף ברקע, ההקטנה עצרה. לחזור לדף כדי להמשיך.', fr: "La page est en arrière-plan : compression en pause. Revenez sur la page pour continuer." }), 'pd-err'); }
+      else { if (rec.state === 'paused') rec.resume(); v.play().catch(function () {}); msg(T({ he: 'מקטין… להשאיר את הדף פתוח.', fr: "Compression… laissez la page ouverte." })); }
     }
     document.addEventListener('visibilitychange', vis);
     rec.onstop = function () {
       var canceled = j.canceled;
       cleanup(); bar(-1);
-      if (canceled) { msg('עצרתי. הסרטון המקורי לא השתנה.'); drawUI(); return; }
-      if (j.failed || !chunks.length) { if (!j.failed) msg('ההקלטה לא הצליחה בדפדפן הזה. לנסות במחשב, בכרום או ב-Edge.', 'pd-err'); drawUI(); return; }
+      if (canceled) { msg(T({ he: 'עצרתי. הסרטון המקורי לא השתנה.', fr: "Arrêté. La vidéo d'origine n'a pas changé." })); drawUI(); return; }
+      if (j.failed || !chunks.length) { if (!j.failed) msg(T({ he: 'ההקלטה לא הצליחה בדפדפן הזה. לנסות במחשב, בכרום או ב-Edge.', fr: "L'enregistrement a échoué dans ce navigateur. Essayez sur ordinateur, avec Chrome ou Edge." }), 'pd-err'); drawUI(); return; }
       var type = (rec.mimeType || mime).split(';')[0];
       var ext = /mp4/.test(type) ? 'mp4' : 'webm';
       var blob = new Blob(chunks, { type: type });
-      var name = (file.name || 'sirton').replace(/\.[^.]+$/, '') + '-katan.' + ext;
+      var name = (file.name || (LG === 'fr' ? 'video' : 'sirton')).replace(/\.[^.]+$/, '') + (LG === 'fr' ? '-reduite.' : '-katan.') + ext;
       result = { blob: blob, file: new File([blob], name, { type: type }) };
       url = URL.createObjectURL(blob);
       $('vd-dl').href = url; $('vd-dl').setAttribute('download', name);
       $('vd-share').hidden = !canShare([result.file]);
       $('vd-out').hidden = false;
-      $('vd-now').innerHTML = '<s>' + mb(file.size) + '</s> ← ' + mb(blob.size);
+      $('vd-now').innerHTML = '<s>' + mb(file.size) + (LG === 'fr' ? '</s> → ' : '</s> ← ') + mb(blob.size);
       var a = file.size, b = blob.size;
-      if (st.l && b > st.l * 1048576) msg('הסרטון יצא ' + mb(b) + ', יותר מ-' + st.l + ' מ״ב. כדאי לבחור "קטן", או לחלק את הסרטון לשניים.', 'pd-err');
-      else if (b < a) msg('מוכן. חיסכון של ' + Math.round((1 - b / a) * 100) + '%.' + (ext === 'webm' ? ' הקובץ בפורמט WebM: נפתח במחשב ובאנדרואיד, אבל אייפון ישן לא תמיד יפתח אותו.' : ''), 'pd-ok');
-      else msg('הסרטון המקורי כבר היה קל יותר. עדיף לשלוח אותו כמו שהוא, או לנסות "קטן".', 'pd-err');
+      if (st.l && b > st.l * 1048576) msg(T({ he: 'הסרטון יצא ', fr: "La vidéo obtenue pèse " }) + mb(b) + T({ he: ', יותר מ-', fr: ", plus que " }) + st.l + T({ he: ' מ״ב. כדאי לבחור "קטן", או לחלק את הסרטון לשניים.', fr: " Mo. Choisissez « Petite » ou coupez la vidéo en deux." }), 'pd-err');
+      else if (b < a) msg(T({ he: 'מוכן. חיסכון של ', fr: "C'est prêt. Gain de " }) + Math.round((1 - b / a) * 100) + T({ he: '%.', fr: "\u00a0%." }) + (ext === 'webm' ? T({ he: ' הקובץ בפורמט WebM: נפתח במחשב ובאנדרואיד, אבל אייפון ישן לא תמיד יפתח אותו.', fr: " Fichier au format WebM : il s'ouvre sur ordinateur et Android, mais pas toujours sur un ancien iPhone." }) : ''), 'pd-ok');
+      else msg(T({ he: 'הסרטון המקורי כבר היה קל יותר. עדיף לשלוח אותו כמו שהוא, או לנסות "קטן".', fr: "La vidéo d'origine était déjà plus légère. Envoyez-la telle quelle ou essayez « Petite »." }), 'pd-err');
       if (window.toolUsed) window.toolUsed('machshev_video', { how: 'shrink', h: st.h, l: st.l, sec: Math.round(meta.d), ext: ext, pct: Math.round((1 - b / a) * 100) });
       drawUI();
     };
     v.onended = function () { if (rec.state !== 'inactive') { cx.drawImage(v, 0, 0, sz.w, sz.h); setTimeout(function () { try { rec.stop(); } catch (e) {} }, 250); } };
-    v.onerror = function () { j.failed = true; try { rec.stop(); } catch (e) {} msg('הדפדפן לא הצליח לנגן את הסרטון הזה, ולכן אי אפשר להקטין אותו כאן.', 'pd-err'); };
-    drawUI(); bar(0); msg('מקטין… להשאיר את הדף פתוח והמסך דלוק.');
+    v.onerror = function () { j.failed = true; try { rec.stop(); } catch (e) {} msg(T({ he: 'הדפדפן לא הצליח לנגן את הסרטון הזה, ולכן אי אפשר להקטין אותו כאן.', fr: "Le navigateur ne parvient pas à lire cette vidéo, impossible de la compresser ici." }), 'pd-err'); };
+    drawUI(); bar(0); msg(T({ he: 'מקטין… להשאיר את הדף פתוח והמסך דלוק.', fr: "Compression… laissez la page ouverte et l'écran allumé." }));
     v.play().then(function () {
       if (j.stop) return;
       rec.start(1000); paint();
     }).catch(function () {
       cleanup(); bar(-1); drawUI();
-      msg('הדפדפן לא נתן לנגן את הסרטון. ללחוץ שוב על "להקטין".', 'pd-err');
+      msg(T({ he: 'הדפדפן לא נתן לנגן את הסרטון. ללחוץ שוב על "להקטין".', fr: "Le navigateur a bloqué la lecture. Cliquez à nouveau sur « Compresser »." }), 'pd-err');
     });
   }
   function canShare(fl) { try { return !!(navigator.canShare && navigator.canShare({ files: fl })); } catch (e) { return false; } }
@@ -176,16 +178,16 @@
     $('vd-box').hidden = false; $('vd-out').hidden = true; $('vd-cv').hidden = true; bar(-1);
     $('vd-name').textContent = f.name; $('vd-now').textContent = mb(f.size);
     $('vd-time').textContent = '–'; $('vd-sz').textContent = '–';
-    msg('בודק את הסרטון…');
+    msg(T({ he: 'בודק את הסרטון…', fr: "Analyse de la vidéo…" }));
     probe(f).then(function (m) {
       if (file !== f) return;
       meta = m;
       var e = est();
-      msg(dur(m.d) + ', ' + m.w + '×' + m.h + '.' + (e >= f.size * 0.9 ? ' הסרטון כבר די קל, ייתכן שלא יהיה חיסכון.' : '') + (m.d > 900 ? ' סרטון ארוך: עדיף במחשב, והמסך חייב להישאר דלוק כל הזמן.' : ''));
+      msg(dur(m.d) + ', ' + m.w + '×' + m.h + '.' + (e >= f.size * 0.9 ? T({ he: ' הסרטון כבר די קל, ייתכן שלא יהיה חיסכון.', fr: " La vidéo est déjà assez légère, il n'y aura peut-être aucun gain." }) : '') + (m.d > 900 ? T({ he: ' סרטון ארוך: עדיף במחשב, והמסך חייב להישאר דלוק כל הזמן.', fr: " Vidéo longue : préférez un ordinateur, et l'écran doit rester allumé." }) : ''));
       drawUI();
     }).catch(function () {
       if (file !== f) return;
-      msg('הדפדפן לא מצליח לפתוח את הסרטון הזה. ' + (/\.(mov|hevc)$/i.test(f.name) ? 'סרטון MOV מאייפון נפתח לפעמים רק בספארי או במחשב Mac.' : 'לנסות סרטון אחר, או בדפדפן אחר.'), 'pd-err');
+      msg(T({ he: 'הדפדפן לא מצליח לפתוח את הסרטון הזה. ', fr: "Le navigateur n'arrive pas à ouvrir cette vidéo. " }) + (/\.(mov|hevc)$/i.test(f.name) ? T({ he: 'סרטון MOV מאייפון נפתח לפעמים רק בספארי או במחשב Mac.', fr: "Une vidéo MOV d'iPhone ne s'ouvre parfois que dans Safari ou sur un Mac." }) : T({ he: 'לנסות סרטון אחר, או בדפדפן אחר.', fr: "Essayez une autre vidéo ou un autre navigateur." })), 'pd-err');
       drawUI();
     });
   });
