@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "cheshbon_shaar_euro_fr",
+ "title": "Taux euro shekel du jour et convertisseur | Outils de Gilad",
+ "description": "Taux euro shekel du jour : cours officiel de la Banque d’Israël, conversion dans les deux sens et écarts de change. Gratuit, sans inscription ni publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quel est le taux de l’euro aujourd’hui ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le dernier taux officiel de l’euro apparaît en haut de la page, avec la date à laquelle la Banque d’Israël l’a publié. Les jours sans publication (vendredi, chabbat et fêtes), c’est le dernier taux publié qui est affiché.\"}}, {\"@type\": \"Question\", \"name\": \"Comment convertir des euros en shekels ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On multiplie le montant en euros par le taux officiel. Dans le convertisseur de la page, saisissez le montant et le résultat en shekels s’affiche aussitôt. Pour le sens inverse, choisissez « Du shekel vers la devise ».\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre le taux officiel et celui de la banque ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le taux officiel est le taux de référence de la Banque d’Israël, fixé une fois par jour. La banque et le bureau de change achètent et vendent à un taux qui inclut une marge et une commission, il est donc légèrement différent.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on consulter le taux de l’euro à une date passée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez une date dans le champ « Au taux de la date », et l’outil donne le taux officiel de ce jour-là, ou du dernier jour ouvrable qui le précède.\"}}, {\"@type\": \"Question\", \"name\": \"D’où viennent les données ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De la Banque d’Israël : ce sont les taux officiels. Ils passent par un petit serveur du site qui les garde en cache, car la Banque d’Israël ne permet pas au navigateur de les lire directement.\"}}, {\"@type\": \"Question\", \"name\": \"La consultation du taux de l’euro est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le taux, le convertisseur et les écarts de change sont gratuits, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-fr.js\" defer></script><script src=\"/assets/cheshbon-shaar-fr.js\" defer></script>",
+ "og_title": "Taux euro shekel du jour – et convertisseur euro en shekel",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Comptables et conseillers fiscaux",
+   "/kelim/cheshbon/fr/"
+  ],
+  [
+   "שער יציג",
+   "/kelim/cheshbon/shaar/"
+  ],
+  [
+   "Taux euro shekel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Taux euro shekel aujourd’hui</h1>
+  <p class="sub">Le taux officiel de l’euro selon la Banque d’Israël, pour aujourd’hui et pour n’importe quelle date. Saisissez un montant et voyez combien cela fait en shekels, ou combien d’euros vous obtenez pour des shekels.</p>
+</header>
+
+<div class="tool ch" id="shaar" data-cur="EUR">
+  <div class="res" id="sh-today" aria-live="polite"><p class="hint">Chargement du taux officiel…</p></div>
+
+  <div class="seg no-print" id="sh-mode" role="group" aria-label="Que voulez-vous faire ?">
+    <button type="button" data-v="conv" aria-pressed="true">Convertir un montant</button>
+    <button type="button" data-v="diff" aria-pressed="false">Écarts de change</button>
+    <button type="button" data-v="many" aria-pressed="false">Liste depuis Excel</button>
+  </div>
+
+  <form class="k-form" id="sh-conv" novalidate>
+    <div class="row2">
+      <div class="field"><label for="sh-amt">Montant</label><input id="sh-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="1,000"></div>
+      <div class="field"><label for="sh-cur">Devise</label><select id="sh-cur"></select></div>
+      <div class="field"><label for="sh-date">Au taux de la date</label><input id="sh-date" type="date"></div>
+      <div class="field"><label for="sh-dir">Sens</label><select id="sh-dir"><option value="to">De la devise vers le shekel</option><option value="from">Du shekel vers la devise</option></select></div>
+    </div>
+  </form>
+  <div class="res" id="sh-res" aria-live="polite"></div>
+
+  <form class="k-form" id="sh-diff" novalidate hidden>
+    <h2>Écart de change entre la facture et le paiement</h2>
+    <div class="row2">
+      <div class="field"><label for="sd-amt">Montant en devise</label><input id="sd-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="sd-cur">Devise</label><select id="sd-cur"></select></div>
+      <div class="field"><label for="sd-d1">Date de la facture</label><input id="sd-d1" type="date"></div>
+      <div class="field"><label for="sd-d2">Date du paiement</label><input id="sd-d2" type="date"></div>
+    </div>
+  </form>
+  <div class="res" id="sd-res" aria-live="polite" hidden></div>
+
+  <form class="k-form" id="sh-many" novalidate hidden>
+    <h2>Liste de factures en devises</h2>
+    <div class="field"><label for="sm-list">Collez depuis Excel : date · montant · devise (USD, EUR, $, €) sur chaque ligne. Une description est aussi possible.</label>
+      <textarea id="sm-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="sm-go">Convertir toute la liste</button></div>
+    <p class="msg" id="sm-msg" aria-live="polite"></p>
+  </form>
+  <div id="sm-out" hidden></div>
+
+  <p class="src">Source : la Banque d’Israël – les taux officiels qu’elle publie chaque jour ouvrable. Un jour sans taux (vendredi, chabbat, fête, ou avant la publication du jour), on utilise le dernier taux officiel publié auparavant, et l’outil indique de quelle date il s’agit. Les taux passent par un petit serveur du site, car la Banque d’Israël ne permet pas au navigateur de les lire directement ; les montants saisis ne sont envoyés nulle part.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="שער יציג של בנק ישראל להיום ולכל תאריך, עם ממיר והפרשי שער – בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Le taux de l’euro du jour, directement de la Banque d’Israël</h2>
+  <p>En haut de la page figure le taux officiel de l’euro tel que la Banque d’Israël l’a publié, avec sa date. Le taux officiel (chaar yatsig) est celui que la Banque d’Israël fixe une fois par jour, d’après les échanges sur le marché des devises. C’est sur sa base que l’on calcule les factures, les contrats, les remboursements de frais à l’étranger et les déclarations à l’administration fiscale. Il est mis à jour chaque jour ouvrable ; le vendredi, le chabbat et les jours de fête, le dernier taux publié reste affiché.</p>
+  <h3>Convertir l’euro en shekel et le shekel en euro</h3>
+  <p>Saisissez un montant en euros et voyez ce qu’il vaut en shekels au taux officiel. Vous voulez savoir combien d’euros représente une somme en shekels ? Changez le sens pour « Du shekel vers la devise ». Vous pouvez choisir n’importe quelle date passée, par exemple le jour de la facture, et voir le taux de ce jour-là. L’outil mémorise votre choix sur le téléphone, et la fois suivante il s’ouvre directement sur l’euro.</p>
+  <h3>Pourquoi la banque propose-t-elle un autre taux ?</h3>
+  <p>À la banque, au bureau de change ou avec la carte de crédit, on paie selon un taux d’achat ou de vente qui inclut une commission et une marge. La somme que vous y recevrez sera donc un peu différente de celle du taux officiel. Le taux officiel est le point de comparaison équitable : quand vous comparez des bureaux de change, regardez à quelle distance de ce taux se situe chacun.</p>
+  <h3>Pour les comptables et les entreprises</h3>
+  <p>Les boutons au-dessus du convertisseur permettent aussi de calculer les écarts de change entre le jour de la facture et le jour du paiement, et de convertir une liste entière de montants et de dates venant d’Excel. Tous les calculs se font sur votre téléphone. Pour le dollar et 12 autres devises : <a class="gold" href="/kelim/cheshbon/shaar/">taux du dollar aujourd’hui et taux officiel (en hébreu)</a>, et pour convertir rapidement des dollars : <a class="gold" href="/kelim/cheshbon/shaar/dolar-leshekel/">convertir des dollars en shekels (en hébreu)</a>.</p>
+  <h3>Exemple : combien font 100 euros en shekels ?</h3>
+  <p>Si le taux officiel de l’euro est de 3,50 ₪, 100 euros valent 350 ₪, et 1 000 euros valent 3 500 ₪. Dans l’autre sens, on divise : 1 000 ₪ divisés par 3,50 font environ 286 euros. Saisissez le montant dans le convertisseur ci-dessus, et le calcul se fait au taux du jour.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Taux euro shekel à la date de la facture : comment calculer l’écart de change</h2>
+<p>Quand une facture est établie en euros et réglée plus tard, le taux a souvent bougé entre les deux dates. Choisissez « Écarts de change », saisissez le montant en devise, la devise, la date de la facture puis la date du paiement. L’outil affiche la valeur en shekels à chacune des deux dates, et indique s’il y a un gain de change, une perte de change ou aucun écart. Le résultat est présenté du point de vue de celui qui a reçu le paiement en devise ; pour celui qui a payé, c’est l’inverse.</p>
+<h2>Convertir une liste de factures copiée depuis Excel</h2>
+<p>Pour traiter plusieurs lignes à la fois, choisissez « Liste depuis Excel » et collez vos données : sur chaque ligne, une date, un montant et une devise (USD, EUR, $, €), avec si vous le souhaitez une description. Appuyez ensuite sur « Convertir toute la liste ». Chaque ligne est calculée au taux officiel de sa propre date, et le tableau se termine par le total en shekels.</p>
+<h3>Exporter ou imprimer le résultat</h3>
+<p>Sous le titre du résultat, un bouton permet de télécharger le tableau pour Excel, et un autre de l’imprimer. Le fichier reprend la date, le montant, la devise, le taux officiel, l’unité, la date du taux, la valeur en shekels et les détails de chaque ligne.</p>
+<h3>Que faire si une ligne n’a pas de taux</h3>
+<p>Une ligne reste sans taux lorsque la devise n’est pas reconnue ou que la date est trop ancienne. L’outil indique alors combien de lignes sont concernées, et il suffit de les corriger puis de relancer la conversion. Si aucune devise n’est indiquée sur une ligne, c’est le dollar qui est retenu, et une note sous le tableau le signale : vérifiez donc que vos montants en euros portent bien la mention EUR ou le symbole €.</p>
+<h2>Vendredi, chabbat et fêtes : quelle date est utilisée</h2>
+<p>La Banque d’Israël publie ses taux les jours ouvrables. Si vous choisissez une date sans publication, l’outil prend le dernier taux publié avant elle et le précise à l’écran. Vous savez ainsi exactement sur quel taux repose votre calcul, ce qui est utile pour le noter à côté de la facture.</p>
+<h3>Les autres devises disponibles</h3>
+<p>En plus de l’euro, l’outil propose le dollar américain, la livre sterling, le franc suisse, le yen japonais, les dollars canadien et australien, les couronnes suédoise, norvégienne et danoise, le dinar jordanien, la livre égyptienne et d’autres devises pour lesquelles la Banque d’Israël publie un taux officiel.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quel est le taux de l’euro aujourd’hui ?</summary><p>Le dernier taux officiel de l’euro apparaît en haut de la page, avec la date à laquelle la Banque d’Israël l’a publié. Les jours sans publication (vendredi, chabbat et fêtes), c’est le dernier taux publié qui est affiché.</p></details>
+  <details><summary>Comment convertir des euros en shekels ?</summary><p>On multiplie le montant en euros par le taux officiel. Dans le convertisseur de la page, saisissez le montant et le résultat en shekels s’affiche aussitôt. Pour le sens inverse, choisissez « Du shekel vers la devise ».</p></details>
+  <details><summary>Quelle différence entre le taux officiel et celui de la banque ?</summary><p>Le taux officiel est le taux de référence de la Banque d’Israël, fixé une fois par jour. La banque et le bureau de change achètent et vendent à un taux qui inclut une marge et une commission, il est donc légèrement différent.</p></details>
+  <details><summary>Peut-on consulter le taux de l’euro à une date passée ?</summary><p>Oui. Choisissez une date dans le champ « Au taux de la date », et l’outil donne le taux officiel de ce jour-là, ou du dernier jour ouvrable qui le précède.</p></details>
+  <details><summary>D’où viennent les données ?</summary><p>De la Banque d’Israël : ce sont les taux officiels. Ils passent par un petit serveur du site qui les garde en cache, car la Banque d’Israël ne permet pas au navigateur de les lire directement.</p></details>
+  <details><summary>La consultation du taux de l’euro est-elle gratuite ?</summary><p>Oui. Le taux, le convertisseur et les écarts de change sont gratuits, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
