@@ -11,7 +11,7 @@
   var V = '/assets/vendor/';
   var NOTES = { 90: 'הכי קל. טוב לטופס באינטרנט שמגביל גודל (למשל עד 2 מגה).', 130: 'מספיק כמעט לכל מסמך: קריא, ועדיין קל.', 180: 'לאותיות קטנות ולחתימות. שוקל יותר.' };
   var st = { d: 130, q: 65, l: 0 };
-  try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) { if (NOTES[sv.d]) st.d = sv.d; if (sv.q >= 40 && sv.q <= 90) st.q = sv.q; if ([0, 1, 2, 5].indexOf(sv.l) > -1) st.l = sv.l; } } catch (e) {}
+  try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) { if (NOTES[sv.d]) st.d = sv.d; if (sv.q >= 40 && sv.q <= 90) st.q = sv.q; if ([0, 1, 2, 5, 10, 20].indexOf(sv.l) > -1) st.l = sv.l; } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   var file = null, result = null, url = null, busy = false, run = 0;
 
@@ -84,6 +84,8 @@
     if (!file || busy) return;
     busy = true; var my = ++run; result = null; $('pd-out').hidden = true;
     if (url) { URL.revokeObjectURL(url); url = null; }
+    // הקובץ כבר נכנס ביעד: לא נוגעים בו, כך שהטקסט נשאר ניתן לסימון
+    if (st.l && file.size <= st.l * 1048576 * 0.97) { asIs(); return; }
     drawUI(); bar(0); msg('טוען…');
     var src, n = 0, bytes, tryNo = 0, used = [st.d, st.q];
     var limB = st.l ? st.l * 1048576 * 0.97 : 0;
@@ -111,13 +113,13 @@
       var blob = new Blob([bytes], { type: 'application/pdf' });
       result = { blob: blob, file: new File([blob], name, { type: 'application/pdf' }), n: n };
       url = URL.createObjectURL(blob);
-      $('pd-dl').href = url; $('pd-dl').setAttribute('download', name);
+      $('pd-dl').href = url; $('pd-dl').setAttribute('download', name); $('pd-dl').textContent = 'להוריד את הקובץ הקטן';
       $('pd-share').hidden = !canShare([result.file]);
       $('pd-out').hidden = false; bar(-1);
       var a = file.size, b = blob.size;
       $('pd-size-out').innerHTML = '<s>' + mb(a) + '</s> ← ' + mb(b);
       if (limB && b > limB) msg('גם בגודל הכי קטן הקובץ יצא ' + mb(b) + '. אפשר לשלוח בשני חלקים, או לבחור מגבלה גדולה יותר.', 'pd-err');
-      else if (b < a) msg(pagesText(n) + '. חיסכון של ' + Math.round((1 - b / a) * 100) + '%.' + (limB ? ' נכנס במגבלה של ' + st.l + ' מ״ב.' + (tryNo > 1 ? ' (הכלי הוריד חדות לבד כדי להיכנס.)' : '') : (b > 2 * 1048576 && st.d !== 90 ? ' עדיין כבד לטופס? לבחור למעלה "עד 2 מ״ב".' : '')), 'pd-ok');
+      else if (b < a) msg(pagesText(n) + '. חיסכון של ' + Math.round((1 - b / a) * 100) + '%.' + (limB ? ' נכנס במגבלה של ' + st.l + ' מ״ב.' + (tryNo > 1 ? ' (הכלי הוריד חדות לבד כדי להיכנס.)' : '') : (b > 2 * 1048576 && st.d !== 90 ? ' עדיין כבד לטופס? לבחור למעלה "2 מ״ב".' : '')), 'pd-ok');
       else msg('הקובץ המקורי כבר היה קל יותר. עדיף לשלוח אותו כמו שהוא.', 'pd-err');
       if (window.toolUsed) window.toolUsed('machshev_pdf', { how: 'shrink', pages: n, d: used[0], q: used[1], l: st.l, tries: tryNo, pct: Math.round((1 - b / a) * 100) });
     }).catch(function (e) {
@@ -129,6 +131,18 @@
       else if (/Invalid|PDF/i.test(t)) msg('זה לא נראה כמו קובץ PDF תקין. לנסות לבחור אותו שוב.', 'pd-err');
       else msg('משהו נתקע באמצע (אולי הקובץ גדול מדי לטלפון). לנסות "קטן", או במחשב.', 'pd-err');
     }).then(function () { if (my === run) { busy = false; drawUI(); } });
+  }
+  function asIs() {
+    busy = false; bar(-1);
+    result = { blob: file, file: file, n: 0 };
+    url = URL.createObjectURL(file);
+    $('pd-dl').href = url; $('pd-dl').setAttribute('download', file.name); $('pd-dl').textContent = 'להוריד את הקובץ';
+    $('pd-share').hidden = !canShare([file]);
+    $('pd-out').hidden = false;
+    $('pd-size-out').textContent = mb(file.size);
+    msg('הקובץ כבר נכנס במגבלה של ' + st.l + ' מ״ב, ולכן לא נגענו בו: הטקסט והאיכות נשארו כמו שהם.', 'pd-ok');
+    drawUI();
+    if (window.toolUsed) window.toolUsed('machshev_pdf', { how: 'fits', l: st.l });
   }
   function canShare(fl) { try { return !!(navigator.canShare && navigator.canShare({ files: fl })); } catch (e) { return false; } }
 
