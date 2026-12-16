@@ -11,8 +11,8 @@ function norm(s){return String(s).replace(/[\u0591-\u05C7\u064B-\u0652\u05f3\u20
 function items(){
   var t=norm(q.value.trim()),out=[];
   D.forEach(function(c){
+    // יש טקסט בחיפוש: מחפשים בכל הנושאים; בלי טקסט: לפי הנושא שנבחר
     if(!t&&c.id!==cur&&cur!=='all')return;
-    if(t&&cur!=='all'&&c.id!==cur)return;
     c.i.forEach(function(p){
       if(t&&norm(p.join(' ')).indexOf(t)<0)return;
       out.push(p);
@@ -27,12 +27,12 @@ function render(){
   cnt.textContent=n?(n+' ביטויים ומילים'):'';
   more.hidden=n<=shown;
   var b=chips.querySelectorAll('button');
-  for(var i=0;i<b.length;i++){var on=b[i].getAttribute('data-c')===cur;b[i].setAttribute('aria-pressed',on?'true':'false')}
+  for(var i=0;i<b.length;i++){var on=b[i].getAttribute('data-c')===(q.value.trim()?'all':cur);b[i].setAttribute('aria-pressed',on?'true':'false')}
 }
 var h='<button type="button" data-c="all" aria-pressed="false">הכול</button>';
 D.forEach(function(c){h+='<button type="button" data-c="'+c.id+'" aria-pressed="false">'+esc(c.n)+'</button>'});
 chips.innerHTML=h;
-chips.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');shown=LIM;render();use('topic')});
+chips.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;cur=b.getAttribute('data-c');q.value='';shown=LIM;render();use('topic')});
 var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){shown=LIM;render();use('search')},150)});
 more.addEventListener('click',function(){shown+=LIM;render()});
 var voice=null,vs=window.speechSynthesis;
