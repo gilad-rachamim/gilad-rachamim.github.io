@@ -1,6 +1,8 @@
 /* מחולל מבוכים להדפסה: מבוך חדש בכל לחיצה, עם פתרון */
 (function () {
   var box = document.getElementById('mv-svg'); if (!box) return;
+  var LG = (document.documentElement.lang || 'he').slice(0, 2);
+  function T(d) { return d[LG] !== undefined ? d[LG] : d.he; }
   var LV = { kal: [8, 10], benoni: [14, 18], kashe: [22, 28], meatger: [30, 38] }, lv = 'benoni', showSol = false, M = null;
   function gen(w, h) {
     var n = w * h, vis = new Uint8Array(n), walls = [], i;
@@ -33,7 +35,7 @@
     }
     var sol = '';
     if (showSol) { sol = '<polyline fill="none" stroke="#d33" stroke-width="' + (s * .22) + '" stroke-linecap="round" stroke-linejoin="round" points="' + (pad + s / 2) + ',' + (pad - 8) + ' ' + M.path.map(function (i) { return (pad + (i % w) * s + s / 2) + ',' + (pad + Math.floor(i / w) * s + s / 2); }).join(' ') + ' ' + (pad + (w - .5) * s) + ',' + (pad + h * s + 8) + '"/>'; }
-    box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="מבוך להדפסה">' + sol +
+    box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + T({ he: 'מבוך להדפסה', fr: 'Labyrinthe à imprimer' }) + '">' + sol +
       '<path d="' + d + '" fill="none" stroke="#000" stroke-width="' + (s > 18 ? 2.2 : 2) + '" stroke-linecap="square"/>' +
       '<text x="' + (pad + s / 2) + '" y="' + (pad - 9) + '" text-anchor="middle" font-size="13" font-weight="700">▼</text>' +
       '<text x="' + (pad + (w - .5) * s) + '" y="' + (pad + h * s + 19) + '" text-anchor="middle" font-size="13" font-weight="700">▼</text></svg>';
@@ -43,7 +45,7 @@
     b.addEventListener('click', function () { lv = b.dataset.v; [].forEach.call(document.querySelectorAll('#mv-lv button'), function (o) { o.setAttribute('aria-pressed', o === b); }); fresh(); });
   });
   document.getElementById('mv-new').addEventListener('click', fresh);
-  document.getElementById('mv-sol').addEventListener('click', function () { showSol = !showSol; this.textContent = showSol ? 'להסתיר את הפתרון' : 'להראות את הפתרון'; draw(); });
+  document.getElementById('mv-sol').addEventListener('click', function () { showSol = !showSol; this.textContent = showSol ? T({ he: 'להסתיר את הפתרון', fr: 'Masquer la solution' }) : T({ he: 'להראות את הפתרון', fr: 'Afficher la solution' }); draw(); });
   document.getElementById('mv-print').addEventListener('click', function () { window.print(); });
   fresh();
 })();

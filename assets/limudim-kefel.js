@@ -5,6 +5,8 @@
   'use strict';
   var root = document.getElementById('kefel');
   if (!root) return;
+  var LG = (document.documentElement.lang || 'he').slice(0, 2);
+  function T(d) { return d[LG] !== undefined ? d[LG] : d.he; }
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'kefel';
   var st = { n: 10, best: 0, miss: {} };
@@ -20,7 +22,7 @@
     h += '</tr></thead><tbody>';
     for (var r = 1; r <= n; r++) {
       h += '<tr><th scope="row" data-r="' + r + '">' + r + '</th>';
-      for (c = 1; c <= n; c++) h += '<td data-r="' + r + '" data-c="' + c + '" tabindex="0" aria-label="' + r + ' כפול ' + c + ' שווה ' + (r * c) + '">' + (r * c) + '</td>';
+      for (c = 1; c <= n; c++) h += '<td data-r="' + r + '" data-c="' + c + '" tabindex="0" aria-label="' + r + T({ he: ' כפול ', fr: ' fois ' }) + c + T({ he: ' שווה ', fr: ' égale ' }) + (r * c) + '">' + (r * c) + '</td>';
       h += '</tr>';
     }
     $('kf-tbl').innerHTML = h + '</tbody>';
@@ -33,7 +35,7 @@
       e.classList.toggle('kf-line', !!r && ((er === r && (!ec || ec <= c)) || (ec === c && (!er || er <= r))));
       e.classList.toggle('kf-hit', !!r && er === r && ec === c);
     }
-    $('kf-say').textContent = r ? r + ' × ' + c + ' = ' + (r * c) : 'נוגעים במשבצת, ורואים מאיפה מגיע המספר.';
+    $('kf-say').textContent = r ? r + ' × ' + c + ' = ' + (r * c) : T({ he: 'נוגעים במשבצת, ורואים מאיפה מגיע המספר.', fr: 'Touchez une case pour voir d\'où vient le nombre.' });
   }
   $('kf-tbl').addEventListener('click', function (ev) {
     var t = ev.target.closest('td'); if (!t) return;
@@ -65,7 +67,7 @@
   function ask() {
     q = pick(); asked++;
     $('kf-q').textContent = q[0] + ' × ' + q[1] + ' = ?';
-    $('kf-prog').textContent = 'שאלה ' + asked + ' מתוך ' + LEN + ' · ' + score + ' נכונות';
+    $('kf-prog').textContent = T({ he: 'שאלה ', fr: 'Question ' }) + asked + T({ he: ' מתוך ', fr: ' sur ' }) + LEN + ' · ' + score + T({ he: ' נכונות', fr: ' bonnes réponses' });
     var a = $('kf-a'); a.value = ''; a.focus();
     $('kf-fb').textContent = ''; $('kf-fb').className = 'kf-fb';
   }
@@ -79,17 +81,17 @@
     if (!q) return;
     var v = parseInt($('kf-a').value, 10), right = q[0] * q[1], k = q[0] + 'x' + q[1], fb = $('kf-fb');
     if (isNaN(v)) return;
-    if (v === right) { score++; fb.textContent = 'נכון! ' + q[0] + ' × ' + q[1] + ' = ' + right; fb.className = 'kf-fb ok'; if (st.miss[k]) st.miss[k]--; }
-    else { fb.textContent = 'כמעט. ' + q[0] + ' × ' + q[1] + ' = ' + right; fb.className = 'kf-fb no'; st.miss[k] = (st.miss[k] || 0) + 2; wrong.push(q[0] + ' × ' + q[1] + ' = ' + right); }
+    if (v === right) { score++; fb.textContent = T({ he: 'נכון! ', fr: 'Bravo ! ' }) + q[0] + ' × ' + q[1] + ' = ' + right; fb.className = 'kf-fb ok'; if (st.miss[k]) st.miss[k]--; }
+    else { fb.textContent = T({ he: 'כמעט. ', fr: 'Presque. ' }) + q[0] + ' × ' + q[1] + ' = ' + right; fb.className = 'kf-fb no'; st.miss[k] = (st.miss[k] || 0) + 2; wrong.push(q[0] + ' × ' + q[1] + ' = ' + right); }
     save(); q = null;
     setTimeout(function () { asked >= LEN ? end() : ask(); }, v === right ? 700 : 1600);
   }
   function end() {
     var sec = Math.round((Date.now() - t0) / 1000);
     if (score > st.best) { st.best = score; save(); }
-    $('kf-quiz').hidden = true; $('kf-end').hidden = false; $('kf-start').hidden = false; $('kf-start').textContent = 'עוד סבב';
-    $('kf-sum').innerHTML = '<b>' + score + ' מתוך ' + LEN + '</b> · ' + sec + ' שניות' + (score === LEN ? ' · מושלם! ⭐' : '') +
-      '<br>השיא שלך: ' + st.best + (wrong.length ? '<br>לחזור על: ' + wrong.map(function (w) { return '<span class="kf-w">' + w + '</span>'; }).join(' ') : '');
+    $('kf-quiz').hidden = true; $('kf-end').hidden = false; $('kf-start').hidden = false; $('kf-start').textContent = T({ he: 'עוד סבב', fr: 'Encore un tour' });
+    $('kf-sum').innerHTML = '<b>' + score + T({ he: ' מתוך ', fr: ' sur ' }) + LEN + '</b> · ' + sec + T({ he: ' שניות', fr: ' secondes' }) + (score === LEN ? T({ he: ' · מושלם! ⭐', fr: ' · Parfait ! ⭐' }) : '') +
+      T({ he: '<br>השיא שלך: ', fr: '<br>Votre record : ' }) + st.best + (wrong.length ? T({ he: '<br>לחזור על: ', fr: '<br>À revoir : ' }) + wrong.map(function (w) { return '<span class="kf-w">' + w + '</span>'; }).join(' ') : '');
     used('quiz_end');
   }
   $('kf-start').addEventListener('click', start);
