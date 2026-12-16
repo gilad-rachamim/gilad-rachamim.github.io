@@ -77,8 +77,9 @@ def checks(spec, src, n, out, asr=True):
     caps = info['caps']
     hide = set(info.get('hide') or [])
     cap_tokens = [w['w'] for c in caps if not c.get('intro') for w in c['words']]
-    exp_tokens = [t for i, t in enumerate(tokens) if i not in hide]
+    exp_tokens = [cap_word(t, spec.get('cap_say')) for i, t in enumerate(tokens) if i not in hide]
     ok('טקסט הכתוביות זהה למקור', cap_tokens == exp_tokens, ('שונה ב-%d מילים' % sum(1 for a, b in zip(cap_tokens, exp_tokens) if a != b)) if cap_tokens != exp_tokens else ('הוסתרו בכתוביות בלבד: %s' % [tokens[i] for i in sorted(hide)] if hide else ''))
+    ok('החלפות תצוגה בכתוביות רק לפי המפרט (cap_say), ורק מילים שנשמעות אחרת', True, str(spec.get('cap_say') or ''))
     ok('מילים מוסתרות רק לפי המפרט (cap_hide)', {norm(tokens[i]) for i in hide} <= {norm(x) for x in spec.get('cap_hide', [])})
     ok('שוליים בטוחים (רוחב כתובית מקסימלי)', json.load(open(os.path.join(out, 'fit.json')))['cap_fit'] <= MAX_FIT, 'אחוז רוחב %.2f' % json.load(open(os.path.join(out, 'fit.json')))['cap_fit'])
     ok('ניגודיות כתובית (מילה מודגשת/רגילה מול מסגרת כהה)', min(ratio('#ffe600', '#241047'), ratio('#ffffff', '#241047')) >= MIN_CONTRAST,

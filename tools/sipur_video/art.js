@@ -25,12 +25,12 @@
     ima:     { h: 0.97, robe: true, top: '#8e4a7d', skin: '#f4c8a4', hair: '#6b3f26', hat: 'mitpachat', cloth: '#1f9e8f', lashes: true },
     yoav:    { h: 0.66, robe: false, top: '#f4f1e8', pants: '#3d5a80', skin: SKIN, hair: '#7a4a28', hat: 'kippa', kippa: '#2d6a4f', tzitzit: true, pajama: '#6aa9d8', kid: true },
     shira:   { h: 0.60, robe: true, top: '#e8697d', skin: '#f6c9a2', hair: '#8a4b22', hat: 'pony', bow: '#ffd166', lashes: true, kid: true, pajama: '#b48ade' },
-    yaakov:  { h: 1.00, robe: true, top: '#7d5a9e', sash: '#e0b050', skin: '#e9b48a', hair: '#e9e6df', beard: 'long', hat: 'keffiyeh', cloth: '#f4ead3', band: '#8a5a2b' },
-    yosef:   { h: 1.02, robe: true, top: '#fbf6e9', sash: '#d9a21b', skin: '#e8b185', hair: '#3b2314', beard: 'trim', hat: 'nemes', cloth: '#2c6fbb', band: '#f1c232', collarGold: true, cape: '#b8323a' },
-    yehuda:  { h: 1.04, robe: true, top: '#a2543a', sash: '#3d5a80', skin: '#dfa578', hair: '#2f1c10', beard: 'short', hat: 'keffiyeh', cloth: '#d8c49a', band: '#6b2d1a' },
-    ach:     { h: 0.98, robe: true, top: '#5f8a52', sash: '#c9893a', skin: '#e6ad80', hair: '#4a2c18', beard: 'short', hat: 'keffiyeh', cloth: '#e9dcc0', band: '#40513b' },
-    ach2:    { h: 1.02, robe: true, top: '#3f6c8f', sash: '#d8a13a', skin: '#dfa578', hair: '#d9d4cc', beard: 'long', hat: 'keffiyeh', cloth: '#f1e6cc', band: '#7a3d22' },
-    ach3:    { h: 0.86, robe: true, top: '#c78a2e', sash: '#4f6d3a', skin: '#e9b48a', hair: '#6b3f26', hat: 'keffiyeh', cloth: '#b9d3c8', band: '#2d5a4a' },
+    yaakov:  { h: 1.00, robe: true, top: '#7d5a9e', sash: '#e0b050', skin: '#e9b48a', hair: '#e9e6df', beard: 'long', hat: 'keffiyeh', cloth: '#f4ead3', band: '#8a5a2b', tzit: true },
+    yosef:   { h: 1.02, robe: true, top: '#fbf6e9', sash: '#d9a21b', skin: '#e8b185', hair: '#3b2314', beard: 'trim', hat: 'nemes', cloth: '#2c6fbb', band: '#f1c232', collarGold: true, cape: '#b8323a', tzit: true },
+    yehuda:  { h: 1.04, robe: true, top: '#a2543a', sash: '#3d5a80', skin: '#dfa578', hair: '#2f1c10', beard: 'short', hat: 'keffiyeh', cloth: '#d8c49a', band: '#6b2d1a', tzit: true },
+    ach:     { h: 0.98, robe: true, top: '#5f8a52', sash: '#c9893a', skin: '#e6ad80', hair: '#4a2c18', beard: 'short', hat: 'keffiyeh', cloth: '#e9dcc0', band: '#40513b', tzit: true },
+    ach2:    { h: 1.02, robe: true, top: '#3f6c8f', sash: '#d8a13a', skin: '#dfa578', hair: '#d9d4cc', beard: 'long', hat: 'keffiyeh', cloth: '#f1e6cc', band: '#7a3d22', tzit: true },
+    ach3:    { h: 0.86, robe: true, top: '#c78a2e', sash: '#4f6d3a', skin: '#e9b48a', hair: '#6b3f26', hat: 'keffiyeh', cloth: '#b9d3c8', band: '#2d5a4a', tzit: true },
     eved:    { h: 0.96, robe: true, top: '#e9dfc4', sash: '#2a9d8f', skin: '#c98e62', hair: '#1f140c', hat: 'egypt' },
     memune:  { h: 0.96, robe: true, top: '#e9dfc4', sash: '#2a9d8f', skin: '#c98e62', hair: '#1f140c', hat: 'keffiyeh', cloth: '#f7f4ea', band: '#2a9d8f' },
     paro:    { h: 1.04, robe: true, top: '#f7f0da', sash: '#1d6fa5', skin: '#cf9668', hair: '#1f140c', beard: 'paro', hat: 'crown', collarGold: true, cape: '#6d3aa0' },
@@ -43,12 +43,12 @@
     shomer:  { h: 1.06, robe: true, top: '#e9dfc4', sash: '#a4303a', skin: '#c98e62', hair: '#1f140c', hat: 'egypt' },
     yoetz:   { h: 0.98, robe: true, top: '#6b4f9e', sash: '#f1c232', skin: '#cf9668', hair: '#1f140c', beard: 'trim', hat: 'nemes', cloth: '#efe6cc', band: '#2c6fbb', collarGold: true },
     batpharo: { h: 0.97, robe: true, top: '#f2e7c9', sash: '#1d6fa5', skin: '#d9a070', hair: '#1f140c', hat: 'nemes', cloth: '#f7f0da', band: '#1d6fa5', collarGold: true, lashes: true },
-    moshe:   { h: 1.02, robe: true, top: '#b88a4a', sash: '#5a3a1c', skin: '#e0a679', hair: '#3b2314', beard: 'short', hat: 'keffiyeh', cloth: '#efe3c4', band: '#6b4a2a' },
+    moshe:   { h: 1.02, robe: true, top: '#b88a4a', sash: '#5a3a1c', skin: '#e0a679', hair: '#3b2314', beard: 'short', hat: 'keffiyeh', cloth: '#efe3c4', band: '#6b4a2a', tzit: true },
     moshek:  { h: 0.64, robe: true, top: '#e9d8a8', sash: '#a2543a', skin: '#e0a679', hair: '#3b2314', hat: 'none', kid: true },
-    aharon:  { h: 1.04, robe: true, top: '#fbf6e9', sash: '#2c6fbb', skin: '#e3ac80', hair: '#cfc9bd', beard: 'long', hat: 'keffiyeh', cloth: '#ffffff', band: '#c9a24a', collarGold: true },
-    yitro:   { h: 1.0, robe: true, top: '#8a6a4a', sash: '#c9893a', skin: '#d9a070', hair: '#ddd8cd', beard: 'long', hat: 'keffiyeh', cloth: '#d9c49a', band: '#7a3d22' },
+    aharon:  { h: 1.04, robe: true, top: '#fbf6e9', sash: '#2c6fbb', skin: '#e3ac80', hair: '#cfc9bd', beard: 'long', hat: 'keffiyeh', cloth: '#ffffff', band: '#c9a24a', collarGold: true, tzit: true },
+    yitro:   { h: 1.0, robe: true, top: '#8a6a4a', sash: '#c9893a', skin: '#d9a070', hair: '#ddd8cd', beard: 'long', hat: 'keffiyeh', cloth: '#d9c49a', band: '#7a3d22', tzit: true },
     achot:   { h: 0.78, robe: true, top: '#d86a8a', sash: '#f1c232', skin: '#e3ac80', hair: '#3b2314', hat: 'mitpachat', cloth: '#7ec8a8', lashes: true },
-    child:   { h: 0.58, robe: true, top: '#e9a23b', sash: '#a2543a', skin: '#e8b185', hair: '#4a2c18', hat: 'none', kid: true }
+    child:   { h: 0.58, robe: true, top: '#e9a23b', sash: '#a2543a', skin: '#e8b185', hair: '#4a2c18', hat: 'kippa', kippa: '#2d6a4f', kid: true, tzit: true }
   };
 
   /* st: {mouth:0..3, blink:0..1, tilt, bob, emotion, pose, look, t, face(1/-1), pj} */
@@ -245,6 +245,7 @@
       if (k.sash) { P(c, 'M-86 -172 Q0 -152 86 -172 L89 -142 Q0 -120 -89 -142 Z', k.sash); P(c, 'M-34 -142 L-48 -70 L-20 -72 L-14 -138 Z', shade(k.sash, -0.12)); }
       line(c, [-50, -40, -56, -100, -48, -128], shade(col, -0.18), 5);
       ell(c, -44, -10, 32, 14, '#6b4226'); ell(c, 44, -10, 32, 14, '#6b4226');
+      if (k.tzit) { [-1, 1].forEach((sd, i) => { const x = sd * 112, sw = Math.sin(st.t * 2 + i) * 3; for (let q = 0; q < 3; q++) line(c, [x + sd * q * 5, -34, x + sd * q * 5 + sw, -14, x + sd * (q * 5 + 3) + sw * 1.4, 8], '#fffdf6', 4); ell(c, x, -36, 6, 6, '#2a6fbb'); }); }
     } else {
       const pc = st.pj && k.pajama ? shade(k.pajama, -0.1) : k.pants;
       rr(c, -66, -138, 54, 132, 22, pc); rr(c, 12, -138, 54, 132, 22, pc);

@@ -168,7 +168,7 @@
     const V = D.vertical, base = (V ? 1.3 : 1) * W / (V ? 1080 : 1920), vx = V ? 0.55 : 1;
     const m = sh.cam || [0, 1.05, 0, 1.15], e = ease(clamp(k, 0, 1));
     const camx = (m[0] + (m[2] - m[0]) * e) * vx, zr = m[1] + (m[3] - m[1]) * e;
-    const fy = (V ? 1330 : 880) * H / (V ? 1920 : 1080) + (zr - 1) * 190 * base + (sh.dy || 0) * (V ? 0 : 1) * W / 1920;
+    const fy = (V ? 1330 : 840) * H / (V ? 1920 : 1080) + (zr - 1) * (V ? 190 : 120) * base + (sh.dy || 0) * (V ? 0 : 1) * W / 1920;
     const bg = A.BG[sh.bg || 'shulchan'];
     const layer = (par, zk, fn) => {
       const z = (1 + (zr - 1) * zk) * base, lx = camx * par;
@@ -195,7 +195,7 @@
   }
   function caption(c, W, H, t) {
     const cap = D.caps.find(q => t >= q.t0 && t < q.t1); if (!cap) return;
-    let px = D.vertical ? 98 : 100; const y = D.vertical ? 1540 : 985;
+    let px = D.vertical ? 98 : 92; const y = D.vertical ? 1540 : 1005;
     c.save(); c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
     const meas = () => { c.font = FONT(px); const sp = px * 0.3, ws = cap.words.map(w => c.measureText(w.w).width); return { sp, ws, tot: ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1) }; };
     let m = meas(); while (m.tot > W * 0.9 && px > 40) { px -= 4; m = meas(); }
@@ -204,7 +204,7 @@
     c.translate(W / 2, y); c.scale(pop, pop); c.translate(-W / 2, -y);
     cap.words.forEach((w, i) => {
       const on = t >= w.t0 && (t < w.t1 || i === cap.words.length - 1);
-      if (on) { c.fillStyle = '#ff2e74'; c.beginPath(); c.roundRect(x - m.ws[i] - 14, y - px * 0.66, m.ws[i] + 28, px * 1.32, 24); c.fill(); }
+      if (on) { c.fillStyle = '#6a1bd0'; c.beginPath(); c.roundRect(x - m.ws[i] - 14, y - px * 0.66, m.ws[i] + 28, px * 1.32, 24); c.fill(); }
       stroked(c, w.w, x, y, on ? '#ffe600' : '#ffffff', px * 0.2);
       x -= m.ws[i] + m.sp;
     });
@@ -237,10 +237,10 @@
     const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#ffd400'); g.addColorStop(0.5, '#ff8a1f'); g.addColorStop(1, '#ff2e74'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     burst(c, W, H, t, W / 2, H * 0.62, 'rgba(255,255,255,.17)');
     const r = A.rnd(9); for (let i = 0; i < 40; i++) { c.save(); c.globalAlpha = 0.35 + 0.35 * Math.sin(t * 3 + i); A.star5(c, r() * W, r() * H, 8 + r() * 16, '#ffffff'); c.restore(); }
-    scene(c, W, H, Object.assign({}, o.shot, { nobg: true, dy: 190, cam: [0, 0.95, 0, 1.02] }), t / o.t1, t, 0);
+    scene(c, W, H, Object.assign({}, o.shot, { nobg: true, dy: 70, cam: [0, 0.95, 0, 1.02] }), t / o.t1, t, 0);
     const pop = 1 + 0.1 * (1 - ease(clamp(t / 0.35, 0, 1)));
-    if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 195, V ? 130 : 150, W * 0.94, '#ffffff', '#5b1fb0');
-    const qy = V ? 560 : 370;
+    if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 215, V ? 130 : 150, W * 0.94, '#ffffff', '#5b1fb0');
+    const qy = V ? 560 : 410;
     c.save(); c.translate(W / 2, qy); c.scale(pop, pop);
     line1(c, o.q, 0, 0, V ? 150 : 180, W * 0.94, '#ffe600', '#5b1fb0'); c.restore();
   }
@@ -248,16 +248,16 @@
     const o = D.end, V = D.vertical, u = t - o.t0;
     const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#5b1fb0'); g.addColorStop(0.55, '#d6246e'); g.addColorStop(1, '#ff8a1f'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     const r = A.rnd(4); for (let i = 0; i < 70; i++) { c.save(); c.globalAlpha = 0.25 + 0.2 * Math.sin(t * 2 + i); A.star5(c, r() * W, r() * H, 8 + r() * 18, '#fff3a8'); c.restore(); }
-    if (o.more) {  /* כרטיס סיום מלא: עוד סיפור לשבת + שאלה לשולחן + תזמורת מחר + שורה להורים + כתובת, הכול על המסך */
-      const Y = V ? [330, 560, 700, 980, 1180, 1340, 1560] : [120, 250, 360, 540, 660, 800, 940];
-      line1(c, o.more, W / 2, Y[0], V ? 130 : 120, W * 0.92, '#ffe600', '#241047');
-      if (o.table) { line1(c, 'שאלה לשולחן השבת:', W / 2, Y[1], V ? 70 : 56, W * 0.92, '#ffffff', '#241047'); block(c, o.table, W / 2, Y[2] + (V ? 60 : 0), V ? 96 : 84, W * 0.9, '#ffffff', '#241047'); }
-      line1(c, o.q, W / 2, Y[3], V ? 90 : 80, W * 0.92, '#ffffff', '#241047');
-      if (u >= (o.sub_at || 0)) line1(c, o.sub, W / 2, Y[4], V ? 120 : 96, W * 0.92, '#ffe600', '#241047');
-      line1(c, o.parents, W / 2, Y[5], V ? 64 : 58, W * 0.92, '#ffffff', '#241047');
-      const url = o.url || 'hakelim.com', ph = V ? 110 : 100; c.font = FONT(58, 800); const pw = Math.max(660, c.measureText(url).width + 120);
-      c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(W / 2 - pw / 2, Y[6] - ph / 2 + (V ? 0 : 0), pw, ph, ph / 2); c.fill();
-      c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(58, 800); c.fillStyle = '#3a1768'; c.fillText(url, W / 2, Y[6] + 4); c.restore();
+    if (o.more) {  /* כרטיס סיום מלא, כל שורה גדולה (מעל 6% מגובה הפריים) ושוליים של לפחות 6% */
+      const Y = V ? [330, 560, 760, 1050, 1250, 1450, 1650] : [95, 230, 440, 640, 700, 775, 925];
+      const mw = W * 0.8;
+      line1(c, o.more, W / 2, Y[0], V ? 130 : 130, mw, '#ffe600', '#241047');
+      if (o.table) { line1(c, 'שאלה לשולחן השבת:', W / 2, Y[1], V ? 84 : 100, mw, '#ffffff', '#241047'); block(c, o.table, W / 2, Y[2], V ? 100 : 104, mw, '#ffe600', '#241047'); }
+      if (u >= (o.sub_at || 0)) line1(c, o.next || o.sub, W / 2, Y[3], V ? 90 : 100, mw, '#ffffff', '#241047');
+      line1(c, o.parents, W / 2, Y[5], V ? 76 : 96, mw, '#ffffff', '#241047');
+      const url = o.url || 'hakelim.com', ph = V ? 130 : 130; c.font = FONT(76, 800); const pw = Math.max(760, c.measureText(url).width + 120);
+      c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(W / 2 - pw / 2, Y[6] - ph / 2, pw, ph, ph / 2); c.fill();
+      c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(76, 800); c.fillStyle = '#3a1768'; c.fillText(url, W / 2, Y[6] + 4); c.restore();
       return;
     }
     if (o.more_at != null && u >= o.more_at) {
@@ -275,9 +275,9 @@
 
   /* כתובת צרובה: הסרטון מסתובב בווטסאפ בלי הדף, וכך חוזרים אלינו */
   function mark(c, W) {
-    const V = D.vertical, px = V ? 56 : 68;
+    const V = D.vertical, px = V ? 56 : 84;
     c.save(); c.direction = 'ltr'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = FONT(px, 800);
-    const w = c.measureText(D.mark).width, x = 28, y = V ? 96 : 52;
+    const w = c.measureText(D.mark).width, x = 28, y = V ? 96 : 64;
     c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(x, y - px * 0.8, w + 40, px * 1.6, px * 0.8); c.fill();
     c.fillStyle = '#3a1768'; c.fillText(D.mark, x + 20, y + 2); c.restore();
   }
@@ -291,7 +291,7 @@
     else if (key === 'end') endCard(c, W, H, t);
     else {
       const s = D.shots[key]; scene(c, W, H, s, (t - s.t0) / (s.t1 - s.t0), t, mouth);
-      if (s.banner) { const V = D.vertical; band(c, W, V ? 90 : 60, V ? 300 : 190, 0.88); block(c, s.banner, W / 2, V ? 240 : 150, V ? 100 : 84, W * 0.9, '#ffffff', '#d6246e'); }
+      if (s.banner) { const V = D.vertical; band(c, W, V ? 90 : 60, V ? 300 : 190, 0.88); block(c, s.banner, W / 2, V ? 240 : 150, V ? 110 : 108, W * 0.9, '#ffffff', '#d6246e'); }
     }
   }
 
@@ -301,7 +301,7 @@
     const t0 = key === 'open' ? 0 : key === 'end' ? D.end.t0 : D.shots[key].t0;
     cx.clearRect(0, 0, W, H);
     paint(cx, W, H, key, t, mouth);
-    if (t0 > 0 && t - t0 < 0.3) {
+    if (t0 > 0 && t - t0 < 0.3 && key !== 'end') {
       const pk = frameAt(cx, W, H, t0 - 0.001);
       ox.clearRect(0, 0, W, H); paint(ox, W, H, pk, t0 - 0.001, 0);
       cx.save(); cx.globalAlpha = 1 - ease((t - t0) / 0.3); cx.drawImage(off, 0, 0); cx.restore();
@@ -314,7 +314,7 @@
   window.capFits = () => {
     const W = cv.width, c = cx; let worst = 0;
     c.save(); c.direction = 'rtl';
-    D.caps.forEach(cap => { let px = D.vertical ? 98 : 100; const meas = () => { c.font = FONT(px); return cap.words.reduce((a, w) => a + c.measureText(w.w).width, 0) + px * 0.3 * (cap.words.length - 1); };
+    D.caps.forEach(cap => { let px = D.vertical ? 98 : 92; const meas = () => { c.font = FONT(px); return cap.words.reduce((a, w) => a + c.measureText(w.w).width, 0) + px * 0.3 * (cap.words.length - 1); };
       let m = meas(); while (m > W * 0.9 && px > 40) { px -= 4; m = meas(); } worst = Math.max(worst, (m + 28) / W); });
     c.restore(); return worst;
   };

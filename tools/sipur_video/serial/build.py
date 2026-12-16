@@ -98,7 +98,9 @@ def build(spec, src, n, vertical=False):
             fonts[fam] = base64.b64encode(f.read()).decode()
     co = spec['cold_open']
     nxt = spec['next']
-    caps = caption_groups(tokens, words, pre, hide)
+    say = spec.get('cap_say', {})
+    disp = [cap_word(t, say) for t in tokens]
+    caps = caption_groups(disp, words, pre, hide)
     srt = []
     if intro:  # כתובית אחת לקליפ, זהה מילה במילה לטקסט שנאמר; על המסך – קבוצות של עד 4 מילים
         itoks = intro['text'].split()
@@ -108,9 +110,15 @@ def build(spec, src, n, vertical=False):
         caps = ig + caps
         srt.append([INTRO_LEAD, INTRO_LEAD + intro['dur'], intro['text']])
     srt += [[c['t0'], c['t1'], ' '.join(w['w'] for w in c['words'])] for c in caps if not c.get('intro')]
+    for a_, b_ in zip(caps, caps[1:]):  # פער קצר בין כתוביות (עד 0.8 ש') ממולא, כדי שלא ייראה מסך בלי כתובית בזמן קריינות
+        if 0 < b_['t0'] - a_['t1'] <= 0.8:
+            a_['t1'] = b_['t0'] - 0.02
+    for a_, b_ in zip(srt, srt[1:]):
+        if 0 < b_[0] - a_[1] <= 0.8:
+            a_[1] = b_[0]
     srt = srt_times(srt)
     data = {'vertical': vertical, 'fps': FPS, 'frames': n_f, 'shots': seg, 'caps': caps, 'wows': wows, 'env': env, 'fonts': fonts, 'mark': 'hakelim.com',
             'open': {'t1': pre, 'q': co['q'], 'tag': co.get('tag'), 'shot': co['shot']},
             'end': {'t0': end0, 'q': nxt['q'], 'sub': nxt['sub'], 'sub_at': 1.0, 'url': 'hakelim.com/kodesh/sipurim/shavua',
-                    'more': 'עוד סיפור לשבת', 'table': spec.get('table_question'), 'parents': 'להורים: שאלה לשולחן השבת והמקורות באתר'}}
+                    'more': 'עוד סיפור לשבת', 'table': spec.get('table_question'), 'next': '%s: %s' % (nxt['q'].split(':')[0], nxt['sub']), 'parents': 'להורים: המקורות באתר'}}
     return data, track, dict(pre=pre, srt=srt, intro=intro['text'] if intro else None, hide=sorted(hide), dur=dur, end0=end0, total=total, tokens=tokens, words=words, starts=[(i, a) for i, a, _ in starts])

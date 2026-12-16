@@ -54,3 +54,11 @@ def srt_times(cues, gap=0.05):
             b = round(a + 0.1, 2)
         out.append([a, b, t])
     return out
+
+
+def cap_word(t, say):
+    """החלפת תצוגה בלבד של מילה בכתוביות (לפי מה שנשמע בפועל); הטקסט המסופר לא משתנה. say: {מקור: תצוגה}"""
+    for a, b in (say or {}).items():
+        if norm(t) == norm(a):
+            return t.replace(a, b)
+    return t
