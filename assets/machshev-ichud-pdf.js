@@ -4,6 +4,8 @@
 // מדידה: window.toolUsed – add / merge / download / share, פעם אחת לכל פעולה בביקור.
 (function () {
   'use strict';
+  var LG = (document.documentElement.lang || 'he').slice(0, 2);
+  function T(d) { return d[LG] !== undefined ? d[LG] : d.he; }
   var $ = function (id) { return document.getElementById(id); };
   if (!$('ip-file')) return;
   var LIB = '/assets/vendor/pdf-lib/pdf-lib.min.js';
@@ -11,7 +13,7 @@
   var A4 = [595.28, 841.89], M = 18;
   var items = [], url = null, blob = null, busy = false, done = {};
   function used(a) { if (done[a]) return; done[a] = 1; if (window.toolUsed) window.toolUsed(document.body.getAttribute('data-tool') || 'machshev_ichud_pdf', { action: a }); }
-  function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' מ״ב' : Math.max(1, Math.round(b / 1024)) + ' ק״ב'; }
+  function mb(b) { return b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', LG === 'fr' ? ',' : '.') + T({ he: ' מ״ב', fr: "\u00a0Mo" }) : Math.max(1, Math.round(b / 1024)) + T({ he: ' ק״ב', fr: "\u00a0Ko" }); }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function msg(t, cls) { var m = $('ip-msg'); m.textContent = t; m.className = cls || ''; }
   function lib() {
@@ -28,20 +30,20 @@
     var ul = $('ip-list');
     ul.innerHTML = items.map(function (it, i) {
       return '<li><span class="ip-n">' + (i + 1) + '</span><span class="ip-name">' + (it.img ? '🖼️ ' : '📄 ') + esc(it.f.name) +
-        '<small>' + mb(it.f.size) + (it.pages ? ' · ' + it.pages + ' עמודים' : '') + '</small></span>' +
-        '<button type="button" data-up="' + i + '" aria-label="להזיז למעלה"' + (i ? '' : ' disabled') + '>▲</button>' +
-        '<button type="button" data-dn="' + i + '" aria-label="להזיז למטה"' + (i < items.length - 1 ? '' : ' disabled') + '>▼</button>' +
-        '<button type="button" data-rm="' + i + '" aria-label="להסיר">✕</button></li>';
+        '<small>' + mb(it.f.size) + (it.pages ? ' · ' + it.pages + (LG === 'fr' && it.pages === 1 ? " page" : T({ he: ' עמודים', fr: " pages" })) : '') + '</small></span>' +
+        '<button type="button" data-up="' + i + '" aria-label="' + T({ he: 'להזיז למעלה', fr: "Monter" }) + '"' + (i ? '' : ' disabled') + '>▲</button>' +
+        '<button type="button" data-dn="' + i + '" aria-label="' + T({ he: 'להזיז למטה', fr: "Descendre" }) + '"' + (i < items.length - 1 ? '' : ' disabled') + '>▼</button>' +
+        '<button type="button" data-rm="' + i + '" aria-label="' + T({ he: 'להסיר', fr: "Retirer" }) + '">✕</button></li>';
     }).join('');
     $('ip-go').disabled = items.length < 1 || busy;
-    $('ip-count').textContent = items.length ? items.length + ' קבצים, לפי הסדר שלמטה' : '';
+    $('ip-count').textContent = items.length ? items.length + (LG === 'fr' && items.length === 1 ? " fichier" : T({ he: ' קבצים, לפי הסדר שלמטה', fr: " fichiers, dans l'ordre ci-dessous" })) : '';
   }
   function reset() { if (url) { URL.revokeObjectURL(url); url = null; } blob = null; $('ip-box').hidden = true; }
   function add(list) {
     var bad = 0;
     [].forEach.call(list, function (f) { if (isPdf(f) || isImg(f)) items.push({ f: f, img: !isPdf(f), pages: 0 }); else bad++; });
     reset(); draw(); used('add');
-    if (bad) { $('ip-box').hidden = false; msg(bad + ' קבצים דולגו: אפשר לאחד רק PDF ותמונות JPG או PNG.', 'warn'); }
+    if (bad) { $('ip-box').hidden = false; msg(bad + T({ he: ' קבצים דולגו: אפשר לאחד רק PDF ותמונות JPG או PNG.', fr: " fichier(s) ignoré(s) : seuls les PDF et les images JPG ou PNG peuvent être fusionnés." }), 'warn'); }
     // ספירת עמודים ברקע, כדי שיראו כמה עמודים יש בכל קובץ
     lib().then(function () {
       items.forEach(function (it) {
@@ -67,7 +69,7 @@
 
   $('ip-go').addEventListener('click', function () {
     if (busy || !items.length) return;
-    busy = true; draw(); reset(); $('ip-box').hidden = false; msg('מאחד…');
+    busy = true; draw(); reset(); $('ip-box').hidden = false; msg(T({ he: 'מאחד…', fr: "Fusion en cours…" }));
     var skipped = [];
     lib().then(function () {
       var L = window.PDFLib;
@@ -89,22 +91,22 @@
         });
         return chain.then(function () {
           if (!out.getPageCount()) throw new Error('empty');
-          out.setTitle(($('ip-name').value || 'מאוחד').trim());
+          out.setTitle(($('ip-name').value || T({ he: 'מאוחד', fr: "fusionne" })).trim());
           out.setProducer('hakelim.com');
           return out.save().then(function (bytes) { return [bytes, out.getPageCount()]; });
         });
       });
     }).then(function (r) {
       blob = new Blob([r[0]], { type: 'application/pdf' }); url = URL.createObjectURL(blob);
-      var name = (($('ip-name').value || 'מאוחד').trim().replace(/[\\/:*?"<>|]+/g, ' ') || 'מאוחד') + '.pdf';
+      var name = (($('ip-name').value || T({ he: 'מאוחד', fr: "fusionne" })).trim().replace(/[\\/:*?"<>|]+/g, ' ') || T({ he: 'מאוחד', fr: "fusionne" })) + '.pdf';
       try { localStorage.setItem(KEY, JSON.stringify({ name: $('ip-name').value })); } catch (e) {}
       var a = $('ip-dl'); a.href = url; a.download = name; a.hidden = false;
       $('ip-share').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([blob], name, { type: 'application/pdf' })] }));
-      $('ip-size').textContent = mb(blob.size) + ' · ' + r[1] + ' עמודים';
-      msg(skipped.length ? 'מוכן. לא הצלחנו לקרוא: ' + skipped.join(', ') + ' (אולי הקובץ נעול בסיסמה או פגום).' : 'מוכן! הקובץ המאוחד נבנה אצלכם בטלפון.', skipped.length ? 'warn' : 'ok');
+      $('ip-size').textContent = mb(blob.size) + ' · ' + r[1] + (LG === 'fr' && r[1] === 1 ? " page" : T({ he: ' עמודים', fr: " pages" }));
+      msg(skipped.length ? T({ he: 'מוכן. לא הצלחנו לקרוא: ', fr: "Prêt. Fichiers illisibles : " }) + skipped.join(', ') + T({ he: ' (אולי הקובץ נעול בסיסמה או פגום).', fr: " (protégés par mot de passe ou endommagés ?)." }) : T({ he: 'מוכן! הקובץ המאוחד נבנה אצלכם בטלפון.', fr: "C'est prêt ! Le fichier fusionné a été créé sur votre appareil." }), skipped.length ? 'warn' : 'ok');
       used('merge');
     }).catch(function (e) {
-      msg(e && e.message === 'load' ? 'לא הצלחנו לטעון את הכלי. בודקים חיבור לאינטרנט ומנסים שוב.' : 'לא הצלחנו לאחד. ייתכן שאחד הקבצים נעול בסיסמה או פגום – נסו להסיר אותו.', 'warn');
+      msg(e && e.message === 'load' ? T({ he: 'לא הצלחנו לטעון את הכלי. בודקים חיבור לאינטרנט ומנסים שוב.', fr: "Impossible de charger l'outil. Vérifiez la connexion Internet et réessayez." }) : T({ he: 'לא הצלחנו לאחד. ייתכן שאחד הקבצים נעול בסיסמה או פגום – נסו להסיר אותו.', fr: "La fusion a échoué. Un des fichiers est peut-être protégé par mot de passe ou endommagé : essayez de le retirer." }), 'warn');
     }).then(function () { busy = false; draw(); });
   });
   $('ip-dl').addEventListener('click', function () { used('download'); });
