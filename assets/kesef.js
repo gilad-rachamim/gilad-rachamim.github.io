@@ -36,9 +36,9 @@
     document.body.appendChild(a); a.click(); a.remove();
   }
   function rowHtml(name, amt, ph1, ph2) {
-    return '<div class="lrow"><input type="text" data-k="n" maxlength="40" aria-label="שם" placeholder="' + esc(ph1) + '" value="' + esc(name) + '">' +
-      '<input type="text" class="num-in" data-k="a" inputmode="decimal" aria-label="סכום בשקלים" placeholder="' + esc(ph2 || '₪') + '" value="' + esc(amt) + '">' +
-      '<button class="del" type="button" data-del aria-label="למחוק את השורה">×</button></div>';
+    return '<div class="lrow"><input type="text" data-k="n" maxlength="40" aria-label="' + T({ he: 'שם', fr: 'Nom' }) + '" placeholder="' + esc(ph1) + '" value="' + esc(name) + '">' +
+      '<input type="text" class="num-in" data-k="a" inputmode="decimal" aria-label="' + T({ he: 'סכום בשקלים', fr: 'Montant en shekels' }) + '" placeholder="' + esc(ph2 || '₪') + '" value="' + esc(amt) + '">' +
+      '<button class="del" type="button" data-del aria-label="' + T({ he: 'למחוק את השורה', fr: 'Supprimer la ligne' }) + '">×</button></div>';
   }
 
   // שם להשוואה: בלי רווחים כפולים, אותיות קטנות, בלי מספרים בסוף ("נטפליקס 123" = "נטפליקס")
@@ -146,9 +146,9 @@
   // =====================================================================
   (function () {
     if (!$('taktziv')) return;
-    var st = load('taktziv', null) || { in: [{ n: 'משכורת', a: '' }], fix: [{ n: 'שכירות / משכנתא', a: '' }], spent: '', save: '' };
+    var st = load('taktziv', null) || { in: [{ n: T({ he: 'משכורת', fr: 'Salaire' }), a: '' }], fix: [{ n: T({ he: 'שכירות / משכנתא', fr: 'Loyer / prêt immobilier' }), a: '' }], spent: '', save: '' };
     var lists = { in: $('t-in'), fix: $('t-fix') };
-    var ph = { in: ['משכורת, קצבה...', '₪'], fix: ['חשמל, ביטוח...', '₪'] };
+    var ph = { in: [T({ he: 'משכורת, קצבה...', fr: 'Salaire, allocation...' }), '₪'], fix: [T({ he: 'חשמל, ביטוח...', fr: 'Électricité, assurance...' }), '₪'] };
 
     function draw(key) {
       lists[key].innerHTML = st[key].map(function (r) { return rowHtml(r.n, r.a, ph[key][0], ph[key][1]); }).join('');
@@ -165,21 +165,21 @@
       $('t-fix-sum').textContent = ils(F);
       if (S > 0) {
         perWeek = left / (daysLeft / 7); perDay = left / daysLeft;
-        $('t-week-lbl').textContent = 'נשאר לנו לשבוע, עד סוף החודש';
-        sub = 'נשארו ' + ils(left) + ' ל-' + daysLeft + ' הימים שנשארו בחודש';
+        $('t-week-lbl').textContent = T({ he: 'נשאר לנו לשבוע, עד סוף החודש', fr: 'Il nous reste par semaine, jusqu’à la fin du mois' });
+        sub = T({ he: 'נשארו ', fr: 'Il reste ' }) + ils(left) + T({ he: ' ל-', fr: ' pour les ' }) + daysLeft + T({ he: ' הימים שנשארו בחודש', fr: ' jours restants du mois' });
       } else {
         perWeek = free / (dim / 7); perDay = free / dim;
-        $('t-week-lbl').textContent = 'נשאר לנו לשבוע';
-        sub = 'מתוך ' + ils(free) + ' פנויים בחודש, אחרי הקבועות' + (V ? ' והחיסכון' : '');
+        $('t-week-lbl').textContent = T({ he: 'נשאר לנו לשבוע', fr: 'Il nous reste par semaine' });
+        sub = T({ he: 'מתוך ', fr: 'Sur ' }) + ils(free) + T({ he: ' פנויים בחודש, אחרי הקבועות', fr: ' disponibles ce mois-ci, après les dépenses fixes' }) + (V ? T({ he: ' והחיסכון', fr: ' et l’épargne' }) : '');
       }
-      if (!I) sub = 'ממלאים למעלה כמה נכנס בחודש, והחשבון יופיע כאן';
-      else if (left < 0) sub = 'ההוצאות גבוהות מההכנסות ב-' + ils(-left) + ' בחודש. אולי יש הוצאה קבועה שאפשר להקטין?';
+      if (!I) sub = T({ he: 'ממלאים למעלה כמה נכנס בחודש, והחשבון יופיע כאן', fr: 'Indiquez ci-dessus ce qui rentre chaque mois et le calcul apparaîtra ici' });
+      else if (left < 0) sub = T({ he: 'ההוצאות גבוהות מההכנסות ב-', fr: 'Les dépenses dépassent les revenus de ' }) + ils(-left) + T({ he: ' בחודש. אולי יש הוצאה קבועה שאפשר להקטין?', fr: ' par mois. Une dépense fixe peut-elle être réduite ?' });
       $('t-week').textContent = ils(perWeek);
       $('t-week').classList.toggle('neg', perWeek < 0);
       $('t-week-sub').textContent = sub;
       $('t-left').textContent = ils(left);
       $('t-day').textContent = ils(perDay);
-      $('t-fixpct').textContent = I ? Math.round(F / I * 100) + '%' : '0%';
+      $('t-fixpct').textContent = (I ? Math.round(F / I * 100) : 0) + (LG === 'fr' ? '\u00a0%' : '%');
       var parts = I ? [[F, 'var(--gold)'], [V, 'var(--good)'], [S, '#9aa69e']] : [];
       $('t-bar').innerHTML = parts.map(function (p) { var w = Math.max(0, Math.min(100, p[0] / I * 100)); return w ? '<i style="width:' + w.toFixed(1) + '%;background:' + p[1] + '"></i>' : ''; }).join('');
       if (I) used('calc');
@@ -210,20 +210,20 @@
     $('t-spent').addEventListener('input', function () { st.spent = this.value; store(); calc(); });
     $('t-save').addEventListener('input', function () { st.save = this.value; store(); calc(); });
     $('t-csv').addEventListener('click', function () {
-      var rows = [['סוג', 'שם', 'סכום בחודש (₪)']];
-      st.in.forEach(function (r) { if (r.n || r.a) rows.push(['הכנסה', r.n, num(r.a)]); });
-      st.fix.forEach(function (r) { if (r.n || r.a) rows.push(['הוצאה קבועה', r.n, num(r.a)]); });
-      if (num(st.save)) rows.push(['חיסכון', 'שמים בצד', num(st.save)]);
-      if (num(st.spent)) rows.push(['הוצאות משתנות', 'הוצאנו עד היום', num(st.spent)]);
+      var rows = [[T({ he: 'סוג', fr: 'Type' }), T({ he: 'שם', fr: 'Nom' }), T({ he: 'סכום בחודש (₪)', fr: 'Montant mensuel (₪)' })]];
+      st.in.forEach(function (r) { if (r.n || r.a) rows.push([T({ he: 'הכנסה', fr: 'Revenu' }), r.n, num(r.a)]); });
+      st.fix.forEach(function (r) { if (r.n || r.a) rows.push([T({ he: 'הוצאה קבועה', fr: 'Dépense fixe' }), r.n, num(r.a)]); });
+      if (num(st.save)) rows.push([T({ he: 'חיסכון', fr: 'Épargne' }), T({ he: 'שמים בצד', fr: 'Mis de côté' }), num(st.save)]);
+      if (num(st.spent)) rows.push([T({ he: 'הוצאות משתנות', fr: 'Dépenses variables' }), T({ he: 'הוצאנו עד היום', fr: 'Dépensé à ce jour' }), num(st.spent)]);
       var I = sum(st.in), F = sum(st.fix);
-      rows.push([], ['סיכום', 'סך הכנסות', I], ['סיכום', 'סך הוצאות קבועות', F], ['סיכום', 'נשאר לחודש', I - F - num(st.save) - num(st.spent)], ['סיכום', 'לשבוע', $('t-week').textContent.replace(/[^\d.\-]/g, '')]);
-      csvDownload('תקציב משפחתי', rows);
-      flash($('t-saved'), 'נשמר קובץ. אפשר לפתוח אותו באקסל או בגוגל שיטס.');
+      rows.push([], [T({ he: 'סיכום', fr: 'Bilan' }), T({ he: 'סך הכנסות', fr: 'Total des revenus' }), I], [T({ he: 'סיכום', fr: 'Bilan' }), T({ he: 'סך הוצאות קבועות', fr: 'Total des dépenses fixes' }), F], [T({ he: 'סיכום', fr: 'Bilan' }), T({ he: 'נשאר לחודש', fr: 'Reste pour le mois' }), I - F - num(st.save) - num(st.spent)], [T({ he: 'סיכום', fr: 'Bilan' }), T({ he: 'לשבוע', fr: 'Par semaine' }), $('t-week').textContent.replace(/[^\d.\-]/g, '')]);
+      csvDownload(T({ he: 'תקציב משפחתי', fr: 'Budget familial' }), rows);
+      flash($('t-saved'), T({ he: 'נשמר קובץ. אפשר לפתוח אותו באקסל או בגוגל שיטס.', fr: 'Fichier enregistré. Vous pouvez l’ouvrir dans Excel ou Google Sheets.' }));
       used('csv');
     });
     $('t-print').addEventListener('click', function () { used('print'); window.print(); });
     // תכנון מול בפועל: הקטגוריות מהחודש האחרון שנטען בכלי האשראי (kesef-ashrai), מול תכנון לכל קטגוריה (st.plan)
-    var MONS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+    var MONS = T({ he: ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'], fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] });
     st.plan = st.plan || {};
     function actual() {
       var a = load('ashrai', null);
@@ -239,16 +239,16 @@
       $('t-plan-box').hidden = !A;
       if (!A) return;
       var p = A.m.split('-');
-      $('t-plan-m').textContent = A.m ? 'לפי האשראי של ' + MONS[+p[1] - 1] + ' ' + p[0] : 'לפי האשראי';
+      $('t-plan-m').textContent = A.m ? T({ he: 'לפי האשראי של ', fr: 'D’après la carte de crédit, ' }) + MONS[+p[1] - 1] + ' ' + p[0] : T({ he: 'לפי האשראי', fr: 'D’après la carte de crédit' });
       var pt = 0, over = 0;
       $('t-plan').innerHTML = A.cats.map(function (c) {
         var pl = num(st.plan[c[0]]), w = pl ? Math.min(100, c[1] / pl * 100) : 0, bad = pl && c[1] > pl;
         pt += pl; if (bad) over += c[1] - pl;
         return '<div class="yk"><div class="yk-top"><b>' + esc(c[0]) + '</b><span class="n' + (bad ? ' neg' : '') + '">' + ils(c[1]) + '</span></div>' +
-          '<label class="field" style="margin:.3rem 0 0"><span class="note">תכנון לחודש</span><input class="num-in" inputmode="decimal" data-cat="' + esc(c[0]) + '" value="' + esc(st.plan[c[0]] || '') + '" placeholder="₪"></label>' +
-          (pl ? '<div class="bar2"><i style="width:' + w.toFixed(1) + '%;background:' + (bad ? 'var(--bad)' : 'var(--good)') + '"></i></div><span class="note">' + (bad ? 'מעל התכנון ב-' + ils(c[1] - pl) : 'נשארו ' + ils(pl - c[1])) + '</span>' : '') + '</div>';
+          '<label class="field" style="margin:.3rem 0 0"><span class="note">' + T({ he: 'תכנון לחודש', fr: 'Prévu par mois' }) + '</span><input class="num-in" inputmode="decimal" data-cat="' + esc(c[0]) + '" value="' + esc(st.plan[c[0]] || '') + '" placeholder="₪"></label>' +
+          (pl ? '<div class="bar2"><i style="width:' + w.toFixed(1) + '%;background:' + (bad ? 'var(--bad)' : 'var(--good)') + '"></i></div><span class="note">' + (bad ? T({ he: 'מעל התכנון ב-', fr: 'Dépassement de ' }) + ils(c[1] - pl) : T({ he: 'נשארו ', fr: 'Reste ' }) + ils(pl - c[1])) + '</span>' : '') + '</div>';
       }).join('');
-      $('t-plan-sum').innerHTML = 'בפועל ' + ils(A.tot) + (pt ? ' · תכנון ' + ils(pt) + (over ? ' · <b>מעל התכנון ב-' + ils(over) + '</b>' : ' · בתוך התכנון ✓') : '') + '<br><small class="note">מזה ' + ils(A.vary) + ' הוצאות משתנות (בלי חיובים חוזרים, שכבר נמצאים בקבועות).</small>';
+      $('t-plan-sum').innerHTML = T({ he: 'בפועל ', fr: 'Réel : ' }) + ils(A.tot) + (pt ? T({ he: ' · תכנון ', fr: ' · prévu : ' }) + ils(pt) + (over ? T({ he: ' · <b>מעל התכנון ב-', fr: ' · <b>dépassement de ' }) + ils(over) + '</b>' : T({ he: ' · בתוך התכנון ✓', fr: ' · dans les limites ✓' })) : '') + '<br><small class="note">' + T({ he: 'מזה ', fr: 'dont ' }) + ils(A.vary) + T({ he: ' הוצאות משתנות (בלי חיובים חוזרים, שכבר נמצאים בקבועות).', fr: ' de dépenses variables (hors prélèvements récurrents, déjà dans les dépenses fixes).' }) + '</small>';
     }
     $('t-plan').addEventListener('change', function (e) {
       var c = e.target.getAttribute('data-cat'); if (!c) return;
@@ -257,12 +257,12 @@
     $('t-plan-fill').addEventListener('click', function () {
       var A = actual(); if (!A) return;
       A.cats.forEach(function (c) { if (!num(st.plan[c[0]])) st.plan[c[0]] = String(Math.ceil(c[1] / 50) * 50); });
-      store(); drawPlan(); flash($('t-plan-msg'), 'מילאנו תכנון לפי החודש הזה, מעוגל ל-50 ₪. אפשר לשנות כל מספר.'); used('plan_fill');
+      store(); drawPlan(); flash($('t-plan-msg'), T({ he: 'מילאנו תכנון לפי החודש הזה, מעוגל ל-50 ₪. אפשר לשנות כל מספר.', fr: 'Prévisionnel rempli d’après ce mois, arrondi à 50 ₪. Chaque chiffre reste modifiable.' })); used('plan_fill');
     });
     $('t-plan-spent').addEventListener('click', function () {
       var A = actual(); if (!A) return;
       st.spent = String(Math.round(A.vary)); $('t-spent').value = st.spent; store(); calc();
-      flash($('t-plan-msg'), 'הכנסנו ' + ils(A.vary) + ' ב"הוצאנו עד היום".'); used('plan_spent');
+      flash($('t-plan-msg'), T({ he: 'הכנסנו ', fr: 'Reporté : ' }) + ils(A.vary) + T({ he: ' ב"הוצאנו עד היום".', fr: ' dans « Dépensé à ce jour ».' })); used('plan_spent');
     });
     drawPlan();
     calc();
@@ -634,7 +634,7 @@
     function rowS(r) {
       return '<div class="sub-item"><div class="lrow yr"><input type="text" data-k="n" maxlength="40" aria-label="שם ההוצאה" placeholder="שם ההוצאה" value="' + esc(r.n) + '">' +
         '<button class="del" type="button" data-del aria-label="למחוק">×</button>' +
-        '<input type="text" class="num-in" data-k="a" inputmode="decimal" aria-label="סכום בשקלים" placeholder="₪" value="' + esc(r.a) + '">' +
+        '<input type="text" class="num-in" data-k="a" inputmode="decimal" aria-label="' + T({ he: 'סכום בשקלים', fr: 'Montant en shekels' }) + '" placeholder="₪" value="' + esc(r.a) + '">' +
         '<select data-k="f" aria-label="כל כמה זמן">' + FREQ.map(function (f) { return '<option value="' + f[0] + '"' + (r.f === f[0] ? ' selected' : '') + '>' + f[1] + '</option>'; }).join('') + '</select>' +
         '<select data-k="mo" aria-label="באיזה חודש"' + (r.f === 'm' ? ' hidden' : '') + '>' + MON.map(function (m, i) { return '<option value="' + (i + 1) + '"' + (+r.mo === i + 1 ? ' selected' : '') + '>' + (r.f === 'm' ? 'כל חודש' : (r.f === 'y' || r.f === 'o' ? 'ב' : 'החל מ') + m) + '</option>'; }).join('') + '</select>' +
         '</div></div>';
