@@ -1,0 +1,161 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tochen_hakraa_kraynut_fr",
+ "title": "Voix off en hébreu – IA gratuite | Les outils de Gilad Rahamim",
+ "description": "Voix off en hébreu par IA, gratuite : tapez le texte, choisissez une voix d'homme ou de femme et téléchargez le MP3. Sans inscription ni crédits.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Existe-t-il une voix off IA gratuite en hébreu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tapez un script, choisissez une voix d'homme ou de femme et téléchargez le MP3, sans vous inscrire et sans acheter de minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Ai-je le droit d'utiliser la voix off dans ma vidéo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le fichier que vous avez produit est à vous : pour une vidéo, une présentation ou une messagerie vocale. Vous êtes responsable du contenu du script, et sur les plateformes qui exigent de signaler le contenu artificiel, il faut le signaler.\"}}, {\"@type\": \"Question\", \"name\": \"Dans quel format la voix off est-elle livrée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un seul MP3 pour tout le script, compatible avec tous les logiciels de montage courants.\"}}, {\"@type\": \"Question\", \"name\": \"Comment ajouter une longue pause ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La méthode sûre : produisez chaque partie séparément et laissez un espace entre elles au montage.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ajouter une musique de fond ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L'outil produit uniquement de la parole. Ajoutez la musique au montage, en n'utilisant que des morceaux dont vous avez le droit de vous servir.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on cloner ma voix ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il y a deux voix prêtes à l'emploi, un homme et une femme.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce adapté à une publicité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour un court spot sur les réseaux sociaux, oui. Pour une grande diffusion, il est conseillé de comparer avec un comédien voix off professionnel.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-fr.js\" defer></script>",
+ "og_title": "Voix off en hébreu par IA – gratuite",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Création de contenu (en hébreu)",
+   "/kelim/tochen/"
+  ],
+  [
+   "Lire un texte en hébreu",
+   "/kelim/tochen/hakraa/fr/"
+  ],
+  [
+   "Voix off en hébreu",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Voix off en hébreu par IA : voix d'homme et de femme</h1>
+  <p class="sub">Écrivez le texte, choisissez une voix d'homme ou de femme et téléchargez la voix off en hébreu en fichier <bdi>MP3</bdi>: pour une vidéo, une présentation, un répondeur ou un podcast.</p>
+  <p class="hk-free">Gratuit · sans inscription · sans publicité · accessible au lecteur d'écran et au clavier</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. Le texte à lire</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Importer un fichier ou des images</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Photographier une page</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (même scanné), Word, texte, ou photos de pages depuis votre galerie. Les scans et les images sont lus sur votre appareil.</p>
+    <label for="hk-src">Ou collez le texte ici :</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Qui lit</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Voix d'homme</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Voix de femme</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. Ce qu'il faut lire</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Lecture intégrale, mot à mot</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Bref résumé audio du document</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Convertir en fichier audio</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Arrêter la conversion</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Lire avec la voix de l'appareil</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Progression de la conversion"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Le lecteur</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Lecture</button>
+      <button type="button" class="btn btn-line" id="hk-back">Reculer de 15 secondes</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">Avancer de 15 secondes</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Chapitre précédent</button>
+      <button type="button" class="btn btn-line" id="hk-next">Chapitre suivant</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Vitesse de lecture</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Lent, x0,75</option>
+        <option value="1" selected>Normal, x1</option>
+        <option value="1.25">x1,25</option>
+        <option value="1.5">x1,5</option>
+        <option value="2">x2</option>
+        <option value="2.5">x2,5</option>
+        <option value="3">x3</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Télécharger en MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Chapitres</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Afficher le texte lu</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Le texte lu"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Mes lectures</h2>
+    <p class="note">Elles sont enregistrées uniquement sur cet appareil. Ouvrez-les et reprenez l'écoute là où vous vous étiez arrêté.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Intégrer l'outil à votre site (associations, bibliothèques et institutions)</summary>
+    <p class="note">Copiez cette ligne dans une page de votre site et l'outil y apparaît tel quel : gratuit, sans inscription et sans publicité.</p>
+    <label for="hk-embed-code" class="sr">La ligne d'intégration</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copier la ligne</button>
+  </details>
+  <p class="hk-by">L'outil de <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">Le projet d'outils de Gilad Rahamim</a> – gratuit, pour tous.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une voix off par intelligence artificielle, dans un hébreu naturel</h2>
+  <p>Une voix off par IA est produite par un modèle d'intelligence artificielle au lieu d'être enregistrée en studio. En hébreu, le résultat a été faible pendant des années et s'est beaucoup amélioré récemment : l'accentuation est juste, on entend des respirations et cela sonne comme une personne qui lit une feuille. Pour une courte vidéo ou un tutoriel, cela évite le studio, le micro et les prises à répétition.</p>
+  <h3>Voix off pour vidéos, présentations et répondeurs</h3>
+  <p>Écrivez le script, téléchargez la bande-son et placez-la sur la ligne de temps de n'importe quel logiciel de montage. Dans une présentation, ajoutez un extrait audio à chaque diapositive. Une petite entreprise peut préparer un message d'accueil pour son standard, « Vous êtes bien chez... » avec les horaires d'ouverture, et le remplacer avant chaque fête.</p>
+  <h3>Conseils pour une voix off qui sonne professionnelle</h3>
+  <p>Écrivez comme on parle. Une virgule donne une respiration, un point marque un arrêt et une ligne vide sépare les idées. Écrivez un nom de marque ou un terme étranger en lettres hébraïques, selon sa prononciation. Chaque phrase d'une publicité doit tenir toute seule, pour pouvoir être coupée au montage.</p>
+  <h3>Voix d'homme ou de femme : comment choisir</h3>
+  <p>Générez la phrase d'ouverture une fois avec chaque voix et écoutez sur le haut-parleur d'un téléphone, car c'est là que se trouvent la plupart des spectateurs. Un long contenu de formation demande une voix posée ; une publicité de vingt secondes gagne à avoir un rythme un peu plus rapide. La vitesse du lecteur ne sert qu'à l'écoute ; pour un autre rythme dans la vidéo, réglez-le dans le logiciel de montage.</p>
+  <h3>Quelle durée donne chaque texte</h3>
+  <p>À un débit normal, environ cent quarante mots en hébreu remplissent une minute. Un spot de trente secondes fait à peu près soixante-dix mots, et une vidéo explicative de trois minutes environ quatre cents. Mesurez l'extrait obtenu avant de construire les images dessus.</p>
+  <h3>Quand il faut encore un comédien voix off</h3>
+  <p>Pour une grande campagne, un jeu vocal, du chant ou un personnage à l'émotion précise, une personne en studio reste préférable. De même, si un contrat ou une plateforme impose de signaler que la voix est artificielle, signalez-le. Ne présentez pas une voix IA comme une personne précise et n'imitez la voix de personne.</p>
+  <h3>Sans crédits ni forfaits</h3>
+  <p>Les services commerciaux de voix off vendent des minutes. Ici, pas de porte-monnaie ni d'abonnement ; il y a un quota quotidien unique pour tout le public, et ce que vous avez eu le temps de produire reste à vous. Le script est envoyé au serveur vocal de Google uniquement pour la production et n'est pas conservé chez nous ; mieux vaut donc ne pas saisir un lancement confidentiel avant sa date.</p>
+  <p>Pour poursuivre la production : <a class="gold" href="/kelim/tochen/">Outils pour vidéos et contenus (en hébreu)</a>, <a class="gold" href="/kelim/tochen/tirgum/koli/">Traduction vocale (en hébreu)</a>, <a class="gold" href="/kelim/tochen/hakraa/tekst-ledibur/fr/">Transformer un texte en parole</a>, <a class="gold" href="/kelim/tochen/hakraa/fr/">Lecture en hébreu</a>, <a class="gold" href="/kelim/tamlul/fr/">Transcription en sous-titres</a>. <a class="gold" href="/kelim/pratiut/">Confidentialité (en hébreu)</a> · <a class="gold" href="/kelim/">Tout le projet (en hébreu)</a></p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Du script au MP3 : contrôler la durée avant de produire</h2>
+<p>Dès que le script est dans la zone, l'outil affiche son nombre de mots et une estimation de la durée. Si votre voix off en hébreu dépasse le temps prévu pour la séquence, raccourcissez le texte avant de convertir : vous économisez ainsi une partie du quota quotidien commun. Lancez ensuite la production avec « Convertir en fichier audio ».</p>
+<h2>Écouter, corriger, puis télécharger</h2>
+<p>Le script est traité par courts passages, et le premier peut être écouté pendant que les suivants sont encore en préparation. Le bouton « Afficher le texte lu » permet de suivre le texte à l'oreille et à l'œil. Si un mot sonne mal, modifiez-le dans le script et relancez la conversion. Quand tout est prêt, téléchargez le MP3 et importez-le dans votre logiciel de montage.</p>
+<h3>Retrouver une prise précédente</h3>
+<p>Les conversions sont conservées sur l'appareil dans « Mes lectures ». Vous pouvez rouvrir un script déjà produit, l'écouter et le télécharger à nouveau, ou le supprimer quand le projet est terminé. Cette liste reste sur cet appareil uniquement : gardez une copie du MP3 avec les fichiers de votre vidéo.</p>
+<h3>Partir d'un document existant</h3>
+<p>Le script n'a pas besoin d'être retapé : importez un PDF, un document Word (docx) ou un fichier TXT, puis relisez le texte avant de choisir la voix d'homme ou de femme.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Existe-t-il une voix off IA gratuite en hébreu ?</summary><p>Oui. Tapez un script, choisissez une voix d'homme ou de femme et téléchargez le MP3, sans vous inscrire et sans acheter de minutes.</p></details>
+  <details><summary>Ai-je le droit d'utiliser la voix off dans ma vidéo ?</summary><p>Le fichier que vous avez produit est à vous : pour une vidéo, une présentation ou une messagerie vocale. Vous êtes responsable du contenu du script, et sur les plateformes qui exigent de signaler le contenu artificiel, il faut le signaler.</p></details>
+  <details><summary>Dans quel format la voix off est-elle livrée ?</summary><p>Un seul MP3 pour tout le script, compatible avec tous les logiciels de montage courants.</p></details>
+  <details><summary>Comment ajouter une longue pause ?</summary><p>La méthode sûre : produisez chaque partie séparément et laissez un espace entre elles au montage.</p></details>
+  <details><summary>Peut-on ajouter une musique de fond ?</summary><p>L'outil produit uniquement de la parole. Ajoutez la musique au montage, en n'utilisant que des morceaux dont vous avez le droit de vous servir.</p></details>
+  <details><summary>Peut-on cloner ma voix ?</summary><p>Non. Il y a deux voix prêtes à l'emploi, un homme et une femme.</p></details>
+  <details><summary>Est-ce adapté à une publicité ?</summary><p>Pour un court spot sur les réseaux sociaux, oui. Pour une grande diffusion, il est conseillé de comparer avec un comédien voix off professionnel.</p></details>
+</section>
