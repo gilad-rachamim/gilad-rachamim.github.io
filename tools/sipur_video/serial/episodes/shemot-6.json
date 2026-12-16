@@ -396,7 +396,7 @@
      "walk": 1
     },
     {
-     "k": "eved",
+     "k": "memune",
      "x": 460,
      "emotion": "warm",
      "walk": 1,
@@ -429,7 +429,7 @@
      "s": 0.95
     },
     {
-     "k": "eved",
+     "k": "memune",
      "x": 330,
      "emotion": "wow",
      "s": 0.95
@@ -460,7 +460,7 @@
      "pose": "raise"
     },
     {
-     "k": "eved",
+     "k": "memune",
      "x": 20,
      "emotion": "pray",
      "pose": "raise"

@@ -195,7 +195,7 @@
   }
   function caption(c, W, H, t) {
     const cap = D.caps.find(q => t >= q.t0 && t < q.t1); if (!cap) return;
-    let px = D.vertical ? 98 : 92; const y = D.vertical ? 1540 : 1005;
+    let px = D.vertical ? 98 : (cap.intro ? 120 : 92); const y = D.vertical ? 1540 : (cap.intro ? 985 : 1005);
     c.save(); c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
     const meas = () => { c.font = FONT(px); const sp = px * 0.3, ws = cap.words.map(w => c.measureText(w.w).width); return { sp, ws, tot: ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1) }; };
     let m = meas(); while (m.tot > W * 0.9 && px > 40) { px -= 4; m = meas(); }
@@ -237,10 +237,10 @@
     const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#ffd400'); g.addColorStop(0.5, '#ff8a1f'); g.addColorStop(1, '#ff2e74'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     burst(c, W, H, t, W / 2, H * 0.62, 'rgba(255,255,255,.17)');
     const r = A.rnd(9); for (let i = 0; i < 40; i++) { c.save(); c.globalAlpha = 0.35 + 0.35 * Math.sin(t * 3 + i); A.star5(c, r() * W, r() * H, 8 + r() * 16, '#ffffff'); c.restore(); }
-    scene(c, W, H, Object.assign({}, o.shot, { nobg: true, dy: 70, cam: [0, 0.95, 0, 1.02] }), t / o.t1, t, 0);
+    scene(c, W, H, Object.assign({}, o.shot, { nobg: true, dy: 90, cam: [0, 0.8, 0, 0.84] }), t / o.t1, t, 0);
     const pop = 1 + 0.1 * (1 - ease(clamp(t / 0.35, 0, 1)));
-    if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 215, V ? 130 : 150, W * 0.94, '#ffffff', '#5b1fb0');
-    const qy = V ? 560 : 410;
+    if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 205, V ? 130 : 140, W * 0.94, '#ffffff', '#5b1fb0');
+    const qy = V ? 560 : 345;
     c.save(); c.translate(W / 2, qy); c.scale(pop, pop);
     line1(c, o.q, 0, 0, V ? 150 : 180, W * 0.82, '#ffe600', '#5b1fb0'); c.restore();
   }
@@ -291,7 +291,7 @@
     else if (key === 'end') endCard(c, W, H, t);
     else {
       const s = D.shots[key]; scene(c, W, H, s, (t - s.t0) / (s.t1 - s.t0), t, mouth);
-      if (s.banner) { const V = D.vertical; band(c, W, V ? 90 : 120, V ? 300 : 240, 0.88); block(c, s.banner, W / 2, V ? 240 : 235, V ? 110 : 108, W * 0.9, '#ffffff', '#d6246e'); }
+      if (s.banner) { const V = D.vertical; { const bx = V ? W / 2 : W * 0.6, by = V ? 240 : 82, px = V ? 100 : 92; c.save(); c.font = FONT(px); const bw = Math.min(W * 0.62, c.measureText(s.banner).width + 90); c.fillStyle = 'rgba(91,31,176,.94)'; c.beginPath(); c.roundRect(bx - bw / 2, by - px * 0.75, bw, px * 1.5, px * 0.75); c.fill(); c.restore(); line1(c, s.banner, bx, by, px, bw - 70, '#ffffff', '#d6246e'); } }
     }
   }
 
@@ -314,7 +314,7 @@
   window.capFits = () => {
     const W = cv.width, c = cx; let worst = 0;
     c.save(); c.direction = 'rtl';
-    D.caps.forEach(cap => { let px = D.vertical ? 98 : 92; const meas = () => { c.font = FONT(px); return cap.words.reduce((a, w) => a + c.measureText(w.w).width, 0) + px * 0.3 * (cap.words.length - 1); };
+    D.caps.forEach(cap => { let px = D.vertical ? 98 : (cap.intro ? 120 : 92); const meas = () => { c.font = FONT(px); return cap.words.reduce((a, w) => a + c.measureText(w.w).width, 0) + px * 0.3 * (cap.words.length - 1); };
       let m = meas(); while (m > W * 0.9 && px > 40) { px -= 4; m = meas(); } worst = Math.max(worst, (m + 28) / W); });
     c.restore(); return worst;
   };
