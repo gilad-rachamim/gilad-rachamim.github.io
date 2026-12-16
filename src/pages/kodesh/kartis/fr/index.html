@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "kartis_rav_fr",
+ "title": "Carte de visite digitale gratuite pour rabbin et synagogue",
+ "description": "Carte de visite digitale gratuite en une minute : téléphone, WhatsApp, Waze, contact à enregistrer et horaires des offices en un lien. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.kr{margin-top:1rem;padding:1.5rem 1.2rem;border:1px solid var(--gold-soft);border-radius:20px;background:linear-gradient(170deg,rgba(212,176,98,.15),rgba(212,176,98,.03) 60%);text-align:center}.kr h2{font-family:var(--serif);color:var(--cream);font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.2;margin-top:.3rem}.kr-role{color:var(--gold);font-size:1.15rem;margin-top:.2rem}.kr-org{color:var(--body);font-size:1.05rem}.kr-btns{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1.2rem}.kr-btns .btn{justify-content:center;font-size:1rem}.kr-addr{margin-top:1rem;color:var(--body)}.kr-times{margin-top:1.1rem;text-align:right;padding:1rem;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid var(--line)}.kr-times h3{font-family:var(--serif);color:var(--cream);font-size:1.15rem;margin-bottom:.4rem}.kr-times ul{list-style:none;display:grid;gap:.3rem;color:var(--parchment)}.kr-note{margin-top:1rem;color:var(--body)}.kr-credit{margin-top:1.2rem;color:var(--muted);font-size:.85rem}.kr-credit a{color:var(--gold)}.k-form textarea{min-height:5rem}#kr-link{direction:ltr;font-size:.85rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’une carte de visite digitale ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un seul lien avec toutes les informations : téléphone, WhatsApp, navigation, enregistrement du contact et horaires. Vous l’envoyez à la place d’une carte en papier.\"}}, {\"@type\": \"Question\", \"name\": \"Combien ça coûte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Rien. Gratuit et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on modifier les informations ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous remplissez de nouveau le formulaire et vous obtenez un nouveau lien. L’ancien continue de fonctionner avec les anciennes informations.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce aussi adapté à un commerce ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La carte convient à toute personne qui veut un seul lien avec toutes ses coordonnées.\"}}, {\"@type\": \"Question\", \"name\": \"Que voit la personne qui reçoit la carte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le nom et les coordonnées, et des boutons pour appeler, écrire sur WhatsApp, naviguer avec Waze et enregistrer le contact. Aussi les horaires des offices et des cours, si vous les avez remplis.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kartis-rav.js\" defer></script>",
+ "og_title": "Carte de visite digitale pour rabbin et synagogue",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Carte de visite digitale",
+   null
+  ]
+ ]
+} -->
+<div id="kr-build">
+<header class="k-hero">
+  <h1>Carte de visite digitale gratuite pour rabbin et synagogue</h1>
+  <p class="sub">Vous remplissez une fois et vous obtenez un lien : appeler, écrire sur WhatsApp, naviguer, enregistrer le contact et voir les horaires des offices. Envoyez-le à la communauté et mettez-le en statut.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="kr-form" novalidate>
+    <div class="field"><label for="kr-name">Nom</label><input id="kr-name" name="name" type="text" required maxlength="60" placeholder="Par exemple : Rav Moché Cohen"></div>
+    <div class="field"><label for="kr-role">Fonction <span class="opt">(facultatif)</span></label><input id="kr-role" name="role" type="text" maxlength="60" placeholder="Rav de la communauté · gabbaï · mohel · rabbin militaire"></div>
+    <div class="field"><label for="kr-org">Synagogue ou communauté <span class="opt">(facultatif)</span></label><input id="kr-org" name="org" type="text" maxlength="70" placeholder="Synagogue Ohel Yitzhak, Ramot"></div>
+    <div class="field"><label for="kr-phone">Téléphone (aussi pour WhatsApp)</label><input id="kr-phone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="050-0000000" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="kr-addr">Adresse pour la navigation <span class="opt">(facultatif)</span></label><input id="kr-addr" name="addr" type="text" maxlength="90" placeholder="5 rue Harav Pardès, Jérusalem"></div>
+    <div class="field"><label for="kr-times">Horaires des offices et des cours <span class="opt">(une ligne par horaire)</span></label><textarea id="kr-times" name="times" maxlength="500" placeholder="Chaharit : 6h30, 8h00 Minha et Arvit : 10 minutes avant le coucher du soleil Cours du Daf Yomi : 20h30"></textarea></div>
+    <div class="field"><label for="kr-email">E-mail <span class="opt">(facultatif)</span></label><input id="kr-email" name="email" type="email" maxlength="80" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="kr-site">Site web <span class="opt">(facultatif)</span></label><input id="kr-site" name="site" type="url" maxlength="120" dir="ltr" style="text-align:right" placeholder="https://"></div>
+    <div class="field"><label for="kr-note">Phrase personnelle <span class="opt">(facultatif)</span></label><input id="kr-note" name="note" type="text" maxlength="140" placeholder="Notre porte est ouverte à toute question, à toute heure"></div>
+    <button class="btn btn-gold btn-block" type="submit">Créer le lien de la carte</button>
+    <p class="privacy">Vous obtenez un lien court et pratique à envoyer. Les informations sont conservées uniquement pour que le lien ouvre la carte, et ne servent à rien d’autre.</p>
+  </form>
+  <div class="res" id="kr-ready" hidden>
+    <h3>La carte est prête !</h3>
+    <div class="field"><input id="kr-link" type="text" readonly></div>
+    <div class="share-row"><button class="btn btn-gold btn-sm" type="button" id="kr-copy">Copier le lien</button><a class="btn btn-line btn-sm" id="kr-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer sur WhatsApp</a><a class="btn btn-line btn-sm" id="kr-open" href="#">Ouvrir la carte</a></div>
+    <p class="note">Astuce : ouvrez la carte sur votre téléphone et « ajoutez-la à l’écran d’accueil » : elle reste à portée de main comme une application. Si vous modifiez les informations, vous obtenez un nouveau lien (l’ancien continue de fonctionner avec les anciennes informations).</p>
+  </div>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.6rem">Voici à quoi elle ressemblera</h2>
+</div>
+</div>
+<div class="tool"><div id="kr-card" hidden></div>
+  <p id="kr-mine" class="disclaimer" hidden><a class="gold" href="/kodesh/kartis/fr/">Vous voulez une carte comme celle-ci ? Créez-la gratuitement →</a></p>
+  <p class="disclaimer">Fait partie des<a class="gold" href="/kodesh/">outils de Guilad Rahamim</a>. Il manque quelque chose sur la carte ? <a class="gold" href="/kelim/bakasha/">Dites-le-moi</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Carte de visite digitale gratuite</h2>
+  <p>Une carte de visite en papier se perd au fond d’un portefeuille. Une carte digitale est un lien que vous envoyez par WhatsApp : on appuie pour appeler, écrire sur WhatsApp, naviguer avec Waze, enregistrer le contact et voir les horaires des offices et des cours.</p>
+  <h3>Vous remplissez une fois</h3>
+  <p>Nom, fonction, synagogue ou communauté, téléphone, adresse pour la navigation, horaires des offices et des cours, e-mail, site web et phrase personnelle. Vous obtenez un lien court, que vous mettez en statut et dans votre signature.</p>
+  <p>Conçue pour les rabbins et les synagogues, elle convient aussi à un petit commerce. Si vous modifiez les informations, un nouveau lien est créé. Voir aussi : <a class="gold" href="/kodesh/beit-knesset/">page pour la synagogue (en hébreu)</a> et<a class="gold" href="/kodesh/atar/">site personnel pour un rabbin (en hébreu)</a>.</p>
+  <h3>Ce que contient la carte</h3>
+  <p>La personne qui ouvre le lien, sur téléphone ou sur ordinateur, voit le nom, la fonction et la synagogue, puis des boutons : appeler, écrire sur WhatsApp, naviguer vers l’adresse avec Waze et enregistrer le contact dans le téléphone en un seul geste. Si vous avez rempli les horaires des offices et des cours, ils apparaissent sur la carte, une ligne par horaire. L’e-mail, le site web et la phrase personnelle n’apparaissent que si vous les avez remplis.</p>
+  <h3>Où l’utiliser</h3>
+  <p>Envoyez le lien à ceux qui ont demandé votre numéro, mettez-le en statut et dans la signature de votre e-mail, et collez-le dans le message à la communauté. À la synagogue, vous pouvez mettre le lien dans le bulletin hebdomadaire. Une carte digitale ne s’épuise pas et ne se perd pas, et il n’y a pas besoin de réimprimer quand quelque chose change : vous remplissez de nouveau le formulaire et vous envoyez le nouveau lien à tout le monde.</p>
+  <h3>Pas seulement pour les rabbins</h3>
+  <p>La carte est conçue pour les rabbins et les synagogues, mais elle convient à toute personne qui veut un seul lien avec toutes ses coordonnées : petit commerce, éducatrice, professeur particulier ou artisan. Elle s’ouvre sur téléphone sans application et sans inscription, et celui qui la reçoit n’a rien à installer. C’est entièrement gratuit.</p>
+  <h3>Gratuit, pour le bien de tous</h3>
+  <p>Pas de paiement, pas d’abonnement, pas de publicité, et aucune inscription. La page est conçue pour que chacun puisse l’utiliser facilement, depuis le téléphone ou l’ordinateur. Si elle vous a aidé, partagez-la avec votre communauté ou votre famille.</p>
+  <h3>Comment écrire une bonne phrase personnelle</h3><p>La phrase personnelle distingue votre carte de celle de tous les autres. Mieux vaut qu’elle soit courte, d’une seule ligne, et qu’elle dise ce que vous faites ou pourquoi on s’adresse à vous. Par exemple : « Rav de la communauté, heureux de vous aider pour toute question de halakha et de vie », « Synagogue familiale, tout le monde est invité à l’office et au cours », ou pour un commerce : « Électricien agréé, disponible aussi le soir ».</p><h3>Horaires des offices et des cours sur la carte</h3><p>Écrivez chaque horaire sur une ligne séparée, avec le nom de l’office ou du cours et l’heure, par exemple « Chaharit 6h30 » ou « Cours du Daf Yomi 20h00 ». Quand les horaires changent, au passage à l’heure d’hiver ou d’été ou avant les fêtes, remplissez de nouveau le formulaire et envoyez le nouveau lien au groupe de la communauté, pour que tout le monde voie les horaires à jour.</p><h3>Exemple : carte pour une synagogue</h3><p>Nom : la synagogue du quartier. Fonction : gabbaï. Téléphone et WhatsApp du gabbaï, adresse précise pour la navigation avec Waze, horaires des offices en semaine et le Chabbat, et une ligne personnelle qui invite les visiteurs. Celui qui emménage dans le quartier, ou l’invité qui vient pour Chabbat, reçoit le lien et sait tout de suite où se trouve la synagogue, quand on prie et qui appeler.</p><h3>Pourquoi enregistrer le contact en un geste</h3><p>Souvent, on reçoit un numéro dans un message et on oublie de l’enregistrer, et un mois plus tard on ne le retrouve plus. Avec la carte digitale, le destinataire appuie une fois, et toutes les informations sont enregistrées dans son téléphone sous le bon nom. Quand il cherche le rav ou le gabbaï, il les trouve aussitôt dans ses contacts.</p>
+  <h3>Une carte pour un petit commerce ou pour ceux qui travaillent à domicile</h3><p>La carte ne convient pas qu’aux rabbins et aux synagogues. Un scribe de sofrout (sofer stam), un professeur particulier, une cuisinière de plats de Chabbat, un artisan du quartier ou l’organisateur d’une gmah (caisse de prêts gratuits) peuvent tous créer gratuitement une carte comme celle-ci. Remplissez le nom, le téléphone et une ligne qui explique ce que vous faites, et envoyez le lien à toute personne qui demande. Au lieu de réécrire sans cesse les mêmes coordonnées dans des messages, vous envoyez un seul lien, et celui qui le reçoit l’enregistre en un geste.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Qu’est-ce qu’une carte de visite digitale ?</summary><p>Un seul lien avec toutes les informations : téléphone, WhatsApp, navigation, enregistrement du contact et horaires. Vous l’envoyez à la place d’une carte en papier.</p></details>
+  <details><summary>Combien ça coûte ?</summary><p>Rien. Gratuit et sans inscription.</p></details>
+  <details><summary>Peut-on modifier les informations ?</summary><p>Oui. Vous remplissez de nouveau le formulaire et vous obtenez un nouveau lien. L’ancien continue de fonctionner avec les anciennes informations.</p></details>
+  <details><summary>Est-ce aussi adapté à un commerce ?</summary><p>Oui. La carte convient à toute personne qui veut un seul lien avec toutes ses coordonnées.</p></details>
+  <details><summary>Que voit la personne qui reçoit la carte ?</summary><p>Le nom et les coordonnées, et des boutons pour appeler, écrire sur WhatsApp, naviguer avec Waze et enregistrer le contact. Aussi les horaires des offices et des cours, si vous les avez remplis.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
