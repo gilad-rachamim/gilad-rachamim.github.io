@@ -50,7 +50,7 @@ def main():
         json.dump({'cap_fit': fit}, open(os.path.join(a.out, 'fit.json'), 'w'))
         if a.mode == 'thumb':
             with open(os.path.join(a.out, 'thumbnail.jpg'), 'wb') as f:
-                f.write(base64.b64decode(page.evaluate('t => thumb(t)', spec['thumb'])))
+                f.write(base64.b64decode(page.evaluate('t => thumb(t)', {**spec['thumb'], 'parasha': 'פרשת שמות', 'kids': 'לילדים', 'chapter': 'פרק %d' % spec['n']})))
         elif a.mode == 'sheet':
             # שער העין: פריים לכל שוט מקורי (אמצע הקטע הראשון), ופריים שני לשוט רגשי; בנוסף פתיחה וסיום
             EMO = {'angry', 'worry', 'cry', 'wow', 'joy', 'pray'}

@@ -48,9 +48,9 @@ def frame_cuts(info):
                     continue
                 sc = a.get('s', 1) * H_OF[a['k']]
                 sx = W_ / 2 + (a.get('x', 0) - cx) * zr
-                top = fy + a.get('y', 0) * zr - 570 * sc * zr
+                top = fy + a.get('y', 0) * zr - 620 * sc * zr
                 half = 140 * sc * zr
-                if top < 0 or sx - half < 0 or sx + half > W_:
+                if top < 16 or sx - half < 0 or sx + half > W_:
                     cut.append('%s@%.0fs(%s) top=%.0f x=%.0f..%.0f' % (a['k'], sg['t0'], 'התחלה' if e == 0 else 'סוף', top, sx - half, sx + half))
     return cut
 

@@ -74,9 +74,9 @@ def fit_cam(cam, actors, dy, H_OF):
             if a['k'] in NON_PERSON or a['k'] not in H_OF:
                 continue
             sc = a.get('s', 1) * H_OF[a['k']]
-            coef = 120 + a.get('y', 0) - 570 * sc
+            coef = 120 + a.get('y', 0) - 620 * sc
             if coef < 0:
-                z = min(z, (720 + dy - 6) / -coef)   # top >= 6
+                z = min(z, (720 + dy - 16) / -coef)   # top >= 6
             d = abs(a.get('x', 0) - cx) + 140 * sc
             z = min(z, 950 / d)
         cam[idx] = max(0.9, round(min(cam[idx], z), 3))

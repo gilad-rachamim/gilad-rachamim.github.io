@@ -192,7 +192,7 @@
       [[-56, -84], [-20, -104], [20, -104], [56, -84], [0, -118]].forEach(p => ell(c, p[0], p[1], 7, 7, '#fff3c4'));
     } else if (k.hat === 'keffiyeh') {
       P(c, 'M-92 -40 C-90 -132 90 -132 92 -40 Q0 -88 -92 -40 Z', k.cloth); line(c, [-90, -48, 0, -92, 90, -48], k.band, 14);
-      if (k.kip) { P(c, 'M-48 -104 C-42 -150 42 -150 48 -104 Q0 -118 -48 -104 Z', k.kip); line(c, [-44, -106, 0, -120, 44, -106], shade(k.kip, 0.45), 4); }
+      if (k.kip) { P(c, 'M-62 -102 C-54 -170 54 -170 62 -102 Q0 -120 -62 -102 Z', k.kip); line(c, [-58, -104, 0, -122, 58, -104], '#ffffff', 5); }
     } else if (k.hat === 'nemes') {
       P(c, 'M-90 -42 C-90 -130 90 -130 90 -42 Q0 -78 -90 -42 Z', k.cloth); line(c, [-90, -44, 0, -80, 90, -44], k.band, 14);
       for (let i = -2; i <= 2; i++) line(c, [i * 26, -80, i * 33, -108], k.band, 6);
@@ -246,7 +246,7 @@
       if (k.sash) { P(c, 'M-86 -172 Q0 -152 86 -172 L89 -142 Q0 -120 -89 -142 Z', k.sash); P(c, 'M-34 -142 L-48 -70 L-20 -72 L-14 -138 Z', shade(k.sash, -0.12)); }
       line(c, [-50, -40, -56, -100, -48, -128], shade(col, -0.18), 5);
       ell(c, -44, -10, 32, 14, '#6b4226'); ell(c, 44, -10, 32, 14, '#6b4226');
-      if (k.tzit) { [-1, 1].forEach((sd, i) => { const x = sd * 116, sw = Math.sin(st.t * 2 + i) * 3; P(c, 'M' + (x - 14) + ' -44 L' + (x + 14) + ' -44 L' + (x + 14) + ' -22 L' + (x - 14) + ' -22 Z', '#fffdf6'); for (let q = 0; q < 4; q++) { const xq = x + (q - 1.5) * 8; line(c, [xq, -22, xq + sw, 18, xq + sw * 1.5 + (q - 1.5) * 3, 62], q % 2 ? '#fffdf6' : '#d7e6ff', 6); } ell(c, x, 8, 8, 8, '#2a6fbb'); }); }
+      if (k.tzit) { [-1, 1].forEach((sd, i) => { const x = sd * 120, sw = Math.sin(st.t * 2 + i) * 3; P(c, 'M' + x + ' -30 L' + (x - sd * 26) + ' -16 L' + x + ' 2 Z', '#fffdf6'); for (let q = 0; q < 4; q++) { const o = (q - 1.5) * 5, wv = Math.sin(q * 1.7 + st.t * 2) * 5; line(c, [x + o * 0.4, -6, x + o + wv + sw, 22, x + o * 1.4 - wv + sw * 1.4, 46, x + o * 1.1 + wv, 70], q % 2 ? '#fffdf6' : '#cfe3ff', 4); } ell(c, x + 2, 20, 5, 5, '#fffdf6'); ell(c, x, 44, 5, 5, '#fffdf6'); }); }
     } else {
       const pc = st.pj && k.pajama ? shade(k.pajama, -0.1) : k.pants;
       rr(c, -66, -138, 54, 132, 22, pc); rr(c, 12, -138, 54, 132, 22, pc);

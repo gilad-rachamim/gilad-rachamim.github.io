@@ -530,13 +530,13 @@
    "focus": 0,
    "a": [
     {
-     "k": "eved",
+     "k": "memune",
      "x": -300,
      "emotion": "worry",
      "pose": "hold"
     },
     {
-     "k": "eved",
+     "k": "memune",
      "x": 20,
      "emotion": "worry",
      "pose": "hold"
@@ -574,7 +574,7 @@
      "s": 1.0
     },
     {
-     "k": "eved",
+     "k": "memune",
      "x": -380,
      "emotion": "worry",
      "pose": "hold",
