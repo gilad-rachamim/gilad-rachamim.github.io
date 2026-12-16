@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   if (!window.KCard) return;
+  var LG = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
+  function tt(d) { return d[LG] || d.he; }
   var $ = function (id) { return document.getElementById(id); };
   var form = $('qr-form'), typeEl = $('qr-type'), err = $('qr-err');
   var T = window.KCard.THEMES;
@@ -11,8 +13,8 @@
   if (!T.fresh) T.fresh = { bg1: '#0f4d31', bg2: '#1f7d4f', frame: '#f6dc74', title: '#fff6c9', text: '#f3fbf4', sub: '#f6dc74', foot: '#bfe3cb' };
   if (!T.coffee) T.coffee = { bg1: '#2a1a12', bg2: '#4d3021', frame: '#d9a066', title: '#f3d2a2', text: '#f7ece0', sub: '#d9a066', foot: '#c2a78a' };
   if (!T.sunny) T.sunny = { bg1: '#fff3c2', bg2: '#ffd45e', frame: '#b23a1c', title: '#9e2a12', text: '#2b1a0e', sub: '#b23a1c', foot: '#6b4a2e' };
-  var TITLES = { link: 'סורקים ונכנסים', wa: 'כתבו לנו בווטסאפ', tel: 'התקשרו אלינו', wifi: 'וויפיי לאורחים', text: '' };
-  var SUBS = { link: 'סורקים במצלמה של הטלפון', wa: 'סורקים במצלמה, וההודעה נפתחת', tel: 'סורקים במצלמה, והשיחה מוכנה', wifi: 'סורקים במצלמה ומתחברים', text: 'סורקים במצלמה של הטלפון' };
+  var TITLES = { link: tt({ he: 'סורקים ונכנסים', fr: 'Scannez et entrez' }), wa: tt({ he: 'כתבו לנו בווטסאפ', fr: 'Écrivez-nous sur WhatsApp' }), tel: tt({ he: 'התקשרו אלינו', fr: 'Appelez-nous' }), wifi: tt({ he: 'וויפיי לאורחים', fr: 'Wi-Fi pour nos clients' }), text: '' };
+  var SUBS = { link: tt({ he: 'סורקים במצלמה של הטלפון', fr: 'Scannez avec l’appareil photo du téléphone' }), wa: tt({ he: 'סורקים במצלמה, וההודעה נפתחת', fr: 'Scannez, et le message s’ouvre' }), tel: tt({ he: 'סורקים במצלמה, והשיחה מוכנה', fr: 'Scannez, et l’appel est prêt' }), wifi: tt({ he: 'סורקים במצלמה ומתחברים', fr: 'Scannez pour vous connecter' }), text: tt({ he: 'סורקים במצלמה של הטלפון', fr: 'Scannez avec l’appareil photo du téléphone' }) };
 
   function intl(p) { p = String(p || '').replace(/[^\d+]/g, ''); if (p.indexOf('+') === 0) return p.slice(1); if (p.indexOf('0') === 0) return '972' + p.slice(1); return p; }
   function wesc(s) { return String(s).replace(/([\\;,:"])/g, '\\$1'); }
@@ -46,7 +48,7 @@
           c.width = Math.max(1, Math.round(im.width * s)); c.height = Math.max(1, Math.round(im.height * s));
           c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
           var url = c.toDataURL('image/png'); try { localStorage.setItem('esek-qr-logo', url); } catch (e) {}
-          setLogo(url); if (window.toolUsed) window.toolUsed('esek_qr', { action: 'logo' });
+          setLogo(url); if (window.toolUsed) window.toolUsed('esek_qr' + (LG === 'he' ? '' : '_' + LG), { action: 'logo' });
         };
         im.src = r.result;
       };
@@ -64,7 +66,7 @@
       new window.QRCode(hold, { text: text, width: 1024, height: 1024, colorDark: '#000000', colorLight: '#ffffff', correctLevel: logoImg ? window.QRCode.CorrectLevel.H : window.QRCode.CorrectLevel.M });
       cache.cv = hold.querySelector('canvas');
       err.hidden = true;
-    } catch (e) { err.textContent = 'הטקסט ארוך מדי בשביל קוד אחד. כדאי לקצר.'; err.hidden = false; }
+    } catch (e) { err.textContent = tt({ he: 'הטקסט ארוך מדי בשביל קוד אחד. כדאי לקצר.', fr: 'Le texte est trop long pour un seul code. Raccourcissez-le.' }); err.hidden = false; }
     return cache.cv;
   }
   function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
@@ -75,7 +77,7 @@
     [].forEach.call(form.querySelectorAll('[data-qt]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-qt') === t ? 'true' : 'false'); });
     [].forEach.call(form.querySelectorAll('[data-qf]'), function (f) { f.hidden = f.getAttribute('data-qf').split(' ').indexOf(t) < 0; });
     var ti = $('qr-title'), su = $('qr-sub');
-    ti.placeholder = TITLES[t] || 'כותרת'; su.placeholder = SUBS[t];
+    ti.placeholder = TITLES[t] || tt({ he: 'כותרת', fr: 'Titre' }); su.placeholder = SUBS[t];
   }
   form.addEventListener('click', function (e) {
     var b = e.target.closest('[data-qt]'); if (!b) return;
@@ -87,18 +89,18 @@
   // הגיעו מהתפריט הדיגיטלי: #u=<קישור>&t=<שם העסק>
   var hp = new URLSearchParams(location.hash.slice(1));
   if (hp.get('u')) {
-    try { localStorage.setItem('esek-qr', JSON.stringify({ type: 'link', url: hp.get('u'), title: 'התפריט שלנו', sub: (hp.get('t') ? hp.get('t') + ' · ' : '') + 'סורקים במצלמה של הטלפון', theme: 'white', size: 'a5' })); } catch (e) {}
+    try { localStorage.setItem('esek-qr', JSON.stringify({ type: 'link', url: hp.get('u'), title: tt({ he: 'התפריט שלנו', fr: 'Notre menu' }), sub: (hp.get('t') ? hp.get('t') + ' · ' : '') + tt({ he: 'סורקים במצלמה של הטלפון', fr: 'Scannez avec l’appareil photo du téléphone' }), theme: 'white', size: 'a5' })); } catch (e) {}
     history.replaceState(null, '', location.pathname);
   }
 
   var k = window.KCard.init({
-    form: 'qr-form', canvas: 'qr-canvas', key: 'esek-qr', tool: 'esek_qr', theme: 'white', bsd: false, printSize: 'a5',
+    form: 'qr-form', canvas: 'qr-canvas', key: 'esek-qr', tool: 'esek_qr' + (LG === 'he' ? '' : '_' + LG), theme: 'white', bsd: false, printSize: 'a5',
     keep: ['type', 'url', 'phone', 'msg', 'ssid', 'sec', 'text', 'title', 'sub', 'theme', 'size'],
     ids: { dl: 'qr-dl', share: 'qr-share', print: 'qr-print', tip: 'qr-tip' },
     valid: function (k) { return !!data(k.val); },
-    fname: function (k) { return 'QR-' + (k.val('title') || TITLES[k.val('type')] || 'קוד'); },
+    fname: function (k) { return 'QR-' + (k.val('title') || TITLES[k.val('type')] || tt({ he: 'קוד', fr: 'Code' })); },
     text: function (k) { return data(k.val); },
-    onChange: function () { form.querySelector('[name=foot]').value = 'נוצר בחינם · כלים לעסק קטן'; },
+    onChange: function () { form.querySelector('[name=foot]').value = tt({ he: 'נוצר בחינם · כלים לעסק קטן', fr: 'Créé gratuitement · outils pour petite entreprise' }); },
     draw: function (k, th, W, H, M) {
       var ctx = k.ctx, v = k.val, t = v('type'), d = data(v), tall = H > W * 1.3;
       var title = v('title') || TITLES[t] || '', sub = v('sub') || SUBS[t];
@@ -119,9 +121,9 @@
           ctx.drawImage(logoImg, lx + (L - lw) / 2, ly + (L - lh) / 2, lw, lh);
         }
       }
-      else { ctx.fillStyle = '#9a968c'; ctx.font = '600 40px ' + k.SANS; ctx.textAlign = 'center'; ctx.fillText(d ? 'הקוד ארוך מדי' : 'כאן יופיע הקוד', W / 2, cy); }
+      else { ctx.fillStyle = '#9a968c'; ctx.font = '600 40px ' + k.SANS; ctx.textAlign = 'center'; ctx.fillText(d ? tt({ he: 'הקוד ארוך מדי', fr: 'Le code est trop long' }) : tt({ he: 'כאן יופיע הקוד', fr: 'Le code apparaîtra ici' }), W / 2, cy); }
       var extra = [];
-      if (t === 'wifi' && v('ssid')) { extra.push(['רשת: ' + v('ssid'), '700', tall ? 60 : 34, 'sans', th.text, 8]); if ($('qr-showpass').checked && v('pass') && v('sec') !== 'nopass') extra.push(['סיסמה: ' + v('pass'), '700', tall ? 60 : 34, 'sans', th.text, 8]); }
+      if (t === 'wifi' && v('ssid')) { extra.push([tt({ he: 'רשת: ', fr: 'Réseau : ' }) + v('ssid'), '700', tall ? 60 : 34, 'sans', th.text, 8]); if ($('qr-showpass').checked && v('pass') && v('sec') !== 'nopass') extra.push([tt({ he: 'סיסמה: ', fr: 'Mot de passe : ' }) + v('pass'), '700', tall ? 60 : 34, 'sans', th.text, 8]); }
       if ((t === 'wa' || t === 'tel') && v('phone')) extra.push([v('phone'), '700', tall ? 64 : 38, 'sans', th.text, 8]);
       k.stack([[sub || null, '600', tall ? 58 : 36, 'sans', th.sub, 14]].concat(extra), W, y + S + pad + (tall ? 36 : 20), H - M - (H < 800 ? 50 : 80), W - 2 * M - 80);
     }
