@@ -1,8 +1,10 @@
 /* ספירת מילים ותווים: הטקסט נשאר בדפדפן ולא נשלח לשום מקום */
 (function () {
+  var LANG = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
+  function L(o) { return o[LANG] || o.he; }
   var ta = document.getElementById('sm-txt'); if (!ta) return;
   function $(i) { return document.getElementById(i); }
-  function fmt(n) { return n.toLocaleString('he-IL'); }
+  function fmt(n) { return n.toLocaleString(LANG === 'fr' ? 'fr-FR' : 'he-IL'); }
   function run() {
     var t = ta.value, tr = t.trim();
     var words = tr ? tr.split(/\s+/).length : 0;
@@ -12,11 +14,11 @@
     $('sm-w').textContent = fmt(words); $('sm-c').textContent = fmt(chars); $('sm-n').textContent = fmt(nosp);
     $('sm-s').textContent = fmt(sent); $('sm-p').textContent = fmt(paras);
     var sec = Math.round(words / 200 * 60), sp = Math.round(words / 130 * 60);
-    function tm(s) { return s < 60 ? s + ' שניות' : Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + ' דקות'; }
+    function tm(s) { return s < 60 ? s + L({ he: ' שניות', fr: ' s' }) : Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + L({ he: ' דקות', fr: ' min' }); }
     $('sm-r').textContent = words ? tm(sec) : '0'; $('sm-d').textContent = words ? tm(sp) : '0';
     [].forEach.call(document.querySelectorAll('#sm-lim tr[data-max]'), function (r) {
       var max = +r.dataset.max, c = r.querySelector('.sm-st');
-      c.textContent = chars <= max ? '✓ נשארו ' + fmt(max - chars) : '✗ חריגה של ' + fmt(chars - max);
+      c.textContent = chars <= max ? L({ he: '✓ נשארו ', fr: '✓ reste ' }) + fmt(max - chars) : L({ he: '✗ חריגה של ', fr: '✗ dépassement de ' }) + fmt(chars - max);
       c.style.color = chars <= max ? '' : '#b3261e';
     });
     try { localStorage.setItem('kelim_sfirat_milim', t.slice(0, 20000)); } catch (e) {}
