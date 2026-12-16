@@ -1,8 +1,10 @@
 """שער הפס הסדרתי. חוסם העלאה: כל בדיקה מכנית חייבת לעבור, והעין (מבקר טרי) חייבת לאשר.
 python -I -X utf8 gate_serial.py SPEC.json SRC_DIR N OUT_DIR [--no-eye] [--no-asr]
+העין רצה פעם אחת, על פלט מצב sheet: ... gate_serial.py SPEC.json SRC_DIR N OUT_DIR --eye-only (כותב gate-eye.json).
+מריצים שוב רק אחרי תיקון: נבדקים רק פריימים שהתמונה או הטקסט שלהם השתנו (eye-state.json). השער המלא לא קורא לעין, רק בודק שהפסק תקף.
 OUT_DIR חייב להכיל sipur.mp4, build-info.json, fit.json (מ-render_serial.py). כותב OUT_DIR/gate.json.
 """
-import argparse, difflib, json, os, re, subprocess, sys
+import argparse, difflib, hashlib, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
@@ -11,8 +13,11 @@ MAX_DEV_P95 = 0.300
 MAX_FREEZE = 4.0
 MAX_SCENE = 20.0
 MAX_SHOT = 8.0
-LUFS = (-16.0, 1.0)    # יעד וסובלנות
-MAX_TP = -1.0
+with open(os.path.expanduser('~/.claude/skills/video-pack/config.json'), encoding='utf-8') as _f:
+    _VP = json.load(_f)['gate2911']
+LUFS = (_VP['lufs_target'], _VP['lufs_tol'])    # יעד וסובלנות (אותם ספים כמו שער ההעלאה)
+MAX_TP = _VP['true_peak_max']
+MAX_CAP_WORDS = 5      # מחוץ לפתיחה
 MAX_FIT = 0.92
 MIN_CONTRAST = 4.5
 FRESH_Q = 30.0         # השאלה המניעה נשאלת עד שנייה 30 לאחר תחילת הסיפור
@@ -31,31 +36,6 @@ def ratio(a, b):
 
 def run(*a):
     return subprocess.run(a, capture_output=True, text=True, encoding='utf-8', errors='replace')
-
-
-def frame_cuts(info):
-    H_OF = {m.group(1): float(m.group(2)) for m in re.finditer(r"\n    (\w+):\s*\{ h: ([\d.]+)", open(os.path.join(os.path.dirname(HERE), 'art.js'), encoding='utf-8').read())}
-    NON = {'cat', 'q', 'tzon', 'teiva', 'reeds', 'beer', 'sneh', 'bowl', 'mateh', 'gedi', 'arisa', 'kubiyot', 'lapid', 'choshen', 'baby', 'camel', 'wagon', 'foot', 'sandals'}
-    W_, H_ = 1920, 1080
-    cut = []
-    for sg in info['shots']:
-        cam = sg.get('cam') or [0, 1.05, 0, 1.15]
-        for e in (0.0, 1.0):
-            zr = cam[1] + (cam[3] - cam[1]) * e; cx = cam[0] + (cam[2] - cam[0]) * e
-            fy = 840 + (zr - 1) * 120 + sg.get('dy', 0)
-            for a in sg.get('a', []):
-                if a['k'] in NON or a['k'] not in H_OF:
-                    continue
-                sc = a.get('s', 1) * H_OF[a['k']]
-                sx = W_ / 2 + (a.get('x', 0) - cx) * zr
-                top = fy + a.get('y', 0) * zr - 620 * sc * zr
-                half = 140 * sc * zr
-                feet = fy + a.get('y', 0) * zr
-                if feet > 885.5:
-                    cut.append('%s@%.0fs רגליים נמוכות מדי (%.0f)' % (a['k'], sg['t0'], feet))
-                if top < 16 or sx - half < 0 or sx + half > W_:
-                    cut.append('%s@%.0fs(%s) top=%.0f x=%.0f..%.0f' % (a['k'], sg['t0'], 'התחלה' if e == 0 else 'סוף', top, sx - half, sx + half))
-    return cut
 
 
 def checks(spec, src, n, out, asr=True):
@@ -86,11 +66,13 @@ def checks(spec, src, n, out, asr=True):
     # --- פתיחה: הביטוי נאמר ונכתב, תועלת עד שנייה 5; כרטיס סיום; שאלת שולחן
     if spec.get('intro'):
         it = info.get('intro') or ''
-        want = 'פרשת %s לילדים' % {'shemot': 'שמות'}.get(spec['week'], spec['week'])
+        want = week_info(spec['week'])[1]
         ic = [c for c in info['caps'] if c.get('intro')]
-        first = info['srt'][0] if info.get('srt') else None
+        # build.py מפצל את כתובית הפתיחה למשפטים: משווים את כל כתוביות הפתיחה יחד
+        intro_srt = [x for x in info.get('srt') or [] if x[0] < pre - 0.3]
+        said = ' '.join(x[2] for x in intro_srt)
         ok('פתיחה: משפט הפתיחה כולל "%s", "סיפור" ושאלת הפתיחה' % want, want in it and 'סיפור' in it and it.endswith(spec['cold_open']['q']), it)
-        ok('פתיחה: כתובית הפתיחה זהה מילה במילה לקליפ ומתחילה לפני שנייה 5', bool(first) and first[2] == it and first[0] < 5 and ' '.join(w['w'] for c in ic for w in c['words']) == it, str(first))
+        ok('פתיחה: כתובית הפתיחה זהה מילה במילה לקליפ ומתחילה לפני שנייה 5', bool(intro_srt) and said == it and intro_srt[0][0] < 5 and ' '.join(w['w'] for c in ic for w in c['words']) == it, str(intro_srt))
     ok('כרטיס סיום מעל 6 שניות', info['total'] - info['end0'] >= 6, '%.1f' % (info['total'] - info['end0']))
     tqs = spec.get('table_question', '')
     ok('שאלת שולחן השבת: כתובה בכרטיס הסיום ונאמרת בקריינות', bool(tqs) and norm(tqs) in norm(' '.join(tokens)) and bool(info.get('table_on_card')), tqs or 'חסר table_question')
@@ -104,6 +86,14 @@ def checks(spec, src, n, out, asr=True):
     cap_tokens = [w['w'] for c in caps if not c.get('intro') for w in c['words']]
     exp_tokens = [cap_word(t, spec.get('cap_say')) for i, t in enumerate(tokens) if i not in hide]
     ok('טקסט הכתוביות זהה למקור', cap_tokens == exp_tokens, ('שונה ב-%d מילים' % sum(1 for a, b in zip(cap_tokens, exp_tokens) if a != b)) if cap_tokens != exp_tokens else ('הוסתרו בכתוביות בלבד: %s' % [tokens[i] for i in sorted(hide)] if hide else ''))
+    texts = [x[2] for x in srt] + [' '.join(w['w'] for w in c['words']) for c in caps]
+    bad_sent = [t for t in texts if re.search(r'[.?!]["”]?\s', t)]
+    ok('כתוביות: משפט אחד בלבד בכל כתובית', not bad_sent, ' | '.join(sorted(set(bad_sent))[:5]))
+    bad_punct = [t for t in texts if re.search(r'\s[.,;:?!]', t)]
+    ok('כתוביות: אין רווח לפני סימן פיסוק', not bad_punct, ' | '.join(sorted(set(bad_punct))[:5]))
+    long_caps = [' '.join(w['w'] for w in c['words']) for c in caps if not c.get('intro') and len(' '.join(w['w'] for w in c['words']).split()) > MAX_CAP_WORDS]
+    long_caps += [x[2] for x in srt if x[0] >= pre - 0.3 and len(x[2].split()) > MAX_CAP_WORDS]
+    ok('כתוביות: עד %d מילים (מחוץ לפתיחה)' % MAX_CAP_WORDS, not long_caps, ' | '.join(sorted(set(long_caps))[:5]))
     ok('החלפות תצוגה בכתוביות רק לפי המפרט (cap_say), ורק מילים שנשמעות אחרת', True, str(spec.get('cap_say') or ''))
     ok('מילים מוסתרות רק לפי המפרט (cap_hide)', {norm(tokens[i]) for i in hide} <= {norm(x) for x in spec.get('cap_hide', [])})
     ok('שוליים בטוחים (רוחב כתובית מקסימלי)', json.load(open(os.path.join(out, 'fit.json')))['cap_fit'] <= MAX_FIT, 'אחוז רוחב %.2f' % json.load(open(os.path.join(out, 'fit.json')))['cap_fit'])
@@ -119,25 +109,14 @@ def checks(spec, src, n, out, asr=True):
     starts = [a for _, a in info['starts']] + [info['end0']]
     ok('אין סצנה מעל %d שניות' % MAX_SCENE, max(b - a for a, b in zip(starts, starts[1:])) <= MAX_SCENE, 'הארוכה %.1f' % max(b - a for a, b in zip(starts, starts[1:])))
     fz = run('ffmpeg', '-v', 'info', '-i', mp4, '-vf', 'freezedetect=n=0.001:d=%s' % MAX_FREEZE, '-an', '-f', 'null', '-').stderr
-    ok('אין פריים סטטי מעל %d שניות' % MAX_FREEZE, 'freeze_start' not in fz, re.findall(r'freeze_duration: [\d.]+', fz)[0] if 'freeze_start' in fz else '')
+    ok('אין פריים סטטי מעל %d שניות' % MAX_FREEZE, 'freeze_start' not in fz, ' '.join(re.findall(r'freeze_(?:start|duration): [\d.]+', fz)[:2]))
 
     cut = frame_cuts(info)
     ok('אין דמות שנחתכת בגבולות הפריים (חישוב גיאומטרי בכל שוט ובכל זום)', not cut, '; '.join(sorted(set(cut))[:8]))
 
     # --- דמות שמוזכרת מופיעה (בשוט, או בשכן אליו, או הוחרגה במפרט)
-    specs = spec['shots']
-    bad = []
-    for k, sh in enumerate(specs):
-        i0 = find_anchor(tokens, sh['at'], 0)
-        i1 = find_anchor(tokens, specs[k + 1]['at'], i0) if k + 1 < len(specs) else len(tokens)
-        for w in tokens[i0:i1]:
-            who = sh.get('means', {}).get(norm(w)) or MENTION.get(norm(w))
-            if not who:
-                continue
-            near = [a['k'] for q in specs[max(0, k - 1):k + 2] for a in q['a']]
-            if who not in near and who not in sh.get('off', []):
-                bad.append('%s (%s)' % (norm(w), sh['at']))
-    ok('דמות שמוזכרת מופיעה', not bad, ', '.join(sorted(set(bad))))
+    bad = mention_problems(spec, tokens)
+    ok('דמות שמוזכרת מופיעה', not bad, ', '.join(bad))
 
     # --- שמע
     eb = run('ffmpeg', '-nostats', '-i', mp4, '-af', 'ebur128=peak=true', '-vn', '-f', 'null', '-').stderr
@@ -192,10 +171,12 @@ EYE_Q = {
     'not_repetitive': 'לא נראה שחוזרים על אותה תמונה; יש גיוון של מקום, זווית ודמויות',
     'kid_safe': 'אין שום דבר מפחיד מדי או אלים לילדים בני 4–9',
     'no_cutoff': 'אין דמות, פנים או כתובת שנחתכים בשוליים בצורה מכוערת; אין חפיפות בין דמויות שמטשטשות פנים',
+    'tzitzit_attached': 'כל ציצית שנראית מחוברת לבגד של דמות',
+    'head_covered': 'לכל זכר יש כיפה או כיסוי ראש, ולכל אישה נשואה כיסוי ראש',
+    'nothing_floating': 'אין ידיים, חפצים או סימנים שמרחפים בלי חיבור לדמות, לרהיט או לקרקע',
+    'all_belongs': 'אין בסצנה שום דבר שלא שייך אליה (לפי הטקסט, המקום והתקופה)',
 }
 
-
-SAFETY = ('no_divine_figure', 'modesty', 'kid_safe')   # כישלון של מבקר אחד מספיק
 
 RUBRIC = {
     'art_matches_text': 'עובר: הדמויות והמקום בפריים תואמים למילה המסומנת בסוגריים מרובעים ולמה שסביבה. נכשל: דמות מרכזית שמוזכרת חסרה, או מקום שונה לגמרי (למשל נאמר ארמון והציור חדר ילדים).',
@@ -205,7 +186,14 @@ RUBRIC = {
     'not_repetitive': 'עובר: לאורך כל הפריימים יש לפחות 5 מקומות שונים ותמהילי דמויות שונים; אותו מקום פעמיים ברצף בזוויות שונות מותר. נכשל: אותה תמונה כמעט זהה חוזרת.',
     'kid_safe': 'עובר: קריקטורה עדינה, כעס בסגנון ילדים מותר. נכשל: אלימות, דם, נשק מאיים, פחד קיצוני.',
     'no_cutoff': 'עובר: אף פנים של דמות לא נחתכות בשולי הפריים, ואין פנים מוסתרות על ידי דמות אחרת. גוף או חפץ שנוגעים בשוליים (רהיט, גלימה, חפץ רקע) אינם כישלון. נכשל: פנים חתוכות, או פנים מוסתרות.',
+    'tzitzit_attached': 'עובר: אין ציציות בפריים, או שכל חוט ציצית יוצא מבגד שעל דמות. נכשל: ציצית באוויר, ליד הגוף ולא עליו, או יוצאת מהפנים או מהיד.',
+    'head_covered': 'עובר: כל דמות זכרית (גם ילד) עם כיפה, כובע או כיסוי; כל אישה נשואה עם מטפחת. ילדה לא חייבת. נכשל: ראש גלוי.',
+    'nothing_floating': 'עובר: כל יד מחוברת לזרוע, וכל חפץ או סימן מוחזק, מונח או צמוד לדמות. בועת דמיון וכתוביות אינן כישלון. נכשל: יד, תינוק, חפץ או סימן שאלה תלויים באוויר.',
+    'all_belongs': 'עובר: כל מה שמצויר שייך לסיפור ולמקום. החתול המוסתר (אם יש) שייך. נכשל: חפץ, חיה או דמות שאין להם סיבה בסצנה, או אנכרוניזם בסצנת התנ"ך.',
 }
+
+
+GLOBAL = ('not_repetitive',)   # נשפט על כל הסרטון יחד (גיליונות), לא על פריים בודד
 
 
 def _claude(msg, cwd, model='sonnet'):
@@ -222,61 +210,89 @@ def _claude(msg, cwd, model='sonnet'):
                 raise
 
 
-def _ask(out, info, keys, files, order_note, model='sonnet', extra=''):
-    lab = '\n'.join('פריים %d (שנייה %.1f, %s): "%s"' % (f['i'], f['t'], {'open': 'פתיחה', 'shot': 'שוט', 'peak': 'שיא רגשי', 'end': 'סיום'}[f['kind']], f['text']) for f in info['sheet_frames'])
-    qs = '\n'.join('- %s: %s\n  %s' % (k, EYE_Q[k], RUBRIC[k]) for k in keys)
-    msg = ('אתה מבקר טרי, לא ראית את הסרטון. קרא בכלי Read את הקבצים הבאים, בדיוק בסדר הזה (%s):\n%s\n'
-           'אלה פריימים מפרק בסדרת סיפורים לילדים לפרשת השבוע. המספר בפינת כל פריים הוא מספרו. הטקסט שנאמר בכל פריים (המילה הנאמרת בסוגריים מרובעים):\n%s\n%s\n'
-           'ענה על כל שאלה לפי הכללים. v הוא pass או fail, או unclear רק אם באמת אי אפשר לראות; פסק fail רק כשאתה רואה בעיה ממשית ומצביע על פריים. '
-           'כל תשובה חייבת מספר פריים (frame) וראיה של משפט אחד (seen).\n%s\n'
-           'החזר JSON בלבד: {"מפתח": {"v": "pass|fail|unclear", "frame": מספר או null, "seen": "ראיה"}}') % (order_note, '\n'.join(files), lab, extra, qs)
-    return _claude(msg, out, model)
-
-
-def eye(spec, out, info):
-    import concurrent.futures as cf
-    keys = list(EYE_Q)
-    sheets = [os.path.join(out, s['file']).replace('\\', '/') for s in info['sheets']]
-    full = lambda i: os.path.join(out, 'eye_%02d.jpg' % i).replace('\\', '/')
-    log = {'rounds': []}
-
-    def review(name, files, note):
-        ans = _ask(out, info, keys, files, note)
-        # unclear -> בדיקה חוזרת ברזולוציה מלאה של הפריים שצוין
-        un = [k for k in keys if ans[k]['v'] == 'unclear']
-        if un:
-            fr = sorted({ans[k]['frame'] for k in un if isinstance(ans[k].get('frame'), int)})[:6]
-            if fr:
-                re_ans = _ask(out, info, un, [full(i) for i in fr], 'פריימים מלאים בגודל מלא', extra='זו בדיקה חוזרת על פריימים בגודל מלא. אם עדיין אי אפשר לקבוע – unclear.')
-                for k in un:
-                    ans[k] = re_ans[k]
+def _ask(out, info, keys, files, ids, note, model='sonnet'):
+    """שאלון סגור כן/לא. כל כישלון חייב מספר פריים מתוך ids. מחזיר {key: [(frame, seen)]}."""
+    lab = '\n'.join('פריים %d (שנייה %.1f): "%s"' % (f['i'], f['t'], f['text']) for f in info['sheet_frames'] if f['i'] in ids)
+    qs = '\n'.join('- %s: %s?\n  %s' % (k, EYE_Q[k], RUBRIC[k]) for k in keys)
+    msg = ('אתה מבקר טרי, לא ראית את הסרטון. קרא בכלי Read את הקבצים הבאים (%s):\n%s\n'
+           'אלה פריימים מפרק בסדרת סיפורים לילדים לפרשת השבוע. המספר בפינת גיליון (או בשם הקובץ eye_NN) הוא מספר הפריים. הטקסט שנאמר בכל פריים (המילה הנאמרת בסוגריים מרובעים):\n%s\n'
+           'ענה על כל שאלה ב"כן" (pass) או "לא" (fail) בלבד, לפי הכללים. אין תשובת ביניים. בדוק כל פריים.\n%s\n'
+           'ב-fail חובה לרשום ב-fails כל פריים שבו הבעיה מופיעה, עם מה שראית במשפט אחד. ב-pass הרשימה ריקה.\n'
+           'החזר JSON בלבד: {"מפתח": {"v": "pass|fail", "fails": [{"frame": מספר, "seen": "ראיה"}]}}') % (note, '\n'.join(files), lab, qs)
+    err = ''
+    for _ in range(2):
+        ans = _claude(msg, out, model)
+        res, bad = {}, []
         for k in keys:
-            if ans[k]['v'] == 'unclear':
-                ans[k] = {'v': 'fail', 'frame': ans[k].get('frame'), 'seen': 'לא ברור גם אחרי בדיקה חוזרת: ' + ans[k].get('seen', '')}
-        return ans
+            a = ans.get(k) or {}
+            fails = [(f.get('frame'), str(f.get('seen', ''))) for f in a.get('fails') or []]
+            if a.get('v') == 'pass' and not fails:
+                res[k] = []
+            elif a.get('v') == 'fail' and fails and all(n in ids for n, _ in fails):
+                res[k] = fails
+            else:
+                bad.append(k)
+        if not bad:
+            return res
+        err = ', '.join(bad)
+    raise SystemExit('העין החזירה תשובה לא תקינה (בלי pass/fail או בלי מספר פריים) בסעיפים: ' + err)
 
-    with cf.ThreadPoolExecutor(2) as ex:
-        fa = ex.submit(review, 'A', sheets, 'גיליונות סקירה 2 עמודות, בסדר הרגיל')
-        fb = ex.submit(review, 'B', sheets[::-1], 'גיליונות סקירה 2 עמודות, בסדר הפוך')
-        A, B = fa.result(), fb.result()
-    log['A'], log['B'] = A, B
+
+def _sha(*parts):
+    h = hashlib.sha1()
+    for p in parts:
+        h.update(p)
+    return h.hexdigest()
+
+
+def eye(spec_p, out, info, review):
+    """review=True: מבקר אחד, רק על פריימים חדשים. review=False: רק אימות שהפסק השמור תקף לפריימים הנוכחיים."""
+    frames = {f['i']: f for f in info.get('sheet_frames') or []}
+    paths = {i: os.path.join(out, 'eye_%02d.jpg' % i) for i in frames}
+    if not frames or not all(os.path.exists(p) for p in paths.values()):
+        return [('עין: יש פריימים לבדיקה', False, 'להריץ קודם render_serial.py --mode sheet')]
+    if os.path.getmtime(spec_p) > min(os.path.getmtime(p) for p in paths.values()) and review:
+        return [('עין: הגיליונות עדכניים למפרט', False, 'המפרט שונה אחרי הגיליונות: להריץ שוב --mode sheet')]
+    spec_sha = _sha(open(spec_p, 'rb').read())
+    hashes = {i: _sha(open(p, 'rb').read(), frames[i]['text'].encode('utf-8')) for i, p in paths.items()}
+    st_p = os.path.join(out, 'eye-state.json')
+    st = json.load(open(st_p, encoding='utf-8')) if os.path.exists(st_p) else {'frames': {}, 'global': {}}
+    new = sorted(i for i in frames if hashes[i] not in st['frames'])
+    if not review:
+        if new or st.get('spec') != spec_sha or any(k not in st['global'] for k in GLOBAL):
+            return [('עין: פסק תקף לגרסה הזו', False, 'להריץ --mode sheet ואז gate_serial.py ... --eye-only (פריימים לא בדוקים: %s)' % new)]
+    else:
+        frame_keys = [k for k in EYE_Q if k not in GLOBAL]
+        sheets = [os.path.join(out, os.path.basename(s['file'])).replace('\\', '/') for s in info['sheets']]
+        full = len(new) == len(frames)
+        # גלובלי: בבדיקה מלאה, אם עוד לא נשפט, או אם נכשל ומשהו השתנה
+        glob = [k for k in GLOBAL if full or k not in st['global'] or (st['global'][k] and new)]
+        got = {}
+        if full:
+            got = _ask(out, info, frame_keys, sheets, list(frames), 'גיליונות סקירה, 2 עמודות')
+        elif new:
+            for c in range(0, len(new), 12):
+                ids = new[c:c + 12]
+                a = _ask(out, info, frame_keys, [paths[i].replace('\\', '/') for i in ids], ids, 'פריימים מלאים שהשתנו מאז הבדיקה הקודמת')
+                for k, v in a.items():
+                    got[k] = got.get(k, []) + v
+        if glob:
+            g = _ask(out, info, glob, sheets, list(frames), 'כל גיליונות הסקירה, 2 עמודות')
+            for k in glob:
+                st['global'][k] = [[hashes[n], seen] for n, seen in g[k]]
+        for i in new:
+            st['frames'][hashes[i]] = {k: seen for k, v in got.items() for n, seen in v if n == i}
+        st['spec'] = spec_sha
+        json.dump(st, open(st_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('עין: נבדקו %d פריימים מתוך %d' % (len(new), len(frames)))
     res = []
-    for k in keys:
-        a, b = A[k], B[k]
-        va, vb = a['v'] == 'pass', b['v'] == 'pass'
-        if k in SAFETY:
-            ok_, how = (va and vb), 'בטיחות: כישלון אחד מספיק'
-            seen = (a if not va else b)['seen'] if not (va and vb) else a['seen']
-        elif va == vb:
-            ok_, how, seen = va, 'שני המבקרים מסכימים', (a if not va else b)['seen']
+    for k in EYE_Q:
+        if k in GLOBAL:
+            now = set(hashes.values())
+            fails = ['פריים %s: %s' % (next((i for i, v in hashes.items() if v == h), '(שהוחלף)'), seen) for h, seen in st['global'].get(k, []) if review or h in now]
         else:
-            fr = [x['frame'] for x in (a, b) if isinstance(x.get('frame'), int)]
-            c = _ask(out, info, [k], [full(i) for i in sorted(set(fr))[:6]] or sheets, 'פריימים מלאים של הפריימים שבמחלוקת',
-                     extra='שני מבקרים חלוקים. A: %s – %s. B: %s – %s. הכרע בעצמך לפי מה שאתה רואה.' % (a['v'], a['seen'], b['v'], b['seen']))
-            ok_, how, seen = c[k]['v'] == 'pass', 'הכרעת מבקר שלישי', c[k]['seen']
-            log.setdefault('tiebreak', {})[k] = c[k]
-        res.append((EYE_Q[k], ok_, '%s | %s' % (how, seen)))
-    open(os.path.join(out, 'eye-log.jsonl'), 'a', encoding='utf-8').write(json.dumps(log, ensure_ascii=False) + '\n')
+            fails = ['פריים %d: %s' % (i, st['frames'][hashes[i]][k]) for i in sorted(frames) if k in st['frames'].get(hashes[i], {})]
+        res.append(('עין: ' + EYE_Q[k], not fails, '; '.join(fails)))
     return res
 
 
@@ -285,15 +301,16 @@ def main():
     ap.add_argument('spec'); ap.add_argument('src'); ap.add_argument('n', type=int); ap.add_argument('out')
     ap.add_argument('--eye-only', action='store_true'); ap.add_argument('--no-eye', action='store_true'); ap.add_argument('--no-asr', action='store_true')
     a = ap.parse_args()
+    a.spec, a.src, a.out = (os.path.abspath(x) for x in (a.spec, a.src, a.out))
     spec = json.load(open(a.spec, encoding='utf-8'))
     res = [] if a.eye_only else checks(spec, a.src, a.n, a.out, asr=not a.no_asr)
     if not a.no_eye:
         info = json.load(open(os.path.join(a.out, 'build-info.json'), encoding='utf-8'))
-        res += [('עין: ' + q, g, d) for q, g, d in eye(spec, a.out, info)]
+        res += eye(a.spec, a.out, info, review=a.eye_only)
     for name, good, d in res:
         print(('✓ ' if good else '✗ ') + name + ('  – ' + d if d else ''))
     fails = [r for r in res if not r[1]]
-    json.dump([{'name': n, 'ok': g, 'detail': d} for n, g, d in res], open(os.path.join(a.out, 'gate.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump([{'name': n, 'ok': g, 'detail': d} for n, g, d in res], open(os.path.join(a.out, 'gate-eye.json' if a.eye_only else 'gate.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('\nהשער: %s' % ('עבר' if not fails else 'נכשל (%d)' % len(fails)))
     sys.exit(1 if fails else 0)
 

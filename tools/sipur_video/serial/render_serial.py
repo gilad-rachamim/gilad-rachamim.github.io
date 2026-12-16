@@ -19,6 +19,7 @@ def main():
     ap.add_argument('--mode', default='video', choices=['sheet', 'video', 'thumb', 'data'])
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
+    a.spec, a.src, a.out = (os.path.abspath(x) for x in (a.spec, a.src, a.out))
     with open(a.spec, encoding='utf-8') as f:
         spec = json.load(f)
     os.makedirs(a.out, exist_ok=True)
@@ -50,7 +51,7 @@ def main():
         json.dump({'cap_fit': fit}, open(os.path.join(a.out, 'fit.json'), 'w'))
         if a.mode == 'thumb':
             with open(os.path.join(a.out, 'thumbnail.jpg'), 'wb') as f:
-                f.write(base64.b64decode(page.evaluate('t => thumb(t)', {**spec['thumb'], 'parasha': 'פרשת שמות', 'kids': 'לילדים', 'chapter': 'פרק %d' % spec['n']})))
+                f.write(base64.b64decode(page.evaluate('t => thumb(t)', {**spec['thumb'], 'parasha': 'פרשת %s' % week_info(spec['week'])[0], 'kids': 'לילדים', 'chapter': 'פרק %d' % spec['n']})))
         elif a.mode == 'sheet':
             # שער העין: פריים לכל שוט מקורי (אמצע הקטע הראשון), ופריים שני לשוט רגשי; בנוסף פתיחה וסיום
             EMO = {'angry', 'worry', 'cry', 'wow', 'joy', 'pray'}
@@ -84,15 +85,17 @@ def main():
                 nm = 'eye_sheet_%d.jpg' % (c0 // 6)
                 with open(os.path.join(a.out, nm), 'wb') as f:
                     f.write(base64.b64decode(page.evaluate('a => sheet(a[0], a[1], a[2], a[3])', [[pick[i][0] for i in ids], 2, 960, ids])))
-                bi['sheets'].append({'file': nm, 'frames': ids})
+                bi['sheets'].append({'file': os.path.join(a.out, nm), 'frames': ids})
             json.dump(bi, open(os.path.join(a.out, 'build-info.json'), 'w', encoding='utf-8'), ensure_ascii=False)
             print('%d פריימים לעין' % len(pick))
         else:
             wav = os.path.join(a.out, '_mix.wav')
             R.save_wav(wav, R.mix(track, data['shots'], data['wows'], info['end0']))
+            mastered = os.path.join(a.out, '_master.wav')
+            print('מאסטרינג: %.1f LUFS, שיא %.1f dBFS' % master(wav, mastered))
             out = os.path.join(a.out, 'sipur.mp4')
             ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', 'mjpeg', '-i', '-',
-                                   '-i', wav, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-r', str(FPS),
+                                   '-i', mastered, '-ar', '48000', '-r', str(FPS),
                                    '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',
                                    '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
             for k in range(data['frames']):
@@ -103,6 +106,7 @@ def main():
             if ff.wait():
                 raise SystemExit('ffmpeg נכשל')
             os.remove(wav)
+            os.remove(mastered)
             print(out)
         if errors:
             raise SystemExit(errors[0])

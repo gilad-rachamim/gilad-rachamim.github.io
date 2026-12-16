@@ -56,18 +56,6 @@ def apply_patch(spec, n, words, track_v):
     return nw, out
 
 
-NON_PERSON = {'cat', 'q', 'tzon', 'teiva', 'reeds', 'beer', 'sneh', 'bowl', 'mateh', 'gedi', 'arisa', 'kubiyot', 'lapid', 'choshen', 'baby', 'camel', 'wagon', 'foot', 'sandals'}
-
-
-def cast_heights():
-    import re
-    return {m.group(1): float(m.group(2)) for m in re.finditer(r"\n    (\w+):\s*\{ h: ([\d.]+)", open(os.path.join(PIL, 'art.js'), encoding='utf-8').read())}
-
-
-FEET_MAX = 885   # קו הרצפה המקסימלי (פיקסלים): נשאר רווח של 40+ עד תיבת הכתובית
-TOP_MIN = 16
-
-
 def fit_cam(cam, actors, dy, H_OF):
     """מקטין זום ומזיז את הקרקע (dy) כך שבכל שוט: אין דמות שנחתכת בפריים ורגליה מעל קו הכתוביות (אותה גיאומטריה כמו gate_serial.frame_cuts).
     מחזיר (cam, dy)."""

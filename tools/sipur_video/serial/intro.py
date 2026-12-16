@@ -6,11 +6,12 @@ import json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'intro')
-PARASHA = {'shemot': 'שמות'}
+sys.path.insert(0, HERE)
+from common import week_info
 
 
 def intro_text(week, q):
-    return 'פרשת %s לילדים: סיפור בהמשכים. %s' % (PARASHA[week], q)
+    return '%s: סיפור בהמשכים. %s' % (week_info(week)[1], q)
 
 
 def main(week, ns):

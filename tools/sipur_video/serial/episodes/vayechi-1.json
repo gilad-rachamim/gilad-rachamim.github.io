@@ -1,0 +1,610 @@
+{
+ "week": "vayechi",
+ "n": 1,
+ "title": "ההבטחה",
+ "cold_open": {
+  "dur": 3.0,
+  "q": "למה בשבועה?",
+  "tag": "פרשת ויחי · פרק 1",
+  "shot": {
+   "at": "",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.25,
+    0,
+    1.45
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -200,
+     "pj": 1,
+     "emotion": "wow",
+     "pose": "cheeks"
+    },
+    {
+     "k": "yoav",
+     "x": 200,
+     "pj": 1,
+     "emotion": "wow"
+    }
+   ]
+  }
+ },
+ "intro": true,
+ "table_question": "אבא שלו לא האמין לו?",
+ "driving_question": {
+  "text": "למה בשבועה?",
+  "asked_at": "למה בשבועה",
+  "answer_episode": 5,
+  "asked_in": "cold_open"
+ },
+ "riddle_kids": "כמה שנים גר יעקב אבינו במצרים? רמז: יותר מעשר ופחות מעשרים.",
+ "wink_adults": "למבוגרים: פרשת ויחי \"סתומה\", אין לפניה רווח בספר התורה. רש\"י (בראשית מ\"ז, כ\"ח) מסביר שמשנפטר יעקב אבינו נסתמו עיניהם ולבם של ישראל מצרת השעבוד.",
+ "hidden": {
+  "k": "cat",
+  "hint": "חפשו את החתול בכל פרק"
+ },
+ "cliffhanger": {
+  "type": "closeup",
+  "from": "האם יהיה",
+  "teaser_line": "מחר: האם יעקב יקום?"
+ },
+ "next": {
+  "q": "מחר: האם יעקב יקום?",
+  "sub": "פרק 2: סבא מתיישב"
+ },
+ "wows": [
+  "בשבועה",
+  "ויוסף נשבע"
+ ],
+ "thumb": {
+  "title": [
+   "למה",
+   "בשבועה?"
+  ],
+  "pill": "פרשת ויחי · פרק 1",
+  "free": 1,
+  "shot": {
+   "at": "",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.3,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -220,
+     "pj": 1,
+     "emotion": "wow",
+     "pose": "chin"
+    },
+    {
+     "k": "yoav",
+     "x": 200,
+     "pj": 1,
+     "emotion": "wow"
+    },
+    {
+     "k": "q",
+     "x": 0,
+     "y": -330
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "at": "פרשת ויחי",
+   "bg": "bayit_layla",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.12
+   ],
+   "focus": 0,
+   "banner": "פרק 1: ההבטחה",
+   "a": [
+    {
+     "k": "ima",
+     "x": -260,
+     "pose": "gesture",
+     "emotion": "warm"
+    },
+    {
+     "k": "shira",
+     "x": 110,
+     "pj": 1,
+     "emotion": "joy",
+     "look": -0.5
+    },
+    {
+     "k": "yoav",
+     "x": 330,
+     "pj": 1,
+     "emotion": "joy",
+     "look": -0.5
+    },
+    {
+     "k": "cat",
+     "x": -640,
+     "s": 0.7
+    }
+   ]
+  },
+  {
+   "at": "אמא אני מבטיחה",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -200,
+     "pj": 1,
+     "pose": "heart",
+     "emotion": "joy",
+     "talk": 1
+    },
+    {
+     "k": "yoav",
+     "x": 220,
+     "pj": 1,
+     "emotion": "warm",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "בשבועה אמר יואב",
+   "bg": "cheder",
+   "cam": [
+    30,
+    1.25,
+    30,
+    1.4
+   ],
+   "focus": 30,
+   "a": [
+    {
+     "k": "shira",
+     "x": -210,
+     "pj": 1,
+     "emotion": "worry",
+     "pose": "hips",
+     "look": 0.6
+    },
+    {
+     "k": "yoav",
+     "x": 210,
+     "pj": 1,
+     "emotion": "joy",
+     "pose": "raise",
+     "talk": 1
+    }
+   ]
+  },
+  {
+   "at": "למה בשבועה",
+   "bg": "cheder",
+   "cam": [
+    -40,
+    1.3,
+    -40,
+    1.45
+   ],
+   "focus": -40,
+   "a": [
+    {
+     "k": "shira",
+     "x": -180,
+     "pj": 1,
+     "emotion": "angry",
+     "pose": "open",
+     "talk": 1
+    },
+    {
+     "k": "yoav",
+     "x": 200,
+     "pj": 1,
+     "emotion": "worry",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "אמא פרשה",
+   "bg": "bayit_layla",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.22
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ima",
+     "x": -330,
+     "pose": "reach",
+     "emotion": "warm",
+     "talk": 1
+    },
+    {
+     "k": "shira",
+     "x": 60,
+     "pj": 1,
+     "emotion": "wow",
+     "look": -0.5
+    },
+    {
+     "k": "yoav",
+     "x": 300,
+     "pj": 1,
+     "emotion": "wow",
+     "look": -0.5
+    },
+    {
+     "k": "mapa",
+     "x": 0,
+     "y": -40,
+     "s": 0.8
+    }
+   ]
+  },
+  {
+   "at": "כאן גר יעקב",
+   "bg": "petach_ohel",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.1
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yaakov",
+     "x": -220,
+     "emotion": "warm",
+     "pose": "gesture"
+    },
+    {
+     "k": "yosef",
+     "x": 120,
+     "emotion": "joy",
+     "look": -0.5
+    },
+    {
+     "k": "menashe",
+     "x": 390,
+     "emotion": "joy",
+     "look": -0.5
+    },
+    {
+     "k": "efraim",
+     "x": 590,
+     "emotion": "joy",
+     "look": -0.5
+    }
+   ]
+  },
+  {
+   "at": "אבל הלב",
+   "bg": "midbar",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yaakov",
+     "x": 0,
+     "emotion": "worry",
+     "pose": "heart",
+     "look": 0.7
+    }
+   ]
+  },
+  {
+   "at": "האצבע של אמא",
+   "bg": "bayit_layla",
+   "cam": [
+    -60,
+    1.15,
+    -60,
+    1.3
+   ],
+   "focus": -60,
+   "a": [
+    {
+     "k": "ima",
+     "x": -420,
+     "pose": "point",
+     "emotion": "warm",
+     "talk": 1,
+     "look": 0.6
+    },
+    {
+     "k": "shira",
+     "x": 330,
+     "pj": 1,
+     "emotion": "wow",
+     "look": -0.6
+    },
+    {
+     "k": "mapa",
+     "x": 0,
+     "y": -40,
+     "s": 0.85
+    },
+    {
+     "k": "cat",
+     "x": 600,
+     "s": 0.65
+    }
+   ]
+  },
+  {
+   "at": "כשיעקב הזדקן",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "mita",
+     "x": 120,
+     "s": 0.85,
+     "state": "sit",
+     "emotion": "warm",
+     "pose": "gesture",
+     "talk": 1,
+     "look": -0.7
+    },
+    {
+     "k": "yosef",
+     "x": -520,
+     "emotion": "warm",
+     "look": 0.6
+    }
+   ]
+  },
+  {
+   "at": "ויוסף אמר",
+   "bg": "ohel",
+   "cam": [
+    -60,
+    1.1,
+    -60,
+    1.2
+   ],
+   "focus": -60,
+   "a": [
+    {
+     "k": "mita",
+     "x": 190,
+     "s": 0.8,
+     "state": "sit",
+     "emotion": "warm",
+     "pose": "reach",
+     "look": -0.7
+    },
+    {
+     "k": "yosef",
+     "x": -430,
+     "emotion": "warm",
+     "pose": "heart",
+     "talk": 1,
+     "look": 0.6
+    }
+   ]
+  },
+  {
+   "at": "ויעקב ביקש עוד",
+   "bg": "ohel",
+   "cam": [
+    -40,
+    1.2,
+    -40,
+    1.3
+   ],
+   "focus": -40,
+   "cam2": [
+    -60,
+    1.3,
+    -60,
+    1.4
+   ],
+   "a": [
+    {
+     "k": "mita",
+     "x": 170,
+     "s": 0.8,
+     "state": "sit",
+     "emotion": "pray",
+     "pose": "raise",
+     "talk": 1,
+     "look": -0.7
+    },
+    {
+     "k": "yosef",
+     "x": -430,
+     "emotion": "pray",
+     "pose": "heart",
+     "look": 0.6
+    }
+   ]
+  },
+  {
+   "at": "אבא שלו",
+   "bg": "cheder",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ima",
+     "x": -260,
+     "pose": "gesture",
+     "emotion": "joy",
+     "talk": 1,
+     "look": 0.5
+    },
+    {
+     "k": "shira",
+     "x": 180,
+     "pj": 1,
+     "pose": "chin",
+     "emotion": "worry",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "כי יוסף יצטרך",
+   "bg": "armon",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "paro",
+     "x": 300,
+     "emotion": "warm",
+     "pose": "gesture",
+     "look": -0.6
+    },
+    {
+     "k": "yosef",
+     "x": -250,
+     "emotion": "pray",
+     "pose": "heart",
+     "look": 0.6
+    }
+   ]
+  },
+  {
+   "at": "יעקב שכב",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.1
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.9,
+     "state": "lie",
+     "emotion": "sleep"
+    },
+    {
+     "k": "cat",
+     "x": 640,
+     "s": 0.65,
+     "sleep": 1
+    }
+   ]
+  },
+  {
+   "at": "ופתאום לחש",
+   "bg": "ohel",
+   "cam": [
+    -100,
+    1.3,
+    -120,
+    1.45
+   ],
+   "focus": -100,
+   "cam2": [
+    -150,
+    1.45,
+    -160,
+    1.6
+   ],
+   "off": [
+    "yosef"
+   ],
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.85,
+     "state": "lie",
+     "emotion": "wow"
+    }
+   ]
+  },
+  {
+   "at": "האם יהיה",
+   "bg": "ohel",
+   "cam": [
+    -100,
+    1.3,
+    -110,
+    1.45
+   ],
+   "focus": -100,
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.8,
+     "state": "lie",
+     "emotion": "worry"
+    }
+   ]
+  },
+  {
+   "at": "את זה נשמע",
+   "bg": "ohel",
+   "cam": [
+    -180,
+    1.7,
+    -185,
+    1.85
+   ],
+   "focus": -180,
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.7,
+     "state": "lie",
+     "emotion": "wow"
+    }
+   ]
+  }
+ ]
+}

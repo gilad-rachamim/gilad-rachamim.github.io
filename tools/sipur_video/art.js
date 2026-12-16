@@ -32,7 +32,7 @@
     roeh:     { h: 0.98, robe: true, top: '#5f8a52', sash: '#c9893a', skin: '#e6ad80', hair: '#4a2c18', beard: 'short', hat: 'keffiyeh', cloth: '#e9dcc0', band: '#40513b' },
     roeh2:    { h: 1.02, robe: true, top: '#3f6c8f', sash: '#d8a13a', skin: '#dfa578', hair: '#d9d4cc', beard: 'long', hat: 'keffiyeh', cloth: '#f1e6cc', band: '#7a3d22' },
     ach2:    { h: 1.02, robe: true, top: '#3f6c8f', sash: '#d8a13a', skin: '#dfa578', hair: '#d9d4cc', beard: 'long', hat: 'keffiyeh', cloth: '#f1e6cc', band: '#7a3d22', tzit: true, kip: '#2d6a4f' },
-    ach3:    { h: 0.86, robe: true, top: '#c78a2e', sash: '#4f6d3a', skin: '#e9b48a', hair: '#6b3f26', hat: 'keffiyeh', cloth: '#b9d3c8', band: '#2d5a4a', tzit: true, kip: '#2d6a4f' },
+    ach3:    { h: 0.95, robe: true, top: '#c78a2e', sash: '#4f6d3a', skin: '#e9b48a', hair: '#6b3f26', beard: 'short', hat: 'keffiyeh', cloth: '#b9d3c8', band: '#2d5a4a', tzit: true, kip: '#2d6a4f' },
     eved:    { h: 0.96, robe: true, top: '#e9dfc4', sash: '#2a9d8f', skin: '#c98e62', hair: '#1f140c', hat: 'egypt' },
     memune:  { h: 0.96, robe: true, top: '#e9dfc4', sash: '#2a9d8f', skin: '#c98e62', hair: '#1f140c', hat: 'keffiyeh', cloth: '#f7f4ea', band: '#2a9d8f', tzit: true, kip: '#2d6a4f' },
     paro:    { h: 1.04, robe: true, top: '#f7f0da', sash: '#1d6fa5', skin: '#cf9668', hair: '#1f140c', beard: 'paro', hat: 'crown', collarGold: true, cape: '#6d3aa0' },
@@ -56,7 +56,9 @@
     achot5:  { h: 0.78, robe: true, top: '#e9a23b', sash: '#f1c232', skin: '#e3ac80', hair: '#3b2314', hat: 'mitpachat', cloth: '#6aa9d8', lashes: true },
     achot6:  { h: 0.78, robe: true, top: '#c0504d', sash: '#f1c232', skin: '#e3ac80', hair: '#3b2314', hat: 'mitpachat', cloth: '#d8c49a', lashes: true },
     achot7:  { h: 0.78, robe: true, top: '#2a9d8f', sash: '#f1c232', skin: '#e3ac80', hair: '#3b2314', hat: 'mitpachat', cloth: '#e76f51', lashes: true },
-    child:   { h: 0.58, robe: true, top: '#e9a23b', sash: '#a2543a', skin: '#e8b185', hair: '#4a2c18', hat: 'kippa', kippa: '#2d6a4f', kid: true, tzit: true }
+    child:   { h: 0.58, robe: true, top: '#e9a23b', sash: '#a2543a', skin: '#e8b185', hair: '#4a2c18', hat: 'kippa', kippa: '#2d6a4f', kid: true, tzit: true },
+    menashe: { h: 0.74, robe: true, top: '#2c7fb8', sash: '#e0b050', skin: '#e8b185', hair: '#3b2314', hat: 'kippa', kippa: '#7a2f4a', kid: true, tzit: true },
+    efraim:  { h: 0.56, robe: true, top: '#5aa05a', sash: '#c0504d', skin: '#f0bd94', hair: '#8a5326', hat: 'kippa', kippa: '#24315e', kid: true, tzit: true }
   };
 
   /* st: {mouth:0..3, blink:0..1, tilt, bob, emotion, pose, look, t, face(1/-1), pj} */
@@ -76,7 +78,9 @@
       // בשמע ישראל מכסים את העיניים ביד ימין של הדמות (hand), גם כשהדמות הפוכה
       case 'eyes': return s === hand ? [[s * 96, -18], [s * -14, -132]] : [[s * 38, 76], [s * 30, 140]];
       case 'hold': return [[s * 52, 70], [s * 10, 78 + sway * 0.4]];
+      case 'shikul': return [[s * 10, 62], [s * -172, s < 0 ? 96 : 62]]; // ידיים שלובות: יד ימין (side=-1) נמוכה יותר
       case 'reach': return [[s * 40 + 40, 40], [s * 20 + 135, 30 + sway]];
+      case 'heads': return [[s * 68, 24], [s * 146, s < 0 ? -34 : -44]]; // כף על ראש בצעצוע מכל צד (צעצוע ב-x=±140)
       case 'hips': return [[s * 104, 54], [s * 32, 126]];
       case 'cheeks': return [[s * 78, 10], [s * 14, -92 + sway * 0.3]];
       case 'point': return s > 0 ? [[84, -6], [168 + Math.sin(t * 3) * 8, -34]] : [[-38, 70], [-30, 134]];
@@ -152,8 +156,7 @@
     } else if (em === 'wow') {
       const pu = 1 + Math.sin(t * 8) * 0.1;
       [-0.9, -0.45, 0, 0.45, 0.9].forEach(a => { const x0 = Math.sin(a) * 118, y0 = -Math.cos(a) * 118 - 6, x1 = Math.sin(a) * 118 * pu * 1.35, y1 = -Math.cos(a) * 118 * pu * 1.35 - 6; line(c, [x0, y0, x1, y1], '#ffcf33', 9); });
-    } else if (em === 'joy') {
-      const pu = 0.85 + Math.sin(t * 6) * 0.2; star5(c, -104, -86, 26 * pu, '#ffd23f'); star5(c, 110, -64, 20 * (1.7 - pu), '#fff3a8'); star5(c, 96, -118, 14 * pu, '#ffd23f');
+
     }
   }
 
@@ -255,7 +258,11 @@
       line(c, [-50, -40, -56, -100, -48, -128], shade(col, -0.18), 5);
       if (st.barefoot) { [-1, 1].forEach(sd => { ell(c, sd * 46, -8, 34, 15, k.skin); for (let q = 0; q < 5; q++) { ell(c, sd * (22 + q * 13), 4, 9, 11, shade(k.skin, -0.35)); ell(c, sd * (22 + q * 13), 3, 6.5, 8.5, k.skin); } }); }
       else { ell(c, -44, -10, 32, 14, '#6b4226'); ell(c, 44, -10, 32, 14, '#6b4226'); }
-      if (k.tzit) { [-1, 1].forEach((sd, i) => { const sw = Math.sin(st.t * 2 + i) * 3, kx = sd * 74, ky = -140; for (let q = 0; q < 4; q++) { const o = (q - 1.5) * 5, wv = Math.sin(q * 1.7 + st.t * 2) * 3; line(c, [kx + o * 0.3, ky, kx + o + wv + sw, ky + 26, kx + o * 1.4 - wv + sw * 1.4, ky + 52, kx + o * 1.7 + wv, ky + 78], q % 2 ? '#ffffff' : '#bcd6ff', 5); } ell(c, kx, ky, 11, 11, '#ffffff'); ell(c, kx, ky, 5, 5, '#2a6fbb'); }); }
+      if (k.tzit) { [-1, 1].forEach((sd, i) => { // כנף לבנה שיוצאת מתחת לאבנט, והחוטים תלויים ממנה על הגלימה
+        const sw = Math.sin((st.t || 0) * 2 + i) * 3, kx = sd * 58, ky = k.sash ? -136 : -146;
+        P(c, `M${kx - 17} ${ky - 6} L${kx + 17} ${ky - 6} L${kx + 13} ${ky + 20} L${kx - 13} ${ky + 20} Z`, '#fffdf6', '#8fa9d6', 3);
+        for (let q = 0; q < 4; q++) { const o = (q - 1.5) * 6, pts = [kx + o, ky + 18, kx + o * 1.2 + sw, ky + 40, kx + o * 1.4 + sw * 1.3, ky + 62, kx + o * 1.6 + sw, ky + 82]; line(c, pts, '#2a5f9e', 7); line(c, pts, q === 1 ? '#bcd6ff' : '#ffffff', 4); }
+        ell(c, kx, ky + 22, 9, 6, '#ffffff'); ell(c, kx, ky + 22, 4, 3, '#2a6fbb'); }); }
     } else {
       const pc = st.pj && k.pajama ? shade(k.pajama, -0.1) : k.pants;
       rr(c, -66, -138, 54, 132, 22, pc); rr(c, 12, -138, 54, 132, 22, pc);
@@ -275,7 +282,7 @@
 
   /* o: {who, x, y, s, pose, emotion, face, look, mouth, pj, sit} */
   function person(c, who, o) {
-    const k = CAST[who] || CAST.ach, t = o.t || 0, ph = o.phase || 0;
+    const k = typeof who === 'object' ? who : (CAST[who] || CAST.ach), t = o.t || 0, ph = o.phase || 0;
     const s = (o.s || 1) * k.h;
     c.save();
     c.translate(o.x || 0, o.y || 0);
@@ -291,12 +298,12 @@
     const col = st.pj && k.pajama ? k.pajama : (k.tzitzit ? '#f4f1e8' : k.top);
     const front = [], rightHand = -(o.face || 1);
     [-1, 1].forEach(side => {
-      if (o.skip === side) return; // הזרוע הזו מצוירת בנפרד (חיבוק)
+      if (o.skip === side || o.skip === 'both') return; // הזרוע הזו מצוירת בנפרד (חיבוק)
       const pose = o.pose || 'down';
       const a = armsFor(pose, side, t + ph, rightHand);
       const sx = side * 66, sy = -272;
       const draw = () => arm(c, sx, sy, sx + a[0][0], sy + a[0][1], sx + a[1][0], sy + a[1][1], col, k.skin, 38);
-      if ((pose === 'eyes' && side === rightHand) || pose === 'cheeks') front.push(draw); else draw();
+      if ((pose === 'eyes' && side === rightHand) || pose === 'cheeks' || pose === 'shikul') front.push(draw); else draw();
     });
     const tilt = (o.tilt || 0) + Math.sin(t * 0.9 + ph) * 0.035 + (o.mouth ? Math.sin(t * 3.4) * 0.018 : 0);
     c.save();
@@ -304,6 +311,7 @@
     if (k.kid) c.scale(1.14, 1.14);
     head(c, k, st);
     c.restore();
+    if (o.pose === 'shikul') front.reverse(); // יד ימין מעל
     front.forEach(f => f());
     if (o.choshen) { line(c, [-52, -300, -44, -240], '#f1c232', 9); line(c, [52, -300, 44, -240], '#f1c232', 9); breastplate(c, { x: 0, y: -128, s: 0.86 }); }
     if (o.hold) { // חפץ ביד: נע ומתהפך יחד עם הדמות
@@ -636,6 +644,199 @@
     c.restore();
   }
 
+  /* ---------- ויחי: מיטת יעקב, ברכת הבנים, שנים עשר הבנים ---------- */
+  function restHand(c, x, y, skin) { // כף פרושה על ראש
+    ell(c, x, y, 39, 22, shade(skin, -0.38)); ell(c, x, y, 36, 19, skin);
+    [-14, 0, 14].forEach(d => line(c, [x + d, y + 3, x + d * 1.15, y + 17], shade(skin, -0.2), 3));
+  }
+  function bedFrame(c) {
+    ell(c, 0, 6, 470, 24, 'rgba(0,0,0,.22)');
+    P(c, 'M-452 0 L-452 -330 Q-412 -392 -372 -330 L-372 0 Z', '#8a5a34', '#5a3519', 6); ell(c, -412, -378, 22, 22, '#c9a24a');
+    P(c, 'M388 0 L388 -215 Q418 -252 448 -215 L448 0 Z', '#8a5a34', '#5a3519', 6); ell(c, 418, -244, 17, 17, '#c9a24a');
+    rr(c, -390, -82, 796, 50, 12, '#6e4526'); rr(c, -390, -140, 790, 68, 26, '#fdf6e8');
+  }
+  function quilt(c, top) { // שמיכה של מבוגר: פסים, בלי כוכבים
+    const d = `M-240 ${top} C-110 ${top - 22} 90 ${top + 12} 396 ${top - 4} L400 -46 Q90 -22 -246 -46 Z`;
+    P(c, d, '#9a3f3a', '#6e2a28', 5);
+    c.save(); c.clip(new Path2D(d));
+    [-150, -10, 130, 270].forEach(x => { rr(c, x, top - 30, 36, 320, 4, '#c9893a'); rr(c, x + 46, top - 30, 10, 320, 2, '#f4ead3'); });
+    rr(c, -250, top - 26, 660, 56, 4, '#f4ead3'); line(c, [-250, top + 34, 400, top + 30], '#c9a24a', 9);
+    c.restore();
+  }
+  /* o: {state:'lie'|'sit'|'empty', x, y, s, emotion, mouth, pose, look, t, who} */
+  function mita(c, o) {
+    const s = o.s || 1, t = o.t || 0, who = o.who || 'yaakov', k = CAST[who], state = o.state || 'sit';
+    c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+    bedFrame(c);
+    if (state === 'empty') { ell(c, -300, -168, 82, 36, '#ffffff', -0.1); ell(c, -300, -174, 62, 22, '#f1e8d6', -0.1); quilt(c, -158); c.restore(); return; }
+    if (state === 'sit') {
+      rr(c, -372, -350, 150, 220, 64, '#ffffff'); rr(c, -340, -300, 170, 170, 60, '#f1e8d6');
+      person(c, who, { x: -120, y: -60, pose: o.pose || 'down', emotion: o.emotion, mouth: o.mouth, look: o.look, tilt: o.tilt, t: t, phase: 0.6 });
+      quilt(c, -205);
+      if (!o.pose || o.pose === 'down') [-1, 1].forEach(sd => restHand(c, -120 + sd * 98, -204, k.skin));
+    } else {
+      const st = { mouth: o.mouth || 0, blink: blinkAt(t, 0.6), emotion: o.emotion || 'warm', look: o.look == null ? 0.5 : o.look, t: t };
+      ell(c, -292, -172, 118, 54, '#ffffff', -0.15);
+      const headAt = fn => { c.save(); c.translate(-262, -238 + Math.sin(t * 1.6) * 2); c.rotate(o.tilt == null ? 0.16 : o.tilt); fn(); c.restore(); };
+      headAt(() => head(c, k, st));
+      quilt(c, -168);
+      P(c, 'M-236 -160 C-190 -222 -70 -214 40 -178 C160 -196 300 -186 388 -156 L388 -140 L-236 -140 Z', '#9a3f3a');
+      P(c, 'M-240 -166 C-190 -228 -90 -214 -30 -188 L-42 -140 L-244 -132 Z', '#f4ead3');
+      line(c, [-205, -158, -150, -112, -66, -130], shade(k.top, -0.22), 44); line(c, [-205, -158, -150, -112, -66, -130], k.top, 36); ell(c, -60, -132, 23, 19, k.skin);
+      if (o.pose === 'eyes') headAt(() => { line(c, [34, 150, 118, 66, 30, -2], shade(k.top, -0.22), 44); line(c, [34, 150, 118, 66, 30, -2], k.top, 36); ell(c, -6, -4, 59, 27, shade(k.skin, -0.38)); ell(c, -6, -4, 56, 24, k.skin); });
+    }
+    c.restore();
+  }
+  /* שיכול ידיים: יעקב מול המצלמה. ימין שלו (שמאל המסך) על אפרים הקטן שבימין המסך; שמאל שלו על מנשה שבשמאל המסך.
+     o: {x, y, s, bed, emotion, mouth, boys (רגש הבנים), lift:0..1 (ידיים לפני ההנחה), t} */
+  function shikul(c, o) {
+    const s = o.s || 1, t = o.t || 0, y = CAST.yaakov, m = CAST.menashe, e = CAST.efraim, up = o.lift || 0;
+    const py = -90, sy = py - 272, floorY = 80, bx = 178;
+    c.save(); c.translate(o.x || 0, (o.y || 0) - 40); c.scale(s, s); // y=0: רגלי הבנים מעל הכתוביות
+    if (o.bed !== false) { bedFrame(c); rr(c, -190, -390, 380, 270, 90, '#f1e8d6'); }
+    person(c, 'yaakov', { x: 0, y: py, skip: 'both', emotion: o.emotion || 'pray', mouth: o.mouth, t: t, phase: 0.6 });
+    if (o.bed !== false) quilt(c, -200);
+    person(c, 'menashe', { x: -bx, y: floorY, emotion: o.boys || 'warm', look: 0.4, t: t, phase: 1.3 });
+    person(c, 'efraim', { x: bx, y: floorY, emotion: o.boys || 'warm', look: -0.4, t: t, phase: 2.2 });
+    const top = k => floorY - 505 * k.h - up * 70;
+    // היד מונחת על צד הראש הפנימי, כדי שהכיפה תישאר גלויה (בלי זה הילדים נראים בלי כיפה)
+    const hands = [[1, -bx + 62 * m.h, top(m) + 16, [112, sy + 26]], [-1, bx - 62 * e.h, top(e) + 14, [-104, sy + 70]]]; // היד הימנית מצוירת אחרונה, מעל
+    hands.forEach(([side, hx, hy, el]) => {
+      arm(c, side * 66, sy, el[0], el[1], hx, hy, y.top, y.skin, 40);
+      restHand(c, hx, hy, y.skin);
+    });
+    c.restore();
+  }
+  const BANIM = [ // צבע, כיסוי ראש, פס, זקן, שיער, גובה: שונים לכל אחד
+    ['#a93f3f', '#f1e6cc', '#7a3d22', 'short', '#4a2c18', 1.02], ['#3f6c8f', '#d8c49a', '#1d4e6f', 'long', '#d9d4cc', 1.0],
+    ['#f4f1e8', '#c9d8ef', '#24315e', 'trim', '#2f1c10', 0.99], ['#a2543a', '#d8c49a', '#6b2d1a', 'short', '#2f1c10', 1.05],
+    ['#4f8f7a', '#efe3c4', '#2d5a4a', 'short', '#6b3f26', 0.96], ['#6b4f9e', '#f7f4ea', '#c9a24a', 'trim', '#3b2314', 1.0],
+    ['#5f8a52', '#e9dcc0', '#40513b', 'long', '#8a5a34', 1.03], ['#c78a2e', '#b9d3c8', '#2d5a4a', 'short', '#2f1c10', 0.97],
+    ['#8e4a6d', '#e9dcc0', '#8a2f4a', 'trim', '#8a4b22', 1.0], ['#35588a', '#f1c9a0', '#a2543a', 'short', '#3b2314', 0.98],
+    ['#fbf6e9', '#2c6fbb', '#f1c232', 'trim', '#3b2314', 1.02], ['#d9803a', '#f4ead3', '#3d5a80', 'trim', '#6b3f26', 0.9]
+  ].map((b, i) => ({ h: b[5], robe: true, top: b[0], sash: i % 2 ? '#e0b050' : '#5a3a1c', skin: ['#e6ad80', '#dfa578', '#e9b48a'][i % 3], hair: b[4], beard: b[3], hat: 'keffiyeh', cloth: b[1], band: b[2], tzit: true, kip: i % 3 ? '#2d6a4f' : '#24315e' }));
+  /* o: {x, y, s, gap (רוחב פנוי באמצע, 0..700), emotion, pose, t}. שתי שורות בכל צד, פנים בלי הסתרה */
+  function banim12(c, o) {
+    const s = o.s || 1, t = o.t || 0, gap = o.gap == null ? 620 : o.gap, half = 830;
+    const step = (half - gap / 2) / 3, ps = Math.min(0.64, step / 250);
+    c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+    [-235, 25].forEach((y, row) => {
+      for (let i = 0; i < 6; i++) {
+        const side = i < 3 ? -1 : 1, j = i < 3 ? i : 5 - i; // j=0 בקצה החיצוני
+        const x = side * (half - 70 - j * step - row * step * 0.45);
+        person(c, BANIM[row * 6 + i], { x: x, y: y, s: ps, pose: o.pose || 'down', emotion: o.emotion || 'warm', look: -side * 0.6, t: t, phase: i * 0.7 + row * 1.9 });
+      }
+    });
+    c.restore();
+  }
+
+  /* ---------- ויחי: חפצים וחיות (מקור הציור: תחתית במרכז). bubble:1 = בתוך בועת דמיון ---------- */
+  function prop(draw, cy) {
+    return function (c, o) {
+      const s = o.s || 1, t = o.t || 0; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+      if (o.bubble) {
+        const td = o.tail || -1, puff = (col, d) => { ell(c, 0, cy, 200 + d, 168 + d, col); for (let i = 0; i < 12; i++) { const a = i * TAU / 12; ell(c, Math.cos(a) * 186, cy + Math.sin(a) * 154, 50 + d, 46 + d, col); } };
+        c.translate(0, Math.sin(t * 1.6) * 6);
+        [[150, cy + 225, 27], [195, cy + 280, 17]].forEach(p => { ell(c, td * p[0], p[1], p[2] + 7, p[2] + 7, '#7b5fc0'); ell(c, td * p[0], p[1], p[2], p[2], '#fff'); });
+        puff('#7b5fc0', 8); puff('#ffffff', 0);
+        c.translate(0, cy); c.scale(0.9, 0.9); c.translate(0, -cy);
+      } else ell(c, 0, 2, 120, 13, 'rgba(0,0,0,.2)');
+      draw(c, o, t); c.restore();
+    };
+  }
+  function eyes2(c, x, y, dx, r) { [-1, 1].forEach(s => { ell(c, x + s * dx, y, r, r * 1.2, INK); ell(c, x + s * dx + r * 0.3, y - r * 0.4, r * 0.36, r * 0.36, '#fff'); }); [-1, 1].forEach(s => ell(c, x + s * (dx + r * 2), y + r * 2, r * 1.3, r * 0.8, 'rgba(239,111,108,.55)')); }
+  const smile = (c, x, y) => line(c, [x - 14, y, x, y + 14, x + 14, y], INK, 4.5);
+  const dubi = prop(c => {
+    const F = '#b9793f', L = '#f0d2a4';
+    [-1, 1].forEach(s => { ell(c, s * 52, -28, 34, 28, F); ell(c, s * 56, -26, 18, 16, L); ell(c, s * 68, -98, 22, 42, F, s * 0.7); ell(c, s * 52, -218, 27, 27, F); ell(c, s * 52, -218, 14, 14, L); });
+    ell(c, 0, -80, 62, 72, F); ell(c, 0, -70, 38, 46, L); ell(c, 0, -170, 70, 62, F); ell(c, 0, -150, 34, 27, L); ell(c, 0, -160, 13, 9, INK); smile(c, 0, -147); eyes2(c, 0, -184, 27, 8);
+    P(c, 'M-4 -112 L-34 -126 L-34 -98 Z M4 -112 L34 -126 L34 -98 Z', '#e8433f'); ell(c, 0, -112, 9, 9, '#c0302c');
+  }, -125);
+  const buba = prop(c => {
+    [-1, 1].forEach(s => { ell(c, s * 22, -8, 18, 10, '#6b4226'); ell(c, s * 58, -196, 17, 48, '#8a4b22', s * 0.35); });
+    P(c, 'M-34 -130 L34 -130 L70 -12 Q0 4 -70 -12 Z', '#e8697d', '#b0435a', 4);
+    for (let i = -2; i <= 2; i++) ell(c, i * 24, -30, 7, 7, '#fff3c4');
+    [-1, 1].forEach(s => { line(c, [s * 28, -122, s * 60, -92, s * 66, -64], '#e8697d', 23); ell(c, s * 67, -54, 11, 11, SKIN); });
+    ell(c, 0, -184, 58, 56, SKIN); P(c, 'M-58 -190 C-60 -268 60 -268 58 -190 Q30 -226 0 -228 Q-30 -226 -58 -190 Z', '#8a4b22'); ell(c, 34, -236, 18, 12, '#ffd166', 0.4);
+    eyes2(c, 0, -184, 20, 7); smile(c, 0, -158);
+  }, -125);
+  const arye = prop((c, o, t) => {
+    const F = '#f2b84b', M = '#c4701f', L = '#fff0cf', tx = 140 + Math.sin(t * 2) * 12;
+    line(c, [62, -30, 160, -20, tx, -100], F, 16); ell(c, tx, -108, 20, 26, M);
+    P(c, 'M-72 0 C-90 -70 -52 -130 0 -130 C52 -130 90 -70 72 0 Z', F); [-1, 1].forEach(s => ell(c, s * 30, -10, 25, 15, L));
+    for (let i = 0; i < 14; i++) { const a = i * TAU / 14; ell(c, Math.cos(a) * 72, -165 + Math.sin(a) * 68, 34, 34, M); } ell(c, 0, -165, 80, 76, M);
+    [-1, 1].forEach(s => { ell(c, s * 46, -214, 20, 20, F); ell(c, s * 46, -214, 9, 9, L); });
+    ell(c, 0, -160, 60, 57, F); ell(c, 0, -138, 32, 24, L); poly(c, [[-12, -152], [12, -152], [0, -140]], '#7a3a22'); smile(c, 0, -134); eyes2(c, 0, -174, 23, 8);
+  }, -135);
+  const ayala = prop(c => {
+    const F = '#d9a066', D = '#8a5a2b', L = '#fff0d8';
+    [-64, -36, 22, 50].forEach(x => { line(c, [x, -96, x, -8], F, 15); ell(c, x, -5, 10, 7, D); });
+    ell(c, -8, -108, 84, 42, F); ell(c, -92, -124, 18, 14, L); line(c, [44, -118, 72, -182], F, 34);
+    [-1, 1].forEach(s => { line(c, [80 + s * 14, -228, 80 + s * 34, -268, 80 + s * 28, -292], D, 8); line(c, [80 + s * 28, -260, 80 + s * 52, -270], D, 7); ell(c, 80 + s * 48, -214, 26, 12, F, s * -0.4); });
+    ell(c, 80, -196, 40, 40, F); ell(c, 80, -176, 24, 18, L); ell(c, 80, -186, 10, 7, INK); smile(c, 80, -172); eyes2(c, 80, -206, 17, 6.5);
+    [[-40, -120], [-10, -130], [16, -112], [-24, -98]].forEach(p => ell(c, p[0], p[1], 7, 7, L));
+  }, -145);
+  const zeev = prop((c, o, t) => {
+    /* זאב מהצד: חוטם ארוך, אוזניים זקופות, זנב עבות, רגליים ארוכות */
+    const F = '#7d8495', D = '#565c6e', L = '#eef0f5', w = Math.sin(t * 3) * 10;
+    P(c, `M80 -130 C130 -150 ${150 + w} -230 ${178 + w} -248 C${196 + w} -200 ${205 + w} -130 160 -96 C135 -80 105 -90 82 -100 Z`, F);
+    P(c, `M${178 + w} -248 C${188 + w} -226 ${193 + w} -208 ${194 + w} -190 L${180 + w} -202 L${174 + w} -188 L${166 + w} -208 L${154 + w} -202 C${160 + w} -222 ${168 + w} -238 ${178 + w} -248 Z`, L);
+    [-18, 90].forEach(x => { line(c, [x, -100, x - 4, -10], D, 24); ell(c, x - 12, -8, 20, 11, D); });
+    ell(c, 30, -118, 98, 52, F);
+    [-52, 56].forEach(x => { line(c, [x, -100, x - 4, -10], F, 26); ell(c, x - 13, -8, 22, 12, L); });
+    P(c, 'M-86 -196 L-4 -150 C10 -110 -20 -76 -62 -82 L-92 -140 Z', F);
+    P(c, 'M-90 -150 L-30 -134 L-48 -122 L-32 -108 L-56 -102 L-50 -84 C-78 -94 -92 -120 -90 -150 Z', L);
+    poly(c, [[-62, -222], [-30, -318], [-14, -200]], D); poly(c, [[-108, -222], [-98, -322], [-56, -228]], F); poly(c, [[-99, -236], [-94, -296], [-70, -234]], '#f3a6a0');
+    ell(c, -74, -190, 58, 52, F);
+    P(c, 'M-100 -214 C-132 -200 -160 -194 -196 -188 C-210 -176 -204 -160 -188 -158 C-150 -148 -110 -136 -76 -142 C-50 -150 -50 -190 -100 -214 Z', F);
+    P(c, 'M-196 -170 C-160 -172 -120 -174 -92 -186 C-76 -170 -50 -168 -26 -176 L-42 -160 L-28 -152 C-56 -132 -100 -134 -130 -142 C-160 -148 -186 -156 -196 -170 Z', L);
+    ell(c, -198, -182, 15, 13, '#2b2b35');
+    line(c, [-180, -163, -138, -146, -108, -164], INK, 4.5);
+    [-112, -74].forEach(x => { ell(c, x, -206, 8, 11, INK); ell(c, x + 3, -210, 3, 3, '#fff'); });
+    ell(c, -66, -176, 13, 8, 'rgba(239,111,108,.55)');
+  }, -160);
+  const sira = prop((c, o, t) => {
+    P(c, 'M-200 -6 Q-90 -26 0 -8 Q100 10 200 -12 L200 24 L-200 24 Z', '#e8c383'); P(c, 'M40 8 Q110 -14 200 -8 L200 30 L40 30 Z', '#6fc0c9');
+    for (let i = 0; i < 3; i++) line(c, [70 + i * 36 + Math.sin(t * 2 + i) * 6, 14 + (i % 2) * 9, 98 + i * 36 + Math.sin(t * 2 + i) * 6, 14 + (i % 2) * 9], '#ffffff', 4);
+    line(c, [-14, -70, -14, -240], '#7a4a22', 12); P(c, 'M-4 -232 Q92 -168 110 -92 L-4 -92 Z', '#fff7e0', '#c9a86a', 4); poly(c, [[-20, -240], [-72, -222], [-20, -206]], '#e8433f');
+    P(c, 'M-150 -84 L150 -84 Q122 -6 60 -4 L-80 -4 Q-126 -18 -150 -84 Z', '#a8672f', '#6e4526', 6); line(c, [-128, -50, 132, -50], '#c9893a', 10); line(c, [-156, -84, 156, -84], '#7a4a22', 14);
+  }, -115);
+  const lechem = prop(c => {
+    [[-72, -112, 66, -0.25], [62, -116, 66, 0.25], [0, -142, 74, 0]].forEach(q => { ell(c, q[0], q[1], q[2], q[2] * 0.6, '#c57d2b', q[3]); ell(c, q[0], q[1] - 8, q[2] * 0.82, q[2] * 0.4, '#eaaa4a', q[3]); [-22, 6, 32].forEach(d => line(c, [q[0] + d - 12, q[1] - 2, q[0] + d + 4, q[1] - 30], '#ffe3a6', 7)); });
+    P(c, 'M-150 -100 L150 -100 L116 0 L-116 0 Z', '#c8873f', '#8a5a2b', 5);
+    for (let i = -3; i <= 3; i++) line(c, [i * 40, -92, i * 31, -8], '#e0a45a', 9); [-66, -34].forEach(y => line(c, [-136 - (y + 34) * 0.3, y, 136 + (y + 34) * 0.3, y], '#a2652a', 8));
+    rr(c, -162, -114, 324, 24, 12, '#a2652a'); P(c, 'M40 -104 L130 -104 L108 -42 L84 -62 L62 -40 Z', '#fffdf6'); line(c, [56, -88, 112, -88], '#2a6fbb', 6);
+  }, -100);
+  /* עשרה נרות קטנים ועוד נר אחד לחוד. o.lit (0..11) = כמה דולקים, ברירת מחדל כולם */
+  function nerot11(c, o) {
+    const s = o.s || 1, t = o.t || 0, lit = o.lit == null ? 11 : o.lit; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+    rr(c, -430, -4, 620, 30, 12, '#7a4c2c'); rr(c, 290, -4, 140, 30, 12, '#7a4c2c');
+    for (let i = 0; i < 10; i++) candle(c, -394 + i * 61, -2, 0.8, t, i * 1.3, i >= lit);
+    candle(c, 360, -2, 1.05, t, 4.2, lit < 11);
+    c.restore();
+  }
+  function ner(c, o) { // נר זיכרון בכוס זכוכית
+    const s = o.s || 1, t = o.t || 0; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+    ell(c, 0, 2, 76, 12, 'rgba(0,0,0,.22)'); glow(c, 0, -150, 220, 'rgba(255,180,70,.55)');
+    P(c, 'M-52 -124 L52 -124 L44 -4 Q0 8 -44 -4 Z', 'rgba(220,240,255,.45)', '#dbeaf5', 5); P(c, 'M-47 -84 L47 -84 L42 -10 Q0 1 -42 -10 Z', '#fff0cf'); ell(c, 0, -84, 47, 9, '#fffaf0'); ell(c, 0, -124, 52, 10, 'rgba(255,255,255,.35)'); line(c, [-36, -112, -30, -24], 'rgba(255,255,255,.8)', 7);
+    line(c, [0, -86, 0, -100], INK, 4);
+    const f = 1 + Math.sin(t * 9) * 0.08 + Math.sin(t * 15) * 0.05, dx = Math.sin(t * 6) * 3;
+    P(c, `M0 -98 C-20 -110 -10 -136 ${dx} ${-98 - 68 * f} C10 -136 20 -110 0 -98 Z`, '#ff9d2e'); P(c, `M0 -102 C-9 -110 -5 -124 ${dx * .5} ${-102 - 36 * f} C5 -124 9 -110 0 -102 Z`, '#fff3b0');
+    c.restore();
+  }
+  function mapa(c, o) { // מפה פרושה על שמיכה
+    const s = o.s || 1; c.save(); c.translate(o.x || 0, o.y || 0); c.scale(s, s);
+    P(c, 'M-330 -150 L330 -150 L410 60 L-410 60 Z', '#4d79c7', '#2c4f9e', 7); line(c, [-346, -122, 346, -122], '#ffd166', 9); line(c, [-386, 30, 386, 30], '#ffd166', 9);
+    for (let x = -384; x <= 384; x += 48) line(c, [x, 60, x * 1.02, 82], '#ffd166', 6);
+    P(c, 'M-236 -132 L240 -138 Q262 -60 290 30 L-286 36 Q-246 -52 -236 -132 Z', '#f2e2bb', '#b08a4a', 6);
+    line(c, [70, -130, 20, -80, 130, -40, 80, 28], '#4fa8d8', 17); ell(c, 76, -106, 26, 13, '#4fa8d8'); ell(c, 108, -20, 34, 17, '#4fa8d8');
+    [[-190, -78], [-146, -92], [-110, -70]].forEach(p => { poly(c, [[p[0] - 30, p[1] + 26], [p[0], p[1] - 22], [p[0] + 30, p[1] + 26]], '#b98a52'); poly(c, [[p[0] - 10, p[1] - 6], [p[0], p[1] - 22], [p[0] + 10, p[1] - 6]], '#fff7e6'); });
+    line(c, [-188, 0, -110, -40, -40, 14, 24, -18], '#a4303a', 3); for (let i = 0; i <= 8; i++) ell(c, -188 + i * 26, 6 - Math.sin(i * 0.9) * 22, 6, 4, '#a4303a');
+    [[188, -92], [200, -4], [-70, -104]].forEach(p => { rr(c, p[0] - 17, p[1] - 14, 34, 24, 3, '#d9a860'); poly(c, [[p[0] - 21, p[1] - 14], [p[0], p[1] - 34], [p[0] + 21, p[1] - 14]], '#a4532f'); });
+    line(c, [-208, -10, -174, 22], '#c0302c', 9); line(c, [-174, -10, -208, 22], '#c0302c', 9);
+    c.restore();
+  }
+
   /* ---------- רקעים: back / mid / front. V = גבולות נראים בעולם ---------- */
   function sky(c, V, stops) { c.fillStyle = lin(c, 0, V.t, 0, 0, stops); c.fillRect(V.l, V.t, V.r - V.l, V.b - V.t); }
   function stars(c, V, t, n, seed, maxy) {
@@ -867,6 +1068,62 @@
     },
     front(c, V, t) { BG.armon.front(c, V, t); [V.l + 160, V.r - 160].forEach((x, i) => glow(c, x, -300, 380, 'rgba(255,140,50,.28)')); }
   };
+  /* אוהל מבפנים: יריעות פסים, מנורות שמן ושטיחים */
+  BG.ohel = {
+    back(c, V, t) {
+      c.fillStyle = lin(c, 0, V.t, 0, 0, [[0, '#6b3f28'], [0.6, '#b97c48'], [1, '#d9a266']]); c.fillRect(V.l, V.t, V.r - V.l, V.b - V.t);
+      for (let i = -9; i <= 9; i++) poly(c, [[i * 22 - 8, -1000], [i * 22 + 8, -1000], [i * 190 + 44, -60], [i * 190 - 44, -60]], i % 2 ? 'rgba(90,40,20,.28)' : 'rgba(255,225,170,.14)');
+      line(c, [V.l, -332, V.r, -332], '#8e3b2f', 14); line(c, [V.l, -268, V.r, -268], '#8e3b2f', 14);
+      for (let x = Math.floor(V.l / 70) * 70; x < V.r; x += 70) poly(c, [[x, -300], [x + 35, -322], [x + 70, -300], [x + 35, -278]], '#f1c232');
+      [-620, 620].forEach(x => { line(c, [x, -1000, x, -530], '#4a2c18', 7); glow(c, x, -500, 270, 'rgba(255,180,80,.55)'); P(c, `M${x - 52} -520 Q${x} -450 ${x + 52} -520 Z`, '#c9a24a'); const f = 1 + Math.sin(t * 9 + x) * .12; P(c, `M${x - 13} -522 C${x - 18} -548 ${x - 2} -550 ${x} ${-522 - 54 * f} C${x + 8} -550 ${x + 18} -540 ${x + 13} -522 Z`, '#ffd23f'); });
+    },
+    mid(c, V) {
+      floor(c, V, -60, '#a86f42'); line(c, [V.l, -60, V.r, -60], '#6b3f28', 10);
+      rr(c, -740, -34, 1480, 190, 24, '#8e3b2f'); rr(c, -700, -12, 1400, 146, 16, '#c9893a'); rr(c, -660, 8, 1320, 106, 12, '#8e3b2f');
+      for (let x = -600; x <= 600; x += 150) poly(c, [[x - 50, 62], [x, 22], [x + 50, 62], [x, 102]], '#f4ead3');
+      [[-830, '#2c6fbb'], [830, '#5f8a52']].forEach(a => { rr(c, a[0] - 110, -110, 220, 100, 46, a[1]); line(c, [a[0] - 60, -100, a[0] - 60, -20], '#f1c232', 9); line(c, [a[0] + 60, -100, a[0] + 60, -20], '#f1c232', 9); });
+    },
+    front(c, V) { [-1, 1].forEach(sd => { const e = sd < 0 ? V.l : V.r; P(c, `M${e} ${V.t} L${e - sd * 120} ${V.t} Q${e - sd * 25} -480 ${e - sd * 45} 90 L${e} 110 Z`, '#8a4a2a'); line(c, [e - sd * 115, V.t, e - sd * 27, -480, e - sd * 45, 90], '#f1c232', 9); }); }
+  };
+  /* פתח האוהל מבחוץ, יריעה מורמת על מוטות. הדמויות עומדות בפתח (x בין -280 ל-280) */
+  BG.petach_ohel = {
+    back(c, V, t) {
+      sky(c, V, [[0, '#5aa9e6'], [0.65, '#bfe3f5'], [1, '#ffe6b0']]);
+      cloud(c, -760 + (t * 5) % 120, -700, 0.9, 'rgba(255,255,255,.85)'); cloud(c, 700 + (t * 4) % 100, -760, 0.8, 'rgba(255,255,255,.85)');
+      hill(c, V, -260, 40, 0.0033, 2, '#d9a060'); hill(c, V, -170, 24, 0.0045, 4, '#e5b36c');
+    },
+    mid(c, V, t) {
+      hill(c, V, -50, 8, 0.004, 1, '#f0c678');
+      P(c, 'M-700 -30 L-520 -560 L0 -720 L520 -560 L700 -30 Z', '#a8714a', '#6b3f28', 9);
+      [-600, -480, 480, 600].forEach(x => line(c, [x * 0.82, -560, x, -40], '#8e5a3a', 22));
+      P(c, 'M-330 -30 L-300 -440 Q0 -520 300 -440 L330 -30 Z', '#4a2a22'); c.save(); c.globalAlpha *= 0.8; glow(c, 0, -200, 330, 'rgba(255,180,90,.6)'); c.restore();
+      rr(c, -300, -46, 600, 40, 10, '#8e3b2f');
+      const w = Math.sin(t * 1.4) * 7;
+      [-430, 430].forEach(x => { line(c, [x, 0, x, -430], '#7a4a22', 15); line(c, [x, -430, x * 1.62, 0], '#8a6a4a', 4); });
+      P(c, `M-300 -440 Q0 -520 300 -440 L432 ${-430 + w} Q0 ${-505 + w} -432 ${-430 + w} Z`, '#c48a58', '#6b3f28', 7);
+      line(c, [-428, -434 + w, 0, -506 + w, 428, -434 + w], '#f1c232', 9);
+    },
+    front(c, V, t) { hill(c, V, 185, 22, 0.0036, 4.1, '#d9a45c'); palm(c, V.r - 40, 200, 0.85, t); }
+  };
+  /* מערת המכפלה מבחוץ: גבעת סלע בשדה עם עצים, פתח סגור באבן גדולה */
+  BG.maara = {
+    back(c, V, t) {
+      sky(c, V, [[0, '#4a5fa8'], [0.55, '#e99a78'], [1, '#ffdc95']]); glow(c, 560, -600, 380, 'rgba(255,220,140,.65)'); ell(c, 560, -600, 68, 68, '#fff0bd');
+      cloud(c, -620 + (t * 5) % 130, -720, 1, 'rgba(255,215,205,.75)'); hill(c, V, -290, 44, 0.003, 1.1, '#8a6a8a'); hill(c, V, -200, 30, 0.0042, 3.3, '#a8885a');
+    },
+    mid(c, V, t) {
+      hill(c, V, -70, 14, 0.003, 2, '#9fae58');
+      P(c, 'M-580 -20 C-540 -250 -430 -270 -370 -400 C-290 -540 -120 -500 -30 -560 C120 -600 250 -500 330 -430 C460 -380 540 -240 600 -20 Z', '#c9ad84', '#8a7254', 9);
+      [[-420, -190, 130], [-200, -430, 150], [230, -380, 120], [420, -170, 140], [20, -490, 100]].forEach(a => line(c, [a[0] - a[2] / 2, a[1], a[0], a[1] - 18, a[0] + a[2] / 2, a[1] + 6], '#a58c68', 8));
+      P(c, 'M-190 -30 L-190 -220 Q-190 -370 0 -370 Q190 -370 190 -220 L190 -30 Z', '#e5cfa6', '#8a7254', 9);
+      for (let i = 0; i <= 8; i++) { const a = Math.PI + i * Math.PI / 8; line(c, [Math.cos(a) * 140, -220 + Math.sin(a) * 100, Math.cos(a) * 188, -220 + Math.sin(a) * 148], '#a58c68', 5); }
+      P(c, 'M-132 -30 L-132 -200 Q-132 -310 0 -310 Q132 -310 132 -200 L132 -30 Z', '#4a3428');
+      ell(c, 12, -138, 112, 112, '#b59a74'); ell(c, 4, -146, 96, 96, '#c9b08a'); line(c, [-44, -180, -10, -140, -28, -100], '#a58c68', 6);
+      [[-700, 1], [710, 1.1], [-850, 0.75]].forEach(a => { rr(c, a[0] - 18 * a[1], -250 * a[1], 36 * a[1], 250 * a[1], 12, '#6b4a2a'); [[0, -300, 120], [-70, -250, 85], [75, -255, 90]].forEach(q => ell(c, a[0] + q[0] * a[1], q[1] * a[1], q[2] * a[1], q[2] * 0.78 * a[1], '#4f7f45')); });
+      P(c, `M-110 -30 L110 -30 L260 ${V.b} L-260 ${V.b} Z`, '#e3c58c');
+    },
+    front(c, V, t) { const r = rnd(29); for (let i = 0; i < 120; i++) { const x = V.l + r() * (V.r - V.l); if (Math.abs(x) < 450) continue; line(c, [x, V.b, x + Math.sin(t * 1.5 + i) * 9, V.b - 55 - r() * 90], r() > .5 ? '#5f7f34' : '#7a9440', 8); if (r() > .8) ell(c, x, V.b - 90, 9, 9, '#fff3d0'); } }
+  };
   function column(c, x, y) {
     rr(c, x - 62, y - 26, 124, 34, 8, '#a4703c'); rr(c, x - 46, y - 620, 92, 600, 10, '#e8c98c'); c.fillStyle = 'rgba(120,70,30,.22)'; c.fillRect(x + 16, y - 620, 26, 596);
     [-90, -122, -540, -572].forEach((q, i) => { c.fillStyle = i % 2 ? '#c1483c' : '#2c6fbb'; c.fillRect(x - 47, y + q, 94, 22); });
@@ -874,5 +1131,5 @@
     [-60, -20, 20, 60].forEach(d => line(c, [x + d * .5, y - 620, x + d, y - 700], '#f1c232', 8)); rr(c, x - 116, y - 740, 232, 30, 8, '#b9854a');
   }
 
-  window.ART = { sandals, gedi, tzon, mateh, sneh, beer, breastplate, arisa, kubiyot, lapid, baby, teiva, reeds, pot, BG, CAST, person, hug, kidHug, DAYSKY, windowArch, cat, candle, challah, cup, shabbatTable, bed, camel, wagon, horse, chariot, kinor, star5, glow, rnd, lin, rad, ell, rr, line, P, poly, shade };
+  window.ART = { mita, shikul, banim12, mapa, dubi, buba, arye, ayala, zeev, sira, lechem, nerot11, ner, sandals, gedi, tzon, mateh, sneh, beer, breastplate, arisa, kubiyot, lapid, baby, teiva, reeds, pot, BG, CAST, person, hug, kidHug, DAYSKY, windowArch, cat, candle, challah, cup, shabbatTable, bed, camel, wagon, horse, chariot, kinor, star5, glow, rnd, lin, rad, ell, rr, line, P, poly, shade };
 })();
