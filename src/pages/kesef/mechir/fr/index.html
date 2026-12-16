@@ -1,0 +1,109 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "mechir",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "mechir_fr",
+ "title": "Comparateur de prix supermarché en Israël : prix par chaîne",
+ "description": "Comparateur de prix supermarché en Israël : produit ou code-barres, prix chez Shufersal, Carrefour et Hatzi Hinam. Cher ou bonne affaire ? Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Où acheter un produit au meilleur prix ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez le nom du produit ou le code-barres et voyez le prix dans chaque chaîne, du moins cher au plus cher.\"}}, {\"@type\": \"Question\", \"name\": \"Les prix incluent-ils les promotions ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C’est le prix normal en rayon. En promotion, le prix peut être plus bas.\"}}, {\"@type\": \"Question\", \"name\": \"Quelles chaînes sont incluses ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Actuellement Shufersal, Carrefour et Hatzi Hinam. Les chaînes qui publient sur un site exigeant une connexion ne sont pas encore là.\"}}, {\"@type\": \"Question\", \"name\": \"D’où viennent les données ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Des fichiers de prix que les chaînes publient selon la loi sur la transparence des prix.\"}}, {\"@type\": \"Question\", \"name\": \"Comment chercher un produit par code-barres ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez le numéro imprimé sous le code-barres de l’emballage. Vous trouvez exactement le même produit, au même format, dans toutes les chaînes.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "og_title": "Combien est-il raisonnable de payer ?",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Comparateur de prix",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comparateur de prix supermarché en Israël</h1>
+  <p class="sub">Devant le rayon sans savoir si le prix est correct ? Saisissez le nom du produit (en hébreu) ou le code-barres et voyez son prix dans les autres chaînes.</p>
+</header>
+
+<div class="tool" id="mechir">
+  <section class="box">
+    <h2>Quel produit</h2>
+    <label class="field"><span>Nom du produit en hébreu ou code-barres</span><input id="m-q" type="search" autocomplete="off" placeholder="p. ex. le code-barres de l’emballage"></label>
+    <div class="m-list" id="m-list" role="listbox" aria-label="Produits trouvés"></div>
+    <p class="note" id="m-src">Chargement des prix…</p>
+  </section>
+
+  <div id="m-out" hidden>
+    <section class="sum" aria-live="polite">
+      <div class="lbl" id="m-name"></div>
+      <div class="big" id="m-mid">-</div>
+      <div class="sub2">Prix médian entre les chaînes</div>
+      <div class="stats">
+        <div><b id="m-lo">-</b><span>Le moins cher</span></div>
+        <div><b id="m-mid2">-</b><span>Médian</span></div>
+        <div><b id="m-hi">-</b><span>Le plus cher</span></div>
+      </div>
+      <div class="m-bar" aria-hidden="true"><i id="m-dot" hidden></i></div>
+    </section>
+
+    <section class="box">
+      <h2>Et dans votre magasin ?</h2>
+      <label class="field"><span>Prix affiché en rayon</span><input id="m-my" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <p class="m-verdict" id="m-verdict" aria-live="polite"></p>
+    </section>
+
+    <section class="box">
+      <h2>Où est-ce le moins cher</h2>
+      <div class="whatif"><table>
+        <thead><tr><th>Chaîne</th><th>Prix</th></tr></thead>
+        <tbody id="m-chains"></tbody>
+      </table></div>
+      <p class="note" id="m-code"></p>
+    </section>
+  </div>
+
+  <section class="box">
+    <h2>D’où viennent les prix</h2>
+    <ul class="why">
+      <li>D’après la <b>loi sur l’alimentation (transparence des prix)</b>, chaque grande chaîne doit publier chaque jour le prix de chaque produit dans chaque magasin.</li>
+      <li>Une fois par semaine, nous prenons quelques magasins de chaque chaîne et, pour chaque chaîne, son prix médian.</li>
+      <li>C’est le <b>prix normal en rayon</b>, sans promotions, sans offres « 2 pour » et sans carte de fidélité. En promotion, le prix peut être plus bas.</li>
+      <li>On trouve ici seulement des produits courants avec code-barres, vendus dans plus d’une chaîne. Les fruits, légumes et viandes au poids n’y sont pas.</li>
+      <li>Actuellement : Shufersal, Carrefour et Hatzi Hinam. Des chaînes comme Rami Levy et Yohananof publient sur un site qui exige une connexion, elles ne sont donc pas encore là.</li>
+      <li>Shufersal est mis à jour chaque semaine. Carrefour et Hatzi Hinam bloquent le serveur de mise à jour : la date du relevé s’affiche à côté de leur prix.</li>
+    </ul>
+  </section>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>Le prix dans un magasin donné peut être différent. Une connexion internet est nécessaire pour charger les prix.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Ce que vous saisissez n’est envoyé nulle part. La recherche se fait sur le téléphone.</span></div>
+</div>
+
+<p class="not-advice"><b>Ceci est une calculatrice, pas un conseil.</b> L’outil compare des prix publiés par les chaînes et ne recommande pas où acheter.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comparer les prix au supermarché, devant le rayon</h2>
+  <p>Devant le rayon sans savoir si le prix est correct ? Saisissez le nom du produit ou le code-barres et voyez son prix chez Shufersal, Carrefour et Hatzi Hinam : le moins cher, le médian et le plus cher. Les noms des produits figurent en hébreu, tels que les chaînes les publient.</p>
+  <h3>Cher, correct ou bonne affaire</h3>
+  <p>Saisissez le prix affiché en rayon et l’outil vous dit s’il est cher, correct ou une bonne affaire par rapport aux autres chaînes.</p>
+  <h3>D’où viennent les prix</h3>
+  <p>D’après la loi sur l’alimentation (transparence des prix), chaque grande chaîne doit publier chaque jour le prix de chaque produit. Une fois par semaine, quelques magasins de chaque chaîne sont relevés, ainsi que leur prix médian. C’est le prix normal en rayon, sans promotions ni carte de fidélité. Seuls les produits avec code-barres vendus dans plus d’une chaîne figurent ici.</p>
+  <p>C’est une calculatrice, pas un conseil, et l’outil ne recommande pas où acheter. Ce que vous saisissez n’est envoyé nulle part. Voir aussi : <a class="gold" href="/bait/kniyot/">liste de courses (en hébreu)</a>.</p>
+  <h2>Comparaison des prix entre chaînes de supermarchés</h2>
+  <p>Le même produit peut coûter un prix différent dans chaque chaîne. Ici, vous voyez les prix côte à côte, du moins cher au plus cher, et comprenez aussitôt si le prix devant vous est raisonnable. Aucune application à installer ni inscription : ouvrez la page sur votre téléphone, devant le rayon, et saisissez le produit. Vous pouvez aussi saisir le prix en rayon et obtenir une réponse claire : cher, correct ou bonne affaire.</p>
+  <h3>Ce qu’il faut savoir sur les prix</h3>
+  <p>Le prix dans un magasin donné peut différer de celui affiché ici. Shufersal est mis à jour chaque semaine, et à côté des prix de Carrefour et de Hatzi Hinam figure la date du relevé. Les fruits, légumes et viandes au poids ne sont pas là, et des chaînes comme Rami Levy et Yohananof pas encore.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Ces prix sont publics selon la loi, mais les fichiers publiés par les chaînes sont peu lisibles. L’outil les présente simplement, sans publicité ni inscription, dans le cadre du projet d’outils de Gilad Rahamim.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Où acheter un produit au meilleur prix ?</summary><p>Saisissez le nom du produit ou le code-barres et voyez le prix dans chaque chaîne, du moins cher au plus cher.</p></details>
+  <details><summary>Les prix incluent-ils les promotions ?</summary><p>Non. C’est le prix normal en rayon. En promotion, le prix peut être plus bas.</p></details>
+  <details><summary>Quelles chaînes sont incluses ?</summary><p>Actuellement Shufersal, Carrefour et Hatzi Hinam. Les chaînes qui publient sur un site exigeant une connexion ne sont pas encore là.</p></details>
+  <details><summary>D’où viennent les données ?</summary><p>Des fichiers de prix que les chaînes publient selon la loi sur la transparence des prix.</p></details>
+  <details><summary>Comment chercher un produit par code-barres ?</summary><p>Saisissez le numéro imprimé sous le code-barres de l’emballage. Vous trouvez exactement le même produit, au même format, dans toutes les chaînes.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
+<div class="tool-foot">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Comparateur de prix supermarché en Israël :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a></div>
+  <div data-install-wrap hidden><button class="btn btn-line btn-sm" type="button" data-install>Installer sur le téléphone, comme une application</button>
+    <p class="ios-tip" id="ios-tip" hidden>Sur iPhone : touchez le bouton de partage <b>⬆︎</b> en bas de Safari, puis « Sur l’écran d’accueil ».</p></div>
+  <p class="note" style="margin-top:.8rem"><a class="gold" href="/kesef/fr/">Tous les outils argent</a> · Gratuit · Sans inscription · Vos données restent sur votre téléphone</p>
+</div>

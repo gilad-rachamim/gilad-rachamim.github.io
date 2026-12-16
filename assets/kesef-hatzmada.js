@@ -22,10 +22,15 @@
 
   var doc = root.document, elAmount = doc.getElementById('hz-amount');
   if (!elAmount || !D) return;
+  var LG = (doc.documentElement.lang || 'he').slice(0, 2);
+  function T(d) { return d[LG] !== undefined ? d[LG] : d.he; }
+  var LOC = LG === 'fr' ? 'fr-FR' : 'he-IL';
   function $(i) { return doc.getElementById(i); }
-  function num(i) { var v = parseFloat(String($(i).value).replace(/[,\s₪]/g, '')); return isFinite(v) && v > 0 ? v : 0; }
-  function sh(v) { return '₪' + (Math.round(v * 100) / 100).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
-  var MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+  function num(i) { var s = String($(i).value).replace(/\s/g, ''); if (LG === 'fr') s = s.replace(/^([^.]*),(\d{1,2})([₪%]?)$/, '$1.$2$3'); var v = parseFloat(s.replace(/[,₪]/g, '')); return isFinite(v) && v > 0 ? v : 0; }
+  function sh(v) { var n = (Math.round(v * 100) / 100).toLocaleString(LOC, { minimumFractionDigits: 0, maximumFractionDigits: 2 }); return LG === 'fr' ? n + '\u00a0₪' : '₪' + n; }
+  function pct(v) { return LG === 'fr' ? v.toLocaleString('fr-FR') + '\u00a0%' : v + '%'; }
+  function idx(v) { return LG === 'fr' ? v.toFixed(1).replace('.', ',') : v.toFixed(1); }
+  var MONTHS = T({ he: ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'], fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] });
   var KEY = 'kelim_hatzmada', sent = {};
   function used(a) { if (sent[a]) return; sent[a] = 1; if (root.toolUsed) root.toolUsed('kesef_hatzmada', { action: a }); }
 
@@ -47,17 +52,17 @@
     if (!amount) { out.hidden = true; return; }
     if (!has(from.y, from.m) || !has(to.y, to.m)) {
       out.hidden = true;
-      err.textContent = 'אין עדיין מדד לחודש הזה. המדד האחרון באתר הוא של ' + MONTHS[m1 - 1] + ' ' + y1 + '.';
+      err.textContent = T({ he: 'אין עדיין מדד לחודש הזה. המדד האחרון באתר הוא של ', fr: 'Il n’y a pas encore d’indice pour ce mois. Dernier indice disponible sur le site\u00a0: ' }) + MONTHS[m1 - 1] + ' ' + y1 + '.';
       return;
     }
     var r = link(amount, from, to, floor);
     if (!r) { out.hidden = true; return; }
     out.hidden = false;
     $('hz-res').textContent = sh(r.result);
-    $('hz-sub').textContent = (r.diff >= 0 ? 'תוספת של ' : 'הפחתה של ') + sh(Math.abs(r.diff)) + ' (' + (Math.round(r.pct * 100) / 100) + '%)';
-    $('hz-s').textContent = r.start.toFixed(1); $('hz-e').textContent = r.end.toFixed(1);
-    $('hz-r').textContent = (Math.round((r.ratio - 1) * 10000) / 100) + '%';
-    $('hz-note').textContent = r.floored ? 'המדד ירד, ובחרתם שהסכום לא יורד מתחת לקרן, ולכן הסכום נשאר ' + sh(amount) + '.' : '';
+    $('hz-sub').textContent = (r.diff >= 0 ? T({ he: 'תוספת של ', fr: 'Hausse de ' }) : T({ he: 'הפחתה של ', fr: 'Baisse de ' })) + sh(Math.abs(r.diff)) + ' (' + pct(Math.round(r.pct * 100) / 100) + ')';
+    $('hz-s').textContent = idx(r.start); $('hz-e').textContent = idx(r.end);
+    $('hz-r').textContent = pct(Math.round((r.ratio - 1) * 10000) / 100);
+    $('hz-note').textContent = r.floored ? T({ he: 'המדד ירד, ובחרתם שהסכום לא יורד מתחת לקרן, ולכן הסכום נשאר ', fr: 'L’indice a baissé et vous avez choisi que le montant ne descende pas sous le principal\u00a0: il reste donc de ' }) + sh(amount) + '.' : '';
     try { root.localStorage.setItem(KEY, JSON.stringify({ a: $('hz-amount').value, fy: $('hz-fy').value, fm: $('hz-fm').value, ty: $('hz-ty').value, tm: $('hz-tm').value, f: floor })); } catch (e) {}
     used('calc');
   }
@@ -72,10 +77,10 @@
   });
   var copy = $('hz-copy');
   if (copy) copy.addEventListener('click', function () {
-    var text = 'הצמדה למדד: ' + $('hz-amount').value + ' ₪ מ' + MONTHS[$('hz-fm').value - 1] + ' ' + $('hz-fy').value + ' עד ' + MONTHS[$('hz-tm').value - 1] + ' ' + $('hz-ty').value + ' = ' + $('hz-res').textContent + ' https://hakelim.com/kesef/hatzmada/';
+    var text = T({ he: 'הצמדה למדד: ', fr: 'Indexation sur l’indice des prix\u00a0: ' }) + $('hz-amount').value + T({ he: ' ₪ מ', fr: ' ₪, de ' }) + MONTHS[$('hz-fm').value - 1] + ' ' + $('hz-fy').value + T({ he: ' עד ', fr: ' à ' }) + MONTHS[$('hz-tm').value - 1] + ' ' + $('hz-ty').value + ' = ' + $('hz-res').textContent + ' https://hakelim.com/kesef/hatzmada/' + (LG === 'fr' ? 'fr/' : '');
     var done = function (m) { $('hz-copied').textContent = m; used('copy'); };
-    if (root.navigator.clipboard) root.navigator.clipboard.writeText(text).then(function () { done('הועתק ✓'); }, function () { done('לא הצלחנו להעתיק'); });
-    else done('הדפדפן לא תומך בהעתקה');
+    if (root.navigator.clipboard) root.navigator.clipboard.writeText(text).then(function () { done(T({ he: 'הועתק ✓', fr: 'Copié ✓' })); }, function () { done(T({ he: 'לא הצלחנו להעתיק', fr: 'La copie a échoué' })); });
+    else done(T({ he: 'הדפדפן לא תומך בהעתקה', fr: 'Ce navigateur ne permet pas de copier' }));
   });
   run();
 })(typeof window !== 'undefined' ? window : this);

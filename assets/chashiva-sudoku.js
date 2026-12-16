@@ -3,6 +3,7 @@
 // קל ובינוני: נפתרים גם רק בצעדים פשוטים ("רק ספרה אחת יכולה להיכנס כאן"). קשה ומומחה: פחות רמזים.
 (function () {
   'use strict';
+  var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
   var CH = window.CH, TOOL = 'chashiva_sudoku', G = 'sudoku';
   function $(id) { return document.getElementById(id); }
 
@@ -42,7 +43,7 @@
     }
     return g.indexOf(0) === -1;
   }
-  var LEVELS = { kal: { name: 'קל', clues: 40, simple: true }, beinoni: { name: 'בינוני', clues: 32, simple: true }, kashe: { name: 'קשה', clues: 27 }, mumche: { name: 'מומחה', clues: 22 } };
+  var LEVELS = { kal: { name: L10N({ he: 'קל', fr: 'Facile' }), clues: 40, simple: true }, beinoni: { name: L10N({ he: 'בינוני', fr: 'Moyen' }), clues: 32, simple: true }, kashe: { name: L10N({ he: 'קשה', fr: 'Difficile' }), clues: 27 }, mumche: { name: L10N({ he: 'מומחה', fr: 'Expert' }), clues: 22 } };
   var ORDER = ['kal', 'beinoni', 'kashe', 'mumche'];
   var NEED = { beinoni: ['kal', 1], kashe: ['beinoni', 2], mumche: ['kashe', 3] };
   function generate(seed, lv) {
@@ -96,11 +97,11 @@
       (sv.h || '').split(',').forEach(function (x) { if (x !== '') hinted[x] = 1; }); hints = sv.hints || 0; clock.set(sv.sec);
     } else clock.set(0);
     clock.on = true;
-    $('sd-label').textContent = (m === 'daily' ? 'האתגר היומי · ' + CH.shortDate() + ' · ' : m === 'vs' ? 'אתגר מחבר · ' : '') + LEVELS[level].name;
+    $('sd-label').textContent = (m === 'daily' ? L10N({ he: 'האתגר היומי · ', fr: 'Défi du jour · ' }) + CH.shortDate() + ' · ' : m === 'vs' ? L10N({ he: 'אתגר מחבר · ', fr: 'Défi d\'un ami · ' }) : '') + LEVELS[level].name;
     $('sd-board').classList.remove('won');
     var st = CH.stats(G);
     $('sd-today').hidden = !(m === 'daily' && st.doneToday);
-    if (m === 'daily' && st.doneToday) $('sd-today').textContent = 'כבר פתרתם את האתגר של היום ב-' + CH.fmt(st.todaySec) + ' ✓ רצף: ' + st.streak + '. מחר מחכה לוח חדש.';
+    if (m === 'daily' && st.doneToday) $('sd-today').textContent = L10N({ he: 'כבר פתרתם את האתגר של היום ב-', fr: 'Vous avez déjà réussi le défi du jour en ' }) + CH.fmt(st.todaySec) + L10N({ he: ' ✓ רצף: ', fr: ' ✓ Série : ' }) + st.streak + L10N({ he: '. מחר מחכה לוח חדש.', fr: '. Une nouvelle grille vous attend demain.' });
     draw(); persist();
   }
 
@@ -122,7 +123,7 @@
       if (val) el.textContent = val;
       else if (notes[k]) { var n = '<span class="nt">'; for (var d = 1; d <= 9; d++) n += '<i>' + (notes[k] & (1 << d) ? d : '') + '</i>'; el.innerHTML = n + '</span>'; }
       else el.textContent = '';
-      el.setAttribute('aria-label', 'שורה ' + (ROW[k] + 1) + ' עמודה ' + (COL[k] + 1) + (val ? ', ' + val : ', ריק'));
+      el.setAttribute('aria-label', L10N({ he: 'שורה ', fr: 'Ligne ' }) + (ROW[k] + 1) + L10N({ he: ' עמודה ', fr: ' colonne ' }) + (COL[k] + 1) + (val ? ', ' + val : L10N({ he: ', ריק', fr: ', vide' })));
     }
     $('sd-pad').querySelectorAll('button').forEach(function (pb) { var d = +pb.getAttribute('data-d'); pb.classList.toggle('gone', cnt[d] >= 9); pb.querySelector('small').textContent = 9 - cnt[d] > 0 ? 9 - cnt[d] : ''; });
     $('sd-pad').classList.toggle('pencil', pencil);
@@ -156,10 +157,10 @@
     if (won) return;
     var bad = []; v.forEach(function (x, i) { if (x && x !== P.sol[i]) bad.push(i); });
     CH.used(TOOL, 'check', { mode: mode, level: lv });
-    if (!bad.length) { say('הכול נכון עד עכשיו ✓'); return; }
+    if (!bad.length) { say(L10N({ he: 'הכול נכון עד עכשיו ✓', fr: 'Tout est juste jusqu\'ici ✓' })); return; }
     var cells = $('sd-board').children; bad.forEach(function (i) { cells[i].classList.add('bad'); });
     setTimeout(function () { bad.forEach(function (i) { cells[i].classList.remove('bad'); }); }, 2000);
-    say(bad.length === 1 ? 'ספרה אחת לא במקום (באדום)' : bad.length + ' ספרות לא במקום (באדום)');
+    say(bad.length === 1 ? L10N({ he: 'ספרה אחת לא במקום (באדום)', fr: 'Un chiffre mal placé (en rouge)' }) : bad.length + L10N({ he: ' ספרות לא במקום (באדום)', fr: ' chiffres mal placés (en rouge)' }));
   };
   $('sd-hint').onclick = function () {
     if (won) return;
@@ -170,7 +171,7 @@
     if (i < 0) return;
     first(); snap(); v[i] = P.sol[i]; notes[i] = 0; hinted[i] = 1; hints++; sel = i;
     PEERS[i].forEach(function (j) { notes[j] &= ~(1 << v[i]); });
-    say('💡 הספרה ' + v[i] + ' במשבצת המסומנת'); CH.used(TOOL, 'hint', { mode: mode, level: lv });
+    say(L10N({ he: '💡 הספרה ', fr: '💡 Le chiffre ' }) + v[i] + L10N({ he: ' במשבצת המסומנת', fr: ' va dans la case marquée' })); CH.used(TOOL, 'hint', { mode: mode, level: lv });
     draw(); persist(); check();
   };
   $('sd-new').onclick = function () { if (mode === 'daily') { tab('levels'); return; } start('level', lv); CH.used(TOOL, 'new', { level: lv }); };
@@ -196,25 +197,25 @@
     var rec = !data.best[lv] || clock.sec < data.best[lv]; if (rec && !hints) data.best[lv] = clock.sec;
     persist(); drawLevels();
     CH.used(TOOL, 'solve', { mode: mode, level: lv, sec: clock.sec, hints: hints });
-    var share = '🔢 סודוקו · ' + (daily ? 'אתגר יומי #' + CH.dayNum() + ' · ' : '') + LEVELS[lv].name + '\n⏱ ' + CH.fmt(clock.sec) + (hints ? ' · 💡 ' + hints + ' רמזים' : ' · בלי רמזים') + (daily && st.streak ? '\n🔥 רצף ' + CH.days(st.streak) : '') + '\nמנסים לנצח אותי? 😉';
+    var share = L10N({ he: '🔢 סודוקו · ', fr: '🔢 Sudoku · ' }) + (daily ? L10N({ he: 'אתגר יומי #', fr: 'Défi du jour n° ' }) + CH.dayNum() + ' · ' : '') + LEVELS[lv].name + '\n⏱ ' + CH.fmt(clock.sec) + (hints ? ' · 💡 ' + hints + L10N({ he: ' רמזים', fr: ' indice(s)' }) : L10N({ he: ' · בלי רמזים', fr: ' · sans indice' })) + (daily && st.streak ? L10N({ he: '\n🔥 רצף ', fr: '\n🔥 Série : ' }) + CH.days(st.streak) : '') + L10N({ he: '\nמנסים לנצח אותי? 😉', fr: '\nVous faites mieux que moi ? 😉' });
     var newly = ORDER.filter(function (l) { return NEED[l] && NEED[l][0] === lv && data.wins[lv] === NEED[l][1]; })[0];
-    var next = [{ label: 'עוד לוח ' + LEVELS[lv].name, fn: function () { tab('levels'); start('level', lv); } }];
-    if (newly) next.unshift({ label: '🪜 מוכנים לרמת ' + LEVELS[newly].name + '? ←', fn: function () { tab('levels'); pick(newly); } });
+    var next = [{ label: L10N({ he: 'עוד לוח ', fr: 'Encore une grille : ' }) + LEVELS[lv].name, fn: function () { tab('levels'); start('level', lv); } }];
+    if (newly) next.unshift({ label: L10N({ he: '🪜 מוכנים לרמת ', fr: '🪜 Prêt pour le niveau ' }) + LEVELS[newly].name + L10N({ he: '? ←', fr: ' ? →' }), fn: function () { tab('levels'); pick(newly); } });
     CH.win({ tool: TOOL, el: $('sd-win'), daily: daily && !already, stats: st,
-      title: hints ? 'פתרתם! 🎉' : 'פתרתם בלי רמזים! 🎉',
-      line: '<span>⏱ <b>' + CH.fmt(clock.sec) + '</b></span>' + (rec && !hints ? '<span>🏆 שיא חדש ב' + LEVELS[lv].name + '</span>' : data.best[lv] ? '<span>השיא שלכם: ' + CH.fmt(data.best[lv]) + '</span>' : '') + (hints ? '<span>💡 ' + hints + '</span>' : ''),
+      title: hints ? L10N({ he: 'פתרתם! 🎉', fr: 'Grille résolue ! 🎉' }) : L10N({ he: 'פתרתם בלי רמזים! 🎉', fr: 'Résolue sans aucun indice ! 🎉' }),
+      line: '<span>⏱ <b>' + CH.fmt(clock.sec) + '</b></span>' + (rec && !hints ? L10N({ he: '<span>🏆 שיא חדש ב', fr: '<span>🏆 Nouveau record, niveau ' }) + LEVELS[lv].name + '</span>' : data.best[lv] ? L10N({ he: '<span>השיא שלכם: ', fr: '<span>Votre record : ' }) + CH.fmt(data.best[lv]) + '</span>' : '') + (hints ? '<span>💡 ' + hints + '</span>' : ''),
       share: share, next: next,
-      vs: { g: 'sudoku', s: P.key, l: lv }, vsMine: { t: clock.sec, h: hints, q: 'time' }, vsWhat: 'אותו לוח',
-      vsMsg: '⚔️ אתגר בסודוקו (' + LEVELS[lv].name + '): פתרתי את הלוח הזה ב-' + CH.fmt(clock.sec) + (hints ? ' (עם ' + hints + ' רמזים)' : '') + '. תצליחו מהר יותר?' });
+      vs: { g: 'sudoku', s: P.key, l: lv }, vsMine: { t: clock.sec, h: hints, q: 'time' }, vsWhat: L10N({ he: 'אותו לוח', fr: 'la même grille' }),
+      vsMsg: L10N({ he: '⚔️ אתגר בסודוקו (', fr: '⚔️ Défi sudoku (' }) + LEVELS[lv].name + L10N({ he: '): פתרתי את הלוח הזה ב-', fr: ') : j\'ai résolu cette grille en ' }) + CH.fmt(clock.sec) + (hints ? L10N({ he: ' (עם ', fr: ' (avec ' }) + hints + L10N({ he: ' רמזים)', fr: ' indice(s))' }) : '') + L10N({ he: '. תצליחו מהר יותר?', fr: '. Ferez-vous plus vite ?' }) });
   }
 
   // ---------- רמות ולשוניות ----------
   function drawLevels() {
     $('sd-levels').innerHTML = ORDER.map(function (l) {
       var open = unlocked(l), n = NEED[l];
-      return '<button type="button" data-l="' + l + '"' + (open ? '' : ' disabled') + ' class="' + (mode === 'level' && lv === l ? 'on' : '') + '" title="' + (open ? '' : 'נפתח אחרי ' + n[1] + ' לוחות ' + LEVELS[n[0]].name) + '">' + (open ? '' : '🔒 ') + LEVELS[l].name + (data.wins[l] ? ' · ' + data.wins[l] + '✓' : '') + '</button>';
+      return '<button type="button" data-l="' + l + '"' + (open ? '' : ' disabled') + ' class="' + (mode === 'level' && lv === l ? 'on' : '') + '" title="' + (open ? '' : L10N({ he: 'נפתח אחרי ', fr: 'Se débloque après ' }) + n[1] + L10N({ he: ' לוחות ', fr: ' grilles, niveau ' }) + LEVELS[n[0]].name) + '">' + (open ? '' : '🔒 ') + LEVELS[l].name + (data.wins[l] ? ' · ' + data.wins[l] + '✓' : '') + '</button>';
     }).join('');
-    $('sd-lockmsg').textContent = 'קל ובינוני נפתרים בלי לנחש. קשה ומומחה (קשה מאוד) דורשים לחשוב כמה צעדים קדימה.';
+    $('sd-lockmsg').textContent = L10N({ he: 'קל ובינוני נפתרים בלי לנחש. קשה ומומחה (קשה מאוד) דורשים לחשוב כמה צעדים קדימה.', fr: 'Facile et Moyen se résolvent sans deviner. Difficile et Expert (très difficile) demandent de réfléchir quelques coups à l\'avance.' });
     $('sd-levels').querySelectorAll('button').forEach(function (b) { b.onclick = function () { pick(b.getAttribute('data-l')); }; });
   }
   function pick(l) { if (!unlocked(l)) return; start('level', l); drawLevels(); }
@@ -233,7 +234,7 @@
   }
   document.querySelectorAll('#sd-tabs button').forEach(function (b) { b.onclick = function () { tab(b.getAttribute('data-m')); }; });
   var V = CH.vsIn && CH.vsIn.g === 'sudoku' && typeof CH.vsIn.s === 'string' && /^sudoku-/.test(CH.vsIn.s) && LEVELS[CH.vsIn.l] ? CH.vsIn : null;
-  if (V && V.s === 'sudoku-daily-' + CH.today()) { tab('daily'); CH.vsStart(TOOL, 'הלוח הזה'); }
-  else if (V) { document.querySelectorAll('#sd-tabs button').forEach(function (b) { b.setAttribute('aria-selected', 'false'); }); $('sd-new').hidden = false; start('vs', V.l, V.s); CH.vsStart(TOOL, 'הלוח הזה'); }
+  if (V && V.s === 'sudoku-daily-' + CH.today()) { tab('daily'); CH.vsStart(TOOL, L10N({ he: 'הלוח הזה', fr: 'cette grille' })); }
+  else if (V) { document.querySelectorAll('#sd-tabs button').forEach(function (b) { b.setAttribute('aria-selected', 'false'); }); $('sd-new').hidden = false; start('vs', V.l, V.s); CH.vsStart(TOOL, L10N({ he: 'הלוח הזה', fr: 'cette grille' })); }
   else tab(PAGE_LV || (data.cur && /^sudoku-(kal|beinoni|kashe|mumche)-/.test(data.cur.key)) ? 'levels' : 'daily');
 })();

@@ -20,16 +20,19 @@
   root.KesefTsua = api;
   var doc = root.document;
   if (!doc.getElementById('ts-start')) return;
+  var LG = (doc.documentElement.lang || 'he').slice(0, 2);
+  function T(d) { return d[LG] !== undefined ? d[LG] : d.he; }
+  var LOC = LG === 'fr' ? 'fr-FR' : 'he-IL';
   function $(i) { return doc.getElementById(i); }
-  function num(i) { var v = parseFloat(String($(i).value).replace(/[,\s₪%]/g, '')); return isFinite(v) ? v : NaN; }
-  function sh(v) { return '₪' + Math.round(v).toLocaleString('he-IL'); }
-  function pc(v) { return (Math.round(v * 1000) / 10).toLocaleString('he-IL') + '%'; }
+  function num(i) { var s = String($(i).value).replace(/\s/g, ''); if (LG === 'fr') s = s.replace(/^([^.]*),(\d{1,2})([₪%]?)$/, '$1.$2$3'); var v = parseFloat(s.replace(/[,₪%]/g, '')); return isFinite(v) ? v : NaN; }
+  function sh(v) { var n = Math.round(v).toLocaleString(LOC); return LG === 'fr' ? n + '\u00a0₪' : '₪' + n; }
+  function pc(v) { return (Math.round(v * 1000) / 10).toLocaleString(LOC) + (LG === 'fr' ? '\u00a0%' : '%'); }
   var KEY = 'kelim_tsua', sent = {}, summary = '';
   function used(a) { if (sent[a]) return; sent[a] = 1; if (root.toolUsed) root.toolUsed('kesef_tsua', { action: a }); }
   function run() {
     var r = calc({ start: num('ts-start'), end: num('ts-end'), years: num('ts-years'), infl: num('ts-infl') || 0, tax: isFinite(num('ts-tax')) ? num('ts-tax') : TAX });
     var out = $('ts-out'), w = $('ts-warn');
-    if (!r) { out.hidden = true; w.hidden = false; w.textContent = 'כתבו סכום התחלה גדול מאפס, סכום סיום ומספר שנים גדול מאפס.'; return; }
+    if (!r) { out.hidden = true; w.hidden = false; w.textContent = T({ he: 'כתבו סכום התחלה גדול מאפס, סכום סיום ומספר שנים גדול מאפס.', fr: 'Saisissez un montant de départ supérieur à zéro, un montant final et un nombre d’années supérieur à zéro.' }); return; }
     w.hidden = true; out.hidden = false;
     $('ts-cagr').textContent = pc(r.nominal);
     $('ts-total').textContent = pc(r.total);
@@ -38,7 +41,7 @@
     $('ts-gain').textContent = sh(r.gain);
     $('ts-taxamt').textContent = sh(r.tax);
     $('ts-endnet').textContent = sh(r.net);
-    summary = 'תשואה שנתית ממוצעת: ' + pc(r.nominal) + ' (ריאלית ' + pc(r.real) + ', אחרי מס ' + pc(r.netCagr) + '). מ-' + sh(num('ts-start')) + ' ל-' + sh(num('ts-end')) + ' ב-' + num('ts-years') + ' שנים.';
+    summary = T({ he: 'תשואה שנתית ממוצעת: ', fr: 'Rendement annuel moyen\u00a0: ' }) + pc(r.nominal) + T({ he: ' (ריאלית ', fr: ' (réel ' }) + pc(r.real) + T({ he: ', אחרי מס ', fr: ', après impôt ' }) + pc(r.netCagr) + T({ he: '). מ-', fr: '). De ' }) + sh(num('ts-start')) + T({ he: ' ל-', fr: ' à ' }) + sh(num('ts-end')) + T({ he: ' ב-', fr: ' en ' }) + num('ts-years').toLocaleString(LG === 'fr' ? 'fr-FR' : 'en-US', { useGrouping: false }) + T({ he: ' שנים.', fr: ' ans.' });
     try { root.localStorage.setItem(KEY, JSON.stringify({ s: $('ts-start').value, e: $('ts-end').value, y: $('ts-years').value, i: $('ts-infl').value, t: $('ts-tax').value })); } catch (x) {}
     used('calc');
   }
@@ -46,9 +49,9 @@
   ['ts-start', 'ts-end', 'ts-years', 'ts-infl', 'ts-tax'].forEach(function (i) { $(i).addEventListener('input', run); });
   var copy = $('ts-copy');
   if (copy) copy.addEventListener('click', function () {
-    var text = summary + ' https://hakelim.com/kesef/tsua/', done = function (m) { $('ts-copied').textContent = m; used('copy'); };
-    if (root.navigator.clipboard) root.navigator.clipboard.writeText(text).then(function () { done('הועתק ✓'); }, function () { done('לא הצלחנו להעתיק'); });
-    else done('הדפדפן לא תומך בהעתקה');
+    var text = summary + ' https://hakelim.com/kesef/tsua/' + (LG === 'fr' ? 'fr/' : ''), done = function (m) { $('ts-copied').textContent = m; used('copy'); };
+    if (root.navigator.clipboard) root.navigator.clipboard.writeText(text).then(function () { done(T({ he: 'הועתק ✓', fr: 'Copié ✓' })); }, function () { done(T({ he: 'לא הצלחנו להעתיק', fr: 'La copie a échoué' })); });
+    else done(T({ he: 'הדפדפן לא תומך בהעתקה', fr: 'Ce navigateur ne permet pas de copier' }));
   });
   run();
 })(typeof window !== 'undefined' ? window : this);

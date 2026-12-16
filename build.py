@@ -57,6 +57,7 @@ LAYOUT_KELIM = (ROOT / "src" / "layout-kelim.html").read_text(encoding="utf-8")
 LAYOUT_MATANA = (ROOT / "src" / "layout-matana.html").read_text(encoding="utf-8")
 # 13.12.2026: דף "neutral" (חלוקת לימוד) – מסגרת בלי שם, בלי תפריטים ובלי קידומים; לוחות שנפתחים בו שייכים למי שפתח
 LAYOUT_NEUTRAL = (ROOT / "src" / "layout-neutral.html").read_text(encoding="utf-8")
+IN_APP = (ROOT / "src" / "partials" / "in-app.html").read_text(encoding="utf-8")
 SITES = {
     "kelim": {
         "name": "הכלים של גילעד רחמים", "brand": "מיזם הכלים של גילעד רחמים", "short": "הכלים", "home": "/kelim/", "theme": "#ffffff",
@@ -1962,6 +1963,8 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if url_path not in EAGER_POSTERS:
         html = lazy_posters(html)
     html = media_pages(html)
+    # בתוך אפליקציית Play בלי תשלומים: כל דף, בכל אחת מהמסגרות (src/partials/in-app.html)
+    html = html.replace("</head>", IN_APP + "</head>", 1)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     if meta.get("manifest"):
