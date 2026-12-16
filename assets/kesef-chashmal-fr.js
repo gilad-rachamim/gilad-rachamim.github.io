@@ -25,7 +25,7 @@
   if (!doc.getElementById('ch-dev')) return;
   function $(i) { return doc.getElementById(i); }
   function num(i) { var v = parseFloat(String($(i).value).replace(/[,\s]/g, '')); return isFinite(v) && v >= 0 ? v : 0; }
-  function sh(v) { return '₪' + (Math.round(v * 100) / 100).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+  function sh(v) { return '₪' + (Math.round(v * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
   var sel = $('ch-dev'), KEY = 'kelim_chashmal', sent = {}, summary = '';
   function used(a) { if (sent[a]) return; sent[a] = 1; if (root.toolUsed) root.toolUsed('kesef_chashmal', { action: a }); }
   DEVICES.forEach(function (d, i) { var o = doc.createElement('option'); o.value = i; o.textContent = d[0]; sel.appendChild(o); });
@@ -36,7 +36,7 @@
     var r = cost(w, h, d);
     out.hidden = false;
     $('ch-month').textContent = sh(r.month);
-    $('ch-kwh').textContent = (Math.round(r.kwh * 10) / 10).toLocaleString('he-IL') + ' kWh';
+    $('ch-kwh').textContent = (Math.round(r.kwh * 10) / 10).toLocaleString('fr-FR') + ' kWh';
     $('ch-year').textContent = sh(r.year);
     $('ch-hour').textContent = sh(perUse(w, 60));
     summary = sel.options[sel.selectedIndex].text + ': ' + sh(r.month) + ' par mois (' + w + ' W, ' + h + ' h par jour, ' + d + ' jours), au tarif domestique de 63,52 agorot le kWh, TVA comprise.';

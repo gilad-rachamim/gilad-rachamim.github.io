@@ -23,7 +23,7 @@
   if (!doc.getElementById('dl-m3')) return;
   function $(i) { return doc.getElementById(i); }
   function num(i) { var v = parseFloat(String($(i).value).replace(/[,\s₪]/g, '')); return isFinite(v) && v >= 0 ? v : 0; }
-  function sh(v) { return '₪' + (Math.round(v * 100) / 100).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+  function sh(v) { return '₪' + (Math.round(v * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
   var KEY = 'kelim_dmey_leida', sent = {}, summary = '';
   function used(a) { if (sent[a]) return; sent[a] = 1; if (root.toolUsed) root.toolUsed('kesef_dmey_leida', { action: a }); }
   function run() {
