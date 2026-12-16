@@ -26,24 +26,27 @@
   function isPdf(f) { return /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name); }
   function isImg(f) { return /^image\/(jpeg|png)$/i.test(f.type) || /\.(jpe?g|png)$/i.test(f.name); }
 
+  // 1 בעברית ובצרפתית: צורת יחיד ("עמוד אחד", "1 page")
+  function pagesText(n) { return n === 1 ? T({ he: 'עמוד אחד', fr: "1 page" }) : n + T({ he: ' עמודים', fr: " pages" }); }
+
   function draw() {
     var ul = $('ip-list');
     ul.innerHTML = items.map(function (it, i) {
       return '<li><span class="ip-n">' + (i + 1) + '</span><span class="ip-name">' + (it.img ? '🖼️ ' : '📄 ') + esc(it.f.name) +
-        '<small>' + mb(it.f.size) + (it.pages ? ' · ' + it.pages + (LG === 'fr' && it.pages === 1 ? " page" : T({ he: ' עמודים', fr: " pages" })) : '') + '</small></span>' +
+        '<small>' + mb(it.f.size) + (it.pages ? ' · ' + pagesText(it.pages) : '') + '</small></span>' +
         '<button type="button" data-up="' + i + '" aria-label="' + T({ he: 'להזיז למעלה', fr: "Monter" }) + '"' + (i ? '' : ' disabled') + '>▲</button>' +
         '<button type="button" data-dn="' + i + '" aria-label="' + T({ he: 'להזיז למטה', fr: "Descendre" }) + '"' + (i < items.length - 1 ? '' : ' disabled') + '>▼</button>' +
         '<button type="button" data-rm="' + i + '" aria-label="' + T({ he: 'להסיר', fr: "Retirer" }) + '">✕</button></li>';
     }).join('');
     $('ip-go').disabled = items.length < 1 || busy;
-    $('ip-count').textContent = items.length ? items.length + (LG === 'fr' && items.length === 1 ? " fichier" : T({ he: ' קבצים, לפי הסדר שלמטה', fr: " fichiers, dans l'ordre ci-dessous" })) : '';
+    $('ip-count').textContent = !items.length ? '' : items.length === 1 ? T({ he: 'קובץ אחד', fr: "1 fichier" }) : items.length + T({ he: ' קבצים, לפי הסדר שלמטה', fr: " fichiers, dans l'ordre ci-dessous" });
   }
   function reset() { if (url) { URL.revokeObjectURL(url); url = null; } blob = null; $('ip-box').hidden = true; }
   function add(list) {
     var bad = 0;
     [].forEach.call(list, function (f) { if (isPdf(f) || isImg(f)) items.push({ f: f, img: !isPdf(f), pages: 0 }); else bad++; });
     reset(); draw(); used('add');
-    if (bad) { $('ip-box').hidden = false; msg(bad + T({ he: ' קבצים דולגו: אפשר לאחד רק PDF ותמונות JPG או PNG.', fr: " fichier(s) ignoré(s) : seuls les PDF et les images JPG ou PNG peuvent être fusionnés." }), 'warn'); }
+    if (bad) { $('ip-box').hidden = false; msg((bad === 1 ? T({ he: 'קובץ אחד דולג', fr: "1 fichier(s) ignoré(s)" }) : bad + T({ he: ' קבצים דולגו', fr: " fichier(s) ignoré(s)" })) + T({ he: ': אפשר לאחד רק PDF ותמונות JPG או PNG.', fr: " : seuls les PDF et les images JPG ou PNG peuvent être fusionnés." }), 'warn'); }
     // ספירת עמודים ברקע, כדי שיראו כמה עמודים יש בכל קובץ
     lib().then(function () {
       items.forEach(function (it) {
@@ -102,7 +105,7 @@
       try { localStorage.setItem(KEY, JSON.stringify({ name: $('ip-name').value })); } catch (e) {}
       var a = $('ip-dl'); a.href = url; a.download = name; a.hidden = false;
       $('ip-share').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([blob], name, { type: 'application/pdf' })] }));
-      $('ip-size').textContent = mb(blob.size) + ' · ' + r[1] + (LG === 'fr' && r[1] === 1 ? " page" : T({ he: ' עמודים', fr: " pages" }));
+      $('ip-size').textContent = mb(blob.size) + ' · ' + pagesText(r[1]);
       msg(skipped.length ? T({ he: 'מוכן. לא הצלחנו לקרוא: ', fr: "Prêt. Fichiers illisibles : " }) + skipped.join(', ') + T({ he: ' (אולי הקובץ נעול בסיסמה או פגום).', fr: " (protégés par mot de passe ou endommagés ?)." }) : T({ he: 'מוכן! הקובץ המאוחד נבנה אצלכם בטלפון.', fr: "C'est prêt ! Le fichier fusionné a été créé sur votre appareil." }), skipped.length ? 'warn' : 'ok');
       used('merge');
     }).catch(function (e) {
