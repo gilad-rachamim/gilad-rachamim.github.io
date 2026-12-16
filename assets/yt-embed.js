@@ -2,13 +2,14 @@
    מדידה: GA4 video_play, video_chapter */
 (function () {
   'use strict';
+  var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
   function track(name, box, sec) {
     try { if (window.gtag) window.gtag('event', name, { video_id: box.getAttribute('data-id'), video_title: box.getAttribute('data-title'), video_provider: 'youtube', video_second: sec, page_path: location.pathname }); } catch (x) { /* בלי מדידה */ }
   }
   function play(box, sec) {
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-id') + '?autoplay=1&rel=0&hl=he' + (sec ? '&start=' + sec : '');
-    f.title = box.getAttribute('data-title') || 'סרטון';
+    f.title = box.getAttribute('data-title') || L10N({ he: 'סרטון', fr: 'Vidéo' });
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
     box.innerHTML = ''; box.appendChild(f);
