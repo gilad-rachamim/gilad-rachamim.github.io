@@ -103,6 +103,13 @@ export class Board {
     const t = clean(body ? body.t : url.searchParams.get('t'), 40);
     let extra = {};
 
+    // מונה פתיחות לדף המעקב: מזהה מגובב אחד לכל מכשיר, לשבוע
+    if (op === 'get' && t.length >= 8) {
+      const vk = 'v:' + wk.key, v = (await this.ctx.storage.get(vk)) || { since: new Date(now).toISOString().slice(0, 10), t: {} };
+      const who = await tag(t);
+      if (!v.t[who] && Object.keys(v.t).length < 5000) { v.t[who] = 1; await this.ctx.storage.put(vk, v); }
+    }
+
     if (op === 'take') {
       if (t.length < 8) return json({ error: 'חסר מזהה' }, 400);
       const set = st.m.sets.includes(body.set) ? body.set : null;
@@ -164,6 +171,7 @@ export class Board {
       const pl = await this.ctx.storage.get('pl');
       const gone = await tag(t);
       if (pl && pl[gone]) { delete pl[gone]; await this.ctx.storage.put('pl', pl); }
+      for (const [vk, v] of await this.ctx.storage.list({ prefix: 'v:' })) if (v.t[gone]) { delete v.t[gone]; await this.ctx.storage.put(vk, v); }
       extra = { ok: true };
     } else if (op !== 'get') return json({ error: 'not found' }, 404);
 
@@ -175,6 +183,8 @@ export class Board {
     const me = t ? await tag(t) : '';
     const pl = (await this.ctx.storage.get('pl')) || {};
     const s = view(st, w, wk, t, me, me ? Object.values(joined).filter(r => r === me).length : 0);
+    const seen = await this.ctx.storage.get('v:' + wk.key);
+    if (seen) { s.visitors = Object.keys(seen.t).length; s.since = seen.since; }
     s.act = activists(st, pl, me, now);
     // מתי ומה נלמד לאחרונה (רק בשעה האחרונה), בלי שום פרט על מי
     s.last = w.last && now - w.last[1] < 3600e3 ? [w.last[0], Math.max(1, Math.round((now - w.last[1]) / 60e3))] : null;
@@ -347,7 +357,7 @@ function view(st, w, wk, t, me, brought) {
     s.done = Object.entries(count).filter(([k]) => k.startsWith(set + '.')).reduce((a, [, n]) => a + n, 0);
   }
   const urgent = Object.keys(w.back || {}).filter(k => !w.u[k]).length;
-  return { id: st.id, m: st.m, week: wk.key, late: wk.late, sets, mine, taken, done, rep: w.rep || 0, urgent, people: people.size, total: st.total || 0, me, brought };
+  return { id: st.id, m: st.m, week: wk.key, late: wk.late, sets, mine, taken, done, rep: w.rep || 0, urgent, people: people.size, learners: new Set(Object.values(w.u).filter(e => e[2] && e[1]).map(e => e[1])).size, total: st.total || 0, me, brought };
 }
 
 function sharePage(st) {
