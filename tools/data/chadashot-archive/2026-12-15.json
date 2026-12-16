@@ -284,6 +284,154 @@
     ],
     "good": []
    }
+  },
+  {
+   "name": "ערב",
+   "time": "20:00",
+   "at": "2026-12-15T18:00:57.389Z",
+   "mode": "summary",
+   "date": {
+    "he": "ה׳ טבת תשפ״ז",
+    "day": "שלישי"
+   },
+   "sections": {
+    "main": [
+     {
+      "text": "בצלאל סמוטריץ' והליכוד תקפו בחריפות את ממשלת איזנקוט והזהירו כי מדיניותה וצעדיה בעזה מאיימים להחזיר את האיום לגדרות היישובים ולפגוע בהישגי המלחמה.",
+      "sources": [
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018994-סמוטריץ-מזהיר-איזנקוט-מאיים-להוריד"
+       },
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1146001"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747580"
+       }
+      ]
+     },
+     {
+      "text": "משרד הבריאות פנה לחברת מטרנה לדרישה לבדוק את תלונות ההורים על המוצרים, ומסר כי לפי דיווח החברה המוצרים עברו את בדיקות הבטיחות ונמצאו תקינים.",
+      "sources": [
+       {
+        "name": "ערוץ 7",
+        "link": "https://www.inn.co.il/flashes/1146007"
+       },
+       {
+        "name": "סרוגים",
+        "link": "https://www.srugim.co.il/101018999-בהלת-המטרנה-משרד-הבריאות-בעדכון-חשוב"
+       }
+      ]
+     },
+     {
+      "text": "מדד המחירים לצרכן ירד בחודש שעבר ב-0.2% והאינפלציה השנתית עומדת על 1.4%, כאשר מחירי הדירות רשמו עלייה קלה של 0.2% ברחבי הארץ.",
+      "sources": [
+       {
+        "name": "כיפה",
+        "link": "https://www.kipa.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%97%D7%93%D7%A9%D7%95%D7%AA-%D7%A0%D7%93%D7%9C%D7%9F/1238940-0/"
+       },
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/economy/cbs-cpi-november-2026-housing-rent"
+       },
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567535"
+       }
+      ]
+     },
+     {
+      "text": "המדינה הגישה לבג״ץ בקשה למתן ארכה של 45 ימים להגשת העדכון בנוגע לסנקציות הכלכליות ואכיפת הגיוס, בהסכמת העותרים שביקשו לקצר את התקופה.",
+      "sources": [
+       {
+        "name": "ynet",
+        "link": "https://www.ynet.co.il/news/article/s1ei3yywme"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2787366/"
+       },
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1982469"
+       }
+      ]
+     }
+    ],
+    "haredi": [
+     {
+      "text": "חבר מועצת חכמי התורה, הגאון רבי אברהם סלים, פרסם מכתב שבו הוא מסביר את החלטת ש״ס להישאר באופוזיציה וקורא להימנע מעימותים ומפגיעה בגדולי הדור.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/haredim/shas-out-utj-in-rabbi-salim-explains-decision"
+       },
+       {
+        "name": "אמס",
+        "link": "https://www.emess.co.il/radio/1982456"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747570"
+       }
+      ]
+     },
+     {
+      "text": "אלפי חסידים השתתפו בשמחת נישואי נכד האדמו״ר מויז'ניץ, שבה השתתפו גם חסידי תולדות אהרן בלבוש ירושלמי שרקדו ושמחו מול פני הקודש.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/hasidism/vizhnitz-rebbe-celebration-jerusalem-dance"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747583"
+       }
+      ]
+     },
+     {
+      "text": "חצרות החסידים ברחבי הארץ והעולם חתמו את ימי החג במעמדי הדלקת נרות, חלוקת חנוכה געלט והתכנסויות קהילתיות.",
+      "sources": [
+       {
+        "name": "כיכר השבת",
+        "link": "https://www.kikar.co.il/hasidism/babov-45-divrei-chaim-coin-yeshiva-lessons"
+       },
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/flashes/2786726/"
+       },
+       {
+        "name": "בחדרי חרדים",
+        "link": "https://www.bhol.co.il/news/1747584"
+       }
+      ]
+     }
+    ],
+    "economy": [
+     {
+      "text": "משרד האוצר בוחן קידום של מס אשפה חדש שייגבה בנפרד מהארנונה למימון מתקני טיפול בפסולת, מהלך לו מתנגד המשרד להגנת הסביבה.",
+      "sources": [
+       {
+        "name": "JDN",
+        "link": "https://www.jdn.co.il/news/2787382/"
+       }
+      ]
+     },
+     {
+      "text": "חברת אל על פנתה למדינה בבקשה לאפשר למנהלי חסכונות הציבור להגדיל את החזקותיהם במניית החברה עד ל-7%.",
+      "sources": [
+       {
+        "name": "גלובס",
+        "link": "https://www.globes.co.il/news/article.aspx?did=1001567638"
+       }
+      ]
+     }
+    ],
+    "good": []
+   }
   }
  ]
 }
