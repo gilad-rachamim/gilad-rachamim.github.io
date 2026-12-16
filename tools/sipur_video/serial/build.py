@@ -25,6 +25,37 @@ def load_intro(spec, n):
     return j
 
 
+def apply_patch(spec, n, words, track_v):
+    """הדבקת קטע הגייה מתוקן (patch.py) במקום מילים from..to באודיו של הווידאו. מחזיר (words, track) עם היסט אחיד לכל מה שאחרי."""
+    pt = spec.get('patch')
+    if not pt:
+        return words, track_v
+    base = os.path.join(HERE, 'intro', 'patch-%s-%d' % (spec['week'], n))
+    pj = json.load(open(base + '.json', encoding='utf-8'))
+    clip = decode(base + '.mp3')
+    f, t = pt['from'], pt['to']
+    prev_end = words[f - 1]['end']; next_start = words[t + 1]['start']
+    cutA = (prev_end + words[f]['start']) / 2
+    cutB = (words[t]['end'] + next_start) / 2
+    # עוצמה זהה לסביבה המקורית
+    sa, sb = int(words[f]['start'] * SR), int(words[t]['end'] * SR)
+    ro = float(np.sqrt(np.mean(track_v[sa:sb] ** 2))); rc = float(np.sqrt(np.mean(clip ** 2)))
+    clip = clip * (ro / rc if rc > 0 else 1.0)
+    fd = int(0.015 * SR)
+    a_i, b_i = int(cutA * SR), int(cutB * SR)
+    head, tail = track_v[:a_i].copy(), track_v[b_i:].copy()
+    head[-fd:] *= np.linspace(1, 0, fd); clip[:fd] *= np.linspace(0, 1, fd); clip[-fd:] *= np.linspace(1, 0, fd); tail[:fd] *= np.linspace(0, 1, fd)
+    out = np.concatenate([head, clip, tail])
+    delta = (a_i + len(clip)) / SR - cutB
+    nw = [dict(w) for w in words]
+    for i in range(t + 1, len(nw)):
+        nw[i]['start'] += delta; nw[i]['end'] += delta
+    for tok, idxs in zip(range(f, t + 1), pt['map']):
+        ws = [pj['words'][j] for j in idxs]
+        nw[tok]['start'] = cutA + ws[0]['start']; nw[tok]['end'] = cutA + ws[-1]['end']
+    return nw, out
+
+
 def decode(mp3):
     p = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True)
     return np.frombuffer(p.stdout, np.float32).copy()
@@ -52,6 +83,8 @@ def build(spec, src, n, vertical=False):
     intro = load_intro(spec, n)
     pre = (INTRO_LEAD + intro['dur'] + INTRO_GAP) if intro else spec.get('cold_open', {}).get('dur', PRE)
     track_v = decode(mp3)
+    words, track_v = apply_patch(spec, n, words, track_v)
+    dur = len(track_v) / SR
     hide = {i for i, t in enumerate(tokens) if norm(t) in {norm(x) for x in spec.get('cap_hide', [])}}
     end0 = pre + dur + 0.6
     total = end0 + OUT_TAIL
