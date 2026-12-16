@@ -1,5 +1,6 @@
 /* שולה המוקשים – הכלים של גילעד רחמים */
 (function () {
+  var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
   var app = document.getElementById('mk'); if (!app) return;
   var boardEl = document.getElementById('mk-board'), msg = document.getElementById('mk-msg'),
       leftEl = document.getElementById('mk-left'), timeEl = document.getElementById('mk-time'),
@@ -8,8 +9,8 @@
   var lv = 'kal', W, H, N, cells, opened, flags, over, started, flagMode = false, t0 = 0, tick = null, firstUse = true;
   function load() { try { return JSON.parse(localStorage.getItem('mokshim-best') || '{}'); } catch (e) { return {}; } }
   function save(o) { try { localStorage.setItem('mokshim-best', JSON.stringify(o)); } catch (e) {} }
-  function used(how) { try { window.toolUsed && window.toolUsed('chashiva_mokshim', { how: how }); } catch (e) {} }
-  function showBest() { var b = load()[lv]; bestEl.textContent = b ? 'השיא שלכם ברמה הזאת: ' + b + ' שניות' : ''; }
+  function used(how) { try { window.toolUsed && window.toolUsed(L10N({ he: 'chashiva_mokshim', fr: 'chashiva_mokshim_fr' }), { how: how }); } catch (e) {} }
+  function showBest() { var b = load()[lv]; bestEl.textContent = b ? L10N({ he: 'השיא שלכם ברמה הזאת: ', fr: 'Votre record à ce niveau : ' }) + b + L10N({ he: ' שניות', fr: ' secondes' }) : ''; }
   function start(l) {
     lv = l || lv; var c = LV[lv]; W = c[0]; H = c[1]; N = c[2];
     cells = []; opened = 0; flags = 0; over = false; started = false; clearInterval(tick); timeEl.textContent = '0';
@@ -17,9 +18,9 @@
     for (var i = 0; i < W * H; i++) {
       cells.push({ m: false, n: 0, o: false, f: false });
       var b = document.createElement('button'); b.type = 'button'; b.className = 'mk-c'; b.dataset.i = i;
-      b.setAttribute('aria-label', 'משבצת ' + (i + 1)); boardEl.appendChild(b);
+      b.setAttribute('aria-label', L10N({ he: 'משבצת ', fr: 'Case ' }) + (i + 1)); boardEl.appendChild(b);
     }
-    leftEl.textContent = N; msg.textContent = 'לוחצים על משבצת כדי להתחיל. הלחיצה הראשונה תמיד בטוחה.'; msg.className = 'mk-msg';
+    leftEl.textContent = N; msg.textContent = L10N({ he: 'לוחצים על משבצת כדי להתחיל. הלחיצה הראשונה תמיד בטוחה.', fr: 'Touchez une case pour commencer. Le premier clic est toujours sûr.' }); msg.className = 'mk-msg';
     showBest();
     document.querySelectorAll('#mk-lv button').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.lv === lv); });
   }
@@ -56,9 +57,9 @@
     cells.forEach(function (c, i) { if (c.m && !win) { c.o = true; paint(i); } if (c.m && win && !c.f) { c.f = true; paint(i); } });
     if (win) {
       var b = load(), best = !b[lv] || sec < b[lv]; if (best) { b[lv] = sec; save(b); }
-      msg.textContent = '🎉 ניקיתם את כל השדה ב-' + sec + ' שניות!' + (best ? ' שיא חדש!' : ''); msg.className = 'mk-msg win';
+      msg.textContent = L10N({ he: '🎉 ניקיתם את כל השדה ב-', fr: '🎉 Terrain déminé en ' }) + sec + L10N({ he: ' שניות!', fr: ' secondes !' }) + (best ? L10N({ he: ' שיא חדש!', fr: ' Nouveau record !' }) : ''); msg.className = 'mk-msg win';
       used('win'); showBest();
-    } else { msg.textContent = '💥 בום! עליתם על מוקש. "משחק חדש" ומנסים שוב.'; msg.className = 'mk-msg lose'; used('lose'); }
+    } else { msg.textContent = L10N({ he: '💥 בום! עליתם על מוקש. "משחק חדש" ומנסים שוב.', fr: '💥 Boum ! Vous avez sauté sur une mine. « Nouvelle partie » et on recommence.' }); msg.className = 'mk-msg lose'; used('lose'); }
   }
   function act(i, flag) {
     if (over) return; var c = cells[i];
@@ -66,7 +67,7 @@
       if (flag) return; started = true; plant(i); t0 = Date.now();
       tick = setInterval(function () { timeEl.textContent = Math.round((Date.now() - t0) / 1000); }, 1000);
       if (firstUse) { used('start'); firstUse = false; }
-      msg.textContent = 'המספר אומר כמה מוקשים נוגעים במשבצת. 🚩 מסמן מוקש.';
+      msg.textContent = L10N({ he: 'המספר אומר כמה מוקשים נוגעים במשבצת. 🚩 מסמן מוקש.', fr: 'Le chiffre indique combien de mines touchent la case. 🚩 marque une mine.' });
     }
     if (flag) { if (c.o) return; c.f = !c.f; flags += c.f ? 1 : -1; leftEl.textContent = N - flags; paint(i); return; }
     if (c.f) return;
@@ -86,7 +87,7 @@
     var b = e.target.closest('.mk-c'); if (!b || longDone) return; act(+b.dataset.i, flagMode);
   });
   boardEl.addEventListener('contextmenu', function (e) { var b = e.target.closest('.mk-c'); if (!b) return; e.preventDefault(); if (!longDone) act(+b.dataset.i, true); });
-  flagBtn.addEventListener('click', function () { flagMode = !flagMode; flagBtn.setAttribute('aria-pressed', flagMode); flagBtn.textContent = flagMode ? '🚩 מצב דגל: פועל' : '🚩 מצב דגל: כבוי'; });
+  flagBtn.addEventListener('click', function () { flagMode = !flagMode; flagBtn.setAttribute('aria-pressed', flagMode); flagBtn.textContent = flagMode ? L10N({ he: '🚩 מצב דגל: פועל', fr: '🚩 Mode drapeau : oui' }) : L10N({ he: '🚩 מצב דגל: כבוי', fr: '🚩 Mode drapeau : non' }); });
   document.getElementById('mk-new').addEventListener('click', function () { start(); });
   document.querySelectorAll('#mk-lv button').forEach(function (x) { x.addEventListener('click', function () { start(x.dataset.lv); }); });
   start('kal');

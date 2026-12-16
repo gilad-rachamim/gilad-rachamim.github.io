@@ -2,6 +2,9 @@
    הליבה (core) נבדקת ב-tools/test_pitzuyim.js. הממשק מתחבר רק אם יש בדף #pz. */
 (function (root) {
   'use strict';
+  var L = (typeof document !== 'undefined' && document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
+  function T(d) { var s = d[L] || d.he; return L === 'fr' ? s.replace(/ :/g, '\u00a0:').replace(/ ([?!;%])/g, '\u202f$1') : s; }
+  function N(x) { return L === 'fr' ? String(x).replace('.', ',') : x; }
 
   // קבועים (נכון ל-2026). לעדכן רק כאן.
   var CONST = {
@@ -24,8 +27,8 @@
   /* תקופת ההעסקה כולל יום הסיום: שנים, חודשים וימים מלאים */
   function period(startStr, endStr) {
     var s = parseDate(startStr), e = parseDate(endStr);
-    if (!s || !e) return { error: 'חסר תאריך' };
-    if (e < s) return { error: 'תאריך הסיום קודם לתאריך ההתחלה' };
+    if (!s || !e) return { error: T({ he: 'חסר תאריך', fr: 'Date manquante' }) };
+    if (e < s) return { error: T({ he: 'תאריך הסיום קודם לתאריך ההתחלה', fr: 'La date de fin précède la date de début' }) };
     var e1 = new Date(e.getTime() + 86400000); // סיום כולל
     var y = e1.getUTCFullYear() - s.getUTCFullYear();
     var m = e1.getUTCMonth() - s.getUTCMonth();
@@ -66,8 +69,8 @@
     return v.reduce(function (a, b) { return a + b; }, 0) / v.length;
   }
   function r2(x) { return Math.round(x * 100) / 100; }
-  function nis(x) { return '₪' + Number(r2(x)).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
-  function num(x, d) { return Number(Number(x).toFixed(d === undefined ? 2 : d)).toString(); }
+  function nis(x) { if (L === 'fr') return Number(r2(x)).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + '\u00a0₪'; return '₪' + Number(r2(x)).toLocaleString('he-IL', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+  function num(x, d) { return String(N(Number(Number(x).toFixed(d === undefined ? 2 : d)).toString())); }
 
   /* in: {reason:'fired'|'resign_equiv'|'resign', start, end, payType:'monthly'|'hourly'|'variable',
           salary, hourlyRate, hoursPerMonth, months:[..12], scopeChanged, scopeAvg, scopeLast,
@@ -82,17 +85,17 @@
     var base = 0;
     if (inp.payType === 'hourly') {
       base = (+inp.hourlyRate || 0) * (+inp.hoursPerMonth || 0);
-      steps.push('שכר חודשי ממוצע: ' + nis(+inp.hourlyRate || 0) + ' לשעה × ' + num(+inp.hoursPerMonth || 0, 1) + ' שעות בחודש = ' + nis(base));
+      steps.push(T({ he: 'שכר חודשי ממוצע: ' + nis(+inp.hourlyRate || 0) + ' לשעה × ' + num(+inp.hoursPerMonth || 0, 1) + ' שעות בחודש = ' + nis(base), fr: 'Salaire mensuel moyen : ' + nis(+inp.hourlyRate || 0) + ' de l’heure × ' + num(+inp.hoursPerMonth || 0, 1) + ' heures par mois = ' + nis(base) }));
     } else if (inp.payType === 'variable') {
       var list = (inp.months || []).map(Number);
       base = avg(list);
       var cnt = list.filter(function (x) { return x > 0; }).length;
-      steps.push('שכר חודשי ממוצע: ממוצע של ' + cnt + ' חודשים ששכרם הוזן = ' + nis(base));
+      steps.push(T({ he: 'שכר חודשי ממוצע: ממוצע של ' + cnt + ' חודשים ששכרם הוזן = ' + nis(base), fr: 'Salaire mensuel moyen : moyenne des ' + cnt + ' mois saisis = ' + nis(base) }));
     } else {
       base = +inp.salary || 0;
-      steps.push('שכר חודשי אחרון: ' + nis(base));
+      steps.push(T({ he: 'שכר חודשי אחרון: ' + nis(base), fr: 'Dernier salaire mensuel : ' + nis(base) }));
     }
-    if (!(base > 0)) { out.error = 'חסר שכר'; return out; }
+    if (!(base > 0)) { out.error = T({ he: 'חסר שכר', fr: 'Salaire manquant' }); return out; }
 
     // היקף משרה
     var scopeFactor = 1;
@@ -100,14 +103,14 @@
       var sa = +inp.scopeAvg || 0, sl = +inp.scopeLast || 0;
       if (sa > 0 && sl > 0) {
         scopeFactor = sa / sl;
-        steps.push('היקף המשרה השתנה: ממוצע ' + num(sa, 1) + '% מול ' + num(sl, 1) + '% בחודש האחרון, לכן מכפילים ב-' + num(scopeFactor, 3));
+        steps.push(T({ he: 'היקף המשרה השתנה: ממוצע ' + num(sa, 1) + '% מול ' + num(sl, 1) + '% בחודש האחרון, לכן מכפילים ב-' + num(scopeFactor, 3), fr: 'Le taux d’emploi a changé : ' + num(sa, 1) + ' % en moyenne contre ' + num(sl, 1) + ' % le dernier mois, on multiplie donc par ' + num(scopeFactor, 3) }));
       }
     }
     var basis = base * scopeFactor;
     out.basis = r2(basis);
 
     // שלב 2: שנות ותק
-    steps.push('תקופת העסקה: ' + p.y + ' שנים, ' + p.m + ' חודשים ו-' + p.d + ' ימים (כולל יום הסיום) = ' + num(p.years, 4) + ' שנות עבודה');
+    steps.push(T({ he: 'תקופת העסקה: ' + p.y + ' שנים, ' + p.m + ' חודשים ו-' + p.d + ' ימים (כולל יום הסיום) = ' + num(p.years, 4) + ' שנות עבודה', fr: 'Durée d’emploi : ' + p.y + ' ans, ' + p.m + ' mois et ' + p.d + ' jours (dernier jour inclus) = ' + num(p.years, 4) + ' années de travail' }));
 
     // שלב 3: זכאות
     var eligibleReason = inp.reason === 'fired' || inp.reason === 'resign_equiv';
@@ -115,12 +118,12 @@
     out.eligible = eligible;
     var full = 0;
     if (!eligibleReason) {
-      steps.push('התפטרות רגילה: לפי חוק פיצויי פיטורים אין זכאות לפיצויים, אלא אם נקבע אחרת בחוזה, בהסכם קיבוצי או בהסדר הפנסיה.');
+      steps.push(T({ he: 'התפטרות רגילה: לפי חוק פיצויי פיטורים אין זכאות לפיצויים, אלא אם נקבע אחרת בחוזה, בהסכם קיבוצי או בהסדר הפנסיה.', fr: 'Démission ordinaire : d’après la loi sur les indemnités de licenciement, il n’y a pas de droit aux indemnités, sauf disposition contraire du contrat, d’une convention collective ou du dispositif de retraite.' }));
     } else if (!eligible) {
-      steps.push('פחות משנת עבודה רצופה אצל אותו מעסיק: בדרך כלל אין זכאות לפיצויי פיטורים (יש חריגים, כמו עונתיים והריון).');
+      steps.push(T({ he: 'פחות משנת עבודה רצופה אצל אותו מעסיק: בדרך כלל אין זכאות לפיצויי פיטורים (יש חריגים, כמו עונתיים והריון).', fr: 'Moins d’une année de travail continue chez le même employeur : en général pas de droit aux indemnités de licenciement (il y a des exceptions, comme le travail saisonnier et la grossesse).' }));
     } else {
       full = basis * p.years;
-      steps.push('פיצויים מלאים: ' + nis(basis) + ' × ' + num(p.years, 4) + ' שנים = ' + nis(full));
+      steps.push(T({ he: 'פיצויים מלאים: ' + nis(basis) + ' × ' + num(p.years, 4) + ' שנים = ' + nis(full), fr: 'Indemnités complètes : ' + nis(basis) + ' × ' + num(p.years, 4) + ' ans = ' + nis(full) }));
     }
     out.full = r2(full);
 
@@ -134,12 +137,12 @@
       var coveredPart = basis * depYears * rate;
       deposited = coveredPart;
       payable = Math.max(0, full - coveredPart);
-      steps.push('סעיף 14: ' + (inp.sec14 === 'full'
-        ? 'הפרשות של ' + CONST.SEC14_FULL + '% בהסכמה לפי סעיף 14 מכסות את הפיצויים ' + num(depYears, 2) + ' שנים (' + nis(coveredPart) + ')'
-        : 'הפרשות של ' + CONST.SEC14_MANDATORY + '% מכסות כ-72% מהפיצויים ' + num(depYears, 2) + ' שנים (' + nis(coveredPart) + '), ואת היתרה (כ-28%) המעסיק משלים'));
-      steps.push('נשאר לתשלום מהמעסיק (בנוסף לכספים שנצברו בקופה): ' + nis(payable));
+      steps.push(inp.sec14 === 'full'
+        ? T({ he: 'סעיף 14: הפרשות של ' + CONST.SEC14_FULL + '% בהסכמה לפי סעיף 14 מכסות את הפיצויים ' + num(depYears, 2) + ' שנים (' + nis(coveredPart) + ')', fr: 'Article 14 : les versements de ' + N(CONST.SEC14_FULL) + ' % convenus au titre de l’article 14 couvrent les indemnités sur ' + num(depYears, 2) + ' ans (' + nis(coveredPart) + ')' })
+        : T({ he: 'סעיף 14: הפרשות של ' + CONST.SEC14_MANDATORY + '% מכסות כ-72% מהפיצויים ' + num(depYears, 2) + ' שנים (' + nis(coveredPart) + '), ואת היתרה (כ-28%) המעסיק משלים', fr: 'Article 14 : les versements de ' + CONST.SEC14_MANDATORY + ' % couvrent environ 72 % des indemnités sur ' + num(depYears, 2) + ' ans (' + nis(coveredPart) + '), et l’employeur complète le reste (environ 28 %)' }));
+      steps.push(T({ he: 'נשאר לתשלום מהמעסיק (בנוסף לכספים שנצברו בקופה): ' + nis(payable), fr: 'Reste à payer par l’employeur (en plus des sommes accumulées dans la caisse) : ' + nis(payable) }));
     } else if (eligible) {
-      steps.push('אין הפרשות לפי סעיף 14, ולכן כל הסכום משולם על ידי המעסיק.');
+      steps.push(T({ he: 'אין הפרשות לפי סעיף 14, ולכן כל הסכום משולם על ידי המעסיק.', fr: 'Pas de versements au titre de l’article 14 : la totalité de la somme est payée par l’employeur.' }));
     }
     out.payable = r2(payable);
     out.deposited = r2(deposited);
@@ -150,7 +153,7 @@
       exempt = Math.min(full, Math.min(base, CONST.TAX_EXEMPT_CEILING) * p.years);
       out.taxExempt = r2(exempt);
       out.taxable = r2(Math.max(0, full - exempt));
-      steps.push('פטור ממס (הערכה): הנמוך מבין השכר האחרון והתקרה (' + nis(CONST.TAX_EXEMPT_CEILING) + ') × שנות העבודה = ' + nis(exempt));
+      steps.push(T({ he: 'פטור ממס (הערכה): הנמוך מבין השכר האחרון והתקרה (' + nis(CONST.TAX_EXEMPT_CEILING) + ') × שנות העבודה = ' + nis(exempt), fr: 'Exonération d’impôt (estimation) : le plus bas entre le dernier salaire et le plafond (' + nis(CONST.TAX_EXEMPT_CEILING) + ') × les années de travail = ' + nis(exempt) }));
     }
 
     // הודעה מוקדמת
@@ -161,8 +164,8 @@
     var missing = Math.max(0, nd - given);
     out.noticeMissingDays = missing;
     out.noticePay = r2(base * missing / 30);
-    steps.push('הודעה מוקדמת: ' + num(p.months, 0) + ' חודשי ותק מלאים, ' + (monthlyPaid ? 'שכר חודשי' : 'שכר שעתי או יומי') + ' = ' + num(nd, 1) + ' ימים קלנדריים');
-    if (missing > 0) steps.push('לא ניתנה הודעה מוקדמת מלאה: חסרים ' + num(missing, 1) + ' ימים × (' + nis(base) + ' ÷ 30) = ' + nis(out.noticePay));
+    steps.push(T({ he: 'הודעה מוקדמת: ' + num(p.months, 0) + ' חודשי ותק מלאים, ' + (monthlyPaid ? 'שכר חודשי' : 'שכר שעתי או יומי') + ' = ' + num(nd, 1) + ' ימים קלנדריים', fr: 'Préavis : ' + num(p.months, 0) + ' mois d’ancienneté complets, ' + (monthlyPaid ? 'salaire mensuel' : 'salaire horaire ou journalier') + ' = ' + num(nd, 1) + ' jours calendaires' }));
+    if (missing > 0) steps.push(T({ he: 'לא ניתנה הודעה מוקדמת מלאה: חסרים ' + num(missing, 1) + ' ימים × (' + nis(base) + ' ÷ 30) = ' + nis(out.noticePay), fr: 'Préavis incomplet : il manque ' + num(missing, 1) + ' jours × (' + nis(base) + ' ÷ 30) = ' + nis(out.noticePay) }));
 
     out.ok = true;
     return out;
@@ -184,7 +187,7 @@
   var mbox = $('pz-months');
   for (var i = 1; i <= 12; i++) {
     var l = document.createElement('label');
-    l.innerHTML = (i === 1 ? 'חודש אחרון' : 'לפני ' + (i - 1) + ' חודשים') + '<input type="number" class="pz-m" inputmode="decimal" min="0" step="1" dir="ltr">';
+    l.innerHTML = (i === 1 ? T({ he: 'חודש אחרון', fr: 'Dernier mois' }) : T({ he: 'לפני ' + (i - 1) + ' חודשים', fr: 'Il y a ' + (i - 1) + ' mois' })) + '<input type="number" class="pz-m" inputmode="decimal" min="0" step="1" dir="ltr">';
     mbox.appendChild(l);
   }
 
@@ -200,27 +203,27 @@
   function row(a, b, strong) { return '<tr' + (strong ? ' class="pz-strong"' : '') + '><td>' + a + '</td><td>' + b + '</td></tr>'; }
   function render(r) {
     var res = $('pz-res');
-    if (r.error) { res.innerHTML = '<p class="pz-hint">' + (r.error === 'חסר תאריך' || r.error === 'חסר שכר' ? 'ממלאים תאריכים ושכר ורואים את התוצאה.' : r.error) + '</p>'; return; }
+    if (r.error) { res.innerHTML = '<p class="pz-hint">' + (r.error === T({ he: 'חסר תאריך', fr: 'Date manquante' }) || r.error === T({ he: 'חסר שכר', fr: 'Salaire manquant' }) ? T({ he: 'ממלאים תאריכים ושכר ורואים את התוצאה.', fr: 'Indiquez les dates et le salaire pour voir le résultat.' }) : r.error) + '</p>'; return; }
     var h = '';
     if (r.eligible) {
-      h += '<span>פיצויי פיטורין מגיעים לך בסך</span><br><b class="pz-big">' + nis(r.full) + '</b>';
-      if (r.deposited > 0) h += '<small>מתוכם ' + nis(r.deposited) + ' כבר הופרשו לקופה (סעיף 14). נשאר לתשלום מהמעסיק: ' + nis(r.payable) + '</small>';
+      h += T({ he: '<span>פיצויי פיטורין מגיעים לך בסך</span><br><b class="pz-big">' + nis(r.full) + '</b>', fr: '<span>Vos indemnités de licenciement</span><br><b class="pz-big">' + nis(r.full) + '</b>' });
+      if (r.deposited > 0) h += T({ he: '<small>מתוכם ' + nis(r.deposited) + ' כבר הופרשו לקופה (סעיף 14). נשאר לתשלום מהמעסיק: ' + nis(r.payable) + '</small>', fr: '<small>Dont ' + nis(r.deposited) + ' déjà versés à la caisse (article 14). Reste à payer par l’employeur : ' + nis(r.payable) + '</small>' });
     } else {
-      h += '<span>לפי הנתונים אין זכאות לפיצויי פיטורין</span><br><b class="pz-big">₪0</b>';
+      h += T({ he: '<span>לפי הנתונים אין זכאות לפיצויי פיטורין</span><br><b class="pz-big">₪0</b>', fr: '<span>D’après ces données, pas de droit aux indemnités de licenciement</span><br><b class="pz-big">0 ₪</b>' });
     }
     h += '<table class="ns-tbl"><tbody>';
-    h += row('תקופת העסקה', r.period.y + ' שנים, ' + r.period.m + ' חודשים, ' + r.period.d + ' ימים');
-    h += row('שכר בסיס לפיצויים', nis(r.basis));
+    h += row(T({ he: 'תקופת העסקה', fr: 'Durée d’emploi' }), T({ he: r.period.y + ' שנים, ' + r.period.m + ' חודשים, ' + r.period.d + ' ימים', fr: r.period.y + ' ans, ' + r.period.m + ' mois, ' + r.period.d + ' jours' }));
+    h += row(T({ he: 'שכר בסיס לפיצויים', fr: 'Salaire de base des indemnités' }), nis(r.basis));
     if (r.eligible) {
-      h += row('פיצויים מלאים', nis(r.full), true);
-      h += row('חלק פטור ממס (הערכה)', nis(r.taxExempt));
-      h += row('חלק חייב במס (הערכה)', nis(r.taxable));
+      h += row(T({ he: 'פיצויים מלאים', fr: 'Indemnités complètes' }), nis(r.full), true);
+      h += row(T({ he: 'חלק פטור ממס (הערכה)', fr: 'Part exonérée d’impôt (estimation)' }), nis(r.taxExempt));
+      h += row(T({ he: 'חלק חייב במס (הערכה)', fr: 'Part imposable (estimation)' }), nis(r.taxable));
     }
-    h += row('הודעה מוקדמת שמגיעה', num(r.noticeDays, 1) + ' ימים');
-    if (r.noticeMissingDays > 0) h += row('תשלום עבור הודעה מוקדמת שלא ניתנה', nis(r.noticePay), true);
+    h += row(T({ he: 'הודעה מוקדמת שמגיעה', fr: 'Préavis dû' }), T({ he: num(r.noticeDays, 1) + ' ימים', fr: num(r.noticeDays, 1) + ' jours' }));
+    if (r.noticeMissingDays > 0) h += row(T({ he: 'תשלום עבור הודעה מוקדמת שלא ניתנה', fr: 'Paiement du préavis non donné' }), nis(r.noticePay), true);
     h += '</tbody></table>';
-    h += '<details class="pz-steps" open><summary>איך חישבנו, צעד אחר צעד</summary><ol>' + r.steps.map(function (s) { return '<li>' + s.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('') + '</ol></details>';
-    h += '<p class="pz-hint">הערכה כללית ואינה ייעוץ משפטי. הסכם קיבוצי, חוזה אישי או צו הרחבה עשויים לשנות את התוצאה.</p>';
+    h += T({ he: '<details class="pz-steps" open><summary>איך חישבנו, צעד אחר צעד</summary><ol>', fr: '<details class="pz-steps" open><summary>Le calcul, étape par étape</summary><ol>' }) + r.steps.map(function (s) { return '<li>' + s.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('') + '</ol></details>';
+    h += T({ he: '<p class="pz-hint">הערכה כללית ואינה ייעוץ משפטי. הסכם קיבוצי, חוזה אישי או צו הרחבה עשויים לשנות את התוצאה.</p>', fr: '<p class="pz-hint">Estimation générale, ce n’est pas un conseil juridique. Une convention collective, un contrat individuel ou un ordre d’extension peuvent changer le résultat.</p>' });
     res.innerHTML = h;
   }
   function run() {
@@ -237,7 +240,7 @@
       var st = {}; ids.forEach(function (id) { st[id] = val(id); });
       st.m = [].map.call(document.querySelectorAll('.pz-m'), function (x) { return x.value; });
       localStorage.setItem(KEY, JSON.stringify(st));
-      if (window.gtag && r.ok && !run.sent) { run.sent = 1; window.gtag('event', 'calc_result', { tool: 'pitzuyim' }); }
+      if (window.gtag && r.ok && !run.sent) { run.sent = 1; window.gtag('event', 'calc_result', { tool: L === 'fr' ? 'pitzuyim_fr' : 'pitzuyim' }); }
     } catch (e) {}
   }
   try {
