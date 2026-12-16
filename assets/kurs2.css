@@ -1,0 +1,30 @@
+/* דף הקורס – 17.12.2026: אותה שפה של דף הבית: כחול עמוק, אזורים לבנים ברורים, זהב שמור לכפתורי הרשמה */
+body[data-tool=claude_kurs]{--hn:#001a5c;--hi:#0b1330;background:#e3edff;color:var(--hi)}
+body[data-tool=claude_kurs] .k-hero{background:radial-gradient(circle at 85% 0,#6a2bd8,transparent 60%),#001a5c;color:#fff;border-radius:26px;max-width:46rem;width:calc(100% - 1.2rem);box-sizing:border-box;margin:.6rem auto;padding:1.6rem 1rem;text-align:center}
+body[data-tool=claude_kurs] .k-hero :is(h1,p,.bsd){color:#fff}
+body[data-tool=claude_kurs] .k-hero h1{font-size:clamp(1.8rem,7.6vw,2.8rem);font-weight:900;line-height:1.18}
+body[data-tool=claude_kurs] .ku{padding:0 .6rem 6rem}
+body[data-tool=claude_kurs] .ku>section{background:#fff;border:2px solid #4a5a82;border-radius:22px;box-shadow:0 8px 22px rgba(0,26,92,.14);padding:1rem;margin:1rem 0;contain-intrinsic-size:auto 600px}
+body[data-tool=claude_kurs] .ku h2{color:var(--hn);font-weight:900;font-size:clamp(1.5rem,6.4vw,2.1rem);line-height:1.25;margin-top:.2rem}
+body[data-tool=claude_kurs] .ku h3{color:#4a1a9e;font-weight:900}
+body[data-tool=claude_kurs] .ku :is(p,li,summary,.les b,.fine,.price,.price span){color:var(--hi)}
+body[data-tool=claude_kurs] .ku a:not(.btn):not(.kt-go){color:#0847c4;font-weight:700}
+body[data-tool=claude_kurs] .ku .box{background:#fff8e1;border:2px solid #c98a00}
+body[data-tool=claude_kurs] .ku .les{background:#f2f6ff;border:2px solid #c3d2f5;border-inline-start:8px solid #6a2bd8}
+body[data-tool=claude_kurs] :is(.ku a.btn-gold,.kt-go,.kt-bar a){display:flex;align-items:center;justify-content:center;min-height:56px;padding:.4rem 1rem;border:0;border-radius:14px;background:#ffd400;color:#14100a;font-weight:900;font-size:1.15rem;text-decoration:none;text-align:center;box-shadow:0 5px 0 #b98900}
+body[data-tool=claude_kurs] .kt{background:#fff;border:4px solid #ffc21a;border-radius:24px;overflow:hidden;text-align:center;padding-bottom:1rem;box-shadow:0 14px 34px rgba(0,26,92,.3)}
+.kt-art{margin-top:.9rem;display:flex;justify-content:center;padding:1.3rem .8rem;background:linear-gradient(135deg,#ff6a00,#c2178f 55%,#3b1fd1)}
+.kt-win{width:min(100%,22rem);background:#0d1330;border-radius:14px;padding:.7rem;text-align:start;box-shadow:0 16px 30px rgba(0,0,0,.4)}
+.kt-win s{display:inline-block;width:.65rem;height:.65rem;border-radius:50%;background:#ff6b6b;margin-inline-end:.3rem;text-decoration:none}.kt-win s:nth-child(2){background:#ffd400}.kt-win s:nth-child(3){background:#3ddc84}
+.kt-win i{display:block;font-style:normal;font-weight:700;color:#fff;background:#232d5e;border-radius:9px;padding:.45rem .7rem;margin-top:.45rem}.kt-win i.ok{background:#8ff5c8;color:#04251a;margin-inline-start:1.5rem}
+.kt-nums{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 .4rem;padding:.8rem .3rem;background:#001a5c}
+body[data-tool=claude_kurs] .ku .kt-nums :is(li,span){color:#fff;margin:0}.kt-nums b{display:block;font-size:2.4rem;font-weight:900;line-height:1;color:#8ff5c8}.kt-nums span{font-weight:800}
+body[data-tool=claude_kurs] .kt-price{margin:.9rem .8rem .8rem}.kt-price b{display:block;font-size:3.2rem;font-weight:900;color:#001a5c;line-height:1.1}.kt-price span{font-weight:700}
+body[data-tool=claude_kurs] a.kt-go{margin:0 1rem;font-size:1.35rem}
+body[data-tool=claude_kurs] .kt-love{margin:.9rem .8rem 0;font-weight:700;color:var(--hi)}
+.kt-bar{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.5rem .8rem calc(.5rem + env(safe-area-inset-bottom));background:#001a5c;color:#fff;font-weight:900}
+body[data-tool=claude_kurs] .kt-bar a{min-height:48px}
+@media(min-width:800px){.kt-bar{display:none}}
+body[data-tool=claude_kurs] .k-hero .fine{display:none}
+body[data-tool=claude_kurs] .k-hero h1{font-size:clamp(1.65rem,7vw,2.8rem)}
+body[data-tool=claude_kurs]:has(.hk-bnav) .kt-bar{bottom:calc(56px + env(safe-area-inset-bottom));padding-bottom:.5rem}

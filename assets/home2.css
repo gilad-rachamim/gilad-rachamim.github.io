@@ -63,9 +63,6 @@ body[data-tool=kelim_home] .h-car .btn{font-size:1.3rem;min-width:8rem}
 .h-arrows button{width:56px;height:56px;border-radius:50%;border:3px solid var(--hn);background:#fff;color:var(--hn);font-size:1.7rem;font-weight:900;cursor:pointer}
 @media(min-width:760px){.h-arrows{display:none}}
 body[data-tool=kelim_home] #sefer .sf-card{background:#fff8e1}
-body[data-tool=kelim_home] #kurs{background:#ffd84d;border-color:#c98a00;text-align:center}
-body[data-tool=kelim_home] #kurs .btn-gold{background:var(--hn);color:#fff;border-color:var(--hn);font-size:1.25rem;min-height:56px}
-body[data-tool=kelim_home] #kurs .btn-line{background:#fff;color:var(--hn);border:2px solid var(--hn)}
 body[data-tool=kelim_home] .k-sec :is(.mv-card,.mv-star,.dom>a){background:#fff;border:2px solid var(--hl);box-shadow:0 5px 12px rgba(0,26,92,.14)}
 body[data-tool=kelim_home] .k-sec :is(.mv-card,.mv-star,.dom>a) :is(b,p,span:not(.tag,.badge,.ic)){color:var(--hi)}
 body[data-tool=kelim_home] .k-sec .mv-go{color:#0847c4!important;font-weight:800;font-size:1.05rem}
@@ -76,3 +73,33 @@ body[data-tool=kelim_home] .kurs-pop-yes{font-size:1.15rem}
 @media(max-width:700px){body[data-tool=kelim_home] .h-fold>:nth-child(n+7){display:none}}
 .h-more{display:none;width:100%;min-height:56px;margin-top:.9rem;border:0;border-radius:14px;background:#001a5c;color:#fff;font:inherit;font-weight:900;font-size:1.15rem;cursor:pointer}
 @media(max-width:700px){.h-more{display:block}}
+/* ההצעות בתשלום: ראש הדף, איור לכל אחת, צבע זהב שמור לכפתורי הרכישה */
+body[data-tool=kelim_home] .h-offer{scroll-margin-top:4.6rem;max-width:66rem;width:calc(100% - 1.2rem);margin:1rem auto;padding:1.5rem 0 1rem;border-radius:26px;background:radial-gradient(circle at 10% 0,#7a2bd8,transparent 55%),radial-gradient(circle at 100% 100%,#0a5cff,transparent 55%),#0b1147;color:#fff;box-shadow:0 14px 34px rgba(0,26,92,.35)}
+body[data-tool=kelim_home] .h-offer h2{color:#fff;font-size:clamp(1.9rem,8vw,3rem);font-weight:900;line-height:1.15;text-align:center;margin:0 .8rem}
+body[data-tool=kelim_home] .h-offer .o-sub{color:#fff;text-align:center;font-weight:700;margin:.4rem 1rem 0}
+.o-row{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.1rem 1rem .9rem;scrollbar-width:thin}
+@media(min-width:700px){.o-row{display:grid;grid-template-columns:1fr 1fr;overflow:visible}}
+@media(min-width:1040px){.o-row{grid-template-columns:repeat(4,1fr)}}
+body[data-tool=kelim_home] .o-card{scroll-margin-top:4.6rem;flex:0 0 min(80vw,18rem);scroll-snap-align:center;display:flex;flex-direction:column;background:#fff;color:var(--hi);border-radius:20px;overflow:hidden;border:4px solid var(--o)}
+.o-c1{--o:#ffc21a;--o2:#ff6a00}.o-c2{--o:#19d3a2;--o2:#046c7a}.o-c3{--o:#ff4d9d;--o2:#7a2bd8}.o-c4{--o:#41a8ff;--o2:#2420a8}
+.o-art{flex:none;overflow:hidden;height:10rem;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--o),var(--o2))}
+.o-body{flex:1;display:flex;flex-direction:column;padding:.9rem;text-align:center;align-items:center}
+body[data-tool=kelim_home] .o-body h3{color:var(--hn);font-size:1.5rem;font-weight:900;line-height:1.2;margin:.4rem 0}
+body[data-tool=kelim_home] .o-body p{color:var(--hi);margin:0 0 .5rem}
+body[data-tool=kelim_home] .o-body .o-price{margin-top:auto;font-size:1.9rem;font-weight:900;color:var(--hn);line-height:1.2}
+.o-tag{background:var(--hn);color:#fff;font-weight:800;font-size:.95rem;border-radius:99px;padding:.15rem .9rem}
+body[data-tool=kelim_home] a.o-go{display:flex;width:100%;box-sizing:border-box;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:#ffd400;color:#14100a;font-weight:900;font-size:1.2rem;text-decoration:none;box-shadow:0 5px 0 #b98900}
+body[data-tool=kelim_home] a.o-free{display:flex;align-items:center;min-height:44px;margin-top:.4rem;color:#0847c4;font-weight:700}
+body[data-tool=kelim_home] .h-offer .o-foot{color:#fff;text-align:center;margin:.2rem 1rem 0;line-height:2}
+body[data-tool=kelim_home] .h-offer .o-foot a{color:#ffd400;font-weight:800;display:inline-block}
+.a-win{width:78%;background:#0d1330;border-radius:12px;padding:.6rem;box-shadow:0 12px 24px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.a-win s{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#ff6b6b;margin-inline-end:.3rem;text-decoration:none}.a-win s:nth-child(2){background:#ffd400}.a-win s:nth-child(3){background:#3ddc84}
+.a-win i{display:block;font-style:normal;color:#fff;background:#232d5e;border-radius:8px;padding:.35rem .6rem;margin-top:.45rem;font-weight:700;font-size:.95rem}.a-win i.ok{background:#8ff5c8;color:#04251a}
+.a-stack{display:flex;gap:.5rem}
+.a-stack u{display:flex;flex-direction:column;align-items:center;justify-content:center;width:4.6rem;height:6.4rem;background:#fff;border-radius:14px;font-size:2rem;text-decoration:none;box-shadow:0 12px 22px rgba(0,0,0,.3);transform:rotate(-7deg)}.a-stack u:nth-child(2){transform:translateY(-.6rem)}.a-stack u:nth-child(3){transform:rotate(7deg)}
+.a-stack b{font-size:.85rem;color:#0b1330}
+.a-phone{width:7.4rem;height:12rem;margin-top:3rem;background:#fff;border:6px solid #0b1330;border-radius:20px;padding:.5rem;text-align:center;color:#0b1330;box-sizing:border-box;box-shadow:0 14px 26px rgba(0,0,0,.35);transform:rotate(4deg)}
+.a-phone b{display:block;font-size:.85rem;background:#ffd400;border-radius:8px;padding:.3rem 0}.a-phone i{display:block;height:1.1rem;background:#dfe6f7;border-radius:6px;margin-top:.45rem}.a-phone em{display:block;font-style:normal;font-weight:900;font-size:.8rem;background:#25d366;border-radius:99px;margin-top:.55rem;padding:.25rem}
+.a-clip{width:80%;height:7.2rem;background:#0b0d22;border-block:.6rem dashed #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;transform:rotate(-3deg);box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.a-clip span{font-size:1.8rem;color:#fff;line-height:1}
+body[data-tool=kelim_home] .a-clip p{margin:0;color:#fff;font-weight:900;font-size:1.2rem}.a-clip mark{background:#ffd400;color:#111;border-radius:5px;padding:0 .3rem}
