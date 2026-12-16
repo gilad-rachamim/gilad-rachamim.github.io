@@ -3,6 +3,7 @@
 // הכול מחושב לפי השעון (Date.now), ולכן הזמן נכון גם אם הדף "נרדם" או נטען מחדש. המצב נשמר ב-localStorage.
 (function () {
   'use strict';
+  var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
   var $ = function (id) { return document.getElementById(id); };
   function load(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -43,7 +44,7 @@
     if (!b) return;
     b.addEventListener('click', function () {
       var on = document.body.classList.toggle('focus-mode');
-      document.querySelectorAll('[data-full]').forEach(function (x) { x.textContent = on ? 'לצאת ממסך מלא' : 'מסך מלא'; });
+      document.querySelectorAll('[data-full]').forEach(function (x) { x.textContent = on ? L10N({ he: 'לצאת ממסך מלא', fr: 'Quitter le plein écran' }) : L10N({ he: 'מסך מלא', fr: 'Plein écran' }); });
       if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
       else if (!on && document.fullscreenElement) document.exitFullscreen().catch(function () {});
       window.scrollTo(0, 0);
@@ -71,10 +72,10 @@
     }
     function words(ms) {
       var s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, a = [];
-      if (h) a.push(h === 1 ? 'שעה' : h === 2 ? 'שעתיים' : h + ' שעות');
-      if (m) a.push(m === 1 ? 'דקה' : m + ' דקות');
-      if (x) a.push(x === 1 ? 'שנייה' : x + ' שניות');
-      return a.join(' ו') .replace(/ ו(\d)/g, ' ו-$1') || '0 שניות';
+      if (h) a.push(h === 1 ? L10N({ he: 'שעה', fr: '1 heure' }) : h === 2 ? L10N({ he: 'שעתיים', fr: '2 heures' }) : h + L10N({ he: ' שעות', fr: ' heures' }));
+      if (m) a.push(m === 1 ? L10N({ he: 'דקה', fr: '1 minute' }) : m + L10N({ he: ' דקות', fr: ' minutes' }));
+      if (x) a.push(x === 1 ? L10N({ he: 'שנייה', fr: '1 seconde' }) : x + L10N({ he: ' שניות', fr: ' secondes' }));
+      return a.join(L10N({ he: ' ו', fr: ' et ' })) .replace(/ ו(\d)/g, L10N({ he: ' ו-$1', fr: ' et $1' })) || L10N({ he: '0 שניות', fr: '0 seconde' });
     }
     function fields() {
       var s = Math.round(st.len / 1000);
@@ -86,17 +87,17 @@
       $('ft-t').textContent = txt;
       $('ft-t').classList.toggle('long', txt.length > 5);
       clock.classList.toggle('brk', !!st.done);
-      $('ft-lbl').textContent = st.done ? '⏰ הזמן נגמר!' : (st.label || 'טיימר של ' + words(st.len));
+      $('ft-lbl').textContent = st.done ? L10N({ he: '⏰ הזמן נגמר!', fr: '⏰ Temps écoulé !' }) : (st.label || L10N({ he: 'טיימר של ', fr: 'Minuteur de ' }) + words(st.len));
       $('ft-ring').style.width = (st.len ? 100 - ms * 100 / st.len : 0) + '%';
-      go.textContent = st.running ? 'להשהות ⏸' : st.done ? 'עוד פעם ▶' : (ms < st.len ? 'להמשיך ▶' : 'להתחיל ▶');
+      go.textContent = st.running ? L10N({ he: 'להשהות ⏸', fr: 'Pause ⏸' }) : st.done ? L10N({ he: 'עוד פעם ▶', fr: 'Encore une fois ▶' }) : (ms < st.len ? L10N({ he: 'להמשיך ▶', fr: 'Reprendre ▶' }) : L10N({ he: 'להתחיל ▶', fr: 'Démarrer ▶' }));
       running.ft = st.running;
-      if (st.running) title(txt); else if (st.done) title('⏰ הזמן נגמר'); else if (!running.sw) title('');
+      if (st.running) title(txt); else if (st.done) title(L10N({ he: '⏰ הזמן נגמר', fr: '⏰ Temps écoulé' })); else if (!running.sw) title('');
     }
     function finish() {
       st.running = false; st.left = 0; st.done = true; persist(); wake(false);
       if (st.sound) beep(4);
-      notify('הטיימר נגמר', st.label || 'עברו ' + words(st.len) + '.');
-      $('ft-live').textContent = 'הזמן נגמר' + (st.label ? ': ' + st.label : '');
+      notify(L10N({ he: 'הטיימר נגמר', fr: 'Le minuteur est terminé' }), st.label || L10N({ he: 'עברו ', fr: 'Temps écoulé : ' }) + words(st.len) + '.');
+      $('ft-live').textContent = L10N({ he: 'הזמן נגמר', fr: 'Temps écoulé' }) + (st.label ? ': ' + st.label : '');
       used({ action: 'ft_done', mins: Math.round(st.len / 60000) });
     }
     function loop() { if (st.running && remaining() <= 0) finish(); paint(); }
@@ -104,7 +105,7 @@
       if (st.done || st.left <= 0) { st.left = st.len; st.done = false; }
       st.endAt = Date.now() + st.left; st.running = true; persist(); wake(true); ctx();
       if (!tick) tick = setInterval(loop, 250);
-      $('ft-live').textContent = 'הטיימר התחיל: ' + words(st.left);
+      $('ft-live').textContent = L10N({ he: 'הטיימר התחיל: ', fr: 'Minuteur lancé : ' }) + words(st.left);
     }
     function pause() { st.left = remaining(); st.running = false; persist(); wake(false); }
     function setLen(ms, keepFields) {
@@ -117,7 +118,7 @@
       if (st.running) pause(); else { var fresh = st.done || remaining() >= st.len; start(); if (fresh) used({ action: 'ft_start', mins: Math.round(st.len / 60000) }); }
       paint();
     });
-    $('ft-reset').addEventListener('click', function () { setLen(st.len); $('ft-live').textContent = 'הטיימר אופס'; });
+    $('ft-reset').addEventListener('click', function () { setLen(st.len); $('ft-live').textContent = L10N({ he: 'הטיימר אופס', fr: 'Minuteur remis à zéro' }); });
     $('ft-plus').addEventListener('click', function () {
       if (st.running) { st.endAt += 60000; st.len += 60000; } else { st.left = (st.done ? 0 : st.left) + 60000; st.len = Math.max(st.len, st.left); st.done = false; }
       persist(); paint();
@@ -138,8 +139,8 @@
     var nb = $('ft-notif');
     if (nb) {
       if (!('Notification' in window)) nb.hidden = true;
-      else if (Notification.permission === 'granted') nb.textContent = 'התראות פעילות ✓';
-      nb.addEventListener('click', function () { Notification.requestPermission().then(function (p) { nb.textContent = p === 'granted' ? 'התראות פעילות ✓' : 'ההתראות חסומות. אפשר לאשר בהגדרות הדפדפן'; }); });
+      else if (Notification.permission === 'granted') nb.textContent = L10N({ he: 'התראות פעילות ✓', fr: 'Notifications activées ✓' });
+      nb.addEventListener('click', function () { Notification.requestPermission().then(function (p) { nb.textContent = p === 'granted' ? L10N({ he: 'התראות פעילות ✓', fr: 'Notifications activées ✓' }) : L10N({ he: 'ההתראות חסומות. אפשר לאשר בהגדרות הדפדפן', fr: 'Notifications bloquées. Autorisez-les dans les réglages du navigateur' }); }); });
     }
     // קישור עם משך מוכן: /limudim/timer/#t=10 (דקות) או #t=1:30 (דקה וחצי)
     var hm = /[#&]t=(\d{1,3})(?::(\d{1,2}))?/.exec(location.hash);
@@ -173,15 +174,15 @@
     function paint() {
       paintTime();
       var ms = elapsed();
-      $('sw-go').textContent = st.running ? 'לעצור ⏸' : (ms ? 'להמשיך ▶' : 'להתחיל ▶');
+      $('sw-go').textContent = st.running ? L10N({ he: 'לעצור ⏸', fr: 'Arrêter ⏸' }) : (ms ? L10N({ he: 'להמשיך ▶', fr: 'Reprendre ▶' }) : L10N({ he: 'להתחיל ▶', fr: 'Démarrer ▶' }));
       $('sw-lap').disabled = !st.running;
       $('sw-reset').disabled = st.running || !ms;
-      $('sw-lbl').textContent = st.running ? 'רץ…' : (ms ? 'נעצר' : 'שעון עצר');
+      $('sw-lbl').textContent = st.running ? L10N({ he: 'רץ…', fr: 'En cours…' }) : (ms ? L10N({ he: 'נעצר', fr: 'Arrêté' }) : L10N({ he: 'שעון עצר', fr: 'Chronomètre' }));
       var box = $('sw-laps');
       if (!st.laps.length) box.innerHTML = '';
       else {
         var prev = 0, rows = st.laps.map(function (t, i) { var r = '<tr><th scope="row">' + (i + 1) + '</th><td>' + fmt(t - prev) + '</td><td>' + fmt(t) + '</td></tr>'; prev = t; return r; });
-        box.innerHTML = '<table class="sw-tbl"><thead><tr><th scope="col">הקפה</th><th scope="col">זמן ההקפה</th><th scope="col">זמן כולל</th></tr></thead><tbody>' + rows.reverse().join('') + '</tbody></table>';
+        box.innerHTML = L10N({ he: '<table class="sw-tbl"><thead><tr><th scope="col">הקפה</th><th scope="col">זמן ההקפה</th><th scope="col">זמן כולל</th></tr></thead><tbody>', fr: '<table class="sw-tbl"><thead><tr><th scope="col">Tour</th><th scope="col">Temps du tour</th><th scope="col">Temps total</th></tr></thead><tbody>' }) + rows.reverse().join('') + '</tbody></table>';
       }
       $('sw-share').hidden = st.running || !ms;
       running.sw = st.running;
@@ -190,26 +191,26 @@
     function frame() { if (!st.running) return; paintTime(); raf = requestAnimationFrame(frame); }
     function run() { cancelAnimationFrame(raf); clearInterval(iv); if (st.running) { raf = requestAnimationFrame(frame); iv = setInterval(paintTime, 200); } }
     $('sw-go').addEventListener('click', function () {
-      if (st.running) { st.acc = elapsed(); st.running = false; wake(false); $('sw-live').textContent = 'שעון העצר נעצר על ' + fmt(st.acc); }
-      else { if (!st.acc) used({ action: 'sw_start' }); st.startAt = Date.now(); st.running = true; wake(true); $('sw-live').textContent = 'שעון העצר רץ'; }
+      if (st.running) { st.acc = elapsed(); st.running = false; wake(false); $('sw-live').textContent = L10N({ he: 'שעון העצר נעצר על ', fr: 'Chronomètre arrêté à ' }) + fmt(st.acc); }
+      else { if (!st.acc) used({ action: 'sw_start' }); st.startAt = Date.now(); st.running = true; wake(true); $('sw-live').textContent = L10N({ he: 'שעון העצר רץ', fr: 'Chronomètre lancé' }); }
       persist(); run(); paint();
     });
     $('sw-lap').addEventListener('click', function () {
       if (!st.running || st.laps.length >= 200) return;
       st.laps.push(elapsed()); persist(); paint();
-      $('sw-live').textContent = 'הקפה ' + st.laps.length + ': ' + fmt(st.laps[st.laps.length - 1] - (st.laps[st.laps.length - 2] || 0));
+      $('sw-live').textContent = L10N({ he: 'הקפה ', fr: 'Tour ' }) + st.laps.length + ': ' + fmt(st.laps[st.laps.length - 1] - (st.laps[st.laps.length - 2] || 0));
       if (st.laps.length === 1) used({ action: 'sw_lap' });
     });
-    $('sw-reset').addEventListener('click', function () { st = { acc: 0, startAt: 0, running: false, laps: [] }; persist(); run(); paint(); $('sw-live').textContent = 'שעון העצר אופס'; });
+    $('sw-reset').addEventListener('click', function () { st = { acc: 0, startAt: 0, running: false, laps: [] }; persist(); run(); paint(); $('sw-live').textContent = L10N({ he: 'שעון העצר אופס', fr: 'Chronomètre remis à zéro' }); });
     function text() {
-      var prev = 0, t = 'שעון עצר: ' + fmt(elapsed());
-      if (st.laps.length) t += '\n' + st.laps.map(function (x, i) { var r = 'הקפה ' + (i + 1) + ': ' + fmt(x - prev) + ' (סה״כ ' + fmt(x) + ')'; prev = x; return r; }).join('\n');
-      return t + '\n\nשעון עצר בחינם: ' + location.origin + '/limudim/shaon-etzer/';
+      var prev = 0, t = L10N({ he: 'שעון עצר: ', fr: 'Chronomètre : ' }) + fmt(elapsed());
+      if (st.laps.length) t += '\n' + st.laps.map(function (x, i) { var r = L10N({ he: 'הקפה ', fr: 'Tour ' }) + (i + 1) + ': ' + fmt(x - prev) + L10N({ he: ' (סה״כ ', fr: ' (total ' }) + fmt(x) + ')'; prev = x; return r; }).join('\n');
+      return t + L10N({ he: '\n\nשעון עצר בחינם: ', fr: '\n\nChronomètre gratuit : ' }) + location.origin + '/limudim/shaon-etzer/';
     }
     $('sw-wa').addEventListener('click', function () { this.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text()); used({ action: 'sw_wa' }); });
     $('sw-copy').addEventListener('click', function () {
       var b = this;
-      (navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject()).then(function () { b.textContent = 'הועתק ✓'; setTimeout(function () { b.textContent = 'להעתיק'; }, 1800); }).catch(function () {});
+      (navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject()).then(function () { b.textContent = L10N({ he: 'הועתק ✓', fr: 'Copié ✓' }); setTimeout(function () { b.textContent = L10N({ he: 'להעתיק', fr: 'Copier' }); }, 1800); }).catch(function () {});
     });
     run(); paint();
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { if (st.running) wake(true); paint(); } });
