@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "esek",
+ "nav": "mivtza",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "esek_mivtza_fr",
+ "title": "Affiche promo pour statut et Facebook : prix et date | Outils PME",
+ "description": "Affiche promo pour statut et Facebook : offre, prix et date limite, et une image prête pour WhatsApp et Instagram, plus une page à imprimer.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment faire une affiche promo pour le statut ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Remplissez l'offre, le prix et la validité, choisissez « Vertical » et partagez.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on afficher le prix avant et après ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Remplissez aussi le prix habituel (facultatif), et l'affiche le montre à côté du prix promo.\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il une version à imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, « Imprimer pour la vitrine ».\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Que doit obligatoirement contenir une affiche promo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ce qui est inclus, le prix et la date limite de l'offre. Mieux vaut aussi préciser les conditions, comme « dans la limite des stocks », pour éviter les malentendus.\"}}, {\"@type\": \"Question\", \"name\": \"Quel format convient au statut WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Vertical ». C'est le format qui remplit tout l'écran en statut et en story.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que ça marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s'ouvre dans le navigateur du téléphone comme de l'ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-fr.js\" defer></script><script src=\"/assets/esek-mivtza-fr.js\" defer></script>",
+ "og_title": "Affiche promo pour statut et Facebook – gratuit, en une minute",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Affiche promo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Affiche promo</h1>
+  <p class="sub">Quelle offre, à quel prix, et jusqu'à quand. Vous recevez une image pour le statut, Facebook et Instagram, et une page à imprimer pour la vitrine.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="mv-form" novalidate>
+    <div class="field"><label for="mv-biz">Nom du commerce</label><input id="mv-biz" name="biz" type="text" maxlength="50" placeholder="Pizza Moché"></div>
+    <div class="es-row">
+      <div class="field"><label for="mv-head">Titre</label><input id="mv-head" name="head" type="text" maxlength="30" value="מבצע!" placeholder="Promo !"></div>
+      <div class="field"><label for="mv-tag">Étiquette <span class="opt">(facultatif)</span></label><input id="mv-tag" name="tag" type="text" maxlength="24" placeholder="Cette semaine seulement"></div>
+    </div>
+    <div class="field"><label for="mv-what">Votre offre</label><textarea id="mv-what" name="what" required maxlength="200" placeholder="Pizza familiale + 2 garnitures + 1 bouteille de boisson"></textarea></div>
+    <div class="es-row">
+      <div class="field"><label for="mv-price">Prix promo (₪)</label><input id="mv-price" name="price" type="text" inputmode="decimal" maxlength="12" placeholder="59"></div>
+      <div class="field"><label for="mv-old">Prix habituel <span class="opt">(facultatif)</span></label><input id="mv-old" name="old" type="text" inputmode="decimal" maxlength="12" placeholder="78"></div>
+    </div>
+    <div class="field"><label for="mv-until">Validité</label><input id="mv-until" name="until" type="text" maxlength="50" placeholder="jusqu'au jeudi 12.11 ou dans la limite des stocks"></div>
+    <div class="field"><label for="mv-terms">Conditions en petits caractères <span class="opt">(facultatif)</span></label><input id="mv-terms" name="terms" type="text" maxlength="90" placeholder="À emporter uniquement · livraison non comprise"></div>
+    <div class="field"><label for="mv-contact">Téléphone, adresse ou site <span class="opt">(ligne du bas)</span></label><input id="mv-contact" name="contact" type="text" maxlength="70" placeholder="Commandes : 050-0000000 · 12 rue Herzl"></div>
+    <div class="es-row">
+      <div class="field"><label for="mv-theme">Style</label><select id="mv-theme" name="theme"><option value="tomato">Rouge pizza</option><option value="sunny">Jaune soleil</option><option value="fresh">Vert frais</option><option value="coffee">Café</option><option value="sweet">Rose boulangerie</option><option value="black">Noir et or</option><option value="white">Blanc épuré</option></select></div>
+      <div class="field"><label for="mv-size">Format</label><select id="mv-size" name="size"><option value="story">Vertical (statut, story)</option><option value="square">Carré (Instagram, groupe)</option><option value="wide">Horizontal (Facebook)</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" name="bsd" id="mv-bsd" value="1"> <span>Ajouter בס"ד dans le coin</span></label>
+    <input type="hidden" name="foot" value="">
+  </form>
+  <canvas id="mv-canvas" class="es-canvas" width="1080" height="1920" role="img" aria-label="Aperçu de l'affiche promo"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="mv-share"><svg class="ic"><use href="#wa"/></svg> Partager l'image</button>
+    <button class="btn btn-line btn-sm" type="button" id="mv-dl">Enregistrer l'image</button>
+    <button class="btn btn-line btn-sm" type="button" id="mv-text">Copier en texte</button>
+    <button class="btn btn-line btn-sm" type="button" id="mv-print">🖨️ Imprimer pour la vitrine</button>
+  </div>
+  <p class="ios-tip" id="mv-tip" hidden>L'image est enregistrée sur votre téléphone. Ouvrez maintenant votre statut ou Facebook et ajoutez-la depuis la galerie.</p>
+  <p class="disclaimer">L'image est créée sur votre téléphone et n'est pas conservée chez nous. Une promo est un engagement : mieux vaut écrire précisément ce qui est inclus et jusqu'à quand.</p>
+  <p class="disclaimer">Fait partie de la collection<a class="gold" href="/esek/fr/">Outils pour petites entreprises</a>. Envie d'un autre style ? <a class="gold" href="/kelim/bakasha/">Dites-le-moi (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une affiche promo pour petit commerce, en une minute</h2>
+  <p>Écrivez le nom du commerce, l'offre, le prix promo et le prix habituel, les conditions et vos coordonnées. Choisissez l'un des sept styles, comme Rouge pizza, Vert frais, Café ou Noir et or, et recevez une image prête.</p>
+  <h3>Pour tous les supports</h3>
+  <p>Vertical pour le statut et la story, carré pour Instagram et les groupes, ou horizontal pour Facebook. Il y a aussi une page à imprimer pour la vitrine, et vous pouvez ajouter בס"ד dans le coin.</p>
+  <p>L'image est créée sur le téléphone et n'est pas conservée chez nous. Une promo est un engagement, écrivez donc précisément ce qui est inclus et jusqu'à quand. Aussi pour votre commerce : <a class="gold" href="/esek/ptiha/">check-list d'ouverture d'un commerce (en hébreu)</a>, <a class="gold" href="/esek/tafrit/">menu numérique (en hébreu)</a> et <a class="gold" href="/esek/qr/fr/">QR code personnalisé</a>.</p>
+  <h3>Qu'écrire sur une affiche promo</h3>
+  <p>Une bonne affiche répond en une seconde à quatre questions : ce qu'on obtient, à quel prix, jusqu'à quand et comment commander. D'où un titre court (« 2 pizzas familiales à 79 ₪ »), un prix en grand et une date limite claire (« jusqu'au jeudi 20.11 »). En montrant aussi le prix habituel à côté du prix promo, le client voit tout de suite combien il économise. Les conditions (« à emporter uniquement », « dans la limite des stocks ») s'écrivent en petit, mais il faut bien les écrire.</p>
+  <h3>Où publier</h3>
+  <p>Le statut WhatsApp touche tous les contacts du commerce : c'est donc le premier endroit pour une petite entreprise. Viennent ensuite les groupes du quartier, la story Instagram et le post Facebook. La page imprimée s'affiche en vitrine et à la caisse. Vous voulez aussi amener les clients vers votre menu ou votre site ? Ajoutez un <a class="gold" href="/esek/qr/fr/">QR code personnalisé</a> qui y mène, et pour une mise en page plus libre, il y a le <a class="gold" href="/kelim/tochen/studio/">studio de design (en hébreu)</a>.</p>
+  <h3>Exemples de formules promo qui marchent</h3>
+  <p>« Jusqu'à jeudi seulement : 1+1 sur toutes les salades », « 20 % de remise pour toute personne qui présente l'affiche », « Livraison gratuite dès 150 ₪ d'achat ». Une bonne promo est claire, courte et a une date de fin : les gens agissent quand ils savent qu'elle se termine. Indiquez l'ancien et le nouveau prix, et mettez une vraie photo du produit. Et pour calculer le prix exact après remise : <a class="gold" href="/kesef/achuzim/hanacha/">calculateur de remise (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment faire une affiche promo pour le statut ?</summary><p>Remplissez l'offre, le prix et la validité, choisissez « Vertical » et partagez.</p></details>
+  <details><summary>Peut-on afficher le prix avant et après ?</summary><p>Oui. Remplissez aussi le prix habituel (facultatif), et l'affiche le montre à côté du prix promo.</p></details>
+  <details><summary>Existe-t-il une version à imprimer ?</summary><p>Oui, « Imprimer pour la vitrine ».</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription.</p></details>
+  <details><summary>Que doit obligatoirement contenir une affiche promo ?</summary><p>Ce qui est inclus, le prix et la date limite de l'offre. Mieux vaut aussi préciser les conditions, comme « dans la limite des stocks », pour éviter les malentendus.</p></details>
+  <details><summary>Quel format convient au statut WhatsApp ?</summary><p>Choisissez « Vertical ». C'est le format qui remplit tout l'écran en statut et en story.</p></details>
+  <details><summary>Est-ce que ça marche aussi sur téléphone ?</summary><p>Oui. La page s'ouvre dans le navigateur du téléphone comme de l'ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->
