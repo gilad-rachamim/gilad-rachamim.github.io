@@ -190,6 +190,7 @@
   function block(c, text, x, y, px, maxw, col, stroke) {
     c.save(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(px);
     let lines = wrap(c, text, maxw);
+    if (lines.length > 1) { let lo = maxw * 0.4, hi = maxw; const n0 = lines.length; for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (wrap(c, text, mid).length <= n0) hi = mid; else lo = mid; } lines = wrap(c, text, hi); }
     lines.forEach((l, i) => stroked(c, l, x, y + (i - (lines.length - 1) / 2) * px * 1.12, col, px * 0.2, stroke));
     c.restore(); return lines.length * px * 1.12;
   }
@@ -277,7 +278,7 @@
   function mark(c, W) {
     const V = D.vertical, px = V ? 56 : 84;
     c.save(); c.direction = 'ltr'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = FONT(px, 800);
-    const w = c.measureText(D.mark).width, x = 28, y = V ? 96 : 64;
+    const w = c.measureText(D.mark).width, x = V ? 28 : W - w - 68, y = V ? 96 : 64;
     c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(x, y - px * 0.8, w + 40, px * 1.6, px * 0.8); c.fill();
     c.fillStyle = '#3a1768'; c.fillText(D.mark, x + 20, y + 2); c.restore();
   }
@@ -291,7 +292,7 @@
     else if (key === 'end') endCard(c, W, H, t);
     else {
       const s = D.shots[key]; scene(c, W, H, s, (t - s.t0) / (s.t1 - s.t0), t, mouth);
-      if (s.banner) { const V = D.vertical; { const bx = V ? W / 2 : W * 0.6, by = V ? 240 : 82, px = V ? 100 : 92; c.save(); c.font = FONT(px); const bw = Math.min(W * 0.62, c.measureText(s.banner).width + 90); c.fillStyle = 'rgba(91,31,176,.94)'; c.beginPath(); c.roundRect(bx - bw / 2, by - px * 0.75, bw, px * 1.5, px * 0.75); c.fill(); c.restore(); line1(c, s.banner, bx, by, px, bw - 70, '#ffffff', '#d6246e'); } }
+      if (s.banner) { const V = D.vertical; { const bx = V ? W / 2 : W * 0.4, by = V ? 240 : 82, px = V ? 100 : 92; c.save(); c.font = FONT(px); const bw = Math.min(W * 0.62, c.measureText(s.banner).width + 90); c.fillStyle = 'rgba(91,31,176,.94)'; c.beginPath(); c.roundRect(bx - bw / 2, by - px * 0.75, bw, px * 1.5, px * 0.75); c.fill(); c.restore(); line1(c, s.banner, bx, by, px, bw - 70, '#ffffff', '#d6246e'); } }
     }
   }
 

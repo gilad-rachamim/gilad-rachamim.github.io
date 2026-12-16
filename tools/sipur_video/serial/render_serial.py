@@ -32,7 +32,7 @@ def main():
         pass
     with open(os.path.join(a.out, 'build-info.json'), 'w', encoding='utf-8') as f:
         json.dump({**_keep, 'pre': info['pre'], 'dur': info['dur'], 'end0': info['end0'], 'total': info['total'], 'tokens': info['tokens'], 'srt': info['srt'], 'intro': info['intro'], 'hide': info['hide'], 'table_on_card': bool(data['end'].get('table')),
-                   'shots': [{k: s[k] for k in ('t0', 't1', 'bg', 'at') if k in s} | {'actors': [x['k'] for x in s.get('a', [])]} for s in data['shots']],
+                   'shots': [{k: s[k] for k in ('t0', 't1', 'bg', 'at', 'cam', 'dy') if k in s} | {'a': [{q: x[q] for q in ('k', 'x', 'y', 's', 'face') if q in x} for x in s.get('a', [])]} | {'actors': [x['k'] for x in s.get('a', [])]} for s in data['shots']],
                    'caps': data['caps'], 'starts': info['starts']}, f, ensure_ascii=False)
     print('אורך %.1f שניות, %d שוטים' % (info['total'], len(data['shots'])))
     if a.mode == 'data':

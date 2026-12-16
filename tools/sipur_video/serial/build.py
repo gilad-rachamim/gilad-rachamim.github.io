@@ -56,6 +56,33 @@ def apply_patch(spec, n, words, track_v):
     return nw, out
 
 
+NON_PERSON = {'cat', 'q', 'tzon', 'teiva', 'reeds', 'beer', 'sneh', 'bowl', 'mateh', 'gedi', 'arisa', 'kubiyot', 'lapid', 'choshen', 'baby', 'camel', 'wagon', 'foot'}
+
+
+def cast_heights():
+    import re
+    return {m.group(1): float(m.group(2)) for m in re.finditer(r"\n    (\w+):\s*\{ h: ([\d.]+)", open(os.path.join(PIL, 'art.js'), encoding='utf-8').read())}
+
+
+def fit_cam(cam, actors, dy, H_OF):
+    """מקטין זום של שוט עד שאף דמות לא נחתכת בגבולות הפריים (אותה גיאומטריה כמו gate_serial.frame_cuts)."""
+    cam = list(cam)
+    for idx in (1, 3):
+        z = cam[idx]
+        cx = cam[0] if idx == 1 else cam[2]
+        for a in actors:
+            if a['k'] in NON_PERSON or a['k'] not in H_OF:
+                continue
+            sc = a.get('s', 1) * H_OF[a['k']]
+            coef = 120 + a.get('y', 0) - 570 * sc
+            if coef < 0:
+                z = min(z, (720 + dy - 6) / -coef)   # top >= 6
+            d = abs(a.get('x', 0) - cx) + 140 * sc
+            z = min(z, 950 / d)
+        cam[idx] = max(0.9, round(min(cam[idx], z), 3))
+    return cam
+
+
 def decode(mp3):
     p = subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True)
     return np.frombuffer(p.stdout, np.float32).copy()
@@ -95,6 +122,7 @@ def build(spec, src, n, vertical=False):
         pos = i
         starts.append((i, pre + (0.0 if not starts else max(0.0, words[i]['start'] - 0.12)), sh))
     seg = []
+    H_OF = cast_heights()
     for k, (i, a, sh) in enumerate(starts):
         b = starts[k + 1][1] if k + 1 < len(starts) else end0
         j_end = starts[k + 1][0] if k + 1 < len(starts) else len(tokens)
@@ -112,6 +140,7 @@ def build(spec, src, n, vertical=False):
             if q % 2:
                 fx = sh.get('focus', cam[0])
                 cam = list(sh['cam2']) if sh.get('cam2') else [fx, cam[1] + 0.3, fx, cam[3] + 0.34]
+            cam = fit_cam(cam, sh.get('a', []), sh.get('dy', 0), H_OF)
             seg.append(dict(sh, t0=cuts[q], t1=cuts[q + 1], cam=cam, src_i=i, seg=q))
     n_f = int(total * FPS) + 1
     track = np.zeros(int(total * SR) + SR, np.float32)

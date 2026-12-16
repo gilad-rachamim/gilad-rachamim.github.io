@@ -33,6 +33,28 @@ def run(*a):
     return subprocess.run(a, capture_output=True, text=True, encoding='utf-8', errors='replace')
 
 
+def frame_cuts(info):
+    H_OF = {m.group(1): float(m.group(2)) for m in re.finditer(r"\n    (\w+):\s*\{ h: ([\d.]+)", open(os.path.join(os.path.dirname(HERE), 'art.js'), encoding='utf-8').read())}
+    NON = {'cat', 'q', 'tzon', 'teiva', 'reeds', 'beer', 'sneh', 'bowl', 'mateh', 'gedi', 'arisa', 'kubiyot', 'lapid', 'choshen', 'baby', 'camel', 'wagon', 'foot'}
+    W_, H_ = 1920, 1080
+    cut = []
+    for sg in info['shots']:
+        cam = sg.get('cam') or [0, 1.05, 0, 1.15]
+        for e in (0.0, 1.0):
+            zr = cam[1] + (cam[3] - cam[1]) * e; cx = cam[0] + (cam[2] - cam[0]) * e
+            fy = 840 + (zr - 1) * 120 + sg.get('dy', 0)
+            for a in sg.get('a', []):
+                if a['k'] in NON or a['k'] not in H_OF:
+                    continue
+                sc = a.get('s', 1) * H_OF[a['k']]
+                sx = W_ / 2 + (a.get('x', 0) - cx) * zr
+                top = fy + a.get('y', 0) * zr - 570 * sc * zr
+                half = 140 * sc * zr
+                if top < 0 or sx - half < 0 or sx + half > W_:
+                    cut.append('%s@%.0fs(%s) top=%.0f x=%.0f..%.0f' % (a['k'], sg['t0'], 'התחלה' if e == 0 else 'סוף', top, sx - half, sx + half))
+    return cut
+
+
 def checks(spec, src, n, out, asr=True):
     res = []  # (שם, עבר, פירוט)
     ok = lambda name, good, detail='': res.append((name, bool(good), detail))
@@ -95,6 +117,9 @@ def checks(spec, src, n, out, asr=True):
     ok('אין סצנה מעל %d שניות' % MAX_SCENE, max(b - a for a, b in zip(starts, starts[1:])) <= MAX_SCENE, 'הארוכה %.1f' % max(b - a for a, b in zip(starts, starts[1:])))
     fz = run('ffmpeg', '-v', 'info', '-i', mp4, '-vf', 'freezedetect=n=0.001:d=%s' % MAX_FREEZE, '-an', '-f', 'null', '-').stderr
     ok('אין פריים סטטי מעל %d שניות' % MAX_FREEZE, 'freeze_start' not in fz, re.findall(r'freeze_duration: [\d.]+', fz)[0] if 'freeze_start' in fz else '')
+
+    cut = frame_cuts(info)
+    ok('אין דמות שנחתכת בגבולות הפריים (חישוב גיאומטרי בכל שוט ובכל זום)', not cut, '; '.join(sorted(set(cut))[:8]))
 
     # --- דמות שמוזכרת מופיעה (בשוט, או בשכן אליו, או הוחרגה במפרט)
     specs = spec['shots']
