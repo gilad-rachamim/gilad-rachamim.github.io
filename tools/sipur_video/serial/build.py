@@ -188,7 +188,11 @@ def build(spec, src, n, vertical=False):
         for g in ig:
             g['intro'] = True
         caps = ig + caps
-        srt.append([INTRO_LEAD, INTRO_LEAD + intro['dur'], intro['text']])
+        first = 0  # ב-SRT: כתובית לכל משפט בקליפ הפתיחה
+        for i, tok in enumerate(itoks):
+            if tok[-1] in '.?!' or i == len(itoks) - 1:
+                srt.append([INTRO_LEAD + intro['words'][first]['start'], INTRO_LEAD + intro['words'][i]['end'], ' '.join(itoks[first:i + 1])])
+                first = i + 1
     srt += [[c['t0'], c['t1'], ' '.join(w['w'] for w in c['words'])] for c in caps if not c.get('intro')]
     for a_, b_ in zip(caps, caps[1:]):  # פער קצר בין כתוביות (עד 0.8 ש') ממולא, כדי שלא ייראה מסך בלי כתובית בזמן קריינות
         if 0 < b_['t0'] - a_['t1'] <= 0.8:
