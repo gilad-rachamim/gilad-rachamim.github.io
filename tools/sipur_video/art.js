@@ -44,7 +44,7 @@
     yoetz:   { h: 0.98, robe: true, top: '#6b4f9e', sash: '#f1c232', skin: '#cf9668', hair: '#1f140c', beard: 'trim', hat: 'nemes', cloth: '#efe6cc', band: '#2c6fbb', collarGold: true },
     batpharo: { h: 0.97, robe: true, top: '#f2e7c9', sash: '#1d6fa5', skin: '#d9a070', hair: '#1f140c', hat: 'nemes', cloth: '#f7f0da', band: '#1d6fa5', collarGold: true, lashes: true },
     moshe:   { h: 1.02, robe: true, top: '#b88a4a', sash: '#5a3a1c', skin: '#e0a679', hair: '#3b2314', beard: 'short', hat: 'keffiyeh', cloth: '#efe3c4', band: '#6b4a2a', tzit: true, kip: '#2d6a4f' },
-    moshek:  { h: 0.64, robe: true, top: '#e9d8a8', sash: '#a2543a', skin: '#e0a679', hair: '#3b2314', hat: 'none', kid: true },
+    moshek:  { h: 0.64, robe: true, top: '#e9d8a8', sash: '#a2543a', skin: '#e0a679', hair: '#3b2314', hat: 'kippa', kippa: '#2d6a4f', kid: true, tzit: true },
     aharon:  { h: 1.04, robe: true, top: '#fbf6e9', sash: '#2c6fbb', skin: '#e3ac80', hair: '#cfc9bd', beard: 'long', hat: 'keffiyeh', cloth: '#ffffff', band: '#c9a24a', collarGold: true, tzit: true, kip: '#2d6a4f' },
     yitro:   { h: 1.0, robe: true, top: '#8a6a4a', sash: '#c9893a', skin: '#d9a070', hair: '#ddd8cd', beard: 'long', hat: 'keffiyeh', cloth: '#d9c49a', band: '#7a3d22', tzit: true },
     achot:   { h: 0.78, robe: true, top: '#d86a8a', sash: '#f1c232', skin: '#e3ac80', hair: '#3b2314', hat: 'mitpachat', cloth: '#7ec8a8', lashes: true },
