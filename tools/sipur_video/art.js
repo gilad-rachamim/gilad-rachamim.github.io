@@ -246,7 +246,7 @@
       if (k.sash) { P(c, 'M-86 -172 Q0 -152 86 -172 L89 -142 Q0 -120 -89 -142 Z', k.sash); P(c, 'M-34 -142 L-48 -70 L-20 -72 L-14 -138 Z', shade(k.sash, -0.12)); }
       line(c, [-50, -40, -56, -100, -48, -128], shade(col, -0.18), 5);
       ell(c, -44, -10, 32, 14, '#6b4226'); ell(c, 44, -10, 32, 14, '#6b4226');
-      if (k.tzit) { [-1, 1].forEach((sd, i) => { const x = sd * 120, sw = Math.sin(st.t * 2 + i) * 3; P(c, 'M' + x + ' -30 L' + (x - sd * 26) + ' -16 L' + x + ' 2 Z', '#fffdf6'); for (let q = 0; q < 4; q++) { const o = (q - 1.5) * 5, wv = Math.sin(q * 1.7 + st.t * 2) * 5; line(c, [x + o * 0.4, -6, x + o + wv + sw, 22, x + o * 1.4 - wv + sw * 1.4, 46, x + o * 1.1 + wv, 70], q % 2 ? '#fffdf6' : '#cfe3ff', 4); } ell(c, x + 2, 20, 5, 5, '#fffdf6'); ell(c, x, 44, 5, 5, '#fffdf6'); }); }
+      if (k.tzit) { [-1, 1].forEach((sd, i) => { const sw = Math.sin(st.t * 2 + i) * 3, kx = sd * 74, ky = -140; for (let q = 0; q < 4; q++) { const o = (q - 1.5) * 5, wv = Math.sin(q * 1.7 + st.t * 2) * 3; line(c, [kx + o * 0.3, ky, kx + o + wv + sw, ky + 26, kx + o * 1.4 - wv + sw * 1.4, ky + 52, kx + o * 1.7 + wv, ky + 78], q % 2 ? '#ffffff' : '#bcd6ff', 5); } ell(c, kx, ky, 11, 11, '#ffffff'); ell(c, kx, ky, 5, 5, '#2a6fbb'); }); }
     } else {
       const pc = st.pj && k.pajama ? shade(k.pajama, -0.1) : k.pants;
       rr(c, -66, -138, 54, 132, 22, pc); rr(c, 12, -138, 54, 132, 22, pc);
