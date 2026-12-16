@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "miluim_bait_fr",
+ "title": "Miluim et famille : la feuille pour la maison | Gilad Rahamim",
+ "description": "Miluim et famille : une page pour la maison avant le départ, avec contacts, enfants à récupérer, paiements et numéros d'urgence. Gratuit, sur téléphone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.bt-c{display:grid;grid-template-columns:1fr 1fr auto;gap:.45rem;margin-bottom:.45rem}.bt-c input{min-width:0}.bt-c .x{background:none;border:0;color:var(--muted);font-size:1.4rem;cursor:pointer}.bt-card{max-width:30rem;margin:1rem auto 0;background:#fffdf7;color:#1d1d1d;border-radius:14px;padding:1.3rem 1.2rem;font-size:1rem;line-height:1.55;border:1px solid #d9cfb4}.bt-card h3{font-family:var(--serif);font-size:1.45rem;text-align:center;color:#24331f;margin-bottom:.2rem}.bt-card .sub2{text-align:center;color:#555;font-size:.95rem;margin-bottom:.8rem}.bt-card h4{font-family:var(--serif);font-size:1.08rem;color:#24331f;border-bottom:1px solid #c9b97d;margin:.9rem 0 .35rem;padding-bottom:.15rem}.bt-card table{width:100%;border-collapse:collapse}.bt-card td{padding:.22rem 0;border-bottom:1px dotted #ccc;vertical-align:top}.bt-card td.p{text-align:left;direction:ltr;white-space:nowrap;font-weight:700}.bt-card .nt{white-space:pre-wrap}.bt-card .em{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.95rem}.bt-card .em b{direction:ltr;display:inline-block}.bt-card .ft{text-align:center;color:#666;font-size:.85rem;margin-top:1rem}@media print{@page{size:A4;margin:14mm}html,body{background:#fff!important}body *{visibility:hidden}.topbar,.site-foot,.crumbs,.install-bar,.no-print{display:none!important}#bt-card,#bt-card *{visibility:visible}#bt-card{position:absolute;top:0;right:0;left:0;max-width:none;border:0;font-size:13pt}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Que faut-il écrire à la famille avant les miluim ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les contacts, qui récupère les enfants, les paiements et les rappels. La page met tout en ordre.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on l'imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, il y a un bouton « Imprimer pour le frigo ».\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il écrire des mots de passe sur la page ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La page est affichée et envoyée, donc ni mots de passe ni codes.\"}}, {\"@type\": \"Question\", \"name\": \"Les données sont-elles envoyées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non, pas tant que vous ne les envoyez pas vous-même.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'écrit-on sur la feuille pour la maison avant les miluim ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Qui part et jusqu'à quand, les contacts, qui récupère les enfants, et les paiements et choses à retenir. Sans mots de passe ni codes.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire de la page au retour des miluim ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gardez-la pour la prochaine période. Les informations sont enregistrées sur le téléphone, et la fois suivante il suffit de mettre à jour les dates et les changements.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/miluim-bait-fr.js\" defer></script>",
+ "og_title": "Miluim et famille : la feuille pour la maison",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Armée et milouim",
+   "/kelim/miluim/fr/"
+  ],
+  [
+   "Miluim et famille",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Miluim et famille : la feuille à préparer avant de partir</h1>
+  <p class="sub">Avant de partir : tout ce que la famille doit savoir, sur une seule page. Remplissez-la une fois, imprimez-la pour le frigo ou envoyez-la sur WhatsApp.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" id="bt-form" novalidate>
+    <div class="field"><label for="bt-name">Qui part ?</label><input id="bt-name" name="name" type="text" maxlength="40" placeholder="Papa / Yossi"></div>
+    <div class="field"><label for="bt-dates">Jusqu'à quand environ ? <span class="opt">(facultatif)</span></label><input id="bt-dates" name="dates" type="text" maxlength="40" placeholder="Jusqu'à la fin du mois, à confirmer"></div>
+    <div class="field"><span class="label">Contacts</span>
+      <div id="bt-contacts"></div>
+      <button class="btn btn-line btn-sm" type="button" id="bt-addc">+ Ajouter un contact</button>
+    </div>
+    <div class="field"><label for="bt-kids">Qui récupère et qui conduit <span class="opt">(enfants, activités, trajets)</span></label><textarea id="bt-kids" name="kids" maxlength="600" placeholder="Dimanche et mercredi : mamie les récupère au gan Mardi : foot, le papa de Dany les conduit"></textarea></div>
+    <div class="field"><label for="bt-pay">Paiements et choses à ne pas oublier</label><textarea id="bt-pay" name="pay" maxlength="600" placeholder="Arnona prélevée le 10 du mois Contrôle technique de la voiture la semaine prochaine Rendez-vous chez le dentiste mardi"></textarea></div>
+    <p class="note">Pas de mots de passe ni de codes sur cette page : elle est affichée sur le frigo et envoyée sur WhatsApp.</p>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="bt-print">Imprimer pour le frigo</button>
+    <a class="btn btn-line btn-sm" href="#" id="bt-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer en texte</a>
+    <button class="btn btn-line btn-sm" type="button" id="bt-img">Enregistrer en image</button>
+  </div>
+</div>
+<div id="bt-card" class="bt-card"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Ce que vous remplissez reste uniquement sur ce téléphone, et n'est envoyé nulle part tant que vous ne l'envoyez pas vous-même.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Miluim et famille : la page pour la maison avec contacts, enfants à récupérer, paiements et numéros d’urgence, sur une seule feuille. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une page pour la famille avant de partir en miluim</h2>
+  <p>Tout ce que la maison doit savoir, sur une seule page : qui part et jusqu'à quand environ, les contacts, qui récupère les enfants et les conduit à leurs activités, et les paiements et choses à retenir.</p>
+  <h3>Pour le frigo et pour WhatsApp</h3>
+  <p>Remplissez-la une fois, imprimez-la pour le frigo, envoyez-la en texte ou enregistrez-la en image. N'y écrivez ni mots de passe ni codes, puisqu'elle est affichée et envoyée.</p>
+  <p>Ce que vous remplissez reste uniquement sur le téléphone, et n'est pas envoyé tant que vous ne l'envoyez pas. Voir aussi : <a class="gold" href="/kelim/miluim/gibush/">La préparation au gibbouch, jour après jour (en hébreu)</a>, <a class="gold" href="/kelim/miluim/tziyud/fr/">La liste d'équipement pour les miluim</a> et<a class="gold" href="/kelim/miluim/yamim/fr/">Le compteur de jours</a>.</p>
+  <h3>Ce qu'il faut écrire</h3>
+  <p>Qui part et jusqu'à quand environ. Les contacts : le commandant, les voisins, les parents, la nounou du gan. Qui récupère les enfants et les conduit à leurs activités, jour par jour. Et les paiements et choses à retenir : factures, rendez-vous, assurance de la voiture.</p>
+  <h3>En quoi cela aide</h3>
+  <p>Quand l'un des parents est en service, l'autre gère tout seul. Une page sur le frigo évite des appels, des oublis et du stress. Les grands-parents qui viennent aider savent eux aussi tout de suite quoi faire.</p>
+  <h3>Sans risque à afficher</h3>
+  <p>N'écrivez sur la page ni mots de passe, ni codes, ni numéros de compte, puisqu'elle est affichée et envoyée. « Enregistrer en image » donne un fichier à envoyer à ceux qui aident.</p>
+  <h3>Gratuit et sans inscription</h3>
+  <p>Pas d'abonnement, pas de version premium et pas de publicité. L'outil est conçu comme un acte de 'hessed, pour tous ceux qui en ont besoin, et il fonctionne dans votre navigateur. La meilleure façon d'aider est d'envoyer le lien à quelqu'un à qui il peut faire gagner du temps, ou de <a class="gold" href="/kelim/bakasha/">nous dire ce qui manque encore (en hébreu)</a>.</p>
+  <h3>Que faut-il encore régler avant le départ</h3>
+  <p>Les prélèvements automatiques à vérifier, qui sort les poubelles et quand, qui récupère les enfants chaque jour, les numéros des voisins et de la caisse maladie, et l'endroit où se trouvent les documents importants. Une page sur le frigo évite des dizaines d'appels depuis le terrain. Et pour celui qui part : <a class="gold" href="/kelim/miluim/tziyud/fr/">La liste d'équipement pour les miluim</a> et<a class="gold" href="/kelim/miluim/yamim/fr/">Le calculateur de miluim</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Miluim et famille : ce que contient la page imprimée</h2>
+<p>La feuille reprend ce que vous avez saisi et le classe par rubriques, pour qu'on trouve l'information d'un coup d'œil. Si vous indiquez qui part, son nom apparaît dans le titre, suivi de « en miluim » ; sinon le titre est simplement « Pendant les miluim ». La date de retour approximative est facultative : si vous la remplissez, elle figure sous le titre.</p>
+<h3>Qui appeler</h3>
+<p>Chaque contact se compose de deux champs : qui c'est, par exemple « mamie Rachel », et son numéro de téléphone. Vous pouvez ajouter autant de lignes que nécessaire avec le bouton « Ajouter un contact » et supprimer une ligne avec la croix. Pensez aux personnes capables de se déplacer vite : voisins, grands-parents, nounou.</p>
+<h3>Qui récupère et qui conduit</h3>
+<p>C'est un champ libre. Écrivez-le comme vous le diriez à voix haute, jour par jour : qui va au gan, qui accompagne au foot, qui assure le trajet du retour. Un parent resté seul à la maison n'a plus à tout garder en tête, et la personne qui vient en renfort sait à quelle heure elle est attendue et pour quel enfant.</p>
+<h3>Paiements et choses à retenir</h3>
+<p>Notez ici ce qui tombe pendant l'absence : prélèvements, contrôle technique de la voiture, rendez-vous chez le médecin ou le dentiste. Inscrivez la date à côté de chaque ligne.</p>
+<h2>Les numéros d'urgence déjà inscrits</h2>
+<p>La feuille comporte une rubrique d'urgences que vous n'avez pas à remplir : Magen David Adom au 101, la police au 100, les pompiers au 102 et la ligne d'écoute ERAN au 1201, ainsi que NATAL. En bas figure un mot pour la famille : « Nous reviendrons en paix, avec l'aide de D.ieu ».</p>
+<h2>Imprimer, envoyer ou garder en image</h2>
+<p>Trois boutons sont proposés. « Imprimer pour le frigo » sert à afficher la page dans la cuisine. « Envoyer en texte » reprend les mêmes rubriques sous forme de message, pratique pour le groupe familial sur WhatsApp. « Enregistrer en image » crée un fichier image à transmettre à la personne qui vient aider. Si l'image ne se génère pas sur votre appareil, vous pouvez imprimer et enregistrer en PDF.</p>
+<p>Relisez la page avant de la partager : une fois envoyée ou affichée, elle peut être lue par d'autres, et elle ne doit donc contenir aucun mot de passe, code ou numéro de compte.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Que faut-il écrire à la famille avant les miluim ?</summary><p>Les contacts, qui récupère les enfants, les paiements et les rappels. La page met tout en ordre.</p></details>
+  <details><summary>Peut-on l'imprimer ?</summary><p>Oui, il y a un bouton « Imprimer pour le frigo ».</p></details>
+  <details><summary>Faut-il écrire des mots de passe sur la page ?</summary><p>Non. La page est affichée et envoyée, donc ni mots de passe ni codes.</p></details>
+  <details><summary>Les données sont-elles envoyées ?</summary><p>Non, pas tant que vous ne les envoyez pas vous-même.</p></details>
+  <details><summary>Qu'écrit-on sur la feuille pour la maison avant les miluim ?</summary><p>Qui part et jusqu'à quand, les contacts, qui récupère les enfants, et les paiements et choses à retenir. Sans mots de passe ni codes.</p></details>
+  <details><summary>Que faire de la page au retour des miluim ?</summary><p>Gardez-la pour la prochaine période. Les informations sont enregistrées sur le téléphone, et la fois suivante il suffit de mettre à jour les dates et les changements.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="seo-txt" id="mekorot-rishmiim" aria-labelledby="mekorot-h">
+  <h2 id="mekorot-h">Site privé, non officiel : sources officielles</h2>
+  <p><b>Le site et l'application n'appartiennent ni à Tsahal, ni au ministère de la Défense, ni au Bitouah Leoumi, ni à aucun organisme public, et ne les représentent pas.</b> Il s'agit d'une aide privée créée par un bénévole. Pour des informations faisant foi sur les droits, les indemnités et les avantages, adressez-vous aux sources officielles :</p>
+  <ul>
+    <li><a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/default.aspx" rel="noopener" target="_blank">Bitouah Leoumi – miluim</a></li>
+    <li><a href="https://www.gov.il/he/departments/targetaudience/meshartey-miluim" rel="noopener" target="_blank">gov.il – réservistes</a></li>
+    <li><a href="https://www.miluim.idf.il/benefits-list/" rel="noopener" target="_blank">Le site des miluim de Tsahal – l'univers des avantages</a></li>
+  </ul>
+</section>

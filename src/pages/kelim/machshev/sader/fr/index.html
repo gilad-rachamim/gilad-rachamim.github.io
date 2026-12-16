@@ -1,0 +1,140 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "sader_fr",
+ "title": "Trier ses fichiers sans rien effacer | Outils de Gilad Rahamim",
+ "description": "Trier ses fichiers : choisissez un dossier en désordre, l'outil en range une copie (documents, photos par date, vidéos, factures). Rien n'est effacé.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/sader.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment classer des photos par date ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez le dossier : l'outil range une copie des photos par année et par mois, selon la date que l'appareil a inscrite dans le fichier.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil efface-t-il des fichiers ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il copie seulement dans un nouveau dossier, et l'original reste tel quel.\"}}, {\"@type\": \"Question\", \"name\": \"Comment trouver les fichiers en double ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L'outil repère les fichiers strictement identiques et les place dans le dossier « Doublons – à vérifier ».\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela fonctionne aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sur téléphone, vous choisissez des fichiers et le résultat sort sous la forme d'un fichier ZIP rangé.\"}}, {\"@type\": \"Question\", \"name\": \"Le trieur de dossiers efface-t-il quelque chose de l'ordinateur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il ne fait que lire le dossier et le copier dans un nouveau dossier ou un ZIP. L'original reste tel quel.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout ici est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/sader-fr.js\" defer></script>",
+ "og_title": "Trier ses fichiers : rien n'est effacé, tout est rangé",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone (en hébreu)",
+   "/kelim/machshev/"
+  ],
+  [
+   "Trier ses fichiers : le trieur de dossiers",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero" id="sd-top">
+  <h1>Trier ses fichiers : le trieur de dossiers</h1>
+  <p class="sub">Choisissez un dossier en désordre et recevez-en une copie rangée : documents, photos par année et par mois, vidéos, enregistrements, reçus et factures. Pour ce qui n'est pas clair, c'est vous qui décidez.</p>
+</header>
+<div class="tool">
+  <section id="sd-pick">
+    <p class="sd-safe"><b>Aucun fichier n'est effacé ni déplacé.</b> L'outil se contente de lire votre dossier et de le copier dans un nouveau dossier nommé « … – trié » (ou dans un ZIP). L'original reste exactement tel qu'il est.<br><b>Les fichiers ne sont envoyés nulle part.</b> Tout se passe dans le navigateur, sur votre ordinateur ou votre téléphone.</p>
+    <ol class="sd-steps">
+      <li>Choisissez un dossier (ou quelques fichiers).</li>
+      <li>Voyez à quoi ressemblera le résultat rangé et déplacez ce que vous voulez.</li>
+      <li>Cliquez sur « Copier » et vous obtenez un nouveau dossier avec un rapport : quel fichier est allé où.</li>
+    </ol>
+    <div class="sd-pickrow">
+      <button class="btn btn-gold" type="button" id="sd-pick-dir" hidden>📂 Choisir un dossier sur l'ordinateur</button>
+      <label class="btn btn-gold" hidden>📂 Choisir un dossier<input type="file" id="sd-dir-in" webkitdirectory multiple></label>
+      <label class="btn btn-line">🗂 Choisir des fichiers<input type="file" id="sd-files-in" multiple></label>
+    </div>
+    <p class="k-next no-print">📲 <b>Sur le téléphone :</b> après avoir installé « הכלים » (Les outils) sur l'écran d'accueil, vous pouvez sélectionner des photos dans la galerie, appuyer sur « Partager » et choisir « הכלים ». Elles arrivent directement ici.</p>
+    <div id="sd-drop"><b>Ou glissez ici un dossier ou des fichiers</b>depuis l'explorateur de fichiers de l'ordinateur</div>
+    <p class="disclaimer">Sur ordinateur, avec Chrome ou Edge, l'outil crée le dossier rangé directement sur votre machine. Sur téléphone et avec les autres navigateurs, vous choisissez des fichiers et le résultat sort sous la forme d'un seul fichier ZIP rangé.</p>
+  </section>
+
+  <section id="sd-work" hidden aria-live="polite">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem">Travail en cours…</h2>
+    <div class="sd-barw"><div id="sd-bar"></div></div>
+    <p id="sd-prog-l" class="note">Démarrage</p>
+    <p class="disclaimer">Pour un gros dossier, cela peut prendre quelques minutes. Ne fermez pas la page.</p>
+  </section>
+
+  <section id="sd-preview" hidden>
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.25rem">Voici à quoi ressemblera le rangement</h2>
+    <p id="sd-sum"></p>
+    <p class="sd-newname">Le nouveau dossier : <b id="sd-newname"></b></p>
+    <div class="sd-opts">
+      <b class="sd-opts-h">Comment trier</b>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-keep"> <span><b>Conserver les noms de dossiers</b> – un dossier comme « Voyage à Eilat » reste entier à l'intérieur de son année (les noms génériques comme DCIM ou « Téléchargements » ne sont pas conservés)</span></label>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-ev"> <span><b>Événements</b> – une journée avec beaucoup de photos reçoit son propre dossier et, si c'est une fête, le nom de la fête</span></label>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-sim"> <span><b>Photos similaires</b> – les rafales et les photos retouchées vont dans « Similaires – à vérifier » <small id="sd-o-sim-note"></small></span></label>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-ren"> <span><b>Date au début du nom</b> – « 2023-05-12 – IMG_1234.jpg », pour que les fichiers se rangent dans l'ordre. Le nom d'origine reste à la fin</span></label>
+      <details class="sd-rules-box"><summary><b>Mes règles</b> – un mot du nom de fichier ← un dossier</summary>
+        <p class="disclaimer">Une ligne par règle. Par exemple :<br><code>charges = Maison/Charges</code><br><code>voiture, contrôle technique, assurance auto = Voiture</code><br>Les règles passent avant tout le reste et restent enregistrées dans ce navigateur pour la prochaine fois.</p>
+        <textarea id="sd-rules" rows="4" aria-label="Mes règles" placeholder="charges = Maison/Charges"></textarea>
+        <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="sd-rules-apply">Appliquer les règles</button> <span class="note" id="sd-rules-n"></span></div>
+      </details>
+    </div>
+    <div id="sd-events" class="sd-events" hidden>
+      <b>Événements trouvés</b> <span class="note">– vous pouvez donner un nom à chacun. Le dossier s'appellera ainsi.</span>
+      <ul id="sd-ev-list"></ul>
+    </div>
+    <p class="disclaimer">Ouvrez un dossier pour voir son contenu. Vous pouvez déplacer un dossier entier dans un autre, ou choisir « Ne pas copier ». Dans « À trier », « Doublons » et « Similaires », vous pouvez décider fichier par fichier.</p>
+    <div id="sd-tree"></div>
+    <details class="sd-big"><summary><b>Ce qui prend le plus de place</b> <span class="note" id="sd-big-sum"></span></summary><ol id="sd-big-list" class="sd-files"></ol></details>
+    <div class="share-row">
+      <button class="btn btn-gold" type="button" id="sd-to-folder" hidden>📂 Copier dans un nouveau dossier sur l'ordinateur</button>
+      <button class="btn btn-gold" type="button" id="sd-to-zip">⬇ Télécharger le tout rangé en ZIP</button>
+      <button class="btn btn-line" type="button" id="sd-to-add" hidden>➕ Ajouter à un dossier trié que j'ai déjà</button>
+      <button class="btn btn-line btn-sm" type="button" id="sd-back">Choisir autre chose</button>
+    </div>
+    <p class="disclaimer">Avec « Copier dans un dossier », vous choisissez où créer le nouveau dossier, par exemple « Documents » ou le Bureau. Il faut assez d'espace libre, car il s'agit d'une copie. Avec « Ajouter à un dossier trié », choisissez un dossier « … – trié » d'une fois précédente : les fichiers qui s'y trouvent déjà ne sont pas recopiés.</p>
+  </section>
+
+  <section id="sd-done" hidden>
+    <div class="sd-donebox">
+      <h2 id="sd-done-h">Tout est rangé</h2>
+      <p id="sd-done-p"></p>
+      <div id="sd-zips"></div>
+    </div>
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem;margin-top:1.2rem">Le rapport : combien de fichiers dans chaque dossier</h2>
+    <div id="sd-rep"></div>
+    <p class="note">Il est maintenant conseillé de parcourir « À trier – à vous de décider » et « Doublons – à vérifier ». Quand tout vous paraît bon, c'est vous qui décidez du sort de l'ancien dossier.</p>
+    <div class="share-row">
+      <button class="btn btn-line btn-sm" type="button" id="sd-rep-dl">⬇ Enregistrer le rapport complet</button>
+      <button class="btn btn-line btn-sm" type="button" id="sd-again">Trier un autre dossier</button>
+    </div>
+  </section>
+
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem;margin-top:1.6rem">Comment l'outil décide</h2>
+  <ul class="sd-how">
+    <li><b>Documents personnels</b> et<b>reçus et factures</b>: d'après les mots du nom du fichier ou du dossier, en hébreu (תעודה, דרכון, קבלה, חשבונית, תלוש…).</li>
+    <li><b>Cours et Torah</b>: enregistrements, documents et vidéos dont le nom contient des mots comme שיעור (cours), הלכה (halakha), גמרא (guemara), דרשה (discours). Quand le nom mentionne en hébreu une paracha (« פרשת נח ») ou un traité (« מסכת ברכות »), chacun reçoit son propre dossier, dans l'ordre.</li>
+    <li><b>Photos et vidéos</b> Par année et par mois : d'après la date que l'appareil photo a inscrite dans le fichier (y compris sur iPhone et pour les vidéos), d'après le nom du fichier, ou d'après la date de modification.</li>
+    <li><b>Événements</b>: une journée avec beaucoup de photos reçoit son propre dossier. S'il s'agit d'une fête, il porte le nom de la fête.</li>
+    <li><b>Doublons</b>: uniquement un fichier strictement identique (même taille et même « empreinte » du contenu). Un exemplaire prend sa place, les autres sont mis de côté pour vérification.</li>
+    <li><b>Similaires</b>: des photos qui se ressemblent presque. La plus grande reste à sa place, les autres sont mises de côté pour vérification.</li>
+    <li><b>Sur le téléphone</b>: après avoir ajouté « הכלים » (Les outils) à l'écran d'accueil, vous pouvez sélectionner des photos dans la galerie, appuyer sur « Partager » et choisir « הכלים ».</li>
+    <li><b>À trier – à vous de décider</b>: les fichiers sans extension, les types inconnus et les fichiers système temporaires. L'outil ne devine pas à votre place.</li>
+  </ul>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Trier ses fichiers gratuitement : range tous les fichiers dans des dossiers, sans rien effacer et sans rien envoyer nulle part :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Trier tous les fichiers de l'ordinateur sans rien effacer</h2>
+  <p>Un dossier Téléchargements avec des milliers de fichiers, dix ans de photos sans aucun ordre. Choisissez le dossier en désordre et l'outil en range une copie : documents, photos par année et par mois, vidéos, enregistrements, reçus et factures.</p>
+  <h3>Rien n'est effacé</h3>
+  <p>L'outil se contente de lire le dossier et de le copier dans un nouveau dossier ou dans un fichier ZIP. L'original reste exactement tel qu'il est et les fichiers ne sont envoyés nulle part.</p>
+  <h3>Intelligent, mais sans deviner</h3>
+  <p>Les photos sont classées selon la date inscrite par l'appareil. Une journée avec beaucoup de photos reçoit son propre dossier et, si c'est une fête, le nom de la fête. Les doublons identiques et les photos similaires sont mis à vérifier, et les fichiers peu clairs restent dans « À trier », pour que ce soit vous qui décidiez. Vous pouvez aussi ajouter vos propres règles.</p>
+  <p>Vous voyez le résultat à l'avance, vous déplacez ce que vous voulez et, à la fin, vous recevez un rapport indiquant quel fichier est allé où. Voir aussi : <a class="gold" href="/kelim/machshev/gibui/">Check-list de sauvegarde du téléphone (en hébreu)</a>.</p>
+  <h3>Comment ça marche</h3>
+  <p>Choisissez un dossier sur l'ordinateur ou le téléphone, ou bien des fichiers. L'outil les lit et propose un classement : documents, photos par année et par mois, vidéos, enregistrements, reçus et factures. Vous pouvez conserver les noms des dossiers existants, regrouper par événements, repérer les photos similaires et ajouter la date au début du nom.</p>
+  <h3>Ce qui prend de la place</h3>
+  <p>La rubrique « Ce qui prend le plus de place » montre les gros fichiers, pour que vous décidiez vous-même quoi effacer. L'outil, lui, n'efface rien.</p>
+  <h3>Pourquoi c'est gratuit</h3>
+  <p>Les outils de Gilad Rahamim sont construits comme un acte de 'hessed : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Pour aider, envoyez la page à un ami à qui elle peut servir. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/">demander un nouvel outil (en hébreu)</a>.</p>
+  <h3>À quelle fréquence trier</h3>
+  <p>Une fois par mois suffit pour le dossier Téléchargements.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment classer des photos par date ?</summary><p>Choisissez le dossier : l'outil range une copie des photos par année et par mois, selon la date que l'appareil a inscrite dans le fichier.</p></details>
+  <details><summary>L'outil efface-t-il des fichiers ?</summary><p>Non. Il copie seulement dans un nouveau dossier, et l'original reste tel quel.</p></details>
+  <details><summary>Comment trouver les fichiers en double ?</summary><p>L'outil repère les fichiers strictement identiques et les place dans le dossier « Doublons – à vérifier ».</p></details>
+  <details><summary>Est-ce que cela fonctionne aussi sur téléphone ?</summary><p>Oui. Sur téléphone, vous choisissez des fichiers et le résultat sort sous la forme d'un fichier ZIP rangé.</p></details>
+  <details><summary>Le trieur de dossiers efface-t-il quelque chose de l'ordinateur ?</summary><p>Non. Il ne fait que lire le dossier et le copier dans un nouveau dossier ou un ZIP. L'original reste tel quel.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout ici est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
