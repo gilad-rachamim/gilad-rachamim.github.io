@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_vram_fr",
+ "title": "Calculateur VRAM LLM : quelle mémoire pour votre modèle d'IA",
+ "description": "Calculateur VRAM LLM : choisissez un modèle (Llama, Qwen, Mistral), la précision et la longueur de contexte, et voyez combien de Go de VRAM il faut. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-modes{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .8rem}.tn-modes label{position:relative;flex:1;min-width:8rem;border:1px solid var(--line);border-radius:12px;padding:.55rem .6rem;text-align:center;cursor:pointer;color:var(--body)}.tn-modes input{position:absolute;opacity:0;width:1px;height:1px;inset:0}.tn-modes label:has(input:checked){border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.tn-big{margin-top:1rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.tn-big b{display:block;font-family:var(--serif);font-size:2.6rem;color:var(--cream);line-height:1.1;direction:ltr}.tn-big span{color:var(--body);font-size:.95rem}.tn-bars{list-style:none;display:grid;gap:.45rem;margin-top:.9rem}.tn-bars li{display:grid;grid-template-columns:1fr auto;gap:.3rem .6rem;color:var(--parchment);font-size:.95rem}.tn-bars b{color:var(--gold);direction:ltr}.tn-bars i{grid-column:1/-1;display:block;height:.45rem;border-radius:99px;background:var(--cta,var(--gold))}.tn-fit{list-style:none;display:grid;gap:.4rem;margin-top:.5rem}.tn-fit li{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.55rem .8rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.tn-fit span{color:var(--muted);font-size:.9rem}.tn-h{margin-top:1.1rem;color:var(--cream);font-size:1.05rem}.tn-ltr{direction:ltr;text-align:left}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien de VRAM faut-il pour un modèle 7B ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En FP16, environ 14 Go pour les poids seuls, plus de la mémoire pour le contexte. En 4 bits, environ le quart. Le calculateur donne le chiffre selon vos choix.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que le KV cache ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est la mémoire que le modèle garde sur le contexte pendant qu'il écrit. Elle grandit avec la longueur du contexte et le nombre de requêtes en parallèle.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de mémoire faut-il pour un entraînement LoRA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bien moins que pour un entraînement complet, car on n'entraîne qu'une petite partie des poids. Choisissez « Entraînement LoRA » et regardez le calcul.\"}}, {\"@type\": \"Question\", \"name\": \"Le chiffre est-il exact ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est une estimation. En pratique, il varie selon la bibliothèque (vLLM, llama.cpp, Transformers) et les réglages.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de VRAM faut-il pour un modèle 70B ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Environ 140 Go en FP16 et 40 Go en 4 bits, pour les poids seuls. Même en 4 bits, c'est plus qu'une carte grand public : on utilise deux cartes ou une carte serveur.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il quand le modèle ne tient pas en mémoire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Soit l'erreur CUDA out of memory apparaît, soit le logiciel déplace une partie des couches dans la mémoire de l'ordinateur. Le modèle fonctionne alors, mais bien plus lentement.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de mémoire faut-il pour QLoRA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bien moins que pour un entraînement complet, car le modèle est chargé en 4 bits et l'on n'entraîne que de petites couches ajoutées. Dans le calculateur, choisissez l'entraînement LoRA avec une précision de 4 bits : l'estimation est proche.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data.js\" defer></script><script src=\"/assets/tichnut-vram.js\" defer></script>",
+ "og_title": "Calculateur VRAM LLM : combien de VRAM pour faire tourner le modèle ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Programmation (en hébreu)",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Calculateur VRAM LLM",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calculateur VRAM LLM : combien de mémoire faut-il pour un modèle d'IA ?</h1>
+  <p class="sub">Combien de mémoire de carte graphique faut-il pour faire tourner ou entraîner un modèle de langage, et quelle carte NVIDIA suffit ? Faites vos choix : le résultat se met à jour tout de suite.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="vr-form" novalidate>
+    <div class="field"><label for="vr-model">Le modèle</label><select id="vr-model"></select></div>
+    <div id="vr-custom" hidden>
+      <div class="tn-row">
+        <div class="field"><label for="vr-P">Paramètres (en milliards)</label><input id="vr-P" type="number" min="0.1" step="0.1" class="tn-ltr"></div>
+        <div class="field"><label for="vr-L">Nombre de couches</label><input id="vr-L" type="number" min="1" class="tn-ltr"></div>
+      </div>
+      <div class="tn-row">
+        <div class="field"><label for="vr-kvh">KV heads</label><input id="vr-kvh" type="number" min="1" class="tn-ltr"></div>
+        <div class="field"><label for="vr-hd">head dim</label><input id="vr-hd" type="number" min="1" class="tn-ltr"></div>
+      </div>
+      <div class="field"><label for="vr-hid">hidden size</label><input id="vr-hid" type="number" min="1" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label>Que voulez-vous faire avec le modèle ?</label>
+      <div class="tn-modes">
+        <label><input type="radio" name="vr-mode" value="inf">Inférence</label>
+        <label><input type="radio" name="vr-mode" value="lora">Entraînement LoRA</label>
+        <label><input type="radio" name="vr-mode" value="full">Entraînement complet</label>
+      </div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="vr-prec">Précision des poids</label><select id="vr-prec"><option value="4">FP32</option><option value="2">FP16 / BF16</option><option value="1">FP8 / INT8</option><option value="0.5">4 bits (Q4, GPTQ, AWQ)</option></select></div>
+      <div class="field"><label for="vr-kv">Précision du KV cache</label><select id="vr-kv"><option value="2">FP16</option><option value="1">FP8</option></select></div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="vr-ctx">Longueur du contexte (tokens)</label><input id="vr-ctx" type="number" min="1" step="1024" class="tn-ltr"></div>
+      <div class="field"><label for="vr-batch">Requêtes en parallèle</label><input id="vr-batch" type="number" min="1" class="tn-ltr"></div>
+    </div>
+  </form>
+  <div class="tn-big"><b id="vr-total">0 GB</b><span id="vr-what"></span></div>
+  <ul class="tn-bars" id="vr-bars"></ul>
+  <p class="tn-h" id="vr-fit-h"></p>
+  <ul class="tn-fit" id="vr-fit"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="vr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer le résultat</a>
+    <button class="btn btn-line btn-sm" type="button" id="vr-reset">Revenir à l'exemple</button>
+  </div>
+  <p class="disclaimer">Il s'agit d'une estimation, pas d'une mesure. En pratique, le chiffre varie selon la bibliothèque (vLLM, llama.cpp, Transformers), Flash Attention et les réglages d'entraînement. Gardez une marge de 10 % à 20 %. Pour l'entraînement complet, le calcul suppose la précision mixte avec Adam.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculateur VRAM : combien de mémoire graphique pour faire tourner un modèle d'IA, et quelle carte suffit. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Combien de VRAM faut-il pour faire tourner un modèle de langage ?</h2>
+  <p>Choisissez un modèle (Llama, Qwen, Mistral, etc.) ou saisissez sa taille, puis la précision (FP16, 8 bits ou 4 bits), la longueur du contexte et le nombre de requêtes en parallèle. Le calculateur indique combien de Go de mémoire graphique il faut et quelle carte NVIDIA convient.</p>
+  <h3>Inférence, LoRA ou entraînement complet</h3>
+  <p>En inférence, on compte les poids et le KV cache. À l'entraînement s'ajoutent les gradients et l'état de l'optimiseur. L'entraînement complet est calculé en précision mixte avec Adam.</p>
+  <p>C'est une estimation, pas une mesure : gardez une marge de 10 % à 20 %. Une fois la mémoire connue, voyez aussi : <a class="gold" href="/kelim/tichnut/gpu/">la comparaison des cartes NVIDIA (en hébreu)</a>, <a class="gold" href="/kelim/tichnut/mehirut/">le nombre de tokens par seconde (en hébreu)</a> et <a class="gold" href="/kelim/tichnut/hagdarot/">les réglages prêts à l'emploi (en hébreu)</a>.</p>
+  <h3>Le calcul rapide, de tête</h3>
+  <p>Pour chaque milliard de paramètres : environ 2 Go en FP16, environ 1 Go en 8 bits et environ 0,5 Go en 4 bits. Un modèle de 7 milliards en 4 bits demande environ 4 Go pour les poids, plus de la mémoire pour le contexte. Le calculateur ajoute le KV cache selon la longueur du contexte et le nombre de requêtes.</p>
+  <h3>Pourquoi le contexte occupe de la mémoire</h3>
+  <p>Pour chaque token de la conversation, le modèle garde des clés et des valeurs pour chaque couche. Avec un long contexte, ou quand plusieurs personnes interrogent le modèle en même temps, le KV cache peut occuper plus de place que les poids eux-mêmes. Un KV cache en FP8 économise la moitié.</p>
+  <h3>Inférence ou entraînement</h3>
+  <p>En inférence, il faut de la place pour les poids et pour le contexte. L'entraînement LoRA en ajoute un peu ; l'entraînement complet en demande beaucoup plus : gradients et état de l'optimiseur. Le calculateur indique aussi quelle carte NVIDIA suffit. Gardez une marge de 10 % à 20 %.</p>
+  <h3>Gratuit et sans inscription</h3>
+  <p>Pas d'abonnement, pas de version premium, pas de publicité. L'outil est un acte de bienveillance, ouvert à tous, et il fonctionne dans votre navigateur. La meilleure façon d'aider est d'envoyer le lien à quelqu'un à qui il peut faire gagner du temps, ou de <a class="gold" href="/kelim/bakasha/">nous dire ce qui manque (en hébreu)</a>.</p>
+<h3>Exemples : l'espace occupé par les poids seuls</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><strong>Un modèle de 8 milliards de paramètres</strong> (par exemple Llama 3.1 8B) : environ 16 Go en FP16, 8 Go en 8 bits et 4,5 Go en 4 bits. En 4 bits, il tient sans problème dans une carte de 12 Go comme la RTX 3060.</li>
+    <li><strong>Un modèle de 32 milliards</strong> (par exemple Qwen2.5 32B) : environ 64 Go en FP16 et 18 Go en 4 bits. En 4 bits, il tient dans une carte de 24 Go, avec de la place pour un contexte moyen.</li>
+    <li><strong>Un modèle de 70 milliards</strong> : environ 140 Go en FP16 et 40 Go en 4 bits. Même en 4 bits, c'est plus qu'une carte grand public : il faut deux cartes de 24 Go ou une carte serveur.</li>
+  </ul>
+  <h3>Combien de mémoire le contexte occupe, en chiffres</h3>
+  <p>La formule du KV cache : 2 (clés et valeurs) × nombre de couches × nombre de têtes KV × taille d'une tête × octets par valeur × nombre de tokens. Llama 3.1 8B compte 32 couches, 8 têtes KV et des têtes de taille 128. En FP16, cela fait 128 Ko par token. Un contexte de 8 000 tokens occupe environ 1 Go, et un contexte complet de 128 000 tokens environ 16 Go, soit plus que les poids du modèle en 8 bits.</p>
+  <h3>Pourquoi l'entraînement complet demande tant de mémoire</h3>
+  <p>Pour un entraînement complet avec Adam en précision mixte, on compte couramment 16 octets par paramètre : poids en 16 bits, gradients, copie maîtresse en 32 bits et deux états de l'optimiseur. Un modèle de 7 milliards demande ainsi environ 112 Go, avant même les activations. C'est pourquoi la plupart de ceux qui entraînent chez eux utilisent LoRA ou QLoRA, où le modèle est chargé en 4 bits et où l'on n'entraîne que de petites couches ajoutées.</p>
+  <h3>Erreurs fréquentes dans le calcul</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>Ne compter que les poids et oublier le contexte. Un modèle qui se charge bien peut planter au milieu d'une longue conversation.</li>
+    <li>Oublier que l'affichage lui-même occupe une partie de la mémoire quand la carte est aussi branchée à l'écran.</li>
+    <li>Croire que deux cartes de 12 Go valent exactement une carte de 24 Go. Le modèle est réparti entre elles, mais il y a un surcoût et tous les logiciels ne le gèrent pas de la même façon.</li>
+  </ul>
+  <p>Le calculateur est gratuit, sans inscription et sans publicité. Si la mémoire manque malgré tout, collez le message d'erreur dans l'<a class="gold" href="/kelim/tichnut/shgiot/">explicateur d'erreurs (en hébreu)</a> et vous saurez quoi vérifier.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Combien de VRAM faut-il pour un modèle 7B ?</summary><p>En FP16, environ 14 Go pour les poids seuls, plus de la mémoire pour le contexte. En 4 bits, environ le quart. Le calculateur donne le chiffre selon vos choix.</p></details>
+  <details><summary>Qu'est-ce que le KV cache ?</summary><p>C'est la mémoire que le modèle garde sur le contexte pendant qu'il écrit. Elle grandit avec la longueur du contexte et le nombre de requêtes en parallèle.</p></details>
+  <details><summary>Combien de mémoire faut-il pour un entraînement LoRA ?</summary><p>Bien moins que pour un entraînement complet, car on n'entraîne qu'une petite partie des poids. Choisissez « Entraînement LoRA » et regardez le calcul.</p></details>
+  <details><summary>Le chiffre est-il exact ?</summary><p>C'est une estimation. En pratique, il varie selon la bibliothèque (vLLM, llama.cpp, Transformers) et les réglages.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Combien de VRAM faut-il pour un modèle 70B ?</summary><p>Environ 140 Go en FP16 et 40 Go en 4 bits, pour les poids seuls. Même en 4 bits, c'est plus qu'une carte grand public : on utilise deux cartes ou une carte serveur.</p></details>
+  <details><summary>Que se passe-t-il quand le modèle ne tient pas en mémoire ?</summary><p>Soit l'erreur CUDA out of memory apparaît, soit le logiciel déplace une partie des couches dans la mémoire de l'ordinateur. Le modèle fonctionne alors, mais bien plus lentement.</p></details>
+  <details><summary>Combien de mémoire faut-il pour QLoRA ?</summary><p>Bien moins que pour un entraînement complet, car le modèle est chargé en 4 bits et l'on n'entraîne que de petites couches ajoutées. Dans le calculateur, choisissez l'entraînement LoRA avec une précision de 4 bits : l'estimation est proche.</p></details>
+</section>
+<!--/seo-txt-->
