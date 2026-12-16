@@ -1,0 +1,4 @@
+{"duration": 5.08, "engine": "runpod ivrit-ai/whisper-large-v3-turbo-ct2"}
+{"start": 0.0, "end": 0.88, "text": "פרשת שמות לילדים,", "words": [{"word": " פרשת", "start": 0.0, "end": 0.42, "probability": 0.997}, {"word": " שמות", "start": 0.42, "end": 0.8, "probability": 1.0}, {"word": " לילדים,", "start": 0.8, "end": 1.25, "probability": 1.0}]}
+{"start": 1.62, "end": 3.12, "text": "סיפור בהמשכים", "words": [{"word": " סיפור", "start": 1.62, "end": 2.38, "probability": 1.0}, {"word": " בהמשכים", "start": 2.38, "end": 3.12, "probability": 1.0}]}
+{"start": 3.82, "end": 5.08, "text": "מי ירד אל המים?", "words": [{"word": " מי", "start": 3.61, "end": 4.06, "probability": 0.616}, {"word": " ירד", "start": 4.06, "end": 4.42, "probability": 1.0}, {"word": " אל", "start": 4.42, "end": 4.6, "probability": 1.0}, {"word": " המים?", "start": 4.6, "end": 5.08, "probability": 1.0}]}

@@ -145,6 +145,15 @@
       case 'basket': return basket(c, o);
       case 'chair': return chair(c, o);
       case 'chanukiah': return chanukiah(c, o);
+      case 'gedi': return A.gedi(c, o);
+      case 'tzon': return A.tzon(c, o);
+      case 'mateh': return A.mateh(c, o);
+      case 'sneh': return A.sneh(c, o);
+      case 'beer': return A.beer(c, o);
+      case 'choshen': return A.breastplate(c, o);
+      case 'arisa': return A.arisa(c, o);
+      case 'kubiyot': return A.kubiyot(c, o);
+      case 'lapid': return A.lapid(c, x, y, it.s || 1, t, it.ph || 0);
       case 'q': return bigq(c, o, t);
       case 'camel': return A.camel(c, x, y, it.s || 1, t, it.ph || 0);
       case 'wagon': return A.wagon(c, x, y, it.s || 1, t);
@@ -167,9 +176,9 @@
       fn({ l: lx - W / 2 / z - 20, r: lx + W / 2 / z + 20, t: -fy / z - 20, b: (H - fy) / z + 20 });
       c.restore();
     };
-    layer(0.4, 0.5, v => bg.back(c, v, t));
-    layer(1, 1, v => { bg.mid(c, v, t); (sh.a || []).forEach(it => item(c, it, t, k, mouth, vx)); });
-    layer(1.25, 1.15, v => bg.front(c, v, t));
+    if (!sh.nobg) layer(0.4, 0.5, v => bg.back(c, v, t));
+    layer(1, 1, v => { if (!sh.nobg) bg.mid(c, v, t); (sh.a || []).forEach(it => item(c, it, t, k, mouth, vx)); });
+    if (!sh.nobg) layer(1.25, 1.15, v => bg.front(c, v, t));
     if (sh.dream) { const g = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.85); g.addColorStop(0, 'rgba(255,235,180,0)'); g.addColorStop(1, 'rgba(255,225,150,.75)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
   }
 
@@ -212,20 +221,45 @@
   }
   function band(c, W, y, h, a) { const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(75,20,140,0)'); g.addColorStop(0.2, `rgba(75,20,140,${a})`); g.addColorStop(0.8, `rgba(200,30,120,${a})`); g.addColorStop(1, 'rgba(200,30,120,0)'); c.fillStyle = g; c.fillRect(0, y, W, h); }
 
+  /* שורה אחת שמתכווצת עד שנכנסת ברוחב (בלי שבירת שורה) */
+  function line1(c, text, x, y, px, maxw, col, stroke) {
+    c.save(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = FONT(px); while (c.measureText(text).width > maxw && px > 30) { px -= 4; c.font = FONT(px); }
+    stroked(c, text, x, y, col, px * 0.2, stroke); c.restore(); return px;
+  }
+  function burst(c, W, H, t, cx0, cy0, col) {
+    c.save(); c.translate(cx0, cy0); c.rotate(t * 0.1); c.fillStyle = col;
+    for (let i = 0; i < 16; i++) { const a = i * TAU / 16; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 2400, Math.sin(a) * 2400); c.lineTo(Math.cos(a + TAU / 32) * 2400, Math.sin(a + TAU / 32) * 2400); c.closePath(); c.fill(); }
+    c.restore();
+  }
   function openCard(c, W, H, t) {
     const o = D.open, V = D.vertical;
-    scene(c, W, H, o.shot, t / o.t1, t, 0);
-    const y = V ? 1520 : 900;
-    band(c, W, y - (V ? 330 : 220), V ? 660 : 440, 0.9);
-    const pop = 1 + 0.12 * (1 - ease(clamp(t / 0.35, 0, 1)));
-    c.save(); c.translate(W / 2, y); c.scale(pop, pop);
-    block(c, o.q, 0, 0, V ? 150 : 140, W * 0.94, '#ffe600'); c.restore();
-    if (o.tag) block(c, o.tag, V ? W / 2 : W - 440, V ? 250 : 130, V ? 120 : 96, V ? W * 0.9 : 800, '#ffffff', '#d6246e');
+    const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#ffd400'); g.addColorStop(0.5, '#ff8a1f'); g.addColorStop(1, '#ff2e74'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    burst(c, W, H, t, W / 2, H * 0.62, 'rgba(255,255,255,.17)');
+    const r = A.rnd(9); for (let i = 0; i < 40; i++) { c.save(); c.globalAlpha = 0.35 + 0.35 * Math.sin(t * 3 + i); A.star5(c, r() * W, r() * H, 8 + r() * 16, '#ffffff'); c.restore(); }
+    scene(c, W, H, Object.assign({}, o.shot, { nobg: true, dy: 70 }), t / o.t1, t, 0);
+    const pop = 1 + 0.1 * (1 - ease(clamp(t / 0.35, 0, 1)));
+    if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 120, V ? 130 : 170, W * 0.94, '#ffffff', '#5b1fb0');
+    const qy = V ? 560 : 330;
+    c.save(); c.translate(W / 2, qy); c.scale(pop, pop);
+    block(c, o.q, 0, 0, V ? 150 : 190, W * 0.94, '#ffe600', '#5b1fb0'); c.restore();
   }
   function endCard(c, W, H, t) {
     const o = D.end, V = D.vertical, u = t - o.t0;
     const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#5b1fb0'); g.addColorStop(0.55, '#d6246e'); g.addColorStop(1, '#ff8a1f'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     const r = A.rnd(4); for (let i = 0; i < 70; i++) { c.save(); c.globalAlpha = 0.25 + 0.2 * Math.sin(t * 2 + i); A.star5(c, r() * W, r() * H, 8 + r() * 18, '#fff3a8'); c.restore(); }
+    if (o.more) {  /* כרטיס סיום מלא: עוד סיפור לשבת + שאלה לשולחן + תזמורת מחר + שורה להורים + כתובת, הכול על המסך */
+      const Y = V ? [330, 560, 700, 980, 1180, 1340, 1560] : [120, 250, 360, 540, 660, 800, 940];
+      line1(c, o.more, W / 2, Y[0], V ? 130 : 120, W * 0.92, '#ffe600', '#241047');
+      if (o.table) { line1(c, 'שאלה לשולחן השבת:', W / 2, Y[1], V ? 70 : 56, W * 0.92, '#ffffff', '#241047'); block(c, o.table, W / 2, Y[2] + (V ? 60 : 0), V ? 96 : 84, W * 0.9, '#ffffff', '#241047'); }
+      line1(c, o.q, W / 2, Y[3], V ? 90 : 80, W * 0.92, '#ffffff', '#241047');
+      if (u >= (o.sub_at || 0)) line1(c, o.sub, W / 2, Y[4], V ? 120 : 96, W * 0.92, '#ffe600', '#241047');
+      line1(c, o.parents, W / 2, Y[5], V ? 64 : 58, W * 0.92, '#ffffff', '#241047');
+      const url = o.url || 'hakelim.com', ph = V ? 110 : 100; c.font = FONT(58, 800); const pw = Math.max(660, c.measureText(url).width + 120);
+      c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(W / 2 - pw / 2, Y[6] - ph / 2 + (V ? 0 : 0), pw, ph, ph / 2); c.fill();
+      c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(58, 800); c.fillStyle = '#3a1768'; c.fillText(url, W / 2, Y[6] + 4); c.restore();
+      return;
+    }
     if (o.more_at != null && u >= o.more_at) {
       block(c, 'עוד סיפור לשבת', W / 2, V ? 600 : 260, V ? 150 : 160, W * 0.92, '#ffe600');
       block(c, 'להורים: המקורות ועוד סיפורים באתר', W / 2, V ? 1000 : 560, V ? 90 : 100, W * 0.92, '#ffffff');
@@ -255,7 +289,10 @@
   function paint(c, W, H, key, t, mouth) {
     if (key === 'open') openCard(c, W, H, t);
     else if (key === 'end') endCard(c, W, H, t);
-    else { const s = D.shots[key]; scene(c, W, H, s, (t - s.t0) / (s.t1 - s.t0), t, mouth); }
+    else {
+      const s = D.shots[key]; scene(c, W, H, s, (t - s.t0) / (s.t1 - s.t0), t, mouth);
+      if (s.banner) { const V = D.vertical; band(c, W, V ? 90 : 60, V ? 300 : 190, 0.88); block(c, s.banner, W / 2, V ? 240 : 150, V ? 100 : 84, W * 0.9, '#ffffff', '#d6246e'); }
+    }
   }
 
   window.draw = n => {
@@ -270,15 +307,23 @@
       cx.save(); cx.globalAlpha = 1 - ease((t - t0) / 0.3); cx.drawImage(off, 0, 0); cx.restore();
     }
     sparkle(cx, W, H, t);
-    if (key !== 'open' && key !== 'end' && t - D.open.t1 >= 0.3) caption(cx, W, H, t);
+    if (key === 'open' ? true : (key !== 'end' && t - D.open.t1 >= 0.3)) caption(cx, W, H, t);
     if (D.mark && key !== 'end') mark(cx, W);
+  };
+  /* שוליים בטוחים: רוחב הכתובית הרחבה ביותר ביחס לרוחב המסך (אחרי הקטנת הגופן) */
+  window.capFits = () => {
+    const W = cv.width, c = cx; let worst = 0;
+    c.save(); c.direction = 'rtl';
+    D.caps.forEach(cap => { let px = D.vertical ? 98 : 100; const meas = () => { c.font = FONT(px); return cap.words.reduce((a, w) => a + c.measureText(w.w).width, 0) + px * 0.3 * (cap.words.length - 1); };
+      let m = meas(); while (m > W * 0.9 && px > 40) { px -= 4; m = meas(); } worst = Math.max(worst, (m + 28) / W); });
+    c.restore(); return worst;
   };
   window.jpg = n => { window.draw(n); return cv.toDataURL('image/jpeg', 0.92).slice(23); };
 
-  window.sheet = (frames, cols, tw) => {
+  window.sheet = (frames, cols, tw, labels) => {
     const th = Math.round(tw * cv.height / cv.width), s = document.createElement('canvas'); s.width = cols * tw; s.height = Math.ceil(frames.length / cols) * th;
     const c = s.getContext('2d');
-    frames.forEach((n, i) => { window.draw(n); const x = (i % cols) * tw, y = Math.floor(i / cols) * th; c.drawImage(cv, x, y, tw, th); c.fillStyle = '#000'; c.fillRect(x, y, 44, 22); c.fillStyle = '#fff'; c.font = '16px sans-serif'; c.fillText(String(i), x + 6, y + 17); c.strokeStyle = '#000'; c.strokeRect(x, y, tw, th); });
+    frames.forEach((n, i) => { window.draw(n); const x = (i % cols) * tw, y = Math.floor(i / cols) * th; c.drawImage(cv, x, y, tw, th); c.fillStyle = '#000'; c.fillRect(x, y, 64, 34); c.fillStyle = '#fff'; c.font = '26px sans-serif'; c.fillText(String(labels ? labels[i] : i), x + 8, y + 26); c.strokeStyle = '#000'; c.strokeRect(x, y, tw, th); });
     return s.toDataURL('image/jpeg', 0.8).slice(23);
   };
 
