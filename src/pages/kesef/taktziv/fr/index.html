@@ -23,14 +23,14 @@
 
 <div class="tool" id="taktziv">
   <section class="box" aria-labelledby="in-h">
-    <h2 id="in-h">Ce qui rentre chaque mois <small id="t-in-sum">₪0</small></h2>
+    <h2 id="in-h">Ce qui rentre chaque mois <small id="t-in-sum">0 ₪</small></h2>
     <p class="note">Salaires, allocations, loyers perçus. Après impôts, ce qui arrive sur le compte.</p>
     <div class="lrows" id="t-in"></div>
     <button class="add" type="button" data-add="in">+ Ajouter un revenu</button>
   </section>
 
   <section class="box" aria-labelledby="fix-h">
-    <h2 id="fix-h">Ce qui sort chaque mois en dépenses fixes <small id="t-fix-sum">₪0</small></h2>
+    <h2 id="fix-h">Ce qui sort chaque mois en dépenses fixes <small id="t-fix-sum">0 ₪</small></h2>
     <p class="note">Loyer ou prêt immobilier, factures, assurances, crèche, prêts, abonnements. Tout ce qui est prélevé chaque mois.</p>
     <div class="chips" id="t-fix-chips" aria-label="Ajouter vite">
       <button type="button">Loyer / prêt immobilier</button><button type="button">Électricité</button><button type="button">Eau</button><button type="button">Arnona (taxe d'habitation)</button><button type="button">Charges de copropriété</button><button type="button">Gaz</button><button type="button">Téléphone et internet</button><button type="button">Assurances</button><button type="button">Crèche / garderie</button><button type="button">Activités des enfants</button><button type="button">Essence et transports</button><button type="button">Remboursement de prêt</button><button type="button">Épargne fixe</button>
@@ -50,12 +50,12 @@
 
   <section class="sum" aria-live="polite">
     <div class="lbl" id="t-week-lbl">Il nous reste par semaine</div>
-    <div class="big" id="t-week">₪0</div>
+    <div class="big" id="t-week">0 ₪</div>
     <div class="sub2" id="t-week-sub"></div>
     <div class="bar2" id="t-bar" aria-hidden="true"></div>
     <div class="stats">
-      <div><b id="t-left">₪0</b><span>Reste pour le mois</span></div>
-      <div><b id="t-day">₪0</b><span>Par jour</span></div>
+      <div><b id="t-left">0 ₪</b><span>Reste pour le mois</span></div>
+      <div><b id="t-day">0 ₪</b><span>Par jour</span></div>
       <div><b id="t-fixpct">0%</b><span>Du revenu part en dépenses fixes</span></div>
     </div>
   </section>
@@ -117,4 +117,9 @@
   <details><summary>Peut-on ouvrir le budget dans Excel ?</summary><p>Oui. Enregistrez un fichier qui s'ouvre dans Excel ou dans Google Sheets.</p></details>
 </section>
 <!--/seo-txt-->
-{{K:foot:תקציב משפחתי פשוט: הכנסות, הוצאות קבועות, וכמה נשאר לנו לשבוע. כלי חינמי}}
+<div class="tool-foot">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Budget familial simple : revenus, dépenses fixes et ce qu’il reste par semaine. Outil gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a></div>
+  <div data-install-wrap hidden><button class="btn btn-line btn-sm" type="button" data-install>Installer sur le téléphone, comme une application</button>
+    <p class="ios-tip" id="ios-tip" hidden>Sur iPhone : touchez le bouton de partage <b>⬆︎</b> en bas de Safari, puis « Sur l’écran d’accueil ».</p></div>
+  <p class="note" style="margin-top:.8rem"><a class="gold" href="/kesef/fr/">Tous les outils argent</a> · Gratuit · Sans inscription · Vos données restent sur votre téléphone</p>
+</div>
