@@ -1,0 +1,124 @@
+{
+ "week": "vayechi",
+ "n": 4,
+ "title": "מציצים לאוהל",
+ "cold_open": {
+  "dur": 3.0,
+  "q": "לאן נעלם הסוד?",
+  "tag": "פרשת ויחי · פרק 4",
+  "shot": {"at": "", "bg": "ohel", "cam": [-60, 1.25, -60, 1.45], "focus": -60, "a": [
+   {"k": "mita", "x": 0, "s": 0.9, "state": "sit", "emotion": "wow", "pose": "raise"}
+  ]}
+ },
+ "intro": true,
+ "table_question": "לאן נעלם הסוד, ולמה?",
+ "recap": "אתמול קרא יעקב אבינו לבניו, ושנים עשר בנים נכנסו ועמדו סביב המיטה.",
+ "driving_question": {"text": "לאן נעלם הסוד?", "asked_at": "לאן נעלם", "answer_episode": 5, "asked_in": "cold_open"},
+ "riddle_kids": "איזו חיה קלה ומהירה קיבל נפתלי בברכה שלו? רמז: היא מדלגת בשדה ויש לה קרניים.",
+ "wink_adults": "למבוגרים: ראובן, שמעון ולוי שמעו מאביהם דברי תוכחה, ובכל זאת כתוב \"ויברך אותם\". רש\"י (בראשית מ\"ט, כ\"ח) לומד מכאן שכולם נכללו בברכה.",
+ "hidden": {"k": "cat", "hint": "חפשו את החתול בכל פרק"},
+ "cliffhanger": {"type": "closeup", "from": "לאן נעלם", "teaser_line": "מחר: לאן נעלם הסוד?"},
+ "next": {"q": "מחר: לאן נעלם הסוד?", "sub": "פרק 5: הלחש"},
+ "wows": ["גור אריה", "ופתאום הסוד"],
+ "thumb": {
+  "title": ["הסוד", "שנעלם"],
+  "pill": "פרשת ויחי · פרק 4",
+  "free": 1,
+  "shot": {"at": "", "bg": "ohel", "cam": [0, 1.2, 0, 1.2], "focus": 0, "a": [
+   {"k": "mita", "x": 0, "s": 0.9, "state": "sit", "emotion": "wow", "pose": "raise"},
+   {"k": "q", "x": 180, "y": -420}
+  ]}
+ },
+ "shots": [
+  {"at": "פרק רביעי", "bg": "petach_ohel", "cam": [0, 1.0, 0, 1.12], "focus": 0, "banner": "פרק 4: מציצים לאוהל", "a": [
+   {"k": "ima", "x": -200, "s": 0.9, "pose": "gesture", "emotion": "warm"},
+   {"k": "shira", "x": 80, "emotion": "joy", "look": -0.5},
+   {"k": "yoav", "x": 260, "emotion": "wow", "look": -0.5},
+   {"k": "cat", "x": 620, "y": 0, "s": 0.7}
+  ]},
+  {"at": "עצמו עיניים", "bg": "cheder_yom", "cam": [0, 1.15, 0, 1.3], "focus": 0, "a": [
+   {"k": "ima", "x": -340, "pose": "gesture", "emotion": "warm", "talk": 1},
+   {"k": "shira", "x": 80, "pose": "eyes", "emotion": "joy"},
+   {"k": "yoav", "x": 370, "pose": "eyes", "emotion": "joy"}
+  ]},
+  {"at": "אנחנו עומדים", "bg": "petach_ohel", "cam": [0, 1.15, 0, 1.4], "focus": 0, "a": [
+   {"k": "shira", "x": -140, "emotion": "wow", "pose": "reach", "look": 0.4},
+   {"k": "yoav", "x": 150, "emotion": "wow", "look": -0.4}
+  ]},
+  {"at": "בפנים שוכב", "bg": "ohel", "cam": [0, 1.0, 0, 1.08], "focus": 0, "a": [
+   {"k": "banim12", "emotion": "warm"},
+   {"k": "mita", "x": 0, "y": 50, "s": 0.6, "state": "lie"}
+  ]},
+  {"at": "הוא פונה", "bg": "ohel", "cam": [0, 1.05, 0, 1.18], "focus": 0, "a": [
+   {"k": "mita", "x": 0, "s": 0.8, "state": "sit", "emotion": "warm", "pose": "gesture", "talk": 1, "look": -0.6},
+   {"k": "ach", "x": -600, "emotion": "warm", "look": 0.6},
+   {"k": "ach2", "x": 540, "emotion": "warm", "look": -0.6},
+   {"k": "ach3", "x": 760, "s": 0.95, "emotion": "warm", "look": -0.6}
+  ]},
+  {"at": "גור אריה", "bg": "ohel", "cam": [0, 1.1, 0, 1.22], "focus": 0, "a": [
+   {"k": "yehuda", "x": -270, "pose": "hips", "emotion": "joy", "look": 0.6},
+   {"k": "arye", "x": 260, "y": -200, "s": 1.0, "bubble": 1, "tail": -1}
+  ]},
+  {"at": "נפתלי איילה", "bg": "sade", "cam": [0, 1.1, 0, 1.22], "focus": 0, "a": [
+   {"k": "ach2", "x": -270, "pose": "open", "emotion": "joy", "look": 0.6},
+   {"k": "ayala", "x": 260, "y": -200, "s": 1.0, "bubble": 1, "tail": -1}
+  ]},
+  {"at": "בנימין זאב", "bg": "midbar", "cam": [0, 1.1, 0, 1.22], "focus": 0, "a": [
+   {"k": "ach3", "x": 270, "pose": "hips", "emotion": "joy", "look": -0.6},
+   {"k": "zeev", "x": -260, "y": -200, "s": 1.0, "bubble": 1, "tail": 1}
+  ]},
+  {"at": "זבולון שומע", "bg": "yeor", "cam": [0, 1.05, 0, 1.15], "focus": 0, "a": [
+   {"k": "ach", "x": -290, "pose": "point", "emotion": "joy", "look": 0.6},
+   {"k": "sira", "x": 260, "y": -210, "s": 0.95, "bubble": 1, "tail": -1}
+  ]},
+  {"at": "ואשר שומע", "bg": "shulchan_yom", "cam": [0, 1.05, 0, 1.15], "focus": 0, "a": [
+   {"k": "roeh", "x": 300, "pose": "heart", "emotion": "joy", "look": -0.6},
+   {"k": "lechem", "x": -260, "y": -230, "s": 1.0, "bubble": 1, "tail": 1}
+  ]},
+  {"at": "גם אני", "bg": "chadar_boker", "cam": [0, 1.05, 0, 1.15], "focus": 0, "a": [
+   {"k": "yoav", "x": -250, "pose": "raise", "emotion": "joy", "talk": 1, "s": 1.1},
+   {"k": "shira", "x": 250, "pose": "open", "emotion": "joy", "s": 1.1},
+   {"k": "arye", "x": -600, "y": -300, "s": 0.7, "bubble": 1, "tail": 1},
+   {"k": "ayala", "x": 600, "y": -300, "s": 0.7, "bubble": 1, "tail": -1}
+  ]},
+  {"at": "אמא אמרה", "bg": "kir_yom", "cam": [0, 1.15, 0, 1.3], "focus": -100, "a": [
+   {"k": "ima", "x": -260, "pose": "gesture", "emotion": "warm", "talk": 1},
+   {"k": "shira", "x": 130, "emotion": "warm", "look": -0.6},
+   {"k": "yoav", "x": 380, "emotion": "wow", "look": -0.6},
+   {"k": "cat", "x": -600, "y": 0, "s": 0.7}
+  ]},
+  {"at": "רשי מסביר", "bg": "ohel", "cam": [0, 1.0, 0, 1.08], "focus": 0, "a": [
+   {"k": "banim12", "emotion": "joy"},
+   {"k": "mita", "x": 0, "y": 50, "s": 0.6, "state": "sit", "emotion": "joy", "pose": "open"}
+  ]},
+  {"at": "לכל אח", "bg": "sade", "cam": [0, 1.05, 0, 1.15], "focus": 0, "a": [
+   {"k": "ach", "x": 0, "pose": "open", "emotion": "joy", "s": 1.05},
+   {"k": "arye", "x": -470, "y": -230, "s": 0.85, "bubble": 1, "tail": 1},
+   {"k": "ayala", "x": 470, "y": -230, "s": 0.85, "bubble": 1, "tail": -1}
+  ]},
+  {"at": "ואז רצה", "bg": "ohel", "cam": [-40, 1.15, -40, 1.3], "cam2": [-60, 1.35, -60, 1.45], "focus": -40, "a": [
+   {"k": "mita", "x": 0, "s": 0.95, "state": "sit", "emotion": "joy", "pose": "open", "talk": 1},
+   {"k": "cat", "x": 620, "y": 0, "s": 0.65}
+  ]},
+  {"at": "הבנים התקרבו", "bg": "ohel", "cam": [0, 1.0, 0, 1.12], "focus": 0, "a": [
+   {"k": "banim12", "emotion": "wow", "gap": 560},
+   {"k": "mita", "x": 0, "y": 50, "s": 0.57, "state": "sit", "emotion": "warm"}
+  ]},
+  {"at": "הוא פתח", "bg": "ohel", "cam": [-70, 1.35, -70, 1.5], "focus": -70, "a": [
+   {"k": "mita", "x": 0, "s": 0.9, "state": "sit", "emotion": "joy", "pose": "raise", "talk": 1}
+  ]},
+  {"at": "ופתאום הסוד", "bg": "ohel", "cam": [0, 1.15, 0, 1.3], "focus": 0, "a": [
+   {"k": "mita", "x": 0, "s": 0.8, "state": "sit", "emotion": "wow", "pose": "cheeks"},
+   {"k": "ach", "x": -560, "emotion": "wow", "pose": "cheeks", "look": 0.6},
+   {"k": "ach2", "x": 540, "emotion": "wow", "look": -0.6}
+  ]},
+  {"at": "לאן נעלם", "bg": "kochavim", "cam": [0, 1.15, 0, 1.3], "focus": 0, "a": [
+   {"k": "shira", "x": -240, "emotion": "wow", "pose": "chin", "look": 0.5, "s": 1.1},
+   {"k": "yoav", "x": 190, "emotion": "worry", "pose": "cheeks", "s": 1.1},
+   {"k": "cat", "x": 560, "y": 0, "s": 0.7}
+  ]},
+  {"at": "מחר נשמע", "bg": "ohel", "cam": [-90, 1.55, -95, 1.75], "focus": -95, "a": [
+   {"k": "mita", "x": 0, "s": 0.82, "state": "sit", "emotion": "worry", "pose": "chin", "look": 0.3}
+  ]}
+ ]
+}

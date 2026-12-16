@@ -158,6 +158,8 @@
       case 'q': return bigq(c, o, t);
       case 'camel': return A.camel(c, x, y, it.s || 1, t, it.ph || 0);
       case 'wagon': return A.wagon(c, x, y, it.s || 1, t);
+      case 'mita': case 'shikul': o.mouth = it.talk ? mouth : 0; return A[it.k](c, o);
+      case 'banim12': case 'mapa': case 'dubi': case 'buba': case 'arye': case 'ayala': case 'zeev': case 'sira': case 'lechem': case 'nerot11': case 'ner': return A[it.k](c, o);
       default:
         o.mouth = it.talk ? mouth : 0; o.walk = it.from != null && k < 0.55; o.phase = it.phase != null ? it.phase : Math.abs(it.x || 0) / 97;
         return A.person(c, it.k, o);

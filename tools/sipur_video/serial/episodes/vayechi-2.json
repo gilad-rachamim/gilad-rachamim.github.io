@@ -1,0 +1,593 @@
+{
+ "week": "vayechi",
+ "n": 2,
+ "title": "סבא מתיישב",
+ "cold_open": {
+  "dur": 3.0,
+  "q": "למה סבא הצליב ידיים?",
+  "tag": "פרשת ויחי · פרק 2",
+  "shot": {
+   "at": "",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.75,
+     "state": "sit",
+     "emotion": "joy",
+     "pose": "raise"
+    }
+   ]
+  }
+ },
+ "intro": true,
+ "table_question": "למה להתאמץ כל כך?",
+ "recap": "אתמול ביקש יעקב אבינו שבועה מיוסף, ובלילה לחשו לו: הנה בנך יוסף בא אליך.",
+ "driving_question": {
+  "text": "למה סבא הצליב ידיים?",
+  "asked_at": "למה הוא עשה",
+  "answer_episode": 3,
+  "asked_in": "cold_open"
+ },
+ "riddle_kids": "מי משני הבנים של יוסף הוא הבכור? רמז: השם שלו מתחיל במ\"ם.",
+ "wink_adults": "למבוגרים: מי הודיע ליוסף שאביו חולה? בפסוק כתוב רק \"ויאמר ליוסף\". רש\"י (בראשית מ\"ח, א') מביא: אחד מן המגידים, ויש אומרים אפרים, שהיה רגיל לפני יעקב בתלמוד.",
+ "hidden": {
+  "k": "cat",
+  "hint": "חפשו את החתול בכל פרק"
+ },
+ "cliffhanger": {
+  "type": "closeup",
+  "from": "הוא הצליב",
+  "teaser_line": "מחר: סבא התבלבל?"
+ },
+ "next": {
+  "q": "מחר: סבא התבלבל?",
+  "sub": "פרק 3: הידיים המוצלבות"
+ },
+ "wows": [
+  "הוא ממש התיישב",
+  "הצליב את הידיים"
+ ],
+ "thumb": {
+  "title": [
+   "הידיים",
+   "של סבא"
+  ],
+  "pill": "פרשת ויחי · פרק 2",
+  "free": 1,
+  "shot": {
+   "at": "",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.1
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shikul",
+     "x": 0,
+     "y": -30,
+     "emotion": "pray",
+     "boys": "wow"
+    },
+    {
+     "k": "q",
+     "x": 300,
+     "y": -480
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "at": "פרק שני",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.1
+   ],
+   "focus": 0,
+   "banner": "פרק 2: סבא מתיישב",
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.8,
+     "state": "sit",
+     "emotion": "warm"
+    },
+    {
+     "k": "cat",
+     "x": 660,
+     "s": 0.65
+    }
+   ]
+  },
+  {
+   "at": "אתמול עצרנו",
+   "bg": "ohel",
+   "cam": [
+    -100,
+    1.25,
+    -120,
+    1.4
+   ],
+   "focus": -100,
+   "cam2": [
+    -150,
+    1.4,
+    -160,
+    1.55
+   ],
+   "off": [
+    "yosef"
+   ],
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.85,
+     "state": "lie",
+     "emotion": "wow"
+    }
+   ]
+  },
+  {
+   "at": "יעקב פקח",
+   "bg": "ohel",
+   "cam": [
+    -100,
+    1.35,
+    -110,
+    1.5
+   ],
+   "focus": -100,
+   "cam2": [
+    -120,
+    1.45,
+    -125,
+    1.6
+   ],
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.8,
+     "state": "lie",
+     "emotion": "warm",
+     "look": 0.6
+    }
+   ]
+  },
+  {
+   "at": "והתורה אומרת",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.25
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.9,
+     "state": "sit",
+     "emotion": "joy",
+     "pose": "raise"
+    }
+   ]
+  },
+  {
+   "at": "למה להתאמץ",
+   "bg": "chadar_boker",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yoav",
+     "x": -190,
+     "pose": "open",
+     "emotion": "wow",
+     "talk": 1,
+     "look": 0.6
+    },
+    {
+     "k": "ima",
+     "x": 220,
+     "emotion": "warm",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "רשי מספר",
+   "bg": "kir_yom",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.25
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "ima",
+     "x": -250,
+     "pose": "gesture",
+     "emotion": "warm",
+     "talk": 1
+    },
+    {
+     "k": "shira",
+     "x": 120,
+     "emotion": "warm",
+     "look": -0.6
+    },
+    {
+     "k": "yoav",
+     "x": 370,
+     "emotion": "wow",
+     "look": -0.6
+    },
+    {
+     "k": "cat",
+     "x": -640,
+     "s": 0.7
+    }
+   ]
+  },
+  {
+   "at": "יוסף הוא בני",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "mita",
+     "x": 170,
+     "s": 0.8,
+     "state": "sit",
+     "emotion": "warm",
+     "pose": "heart",
+     "talk": 1,
+     "look": -0.6
+    },
+    {
+     "k": "yosef",
+     "x": -430,
+     "emotion": "joy",
+     "look": 0.6
+    }
+   ]
+  },
+  {
+   "at": "יוסף נכנס",
+   "bg": "petach_ohel",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.1
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "yosef",
+     "x": -200,
+     "emotion": "joy",
+     "pose": "gesture"
+    },
+    {
+     "k": "menashe",
+     "x": 90,
+     "emotion": "warm"
+    },
+    {
+     "k": "efraim",
+     "x": 300,
+     "emotion": "warm"
+    }
+   ]
+  },
+  {
+   "at": "העיניים של יעקב",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.1,
+    0,
+    1.2
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.85,
+     "state": "sit",
+     "emotion": "worry",
+     "pose": "eyes"
+    }
+   ]
+  },
+  {
+   "at": "מי אלה",
+   "bg": "ohel",
+   "cam": [
+    -30,
+    1.05,
+    -30,
+    1.15
+   ],
+   "focus": -30,
+   "a": [
+    {
+     "k": "mita",
+     "x": 220,
+     "s": 0.75,
+     "state": "sit",
+     "emotion": "wow",
+     "pose": "point",
+     "talk": 1,
+     "look": -0.7
+    },
+    {
+     "k": "yosef",
+     "x": -620,
+     "emotion": "joy",
+     "look": 0.6
+    },
+    {
+     "k": "menashe",
+     "x": -380,
+     "emotion": "warm",
+     "look": 0.6
+    },
+    {
+     "k": "efraim",
+     "x": -210,
+     "emotion": "warm",
+     "look": 0.6
+    }
+   ]
+  },
+  {
+   "at": "יעקב חיבק",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "hug",
+     "x": -150,
+     "a": "yaakov",
+     "b": "menashe",
+     "emotion": "joy"
+    },
+    {
+     "k": "efraim",
+     "x": 210,
+     "emotion": "joy",
+     "look": -0.6
+    },
+    {
+     "k": "yosef",
+     "x": 480,
+     "emotion": "joy",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "והנה השם",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.85,
+     "state": "sit",
+     "emotion": "joy",
+     "pose": "raise",
+     "talk": 1
+    },
+    {
+     "k": "menashe",
+     "x": -600,
+     "emotion": "joy",
+     "look": 0.6
+    },
+    {
+     "k": "efraim",
+     "x": 550,
+     "emotion": "joy",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "יוסף העמיד",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "mita",
+     "x": 120,
+     "s": 0.85,
+     "state": "sit",
+     "emotion": "warm",
+     "pose": "reach"
+    },
+    {
+     "k": "yosef",
+     "x": -640,
+     "emotion": "warm",
+     "pose": "gesture",
+     "look": 0.6
+    },
+    {
+     "k": "menashe",
+     "x": -340,
+     "emotion": "pray",
+     "look": 0.6
+    },
+    {
+     "k": "efraim",
+     "x": 300,
+     "emotion": "pray",
+     "look": -0.6
+    }
+   ]
+  },
+  {
+   "at": "הכול היה מוכן",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.0,
+    0,
+    1.1
+   ],
+   "focus": 0,
+   "cam2": [
+    0,
+    1.08,
+    0,
+    1.16
+   ],
+   "a": [
+    {
+     "k": "shikul",
+     "x": 0,
+     "y": -30,
+     "emotion": "pray",
+     "boys": "pray",
+     "lift": 1
+    }
+   ]
+  },
+  {
+   "at": "הוא הצליב",
+   "bg": "ohel",
+   "cam": [
+    0,
+    1.05,
+    0,
+    1.15
+   ],
+   "focus": 0,
+   "cam2": [
+    0,
+    1.1,
+    0,
+    1.17
+   ],
+   "a": [
+    {
+     "k": "shikul",
+     "x": 0,
+     "y": -30,
+     "emotion": "pray",
+     "boys": "wow"
+    }
+   ]
+  },
+  {
+   "at": "למה הוא עשה",
+   "bg": "cheder_yom",
+   "cam": [
+    0,
+    1.15,
+    0,
+    1.3
+   ],
+   "focus": 0,
+   "a": [
+    {
+     "k": "shira",
+     "x": -200,
+     "emotion": "wow",
+     "pose": "cheeks",
+     "look": 0.5
+    },
+    {
+     "k": "yoav",
+     "x": 200,
+     "emotion": "worry",
+     "pose": "chin"
+    },
+    {
+     "k": "cat",
+     "x": 560,
+     "s": 0.7
+    }
+   ]
+  },
+  {
+   "at": "מחר נגלה",
+   "bg": "ohel",
+   "cam": [
+    -90,
+    1.7,
+    -95,
+    1.8
+   ],
+   "focus": -90,
+   "a": [
+    {
+     "k": "mita",
+     "x": 0,
+     "s": 0.82,
+     "state": "sit",
+     "emotion": "warm",
+     "pose": "chin",
+     "look": 0.3
+    }
+   ]
+  }
+ ]
+}
