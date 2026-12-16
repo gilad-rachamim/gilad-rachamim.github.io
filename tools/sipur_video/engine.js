@@ -195,12 +195,14 @@
     lines.forEach((l, i) => stroked(c, l, x, y + (i - (lines.length - 1) / 2) * px * 1.12, col, px * 0.2, stroke));
     c.restore(); return lines.length * px * 1.12;
   }
+  /* נקודה/פסיק אחרי ו' נראים כמו ן': רק למילים כאלה ריווח אותיות רחב יותר (בלי רווח) */
+  const spacing = (w, px) => Math.round(px * (/ו[.,]"?$/.test(w) ? 0.11 : 0.05)) + 'px';
   const sh = w => w;  /* פיסוק ומירכאות צמודים למילה; ההפרדה מ-ו' נעשית בריווח אותיות (letterSpacing), לא ברווח */
   function caption(c, W, H, t) {
     const cap = D.caps.find(q => t >= q.t0 && t < q.t1); if (!cap) return;
     let px = D.vertical ? 98 : (cap.intro ? 120 : 92); const y = D.vertical ? 1540 : (cap.intro ? 1000 : 1005);
     c.save(); c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
-    const meas = () => { c.font = FONT(px); c.letterSpacing = Math.round(px * 0.05) + 'px'; const sp = px * 0.3, ws = cap.words.map(w => c.measureText(sh(w.w)).width); return { sp, ws, tot: ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1) }; };
+    const meas = () => { c.font = FONT(px); const sp = px * 0.3, ws = cap.words.map(w => { c.letterSpacing = spacing(w.w, px); return c.measureText(sh(w.w)).width; }); return { sp, ws, tot: ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1) }; };
     let m = meas(); while (m.tot > W * 0.9 && px > 40) { px -= 4; m = meas(); }
     let x = W / 2 + m.tot / 2;
     const pop = 1 + 0.07 * (1 - clamp((t - cap.t0) / 0.14, 0, 1));
@@ -208,6 +210,7 @@
     cap.words.forEach((w, i) => {
       const on = t >= w.t0 && (t < w.t1 || i === cap.words.length - 1);
       if (on) { c.fillStyle = '#6a1bd0'; c.beginPath(); c.roundRect(x - m.ws[i] - 14, y - px * 0.66, m.ws[i] + 28, px * 1.32, 24); c.fill(); }
+      c.letterSpacing = spacing(w.w, px);
       stroked(c, sh(w.w), x, y, on ? '#ffe600' : '#ffffff', px * 0.2);
       x -= m.ws[i] + m.sp;
     });
