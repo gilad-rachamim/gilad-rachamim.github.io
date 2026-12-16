@@ -46,6 +46,8 @@ OG_V = "5"  # גרסת תמונות השיתוף של העיצוב החדש (2.1
 def og_versioned(img):
     """תמונות השיתוף של אתר הכלים (assets/og/*.jpg ו-og-<תחום>.jpg) מקבלות ?v=OG_V אחיד, כדי לעקוף מטמון בווטסאפ ובפייסבוק."""
     name = img.split("?")[0]
+    if name == "og/matana-parasha.jpg":  # מתחלפת כל שבוע: הגרסה לפי התוכן, אחרת ווטסאפ מציג פרשה ישנה
+        return name + "?v=" + hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
     if name.startswith("og/") or re.fullmatch(r"og-(kelim|kodesh|nefesh|esek|bait|kesef|limudim|matana)\.jpg", name):
         return name + "?v=" + OG_V
     return img
