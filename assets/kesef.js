@@ -274,6 +274,9 @@
   (function () {
     if (!$('halvaa')) return;
     var st = load('halvaa', null) || { amt: '500,000', rate: '4.5', years: '25', m: 'spitzer' };
+    // fr: מציגים 500 000 ו-4,5; נשמר תמיד בפורמט הקנוני (SV)
+    function fv(v) { return LG === 'fr' ? String(v).replace(/,(?=\d{3})/g, '').replace('.', ',').replace(/^(\d+)(?=,|$)/, function (n) { return n.replace(/\B(?=(\d{3})+$)/g, ' '); }) : v; }
+    function pc(v) { return LG === 'fr' ? String(v).replace('.', ',') + '\u00a0%' : v + '%'; }
     // לוח סילוקין: P קרן, rate ריבית שנתית באחוזים, n חודשים, m שיטה, extra תוספת קבועה לקרן כל חודש
     function sched(P, rate, n, m, extra) {
       var i = rate / 100 / 12, bal = P, pmt = i ? P * i / (1 - Math.pow(1 + i, -n)) : P / n;
@@ -292,47 +295,47 @@
     }
     function dur(m) {
       var y = Math.floor(m / 12), r = m % 12, s = [];
-      if (y) s.push(y === 1 ? 'שנה' : y === 2 ? 'שנתיים' : y + ' שנים');
-      if (r) s.push(r === 1 ? 'חודש' : r + ' חודשים');
-      return s.join(' ו-') || '0';
+      if (y) s.push(T({ he: y === 1 ? 'שנה' : y === 2 ? 'שנתיים' : y + ' שנים', fr: y + (y === 1 ? ' an' : ' ans') }));
+      if (r) s.push(T({ he: r === 1 ? 'חודש' : r + ' חודשים', fr: r + ' mois' }));
+      return s.join(T({ he: ' ו-', fr: ' et ' })) || '0';
     }
     var amt = $('h-amt'), rate = $('h-rate'), years = $('h-years');
-    amt.value = st.amt; rate.value = st.rate; years.value = st.years;
+    amt.value = fv(st.amt); rate.value = fv(st.rate); years.value = fv(st.years);
     function setMethod(m) {
       st.m = m;
       $$('#h-method button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-m') === m ? 'true' : 'false'); });
-      $('h-method-note').textContent = m === 'keren' ? 'קרן שווה: מחזירים אותו חלק מהקרן כל חודש, אז ההחזר גבוה בהתחלה ויורד עם הזמן. סך הריבית נמוך יותר.' : 'שפיצר: אותו סכום כל חודש. זו השיטה הנפוצה.';
+      $('h-method-note').textContent = m === 'keren' ? T({ he: 'קרן שווה: מחזירים אותו חלק מהקרן כל חודש, אז ההחזר גבוה בהתחלה ויורד עם הזמן. סך הריבית נמוך יותר.', fr: 'Capital constant : vous remboursez chaque mois la même part du capital, la mensualité est donc plus élevée au début puis diminue. Le total des intérêts est plus faible.' }) : T({ he: 'שפיצר: אותו סכום כל חודש. זו השיטה הנפוצה.', fr: 'Spitzer : le même montant chaque mois. C’est la méthode la plus courante.' });
     }
     function calc() {
-      st.amt = amt.value; st.rate = rate.value; st.years = years.value; save('halvaa', st);
+      st.amt = SV(amt.value); st.rate = SV(rate.value); st.years = SV(years.value); save('halvaa', st);
       var P = num(amt.value), r = Math.max(0, num(rate.value)), Y = num(years.value);
       var dr = num($('h-wrate').value), dy = num($('h-wyears').value), ex = num($('h-wextra').value);
       var r2 = Math.max(0, r + dr), Y2 = Math.max(1, Y + dy);
-      $('h-wrate-v').textContent = (dr > 0 ? '+' : '') + dr + '% → ' + r2.toFixed(2).replace(/\.?0+$/, '') + '%';
-      $('h-wyears-v').textContent = Y2 + ' שנים';
+      $('h-wrate-v').textContent = (dr > 0 ? '+' : '') + pc(dr) + ' → ' + pc(r2.toFixed(2).replace(/\.?0+$/, ''));
+      $('h-wyears-v').textContent = Y2 + T({ he: ' שנים', fr: Y2 > 1 ? ' ans' : ' an' });
       $('h-wextra-v').textContent = ils(ex);
       if (!P || !Y) {
-        $('h-pay').textContent = '₪0'; $('h-pay-sub').textContent = 'ממלאים סכום ושנים, והחשבון יופיע כאן';
-        $('h-int').textContent = $('h-total').textContent = '₪0'; $('h-ratio').textContent = '0';
+        $('h-pay').textContent = ils(0); $('h-pay-sub').textContent = T({ he: 'ממלאים סכום ושנים, והחשבון יופיע כאן', fr: 'Indiquez un montant et une durée, le calcul s’affichera ici' });
+        $('h-int').textContent = $('h-total').textContent = ils(0); $('h-ratio').textContent = '0';
         $('h-table').innerHTML = ''; $('h-years-t').innerHTML = ''; $('h-bar').innerHTML = '';
         return;
       }
       var base = sched(P, r, Math.round(Y * 12), st.m, 0);
-      $('h-pay-lbl').textContent = st.m === 'keren' ? 'החזר בחודש הראשון' : 'החזר חודשי';
+      $('h-pay-lbl').textContent = st.m === 'keren' ? T({ he: 'החזר בחודש הראשון', fr: 'Mensualité du premier mois' }) : T({ he: 'החזר חודשי', fr: 'Mensualité' });
       $('h-pay').textContent = ils(base.first);
-      $('h-pay-sub').textContent = st.m === 'keren' ? 'ויורד עד ' + ils(base.last) + ' בחודש האחרון, אחרי ' + dur(base.months) : 'כל חודש, במשך ' + dur(base.months);
+      $('h-pay-sub').textContent = st.m === 'keren' ? T({ he: 'ויורד עד ' + ils(base.last) + ' בחודש האחרון, אחרי ' + dur(base.months), fr: 'puis diminue jusqu’à ' + ils(base.last) + ' au dernier mois, après ' + dur(base.months) }) : T({ he: 'כל חודש, במשך ' + dur(base.months), fr: 'chaque mois, pendant ' + dur(base.months) });
       $('h-int').textContent = ils(base.totInt);
       $('h-total').textContent = ils(base.total);
       $('h-ratio').textContent = ils(base.total / P, 2);
       var ip = base.totInt / base.total * 100;
       $('h-bar').innerHTML = '<i style="width:' + (100 - ip).toFixed(1) + '%;background:var(--good)"></i><i style="width:' + ip.toFixed(1) + '%;background:var(--bad)"></i>';
-      $('h-pay-sub').title = 'ירוק: קרן. אדום: ריבית.';
+      $('h-pay-sub').title = T({ he: 'ירוק: קרן. אדום: ריבית.', fr: 'Vert : capital. Rouge : intérêts.' });
       var rows = [
-        ['מה שהכנסתם', base],
-        ['ריבית ' + r2.toFixed(2).replace(/\.?0+$/, '') + '%', sched(P, r2, Math.round(Y * 12), st.m, 0)],
-        [Y2 + ' שנים', sched(P, r, Math.round(Y2 * 12), st.m, 0)],
-        ['תוספת ' + ils(ex) + ' בחודש', sched(P, r, Math.round(Y * 12), st.m, ex)],
-        ['הכול ביחד', sched(P, r2, Math.round(Y2 * 12), st.m, ex)]
+        [T({ he: 'מה שהכנסתם', fr: 'Vos chiffres' }), base],
+        [T({ he: 'ריבית ', fr: 'Taux ' }) + pc(r2.toFixed(2).replace(/\.?0+$/, '')), sched(P, r2, Math.round(Y * 12), st.m, 0)],
+        [Y2 + T({ he: ' שנים', fr: Y2 > 1 ? ' ans' : ' an' }), sched(P, r, Math.round(Y2 * 12), st.m, 0)],
+        [T({ he: 'תוספת ' + ils(ex) + ' בחודש', fr: ils(ex) + ' de plus par mois' }), sched(P, r, Math.round(Y * 12), st.m, ex)],
+        [T({ he: 'הכול ביחד', fr: 'Tout cumulé' }), sched(P, r2, Math.round(Y2 * 12), st.m, ex)]
       ];
       $('h-table').innerHTML = rows.map(function (row, k) {
         var s = row[1], d = s.totInt - base.totInt;
@@ -734,7 +737,7 @@
   // =====================================================================
   (function () {
     if (!$('mismachim')) return;
-    var CATS = [
+    var CATS = T({ he: [
       ['הכנסות ומס', '💼', [
         ['tlush', 'תלושי שכר', 'לפחות 7 שנים, ועדיף עד הפנסיה', 'אם יש טעות בפנסיה או בזכויות, התלוש הוא ההוכחה'],
         ['106', 'טופס 106 (מכל מעסיק, כל שנה)', '7 שנים', 'צריך אותו להחזר מס, ואפשר לבקש עד 6 שנים אחורה'],
@@ -775,36 +778,77 @@
         ['yakar', 'קבלות על דברים יקרים (מחשב, תכשיטים, ריהוט)', 'כל זמן שהם אצלך', 'לביטוח דירה, אם קורה משהו'],
         ['refui', 'קבלות רפואיות (תרופות, טיפולים, משקפיים)', '3 שנים', 'להחזרים מהביטוח המשלים או הפרטי']
       ]]
-    ];
+    ], fr: [
+      ['Revenus et impôts', '💼', [
+        ['tlush', 'Fiches de paie', 'au moins 7 ans, et de préférence jusqu’à la retraite', 'En cas d’erreur sur la retraite ou sur vos droits, la fiche de paie sert de preuve'],
+        ['106', 'Formulaire 106 (de chaque employeur, chaque année)', '7 ans', 'Nécessaire pour un remboursement d’impôt, que l’on peut demander jusqu’à 6 ans en arrière'],
+        ['867', 'Formulaire 867 de la banque (intérêts et gains)', '7 ans', ''],
+        ['truma', 'Reçus de dons (article 46)', '7 ans', 'Donnent droit à un crédit d’impôt'],
+        ['shuma', 'Courriers de l’administration fiscale et avis d’imposition', '7 ans', '']
+      ]],
+      ['Banque et carte de crédit', '🏦', [
+        ['bank', 'Relevés de compte bancaire', '7 ans', 'La plupart des banques les conservent aussi, mais mieux vaut avoir une copie'],
+        ['ashrai', 'Relevés de carte de crédit', '2 ans, ou plus s’ils contiennent une dépense déductible', ''],
+        ['halvaa', 'Contrats de prêt', 'jusqu’à la fin du remboursement', ''],
+        ['silluk', 'Attestation de remboursement d’un prêt ou d’un crédit immobilier', 'à vie', 'Prouve que la dette est soldée']
+      ]],
+      ['Assurances', '🛡️', [
+        ['polisa', 'Polices d’assurance (santé, vie, logement, voiture)', 'tant qu’elles sont en vigueur, puis encore 3 ans', 'Une réclamation reste possible après la fin de la police'],
+        ['tvia', 'Demandes d’indemnisation et réponses des assureurs', 'jusqu’à la clôture du dossier, puis encore 3 ans', '']
+      ]],
+      ['Logement', '🏠', [
+        ['schirut', 'Bail de location', 'pendant toute la location, puis encore 7 ans', ''],
+        ['taboo', 'Documents d’achat d’un appartement (contrat, extrait du Tabou)', 'à vie', ''],
+        ['arnona', 'Arnona, électricité, eau, gaz', '1 à 2 ans', 'Réduction d’arnona ? Gardez l’attestation jusqu’à son renouvellement']
+      ]],
+      ['Voiture', '🚗', [
+        ['rishayon', 'Carte grise et assurance obligatoire', 'tant que la voiture est à vous', ''],
+        ['mechira', 'Contrat d’achat ou de vente d’une voiture', '7 ans après la vente', 'Prouve depuis quand la voiture n’est plus à vous (amendes, accidents)']
+      ]],
+      ['Retraite et épargne', '🌱', [
+        ['pensia', 'Relevés annuels de retraite, guemel et hishtalmout', 'jusqu’à la retraite', 'Pour vérifier que tous les versements sont bien arrivés'],
+        ['yeladim', 'Épargne « Hisakhon lekol yeled » et dépôts', 'jusqu’au retrait de l’argent', '']
+      ]],
+      ['Droits', '📜', [
+        ['nechut', 'Attestations d’invalidité (commissions médicales, Bitouah Leumi, ministère de la Défense)', 'à vie', 'Servent pour des avantages fiscaux, sur l’arnona et autres'],
+        ['bituach', 'Courriers du Bitouah Leumi (allocations, décisions)', 'à vie', ''],
+        ['shichrur', 'Certificat de fin de service', 'à vie', 'Points de crédit d’impôt et avantages pour les soldats libérés']
+      ]],
+      ['Reçus et garanties', '🧾', [
+        ['achrayut', 'Certificats de garantie et factures de produits', 'pendant toute la garantie', ''],
+        ['yakar', 'Reçus d’objets de valeur (ordinateur, bijoux, meubles)', 'tant que vous les possédez', 'Pour l’assurance habitation, s’il arrive quelque chose'],
+        ['refui', 'Reçus médicaux (médicaments, soins, lunettes)', '3 ans', 'Pour les remboursements de la mutuelle ou de l’assurance privée']
+      ]]
+    ] });
     var st = load('mismachim', null) || { done: {} };
     var total = 0;
     CATS.forEach(function (c) { total += c[2].length; });
     $('d-list').innerHTML = CATS.map(function (c) {
       return '<section class="box"><h2>' + c[1] + ' ' + esc(c[0]) + '</h2><div class="checks">' + c[2].map(function (d) {
-        return '<label class="doc"><input type="checkbox" data-id="' + d[0] + '"' + (st.done[d[0]] ? ' checked' : '') + '><span><b>' + esc(d[1]) + '</b><small>לשמור: ' + esc(d[2]) + (d[3] ? ' · ' + esc(d[3]) : '') + '</small></span></label>';
+        return '<label class="doc"><input type="checkbox" data-id="' + d[0] + '"' + (st.done[d[0]] ? ' checked' : '') + '><span><b>' + esc(d[1]) + '</b><small>' + T({ he: 'לשמור: ', fr: 'À conserver : ' }) + esc(d[2]) + (d[3] ? ' · ' + esc(d[3]) : '') + '</small></span></label>';
       }).join('') + '</div></section>';
     }).join('');
-    var TREE = 'כסף\n' + CATS.map(function (c, i) { return (i === CATS.length - 1 ? '└── ' : '├── ') + c[0]; }).join('\n') + '\n\nבתוך כל תיקייה: תיקייה לכל שנה (2025, 2026...)';
+    var TREE = T({ he: 'כסף\n', fr: 'Argent\n' }) + CATS.map(function (c, i) { return (i === CATS.length - 1 ? '└── ' : '├── ') + c[0]; }).join('\n') + T({ he: '\n\nבתוך כל תיקייה: תיקייה לכל שנה (2025, 2026...)', fr: '\n\nDans chaque dossier : un sous-dossier par année (2025, 2026...)' });
     $('d-tree').textContent = TREE;
     function calc() {
       var n = Object.keys(st.done).filter(function (k) { return st.done[k]; }).length, p = Math.round(n / total * 100);
-      $('d-pct').textContent = p + '%';
+      $('d-pct').textContent = p + T({ he: '%', fr: '\u00a0%' });
       $('d-bar').style.width = p + '%';
-      $('d-sub').textContent = n === total ? 'הכול מסודר. כל הכבוד!' : n + ' מתוך ' + total + ' סוגי מסמכים. מסמנים מה כבר שמור במקום שלו.';
+      $('d-sub').textContent = n === total ? T({ he: 'הכול מסודר. כל הכבוד!', fr: 'Tout est classé. Bravo !' }) : T({ he: n + ' מתוך ' + total + ' סוגי מסמכים. מסמנים מה כבר שמור במקום שלו.', fr: n + ' sur ' + total + ' types de documents. Cochez ce qui est déjà rangé à sa place.' });
     }
     $('d-list').addEventListener('change', function (e) {
       var id = e.target.getAttribute('data-id'); if (!id) return;
       st.done[id] = e.target.checked; save('mismachim', st); calc(); used('check');
     });
     $('d-dl').addEventListener('click', function () {
-      var txt = 'מסמכי הכסף שלי – ' + today() + '\n\n' + CATS.map(function (c) {
-        return c[0] + '\n' + c[2].map(function (d) { return (st.done[d[0]] ? '[✓] ' : '[ ] ') + d[1] + ' – לשמור: ' + d[2]; }).join('\n');
-      }).join('\n\n') + '\n\nתבנית תיקיות:\n' + TREE + '\n\nמתוך כלים לכסף: https://hakelim.com/kesef/mismachim/\n';
+      var txt = T({ he: 'מסמכי הכסף שלי – ', fr: 'Mes documents financiers – ' }) + today() + '\n\n' + CATS.map(function (c) {
+        return c[0] + '\n' + c[2].map(function (d) { return (st.done[d[0]] ? '[✓] ' : '[ ] ') + d[1] + T({ he: ' – לשמור: ', fr: ' – à conserver : ' }) + d[2]; }).join('\n');
+      }).join('\n\n') + T({ he: '\n\nתבנית תיקיות:\n', fr: '\n\nModèle de dossiers :\n' }) + TREE + T({ he: '\n\nמתוך כלים לכסף: https://hakelim.com/kesef/mismachim/\n', fr: '\n\nOutils argent : https://hakelim.com/kesef/mismachim/fr/\n' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['﻿' + txt], { type: 'text/plain;charset=utf-8' }));
-      a.download = 'מסמכי הכסף שלי – ' + today() + '.txt';
+      a.download = T({ he: 'מסמכי הכסף שלי – ', fr: 'Mes documents financiers – ' }) + today() + '.txt';
       document.body.appendChild(a); a.click(); a.remove();
-      flash($('d-saved'), 'נשמר קובץ עם הרשימה והתבנית.'); used('download');
+      flash($('d-saved'), T({ he: 'נשמר קובץ עם הרשימה והתבנית.', fr: 'Un fichier avec la liste et le modèle a été enregistré.' })); used('download');
     });
     calc();
   })();
@@ -814,8 +858,8 @@
   // =====================================================================
   (function () {
     if (!$('hechzer')) return;
-    var BASE_DOCS = [['106', 'טופס 106 מכל מעסיק, לכל שנה'], ['tz', 'צילום תעודת זהות עם הספח'], ['bank', 'אישור ניהול חשבון בנק (להעברת ההחזר)']];
-    var QS = [
+    var BASE_DOCS = T({ he: [['106', 'טופס 106 מכל מעסיק, לכל שנה'], ['tz', 'צילום תעודת זהות עם הספח'], ['bank', 'אישור ניהול חשבון בנק (להעברת ההחזר)']], fr: [['106', 'Formulaire 106 de chaque employeur, pour chaque année'], ['tz', 'Copie de la carte d’identité (teoudat zehout) avec son annexe'], ['bank', 'Attestation de compte bancaire (pour le virement du remboursement)']] });
+    var QS = T({ he: [
       ['part', 'עבדתם רק חלק מהשנה? (התחלתם או הפסקתם לעבוד באמצע שנה, חל"ת, לימודים)', 'כשעובדים רק חלק מהשנה, המס מחושב לפעמים כאילו עבדתם כל השנה, ונוצר עודף.', []],
       ['two', 'עבדתם אצל יותר ממעסיק אחד באותה שנה, בלי תיאום מס?', 'בלי תיאום מס, מעסיק שני מנכה לפעמים מס גבוה מדי.', []],
       ['donate', 'קיבלתם קבלה לפי סעיף 46 על תרומה לעמותה?', 'על תרומות לעמותות מוכרות יש זיכוי ממס.', [['46', 'קבלות על תרומות (סעיף 46)']]],
@@ -828,9 +872,22 @@
       ['yishuv', 'גרתם ביישוב שמקבל הטבות מס?', 'לתושבי יישובים מזכים יש הנחה במס. לפעמים היא לא הוחלה כל השנה.', [['toshav', 'אישור תושבות מהרשות המקומית']]],
       ['oleh', 'עליתם לארץ, או חזרתם אחרי שנים בחו"ל, בשנים האחרונות?', 'לעולים חדשים ולתושבים חוזרים יש נקודות זיכוי.', [['oleh', 'תעודת עולה או אישור תושב חוזר']]],
       ['stocks', 'היה לכם הפסד בבורסה, או ריבית בבנק שנוכה ממנה מס?', 'אפשר לקזז הפסדים, ולפעמים לקבל בחזרה מס שנוכה.', [['867', 'טופס 867 מכל בנק ובית השקעות']]]
-    ];
+    ], fr: [
+      ['part', 'Avez-vous travaillé une partie de l’année seulement ? (début ou arrêt du travail en cours d’année, congé sans solde, études)', 'Quand on ne travaille qu’une partie de l’année, l’impôt est parfois calculé comme si l’on avait travaillé toute l’année, ce qui crée un trop-perçu.', []],
+      ['two', 'Avez-vous eu plus d’un employeur la même année, sans coordination fiscale (tioum mas) ?', 'Sans coordination fiscale, un second employeur prélève parfois trop d’impôt.', []],
+      ['donate', 'Avez-vous reçu un reçu « article 46 » pour un don à une association ?', 'Les dons aux associations reconnues ouvrent droit à un crédit d’impôt.', [['46', 'Reçus de dons (article 46)']]],
+      ['degree', 'Avez-vous terminé un diplôme universitaire ou une formation professionnelle ces dernières années ?', 'Après un diplôme ou une formation professionnelle, des points de crédit sont accordés pour une durée limitée.', [['toar', 'Attestation d’éligibilité au diplôme ou certificat de fin d’études']]],
+      ['army', 'Avez-vous terminé un service militaire ou civil ces dernières années ?', 'Les soldats libérés reçoivent des points de crédit pendant une période après leur libération.', [['shichrur', 'Certificat de fin de service']]],
+      ['nechut', 'Avez-vous (vous ou votre conjoint) une invalidité médicale élevée, ou une cécité ?', 'Une invalidité élevée (en général 90 % et plus) peut exonérer d’impôt les revenus du travail, jusqu’à un plafond. Les invalides de Tsahal ont aussi intérêt à vérifier.', [['nechut', 'Attestation d’invalidité (commission médicale, Bitouah Leumi ou ministère de la Défense)']]],
+      ['family', 'Avez-vous un enfant en situation de handicap, ou un proche placé en institution à vos frais ?', 'Ces situations donnent des points de crédit et des crédits sur les dépenses.', [['family', 'Attestations du Bitouah Leumi ou reçus des paiements à l’institution']]],
+      ['withdraw', 'Avez-vous retiré de l’argent d’un fonds (kupat gemel), d’indemnités de licenciement ou d’une retraite, avec un impôt prélevé ?', 'L’impôt prélevé lors d’un retrait est parfois plus élevé que nécessaire.', [['161', 'Attestation du retrait et de l’impôt prélevé (par exemple le formulaire 161)']]],
+      ['private', 'Cotisez-vous vous-même (sans passer par l’employeur) à une assurance-vie ou à une épargne retraite ?', 'Ces cotisations donnent un crédit d’impôt, et l’employeur n’en a pas connaissance.', [['45', 'Attestation annuelle de l’assureur ou du fonds']]],
+      ['yishuv', 'Avez-vous habité dans une localité bénéficiant d’avantages fiscaux ?', 'Les habitants des localités éligibles ont une réduction d’impôt. Elle n’a parfois pas été appliquée toute l’année.', [['toshav', 'Attestation de résidence de la municipalité']]],
+      ['oleh', 'Avez-vous fait votre alyah, ou êtes-vous revenu après des années à l’étranger, ces dernières années ?', 'Les nouveaux immigrants et les résidents de retour ont des points de crédit.', [['oleh', 'Teoudat olé ou attestation de résident de retour']]],
+      ['stocks', 'Avez-vous eu une perte en Bourse, ou des intérêts bancaires soumis à l’impôt ?', 'On peut compenser des pertes, et parfois récupérer l’impôt prélevé.', [['867', 'Formulaire 867 de chaque banque et société d’investissement']]]
+    ] });
     var st = load('hechzer', null) || { a: {}, docs: {} };
-    var ANS = [['y', 'כן'], ['n', 'לא'], ['u', 'לא בטוח']];
+    var ANS = T({ he: [['y', 'כן'], ['n', 'לא'], ['u', 'לא בטוח']], fr: [['y', 'Oui'], ['n', 'Non'], ['u', 'Pas sûr']] });
     function drawQs() {
       $('r-qs').innerHTML = QS.map(function (q, i) {
         return '<div class="q' + (st.a[q[0]] ? ' done' : '') + '"><p><span class="qn">' + (i + 1) + '</span>' + esc(q[1]) + '</p><div class="seg">' +
@@ -841,12 +898,12 @@
       var yes = QS.filter(function (q) { return st.a[q[0]] === 'y'; }), maybe = QS.filter(function (q) { return st.a[q[0]] === 'u'; });
       var answered = QS.filter(function (q) { return st.a[q[0]]; }).length, show = yes.length || maybe.length;
       var big = $('r-big'), lbl = $('r-lbl'), sub = $('r-sub');
-      if (!answered) { lbl.textContent = 'עונים על השאלות למעלה'; big.textContent = 'עוד לא ענית'; sub.textContent = ''; }
-      else if (yes.length) { lbl.textContent = 'התשובה'; big.textContent = '✅ שווה לבדוק'; sub.textContent = 'מצאנו ' + (yes.length === 1 ? 'סיבה אחת' : yes.length + ' סיבות') + '. אפשר לבקש עד 6 שנים אחורה.'; }
-      else if (maybe.length) { lbl.textContent = 'התשובה'; big.textContent = '🤔 אולי כדאי לבדוק'; sub.textContent = 'יש דברים שלא בטוח. שווה לבדוק אותם, ולענות שוב.'; }
-      else { lbl.textContent = 'התשובה'; big.textContent = 'לא מצאנו סיבה בולטת'; sub.textContent = answered < QS.length ? 'ענית על ' + answered + ' מתוך ' + QS.length + '.' : 'לפי התשובות, אין סיבה בולטת. עדיין אפשר לבדוק באתר רשות המסים.'; }
+      if (!answered) { lbl.textContent = T({ he: 'עונים על השאלות למעלה', fr: 'Répondez aux questions ci-dessus' }); big.textContent = T({ he: 'עוד לא ענית', fr: 'Pas encore de réponse' }); sub.textContent = ''; }
+      else if (yes.length) { lbl.textContent = T({ he: 'התשובה', fr: 'La réponse' }); big.textContent = T({ he: '✅ שווה לבדוק', fr: '✅ Cela vaut la peine de vérifier' }); sub.textContent = T({ he: 'מצאנו ' + (yes.length === 1 ? 'סיבה אחת' : yes.length + ' סיבות') + '. אפשר לבקש עד 6 שנים אחורה.', fr: 'Nous avons trouvé ' + (yes.length === 1 ? 'une raison' : yes.length + ' raisons') + '. La demande peut remonter jusqu’à 6 ans.' }); }
+      else if (maybe.length) { lbl.textContent = T({ he: 'התשובה', fr: 'La réponse' }); big.textContent = T({ he: '🤔 אולי כדאי לבדוק', fr: '🤔 Peut-être à vérifier' }); sub.textContent = T({ he: 'יש דברים שלא בטוח. שווה לבדוק אותם, ולענות שוב.', fr: 'Certains points sont incertains. Vérifiez-les, puis répondez à nouveau.' }); }
+      else { lbl.textContent = T({ he: 'התשובה', fr: 'La réponse' }); big.textContent = T({ he: 'לא מצאנו סיבה בולטת', fr: 'Aucune raison évidente' }); sub.textContent = answered < QS.length ? T({ he: 'ענית על ' + answered + ' מתוך ' + QS.length + '.', fr: 'Vous avez répondu à ' + answered + ' question(s) sur ' + QS.length + '.' }) : T({ he: 'לפי התשובות, אין סיבה בולטת. עדיין אפשר לבדוק באתר רשות המסים.', fr: 'D’après vos réponses, aucune raison évidente. Vous pouvez tout de même vérifier sur le site de l’administration fiscale.' }); }
       $('r-why').hidden = !show; $('r-docs').hidden = !show; $('r-how').hidden = !answered;
-      $('r-why-list').innerHTML = yes.concat(maybe).map(function (q) { return '<li><b>' + (st.a[q[0]] === 'u' ? 'אולי: ' : '') + esc(q[1].replace(/\?.*$/, '?')) + '</b><br>' + esc(q[2]) + '</li>'; }).join('');
+      $('r-why-list').innerHTML = yes.concat(maybe).map(function (q) { return '<li><b>' + (st.a[q[0]] === 'u' ? T({ he: 'אולי: ', fr: 'Peut-être : ' }) : '') + esc(q[1].replace(/\?.*$/, '?')) + '</b><br>' + esc(q[2]) + '</li>'; }).join('');
       var docs = BASE_DOCS.slice(), seen = {};
       docs.forEach(function (d) { seen[d[0]] = 1; });
       yes.concat(maybe).forEach(function (q) { q[3].forEach(function (d) { if (!seen[d[0]]) { seen[d[0]] = 1; docs.push(d); } }); });
@@ -1501,8 +1558,9 @@
     var D = null, cur = null, timer = null;
     // שורה: [ברקוד, שם, הכי זול, אמצע, [מחיר לכל רשת], הכי יקר]
     function norm(s) { return String(s || '').replace(/["'״׳`.,\-]/g, '').replace(/\s+/g, ' ').trim(); }
-    function sh(n) { return '₪' + n.toFixed(2).replace(/\.00$/, ''); }
-    function heDate(iso) { var p = String(iso).split('-'); return +p[2] + '.' + +p[1] + '.' + p[0]; }
+    function sh(n) { var v = n.toFixed(2).replace(/\.00$/, ''); return LG === 'fr' ? v.replace('.', ',') + '\u00a0₪' : '₪' + v; }
+    function cn(n) { return T({ he: n, fr: { 'שופרסל': 'Shufersal', 'קרפור': 'Carrefour', 'חצי חינם': 'Hatzi Hinam' }[n] || n }); }
+    function heDate(iso) { var p = String(iso).split('-'); return T({ he: +p[2] + '.' + +p[1] + '.' + p[0], fr: p[2] + '/' + p[1] + '/' + p[0] }); }
     function search() {
       var q = norm($('m-q').value), box = $('m-list');
       if (!D || q.length < 2) { box.innerHTML = ''; return; }
@@ -1515,10 +1573,10 @@
         hits.sort(function (a, b) { return (a._n.indexOf(words[0]) === 0 ? 0 : 1) - (b._n.indexOf(words[0]) === 0 ? 0 : 1) || a[1].length - b[1].length; });
       }
       used('search');
-      if (!hits.length) { box.innerHTML = '<p class="note">לא מצאנו. אפשר לנסות מילה אחת (למשל "קוטג"), או את הברקוד שעל המוצר.</p>'; return; }
+      if (!hits.length) { box.innerHTML = T({ he: '<p class="note">לא מצאנו. אפשר לנסות מילה אחת (למשל "קוטג"), או את הברקוד שעל המוצר.</p>', fr: '<p class="note">Rien trouvé. Les noms des produits sont en hébreu : essayez un seul mot tel qu’écrit sur l’emballage, ou le code-barres.</p>' }); return; }
       box.innerHTML = hits.slice(0, 12).map(function (r) {
         return '<button type="button" role="option" data-c="' + r[0] + '"><span>' + esc(r[1]) + '</span><b>' + sh(r[2]) + '–' + sh(r[5]) + '</b></button>';
-      }).join('') + (hits.length > 12 ? '<p class="note">ועוד ' + (hits.length - 12) + '. כדאי להוסיף מילה (גודל, טעם).</p>' : '');
+      }).join('') + (hits.length > 12 ? T({ he: '<p class="note">ועוד ' + (hits.length - 12) + '. כדאי להוסיף מילה (גודל, טעם).</p>', fr: '<p class="note">Et ' + (hits.length - 12) + ' de plus. Ajoutez un mot (taille, goût).</p>' }) : '');
     }
     function pick(code) {
       cur = null;
@@ -1532,9 +1590,9 @@
       var rows = D.chains.map(function (c, i) { return [c.name, cur[4][i], c.date]; }).filter(function (x) { return x[1] != null; });
       rows.sort(function (a, b) { return a[1] - b[1]; });
       $('m-chains').innerHTML = rows.map(function (x, i) {
-        return '<tr><td>' + esc(x[0]) + (x[2] && x[2] !== D.date ? ' <small class="note">(' + heDate(x[2]) + ')</small>' : '') + (i === 0 && x[1] < rows[rows.length - 1][1] ? ' <span class="m-tag">הכי זול</span>' : '') + '</td><td class="n">' + sh(x[1]) + '</td></tr>';
+        return '<tr><td>' + esc(cn(x[0])) + (x[2] && x[2] !== D.date ? ' <small class="note">(' + heDate(x[2]) + ')</small>' : '') + (i === 0 && x[1] < rows[rows.length - 1][1] ? T({ he: ' <span class="m-tag">הכי זול</span>', fr: ' <span class="m-tag">Le moins cher</span>' }) : '') + '</td><td class="n">' + sh(x[1]) + '</td></tr>';
       }).join('');
-      $('m-code').textContent = 'ברקוד ' + cur[0] + '. מחיר אמצע בין כמה סניפים בכל רשת, לפי מחירי הרשתות בתאריך ' + heDate(D.date) + '.';
+      $('m-code').textContent = T({ he: 'ברקוד ' + cur[0] + '. מחיר אמצע בין כמה סניפים בכל רשת, לפי מחירי הרשתות בתאריך ' + heDate(D.date) + '.', fr: 'Code-barres ' + cur[0] + '. Prix médian de plusieurs magasins par chaîne, d’après les prix des chaînes au ' + heDate(D.date) + '.' });
       verdict();
       used('view');
       $('m-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1543,15 +1601,15 @@
       var el = $('m-verdict'), dot = $('m-dot');
       if (!cur) return;
       var p = num($('m-my').value.replace(',', '.')), lo = cur[2], mid = cur[3], hi = cur[5];
-      if (!p) { el.className = 'm-verdict'; el.textContent = 'מקלידים את המחיר שרואים, ונגיד אם הוא יקר, סביר או מציאה.'; dot.hidden = true; return; }
+      if (!p) { el.className = 'm-verdict'; el.textContent = T({ he: 'מקלידים את המחיר שרואים, ונגיד אם הוא יקר, סביר או מציאה.', fr: 'Saisissez le prix affiché : nous vous dirons s’il est cher, correct ou une bonne affaire.' }); dot.hidden = true; return; }
       var v, cls;
-      if (p <= lo) { v = 'מציאה'; cls = 'good'; }
-      else if (p > hi * 1.02 || p > mid * 1.12) { v = 'יקר'; cls = 'bad'; }
-      else { v = 'סביר'; cls = 'ok'; }
+      if (p <= lo) { v = T({ he: 'מציאה', fr: 'Bonne affaire' }); cls = 'good'; }
+      else if (p > hi * 1.02 || p > mid * 1.12) { v = T({ he: 'יקר', fr: 'Cher' }); cls = 'bad'; }
+      else { v = T({ he: 'סביר', fr: 'Correct' }); cls = 'ok'; }
       var diff = p - lo;
       el.className = 'm-verdict ' + cls;
-      el.innerHTML = '<b>' + v + '</b> ' + (v === 'מציאה' ? 'זה המחיר הכי נמוך שראינו, או פחות.' :
-        'יקר ב-' + sh(diff) + ' מהמחיר הכי זול' + (v === 'יקר' ? ', ומעל מה שרוב הרשתות מבקשות.' : '. בטווח הרגיל.'));
+      el.innerHTML = '<b>' + v + '</b> ' + (cls === 'good' ? T({ he: 'זה המחיר הכי נמוך שראינו, או פחות.', fr: 'C’est le prix le plus bas que nous ayons vu, ou moins.' }) :
+        T({ he: 'יקר ב-' + sh(diff) + ' מהמחיר הכי זול' + (cls === 'bad' ? ', ומעל מה שרוב הרשתות מבקשות.' : '. בטווח הרגיל.'), fr: sh(diff) + ' de plus que le prix le plus bas' + (cls === 'bad' ? ', et au-dessus de ce que demandent la plupart des chaînes.' : '. Dans la fourchette habituelle.') }));
       var span = hi - lo, pos = span > 0 ? (p - lo) / span : (p <= lo ? 0 : 1);
       dot.hidden = false; dot.style.insetInlineStart = (Math.max(0, Math.min(1, pos)) * 100) + '%';
       used('price');
@@ -1561,8 +1619,8 @@
     $('m-my').addEventListener('input', verdict);
     fetch('/kesef/mechir.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       D = d; d.items.forEach(function (r) { r._n = norm(r[1]); });
-      $('m-src').textContent = 'לפי מחירי הרשתות בתאריך ' + heDate(d.date) + ': ' + d.chains.filter(function (c) { return c.date !== null; }).map(function (c) { return c.name + (c.date && c.date !== d.date ? ' (' + heDate(c.date) + ')' : ''); }).join(', ') + '. ' + d.items.length + ' מוצרים נפוצים.';
+      $('m-src').textContent = T({ he: 'לפי מחירי הרשתות בתאריך ', fr: 'D’après les prix des chaînes au ' }) + heDate(d.date) + ': ' + d.chains.filter(function (c) { return c.date !== null; }).map(function (c) { return cn(c.name) + (c.date && c.date !== d.date ? ' (' + heDate(c.date) + ')' : ''); }).join(', ') + '. ' + d.items.length + T({ he: ' מוצרים נפוצים.', fr: ' produits courants.' });
       if ($('m-q').value) search();
-    }).catch(function () { $('m-src').textContent = 'לא הצלחנו לטעון את המחירים. בודקים אינטרנט ומרעננים.'; });
+    }).catch(function () { $('m-src').textContent = T({ he: 'לא הצלחנו לטעון את המחירים. בודקים אינטרנט ומרעננים.', fr: 'Impossible de charger les prix. Vérifiez la connexion et actualisez la page.' }); });
   })();
 })();
