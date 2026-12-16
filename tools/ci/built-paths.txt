@@ -5,6 +5,7 @@ assets/discover2.js
 assets/helper.js
 assets/media-split.js
 assets/search-index.json
+assets/search-suggest.json
 bait/hodaa-ladayarim/index.html
 bait/index.html
 bait/kniyot/index.html

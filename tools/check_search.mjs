@@ -12,7 +12,7 @@ globalThis.__hkTest = (e) => { eng = e; };
 globalThis.location = { pathname: '/kelim/' };
 globalThis.localStorage = { getItem: () => null, setItem() {} };
 globalThis.matchMedia = () => ({ matches: false });
-globalThis.fetch = async () => ({ json: async () => JSON.parse(catalog) });
+globalThis.fetch = async (u) => ({ json: async () => JSON.parse(String(u).includes('catalog') ? catalog : fs.readFileSync(path.join(root, 'assets/search-suggest.json'), 'utf8')) });
 globalThis.document = { documentElement: { lang: 'he' }, getElementById: () => stub(), querySelector: () => null, querySelectorAll: () => [], addEventListener() {} };
 await import(pathToFileURL(path.join(root, 'assets/search.js')).href);
 await eng.load();
