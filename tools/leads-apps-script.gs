@@ -404,21 +404,7 @@ function dailyNurture(dryRun) {
   if (dryRun) return dailyNurtureRun_(true);
   // 13.12.2026 בלבד: ביום פתיחת המאגר ריצת הסדרות לא יוצאת, כדי שלא תאכל את מכסת השליחה של מייל הפתיחה. ממחר פועלת כרגיל
   if (today_() === SERIES_HOLD_DAY) { log('dailyNurture: מושהה היום (' + SERIES_HOLD_DAY + ')'); return; }
-  var lock = LockService.getScriptLock();
-  if (!lock.tryLock(1000)) { log('dailyNurture: ריצה אחרת פעילה, יוצא'); return; }
-  var t0 = Date.now(), res = [], err0 = '';
-  STOP_BY_TIME = false;
-  try { clearContinueTriggers_(); } catch (eT) { log('clearContinueTriggers: ' + eT); }
-  try { res = dailyNurtureRun_(false); }
-  catch (e) { err0 = String(e); throw e; }
-  finally {
-    var secs = Math.round((Date.now() - t0) / 1000), left = SERIES_LEFT, cont = false;
-    try { if (STOP_BY_TIME && left > 0) cont = scheduleContinue_(); } catch (eS) { log('scheduleContinue: ' + eS); }
-    var status = err0 ? 'נפל: ' + err0 : !STOP_BY_TIME ? 'הושלם' : cont ? "נעצר בזמן, המשך בעוד 5 דק'" : 'נעצר בזמן, בלי המשך';
-    try { log('dailyNurture סיום: ' + secs + " שנ', נשלחו " + (res && res.length || 0) + ', נשאר בתקציב ' + left + ', ' + status); } catch (eL) {}
-    lock.releaseLock();
-  }
-  return res;
+  return nurtureSteps_(true);
 }
 // הפעלה ידנית של פעימת מיילים מכל מקום (גילעד: "לפעמים אני רוצה להפעיל ריצה סתם ככה"):
 // ?run=nurture&key=... – המפתח שמור רק במחשב שלו (~/.claude/state/nurture_run.key), כאן רק הגיבוב שלו.
@@ -434,19 +420,71 @@ function runNurtureNow_(key) {
   try { log('הפעלה ידנית: dailyNurture בעוד דקה'); } catch (e) {}
   return 'scheduled ' + Utilities.formatDate(new Date(Date.now() + 60000), CFG.TZ, 'HH:mm');
 }
-// ריצת המשך חד-פעמית כשהשליחה נעצרה בגלל זמן ונשאר תקציב יומי: עד 3 ביום, בין 08:00 ל-21:30
+// ?run=nurture מפעיל ריצה מלאה דרך nurtureContinue
 function nurtureContinue() { return dailyNurture(); }
 function clearContinueTriggers_() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'nurtureContinue') ScriptApp.deleteTrigger(t); });
 }
-function scheduleContinue_() {
-  var hm = Utilities.formatDate(new Date(), CFG.TZ, 'HH:mm');
-  if (hm < '08:00' || hm >= '21:30') return false;
-  var p = PropertiesService.getScriptProperties(), key = 'nurture-cont:' + today_(), n = Number(p.getProperty(key) || 0);
-  if (n >= 3) return false;
-  p.setProperty(key, String(n + 1));
-  ScriptApp.newTrigger('nurtureContinue').timeBased().after(5 * 60 * 1000).create();
-  return true;
+// ---------- מפעיל המנות (16.12.2026) ----------
+// הריצה מחולקת לשלבים, והמצב נשמר. לפני כל עבודה נקבע טריגר nurtureWorker כל 10 דקות: גם אם גוגל הורגת ריצה ב-360 שניות,
+// הבאה ממשיכה מאותה נקודה. כשהכול נגמר הטריגר נמחק. התקרות היומיות (Gmail ו-SES) לא השתנו
+var JOB_KEY = 'nurture-job';
+var PHASES = ['send', 'digest', 'replies', 'warm', 'contacts'];
+var PHASE_START_MS = 100000;   // שלב נוסף באותה ריצה מתחיל רק אם עברו פחות מזה
+var PHASE_TRIES = 3, MAX_RUNS = 30;
+function nurtureWorker() { return nurtureSteps_(false); }
+function readJob_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(JOB_KEY) || 'null'); } catch (e) { return null; } }
+function saveJob_(job) { PropertiesService.getScriptProperties().setProperty(JOB_KEY, job ? JSON.stringify(job) : ''); }
+function workerTrigger_(on) {
+  try {
+    var have = ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === 'nurtureWorker'; });
+    if (on && !have.length) ScriptApp.newTrigger('nurtureWorker').timeBased().everyMinutes(10).create();
+    if (!on) have.forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  } catch (e) { log('טריגר nurtureWorker: ' + e); }
+}
+function nurtureSteps_(fresh) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) { log('dailyNurture: ריצה אחרת פעילה, יוצא'); return []; }
+  var sent = [], t0 = Date.now();
+  try {
+    var job = fresh ? { day: today_(), i: 0, tries: 0, runs: 0, sent: 0 } : readJob_();
+    var late = !fresh && (Utilities.formatDate(new Date(), CFG.TZ, 'HH:mm') >= '21:30' || isShabbatOrHoliday(new Date()));
+    if (!job || job.day !== today_() || late) { saveJob_(null); workerTrigger_(false); return sent; }
+    if (fresh) { try { clearContinueTriggers_(); } catch (eT) { log('clearContinueTriggers: ' + eT); } }
+    job.runs++;
+    saveJob_(job);
+    workerTrigger_(true);
+    while (job.i < PHASES.length) {
+      var name = PHASES[job.i];
+      if (job.tries >= PHASE_TRIES) { log('dailyNurture: מדלגים על ' + name + ' אחרי ' + PHASE_TRIES + ' כשלים'); job.i++; job.tries = 0; continue; }
+      job.tries++;
+      saveJob_(job);                                        // לפני העבודה: ריצה שנהרגה נספרת ככשל
+      var got;
+      try { got = nurturePhase_(name); } catch (e) { log('dailyNurture ' + name + ': ' + e); break; }
+      sent = sent.concat(got);
+      job.sent += got.length;
+      job.tries = 0;
+      if (name === 'send' && STOP_BY_TIME && SERIES_LEFT > 0 && job.runs < MAX_RUNS) { saveJob_(job); break; }
+      job.i++;
+      saveJob_(job);
+      if (Date.now() - t0 > PHASE_START_MS) break;
+    }
+    var done = job.i >= PHASES.length;
+    if (done) { saveJob_(null); workerTrigger_(false); }
+    log('dailyNurture ' + (done ? 'סיום' : 'מנה') + ': ' + Math.round((Date.now() - t0) / 1000) + " שנ', נשלחו " + sent.length + ' (בסבב ' + job.sent + '), נשאר בתקציב ' + SERIES_LEFT +
+      (done ? ', הושלם' : ", ממשיכים בעוד 10 דק' (" + PHASES[job.i] + ')'));
+  } finally { lock.releaseLock(); }
+  return sent;
+}
+function nurturePhase_(name) {
+  STOP_BY_TIME = false;
+  if (name === 'send') return dailyNurtureRun_(false);
+  SERIES_RUN = true; SERIES_START = Date.now(); startBudget_();
+  if (name === 'digest') { ownerDigest_(); return []; }
+  if (name === 'replies') return warmReplies_(false);
+  if (name === 'warm') return warmSend_(false);
+  backfillLeadContacts(2, Date.now() + 150000);
+  return [];
 }
 // כמה מיילים של סדרת הברית בריצה: בלי SES כמו תמיד (40); עם SES – היתרה היומית מתחלקת בין הריצות שנותרו (8:00 ו-20:00), בין 20 ל-150 (עצירת הזמן)
 function nurtureCap_(dryRun) {
@@ -512,12 +550,8 @@ function dailyNurtureRun_(dryRun) {
   }
   if (sent.length) log((dryRun ? 'dry ' : '') + 'dailyNurture: ' + sent.join(', '));
   try { sent = sent.concat(giftNurture(dryRun)); } catch (eN) { log('giftNurture: ' + eN); }
-  // זנב: הסיכום לגילעד ראשון (קצר), ואז חימום Sender (כבוי עד WARMUP_ON=1) ואנשי קשר; כל שלב רק אם נשאר זמן
-  var tailOk = function () { return dryRun || elapsed_() < TAIL_STOP_MS; };
-  if (!dryRun && tailOk()) { try { ownerDigest_(); } catch (eD) { log('ownerDigest: ' + eD); } }
-  if (tailOk()) { try { sent = sent.concat(warmReplies_(dryRun)); } catch (eR) { log('warmReplies: ' + eR); } }
-  if (tailOk()) { try { sent = sent.concat(warmSend_(dryRun)); } catch (eW) { log('warmSend: ' + eW); } }
-  if (!dryRun && elapsed_() < 270000) { try { backfillLeadContacts(2, SERIES_START + TAIL_STOP_MS + 20000); } catch (eC) { log('אנשי קשר: ' + eC); } }
+  // שלבי הזנב (סיכום, תשובות, חימום, אנשי קשר) רצים בנפרד ב-nurtureSteps_; כאן רק בבדיקה יבשה
+  if (dryRun) sent = sent.concat(warmReplies_(true), warmSend_(true));
   return first_.concat(sent);
 }
 
@@ -2011,9 +2045,8 @@ function removedEmails_(data) {
 // עוצרים לפני מגבלת 6 הדקות של Apps Script; השאר יוצאים בריצה הבאה
 function seriesCap_() { return useGmailApi_() ? apiCap_() : useSender_() ? SENDER_BUDGET : SERIES_BUDGET; }
 var PENDING = 'ממתין למייל';
-// תקציב זמן אחד לכל הריצה: שליחה עד SEND_STOP_MS, שלבי זנב לא מתחילים אחרי TAIL_STOP_MS, והמגבלה של Apps Script היא 360 שניות
-var SEND_STOP_MS = 240000;
-var TAIL_STOP_MS = 300000;
+// תקציב זמן אחד לכל הריצה: שליחה עד SEND_STOP_MS בכל מנה, והמגבלה של Apps Script היא 360 שניות
+var SEND_STOP_MS = 180000;
 var STOP_BY_TIME = false;   // takeSeries_ הדליק: השליחה נעצרה בגלל זמן (לא בגלל מכסה)
 function elapsed_() { return SERIES_START ? Date.now() - SERIES_START : 0; }
 function takeSeries_() {
