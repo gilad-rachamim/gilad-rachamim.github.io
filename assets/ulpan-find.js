@@ -7,8 +7,7 @@
   var q = document.getElementById('ul-findq'), out = document.getElementById('ul-findmsg'), btn = form.querySelector('button');
   var TIPS = ['שמים אוזניות: ככה המוזיקה לא נכנסת למיקרופון.', 'אפשר לסגור את הדף. השיר יחכה כאן.', 'שרים קרוב לטלפון, בחדר שקט.',
     'לא חייבים הכול בבת אחת: אפשר להקליט רק את הפזמון.', 'בסוף האולפן מנקה רעשים ומתקן זיופים.', 'אחרי ההקלטה אפשר לעשות קליפ בחינם.'];
-  var QUOTA = { device: 'היום כבר הכנתם 2 שירים חדשים. מחר ממשיכים.', ip: 'היום הוכנו מהרשת הזאת הרבה שירים חדשים. מחר ממשיכים.',
-    site: 'היום האתר הגיע לתקרת השירים החדשים. מחר ממשיכים.', bot: 'היום הגענו לתקרת השירים החדשים. מחר ממשיכים.' };
+  var SONGCAP = 'בנינו היום המון שירים והשרת צריך לנוח 🙂 אפשר לבקש שיר חדש שוב מחר. בינתיים כל השירים שבמאגר פתוחים בלי הגבלה.';
   var store = {}; try { store = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) {}
   var events = [], seq = 0, srv = { building: false, waiting: false, songs: [], since: 0 };
   var timer = 0, shownKey = '', ready0 = null, title0 = document.title, started = Date.now();
@@ -150,17 +149,69 @@
   }
   function msgCard(v) {
     var t = v.type, c = card(t === 'held' ? '🕯️ השיר נשמר' : t === 'quota' ? 'מחר ממשיכים' : t === 'busy' ? 'שיר אחד כבר בהכנה' : 'זה לא הצליח');
-    var text = t === 'quota' ? 'היום הגענו לתקרת השירים החדשים. מחר ממשיכים. שירים שכבר מוכנים אצלנו פתוחים בלי הגבלה.'
+    var text = t === 'quota' ? SONGCAP
       : t === 'held' ? 'שמרנו את השיר, והוא יוכן במוצאי שבת. כשתחזרו לדף הוא יחכה כאן.' : (v.e.text || 'אפשר לנסות שוב.');
     c.appendChild(el('p', '', text)); c.appendChild(row(again())); return c;
   }
   function clipCard(c0) {
-    var c = card('🎬 הקליפ שלכם');
+    var c = card('🎬 הקליפ שלכם'); c.className += ' ulw-clip';
     if (c0.kind === 'clip') {
       c.appendChild(el('p', '', 'הקליפ מוכן!'));
       var a = el('a', 'btn btn-gold', '⬇ להוריד את הקליפ'); a.href = c0.url + '?dl=1'; a.rel = 'noopener'; a.onclick = function () { track('ulpan_web_clip_download'); }; c.appendChild(row(a));
     } else c.appendChild(el('p', '', c0.kind === 'clip_fail' ? 'לא הצלחנו להרכיב את הקליפ. אפשר לנסות שוב מכפתור הקליפ.' : '🎬 מכינים את הקליפ, זה לוקח דקה או שתיים…'));
     return c;
+  }
+  // ---------- קליפ תמונות 150 ₪ (מוצר בתשלום סמלי) וכרטיס שותפים. באפליקציה הקובץ כולו לא רץ ----------
+  function songName(c0) {
+    if (c0 && c0.name) return c0.name;
+    var t = bot(), m = (srv.songs || []).filter(function (s) { return s.token === t; })[0];
+    if (m) return m.name;
+    var u = window.__ulpan, src = u && u.st && u.st.bot && u.st.src;
+    if (src && src.name) return src.name.replace(/\.(mp4|mp3|m4a)$/i, '');
+    try { return new URLSearchParams(location.hash.slice(1)).get('n') || new URLSearchParams(location.search).get('n') || ''; } catch (e) { return ''; }
+  }
+  function offer150(c0) {
+    var o = el('div', 'ulw-offer no-app'), name = songName(c0);
+    o.appendChild(el('p', 'ulw-offer-t', 'רוצים שההקלטה תקבל גם פנים? נשמח להכין לכם קליפ תמונות מושקע (עד 10 תמונות והקדשה), ב־150 ₪ סמליים שמכסים את ההכנה בלבד.'));
+    o.appendChild(el('p', 'ulw-offer-f', 'ההקלטה והקליפ הפשוט בחינם.'));
+    var a = el('a', 'btn btn-gold', '📸 לשלוח תמונות בוואטסאפ'); a.target = '_blank'; a.rel = 'noopener';
+    a.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('היי גילעד, אשמח לקליפ תמונות מושקע (150 ₪). השיר: ' + name + '. שולח/ת עכשיו את התמונות וההקדשה.');
+    a.onclick = function () {
+      track('ulpan_web_offer150');
+      ensureId().then(function () { window.fetch(HUB + '/kf/web/ev', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Web': store.id + '.' + store.sig }, body: '{"k":"offer150"}' }).catch(function () {}); }).catch(function () {});
+    };
+    o.appendChild(a); o.appendChild(el('p', 'hint', 'יותר תמונות או משהו מיוחד? נדבר בפרטי.'));
+    return o;
+  }
+  function placeOffer(c0) {
+    var box = document.getElementById('ul-webclip');
+    [].forEach.call(document.querySelectorAll('.ulw-offer'), function (x) { x.remove(); });
+    var done = c0 && c0.kind === 'clip' && document.querySelector('.ulw-clip');
+    if (done) done.appendChild(offer150(c0));
+    else if (box) box.insertBefore(offer150(c0), document.getElementById('ul-webclip-out'));
+  }
+  function partner(v, c0) {
+    var clipDone = c0 && c0.kind === 'clip';
+    if (clipDone) { store.clips = store.clips || []; if (store.clips.indexOf(c0.n) < 0) { store.clips = store.clips.concat(c0.n).slice(-5); save(); } }
+    if (v.type === 'ready' && v.e.waitMs) { store.made = store.made || []; if (store.made.indexOf(v.e.token) < 0) { store.made = store.made.concat(v.e.token).slice(-5); save(); } }
+    if (v.type !== 'ready' && !clipDone) return;
+    if ((store.made || []).length < 3 && (store.clips || []).length < 2) return;
+    if (document.getElementById('ul-partner')) return;
+    var fresh = !store.ptAt || Date.now() - store.ptAt > 7 * 86400000;
+    if (!fresh && sget('ulWebPt') !== String(store.ptAt)) return;
+    if (fresh) { store.ptAt = Date.now(); save(); sset('ulWebPt', String(store.ptAt)); track('ulpan_partner_shown'); }
+    var c = card('💛 נהניתם?'); c.id = 'ul-partner'; c.className += ' ulw-pt no-app';
+    c.appendChild(el('p', '', 'כל שיר חדש עולה לנו כסף אמיתי. רוצים להיות מהשותפים במיזם? 18 ₪ ומעלה בביט או בפייבוקס 058-4049049. מיזם חסד, בלי כוונת רווח.'));
+    var msg = el('p', 'hint'); msg.setAttribute('aria-live', 'polite');
+    c.appendChild(row(button('📋 להעתיק את המספר', function () {
+      track('ulpan_partner_click');
+      var fail = function () { msg.textContent = 'המספר: 058-4049049'; };
+      try { navigator.clipboard.writeText('0584049049').then(function () { msg.textContent = 'המספר הועתק ✓'; }, fail); } catch (e) { fail(); }
+    }, true), button('✖ לסגור', function () { sset('ulWebPt', 'x'); c.remove(); })));
+    c.appendChild(msg);
+    // מתחת לנגן, מחוץ ל-#ul-web כדי שציור מחדש לא ימחק
+    var tr = document.querySelector('.ul-tr.ul-mus'), at = tr && tr.nextElementSibling;
+    if (at) at.parentNode.insertBefore(c, at.nextSibling); else panel.parentNode.appendChild(c);
   }
   function songsBox() {
     var list = (srv.songs || []).filter(function (s) { return s.token !== bot(); }); if (!list.length) return null;
@@ -179,6 +230,8 @@
       if (c) (near || panel).appendChild(clipCard(c));
       var songs = songsBox(); if (songs) panel.appendChild(songs);
       tick();
+      placeOffer(c);
+      partner(v, c);
       if (v.type === 'ready') onReady(v.e);
       if (v.type === 'fail' && sget('ulWebFail') !== String(v.e.n)) { sset('ulWebFail', String(v.e.n)); track('ulpan_web_fail'); }
     }
@@ -202,7 +255,7 @@
 
   // ---------- פעולות ----------
   function why(j) {
-    if (j.why === 'quota') { track('ulpan_web_quota'); return (QUOTA[j.cap] || QUOTA.site) + ' שירים שכבר מוכנים אצלנו פתוחים בלי הגבלה.'; }
+    if (j.why === 'quota') { track('ulpan_web_quota'); return SONGCAP; }
     return { busy: 'שיר אחד כבר בהכנה. כשהוא יסתיים אפשר לבקש עוד.', lyrics: 'יש שיר שמחכה לבדיקת המילים. מאשרים או מבטלים אותו קודם.',
       limit: 'יותר מדי בקשות היום. מחר ממשיכים.', short: 'כותבים שם של שיר, ועדיף גם את שם הזמר.', gone: 'הכפתור כבר לא בתוקף.',
       nowait: 'אין כרגע מילים שמחכות לתיקון.', unclear: 'לא הצלחנו להבין את התיקון. מנסים לתקן שורה אחרת או מאשרים.', auth: 'משהו התאפס. לוחצים שוב.' }[j.why] || 'זה לא הצליח. בודקים אינטרנט ומנסים שוב.';
@@ -288,7 +341,7 @@
 
   // ---------- קליפ בחינם ----------
   var CLIPERR = { token: 'לקליפ צריך שיר קריוקי מהאתר. טוענים את השיר מחדש ומנסים שוב.', shabbat: 'הקליפ יהיה זמין אחרי השבת.', big: 'הקובץ גדול מדי לקליפ.',
-    limit: 'אפשר 3 קליפים בשבוע. בשבוע הבא ממשיכים.', upload: 'ההעלאה לא הצליחה. מנסים שוב.', file: 'ההעלאה לא הצליחה. מנסים שוב.' };
+    limit: 'עשינו לאחרונה הרבה קליפים והשרת צריך לנוח 🙂 אפשר לנסות שוב בהמשך.', upload: 'ההעלאה לא הצליחה. מנסים שוב.', file: 'ההעלאה לא הצליחה. מנסים שוב.' };
   function sendClip(dl, token, b, msg) {
     b.disabled = true; msg.textContent = 'מעלה את השיר להכנת הקליפ…'; track('ulpan_web_clip');
     var blob;
