@@ -4,6 +4,7 @@
 // מדידה: window.toolUsed(tool, {action}) – add / remove / brush / download / download_all, פעם אחת לכל פעולה בביקור.
 (function () {
   'use strict';
+  var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
   var root = document.getElementById('rk');
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
@@ -27,8 +28,8 @@
     worker.onmessage = function (ev) {
       var m = ev.data || {};
       if (m.type === 'progress') {
-        if (m.stage === 'run') { say('מזהה מה ברקע ומה בתמונה… (כמה שניות)'); prog.hidden = true; }
-        else if (!m.cached) { prog.hidden = false; bar.style.width = Math.round(m.p * 100) + '%'; say('מוריד את הכלי להסרת רקע, רק בפעם הראשונה: ' + Math.round(m.p * 100) + '%'); }
+        if (m.stage === 'run') { say(L10N({ he: 'מזהה מה ברקע ומה בתמונה… (כמה שניות)', fr: 'Détection de l\'arrière-plan et du sujet… (quelques secondes)' })); prog.hidden = true; }
+        else if (!m.cached) { prog.hidden = false; bar.style.width = Math.round(m.p * 100) + '%'; say(L10N({ he: 'מוריד את הכלי להסרת רקע, רק בפעם הראשונה: ', fr: 'Téléchargement de l\'outil de suppression d\'arrière-plan, seulement la première fois : ' }) + Math.round(m.p * 100) + '%'); }
       } else if (m.type === 'mask' && waiters[m.id]) { waiters[m.id].res(m.mask); delete waiters[m.id]; }
       else if (m.type === 'error') { Object.keys(waiters).forEach(function (k) { waiters[k].rej(new Error(m.msg)); delete waiters[k]; }); }
     };
@@ -130,12 +131,12 @@
 
   async function addFiles(fl) {
     var list = Array.prototype.slice.call(fl).filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|bmp|gif)$/i.test(f.name); });
-    if (!list.length) { say('בחרו קובץ תמונה: JPG, PNG או WebP.', 'warn'); return; }
+    if (!list.length) { say(L10N({ he: 'בחרו קובץ תמונה: JPG, PNG או WebP.', fr: 'Choisissez un fichier image : JPG, PNG ou WebP.' }), 'warn'); return; }
     for (var i = 0; i < list.length; i++) {
       try {
         var r = await loadImg(list[i]);
         items.push({ name: list[i].name, im: r.im, url: r.url, state: 'wait', cut: null });
-      } catch (e) { say('לא הצלחתי לפתוח את ' + list[i].name + '. נסו קובץ אחר.', 'warn'); }
+      } catch (e) { say(L10N({ he: 'לא הצלחתי לפתוח את ', fr: 'Impossible d\'ouvrir ' }) + list[i].name + L10N({ he: '. נסו קובץ אחר.', fr: '. Essayez un autre fichier.' }), 'warn'); }
     }
     used('add');
     if (cur < 0 || (items[cur] && items[cur].state !== 'wait' && cur === items.length - list.length - 1)) cur = Math.max(0, items.length - list.length);
@@ -147,11 +148,11 @@
       var it = items.filter(function (i) { return i.state === 'wait'; })[0];
       if (!it) break;
       it.state = 'work'; renderList();
-      say(items.length > 1 ? 'מעבד את ' + it.name + '…' : 'מכין את הסרת הרקע…');
-      try { it.cut = await cutout(it); it.state = 'done'; it.box = null; say('✓ הרקע הוסר. אפשר לתקן במכחול, לבחור רקע, ולהוריד.', 'ok'); }
+      say(items.length > 1 ? L10N({ he: 'מעבד את ', fr: 'Traitement de ' }) + it.name + '…' : L10N({ he: 'מכין את הסרת הרקע…', fr: 'Préparation de la suppression de l\'arrière-plan…' }));
+      try { it.cut = await cutout(it); it.state = 'done'; it.box = null; say(L10N({ he: '✓ הרקע הוסר. אפשר לתקן במכחול, לבחור רקע, ולהוריד.', fr: '✓ Arrière-plan supprimé. Vous pouvez retoucher au pinceau, choisir un fond et télécharger.' }), 'ok'); }
       catch (e) {
         it.state = 'err';
-        say(/empty/.test(e && e.message) ? 'לא מצאתי בתמונה הזו דמות או חפץ ברורים. נסו תמונה שבה הנושא בולט מהרקע.' : 'הסרת הרקע לא הצליחה במכשיר הזה (חסר זיכרון?). נסו תמונה קטנה יותר.', 'warn');
+        say(/empty/.test(e && e.message) ? L10N({ he: 'לא מצאתי בתמונה הזו דמות או חפץ ברורים. נסו תמונה שבה הנושא בולט מהרקע.', fr: 'Je n\'ai trouvé aucun sujet net dans cette image. Essayez une image où le sujet ressort bien du fond.' }) : L10N({ he: 'הסרת הרקע לא הצליחה במכשיר הזה (חסר זיכרון?). נסו תמונה קטנה יותר.', fr: 'La suppression de l\'arrière-plan a échoué sur cet appareil (manque de mémoire ?). Essayez une image plus petite.' }), 'warn');
       }
       prog.hidden = true; renderList(); if (items[cur] === it || !items[cur] || !items[cur].cut) { if (items[cur] !== it && it.state === 'done') cur = items.indexOf(it); } draw(); ui();
     }
@@ -184,10 +185,10 @@
   ['pointerup', 'pointercancel'].forEach(function (n) { view.addEventListener(n, function () { drawing = false; }); });
 
   // ---------- הורדה ----------
-  function baseName(n) { return (n || 'תמונה').replace(/\.[^.]+$/, ''); }
+  function baseName(n) { return (n || L10N({ he: 'תמונה', fr: 'image' })).replace(/\.[^.]+$/, ''); }
   function blobOf(it, cb) {
     var c = compose(it, 0, true), png = bg.type === 'transparent';
-    c.toBlob(function (b) { cb(b, baseName(it.name) + (png ? ' - בלי רקע.png' : ' - רקע חדש.jpg')); }, png ? 'image/png' : 'image/jpeg', 0.95);
+    c.toBlob(function (b) { cb(b, baseName(it.name) + (png ? L10N({ he: ' - בלי רקע.png', fr: ' - sans arrière-plan.png' }) : L10N({ he: ' - רקע חדש.jpg', fr: ' - nouveau fond.jpg' }))); }, png ? 'image/png' : 'image/jpeg', 0.95);
   }
   function save(b, name) {
     var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
