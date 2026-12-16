@@ -1,6 +1,8 @@
 /* horut-nose – דפי נושא (התקפי זעם, הרטבת לילה): כל הלוחות בנויים בדף; כאן רק מחליפים גיל ומסכמים סימנים. בלי שרת. */
 (function () {
   var root = document.getElementById('hn-tool'); if (!root) return;
+  var FR = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2) === 'fr';
+  function t(o) { return FR ? o.fr : o.he; }
   var TOOL = root.getAttribute('data-tool') || 'horut_nose', res = document.getElementById('hn-res'), base = res ? res.innerHTML : '';
   function track(o) { try { if (window.toolUsed) window.toolUsed(TOOL, o); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -16,10 +18,10 @@
     var on = [].filter.call(root.querySelectorAll('input[data-lvl]'), function (x) { return x.checked; });
     if (!on.length) { res.innerHTML = base; res.className = 'hn-res'; return; }
     var urgent = on.some(function (x) { return x.getAttribute('data-lvl') === '2'; });
-    var h = urgent ? '<p class="hn-v"><b>🔴 פונים לרופא בהקדם.</b> סימנתם סימן שהמקורות מגדירים כדחוף.</p>'
-      : '<p class="hn-v"><b>🟡 כדאי לקבוע התייעצות</b> עם רופא הילדים (או אחות טיפת חלב / פסיכולוג ילדים). זה לא אומר שמשהו לא בסדר – רק שכדאי שמישהו יבדוק.</p>';
+    var h = urgent ? '<p class="hn-v"><b>' + t({ he: '🔴 פונים לרופא בהקדם.', fr: '🔴 Consultez un médecin rapidement.' }) + '</b> ' + t({ he: 'סימנתם סימן שהמקורות מגדירים כדחוף.', fr: 'Vous avez coché un signe que les sources présentent comme urgent.' }) + '</p>'
+      : '<p class="hn-v"><b>' + t({ he: '🟡 כדאי לקבוע התייעצות', fr: '🟡 Il est conseillé de prendre rendez-vous' }) + '</b> ' + t({ he: 'עם רופא הילדים (או אחות טיפת חלב / פסיכולוג ילדים). זה לא אומר שמשהו לא בסדר – רק שכדאי שמישהו יבדוק.', fr: 'avec le pédiatre (ou une infirmière de PMI, ou un psychologue pour enfants). Cela ne veut pas dire que quelque chose ne va pas, seulement qu’il vaut mieux que quelqu’un vérifie.' }) + '</p>';
     h += '<ul>' + on.map(function (x) {
-      return '<li>' + esc(x.getAttribute('data-why')) + ' <a class="hg-src" href="' + esc(x.getAttribute('data-src')) + '" target="_blank" rel="noopener">מקור</a></li>';
+      return '<li>' + esc(x.getAttribute('data-why')) + ' <a class="hg-src" href="' + esc(x.getAttribute('data-src')) + '" target="_blank" rel="noopener">' + t({ he: 'מקור', fr: 'Source' }) + '</a></li>';
     }).join('') + '</ul>';
     res.innerHTML = h; res.className = 'hn-res ' + (urgent ? 'hn-red' : 'hn-yel');
     track({ how: 'flags', n: on.length, urgent: urgent ? 1 : 0 });
