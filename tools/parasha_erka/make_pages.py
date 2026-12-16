@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """כותב את דף הנחיתה ודף התודה של /matana/parasha/ מתוך קובץ התוכן של השבוע.
 הרצה: python -I -X utf8 tools/parasha_erka/make_pages.py tools/parasha_erka/miketz_5787.json"""
-import json, sys, html, pathlib, urllib.parse as U
+import json, sys, html, pathlib, urllib.parse as U, subprocess, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools")); import media  # noqa: E402
@@ -201,6 +201,11 @@ thanks = f"""
 <p class="mt-trust">מיזם הכלים של גילעד רחמים · מיזם חסד, בלי כוונת רווח</p>
 <p class="mt-priv"><a href="/kelim/pratiut/">פרטיות</a></p>
 """
+
+# תמונת השיתוף נבנית יחד עם הדף, מאותו קובץ (16.12.2026: נשארה "מקץ" בשבוע ויגש)
+with tempfile.TemporaryDirectory() as tmp:
+    subprocess.run([sys.executable, "-X", "utf8", str(pathlib.Path(__file__).with_name("make_ads.py")),
+                    sys.argv[1], tmp, "--og-only"], check=True)
 
 common = {"noindex": True, "bare": True, "no_cta": True, "og_image": "og/matana-parasha.jpg?v=1"}
 page("matana/parasha", {"title": "בחינם! שולחן שבת מוכן: 10 דברי תורה + חידון לילדים",
