@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # מייצר את דפי החנות מ-products.json אל src/pages/kelim/chanut/ (ואז build.py בונה אותם).
 # הרצה:  python -X utf8 tools/chanut/gen.py
+# תמונות המוצרים (שדה image): python tools/chanut/images.py – אחרי שינוי שם, תגית, נתונים או צבעים.
 import json, html, os, urllib.parse, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -195,11 +196,14 @@ def build_product(p):
     ptype = "Book" if p["kind"] == "book" else "Product"
     low = pr.replace("מ-", "")
     ld = {"@context": "https://schema.org", "@type": ptype, "name": p["name"], "description": p["desc"], "inLanguage": "he",
-          "url": f"{D['site']}/kelim/chanut/{pid}/", "brand": {"@type": "Organization", "name": "מיזם הכלים של גילעד רחמים"},
+          "url": f"{D['site']}/kelim/chanut/{pid}/", "image": [f"{D['site']}/assets/chanut/{pid}.jpg"],
           "offers": {"@type": "Offer", "price": low, "priceCurrency": "ILS", "availability": "https://schema.org/InStock", "url": buy_url(p, "ld"),
                      "seller": {"@type": "Person", "name": "גילעד רחמים"}}}
     if ptype == "Book":
         ld["author"] = {"@type": "Person", "name": "גילעד רחמים אביעד"}
+        ld["publisher"] = {"@type": "Organization", "name": "מיזם הכלים של גילעד רחמים"}
+    else:
+        ld["brand"] = {"@type": "Brand", "name": "מיזם הכלים של גילעד רחמים"}
     m = {"site": "kelim", "nav": "tchumim", "tool": "chanut_" + pid.replace("-", "_"), "title": p["title"], "description": p["desc"],
          "og_title": p["h1"], "priority": "0.8", "no_chesed": True, "no_kurs": True,
          "crumbs": [["החנות", "/kelim/chanut/"], [p["name"], None]],
