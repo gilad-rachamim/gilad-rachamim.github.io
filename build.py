@@ -69,6 +69,7 @@ SITES = {
         "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/tik-refui-bayit.js", "/assets/tik-refui-bayit.css", "/assets/tik-refui-sidur.js", "/assets/tik-refui-zip.js", "/assets/tik-refui-megamot.js", "/assets/tik-refui-tizkorot.js", "/assets/tik-refui-merkaz.js", "/assets/tik-refui-maakavim.js", "/assets/tik-refui-melave.js"],
         "nav": [("tchumim", "/kelim/#tchumim", "התחומים"), ("tamlul", "/kelim/tamlul/", "תמלול"),
                 ("kodesh", "/kodesh/", "כלי קודש"), ("rotzim", "/kelim/bakasha/", "רוצים כלי?"),
+                ("chanut", "/kelim/chanut/", "חנות"),
                 ("litmoch", "/kelim/#litmoch", "לתמוך"), ("mi", "/kelim/#mi", "מי אני")],
     },
     "kodesh": {
@@ -985,8 +986,10 @@ KURS_SKIP_PREFIX = ("/nefesh/", "/mohel/", "/kodesh/giur/", "/kodesh/azkara/", "
                     "/kelim/claude/kurs/", "/kelim/claude/shutafim/", "/claude-kvutza/", "/kelim/shutafim/", "/kelim/pratiut/", "/kelim/takanon/", "/kelim/negishut/",
                     "/kelim/bakasha/", "/kelim/katalog/", "/kelim/shipurim/")
 KURS_SKIP_EXACT = {"/kelim/"}  # דף הבית והקטלוג מקבלים מקטע משלהם, לא פס
-KURS_BAND = ('<aside class="kurs-band no-print no-app" aria-label="ללמוד לבנות כלים"><p>את הכלי הזה בניתי עם Claude, בלי להיות מתכנת. '
-             'רוצים לבנות כלי כזה בעצמכם? <a href="/kelim/claude/kurs/?utm_source=tool" data-kurs="band">להכיר את הקורס ←</a></p></aside>')
+KURS_BAND = ('<aside class="kurs-band no-print no-app" aria-label="ללמוד לבנות כלים"><p><b>🛠️ את הכלי הזה בניתי עם Claude, בלי להיות מתכנת.</b> '
+             'רוצים לבנות כלי כזה בעצמכם? </p>'
+             '<p class="kurs-band-go"><a class="btn btn-gold" href="/kelim/claude/kurs/?utm_source=tool" data-kurs="band">להכיר את הקורס ←</a> '
+             '<a class="kurs-band-store" href="/kelim/chanut/" data-kurs="band_store">לספרים ולקורסים בחנות</a></p></aside>')
 
 
 def kurs_band(p, meta):
