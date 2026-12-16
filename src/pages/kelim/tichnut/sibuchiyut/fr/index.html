@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_sibuchiyut_fr",
+ "title": "Complexité algorithmique : calculateur Big-O et tableaux",
+ "description": "Complexité algorithmique : choisissez n et voyez le nombre d'opérations et le temps de O(log n), O(n), O(n log n), O(n²) et O(2ⁿ). Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-ltr{direction:ltr;text-align:left}.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}.sb-n{display:flex;align-items:center;gap:.6rem}.sb-n b{font-family:var(--serif);font-size:1.6rem;color:var(--cream);direction:ltr;min-width:7rem;text-align:center}.sb-t{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}.sb-t th,.sb-t td{padding:.45rem .35rem;border-bottom:1px solid var(--line);color:var(--parchment);text-align:right}.sb-t thead th{color:var(--muted);font-weight:400;font-size:.82rem}.sb-t tbody th{color:var(--cream);font-family:ui-monospace,Consolas,monospace;white-space:nowrap;text-align:left}.sb-t tr.ok td:nth-child(3){color:#9fd39b}.sb-t tr.bad td:nth-child(3){color:#f0a39b}.sb-t tr.ex td{color:var(--muted);font-size:.8rem;padding-top:0;border-bottom:1px solid var(--line)}.sb-t tr.ok,.sb-t tr.bad{border-bottom:0}.sb-t tr.ok td,.sb-t tr.ok th,.sb-t tr.bad td,.sb-t tr.bad th{border-bottom:0}.tn-h{margin-top:1.6rem;color:var(--cream);font-size:1.2rem}.sb-cs{overflow-x:auto;margin-top:.5rem}.sb-cs table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:30rem}.sb-cs th,.sb-cs td{padding:.4rem .35rem;border-bottom:1px solid var(--line);text-align:center;color:var(--parchment)}.sb-cs thead th{color:var(--gold);font-weight:600}.sb-cs tbody th{text-align:right;color:var(--cream);font-weight:600}.sb-cs td{direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:.82rem}.sb-cs td.g{color:#9fd39b}.sb-cs td.r{color:#f0a39b}@media print{.topbar,.site-foot,.crumbs,.no-print{display:none!important}body{background:#fff}.sb-cs th,.sb-cs td,.sb-t th,.sb-t td{color:#000}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’est-ce que la complexité en temps ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est la façon dont le temps augmente quand l’entrée grandit. O(n) augmente au même rythme, O(n²) au carré. Dans le calculateur, vous le voyez en secondes.\"}}, {\"@type\": \"Question\", \"name\": \"Jusqu’à quel n une solution en O(n²) passe-t-elle en une seconde ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Environ 10 000 en C++, avec 10⁸ opérations par seconde. Le calculateur calcule selon ce que vous choisissez.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la complexité d’une table de hachage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La recherche, l’insertion et la suppression sont en O(1) en moyenne. C’est indiqué dans le tableau, avec des remarques.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, il y a un bouton « Imprimer la fiche récapitulative ».\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que ça marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, et il n’y a rien à installer.\"}}, {\"@type\": \"Question\", \"name\": \"Comment connaître la complexité de mon code ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On compte les boucles imbriquées. Une seule boucle sur tous les éléments est en O(n), deux boucles imbriquées en O(n²), et une division en deux à chaque étape en O(log n). Faites aussi attention aux opérations qui paraissent simples, comme une recherche dans une liste, qui sont elles-mêmes en O(n).\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre O(n log n) et O(n²) en chiffres ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour n = un million, O(n log n) représente environ 20 millions d’opérations, moins d’une seconde. O(n²) représente un million de millions d’opérations, plusieurs heures même dans un langage rapide.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data.js\" defer></script><script src=\"/assets/tichnut-sibuchiyut.js\" defer></script>",
+ "og_title": "Big-O en chiffres : combien de temps ça prend vraiment ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Programmation (en hébreu)",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Complexité Big-O",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Complexité algorithmique : calculateur Big-O selon n</h1>
+  <p class="sub">O(n²) paraît abstrait, jusqu’à ce qu’on voie que pour un million d’éléments, cela représente presque 3 heures. Choisissez n, voyez la différence et jusqu’à quelle taille la solution tient dans le temps imparti.</p>
+</header>
+<div class="tool">
+  <div class="field no-print"><label for="sb-n">Taille de l’entrée n</label>
+    <div class="sb-n"><input id="sb-n" type="range" min="0" max="9" step="0.01"><b id="sb-n-v"></b></div>
+  </div>
+  <div class="tn-row no-print">
+    <div class="field"><label for="sb-nn">ou saisissez n</label><input id="sb-nn" type="number" min="1" class="tn-ltr"></div>
+    <div class="field"><label for="sb-lim">Limite de temps (secondes)</label><input id="sb-lim" type="number" min="0.001" step="0.5" class="tn-ltr"></div>
+  </div>
+  <div class="field no-print"><label for="sb-ops">Nombre d’opérations simples par seconde</label><select id="sb-ops"><option value="10000000">10 millions – Python</option><option value="100000000">100 millions – Java / C++ (estimation courante)</option><option value="1000000000">1 milliard – C++ très rapide</option></select></div>
+  <table class="sb-t">
+    <thead><tr><th>Complexité</th><th>Opérations</th><th>Temps</th><th>n maximal en<span id="sb-lim-l"></span> s</th></tr></thead>
+    <tbody id="sb-rows"></tbody>
+  </table>
+
+  <h2 class="tn-h">Structures de données : coût de chaque opération</h2>
+  <div class="sb-cs"><table>
+    <thead><tr><th>Structure</th><th>Accès</th><th>Recherche</th><th>Insertion</th><th>Suppression</th></tr></thead>
+    <tbody>
+      <tr><th>Tableau</th><td class="g">O(1)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+      <tr><th>Tableau dynamique (fin)</th><td class="g">O(1)</td><td>O(n)</td><td class="g">O(1)*</td><td class="g">O(1)</td></tr>
+      <tr><th>Liste chaînée</th><td>O(n)</td><td>O(n)</td><td class="g">O(1)**</td><td class="g">O(1)**</td></tr>
+      <tr><th>Pile / file</th><td>O(n)</td><td>O(n)</td><td class="g">O(1)</td><td class="g">O(1)</td></tr>
+      <tr><th>Table de hachage</th><td>—</td><td class="g">O(1)*</td><td class="g">O(1)*</td><td class="g">O(1)*</td></tr>
+      <tr><th>Arbre de recherche équilibré</th><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+      <tr><th>Arbre de recherche non équilibré</th><td class="r">O(n)</td><td class="r">O(n)</td><td class="r">O(n)</td><td class="r">O(n)</td></tr>
+      <tr><th>Tas (heap)</th><td>O(1) min.</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+    </tbody></table></div>
+  <p class="note">* En moyenne / amorti. ** Quand on détient déjà un pointeur vers l’emplacement. Pour l’arbre non équilibré : le pire cas.</p>
+
+  <h2 class="tn-h">Tris</h2>
+  <div class="sb-cs"><table>
+    <thead><tr><th>Tri</th><th>Meilleur cas</th><th>Moyen</th><th>Pire cas</th><th>Mémoire</th><th>Stable</th></tr></thead>
+    <tbody>
+      <tr><th>Bubble / Insertion</th><td class="g">O(n)</td><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="g">O(1)</td><td>✓</td></tr>
+      <tr><th>Selection</th><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="g">O(1)</td><td>✗</td></tr>
+      <tr><th>Merge sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>✓</td></tr>
+      <tr><th>Quick sort</th><td>O(n log n)</td><td>O(n log n)</td><td class="r">O(n²)</td><td>O(log n)</td><td>✗</td></tr>
+      <tr><th>Heap sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td class="g">O(1)</td><td>✗</td></tr>
+      <tr><th>Counting / Radix</th><td class="g">O(n+k)</td><td class="g">O(n+k)</td><td class="g">O(n+k)</td><td>O(n+k)</td><td>✓</td></tr>
+    </tbody></table></div>
+  <p class="note">Stable = les éléments égaux gardent leur ordre. k = plage des valeurs. Aucun tri par comparaison n’est plus rapide que O(n log n) dans le pire cas.</p>
+  <p class="disclaimer">Les temps sont des ordres de grandeur : les constantes, le cache et le langage changent beaucoup de choses. La règle d’« environ 10⁸ opérations par seconde » est courante en concours et en examen.</p>
+  <div class="share-row no-print">
+    <button class="btn btn-line btn-sm" type="button" id="sb-print">Imprimer la fiche récapitulative</button>
+    <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Big-O en chiffres + tableaux des structures de données et des tris, pour un cours d’algorithmique ou des entretiens. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami de la fac</a>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Big-O en chiffres : combien de temps ça prendra vraiment</h2>
+  <p>Choisissez la taille de l’entrée n, une limite de temps et le nombre d’opérations par seconde (Python, Java et C++, ou C++ rapide). Le tableau montre, pour chaque complexité, de O(log n) à O(2ⁿ), le nombre d’opérations, le temps, et jusqu’à quel n on reste dans le temps imparti.</p>
+  <h3>Tableaux pour réviser</h3>
+  <p>La page contient un tableau des structures de données : le coût de l’accès, de la recherche, de l’insertion et de la suppression dans un tableau, une liste chaînée, une table de hachage, un arbre et un tas. Il y a aussi un tableau des tris : meilleur cas, cas moyen et pire cas, mémoire et stabilité. Vous pouvez imprimer une fiche récapitulative.</p>
+  <p>Les temps sont des ordres de grandeur, et la règle d’environ 10⁸ opérations par seconde est courante en concours et en examen. Pour voir un tri à l’œuvre : <a class="gold" href="/kelim/tichnut/miunim/">les tris en mouvement (en hébreu)</a>. Pour vous entraîner : <a class="gold" href="/kelim/tichnut/simulator/">simulateur d’entretien (en hébreu)</a>.</p>
+  <h3>Exemple</h3>
+  <p>Prenons n = 100 000 et une limite d’une seconde. O(n log n) représente environ 1,7 million d’opérations, qui passent vite dans n’importe quel langage. O(n²) représente 10 milliards d’opérations, qui ne passeront pas en une seconde, même en C++. C’est ainsi qu’on sait à l’avance si l’algorithme passera, avant d’écrire du code. Cela évite beaucoup d’essais et d’erreurs.</p>
+  <h3>Pour un examen, un concours ou un entretien</h3>
+  <p>En entretien d’embauche et dans les concours de programmation, on demande quelle est la complexité de la solution et si elle passera dans la limite de temps. Le tableau y répond en chiffres, et les tableaux des structures de données et des tris donnent ce qu’il faut retenir par cœur.</p>
+  <h3>Python, Java ou C++</h3>
+  <p>La vitesse dépend du langage : Python est plus lent, Java et C++ sont plus rapides. Choisissez votre langage et le tableau se met à jour. Les chiffres sont des ordres de grandeur, pas la mesure d’un ordinateur précis.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les outils de Guilad Rahamim sont créés par bienveillance : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Pour aider, envoyez cette page à un ami à qui elle peut servir. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/">demander un nouvel outil (en hébreu)</a>.</p>
+<h3>Comment repérer la complexité dans le code</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>Une seule boucle qui parcourt tous les éléments : O(n).</li>
+    <li>Une boucle dans une boucle, toutes deux sur tous les éléments : O(n²). Par exemple, tester chaque paire possible.</li>
+    <li>Une boucle qui divise l’intervalle en deux à chaque étape, comme la recherche binaire : O(log n). Pour un million d’éléments, cela ne fait qu’environ 20 étapes.</li>
+    <li>Un tri, ou une division en moitiés où chaque niveau parcourt tous les éléments : O(n log n).</li>
+    <li>Une récursion qui s’appelle deux fois à chaque étape, comme le Fibonacci naïf : O(2ⁿ). Dès n = 50, elle ne se terminera pas.</li>
+  </ul>
+  <h3>Un piège fréquent : un O(n²) caché dans une seule ligne</h3>
+  <p>Le code <code>for x in a: if x in b: ...</code> ressemble à une seule boucle. Mais si <code>b</code> est une liste, le test <code>x in b</code> parcourt toute la liste, et l’ensemble est en O(n²). Transformez <code>b</code> en ensemble avec <code>set(b)</code>, et le test tombe à O(1) en moyenne. Il en va de même pour <code>list.pop(0)</code> en Python : il décale tous les éléments, donc pour une file, utilisez<code>collections.deque</code>.</p>
+  <h3>La mémoire aussi est une complexité</h3>
+  <p>Outre le temps, il y a la complexité en espace : la quantité de mémoire dont l’algorithme a besoin. Un tri fusion classique demande O(n) de mémoire supplémentaire, et un tri par tas se contente de O(1). Une matrice n sur n occupe O(n²), et pour n = 100 000 cela fait déjà dix milliards de cases, bien plus que ce que contient la mémoire d’un ordinateur ordinaire.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Qu’est-ce que la complexité en temps ?</summary><p>C’est la façon dont le temps augmente quand l’entrée grandit. O(n) augmente au même rythme, O(n²) au carré. Dans le calculateur, vous le voyez en secondes.</p></details>
+  <details><summary>Jusqu’à quel n une solution en O(n²) passe-t-elle en une seconde ?</summary><p>Environ 10 000 en C++, avec 10⁸ opérations par seconde. Le calculateur calcule selon ce que vous choisissez.</p></details>
+  <details><summary>Quelle est la complexité d’une table de hachage ?</summary><p>La recherche, l’insertion et la suppression sont en O(1) en moyenne. C’est indiqué dans le tableau, avec des remarques.</p></details>
+  <details><summary>Peut-on imprimer ?</summary><p>Oui, il y a un bouton « Imprimer la fiche récapitulative ».</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Est-ce que ça marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, et il n’y a rien à installer.</p></details>
+  <details><summary>Comment connaître la complexité de mon code ?</summary><p>On compte les boucles imbriquées. Une seule boucle sur tous les éléments est en O(n), deux boucles imbriquées en O(n²), et une division en deux à chaque étape en O(log n). Faites aussi attention aux opérations qui paraissent simples, comme une recherche dans une liste, qui sont elles-mêmes en O(n).</p></details>
+  <details><summary>Quelle est la différence entre O(n log n) et O(n²) en chiffres ?</summary><p>Pour n = un million, O(n log n) représente environ 20 millions d’opérations, moins d’une seconde. O(n²) représente un million de millions d’opérations, plusieurs heures même dans un langage rapide.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,3 +1,4 @@
+var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
 /* Shared iPhone install panel for /kelim/iphone/* pages.
    Shows only on iPhone/iPad when the page is not already opened from the home screen.
    Uses the same "closed" key as the site-wide install bar in kelim.js, so one dismiss covers both. */
@@ -18,19 +19,19 @@
 
   function build(box) {
     var steps = inApp
-      ? '<li>הדף נפתח בתוך אפליקציה (ווטסאפ, פייסבוק או אחרת). לוחצים על <b>⋯</b> או על החץ, ובוחרים <b>פתיחה ב-Safari</b>.</li>' +
-        '<li>ב-Safari לוחצים על כפתור <b>השיתוף</b> <span class="ipi-ic">' + SHARE + '</span> (אם לא רואים אותו, קודם על <b>⋯</b>).</li>' +
-        '<li>בוחרים <b>הוספה למסך הבית</b> <span class="ipi-ic">' + PLUS + '</span> ואז <b>הוסף</b>.</li>'
-      : '<li>לוחצים על כפתור <b>השיתוף</b> <span class="ipi-ic">' + SHARE + '</span> בתחתית המסך (בגרסאות חדשות: קודם על <b>⋯</b>).</li>' +
-        '<li>גוללים מעט ובוחרים <b>הוספה למסך הבית</b> <span class="ipi-ic">' + PLUS + '</span>.</li>' +
-        '<li>לוחצים <b>הוסף</b>. מעכשיו הכלי נפתח מהאייקון, במסך מלא, כמו אפליקציה.</li>';
+      ? L10N({ he: '<li>הדף נפתח בתוך אפליקציה (ווטסאפ, פייסבוק או אחרת). לוחצים על <b>⋯</b> או על החץ, ובוחרים <b>פתיחה ב-Safari</b>.</li>', fr: '<li>La page est ouverte dans une application (WhatsApp, Facebook ou autre). Touchez <b>⋯</b> ou la flèche, puis choisissez <b>Ouvrir dans Safari</b>.</li>' }) +
+        L10N({ he: '<li>ב-Safari לוחצים על כפתור <b>השיתוף</b> <span class="ipi-ic">', fr: '<li>Dans Safari, touchez le bouton <b>Partager</b> <span class="ipi-ic">' }) + SHARE + L10N({ he: '</span> (אם לא רואים אותו, קודם על <b>⋯</b>).</li>', fr: '</span> (si vous ne le voyez pas, touchez d’abord <b>⋯</b>).</li>' }) +
+        L10N({ he: '<li>בוחרים <b>הוספה למסך הבית</b> <span class="ipi-ic">', fr: '<li>Choisissez <b>Sur l’écran d’accueil</b> <span class="ipi-ic">' }) + PLUS + L10N({ he: '</span> ואז <b>הוסף</b>.</li>', fr: '</span> puis <b>Ajouter</b>.</li>' })
+      : L10N({ he: '<li>לוחצים על כפתור <b>השיתוף</b> <span class="ipi-ic">', fr: '<li>Touchez le bouton <b>Partager</b> <span class="ipi-ic">' }) + SHARE + L10N({ he: '</span> בתחתית המסך (בגרסאות חדשות: קודם על <b>⋯</b>).</li>', fr: '</span> en bas de l’écran (sur les versions récentes : d’abord <b>⋯</b>).</li>' }) +
+        L10N({ he: '<li>גוללים מעט ובוחרים <b>הוספה למסך הבית</b> <span class="ipi-ic">', fr: '<li>Faites défiler un peu et choisissez <b>Sur l’écran d’accueil</b> <span class="ipi-ic">' }) + PLUS + '</span>.</li>' +
+        L10N({ he: '<li>לוחצים <b>הוסף</b>. מעכשיו הכלי נפתח מהאייקון, במסך מלא, כמו אפליקציה.</li>', fr: '<li>Touchez <b>Ajouter</b>. Désormais l’outil s’ouvre depuis l’icône, en plein écran, comme une application.</li>' });
     box.innerHTML =
-      '<div class="ipi" role="region" aria-label="התקנה במסך הבית של האייפון">' +
-      '<button type="button" class="ipi-x" aria-label="לסגור את הסבר ההתקנה">×</button>' +
-      '<div class="ipi-pic" aria-hidden="true"><div class="ipi-phone"><span class="ipi-icon">כ</span><span class="ipi-bar">' + SHARE + '</span></div></div>' +
-      '<div class="ipi-txt"><b class="ipi-h">📲 להתקין את הכלי באייפון, ב-3 לחיצות</b>' +
+      L10N({ he: '<div class="ipi" role="region" aria-label="התקנה במסך הבית של האייפון">', fr: '<div class="ipi" role="region" aria-label="Installation sur l’écran d’accueil de l’iPhone">' }) +
+      L10N({ he: '<button type="button" class="ipi-x" aria-label="לסגור את הסבר ההתקנה">×</button>', fr: '<button type="button" class="ipi-x" aria-label="Fermer l’explication d’installation">×</button>' }) +
+      L10N({ he: '<div class="ipi-pic" aria-hidden="true"><div class="ipi-phone"><span class="ipi-icon">כ</span><span class="ipi-bar">', fr: '<div class="ipi-pic" aria-hidden="true"><div class="ipi-phone"><span class="ipi-icon">O</span><span class="ipi-bar">' }) + SHARE + '</span></div></div>' +
+      L10N({ he: '<div class="ipi-txt"><b class="ipi-h">📲 להתקין את הכלי באייפון, ב-3 לחיצות</b>', fr: '<div class="ipi-txt"><b class="ipi-h">📲 Installer l’outil sur l’iPhone en 3 touches</b>' }) +
       '<ol class="ipi-steps">' + steps + '</ol>' +
-      '<p class="ipi-note">בחינם, בלי App Store ובלי הרשמה. אפשר למחוק בכל רגע בלחיצה ארוכה על האייקון.</p></div></div>';
+      L10N({ he: '<p class="ipi-note">בחינם, בלי App Store ובלי הרשמה. אפשר למחוק בכל רגע בלחיצה ארוכה על האייקון.</p></div></div>', fr: '<p class="ipi-note">Gratuit, sans App Store et sans inscription. Vous pouvez le supprimer à tout moment par un appui long sur l’icône.</p></div></div>' });
     box.hidden = false;
     box.querySelector('.ipi-x').addEventListener('click', function () {
       try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
