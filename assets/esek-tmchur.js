@@ -1,22 +1,25 @@
 // מחשבון תמחור מנה (כלים לעסק קטן). הכול בדפדפן, הנתונים נשמרים רק ב-localStorage של הטלפון.
 (function () {
   'use strict';
+  var L = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
+  function tt(d) { return d[L] || d.he; }
+  function dec(x) { return L === 'fr' ? String(x).replace('.', ',') : String(x); }
   var $ = function (id) { return document.getElementById(id); };
   var form = $('tm-form'), rows = $('tm-rows'), KEY = 'esek-tmchur';
   if (!form) return;
-  function used(a, x) { if (window.toolUsed) window.toolUsed('esek_tmchur', Object.assign({ action: a }, x || {})); }
+  function used(a, x) { if (window.toolUsed) window.toolUsed('esek_tmchur' + (L === 'he' ? '' : '_' + L), Object.assign({ action: a }, x || {})); }
   function num(v) { v = String(v == null ? '' : v).replace(',', '.').replace(/[^\d.]/g, ''); var n = parseFloat(v); return isFinite(n) ? n : 0; }
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function money(n) { return (Math.round(n * 100) / 100).toLocaleString('he-IL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' ₪'; }
+  function money(n) { return (Math.round(n * 100) / 100).toLocaleString(L === 'fr' ? 'fr-FR' : 'he-IL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' ₪'; }
 
   function addRow(d) {
     d = d || {};
     var r = document.createElement('div'); r.className = 'tm-row';
-    r.innerHTML = '<input data-k="n" type="text" maxlength="40" placeholder="רכיב" aria-label="שם הרכיב">' +
-      '<input data-k="p" type="text" inputmode="decimal" maxlength="8" placeholder="מחיר ₪" aria-label="מחיר ששילמתם">' +
-      '<input data-k="q" type="text" inputmode="decimal" maxlength="8" placeholder="באריזה" aria-label="כמות באריזה">' +
-      '<input data-k="u" type="text" inputmode="decimal" maxlength="8" placeholder="במנה" aria-label="כמות במנה">' +
-      '<button type="button" class="tm-x" aria-label="למחוק רכיב">×</button>';
+    r.innerHTML = '<input data-k="n" type="text" maxlength="40" placeholder="' + tt({ he: 'רכיב', fr: 'Ingrédient' }) + '" aria-label="' + tt({ he: 'שם הרכיב', fr: 'Nom de l’ingrédient' }) + '">' +
+      '<input data-k="p" type="text" inputmode="decimal" maxlength="8" placeholder="' + tt({ he: 'מחיר ₪', fr: 'Prix ₪' }) + '" aria-label="' + tt({ he: 'מחיר ששילמתם', fr: 'Prix payé' }) + '">' +
+      '<input data-k="q" type="text" inputmode="decimal" maxlength="8" placeholder="' + tt({ he: 'באריזה', fr: 'Emballage' }) + '" aria-label="' + tt({ he: 'כמות באריזה', fr: 'Quantité dans l’emballage' }) + '">' +
+      '<input data-k="u" type="text" inputmode="decimal" maxlength="8" placeholder="' + tt({ he: 'במנה', fr: 'Par plat' }) + '" aria-label="' + tt({ he: 'כמות במנה', fr: 'Quantité dans le plat' }) + '">' +
+      '<button type="button" class="tm-x" aria-label="' + tt({ he: 'למחוק רכיב', fr: 'Supprimer l’ingrédient' }) + '">×</button>';
     ['n', 'p', 'q', 'u'].forEach(function (k) { if (d[k] != null) r.querySelector('[data-k=' + k + ']').value = d[k]; });
     rows.appendChild(r);
     return r;
@@ -29,14 +32,14 @@
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify({ dish: $('tm-dish').value, rows: readRows(), pack: $('tm-pack').value, waste: $('tm-waste').value, target: $('tm-target').value, vat: $('tm-vat').value, price: $('tm-price').value, qty: $('tm-qty').value })); } catch (e) {}
   }
-  var SAMPLE = [{ n: 'בשר טחון', p: '62', q: '1000', u: '200' }, { n: 'לחמנייה', p: '14', q: '8', u: '1' }, { n: 'חסה, עגבנייה, מלפפון חמוץ', p: '20', q: '10', u: '1' }, { n: 'רוטב ושמן', p: '25', q: '50', u: '1' }, { n: 'צ\'יפס (מנה)', p: '9', q: '', u: '' }];
+  var SAMPLE = [{ n: tt({ he: 'בשר טחון', fr: 'Viande hachée' }), p: '62', q: '1000', u: '200' }, { n: tt({ he: 'לחמנייה', fr: 'Pain à burger' }), p: '14', q: '8', u: '1' }, { n: tt({ he: 'חסה, עגבנייה, מלפפון חמוץ', fr: 'Salade, tomate, cornichon' }), p: '20', q: '10', u: '1' }, { n: tt({ he: 'רוטב ושמן', fr: 'Sauce et huile' }), p: '25', q: '50', u: '1' }, { n: tt({ he: 'צ\'יפס (מנה)', fr: 'Frites (portion)' }), p: '9', q: '', u: '' }];
 
   rows.addEventListener('click', function (e) { var b = e.target.closest('.tm-x'); if (b) { b.parentNode.remove(); if (!rows.children.length) addRow(); save(); } });
   $('tm-add').addEventListener('click', function () { addRow().querySelector('input').focus(); });
   $('tm-sample').addEventListener('click', function () {
-    if (readRows().some(function (r) { return r.n || r.p; }) && !confirm('להחליף את מה שכתבתם בדוגמה?')) return;
+    if (readRows().some(function (r) { return r.n || r.p; }) && !confirm(tt({ he: 'להחליף את מה שכתבתם בדוגמה?', fr: 'Remplacer ce que vous avez saisi par l’exemple ?' }))) return;
     rows.innerHTML = ''; SAMPLE.forEach(addRow);
-    $('tm-dish').value = 'המבורגר 200 גרם'; $('tm-pack').value = '1.2'; $('tm-price').value = '58'; $('tm-qty').value = '400';
+    $('tm-dish').value = tt({ he: 'המבורגר 200 גרם', fr: 'Hamburger 200 g' }); $('tm-pack').value = '1.2'; $('tm-price').value = '58'; $('tm-qty').value = '400';
     save(); used('sample');
   });
   form.addEventListener('input', save);
@@ -51,33 +54,33 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var items = readRows().filter(function (r) { return num(r.p) > 0; });
-    if (!items.length) { $('tm-res').hidden = false; $('tm-res').innerHTML = '<p>כתבו לפחות רכיב אחד עם מחיר.</p>'; return; }
+    if (!items.length) { $('tm-res').hidden = false; $('tm-res').innerHTML = tt({ he: '<p>כתבו לפחות רכיב אחד עם מחיר.</p>', fr: '<p>Indiquez au moins un ingrédient avec un prix.</p>' }); return; }
     var sum = 0, lines = [];
     items.forEach(function (r) {
       var p = num(r.p), q = num(r.q), u = num(r.u), c = q > 0 && u > 0 ? p / q * u : p;
-      sum += c; lines.push({ n: r.n || 'רכיב', c: c });
+      sum += c; lines.push({ n: r.n || tt({ he: 'רכיב', fr: 'Ingrédient' }), c: c });
     });
     var pack = num($('tm-pack').value), waste = Math.min(num($('tm-waste').value), 100), target = num($('tm-target').value), vat = num($('tm-vat').value);
     if (target <= 0 || target >= 100) { target = 30; $('tm-target').value = '30'; }
     var cost = (sum + pack) * (1 + waste / 100);
     var exV = cost / (target / 100), incV = exV * (1 + vat / 100), sugg = Math.ceil(incV);
-    var cur = num($('tm-price').value), qty = num($('tm-qty').value), dish = $('tm-dish').value.trim() || 'המנה';
-    var h = '<h3>' + esc(dish) + ': עלות ' + money(cost) + '</h3>';
-    h += '<p class="tm-big">מחיר מומלץ בתפריט: <b>' + sugg + ' ₪</b> <span>כולל מע"מ, לעלות חומרי גלם של ' + target + '%</span></p>';
+    var cur = num($('tm-price').value), qty = num($('tm-qty').value), dish = $('tm-dish').value.trim() || tt({ he: 'המנה', fr: 'Le plat' });
+    var h = '<h3>' + esc(dish) + tt({ he: ': עלות ', fr: ' : coût ' }) + money(cost) + '</h3>';
+    h += '<p class="tm-big">' + tt({ he: 'מחיר מומלץ בתפריט: ', fr: 'Prix conseillé sur le menu : ' }) + '<b>' + sugg + ' ₪</b> <span>' + tt({ he: 'כולל מע"מ, לעלות חומרי גלם של ', fr: 'TVA comprise, pour un coût matières de ' }) + dec(target) + '%</span></p>';
     h += '<table class="tm-t"><tbody>' + lines.map(function (l) { return '<tr><td>' + esc(l.n) + '</td><td>' + money(l.c) + '</td></tr>'; }).join('') +
-      (pack ? '<tr><td>אריזה</td><td>' + money(pack) + '</td></tr>' : '') +
-      (waste ? '<tr><td>פחת (' + waste + '%)</td><td>' + money((sum + pack) * waste / 100) + '</td></tr>' : '') +
-      '<tr class="tot"><td>עלות המנה</td><td>' + money(cost) + '</td></tr></tbody></table>';
-    var sum2 = dish + ': עלות ' + money(cost) + ', מחיר מומלץ ' + sugg + ' ₪ כולל מע"מ (עלות חומרי גלם ' + target + '%).';
-    h += '<p>מחיר לפני מע"מ: ' + money(exV) + ' · רווח למנה לפני הוצאות קבועות: ' + money(exV - cost) + '</p>';
+      (pack ? '<tr><td>' + tt({ he: 'אריזה', fr: 'Emballage' }) + '</td><td>' + money(pack) + '</td></tr>' : '') +
+      (waste ? '<tr><td>' + tt({ he: 'פחת', fr: 'Pertes' }) + ' (' + dec(waste) + '%)</td><td>' + money((sum + pack) * waste / 100) + '</td></tr>' : '') +
+      '<tr class="tot"><td>' + tt({ he: 'עלות המנה', fr: 'Coût du plat' }) + '</td><td>' + money(cost) + '</td></tr></tbody></table>';
+    var sum2 = dish + tt({ he: ': עלות ', fr: ' : coût ' }) + money(cost) + tt({ he: ', מחיר מומלץ ', fr: ', prix conseillé ' }) + sugg + tt({ he: ' ₪ כולל מע"מ (עלות חומרי גלם ', fr: ' ₪ TVA comprise (coût matières ' }) + dec(target) + '%).';
+    h += '<p>' + tt({ he: 'מחיר לפני מע"מ: ', fr: 'Prix hors TVA : ' }) + money(exV) + ' · ' + tt({ he: 'רווח למנה לפני הוצאות קבועות: ', fr: 'marge par plat avant charges fixes : ' }) + money(exV - cost) + '</p>';
     if (cur > 0) {
       var exCur = cur / (1 + vat / 100), pct = cost / exCur * 100, prof = exCur - cost;
-      var verdict = pct <= 28 ? 'מצוין, יש מקום להנחות ולמבצעים.' : pct <= 35 ? 'תקין לעסק אוכל.' : 'גבוה: או שהמחיר נמוך מדי, או שהמנה יקרה להכנה. כדאי לבדוק מחיר או כמויות.';
-      h += '<p class="tm-cur">במחיר שלכם היום (' + money(cur) + '): עלות חומרי גלם <b>' + (Math.round(pct * 10) / 10) + '%</b>, רווח למנה ' + money(prof) + '. ' + verdict + '</p>';
-      sum2 += ' במחיר היום ' + money(cur) + ': ' + (Math.round(pct * 10) / 10) + '% עלות, רווח ' + money(prof) + ' למנה.';
-      if (qty > 0) { h += '<p>רווח חודשי מהמנה הזאת, ' + qty + ' מנות: <b>' + money(prof * qty) + '</b>. אם תעלו למחיר המומלץ: ' + money((sugg / (1 + vat / 100) - cost) * qty) + '.</p>'; }
+      var verdict = pct <= 28 ? tt({ he: 'מצוין, יש מקום להנחות ולמבצעים.', fr: 'Excellent : il y a de la place pour des remises et des promotions.' }) : pct <= 35 ? tt({ he: 'תקין לעסק אוכל.', fr: 'Correct pour un commerce de restauration.' }) : tt({ he: 'גבוה: או שהמחיר נמוך מדי, או שהמנה יקרה להכנה. כדאי לבדוק מחיר או כמויות.', fr: 'Élevé : soit le prix est trop bas, soit le plat coûte cher à préparer. Vérifiez le prix ou les quantités.' });
+      h += '<p class="tm-cur">' + tt({ he: 'במחיר שלכם היום (', fr: 'À votre prix actuel (' }) + money(cur) + tt({ he: '): עלות חומרי גלם <b>', fr: ') : coût matières <b>' }) + dec(Math.round(pct * 10) / 10) + '%</b>' + tt({ he: ', רווח למנה ', fr: ', marge par plat ' }) + money(prof) + '. ' + verdict + '</p>';
+      sum2 += tt({ he: ' במחיר היום ', fr: ' Au prix actuel ' }) + money(cur) + tt({ he: ': ', fr: ' : ' }) + dec(Math.round(pct * 10) / 10) + tt({ he: '% עלות, רווח ', fr: ' % de coût, marge ' }) + money(prof) + tt({ he: ' למנה.', fr: ' par plat.' });
+      if (qty > 0) { h += '<p>' + tt({ he: 'רווח חודשי מהמנה הזאת, ', fr: 'Marge mensuelle sur ce plat, ' }) + qty + tt({ he: ' מנות: ', fr: ' plats : ' }) + '<b>' + money(prof * qty) + '</b>. ' + tt({ he: 'אם תעלו למחיר המומלץ: ', fr: 'Si vous passez au prix conseillé : ' }) + money((sugg / (1 + vat / 100) - cost) * qty) + '.</p>'; }
     }
-    h += '<table class="tm-t"><caption>המחיר בתפריט לפי אחוז עלות</caption><tbody>' + [25, 30, 35].map(function (t) { return '<tr><td>' + t + '% עלות חומרי גלם</td><td>' + Math.ceil(cost / (t / 100) * (1 + vat / 100)) + ' ₪</td></tr>'; }).join('') + '</tbody></table>';
+    h += '<table class="tm-t"><caption>' + tt({ he: 'המחיר בתפריט לפי אחוז עלות', fr: 'Prix du menu selon le pourcentage de coût' }) + '</caption><tbody>' + [25, 30, 35].map(function (t) { return '<tr><td>' + t + tt({ he: '% עלות חומרי גלם', fr: ' % de coût matières' }) + '</td><td>' + Math.ceil(cost / (t / 100) * (1 + vat / 100)) + ' ₪</td></tr>'; }).join('') + '</tbody></table>';
     var el = $('tm-res'); el.innerHTML = h; el.hidden = false; $('tm-share').hidden = false;
     summary = sum2;
     $('tm-wa').href = 'https://wa.me/?text=' + encodeURIComponent(sum2);
@@ -86,7 +89,7 @@
   });
   $('tm-copy').addEventListener('click', function () {
     var b = this;
-    (navigator.clipboard ? navigator.clipboard.writeText(summary) : Promise.reject()).then(function () { b.textContent = 'הועתק ✓'; used('copy'); }).catch(function () {});
+    (navigator.clipboard ? navigator.clipboard.writeText(summary) : Promise.reject()).then(function () { b.textContent = tt({ he: 'הועתק ✓', fr: 'Copié ✓' }); used('copy'); }).catch(function () {});
   });
   $('tm-wa').addEventListener('click', function () { used('wa'); });
 })();

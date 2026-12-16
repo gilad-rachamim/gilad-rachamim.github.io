@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "esek",
+ "nav": "tmchur",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "esek_tmchur_fr",
+ "title": "Calcul du prix de revient d'un plat, gratuit",
+ "description": "Calcul du prix de revient d'un plat : saisissez vos ingrédients, obtenez le coût, le prix conseillé TVA comprise et la marge. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment calculer le prix de revient d'un plat au restaurant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vous calculez le coût de tous les ingrédients du plat, vous ajoutez l’emballage et les pertes, puis vous divisez par le pourcentage de matières premières souhaité, en général de 28 à 35 %.\"}}, {\"@type\": \"Question\", \"name\": \"Quel est un bon pourcentage de matières premières ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Autour de 30 % du prix de vente hors TVA. Cela dépend du type de plat et du commerce.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il calculer avec la TVA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le coût se calcule hors TVA, et le prix du menu TVA comprise. Le calculateur affiche les deux.\"}}, {\"@type\": \"Question\", \"name\": \"Que sont les pertes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Des matières premières abîmées, renversées ou restées dans l’assiette. La valeur par défaut est de 5 %, et vous pouvez la modifier.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer un ingrédient acheté au kilo et utilisé en grammes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Indiquez le prix du kilo, 1000 comme quantité dans l’emballage, et les grammes utilisés dans le plat. Les quantités sont dans la même unité.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sans inscription et sans publicité, et les données restent sur le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Cela fonctionne-t-il aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme dans celui de l’ordinateur, et il n’y a rien à installer.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer le pourcentage de matières premières ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vous divisez le coût du plat par le prix de vente hors TVA et vous multipliez par cent.\"}}, {\"@type\": \"Question\", \"name\": \"L’emballage pour la livraison est-il inclus dans le coût ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, si le plat est aussi vendu en livraison. Ajoutez-le dans le champ « Emballage ».\"}}, {\"@type\": \"Question\", \"name\": \"À quelle fréquence faut-il refaire le calcul ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quand un fournisseur augmente un prix, et au moins une fois par trimestre.\"}}, {\"@type\": \"Question\", \"name\": \"Mes données sont-elles enregistrées sur un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elles sont enregistrées uniquement sur votre téléphone.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-tmchur.js\" defer></script>",
+ "og_title": "Calcul du prix de revient d'un plat : combien il coûte, à quel prix le vendre – gratuit",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Prix de revient d'un plat",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calcul du prix de revient d'un plat</h1>
+  <p class="sub">Indiquez ce qui entre dans le plat et ce que vous avez payé : vous voyez combien le plat vous coûte, à quel prix le vendre et ce qu’il vous reste en poche. Gratuit, sur téléphone, sans inscription.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="tm-form" novalidate>
+    <div class="field"><label for="tm-dish">Nom du plat</label><input id="tm-dish" type="text" maxlength="60" placeholder="Par exemple : hamburger 200 g"></div>
+    <div class="field"><span class="lbl">Ingrédients du plat</span>
+      <div id="tm-rows" class="tm-rows"></div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-add">+ Ajouter un ingrédient</button>
+      <button class="btn btn-line btn-sm" type="button" id="tm-sample">Remplir un exemple de hamburger</button>
+      <p class="es-hint">Sur chaque ligne : ce que vous avez acheté, ce que vous avez payé, la quantité dans l’emballage et la quantité utilisée dans le plat, dans la même unité. Par exemple, un kilo de tomates à 8 ₪ et 150 g par plat : prix <code>8</code>, dans l’emballage <code>1000</code>, dans le plat <code>150</code>. Si vous connaissez déjà le prix de l’ingrédient pour un plat, indiquez seulement le prix et laissez le reste vide.</p>
+    </div>
+    <div class="es-row">
+      <div class="field"><label for="tm-pack">Emballage par plat (₪)</label><input id="tm-pack" type="text" inputmode="decimal" maxlength="8" placeholder="0.80"></div>
+      <div class="field"><label for="tm-waste">Pertes et déchets (%)</label><input id="tm-waste" type="text" inputmode="decimal" maxlength="5" value="5"></div>
+    </div>
+    <div class="es-row">
+      <div class="field"><label for="tm-target">Pourcentage de matières premières souhaité</label><input id="tm-target" type="text" inputmode="decimal" maxlength="5" value="30"></div>
+      <div class="field"><label for="tm-vat">TVA (%)</label><input id="tm-vat" type="text" inputmode="decimal" maxlength="5" value="18"></div>
+    </div>
+    <div class="es-row">
+      <div class="field"><label for="tm-price">Prix actuel sur le menu, TVA comprise <span class="opt">(facultatif)</span></label><input id="tm-price" type="text" inputmode="decimal" maxlength="8" placeholder="58"></div>
+      <div class="field"><label for="tm-qty">Nombre de plats vendus par mois <span class="opt">(facultatif)</span></label><input id="tm-qty" type="text" inputmode="numeric" maxlength="6" placeholder="400"></div>
+    </div>
+    <button class="btn btn-gold btn-block" type="submit">Calculer le plat</button>
+    <p class="privacy">Les données restent sur votre téléphone et ne sont envoyées nulle part.</p>
+  </form>
+  <div class="res" id="tm-res" data-brand-result aria-live="polite" hidden></div>
+  <div class="share-row" id="tm-share" hidden>
+    <button class="btn btn-gold btn-sm" type="button" id="tm-copy">Copier le résumé</button>
+    <a class="btn btn-line btn-sm" id="tm-wa" href="#" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
+  </div>
+  <p class="disclaimer">Ce calcul est une estimation générale et non un conseil professionnel. Les pourcentages de coût varient selon le type de commerce, et les salaires, le loyer et l’électricité ne sont pas inclus dans le coût des matières premières. Le taux de TVA par défaut est de 18 % ; pensez à vérifier qu’il est à jour.</p>
+  <p class="disclaimer">Fait partie des<a class="gold" href="/esek/fr/">outils pour petite entreprise</a>. Il manque quelque chose ? <a class="gold" href="/kelim/bakasha/">Dites-le-moi (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Prix de revient d'un plat : pourquoi c’est la première chose à vérifier</h2>
+  <p>La plupart des petits commerces de restauration fixent leur prix d’après ce que fait payer le concurrent de la rue d’à côté. Le problème, c’est que le concurrent a d’autres fournisseurs, un autre loyer et un autre niveau de pertes. Calculer le prix de revient d’un plat vous dit combien votre plat vous coûte vraiment, et de là vient le prix qui laisse une marge. Le calculateur le fait en une minute, sans tableur.</p>
+  <h3>Comment calculer le prix de revient d’un plat, étape par étape</h3>
+  <p>Notez chaque ingrédient qui entre dans le plat, y compris l’huile, la sauce, le pain et la salade d’accompagnement. Pour chaque ingrédient, calculez combien coûte la quantité utilisée : prix de l’emballage divisé par la quantité de l’emballage, multiplié par la quantité dans le plat. Ajoutez l’emballage pour la livraison ou la vente à emporter, et un petit pourcentage de pertes pour ce qui s’abîme ou reste dans l’assiette. Le total est le coût du plat.</p>
+  <p>Ensuite, vous divisez ce coût par le pourcentage de matières premières souhaité. Si le plat coûte 14 ₪ et que vous visez 30 %, le prix hors TVA est de 14 divisé par 0,30, soit environ 46,7 ₪. Vous ajoutez la TVA et vous obtenez le prix à écrire sur le menu.</p>
+  <h3>Quel pourcentage de matières premières viser</h3>
+  <p>Dans la restauration, on vise en général autour de 30 % du prix de vente hors TVA, en vérifiant chaque plat séparément. Les pizzas, les pâtes et les plats à base de pâte ressortent le plus souvent plus bas, les plats de viande et de poisson plus haut. Un plat à pourcentage élevé n’est pas forcément mauvais : s’il attire les clients et qu’il se vend avec une boisson et un dessert, il peut être l’outil marketing du menu. C’est pourquoi le calculateur affiche aussi la marge par plat et la marge mensuelle.</p>
+  <h3>Prix hors TVA et TVA comprise</h3>
+  <p>Le coût des matières premières et la marge sont calculés hors TVA, car la TVA revient à l’État. Le prix du menu est le prix TVA comprise. Si le client paie 58 ₪, votre recette pour le plat n’est que de 49,2 ₪. Le calculateur distingue les deux pour que vous ne vous trompiez pas.</p>
+  <h3>Que faire après le calcul</h3>
+  <p>Mettez à jour le prix dans le<a class="gold" href="/esek/tafrit/">menu digital (en hébreu)</a> et imprimez un nouveau QR code pour la table, puis lancez une promotion avec une <a class="gold" href="/esek/mivtza/">annonce de promotion pour statut (en hébreu)</a> uniquement sur les plats dont la marge permet une remise. Pour l’ouverture d’un nouveau commerce, il y a une <a class="gold" href="/esek/ptiha/">liste de contrôle d’ouverture (en hébreu)</a>, et pour envoyer des messages aux clients, il y a une <a class="gold" href="/esek/tfutsa/">liste de diffusion WhatsApp (en hébreu)</a>. Tous les outils sont gratuits : <a class="gold" href="/esek/fr/">tous les outils pour petite entreprise</a>.</p>
+  <h3>Erreurs fréquentes dans le calcul des prix</h3>
+  <p>La première erreur est d’oublier les petits ingrédients : huile, épices, serviette, boîte et sachet. Chacun coûte quelques centimes, mais ensemble ils peuvent représenter plusieurs shekels par plat. La deuxième erreur est de calculer d’après le prix promotionnel d’un fournisseur qui ne reviendra pas. Calculez d’après le prix normal et considérez la promotion comme un bonus. La troisième erreur est d’ignorer les pertes, car les légumes s’abîment et une partie de la nourriture revient dans l’assiette.</p>
+  <h3>Comment utiliser le résultat</h3>
+  <p>Le prix conseillé est un point de départ et non un verdict. Comparez-le à ce que les clients de votre quartier acceptent de payer ; s’il est trop élevé, voyez si vous pouvez réduire la quantité, remplacer un ingrédient ou ajouter un supplément qui justifie le prix. Un plat qui se vend bien et dont le coût est élevé reste rentable s’il amène des clients qui achètent aussi une boisson et un dessert.</p>
+  <h3>À quelle fréquence refaire le calcul</h3>
+  <p>Les prix des matières premières changent ; refaites donc le calcul chaque fois qu’un fournisseur augmente un prix, et au moins une fois par trimestre. L’outil conserve les données sur votre téléphone, vous pouvez donc ne mettre à jour que ce qui a changé.</p>
+  <p>La date de déclaration approche ? <a class="gold" href="/kelim/cheshbon/doch-maam/">Rapport de TVA à partir des factures (en hébreu)</a>, gratuit.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment calculer le prix de revient d'un plat au restaurant ?</summary><p>Vous calculez le coût de tous les ingrédients du plat, vous ajoutez l’emballage et les pertes, puis vous divisez par le pourcentage de matières premières souhaité, en général de 28 à 35 %.</p></details>
+  <details><summary>Quel est un bon pourcentage de matières premières ?</summary><p>Autour de 30 % du prix de vente hors TVA. Cela dépend du type de plat et du commerce.</p></details>
+  <details><summary>Faut-il calculer avec la TVA ?</summary><p>Le coût se calcule hors TVA, et le prix du menu TVA comprise. Le calculateur affiche les deux.</p></details>
+  <details><summary>Que sont les pertes ?</summary><p>Des matières premières abîmées, renversées ou restées dans l’assiette. La valeur par défaut est de 5 %, et vous pouvez la modifier.</p></details>
+  <details><summary>Comment calculer un ingrédient acheté au kilo et utilisé en grammes ?</summary><p>Indiquez le prix du kilo, 1000 comme quantité dans l’emballage, et les grammes utilisés dans le plat. Les quantités sont dans la même unité.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Sans inscription et sans publicité, et les données restent sur le téléphone.</p></details>
+  <details><summary>Cela fonctionne-t-il aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme dans celui de l’ordinateur, et il n’y a rien à installer.</p></details>
+  <details><summary>Comment calculer le pourcentage de matières premières ?</summary><p>Vous divisez le coût du plat par le prix de vente hors TVA et vous multipliez par cent.</p></details>
+  <details><summary>L’emballage pour la livraison est-il inclus dans le coût ?</summary><p>Oui, si le plat est aussi vendu en livraison. Ajoutez-le dans le champ « Emballage ».</p></details>
+  <details><summary>À quelle fréquence faut-il refaire le calcul ?</summary><p>Quand un fournisseur augmente un prix, et au moins une fois par trimestre.</p></details>
+  <details><summary>Mes données sont-elles enregistrées sur un serveur ?</summary><p>Non. Elles sont enregistrées uniquement sur votre téléphone.</p></details>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "איך מתמחרים מנה במסעדה?", "acceptedAnswer": {"@type": "Answer", "text": "מחשבים את עלות כל הרכיבים במנה, מוסיפים אריזה ופחת, ומחלקים באחוז עלות חומרי הגלם הרצוי, בדרך כלל 28 עד 35 אחוז."}}, {"@type": "Question", "name": "מה אחוז עלות חומרי גלם טוב?", "acceptedAnswer": {"@type": "Answer", "text": "סביב 30 אחוז ממחיר המכירה ללא מע\"מ. תלוי בסוג המנה ובעסק."}}, {"@type": "Question", "name": "האם לחשב עם מע\"מ?", "acceptedAnswer": {"@type": "Answer", "text": "את העלות מחשבים בלי מע\"מ, ואת המחיר בתפריט כולל מע\"מ. המחשבון מציג את שניהם."}}, {"@type": "Question", "name": "מה זה פחת?", "acceptedAnswer": {"@type": "Answer", "text": "חומר גלם שהתקלקל, נשפך או נשאר בצלחת. ברירת המחדל היא 5 אחוז, ואפשר לשנות."}}, {"@type": "Question", "name": "איך מחשבים רכיב שקונים בקילו ומשתמשים בגרמים?", "acceptedAnswer": {"@type": "Answer", "text": "מכניסים את המחיר של הקילו, 1000 בכמות באריזה, ואת הגרמים שבמנה. הכמויות באותה יחידה."}}, {"@type": "Question", "name": "זה בחינם?", "acceptedAnswer": {"@type": "Answer", "text": "כן. בלי הרשמה ובלי פרסומות, והנתונים נשארים בטלפון."}}, {"@type": "Question", "name": "זה עובד גם בטלפון?", "acceptedAnswer": {"@type": "Answer", "text": "כן. הדף נפתח בדפדפן של הטלפון ושל המחשב, ולא צריך להתקין שום דבר."}}, {"@type": "Question", "name": "איך מחשבים אחוז עלות חומרי גלם?", "acceptedAnswer": {"@type": "Answer", "text": "מחלקים את עלות המנה במחיר המכירה לפני מע\"מ ומכפילים במאה."}}, {"@type": "Question", "name": "האם אריזה למשלוח נכללת בעלות?", "acceptedAnswer": {"@type": "Answer", "text": "כן, אם המנה נמכרת גם במשלוח. מוסיפים אותה בשדה האריזה."}}, {"@type": "Question", "name": "כל כמה זמן כדאי לחשב מחדש?", "acceptedAnswer": {"@type": "Answer", "text": "כשספק מעלה מחיר, ולפחות פעם ברבעון."}}, {"@type": "Question", "name": "הנתונים שלי נשמרים בשרת?", "acceptedAnswer": {"@type": "Answer", "text": "לא. הם נשמרים רק בטלפון שלכם."}}]}</script>
+<!--/seo-txt-->
