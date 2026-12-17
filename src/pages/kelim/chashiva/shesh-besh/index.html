@@ -4,6 +4,7 @@
  "tool": "chashiva_shesh",
  "title": "שש בש אונליין בחינם בעברית: נגד המחשב או עם חבר בווטסאפ | הכלים של גילעד רחמים",
  "description": "שש בש אונליין בעברית, בחינם ובלי פרסומות: אתגר יומי, מאמן שמסביר, נגד המחשב בשלוש רמות, עם חבר בווטסאפ או שניים על טלפון אחד. כל החוקים, כולל מרס. בלי הרשמה.",
+ "og_image": "og/kelim-chashiva-shesh-besh-2.jpg",
  "og_title": "שש-בש – לשחק עם חבר בווטסאפ, בחינם",
  "priority": "0.7",
  "crumbs": [
@@ -34,14 +35,18 @@
   <p class="sb-turnbar" id="sb-turnbar" hidden></p>
   <div class="ch-bar"><span id="sb-status" aria-live="polite"></span></div>
   <div class="sb-wrap">
-    <div class="sb-board" id="sb-board" aria-label="לוח שש-בש"></div>
-    <div class="sb-side"><div id="sb-off"></div><div class="sb-dice" id="sb-dice" dir="ltr" aria-live="polite"></div></div>
+    <div class="sb-stage" data-theme="sea">
+      <div class="sb-board" id="sb-board" aria-label="לוח שש-בש"></div>
+      <div class="sb-mid"><div class="sb-dice" id="sb-dice" dir="ltr" aria-live="polite"></div><button type="button" id="sb-roll">🎲 להטיל קוביות</button><button type="button" id="sb-end" hidden>✓ סיום התור</button></div>
+    </div>
+    <div class="sb-side"><div id="sb-off"></div></div>
     <p class="sb-pips" id="sb-pips"></p>
   </div>
-  <div class="ch-tools"><button type="button" id="sb-roll" class="on">🎲 להטיל קוביות</button><button type="button" id="sb-end" hidden>✓ סיום התור</button><button type="button" id="sb-reset" hidden>↶ להתחיל את התור מחדש</button><button type="button" id="sb-coach" hidden>💡 מה אומר המאמן?</button><button type="button" id="sb-new">🎲 משחק חדש</button></div>
+  <div class="ch-tools"><button type="button" id="sb-reset" hidden>↶ להתחיל את התור מחדש</button><button type="button" id="sb-coach" hidden>💡 מה אומר המאמן?</button><button type="button" id="sb-new">🎲 משחק חדש</button></div>
   <p class="ch-msg" id="sb-msg" aria-live="polite"></p>
   <div class="sb-tip" id="sb-tip" aria-live="polite" hidden></div>
   </div>
+  <div class="ch-chips sb-look"><span id="sb-themes" role="group" aria-label="צבע הלוח"></span><button type="button" id="sb-mute">🔊 צליל פועל</button></div>
   <div id="sb-send"></div>
   <div id="sb-win"></div>
   <details class="ch-how"><summary>איך משחקים?</summary><ul>

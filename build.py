@@ -46,7 +46,8 @@ OG_V = "6"  # גרסת תמונות השיתוף: הלוגו והצבעים הח
 def og_versioned(img):
     """תמונות השיתוף של אתר הכלים (assets/og/*.jpg ו-og-<תחום>.jpg) מקבלות ?v=OG_V אחיד, כדי לעקוף מטמון בווטסאפ ובפייסבוק."""
     name = img.split("?")[0]
-    if name == "og/matana-parasha.jpg":  # מתחלפת כל שבוע: הגרסה לפי התוכן, אחרת ווטסאפ מציג פרשה ישנה
+    # כרטיסים שנשלחים ביד ומתחלפים (פרשה: כל שבוע): הגרסה לפי התוכן, אחרת ווטסאפ מציג תמונה ישנה
+    if name.startswith(("og/matana-", "og-shmor")):
         return name + "?v=" + hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
     if name.startswith("og/") or re.fullmatch(r"og-(kelim|kodesh|nefesh|esek|bait|kesef|limudim|matana)\.jpg", name):
         return name + "?v=" + OG_V
@@ -1866,7 +1867,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     og_default = og_own + "?v=" + OG_V if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
     # דפי המתנה (29.11.2026): הקישור נשלח בווטסאפ, ולכן צריך תמונת שיתוף של מיזם הכלים (חוץ מדפי המוהל)
     if url_path.startswith("/matana/") and not url_path.startswith("/matana/mohel-kurs"):
-        og_default = "og-matana.jpg?v=1"  # בלי "בלי הרשמה": בדפים האלה משאירים מייל
+        og_default = og_own if (ROOT / "assets" / og_own).exists() else "og-matana.jpg?v=1"  # בלי "בלי הרשמה": בדפים האלה משאירים מייל
     # תיאור השיתוף (og:description) פותח ב"בחינם, בלי הגבלה ובלי הרשמה" - גילעד 11.11.2026.
     # כלי עם מכסה (CHESED_PARTNER) לא מקבל "בלי הגבלה"; כלי עם כניסת גוגל לא מקבל "בלי הרשמה". נפש נשאר בטון הרך שלו.
     og_desc = meta["description"]

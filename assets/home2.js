@@ -87,7 +87,7 @@
   function pop() {
     var h = d.documentElement;
     if (shown || recent() || h.classList.contains("in-app") || h.classList.contains("hk-app")) return;
-    if (Date.now() - start < 30000 || (scrollY + innerHeight) / h.scrollHeight < .45) return;
+    if (Date.now() - start < 8000 || (scrollY + innerHeight) / h.scrollHeight < .4) return;
     var a = d.activeElement;
     if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
     var k = d.getElementById("kurs"), r = k && k.getBoundingClientRect();
@@ -99,10 +99,12 @@
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-labelledby", "kurs-pop-h");
     box.innerHTML = '<button type="button" class="kurs-pop-x" data-p="no" aria-label="סגירה">×</button>' +
-      '<b id="kurs-pop-h">אהבתם את הכלים? אפשר ללמוד לבנות כאלה</b>' +
-      '<p>קורס Claude בעברית, 147 ₪, בלי להיות מתכנתים. קשה לכם לשלם? כתבו לי ואשמח לתת קופון.</p>' +
-      '<div class="kurs-pop-btns"><a class="kurs-pop-yes" data-p="yes" data-kurs="popup_home" href="/kelim/claude/kurs/?utm_source=home_pop">כן, ספרו לי</a>' +
-      '<button type="button" class="kurs-pop-no" data-p="no">לא עכשיו</button></div>';
+      '<span class="kurs-pop-g" aria-hidden="true">🎁</span>' +
+      '<b id="kurs-pop-h">12 בקשות מוכנות ל-Claude, מתנה</b>' +
+      '<p>מעתיקים, מדביקים, וזה עובד. בחינם, ישר למייל.</p>' +
+      '<a class="kurs-pop-yes" data-p="gift" href="/matana/claude/?utm_source=pop">לקבל את המתנה</a>' +
+      '<a class="kurs-pop-wa" data-p="wa" href="https://wa.me/972584049049?text=' + encodeURIComponent('מתנה') + '" rel="noopener">רוצים גם מדריך בונוס? כתבו לי "מתנה" בוואטסאפ</a>' +
+      '<a class="kurs-pop-store" data-p="yes" data-kurs="popup" href="/kelim/claude/kurs/?utm_source=pop">ולקורס Claude המלא, 147 ₪ ←</a>';
     var nav = d.querySelector(".hk-bnav");
     if (nav && nav.offsetHeight) box.style.bottom = (nav.offsetHeight + 8) + "px";
     box.addEventListener("click", function (e) {
