@@ -272,6 +272,14 @@ def draw_dugma(key):
 
 # דפים שנשלחים בווטסאפ ואין להם כותרת כלי: python tools/og_images.py --cards
 CARDS = {
+    "og/matana-30-sheelot.jpg": ("30 שאלות לפגישה ראשונה", "להדפסה או לשמירה בטלפון", "מתנה בחינם"),
+    "og-tehillim.jpg": ("סיום תהילים בקישור", "כל אחד לוקח פרק, וקורא ישר בקישור", "בחינם  ·  בלי הרשמה"),
+    "og/kelim-g.jpg": ("הגשר: טלפון ומחשב", "טקסט, קישורים, תמונות וקבצים, בלי להתקין", "בחינם  ·  בלי הרשמה"),
+    "og/kelim-chashiva-kita-horim.jpg": ("ההתקדמות שלי בכיתה", "דף קצר להורים: נקודות, תרגול ותגים", "בחינם  ·  בלי הרשמה"),
+    "og/limudim-kita-horim.jpg": ("עדכונים להורים", "הודעות מהמורה ושיעורי הבית", "בחינם  ·  בלי הרשמה"),
+    "og/limudim-kita-makren.jpg": ("מקרן לכיתה", "לוח הנקודות וההתקדמות, מתעדכן לבד", "בחינם  ·  בלי הרשמה"),
+    "og/limudim-kita-talmidim.jpg": ("הכיתה הווירטואלית", "נכנסים עם קוד הכיתה מהמורה", "בחינם  ·  בלי הרשמה"),
+
     "og/matana-claude.jpg": ("12 בקשות ל-Claude", "מוכנות להעתקה: מעתיקים, מדביקים, עובד", "מתנה בחינם  ·  למייל"),
     "og/matana-kelim-asara.jpg": ("10 הכלים הכי שימושיים", "מסודרים לפי תחום, בעברית", "בחינם  ·  בלי פרסומות"),
     "og-shmor.jpg": ("שמרו את גילעד", "באנשי הקשר, וכלים חדשים יגיעו בסטטוס", "לחיצה אחת ושומרים"),
@@ -281,6 +289,67 @@ CARDS = {
 
 TAMLUL_EN = {"kelim-tamlul-en": "Audio to text", "kelim-tamlul-en-ogg-to-text": "OGG to text",
              "kelim-tamlul-en-voice-message-to-text": "Voice message to text"}
+
+
+# אתר המוהל (17.12.2026): אותו כחול כמו האתר, הגביע כלוגו. python tools/og_images.py --mohel
+# (כותרת, שורת משנה, תווית, תמונה מ-assets/og-src או אות, עיגול?)
+MOHEL = {
+    "og-mohel.jpg": ("גילעד רחמים המוהל", "ברית מכל הלב והנשמה", "058-4049049", "photo.jpg", True),
+    "og-sipur.jpg": ("מוהל מוסמך, ואבא שעמד שם בעצמו", "הסיפור של גילעד רחמים המוהל", "058-4049049", "photo.jpg", True),
+    "og-madrich.jpg": ("המדריך המושלם להכנה לקראת הולדת הבן", "גילעד רחמים המוהל", "מדריך חינם", "madrich.jpg", False),
+    "og-hazmana.jpg": ("הודעה מעוצבת לברית מילה", "ממלאים, בוחרים עיצוב ושולחים בוואטסאפ", "בחינם, תוך דקה", "hazmana.jpg", False),
+    "og-dapim.jpg": ("דפים להדפסה לברית", "סדר ברית מילה, שירון ופיוטים", "בחינם להדפסה", "dapim.jpg", False),
+    "og-moed.jpg": ("מתי הברית?", "מחשבון מועד הברית, בלועזי ובעברי", "כלי חינם", "ח׳", False),
+    "og-tefila-bechi.jpg": ("תפילה בשעת בכי התינוק", "דף מעוצב מהמוהל", "להדפסה בחינם", "tefila.jpg", False),
+}
+
+
+def draw_mohel(out, title, sub, label, art, circle):
+    im = background(BLUES)
+    d = ImageDraw.Draw(im)
+    zone = H - BAR
+    if art.endswith(".jpg"):
+        pic = Image.open(ROOT / "assets" / "og-src" / art).convert("RGB")
+        pic.thumbnail((440, 420), Image.LANCZOS)
+        if circle:
+            pic = pic.resize((360, 360), Image.LANCZOS)
+        w, h = pic.size
+        x, y = 56 + (440 - w) // 2, (zone - h) // 2
+        rad = w // 2 if circle else 18
+        d.rounded_rectangle([x - 8, y - 8, x + w + 7, y + h + 7], radius=rad + 8, fill=CTA)
+        mask = Image.new("L", (w * 4, h * 4), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, w * 4 - 1, h * 4 - 1], radius=rad * 4, fill=255)
+        im.paste(pic, (x, y), mask.resize((w, h), Image.LANCZOS))
+    else:
+        shadow_text(im, (276, zone / 2 + 20), visual(art), font(FONT_BOLD, 300), fill=CTA)
+    logo = Image.open(ROOT / "assets" / "icon-512.png").convert("RGBA").resize((84, 84), Image.LANCZOS)
+    im.paste(logo, (W - 56 - 84, 26), logo)
+    d = ImageDraw.Draw(im)
+    d.text((W - 56 - 100, 68), visual("אתר המוהל"), font=font(FONT_BOLD, 32), fill=WHITE, anchor="rm")
+    cx, width = 850, 600
+    for size in (80, 72, 64, 56):
+        f = font(FONT_BOLD, size)
+        lines = wrap(d, title, f, width)
+        if len(lines) <= 2:
+            break
+    lh = int(size * 1.18)
+    y = 232 - len(lines) * lh / 2 + lh / 2
+    for ln in lines:
+        shadow_text(im, (cx, y), visual(ln), f)
+        y += lh
+    for size in (36, 32, 28):
+        sf = font(FONT_BOLD, size)
+        if ImageDraw.Draw(im).textlength(sub, font=sf) <= width:
+            break
+    shadow_text(im, (cx, y + 4), visual(sub), sf)
+    pill(im, cx, 408, label, size=44, h=82)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, zone, W, H], fill=WHITE)
+    d.rectangle([0, zone, W, zone + 6], fill=CTA)
+    cy = zone + 6 + (BAR - 6) / 2
+    d.text((56, cy), DOMAIN, font=font(FONT_BOLD, 64), fill=INK, anchor="lm")
+    d.text((W - 56, cy), visual("גילעד רחמים · מוהל מוסמך"), font=font(FONT_BOLD, 36), fill=BLUE, anchor="rm")
+    im.save(ROOT / "assets" / out, quality=88, optimize=True)
 
 
 def draw_tamlul_en():
@@ -311,6 +380,10 @@ def main():
         for out, card in CARDS.items():
             draw_card(out, *card)
         print("card images:", len(CARDS))
+    if "--mohel" in sys.argv:
+        for out, card in MOHEL.items():
+            draw_mohel(out, *card)
+        print("mohel images:", len(MOHEL))
     if "--dugma" in sys.argv:
         for k in DUGMA:
             draw_dugma(k)
@@ -318,7 +391,7 @@ def main():
     if "--matana" in sys.argv:   # דפי המתנה מבקשים מייל, ולכן בתמונה שלהם אין טענת הרשמה (29.11.2026)
         draw_home("kelim", free="בחינם  ·  בלי פרסומות", out="og-matana.jpg")
         print("matana image: 1")
-    if any(a in sys.argv for a in ("--homes", "--dugma", "--matana", "--cards")):
+    if any(a in sys.argv for a in ("--homes", "--dugma", "--matana", "--cards", "--mohel")):
         return
     stamp = OUT / "names.json"   # שם שכבר צויר לכל קובץ: מציירים שוב רק כשהשם השתנה
     done = json.loads(stamp.read_text(encoding="utf-8")) if stamp.exists() and "--all" not in sys.argv else {}
