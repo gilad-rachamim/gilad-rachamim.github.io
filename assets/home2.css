@@ -60,7 +60,7 @@ body[data-tool=kelim_home] .h-car img{width:min(210px,100%)!important}
 body[data-tool=kelim_home] .h-car .btn{font-size:1.3rem;min-width:8rem}
 @media(min-width:760px){.h-car{justify-content:center;padding-inline:0}}
 .h-arrows{display:flex;gap:.8rem;justify-content:center;margin:0}
-.h-arrows button{width:56px;height:56px;border-radius:50%;border:3px solid var(--hn);background:#fff;color:var(--hn);font-size:1.7rem;font-weight:900;cursor:pointer}
+.h-arrows button{width:56px;height:56px;border-radius:50%;border:3px solid var(--hn);background:#fff;color:var(--hn);display:grid;place-items:center;padding:0;cursor:pointer}
 @media(min-width:760px){.h-arrows{display:none}}
 body[data-tool=kelim_home] #sefer .sf-card{background:#fff8e1}
 body[data-tool=kelim_home] .k-sec :is(.mv-card,.mv-star,.dom>a){background:#fff;border:2px solid var(--hl);box-shadow:0 5px 12px rgba(0,26,92,.14)}
