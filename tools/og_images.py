@@ -255,15 +255,28 @@ def draw_home(site, free="בחינם  ·  בלי הרשמה", out=None):
     im.save(ROOT / "assets" / (out or f"og-{site}.jpg"), quality=86, optimize=True)
 
 
-def draw_dugma(key):
-    title, sub, label = DUGMA[key]
+def draw_card(out, title, sub, label, path=""):
+    """כרטיס שיתוף לדף שנשלח ביד (go/d, מתנות, שמירת איש קשר, פרשה): כותרת, שורת משנה ותווית."""
     im = background(SITES["kelim"][1])
     top_row(im, SITES["kelim"][0])
     draw_title(im, title, 84, 322, sizes=(100, 92, 84, 76, 68, 62))
     shadow_text(im, (W / 2, 356), visual(sub), font(FONT_BOLD, 42))
     pill(im, W / 2, 402, label, size=48)
-    domain_bar(ImageDraw.Draw(im))
-    im.save(OUT / f"dugma-{key}.jpg", quality=86, optimize=True)
+    domain_bar(ImageDraw.Draw(im), path)
+    im.save(ROOT / "assets" / out, quality=86, optimize=True)
+
+
+def draw_dugma(key):
+    draw_card("og/dugma-%s.jpg" % key, *DUGMA[key])
+
+
+# דפים שנשלחים בווטסאפ ואין להם כותרת כלי: python tools/og_images.py --cards
+CARDS = {
+    "og/matana-claude.jpg": ("12 בקשות ל-Claude", "מוכנות להעתקה: מעתיקים, מדביקים, עובד", "מתנה בחינם  ·  למייל"),
+    "og/matana-kelim-asara.jpg": ("10 הכלים הכי שימושיים", "מסודרים לפי תחום, בעברית", "בחינם  ·  בלי פרסומות"),
+    "og-shmor.jpg": ("שמרו את גילעד", "באנשי הקשר, וכלים חדשים יגיעו בסטטוס", "לחיצה אחת ושומרים"),
+    "og-shmor-mohel.jpg": ("שמרו את גילעד", "באנשי הקשר: מוהל מוסמך וכלים בחינם", "לחיצה אחת ושומרים"),
+}
 
 
 TAMLUL_EN = {"kelim-tamlul-en": "Audio to text", "kelim-tamlul-en-ogg-to-text": "OGG to text",
@@ -294,6 +307,10 @@ def main():
         for site in HOMES:
             draw_home(site)
         print("home images:", len(HOMES))
+    if "--cards" in sys.argv:
+        for out, card in CARDS.items():
+            draw_card(out, *card)
+        print("card images:", len(CARDS))
     if "--dugma" in sys.argv:
         for k in DUGMA:
             draw_dugma(k)
@@ -301,7 +318,7 @@ def main():
     if "--matana" in sys.argv:   # דפי המתנה מבקשים מייל, ולכן בתמונה שלהם אין טענת הרשמה (29.11.2026)
         draw_home("kelim", free="בחינם  ·  בלי פרסומות", out="og-matana.jpg")
         print("matana image: 1")
-    if any(a in sys.argv for a in ("--homes", "--dugma", "--matana")):
+    if any(a in sys.argv for a in ("--homes", "--dugma", "--matana", "--cards")):
         return
     stamp = OUT / "names.json"   # שם שכבר צויר לכל קובץ: מציירים שוב רק כשהשם השתנה
     done = json.loads(stamp.read_text(encoding="utf-8")) if stamp.exists() and "--all" not in sys.argv else {}
