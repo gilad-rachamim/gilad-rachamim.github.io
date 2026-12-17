@@ -108,3 +108,6 @@ body[data-tool=kelim_home] .h-offer .o-sub b{display:block;color:#001a5c;font-si
 body[data-tool=kelim_home] .h-offer .o-sub p{color:#0b1330;margin:.2rem 0 0;font-weight:700}
 body[data-tool=kelim_home] .o-body .o-why{background:#fff8e1;border-radius:10px;padding:.5rem;font-size:.95rem}
 body[data-tool=kelim_home] #sefer .sf-why{border:3px solid #c98a00}body[data-tool=kelim_home] #sefer .sf-why b{font-size:1.25rem;font-weight:900}
+body[data-tool=kelim_home] .h-nav a.h-shop,body[data-tool=kelim_home] a.h-shopbtn{background:#ffd400;border-color:#c98a00;color:#14100a}
+body[data-tool=kelim_home] .h-bookwhy{background:#fff;border:3px solid #c98a00;border-radius:16px;padding:.8rem 1rem;margin:.9rem 0 0;text-align:center}
+body[data-tool=kelim_home] .h-bookwhy b{display:block;color:#001a5c;font-size:1.3rem;font-weight:900}

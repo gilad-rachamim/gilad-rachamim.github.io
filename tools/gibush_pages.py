@@ -148,7 +148,6 @@ MAIN_BODY = f'''
       <button class="btn btn-gold btn-sm" type="button" id="gb-open">לפתוח</button>
     </div>
     <p class="gb-pmsg" id="gb-pmsg" aria-live="polite"></p>
-    <p class="gb-liwui">רוצים יותר מתוכנית? יש גם <a class="gold" href="https://www.superalbook.com/" target="_blank" rel="noopener">ליווי אישי שלי עד הגיבוש (290 ₪)</a>.</p>
   </section>
   <p class="disclaimer">זו לא תוכנית אימון גופני ולא ייעוץ רפואי. היא עוסקת בראש: איך מחזיקים מטרה גדולה עד הסוף. לפני אימון מאומץ – בדיקה אצל רופא המשפחה, ואת האימונים עצמם כדאי לבנות עם מאמן מוסמך. אף תוכנית לא מבטיחה שתעברו גיבוש. היא עוזרת להגיע אליו מוכנים בראש. התוכנית והתשובות שלכם נשמרות רק בטלפון.</p>
   <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="תוכנית הכנה מנטלית לגיבוש, יום אחר יום עד הגיבוש, ובדיקת מוכנות מנטלית. 7 ימים ראשונים בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי למי שמתכונן לגיבוש</a></div>
