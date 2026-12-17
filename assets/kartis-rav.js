@@ -17,7 +17,7 @@
   function read() { var o = {}; F.forEach(function (k) { var el = form.querySelector('[name=' + k + ']'); if (el && el.value.trim()) o[k] = el.value.trim(); }); return o; }
   function link(o) { return location.origin + '/kodesh/kartis/' + (KL === 'he' ? '' : KL + '/') + '#d=' + enc(o); }
   var API = 'https://kartis.gilad4049.workers.dev';
-  try { API = localStorage.getItem('kartis-api') || API; } catch (e) {}
+  try { API = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?localStorage.getItem('kartis-api'):null) || API; } catch (e) {}
   // קישור קצר: מבקש קוד מהשרת; אם נכשל - מחזיר את הקישור הארוך
   function shortLink(o) {
     var long = link(o);

@@ -2,7 +2,9 @@
 // כל כתובת של האתר שיוצאת בווטסאפ, SMS, מייל, "שיתוף" בטלפון או העתקה ללוח:
 //  1. עוברת ל-hakelim.com ומאבדת את utm_ / fbclid / gclid (קישור נקי).
 //  2. אם עדיין ארוכה (מצב של כלי בתוך הקישור) – מקבלת קוד קצר: hakelim.com/s/#a7Xq2b
-//     (שרת kartis, tools/kartis-worker, POST /s {t:'u'}). אותו קישור = אותו קוד. נכשל? נשאר הקישור הנקי.
+//     (שרת kartis, tools/kartis-worker, POST /s {t:'u'}). נכשל? נשאר הקישור הנקי.
+//     פרטיות (18.12.2026): מה שאחרי ה-# לא נשלח לשרת בגלוי. הוא מוצפן בדפדפן (AES-GCM), והמפתח נשאר בקישור עצמו
+//     (hakelim.com/s/#קוד.מפתח). בדפים רגישים (PRIVATE) קישור עם # לא נשלח לשרת בכלל, גם לא מוצפן.
 // מתחבר לבד ל: <a href="https://wa.me/...">, api.whatsapp.com, sms:, mailto:, t.me, facebook sharer,
 // window.open, navigator.share ו-navigator.clipboard.writeText. כלי לא צריך לעשות כלום.
 // מעבר ישיר (location.href = 'https://wa.me/...') אי אפשר לתפוס – שם כותבים window.kelimShort.go(קישור).
@@ -11,7 +13,7 @@
   'use strict';
   if (window.kelimShort) return;
   var HOST = 'https://hakelim.com', API = 'https://kartis.gilad4049.workers.dev', MAX = 48, MEMK = 'kishur-mem';
-  try { var o = localStorage.getItem('kishur-api'); if (o) API = o; } catch (e) {}
+  try { var o = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?localStorage.getItem('kishur-api'):null); if (o) API = o; } catch (e) {}
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin.replace(/[.]/g, '\\.') + '|' : '';
   var URL_RE = new RegExp('(?:' + local + 'https?://(?:www\\.)?(?:hakelim\\.com|gilad-rachamim\\.github\\.io))(?=[/?#]|$)[^\\s<>"\'`]*', 'g');
   var SHARE_RE = /^(?:https?:\/\/(?:wa\.me|api\.whatsapp\.com|web\.whatsapp\.com|t\.me\/share|telegram\.me\/share|www\.facebook\.com\/sharer|m\.facebook\.com\/sharer|twitter\.com\/intent|x\.com\/intent)|whatsapp:|sms:|mailto:)/i;
@@ -27,25 +29,45 @@
     } catch (e) { return u; }
   }
   function tail(c) { return c.slice(HOST.length); }
-  function needs(c) { return tail(c).length > MAX && !/^\/(s|k)\/#/.test(tail(c)); }
-  function now(u) { var c = clean(u); return !needs(c) ? c : mem[c] ? HOST + '/s/#' + mem[c] : null; }
+  var PRIVATE = /^(\/(en|fr|ru))?\/(kodesh\/tahara|nefesh|kelim\/briut\/tik-refui|kelim\/shikum|kelim\/shiduchim|kelim\/g)([\/?#]|$)/;
+  var subtle = window.crypto && window.crypto.subtle;
+  function hasHash(c) { return c.indexOf('#') >= 0; }
+  function needs(c) {
+    var t = tail(c);
+    if (hasHash(c) && (!subtle || PRIVATE.test(t))) return false;
+    return t.length > MAX && !/^\/(s|k)\/#/.test(t);
+  }
+  // קוד שמור מהדפדפן; לקישור עם # מקבלים רק קוד עם מפתח (לא קוד ישן שנשמר בגלוי)
+  function known(c) { var k = mem[c]; return k && (!hasHash(c) || k.indexOf('.') > 0) ? k : null; }
+  function b64u(a) { var s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  // מה נשלח לשרת: נתיב רגיל, או /e/<מוצפן> כשיש #
+  function payload(t) {
+    if (t.indexOf('#') < 0) return Promise.resolve({ d: t, key: '' });
+    var raw = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    return subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt'])
+      .then(function (k) { return subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, new TextEncoder().encode(t)); })
+      .then(function (ct) { var all = new Uint8Array(12 + ct.byteLength); all.set(iv); all.set(new Uint8Array(ct), 12); return { d: '/e/' + b64u(all), key: '.' + b64u(raw) }; });
+  }
+  function now(u) { var c = clean(u); return !needs(c) ? c : known(c) ? HOST + '/s/#' + known(c) : null; }
   function ask(c) {
     if (wait[c]) return wait[c];
-    wait[c] = fetch(API + '/s', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: 'u', d: tail(c) }) })
+    var key = '';
+    wait[c] = payload(tail(c))
+      .then(function (p) { key = p.key; return fetch(API + '/s', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: 'u', d: p.d }) }); })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (j) {
         if (!j || !/^[0-9A-Za-z]{6}$/.test(j.k)) throw new Error('k');
-        mem[c] = j.k;
+        mem[c] = j.k + key;
         try { var ks = Object.keys(mem); while (ks.length > 150) delete mem[ks.shift()]; localStorage.setItem(MEMK, JSON.stringify(mem)); } catch (e) {}
         if (window.kelimEv) window.kelimEv('short_link', { page: location.pathname });
-        return HOST + '/s/#' + j.k;
+        return HOST + '/s/#' + mem[c];
       })
       .catch(function () { setTimeout(function () { delete wait[c]; }, 30000); return c; });
     return wait[c];
   }
   function url(u, ms) {
     var c = clean(u); if (!needs(c)) return Promise.resolve(c);
-    if (mem[c]) return Promise.resolve(HOST + '/s/#' + mem[c]);
+    if (known(c)) return Promise.resolve(HOST + '/s/#' + known(c));
     var p = ask(c);
     return ms ? Promise.race([p, new Promise(function (r) { setTimeout(function () { r(c); }, ms); })]) : p;
   }
@@ -61,7 +83,7 @@
       var i = 0; return String(t).replace(URL_RE, function (m) { return vs[i++] + trimEnd(m)[1]; });
     });
   }
-  function warm(t) { found(t).forEach(function (m) { var c = clean(trimEnd(m)[0]); if (needs(c) && !mem[c]) ask(c); }); }
+  function warm(t) { found(t).forEach(function (m) { var c = clean(trimEnd(m)[0]); if (needs(c) && !known(c)) ask(c); }); }
 
   // ---------- קישורי שיתוף: wa.me?text=... , sms:?body=... ----------
   function mapHref(h, f) { // f: מחרוזת -> מחרוזת. מחזיר את הקישור עם הטקסטים אחרי f

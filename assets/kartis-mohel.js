@@ -74,7 +74,7 @@
   }
   // ---------- קישור קצר ----------
   var API = 'https://kartis.gilad4049.workers.dev';
-  try { API = localStorage.getItem('kartis-api') || API; } catch (e) {}
+  try { API = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?localStorage.getItem('kartis-api'):null) || API; } catch (e) {}
   var short = { key: '', url: '' }, useLong = false;
   function shortFor(o) { return !useLong && short.url && short.key === enc(o) ? short.url : ''; }
   // הקישור ששולחים: הקצר אם כבר יש לכרטיס הזה, אחרת הארוך (ל-QR ולאנשי קשר – הארוך בלי התמונה)
