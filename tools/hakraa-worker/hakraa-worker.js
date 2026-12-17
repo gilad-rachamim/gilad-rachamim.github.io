@@ -174,7 +174,7 @@ export default {
       const stub = env.QUOTA.get(env.QUOTA.idFromName('gc'));
       const r = await stub.fetch('https://q/read', { method: 'POST', body: JSON.stringify({ day: pday() }) });
       const d = await r.json();
-      return json({ month: d.month, used: d.used, cap: monthCap(env) }, 200, h || {});
+      return json({ month: d.month, used: d.used, cap: monthCap(env), blocked: d.blocked, lastBlocked: d.lastBlocked }, 200, h || {});
     }
     if (request.method === 'POST' && (url.pathname === '/tts' || url.pathname === '/skira')) {
       if (!h) return json({ error: 'origin' }, 403);
@@ -193,7 +193,8 @@ export class Quota {
     if (path === '/chars') return this.chars(b);
     if (path === '/read') {
       const month = b.day.slice(0, 7), c = (await this.s.get('c')) || {};
-      return Response.json({ month, used: c.month === month ? c.m : 0 });
+      const same = c.month === month;
+      return Response.json({ month, used: same ? c.m : 0, blocked: same && c.blocked || 0, lastBlocked: same && c.lastBlocked || '' });
     }
     let d = (await this.s.get('d')) || {};
     if (d.day !== b.day) d = { day: b.day, all: 0, who: {} };
@@ -208,7 +209,11 @@ export class Quota {
     let d = (await this.s.get('c')) || {};
     if (d.month !== month) d = { month, m: 0 };
     if (d.day !== b.day) { d.day = b.day; d.all = 0; d.daf = 0; d.who = {}; }
-    if (d.m + b.n > b.mcap) return Response.json({ ok: false, month: true });
+    if (d.m + b.n > b.mcap) {   // גולש נתקע: נספר, כדי שגילעד יקבל מייל ויחליט אם לפתוח בתשלום (orus-quota.yml)
+      d.blocked = (d.blocked || 0) + 1; d.lastBlocked = b.day;
+      await this.s.put('c', d);
+      return Response.json({ ok: false, month: true });
+    }
     const w = d.who[b.who] || [0, 0];
     if (w[0] + b.n > b.per || d.all + b.n > b.cap) return Response.json({ ok: false });
     if (b.daf && (w[1] + b.n > b.dper || d.daf + b.n > b.dcap)) return Response.json({ ok: false });
