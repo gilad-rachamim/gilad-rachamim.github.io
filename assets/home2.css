@@ -111,3 +111,12 @@ body[data-tool=kelim_home] #sefer .sf-why{border:3px solid #c98a00}body[data-too
 body[data-tool=kelim_home] .h-nav a.h-shop,body[data-tool=kelim_home] a.h-shopbtn{background:#ffd400;border-color:#c98a00;color:#14100a}
 body[data-tool=kelim_home] .h-bookwhy{background:#fff;border:3px solid #c98a00;border-radius:16px;padding:.8rem 1rem;margin:.9rem 0 0;text-align:center}
 body[data-tool=kelim_home] .h-bookwhy b{display:block;color:#001a5c;font-size:1.3rem;font-weight:900}
+/* 17.12: לא לבן על לבן – כל כרטיס ברקע בהיר בצבעו, הכפתורים שבתוכו לבנים */
+body[data-tool=kelim_home] .h-cat{background:color-mix(in srgb,var(--h) 16%,#fff)}
+body[data-tool=kelim_home] .h-cat a{background:#fff}
+body[data-tool=kelim_home] :is(#chadash,#tchumim,#movilim,#botim,#shutafim-mizam,#hadash) a:is(.mv-card,.mv-star,.k-new),body[data-tool=kelim_home] :is(#chadash,#tchumim) a:not(.btn){--t:#6d28d9;background:color-mix(in srgb,var(--t) 13%,#fff);border:2px solid var(--t)}
+body[data-tool=kelim_home] .k-sec a:is(.mv-card,.mv-star,.k-new):nth-of-type(6n+2),body[data-tool=kelim_home] :is(#chadash,#tchumim) a:not(.btn):nth-of-type(6n+2){--t:#0f766e}
+body[data-tool=kelim_home] .k-sec a:is(.mv-card,.mv-star,.k-new):nth-of-type(6n+3),body[data-tool=kelim_home] :is(#chadash,#tchumim) a:not(.btn):nth-of-type(6n+3){--t:#be185d}
+body[data-tool=kelim_home] .k-sec a:is(.mv-card,.mv-star,.k-new):nth-of-type(6n+4),body[data-tool=kelim_home] :is(#chadash,#tchumim) a:not(.btn):nth-of-type(6n+4){--t:#c2410c}
+body[data-tool=kelim_home] .k-sec a:is(.mv-card,.mv-star,.k-new):nth-of-type(6n+5),body[data-tool=kelim_home] :is(#chadash,#tchumim) a:not(.btn):nth-of-type(6n+5){--t:#1d4ed8}
+body[data-tool=kelim_home] .k-sec a:is(.mv-card,.mv-star,.k-new):nth-of-type(6n),body[data-tool=kelim_home] :is(#chadash,#tchumim) a:not(.btn):nth-of-type(6n){--t:#15803d}
