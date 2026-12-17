@@ -29,7 +29,9 @@ SCHEMA_CAT = {"kodesh": "LifestyleApplication", "kesef": "FinanceApplication",
 SLOGAN = "בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות"
 esc = html.escape
 SHOT_SRC = {"birkon": "~/kelim-android/shots-2026-11-19/store-birkon/shot-1.png",
-            "miluim": "~/kelim-android/shots-miluim/store/shot-1.png"}
+            "miluim": "~/kelim-android/shots-miluim/store/shot-1.png",
+            "shabat": "~/kelim-android/shots-2026-11-19/store-shabat/shot-1.png",
+            "tahara": "~/kelim-android/shots-tahara/store/shot-1.png"}
 CAT_H = {"kodesh": "אפליקציות יהודיות לאנדרואיד: תפילה, ברכות וימי זיכרון",
          "kesef": "אפליקציות שימושיות בעברית: כסף ושעות עבודה",
          "mishpacha": "אפליקציות בעברית לבית ולמשפחה",
