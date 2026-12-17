@@ -54,6 +54,14 @@ async function body(req, max = 4000) {
   return JSON.parse(t || '{}');
 }
 
+// ה-hash של כתובת ה-IP משמש רק להגבלות קצב של יממה: אחרי 90 יום מוחקים אותו. הסכמות (consents) נשארות כראיה
+const IP_KEEP_DAYS = 90;
+async function forgetOldIps(env) {
+  const before = new Date(Date.now() - IP_KEEP_DAYS * 86400000).toISOString();
+  await env.DB.prepare("UPDATE waitlist SET ip = '' WHERE ip != '' AND created < ?").bind(before).run();
+  await env.DB.prepare("UPDATE hakdasha SET ip = '' WHERE ip != '' AND created < ?").bind(before).run();
+  await env.DB.prepare("UPDATE events SET ip = '' WHERE day < ? AND ip != ''").bind(before.slice(0, 10)).run();
+}
 async function recent(env, table, ip) {
   const since = new Date(Date.now() - 86400000).toISOString();
   const r = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE ip = ? AND created > ?`).bind(ip, since).first();
@@ -412,9 +420,12 @@ async function viewer(env, me) {
 }
 
 // מי נראה למי: מין שני, גרסה מאושרת שלא הוסתרה, בלי חסימה באף כיוון. ?1 = הצופה, ?2 = המין שלו
+// לא נכנס שנה: הכרטיס לא מוצג לאחרים. לא נמחק כלום, וכניסה אחת מחזירה אותו (byToken מעדכן seen)
+const DORMANT_DAYS = 365;
 const SEEN_SQL = `SELECT c.who, c.live, c.photo_mode, w.status, w.seen, p.live IS NOT NULL AS has_photo
   FROM cards c JOIN waitlist w ON w.id = c.who LEFT JOIN photos p ON p.who = c.who
   WHERE c.live != '' AND c.state != 'hidden' AND w.gender != ?2
+  AND COALESCE(NULLIF(w.seen, ''), substr(w.created, 1, 10)) >= date('now', '-${DORMANT_DAYS} days')
   AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.who = ?1 AND b.whom = c.who) OR (b.who = c.who AND b.whom = ?1))`;
 const target = (env, me, id) => env.DB.prepare(SEEN_SQL + ' AND c.who = ?3').bind(me.id, me.gender, id).first();
 const pairOf = (env, a, b) => env.DB.prepare('SELECT * FROM proposals WHERE lo = ? AND hi = ?').bind(Math.min(a, b), Math.max(a, b)).first();
@@ -774,6 +785,8 @@ export default {
         const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM events WHERE type = 'card_built'").first();
         const later = openMail(env, ctx).catch(() => console.error('shiduchim openMail'));
         if (ctx && ctx.waitUntil) ctx.waitUntil(later); else await later;
+        const scrub = forgetOldIps(env).catch(() => console.error('shiduchim forgetOldIps'));
+        if (ctx && ctx.waitUntil) ctx.waitUntil(scrub); else await scrub;
         return json(req, { n: r.n, cards: c ? c.n : 0, open: isOpen(env) });
       }
       if (req.method === 'GET' && path === '/stats') return stats(req, env);
