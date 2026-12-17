@@ -12,25 +12,16 @@ SCRIPT = "https://script.google.com/macros/s/AKfycbxgWe4xxaclqfzmOD_E0hOg2XDr2ge
 JS = '<script src="/assets/matana.js?v=0112" defer></script>'
 
 CSS = """<style>
-body.mt{--ink:#fff;--mut:#fff;--gold:#ffe600;background:#4b1d95 linear-gradient(170deg,#4b1d95 0,#a3124f 55%,#a3360a 100%);min-height:100vh}
-.mt h1{font-size:1.85rem;text-wrap:balance}.mt h1 .free{display:inline-block;background:#ffe600;color:#2a1250;border-radius:10px;padding:0 10px;font-size:2.2rem;transform:rotate(-2deg)}
-.mt-pill{background:#fff;color:#4b1d95;border:0}
-.mt-form{background:#fff;color:#2a1250;border:0;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.mt-form input[type=text],.mt-form input[type=email],.mt-form input[type=tel]{background:#fff;color:#1d0b3a;border:2px solid #7c5cc4}
-.mt-form input:focus{outline-color:#4b1d95}.mt-form label.chk,.mt-form .mt-micro,.mt-tel summary{color:#3d2a66}.mt-tel summary:focus-visible{outline-color:#4b1d95}
-.mt-err{color:#a30d0d;font-weight:700}
-.mt-form .mt-btn{background:#ffe600;color:#2a1250;border:3px solid #2a1250;font-size:1.2rem;min-height:58px}
-.mt-gold{background:#ffe600;color:#2a1250}.mt-green{background:#08672f}
-.pr-card{background:#fff;color:#241047;border-radius:16px;padding:14px 16px;margin:.7rem 0;box-shadow:0 8px 22px rgba(0,0,0,.25)}
-.pr-card h2{color:#4b1d95;font-size:1.15rem;line-height:1.3;margin:.1rem 0 .5rem}.pr-card p{margin:.4rem 0}
-.pr-card blockquote{margin:.3rem 0;padding:6px 12px;border-inline-start:5px solid #f4511e;background:#fff3a6;border-radius:8px;font-weight:700}
+.mt h1{font-size:1.8rem;text-wrap:balance}.mt h1 .free{display:inline-block;background:#ffc400;color:#001a5c;border-radius:10px;padding:0 10px;font-size:2.1rem;transform:rotate(-2deg)}
+.mt-green{background:#08672f}
+.pr-card{background:#fff;color:#0b1330;border:2px solid #4a5a82;border-radius:18px;padding:14px 16px;margin:.7rem 0;box-shadow:0 8px 22px rgba(0,26,92,.14)}
+.pr-card h2{color:#001a5c;font-weight:900;font-size:1.15rem;line-height:1.3;margin:.1rem 0 .5rem}.pr-card p{margin:.4rem 0}
+.pr-card blockquote{margin:.3rem 0;padding:6px 12px;border-inline-start:5px solid #ffc400;background:#fff6d6;border-radius:8px;font-weight:700}
 .pr-card ol,.pr-card ul{margin:.3rem 0;padding-inline-start:1.3rem}.pr-card li{margin:.25rem 0}.pr-card summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding-top:8px}
-.pr-card a{color:#4b1d95;font-weight:700}.pr-card a.mt-btn{margin:.5rem 0}.pr-card a.mt-gold{color:#2a1250}.pr-card a.mt-green{color:#fff}.pr-card a.pr-line{color:#4b1d95;border:3px solid #4b1d95}
+.pr-card a{color:#0847c4;font-weight:700}.pr-card a.mt-btn{margin:.5rem 0}.pr-card a.mt-gold{color:#001a5c}.pr-card a.mt-green{color:#fff}.pr-card a.pr-line{color:#0847c4;border:3px solid #0847c4}
 .pr-pay{display:grid;gap:4px;margin:.6rem 0}.pr-num{text-align:center;font-size:1.7rem;font-weight:800;direction:ltr}
-.pr-copy{width:100%;background:#4b1d95;color:#fff}
-.mt-trust,.mt-priv,.mt-priv a{color:#fff}
-.mt-dock{background:#2a1250;border-top:3px solid #ffe600}
-.pr-shot{display:block;margin:.2rem auto .7rem;width:100%;max-width:21rem;height:190px;object-fit:cover;object-position:top;border-radius:14px;border:3px solid #ffe600;box-shadow:0 12px 28px rgba(0,0,0,.4);transform:rotate(-1.5deg);background:#fff}
+.pr-copy{width:100%;background:#001a5c;color:#fff}
+.pr-shot{display:block;margin:.2rem auto .7rem;width:100%;max-width:21rem;height:150px;object-fit:cover;object-position:top;border-radius:14px;border:3px solid #ffc400;box-shadow:0 12px 28px rgba(0,26,92,.3);transform:rotate(-1.5deg);background:#fff}
 .pr-by{text-align:center;font-weight:700;margin:.6rem 0 .2rem}.pr-ded{border:2px solid #c9a227;background:#fffaf0}
 </style>"""
 
@@ -68,10 +59,11 @@ lead = "לשבת חנוכה, " if d.get("chanuka") else "ל"
 data_h = html.escape(json.dumps({"a": "שוב כולם בטלפון בשולחן שבת? ערכה שמחזירה את השיחה", "b": "שבת חנוכה: מה מספרים לילדים סביב השולחן?" if d.get("chanuka") else "מה מספרים לילדים סביב שולחן השבת?", "c": "10 דברי תורה של דקה, מוכנים לשולחן שבת", "d": "שולחן השבת שלכם מוכן במייל, כל יום חמישי"}, ensure_ascii=False))
 
 landing = f"""
+<div class="mt-hero">
 <span class="mt-pill">🕯️ פרשת {e(d['parasha'])}{' · שבת חנוכה' if d.get('chanuka') else ''} · מיזם חסד</span>
 <h1 data-h="{data_h}"><span class="free">בחינם!</span> שולחן שבת מוכן: 10 דברי תורה + חידון לילדים</h1>
 <p class="mt-sub">ערכה להדפסה {lead}פרשת {e(d['parasha'])}{when}: דברי תורה של דקה, חידון בשלוש רמות גיל ושאלה שפותחת שיחה.</p>
-<img class="pr-shot" src="/assets/erka/{d['slug']}-preview.webp" width="720" height="631" alt="העמוד הראשון של ערכת שולחן שבת לפרשת {e(d['parasha'])}: דברי תורה של דקה עם פסוק, מסר ושאלה" fetchpriority="high" decoding="async">
+</div>
 <form class="mt-form" id="form" action="{SCRIPT}" method="POST" data-next="/matana/parasha/toda/" novalidate>
 <input type="hidden" name="מקור" value="מתנה: parasha">
 <input type="hidden" name="_page" value="">
@@ -85,6 +77,7 @@ landing = f"""
 <button class="mt-btn" type="submit">שלחו לי את הערכה בחינם</button>
 <p class="mt-micro">מגיעה למייל תוך דקות. בלי תשלום ובלי כרטיס אשראי.</p>
 </form>
+<img class="pr-shot" src="/assets/erka/{d['slug']}-preview.webp" width="720" height="631" alt="העמוד הראשון של ערכת שולחן שבת לפרשת {e(d['parasha'])}: דברי תורה של דקה עם פסוק, מסר ושאלה" fetchpriority="high" decoding="async">
 <p class="pr-by">מיזם הכלים של גילעד רחמים · מיזם חסד, בלי כוונת רווח</p>
 
 <section class="pr-card" aria-labelledby="in-h">
