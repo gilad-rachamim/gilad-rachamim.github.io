@@ -47,7 +47,7 @@
   }, true);
 })();
 
-/* חלון תחתון לקורס (16.12.2026, גילעד). רק אחרי שכלי הצליח (toolUsed) ואחרי נגיעה של המשתמש, לעולם לא בכניסה לדף.
+/* חלון תחתון לקורס (16.12.2026, גילעד). רק אחרי שכלי הצליח (toolUsed) או בגלילה של 40% מהדף, לעולם לא בכניסה לדף.
    מוצג רק בדפים שיש בהם פס הקורס (kurs-band) – כך כל ההחרגות (מצוקה, תפילה, אבל, שפות, אפליקציה) חלות גם כאן.
    פעם ב-30 יום. אירועים: kurs_pop (show / yes / no / store). */
 (function () {
@@ -66,11 +66,12 @@
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-labelledby", "kurs-pop-h");
     box.innerHTML = '<button type="button" class="kurs-pop-x" data-p="no" aria-label="סגירה">×</button>' +
-      '<b id="kurs-pop-h">רוצים את הכלי האולטימטיבי, זה שבנה את כל הכלים כאן?</b>' +
-      '<p>קורס Claude בעברית, 147 ₪. מחיר סמלי, כדי שנתחייב ללמוד ולעשות. קשה לכם? כתבו לי ואשמח לתת קופון.</p>' +
-      '<div class="kurs-pop-btns"><a class="kurs-pop-yes" data-p="yes" data-kurs="popup" href="/kelim/claude/kurs/">כן, ספרו לי</a>' +
-      '<button type="button" class="kurs-pop-no" data-p="no">לא עכשיו</button></div>' +
-      '<a class="kurs-pop-store" data-p="store" href="/kelim/chanut/">לכל הספרים והקורסים בחנות ←</a>';
+      '<span class="kurs-pop-g" aria-hidden="true">🎁</span>' +
+      '<b id="kurs-pop-h">12 בקשות מוכנות ל-Claude, מתנה</b>' +
+      '<p>מעתיקים, מדביקים, וזה עובד. חינם, ישר בדף.</p>' +
+      '<a class="kurs-pop-yes" data-p="gift" href="/matana/claude/?utm_source=pop">לקבל את המתנה</a>' +
+      '<a class="kurs-pop-wa" data-p="wa" href="https://wa.me/972584049049?text=' + encodeURIComponent('מתנה') + '" rel="noopener">רוצים גם מדריך בונוס? כתבו לי "מתנה" בוואטסאפ</a>' +
+      '<a class="kurs-pop-store" data-p="yes" data-kurs="popup" href="/kelim/claude/kurs/?utm_source=pop">ולקורס Claude המלא, 147 ₪ ←</a>';
     var nav = document.querySelector(".hk-bnav");
     if (nav && nav.offsetHeight) box.style.bottom = (nav.offsetHeight + 8) + "px";
     box.addEventListener("click", function (e) {
@@ -83,6 +84,16 @@
     document.body.appendChild(box);
     ev("show");
   }
+  /* גם בגלילה: מי שהגיע ל-40% מהדף (לא בדפי השינה) */
+  var t0 = Date.now();
+  addEventListener("scroll", function () {
+    var h = document.documentElement;
+    if (queued || Date.now() - t0 < 8000 || /^\/nefesh\/(shena|meditatzia|raash-lavan|neshima|rega|hetkef)/.test(location.pathname)) return;
+    if ((scrollY + innerHeight) / h.scrollHeight < .4) return;
+    var a = document.activeElement;
+    if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+    queued = true; show();
+  }, { passive: true });
   window.toolUsed = function () {
     var r = orig.apply(this, arguments);
     if (touched && !queued) { queued = true; setTimeout(show, 6000); }
