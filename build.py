@@ -1615,7 +1615,8 @@ def katalog_fill(html):
         html = html.replace("<!--TOP10-->", top10_html(tools, sh, esc))
     tp = catalog_topics()
     parts = []
-    for t in tp:
+    colors = ("#6d28d9", "#1d4ed8", "#be185d", "#c2410c", "#0e7490", "#15803d", "#4338ca", "#b91c1c", "#a21caf", "#0369a1", "#a16207", "#047857", "#334155", "#9f1239", "#5b21b6")
+    for i, t in enumerate(tp):
         ts = sorted((x for x in tools if x["g"] == t["id"]), key=lambda x: (-x["p"], x["n"]))
         if not ts:
             continue
@@ -1625,9 +1626,9 @@ def katalog_fill(html):
         extra = [h for h in hubs[1:] if h["u"] in TOPIC_PAGES]
         if extra:
             hub += '<p class="kt-hub">עמודי נושא נוספים: %s</p>' % " · ".join('<a href="%s">%s</a>' % (h["u"], esc(h["n"])) for h in extra)
-        parts.append('<details class="kt-d"><summary>%s %s <small>(%d דפים)</small></summary>%s<ul class="kt-list">%s</ul></details>' % (
-            t["e"], esc(t["n"]), len(ts), hub, "".join('<li><a href="%s">%s</a></li>' % (x["u"], esc(sh(x))) for x in ts)))
-    return html.replace("<!--KATALOG-TOPICS-->", "".join(parts))
+        parts.append('<details class="kt-d" style="--c:%s"><summary><span class="kt-e" aria-hidden="true">%s</span> <span class="kt-n">%s</span> <small>(%d דפים)</small></summary>%s<ul class="kt-list">%s</ul></details>' % (
+            colors[i % len(colors)], t["e"], esc(t["n"]), len(ts), hub, "".join('<li><a href="%s">%s</a></li>' % (x["u"], esc(sh(x))) for x in ts)))
+    return html.replace("<!--KATALOG-TOPICS-->", '<div class="kt-grid">%s</div>' % "".join(parts))
 # עשרת הכלים הנפוצים בראש דף הבית, לפי השימוש (src/pop.json); שם קצר וברור לכפתור
 TOP10_NAMES = {"/kelim/tamlul/": "תמלול הקלטות", "/kelim/tochen/hakraa/tekst-ledibur/": "הקראת טקסט", "/kodesh/shabat/": "זמני שבת",
                "/kelim/kehila/gabai/": "כלים לגבאי", "/kelim/hadpasa/maarechet-shaot/": "מערכת שעות", "/kodesh/tehillim/": "תהילים",
