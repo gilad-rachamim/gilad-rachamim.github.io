@@ -23,7 +23,7 @@
       '<p style="margin:0 2rem .2rem;font-weight:700;font-size:1.15rem;color:#fff">🎤 גם לשיר? קריוקי בחינם</p>' +
       '<p style="margin:0 0 .7rem;font-size:.95rem;color:#dfe6f5">מקליטים באולפן או בוחרים שיר, ישר כאן באתר</p>' +
       '<a class="btn btn-gold btn-block" data-mv="pop_ulpan" href="/kelim/shir/ulpan/">⏺ לאולפן ההקלטות</a>' +
-      '<a class="btn btn-line btn-block" data-mv="pop_karaoke" href="/kelim/shir/ulpan/#ul-find" style="margin-top:.5rem;color:#fff">🔎 לבחור שיר קריוקי</a>';
+      '<a class="btn btn-line btn-block" data-mv="pop_karaoke" href="/kelim/shir/ulpan/#ul-find" style="margin-top:.5rem;color:#fff;background:transparent;border:2px solid #e8b84b">🔎 לבחור שיר קריוקי</a>';
     box.addEventListener('click', function (e) {
       var link = e.target.closest('a[data-mv]');
       if (link) track(link.getAttribute('data-mv'));
