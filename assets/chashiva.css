@@ -323,3 +323,14 @@
 .pk-raise{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;align-items:center;margin:.3rem 0;color:#fff8e6}
 .pk-raise button{border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.2);color:#f4eedd;border-radius:10px;padding:.4rem .7rem;font:inherit;cursor:pointer;min-height:40px}
 .pk-raise button.on{background:rgba(216,179,95,.35);border-color:#e8c87c;font-weight:700}
+/* שש-בש: סיבוב אל השחקן, פס תור, מאמן */
+#sb-play.turned{transform:rotate(180deg)}
+#sb-play.turned.spin{animation:sbspin .6s ease}
+@keyframes sbspin{from{transform:rotate(0)}to{transform:rotate(180deg)}}
+#sb-play.spin:not(.turned){animation:sbback .6s ease}
+@keyframes sbback{from{transform:rotate(180deg)}to{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){#sb-play.spin{animation:none!important}}
+.sb-turnbar{text-align:center;font-size:1.25rem;font-weight:800;border-radius:12px;padding:.5rem;margin:.4rem auto;max-width:480px;border:2px solid #d8b35f}
+.sb-turnbar.w{background:#fff;color:#14211f}.sb-turnbar.b{background:#14211f;color:#fff}
+.sb-tip{max-width:480px;margin:.5rem auto;padding:.7rem .9rem;border:2px solid #d8b35f;border-radius:12px;background:rgba(216,179,95,.14);color:var(--cream);line-height:1.6}
+.sb-notes{text-align:right;line-height:1.6}.sb-notes li{margin:.35rem 0}
