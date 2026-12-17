@@ -57,13 +57,13 @@ PAGE_CSS = """
 .lab{display:inline-block;align-self:flex-start;padding:.2rem .7rem;border-radius:99px;background:rgba(216,179,95,.14);border:1px solid var(--gold);font-size:.9rem;color:var(--cream)}
 .cv{position:relative;display:flex;flex-direction:column;gap:.5rem;justify-content:flex-end;min-height:15rem;padding:1.2rem 1.2rem 1rem;color:#fff;background:radial-gradient(120% 90% at 85% 0%,color-mix(in srgb,var(--c2) 30%,transparent),transparent 60%),linear-gradient(160deg,var(--c1),#070a14);border-bottom:3px solid var(--c2);overflow:hidden}
 .cv-big{min-height:19rem;border-radius:20px;border:1px solid var(--c2)}
-.cv-k{position:absolute;top:1rem;inset-inline-start:1.2rem;font-size:.85rem;letter-spacing:.04em;color:var(--c2);font-weight:700}
+.cv .cv-k{position:absolute;top:1rem;inset-inline-start:1.2rem;font-size:.85rem;letter-spacing:.04em;color:var(--c2);font-weight:700}
 .cv b{font-family:var(--serif,inherit);font-size:1.7rem;line-height:1.2;color:#fff}
 .cv-big b{font-size:2.1rem}
 .cv em{font-style:normal;color:#e9e3d2;line-height:1.55;font-size:1rem}
 .cv-s{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
 .cv-s i{font-style:normal;font-size:.85rem;padding:.2rem .65rem;border-radius:99px;border:1px solid var(--c2);color:var(--c2)}
-.cv-u{position:absolute;top:1rem;inset-inline-end:1.2rem;font-size:.8rem;opacity:.7}
+.cv .cv-u{color:#fff;position:absolute;top:1rem;inset-inline-end:1.2rem;font-size:.8rem;opacity:.7}
 .pbox{border:1px solid var(--gold);border-radius:18px;padding:1.1rem 1.2rem;background:rgba(216,179,95,.07);margin:1.2rem 0;text-align:center}
 .pbox .price{font-size:2.3rem;font-weight:700;color:var(--cream);margin:.1rem 0}
 .pbox .btn{min-height:50px;margin:.3rem .2rem}
@@ -93,6 +93,60 @@ PAGE_CSS = """
 .sticky span{font-weight:700;color:var(--cream);font-size:.95rem;line-height:1.3}
 .sticky .btn{min-height:46px;white-space:nowrap}
 @media(min-width:44rem){.sticky{display:none}}
+/* 17.12.2026: עיצוב חנות בהיר ומפואר: ריווח וכותרות סריף, זהב לכפתור הקנייה ולקו דק */
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch{padding-inline:.65rem}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch h2,html:not([data-theme="dark"]) body[data-tool^=chanut] .stage .hint{color:#001a5c}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.75rem,7.4vw,2.4rem);line-height:1.2;text-align:center;margin:0 0 1rem}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch h2::after{content:"";display:block;width:4.5rem;height:3px;margin:.6rem auto 0;border-radius:3px;background:#c9981f}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch>section,html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .cat{background:#fff;border:0;border-radius:24px;box-shadow:0 0 0 1px #c9b377,0 14px 34px rgba(0,26,92,.12);padding:1.8rem .9rem;margin:1.6rem 0;color:#0b1330;line-height:1.8}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .cat{scroll-margin-top:4.6rem}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .cat>p{text-align:center;max-width:38rem;margin-inline:auto}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .card{background:#fff;border:1px solid #c9b377;border-radius:22px;box-shadow:0 12px 28px rgba(0,26,92,.14)}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .card:hover{border-color:#8a6a10;box-shadow:0 20px 40px -18px rgba(0,26,92,.45)}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .card .cb{padding:1.2rem 1.1rem 1.4rem;gap:.8rem;text-align:center}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .card .pr{font-family:var(--serif);font-size:2.3rem;color:#001a5c;line-height:1.1}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .card .pr small{font-size:1.1rem;color:#3c4a70}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .lab{align-self:center;background:#eef4ff;border:1px solid #9db4e8;color:#001a5c;font-weight:700}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .btn:not(.btn-gold){background:#fff;border:2px solid #001a5c;color:#001a5c;font-weight:800;border-radius:14px}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .btn-gold,html:not([data-theme="dark"]) body[data-tool^=chanut] .sticky .btn-gold{background:#ffc400;color:#14100a;border-radius:14px;font-weight:800;box-shadow:0 4px 0 #a97c00}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .card .row .btn{min-height:52px;flex-basis:100%}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .card .row .btn-gold{min-height:56px;font-size:1.15rem}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .pbox{background:#fff;border:0;border-radius:24px;box-shadow:0 0 0 2px #c9981f,0 18px 40px rgba(0,26,92,.18);padding:1.6rem 1rem;margin:1.6rem 0;color:#0b1330}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .pbox .price{font-family:var(--serif);font-size:3.4rem;color:#001a5c;line-height:1.15}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .pbox .btn{display:flex;align-items:center;justify-content:center;min-height:56px;margin:.8rem 0 0;font-size:1.15rem}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch ul.ok{list-style:none;padding:0;max-width:36rem;margin-inline:auto}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch ul.ok li{position:relative;padding:.55rem 2rem .55rem 0;margin:0;border-bottom:1px solid #e4e9f5}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch ul.ok li::before{content:"✓";position:absolute;right:0;font-weight:900;color:#001a5c}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch ul.ok li a{color:#0847c4;font-weight:700}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch details{border-bottom:1px solid #d5deef}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch summary{color:#001a5c;font-size:1.1rem}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch p.chesed{background:#fff;border:1px solid #c9b377;color:#0b1330;border-radius:18px;padding:1rem}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .catnav{background:#e3edff;border-bottom:2px solid #001a5c}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .catnav a{background:#fff;border:2px solid #001a5c;color:#001a5c}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .cv-big{box-shadow:0 22px 48px rgba(0,26,92,.35);margin-top:1.4rem}
+@media(min-width:44rem){html:not([data-theme="dark"]) body[data-tool^=chanut] .card .row .btn{flex-basis:9rem}}
+.ch.ch-top{padding-bottom:0}
+.ch .feat{text-align:center;border-radius:26px;padding:1.8rem 1rem 1.6rem;margin:1rem auto;max-width:44rem;color:#fff;background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 65%);box-shadow:0 0 0 3px #c9981f,0 22px 48px rgba(0,26,92,.35)}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch>.feat{background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 65%);color:#fff;box-shadow:0 0 0 3px #c9981f,0 22px 48px rgba(0,26,92,.35);padding:1.8rem 1rem 1.6rem}
+.ch .feat p{margin:.6rem 0;color:#fff}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .feat p.feat-all,.ch .feat p.feat-all{color:#1c1500}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .feat h2{color:#fff;font-size:clamp(2.1rem,9vw,3.2rem);margin:.2rem 0}
+.ch .feat h2{font-family:var(--serif);color:#fff;font-size:clamp(2.1rem,9vw,3.2rem);line-height:1.15}
+.ch .feat .feat-k{font-weight:800;color:#ffd84d;margin:0}
+.ch .feat .feat-all{display:inline-block;background:#ffd84d;color:#1c1500;font-weight:800;font-size:1.3rem;line-height:1.45;border-radius:14px;padding:.5rem .9rem}
+.ch .feat .feat-t{font-size:1.15rem}
+.ch .feat ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.ch .feat li{border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:.25rem .8rem;font-weight:700}
+.ch .feat .feat-p{font-family:var(--serif);font-size:3.8rem;line-height:1.1;margin:.6rem 0 0}
+.ch .feat .feat-p small{font-size:1.4rem}
+.ch .feat .btn{display:flex;align-items:center;justify-content:center;min-height:56px;max-width:22rem;margin:.9rem auto 0;font-size:1.2rem}
+html:not([data-theme="dark"]) body[data-tool^=chanut] .ch .feat .btn:not(.btn-gold){background:transparent;border-color:#fff;color:#fff}
+.ch .feat .btn:not(.btn-gold){border:2px solid #fff;color:#fff;border-radius:14px}
+.ch .feat a:not(.btn){color:#ffd84d;font-weight:700;display:inline-block;min-height:44px;line-height:44px}
+.sticky{background:#001a5c;border-top:2px solid #c9981f}
+.sticky span{color:#fff}
+.sticky .btn{min-height:48px}
+body:has(.hk-bnav) .sticky{bottom:calc(56px + env(safe-area-inset-bottom))}
 """
 
 JS = """
@@ -139,6 +193,21 @@ def listed():
     return [p for p in D["products"] if not p.get("hidden")]
 
 
+def feature(p):
+    """קורס Claude במרכז החנות (17.12.2026)."""
+    pid = p["slug"]
+    wa = wa_url("שלום גילעד, קשה לי כלכלית כרגע ואשמח לדעת אם יש קופון לקורס Claude")
+    stats = "".join(f"<li>{esc(x)}</li>" for x in p["stats"])
+    return (f'<section class="feat" id="p-{pid}" aria-labelledby="h-feat"><p class="feat-k">הקורס המרכזי שלנו</p>'
+            f'<h2 id="h-feat">{esc(p["name"])}</h2>'
+            f'<p class="feat-all">הכלי של כל הכלים: כך בניתי את הכלים באתר, בלי לדעת לתכנת!</p><p class="feat-t">{esc(p["tag"])}</p><ul>{stats}</ul>'
+            f'<p class="feat-p">{esc(p["price"])} <small>₪</small></p>'
+            f'<p class="feat-m"><b>מחיר של מחויבות:</b> כדי שתתחייבו ותלמדו באמת, לא לרווח.</p>'
+            f'<a class="btn btn-gold" href="{buy_url(p, "feature")}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="feature">לרכישת הקורס</a>'
+            f'<a class="btn" href="{p["existing"]}" data-ch="chanut_product" data-p="{pid}" data-pl="feature">לכל הפרטים על הקורס</a>'
+            f'<p class="feat-q">קשה כלכלית? <a href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="feature">כתבו לי בווטסאפ</a></p></section>')
+
+
 def build_shop():
     cats = D["categories"]
     nav = "".join(f'<a href="#c-{c["id"]}">{esc(c["name"])}</a>' for c in cats)
@@ -149,7 +218,7 @@ def build_shop():
     secs = []
     for c in cats:
         ps = [p for p in listed() if p["cat"] == c["id"]]
-        cards = "".join(card_html(p, wide=(i == 0 and c["id"] == "claude")) for i, p in enumerate(ps))
+        cards = "".join(card_html(p) for p in ps if p["slug"] != "kurs-claude")
         extra = ""
         if c["id"] == "mohel":
             extra = '<p class="fine">מוצרי המוהל נמכרים ב-Payhip. לשאלות על התאמה, כתבו לי בווטסאפ.</p>'
@@ -175,6 +244,7 @@ def build_shop():
   <h1>ספרים וקורסים דיגיטליים בעברית</h1>
   <p class="sub">הספרים, הקורסים והכלים האישיים של מיזם הכלים של גילעד רחמים, במקום אחד. קורס קלוד בעברית, ערכות לעסק קטן וספרים קצרים שנכתבו מניסיון.</p>
 </header>
+<div class="ch ch-top">{feature(next(p for p in D["products"] if p["slug"] == "kurs-claude"))}</div>
 <div class="stage"><p class="hint">בחרו עולם: ספרים, קורסים, ערכות לעסק</p><div class="worlds">{worlds}</div></div>
 <div class="ch">
 <p class="chesed"><b>מיזם חסד, בלי כוונת רווח</b> – המחיר קיים כדי שנתחייב ללמוד ולעשות. הכסף לא חוסם אף אחד.</p>
