@@ -68,7 +68,7 @@
     box.innerHTML = '<button type="button" class="kurs-pop-x" data-p="no" aria-label="סגירה">×</button>' +
       '<span class="kurs-pop-g" aria-hidden="true">🎁</span>' +
       '<b id="kurs-pop-h">12 בקשות מוכנות ל-Claude, מתנה</b>' +
-      '<p>מעתיקים, מדביקים, וזה עובד. חינם, ישר בדף.</p>' +
+      '<p>מעתיקים, מדביקים, וזה עובד. בחינם, ישר למייל.</p>' +
       '<a class="kurs-pop-yes" data-p="gift" href="/matana/claude/?utm_source=pop">לקבל את המתנה</a>' +
       '<a class="kurs-pop-wa" data-p="wa" href="https://wa.me/972584049049?text=' + encodeURIComponent('מתנה') + '" rel="noopener">רוצים גם מדריך בונוס? כתבו לי "מתנה" בוואטסאפ</a>' +
       '<a class="kurs-pop-store" data-p="yes" data-kurs="popup" href="/kelim/claude/kurs/?utm_source=pop">ולקורס Claude המלא, 147 ₪ ←</a>';
