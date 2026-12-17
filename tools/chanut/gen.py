@@ -57,13 +57,13 @@ PAGE_CSS = """
 .lab{display:inline-block;align-self:flex-start;padding:.2rem .7rem;border-radius:99px;background:rgba(216,179,95,.14);border:1px solid var(--gold);font-size:.9rem;color:var(--cream)}
 .cv{position:relative;display:flex;flex-direction:column;gap:.5rem;justify-content:flex-end;min-height:15rem;padding:1.2rem 1.2rem 1rem;color:#fff;background:radial-gradient(120% 90% at 85% 0%,color-mix(in srgb,var(--c2) 30%,transparent),transparent 60%),linear-gradient(160deg,var(--c1),#070a14);border-bottom:3px solid var(--c2);overflow:hidden}
 .cv-big{min-height:19rem;border-radius:20px;border:1px solid var(--c2)}
-.cv-k{position:absolute;top:1rem;inset-inline-start:1.2rem;font-size:.85rem;letter-spacing:.04em;color:var(--c2);font-weight:700}
+.cv .cv-k{position:absolute;top:1rem;inset-inline-start:1.2rem;font-size:.85rem;letter-spacing:.04em;color:var(--c2);font-weight:700}
 .cv b{font-family:var(--serif,inherit);font-size:1.7rem;line-height:1.2;color:#fff}
 .cv-big b{font-size:2.1rem}
 .cv em{font-style:normal;color:#e9e3d2;line-height:1.55;font-size:1rem}
 .cv-s{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
 .cv-s i{font-style:normal;font-size:.85rem;padding:.2rem .65rem;border-radius:99px;border:1px solid var(--c2);color:var(--c2)}
-.cv-u{position:absolute;top:1rem;inset-inline-end:1.2rem;font-size:.8rem;opacity:.7}
+.cv .cv-u{color:#fff;position:absolute;top:1rem;inset-inline-end:1.2rem;font-size:.8rem;opacity:.7}
 .pbox{border:1px solid var(--gold);border-radius:18px;padding:1.1rem 1.2rem;background:rgba(216,179,95,.07);margin:1.2rem 0;text-align:center}
 .pbox .price{font-size:2.3rem;font-weight:700;color:var(--cream);margin:.1rem 0}
 .pbox .btn{min-height:50px;margin:.3rem .2rem}
