@@ -91,7 +91,7 @@ body[data-tool=kelim_home] .o-body .o-price{margin-top:auto;font-size:1.9rem;fon
 body[data-tool=kelim_home] a.o-go{display:flex;width:100%;box-sizing:border-box;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:#ffd400;color:#14100a;font-weight:900;font-size:1.2rem;text-decoration:none;box-shadow:0 5px 0 #b98900}
 body[data-tool=kelim_home] a.o-free{display:flex;align-items:center;min-height:44px;margin-top:.4rem;color:#0847c4;font-weight:700}
 body[data-tool=kelim_home] .h-offer .o-foot{color:#fff;text-align:center;margin:.2rem 1rem 0;line-height:2}
-body[data-tool=kelim_home] .h-offer .o-foot a{color:#ffd400;font-weight:800;display:inline-block}
+body[data-tool=kelim_home] .h-offer .o-foot a{color:#fff;text-decoration:underline;font-weight:800;display:inline-block}
 .a-win{width:78%;background:#0d1330;border-radius:12px;padding:.6rem;box-shadow:0 12px 24px rgba(0,0,0,.35);transform:rotate(-3deg)}
 .a-win s{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#ff6b6b;margin-inline-end:.3rem;text-decoration:none}.a-win s:nth-child(2){background:#ffd400}.a-win s:nth-child(3){background:#3ddc84}
 .a-win i{display:block;font-style:normal;color:#fff;background:#232d5e;border-radius:8px;padding:.35rem .6rem;margin-top:.45rem;font-weight:700;font-size:.95rem}.a-win i.ok{background:#8ff5c8;color:#04251a}
@@ -120,3 +120,5 @@ body[data-tool=kelim_home] .k-sec a:is(.mv-card,.mv-star,.k-new):nth-of-type(6n+
 body[data-tool=kelim_home] .k-sec a:is(.mv-card,.mv-star,.k-new):nth-of-type(6n+4),body[data-tool=kelim_home] :is(#chadash,#tchumim) a:not(.btn):nth-of-type(6n+4){--t:#c2410c}
 body[data-tool=kelim_home] .k-sec a:is(.mv-card,.mv-star,.k-new):nth-of-type(6n+5),body[data-tool=kelim_home] :is(#chadash,#tchumim) a:not(.btn):nth-of-type(6n+5){--t:#1d4ed8}
 body[data-tool=kelim_home] .k-sec a:is(.mv-card,.mv-star,.k-new):nth-of-type(6n),body[data-tool=kelim_home] :is(#chadash,#tchumim) a:not(.btn):nth-of-type(6n){--t:#15803d}
+body[data-tool=kelim_home] .h-cats .h-cat h3{color:color-mix(in srgb,var(--h) 80%,#000)}
+body[data-tool=kelim_home] #sefer .sf-card{background:#eef4ff}

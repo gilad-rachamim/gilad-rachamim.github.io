@@ -117,6 +117,9 @@ html:not([data-theme="dark"]) body[data-site] .sh-note{background:#fff;border:0;
 html:not([data-theme="dark"]) body[data-site] .k-sec .sh-note,html:not([data-theme="dark"]) body[data-site] form .sh-note{width:auto}
 html:not([data-theme="dark"]) body[data-site] .sh-big{background:#ffc400;color:#14100a;border-radius:14px;min-height:56px;font-weight:900;font-size:1.15rem;box-shadow:0 4px 0 #a97c00}
 html:not([data-theme="dark"]) body[data-site] .sh-big:hover{background:#ffd84d}
-html:not([data-theme="dark"]) body[data-site] #ma-form{background:#fff}
+html:not([data-theme="dark"]) body[data-site] #ma-form{background:#eef4ff}
 html:not([data-theme="dark"]) body[data-site] #ma-form .sh-big{width:100%}
 html:not([data-theme="dark"]) body[data-site] #ma-form :is(input:not([type=checkbox],[type=radio],[type=file]),select){min-height:52px;border:2px solid #4a5a82;border-radius:12px}
+html:not([data-theme="dark"]) body[data-site] a.sh-banner{background:#8a1c12;border-color:#8a1c12;color:#fff}
+html:not([data-theme="dark"]) body[data-site] a.sh-banner small{color:#ffe3dc}
+html:not([data-theme="dark"]) body[data-site] #sl-box .sh-count b{color:#b3261e}

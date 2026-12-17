@@ -757,9 +757,9 @@ body[data-site] .ch-felt .rv-cat small{color:#e8d6ae}
 :where(html:not([data-theme="dark"])) body[data-site] main .seo-txt h3{color:#0847c4;font-weight:800;margin-top:1.2rem}
 :where(html:not([data-theme="dark"])) body[data-site] main .seo-txt :is(p,li){line-height:1.85}
 :where(html:not([data-theme="dark"])) body[data-site] main .seo-txt li::marker{color:#0847c4;font-weight:800}
-:where(html:not([data-theme="dark"])) body[data-site] main .seo-txt a:not(.btn),:where(html:not([data-theme="dark"])) body[data-site] main .seo-faq a:not(.btn){color:#0847c4;font-weight:700;text-underline-offset:.2em}
+:where(html:not([data-theme="dark"])) body[data-site] main .seo-txt a:not(.btn,.bp-cta),:where(html:not([data-theme="dark"])) body[data-site] main .seo-faq a:not(.btn,.bp-cta){color:#0847c4;font-weight:700;text-underline-offset:.2em}
 :where(html:not([data-theme="dark"])) body[data-site] main .seo-faq details{background:#f3f7ff;border:2px solid #c3d2f5;border-radius:16px;padding:0 .9rem;margin:.7rem 0}
-:where(html:not([data-theme="dark"])) body[data-site] main .seo-faq details[open]{background:#fff;border-color:#001a5c}
+:where(html:not([data-theme="dark"])) body[data-site] main .seo-faq details[open]{background:#eef4ff;border-color:#001a5c}
 :where(html:not([data-theme="dark"])) body[data-site] main .seo-faq summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:.7rem;font-weight:800;color:#001a5c;cursor:pointer;list-style:none;padding:.4rem 0}
 :where(html:not([data-theme="dark"])) body[data-site] main .seo-faq summary::-webkit-details-marker{display:none}
 :where(html:not([data-theme="dark"])) body[data-site] main .seo-faq summary::after{content:"+";flex:none;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:#001a5c;color:#fff;font-weight:900;font-size:1.3rem;line-height:1}
@@ -775,7 +775,7 @@ body[data-site] .ch-felt .rv-cat small{color:#e8d6ae}
 :where(html:not([data-theme="dark"])) body[data-site] main .rel-v2 .rc:nth-child(3n){border-top-color:#001a5c}
 :where(html:not([data-theme="dark"])) body[data-site] main .rel-v2 .rc a{color:#001a5c;font-weight:900;font-size:1.15rem}
 :where(html:not([data-theme="dark"])) body[data-site] main .rel-v2 .rc a::after{content:"";position:absolute;inset:0;border-radius:16px}
-:where(html:not([data-theme="dark"])) body[data-site] main .rel-v2 .rc span{color:#1e2a4a;opacity:1;font-size:.95rem}
+:where(html:not([data-theme="dark"])) body[data-site] main .rel-v2 .rc span:not(.badge){color:#1e2a4a;opacity:1;font-size:.95rem}
 :where(html:not([data-theme="dark"])) body[data-site] main .rel>h2{color:#001a5c;font-weight:900;text-align:center}
 :where(html:not([data-theme="dark"])) body[data-site] .tnav a{border-color:#001a5c;border-width:2px}
 :where(html:not([data-theme="dark"])) body[data-site] .tnav b{color:#001a5c}
@@ -784,3 +784,20 @@ body[data-site] .ch-felt .rv-cat small{color:#e8d6ae}
 :where(html:not([data-theme="dark"])) body[data-site] .flw a{color:#001a5c;background:#fff;border-radius:12px;display:inline-flex;align-items:center;min-height:48px;padding:0 1rem;margin:.4rem .2rem 0;font-weight:800;text-decoration:none}
 }
 @media screen{:where(html:not([data-theme="dark"])) body[data-site] .rel-sec a{border:2px solid #001a5c;background:#fff;color:#001a5c;font-weight:800;text-decoration:none}:where(html:not([data-theme="dark"])) body[data-site] .rel-sec h2{color:#001a5c;font-weight:900;text-align:center}}
+
+/* תיקוני ניגודיות ולבן-על-לבן (17.12.2026, נמדד ב-360px) */
+@media screen{
+html:not([data-theme="dark"]) body[data-site] main :is(.tool,.k-sec) :is(.rc,.story,.dom>a,.dom>div,.sh-note,.ap-card,.give .num,.k-next,.lead-form,.k-form,.panel,.mdr,.sh-empty,.sh-list>li){background:#eef4ff}
+html:not([data-theme="dark"]) body[data-site] main .tool .bk-paper{background:#faf1da}
+html:not([data-theme="dark"]) body[data-tool="kelim_home"] main :is(.o-why,.sf-card){background:#eef4ff}
+html:not([data-theme="dark"]) body[data-site] main :is(.badge.soon,.is-soon>span){color:#334155}
+html:not([data-theme="dark"]) body[data-site] .sx-tier-vip .sx-t-tag{color:#fff}
+}
+
+/* תיקוני סריקה (17.12.2026): קישורים וכפתורים בתוך ראש הדף הכחול, תג 'חדש', שלפוחיות במשחק רביעיות */
+@media screen{
+html:not([data-theme="dark"]) body[data-site] main>:is(.k-hero,.hero) a.gold{color:#ffd23f}
+html:not([data-theme="dark"]) body[data-site] main>:is(.k-hero,.hero) .btn-ghost{background:transparent;color:#fff;border-color:#fff}
+html:not([data-theme="dark"]) body[data-site] main .rel-v2 .rc .badge{background:#1b1b1b;color:#f3d98c}
+}
+body[data-site] main .ch-felt .rv-hand .rv-cat small{color:#e8d6ae}
