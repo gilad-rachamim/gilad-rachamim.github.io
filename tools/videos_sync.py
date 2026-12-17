@@ -216,15 +216,20 @@ def parse_srt(text):
     return cues
 
 
+def fix_name(cues_text):
+    # כתוביות אוטומטיות כותבות את השם בלי יו"ד
+    return re.sub(r"גלעד(?= (?:רחמים|אביעד))", "גילעד", cues_text)
+
+
 def captions(vid, pack):
     if pack.startswith("yt:"):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             ytdlp("--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "he,iw", "--convert-subs", "srt", "-o", f"{d}/%(id)s", f"https://youtu.be/{vid}")
             f = next(Path(d).glob("*.srt"), None)
-            return parse_srt(f.read_text(encoding="utf-8-sig")) if f else []
+            return parse_srt(fix_name(f.read_text(encoding="utf-8-sig"))) if f else []
     f = PACKS / pack / "captions.srt"
-    return parse_srt(f.read_text(encoding="utf-8-sig")) if f.exists() else []
+    return parse_srt(fix_name(f.read_text(encoding="utf-8-sig"))) if f.exists() else []
 
 
 # קריאות לפעולה שנכונות רק ביוטיוב (בדף אין "קישור מתחת לסרטון")

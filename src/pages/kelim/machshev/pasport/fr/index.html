@@ -1,0 +1,131 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_pasport_fr",
+ "title": "Photo passeport gratuit : selfie pour passeport et visa",
+ "description": "Photo passeport gratuit : selfie recadré (35×45, 51×51 USA, 50×70 Canada), fond blanc, contrôle et feuille à imprimer. Sans inscription ni envoi.",
+ "head": "<style>\n.pp-pick{display:grid;gap:.7rem;grid-template-columns:1fr 1fr}.pp-pick button,.pp-pick label{display:block;text-align:center;border:2px dashed var(--gold-soft);border-radius:16px;padding:1.3rem .6rem;cursor:pointer;color:var(--parchment);background:transparent;font:inherit}.pp-pick b{display:block;font-family:var(--serif);color:var(--cream);font-size:1.25rem;margin-bottom:.25rem}.pp-pick button:hover,.pp-pick label:hover{border-color:var(--gold)}\n@media(max-width:520px){.pp-pick{grid-template-columns:1fr}}\n.pp-safe{border:1px solid var(--gold-soft);border-radius:12px;padding:.7rem .9rem;color:var(--parchment);margin-bottom:1.1rem;font-size:.98rem}\n.pp-warn{border:1px solid #c9a24a;background:rgba(201,162,74,.09);border-radius:12px;padding:.8rem 1rem;color:var(--parchment);margin-bottom:1.1rem}.pp-warn b{color:var(--gold)}\n.pp-cam{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:.6rem}.pp-cam[hidden]{display:none}\n.pp-frame{position:relative;width:min(92vw,62vh*.78);aspect-ratio:3/4;overflow:hidden;border-radius:14px;background:#111}.pp-frame video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}\n.pp-frame:after{content:\"\";position:absolute;left:19%;right:19%;top:9%;bottom:20%;border:3px dashed rgba(255,255,255,.85);border-radius:50%;pointer-events:none}\n.pp-cam p{color:#fff;text-align:center;max-width:30rem;font-size:1rem}\n.pp-work{margin-top:1.2rem}.pp-work[hidden]{display:none}\n.pp-stage{display:grid;grid-template-columns:minmax(0,17rem) 1fr;gap:1.2rem;align-items:start}\n@media(max-width:640px){.pp-stage{grid-template-columns:1fr}}\n.pp-out{width:100%;max-width:17rem;height:auto;border:1px solid var(--line);background:#fff;border-radius:6px;touch-action:none;cursor:grab;display:block;margin:0 auto}\n.pp-sz{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.4rem}\n.pp-rng{display:flex;align-items:center;gap:.7rem;margin:.5rem 0}.pp-rng label{min-width:4.2rem}.pp-rng input{flex:1;accent-color:var(--gold)}\n.pp-checks{list-style:none;display:grid;gap:.45rem;margin:.6rem 0 0;padding:0}.pp-checks li{display:grid;grid-template-columns:1.6rem 1fr;gap:.4rem;color:var(--parchment);font-size:.97rem}.pp-checks .no div{color:#f0b27a}\n.pp-verdict{font-family:var(--serif);color:var(--gold);font-size:1.1rem;margin-top:.8rem}\n.pp-msg{border:1px solid var(--gold-soft);border-radius:10px;padding:.6rem .8rem;margin-top:.9rem;color:var(--parchment)}.pp-msg.err{border-color:#e8833a;color:#f0b27a}.pp-msg[hidden]{display:none}\n.pp-cust{display:flex;gap:.6rem;align-items:center;margin-top:.5rem}.pp-cust[hidden]{display:none}.pp-cust input{width:5rem}\n.pp-acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}\n.pp-sheet{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:1rem}.pp-sheet select{min-width:6rem}\n</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quel est le format d'une photo de passeport ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le plus répandu est 35×45 mm. Aux États-Unis, c'est 51×51 mm (2×2 pouces), et au Canada 50×70 mm. Chaque organisme fixe ses propres exigences, consultez donc son site.\"}}, {\"@type\": \"Question\", \"name\": \"Ma photo est-elle envoyée sur Internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout se passe dans le navigateur de votre appareil, et la photo n'est envoyée à aucun serveur.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il une photo pour le passeport et la carte d'identité biométriques en Israël ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour les adultes, non : on vous photographie au bureau de l'Autorité de la population et de l'immigration, gratuitement. Un passeport temporaire demande deux photos imprimées, et pour les jeunes enfants il est recommandé d'en apporter. Consultez la page officielle de l'Autorité avant de vous déplacer.\"}}, {\"@type\": \"Question\", \"name\": \"Comment prendre une photo de passeport avec un téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Devant un mur clair, avec la lumière d'une fenêtre face à vous, le regard droit, les yeux ouverts et la bouche fermée. L'outil affiche un ovale pour vous guider et vérifie le résultat.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on faire une photo pour un bébé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, si le visage est droit et les yeux ouverts. Allongez le bébé sur un tissu blanc et prenez plusieurs photos. En Israël, il est recommandé d'apporter des photos imprimées pour les jeunes enfants.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que ça marche sur iPhone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, dans le navigateur, sans installer d'application. Vous pouvez aussi ajouter le site à l'écran d'accueil.\"}}, {\"@type\": \"Question\", \"name\": \"Comment imprimer les photos de passeport ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Téléchargez la feuille 10×15 cm et imprimez-la sur une borne photo ou chez un photographe, ou téléchargez le PDF A4 et imprimez-le en taille réelle.\"}}, {\"@type\": \"Question\", \"name\": \"Le fond n'est pas blanc. Que faire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Activez « Blanchir le fond » une fois la détection chargée. Si le fond n'est toujours pas propre, photographiez-vous devant un mur clair et sans ombres.\"}}, {\"@type\": \"Question\", \"name\": \"L'Autorité acceptera-t-elle la photo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nous ne pouvons pas le garantir. L'outil prépare une photo selon les dimensions courantes, et chaque organisme vérifie lui-même. Passez en revue ses exigences avant d'imprimer.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans limite, sans inscription, sans publicité ni filigrane.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-pasport-fr.js\" defer></script>",
+ "og_title": "Photo passeport gratuit : votre selfie devient une photo prête",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשב וטלפון",
+   "/kelim/machshev/"
+  ],
+  [
+   "Photo de passeport",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Photo passeport gratuit en ligne</h1>
+  <p class="sub">Prenez un selfie avec votre téléphone et obtenez en une seconde une photo de passeport recadrée au bon format, avec fond blanc, contrôle des erreurs, fichier à télécharger et feuille à imprimer. Gratuit, sans inscription et sans publicité.</p>
+</header>
+<div class="tool">
+  <div class="pp-warn"><b>Avant tout, avez-vous vraiment besoin d'une photo ?</b> En Israël, pour le passeport et la carte d'identité biométriques, on vous photographie <b>au bureau de l'Autorité de la population et de l'immigration</b> gratuitement, et vous n'apportez pas de photo (adultes). Une photo imprimée est nécessaire pour un passeport temporaire et pour les jeunes enfants (jusqu'à 6 ans selon la page de l'Autorité). Cet outil sert surtout pour un passeport ou un visa d'un autre pays, pour la loterie de la Green Card, pour les certificats et cartes qui demandent une photo, et pour les dossiers envoyés par courrier. <a class="gold" href="https://www.gov.il/he/pages/biometric_photo_guide" target="_blank" rel="noopener">Le guide officiel de l'Autorité</a>.</div>
+  <p class="pp-safe">🔒 La photo n'est envoyée à aucun serveur. Le recadrage, la détection du visage et le blanchiment du fond se font dans votre téléphone ou votre ordinateur, et les modèles sont chargés uniquement depuis ce site.</p>
+  <div class="pp-pick">
+    <button type="button" id="pp-selfie"><b>🤳 Prendre un selfie</b>Appareil frontal, avec un cadre pour vous guider</button>
+    <label for="pp-file"><b>🖼️ Importer une photo</b>Depuis la galerie ou l'ordinateur<input id="pp-file" type="file" accept="image/*" hidden></label>
+  </div>
+  <input id="pp-selfie-file" type="file" accept="image/*" capture="user" hidden>
+  <div class="field" style="margin-top:1.1rem"><label>Format</label>
+    <div class="tabs" id="pp-sizes" role="tablist">
+      <button type="button" role="tab" data-s="il" aria-selected="true">35×45 mm</button>
+      <button type="button" role="tab" data-s="us" aria-selected="false">51×51 (USA)</button>
+      <button type="button" role="tab" data-s="usd" aria-selected="false">600×600 numérique</button>
+      <button type="button" role="tab" data-s="ca" aria-selected="false">50×70 (Canada)</button>
+      <button type="button" role="tab" data-s="custom" aria-selected="false">Autre format</button>
+    </div>
+    <div class="pp-cust" id="pp-custom" hidden><input id="pp-cw" type="number" value="35" min="15" max="120" aria-label="Largeur en mm"> × <input id="pp-ch" type="number" value="45" min="15" max="160" aria-label="Hauteur en mm"> mm</div>
+  </div>
+  <p class="note">Choisissez le format avant ou après la photo : elle est recadrée à nouveau.</p>
+
+  <div class="pp-work" id="pp-work" hidden>
+    <div class="pp-stage">
+      <div>
+        <canvas class="pp-out" id="pp-out" aria-label="Aperçu de la photo de passeport. Faites glisser pour la déplacer."></canvas>
+        <div class="pp-sz" id="pp-size"></div>
+      </div>
+      <div>
+        <h2 style="margin:0 0 .3rem;font-size:1.2rem">Contrôle des erreurs</h2>
+        <ul class="pp-checks" id="pp-checks"></ul>
+        <div class="pp-verdict" id="pp-verdict"></div>
+        <label class="pp-rng" style="margin-top:.9rem"><input type="checkbox" id="pp-white" checked> Blanchir le fond</label>
+        <p class="note" id="pp-white-note" hidden></p>
+        <div class="pp-rng"><label for="pp-zoom">Zoom</label><input id="pp-zoom" type="range" min="0.7" max="1.6" step="0.01" value="1"></div>
+        <div class="pp-rng"><label for="pp-dy">Haut / bas</label><input id="pp-dy" type="range" min="-0.4" max="0.4" step="0.005" value="0"></div>
+        <div class="pp-rng"><label for="pp-dx">Droite / gauche</label><input id="pp-dx" type="range" min="-0.4" max="0.4" step="0.005" value="0"></div>
+      </div>
+    </div>
+    <div class="pp-acts">
+      <button class="btn btn-gold" type="button" id="pp-dl">Télécharger la photo (JPG)</button>
+      <button class="btn btn-line" type="button" id="pp-share">Me l'envoyer (WhatsApp, e-mail…)</button>
+      <button class="btn btn-line btn-sm" type="button" id="pp-again">Autre photo</button>
+    </div>
+    <div class="pp-sheet">
+      <h2 style="margin:0 0 .3rem;font-size:1.2rem">Feuille à imprimer</h2>
+      <p class="note" id="pp-sheet-note"></p>
+      <div class="pp-rng"><label for="pp-copies">exemplaires</label><select id="pp-copies"><option value="0">autant que possible</option><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></div>
+      <div class="pp-acts" style="margin-top:.4rem">
+        <button class="btn btn-gold btn-sm" type="button" id="pp-sheet-btn">Feuille 10×15 cm (JPG)</button>
+        <button class="btn btn-line btn-sm" type="button" id="pp-pdf-btn">Page A4 (PDF)</button>
+      </div>
+      <p class="note">Imprimez la feuille 10×15 sur une borne photo ou chez un photographe, en format 10×15 sans « ajuster au cadre ». Imprimez le PDF en « taille réelle » (100 %).</p>
+    </div>
+  </div>
+  <div class="pp-msg" id="pp-msg" hidden></div>
+  <p class="disclaimer">L'outil prépare une photo selon les dimensions courantes, mais rien ne garantit que l'autorité, l'ambassade ou le site qui la recevra l'acceptera. Avant d'imprimer, vérifiez leurs exigences.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un selfie devient une photo de passeport prête à imprimer, gratuitement, sans envoyer la photo sur aucun site :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<div class="pp-cam" id="pp-cam" hidden>
+  <div class="pp-frame"><video id="pp-video" playsinline muted></video></div>
+  <p>Placez le visage dans l'ovale, regardez droit vers l'appareil, bouche fermée, avec la lumière d'une fenêtre face à vous. Un mur clair en fond est préférable.</p>
+  <div class="pp-acts"><button class="btn btn-gold" type="button" id="pp-snap">Photographier</button><button class="btn btn-line" type="button" id="pp-camx">Annuler</button></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment faire une photo de passeport en ligne à partir d'un selfie</h2>
+  <p>Besoin d'une photo de passeport sans le temps d'aller chez le photographe ? Cet outil transforme un simple selfie en photo prête. Touchez « Prendre un selfie », placez votre visage dans l'ovale : l'outil détecte le visage, recadre aux dimensions choisies, redresse la tête et blanchit le fond. Vous obtenez un fichier à télécharger, un partage vers vous-même par WhatsApp ou e-mail, et une feuille prête à imprimer. Le tout gratuit, sans inscription, sans filigrane et sans publicité.</p>
+  <h3>Mode d'emploi, étape par étape</h3>
+  <p>1. Choisissez un format : 35×45 mm (le plus répandu dans le monde), 51×51 mm pour les États-Unis, 50×70 mm pour le Canada, ou un autre format que vous saisissez. 2. Prenez un selfie ou importez une photo de la galerie. 3. Lisez le contrôle des erreurs : chaque ✗ explique quoi corriger. 4. Si nécessaire, déplacez et faites glisser jusqu'à ce que la tête soit bien placée. 5. Téléchargez le JPG ou la feuille à imprimer.</p>
+  <h2>Formats de photo de passeport selon le pays</h2>
+  <p>Les dimensions proposées par l'outil ont été vérifiées sur les sites officiels. Royaume-Uni : <a class="gold" href="https://www.gov.uk/photos-for-passports/photo-requirements" target="_blank" rel="noopener">35×45 mm</a>, avec une hauteur de tête, du menton au sommet du crâne, de 29 à 34 mm. États-Unis : <a class="gold" href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html" target="_blank" rel="noopener">2×2 pouces (51×51 mm)</a>, avec une hauteur de tête de 25 à 35 mm. Canada : <a class="gold" href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener">50×70 mm</a>. De nombreux pays d'Europe utilisent le 35×45 mm, mais chaque pays et chaque type de document fixe ses propres règles : vérifiez toujours la page officielle de l'organisme qui recevra la photo.</p>
+  <h2>Photo pour le passeport et la carte d'identité biométriques en Israël</h2>
+  <p>En Israël, la photo est prise au bureau de l'Autorité de la population et de l'immigration, aux bornes de service, gratuitement et sans apporter de photo. Pour un passeport temporaire, il faut deux photos imprimées identiques de 3,5 sur 4,5 cm, et pour les jeunes enfants il est recommandé d'apporter des photos imprimées. Les détails à jour et les exigences complètes figurent dans les<a class="gold" href="https://www.gov.il/he/departments/publications/reports/passport_photo_requirments_guide" target="_blank" rel="noopener">exigences pour la photo biométrique du visage</a> de l'Autorité. Notre outil est destiné aux autres cas : visa, passeport d'un autre pays, loterie de la Green Card, certificats et cartes.</p>
+  <h2>Comment prendre une photo de passeport à la maison</h2>
+  <p>Placez-vous devant un mur clair et uni, en vous en éloignant pour éviter une ombre derrière la tête. La lumière doit venir de face, par exemple d'une grande fenêtre, pour éclairer les deux côtés du visage de la même façon. Demandez à quelqu'un de vous photographier, ou posez le téléphone à hauteur des yeux sur un support stable. Regardez droit dans l'objectif, yeux ouverts, bouche fermée et expression détendue. Sans chapeau ni lunettes de soleil. Après la prise de vue, l'outil vérifie la plupart de ces points pour vous.</p>
+  <h3>Photo de passeport pour un bébé</h3>
+  <p>Les bébés sont difficiles à photographier. Allongez-le sur un drap blanc, placez-vous au-dessus de lui et prenez plusieurs photos jusqu'à ce que le visage soit droit et les yeux ouverts. L'outil recadre la meilleure ; en Israël, il reste recommandé d'apporter des photos imprimées pour les jeunes enfants.</p>
+  <h3>Photo de passeport sur iPhone et Android</h3>
+  <p>L'outil fonctionne dans le navigateur de l'iPhone et d'Android, sans installer d'application. Si vous le souhaitez, ajoutez-le à l'écran d'accueil et utilisez-le comme une application. L'appareil frontal est pratique, mais l'appareil arrière est plus net : demandez à quelqu'un de vous photographier, puis importez la photo.</p>
+  <h2>Imprimer des photos de passeport pour quelques shekels</h2>
+  <p>Après le recadrage, téléchargez une feuille 10×15 cm avec plusieurs exemplaires et de fines lignes de découpe, et imprimez-la sur une borne photo ou chez un photographe. Si vous imprimez chez vous, téléchargez la page A4 en PDF. Il est important d'imprimer en taille réelle, sans « ajuster au cadre », sinon les dimensions changent.</p>
+  <h3>Confidentialité : la photo reste chez vous</h3>
+  <p>La plupart des sites de photos de passeport envoient votre visage sur un serveur. Chez nous, tout se fait sur l'appareil : détection du visage, blanchiment du fond et recadrage. Les fichiers des modèles sont chargés depuis le site lui-même et non d'un service externe, et la photo n'est envoyée nulle part.</p>
+  <h2>Erreurs fréquentes sur une photo de passeport</h2>
+  <p>Les raisons courantes de refus d'une photo : un fond non uniforme ou avec une ombre, un visage sombre d'un côté, une tête penchée, des yeux à demi fermés, un large sourire, une tête trop petite ou trop grande dans le cadre, et une impression aux mauvaises dimensions. Le contrôle des erreurs de l'outil passe tous ces points en revue, et chaque ✗ est accompagné d'une phrase qui explique quoi faire. Après correction, téléchargez à nouveau, sans limite.</p>
+  <h3>Peut-on aussi utiliser la photo sur WhatsApp et par e-mail</h3>
+  <p>Oui, le bouton « Me l'envoyer » ouvre le menu de partage du téléphone, et vous pouvez envoyer le fichier à vous-même ou à la personne qui s'occupe de votre formulaire. Si le navigateur ne permet pas de partager des fichiers, la photo est simplement téléchargée sur l'appareil.</p>
+  <h3>Pourquoi c'est gratuit</h3>
+  <p>L'outil fait partie du projet d'outils de Gilad Rahamim : un projet de bienfaisance, sans but lucratif, sans limite sur le nombre de photos, sans inscription et sans publicité. D'autres outils pour les images : <a class="gold" href="/kelim/machshev/pasport-online/fr/">fond blanc pour une photo de passeport existante</a>, <a class="gold" href="/kelim/machshev/tmuna/fr/">réduire une image avant l'envoi</a>, <a class="gold" href="/kelim/machshev/tzilumim/fr/">plusieurs photos en un seul PDF</a>, <a class="gold" href="/kelim/tochen/gdalim/fr/">redimensionner une image pour tous les écrans</a>, <a class="gold" href="/kelim/machshev/chatima/fr/">modifier et signer un PDF</a>, <a class="gold" href="/bait/mismachim/">dossier de documents pour la famille (en hébreu)</a>, et tous les <a class="gold" href="/kelim/machshev/">outils pour ordinateur et téléphone (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quel est le format d'une photo de passeport ?</summary><p>Le plus répandu est 35×45 mm. Aux États-Unis, c'est 51×51 mm (2×2 pouces), et au Canada 50×70 mm. Chaque organisme fixe ses propres exigences, consultez donc son site.</p></details>
+  <details><summary>Ma photo est-elle envoyée sur Internet ?</summary><p>Non. Tout se passe dans le navigateur de votre appareil, et la photo n'est envoyée à aucun serveur.</p></details>
+  <details><summary>Faut-il une photo pour le passeport et la carte d'identité biométriques en Israël ?</summary><p>Pour les adultes, non : on vous photographie au bureau de l'Autorité de la population et de l'immigration, gratuitement. Un passeport temporaire demande deux photos imprimées, et pour les jeunes enfants il est recommandé d'en apporter. Consultez la page officielle de l'Autorité avant de vous déplacer.</p></details>
+  <details><summary>Comment prendre une photo de passeport avec un téléphone ?</summary><p>Devant un mur clair, avec la lumière d'une fenêtre face à vous, le regard droit, les yeux ouverts et la bouche fermée. L'outil affiche un ovale pour vous guider et vérifie le résultat.</p></details>
+  <details><summary>Peut-on faire une photo pour un bébé ?</summary><p>Oui, si le visage est droit et les yeux ouverts. Allongez le bébé sur un tissu blanc et prenez plusieurs photos. En Israël, il est recommandé d'apporter des photos imprimées pour les jeunes enfants.</p></details>
+  <details><summary>Est-ce que ça marche sur iPhone ?</summary><p>Oui, dans le navigateur, sans installer d'application. Vous pouvez aussi ajouter le site à l'écran d'accueil.</p></details>
+  <details><summary>Comment imprimer les photos de passeport ?</summary><p>Téléchargez la feuille 10×15 cm et imprimez-la sur une borne photo ou chez un photographe, ou téléchargez le PDF A4 et imprimez-le en taille réelle.</p></details>
+  <details><summary>Le fond n'est pas blanc. Que faire ?</summary><p>Activez « Blanchir le fond » une fois la détection chargée. Si le fond n'est toujours pas propre, photographiez-vous devant un mur clair et sans ombres.</p></details>
+  <details><summary>L'Autorité acceptera-t-elle la photo ?</summary><p>Nous ne pouvons pas le garantir. L'outil prépare une photo selon les dimensions courantes, et chaque organisme vérifie lui-même. Passez en revue ses exigences avant d'imprimer.</p></details>
+  <details><summary>L'outil est-il gratuit ?</summary><p>Oui. Gratuit, sans limite, sans inscription, sans publicité ni filigrane.</p></details>
+</section>
+<!--/seo-txt-->
