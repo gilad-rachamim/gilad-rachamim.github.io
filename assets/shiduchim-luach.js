@@ -33,7 +33,7 @@
     }));
     big($('lu-cards'), [['כרטיסים היום', t.card_built.today], ['כרטיסים השבוע', t.card_built.week], ['כרטיסים סה"כ', t.card_built.all]]);
     var g = {}; j.gender.forEach(function (x) { g[x.gender] = x.n; });
-    big($('lu-join'), [['במאגר (פותחים ב-20)', j.waitlist], ['הצטרפו היום', t.join.today], ['נשים · גברים', (g.f || 0) + ' · ' + (g.m || 0)]]);
+    big($('lu-join'), [['במאגר', j.waitlist], ['הצטרפו היום', t.join.today], ['נשים · גברים', (g.f || 0) + ' · ' + (g.m || 0)]]);
     big($('lu-meet'), [['פגישה ראשונה', t.meet_first.all], ['ממשיכים', t.meet_continue.all], ['התארסו', t.engaged.all]]);
     var src = {};
     j.bySrc.forEach(function (r) { var k = r.src || '(ישיר)'; src[k] = src[k] || { card_built: 0, join: 0 }; src[k][r.type] = r.n; });
