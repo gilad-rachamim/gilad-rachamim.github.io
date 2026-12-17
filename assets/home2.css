@@ -127,3 +127,8 @@ body[data-tool=kelim_home] .h-cat a{background:var(--h);border-color:var(--h);co
 body[data-tool=kelim_home] .h-cat a:hover{background:color-mix(in srgb,var(--h) 85%,#000)}
 body[data-tool=kelim_home] .h-cat a::after{color:#fff}
 body[data-tool=kelim_home] .k-sec.h-cats{background:#c9d8ff}
+/* סרטון ההיכרות (17.12.2026): גובה שמור מראש כדי שהדף לא יקפוץ */
+.h-video{max-width:66rem;width:calc(100% - 1.2rem);margin:.8rem auto;padding:1rem .8rem 1.2rem;border-radius:22px;background:radial-gradient(circle at 15% 0,#1a46c4,#001a5c 65%);text-align:center}
+body[data-tool=kelim_home] .h-video h2{margin:0 0 .8rem;color:#8ff5c8;font-size:1.4rem}
+.h-video .k-promo{max-width:270px;margin:0 auto;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#001a5c}
+.h-video .k-promo video{display:block;width:100%;height:100%;object-fit:cover}
