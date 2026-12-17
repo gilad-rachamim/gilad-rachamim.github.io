@@ -336,6 +336,17 @@ for (const [m, state] of [[raw1, 'mail'], [none, 'nocard'], [waiting, 'pending']
 // גברים רואים רק נשים, ובלי דרך קשר
 assert.deepEqual(await seenBy(him), [her.id, her2.id, raw1.id]);
 assert.deepEqual(await seenBy(her), [him.id, him2.id]);
+// לא פעיל שנה: מוסתר מאחרים בלי להימחק, וכניסה אחת מחזירה אותו
+db.prepare("UPDATE waitlist SET seen = '2000-01-01' WHERE id = ?").run(him2.id);
+assert.deepEqual(await seenBy(her), [him.id]);
+assert.ok(db.prepare('SELECT 1 AS x FROM cards WHERE who = ?').get(him2.id));
+await seenBy(him2);
+assert.deepEqual(await seenBy(her), [him.id, him2.id]);
+// hash של IP ישן נמחק בביקור הבא, הרשומה נשארת
+db.prepare("INSERT INTO events (type, src, day, ip) VALUES ('card_built','old','2000-01-01','abc')").run();
+await call('/count');
+assert.equal(db.prepare("SELECT ip FROM events WHERE src = 'old'").get().ip, '');
+db.prepare("DELETE FROM events WHERE src = 'old'").run();
 const b1 = (await as(him, '/browse'))[1];
 assert.ok(!JSON.stringify(b1).includes('CONTACT-') && !JSON.stringify(b1).includes('@'));
 assert.equal(b1.cards.find((c) => c.id === her.id).photo, 'yes');
