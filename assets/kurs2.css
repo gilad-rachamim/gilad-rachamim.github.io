@@ -28,3 +28,6 @@ body[data-tool=claude_kurs] .kt-bar a{min-height:48px}
 body[data-tool=claude_kurs] .k-hero .fine{display:none}
 body[data-tool=claude_kurs] .k-hero h1{font-size:clamp(1.65rem,7vw,2.8rem)}
 body[data-tool=claude_kurs]:has(.hk-bnav) .kt-bar{bottom:calc(56px + env(safe-area-inset-bottom));padding-bottom:.5rem}
+/* שורת "בחינם, בלי פרסומות, בלי הרשמה" על הפתיח הכהה */
+body[data-tool=claude_kurs] .k-hero .k-perks .k-pk{color:#fff;font-weight:800;font-size:1.05rem}
+body[data-tool=claude_kurs] .k-hero,body[data-tool=claude_kurs] .ku .kt{box-sizing:border-box;max-width:min(46rem,100%);overflow-wrap:anywhere}
