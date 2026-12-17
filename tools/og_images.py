@@ -318,5 +318,66 @@ def main():
     print("og images:", n, "new,", len(seen), "total")
 
 
+def shesh():
+    """תמונת השיתוף של השש-בש: לוח צבעוני, קוביות, כותרת ענק ו"בחינם!" (python tools/og_images.py --shesh)."""
+    im = background(("#06154a", "#0a3fbf", "#0e8fd0"))
+    d = ImageDraw.Draw(im)
+    x0, y0, x1, y1 = 34, 30, 634, H - BAR - 26
+    d.rounded_rectangle([x0 - 8, y0 - 8, x1 + 8, y1 + 8], radius=34, fill="#ffd400")
+    d.rounded_rectangle([x0, y0, x1, y1], radius=28, fill="#0b2a6f")
+    ix0, iy0, ix1, iy1 = x0 + 18, y0 + 18, x1 - 18, y1 - 18
+    d.rounded_rectangle([ix0, iy0, ix1, iy1], radius=14, fill="#0e7c86")
+    mid = (ix0 + ix1) // 2
+    d.rectangle([mid - 15, iy0, mid + 15, iy1], fill="#0b2a6f")
+    pw = (mid - 15 - ix0) / 6
+    cols = [ix0 + pw * k for k in range(6)] + [mid + 15 + pw * k for k in range(6)]
+    for k, x in enumerate(cols):
+        d.polygon([(x + 3, iy0), (x + pw - 3, iy0), (x + pw / 2, iy0 + 168)], fill="#ff5a5f" if k % 2 else "#fff3d6")
+        d.polygon([(x + 3, iy1), (x + pw - 3, iy1), (x + pw / 2, iy1 - 168)], fill="#fff3d6" if k % 2 else "#ff5a5f")
+
+    def checker(col, n, top, white):
+        cx, r = cols[col] + pw / 2, pw / 2 - 3
+        fill, rim = ("#fff3d6", "#c9a866") if white else ("#d81b60", "#7d0a3c")
+        for k in range(n):
+            cy = iy0 + 4 + r + k * r * 1.75 if top else iy1 - 4 - r - k * r * 1.75
+            d.ellipse([cx - r, cy - r + 5, cx + r, cy + r + 5], fill="#06303a")
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill, outline=rim, width=4)
+            d.ellipse([cx - r * .55, cy - r * .55, cx + r * .55, cy + r * .55], outline=rim, width=3)
+
+    for col, n, top, white in [(0, 4, True, True), (4, 3, True, False), (6, 4, True, False), (11, 2, True, True),
+                               (0, 4, False, False), (4, 3, False, True), (6, 4, False, True), (11, 2, False, False)]:
+        checker(col, n, top, white)
+
+    def die(cx, cy, val, angle):
+        n = 130
+        t = Image.new("RGBA", (n + 40, n + 40), (0, 0, 0, 0))
+        q = ImageDraw.Draw(t)
+        q.rounded_rectangle([20, 30, 20 + n, 30 + n], radius=26, fill=(4, 20, 60, 150))
+        q.rounded_rectangle([20, 20, 20 + n, 20 + n], radius=26, fill="#ffffff", outline="#9aa6c8", width=4)
+        at = {5: [(0, 0), (2, 0), (1, 1), (0, 2), (2, 2)], 6: [(0, 0), (2, 0), (0, 1), (2, 1), (0, 2), (2, 2)]}[val]
+        for i, j in at:
+            px, py = 20 + 32 + i * 33, 20 + 32 + j * 33
+            q.ellipse([px - 13, py - 13, px + 13, py + 13], fill="#0b1f5c")
+        t = t.rotate(angle, resample=Image.BICUBIC, expand=True)
+        im.paste(t, (int(cx - t.width / 2), int(cy - t.height / 2)), t)
+
+    mh = (iy0 + iy1) / 2
+    die(mid - 82, mh, 6, 14)
+    die(mid + 88, mh + 6, 5, -11)
+    d = ImageDraw.Draw(im)
+    cx = 920
+    shadow_text(im, (cx, 100), visual("שש־בש"), font(FONT_BOLD, 150), fill=CTA)
+    shadow_text(im, (cx, 226), visual("לשחק עם חבר"), font(FONT_BOLD, 66))
+    shadow_text(im, (cx, 302), visual("בווטסאפ"), font(FONT_BOLD, 66))
+    pill(im, cx, 364, "בחינם!", size=84, h=124)
+    domain_bar(ImageDraw.Draw(im), "kelim")
+    out = OUT / "kelim-chashiva-shesh-besh-2.jpg"
+    im.save(out, quality=88, optimize=True)
+    print(out, out.stat().st_size)
+
+
 if __name__ == "__main__":
+    if "--shesh" in sys.argv:
+        shesh()
+        sys.exit()
     main()
