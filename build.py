@@ -44,14 +44,10 @@ OG_V = "6"  # גרסת תמונות השיתוף: הלוגו והצבעים הח
 
 
 def og_versioned(img):
-    """תמונות השיתוף של אתר הכלים (assets/og/*.jpg ו-og-<תחום>.jpg) מקבלות ?v=OG_V אחיד, כדי לעקוף מטמון בווטסאפ ובפייסבוק."""
+    """תמונות שיתוף מ-assets/ מקבלות ?v= לפי תוכן הקובץ, כדי שווטסאפ ופייסבוק לא יציגו תמונה ישנה מהמטמון."""
     name = img.split("?")[0]
-    # כרטיסים שנשלחים ביד ומתחלפים (פרשה: כל שבוע): הגרסה לפי התוכן, אחרת ווטסאפ מציג תמונה ישנה
-    if name.startswith(("og/matana-", "og-shmor")):
-        return name + "?v=" + hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
-    if name.startswith("og/") or re.fullmatch(r"og-(kelim|kodesh|nefesh|esek|bait|kesef|limudim|matana)\.jpg", name):
-        return name + "?v=" + OG_V
-    return img
+    f = ROOT / "assets" / name
+    return name + "?v=" + hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else img
 
 
 # תת-אתרים של "הכלים של גילעד רחמים" (meta "site"): תבנית משותפת, ניווט, צבעים ופוטר משלהם.
