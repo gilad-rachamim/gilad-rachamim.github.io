@@ -1965,6 +1965,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if "<!--KATALOG-" in html:
         html = katalog_fill(html)
     html = oss_notice(html, meta.get("lang"))
+    if not site and url_path.startswith("/mohel/") and "/assets/site.css" in html:  # דפי המוהל בעיצוב הבהיר, אחרי סגנון הדף
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/mohel-light.css"></head>', 1)
+        html = html.replace('<meta name="theme-color" content="#16130f">', '<meta name="theme-color" content="#001a5c">', 1)
     html = version_assets(html)
     if url_path not in EAGER_POSTERS:
         html = lazy_posters(html)
