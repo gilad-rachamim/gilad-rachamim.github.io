@@ -78,7 +78,7 @@ PAGE_CSS = """
 .world{flex:0 0 min(78vw,19rem);scroll-snap-align:center;text-decoration:none;color:#fff;border-radius:26px;position:relative;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 18px 40px -18px color-mix(in srgb,var(--c2) 70%,#000);animation:flt 6s ease-in-out infinite}
 .world:nth-child(2){animation-delay:-1.5s}.world:nth-child(3){animation-delay:-3s}.world:nth-child(4){animation-delay:-4.5s}
 @keyframes flt{0%,100%{translate:0 0}50%{translate:0 -8px}}
-.world .cv{min-height:21rem;border-radius:26px;border:1px solid var(--c2)}
+.world .cv{min-height:21rem;padding-bottom:4.8rem;border-radius:26px;border:1px solid var(--c2)}
 .world .wn{position:absolute;inset-inline:1.2rem;bottom:1.1rem;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--c2);transform:translateZ(40px)}
 .world .wn span{background:var(--c2);color:#0b1020;border-radius:99px;padding:.3rem .9rem;min-height:36px;display:inline-flex;align-items:center}
 .world:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
@@ -212,8 +212,9 @@ def build_shop():
     cats = D["categories"]
     nav = "".join(f'<a href="#c-{c["id"]}">{esc(c["name"])}</a>' for c in cats)
 
+    first = lambda c: [p for p in listed() if p["cat"] == c["id"]][0]
     worlds = "".join(
-        f'<a class="world" href="#c-{c["id"]}" aria-label="{esc(c["name"])}">' + cover([p for p in listed() if p["cat"] == c["id"]][0], False).replace('<span class="cv-k">', '<span class="cv-k" aria-hidden="true">') +
+        f'<a class="world" style="--c2:{first(c)["c2"]}" href="#c-{c["id"]}" aria-label="{esc(c["name"])}">' + cover([p for p in listed() if p["cat"] == c["id"]][0], False).replace('<span class="cv-k">', '<span class="cv-k" aria-hidden="true">') +
         f'<div class="wn"><span>{esc(c["name"])}</span><b>{len([p for p in listed() if p["cat"] == c["id"]])}</b></div></a>' for c in cats)
     secs = []
     for c in cats:
