@@ -113,7 +113,7 @@
   }
 
   // ---------- הרצף ----------
-  var run = 0, stages = [], timers = [], lock = null, endT = 0, fadeT = 0, skip = null;
+  var run = 0, stages = [], timers = [], lock = null, endT = 0, fadeT = 0, skip = null, phaseEnd = null;
 
   function STOP() {}
   function alive(my) { if (my !== run) throw STOP; }
@@ -136,6 +136,7 @@
     if (!prefs.voice) return wait(read, my);
     return Promise.race([buffer(id), new Promise(function (r, j) { setTimeout(function () { j(new Error('slow')); }, 6000); })]).then(function (b) {
       alive(my);
+      if (jump) return;
       return new Promise(function (res, rej) {
         var src = ctx.createBufferSource();
         src.buffer = b; src.connect(voiceGain);
@@ -176,8 +177,9 @@
     // כל שלב נמשך בדיוק sec שניות, לא משנה כמה ארוכה ההקלטה
     return new Promise(function (res, rej) {
       var t = setTimeout(done, sec * 1000 - (Date.now() - t0));
-      function done() { clearTimeout(t); if (my !== run) rej(STOP); else res(); }
-      setTimeout(function () { if (my === run) skip = done; }, 0);
+      function done() { clearTimeout(t); phaseEnd = null; if (my !== run) rej(STOP); else res(); }
+      // נשמר בנפרד מ-skip, כי ההקלטה דורסת את skip והמעבר לשלב הבא היה מחכה לסוף הנשימה
+      phaseEnd = done;
     });
   }
   var STAGE = {
@@ -249,6 +251,7 @@
     run++;
     clearTimeout(endT); clearTimeout(fadeT);
     if (skip) skip();
+    if (phaseEnd) phaseEnd();
     if (playing) { try { playing.stop(); } catch (e) {} playing = null; }
     if (noise) { try { noise.stop(); } catch (e) {} noise = null; }
     if (ctx) { ctx.close().catch(function () {}); ctx = null; }
@@ -326,7 +329,7 @@
   go.addEventListener('click', function () { start(false); });
   $('sh-demo').addEventListener('click', function () { start(true); });
   $('sh-stop').addEventListener('click', close);
-  $('sh-next').addEventListener('click', function () { jump = true; if (skip) skip(); });
+  $('sh-next').addEventListener('click', function () { jump = true; if (skip) skip(); if (phaseEnd) phaseEnd(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !night.hidden) close(); });
 
   paint();
