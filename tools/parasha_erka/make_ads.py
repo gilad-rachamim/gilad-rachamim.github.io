@@ -41,15 +41,15 @@ def tall(w, h, pad, k, gap):
 <div class="cta" style="font-size:{px(56)}px;padding:14px 56px;margin-top:{gap + 8}px">שלחו לי למייל</div>
 <div class="brand" style="font-size:{px(50)}px;margin-top:{gap // 2 + 8}px">מיזם הכלים · hakelim.com</div>"""}
 
-og = {"w": 1200, "h": 630, "pad": "24px 40px", "body": f"""
-<div class="free" style="font-size:150px;padding:0 44px 10px">בחינם!</div>
-<h1 style="font-size:96px;margin-top:18px">שולחן שבת מוכן</h1>
-<div class="plus" style="font-size:52px;padding:10px 34px;margin-top:18px">10 דברי תורה + חידון לילדים</div>
-<div class="brand" style="font-size:34px;margin-top:22px">פרשת {e(d['parasha'])} · hakelim.com</div>"""}
+# תמונת השיתוף: אותו עיצוב כמו כל האתר (tools/og_images.py), לא עיצוב המודעות
+sys.path.insert(0, str(ROOT / "tools"))
+import og_images
+og_images.draw_card("og/matana-parasha.jpg", "שולחן שבת מוכן", "10 דברי תורה + חידון לילדים · פרשת %s" % d["parasha"], "בחינם!  ·  למייל")
+if "--og-only" in sys.argv:
+    sys.exit(0)
 
-jobs = {"og.png": og} if "--og-only" in sys.argv else {"ad-9x16.png": tall(1080, 1920, "170px 50px 370px", 0.95, 24),
-        "ad-4x5.png": tall(1080, 1350, "20px 40px", 0.82, 20),
-        "og.png": og}
+jobs = {"ad-9x16.png": tall(1080, 1920, "170px 50px 370px", 0.95, 24),
+        "ad-4x5.png": tall(1080, 1350, "20px 40px", 0.82, 20)}
 bad = 0
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -66,6 +66,4 @@ with sync_playwright() as p:
         pg.screenshot(path=str(OUT / name))
         pg.close()
     b.close()
-from PIL import Image
-Image.open(OUT / "og.png").convert("RGB").save(ROOT / "assets" / "og" / "matana-parasha.jpg", quality=88, optimize=True)
 sys.exit(1 if bad else 0)
