@@ -122,3 +122,8 @@ body[data-tool=kelim_home] .k-sec a:is(.mv-card,.mv-star,.k-new):nth-of-type(6n+
 body[data-tool=kelim_home] .k-sec a:is(.mv-card,.mv-star,.k-new):nth-of-type(6n),body[data-tool=kelim_home] :is(#chadash,#tchumim) a:not(.btn):nth-of-type(6n){--t:#15803d}
 body[data-tool=kelim_home] .h-cats .h-cat h3{color:color-mix(in srgb,var(--h) 80%,#000)}
 body[data-tool=kelim_home] #sefer .sf-card{background:#eef4ff}
+/* 17.12: בלי לבן מאחורי המילים – הכפתורים בצבע מלא של הקטגוריה, והאזור שמאחורי הכרטיסים צבוע */
+body[data-tool=kelim_home] .h-cat a{background:var(--h);border-color:var(--h);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--h) 60%,#000)}
+body[data-tool=kelim_home] .h-cat a:hover{background:color-mix(in srgb,var(--h) 85%,#000)}
+body[data-tool=kelim_home] .h-cat a::after{color:#fff}
+body[data-tool=kelim_home] .k-sec.h-cats{background:#c9d8ff}

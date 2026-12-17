@@ -2,7 +2,7 @@
 """תמונת שיתוף (1200x630) לכל כלי בתתי-האתרים: assets/og/<נתיב-עם-מקפים>.jpg
 
 עיצוב (2.12.2026, אחרי העיצוב החדש של האתר): מעבר צבעוני אלכסוני כמו ה-hero ב-assets/kelim.css, כותרת ענק לבנה,
-כפתור כתום "בחינם · בלי הרשמה" (צבע הכפתור של האתר) ופס לבן בתחתית עם hakelim.com. כל צבע עם לבן עובר AA.
+כפתור צהוב "בחינם · בלי הרשמה" (צבע הכפתור של האתר) ופס לבן בתחתית עם hakelim.com. כל צבע עם לבן עובר AA.
 כשמשתפים כלי בפייסבוק או בווטסאפ רואים את השם שלו ו"בחינם · בלי הגבלה · בלי הרשמה", ולא תמונה אחת לכל האתר.
 כלי עם מכסה (CHESED_PARTNER ב-build.py, למשל התמלול: 60 דקות בחודש) לא מקבל "בלי הגבלה" בתמונה.
 build.py משתמש בתמונה אוטומטית אם הקובץ קיים ואין "og_image" ב-meta של הדף, ומוסיף לכל תמונה ?v=OG_V.
@@ -22,20 +22,22 @@ SRC = ROOT / "src" / "pages"
 OUT = ROOT / "assets" / "og"
 SKIP = {"pratiut", "privacy", "shipurim", "hitkadmut", "negishut"}
 # שם התת-אתר ושלושה צבעי מעבר (כמו --hero-a/b/c ב-assets/kelim.css). כל צבע עם לבן עובר AA (4.5:1 ומעלה).
+# צבעי הלוגו ודף הבית (17.12.2026): כחול עמוק לכל התחומים
+BLUES = ("#001a5c", "#0a2f8f", "#0a4fd6")
 SITES = {
-    "kelim": ("מיזם הכלים של גילעד רחמים", ("#5b21b6", "#be185d", "#c2410c")),
-    "kodesh": ("כלי קודש", ("#1d4ed8", "#5b21b6", "#be185d")),
-    "nefesh": ("נפש ויום-יום", ("#0f766e", "#1d4ed8", "#5b21b6")),
-    "esek": ("כלים לעסק קטן", ("#0e7490", "#1d4ed8", "#5b21b6")),
-    "bait": ("כלים למשפחה ולבית", ("#c2410c", "#be185d", "#5b21b6")),
-    "kesef": ("כלים לכסף", ("#166534", "#0f766e", "#1d4ed8")),
-    "limudim": ("כלים ללימודים", ("#5b21b6", "#1d4ed8", "#0e7490")),
+    "kelim": ("מיזם הכלים של גילעד רחמים", BLUES),
+    "kodesh": ("כלי קודש", BLUES),
+    "nefesh": ("נפש ויום-יום", BLUES),
+    "esek": ("כלים לעסק קטן", BLUES),
+    "bait": ("כלים למשפחה ולבית", BLUES),
+    "kesef": ("כלים לכסף", BLUES),
+    "limudim": ("כלים ללימודים", BLUES),
 }
 # כלים עם מכסה בחינם: נקראים מ-CHESED_PARTNER ב-build.py, כדי שלא נכתוב עליהם "בלי הגבלה"
 _bp = (ROOT / "build.py").read_text(encoding="utf-8")
 LIMITED = re.findall(r'^\s*"(/[^"]+/)":', _bp.split("CHESED_PARTNER = {", 1)[1].split("}", 1)[0], re.M)
 # מערכת העיצוב של האתר (assets/kelim.css, body[data-site]): כפתור כתום #f97316 עם טקסט #1a0d00, דיו #0f172a, כחול #1d4ed8
-WHITE, INK, CTA, ON_CTA, BLUE, SLATE = "#ffffff", "#0f172a", "#f97316", "#1a0d00", "#1d4ed8", "#334155"
+WHITE, INK, CTA, ON_CTA, BLUE, SLATE = "#ffffff", "#0b1330", "#ffd400", "#14100a", "#001a5c", "#334155"
 FONT_BOLD = [r"C:\Windows\Fonts\arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
 FONT_REG = [r"C:\Windows\Fonts\arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
 W, H = 1200, 630
@@ -180,9 +182,22 @@ def pill(im, cx, y, text, size=52, h=88):
     d.text((cx, y + h / 2 + 1), visual(text), font=f, fill=ON_CTA, anchor="mm")
 
 
-def top_row(d, site_name):
+LOGO = None
+
+
+def top_row(im, site_name):
+    """הלוגו בפינה הימנית העליונה (17.12.2026), שם התחום לצדו, בס"ד משמאל."""
+    global LOGO
+    if LOGO is None:
+        LOGO = Image.open(ROOT / "assets" / "icon-kelim-512.png").convert("RGB").resize((84, 84), Image.LANCZOS)
+    mask = Image.new("L", (336, 336), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, 335, 335], radius=80, fill=255)
+    d = ImageDraw.Draw(im)
+    x, y = W - 56 - 84, 22
+    d.rounded_rectangle([x - 4, y - 4, x + 87, y + 87], radius=23, fill=WHITE)
+    im.paste(LOGO, (x, y), mask.resize((84, 84), Image.LANCZOS))
     if site_name:
-        d.text((W - 56, 52), visual(site_name), font=font(FONT_BOLD, 34), fill=WHITE, anchor="ra")
+        d.text((x - 20, y + 42), visual(site_name), font=font(FONT_BOLD, 34), fill=WHITE, anchor="rm")
     d.text((56, 56), 'בס"ד'[::-1], font=font(FONT_REG, 28), fill=WHITE, anchor="la")
 
 
@@ -203,8 +218,8 @@ def draw_title(im, text, zone_top, zone_bot, sizes=(124, 108, 96, 86, 76, 68, 62
 def draw_one(key, name, site, login=False, limited=False):
     site_name, cols = SITES[site]
     im = background(cols)
-    top_row(ImageDraw.Draw(im), site_name)
-    draw_title(im, name, 100, 385)
+    top_row(im, site_name)
+    draw_title(im, name, 112, 392)
     # גילעד (11.11.2026): "בתצוגה המקדימה של האתר יכנס גם בלי הגבלה ובלי הרשמה ובחינם"
     words = ["בחינם"] + ([] if limited else ["בלי הגבלה"]) + ([] if login else ["בלי הרשמה"])
     words += ["בלי פרסומות", "עובד בטלפון"][: 3 - len(words)]
@@ -216,7 +231,7 @@ def draw_one(key, name, site, login=False, limited=False):
 def draw_home(site, free="בחינם  ·  בלי הרשמה", out=None):
     title, sub, chips, path = HOMES[site]
     im = background(SITES[site][1])
-    top_row(ImageDraw.Draw(im), "" if site == "kelim" else SITES["kelim"][0])
+    top_row(im, "" if site == "kelim" else SITES["kelim"][0])
     d = ImageDraw.Draw(im)
     for size in (112, 100, 88, 76, 64):
         f = font(FONT_BOLD, size)
@@ -243,7 +258,7 @@ def draw_home(site, free="בחינם  ·  בלי הרשמה", out=None):
 def draw_dugma(key):
     title, sub, label = DUGMA[key]
     im = background(SITES["kelim"][1])
-    top_row(ImageDraw.Draw(im), SITES["kelim"][0])
+    top_row(im, SITES["kelim"][0])
     draw_title(im, title, 84, 322, sizes=(100, 92, 84, 76, 68, 62))
     shadow_text(im, (W / 2, 356), visual(sub), font(FONT_BOLD, 42))
     pill(im, W / 2, 402, label, size=48)
@@ -293,7 +308,7 @@ def main():
     n = 0
     seen = {}
     for key, name, site, login, limited in pages():
-        sig = hashlib.md5((name + site + str(login) + str(limited) + "v5").encode("utf-8")).hexdigest()[:10]
+        sig = hashlib.md5((name + site + str(login) + str(limited) + "v6").encode("utf-8")).hexdigest()[:10]
         seen[key] = sig
         if done.get(key) == sig and (OUT / f"{key}.jpg").exists():
             continue

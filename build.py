@@ -40,7 +40,7 @@ def short_title(title):
     return base + " | הכלים" if len(base) + len(" | הכלים") <= 60 else base
 
 
-OG_V = "5"  # גרסת תמונות השיתוף של העיצוב החדש (2.12.2026); תואם ל-OG_V ב-tools/og_images.py. מחליפים כשמציירים מחדש.
+OG_V = "6"  # גרסת תמונות השיתוף: הלוגו והצבעים החדשים (17.12.2026); תואם ל-OG_V ב-tools/og_images.py. מחליפים כשמציירים מחדש.
 
 
 def og_versioned(img):
@@ -63,7 +63,7 @@ IN_APP = (ROOT / "src" / "partials" / "in-app.html").read_text(encoding="utf-8")
 SITES = {
     "kelim": {
         "name": "הכלים של גילעד רחמים", "brand": "מיזם הכלים של גילעד רחמים", "short": "הכלים", "home": "/kelim/", "theme": "#ffffff",
-        "og": "og-kelim.jpg?v=4", "icon": "kelim",
+        "og": "og-kelim.jpg?v=6", "icon": "kelim",
         "desc": "כלים פשוטים, בחינם, לכל מי שצריך הנגשה",
         # התיק הרפואי: מסך הבית ו"קשה לי עכשיו" חייבים לעבוד גם בלי אינטרנט
         "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/tik-refui-bayit.js", "/assets/tik-refui-bayit.css", "/assets/tik-refui-sidur.js", "/assets/tik-refui-zip.js", "/assets/tik-refui-megamot.js", "/assets/tik-refui-tizkorot.js", "/assets/tik-refui-merkaz.js", "/assets/tik-refui-maakavim.js", "/assets/tik-refui-melave.js"],
@@ -74,7 +74,7 @@ SITES = {
     },
     "kodesh": {
         "name": "כלי קודש", "short": "כלי קודש", "home": "/kodesh/", "theme": "#ffffff",
-        "og": "og-kodesh.jpg?v=4", "icon": "kodesh",
+        "og": "og-kodesh.jpg?v=6", "icon": "kodesh",
         "desc": "כלים דיגיטליים לאנשי קודש, בחינם",
         "nav": [("rabanim", "/kodesh/#rabanim", "לרבנים"), ("taarichim", "/kodesh/taarichim/", "מחשבון תאריכים"),
                 ("mohalim", "/kodesh/mohalim/", "למוהלים"), ("tamlul", "/kelim/tamlul/", "תמלול"),
@@ -95,7 +95,7 @@ SITES = {
     # כלים לעסק קטן: תפריט דיגיטלי עם QR, מודעת מבצע, QR מעוצב וצ'ק-ליסט לפתיחת עסק. הכול בטלפון, בלי שרת.
     "esek": {
         "name": "כלים לעסק קטן", "short": "כלים לעסק", "home": "/esek/", "theme": "#ffffff",
-        "og": "og-esek.jpg?v=4", "icon": "esek",
+        "og": "og-esek.jpg?v=6", "icon": "esek",
         "desc": "כלים חינמיים לעסק קטן: תפריט בקישור ו-QR, מודעת מבצע, QR מעוצב וצ'ק-ליסט לפתיחת עסק",
         "css": ["/assets/esek.css"],
         "nav": [("tafrit", "/esek/tafrit/", "תפריט ו-QR"), ("mivtza", "/esek/mivtza/", "מודעת מבצע"),
@@ -105,7 +105,7 @@ SITES = {
     # ושיתוף עם אחרים דרך ווטסאפ וקישור שמכיל את המצב (#d=...).
     "bait": {
         "name": "כלים למשפחה ולבית", "short": "משפחה ובית", "home": "/bait/", "theme": "#ffffff",
-        "og": "og-bait.jpg?v=4", "icon": "bait",
+        "og": "og-bait.jpg?v=6", "icon": "bait",
         "desc": "קניות, תורנויות, שבת ואורחים ומי מביא מה. בחינם, בלי הרשמה.",
         "css": ["/assets/bait.css"], "js": ["/assets/bait.js"],
         "nav": [("kniyot", "/bait/kniyot/", "קניות"), ("toranut", "/bait/toranut/", "תורנויות"),
@@ -116,7 +116,7 @@ SITES = {
     # כלים לכסף: מחשבונים בלבד, לא ייעוץ. הכול בטלפון (localStorage), בלי שרת.
     "kesef": {
         "name": "כלים לכסף", "short": "כלים לכסף", "home": "/kesef/", "theme": "#ffffff",
-        "og": "og-kesef.jpg?v=4", "icon": "kesef",
+        "og": "og-kesef.jpg?v=6", "icon": "kesef",
         "desc": "מחשבונים פשוטים לכסף של הבית: תקציב, הלוואה, מנויים וחיסכון עם הילדים. בחינם.",
         "css": ["/assets/kesef.css"], "js": ["/assets/kesef.js"],
         "nav": [("taktziv", "/kesef/taktziv/", "תקציב"), ("halvaa", "/kesef/halvaa/", "הלוואה"),
@@ -126,7 +126,7 @@ SITES = {
     # כלים ללימודים: כרטיסיות חזרה, מתכנן למבחן, טיימר למידה, לימוד יומי לסיום. הכול בטלפון (localStorage), בלי שרת.
     "limudim": {
         "name": "כלים ללימודים", "short": "כלים ללימודים", "home": "/limudim/", "theme": "#ffffff",
-        "og": "og-limudim.jpg?v=4", "icon": "limudim",
+        "og": "og-limudim.jpg?v=6", "icon": "limudim",
         "desc": "כלים פשוטים ללמידה: כרטיסיות חזרה, תוכנית למבחן, טיימר, ולימוד יומי לסיום התנ״ך והמשנה. בחינם.",
         "css": ["/assets/limudim.css"], "js": ["/assets/limudim.js"],
         "nav": [("kartisiot", "/limudim/kartisiot/", "כרטיסיות"), ("mivchan", "/limudim/mivchan/", "למבחן"),
@@ -424,7 +424,7 @@ def media_pages(html):
 
 
 def version_assets(html):
-    return re.sub(r'((?:src|href)=")(/assets/[^"?#]+\.(?:js|css))"', lambda m: m.group(1) + vurl(m.group(2)) + '"', html)
+    return re.sub(r'((?:src|href)=")(/assets/(?:[^"?#]+\.(?:js|css)|icon-[a-z-]+-\d+\.png))"', lambda m: m.group(1) + vurl(m.group(2)) + '"', html)
 
 # "שופר בזכותכם": src/shipurim.json (מפתח = tool של הכלי) מזין את הרשימה בדף /kelim/shipurim/
 # ואת השורה הקטנה מעל תיבת המשוב בכל כלי. כלי בלי שיפורים: לא מוצג כלום.
@@ -1862,7 +1862,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
                                 else (content.replace("<!--video-->", ""), "", ""))
     content += "" if (meta.get("guest") or meta.get("neutral")) else tik_line(url) + related_block(meta, url)
     og_own = "og/" + url_path.strip("/").replace("/", "-") + ".jpg"
-    og_default = og_own + "?v=4" if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
+    og_default = og_own + "?v=" + OG_V if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
     # דפי המתנה (29.11.2026): הקישור נשלח בווטסאפ, ולכן צריך תמונת שיתוף של מיזם הכלים (חוץ מדפי המוהל)
     if url_path.startswith("/matana/") and not url_path.startswith("/matana/mohel-kurs"):
         og_default = "og-matana.jpg?v=1"  # בלי "בלי הרשמה": בדפים האלה משאירים מייל
@@ -2006,8 +2006,8 @@ for key, site in SITES.items():
         "id": site["home"], "start_url": site["home"] + "?utm_source=pwa", "scope": site["home"],
         "display": "standalone", "background_color": site["theme"], "theme_color": site["theme"],
         "dir": "rtl", "lang": "he",
-        "icons": [{"src": f"/assets/icon-{site['icon']}-192.png", "sizes": "192x192", "type": "image/png"},
-                  {"src": f"/assets/icon-{site['icon']}-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
+        "icons": [{"src": vurl(f"/assets/icon-{site['icon']}-192.png"), "sizes": "192x192", "type": "image/png"},
+                  {"src": vurl(f"/assets/icon-{site['icon']}-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
     }
     if key == "kelim":  # לחיצה ארוכה על האייקון: ישר לכלים הכי שימושיים
         man["shortcuts"] = [{"name": n, "short_name": n, "url": u + "?utm_source=pwa_shortcut", "icons": [{"src": "/assets/icon-kelim-192.png", "sizes": "192x192"}]}
