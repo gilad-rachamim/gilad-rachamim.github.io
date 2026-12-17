@@ -58,7 +58,12 @@ when = f" ({d['shabbat']})" if d.get("shabbat") else ""
 lead = "לשבת חנוכה, " if d.get("chanuka") else "ל"
 data_h = html.escape(json.dumps({"a": "שוב כולם בטלפון בשולחן שבת? ערכה שמחזירה את השיחה", "b": "שבת חנוכה: מה מספרים לילדים סביב השולחן?" if d.get("chanuka") else "מה מספרים לילדים סביב שולחן השבת?", "c": "10 דברי תורה של דקה, מוכנים לשולחן שבת", "d": "שולחן השבת שלכם מוכן במייל, כל יום חמישי"}, ensure_ascii=False))
 
+# הקדשת השבוע בראש הדף, בנפרד ממדור ההקדשה לעילוי נשמת שבהמשך
+ded = (d.get("dedication") or "").strip()
+ded_html = f'<p class="pr-card pr-ded pr-by">{e(ded)}</p>' if ded else ""
+
 landing = f"""
+{ded_html}
 <div class="mt-hero">
 <span class="mt-pill">🕯️ פרשת {e(d['parasha'])}{' · שבת חנוכה' if d.get('chanuka') else ''} · מיזם חסד</span>
 <h1 data-h="{data_h}"><span class="free">בחינם!</span> שולחן שבת מוכן: 10 דברי תורה + חידון לילדים</h1>
