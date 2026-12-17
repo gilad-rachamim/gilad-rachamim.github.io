@@ -196,7 +196,7 @@
   function persist() { if (run) putRun(run.seed, run); }
   // ---------- לוח חי (Worker limudim-krav, tools/krav-worker) – רק במרוצי מתמטיקה ואנגלית ----------
   // בלי חיבור הכול ממשיך לעבוד כמו קודם, עם הלוח שבתוך הקישור.
-  var API = (function () { try { var o = localStorage.getItem('krav-api'); if (o) return o; } catch (e) {} return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8797' : 'https://limudim-krav.gilad4049.workers.dev'; })();
+  var API = (function () { try { var o = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?localStorage.getItem('krav-api'):null); if (o) return o; } catch (e) {} return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8797' : 'https://limudim-krav.gilad4049.workers.dev'; })();
   var LIVE = {}, pushT = 0, pushWait = null, pollT = null;
   function liveOk(seed) { return CFG.race && /^(math|eng)-[a-z0-9]{4,12}$/.test(seed || ''); }
   function liveRows(seed) { return LIVE[seed] || []; }
