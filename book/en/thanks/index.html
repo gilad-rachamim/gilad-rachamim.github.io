@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Thank you for your purchase</title><style>body{font-family:system-ui,sans-serif;max-width:36rem;margin:0 auto;padding:32px 18px;line-height:1.6;text-align:center;color:#111;background:#fff}#bk-bar{position:fixed;left:0;right:0;bottom:0;background:#1b1b2f;color:#fff;padding:14px;text-align:center}#bk-bar button{font:inherit;font-weight:700;padding:10px 26px;margin:8px 6px 0;border:0;border-radius:99px;background:#fff;color:#111}#bk-bar[hidden],#bk-m[hidden]{display:none}.w{display:flex;gap:10px;margin:20px 0 -12px;font-size:.95rem}.w input{width:22px;height:22px;flex:none}#bk-m{color:#a00;font-weight:700}body{padding-bottom:150px}</style><h1>Thank you, the book is yours.</h1><p>The download link has just been sent to your email (check the spam folder too). Enjoy reading it together, one chapter at a time.</p><p><a href="../claude/">Read the free guide to Claude</a></p><p>The file did not arrive? Write to <a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a></p><script>window.bkBought=function(){if(new URLSearchParams(location.search).get('s')!=='book')return;var k='bk_bought_en',n=Date.now(),l=0;try{l=+localStorage.getItem(k)||0}catch(e){}if(n-l<864e5)return;try{localStorage.setItem(k,String(n))}catch(e){}fbq('track','Purchase',{value:30,currency:'ILS',content_name:'book_en',content_type:'product'});gtag('event','purchase',{value:30,currency:'ILS',transaction_id:'bk_en_'+n,items:[{item_name:'book_en',price:30,quantity:1}]})};</script><div id=bk-bar hidden><div>Do you accept audience measurement (Google Analytics) and the Meta advertising pixel? Nothing loads without your consent.</div><button data-c=yes>Accept</button><button data-c=no>Refuse</button></div><p style="font-size:.85rem">Cookies: Google Analytics and the Meta pixel load only if you accept them. Your choice is kept in your browser and you can change it at any time. <a id=bk-manage href="#">Manage cookies</a></p><script>(function(){
+var K='bk-consent',B=document.getElementById('bk-bar'),on=false;
+function load(){if(on)return;on=true;
+var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST';document.head.appendChild(s);
+window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-4QR4583VST');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4627297074222937');fbq('track','PageView');if(window.bkBought)bkBought();}
+var c=null;try{c=localStorage.getItem(K)}catch(e){}
+if(c==='yes')load();else if(c!=='no')B.hidden=false;
+document.addEventListener('click',function(e){var t=e.target.closest('[data-c],[data-ev],#bk-manage');if(!t)return;
+if(t.id==='bk-manage'){e.preventDefault();B.hidden=false;return}
+if(t.dataset.c){try{localStorage.setItem(K,t.dataset.c)}catch(x){}B.hidden=true;if(t.dataset.c==='yes')load();else if(on)location.reload();return}
+var ev=t.dataset.ev;
+if(ev==='buy'){var ok=document.getElementById('bk-w');if(!ok.checked){e.preventDefault();document.getElementById('bk-m').hidden=false;ok.focus();return}}
+if(on){gtag('event',ev,{transport_type:'beacon'});if(ev==='buy')fbq('track','InitiateCheckout')}});
+var q=location.search;if(q)document.querySelectorAll('a[data-ev=buy]').forEach(function(a){a.href+=q});
+})();</script></html>
