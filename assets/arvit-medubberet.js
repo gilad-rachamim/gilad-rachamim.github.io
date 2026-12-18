@@ -8,22 +8,54 @@ var cur='greet',LIM=40,shown=LIM,used={};
 function use(how){if(used[how])return;used[how]=1;try{if(window.toolUsed)window.toolUsed('arvit_medubberet',{how:how})}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function norm(s){return String(s).replace(/[\u0591-\u05C7\u064B-\u0652\u05f3\u2019'"]/g,'').toLowerCase()}
+var PREF=/^[\u05D5\u05D4\u05D1\u05DC\u05DE\u05E9\u05DB]/,SEP=/[?!.,;:()\u061f\u060c\/\-]/g,NOTE='';
+function toks(s){return norm(s).replace(SEP,' ').split(/\s+/).filter(Boolean)}
+D.forEach(function(c){c.i.forEach(function(p){p._t=norm(p.slice(0,4).concat(p[5]).join(' '));p._w=toks(p.slice(0,4).concat(p[5]).join(' '))})});
+function sc(p,t){
+  var best=0,w,i,x;
+  for(i=0;i<p._w.length;i++){w=p._w[i];
+    if(w===t)x=3;else if(w.indexOf(t)===0)x=2;
+    else if(t.length>2&&PREF.test(t)&&(w===t.slice(1)||w.indexOf(t.slice(1))===0))x=1.5;
+    else if(w.length>2&&PREF.test(w)&&w.slice(1)===t)x=1.5;else x=0;
+    if(x>best)best=x}
+  if(!best&&p._t.indexOf(t)>=0)best=1;
+  return best}
 function items(){
-  var t=norm(q.value.trim()),out=[];
-  D.forEach(function(c){
-    // יש טקסט בחיפוש: מחפשים בכל הנושאים; בלי טקסט: לפי הנושא שנבחר
-    if(!t&&c.id!==cur&&cur!=='all')return;
-    c.i.forEach(function(p){
-      if(t&&norm(p.slice(0,4).concat(p[5]).join(' ')).indexOf(t)<0)return;
-      out.push(p);
-    });
-  });
-  return out;
-}
+  var t=norm(q.value.trim()),out=[];NOTE='';
+  if(!t){D.forEach(function(c){if(c.id!==cur&&cur!=='all')return;c.i.forEach(function(p){out.push(p)})});return out}
+  var tk=toks(q.value),all=[];
+  D.forEach(function(c){c.i.forEach(function(p){all.push(p)})});
+  function run(and){
+    var r=[];all.forEach(function(p,ix){
+      var s=0,ok=0;tk.forEach(function(w){var x=sc(p,w);if(x){s+=x;ok++}});
+      if(!ok||(and&&ok<tk.length))return;
+      if(p._t.indexOf(t)>=0)s+=5;
+      r.push([s,ix,p])});
+    r.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+    return r.map(function(e){return e[2]})}
+  out=run(true);
+  if(!out.length&&tk.length>1){out=run(false);if(out.length)NOTE='לא נמצא ביטוי זהה לכל מה שכתבתם. מוצגים ביטויים שמכילים חלק מהמילים.'}
+  return out}
+function segs(p){return p[2].split(/[\/,(]/).map(toks).filter(function(a){return a.length})}
+function compose(){
+  var tk=toks(q.value);if(tk.length<2)return null;
+  var i=0,parts=[],miss=[],len,k,j,f,sg;
+  while(i<tk.length){f=null;
+    for(len=Math.min(4,tk.length-i);len>0&&!f;len--){
+      var span=tk.slice(i,i+len).join(' ');
+      for(k=0;k<D.length&&!f;k++)for(j=0;j<D[k].i.length&&!f;j++){
+        sg=segs(D[k].i[j]);
+        for(var m=0;m<sg.length;m++){if(sg[m].join(' ')===span){f=D[k].i[j];break}}}
+      if(f){parts.push(f);i+=len;break}}
+    if(!f){miss.push(tk[i]);i++}}
+  return parts.length>1||(parts.length&&miss.length)?{parts:parts,miss:miss}:null}
 function row(p){return '<li class="av-ph"><div class="av-t"><div class="av-ar" lang="ar" dir="rtl">'+esc(p[0])+'</div><div class="av-tr">'+esc(p[1])+' (<span class="av-lat" dir="ltr">'+esc(p[5])+'</span>)</div><div class="av-he">'+esc(p[2])+'</div></div><button type="button" class="av-play" data-ar="'+esc(p[0])+'" data-f="'+p[4]+'" aria-label="להשמיע: '+esc(p[2])+'">&#9654; השמעה</button></li>'}
 function render(){
   var a=items(),n=a.length;
-  list.innerHTML=a.slice(0,shown).map(row).join('')||'<li class="av-none">לא נמצא. נסו מילה בעברית, תעתיק או חלק ממנה.</li>';
+  var cp=q.value.trim()?compose():null,ch='';
+  if(cp&&cp.parts.length>1){ch='<li class="av-ph av-comp"><div class="av-t"><div class="av-ar" lang="ar" dir="rtl">'+esc(cp.parts.map(function(p){return p[0]}).join(' \u060c '))+'</div><div class="av-tr">'+esc(cp.parts.map(function(p){return p[1]}).join(' \u2022 '))+' (<span class="av-lat" dir="ltr">'+esc(cp.parts.map(function(p){return p[5]}).join(' - '))+'</span>)</div><div class="av-he">חיבור הביטויים שחיפשתם'+(cp.miss.length?' (לא נמצא: '+esc(cp.miss.join(' '))+')':'')+'</div></div><button type="button" class="av-play" data-ar="'+esc(cp.parts.map(function(p){return p[0]}).join(' '))+'" data-f="'+cp.parts.map(function(p){return p[4]}).join(',')+'" aria-label="להשמיע את כל הביטויים ברצף">&#9654; השמעה</button></li>'}
+  if(NOTE)ch+='<li class="av-none">'+NOTE+'</li>';
+  list.innerHTML=ch+a.slice(0,shown).map(row).join('')||'<li class="av-none">לא נמצא. נסו מילה בעברית, תעתיק או חלק ממנה.</li>';
   cnt.textContent=n?(n+' ביטויים ומילים'):'';
   more.hidden=n<=shown;
   var b=chips.querySelectorAll('button');
@@ -57,13 +89,15 @@ list.addEventListener('click',function(ev){
     if(!au){au=new Audio();au.preload='none'}
     au.pause();
     var failed=false;
-    au.onended=function(){done(b)};
+    var seq=f.split(','),k=0;
+    function go(){au.src='/assets/arvit-audio/'+seq[k]+'.mp3';var pr=au.play();if(pr&&pr.catch)pr.catch(function(){if(failed)return;failed=true;dev(b)})}
+    au.onended=function(){k++;if(k<seq.length)go();else done(b)};
     au.onerror=function(){if(failed)return;failed=true;dev(b)};
-    au.src='/assets/arvit-audio/'+f+'.mp3';
+    au.src='/assets/arvit-audio/'+seq[0]+'.mp3';
     b.textContent='טוען…';
     au.onplaying=function(){b.textContent='משמיע…'};
-    var pr=au.play();
-    if(pr&&pr.catch)pr.catch(function(){if(failed)return;failed=true;dev(b)});
+    var pr0=au.play();
+    if(pr0&&pr0.catch)pr0.catch(function(){if(failed)return;failed=true;dev(b)});
   }catch(e){dev(b)}
 });
 render();
