@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "gil_en",
+ "title": "Age Calculator: How Old Am I? | Gilad Rachamim's Tools",
+ "description": "Age calculator, free: enter a date of birth for your exact age in years, months and days, days to your birthday, the weekday you were born and the Hebrew date.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you calculate age?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Subtract the birth year from the current year, and if your birthday has not arrived yet this year, subtract one year. The calculator also gives months and days.\"}}, {\"@type\": \"Question\", \"name\": \"How do I know how many days are left until my birthday?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter the date of birth, and the calculator shows how many days are left and what day of the week the birthday falls on.\"}}, {\"@type\": \"Question\", \"name\": \"Can I calculate age on a future date?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose another date in the \\\"Age on date\\\" field, in the past or the future.\"}}, {\"@type\": \"Question\", \"name\": \"What day of the week was I born?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The calculator shows the day of the week of the date of birth, and also the Hebrew date.\"}}, {\"@type\": \"Question\", \"name\": \"Is the Hebrew date accurate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is calculated from the civil (Gregorian) date. For someone born after sunset, the Hebrew date is that of the following day.\"}}, {\"@type\": \"Question\", \"name\": \"Can I calculate length of service at work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Enter the date you started work instead of the date of birth.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no limit, no sign-up and no ads.\"}},{\"@type\": \"Question\", \"name\": \"Does the age calculator work for people born anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The age, the months, weeks, days and hours and the weekday are calculated from the calendar date alone, so it works for any date of birth from January 1, 1900 on. Only the Hebrew date of birth is shown in Hebrew.\"}},{\"@type\": \"Question\", \"name\": \"What happens if I was born on February 29?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In a year that is not a leap year, the calculator counts your next birthday on March 1.\"}},{\"@type\": \"Question\", \"name\": \"Is my date of birth saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is not sent anywhere. The page only remembers the last date you entered in your own browser, so it is filled in on your next visit.\"}},{\"@type\": \"Question\", \"name\": \"Why does the calculator say the date of birth is later than the date being checked?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The \\\"Age on date\\\" field is earlier than the date of birth, so the age would be negative. Change one of the dates and the results appear.\"}},{\"@type\": \"Question\", \"name\": \"Does the age in hours take the time of my birth into account?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The hours are the number of days times 24, so it is a round figure.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-gil-en.js\" defer></script>",
+ "og_title": "How old am I, exactly?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "הכסף שלי",
+   "/kesef/"
+  ],
+  [
+   "Age calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Age calculator</h1>
+  <p class="sub">Enter a date of birth and see your exact age in years, months and days, and when your next birthday is.</p>
+</header>
+
+<div class="tool" id="gl-tool">
+<div id="gl">
+    <div class="ns-grid2">
+      <div class="field"><label for="gl-b">Date of birth</label><input id="gl-b" type="date" min="1900-01-01"></div>
+      <div class="field"><label for="gl-t">Age on date</label><input id="gl-t" type="date"></div>
+    </div>
+    <p id="gl-err" role="alert" style="color:#b3261e;margin:8px 0 0"></p>
+    <div id="gl-out" hidden aria-live="polite">
+      <div class="ns-res"><span>Age:</span><br><b class="ns-big" id="gl-main" style="font-size:1.5rem"></b></div>
+      <table class="ns-tbl"><tbody>
+        <tr><td>Next birthday</td><td id="gl-next"></td></tr>
+        <tr><td>Day of the week you were born</td><td id="gl-dow"></td></tr>
+        <tr><td>Hebrew date of birth</td><td id="gl-heb"></td></tr>
+        <tr><td>Age in months</td><td id="gl-months"></td></tr>
+        <tr><td>Age in weeks</td><td id="gl-weeks"></td></tr>
+        <tr><td>Age in days</td><td id="gl-days"></td></tr>
+        <tr><td>Age in hours</td><td id="gl-hours"></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kesef/bruto-neto/en/">💼 Gross to net</a> · <a href="/kesef/shaot-avoda/">⏱️ Work hours (Hebrew)</a> · <a href="/kesef/gil/en/">🎂 Age calculator</a> · <a href="/kesef/tlush/en/">🧾 Pay slip check</a> · <a href="/kesef/achuzim/en/">％ Percentages</a> · <a href="/kesef/taktziv/">Budget (Hebrew)</a> · <a href="/mapa/">Site map (Hebrew)</a></nav>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Age calculator:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Age calculator: how to calculate an exact age</h2>
+  <p>Enter your date of birth above, and the calculator immediately shows your exact age: how many years, months and days have passed since then. It also shows your age in months, weeks, days and hours, how many days are left until your next birthday, and what day of the week you were born.</p>
+  <h3>How to calculate age by yourself</h3>
+  <p>Subtract the birth year from the current year. If your birthday has not arrived yet this year, subtract one year. For example, someone born in May 1990 is still 35 in January 2026, and turns 36 only in May. Calculating the months and days is more complicated, because not all months have the same length and there are leap years, and that is what the calculator is for.</p>
+  <h3>Age on another date</h3>
+  <p>In the "Age on date" field you can choose any date, in the past or the future. This is how you check how old a child will be on the first day of first grade, how old you were on your wedding day, or exactly when you will reach retirement age. The calculator also works for length of service: enter the date you started work instead of a date of birth.</p>
+  <h3>Hebrew date of birth</h3>
+  <p>The calculator also shows the Hebrew date of the day you were born. Note that the Hebrew day begins in the evening: for someone born after sunset, the Hebrew date is that of the following day. For a bar mitzvah, a bat mitzvah or a Hebrew birthday, it is worth double-checking.</p>
+  <h3>Who finds it useful</h3>
+  <p>For filling in forms that ask for an exact age, for checking eligibility by age, for parents who want to know how many months old their baby is, and for anyone who is just curious how many days they have been alive. Someone who has lived 10,000 days is 27 years and a little over four months old.</p>
+  <h3>More tools</h3>
+  <p>Looking for a baby name? There are lists of Hebrew  <a href="/kelim/shemot/banim/">boys' names (Hebrew)</a>  and <a href="/kelim/shemot/banot/">girls' names (Hebrew)</a>. And for work and money, try the  <a href="/kesef/shaot-avoda/">work hours calculator (Hebrew)</a>, <a href="/kesef/bruto-neto/en/">gross-to-net salary calculator</a>, <a href="/kesef/achuzim/en/">percentage calculator</a>  and the rest of the tools in  <a href="/kesef/">My Money (Hebrew)</a>.</p>
+  <h3>Free, no sign-up and no ads</h3>
+  <p>The calculator is free, with no limit, no sign-up and no ads. Everything is calculated in your browser, and no number is sent to any server. It is part of a charitable project of free tools, originally in Hebrew.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="gl-en-how">
+<h2 id="gl-en-how">How the age calculator works</h2>
+<p>The calculator subtracts your date of birth from the date in the "Age on date" field, which starts as today's date. It first subtracts the years, the months and the days. If the day of the month comes out negative, it borrows the length of the previous month, and if the month comes out negative, it borrows a year. This is why the result is correct even when months have 28, 30 or 31 days, and in leap years.</p>
+<h3>Where the other numbers come from</h3>
+<p>The total number of days is the exact count of calendar days between the two dates. The weeks are that number divided by 7 and rounded down. The months are the full years times 12 plus the extra months. The hours are the days times 24, so the calculator does not take your hour of birth into account, and the hours figure is a round estimate rather than a count to the minute.</p>
+<h3>If you were born on February 29</h3>
+<p>In a year that is not a leap year, the calculator counts your next birthday on March 1. The age shown on that day is the year of the birthday minus your birth year, as it is for everyone else.</p>
+<h3>When the calculator shows an error</h3>
+<p>If the date of birth is later than the date you are checking, the results are hidden and you see a short message instead, because an age cannot be negative. The date field accepts dates from January 1, 1900. Fix one of the two dates and the results return immediately.</p>
+<h3>The Hebrew date is shown in Hebrew</h3>
+<p>This calculator works for any date of birth in the world, and the age, the days and the weekday appear in English on this page. The one exception is the Hebrew date of birth: it comes from the Hebrew calendar built into your browser, so it is written in Hebrew (day, month name and year). If your browser does not support that calendar, a dash is shown instead. The tool does not ask for the time of birth, so it cannot know if you were born after sunset. Check a Hebrew calendar for the evening in question if the exact Hebrew date matters, for example for a bar mitzvah or bat mitzvah.</p>
+<h3>Your date of birth stays on your device</h3>
+<p>Nothing you type is sent to a server. The page remembers the last date of birth you entered in your own browser, so you do not have to type it again on your next visit. Clearing your browser data removes it.</p>
+<h3>Age in months, weeks and days: when to use them</h3>
+<p>Parents usually track a baby's age in months and then weeks, doctors and schools often ask for the age in years and months, and forms that ask for an exact age usually want years, months and days. Choose the line that fits your form. For length of service, put the start date in the first field and read the years, months and days.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you calculate age?</summary><p>Subtract the birth year from the current year, and if your birthday has not arrived yet this year, subtract one year. The calculator also gives months and days.</p></details>
+  <details><summary>How do I know how many days are left until my birthday?</summary><p>Enter the date of birth, and the calculator shows how many days are left and what day of the week the birthday falls on.</p></details>
+  <details><summary>Can I calculate age on a future date?</summary><p>Yes. Choose another date in the "Age on date" field, in the past or the future.</p></details>
+  <details><summary>What day of the week was I born?</summary><p>The calculator shows the day of the week of the date of birth, and also the Hebrew date.</p></details>
+  <details><summary>Is the Hebrew date accurate?</summary><p>It is calculated from the civil (Gregorian) date. For someone born after sunset, the Hebrew date is that of the following day.</p></details>
+  <details><summary>Can I calculate length of service at work?</summary><p>Yes. Enter the date you started work instead of the date of birth.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no limit, no sign-up and no ads.</p></details>
+  <details><summary>Does the age calculator work for people born anywhere?</summary><p>Yes. The age, the months, weeks, days and hours and the weekday are calculated from the calendar date alone, so it works for any date of birth from January 1, 1900 on. Only the Hebrew date of birth is shown in Hebrew.</p></details>
+  <details><summary>What happens if I was born on February 29?</summary><p>In a year that is not a leap year, the calculator counts your next birthday on March 1.</p></details>
+  <details><summary>Is my date of birth saved?</summary><p>It is not sent anywhere. The page only remembers the last date you entered in your own browser, so it is filled in on your next visit.</p></details>
+  <details><summary>Why does the calculator say the date of birth is later than the date being checked?</summary><p>The "Age on date" field is earlier than the date of birth, so the age would be negative. Change one of the dates and the results appear.</p></details>
+  <details><summary>Does the age in hours take the time of my birth into account?</summary><p>No. The hours are the number of days times 24, so it is a round figure.</p></details>
+</section>
+<!--/seo-txt-->
