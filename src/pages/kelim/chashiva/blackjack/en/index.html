@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_blackjack_en",
+ "title": "Blackjack Online Free: Play for Points, No Money",
+ "description": "Blackjack online free, for points only: no real money, no gambling. Daily challenge, same deck for all, 20 hands. Challenge a friend. Strategy hints.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What are the rules of blackjack?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You get two cards and either add cards or stand. If you go over 21, you lose the hand. Face cards are worth 10, and an ace is worth 11 or 1. The dealer adds cards until reaching 17.\"}}, {\"@type\": \"Question\", \"name\": \"What do double and split mean?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Double: you double your bet and get exactly one more card. Split: a pair becomes two separate hands.\"}}, {\"@type\": \"Question\", \"name\": \"Is there real money here?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Only points, which are worth nothing outside the game.\"}}, {\"@type\": \"Question\", \"name\": \"What is the daily challenge?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Today every player gets the same deck, 20 hands. At the end you can send a friend a challenge on the same deck.\"}}, {\"@type\": \"Question\", \"name\": \"Is there gambling for money here?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. You play for points only, with no real money and no links to gambling sites.\"}},{\"@type\": \"Question\", \"name\": \"What chip amounts can I bet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You choose 10, 25, 50 or 100 points before each hand. An amount you cannot afford is switched off.\"}},{\"@type\": \"Question\", \"name\": \"How many decks are used, and when does the dealer stand?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The game uses six decks. The dealer adds cards until reaching at least 17 and then stands, including on a soft 17.\"}},{\"@type\": \"Question\", \"name\": \"How much does a blackjack pay?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A blackjack, an ace plus a 10-value card as your first two cards, pays 3 to 2. If the dealer also has blackjack, it is a push and your bet comes back.\"}},{\"@type\": \"Question\", \"name\": \"What happens if I run out of points?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In free play you get 500 new points as a gift. In the daily challenge the round ends when you have played 20 hands or can no longer afford the smallest bet.\"}},{\"@type\": \"Question\", \"name\": \"Is the hint button cheating?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It shows what basic strategy suggests so that you can learn from it. The page counts how many hints you used and shows that next to your result.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-blackjack-en.js\" defer></script>",
+ "og_title": "Blackjack for Points: Who Finishes With More?",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Blackjack",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Play Blackjack Online Free (21), for Points</h1>
+  <p class="sub">Get as close to 21 as you can without going over. A game of thinking and risk calculation, for points only.</p>
+</header>
+<div class="tool">
+  <p class="ch-note">🪙 <b>For points only.</b> There is no real money here, no gambling, and no links to gambling sites. The points are worth nothing outside the game.</p>
+  <div class="ch-tabs" id="bj-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Daily challenge</button><button type="button" role="tab" data-m="free" aria-selected="false">🃏 Free play</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div class="ch-bar"><span id="bj-hand"></span><span>🪙 <b id="bj-pts">1,000</b> Points</span></div>
+  <div class="ch-felt" id="bj-table">
+    <h3>Dealer <span class="bj-tot" id="bj-dtot"></span></h3>
+    <div class="bj-cards" id="bj-dealer"></div>
+    <h3 style="margin-top:.8rem">You</h3>
+    <div id="bj-hands"></div>
+  </div>
+  <div id="bj-betbox"><p class="ch-hint">How many points do you want to put on this hand?</p><div class="ch-chips" id="bj-bets"></div></div>
+  <div class="ch-tools"><button type="button" id="bj-deal" class="on">🃏 Deal</button><button type="button" id="bj-hit" hidden>➕ Hit</button><button type="button" id="bj-stand" hidden>✋ Stand</button><button type="button" id="bj-dbl" hidden>✖️2 Double</button><button type="button" id="bj-split" hidden>✂️ Split</button><button type="button" id="bj-hint" hidden>💡 What should I do?</button></div>
+  <p class="ch-msg" id="bj-msg" aria-live="polite"></p>
+  <div id="bj-win"></div>
+  <details class="ch-how"><summary>How to play</summary><ul>
+    <li>You get two cards. You add cards ("Hit") or stand. If you go over 21, you lose the hand.</li>
+    <li>Face cards are worth 10, and an ace is worth 11 or 1, whichever is better for you.</li>
+    <li>The dealer adds cards until reaching at least 17. Whoever is closer to 21 wins.</li>
+    <li>Blackjack (an ace plus a 10-value card as your first two cards) pays 3 to 2. "Double" means you double your bet and get exactly one more card. "Split" turns a pair into two hands.</li>
+    <li><b>Daily challenge:</b> Everyone gets the same deck today, 20 hands, starting from 1,000. At the end you can challenge a friend on exactly the same deck.</li>
+    <li>"💡 What should I do?" shows what basic strategy says, which is how you learn to calculate risk.</li>
+  </ul></details>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Blackjack for Thinking, Not Gambling</h2>
+  <p>In blackjack (21) you try to get as close to 21 as you can without going over. It is a game of risk calculation, and here you play it for points only: no real money, no gambling, and no links to gambling sites.</p>
+  <h3>Daily Challenge</h3>
+  <p>Every day there is one deck for everyone: 20 hands, starting with 1,000 points. At the end you can challenge a friend on WhatsApp on exactly the same deck and see who played smarter. There is also unlimited free play.</p>
+  <h3>Learn to Calculate Risk</h3>
+  <p>The "What should I do?" button shows what basic strategy says to do with your hand: hit, stand, double or split. This is how you learn to think in probabilities. More card games: <a class="gold" href="/kelim/chashiva/poker/en/">Poker for points</a> and<a class="gold" href="/kelim/chashiva/reviiot/">Four of a kind (Hebrew)</a>.</p>
+  <h3>How to Play a Hand</h3>
+  <p>Tap "Deal" and you get two cards. The dealer also gets two, and one of them is face up. Then you decide: "Hit" adds a card, "Stand" keeps what you have, "Double" doubles your bet and gives you exactly one more card, and "Split" turns a pair into two hands. When you are done, the dealer plays by the fixed rule and reveals who won.</p>
+  <h3>No Money, and Good for the Brain</h3>
+  <p>The game was built as a thinking game: you work out the chance of going over 21 and what to do given the dealer's face-up card. The "What should I do?" button teaches basic strategy as you play. There is no money here, no gambling ads, and the points are worth nothing outside the game.</p>
+  <h3>Daily Challenge Against a Friend</h3>
+  <p>In the daily challenge everyone gets the same deck: 20 hands, and 1,000 points to start. After the last hand you see your result and send a friend a link to exactly the same deck. That way you compare who decided better, not who had more luck.</p>
+  <h3>How Much Does It Cost?</h3>
+  <p>Nothing. The site was built as an act of kindness, with no ads and no collection of personal details, and no sign-up is needed. If the tool helped you, send it to a friend. And if something is missing, <a class="gold" href="/kelim/bakasha/en/">tell us which tool to build</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="bj-en-more">
+<h2 id="bj-en-more">More about this blackjack game</h2>
+<p>This is a free online blackjack table where the chips are points and nothing else. You do not register, nothing is installed, and no real money is ever involved. It runs in your phone's browser, and the game is built to practice decisions, not to gamble.</p>
+<h3>The chip amounts</h3>
+<p>Before every hand you choose how many points to put on it: 10, 25, 50 or 100. An amount you cannot afford is switched off, and if you try to bet more than you have, the page asks you to choose a smaller amount. In the daily challenge you start with 1,000 points and play 20 hands. In free play there is no limit on the number of hands, your points are saved on your phone, and if you run out you get 500 new points as a gift.</p>
+<h3>How the deck and the dealer work</h3>
+<p>The game is played with a shoe of six decks. In the daily challenge the shuffle is the same for every player on that day, which is what makes the challenge fair: if you and a friend open the same challenge, you both get the same cards in the same order, and the difference between your results comes from your decisions. The dealer follows a fixed rule: the dealer adds cards until reaching at least 17 and then stands, including on a soft 17.</p>
+<h3>Counting aces and a blackjack</h3>
+<p>An ace counts as 11 unless that would put you over 21, and then it counts as 1. A hand with an ace counted as 11 is shown with both totals, for example 7/17. A blackjack, which is an ace and a 10-value card as your first two cards, pays 3 to 2. If you and the dealer both have blackjack, it is a push and your bet comes back.</p>
+<h3>Double and split</h3>
+<p>Double is available when you want to double your bet and take exactly one more card. Split is available when your first two cards are a pair, and it turns them into two separate hands, each with its own bet. The results line after the hand lists each hand on its own, so you can see what happened on each.</p>
+<h3>What the hint button teaches</h3>
+<p>The "What should I do?" button tells you what basic strategy suggests for your hand and the dealer's face-up card: hit, stand, double or split. Using it is not cheating. The page counts how many hints you used, and that number appears next to your result. The idea is to learn why the suggestion makes sense, so that next time you can work it out yourself.</p>
+<h3>Challenging a friend</h3>
+<p>After your last hand in the daily challenge, you see your final points and the difference from 1,000, and you get a ready-made message to send on WhatsApp. It invites your friend to play exactly the same deck. You finish with a streak counter for the days you completed the challenge. If you already finished today's challenge, you can play again for practice, and that run does not count.</p>
+<h3>No money, by design</h3>
+<p>The points have no cash value and cannot be bought, sold or withdrawn. There are no ads and no links to gambling sites. If you are looking for a place to gamble with real money, this is not it.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and Answers</h2>
+  <details><summary>What are the rules of blackjack?</summary><p>You get two cards and either add cards or stand. If you go over 21, you lose the hand. Face cards are worth 10, and an ace is worth 11 or 1. The dealer adds cards until reaching 17.</p></details>
+  <details><summary>What do double and split mean?</summary><p>Double: you double your bet and get exactly one more card. Split: a pair becomes two separate hands.</p></details>
+  <details><summary>Is there real money here?</summary><p>No. Only points, which are worth nothing outside the game.</p></details>
+  <details><summary>What is the daily challenge?</summary><p>Today every player gets the same deck, 20 hands. At the end you can send a friend a challenge on the same deck.</p></details>
+  <details><summary>Is there gambling for money here?</summary><p>No. You play for points only, with no real money and no links to gambling sites.</p></details>
+  <details><summary>What chip amounts can I bet?</summary><p>You choose 10, 25, 50 or 100 points before each hand. An amount you cannot afford is switched off.</p></details>
+  <details><summary>How many decks are used, and when does the dealer stand?</summary><p>The game uses six decks. The dealer adds cards until reaching at least 17 and then stands, including on a soft 17.</p></details>
+  <details><summary>How much does a blackjack pay?</summary><p>A blackjack, an ace plus a 10-value card as your first two cards, pays 3 to 2. If the dealer also has blackjack, it is a push and your bet comes back.</p></details>
+  <details><summary>What happens if I run out of points?</summary><p>In free play you get 500 new points as a gift. In the daily challenge the round ends when you have played 20 hands or can no longer afford the smallest bet.</p></details>
+  <details><summary>Is the hint button cheating?</summary><p>No. It shows what basic strategy suggests so that you can learn from it. The page counts how many hints you used and shows that next to your result.</p></details>
+</section>
+<!--/seo-txt-->

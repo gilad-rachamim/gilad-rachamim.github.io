@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_hagrala_en",
+ "title": "Random name picker online: free name and number draw",
+ "description": "Random name picker online, free: paste a list of names or choose a number range, set how many winners, and draw. Shows the date and time. Share on WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I run a name draw?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste the list of names, one name per line, set how many winners, and tap \\\"Draw\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Can I draw several winners?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Enter how many winners you want, and they are shown in order. The same name does not win twice in the same draw.\"}}, {\"@type\": \"Question\", \"name\": \"How do I draw a number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the \\\"Numbers\\\" tab, enter a start number and an end number, and tap \\\"Draw\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Is the draw fair?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every participant has the same chance. The draw happens on your own device, and we have no way to influence it or see it.\"}}, {\"@type\": \"Question\", \"name\": \"Can I show everyone the result?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Next to the result you see the date, the time and the number of participants, and you can send it on WhatsApp or copy it.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up and no ads.\"}},{\"@type\": \"Question\", \"name\": \"Can the same name win twice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not in the same draw. Each name can win only once. If a name is on the list twice, that person has two tickets, but still wins at most once.\"}},{\"@type\": \"Question\", \"name\": \"Can I draw again without the winners?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. After a draw, tap \\\"Remove the winners and draw more\\\" to continue without the people who already won.\"}},{\"@type\": \"Question\", \"name\": \"Does the random name picker work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It works in the browser on a phone, a tablet and a computer, and there is nothing to install.\"}},{\"@type\": \"Question\", \"name\": \"Is my list of names saved or sent anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The draw happens on your own device, and nothing is sent anywhere. We cannot see your list or the result.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-en.js\" defer></script>",
+ "og_title": "Random name picker online: names or numbers, one tap",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Random draw",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Random name picker online</h1>
+  <p class="sub">Paste names or choose a number range, set how many winners, and draw. Fair, fast and free.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="raffle">
+  <form class="k-form" id="gr-form" novalidate>
+    <div class="gr-chips" role="group" aria-label="What to draw from"><button type="button" data-src="names" aria-pressed="true">Names</button><button type="button" data-src="nums" aria-pressed="false">Numbers</button></div>
+    <div id="gr-names">
+      <div class="field"><label for="gr-text">Participants <span class="opt">(one name per line)</span></label><textarea id="gr-text" rows="8" dir="auto"></textarea></div>
+      <div class="gr-btns s" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Shuffle</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Delete all</button></div>
+    </div>
+    <div id="gr-nums" hidden>
+      <div class="gr-two"><div class="field"><label for="gr-from">From number</label><input id="gr-from" type="number" inputmode="numeric"></div><div class="field"><label for="gr-to">To number</label><input id="gr-to" type="number" inputmode="numeric"></div></div>
+    </div>
+    <div class="field"><label for="gr-n">How many winners?</label><input id="gr-n" type="number" min="1" value="1" inputmode="numeric"></div>
+    <p class="gr-count" id="gr-count"></p>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-sound"> Sounds</label></div>
+  </form>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-go">🎟 Draw</button></div>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="share-row" id="gr-share" hidden><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Share the results</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">Copy</button></div>
+  <p class="gr-fair gr-hide">The pick is completely random and happens on your own device. Nothing is sent anywhere, and we have no way to influence the result.</p>
+  <nav class="gr-links gr-hide" aria-label="More ways to draw"><a href="/kelim/chashiva/galgal/en/">🎡 Spin the wheel</a><a href="/kelim/chashiva/galgal-shemot/">👥 Name wheel (Hebrew)</a><a href="/kelim/chashiva/hagrala/en/" aria-current="page">🎟 Random draw</a><a href="/kelim/chashiva/kubiya/en/">🎲 Dice roller</a><a href="/kelim/chashiva/matbea/en/">🌳 Coin flip</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Free random name picker online, one winner or several:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+
+<p class="k-next no-print">🏢 Does your building committee assign parking spots or duties? After the draw, write to the residents: <a href="/bait/hodaa-ladayarim/">A designed notice for residents, to print or show on the lobby screen (Hebrew)</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Name and number draws: fair, one tap</h2>
+  <p>Need to pick a winner? Here you can run a draw in a few seconds: a name draw from a list, or a number draw from a range. It works for a class, a building committee, a WhatsApp group, a team-building evening, a small business giveaway, a synagogue raffle, and anywhere you need to choose at random and fairly.</p>
+  <h3>Name draw</h3>
+  <p>Paste the list of participants, one name per line, and set how many winners you want. Tap "Draw", and the winners appear in order: first, second, third. The same name cannot win twice in the same draw. If a name appears on the list twice, it has two tickets. "Remove the winners and draw more" moves on to the next draw without the people who already won.</p>
+  <h3>Number draw</h3>
+  <p>In the "Numbers" tab, enter a start number and an end number, for example 1 to 100, and set how many numbers to draw. This suits a draw by ticket number, house number or a number on a list.</p>
+  <h3>A fair and transparent draw</h3>
+  <p>The draw happens on your own device, using the browser's random number generator, and every participant has the same chance. Next to the result you see the date, the time and the number of participants, and you can send it on WhatsApp to the whole group. Want everyone to watch the draw spin? Try the <a href="/kelim/chashiva/galgal/en/">prize wheel</a> or the <a href="/kelim/chashiva/galgal-shemot/">name wheel (Hebrew)</a>.</p>
+  <h3>A draw in a WhatsApp group or a business</h3>
+  <p>For a draw among group members, a contest on a business page or a draw among employees, paste the list of names or set a number range, and choose how many winners. The result is shown with the time, and you can take a screenshot and share it, so everyone can see the draw was fair. Each name comes up once, unless you choose otherwise.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Random name picker online: how it works</h2>
+<p>This random name picker runs a draw in a few seconds. You paste a list of names, set how many winners you want, and tap "Draw". The winners are shown in order, and next to the result you see the date, the time and the number of participants. It is free, with no sign-up and no ads, and it works on a phone and on a computer.</p>
+<h3>Draw names from a list</h3>
+<p>In the "Names" tab, type or paste one name per line. A counter shows how many participants are in the draw. The "Shuffle" button mixes the list, and "Delete all" clears it. Each name can win only once in the same draw. If you want someone to have a better chance, add their name twice, and they will have two tickets.</p>
+<h3>Draw numbers from a range</h3>
+<p>In the "Numbers" tab, enter a start number and an end number, for example from 1 to 100, and choose how many numbers to draw. This works for raffle tickets, house numbers or any numbered list. Because the tool picks numbers at random, each number in the range has the same chance.</p>
+<h3>Draw more than one winner</h3>
+<p>Set "How many winners?" before you draw. The winners appear as first, second, third and so on. After the draw, "Remove the winners and draw more" lets you continue with a second round that leaves out the people who have already won, which is useful when there are several prizes.</p>
+<h3>Share the result with the group</h3>
+<p>Tap "Share the results" to send the result on WhatsApp, or tap "Copy" to paste it anywhere else. The message includes the winners, the date and time, and the number of participants. You can also take a screenshot, so everyone can see that the draw was fair. The tool and its share button work in any country, but the notice for building committees linked on this page is in Hebrew.</p>
+<h3>Fair and private</h3>
+<p>The draw is made on your own device with the browser's random number generator. The list of names is not sent anywhere, and we cannot see it or influence the result. Every participant has the same chance.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I run a name draw?</summary><p>Paste the list of names, one name per line, set how many winners, and tap "Draw".</p></details>
+  <details><summary>Can I draw several winners?</summary><p>Yes. Enter how many winners you want, and they are shown in order. The same name does not win twice in the same draw.</p></details>
+  <details><summary>How do I draw a number?</summary><p>In the "Numbers" tab, enter a start number and an end number, and tap "Draw".</p></details>
+  <details><summary>Is the draw fair?</summary><p>Yes. Every participant has the same chance. The draw happens on your own device, and we have no way to influence it or see it.</p></details>
+  <details><summary>Can I show everyone the result?</summary><p>Yes. Next to the result you see the date, the time and the number of participants, and you can send it on WhatsApp or copy it.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no sign-up and no ads.</p></details>
+  <details><summary>Can the same name win twice?</summary><p>Not in the same draw. Each name can win only once. If a name is on the list twice, that person has two tickets, but still wins at most once.</p></details>
+  <details><summary>Can I draw again without the winners?</summary><p>Yes. After a draw, tap "Remove the winners and draw more" to continue without the people who already won.</p></details>
+  <details><summary>Does the random name picker work on a phone?</summary><p>Yes. It works in the browser on a phone, a tablet and a computer, and there is nothing to install.</p></details>
+  <details><summary>Is my list of names saved or sent anywhere?</summary><p>No. The draw happens on your own device, and nothing is sent anywhere. We cannot see your list or the result.</p></details>
+</section>
+<!--/seo-txt-->
