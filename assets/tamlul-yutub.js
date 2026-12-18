@@ -14,6 +14,12 @@
       return new Promise(function (ok) { setTimeout(ok, n < APIS.length - 1 ? 0 : 1500); }).then(function () { return call(path, opts, n + 1); });
     });
   }
+  // שפה (18.12.2026): עברית כברירת מחדל, צרפתית לפי <html lang>. הודעות שהשרת מחזיר בעברית לא מוצגות בשפה אחרת
+  var L = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
+  var T = function (d) { return d[L] || d.he; };
+  var HE = /[\u0590-\u05FF]/;
+  var M = function (s, fb) { return (s && (L === 'he' || !HE.test(s))) ? s : fb; };
+  var E_GEN = T({ he: 'משהו השתבש. אפשר לנסות שוב.', fr: 'Un problème est survenu. Vous pouvez réessayer.' });
   var root = document.getElementById('yt-tool');
   if (!root) return;
   var NA = root.getAttribute('data-mode') === 'na';
@@ -29,12 +35,12 @@
   function fail(text, upload) {
     err.textContent = text;
     if (upload) {                       // השרת לא נגיש: מציעים העלאת קובץ, מסלול אחר שלא עובר ביוטיוב
-      var a = document.createElement('a'); a.href = '/kelim/tamlul/shiur/'; a.textContent = 'להעלות קובץ הקלטה';
-      err.appendChild(document.createTextNode(' יש לכם את ההקלטה כקובץ? אפשר ')); err.appendChild(a); err.appendChild(document.createTextNode('.'));
+      var a = document.createElement('a'); a.href = T({ he: '/kelim/tamlul/shiur/', fr: '/kelim/tamlul/fr/' }); a.textContent = T({ he: 'להעלות קובץ הקלטה', fr: 'envoyer le fichier d’enregistrement' });
+      err.appendChild(document.createTextNode(T({ he: ' יש לכם את ההקלטה כקובץ? אפשר ', fr: ' Vous avez l’enregistrement sous forme de fichier ? Vous pouvez ' }))); err.appendChild(a); err.appendChild(document.createTextNode('.'));
     }
     show(err, true); show(box, false); go.disabled = false; showForm(true);
   }
-  function fmtDur(s) { s = s | 0; var h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? h + ' שעות ו-' + m + ' דקות' : m + ' דקות'; }
+  function fmtDur(s) { s = s | 0; var h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? h + T({ he: ' שעות ו-', fr: ' h ' }) + m + T({ he: ' דקות', fr: ' min' }) : m + T({ he: ' דקות', fr: ' min' }); }
 
   function normalize(v) {
     v = (v || '').trim();
@@ -49,11 +55,11 @@
 
   function setProgress(j) {
     show(box, true); show(err, false); showForm(false);
-    var text = j.msg || 'מעבד את השיעור', note = 'לא צריך ללחוץ על שום דבר. אפשר להשאיר את הדף פתוח או לסגור ולחזור אחר כך, התוצאה תחכה כאן.';
+    var text = M(j.msg, T({ he: 'מעבד את השיעור', fr: 'Traitement du cours en cours' })), note = T({ he: 'לא צריך ללחוץ על שום דבר. אפשר להשאיר את הדף פתוח או לסגור ולחזור אחר כך, התוצאה תחכה כאן.', fr: 'Inutile de cliquer sur quoi que ce soit. Vous pouvez laisser la page ouverte, ou la fermer et revenir plus tard : le résultat vous attendra ici.' });
     if (j.status === 'queued') {
-      text = j.pos > 1 ? 'הבקשה התקבלה. ממתין בתור, מקום ' + j.pos : 'הבקשה התקבלה. השרת מתעורר והתמלול מתחיל לבד';
-      note = 'לא צריך ללחוץ על שום דבר. ההתעוררות לוקחת בדרך כלל דקה או שתיים, לפעמים עד רבע שעה, ואחריה עוד כמה דקות של תמלול. אפשר לסגור את הדף ולחזור אחר כך.';
-      if (j.shabbat) { text = 'בשבת הכלי נח. הקישור נשמר בתור, והתמלול יהיה מוכן במוצאי שבת'; note = ''; }
+      text = j.pos > 1 ? T({ he: 'הבקשה התקבלה. ממתין בתור, מקום ', fr: 'Demande reçue. En file d’attente, position ' }) + j.pos : T({ he: 'הבקשה התקבלה. השרת מתעורר והתמלול מתחיל לבד', fr: 'Demande reçue. Le serveur se réveille et la transcription démarre toute seule' });
+      note = T({ he: 'לא צריך ללחוץ על שום דבר. ההתעוררות לוקחת בדרך כלל דקה או שתיים, לפעמים עד רבע שעה, ואחריה עוד כמה דקות של תמלול. אפשר לסגור את הדף ולחזור אחר כך.', fr: 'Inutile de cliquer sur quoi que ce soit. Le réveil prend en général une à deux minutes, parfois jusqu’à un quart d’heure, puis quelques minutes de transcription. Vous pouvez fermer la page et revenir plus tard.' });
+      if (j.shabbat) { text = T({ he: 'בשבת הכלי נח. הקישור נשמר בתור, והתמלול יהיה מוכן במוצאי שבת', fr: 'Le Chabbat, l’outil se repose. Le lien est gardé en file d’attente et la transcription sera prête à la sortie du Chabbat' }); note = ''; }
     }
     msg.textContent = text;
     var nt = $('yt-note');
@@ -66,8 +72,8 @@
 
   function render(j) {
     show(box, false); show(err, false); go.disabled = false; showForm(true);
-    $('yt-r-title').textContent = j.title || 'השיעור';
-    var meta = [j.channel, j.date, j.dur ? fmtDur(j.dur) : '', j.words ? Number(j.words).toLocaleString('he-IL') + ' מילים' : ''].filter(Boolean).join(' · ');
+    $('yt-r-title').textContent = j.title || T({ he: 'השיעור', fr: 'Le cours' });
+    var meta = [j.channel, j.date, j.dur ? fmtDur(j.dur) : '', j.words ? Number(j.words).toLocaleString(T({ he: 'he-IL', fr: 'fr-FR' })) + T({ he: ' מילים', fr: ' mots' }) : ''].filter(Boolean).join(' · ');
     $('yt-r-meta').textContent = meta;
     $('yt-pdf').href = API + j.pdf; $('yt-docx').href = API + j.docx; $('yt-txt').href = API + j.txt;
     $('yt-view').href = API + j.pdf + '?view=1';
@@ -75,10 +81,10 @@
     if (j.sum && $('yt-sum')) { $('yt-sum').href = API + j.sum + '?view=1'; $('yt-sumpdf').href = API + j.sum; $('yt-sumdocx').href = API + j.sumdocx;
       if ($('yt-sumbw')) { $('yt-sumbw').hidden = !j.sumbw; if (j.sumbw) $('yt-sumbw').href = API + j.sumbw + '?view=1'; } }
     var share = $('yt-share');
-    if (share) share.href = 'https://wa.me/?text=' + encodeURIComponent((j.title || 'שיעור') + ' – השיעור כתוב, להורדה כ-PDF או כוורד:\n' + location.href.split('#')[0] + '#t=' + j.id);
+    if (share) share.href = 'https://wa.me/?text=' + encodeURIComponent((j.title || T({ he: 'שיעור', fr: 'Cours' })) + T({ he: ' – השיעור כתוב, להורדה כ-PDF או כוורד:\n', fr: ' – le cours par écrit, à télécharger en PDF ou en Word :\n' }) + location.href.split('#')[0] + '#t=' + j.id);
     show(res, true);
     var pre = $('yt-text');
-    pre.textContent = 'טוען את הטקסט…';
+    pre.textContent = T({ he: 'טוען את הטקסט…', fr: 'Chargement du texte…' });
     fetch(API + j.txt).then(function (r) { return r.text(); }).then(function (t) {
       pre.textContent = '';
       t.split('\n').forEach(function (line) {            // כותרות מודגשות, השאר טקסט רגיל
@@ -88,19 +94,19 @@
         pre.appendChild(el); pre.appendChild(document.createTextNode('\n'));
       });
       pre.setAttribute('data-full', '1');
-    }).catch(function () { pre.textContent = 'הטקסט המלא נמצא בקבצים להורדה.'; });
+    }).catch(function () { pre.textContent = T({ he: 'הטקסט המלא נמצא בקבצים להורדה.', fr: 'Le texte complet se trouve dans les fichiers à télécharger.' }); });
     try { res.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* דפדפן ישן */ }
   }
 
   function poll(id) {
     clearTimeout(timer);
     call('/status/' + id).then(function (j) {
-      if (!j.ok) { fail(j.msg || 'התמלול הזה כבר לא נמצא. אפשר להדביק את הקישור שוב.'); return; }
+      if (!j.ok) { fail(M(j.msg, T({ he: 'התמלול הזה כבר לא נמצא. אפשר להדביק את הקישור שוב.', fr: 'Cette transcription est introuvable. Vous pouvez coller le lien à nouveau.' }))); return; }
       if (j.status === 'done') {
         if (lastStatus && lastStatus !== 'done' && window.toolUsed) window.toolUsed(null, { kind: j.kind, dur_min: Math.round((j.dur || 0) / 60) });
         lastStatus = 'done'; render(j); return;
       }
-      if (j.status === 'failed') { ev('yutub_fail', { kind: j.kind }); fail(j.msg || 'משהו השתבש. אפשר לנסות שוב.'); return; }
+      if (j.status === 'failed') { ev('yutub_fail', { kind: j.kind }); fail(M(j.msg, E_GEN)); return; }
       lastStatus = j.status; setProgress(j);
       timer = setTimeout(function () { poll(id); }, document.hidden ? 15000 : 5000);
     }).catch(function () { timer = setTimeout(function () { poll(id); }, 10000); });
@@ -109,7 +115,7 @@
   function submit(url) {
     show(err, false); show(res, false);
     if (!looksOk(url)) {
-      fail(NA ? 'מדביקים כאן קישור לדף שיעור מהאתר של נחלת אבות, למשל https://nahalat-avot.com/lesson/...' : 'זה לא נראה כמו קישור לסרטון ביוטיוב. מדביקים את הקישור המלא, למשל https://www.youtube.com/watch?v=...');
+      fail(NA ? T({ he: 'מדביקים כאן קישור לדף שיעור מהאתר של נחלת אבות, למשל https://nahalat-avot.com/lesson/...', fr: 'Collez ici le lien d’une page de cours du site de Nahalat Avot, par exemple https://nahalat-avot.com/lesson/...' }) : T({ he: 'זה לא נראה כמו קישור לסרטון ביוטיוב. מדביקים את הקישור המלא, למשל https://www.youtube.com/watch?v=...', fr: 'Ce lien ne ressemble pas à une vidéo YouTube. Collez le lien complet, par exemple https://www.youtube.com/watch?v=...' }));
       return;
     }
     go.disabled = true; started = Date.now(); lastStatus = 'new';
@@ -117,12 +123,12 @@
     call('/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url: url, by: by ? by.value : '', times: !!(times && times.checked) }) })
       .then(function (j) {
-        if (!j.ok) { fail(j.msg || 'משהו השתבש. אפשר לנסות שוב.'); return; }
+        if (!j.ok) { fail(M(j.msg, E_GEN)); return; }
         ev('yutub_submit', { kind: j.kind, cached: j.status === 'done' ? 1 : 0 });
         try { history.replaceState(null, '', location.pathname + location.search + '#t=' + j.id); } catch (e) { location.hash = 't=' + j.id; }
         poll(j.id);
       })
-      .catch(function () { fail('לא הצלחנו להגיע לשרת התמלול. אפשר לנסות שוב בעוד רגע. אם זה חוזר, כנראה שסינון האינטרנט אצלכם חוסם את ' + (NA ? 'הכלי.' : 'התמלול מיוטיוב.'), true); });
+      .catch(function () { fail(T({ he: 'לא הצלחנו להגיע לשרת התמלול. אפשר לנסות שוב בעוד רגע. אם זה חוזר, כנראה שסינון האינטרנט אצלכם חוסם את ', fr: 'Nous n’avons pas pu joindre le serveur de transcription. Vous pouvez réessayer dans un instant. Si cela se répète, c’est sans doute que le filtre internet de votre connexion bloque ' }) + (NA ? T({ he: 'הכלי.', fr: 'cet outil.' }) : T({ he: 'התמלול מיוטיוב.', fr: 'la transcription YouTube.' })), true); });
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); submit(normalize(inp.value)); });
@@ -130,7 +136,7 @@
   var copy = $('yt-copy');
   if (copy) copy.addEventListener('click', function () {
     var t = $('yt-text').textContent;
-    var done = function () { copy.textContent = 'הועתק ✓'; setTimeout(function () { copy.textContent = 'להעתיק את הטקסט'; }, 2000); };
+    var done = function () { copy.textContent = T({ he: 'הועתק ✓', fr: 'Copié ✓' }); setTimeout(function () { copy.textContent = T({ he: 'להעתיק את הטקסט', fr: 'Copier le texte' }); }, 2000); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
   });
 
