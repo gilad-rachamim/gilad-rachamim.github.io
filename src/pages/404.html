@@ -1,5 +1,5 @@
 <!--meta {
-  "title": "הדף לא נמצא | גילעד רחמים המוהל",
+  "title": "הקישור לא פעיל | גילעד רחמים המוהל",
   "description": "הכתובת הזאת לא קיימת באתר. הנה הדרך חזרה.",
   "noindex": true,
   "no_cta": true
@@ -12,19 +12,19 @@ var get=function(u){return fetch(u,{cache:'no-cache'}).then(function(x){return x
 Promise.all([get('/data/media-moved.json'),kit?get('/assets/demo/index.json'):null]).then(function(d){
 var k=kit?(d[1][kit[1]]||{}).m:d[0].files[r];if(k&&d[0].bases[k])location.replace(d[0].bases[k]+'/'+p+location.search)})})();</script>
 <header class="hero">
-  <h1>הדף הזה לא נמצא</h1>
-  <p class="sub">אולי הכתובת השתנתה, או שנפלה בה אות. הנה כמה מקומות טובים להמשיך מהם:</p>
+  <h1>הקישור הזה כבר לא פעיל</h1>
+  <p class="sub">אולי הוא ישן, אולי נפלה בו אות בדרך. לא קרה כלום, הכלים כולם כאן ומחכים לכם.</p>
+  <p><a class="btn btn-gold" href="/kelim/">לכל הכלים, בחינם</a></p>
 </header>
 <div class="hz">
   <section class="panel">
+    <p>קיבלתם את הקישור ממישהו? כדאי לבקש ממנו לשלוח שוב.</p>
     <ul>
+      <li><a href="/">לדף הבית</a></li>
       <li><a href="/mohel/">עמוד המוהל</a></li>
-      <li><a href="/mohel/madrich/">המדריך להורים (חינם)</a></li>
-      <li><a href="/mohel/hazmana/">הזמנה מעוצבת לברית</a></li>
-      <li><a href="/mohel/moed/">מחשבון מועד הברית</a></li>
-      <li><a href="/kelim/">מיזם הכלים: כלים פשוטים, בחינם, לכל מי שצריך</a></li>
-      <li><a href="https://t.me/HakelimBot?start=404" target="_blank" rel="noopener">🤖 בוט הכלים בטלגרם: כותבים מה מחפשים, והוא מוצא את הכלי</a></li>
+      <li><a href="https://t.me/HakelimBot?start=404" target="_blank" rel="noopener">בוט הכלים בטלגרם: כותבים מה מחפשים, והוא מוצא</a></li>
     </ul>
     <p>לא מצאתם? כתבו לי: <a href="https://wa.me/972584049049"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (ווטסאפ)</a> או <a href="mailto:gilad4049@gmail.com">במייל</a>.</p>
+    <p>מיזם הכלים של גילעד רחמים: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות.</p>
   </section>
 </div>
