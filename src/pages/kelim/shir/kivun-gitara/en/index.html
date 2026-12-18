@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shir_kivun_gitara_en",
+ "title": "Online guitar tuner, free by microphone | Gilad Rachamim's Tools",
+ "description": "Online guitar tuner, free: it listens through your microphone and shows if a string is too low or too high, with reference tones. Guitar, ukulele, bass.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I tune a guitar without a tuner?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap a string here, listen to its correct pitch, and turn the tuning peg on your guitar until the two pitches match.\"}}, {\"@type\": \"Question\", \"name\": \"What are the notes of the guitar strings?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From thickest to thinnest: E, A, D, G, B, E. In solfege: mi, la, re, sol, si, mi.\"}}, {\"@type\": \"Question\", \"name\": \"The needle is on the left. What do I do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The string is too low. Tighten it slowly until the needle reaches the center and turns green.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool work for an electric guitar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Play close to the microphone, or connect to an amplifier at low volume.\"}}, {\"@type\": \"Question\", \"name\": \"Can I tune a ukulele or a bass?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose ukulele or bass at the top and the strings change. The ukulele also has a ukulele tuning page with low G, D6 and baritone.\"}}, {\"@type\": \"Question\", \"name\": \"Is my recording saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The sound is analyzed on your device only and is not sent anywhere.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, no sign-up, no ads and no app to install.\"}},{\"@type\": \"Question\", \"name\": \"What does \\\"in tune\\\" mean on this tuner?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The string is in tune when the needle is in the center, turns green, and the screen shows \\\"In tune\\\". That means the string is within 5 cents of the target note, a very small difference.\"}},{\"@type\": \"Question\", \"name\": \"Which notes does the tuner play for each string?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Guitar: E2, A2, D3, G3, B3, E4. Ukulele: G4, C4, E4, A4. Bass: E1, A1, D2, G2, played one octave higher so they are easy to hear on a phone speaker.\"}},{\"@type\": \"Question\", \"name\": \"Does the tuner support drop D or other tunings?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On this page the guitar has standard tuning only (E A D G B E). The ukulele has more tunings, such as low G, D6 and baritone, on its own tuner page.\"}},{\"@type\": \"Question\", \"name\": \"Why does the needle not move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The sound may be too quiet. Move closer to the microphone, play one string at a time, mute the others and let the string ring. If the room is noisy, tune by ear with the reference tones.\"}},{\"@type\": \"Question\", \"name\": \"Does it work on an iPhone and on Android?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The tuner works in the browser on iPhone, Android and computers. You need to allow the browser to use the microphone.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-kivun-en.js\" defer></script>",
+ "og_title": "Online guitar tuner, free",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "השיר שלי",
+   "/kelim/shir/"
+  ],
+  [
+   "Guitar tuner",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Online guitar tuner</h1>
+  <p class="sub">A guitar tuner in your browser: play a string and the needle shows whether to tighten or loosen it. You can also tune by ear, using a reference tone.</p>
+</header>
+
+<div class="tool" id="gt">
+<div class="ns-chips" id="gt-set" role="group" aria-label="Instrument">
+    <button type="button" data-s="gitara" aria-pressed="true">🎸 Guitar</button>
+    <button type="button" data-s="ukulele" aria-pressed="false">Ukulele</button>
+    <button type="button" data-s="bass" aria-pressed="false">Bass</button>
+  </div>
+  <div id="gt-note" class="ns-big" aria-live="off">–</div>
+  <div class="gt-meter" aria-hidden="true"><div class="gt-needle" id="gt-needle"></div></div>
+  <p class="ns-sub" id="gt-msg" aria-live="polite"></p>
+  <button class="btn btn-gold btn-block" type="button" id="gt-mic">🎤 Tune with the microphone</button>
+  <p class="ns-sub">Or tap a string to hear its correct pitch:</p>
+  <div class="gt-strs" id="gt-strs"></div>
+  <nav class="gr-links" aria-label="More music tools"><a href="/kelim/shir/metronom/en/">🥁 Metronome</a> · <a href="/kelim/shir/kivun-yukalili/en/">Ukulele tuning</a> · <a href="/kelim/shir/">Song maker (Hebrew)</a> · <a href="/kelim/shir/karaoke/en/">Karaoke</a> · <a href="/mapa/">Site map (Hebrew)</a></nav>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Online guitar tuner, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Online guitar tuner: how it works</h2>
+  <p>Tap "Tune with the microphone" and allow the browser to use your microphone. Play one string, close to your phone or computer, and the tool detects which string it is and shows a needle: if it is to the left of the center line, the string is too low and needs tightening. If it is on the right, the string is too high and needs loosening. When the needle is in the center and turns green, the string is in tune. The sound is not saved and not sent anywhere; the detection happens on your device.</p>
+  <h3>Standard guitar tuning</h3>
+  <p>In standard tuning, from the thickest string to the thinnest, the notes are E, A, D, G, B, E. The sixth string, the thickest, is a low E, and the first string, the thinnest, is a high E. This tuning suits classical, acoustic and electric guitars.</p>
+  <h3>Tuning by ear</h3>
+  <p>No microphone, or a noisy room? Tap one of the strings in the row below and listen to its correct pitch. Play the same string on your guitar and turn the tuning peg until the two sounds match. When the notes are close you hear a kind of "wobble" that gets slower and slower, and when it disappears, the string is in tune.</p>
+  <h3>Tips for accurate tuning</h3>
+  <p>Always tune upward: if a string is too high, loosen it a little below the note and then tighten it back up. That way it stays in tune longer. Play one string at a time and mute the others. After you finish all six strings, go over them again, because tightening one string slightly changes the others. New strings stretch during the first few days, so they need frequent tuning.</p>
+  <h3>Ukulele and bass too</h3>
+  <p>Choose "Ukulele" at the top and you get its standard tuning: G, C, E, A. For other tunings, such as low G, D6 and baritone, there is a separate <a href="/kelim/shir/kivun-yukalili/en/">ukulele tuner</a> . Choose "Bass" and you get the four strings of a bass guitar: E, A, D, G. Bass notes are very low, so the reference tone plays one octave higher to make it easy to hear even on a phone speaker.</p>
+  <h3>Free, no app, no sign-up</h3>
+  <p>You don't need to download a tuner app or sign up. The tool is free, unlimited and ad-free, and it works on iPhone, Android and computers. After you tune up, you can practice with the<a href="/kelim/shir/metronom/en/">metronome</a>, write a song in<a href="/kelim/shir/">Song maker (Hebrew)</a>, find it a <a href="/kelim/shir/lachan/">melody and chords (Hebrew)</a>, sing along with <a href="/kelim/shir/karaoke/en/">karaoke</a> and print a <a href="/kelim/tochen/shiron/">songbook (Hebrew)</a>.</p>
+  <p>Did you record yourself playing, and the start came out clumsy? <a href="/kelim/shir/chituch/">The song trimmer (Hebrew)</a> keeps only the good part.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="gt-en-1">
+<h2 id="gt-en-1">What the online guitar tuner shows on screen</h2>
+<p>The needle moves along a scale from -50 to +50 cents, where 100 cents is one semitone. Left of the center means the string is flat (too low), right of the center means it is sharp (too high). The needle turns green when the string is within 5 cents of the target, and the screen also shows the name of the string. On the English page the notes are written with their octave number, for example E2 for the thickest string and E4 for the thinnest, so you can see exactly which string the tuner has heard.</p>
+<h3>Which string does it detect?</h3>
+<p>If you tap a string in the row, the tuner compares what it hears to that string, and that string stays selected. If you have not tapped any string, the tuner picks the closest string to the sound you play. A sound that is more than four semitones away from any string is ignored, so play the string you want to tune and not a fretted note.</p>
+<h2 id="gt-en-2">Reference tones for guitar, ukulele and bass</h2>
+<p>These are the pitches the tool plays when you tap a string, based on a standard A of 440 Hz:</p>
+<ul>
+<li>Guitar, standard tuning: E2 (82.41 Hz), A2 (110 Hz), D3 (146.83 Hz), G3 (196 Hz), B3 (246.94 Hz), E4 (329.63 Hz).</li>
+<li>Ukulele, standard tuning: G4 (392 Hz), C4 (261.63 Hz), E4 (329.63 Hz), A4 (440 Hz).</li>
+<li>Bass, four strings: E1 (41.2 Hz), A1 (55 Hz), D2 (73.42 Hz), G2 (98 Hz). These are played one octave higher, because very low notes are hard to hear on a phone speaker.</li>
+</ul>
+<h2 id="gt-en-3">Standard tuning only</h2>
+<p>On this page the guitar has one setting, standard tuning (E A D G B E). It does not have drop D, DADGAD or half-step-down settings. If your guitar is tuned differently, you can still use the needle: it shows how far the string you play is from the nearest standard string. The ukulele has more tunings (low G, D6 and baritone) on its own tuner page.</p>
+<h2 id="gt-en-4">If the needle does not move</h2>
+<p>The tuner ignores sounds that are too quiet, so a weak signal shows nothing. Hold the phone or computer closer to the guitar, play one string at a time, mute the other strings with your fingers, and let the string ring. In a noisy room, switch to tuning by ear with the reference tones. If the browser says it has no microphone access, allow the microphone in the browser settings and try again.</p>
+<h2 id="gt-en-5">Works everywhere, nothing to install</h2>
+<p>The tuner runs in the browser on iPhone, Android and computers, in any country. It needs only a microphone and a modern browser. It is free, unlimited and without ads or sign-up, and it is part of Gilad Rachamim's tools project.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I tune a guitar without a tuner?</summary><p>Tap a string here, listen to its correct pitch, and turn the tuning peg on your guitar until the two pitches match.</p></details>
+  <details><summary>What are the notes of the guitar strings?</summary><p>From thickest to thinnest: E, A, D, G, B, E. In solfege: mi, la, re, sol, si, mi.</p></details>
+  <details><summary>The needle is on the left. What do I do?</summary><p>The string is too low. Tighten it slowly until the needle reaches the center and turns green.</p></details>
+  <details><summary>Does the tool work for an electric guitar?</summary><p>Yes. Play close to the microphone, or connect to an amplifier at low volume.</p></details>
+  <details><summary>Can I tune a ukulele or a bass?</summary><p>Yes. Choose ukulele or bass at the top and the strings change. The ukulele also has a <a href="/kelim/shir/kivun-yukalili/en/">ukulele tuning page</a> with low G, D6 and baritone.</p></details>
+  <details><summary>Is my recording saved?</summary><p>No. The sound is analyzed on your device only and is not sent anywhere.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, no sign-up, no ads and no app to install.</p></details>
+  <details><summary>What does "in tune" mean on this tuner?</summary><p>The string is in tune when the needle is in the center, turns green, and the screen shows "In tune". That means the string is within 5 cents of the target note, a very small difference.</p></details>
+  <details><summary>Which notes does the tuner play for each string?</summary><p>Guitar: E2, A2, D3, G3, B3, E4. Ukulele: G4, C4, E4, A4. Bass: E1, A1, D2, G2, played one octave higher so they are easy to hear on a phone speaker.</p></details>
+  <details><summary>Does the tuner support drop D or other tunings?</summary><p>On this page the guitar has standard tuning only (E A D G B E). The ukulele has more tunings, such as low G, D6 and baritone, on its own tuner page.</p></details>
+  <details><summary>Why does the needle not move?</summary><p>The sound may be too quiet. Move closer to the microphone, play one string at a time, mute the others and let the string ring. If the room is noisy, tune by ear with the reference tones.</p></details>
+  <details><summary>Does it work on an iPhone and on Android?</summary><p>Yes. The tuner works in the browser on iPhone, Android and computers. You need to allow the browser to use the microphone.</p></details>
+</section>
+<!--/seo-txt-->
