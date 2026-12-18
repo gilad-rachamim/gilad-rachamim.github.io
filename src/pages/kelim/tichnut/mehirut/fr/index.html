@@ -1,0 +1,116 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_mehirut_fr",
+ "title": "Tokens par seconde LLM : vitesse d'un modèle sur carte NVIDIA",
+ "description": "Tokens par seconde LLM : choisissez un modèle, une précision et une carte NVIDIA, et voyez la vitesse d'écriture et le premier mot. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-r3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.tn-ltr{direction:ltr;text-align:left}.mh-big{margin-top:1rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.mh-big b{display:block;font-family:var(--serif);font-size:2.8rem;color:var(--cream);line-height:1.1}.mh-big span{color:var(--body);font-size:.95rem}.mh-big small{display:block;margin-top:.35rem;color:var(--muted);font-size:.88rem}.mh-two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}.mh-two div{padding:.7rem;border:1px solid var(--line);border-radius:12px;text-align:center}.mh-two b{display:block;color:var(--cream);font-size:1.25rem}.mh-two span{color:var(--muted);font-size:.85rem}.mh-note{margin-top:.7rem;color:var(--parchment)}.mh-cmp{list-style:none;display:grid;gap:.35rem;margin-top:.5rem}.mh-cmp li{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;color:var(--parchment);font-size:.93rem}.mh-cmp li.me span,.mh-cmp li.me b{color:var(--gold);font-weight:700}.mh-cmp b{font-weight:400}.mh-cmp i{grid-column:1/-1;height:.35rem;border-radius:99px;background:var(--gold-soft)}.mh-cmp li.me i{background:var(--cta,var(--gold))}.tn-h{margin-top:1.3rem;color:var(--cream);font-size:1.15rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien de tokens par seconde faut-il ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une personne lit environ 5 mots par seconde. Le calculateur indique si la vitesse dépasse celle de la lecture ou si elle paraîtra lente.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi plus d'utilisateurs ralentissent-ils chacun ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chaque utilisateur ajoute un KV cache à lire à chaque étape. Au total, la carte produit plus de tokens, mais chaque utilisateur en reçoit moins.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce adapté aussi aux modèles MoE ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Seuls les paramètres actifs pour chaque token sont comptés.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi la précision 4 bits est-elle plus rapide ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que le modèle occupe moins de mémoire et que la carte lit moins de données à chaque token. La vitesse d'écriture dépend surtout de la quantité de données lues.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Cela fonctionne-t-il aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s'ouvre dans le navigateur du téléphone comme dans celui de l'ordinateur, et il n'y a rien à installer.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le délai avant le premier mot est-il long quand la question est longue ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avant d'écrire, le modèle doit lire toute la question et le contexte. Cette étape dépend de la puissance de calcul de la carte : un long document ou une longue conversation retarde donc le premier mot.\"}}, {\"@type\": \"Question\", \"name\": \"Deux cartes écrivent-elles deux fois plus vite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pas exactement. La bande passante s'additionne, mais il y a de la communication entre les cartes. Avec NVLink, on s'approche du double ; avec le seul PCIe, le gain est plus faible.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi ma vitesse est-elle bien plus basse que dans le calculateur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La cause la plus fréquente : une partie du modèle ne tient pas dans la mémoire de la carte et tourne depuis la mémoire de l'ordinateur. Vérifiez avec nvidia-smi la mémoire occupée, et choisissez une précision plus faible ou un modèle plus petit.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/tichnut-mehirut-fr.js\" defer></script>",
+ "og_title": "Tokens par seconde LLM : quelle vitesse sur votre carte ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Tokens par seconde",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tokens par seconde LLM : calculateur de vitesse d'un modèle de langage</h1>
+  <p class="sub">À quelle vitesse un modèle de langage écrira sa réponse sur votre carte, combien de temps avant le premier mot, et ce qui se passe quand beaucoup de personnes posent une question en même temps.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="mh-form" novalidate>
+    <div class="tn-row">
+      <div class="field"><label for="mh-model">Modèle</label><select id="mh-model"></select></div>
+      <div class="field"><label for="mh-p">Précision</label><select id="mh-p"><option value="2">FP16 / BF16</option><option value="1">8 bits (INT8 / FP8)</option><option value="0.56">4 bits (Q4, AWQ, GPTQ)</option></select></div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="mh-gpu">Carte graphique</label><select id="mh-gpu"></select></div>
+      <div class="field"><label for="mh-n">Nombre de cartes</label><input id="mh-n" type="number" min="1" max="16" class="tn-ltr"></div>
+    </div>
+    <div class="tn-r3">
+      <div class="field"><label for="mh-ctx">Longueur de la question et du contexte</label><input id="mh-ctx" type="number" min="1" step="512" class="tn-ltr"></div>
+      <div class="field"><label for="mh-b">Utilisateurs en parallèle</label><input id="mh-b" type="number" min="1" class="tn-ltr"></div>
+      <div class="field"><label for="mh-ans">Longueur de la réponse</label><input id="mh-ans" type="number" min="1" step="50" class="tn-ltr"></div>
+    </div>
+    <p class="note">Tous les champs sont en tokens. Un token vaut environ ¾ de mot en anglais, et environ la moitié d'un mot en hébreu.</p>
+  </form>
+  <div class="mh-big"><b id="mh-tps">—</b><span id="mh-tps-l">Tokens par seconde</span><small id="mh-all"></small></div>
+  <div class="mh-two">
+    <div><b id="mh-ttft">—</b><span>Jusqu'au premier mot</span></div>
+    <div><b id="mh-total">—</b><span>Pour toute la réponse</span></div>
+  </div>
+  <p class="mh-note" id="mh-note"></p>
+  <h2 class="tn-h">Le même modèle sur d'autres cartes</h2>
+  <ul class="mh-cmp" id="mh-cmp"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="mh-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer le résultat</a>
+    <button class="btn btn-line btn-sm" type="button" id="mh-reset">Revenir à l'exemple</button>
+  </div>
+  <p class="disclaimer">Le calcul : à chaque token, la carte lit en mémoire tous les poids et le KV cache. La vitesse est donc ≈ la bande passante mémoire ÷ la quantité à lire (en supposant que 70 % de la bande passante est utilisée). C'est une estimation : en pratique, tout dépend du logiciel (llama.cpp, vLLM, TensorRT-LLM, Ollama), et les logiciels qui utilisent le speculative decoding peuvent être plus rapides.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Combien de tokens par seconde un modèle d’IA écrira-t-il sur une carte NVIDIA ? Calculateur et comparaison de cartes. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">À quelle vitesse un modèle de langage répondra sur votre carte</h2>
+  <p>Choisissez un modèle, une précision, une carte NVIDIA et le nombre de cartes. Ajoutez la longueur de la question, la longueur de la réponse et le nombre d'utilisateurs en parallèle. Le calculateur affiche combien de tokens par seconde le modèle écrira, le délai avant le premier mot et la durée de toute la réponse.</p>
+  <h3>Pourquoi la bande passante est déterminante</h3>
+  <p>À chaque token, la carte lit en mémoire tous les poids et le KV cache. La vitesse d'écriture dépend donc surtout de la bande passante mémoire, et la lecture de la question dépend de la puissance de calcul. En bas de page, vous trouvez une comparaison du même modèle sur toutes les cartes.</p>
+  <p>C'est une estimation : en pratique, tout dépend du logiciel (llama.cpp, vLLM, Ollama, etc.). Un token vaut environ ¾ de mot en anglais, et environ la moitié d'un mot en hébreu. Pour aller plus loin : <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a> et<a class="gold" href="/kelim/tichnut/gpu/fr/">comparatif carte graphique NVIDIA</a>.</p>
+  <h3>Les deux étapes de chaque réponse</h3>
+  <p>D'abord, le modèle lit toute la question et le contexte. Cela dépend surtout de la puissance de calcul et détermine le délai avant le premier mot. Ensuite, il écrit token après token, et cela dépend surtout de la bande passante de la mémoire.</p>
+  <h3>Combien de personnes posent une question en même temps</h3>
+  <p>Quand plusieurs personnes posent une question en même temps, la carte lit les poids une seule fois et sert tout le monde : le total augmente. Mais chaque utilisateur reçoit sa réponse un peu moins vite, et chacun a besoin de mémoire pour son propre contexte.</p>
+  <h3>Ce que vous obtenez</h3>
+  <p>Un nombre de tokens par seconde, le délai avant le premier mot et le temps pour toute la réponse. En bas de page, une comparaison du même modèle sur toutes les cartes : vous voyez tout de suite à quelle vitesse ce sera sur une autre carte, avant d'acheter ou de louer.</p>
+  <h3>Pourquoi c'est gratuit</h3>
+  <p>Les outils de Gilad Rachamim sont créés comme un acte de bienveillance (hessed) : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Si vous voulez aider, envoyez cette page à un ami à qui elle peut servir. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/en/">demander un nouvel outil (en hébreu) (en anglais)</a>.</p>
+  <h3>Repère rapide</h3>
+  <p>Au-dessus de 20 tokens par seconde, on a l'impression de lire à un rythme normal.</p>
+<h3>Exemple avec un calcul simple</h3>
+  <p>Un modèle de 8 milliards de paramètres en 4 bits occupe environ 4,5 Go. La carte RTX 4090 a une bande passante d'environ 1 000 Go par seconde. Si la carte doit lire 4,5 Go à chaque token, le plafond est d'environ 220 tokens par seconde. En pratique, on atteint environ 70 % de ce chiffre, soit environ 150 tokens par seconde pour un seul utilisateur. Le même modèle en FP16 occupe environ 16 Go : il écrira donc environ 3,5 fois plus lentement.</p>
+  <h3>Ce qui ralentit le modèle sans qu'on s'en aperçoive</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><strong>Le modèle ne tient pas entièrement dans la carte.</strong> Quand une partie des couches se trouve dans la mémoire de l'ordinateur (offload), la vitesse chute fortement, car la mémoire ordinaire est plusieurs fois plus lente que celle de la carte.</li>
+    <li><strong>Un contexte très long.</strong> Plus la conversation s'allonge, plus le KV cache grandit, et plus la carte lit de données à chaque token.</li>
+    <li><strong>Plusieurs cartes sans connexion rapide.</strong> Répartir un modèle sur deux cartes ajoute de la communication entre elles. Sans NVLink, avec le seul PCIe, le gain est plus faible que ce que promet le calcul.</li>
+    <li><strong>La première mesure.</strong> La première fois, le modèle est chargé du disque vers la mémoire. On ne mesure la vitesse qu'à partir de la deuxième question.</li>
+  </ul>
+  <h3>Comment mesurer par vous-même</h3>
+  <p>Dans Ollama, lancez <code>ollama run llama3.1 --verbose</code>, et à la fin de chaque réponse apparaît la ligne <code>eval rate</code> avec le nombre de tokens par seconde. Dans llama.cpp, il y a l'outil <code>llama-bench</code>, qui mesure séparément la lecture de la question (pp) et l'écriture (tg). Comparez le chiffre obtenu au résultat d'ici. S'il est bien plus bas, c'est en général qu'une partie du modèle ne tient pas dans la carte.</p>
+  <h3>L'hébreu coûte plus de tokens</h3>
+  <p>La plupart des modèles découpent l'hébreu en morceaux plus petits que l'anglais. Une même réponse en hébreu demande donc plus de tokens et paraît plus lente, même quand la vitesse en tokens est identique. Pour comparer la vitesse entre langues, comparez en tokens et non en mots.</p>
+  <p>Le calculateur est gratuit, sans inscription et sans publicité, et le calcul s'exécute dans votre navigateur. Pour vérifier d'abord que le modèle tient dans la carte, il y a le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>, et pour les commandes qui installent et lancent le modèle, il y a le <a class="gold" href="/kelim/tichnut/pkudot/">générateur de commandes GPU (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Comment ce calculateur estime la vitesse</h2>
+<h3>Modèles et précisions proposés</h3>
+<p>Le calculateur propose huit modèles : Llama 3.2 3B, Mistral 7B, Llama 3.1 8B, Gemma 2 9B, Qwen2.5 14B, Qwen2.5 32B, Mixtral 8x7B et Llama 3.3 70B. Il propose trois précisions : FP16 / BF16, 8 bits (INT8 / FP8) et 4 bits (Q4, AWQ, GPTQ). Pour Mixtral, un modèle MoE, seuls les 12,9 milliards de paramètres actifs pour chaque token sont lus à chaque étape, alors que la mémoire doit contenir les 46,7 milliards.</p>
+<h3>Hypothèses du calcul</h3>
+<p>La vitesse d'écriture suppose que 70 % de la bande passante de la mémoire est utilisée. Avec plusieurs cartes, la bande passante s'additionne, avec un facteur de 0,85 pour tenir compte de la communication entre les cartes. La mémoire nécessaire est la somme des poids et du KV cache, avec une marge de 10 % et environ 0,8 Go en plus. Le délai avant le premier mot est calculé à partir de la puissance de calcul BF16 de la carte, à 50 % d'efficacité ; pour une carte sans cette valeur, un tiret s'affiche. Les cartes de génération Pascal (GTX 10) ne sont pas proposées.</p>
+<h3>Les valeurs de l'exemple</h3>
+<p>À l'ouverture, le calculateur affiche l'exemple suivant : Llama 3.1 8B en 4 bits sur une carte RTX 4090, avec un contexte de 4 096 tokens, un seul utilisateur et une réponse de 500 tokens. Le bouton « Revenir à l'exemple » restaure ces valeurs.</p>
+<h3>Quand le modèle ne tient pas dans la carte</h3>
+<p>Si la mémoire de la carte (multipliée par le nombre de cartes) ne suffit pas, le calculateur affiche un avertissement avec la mémoire nécessaire et celle dont vous disposez, au lieu d'une vitesse. La comparaison du bas n'affiche alors que les cartes où le modèle tient. Pour vérifier la mémoire, utilisez le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>. Pour choisir une carte, voyez le <a class="gold" href="/kelim/tichnut/gpu/fr/">comparatif carte graphique NVIDIA</a>, et pour le temps d'entraînement, <a class="gold" href="/kelim/tichnut/imun/">temps et coût d'entraînement (en hébreu)</a>.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Combien de tokens par seconde faut-il ?</summary><p>Une personne lit environ 5 mots par seconde. Le calculateur indique si la vitesse dépasse celle de la lecture ou si elle paraîtra lente.</p></details>
+  <details><summary>Pourquoi plus d'utilisateurs ralentissent-ils chacun ?</summary><p>Chaque utilisateur ajoute un KV cache à lire à chaque étape. Au total, la carte produit plus de tokens, mais chaque utilisateur en reçoit moins.</p></details>
+  <details><summary>Est-ce adapté aussi aux modèles MoE ?</summary><p>Oui. Seuls les paramètres actifs pour chaque token sont comptés.</p></details>
+  <details><summary>Pourquoi la précision 4 bits est-elle plus rapide ?</summary><p>Parce que le modèle occupe moins de mémoire et que la carte lit moins de données à chaque token. La vitesse d'écriture dépend surtout de la quantité de données lues.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Cela fonctionne-t-il aussi sur téléphone ?</summary><p>Oui. La page s'ouvre dans le navigateur du téléphone comme dans celui de l'ordinateur, et il n'y a rien à installer.</p></details>
+  <details><summary>Pourquoi le délai avant le premier mot est-il long quand la question est longue ?</summary><p>Avant d'écrire, le modèle doit lire toute la question et le contexte. Cette étape dépend de la puissance de calcul de la carte : un long document ou une longue conversation retarde donc le premier mot.</p></details>
+  <details><summary>Deux cartes écrivent-elles deux fois plus vite ?</summary><p>Pas exactement. La bande passante s'additionne, mais il y a de la communication entre les cartes. Avec NVLink, on s'approche du double ; avec le seul PCIe, le gain est plus faible.</p></details>
+  <details><summary>Pourquoi ma vitesse est-elle bien plus basse que dans le calculateur ?</summary><p>La cause la plus fréquente : une partie du modèle ne tient pas dans la mémoire de la carte et tourne depuis la mémoire de l'ordinateur. Vérifiez avec nvidia-smi la mémoire occupée, et choisissez une précision plus faible ou un modèle plus petit.</p></details>
+</section>
+<!--/seo-txt-->

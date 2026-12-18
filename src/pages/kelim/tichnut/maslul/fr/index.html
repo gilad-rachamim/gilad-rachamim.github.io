@@ -1,0 +1,176 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_maslul_fr",
+ "title": "Apprendre CUDA : par où commencer ? Parcours GPU gratuit",
+ "description": "Apprendre CUDA en deux parcours : exécuter de l'IA sur une carte NVIDIA, ou programmation parallèle, mémoire, occupancy et débogage. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ms-tabs{display:flex;gap:.4rem;margin-bottom:1rem}.ms-tabs button{flex:1;padding:.7rem .5rem;border:1px solid var(--line);border-radius:14px;background:none;color:var(--body);font:inherit;cursor:pointer;line-height:1.35}.ms-tabs button b{display:block;font-size:1.05rem;color:var(--parchment)}.ms-tabs button small{color:var(--muted);font-size:.82rem}.ms-tabs button[aria-pressed=true]{border-color:var(--gold);background:rgba(216,179,95,.1)}.ms-tabs button[aria-pressed=true] b{color:var(--cream)}.ms-prog{display:flex;align-items:center;gap:.6rem;margin:.2rem 0 1rem;color:var(--muted);font-size:.9rem}.ms-prog div{flex:1;height:.5rem;border-radius:99px;background:var(--line);overflow:hidden}.ms-prog i{display:block;height:100%;width:0;background:var(--cta,var(--gold));transition:width .3s}.ms-intro{color:var(--parchment);line-height:1.7;margin-bottom:.8rem}.ms-step{position:relative;padding:1rem 1rem 1rem 1rem;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;counter-increment:st}.ms-step.done{border-color:var(--gold-soft);background:rgba(216,179,95,.05)}.ms-step h3{color:var(--cream);font-size:1.15rem;margin-bottom:.35rem;padding-left:5.5rem}.ms-step h3::before{content:counter(st) '. ';color:var(--gold)}.ms-step p,.ms-step li{color:var(--parchment);line-height:1.7}.ms-step ul{padding-right:1.2rem;margin:.3rem 0}.ms-con{margin:.6rem 0;padding:.55rem .75rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.07);border-radius:6px}.ms-con b{color:var(--gold)}.ms-ex{margin-top:.6rem}.ms-ex>b{color:var(--cream)}.ms-ex pre{margin-top:.35rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;line-height:1.5;padding:.7rem;border-radius:10px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre;overflow-x:auto}.ms-ex button{margin-top:.35rem}.ms-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}.ms-done{position:absolute;top:.9rem;left:.9rem;display:flex;align-items:center;gap:.3rem;color:var(--muted);font-size:.88rem;cursor:pointer}.ms-done input{accent-color:var(--gold);width:1.1rem;height:1.1rem}.ms-track{counter-reset:st}.ms-ans{margin-top:.4rem;color:var(--body)}.ms-ans summary{cursor:pointer;color:var(--gold)}@media print{.topbar,.site-foot,.crumbs,.no-print,.ms-tabs,.ms-done{display:none!important}.ms-track{display:block!important}body{background:#fff}.ms-step,.ms-step p,.ms-step li,.ms-step h3{color:#000;border-color:#999}.ms-ex pre{background:#f3f3f3;color:#000}}.tn-shut{margin:1.2rem 0 .6rem;padding:.75rem .9rem;border-inline-start:3px solid var(--gold-soft);border-radius:10px;background:rgba(216,179,95,.05);color:var(--parchment);font-size:.92rem;line-height:1.65}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Par où commencer pour apprendre CUDA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Par le modèle de programmation : grid, block et thread, puis la hiérarchie de la mémoire. Dans le parcours pour étudiants, les étapes suivent cet ordre.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il une carte NVIDIA pour commencer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour le parcours pratique, oui. Vous pouvez commencer par les étapes explicatives, puis passer à l'exécution plus tard.\"}}, {\"@type\": \"Question\", \"name\": \"Le parcours convient-il à quelqu'un qui ne programme pas ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le premier parcours convient aux débutants qui veulent exécuter un modèle. Le second demande des bases en programmation.\"}}, {\"@type\": \"Question\", \"name\": \"Les explications sont-elles en français ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, toutes les explications sont en français. Les termes techniques restent en anglais, comme dans le travail quotidien.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il une carte NVIDIA pour apprendre CUDA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour exécuter du code CUDA, oui. Les notions peuvent s'apprendre sans carte, et le code peut s'exécuter dans le cloud, par exemple sur Google Colab.\"}},{\"@type\": \"Question\", \"name\": \"Combien de temps faut-il prévoir ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Environ deux à trois heures par semaine, pendant quelques mois.\"}},{\"@type\": \"Question\", \"name\": \"Est-ce que cela coûte quelque chose ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le site est un projet de bienfaisance, sans but lucratif, sans publicité, sans collecte de données et sans inscription.\"}},{\"@type\": \"Question\", \"name\": \"Mes étapes terminées sont-elles enregistrées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur votre appareil, ce qui permet de reprendre le lendemain.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/tichnut-maslul-fr.js\" defer></script>",
+ "og_title": "Apprendre CUDA : par où commencer avec le GPU ?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Par où commencer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Apprendre CUDA : parcours GPU, par où commencer ?</h1>
+  <p class="sub">Deux parcours courts : l'un pour ceux qui veulent exécuter des modèles d'IA sur une carte NVIDIA, l'autre pour les étudiants en informatique qui apprennent la programmation parallèle et l'architecture. À chaque étape : une notion, un petit exercice et l'outil qui aide.</p>
+</header>
+<div class="tool">
+  <div class="ms-tabs" role="group" aria-label="Choix du parcours">
+    <button type="button" data-t="ai" aria-pressed="true"><b>🤖 Débuter avec l'IA</b><small>Exécuter et entraîner des modèles</small></button>
+    <button type="button" data-t="eng" aria-pressed="false"><b>🎓 Ingénierie informatique</b><small>CUDA, mémoire et performances</small></button>
+  </div>
+
+  <section class="ms-track" id="ms-ai">
+    <div class="ms-prog"><div><i id="ms-bar-ai"></i></div><span id="ms-cnt-ai"></span></div>
+    <p class="ms-intro">Aucune connaissance préalable du GPU n'est nécessaire. Il faut un ordinateur avec une carte NVIDIA (ou un compte cloud) et des bases de Python.</p>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai1"> Terminé</label>
+      <h3>Découvrir votre carte</h3>
+      <p>Avant tout : quelle carte vous avez, combien de mémoire, et quel pilote.</p>
+      <p class="ms-con"><b>VRAM</b> – la mémoire de la carte elle-même. Elle détermine quel modèle peut y tenir. <b>Compute Capability</b> – la génération de la carte (par exemple 8.9 = RTX 40).</p>
+      <div class="ms-ex"><b>Exercice :</b> Lancez la commande, puis notez le nom de la carte, le nombre de Go et la « CUDA Version ».<pre>nvidia-smi</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copier</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/">Générateur de commandes (en hébreu) →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/fr/">Comparatif des cartes →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai2"> Terminé</label>
+      <h3>Installer PyTorch pour qu'il voie la carte</h3>
+      <p>L'erreur la plus courante : installer PyTorch sans CUDA. Tout tourne alors lentement sur le processeur, sans qu'on s'en rende compte.</p>
+      <p class="ms-con"><b>CUDA</b> – le langage et les bibliothèques de NVIDIA qui permettent aux programmes d'exécuter des calculs sur la carte.</p>
+      <div class="ms-ex"><b>Exercice :</b> Vous devez voir <code>True</code> et le nom de la carte.<pre>python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copier</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/">La bonne commande d'installation (en hébreu) →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/">Une erreur s'affiche ? (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai3"> Terminé</label>
+      <h3>Lancer un premier modèle de langage</h3>
+      <p>Le plus simple est Ollama : une seule commande, et le modèle tourne chez vous, sans internet et sans payer.</p>
+      <p class="ms-con"><b>Quantification</b> – stocker chaque nombre du modèle avec moins de bits (8 ou 4 au lieu de 16). Le modèle est 2 à 4 fois plus petit et tient sur une carte plus petite.</p>
+      <div class="ms-ex"><b>Exercice :</b> Vérifiez dans le calculateur combien de VRAM il faut, puis obtenez les réglages exacts pour votre carte.</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/vram/fr/">Calculateur de VRAM (en hébreu) →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/hagdarot/">Réglages pour l'exécution (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai4"> Terminé</label>
+      <h3>Comprendre pourquoi c'est rapide (ou lent)</h3>
+      <p>Pour écrire chaque mot, la carte lit tout le modèle en mémoire. C'est pourquoi la vitesse de la mémoire compte plus que la puissance de calcul.</p>
+      <p class="ms-con"><b>Token</b> – un morceau de mot (environ ¾ de mot en anglais). <b>Bande passante</b> – combien de Go la carte lit par seconde.</p>
+      <div class="ms-ex"><b>Exercice :</b> Comparez dans le calculateur le même modèle en FP16 et en 4 bits. Combien de fois plus rapide, et pourquoi ?</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/fr/">Combien de tokens par seconde →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai5"> Terminé</label>
+      <h3>Entraîner votre propre petit modèle (LoRA)</h3>
+      <p>On n'entraîne pas un modèle à partir de zéro. On prend un modèle existant et on lui apprend une petite chose – un style, un sujet, un format – avec LoRA.</p>
+      <p class="ms-con"><b>LoRA</b> – au lieu de modifier tout le modèle, on lui ajoute de petits « adaptateurs » et on n'entraîne qu'eux. Cela économise beaucoup de mémoire et de temps.</p>
+      <div class="ms-ex"><b>Exercice :</b> Calculez combien de temps il faudrait pour entraîner un modèle 3B sur 2 000 exemples avec votre carte.</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/imun/">Temps et coût d'entraînement (en hébreu) →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/json/fr/">Mettre en ordre le fichier de données (JSON) →</a></div>
+    </div>
+  </section>
+
+  <section class="ms-track" id="ms-eng" hidden>
+    <div class="ms-prog"><div><i id="ms-bar-eng"></i></div><span id="ms-cnt-eng"></span></div>
+    <p class="ms-intro">Ce parcours convient aux cours de programmation parallèle, d'architecture des ordinateurs et de systèmes informatiques. Il faut des bases de C, une carte NVIDIA et le CUDA Toolkit (ou Google Colab avec GPU).</p>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en1"> Terminé</label>
+      <h3>Le modèle de programmation : grid, block, thread</h3>
+      <p>Un kernel est une fonction qui s'exécute des milliers de fois en parallèle. Chaque exécution est un thread ; les threads sont regroupés en blocs, et les blocs en grid.</p>
+      <p class="ms-con"><b>warp</b> – un groupe de 32 threads qui exécutent la même instruction au même moment (SIMT). Si un if les sépare, ils s'attendent les uns les autres (divergence).</p>
+      <div class="ms-ex"><b>Exercice :</b> Addition de vecteurs. Notez le test <code>i &lt; n</code> – sans lui, on accède à de la mémoire hors du tableau.<pre>__global__ void add(const float* a, const float* b, float* c, int n) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i &lt; n) c[i] = a[i] + b[i];
+}
+// launch: add&lt;&lt;&lt;(n + 255) / 256, 256&gt;&gt;&gt;(a, b, c, n);</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copier</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/">Compiler avec nvcc (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en2"> Terminé</label>
+      <h3>La hiérarchie de la mémoire</h3>
+      <p>Registres (les plus rapides, privés à chaque thread) → shared memory (partagée par le bloc, sur la puce) → global memory (la VRAM, grande et relativement lente).</p>
+      <p class="ms-con"><b>coalescing</b> – quand les 32 threads d'un warp lisent des adresses consécutives, la carte les regroupe en une seule lecture. Une lecture « dispersée » peut être plusieurs fois plus lente.</p>
+      <div class="ms-ex"><b>Question à méditer :</b> Dans une multiplication de matrices, pourquoi charge-t-on une « tuile » (tile) dans la shared memory avant le calcul ?
+        <details class="ms-ans"><summary>Réponse</summary>Parce que chaque valeur est lue plusieurs fois par des threads différents. On la charge une seule fois depuis la global memory, lente, vers la mémoire partagée, rapide, et tout le monde lit à partir de là. Cela divise le nombre d'accès à la mémoire globale par la taille de la tuile.</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/fr/">Bande passante de chaque carte →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en3"> Terminé</label>
+      <h3>Occupancy et masquage de la latence</h3>
+      <p>Un accès mémoire prend des centaines de cycles d'horloge. Pendant qu'un warp attend, le SM passe à un autre warp. Plus il y a de warps actifs, plus il est facile de masquer l'attente.</p>
+      <p class="ms-con"><b>occupancy</b> – le nombre de warps actifs sur un SM par rapport au maximum. Limité par les registres, la shared memory et la taille du bloc.</p>
+      <div class="ms-ex"><b>Exercice :</b> Dans le calculateur, réglez CC 8.9, un bloc de 256, 64 registres et 0 shared memory. Quel est le facteur limitant ? Que se passe-t-il avec 32 registres ?
+        <details class="ms-ans"><summary>Réponse</summary>Avec 64 registres : les registres limitent à 4 blocs = 32 warps sur 48 (67 %). Avec 32 registres : 6 blocs = 48 warps (100 %).</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/occupancy/">Calculateur d'Occupancy (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en4"> Terminé</label>
+      <h3>Déboguer sur la carte</h3>
+      <p>Une erreur dans un kernel n'apparaît pas toujours à l'endroit où elle s'est produite : les appels à la carte sont asynchrones. On vérifie donc les erreurs après chaque appel, et on lance un outil qui contrôle chaque accès mémoire.</p>
+      <p class="ms-con"><b>Asynchrone</b> – le processeur envoie du travail à la carte et continue sans attendre. L'erreur n'apparaît qu'à la synchronisation suivante.</p>
+      <div class="ms-ex"><b>Exercice :</b> Supprimez <code>if (i &lt; n)</code> du premier exercice, lancez avec un n qui n'est pas divisible par 256, puis :<pre>compute-sanitizer ./add</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copier</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/">Explication des erreurs CUDA (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en5"> Terminé</label>
+      <h3>Roofline : limité par la mémoire ou par le calcul ?</h3>
+      <p>Chaque kernel a une <b>intensité arithmétique</b> – le nombre d'opérations de calcul par octet lu. Si elle est faible, le kernel est limité par la bande passante, et il est inutile d'améliorer le calcul.</p>
+      <p class="ms-con"><b>Roofline</b> – un graphique qui montre le plafond de la carte : vitesse maximale = min(puissance de calcul, bande passante × intensité arithmétique).</p>
+      <div class="ms-ex"><b>Exercice :</b> Quelle est l'intensité arithmétique de l'addition de vecteurs (float) ?
+        <details class="ms-ans"><summary>Réponse</summary>Une opération (l'addition) pour 12 octets (on lit 2 × 4 et on écrit 4) ≈ 0,08 FLOP/octet. C'est très loin du point où la carte est limitée par le calcul : c'est donc un kernel limité par la mémoire. Le même principe explique pourquoi les modèles de langage écrivent au rythme de la bande passante.</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/fr/">Démo : vitesse d'un modèle de langage →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/">ncu et nsys pour mesurer (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en6"> Terminé</label>
+      <h3>Les générations : de Volta à Blackwell</h3>
+      <p>Chaque génération a ajouté quelque chose : Volta – premiers Tensor Cores ; Ampere – BF16 et TF32 ; Ada et Hopper – FP8 ; Hopper – Thread Block Clusters et TMA ; Blackwell – FP4.</p>
+      <p class="ms-con"><b>Tensor Core</b> – une unité qui effectue de petites multiplications de matrices en une seule instruction. C'est de là que vient l'essentiel de la puissance des cartes pour l'IA.</p>
+      <div class="ms-ex"><b>Exercice :</b> Comparez dans l'outil V100, A100 et H100 : de combien la bande passante a-t-elle augmenté, et de combien la mémoire ?</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/fr/">Comparatif des cartes →</a></div>
+    </div>
+  </section>
+
+  <p class="tn-shut">💛 Cet outil est gratuit et sans publicité. Je le construis seul et je le finance de ma poche, avec plaisir. S'il vous aide, vous pouvez <a class="gold" href="/kelim/tichnut/#shutafim">devenir partenaires du projet</a> : sponsoring, un exercice que vous écririez, ou un petit soutien.</p>
+  <div class="share-row no-print">
+    <button class="btn btn-line btn-sm" type="button" id="ms-print">Imprimer les deux parcours</button>
+    <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Parcours d'apprentissage GPU et CUDA – pour débutants et étudiants en informatique, avec exercices et outils. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un camarade d'études</a>
+  </div>
+  <p class="disclaimer">Les cases « Terminé » ne sont enregistrées que sur votre appareil. Le parcours est une introduction : il ne remplace ni un cours ni le CUDA Programming Guide de NVIDIA.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Apprendre CUDA et le GPU, étape par étape</h2>
+  <p>Deux parcours. Le premier s'adresse aux débutants qui veulent exécuter des modèles d'IA sur une carte NVIDIA : découvrir la carte, installer un PyTorch qui la voit, lancer un premier modèle de langage, comprendre pourquoi c'est rapide ou lent, et entraîner un petit modèle avec LoRA.</p>
+  <h3>Pour les étudiants en ingénierie informatique</h3>
+  <p>Le second parcours est la programmation parallèle en CUDA : modèle grid, block et thread, hiérarchie de la mémoire, occupancy et masquage de la latence, et plus encore. À côté de beaucoup d'étapes, un lien vers un outil du site aide à s'entraîner.</p>
+  <p>Gratuit et sans inscription. Outils du parcours : <a class="gold" href="/kelim/tichnut/pkudot/">Générateur de commandes GPU (en hébreu)</a>, <a class="gold" href="/kelim/tichnut/occupancy/">Calculateur d'Occupancy (en hébreu)</a>  et <a class="gold" href="/kelim/tichnut/vram/fr/">Calculateur de VRAM (en hébreu)</a>.</p>
+  <p><p>Pour l'architecture des ordinateurs : <a class="gold" href="/kelim/tichnut/bits/fr/">Convertisseur de bases et de bits</a>.</p></p>
+  <h3>Comment utiliser le parcours</h3>
+  <p>Choisissez un parcours : « Débuter avec l'IA » ou « Ingénierie informatique ». Chaque étape est une petite tâche, avec « Terminé » à côté. Les étapes terminées sont enregistrées sur votre appareil, vous pouvez donc reprendre demain. Pour certaines étapes, il y a une commande à copier ou une question avec sa réponse ; pour d'autres, un lien vers un outil qui permet de s'exercer exactement sur ce qu'on apprend.</p>
+  <h3>À qui cela s'adresse</h3>
+  <p>Aux étudiants en architecture des ordinateurs et en programmation parallèle, aux développeurs qui veulent débuter avec l'IA sur une carte à la maison, et à ceux qui ont acheté une carte NVIDIA sans savoir par où commencer. Aucune connaissance préalable de CUDA n'est nécessaire, et pour le parcours IA, pas besoin non plus de programmation avancée.</p>
+  <h3>Ce qu'on apprend dans chaque parcours</h3>
+  <p>Parcours IA : découvrir la carte, installer PyTorch, exécuter un modèle de langage, comprendre la vitesse et la mémoire, et entraîner avec LoRA. Parcours ingénierie informatique : grid, block et thread, hiérarchie de la mémoire, occupancy, et mesure avec ncu et nsys.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. Le site est un projet de bienfaisance, sans but lucratif, sans publicité, sans collecte de données et sans inscription. Si l'outil vous a aidé, envoyez-le à un ami. Et s'il vous manque quelque chose, <a class="gold" href="/kelim/bakasha/en/">dites-nous quel outil construire (en hébreu) (en anglais)</a>.</p>
+  <h3>Combien de temps cela prend-il ?</h3>
+  <p>Environ deux à trois heures par semaine, pendant quelques mois.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Par où commencer pour apprendre CUDA ?</summary><p>Par le modèle de programmation : grid, block et thread, puis la hiérarchie de la mémoire. Dans le parcours pour étudiants, les étapes suivent cet ordre.</p></details>
+  <details><summary>Faut-il une carte NVIDIA pour commencer ?</summary><p>Pour le parcours pratique, oui. Vous pouvez commencer par les étapes explicatives, puis passer à l'exécution plus tard.</p></details>
+  <details><summary>Le parcours convient-il à quelqu'un qui ne programme pas ?</summary><p>Le premier parcours convient aux débutants qui veulent exécuter un modèle. Le second demande des bases en programmation.</p></details>
+  <details><summary>Les explications sont-elles en français ?</summary><p>Oui, toutes les explications sont en français. Les termes techniques restent en anglais, comme dans le travail quotidien.</p></details>
+  <details><summary>Faut-il une carte NVIDIA pour apprendre CUDA ?</summary><p>Pour exécuter du code CUDA, oui. Les notions peuvent s'apprendre sans carte, et le code peut s'exécuter dans le cloud, par exemple sur Google Colab.</p></details>
+  <details><summary>Combien de temps faut-il prévoir ?</summary><p>Environ deux à trois heures par semaine, pendant quelques mois.</p></details>
+  <details><summary>Est-ce que cela coûte quelque chose ?</summary><p>Non. Le site est un projet de bienfaisance, sans but lucratif, sans publicité, sans collecte de données et sans inscription.</p></details>
+  <details><summary>Mes étapes terminées sont-elles enregistrées ?</summary><p>Oui, sur votre appareil, ce qui permet de reprendre le lendemain.</p></details>
+</section>
+<!--/seo-txt-->

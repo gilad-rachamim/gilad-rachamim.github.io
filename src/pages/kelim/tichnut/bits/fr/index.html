@@ -1,0 +1,70 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_bits_fr",
+ "title": "Convertisseur binaire décimal hexadécimal, complément à 2, float",
+ "description": "Convertisseur binaire décimal hexadécimal en ligne : octal, complément à 2 de 8 à 64 bits avec alerte de dépassement, float IEEE-754. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}.tn-ltr{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace}.bt-bits{display:flex;flex-wrap:wrap;gap:2px;margin-top:.9rem;justify-content:center}.bt-bits i{font-style:normal;width:1.35rem;height:1.8rem;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:.9rem}.bt-bits i.on{background:rgba(216,179,95,.18);color:var(--cream);border-color:var(--gold-soft)}.bt-bits i.sg{border-color:#f0a39b}.bt-bits i:nth-child(8n){margin-left:.35rem}.bt-bits.fl i:nth-child(8n){margin-left:0}.bt-bits.fl i.s{background:rgba(240,163,155,.25);color:#f8d4cf}.bt-bits.fl i.e{background:rgba(120,180,240,.18);color:#cfe3fa}.bt-bits.fl i.m{background:rgba(160,210,150,.14);color:#d6efd1}.bt-leg{text-align:center;margin-top:.4rem;font-size:.85rem}.bt-leg span{padding:.1rem .45rem;border-radius:4px;margin:0 .2rem}.bt-leg .s{background:rgba(240,163,155,.25)}.bt-leg .e{background:rgba(120,180,240,.18)}.bt-leg .m{background:rgba(160,210,150,.14)}.bt-row{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.5rem .1rem;border-bottom:1px solid var(--line);color:var(--body)}.bt-row code{color:var(--cream);word-break:break-all}.bt-warn{margin-top:.6rem;padding:.55rem .75rem;border-radius:10px;background:rgba(240,163,155,.1);color:#f0c2bb}.note.bad{color:#f0a39b}.tn-h{margin-top:1.6rem;color:var(--cream);font-size:1.2rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment convertir un nombre décimal en binaire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez le nombre et choisissez « Décimal ». Sa représentation en binaire, en hexadécimal et en octal s'affiche aussitôt.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que le complément à 2 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est la façon dont les ordinateurs stockent les nombres négatifs. Le bit de gauche indique le signe. L'outil le montre pour chaque largeur, de 8 à 64 bits.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce qu'un dépassement (overflow) ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est quand le nombre est trop grand pour la largeur choisie, par exemple 200 dans un char signé de 8 bits. L'outil vous avertit et montre ce qui sera réellement stocké.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil affiche-t-il aussi le double ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L'affichage est celui d'un float sur 32 bits. Le double fonctionne de la même façon, avec 11 bits d'exposant et 52 bits de fraction.\"}}, {\"@type\": \"Question\", \"name\": \"Comment convertir du binaire en décimal ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On additionne les puissances de 2 aux positions où il y a un 1. Par exemple, 1011 vaut 8+2+1, soit 11. Ou bien saisissez-le dans l'outil et le résultat s'affiche aussitôt.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/tichnut-bits-fr.js\" defer></script>",
+ "og_title": "Binaire, hexa, complément à 2 et float : voyez chaque bit",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Bases et bits",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Convertisseur binaire décimal hexadécimal : complément à 2 et IEEE-754</h1>
+  <p class="sub">Voyez comment un nombre est réellement stocké en mémoire : binaire, hexadécimal, complément à 2, dépassement et float selon IEEE-754. Pour votre cours d'architecture des ordinateurs, et pour ce bug dont on ne comprend pas l'origine.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="bt-form" novalidate>
+    <h2 class="tn-h" style="margin-top:0">Nombre entier</h2>
+    <div class="field"><label for="bt-v">Le nombre</label><input id="bt-v" type="text" class="tn-ltr" spellcheck="false" autocomplete="off"></div>
+    <div class="tn-row">
+      <div class="field"><label for="bt-base">En base</label><select id="bt-base"><option value="10">Décimal</option><option value="2">Binaire</option><option value="16">Hexadécimal</option><option value="8">Octal</option></select></div>
+      <div class="field" style="grid-column:span 2"><label for="bt-w">Largeur</label><select id="bt-w"><option value="8">8 bits (char)</option><option value="16">16 bits (short)</option><option value="32">32 bits (int)</option><option value="64">64 bits (long)</option></select></div>
+    </div>
+    <div id="bt-out" aria-live="polite"></div>
+    <h2 class="tn-h">Nombre décimal (float, IEEE-754)</h2>
+    <div class="field"><label for="bt-f">Le nombre</label><input id="bt-f" type="text" class="tn-ltr" spellcheck="false" autocomplete="off"></div>
+    <div id="bt-fout" aria-live="polite"></div>
+  </form>
+  <p class="disclaimer">Le float est affiché sur 32 bits (simple précision). Le double fonctionne de la même façon, avec 11 bits d'exposant et 52 bits de fraction.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Convertisseur binaire, hexadécimal, complément à 2 et float : voyez chaque bit. Pour les étudiants, gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un camarade de cours</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Convertisseur binaire, hexadécimal, complément à 2 et float</h2>
+  <p>Saisissez un nombre en décimal, binaire, hexadécimal ou octal, et voyez-le dans toutes les bases à la fois. Choisissez une largeur de 8, 16, 32 ou 64 bits pour voir sa représentation en complément à 2, avec un avertissement de dépassement quand le nombre ne tient pas dans la largeur choisie.</p>
+  <h3>float selon IEEE-754</h3>
+  <p>Un nombre décimal se décompose en trois parties sur 32 bits : le bit de signe, l'exposant et la fraction. Cela permet de comprendre pourquoi 0.1 n'est pas stocké exactement, et pourquoi la comparaison de deux float peut échouer.</p>
+  <p>Pour le cours d'architecture des ordinateurs, les devoirs à la maison et ce bug dont on ne comprend pas l'origine. Gratuit, dans le navigateur. Plus pour les étudiants : <a class="gold" href="/kelim/tichnut/sibuchiyut/fr/">Calculateur de complexité Big-O</a>  et <a class="gold" href="/kelim/tichnut/miunim/fr/">tris animés</a>.</p>
+  <h3>Du binaire au décimal</h3>
+  <p>Chaque chiffre binaire vaut une puissance de 2, de droite à gauche : 1, 2, 4, 8, etc. 1011 en binaire, c'est 8+0+2+1, soit 11. En hexadécimal, chaque chiffre correspond à quatre bits, ce qui facilite le passage entre binaire et hexadécimal.</p>
+  <h3>Le complément à 2 en bref</h3>
+  <p>C'est ainsi que les ordinateurs stockent les nombres négatifs : on inverse tous les bits et on ajoute 1. Sur 8 bits, -1 s'écrit 11111111 et la plage va de -128 à 127. Quand un nombre sort de cette plage, il y a dépassement, et l'outil vous en avertit.</p>
+  <h3>IEEE-754 : pourquoi 0.1 n'est pas stocké exactement</h3>
+  <p>En binaire, 0.1 est une fraction infinie, comme un tiers en décimal. Dans un float de 32 bits, seuls 23 bits de fraction sont conservés : on stocke donc un nombre très proche de 0.1, mais pas exactement 0.1. L'outil vous montre les trois parties : signe, exposant et fraction.</p>
+  <h3>Gratuit et sans inscription</h3>
+  <p>Ici, pas d'abonnement, pas de version premium et pas de publicité. L'outil est un projet de bienfaisance (chesed), sans but lucratif, pour tous ceux qui en ont besoin, et il fonctionne dans votre navigateur. La meilleure façon d'aider : envoyer le lien à quelqu'un à qui il peut faire gagner du temps, ou  <a class="gold" href="/kelim/bakasha/en/">nous dire ce qui manque encore (en anglais)</a>.</p>
+  <p><p>et pour le cours de logique : <a class="gold" href="/kelim/tichnut/emet/fr/">Table de vérité en ligne</a>.</p></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment convertir un nombre décimal en binaire ?</summary><p>Saisissez le nombre et choisissez « Décimal ». Sa représentation en binaire, en hexadécimal et en octal s'affiche aussitôt.</p></details>
+  <details><summary>Qu'est-ce que le complément à 2 ?</summary><p>C'est la façon dont les ordinateurs stockent les nombres négatifs. Le bit de gauche indique le signe. L'outil le montre pour chaque largeur, de 8 à 64 bits.</p></details>
+  <details><summary>Qu'est-ce qu'un dépassement (overflow) ?</summary><p>C'est quand le nombre est trop grand pour la largeur choisie, par exemple 200 dans un char signé de 8 bits. L'outil vous avertit et montre ce qui sera réellement stocké.</p></details>
+  <details><summary>L'outil affiche-t-il aussi le double ?</summary><p>L'affichage est celui d'un float sur 32 bits. Le double fonctionne de la même façon, avec 11 bits d'exposant et 52 bits de fraction.</p></details>
+  <details><summary>Comment convertir du binaire en décimal ?</summary><p>On additionne les puissances de 2 aux positions où il y a un 1. Par exemple, 1011 vaut 8+2+1, soit 11. Ou bien saisissez-le dans l'outil et le résultat s'affiche aussitôt.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
