@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "rotzim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kelim_bakasha_en",
+ "title": "Request a Free Tool: Tell Me What's Missing | Gilad Rachamim",
+ "description": "Request a free tool: describe what's missing in one sentence, get a request number, and follow the board of what was asked and built. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/bakasha.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How much does it cost to request a tool?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing. The request is free, and the tools on the site are free with no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"How long until the tool is built?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There is no promise of timing, and not every request gets built. Requests that many people mark with \\\"Me too\\\" go first.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to the email I leave?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is kept only to update you when the tool is ready, and it does not appear on the board. You can also skip the email and follow your request by its number.\"}}, {\"@type\": \"Question\", \"name\": \"Can I request a tool even if the idea sounds small?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Many of the useful tools on the site started as someone's small idea.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, unlimited, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on your phone or computer, and there is nothing to install.\"}},{\"@type\": \"Question\", \"name\": \"Will other people see my name or email?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The request appears on the board with no name and no identifying details. The email is kept only to update you when the tool is ready.\"}},{\"@type\": \"Question\", \"name\": \"Do I have to leave an email?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The email is optional. Without one you can follow your request on the board below, using your request number.\"}},{\"@type\": \"Question\", \"name\": \"How do I know if my tool was built?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Find your request on the board. When the status changes to Built, an Open the tool button appears. If you left an email, you also get a message when the tool is ready.\"}},{\"@type\": \"Question\", \"name\": \"What does the Me too button do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It adds your vote to a request that someone else already wrote, so I can see what is missing most. You can count yourself once per request.\"}},{\"@type\": \"Question\", \"name\": \"Can I build a tool myself instead of waiting?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page links to a course that teaches how to build tools with Claude.\"}}]}</script>",
+ "foot": "<script src=\"/assets/bakasha-en.js\" defer></script>",
+ "og_title": "Missing a tool? Tell me",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Request a tool",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Request a free tool: tell me what's missing</h1>
+  <p class="sub">Is there something that's hard for you to do, and a simple tool would help? Write it in your own words. Even a small idea, even one that sounds silly to you. I build small tools for free, for everyone.</p>
+  <p class="sub">🤖 Maybe the tool already exists? Tell the tools bot on Telegram what you need, and it will look for it: <a class="gold" href="https://t.me/HakelimBot?start=bakasha" target="_blank" rel="noopener">Open the bot</a></p>
+</header>
+
+<section class="k-sec" id="tofes" aria-labelledby="bk-h">
+  <h2 id="bk-h">Your request</h2>
+  <form class="k-form" data-bk-form>
+    <div class="hp" aria-hidden="true"><label>Do not fill in this field <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field"><label for="b-what">What should the tool do?</label><textarea id="b-what" name="what" required minlength="4" maxlength="160" placeholder="For example: remind me to take my medication, and let me mark that I took it"></textarea></div>
+    <div class="field"><label for="b-who">Who will it help? <span class="opt">(optional)</span></label><input id="b-who" name="who" type="text" maxlength="60" placeholder="Me, my parents, soldiers..."></div>
+    <div class="field"><label for="b-dom">Which area? <span class="opt">(optional)</span></label>
+      <select id="b-dom" name="dom"><option value="">Not sure</option><option>Jewish religious life</option><option>Mind and daily life</option><option>Learning</option><option>Rights and rehabilitation</option><option>Money</option><option>Small business</option><option>Content creation</option><option>Family and home</option><option>Health</option><option>Computer and phone</option><option>Military and reserve duty</option><option>Social life and relationships</option><option>Travel</option><option>Events</option><option>Community</option><option>Work</option><option>Transcription</option><option>Developers</option><option>Thinking games</option><option>Other</option></select></div>
+    <div class="field"><label for="b-mail">Email for updates <span class="opt">(optional)</span></label><input id="b-mail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" dir="ltr" style="text-align:right" placeholder="name@example.com">
+      <p class="bk-hint">If you leave an email, you'll get a message when the tool is ready. Even without an email you can follow the board below, using your request number.</p></div>
+    <p class="res" role="alert"></p>
+    <button class="btn btn-gold btn-block" type="submit">Send the request</button>
+    <p class="privacy">The request itself appears on the board below, with no name and no identifying details. Your email is kept with me only, just to update you. <a href="/kelim/pratiut/">Privacy (Hebrew)</a></p>
+  </form>
+</section>
+
+<p class="no-app" style="max-width:46rem;margin:1.2rem auto;padding:0 1.1rem;text-align:center">Don't want to wait for me? Here's how to build one yourself:  <a class="gold" href="/kelim/claude/kurs/?utm_source=bakasha" data-kurs="bakasha">the course that teaches how to build tools with Claude</a>.</p>
+
+<section class="k-sec" id="luach" aria-labelledby="lu-h">
+  <h2 id="lu-h">What was asked and what was built</h2>
+  <p class="lead2">All the requests, newest first. See a request you need too? Press "Me too" and I'll know what's missing most.</p>
+  <div class="bk-list" data-bk-board aria-live="polite"><p class="bk-empty">Loading the board…</p></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Request a free tool: how it works</h2>
+  <p>Gilad Rachamim's free tools project builds small, useful tools for anyone who needs them: free, unlimited, no sign-up, no ads. Many of the tools on the site were born from someone's request: a parent who wanted to collect money from a group for a gift without the hassle, an accountant who wanted to check many business numbers at once, or a reservist who wanted an organized page to keep at home. If there is something that's hard for you to do, and a simple tool would help, write it here in one sentence.</p>
+  <h3>What happens after you send it</h3>
+  <p>The request gets a number and appears on the board right away, with no name and no identifying details. Other people who need the same thing press "Me too", and that is how I can see what is missing most. Not every request gets built, and there is no promise of timing, but every request is read. Whoever left an email gets a message when their tool is ready. What has already been improved based on suggestions is listed on the page  <a class="gold" href="/kelim/shipurim/">Improved thanks to you (Hebrew)</a>.</p>
+  <h3>Before you ask</h3>
+  <p>Take a look at <a class="gold" href="/kelim/">all the categories on the site (Hebrew)</a>: maybe the tool already exists. There are tools for money, small business, events, learning, computer and phone, transcription and more.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>How to request a free tool, step by step</h2>
+<p>This page is the place to ask for a tool that does not exist yet on Gilad Rachamim's free tools site. You do not need an account. You write what you need, press send, and the request goes onto a public board. The site is mostly in Hebrew, so the board shows requests exactly as people wrote them, and you may see some in Hebrew. You can write yours in whatever language is comfortable for you.</p>
+<h3>Writing a good request</h3>
+<p>The first field, "What should the tool do?", takes up to 160 characters, so one clear sentence works best. The example on the form is a good model: a tool that reminds you to take your medication and lets you mark that you took it. Say what the tool should do for you, not how it should be built. The second field, "Who will it help?", is optional, up to 60 characters. Writing "my parents" or "soldiers" helps me understand who needs it.</p>
+<h3>Choosing an area</h3>
+<p>The area list is optional and covers Jewish religious life, mind and daily life, learning, rights and rehabilitation, money, small business, content creation, family and home, health, computer and phone, military and reserve duty, social life and relationships, travel, events, community, work, transcription, developers and thinking games. If you are not sure, choose "Not sure" or "Other". The area is shown next to your request on the board.</p>
+<h2>The board: what was asked and what was built</h2>
+<p>Every request gets a number. The board lists the requests from newest to oldest, each with its number, its area and its status. Your own requests are marked "Yours".</p>
+<h3>What the statuses mean</h3>
+<p>"Received" means the request arrived. "Being built" means I am working on it. "Built" means the tool is ready, and the request then shows an "Open the tool" button that takes you straight to it. "Not now" means it is not planned at the moment. Not every request gets built, and there is no promise of timing.</p>
+<h3>The "Me too" button</h3>
+<p>If you see a request you need as well, press "Me too". You can count yourself once per request, and the button then shows "Counted". Next to each request you can see how many people want it. This is how I decide what to build first, according to what helps the most people.</p>
+<h2>Email updates and privacy</h2>
+<p>The email field is optional. If you leave an email, you get a message when your tool is ready. If you do not, you can still follow your request on the board by its number. The request text appears on the board with no name and no identifying details, and the email is kept only to update you. A hidden anti-spam field exists on the form, so please leave it empty if you ever see it.</p>
+<h2>Before you request: check what already exists</h2>
+<p>Many needs are already covered. Browse the categories on the site, or ask the tools bot on Telegram, which searches for an existing tool. Prefer to build your own? The page links to a course that teaches how to build tools with Claude. And if you would like to take part in the project in other ways, see the page about <a href="/kelim/shutafim/en/">partners in the free tools project</a>.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How much does it cost to request a tool?</summary><p>Nothing. The request is free, and the tools on the site are free with no sign-up.</p></details>
+  <details><summary>How long until the tool is built?</summary><p>There is no promise of timing, and not every request gets built. Requests that many people mark with "Me too" go first.</p></details>
+  <details><summary>What happens to the email I leave?</summary><p>It is kept only to update you when the tool is ready, and it does not appear on the board. You can also skip the email and follow your request by its number.</p></details>
+  <details><summary>Can I request a tool even if the idea sounds small?</summary><p>Yes. Many of the useful tools on the site started as someone's small idea.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, unlimited, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on your phone or computer, and there is nothing to install.</p></details>
+  <details><summary>Will other people see my name or email?</summary><p>No. The request appears on the board with no name and no identifying details. The email is kept only to update you when the tool is ready.</p></details>
+  <details><summary>Do I have to leave an email?</summary><p>No. The email is optional. Without one you can follow your request on the board below, using your request number.</p></details>
+  <details><summary>How do I know if my tool was built?</summary><p>Find your request on the board. When the status changes to Built, an Open the tool button appears. If you left an email, you also get a message when the tool is ready.</p></details>
+  <details><summary>What does the Me too button do?</summary><p>It adds your vote to a request that someone else already wrote, so I can see what is missing most. You can count yourself once per request.</p></details>
+  <details><summary>Can I build a tool myself instead of waiting?</summary><p>Yes. The page links to a course that teaches how to build tools with Claude.</p></details>
+</section>
+<!--/seo-txt-->
