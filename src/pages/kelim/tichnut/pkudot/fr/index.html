@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_pkudot_fr",
+ "title": "Commandes nvidia-smi, Docker, PyTorch, nvcc | Gilad Rachamim",
+ "description": "Commandes nvidia-smi, Docker, PyTorch et nvcc : choisissez une action et obtenez la commande exacte pour votre carte NVIDIA, expliquée. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>li code{overflow-wrap:anywhere}.tn-lab{color:var(--cream);margin-top:1.1rem;font-size:1.05rem}.pk-os{display:flex;gap:.4rem;margin-bottom:.9rem}.pk-os label{flex:1;position:relative;text-align:center;padding:.55rem;border:1px solid var(--line);border-radius:12px;color:var(--body);cursor:pointer}.pk-os input{position:absolute;opacity:0;width:1px;height:1px;inset:0}.pk-os label:has(input:checked){border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.pk-grid{display:grid;gap:1rem}@media(min-width:760px){.pk-grid{grid-template-columns:15rem 1fr}}.pk-list{list-style:none;display:grid;gap:.25rem;max-height:30rem;overflow:auto}.pk-list .cat{color:var(--gold);font-weight:700;margin-top:.5rem;font-size:.9rem;direction:ltr;text-align:right}.pk-list button{width:100%;text-align:right;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;background:none;color:var(--parchment);font:inherit;font-size:.95rem;cursor:pointer}.pk-list button[aria-current]{border-color:var(--gold);background:rgba(216,179,95,.1);color:var(--cream)}.pk-t{color:var(--cream);font-size:1.3rem;margin-bottom:.6rem;scroll-margin-top:5rem}.pk-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem}.pk-cmd{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.55;padding:.85rem;border:1px solid var(--gold-soft);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;word-break:break-all;margin-top:.5rem}.pk-warn{margin-top:.6rem;padding:.55rem .75rem;border-radius:10px;background:rgba(240,163,155,.1);color:#f0c2bb}.pk-e{list-style:none;display:grid;gap:.45rem;margin-top:.9rem}.pk-e li{display:grid;gap:.15rem;padding:.55rem .75rem;border-right:3px solid var(--gold-soft);background:rgba(255,255,255,.02);border-radius:6px}.pk-e code{color:var(--gold);font-size:.9rem;text-align:right;unicode-bidi:isolate}.pk-e span{color:var(--parchment);line-height:1.6}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment voir ce qui tourne sur la carte graphique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avec la commande nvidia-smi, fournie avec le pilote NVIDIA. Elle affiche la température, la puissance, la mémoire utilisée et les processus en cours. Dans l'outil, vous pouvez aussi l'obtenir avec une mise à jour toutes les quelques secondes.\"}}, {\"@type\": \"Question\", \"name\": \"Comment lancer Docker avec GPU ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il faut NVIDIA Container Toolkit et l'option --gpus. Dans l'outil, choisissez une commande de la catégorie Docker et vous obtenez la commande complète, avec l'explication.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il aussi des commandes pour Windows ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez Linux ou Windows (PowerShell) en haut, et les commandes s'adaptent. Certaines actions ne sont disponibles que sous Linux, et c'est indiqué à côté.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil exécute-t-il quelque chose sur mon ordinateur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il se contente de construire la commande. Vous la copiez et vous l'exécutez vous-même.\"}}, {\"@type\": \"Question\", \"name\": \"Comment vérifier que PyTorch voit la carte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Exécutez en Python : import torch; print(torch.cuda.is_available()). Si le résultat est True, la carte est disponible. Si c'est False, vérifiez le pilote et la version de PyTorch installée.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi nvidia-smi affiche-t-il une version de CUDA différente de celle de nvcc ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le nombre affiché par nvidia-smi est la version la plus élevée que le pilote prend en charge. nvcc --version indique la version des outils installés pour la compilation. Il est normal qu'elles soient différentes.\"}}, {\"@type\": \"Question\", \"name\": \"Comment choisir sur quelle carte exécuter ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avec la variable d'environnement CUDA_VISIBLE_DEVICES. Par exemple, CUDA_VISIBLE_DEVICES=1 python train.py n'utilise que la deuxième carte, car le comptage commence à 0.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/tichnut-pkudot-fr.js\" defer></script>",
+ "og_title": "La commande exacte pour votre carte NVIDIA, avec l'explication en français",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Générateur de commandes",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Commandes nvidia-smi, Docker, PyTorch et nvcc : le générateur pour votre carte NVIDIA</h1>
+  <p class="sub">Choisissez ce que vous voulez faire avec votre carte NVIDIA et obtenez la commande exacte, avec l'explication de chaque partie, pour comprendre et pas seulement copier.</p>
+</header>
+<div class="tool">
+  <div class="pk-os" id="pk-os" role="radiogroup" aria-label="Système d'exploitation">
+    <label><input type="radio" name="pk-os" id="pk-lin" value="lin">Linux / WSL / Mac</label>
+    <label><input type="radio" name="pk-os" id="pk-win" value="win">Windows (PowerShell)</label>
+  </div>
+  <div class="pk-grid">
+    <div>
+      <div class="field"><label for="pk-q">Recherche</label><input id="pk-q" type="search" placeholder="par exemple mémoire, docker, compilation"></div>
+      <ul class="pk-list" id="pk-list"></ul>
+    </div>
+    <div>
+      <h2 class="pk-t" id="pk-t"></h2>
+      <div class="pk-f" id="pk-f"></div>
+      <pre class="pk-cmd" id="pk-cmd" aria-live="polite"></pre>
+      <p class="pk-warn" id="pk-warn" hidden></p>
+      <div class="tn-btns">
+        <button class="btn btn-gold btn-sm" type="button" id="pk-copy">Copier</button>
+        <a class="btn btn-line btn-sm" href="#" id="pk-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Me l'envoyer</a>
+      </div>
+      <h3 class="tn-lab">Ce que fait chaque partie</h3>
+      <ul class="pk-e" id="pk-e"></ul>
+    </div>
+  </div>
+  <p class="disclaimer">Les commandes ont été vérifiées dans la documentation de NVIDIA, Docker et PyTorch, mais les versions changent : si quelque chose ne marche pas, collez l'erreur dans l'<a class="gold" href="/kelim/tichnut/shgiot/fr/">explicateur d'erreurs</a>. Les commandes marquées d'un ⚠️ modifient quelque chose sur l'ordinateur : lisez avant d'exécuter.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Générateur de commandes pour GPU : nvidia-smi, Docker, PyTorch et nvcc, avec l'explication de chaque partie. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Commandes pour carte NVIDIA, avec l'explication de chaque partie</h2>
+  <p>Vous voulez voir qui occupe la mémoire de la carte, lancer Docker avec GPU, installer un PyTorch qui voit CUDA, ou compiler et mesurer un kernel ? Choisissez ce que vous voulez faire, remplissez quelques champs et obtenez une commande prête pour Linux ou pour Windows.</p>
+  <h3>Comprendre, pas seulement copier</h3>
+  <p>Chaque partie de la commande est expliquée en français : ce que fait l'option et pourquoi elle est là. Les commandes qui modifient quelque chose sur l'ordinateur, comme limiter la puissance ou fermer un processus, sont signalées par un avertissement : lisez avant d'exécuter.</p>
+  <p>Les commandes ont été vérifiées dans la documentation de NVIDIA, Docker et PyTorch, mais les versions changent. Si quelque chose échoue, collez l'erreur dans l'<a class="gold" href="/kelim/tichnut/shgiot/fr/">explicateur d'erreurs</a>. Et pour vérifier la mémoire nécessaire : <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>.</p>
+  <h3>Pour quel système</h3>
+  <p>Choisissez Linux, WSL, Mac ou Windows (PowerShell) et vous obtenez la commande avec la bonne syntaxe pour votre système. Vous pouvez chercher par ce que vous voulez faire, par exemple « mémoire » ou « docker », et « Copier » copie la commande telle quelle.</p>
+  <h3>Les commandes à connaître</h3>
+  <p>nvidia-smi affiche la carte, la mémoire occupée et les processus qui tournent dessus. Dans PyTorch, torch.cuda.is_available() vérifie si la bibliothèque voit la carte. Et nvcc --version indique quelle version de CUDA est installée pour la compilation.</p>
+  <h3>Quand quelque chose échoue</h3>
+  <p>La plupart des problèmes viennent d'une incompatibilité entre le pilote, la version de CUDA et la version de PyTorch. Si une commande échoue, collez l'erreur dans l'explicateur d'erreurs du site et vous obtenez une explication en français de ce qu'il faut vérifier. Les commandes conviennent aussi bien à un ordinateur à la maison qu'à un serveur dans le cloud, et elles sont signalées par un avertissement quand elles modifient quelque chose.</p>
+  <h3>Gratuit et sans inscription</h3>
+  <p>Pas d'abonnement, pas de version premium et pas de publicité. L'outil est conçu par bienveillance (hessed), pour tous ceux qui en ont besoin, et il tourne dans votre navigateur. Le meilleur moyen d'aider est d'envoyer le lien à quelqu'un à qui cela peut faire gagner du temps, ou de <a class="gold" href="/kelim/bakasha/en/">nous dire ce qui manque (en anglais)</a>.</p>
+<h3>Cinq commandes utiles, avec explication</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><code>nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv</code> – n'affiche que ce qu'il faut, sur une ligne par carte, dans un format facile à mettre dans un fichier ou dans un script.</li>
+    <li><code>nvidia-smi -l 2</code> – rafraîchit l'affichage toutes les 2 secondes. Sous Linux, on peut aussi utiliser  <code>watch -n 1 nvidia-smi</code>.</li>
+    <li><code>CUDA_VISIBLE_DEVICES=1 python train.py</code> – n'exécute le script que sur la deuxième carte (le comptage commence à 0). Dans PowerShell, on définit d'abord  <code>$env:CUDA_VISIBLE_DEVICES="1"</code>.</li>
+    <li><code>docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</code> – test rapide pour vérifier que Docker voit la carte. Si un tableau s'affiche, tout est bien connecté.</li>
+    <li><code>python -c "import torch; print(torch.cuda.get_device_name(0))"</code> – affiche le nom de la carte que PyTorch voit.</li>
+  </ul>
+  <h3>La confusion la plus fréquente : deux versions de CUDA</h3>
+  <p>Dans le coin de l'affichage de nvidia-smi, on lit « CUDA Version ». C'est la version la plus élevée que le pilote prend en charge, et non une version installée chez vous. La version des outils de compilation se voit avec <code>nvcc --version</code>, et la version avec laquelle PyTorch a été construit se voit avec <code>torch.version.cuda</code>. Les trois nombres peuvent être différents, et c'est normal, tant que le pilote est assez récent pour la version dont PyTorch a besoin.</p>
+  <h3>Erreurs qui reviennent sans cesse</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><strong>PyTorch sans CUDA sous Windows.</strong> <code>pip install torch</code> Un pip install classique sous Windows installe la version pour processeur seul. Il faut ajouter l'adresse de l'index PyTorch avec la version de CUDA, par exemple  <code>--index-url https://download.pytorch.org/whl/cu121</code>.</li>
+    <li><strong>Pilote dans WSL.</strong> Dans WSL, on n'installe le pilote NVIDIA que sous Windows. Installer un pilote Linux dans WSL casse l'accès à la carte.</li>
+    <li><strong>Docker sans Toolkit.</strong> L'option  <code>--gpus all</code>  ne fonctionne pas tant que NVIDIA Container Toolkit n'est pas installé et que Docker n'a pas été redémarré.</li>
+    <li><strong>Mémoire qui reste occupée.</strong> Un processus Python bloqué continue de retenir de la mémoire. Dans nvidia-smi, on voit son numéro (PID), et on le ferme avec <code>kill</code>  sous Linux ou avec <code>Stop-Process</code>  sous PowerShell.</li>
+  </ul>
+  <p>Le générateur est gratuit, sans inscription et sans publicité. Avant d'exécuter un modèle, vérifiez à quelle vitesse il écrira avec le <a class="gold" href="/kelim/tichnut/mehirut/fr/">calculateur de tokens par seconde</a>.</p>
+<h3>Ordre de vérification quand la carte « n'apparaît pas »</h3>
+  <p>On travaille de bas en haut. D'abord  <code>nvidia-smi</code> : si cela ne fonctionne pas, le problème vient du pilote et il ne sert à rien de vérifier autre chose. Ensuite, le test Docker avec  <code>--gpus all</code>, si l'on travaille dans un conteneur. Et seulement à la fin, on teste PyTorch avec  <code>torch.cuda.is_available()</code>. Ainsi, on sait exactement dans quelle couche se trouve le problème, au lieu de tout réinstaller.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment voir ce qui tourne sur la carte graphique ?</summary><p>Avec la commande nvidia-smi, fournie avec le pilote NVIDIA. Elle affiche la température, la puissance, la mémoire utilisée et les processus en cours. Dans l'outil, vous pouvez aussi l'obtenir avec une mise à jour toutes les quelques secondes.</p></details>
+  <details><summary>Comment lancer Docker avec GPU ?</summary><p>Il faut NVIDIA Container Toolkit et l'option --gpus. Dans l'outil, choisissez une commande de la catégorie Docker et vous obtenez la commande complète, avec l'explication.</p></details>
+  <details><summary>Y a-t-il aussi des commandes pour Windows ?</summary><p>Oui. Choisissez Linux ou Windows (PowerShell) en haut, et les commandes s'adaptent. Certaines actions ne sont disponibles que sous Linux, et c'est indiqué à côté.</p></details>
+  <details><summary>L'outil exécute-t-il quelque chose sur mon ordinateur ?</summary><p>Non. Il se contente de construire la commande. Vous la copiez et vous l'exécutez vous-même.</p></details>
+  <details><summary>Comment vérifier que PyTorch voit la carte ?</summary><p>Exécutez en Python : import torch; print(torch.cuda.is_available()). Si le résultat est True, la carte est disponible. Si c'est False, vérifiez le pilote et la version de PyTorch installée.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Pourquoi nvidia-smi affiche-t-il une version de CUDA différente de celle de nvcc ?</summary><p>Le nombre affiché par nvidia-smi est la version la plus élevée que le pilote prend en charge. nvcc --version indique la version des outils installés pour la compilation. Il est normal qu'elles soient différentes.</p></details>
+  <details><summary>Comment choisir sur quelle carte exécuter ?</summary><p>Avec la variable d'environnement CUDA_VISIBLE_DEVICES. Par exemple, CUDA_VISIBLE_DEVICES=1 python train.py n'utilise que la deuxième carte, car le comptage commence à 0.</p></details>
+</section>
+<!--/seo-txt-->
