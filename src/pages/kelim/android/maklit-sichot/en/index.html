@@ -1,0 +1,300 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "android_maklit_en",
+ "title": "Call Recorder Android – No \"Call Is Being Recorded\" Message",
+ "description": "Call recorder Android app, free: silences the Google dialer's \"this call is being recorded\" announcement. Tested on a Redmi Note 14 and Galaxy S26.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><link rel=\"stylesheet\" href=\"/assets/android-sicha.css\"><style>.mk-dl{border:1px solid var(--gold);border-radius:16px;padding:1rem;margin:.6rem 0}.mk-dl .btn{width:100%;justify-content:center}.mk-meta{font-size:.92rem;line-height:1.8;margin:.6rem 0 0}.mk-sha{display:block;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;word-break:break-all;border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem;margin:.3rem 0}.mk-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:.6rem 0}.mk-shots figure{margin:0;text-align:center}.mk-shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.mk-shots figure.mk-empty img{display:none}.mk-shots figure.mk-empty::before{content:'Screenshot coming soon';display:flex;align-items:center;justify-content:center;aspect-ratio:9/19;border:2px dashed var(--line);border-radius:14px;opacity:.7;font-size:.9rem}.mk-shots figcaption{font-size:.88rem;margin-top:.35rem;line-height:1.5}.mk-tw{overflow-x:auto;margin:.6rem 0}.mk-t{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.5}.mk-t th,.mk-t td{border:1px solid var(--line);padding:.5rem .55rem;text-align:start;vertical-align:top}.mk-t th{color:var(--cream)}.mk-t thead th{background:rgba(255,255,255,.05)}.mk-ok{color:#8fd49a}.mk-no{color:#f0a294}.mk-mid{color:var(--gold-hi,#dcbb74)}.mk-ver{display:inline-block;border:1px solid #8fd49a;color:#8fd49a;border-radius:999px;padding:.25rem .85rem;font-size:.92rem;line-height:1.5;margin:.6rem 0 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Does the other side hear that the call is being recorded?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The app itself plays no announcement and makes no beep. And when you record with the button of Google's dialer, the silent engine silences the \\\"This call is being recorded\\\" announcement – tested on the Redmi Note 14.\"}}, {\"@type\": \"Question\", \"name\": \"How do I cancel the \\\"This call is now being recorded\\\" announcement on Xiaomi?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Install Call Recorder, and then Settings → Additional settings → Languages & input → Text-to-speech output → Preferred engine → \\\"מקליט שיחות – שקט\\\" (Call Recorder – Silent). From now on, when you tap \\\"Record\\\" in the dialer, the announcement is not heard.\"}}, {\"@type\": \"Question\", \"name\": \"Why is the record button in the dialer gray?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In Google's dialer the button lights up only after the other side answers. Wait for the answer and then tap. You have to tap it again in every call.\"}}, {\"@type\": \"Question\", \"name\": \"Do you hear both sides even with headphones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with the dialer's recording (tier A) and Shizuku mode (tier B), because both record the call's line. With microphone-only recording, with headphones only your own voice is captured.\"}}, {\"@type\": \"Question\", \"name\": \"What happens after I restart the phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The silent engine stays in place. Shizuku shuts off, and until you open it and tap \\\"Start\\\" calls are recorded from the microphone only. The recorder sends a reminder notification.\"}}, {\"@type\": \"Question\", \"name\": \"Does the silent engine silence other things too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It silences every read-aloud that uses the system's speech engine, for example text-to-speech. Need read-aloud? Choose Google's engine again on the same screen.\"}}, {\"@type\": \"Question\", \"name\": \"Why does the other side sound faint in the recording?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"This happens only with microphone recording: when the phone is held to the ear, the other side's voice comes out of the small speaker near the ear, and the microphone picks it up faintly. On speaker it is captured well. With headphones and Bluetooth it is not captured – that is what tiers A and B are for.\"}}, {\"@type\": \"Question\", \"name\": \"What are restricted settings, and why do I need to approve them?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From Android 13, an app installed from a file and not from the store needs an extra approval before you can turn on an accessibility service for it. Settings → Apps → Call Recorder → the three dots → Allow restricted settings.\"}}, {\"@type\": \"Question\", \"name\": \"Does the app send the recordings to the internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The app has no internet permission at all. Recordings are saved only on the phone. Only when you tap \\\"Transcribe and summarize\\\" is the recording opened in the call log on the website, by your choice.\"}}, {\"@type\": \"Question\", \"name\": \"Where are the recordings saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the folder Recordings/Maklit Sichot in the phone's storage, as an m4a file with the contact's name or number, date and time.\"}}, {\"@type\": \"Question\", \"name\": \"Does it also record WhatsApp calls?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. With Shizuku it records both sides in a WhatsApp call, both held to the ear and on speaker (in a video call), (tested on a Galaxy S26, version 1.3.2), and the recording is saved under the contact's name (tested on a Galaxy S26, version 1.3.4). Without Shizuku it is experimental, microphone only, and you hear the other side well only on speaker.\"}}, {\"@type\": \"Question\", \"name\": \"Is the app verified by Google?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, in this sense: the developer passed Google's identity verification, and the app is registered with Google with its signing key (Android developer verification). It does not mean that Google reviewed the app, only that it is known who published it. When Android starts blocking, in 2027, installs from files of developers who are not verified, Call Recorder will keep installing as usual.\"}}, {\"@type\": \"Question\", \"name\": \"Why is the app not on Google Play?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Google restricts apps on the store that record calls through an accessibility service. That is why it comes as a file from the website, with a SHA-256 fingerprint to check that the file was not changed. The file is signed with a key registered in Google's developer verification.\"}}, {\"@type\": \"Question\", \"name\": \"Am I allowed to record a call without the other side knowing?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Under Israel's Secret Monitoring Law, 5739-1979, you may record a call you are a party to. Recording a call between other people is prohibited. This is general information, not legal advice. It is Israeli law; other countries have different rules, so check the law where you are.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, no sign-up, no ads and no limits.\"}}]}</script>",
+ "foot": "<script>(function(){var inApp=false;try{if(sessionStorage.getItem('mk-inapp')==='1')inApp=true;}catch(e){}try{if(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches))inApp=true;}catch(e){}if((document.referrer||'').indexOf('android-app://')===0)inApp=true;if(navigator.standalone)inApp=true;if(inApp){try{sessionStorage.setItem('mk-inapp','1');}catch(e){}}var go=document.getElementById('mk-go'),br=document.getElementById('mk-browser');if(!go||!br)return;if(inApp){go.hidden=true;br.hidden=false;var c=document.getElementById('mk-copy');if(c)c.addEventListener('click',function(){var u=location.origin+location.pathname;try{navigator.clipboard.writeText(u);c.textContent='Link copied ✓';}catch(e){prompt('Copy the link:',u);}});}else{var a=document.getElementById('mk-apk');a.href=a.getAttribute('data-href');go.hidden=false;br.hidden=true;a.addEventListener('click',function(){try{window.toolUsed&&window.toolUsed('maklit',{how:'download'});}catch(e){}});}document.querySelectorAll('.mk-shots img').forEach(function(i){function e(){i.closest('figure').classList.add('mk-empty');}if(i.complete&&!i.naturalWidth)e();else i.addEventListener('error',e);});})();</script>",
+ "og_title": "Call Recorder Android – no \"call is being recorded\" message, free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "כלים לאנדרואיד",
+   "/kelim/android/"
+  ],
+  [
+   "Call Recorder",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Call Recorder Android – Without the "Call Is Being Recorded" Message</h1>
+  <p class="sub">On many phones, when you tap "Record" in the Google dialer, both sides hear a voice saying "This call is now being recorded." This call recorder silences the announcement, or records on its own with no announcement and no beep. It is a small Android app, free, with no sign-up, no ads, and no internet access at all: the recordings stay only on your phone. Tested in real use on <b>Redmi Note 14</b> and on <b>Galaxy S26</b>. There is also a first experiment with calls on <a class="gold" href="#mk-wa">WhatsApp and Telegram</a>.</p>
+  <p class="mk-ver">✓ Verified with Google – registered in Android developer verification</p>
+</header>
+
+<section class="k-sec" aria-labelledby="mk-why">
+  <h2 id="mk-why">Why you need another call recorder at all</h2>
+  <p>On most phones sold in Israel, other than Samsung, the dialer is Google's "Phone" app. Even when it has a record button, Google plays an announcement to both sides that the call is being recorded, and there is no switch in the settings to turn it off. That is how it works on Xiaomi, Redmi and Poco (for example the Redmi Note 14), on Pixel, Motorola and OnePlus. Anyone who wants to document a call with an insurance company, a bank, a provider or a tradesperson, without the call opening with "This call is being recorded," is left with no solution. That is why I built Call Recorder.</p>
+  <ul class="k-list">
+    <li><b>Silences "This call is being recorded."</b> On a phone with the Google dialer, the app adds a "silent speech engine." The dialer tries to read the announcement aloud, and what comes out is silence. Tested on the Redmi Note 14 – no announcement was heard.</li>
+    <li><b>Both sides, even with headphones.</b> The dialer's recording captures the line itself. On other phones you can record the line with Shizuku (tested on the Galaxy S26).</li>
+    <li><b>A clear name for every file.</b> The contact's name or number, date and time.</li>
+    <li><b>Full privacy.</b> It has no internet permission. It cannot send a recording anywhere.</li>
+  </ul>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-tiers">
+  <h2 id="mk-tiers">Three ways to record – which one is right for me</h2>
+  <p>Call Recorder works in three tiers. Every phone gets the best one it can:</p>
+  <div class="mk-tw">
+    <table class="mk-t">
+      <thead><tr><th scope="col">Tier</th><th scope="col">Who it is for</th><th scope="col">What is recorded</th><th scope="col">What you need to do</th><th scope="col">Tested on</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A – the dialer's recording + a silent engine</th><td>A phone with the Google dialer (Xiaomi, Redmi, Poco, Pixel, Motorola)</td><td class="mk-ok">Both sides, even with headphones</td><td>Choose "<span lang="he" dir="rtl">מקליט שיחות – שקט</span>" (Call Recorder – Silent) once as the speech engine, and tap "Record" in every call after it is answered</td><td class="mk-ok">Redmi Note 14 ✓</td></tr>
+        <tr><th scope="row">B – Shizuku (the call's line)</th><td>Any Android 11 or later</td><td class="mk-ok">Both sides, even with headphones, automatically</td><td>A 5-minute setup, and after every restart of the phone, tap "Start" in Shizuku</td><td class="mk-ok">Galaxy S26 ✓</td></tr>
+        <tr><th scope="row">C – Microphone</th><td>Any phone, with no extra setup</td><td class="mk-mid">Both sides on speaker; with headphones, only you</td><td>Nothing – it records every call by itself</td><td class="mk-ok">All phones</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ip-why"><b>Have a Samsung?</b> First check Samsung's built-in recording: it records both sides automatically, with no announcement. Call Recorder is meant for people who do not have that option.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-wa">
+  <h2 id="mk-wa">Recording WhatsApp and Telegram calls</h2>
+  <p>Today many calls go through WhatsApp rather than the dialer. WhatsApp and Telegram have no record button at all, and Android does not let apps record the line of an internet call. This is what Call Recorder does today:</p>
+  <ul class="k-list">
+    <li><b>With Shizuku (tier B): both sides of a WhatsApp call, held to the ear and on speaker.</b> Call Recorder takes the other side's voice straight from what WhatsApp plays, and your voice from the microphone. Recording starts and stops by itself. Tested on a real WhatsApp call on a Galaxy S26 with Shizuku, on November 19, 2026 (version 1.3.2), held to the ear, and on a WhatsApp video call on speaker (version 1.3.4).</li>
+    <li><b>Important on Samsung:</b> After every restart of the phone you need to start Shizuku again. Without it the recording goes only through the microphone, and the file is named "<span lang="he" dir="rtl">שיחת אינטרנט</span>" (Internet call) (tested on a Galaxy S26, also with the thedjchi version).</li>
+    <li><b>The contact's name in the file name.</b> In a WhatsApp call with Shizuku, Call Recorder takes the other party's name from the call notification and saves the recording under that name, so you know who it is in the summary and the transcript too. The name never leaves the phone. Tested on a Galaxy S26, on November 19, 2026 (version 1.3.4). Without Shizuku the file is named "<span lang="he" dir="rtl">שיחת אינטרנט</span>" (Internet call).</li>
+    <li><b>Without Shizuku: microphone only, and it is experimental.</b> On speaker both sides sound good. When the phone is held to the ear the other side sounds faint, and with headphones it is not captured.</li>
+    <li><b>On the main screen, turn on the "<span lang="he" dir="rtl">שיחות וואטסאפ וטלגרם</span>" (WhatsApp and Telegram calls) switch.</b> Listen to the recording after the first call.</li>
+  </ul>
+  <p class="ip-why">A WhatsApp call that must be documented today? Switch to speaker, or record from a second device as described on the page <a class="gold" href="/kelim/android/hakltat-sichot/">Call recording on Android (Hebrew)</a>.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-get">
+  <h2 id="mk-get">Download Call Recorder</h2>
+  <div class="mk-dl">
+    <div id="mk-go" hidden>
+      <a class="btn btn-gold" id="mk-apk" href="#" data-href="/assets/maklit/maklit-sichot-1.3.4.apk" download="maklit-sichot-1.3.4.apk">⬇ Download the app (version 1.3.4)</a>
+      <p class="mk-meta">File: <b>maklit-sichot-1.3.4.apk</b> · Android only · free<br>SHA-256 fingerprint (to check that the file was not changed along the way):<code class="mk-sha" id="mk-sha">fc274cc9cc10d7bb9a14066e9541a8a697fdb62819101506e6e23e7fed8c10ff</code><span class="mk-ok">✓ Registered with Google:</span> The app and its signing key are registered in Android developer verification.</p>
+    </div>
+    <div id="mk-browser">
+      <p><b>Open this page in your browser to download.</b> Download the app file from the website in a browser (Chrome), not from inside the Tools app.</p>
+      <p class="mk-meta">Address: <b dir="ltr">hakelim.com/kelim/android/maklit-sichot/</b></p>
+      <button class="btn btn-line btn-sm" id="mk-copy" type="button">Copy the link</button>
+    </div>
+  </div>
+  <p class="ip-why">Don't have Android? On iPhone there is another way: <a class="gold" href="/kelim/iphone/hakltat-sichot/">Call recording on iPhone (Hebrew)</a>.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-shots-h">
+  <h2 id="mk-shots-h">What it looks like</h2>
+  <div class="mk-shots">
+    <figure><img src="/assets/maklit/shot-1.png" alt="Call Recorder's opening screen: what to know in advance" width="360" height="780" loading="lazy"><figcaption>Step 1: what is recorded and what is not</figcaption></figure>
+    <figure><img src="/assets/maklit/shot-2.png" alt="Call Recorder's permissions screen, all of them granted" width="360" height="780" loading="lazy"><figcaption>Step 2: permissions</figcaption></figure>
+    <figure><img src="/assets/maklit/shot-3.png" alt="An explanation of why Call Recorder needs an accessibility service" width="360" height="780" loading="lazy"><figcaption>Step 3: the accessibility service</figcaption></figure>
+    <figure><img src="/assets/maklit/shot-4.png" alt="The battery screen: so the phone does not shut the recorder down" width="360" height="780" loading="lazy"><figcaption>Step 4: battery with no restrictions</figcaption></figure>
+  </div>
+</section>
+
+<!--demo-->
+
+<section class="k-sec" aria-labelledby="mk-install">
+  <h2 id="mk-install">Installation guide – step by step</h2>
+  <div class="ip-block">
+    <h3>1. Download and install</h3>
+    <ol class="ip-steps">
+      <li>Tap the download button above, in the Chrome browser on your phone.</li>
+      <li>Open the file that downloaded (from the notification, or from "Downloads").</li>
+      <li>If you see "For security reasons, your phone is not allowed to install from this source": tap <b>Settings</b> → turn on <b>Allow from this source</b> → go back and tap <b>Install</b>.</li>
+      <li>If Play Protect asks: tap <b>More details</b> → <b>Install anyway</b>. It asks because the app is not from the store.</li>
+    </ol>
+  </div>
+  <div class="ip-block">
+    <h3>2. Approve "Restricted settings" (Android 13 and later)</h3>
+    <p class="ip-why">An app installed from a file does not get the accessibility service until you approve it. Without this step the accessibility switch will appear grayed out.</p>
+    <ol class="ip-steps">
+      <li><b>Settings</b> → <b>Apps</b> → <b>Call Recorder (<span lang="he" dir="rtl">מקליט שיחות</span>)</b>.</li>
+      <li>Tap <b>⋮</b> (the three dots) at the top → <b>Allow restricted settings</b> – and confirm with your lock code or fingerprint.</li>
+      <li>Can't see the three dots? First try to turn on accessibility (step 3) once, you get a message that the setting is restricted, and then come back here.</li>
+    </ol>
+  </div>
+  <div class="ip-block">
+    <h3>3. Turn on the accessibility service and the permissions</h3>
+    <ol class="ip-steps">
+      <li>Open <b>Call Recorder (<span lang="he" dir="rtl">מקליט שיחות</span>)</b> and approve the permissions it asks for on first launch.</li>
+      <li><b>Settings</b> → <b>Accessibility</b> → <b>Installed apps</b> (or <b>Downloaded services</b>) → <b>Call Recorder (<span lang="he" dir="rtl">מקליט שיחות</span>)</b> → turn it on.</li>
+    </ol>
+  </div>
+  <div class="ip-block">
+    <h3>4. Your phone's settings</h3>
+    <p class="ip-why">Every manufacturer adds a step of its own – they are in the section <a class="gold" href="#mk-phones">Settings for your phone</a> below. On Xiaomi and Redmi this is the most important part.</p>
+  </div>
+  <div class="ip-block">
+    <h3>5. Test call</h3>
+    <ol class="ip-steps">
+      <li>Call a family member who knows about the test, and talk for half a minute on speaker.</li>
+      <li>Hang up, and open <b>Call Recorder (<span lang="he" dir="rtl">מקליט שיחות</span>)</b>: is the recording in the list? Can you hear both of you? Great.</li>
+      <li>Not working? Check that the accessibility service is still running, and that the battery is set to "No restrictions". Tell me <a class="gold" href="/kelim/bakasha/">here (Hebrew)</a> which phone you have.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-phones">
+  <h2 id="mk-phones">Settings for your phone</h2>
+  <p>These are the steps we learned from tests on real phones. Menu names may differ slightly between versions.</p>
+  <div class="ip-block">
+    <h3>Xiaomi, Redmi and Poco (HyperOS) – tested on the Redmi Note 14</h3>
+    <ol class="ip-steps">
+      <li><b>Installation:</b> When you open the file, approve "Install from unknown sources" for the browser or the file manager.</li>
+      <li><b>Unlocking accessibility:</b> Xiaomi blocks accessibility for an app that was not installed from the store. <b>Settings</b> → <b>Apps</b> → <b>Call Recorder (<span lang="he" dir="rtl">מקליט שיחות</span>)</b> → <b>⋮</b> → <b>Allow restricted settings</b>. Only after that: <b>Accessibility</b> → <b>Call Recorder (<span lang="he" dir="rtl">מקליט שיחות</span>)</b> → turn on the top switch. A warning window appears with a 10-second countdown – wait until the button lights up, then confirm.</li>
+      <li><b>So the system does not shut it down:</b> On the same app screen, turn on <b>Autostart</b> (on a Hebrew phone: <span lang="he" dir="rtl">הפעלה אוטומטית</span>), and under Battery choose <b>No restrictions</b>.</li>
+      <li><b>The silent engine (tier A):</b> <b>Settings</b> → <b>Additional settings</b> → <b>Languages &amp; input</b> → <b>Text-to-speech output</b> → <b>Preferred engine</b> → <b><span lang="he" dir="rtl">מקליט שיחות – שקט</span> (Call Recorder – Silent)</b>.</li>
+      <li><b>During a call:</b> wait for the other side to answer, and tap <b>Record</b> in the dialer. The announcement is not heard, and both sides are recorded.</li>
+    </ol>
+    <p class="ip-why">A real test, November 19, 2026: on a Redmi Note 14 with the Google dialer, after we chose the silent engine, we tapped "Record" during a call – and the "This call is being recorded" announcement was not heard.</p>
+  </div>
+  <div class="ip-block">
+    <h3>Samsung Galaxy (One UI) – tested on the Galaxy S26</h3>
+    <ol class="ip-steps">
+      <li>First use the built-in recorder: open the app <b>Phone</b> → <b>⋮</b> → <b>Settings</b> → <b>Call recording</b> → turn on <b>Auto record calls</b>. Samsung records both sides, with no announcement.</li>
+      <li>Our Call Recorder is only for those who do not have that option in the dialer. Then: <b>Settings</b> → <b>Apps</b> → <b>Call Recorder (<span lang="he" dir="rtl">מקליט שיחות</span>)</b> → <b>Battery</b> → <b>Unrestricted</b>, and Shizuku (tier B) is recommended, to capture both sides.</li>
+    </ol>
+  </div>
+  <div class="ip-block">
+    <h3>Pixel, Motorola, OnePlus and other phones with the Google dialer</h3>
+    <ol class="ip-steps">
+      <li>The same method as on Xiaomi: <b>Settings</b> → <b>System</b> → <b>Languages</b> (or <b>Languages &amp; input</b>) → <b>Text-to-speech output</b> → <b>Preferred engine</b> → <b><span lang="he" dir="rtl">מקליט שיחות – שקט</span> (Call Recorder – Silent)</b>.</li>
+      <li>During a call: after it is answered, tap <b>Record</b> in the dialer.</li>
+    </ol>
+    <p class="ip-why"><b>Honestly:</b> It should work, but we tested it only on the Redmi. Did you try it on a Pixel or a Motorola? <a class="gold" href="/kelim/bakasha/">Tell me (Hebrew)</a> whether the announcement was heard, and I will update here.</p>
+  </div>
+  <div class="ip-block">
+    <h3>Any phone: Shizuku for both sides (tier B)</h3>
+    <p>In the app, tap "<span lang="he" dir="rtl">להקליט את שני הצדדים – איך?</span>" (Record both sides – how?) and go through 5 steps, once: install Shizuku from Google Play, turn on "Developer options," pair through "Wireless debugging," tap "Start" in Shizuku, and approve Call Recorder. The full explanation is in the section <a class="gold" href="#mk-limits">What is recorded well and what is not</a>.</p>
+  </div>
+  <p class="ip-why"><b>Note about the silent engine:</b> It silences every read-aloud that uses the system's speech engine, not only the dialer's announcement – for example text-to-speech or voice navigation in apps that use it. Need read-aloud? Go back to the same screen and choose Google's engine again.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-limits">
+  <h2 id="mk-limits">Honestly: what is recorded well and what is not</h2>
+  <p>In tier A (the dialer's recording) and tier B (Shizuku), the line of the call itself is recorded – both sides, in any way of talking. In tier C the app records through the phone's microphone, like Cube ACR and similar apps, because Android does not give regular apps the line. So what is recorded depends on how you talk:</p>
+  <div class="mk-tw">
+    <table class="mk-t">
+      <thead><tr><th scope="col">How you talk</th><th scope="col">Your voice</th><th scope="col">The other side</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">On speaker</th><td class="mk-ok">Good</td><td class="mk-ok">Good</td></tr>
+        <tr><th scope="row">Phone held to the ear</th><td class="mk-ok">Good</td><td class="mk-mid">Faint</td></tr>
+        <tr><th scope="row">Headphones or Bluetooth</th><td class="mk-mid">Depends on the phone</td><td class="mk-no">Not captured (without Shizuku)</td></tr>
+        <tr><th scope="row">With Shizuku, any way</th><td class="mk-ok">Good</td><td class="mk-ok">Good – tested with headphones on a Galaxy S26</td></tr>
+        <tr><th scope="row">WhatsApp or Telegram call</th><td class="mk-ok">Both sides (tested on a Galaxy S26)</td><td class="mk-mid">Experimental, good only on speaker</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ip-why">A call where it matters that both sides sound clear? Just switch to speaker.</p>
+  <h3>Both sides even with headphones: Shizuku mode</h3>
+  <p>From version 1.2 you can record the call itself, and not only the microphone, with <b>Shizuku</b> – a free, official app from Google Play that gives the recorder the "developer mode" permission, with no root. Then both sides are heard even with headphones and Bluetooth. In the app, tap "<span lang="he" dir="rtl">להקליט את שני הצדדים – איך?</span>" (Record both sides – how?) and go through 5 steps, once, about 5 minutes, with no computer: install Shizuku, turn on "Developer options," pair through "Wireless debugging," tap "Start" in Shizuku, and approve the recorder.</p>
+  <p><b>Good to know:</b> After every restart of the phone, Shizuku shuts off. Until you open it and tap "Start" (connected to Wi-Fi), calls are recorded from the microphone only – the recorder sends a notification as a reminder. The pairing does not need to be repeated.</p>
+  <h3>How to test without calling anyone</h3>
+  <p>The app has a "<span lang="he" dir="rtl">בדיקת שני הצדדים</span>" (Test both sides) button: connect headphones, tap "Start," dial your voicemail and stay silent for 15 seconds. You stay silent, so any voice that is captured is the other side. After you hang up you get an answer: "Both sides are captured" or "Only the microphone is captured." The test recording is deleted, and the app does not dial by itself – you tap dial.</p>
+  <h3>What works on which phone</h3>
+  <ul>
+    <li><b>Samsung Galaxy:</b> Samsung's built-in recorder in the dialer already captures both sides, even with headphones, with no announcement – it is the first choice. Call Recorder with Shizuku was tested on a Galaxy S26 and worked, both sides.</li>
+    <li><b>Xiaomi and Redmi with the Google dialer:</b> <span class="mk-ok">Tested on a Redmi Note 14 on November 19, 2026</span>. With the silent engine, tap "Record" in the dialer and <b>the "This call is being recorded" announcement is not heard</b>. Google's recording captures the line, which means both sides even with headphones. A limitation: the button lights up only after the other side answers, and you tap it in every call. Shizuku has not been tested on the Redmi yet – without it, "Test both sides" will return "Only the microphone is captured," which is expected.</li>
+    <li><b>Pixel, Motorola, OnePlus:</b> The same method as on the Redmi, but we have not tested it yet.</li>
+    <li><b>Other phones:</b> Microphone-only works everywhere. Shizuku depends on the manufacturer – after the first call, listen to the recording.</li>
+  </ul>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-cmp">
+  <h2 id="mk-cmp">Comparison with the alternatives</h2>
+  <div class="mk-tw">
+    <table class="mk-t">
+      <thead><tr><th scope="col">Method</th><th scope="col">Announcement to the other side</th><th scope="col">Quality of the other side</th><th scope="col">Cost and ads</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Built-in recording in Google's dialer</th><td class="mk-no">Yes, always</td><td class="mk-ok">Excellent</td><td>Free, only on devices and in countries where Google enabled it</td></tr>
+        <tr><th scope="row"><b>Google's dialer + the silent engine (here)</b></th><td class="mk-ok">No (tested on the Redmi Note 14)</td><td class="mk-ok">Excellent, even with headphones</td><td class="mk-ok">Free; tap "Record" in every call</td></tr>
+        <tr><th scope="row">Built-in recording in Samsung's dialer</th><td class="mk-ok">No</td><td class="mk-ok">Excellent</td><td>Free, Samsung only</td></tr>
+        <tr><th scope="row">Cube ACR</th><td class="mk-ok">No</td><td class="mk-mid">Like here (microphone)</td><td>From the store, with ads, some features paid</td></tr>
+        <tr><th scope="row">Speaker + a second device</th><td class="mk-ok">No</td><td class="mk-ok">Good</td><td>Free, needs another device and a quiet place</td></tr>
+        <tr><th scope="row"><b>Call Recorder (here), microphone</b></th><td class="mk-ok">No</td><td class="mk-mid">Good on speaker, faint at the ear</td><td class="mk-ok">Free, no ads, no internet</td></tr>
+        <tr><th scope="row"><b>Call Recorder (here) + Shizuku</b></th><td class="mk-ok">No</td><td class="mk-ok">Good, even with headphones (tested on a Galaxy S26)</td><td class="mk-ok">Free; "Start" after every reboot</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Do you have a Samsung with recording in the dialer? It is better, because it records the line itself. Check by phone in <a class="gold" href="/kelim/android/hakltat-sichot/">Call recording on Android by manufacturer (Hebrew)</a>, and for Xiaomi in <a class="gold" href="/kelim/android/xiaomi/">Xiaomi call recording (Hebrew)</a>.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-after">
+  <h2 id="mk-after">From recording to transcript, summary and tasks</h2>
+  <p>Every recording has a button <b>Transcribe and summarize</b>. It opens the recording in the <a class="gold" href="/kelim/android/yoman-sichot/">call log (Hebrew)</a> on the website, where you get Hebrew text, a summary of what was agreed, tasks with a checkmark and Google Calendar reminders. This happens only when you tap, and only with the recording you chose. You can also upload a recording straight to <a class="gold" href="/kelim/tamlul/sicha/">transcribe a recorded call (Hebrew)</a>.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-law">
+  <h2 id="mk-law">Law and privacy</h2>
+  <ul class="k-list">
+    <li><b>You may only record a call that you are a party to.</b> That is the rule under Israel's Secret Monitoring Law, 5739-1979. Recording other people's conversations, for example by leaving a recording phone in a room, is prohibited. This is general information, not legal advice. It is Israeli law; other countries have different rules, so check the law where you are.</li>
+    <li><b>The app has no internet permission.</b> Recordings are not uploaded to any server, not mine and not anyone else's.</li>
+    <li><b>No sign-up, no ads, no tracking in the app.</b> A kindness project, free and with no limits.</li>
+    <li><b>Delete whenever you want.</b> The recordings are ordinary files on your phone.</li>
+  </ul>
+  <p class="ip-test">Version 1.3.4. Tested on individual devices, not on every model. Tell me <a class="gold" href="/kelim/bakasha/">here (Hebrew)</a> how it worked for you, and I will update the page for everyone who has the same phone.</p>
+<div class="actions"><a class="btn btn-line" href="#" data-share-tool="wa" data-text="Call recorder for Android with no &quot;this call is being recorded&quot; message. Free, no ads, no internet:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend</a></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Call Recorder Android: What to Know Before You Choose</h2>
+  <p>When you search for "call recorder," the first results are store apps and Google's support page. What is not written there clearly: Google's recording always announces itself, and most store apps come with ads and subscriptions. The call recorder here does one thing only, and does it quietly: it records the call when it starts, saves a file when it ends, and sends nothing to anyone.</p>
+  <h3>How the call recorder works</h3>
+  <p>The app uses Android's accessibility service to know when a call starts and when it ends, and the microphone to record. This is the same method used by well-known apps such as Cube ACR. It does not change the dialer, does not require rooting the phone, and does not replace anything in the system. The moment you turn off the accessibility service, it stops recording.</p>
+  <h3>How to cancel "This call is now being recorded"</h3>
+  <p>The "This call is now being recorded" message belongs to Google's dialer, not to the phone itself. The dialer does not play a ready-made recording: it asks the phone's speech engine (Text-to-Speech) to read the sentence aloud. When you choose "<span lang="he" dir="rtl">מקליט שיחות – שקט</span>" (Call Recorder – Silent) as the preferred engine, the sentence is read as silence – for you and for the other side. The recording itself goes on as usual, on the call's line. No root, no hacking and no replacing the dialer is needed. On Xiaomi and Redmi the path is Settings → Additional settings → Languages &amp; input → Text-to-speech output. Important: even with no announcement, the law allows you to record only a call you take part in.</p>
+  <h3>Call recorder with no announcement to the other side</h3>
+  <p>Anyone who does not want to touch the speech engine can use the recorder itself (tier B or C): it does not tap the dialer's record button, so there is no announcement and no beep.</p>
+  <h3>Automatic call recorder</h3>
+  <p>After installation you do not need to tap anything during the call. Every incoming and outgoing call is recorded by itself, and the file is saved at the end of the call. This is especially suitable for people who talk a lot with offices, suppliers and tradespeople and want to go back to what was said.</p>
+  <h3>Recording calls on Xiaomi and Redmi with no announcement</h3>
+  <p>On Xiaomi phones sold in Israel the dialer is Google's, so the built-in recording comes with the announcement "This call is now being recorded," also on the Redmi Note 14. With Call Recorder's silent engine the announcement is not heard – we tested this on the Redmi Note 14. On HyperOS it is also important to approve "Restricted settings," turn on "Autostart" and choose battery "No restrictions," otherwise the system may shut it down in the background. The full Xiaomi guide: <a class="gold" href="/kelim/android/xiaomi/">Xiaomi, Redmi and Poco call recording (Hebrew)</a>.</p>
+  <h3>Recording WhatsApp calls</h3>
+  <p>WhatsApp and Telegram have no record button at all. Call Recorder also detects such calls. With Shizuku it records both sides and saves the recording under the contact's name (tested on a Galaxy S26, held to the ear). Without Shizuku it is still experimental and goes only through the microphone. What always works is speaker and a second device, straight from the page on <a class="gold" href="/kelim/android/hakltat-sichot/">Call recording on Android (Hebrew)</a>.</p>
+  <h3>Where the recordings are saved</h3>
+  <p>In the phone's storage, in the folder <b>Recordings/Maklit Sichot</b>. Each file is named in the pattern <span dir="ltr">Call recording &amp;lt;name or number&amp;gt; &amp;lt;date_time&amp;gt;.m4a</span>, so it is easy to find a call by contact or by day. You can also see the files in the phone's files app, and share them on WhatsApp or by email like any other file.</p>
+  <h3>Why the app is not on Google Play</h3>
+  <p>Google restricts apps on the store that use the accessibility service for purposes other than accessibility, including call recorders. That is why Call Recorder comes as an APK file from this website. So that you know the file is exactly the file I published, there is a SHA-256 fingerprint next to the download button. Do not install a version of Call Recorder from another site.</p>
+  <h3>Security: why trust an APK file</h3>
+  <p>Usually it is right to be careful with APK files. Here, three things reduce the risk: the app has no internet permission, so even if it wanted to it could not send information; it comes only from the Tools website; and there is a fingerprint to check. Still, if you are not sure, the built-in recording or a speaker and a second device are good ways that need nothing installed.</p>
+  <h3>More call tools</h3>
+  <p>All the Android call tools in one place: <a class="gold" href="/kelim/android/">Call recorder Android – all the tools (Hebrew)</a>. Who called you? <a class="gold" href="/kelim/machshev/mi-mitkasher/">Number lookup (Hebrew)</a>. A long voice message? <a class="gold" href="/kelim/tamlul/en/">Voice message transcription</a>. All the tools on the site: <a class="gold" href="/kelim/">Gilad Rachamim's Tools (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="mk-en-he">
+<h2 id="mk-en-he">The app is in Hebrew: the labels to look for</h2>
+<p>This page is in English, but the app itself, its buttons and the name it shows in your phone's lists are in Hebrew. Here are the Hebrew names quoted in this guide, with their meaning, so you can recognize them on your screen.</p>
+<ul>
+<li><span lang="he" dir="rtl">מקליט שיחות</span>: the name of the app, "Call Recorder".</li>
+<li><span lang="he" dir="rtl">מקליט שיחות – שקט</span>: the silent speech engine you choose under text-to-speech settings, "Call Recorder – Silent".</li>
+<li><span lang="he" dir="rtl">שיחות וואטסאפ וטלגרם</span>: the switch for WhatsApp and Telegram calls.</li>
+<li><span lang="he" dir="rtl">להקליט את שני הצדדים – איך?</span>: "Record both sides – how?", the 5-step Shizuku setup inside the app.</li>
+<li><span lang="he" dir="rtl">בדיקת שני הצדדים</span>: "Test both sides", the quick test whose recording is deleted afterward.</li>
+<li><span lang="he" dir="rtl">לתמלל ולסכם</span>: "Transcribe and summarize". The transcript you get is in Hebrew.</li>
+<li><span lang="he" dir="rtl">שיחת אינטרנט</span>: "Internet call", the file name used when the other side's contact name is not available.</li>
+</ul>
+<h3>Where this guide applies</h3>
+<p>The recorder is an Android app that you download as an APK file from this website. It does not work on iPhone; for iPhone there is a separate guide. The legal note refers to Israeli law, and the checks on real phones were done on a Redmi Note 14 and a Galaxy S26. On other phones, the instructions are the same method but have not been tested by us yet.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Does the other side hear that the call is being recorded?</summary><p>No. The app itself plays no announcement and makes no beep. And when you record with the button of Google's dialer, the silent engine silences the "This call is being recorded" announcement – tested on the Redmi Note 14.</p></details>
+  <details><summary>How do I cancel the "This call is now being recorded" announcement on Xiaomi?</summary><p>Install Call Recorder, and then Settings → Additional settings → Languages &amp; input → Text-to-speech output → Preferred engine → "<span lang="he" dir="rtl">מקליט שיחות – שקט</span>" (Call Recorder – Silent). From now on, when you tap "Record" in the dialer, the announcement is not heard.</p></details>
+  <details><summary>Why is the record button in the dialer gray?</summary><p>In Google's dialer the button lights up only after the other side answers. Wait for the answer and then tap. You have to tap it again in every call.</p></details>
+  <details><summary>Do you hear both sides even with headphones?</summary><p>Yes, with the dialer's recording (tier A) and Shizuku mode (tier B), because both record the call's line. With microphone-only recording, with headphones only your own voice is captured.</p></details>
+  <details><summary>What happens after I restart the phone?</summary><p>The silent engine stays in place. Shizuku shuts off, and until you open it and tap "Start" calls are recorded from the microphone only. The recorder sends a reminder notification.</p></details>
+  <details><summary>Does the silent engine silence other things too?</summary><p>Yes. It silences every read-aloud that uses the system's speech engine, for example text-to-speech. Need read-aloud? Choose Google's engine again on the same screen.</p></details>
+  <details><summary>Why does the other side sound faint in the recording?</summary><p>This happens only with microphone recording: when the phone is held to the ear, the other side's voice comes out of the small speaker near the ear, and the microphone picks it up faintly. On speaker it is captured well. With headphones and Bluetooth it is not captured – that is what tiers A and B are for.</p></details>
+  <details><summary>What are restricted settings, and why do I need to approve them?</summary><p>From Android 13, an app installed from a file and not from the store needs an extra approval before you can turn on an accessibility service for it. Settings → Apps → Call Recorder → the three dots → Allow restricted settings.</p></details>
+  <details><summary>Does the app send the recordings to the internet?</summary><p>No. The app has no internet permission at all. Recordings are saved only on the phone. Only when you tap "Transcribe and summarize" is the recording opened in the call log on the website, by your choice.</p></details>
+  <details><summary>Where are the recordings saved?</summary><p>In the folder Recordings/Maklit Sichot in the phone's storage, as an m4a file with the contact's name or number, date and time.</p></details>
+  <details><summary>Does it also record WhatsApp calls?</summary><p>Yes. With Shizuku it records both sides in a WhatsApp call, both held to the ear and on speaker (in a video call), (tested on a Galaxy S26, version 1.3.2), and the recording is saved under the contact's name (tested on a Galaxy S26, version 1.3.4). Without Shizuku it is experimental, microphone only, and you hear the other side well only on speaker.</p></details>
+  <details><summary>Is the app verified by Google?</summary><p>Yes, in this sense: the developer passed Google's identity verification, and the app is registered with Google with its signing key (Android developer verification). It does not mean that Google reviewed the app, only that it is known who published it. When Android starts blocking, in 2027, installs from files of developers who are not verified, Call Recorder will keep installing as usual.</p></details>
+  <details><summary>Why is the app not on Google Play?</summary><p>Google restricts apps on the store that record calls through an accessibility service. That is why it comes as a file from the website, with a SHA-256 fingerprint to check that the file was not changed. The file is signed with a key registered in Google's developer verification.</p></details>
+  <details><summary>Am I allowed to record a call without the other side knowing?</summary><p>Under Israel's Secret Monitoring Law, 5739-1979, you may record a call you are a party to. Recording a call between other people is prohibited. This is general information, not legal advice. It is Israeli law; other countries have different rules, so check the law where you are.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, no sign-up, no ads and no limits.</p></details>
+</section>
+<!--/seo-txt-->
