@@ -1,0 +1,166 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tochen_tirgum_voice_en",
+ "title": "Hebrew voice translator – speak and hear it in English, free",
+ "description": "Hebrew voice translator, free: speak Hebrew and hear it in English. Conversation mode for two people on one phone, voice messages, 23 languages, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How does the voice translator work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap the microphone and speak. Your speech is transcribed and translated, and you can hear the translation by tapping the 🔊 button. In Conversation mode the translation is read aloud automatically.\"}}, {\"@type\": \"Question\", \"name\": \"Can I translate a WhatsApp voice message?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Save the message as a file, tap 🎧 Recording and choose it. It is transcribed and translated into English.\"}}, {\"@type\": \"Question\", \"name\": \"Is the voice translator free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with no sign-up and no app. It works right from the browser.\"}}, {\"@type\": \"Question\", \"name\": \"Which languages can I speak?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hebrew, English, Arabic, Russian, French, Spanish, Amharic and more – any language in which your browser recognizes speech.\"}}, {\"@type\": \"Question\", \"name\": \"Why is the microphone not working?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You need to allow the browser to use the microphone (the lock icon next to the address bar). Firefox does not support speech recognition – open the page in Chrome instead.\"}}, {\"@type\": \"Question\", \"name\": \"Is the voice translation really free here?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The translator is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does the translator work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page works in the browser on your phone and on your computer, and you do not need to install an app. You can also speak into the microphone and photograph text.\"}}, {\"@type\": \"Question\", \"name\": \"Do you save my translations?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The history of your translations is saved only on your device. In Chrome on a computer, the translation itself is also done on your computer.\"}}, {\"@type\": \"Question\", \"name\": \"Can I rely on the translation for an official document?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The translation is good for understanding a text and for everyday correspondence. For a legal, medical or official document that you submit or sign, you need a professional translator.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-en.js\" defer></script>",
+ "og_title": "Hebrew voice translator – speak and listen",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "English to Hebrew translator",
+   "/kelim/tochen/tirgum/en/"
+  ],
+  [
+   "Voice translation",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Hebrew voice translator: speak, and hear the translation in English</h1>
+  <p class="sub">Tap the microphone and speak, and the translation appears and is read aloud. In "Conversation mode", two people can talk in two languages through one phone. You can also translate a voice message that you got on WhatsApp.</p>
+  <p class="tg-free">🔒 Free · No sign-up · In Chrome on a computer, typed text is translated on your computer</p>
+</header>
+<div class="tool tg" id="tg-app" data-from="auto" data-to="en" data-ex-src="Excuse me, how do I get to the train station from here?" data-ex-out="Excuse me, how do I get to the train station from here?">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Translate from</span><select id="tg-from" aria-label="Source language"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Swap the languages" title="Swap the languages">⇄</button>
+    <label class="tg-l"><span class="sr">Translate to</span><select id="tg-to" aria-label="Target language"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Type or paste text here, tap the microphone and speak, or photograph a sign or a letter with 📷" aria-label="Text to translate"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Speak instead of typing">🎙️<span>Speak</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Translate from a photo or screenshot">📷<span>Photo</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Translate a document: PDF, Word or TXT">📄<span>Document</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Translate a voice message or recording">🎧<span>Recording</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Read the source text aloud">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Clear">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="Translation"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Read the translation aloud">🔊<span>Read aloud</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Reading speed"><option value="0.75">Slow</option><option value="1" selected>Normal</option><option value="1.25">Fast</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Copy">📋<span>Copy</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Download the translation as a Word file">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Send on WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Translate</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">To translate on your computer, Chrome downloads the translation model for these languages once. After that it is fast and works even without an internet connection.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Conversation mode</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Personal glossary</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 History</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Aa Larger text</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Conversation mode">
+    <p class="note">Two people, two languages, one phone. Each person taps their own button and speaks, and the translation is read aloud to the other person.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l"><span lang="he" dir="rtl">עברית</span></span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Personal glossary">
+    <p class="note">A word or phrase that you want translated the same way every time: a company name, a professional term, a nickname. The translator will use your translation each time.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="In the original (for example: ועד מנהל)" aria-label="The word in the original" required>
+      <input id="tg-gl-b" placeholder="My translation (for example: Board)" aria-label="Your preferred translation" required>
+      <button class="btn btn-gold btn-sm" type="submit">Add</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="History">
+    <p class="note">Your latest translations, saved only on this device. Tap one to bring it back to the screen.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Clear history</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A free voice translator, right in your browser</h2>
+  <p>A voice translator saves you the typing: you say the sentence, and it is translated and read aloud. It is perfect when your hands are busy, when you cannot type in the other language, and when you need to talk to someone right now – in a shop, at a clinic, on the street in Israel or with an employee.</p>
+  <h3>Conversation mode: one phone, two languages</h3>
+  <p>Open "Conversation mode". Each person taps their own button and speaks their own language – here, Hebrew and English – and the translation is read aloud to the other person. The conversation stays on the screen, so you can scroll and see what each person said.</p>
+  <h3>Translate a WhatsApp voice message</h3>
+  <p>Got a voice message in a language you do not understand? Save it from WhatsApp (Share → Save to Files), tap 🎧 Recording here and choose the file. The recording is transcribed in the cloud and translated into English. This also works on other short recordings.</p>
+  <h3>Read the translation aloud, slowly</h3>
+  <p>The 🔊 button reads the translation aloud. You can choose a slow pace, so the other person understands, or so you can repeat after it and learn the pronunciation. Reading aloud uses the voices that are installed on your device.</p>
+  <h3>What you need for it to work</h3>
+  <p>Speech recognition works in Chrome, Edge and Safari, on a phone and on a computer. The first time, the browser asks for permission to use the microphone. Speak close to the phone, in short and clear sentences, and let the other person finish before you answer.</p>
+  <h3>A conversation in two languages</h3>
+  <p>On a trip, in a shop or with a neighbor: each person speaks their own language, and the translation is read aloud. It works best in a quiet place, in short sentences.</p>
+  <h3>How to use it: voice translation in three steps</h3>
+  <p>Put your text in the top box: type or paste it, speak it, or photograph it. Check that the source and target languages are right – on this page they are already preset: the source language is detected automatically and the target language is English. The translation appears in the second box, and from there you can copy it, listen to it, or send it on WhatsApp. If something did not come out well, fix the source and translate again.</p>
+  <h3>All the translator's tools on one page</h3>
+  <p>Next to the text box there is a microphone for dictation and a 📷 button for translating from a photo or screenshot. Next to the translation there are buttons to read it aloud, copy it and send it on WhatsApp. In "Conversation mode" two people speak, each in their own language, and hear the translation. In "Personal glossary" you save terms and names that come up often, so they are always translated the same way. And History keeps your latest translations on your device only.</p>
+  <h3>Tips for a more accurate translation</h3>
+  <p>Write short, complete sentences, with a period at the end of each one. Avoid abbreviations and slang that only people who know you understand. It is worth saving names of people, companies and places in the personal glossary. It is better to translate long text paragraph by paragraph, so each part is easier to check. And for an important document – a contract, a medical document or any other official document – the translation here helps you understand, but for anything you sign or submit you need a professional translator.</p>
+  <h3>Who a voice translator is for</h3>
+  <p>Students, new immigrants and their families, business owners who write to customers and suppliers, travelers, and anyone who received a message or a document in a language they cannot read. The buttons, explanations and examples here are in English, so you do not need to know Hebrew to use the translator.</p>
+  <h3>Privacy, price and limits</h3>
+  <p>The translator is free, with no sign-up and no ads. In Chrome on a computer, text that you type or paste is translated on your computer and does not leave it. Photos and recordings are processed on a server (see the questions below). On a phone there is a generous daily quota. You do not need to install an app: the page works in the browser on your phone and on your computer, and you can bookmark it and come back whenever you need it.</p>
+  <h3>More translation pages</h3>
+  <p><a class="gold" href="/kelim/tochen/tirgum/en/">Translate English to Hebrew</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/">Translate Hebrew to English (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/">Translate Arabic to Hebrew (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/">Translate Hebrew to Arabic (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/">Translate Russian to Hebrew (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/mitzlema/en/">Translate Hebrew photo to English</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/">Translate Hebrew to Russian (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/">Translate French to Hebrew (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/">Translate Spanish to Hebrew (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/">Translate Amharic to Hebrew (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/mismachim/">Document translation (Hebrew)</a>. To transcribe a recording before translating, use  <a class="gold" href="/kelim/tamlul/en/">the transcription tool</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="vk-x">
+<h2 id="vk-x">The Hebrew voice translator: what to expect</h2>
+<p>This page is set up for speaking Hebrew and reading or hearing the result in English. With the source language on "Detect language automatically" and the translation language on English, the microphone listens for Hebrew when the text box is empty. Tap 🎙️ Speak, say a sentence, and the words appear in the top box with the English translation below. Tap 🔊 to hear it. If you type or paste text first, the tool detects its language and listens in that language instead.</p>
+<h3>Conversation mode with Hebrew and English</h3>
+<p>In "Conversation mode" there are two buttons: one for Hebrew and one for the other language, which is English on this page. Each person taps their own button, speaks, and the translation is read aloud to the other person. The conversation stays on the screen, newest line first. Conversation mode works in Chrome and Edge.</p>
+<h3>Voice messages and recordings</h3>
+<p>Use 🎧 Recording for a voice message or an audio file of up to about 5 minutes (5 MB), such as ogg, mp3 or m4a. If the source language is on automatic detection (or anything other than Hebrew), the translation server listens to the recording, writes it down and translates it in one step. If you set the source language to Hebrew, the recording goes through the same Hebrew transcription as the transcription tool, and the text is then translated. A long recording in Hebrew is better handled in the transcription tool, and you can paste the text here afterwards.</p>
+<h3>The limits, at a glance</h3>
+<ul>
+<li>Recordings: up to about 5 minutes, and up to 15 a day.</li>
+<li>Photos: up to 15 a day, with the 📷 Photo button.</li>
+<li>Documents: the first 60,000 characters.</li>
+<li>Languages: 23, with automatic detection of the source language.</li>
+<li>Price: free, no sign-up, no ads.</li>
+</ul>
+<h3>When the voice or the microphone does not work</h3>
+<p>If the browser asks for permission, allow the microphone (the lock icon next to the address bar). Firefox does not support speech recognition, so open the page in Chrome. If your device has no English voice, the translation is still written on the screen, and you can add a voice in the device language settings. The history of your translations stays on your device only.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How does the voice translator work?</summary><p>Tap the microphone and speak. Your speech is transcribed and translated, and you can hear the translation by tapping the 🔊 button. In Conversation mode the translation is read aloud automatically.</p></details>
+  <details><summary>Can I translate a WhatsApp voice message?</summary><p>Yes. Save the message as a file, tap 🎧 Recording and choose it. It is transcribed and translated into English.</p></details>
+  <details><summary>Is the voice translator free?</summary><p>Yes, with no sign-up and no app. It works right from the browser.</p></details>
+  <details><summary>Which languages can I speak?</summary><p>Hebrew, English, Arabic, Russian, French, Spanish, Amharic and more – any language in which your browser recognizes speech.</p></details>
+  <details><summary>Why is the microphone not working?</summary><p>You need to allow the browser to use the microphone (the lock icon next to the address bar). Firefox does not support speech recognition – open the page in Chrome instead.</p></details>
+  <details><summary>Is the voice translation really free here?</summary><p>Yes. The translator is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does the translator work on a phone too?</summary><p>Yes. The page works in the browser on your phone and on your computer, and you do not need to install an app. You can also speak into the microphone and photograph text.</p></details>
+  <details><summary>Do you save my translations?</summary><p>The history of your translations is saved only on your device. In Chrome on a computer, the translation itself is also done on your computer.</p></details>
+  <details><summary>Can I rely on the translation for an official document?</summary><p>The translation is good for understanding a text and for everyday correspondence. For a legal, medical or official document that you submit or sign, you need a professional translator.</p></details>
+</section>
+<!--/seo-txt-->
