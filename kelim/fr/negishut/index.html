@@ -4,14 +4,14 @@
 <meta charset="utf-8"><script>(function(){var N="https://hakelim.com",O="gilad-rachamim.github.io",L=location,k;function go(){try{var d={},n=0,ks=[],i,v,e;for(i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.sort(function(a,b){return localStorage.getItem(a).length-localStorage.getItem(b).length});for(i=0;i<ks.length;i++){k=ks[i];v=localStorage.getItem(k);e=encodeURIComponent(k).length+encodeURIComponent(v).length+12;if(n+e>1400000)continue;d[k]=v;n+=e}L.replace(N+L.pathname+L.search+(ks.length?"#__mig="+encodeURIComponent(JSON.stringify({d:d,h:L.hash})):L.hash))}catch(x){L.replace(N+L.pathname+L.search+L.hash)}}try{if(L.hostname===O){var im=new Image(),t=setTimeout(function(){im.onload=null},5000);im.onload=function(){clearTimeout(t);go()};im.src=N+"/assets/mig-ready.png?p="+Date.now()}else if(L.hash.indexOf("#__mig=")===0){if(document.referrer.indexOf("https://"+O+"/")!==0){history.replaceState(null,"",L.pathname+L.search);return}var o=JSON.parse(decodeURIComponent(L.hash.slice(7)));for(k in o.d)if(localStorage.getItem(k)===null)localStorage.setItem(k,o.d[k]);history.replaceState(null,"",L.pathname+L.search+(o.h||""))}}catch(x){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Déclaration d’accessibilité | Outils de Gilad Rachamim</title>
-<meta name="description" content="L’accessibilité du site d’outils de Gilad Rachamim : WCAG 2.2 AA et SI 5568. Ce qui est fait, ce qui reste imparfait et comment nous écrire.">
+<meta name="description" content="L’accessibilité du site d’outils de Gilad Rachamim : WCAG 2.2 AA et SI 5568. Ce qui est fait, ce qui reste imparfait et comment m’écrire.">
 <link rel="canonical" href="https://hakelim.com/kelim/fr/negishut/">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Outils gratuits · hakelim.com">
 <meta property="og:title" content="Déclaration d’accessibilité">
-<meta property="og:description" content="L’accessibilité du site d’outils de Gilad Rachamim : WCAG 2.2 AA et SI 5568. Ce qui est fait, ce qui reste imparfait et comment nous écrire.">
+<meta property="og:description" content="L’accessibilité du site d’outils de Gilad Rachamim : WCAG 2.2 AA et SI 5568. Ce qui est fait, ce qui reste imparfait et comment m’écrire.">
 <meta property="og:image" content="https://hakelim.com/assets/og-kelim.jpg?v=cc7578e4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -133,11 +133,11 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
       <li><b>Accès au contenu :</b> au début de chaque page se trouve un lien « Aller au contenu », qui apparaît à la première pression sur Tab.</li>
       <li><b>Lecteur d’écran :</b> chaque page a une structure claire (en-tête, navigation, contenu, pied de page) et des titres dans l’ordre. Chaque champ a une étiquette, chaque image a un texte alternatif, et les boutons ont un nom clair, y compris ceux qui n’ont qu’une icône.</li>
       <li><b>Messages qui changent :</b> les résultats et réponses qui apparaissent sans recharger la page sont aussi lus par le lecteur d’écran. Les boutons de choix indiquent au lecteur d’écran ce qui est sélectionné.</li>
-      <li><b>Contraste :</b> le texte utilise des couleurs au contraste suffisant pour la lecture, selon l’exigence (4,5 pour 1 pour le texte courant).</li>
-      <li><b>Agrandissement :</b> on peut agrandir le texte jusqu’à deux fois dans le navigateur, et le site s’adapte à toute largeur d’écran, sans défilement horizontal.</li>
+      <li><b>Contraste :</b> le texte utilise des couleurs au contraste suffisant pour la lecture, selon l’exigence (4,5:1 pour le texte courant).</li>
+      <li><b>Agrandissement :</b> on peut agrandir le texte jusqu’au double de sa taille dans le navigateur, et le site s’adapte à toute largeur d’écran, sans défilement horizontal.</li>
       <li><b>Boutons de taille confortable :</b> les boutons et les liens sont assez grands pour être touchés du doigt.</li>
       <li><b>Moins de mouvement :</b> ceux qui ont activé « réduire les animations » sur leur appareil voient le site sans animations.</li>
-      <li><b>Bouton de réglages d’accessibilité :</b> en haut des pages du site d’outils se trouve un bouton de réglages : taille du texte, contraste, soulignement des liens, sans mouvement et mode sombre. Il est intégré au site et n’est pas un widget externe, et vous pouvez continuer à utiliser aussi les outils de votre appareil (agrandissement, lecteur d’écran). Les pages du mohel n’ont pas ce bouton.</li>
+      <li><b>Bouton de réglages d’accessibilité :</b> en haut des pages du site d’outils se trouve un bouton de réglages : taille du texte, contraste, soulignement des liens, sans mouvement et mode sombre. Il est intégré au site et n’est pas un widget externe, et vous pouvez aussi continuer à utiliser les outils de votre appareil (agrandissement, lecteur d’écran). Les pages du mohel n’ont pas ce bouton.</li>
     </ul>
   </section>
 
@@ -161,7 +161,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
   <section class="kh-sec">
     <h2>Bloqué par la vérification « Je ne suis pas un robot » ?</h2>
     <div class="story">
-      <p>Nous avons préparé un guide accessible aux aveugles : les étapes avec le lecteur d’écran, une zone d’entraînement et une lettre prête à envoyer à un référent accessibilité. <a class="gold" href="/kelim/negishut/ani-lo-robot/">Vers le guide « Je ne suis pas un robot » (en hébreu)</a>.</p>
+      <p>J’ai préparé un guide accessible aux personnes aveugles : les étapes avec le lecteur d’écran, une zone d’entraînement et une lettre prête à envoyer à un référent accessibilité. <a class="gold" href="/kelim/negishut/ani-lo-robot/">Vers le guide « Je ne suis pas un robot » (en hébreu)</a>.</p>
       <p>Bloqué par une vérification à la banque, à la caisse maladie ou sur gov.il ? <a class="gold" href="/kelim/negishut/imutim-baplikatsiot/">Vérification d’identité dans les applications pour les aveugles (en hébreu)</a>.</p>
     </div>
   </section>
