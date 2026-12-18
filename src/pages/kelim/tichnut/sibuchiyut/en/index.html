@@ -1,0 +1,137 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tichnut_sibuchiyut_en",
+ "title": "Big O Time Complexity Calculator: Data Structures & Sorts",
+ "description": "Big O time complexity calculator: pick n and see how many operations and how much time O(log n), O(n), O(n log n), O(n²) and O(2ⁿ) take. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-ltr{direction:ltr;text-align:left}.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}.sb-n{display:flex;align-items:center;gap:.6rem}.sb-n b{font-family:var(--serif);font-size:1.6rem;color:var(--cream);direction:ltr;min-width:7rem;text-align:center}.sb-t{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}.sb-t th,.sb-t td{padding:.45rem .35rem;border-bottom:1px solid var(--line);color:var(--parchment);text-align:right}.sb-t thead th{color:var(--muted);font-weight:400;font-size:.82rem}.sb-t tbody th{color:var(--cream);font-family:ui-monospace,Consolas,monospace;white-space:nowrap;text-align:left}.sb-t tr.ok td:nth-child(3){color:#9fd39b}.sb-t tr.bad td:nth-child(3){color:#f0a39b}.sb-t tr.ex td{color:var(--muted);font-size:.8rem;padding-top:0;border-bottom:1px solid var(--line)}.sb-t tr.ok,.sb-t tr.bad{border-bottom:0}.sb-t tr.ok td,.sb-t tr.ok th,.sb-t tr.bad td,.sb-t tr.bad th{border-bottom:0}.tn-h{margin-top:1.6rem;color:var(--cream);font-size:1.2rem}.sb-cs{overflow-x:auto;margin-top:.5rem}.sb-cs table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:30rem}.sb-cs th,.sb-cs td{padding:.4rem .35rem;border-bottom:1px solid var(--line);text-align:center;color:var(--parchment)}.sb-cs thead th{color:var(--gold);font-weight:600}.sb-cs tbody th{text-align:right;color:var(--cream);font-weight:600}.sb-cs td{direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:.82rem}.sb-cs td.g{color:#9fd39b}.sb-cs td.r{color:#f0a39b}@media print{.topbar,.site-foot,.crumbs,.no-print{display:none!important}body{background:#fff}.sb-cs th,.sb-cs td,.sb-t th,.sb-t td{color:#000}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is time complexity?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is how much the running time grows as the input grows. O(n) grows in proportion to n, and O(n²) grows with its square. The calculator shows it in seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Up to what n does an O(n²) solution run in one second?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"About 10,000 in C++, at 10⁸ operations per second. The calculator works it out from what you choose.\"}}, {\"@type\": \"Question\", \"name\": \"What is the complexity of a hash table?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Search, insert and delete are O(1) on average. It appears in the table with notes.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print it?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, there is a \\\"Print a cheat sheet\\\" button.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on your phone or computer, and there is nothing to install.\"}}, {\"@type\": \"Question\", \"name\": \"How do I find the complexity of my code?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Count nested loops. One loop over all the items is O(n), two nested loops are O(n²), and halving at every step is O(log n). Also watch for operations that look simple but are O(n) themselves, like searching a list.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between O(n log n) and O(n²) in numbers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For n = 1,000,000, O(n log n) is about 20 million operations, under a second. O(n²) is a trillion operations, several hours even in a fast language.\"}},{\"@type\": \"Question\", \"name\": \"What do O(1), O(log n) and O(n) mean in plain words?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"O(1) means the cost does not depend on the input size, like reading one array cell by index. O(log n) means the work grows very slowly because the range is halved at each step, like binary search. O(n) means the work grows in step with the input, like one pass over a list.\"}},{\"@type\": \"Question\", \"name\": \"Is the calculator only in Hebrew, or only for Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Complexity is a general topic, and the numbers and tables work for anyone. Only some links, such as the interview simulator and the tool request page, are in Hebrew.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-en.js\" defer></script><script src=\"/assets/tichnut-sibuchiyut-en.js\" defer></script>",
+ "og_title": "Big O in real numbers: how long will it actually take?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Big O complexity",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Big O time complexity calculator by n</h1>
+  <p class="sub">O(n²) sounds abstract until you see that a million items take almost 3 hours. Pick n, compare the growth rates, and see the largest input your solution can handle in time.</p>
+</header>
+<div class="tool">
+  <div class="field no-print"><label for="sb-n">Input size n</label>
+    <div class="sb-n"><input id="sb-n" type="range" min="0" max="9" step="0.01"><b id="sb-n-v"></b></div>
+  </div>
+  <div class="tn-row no-print">
+    <div class="field"><label for="sb-nn">Or type n</label><input id="sb-nn" type="number" min="1" class="tn-ltr"></div>
+    <div class="field"><label for="sb-lim">Time limit (seconds)</label><input id="sb-lim" type="number" min="0.001" step="0.5" class="tn-ltr"></div>
+  </div>
+  <div class="field no-print"><label for="sb-ops">Simple operations per second</label><select id="sb-ops"><option value="10000000">10 million – Python</option><option value="100000000">100 million – Java / C++ (common estimate)</option><option value="1000000000">1 billion – very fast C++</option></select></div>
+  <table class="sb-t">
+    <thead><tr><th>Complexity</th><th>Operations</th><th>Time</th><th>Max n in <span id="sb-lim-l"></span>  sec</th></tr></thead>
+    <tbody id="sb-rows"></tbody>
+  </table>
+
+  <h2 class="tn-h">Data structures: what each operation costs</h2>
+  <div class="sb-cs"><table>
+    <thead><tr><th>Structure</th><th>Access</th><th>Search</th><th>Insert</th><th>Delete</th></tr></thead>
+    <tbody>
+      <tr><th>Array</th><td class="g">O(1)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+      <tr><th>Dynamic array (at the end)</th><td class="g">O(1)</td><td>O(n)</td><td class="g">O(1)*</td><td class="g">O(1)</td></tr>
+      <tr><th>Linked list</th><td>O(n)</td><td>O(n)</td><td class="g">O(1)**</td><td class="g">O(1)**</td></tr>
+      <tr><th>Stack / queue</th><td>O(n)</td><td>O(n)</td><td class="g">O(1)</td><td class="g">O(1)</td></tr>
+      <tr><th>Hash table</th><td>—</td><td class="g">O(1)*</td><td class="g">O(1)*</td><td class="g">O(1)*</td></tr>
+      <tr><th>Balanced search tree</th><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+      <tr><th>Unbalanced search tree</th><td class="r">O(n)</td><td class="r">O(n)</td><td class="r">O(n)</td><td class="r">O(n)</td></tr>
+      <tr><th>Heap</th><td>O(1) min</td><td>O(n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+    </tbody></table></div>
+  <p class="note">* Average case / amortized. ** When you already hold a pointer to the position. For an unbalanced tree, the worst case.</p>
+
+  <h2 class="tn-h">Sorting algorithms</h2>
+  <div class="sb-cs"><table>
+    <thead><tr><th>Sort</th><th>Best</th><th>Average</th><th>Worst</th><th>Memory</th><th>Stable</th></tr></thead>
+    <tbody>
+      <tr><th>Bubble / Insertion</th><td class="g">O(n)</td><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="g">O(1)</td><td>✓</td></tr>
+      <tr><th>Selection</th><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="r">O(n²)</td><td class="g">O(1)</td><td>✗</td></tr>
+      <tr><th>Merge sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td><td>✓</td></tr>
+      <tr><th>Quick sort</th><td>O(n log n)</td><td>O(n log n)</td><td class="r">O(n²)</td><td>O(log n)</td><td>✗</td></tr>
+      <tr><th>Heap sort</th><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td class="g">O(1)</td><td>✗</td></tr>
+      <tr><th>Counting / Radix</th><td class="g">O(n+k)</td><td class="g">O(n+k)</td><td class="g">O(n+k)</td><td>O(n+k)</td><td>✓</td></tr>
+    </tbody></table></div>
+  <p class="note">Stable = equal items keep their original order. k = the range of values. No comparison sort beats O(n log n) in the worst case.</p>
+  <p class="disclaimer">The times are rough orders of magnitude: constants, caching and the language can change them a lot. The rule of thumb of "about 10⁸ operations per second" is common in contests and exams.</p>
+  <div class="share-row no-print">
+    <button class="btn btn-line btn-sm" type="button" id="sb-print">Print a cheat sheet</button>
+    <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Big O in real numbers plus data structure and sorting tables, for algorithms courses and interviews. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a study buddy</a>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Big O in real numbers: how long it will actually take</h2>
+  <p>Choose the input size n, a time limit, and how many operations per second your language manages (Python, Java and C++, or very fast C++). The table shows, for every complexity from O(log n) to O(2ⁿ), how many operations that is, how long it takes, and the largest n that still fits in the time limit.</p>
+  <h3>Cheat sheets for review</h3>
+  <p>The page has a data structures table with the cost of access, search, insert and delete for an array, a linked list, a hash table, a tree and a heap. It also has a sorting table: best, average and worst case, memory and stability. You can print a one-page summary.</p>
+  <p>The times are orders of magnitude, and the rule of thumb of about 10⁸ operations per second is common in contests and exams. To watch a sort run step by step, see  <a class="gold" href="/kelim/tichnut/miunim/">sorting algorithm visualizer (Hebrew)</a>. To practice, try the  <a class="gold" href="/kelim/tichnut/simulator/">interview simulator (Hebrew)</a>.</p>
+  <h3>Example</h3>
+  <p>Say n = 100,000 and the limit is one second. O(n log n) is about 1.7 million operations, which passes quickly in any language. O(n²) is 10 billion operations, which will not finish in one second even in C++. This is how you know before writing any code whether an algorithm will pass, and it saves a lot of trial and error.</p>
+  <h3>For an exam, a contest or an interview</h3>
+  <p>In job interviews and programming contests you are asked for the complexity of your solution and whether it will fit the time limit. The calculator answers that in numbers, and the data structure and sorting tables give you what you need to remember by heart.</p>
+  <h3>Python, Java or C++</h3>
+  <p>Speed depends on the language: Python is slower, Java and C++ are faster. Choose your language and the table updates. The numbers are orders of magnitude, not a measurement of a particular computer.</p>
+  <h3>Why it is free</h3>
+  <p>Gilad Rachamim's tools are built as an act of kindness: no payment, no ads and no sign-up, so anyone can use them. If you want to help, send this page to a friend who could use it. Missing a tool? You can  <a class="gold" href="/kelim/bakasha/en/">request a new tool (in Hebrew)</a>.</p>
+<h3>How to find the complexity of your code</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>One loop over all the items: O(n).</li>
+    <li>A loop inside a loop, both over all the items: O(n²). For example, checking every possible pair.</li>
+    <li>A loop that halves the range at every step, like binary search: O(log n). For a million items that is only about 20 steps.</li>
+    <li>Sorting, or halving where every level passes over all the items: O(n log n).</li>
+    <li>A recursion that calls itself twice at every step, like naive Fibonacci: O(2ⁿ). Already at n = 50 it will not finish.</li>
+  </ul>
+  <h3>A common trap: O(n²) hiding in one line</h3>
+  <p>The code <code>for x in a: if x in b: ...</code> looks like a single loop. But if <code>b</code> is a list, the check <code>x in b</code> scans the whole list, and the total is O(n²). Turn <code>b</code> into a set with <code>set(b)</code>, and the check drops to O(1) on average. The same goes for <code>list.pop(0)</code> in Python: it shifts all the items, so for a queue use<code>collections.deque</code>.</p>
+  <h3>Memory is complexity too</h3>
+  <p>Besides time there is space complexity: how much memory the algorithm needs. A standard merge sort needs O(n) extra memory, while heap sort manages with O(1). An n-by-n matrix takes O(n²), and for n = 100,000 that is already ten billion cells, far more than fits in the memory of an ordinary computer.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="sb-en-ref">
+<h2 id="sb-en-ref">Quick reference: reading the Big O table</h2>
+<p>The calculator lists nine common growth rates, from O(1) to O(n!). Each row shows how many operations the algorithm performs for your n, how long that takes at your chosen speed, and the largest n that still fits inside your time limit. The slider covers sizes from tiny inputs up to a billion items, and you can type an exact n instead.</p>
+<h3>How the time is calculated</h3>
+<p>The time is simply the number of operations divided by the operations per second you pick: 10 million for Python, 100 million for Java or C++ as a common estimate, or 1 billion for very fast C++. Results appear as microseconds, milliseconds, seconds, minutes, hours, days or years. If a result is longer than the age of the universe, the table says so.</p>
+<h3>What each growth rate usually means</h3>
+<ul>
+<li>O(1): reading an array cell by index, or a hash lookup.</li>
+<li>O(log n): binary search, or an operation in a balanced tree.</li>
+<li>O(√n): a naive primality test.</li>
+<li>O(n): one pass over an array.</li>
+<li>O(n log n): a good sort such as merge sort, heap sort, or quick sort on average.</li>
+<li>O(n²): two nested loops, such as bubble sort.</li>
+<li>O(n³): naive matrix multiplication, or Floyd–Warshall.</li>
+<li>O(2ⁿ): going through all subsets.</li>
+<li>O(n!): going through all arrangements (permutations).</li>
+</ul>
+<h3>Language and region</h3>
+<p>The calculator and the tables are general and work the same for everyone. The page runs in the browser, needs no sign-up and stores nothing. A few links, such as the interview simulator and the tool request page, lead to Hebrew pages.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is time complexity?</summary><p>It is how much the running time grows as the input grows. O(n) grows in proportion to n, and O(n²) grows with its square. The calculator shows it in seconds.</p></details>
+  <details><summary>Up to what n does an O(n²) solution run in one second?</summary><p>About 10,000 in C++, at 10⁸ operations per second. The calculator works it out from what you choose.</p></details>
+  <details><summary>What is the complexity of a hash table?</summary><p>Search, insert and delete are O(1) on average. It appears in the table with notes.</p></details>
+  <details><summary>Can I print it?</summary><p>Yes, there is a "Print a cheat sheet" button.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes. The page opens in the browser on your phone or computer, and there is nothing to install.</p></details>
+  <details><summary>How do I find the complexity of my code?</summary><p>Count nested loops. One loop over all the items is O(n), two nested loops are O(n²), and halving at every step is O(log n). Also watch for operations that look simple but are O(n) themselves, like searching a list.</p></details>
+  <details><summary>What is the difference between O(n log n) and O(n²) in numbers?</summary><p>For n = 1,000,000, O(n log n) is about 20 million operations, under a second. O(n²) is a trillion operations, several hours even in a fast language.</p></details>
+  <details><summary>What do O(1), O(log n) and O(n) mean in plain words?</summary><p>O(1) means the cost does not depend on the input size, like reading one array cell by index. O(log n) means the work grows very slowly because the range is halved at each step, like binary search. O(n) means the work grows in step with the input, like one pass over a list.</p></details>
+  <details><summary>Is the calculator only in Hebrew, or only for Israel?</summary><p>No. Complexity is a general topic, and the numbers and tables work for anyone. Only some links, such as the interview simulator and the tool request page, are in Hebrew.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_ichud_pdf_en",
+ "title": "Merge PDF files online: free, no upload, no sign-up",
+ "description": "Merge PDF files online, free, with no limit and no sign-up: pick several PDFs (and images), set the order and get one PDF. Files never leave your device.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ip-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.4rem 1rem;cursor:pointer;color:var(--parchment)}.ip-drop.on{background:rgba(216,178,90,.12)}.ip-drop b{display:block;font-size:1.2rem;margin-bottom:.2rem}.ip-list{list-style:none;padding:0;margin:1rem 0 .4rem}.ip-list li{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:12px;padding:.5rem .6rem;margin-bottom:.45rem}.ip-n{font-weight:800;color:var(--gold);min-width:1.4rem;text-align:center}.ip-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ip-name small{display:block;color:var(--muted);font-size:.82rem}.ip-list button{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:8px;width:2.2rem;height:2.2rem;cursor:pointer}.ip-list button:disabled{opacity:.3}.ip-count{color:var(--muted);font-size:.9rem;margin:.2rem 0}.ip-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.ip-big{font-size:1.4rem;font-weight:800;color:var(--gold)}.ip-box .ok{color:#6fd28a}.ip-box .warn{color:#f0a868}.ip-safe{font-size:.92rem;color:var(--muted)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I merge several PDF files into one file?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose the files (you can pick several at once), arrange them with the up and down arrows, and tap \\\"Merge into one file\\\". After a few seconds a button appears to download the merged file, and on a phone there is a share button too.\"}}, {\"@type\": \"Question\", \"name\": \"Are my files uploaded to the internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The merge happens inside your browser, on your phone or computer. Nothing is sent to any server, so you can also merge medical records, pay slips and personal documents.\"}}, {\"@type\": \"Question\", \"name\": \"Can I merge a PDF with images?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. A JPG or PNG image goes in as a page of its own (A4 size) at the spot where you placed it in the list. That way you can join a PDF form with a photo of an ID card or a receipt.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a limit on the number or size of files?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The site sets no limit. The only limit is your device's memory: dozens of ordinary files go through without a problem. If the merged file is too big to send, you can shrink it with Compress PDF .\"}}, {\"@type\": \"Question\", \"name\": \"What do I do with a PDF that is locked with a password?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Files that need a password to open cannot always be read. The tool skips them and tells you which file was skipped. Then you can open it, save a copy without the password, and try again.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser of your phone or computer, and there is nothing to install.\"}},{\"@type\": \"Question\", \"name\": \"How many PDF files can I merge at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The site does not set a limit. The only limit is your device's memory, and dozens of ordinary files go through without a problem.\"}},{\"@type\": \"Question\", \"name\": \"Does the merged PDF lose quality?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Every page of every PDF is copied into the new file as it is, at the same quality.\"}},{\"@type\": \"Question\", \"name\": \"Can I change the order of the files?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Each file in the list has up and down arrows, and the files are merged in the order shown. You can also remove a file from the list.\"}},{\"@type\": \"Question\", \"name\": \"Do I need to sign up or install anything?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. There is no sign-up, no watermark and nothing to install. The page works in the browser of your phone or computer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-ichud-pdf-en.js\" defer></script>",
+ "og_title": "Merge PDF files online – several files into one, free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשב וטלפון",
+   "/kelim/machshev/"
+  ],
+  [
+   "Merge PDF files online",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Merge PDF files online</h1>
+  <p class="sub">Combine several PDF files, and images too, into one tidy PDF. Choose, arrange and download – with no upload to any website.</p>
+</header>
+<div class="tool">
+  <p class="ip-safe">🔒 Your files go nowhere: the merge happens inside your own phone or computer.</p>
+  <label class="ip-drop" id="ip-drop" for="ip-file"><b>📄 Choose PDF files</b>You can pick several at once, plus JPG or PNG images. On a computer you can also drag them here.<input id="ip-file" type="file" accept="application/pdf,.pdf,image/jpeg,image/png" multiple hidden></label>
+  <p class="ip-count" id="ip-count" aria-live="polite"></p>
+  <ul class="ip-list" id="ip-list"></ul>
+  <div class="field"><label for="ip-name">Name of the merged file</label><input id="ip-name" type="text" placeholder="Documents for the form" maxlength="80"></div>
+  <div class="actions"><button class="btn btn-gold" type="button" id="ip-go" disabled>Merge into one file</button></div>
+  <div class="ip-box" id="ip-box" hidden aria-live="polite">
+    <div class="ip-big" id="ip-size"></div>
+    <p id="ip-msg"></p>
+    <div class="share-row"><a class="btn btn-gold" id="ip-dl" href="#" hidden>⬇️ Download the file</a> <button type="button" class="btn btn-line" id="ip-share" hidden>Share</button></div>
+  </div>
+</div>
+<p class="sub" style="text-align:center">Need the opposite – splitting pages apart? <a href="/kelim/machshev/pitzul-pdf/">Split PDF (Hebrew)</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to merge PDF files into one file</h2>
+  <p>Many online forms ask for "one file": a national insurance claim, a health fund, a bank, a scholarship application or a school assignment. When you have several separate PDF files – a form, a certificate and a pay slip – this tool joins them into one PDF in the order you choose. Select the files, move each one up or down with the arrows, give the file a name and tap "Merge into one file". After a few seconds the merged file is ready to download, and on a phone you can share it straight to WhatsApp or email.</p>
+  <h3>Without uploading your files to any website</h3>
+  <p>Most online PDF mergers upload your files to their server, process them there, and sometimes limit the number of files or add a watermark. Here the merge happens inside the browser itself: the files never leave your device, so you can merge medical records with peace of mind, pay slips and documents that show an ID number. There is no limit set by the site on the number of files, no watermark and no sign-up.</p>
+  <h3>Images too, in the order you set</h3>
+  <p>You can also add a JPG or PNG photo to the list, for example a photo of an ID card or a receipt, and it goes in as a page of its own (A4 size) at the spot where you placed it. Every page of every PDF is copied as it is, at the same quality. Only have photos and no PDFs? There is a dedicated tool for that: <a class="gold" href="/kelim/machshev/tzilumim/">Convert an image to PDF (Hebrew)</a>.</p>
+  <h3>Is the file too big?</h3>
+  <p>When you merge several scans, the file can exceed the size limit of the form you are filling in (usually 2 or 5 MB). In that case, run it through <a class="gold" href="/kelim/machshev/pdf/">Compress PDF (Hebrew)</a>, which makes it smaller without uploading it anywhere. Need to sign or fill in a form as well? <a class="gold" href="/kelim/machshev/chatima/en/">Edit PDF and sign PDF</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="ip-en-1">
+<h2 id="ip-en-1">What this free PDF merger does</h2>
+<p>This page lets you merge PDF files online without handing them to a stranger's server. You pick the files, arrange them, name the result and download one PDF. The tool also accepts JPG and PNG photos, so a scanned form, a certificate and a photo of a receipt can end up in a single document.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Tap "Choose PDF files" and select two or more files. On a computer you can drag them onto the box instead.</li>
+<li>Check the list. Each file shows its size and page count, and the files are merged in the order shown.</li>
+<li>Use the arrows to move a file up or down, or remove a file you added by mistake.</li>
+<li>Type a name for the merged file, or leave the default. The tool saves it as a PDF under that name.</li>
+<li>Tap "Merge into one file", wait a few seconds, then tap "Download the file". On a phone you can also tap "Share" to send it to WhatsApp or email.</li>
+</ol>
+<h3>Why privacy matters when you merge documents</h3>
+<p>The documents people most often combine are the sensitive ones: medical records, pay slips, bank statements, ID cards and application forms. This tool runs in your browser, and the PDF engine it uses is served from this site rather than from a third party. The files you choose are read on your own device and the merged file is built there. The only thing the page remembers on your device is the last file name you typed.</p>
+<h3>What gets merged, and how</h3>
+<p>Every page of every PDF is copied into the new file as it is, at the same quality. A JPG or PNG image becomes a separate A4 page, scaled down to fit inside the margins and centered, and it is never enlarged beyond its own size. If a file is password-protected or damaged, the tool skips it, finishes the rest, and lists the names of the files it could not read.</p>
+<h3>Where this tool helps</h3>
+<ul>
+<li>Sending one attachment to an office that accepts only a single file.</li>
+<li>Putting a form, its supporting certificate and a photo of an ID into one submission.</li>
+<li>Combining several scanned pages from a phone camera or scanner into one document.</li>
+<li>Joining chapters of an assignment or a long report that were saved as separate files.</li>
+</ul>
+<h3>Language and where it works</h3>
+<p>The buttons and messages follow the language of the page. The merge itself works the same for documents in any language, in any country. The first time you use it, the page needs a connection to load the PDF engine; after that, the files you choose never travel anywhere.</p>
+<h3>Related PDF tools</h3>
+<p>Need the opposite of merging? Use Split PDF to pull pages apart. If the merged file is too large for a form, use Compress PDF. To turn photos into a PDF, use Convert an image to PDF, and to sign or fill in a form, use Edit PDF and sign PDF.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I merge several PDF files into one file?</summary><p>Choose the files (you can pick several at once), arrange them with the up and down arrows, and tap "Merge into one file". After a few seconds a button appears to download the merged file, and on a phone there is a share button too.</p></details>
+  <details><summary>Are my files uploaded to the internet?</summary><p>No. The merge happens inside your browser, on your phone or computer. Nothing is sent to any server, so you can also merge medical records, pay slips and personal documents.</p></details>
+  <details><summary>Can I merge a PDF with images?</summary><p>Yes. A JPG or PNG image goes in as a page of its own (A4 size) at the spot where you placed it in the list. That way you can join a PDF form with a photo of an ID card or a receipt.</p></details>
+  <details><summary>Is there a limit on the number or size of files?</summary><p>The site sets no limit. The only limit is your device's memory: dozens of ordinary files go through without a problem. If the merged file is too big to send, you can shrink it with <a class="gold" href="/kelim/machshev/pdf/">Compress PDF (Hebrew)</a>.</p></details>
+  <details><summary>What do I do with a PDF that is locked with a password?</summary><p>Files that need a password to open cannot always be read. The tool skips them and tells you which file was skipped. Then you can open it, save a copy without the password, and try again.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser of your phone or computer, and there is nothing to install.</p></details>
+  <details><summary>How many PDF files can I merge at once?</summary><p>The site does not set a limit. The only limit is your device's memory, and dozens of ordinary files go through without a problem.</p></details>
+  <details><summary>Does the merged PDF lose quality?</summary><p>No. Every page of every PDF is copied into the new file as it is, at the same quality.</p></details>
+  <details><summary>Can I change the order of the files?</summary><p>Yes. Each file in the list has up and down arrows, and the files are merged in the order shown. You can also remove a file from the list.</p></details>
+  <details><summary>Do I need to sign up or install anything?</summary><p>No. There is no sign-up, no watermark and nothing to install. The page works in the browser of your phone or computer.</p></details>
+</section>
+<!--/seo-txt-->

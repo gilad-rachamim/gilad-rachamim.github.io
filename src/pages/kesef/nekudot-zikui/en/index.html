@@ -1,0 +1,120 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kesef_nekudot_zikui_en",
+ "title": "Israel Tax Credit Points Calculator 2026 | Gilad Rachamim's Tools",
+ "description": "Israel tax credit points calculator for 2026, free: children, new immigrants, soldiers, degrees and reserve duty, with the value in shekels. No sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-nekudot-zikui.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How much is a tax credit point worth in 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"₪242 a month, ₪2,904 a year. The credit reduces your tax, at most until the tax reaches zero.\"}}, {\"@type\": \"Question\", \"name\": \"How many tax credit points does every resident get?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"2.25 points for an Israeli resident, and 2.75 for a woman. Children, aliyah, military service, studies or reserve duty add more.\"}}, {\"@type\": \"Question\", \"name\": \"How many tax credit points does a mother get for a young child?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"2.5 in the year of birth, 4.5 in each of the second and third years, 3.5 at age 3, and 2.5 at ages 4 to 5. From age 6 to 17 she gets 2 points per child.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between a father's and a mother's tax credit points?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A mother, or the parent who receives the child allowance, gets 2 points per child aged 6 to 17, and a father or the other parent gets one point. At the younger ages the points are the same.\"}}, {\"@type\": \"Question\", \"name\": \"What do I do with tax credit points on Form 101?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"An employee marks the entitlements on Form 101 at the start of the year and gives it to the employer, and the employer deducts the points from the tax on every pay slip. Someone who did not fill it in can request a refund in the annual return.\"}}, {\"@type\": \"Question\", \"name\": \"How many tax credit points does a reserve duty combat soldier get?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on the days of service in the previous year: 30 to 39 days give half a point, 40 to 49 days 0.75, 50 to 54 days one point, and every additional 5 days adds a quarter point, up to 4 points at 110 days and above. A confirmation from the IDF is required.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator free, and is my data saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Free, with no limit, no sign-up and no ads. The calculation runs in your browser, and the details you typed are not sent to any server.\"}},{\"@type\": \"Question\", \"name\": \"Does the tax credit points calculator work for non-Israelis?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is built for Israeli income tax, so it only makes sense for someone who is, or will be, an Israeli taxpayer, for example a new immigrant planning aliyah. The results are in shekels and follow Israeli rules.\"}},{\"@type\": \"Question\", \"name\": \"Why does the calculator use 2025 numbers for 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The point value is the 2026 value (₪2,904 a year), but the Tax Authority's guide with the number of points for 2026 has not been published yet, so the number of points follows tax year 2025. The page says when it was last checked.\"}},{\"@type\": \"Question\", \"name\": \"What is Form 101?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is the form an employee gives the employer at the start of each year, where the entitlements are marked, and the employer then deducts the points from the tax on every pay slip.\"}},{\"@type\": \"Question\", \"name\": \"Does the calculator remember what I typed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on your own device only: your last choices are kept in your browser and are not sent to any server.\"}},{\"@type\": \"Question\", \"name\": \"Can a tax credit point give me a refund?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not by itself. If you paid less tax than the value of your points, the benefit stops at the amount of the tax. To check a refund, use the tax refund calculator.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-nekudot-zikui-en.js\" defer></script>",
+ "og_title": "How many tax credit points are you entitled to?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "הכסף שלי",
+   "/kesef/"
+  ],
+  [
+   "Tax credit points calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel tax credit points calculator 2026</h1>
+  <p class="sub">Choose your gender, enter your children's birth years, and see how many tax credit points you get and what they are worth per year and per month.</p>
+</header>
+
+<div class="tool" id="nz-tool">
+  <div class="ns-chips" id="nz-sex" role="group" aria-label="I am"><button type="button" data-w="0" aria-pressed="true">Man</button><button type="button" data-w="1" aria-pressed="false">Woman</button></div>
+  <div class="field"><label for="nz-kids">Children's birth years (up to age 18)</label><input id="nz-kids" type="text" inputmode="numeric" autocomplete="off" value="2018, 2024" dir="ltr" aria-describedby="nz-kids-h"><small id="nz-kids-h">Separate with commas, for example 2016, 2021. You can leave this blank.</small></div>
+  <div class="ns-chips" id="nz-role" role="group" aria-label="Who receives the child allowance"><button type="button" data-c="1" aria-pressed="true">My children are in my custody and I receive the child allowance</button><button type="button" data-c="0" aria-pressed="false">The other parent receives the allowance</button></div>
+  <label class="nz-check"><input id="nz-single" type="checkbox"> Single parent: no partner, and the children are in my custody</label>
+  <details class="ma-details" id="nz-more"><summary>New immigrant? Discharged soldier? Degree? Reserve duty?</summary>
+    <div class="ns-grid2">
+      <div class="field"><label for="nz-ay">Year of immigration (aliyah)</label><input id="nz-ay" type="text" inputmode="numeric" autocomplete="off" placeholder="For example 2024" dir="ltr"></div>
+      <div class="field"><label for="nz-am">Month of immigration (1 to 12)</label><input id="nz-am" type="text" inputmode="numeric" autocomplete="off" dir="ltr"></div>
+      <div class="field"><label for="nz-sy">Year of discharge from mandatory service</label><input id="nz-sy" type="text" inputmode="numeric" autocomplete="off" placeholder="For example 2025" dir="ltr"></div>
+      <div class="field"><label for="nz-sm">Month of discharge (1 to 12)</label><input id="nz-sm" type="text" inputmode="numeric" autocomplete="off" dir="ltr"></div>
+    </div>
+    <div class="field"><label for="nz-smo">Months of mandatory service</label><input id="nz-smo" type="text" inputmode="numeric" autocomplete="off" placeholder="For example 24" dir="ltr"></div>
+    <div class="ns-grid2">
+      <div class="field"><label for="nz-dtype">Degree you completed</label><select id="nz-dtype"><option value="">No degree</option><option value="ba">Bachelor's degree</option><option value="ma">Master's degree</option></select></div>
+      <div class="field"><label for="nz-dy">Year you finished the degree (2023 or later)</label><input id="nz-dy" type="text" inputmode="numeric" autocomplete="off" placeholder="For example 2024" dir="ltr"></div>
+    </div>
+    <div class="field"><label for="nz-miluim">Reserve duty days as a combat soldier in 2025</label><input id="nz-miluim" type="text" inputmode="numeric" autocomplete="off" placeholder="0" dir="ltr"></div>
+  </details>
+  <div id="nz-out">
+    <div class="ns-res" aria-live="polite"><span>Total tax credit points in 2026:</span><br><b class="ns-big" id="nz-total"></b></div>
+    <div class="nz-kpi"><div><span>Value per year</span><b id="nz-year"></b></div><div><span>Value per month</span><b id="nz-month"></b></div></div>
+    <table class="ns-tbl"><caption>How we got the number</caption><thead><tr><th scope="col">Type</th><th scope="col">Points</th><th scope="col">Value per year</th></tr></thead><tbody id="nz-rows"></tbody></table>
+    <p class="nz-actions"><button type="button" class="btn btn-line btn-sm" id="nz-copy">Copy the result</button> <span id="nz-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">An estimate only, based on the Israel Tax Authority and Kol Zchut. The Tax Authority's 2026 guide with the number of points has not been published yet, so the figures follow the 2025 tax year. This is not tax advice.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Israel tax credit points calculator 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kesef/bruto-neto/en/">💼 Gross to net</a> · <a href="/kesef/mas-atzmai/">🧮 Self-employed tax (Hebrew)</a> · <a href="/kesef/hechzer/">💸 Tax refund (Hebrew)</a> · <a href="/kesef/dmey-avtala/en/">Unemployment benefit</a> · <a href="/kesef/mas-rechisha/en/">Property purchase tax</a> · <a href="/kesef/">All money tools (Hebrew)</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Israel tax credit points calculator 2026: what you are entitled to</h2>
+  <p>Tax credit points are a discount on income tax. In 2026, each point reduces the tax you pay by ₪2,904 a year, which is ₪242 a month. If you paid less tax than the value of your points, the benefit stops at the amount of the tax, so it does not create a refund. The tax credit points calculator above counts the points you are entitled to based on marital status, children, aliyah, military service, studies and reserve duty, and shows what they are worth in shekels.</p>
+  <p>An employee gives these details to the employer on Form 101 at the start of each year, and the employer deducts the points from the tax on every pay slip. A self-employed person claims them in the annual tax return. To see what this does to your whole pay slip, you can use the  <a href="/kesef/bruto-neto/en/">gross-to-net calculator</a>.</p>
+  <h2>Basic tax credit points for an Israeli resident</h2>
+  <p>Every Israeli resident gets 2.25 points: two points as a resident and another quarter point for commuting to work. A woman gets an additional half point, 2.75 points in total, worth ₪7,986 a year. A man with no additions gets ₪6,534 a year.</p>
+  <h2>Tax credit points for children by age</h2>
+  <p>Parents get points for each child, based on the age the child will reach in the tax year. A mother, and also a parent who has custody of the child and receives the child allowance, gets more than the other parent:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Child's age in the tax year</th><th scope="col">Mother or the parent who receives the child allowance</th><th scope="col">Father or the other parent</th></tr></thead><tbody><tr><td>Year of birth</td><td>2.5</td><td>2.5</td></tr><tr><td>1 to 2</td><td>4.5</td><td>4.5</td></tr><tr><td>3</td><td>3.5</td><td>3.5</td></tr><tr><td>4 to 5</td><td>2.5</td><td>2.5</td></tr><tr><td>6 to 17</td><td>2</td><td>1</td></tr><tr><td>18</td><td>0.5</td><td>0</td></tr></tbody></table>
+  <p>Here is an example for one family: a mother with a child born in 2025 and an 8-year-old child gets 2.75 + 4.5 + 2 = 9.25 points, worth ₪26,862 a year. The father in the same family gets 2.25 + 4.5 + 1 = 7.75 points. The table is for tax year 2025 and comes from Kol Zchut, and the Tax Authority's guide for 2026 has not been published yet. A woman can also postpone one point from the year of birth to the following year, and the calculator does not calculate that.</p>
+  <h3>Single parent</h3>
+  <p>A parent in a single-parent family, with no partner and with the children in their custody, is entitled to one additional point, provided they receive the child allowance for them. Check the "Single parent" box to see how much this adds.</p>
+  <h2>Tax credit points for a new immigrant (oleh)</h2>
+  <p>A new immigrant gets tax credit points in the first years in Israel. Someone who immigrated in 2022 or later is entitled to 54 months: 1/12 point in each of the first 12 months, 1/4 point in each of the next 18 months, 1/6 in each of the next 12 and 1/12 in each of the last 12, for a total of 8.5 points. Someone who immigrated before 2022 is entitled to 42 months (18 months of a quarter point, 12 of a sixth and 12 of 1/12). The calculator counts how much of this falls in 2026 according to the month of immigration. An oleh certificate (teudat oleh) is required, and periods of mandatory service and of post-secondary studies are not counted toward the months.</p>
+  <h2>Tax credit points for a discharged soldier</h2>
+  <p>For 36 months starting the month after discharge from mandatory service, you are entitled to points on income from personal effort: 1/6 point a month for those who served at least 23 months (22 for women), and 1/12 point a month for shorter service. This follows the Tax Authority's guide, and the entitlement depends on additional conditions, such as income from work.</p>
+  <h2>Tax credit points for an academic degree</h2>
+  <p>Someone who finished their studies on or after January 1, 2023 gets one point a year for a bachelor's degree, for up to 3 years, and half a point a year for a master's degree, for up to 2 years, starting the year after graduation. Someone who finished a degree in 2024 gets one point in 2026. Professional certification, medicine and doctorates, and finishing studies before 2023, are not calculated here.</p>
+  <h2>Tax credit points for reserve duty combat soldiers</h2>
+  <p>For reserve duty (miluim) served as a combat soldier from January 1, 2026 through December 31, 2027, there is a temporary provision, according to the Tax Authority's announcement of December 18, 2025. The number of points is set by the days of service in the previous year: 30 to 39 days give half a point, 40 to 49 days 0.75, 50 to 54 days one point, and every additional 5 days adds another quarter point, up to 4 points at 110 days and above. A confirmation from the IDF is required, and on Form 101 you enter it in Section H.</p>
+  <h2>What the calculator does not include</h2>
+  <p>The calculator does not include disability, residents of a qualifying community, shift work, a child with a disability, alimony, a spouse with no income, and a working minor. These are cases where the amount depends on personal details, or where the benefit is a percentage credit rather than points. Check with the Tax Authority's simulator or on Form 101. For a full tax calculation for a self-employed person you can use the <a href="/kesef/mas-atzmai/">self-employed tax calculator (Hebrew)</a>, and to check a tax refund, use the <a href="/kesef/hechzer/">tax refund calculator (Hebrew)</a>.</p>
+  <h2>Data sources</h2>
+  <p>Point value from the  <a href="https://www.gov.il/BlobFolder/generalpage/income-tax-monthly-deductions-booklet/he/generalInformation_income-tax-monthly-deductions-booklet_monthly-deductions-booklet-2026.pdf" rel="noopener" target="_blank">Tax Authority's reference table for calculating income tax on salary, 2026</a>. Number of points from the "Know Your Rights and Duties" guide for tax year 2025 and from  <a href="https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94" rel="noopener" target="_blank">Kol Zchut</a>, and reserve duty from the  <a href="https://www.gov.il/he/pages/pa181225-1" rel="noopener" target="_blank">Tax Authority announcement</a>. Checked on December 3, 2026.</p>
+  <p>The calculator is free, with no limit, no sign-up and no ads, and the calculation runs in your browser. It is part of Gilad Rachamim's tools project, a charitable project with no profit motive.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="nz-en-who">
+<h2 id="nz-en-who">Who this calculator is for: Israeli income tax only</h2>
+<p>This calculator works only for Israeli income tax. The values are in new Israeli shekels (₪), the point value is the 2026 value of ₪2,904 a year (₪242 a month), and the rules, such as aliyah, discharge from mandatory service and combat reserve duty (miluim), are Israeli rules. The page is in English, but the forms you will meet in practice are in Hebrew, for example Form 101 (<span lang="he" dir="rtl">טופס</span> 101), the form you give your employer. It is an estimate for planning, not tax advice, so confirm the final numbers with your employer, an accountant or the Israel Tax Authority.</p>
+<h3>A worked example with a young child</h3>
+<p>A woman with one child who turns 3 in the tax year gets 2.25 points as a resident, half a point as a woman and 3.5 points for the child: 6.25 points in total. At ₪2,904 a point, that is ₪18,150 a year, or about ₪1,513 a month. Enter the same details in the calculator and it will show every line of the sum in the table "How we got the number".</p>
+<h3>Points reduce tax, not income</h3>
+<p>A tax credit point is subtracted from the tax you owe, not from your income. This is why the benefit is worth the same ₪2,904 for every point at every income level, and why it stops once your tax reaches zero.</p>
+<h3>Hebrew terms you may meet</h3>
+<ul>
+<li><span lang="he" dir="rtl">טופס</span> 101 (Form 101): the employee's yearly form for the employer, where you mark your tax credit points.</li>
+<li><span lang="he" dir="rtl">רשות המסים</span> (the Tax Authority): the Israel Tax Authority, which publishes the guide and the reference table.</li>
+<li><span lang="he" dir="rtl">תעודת עולה</span> (teudat oleh): the new immigrant certificate required for the aliyah points.</li>
+<li><span lang="he" dir="rtl">כל-זכות</span> (Kol Zchut): an Israeli rights website, one of the sources of this page.</li>
+<li><span lang="he" dir="rtl">מילואים</span> (miluim): reserve duty in the IDF.</li>
+</ul>
+<h3>What the calculator remembers</h3>
+<p>The calculator keeps your last choices (gender, who receives the allowance, the single parent box and the numbers you typed) in your own browser, so they are still there on your next visit. They are not sent to any server.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How much is a tax credit point worth in 2026?</summary><p>₪242 a month, ₪2,904 a year. The credit reduces your tax, at most until the tax reaches zero.</p></details>
+  <details><summary>How many tax credit points does every resident get?</summary><p>2.25 points for an Israeli resident, and 2.75 for a woman. Children, aliyah, military service, studies or reserve duty add more.</p></details>
+  <details><summary>How many tax credit points does a mother get for a young child?</summary><p>2.5 in the year of birth, 4.5 in each of the second and third years, 3.5 at age 3, and 2.5 at ages 4 to 5. From age 6 to 17 she gets 2 points per child.</p></details>
+  <details><summary>What is the difference between a father's and a mother's tax credit points?</summary><p>A mother, or the parent who receives the child allowance, gets 2 points per child aged 6 to 17, and a father or the other parent gets one point. At the younger ages the points are the same.</p></details>
+  <details><summary>What do I do with tax credit points on Form 101?</summary><p>An employee marks the entitlements on Form 101 at the start of the year and gives it to the employer, and the employer deducts the points from the tax on every pay slip. Someone who did not fill it in can request a refund in the annual return.</p></details>
+  <details><summary>How many tax credit points does a reserve duty combat soldier get?</summary><p>It depends on the days of service in the previous year: 30 to 39 days give half a point, 40 to 49 days 0.75, 50 to 54 days one point, and every additional 5 days adds a quarter point, up to 4 points at 110 days and above. A confirmation from the IDF is required.</p></details>
+  <details><summary>Is the calculator free, and is my data saved?</summary><p>Free, with no limit, no sign-up and no ads. The calculation runs in your browser, and the details you typed are not sent to any server.</p></details>
+  <details><summary>Does the tax credit points calculator work for non-Israelis?</summary><p>It is built for Israeli income tax, so it only makes sense for someone who is, or will be, an Israeli taxpayer, for example a new immigrant planning aliyah. The results are in shekels and follow Israeli rules.</p></details>
+  <details><summary>Why does the calculator use 2025 numbers for 2026?</summary><p>The point value is the 2026 value (₪2,904 a year), but the Tax Authority's guide with the number of points for 2026 has not been published yet, so the number of points follows tax year 2025. The page says when it was last checked.</p></details>
+  <details><summary>What is Form 101?</summary><p>It is the form an employee gives the employer at the start of each year, where the entitlements are marked, and the employer then deducts the points from the tax on every pay slip.</p></details>
+  <details><summary>Does the calculator remember what I typed?</summary><p>Yes, on your own device only: your last choices are kept in your browser and are not sent to any server.</p></details>
+  <details><summary>Can a tax credit point give me a refund?</summary><p>Not by itself. If you paid less tax than the value of your points, the benefit stops at the amount of the tax. To check a refund, use the tax refund calculator.</p></details>
+</section>
+<!--/seo-txt-->
