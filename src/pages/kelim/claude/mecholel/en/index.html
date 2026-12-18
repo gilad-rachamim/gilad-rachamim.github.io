@@ -30,7 +30,7 @@
   <div class="mc-tabs" role="group" aria-label="File type"><button class="mc-tab" type="button" data-m="skill">Skill (SKILL.md)</button><button class="mc-tab" type="button" data-m="md">CLAUDE.md</button></div>
   <div class="mc-grid">
     <div>
-      <div id="mc-skill"><div class="field"><label for="mc-name">Skill name</label><input id="mc-name" type="text" placeholder="for example meeting-summary"></div><div class="field"><label for="mc-desc">What the skill does</label><input id="mc-desc" type="text" placeholder="One sentence"></div><div class="field"><label for="mc-trig">Words that trigger it (comma separated)</label><input id="mc-trig" type="text" placeholder="summarize the meeting, what was decided"></div><div class="field"><label for="mc-steps">Steps (one line per step)</label><textarea id="mc-steps" rows="3" placeholder=""></textarea></div><div class="field"><label for="mc-no">What is forbidden (one line per rule)</label><textarea id="mc-no" rows="3" placeholder=""></textarea></div></div>
+      <div id="mc-skill"><div class="field"><label for="mc-name">Skill name</label><input id="mc-name" type="text" placeholder="for example meeting-summary"></div><div class="field"><label for="mc-desc">What the skill does</label><input id="mc-desc" type="text" placeholder="One sentence"></div><div class="field"><label for="mc-trig">Words that trigger it (comma-separated)</label><input id="mc-trig" type="text" placeholder="summarize the meeting, what was decided"></div><div class="field"><label for="mc-steps">Steps (one line per step)</label><textarea id="mc-steps" rows="3" placeholder=""></textarea></div><div class="field"><label for="mc-no">What is forbidden (one line per rule)</label><textarea id="mc-no" rows="3" placeholder=""></textarea></div></div>
       <div id="mc-md" hidden><div class="field"><label for="mc-proj">Project name</label><input id="mc-proj" type="text" placeholder="for example shop website"></div><div class="field"><label for="mc-lang">Reply language</label><input id="mc-lang" type="text" placeholder="English"></div><div class="field"><label for="mc-cmds">Important commands (one line per command)</label><textarea id="mc-cmds" rows="3" placeholder="npm test"></textarea></div><div class="field"><label for="mc-rules">Working rules (one line per rule)</label><textarea id="mc-rules" rows="3" placeholder=""></textarea></div><div class="field"><label for="mc-avoid">What is forbidden (one line per rule)</label><textarea id="mc-avoid" rows="3" placeholder=""></textarea></div></div>
     </div>
     <div>
@@ -77,7 +77,7 @@
   <p>Rules that are true for all your projects, such as the reply language, belong in the personal file. Rules that fit only one project, such as a specific build command, belong in the file in the project root. When the files conflict, the more specific rule wins, so keep in the personal file only what is truly general.</p>
   <h3>Common mistakes in CLAUDE.md</h3>
   <ul>
-  <li>Writing a long list of "always" and "never" that Claude can't keep to.</li>
+  <li>Writing a long list of "always" and "never" that Claude can't follow.</li>
   <li>Adding explanations that can be learned from the code itself.</li>
   <li>Forgetting to update it after the project changes.</li>
   <li>Writing contradictory instructions, for example both "short" and "detailed explanation".</li>
@@ -90,7 +90,7 @@
 </section>
 <section class="k-sec" aria-labelledby="kv-h">
   <h2 id="kv-h">Want to build tools like these yourself?</h2>
-  <p class="no-app">The tools and skills here are free, and will stay free. For those who want guidance I opened a closed WhatsApp group: you ask me in writing and I answer, for beginners and advanced users, and you get a kit of 30 ready-made prompts. 18 ₪ one time, full refund within 14 days. Independent, not on behalf of Anthropic.</p>
+  <p class="no-app">The tools and skills here are free, and will stay free. For those who want guidance I opened a closed WhatsApp group: you ask me in writing and I answer, for beginners and advanced users, and you get a kit of 30 ready-made prompts. 18 ₪ one-time payment, full refund within 14 days. Independent, not affiliated with Anthropic.</p>
   <p class="no-app"><a class="btn btn-gold" href="/claude-kvutza/">Details about the group (in Hebrew) (Hebrew)</a></p>
   <p class="no-app">Want to learn to build tools like these yourself? <a class="gold" href="/kelim/claude/kurs/en/" data-kurs="claude_domain">The full course: the tool that builds all the tools (in Hebrew)</a>.</p>
 </section>
