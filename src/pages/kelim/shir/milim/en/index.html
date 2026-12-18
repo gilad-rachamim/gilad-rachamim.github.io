@@ -1,0 +1,140 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shir_milim_en",
+ "title": "Write Song Lyrics Online Free: Verses, Chorus, Rhymes",
+ "description": "Write song lyrics online free: pick a topic and a mood, answer a few questions, then build verses and a chorus. Made for Hebrew songs. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I start writing a song?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write one sentence that says what the song is about, and answer a few questions. From there the tool helps you build verses and a chorus.\"}}, {\"@type\": \"Question\", \"name\": \"Do I have to use rhymes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. You can use rhymes, rhyme only in the chorus, or not rhyme at all.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool write the song for me?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It suggests only when you ask, and you choose. The song is yours.\"}}, {\"@type\": \"Question\", \"name\": \"Are my lines stored anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The song is saved only on your device. When you click “Suggest”, the lines are sent to the assistant only to get a suggestion, and are not saved there.\"}}, {\"@type\": \"Question\", \"name\": \"Is this AI song creation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Partly. You write the song, and an AI helper suggests lines and rhymes when you click “Suggest”. You choose what goes in. After the lyrics you can move on to the melody and the recording, in the next steps of “My Song”.\"}},{\"@type\": \"Question\", \"name\": \"Can I write song lyrics in English with this tool?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You can type lines in any language, and you can print them or send them on WhatsApp. But the tool is built for Hebrew songs. The screens are in English, while the AI suggestions and the rhyme finder are made for Hebrew lyrics, so suggestions for English lines may not be useful. The syllable count is a rough estimate based on the number of letters, not a true count of English syllables.\"}},{\"@type\": \"Question\", \"name\": \"How does the rhyme finder work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It looks up your last word in a built-in list of common Hebrew words and shows words that end with the same last three letters, or the same last two letters if there are not enough. Hebrew is written without vowel marks, so the results are approximate. It does not know English words.\"}},{\"@type\": \"Question\", \"name\": \"Can I print the lyrics or send them to someone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. When you finish the lyrics you get a card with the title, your name and the song. You can choose one of four looks: white (saves ink), olive green, parchment or night. Then you can print the song or send it on WhatsApp.\"}},{\"@type\": \"Question\", \"name\": \"What happens when the assistant is unavailable?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You see a message that the assistant is taking a break for today, and you can keep writing. The assistant is optional: the topic, the questions, the lines, the syllable counter and the finished song card all work without it.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-core-en.js\" defer></script><script src=\"/assets/shir-milim-en.js\" defer></script>",
+ "og_title": "Write your own song, together with the tool",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "השיר שלי",
+   "/kelim/shir/"
+  ],
+  [
+   "Write the lyrics",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Write song lyrics online free, step by step</h1>
+  <p class="sub">Your own song, step by step. The tool asks and suggests, and you choose. The song is yours. The screens are in English, but the AI suggestions and the rhyme finder are built for Hebrew lyrics.</p>
+</header>
+<div class="tool no-print">
+  <nav class="shr-steps" aria-label="Song steps"><a class="on" href="/kelim/shir/milim/"><b>1</b>Lyrics</a><a href="/kelim/shir/lachan/"><b>2</b>Melody</a><a href="/kelim/shir/haklata/"><b>3</b>Recording</a><a href="/kelim/shir/clip/"><b>4</b>Video clip</a></nav>
+  <div class="shr-top">
+    <select id="sm-songs" aria-label="My songs"></select>
+    <span><button class="shr-mini" type="button" id="sm-new">+ New song</button> <button class="shr-mini" type="button" id="sm-del">Delete the song</button></span>
+  </div>
+  <div class="shr-demo" id="sm-demo" hidden><span>This is a sample song, to show you how it looks. You can change it, or start a song of your own.</span><button class="btn btn-gold btn-sm" type="button" id="sm-start">Start my own song</button></div>
+  <p class="hint" id="sm-where" aria-live="polite"></p>
+
+  <section class="shr-screen k-form" data-s="1">
+    <h2>What is the song about?</h2>
+    <p class="hint">One sentence is enough. You can change it later.</p>
+    <div class="field"><label for="sm-topic">Topic</label><input id="sm-topic" type="text" maxlength="120" placeholder="For example: a new morning after a hard time"></div>
+    <div class="field"><label for="sm-for">Who is the song for? <span class="opt">(optional)</span></label><input id="sm-for" type="text" maxlength="60" placeholder="For myself / for Mom / for friends from my unit"></div>
+    <div class="field"><span class="label">Mood</span><div class="shr-chips" id="sm-mood"></div></div>
+  </section>
+
+  <section class="shr-screen k-form" data-s="2" hidden>
+    <h2>Rhymes?</h2>
+    <div class="shr-big" id="sm-rhyme">
+      <button type="button" data-v="yes"><b>Yes, with rhymes</b><span>The line endings rhyme. Sounds like a “classic” song.</span></button>
+      <button type="button" data-v="chorus"><b>Only in the chorus</b><span>The verses are free, and the chorus rhymes and sticks in the mind.</span></button>
+      <button type="button" data-v="no"><b>No rhymes</b><span>Say exactly what is in your heart, without struggling for a rhyme.</span></button>
+    </div>
+    <h2 style="margin-top:1.1rem">Structure</h2>
+    <p class="hint">Verse, chorus, verse, chorus. You can add a bridge or a third verse.</p>
+    <p class="shr-order" id="sm-order2"></p>
+    <div class="shr-add"><button class="shr-mini" type="button" data-add="bridge">+ Bridge</button><button class="shr-mini" type="button" data-add="verse">+ Third verse</button></div>
+  </section>
+
+  <section class="shr-screen k-form" data-s="3" hidden>
+    <h2>A few questions before you write</h2>
+    <p class="hint">Your answers are the raw material of the song. Write in your own words, without thinking about rhyme. Skip whatever does not fit.</p>
+    <div id="sm-qs"></div>
+  </section>
+
+  <section class="shr-screen" data-s="4" hidden>
+    <h2>Write</h2>
+    <p class="hint">One line in each box. Next to each line: roughly how many syllables it has, and “Suggest”. A suggestion goes in only when you click it.</p>
+    <details class="shr-raw" id="sm-raw" open><summary>Your raw material</summary><ul id="sm-rawl"></ul></details>
+    <p class="shr-order" id="sm-order"></p>
+    <div id="sm-parts"></div>
+    <div class="shr-add"><button class="shr-mini" type="button" data-add="verse">+ Another verse</button><button class="shr-mini" type="button" data-add="bridge">+ Bridge</button><button class="shr-mini gold" type="button" id="sm-chorus-ai">Suggest a chorus</button></div>
+    <p class="shr-msg" id="sm-msg" aria-live="polite"></p>
+  </section>
+
+  <section class="shr-screen" data-s="5" hidden>
+    <h2>Your song</h2>
+    <div class="k-form">
+      <div class="field"><label for="sm-title">Song title</label><input id="sm-title" type="text" maxlength="60" placeholder="A New Morning"> <button class="shr-mini gold" type="button" id="sm-title-ai" style="margin-top:.4rem">Suggest a title</button><div id="sm-title-sug"></div></div>
+      <div class="field"><label for="sm-author">Lyrics by: <span class="opt">(your name, shown on the page and in the video clip)</span></label><input id="sm-author" type="text" maxlength="50" placeholder="Your name"></div>
+    </div>
+  </section>
+
+  <div class="shr-nav"><button class="btn btn-line" type="button" id="sm-prev">← Previous</button><button class="btn btn-gold" type="button" id="sm-next">Next →</button></div>
+</div>
+
+<div id="sm-final" hidden>
+  <div id="sm-card" class="shr-card t-klaf"></div>
+  <div class="tool no-print">
+    <div class="shr-themes" id="sm-theme"><button type="button" data-t="lavan">White, saves ink</button><button type="button" data-t="zayit">Olive green</button><button type="button" data-t="klaf">Parchment</button><button type="button" data-t="layla">Night</button></div>
+    <div class="share-row">
+      <a class="btn btn-gold btn-sm" href="#" id="sm-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send on WhatsApp</a>
+      <button class="btn btn-line btn-sm" type="button" id="sm-print">Print</button>
+    </div>
+    <div class="shr-next"><a class="btn btn-gold" href="/kelim/shir/lachan/" id="sm-go">Next step: Melody → (Hebrew)</a></div>
+  </div>
+</div>
+
+<div class="tool no-print">
+  <p class="disclaimer">The song is saved only on this device. When you click “Suggest”, the lines are sent to the assistant only to get a suggestion, and are not saved there. Rhymes are “approximate”: Hebrew is written without vowel marks, so it is impossible to be sure.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A free tool for writing your own song, with suggestions for lines and rhymes:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Write your own song, step by step</h2>
+  <p>Choose what the song is about, who it is for, and what mood it has. Choose rhymes throughout the song, only in the chorus, or no rhymes at all. The structure is verse, chorus, verse, chorus, and you can add a bridge or a third verse.</p>
+  <h3>Questions before you write</h3>
+  <p>A few simple questions, and your answers are the raw material of the song. Write one line in each box, see how many syllables it has, and click “Suggest” when you get stuck. A suggestion goes in only when you click it.</p>
+  <p>The song is saved only on your device. The next step: <a class="gold" href="/kelim/shir/lachan/">Compose the melody (Hebrew)</a>. All the steps: <a class="gold" href="/kelim/shir/">My Song (Hebrew)</a>.</p>
+  <h2>Writing a song: where to start</h2>
+  <p>Do not start with a rhyme; start with what you want to say. Write one sentence about the topic, choose who the song is for and what mood it has, and answer a few questions in your own words. The answers are the raw material. From there you build line by line: a verse that tells the story, a chorus that comes back and sticks in the mind, and another verse. Next to each line you see roughly how many syllables it has, so the lines come out about the same length and are easier to set to music. You do not have to finish in one sitting, and someone who has never written a song can start here too.</p>
+  <h2>Creating a song with AI, without giving up your own words</h2>
+  <p>Some tools write a whole song at the click of a button, but then it is not really yours. Here the AI is a helper: when you get stuck you click “Suggest” and get a suggestion for a line, a chorus or the title of the song. A suggestion goes into the song only if you click it, and you can change it. That is how you end up with a song for a birthday, a wedding, a friend or yourself that sounds like the person who wrote it.</p>
+  <h3>From the lyrics to a recorded song</h3>
+  <p>The lyrics are the first of four steps: lyrics, melody, recording and video clip. You can stop after the lyrics, print the song in a nice design or send it on WhatsApp, or you can keep going. It is all free, with no sign-up and no ads. The song is saved only on your device, and you can come back to it and continue whenever you like.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Write song lyrics online free: what to know before you start</h2>
+<p>This tool helps you write a song in steps, and it is free, with no sign-up. It is built for Hebrew songs. The screens are in English, and you can type your lines in any language, but the AI suggestions and the rhyme finder were made with Hebrew lyrics in mind. If you write in English, use it as a structured notebook: it keeps your topic, your answers, your verses and your chorus in order, and gives you a clean page to print or send.</p>
+<h3>The steps, one screen at a time</h3>
+<p>First you write the topic, say who the song is for (optional) and choose a mood: happy, calm, longing, gratitude, prayer, strength, love, hope or children. On the second screen you choose rhymes: throughout the song, only in the chorus, or none. You also see the structure, verse, chorus, verse, chorus, and can add a bridge or a third verse. The third screen asks five short questions: what happened, what you felt, what helped you, what you would like to say, and the one sentence that matters most. The fourth screen is where you write. The fifth is for the title and your name.</p>
+<h3>Syllables and rhymes: what they really are</h3>
+<p>Next to each line you see a syllable count. It is an estimate: the tool counts about one syllable for every two letters in a word. If the count is wrong for a line, use the plus and minus buttons to fix it. The rhyme finder works on spelling. It looks for words in a built-in list of common Hebrew words that end with the same last three letters, or the same last two. It gives you ideas, not a guarantee.</p>
+<h3>Print it or send it</h3>
+<p>When the lyrics are ready, you get a card with the title, your name and the song. Choose white (saves ink), olive green, parchment or night, then print it or send it on WhatsApp. If you want to keep going, the next steps are the melody, the recording and a video clip.</p>
+<h3>Where your song is saved</h3>
+<p>Your song is saved on your own device. Only when you click “Suggest” are the lines sent to the assistant, to get a suggestion, and they are not saved there. If the assistant is unavailable, you will see that it is resting for today, and you can keep writing.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I start writing a song?</summary><p>Write one sentence that says what the song is about, and answer a few questions. From there the tool helps you build verses and a chorus.</p></details>
+  <details><summary>Do I have to use rhymes?</summary><p>No. You can use rhymes, rhyme only in the chorus, or not rhyme at all.</p></details>
+  <details><summary>Does the tool write the song for me?</summary><p>No. It suggests only when you ask, and you choose. The song is yours.</p></details>
+  <details><summary>Are my lines stored anywhere?</summary><p>The song is saved only on your device. When you click “Suggest”, the lines are sent to the assistant only to get a suggestion, and are not saved there.</p></details>
+  <details><summary>Is this AI song creation?</summary><p>Partly. You write the song, and an AI helper suggests lines and rhymes when you click “Suggest”. You choose what goes in. After the lyrics you can move on to the melody and the recording, in the next steps of “My Song”.</p></details>
+  <details><summary>Can I write song lyrics in English with this tool?</summary><p>You can type lines in any language, and you can print them or send them on WhatsApp. But the tool is built for Hebrew songs. The screens are in English, while the AI suggestions and the rhyme finder are made for Hebrew lyrics, so suggestions for English lines may not be useful. The syllable count is a rough estimate based on the number of letters, not a true count of English syllables.</p></details>
+  <details><summary>How does the rhyme finder work?</summary><p>It looks up your last word in a built-in list of common Hebrew words and shows words that end with the same last three letters, or the same last two letters if there are not enough. Hebrew is written without vowel marks, so the results are approximate. It does not know English words.</p></details>
+  <details><summary>Can I print the lyrics or send them to someone?</summary><p>Yes. When you finish the lyrics you get a card with the title, your name and the song. You can choose one of four looks: white (saves ink), olive green, parchment or night. Then you can print the song or send it on WhatsApp.</p></details>
+  <details><summary>What happens when the assistant is unavailable?</summary><p>You see a message that the assistant is taking a break for today, and you can keep writing. The assistant is optional: the topic, the questions, the lines, the syllable counter and the finished song card all work without it.</p></details>
+</section>
+<!--/seo-txt-->

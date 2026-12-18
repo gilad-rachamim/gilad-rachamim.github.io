@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shir_kapo_en",
+ "title": "Guitar capo calculator: which fret and what to play",
+ "description": "Guitar capo calculator: type a song's chords and see what to play at every fret, and which fret is easiest. Free, no sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir-akordim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is a guitar capo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A capo is a small clamp that goes on the neck of the guitar, on one of the frets. It presses all the strings together and raises the pitch, so you can play open, easy chords and still sing in the original key.\"}}, {\"@type\": \"Question\", \"name\": \"Which fret should I put the capo on?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type the song's chords into the calculator. It checks every fret from 0 to 7 and marks the fret where you end up with the fewest barre chords. A capo is recommended only when it saves at least two barre chords.\"}}, {\"@type\": \"Question\", \"name\": \"Does a capo change the key of the song?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A capo on fret 1 raises the whole song by a half step. So if you play different chord shapes with a capo, the song can still sound at exactly the same pitch as the original. That is what the calculator works out.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use a capo to sing higher?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. If you keep playing the same chords and move the capo up a fret, the song goes up a half step. To change the key without a capo, use transposition in the Song Chords tool.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between a capo and transposition?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Transposition changes the chords and the pitch of the song. A capo keeps the pitch of the song and changes only the chords you play, to make them easier.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no limit, no sign-up and no ads. It is part of Gilad Rachamim's tools project, a community-service project (chesed) with no profit motive.\"}},{\"@type\": \"Question\", \"name\": \"Which chord names does the capo calculator understand?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It reads chord names written in Latin letters, such as C, G, Am, F#m, Bb and Cmaj7. You can separate them with spaces, commas, semicolons or vertical bars. Extras such as 7 and sus are stripped before the math. Chord names written in Hebrew solfege syllables are not recognized, and any name it cannot read is listed under the result as “Not recognized as a chord”.\"}},{\"@type\": \"Question\", \"name\": \"What does the star in the table mean?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The star marks the recommended row: the fret where the calculator thinks the song is easiest to play. The sentence above the table says the same thing in words, for example “Put the capo on fret 2 and play Am D G Em C”. If no row is better than playing without a capo, the sentence says “No capo”.\"}},{\"@type\": \"Question\", \"name\": \"Does the calculator remember my chords?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on your own device. The last chords you typed are saved in your browser, so they are there when you come back. The calculator runs in your browser, and the chords you type are not sent to a server.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-akordim-en.js\" defer></script><script src=\"/assets/shir-kapo-en.js\" defer></script>",
+ "og_title": "Guitar capo calculator",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "השיר שלי",
+   "/kelim/shir/"
+  ],
+  [
+   "Guitar capo calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Guitar capo calculator: find the easiest fret</h1>
+  <p class="sub">A capo is a clamp that goes on the neck of the guitar so you can play easy chords in the same key as the song. Type in the chords, and the calculator shows what to play at every fret and which fret is easiest.</p>
+</header>
+
+<div class="tool" id="kapo-tool">
+  <label for="kapo-in"><b>The song's chords</b> (separated by spaces)</label>
+  <input id="kapo-in" class="ak-in" type="text" value="Bm E A F#m D" autocomplete="off" spellcheck="false" dir="ltr" inputmode="text">
+  <div id="kapo-out" aria-live="polite"></div>
+</div>
+
+<div class="tool">
+  <nav class="gr-links" aria-label="More tools for players"><a href="/kelim/shir/akordim/">🎸 Song Chords (Hebrew)</a> · <a href="/kelim/shir/akordim/milon/en/">📖 Chord Dictionary</a> · <a href="/kelim/shir/kapo/en/">🎯 Capo Calculator</a> · <a href="/kelim/shir/kivun-gitara/">🎵 Guitar Tuning (Hebrew)</a> · <a href="/kelim/shir/metronom/">🥁 Metronome (Hebrew)</a></nav>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Guitar capo calculator: what to play at every fret, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the calculator to a friend</a></div>
+</div>
+
+<div class="tool ak-req" id="bakasha">
+  <p class="ak-req-h">🎸 Can't find your song or chord? Write to me</p>
+  <p>Send me the name of the song (or the chord that gives you trouble) on WhatsApp, and I will prepare an easy version of the chords for you, free of charge. And as a gift from me: a Shabbat table kit for the weekly Torah portion (in Hebrew), ready to print.</p>
+  <a class="btn ak-req-btn" href="https://wa.me/972584049049?text=Hi%20Gilad%2C%20I%20came%20from%20the%20capo%20calculator%20on%20the%20tools%20site.%20I%20would%20love%20chords%20for%20this%20song%3A%20" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Request a song or chord on WhatsApp</a>
+  <p class="ak-req-note">A community-service project (chesed), not for profit. No sign-up and no ads.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">What is a guitar capo</h2>
+  <p>A capo is a small clamp, usually metal with a spring or rubber, that goes across all the strings on the neck of the guitar. It does what your index finger does in a barre chord: it presses all the strings at the same fret. Every open string then sounds higher, and you can play open, easy shapes such as G, C and D in any key. This page is about the guitar capo, a tool for players, and not about the historical term from the Holocaust period that is spelled almost the same way (kapo).</p>
+<h2 id="seo-how">Capo calculator: how to use it</h2>
+  <p>Type the chords that appear in the song into the box, separated by spaces, for example Bm G D A F#m. The calculator strips extras such as 7 and sus, and checks every fret from 0 (no capo) to 7. Each fret gets a row in the table: which chords you play there, and how many of them are barre chords. The easiest row is marked, and above the table one sentence tells you what to do. Clicking a chord in the “What to play” line opens a diagram and plays the chord.</p>
+<h2 id="seo-which">Which fret to put the capo on</h2>
+  <p>The calculator's rule: a capo is recommended only when it saves at least two barre chords, or when the song has two hard chords and at most one is left after the capo. A song like C, G, Am and F stays without a capo, because it has only one hard chord, and F can be played in an easy shape with no barre. A song with Bm and F#m, on the other hand, becomes Am and Em with a capo on fret 2, and both are open chords.</p>
+<h2 id="seo-key">Capo and key: why it sounds the same</h2>
+  <p>Every fret on a guitar is a half step. A capo on fret 2 raises every string by two half steps, so when you play an Am shape with it, what actually sounds is Bm. The calculator does the math in reverse: it takes the original chords and lowers them by the capo's fret number. The result sounds at exactly the pitch of the original, so you can play along with the recording, or with another player who plays without a capo.</p>
+<h2 id="seo-table">Guitar capo chart: common keys</h2>
+  <h3>Major keys</h3>
+  <p>A few combinations worth remembering: for a song in D major (D) with a capo on fret 2, you play C major (C) shapes. For a song in B-flat major (Bb) with a capo on fret 3, you play G major (G) shapes. For a song in E-flat major (Eb) with a capo on fret 3, you play C major shapes. </p>
+  <h3>Minor keys</h3>
+  <p>For a song in F-sharp minor (F#m) with a capo on fret 2, you play E minor (Em) shapes. For a song in B minor (Bm) with a capo on fret 2, you play A minor (Am) shapes. The calculator gives you this for any song, even when it has less common chords.</p>
+<h2 id="seo-tips">How to put a capo on correctly</h2>
+  <p>Put the capo close to the metal fret wire, on the side toward the body of the guitar, and not in the middle of the fret. That way the strings do not buzz and the tuning does not shift. Clamp it just tight enough for all the strings to sound clean, and no tighter. After you put a capo on, it is worth checking the tuning again with the <a href="/kelim/shir/kivun-gitara/">Guitar Tuning tool (Hebrew)</a>, because pressing too hard raises the pitch a little.</p>
+<h2 id="seo-more">Using a capo for a whole song</h2>
+  <p>Want this for a whole song, with the lyrics? Paste the song into the <a href="/kelim/shir/akordim/">Song Chords (Hebrew)</a> tool and click “Easy version”: the tool picks the fret by the same rule, replaces all the chords above the lyrics, and shows any F or Bm that is left in an easy shape. Every chord appears with a diagram in the<a href="/kelim/shir/akordim/milon/en/">Chord Dictionary</a>, and for practicing in time there is a <a href="/kelim/shir/metronom/">metronome (Hebrew)</a>.</p>
+<h2 id="seo-free">Free, no sign-up, no ads</h2>
+  <p>The capo calculator is part of Gilad Rachamim's tools project: free, with no limit, no sign-up and no ads. There are more tools for players and singers on the <a href="/kelim/shir/">My Song (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Guitar capo calculator: what you see after you type the chords</h2>
+<p>The result has three parts. First, one sentence that tells you what to do: put the capo on a certain fret and play a certain list of chords, or skip the capo. Second, a line of chord buttons under “What to play”. Click one and you see a diagram and hear the chord. Third, a table with a row for every fret from 0 to 7. For each row you see the capo position, the chords you would play, and how many of them are barre chords. The recommended row is marked with a star.</p>
+<p>Try the example that is already in the box: Bm E A F#m D. With no capo it has two barre chords, Bm and F#m. The calculator recommends a capo on fret 2, where the same song is played with Am D G Em C, and none of them is a barre chord. It sounds exactly like the original.</p>
+<h3>Which chord names it understands</h3>
+<p>Type chord names in Latin letters, with a space between them: C, G, Am, F#m, Bb, Cmaj7. Commas, semicolons and bars are treated as spaces, so you can paste a line from a chord sheet. Extras such as 7 and sus are stripped before the calculation, because the capo rule is about the basic shape of each chord. Chord names in Hebrew solfege syllables are not recognized. Anything the tool cannot read is listed under the result, so you can fix a typo.</p>
+<h3>A quick way to check the answer</h3>
+<p>Each fret is a half step. When you play C shapes with a capo on fret 2, you hear D. When you play G shapes with a capo on fret 3, you hear B-flat. When you play C shapes with a capo on fret 3, you hear E-flat. The calculator runs the same math in the other direction, starting from the key of your song.</p>
+<h3>When the answer is no capo</h3>
+<p>A capo is not always the better choice. The calculator recommends one only when it removes at least two barre chords, or when a song with two hard chords is left with one. If a song has a single barre chord, such as F, the tool keeps it at fret 0 and shows the easy shape for that chord instead.</p>
+<h3>Your chords stay with you</h3>
+<p>The calculator remembers the last chords you typed, in your own browser only. It works on a phone or a computer, and it is free, with no sign-up and no ads.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is a guitar capo?</summary><p>A capo is a small clamp that goes on the neck of the guitar, on one of the frets. It presses all the strings together and raises the pitch, so you can play open, easy chords and still sing in the original key.</p></details>
+  <details><summary>Which fret should I put the capo on?</summary><p>Type the song's chords into the calculator. It checks every fret from 0 to 7 and marks the fret where you end up with the fewest barre chords. A capo is recommended only when it saves at least two barre chords.</p></details>
+  <details><summary>Does a capo change the key of the song?</summary><p>A capo on fret 1 raises the whole song by a half step. So if you play different chord shapes with a capo, the song can still sound at exactly the same pitch as the original. That is what the calculator works out.</p></details>
+  <details><summary>Can I use a capo to sing higher?</summary><p>Yes. If you keep playing the same chords and move the capo up a fret, the song goes up a half step. To change the key without a capo, use transposition in the Song Chords tool.</p></details>
+  <details><summary>What is the difference between a capo and transposition?</summary><p>Transposition changes the chords and the pitch of the song. A capo keeps the pitch of the song and changes only the chords you play, to make them easier.</p></details>
+  <details><summary>Is the calculator free?</summary><p>Yes. Free, with no limit, no sign-up and no ads. It is part of Gilad Rachamim's tools project, a community-service project (chesed) with no profit motive.</p></details>
+  <details><summary>Which chord names does the capo calculator understand?</summary><p>It reads chord names written in Latin letters, such as C, G, Am, F#m, Bb and Cmaj7. You can separate them with spaces, commas, semicolons or vertical bars. Extras such as 7 and sus are stripped before the math. Chord names written in Hebrew solfege syllables are not recognized, and any name it cannot read is listed under the result as “Not recognized as a chord”.</p></details>
+  <details><summary>What does the star in the table mean?</summary><p>The star marks the recommended row: the fret where the calculator thinks the song is easiest to play. The sentence above the table says the same thing in words, for example “Put the capo on fret 2 and play Am D G Em C”. If no row is better than playing without a capo, the sentence says “No capo”.</p></details>
+  <details><summary>Does the calculator remember my chords?</summary><p>Yes, on your own device. The last chords you typed are saved in your browser, so they are there when you come back. The calculator runs in your browser, and the chords you type are not sent to a server.</p></details>
+</section>
+<!--/seo-txt-->
