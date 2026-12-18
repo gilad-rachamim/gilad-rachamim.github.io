@@ -1,0 +1,119 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "cheshbon_mikdamot_en",
+ "title": "Israel Tax Advance Payment Calculator + VAT Report",
+ "description": "Israel tax advance payment calculator and VAT report: enter sales, inputs, advance rate and withholding to see what to pay and by when. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you calculate an income tax advance?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiply the turnover of the period, before VAT, by the advance rate. For example, ₪40,000 times 5% is ₪2,000. Subtract any tax withheld at source in the same period.\"}}, {\"@type\": \"Question\", \"name\": \"Is the advance calculated before or after VAT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Before VAT. The turnover for the advance is the total of sales without VAT, including exempt and zero-rate sales.\"}}, {\"@type\": \"Question\", \"name\": \"What do I do with tax withheld at source?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Subtract it from the advance of the same period. If it is larger than the advance, there is no payment for that period, and the difference is taken into account in the annual return.\"}}, {\"@type\": \"Question\", \"name\": \"How do I find out my advance rate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It appears in the advance payments booklet, in the notice from the Israel Tax Authority, and in your personal area on the Tax Authority website. Your accountant can ask to change it.\"}}, {\"@type\": \"Question\", \"name\": \"When are VAT and advances due?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"By law on the 15th of the month after the period, but the Israel Tax Authority publishes updated dates. For example, for October 2026 the due date is 16.11.2026. The tool shows the date for each period.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between equipment inputs and other inputs?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Equipment inputs are VAT on fixed assets, such as a computer, a car or a machine. Other inputs are VAT on ongoing expenses. In the VAT report they are declared on separate lines.\"}},{\"@type\": \"Question\", \"name\": \"Is this advance payment calculator only for Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It uses Israeli VAT (18% since 1.1.2025), Israeli income tax advances and the due dates of the Israel Tax Authority for 2026 and 2027. It is not tax advice, and the report itself is filed in the Israel Tax Authority systems.\"}},{\"@type\": \"Question\", \"name\": \"Can I calculate for many clients at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Switch to \\\"All clients from Excel (for firms)\\\", paste one row per client from Excel, and the tool calculates VAT, the advance and the total for each client, with a grand total that you can download to Excel.\"}},{\"@type\": \"Question\", \"name\": \"Does the tool work for businesses that report every two months?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose \\\"Every two months\\\" in the \\\"Reports\\\" field and select the period. The due date is shown for that period.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-en.js\" defer></script><script src=\"/assets/cheshbon-mikdamot-en.js\" defer></script>",
+ "og_title": "Israel Tax Advance Payment Calculator and VAT Report",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "רואי חשבון ויועצי מס",
+   "/kelim/cheshbon/"
+  ],
+  [
+   "Tax advances and VAT report",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel Tax Advance Payment Calculator and VAT Report</h1>
+  <p class="sub">Enter sales, inputs, the advance rate and tax withheld at source. You get the VAT to pay (or refund), the income tax advance, and the due date.</p>
+</header>
+
+<div class="tool ch" id="mikdamot">
+  <div class="seg no-print" id="mk-mode" role="group" aria-label="One client or the whole office">
+    <button type="button" data-v="one" aria-pressed="true">One client</button>
+    <button type="button" data-v="many" aria-pressed="false">All clients from Excel (for firms)</button>
+  </div>
+
+  <form class="k-form" id="mk-one" novalidate>
+    <div class="row2">
+      <div class="field"><label for="mk-per">Reporting period</label><select id="mk-per"></select></div>
+      <div class="field"><label for="mk-freq">Reports</label><select id="mk-freq"><option value="1">Monthly</option><option value="2">Every two months</option></select></div>
+    </div>
+    <h2>VAT</h2>
+    <div class="row2">
+      <div class="field"><label for="mk-a">Taxable sales, before VAT</label><input id="mk-a" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-b">Exempt or zero-rate sales <span class="opt">(optional)</span></label><input id="mk-b" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-c">Input VAT on equipment <span class="opt">(optional)</span></label><input id="mk-c" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-d">Input VAT on other purchases</label><input id="mk-d" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="field"><label for="mk-rate">VAT rate (%)</label><input id="mk-rate" class="num-in" type="text" inputmode="decimal" autocomplete="off" value="18"></div>
+    <h2>Income tax advances</h2>
+    <div class="row2">
+      <div class="field"><label for="mk-p">Advance rate (%)</label><input id="mk-p" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mk-f">Tax withheld at source during the period <span class="opt">(optional)</span></label><input id="mk-f" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <p class="hint">The advance rate is set by the assessing officer (pakid shomah) and appears in your advance payments booklet or in your personal area on the Israel Tax Authority website.</p>
+    <div class="field"><label for="mk-name">Client name <span class="opt">(optional, for the message)</span></label><input id="mk-name" type="text" maxlength="60" autocomplete="off"></div>
+  </form>
+  <div class="res" id="mk-res" aria-live="polite"></div>
+  <div class="btns no-print" id="mk-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="mk-copy">Copy a summary for the client</button>
+    <a class="btn btn-line btn-sm" id="mk-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send on WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" onclick="window.print()">Print</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-clear">Clear</button>
+  </div>
+  <p class="msg" id="mk-msg1" aria-live="polite"></p>
+
+  <form class="k-form" id="mk-many" novalidate hidden>
+    <h2>All clients in one table</h2>
+    <div class="field"><label for="mk-list">Paste from Excel, in this order: client name · taxable sales before VAT · input VAT · advance rate · tax withheld at source (optional) · exempt sales (optional)</label>
+      <textarea id="mk-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="mk-go">Calculate for all clients</button></div>
+    <p class="msg" id="mk-msg" aria-live="polite"></p>
+  </form>
+  <div id="mk-out"></div>
+
+  <p class="src">How it is calculated: VAT to pay = VAT on sales minus input VAT. Advance = all sales before VAT (taxable, exempt and zero-rate) times the advance rate, minus tax withheld at source. Due dates follow the Israel Tax Authority announcements for 2026 and 2027. This is a calculation aid only. This tool is for Israeli VAT and Israeli income tax only, and it is not tax advice; the actual reporting is done in the Israel Tax Authority systems.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Israel tax advance payment calculator, free – includes withholding at source and the due date:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Share with a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How income tax advances are calculated in Israel</h2>
+  <p>Self-employed people and companies pay income tax during the year in installments called advances (mikdamot). Every month, or every two months, you multiply the turnover of the period, meaning all income from sales before VAT, by the advance rate set by the assessing officer. For example: turnover of ₪40,000 and an advance rate of 5% gives an advance of ₪2,000. If clients withheld tax at source from your payments in that period, you subtract it from the advance. If the withholding is larger than the advance, there is nothing to pay for the period, and the difference is taken into account in the annual return.</p>
+  <h3>The advance rate: where it comes from</h3>
+  <p>The assessing officer sets the rate according to the ratio between tax and income in previous years. It appears in the advance payments booklet, in the notice from the Israel Tax Authority, and in your personal area on the Tax Authority website. A new business gets an initial rate when the file is opened. If the rate does not fit this year's income, your accountant can ask to change it.</p>
+  <h3>The periodic VAT report</h3>
+  <p>In the VAT report you declare the sales and the inputs of the period. Output VAT is 18% of taxable sales (since 1.1.2025). From it you subtract the VAT paid on purchases for the business: inputs on equipment, such as a computer or a machine, and other inputs. If inputs are larger than sales, the result is a refund. Exempt sales and zero-rate sales (for example, exports) count toward turnover and toward the advance, but carry no VAT.</p>
+  <h3>When to pay</h3>
+  <p>By law the due date is the 15th of the month after the period, but the Israel Tax Authority publishes updated dates every year because of holidays and weekends. The tool shows the date according to the official announcements for 2026 and 2027, and you can see all the dates in the <a class="gold" href="/kelim/cheshbon/moadim/en/">reporting dates calendar</a>. An office with many clients can paste a table from Excel and get VAT and the advance to pay for each client, with a total and an export back to Excel.</p>
+  <p>Do you only have a pile of invoices and have not totaled them yet? <a class="gold" href="/kelim/cheshbon/doch-maam/">The VAT report from invoices (Hebrew)</a> totals them for you. More tools: <a class="gold" href="/kesef/mas-atzmai/">annual self-employed tax calculator (Hebrew)</a>, <a class="gold" href="/kesef/maam/">VAT calculator (Hebrew)</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/">allocation number checker (Hebrew)</a>, <a class="gold" href="/kelim/cheshbon/osek/en/">company number and dealer number check</a>, and all the <a class="gold" href="/kelim/cheshbon/">tools for accountants and tax advisers (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Israel tax advance payment calculator: what this tool covers and what it does not</h2>
+<p>This calculator is built for Israeli taxpayers only. It uses Israeli VAT (18% since 1.1.2025), Israeli income tax advances and the due dates published by the Israel Tax Authority for 2026 and 2027. It is not tax advice and it does not file anything for you. The actual report and payment are made in the Israel Tax Authority systems, and when you are unsure, ask your accountant or tax adviser.</p>
+<h3>What you type in, and what you get back</h3>
+<p>For one client you choose the reporting period and whether the business reports every month or every two months. Then you enter taxable sales before VAT, exempt or zero-rate sales, input VAT on equipment, input VAT on other purchases, the VAT rate, the advance rate and any tax withheld at source. The result shows output VAT, input VAT, VAT to pay or to be refunded, the turnover used for the advance, the advance itself, the withholding that is subtracted, and one total to pay with the due date and the number of days left.</p>
+<h3>Worked example from the page</h3>
+<p>A business has a turnover of ₪40,000 for the period and an advance rate of 5%. The advance is ₪2,000. If a client withheld ₪600 at source during the period, the advance to pay is ₪1,400. If the withholding were larger than the advance, nothing would be due for the period, and the difference would be taken into account in the annual return.</p>
+<h3>Monthly or every two months</h3>
+<p>The tool supports both reporting frequencies. A business that reports every month picks a single month. A business that reports every two months picks the period, and the due date is calculated for that period according to the official announcements.</p>
+<h3>For accounting firms: all clients in one table</h3>
+<p>An office can switch to the "All clients from Excel" mode and paste one row per client: client name, taxable sales before VAT, input VAT, advance rate, tax withheld at source (optional) and exempt sales (optional). One click calculates VAT, the advance and the total for every client, with a grand total. The table can be downloaded back to Excel or printed. Rows in which the tool cannot find a name, sales, input VAT and an advance rate are skipped.</p>
+<h3>Send a summary to a client</h3>
+<p>You can copy a short summary, or send it by WhatsApp, with the client name, the period, output and input VAT, the VAT to pay or refund, the advance, the total to pay and the due date. Everything is calculated in your browser.</p>
+<h3>Who should use something else</h3>
+<p>If your business is outside Israel, if you are an osek patur (exempt dealer) who does not report VAT, or if you need a full annual tax calculation, this page is not the right tool. For the annual picture use the annual self-employed tax calculator listed above.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you calculate an income tax advance?</summary><p>Multiply the turnover of the period, before VAT, by the advance rate. For example, ₪40,000 times 5% is ₪2,000. Subtract any tax withheld at source in the same period.</p></details>
+  <details><summary>Is the advance calculated before or after VAT?</summary><p>Before VAT. The turnover for the advance is the total of sales without VAT, including exempt and zero-rate sales.</p></details>
+  <details><summary>What do I do with tax withheld at source?</summary><p>Subtract it from the advance of the same period. If it is larger than the advance, there is no payment for that period, and the difference is taken into account in the annual return.</p></details>
+  <details><summary>How do I find out my advance rate?</summary><p>It appears in the advance payments booklet, in the notice from the Israel Tax Authority, and in your personal area on the Tax Authority website. Your accountant can ask to change it.</p></details>
+  <details><summary>When are VAT and advances due?</summary><p>By law on the 15th of the month after the period, but the Israel Tax Authority publishes updated dates. For example, for October 2026 the due date is 16.11.2026. The tool shows the date for each period.</p></details>
+  <details><summary>What is the difference between equipment inputs and other inputs?</summary><p>Equipment inputs are VAT on fixed assets, such as a computer, a car or a machine. Other inputs are VAT on ongoing expenses. In the VAT report they are declared on separate lines.</p></details>
+  <details><summary>Is this advance payment calculator only for Israel?</summary><p>Yes. It uses Israeli VAT (18% since 1.1.2025), Israeli income tax advances and the due dates of the Israel Tax Authority for 2026 and 2027. It is not tax advice, and the report itself is filed in the Israel Tax Authority systems.</p></details>
+  <details><summary>Can I calculate for many clients at once?</summary><p>Yes. Switch to "All clients from Excel (for firms)", paste one row per client from Excel, and the tool calculates VAT, the advance and the total for each client, with a grand total that you can download to Excel.</p></details>
+  <details><summary>Does the tool work for businesses that report every two months?</summary><p>Yes. Choose "Every two months" in the "Reports" field and select the period. The due date is shown for that period.</p></details>
+</section>
+<!--/seo-txt-->
