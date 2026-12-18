@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kesef",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "maam_en",
+ "title": "Israel VAT Calculator: Add or Remove 18% VAT, Free",
+ "description": "Israel VAT calculator, free: add VAT to a price (x 1.18) or remove it from a total (÷ 1.18) and see the VAT. 18% by default, 17% for old invoices.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#maam [hidden]{display:none!important} .mm-lbl{display:block;margin-top:.9rem;color:var(--cream);font-weight:700;font-size:1.05rem} .mm-in{display:flex;align-items:center;gap:.5rem;margin-top:.35rem} .mm-in input{flex:1;min-width:0;font-size:1.45rem;padding:.65rem .75rem} .mm-in .cur{color:var(--parchment);font-size:1.3rem} .mm-rate{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .5rem;margin-top:.8rem;color:var(--cream);font-size:1.05rem} .mm-rate input{width:5.2rem;min-width:0;flex:0 1 5.2rem;padding:.5rem .55rem;font-size:1.15rem} .mm-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem} .mm-chips button{font:inherit;font-size:.95rem;padding:.4rem .7rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer} .mm-chips button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(220,183,99,.14)} .mm-res{margin-top:.95rem;padding:.85rem .9rem;border-radius:16px;border:1px solid var(--gold-soft);background:linear-gradient(170deg,rgba(220,183,99,.14),rgba(220,183,99,.02) 70%);text-align:center} .mm-res .lbl{color:var(--gold);font-weight:700;font-size:.95rem} .mm-res .big{font-family:var(--serif);font-weight:700;color:var(--cream);font-size:clamp(1.8rem,9vw,2.4rem);line-height:1.25;overflow-wrap:anywhere} .mm-res.empty .big{color:var(--muted);font-size:1.2rem;font-family:var(--sans);font-weight:500} .mm-res.empty .mm-rows{display:none} .mm-rows{margin:.6rem 0 0;padding:0;display:grid;gap:.2rem} .mm-rows>div{display:flex;justify-content:space-between;gap:.75rem;padding:.3rem .2rem;border-top:1px solid var(--line)} .mm-rows dt{color:var(--parchment)} .mm-rows dd{margin:0;color:var(--cream);font-weight:700;overflow-wrap:anywhere;text-align:end} .mm-rows .tot dd{color:var(--gold)} .mm-way{margin-top:.55rem;color:var(--body);font-size:.98rem;line-height:1.6;overflow-wrap:anywhere} .mm-way .t{color:var(--muted);font-size:.9rem} .mm-way .ex{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;font-size:1.02rem} .mm-acts{display:flex;gap:.5rem;margin-top:.7rem} .mm-acts>*{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.9rem;padding:.4rem .6rem;border-radius:14px;font:700 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--cream)} .mm-acts a{background:var(--cta,var(--gold));color:var(--ink);border-color:var(--gold)} .mm-flip{display:block;margin:.75rem auto 0} .mm-tbl{width:100%;border-collapse:collapse;margin:.2rem 0 1rem;font-size:1rem} .mm-tbl caption{color:var(--muted);font-size:.92rem;text-align:start;margin-bottom:.3rem} .mm-tbl th,.mm-tbl td{padding:.45rem .4rem;border-bottom:1px solid var(--line);text-align:center} .mm-tbl th{color:var(--gold);font-weight:700} .mm-tbl td{color:var(--body)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I add VAT to a price?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiply the price by 1.18 (18% VAT). For example, 100 ₪ before VAT: 100 × 1.18 = 118 ₪ including VAT, and the VAT itself is 18 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"How do I remove VAT from a price that includes VAT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divide the price by 1.18; do not subtract 18% from it. For example, 118 ₪ including VAT: 118 ÷ 1.18 = 100 ₪ before VAT, and the VAT is 18 ₪. Subtracting 18% from 118 gives 96.76 ₪, which is a mistake.\"}}, {\"@type\": \"Question\", \"name\": \"How much VAT is inside a price that includes VAT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"At 18% VAT, the VAT is 18 parts out of 118, which is about 15.25% of the total price. In 1,000 ₪ including VAT there is 152.54 ₪ of VAT, and the price before VAT is 847.46 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"What is the VAT rate in Israel today?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"18%, from January 1, 2025. From October 2015 until the end of December 2024 the VAT rate was 17%. For an old invoice, check its date and choose, in the calculator, the rate that applied at the time.\"}}, {\"@type\": \"Question\", \"name\": \"What is not subject to VAT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In Eilat most transactions are exempt from VAT, and fresh fruit and vegetables are subject to VAT at a zero rate across the country. An exempt dealer (osek patur) also does not add VAT to their invoices. In the calculator you can type 0% for a transaction like that.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between an exempt dealer and a licensed dealer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"An exempt dealer (osek patur) is a small business whose annual turnover is below a ceiling set each year. It does not add VAT to its prices and does not deduct the VAT it paid on expenses. A licensed dealer (osek murshe) adds VAT to its invoices, passes it on to the Israel Tax Authority, and deducts the VAT it paid on business expenses.\"}},{\"@type\": \"Question\", \"name\": \"Does the calculator work for other countries?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is made for Israeli VAT: the default rate is 18% and amounts are shown in shekels (₪). You can type any other rate in the rate box, but it does not know any country's tax rules.\"}},{\"@type\": \"Question\", \"name\": \"Are the numbers I type sent anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Everything is calculated on your own phone or computer, and no number is sent to any server.\"}},{\"@type\": \"Question\", \"name\": \"Can I enter a negative amount?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can type a negative amount, for example for a credit note, as well as decimals such as 99.90.\"}},{\"@type\": \"Question\", \"name\": \"How is the result rounded?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"To the agora (two decimal places). A comma between thousands, as in 1,250, is read as 1250.\"}},{\"@type\": \"Question\", \"name\": \"How do I calculate VAT on an invoice from 2024?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose the 17% button, or type 17 in the rate box. From October 2015 until the end of December 2024 the VAT rate was 17%.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-maam-en.js\" defer></script>",
+ "og_title": "Israel VAT calculator – add VAT and remove VAT",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Israel VAT calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel VAT calculator</h1>
+  <p class="sub">Add VAT to a price, or remove VAT from a price that includes it, and see how much of it is VAT. 18% or any other rate.</p>
+</header>
+
+<div class="tool" id="maam">
+  <section class="box" aria-labelledby="mm-h">
+    <h2 id="mm-h">What do you want to calculate?</h2>
+    <div class="seg" id="mm-d" role="group" aria-label="Add or remove VAT">
+      <button type="button" data-v="add" aria-pressed="true">➕ Add VAT</button>
+      <button type="button" data-v="sub" aria-pressed="false">➖ Remove VAT</button>
+    </div>
+    <label class="mm-lbl" for="mm-n" id="mm-nl">Price before VAT</label>
+    <div class="mm-in">
+      <input id="mm-n" class="num-in" type="text" inputmode="decimal" placeholder="100" autocomplete="off">
+      <span class="cur">₪</span>
+    </div>
+    <div class="mm-rate">
+      <label for="mm-r">VAT rate</label>
+      <input id="mm-r" class="num-in" type="text" inputmode="decimal" placeholder="18" autocomplete="off">
+      <span>%</span>
+    </div>
+    <div class="mm-chips" id="mm-chips" aria-label="VAT rates">
+      <button type="button" data-p="18"><bdi>18%</bdi> · today</button>
+      <button type="button" data-p="17"><bdi>17%</bdi> · until the end of 2024</button>
+    </div>
+
+    <div class="mm-res" aria-live="polite">
+      <div class="lbl" id="mm-l"></div>
+      <div class="big" id="mm-b"></div>
+      <dl class="mm-rows" id="mm-rows">
+        <div><dt>Before VAT</dt><dd id="mm-net"></dd></div>
+        <div><dt id="mm-vl">VAT</dt><dd id="mm-vat"></dd></div>
+        <div class="tot"><dt>Including VAT</dt><dd id="mm-gross"></dd></div>
+      </dl>
+    </div>
+    <p class="mm-way" id="mm-w"></p>
+    <div class="mm-acts no-print">
+      <button type="button" id="mm-copy">📋 Copy</button>
+      <a href="#" id="mm-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> On WhatsApp</a>
+    </div>
+    <button type="button" class="linkish mm-flip" id="mm-flip">↕️ Reverse: calculate back from the result</button>
+  </section>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>Everything is calculated on your phone, and no number is sent anywhere. You can type decimals (99.90) and also a negative amount (a credit note). The result is rounded to the agora, and a comma between thousands (1,250) is read as 1250.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" id="mm-reset">Back to the example</button><button class="linkish" type="button" data-wipe="maam">Clear</button></div>
+</div>
+
+<p class="not-advice"><b>This is a calculator, not advice.</b> It does arithmetic on the numbers you enter. For invoices, for reporting to the Israel Tax Authority, and for whether a transaction is subject to VAT, check with an accountant or a tax adviser.</p>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to calculate VAT: add it, remove it, and how much VAT is inside a price</h2>
+  <p>VAT (value added tax, "ma'am" in Hebrew) is a tax added to the price of most goods and services in Israel. Since January 2025 the VAT rate has been 18%. Almost every VAT calculation is one of three: add VAT to a price, remove VAT from a price that already includes it, or find out how much of a price is VAT. The calculator above does all three and shows its work.</p>
+  <h3>Adding VAT to a price</h3>
+  <p>Multiply the price by 1.18. A price of 100 ₪ before VAT is 100 × 1.18 = 118 ₪ including VAT, and the VAT itself is 18 ₪. It is the same as calculating 18% of the price and adding it on.</p>
+  <table class="mm-tbl">
+    <caption>Examples at 18% VAT</caption>
+    <thead><tr><th>Before VAT</th><th>The VAT</th><th>Including VAT</th></tr></thead>
+    <tbody>
+      <tr><td>100 ₪</td><td>18 ₪</td><td>118 ₪</td></tr>
+      <tr><td>500 ₪</td><td>90 ₪</td><td>590 ₪</td></tr>
+      <tr><td>1,000 ₪</td><td>180 ₪</td><td>1,180 ₪</td></tr>
+      <tr><td>5,000 ₪</td><td>900 ₪</td><td>5,900 ₪</td></tr>
+    </tbody>
+  </table>
+  <h3>Removing VAT from a price that includes VAT</h3>
+  <p>This is where the most common mistake happens. To remove VAT, divide by 1.18; do not subtract 18%. A price of 118 ₪ including VAT is 118 ÷ 1.18 = 100 ₪ before VAT. If you subtract 18% from 118 you get 96.76 ₪, which is wrong, because the 18% was calculated on 100, not on 118.</p>
+  <h3>How much VAT is inside a price</h3>
+  <p>In a price that includes 18% VAT, the VAT is 18 parts out of 118, which is about 15.25% of the total price. On a purchase of 1,000 ₪ including VAT you paid 152.54 ₪ in VAT, and the price before VAT is 847.46 ₪.</p>
+  <h3>An old invoice at 17% VAT</h3>
+  <p>From October 2015 until the end of December 2024 the VAT rate was 17%. For an invoice from that period, choose 17% in the calculator, then add VAT by multiplying by 1.17 and remove it by dividing by 1.17. You can also type any other rate, for example 0% for a transaction with no VAT.</p>
+  <p>The calculator is free, unlimited, with no ads and no sign-up. You can copy the calculation or send it on WhatsApp, and the numbers stay only on your phone. For other calculations, such as a discount, a percentage change or what percent one amount is of another, there is a  <a href="/kesef/achuzim/en/">percentage calculator</a>.</p>
+  <p>For the price after a sale or a coupon: the  <a class="gold" href="/kesef/achuzim/hanacha/">discount calculator (Hebrew)</a>, which also shows how much you saved and what the price was before the discount.</p>
+  <p>Licensed dealer (osek murshe) about to file a report? <a class="gold" href="/kelim/cheshbon/doch-maam/en/">The VAT report from your invoices</a>  totals the invoices for the period: output VAT minus input VAT, to pay or to be refunded, and by when.</p>
+  <p>Buying from a website in Europe? <a class="gold" href="/kelim/cheshbon/shaar/euro/">Today's euro rate (Hebrew)</a>  according to the Bank of Israel, with a euro to shekel converter.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Israel VAT calculator: what to know before you use it</h2>
+<p>This calculator is built for Israeli VAT. Amounts are shown in shekels (₪) and the default rate is 18%, the rate in force since January 2025. It is an estimate based on the numbers you type, not tax advice. The rate box accepts any other rate, so you can use it for 17% on older invoices or 0% for a zero-rated transaction.</p>
+<h3>Two directions, one quick check</h3>
+<p>To add VAT you multiply by one plus the rate (1.18 at 18%). To remove VAT you divide by the same number. The "Reverse" button under the result takes the figure you just got and runs the calculation the other way, which is a fast way to check that you end up back where you started. For example, 100 ₪ plus 18% VAT is 118 ₪, and 118 ₪ divided by 1.18 is 100 ₪ again.</p>
+<h3>The same price at 17%</h3>
+<p>On an invoice from before 2025, the VAT on 100 ₪ is 17 ₪ and the total is 117 ₪ (100 × 1.17). Removing VAT from 117 ₪ means dividing by 1.17, which gives 100 ₪ before VAT. Pick the 17% button, or type 17 in the rate box, and the calculator shows the working in the same way.</p>
+<h3>Typing numbers</h3>
+<p>You can type decimals such as 99.90 and negative amounts, which is useful for a credit note. A comma between thousands, as in 1,250, is read as 1250. The result is rounded to the agora, and the working appears under the result so you can follow every step.</p>
+<h3>Private by design</h3>
+<p>All the arithmetic happens in your own browser. No amount you type is sent to a server, and you can copy the result or send it on WhatsApp when you are done.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I add VAT to a price?</summary><p>Multiply the price by 1.18 (18% VAT). For example, 100 ₪ before VAT: 100 × 1.18 = 118 ₪ including VAT, and the VAT itself is 18 ₪.</p></details>
+  <details><summary>How do I remove VAT from a price that includes VAT?</summary><p>Divide the price by 1.18; do not subtract 18% from it. For example, 118 ₪ including VAT: 118 ÷ 1.18 = 100 ₪ before VAT, and the VAT is 18 ₪. Subtracting 18% from 118 gives 96.76 ₪, which is a mistake.</p></details>
+  <details><summary>How much VAT is inside a price that includes VAT?</summary><p>At 18% VAT, the VAT is 18 parts out of 118, which is about 15.25% of the total price. In 1,000 ₪ including VAT there is 152.54 ₪ of VAT, and the price before VAT is 847.46 ₪.</p></details>
+  <details><summary>What is the VAT rate in Israel today?</summary><p>18%, from January 1, 2025. From October 2015 until the end of December 2024 the VAT rate was 17%. For an old invoice, check its date and choose, in the calculator, the rate that applied at the time.</p></details>
+  <details><summary>What is not subject to VAT?</summary><p>In Eilat most transactions are exempt from VAT, and fresh fruit and vegetables are subject to VAT at a zero rate across the country. An exempt dealer (osek patur) also does not add VAT to their invoices. In the calculator you can type 0% for a transaction like that.</p></details>
+  <details><summary>What is the difference between an exempt dealer and a licensed dealer?</summary><p>An exempt dealer (osek patur) is a small business whose annual turnover is below a ceiling set each year. It does not add VAT to its prices and does not deduct the VAT it paid on expenses. A licensed dealer (osek murshe) adds VAT to its invoices, passes it on to the Israel Tax Authority, and deducts the VAT it paid on business expenses.</p></details>
+  <details><summary>Does the calculator work for other countries?</summary><p>It is made for Israeli VAT: the default rate is 18% and amounts are shown in shekels (₪). You can type any other rate in the rate box, but it does not know any country's tax rules.</p></details>
+  <details><summary>Are the numbers I type sent anywhere?</summary><p>No. Everything is calculated on your own phone or computer, and no number is sent to any server.</p></details>
+  <details><summary>Can I enter a negative amount?</summary><p>Yes. You can type a negative amount, for example for a credit note, as well as decimals such as 99.90.</p></details>
+  <details><summary>How is the result rounded?</summary><p>To the agora (two decimal places). A comma between thousands, as in 1,250, is read as 1250.</p></details>
+  <details><summary>How do I calculate VAT on an invoice from 2024?</summary><p>Choose the 17% button, or type 17 in the rate box. From October 2015 until the end of December 2024 the VAT rate was 17%.</p></details>
+</section>
+<!--/seo-txt-->
+
