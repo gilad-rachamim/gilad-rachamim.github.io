@@ -1,0 +1,96 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "cheshbon_osek_en",
+ "title": "Israel Company Number Check: Free Lookup | Gilad's Tools",
+ "description": "Israel company number check, free: validate the check digit of a company, osek or ID number and see the entity type, registered name and status.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I check whether a company number is valid?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type the number into the tool. It calculates the check digit (the last digit) and shows whether the number is valid. For companies and nonprofits, it also pulls the name and status from the open database of the Registrar of Companies.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between an osek number and an ID number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For a private individual, whether a licensed or exempt dealer, the osek number is their ID number. For a company, the osek number is the company number, which usually starts with 51.\"}}, {\"@type\": \"Question\", \"name\": \"What does a number that starts with 58 or 51 mean?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"58 is usually a nonprofit (amuta), 51 a limited company, 57 a cooperative society and 55 a registered partnership. This is only a hint based on the prefix; the exact name and status appear in the result when the entity is found in the database.\"}}, {\"@type\": \"Question\", \"name\": \"Does a valid check digit mean the osek is registered for VAT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It only means the number is built correctly. To check VAT registration, use the licensed dealer (osek morshe) check on the Israel Tax Authority website.\"}}, {\"@type\": \"Question\", \"name\": \"Can I check many numbers at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In \\\"List from Excel\\\" mode you paste a column of numbers, optionally with the client's name next to each, and you get a table you can download as an Excel file.\"}}, {\"@type\": \"Question\", \"name\": \"Are the numbers saved or sent anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The check digit is calculated in your browser, and we do not save any list. Only when you ask for a name and status is the company or nonprofit number sent to look it up in the state's open database, data.gov.il.\"}},{\"@type\": \"Question\", \"name\": \"Does the tool work for company numbers from other countries?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It checks Israeli nine-digit numbers only, using the Israeli check-digit rule and the Israeli open databases of the Registrar of Companies and the Registrar of Nonprofits.\"}},{\"@type\": \"Question\", \"name\": \"What should I do if the check digit does not match?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Check for a mistyped digit or two swapped digits. If the first eight digits are correct, the tool shows what the last digit should be.\"}},{\"@type\": \"Question\", \"name\": \"How many numbers can I check from Excel at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In \\\"List from Excel\\\" mode the tool reads up to 2,000 rows. Each row can hold the number and, next to it, a name or note, and you can download the results table as an Excel file.\"}},{\"@type\": \"Question\", \"name\": \"Does the tool show whether a company is active?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For companies and nonprofits found in the open database, yes: it shows the status, such as active, struck off or in liquidation. Because the databases are updated from time to time, check the official Registrar of Companies website before an important decision.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-en.js\" defer></script><script src=\"/assets/cheshbon-osek-en.js\" defer></script>",
+ "og_title": "Israel company number check: check digit, name and status",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Accountants and tax consultants",
+   "/kelim/cheshbon/"
+  ],
+  [
+   "Company number check",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel company number check (company and osek number)</h1>
+  <p class="sub">Type an Israeli company, osek or ID number and instantly see whether it is valid, what type of entity it is, and what the Registrar of Companies says about it. You can also check hundreds of numbers at once from Excel. Israeli numbers only.</p>
+</header>
+
+<div class="tool ch" id="osek">
+  <div class="seg no-print" id="os-mode" role="group" aria-label="One number or a list">
+    <button type="button" data-v="one" aria-pressed="true">One number</button>
+    <button type="button" data-v="many" aria-pressed="false">List from Excel (for offices)</button>
+  </div>
+
+  <form class="k-form" id="os-one" novalidate>
+    <div class="field"><label for="os-in">Company number, osek number or ID number</label>
+      <input id="os-in" class="num-in" type="text" inputmode="numeric" autocomplete="off" maxlength="40" placeholder="510529068"></div>
+    <p class="hint">A private individual who is a licensed or exempt dealer (osek morshe or osek patur) uses their ID number as their osek number.</p>
+  </form>
+  <div class="res" id="os-res" aria-live="polite"></div>
+
+  <form class="k-form" id="os-many" novalidate hidden>
+    <h2>Many numbers at once</h2>
+    <div class="field"><label for="os-list">Paste a column from Excel, one number per row (you can also put the client's name in the second column)</label>
+      <textarea id="os-list" spellcheck="false" placeholder="510529068	Client A 580094068	Client B"></textarea></div>
+    <div class="chips"><label><input type="checkbox" id="os-reg" checked> Also look up the name and status in the registry (for companies and nonprofits)</label></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="os-go">Check the whole list</button></div>
+    <p class="msg" id="os-msg" aria-live="polite"></p>
+  </form>
+  <div id="os-out"></div>
+
+  <p class="src">Sources: the check digit is calculated in your browser. The name and status come from the open databases of <a href="https://data.gov.il/" target="_blank" rel="noopener">data.gov.il</a> (the Registrar of Companies and the Registrar of Nonprofits), which are updated from time to time. For an official check: <a href="https://ica.justice.gov.il/GenericCorporarionInfo/SearchCorporation?unit=8" target="_blank" rel="noopener">Registrar of Companies (Hebrew site)</a> · <a href="https://www.misim.gov.il/emosek/wHzanatTik.aspx" target="_blank" rel="noopener">Osek morshe check at the Israel Tax Authority (Hebrew site)</a>.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Israel company number check, free: check digit, company name and status, and a whole list from Excel:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to do an Israel company number check (or an osek number check)</h2>
+  <p>Every Israeli ID number, company number (<span lang="he" dir="rtl">ח.פ</span>) and nonprofit number has nine digits, and the last digit is a check digit: it is calculated from the digits before it. When a number is typed with one wrong digit, or with two digits swapped, the check digit almost always fails to match, and the tool marks the number in red. This is the first check to make before you enter a new client or supplier in your books, before you issue an invoice, and before you transfer money.</p>
+  <h3>What else the tool shows</h3>
+  <p>The first two digits usually tell you what kind of entity it is: a number that starts with 51 is almost always a limited company (Ltd.), 58 is a nonprofit (amuta), 57 a cooperative society, and 55 a registered partnership. A number that starts with 0 to 4 is usually a person's ID number, which is also their osek number. For companies and nonprofits, the tool pulls the registered name, the status (active, struck off, in liquidation), the corporation type, the city and the year of the latest annual report from the open database of the Registrar of Companies and the Registrar of Nonprofits.</p>
+  <h3>Checking a whole list, for offices</h3>
+  <p>An accounting firm with many clients, or a bookkeeping department with a long supplier list, can paste a whole column from Excel and get a table: valid or not, entity type, name and status. You can download the table as an Excel file with one click. This is a quick way to find a supplier whose number was typed wrong, or a company that was struck off and still appears in your vendor file.</p>
+  <h3>What the tool does not check</h3>
+  <p>A valid check digit means the number is built correctly, not that the business is registered for VAT. To find out whether an osek is registered as an active licensed dealer, use the osek check on the Israel Tax Authority website. The open databases are updated from time to time, so before an important decision (a contract, a large payment), also check the official website of the Registrar of Companies. All numbers are checked in your browser; only a company or nonprofit number is sent to look it up in the state's open database. The tool works for Israeli numbers only and is not tax or legal advice.</p>
+  <p>More tools for accounting offices: <a class="gold" href="/kelim/cheshbon/shaar/">Representative exchange rate calculator (Hebrew)</a>, <a class="gold" href="/kelim/cheshbon/tik/">Annual tax return document checklist (Hebrew)</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/">Allocation number checker (Hebrew)</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/">VAT report and tax advances calculator (Hebrew)</a>, <a class="gold" href="/kelim/cheshbon/moadim/">Reporting deadlines calendar (Hebrew)</a>, and all the <a class="gold" href="/kelim/cheshbon/">tools for accountants and tax consultants (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Israel company number check: what the result tells you, and what it does not</h2>
+<p>This tool is built for Israeli numbers: nine-digit company numbers, nonprofit numbers, and personal ID numbers that double as osek numbers. It does not check foreign company numbers, and the registry details it shows come from Israeli databases, so names, statuses and entity types appear as they are written there, in Hebrew.</p>
+<h3>How the check digit works</h3>
+<p>The tool pads a shorter number with leading zeros up to nine digits (you can type between 5 and 9 digits). Then it multiplies the digits alternately by 1 and 2, subtracts 9 from any product above 9, and adds everything up. If the sum divides evenly by 10, the check digit is correct. When it is not, the tool tells you what the last digit should have been, on the assumption that the first eight digits were typed correctly. That makes it easy to spot a single wrong digit or two digits that were swapped.</p>
+<h3>Reading the entity type</h3>
+<p>A number that does not start with 5 is treated as a personal ID number. Numbers starting with 5 are read by their first two digits: 50 is a public body or authority, 51 a limited company, 52 a company, 53 and 54 a corporation, 55 a registered partnership, 56 a foreign company, 57 a cooperative society, 58 a nonprofit (amuta), and 59 a corporation. This label is a hint taken from the prefix. The registry lookup is what confirms the real name and status.</p>
+<h3>What a registry result includes</h3>
+<p>When a company or nonprofit is found, you see its name, its status, the corporation type (with a mark if it is a government company), the city, the registration date, and the latest annual report. If the Registrar of Companies lists a company as a violator, for example because it did not pay the annual fee or did not file a report, the tool shows a warning. A status that looks inactive, such as struck off or in liquidation, is highlighted so it is hard to miss. Personal ID numbers are never looked up in any database.</p>
+<h3>Checking a list from Excel</h3>
+<p>In list mode, the tool reads each row and takes the first cell that holds five to nine digits as the number. Anything else in the row is kept as a note next to it. It handles up to 2,000 rows at a time and shows how many numbers are valid and how many are not. You can download the results table for Excel, copy only the invalid numbers together with their notes, or print the table. The registry lookup runs only for valid company and nonprofit numbers, so a list with many personal IDs finishes quickly.</p>
+<h3>Before you rely on the result</h3>
+<p>A number that passes the check can still belong to a company that was closed, or to a business that is not registered for VAT. Use the registry and Tax Authority links under the tool for an official answer, and ask your accountant if a contract or a large payment depends on it. This tool is a convenience for checking data entry and is not tax or legal advice.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Frequently asked questions</h2>
+  <details><summary>How do I check whether a company number is valid?</summary><p>Type the number into the tool. It calculates the check digit (the last digit) and shows whether the number is valid. For companies and nonprofits, it also pulls the name and status from the open database of the Registrar of Companies.</p></details>
+  <details><summary>What is the difference between an osek number and an ID number?</summary><p>For a private individual, whether a licensed or exempt dealer, the osek number is their ID number. For a company, the osek number is the company number, which usually starts with 51.</p></details>
+  <details><summary>What does a number that starts with 58 or 51 mean?</summary><p>58 is usually a nonprofit (amuta), 51 a limited company, 57 a cooperative society and 55 a registered partnership. This is only a hint based on the prefix; the exact name and status appear in the result when the entity is found in the database.</p></details>
+  <details><summary>Does a valid check digit mean the osek is registered for VAT?</summary><p>No. It only means the number is built correctly. To check VAT registration, use the licensed dealer (osek morshe) check on the Israel Tax Authority website.</p></details>
+  <details><summary>Can I check many numbers at once?</summary><p>Yes. In "List from Excel" mode you paste a column of numbers, optionally with the client's name next to each, and you get a table you can download as an Excel file.</p></details>
+  <details><summary>Are the numbers saved or sent anywhere?</summary><p>The check digit is calculated in your browser, and we do not save any list. Only when you ask for a name and status is the company or nonprofit number sent to look it up in the state's open database, data.gov.il.</p></details>
+  <details><summary>Does the tool work for company numbers from other countries?</summary><p>No. It checks Israeli nine-digit numbers only, using the Israeli check-digit rule and the Israeli open databases of the Registrar of Companies and the Registrar of Nonprofits.</p></details>
+  <details><summary>What should I do if the check digit does not match?</summary><p>Check for a mistyped digit or two swapped digits. If the first eight digits are correct, the tool shows what the last digit should be.</p></details>
+  <details><summary>How many numbers can I check from Excel at once?</summary><p>In "List from Excel" mode the tool reads up to 2,000 rows. Each row can hold the number and, next to it, a name or note, and you can download the results table as an Excel file.</p></details>
+  <details><summary>Does the tool show whether a company is active?</summary><p>For companies and nonprofits found in the open database, yes: it shows the status, such as active, struck off or in liquidation. Because the databases are updated from time to time, check the official Registrar of Companies website before an important decision.</p></details>
+</section>
+<!--/seo-txt-->

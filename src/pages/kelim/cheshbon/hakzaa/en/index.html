@@ -1,0 +1,117 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "cheshbon_hakzaa_en",
+ "title": "Israel Allocation Number Checker for Invoices (From ₪5,000)",
+ "description": "Israel allocation number checker: enter an invoice amount and date to see if it needs a number. Over ₪5,000 before VAT from 1.6.2026. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"From what amount is an allocation number required in 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From 1.6.2026: for a transaction above ₪5,000 before VAT. From 1.1.2026 to 31.5.2026 the threshold was ₪10,000 before VAT.\"}}, {\"@type\": \"Question\", \"name\": \"Does an invoice of exactly ₪5,000 need an allocation number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The requirement applies to a transaction above ₪5,000 before VAT, that is, from ₪5,000.01.\"}}, {\"@type\": \"Question\", \"name\": \"Is the threshold before VAT or including VAT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Before VAT. At the 18% rate, an invoice of up to ₪5,900 including VAT is still below the threshold.\"}}, {\"@type\": \"Question\", \"name\": \"Does a private customer need an allocation number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. An allocation number is required for a business or company to deduct input VAT. It is not required for a private customer or an exempt dealer.\"}}, {\"@type\": \"Question\", \"name\": \"What happens if I received an invoice above the threshold without an allocation number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"According to the Israel Tax Authority announcement, without an allocation number you cannot deduct the input VAT on the invoice. Ask the supplier to issue an invoice with an allocation number.\"}}, {\"@type\": \"Question\", \"name\": \"How do I get an allocation number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Whoever issues the invoice requests it, usually directly from invoicing software that is connected to the Israel Tax Authority, or through the Authority's online service.\"}},{\"@type\": \"Question\", \"name\": \"Does the allocation number checker work outside Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It checks Israeli tax invoices only, using the rules of the Israel Tax Authority, Israeli VAT and amounts in shekels. It does not apply to invoices from other countries.\"}},{\"@type\": \"Question\", \"name\": \"Which VAT rate does the checker use when I type an amount including VAT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The rate that applied on the invoice date: 18% from 1.1.2025 and 17% before that. For example, ₪5,900 including VAT in 2026 is exactly ₪5,000 before VAT.\"}},{\"@type\": \"Question\", \"name\": \"Can I check many invoices at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose \\\"Invoice list (for firms)\\\", paste a date and an amount in each row from Excel, and the tool shows which invoices need an allocation number and lets you download the table.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-en.js\" defer></script><script src=\"/assets/cheshbon-hakzaa-en.js\" defer></script>",
+ "og_title": "Israel Allocation Number Checker – Does the Invoice Need One?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "רואי חשבון ויועצי מס",
+   "/kelim/cheshbon/"
+  ],
+  [
+   "Allocation number checker",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel Allocation Number Checker: Is One Required?</h1>
+  <p class="sub">Type the amount and the invoice date, and see right away whether the invoice requires an allocation number under the "Israel Invoices" reform. Also works for a whole list of invoices pasted from Excel.</p>
+</header>
+
+<div class="tool ch" id="hakzaa">
+  <div class="seg no-print" id="hk-mode" role="group" aria-label="One invoice or a list">
+    <button type="button" data-v="one" aria-pressed="true">One invoice</button>
+    <button type="button" data-v="many" aria-pressed="false">Invoice list (for firms)</button>
+  </div>
+
+  <form class="k-form" id="hk-one" novalidate>
+    <div class="row2">
+      <div class="field"><label for="hk-amt">Invoice amount</label><input id="hk-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="7,500"></div>
+      <div class="field"><label for="hk-date">Invoice date</label><input id="hk-date" type="date"></div>
+    </div>
+    <div class="field"><span class="label" id="hk-vat-l">The amount is</span>
+      <div class="seg" id="hk-vat" role="group" aria-labelledby="hk-vat-l"><button type="button" data-v="ex" aria-pressed="true">Before VAT</button><button type="button" data-v="in" aria-pressed="false">Including VAT</button></div></div>
+    <div class="field"><span class="label" id="hk-buy-l">Who is the customer?</span>
+      <div class="seg" id="hk-buy" role="group" aria-labelledby="hk-buy-l"><button type="button" data-v="m" aria-pressed="true">Licensed dealer or company</button><button type="button" data-v="p" aria-pressed="false">Private customer / exempt dealer</button></div></div>
+  </form>
+  <div class="res" id="hk-res" aria-live="polite"></div>
+
+  <form class="k-form" id="hk-many" novalidate hidden>
+    <h2>Invoice list</h2>
+    <div class="field"><label for="hk-list">Paste from Excel: a date and an amount in each row (an invoice number and a client name are optional)</label>
+      <textarea id="hk-list" spellcheck="false" placeholder="15/06/2026	1043	Client A	6,200"></textarea></div>
+    <div class="field"><span class="label" id="hk-mvat-l">The amounts in the list are</span>
+      <div class="seg" id="hk-mvat" role="group" aria-labelledby="hk-mvat-l"><button type="button" data-v="ex" aria-pressed="true">Before VAT</button><button type="button" data-v="in" aria-pressed="false">Including VAT</button></div></div>
+    <p class="hint">The check assumes that all the customers in the list are licensed dealers or companies. A private customer does not need an allocation number.</p>
+    <div class="btns"><button class="btn btn-gold" type="button" id="hk-go">Check the list</button></div>
+    <p class="msg" id="hk-msg" aria-live="polite"></p>
+  </form>
+  <div id="hk-out"></div>
+
+  <div class="res" style="margin-top:1.2rem">
+    <h3>The threshold by invoice date</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>From</th><th>An allocation number is required for a transaction above</th></tr></thead><tbody>
+      <tr><td>1.6.2026 onward</td><td class="n">₪5,000 before VAT</td></tr>
+      <tr><td>1.1.2026 to 31.5.2026</td><td class="n">₪10,000 before VAT</td></tr>
+      <tr><td>1.1.2025 to 31.12.2025</td><td class="n">₪20,000 before VAT</td></tr>
+      <tr><td>5.5.2024 to 31.12.2024</td><td class="n">₪25,000 before VAT</td></tr>
+    </tbody></table></div>
+    <p class="src">Source: Israel Tax Authority announcement of 24.5.2026, <a href="https://www.gov.il/he/pages/pa240525-1" target="_blank" rel="noopener">"From June 1, 2026: the allocation number requirement applies from ₪5,000"</a>. To request an allocation number: <a href="https://www.gov.il/he/service/request-assignment-number-for-tax-invoice" target="_blank" rel="noopener">the Israel Tax Authority service (Hebrew)</a>, or directly from your invoicing software.</p>
+  </div>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Israel allocation number checker, free – type an amount and a date and see if one is needed:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Share with a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What an allocation number is, and when an invoice needs one</h2>
+  <p>An allocation number is a number that the Israel Tax Authority gives to a tax invoice under the "Israel Invoices" reform. The goal is to stop fictitious invoices: a business that received an invoice without an allocation number, for a transaction above the threshold, cannot deduct the input VAT on it. So whoever issues the invoice requests the number, usually directly from the invoicing software, and prints it on the invoice. This checker is for Israeli tax invoices only.</p>
+  <h3>The 2026 threshold: ₪5,000 before VAT</h3>
+  <p>From June 1, 2026 the requirement applies to a transaction above ₪5,000 before VAT. Until May 31, 2026 the threshold was ₪10,000, in 2025 it was ₪20,000, and in 2024 (from May 5) it was ₪25,000. The tool picks the threshold by the invoice date, so you can also check older invoices. "Above" means more than the threshold: an invoice of exactly ₪5,000 before VAT does not yet require a number.</p>
+  <h3>Before VAT or including VAT?</h3>
+  <p>The threshold is measured before VAT. If you only have the total, choose "Including VAT" and the tool removes the VAT at the rate that applied on the invoice date: 18% from 1.1.2025 and 17% before that. So ₪5,900 including VAT in 2026 is exactly ₪5,000 before VAT and does not need an allocation number; ₪5,901 already does.</p>
+  <h3>Who needs an allocation number and who does not</h3>
+  <p>An allocation number is required when the customer is a business that deducts the VAT: a licensed dealer (osek murshe) or a company. A private customer, an exempt dealer (osek patur), or a body that does not deduct VAT does not need it. An accounting firm can paste a client's whole list of invoices from Excel, see right away which ones require an allocation number, and download the table back to Excel to compare with the invoices received.</p>
+  <p>More tools for firms: <a class="gold" href="/kelim/cheshbon/shaar/">Tax advance payment calculator (Hebrew)</a>, <a class="gold" href="/kelim/cheshbon/tik/">List of documents for the annual return (Hebrew)</a>, <a class="gold" href="/kelim/cheshbon/osek/en/">Company number and dealer number check</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/en/">VAT report and advance payments calculator</a>, <a class="gold" href="/kelim/cheshbon/moadim/en/">Reporting dates calendar</a>, <a class="gold" href="/kesef/maam/">VAT calculator (Hebrew)</a>.</p>
+  <h3>How to check a single invoice</h3>
+  <p>Type the invoice amount before VAT and its date. The checker compares the amount to the threshold that applied on that date and returns a clear answer: an allocation number is required or it is not. Because the threshold came down in steps, an invoice of the same amount can need no number on one date and require one on a later date, so it is important to type the date written on the invoice itself and not the payment date.</p>
+  <h3>Checking several invoices, for firms</h3>
+  <p>Bookkeepers and accountants who receive dozens of invoices a month from a client can check here every invoice they are unsure about, by its amount and date, and see right away whether it is above the threshold for its date and therefore needs an allocation number. The check runs in your browser, and the tool is free, with no sign-up and no ads. The checker gives general information; when in doubt, ask an accountant or a tax adviser.</p>
+  <h3>What to do when an invoice is above the threshold</h3>
+  <p>Whoever issues the invoice requests an allocation number from the Israel Tax Authority through their invoicing software or in the personal area on the Authority's website, and prints it on the invoice. Whoever receives an invoice above the threshold checks that the number appears on it before recording it. This checker only says whether the amount and date are above the threshold; the number itself is obtained only from the Israel Tax Authority, and when in doubt you should ask an accountant.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Israel allocation number checker: how it works and its limits</h2>
+<p>This checker is for Israel only. It applies the allocation number rules of the Israel Tax Authority ("Israel Invoices") to Israeli tax invoices, in shekels, with Israeli VAT. It does not apply to invoices issued in other countries. It is general information and not tax advice, and it does not request or verify an allocation number: the number itself is issued only by the Israel Tax Authority.</p>
+<h3>What the checker does with your numbers</h3>
+<p>You type the invoice amount and the invoice date, say whether the amount is before or including VAT, and choose the customer type. The tool finds the threshold that applied on that date, removes VAT if needed, and tells you whether the amount before VAT is above the threshold. It also shows the amount before VAT, the VAT, and the threshold for the date.</p>
+<h3>The four thresholds, in one place</h3>
+<p>From 1.6.2026 the threshold is ₪5,000 before VAT. From 1.1.2026 to 31.5.2026 it is ₪10,000. From 1.1.2025 to 31.12.2025 it is ₪20,000, and from 5.5.2024 to 31.12.2024 it is ₪25,000. Before 5.5.2024 there was no allocation number requirement, and the tool says so.</p>
+<h3>The edge cases</h3>
+<p>The requirement applies only to an amount above the threshold, so an invoice of exactly ₪5,000 before VAT does not require a number, and ₪5,000.01 does. Including VAT at 18%, the same line sits at ₪5,900, so ₪5,901 requires a number. For dates before 1.1.2025 the tool uses a VAT rate of 17%.</p>
+<h3>A list of invoices from Excel</h3>
+<p>In the list mode you paste one invoice per row, with a date and an amount (an invoice number and a client name are optional). Choose whether the amounts are before or including VAT. The tool assumes that every customer on the list is a licensed dealer or a company. It reports how many invoices need an allocation number, the total before VAT of those invoices, and a table that you can download to Excel or print. Rows without a date or an amount are skipped, and the tool tells you how many.</p>
+<h3>Who does not need an allocation number</h3>
+<p>If the customer is a private person or an exempt dealer (osek patur), the tool answers that no number is needed, because such a customer does not deduct VAT.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>From what amount is an allocation number required in 2026?</summary><p>From 1.6.2026: for a transaction above ₪5,000 before VAT. From 1.1.2026 to 31.5.2026 the threshold was ₪10,000 before VAT.</p></details>
+  <details><summary>Does an invoice of exactly ₪5,000 need an allocation number?</summary><p>No. The requirement applies to a transaction above ₪5,000 before VAT, that is, from ₪5,000.01.</p></details>
+  <details><summary>Is the threshold before VAT or including VAT?</summary><p>Before VAT. At the 18% rate, an invoice of up to ₪5,900 including VAT is still below the threshold.</p></details>
+  <details><summary>Does a private customer need an allocation number?</summary><p>No. An allocation number is required for a business or company to deduct input VAT. It is not required for a private customer or an exempt dealer.</p></details>
+  <details><summary>What happens if I received an invoice above the threshold without an allocation number?</summary><p>According to the Israel Tax Authority announcement, without an allocation number you cannot deduct the input VAT on the invoice. Ask the supplier to issue an invoice with an allocation number.</p></details>
+  <details><summary>How do I get an allocation number?</summary><p>Whoever issues the invoice requests it, usually directly from invoicing software that is connected to the Israel Tax Authority, or through the Authority's online service.</p></details>
+  <details><summary>Does the allocation number checker work outside Israel?</summary><p>No. It checks Israeli tax invoices only, using the rules of the Israel Tax Authority, Israeli VAT and amounts in shekels. It does not apply to invoices from other countries.</p></details>
+  <details><summary>Which VAT rate does the checker use when I type an amount including VAT?</summary><p>The rate that applied on the invoice date: 18% from 1.1.2025 and 17% before that. For example, ₪5,900 including VAT in 2026 is exactly ₪5,000 before VAT.</p></details>
+  <details><summary>Can I check many invoices at once?</summary><p>Yes. Choose "Invoice list (for firms)", paste a date and an amount in each row from Excel, and the tool shows which invoices need an allocation number and lets you download the table.</p></details>
+</section>
+<!--/seo-txt-->
