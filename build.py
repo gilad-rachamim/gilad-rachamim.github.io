@@ -1031,6 +1031,18 @@ def shutaf_wa(code):
 def kesher_band(p, meta):
     if not p.startswith("/kelim/shiduchim/") or meta.get("noindex"):
         return ""
+    if "/en/" in p:
+        return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">From the card to the wedding</h2>'
+                '<p>When the yes comes, the event tools are already waiting (the pages are in Hebrew):</p><div class="actions">'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/erusin/">Engagement invitation (Hebrew)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/chatuna/">Wedding invitation (Hebrew)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/ishurim/">RSVPs (Hebrew)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/sheva-brachot/">Sheva Brachot invitation (Hebrew)</a></div></section>'
+                '<section class="k-sec sh-ladder no-print no-app" aria-labelledby="sh-shutaf-h"><h2 id="sh-shutaf-h">Project partners get an equal gift</h2>'
+                '<div class="sh-note">Every partner in the project, at any amount, gets an equal gift from me: message me on WhatsApp with the word <span lang="he" dir="rtl">שותף</span> (partner). '
+                'That is how the site stays free for everyone looking to get married. A non-profit project of kindness (chesed).</div><div class="actions">'
+                '<a class="btn btn-gold" href="/kelim/shutafim/en/" data-sh="shutaf">Become a partner in the project</a>'
+                f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">🎁 Message me: <span lang="he" dir="rtl">שותף</span></a></div></section>')
     return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">מהכרטיס עד החופה</h2>'
             '<p>כשיגיע ה"כן", הכלים לאירוע כבר מחכים:</p><div class="actions">'
             '<a class="btn btn-line" href="/kelim/eruim/hazmana/erusin/">הזמנה לאירוסין</a>'
