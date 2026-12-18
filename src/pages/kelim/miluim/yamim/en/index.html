@@ -1,0 +1,108 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "miluim_yamim_en",
+ "title": "Israel Reserve Duty Days Calculator – Count Your Miluim Days",
+ "description": "Israel reserve duty days calculator: log each miluim round by date and see your days this year and in total. Saved on your phone, free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ym-sum{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}.ym-sum div{padding:.9rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.ym-sum b{display:block;font-family:var(--serif);font-size:2.2rem;color:var(--cream);line-height:1.1}.ym-sum span{color:var(--body);font-size:.95rem}.ym-years{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}.ym-years span{border:1px solid var(--line);border-radius:99px;padding:.25rem .8rem;color:var(--body);font-size:.95rem}.ym-years b{color:var(--gold)}.ym-list{list-style:none;display:grid;gap:.5rem;margin-top:1rem}.ym-list li{display:grid;grid-template-columns:1fr auto auto;gap:.6rem;align-items:center;padding:.7rem .85rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.ym-list small{display:block;color:var(--muted);font-size:.88rem}.ym-list .d{font-family:var(--serif);color:var(--gold);font-size:1.2rem;white-space:nowrap}.ym-list .x{background:none;border:0;color:var(--muted);font-size:1.4rem;cursor:pointer}.ym-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.6rem}.ym-row>*,.ym-row input{min-width:0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I know how many days of reserve duty I have done?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Log each round in the counter, and it adds them up by year and in total.\"}}, {\"@type\": \"Question\", \"name\": \"Is the day I reported counted?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In this counter, yes: both the reporting day and the release day.\"}}, {\"@type\": \"Question\", \"name\": \"Is this the official count?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. This is a personal counter. The official count is based on the army's records.\"}}, {\"@type\": \"Question\", \"name\": \"Is my data saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on your phone only.\"}}, {\"@type\": \"Question\", \"name\": \"Does the calculator work out my reserve duty pay?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It only counts days. Reserve duty pay is calculated by Bituach Leumi (National Insurance) based on your salary and the days recorded by the army.\"}}, {\"@type\": \"Question\", \"name\": \"Can I see how many days I served in each year?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The calculator adds the days by calendar year and also shows the total.\"}}, {\"@type\": \"Question\", \"name\": \"Does the counter replace the official certificate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The official count and your rights are set by the IDF's certificates. The counter helps you remember and double-check.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send the summary?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Send a summary on WhatsApp, for example to your employer or your spouse.\"}},{\"@type\": \"Question\", \"name\": \"Does this work for reserve duty outside Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The page is built for Israeli reserve duty (miluim), and the official count and rights mentioned here are those of the IDF. The counter itself only adds up the date ranges you enter, so it will not break on other dates, but it is a personal memory aid and not an official record of any kind.\"}},{\"@type\": \"Question\", \"name\": \"Will I lose my rounds if I close the page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The rounds are saved on your phone, in the browser you used, with no sign-up and no server. If you switch phones or browsers, send yourself a summary first and add the rounds again.\"}}]}</script>",
+ "foot": "<script src=\"/assets/miluim-yamim-en.js\" defer></script>",
+ "og_title": "Israel reserve duty days calculator – how many days have I served?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Army and miluim",
+   "/kelim/miluim/en/"
+  ],
+  [
+   "Day counter",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel Reserve Duty Days Calculator: How Many Days Have I Served</h1>
+  <p class="sub">Log each round and see how many days you served this year and in total. Everything is saved on your phone.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="ym-form" novalidate>
+    <div class="ym-row">
+      <div class="field"><label for="ym-from">From date</label><input id="ym-from" type="date" required></div>
+      <div class="field"><label for="ym-to">To date</label><input id="ym-to" type="date" required></div>
+    </div>
+    <div class="field"><label for="ym-note">Note <span class="opt">(optional)</span></label><input id="ym-note" type="text" maxlength="50" placeholder="For example: Tzav 8 call-up, deployment in the north"></div>
+    <button class="btn btn-gold btn-block" type="submit">Add round</button>
+    <p class="note" id="ym-msg" aria-live="polite"></p>
+  </form>
+  <div class="ym-sum"><div><b id="ym-year">0</b><span id="ym-year-l">Days this year</span></div><div><b id="ym-total">0</b><span>Days in total</span></div></div>
+  <div class="ym-years" id="ym-years"></div>
+  <ul class="ym-list" id="ym-list"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="ym-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send myself a summary</a>
+    <button class="btn btn-line btn-sm" type="button" id="ym-copy">Copy</button>
+  </div>
+  <p class="disclaimer">The count here includes the day you reported and the day you were released. This is a personal counter for your own records only: the official count, and the rights that depend on it, are set by your service certificates from the army (it is worth keeping one from every round).</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Reserve duty day counter on your phone: log each round and see how many days you served this year. Free: https://hakelim.com/kelim/miluim/yamim/en/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+<p class="sub" style="text-align:center">Want to know what you will be paid for these days? <a href="/kelim/miluim/tagmul/">Reserve duty pay calculator (Hebrew-language page) (Hebrew)</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How many days of reserve duty have I done this year?</h2>
+  <p>Log each round: from date, to date, and a note if you like. The counter shows how many days you served this year and in total, broken down by year.</p>
+  <h3>A summary in one tap</h3>
+  <p>Send yourself a summary on WhatsApp or copy it. The count includes the day you reported and the day you were released.</p>
+  <p>This is a personal counter for your own records. The official count, and the rights that depend on it, are set by the army's records. More: <a class="gold" href="/kelim/miluim/tziyud/">reserve duty gear checklist (Hebrew-language page) (Hebrew)</a> and the<a class="gold" href="/kelim/miluim/bait/">home checklist before miluim (Hebrew-language page) (Hebrew)</a>.</p>
+  <h3>How reserve duty days are counted</h3>
+  <p>For each round you enter a start date and an end date. The calculator counts every day, including the day you reported and the day you were released, and adds them up by calendar year and in total. You can add a note to each round, such as the name of your unit or what the activity was, so you remember later what each round was.</p>
+  <h3>Why it pays to keep your own record</h3>
+  <p>Many reservists' rights depend on the number of days: benefits, grants and credit points. When you have an organized list in hand, it is easy to check whether the army's record matches what you remember, and to ask questions when something does not add up. The calculator does not calculate pay and does not replace the official certificate. It helps you remember and double-check.</p>
+  <h3>Your data stays with you</h3>
+  <p>Rounds are saved on your phone only, with no sign-up and no server. The Copy button copies a summary of all your rounds that you can paste into a message, an email or a file.</p>
+  <h3>When this is useful</h3>
+  <p>At the end of the year, when you check your eligibility for reservist benefits. When an employer or a school asks how long you were away. When you want to make sure the army's record is correct. And simply to see how much you have given. If both partners serve, each one logs rounds on their own phone.</p>
+  <h3>Why it is free</h3>
+  <p>Gilad Rachamim's tools are built as an act of kindness: no payment, no ads and no sign-up, so that anyone can use them. If you want to help, send this page to a friend who could use it. Missing a tool? You can <a class="gold" href="/kelim/bakasha/en/">request a new tool (Hebrew-language page)</a>.</p>
+  <h3>Why it is worth counting your reserve duty days</h3>
+  <p>The number of days in a year affects things like grants, benefits and recognition, so it is good to keep track yourself rather than just wait for a certificate. You log each round from date to date, and the counter works out the days in each year and in total. The official count is set by the IDF's certificates, and the counter here is for your memory and for double-checking. Before your next round, take a look at the <a class="gold" href="/kelim/miluim/tziyud/">reserve duty gear checklist (Hebrew-language page) (Hebrew)</a> and the<a class="gold" href="/kelim/miluim/bait/">home checklist (Hebrew-language page) (Hebrew)</a>.</p>
+  <h3>What to log for each round</h3>
+  <p>For each round, enter the start date and the end date, and if you like, a short note, such as the name of your unit or the type of activity. It is best to log a round on the day it ends, while the dates are still fresh, and not to wait until the end of the year. If you did several short rounds, a day or two at a time, add each one separately, and the calculator adds everything up.</p>
+  <h3>When something does not match the official certificate</h3>
+  <p>The calculator counts what you logged yourself. If your number differs from the official certificate, go through the rounds one by one and look for the difference: sometimes a round was forgotten, and sometimes the reporting day or the release day was recorded differently. Your list helps you know exactly which round to ask about when you contact the official body.</p>
+  <h3>Sharing with family or your employer</h3>
+  <p>With the "Send myself a summary" button you can send the list of rounds and totals on WhatsApp to your spouse, to your manager at work, or to yourself as a backup. The summary is plain text that you can also copy and paste into an email.</p>
+  <h3>If you switch to a new phone</h3>
+  <p>The list is saved only on the phone where you logged it. Before you replace your phone, send yourself a summary, and on the new phone add the rounds again from the summary. That way you do not lose a single day.</p>
+  <h3>Example: how the days are counted</h3><p>Say you reported on the 3rd of the month and were released on the 10th of the same month. The calculator counts both ends, so this round is 8 days, not 7. If you had three rounds in the same year, of 8, 12 and 5 days, the year row shows 25 days, and the total shows all the days from all the years you logged. That way you can see right away whether the number of days you remember matches what you have logged.</p><h3>Log at the end of every round</h3><p>The easiest time to log a round is on your release day, while the dates are still fresh. People who wait until the end of the year sometimes find they no longer remember which day they reported. It is also a good idea to keep the official certificates you get from your unit and to photograph them with your phone, because the official count is set by them.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Who this reserve duty days calculator is for</h2>
+<p>This counter is built for people who serve in Israeli reserve duty (miluim). It only adds up the date ranges you type in, so it does not connect to the army, does not look anything up and does not check your record. The official count of your days, and the rights that depend on it, come from your service certificates and the army's own records.</p>
+<h3>What the calculator does and does not do</h3>
+<p>It counts every calendar day from the start date to the end date, including both ends, and adds the rounds by calendar year and in total. It does not calculate reserve duty pay, benefits or grants. Pay is worked out by Bituach Leumi (National Insurance) based on your salary and the days the army recorded. The reserve duty pay calculator linked on this page is a Hebrew-language page.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I know how many days of reserve duty I have done?</summary><p>Log each round in the counter, and it adds them up by year and in total.</p></details>
+  <details><summary>Is the day I reported counted?</summary><p>In this counter, yes: both the reporting day and the release day.</p></details>
+  <details><summary>Is this the official count?</summary><p>No. This is a personal counter. The official count is based on the army's records.</p></details>
+  <details><summary>Is my data saved?</summary><p>Yes, on your phone only.</p></details>
+  <details><summary>Does the calculator work out my reserve duty pay?</summary><p>No. It only counts days. Reserve duty pay is calculated by Bituach Leumi (National Insurance) based on your salary and the days recorded by the army.</p></details>
+  <details><summary>Can I see how many days I served in each year?</summary><p>Yes. The calculator adds the days by calendar year and also shows the total.</p></details>
+  <details><summary>Does the counter replace the official certificate?</summary><p>No. The official count and your rights are set by the IDF's certificates. The counter helps you remember and double-check.</p></details>
+  <details><summary>Can I send the summary?</summary><p>Yes. Send a summary on WhatsApp, for example to your employer or your spouse.</p></details>
+  <details><summary>Does this work for reserve duty outside Israel?</summary><p>The page is built for Israeli reserve duty (miluim), and the official count and rights mentioned here are those of the IDF. The counter itself only adds up the date ranges you enter, so it will not break on other dates, but it is a personal memory aid and not an official record of any kind.</p></details>
+  <details><summary>Will I lose my rounds if I close the page?</summary><p>No. The rounds are saved on your phone, in the browser you used, with no sign-up and no server. If you switch phones or browsers, send yourself a summary first and add the rounds again.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="seo-txt" id="mekorot-rishmiim" aria-labelledby="mekorot-h">
+  <h2 id="mekorot-h">A private site, not an official one: official sources</h2>
+  <p><b>This site and app do not belong to the IDF, the Ministry of Defense, Bituach Leumi (National Insurance) or any government body, and do not represent them.</b> It is a private aid built by a volunteer. For binding information on rights, pay and benefits, turn to the official sources:</p>
+  <ul>
+    <li><a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/default.aspx" rel="noopener" target="_blank">Bituach Leumi – reserve duty (Hebrew)</a></li>
+    <li><a href="https://www.gov.il/he/departments/targetaudience/meshartey-miluim" rel="noopener" target="_blank">gov.il – reservists (Hebrew)</a></li>
+    <li><a href="https://www.miluim.idf.il/benefits-list/" rel="noopener" target="_blank">IDF reserve duty site – benefits list (Hebrew)</a></li>
+  </ul>
+</section>
