@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_blackjack_fr",
+ "title": "Blackjack gratuit en ligne : jouer en points, sans argent",
+ "description": "Blackjack gratuit en ligne, en points uniquement : sans argent réel, sans pari. Défi quotidien avec le même jeu de cartes pour tous. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelles sont les règles du blackjack ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vous recevez deux cartes, puis vous tirez des cartes ou vous restez. Si vous dépassez 21, vous perdez la main. Les figures valent 10, l’as vaut 11 ou 1. Le croupier tire des cartes jusqu’à 17.\"}}, {\"@type\": \"Question\", \"name\": \"Que signifient doubler et séparer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Doubler : vous doublez la mise et recevez exactement une carte. Séparer : une paire devient deux mains distinctes.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il de l’argent réel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il n’y a que des points, qui ne valent rien en dehors du jeu.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce que le défi quotidien ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aujourd’hui, tous les joueurs ont le même jeu de cartes : 20 mains. À la fin, vous pouvez envoyer à un ami un défi sur le même jeu.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il des paris d’argent ici ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. On joue uniquement avec des points, sans argent réel et sans lien vers des sites de paris.\"}},{\"@type\": \"Question\", \"name\": \"Faut-il s’inscrire pour jouer au blackjack ici ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il n’y a pas besoin de s’inscrire : le jeu est gratuit, sans publicité et sans collecte de données.\"}},{\"@type\": \"Question\", \"name\": \"Combien de points a-t-on au départ dans le défi quotidien ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On part de 1 000 points et on joue 20 mains. Tout le monde reçoit le même jeu de cartes ce jour-là.\"}},{\"@type\": \"Question\", \"name\": \"Que paie un blackjack ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un blackjack (un as et un 10 dans les deux premières cartes) paie 1,5 fois la mise, soit 3 pour 2.\"}},{\"@type\": \"Question\", \"name\": \"Jusqu’à combien le croupier tire-t-il des cartes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le croupier tire des cartes jusqu’à avoir au moins 17. Celui qui est le plus proche de 21 sans le dépasser gagne la main.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-blackjack-fr.js\" defer></script>",
+ "og_title": "Blackjack gratuit en ligne : qui finit avec le plus de points ?",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Blackjack",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Blackjack gratuit en ligne (21), en points</h1>
+  <p class="sub">Approchez-vous le plus possible de 21 sans le dépasser. Un jeu de réflexion et de calcul des risques, en points uniquement.</p>
+</header>
+<div class="tool">
+  <p class="ch-note">🪙 <b>En points uniquement.</b> Ici, pas d’argent réel, pas de paris et aucun lien vers des sites de paris. Les points ne valent rien en dehors du jeu.</p>
+  <div class="ch-tabs" id="bj-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Défi du jour</button><button type="button" role="tab" data-m="free" aria-selected="false">🃏 Partie libre</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div class="ch-bar"><span id="bj-hand"></span><span>🪙 <b id="bj-pts">1,000</b> points</span></div>
+  <div class="ch-felt" id="bj-table">
+    <h3>Le croupier <span class="bj-tot" id="bj-dtot"></span></h3>
+    <div class="bj-cards" id="bj-dealer"></div>
+    <h3 style="margin-top:.8rem">Vous</h3>
+    <div id="bj-hands"></div>
+  </div>
+  <div id="bj-betbox"><p class="ch-hint">Combien de points miser sur cette main ?</p><div class="ch-chips" id="bj-bets"></div></div>
+  <div class="ch-tools"><button type="button" id="bj-deal" class="on">🃏 Distribuer</button><button type="button" id="bj-hit" hidden>➕ Carte</button><button type="button" id="bj-stand" hidden>✋ Rester</button><button type="button" id="bj-dbl" hidden>✖️2 Doubler</button><button type="button" id="bj-split" hidden>✂️ Séparer</button><button type="button" id="bj-hint" hidden>💡 Que faire ?</button></div>
+  <p class="ch-msg" id="bj-msg" aria-live="polite"></p>
+  <div id="bj-win"></div>
+  <details class="ch-how"><summary>Comment jouer ?</summary><ul>
+    <li>Vous recevez deux cartes. Vous tirez des cartes (« Carte ») ou vous restez. Si vous dépassez 21, vous perdez la main.</li>
+    <li>Les figures valent 10, l’as vaut 11 ou 1 (selon ce qui vous arrange).</li>
+    <li>Le croupier tire des cartes jusqu’à avoir au moins 17. Celui qui est le plus proche de 21 gagne.</li>
+    <li>Un blackjack (as + 10 avec les deux premières cartes) paie 1,5 fois la mise. « Doubler » = vous doublez la mise et recevez exactement une carte. « Séparer » = une paire devient deux mains.</li>
+    <li><b>Défi quotidien :</b> Aujourd’hui, tout le monde joue le même jeu de cartes : 20 mains, en partant de 1 000 points. À la fin, vous pouvez défier un ami sur exactement le même jeu.</li>
+    <li>« 💡 Que faire ? » montre ce que dit la stratégie de base : c’est ainsi qu’on apprend à calculer les risques.</li>
+  </ul></details>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Blackjack gratuit en ligne : réfléchir, pas parier</h2>
+  <p>Au blackjack (le 21), on cherche à s’approcher le plus possible de 21 sans le dépasser. C’est un jeu de calcul des risques, et ici on y joue uniquement avec des points : pas d’argent réel, pas de paris et aucun lien vers des sites de paris.</p>
+  <h3>Le défi quotidien</h3>
+  <p>Chaque jour, il y a un seul jeu de cartes pour tout le monde : 20 mains, en partant de 1 000 points. À la fin, vous pouvez défier un ami sur WhatsApp, avec exactement le même jeu et voir qui a joué le plus intelligemment. Il y a aussi une partie libre, sans limite.</p>
+  <h3>Apprendre à calculer les risques</h3>
+  <p>Le bouton « Que faire ? » montre ce que la stratégie de base recommande pour votre main : tirer une carte, rester, doubler ou séparer. On apprend ainsi à raisonner en probabilités. D’autres jeux de cartes : <a class="gold" href="/kelim/chashiva/poker/">Poker en points (en hébreu)</a> et<a class="gold" href="/kelim/chashiva/reviiot/">Quatuors (en hébreu)</a>.</p>
+  <h3>Comment se déroule une main</h3>
+  <p>Appuyez sur « Distribuer » : vous recevez deux cartes. Le croupier en reçoit deux, dont une est visible. Vous décidez ensuite : « Carte » ajoute une carte, « Rester » conserve votre main, « Doubler » double la mise et ne donne qu’une seule carte, et « Séparer » divise une paire en deux mains. Quand vous avez terminé, le croupier joue selon la règle fixe et dévoile qui a gagné.</p>
+  <h3>Sans argent, pour exercer son cerveau</h3>
+  <p>Le jeu est conçu comme un jeu de réflexion : on calcule la probabilité de dépasser 21 et ce qu’il vaut mieux faire d’après la carte visible du croupier. Le bouton « Que faire ? » enseigne la stratégie de base tout en jouant. Ici, pas d’argent, pas de publicité pour des jeux d’argent, et les points ne valent rien en dehors du jeu.</p>
+  <h3>Un défi quotidien contre un ami</h3>
+  <p>Dans le défi quotidien, tout le monde reçoit le même jeu de cartes : 20 mains, avec 1 000 points au départ. Après la dernière main, vous voyez votre résultat et vous pouvez envoyer à un ami un lien vers exactement le même jeu. On compare ainsi qui a le mieux décidé, et non qui a eu de la chance.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien du tout. Le site est fait par bonté de cœur, sans publicité ni collecte de données, et il n’y a pas besoin de s’inscrire. Si l’outil vous a aidé, envoyez-le à un ami. Et s’il vous manque quelque chose, <a class="gold" href="/kelim/bakasha/en/">dites-nous quel outil créer (en anglais)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+  <h2>Règles du blackjack : l’essentiel pour bien commencer</h2>
+  <p>Le but est simple : avoir une main plus proche de 21 que celle du croupier, sans jamais dépasser 21. Ici, vous jouez uniquement avec des points, ce qui permet de se concentrer sur le calcul des probabilités et sur la prise de décision.</p>
+  <h3>La valeur des cartes</h3>
+  <p>Les figures valent 10 et l’as vaut 11 ou 1, selon ce qui vous arrange. Quand votre main contient un as compté 11, elle est dite « souple » : si une carte vous ferait dépasser 21, l’as repasse à 1. Le jeu fait ce calcul à votre place et affiche les deux totaux possibles, par exemple 7/17.</p>
+  <h3>Le tour du croupier</h3>
+  <p>Le croupier reçoit deux cartes, dont une seule est visible. Quand vous avez fini de jouer, il tire des cartes jusqu’à avoir au moins 17. S’il dépasse 21, vous gagnez. Sinon, le plus proche de 21 l’emporte, et si vos totaux sont identiques, c’est une égalité : votre mise vous est rendue.</p>
+  <h3>Doubler et séparer</h3>
+  <p>« Doubler » multiplie votre mise par deux et vous donne une seule carte supplémentaire. « Séparer » transforme une paire en deux mains, jouées l’une après l’autre. Le conseil intégré au jeu recommande par exemple de séparer une paire d’as ou une paire de 8.</p>
+  <h3>Ce que conseille la stratégie de base</h3>
+  <p>Le bouton « Que faire ? » suit la stratégie de base du jeu. Avec 17 ou plus, il conseille de rester. Avec un total de 13 à 16, il conseille de rester si la carte visible du croupier est de 2 à 6, et de tirer une carte dans les autres cas. Avec 12, on ne reste que face à un 4, un 5 ou un 6. Avec 11, il conseille de doubler quand vous n’avez que deux cartes. C’est un bon moyen d’apprendre en jouant, sans risquer d’argent.</p>
+  <h3>Défi quotidien ou partie libre ?</h3>
+  <p>Dans le défi quotidien, vous jouez 20 mains avec le même jeu de cartes que tout le monde, en partant de 1 000 points. Si vous avez déjà terminé le défi du jour, vous pouvez rejouer pour vous entraîner, mais cela ne compte pas. Dans la partie libre, vos points sont enregistrés sur votre téléphone, et si vous n’en avez plus, vous recevez 500 nouveaux points.</p>
+  <h3>Un jeu pour réfléchir, pas pour parier</h3>
+  <p>Les points n’ont aucune valeur en dehors du jeu. Il n’y a pas d’argent réel, pas de paris et pas de liens vers des sites de jeux d’argent. Votre progression est enregistrée uniquement sur votre téléphone, sans inscription.</p>
+  <h3>Envie d’un autre jeu ?</h3>
+  <p>Essayez le <a class="gold" href="/kelim/chashiva/yaniv/fr/">yaniv</a>, le <a class="gold" href="/kelim/chashiva/avanim/fr/">rami avec des tuiles numérotées</a>, le <a class="gold" href="/kelim/chashiva/damka/fr/">jeu de dames</a>, les <a class="gold" href="/kelim/chashiva/shachmat/fr/">échecs</a> ou le <a class="gold" href="/kelim/chashiva/shesh-besh/">backgammon (en hébreu)</a>.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Quelles sont les règles du blackjack ?</summary><p>Vous recevez deux cartes, puis vous tirez des cartes ou vous restez. Si vous dépassez 21, vous perdez la main. Les figures valent 10, l’as vaut 11 ou 1. Le croupier tire des cartes jusqu’à 17.</p></details>
+  <details><summary>Que signifient doubler et séparer ?</summary><p>Doubler : vous doublez la mise et recevez exactement une carte. Séparer : une paire devient deux mains distinctes.</p></details>
+  <details><summary>Y a-t-il de l’argent réel ?</summary><p>Non. Il n’y a que des points, qui ne valent rien en dehors du jeu.</p></details>
+  <details><summary>Qu’est-ce que le défi quotidien ?</summary><p>Aujourd’hui, tous les joueurs ont le même jeu de cartes : 20 mains. À la fin, vous pouvez envoyer à un ami un défi sur le même jeu.</p></details>
+  <details><summary>Y a-t-il des paris d’argent ici ?</summary><p>Non. On joue uniquement avec des points, sans argent réel et sans lien vers des sites de paris.</p></details>
+  <details><summary>Faut-il s’inscrire pour jouer au blackjack ici ?</summary><p>Non. Il n’y a pas besoin de s’inscrire : le jeu est gratuit, sans publicité et sans collecte de données.</p></details>
+  <details><summary>Combien de points a-t-on au départ dans le défi quotidien ?</summary><p>On part de 1 000 points et on joue 20 mains. Tout le monde reçoit le même jeu de cartes ce jour-là.</p></details>
+  <details><summary>Que paie un blackjack ?</summary><p>Un blackjack (un as et un 10 dans les deux premières cartes) paie 1,5 fois la mise, soit 3 pour 2.</p></details>
+  <details><summary>Jusqu’à combien le croupier tire-t-il des cartes ?</summary><p>Le croupier tire des cartes jusqu’à avoir au moins 17. Celui qui est le plus proche de 21 sans le dépasser gagne la main.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_shachmat_fr",
+ "title": "Échecs en ligne contre ordinateur ou ami par WhatsApp, gratuit",
+ "description": "Jouez aux échecs en ligne contre ordinateur, gratuit et sans pub : 3 niveaux, partie avec un ami par WhatsApp ou à deux sur un téléphone. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Peut-on jouer aux échecs contre l'ordinateur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, avec trois niveaux. Vous pouvez annuler un coup et réessayer.\"}}, {\"@type\": \"Question\", \"name\": \"Comment jouer avec un ami qui n'est pas à côté de moi ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Avec un ami (WhatsApp) », jouez un coup et envoyez le lien. Votre ami répond par son coup dans un nouveau lien, quand cela lui convient.\"}}, {\"@type\": \"Question\", \"name\": \"Comment roquer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Touchez le roi, puis la case située deux cases sur le côté.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il s'inscrire ou télécharger une application ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. On joue dans le navigateur, gratuitement, et la partie est enregistrée sur le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il des échecs pour débutants ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Au niveau facile, l'ordinateur joue tranquillement, et chaque coup légal est indiqué sur l'échiquier. C'est adapté aux enfants et à ceux qui découvrent tout juste les règles.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre échec et mat et pat ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans l'échec et mat, le roi est menacé et n'a aucun moyen de s'en sortir : c'est une défaite. Dans le pat, le roi n'est pas menacé mais il n'y a aucun coup légal : la partie est nulle.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on jouer aux échecs avec un ami qui n'est pas à côté de moi ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Avec un ami (WhatsApp) » et chaque coup lui est envoyé sur WhatsApp. Il ouvre le lien, joue son coup et vous le renvoie.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-shachmat-fr.js\" defer></script>",
+ "og_title": "Échecs en ligne contre ordinateur ou avec un ami sur WhatsApp, gratuit",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Échecs",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Échecs en ligne contre ordinateur</h1>
+  <p class="sub">Contre l'ordinateur, contre un ami sur WhatsApp (chacun joue quand cela lui convient), ou à deux sur un seul téléphone. Gratuit et sans inscription.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sm-tabs" role="tablist"><button type="button" role="tab" data-m="bot" aria-selected="true">🤖 Contre l'ordinateur</button><button type="button" role="tab" data-m="friend" aria-selected="false">📨 Avec un ami (WhatsApp)</button><button type="button" role="tab" data-m="phone" aria-selected="false">📱 À deux sur un téléphone</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sm-botopts"><div class="ch-chips" id="sm-levels"></div></div>
+  <div id="sm-fropts" hidden><p class="ch-hint">Chaque coup est envoyé à votre ami par un lien. Il répond quand cela lui convient, et son lien vous rend l'échiquier.</p><div class="ch-chips"><button type="button" id="sm-fr-me">♔ Je commence (blancs)</button><button type="button" id="sm-fr-them">♚ Mon ami commence</button></div></div>
+  <div class="ch-bar"><span id="sm-status"></span><span id="sm-capt" class="bg-capt"></span></div>
+  <div class="bg-board sm-board" id="sm-board" dir="ltr" aria-label="Échiquier"></div>
+  <div class="bg-promo" id="sm-promo" hidden></div>
+  <div class="ch-tools"><button type="button" id="sm-undo">↶ Annuler le coup</button><button type="button" id="sm-flip" hidden>🔄 Retourner l'échiquier à chaque tour</button><button type="button" id="sm-new">🎲 Nouvelle partie</button><button type="button" id="sm-resign">🏳️ Terminer</button></div>
+  <p class="ch-msg" id="sm-msg" aria-live="polite"></p>
+  <div id="sm-send"></div>
+  <div id="sm-win"></div>
+  <details class="ch-how"><summary>Comment jouer ?</summary><ul>
+    <li>Touchez une pièce, puis la case où elle va. Les points montrent où elle peut aller.</li>
+    <li>Toutes les règles habituelles : le roque (touchez le roi, puis la case située deux cases sur le côté), la prise en passant et la promotion d'un pion qui arrive au bout de l'échiquier.</li>
+    <li><b>Avec un ami sur WhatsApp :</b> Vous jouez un coup, vous envoyez le lien, et votre ami répond par son coup dans un nouveau lien. Chacun joue quand cela lui convient, même sur plusieurs jours.</li>
+    <li><b>Contre l'ordinateur :</b> Trois niveaux. Vous pouvez annuler un coup et réessayer.</li>
+    <li>Une victoire par jour compte pour la série et pour le défi de la semaine des jeux de réflexion.</li>
+    <li>La partie est enregistrée sur le téléphone. Vous pouvez fermer la page et y revenir quand vous voulez.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Échecs gratuits, pour les enfants et pour les adultes</h2>
+  <p>Ces échecs conviennent à ceux qui apprennent à jouer et veulent s'entraîner contre l'ordinateur au niveau facile, à un parent et à son enfant qui jouent ensemble sur un seul téléphone, et à des amis qui veulent une longue partie sur WhatsApp, un coup à la fois. Sans inscription et sans application.</p>
+  <h3>Les règles des échecs en bref</h3>
+  <p>Chaque joueur a 16 pièces : un roi, une dame, deux tours, deux fous, deux cavaliers et huit pions. Les blancs commencent. La tour se déplace en ligne droite, le fou en diagonale, et la dame dans les deux sens. Le cavalier avance de deux cases tout droit et d'une case sur le côté, et peut sauter par-dessus les autres pièces. Le roi avance d'une case dans toutes les directions. Le pion avance et prend en diagonale. Quand le roi est menacé, c'est un échec, et il faut le parer. Un échec dont on ne peut pas sortir est un échec et mat, et il met fin à la partie. Si un joueur n'a aucun coup légal et que son roi n'est pas menacé, c'est le pat, et la partie est nulle.</p>
+  <h3>Comment on joue ici</h3>
+  <p>Touchez une pièce, et les points montrent où elle peut aller. Pour roquer, touchez le roi, puis la case située deux cases sur le côté. Un pion qui arrive au bout de l'échiquier est promu. Contre l'ordinateur, vous choisissez l'un des trois niveaux, et vous pouvez annuler un coup et réessayer. Avec un ami sur WhatsApp, vous jouez un coup, vous envoyez le lien, et votre ami répond par un nouveau lien, même sur plusieurs jours. Une victoire par jour compte pour la série et pour le défi de la semaine des jeux de réflexion.</p>
+  <h3>Jouer avec les enfants</h3>
+  <p>Les échecs sont un bon moyen d'apprendre aux enfants à réfléchir avant d'agir. Il vaut mieux commencer au niveau facile contre l'ordinateur, annuler un coup quand on se trompe et essayer de comprendre pourquoi. Sur un seul téléphone, on peut retourner l'échiquier à chaque tour, de sorte que chacun des deux joueurs voie l'échiquier de son côté.</p>
+  <h3>Les règles importantes des échecs</h3>
+  <p>Le but est de mettre le roi adverse échec et mat : le menacer de façon qu'il n'ait aucun coup pour s'en sortir. <b>Le roque :</b> Un coup où le roi avance de deux cases vers la tour et où la tour passe de l'autre côté du roi. Il n'est permis que si ni l'un ni l'autre n'a bougé auparavant et que le roi n'est pas en échec. <b>La prise en passant :</b> Un pion qui avance de deux cases et se retrouve à côté d'un pion adverse peut être pris comme s'il n'avait avancé que d'une case, mais seulement au coup suivant. <b>La promotion :</b> Un pion qui arrive sur la dernière rangée devient une dame (ou une autre pièce). <b>Le pat :</b> Quand un joueur n'a aucun coup légal et que son roi n'est pas en échec, la partie est nulle.</p>
+  <h3>Comment progresser</h3>
+  <p>Commencez au niveau facile contre l'ordinateur, et passez au niveau suivant quand vous gagnez trois fois de suite. À l'ouverture, sortez les cavaliers et les fous, contrôlez le centre et roquez tôt. Et avant chaque coup, demandez-vous : que menace de faire mon adversaire ?</p>
+</section>
+<section class="k-sec seo-txt"><h2>Les trois niveaux et les fins de partie</h2><p>Contre l'ordinateur, vous choisissez entre trois niveaux : facile, moyen et difficile. Plus le niveau monte, plus l'ordinateur calcule de coups à l'avance et moins il fait d'erreurs au hasard. Vous pouvez aussi commencer avec les blancs ou avec les noirs.</p><p>Quand un pion arrive au bout de l'échiquier, vous choisissez la pièce de la promotion : dame, tour, fou ou cavalier. La partie peut se terminer par un échec et mat, mais aussi par une partie nulle : pat, matériel insuffisant pour mater, 50 coups sans prise ni coup de pion, ou position répétée trois fois.</p><h2>Autres jeux de réflexion gratuits</h2><p>Si vous aimez les échecs, essayez aussi les <a href="/kelim/chashiva/damka/fr/">dames</a>, le <a href="/kelim/chashiva/shesh-besh/">backgammon (en hébreu)</a>, le <a href="/kelim/chashiva/sudoku/fr/">sudoku</a> ou le <a href="/kelim/chashiva/blackjack/fr/">blackjack</a> (en points, sans argent réel). Tous les jeux se trouvent sur la <a href="/kelim/chashiva/">page des jeux de réflexion (en hébreu)</a>.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Peut-on jouer aux échecs contre l'ordinateur ?</summary><p>Oui, avec trois niveaux. Vous pouvez annuler un coup et réessayer.</p></details>
+  <details><summary>Comment jouer avec un ami qui n'est pas à côté de moi ?</summary><p>Choisissez « Avec un ami (WhatsApp) », jouez un coup et envoyez le lien. Votre ami répond par son coup dans un nouveau lien, quand cela lui convient.</p></details>
+  <details><summary>Comment roquer ?</summary><p>Touchez le roi, puis la case située deux cases sur le côté.</p></details>
+  <details><summary>Faut-il s'inscrire ou télécharger une application ?</summary><p>Non. On joue dans le navigateur, gratuitement, et la partie est enregistrée sur le téléphone.</p></details>
+  <details><summary>Y a-t-il des échecs pour débutants ?</summary><p>Oui. Au niveau facile, l'ordinateur joue tranquillement, et chaque coup légal est indiqué sur l'échiquier. C'est adapté aux enfants et à ceux qui découvrent tout juste les règles.</p></details>
+  <details><summary>Quelle est la différence entre échec et mat et pat ?</summary><p>Dans l'échec et mat, le roi est menacé et n'a aucun moyen de s'en sortir : c'est une défaite. Dans le pat, le roi n'est pas menacé mais il n'y a aucun coup légal : la partie est nulle.</p></details>
+  <details><summary>Peut-on jouer aux échecs avec un ami qui n'est pas à côté de moi ?</summary><p>Oui. Choisissez « Avec un ami (WhatsApp) » et chaque coup lui est envoyé sur WhatsApp. Il ouvre le lien, joue son coup et vous le renvoie.</p></details>
+</section>
+<!--/seo-txt-->
