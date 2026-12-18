@@ -1,0 +1,152 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tochen_hakraa_tts_en",
+ "title": "Hebrew Text to Speech: Free, No Sign-Up | Gilad's Tools",
+ "description": "Hebrew text to speech, free and with no sign-up: paste text or upload a PDF or Word file, pick a male or female voice, and download natural speech as MP3.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is text to speech?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Software that takes written words and plays them as speech, also known as TTS. The version here speaks Hebrew, in a male or female voice.\"}}, {\"@type\": \"Question\", \"name\": \"Can I download the speech as a file?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. When the conversion finishes, press \\\"Download as MP3\\\" and you get an audio file that plays on a phone, a computer and in a car.\"}}, {\"@type\": \"Question\", \"name\": \"How much text can I convert at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There is no box that locks after a few hundred characters. Long text is split into parts. If the shared daily allotment runs out in the middle, you continue the next day from the same place.\"}}, {\"@type\": \"Question\", \"name\": \"How do I fix a word that is pronounced wrong?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Add vowel marks (nikud) to it, or write it the way it sounds, and convert again.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need an API key or an account?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. There is no sign-up, no credit card and no ads. It is a chesed (kindness) project.\"}}, {\"@type\": \"Question\", \"name\": \"Is the speech from a real person?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is a voice created by artificial intelligence, and it sounds very much like a person reading.\"}}, {\"@type\": \"Question\", \"name\": \"Can I hear the result more slowly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The player has slow, normal and several faster steps up to 3x, with no need to convert again.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa.js\" defer></script>",
+ "og_title": "Hebrew text to speech – free, no sign-up",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "הקראת טקסט בעברית",
+   "/kelim/tochen/hakraa/"
+  ],
+  [
+   "Hebrew text to speech",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Hebrew Text to Speech in a Natural Voice</h1>
+  <p class="sub">Convert text to speech (<bdi>Text to Speech</bdi>) in Hebrew: paste text or upload a file and get speech that sounds like a person. Download it as an <bdi>MP3</bdi>.</p>
+  <p class="hk-free">Free · No sign-up · No ads · Accessible to screen readers and keyboards</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. The text to read aloud</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Upload a file or images</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Photograph a page</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (scanned too), Word, text, or photos of pages from the gallery. Scans and photos are read on your device.</p>
+    <label for="hk-src">Or paste text here:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Who reads</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Male voice</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Female voice</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. What to read</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Full reading, word for word</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> A short audio overview of the document</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Convert to an audio file</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Stop the conversion</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Read aloud in the device's voice</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Conversion progress"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">The player</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Play</button>
+      <button type="button" class="btn btn-line" id="hk-back">Back 15 seconds</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">Forward 15 seconds</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Previous chapter</button>
+      <button type="button" class="btn btn-line" id="hk-next">Next chapter</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Reading speed</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Slow, 0.75x</option>
+        <option value="1" selected>Normal, 1x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+        <option value="2.5">2.5x</option>
+        <option value="3">3x</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Download as MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Chapters</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Show the text being read</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="The text being read"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">My readings</h2>
+    <p class="note">Saved only on this device. Open one and keep listening from where you stopped.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Embed the tool on your website (nonprofits, libraries and institutions)</summary>
+    <p class="note">Copy this line into a page on your site and the tool appears there as is: free, with no sign-up and no ads.</p>
+    <label for="hk-embed-code" class="sr">Embed code</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copy the line</button>
+  </details>
+  <p class="hk-by">The tool of <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">Gilad Rachamim's Tools Project</a> – free, for everyone.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Hebrew Text to Speech, With No Account and No Credits</h2>
+  <p>Text to speech, or TTS for short, is software that turns written words into voice. Most sites that do this in Hebrew ask you to open an account, give you a few hundred characters to try and then ask for payment. Here you paste and press.</p>
+  <h3>What you can do with text that became speech</h3>
+  <p>Listen to a long email while you cook. Turn a lesson summary into an audio file to review before an exam. Prepare a spoken message for a WhatsApp group for someone who has trouble reading. Add narration to a filmed explanation. The MP3 file you download can be sent, saved on your phone or played on a speaker.</p>
+  <h3>How to write text that sounds good</h3>
+  <p>Short sentences with a period at the end sound clearest. Write numbers, dates and abbreviations the way they are said: "<span lang="he" dir="rtl">שלושים אחוז</span>" (thirty percent) and not the percent sign, "<span lang="he" dir="rtl">עמוד שלוש</span>" (page three) and not "<span lang="he" dir="rtl">ע׳</span> 3". A word that can be read two ways, like "<span lang="he" dir="rtl">ספר</span>" (sefer, "book", or sapar, "barber"), is worth adding vowel marks (nikud) to, and the engine will follow them.</p>
+  <h3>Text to Speech Hebrew: What's Different About Hebrew</h3>
+  <p>Hebrew is written almost without vowels, so an old speech engine guessed each word separately and sounded clumsy. A newer engine reads the whole sentence before pronouncing it, so it tells "<span lang="he" dir="rtl">בֹּקֶר</span>" (boker, "morning") from "<span lang="he" dir="rtl">בָּקָר</span>" (bakar, "cattle") by context, raises the voice for a question and pauses at a comma. Mistakes still happen, mostly with personal names and foreign words; writing them phonetically solves most of them.</p>
+  <h3>From text to file, in three clicks</h3>
+  <p>Paste into the box, or upload a TXT, Word or PDF file that contains text. Choose a male or a female voice. Press "Convert to an audio file". Long text is cut into short parts: the first is ready within seconds and you can play it right away, and the rest join one after another. When everything is ready, "Download as MP3" gives you one complete file.</p>
+  <h3>Hebrew TTS Inside Your Own Website</h3>
+  <p>Site owners can place the text box and the player on their own site with one line copied from the bottom of the tool. There is no API key to manage and no invoice at the end of the month, but there is a ceiling: all users share one daily allotment of speech, so for heavy commercial use a paid service is better.</p>
+  <h3>Where the text is sent</h3>
+  <p>Your browser opens the file by itself. Only the lines to be converted go to Google's voice server, part by part, and we keep no copy of them. Passwords, medical details and confidential documents should not be pasted into any online tool, this one included.</p>
+  <h3>Converting Text to Speech Before You Publish</h3>
+  <p>Hearing the wording is also excellent proofreading. When the words are spoken, you immediately hear a sentence that is too long, a word that repeats twice or a missing comma that the eye skipped over. Someone writing a speech, a blessing for an event or a dvar Torah (a short Torah talk) can convert a draft, listen with a watch in hand, shorten and convert again. This also tells you how many minutes it will take to say the words out loud, and lets you practice the emphasis before standing in front of an audience. Someone preparing an announcement for speakers at an event, or safety instructions for a trip, can check that every sentence is understood on first hearing, even in noise and by a listener who cannot see the page.</p>
+  <p>For other needs: <a class="gold" href="/kelim/tochen/hakraa/">Read Hebrew text aloud (Hebrew)</a>, <a class="gold" href="/kelim/tochen/hakraa/kraynut/">Voice-over for a video (Hebrew)</a>, <a class="gold" href="/kelim/tochen/hakraa/pdf/">Speech from a PDF (Hebrew)</a>. And in the opposite direction, <a class="gold" href="/kelim/tamlul/">transcribing a recording to words (Hebrew)</a>. <a class="gold" href="/kelim/pratiut/">Privacy policy (Hebrew)</a> · <a class="gold" href="/kelim/tochen/">Tools for content creators (Hebrew)</a> · <a class="gold" href="/kelim/">All tools (Hebrew)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is text to speech?</summary><p>Software that takes written words and plays them as speech, also known as TTS. The version here speaks Hebrew, in a male or female voice.</p></details>
+  <details><summary>Can I download the speech as a file?</summary><p>Yes. When the conversion finishes, press "Download as MP3" and you get an audio file that plays on a phone, a computer and in a car.</p></details>
+  <details><summary>How much text can I convert at once?</summary><p>There is no box that locks after a few hundred characters. Long text is split into parts. If the shared daily allotment runs out in the middle, you continue the next day from the same place.</p></details>
+  <details><summary>How do I fix a word that is pronounced wrong?</summary><p>Add vowel marks (nikud) to it, or write it the way it sounds, and convert again.</p></details>
+  <details><summary>Do I need an API key or an account?</summary><p>No. There is no sign-up, no credit card and no ads. It is a chesed (kindness) project.</p></details>
+  <details><summary>Is the speech from a real person?</summary><p>No. It is a voice created by artificial intelligence, and it sounds very much like a person reading.</p></details>
+  <details><summary>Can I hear the result more slowly?</summary><p>Yes. The player has slow, normal and several faster steps up to 3x, with no need to convert again.</p></details>
+</section>
