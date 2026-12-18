@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_json_fr",
+ "title": "Formater JSON en ligne : indenter, compacter, trouver l'erreur",
+ "description": "Formater JSON en ligne : indentez, compactez ou triez les clés. En cas d'erreur, l'outil indique la ligne, la colonne et la cause. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-code{width:100%;min-height:11rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.5;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--parchment);resize:vertical;white-space:pre;overflow:auto;tab-size:2}pre.tn-code{min-height:4rem;max-height:28rem;margin-top:.6rem}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}.tn-opts{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;color:var(--body);font-size:.95rem}.tn-opts select{width:auto}.note.ok{color:#9fd39b}.note.bad{color:#f0a39b}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment formater du JSON ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez votre JSON, choisissez l'indentation et cliquez sur « Formater ». Vous obtenez un JSON bien mis en forme, à copier en un clic.\"}}, {\"@type\": \"Question\", \"name\": \"Comment trouver une erreur dans un JSON ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez-le et cliquez sur « Formater ». S'il y a une erreur, l'outil indique la ligne, la colonne et la cause.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on compacter un JSON sur une seule ligne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Compacter sur une ligne » supprime tous les espaces.\"}}, {\"@type\": \"Question\", \"name\": \"Les données sont-elles envoyées à un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout s'exécute dans votre navigateur et rien n'est enregistré.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi JSON n'accepte-t-il pas de virgule finale ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que la norme JSON est plus stricte que JavaScript : pas de virgule après le dernier élément, pas de commentaires, et uniquement des guillemets doubles.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi JSON n'autorise-t-il pas de virgule à la fin ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La norme JSON n'autorise pas de virgule après le dernier élément. JavaScript l'accepte, mais pas un JSON conforme.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on écrire des commentaires dans un fichier JSON ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pas dans la norme habituelle. Les commentaires provoquent une erreur, et l'outil montre où elle se trouve.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/tichnut-json-fr.js\" defer></script>",
+ "og_title": "Un formateur JSON qui montre où est l'erreur",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Formateur JSON",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Formater JSON en ligne : indentation, compactage et erreurs</h1>
+  <p class="sub">Collez, cliquez, et obtenez un JSON bien mis en forme. Et quand quelque chose est cassé, vous voyez exactement où et pourquoi.</p>
+</header>
+<div class="tool">
+  <label for="js-in" class="tn-opts">Votre JSON</label>
+  <textarea id="js-in" class="tn-code" spellcheck="false" autocomplete="off" aria-describedby="js-msg"></textarea>
+  <div class="tn-opts">
+    <label><input type="checkbox" id="js-sort"> Trier les clés par ordre alphabétique</label>
+    <label>Indentation <select id="js-ind"><option value="2">2 espaces</option><option value="4">4 espaces</option><option value="tab">Tabulation</option></select></label>
+  </div>
+  <div class="tn-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="js-pretty">Formater</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-min">Compacter sur une ligne</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-copy">Copier le résultat</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-ex">Exemple</button>
+    <button class="btn btn-line btn-sm" type="button" id="js-clear">Effacer</button>
+  </div>
+  <p class="note" id="js-msg" aria-live="polite"></p>
+  <pre class="tn-code" id="js-out"></pre>
+  <p class="disclaimer">Votre JSON ne quitte pas votre navigateur et n'est enregistré nulle part : vous pouvez donc coller aussi des données internes. Malgré tout, il vaut mieux ne coller ni clés API ni mots de passe sur aucun site.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Formateur JSON qui montre exactement à quelle ligne se trouve l'erreur. Fonctionne uniquement dans le navigateur, gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Formater du JSON et trouver les erreurs, dans le navigateur</h2>
+  <p>JSON est le format dans lequel les programmes et les sites échangent des données. Quand il arrive sur une seule longue ligne, impossible de le lire. Collez-le ici, cliquez sur « Formater » et obtenez-le mis en forme, avec une indentation claire.</p>
+  <h3>Trouver exactement où est l'erreur</h3>
+  <p>Une virgule en trop, des guillemets manquants ou des accolades non fermées ? L'outil indique à quelle ligne et à quelle colonne se trouve l'erreur, et pourquoi. Vous corrigez en une seconde au lieu de chercher à l'œil.</p>
+  <h3>Formater, compacter et trier</h3>
+  <p>Choisissez une indentation de 2 espaces, de 4 espaces ou une tabulation, ou compactez tout sur une seule ligne. Vous pouvez aussi trier les clés par ordre alphabétique, pratique pour comparer deux fichiers.</p>
+  <h3>Rien ne quitte votre ordinateur</h3>
+  <p>Le JSON n'est envoyé à aucun serveur et n'est pas enregistré : vous pouvez donc coller aussi des données internes. Malgré tout, il vaut mieux ne coller ni clés API ni mots de passe sur aucun site. À lire aussi :  <a class="gold" href="/kelim/tichnut/regex/fr/">le testeur de regex</a>.</p>
+  <p><p>Pour encoder et décoder :  <a class="gold" href="/kelim/tichnut/base64/fr/">un convertisseur Base64 qui gère l'hébreu</a>, avec encodage URL et décodage JWT.</p></p>
+  <h3>Erreurs fréquentes en JSON</h3>
+  <p>Une virgule après le dernier élément, des apostrophes au lieu de guillemets doubles, une clé sans guillemets, des commentaires dans le fichier. Tout cela est permis en JavaScript, mais pas en JSON : un fichier qui a l'air correct échoue donc. L'outil signale la ligne et la colonne du problème.</p>
+  <h3>Confidentialité</h3>
+  <p>Le JSON ne quitte pas votre ordinateur. Le formatage et la vérification s'exécutent dans votre navigateur : vous pouvez donc coller aussi un fichier de configuration ou une réponse d'API contenant des informations internes. Même avec un gros fichier, le formatage prend une seconde.</p>
+  <h3>Gratuit, et sans inscription</h3>
+  <p>Pas d'abonnement, pas de version premium et pas de publicité. L'outil est créé par désir de faire le bien (hessed), pour tous ceux qui en ont besoin, et il s'exécute dans votre navigateur. La meilleure façon d'aider est d'envoyer le lien à quelqu'un à qui cela peut faire gagner du temps, ou de  <a class="gold" href="/kelim/bakasha/en/">nous dire ce qui manque encore (en anglais)</a>.</p>
+  <h3>Les erreurs les plus fréquentes en JSON</h3>
+  <p>Une virgule après le dernier élément d'une liste ou d'un objet, des apostrophes (') au lieu de guillemets doubles ("), une clé sans guillemets, des commentaires (// ou /* */) qui ne sont pas permis en JSON, et des accolades ou crochets non fermés. L'outil signale la ligne et la colonne de l'erreur et l'explique en clair, pour que vous n'ayez pas à chercher à l'œil dans un fichier de mille lignes.</p>
+  <h3>Quand formater et quand compacter</h3>
+  <p>Un JSON indenté est pratique à lire et à vérifier. Un JSON compacté sur une seule ligne économise de la place à l'envoi et au stockage. Le tri des clés aide à comparer deux versions d'un même fichier. Pour les jetons et l'encodage, il y a aussi le  <a class="gold" href="/kelim/tichnut/base64/fr/">convertisseur Base64 et décodage JWT</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Mode d'emploi de l'outil pour formater JSON en ligne</h2>
+<h3>Les étapes, du collage à la copie</h3>
+<p>Collez votre JSON dans la zone de texte. Choisissez l'indentation : 2 espaces, 4 espaces ou tabulation. Cochez, si vous le souhaitez, « Trier les clés par ordre alphabétique ». Cliquez ensuite sur « Formater » pour obtenir un JSON mis en forme, ou sur « Compacter sur une ligne » pour supprimer les espaces inutiles. Le bouton « Copier le résultat » place le texte dans le presse-papiers, et « Effacer » vide la zone pour repartir de zéro.</p>
+<h3>Un exemple prêt à l'emploi</h3>
+<p>Vous voulez voir l'outil à l'œuvre avant de coller vos propres données ? Le bouton « Exemple » remplit la zone avec un petit JSON qui contient un nom, une liste d'outils, un objet imbriqué décrivant une carte graphique et une liste de projets. L'exemple est formaté aussitôt, et vous voyez tout de suite à quoi ressemble un résultat indenté (la page s'ouvre d'ailleurs avec ce même exemple).</p>
+<h3>Ce que l'outil affiche quand le JSON est valide</h3>
+<p>Quand votre JSON est correct, un message de confirmation indique le nombre de clés qu'il contient et sa profondeur d'imbrication, ainsi que la taille du résultat, en octets ou en Ko. C'est un moyen simple de vérifier d'un coup d'œil qu'un fichier a bien la structure attendue, ou de mesurer ce que vous gagnez en le compactant.</p>
+<h3>Comment l'erreur est localisée</h3>
+<p>L'outil lit votre texte avec l'analyseur JSON du navigateur. Si le texte est invalide, il calcule à partir de la position de l'erreur le numéro de ligne et le numéro de colonne, et sélectionne le passage fautif dans la zone de texte pour que vous le voyiez tout de suite. Un message explique ensuite la cause la plus probable en clair.</p>
+<h3>Les trois explications que l'outil sait donner</h3>
+<p>Si votre texte contient des apostrophes mais aucun guillemet double, l'outil vous rappelle qu'en JSON on utilise des guillemets doubles et non l'apostrophe. S'il repère une virgule juste avant une accolade ou un crochet fermant, il signale une virgule en trop. S'il trouve un nom de clé sans guillemets, il rappelle que les noms de clés doivent être entre guillemets doubles. Dans tous les autres cas, il vous invite à vérifier les virgules, les accolades et les guillemets autour de l'endroit indiqué.</p>
+<h3>Trier les clés pour comparer deux fichiers</h3>
+<p>Quand deux fichiers contiennent les mêmes données dans un ordre différent, il est difficile de voir ce qui a vraiment changé. En triant les clés par ordre alphabétique, vous donnez aux deux fichiers le même ordre : les différences réelles ressortent alors beaucoup plus facilement.</p>
+<h3>Dans quels cas ouvrir cet outil</h3>
+<p>Pour lire une réponse d'API qui arrive sur une seule ligne, pour vérifier un fichier de configuration avant de l'enregistrer, pour compacter un JSON avant de l'envoyer, ou pour comprendre pourquoi un fichier qui semble correct est refusé. Dans tous ces cas, tout se passe dans votre navigateur, sans envoi de données ni inscription.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment formater du JSON ?</summary><p>Collez votre JSON, choisissez l'indentation et cliquez sur « Formater ». Vous obtenez un JSON bien mis en forme, à copier en un clic.</p></details>
+  <details><summary>Comment trouver une erreur dans un JSON ?</summary><p>Collez-le et cliquez sur « Formater ». S'il y a une erreur, l'outil indique la ligne, la colonne et la cause.</p></details>
+  <details><summary>Peut-on compacter un JSON sur une seule ligne ?</summary><p>Oui. Le bouton « Compacter sur une ligne » supprime tous les espaces.</p></details>
+  <details><summary>Les données sont-elles envoyées à un serveur ?</summary><p>Non. Tout s'exécute dans votre navigateur et rien n'est enregistré.</p></details>
+  <details><summary>Pourquoi JSON n'accepte-t-il pas de virgule finale ?</summary><p>Parce que la norme JSON est plus stricte que JavaScript : pas de virgule après le dernier élément, pas de commentaires, et uniquement des guillemets doubles.</p></details>
+  <details><summary>Pourquoi JSON n'autorise-t-il pas de virgule à la fin ?</summary><p>La norme JSON n'autorise pas de virgule après le dernier élément. JavaScript l'accepte, mais pas un JSON conforme.</p></details>
+  <details><summary>Peut-on écrire des commentaires dans un fichier JSON ?</summary><p>Pas dans la norme habituelle. Les commentaires provoquent une erreur, et l'outil montre où elle se trouve.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_regex_fr",
+ "title": "Testeur regex en ligne : testez vos expressions régulières",
+ "description": "Testeur regex en ligne : voyez ce que capture votre expression régulière, avec groupes et remplacement. Modèles prêts : mobile israélien, e-mail, date.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-code{width:100%;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.55;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--parchment);unicode-bidi:plaintext;text-align:start;white-space:pre-wrap;word-break:break-word}textarea.tn-code{min-height:7rem;resize:vertical}.tn-lab{display:block;margin:.8rem 0 .3rem;color:var(--cream);font-weight:600}.rx-flags{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.45rem;color:var(--body);font-size:.92rem;direction:ltr;justify-content:flex-end}.rx-flags label{white-space:nowrap}.rx-slash{direction:ltr;text-align:left;color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:.85rem;margin-top:.3rem;word-break:break-all}.rx-view mark{background:var(--cta,var(--gold));color:#111;border-radius:3px;padding:0 1px}.rx-list{list-style:none;display:grid;gap:.4rem;margin-top:.6rem}.rx-list li{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:baseline;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;color:var(--parchment)}.rx-list b{color:var(--gold)}.rx-list code{direction:ltr;font-size:.95rem}.rx-list small{color:var(--muted)}.rx-list div{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.6rem;direction:ltr;justify-content:flex-end;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;color:var(--body)}.note.ok{color:#9fd39b}.note.bad{color:#f0a39b}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu'est-ce qu'une regex ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une expression régulière : un motif qui décrit le texte qu'on cherche, par exemple « trois chiffres, un tiret et sept chiffres ». On s'en sert pour chercher, vérifier des formulaires et remplacer du texte.\"}}, {\"@type\": \"Question\", \"name\": \"Le texte est-il envoyé à un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le test s'exécute uniquement dans votre navigateur.\"}}, {\"@type\": \"Question\", \"name\": \"Comment capturer des mots hébreux avec une regex ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avec la plage [א-ת]+, qui capture une suite de lettres hébraïques. L'outil propose un modèle prêt pour les mots hébreux, que vous pouvez modifier.\"}}, {\"@type\": \"Question\", \"name\": \"Quel est le motif d'un mobile en Israël ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"05\\\\d-?\\\\d{7} : commence par 05, un autre chiffre, un tiret facultatif et sept chiffres. Il est disponible comme modèle prêt dans l'outil.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout ici est gratuit, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre * et + en regex ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"* signifie zéro fois ou plus : il correspond donc même quand il n'y a aucun caractère. + signifie au moins une fois. Par exemple, \\\\d* correspond aussi à une chaîne vide, et \\\\d+ exige au moins un chiffre.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi .* capture-t-il trop de choses ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que les quantificateurs sont gourmands : ils capturent le plus possible. Dans le texte <b>a</b><b>b</b>, le motif <.*> capturera toute la ligne. Ajoutez un point d'interrogation, <.*?>, et il s'arrêtera au premier chevron fermant.\"}}, {\"@type\": \"Question\", \"name\": \"Comment vérifier une adresse e-mail avec une regex ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un motif simple et efficace est ^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$ : du texte sans espace, un arobase, puis un point. Il n'existe pas de motif parfait pour toute adresse valide ; la vraie vérification consiste donc à envoyer un e-mail de confirmation.\"}}, {\"@type\": \"Question\", \"name\": \"Comment chercher un caractère spécial comme le point ou les parenthèses ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On place une barre oblique inverse devant. \\\\. est un point ordinaire, \\\\( une parenthèse ouvrante ordinaire et \\\\$ le signe dollar. Sans la barre oblique inverse, le point capture n'importe quel caractère.\"}}, {\"@type\": \"Question\", \"name\": \"Que veut dire (?:...) et à quoi sert-il ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ce sont des parenthèses qui regroupent sans mémoriser de groupe. On les utilise pour répéter une partie du motif, par exemple (?:\\\\d{3}-)+, sans ajouter de $1 ou $2 au résultat.\"}}, {\"@type\": \"Question\", \"name\": \"Une regex Python est-elle différente de JavaScript ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La plupart des motifs sont identiques. Les principales différences : en Python, on remplace avec \\\\1 au lieu de $1, un groupe nommé s'écrit (?P<name>...), et il n'y a pas de drapeau g, car re.findall et re.sub parcourent déjà toutes les correspondances.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/tichnut-regex-fr.js\" defer></script>",
+ "og_title": "Testeur regex avec modèles prêts pour Israël",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Testeur regex",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Testeur regex en ligne : expressions régulières expliquées</h1>
+  <p class="sub">Écrivez un motif et voyez aussitôt ce qu'il capture dans le texte. Avec des modèles prêts pour un mobile israélien, un e-mail, une date et l'hébreu.</p>
+</header>
+<div class="tool">
+  <div class="field"><label for="rx-ready">Modèle prêt</label><select id="rx-ready"><option value="">Choisir un modèle…</option></select></div>
+  <label class="tn-lab" for="rx-p">Le motif</label>
+  <input id="rx-p" class="tn-code" dir="ltr" style="unicode-bidi:normal;text-align:left" type="text" spellcheck="false" autocomplete="off">
+  <div class="rx-flags" id="rx-flags">
+    <label><input type="checkbox" id="rx-fg"> g toutes les correspondances</label>
+    <label><input type="checkbox" id="rx-fi"> i sans distinction de casse</label>
+    <label><input type="checkbox" id="rx-fm"> m chaque ligne</label>
+    <label><input type="checkbox" id="rx-fs"> s le point capture le saut de ligne</label>
+    <label><input type="checkbox" id="rx-fu"> u Unicode</label>
+  </div>
+  <p class="rx-slash" id="rx-slash"></p>
+  <label class="tn-lab" for="rx-t">Texte à tester</label>
+  <textarea id="rx-t" class="tn-code" spellcheck="false" dir="auto"></textarea>
+  <p class="note" id="rx-msg" aria-live="polite"></p>
+  <div class="tn-code rx-view" id="rx-view" dir="auto"></div>
+  <ul class="rx-list" id="rx-list"></ul>
+  <label class="tn-lab"><input type="checkbox" id="rx-rep"> Remplacer aussi</label>
+  <div id="rx-rbox" hidden>
+    <input id="rx-r" class="tn-code" type="text" spellcheck="false" aria-label="Remplacer par (vous pouvez utiliser $1, $2 pour les groupes)">
+    <p class="note">Vous pouvez utiliser $1, $2 pour les groupes entre parenthèses.</p>
+    <div class="tn-code" id="rx-out" dir="auto"></div>
+  </div>
+  <div class="tn-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="rx-copy">Copier comme code JavaScript</button>
+    <button class="btn btn-line btn-sm" type="button" id="rx-reset">Revenir à l'exemple</button>
+  </div>
+  <p class="disclaimer">Le test utilise le moteur de regex de JavaScript. En Python et en C++, la plupart des motifs sont identiques, mais il y a de petites différences (par exemple pour les groupes nommés).</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Testeur regex en ligne, avec modèles prêts pour un mobile israélien, un e-mail et une date. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Testeur d'expressions régulières en ligne</h2>
+  <p>Une expression régulière (regex) est un motif qui cherche du texte : tous les numéros de téléphone d'un document, toutes les adresses e-mail, ou tout mot en hébreu. Ici, vous écrivez un motif et voyez aussitôt ce qu'il capture dans le texte, avec une couleur pour chaque correspondance.</p>
+  <h3>Modèles prêts pour Israël</h3>
+  <p>Mobile israélien, e-mail, date et mots en hébreu. Choisissez un modèle, voyez comment il est construit et modifiez-le selon vos besoins. C'est particulièrement pratique quand le texte mélange l'hébreu et l'anglais.</p>
+  <h3>Groupes, drapeaux et remplacement</h3>
+  <p>Pour chaque correspondance, vous voyez les groupes entre parenthèses. Vous pouvez activer des drapeaux : g pour toutes les correspondances, i pour ignorer la casse, m pour chaque ligne, s pour que le point capture aussi le saut de ligne, et u pour Unicode. En mode remplacement, on utilise $1 et $2, puis on copie le tout en code JavaScript.</p>
+  <h3>Fonctionne dans le navigateur</h3>
+  <p>Le test utilise le moteur de regex de JavaScript. En Python et en C++, la plupart des motifs sont identiques, avec de petites différences. Autres outils pour développeurs : <a class="gold" href="/kelim/tichnut/json/fr/">Formateur JSON</a>  et <a class="gold" href="/kelim/tichnut/base64/fr/">Convertisseur Base64</a>.</p>
+  <h3>Remplacement et code prêt à l'emploi</h3>
+  <p>Cochez « Remplacer aussi », écrivez le texte de remplacement et voyez aussitôt le résultat. Vous pouvez utiliser les groupes dans le remplacement, par exemple $1 pour le premier groupe. « Copier comme code JavaScript » donne le motif avec ses drapeaux, prêt à coller dans le code.</p>
+  <h3>Symboles de base</h3>
+  <p>\d est un chiffre, \w une lettre latine ou un chiffre, et le point est n'importe quel caractère. + signifie une fois ou plus, * zéro fois ou plus, et ? facultatif. ^ et $ sont le début et la fin. Pour l'hébreu, on utilise la plage [א-ת]. Tout s'exécute dans le navigateur : vous pouvez donc aussi tester un texte contenant des informations personnelles.</p>
+  <h3>Pourquoi c'est gratuit</h3>
+  <p>Le projet d'outils de Gilad Rachamim est un projet de bienfaisance, sans but lucratif : sans paiement, sans publicité et sans inscription, pour que chacun puisse s'en servir. Si vous voulez aider, envoyez cette page à un ami à qui elle peut servir. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/en/">demander un nouvel outil (en anglais)</a>.</p>
+  <h3>Regex et hébreu : ce qu'il faut savoir</h3>
+  <p>Pour capturer des lettres hébraïques, on utilise la plage [א-ת]. Le raccourci \w ne capture que les lettres latines, les chiffres et le tiret bas, donc il ne capturera pas un mot hébreu. \b (limite de mot) ne fonctionne pas bien non plus avec l'hébreu, pour la même raison. Pour un mobile israélien, le motif 05\d-?\d{7} convient, et pour un code postal israélien à sept chiffres, \d{7}.</p>
+  <h3>Les drapeaux</h3>
+  <p><b>g</b> trouve toutes les correspondances et pas seulement la première, <b>i</b> ignore la casse, <b>m</b> fait fonctionner ^ et $ sur chaque ligne, et<b>s</b> permet au point de capturer aussi le saut de ligne. Pour mettre en forme les résultats renvoyés par une API, il y a le <a class="gold" href="/kelim/tichnut/json/fr/">formateur JSON</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+  <h2>Les modèles prêts de ce testeur regex</h2>
+  <p>Le menu « Modèle prêt » contient huit motifs que vous pouvez charger, lire et modifier. Voici ce que chacun capture, d'après le code de l'outil.</p>
+  <h3>Mobile israélien, e-mail et date</h3>
+  <p>Le modèle « Mobile israélien » utilise 0(5\d)-?(\d{3})-?(\d{4}) : un 0, un 5 suivi d'un chiffre, puis trois et quatre chiffres, avec des tirets facultatifs. Le modèle « E-mail » utilise [\w.+-]+@([\w-]+\.)+[A-Za-z]{2,}, et le modèle « Date jour/mois/année » utilise (\d{1,2})[./](\d{1,2})[./](\d{2,4}). Comme le premier est conçu pour des numéros israéliens, il ne convient pas à un numéro d'un autre pays.</p>
+  <h3>Mots en hébreu, lien, nombre, IP et couleur</h3>
+  <p>Le modèle « Mots en hébreu » capture les lettres de la plage [א-ת]. Les autres modèles capturent un lien (https?://[^\s]+), un nombre décimal ou non (-?\d+(\.\d+)?), une adresse IP et une couleur HEX comme #fff ou #1a2b3c. Le texte d'exemple contient deux mobiles, un numéro fixe qui n'est pas un mobile et une adresse e-mail.</p>
+  <h3>Comment lire les résultats</h3>
+  <p>Au-dessus du texte, l'outil affiche « ✓ » avec le nombre de correspondances, ou « Aucune correspondance dans le texte ». Chaque correspondance apparaît dans une liste numérotée, avec sa position dans le texte et les groupes entre parenthèses. Si le motif est invalide, vous voyez « ✗ Motif invalide » suivi du message d'erreur du navigateur.</p>
+  <h3>Remplacement : l'exemple de départ</h3>
+  <p>Quand vous cochez « Remplacer aussi », le champ contient au départ 0$1-$2$3. Avec le modèle du mobile israélien, ce remplacement réécrit chaque numéro sous la forme 050-1234567. Le bouton « Revenir à l'exemple » remet le motif, le texte et le remplacement de départ.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Qu'est-ce qu'une regex ?</summary><p>Une expression régulière : un motif qui décrit le texte qu'on cherche, par exemple « trois chiffres, un tiret et sept chiffres ». On s'en sert pour chercher, vérifier des formulaires et remplacer du texte.</p></details>
+  <details><summary>Le texte est-il envoyé à un serveur ?</summary><p>Non. Le test s'exécute uniquement dans votre navigateur.</p></details>
+  <details><summary>Comment capturer des mots hébreux avec une regex ?</summary><p>Avec la plage [א-ת]+, qui capture une suite de lettres hébraïques. L'outil propose un modèle prêt pour les mots hébreux, que vous pouvez modifier.</p></details>
+  <details><summary>Quel est le motif d'un mobile en Israël ?</summary><p>05\d-?\d{7} : commence par 05, un autre chiffre, un tiret facultatif et sept chiffres. Il est disponible comme modèle prêt dans l'outil.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout ici est gratuit, sans inscription et sans publicité.</p></details>
+  <details><summary>Quelle est la différence entre * et + en regex ?</summary><p>* signifie zéro fois ou plus : il correspond donc même quand il n'y a aucun caractère. + signifie au moins une fois. Par exemple, \d* correspond aussi à une chaîne vide, et \d+ exige au moins un chiffre.</p></details>
+  <details><summary>Pourquoi .* capture-t-il trop de choses ?</summary><p>Parce que les quantificateurs sont gourmands : ils capturent le plus possible. Dans le texte &lt;b&gt;a&lt;/b&gt;&lt;b&gt;b&lt;/b&gt;, le motif &lt;.*&gt; capturera toute la ligne. Ajoutez un point d'interrogation, &lt;.*?&gt;, et il s'arrêtera au premier chevron fermant.</p></details>
+  <details><summary>Comment vérifier une adresse e-mail avec une regex ?</summary><p>Un motif simple et efficace est ^[^\s@]+@[^\s@]+\.[^\s@]+$ : du texte sans espace, un arobase, puis un point. Il n'existe pas de motif parfait pour toute adresse valide ; la vraie vérification consiste donc à envoyer un e-mail de confirmation.</p></details>
+  <details><summary>Comment chercher un caractère spécial comme le point ou les parenthèses ?</summary><p>On place une barre oblique inverse devant. \. est un point ordinaire, \( une parenthèse ouvrante ordinaire et \$ le signe dollar. Sans la barre oblique inverse, le point capture n'importe quel caractère.</p></details>
+  <details><summary>Que veut dire (?:...) et à quoi sert-il ?</summary><p>Ce sont des parenthèses qui regroupent sans mémoriser de groupe. On les utilise pour répéter une partie du motif, par exemple (?:\d{3}-)+, sans ajouter de $1 ou $2 au résultat.</p></details>
+  <details><summary>Une regex Python est-elle différente de JavaScript ?</summary><p>La plupart des motifs sont identiques. Les principales différences : en Python, on remplace avec \1 au lieu de $1, un groupe nommé s'écrit (?P&lt;name&gt;...), et il n'y a pas de drapeau g, car re.findall et re.sub parcourent déjà toutes les correspondances.</p></details>
+</section>
+<!--/seo-txt-->
