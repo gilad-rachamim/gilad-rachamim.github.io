@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_kubiya_en",
+ "title": "Online dice roller: free virtual dice, 1 to 6 dice",
+ "description": "Online dice roller, free: roll one die or up to six at a tap and see each result and the total. Also 4, 8, 10, 12 and 20-sided dice. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I roll a die online?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap \\\"Roll\\\" or the die itself. The die tumbles and shows a random number from 1 to 6.\"}}, {\"@type\": \"Question\", \"name\": \"Can I roll two dice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose how many dice, from one to six, and you also see the total of all of them.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a 20-sided die?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. There are dice with 4, 6, 8, 10, 12 and 20 sides.\"}}, {\"@type\": \"Question\", \"name\": \"Is the die fair?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every face has the same chance on every roll, and the result is decided on your own device.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up and no ads.\"}},{\"@type\": \"Question\", \"name\": \"Can I roll more than two dice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can roll from one to six dice at once. Each die shows its own result, and the total of all the dice is shown next to them.\"}},{\"@type\": \"Question\", \"name\": \"Can I use it for backgammon or Monopoly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Set the tool to two dice and roll them with a tap. It works for backgammon, Monopoly and other board games when the real dice are missing. There is also a separate backgammon page on this site.\"}},{\"@type\": \"Question\", \"name\": \"Does the dice roller work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It works in the browser on a phone, a tablet and a computer. There is nothing to install.\"}},{\"@type\": \"Question\", \"name\": \"How can a teacher use it for probability lessons?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Roll one die about 60 times and check whether each number comes up around ten times. With two dice, notice that 7 comes up most often, because there are six ways to make it, and 2 comes up rarely, because there is only one way. The list of recent rolls helps you record the results.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-en.js\" defer></script>",
+ "og_title": "Online dice roller: tap, and the dice roll",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Online dice roller",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Online dice roller</h1>
+  <p class="sub">Lost a die? Tap, and the dice roll. From one to six dice, with the total.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="dice">
+  <div class="gr-dice" id="gr-dice" role="img" aria-label="Dice"></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-go">🎲 Roll</button></div>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="k-form gr-form gr-hide">
+    <div class="field"><span class="label" id="gr-n-l">How many dice?</span><div class="gr-chips" role="group" aria-labelledby="gr-n-l"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button></div></div>
+    <div class="field"><span class="label" id="gr-s-l">How many sides per die?</span><div class="gr-chips" role="group" aria-labelledby="gr-s-l"><button type="button" data-sides="4">4</button><button type="button" data-sides="6">6 (standard)</button><button type="button" data-sides="8">8</button><button type="button" data-sides="10">10</button><button type="button" data-sides="12">12</button><button type="button" data-sides="20">20</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-sound"> Sounds</label></div>
+  </div>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Recent rolls</h2>
+    <ol class="gr-hist one" id="gr-hist" reversed></ol>
+    <div class="gr-btns s" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Clear</button></div>
+  </div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Full screen</button></div>
+  <p class="gr-fair gr-hide">The pick is completely random and happens on your own device. Nothing is sent anywhere, and we have no way to influence the result.</p>
+  <nav class="gr-links gr-hide" aria-label="More ways to draw"><a href="/kelim/chashiva/galgal/en/">🎡 Spin the wheel</a><a href="/kelim/chashiva/galgal-shemot/">👥 Name wheel (Hebrew)</a><a href="/kelim/chashiva/hagrala/en/">🎟 Random draw</a><a href="/kelim/chashiva/kubiya/en/" aria-current="page">🎲 Dice roller</a><a href="/kelim/chashiva/matbea/en/">🌳 Coin flip</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Free online dice roller, from one to six dice:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Virtual dice for board games, backgammon and the classroom</h2>
+  <p>Is the die from your game missing? Roll one here with a tap. These virtual dice work for Monopoly and other board games, backgammon, role-playing games, math and probability lessons, and any time you need a random number from 1 to 6.</p>
+  <h3>How to use it</h3>
+  <p>Choose how many dice to roll, from one to six, and tap "Roll" or tap the dice themselves. You see the result on each die and the total of all of them. Recent rolls are saved in a list, so there are no arguments about what came up.</p>
+  <h3>Dice with more sides</h3>
+  <p>Besides the standard six-sided die, there are 4, 8, 10, 12 and 20-sided dice, like the ones used in role-playing games. Choose the number of sides, and the die shows a number instead of dots.</p>
+  <h3>A virtual die for the classroom and for probability lessons</h3>
+  <p>In a math class you can roll a die 60 times and check whether each number comes up about ten times. With two dice you can see why 7 comes up most often and why 2 and 12 are rare: there are six ways to make 7 and only one way to make 2. The list of recent rolls helps you record results without missing any. "Full screen" shows the dice large on a projector.</p>
+  <h3>A fair roll</h3>
+  <p>Every face has exactly the same chance on every roll. The result is decided on your own device, using the browser's random number generator. Want to play a full game of backgammon? There is <a href="/kelim/chashiva/shesh-besh/en/">backgammon against the computer or a friend</a>. Need heads or tails? There is a <a href="/kelim/chashiva/matbea/en/">coin flip</a>.</p>
+  <h3>Board games without a die</h3>
+  <p>Did the Monopoly die get lost? Roll one, two or more right here.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Online dice roller: what this tool does</h2>
+<p>This online dice roller gives you a virtual die whenever the real one is missing. You choose how many dice to roll, from one to six, and how many sides each die has: 4, 6, 8, 10, 12 or 20. Tap "Roll" or tap the dice, and every die tumbles and lands on a random number. You see the number on each die and the total of all the dice together. The tool works on a phone, a tablet and a computer, and it is free to use as often as you like, with no sign-up and no ads.</p>
+<h3>Rolling two dice or more</h3>
+<p>Many board games and backgammon use two dice, and some games use more. Set the number of dice to 2, 3 or up to 6, and roll them all with one tap. The total is shown next to the individual results, so you do not need to add anything up in your head. This is handy for Monopoly and other board games when a die has rolled under the sofa, and it is just as useful when a group wants one neutral roll that everyone can see on the screen.</p>
+<h3>Dice for role-playing games</h3>
+<p>Role-playing games use more than the standard six-sided die. The tool offers dice with 4, 8, 10, 12 and 20 sides. When you choose a die with more than six sides, it shows a number instead of dots. A 20-sided die rolls a number from 1 to 20, and the total works the same way when you roll several dice.</p>
+<h3>Recent rolls and full screen</h3>
+<p>The list of recent rolls keeps the last results on the screen, so nobody has to argue about what came up. You can clear the list with the "Clear" button when you want to start fresh. In a classroom, the "Full screen" button shows the dice large, which works well on a projector or a TV. There is also a checkbox to turn the sounds on or off.</p>
+<h3>Privacy and fairness</h3>
+<p>The roll is decided on your own device by the browser's random number generator, and nothing is sent anywhere. We have no way to see or influence a result. Every face has exactly the same chance on every roll, and one roll does not affect the next. If you also need a coin, a name draw or a spinning wheel, the links on this page lead to the other tools in the same set.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I roll a die online?</summary><p>Tap "Roll" or the die itself. The die tumbles and shows a random number from 1 to 6.</p></details>
+  <details><summary>Can I roll two dice?</summary><p>Yes. Choose how many dice, from one to six, and you also see the total of all of them.</p></details>
+  <details><summary>Is there a 20-sided die?</summary><p>Yes. There are dice with 4, 6, 8, 10, 12 and 20 sides.</p></details>
+  <details><summary>Is the die fair?</summary><p>Yes. Every face has the same chance on every roll, and the result is decided on your own device.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no sign-up and no ads.</p></details>
+  <details><summary>Can I roll more than two dice?</summary><p>Yes. You can roll from one to six dice at once. Each die shows its own result, and the total of all the dice is shown next to them.</p></details>
+  <details><summary>Can I use it for backgammon or Monopoly?</summary><p>Yes. Set the tool to two dice and roll them with a tap. It works for backgammon, Monopoly and other board games when the real dice are missing. There is also a separate backgammon page on this site.</p></details>
+  <details><summary>Does the dice roller work on a phone?</summary><p>Yes. It works in the browser on a phone, a tablet and a computer. There is nothing to install.</p></details>
+  <details><summary>How can a teacher use it for probability lessons?</summary><p>Roll one die about 60 times and check whether each number comes up around ten times. With two dice, notice that 7 comes up most often, because there are six ways to make it, and 2 comes up rarely, because there is only one way. The list of recent rolls helps you record the results.</p></details>
+</section>
+<!--/seo-txt-->
