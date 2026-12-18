@@ -1,0 +1,87 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_kubiya_fr",
+ "title": "Lancer de dé en ligne gratuit : 1 à 6 dés, sans inscription",
+ "description": "Lancer de dé en ligne gratuit : lancez de un à six dés d'un clic et voyez chaque résultat et le total. Dés à 4, 8, 10, 12 et 20 faces aussi. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment lancer un dé en ligne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur « Lancer » ou sur le dé lui-même. Le dé roule et affiche un nombre aléatoire entre 1 et 6.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on lancer deux dés ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez le nombre de dés, de un à six, et le total de tous les dés s'affiche aussi.\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il un dé à 20 faces ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il y a des dés à 4, 6, 8, 10, 12 et 20 faces.\"}}, {\"@type\": \"Question\", \"name\": \"Le dé est-il équitable ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Chaque face a la même probabilité à chaque lancer, et le résultat est déterminé sur votre appareil.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. C'est gratuit, sans inscription et sans publicité.\"}},{\"@type\": \"Question\", \"name\": \"Combien de dés peut-on lancer en même temps ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu'à six. Choisissez le nombre de dés, de un à six, et le total de tous les dés s'affiche aussi.\"}},{\"@type\": \"Question\", \"name\": \"Pour quels jeux peut-on utiliser ce dé virtuel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour le Monopoly et les autres jeux de société, pour le backgammon, pour les jeux de rôle, pour le cours de maths et de probabilités, et chaque fois qu'il faut un nombre aléatoire entre 1 et 6.\"}},{\"@type\": \"Question\", \"name\": \"Pourquoi le 7 sort-il le plus souvent avec deux dés ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce qu'il y a six façons d'obtenir 7, et une seule d'obtenir 2 ou 12. Avec deux dés, le 2 et le 12 sont donc rares.\"}},{\"@type\": \"Question\", \"name\": \"Le résultat est-il calculé sur mon appareil ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le tirage se fait sur votre appareil, avec le générateur de nombres aléatoires du navigateur. Rien n'est envoyé nulle part, et nous n'avons aucun moyen d'influencer le résultat.\"}},{\"@type\": \"Question\", \"name\": \"Comment afficher les dés en grand pour la classe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur « Plein écran ». Les dés s'affichent en grand, par exemple sur le projecteur.\"}},{\"@type\": \"Question\", \"name\": \"Où voir les derniers lancers ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans la liste « Derniers lancers », sous les dés. Le bouton « Effacer » la vide.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-fr.js\" defer></script>",
+ "og_title": "Lancer de dé en ligne : un clic, et les dés roulent",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Lancer de dé en ligne",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lancer de dé en ligne</h1>
+  <p class="sub">Pas de dé sous la main ? Cliquez, et les dés roulent. De un à six dés, avec le total.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="dice">
+  <div class="gr-dice" id="gr-dice" role="img" aria-label="Dés"></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-go">🎲 Lancer</button></div>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="k-form gr-form gr-hide">
+    <div class="field"><span class="label" id="gr-n-l">Combien de dés ?</span><div class="gr-chips" role="group" aria-labelledby="gr-n-l"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button></div></div>
+    <div class="field"><span class="label" id="gr-s-l">Combien de faces par dé ?</span><div class="gr-chips" role="group" aria-labelledby="gr-s-l"><button type="button" data-sides="4">4</button><button type="button" data-sides="6">6 (classique)</button><button type="button" data-sides="8">8</button><button type="button" data-sides="10">10</button><button type="button" data-sides="12">12</button><button type="button" data-sides="20">20</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-sound"> Sons</label></div>
+  </div>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Derniers lancers</h2>
+    <ol class="gr-hist one" id="gr-hist" reversed></ol>
+    <div class="gr-btns s" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Effacer</button></div>
+  </div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Plein écran</button></div>
+  <p class="gr-fair gr-hide">Le tirage est entièrement aléatoire et se fait sur votre appareil. Rien n'est envoyé nulle part, et nous n'avons aucun moyen d'influencer le résultat.</p>
+  <nav class="gr-links gr-hide" aria-label="D’autres façons de tirer au sort"><a href="/kelim/chashiva/galgal/">🎡 Roue de la chance (en hébreu)</a><a href="/kelim/chashiva/galgal-shemot/">👥 Roue des noms (en hébreu)</a><a href="/kelim/chashiva/hagrala/fr/">🎟 Tirage au sort</a><a href="/kelim/chashiva/kubiya/fr/" aria-current="page">🎲 Lancer de dé</a><a href="/kelim/chashiva/matbea/fr/">🌳 Pile ou face</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Lancer de dé en ligne gratuit, de un à six dés :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Dés virtuels pour jeux de société, backgammon et cours en classe</h2>
+  <p>Le dé du jeu a disparu ? Ici, on lance un dé d'un clic. Ces dés virtuels conviennent au Monopoly et aux jeux de société, au backgammon, aux jeux de rôle, au cours de maths et de probabilités, et chaque fois qu'il faut un nombre aléatoire entre 1 et 6.</p>
+  <h3>Comment ça marche</h3>
+  <p>Choisissez combien de dés lancer, de un à six, puis cliquez sur « Lancer » ou sur les dés eux-mêmes. Vous voyez ce qui est sorti sur chaque dé, ainsi que le total de tous les dés. Les derniers lancers sont gardés dans une liste, pour éviter les disputes sur ce qui est sorti.</p>
+  <h3>Des dés avec plus de faces</h3>
+  <p>En plus du dé classique à six faces, il existe des dés à 4, 8, 10, 12 et 20 faces, comme dans les jeux de rôle. Choisissez le nombre de faces, et le dé affiche un nombre au lieu de points.</p>
+  <h3>Un dé virtuel pour la classe et pour les probabilités</h3>
+  <p>En cours de maths, on peut lancer un dé 60 fois et vérifier que chaque nombre sort environ dix fois. Avec deux dés, on comprend pourquoi le 7 sort le plus souvent et pourquoi le 2 et le 12 sont rares : il y a six façons d'obtenir 7, et une seule d'obtenir 2. La liste des derniers lancers aide à noter les résultats sans en oublier. Le bouton « Plein écran » affiche les dés en grand sur le projecteur.</p>
+  <h3>Un lancer équitable</h3>
+  <p>Chaque face a exactement la même probabilité à chaque lancer. Le résultat est déterminé sur votre appareil, avec le générateur de nombres aléatoires du navigateur. Envie d'une vraie partie de backgammon ? Essayez <a href="/kelim/chashiva/shesh-besh/fr/">le backgammon contre l'ordinateur ou contre un ami</a>. Besoin d'un pile ou face ? Essayez <a href="/kelim/chashiva/matbea/fr/">le pile ou face</a>.</p>
+  <h3>Jeux de société sans dé</h3>
+  <p>Le dé du Monopoly a roulé sous le canapé ? Lancez-en un ici, ou deux, ou davantage.</p>
+</section>
+<section class="k-sec seo-txt">
+  <h3>Ce qui s'affiche après chaque lancer</h3>
+  <p>Après un lancer, vous voyez le chiffre de chaque dé et le total de tous les dés. Avec plusieurs dés, la liste des derniers lancers montre par exemple 3 + 5 = 8, et elle garde les 12 derniers lancers. Le bouton « Effacer » vide la liste. Une case à cocher permet d'activer ou de couper les sons.</p>
+  <h3>Changer le nombre de faces</h3>
+  <p>Le choix se fait parmi les dés à 4, 6, 8, 10, 12 et 20 faces. Avec un dé à six faces, vous voyez les points habituels ; avec les autres, un nombre s'affiche à la place. Quand vous changez le nombre de faces, la liste des derniers lancers repart à zéro, pour ne pas mélanger des dés différents.</p>
+  <h3>Pour quels jeux et quels usages</h3>
+  <p>Ce dé virtuel remplace un dé perdu au Monopoly ou dans un autre jeu de société. Il sert aussi au backgammon, aux jeux de rôle avec des dés à plusieurs faces, et au cours de maths pour étudier les probabilités. Il fonctionne sur téléphone et sur ordinateur, gratuitement, sans inscription et sans publicité.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment lancer un dé en ligne ?</summary><p>Cliquez sur « Lancer » ou sur le dé lui-même. Le dé roule et affiche un nombre aléatoire entre 1 et 6.</p></details>
+  <details><summary>Peut-on lancer deux dés ?</summary><p>Oui. Choisissez le nombre de dés, de un à six, et le total de tous les dés s'affiche aussi.</p></details>
+  <details><summary>Existe-t-il un dé à 20 faces ?</summary><p>Oui. Il y a des dés à 4, 6, 8, 10, 12 et 20 faces.</p></details>
+  <details><summary>Le dé est-il équitable ?</summary><p>Oui. Chaque face a la même probabilité à chaque lancer, et le résultat est déterminé sur votre appareil.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. C'est gratuit, sans inscription et sans publicité.</p></details>
+  <details><summary>Combien de dés peut-on lancer en même temps ?</summary><p>Jusqu'à six. Choisissez le nombre de dés, de un à six, et le total de tous les dés s'affiche aussi.</p></details>
+  <details><summary>Pour quels jeux peut-on utiliser ce dé virtuel ?</summary><p>Pour le Monopoly et les autres jeux de société, pour le backgammon, pour les jeux de rôle, pour le cours de maths et de probabilités, et chaque fois qu'il faut un nombre aléatoire entre 1 et 6.</p></details>
+  <details><summary>Pourquoi le 7 sort-il le plus souvent avec deux dés ?</summary><p>Parce qu'il y a six façons d'obtenir 7, et une seule d'obtenir 2 ou 12. Avec deux dés, le 2 et le 12 sont donc rares.</p></details>
+  <details><summary>Le résultat est-il calculé sur mon appareil ?</summary><p>Oui. Le tirage se fait sur votre appareil, avec le générateur de nombres aléatoires du navigateur. Rien n'est envoyé nulle part, et nous n'avons aucun moyen d'influencer le résultat.</p></details>
+  <details><summary>Comment afficher les dés en grand pour la classe ?</summary><p>Cliquez sur « Plein écran ». Les dés s'affichent en grand, par exemple sur le projecteur.</p></details>
+  <details><summary>Où voir les derniers lancers ?</summary><p>Dans la liste « Derniers lancers », sous les dés. Le bouton « Effacer » la vide.</p></details>
+</section>
+<!--/seo-txt-->

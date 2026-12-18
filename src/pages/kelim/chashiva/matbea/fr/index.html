@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_matbea_fr",
+ "title": "Pile ou face en ligne gratuit | Outils de Gilad Rachamim",
+ "description": "Pile ou face en ligne gratuit : cliquez, la pièce tourne et affiche pile ou face. Compteur de lancers et noms personnalisables. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment lancer une pièce en ligne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur « Lancer la pièce » ou sur la pièce elle-même. Elle tourne, et le résultat est pile ou face.\"}}, {\"@type\": \"Question\", \"name\": \"Le lancer est-il équitable ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Chaque côté a exactement une chance sur deux à chaque lancer, et le résultat est déterminé sur votre appareil.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on écrire des noms à la place de pile et face ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez deux options, par exemple deux prénoms, et la pièce choisit entre elles.\"}}, {\"@type\": \"Question\", \"name\": \"Que sont « pile » et « face » ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ce sont les noms des deux côtés de la pièce lors du lancer. On choisit un côté avant le lancer, et celui qui avait choisi le côté sorti a gagné.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on voir combien de fois chaque côté est sorti ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sous la pièce, un compteur indique le nombre de « pile » et de « face ». Le bouton « Remettre le compteur à zéro » le remet à zéro.\"}},{\"@type\": \"Question\", \"name\": \"Comment décider entre deux personnes ou deux options ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez-les à la place de « pile » et de « face », par exemple « moi » et « toi », ou « pizza » et « sushi ». La pièce affichera ce que vous avez écrit.\"}},{\"@type\": \"Question\", \"name\": \"Une pièce a-t-elle de la mémoire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La pièce n’a pas de mémoire, et à chaque lancer la probabilité est de nouveau moitié-moitié. Une série de quatre ou cinq résultats identiques arrive plus souvent qu’on ne le croit.\"}},{\"@type\": \"Question\", \"name\": \"Peut-on lancer la pièce devant toute la classe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton plein écran n’affiche que la pièce et le résultat, en grand : c’est pratique avec un projecteur en classe.\"}},{\"@type\": \"Question\", \"name\": \"Comment utiliser le pile ou face dans un cours de probabilités ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Demandez à la classe de deviner combien de fois pile sortira sur 10 lancers, puis lancez et vérifiez avec le compteur. Après 100 lancers, le résultat est bien plus proche de moitié-moitié : c’est la loi des grands nombres.\"}},{\"@type\": \"Question\", \"name\": \"Que faire s’il y a plus de deux options ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Essayez la roue de la chance ou le lancer de dé, accessibles depuis la rubrique « D’autres façons de tirer au sort ».\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-fr.js\" defer></script>",
+ "og_title": "Pile ou face en ligne : la pièce tranche pour vous",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Pile ou face",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Pile ou face en ligne</h1>
+  <p class="sub">Pas de pièce dans la poche ? Cliquez, la pièce tourne et affiche pile ou face.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="coin">
+  <div class="gr-coin-wrap"><button class="gr-coin" type="button" id="gr-coin" aria-label="Pièce. Cliquez pour lancer"><span class="a"><em aria-hidden="true">🌳</em><b id="gr-fa">Pile</b></span><span class="b"><em aria-hidden="true">1</em><b id="gr-fb">Face</b></span></button></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-go">Lancer la pièce</button></div>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-stats" id="gr-stats"></div>
+  <div class="gr-btns"><button class="btn btn-line btn-sm" type="button" id="gr-reset" hidden>Remettre le compteur à zéro</button></div>
+  <div class="k-form gr-form gr-hide">
+    <div class="gr-two">
+      <div class="field"><label for="gr-a">À la place de « pile » <span class="opt">(facultatif)</span></label><input id="gr-a" type="text" maxlength="14" autocomplete="off" placeholder="par exemple : moi"></div>
+      <div class="field"><label for="gr-b">À la place de « face » <span class="opt">(facultatif)</span></label><input id="gr-b" type="text" maxlength="14" autocomplete="off" placeholder="par exemple : toi"></div>
+    </div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-sound"> Sons</label></div>
+  </div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Plein écran</button></div>
+  <p class="gr-fair gr-hide">Le choix est entièrement aléatoire et se fait sur votre appareil. Rien n’est envoyé nulle part, et nous n’avons aucun moyen d’influencer le résultat.</p>
+  <nav class="gr-links gr-hide" aria-label="D’autres façons de tirer au sort"><a href="/kelim/chashiva/galgal/">🎡 Roue de la chance (en hébreu)</a><a href="/kelim/chashiva/galgal-shemot/">👥 Roue des noms (en hébreu)</a><a href="/kelim/chashiva/hagrala/fr/">🎟 Tirage au sort</a><a href="/kelim/chashiva/kubiya/">🎲 Lancer de dé (en hébreu)</a><a href="/kelim/chashiva/matbea/fr/" aria-current="page">🌳 Pile ou face</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Pile ou face en ligne gratuit : pile ou face, avec compteur :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Pile ou face : lancer une pièce sans pièce</h2>
+  <p>Parfois, il faut décider vite : qui commence, qui choisit, oui ou non. Le pile ou face est la façon la plus simple et la plus équitable, et ici vous le faites même sans pièce dans la poche. Cliquez sur la pièce, elle tourne, et le résultat est pile ou face.</p>
+  <h3>Comment l’utiliser</h3>
+  <p>Cliquez sur « Lancer la pièce » ou sur la pièce elle-même. Après la rotation, vous voyez ce qui est sorti. En dessous, un compteur indique combien de fois pile est sorti, combien de fois face, et combien de lancers vous avez faits au total. Le bouton « Remettre le compteur à zéro » permet de repartir de zéro.</p>
+  <h3>Des noms à la place de pile et face</h3>
+  <p>Vous voulez décider entre deux personnes ou deux options ? Écrivez-les à la place de « pile » et de « face », par exemple « moi » et « toi », ou « pizza » et « sushi ». La pièce affichera ce que vous avez écrit.</p>
+  <h3>Qui commence ? Pile ou face avant la partie</h3>
+  <p>Avant un match de foot, avant un jeu de société ou avant une dispute pour savoir qui fait la vaisselle : chaque camp choisit pile ou face, et on lance. Inutile de chercher une pièce dans le portefeuille, et la pièce ne roule pas sous le canapé. La pièce tourne sur l’écran et le résultat s’affiche en grand pour que tout le monde le voie. En plein écran, vous pouvez même lancer devant toute la classe.</p>
+  <h3>Cinquante-cinquante, vraiment</h3>
+  <p>Chaque côté a exactement une chance sur deux à chaque lancer, et le résultat est déterminé sur votre appareil avec le générateur de nombres aléatoires du navigateur. En cours de probabilités, on peut lancer la pièce de nombreuses fois et voir le compteur se rapprocher de moitié-moitié. Il y a plus de deux options ? Essayez la <a href="/kelim/chashiva/galgal/">roue de la chance (en hébreu)</a> ou le <a href="/kelim/chashiva/kubiya/">lancer de dé (en hébreu)</a>.</p>
+  <h3>Aussi équitable qu’une vraie pièce</h3>
+  <p>Chaque côté a exactement une chance sur deux, à chaque nouveau lancer.</p>
+  <h3>Un cours de probabilités avec le pile ou face</h3>
+  <p>Le pile ou face est le moyen le plus simple de montrer aux élèves ce qu’est la probabilité. Demandez à la classe de deviner combien de fois pile sortira sur 10 lancers, puis lancez et vérifiez avec le compteur. Après 10 lancers, le résultat peut être très éloigné de moitié-moitié ; après 100 lancers, il en est déjà beaucoup plus proche. C’est exactement ce qu’on appelle la loi des grands nombres, et les élèves la voient se produire sous leurs yeux.</p>
+  <h3>Quand la décision est difficile</h3>
+  <p>Certaines personnes utilisent une pièce non pas pour qu’elle décide à leur place, mais pour découvrir ce qu’elles veulent vraiment : elles lancent, et si le résultat les déçoit, c’est qu’elles voulaient l’autre côté. Ainsi, une seule pièce aide à choisir entre deux restaurants, deux films ou deux chemins.</p>
+  <h3>Sur grand écran</h3>
+  <p>Avec le bouton plein écran, vous ne voyez que la pièce et le résultat, en grand. C’est pratique avec un projecteur en classe, pour un tirage au sort dans un club ou pour un jeu en famille, quand chacun veut voir que le résultat n’était pas décidé d’avance. Remettez le compteur à zéro avec le bouton « Remettre le compteur à zéro » avant chaque nouvelle série.</p>
+  <h3>Les séries surprenantes sont normales</h3><p>Beaucoup de gens sont persuadés qu’après trois « pile » d’affilée, c’est « face » qui est « dû ». C’est faux : la pièce n’a pas de mémoire, et à chaque lancer la probabilité est de nouveau moitié-moitié. Une série de quatre ou cinq résultats identiques arrive plus souvent qu’on ne le croit, et c’est précisément ce qui fait du pile ou face un bon cours de probabilités.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Pile ou face en ligne : bien l’utiliser</h2>
+<p>Ce pile ou face en ligne sert à trancher en quelques secondes, sans pièce, sans inscription et sans publicité. Voici comment en tirer le meilleur parti.</p>
+<h3>Pour trancher entre deux options</h3>
+<p>Écrivez vos deux options à la place de « pile » et de « face » : deux prénoms, deux plats, deux films. La pièce affichera ce que vous avez écrit, et vous voyez tout de suite quelle option est sortie.</p>
+<h3>Pour compter les résultats</h3>
+<p>Sous la pièce, un compteur indique combien de fois chaque côté est sorti et combien de lancers vous avez faits. Remettez-le à zéro avant chaque nouvelle série.</p>
+<h3>Pour une classe ou un groupe</h3>
+<p>Passez en plein écran pour que tout le monde voie la pièce et le résultat, en grand. C’est utile pour un cours de probabilités, un tirage dans un club ou un jeu en famille.</p>
+<h3>Confidentialité</h3>
+<p>Le résultat est déterminé dans votre navigateur. Rien n’est envoyé nulle part, et nous n’avons aucun moyen de l’influencer.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment lancer une pièce en ligne ?</summary><p>Cliquez sur « Lancer la pièce » ou sur la pièce elle-même. Elle tourne, et le résultat est pile ou face.</p></details>
+  <details><summary>Le lancer est-il équitable ?</summary><p>Oui. Chaque côté a exactement une chance sur deux à chaque lancer, et le résultat est déterminé sur votre appareil.</p></details>
+  <details><summary>Peut-on écrire des noms à la place de pile et face ?</summary><p>Oui. Écrivez deux options, par exemple deux prénoms, et la pièce choisit entre elles.</p></details>
+  <details><summary>Que sont « pile » et « face » ?</summary><p>Ce sont les noms des deux côtés de la pièce lors du lancer. On choisit un côté avant le lancer, et celui qui avait choisi le côté sorti a gagné.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Gratuit, sans inscription et sans publicité.</p></details>
+  <details><summary>Peut-on voir combien de fois chaque côté est sorti ?</summary><p>Oui. Sous la pièce, un compteur indique le nombre de « pile » et de « face ». Le bouton « Remettre le compteur à zéro » le remet à zéro.</p></details>
+  <details><summary>Comment décider entre deux personnes ou deux options ?</summary><p>Écrivez-les à la place de « pile » et de « face », par exemple « moi » et « toi », ou « pizza » et « sushi ». La pièce affichera ce que vous avez écrit.</p></details>
+  <details><summary>Une pièce a-t-elle de la mémoire ?</summary><p>Non. La pièce n’a pas de mémoire, et à chaque lancer la probabilité est de nouveau moitié-moitié. Une série de quatre ou cinq résultats identiques arrive plus souvent qu’on ne le croit.</p></details>
+  <details><summary>Peut-on lancer la pièce devant toute la classe ?</summary><p>Oui. Le bouton plein écran n’affiche que la pièce et le résultat, en grand : c’est pratique avec un projecteur en classe.</p></details>
+  <details><summary>Comment utiliser le pile ou face dans un cours de probabilités ?</summary><p>Demandez à la classe de deviner combien de fois pile sortira sur 10 lancers, puis lancez et vérifiez avec le compteur. Après 100 lancers, le résultat est bien plus proche de moitié-moitié : c’est la loi des grands nombres.</p></details>
+  <details><summary>Que faire s’il y a plus de deux options ?</summary><p>Essayez la roue de la chance ou le lancer de dé, accessibles depuis la rubrique « D’autres façons de tirer au sort ».</p></details>
+</section>
+<!--/seo-txt-->
