@@ -1,0 +1,76 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_nono_fr",
+ "title": "Nonogramme en ligne gratuit : défi du jour et niveaux",
+ "description": "Nonogramme en ligne gratuit : coloriez des cases d'après les nombres et révélez un dessin. Défi du jour, grilles de 5×5 à 15×15, indices. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’un nonogramme ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est le nom international de ce casse-tête : on colorie des cases d’après les nombres sur le côté de la grille, et à la fin un dessin apparaît.\"}}, {\"@type\": \"Question\", \"name\": \"Que signifient les nombres à côté d'une ligne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le nombre de cases coloriées consécutives, et dans quel ordre. Entre deux séries, il y a au moins une case vide.\"}}, {\"@type\": \"Question\", \"name\": \"Par quelle taille commencer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les niveaux commencent à 5×5, puis passent à 8×8, 10×10 et jusqu’à 15×15. Chaque niveau résolu ouvre le suivant.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il deviner pour résoudre ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Chaque grille a ici une seule solution, que l’on atteint par la seule logique, pas à pas.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre le défi du jour et les niveaux ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le défi du jour est une seule grille, identique pour tout le monde, qui change chaque jour. Les niveaux progressent peu à peu, des grilles 5×5 aux grilles 15×15, et dans la grille libre vous choisissez la taille et jouez autant que vous voulez.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on fermer en cours de route et revenir plus tard ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La grille est enregistrée sur le téléphone : vous pouvez fermer la page et reprendre au même endroit.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-nono-fr.js\" defer></script>",
+ "og_title": "Nonogramme – défi du jour gratuit",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Nonogramme",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Nonogramme en ligne gratuit</h1>
+  <p class="sub">Les nombres sur le côté indiquent combien de cases se suivent à colorier dans chaque ligne et chaque colonne. Coloriez, marquez d’un ✕ les cases sûrement vides, et peu à peu le dessin apparaît.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="nn-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Défi du jour</button><button type="button" role="tab" data-m="level" aria-selected="false">🪜 Niveaux</button><button type="button" role="tab" data-m="free" aria-selected="false">🎲 Grille libre</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="nn-lvlbox" hidden><div class="ch-chips" id="nn-levels"></div><p class="ch-hint">Niveaux 1–5 : grille 5×5. Ensuite 8×8, 10×10, et à partir du niveau 31 : 15×15. Chaque niveau résolu ouvre le suivant.</p></div>
+  <div id="nn-freebox" hidden><div class="ch-chips" id="nn-sizes"><button type="button" data-n="5">5×5</button><button type="button" data-n="8" class="on">8×8</button><button type="button" data-n="10">10×10</button><button type="button" data-n="15">15×15</button></div></div>
+  <div class="ch-done-today" id="nn-today" hidden></div>
+  <div class="ch-bar"><span id="nn-label"></span><span>⏱ <b id="nn-time">0:00</b></span></div>
+  <div class="nn-wrap"><div class="nn-board" id="nn-board" aria-label="Grille de nonogramme"></div></div>
+  <div class="ch-tools" id="nn-tool"><button type="button" data-t="f" class="on">■ Colorier</button><button type="button" data-t="x">✕ Marquer vide</button></div>
+  <div class="ch-tools"><button type="button" id="nn-undo">↶ Annuler</button><button type="button" id="nn-hint">💡 Indice</button><button type="button" id="nn-check">✓ Vérifier</button><button type="button" id="nn-clear">🧹 Effacer</button></div>
+  <p class="ch-msg" id="nn-msg" aria-live="polite"></p>
+  <div id="nn-win"></div>
+  <details class="ch-how"><summary>Comment jouer ?</summary><ul>
+    <li>« 3 1 » à côté d’une ligne = trois cases coloriées d’affilée, puis au moins une case vide, puis une autre case coloriée. Dans cet ordre, de gauche à droite.</li>
+    <li>Un grand nombre est un bon point de départ : dans une ligne de 10 avec « 8 », les six cases du milieu sont forcément coloriées.</li>
+    <li>Vous pouvez faire glisser le doigt sur plusieurs cases à la suite. Toucher une deuxième fois la même case l’efface.</li>
+    <li>Quand un nombre est complété, il est barré. La grille est enregistrée sur le téléphone : vous pouvez fermer et revenir.</li>
+    <li>Chaque grille a ici une seule solution, que l’on atteint par la logique, sans deviner.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Nonogramme : règles du jeu et conseils</h2>
+  <p>Le nonogramme, aussi appelé logimage, est un casse-tête de logique qui révèle un dessin à la fin. Il plaît aux enfants qui aiment colorier et découvrir, comme aux adultes qui aiment le sudoku et cherchent autre chose. Inutile de deviner : chaque grille a ici une seule solution, que l’on atteint par la logique.</p>
+  <h3>Les règles du jeu</h3>
+  <p>À côté de chaque ligne et au-dessus de chaque colonne, il y a des nombres. Ils indiquent combien de cases se suivent à colorier. Par exemple, « 3 1 » à côté d’une ligne signifie : trois cases coloriées d’affilée, puis au moins une case vide, puis une seule autre case coloriée, dans cet ordre. Vous coloriez les cases qui doivent sûrement l’être et vous marquez d’un ✕ les cases sûrement vides. Peu à peu, toutes les lignes et toutes les colonnes se complètent, et le dessin apparaît.</p>
+  <h3>Comment jouer ici, et quelques conseils</h3>
+  <p>Il y a un défi du jour, identique pour tout le monde, des niveaux qui s’ouvrent l’un après l’autre, de 5×5 pour débuter jusqu’à 15×15, et une grille libre dont vous choisissez la taille. Vous pouvez faire glisser le doigt sur plusieurs cases à la suite, et un nombre complété est barré. Conseil : commencez par les grands nombres. Dans une ligne de 10 avec « 8 », les six cases du milieu sont forcément coloriées. Il y a aussi un indice, une vérification et une annulation, et la grille est enregistrée sur le téléphone.</p>
+  <h3>Pour qui ?</h3>
+  <p>Le nonogramme convient à tous ceux qui aiment les casse-tête de logique et le calme. Les enfants peuvent commencer par les grilles 5×5, résolues en quelques minutes, et les adultes peuvent passer aux grilles 15×15, qui demandent plus de temps. Aucune connaissance préalable et aucun calcul ne sont nécessaires : seulement une réflexion ordonnée, un peu de patience et de concentration. Tout est gratuit, sans publicité et sans inscription.</p>
+  <h3>Comment résoudre un nonogramme</h3>
+  <p>Les nombres à côté de chaque ligne et au-dessus de chaque colonne indiquent combien de cases coloriées consécutives elle contient, et dans quel ordre. « 3 1 » signifie : trois cases coloriées d’affilée, au moins une case vide, puis une case de plus. On résout par la logique, sans deviner : commencez par les lignes qui ont un grand nombre. Dans une ligne de 10 cases avec le nombre 8, par exemple, les six cases du milieu sont forcément coloriées, car, quelle que soit la place du huit, elles en font toujours partie.</p>
+  <h3>Et ensuite ?</h3>
+  <p>Après quelques petites grilles, passez au 10×10 et au 15×15. Si ce type de réflexion vous plaît, vous aimerez aussi le <a class="gold" href="/kelim/chashiva/sudoku/fr/">sudoku</a>  et le <a class="gold" href="/kelim/chashiva/mila/en/">Wordle en hébreu (en anglais)</a>.</p>
+  <h3>Erreurs courantes et comment les éviter</h3>
+  <p>L’erreur la plus fréquente est de colorier une case d’instinct plutôt que par logique : toute la grille se dérègle alors. Quand vous n’êtes pas sûr, ne marquez comme vides que les cases sûrement vides, et laissez les autres. Une deuxième erreur est d’oublier qu’entre deux groupes d’une même ligne il faut au moins une case vide. Et si vous vous êtes quand même trompé, le bouton Annuler revient d’un pas en arrière, et le bouton Vérifier indique s’il y a une erreur.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Qu’est-ce qu’un nonogramme ?</summary><p>C’est le nom international de ce casse-tête : on colorie des cases d’après les nombres sur le côté de la grille, et à la fin un dessin apparaît.</p></details>
+  <details><summary>Que signifient les nombres à côté de la ligne ?</summary><p>Le nombre de cases coloriées consécutives, et dans quel ordre. Entre deux séries, il y a au moins une case vide.</p></details>
+  <details><summary>Par quelle taille commencer ?</summary><p>Les niveaux commencent à 5×5, puis passent à 8×8, 10×10 et jusqu’à 15×15. Chaque niveau résolu ouvre le suivant.</p></details>
+  <details><summary>Faut-il deviner pour résoudre ?</summary><p>Non. Chaque grille a ici une seule solution, que l’on atteint par la seule logique, pas à pas.</p></details>
+  <details><summary>Quelle différence entre le défi du jour et les niveaux ?</summary><p>Le défi du jour est une seule grille, identique pour tout le monde, qui change chaque jour. Les niveaux progressent peu à peu, des grilles 5×5 aux grilles 15×15, et dans la grille libre vous choisissez la taille et jouez autant que vous voulez.</p></details>
+  <details><summary>Peut-on fermer en cours de route et revenir plus tard ?</summary><p>Oui. La grille est enregistrée sur le téléphone : vous pouvez fermer la page et reprendre au même endroit.</p></details>
+</section>
+<!--/seo-txt-->
