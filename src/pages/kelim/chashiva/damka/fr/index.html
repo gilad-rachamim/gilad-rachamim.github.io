@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_damka_fr",
+ "title": "Jeu de dames en ligne gratuit : contre l'ordinateur ou un ami",
+ "description": "Jeu de dames en ligne gratuit, sans publicité ni inscription : contre l'ordinateur (trois niveaux), avec un ami sur WhatsApp ou à deux sur un téléphone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"La prise est-elle obligatoire aux dames ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Si une prise est possible, on doit la faire. La pièce qui doit prendre est marquée en rouge.\"}}, {\"@type\": \"Question\", \"name\": \"Que fait une dame (un roi) ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un pion qui atteint l’autre côté devient dame. La dame « vole » : elle se déplace et prend en diagonale sur n’importe quelle distance, vers l’avant comme vers l’arrière.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on jouer aux dames contre l’ordinateur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, à trois niveaux : facile, moyen et difficile.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il s’inscrire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le jeu est gratuit, sans inscription, et la partie est enregistrée sur le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il obligatoirement prendre aux dames ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans le jeu de dames le plus répandu en Israël, oui : quand une prise est possible, on doit l’effectuer. C’est aussi le cas dans ce jeu.\"}}, {\"@type\": \"Question\", \"name\": \"Comment un pion devient-il dame ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quand il arrive sur la dernière rangée, du côté de l’adversaire. La dame se déplace et prend sur toute la longueur de la diagonale, vers l’avant comme vers l’arrière.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-damka-fr.js\" defer></script>",
+ "og_title": "Jeu de dames en ligne gratuit : jouez avec un ami sur WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Jeu de dames",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Jeu de dames en ligne gratuit</h1>
+  <p class="sub">Le jeu que tout le monde connaît depuis l’enfance. Contre l’ordinateur, contre un ami sur WhatsApp (chacun joue quand ça lui convient) ou à deux sur un seul téléphone.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="dm-tabs" role="tablist"><button type="button" role="tab" data-m="bot" aria-selected="true">🤖 Contre l’ordinateur</button><button type="button" role="tab" data-m="friend" aria-selected="false">📨 Avec un ami sur WhatsApp</button><button type="button" role="tab" data-m="phone" aria-selected="false">📱 À deux sur un téléphone</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="dm-botopts"><div class="ch-chips" id="dm-levels"></div></div>
+  <div id="dm-fropts" hidden><p class="ch-hint">Chaque coup est envoyé à votre ami par un lien. Il répond quand ça lui convient, et son lien vous rend le plateau.</p><div class="ch-chips"><button type="button" id="dm-fr-me">⚪ Je commence (Blancs)</button><button type="button" id="dm-fr-them">⚫ Que l’ami commence</button></div></div>
+  <div class="ch-bar"><span id="dm-status"></span><span id="dm-capt"></span></div>
+  <div class="bg-board dm-board" id="dm-board" dir="ltr" aria-label="Plateau de dames"></div>
+  <div class="ch-tools"><button type="button" id="dm-undo">↶ Annuler le coup</button><button type="button" id="dm-flip" hidden>🔄 Retourner le plateau à chaque tour</button><button type="button" id="dm-new">🎲 Nouvelle partie</button></div>
+  <p class="ch-msg" id="dm-msg" aria-live="polite"></p>
+  <div id="dm-send"></div>
+  <div id="dm-win"></div>
+  <details class="ch-how"><summary>Comment jouer ?</summary><ul>
+    <li>Touchez une pièce, puis la case où vous voulez la déplacer. Les points indiquent où c’est permis.</li>
+    <li>Un pion avance d’une case en diagonale vers l’avant. Il prend en sautant par-dessus une pièce adverse, vers l’avant comme vers l’arrière.</li>
+    <li><b>La prise est obligatoire.</b> Une pièce qui doit prendre est marquée en rouge. Après une prise, s’il est possible de prendre encore, vous continuez dans le même tour (touchez chaque saut).</li>
+    <li>Un pion qui atteint l’autre côté devient une dame (un roi) 👑. La dame « vole » : elle se déplace et prend en diagonale sur n’importe quelle distance.</li>
+    <li>Gagne celui qui prend toutes les pièces adverses ou qui le laisse sans coup possible.</li>
+    <li><b>Avec un ami sur WhatsApp :</b> Vous jouez un coup, vous envoyez le lien, et l’ami répond avec un nouveau lien. Une victoire par jour compte pour la série et pour le défi de la semaine.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Jeu de dames gratuit, avec les règles courantes en Israël</h2>
+  <p>Le jeu de dames, tout le monde le connaît depuis l’enfance, et il demande pourtant beaucoup de réflexion. Il convient aux enfants qui apprennent à planifier, aux parents qui veulent jouer avec eux et aux amis qui jouent à distance sur WhatsApp.</p>
+  <h3>Les règles des dames en bref</h3>
+  <p>On joue sur un plateau de 8×8, chaque joueur a 12 pièces et les Blancs commencent. Un pion avance d’une case en diagonale vers l’avant. Il prend en sautant par-dessus une pièce adverse, vers l’avant comme vers l’arrière. La prise est obligatoire. Après une prise, s’il est possible de prendre à nouveau, on continue dans le même tour : c’est la prise en chaîne. Un pion qui atteint l’autre côté du plateau devient dame (roi). La dame « vole » : elle se déplace et prend en diagonale sur n’importe quelle distance. Gagne celui qui prend toutes les pièces adverses ou qui laisse l’adversaire sans coup possible.</p>
+  <h3>Comment on joue ici</h3>
+  <p>Touchez une pièce : les points indiquent où vous pouvez aller. Une pièce qui doit prendre est marquée en rouge, pour que vous ne l’oubliiez pas. Dans une prise en chaîne, touchez chaque saut du tour. Contre l’ordinateur, il y a trois niveaux, facile, moyen et difficile, et vous pouvez annuler un coup. Avec un ami sur WhatsApp, vous jouez un coup, vous envoyez le lien, et l’ami répond avec un nouveau lien quand ça lui convient.</p>
+  <h3>Quelques astuces</h3>
+  <p>Gardez votre rangée de départ pleine le plus longtemps possible : l’adversaire aura plus de mal à obtenir une dame. Avant chaque coup, vérifiez que vous ne laissez pas une pièce en prise. Comme la prise est obligatoire, on peut parfois forcer l’adversaire à prendre et lui préparer un piège. Sur un seul téléphone, vous pouvez retourner le plateau à chaque tour. Tout est gratuit et sans inscription.</p>
+  <h3>Rappel : pions, prise et dame</h3>
+  <p>Chaque joueur commence avec 12 pions sur les cases foncées et avance un pion d’une case en diagonale vers l’avant. Un pion prend en sautant par-dessus un pion adverse vers une case vide, et dans le jeu de dames le plus répandu en Israël, la prise est obligatoire : si l’on peut prendre, on doit le faire. Après une prise, on peut continuer à prendre dans le même tour (prise en chaîne). Un pion qui arrive sur la dernière rangée de l’adversaire devient une dame, et la dame se déplace sur toute la longueur de la diagonale. Gagne celui qui prend tous les pions adverses ou qui laisse l’adversaire sans coup possible.</p>
+  <h3>Conseils pour les débutants</h3>
+  <p>Gardez votre rangée arrière complète le plus longtemps possible, pour que l’adversaire ait du mal à obtenir une dame. Préférez jouer au centre du plateau et n’envoyez pas un pion seul vers l’avant : un pion isolé est une cible facile. Et avant chaque coup, vérifiez qu’il ne vous oblige pas à offrir une prise à l’adversaire.</p>
+</section>
+<section class="k-sec seo-txt">
+  <h2>Jouer aux dames contre l’ordinateur, contre un ami ou à deux</h2>
+  <p>Ce jeu de dames en ligne gratuit propose trois manières de jouer. Aucune inscription n’est nécessaire et il n’y a aucune publicité : vous ouvrez la page et vous jouez.</p>
+  <h3>Contre l’ordinateur, à trois niveaux</h3>
+  <p>Choisissez le niveau facile, moyen ou difficile, et jouez les Blancs ou les Noirs. Si vous prenez les Noirs, c’est l’ordinateur qui commence. Vous pouvez annuler un coup avec le bouton « Annuler le coup ». Après une victoire, le jeu vous propose d’essayer le niveau suivant.</p>
+  <h3>Dames avec un ami sur WhatsApp</h3>
+  <p>Choisissez qui commence : si c’est votre ami, il joue les Blancs. Vous jouez un coup, vous envoyez le lien par WhatsApp, et votre ami répond avec un nouveau lien qui vous rend le plateau. Chacun joue quand ça lui convient, sans être connecté en même temps. Une victoire par jour compte pour votre série et pour le défi de la semaine.</p>
+  <h3>À deux sur un seul téléphone</h3>
+  <p>Les Blancs commencent, et vous vous passez le téléphone après chaque coup. Un bouton permet de retourner le plateau à chaque tour, pour que chacun voie ses pièces de son côté.</p>
+  <h3>Quand la partie est-elle terminée ?</h3>
+  <p>Vous gagnez si vous prenez toutes les pièces de l’adversaire ou s’il ne peut plus jouer aucun coup. La partie est déclarée nulle après 25 tours de dames sans prise.</p>
+  <h3>Un plateau de 8×8 avec prise obligatoire</h3>
+  <p>Ce jeu suit les règles courantes en Israël : plateau de 8×8, 12 pièces par joueur, prise obligatoire, prise en chaîne et dame qui vole. Les dames internationales se jouent sur un plateau de 10×10, alors que celui-ci compte 8 cases de côté.</p>
+  <h3>D’autres jeux à essayer</h3>
+  <p>Si vous aimez réfléchir, essayez aussi les <a class="gold" href="/kelim/chashiva/shachmat/fr/">échecs</a>, le <a class="gold" href="/kelim/chashiva/shesh-besh/">backgammon (en hébreu)</a>, le <a class="gold" href="/kelim/chashiva/blackjack/fr/">blackjack en points</a>, le <a class="gold" href="/kelim/chashiva/yaniv/fr/">yaniv</a> ou le <a class="gold" href="/kelim/chashiva/avanim/fr/">rami avec des tuiles numérotées</a>. Il manque un jeu ? <a class="gold" href="/kelim/bakasha/en/">Dites-nous quel outil créer (en anglais)</a>.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>La prise est-elle obligatoire aux dames ?</summary><p>Oui. Si une prise est possible, on doit la faire. La pièce qui doit prendre est marquée en rouge.</p></details>
+  <details><summary>Que fait une dame (un roi) ?</summary><p>Un pion qui atteint l’autre côté devient dame. La dame « vole » : elle se déplace et prend en diagonale sur n’importe quelle distance, vers l’avant comme vers l’arrière.</p></details>
+  <details><summary>Peut-on jouer aux dames contre l’ordinateur ?</summary><p>Oui, à trois niveaux : facile, moyen et difficile.</p></details>
+  <details><summary>Faut-il s’inscrire ?</summary><p>Non. Le jeu est gratuit, sans inscription, et la partie est enregistrée sur le téléphone.</p></details>
+  <details><summary>Faut-il obligatoirement prendre aux dames ?</summary><p>Dans le jeu de dames le plus répandu en Israël, oui : quand une prise est possible, on doit l’effectuer. C’est aussi le cas dans ce jeu.</p></details>
+  <details><summary>Comment un pion devient-il dame ?</summary><p>Quand il arrive sur la dernière rangée, du côté de l’adversaire. La dame se déplace et prend sur toute la longueur de la diagonale, vers l’avant comme vers l’arrière.</p></details>
+</section>
+<!--/seo-txt-->

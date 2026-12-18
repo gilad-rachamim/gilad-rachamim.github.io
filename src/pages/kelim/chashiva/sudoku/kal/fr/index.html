@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_sudoku_fr",
+ "title": "Sudoku facile en ligne gratuit : nouvelle grille à chaque fois",
+ "description": "Sudoku facile en ligne gratuit : environ 40 chiffres donnés, à résoudre par logique sans deviner. Nouvelle grille en un clic. Sans publicité ni inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’un sudoku facile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une grille avec environ 40 chiffres donnés, qui se résout jusqu’au bout avec deux méthodes simples, sans deviner. Elle convient aux débutants.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps faut-il pour résoudre un sudoku facile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les débutants mettent environ 10 à 20 minutes. Un joueur régulier résout une grille facile en 3 à 6 minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une nouvelle grille à chaque fois ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Chaque clic sur « Nouvelle grille » crée une nouvelle grille facile, sans limite.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on demander un indice ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Indice » remplit une case. Le résultat indique combien d’indices vous avez utilisés.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire quand le sudoku facile devient trop facile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Passez au sudoku moyen : toujours sans deviner, mais avec moins de chiffres au départ.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on jouer au sudoku facile sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La grille est adaptée au téléphone, à l’ordinateur et à la tablette, et on joue directement dans le navigateur, sans installer d’application.\"}},{\"@type\": \"Question\", \"name\": \"Les grilles ont-elles une seule solution ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Chaque grille est vérifiée avant d’être affichée : elle n’a qu’une seule solution, et elle se résout jusqu’au bout sans jamais deviner.\"}},{\"@type\": \"Question\", \"name\": \"Ma progression est-elle enregistrée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur votre téléphone. Vous pouvez fermer la page et y revenir quand vous voulez, sans inscription.\"}},{\"@type\": \"Question\", \"name\": \"Existe-t-il un sudoku pour les enfants ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Pour les plus petits, il y a un sudoku pour enfants en grilles de 4×4 et de 6×6, et on peut aussi imprimer des grilles faciles.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-sudoku-fr.js\" defer></script>",
+ "og_title": "Sudoku facile : une nouvelle grille à chaque fois",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/fr/"
+  ],
+  [
+   "Facile",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku facile en ligne</h1>
+  <p class="sub">Une grille facile avec environ 40 chiffres donnés. Elle se résout par étapes simples, sans deviner. Nouvelle grille à chaque clic.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Défi du jour</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Quatre niveaux</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" data-level="kal" dir="ltr" aria-label="Grille de sudoku"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Crayon</button><button type="button" id="sd-erase">⌫ Effacer</button><button type="button" id="sd-undo">↶ Annuler</button><button type="button" id="sd-hint">💡 Indice</button><button type="button" id="sd-check">✓ Vérifier</button><button type="button" id="sd-new" hidden>🎲 Nouvelle grille</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>Comment jouer ?</summary><ul>
+    <li>Touchez une case vide, puis un chiffre en bas. Le petit nombre sous chaque chiffre indique combien d’exemplaires en manquent encore.</li>
+    <li>« Crayon » : notez en petit les possibilités d’une case. Quand vous placez un chiffre, il s’efface tout seul des notes des cases voisines.</li>
+    <li>Un chiffre répété deux fois dans la même ligne, colonne ou bloc devient rouge.</li>
+    <li>Facile et Moyen se résolvent sans deviner. En Difficile et en Expert, il y a moins de chiffres au départ, et il faut réfléchir quelques coups à l’avance.</li>
+    <li>La grille est enregistrée sur le téléphone. Vous pouvez fermer la page et y revenir quand vous voulez.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Autres types de sudoku"><a href="/kelim/chashiva/sudoku/fr/">🔢 Sudoku du jour</a><a href="/kelim/chashiva/sudoku/kal/fr/" aria-current="page">Facile</a><a href="/kelim/chashiva/sudoku/beinoni/fr/">Moyen</a><a href="/kelim/chashiva/sudoku/kashe/fr/">Difficile et très difficile</a><a href="/kelim/chashiva/sudoku/lehadpasa/">🖨 À imprimer (en hébreu)</a><a href="/kelim/chashiva/sudoku/yeladim/">🧒 Pour les enfants (en hébreu)</a><a href="/kelim/chashiva/sudoku/pitaron/">🧩 Résoudre un sudoku (en hébreu)</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku facile : le bon point de départ</h2>
+  <p>Dans un sudoku facile, environ 40 chiffres sont déjà écrits sur 81 cases : presque la moitié de la grille est remplie. Chaque grille est vérifiée avant d’être affichée : elle n’a qu’une seule solution, et elle se résout jusqu’au bout avec deux méthodes simples, sans jamais deviner. C’est le meilleur niveau pour apprendre le jeu, ou pour se détendre avec une grille de 5 à 10 minutes.</p>
+  <h3>Les deux méthodes qui résolvent toute grille facile</h3>
+  <p><b>Un seul chiffre possible dans une case :</b> choisissez une case vide et regardez quels chiffres figurent déjà dans sa ligne, sa colonne et son bloc. S’il ne reste qu’un seul chiffre possible, c’est la réponse. <b>Une seule place pour un chiffre :</b> choisissez un chiffre, disons 5, et cherchez où il peut encore se placer dans un bloc donné. S’il n’y a qu’une place, écrivez-le. Alternez les deux méthodes, et la grille s’ouvre peu à peu.</p>
+  <h3>Comment attaquer une grille</h3>
+  <p>Commencez par la ligne, la colonne ou le bloc où il manque le moins de chiffres. Le petit nombre sous chaque bouton en bas indique combien de fois ce chiffre manque encore dans la grille : un chiffre qui ne manque qu’une ou deux fois est le plus facile à placer en premier. Quand vous vous trompez, le chiffre devient rouge, et vous pouvez annuler.</p>
+  <h3>À qui s’adresse le sudoku facile</h3>
+  <p>Aux débutants qui n’ont encore jamais joué, aux enfants à partir de la 3e année de primaire environ, et aux seniors comme entraînement quotidien de concentration. Pour les plus petits, il y a le <a href="/kelim/chashiva/sudoku/yeladim/">sudoku pour enfants (en hébreu)</a> en grilles de 4×4 et de 6×6. Si vous préférez le papier, vous pouvez <a href="/kelim/chashiva/sudoku/lehadpasa/">imprimer des grilles faciles (en hébreu)</a>.</p>
+  <h3>Quand passer au niveau suivant</h3>
+  <p>Quand une grille facile vous prend moins de 10 minutes sans indice, il est temps de passer au<a href="/kelim/chashiva/sudoku/beinoni/fr/">sudoku moyen</a>. Là non plus, on ne devine pas, mais il y a moins de chiffres au départ et il faut utiliser davantage la deuxième méthode.</p>
+  <h3>Sudoku facile pour les seniors</h3>
+  <p>De nombreux grands-parents font un sudoku chaque matin. Sur un téléphone, les petits chiffres sont parfois difficiles à lire : les cases sont donc grandes ici, et le chiffre sélectionné est mis en couleur dans toute la grille. Si vous préférez le papier, vous pouvez imprimer une grande grille par page, au niveau facile, et la résoudre au stylo.</p>
+  <h3>Erreurs courantes au sudoku facile</h3>
+  <p>L’erreur la plus fréquente est de deviner quand on est bloqué. Au sudoku facile, il n’est jamais nécessaire de deviner : si vous êtes bloqué, une autre case peut être résolue par logique, et mieux vaut repasser sur les lignes et les colonnes. La deuxième erreur est de ne regarder que la ligne et d’oublier le petit bloc. Chaque chiffre doit apparaître une fois par ligne, une fois par colonne et une fois par bloc.</p>
+  <h3>Quand utiliser le crayon</h3>
+  <p>Dans une grille facile, on n’a en général pas besoin du crayon. Mais quand une case ne peut contenir que l’un de deux chiffres, mieux vaut noter les deux en petit. Dès que l’un d’eux apparaît dans la même ligne ou la même colonne, l’autre s’impose. C’est aussi un bon entraînement avant le sudoku moyen, où le crayon devient indispensable.</p>
+  <h3>Une grille par jour, une petite habitude</h3>
+  <p>Beaucoup de gens font une grille facile le matin avec leur café. Le défi du jour est le même pour tout le monde et change chaque jour, et la progression est enregistrée sur le téléphone, sans inscription.</p>
+  <h3>Résoudre à deux</h3><p>Le sudoku facile se prête aussi à la résolution à deux : un parent et son enfant, ou un grand-père et son petit-fils, devant le même écran, chacun trouvant à son tour un chiffre et expliquant pourquoi il doit être là. Expliquer à voix haute, c’est la moitié de l’apprentissage, et la grille facile laisse de la place à la conversation sans frustration.</p>
+</section>
+<section class="k-sec seo-txt">
+  <h2>Sudoku facile en ligne : les outils de la grille</h2>
+  <h3>Les boutons sous la grille</h3>
+  <p>« Crayon » sert à noter les possibilités d’une case, « Effacer » vide la case choisie et « Annuler » revient en arrière. « Indice » remplit une case, et le résultat final indique combien d’indices vous avez utilisés. « Vérifier » signale si tout est juste jusqu’ici, ou combien de chiffres sont mal placés ; ils apparaissent alors en rouge. « Nouvelle grille » en crée une autre, sans limite.</p>
+  <h3>Les quatre niveaux</h3>
+  <p>Le sudoku existe ici en quatre niveaux : Facile, Moyen, Difficile et Expert. Facile et Moyen se résolvent sans jamais deviner. Difficile et Expert comptent moins de chiffres au départ et demandent de réfléchir quelques coups à l’avance. Les niveaux supérieurs se débloquent quand vous avez résolu quelques grilles.</p>
+  <h3>Défi du jour et défi entre amis</h3>
+  <p>Le défi du jour est le même pour tout le monde, et votre série de jours réussis s’affiche à côté. Vous pouvez aussi défier un ami sur WhatsApp : il reçoit la même grille et votre résultat, et voit à la fin qui a été le plus rapide. Tout reste gratuit, sans publicité et sans inscription.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Qu’est-ce qu’un sudoku facile ?</summary><p>Une grille avec environ 40 chiffres donnés, qui se résout jusqu’au bout avec deux méthodes simples, sans deviner. Elle convient aux débutants.</p></details>
+  <details><summary>Combien de temps faut-il pour résoudre un sudoku facile ?</summary><p>Les débutants mettent environ 10 à 20 minutes. Un joueur régulier résout une grille facile en 3 à 6 minutes.</p></details>
+  <details><summary>Y a-t-il une nouvelle grille à chaque fois ?</summary><p>Oui. Chaque clic sur « Nouvelle grille » crée une nouvelle grille facile, sans limite.</p></details>
+  <details><summary>Peut-on demander un indice ?</summary><p>Oui. Le bouton « Indice » remplit une case. Le résultat indique combien d’indices vous avez utilisés.</p></details>
+  <details><summary>Que faire quand le sudoku facile devient trop facile ?</summary><p>Passez au sudoku moyen : toujours sans deviner, mais avec moins de chiffres au départ.</p></details>
+  <details><summary>Peut-on jouer au sudoku facile sur téléphone ?</summary><p>Oui. La grille est adaptée au téléphone, à l’ordinateur et à la tablette, et on joue directement dans le navigateur, sans installer d’application.</p></details>
+  <details><summary>Les grilles ont-elles une seule solution ?</summary><p>Oui. Chaque grille est vérifiée avant d’être affichée : elle n’a qu’une seule solution, et elle se résout jusqu’au bout sans jamais deviner.</p></details>
+  <details><summary>Ma progression est-elle enregistrée ?</summary><p>Oui, sur votre téléphone. Vous pouvez fermer la page et y revenir quand vous voulez, sans inscription.</p></details>
+  <details><summary>Existe-t-il un sudoku pour les enfants ?</summary><p>Oui. Pour les plus petits, il y a un sudoku pour enfants en grilles de 4×4 et de 6×6, et on peut aussi imprimer des grilles faciles.</p></details>
+</section>
+<!--/seo-txt-->
