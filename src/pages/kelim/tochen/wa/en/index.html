@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "wa_editor_en",
+ "title": "WhatsApp Text Formatting, Free: Bold, Italic, Lists",
+ "description": "WhatsApp text formatting editor, free: bold, italic, strikethrough and lists in one tap, with a live preview. No sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.we-bar{display:flex;flex-wrap:wrap;gap:.35rem}.we-bar button{font:inherit;font-size:.98rem;min-width:2.6rem;padding:.4rem .65rem;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cream);cursor:pointer}.we-bar button:hover{border-color:var(--gold-soft)}.we-emo button{font-size:1.2rem;min-width:2.4rem;padding:.25rem .4rem}#we-text{min-height:12rem;font-size:1.08rem;line-height:1.6}.we-chat{margin-top:1rem;padding:1rem;border-radius:16px;background:#0b141a}.we-bub{max-width:92%;margin-inline-start:auto;background:#005c4b;color:#e9edef;padding:.6rem .8rem .4rem;border-radius:10px 0 10px 10px;white-space:pre-wrap;word-wrap:break-word;font-family:Assistant,system-ui,sans-serif;font-size:1.02rem;line-height:1.45}.we-bub code{font-family:ui-monospace,Consolas,monospace;background:rgba(0,0,0,.2);padding:0 .2rem;border-radius:4px}.we-bub blockquote{border-inline-start:3px solid #8bd8c4;padding-inline-start:.5rem;margin:.1rem 0;color:#c8d1d6}.we-bub .tm{display:block;text-align:left;font-size:.75rem;color:#d2dedc;margin-top:.2rem}.we-cnt{color:var(--muted);font-size:.9rem;text-align:left}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you write bold in WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Put an asterisk before the word and after it. In the editor, you select the word and tap \\\"Bold,\\\" and the marks are added for you.\"}}, {\"@type\": \"Question\", \"name\": \"How do you do strikethrough in WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Put a tilde (~) before the text and after it. In the editor, you select the text and tap \\\"Strike.\\\"\"}}, {\"@type\": \"Question\", \"name\": \"Can I see how the message will look before I send it?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Below the editor there is a preview that shows the message as it will look in WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Is the editor free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It's free, with no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"How do you write italic in WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Put an underscore (_) before the word and after it, touching the word. In the editor, you select the word and tap \\\"Italic.\\\"\"}}, {\"@type\": \"Question\", \"name\": \"How do you make a bulleted list in WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Start each line with a dash and a space. For a numbered list, start with a number, a period and a space. The editor has buttons for both.\"}}, {\"@type\": \"Question\", \"name\": \"Why doesn't bold work for me in Hebrew?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because the asterisk isn't touching the word or was placed on the wrong side. The editor places the marks correctly, and the preview shows you the result.\"}},{\"@type\": \"Question\", \"name\": \"Does the editor work for text in any language?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It adds the marks around whatever you select, so it works for English, Hebrew and any other language. The buttons and the preview are what you see on this page.\"}},{\"@type\": \"Question\", \"name\": \"Does the editor send the message for me?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. \\\"Send on WhatsApp\\\" opens WhatsApp with your text, and you choose who to send it to. You can also copy the message and paste it anywhere.\"}},{\"@type\": \"Question\", \"name\": \"Is my message saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, as a draft on your own phone or computer until you tap \\\"Clear.\\\" The draft itself is not uploaded.\"}}]}</script>",
+ "foot": "<script src=\"/assets/wa-editor-en.js\" defer></script>",
+ "og_title": "WhatsApp text formatting editor: free, unlimited, no ads. Format your message in one tap with a live WhatsApp-style preview. Send or copy. No sign-up.",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "WhatsApp message editor",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>WhatsApp text formatting</h1>
+  <p class="sub">A group message that looks tidy: select words and tap bold, italic or list. You see right away how it will look in WhatsApp.</p>
+</header>
+<div class="tool">
+  <div class="k-form">
+    <div class="we-bar" role="toolbar" aria-label="Formatting">
+      <button type="button" data-w="*" title="Bold"><b>Bold</b></button>
+      <button type="button" data-w="_" title="Italic"><i>Italic</i></button>
+      <button type="button" data-w="~" title="Strikethrough"><s>Strike</s></button>
+      <button type="button" data-w="```" title="Monospace">Code</button>
+      <button type="button" data-l="• " title="List">• List</button>
+      <button type="button" data-l="1" title="Numbering">1. Numbering</button>
+      <button type="button" data-l="> " title="Quote">❝ Quote</button>
+    </div>
+    <textarea id="we-text" aria-label="Message" placeholder="Write your message here…  Select a word and tap &quot;Bold&quot; above."></textarea>
+    <div class="we-bar we-emo" id="we-emo" aria-label="Emoji"></div>
+    <p class="we-cnt" id="we-cnt"></p>
+  </div>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem;margin-top:1.2rem">How it will look in WhatsApp</h2>
+  <div class="we-chat"><div class="we-bub" id="we-prev"></div></div>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="we-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send on WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="we-copy">Copy</button>
+    <button class="btn btn-line btn-sm" type="button" id="we-clear">Clear</button>
+  </div>
+  <p class="disclaimer">Your message is saved as a draft on your phone until you clear it. In WhatsApp you choose who to send it to.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="WhatsApp text formatting editor with bold, lists and a preview. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+
+<p class="k-next no-print">🏢 Writing to your building's group? <a href="/bait/hodaa-ladayarim/">Tenant message generator (in Hebrew)</a> prepares a ready-made image and text for WhatsApp.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to write bold, italic and strikethrough in WhatsApp</h2>
+  <p>A long group message is much easier to read when it has a bold heading and a tidy list. The editor suits building committees, synagogue officers, teachers writing to parents, event organizers, and anyone who sends messages to groups and wants them read to the end.</p>
+  <h3>WhatsApp's formatting marks</h3>
+  <p>WhatsApp formats text using marks that you type around the words: an asterisk on each side for bold, an underscore on each side for italic, and a tilde on each side for strikethrough. These are hard to remember, and in right-to-left text such as Hebrew the marks also jump to the wrong side. Here you don't need to remember anything.</p>
+  <h3>How to use the editor</h3>
+  <p>Write your message, select words and tap the button: bold, italic, strikethrough or code. There are also buttons for a bulleted list, a numbered list and a quote. Below, a preview shows how the message will look in WhatsApp, so you see the result before you send.</p>
+  <h3>Send or copy</h3>
+  <p>When the message is ready, tap "Send on WhatsApp," and in WhatsApp choose who to send it to. You can also copy it and paste it anywhere. The message is saved as a draft on your phone until you clear it, so you can come back to it.</p>
+  <h3>Ideas for using it</h3>
+  <p>A weekly message to the parents' group with a bold heading and a list of dates, an event invitation with the important details in bold, or a committee notice with numbered items. The editor is free, with no sign-up and no ads. Need ready-made wording? There are also ready-made messages for every situation (in Hebrew).</p>
+  <h3>All WhatsApp formatting marks, in one table</h3>
+  <p><b>Bold:</b> an asterisk on each side, *like this*. <b>Italic:</b> an underscore on each side, _like this_. <b>Strikethrough:</b> a tilde on each side, ~like this~. <b>Code (fixed-width font):</b> three backticks on each side. <b>Bulleted list:</b> a dash and a space at the start of a line. <b>Numbered list:</b> a number, a period and a space ("1. "). <b>Quote:</b> a &gt; sign and a space at the start of a line. In the editor, every button inserts the marks in the right place, even when the text is in Hebrew.</p>
+  <h3>Why it sometimes doesn't work in Hebrew</h3>
+  <p>When you type in Hebrew, the phone keyboard sometimes puts the asterisk or the underscore on the wrong side of the word, or leaves a space between the mark and the word. WhatsApp formats only when the mark touches the word, so the bold "disappears." In the editor the marks go in touching the word, and in the preview you see right away whether it worked. Need wording for a birthday, condolences or a blessing? There are <a class="gold" href="/kelim/kesharim/hodaot/">ready-made messages for every situation (in Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="wa-en-h">
+<h2 id="wa-en-h">What the editor does and does not do</h2>
+<p>The editor adds WhatsApp's own formatting marks around the text you select, and it shows a preview of the result. It does not send anything by itself: when you tap "Send on WhatsApp," WhatsApp opens with your text, and you choose the chat.</p>
+<h3>Works with any language</h3>
+<p>The page and its buttons are in English, and the editor works on text in any language, including Hebrew and other right-to-left text. The ready-made messages and the tenant message generator linked on this page are in Hebrew.</p>
+<h3>Spaces at the edges of a selection</h3>
+<p>WhatsApp formats a word only when the mark touches it. If your selection starts or ends with a space, the editor moves the space outside the marks, so the bold or italic still works. With several lines selected, each line gets its own pair of marks.</p>
+<h3>Lists and quotes on every selected line</h3>
+<p>The list, numbering and quote buttons work on every line in your selection. Tap a button again on a line that already has the mark and it is replaced rather than doubled, and numbered lines are counted again from 1.</p>
+<h3>Emoji and character count</h3>
+<p>Under the text box there is a row of emoji you can add with one tap, and a counter that shows how many characters the message has.</p>
+<h3>Where your draft is kept</h3>
+<p>The draft is saved in your browser on your own phone or computer, so it is still there when you come back. The "Clear" button deletes it after asking you to confirm. The draft itself is not uploaded, and no sign-up is needed.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you write bold in WhatsApp?</summary><p>Put an asterisk before the word and after it. In the editor, you select the word and tap "Bold," and the marks are added for you.</p></details>
+  <details><summary>How do you do strikethrough in WhatsApp?</summary><p>Put a tilde (~) before the text and after it. In the editor, you select the text and tap "Strike."</p></details>
+  <details><summary>Can I see how the message will look before I send it?</summary><p>Yes. Below the editor there is a preview that shows the message as it will look in WhatsApp.</p></details>
+  <details><summary>Is the editor free?</summary><p>Yes. It's free, with no sign-up.</p></details>
+  <details><summary>How do you write italic in WhatsApp?</summary><p>Put an underscore (_) before the word and after it, touching the word. In the editor, you select the word and tap "Italic."</p></details>
+  <details><summary>How do you make a bulleted list in WhatsApp?</summary><p>Start each line with a dash and a space. For a numbered list, start with a number, a period and a space. The editor has buttons for both.</p></details>
+  <details><summary>Why doesn't bold work for me in Hebrew?</summary><p>Because the asterisk isn't touching the word or was placed on the wrong side. The editor places the marks correctly, and the preview shows you the result.</p></details>
+  <details><summary>Does the editor work for text in any language?</summary><p>Yes. It adds the marks around whatever you select, so it works for English, Hebrew and any other language. The buttons and the preview are what you see on this page.</p></details>
+  <details><summary>Does the editor send the message for me?</summary><p>No. "Send on WhatsApp" opens WhatsApp with your text, and you choose who to send it to. You can also copy the message and paste it anywhere.</p></details>
+  <details><summary>Is my message saved?</summary><p>Yes, as a draft on your own phone or computer until you tap "Clear." The draft itself is not uploaded.</p></details>
+</section>
+<!--/seo-txt-->
