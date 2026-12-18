@@ -27,9 +27,9 @@
     '7sus4': '', '5': '', 'aug': '', 'm': 'm', 'm7': 'm', 'm6': 'm', 'm9': 'm', 'mmaj7': 'm', 'madd9': 'm',
     'dim': 'dim', 'dim7': 'dim', 'm7b5': 'dim'
   };
-  var QNAME = { '': 'Major', 'm': 'Minor', '7': 'Seventh (7)', 'm7': 'Minor 7', 'maj7': 'Major 7', 'sus2': 'sus2', 'sus4': 'sus4',
-    '7sus4': '7sus4', 'dim': 'Diminished (dim)', 'dim7': 'Diminished 7', 'm7b5': 'Half-diminished', 'aug': 'Augmented (aug)', '6': '6', 'm6': 'Minor 6',
-    'add9': 'add9', '9': '9', 'm9': 'Minor 9', 'maj9': 'Major 9', '11': '11', '13': '13', '5': 'Power chord (5)', 'mmaj7': 'Minor-major 7', 'madd9': 'Minor add9' };
+  var QNAME = { '': 'major', 'm': 'minor', '7': 'seventh (7)', 'm7': 'minor 7', 'maj7': 'major 7', 'sus2': 'sus2', 'sus4': 'sus4',
+    '7sus4': '7sus4', 'dim': 'diminished (dim)', 'dim7': 'diminished 7', 'm7b5': 'half-diminished', 'aug': 'augmented (aug)', '6': '6', 'm6': 'minor 6',
+    'add9': 'add9', '9': '9', 'm9': 'minor 9', 'maj9': 'major 9', '11': '11', '13': '13', '5': 'power chord (5)', 'mmaj7': 'minor-major 7', 'madd9': 'minor add9' };
 
   function mod12(n) { return ((n % 12) + 12) % 12; }
   function qualOf(raw) {
@@ -312,7 +312,7 @@
   function svgPiano(name) {
     var ns = notes(name), c = parse(name), on = {};
     ns.forEach(function (n) { on[n] = 1; });
-    var wk = [0, 2, 4, 5, 7, 9, 11], bk = { 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 }, W = 14 * 14 + 2, s = '<svg viewBox="0 0 ' + W + ' 78" class="ak-svg ak-svg-p" role="img" aria-label="' + esc('Diagram of ' + name + ' for piano: ' + noteNames(name).join(' ')) + '">';
+    var wk = [0, 2, 4, 5, 7, 9, 11], bk = { 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 }, W = 14 * 14 + 2, s = '<svg viewBox="0 0 ' + W + ' 78" class="ak-svg ak-svg-p" role="img" aria-label="' + esc('Chord diagram: ' + name + ' for piano: ' + noteNames(name).join(' ')) + '">';
     for (var o = 0; o < 2; o++) wk.forEach(function (p, i) {
       var x = 1 + (o * 7 + i) * 14, abs = o * 12 + p;
       s += '<rect x="' + x + '" y="14" width="14" height="62" class="' + (on[abs] ? 'ak-pk-on' : 'ak-pk-w') + '"/>';
@@ -325,8 +325,8 @@
   }
   function diagram(name, inst, easy) {
     if (inst === 'piano') return svgPiano(name);
-    if (inst === 'uke') { var u = ukulele(name); return u ? svgFrets(name, u.frets, 4, 0, 'Diagram of ' + name + ' for ukulele') : ''; }
-    var g = guitar(name, easy); return g ? svgFrets(name + (g.easy ? ' (easy)' : ''), g.frets, 6, g.barre, 'Diagram of ' + name + ' for guitar' + (g.easy ? ', easy version without a full barre' : '')) : '';
+    if (inst === 'uke') { var u = ukulele(name); return u ? svgFrets(name, u.frets, 4, 0, 'Chord diagram: ' + name + ' for ukulele') : ''; }
+    var g = guitar(name, easy); return g ? svgFrets(name + (g.easy ? ' (easy)' : ''), g.frets, 6, g.barre, 'Chord diagram: ' + name + ' for guitar' + (g.easy ? ', easy version without a full barre' : '')) : '';
   }
   A.diagram = diagram;
 
@@ -388,12 +388,12 @@
     if (editable) { var mine = LS.get('ak-cur', null); if (mine && mine.text) { S.text = mine.text; S.title = mine.title || ''; } }
     var model, vm;
     el.classList.add('ak-on');
-    var bar = h('div', { 'class': 'ak-bar no-print', role: 'toolbar', 'aria-label': 'Chord tool' },
-      '<div class="ak-grp" role="group" aria-label="Transposition"><button type="button" class="ak-b" data-a="dn" aria-label="Half step down">−½</button><span class="ak-key" aria-live="polite"></span><button type="button" class="ak-b" data-a="up" aria-label="Half step up">+½</button><button type="button" class="ak-b ak-sm" data-a="reset">Reset</button></div>' +
+    var bar = h('div', { 'class': 'ak-bar no-print', role: 'toolbar', 'aria-label': 'Chord tools' },
+      '<div class="ak-grp" role="group" aria-label="Transpose"><button type="button" class="ak-b" data-a="dn" aria-label="Half step down">−½</button><span class="ak-key" aria-live="polite"></span><button type="button" class="ak-b" data-a="up" aria-label="Half step up">+½</button><button type="button" class="ak-b ak-sm" data-a="reset">Reset</button></div>' +
       '<div class="ak-grp"><button type="button" class="ak-b ak-gold" data-a="easy" aria-pressed="false">✨ Easy version</button><label class="ak-cap">Capo <select data-a="capo" aria-label="Capo on fret">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return '<option value="' + i + '">' + (i ? i : 'None') + '</option>'; }).join('') + '</select></label></div>' +
-      '<div class="ak-grp"><button type="button" class="ak-b" data-a="scroll" aria-pressed="false">▶ Scroll</button><label class="ak-spd"><span class="vh">Scroll speed</span><input type="range" min="1" max="10" step="1" data-a="speed" aria-label="Scroll speed"></label></div>' +
+      '<div class="ak-grp"><button type="button" class="ak-b" data-a="scroll" aria-pressed="false">▶ Auto-scroll</button><label class="ak-spd"><span class="vh">Scroll speed</span><input type="range" min="1" max="10" step="1" data-a="speed" aria-label="Scroll speed"></label></div>' +
       '<div class="ak-grp"><button type="button" class="ak-b ak-sm" data-a="fs-" aria-label="Smaller text">A−</button><button type="button" class="ak-b ak-sm" data-a="fs+" aria-label="Larger text">A+</button><button type="button" class="ak-b ak-sm" data-a="dark" aria-pressed="false" aria-label="Dark mode">🌙</button><button type="button" class="ak-b ak-sm" data-a="full" aria-label="Full screen">⛶</button><button type="button" class="ak-b ak-sm" data-a="print" aria-label="Print">🖨️</button><button type="button" class="ak-b ak-sm" data-a="play" aria-pressed="false">🔊 Play</button></div>' +
-      '<div class="ak-grp ak-inst" role="group" aria-label="Instrument for the diagrams"><button type="button" data-inst="guitar">Guitar</button><button type="button" data-inst="uke">Ukulele</button><button type="button" data-inst="piano">Piano</button></div>');
+      '<div class="ak-grp ak-inst" role="group" aria-label="Instrument for diagrams"><button type="button" data-inst="guitar">Guitar</button><button type="button" data-inst="uke">Ukulele</button><button type="button" data-inst="piano">Piano</button></div>');
     var info = h('p', { 'class': 'ak-info', 'aria-live': 'polite' });
     var used = h('div', { 'class': 'ak-used no-print', 'aria-label': 'Chords in the song' });
     var diag = h('div', { 'class': 'ak-diag no-print', hidden: '' });
@@ -406,10 +406,10 @@
     if (editable) {
       ed = h('div', { 'class': 'ak-edit no-print' },
         '<label for="' + id + '-t">Song title</label><input id="' + id + '-t" type="text" maxlength="80" autocomplete="off">' +
-        '<label for="' + id + '-x">Paste a song with chords here (a chord line above a lyrics line, or [Am] inside the line)</label>' +
+        '<label for="' + id + '-x">Paste a song with chords here (a chord line above a line of words, or [Am] inside the line)</label>' +
         '<textarea id="' + id + '-x" rows="10" spellcheck="false" dir="auto"></textarea>' +
-        '<label class="ak-mir"><input type="checkbox" data-a="mirror"> Chords came out reversed? Flip the direction of the chord line</label>' +
-        '<div class="ak-row"><button type="button" class="btn btn-gold btn-sm" data-a="save">💾 Save to My Songs</button><button type="button" class="btn btn-line btn-sm" data-a="new">New song</button><button type="button" class="btn btn-line btn-sm" data-a="copy">📋 Copy with the chords shown</button></div>' +
+        '<label class="ak-mir"><input type="checkbox" data-a="mirror"> Chords came out backward? Flip the chord line direction</label>' +
+        '<div class="ak-row"><button type="button" class="btn btn-gold btn-sm" data-a="save">💾 Save to My songs</button><button type="button" class="btn btn-line btn-sm" data-a="new">New song</button><button type="button" class="btn btn-line btn-sm" data-a="copy">📋 Copy with the displayed chords</button></div>' +
         '<div class="ak-mine" aria-live="polite"></div><p class="ak-note">The text stays only in your browser. Nothing is sent to a server.</p>');
       el.appendChild(ed);
     }
@@ -418,7 +418,7 @@
       model = parseSong(S.text, { mirror: S.mirror });
       vm = viewMap(model, { shift: S.shift, capo: S.capo, easy: S.easy });
       var fn = vm.fn;
-      body.innerHTML = renderSheet(model, fn) || '<p class="ak-empty">Paste a song below, and the chords will appear here.</p>';
+      body.innerHTML = renderSheet(model, fn) || '<p class="ak-empty">Paste a song below and the chords will appear here.</p>';
       ttl.textContent = S.title || ''; ttl.hidden = !S.title;
       var k = keyOf(model.chords), kn = '';
       if (k) { var nk = vm.key || k; kn = keyName(nk.root, nk.minor); }
@@ -429,12 +429,12 @@
       bar.querySelector('[data-a=speed]').value = S.speed;
       [].forEach.call(bar.querySelectorAll('[data-inst]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-inst') === S.inst); });
       var msg = [];
-      if (vm.capo) msg.push('<b>Capo on fret ' + vm.capo + '</b>' + (S.easy ? ' – play open chords and it sounds exactly at the original pitch' : ''));
-      else if (S.easy) msg.push('<b>Easy version</b> – no capo, just simple chords');
-      if (S.easy && vm.easy.length) msg.push('· ' + vm.easy.map(esc).join(', ') + ' in an easy shape, no full barre (click a chord for the diagram)');
+      if (vm.capo) msg.push('<b>Capo on fret ' + vm.capo + '</b>' + (S.easy ? ' – play open chords and it sounds at exactly the original pitch' : ''));
+      else if (S.easy) msg.push('<b>Easy version</b> – no capo, only simple chords');
+      if (S.easy && vm.easy.length) msg.push('· ' + vm.easy.map(esc).join(', ') + ' in an easy shape without a full barre (click the chord for the diagram)');
       info.innerHTML = msg.join(' '); info.hidden = !msg.length;
       var u = uniq(model.chords.map(fn));
-      used.innerHTML = u.length ? '<span class="ak-ul">Chords in the song:</span> ' + u.map(function (c) { var ez = vm.easy.indexOf(c) >= 0; return '<button type="button" class="ak-c' + (ez ? ' ak-ez' : '') + '" data-c="' + esc(c) + '" aria-label="Diagram of ' + esc(c) + (ez ? ' in an easy shape' : '') + '">' + esc(c) + (ez ? ' <small>easy</small>' : '') + '</button>'; }).join('') : '';
+      used.innerHTML = u.length ? '<span class="ak-ul">Chords in the song:</span> ' + u.map(function (c) { var ez = vm.easy.indexOf(c) >= 0; return '<button type="button" class="ak-c' + (ez ? ' ak-ez' : '') + '" data-c="' + esc(c) + '" aria-label="Chord diagram: ' + esc(c) + (ez ? ' in an easy shape' : '') + '">' + esc(c) + (ez ? ' <small>easy</small>' : '') + '</button>'; }).join('') : '';
       sheet.style.fontSize = (S.fs / 100) + 'em';
       sheet.classList.toggle('ak-dark', !!S.dark);
       if (ed) { var ti = ed.querySelector('input[type=text]'), tx = ed.querySelector('textarea'); if (document.activeElement !== tx) tx.value = S.text; if (document.activeElement !== ti) ti.value = S.title; ed.querySelector('[data-a=mirror]').checked = S.mirror; mineList(); }
@@ -457,7 +457,7 @@
     }
     function startScroll() { S.scrolling = true; lastT = 0; acc = 0; wakeOn(); rafId = requestAnimationFrame(step); setScrollBtn(); track('autoscroll'); }
     function stopScroll() { S.scrolling = false; cancelAnimationFrame(rafId); if (!playing) wakeOff(); setScrollBtn(); }
-    function setScrollBtn() { el.classList.toggle('ak-scrolling', !!S.scrolling); var b = bar.querySelector('[data-a=scroll]'); b.setAttribute('aria-pressed', S.scrolling); b.textContent = S.scrolling ? '⏸ Pause' : '▶ Scroll'; }
+    function setScrollBtn() { el.classList.toggle('ak-scrolling', !!S.scrolling); var b = bar.querySelector('[data-a=scroll]'); b.setAttribute('aria-pressed', S.scrolling); b.textContent = S.scrolling ? '⏸ Stop' : '▶ Auto-scroll'; }
     // השמעת השיר: כל אקורד תיבה אחת (4 פריטות)
     var playing = null;
     function playSong() {

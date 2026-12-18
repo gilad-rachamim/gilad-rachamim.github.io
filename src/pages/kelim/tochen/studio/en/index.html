@@ -1,0 +1,141 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "studio_en",
+ "title": "Free Photo Editor with Hebrew Text: Canva Alternative",
+ "description": "Free photo editor with Hebrew text, a Canva alternative: say what you want and the assistant designs 3 options for a post, invitation or ad. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/studio-fonts.css\"><link rel=\"stylesheet\" href=\"/assets/studio.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is the studio really free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. No sign-up and no payment. The assistant that designs from words has a free daily limit, and manual design is always available.\"}}, {\"@type\": \"Question\", \"name\": \"Can I remove the background from a photo?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Remove background\\\" cuts out a person or object and leaves it on a transparent background. It runs on your device, and the photo isn't sent anywhere.\"}}, {\"@type\": \"Question\", \"name\": \"What formats can I save the design in?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As an image (PNG or JPG) or as a PDF, and you can also print or share it directly.\"}}, {\"@type\": \"Question\", \"name\": \"Do you store my designs?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. They are stored only in your browser. When you use the assistant, a small version of the photos is sent to it so it can see them, and it isn't stored.\"}}, {\"@type\": \"Question\", \"name\": \"Is this an alternative to Canva?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For simple designs such as a post, invitation, ad or story, yes: free and fully in Hebrew. For big jobs with a team and hundreds of templates, Canva still offers more.\"}}, {\"@type\": \"Question\", \"name\": \"Can I edit a photo from my phone's gallery?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose a photo from the gallery, crop it, add text or remove the background, and save it back to your phone as an image.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add a QR code to the design?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In the QR and icons section, enter a link and you get a QR code that you can move and enlarge inside the design.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/studio-en.js\" defer></script>",
+ "og_title": "Design studio: like Canva, free, with full Hebrew support",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "Design studio",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print sd-hero">
+  <h1>Free photo editor with Hebrew text, for posts and invitations</h1>
+  <p class="sub">Like Canva, but free and in Hebrew. Tell the assistant in your own words what you want and it designs it. Then change everything yourself: drag, add photos, captions and subtitles, and save as an image or PDF.</p>
+</header>
+<div id="sd-app" class="sd-app no-print">
+  <section class="sd-ai" aria-labelledby="sd-ai-h">
+    <label id="sd-ai-h" for="sd-ai-text">✨ What should we design? Describe it in your own words</label>
+    <div class="sd-dest-l">Where is it for?</div>
+    <div class="sd-dest" id="sd-dest" role="group" aria-label="Where is it for"></div>
+    <textarea id="sd-ai-text" rows="2" maxlength="1500" dir="auto" placeholder="For example: an invitation to Yossi's bar mitzvah, Thursday at 6:00 PM at the Garden Hall, in blue and gold, with the photo I uploaded in the background"></textarea>
+    <div class="sd-ai-row">
+      <button type="button" class="btn btn-gold btn-sm" data-ai="new">✨ Design it for me</button>
+      <button type="button" class="btn btn-line btn-sm" data-ai="edit" id="sd-ai-mode-edit">Change the design on screen</button>
+    </div>
+    <p id="sd-status" class="sd-status" role="status" aria-live="polite" hidden></p>
+    <div id="sd-choices" class="sd-choices" hidden></div>
+  </section>
+
+  <div class="sd-top">
+    <div class="sd-tabs" role="group" aria-label="Tools">
+      <button type="button" data-tab="ai">✨ Assistant</button>
+      <button type="button" data-tab="tpl">Templates</button>
+      <button type="button" data-tab="text">Text</button>
+      <button type="button" data-tab="img">Photos and PDF</button>
+      <button type="button" data-tab="shape">Shapes</button>
+      <button type="button" data-tab="qr">QR and icons</button>
+      <button type="button" data-tab="layers">Layers</button>
+      <button type="button" data-tab="bg">Background and colors</button>
+      <button type="button" data-tab="size">Size and destination</button>
+      <button type="button" data-tab="file">Project</button>
+    </div>
+    <div class="sd-acts">
+      <button type="button" id="sd-undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶ Undo</button>
+      <button type="button" id="sd-redo" title="Redo (Ctrl+Y)" aria-label="Redo">↷ Redo</button>
+    </div>
+  </div>
+
+  <div class="sd-main">
+    <aside class="sd-side" id="sd-side" aria-label="Options"><button type="button" class="sd-grab" id="sd-grab" aria-expanded="true" aria-controls="sd-panel"><span></span>Options</button><div id="sd-panel"></div></aside>
+    <div class="sd-work">
+      <div class="sd-viewport" id="sd-viewport">
+        <div class="sd-holder" id="sd-holder">
+          <div class="sd-page" id="sd-page"></div>
+          <div class="sd-ui" id="sd-ui"></div>
+        </div>
+      </div>
+      <div class="sd-zoom" id="sd-zoom" role="group" aria-label="Zoom"><button type="button" data-zm="out" aria-label="Zoom out">−</button><span id="sd-zoom-v">100%</span><button type="button" data-zm="in" aria-label="Zoom in">+</button><button type="button" data-zm="fit">Fit to screen</button></div>
+      <div class="sd-pages" id="sd-pages"></div>
+      <div class="sd-out">
+        <button type="button" class="btn btn-gold btn-sm" data-out-kind="share"><svg class="ic"><use href="#wa"/></svg> Send / share</button>
+        <button type="button" class="btn btn-line btn-sm" data-out-kind="png">Save image (PNG)</button>
+        <button type="button" class="btn btn-line btn-sm" data-out-kind="jpg">JPG</button>
+        <button type="button" class="btn btn-line btn-sm" data-out-kind="pdf">PDF</button>
+        <button type="button" class="btn btn-line btn-sm" data-out-kind="print">Print</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="sd-file-img" accept="image/*" multiple hidden>
+  <input type="file" id="sd-file-bg" accept="image/*" hidden>
+  <input type="file" id="sd-file-pdf" accept="application/pdf,.pdf" hidden>
+  <input type="file" id="sd-file-open" accept=".json,application/json" hidden>
+</div>
+<div class="tool no-print sd-foot">
+  <h2>How it works</h2>
+  <ol class="sd-how">
+    <li><b>Tell the assistant</b> what you want (or pick a template). It prepares 3 options, and you pick one. You can add photos first: the assistant sees them, picks colors that suit them, and keeps the faces clear of text.</li>
+    <li><b>Click anything in the design</b> to change it: drag it, enlarge it from the corners, rotate it with the circle above it. Double-click text to type right on it.</li>
+    <li><b>Want a change?</b> Tell the assistant, for example "make the title bigger and the background darker," and click "Change the design on screen."</li>
+    <li><b>Photos:</b> "Remove background" cuts out a person or object and leaves it on a transparent background. "Crop and move" chooses which part shows, and "Frame shape" turns the photo into a circle, heart, arch, hexagon or star.</li>
+    <li><b>On a phone:</b> pinch with two fingers to zoom, drag a finger on an empty spot to move around, and the options panel opens from the bottom.</li>
+    <li><b>Save</b> as an image for WhatsApp and your WhatsApp status, or as a PDF for printing. You can open a PDF document, write on it, and save it again.</li>
+  </ol>
+  <p class="disclaimer">Your design and photos are stored only on your device, in this browser. When you use the assistant, what you wrote, the structure of the design and a small version (512 pixels) of the photos in the design are sent to it so it can see them. They are not stored by us, and if you don't use the assistant, nothing leaves your device. Background removal runs entirely on your device (the first time, a tool of about 57MB is downloaded, and after that it works instantly, even offline). The assistant is free and has a daily limit; if it is busy, you can keep designing by hand.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A design studio in Hebrew, free, like Canva: tell it in words what you want and it designs it. Posts, invitations, ads and captions on photos:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+<div id="sd-print" class="sd-print" aria-hidden="true"></div>
+
+<!--madrich-->
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Design posts, ads and invitations for free</h2>
+  <p>The studio is for anyone who needs a nice design and has no design experience: small business owners making a post or an ad, community volunteers and event organizers, teachers, and anyone who wants an invitation or a WhatsApp status. Everything is in Hebrew, right to left, with Hebrew fonts.</p>
+  <h3>How to design</h3>
+  <p>Describe what you want to the assistant, and choose what the design is for. The assistant prepares three options, and you choose one. You can also start from a ready-made template. Then change everything yourself: click anything to drag, enlarge or rotate it, and double-click text to type right on it. Want a change? Tell the assistant, for example "make the title bigger," and it changes the design on screen.</p>
+  <h3>Photos, background removal and saving</h3>
+  <p>"Remove background" cuts out a person or object and leaves it on a transparent background. You can crop a photo and place it in a frame shaped like a circle, heart, arch, hexagon or star. There are also layers, QR codes and icons. When you finish, save as an image for WhatsApp and your WhatsApp status, or as a PDF for printing. An existing PDF file can be opened, written on and saved again.</p>
+  <h3>Privacy and limits</h3>
+  <p>Your design and photos are stored only in your browser. Background removal runs entirely on your device, and the first time it downloads a tool of about 57MB. The assistant has a free daily limit, and when it is busy you can keep designing by hand. No sign-up and no payment.</p>
+  <h3>Photo editing in Hebrew, with no software to download</h3>
+  <p>The studio works in the browser, on a phone or a computer, and suits simple, fast photo editing: cropping to the size of a post, a story or a printout, adding Hebrew text that is written correctly right to left, frames, background colors, and one-click background removal. There is no sign-up, no watermark and no paid version. If you are used to Canva, the idea is the same: choose a template, replace the text and the photo, and save. The difference is Hebrew that doesn't flip around and an assistant that designs from what you describe.</p>
+  <h3>Ideas for what to design</h3>
+  <p>An invitation to a bar mitzvah or a sheva brachot, an ad for a Torah class, a post for a small business, a WhatsApp status, a sign for a shop, a certificate of appreciation for a class, or a birthday card. Describe what you want, for example an invitation to a brit on Tuesday evening, and the assistant offers three starting points that you can change.</p>
+  <h3>Tips for a design that looks good on a phone</h3>
+  <p>Most people will see your design on a phone, so use large text and few words. Dark text on a light background reads best. Before saving, zoom to 100% and check that every letter is clear. If you need people to join a group or visit a website, add a QR code from the QR and icons section.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Free photo editor with Hebrew text: sizes, fonts and what to expect</h2>
+<p>This studio was built for Hebrew first. The templates, the text boxes and the design assistant all work in Hebrew, right to left, and the screens here are translated for you. Hebrew is what the design assistant was built for, so write your requests to it in Hebrew. You can still type Latin letters into any text box, because the fonts include both Hebrew and Latin characters.</p>
+<h3>Ready-made sizes for every destination</h3>
+<p>In the "Size and destination" section you pick where the design is going, and the canvas is set to the right size: a WhatsApp status or a story (1080 by 1920 pixels), an Instagram post (1080 by 1350), a square post (1080 by 1080), a YouTube thumbnail (1280 by 720), a Facebook cover (1640 by 624), a slide (1920 by 1080), a portrait or landscape A4 page for printing, or a business card (1050 by 600). For status, story and Reels, the studio marks in pink the areas that the app covers with names and buttons, so you know where not to put text. You can also enter any custom size in pixels.</p>
+<h3>Fonts, colors and layers</h3>
+<p>There are twelve fonts to choose from, including clean sans-serif fonts, classic serif fonts, a hand-drawn style and a Rashi-script font. Each text box can have its own color, bold, shadow, outline, a background box with rounded corners, and spacing between lines and letters. Ready-made color sets change the whole design at once. Every item in the design is a layer that you can reorder, lock in place or hide.</p>
+<h3>Working with a PDF and saving your project</h3>
+<p>A PDF opens page by page, up to 30 pages, so you can write on it, add a signature or a caption, and save it again as a PDF. You can add pages, duplicate a page or delete one. The project is saved automatically in your browser, and "Save as a file" lets you keep a version or continue on another computer.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is the studio really free?</summary><p>Yes. No sign-up and no payment. The assistant that designs from words has a free daily limit, and manual design is always available.</p></details>
+  <details><summary>Can I remove the background from a photo?</summary><p>Yes. "Remove background" cuts out a person or object and leaves it on a transparent background. It runs on your device, and the photo isn't sent anywhere.</p></details>
+  <details><summary>What formats can I save the design in?</summary><p>As an image (PNG or JPG) or as a PDF, and you can also print or share it directly.</p></details>
+  <details><summary>Do you store my designs?</summary><p>No. They are stored only in your browser. When you use the assistant, a small version of the photos is sent to it so it can see them, and it isn't stored.</p></details>
+  <details><summary>Is this an alternative to Canva?</summary><p>For simple designs such as a post, invitation, ad or story, yes: free and fully in Hebrew. For big jobs with a team and hundreds of templates, Canva still offers more.</p></details>
+  <details><summary>Can I edit a photo from my phone's gallery?</summary><p>Yes. Choose a photo from the gallery, crop it, add text or remove the background, and save it back to your phone as an image.</p></details>
+  <details><summary>Can I add a QR code to the design?</summary><p>Yes. In the QR and icons section, enter a link and you get a QR code that you can move and enlarge inside the design.</p></details>
+</section>
+<!--/seo-txt-->
