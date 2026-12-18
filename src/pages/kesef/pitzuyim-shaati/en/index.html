@@ -1,0 +1,120 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "pitzuyim_shaati_en",
+ "title": "Severance Pay Hourly Worker Israel: Calculator by Hours",
+ "description": "Severance pay hourly worker Israel calculator, free: hourly rate, hours per month or a 12-month average, work dates and advance notice. Step-by-step math, no signup, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.pz-f{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.6rem 0}.pz-f label,.pz-1{display:block}.pz-f label{font-size:.9rem;color:var(--body)}.pz-f input,.pz-f select,.pz-1 select{width:100%;box-sizing:border-box;padding:.6rem .5rem;font:inherit;min-height:2.6rem}.pz-m12{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin:.6rem 0}.pz-m12 label{font-size:.8rem}.pz-m12 input{width:100%;box-sizing:border-box;padding:.5rem;font:inherit}.pz-big{font-size:clamp(2.2rem,10vw,3.4rem);color:var(--cream);font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}.pz-strong td{font-weight:700}.pz-steps{text-align:right;margin:.8rem 0}.pz-steps ol{padding-inline-start:1.3rem;line-height:1.8}.pz-hint{color:var(--muted);font-size:.9rem;margin:.6rem 0 0}.pz-chk{display:flex;gap:.5rem;align-items:center;margin:.7rem 0}.pz-chk input{width:auto;min-height:0}@media(max-width:26rem){.pz-f{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you calculate severance pay for an hourly worker?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You calculate an average monthly salary: hourly pay times the average number of hours per month. Multiply the result by the years of work, and a partial year is counted proportionally.\"}}, {\"@type\": \"Question\", \"name\": \"What pay do you use when the number of hours varies?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The average of the last 12 months. In the calculator, choose \\\"Variable pay\\\" and enter the pay for each month, and it calculates the average.\"}}, {\"@type\": \"Question\", \"name\": \"Is an hourly worker entitled to severance pay?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on the same terms as a monthly worker: a year of continuous work with the same employer. How the pay is calculated does not change eligibility.\"}}, {\"@type\": \"Question\", \"name\": \"Is overtime included in the calculation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Overtime that is paid regularly and on an ongoing basis is included in the average pay. An unusual one-time payment is usually not included.\"}}, {\"@type\": \"Question\", \"name\": \"How much advance notice is an hourly worker owed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Up to a year, one day per month; in the second year, 14 days plus one day for every two months; in the third year, 21 days plus one day for every two months; and from three years, 30 days.\"}}, {\"@type\": \"Question\", \"name\": \"What if my job scope varied?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Check that the job scope changed and enter the average scope and the scope in the last month. The calculator weights the pay across the whole period.\"}}, {\"@type\": \"Question\", \"name\": \"What is Section 14 and how does it affect me?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"If the employer deposits 8.33% into a pension plan in place of severance pay from day one, the deposits replace the severance pay. With a 6% deposit you get about 72% of the severance pay, and the employer covers the balance.\"}}, {\"@type\": \"Question\", \"name\": \"Is an employee who resigned entitled?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not with a regular resignation. With a resignation as fired, such as a material worsening of conditions or medical reasons, yes.\"}}, {\"@type\": \"Question\", \"name\": \"Is the result binding?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is a general estimate and is not legal advice. A personal contract and a collective agreement may give you more.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no signup and no ads. Everything is calculated in your browser.\"}},{\"@type\": \"Question\", \"name\": \"Does this calculator work outside Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It follows Israeli law and uses shekels (NIS). It is meant for employment with an employer in Israel, and the result is a general estimate and not legal advice.\"}},{\"@type\": \"Question\", \"name\": \"Does the calculator save my pay or my dates?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The calculation is done in your browser, and no number is sent to any server.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-pitzuyim-en.js\" defer></script>",
+ "og_title": "How much severance pay is an hourly worker owed?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "הכסף שלי",
+   "/kesef/"
+  ],
+  [
+   "Severance pay for an hourly worker",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Severance pay hourly worker Israel: calculator</h1>
+  <p class="sub">Enter your hourly rate, how many hours you work per month and your work dates, and get severance pay and advance notice with the full calculation. It also works with changing hours. Israeli law only.</p>
+</header>
+
+<div class="tool" id="pz-t">
+<div id="pz" data-type="hourly" data-key="kelim_pitzuyim_shaati">
+  <div class="pz-1"><label for="pz-reason">How did the job end?</label>
+    <select id="pz-reason"><option value="fired">I was fired</option><option value="resign_equiv">I resigned with fired-employee status (constructive dismissal)</option><option value="resign">I resigned (regular resignation)</option></select></div>
+  <div class="pz-f">
+    <label>Employment start date<input type="date" id="pz-start" dir="ltr"></label>
+    <label>Last working day (including the notice period, if given)<input type="date" id="pz-end" dir="ltr"></label>
+  </div>
+  <div class="pz-1"><label for="pz-type">How is the pay calculated?</label>
+    <select id="pz-type"><option value="monthly">Fixed monthly salary</option><option value="hourly" selected>By the hour (hourly pay)</option><option value="variable">Variable pay (12-month average)</option></select></div>
+  <div id="pz-w-monthly" class="pz-f" hidden><label>Last gross monthly salary (NIS)<input type="number" id="pz-salary" inputmode="decimal" min="0" step="1" dir="ltr" placeholder="10000"></label></div>
+  <div id="pz-w-hourly" class="pz-f">
+    <label>Gross hourly pay (NIS)<input type="number" id="pz-rate" inputmode="decimal" min="0" step="0.1" dir="ltr" placeholder="45"></label>
+    <label>Average hours per month<input type="number" id="pz-hours" inputmode="decimal" min="0" step="1" dir="ltr" placeholder="160"></label>
+  </div>
+  <div id="pz-w-var" hidden><p class="pz-hint">Gross pay (including regular commissions and bonuses) for each of the last 12 months. You can leave a month blank if you did not work.</p><div class="pz-m12" id="pz-months"></div></div>
+  <label class="pz-chk"><input type="checkbox" id="pz-scope"> My job scope changed during the employment</label>
+  <div id="pz-w-scope" class="pz-f" hidden>
+    <label>Average job scope over the whole period (%)<input type="number" id="pz-sa" inputmode="decimal" min="1" max="100" dir="ltr" placeholder="70"></label>
+    <label>Job scope in the last month (%)<input type="number" id="pz-sl" inputmode="decimal" min="1" max="100" dir="ltr" placeholder="100"></label>
+  </div>
+  <div class="pz-1"><label for="pz-s14">Pension deposits instead of severance pay (Section 14)</label>
+    <select id="pz-s14"><option value="none">No Section 14 agreement (the employer does not deposit toward severance)</option><option value="full">Full Section 14: 8.33% toward severance</option><option value="six">A 6% deposit toward severance</option></select></div>
+  <div id="pz-w-s14" class="pz-f" hidden><label>When the deposits began (blank = from the start date)<input type="date" id="pz-s14d" dir="ltr"></label></div>
+  <div class="pz-f"><label>Days of advance notice actually given<input type="number" id="pz-ng" inputmode="numeric" min="0" step="1" dir="ltr" placeholder="0"></label></div>
+  <div class="ns-res" id="pz-res" data-brand-result aria-live="polite"><p class="pz-hint">Enter the dates and salary to see the result.</p></div>
+  <div class="ns-row"><button class="btn btn-line btn-sm" type="button" id="pz-clear">Clear everything</button></div>
+</div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kesef/tlush/en/">🧾 Payslip check</a> · <a href="/kesef/bruto-neto/en/">💼 Gross to net</a> · <a href="/kesef/shaot-avoda/en/">⏱️ Work hours</a> · <a href="/kesef/">💰 All money tools (Hebrew)</a></nav>
+  <p class="disclaimer">This calculation is a general estimate and is not legal advice. A personal contract, a collective agreement or an extension order may change the result.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Israel severance pay calculator:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Severance pay for an hourly worker: what you should know</h2>
+  <h3>How to calculate severance pay for an hourly worker</h3>
+  <p>The formula is the same as for a monthly worker, but first you need a monthly salary. Multiply the hourly pay by the average number of hours per month. A worker earning 50 NIS per hour who works 160 hours a month gets a base of 8,000 NIS. Multiply the base by the years of work: five years gives 40,000 NIS.</p>
+  <h3>Changing hours: a 12-month average</h3>
+  <p>When the number of hours varies, do not use the last month alone. Choose "Variable pay" and enter the gross pay for each of the last 12 months. The calculator averages the months you filled in.</p>
+  <h3>What goes into the average pay</h3>
+  <p>Hourly pay, fixed overtime, commissions and regular bonuses are included when they are paid on a regular basis. An unusual one-time payment is usually not included. If you are not sure, check your pay slips for the last year.</p>
+  <h3>Eligibility for an hourly worker</h3>
+  <p>Someone who worked a year continuously with the same employer is entitled to severance pay if dismissed, and also if they resigned with fired-employee status. How the pay is calculated does not affect eligibility, only the amount and the advance notice rules.</p>
+  <h3>Advance notice for an hourly worker</h3>
+  <p>An hourly or daily paid employee has their own scale: up to a year, one day per month; in the second year, 14 days plus one day for every two months; in the third year, 21 days plus one day for every two months; and from three years, 30 days. The result appears in the calculator together with the severance pay.</p>
+  <h3>Section 14 and pension deposits</h3>
+  <p>If the employer deposits 8.33% of the salary into a pension fund in place of severance pay, the deposits replace the severance pay. With a 6% deposit you get about 72% of the severance pay, and the employer makes up the balance. The calculator lets you choose the type and the date the deposits began.</p>
+  <h3>Resignation as fired (constructive dismissal)</h3>
+  <p>A resignation following a material worsening of conditions, a medical problem, or caring for a child within nine months of birth can be treated as a dismissal, and then full severance pay is owed. The final decision is made by the Labor Court.</p>
+  <h3>Related tools</h3>
+  <p>After the calculation, it is worth checking the  <a href="/kesef/pitzuyim-pitorin/en/">general severance pay calculator</a>, the  <a href="/kesef/hodaa-mukdemet/">advance notice calculator (Hebrew)</a>, the  <a href="/kesef/tlush/en/">payslip check</a>, the  <a href="/kesef/bruto-neto/en/">gross to net calculator</a> , and the  <a href="/kesef/shaot-avoda/en/">work hours calculator</a>.</p>
+  <h3>Free, no signup and no ads</h3>
+  <p>The calculator is free, with no limit, no signup and no ads, and the calculation is done in your browser. It is part of a charitable project of free tools in Hebrew, and there is more on the  <a href="/kesef/">money tools (Hebrew)</a>. The result is a general estimate and is not legal advice.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="pz-en-steps">
+<h2 id="pz-en-steps">What the calculator shows, step by step</h2>
+<p>Besides the final figure, the calculator lists every step of the math so you can check it against your own documents or show it to your employer or an adviser. For an hourly worker the steps run in this order:</p>
+<ul>
+<li>Average monthly salary: hourly pay times the hours you work in an average month, or the average of the months you filled in if you chose variable pay.</li>
+<li>Job scope: if your scope changed, the salary is adjusted by the average scope over the whole period compared with the last month.</li>
+<li>Employment period: full years, months and days, including the last working day, converted to years of work.</li>
+<li>Full severance pay: the average monthly salary times the years of work.</li>
+<li>Section 14: how much of the severance pay was already deposited in your pension fund, and how much is left for the employer to pay.</li>
+<li>Tax: an estimate of the exempt and taxable parts.</li>
+<li>Advance notice: how many calendar days you are owed on the hourly or daily scale, and what is missing if the employer gave fewer days.</li>
+</ul>
+<h3>A worked example</h3>
+<p>Take a worker earning 50 NIS gross per hour, working 160 hours in an average month. The average monthly salary is 8,000 NIS. After five years of work, full severance pay is 40,000 NIS. If the employer deposited 6% toward severance from the first day, those deposits cover about 72% of that amount, and the employer pays the remaining 28% when the job ends, minus what has accumulated in the fund.</p>
+<h3>Israel only, and a general estimate</h3>
+<p>This calculator follows Israeli law, uses shekels (NIS) and assumes you worked for an employer in Israel. It does not apply to employment abroad or under another country's rules. A personal contract, a collective agreement or an extension order can change the result, so treat the figure as a general estimate and not as legal advice. Before you contact your employer, consider talking to a labor law attorney or a workers' organization.</p>
+<h3>Your numbers stay with you</h3>
+<p>The calculation runs in your browser. The pay, the dates and the result are not sent to any server, and nothing needs to be saved or registered.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you calculate severance pay for an hourly worker?</summary><p>You calculate an average monthly salary: hourly pay times the average number of hours per month. Multiply the result by the years of work, and a partial year is counted proportionally.</p></details>
+  <details><summary>What pay do you use when the number of hours varies?</summary><p>The average of the last 12 months. In the calculator, choose "Variable pay" and enter the pay for each month, and it calculates the average.</p></details>
+  <details><summary>Is an hourly worker entitled to severance pay?</summary><p>Yes, on the same terms as a monthly worker: a year of continuous work with the same employer. How the pay is calculated does not change eligibility.</p></details>
+  <details><summary>Is overtime included in the calculation?</summary><p>Overtime that is paid regularly and on an ongoing basis is included in the average pay. An unusual one-time payment is usually not included.</p></details>
+  <details><summary>How much advance notice is an hourly worker owed?</summary><p>Up to a year, one day per month; in the second year, 14 days plus one day for every two months; in the third year, 21 days plus one day for every two months; and from three years, 30 days.</p></details>
+  <details><summary>What if my job scope varied?</summary><p>Check that the job scope changed and enter the average scope and the scope in the last month. The calculator weights the pay across the whole period.</p></details>
+  <details><summary>What is Section 14 and how does it affect me?</summary><p>If the employer deposits 8.33% into a pension plan in place of severance pay from day one, the deposits replace the severance pay. With a 6% deposit you get about 72% of the severance pay, and the employer covers the balance.</p></details>
+  <details><summary>Is an employee who resigned entitled?</summary><p>Not with a regular resignation. With a resignation as fired, such as a material worsening of conditions or medical reasons, yes.</p></details>
+  <details><summary>Is the result binding?</summary><p>No. It is a general estimate and is not legal advice. A personal contract and a collective agreement may give you more.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no signup and no ads. Everything is calculated in your browser.</p></details>
+  <details><summary>Does this calculator work outside Israel?</summary><p>It follows Israeli law and uses shekels (NIS). It is meant for employment with an employer in Israel, and the result is a general estimate and not legal advice.</p></details>
+  <details><summary>Does the calculator save my pay or my dates?</summary><p>No. The calculation is done in your browser, and no number is sent to any server.</p></details>
+</section>
+<!--/seo-txt-->
