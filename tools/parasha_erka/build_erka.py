@@ -168,51 +168,81 @@ def render(d, zm=None):
         "dans": "".join("<li>%s</li>" % E(a) for a in dis["answers"]), "dsrc": E(dis["source"]), "answers": answers}).replace("LOGO_IMG_X", LOGO_IMG)
 
 
+# זוגות צבע טקסט/רקע שבשימוש בעיצוב (מתוך CSS) – כולם חייבים ניגודיות 4.5:1 לפחות (נגישות והדפסה אפורה)
+PALETTE_PAIRS = [("#0b1330", "#ffffff"), ("#0b1330", "#eef3ff"), ("#0b1330", "#fff4c2"), ("#001a5c", "#ffc400"), ("#001a5c", "#ffffff"),
+                 ("#001a5c", "#eef3ff"), ("#001a5c", "#fff4c2"), ("#ffffff", "#001a5c"), ("#ffffff", "#0847c4"), ("#ffd23f", "#001a5c"),
+                 ("#3d4b70", "#ffffff"), ("#3d4b70", "#eef3ff"), ("#0847c4", "#ffffff"), ("#0847c4", "#eef3ff"), ("#dbe6ff", "#0847c4"),
+                 ("#cfdcff", "#1a46c4"), ("#ffd23f", "#1a46c4"), ("#ffffff", "#1a46c4"), ("#001a5c", "#ffffff")]
+
+
+def _lum(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def contrast_problems():
+    out = []
+    for fg, bg in PALETTE_PAIRS:
+        a, b = sorted((_lum(fg), _lum(bg)), reverse=True)
+        r = (a + 0.05) / (b + 0.05)
+        if r < 4.5:
+            out.append("ניגודיות נמוכה %s על %s: %.1f" % (fg, bg, r))
+    return out
+
+
 CSS = """
+/* עיצוב 18.12.2026 – שפת העיצוב החדשה של hakelim.com: כחול עמוק (#001a5c), כחול הדגשה (#0847c4), רקע כחלחל (#e3edff) לכרטיסים,
+   זהב (#ffc400) רק לכפתורים/תגיות/מספרים. דף לבן (ההדפסה לשולחן שבת: בלי רקע עד קצה הדף), גבולות קשיחים בלי טשטוש (וקטורי). */
+:root{--navy:#001a5c;--blue:#0847c4;--sky:#e3edff;--sky2:#eef3ff;--line:#c3d2f5;--gold:#ffc400;--gold2:#ffd23f;--goldd:#b98900;--ink:#0b1330;--mut:#3d4b70;--cream:#fff4c2;--green:#0f7f3e}
 @page{size:A4;margin:10mm 11mm 14mm;
- @bottom-center{content:"מיזם הכלים של גילעד רחמים  ·  hakelim.com  ·  ערכת שולחן שבת, בחינם";font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:8.5pt;font-weight:700;color:#4b1d95}
- @bottom-left{content:"עמוד " counter(page) " מתוך " counter(pages);font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:8.5pt;color:#6a657d}}
+ @bottom-center{content:"מיזם הכלים של גילעד רחמים  ·  hakelim.com  ·  ערכת שולחן שבת, בחינם";font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:8.5pt;font-weight:700;color:#001a5c}
+ @bottom-left{content:"עמוד " counter(page) " מתוך " counter(pages);font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:8.5pt;color:#3d4b70}}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:11.6pt;line-height:1.4;color:#1d2230}
-header{position:relative;background:linear-gradient(135deg,#4b1d95,#c2185b 60%,#f4511e);color:#fff;border-radius:16px;text-align:center;padding:10px 12px 14px;overflow:hidden}
-header:before,header:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
-header:before{width:170px;height:170px;top:-70px;left:-50px}header:after{width:230px;height:230px;bottom:-130px;right:-70px}
-.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;color:#2a1250;border-radius:99px;padding:4px 6px 4px 14px;font-size:10.5pt;font-weight:700}
-.lgi{width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-inline-end:6px}.logo{background:#ffe600;color:#2a1250;border-radius:99px;padding:1px 12px;font-weight:900;font-size:11pt}.logo.dark{background:#4b1d95;color:#fff}
-.site{direction:ltr;font-weight:800;color:#4b1d95}
-.bsd{position:relative;margin:5px 0 0;font-size:9pt;text-align:right;opacity:.9}
-header h1{position:relative;font-size:35pt;margin:0;font-weight:900;line-height:1.1;letter-spacing:-.3pt}
-.sub{position:relative;margin:3px 0 0;font-size:19pt;font-weight:800;color:#ffe600}.date{position:relative;margin:1px 0 0;font-size:11.5pt}
+body{margin:0;font-family:'Assistant','Segoe UI',Arial,sans-serif;font-size:11.6pt;line-height:1.4;color:var(--ink)}
+header{position:relative;background:radial-gradient(circle at 85% 0,#1a46c4,#001a5c 62%);color:#fff;border-radius:22px;border-bottom:4px solid var(--gold);text-align:center;padding:8px 14px 10px;overflow:hidden}
+header:before,header:after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(255,196,0,.28)}
+header:before{width:150px;height:150px;top:-62px;left:-44px}header:after{width:210px;height:210px;bottom:-118px;right:-66px;border-color:rgba(255,255,255,.14)}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;color:var(--navy);border-radius:99px;padding:4px 6px 4px 14px;font-size:10.5pt;font-weight:800}
+.lgi{width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-inline-end:6px}
+.site{direction:ltr;font-weight:800;color:var(--blue)}
+.bsd{position:relative;margin:5px 0 0;font-size:9pt;text-align:right;color:#cfdcff}
+header h1{position:relative;display:inline-block;margin:2px 0 0;font-size:12.5pt;font-weight:900;line-height:1.2;color:var(--navy);background:var(--gold);border-radius:99px;padding:2px 16px;box-shadow:0 3px 0 var(--goldd)}
+.sub{position:relative;margin:7px 0 0;font-family:'Frank Ruhl Libre','David',serif;font-size:32pt;font-weight:900;line-height:1.05;color:#fff}.date{position:relative;margin:3px 0 0;font-size:11.5pt;font-weight:600;color:var(--gold2)}
 .in{position:relative;display:flex;justify-content:center;gap:7px;margin-top:9px;flex-wrap:wrap}
-.in span{background:rgba(42,18,80,.55);border:1.5px solid rgba(255,255,255,.55);border-radius:99px;padding:3px 13px;font-size:10.8pt;font-weight:600}.in b{color:#ffe600;font-weight:900}
-.ded{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;margin:9px 0 0;padding:8px 14px;border:2px solid #c9a227;border-radius:12px;background:#fffaf0;outline:1px solid #e9d9a0;outline-offset:-5px}
-.ded:not(.free){padding:5px 14px}.ded:not(.free) small{font-size:9pt}.ded.long{margin-top:6px}.ded.long small{display:none}.ded.long b{font-size:12.5pt!important}.ded b{display:block;font-family:'Frank Ruhl Libre','David',serif;font-size:17pt;font-weight:700;color:#2a1250;line-height:1.25}
-.ded small{display:block;font-size:9.8pt;color:#5d5675}.ded.free b{font-size:14.5pt}
+.in span{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.5);border-radius:99px;padding:3px 13px;font-size:10.8pt;font-weight:600}.in b{color:var(--gold2);font-weight:900}
+.zm{position:relative;margin:7px auto 0;font-size:9.8pt;background:#fff;color:var(--navy);border:2px solid var(--gold);border-radius:99px;padding:2px 13px;display:inline-block;font-weight:600}.zm b{color:var(--blue);font-weight:900}
+.ded{display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;margin:10px 0 0;padding:8px 14px;border:3px solid var(--gold);border-radius:16px;background:#fff;box-shadow:0 3px 0 var(--goldd)}
+.ded:not(.free){padding:5px 14px}.ded:not(.free) small{font-size:9pt}.ded.long{margin-top:8px}.ded.long small{display:none}.ded.long b{font-size:12.5pt!important}.ded b{display:block;font-family:'Frank Ruhl Libre','David',serif;font-size:17pt;font-weight:900;color:var(--navy);line-height:1.25}
+.ded small{display:block;font-size:9.8pt;color:var(--mut)}.ded.free b{font-size:14.5pt}
 .candle{flex:0 0 15px;width:15px;height:26px}
-.intro{background:#fff4cc;border-radius:10px;padding:8px 14px;margin:9px 0;font-weight:600}.intro b{color:#a3124f}
-.dt{break-inside:avoid;border:1.5px solid #d9cdf3;border-right:6px solid #4b1d95;border-radius:12px;padding:5px 12px;margin:0 0 6px}
-.dt h2{margin:0 0 5px;font-size:14.5pt;color:#4b1d95;display:flex;align-items:center;gap:9px;line-height:1.25;font-weight:800}
-.n{flex:0 0 28px;width:28px;height:28px;letter-spacing:-.5pt;border-radius:50%;background:linear-gradient(135deg,#c2185b,#f4511e);color:#fff;font-size:13pt;font-weight:800;display:flex;align-items:center;justify-content:center}
-.dt p{margin:0 0 5px}
-.verse{font-family:'Frank Ruhl Libre','David',serif;font-size:13.2pt;font-weight:500;background:#f4f0fd;border-radius:8px;padding:4px 10px}.verse small{font-family:'Assistant','Segoe UI',sans-serif;font-size:9pt;color:#5d5675}
-.les{background:#e6f6ec;border-right:5px solid #178a4c;border-radius:8px;padding:5px 10px;margin:3px 0 5px}.les b{color:#0f6a39}
-.ask{background:#fff0e3;border-right:5px solid #f4511e;border-radius:8px;padding:5px 10px}.ask b{color:#b3360a}
-.src{font-size:9.5pt;color:#4a4560;margin:2px 0 0!important}
-.sec{background:linear-gradient(135deg,#4b1d95,#c2185b);color:#fff;border-radius:10px;padding:7px 14px;font-size:18pt;margin:0 0 8px;font-weight:800}
-.quiz,.ans{break-before:page}.dis{break-inside:avoid;margin-top:10px}
-.note{margin:0 0 8px;font-weight:600}
-.lv{break-inside:avoid;border:1.5px solid #d9cdf3;border-radius:12px;padding:6px 14px;margin-bottom:9px}
-.lv h3{margin:0 0 3px;color:#c2185b;font-size:15pt}.lv h3 small{color:#5d5675;font-size:10.5pt}
-.lv ol{margin:0;padding-right:22px;font-size:12.6pt}.lv li{margin:5px 0}
-.dis p{margin:0 0 9px}.dis ol{padding-right:22px}.dis li{margin-bottom:10px;background:#f4f0fd;border-radius:8px;padding:6px 10px}
-.cols h4{margin:8px 0 2px;color:#c2185b;font-size:13.5pt}.cols ol{margin:0;padding-right:20px}.cols li{margin:1px 0}
-footer{margin-top:14px;border-top:3px solid #f4511e;padding-top:9px;text-align:center;font-size:11pt;break-inside:avoid}
+.intro{background:var(--cream);border-right:6px solid var(--gold);border-radius:12px;padding:5px 14px;margin:8px 0;font-weight:600}.intro b{color:var(--navy);font-weight:900}
+.dt{break-inside:avoid;background:var(--sky2);border:2px solid var(--line);border-right:7px solid var(--blue);border-radius:14px;padding:4px 11px 5px;margin:0 0 6px;box-shadow:0 2px 0 var(--line)}
+.dt h2{margin:0 0 3px;font-size:14pt;color:var(--navy);display:flex;align-items:center;gap:9px;line-height:1.25;font-weight:900}
+.n{flex:0 0 28px;width:28px;height:28px;letter-spacing:-.5pt;border-radius:50%;background:var(--navy);color:var(--gold);border:2px solid var(--gold);font-size:12.5pt;font-weight:900;display:flex;align-items:center;justify-content:center}
+.dt p{margin:0 0 3px}
+.verse{font-family:'Frank Ruhl Libre','David',serif;font-size:13.4pt;font-weight:700;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-right:5px solid var(--gold);border-radius:9px;padding:2px 10px}.verse small{font-family:'Assistant','Segoe UI',sans-serif;font-size:9pt;font-weight:600;color:var(--mut)}
+.les{background:var(--cream);border-right:5px solid var(--gold);border-radius:9px;padding:3px 10px;margin:3px 0 4px}.les b{color:var(--navy);font-weight:900}
+.ask{background:#fff;border:2px solid var(--navy);border-radius:9px;padding:2px 10px}.ask b{display:inline-block;background:var(--navy);color:var(--gold2);border-radius:99px;padding:0 9px;margin-inline-end:4px;font-weight:900}
+.src{font-size:9.5pt;color:var(--mut);margin:3px 0 0!important}
+.sec{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);border-radius:14px;padding:7px 16px;font-family:'Frank Ruhl Libre','David',serif;font-size:19pt;margin:0 0 9px;font-weight:900}
+.quiz,.ans{break-before:page}.dis{break-inside:avoid;margin-top:12px}
+.dis p{margin:0 0 9px}.dis ol{list-style:none;counter-reset:a;padding:0;margin:0}.dis li{counter-increment:a;position:relative;margin-bottom:9px;background:var(--sky2);border:2px solid var(--line);border-radius:10px;padding:6px 44px 6px 10px}
+.dis li:before{content:counter(a);position:absolute;right:9px;top:7px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;text-align:center;line-height:26px;box-shadow:0 2px 0 var(--goldd)}
+.note{margin:0 0 9px;font-weight:700;color:var(--mut)}
+.lv{break-inside:avoid;background:var(--sky2);border:2px solid var(--line);border-radius:14px;padding:7px 14px 8px;margin-bottom:10px;box-shadow:0 3px 0 var(--line)}
+.lv h3{display:inline-block;margin:0 0 4px;color:var(--navy);background:var(--gold);border-radius:99px;padding:1px 16px;font-size:14.5pt;font-weight:900;box-shadow:0 3px 0 var(--goldd)}.lv h3 small{color:var(--navy);font-size:10.5pt;font-weight:700}
+.lv:nth-of-type(2) h3{background:var(--blue);color:#fff;box-shadow:0 3px 0 #052e82}.lv:nth-of-type(2) h3 small{color:#dbe6ff}
+.lv:nth-of-type(3) h3{background:var(--navy);color:#fff;box-shadow:0 3px 0 #000a2e}.lv:nth-of-type(3) h3 small{color:var(--gold2)}
+.lv ol{margin:0;padding-right:22px;font-size:12.6pt}.lv li{margin:5px 0}.lv li::marker{color:var(--blue);font-weight:900}
+.cols h4{display:inline-block;margin:9px 0 3px;color:var(--navy);background:var(--gold);border-radius:99px;padding:0 14px;font-size:12.5pt;font-weight:900}.cols ol{margin:0;padding-right:20px}.cols li{margin:1px 0}.cols li::marker{color:var(--blue);font-weight:900}
+footer{margin-top:14px;border-top:4px solid var(--gold);padding-top:10px;text-align:center;font-size:11pt;break-inside:avoid}
 footer p{margin:5px 0}
-.share{display:flex;align-items:center;gap:14px;text-align:right;background:#fff4cc;border-radius:12px;padding:9px 14px}
-.qr{flex:0 0 88px;width:88px;height:88px;background:#fff;border-radius:8px;padding:4px}
-.give{background:#fffaf0;border:1.5px solid #c9a227;border-radius:10px;padding:6px 10px}
-.by{font-weight:700;color:#2a1250}a{color:#4b1d95;font-weight:700}.gniza{font-size:9pt;color:#777}
-.zm{position:relative;margin:4px auto 0;font-size:9.6pt;background:rgba(42,18,80,.45);border-radius:99px;padding:2px 12px;display:inline-block}.zm b{color:#ffe600}
+.share{display:flex;align-items:center;gap:14px;text-align:right;background:var(--sky2);border:2px solid var(--navy);border-radius:16px;padding:9px 14px;box-shadow:0 3px 0 var(--navy)}
+.qr{flex:0 0 88px;width:88px;height:88px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px}
+.share a{display:inline-block;margin-top:3px;background:var(--gold);color:var(--navy);border-radius:99px;padding:1px 14px;font-weight:900;text-decoration:none;box-shadow:0 3px 0 var(--goldd)}
+.give{background:#fff;border:2px solid var(--gold);border-radius:12px;padding:6px 10px}
+.by{font-weight:800;color:var(--navy)}a{color:var(--blue);font-weight:800}.gniza{font-size:9pt;color:var(--mut)}
 """
 
 
@@ -237,16 +267,22 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         page = Path(td) / "erka.html"
         page.write_text(render(d, zm), encoding="utf-8")
+        import erka_parity
+        bad = erka_parity.dom_audit(render(d, zm), d, CHROME, td) + contrast_problems()
+        if bad:
+            print("שער התוכן נכשל (ביקורת הדף לפני ה-PDF) – לא בונים:\n  ✗ " + "\n  ✗ ".join(bad))
+            return 1
         if "--html" in sys.argv:
             Path(sys.argv[sys.argv.index("--html") + 1]).write_text(render(d, zm), encoding="utf-8")
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--user-data-dir=" + str(Path(td) / "p"),
                         "--virtual-time-budget=4000", "--print-to-pdf=" + str(out), page.as_uri()], check=True, capture_output=True, timeout=120)
-    raw = out.read_bytes()
-    pages = len(re.findall(rb"/Type\s*/Page[^s]", raw))
-    print("PDF: %s · %d KB · %d עמודים" % (out, len(raw) // 1024, pages))
-    if pages > 6:
-        print("נכשל: יותר מ-6 עמודים. לקצר את גוף הדברים.")
+    problems, pages, want, have = erka_parity.check(d, out)
+    print("שער תוכן (PDF): %d עמודים · כיסוי מילים %d/%d" % (pages, have, want))
+    if problems:
+        print("שער התוכן נכשל – ה-PDF נמחק:\n  ✗ " + "\n  ✗ ".join(problems))
         out.unlink(); return 1
+    raw = out.read_bytes()
+    print("PDF: %s · %d KB · %d עמודים" % (out, len(raw) // 1024, pages))
     words = [len(" ".join(i["body"]).split()) for i in d["items"]]
     print("מילים לדבר תורה:", words)
     return 0
