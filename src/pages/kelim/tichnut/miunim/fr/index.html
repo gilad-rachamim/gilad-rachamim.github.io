@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_miunim_fr",
+ "title": "Tri à bulles animation : 5 tris expliqués pas à pas",
+ "description": "Tri à bulles animation : voyez les tris à bulles, insertion, sélection, fusion et rapide pas à pas, avec le nombre de comparaisons. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.mu-bars{display:flex;align-items:flex-end;gap:2px;height:240px;padding:.5rem;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.2);direction:ltr;margin-top:.8rem}.mu-bars i{flex:1;background:var(--gold-soft);border-radius:3px 3px 0 0;transition:height .05s}.mu-bars i.cm{background:#78b4f0}.mu-bars i.sw{background:#f0a39b}.mu-bars i.dn{background:#9fd39b}.mu-leg{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:.4rem;font-size:.85rem;color:var(--muted)}.mu-leg b{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:middle;margin-left:.25rem}.mu-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem}.mu-stats div{padding:.6rem;border:1px solid var(--line);border-radius:12px;text-align:center}.mu-stats b{display:block;font-size:1.4rem;color:var(--cream);direction:ltr}.mu-stats span{color:var(--muted);font-size:.85rem}.mu-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}.mu-info{margin-top:1rem;padding:.8rem .95rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.06);border-radius:8px}.mu-info h2{color:var(--cream);font-size:1.15rem;direction:ltr;text-align:right}.mu-info p{color:var(--parchment);line-height:1.7;margin-top:.25rem}.mu-info small{color:var(--gold)}input[type=range]{width:100%;accent-color:var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quel est le tri le plus rapide ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En moyenne, le tri fusion (Merge sort) et le tri rapide (Quick sort) sont en O(n log n). Sur un tableau presque trié, le tri par insertion est très rapide. L'outil vous le montre en chiffres.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on avancer d'un pas à la fois ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il y a le bouton « Un pas », et vous pouvez aussi changer la vitesse.\"}}, {\"@type\": \"Question\", \"name\": \"Combien d'éléments peut-on utiliser ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Entre 5 et 60 éléments.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre comparaison et échange ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une comparaison vérifie lequel est le plus grand. Un échange ou une écriture déplace un élément. Chacune est marquée d'une couleur différente et comptée séparément.\"}}, {\"@type\": \"Question\", \"name\": \"Comment fonctionne le tri à bulles ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On parcourt le tableau encore et encore, on compare chaque paire d'éléments voisins et on les échange s'ils ne sont pas dans le bon ordre. À chaque passage, le plus grand élément « remonte » à la fin. La complexité dans le pire cas est O(n²). Dans l'outil, choisissez Bubble sort et regardez-le faire.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le tri à bulles est-il considéré comme lent ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que, dans le pire cas, il compare presque toutes les paires d'éléments : n(n-1)/2 comparaisons. Pour 1 000 éléments, cela fait presque un demi-million de comparaisons, contre environ 10 000 pour le tri fusion.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce qu'un tri stable ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un tri qui conserve l'ordre d'origine des éléments égaux. Le tri à bulles, le tri par insertion et le tri fusion sont stables. Le tri par sélection et le tri rapide, dans leur implémentation habituelle, ne le sont pas.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/tichnut-miunim-fr.js\" defer></script>",
+ "og_title": "Voyez le tri en action : 5 algorithmes animés",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Tris animés",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tri à bulles animation et autres tris en mouvement</h1>
+  <p class="sub">Voyez comment chaque tri fonctionne vraiment : ce qu'il compare, ce qu'il échange et combien de travail cela représente. Essayez le même tableau avec différents tris.</p>
+</header>
+<div class="tool">
+  <div class="tn-row">
+    <div class="field"><label for="mu-alg">Le tri</label><select id="mu-alg"><option value="bubble">Bubble sort</option><option value="insertion">Insertion sort</option><option value="selection">Selection sort</option><option value="merge">Merge sort</option><option value="quick">Quick sort</option></select></div>
+    <div class="field"><label for="mu-start">Tableau de départ</label><select id="mu-start"><option value="random">Aléatoire</option><option value="nearly">Presque trié</option><option value="reversed">Inversé</option><option value="sorted">Déjà trié</option></select></div>
+  </div>
+  <div class="tn-row">
+    <div class="field"><label for="mu-n">Nombre d'éléments (5–60)</label><input id="mu-n" type="number" min="5" max="60" style="direction:ltr;text-align:left"></div>
+    <div class="field"><label for="mu-speed">Vitesse</label><input id="mu-speed" type="range" min="0" max="100"></div>
+  </div>
+  <div class="mu-bars" id="mu-bars" aria-hidden="true"></div>
+  <div class="mu-leg"><span><b style="background:#78b4f0"></b>On compare</span><span><b style="background:#f0a39b"></b>On échange / écrit</span><span><b style="background:#9fd39b"></b>À sa place définitive</span></div>
+  <div class="mu-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="mu-play">▶ Lancer</button>
+    <button class="btn btn-line btn-sm" type="button" id="mu-next">Un pas →</button>
+    <button class="btn btn-line btn-sm" type="button" id="mu-new">Nouveau tableau</button>
+  </div>
+  <div class="mu-stats">
+    <div><b id="mu-cmp">0</b><span>Comparaisons</span></div>
+    <div><b id="mu-sw">0</b><span>Échanges / écritures</span></div>
+    <div><b id="mu-step">0</b><span>Pas</span></div>
+  </div>
+  <div class="mu-info"><h2 id="mu-name"></h2><p id="mu-desc"></p><small>Complexité : <span id="mu-big" dir="ltr"></span></small></div>
+  <p class="note">Essayez : le tri par insertion sur « presque trié » contre « inversé » – même algorithme, écart énorme. Et le tableau de toutes les complexités dans le <a class="gold" href="/kelim/tichnut/sibuchiyut/fr/">calculateur Big-O</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Voyez les tris en action : Bubble, Insertion, Merge et Quick sort pas à pas. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un camarade de cours</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Algorithmes de tri en mouvement, pas à pas</h2>
+  <p>Choisissez un tri : tri à bulles (Bubble sort), tri par insertion (Insertion sort), tri par sélection (Selection sort), tri fusion (Merge sort) ou tri rapide (Quick sort). Choisissez un tableau aléatoire, inversé, presque trié ou déjà trié, et voyez à chaque pas ce qui est comparé et ce qui est échangé, avec un compteur de comparaisons et d'échanges.</p>
+  <h3>Comprendre la différence</h3>
+  <p>Essayez le tri par insertion sur un tableau presque trié, puis sur un tableau inversé. Même algorithme, et une énorme différence de travail. C'est ainsi que la complexité cesse d'être une formule et devient quelque chose que l'on voit.</p>
+  <p>Pour le cours de structures de données et d'algorithmique, et pour préparer un entretien. Gratuit. Le tableau complet se trouve dans le <a class="gold" href="/kelim/tichnut/sibuchiyut/fr/">calculateur Big-O</a>, et pour voir votre propre code s'exécuter : <a class="gold" href="/kelim/tichnut/tzaad/">exécution pas à pas (en hébreu)</a>.</p>
+  <h2>Tri à bulles (Bubble sort) : comment il fonctionne</h2>
+  <p>Le tri à bulles parcourt le tableau encore et encore. À chaque passage, il compare chaque paire d'éléments voisins et les échange s'ils ne sont pas dans le bon ordre. Après le premier passage, le plus grand élément se trouve à la fin ; après le deuxième, le suivant aussi, et ainsi de suite. C'est l'algorithme le plus facile à comprendre, et aussi un des plus lents : dans le pire cas, le nombre de comparaisons croît comme n au carré.</p>
+  <h3>Tri par insertion, tri par sélection, tri fusion et tri rapide</h3>
+  <p>Le tri par insertion construit la partie triée élément après élément, comme on range des cartes dans sa main. Le tri par sélection cherche à chaque fois le plus petit élément et le place à sa position. Le tri fusion divise le tableau en deux moitiés, trie chaque moitié, puis les fusionne. Le tri rapide choisit un élément pivot, puis place les éléments plus petits d'un côté et les plus grands de l'autre.</p>
+  <h3>Pourquoi voir plutôt que seulement lire</h3>
+  <p>Dans un livre, on voit du pseudo-code et une formule. Ici, on voit les éléments bouger et le compteur de comparaisons monter. On exécute deux tris sur le même tableau, et on comprend tout de suite pourquoi l'un est plus rapide que l'autre. Gratuit, en français, sans inscription et sans publicité.</p>
+<h3>Le tri à bulles en code</h3>
+  <p>Voici le tri à bulles en Python, avec une petite amélioration importante à connaître : si un passage complet n'a fait aucun échange, le tableau est déjà trié et on peut s'arrêter.</p>
+  <pre dir="ltr" style="text-align:left;overflow-x:auto;padding:.8rem;margin:0 0 .9rem;border:1px solid var(--line);border-radius:10px;font-size:.88rem;line-height:1.5;color:var(--parchment)"><code>def bubble_sort(a):
+    n = len(a)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - 1 - i):
+            if a[j] &gt; a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]
+                swapped = True
+        if not swapped:
+            break
+    return a</code></pre>
+  <p>La boucle interne va jusqu'à  <code>n - 1 - i</code>, car après chaque passage, un élément de plus est à sa place définitive à la fin du tableau. Grâce au drapeau  <code>swapped</code>, sur un tableau déjà trié un seul passage suffit, et la complexité dans le meilleur cas tombe à O(n).</p>
+  <h3>Combien de comparaisons, en vrai</h3>
+  <p>Dans le pire cas, le tri à bulles fait n(n-1)/2 comparaisons. Pour 10 éléments, cela fait 45 comparaisons ; pour 1 000 éléments, presque un demi-million. Le tri fusion sur 1 000 éléments n'en demande qu'environ 10 000. C'est la différence entre O(n²) et O(n log n), et quand on porte le tableau à 60 éléments dans l'outil, on la voit dans le compteur.</p>
+  <h3>Erreurs fréquentes quand on écrit un tri soi-même</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li>Une boucle interne qui va jusqu'à  <code>n</code>  au lieu de  <code>n - 1</code>, et alors  <code>a[j + 1]</code>  sort des limites du tableau.</li>
+    <li>Oublier de remettre à zéro le drapeau  <code>swapped</code>  au début de chaque passage : la boucle ne s'arrête alors jamais plus tôt.</li>
+    <li>Dans le tri rapide : choisir le premier élément comme pivot. Sur un tableau déjà trié, cela transforme le tri en O(n²). Choisir un pivot aléatoire ou central règle l'essentiel du problème.</li>
+    <li>Dans le tri fusion : utiliser <code>&lt;</code>  au lieu de  <code>&lt;=</code>  à l'étape de fusion, ce qui détruit la stabilité du tri.</li>
+  </ul>
+  <h3>Tri stable et tri non stable</h3>
+  <p>Un tri stable conserve l'ordre d'origine des éléments égaux. Si l'on trie une liste d'élèves par note, les élèves ayant la même note restent dans l'ordre où ils étaient. Le tri à bulles, le tri par insertion et le tri fusion sont stables. Le tri par sélection et le tri rapide, dans leur implémentation habituelle, ne le sont pas.</p>
+  <h3>Ce que les langages de programmation utilisent en pratique</h3>
+  <p>Aucun langage n'utilise le tri à bulles. En Python, la fonction  <code>sorted</code>  utilise Timsort, qui combine le tri fusion et le tri par insertion pour les petits blocs. De même,  <code>Array.prototype.sort</code>  dans le moteur V8 de JavaScript est passé à Timsort. En C++, la fonction  <code>std::sort</code>  utilise en général Introsort, qui démarre comme un tri rapide et bascule sur un tri par tas si la récursion devient trop profonde. On enseigne pourtant le tri à bulles, car c'est le moyen le plus simple de comprendre ce qu'est une comparaison, ce qu'est un échange et pourquoi la complexité compte. Pour préparer un entretien, il y a aussi le  <a class="gold" href="/kelim/tichnut/simulator/">simulateur d'entretien technique (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Quel est le tri le plus rapide ?</summary><p>En moyenne, le tri fusion (Merge sort) et le tri rapide (Quick sort) sont en O(n log n). Sur un tableau presque trié, le tri par insertion est très rapide. L'outil vous le montre en chiffres.</p></details>
+  <details><summary>Peut-on avancer d'un pas à la fois ?</summary><p>Oui. Il y a le bouton « Un pas », et vous pouvez aussi changer la vitesse.</p></details>
+  <details><summary>Combien d'éléments peut-on utiliser ?</summary><p>Entre 5 et 60 éléments.</p></details>
+  <details><summary>Quelle est la différence entre comparaison et échange ?</summary><p>Une comparaison vérifie lequel est le plus grand. Un échange ou une écriture déplace un élément. Chacune est marquée d'une couleur différente et comptée séparément.</p></details>
+  <details><summary>Comment fonctionne le tri à bulles ?</summary><p>On parcourt le tableau encore et encore, on compare chaque paire d'éléments voisins et on les échange s'ils ne sont pas dans le bon ordre. À chaque passage, le plus grand élément « remonte » à la fin. La complexité dans le pire cas est O(n²). Dans l'outil, choisissez Bubble sort et regardez-le faire.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Pourquoi le tri à bulles est-il considéré comme lent ?</summary><p>Parce que, dans le pire cas, il compare presque toutes les paires d'éléments : n(n-1)/2 comparaisons. Pour 1 000 éléments, cela fait presque un demi-million de comparaisons, contre environ 10 000 pour le tri fusion.</p></details>
+  <details><summary>Qu'est-ce qu'un tri stable ?</summary><p>Un tri qui conserve l'ordre d'origine des éléments égaux. Le tri à bulles, le tri par insertion et le tri fusion sont stables. Le tri par sélection et le tri rapide, dans leur implémentation habituelle, ne le sont pas.</p></details>
+</section>
+<!--/seo-txt-->

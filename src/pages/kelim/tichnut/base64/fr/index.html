@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_base64_fr",
+ "title": "Décoder base64 en ligne : encodeur, URL et JWT, avec l'hébreu",
+ "description": "Décoder base64 en ligne, encoder une URL, lire un JWT et sa date d'expiration. Gère l'hébreu, tout reste dans votre navigateur. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-code{width:100%;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.5;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--parchment);unicode-bidi:plaintext;text-align:start;white-space:pre-wrap;word-break:break-all}textarea.tn-code{min-height:7rem;resize:vertical}.tn-code.bad{color:#f0a39b;direction:rtl;text-align:right}.b6-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}.b6-tabs button{flex:1;min-width:6.5rem;padding:.55rem .5rem;border:1px solid var(--line);border-radius:12px;background:none;color:var(--body);font:inherit;cursor:pointer}.b6-tabs button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.b6-info{margin-top:.6rem;padding:.6rem .8rem;border:1px solid var(--gold-soft);border-radius:12px;color:var(--parchment);white-space:pre-line}.tn-lab{display:block;margin:.8rem 0 .3rem;color:var(--cream);font-weight:600}.tn-btns{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu'est-ce que Base64 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une façon d'écrire des données binaires avec seulement des lettres et des chiffres, pour qu'elles passent sans risque dans un e-mail ou une adresse. Ce n'est pas un chiffrement.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi l'hébreu sort-il déformé dans d'autres convertisseurs ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce qu'ils ne convertissent pas d'abord en UTF-8. Ici, la conversion est correcte, même pour les emojis.\"}}, {\"@type\": \"Question\", \"name\": \"Comment décoder un JWT ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Décoder un JWT » et collez le jeton. Vous voyez son contenu et sa date d'expiration.\"}}, {\"@type\": \"Question\", \"name\": \"Le jeton est-il envoyé à un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout s'exécute dans votre navigateur.\"}}, {\"@type\": \"Question\", \"name\": \"Base64 est-il un chiffrement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C'est un encodage, et tout le monde peut le décoder sans clé. N'y stockez ni mots de passe ni informations secrètes.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi y a-t-il des signes = à la fin de l'encodage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est du remplissage. Base64 travaille par groupes de trois octets. Quand il reste un octet à la fin, on ajoute deux signes =, et quand il en reste deux, on en ajoute un.\"}},{\"@type\": \"Question\", \"name\": \"Comment encoder du texte en Base64 en ligne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Encoder en Base64 » et collez votre texte : le résultat apparaît aussitôt dans le champ de résultat, et « Copier » le copie.\"}},{\"@type\": \"Question\", \"name\": \"Qu'est-ce que Base64URL et en quoi diffère-t-il du Base64 standard ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Base64URL remplace + par - et / par _, et supprime en général le = final, car + et / posent problème dans les adresses web. JWT utilise cette variante.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/tichnut-base64-fr.js\" defer></script>",
+ "og_title": "Base64, URL et JWT : un convertisseur qui gère l'hébreu",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Base64 et JWT",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Décoder base64 en ligne : encodeur, URL et JWT en hébreu</h1>
+  <p class="sub">Encodez et décodez en un clic, même avec de l'hébreu et des emojis. Et pour un JWT ? Vous voyez ce qu'il contient et jusqu'à quand il est valide.</p>
+</header>
+<div class="tool">
+  <div class="b6-tabs" id="b6-tabs" role="group" aria-label="Que faire">
+    <button type="button" data-m="b64e" aria-pressed="true">Encoder en Base64</button>
+    <button type="button" data-m="b64d" aria-pressed="false">Décoder le Base64</button>
+    <button type="button" data-m="urle" aria-pressed="false">Encoder en URL</button>
+    <button type="button" data-m="urld" aria-pressed="false">Décoder l'URL</button>
+    <button type="button" data-m="jwt" aria-pressed="false">Décoder un JWT</button>
+  </div>
+  <label class="tn-lab" for="b6-in">Le texte</label>
+  <textarea id="b6-in" class="tn-code" spellcheck="false" autocomplete="off"></textarea>
+  <label class="tn-lab">Le résultat <small class="note" id="b6-len"></small></label>
+  <div class="tn-code" id="b6-out" aria-live="polite"></div>
+  <div class="b6-info" id="b6-info" hidden></div>
+  <div class="tn-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="b6-copy">Copier</button>
+    <button class="btn btn-line btn-sm" type="button" id="b6-swap">⇅ Inverser le sens</button>
+    <button class="btn btn-line btn-sm" type="button" id="b6-clear">Effacer</button>
+  </div>
+  <p class="disclaimer">Tout s'exécute dans votre navigateur : rien n'est envoyé ni enregistré. Le décodage d'un JWT montre seulement ce qu'il contient et ne vérifie pas que la signature est authentique. Base64 est un encodage, pas un chiffrement : tout le monde peut le décoder.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Convertisseur Base64, URL et JWT qui gère l'hébreu. Fonctionne uniquement dans le navigateur, gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Encoder et décoder en Base64, avec de l'hébreu</h2>
+  <p>Beaucoup de convertisseurs Base64 cassent l'hébreu et renvoient des symboles étranges. Ici, l'encodage et le décodage fonctionnent correctement avec l'hébreu et les emojis, en Base64 comme en encodage URL.</p>
+  <h3>Décoder un JWT</h3>
+  <p>Collez un jeton JWT et voyez ce qu'il contient : l'en-tête, les données et la date jusqu'à laquelle il est valide. Attention : le décodage montre seulement ce qui est écrit et ne vérifie pas que la signature est authentique.</p>
+  <h3>Dans votre navigateur</h3>
+  <p>Rien n'est envoyé ni enregistré, pas même le jeton. Et n'oubliez pas : Base64 est un encodage, pas un chiffrement. Tout le monde peut le décoder. À lire aussi :  <a class="gold" href="/kelim/tichnut/json/fr/">le formateur JSON</a> et<a class="gold" href="/kelim/tichnut/regex/fr/">le testeur de regex</a>.</p>
+  <h3>Mode d'emploi</h3>
+  <p>Choisissez une action : encoder ou décoder en Base64, encoder ou décoder une URL, ou décoder un JWT. Collez votre texte et le résultat apparaît aussitôt dans le champ de résultat. « Copier » le copie, et « Inverser le sens » renvoie le résultat dans le champ d'entrée en passant de l'encodage au décodage, pour vérifier que le texte revient exactement tel qu'il était.</p>
+  <h3>Base64 et hébreu : ce qui se passe en coulisses</h3>
+  <p>Base64 travaille sur des octets, pas sur des lettres. En UTF-8, chaque lettre hébraïque occupe deux octets et un emoji en occupe quatre. Un convertisseur qui encode directement, sans convertir d'abord en UTF-8, casse l'hébreu. Ici, la conversion en UTF-8 est faite en premier : vous obtenez donc le même résultat qu'avec un langage de programmation, et un décodage qui restitue correctement l'hébreu.</p>
+  <h3>Quand utiliser l'encodage URL</h3>
+  <p>Dans une adresse web, il est interdit d'écrire des espaces, de l'hébreu ou des caractères comme &amp; et ? sans les encoder. L'encodage URL les transforme en séquences telles que ‎%D7%90, et le décodage restitue le texte lisible. C'est utile pour construire un lien avec des paramètres, ou quand on reçoit un long lien dont on ne comprend pas le contenu.</p>
+  <h3>Ce que montre le décodage d'un JWT</h3>
+  <p>Un jeton JWT comporte trois parties séparées par des points : un en-tête, des données et une signature. L'outil décode l'en-tête et les données, les affiche de façon ordonnée et indique jusqu'à quelle date le jeton est valide.</p>
+  <h3>Pourquoi c'est gratuit</h3>
+  <p>Les outils de Gilad Rachamim sont créés par désir de faire le bien (hessed) : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Si vous voulez aider, envoyez cette page à un ami à qui elle peut servir. Il vous manque un outil ? Vous pouvez  <a class="gold" href="/kelim/bakasha/en/">demander un nouvel outil (en anglais)</a>.</p>
+  <h3>Comment fonctionne Base64, avec un exemple</h3>
+  <p>Base64 prend chaque groupe de trois octets (24 bits) et le découpe en quatre groupes de 6 bits. Chaque groupe devient un caractère parmi 64 : majuscules, minuscules, chiffres, + et /. Ainsi, le mot  <code>Man</code> devient <code>TWFu</code>, et la sortie est toujours environ un tiers plus longue que l'original. Quand il ne reste à la fin qu'un ou deux octets, on ajoute des signes  <code>=</code> de remplissage. Exemple avec de l'hébreu :  <code>שלום</code> fait huit octets en UTF-8, et donne  <code>16nXnNeV150=</code>.</p>
+  <h3>Base64 standard et Base64URL</h3>
+  <p>Les caractères + et / posent problème dans les adresses web. Il existe donc une variante appelée Base64URL : on écrit - à la place de +, _ à la place de /, et on supprime en général le = final. JWT utilise cette variante. Si le décodage d'un jeton échoue dans un convertisseur standard, c'est presque toujours la raison.</p>
+  <h3>La même conversion en ligne de commande et en code</h3>
+  <p>Sous Linux et sous Mac :  <code>printf 'שלום' | base64</code> pour encoder, et <code>echo 16nXnNeV150= | base64 -d</code> pour décoder. Mieux vaut utiliser printf ou <code>echo -n</code>, car un simple echo ajoute un retour à la ligne qui est encodé et change le résultat. En Python :  <code>base64.b64encode('שלום'.encode())</code>. Dans le navigateur, la fonction  <code>btoa</code> seule échoue sur l'hébreu ; il faut d'abord convertir en octets avec  <code>TextEncoder</code>, et c'est exactement ce que fait cet outil.</p>
+  <h3>Erreurs fréquentes</h3>
+  <ul>
+  <li>Stocker un mot de passe ou une clé en Base64 en pensant qu'ils sont protégés. Ils ne le sont pas.</li>
+  <li>Copier un texte avec un espace ou un retour à la ligne à la fin, et obtenir un résultat différent de celui attendu.</li>
+  <li>Encoder une URL deux fois, et obtenir ‎%2520 au lieu d'un espace.</li>
+  <li>Faire confiance à un JWT simplement parce que vous avez réussi à le décoder. Le décodage ne vérifie pas la signature : seul le serveur le fait, avec la clé.</li>
+  </ul>
+  <h3>Où rencontre-t-on encore Base64 ?</h3>
+  <p>De petites images intégrées directement dans le code, dans une adresse qui commence par <code>data:image/png;base64,</code>. Des pièces jointes d'e-mail. L'en-tête d'authentification de base en HTTP, où le nom d'utilisateur et le mot de passe sont encodés en Base64 et ne doivent donc passer que par HTTPS. Mais aussi des clés et des certificats dans des fichiers PEM. Si vous travaillez avec des données structurées, vous trouverez aussi de l'aide dans le <a class="gold" href="/kelim/tichnut/bits/fr/">convertisseur de bases et de bits</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Qu'est-ce que Base64 ?</summary><p>Une façon d'écrire des données binaires avec seulement des lettres et des chiffres, pour qu'elles passent sans risque dans un e-mail ou une adresse. Ce n'est pas un chiffrement.</p></details>
+  <details><summary>Pourquoi l'hébreu sort-il déformé dans d'autres convertisseurs ?</summary><p>Parce qu'ils ne convertissent pas d'abord en UTF-8. Ici, la conversion est correcte, même pour les emojis.</p></details>
+  <details><summary>Comment décoder un JWT ?</summary><p>Choisissez « Décoder un JWT » et collez le jeton. Vous voyez son contenu et sa date d'expiration.</p></details>
+  <details><summary>Le jeton est-il envoyé à un serveur ?</summary><p>Non. Tout s'exécute dans votre navigateur.</p></details>
+  <details><summary>Base64 est-il un chiffrement ?</summary><p>Non. C'est un encodage, et tout le monde peut le décoder sans clé. N'y stockez ni mots de passe ni informations secrètes.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Pourquoi y a-t-il des signes = à la fin de l'encodage ?</summary><p>C'est du remplissage. Base64 travaille par groupes de trois octets. Quand il reste un octet à la fin, on ajoute deux signes =, et quand il en reste deux, on en ajoute un.</p></details>
+  <details><summary>Comment encoder du texte en Base64 en ligne ?</summary><p>Choisissez « Encoder en Base64 » et collez votre texte : le résultat apparaît aussitôt dans le champ de résultat, et « Copier » le copie.</p></details>
+  <details><summary>Qu'est-ce que Base64URL et en quoi diffère-t-il du Base64 standard ?</summary><p>Base64URL remplace + par - et / par _, et supprime en général le = final, car + et / posent problème dans les adresses web. JWT utilise cette variante.</p></details>
+</section>
+<!--/seo-txt-->
