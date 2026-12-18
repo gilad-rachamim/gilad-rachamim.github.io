@@ -1,0 +1,116 @@
+<!--meta {
+ "site": "esek",
+ "nav": "qr",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "esek_qr_en",
+ "title": "Free QR code generator: links, WhatsApp and Wi-Fi",
+ "description": "Free QR code generator, no sign-up: make a designed code for a link, WhatsApp, phone, text or Wi-Fi. Share it or print a counter sign. Nothing is saved.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is the QR code generator free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It is free and needs no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"Can I make a QR code for Wi-Fi?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Write the network name and the password, and whoever scans connects without typing. The password is not saved on the site.\"}}, {\"@type\": \"Question\", \"name\": \"Can I make a QR code that opens a WhatsApp chat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Write the phone number, and you can add a message that appears ready for the person who scans.\"}}, {\"@type\": \"Question\", \"name\": \"How do I print the code?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose the size \\\"Print\\\" and tap \\\"Print\\\". You can also save it as a picture or share it.\"}}, {\"@type\": \"Question\", \"name\": \"Is it the same as making a barcode?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A QR code is the square that many people call a barcode: you scan it with your phone camera, and it opens a link, a chat or a network. The tool does not make a striped barcode, like the ones on products in a store.\"}}, {\"@type\": \"Question\", \"name\": \"Does a QR code have an expiry date?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The code here is permanent: the information is written inside the code itself, so it does not expire and there is no limit on scans. If the link it points to is deleted, the code will no longer lead anywhere.\"}}, {\"@type\": \"Question\", \"name\": \"Can I put a logo in the middle of the QR code?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose a picture in the field \\\"Logo in the middle of the code\\\". The code is then made with a high error correction level, so it can still be scanned with the logo. Do a test scan before you print.\"}}, {\"@type\": \"Question\", \"name\": \"How do I make a QR code for PayBox or Bit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Copy the payment link from the app, choose \\\"Link\\\" here and paste it. The code will open the payment page on the phone of the person who scans.\"}}, {\"@type\": \"Question\", \"name\": \"Will the code stop working after a while?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. This is a static code: the link is written inside the code itself, with no server in between, so it works forever with no limit on scans.\"}},{\"@type\": \"Question\", \"name\": \"Does the QR code generator work outside Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, you can use it from anywhere and the code works on any phone. It is built for Israeli businesses, so a phone number that starts with 0 is read as an Israeli number. For a number in another country, type it with a plus sign and the country code.\"}},{\"@type\": \"Question\", \"name\": \"Is my Wi-Fi password saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The code is made on your own phone or computer, and nothing is saved on the site, not even the Wi-Fi password.\"}},{\"@type\": \"Question\", \"name\": \"How long can the text or link be?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A link can be up to 1,200 characters and a text code up to 600. A longer text makes a denser code that is harder to scan, and if it is too long for one code, the tool asks you to shorten it.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-en.js\" defer></script><script src=\"/assets/esek-qr-en.js\" defer></script>",
+ "og_title": "Designed QR code with a title – for links, WhatsApp and Wi-Fi",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Designed QR code",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Free QR code generator: make a designed code to scan</h1>
+  <p class="sub">A code with a title and a design, for your business link, phone, WhatsApp or Wi-Fi. A picture to share and a sheet to print for the counter.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="qr-form" novalidate>
+    <input type="hidden" name="type" id="qr-type" value="link">
+    <div class="es-tabs" role="group" aria-label="Code type">
+      <button type="button" data-qt="link" aria-pressed="true">🔗 Link</button>
+      <button type="button" data-qt="wa" aria-pressed="false">💬 WhatsApp</button>
+      <button type="button" data-qt="tel" aria-pressed="false">📞 Phone</button>
+      <button type="button" data-qt="wifi" aria-pressed="false">📶 Wi-Fi</button>
+      <button type="button" data-qt="text" aria-pressed="false">📝 Text</button>
+    </div>
+    <div data-qf="link" class="field"><label for="qr-url">Link</label><input id="qr-url" name="url" type="url" inputmode="url" maxlength="1200" placeholder="https://..." dir="ltr" style="text-align:right"><p class="es-hint">A Facebook page, Instagram, Google Business, reviews, or <a class="gold" href="/esek/tafrit/">your digital menu (Hebrew)</a>.</p></div>
+    <div data-qf="wa tel" class="field" hidden><label for="qr-phone">Phone number</label><input id="qr-phone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="050-0000000" dir="ltr" style="text-align:right"></div>
+    <div data-qf="wa" class="field" hidden><label for="qr-msg">Message that appears ready to send <span class="opt">(optional)</span></label><input id="qr-msg" name="msg" type="text" maxlength="120" placeholder="Hello, I would like to order"></div>
+    <div data-qf="wifi" class="field" hidden><label for="qr-ssid">Network name</label><input id="qr-ssid" name="ssid" type="text" maxlength="40" placeholder="Pizza-Moshe" dir="ltr" style="text-align:right"></div>
+    <div data-qf="wifi" class="es-row" hidden>
+      <div class="field"><label for="qr-pass">Password</label><input id="qr-pass" name="pass" type="text" maxlength="63" autocomplete="off" dir="ltr" style="text-align:right"></div>
+      <div class="field"><label for="qr-sec">Security</label><select id="qr-sec" name="sec"><option value="WPA">WPA / WPA2 (most networks)</option><option value="WEP">WEP (old)</option><option value="nopass">No password</option></select></div>
+    </div>
+    <div data-qf="wifi" hidden><label class="check"><input type="checkbox" id="qr-showpass"> <span>Also write the password in words under the code</span></label></div>
+    <div data-qf="text" class="field" hidden><label for="qr-text">Text</label><textarea id="qr-text" name="text" maxlength="600" placeholder="Any text that appears for the person who scans"></textarea></div>
+    <div class="field"><label for="qr-logo">Logo in the middle of the code <span class="opt">(optional – a picture or your business logo)</span></label><input id="qr-logo" type="file" accept="image/*"><button class="btn btn-line btn-sm" type="button" id="qr-logo-rm" hidden style="margin-top:.4rem">Remove the logo</button></div>
+    <div class="field"><label for="qr-title">Title above the code</label><input id="qr-title" name="title" type="text" maxlength="40" placeholder="Our menu"></div>
+    <div class="field"><label for="qr-sub">Line under the code <span class="opt">(optional)</span></label><input id="qr-sub" name="sub" type="text" maxlength="70" placeholder="Scan with your phone camera"></div>
+    <div class="es-row">
+      <div class="field"><label for="qr-theme">Design</label><select id="qr-theme" name="theme"><option value="white">Plain white</option><option value="black">Black and gold</option><option value="tomato">Red</option><option value="fresh">Green</option><option value="coffee">Coffee brown</option><option value="sunny">Yellow</option><option value="sky">Light blue</option></select></div>
+      <div class="field"><label for="qr-size">Size</label><select id="qr-size" name="size"><option value="a5">Print (standing sign)</option><option value="square">Square (to share)</option><option value="story">Tall (for a status)</option></select></div>
+    </div>
+    <input type="hidden" name="foot" value="">
+  </form>
+  <canvas id="qr-canvas" class="es-canvas" width="1240" height="1754" role="img" aria-label="Preview of the QR code"></canvas>
+  <p class="es-hint" id="qr-err" hidden style="color:var(--accent)"></p>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="qr-print">🖨️ Print</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-share"><svg class="ic"><use href="#wa"/></svg> Share the picture</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-dl">Save the picture</button>
+  </div>
+  <p class="ios-tip" id="qr-tip" hidden>The picture was saved to your phone's gallery.</p>
+  <p class="disclaimer">Before you print a lot of copies: scan once from the screen with another phone and check that it opens correctly. The code is made on your phone and nothing is saved on our side (not even the Wi-Fi password).</p>
+  <p class="disclaimer">Part of<a class="gold" href="/esek/">Small Business Tools (Hebrew)</a>. Want another type of code? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+</div>
+
+<p class="sub" style="text-align:center">Received a QR code and want to know what is inside? <a href="/kelim/machshev/sorek-qr/">QR code and barcode scanner (Hebrew)</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to make a free QR code</h2>
+  <p>A QR code is a square that you scan with your phone camera, and it opens a link, a chat or a Wi-Fi network. This generator suits small business owners who want a sign for the counter, event organizers, synagogue managers and teachers, and anyone who wants people to reach the right place without typing.</p>
+  <h3>Five types of code</h3>
+  <p>Link: to a Facebook page, Instagram, Google reviews or a menu. WhatsApp: the person who scans goes straight into a chat with you, and you can prepare a ready message. Phone: a scan that dials you. Wi-Fi: customers connect to the network without typing the password. Text: any text you like.</p>
+  <h3>How to design and print</h3>
+  <p>Write a title above the code, and a line under it if you like. Pick a design: plain white, black and gold, red, green, coffee brown, yellow or light blue. Pick a size: a sheet to print and stand on the counter, a square to share, or a tall picture for a status. Then print, share or save the picture.</p>
+  <h3>A tip before you print</h3>
+  <p>Before you print many copies, scan once from the screen with another phone and check that the code opens correctly. The code is made on your phone, and nothing is saved on the site, not even the Wi-Fi password. Do you have a restaurant or a stall? The "digital menu" tool builds a menu behind a link, with a code for the table. Everything is free and needs no sign-up.</p>
+  <h2>QR code generator: a permanent code with no expiry date</h2>
+  <p>The code made here is a permanent code: the link, the number or the text is written inside the code itself, with no server in between. So it has no expiry date and no limit on the number of scans, and it keeps working as long as the link itself exists. On the other hand, you cannot change the link after printing, and scans are not counted. Need a different link? Make a new code, for free.</p>
+  <h2>Barcode maker for business: where to put the code</h2>
+  <p>Business owners put the code on the counter, in the shop window, on a business card or on a flyer. At an event, a code can lead to the location or to the photo album, and in a synagogue to the schedule. It helps to write above the code what people get when they scan, for example "Scan for the menu", because people scan when it is clear why.</p>
+<h2>QR code with a logo in the middle</h2>
+  <p>You can add your business logo, or any picture, in the middle of the code: choose a file in the field "Logo in the middle of the code" and it appears inside a small white square. When there is a logo, the code is made at the highest error correction level (H), which lets a phone read the code even when about 30% of it is covered. The logo here covers only about 7%, so there is a big safety margin. Still, after you add a logo, scan once with a phone before you print hundreds of copies.</p>
+  <h3>QR code for PayBox and Bit</h3>
+  <p>Want customers to pay by scanning? In PayBox and Bit you can create a payment link or a group link. Copy the link from the app, choose "Link" here, and paste it. The code that is made opens the payment page right on the customer's phone. You can write "Pay here with PayBox" above the code and stick it next to the register.</p>
+  <h3>A QR code that does not expire</h3>
+  <p>Many sites offer a free "dynamic" code, and after a few weeks the code stops working until you pay for a subscription. Here the code is "static": the link itself is written inside the code, with no server in between, so it works forever with no limit on scans. The only downside: if the link changes, you need to make a new code.</p>
+  <p>After customers reach your site, it is worth running an <a class="gold" href="/esek/seo/">SEO check for your website (Hebrew)</a> for free.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Free QR code generator: what to know before you use it</h2>
+<p>This generator was built for small businesses in Israel, and it works from any phone or computer. The page, the buttons and the sample titles are in English here, and you can type your own title and line in any language, so the sign you print says what you want it to say. Nothing you type is sent to a server: the code is drawn on your own device.</p>
+<h3>Phone numbers for WhatsApp and calls</h3>
+<p>A number that starts with 0 is treated as an Israeli number, and the tool converts it to the international form (+972) for you. For a number in any other country, type it with a plus sign and the country code. If the number is too short, no code is made.</p>
+<h3>Wi-Fi codes</h3>
+<p>For Wi-Fi you choose the security type: WPA / WPA2 for most networks, WEP for very old ones, or no password for an open network. You can also print the password in words under the code, for guests whose phones cannot scan. The password stays on your device and is not saved on the site.</p>
+<h3>Size limits and a clear scan</h3>
+<p>The title can be up to 40 characters, the line under the code up to 70, the WhatsApp message up to 120, and a text code up to 600. A link can be up to 1,200 characters. A long text makes a dense code that is harder to scan, and if the text is too long for one code, the tool tells you to shorten it. Short links scan fastest.</p>
+<h3>What this tool does not do</h3>
+<p>It does not make a striped product barcode, it does not count scans, and it cannot change a link after you print the code. If you need a new link, make a new code. For a sign that will be printed in large numbers, scan a test copy first, with the logo and the colors you chose.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is the QR code generator free?</summary><p>Yes. It is free and needs no sign-up.</p></details>
+  <details><summary>Can I make a QR code for Wi-Fi?</summary><p>Yes. Write the network name and the password, and whoever scans connects without typing. The password is not saved on the site.</p></details>
+  <details><summary>Can I make a QR code that opens a WhatsApp chat?</summary><p>Yes. Write the phone number, and you can add a message that appears ready for the person who scans.</p></details>
+  <details><summary>How do I print the code?</summary><p>Choose the size "Print" and tap "Print". You can also save it as a picture or share it.</p></details>
+  <details><summary>Is it the same as making a barcode?</summary><p>A QR code is the square that many people call a barcode: you scan it with your phone camera, and it opens a link, a chat or a network. The tool does not make a striped barcode, like the ones on products in a store.</p></details>
+  <details><summary>Does a QR code have an expiry date?</summary><p>No. The code here is permanent: the information is written inside the code itself, so it does not expire and there is no limit on scans. If the link it points to is deleted, the code will no longer lead anywhere.</p></details>
+  <details><summary>Can I put a logo in the middle of the QR code?</summary><p>Yes. Choose a picture in the field "Logo in the middle of the code". The code is then made with a high error correction level, so it can still be scanned with the logo. Do a test scan before you print.</p></details>
+  <details><summary>How do I make a QR code for PayBox or Bit?</summary><p>Copy the payment link from the app, choose "Link" here and paste it. The code will open the payment page on the phone of the person who scans.</p></details>
+  <details><summary>Will the code stop working after a while?</summary><p>No. This is a static code: the link is written inside the code itself, with no server in between, so it works forever with no limit on scans.</p></details>
+  <details><summary>Does the QR code generator work outside Israel?</summary><p>Yes, you can use it from anywhere and the code works on any phone. It is built for Israeli businesses, so a phone number that starts with 0 is read as an Israeli number. For a number in another country, type it with a plus sign and the country code.</p></details>
+  <details><summary>Is my Wi-Fi password saved?</summary><p>No. The code is made on your own phone or computer, and nothing is saved on the site, not even the Wi-Fi password.</p></details>
+  <details><summary>How long can the text or link be?</summary><p>A link can be up to 1,200 characters and a text code up to 600. A longer text makes a denser code that is harder to scan, and if it is too long for one code, the tool asks you to shorten it.</p></details>
+</section>
+<!--/seo-txt-->
