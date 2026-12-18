@@ -226,7 +226,7 @@ function REVIEW_URL() { return PropertiesService.getScriptProperties().getProper
 
 function wrapHtml(inner, unsubUrl) {
   return '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
-    '<div style="margin-top:18px"><a href="https://hakelim.com/mohel/kartis/gilad-rachamim-mohel.vcf" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
+    '<div style="margin-top:18px;padding:12px 14px;background:#f3faf6;border:1px solid #cfe9da;border-radius:10px"><div style="font-size:14px;margin-bottom:8px">כדי שהמיילים ממני יגיעו לתיבה הראשית ולא לספאם: ⭐ סמנו את המייל הזה בכוכב, או שמרו אותי באנשי קשר בלחיצה אחת.</div><a href="https://hakelim.com/mohel/kartis/gilad-rachamim-mohel.vcf" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר והמייל שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">' + SIG + '</div>' +
     (unsubUrl ? '<div style="margin-top:10px;font-size:12px;color:#999">קיבלתם את המייל כי ביקשתם את המדריך באתר וסימנתם שתרצו טיפים. לא רוצים יותר? <a href="' + unsubUrl + '" style="color:#999">להסרה בלחיצה אחת</a> – ואני עדיין כאן לכל שאלה.</div>' : '') +
     '</div>';
