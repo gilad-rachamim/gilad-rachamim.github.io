@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_sql_fr",
+ "title": "Exercices SQL en ligne gratuits : 12 exercices du SELECT au JOIN",
+ "description": "Exercices SQL en ligne gratuits, sans installation : une vraie base SQLite dans votre navigateur, avec étudiants, cours et notes. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.sq-status{color:var(--muted);font-size:.88rem;margin-bottom:.6rem}.sq-schema{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.45rem;direction:ltr;margin-bottom:.9rem}.sq-schema div{padding:.5rem .6rem;border:1px solid var(--line);border-radius:10px;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;color:var(--body);line-height:1.5}.sq-schema b{color:var(--gold);display:block}.sq-ex{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 .8rem}.sq-ex button{padding:.3rem .65rem;border:1px solid var(--line);border-radius:99px;background:none;color:var(--body);font:inherit;font-size:.85rem;cursor:pointer}.sq-ex button[aria-current]{border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.sq-ex button.ok{color:#9fd39b}.sq-task{padding:.7rem .85rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.07);border-radius:8px;color:var(--parchment);line-height:1.6}.sq-task b{color:var(--cream)}.sq-in{width:100%;min-height:7.5rem;margin-top:.7rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.5;padding:.75rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.3);color:#e9f5e1;resize:vertical;unicode-bidi:plaintext}.sq-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.sq-hint,.sq-sol{padding:.55rem .75rem;border-radius:10px;background:rgba(255,255,255,.03);color:var(--parchment);margin-top:.4rem}.sq-sol{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;white-space:pre-wrap;unicode-bidi:plaintext}.sq-ok{color:#9fd39b;font-weight:600;margin:.5rem 0}.sq-no{color:#f0a39b;margin:.5rem 0}.sq-tw{overflow-x:auto;margin-top:.4rem;max-height:24rem;overflow-y:auto}.sq-t{border-collapse:collapse;width:100%;font-size:.9rem}.sq-t th,.sq-t td{padding:.35rem .55rem;border-bottom:1px solid var(--line);color:var(--parchment);text-align:start;white-space:nowrap}.sq-t th{color:var(--gold);position:sticky;top:0;background:var(--bg,#0f1d1c)}.sq-t i{color:var(--muted)}.sq-prog{color:var(--muted);font-size:.88rem}.tn-shut{margin:1.2rem 0 .6rem;padding:.75rem .9rem;border-inline-start:3px solid var(--gold-soft);border-radius:10px;background:rgba(216,179,95,.05);color:var(--parchment);font-size:.92rem;line-height:1.65}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Faut-il installer quelque chose pour s’exercer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La base de données tourne dans le navigateur, sans installation et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Quels sujets les exercices couvrent-ils ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"SELECT, WHERE, GROUP BY, HAVING, JOIN, sous-requêtes et questions de type entretien d’embauche. 12 exercices progressifs.\"}}, {\"@type\": \"Question\", \"name\": \"Comment la réponse est-elle vérifiée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"D’après le résultat de la requête, et non d’après la façon dont vous l’avez écrite. Toute requête qui renvoie le bon résultat est acceptée.\"}}, {\"@type\": \"Question\", \"name\": \"Ce qu’on apprend ici convient-il aussi à MySQL ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La plupart de ce qui est écrit ici fonctionne aussi avec MySQL et PostgreSQL.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre WHERE et HAVING ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"WHERE filtre les lignes avant le regroupement, et HAVING filtre les groupes après GROUP BY, par exemple selon COUNT ou AVG.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre INNER JOIN et LEFT JOIN ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"INNER JOIN ne renvoie que les lignes qui ont une correspondance dans les deux tables. LEFT JOIN renvoie toutes les lignes de la table de gauche, même sans correspondance.\"}},{\"@type\": \"Question\", \"name\": \"Quelles tables la base d’exercices contient-elle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Trois tables : students (id, name, city, year), courses (id, title, credits, dept) et grades (student_id, course_id, grade), soit 10 étudiants, 6 cours et 24 notes.\"}},{\"@type\": \"Question\", \"name\": \"Dois-je écrire exactement la même requête que la solution ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L’outil compare le résultat : le nombre de colonnes et les valeurs des lignes. Les noms de colonnes ne comptent pas, et l’ordre des lignes n’est vérifié que pour les exercices Tri, Le meilleur et Question d’entretien.\"}},{\"@type\": \"Question\", \"name\": \"Ma progression est-elle enregistrée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, dans le navigateur de votre appareil, sans compte ni inscription. Si vous changez d’appareil ou de navigateur, vous repartez de zéro.\"}},{\"@type\": \"Question\", \"name\": \"Que se passe-t-il si j’écris un INSERT, un UPDATE ou un CREATE ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Rien de grave : la base tourne dans votre navigateur, et le bouton « Réinitialiser la base » restaure les données d’origine. Quand vous utilisez « Vérifier » avec une requête de ce type, la base est aussi remise à l’état initial.\"}},{\"@type\": \"Question\", \"name\": \"Que veut dire l’erreur « colonne ambiguë » ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La colonne existe dans plusieurs tables. Faites-la précéder du nom de la table ou d’un alias, par exemple g.grade.\"}},{\"@type\": \"Question\", \"name\": \"Quel raccourci clavier permet de vérifier ma requête ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ctrl+Entrée (ou Cmd+Entrée sur Mac) lance la vérification, comme le bouton « Vérifier ».\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/vendor/sqljs/sql-wasm-1.10.3.js\" defer></script><script src=\"/assets/tichnut-sql-fr.js\" defer></script>",
+ "og_title": "Exercices SQL dans le navigateur, avec correction automatique",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Exercices SQL",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Exercices SQL en ligne gratuits : du SELECT au JOIN</h1>
+  <p class="sub">Une vraie base de données tourne dans votre navigateur. Écrivez une requête, voyez le résultat et vérifiez-vous avec 12 exercices, du SELECT aux questions d’entretien.</p>
+</header>
+<div class="tool">
+  <p class="sq-status" id="sq-status"></p>
+  <div class="sq-schema" aria-label="Les tables">
+    <div><b>students</b>id, name, city, year</div>
+    <div><b>courses</b>id, title, credits, dept</div>
+    <div><b>grades</b>student_id, course_id, grade</div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="color:var(--cream)">Les exercices</b><span class="sq-prog" id="sq-prog"></span></div>
+  <div class="sq-ex" id="sq-ex"></div>
+  <p class="sq-task" id="sq-task"></p>
+  <textarea id="sq-in" class="sq-in" spellcheck="false" autocomplete="off" aria-label="La requête" placeholder="SELECT ..."></textarea>
+  <div class="sq-btns">
+    <button class="btn btn-gold btn-sm" type="button" id="sq-check">Vérifier (Ctrl+Entrée)</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-run">Exécuter seulement</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-hint-b">Indice</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-sol-b">Solution</button>
+    <button class="btn btn-line btn-sm" type="button" id="sq-reset">Réinitialiser la base</button>
+  </div>
+  <p class="sq-hint" id="sq-hint" hidden></p>
+  <p class="sq-sol" id="sq-sol" hidden></p>
+  <div id="sq-out" aria-live="polite"></div>
+  <p class="tn-shut">💛 Cet outil est gratuit et sans publicité. Je le construis seul et je le finance de ma poche, avec plaisir. S’il vous aide,  <a class="gold" href="/kelim/tichnut/#shutafim">vous pouvez devenir partenaires du projet</a> : parrainage, un exercice que vous écririez, ou un petit soutien.</p>
+  <p class="disclaimer">La base est un SQLite qui tourne dans votre navigateur (sql.js) – vous pouvez aussi faire des INSERT, UPDATE et CREATE sans rien casser, et « Réinitialiser la base » remet tout à zéro. La plupart de ce qui est écrit ici fonctionne aussi avec MySQL et PostgreSQL. La réponse est vérifiée d’après le résultat, pas d’après la façon dont vous l’avez écrite.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Exercices SQL dans le navigateur avec correction automatique – 12 exercices du SELECT au JOIN. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un camarade de cours</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">On apprend le SQL en pratiquant, pas en lisant</h2>
+  <p>Le SQL s’apprend uniquement en écrivant des requêtes. L’outil convient aux étudiants en informatique et en ingénierie qui suivent un cours de bases de données, à ceux qui préparent un premier entretien d’embauche, aux analystes débutants, et à toute personne qui veut apprendre à extraire des données sans rien installer.</p>
+  <h3>Ce que contient l’outil</h3>
+  <p>Une vraie base de données tourne dans votre navigateur, avec trois tables : étudiants, cours et notes. Vous écrivez une requête, vous cliquez et vous voyez le résultat. Il y a 12 exercices progressifs, du plus simple au plus difficile : SELECT et WHERE, puis GROUP BY et HAVING, et enfin JOIN, sous-requêtes et questions de type entretien d’embauche. Les explications sont en français.</p>
+  <h3>Correction automatique, indice et solution</h3>
+  <p>Chaque exercice est vérifié automatiquement. La réponse est jugée sur le résultat, et non sur la manière dont vous l’avez écrite, si bien que toute requête correcte est acceptée. Bloqué ? Il y a un indice et, si besoin, la solution. Vous pouvez aussi simplement exécuter votre propre requête pour voir ce qu’elle donne.</p>
+  <h3>Impossible de tout casser</h3>
+  <p>La base est un SQLite qui tourne dans votre navigateur. Vous pouvez aussi essayer INSERT, UPDATE et CREATE, et le bouton « Réinitialiser la base » remet tout à l’état initial. La plupart de ce qui est écrit ici fonctionne aussi avec MySQL et PostgreSQL.</p>
+  <p>L’outil est gratuit et sans publicité, dans le cadre des outils pour développeurs du projet d’outils. Pour préparer des entretiens, il y a aussi la préparation au premier entretien technique et un simulateur d’entretien avec des exercices de code vérifiés dans le navigateur.</p>
+  <h3>L’ordre dans lequel le SQL s’exécute vraiment</h3>
+  <p>On écrit SELECT au début, mais la base exécute la requête dans un autre ordre : FROM et JOIN, puis WHERE, GROUP BY, HAVING, et seulement ensuite SELECT et ORDER BY. C’est pourquoi on ne peut pas utiliser WHERE sur le résultat d’un COUNT, et c’est aussi pour cela que HAVING existe. Qui comprend cet ordre résout la moitié des questions d’entretien.</p>
+  <h3>Ce qu’on demande en entretien</h3>
+  <p>Questions fréquentes : l’étudiant avec la meilleure moyenne, les étudiants sans aucune note (LEFT JOIN avec IS NULL), la deuxième meilleure note, et les sous-requêtes. Plusieurs de ces questions figurent dans les exercices ici. Pour une préparation complète, il y a la  <a class="gold" href="/kelim/tichnut/reayon-tech/fr/">préparation à l’entretien technique</a>  et le <a class="gold" href="/kelim/tichnut/simulator/">simulateur d’entretien (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="seo-extra-h">
+  <h2 id="seo-extra-h">Comment fonctionne la base d’exercices</h2>
+  <p>Pour s’entraîner au SQL, il faut des données sur lesquelles écrire des requêtes. L’outil en fournit : une petite base universitaire, recréée à l’identique à chaque réinitialisation, avec 10 étudiants, 6 cours et 24 notes.</p>
+  <h3>Les trois tables</h3>
+  <p>La table <code>students</code> contient les colonnes id, name, city et year. La table <code>courses</code> contient id, title, credits et dept. La table <code>grades</code> relie les deux : student_id, course_id et grade. Les noms de tables et de colonnes sont en anglais, comme dans la plupart des bases réelles. Le schéma s’affiche en haut de l’outil, pour que vous n’ayez pas à le retenir.</p>
+  <h3>Les 12 exercices, dans l’ordre</h3>
+  <p>Les exercices portent les titres suivants : Tout, Filtrage, Tri, Regroupement, Premier JOIN, Trois tables, Moyenne par cours, HAVING, LEFT JOIN, Le meilleur, Question d’entretien et Sous-requête. Vous pouvez passer de l’un à l’autre à tout moment ; chaque exercice réussi est marqué, et le compteur indique combien vous en avez réussi sur 12.</p>
+  <h3>Comment la correction compare votre résultat</h3>
+  <p>L’outil exécute votre requête et la solution, puis compare le nombre de colonnes et les valeurs des lignes. Les noms de colonnes et les alias ne comptent pas. L’ordre des lignes n’est pris en compte que dans trois exercices (Tri, Le meilleur et Question d’entretien) ; dans les autres, vos lignes peuvent arriver dans n’importe quel ordre. Les nombres sont arrondis à deux décimales avant la comparaison. Si le résultat diffère, le message indique si le nombre de lignes ou de colonnes n’est pas le bon, ou si ce sont les données qui diffèrent.</p>
+  <h3>Des messages d’erreur expliqués en français</h3>
+  <p>Quand une requête échoue, l’outil explique en français les erreurs de SQLite les plus courantes : table inexistante, colonne inexistante, erreur de syntaxe, colonne ambiguë (présente dans plusieurs tables, à faire précéder du nom de la table ou d’un alias comme <code>g.grade</code>) et fonction d’agrégation mal placée (AVG ou COUNT dans un WHERE au lieu d’un HAVING). Le message d’origine de SQLite reste affiché en dessous.</p>
+  <h3>Vos données restent dans votre navigateur</h3>
+  <p>Aucun compte n’est nécessaire. Vos requêtes et votre progression sont mémorisées dans le navigateur de votre appareil, pour que vous retrouviez votre exercice en revenant. Cela signifie aussi qu’en changeant d’appareil ou de navigateur, vous repartez de zéro.</p>
+  <h3>Les boutons et le raccourci clavier</h3>
+  <p>Le bouton « Vérifier » (ou Ctrl+Entrée) compare votre résultat à celui de la solution. « Exécuter seulement » affiche le résultat de votre requête, sans la corriger. « Indice » donne une piste, « Solution » affiche la requête attendue, et « Réinitialiser la base » restaure les données d’origine.</p>
+  <h3>Et après le SQL ?</h3>
+  <p>Pour continuer à pratiquer côté développeur, essayez le <a class="gold" href="/kelim/tichnut/regex/fr/">testeur de regex</a>, le <a class="gold" href="/kelim/tichnut/json/fr/">formateur JSON</a> ou le <a class="gold" href="/kelim/tichnut/sibuchiyut/fr/">calculateur de complexité Big-O</a>. Tous les outils pour développeurs sont réunis sur la <a class="gold" href="/kelim/tichnut/">page des outils pour développeurs (en hébreu)</a>.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Faut-il installer quelque chose pour s’exercer ?</summary><p>Non. La base de données tourne dans le navigateur, sans installation et sans inscription.</p></details>
+  <details><summary>Quels sujets les exercices couvrent-ils ?</summary><p>SELECT, WHERE, GROUP BY, HAVING, JOIN, sous-requêtes et questions de type entretien d’embauche. 12 exercices progressifs.</p></details>
+  <details><summary>Comment la réponse est-elle vérifiée ?</summary><p>D’après le résultat de la requête, et non d’après la façon dont vous l’avez écrite. Toute requête qui renvoie le bon résultat est acceptée.</p></details>
+  <details><summary>Ce qu’on apprend ici convient-il aussi à MySQL ?</summary><p>La plupart de ce qui est écrit ici fonctionne aussi avec MySQL et PostgreSQL.</p></details>
+  <details><summary>Quelle est la différence entre WHERE et HAVING ?</summary><p>WHERE filtre les lignes avant le regroupement, et HAVING filtre les groupes après GROUP BY, par exemple selon COUNT ou AVG.</p></details>
+  <details><summary>Quelle est la différence entre INNER JOIN et LEFT JOIN ?</summary><p>INNER JOIN ne renvoie que les lignes qui ont une correspondance dans les deux tables. LEFT JOIN renvoie toutes les lignes de la table de gauche, même sans correspondance.</p></details>
+  <details><summary>Quelles tables la base d’exercices contient-elle ?</summary><p>Trois tables : students (id, name, city, year), courses (id, title, credits, dept) et grades (student_id, course_id, grade), soit 10 étudiants, 6 cours et 24 notes.</p></details>
+  <details><summary>Dois-je écrire exactement la même requête que la solution ?</summary><p>Non. L’outil compare le résultat : le nombre de colonnes et les valeurs des lignes. Les noms de colonnes ne comptent pas, et l’ordre des lignes n’est vérifié que pour les exercices Tri, Le meilleur et Question d’entretien.</p></details>
+  <details><summary>Ma progression est-elle enregistrée ?</summary><p>Oui, dans le navigateur de votre appareil, sans compte ni inscription. Si vous changez d’appareil ou de navigateur, vous repartez de zéro.</p></details>
+  <details><summary>Que se passe-t-il si j’écris un INSERT, un UPDATE ou un CREATE ?</summary><p>Rien de grave : la base tourne dans votre navigateur, et le bouton « Réinitialiser la base » restaure les données d’origine. Quand vous utilisez « Vérifier » avec une requête de ce type, la base est aussi remise à l’état initial.</p></details>
+  <details><summary>Que veut dire l’erreur « colonne ambiguë » ?</summary><p>La colonne existe dans plusieurs tables. Faites-la précéder du nom de la table ou d’un alias, par exemple g.grade.</p></details>
+  <details><summary>Quel raccourci clavier permet de vérifier ma requête ?</summary><p>Ctrl+Entrée (ou Cmd+Entrée sur Mac) lance la vérification, comme le bouton « Vérifier ».</p></details>
+</section>
+<!--/seo-txt-->

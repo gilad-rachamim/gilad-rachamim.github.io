@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_hagdarot_fr",
+ "title": "Ollama configuration : réglages pour Ollama, vLLM et llama.cpp",
+ "description": "Ollama configuration : choisissez un modèle, une carte NVIDIA et les utilisateurs ; l’outil règle précision et contexte pour Ollama, vLLM et llama.cpp. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-ltr{direction:ltr;text-align:left}.hg-eng{display:flex;gap:.35rem;margin:1rem 0 .6rem}.hg-eng button{flex:1;padding:.55rem;border:1px solid var(--line);border-radius:12px;background:none;color:var(--body);font:inherit;cursor:pointer}.hg-eng button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(216,179,95,.1)}.hg-why{list-style:none;display:grid;gap:.4rem;margin-top:.4rem}.hg-why li{padding:.55rem .75rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.06);border-radius:6px;color:var(--parchment);line-height:1.6}.hg-why b{color:var(--cream)}.hg-blk{margin-top:.8rem}.hg-bh{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.hg-bh b{color:var(--cream)}.hg-blk pre{margin-top:.4rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.55;padding:.8rem;border:1px solid var(--gold-soft);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;word-break:break-all}.tn-h{margin-top:1.2rem;color:var(--cream);font-size:1.15rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment faire tourner un modèle de langage sur son ordinateur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le plus simple est Ollama. Vous choisissez un modèle et une carte dans l’outil, et vous obtenez un Modelfile et des commandes prêtes à l’emploi.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre Ollama et vLLM ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ollama est simple et pratique pour un seul utilisateur. vLLM est conçu pour traiter beaucoup de requêtes en parallèle et il est plus rapide sous charge, mais il demande Linux.\"}}, {\"@type\": \"Question\", \"name\": \"Le modèle ne tient pas sur la carte. Que faire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’outil réduit lui-même la précision ou la longueur du contexte. Si cela ne tient toujours pas, llama.cpp peut déplacer une partie du modèle vers le processeur, plus lentement.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L’outil est gratuit, et Ollama, vLLM et llama.cpp sont aussi des logiciels gratuits.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela fonctionne aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme dans celui de l’ordinateur, et il n’y a rien à installer.\"}}, {\"@type\": \"Question\", \"name\": \"Comment se connecter au modèle depuis un autre logiciel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les trois logiciels ouvrent un serveur local avec une interface compatible avec OpenAI. Avec Ollama, l’adresse est localhost:11434, avec vLLM en général localhost:8000, et avec llama-server en général localhost:8080.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce que le GGUF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un format de fichier de llama.cpp, dans lequel le modèle est déjà compressé, par exemple en 4 ou 8 bits. Ollama l’utilise aussi en coulisses.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/tichnut-hagdarot-fr.js\" defer></script>",
+ "og_title": "Faire tourner un modèle d’IA sur votre carte : les réglages prêts à l’emploi",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Configuration d’un modèle d’IA",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ollama configuration : faire tourner un modèle d’IA chez vous</h1>
+  <p class="sub">Choisissez un modèle et une carte, et l’outil décide ce qui tient en mémoire – puis donne des réglages prêts à copier pour Ollama, vLLM ou llama.cpp.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="hg-form" novalidate>
+    <div class="field"><label for="hg-model">Le modèle</label><select id="hg-model"></select></div>
+    <div class="tn-row">
+      <div class="field"><label for="hg-gpu">La carte graphique</label><select id="hg-gpu"></select></div>
+      <div class="field"><label for="hg-n">Nombre de cartes</label><input id="hg-n" type="number" min="1" max="8" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label for="hg-u">Qui va l’utiliser</label><select id="hg-u"><option value="1">Juste moi</option><option value="4">Plusieurs personnes (jusqu’à 4 en parallèle)</option><option value="16">Serveur d’équipe (16 en parallèle)</option></select></div>
+  </form>
+  <h2 class="tn-h">Ce que j’ai choisi, et pourquoi</h2>
+  <ul class="hg-why" id="hg-why"></ul>
+  <div class="hg-eng" id="hg-eng" role="group" aria-label="Logiciel">
+    <button type="button" data-e="ollama">Ollama</button>
+    <button type="button" data-e="vllm">vLLM</button>
+    <button type="button" data-e="llamacpp">llama.cpp</button>
+  </div>
+  <p class="note">Ollama – le plus simple pour commencer. vLLM – le plus rapide pour servir beaucoup d’utilisateurs (Linux). llama.cpp – léger, fonctionne aussi quand une partie du modèle est sur le processeur.</p>
+  <div id="hg-out"></div>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="hg-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> M’envoyer les réglages</a>
+  </div>
+  <p class="disclaimer">Le calcul repose sur les poids + le KV cache en FP16 par utilisateur + 1 GB de surcharge, avec 10 % de marge. Les noms des tags et des modèles changent de temps en temps : si une commande ne fonctionne pas, vérifiez le nom sur la page du modèle, ou collez l’erreur dans l’<a class="gold" href="/kelim/tichnut/shgiot/fr/">explicateur d’erreurs</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Envie de faire tourner un modèle d’IA sur votre carte ? Un outil qui choisit ce qui tient en mémoire et donne des réglages prêts pour Ollama et vLLM. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Faire tourner un modèle d’IA sur votre ordinateur : des réglages prêts à l’emploi</h2>
+  <p>Vous choisissez un modèle, une carte NVIDIA, le nombre de cartes et qui va l’utiliser : vous seul, plusieurs personnes ou un serveur d’équipe. L’outil décide quelle précision et quelle longueur de contexte tiennent en mémoire, et explique chaque décision.</p>
+  <h3>Ollama, vLLM ou llama.cpp</h3>
+  <p>Vous obtenez des réglages prêts à copier pour les trois. Ollama est le plus simple pour commencer. vLLM est le plus rapide pour servir beaucoup d’utilisateurs, sous Linux. llama.cpp est léger et fonctionne aussi quand une partie du modèle se trouve sur le processeur.</p>
+  <p>Le calcul : poids, KV cache en FP16 par utilisateur, et 1 GB de surcharge avec 10 % de marge. Les noms des modèles changent de temps en temps. À voir aussi : le  <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>  et le <a class="gold" href="/kelim/tichnut/pkudot/fr/">générateur de commandes GPU</a>.</p>
+  <h3>Précision et longueur du contexte</h3>
+  <p>Une précision plus basse, 8 ou 4 bits, réduit la taille du modèle en mémoire au prix d’une petite perte de qualité. La longueur du contexte détermine la quantité de texte que le modèle retient dans la conversation, et chaque utilisateur supplémentaire a besoin de son propre KV cache. C’est pourquoi un serveur d’équipe demande beaucoup plus de mémoire qu’une utilisation en solo.</p>
+  <h3>Que choisir</h3>
+  <p>Vous débutez ? Ollama : une installation et une commande. Vous avez besoin d’un serveur rapide pour plusieurs utilisateurs sous Linux ? vLLM. Une petite carte qui ne suffit pas pour tout le modèle ? llama.cpp, qui sait déplacer une partie du modèle vers le processeur.</p>
+  <h3>Ce que vous obtenez</h3>
+  <p>Des commandes et des réglages prêts à copier pour chacun des trois logiciels, avec une courte explication de la précision choisie et de la longueur de contexte choisie. L’outil choisit lui-même la précision et la longueur de contexte qui tiennent dans la mémoire de la carte que vous avez sélectionnée, et explique chaque décision en mots simples, pour que vous compreniez aussi quoi modifier vous-même.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. Ce site est un projet de bienfaisance, sans but lucratif, sans publicité et sans collecte de données, et il n’y a pas besoin de s’inscrire. Si l’outil vous a aidé, envoyez-le à un ami. Et s’il vous manque quelque chose,  <a class="gold" href="/kelim/bakasha/en/">dites-nous quel outil construire (en hébreu) (en anglais)</a>.</p>
+  <h3>Avant d’installer</h3>
+  <p>Vérifiez la quantité de mémoire de votre carte :  <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>.</p>
+  <h3>Ollama en trois commandes</h3>
+  <p>Après l’installation :  <code>ollama pull llama3.1:8b</code>  télécharge le modèle,  <code>ollama run llama3.1:8b</code>  ouvre une conversation dans le terminal, et <code>ollama ps</code>  indique quel modèle est chargé en ce moment et quelle part se trouve sur la carte. S’il est écrit qu’une partie du modèle est sur le processeur, il est trop grand pour la mémoire et les réponses seront lentes. C’est le moment de choisir une précision plus basse ou un contexte plus court, et c’est exactement ce que l’outil calcule pour vous. Pour changer durablement la longueur du contexte, écrivez  <code>PARAMETER num_ctx 8192</code>  dans un fichier Modelfile, puis créez votre propre modèle à partir de ce fichier avec  <code>ollama create</code>. Les modèles que vous avez déjà téléchargés, avec leur taille, s’affichent avec <code>ollama list</code>.</p>
+  <h3>vLLM : un serveur pour plusieurs utilisateurs</h3>
+  <p>On lance vLLM comme un serveur :  <code>vllm serve Qwen/Qwen2.5-7B-Instruct --max-model-len 8192 --gpu-memory-utilization 0.90</code>. Trois options importantes :</p>
+  <ul>
+  <li><code>--max-model-len</code> : la longueur maximale du contexte. Plus elle est longue, moins il reste de place pour les utilisateurs en parallèle.</li>
+  <li><code>--gpu-memory-utilization</code> : la part de la mémoire que vLLM réserve à l’avance. 0.90 laisse une petite marge pour le système.</li>
+  <li><code>--tensor-parallel-size 2</code> : répartit le modèle entre deux cartes quand il ne tient pas sur une seule.</li>
+  </ul>
+  <h3>llama.cpp : quand la carte est petite</h3>
+  <p>Dans llama.cpp, on lance  <code>llama-server -m model.gguf -c 8192 -ngl 99</code>. L’option  <code>-c</code>  est la longueur du contexte, et <code>-ngl</code>  détermine combien de couches du modèle vont sur la carte. 99 signifie « toutes ». S’il n’y a pas assez de mémoire, baissez le nombre : les autres couches tournent sur le processeur. C’est plus lent, mais cela fonctionne aussi sur une carte de 8 GB avec un modèle qui ne tiendrait pas autrement.</p>
+  <h3>Erreurs fréquentes lors du premier lancement</h3>
+  <ul>
+  <li>Définir un contexte très long « par précaution ». Le KV cache grandit avec la longueur, et il occupe parfois plus de place que le modèle lui-même.</li>
+  <li>Télécharger un modèle en pleine précision alors que votre carte grand public ne le supporte pas. Une version 4 bits d’un grand modèle donne en général de meilleurs résultats qu’un petit modèle en pleine précision.</li>
+  <li>Lancer deux logiciels en parallèle sur la même carte, et obtenir une erreur de mémoire qui ressemble à une panne.</li>
+  <li>Ouvrir le serveur à tout le réseau sans mot de passe. Le serveur local est destiné à votre ordinateur ; si vous l’ouvrez à d’autres, mettez une protection devant.</li>
+  </ul>
+  <p>Si vous hésitez encore sur la carte à acheter, commencez par la <a class="gold" href="/kelim/tichnut/gpu/fr/">comparaison des cartes NVIDIA</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment faire tourner un modèle de langage sur son ordinateur ?</summary><p>Le plus simple est Ollama. Vous choisissez un modèle et une carte dans l’outil, et vous obtenez un Modelfile et des commandes prêtes à l’emploi.</p></details>
+  <details><summary>Quelle est la différence entre Ollama et vLLM ?</summary><p>Ollama est simple et pratique pour un seul utilisateur. vLLM est conçu pour traiter beaucoup de requêtes en parallèle et il est plus rapide sous charge, mais il demande Linux.</p></details>
+  <details><summary>Le modèle ne tient pas sur la carte. Que faire ?</summary><p>L’outil réduit lui-même la précision ou la longueur du contexte. Si cela ne tient toujours pas, llama.cpp peut déplacer une partie du modèle vers le processeur, plus lentement.</p></details>
+  <details><summary>Est-ce payant ?</summary><p>Non. L’outil est gratuit, et Ollama, vLLM et llama.cpp sont aussi des logiciels gratuits.</p></details>
+  <details><summary>Est-ce que cela fonctionne aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme dans celui de l’ordinateur, et il n’y a rien à installer.</p></details>
+  <details><summary>Comment se connecter au modèle depuis un autre logiciel ?</summary><p>Les trois logiciels ouvrent un serveur local avec une interface compatible avec OpenAI. Avec Ollama, l’adresse est localhost:11434, avec vLLM en général localhost:8000, et avec llama-server en général localhost:8080.</p></details>
+  <details><summary>Qu’est-ce que le GGUF ?</summary><p>Un format de fichier de llama.cpp, dans lequel le modèle est déjà compressé, par exemple en 4 ou 8 bits. Ollama l’utilise aussi en coulisses.</p></details>
+</section>
+<!--/seo-txt-->
