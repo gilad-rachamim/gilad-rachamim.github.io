@@ -23,7 +23,7 @@
 } -->
 <header class="k-hero">
   <h1>Table de vérité en ligne : calculateur de logique en français</h1>
-  <p class="sub">Saisissez une expression logique et obtenez le tableau complet, sachez si c'est une tautologie, et la DNF. Pour la logique, les maths discrètes et les systèmes numériques.</p>
+  <p class="sub">Saisissez une expression logique et obtenez le tableau complet, voyez s'il s'agit d'une tautologie et consultez la DNF. Pour la logique, les maths discrètes et les systèmes numériques.</p>
 </header>
 <div class="tool">
   <label for="em-in" class="tn-lab" style="display:block;margin-bottom:.35rem;color:var(--cream);font-weight:600">L'expression</label>
@@ -39,7 +39,7 @@
   </div>
   <p class="em-help">On peut aussi écrire au clavier ordinaire : <code>!</code> ou NOT, <code>&amp;</code> ou AND, <code>|</code> ou OR, <code>^</code> XOR, <code>-&gt;</code> implication, <code>&lt;-&gt;</code> équivalence, 0 et 1 comme constantes. Ordre de priorité : ¬ puis ∧ puis ⊕ puis ∨ puis → puis ↔.</p>
   <div id="em-out" aria-live="polite"></div>
-  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Table de vérité en ligne en français : tautologie, contradiction et DNF. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un camarade d'études</a></div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Table de vérité en ligne en français : tautologie, contradiction et DNF. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami de la fac</a></div>
 </div>
 <!--seo-txt-->
 <section class="k-sec seo-txt" aria-labelledby="seo-h">
@@ -52,12 +52,12 @@
   <h3>Comment lire une table de vérité</h3>
   <p>Chaque ligne contient une combinaison de valeurs des variables, vrai ou faux. Avec deux variables il y a quatre lignes, avec trois il y en a huit, et avec n variables 2 puissance n. La dernière colonne montre la valeur de l'expression pour chaque combinaison. Si toute la colonne est vraie, l'expression est une tautologie. Les parenthèses fixent l'ordre des opérations, comme en calcul.</p>
   <h3>DNF : la forme normale disjonctive</h3>
-  <p>Pour chaque ligne où l'expression est vraie, on construit une combinaison des variables (AND), puis toutes ces combinaisons sont reliées par OR. On obtient une expression équivalente à l'originale. C'est ainsi qu'on vérifie un exercice, ou qu'on construit un circuit logique à partir d'un tableau. Très utile pour les devoirs.</p>
+  <p>Pour chaque ligne où l'expression est vraie, on construit une combinaison des variables (« et »), puis toutes ces combinaisons sont reliées par « ou ». On obtient une expression équivalente à l'originale. C'est ainsi qu'on vérifie un exercice, ou qu'on construit un circuit logique à partir d'un tableau. Très utile pour les devoirs.</p>
   <h3>Pour le cours de logique et les systèmes numériques</h3>
-  <p>En mathématiques discrètes, on vérifie ici si deux expressions sont équivalentes, par exemple les lois de De Morgan. En systèmes numériques, on teste XOR et multiplexeur. L'outil ne remplace pas la démarche, mais il montre tout de suite si la réponse est juste. Des exemples prêts à cliquer sont aussi disponibles.</p>
+  <p>En mathématiques discrètes, on vérifie ici si deux expressions sont équivalentes, par exemple les lois de De Morgan. En systèmes numériques, on teste XOR et multiplexeur. L'outil ne remplace pas la démarche, mais il montre tout de suite si la réponse est juste. Des exemples prêts à l'emploi sont aussi disponibles.</p>
   <h3>Pourquoi c'est gratuit</h3>
   <p>Les outils de Gilad Rahamim sont créés comme un acte de bienfaisance (hessed) : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Pour aider, envoyez la page à un ami à qui elle peut être utile. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/">demander un nouvel outil (en hébreu)</a>.</p>
-  <h3>Qu'est-ce qu'une table de vérité</h3>
+  <h3>Qu'est-ce qu'une table de vérité ?</h3>
   <p>Une table de vérité montre la valeur d'une expression logique pour chaque combinaison possible des variables. Deux variables donnent quatre lignes, trois en donnent huit, et chaque variable supplémentaire double le nombre de lignes. <b>Tautologie</b> C'est une expression vraie sur toutes les lignes, par exemple p∨¬p. <b>Contradiction</b> Elle est fausse sur toutes les lignes, par exemple p∧¬p. Une expression <b>Satisfiable</b> est vraie sur au moins une ligne.</p>
   <h3>La DNF et son usage en cours</h3>
   <p>La forme normale disjonctive (DNF) est un « ou » de « et » : on prend chaque ligne où l'expression est vraie et on en tire une combinaison. C'est la base de la conception des circuits numériques et de la simplification d'expressions en logique et en mathématiques discrètes. Pour ceux qui passent à la programmation, il y a <a class="gold" href="/kelim/tichnut/bits/">un convertisseur de bases et de bits (en hébreu)</a>.</p>
@@ -81,16 +81,16 @@
   <h3>Erreurs fréquentes à l'examen</h3>
   <ul>
   <li>Confondre la réciproque q→p avec la contraposée ¬q→¬p. Seule la seconde équivaut à l'implication d'origine.</li>
-  <li>Croire qu'en logique « ou » signifie « seulement l'un des deux ». ∨ est vrai aussi quand les deux le sont ; celui qui exclut les deux s'appelle XOR.</li>
-  <li>Oublier les parenthèses. ¬p∧q n'est pas la même chose que ¬(p∧q), car la négation se lie en premier.</li>
+  <li>Croire qu'en logique « ou » signifie « seulement l'un des deux ». ∨ est vrai aussi quand les deux le sont ; le « ou » exclusif s'appelle XOR.</li>
+  <li>Oublier les parenthèses. ¬p∧q n'est pas la même chose que ¬(p∧q), car la négation s'applique en premier.</li>
   <li>Sauter des lignes. Avec trois variables il doit y avoir huit lignes, et une méthode fixe (comme compter en binaire) évite les oublis.</li>
   </ul>
   <h3>De la logique au code</h3>
-  <p>Les mêmes lois vivent dans tous les langages de programmation : <code>&amp;&amp;</code> est le « et », <code>||</code> est le « ou », et <code>!</code> est la négation. De Morgan aide à simplifier une condition compliquée comme <code>!(a &amp;&amp; b)</code> en <code>!a || !b</code>. Ce genre de question revient aussi en entretien d'embauche, il vaut donc la peine de s'entraîner avant <a class="gold" href="/kelim/tichnut/reayon-tech/">un premier entretien technique (en hébreu)</a>.</p>
+  <p>Les mêmes lois se retrouvent dans tous les langages de programmation : <code>&amp;&amp;</code> est le « et », <code>||</code> est le « ou », et <code>!</code> est la négation. De Morgan aide à simplifier une condition compliquée comme <code>!(a &amp;&amp; b)</code> en <code>!a || !b</code>. Ce genre de question revient aussi en entretien d'embauche ; il vaut donc la peine de s'entraîner avant <a class="gold" href="/kelim/tichnut/reayon-tech/">un premier entretien technique (en hébreu)</a>.</p>
 </section>
 <section class="k-sec seo-txt">
 <h2>Table de vérité en ligne : comment utiliser le calculateur</h2>
-<p>Commencez par écrire votre expression dans le champ prévu, avec les boutons de symboles ou avec le clavier ordinaire. Vous pouvez aussi cliquer sur un exemple prêt, puis le modifier pour l'adapter à votre exercice. Le tableau affiche une ligne par combinaison de valeurs, et la colonne du résultat donne la valeur de l'expression entière.</p>
+<p>Commencez par écrire votre expression dans le champ prévu, avec les boutons de symboles ou avec le clavier ordinaire. Vous pouvez aussi cliquer sur un exemple prêt à l'emploi, puis le modifier pour l'adapter à votre exercice. Le tableau affiche une ligne par combinaison de valeurs, et la colonne du résultat donne la valeur de l'expression entière.</p>
 <h3>Jusqu'à six variables</h3>
 <p>Le calculateur accepte au maximum 6 variables, soit 64 lignes. Au-delà, un message l'indique. Si votre expression en contient davantage, découpez-la en parties plus petites et vérifiez chacune séparément.</p>
 <h3>Comprendre les messages d'erreur</h3>
