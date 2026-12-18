@@ -1087,7 +1087,7 @@ def founder_block(p, meta):
 DEMO_DIR = ROOT / "assets" / "demo"
 DEMO_SPECS = ROOT / "tools" / "demo_video" / "specs"
 
-NO_DEMO_VIDEO = {"/kelim/", "/kelim/apps/"}
+NO_DEMO_VIDEO = {"/kelim/", "/kelim/apps/", "/kelim/katalog/"}
 
 def demo_block(meta, url):
     tool = meta.get("tool", "")
