@@ -1,0 +1,158 @@
+<!--meta {
+ "site": "esek",
+ "nav": "seo",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "esek_seo_en",
+ "title": "Free SEO Checker: Site Score, Problems and How to Fix Them",
+ "description": "Free SEO checker for any website: SEO, speed and accessibility scores from Google tools, plus a fix list with Wix and WordPress steps. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/esek-seo.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you check a website's SEO for free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type the address in the box above and click \\\"Check the site\\\". After 20–60 seconds you get scores for SEO, speed, accessibility and security, and a fix list in order of importance. No sign-up, no email and no limit.\"}}, {\"@type\": \"Question\", \"name\": \"What is an SEO score, and what counts as a good one?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The Lighthouse SEO score, from Google's tool, checks the technical basics of the page. 90 and above is good, 50 to 89 needs improvement, and below 50 is a problem worth fixing right away. A score of 100 means the basics are in place, not that the page will rank first on Google.\"}}, {\"@type\": \"Question\", \"name\": \"How do you check website speed on Google?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The check runs Google PageSpeed Insights and shows Core Web Vitals: LCP, INP and CLS. Choose \\\"Phone\\\" to see what Google ranks by, or \\\"Desktop\\\" for comparison.\"}}, {\"@type\": \"Question\", \"name\": \"Will the check move my site to first place on Google?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. No one can guarantee a ranking on Google. The check finds technical problems that get in Google's way, and fixing them removes obstacles. Your ranking on Google also depends on content, on how well the page answers the search, and on links from other sites.\"}}, {\"@type\": \"Question\", \"name\": \"Why does the score change a little between checks?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The speed score is measured fresh each time and is affected by server load and network conditions. Differences of a few points are normal. To compare before and after a fix, check the same address in the same mode (phone or desktop).\"}}, {\"@type\": \"Question\", \"name\": \"Can I check the whole site and not just one page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Each check covers one page, but you can check several pages one after another. For a scan of the whole site, up to 50 pages, with duplicate titles, broken links and orphan pages, you can ask Gilad on WhatsApp, free of charge.\"}}, {\"@type\": \"Question\", \"name\": \"What happens to the address I check?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is sent only to Google PageSpeed Insights for the check. Our site does not save it. The \\\"My checks\\\" list is saved only in your browser, and you can delete it with one click.\"}},{\"@type\": \"Question\", \"name\": \"Is the SEO report in English?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The explanations written for this tool are in English. Checks outside that built-in list, the list of checks that already pass and the examples under \\\"Where on the page\\\" come straight from Google, and at the moment they are returned in Hebrew.\"}},{\"@type\": \"Question\", \"name\": \"Can I check a page that needs a login or is only on my computer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Google opens the page from its own servers, so the page has to be public. If Google cannot open it, the tool tells you and offers to run the check directly on PageSpeed, or to send the address to Gilad.\"}},{\"@type\": \"Question\", \"name\": \"How many of my past checks are saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The last eight, with their scores, and only in your own browser. Click one to check it again, or clear the list with one click.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-seo-en.js\" defer></script>",
+ "og_title": "Free SEO Checker for Your Website – With Fixes, No Sign-Up",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Free SEO checker",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Free SEO Checker for Your Website</h1>
+  <p class="sub">Enter a website address and Google itself checks it: SEO score, mobile speed, accessibility and security. You get a fix list in order of importance, and for each item a plain explanation of why it matters and how to fix it, with steps for Wix and WordPress. No sign-up and no email.</p>
+</header>
+
+<div class="tool sx">
+  <form class="sx-box no-print" id="sx-form" novalidate aria-labelledby="sx-form-h">
+    <h2 id="sx-form-h" class="vh">Website check</h2>
+    <label for="sx-url">The address of the site or of a specific page</label>
+    <div class="sx-in">
+      <input id="sx-url" type="url" inputmode="url" dir="ltr" autocomplete="url" spellcheck="false" placeholder="example.co.il" required>
+      <button class="btn btn-gold" id="sx-go" type="submit">Check the site</button>
+    </div>
+    <div class="es-tabs" id="sx-strat" role="group" aria-label="Check on phone or desktop">
+      <button type="button" data-s="mobile" aria-pressed="true">📱 Phone (what Google ranks by)</button>
+      <button type="button" data-s="desktop" aria-pressed="false">💻 Desktop</button>
+    </div>
+    <div class="sx-prog" id="sx-prog" hidden role="status" aria-live="polite"><span class="sx-spin" aria-hidden="true"></span><span id="sx-step"></span></div>
+    <p class="sx-msg" id="sx-msg" role="alert"></p>
+    <p class="sx-small">The check takes 20–60 seconds and runs on Google's servers (PageSpeed Insights). The address is sent only to Google, and your previous checks are saved only in this browser.</p>
+  </form>
+
+  <section class="sx-out" id="sx-out" hidden aria-labelledby="sx-rep-h" aria-live="polite"></section>
+
+  <section class="sx-hist no-print" id="sx-hist" hidden aria-labelledby="sx-hist-h">
+    <h2 id="sx-hist-h">My checks</h2>
+    <p class="sx-small" style="margin:0 0 .5rem">Click one to check again and see what improved since.</p>
+    <ul id="sx-hlist"></ul>
+    <button class="sx-hclear" type="button" id="sx-hclear">Clear the list</button>
+  </section>
+
+  <section class="k-sec sx-partner no-print" aria-labelledby="sx-partner-h" style="padding-inline:0">
+    <h2 id="sx-partner-h">Want more than a check? Become a project partner</h2>
+    <div class="sx-value">
+      <p><b>The check here is free for everyone, with no limit.</b> It is part of Gilad Rachamim's Tools Project: free digital tools, so that the world is truly accessible.</p>
+      <p>Anyone who wants their site to go as far as possible can join the project as a partner. The tiers are multiples of chai (18, the number that stands for "life" in Hebrew), and every shekel goes toward keeping the free tools on the site running.</p>
+    </div>
+    <div class="sx-tiers">
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Scan of the whole site</span><b>Free</b><small>Up to 50 pages, full report in Hebrew</small></div>
+        <ul>
+          <li>Every page on the site, not just one: duplicate titles, pages with no H1, broken links, orphan pages and a sitemap.</li>
+          <li>Every problem in order of importance, and how to fix it.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="I would like a free scan of my whole site (SEO checker on the tools site)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Request a scan</a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Chai</span><b>18 ₪</b><small>Project partnership</small></div>
+        <ul>
+          <li>The report, and more <b>The 5 most important fixes for your site</b>, explained step by step so you can fix them yourself.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="I would like to partner in the project at the 18 ₪ tier (SEO checker)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Choose 18 ₪</a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Chai x 10</span><b>180 ₪</b><small>Project partnership</small></div>
+        <ul>
+          <li><b>Expert review:</b> what people search for in your field, and the 5 competitors that appear ahead of you on Google.</li>
+          <li>A work plan, page by page, for up to 5 key pages.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="I would like to partner in the project at the 180 ₪ tier (SEO expert review)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Choose 180 ₪</a>
+      </div>
+      <div class="sx-tier sx-tier-on">
+        <div class="sx-t-tag">Best fit for a small business site</div>
+        <div class="sx-t-h"><span>Chai x 20</span><b>360 ₪</b><small>Project partnership, site of up to 15 pages</small></div>
+        <ul>
+          <li><b>Full fix:</b> All the technical fixes, titles, descriptions, H1, Schema and internal links.</li>
+          <li>A re-scan after 30 days, with a before-and-after report.</li>
+        </ul>
+        <a class="btn btn-gold" data-sx-tier="I would like to partner in the project at the 360 ₪ tier (full SEO fix)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Choose 360 ₪</a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Chai x 50</span><b>900 ₪</b><small>Founding project partnership, site of up to 50 pages</small></div>
+        <ul>
+          <li><b>Everything in the 360 ₪ tier</b>, for a site of up to 50 pages.</li>
+          <li>Setting up the business profile on Google (Google Business).</li>
+          <li><b>2 new pages</b> for phrases people search for that are missing from the site.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="I would like a founding partnership in the project, 900 ₪ (SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Choose 900 ₪</a>
+      </div>
+      <div class="sx-tier sx-tier-vip">
+        <div class="sx-t-tag">VIP</div>
+        <div class="sx-t-h"><span>Chai x 100</span><b>1,800 ₪</b><small>VIP project partnership, a year of support</small></div>
+        <ul>
+          <li><b>Everything</b>, plus a year of support: a scan every month and a before-and-after report.</li>
+          <li>A landing page tailored to the main phrase of the business.</li>
+          <li>The business name on the project partners page.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="I would like a VIP partnership in the project, 1,800 ₪ (SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Choose VIP</a>
+      </div>
+    </div>
+    <p class="sx-chesed"><b>Gilad is here to fit exactly what would be perfect for each person.</b> A bigger site or a special request? We'll talk and adjust it together. This is a <b>chesed (charity) project – not an investment, a purchase or a subscription</b>.</p>
+    <p class="sx-small">No one can guarantee a ranking on Google, and neither can we. What we do guarantee: everything listed in the tier will be done, and you will receive a report showing what changed.</p>
+    <div class="actions"><a class="btn btn-gold" data-sx-tier="I would like to talk about partnering in the project (SEO checker)." href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Talk to Gilad on WhatsApp</a><a class="btn btn-line" href="#" data-share-tool="wa" data-text="Free SEO checker for your website, with an explanation of how to fix each problem:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend who has a website</a></div>
+  </section>
+</div>
+<script type="application/json" id="sx-demo-data">{"url":"https://hakelim.com/esek/","final":"https://hakelim.com/esek/","strategy":"mobile","t":1794674865379,"lh":"13.6.0","s":{"seo":100,"performance":90,"accessibility":100,"best-practices":100},"issues":[{"id":"render-blocking-insight","cat":"performance","sev":3,"ti":"Files that block the page from showing","why":"The browser waits for CSS and JavaScript files before it shows anything.","fix":"Load scripts with defer, and keep only the CSS you must in the head of the page.","wix":"","wp":"","dv":"Estimated savings of 150 ms","it":["https://hakelim.com/assets/esek.css?v=57a23893","https://hakelim.com/assets/kelim.css?v=fc6db9fc","https://hakelim.com/assets/site.css?v=416f172f","https://hakelim.com/assets/seo-txt.css?v=821664ee"],"lt":"Render-blocking requests"},{"id":"unused-javascript","cat":"performance","sev":3,"ti":"JavaScript code that is not used","why":"The phone downloads and parses code that does nothing on this page.","fix":"Remove unneeded plugins and scripts, and load code only on the pages that need it.","wix":"","wp":"","dv":"Estimated savings of 74 KiB","it":["https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"],"lt":"Reduce unused JavaScript"}],"pass":["Page isn't blocked from indexing","Document has a <title> element","Document has a meta description","Page has successful HTTP status code","Links have descriptive text","Links are crawlable","robots.txt is valid","Image elements have [alt] attributes","Document has a valid hreflang","Document has a valid rel=canonical"],"field":null,"lab":{"largest-contentful-paint":{"v":"2.6 s","sc":0.86},"cumulative-layout-shift":{"v":"0","sc":1},"total-blocking-time":{"v":"90 ms","sc":0.99},"first-contentful-paint":{"v":"2.6 s","sc":0.62},"speed-index":{"v":"4.4 s","sc":0.73}},"stack":[]}</script>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Free SEO checker: what it checks and why it matters</h2>
+  <p>SEO (search engine optimization) is everything that helps Google understand your site and show it to people who are searching. An SEO check finds what gets in the way: a page accidentally blocked from Google, a missing title, a description that does not make people click, heavy images that slow down the phone, or links Google cannot follow. The check here uses PageSpeed Insights and Lighthouse, Google's own tools, and turns the results into plain language with a clear order of priority.</p>
+  <h3>Website SEO check: four scores</h3>
+  <p><b>SEO</b> Checks the technical basics: the page is open to Google, has a title and a description, working links, a correct canonical tag and a valid robots.txt. <b>Speed</b> Measures how fast the page loads on an average phone on a mobile network. <b>Accessibility</b> Checks that the site is easy to use for everyone, including people who use a screen reader. In Israel, most business and service-provider sites are required to be accessible under the regulations. <b>Reliability and security</b> Checks HTTPS, errors on the page and recommended practices. A score of 90 or more is good, 50 to 89 needs improvement, and below 50 is worth fixing soon.</p>
+  <h3>Website speed test: Core Web Vitals</h3>
+  <p>Google measures three things that visitors feel: LCP, how long until the main content appears (good: up to 2.5 seconds); INP, how fast the page responds to a tap (good: up to 200 milliseconds); and CLS, how much the page jumps while loading (good: up to 0.1). When there are enough visitors, the report shows their real data from Chrome over the last 28 days. For a small site, Google's lab measurements are shown instead.</p>
+  <h3>What to do with the report</h3>
+  <p>Start from the top. A critical problem (for example, a page blocked from Google) matters more than all the rest together. After you fix something, check the same address again, and the report shows what improved since the previous check. Check both your home page and the pages that bring in customers: a service page, a price list or a contact page. A technical check is the start. To rank high on Google you also need content that answers exactly what people search for, and links from other sites. More tools for your business: <a class="gold" href="/esek/qr/en/">Styled QR code</a>, <a class="gold" href="/esek/tfutsa/">customer mailing list (Hebrew)</a> and <a class="gold" href="/esek/ptiha/en/">business-opening checklist</a>, with a Google Business step.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>What this free SEO checker does, and what it does not</h2>
+<p>The checker looks at one page at a time. It sends the address to Google PageSpeed Insights, which runs Lighthouse on the page, and it shows four scores: SEO, speed, accessibility and reliability and security. It does not look at what people search for in your field, who ranks ahead of you, whether your content is enough, or who links to you. Those questions are where most of the gap between tenth place and first place lies, and they are what the paid tiers on this page are for.</p>
+<h3>How the fix list is built</h3>
+<p>Every problem is marked critical, important or to improve, and the list is sorted in that order, so you work from the top down. In speed, accessibility and security the report shows up to six problems per area, so it does not overwhelm you. In SEO it shows all of them. Each item explains why it matters and how to fix it, and where relevant it adds a short tip for Wix and for WordPress. Under many items there is a "Where on the page" list with up to four examples, such as an element or a file address. A separate list shows what already passes in SEO.</p>
+<h3>Phone or desktop</h3>
+<p>The phone check is the one Google ranks by. It simulates an average phone on a mobile network, so its numbers are usually higher than on desktop. The desktop check is useful for comparison. When you compare before and after a fix, always use the same mode on the same address.</p>
+<h3>Which pages can be checked</h3>
+<p>You can enter a page address with or without https. Google opens the page from its own servers, so the page has to be public. A page that exists only on your computer, or one that sits behind a login, cannot be checked. If Google cannot open the page, or the page takes too long to load, the tool says so and offers two ways forward: run the same check directly on PageSpeed, or send the address to Gilad.</p>
+<h3>The language of the report</h3>
+<p>The explanations that were written for this tool, such as why a title matters or how to fix an image, appear in English. Checks that are not in that built-in list, the list of checks that already pass, and the examples under "Where on the page" come straight from Google, and at the moment Google returns them in Hebrew. They are still useful as pointers to the element or file in question.</p>
+<h3>Your checks, saved only in your browser</h3>
+<p>The tool keeps your last eight checks in this browser, with the scores for each, so you can click one to run it again and see what improved. Nothing is stored on our servers, and you can clear the list with one click. After a check you can send the result on WhatsApp, or print it or save it as a PDF.</p>
+<h2>A simple routine after the check</h2>
+<p>Fix the critical items first, then the important ones, and leave the "to improve" items for last. Check the same address again after each round. Do the same for the pages that bring in customers, not only the home page. And remember that a technical check is the start: good content and links from other sites decide how high you rank.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you check a website's SEO for free?</summary><p>Type the address in the box above and click "Check the site". After 20–60 seconds you get scores for SEO, speed, accessibility and security, and a fix list in order of importance. No sign-up, no email and no limit.</p></details>
+  <details><summary>What is an SEO score, and what counts as a good one?</summary><p>The Lighthouse SEO score, from Google's tool, checks the technical basics of the page. 90 and above is good, 50 to 89 needs improvement, and below 50 is a problem worth fixing right away. A score of 100 means the basics are in place, not that the page will rank first on Google.</p></details>
+  <details><summary>How do you check website speed on Google?</summary><p>The check runs Google PageSpeed Insights and shows Core Web Vitals: LCP, INP and CLS. Choose "Phone" to see what Google ranks by, or "Desktop" for comparison.</p></details>
+  <details><summary>Will the check move my site to first place on Google?</summary><p>No. No one can guarantee a ranking on Google. The check finds technical problems that get in Google's way, and fixing them removes obstacles. Your ranking on Google also depends on content, on how well the page answers the search, and on links from other sites.</p></details>
+  <details><summary>Why does the score change a little between checks?</summary><p>The speed score is measured fresh each time and is affected by server load and network conditions. Differences of a few points are normal. To compare before and after a fix, check the same address in the same mode (phone or desktop).</p></details>
+  <details><summary>Can I check the whole site and not just one page?</summary><p>Each check covers one page, but you can check several pages one after another. For a scan of the whole site, up to 50 pages, with duplicate titles, broken links and orphan pages, you can ask Gilad on WhatsApp, free of charge.</p></details>
+  <details><summary>What happens to the address I check?</summary><p>It is sent only to Google PageSpeed Insights for the check. Our site does not save it. The "My checks" list is saved only in your browser, and you can delete it with one click.</p></details>
+  <details><summary>Is the SEO report in English?</summary><p>The explanations written for this tool are in English. Checks outside that built-in list, the list of checks that already pass and the examples under "Where on the page" come straight from Google, and at the moment they are returned in Hebrew.</p></details>
+  <details><summary>Can I check a page that needs a login or is only on my computer?</summary><p>No. Google opens the page from its own servers, so the page has to be public. If Google cannot open it, the tool tells you and offers to run the check directly on PageSpeed, or to send the address to Gilad.</p></details>
+  <details><summary>How many of my past checks are saved?</summary><p>The last eight, with their scores, and only in your own browser. Click one to check it again, or clear the list with one click.</p></details>
+</section>
+<!--/seo-txt-->
