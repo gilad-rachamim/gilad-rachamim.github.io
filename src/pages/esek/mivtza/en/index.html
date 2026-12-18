@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "esek",
+ "nav": "mivtza",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "esek_mivtza_en",
+ "title": "Sale flyer maker: free promo image for Status and Facebook",
+ "description": "Sale flyer maker: write the offer, the price and the end date, and get a designed image for WhatsApp Status, Facebook and Instagram, plus a print page.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a sale flyer for Status?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fill in what is on sale, the price and the end date, choose \\\"Tall\\\", and share.\"}}, {\"@type\": \"Question\", \"name\": \"Can I show a before and after price?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Also fill in the regular price (optional), and the flyer shows it next to the sale price.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a version to print?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, \\\"Print for the window\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"What must appear in a sale flyer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"What is included, the price, and until when the sale is valid. It also helps to add conditions, such as \\\"while supplies last\\\", to avoid misunderstandings.\"}}, {\"@type\": \"Question\", \"name\": \"Which size fits a WhatsApp Status?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose \\\"Tall\\\". It is the size that fills the whole screen in Status and Stories.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on your phone or computer, and you do not need to install anything.\"}},{\"@type\": \"Question\", \"name\": \"Can I use the sale flyer maker in English?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page and the form are in English, and you can type your own text in any language. The flyer shows your text exactly as you wrote it. The price is shown in shekels (₪).\"}},{\"@type\": \"Question\", \"name\": \"Does it only work for businesses in Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is built for Israeli businesses: prices use the shekel sign (₪) and the examples use Israeli phone numbers and addresses. You can still try it from anywhere, because the flyer is created in your browser.\"}},{\"@type\": \"Question\", \"name\": \"Is my flyer saved anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The image is created on your phone or computer and is not saved by us.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-en.js\" defer></script><script src=\"/assets/esek-mivtza-en.js\" defer></script>",
+ "og_title": "Sale flyer maker for Status and Facebook: free, in a minute",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Sale flyer maker",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sale flyer maker</h1>
+  <p class="sub">What is on sale, how much it costs, and until when. You get an image for Status, Facebook and Instagram, and a page to print for your shop window.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="mv-form" novalidate>
+    <div class="field"><label for="mv-biz">Business name</label><input id="mv-biz" name="biz" type="text" maxlength="50" placeholder="Moshe's Pizza"></div>
+    <div class="es-row">
+      <div class="field"><label for="mv-head">Headline</label><input id="mv-head" name="head" type="text" maxlength="30" value="Sale!" placeholder="Sale!"></div>
+      <div class="field"><label for="mv-tag">Tag <span class="opt">(optional)</span></label><input id="mv-tag" name="tag" type="text" maxlength="24" placeholder="This week only"></div>
+    </div>
+    <div class="field"><label for="mv-what">What is on sale</label><textarea id="mv-what" name="what" required maxlength="200" placeholder="Family pizza + 2 toppings + a bottle of soda"></textarea></div>
+    <div class="es-row">
+      <div class="field"><label for="mv-price">Sale price (₪)</label><input id="mv-price" name="price" type="text" inputmode="decimal" maxlength="12" placeholder="59"></div>
+      <div class="field"><label for="mv-old">Regular price <span class="opt">(optional)</span></label><input id="mv-old" name="old" type="text" inputmode="decimal" maxlength="12" placeholder="78"></div>
+    </div>
+    <div class="field"><label for="mv-until">Valid until</label><input id="mv-until" name="until" type="text" maxlength="50" placeholder="through Thursday, Nov 12, or while supplies last"></div>
+    <div class="field"><label for="mv-terms">Fine print <span class="opt">(optional)</span></label><input id="mv-terms" name="terms" type="text" maxlength="90" placeholder="Pickup only · delivery not included"></div>
+    <div class="field"><label for="mv-contact">Phone, address or website <span class="opt">(a line at the bottom)</span></label><input id="mv-contact" name="contact" type="text" maxlength="70" placeholder="To order: 050-0000000 · 12 Herzl St."></div>
+    <div class="es-row">
+      <div class="field"><label for="mv-theme">Design</label><select id="mv-theme" name="theme"><option value="tomato">Pizza red</option><option value="sunny">Sunny yellow</option><option value="fresh">Fresh green</option><option value="coffee">Coffee shop</option><option value="sweet">Bakery pink</option><option value="black">Black and gold</option><option value="white">Clean white</option></select></div>
+      <div class="field"><label for="mv-size">Size</label><select id="mv-size" name="size"><option value="story">Tall (Status, Stories)</option><option value="square">Square (Instagram, group)</option><option value="wide">Wide (Facebook)</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" name="bsd" id="mv-bsd" value="1"> <span>Add <span lang="he" dir="rtl">בס"ד</span> (a Hebrew blessing line) in the corner</span></label>
+    <input type="hidden" name="foot" value="">
+  </form>
+  <canvas id="mv-canvas" class="es-canvas" width="1080" height="1920" role="img" aria-label="Sale flyer preview"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="mv-share"><svg class="ic"><use href="#wa"/></svg> Share the image</button>
+    <button class="btn btn-line btn-sm" type="button" id="mv-dl">Save the image</button>
+    <button class="btn btn-line btn-sm" type="button" id="mv-text">Copy as text</button>
+    <button class="btn btn-line btn-sm" type="button" id="mv-print">🖨️ Print for the window</button>
+  </div>
+  <p class="ios-tip" id="mv-tip" hidden>The image was saved to your phone. Now open Status or Facebook and attach it from your gallery.</p>
+  <p class="disclaimer">The image is created on your phone and is not saved by us. A sale is a commitment: write exactly what is included and until when.</p>
+  <p class="disclaimer">Part of <a class="gold" href="/esek/">small business tools (Hebrew)</a>. Want another design?  <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A sale flyer for a small business, in one minute</h2>
+  <p>Enter the business name, what is on sale, the sale price and the regular price, the fine print and your contact details. Pick one of seven designs, such as pizza red, fresh green, coffee shop or black and gold, and you get a ready image.</p>
+  <h3>For every place</h3>
+  <p>Tall for Status and Stories, square for Instagram and groups, or wide for Facebook. There is also a page to print for your shop window, and you can add a Hebrew blessing line in the corner.</p>
+  <p>The image is created on your phone and is not saved by us. A sale is a commitment, so write exactly what is included and until when. More for your business: <a class="gold" href="/esek/ptiha/">Business opening checklist (Hebrew)</a>, <a class="gold" href="/esek/tafrit/">digital menu (Hebrew)</a> and<a class="gold" href="/esek/qr/en/">styled QR code</a>.</p>
+  <h3>What to write in a sale flyer</h3>
+  <p>A good flyer answers four questions in one second: what you get, how much it costs, until when, and how to get there. That is why the headline is short ("2 family pizzas for ₪79"), the price is big, and the end date is clear ("until Thursday, Nov 20"). When you also show the regular price next to the sale price, the customer sees right away how much they save. The conditions ("pickup only", "while supplies last") go in small print, but do write them.</p>
+  <h3>Where to post</h3>
+  <p>A WhatsApp Status reaches all of the business's contacts, so it is the first place for a small business. After that come neighborhood groups, an Instagram Story and a Facebook post. Hang the printed page in the shop window and by the register. Want people to reach your menu or website too? Add a <a class="gold" href="/esek/qr/en/">styled QR code</a> that leads to it, and for freer design there is the <a class="gold" href="/kelim/tochen/studio/en/">design studio</a>.</p>
+  <h3>Examples of sale wording that works</h3>
+  <p>"Only until Thursday: buy one, get one free on all salads", "20% off for everyone who comes with this ad", "Free delivery on orders over ₪150". A good sale is clear, short and has an end date: people act when they know it ends. Write both the old and the new price, and use a real photo of the product. And for the exact math of what it costs after the discount: <a class="gold" href="/kesef/achuzim/hanacha/">discount calculator (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Sale flyer maker: how it works and what it is made for</h2>
+<p>This sale flyer maker builds the image on your own phone or computer. You fill in a short form, watch the preview change, and then share, save, copy or print the result. The flyer is made for businesses in Israel: prices are shown with the shekel sign (&#8362;), the example phone number and address are Israeli, and the finished image is meant for the places where Israeli customers look, such as WhatsApp Status, neighborhood groups, Instagram and Facebook. You can type your own text in any language, and it appears on the flyer exactly as you wrote it.</p>
+<h3>What each field is for</h3>
+<p>The business name is limited to 50 characters, the headline to 30, and the optional tag (for example "This week only") to 24. "What is on sale" takes up to 200 characters, and the price fields take up to 12 characters each. The end date line takes up to 50 characters, the fine print up to 90, and the contact line up to 70. Short text reads better on a phone screen, so keep each field to the point.</p>
+<h3>Seven designs and three sizes</h3>
+<p>Choose from pizza red, sunny yellow, fresh green, coffee shop, bakery pink, black and gold, or clean white. The "Tall" size is 1080 by 1920 pixels, the full-screen shape for WhatsApp Status and Stories. "Square" is meant for Instagram and groups, and "Wide" for Facebook. Pick the size first, then check the preview before you share.</p>
+<h3>Share, save, copy or print</h3>
+<p>Use "Share the image" to send it straight to an app, or "Save the image" to keep it in your gallery and attach it later. "Copy as text" gives you the same offer as plain text for a message or a post, and "Print for the window" opens a page sized for a sheet of A5 paper that you can hang in the shop window or by the register. On a phone, if the image is only saved, open Status or Facebook and attach it from the gallery.</p>
+<h3>Check the flyer before you post</h3>
+<p>A sale is a commitment, so read the flyer once as a customer would. Does it say what is included, the price, and the end date? Is the fine print there ("pickup only", "while supplies last")? The image is created on your device and is not saved by us.</p>
+<h3>A note about the corner blessing</h3>
+<p>The optional corner mark is the Hebrew abbreviation <span lang="he" dir="rtl">&#1489;&#1505;&quot;&#1491;</span>, a traditional line some Israeli business owners write at the top of a page. It is off by default, so leave it unchecked if it does not fit your business.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I make a sale flyer for Status?</summary><p>Fill in what is on sale, the price and the end date, choose "Tall", and share.</p></details>
+  <details><summary>Can I show a before and after price?</summary><p>Yes. Also fill in the regular price (optional), and the flyer shows it next to the sale price.</p></details>
+  <details><summary>Is there a version to print?</summary><p>Yes, "Print for the window".</p></details>
+  <details><summary>Is it free?</summary><p>Yes, with no sign-up.</p></details>
+  <details><summary>What must appear in a sale flyer?</summary><p>What is included, the price, and until when the sale is valid. It also helps to add conditions, such as "while supplies last", to avoid misunderstandings.</p></details>
+  <details><summary>Which size fits a WhatsApp Status?</summary><p>Choose "Tall". It is the size that fills the whole screen in Status and Stories.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes. The page opens in the browser on your phone or computer, and you do not need to install anything.</p></details>
+  <details><summary>Can I use the sale flyer maker in English?</summary><p>Yes. The page and the form are in English, and you can type your own text in any language. The flyer shows your text exactly as you wrote it. The price is shown in shekels (₪).</p></details>
+  <details><summary>Does it only work for businesses in Israel?</summary><p>It is built for Israeli businesses: prices use the shekel sign (₪) and the examples use Israeli phone numbers and addresses. You can still try it from anywhere, because the flyer is created in your browser.</p></details>
+  <details><summary>Is my flyer saved anywhere?</summary><p>No. The image is created on your phone or computer and is not saved by us.</p></details>
+</section>
+<!--/seo-txt-->
