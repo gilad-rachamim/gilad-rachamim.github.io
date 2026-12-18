@@ -66,7 +66,7 @@ function render(){
   var b=chips.querySelectorAll('button');
   for(var i=0;i<b.length;i++){var on=b[i].getAttribute('data-c')===(q.value.trim()?'all':cur);b[i].setAttribute('aria-pressed',on?'true':'false')}
 }
-var SENT=[["p1",[["s_rest","מסעדה ואוכל"],["s_taxi","תחבורה ודרכים"],["s_doc","רופא ובריאות"],["s_shuk","שוק וקניות"]]]];
+var SENT=[["p1",[["s_rest","מסעדה ואוכל"],["s_taxi","תחבורה ודרכים"],["s_doc","רופא ובריאות"],["s_shuk","שוק וקניות"]]],["p2",[["s_intro","היכרות ושיחה"],["s_fam","משפחה וחברים"],["s_work","עבודה ומשרד"],["s_phone","טלפון ותקשורת"]]]];
 var sentOn=false,sentBusy=false;
 function loadSent(){
   if(sentOn||sentBusy||!SENT.length||!window.fetch)return;
