@@ -1,0 +1,107 @@
+<!--meta {
+ "site": "esek",
+ "nav": "tmchur",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "esek_tmchur_en",
+ "title": "Recipe cost calculator: dish cost, menu price and profit",
+ "description": "Recipe cost calculator for food businesses: enter ingredients and prices, get the cost per dish, a suggested price with VAT and your profit. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you cost a dish in a restaurant?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Work out the cost of all the ingredients in the dish, add packaging and waste, and divide by the food cost percentage you want, usually 28 to 35 percent.\"}}, {\"@type\": \"Question\", \"name\": \"What is a good food cost percentage?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Around 30 percent of the sale price without VAT. It depends on the type of dish and the business.\"}}, {\"@type\": \"Question\", \"name\": \"Should I calculate with VAT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Calculate the cost without VAT, and the menu price with VAT. The calculator shows both.\"}}, {\"@type\": \"Question\", \"name\": \"What is waste?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ingredients that spoiled, spilled or were left on the plate. The default is 5 percent, and you can change it.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate an ingredient that I buy by the kilo and use in grams?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter the price per kilo, 1000 as the package amount, and the grams used in the dish. Both amounts must be in the same unit.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. No sign-up and no ads, and the data stays on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on your phone and on your computer, and you do not need to install anything.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate the food cost percentage?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divide the cost of the dish by the sale price before VAT and multiply by one hundred.\"}}, {\"@type\": \"Question\", \"name\": \"Is delivery packaging included in the cost?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, if the dish is also sold for delivery. Add it in the packaging field.\"}}, {\"@type\": \"Question\", \"name\": \"How often should I recalculate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"When a supplier raises a price, and at least once a quarter.\"}}, {\"@type\": \"Question\", \"name\": \"Is my data saved on a server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is saved only on your phone.\"}},{\"@type\": \"Question\", \"name\": \"Does the recipe cost calculator work for any currency?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The screens and results are shown in shekels (₪), and the default VAT is the Israeli 18%. The arithmetic works with any numbers you enter, but the tool is made for Israeli food businesses.\"}},{\"@type\": \"Question\", \"name\": \"How is the suggested price rounded?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The suggested menu price is rounded up to the next whole shekel, after VAT is added.\"}},{\"@type\": \"Question\", \"name\": \"What do the 28% and 35% mean in the result?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"If your current price gives a food cost of 28% or less, the calculator calls it excellent. Up to 35% it is fine for a food business, and above that it is marked as high.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-tmchur-en.js\" defer></script>",
+ "og_title": "Recipe cost calculator: what a dish costs and what to charge – free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Dish costing",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Recipe cost calculator: cost, menu price and profit per dish</h1>
+  <p class="sub">Write what goes into the dish and what you paid, and see what the dish costs you, what price to charge and what is left in your pocket. Free, on your phone, no sign-up.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="tm-form" novalidate>
+    <div class="field"><label for="tm-dish">Dish name</label><input id="tm-dish" type="text" maxlength="60" placeholder="For example: 200 g hamburger"></div>
+    <div class="field"><span class="lbl">Ingredients in the dish</span>
+      <div id="tm-rows" class="tm-rows"></div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-add">+ Add ingredient</button>
+      <button class="btn btn-line btn-sm" type="button" id="tm-sample">Fill in a hamburger example</button>
+      <p class="es-hint">In each row: what you bought, what you paid, how much is in the package and how much goes into the dish, in the same unit. For example, a kilo of tomatoes for ₪8 and 150 g in the dish: price <code>8</code>, package <code>1000</code>, in the dish <code>150</code>. If you already know the ingredient's cost per dish, write only the price and leave the rest empty.</p>
+    </div>
+    <div class="es-row">
+      <div class="field"><label for="tm-pack">Packaging per dish (₪)</label><input id="tm-pack" type="text" inputmode="decimal" maxlength="8" placeholder="0.80"></div>
+      <div class="field"><label for="tm-waste">Waste and spoilage (%)</label><input id="tm-waste" type="text" inputmode="decimal" maxlength="5" value="5"></div>
+    </div>
+    <div class="es-row">
+      <div class="field"><label for="tm-target">Target food cost percentage</label><input id="tm-target" type="text" inputmode="decimal" maxlength="5" value="30"></div>
+      <div class="field"><label for="tm-vat">VAT (%)</label><input id="tm-vat" type="text" inputmode="decimal" maxlength="5" value="18"></div>
+    </div>
+    <div class="es-row">
+      <div class="field"><label for="tm-price">Current menu price, including VAT <span class="opt">(optional)</span></label><input id="tm-price" type="text" inputmode="decimal" maxlength="8" placeholder="58"></div>
+      <div class="field"><label for="tm-qty">Dishes sold per month <span class="opt">(optional)</span></label><input id="tm-qty" type="text" inputmode="numeric" maxlength="6" placeholder="400"></div>
+    </div>
+    <button class="btn btn-gold btn-block" type="submit">Calculate the dish</button>
+    <p class="privacy">Your data stays on your phone and is not sent anywhere.</p>
+  </form>
+  <div class="res" id="tm-res" data-brand-result aria-live="polite" hidden></div>
+  <div class="share-row" id="tm-share" hidden>
+    <button class="btn btn-gold btn-sm" type="button" id="tm-copy">Copy the summary</button>
+    <a class="btn btn-line btn-sm" id="tm-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+  </div>
+  <p class="disclaimer">The calculation is a general estimate and not professional advice. Cost percentages differ between types of business, and wages, rent and electricity are not included in the food cost. The default VAT rate is 18%, and check that it is up to date.</p>
+  <p class="disclaimer">Part of<a class="gold" href="/esek/">Small Business Tools (Hebrew)</a>. Is something missing? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Recipe costing: why it is the first thing to check</h2>
+  <p>Most small food businesses set a price based on what the competitor down the street charges. The problem is that the competitor has different suppliers, a different rent and a different amount of waste. Recipe costing tells you what your dish really costs, and from there you get a price that leaves a profit. The calculator does it in a minute, without a spreadsheet.</p>
+  <h3>How to cost a dish, step by step</h3>
+  <p>List every ingredient in the dish, including the oil, the sauce, the bun and the side salad. For each ingredient, work out what the amount in the dish costs: the price of the package divided by the amount in the package, times the amount in the dish. Add the packaging for delivery or takeaway, and a small waste percentage for things that spoil or are left on the plate. The total is the cost of the dish.</p>
+  <p>Then divide the cost by the food cost percentage you want. If a dish costs ₪14 and you want 30 percent, the price before VAT is 14 divided by 0.30, about ₪46.7. Add VAT and you get the price to write on the menu.</p>
+  <h3>What is a good food cost percentage</h3>
+  <p>In food businesses it is common to aim for around 30 percent of the sale price before VAT, and to check each dish separately. Pizza, pasta and dough dishes usually come out lower, and meat and fish dishes higher. A dish with a high percentage is not necessarily bad: if it brings in customers and sells drinks and dessert with it, it can be the marketing tool of the menu. That is why the calculator also shows the profit per dish and the monthly profit.</p>
+  <h3>Price without VAT and with VAT</h3>
+  <p>Food cost and profit are calculated without VAT, because VAT goes to the state. The price on the menu is the price with VAT. If the customer pays ₪58, your income from the dish is only ₪49.2. The calculator separates the two so you do not make a mistake.</p>
+  <h3>What to do after the calculation</h3>
+  <p>Update the price in the<a class="gold" href="/esek/tafrit/">digital menu (Hebrew)</a> and print a new QR code for the table, and run a sale with a <a class="gold" href="/esek/mivtza/">sale ad for your status (Hebrew)</a> only on dishes where the profit leaves room for a discount. To open a new business there is a <a class="gold" href="/esek/ptiha/">business opening checklist (Hebrew)</a>, and to send messages to customers there is a <a class="gold" href="/esek/tfutsa/">WhatsApp broadcast list (Hebrew)</a>. All the tools are free: <a class="gold" href="/esek/">All the small business tools (Hebrew)</a>.</p>
+  <h3>Common mistakes in costing</h3>
+  <p>The first mistake is forgetting small ingredients: oil, spices, a napkin, a box and a bag. Each costs a few agorot, but together they can add up to several shekels per dish. The second mistake is calculating with a supplier's sale price that will not come back. Calculate with the regular price, and treat a sale as a bonus. The third mistake is ignoring waste, because vegetables spoil and some food comes back on the plate.</p>
+  <h3>How to use the result</h3>
+  <p>The suggested price is a starting point and not a verdict. Compare it with what customers in your area are willing to pay, and if it is too high, check whether you can reduce the portion, replace an ingredient or add an extra that justifies a price. A dish that sells well and costs a lot is still worth it if it brings customers who also buy drinks and dessert.</p>
+  <h3>How often to recalculate</h3>
+  <p>Ingredient prices change, so repeat the calculation every time a supplier raises a price, and at least once a quarter. The tool keeps the data on your phone, so you can update only what changed.</p>
+  <p>Is the reporting date coming up? <a class="gold" href="/kelim/cheshbon/doch-maam/">VAT report from invoices (Hebrew)</a>, free.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Recipe cost calculator: how the numbers are worked out</h2>
+<p>This calculator is made for food businesses in Israel. Prices are in shekels (₪), and the default VAT rate is 18%, the Israeli rate at the time of writing. You can change the VAT rate, so it is also useful if you want to test other numbers. Always check that the rate is current before you rely on a price.</p>
+<h3>The formula behind the result</h3>
+<p>For each ingredient, the cost in the dish is the price you paid, divided by the amount in the package, times the amount in the dish. The ingredients and the packaging are added together, and the waste percentage is then added on top of that sum. The default waste is 5%. The result is the cost of the dish.</p>
+<h3>From cost to menu price</h3>
+<p>The price before VAT is the cost divided by your target food cost percentage. The default target is 30%, and if you enter a number outside the range of 0 to 100, the tool goes back to 30%. VAT is then added, and the suggested menu price is rounded up to the next whole shekel. A small table also shows the menu price at 25%, 30% and 35% food cost, so you can compare.</p>
+<h3>Reading the verdict on your current price</h3>
+<p>If you type the price on your menu today, the calculator takes the VAT out of it and shows your real food cost percentage and your profit per dish. A food cost of 28% or less is marked as excellent, up to 35% as fine for a food business, and above that as high. If you also enter the number of dishes sold per month, you see the monthly profit from the dish, and what it would be at the suggested price.</p>
+<h3>What is not included</h3>
+<p>The profit shown is before fixed expenses. Wages, rent, electricity and other overhead are not part of the food cost, so a dish can look profitable here and still need a higher price to cover your whole business. Your data is kept only in your browser on your device, so you can come back and update a single ingredient.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you cost a dish in a restaurant?</summary><p>Work out the cost of all the ingredients in the dish, add packaging and waste, and divide by the food cost percentage you want, usually 28 to 35 percent.</p></details>
+  <details><summary>What is a good food cost percentage?</summary><p>Around 30 percent of the sale price without VAT. It depends on the type of dish and the business.</p></details>
+  <details><summary>Should I calculate with VAT?</summary><p>Calculate the cost without VAT, and the menu price with VAT. The calculator shows both.</p></details>
+  <details><summary>What is waste?</summary><p>Ingredients that spoiled, spilled or were left on the plate. The default is 5 percent, and you can change it.</p></details>
+  <details><summary>How do I calculate an ingredient that I buy by the kilo and use in grams?</summary><p>Enter the price per kilo, 1000 as the package amount, and the grams used in the dish. Both amounts must be in the same unit.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. No sign-up and no ads, and the data stays on your phone.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes. The page opens in the browser on your phone and on your computer, and you do not need to install anything.</p></details>
+  <details><summary>How do I calculate the food cost percentage?</summary><p>Divide the cost of the dish by the sale price before VAT and multiply by one hundred.</p></details>
+  <details><summary>Is delivery packaging included in the cost?</summary><p>Yes, if the dish is also sold for delivery. Add it in the packaging field.</p></details>
+  <details><summary>How often should I recalculate?</summary><p>When a supplier raises a price, and at least once a quarter.</p></details>
+  <details><summary>Is my data saved on a server?</summary><p>No. It is saved only on your phone.</p></details>
+  <details><summary>Does the recipe cost calculator work for any currency?</summary><p>The screens and results are shown in shekels (₪), and the default VAT is the Israeli 18%. The arithmetic works with any numbers you enter, but the tool is made for Israeli food businesses.</p></details>
+  <details><summary>How is the suggested price rounded?</summary><p>The suggested menu price is rounded up to the next whole shekel, after VAT is added.</p></details>
+  <details><summary>What do the 28% and 35% mean in the result?</summary><p>If your current price gives a food cost of 28% or less, the calculator calls it excellent. Up to 35% it is fine for a food business, and above that it is marked as high.</p></details>
+</section>
+<!--/seo-txt-->
