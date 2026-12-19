@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "minuyim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "minuyim_fr",
+ "title": "Suivi des abonnements : ce que vous coûtent vos applis | Les outils de Gilad Rachamim",
+ "description": "Suivi des abonnements dans une seule liste : voyez le coût par mois et par an, ce que vous n’utilisez presque pas et ce que vous économiseriez. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment savoir à quels abonnements je suis inscrit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sur le relevé de carte du dernier mois, vous voyez tous les débits fixes, même ceux que vous avez oubliés.\"}}, {\"@type\": \"Question\", \"name\": \"Combien je dépense en abonnements par an ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez les abonnements et les prix, et l’outil calcule tout seul : par mois, par an et sur dix ans.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on exporter vers Excel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Enregistrer dans un fichier Excel ».\"}}, {\"@type\": \"Question\", \"name\": \"Les données sont-elles conservées chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elles sont conservées uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que ça marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone et de l’ordinateur, sans rien installer.\"}}]}</script>",
+ "og_title": "Combien ça me coûte vraiment : mes abonnements",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Combien ça me coûte vraiment",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Suivi des abonnements : combien ça me coûte</h1>
+  <p class="sub">Chaque abonnement semble petit à part. Ensemble, sur une année, c’est déjà une somme. Voyons.</p>
+</header>
+
+<div class="tool" id="minuyim">
+  <section class="box" aria-labelledby="m-h">
+    <h2 id="m-h">Mes abonnements</h2>
+    <p class="note">Touchez un nom pour l’ajouter vite, puis indiquez le prix. Marquez ensuite combien vous utilisez chacun.</p>
+    <div class="chips" id="m-chips" aria-label="Ajout rapide">
+      <button type="button">Netflix</button><button type="button">Spotify</button><button type="button">YouTube Premium</button><button type="button">Disney+</button><button type="button">yes / HOT / Cellcom tv</button><button type="button">Apple / iCloud</button><button type="button">Google One</button><button type="button">Salle de sport</button><button type="button">Amazon Prime</button><button type="button">Appli de livres</button><button type="button">Journal</button><button type="button">Services cloud</button><button type="button">Jeux</button><button type="button">ChatGPT / Claude</button>
+    </div>
+    <div class="lrows" id="m-list"></div>
+    <button class="add" type="button" id="m-add">+ Autre abonnement</button>
+    <button class="add" type="button" id="m-import" hidden>Importer les débits récurrents depuis « Analyse de relevé de carte »</button>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl">Tous les abonnements ensemble, par an</div>
+    <div class="big" id="m-year">₪0</div>
+    <div class="sub2" id="m-month">0 ₪ par mois</div>
+    <div class="stats">
+      <div><b id="m-count">0</b><span>Abonnements</span></div>
+      <div><b id="m-day">₪0</b><span>Par jour</span></div>
+      <div><b id="m-10">₪0</b><span>Sur dix ans</span></div>
+    </div>
+  </section>
+
+  <section class="cancel-box" id="m-cancel" aria-live="polite" hidden></section>
+
+  <button class="big-btn" type="button" id="m-csv">Enregistrer dans un fichier Excel</button>
+  <p class="saved" id="m-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Enregistré uniquement sur votre téléphone. Astuce : sur le relevé de carte du dernier mois, vous voyez tous les débits fixes, même ceux que vous avez oubliés.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="minuyim">Effacer du téléphone</button></div>
+</div>
+
+<p class="not-advice"><b>C’est une calculette, pas un conseil.</b> C’est vous qui décidez quoi résilier. L’outil montre seulement ce que chaque chose coûte.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Combien coûtent tous mes abonnements par an</h2>
+  <p>Netflix, Spotify, Disney+, iCloud, salle de sport, une application à laquelle vous avez oublié vous être inscrit. Chaque abonnement seul paraît petit. Ensemble, sur un an, c’est déjà une somme sérieuse.</p>
+  <h3>Ajout en un clic</h3>
+  <p>Touchez le nom de l’abonnement, indiquez le prix, et c’est tout. Vous voyez le coût par mois, par an, par jour et sur dix ans. Vous pouvez aussi importer les débits récurrents depuis<a class="gold" href="/kesef/ashrai/fr/">l’analyse de relevé de carte</a>.</p>
+  <h3>Ce que vous n’utilisez presque pas</h3>
+  <p>Marquez combien vous utilisez chaque abonnement, et voyez ce que vous économiseriez en résiliant ce qui ne sert presque pas. La liste peut être enregistrée dans un fichier Excel.</p>
+  <p>C’est une calculette, pas un conseil : c’est vous qui décidez quoi résilier. Tout est enregistré uniquement sur votre téléphone.</p>
+  <h2>Suivi des abonnements : pourquoi on perd vite le contrôle</h2>
+  <p>On s’abonne en une minute, et le débit tombe chaque mois sans rien demander. Un mois d’essai gratuit devient un abonnement permanent, un prix augmente sans qu’on le remarque, et un service abandonné continue à débiter. C’est particulièrement vrai dans une famille, où chacun a ses abonnements. Quand tout est noté au même endroit, on voit le vrai montant : par mois, par an, et même sur dix ans.</p>
+  <h3>Comment mettre de l’ordre</h3>
+  <p>Ouvrez le relevé de carte du dernier mois et passez-le ligne par ligne. Chaque débit qui revient va dans la liste. À côté de chaque abonnement, indiquez à quel point vous l’utilisez vraiment. À la fin vous voyez ce que vous pouvez économiser en résiliant ce qui ne sert presque pas. La résiliation elle-même se fait auprès de la société, et il est utile de revoir la liste tous les quelques mois. Vous pouvez aussi enregistrer la liste dans un fichier Excel, et importer les débits récurrents depuis l’analyse de relevé de carte.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Un outil fait pour aider à économiser ne peut pas être un abonnement de plus. Pas d’inscription, pas de publicité, et aucun compte bancaire ni carte de crédit à connecter : vous saisissez vous-même, et tout reste uniquement sur votre téléphone.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment savoir à quels abonnements je suis inscrit ?</summary><p>Sur le relevé de carte du dernier mois, vous voyez tous les débits fixes, même ceux que vous avez oubliés.</p></details>
+  <details><summary>Combien je dépense en abonnements par an ?</summary><p>Notez les abonnements et les prix, et l’outil calcule tout seul : par mois, par an et sur dix ans.</p></details>
+  <details><summary>Peut-on exporter vers Excel ?</summary><p>Oui. Le bouton « Enregistrer dans un fichier Excel ».</p></details>
+  <details><summary>Les données sont-elles conservées chez vous ?</summary><p>Non. Elles sont conservées uniquement sur votre téléphone.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Est-ce que ça marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone et de l’ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Combien ça me coûte vraiment : tous les abonnements dans une liste, combien par mois et par an, et quoi résilier. Outil gratuit}}

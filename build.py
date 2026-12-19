@@ -370,12 +370,36 @@ NEFESH_JOIN = """<section class="join" id="join" aria-labelledby="join-h"><div c
   </form>
 </div></section>"""
 
-def nefesh_blocks(html):
-    html = html.replace("{{N:help}}", NEFESH_HELP)
-    join = NEFESH_JOIN.format(ready="1" if KELIM_JOIN_READY else "0", endpoint=LEAD_ENDPOINT)
+# ---------- גרסאות צרפתיות לחלקים הקבועים (דפי /fr/) ----------
+def fr_foot(home, label, text, extra=""):
+    return ("""<div class="tool-foot">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="%s" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a></div>
+  <div data-install-wrap hidden><button class="btn btn-line btn-sm" type="button" data-install>Installer sur le téléphone, comme une application</button>
+    <p class="ios-tip" id="ios-tip" hidden>Sur iPhone : touchez le bouton de partage <b>⬆︎</b> en bas de Safari, puis « Sur l’écran d’accueil ».%s</p></div>
+  <p class="note" style="margin-top:.8rem"><a class="gold" href="%s">%s (en hébreu)</a> · Gratuit · Sans inscription · Les données restent sur votre téléphone</p>
+</div>""" % (text, extra, home, label))
+
+NEFESH_HELP_FR = """<aside class="help-strip" aria-label="Aide immédiate"><div class="in"><span>Ça ne va pas, là ?</span><a class="rega" href="/nefesh/rega/fr/">Écran moment difficile ←</a><a href="tel:*8944" data-line="8944">Nefesh Ahat <span dir="ltr">*8944</span></a><a href="tel:1201" data-line="1201">ERAN <span dir="ltr">1201</span></a><a href="tel:*3362" data-line="3362">NATAL <span dir="ltr">*3362</span></a></div></aside>"""
+
+NEFESH_JOIN_FR = """<section class="join" id="join" aria-labelledby="join-h"><div class="in">
+  <h2 id="join-h">Rester en contact ?</h2>
+  <p>Si cela vous a aidé, vous pouvez rejoindre la famille des outils : un e-mail par semaine au maximum, avec un nouvel outil, un mot gentil et parfois un avantage. Les outils fonctionneront toujours, même sans cela.</p>
+  <form class="lead-form" id="join-form" data-ready="{ready}" action="{endpoint}" method="POST">
+    <div class="hp" aria-hidden="true"><label>Ne remplissez pas ce champ <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field"><label for="j-name">Prénom</label><input id="j-name" name="fname" type="text" autocomplete="given-name" required maxlength="40"></div>
+    <div class="field"><label for="j-mail">E-mail</label><input id="j-mail" name="mail" type="email" autocomplete="email" required dir="ltr" placeholder="name@gmail.com"></div>
+    <label class="check"><input type="checkbox" required> <span>Je souhaite recevoir des e-mails de la famille des outils (nouveaux outils, actualités, parfois des avantages). Désinscription en un clic à tout moment.</span></label>
+    <button class="btn btn-gold btn-block" type="submit">Rejoindre</button>
+    <p class="privacy">Seuls le prénom et l’e-mail sont enregistrés, chez Gilad uniquement, et ne sont transmis à personne. Ce que vous écrivez dans les outils n’est envoyé nulle part. Vous pouvez demander la suppression à tout moment. <a href="/mohel/privacy/">Confidentialité (en hébreu)</a></p>
+  </form>
+</div></section>"""
+
+def nefesh_blocks(html, lang=None):
+    html = html.replace("{{N:help}}", NEFESH_HELP_FR if lang == "fr" else NEFESH_HELP)
+    join = (NEFESH_JOIN_FR if lang == "fr" else NEFESH_JOIN).format(ready="1" if KELIM_JOIN_READY else "0", endpoint=LEAD_ENDPOINT)
     html = html.replace("{{N:join:wait}}", join.replace('class="join"', 'class="join wait"', 1))
     html = html.replace("{{N:join}}", join)
-    return re.sub(r"\{\{N:foot:([^}]+)\}\}", lambda m: NEFESH_FOOT.format(text=m.group(1)), html)
+    return re.sub(r"\{\{N:foot:([^}]+)\}\}", lambda m: fr_foot("/nefesh/", "Tous les outils bien-être", m.group(1), " Il s’ouvre alors comme une application, même hors connexion.") if lang == "fr" else NEFESH_FOOT.format(text=m.group(1)), html)
 
 # ---------- כלים לכסף: פוטר קבוע בכל כלי ----------
 KESEF_FOOT = """<div class="tool-foot">
@@ -385,8 +409,8 @@ KESEF_FOOT = """<div class="tool-foot">
   <p class="note" style="margin-top:.8rem"><a class="gold" href="/kesef/">כל הכלים לכסף</a> · חינם · בלי הרשמה · הנתונים נשארים בטלפון שלך</p>
 </div>"""
 
-def kesef_blocks(html):
-    return re.sub(r"\{\{K:foot:([^}]+)\}\}", lambda m: KESEF_FOOT.format(text=m.group(1)), html)
+def kesef_blocks(html, lang=None):
+    return re.sub(r"\{\{K:foot:([^}]+)\}\}", lambda m: fr_foot("/kesef/", "Tous les outils pour l’argent", m.group(1)) if lang == "fr" else KESEF_FOOT.format(text=m.group(1)), html)
 
 # מספר גרסה לכל קובץ ב-/assets/ (?v=<טביעה של התוכן>): כשהקובץ משתנה הכתובת משתנה,
 # ולכן ה-service worker והדפדפן לא מגישים את הגרסה הישנה מהשמור (נצפה ב-08.11 בכלי מי שברך).
@@ -1842,9 +1866,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if "{{mapa}}" in content:
         content = content.replace("{{mapa}}", mapa_html())
     if meta.get("site") == "nefesh":
-        content = nefesh_blocks(content)
+        content = nefesh_blocks(content, "fr" if "/fr/" in "/" + path.relative_to(SRC).as_posix() else None)
     if meta.get("site") == "kesef":
-        content = kesef_blocks(content)
+        content = kesef_blocks(content, "fr" if "/fr/" in "/" + path.relative_to(SRC).as_posix() else None)
     rel = path.relative_to(SRC).as_posix()            # e.g. mohel/moed/index.html
     out = ROOT / rel
     url_path = "/" + rel[:-len("index.html")] if rel.endswith("index.html") else "/" + rel
@@ -1938,7 +1962,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
             "lead_endpoint": LEAD_ENDPOINT,
             "site_css": "".join(f'<link rel="stylesheet" href="{c}">' for c in site.get("css", [])),
         })
-        rep["foot"] += "".join(f'<script src="{j}" defer></script>' for j in site.get("js", []))
+        lg = re.search(r"/(fr)/", url_path)  # דף צרפתי טוען את גרסת -fr.js של סקריפט התחום, אם יש
+        rep["foot"] += "".join(f'<script src="{j}" defer></script>' for j in (
+            j[:-3] + "-fr.js" if lg and os.path.exists(j.lstrip("/")[:-3] + "-fr.js") else j for j in site.get("js", [])))
         if url_path in NEWSBAR_PAGES:
             rep["foot"] += '<script src="/assets/news-bar.js" defer></script>'
         if not meta.get("no_precache"):  # דפים רבים מאותו סוג (פרקי תהילים): לא נשמרים מראש בטלפון, רק כשנכנסים אליהם

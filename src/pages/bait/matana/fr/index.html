@@ -1,0 +1,88 @@
+<!--meta {
+ "site": "bait",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "bait_matana_fr",
+ "title": "Idée cadeau selon le budget : la cagnotte de groupe | Les outils de Gilad Rachamim",
+ "description": "Idée cadeau selon le budget : offrez-la à plusieurs. Lancez une collecte, chacun note son nom et sa somme, et tous voient le total et ce qui manque.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment organiser un cadeau pour la jardinière ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lancez une collecte avec la somme et le mode de paiement, envoyez le lien au groupe des parents, et chaque parent s’inscrit. Tout le monde voit la somme réunie.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on masquer ce que chacun a donné ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Cochez « afficher seulement les noms ».\"}}, {\"@type\": \"Question\", \"name\": \"L’outil transfère-t-il l’argent ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il fait seulement le suivi. On paie de la façon indiquée par l’organisateur.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il s’inscrire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout est dans le lien, sans application.\"}}, {\"@type\": \"Question\", \"name\": \"Combien chaque parent donne-t-il pour le cadeau de la jardinière ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il n’y a pas de règle fixe. Beaucoup de groupes choisissent 20 à 30 ₪ par parent, pour que chacun puisse participer. L’outil permet de laisser le montant libre et de masquer ce que chacun a donné.\"}}, {\"@type\": \"Question\", \"name\": \"Comment relancer ceux qui n’ont pas payé, sans les gêner ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envoyez au groupe la mise à jour de l’outil, avec la somme réunie et ce qui manque. C’est un rappel général pour tous, sans nommer personne.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on collecter par Bit ou PayBox ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Dans le champ « Comment paie-t-on ? », indiquez le numéro de téléphone pour Bit ou le lien du groupe PayBox. L’outil lui-même ne transfère pas d’argent, il suit seulement qui participe.\"}}]}</script>",
+ "og_title": "Cadeau de groupe – combien a-t-on déjà réuni ?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Cadeau de groupe",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Idée cadeau selon le budget : le cadeau de groupe</h1>
+  <p class="sub">Lancez une collecte, envoyez-la au groupe, et chacun note ce qu’il donne. Tout le monde voit la somme réunie et ce qui manque.</p>
+</header>
+<div class="tool bt" id="mt-root">
+  <div id="mt-edit" hidden>
+    <h2>La collecte</h2>
+    <div class="ms-form">
+      <label>Pour qui est le cadeau ? <input id="mt-t" type="text" maxlength="60" placeholder="Cadeau pour Michal, la jardinière, fin d’année"></label>
+      <label>Combien voulez-vous réunir ? <span>(₪, facultatif)</span> <input id="mt-g" type="number" inputmode="numeric" min="0" placeholder="600"></label>
+      <label>Comment paie-t-on ? <span>(facultatif)</span> <input id="mt-p" type="text" maxlength="80" placeholder="Bit ou PayBox à Dany, ou en espèces au gan"></label>
+      <label>Jusqu’à quand ? <span>(facultatif)</span> <input id="mt-d" type="text" maxlength="60" placeholder="Jusqu’à jeudi"></label>
+      <label style="display:flex;gap:.6rem;align-items:center;font-weight:400"><input id="mt-h" type="checkbox" style="width:1.3rem;height:1.3rem;accent-color:var(--gold)"> Afficher seulement les noms, sans les montants</label>
+    </div>
+    <div class="tools"><button class="btn btn-gold" type="button" id="mt-go">Lancer la collecte ←</button></div>
+  </div>
+
+  <div id="mt-view" hidden>
+    <div class="mv-head"><h2 id="mt-title"></h2><p id="mt-when"></p></div>
+    <div class="mt-meter"><div class="track"><div class="fill" id="mt-bar"></div></div><p id="mt-sum" aria-live="polite"></p></div>
+    <div class="mv-banner" id="mt-pay" hidden><b>Comment payer :</b> <span id="mt-pay-t"></span></div>
+    <form class="box" id="mt-join">
+      <b style="color:var(--cream)">Je participe aussi</b>
+      <div class="row" style="margin-top:.5rem"><input id="mt-me" type="text" maxlength="25" placeholder="Mon nom" autocomplete="given-name" aria-label="Mon nom"><input id="mt-amt" type="number" inputmode="decimal" min="1" placeholder="₪" aria-label="Montant" style="flex:0 0 5.5rem"></div>
+      <div class="mt-amts"><button type="button" class="chip" data-amt="20">20 ₪</button><button type="button" class="chip" data-amt="30">30 ₪</button><button type="button" class="chip" data-amt="50">50 ₪</button><button type="button" class="chip" data-amt="100">100 ₪</button></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.6rem"><button class="btn btn-gold btn-sm" type="submit">M’inscrire</button></div>
+    </form>
+    <h2>Qui participe déjà</h2>
+    <ul class="mv-list" id="mt-list"></ul>
+    <div class="mv-banner" id="mt-nudge" hidden>Pour que tout le monde voie la mise à jour, envoyez le message au groupe.</div>
+    <div class="tools">
+      <a class="btn btn-gold" href="#" id="mt-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer la mise à jour au groupe</a>
+      <button class="btn btn-line btn-sm" type="button" id="mt-copy">Copier le lien</button>
+      <button class="btn btn-line btn-sm" type="button" id="mt-editbtn">Modifier</button>
+      <button class="btn btn-line btn-sm" type="button" id="mt-new">Nouvelle collecte</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <b style="color:var(--cream)">Bon à savoir</b>
+    <p class="muted" style="margin-top:.3rem">L’outil ne transfère pas d’argent, il aide seulement à suivre qui participe. Le paiement se fait de la façon indiquée par l’organisateur. Toute la liste est contenue dans le lien : ouvrez donc toujours le lien du <b>dernier</b> message du groupe.</p>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un cadeau de groupe sans pagaille : chacun note ce qu’il donne et tout le monde voit la somme réunie. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Réunir l’argent d’un cadeau en groupe, sans pagaille</h2>
+  <p>Un cadeau pour la jardinière, l’enseignant en fin d’année, un ami qui se marie ou mamie. Au lieu de suivre dans le groupe qui a déjà payé, lancez une collecte, envoyez-la au groupe, et chacun note son nom et sa somme.</p>
+  <h3>Tout le monde voit la somme réunie</h3>
+  <p>Indiquez pour qui est le cadeau, la somme visée, comment payer et jusqu’à quand. Tout le monde voit la somme réunie et ce qui manque. Vous pouvez afficher seulement les noms, sans les montants.</p>
+  <h3>L’outil ne transfère pas d’argent</h3>
+  <p>Il aide seulement à suivre qui participe. Le paiement se fait de la façon indiquée par l’organisateur, par exemple Bit ou PayBox. Toute la liste est contenue dans le lien : ouvrez toujours le lien du dernier message.</p>
+  <p>Aussi pour le groupe : <a class="gold" href="/bait/mevi/">Qui apporte quoi (en hébreu)</a>.</p>
+  <h3>Des idées de cadeaux de groupe</h3>
+  <p>Un cadeau pour la jardinière ou l’enseignant en fin d’année, pour un collègue qui se marie ou vient d’avoir un enfant, un cadeau de départ pour un employé, un anniversaire rond pour papi, ou une participation aux soins d’un ami qui a besoin d’aide. Dans tous ces cas, le problème n’est pas le cadeau mais le suivi : qui a déjà payé, combien a été réuni et qui n’a pas répondu. Ici, tout tient dans une seule liste visible par tous.</p>
+  <h3>Combien donne chacun ?</h3>
+  <p>La plupart des groupes choisissent une petite somme fixe, par exemple 20 ou 30 ₪ par parent, pour que chacun puisse participer sans gêne. Vous pouvez aussi laisser le montant libre et cocher « afficher seulement les noms » pour que personne ne se sente observé. Quand vous fixez un objectif (« nous voulons réunir 600 ₪ »), tout le monde voit ce qui manque, et c’est en général ce qui décide les retardataires.</p>
+  <h3>Un message qui rappelle en douceur</h3>
+  <p>Au lieu d’écrire à chacun en privé, envoyez au groupe la mise à jour de l’outil : « 420 ₪ réunis sur 600, plus que trois jours pour le cadeau ». Un rappel qui ne gêne personne. Pour rédiger un message plus joli, avec gras et listes, aidez-vous de<a class="gold" href="/kelim/tochen/wa/fr/">l’éditeur de messages WhatsApp</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment organiser un cadeau pour la jardinière ?</summary><p>Lancez une collecte avec la somme et le mode de paiement, envoyez le lien au groupe des parents, et chaque parent s’inscrit. Tout le monde voit la somme réunie.</p></details>
+  <details><summary>Peut-on masquer ce que chacun a donné ?</summary><p>Oui. Cochez « afficher seulement les noms ».</p></details>
+  <details><summary>L’outil transfère-t-il l’argent ?</summary><p>Non. Il fait seulement le suivi. On paie de la façon indiquée par l’organisateur.</p></details>
+  <details><summary>Faut-il s’inscrire ?</summary><p>Non. Tout est dans le lien, sans application.</p></details>
+  <details><summary>Combien chaque parent donne-t-il pour le cadeau de la jardinière ?</summary><p>Il n’y a pas de règle fixe. Beaucoup de groupes choisissent 20 à 30 ₪ par parent, pour que chacun puisse participer. L’outil permet de laisser le montant libre et de masquer ce que chacun a donné.</p></details>
+  <details><summary>Comment relancer ceux qui n’ont pas payé, sans les gêner ?</summary><p>Envoyez au groupe la mise à jour de l’outil, avec la somme réunie et ce qui manque. C’est un rappel général pour tous, sans nommer personne.</p></details>
+  <details><summary>Peut-on collecter par Bit ou PayBox ?</summary><p>Oui. Dans le champ « Comment paie-t-on ? », indiquez le numéro de téléphone pour Bit ou le lien du groupe PayBox. L’outil lui-même ne transfère pas d’argent, il suit seulement qui participe.</p></details>
+</section>
+<!--/seo-txt-->

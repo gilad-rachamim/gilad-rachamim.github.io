@@ -1,0 +1,142 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "kranot",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kranot_fr",
+ "title": "Keren hishtalmout calcul : rendement et frais comparés | Les outils de Gilad Rachamim",
+ "description": "Keren hishtalmout calcul : comparez rendement et frais de votre fonds, gemel ou retraite avec les données du ministère des Finances. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment comparer un keren hishtalmout ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez la société et la filière, et voyez le rendement et les frais face à toutes les filières similaires, d’après Gemel Net.\"}}, {\"@type\": \"Question\", \"name\": \"Quand un keren hishtalmout est-il disponible ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En général six ans après l’ouverture du fonds. Saisissez l’année d’ouverture pour voir quand il devient disponible. Pour les détails exacts, adressez-vous à la société.\"}}, {\"@type\": \"Question\", \"name\": \"D’où viennent les données ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De Gemel Net et de Pension Net du ministère des Finances. Elles sont mises à jour une fois par mois.\"}}, {\"@type\": \"Question\", \"name\": \"L’outil recommande-t-il de changer de fonds ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il affiche uniquement des données. Avant toute décision, adressez-vous à un conseiller en retraite agréé.\"}}, {\"@type\": \"Question\", \"name\": \"Que sont les frais de gestion sur l’épargne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un pourcentage que la société prélève chaque année sur tout l’argent accumulé dans le fonds. Saisissez sur la page le montant du fonds et le pourcentage du relevé annuel pour voir le montant en shekels.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "og_title": "Suivi keren hishtalmout, gemel et retraite",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Suivi keren hishtalmout, gemel et retraite",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Keren hishtalmout calcul : comparer rendement et frais</h1>
+  <p class="sub">Choisissez votre fonds et voyez comment votre filière s’est comportée face à toutes les filières similaires du marché, et quels frais de gestion on vous prélève. D’après les données « Gemel Net » et « Pension Net » du ministère des Finances.</p>
+</header>
+
+<div class="tool" id="kranot">
+  <section class="box">
+    <h2>Quel fonds</h2>
+    <div class="seg" id="f-kind" role="group" aria-label="Type de fonds"></div>
+    <label class="field" style="margin-top:.7rem"><span>Société</span><select id="f-corp"></select></label>
+    <label class="field"><span>Filière</span><select id="f-fund"></select></label>
+    <p class="note" id="f-src">Chargement des données…</p>
+  </section>
+
+  <div id="f-out" hidden>
+    <section class="sum" aria-live="polite">
+      <div class="lbl" id="f-name"></div>
+      <div class="big" id="f-y1">-</div>
+      <div class="sub2" id="f-sub"></div>
+      <div class="stats">
+        <div><b id="f-y3">-</b><span>Moyenne annuelle, 3 ans</span></div>
+        <div><b id="f-y5">-</b><span>Moyenne annuelle, 5 ans</span></div>
+        <div><b id="f-fee">-</b><span>Frais de gestion sur l’épargne</span></div>
+      </div>
+    </section>
+
+    <section class="cancel-box" id="f-flag" hidden></section>
+
+    <section class="box">
+      <h2>Face aux filières similaires</h2>
+      <p class="note" id="f-grp"></p>
+      <div class="whatif"><table>
+        <thead><tr><th></th><th>Le vôtre</th><th>Milieu du marché</th><th>Votre place</th></tr></thead>
+        <tbody id="f-cmp"></tbody>
+      </table></div>
+      <details class="years"><summary>Toutes les filières similaires</summary><div class="whatif"><table>
+        <thead><tr><th>Filière</th><th>5 ans</th><th>12 mois</th><th>Frais de gestion</th></tr></thead>
+        <tbody id="f-all"></tbody>
+      </table></div></details>
+    </section>
+
+    <section class="box">
+      <h2>Ce que vous coûtent les frais de gestion</h2>
+      <div class="grid2">
+        <label class="field"><span>Montant actuel dans le fonds</span><input id="f-bal" class="num-in" inputmode="decimal" placeholder="₪"></label>
+        <label class="field"><span>Vos frais de gestion <small class="note">Sur le relevé, en %</small></span><input id="f-myfee" class="num-in" inputmode="decimal" placeholder="0.5"></label>
+      </div>
+      <p class="sub2" id="f-cost" style="margin-top:.6rem"></p>
+    </section>
+
+    <section class="box" id="f-liq-box">
+      <h2>Quand le fonds devient disponible</h2>
+      <label class="field"><span>Année d’ouverture du fonds</span><input id="f-open" class="num-in" inputmode="numeric" placeholder="2021"></label>
+      <p class="sub2" id="f-liq" style="margin-top:.6rem"></p>
+    </section>
+
+    <p class="cancel-box" id="f-old" hidden>⏰ <b>Un an est passé</b> depuis que vous avez enregistré ce fonds. Vérifiez à nouveau les chiffres, puis enregistrez.</p>
+    <button class="big-btn" type="button" id="f-keep">Enregistrer le fonds dans ma liste</button>
+    <p class="saved" id="f-saved" role="status"></p>
+  </div>
+
+  <section class="box" id="f-mine-box" hidden>
+    <h2>Mes fonds</h2>
+    <p class="cancel-box" id="f-mine-old" hidden></p>
+    <div class="log" id="f-mine"></div>
+  </section>
+
+  <section class="box">
+    <h2>Que signifient les filières ?</h2>
+    <ul class="why">
+      <li><b>Générale</b>: mixte : actions, obligations et prêts. La plus courante.</li>
+      <li><b>Actions</b>: la plupart de l’argent en actions. Monte et descend plus fort, plutôt pour le long terme.</li>
+      <li><b>Obligations / shekels</b>: moins de fluctuations, et en général aussi moins de rendement.</li>
+      <li><b>Indicielle</b> (par exemple S&amp;P 500) : liée à un indice donné, sans gérant qui choisit les actions.</li>
+      <li><b>Halakhique</b>: gérée selon un conseil halakhique (intérêt, Chabbat).</li>
+      <li><b>Par paliers / selon l’âge</b>: filière qui évolue automatiquement avec l’âge. Plus d’actions chez les jeunes.</li>
+      <li><b>Retraite complète</b>: le fonds habituel, avec assurance invalidité et survivants. <b>Complémentaire (générale)</b>: pour l’argent au-delà du plafond de la retraite complète, sans les assurances.</li>
+    </ul>
+  </section>
+
+  <section class="cancel-box">
+    <b>Ce qu’il faut demander à la société ou au conseiller</b>
+    <ul>
+      <li>Quels sont mes frais de gestion sur l’épargne et sur les versements, et peut-on les baisser ?</li>
+      <li>Dans quelle filière suis-je, et convient-elle à mon âge et au moment où j’aurai besoin de l’argent ?</li>
+      <li>Quand le fonds devient-il disponible, et quel est l’impôt en cas de retrait ?</li>
+    </ul>
+  </section>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>Les rendements passés ne disent pas l’avenir. Les données sont mises à jour une fois par mois depuis Gemel Net et Pension Net. Les filières réservées aux bénéficiaires d’une pension ne sont pas incluses dans la comparaison.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Ce que vous choisissez et saisissez est enregistré uniquement sur votre téléphone.</span></div>
+  <div class="data-acts"><a class="linkish" href="https://gemelnet.cma.gov.il/" target="_blank" rel="noopener">Gemel Net</a><a class="linkish" href="https://pensyanet.cma.gov.il/" target="_blank" rel="noopener">Pension Net</a><button class="linkish" type="button" data-wipe="kranot">Effacer du téléphone</button></div>
+</div>
+
+<p class="not-advice"><b>Ceci affiche des données, ce n’est pas un conseil.</b> Le conseil en retraite est une profession soumise à licence. L’outil ne recommande pas de changer de fonds ou de filière. Avant toute décision : un conseiller en retraite agréé.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comparer keren hishtalmout, gemel et retraite</h2>
+  <p>La plupart des gens ignorent ce que leur fonds a rapporté par rapport aux autres, et combien de frais de gestion ils paient. Ici vous choisissez la société et la filière, et voyez le rendement et les frais face à toutes les filières similaires du marché, d’après les données Gemel Net et Pension Net du ministère des Finances.</p>
+  <h3>Votre place sur le marché</h3>
+  <p>Rendement sur 12 mois, et moyenne annuelle sur 3 et 5 ans, face au milieu du marché. Vous voyez tout de suite si votre filière est en tête ou en queue.</p>
+  <h3>Ce que vous coûtent les frais de gestion</h3>
+  <p>Saisissez le montant du fonds et les frais de gestion indiqués sur le relevé annuel, et voyez ce que cela représente en shekels. Vous pouvez aussi vérifier quand votre keren hishtalmout devient disponible, et garder vos fonds dans une liste, avec un rappel pour revérifier dans un an.</p>
+  <p>Les rendements passés ne disent pas l’avenir. L’outil affiche des données, ne donne aucun conseil et ne recommande pas de changer de fonds ou de filière. Avant toute décision, adressez-vous à un conseiller en retraite agréé. Plus : <a class="gold" href="/kesef/ribit-dribit/fr/">Calculateur d’intérêts composés</a>.</p>
+  <h2>Comparer des keren hishtalmout : ce qu’il faut regarder</h2>
+  <p>Pour comparer des keren hishtalmout, on regarde deux chiffres : le rendement sur la durée et les frais de gestion. Il faut comparer une filière à des filières similaires, actions avec actions et générale avec générales, car les filières prennent des risques différents. C’est pourquoi l’outil ne montre votre filière que face à ses semblables, et indique où elle se situe par rapport au milieu du marché.</p>
+  <h3>La différence entre les filières</h3>
+  <p>La page explique brièvement chaque type : générale, actions, obligations, indicielle, halakhique et selon l’âge, ainsi que la différence entre retraite complète et complémentaire. Vous y trouvez aussi des questions à poser à la société ou au conseiller, par exemple quels sont mes frais de gestion, et peut-on les baisser.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les données de Gemel Net et de Pension Net sont publiques, mais pas faciles à lire. L’outil les présente en termes simples, sans inscription, sans publicité, et sans que personne essaie de vous vendre un fonds.</p>
+  <h3>Comment utiliser la comparaison, étape par étape</h3>
+  <p>Choisissez le type de fonds, la société et la filière, tels qu’ils figurent sur le relevé annuel envoyé par le fonds. L’outil affiche le rendement annuel moyen sur trois et cinq ans et les frais de gestion sur l’épargne, à côté de filières similaires du marché. Vous pouvez enregistrer le fonds dans Ma liste pour le retrouver tout de suite la fois suivante. Ce que vous choisissez et saisissez reste uniquement sur le téléphone. Les données viennent de Gemel Net et Pension Net du ministère des Finances, et la comparaison est une information, pas un conseil.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment comparer un keren hishtalmout ?</summary><p>Choisissez la société et la filière, et voyez le rendement et les frais face à toutes les filières similaires, d’après Gemel Net.</p></details>
+  <details><summary>Quand un keren hishtalmout est-il disponible ?</summary><p>En général six ans après l’ouverture du fonds. Saisissez l’année d’ouverture pour voir quand il devient disponible. Pour les détails exacts, adressez-vous à la société.</p></details>
+  <details><summary>D’où viennent les données ?</summary><p>De Gemel Net et de Pension Net du ministère des Finances. Elles sont mises à jour une fois par mois.</p></details>
+  <details><summary>L’outil recommande-t-il de changer de fonds ?</summary><p>Non. Il affiche uniquement des données. Avant toute décision, adressez-vous à un conseiller en retraite agréé.</p></details>
+  <details><summary>Que sont les frais de gestion sur l’épargne ?</summary><p>Un pourcentage que la société prélève chaque année sur tout l’argent accumulé dans le fonds. Saisissez sur la page le montant du fonds et le pourcentage du relevé annuel pour voir le montant en shekels.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Suivi keren hishtalmout, gemel et retraite : rendement et frais face aux filières similaires, d’après Gemel Net et Pension Net. Outil gratuit}}

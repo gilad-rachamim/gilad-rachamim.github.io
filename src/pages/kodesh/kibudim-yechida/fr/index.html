@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "kibudim_yechida_fr",
+ "title": "Kiboudim brit mila, siyoum, azkara : ordre et rôles | Les outils de Gilad Rachamim",
+ "description": "Kiboudim brit mila, siyoum, azkara : préparez l’ordre de l’événement à l’unité, inscrivez les noms, imprimez ou envoyez par WhatsApp. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quel est l’ordre d’un siyoum massékhet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Siyoum massékhet » et vous recevez un exemple d’ordre. Adaptez-le selon votre usage.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on modifier les kiboudim ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Une ligne par rôle, avec un nom.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce possible pour un autre événement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, il y a « Autre événement », avec votre propre ordre.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce enregistré ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on envoyer la liste des kiboudim par WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. « Copier le texte » copie l’ordre et les kiboudim, prêts à coller dans le groupe.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kibudim-yechida-fr.js\" defer></script><script src=\"/assets/daf-print-fr.js\" defer></script>",
+ "og_title": "Kiboudim et ordre de l’événement à l’unité – à imprimer et pour WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Kiboudim à l’unité",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Kiboudim brit mila, siyoum, azkara : l’ordre à l’unité</h1>
+  <p class="sub">Choisissez le type d’événement et recevez un exemple d’ordre et de kiboudim. Placez les noms, modifiez ce qu’il faut, puis imprimez une feuille claire pour l’animateur ou envoyez-la au groupe.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-kibudim-yechida" novalidate>
+    <div class="dp-row">
+      <div class="field"><label for="ky-type">Type d’événement</label><select id="ky-type" name="type"><option value="siyum">Siyoum massékhet</option><option value="azkara">Azkara</option><option value="sefer">Hakhnassat Séfer Torah</option><option value="mezuza">Inauguration d’une synagogue et mézouzot</option><option value="other">Autre événement</option></select></div>
+      <div class="field"><label for="ky-title">Titre</label><input id="ky-title" name="title" data-out="title" type="text" maxlength="70"></div>
+    </div>
+    <div class="field"><label for="ky-when">Date et lieu</label><input id="ky-when" name="when" data-out="when" type="text" maxlength="90" placeholder="Mardi 12 Kislev, 19h30 · synagogue du bataillon"></div>
+    <div class="field"><label for="ky-for">En l’honneur de / à la mémoire de <span class="opt">(facultatif)</span></label><input id="ky-for" name="for" data-out="for" type="text" maxlength="90" placeholder="À la mémoire du sergent-chef ... HY”D"></div>
+    <div class="field"><label for="ky-order">Ordre de l’événement, une ligne par étape</label><textarea id="ky-order" name="order" data-out="order" data-lines="list" rows="6"></textarea></div>
+    <div class="field"><label for="ky-kib">Les kiboudim, une ligne par rôle <span class="opt">(rôle – nom)</span></label><textarea id="ky-kib" name="kib" data-out="kib" data-lines="pairs" rows="6"></textarea>
+      <button class="btn btn-line btn-sm" type="button" id="kb-reset" style="margin-top:.5rem">Rétablir l’exemple pour cet événement</button></div>
+    <div class="dp-row">
+      <div class="field"><label for="ky-sig">Signature</label><input id="ky-sig" name="sig" data-out="sig" type="text" maxlength="50" placeholder="Rav du bataillon"></div>
+      <div class="field"><label for="ky-theme">Design</label><select id="ky-theme" name="theme"><option value="klaf">Parchemin et or</option><option value="kachol">Bleu</option><option value="zayit">Vert olive</option><option value="lavan">Blanc (économise l’encre)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Imprimer / enregistrer en PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Envoyer par WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Copier le texte</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd">BS”D</span><h2 data-in="title"></h2><p class="dp-sub" data-in="when"></p><p class="dp-kicker" data-opt><span data-in="for"></span></p></div>
+  <div class="dp-sec"><h3>Ordre de l’événement</h3><div data-in="order"></div></div>
+  <div class="dp-sec"><h3>Les kiboudim</h3><div data-in="kib"></div></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">L’ordre et les kiboudim sont une proposition. Chaque unité a son usage. Tout est enregistré sur votre téléphone.</p>
+  <p class="disclaimer">Fait partie des <a class="gold" href="/kodesh/">Outils Kodesh (en hébreu)</a>. Des textes pour le siyoum massékhet et l’azkara se trouvent dans les <a class="gold" href="/kodesh/dapei-tefila/">Feuillets de prière pour événements (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Ordre et kiboudim pour le rav de l’unité</h2>
+  <p>Choisissez le type d’événement : siyoum massékhet, azkara, hakhnassat Séfer Torah, ou inauguration d’une synagogue et pose des mézouzot. Vous recevez un exemple d’ordre et de kiboudim, placez les noms et modifiez ce qu’il faut.</p>
+  <h3>Une feuille pour l’animateur</h3>
+  <p>Imprimez une feuille claire pour la personne qui anime l’événement, ou envoyez-la au groupe WhatsApp. Quatre designs, dont un blanc qui économise l’encre.</p>
+  <p>L’ordre et les kiboudim sont une proposition, et chaque unité a son usage. Des textes pour le siyoum massékhet et l’azkara figurent dans les <a class="gold" href="/kodesh/dapei-tefila/">Feuillets de prière pour événements (en hébreu)</a>.</p>
+  <h3>Comment construire l’ordre</h3>
+  <p>Choisissez un type d’événement et recevez un exemple d’ordre, une ligne par étape. Modifiez, supprimez ou ajoutez des lignes. Dans la liste des kiboudim, écrivez sur chaque ligne un rôle et un nom, par exemple « Hadran – Yossi ». « Rétablir l’exemple » restaure l’ordre d’origine si vous vous êtes perdu.</p>
+  <h3>Avant l’événement</h3>
+  <p>Imprimez une feuille pour l’animateur et envoyez le texte au groupe pour que chaque personne honorée soit prévenue. Vérifiez que chacun sait ce qu’il doit dire et à quel moment, et préparez une copie des textes, comme le Hadran ou le Kaddich.</p>
+  <h3>L’ordre d’une azkara à l’unité</h3>
+  <p>Pour une azkara, écrivez le nom du défunt dans le champ « à la mémoire de » : il apparaît dans l’en-tête. L’exemple d’ordre comprend les parties habituelles, et chaque unité a son usage.</p>
+  <h3>Gratuit, au profit du plus grand nombre</h3>
+  <p>Il n’y a ici ni paiement, ni abonnement, ni publicité, et aucune inscription n’est nécessaire. La page a été conçue pour que chacun puisse l’utiliser facilement, sur téléphone ou sur ordinateur. Si elle vous a aidé, partagez-la avec votre communauté ou votre famille.</p>
+  <h3>Un ordre préparé à l’avance évite l’embarras</h3>
+  <p>Lors d’un événement à l’unité – siyoum massékhet, hakhnassat Séfer Torah ou azkara – chacun veut honorer les bonnes personnes, et l’on n’a pas le temps d’hésiter sur l’estrade. Une feuille claire avec les noms, les rôles et les horaires donne confiance à l’animateur et évite d’oublier quelqu’un d’important. Et pour remercier ceux qui ont contribué : <a class="gold" href="/kodesh/teuda/">Diplôme de reconnaissance à imprimer (en hébreu)</a>.</p>
+</section>
+<section class="k-sec"><h2>Et les kiboudim d’une brit mila ?</h2><p>Une brit mila a ses propres kiboudim, comme celui du sandak ou le fait d’apporter le bébé. Les exemples proposés sur cette page concernent les événements à l’unité ; pour une brit mila, utilisez la page dédiée : <a href="/kodesh/kibudim-brit/fr/">les kiboudim de la brit mila</a>. Vous pouvez aussi choisir ici « Autre événement » et écrire vous-même l’ordre et les rôles. L’attribution des kiboudim varie selon les familles et les communautés : en cas de doute, demandez à votre rav. Dans tous les cas, prévenez à l’avance chaque personne honorée, afin qu’elle sache quand elle sera appelée et ce qu’elle aura à dire.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quel est l’ordre d’un siyoum massékhet ?</summary><p>Choisissez « Siyoum massékhet » et vous recevez un exemple d’ordre. Adaptez-le selon votre usage.</p></details>
+  <details><summary>Peut-on modifier les kiboudim ?</summary><p>Oui. Une ligne par rôle, avec un nom.</p></details>
+  <details><summary>Est-ce possible pour un autre événement ?</summary><p>Oui, il y a « Autre événement », avec votre propre ordre.</p></details>
+  <details><summary>Est-ce enregistré ?</summary><p>Oui, sur votre téléphone.</p></details>
+  <details><summary>Peut-on envoyer la liste des kiboudim par WhatsApp ?</summary><p>Oui. « Copier le texte » copie l’ordre et les kiboudim, prêts à coller dans le groupe.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

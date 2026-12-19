@@ -67,24 +67,24 @@
   function used(tool, how, extra) { if (window.toolUsed) window.toolUsed(tool, Object.assign({ how: how }, extra || {})); }
 
   // ---------- השורה הקטנה בראש הכלי ----------
-  var ALL_LINK = ' <a class="hk-all" href="/kelim/hitkadmut/">Tous mes progrès (en hébreu) ›</a>';
+  var ALL_LINK = ' <a class="hk-all" href="/kelim/hitkadmut/">Toute ma progression ›</a>';
   function lineHTML(el) {
     var k = el.getAttribute('data-hk'), def = +el.getAttribute('data-goal') || 5, st = HK.stats(k, def);
     var what = el.getAttribute('data-what') || 'étude';
     if (el.getAttribute('data-gentle')) {
       if (!st.total) return '🌱 Chaque jour où vous revenez ici compte. Sans pression, à votre rythme.';
-      return '🌱 ' + (el.getAttribute('data-verb') || 'Vos visites :') + ' ' + HK.days(st.total) + (st.week ? ' · cette semaine : ' + HK.days(st.week) : '') + '. Chaque jour compte, et chaque retour est un nouveau départ.' + ALL_LINK;
+      return '🌱 ' + (el.getAttribute('data-verb') || 'Vous êtes venu') + ' ' + HK.days(st.total) + (st.week ? ' · cette semaine : ' + HK.days(st.week) : '') + '. Chaque jour compte, et chaque retour est un nouveau départ.' + ALL_LINK;
     }
     var parts = [];
-    if (!st.total) parts.push('🌱 Activité « ' + what + ' » : chaque jour est compté ici');
+    if (!st.total) parts.push('🌱 Activité « ' + what + ' » : chaque jour compte ici');
     else if (st.streak >= 2) parts.push('🔥 ' + HK.days(st.streak) + ' d’affilée' + (st.today ? ' ✓' : ' · on continue aujourd’hui'));
     else if (st.streak === 1 && st.today) parts.push(st.total > 1 ? '💪 Premier jour d’une nouvelle série' : '🔥 Premier jour ✓');
-    else if (st.streak === 1) parts.push('🔥 Hier, journée réussie : ' + what + ' · on continue aujourd’hui');
+    else if (st.streak === 1) parts.push('🔥 Hier : ' + what + ' · on continue aujourd’hui');
     else parts.push('💪 Aujourd’hui, vous pouvez lancer une nouvelle série');
-    if (st.weekDone) parts.push('🏅 Objectif hebdomadaire atteint !');
-    else parts.push('Objectif hebdo : ' + (st.week ? st.week + ' sur ' + st.goal : HK.days(st.goal)));
+    if (st.weekDone) parts.push('🏅 Objectif de la semaine atteint !');
+    else parts.push('Objectif de la semaine : ' + (st.week ? st.week + ' sur ' + st.goal : HK.days(st.goal)));
     var html = esc(parts.join(' · '));
-    html += ' <button type="button" class="hk-goal" data-hk-goal="' + esc(k) + '" title="Modifier l’objectif hebdomadaire">Objectif ' + st.goal + ' ✎</button>';
+    html += ' <button type="button" class="hk-goal" data-hk-goal="' + esc(k) + '" title="Modifier l’objectif de la semaine">objectif ' + st.goal + ' ✎</button>';
     if (st.badges) html += ' <span class="hk-badges" title="Semaines où vous avez atteint l’objectif">🏅×' + st.badges + '</span>';
     return html + (st.total ? ALL_LINK : '');
   }
@@ -92,14 +92,14 @@
   // ---------- כל הכלים שמשתמשים במנגנון (לדף "ההתקדמות שלי", /kelim/hitkadmut/) ----------
   // כלי חדש עם data-hk = שורה חדשה כאן. g = גרסה עדינה (בלי רצף ובלי יעד).
   HK.TOOLS = [
-    { k: 'kartisiot', n: 'Cartes de révision', u: '/limudim/kartisiot/', i: '📇', w: 'révision' },
-    { k: 'yomi', n: 'Étude quotidienne jusqu’au siyoum', u: '/limudim/yomi/', i: '📖', w: 'étude' },
-    { k: 'matematika', n: 'Entraînement en maths', u: '/limudim/matematika/', i: '➗', w: 'entraînement' },
+    { k: 'kartisiot', n: 'Flashcards de révision', u: '/limudim/kartisiot/', i: '📇', w: 'révision' },
+    { k: 'yomi', n: 'Étude quotidienne pour un siyoum', u: '/limudim/yomi/', i: '📖', w: 'étude' },
+    { k: 'matematika', n: 'Exercices de maths', u: '/limudim/matematika/', i: '➗', w: 'exercice' },
     { k: 'timer', n: 'Minuteur d’étude', u: '/limudim/timer/', i: '⏱️', w: 'étude' },
-    { k: 'mivchan', n: 'Planificateur d’examen', u: '/limudim/mivchan/', i: '🎯', w: 'étude' },
+    { k: 'mivchan', n: 'Planning d’examen', u: '/limudim/mivchan/', i: '🎯', w: 'étude' },
     { k: 'tehillim', n: 'Lecture complète des Tehilim', u: '/kodesh/tehillim/', i: '📜', w: 'Tehilim', goal: 3 },
     { k: 'omer', n: 'Pirké Avot pour le compte du Omer', u: '/kodesh/omer-avot/', i: '🌾', w: 'étude' },
-    { k: 'hayom', n: 'L’essentiel du jour', u: '/nefesh/hayom/', i: '🌱', g: 1, verb: 'Vos visites :' },
+    { k: 'hayom', n: 'La chose importante du jour', u: '/nefesh/hayom/', i: '🌱', g: 1, verb: 'Vos visites :' },
     { k: 'yoman', n: 'Journal vocal', u: '/nefesh/yoman/', i: '🎙️', g: 1, verb: 'Vos écrits :' }
   ];
   function renderAll(box) {
@@ -112,14 +112,14 @@
     });
     used0.sort(function (a, b) { return (b.st.today - a.st.today) || (b.st.total - a.st.total); });
     var days = Object.keys(all), week = days.filter(function (d) { return d >= wk; }).length, today = !!all[key()];
-    var head = !days.length ? '<b>🌱 Vous n’avez pas encore commencé</b><span>Choisissez un outil ci-dessous. Chaque jour où vous y revenez est compté ici, sur votre téléphone uniquement.</span>'
-      : '<b>' + (today ? '✓ Vous êtes déjà passé aujourd’hui' : '🌱 La journée vous attend encore') + '</b><span>Cette semaine : ' + HK.days(week) + ' d’étude et d’action · au total ' + HK.days(days.length) + '</span>';
+    var head = !days.length ? '<b>🌱 Vous n’avez pas encore commencé</b><span>Choisissez un outil ci-dessous. Chaque jour où vous y revenez est compté ici, uniquement sur votre téléphone.</span>'
+      : '<b>' + (today ? '✓ Vous êtes déjà passé aujourd’hui' : '🌱 Aujourd’hui vous attend encore') + '</b><span>Cette semaine : ' + HK.days(week) + ' d’étude et d’action · au total ' + HK.days(days.length) + '</span>';
     function card(x) {
       var t = x.t, st = x.st, line;
-      if (!st.total) line = '<span class="hk-c-l">Pas encore commencé · Démarrer ›</span>';
+      if (!st.total) line = '<span class="hk-c-l">Pas encore commencé · Commencer ›</span>';
       else if (t.g) line = '<span class="hk-c-l">🌱 ' + t.verb + ' ' + HK.days(st.total) + (st.week ? ' · cette semaine ' + HK.days(st.week) : '') + '</span><span class="hk-c-s">Chaque jour compte</span>';
-      else line = '<span class="hk-c-l">' + (st.streak >= 2 ? '🔥 ' + HK.days(st.streak) + ' d’affilée' : st.today ? '✓ Aujourd’hui' : '💪 On peut continuer aujourd’hui') + '</span>' +
-        '<span class="hk-c-s">' + (st.weekDone ? '🏅 Objectif hebdo atteint' : st.week ? 'Cette semaine ' + st.week + ' sur ' + st.goal : 'Objectif hebdo : ' + HK.days(st.goal)) + (st.badges ? ' · 🏅×' + st.badges : '') + '</span>';
+      else line = '<span class="hk-c-l">' + (st.streak >= 2 ? '🔥 ' + HK.days(st.streak) + ' d’affilée' : st.today ? '✓ Aujourd’hui' : '💪 Vous pouvez continuer aujourd’hui') + '</span>' +
+        '<span class="hk-c-s">' + (st.weekDone ? '🏅 Objectif de la semaine atteint' : st.week ? 'Cette semaine ' + st.week + ' sur ' + st.goal : 'Objectif de la semaine : ' + HK.days(st.goal)) + (st.badges ? ' · 🏅×' + st.badges : '') + '</span>';
       return '<a class="hk-c' + (st.today ? ' on' : '') + '" href="' + t.u + '"><span class="hk-c-i">' + t.i + '</span><span class="hk-c-b"><b>' + esc(t.n) + '</b>' + line + '</span></a>';
     }
     badges.sort(function (a, b) { return a.d < b.d ? 1 : -1; });
@@ -160,13 +160,13 @@
         '<b class="hk-t">' + esc(o.title || 'Bravo ! 💪') + '</b>' +
         (o.line ? '<p>' + esc(o.line) + '</p>' : '') +
         '<div class="hk-pills">' + pills + '</div>' +
-        (r.earned ? '<div class="hk-badge-new"><b>🏅 Vous avez atteint l’objectif hebdomadaire !</b><span>' + HK.days(st.goal) + ' cette semaine. Le badge est conservé pour vous, et un nouvel objectif commence dimanche.</span></div>' : '') +
-        '<div class="hk-help"><b>Un petit mot du fond du cœur 🙏</b>' +
-          '<p>' + esc(o.help || 'Les outils ici sont gratuits et sans publicité') + '. Je m’appelle Gilad, j’ai été blessé à Khan Younès, et je construis ce site seul, avec amour. Il me coûte aussi de l’argent chaque mois. S’il vous est utile, voici deux façons de m’aider :</p>' +
-          '<ol><li><b>L’envoyer à un ami</b> à qui cela peut servir. C’est ce qui aide le plus.</li><li>Pour ceux qui le souhaitent et le peuvent : <b>soutenir le projet</b>, du montant de votre choix.</li></ol>' +
-          '<div class="hk-acts"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a>' +
+        (r.earned ? '<div class="hk-badge-new"><b>🏅 Vous avez atteint l’objectif de la semaine !</b><span>' + HK.days(st.goal) + ' cette semaine. Le badge est conservé chez vous, et un nouvel objectif commence dimanche.</span></div>' : '') +
+        '<div class="hk-help"><b>Un instant, du fond du cœur 🙏</b>' +
+          '<p>' + esc(o.help || 'Les outils ici sont gratuits et sans publicité') + '. Je suis Gilad, j’ai été blessé à Khan Younès, et je construis ce site seul et avec amour. Il me coûte aussi de l’argent chaque mois. S’il vous est utile, voici deux façons d’aider :</p>' +
+          '<ol><li><b>Envoyez-le à un ami</b> à qui cela peut servir. C’est ce qui aide le plus.</li><li>Pour qui le souhaite et le peut : <b>soutenez le projet</b>, du montant de votre choix.</li></ol>' +
+          '<div class="hk-acts"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami par WhatsApp</a>' +
           '<button class="btn btn-line btn-sm" type="button" data-hk-give>💛 Soutenir le projet</button></div>' +
-          '<div class="hk-give" hidden><p>Par Bit ou PayBox, au numéro <b dir="ltr">058-404-9049</b>. Vous pouvez écrire « Outils » en commentaire, pour que je le sache et vous remercie.</p>' +
+          '<div class="hk-give" hidden><p>Par Bit ou PayBox, au numéro <b dir="ltr">058-404-9049</b>. Vous pouvez écrire « outils » en commentaire, pour que je le sache et vous remercie.</p>' +
           '<button class="btn btn-gold btn-sm" type="button" data-donate="copy" data-num="0584049049">Copier le numéro</button> ' +
           '<a class="btn btn-line btn-sm" href="https://paypal.me/giladrachamim" target="_blank" rel="noopener" data-donate="paypal">Carte / PayPal</a> ' +
           '<a class="btn btn-line btn-sm" href="/kelim/#litmoch">D’autres façons d’aider</a></div>' +

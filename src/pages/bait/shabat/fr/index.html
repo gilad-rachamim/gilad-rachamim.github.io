@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "bait",
+ "nav": "shabat",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "bait_shabat_fr",
+ "title": "Menu de Chabbat à la maison : invités et quantités | Les outils de Gilad Rachamim",
+ "description": "Menu de Chabbat à la maison : nombre d’invités, plats de chaque repas, quantités à acheter et planning de préparation du jeudi au vendredi. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien de nourriture prévoir par invité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’outil calcule selon le nombre d’adultes et d’enfants et les plats choisis. Un enfant compte pour environ 0,6 adulte. Ce sont des estimations de départ.\"}}, {\"@type\": \"Question\", \"name\": \"Que peut-on préparer à l’avance le jeudi ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La page propose un planning qui répartit les préparatifs entre jeudi et vendredi, selon les plats choisis.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on transférer vers la liste de courses ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, en un clic.\"}}, {\"@type\": \"Question\", \"name\": \"C’est gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sans inscription, et tout reste sur le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de hallot faut-il pour un Chabbat à 15 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Environ trois à quatre hallot par repas. L’outil calcule selon le nombre d’adultes et d’enfants que vous saisissez.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on transformer le menu en liste de courses ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. En un clic, tous les ingrédients passent dans la liste de courses, ou dans « Qui apporte quoi » si les invités apportent des plats.\"}}]}</script>",
+ "og_title": "Planificateur de Chabbat et d’invités – quoi acheter et quand préparer",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Planificateur de Chabbat et d’invités",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Menu de Chabbat et planificateur d’invités</h1>
+  <p class="sub">Combien serez-vous, que servir, combien acheter et quand préparer. Les quantités sont une bonne estimation de départ, et vous connaissez vos invités mieux que personne.</p>
+</header>
+<div class="tool bt" id="sh-root">
+  <div class="no-print">
+    <h2>Combien serez-vous à table ?</h2>
+    <div class="sh-num">
+      <label>Adultes <input id="sh-a" type="number" inputmode="numeric" min="0" max="200"></label>
+      <label>Enfants <input id="sh-k" type="number" inputmode="numeric" min="0" max="200"></label>
+    </div>
+    <h2>Les repas et les plats <small>Touchez pour choisir</small></h2>
+    <div class="sh-meals" id="sh-meals"></div>
+  </div>
+
+  <div class="paper print-me" id="sh-plan">
+    <h3>🕯️ Le plan de Chabbat</h3>
+    <p class="sub2" id="sh-sum"></p>
+    <h4>À acheter</h4>
+    <ul class="sh-out" id="sh-shop"></ul>
+    <h4>Que préparer et quand</h4>
+    <div class="sh-time" id="sh-time"></div>
+    <p class="ft">hakelim.com/bait · Chabbat chalom</p>
+  </div>
+
+  <div class="mv-banner no-print" id="sh-done" hidden><span id="sh-done-txt"></span> <a class="gold" href="/bait/kniyot/fr/">Vers la liste de courses ←</a></div>
+  <div class="tools no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="sh-to-kn">🛒 Envoyer vers la liste de courses</button>
+    <a class="btn btn-line btn-sm" href="/bait/mevi/fr/" id="sh-mevi">🎉 Les invités apportent quelque chose ? Vers « Qui apporte quoi »</a>
+    <a class="btn btn-line btn-sm" href="#" id="sh-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer le plan</a>
+    <button class="btn btn-line btn-sm" type="button" id="sh-print">🖨️ Imprimer</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-reset">Recommencer</button>
+  </div>
+  <p class="disclaimer no-print">Un enfant compte pour environ 0,6 adulte. Le plan est enregistré uniquement sur ce téléphone.</p>
+  <p class="k-next no-print">💾 Tout est enregistré uniquement sur ce téléphone. Vous en changez, ou vous le voulez aussi sur l’ordinateur ? <a class="gold" href="/bait/#gibui">Sauvegarde de tous les outils de la maison en un clic ←</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Planificateur de Chabbat et d’invités : quelles quantités acheter et que préparer quand. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Quelles quantités préparer pour un Chabbat avec des invités</h2>
+  <p>Des invités viennent pour Chabbat et vous ne savez pas combien de hallot, de poulet et de salades il faut ? Indiquez le nombre d’adultes et d’enfants, choisissez les plats de chaque repas, et obtenez les quantités à acheter.</p>
+  <h3>Planning de préparation</h3>
+  <p>Ce qu’on prépare jeudi et ce qu’on prépare vendredi, pour éviter le stress avant l’entrée de Chabbat. Les quantités sont une bonne estimation de départ, et un enfant compte pour environ deux tiers d’un adulte. Vous connaissez vos invités mieux que personne.</p>
+  <h3>La liste de courses en un clic</h3>
+  <p>Tout ce qu’il faut passe en un clic dans<a class="gold" href="/bait/kniyot/fr/">la liste de courses</a>. Les invités apportent quelque chose ? Transférez dans<a class="gold" href="/bait/mevi/fr/">Qui apporte quoi</a>. Vous pouvez aussi envoyer le plan ou l’imprimer. Tout reste sur le téléphone.</p>
+  <h2>Menu de Chabbat : choisissez les plats de chaque repas</h2>
+  <p>Construisez le menu repas par repas. Touchez les plats à servir et l’outil calcule les quantités selon le nombre d’adultes et d’enfants. Vous voyez ainsi tout le Chabbat d’un coup d’œil, sans découvrir vendredi midi qu’il manque quelque chose. Vous pouvez choisir des plats différents pour chaque repas et modifier jusqu’à ce que le menu vous convienne.</p>
+  <h3>Cuisiner assez, sans jeter</h3>
+  <p>L’erreur la plus fréquente quand on reçoit est de cuisiner beaucoup trop. Les quantités indiquées ici sont une estimation de départ. Vos invités mangent beaucoup, ou les petits mangent à peine ? Modifiez les nombres et la liste se met à jour.</p>
+  <h3>Planifiez avec les invités</h3>
+  <p>Quand les invités demandent quoi apporter, transférez le menu dans « Qui apporte quoi » et chacun choisit un plat. Fini les trois desserts sans aucune salade.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Recevoir pour Chabbat est une joie, mais aussi beaucoup de travail. L’outil est là pour alléger la pression : sans inscription, sans publicité, et le plan reste sur votre téléphone. Vous pouvez l’envoyer à votre conjoint, ou l’imprimer et l’accrocher au frigo. Il fait partie des outils pour la maison du projet d’outils de Gilad Rachamim.</p>
+  <h3>Quelles quantités préparer pour un Chabbat avec des invités</h3>
+  <p>Une règle courante : une halla pour quatre à cinq convives à chaque repas, environ 200 à 250 grammes de plat principal (viande ou poulet) par adulte et la moitié par enfant, trois à quatre salades sur la table, et une bouteille d’un litre et demi de boisson pour quatre. L’outil calcule les quantités selon le nombre d’adultes et d’enfants et répartit le travail : ce qu’on prépare jeudi (soupes, gâteaux, plats qui peuvent attendre) et ce qu’on prépare vendredi (salades fraîches, riz, réchauffage).</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Combien de nourriture prévoir par invité ?</summary><p>L’outil calcule selon le nombre d’adultes et d’enfants et les plats choisis. Un enfant compte pour environ 0,6 adulte. Ce sont des estimations de départ.</p></details>
+  <details><summary>Que peut-on préparer à l’avance le jeudi ?</summary><p>La page propose un planning qui répartit les préparatifs entre jeudi et vendredi, selon les plats choisis.</p></details>
+  <details><summary>Peut-on transférer vers la liste de courses ?</summary><p>Oui, en un clic.</p></details>
+  <details><summary>C’est gratuit ?</summary><p>Oui. Sans inscription, et tout reste sur le téléphone.</p></details>
+  <details><summary>Combien de hallot faut-il pour un Chabbat à 15 ?</summary><p>Environ trois à quatre hallot par repas. L’outil calcule selon le nombre d’adultes et d’enfants que vous saisissez.</p></details>
+  <details><summary>Peut-on transformer le menu en liste de courses ?</summary><p>Oui. En un clic, tous les ingrédients passent dans la liste de courses, ou dans « Qui apporte quoi » si les invités apportent des plats.</p></details>
+</section>
+<!--/seo-txt-->

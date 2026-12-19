@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "michtav",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "michtav_fr",
+ "title": "Lettre à soi-même : à écrire quand ça va bien | Les outils de Gilad Rachamim",
+ "description": "Lettre à soi-même : écrivez-la dans un bon moment et relisez-la quand ça ne va pas, en un bouton. Gratuit, gardée uniquement sur votre téléphone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’écrit-on dans une lettre à soi-même ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ce qui a aidé la dernière fois, qui vous aime et ce que cette personne vous dirait, et une petite chose que vous pouvez faire. Des questions vous y aident.\"}}, {\"@type\": \"Question\", \"name\": \"Où les lettres sont-elles gardées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Comment retrouver la lettre dans un moment difficile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur le bouton en haut de la page, ou ouvrez l’écran « Moment difficile ».\"}}, {\"@type\": \"Question\", \"name\": \"Et si la lettre ne suffit pas ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Adressez-vous à un professionnel ou à une ligne d’écoute, par exemple ERAN au 1201.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi m’écrire une lettre quand ça va bien ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que dans un moment difficile, il est dur de se rappeler ce qui aide. Une lettre écrite de votre main, avec vos mots, vous le rappelle justement quand il le faut.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on écrire plusieurs lettres ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous pouvez écrire une lettre pour chaque situation : quand vous êtes débordé, seul, sans énergie ou sans sommeil.\"}}]}</script>",
+ "og_title": "Lettre à soi-même pour le prochain moment difficile",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Lettre à soi-même",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lettre à soi-même pour le prochain moment</h1>
+  <p class="sub">Dans un bon moment, on sait des choses qu’on oublie dans un moment difficile. Écrivez-les maintenant, elles vous attendront.</p>
+</header>
+
+<div class="tool" id="michtav">
+  <button class="big-btn calm" type="button" id="m-bad">Ça ne va pas. Montrez-moi une lettre</button>
+  <p class="note" id="m-count" style="text-align:center;margin-top:.5rem"></p>
+
+  <section id="m-show" hidden style="margin-top:1rem" aria-live="polite">
+    <div class="letter"></div>
+    <div class="btn-row two">
+      <button class="btn btn-line" type="button" id="m-more" hidden>Une autre lettre</button>
+      <a class="btn btn-line" href="/nefesh/rega/">Vers l’écran « Moment difficile » (en hébreu)</a>
+    </div>
+  </section>
+
+  <form id="m-form" class="panel lead-form" style="margin-top:1.4rem">
+    <div class="field"><label for="m-text">Écrire une nouvelle lettre</label>
+      <textarea id="m-text" maxlength="2000" required style="min-height:10rem" placeholder="Salut. Je t’écris depuis une bonne journée. Je voudrais que tu te souviennes que…"></textarea></div>
+    <div class="field"><label for="m-to">Pour quand ? <span class="opt">(facultatif)</span></label>
+      <select id="m-to"><option value="">Pour tout moment difficile</option><option>Quand je suis débordé(e)</option><option>Quand je me sens seul(e)</option><option>Quand je n’ai plus d’énergie</option><option>Quand je ne dors pas</option><option>Quand je m’en veux</option></select></div>
+    <details class="note"><summary style="cursor:pointer;color:var(--gold)">Vous ne savez pas quoi écrire ?</summary>
+      <ul style="padding-inline-start:1.2rem;margin-top:.5rem;display:grid;gap:.3rem">
+        <li>Qu’est-ce qui vous a aidé la dernière fois que c’était dur ?</li>
+        <li>Qui vous aime, et que vous dirait cette personne maintenant ?</li>
+        <li>Une épreuve que vous avez traversée, et dont vous êtes sorti.</li>
+        <li>Une petite chose à faire quand c’est dur : de l’eau, de l’air, un appel.</li>
+      </ul></details>
+    <button class="big-btn" type="submit">Enregistrer la lettre</button>
+    <p class="saved" id="m-saved" role="status"></p>
+  </form>
+
+  <section style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;text-align:center">Mes lettres</h2>
+    <div class="entries" id="m-list"></div>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Les lettres sont gardées uniquement sur votre téléphone. La dernière apparaît aussi sur l’<a class="gold" href="/nefesh/rega/">écran « Moment difficile » (en hébreu)</a>.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="letters" data-name="Lettres">Enregistrer une copie dans un fichier</button><button class="linkish" type="button" data-wipe="letters">Effacer du téléphone</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Droits des invalides de Tsahal – <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">sur Shikum App</a>, le site de notre partenaire (en hébreu).</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une lettre écrite dans un bon moment, pour un moment difficile</h2>
+  <p>Dans un bon moment, on sait des choses qu’on oublie dans un moment difficile. Écrivez-les maintenant et, si vous voulez, précisez pour quand : quand vous êtes débordé, quand vous vous sentez seul, quand vous n’avez plus d’énergie, quand vous ne dormez pas. Vous ne savez pas quoi écrire ? De petites questions vous aident à commencer.</p>
+  <h3>Un seul bouton</h3>
+  <p>Quand ça ne va pas, appuyez sur « Ça ne va pas. Montrez-moi une lettre » : la vôtre vous attend. La dernière lettre apparaît aussi sur l’<a class="gold" href="/nefesh/rega/">écran « Moment difficile » (en hébreu)</a>.</p>
+  <p>Les lettres sont gardées uniquement sur le téléphone. L’outil ne remplace pas un traitement. Voir aussi : <a class="gold" href="/nefesh/tmicha/">Carte de soutien (en hébreu)</a>.</p>
+</section>
+<section class="k-sec"><h2>Exemple de lettre à soi-même</h2><p>Pas besoin de bien écrire, quelques lignes suffisent. Par exemple : « Salut. Je t’écris depuis une journée calme. Si tu lis ceci, c’est que c’est dur en ce moment. Tu as déjà traversé des moments comme celui-ci. Bois un verre d’eau, ouvre la fenêtre et appelle quelqu’un en qui tu as confiance. Tu n’as rien à résoudre ce soir. » Changez tout ce que vous voulez : la meilleure lettre est celle qui emploie vos mots à vous. Vous pourrez en écrire une autre un autre jour, quand l’envie viendra.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Qu’écrit-on dans une lettre à soi-même ?</summary><p>Ce qui a aidé la dernière fois, qui vous aime et ce que cette personne vous dirait, et une petite chose que vous pouvez faire. Des questions vous y aident.</p></details>
+  <details><summary>Où les lettres sont-elles gardées ?</summary><p>Uniquement sur votre téléphone.</p></details>
+  <details><summary>Comment retrouver la lettre dans un moment difficile ?</summary><p>Appuyez sur le bouton en haut de la page, ou ouvrez l’écran « Moment difficile ».</p></details>
+  <details><summary>Et si la lettre ne suffit pas ?</summary><p>Adressez-vous à un professionnel ou à une ligne d’écoute, par exemple ERAN au 1201.</p></details>
+  <details><summary>Pourquoi m’écrire une lettre quand ça va bien ?</summary><p>Parce que dans un moment difficile, il est dur de se rappeler ce qui aide. Une lettre écrite de votre main, avec vos mots, vous le rappelle justement quand il le faut.</p></details>
+  <details><summary>Peut-on écrire plusieurs lettres ?</summary><p>Oui. Vous pouvez écrire une lettre pour chaque situation : quand vous êtes débordé, seul, sans énergie ou sans sommeil.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Lettre à soi-même pour le prochain moment : écrire quand ça va, lire quand c’est dur. Outil gratuit}} {{N:join}}

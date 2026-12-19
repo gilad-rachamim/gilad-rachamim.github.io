@@ -1,0 +1,141 @@
+<!--meta {
+ "site": "bait",
+ "nav": "kniyot",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "bait_kniyot_fr",
+ "title": "Liste de courses en ligne partagée, gratuite | Les outils de Gilad Rachamim",
+ "description": "Liste de courses en ligne partagée, gratuite : ajoutez en un clic, cochez au magasin, envoyez à votre conjoint sur WhatsApp. Avec un jeu pour enfants.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Faut-il télécharger une application ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La liste fonctionne dans le navigateur et reste sur le téléphone, sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Comment partager la liste avec son conjoint ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envoyez-la sur WhatsApp ou copiez un lien. Celui qui le touche reçoit la liste sur son téléphone, prête à cocher.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce que le jeu des courses ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un jeu pour les enfants : ils reçoivent un budget, notent le prix de chaque produit et essaient de tout acheter sans le dépasser.\"}}, {\"@type\": \"Question\", \"name\": \"La liste est-elle enregistrée chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elle reste uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une liste prête pour un bébé ou un accouchement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page propose des listes prêtes pour un bébé, un premier accouchement, l’armée, un barbecue et un nouveau logement. Chacune entre dans le téléphone en un clic et reste modifiable.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer la liste de courses ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Une fois la liste prête, imprimez-la depuis le navigateur (menu puis « Imprimer »), ou envoyez-la sur WhatsApp à celui qui fait les courses.\"}}]}</script>",
+ "og_title": "Liste de courses de la semaine, avec un jeu des courses pour les enfants",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Liste de courses",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Liste de courses en ligne partagée</h1>
+  <p class="sub">On écrit à la maison, on coche au magasin. Les achats habituels s’ajoutent en un clic, et la liste reste sur le téléphone.</p>
+</header>
+<div class="tool bt">
+  <div class="mv-banner" id="kn-import" hidden>
+    <p id="kn-import-txt"></p>
+    <div class="tools" style="margin-top:.6rem">
+      <button class="btn btn-gold btn-sm" type="button" id="kn-import-add">Ajouter à ma liste</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-import-rep">Remplacer ma liste</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-import-no">Pas maintenant</button>
+    </div>
+  </div>
+
+  <form class="row" id="kn-add" style="margin-top:1rem">
+    <input id="kn-new" type="text" maxlength="80" placeholder="Qu’acheter ?" aria-label="Nouvel article" autocomplete="off">
+    <input id="kn-qty" type="text" maxlength="15" placeholder="Combien ?" aria-label="Quantité" style="flex:0 0 5.5rem">
+    <button class="btn btn-gold" type="submit">+</button>
+  </form>
+
+  <div id="kn-home-only">
+    <h2>Achats habituels <small>Touchez, et c’est dans la liste</small></h2>
+    <div class="chips" id="kn-always"></div>
+    <div class="tools" style="margin-top:.7rem;justify-content:flex-start"><button class="btn btn-line btn-sm" type="button" id="kn-all">Ajouter tous les habituels</button></div>
+    <p class="muted" style="margin-top:.4rem">Pour ajouter un article aux habituels, touchez ☆ à côté de lui dans la liste.</p>
+  </div>
+
+  <div class="seg" id="kn-modes" role="group" aria-label="Mode">
+    <button type="button" data-mode="home" aria-pressed="true">✏️ À la maison</button>
+    <button type="button" data-mode="shop" aria-pressed="false">🛒 Au magasin</button>
+    <button type="button" data-mode="game" aria-pressed="false">🎲 Jeu</button>
+  </div>
+
+  <div class="kn-game" id="kn-game" hidden>
+    <h3>🎲 Le jeu des courses</h3>
+    <p class="muted">Les enfants reçoivent un budget. Pour chaque produit mis dans le chariot, ils notent son prix en rayon. Arrivent-ils à tout acheter sans dépasser le budget ? Des étoiles !</p>
+    <div class="row" style="margin-top:.7rem">
+      <label class="muted no-flex" for="kn-budget">Budget ₪</label>
+      <input id="kn-budget" type="number" inputmode="decimal" min="0" step="1" style="flex:0 0 6rem">
+      <input id="kn-kid" type="text" maxlength="20" placeholder="Prénom du jeune acheteur" aria-label="Prénom de l’enfant">
+    </div>
+    <p id="kn-ch" style="margin-top:.8rem;color:var(--cream)"></p>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem">
+      <button class="btn btn-line btn-sm" type="button" id="kn-ch-next">Autre défi</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-prices-reset">Nouvelle partie (effacer les prix)</button>
+    </div>
+    <div class="kn-stars" id="kn-stars" aria-live="polite"></div>
+  </div>
+
+  <div class="kn-meter"><div class="track"><div class="fill" id="kn-bar"></div></div><p id="kn-txt" aria-live="polite"></p></div>
+  <div id="kn-list"></div>
+
+  <div class="tools">
+    <a class="btn btn-gold btn-sm" href="#" id="kn-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer la liste sur WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="kn-link">Copier le lien de la liste</button>
+    <button class="btn btn-line btn-sm" type="button" id="kn-clear-done">Retirer ce qui est acheté</button>
+    <button class="btn btn-line btn-sm" type="button" id="kn-clear-all">Tout effacer</button>
+  </div>
+  <p class="disclaimer">Celui qui reçoit le message touche le lien et la liste s’ouvre sur son téléphone, prête à cocher au magasin. La liste reste uniquement sur votre téléphone.</p>
+  <p class="disclaimer">Vous préparez un Chabbat avec des invités ? <a class="gold" href="/bait/shabat/">Le planificateur de Chabbat (en hébreu)</a> ajoute ici tout ce qu’il faut, avec les quantités.</p>
+  <p class="k-next no-print">💾 La liste est enregistrée uniquement sur ce téléphone. Vous en changez, ou vous la voulez aussi sur l’ordinateur ? <a class="gold" href="/bait/#gibui">Sauvegarde de tous les outils de la maison en un clic ←</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Liste de courses sur le téléphone, avec un jeu des courses pour les enfants. Gratuit, sans inscription :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Liste de courses : application Android à télécharger gratuitement</h2>
+  <div class="ap-card ap-one" style="--ap:#166534">
+    <img src="/assets/apps/icon-kniyot-96.webp" srcset="/assets/apps/icon-kniyot-96.webp 1x, /assets/apps/icon-kniyot-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Icône de l’application de liste de courses">
+    <p>Une liste classée par rayons, à envoyer sur WhatsApp</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.kniyot&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dkniyot_app" target="_blank" rel="noopener" data-app-dl="kniyot" data-mv="app_kniyot_tool" aria-label="Télécharger sur Google Play : liste de courses"><span aria-hidden="true">▶</span> Télécharger sur Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une liste de courses qui reste sur le téléphone</h2>
+  <p>Un mot sur le frigo reste à la maison, et un message WhatsApp se noie parmi les autres. Cette liste convient aux familles qui font les courses une fois par semaine, aux couples qui se partagent les achats, et à ceux qui oublient toujours le lait. Pas d’application à télécharger, pas d’inscription.</p>
+  <h3>À la maison : on écrit la liste</h3>
+  <p>Les achats habituels apparaissent sous forme de boutons : touchez, et ils entrent dans la liste. Vous pouvez ajouter tous les habituels d’un clic, et n’importe quel autre article. Marquez d’une étoile celui que vous voulez garder dans les habituels.</p>
+  <h3>Au magasin : on coche</h3>
+  <p>En mode « Au magasin », cochez chaque produit mis dans le chariot. À la fin, vous pouvez retirer ce qui a été acheté ; ce qui manquait reste pour la prochaine fois.</p>
+  <h3>On envoie à celui qui fait les courses</h3>
+  <p>Envoyez la liste sur WhatsApp ou copiez un lien. Le destinataire touche le lien et la liste s’ouvre sur son téléphone, prête à cocher. Un Chabbat avec des invités ? Le planificateur de Chabbat ajoute à la liste tout ce qu’il faut, avec les quantités.</p>
+  <h3>Le jeu des courses pour les enfants</h3>
+  <p>Les enfants reçoivent un budget. Pour chaque produit mis dans le chariot, ils notent le prix en rayon. Arrivent-ils à tout acheter sans dépasser le budget ? Ils gagnent des étoiles. Les courses deviennent une petite leçon de calcul et de valeur de l’argent. La liste reste uniquement sur votre téléphone, le tout gratuit et sans publicité.</p>
+  <p>Vous voulez savoir si le prix en rayon est juste ? <a class="gold" href="/kesef/mechir/fr/">Comparaison des prix au supermarché</a>.</p>
+<h2>Listes de courses toutes prêtes</h2>
+  <p>Parfois, inutile de partir de zéro. Voici des listes prêtes pour les occasions les plus recherchées. Chaque liste entre dans la vôtre en un clic : touchez le bouton et choisissez d’ajouter à la liste existante ou de la remplacer. Ensuite, supprimez ce dont vous n’avez pas besoin et ajoutez ce qui manque.</p>
+  <h3>Liste de courses pour bébé</h3>
+  <p>L’essentiel pour les premières semaines à la maison. Ajustez les quantités et les tailles selon le bébé, et supprimez simplement ce qui est inutile.</p>
+  <ul class="kn-ready"><li>Couches taille 1</li><li>Lingettes</li><li>Crème pour le change</li><li>Bodys 0–3 mois</li><li>Bonnet et chaussons</li><li>Langes en tissu</li><li>Couverture légère pour le berceau</li><li>Savon et shampooing bébé</li><li>Serviette à capuche</li><li>Thermomètre</li><li>Coton et cotons-tiges</li><li>Crème hydratante bébé</li><li>Sacs pour couches usagées</li><li>Coussinets d’allaitement</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/?list=tinok#d=eyJrIjpbWyLXl9eZ16rXldec15nXnSDXnteZ15PXlCAxIiwiIl0sWyLXnteS15HXldeg15nXnSDXnNeX15nXnSIsIiJdLFsi157XqdeX15Qg15zXqtek16jXl9eqINeX15nXqteV15zXmdedIiwiIl0sWyLXkdeS15PXmSDXkteV16MgMOKAkzMg15fXldeT16nXmdedIiwiIl0sWyLXm9eV15HXoiDXldek15XXltee16fXkNeV16oiLCIiXSxbIteX15nXqteV15zXmSDXkdeTIiwiIl0sWyLXqdee15nXm9eUINeT16fXlCDXnNei16jXmdeh15QiLCIiXSxbIteh15HXldefINeV16nXntek15Ug15zXqteZ16DXldenIiwiIl0sWyLXnteS15HXqiDXotedINeb15XXkdeiIiwiIl0sWyLXnteT15fXldedIiwiIl0sWyLXptee16gg15LXpNefINeV157Xp9ec15XXoNeZ150iLCIiXSxbIten16jXnSDXnNeX15XXqiDXnNeq15nXoNeV16ciLCIiXSxbItep16fXmdeV16og15zXl9eZ16rXldec15nXnSDXntep15XXntep15nXnSIsIiJdLFsi16HXpNeV15LXmdeV16og15TXoNen15QiLCIiXV0sImYiOiLXqNep15nXnteUINee15XXm9eg15QifQ">➕ Mettre la liste sur le téléphone (14 articles)</a></p>
+  <h3>Liste pour un premier accouchement (sac de maternité)</h3>
+  <p>Ce qu’il vaut mieux avoir dans le sac quelques semaines avant l’accouchement. La maternité indique ce qu’elle fournit déjà.</p>
+  <ul class="kn-ready"><li>Chemise de nuit ou pyjama confortable</li><li>Robe de chambre</li><li>Chaussons</li><li>Chaussettes chaudes</li><li>Serviettes de maternité</li><li>Culottes jetables</li><li>Soutien-gorge d’allaitement</li><li>Chargeur de téléphone</li><li>Bouteille d’eau</li><li>Encas et fruits secs</li><li>Brosse à dents et dentifrice</li><li>Tenue de sortie pour le bébé</li><li>Couverture pour bébé</li><li>Siège auto pour quitter la maternité</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/?list=leida#d=eyJrIjpbWyLXm9eV16rXldeg16og15DXlSDXpNeZ15In157XlCDXoNeV15fXlCIsIiJdLFsi15fXnNeV16ciLCIiXSxbIteg16LXnNeZINeR15nXqiIsIiJdLFsi15LXqNeR15nXmdedINeX157XldeqIiwiIl0sWyLXqteX15HXldep15XXqiDXnNeQ15fXqCDXnNeZ15PXlCIsIiJdLFsi16rXl9eq15XXoNeZ150g15fXky3XpNei157XmdeZ150iLCIiXSxbIteX15bXmdeZ16og15TXoNen15QiLCIiXSxbItee15jXotefINec15jXnNek15XXnyIsIiJdLFsi15HXp9eR15XXpyDXnteZ150iLCIiXSxbIteX15jXmdek15nXnSDXldek15nXqNeV16og15nXkdep15nXnSIsIiJdLFsi157Xkdeo16nXqiDXqdeZ16DXmdeZ150g15XXntep15fXlCIsIiJdLFsi15HXkteTINec15nXpteZ15DXlCDXnNeq15nXoNeV16ciLCIiXSxbItep157Xmdeb15Qg15zXqteZ16DXldenIiwiIl0sWyLXodec16fXnCDXnNeo15vXkSDXnNeZ16bXmdeQ15Qg157XkdeZ16og15TXl9eV15zXmdedIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Mettre la liste sur le téléphone (14 articles)</a></p>
+  <h3>Liste pour l’armée (incorporation et tironout)</h3>
+  <p>Ce que les soldats et soldates expérimentés conseillent de préparer avant l’incorporation. L’équipement militaire est fourni à l’unité.</p>
+  <ul class="kn-ready"><li>Chaussettes (plusieurs paires)</li><li>Sous-vêtements</li><li>Maillots de corps</li><li>Serviette à séchage rapide</li><li>Savon et shampooing</li><li>Brosse à dents et dentifrice</li><li>Déodorant</li><li>Tongs pour la douche</li><li>Chargeur et batterie externe</li><li>Petit cadenas pour le casier</li><li>Sacs plastique et sachets à zip</li><li>Bouchons d’oreilles</li><li>Lampe frontale</li><li>Encas et chocolat</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/?list=tzava#d=eyJrIjpbWyLXkteo15HXmdeZ150gKNeb157XlCDXlteV15LXldeqKSIsIiJdLFsi16rXl9eq15XXoNeZ150iLCIiXSxbIteS15XXpNeZ15XXqiIsIiJdLFsi157XkteR16og16nXnteq15nXmdeR16nXqiDXnteU16giLCIiXSxbIteh15HXldefINeV16nXntek15UiLCIiXSxbItee15HXqNep16og16nXmdeg15nXmdedINeV157XqdeX15QiLCIiXSxbIteT15DXldeT15XXqNeg15giLCIiXSxbIteb16TXm9ek15nXnSDXnNee16fXnNeX16oiLCIiXSxbItee15jXotefINeV157XmNei158g16DXmdeZ15MiLCIiXSxbItee16DXoteV15wg16fXmNefINec15DXqNeV158iLCIiXSxbItep16fXmdeV16og16DXmdeZ15zXldefINeV15bXmdek15zXldenIiwiIl0sWyLXkNeY157XmSDXkNeV15bXoNeZ15nXnSIsIiJdLFsi16TXoNehINeo15DXqSIsIiJdLFsi15fXmNeZ16TXmdedINeV16nXlden15XXnNeTIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Mettre la liste sur le téléphone (14 articles)</a></p>
+  <h3>Liste de courses pour un barbecue</h3>
+  <p>Pour un repas d’environ 8 à 10 personnes. Ajustez selon le nombre de convives.</p>
+  <ul class="kn-ready"><li>Charbon</li><li>Allume-feu</li><li>Briquet ou allumettes</li><li>Brochettes ou kebab</li><li>Cuisses désossées (pargiot) ou ailes</li><li>Steaks</li><li>Pitas ou petits pains</li><li>Houmous</li><li>Tehina</li><li>Salade de légumes</li><li>Cornichons et légumes marinés</li><li>Pommes de terre pour la braise</li><li>Assiettes et gobelets jetables</li><li>Serviettes en papier</li><li>Sacs poubelle</li><li>Boissons fraîches</li><li>Glaçons</li><li>Pince à barbecue</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/?list=al-haesh#d=eyJrIjpbWyLXpNeX157XmdedIiwiIl0sWyLXp9eV15HXmdeV16og15TXpteq15QiLCIiXSxbItee16bXmdeqINeQ15Ug15LXpNeo15XXqNeZ150iLCIiXSxbItep15nXpNeV15PXmdedINeQ15Ug16fXkdeRIiwiIl0sWyLXpNeo15LXmdeV16og15DXlSDXm9eg16TXmdeZ150iLCIiXSxbIteh15jXmdeZ16fXmdedIiwiIl0sWyLXpNeZ16rXldeqINeQ15Ug15zXl9ee16DXmdeV16oiLCIiXSxbIteX15XXnteV16EiLCIiXSxbIteY15fXmdeg15QiLCIiXSxbIteh15zXmCDXmdeo16fXldeqIiwiIl0sWyLXl9ee15XXpteZ150iLCIiXSxbIteq16TXldeX15kg15DXk9ee15Qg15zXkteX15zXmdedIiwiIl0sWyLXptec15fXldeqINeV15vXldeh15XXqiDXl9eTLdek16LXnteZ15XXqiIsIiJdLFsi157XpNeZ15XXqiIsIiJdLFsi16nXp9eZ15XXqiDXlteR15wiLCIiXSxbItep16rXmdeZ15Qg16fXqNeUIiwiIl0sWyLXp9eo15ciLCIiXSxbItee15zXp9eX15nXmdedIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Mettre la liste sur le téléphone (18 articles)</a></p>
+  <h3>Liste pour un nouveau logement</h3>
+  <p>Ce qu’il faut le premier jour dans l’appartement, avant d’avoir ouvert les cartons.</p>
+  <ul class="kn-ready"><li>Papier toilette</li><li>Savon pour les mains</li><li>Liquide vaisselle et éponge</li><li>Sacs poubelle</li><li>Nettoyant multi-usage</li><li>Lavettes</li><li>Torchons</li><li>Ampoules</li><li>Lampe de poche et piles</li><li>Trousse de premiers secours</li><li>Sel, sucre et huile</li><li>Café, thé et lait</li><li>Pain</li><li>Mézouzot (avec parchemin cacher)</li><li>Tournevis et marteau</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/?list=bait-chadash#d=eyJrIjpbWyLXoNeZ15nXqCDXmNeV15DXnNeYIiwiIl0sWyLXodeR15XXnyDXmdeT15nXmdedIiwiIl0sWyLXodeR15XXnyDXm9ec15nXnSDXldeh16TXldeSIiwiIl0sWyLXqden15nXldeqINeW15HXnCIsIiJdLFsi15fXldee16gg16DXmden15XXmSDXm9ec15zXmSIsIiJdLFsi157XmNec15nXldeqIiwiIl0sWyLXnteS15HXldeqINee15jXkdeXIiwiIl0sWyLXoNeV16jXldeqIiwiIl0sWyLXpNeg16Eg15XXodeV15zXnNeV16oiLCIiXSxbItei16jXm9eqINei15bXqNeUINeo15DXqdeV16DXlCIsIiJdLFsi157XnNeXLCDXodeV15vXqCDXldep157XnyIsIiJdLFsi16fXpNeULCDXqteUINeV15fXnNeRIiwiIl0sWyLXnNeX150iLCIiXSxbItee15bXldeW15XXqiAo16LXnSDXp9ec16Mg15vXqdeoKSIsIiJdLFsi157XpNeq15cg15HXqNeS15nXnSDXldek15jXmdepIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Mettre la liste sur le téléphone (15 articles)</a></p>
+  <p>Combien ont coûté les courses ce mois-ci ? <a class="gold" href="/kesef/ashrai/fr/">L’analyse du relevé de carte de crédit</a> le montre par catégorie et par commerce.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Faut-il télécharger une application ?</summary><p>Non. La liste fonctionne dans le navigateur et reste sur le téléphone, sans inscription.</p></details>
+  <details><summary>Comment partager la liste avec son conjoint ?</summary><p>Envoyez-la sur WhatsApp ou copiez un lien. Celui qui le touche reçoit la liste sur son téléphone, prête à cocher.</p></details>
+  <details><summary>Qu’est-ce que le jeu des courses ?</summary><p>Un jeu pour les enfants : ils reçoivent un budget, notent le prix de chaque produit et essaient de tout acheter sans le dépasser.</p></details>
+  <details><summary>La liste est-elle enregistrée chez vous ?</summary><p>Non. Elle reste uniquement sur votre téléphone.</p></details>
+  <details><summary>Y a-t-il une liste prête pour un bébé ou un accouchement ?</summary><p>Oui. La page propose des listes prêtes pour un bébé, un premier accouchement, l’armée, un barbecue et un nouveau logement. Chacune entre dans le téléphone en un clic et reste modifiable.</p></details>
+  <details><summary>Peut-on imprimer la liste de courses ?</summary><p>Oui. Une fois la liste prête, imprimez-la depuis le navigateur (menu puis « Imprimer »), ou envoyez-la sur WhatsApp à celui qui fait les courses.</p></details>
+</section>
+<!--/seo-txt-->

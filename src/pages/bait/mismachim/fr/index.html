@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "bait",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "bait_mismachim_fr",
+ "title": "Papiers à conserver combien de temps ? Suivi des échéances | Les outils de Gilad Rachamim",
+ "description": "Papiers à conserver combien de temps ? Notez les dates d’expiration du passeport, du permis et des assurances et ajoutez un rappel à l’agenda.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment se souvenir de l’expiration du passeport ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez la date dans la liste et ajoutez un rappel à l’agenda. Il arrive un mois avant.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il écrire le numéro de la carte d’identité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Seulement le nom du document et la date de validité.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on noter les garanties des produits ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, ainsi que les assurances, le test, le macaron de stationnement et les abonnements ou contrats.\"}}, {\"@type\": \"Question\", \"name\": \"La liste est-elle enregistrée chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elle reste uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Où voit-on la date de validité du passeport ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La date d’expiration est imprimée sur la page d’identité du passeport, près de la photo. Notez-la ici une fois, et le rappel arrive un mois avant. Certains pays exigent un passeport encore valable au moins six mois, vérifiez donc à l’avance selon la destination.\"}}]}</script>",
+ "og_title": "Quand le passeport expire-t-il ? Les papiers de la maison au même endroit",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Les papiers de la maison",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Papiers à conserver combien de temps : suivez vos échéances</h1>
+  <p class="sub">Passeports, permis, assurances et garanties. Voyez ce qui va expirer et recevez un rappel un mois avant, dans l’agenda.</p>
+</header>
+<div class="tool bt">
+  <div class="no-print">
+    <h2>Ajouter un document <small>Touchez, ou écrivez votre propre nom</small></h2>
+    <div class="chips" id="ms-presets">
+      <button type="button" class="chip" data-pre="Passeport">🛂 Passeport</button>
+      <button type="button" class="chip" data-pre="Permis de conduire">🚗 Permis de conduire</button>
+      <button type="button" class="chip" data-pre="Carte grise (test)">🔧 Test du véhicule</button>
+      <button type="button" class="chip" data-pre="Assurance auto">🛡️ Assurance auto</button>
+      <button type="button" class="chip" data-pre="Assurance habitation">🏠 Assurance habitation</button>
+      <button type="button" class="chip" data-pre="Assurance santé / vie">❤️ Assurance santé</button>
+      <button type="button" class="chip" data-pre="Carte d’identité">🪪 Carte d’identité</button>
+      <button type="button" class="chip" data-pre="Garantie d’un produit">🧾 Garantie produit</button>
+      <button type="button" class="chip" data-pre="Macaron de stationnement">🅿️ Macaron de stationnement</button>
+      <button type="button" class="chip" data-pre="Abonnement / contrat">📄 Abonnement ou contrat</button>
+    </div>
+    <form class="ms-form box" id="ms-form">
+      <label>Quel document ? <input id="ms-n" type="text" maxlength="50" placeholder="Ex. : passeport, garantie du réfrigérateur"></label>
+      <label>À qui ? <span>(facultatif)</span> <input id="ms-who" type="text" maxlength="30" placeholder="Papa, Noa, la voiture blanche"></label>
+      <label>Valable jusqu’au <input id="ms-exp" type="date"></label>
+      <label>Où se trouve-t-il ? <span>(facultatif)</span> <input id="ms-where" type="text" maxlength="60" placeholder="Le tiroir du salon, un dossier sur Drive"></label>
+      <div class="tools" style="margin-top:.3rem;justify-content:flex-start">
+        <button class="btn btn-gold btn-sm" type="submit" id="ms-save">Ajouter à la liste</button>
+        <button class="btn btn-line btn-sm" type="button" id="ms-cancel">Effacer</button>
+        <button class="btn btn-line btn-sm" type="button" id="ms-del" hidden>Supprimer</button>
+      </div>
+    </form>
+    <p class="muted" style="margin-top:.4rem">N’écrivez pas de numéros de documents ou de polices. Un nom et une date suffisent pour le rappel.</p>
+
+    <h2>La liste <small id="ms-sum"></small></h2>
+    <ul class="ms-list" id="ms-list"></ul>
+    <p class="muted" style="margin-top:.4rem">Touchez un document pour le modifier. Le rappel est fixé un mois avant l’expiration.</p>
+    <div class="tools">
+      <a class="btn btn-gold btn-sm" href="#" id="ms-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer ce qu’il faut renouveler</a>
+      <button class="btn btn-line btn-sm" type="button" id="ms-print">🖨️ Imprimer la liste</button>
+    </div>
+  </div>
+  <div class="paper print-me print-only">
+    <h3>📁 Les papiers de la maison</h3>
+    <table><tr><th>Document</th><th>À qui</th><th>Valable jusqu’au</th><th>Où</th></tr><tbody id="ms-print-list"></tbody></table>
+    <p class="ft">hakelim.com/bait</p>
+  </div>
+  <p class="disclaimer no-print">La liste est enregistrée uniquement sur ce téléphone et n’est envoyée nulle part.</p>
+  <p class="k-next no-print">💾 Tout est enregistré uniquement sur ce téléphone. Vous en changez, ou vous le voulez aussi sur l’ordinateur ? <a class="gold" href="/bait/#gibui">Sauvegarde de tous les outils de la maison en un clic ←</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Tous les papiers de la maison au même endroit : ce qui va expirer, avec un rappel dans l’agenda un mois avant. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Rappel pour renouveler passeport, permis et assurance</h2>
+  <p>On découvre que le passeport est périmé une semaine avant le vol, ou que le test est passé et l’assurance pas renouvelée. Ici, tous les papiers de la maison tiennent dans une liste : passeports, permis de conduire, test, assurances, cartes d’identité, garanties et macaron de stationnement.</p>
+  <h3>Un rappel un mois avant</h3>
+  <p>Notez le document, à qui il appartient et jusqu’à quand il est valable, puis ajoutez un rappel dans Google Agenda ou sur l’iPhone un mois avant l’expiration. Vous pouvez aussi noter où il est rangé à la maison.</p>
+  <h3>Sans numéros sensibles</h3>
+  <p>N’écrivez pas de numéros de documents ou de polices : un nom et une date suffisent pour le rappel. Envoyez à votre conjoint ce qu’il faut renouveler, ou imprimez. La liste reste uniquement sur le téléphone. Pour l’argent aussi : <a class="gold" href="/kesef/mismachim/fr/">Le classeur des documents financiers</a>.</p>
+  <h2>Validité du passeport : à vérifier avant de réserver un vol</h2>
+  <p>La date d’expiration est imprimée sur la page d’identité du passeport. Avant de réserver un vol, vérifiez la validité de tous les membres de la famille : le passeport des enfants est généralement délivré pour une durée plus courte, et c’est facile à oublier. Certains pays exigent un passeport encore valable au moins six mois, vérifiez donc aussi selon la destination. Quand tout est noté ici, le rappel arrive un mois avant et vous laisse le temps de renouveler sans stress.</p>
+  <h2>Permis de conduire, test et assurance : ce qui expire aussi</h2>
+  <p>Il n’y a pas que le passeport. Permis de conduire, test du véhicule, assurance auto et habitation, macaron de stationnement, abonnement ou contrat, garantie d’un produit acheté : chacun a sa date. Touchez le type de document, notez à qui il est et jusqu’à quand, et éventuellement où il est rangé. La liste montre ce qui va expirer.</p>
+  <h3>Pourquoi c’est gratuit et sans inscription</h3>
+  <p>Une telle liste est une affaire privée de la famille. Il n’y a donc ni inscription ni publicité, et la liste n’est envoyée nulle part. Vous pouvez l’imprimer, ou envoyer à votre conjoint seulement ce qu’il faut renouveler. Vous changez de téléphone ? Une sauvegarde de tous les outils de la maison se fait en un clic.</p>
+  <p>Aussi pour la maison : <a class="gold" href="/bait/mazgan/fr/">Télécommande du climatiseur sur le téléphone</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment se souvenir de l’expiration du passeport ?</summary><p>Notez la date dans la liste et ajoutez un rappel à l’agenda. Il arrive un mois avant.</p></details>
+  <details><summary>Faut-il écrire le numéro de la carte d’identité ?</summary><p>Non. Seulement le nom du document et la date de validité.</p></details>
+  <details><summary>Peut-on noter les garanties des produits ?</summary><p>Oui, ainsi que les assurances, le test, le macaron de stationnement et les abonnements ou contrats.</p></details>
+  <details><summary>La liste est-elle enregistrée chez vous ?</summary><p>Non. Elle reste uniquement sur votre téléphone.</p></details>
+  <details><summary>Où voit-on la date de validité du passeport ?</summary><p>La date d’expiration est imprimée sur la page d’identité du passeport, près de la photo. Notez-la ici une fois, et le rappel arrive un mois avant. Certains pays exigent un passeport encore valable au moins six mois, vérifiez donc à l’avance selon la destination.</p></details>
+  <details><summary>Faut-il une photo pour renouveler le passeport ou pour un visa ?</summary><p>En Israël, la photo est prise au bureau de l’Autorité de la population, mais pour le passeport d’un autre pays, un visa ou des certificats, vous pouvez préparer la photo avec le téléphone : <a class="gold" href="/kelim/machshev/pasport/fr/">Photo d’identité en ligne</a>.</p></details>
+</section>
+<!--/seo-txt-->
