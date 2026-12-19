@@ -1,0 +1,103 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tiyulim_tziyud_en",
+ "title": "Trip Packing List, Free | Gilad Rachamim's Tools",
+ "description": "Trip packing list, free: pick a day trip, a night outdoors, a zimmer or hotel, a flight or a trip with kids. Check off what is packed and send what is missing.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tiyulim.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Which trips is the list good for?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A day trip, a night outdoors, a zimmer or hotel, a trip abroad and a trip with kids. You can pick several types together.\"}}, {\"@type\": \"Question\", \"name\": \"What do I take on a day trip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Plenty of water, a hat and sunscreen, closed shoes, a change of shirt, a charged phone and a power bank, and a small first aid kit. Pick \\\"Day trip\\\" and the list is ready.\"}}, {\"@type\": \"Question\", \"name\": \"What do I need for camping with kids?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pick \\\"Overnight outdoors\\\" and also \\\"With kids.\\\" The list adds a tent, sleeping bags and a flashlight, and for the kids a change of clothes, snacks, a hat and a note with the parents' phone number.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a packing list for a flight?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Pick \\\"Abroad\\\" and the list adds what you need for a flight: a valid passport, flight tickets and hotel confirmations, travel insurance, a plug adapter and more. You can combine it with \\\"With kids.\\\"\"}}, {\"@type\": \"Question\", \"name\": \"What do I take to a zimmer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Booking confirmation, chargers, clothes and a toiletry bag, and for Shabbat also candles, wine, challah and a hot plate. It is worth checking ahead what the place already has.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add my own items?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Add any item that is missing, and it stays in the list.\"}}, {\"@type\": \"Question\", \"name\": \"How do I share the list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Send the whole list over WhatsApp, or only what is not yet packed.\"}}, {\"@type\": \"Question\", \"name\": \"Is the list saved for the next trip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It is saved on your phone, and after the trip you clear the check marks and use it again. Items you added stay.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on your phone or computer, and there is nothing to install.\"}},{\"@type\": \"Question\", \"name\": \"Is the packing list only for Israeli trips?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The items are general, so the list works anywhere. A few reminders come from Israeli habits, such as candles, challah and a hot plate for Shabbat in a zimmer, and kosher food on a flight abroad, and you can leave those unchecked or add your own items instead.\"}},{\"@type\": \"Question\", \"name\": \"Does the list include medication and documents?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every list includes regular medication, and the Abroad type adds a valid passport, flight tickets, hotel confirmations, travel insurance and a photo of the passport. It reminds you what to pack, but it does not check expiration dates for you.\"}},{\"@type\": \"Question\", \"name\": \"Will the list tell me how much to pack for the number of days?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It lists the items by category, with a few notes such as at least 3 liters of water per person or one extra set of clothes. You decide the quantities.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tiyulim-tziyud-en.js\" defer></script>",
+ "og_title": "Trip packing list – what is already in the bag?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים לטיולים ולנסיעות",
+   "/kelim/tiyulim/"
+  ],
+  [
+   "Trip packing list",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Trip packing list: what to bring, by type of trip</h1>
+  <p class="sub">Pick the kind of trip and the list adapts. Check off what is already in the bag, and send your partner or friends what is still missing. Next time the list is waiting on your phone.</p>
+</header>
+<div class="tool">
+  <div class="ty-note" id="ty-demo" hidden><span>This is an example with made-up names: camping with kids. Change it to your own trip, or clear it and start fresh.</span><button class="btn btn-line btn-sm" type="button" id="ty-demo-x">Clear and start fresh</button></div>
+  <div class="k-form">
+    <div class="field"><label for="ty-title">Which trip? <span class="opt">(optional)</span></label><input id="ty-title" type="text" maxlength="60" placeholder="Weekend in the north"></div>
+    <div class="field"><label>Type of trip <span class="opt">(pick as many as you like)</span></label>
+      <div class="ty-chips" id="ty-types"><button type="button" data-k="yom">Day trip</button><button type="button" data-k="laila">Overnight outdoors</button><button type="button" data-k="tzimer">Zimmer or hotel</button><button type="button" data-k="chul">Abroad</button><button type="button" data-k="yeladim">With kids</button></div></div>
+  </div>
+  <div class="ty-meter"><div class="track"><div class="fill" id="ty-bar"></div></div><p id="ty-txt">0 of 0</p></div>
+  <div id="ty-list"></div>
+  <form class="ty-add field" id="ty-add"><input id="ty-new" type="text" maxlength="60" placeholder="Add my own item…" aria-label="New item"><button class="btn btn-gold btn-sm" type="submit">Add</button></form>
+  <div class="ty-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="ty-wa-miss" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send what is still missing</a>
+    <a class="btn btn-line btn-sm" href="#" id="ty-wa-all" target="_blank" rel="noopener">Send the whole list</a>
+    <button class="btn btn-line btn-sm" type="button" id="ty-reset">Clear the check marks (for the next trip)</button>
+  </div>
+  <p class="disclaimer">The list is a reminder, not safety instructions. Before heading out on a trail, check the weather and local guidelines. The check marks are saved only on this phone.</p>
+  <p class="k-next no-print">More for your trip: 🗺️ <a class="gold" href="/kelim/tiyulim/maslul/en/">Daily itinerary</a> · 💸 <a class="gold" href="/kelim/tiyulim/hotzaot/en/">Splitting expenses</a> · 🎉 <a class="gold" href="/bait/mevi/">Who brings what (Hebrew)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Trip packing list by type of trip: check off what is packed, saved on your phone. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What to take on a trip: a list that adapts to you</h2>
+  <p>You always forget something: a charger, a hat, your ID. This list suits families going on vacation, friends going camping, anyone flying abroad, and parents packing for several kids at once. Next time, the list is already waiting on your phone.</p>
+  <h3>How to use it</h3>
+  <p>Choose the type of trip, and you can pick several at once: day trip, night outdoors, zimmer or hotel, abroad, and with kids. The list adapts to what you chose. On opening you see an example, camping with kids, which you can change or clear to start fresh. Check off each item that is already in the bag and see how many are left. Missing an item that matters to you? Add it to the list.</p>
+  <h3>Packing together</h3>
+  <p>One button sends over WhatsApp only what is still missing, to your partner or to the group, and another button sends the whole list. That way everyone knows what is left to pack, and you do not buy things twice. After the trip you clear the check marks, and the list is ready for the next trip.</p>
+  <h2>Packing list for a day trip</h2>
+  <p>Even for a one-day trip you need an organized bag: plenty of water, a hat and sunscreen, comfortable closed shoes, a change of shirt, a charged phone and a power bank, and a small first aid kit. On an outdoor trip, save the route on your phone in advance, since sometimes there is no reception. And if there is water on the trail, add a swimsuit and a towel.</p>
+  <h2>Packing list for camping and a night outdoors</h2>
+  <p>Pick "Overnight outdoors" and the list adds what you need to sleep outside: a tent and stakes, a sleeping bag and a mat, a headlamp and batteries, a camp stove and utensils, and warm clothes for the evening, because even in summer a night outdoors can be cold. At the end, leave the site clean and take your trash home.</p>
+  <h3>For a zimmer or a hotel</h3>
+  <p>In a zimmer (a guest cabin) the list is shorter, but there are things people always forget: the booking confirmation and the phone number of the place, chargers for all the devices, and for Shabbat also candles, wine, challah and a hot plate. It is worth checking ahead what the place already has, such as towels, a kettle or dishes, so you do not carry what you do not need.</p>
+  <h3>A trip with kids</h3>
+  <p>Also check "With kids" and the list adds a change of clothes for each child, snacks and drinks for each child, a hat for each child, a stroller or carrier for the little ones, and a game or book for the road. It helps to put a note with the parents' phone number in each child's pocket. With several kids, it is easy to pack a separate small bag for each one and check it off the list when it is ready.</p>
+  <h2>Packing list for a flight abroad</h2>
+  <p>When you pick "Abroad," the list adds what is easy to forget before a flight: a valid passport, flight tickets and hotel confirmations on your phone and in print, travel insurance, local currency and a credit card, a plug adapter, a data plan, and medication for all the days. Check the passport expiration date months ahead, and keep a photo of it on your phone and in your email.</p>
+  <h3>What people forget most</h3>
+  <ul>
+    <li>A phone charger, or a cable that fits your kids' devices.</li>
+    <li>Regular medication, plus a few extra days beyond the trip in case of a delay.</li>
+    <li>A hat and sunscreen, even in winter.</li>
+    <li>A bag for trash and for wet clothes.</li>
+    <li>Small change for parking or entrance fees.</li>
+  </ul>
+  <h3>Good to know</h3>
+  <p>The list is a reminder, not safety instructions. Before heading out on a trail, check the weather and local guidelines. The check marks are saved only on this phone. The tool is free, with no sign-up and no ads. The same trip also has a  <a class="gold" href="/kelim/tiyulim/maslul/en/">daily itinerary</a>, <a class="gold" href="/kelim/tiyulim/hotzaot/en/">expense splitter for friends</a>  and a <a class="gold" href="/kelim/tiyulim/ochel/">food for the trip: menu and shopping list (Hebrew)</a>.</p>
+  <p>Before a flight, it is worth opening the  <a class="gold" href="/kodesh/tefilat-haderech/tisa/">traveler's prayer for flights (in Hebrew)</a>, and it will open even in airplane mode, with no internet.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="mk-en-he">
+<h2 id="mk-en-he">Who the packing list is for, and what is in it</h2>
+<p>The list is built from five groups of items: a base group that always appears, and one group each for a day trip, a night outdoors, a zimmer or hotel, and a trip with kids, plus a group for flying abroad. When you pick several types, the groups are combined, so a family camping trip abroad gets the camping items, the kids items and the passport items in one list.</p>
+<h3>What the base list always includes</h3>
+<p>Every trip starts with water, a hat and sunscreen, comfortable closed shoes, a charged phone and power bank, a route saved on your phone, a small first aid kit, regular medication, food and snacks, a trash bag and the traveler's prayer. The rest depends on the types you checked, and you can add your own items at any time. They are saved in a separate group called "My items".</p>
+<h3>Safety and storage</h3>
+<p>The list is a reminder and not safety advice. It does not know the weather, the terrain or the rules of the place you are going, so check those before you leave. The check marks and your own items are saved in your phone's browser, and the tool never uploads them. The "Clear the check marks" button resets the ticks for the next trip but keeps the items you added.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Which trips is the list good for?</summary><p>A day trip, a night outdoors, a zimmer or hotel, a trip abroad and a trip with kids. You can pick several types together.</p></details>
+  <details><summary>What do I take on a day trip?</summary><p>Plenty of water, a hat and sunscreen, closed shoes, a change of shirt, a charged phone and a power bank, and a small first aid kit. Pick "Day trip" and the list is ready.</p></details>
+  <details><summary>What do I need for camping with kids?</summary><p>Pick "Overnight outdoors" and also "With kids." The list adds a tent, sleeping bags and a flashlight, and for the kids a change of clothes, snacks, a hat and a note with the parents' phone number.</p></details>
+  <details><summary>Is there a packing list for a flight?</summary><p>Yes. Pick "Abroad" and the list adds what you need for a flight: a valid passport, flight tickets and hotel confirmations, travel insurance, a plug adapter and more. You can combine it with "With kids."</p></details>
+  <details><summary>What do I take to a zimmer?</summary><p>Booking confirmation, chargers, clothes and a toiletry bag, and for Shabbat also candles, wine, challah and a hot plate. It is worth checking ahead what the place already has.</p></details>
+  <details><summary>Can I add my own items?</summary><p>Yes. Add any item that is missing, and it stays in the list.</p></details>
+  <details><summary>How do I share the list?</summary><p>Send the whole list over WhatsApp, or only what is not yet packed.</p></details>
+  <details><summary>Is the list saved for the next trip?</summary><p>Yes. It is saved on your phone, and after the trip you clear the check marks and use it again. Items you added stay.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on your phone or computer, and there is nothing to install.</p></details>
+  <details><summary>Is the packing list only for Israeli trips?</summary><p>The items are general, so the list works anywhere. A few reminders come from Israeli habits, such as candles, challah and a hot plate for Shabbat in a zimmer, and kosher food on a flight abroad, and you can leave those unchecked or add your own items instead.</p></details>
+  <details><summary>Does the list include medication and documents?</summary><p>Yes. Every list includes regular medication, and the Abroad type adds a valid passport, flight tickets, hotel confirmations, travel insurance and a photo of the passport. It reminds you what to pack, but it does not check expiration dates for you.</p></details>
+  <details><summary>Will the list tell me how much to pack for the number of days?</summary><p>No. It lists the items by category, with a few notes such as at least 3 liters of water per person or one extra set of clothes. You decide the quantities.</p></details>
+</section>
+<!--/seo-txt-->

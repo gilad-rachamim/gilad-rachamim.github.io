@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machol_tzviya_fr",
+ "title": "Coloriage par numéros à imprimer gratuit, depuis une photo",
+ "description": "Coloriage par numéros à imprimer, gratuit : importez une photo (elle reste sur votre appareil) ou choisissez un dessin, coloriez en ligne ou imprimez.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment transformer une photo en coloriage par numéros ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Ma propre photo », ajoutez une photo de la galerie ou prenez-en une, puis choisissez le niveau de détail et le nombre de couleurs. En quelques secondes, vous obtenez une page de coloriage numérotée, que vous pouvez colorier à l’écran, imprimer ou enregistrer en PDF, avec sa légende des couleurs.\"}}, {\"@type\": \"Question\", \"name\": \"Ma photo est-elle envoyée sur Internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout le traitement se fait dans le navigateur de votre téléphone ou de votre ordinateur, et la photo n’est envoyée à aucun serveur. Elle n’est pas non plus conservée quand vous fermez la page.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de couleurs choisir ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour les petits enfants, de 5 à 8 couleurs et le niveau « Facile ». Pour les enfants d’âge scolaire, de 10 à 14. Pour les adultes qui veulent un résultat proche de la photo, de 18 à 24 couleurs et le niveau « Détaillé ».\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on colorier sur le téléphone sans imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez une couleur dans la rangée des couleurs et touchez les zones portant le même numéro. Votre progression est enregistrée dans les dessins prêts à l’emploi, et à la fin vous pouvez télécharger le dessin colorié en image.\"}}, {\"@type\": \"Question\", \"name\": \"Comment imprimer une page de coloriage par numéros ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur « Imprimer » et choisissez une imprimante, ou sur « Fichier PDF » pour l’enregistrer et l’envoyer. Vous obtenez une page A4 avec le dessin numéroté et la légende des couleurs, où figure le nom de chaque couleur, ainsi qu’une page supplémentaire qui montre à quoi ressemblera le dessin colorié.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre « Zones » et « Cases » ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avec « Zones », le dessin est divisé en formes libres, comme dans les kits de coloriage par numéros. Avec « Cases », il est divisé en une grille de carrés portant chacun un numéro, comme une mosaïque – plus simple pour les petits enfants.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-core-fr.js\" defer></script><script src=\"/assets/machol-tzviya-fr.js\" defer></script>",
+ "og_title": "Coloriage par numéros à imprimer – gratuit, à partir de n’importe quelle photo",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Coloriage par numéros",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Coloriage par numéros à imprimer – à partir de n’importe quelle photo, ou en ligne</h1>
+  <p class="sub">Choisissez un dessin tout prêt ou une photo de votre téléphone – vos enfants, un animal, un paysage – et obtenez une page de coloriage numérotée avec sa légende des couleurs. Coloriez du bout du doigt sur l’écran ou imprimez. La photo ne quitte pas votre appareil. Gratuit, sans inscription.</p>
+</header>
+<div class="tool" id="cz-app" data-src="tpl" data-style="r">
+  <h2 class="mc-step"><b>1</b> Que voulez-vous colorier ?</h2>
+  <div class="mc-seg" id="cz-srcs" role="radiogroup" aria-label="Origine du dessin">
+    <button type="button" role="radio" data-s="tpl" aria-checked="true">🎨 Dessin prêt à l’emploi</button>
+    <button type="button" role="radio" data-s="img" aria-checked="false">🖼️ Ma propre photo</button>
+  </div>
+  <div class="mc-box-ui" style="margin-top:.8rem">
+    <div class="cz-tplonly"><div class="cz-tpls" id="cz-tpls" role="radiogroup" aria-label="Dessins prêts à l’emploi"></div></div>
+    <div class="cz-imgonly cz-drop">
+      <span>📷 Choisissez une photo dans la galerie ou prenez-en une</span>
+      <button class="btn btn-gold btn-sm" type="button" id="cz-pick">Choisir une photo</button>
+      <input type="file" id="cz-file" accept="image/*" hidden>
+      <span class="note">🔒 La photo est traitée sur votre téléphone et n’est envoyée nulle part. Pour un beau résultat : un seul sujet bien net, une bonne lumière et un fond simple.</span>
+    </div>
+  </div>
+
+  <h2 class="mc-step"><b>2</b> Style et niveau</h2>
+  <div class="mc-box-ui">
+    <div class="field"><span class="label" id="cz-styles-l">Style</span>
+      <div class="mc-seg" id="cz-styles" role="radiogroup" aria-labelledby="cz-styles-l">
+        <button type="button" role="radio" data-s="r">🖌️ Zones – comme un coloriage par numéros classique</button>
+        <button type="button" role="radio" data-s="g">🟦 Cases – comme une mosaïque</button>
+      </div>
+    </div>
+    <div class="mc-opts" style="margin-top:.8rem">
+      <div class="field"><label for="cz-det">Niveau de détail</label><select id="cz-det"><option value="1">Facile – grandes zones (pour les petits)</option><option value="2">Moyen</option><option value="3">Détaillé – pour les adultes</option></select></div>
+      <div class="field" id="cz-kf"><label for="cz-k">Nombre de couleurs</label><select id="cz-k"><option value="5">5 – très simple</option><option value="8">8</option><option value="10">10</option><option value="14">14</option><option value="18">18</option><option value="24">24 – le plus précis</option></select></div>
+      <div class="field"><label for="cz-title">Titre <span class="opt">(facultatif)</span></label><input id="cz-title" type="text" maxlength="50" placeholder="Notre chien, Rex"></div>
+    </div>
+    <div class="mc-checks">
+      <label><input type="checkbox" id="cz-light"> Traits et numéros clairs (moins visibles une fois le dessin colorié)</label>
+      <label><input type="checkbox" id="cz-ans"> Imprimer aussi la page « Voici le résultat »</label>
+    </div>
+  </div>
+
+  <div class="cz-busy" id="cz-busy" role="status" hidden>⏳ Préparation de votre page de coloriage...</div>
+  <div id="cz-out" hidden>
+    <h2 class="mc-step"><b>3</b> Coloriez</h2>
+    <p class="mc-sum" id="cz-sum"></p>
+    <p class="mc-msg" id="cz-msg" aria-live="polite"></p>
+    <div class="cz-box" id="cz-box"><canvas id="cz-cv" role="img" aria-label="La page de coloriage. Choisissez une couleur et touchez une zone portant le même numéro."></canvas></div>
+    <p class="mc-sum" id="cz-prog" aria-live="polite"></p>
+    <div class="cz-pal" id="cz-pal" role="radiogroup" aria-label="Les couleurs"></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="cz-hint">💡 Où est cette couleur ?</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-zoom" aria-pressed="false">🔍 Zoom</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-reset">Effacer</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-fillall">Tout colorier</button>
+    </div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="cz-print">🖨️ Imprimer</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-pdf">📄 Fichier PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-png">⬇️ Le dessin colorié en image</button>
+    </div>
+    <h2 class="mc-step"><b>4</b> Voici le résultat</h2>
+    <div class="mc-prev" id="cz-prev"></div>
+  </div>
+
+  <p class="k-next">🧩 D’autres pages à imprimer : <a class="gold" href="/kodesh/chanuka/tzviya/">Coloriages de Hanoucca (en hébreu)</a> · <a class="gold" href="/kelim/chashiva/tifzoret/">Générateur de mots mêlés (en hébreu)</a> · <a class="gold" href="/kelim/chashiva/tashbetz/">Générateur de mots croisés (en hébreu)</a> · <a class="gold" href="/kelim/chashiva/bingo/fr/">Générateur de bingo</a>. Et si vous aimez les mosaïques : <a class="gold" href="/kelim/chashiva/shachor/fr/">Noir et résolu</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Coloriage par numéros gratuit : transformez n’importe quelle photo en page de coloriage numérotée, à imprimer ou à colorier sur téléphone" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une page de coloriage par numéros à partir d’une photo personnelle</h2>
+  <p>Un coloriage par numéros est une page où le dessin est divisé en zones, chacune portant un numéro. En bas de la page, une légende associe une couleur à chaque numéro. On colorie chaque zone de la couleur de son numéro, et peu à peu une image complète apparaît. C’est une activité apaisante, qui convient aux tout-petits, aux enfants, aux adolescents et aux adultes – et les kits de « coloriage par numéros personnalisé » se vendent très cher. Ici, vous pouvez transformer gratuitement n’importe quelle photo en page de ce type : une photo de vos enfants, de votre animal de compagnie, de vos grands-parents ou d’un paysage de voyage.</p>
+  <h3>Comment ça marche</h3>
+  <p>Le générateur réduit la photo, choisit les couleurs qui la représentent le mieux (avec une méthode appelée k-means) et lisse les contours pour éviter les petits points isolés. Il fusionne ensuite les zones trop petites avec leurs voisines, afin que chaque zone ait assez de place pour être coloriée et porter un numéro. Le numéro est placé à l’endroit le plus large de chaque zone. Tout le travail se fait dans le navigateur, sur votre téléphone ou votre ordinateur – la photo n’est envoyée à aucun serveur.</p>
+  <h3>Coloriage par numéros pour enfants et adultes</h3>
+  <p>Au niveau <b>Facile</b> les zones sont grandes et il vaut mieux choisir de 5 à 8 couleurs – idéal pour les tout-petits et les premières années d’école. Au niveau <b>Moyen</b> il y a plus de détails, et au niveau <b>Détaillé</b> avec 18 à 24 couleurs, on obtient une page exigeante pour les adultes, proche des kits sur toile. Dans les dessins prêts à l’emploi – maison et soleil, poisson dans la mer, papillon, fleur en pot, montgolfière, hanoukia, voiture et arc-en-ciel – les couleurs sont déjà choisies et les traits particulièrement nets.</p>
+  <h3>Zones ou cases</h3>
+  <p><b>Zones</b> est le style classique : des formes libres, comme dans un coloriage par numéros sur toile. <b>Cases</b> divise la photo en une grille de carrés, chacun portant un numéro – comme une mosaïque ou un dessin en pixels. Avec les cases, les enfants respectent plus facilement les contours, et c’est aussi un excellent entraînement à la reconnaissance des chiffres.</p>
+  <h3>Conseils pour une belle photo</h3>
+  <p>Choisissez une photo avec un seul sujet bien net, un fond simple et une bonne lumière. Les visages rendent mieux en gros plan. Si la page est trop chargée, réduisez le nombre de couleurs ou le niveau de détail. S’il manque des détails importants (les yeux, par exemple), augmentez le niveau de détail. Vous pouvez aussi choisir « Traits et numéros clairs », pour que les traits et les numéros se voient à peine une fois le dessin colorié.</p>
+  <h3>Colorier en ligne, imprimer et PDF</h3>
+  <p>À l’écran, choisissez une couleur dans la rangée du bas et touchez les zones portant le même numéro. « Où est cette couleur ? » marque toutes ses zones, et « Zoom » aide pour les petites zones. À l’impression, vous obtenez une page A4 avec le dessin et la légende, ainsi qu’une page « Voici le résultat » pour comparer à la fin. Pour les fêtes, il existe aussi les <a class="gold" href="/kodesh/chanuka/tzviya/">coloriages de Hanoucca (en hébreu)</a>, et pour ceux qui aiment les énigmes dessinées, il y a <a class="gold" href="/kelim/chashiva/shachor/fr/">Noir et résolu</a>.</p>
+  <p>Vous pouvez revenir sur la page chaque fois avec une nouvelle photo, et imprimer autant d’exemplaires que vous voulez.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment transformer une photo en coloriage par numéros ?</summary><p>Choisissez « Ma propre photo », ajoutez une photo de la galerie ou prenez-en une, puis choisissez le niveau de détail et le nombre de couleurs. En quelques secondes, vous obtenez une page de coloriage numérotée, que vous pouvez colorier à l’écran, imprimer ou enregistrer en PDF, avec sa légende des couleurs.</p></details>
+  <details><summary>Ma photo est-elle envoyée sur Internet ?</summary><p>Non. Tout le traitement se fait dans le navigateur de votre téléphone ou de votre ordinateur, et la photo n’est envoyée à aucun serveur. Elle n’est pas non plus conservée quand vous fermez la page.</p></details>
+  <details><summary>Combien de couleurs choisir ?</summary><p>Pour les petits enfants, de 5 à 8 couleurs et le niveau « Facile ». Pour les enfants d’âge scolaire, de 10 à 14. Pour les adultes qui veulent un résultat proche de la photo, de 18 à 24 couleurs et le niveau « Détaillé ».</p></details>
+  <details><summary>Peut-on colorier sur le téléphone sans imprimer ?</summary><p>Oui. Choisissez une couleur dans la rangée des couleurs et touchez les zones portant le même numéro. Votre progression est enregistrée dans les dessins prêts à l’emploi, et à la fin vous pouvez télécharger le dessin colorié en image.</p></details>
+  <details><summary>Comment imprimer une page de coloriage par numéros ?</summary><p>Appuyez sur « Imprimer » et choisissez une imprimante, ou sur « Fichier PDF » pour l’enregistrer et l’envoyer. Vous obtenez une page A4 avec le dessin numéroté et la légende des couleurs, où figure le nom de chaque couleur, ainsi qu’une page supplémentaire qui montre à quoi ressemblera le dessin colorié.</p></details>
+  <details><summary>Quelle différence entre « Zones » et « Cases » ?</summary><p>Avec « Zones », le dessin est divisé en formes libres, comme dans les kits de coloriage par numéros. Avec « Cases », il est divisé en une grille de carrés portant chacun un numéro, comme une mosaïque – plus simple pour les petits enfants.</p></details>
+</section>
+<!--/seo-txt-->

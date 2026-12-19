@@ -1,0 +1,117 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "miluim_tagmul_en",
+ "title": "Israel reserve duty compensation calculator 2026: daily pay",
+ "description": "Israel reserve duty compensation calculator 2026, free: for employees, self-employed and students, with the 40% bonus and the Bituach Leumi minimum and maximum.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/miluim-tagmul.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How much is paid for a day of reserve duty in 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Your gross pay for the 3 months before service divided by 90, with a minimum of 328.76 ₪ and a maximum of 1,730.33 ₪ a day. A salary of 15,000 ₪ a month gives 500 ₪ a day.\"}}, {\"@type\": \"Question\", \"name\": \"What is the 40% bonus in reserve duty pay?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The bonus is based on the remainder when the service days are divided by 7: 0.4 of a day for each day of remainder up to 5, and one full day for a remainder of 6. So 20 service days are paid as 21.\"}}, {\"@type\": \"Question\", \"name\": \"What are the minimum and maximum reserve duty pay?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Minimum 328.76 ₪ a day (9,863 ₪ a month) and maximum 1,730.33 ₪ a day (51,910 ₪ a month), from January 1, 2026.\"}}, {\"@type\": \"Question\", \"name\": \"How much does a student get for reserve duty?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A student, or anyone who did not work before service, receives the minimum amount, 328.76 ₪ a day, plus the bonus days.\"}}, {\"@type\": \"Question\", \"name\": \"How is reserve duty pay calculated for the self-employed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Based on the advance payments made to the National Insurance Institute in the 3 months before service, divided by 90, plus 25% compensation. The pay and compensation together cannot exceed the maximum pay.\"}}, {\"@type\": \"Question\", \"name\": \"Is reserve duty pay taxable?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Income tax and insurance contributions are deducted from the pay, so the net amount is lower than the amount in the calculator.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator free, and is my data saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is free, with no limit, no sign-up and no ads. The calculation runs in your browser and the data is not sent to any server.\"}},{\"@type\": \"Question\", \"name\": \"Is this reserve duty calculator only for Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It uses the rules and amounts of the Israeli National Insurance Institute (Bituach Leumi) that apply from January 1, 2026, and shows shekels. The page itself is free and you can open it from anywhere.\"}},{\"@type\": \"Question\", \"name\": \"Is the result gross or net?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gross, before income tax and insurance contributions. The pay is taxable, so the net amount is lower than the amount in the calculator.\"}},{\"@type\": \"Question\", \"name\": \"How are half days of reserve duty calculated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For half a day of service, up to 6 hours including travel, you receive half of the daily pay, and only with special approval from the army. Enter half days in their own field in the calculator.\"}},{\"@type\": \"Question\", \"name\": \"Who pays the reserve duty compensation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For an employee, the employer pays it together with the salary and is reimbursed by the National Insurance Institute. A self-employed person, a student or someone who does not work submits a claim and is paid directly.\"}}]}</script>",
+ "foot": "<script src=\"/assets/miluim-tagmul-en.js\" defer></script>",
+ "og_title": "How much reserve duty pay are you owed?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Army and miluim",
+   "/kelim/miluim/en/"
+  ],
+  [
+   "Reserve duty pay",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel reserve duty compensation calculator 2026</h1>
+  <p class="sub">Enter your pay and days of service to see how much the National Insurance Institute (Bituach Leumi) pays for reserve duty, including the bonus days. Gross, before tax.</p>
+</header>
+
+<div class="tool" id="tg-tool">
+  <div class="tg-type" role="group" aria-label="Type of work before service"><button type="button" class="btn btn-line btn-sm" data-type="s" aria-pressed="true">Employee</button><button type="button" class="btn btn-line btn-sm" data-type="a" aria-pressed="false">Self-employed</button><button type="button" class="btn btn-line btn-sm" data-type="m" aria-pressed="false">Student or not working</button></div>
+  <div class="field" id="tg-inc-f"><label for="tg-inc" id="tg-inc-l">Average gross monthly pay in the 3 months before service (₪)</label><input id="tg-inc" type="text" inputmode="decimal" autocomplete="off" value="15000" dir="ltr"></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="tg-days">Full reserve duty days</label><input id="tg-days" type="text" inputmode="numeric" autocomplete="off" value="20" dir="ltr"></div>
+    <div class="field"><label for="tg-half">Half days (up to 6 hours)</label><input id="tg-half" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div>
+  <div id="tg-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Estimated reserve duty pay, gross:</span><br><b class="ns-big" id="tg-total"></b><br><span id="tg-note"></span></div>
+    <table class="ns-tbl tg-tbl"><tbody>
+      <tr><th scope="row">Daily pay</th><td id="tg-daily"></td></tr>
+      <tr><th scope="row">Bonus days (40%)</th><td id="tg-extra"></td></tr>
+      <tr><th scope="row">Days paid</th><td id="tg-paid"></td></tr>
+      <tr><th scope="row">Pay</th><td id="tg-tag"></td></tr>
+      <tr id="tg-comp-r" hidden><th scope="row">Self-employed compensation (25%)</th><td id="tg-comp"></td></tr>
+    </tbody></table>
+    <p class="tg-actions"><button type="button" class="btn btn-line btn-sm" id="tg-copy">Copy the result</button> <span id="tg-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">An estimate only, gross before tax, based on the National Insurance Institute website. The actual amount is set by the National Insurance Institute. This is not legal advice.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Israel reserve duty compensation calculator 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/miluim/yamim/en/">📅 Reserve duty days counter</a> · <a href="/kelim/miluim/maanak-shichrur/">Release grant (Hebrew)</a> · <a href="/kelim/miluim/tziyud/">Gear checklist (Hebrew)</a> · <a href="/kesef/bruto-neto/en/">💼 Gross to net</a> · <a href="/kelim/miluim/en/">All army and reserve duty tools</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Reserve duty compensation calculator 2026: how much Bituach Leumi pays for service days</h2>
+  <p>For every day of reserve duty, the National Insurance Institute (Bituach Leumi) pays compensation that replaces the income from work. An employee receives it through the employer, together with the salary, and a self-employed person, a student or someone who does not work receives it directly in their bank account. The reserve duty compensation calculator above works out the daily pay, the bonus days and the total amount, according to the rules and amounts in effect from January 1, 2026. It is free, with no sign-up and no ads. To count the service days themselves, use the <a href="/kelim/miluim/yamim/en/">reserve duty days counter</a>.</p>
+  <h2>How reserve duty pay is calculated for an employee</h2>
+  <p>For an employee, take the gross pay for the three months before service and divide it by 90. That is the daily pay. For example, a salary of 15,000 ₪ a month gives 45,000 ₪ in three months, and 500 ₪ a day. Then multiply by the number of days, after adding the bonus days.</p>
+  <h2>Minimum and maximum reserve duty pay in 2026</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col"></th><th scope="col">Per day</th><th scope="col">Per month</th></tr></thead><tbody><tr><td>Minimum pay</td><td>328.76 ₪</td><td>9,863 ₪</td></tr><tr><td>Maximum pay</td><td>1,730.33 ₪</td><td>51,910 ₪</td></tr></tbody></table>
+  <p>Someone whose daily pay is below the minimum receives the minimum, and someone whose pay is above the cap receives the cap. Students and people who did not work before service receive the minimum amount, 328.76 ₪ a day.</p>
+  <h2>The 40% bonus: why 20 reserve duty days are paid as 21</h2>
+  <p>Reserve duty pay includes the daily wage plus a 40% bonus, but the bonus is not paid on all service days. Divide the number of reserve duty days by 7, and the remainder sets the bonus:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Remainder after dividing by 7</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><td>Bonus days</td><td>0</td><td>0.4</td><td>0.8</td><td>1.2</td><td>1.6</td><td>2</td><td>1</td></tr></tbody></table>
+  <p>In the National Insurance Institute's own example, 20 service days are 14 days with a remainder of 6, so you are paid for 21 days: 20 actual days and one bonus day. A full week of 7 days is paid as 7 days.</p>
+  <h2>Half a day of reserve duty</h2>
+  <p>For half a day of service, up to 6 hours including travel, you receive half of the daily pay. Payment is made only with special approval from the army. In the calculator, enter half days in the separate field.</p>
+  <h2>Reserve duty pay for the self-employed</h2>
+  <p>For a self-employed person, the pay is calculated from the advance payments reported to the National Insurance Institute in the three months before service, divided by 90. The monthly advance is the gross annual income divided by 12: an income of 27,000 ₪ a year, for example, is an advance of 2,250 ₪ a month. After the tax assessment for the year arrives, the pay is recalculated. In addition to the pay, a self-employed person receives a 25% compensation, and the pay and the compensation together cannot exceed the maximum pay. The calculator works out both the compensation and the cap.</p>
+  <h2>Examples of reserve duty pay by salary</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col">Situation</th><th scope="col">Daily pay</th><th scope="col">20 days (21 paid)</th></tr></thead><tbody><tr><td>Student</td><td>328.76 ₪</td><td>6,903.96 ₪</td></tr><tr><td>Pay of 10,000 ₪</td><td>333.33 ₪</td><td>7,000 ₪</td></tr><tr><td>Pay of 15,000 ₪</td><td>500 ₪</td><td>10,500 ₪</td></tr><tr><td>Pay of 25,000 ₪</td><td>833.33 ₪</td><td>17,500 ₪</td></tr><tr><td>Pay of 60,000 ₪</td><td>1,730.33 ₪ (cap)</td><td>36,336.93 ₪</td></tr></tbody></table>
+  <h2>Who pays the compensation, and when</h2>
+  <p>For an employee, the employer pays the compensation together with the salary and is reimbursed by the National Insurance Institute. A self-employed person, a student or someone who does not work submits a claim and is paid directly. The pay is subject to income tax and insurance contributions, so the net amount is lower than the amount in the calculator. You can estimate the net amount with the<a href="/kesef/bruto-neto/en/">gross to net calculator</a>.</p>
+  <h2>Additional grants for reservists</h2>
+  <p>Beyond the National Insurance pay, reservists on extended service are entitled to additional grants and benefits from the state and the IDF, depending on the number of days and the period. Their amounts and conditions change with government decisions, so they are not included in this calculator. Check them on the IDF reserve duty website and on the National Insurance Institute website.</p>
+  <h2>More tools for reservists</h2>
+  <p>Before you head out for a round of duty, go over the <a href="/kelim/miluim/tziyud/">reserve duty gear checklist (Hebrew)</a> and leave the family a <a href="/kelim/miluim/bait/en/">home checklist</a>. If you are being discharged from regular service, you can calculate the<a href="/kelim/miluim/maanak-shichrur/">release grant and deposit (Hebrew)</a>, and after returning to work you can check your pay slip with the<a href="/kesef/tlush/en/">pay slip checker</a>. All the tools are on the<a href="/kelim/miluim/en/">army and reserve duty page</a>.</p>
+  <h2>Data sources</h2>
+  <p>The data is from the National Insurance Institute website: the page <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx" rel="noopener" target="_blank">pay amount</a> (amounts from 1.1.2026), the page <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/hefreshimLeatzmayi.aspx" rel="noopener" target="_blank">compensation for the self-employed</a> and the page <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/default.aspx" rel="noopener" target="_blank">reserve duty pay</a>. They were checked on December 3, 2026. There is also the <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/Calculator.aspx" rel="noopener" target="_blank">National Insurance calculator</a>.</p>
+  <p>The calculator is free, with no limit, no sign-up and no ads, and the calculation runs in your browser. It is part of Gilad Rachamim's Tools project, a charitable project with no profit motive.</p>
+  <p>Is anyone in your unit or family more comfortable in Russian? <a href="/kelim/miluim/ru/" hreflang="ru">Calculator and explainer on reserve duty in Russian (Hebrew)</a> (<span lang="ru" dir="ltr">милуим на русском</span>).</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="tg-en-x">
+<h2 id="tg-en-x">Who this calculator is for</h2>
+<p>This calculator is for people who serve in reserve duty in Israel and want to estimate the compensation they will receive from the National Insurance Institute (Bituach Leumi). It uses Israeli rules only, shows amounts in shekels (&#8362;), and follows the amounts that apply from January 1, 2026. It is not meant for service or pay in any other country. The pages on the official National Insurance website that are listed under the data sources are in Hebrew.</p>
+<h3>How to use it, step by step</h3>
+<ol>
+<li>Choose the type of work you had before service: employee, self-employed, or student or not working.</li>
+<li>For an employee, enter the average gross monthly pay for the 3 months before service. For a self-employed person, enter the monthly advance payment, which is the annual income divided by 12. For a student or someone who did not work, no pay field is needed.</li>
+<li>Enter the number of full reserve duty days, and the number of half days if the army approved them.</li>
+<li>Read the result: the daily pay, the bonus days, the days paid and the total. For a self-employed person the 25% compensation is shown as a separate line.</li>
+<li>Press "Copy the result" to copy a short summary, or send the tool to a friend.</li>
+</ol>
+<h3>What the result means</h3>
+<p>The result is gross, before income tax and insurance contributions, so the amount that reaches your account is lower. The daily pay is never below the minimum of 328.76 &#8362; or above the cap of 1,730.33 &#8362;. When your own daily wage is below the minimum or above the cap, the calculator says so in a short note under the total.</p>
+<h3>A worked example</h3>
+<p>An employee earns 15,000 &#8362; a month and serves 20 days. The daily pay is 500 &#8362;. Twenty days are 2 full weeks and a remainder of 6 days, so the bonus is one day, and 21 days are paid. The total is 10,500 &#8362; gross. For the same 20 days, a student receives 6,903.96 &#8362;, and someone earning 60,000 &#8362; a month is capped at 36,336.93 &#8362;.</p>
+<h3>What the calculator does not include</h3>
+<p>It does not include the additional grants and benefits that reservists on extended service may receive, because their amounts and conditions change with government decisions. It also does not replace the official calculator of the National Insurance Institute, which is linked in the data sources. The amount you actually receive is set by the National Insurance Institute, and this is not legal advice.</p>
+<h3>Privacy</h3>
+<p>The calculation runs in your browser. The numbers you type are not sent to any server, and nothing needs to be installed.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How much is paid for a day of reserve duty in 2026?</summary><p>Your gross pay for the 3 months before service divided by 90, with a minimum of 328.76 ₪ and a maximum of 1,730.33 ₪ a day. A salary of 15,000 ₪ a month gives 500 ₪ a day.</p></details>
+  <details><summary>What is the 40% bonus in reserve duty pay?</summary><p>The bonus is based on the remainder when the service days are divided by 7: 0.4 of a day for each day of remainder up to 5, and one full day for a remainder of 6. So 20 service days are paid as 21.</p></details>
+  <details><summary>What are the minimum and maximum reserve duty pay?</summary><p>Minimum 328.76 ₪ a day (9,863 ₪ a month) and maximum 1,730.33 ₪ a day (51,910 ₪ a month), from January 1, 2026.</p></details>
+  <details><summary>How much does a student get for reserve duty?</summary><p>A student, or anyone who did not work before service, receives the minimum amount, 328.76 ₪ a day, plus the bonus days.</p></details>
+  <details><summary>How is reserve duty pay calculated for the self-employed?</summary><p>Based on the advance payments made to the National Insurance Institute in the 3 months before service, divided by 90, plus 25% compensation. The pay and compensation together cannot exceed the maximum pay.</p></details>
+  <details><summary>Is reserve duty pay taxable?</summary><p>Yes. Income tax and insurance contributions are deducted from the pay, so the net amount is lower than the amount in the calculator.</p></details>
+  <details><summary>Is the calculator free, and is my data saved?</summary><p>It is free, with no limit, no sign-up and no ads. The calculation runs in your browser and the data is not sent to any server.</p></details>
+  <details><summary>Is this reserve duty calculator only for Israel?</summary><p>Yes. It uses the rules and amounts of the Israeli National Insurance Institute (Bituach Leumi) that apply from January 1, 2026, and shows shekels. The page itself is free and you can open it from anywhere.</p></details>
+  <details><summary>Is the result gross or net?</summary><p>Gross, before income tax and insurance contributions. The pay is taxable, so the net amount is lower than the amount in the calculator.</p></details>
+  <details><summary>How are half days of reserve duty calculated?</summary><p>For half a day of service, up to 6 hours including travel, you receive half of the daily pay, and only with special approval from the army. Enter half days in their own field in the calculator.</p></details>
+  <details><summary>Who pays the reserve duty compensation?</summary><p>For an employee, the employer pays it together with the salary and is reimbursed by the National Insurance Institute. A self-employed person, a student or someone who does not work submits a claim and is paid directly.</p></details>
+</section>
+<!--/seo-txt-->

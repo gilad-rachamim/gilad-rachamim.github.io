@@ -1,0 +1,118 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "iphone_widgetim_en",
+ "title": "iPhone Widgets Home Screen Custom Icon Maker | Gilad's Tools",
+ "description": "iPhone widgets home screen custom icon, honestly: what a widget is and is not, how to add one, and a free icon builder. No sign-up, no subscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><style>#wg-cv{width:132px;height:132px;border-radius:30px;display:block;margin:.6rem auto;box-shadow:0 6px 18px rgba(0,0,0,.35)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I add a widget on iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Long-press an empty spot on the Home Screen, tap 'Edit', then 'Add Widget', choose a widget and a size, tap 'Add Widget', and then 'Done'.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add a widget from a website, without an app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. On the iPhone a widget comes only from an installed app. From a website you can add an icon to the Home Screen, and that is what the builder here does.\"}}, {\"@type\": \"Question\", \"name\": \"Are there free iPhone widgets?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Apple's own apps have free built-in widgets: clock, calendar, weather, reminders, notes and more.\"}}, {\"@type\": \"Question\", \"name\": \"How do I change the icon of an app on iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the Shortcuts app, create a shortcut that opens the app, and add it to the Home Screen with a picture of your own.\"}}, {\"@type\": \"Question\", \"name\": \"Is the icon I built saved on your servers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The icon is drawn on the phone and is not sent anywhere.\"}}, {\"@type\": \"Question\", \"name\": \"How do I cancel a subscription for a widgets app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In Settings, tap your name, go to 'Subscriptions', choose the app and cancel.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up, no ads and no subscription.\"}},{\"@type\": \"Question\", \"name\": \"What is the difference between a widget and an icon on the iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A widget shows information that updates. An icon is a button: you tap it and it opens something. If you want a designed Home Screen with icons in one uniform color, you need icons, not widgets.\"}},{\"@type\": \"Question\", \"name\": \"Do iPhone widgets drain the battery?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A widget that updates often, like weather or location, uses a little battery. An icon added to the Home Screen uses nothing: it is only a link.\"}},{\"@type\": \"Question\", \"name\": \"How do I remove a widget or an icon from the iPhone Home Screen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Long-press the widget or the icon and choose to remove it. Removing an icon added from Safari does not delete anything from the phone, and removing a widget does not delete its app.\"}}]}</script>",
+ "foot": "<script src=\"/assets/iphone-install-en.js\" defer></script><script src=\"/assets/iphone-widget.js\" defer></script>",
+ "og_title": "iPhone Widgets and a Free Home Screen Icon Builder",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים לאייפון",
+   "/kelim/iphone/"
+  ],
+  [
+   "Widgets and icons",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>iPhone widgets home screen custom icon: add a widget, build your own icon</h1>
+  <p class="sub">The truth first: a real widget comes only from an app. A website cannot create a widget. What you can do, free and with no subscription: put an icon of your own design on the Home Screen that opens a tool in one tap.</p>
+</header>
+<div data-ip-install hidden></div>
+<section class="k-sec" aria-labelledby="wg-h">
+  <h2 id="wg-h">Home Screen icon builder</h2>
+  <div class="ip-field"><label for="wg-tool">Which tool should the icon open?</label><select id="wg-tool"><option value="/kelim/iphone/" data-n="My Tools" data-e="🧰">🧰 My Tools</option><option value="/kelim/tamlul/" data-n="Transcription" data-e="🎙">🎙 Transcription</option><option value="/kelim/iphone/sricat-mismachim/" data-n="Scanner" data-e="📄">📄 Scanner</option><option value="/kelim/machshev/mi-mitkasher/" data-n="Who Is Calling" data-e="📞">📞 Who Is Calling</option><option value="/kelim/machshev/chatima/" data-n="Signature" data-e="✍️">✍️ Signature</option><option value="/kelim/iphone/nikud/" data-n="Nikud" data-e="אָ"><span lang="he" dir="rtl">אָ</span> Nikud</option><option value="/kelim/iphone/hakltat-sichot/" data-n="Call Recording" data-e="⏺">⏺ Call Recording</option><option value="/kelim/iphone/zman-masach/" data-n="Screen Time" data-e="⏳">⏳ Screen Time</option><option value="/kelim/iphone/hatraot-cherum/" data-n="Emergency Alerts" data-e="🚨">🚨 Emergency Alerts</option><option value="/kelim/" data-n="All Tools" data-e="⭐">⭐ All Tools</option></select></div>
+  <canvas id="wg-cv" width="512" height="512" role="img" aria-label="Icon preview"></canvas>
+  <div class="ip-field"><label for="wg-emo">The symbol in the middle (emoji or letter)</label><input id="wg-emo" type="text" maxlength="4" autocomplete="off"></div>
+  <div class="ip-field"><label for="wg-name">The name that will appear under the icon</label><input id="wg-name" type="text" maxlength="30" autocomplete="off"></div>
+  <p id="wg-col-l"><b>Color</b></p>
+  <div class="ip-chips" id="wg-color" role="group" aria-labelledby="wg-col-l"><button type="button" data-c="gold" aria-pressed="true">Gold</button><button type="button" data-c="blue" aria-pressed="false">Blue</button><button type="button" data-c="green" aria-pressed="false">Green</button><button type="button" data-c="red" aria-pressed="false">Red</button><button type="button" data-c="purple" aria-pressed="false">Purple</button><button type="button" data-c="dark" aria-pressed="false">Dark</button></div>
+  <div class="actions">
+    <button class="btn btn-gold btn-block" id="wg-apply" type="button">Create a Home Screen icon</button>
+    <button class="btn btn-line" id="wg-save" type="button">🖼 Save the icon as a picture</button>
+  </div>
+  <div class="ip-out" id="wg-ready" hidden>
+    <h3>The icon "<span id="wg-ready-name"></span>" is ready. Now add it to your Home Screen</h3>
+    <ol class="ip-steps">
+      <li>Tap the Share button in Safari (no need to go to another page).</li>
+      <li>Choose <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>. The icon appears on your Home Screen and opens the tool you chose.</li>
+    </ol>
+    <p class="ip-why">Did the icon come out different from what you saw? Save the icon as a picture and use it in the Shortcuts app: in the shortcut details, choose to add it to the Home Screen, and pick the picture there.</p>
+  </div>
+  <p class="ip-warn">🔒 The icon is drawn on your phone. No picture and no choice you make is sent to a server.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="wg-h2">
+  <h2 id="wg-h2">How to add a real widget on iPhone</h2>
+  <ol class="ip-steps">
+    <li>Long-press an empty spot on the Home Screen until the icons start to jiggle.</li>
+    <li>Tap <b>Edit</b> and then <b>Add Widget</b>.</li>
+    <li>Choose a widget, swipe between the sizes, and tap <b>Add Widget</b>.</li>
+    <li>Drag it to the spot you want and tap <b>Done</b>.</li>
+  </ol>
+  <p class="ip-why">According to Apple's guide. The names may vary slightly between versions.</p>
+</section>
+<p class="ip-test">Tested in an iPhone and Android simulation in a browser, not on a real iPhone. Found something that does not work? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">iPhone widgets: what to know before you download an app</h2>
+  <p>A widget is a small window on the Home Screen that shows information without opening an app: weather, calendar, battery. On the iPhone, every widget belongs to an app installed on the device. There is no way to add a widget from a website, and anyone who promises otherwise is misleading you. So this page separates two things: real widgets, which come from apps, and custom icons, which you can build here for free.</p>
+  <h3>Which widgets the iPhone already has</h3>
+  <p>Many more than you might think. Apple's own apps have built-in widgets: clock, calendar, weather, reminders, notes, photos, batteries and more. Before you download a widgets app, it is worth going through the list that opens when you tap "Add Widget". Most of what people look for is already there.</p>
+  <h3>Widget apps in the store: what to watch for</h3>
+  <p>Many widget-theme apps offer a short free trial, followed by a weekly subscription that renews automatically. Before you confirm, read the price and the billing period on the App Store confirmation screen. A subscription that has already started can be cancelled in Settings, by tapping your name and then "Subscriptions".</p>
+  <h3>What is the difference between a widget and an icon?</h3>
+  <p>A widget shows information that updates. An icon is a button: you tap it and it opens something. If you want a designed Home Screen with icons in one uniform color, what you actually need is icons, not widgets. That is what the builder above does.</p>
+  <h3>How the icon builder works</h3>
+  <p>Choose a tool, a symbol, a name and a color. Tap "Create a Home Screen icon," and then use Safari's Share button to choose "Add to Home Screen." The icon that is created opens the tool you chose. The icon is drawn on the phone itself, with no upload to a server and no watermark.</p>
+  <h3>How to change the icon of an existing app</h3>
+  <p>Through Apple's Shortcuts app: create a shortcut that opens the app, and in the shortcut details choose to add it to the Home Screen with a picture of your own. You can prepare the picture here, with the "Save the icon as a picture" button. More about shortcuts: <a class="gold" href="/kelim/iphone/kizurei-derech/">Shortcuts on iPhone (Hebrew)</a>.</p>
+  <h3>Widgets on the Lock Screen</h3>
+  <p>You can also add small widgets to the Lock Screen: long-press the Lock Screen and choose to customize it. There too, widgets come only from installed apps.</p>
+  <h3>Do widgets drain the battery?</h3>
+  <p>A widget that updates often, like weather or location, uses a little battery. An icon added to the Home Screen uses nothing: it is only a link. That is one more reason to prefer icons when all you want is quick access.</p>
+  <h3>Ideas for useful icons</h3>
+  <p><a class="gold" href="/kelim/tamlul/en/">Recording transcription</a> in one tap, <a class="gold" href="/kelim/iphone/sricat-mismachim/">Document scanner (Hebrew)</a>, <a class="gold" href="/kelim/machshev/mi-mitkasher/">Who is calling (Hebrew)</a>, <a class="gold" href="/kelim/machshev/chatima/en/">Signing a PDF</a> and<a class="gold" href="/kelim/iphone/nikud/">Nikud keyboard (Hebrew)</a>. Each of them can sit on your Home Screen like an app.</p>
+  <h3>How to remove a widget or an icon</h3>
+  <p>Long-press the widget or the icon and choose to remove it. Removing an icon that was added from Safari does not delete anything from the phone: it is only a link, and you can add it again whenever you like. Removing a widget does not delete its app.</p>
+  <h3>Widget stacks: several widgets in one place</h3>
+  <p>To save space, drag one widget onto another widget of the same size. This creates a stack, and you swipe up or down to move between the widgets. This way a single Home Screen holds a calendar, weather and reminders without filling up.</p>
+  <h3>And all the other tools</h3>
+  <p>All <a class="gold" href="/kelim/iphone/">iPhone tools (Hebrew)</a> are on one page. Free, no sign-up, no ads and no subscription.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>What the iPhone icon builder does</h2>
+<h3>Ten tools to choose from</h3>
+<p>The builder offers ten targets for your icon: My Tools (the iPhone tools page), Transcription, Scanner, Who Is Calling, Signature, Nikud (a keyboard for Hebrew vowel marks, for Hebrew text only), Call Recording, Screen Time, Emergency Alerts, and All Tools. Choosing one fills in a suggested symbol and name, and you can change both.</p>
+<h3>Symbol, name and color</h3>
+<p>The symbol in the middle can be an emoji or a letter, up to four characters. The name under the icon can be up to 30 characters. You can pick one of six colors: gold, blue, green, red, purple or dark. The preview above updates as you change them.</p>
+<h3>Two ways to use the icon</h3>
+<p>The first is the "Create a Home Screen icon" button. It prepares this very page so that "Add to Home Screen" in Safari creates an icon with your design, and when you open that icon from the Home Screen, it takes you straight to the tool you chose. The second is the "Save the icon as a picture" button, which saves a PNG image. You can use that picture with the Shortcuts app to change the icon of an app you already have.</p>
+<h3>Privacy</h3>
+<p>The icon is drawn on your phone, in the browser. No picture and no choice you make is sent to a server, and the icon has no watermark.</p>
+<h3>Widget or icon: which one do you need?</h3>
+<p>If you want information that updates, such as weather, a calendar or battery levels, you need a real widget, and it has to come from an app on your iPhone. If you want a button that opens something in one tap, and a Home Screen with a uniform design, an icon is the right choice, and an icon costs no battery because it is only a link. The page was tested in an iPhone and Android simulation in a browser, not on a real iPhone, and the names of the iPhone menus can vary slightly between versions.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I add a widget on iPhone?</summary><p>Long-press an empty spot on the Home Screen, tap 'Edit', then 'Add Widget', choose a widget and a size, tap 'Add Widget', and then 'Done'.</p></details>
+  <details><summary>Can I add a widget from a website, without an app?</summary><p>No. On the iPhone a widget comes only from an installed app. From a website you can add an icon to the Home Screen, and that is what the builder here does.</p></details>
+  <details><summary>Are there free iPhone widgets?</summary><p>Yes. Apple's own apps have free built-in widgets: clock, calendar, weather, reminders, notes and more.</p></details>
+  <details><summary>How do I change the icon of an app on iPhone?</summary><p>In the Shortcuts app, create a shortcut that opens the app, and add it to the Home Screen with a picture of your own.</p></details>
+  <details><summary>Is the icon I built saved on your servers?</summary><p>No. The icon is drawn on the phone and is not sent anywhere.</p></details>
+  <details><summary>How do I cancel a subscription for a widgets app?</summary><p>In Settings, tap your name, go to 'Subscriptions', choose the app and cancel.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no sign-up, no ads and no subscription.</p></details>
+  <details><summary>What is the difference between a widget and an icon on the iPhone?</summary><p>A widget shows information that updates. An icon is a button: you tap it and it opens something. If you want a designed Home Screen with icons in one uniform color, you need icons, not widgets.</p></details>
+  <details><summary>Do iPhone widgets drain the battery?</summary><p>A widget that updates often, like weather or location, uses a little battery. An icon added to the Home Screen uses nothing: it is only a link.</p></details>
+  <details><summary>How do I remove a widget or an icon from the iPhone Home Screen?</summary><p>Long-press the widget or the icon and choose to remove it. Removing an icon added from Safari does not delete anything from the phone, and removing a widget does not delete its app.</p></details>
+</section>
+<!--/seo-txt-->

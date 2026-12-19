@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tiyulim_hotzaot_en",
+ "title": "Split Expenses Between Friends, Free | Gilad Rachamim's Tools",
+ "description": "Split expenses between friends, free: a calculator for trips, a zimmer or a shared apartment. Enter who paid for what and who it was for, and see who pays whom.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tiyulim.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I work out who owes whom after a trip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter the friends and the expenses: what for, how much, and who paid. The tool works out who pays whom, in as few transfers as possible.\"}}, {\"@type\": \"Question\", \"name\": \"What if not everyone took part in an expense?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In each expense, uncheck the person who did not take part, and it is split only among the others.\"}}, {\"@type\": \"Question\", \"name\": \"How do I split when families are different sizes?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter a name for each person who pays a share, for example four names for a family of four, and add up the family's transfers at the end. If you agreed on one share per family, enter one name.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool move money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It only calculates. You make the transfers yourselves, in whatever way is convenient for you.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up or download an app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The tool works in the browser on your phone or computer, free, with no sign-up and no ads, and the data is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work for a shared apartment too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Enter the month's shared bills and shopping, and the tool shows who pays whom.\"}}, {\"@type\": \"Question\", \"name\": \"What about a deposit paid before the trip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter it as a regular expense, under the name of whoever paid. It is part of the trip just like gas and groceries.\"}}, {\"@type\": \"Question\", \"name\": \"How many transfers will there be in the end?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"At most one fewer than the number of friends. In a group of six, no more than five transfers, and usually fewer.\"}},{\"@type\": \"Question\", \"name\": \"Does the expense splitter work with currencies other than shekels?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The amounts are shown in shekels (₪) only, because the tool was built for Israeli trips. The math is the same for any currency, so you can use the numbers as they are and read the symbol as your own currency, but the tool does not convert anything.\"}},{\"@type\": \"Question\", \"name\": \"Can I split an expense unequally?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Each expense is divided equally among the people checked on it. For an unequal split, enter the same person under more than one name, for example one name per share, and add up that person's transfers at the end.\"}},{\"@type\": \"Question\", \"name\": \"Is my data sent anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The names and amounts stay in your browser, on your phone. Nothing is uploaded unless you tap the WhatsApp button, which opens WhatsApp with the summary as a message.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tiyulim-hotzaot-en.js\" defer></script>",
+ "og_title": "Split expenses between friends – who pays whom",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים לטיולים ולנסיעות",
+   "/kelim/tiyulim/"
+  ],
+  [
+   "Split expenses between friends",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Split expenses between friends: who pays whom</h1>
+  <p class="sub">One person paid for the zimmer, another for gas, a third at the supermarket. Enter who paid for what, and the tool tells you who pays whom, in as few transfers as possible. No arguments and no calculator.</p>
+</header>
+<div class="tool">
+  <div class="ty-note" id="hz-demo" hidden><span>This is an example with made-up names. Change it to your own trip, or clear it and start fresh.</span><button class="btn btn-line btn-sm" type="button" id="hz-demo-x">Clear and start fresh</button></div>
+  <form class="k-form" id="hz-form" novalidate>
+    <div class="field"><label for="hz-title">What is the bill for? <span class="opt">(optional)</span></label><input id="hz-title" type="text" maxlength="60" placeholder="Weekend in the north"></div>
+    <p class="res" id="hz-msg" aria-live="polite"></p>
+  </form>
+  <section class="ty-sec"><h2>The friends</h2>
+    <div id="hz-people"></div>
+    <div class="ty-tools" style="margin-top:.4rem"><button class="btn btn-line btn-sm" type="button" id="hz-padd">+ Add a friend</button></div></section>
+  <section class="ty-sec"><h2>The expenses</h2>
+    <p class="ty-hint">What for, how much, and who paid. If not everyone took part, uncheck the people who did not.</p>
+    <div id="hz-list"></div>
+    <div class="ty-tools" style="margin-top:.4rem"><button class="btn btn-line btn-sm" type="button" id="hz-add">+ Add an expense</button></div></section>
+  <section class="ty-sec"><h2>Who pays whom</h2>
+    <div class="ty-sum" id="hz-sum"></div>
+    <div class="ty-tr" id="hz-tr"></div>
+    <p class="ty-hint" style="margin-top:.8rem">Each person's balance (plus = receives, minus = pays):</p>
+    <div class="ty-bal" id="hz-bal"></div></section>
+  <div class="ty-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="hz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to the group</a>
+    <button class="btn btn-line btn-sm" type="button" id="hz-copy">Copy</button>
+  </div>
+  <p class="disclaimer">The tool only calculates what you type, and does not move any money. Make the transfers in whatever way is convenient for you. Everything is saved only on this phone.</p>
+  <p class="k-next no-print">More for your trip: 🎒 <a class="gold" href="/kelim/tiyulim/tziyud/en/">Packing list</a> · 🗺️ <a class="gold" href="/kelim/tiyulim/maslul/en/">Daily itinerary</a> · 🎁 <a class="gold" href="/bait/matana/">Group gift (Hebrew)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Split expenses between friends: enter who paid for what and the tool shows who pays whom, in as few transfers as possible. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Split expenses between friends, without the arguments</h2>
+  <p>One person paid for the zimmer, another for gas, and a third at the supermarket. By the end of the trip nobody remembers who owes whom, and everyone calculates it a little differently. This tool is for friends going on a trip, families vacationing together, apartment roommates and any group that pays together. It is free, with no sign-up and no ads.</p>
+  <h3>How to use it</h3>
+  <p>On opening, you see an example with made-up names, so it is clear how it works. Change it to your own trip, or clear it and start fresh. Enter the friends, then each expense: what for, how much, and who paid. If not everyone took part in an expense, uncheck the people who did not, for example someone who skipped the restaurant. The tool calculates each person's balance and shows who pays whom.</p>
+  <h3>A worked example: four friends, a weekend in the north</h3>
+  <p>Noam paid 1,200 ₪ for the zimmer, Yael paid 400 ₪ for gas, and Tal paid 400 ₪ at the supermarket. Uri paid nothing. The total is 2,000 ₪, which is 500 ₪ per person.</p>
+  <ul>
+    <li>Noam paid 700 ₪ more than his share, so he is owed 700 ₪.</li>
+    <li>Yael and Tal each paid 100 ₪ less than their share, so each of them sends 100 ₪ to Noam.</li>
+    <li>Uri sends 500 ₪ to Noam.</li>
+  </ul>
+  <p>Three transfers, and everyone is settled. No spreadsheet, no calculator and no "wait, who paid for the coffee?"</p>
+  <h3>What "minimum transfers" means</h3>
+  <p>Instead of everyone paying back everyone else, the tool arranges the accounts so there are as few transfers as possible. Each time, the person who owes the most pays the person who is owed the most. In a group of six friends there are fifteen possible pairs, but you never need more than five transfers, and usually fewer.</p>
+  <h3>An expense that not everyone shared</h3>
+  <p>Not every expense belongs to everyone. Someone who did not drink wine should not pay for it, and someone who joined only for the second day does not pay for the first night. For each expense, choose who it is split among, and the balance updates by itself. It is a good idea to agree on this in the group before the trip, not at the end when everyone is tired.</p>
+  <h3>Families with kids, and couples</h3>
+  <p>The tool splits each expense equally among the names checked on it. If you want a family of four to pay four shares, enter four names, for example "Cohen 1" to "Cohen 4", and add up their transfers at the end. If it was agreed that each family pays one share, enter one name per family. The main thing is to decide in advance, so nobody feels shortchanged.</p>
+  <h3>Common mistakes when splitting expenses</h3>
+  <ul>
+    <li>Entering everything only at the end of the trip. It is easiest to enter each expense on your phone as soon as you pay.</li>
+    <li>Forgetting the zimmer deposit that was paid weeks earlier. It is also an expense of the trip.</li>
+    <li>Rounding each expense separately. It is better to enter the exact amount and round only when you make the transfer.</li>
+    <li>Splitting things that not everyone agreed to. If a large expense was not agreed on, ask the group about it.</li>
+  </ul>
+  <h3>What to agree on in the group before you leave</h3>
+  <p>Three short questions prevent most arguments. First, what is shared by everyone and what each person pays for alone, such as souvenirs, cigarettes or alcohol. Second, how to count children: a full share, or only the adults. And third, who is responsible for entering the expenses into the tool. When one person enters everything and sends the summary to the group at the end, no expense is forgotten and everyone sees the same numbers.</p>
+  <h3>For a shared apartment</h3>
+  <p>In a shared apartment, enter the month's bills and shopping: electricity, water, internet, cleaning supplies and household groceries. At the end of the month you see who pays whom, and start a new account. That way small debts do not drag on from month to month.</p>
+  <h3>Sharing and privacy</h3>
+  <p>You send the summary to the group on WhatsApp, or copy it. The tool only calculates what you type and does not move money: make the transfers however you like, with Bit, PayBox or cash. Everything is saved only on this phone. The same trip also has a  <a class="gold" href="/kelim/tiyulim/maslul/en/">daily itinerary</a>, <a class="gold" href="/kelim/tiyulim/ochel/">menu and shopping list (Hebrew)</a> , and a <a class="gold" href="/kelim/tiyulim/tziyud/en/">packing list</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="mk-en-he">
+<h2 id="mk-en-he">Before you use the expense splitter</h2>
+<p>This is a small calculator for groups that spend money together. It adds up what everyone paid, works out each person's fair share, and lists the transfers needed to settle up. It was built in Israel, so all amounts are shown in shekels (₪) and the tips mention Israeli payment apps, but the arithmetic works the same anywhere.</p>
+<h3>How the numbers are worked out</h3>
+<p>For each person the tool adds what they paid and subtracts their share of every expense they were part of. A positive balance means the person is owed money; a negative balance means they owe. Amounts are rounded to two decimal places. The summary you send to the group lists every expense, who paid it, who it was split among, the total and the transfers, so everyone can check the math.</p>
+<h3>Limits to keep in mind</h3>
+<p>Names are limited to 30 characters and the description of an expense to 50. The tool does not convert currencies, does not split unequally, and does not send or request money: it only calculates. Because everything is stored on your phone, clearing your browser data erases the account, so send the summary to the group before you do.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I work out who owes whom after a trip?</summary><p>Enter the friends and the expenses: what for, how much, and who paid. The tool works out who pays whom, in as few transfers as possible.</p></details>
+  <details><summary>What if not everyone took part in an expense?</summary><p>In each expense, uncheck the person who did not take part, and it is split only among the others.</p></details>
+  <details><summary>How do I split when families are different sizes?</summary><p>Enter a name for each person who pays a share, for example four names for a family of four, and add up the family's transfers at the end. If you agreed on one share per family, enter one name.</p></details>
+  <details><summary>Does the tool move money?</summary><p>No. It only calculates. You make the transfers yourselves, in whatever way is convenient for you.</p></details>
+  <details><summary>Do I need to sign up or download an app?</summary><p>No. The tool works in the browser on your phone or computer, free, with no sign-up and no ads, and the data is saved only on your phone.</p></details>
+  <details><summary>Does it work for a shared apartment too?</summary><p>Yes. Enter the month's shared bills and shopping, and the tool shows who pays whom.</p></details>
+  <details><summary>What about a deposit paid before the trip?</summary><p>Enter it as a regular expense, under the name of whoever paid. It is part of the trip just like gas and groceries.</p></details>
+  <details><summary>How many transfers will there be in the end?</summary><p>At most one fewer than the number of friends. In a group of six, no more than five transfers, and usually fewer.</p></details>
+  <details><summary>Does the expense splitter work with currencies other than shekels?</summary><p>The amounts are shown in shekels (₪) only, because the tool was built for Israeli trips. The math is the same for any currency, so you can use the numbers as they are and read the symbol as your own currency, but the tool does not convert anything.</p></details>
+  <details><summary>Can I split an expense unequally?</summary><p>No. Each expense is divided equally among the people checked on it. For an unequal split, enter the same person under more than one name, for example one name per share, and add up that person's transfers at the end.</p></details>
+  <details><summary>Is my data sent anywhere?</summary><p>No. The names and amounts stay in your browser, on your phone. Nothing is uploaded unless you tap the WhatsApp button, which opens WhatsApp with the summary as a message.</p></details>
+</section>
+<!--/seo-txt-->

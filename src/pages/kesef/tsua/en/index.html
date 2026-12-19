@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kesef_tsua_en",
+ "title": "Investment Return Calculator: Real & After-Tax | Gilad Rachamim",
+ "description": "Investment return calculator: enter start and end amounts and years to see your annual, real and after-tax return. Free, no sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-tsua.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I calculate average annual return?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divide the ending amount by the starting amount, raise the result to the power of 1 divided by the number of years, and subtract 1. For example, ₪100,000 that became ₪200,000 in 10 years gives 7.18% per year.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between total return and annual return?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Total return is the gain over the whole period, as a percentage. Annual return is the compounded average for one year, and only it lets you compare investments that lasted different lengths of time.\"}}, {\"@type\": \"Question\", \"name\": \"What is real return?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Return after inflation. If the nominal return is 7% and inflation is 2.5%, the real return is about 4.4%, because prices went up too.\"}}, {\"@type\": \"Question\", \"name\": \"How much tax do you pay on investment gains?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For most securities investments in Israel, the tax is 25% on the real gain, meaning what is above inflation. In a study fund (keren hishtalmut), under certain conditions, there is no tax. The calculator lets you change the tax percentage.\"}}, {\"@type\": \"Question\", \"name\": \"Does the calculator work for an investment with monthly deposits?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It calculates a one-time investment: a starting amount and an ending amount. Monthly deposits require a time-weighted return, and the calculator would give an inaccurate estimate.\"}}, {\"@type\": \"Question\", \"name\": \"Can I see a negative return?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. If the ending amount is smaller than the starting amount, the annual return will be negative and no tax is paid.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator free, and is my data saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Free, with no limit, no sign-up and no ads. The calculation runs in your browser and your data is not sent to any server.\"}},{\"@type\": \"Question\", \"name\": \"Is the investment return calculator only for Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is built for Israeli investors: amounts are in shekels (₪), the default tax is 25% on the real gain, and the CPI link goes to an Israeli indexation tool. You can still use it from anywhere, because the annual return formula works the same for any currency; just change the tax and inflation fields to match your situation.\"}},{\"@type\": \"Question\", \"name\": \"What do I enter for tax if my investment is tax-exempt?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter 0 in the capital gains tax field. This fits a study fund (keren hishtalmut) under the right conditions or a tax-exempt savings plan. The estimated tax will then be zero and the after-tax return will equal the nominal return.\"}},{\"@type\": \"Question\", \"name\": \"Why is my annual return lower than total return divided by years?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because of compounding. Each year's gain is added to the balance and earns its own return, so ₪100,000 that grew to ₪180,000 in 8 years is about 7.6% a year, not 10%.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-tsua-en.js\" defer></script>",
+ "og_title": "What is your annual return?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "הכסף שלי",
+   "/kesef/"
+  ],
+  [
+   "Investment Return Calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Investment Return Calculator</h1>
+  <p class="sub">Enter a starting amount, an ending amount and a number of years, and see your average annual, real and after-tax return.</p>
+</header>
+
+<div class="tool" id="ts-tool">
+  <div class="ns-grid2">
+    <div class="field"><label for="ts-start">Starting amount (₪)</label><input id="ts-start" type="text" inputmode="decimal" autocomplete="off" value="100000" dir="ltr"></div>
+    <div class="field"><label for="ts-end">Ending amount (₪)</label><input id="ts-end" type="text" inputmode="decimal" autocomplete="off" value="180000" dir="ltr"></div>
+  </div>
+  <div class="ns-grid2">
+    <div class="field"><label for="ts-years">Number of years (decimals like 2.5 are fine)</label><input id="ts-years" type="text" inputmode="decimal" autocomplete="off" value="8" dir="ltr"></div>
+    <div class="field"><label for="ts-infl">Average annual inflation (%)</label><input id="ts-infl" type="text" inputmode="decimal" autocomplete="off" value="2.5" dir="ltr"></div>
+  </div>
+  <div class="field"><label for="ts-tax">Capital gains tax (%)</label><input id="ts-tax" type="text" inputmode="decimal" autocomplete="off" value="25" dir="ltr" aria-describedby="ts-tax-h"><small id="ts-tax-h">25% on the real gain is the usual rate for most securities investments in Israel. For a study fund (keren hishtalmut) or a tax-exempt savings plan, enter 0.</small></div>
+  <p id="ts-warn" class="ma-note" role="alert" hidden></p>
+  <div id="ts-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Average annual return:</span><br><b class="ns-big" id="ts-cagr"></b><br><span>Before inflation and before tax</span></div>
+    <div class="ts-kpi"><div><span>Total return</span><b id="ts-total"></b></div><div><span>Real annual return</span><b id="ts-real"></b></div><div><span>Annual, after tax</span><b id="ts-net"></b></div><div><span>Nominal gain</span><b id="ts-gain"></b></div></div>
+    <p class="ts-actions">Estimated tax:  <b id="ts-taxamt"></b>, and what you are left with after tax:  <b id="ts-endnet"></b></p>
+    <p class="ts-actions"><button type="button" class="btn btn-line btn-sm" id="ts-copy">Copy the result</button> <span id="ts-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">General estimate only, not investment or tax advice. The calculation assumes constant inflation and no deposits or withdrawals during the period.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Investment return calculator:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kesef/ribit-dribit/">📈 Compound interest (Hebrew)</a> · <a href="/kesef/hatzmada/">📊 CPI indexation (Hebrew)</a> · <a href="/kesef/kranot/">🏦 Savings funds (Hebrew)</a> · <a href="/kesef/yeladim/">👶 Savings for a child (Hebrew)</a> · <a href="/kesef/taktziv/">Budget (Hebrew)</a> · <a href="/kesef/">All money tools (Hebrew)</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Investment Return Calculator: How Much Did You Really Earn per Year?</h2>
+  <p>The investment return calculator above answers one question: if you started with a certain amount and ended up, some years later, with another amount, what was your average annual return? Enter a starting amount, an ending amount and a number of years, and you get a single percentage you can use to compare investments, funds and savings plans. The calculator is free, with no sign-up and no ads, and all the math runs in your browser. It was built with Israeli investors in mind: amounts are in shekels (₪) and the default tax rate is the Israeli one, though the arithmetic works for any currency.</p>
+  <h2>How to calculate average annual return</h2>
+  <p>The average annual return is also called CAGR, the compound annual growth rate. The formula is: divide the ending amount by the starting amount, raise the result to the power of 1 divided by the number of years, and subtract 1. If ₪100,000 grew to ₪180,000 in 8 years, the annual return is about 7.6%, not the 10% you would get by simply dividing 80% by 8 years. The difference is compounding: each year's gain is added to the balance and earns returns of its own. To go the other way and see how much you will have in a few years at a given return, use the  <a href="/kesef/ribit-dribit/">compound interest calculator (Hebrew)</a>.</p>
+  <h2>Total return vs. annual return</h2>
+  <p>Total return is the gain over the whole period, as a percentage: the ending amount divided by the starting amount, minus 1. Annual return is the compounded average for a single year. The first tells you how much you made overall, and the second lets you compare a 3-year investment with a 12-year one. Always compare annual returns, not total returns.</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Start</th><th scope="col">End</th><th scope="col">Years</th><th scope="col">Annual return</th></tr></thead><tbody><tr><td>100,000 ₪</td><td>200,000 ₪</td><td>5</td><td>14.87%</td></tr><tr><td>100,000 ₪</td><td>200,000 ₪</td><td>10</td><td>7.18%</td></tr><tr><td>100,000 ₪</td><td>200,000 ₪</td><td>20</td><td>3.53%</td></tr><tr><td>100,000 ₪</td><td>150,000 ₪</td><td>5</td><td>8.45%</td></tr><tr><td>100,000 ₪</td><td>300,000 ₪</td><td>15</td><td>7.60%</td></tr></tbody></table>
+  <p>The same doubling of your money looks very different depending on how long it takes: over five years it is an excellent return, and over twenty years it is a modest one.</p>
+  <h2>Real return: after inflation</h2>
+  <p>Prices rise, so ₪180,000 in eight years is worth less than ₪180,000 today. The real return removes inflation: divide 1 plus the nominal return by 1 plus inflation, and subtract 1. In the tool you can enter an estimated annual inflation rate and immediately see how much of the return is left after prices went up. To index an amount to the actual Consumer Price Index, using Israel's Central Bureau of Statistics data, use the  <a href="/kesef/hatzmada/">CPI indexation calculator (Hebrew)</a>.</p>
+  <h2>Return after capital gains tax</h2>
+  <p>For most securities investments in Israel, you pay a 25% tax on the real gain, meaning the part of the gain above inflation. The calculator indexes your starting amount to the inflation rate you entered, computes the real gain, and shows an estimated tax, the net amount and the annual return after tax. If your investment is in a study fund (keren hishtalmut), a tax-exempt savings plan or another plan with no tax, enter 0 in the tax field. This is an estimate that assumes constant inflation across all the years. The actual tax is set when you sell, and some situations differ: a substantial shareholder pays more, and offsetting losses changes the picture.</p>
+  <h2>What return does not tell you</h2>
+  <p>Past returns are not a promise about the future. The calculator does not account for deposits or withdrawals during the period, so it fits a one-time investment. If you added money every month, your true return is higher or lower than the calculated figure, and the right way to compute it is a time-weighted return. It is also worth checking management fees: they come off the return every year, and when you compare  <a href="/kesef/kranot/">study funds, provident funds and pension funds (Hebrew)</a> , they are the main difference. To plan savings for a child, you can use the <a href="/kesef/yeladim/">per-child savings calculator (Hebrew)</a>, and to fit the results to your monthly budget, use the <a href="/kesef/taktziv/">budget calculator (Hebrew)</a>.</p>
+  <h2>What people use an investment return calculator for</h2>
+  <p>You can compare a mutual fund with a bank deposit, check how much an apartment bought years ago actually earned (taking land appreciation tax and costs into account), test a portfolio against an index, or find out whether a savings plan you were offered is really worth it. It always pays to use the same method: starting amount, ending amount and years, then compare annual returns.</p>
+  <p>This calculator is part of Gilad Rachamim's Tools Project, a charity project with no profit motive. It gives a general estimate and is not investment or tax advice.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Investment return calculator: what to know before you rely on the number</h2>
+<p>The calculator is built for the Israeli context: amounts are in shekels (₪), the default tax rate is 25% on the real gain, and the inflation field is meant for Israeli inflation, though the math itself does not depend on the currency. No account or sign-up is needed. It is a general estimate, not investment or tax advice.</p>
+<h3>What each result in the tool means</h3>
+<p>The big number is the average annual return before inflation and before tax. Under it you see four figures: the total return over the whole period, the real annual return after inflation, the annual return after tax, and the nominal gain in shekels. Below them the tool shows an estimated tax and the amount left in your hands after tax.</p>
+<h3>How the tax estimate is built</h3>
+<p>The tool indexes your starting amount to the inflation you entered, compounded over the number of years. Only the part of your ending amount that is above that indexed figure is treated as a real gain, and the tax rate is applied to it. If there is no real gain, or the result is a loss, the estimated tax is zero. The annual return after tax is then calculated on the amount left after the tax.</p>
+<h3>Years do not have to be whole numbers</h3>
+<p>You can enter a period such as 2.5 years. This is useful for a fund you held for two years and six months, or for a deposit that matured part-way through a year. The number of years must be above zero, and so must the starting amount; otherwise the tool asks you to correct them.</p>
+<h3>Your numbers stay with you</h3>
+<p>The tool remembers the values you typed in your own browser, so they are still there when you come back on the same device. They are not sent to a server. The copy button puts a one-line summary on your clipboard, with the annual, real and after-tax return and the amounts and years you entered, ready to paste into a message or a note.</p>
+<h3>When another tool fits better</h3>
+<p>If you deposit every month, if you want to project future savings from a known rate, or if you want to index an amount to the actual Consumer Price Index, use the related tools linked above the explanations: compound interest, CPI indexation, savings funds, savings for a child and the budget calculator.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I calculate average annual return?</summary><p>Divide the ending amount by the starting amount, raise the result to the power of 1 divided by the number of years, and subtract 1. For example, ₪100,000 that became ₪200,000 in 10 years gives 7.18% per year.</p></details>
+  <details><summary>What is the difference between total return and annual return?</summary><p>Total return is the gain over the whole period, as a percentage. Annual return is the compounded average for one year, and only it lets you compare investments that lasted different lengths of time.</p></details>
+  <details><summary>What is real return?</summary><p>Return after inflation. If the nominal return is 7% and inflation is 2.5%, the real return is about 4.4%, because prices went up too.</p></details>
+  <details><summary>How much tax do you pay on investment gains?</summary><p>For most securities investments in Israel, the tax is 25% on the real gain, meaning what is above inflation. In a study fund (keren hishtalmut), under certain conditions, there is no tax. The calculator lets you change the tax percentage.</p></details>
+  <details><summary>Does the calculator work for an investment with monthly deposits?</summary><p>No. It calculates a one-time investment: a starting amount and an ending amount. Monthly deposits require a time-weighted return, and the calculator would give an inaccurate estimate.</p></details>
+  <details><summary>Can I see a negative return?</summary><p>Yes. If the ending amount is smaller than the starting amount, the annual return will be negative and no tax is paid.</p></details>
+  <details><summary>Is the calculator free, and is my data saved?</summary><p>Free, with no limit, no sign-up and no ads. The calculation runs in your browser and your data is not sent to any server.</p></details>
+  <details><summary>Is the investment return calculator only for Israel?</summary><p>It is built for Israeli investors: amounts are in shekels (₪), the default tax is 25% on the real gain, and the CPI link goes to an Israeli indexation tool. You can still use it from anywhere, because the annual return formula works the same for any currency; just change the tax and inflation fields to match your situation.</p></details>
+  <details><summary>What do I enter for tax if my investment is tax-exempt?</summary><p>Enter 0 in the capital gains tax field. This fits a study fund (keren hishtalmut) under the right conditions or a tax-exempt savings plan. The estimated tax will then be zero and the after-tax return will equal the nominal return.</p></details>
+  <details><summary>Why is my annual return lower than total return divided by years?</summary><p>Because of compounding. Each year's gain is added to the balance and earns its own return, so ₪100,000 that grew to ₪180,000 in 8 years is about 7.6% a year, not 10%.</p></details>
+</section>
+<!--/seo-txt-->

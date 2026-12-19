@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_damka_en",
+ "title": "Play Checkers Online Free, vs Computer or a Friend",
+ "description": "Play checkers online free, no ads or sign-up: vs the computer on three levels, with a friend by link (moves go by WhatsApp), or two on one phone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is capturing mandatory in checkers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. If you can capture, you must. The piece that has to capture is marked in red.\"}}, {\"@type\": \"Question\", \"name\": \"What does a king do in checkers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A piece that reaches the far side becomes a king. The king \\\"flies\\\": it moves and captures diagonally over any distance, forward and backward.\"}}, {\"@type\": \"Question\", \"name\": \"Can I play checkers against the computer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on three levels: easy, medium and hard.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. You play for free, with no sign-up, and the game is saved on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Do you have to capture in checkers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the version most played in Israel, yes: when a capture is possible, you must make it. That is how it works in this game too.\"}}, {\"@type\": \"Question\", \"name\": \"How does a piece become a king in checkers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"When it reaches the last row on your opponent's side. A king moves and captures along the whole diagonal, forward and backward.\"}},{\"@type\": \"Question\", \"name\": \"Can I play checkers online with a friend who is far away?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose \\\"With a friend on WhatsApp\\\", make a move and send the link. Your friend opens it, plays a move and sends a new link back, whenever it suits them.\"}},{\"@type\": \"Question\", \"name\": \"Can two people play on the same phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose \\\"Two on one phone\\\" and pass the phone after each move. White goes first, and you can flip the board every turn.\"}},{\"@type\": \"Question\", \"name\": \"Can a piece capture backward?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. A regular piece captures by jumping over an opponent's piece, forward or backward. It moves only one step diagonally forward.\"}},{\"@type\": \"Question\", \"name\": \"How does a checkers game end in a draw?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"After 25 rounds of king moves with no capture, the game is declared a draw.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-damka-en.js\" defer></script>",
+ "og_title": "Checkers – play with a friend on WhatsApp, free",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Checkers",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Play Checkers Online Free</h1>
+  <p class="sub">The game everyone knows from childhood. Play the computer, a friend on WhatsApp (each of you plays when it suits you), or two players on one phone.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="dm-tabs" role="tablist"><button type="button" role="tab" data-m="bot" aria-selected="true">🤖 Vs the computer</button><button type="button" role="tab" data-m="friend" aria-selected="false">📨 With a friend on WhatsApp</button><button type="button" role="tab" data-m="phone" aria-selected="false">📱 Two on one phone</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="dm-botopts"><div class="ch-chips" id="dm-levels"></div></div>
+  <div id="dm-fropts" hidden><p class="ch-hint">Each move is sent to your friend as a link. They answer when it suits them, and their link brings the board back to you.</p><div class="ch-chips"><button type="button" id="dm-fr-me">⚪ I start (white)</button><button type="button" id="dm-fr-them">⚫ Friend starts</button></div></div>
+  <div class="ch-bar"><span id="dm-status"></span><span id="dm-capt"></span></div>
+  <div class="bg-board dm-board" id="dm-board" dir="ltr" aria-label="Checkers board"></div>
+  <div class="ch-tools"><button type="button" id="dm-undo">↶ Undo move</button><button type="button" id="dm-flip" hidden>🔄 Flip the board every turn</button><button type="button" id="dm-new">🎲 New game</button></div>
+  <p class="ch-msg" id="dm-msg" aria-live="polite"></p>
+  <div id="dm-send"></div>
+  <div id="dm-win"></div>
+  <details class="ch-how"><summary>How to play</summary><ul>
+    <li>Tap a piece, then tap the square you want to move it to. The dots show where it can go.</li>
+    <li>A regular piece moves one step diagonally forward. It captures by jumping over an opponent's piece, forward or backward.</li>
+    <li><b>Capturing is mandatory.</b> A piece that must capture is marked in red. After a capture, if you can capture again, you keep going in the same turn (tap each jump).</li>
+    <li>A piece that reaches the far side becomes a king 👑. The king "flies": it moves and captures diagonally over any distance.</li>
+    <li>You win by capturing all of your opponent's pieces, or by leaving them with no move.</li>
+    <li><b>With a friend on WhatsApp:</b> Make a move, send the link, and your friend replies with a new link. One win a day counts toward your streak and the weekly challenge.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Free checkers, with the rules people play by in Israel</h2>
+  <p>Checkers is a game everyone knows from childhood, and it still takes plenty of thinking. It suits children learning to plan ahead, parents who want to play with them, and friends playing from far away on WhatsApp.</p>
+  <h3>Checkers rules in brief</h3>
+  <p>You play on an 8×8 board, each player has 12 pieces, and white goes first. A regular piece moves one step diagonally forward. It captures by jumping over an opponent's piece, forward or backward. Capturing is mandatory. After a capture, if you can capture again, you continue in the same turn, which is a chain capture. A piece that reaches the far side of the board becomes a king. The king "flies": it moves and captures diagonally over any distance. You win by capturing all of your opponent's pieces, or by leaving them with no move.</p>
+  <h3>How to play here</h3>
+  <p>Tap a piece and the dots show where it may go. A piece that must capture is marked in red, so you don't miss it. In a chain capture you tap each jump during your turn. Against the computer there are three levels (easy, medium and hard), and you can undo a move. With a friend on WhatsApp you make a move, send the link, and your friend replies with a new link whenever it suits them.</p>
+  <h3>A few tips</h3>
+  <p>Keep your back row full as long as you can, so your opponent has a hard time reaching a king. Before every move, check whether you are leaving a piece that can be captured. Because capturing is mandatory, you can sometimes force your opponent to capture and set a trap for them. On one phone you can flip the board every turn. It is all free, with no sign-up.</p>
+  <h3>Checkers rules in brief</h3>
+  <p>Each player starts with 12 pieces on the dark squares and moves a piece one square diagonally forward. A piece captures by jumping over an opponent's piece onto an empty square, and in the version most played in Israel, capturing is mandatory: if you can capture, you must. After a capture you may keep capturing in the same turn (a chain capture). A piece that reaches the opponent's last row becomes a king, and a king moves along the whole diagonal. You win by capturing all of your opponent's pieces or by leaving them with no move.</p>
+  <h3>Tips for beginners</h3>
+  <p>Keep your back row full for as long as possible, so your opponent has a hard time getting a king. Try to play in the center of the board, and don't send a single piece forward on its own: a lone piece is an easy target. And before every move, check that it doesn't force you to hand your opponent a capture.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Checkers rules used here: how they compare with American checkers</h2>
+<p>This game follows the checkers rules most people play in Israel. On an 8×8 board, each player has 12 pieces on the dark squares and white goes first. A regular piece moves one step diagonally forward, and it captures by jumping over an opponent's piece, forward or backward. Capturing is mandatory, and the king "flies": it moves and captures diagonally over any distance. If you learned American checkers, these are the differences to watch for: regular pieces may capture backward, and kings are not limited to one square.</p>
+<h3>Mandatory capture: how the game helps you</h3>
+<p>Because you must capture whenever you can, a piece that is able to capture is marked in red, so you never miss it. If another piece can capture, the game tells you so. It also lets you plan ahead: you can offer a piece on purpose to force your opponent into a capture that opens a trap for them.</p>
+<h3>Chain captures and kings</h3>
+<p>After a capture, if the same piece can jump again, you continue in the same turn. Tap each jump in turn. When a piece reaches the last row on the other side, it becomes a king 👑 and can travel along the whole diagonal. A game can also end in a draw: after 25 rounds of king moves with no capture, the game is declared a draw.</p>
+<h3>Play checkers against the computer</h3>
+<p>Choose easy, medium or hard. Easy is a good place to learn how the pieces move and capture, and you can undo a move if you change your mind. When you start winning most games, move up a level. The computer is a program, not a champion, but on hard it looks further ahead, so every piece you leave exposed costs more.</p>
+<h3>Play checkers with a friend on WhatsApp</h3>
+<p>Pick "With a friend on WhatsApp", choose who starts, make your move and send the link. Your friend opens it, sees the board exactly as you left it, makes a move and sends a new link back. You do not have to be online at the same time, so one game can last all day. One win a day counts toward your streak and the weekly challenge.</p>
+<h3>Two players on one phone</h3>
+<p>Choose "Two on one phone" and pass the phone after each move. White goes first. If you prefer, flip the board every turn so each player sees their pieces at the bottom.</p>
+<h3>Free, no ads, no sign-up</h3>
+<p>The game is free, with no ads and no sign-up, and it is saved on your phone, so you can come back to it later. It is part of the free tools of Gilad Rachamim's Tools project, which is a labor of kindness with no profit motive.</p>
+<h3>A note on language</h3>
+<p>The game board and buttons on this page are in English. The Hebrew version of the same game is at the main address of the tool and uses the same engine and the same rules.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is capturing mandatory in checkers?</summary><p>Yes. If you can capture, you must. The piece that has to capture is marked in red.</p></details>
+  <details><summary>What does a king do in checkers?</summary><p>A piece that reaches the far side becomes a king. The king "flies": it moves and captures diagonally over any distance, forward and backward.</p></details>
+  <details><summary>Can I play checkers against the computer?</summary><p>Yes, on three levels: easy, medium and hard.</p></details>
+  <details><summary>Do I need to sign up?</summary><p>No. You play for free, with no sign-up, and the game is saved on your phone.</p></details>
+  <details><summary>Do you have to capture in checkers?</summary><p>In the version most played in Israel, yes: when a capture is possible, you must make it. That is how it works in this game too.</p></details>
+  <details><summary>How does a piece become a king in checkers?</summary><p>When it reaches the last row on your opponent's side. A king moves and captures along the whole diagonal, forward and backward.</p></details>
+  <details><summary>Can I play checkers online with a friend who is far away?</summary><p>Yes. Choose "With a friend on WhatsApp", make a move and send the link. Your friend opens it, plays a move and sends a new link back, whenever it suits them.</p></details>
+  <details><summary>Can two people play on the same phone?</summary><p>Yes. Choose "Two on one phone" and pass the phone after each move. White goes first, and you can flip the board every turn.</p></details>
+  <details><summary>Can a piece capture backward?</summary><p>Yes. A regular piece captures by jumping over an opponent's piece, forward or backward. It moves only one step diagonally forward.</p></details>
+  <details><summary>How does a checkers game end in a draw?</summary><p>After 25 rounds of king moves with no capture, the game is declared a draw.</p></details>
+</section>
+<!--/seo-txt-->

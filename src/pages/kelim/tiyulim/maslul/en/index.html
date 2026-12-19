@@ -1,0 +1,117 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tiyulim_maslul_en",
+ "title": "Trip Planner Day by Day, Free | Gilad Rachamim's Tools",
+ "description": "Trip planner day by day, free: add stops with times, drivers and gear for each day, then print one page in three styles or send it by WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tiyulim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I plan an itinerary for a family trip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Add days, and for each day add stops with times, who drives and what to bring. With kids, plan fewer stops and leave a gap between one stop and the next.\"}}, {\"@type\": \"Question\", \"name\": \"Do stops sort themselves by time?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Add a stop with a time and it lands in the right place in the day.\"}}, {\"@type\": \"Question\", \"name\": \"How do I send the itinerary to all the participants?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap \\\"Send to participants\\\" and the itinerary goes out as a well-formatted WhatsApp message. You can also copy it as text.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print the itinerary?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, in three styles: ink-saving white, olive green and parchment.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool check the weather or opening hours?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Before you head out, check the weather, opening hours and guidelines yourself, and in winter also flash flood warnings.\"}}, {\"@type\": \"Question\", \"name\": \"How many stops should I plan per day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on the distances and the people. On a family trip, one hike plus two or three short stops is usually a full day.\"}}, {\"@type\": \"Question\", \"name\": \"Can I plan a multi-day trip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Add as many days as you need, and each day has its own driver, gear and stops. It helps to keep the first and last days lighter, because of the drive and checking out.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool cost money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The tool is free, with no sign-up and no ads, and works on a phone and a computer with nothing to install.\"}}, {\"@type\": \"Question\", \"name\": \"Is the itinerary saved if I close the page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything is saved on this phone, and you can come back, change it and send it again.\"}},{\"@type\": \"Question\", \"name\": \"Does the trip planner work outside Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It does not use maps or any online service, so you can plan a trip anywhere. The built-in example is an Israeli trip to the Galilee, but you replace it with your own stops and times. The tool does not calculate distances or driving times: you write the times yourself.\"}},{\"@type\": \"Question\", \"name\": \"Do I need an internet connection to use it?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You need one to open the page. After that the tool runs in your browser, and what you type is saved on your phone only. The only time anything leaves the phone is when you tap the WhatsApp button, which opens WhatsApp with the itinerary as a message.\"}},{\"@type\": \"Question\", \"name\": \"Can I change the order of the stops?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You do not need to. Stops sort themselves by the time you give them, so to move a stop you simply change its time.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tiyulim-maslul-en.js\" defer></script>",
+ "og_title": "Trip planner day by day – everyone knows what is happening",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים לטיולים ולנסיעות",
+   "/kelim/tiyulim/"
+  ],
+  [
+   "Trip planner day by day",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Trip planner day by day: one page for the whole group</h1>
+  <p class="sub">When you leave, where you stop, who drives and what to bring. When everyone has the same page, nobody asks every half hour, "When are we moving?"</p>
+</header>
+<div class="tool no-print">
+  <div class="ty-note" id="ms-demo" hidden><span>This is an example with made-up names: a two-day trip for families. Change it to your own trip, or clear it and start fresh.</span><button class="btn btn-line btn-sm" type="button" id="ms-demo-x">Clear and start fresh</button></div>
+  <form class="k-form" id="ms-form" novalidate>
+    <div class="field"><label for="ms-title">Trip name</label><input id="ms-title" type="text" maxlength="60" placeholder="Families trip to the Galilee"></div>
+  </form>
+  <section class="ty-sec"><h2>Days</h2>
+    <p class="ty-hint">For each day: who drives, what to bring, and stops with a time. Stops sort themselves by time.</p>
+    <div id="ms-days"></div>
+    <div class="ty-tools" style="margin-top:.3rem"><button class="btn btn-line btn-sm" type="button" id="ms-dadd">+ Add a day</button></div></section>
+  <div class="field" style="margin-top:1rem"><label>Print style</label>
+    <div class="ty-chips" id="ms-theme"><button type="button" data-t="lavan">White (saves ink)</button><button type="button" data-t="zayit">Olive green</button><button type="button" data-t="klaf">Parchment</button></div></div>
+  <div class="ty-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="ms-print">Print</button>
+    <a class="btn btn-line btn-sm" href="#" id="ms-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to participants</a>
+    <button class="btn btn-line btn-sm" type="button" id="ms-copy">Copy</button>
+  </div>
+</div>
+<div id="ms-card" class="ty-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Before heading out on a trail, check the weather, opening hours and local guidelines. Everything is saved only on this phone and is not sent anywhere until you tap WhatsApp.</p>
+  <p class="k-next no-print">More for your trip: 🎒 <a class="gold" href="/kelim/tiyulim/tziyud/en/">Packing list</a> · 💸 <a class="gold" href="/kelim/tiyulim/hotzaot/en/">Splitting expenses</a> · 🎶 <a class="gold" href="/kelim/tochen/shiron/">Songbook (Hebrew)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Trip planner day by day: stops and times, who drives and what to bring, one page to print. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Plan a trip on one page: days, stops and times</h2>
+  <p>A good trip starts with a simple plan: when you leave, where you stop, who drives and what to bring. This tool builds it for you, day by day, and produces one page that every participant can see. It is free, with no sign-up and no ads, and runs in the browser on your phone.</p>
+  <h3>How to build an itinerary</h3>
+  <p>Give the trip a name and add days. For each day, write who is driving and what to bring, then add stops with a time: leaving home, the start of the hike, lunch, the place you are sleeping. Each stop can have a short note, such as "about 3 hours, good for kids." Stops sort themselves by time, even if you added them in a different order.</p>
+  <h3>An example of a well-organized trip day</h3>
+  <ul>
+    <li>07:00 Leave home. Drivers: Moshe and Dana.</li>
+    <li>08:30 Coffee stop and the traveler's prayer.</li>
+    <li>09:30 Arrive at the parking lot and start the hike.</li>
+    <li>13:00 Lunch by the water.</li>
+    <li>15:30 Drive to the place you are sleeping and check in at the zimmer (guest cabin).</li>
+    <li>19:00 Campfire and a sing-along evening.</li>
+  </ul>
+  <p>Notice the gaps: between one stop and the next there is time for parking, restrooms and the kid who lost a shoe. A plan that is too packed ends in rushing and frayed nerves.</p>
+  <h3>Rules of thumb for planning a day outdoors</h3>
+  <ul>
+    <li>In summer, leave early and hike in the morning. Leave the hot hours for driving, for water or for resting in the shade.</li>
+    <li>Check when the sun sets, and finish the hike before then, with some margin.</li>
+    <li>Check the nature reserve or site website for opening hours and the last entry time, which is sometimes earlier than closing time.</li>
+    <li>In winter, before a trail in a stream bed or the desert, check the forecast and flash flood warnings. If there is a warning, change the route.</li>
+    <li>On Friday, plan your return with plenty of time before Shabbat begins, and check when shops and restaurants along the way close.</li>
+  </ul>
+  <h3>A trip for families and a trip for a group</h3>
+  <p>On a trip with several families, one organized page saves a lot of messages. Every family knows when you leave, where you meet and who brings what. With small children, plan fewer stops per day and a short hike with a clear goal: a spring, a lookout or a place to play. For a group or synagogue trip, print the page and hand a copy to every vehicle.</p>
+  <h3>A trip of several days</h3>
+  <p>On a multi-day trip, each day gets its own section, with that day's driver, gear and stops. It helps to make the first day an easy one, since everyone arrives tired from the drive, and to have one fewer stop on the last day, because you need to check out of the zimmer and get home. If the plan changes along the way, fix it on your phone and send it again.</p>
+  <h3>Who drives and what to bring</h3>
+  <p>Next to each day there is a "Driver" field. On a long drive, write two drivers and switch halfway, for example at the coffee stop. In the "What to bring" field, write only what is special for that day: a swimsuit for a water day, modest clothing for the Old City, small change for parking or entrance fees. Keep the gear you need for the whole trip in the packing list, so the itinerary stays short and readable.</p>
+  <h3>Common mistakes in trip planning</h3>
+  <ul>
+    <li>Planning too much. It is better to have fewer stops and enjoy each one than to run between five.</li>
+    <li>Forgetting the travel time between stops, especially traffic on the way out of the city and on the way back after Shabbat or at the end of a holiday.</li>
+    <li>Not writing down where you meet. "We'll meet there" is not a place. Write the name of a parking lot or a junction.</li>
+    <li>No plan for rain. Write a covered backup stop in a note, such as a museum or a visitor center.</li>
+  </ul>
+  <h3>For printing and for the WhatsApp group</h3>
+  <p>You can print in three styles: ink-saving white, olive green and parchment. "Send to participants" sends the whole itinerary as a well-formatted WhatsApp message, and "Copy" copies it as text you can paste anywhere. When everyone has the same page, nobody asks every half hour, "When are we moving?"</p>
+  <h3>What else you need for a trip</h3>
+  <p>Once the itinerary is ready, what is left is packing, feeding everyone and settling up. For that there is a  <a class="gold" href="/kelim/tiyulim/tziyud/en/">trip packing list</a>, <a class="gold" href="/kelim/tiyulim/ochel/">menu and shopping list (Hebrew)</a>  and the <a class="gold" href="/kelim/tiyulim/hotzaot/en/">expense splitter for friends</a>. For the drive itself there is also the  <a class="gold" href="/kodesh/tefilat-haderech/en/">traveler's prayer (in Hebrew)</a>. Something missing? You can  <a class="gold" href="/kelim/bakasha/en/">tell us what else is missing</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="mk-en-he">
+<h2 id="mk-en-he">What the trip planner does and what it does not</h2>
+<p>This is a simple planning sheet, not a navigation app. You decide the days, the stops and the times, and the tool arranges them into one clean page that you can print or send. It was written in Israel, so the example trip, the prayer link and the notes about Shabbat and holiday traffic refer to Israeli travel habits, but the planner itself works anywhere because it never looks anything up online.</p>
+<h3>What it saves for each day</h3>
+<p>Every day has a title, a date, a driver field of up to 80 characters, a "what to bring" field of up to 120 characters, and any number of stops. Each stop has a time, a short description and an optional note of up to 70 characters. All of it is stored in your phone's browser, so you can come back later, change a time and send the page again.</p>
+<h3>What you still check yourself</h3>
+<p>The tool does not know the weather, opening hours, road conditions or driving times. Before you leave, check the nature reserve website for hours and last entry, look at the forecast, and in winter read the flash flood warnings before any stream or desert trail. This is the same advice that appears under the tool, because a printed plan is only as good as the information you put into it.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I plan an itinerary for a family trip?</summary><p>Add days, and for each day add stops with times, who drives and what to bring. With kids, plan fewer stops and leave a gap between one stop and the next.</p></details>
+  <details><summary>Do stops sort themselves by time?</summary><p>Yes. Add a stop with a time and it lands in the right place in the day.</p></details>
+  <details><summary>How do I send the itinerary to all the participants?</summary><p>Tap "Send to participants" and the itinerary goes out as a well-formatted WhatsApp message. You can also copy it as text.</p></details>
+  <details><summary>Can I print the itinerary?</summary><p>Yes, in three styles: ink-saving white, olive green and parchment.</p></details>
+  <details><summary>Does the tool check the weather or opening hours?</summary><p>No. Before you head out, check the weather, opening hours and guidelines yourself, and in winter also flash flood warnings.</p></details>
+  <details><summary>How many stops should I plan per day?</summary><p>It depends on the distances and the people. On a family trip, one hike plus two or three short stops is usually a full day.</p></details>
+  <details><summary>Can I plan a multi-day trip?</summary><p>Yes. Add as many days as you need, and each day has its own driver, gear and stops. It helps to keep the first and last days lighter, because of the drive and checking out.</p></details>
+  <details><summary>Does the tool cost money?</summary><p>No. The tool is free, with no sign-up and no ads, and works on a phone and a computer with nothing to install.</p></details>
+  <details><summary>Is the itinerary saved if I close the page?</summary><p>Yes. Everything is saved on this phone, and you can come back, change it and send it again.</p></details>
+  <details><summary>Does the trip planner work outside Israel?</summary><p>Yes. It does not use maps or any online service, so you can plan a trip anywhere. The built-in example is an Israeli trip to the Galilee, but you replace it with your own stops and times. The tool does not calculate distances or driving times: you write the times yourself.</p></details>
+  <details><summary>Do I need an internet connection to use it?</summary><p>You need one to open the page. After that the tool runs in your browser, and what you type is saved on your phone only. The only time anything leaves the phone is when you tap the WhatsApp button, which opens WhatsApp with the itinerary as a message.</p></details>
+  <details><summary>Can I change the order of the stops?</summary><p>You do not need to. Stops sort themselves by the time you give them, so to move a stop you simply change its time.</p></details>
+</section>
+<!--/seo-txt-->

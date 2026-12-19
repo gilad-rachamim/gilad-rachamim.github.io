@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "iphone_sricat_mismachim_en",
+ "title": "Scan documents iPhone PDF: Free, No App | Gilad Rachamim's Tools",
+ "description": "Scan documents iPhone PDF in your browser: photograph, crop, clean to black and white, save pages in one PDF. Free, no sign-up, no watermark.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><style>#sk-cv{max-width:100%;border-radius:10px;touch-action:none;display:block;margin:.5rem auto}#sk-pages{list-style:none;padding:0;display:grid;gap:.7rem}#sk-pages li{display:flex;gap:.8rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.5rem}#sk-pages canvas{border-radius:6px;background:#fff;flex:0 0 110px}.sk-pg{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.sk-pg b{flex:1 0 100%}.sk-in{position:absolute;width:1px;height:1px;opacity:0}.sk-up{display:block;text-align:center;padding:1.2rem 1rem;border:2px dashed var(--gold-soft);border-radius:16px;cursor:pointer;color:var(--cream);font-size:1.15rem;margin:.5rem 0}.sk-up small{display:block;color:var(--muted);font-size:.95rem;margin-top:.25rem}.sk-in:focus-visible+.sk-up,.sk-up:focus-within{outline:3px solid var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I scan a document on an iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On this page: photograph the page, crop, choose clean black and white and save a PDF. Or use the Notes app: tap the attachments button, then 'Scan Documents'.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a free scanner for iPhone with no app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The scanner on this page works from the browser, free, with no sign-up and no watermark. Apple's scanner in Notes is free too.\"}}, {\"@type\": \"Question\", \"name\": \"How do I scan several pages into one PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Photograph a page and tap 'Add the page', then photograph the next one. At the end 'Save PDF' creates one file with all the pages.\"}}, {\"@type\": \"Question\", \"name\": \"Are my photos sent to a server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Cropping, cleaning and building the PDF all happen on your phone. No photo is uploaded to the internet.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on Android too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The scanner works on any phone with a browser and a camera, and on a computer too.\"}}, {\"@type\": \"Question\", \"name\": \"How do I send the scan on WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap 'Share' and choose WhatsApp, or save the PDF and attach it to a chat as a document.\"}}, {\"@type\": \"Question\", \"name\": \"Where is the PDF saved on an iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the Files app, in the Downloads folder. You can also tap 'Share' and choose 'Save to Files' to pick another place.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, no sign-up, no ads and no limit on the number of pages.\"}}]}</script>",
+ "foot": "<script src=\"/assets/iphone-install-en.js\" defer></script><script src=\"/assets/iphone-sorek-en.js\" defer></script>",
+ "og_title": "Scan documents iPhone PDF: a free scanner, no app",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים לאייפון",
+   "/kelim/iphone/"
+  ],
+  [
+   "Scan documents",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Scan documents iPhone PDF: photograph, clean up and save</h1>
+  <p class="sub">A scanner that works right from this page, on an iPhone and on Android. Photograph the page, crop the margins and turn it into clean black and white. Several pages fit in one PDF. Your photos are not uploaded to any server.</p>
+</header>
+<div data-ip-install hidden></div>
+<section class="k-sec" aria-labelledby="sk-h1">
+  <h2 id="sk-h1">Step 1: Photograph the page</h2>
+  <input class="sk-in" id="sk-cam" type="file" accept="image/*" capture="environment">
+  <label class="sk-up" for="sk-cam">📷 Photograph a page now<small>Place the page on a dark surface, in good light, and shoot from directly above</small></label>
+  <input class="sk-in" id="sk-gal" type="file" accept="image/*" multiple>
+  <label class="sk-up" for="sk-gal" style="padding:.8rem 1rem;font-size:1rem">🖼 Choose photos I've already taken</label>
+  <p class="ip-why" id="sk-msg" role="status" aria-live="polite"></p>
+
+  <div class="ip-out" id="sk-edit" hidden>
+    <h3>Step 2: Crop and clean</h3>
+    <p class="ip-why">Drag the four gold dots until only the page is inside the frame.</p>
+    <canvas id="sk-cv" role="img" aria-label="The photo you took, with a crop frame"></canvas>
+    <div class="ip-chips" id="sk-mode" role="group" aria-label="Scan type">
+      <button type="button" data-m="bw" aria-pressed="true">Clean black and white</button>
+      <button type="button" data-m="gray" aria-pressed="false">Grayscale</button>
+      <button type="button" data-m="color" aria-pressed="false">Color</button>
+    </div>
+    <div class="actions">
+      <button class="btn btn-gold" id="sk-add" type="button">✅ Add the page</button>
+      <button class="btn btn-line btn-sm" id="sk-rot" type="button">↻ Rotate</button>
+      <button class="btn btn-line btn-sm" id="sk-full" type="button">No crop</button>
+      <button class="btn btn-line btn-sm" id="sk-skip" type="button">Skip this photo</button>
+    </div>
+  </div>
+
+  <ul id="sk-pages" aria-label="Scanned pages"></ul>
+
+  <div class="ip-out" id="sk-out" hidden>
+    <h3>Step 3: Save the PDF</h3>
+    <p id="sk-count" class="ip-why"></p>
+    <div class="ip-field"><label for="sk-name">File name</label><input id="sk-name" type="text" value="מסמך סרוק" maxlength="60"></div>
+    <div class="actions">
+      <button class="btn btn-gold" id="sk-save" type="button">⬇ Save PDF</button>
+      <button class="btn btn-line" id="sk-share" type="button" hidden>📤 Share (WhatsApp, email, Files)</button>
+    </div>
+    <p class="ip-why">Want to add another page? Just take another photo above. Need to sign the document? <a class="gold" href="/kelim/machshev/chatima/en/">Sign a PDF on your phone</a>.</p>
+  </div>
+  <p class="ip-warn">🔒 The scan happens entirely inside your phone. The photos and the PDF are not sent to any server, and there is no watermark.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="sk-h2">
+  <h2 id="sk-h2">The scanner you already have on your iPhone: in Notes</h2>
+  <ol class="ip-steps">
+    <li>Open the <b>Notes</b> app and create a new note.</li>
+    <li>Tap the attachments button (a paper clip or a camera, depending on the version) and choose <b>Scan Documents</b>.</li>
+    <li>Point the camera at the page. The iPhone detects the edges and takes the picture automatically, or you can tap the shutter button.</li>
+    <li>Continue to the next page, and at the end tap <b>Save</b>. The scan is saved in the note as a PDF.</li>
+  </ol>
+  <p class="ip-why">According to <a class="gold" href="https://support.apple.com/he-il/guide/iphone/iph653f28965/ios" target="_blank" rel="noopener">Apple's guide</a>. Names may change slightly between versions.</p>
+</section>
+<p class="ip-test">Tested in browser-based iPhone and Android simulators, not on a real iPhone. Found something that doesn't work? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Scan documents on an iPhone: three ways, all free</h2>
+  <p>You don't need an office scanner and you don't need a paid app. On an iPhone there are three ways to scan a document to PDF: the scanner on this page, the scanner built into the Notes app, and the scanner in the Files app. Each one suits a different situation. Below, we explain when to use each, and how to get a clean scan that looks like it came from a real scanner.</p>
+  <h3>How to scan documents with Notes on an iPhone</h3>
+  <p>Open a new note, tap the attachments button and choose <b>Scan Documents</b>. The iPhone detects the page, straightens it and takes the picture. You can continue to the next page, and at the end tap <b>Save</b>. The scan stays inside the note. To send it, tap it and then tap the share button. This works well when you want the scan to stay in iCloud with the rest of your notes.</p>
+  <h3>When this page's scanner is better</h3>
+  <p>When you need a PDF file right now: to send on WhatsApp, attach to an email or upload to a government website. Here the file downloads straight to the phone, with the name you chose, without searching for it inside a note. The scanner works on Android and on a computer with a camera too, so you can send the link to your parents or to a friend who has no iPhone. And you can add photos you've already taken to the scan.</p>
+  <h3>Is there a free scanner app for iPhone?</h3>
+  <p>Yes, and you already have it: the scanner in Notes and in Files is Apple's own, free and without ads. Most scanning apps in the store offer a short trial and then a weekly or yearly subscription, and some add a watermark. The scanner here is part of a free tools project: no sign-up, no page limit and no watermark.</p>
+  <h3>How to get a clean scan</h3>
+  <p>Three things make the difference. A dark surface under the page, so the edges are clear. Light from the side, not from above, so your phone doesn't cast a shadow. And shooting straight from above. Then choose "Clean black and white": the tool removes shadows and uneven light, and leaves white paper and dark text. For ID cards, photos and documents with a colored stamp, "Color" is better.</p>
+  <h3>How to scan a photo or several pages into one PDF</h3>
+  <p>Photograph a page, tap "Add the page", and photograph the next one. All the pages appear in a list, and you can change the order or delete a page that came out badly. At the end tap "Save PDF" and you get one file in A4 size. Already have several separate PDF files? Merge them with the<a class="gold" href="/kelim/machshev/ichud-pdf/">PDF merge tool (Hebrew)</a>.</p>
+  <h3>How to scan on an iPhone 17 and newer models</h3>
+  <p>Scanning in Notes has been around for many years, and it works the same way on newer iPhones. What changes between versions is mostly the shape of the button: sometimes a camera, sometimes a paper clip. If you can't find it, the scanner on this page works on any iPhone that has Safari, whatever the version.</p>
+  <h3>After the scan: sign, send, save</h3>
+  <p>Need to sign the scanned form? <a class="gold" href="/kelim/machshev/chatima/en/">Sign a PDF</a> on the phone. Need to send it to a place that asks for a fax? <a class="gold" href="/kelim/machshev/fax/en/">Send without a fax machine</a>. Want your documents backed up? <a class="gold" href="/kelim/machshev/gibui/">Back up your phone (Hebrew)</a>. And all the tools for iPhone owners: <a class="gold" href="/kelim/iphone/">iPhone tools (Hebrew)</a>.</p>
+  <h3>Privacy: why it matters most when scanning</h3>
+  <p>Scanned documents are usually the most sensitive things you have: an ID card, a pay slip, a medical document. That is why this scanner uploads nothing. The photo opens in the browser, the cropping and cleaning happen on the phone, and the PDF is built on the phone. You can verify this: once the page has loaded, cropping and cleaning work even in airplane mode.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I scan a document on an iPhone?</summary><p>On this page: photograph the page, crop, choose clean black and white and save a PDF. Or use the Notes app: tap the attachments button, then 'Scan Documents'.</p></details>
+  <details><summary>Is there a free scanner for iPhone with no app?</summary><p>Yes. The scanner on this page works from the browser, free, with no sign-up and no watermark. Apple's scanner in Notes is free too.</p></details>
+  <details><summary>How do I scan several pages into one PDF?</summary><p>Photograph a page and tap 'Add the page', then photograph the next one. At the end 'Save PDF' creates one file with all the pages.</p></details>
+  <details><summary>Are my photos sent to a server?</summary><p>No. Cropping, cleaning and building the PDF all happen on your phone. No photo is uploaded to the internet.</p></details>
+  <details><summary>Does it work on Android too?</summary><p>Yes. The scanner works on any phone with a browser and a camera, and on a computer too.</p></details>
+  <details><summary>How do I send the scan on WhatsApp?</summary><p>Tap 'Share' and choose WhatsApp, or save the PDF and attach it to a chat as a document.</p></details>
+  <details><summary>Where is the PDF saved on an iPhone?</summary><p>In the Files app, in the Downloads folder. You can also tap 'Share' and choose 'Save to Files' to pick another place.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, no sign-up, no ads and no limit on the number of pages.</p></details>
+</section>
+<!--/seo-txt-->
