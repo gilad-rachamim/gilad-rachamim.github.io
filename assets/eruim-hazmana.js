@@ -298,6 +298,69 @@
   var ORDER_K = ['chatuna', 'bar-mitzva', 'bat-mitzva', 'erusin', 'china', 'sheva-brachot', 'yom-huledet', 'chalake', 'sefer-torah', 'chanukat-bayit'];
   function kindOf(d) { return KINDS[d && d.k] || KINDS.chatuna; }
 
+  // ---------- נוסחים לבחירה ----------
+  // פתיחה: [שורה ראשונה, שורה שמובילה אל השם הגדול]. 0 = הנוסח הרגיל של הסוג.
+  var ALT = {
+    'chatuna': [
+      ['בשמחה ובהודיה לה׳', 'אנו שמחים להזמינכם לחתונתם של'],
+      [BLESS, 'ברוב שמחה והתרגשות נזכה לראות בחופת'],
+      ['אודה ה׳ בכל לבב', 'ובשמחה רבה נזמינכם לשמחת כלולותיהם של'],
+      ['הנה זה בא', 'היום שחיכינו לו: החתונה של'],
+      ['ביום חתונתו וביום שמחת לבו', 'נשמח שתחגגו איתנו את נישואי']
+    ],
+    'bar-mitzva': [
+      ['בשמחה ובהודיה לה׳', 'אנו מתכבדים להזמינכם לחגוג עם בננו'],
+      [BLESS, 'שזכינו להגיע ליום שבו נכנס לעול מצוות בננו'],
+      ['ברוך שהחיינו וקיימנו', 'בואו לשמוח איתנו בבר המצווה של'],
+      ['מזל טוב!', 'אתם מוזמנים לחגוג בר מצווה עם']
+    ],
+    'bat-mitzva': [
+      ['בשמחה ובהודיה לה׳', 'אנו מתכבדים להזמינכם לחגוג עם בתנו'],
+      [BLESS, 'שזכינו להגיע לשמחת בת המצווה של'],
+      ['ברוך שהחיינו וקיימנו', 'בואו לשמוח איתנו בבת המצווה של'],
+      ['מזל טוב!', 'אתם מוזמנים למסיבת בת המצווה של']
+    ],
+    'erusin': [
+      ['בשמחה ובהודיה לה׳', 'אנו שמחים לבשר על אירוסי'],
+      [BLESS, 'ומזמינים אתכם לחגוג איתנו את אירוסי'],
+      ['מזל טוב! התארסנו', 'בואו להרים כוסית לחיים עם']
+    ],
+    'china': [
+      ['ליל חינה שמח', 'אתם מוזמנים לערב צבעוני ומשמח לכבוד'],
+      [BLESS, 'בשמחה ובריקודים נחגוג את החינה של'],
+      ['מביאים את החינה ואת השמחה', 'בואו לחגוג איתנו עם']
+    ],
+    'sheva-brachot': [
+      ['ממשיכים לשמוח', 'אתם מוזמנים לסעודת שבע ברכות לכבוד'],
+      [BLESS, 'נשמח שתצטרפו אלינו לשבע הברכות של']
+    ],
+    'yom-huledet': [
+      ['מזל טוב!', 'בואו לחגוג איתנו את יום ההולדת של'],
+      ['עוגה, בלונים ושמחה', 'אתם מוזמנים למסיבת יום ההולדת של'],
+      ['הפתעה!', 'שומרים בסוד ומגיעים לחגוג עם'],
+      ['בשמחה ובהודיה לה׳', 'אנו מזמינים אתכם לחגוג יחד עם']
+    ],
+    'chalake': [
+      ['בשמחה ובהודיה לה׳', 'אנו מזמינים אתכם לתספורת הראשונה של'],
+      [BLESS, 'בננו בן שלוש! בואו לגזוז תלתל אצל']
+    ],
+    'sefer-torah': [
+      ['שישו ושמחו בשמחת התורה', 'בואו לרקוד ולשמוח איתנו בשמחת'],
+      [BLESS, 'נשמח שתלוו אותנו בשמחה ובריקודים, בשמחת']
+    ],
+    'chanukat-bayit': [
+      ['ברוכים הבאים לבית החדש', 'בואו לחגוג איתנו את'],
+      ['בשמחה ובהודיה לה׳', 'זכינו לבית חדש, בואו לשמוח איתנו בשמחת']
+    ]
+  };
+  var ENDS = ['נשמח לראותכם בשמחתנו', 'בואכם יוסיף שמחה לשמחתנו', 'נוכחותכם תכבד אותנו', 'מחכים לכם באהבה', 'אל תחמיצו, מחכים לרקוד איתכם', 'בואו בשמחה ובלב פתוח', 'תבואו, בלי מתנות – רק עם חיוך'];
+  var EXTRA = ['נא לאשר הגעה עד שבוע לפני האירוע', 'הסעה תצא מנקודת המפגש, נא להירשם', 'יש חניה חינם במקום', 'הכניסה נגישה לכיסאות גלגלים', 'קוד לבוש: חגיגי', 'ישיבה נפרדת לנשים ולגברים', 'אפשרות לאוכל למהדרין ולצמחונים', 'בלי ילדים מתחת לגיל 6, תודה על ההבנה'];
+  function openLines(d) {
+    var K = kindOf(d), a = !FR && ALT[KINDS[d.k] ? d.k : 'chatuna'], i = +d.op || 0;
+    return a && a[i - 1] ? a[i - 1] : K.open(d);
+  }
+
+
   // ---------- הנוסח ----------
   function whenText(d) { return whenOf(d.dt, d.fm) || T('ביום ___'); }
   function placeLines(d) {
@@ -318,7 +381,7 @@
     var b = [], K = kindOf(d), T = th.titleFont, B = th.bodyFont;
     var v = verseOf(d);
     if (v) { b.push({ t: v[0], size: 36, w: 400, f: SERIF, c: th.accent, gap: 0 }); b.push({ t: v[1], size: 24, w: 400, f: SANS, c: th.muted, gap: 6 }); }
-    K.open(d).forEach(function (t, i) { b.push({ t: t, size: 40, w: i ? 400 : 500, f: B, c: th.text, gap: i ? 8 : (v ? 40 : 0) }); });
+    openLines(d).forEach(function (t, i) { b.push({ t: t, size: 40, w: i ? 400 : 500, f: B, c: th.text, gap: i ? 8 : (v ? 40 : 0) }); });
     var big = K.big(d);
     b.push({ t: big, size: big.length > 16 ? 96 : 116, w: 700, f: T, c: th.title, gap: 30, lh: 1.15 });
     var after = K.after && K.afterSlot !== 'end' ? K.after(d) : [];
@@ -584,7 +647,7 @@
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return JSON.parse(new TextDecoder().decode(bytes));
   }
-  var PUB = ['k', 'vr', 'nm1', 'nm2', 'p1', 'p2', 'fam', 'gp', 'host', 'age', 'lzn', 'dt', 'tm', 't2', 'pl', 'pl2', 'ad', 'a_dt', 'a_par', 'a_pl', 'fm', 'vs', 'fr', 'end', 'st', 'tel', 'nobsd'];
+  var PUB = ['k', 'vr', 'nm1', 'nm2', 'p1', 'p2', 'fam', 'gp', 'host', 'age', 'lzn', 'dt', 'tm', 't2', 'pl', 'pl2', 'ad', 'a_dt', 'a_par', 'a_pl', 'fm', 'vs', 'op', 'fr', 'end', 'st', 'tel', 'nobsd'];
   function pubOf(d) { var o = {}; PUB.forEach(function (k) { if (d[k] !== undefined && d[k] !== '' && d[k] !== 0) o[k] = d[k]; }); if (d.end === '') o.end = ''; return o; }
   function sigOf(d) { var o = pubOf(d); delete o.tel; return JSON.stringify(o); }
   function shortUrl(id) { return location.origin + BASE_PATH + 'v/?e=' + id; }
@@ -624,7 +687,7 @@
   function waText(d) {
     var K = kindOf(d), L = [], big = K.big(d);
     if (!d.nobsd) L.push('בס״ד');
-    var open = K.open(d);
+    var open = openLines(d);
     L.push(open.join(FR ? '\n' : ', ') + (big ? (FR ? '\n' : ' ') + big : '') + ' 🎉');
     if (K.after && K.afterSlot !== 'end') K.after(d).forEach(function (t) { L.push(t); });
     L.push((K.will || 'שתתקיים בעזרת ה׳') + ' ' + whenText(d) + ', ' + K.time(d) + '.');
@@ -954,10 +1017,15 @@
       '</div></div></fieldset>';
     if (aliya.length) h += T('<fieldset class="eh-step"><legend>העלייה לתורה <span class="opt">(לא חובה)</span></legend>') + pairs(K, aliya, d) + '</fieldset>';
     var vsel = T('<option value="0">בלי פסוק</option>') + K.vs.map(function (key, i) { return '<option value="' + (i + 1) + '">' + esc(PSUKIM[key][0].replace(/[֑-ׇ]/g, '')) + ' (' + PSUKIM[key][1] + ')</option>'; }).join('');
+    var alt = !FR && ALT[KINDS[d.k] ? d.k : cur];
+    var opts = alt ? [K.open(d)].concat(alt).map(function (a, i) { return '<option value="' + i + '"' + ((+d.op || 0) === i ? ' selected' : '') + '>' + esc(a.join(' · ')) + '</option>'; }).join('') : '';
+    var list = function (id, arr) { return FR ? '' : '<datalist id="' + id + '">' + arr.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>'; };
     h += T('<fieldset class="eh-step"><legend>תוספות</legend>') +
+      (alt ? '<div class="field"><label for="eh-op">נוסח הפתיחה</label><select id="eh-op" name="op">' + opts + '</select></div>' : '') +
+      list('eh-ends', ENDS) + list('eh-extra', EXTRA) +
       T('<div class="field"><label for="eh-vs">פסוק בראש ההזמנה</label><select id="eh-vs" name="vs">') + vsel + '</select></div>' +
-      T('<div class="field"><label for="eh-fr">שורה משלכם <span class="opt">(לא חובה)</span></label><input id="eh-fr" name="fr" type="text" maxlength="120" placeholder="למשל: הכניסה מהחניון התחתון"></div>') +
-      T('<div class="field"><label for="eh-end">שורת הסיום</label><input id="eh-end" name="end" type="text" maxlength="80" placeholder="') + esc(K.end) + '"></div>' +
+      T('<div class="field"><label for="eh-fr">שורה משלכם <span class="opt">(לא חובה)</span></label><input id="eh-fr" name="fr" type="text" maxlength="120" list="eh-extra" placeholder="למשל: הכניסה מהחניון התחתון"></div>') +
+      T('<div class="field"><label for="eh-end">שורת הסיום</label><input id="eh-end" name="end" type="text" maxlength="80" list="eh-ends" placeholder="') + esc(K.end) + '"></div>' +
       T('<label class="check"><input type="checkbox" name="nobsd"> <span>בלי בס״ד בפינה</span></label>') +
       T('<div class="field"><label for="eh-tel">הטלפון שלכם, לאישורי הגעה בווטסאפ <span class="opt">(לא חובה)</span></label><input id="eh-tel" name="tel" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="050-0000000" maxlength="20">') +
       T('<p class="eh-hint">אם תמלאו, בקישור לאורחים יופיעו כפתורי "מגיעים" ו"לא נוכל", שנפתחים אצלכם בווטסאפ. המספר נשמר רק בקישור, לא אצלנו.</p></div>') +
