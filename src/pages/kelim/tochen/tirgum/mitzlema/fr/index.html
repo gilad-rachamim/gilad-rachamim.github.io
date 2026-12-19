@@ -1,0 +1,145 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tochen_tirgum_camera_fr",
+ "title": "Traduction photo hébreu français – gratuite, depuis une image",
+ "description": "Traduction photo hébreu français gratuite : photographiez un panneau, un menu ou un courrier, le texte est lu puis traduit. Sans appli ni inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment traduire un texte à partir d’une photo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur 📷 Photo, prenez une photo ou choisissez une image, puis patientez quelques secondes. Le texte de l’image apparaît en haut et la traduction en hébreu en dessous.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela fonctionne sans installer d’application ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout fonctionne dans le navigateur, sur téléphone comme sur ordinateur. Vous pouvez ajouter le site à l’écran d’accueil pour l’ouvrir comme une application.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on traduire une capture d’écran ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sur ordinateur, collez la capture avec Ctrl+V dans la zone de texte ou faites-y glisser le fichier image. Sur téléphone, choisissez la capture d’écran dans la galerie.\"}}, {\"@type\": \"Question\", \"name\": \"La photo est-elle conservée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L’image est envoyée au serveur uniquement pour lire le texte et le traduire, et elle n’est pas conservée. L’historique des traductions est enregistré uniquement sur votre appareil.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de photos peut-on traduire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu’à 15 photos par jour et par utilisateur, gratuitement. La traduction d’un texte que l’on tape ou colle est beaucoup moins limitée.\"}}, {\"@type\": \"Question\", \"name\": \"La traduction photo est-elle vraiment gratuite ici ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le traducteur est gratuit, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Le traducteur fonctionne-t-il aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page fonctionne dans le navigateur du téléphone comme dans celui de l’ordinateur, et il n’y a aucune application à installer. Vous pouvez aussi parler dans le micro et photographier un texte.\"}}, {\"@type\": \"Question\", \"name\": \"Mes traductions sont-elles conservées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’historique des traductions est enregistré uniquement sur votre appareil. Dans Chrome sur ordinateur, la traduction elle-même se fait sur l’ordinateur.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on se fier à la traduction pour un document officiel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La traduction suffit pour comprendre et correspondre. Pour un document juridique, médical ou officiel que l’on dépose ou que l’on signe, il faut un traducteur professionnel.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-fr.js\" defer></script>",
+ "og_title": "Traduction photo hébreu français – photographier et traduire",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "תרגום מאנגלית לעברית",
+   "/kelim/tochen/tirgum/"
+  ],
+  [
+   "Traduction photo hébreu français",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Traduction photo hébreu français : photographiez un texte et traduisez-le</h1>
+  <p class="sub">Un panneau à l’étranger, un menu de restaurant, le mode d’emploi sur un emballage ou un courrier officiel : appuyez sur 📷 Photo, photographiez, et le texte est lu puis traduit. Sans télécharger d’application.</p>
+  <p class="tg-free">🔒 Gratuit · sans inscription · dans Chrome sur ordinateur, la traduction reste sur votre ordinateur</p>
+</header>
+<div class="tool tg" id="tg-app" data-from="auto" data-to="he" data-ex-src="Please keep this door closed at all times. Emergency exit only." data-ex-out="נא להשאיר את הדלת הזאת סגורה בכל עת. יציאת חירום בלבד.">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Traduire de</span><select id="tg-from" aria-label="Langue d’origine"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Inverser les langues" title="Inverser les langues">⇄</button>
+    <label class="tg-l"><span class="sr">Traduire vers</span><select id="tg-to" aria-label="Langue de traduction"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Écrivez ou collez un texte ici, appuyez sur le micro pour dicter, ou photographiez un panneau ou un courrier avec 📷" aria-label="Texte à traduire"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Dicter au lieu de taper">🎙️<span>Dicter</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Traduire à partir d’une photo ou d’une capture d’écran">📷<span>Photo</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Traduire un document : PDF, Word ou TXT">📄<span>Document</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Traduire un message vocal ou un enregistrement">🎧<span>Enregistrement</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Lire le texte d’origine à voix haute">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Effacer">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="Traduction"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Lire la traduction à voix haute">🔊<span>Écouter</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Vitesse de lecture"><option value="0.75">Lent</option><option value="1" selected>Normal</option><option value="1.25">Rapide</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Copier">📋<span>Copier</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Télécharger la traduction en fichier Word">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Envoyer sur WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Traduire</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">Pour traduire sur votre ordinateur, Chrome télécharge une seule fois le modèle de traduction de ces langues. Ensuite, c’est rapide et cela fonctionne même sans connexion.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Mode conversation</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Dictionnaire personnel</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 Historique</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Aa Grande police</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Mode conversation">
+    <p class="note">Deux personnes, deux langues, un seul téléphone. Chacun appuie sur son bouton et parle ; la traduction est lue à voix haute à l’autre personne.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l">Hébreu</span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Dictionnaire personnel">
+    <p class="note">Un mot ou une expression à toujours traduire de la même façon : nom d’entreprise, terme professionnel, surnom. Le traducteur utilisera votre traduction à chaque fois.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="Dans la langue d’origine (par exemple : Board)" aria-label="Mot dans la langue d’origine" required>
+      <input id="tg-gl-b" placeholder="Ma traduction (par exemple : conseil d’administration)" aria-label="Traduction souhaitée" required>
+      <button class="btn btn-gold btn-sm" type="submit">Ajouter</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="Historique">
+    <p class="note">Vos dernières traductions, enregistrées uniquement sur cet appareil. Touchez-en une pour la réafficher à l’écran.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Effacer l’historique</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Traduction photo : directement depuis le navigateur</h2>
+  <p>La traduction photo vous épargne le plus difficile : taper un texte dans une langue que vous ne connaissez pas. Vous photographiez, et le traducteur lit tout le texte de l’image, dans l’ordre, puis le traduit en hébreu. Le texte d’origine apparaît dans la zone du haut et la traduction juste en dessous ; vous pouvez corriger un mot mal lu et traduire de nouveau.</p>
+  <h3>Sur téléphone, on photographie ; sur ordinateur, on colle</h3>
+  <p>Sur téléphone, le bouton 📷 ouvre l’appareil photo ou la galerie. Sur ordinateur, vous choisissez un fichier image, vous faites glisser une image dans la zone de texte ou vous collez une capture d’écran avec Ctrl+V. Vous pouvez ainsi traduire aussi un message reçu sous forme d’image, un document scanné ou la capture d’écran d’un site.</p>
+  <h3>Comment photographier pour un bon résultat</h3>
+  <p>Photographiez de près, pour que le texte remplisse la plus grande partie de l’image. Choisissez une bonne lumière, sans reflets, et tenez le téléphone bien en face du texte. Avec une écriture manuscrite, des lettres très décoratives ou une image floue, certains mots risquent d’être mal lus : corrigez-les alors dans la zone du haut.</p>
+  <h3>De toute langue vers l’hébreu, et inversement</h3>
+  <p>Le traducteur reconnaît de lui-même la langue du texte de l’image : anglais, arabe, russe, français, espagnol, amharique, etc. Vous voulez une traduction photo hébreu français, ou vers une autre langue ? Choisissez-la dans « Traduire vers » avant de photographier. Vous pouvez traduire jusqu’à 15 photos par jour, gratuitement.</p>
+  <h3>À l’étranger, à la maison et au travail</h3>
+  <p>En voyage, photographiez un menu, un panneau dans le train ou les consignes de la chambre d’hôtel. À la maison, photographiez un courrier, l’étiquette d’un médicament ou le mode d’emploi d’un appareil. Au travail, photographiez un document d’un fournisseur étranger ou la capture d’écran d’un système en anglais. Une fois le texte dans la zone, vous pouvez l’écouter, le copier, l’envoyer sur WhatsApp ou enregistrer des termes dans le dictionnaire personnel pour la prochaine fois.</p>
+  <h3>Comment utiliser la traduction photo en trois étapes</h3>
+  <p>Mettez le texte dans la zone du haut : tapez-le, collez-le, dictez-le ou photographiez-le. Contrôlez la langue d’origine et la langue de traduction – sur cette page, elles sont déjà préréglées. La traduction s’affiche dans la seconde zone, d’où vous pouvez la copier, l’écouter ou l’envoyer sur WhatsApp. Si quelque chose ne va pas, corrigez le texte d’origine et relancez la traduction.</p>
+  <h3>Tous les outils du traducteur réunis sur une page</h3>
+  <p>Près de la zone de texte, vous trouvez un micro pour la dictée et un bouton 📷 pour traduire une photo. Près de la traduction, il y a la lecture à voix haute, la copie et l’envoi sur WhatsApp. Le « Mode conversation » permet à deux personnes de parler, chacune dans sa langue, et d’entendre la traduction. Le « Dictionnaire personnel » garde les termes et les noms qui reviennent souvent, afin qu’ils soient toujours traduits de la même manière. L’historique conserve les dernières traductions sur votre appareil uniquement.</p>
+  <h3>Astuces pour une traduction plus fidèle</h3>
+  <p>Rédigez des phrases courtes et complètes, avec un point à la fin de chacune. Évitez les abréviations et l’argot que seul votre entourage comprend. Noms de personnes, d’entreprises et de lieux : mieux vaut les mettre dans le dictionnaire personnel. Pour un long texte, traduisez paragraphe après paragraphe, c’est plus simple à relire. Quant à un document important – contrat, document médical ou officiel –, la traduction proposée ici aide à comprendre, mais pour une signature ou un dépôt, il faut un traducteur professionnel.</p>
+  <h3>À qui s’adresse la traduction photo</h3>
+  <p>Aux élèves et aux étudiants, aux nouveaux olim et à leurs familles, aux chefs d’entreprise qui écrivent à des clients et à des fournisseurs, aux voyageurs, et à toute personne qui a reçu un message ou un document dans une langue qu’elle ne lit pas. Les boutons, les explications et les exemples sont ici en français : inutile de connaître l’anglais pour utiliser le traducteur.</p>
+  <h3>Confidentialité, prix et limites</h3>
+  <p>Le traducteur est gratuit, sans inscription et sans publicité. Dans Chrome sur ordinateur, un texte tapé ou collé est traduit sur l’ordinateur et ne le quitte pas ; la photo, elle, est envoyée à un serveur uniquement pour lire son texte (voir plus bas). Sur téléphone, il y a un quota quotidien généreux. Aucune application à installer : la page fonctionne dans le navigateur du téléphone comme dans celui de l’ordinateur, et vous pouvez l’ajouter à vos favoris pour la retrouver quand vous en avez besoin.</p>
+  <h3>Autres pages de traduction</h3>
+  <p><a class="gold" href="/kelim/tochen/tirgum/en/">Traduction de l’anglais vers l’hébreu (en anglais)</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/">Traduction de l’hébreu vers l’anglais (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/">Traduction de l’arabe vers l’hébreu (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/">Traduction de l’hébreu vers l’arabe (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/">Traduction du russe vers l’hébreu (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/">Traduction de l’hébreu vers le russe (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/fr/">Traduction du français vers l’hébreu</a> · <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/">Traduction de l’espagnol vers l’hébreu (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/">Traduction de l’amharique vers l’hébreu (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/koli/fr/">Traduction vocale</a> · <a class="gold" href="/kelim/tochen/tirgum/mismachim/fr/">Traduction de documents</a>. Pour transcrire un enregistrement avant de le traduire, utilisez l’ <a class="gold" href="/kelim/tamlul/fr/">outil de transcription</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment traduire un texte à partir d’une photo ?</summary><p>Appuyez sur 📷 Photo, prenez une photo ou choisissez une image, puis patientez quelques secondes. Le texte de l’image apparaît en haut et la traduction en hébreu en dessous.</p></details>
+  <details><summary>Est-ce que cela fonctionne sans installer d’application ?</summary><p>Oui. Tout fonctionne dans le navigateur, sur téléphone comme sur ordinateur. Vous pouvez ajouter le site à l’écran d’accueil pour l’ouvrir comme une application.</p></details>
+  <details><summary>Peut-on traduire une capture d’écran ?</summary><p>Oui. Sur ordinateur, collez la capture avec Ctrl+V dans la zone de texte ou faites-y glisser le fichier image. Sur téléphone, choisissez la capture d’écran dans la galerie.</p></details>
+  <details><summary>La photo est-elle conservée ?</summary><p>Non. L’image est envoyée au serveur uniquement pour lire le texte et le traduire, et elle n’est pas conservée. L’historique des traductions est enregistré uniquement sur votre appareil.</p></details>
+  <details><summary>Combien de photos peut-on traduire ?</summary><p>Jusqu’à 15 photos par jour et par utilisateur, gratuitement. La traduction d’un texte que l’on tape ou colle est beaucoup moins limitée.</p></details>
+  <details><summary>La traduction photo est-elle vraiment gratuite ici ?</summary><p>Oui. Le traducteur est gratuit, sans inscription et sans publicité.</p></details>
+  <details><summary>Le traducteur fonctionne-t-il aussi sur téléphone ?</summary><p>Oui. La page fonctionne dans le navigateur du téléphone comme dans celui de l’ordinateur, et il n’y a aucune application à installer. Vous pouvez aussi parler dans le micro et photographier un texte.</p></details>
+  <details><summary>Mes traductions sont-elles conservées ?</summary><p>L’historique des traductions est enregistré uniquement sur votre appareil. Dans Chrome sur ordinateur, la traduction elle-même se fait sur l’ordinateur.</p></details>
+  <details><summary>Peut-on se fier à la traduction pour un document officiel ?</summary><p>La traduction suffit pour comprendre et correspondre. Pour un document juridique, médical ou officiel que l’on dépose ou que l’on signe, il faut un traducteur professionnel.</p></details>
+</section>
+<!--/seo-txt-->
