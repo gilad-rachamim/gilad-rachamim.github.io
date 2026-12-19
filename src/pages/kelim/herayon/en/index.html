@@ -1,0 +1,116 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "herayon_en",
+ "title": "Pregnancy Week by Week & Due Date Calculator | Gilad Rachamim's Tools",
+ "description": "Pregnancy week by week: find your due date from your last period, your doctor's date or an embryo transfer, with Hebrew dates and a page for every week.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><link rel=\"stylesheet\" href=\"/assets/herayon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How is the due date calculated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Add 280 days (40 weeks) to the first day of your last period. For a cycle longer or shorter than 28 days, shift by the difference.\"}}, {\"@type\": \"Question\", \"name\": \"How many weeks pregnant am I?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Count from the first day of your last period. Enter the date in the calculator and you'll get the week, the days and the trimester.\"}}, {\"@type\": \"Question\", \"name\": \"How accurate is the estimated due date?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It's an estimate. Most births happen between week 37 and week 42, and your doctor determines the exact date, usually based on the ultrasound.\"}}, {\"@type\": \"Question\", \"name\": \"Can I calculate a due date after IVF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose \\\"After an embryo transfer\\\", then enter the transfer date and the day of the embryo (3 or 5).\"}}, {\"@type\": \"Question\", \"name\": \"Is there a Hebrew date?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The Hebrew date also appears next to the estimated due date.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add all the tests to my calendar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. After calculating, tap \\\"Add reminders to my calendar\\\": all the tests and preparations go into your calendar, and three weeks before each test you get a reminder to ask for a referral and book an appointment.\"}}, {\"@type\": \"Question\", \"name\": \"What do I have to buy before the birth?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"First of all, an infant car seat: the hospital won't discharge a baby without one, and a baby up to age one rides rear-facing. It's a good idea to install it in the car ahead of time.\"}}, {\"@type\": \"Question\", \"name\": \"Do you store my dates?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. They are saved only on your phone and are never sent anywhere.\"}}]}</script>",
+ "foot": "<script src=\"/assets/herayon-en.js\" defer></script>",
+ "og_title": "Pregnancy Week by Week & Due Date Calculator",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Pregnancy and Birth",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Pregnancy Week by Week &amp; Due Date Calculator</h1>
+  <p class="sub">Enter the first day of your last period and get your estimated due date, including the Hebrew date, how many weeks pregnant you are, and what's ahead this week. No ads, and your dates stay only on your phone.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="hr-form" novalidate>
+    <div class="tabs" id="hr-mode" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-m="lmp">By last period</button>
+      <button type="button" role="tab" aria-selected="false" data-m="edd">I have a date from my doctor</button>
+      <button type="button" role="tab" aria-selected="false" data-m="ivf">After an embryo transfer</button>
+    </div>
+    <div class="field"><label for="hr-date" id="hr-date-l">First day of your last period</label><input id="hr-date" type="date" required></div>
+    <div class="field" data-for="lmp"><label for="hr-cycle">Cycle length (in days)</label><input id="hr-cycle" type="number" min="21" max="40" value="28" inputmode="numeric"><span class="opt">Not sure? Leave it at 28.</span></div>
+    <div class="field" data-for="ivf" hidden><label for="hr-emb">Age of the embryo at transfer</label><select id="hr-emb"><option value="5">Day-5 embryo (blastocyst)</option><option value="3">Day-3 embryo</option></select></div>
+    <button class="btn btn-gold btn-block" type="submit">Calculate</button>
+    <p class="note" id="hr-err" aria-live="polite"></p>
+  </form>
+  <div id="hr-res" hidden aria-live="polite"></div>
+  <template id="hr-mohel-tpl"><aside class="hr-mohel"><b>B'sha'ah tovah – if it's a boy</b><p>Gilad Rachamim, a certified mohel, would be glad to accompany your family at the brit milah with all his heart and soul. <a class="gold" href="/mohel/">Meet the mohel (Hebrew)</a> · <a class="gold" href="/mohel/hachana/">How to prepare for a brit (Hebrew)</a> · <a class="gold" href="https://wa.me/972584049049" target="_blank" rel="noopener">058-404-9049 (WhatsApp)</a></p></aside></template>
+  <p class="hr-safe">🔒 Your dates are saved only on your phone and are never sent anywhere.</p>
+  <p class="disclaimer">This is general information and does not replace a doctor / rabbi. The date is an estimate; most births happen between week 37 and week 42, and your doctor determines the exact date.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Pregnancy week by week: your estimated due date with the Hebrew date too, how many weeks pregnant you are, and a page for every week. No ads:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend</a></div>
+</div>
+<section class="k-sec" aria-labelledby="prep-h">
+  <h2 id="prep-h">Preparation checklist – from early pregnancy to birth</h2>
+  <p>Good preparation lowers stress and leaves room for joy. After calculating above, you can tap "Add reminders to my calendar", and all of these items will go into your calendar at the right time.</p>
+  <div class="hr-prep">
+    <div class="hr-part"><h3>What to ask your doctor for at the first visit</h3><span class="when">In the first weeks</span><ul>
+      <li>Referrals for the first-trimester tests, and ask when to request the next referrals.</li>
+      <li>Ask about supplements: during pregnancy, Israel's Ministry of Health recommends folic acid, iron, vitamin D and iodine – your doctor determines the amount and what's right for you.</li>
+      <li>Go over every regular medication together. Don't stop a medication on your own – your doctor will tell you what to continue and what to replace.</li>
+      <li>Ask what you may take for a headache or fever, so it's ready at home before you need it.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Referrals and appointments – at a place and time that suit you</h3><span class="when">About three weeks before each test</span><ul>
+      <li>Ask for the referral ahead of time and not at the last minute – appointments for popular tests fill up.</li>
+      <li>Ask your kupat cholim (health fund) where the test can be done, and choose a place close to home or work and a time that suits you.</li>
+      <li>Keep all your results in one binder – it will need to come with you to the birth.</li>
+    </ul></div>
+    <div class="hr-part"><h3>The hospital for the birth</h3><span class="when">Around weeks 26–30</span><ul>
+      <li>Choose a hospital early: check how long the drive takes, and read on its website what's good to know.</li>
+      <li>Sign up for a tour of the delivery room. Some hospitals ask you to register about 6 to 8 weeks before the birth, and the tours are usually free.</li>
+      <li>Hospitalization costs for the birth are paid by Bituach Leumi (National Insurance Institute) directly to the hospital, and the birth grant is usually paid automatically.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Must-have purchases before the birth</h3><span class="when">By about week 32</span><ul>
+      <li><b>Infant car seat</b> – a baby up to age one rides only in a rear-facing seat, and the hospital won't discharge a baby without a car seat. It's a good idea to buy a seat with a standards mark, install it in the car ahead of time following the manufacturer's instructions, and practice once.</li>
+      <li>Clothes for the baby's trip home, a small blanket and diapers for the first days.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Hospital bag</h3><span class="when">A few weeks ahead – so it's ready by the door</span><ul>
+      <li>Both of your ID cards and your health fund card.</li>
+      <li>Your pregnancy follow-up card and test binder.</li>
+      <li>Personal items for a few days, and what the baby needs for going home.</li>
+    </ul></div>
+  </div>
+</section>
+<section class="k-sec" aria-labelledby="all-h">
+  <h2 id="all-h">Pregnancy week by week</h2>
+  <p>Every week has its own page: what's happening with your baby and how big it is, what you might be feeling, a small tip, a kind word, a Torah thought and when to contact a doctor.</p>
+  <p class="hr-tri">First trimester</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-4/en/">4</a><a href="/kelim/herayon/shavua-5/en/">5</a><a href="/kelim/herayon/shavua-6/en/">6</a><a href="/kelim/herayon/shavua-7/en/">7</a><a href="/kelim/herayon/shavua-8/en/">8</a><a href="/kelim/herayon/shavua-9/en/">9</a><a href="/kelim/herayon/shavua-10/en/">10</a><a href="/kelim/herayon/shavua-11/en/">11</a><a href="/kelim/herayon/shavua-12/en/">12</a></div><p class="hr-tri">Second trimester</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-13/en/">13</a><a href="/kelim/herayon/shavua-14/en/">14</a><a href="/kelim/herayon/shavua-15/en/">15</a><a href="/kelim/herayon/shavua-16/en/">16</a><a href="/kelim/herayon/shavua-17/en/">17</a><a href="/kelim/herayon/shavua-18/en/">18</a><a href="/kelim/herayon/shavua-19/en/">19</a><a href="/kelim/herayon/shavua-20/en/">20</a><a href="/kelim/herayon/shavua-21/en/">21</a><a href="/kelim/herayon/shavua-22/en/">22</a><a href="/kelim/herayon/shavua-23/en/">23</a><a href="/kelim/herayon/shavua-24/en/">24</a><a href="/kelim/herayon/shavua-25/en/">25</a><a href="/kelim/herayon/shavua-26/en/">26</a><a href="/kelim/herayon/shavua-27/en/">27</a></div><p class="hr-tri">Third trimester</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-28/en/">28</a><a href="/kelim/herayon/shavua-29/en/">29</a><a href="/kelim/herayon/shavua-30/en/">30</a><a href="/kelim/herayon/shavua-31/en/">31</a><a href="/kelim/herayon/shavua-32/en/">32</a><a href="/kelim/herayon/shavua-33/en/">33</a><a href="/kelim/herayon/shavua-34/en/">34</a><a href="/kelim/herayon/shavua-35/en/">35</a><a href="/kelim/herayon/shavua-36/en/">36</a><a href="/kelim/herayon/shavua-37/en/">37</a><a href="/kelim/herayon/shavua-38/en/">38</a><a href="/kelim/herayon/shavua-39/en/">39</a><a href="/kelim/herayon/shavua-40/en/">40</a><a href="/kelim/herayon/shavua-41/en/">41</a><a href="/kelim/herayon/shavua-42/en/">42</a></div>
+</section>
+<section class="k-sec" aria-labelledby="more-h">
+  <h2 id="more-h">More in this area</h2>
+  <div class="dom">
+    <a href="/kelim/herayon/biyutz/en/"><span class="badge">New</span><b>Ovulation calculator</b><span>Fertile days, when to take an ovulation test, and a monthly calendar with Hebrew dates. Plus a simple explanation of how ovulation tests work.</span></a>
+    <a href="/mohel/hachana/"><span class="badge">Open</span><b>Preparing for a brit milah</b><span>What to prepare, the honors, shalom zachar and pidyon haben – all in one place.</span></a>
+    <a href="/kelim/briut/"><span class="badge">Open</span><b>Health tools</b><span>Preparing for a doctor's visit, a health readings log and medication reminders.</span></a>
+  </div>
+</section>
+<section class="k-sec hr-src" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul><li><a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener">ACOG – Methods for estimating the due date (in English)</a></li><li><a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" target="_blank" rel="noopener">NHS – Due date calculator and explanation (in English)</a></li><li><a href="https://www.acog.org/clinical/guidance/committee-opinion/2013/11/definition-of-term-pregnancy" target="_blank" rel="noopener">ACOG – Definition of term pregnancy (in English)</a></li><li><a href="https://www.acog.org/womens-health/faqs/when-pregnancy-goes-past-your-due-date" target="_blank" rel="noopener">ACOG – Pregnancy past the due date (in English)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/pregnancy-monitoring/tests-during/screening/" target="_blank" rel="noopener">Israel's Ministry of Health – Screening tests during pregnancy (in Hebrew)</a></li><li><a href="https://www.leumit.co.il/pregnancy/during-your-pregnancy/the-tests-are-recommended-during-pregnancy/" target="_blank" rel="noopener">Leumit – Recommended tests during pregnancy (in Hebrew)</a></li><li><a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-12/" target="_blank" rel="noopener">NHS – Week-by-week pregnancy guide (in English)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/healthy-pregnancy/healthy-lifestyle/supplements/" target="_blank" rel="noopener">Israel's Ministry of Health – Supplements during pregnancy (in Hebrew)</a></li><li><a href="https://www.clalit.co.il/he/pregnancy_and_birth/pregnacy/Pages/pregnancy_meds.aspx" target="_blank" rel="noopener">Clalit – Medications during pregnancy (in Hebrew)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/preparing-for-labor/labor-bag/" target="_blank" rel="noopener">Israel's Ministry of Health – Packing a hospital bag (in Hebrew)</a></li><li><a href="https://hospitals.clalit.co.il/carmel/he/Departments-and-Outpatient-Clinics-main/Clinical-departments-and-clinics/Obstetrics-and-Gynecology/Pregnancy-and-Birth/Birth/Pages/delivery-room-tour.aspx" target="_blank" rel="noopener">Carmel Hospital – Delivery room tour (in Hebrew)</a></li><li><a href="https://www.oryarok.org.il/faq" target="_blank" rel="noopener">Or Yarok – Infant car seat (in Hebrew)</a></li><li><a href="https://www.sii.org.il/he/safetychair" target="_blank" rel="noopener">Standards Institution of Israel – Child safety seats (in Hebrew)</a></li><li><a href="https://www.btl.gov.il/benefits/maternity/maanakleda/Pages/OfenHagashatTvia.aspx" target="_blank" rel="noopener">Bituach Leumi (National Insurance Institute) – Birth grant (in Hebrew)</a></li></ul></section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How a due date is calculated</h2>
+  <p>The estimated due date is calculated from the first day of your last period: add 280 days, which is 40 weeks. This is the standard method used by doctors around the world. If your cycle is longer or shorter than 28 days, the calculator shifts the date accordingly – for example, with a 32-day cycle the date moves four days later. At the first ultrasound the doctor checks the size of the embryo, and sometimes updates the date based on it.</p>
+  <h3>Pregnancy week calculator – how many weeks pregnant am I?</h3>
+  <p>Pregnancy weeks are counted from the first day of your last period, not from the day of conception. So when people say "week 6", about four weeks have passed since conception. The calculator shows the week and days (for example 12+3 – twelve weeks and three days), which trimester you're in, how much time is left, and a link to the page for your week.</p>
+  <h3>I already have a date from my doctor</h3>
+  <p>If you've received an estimated due date from your doctor or from an ultrasound, choose "I have a date from my doctor", and the calculator counts back from it. That way all the dates, weeks and tests line up with the updated date.</p>
+  <h3>Pregnancy after an embryo transfer</h3>
+  <p>After IVF the date is more precise, because you know exactly when the embryo was transferred. According to ACOG, after a day-5 embryo transfer you add 261 days, and after a day-3 embryo, 263 days.</p>
+  <h3>Hebrew due date calculator</h3>
+  <p>Next to every secular date the Hebrew date also appears, so you can know ahead of time roughly which Hebrew month the birth is expected in.</p>
+  <h3>Why most babies aren't born exactly on the date</h3>
+  <p>The due date is the middle of a range, not a fixed appointment. A birth between week 37 and week 42 is considered a term birth, and only a small share of babies are born on the day itself. Test dates and decisions are set with your doctor or nurse.</p>
+  <h3>No ads, with gentleness and respect</h3>
+  <p>The calculator and the week pages were built for the religious community and for every woman: no ads, in pleasant and encouraging language, with a short Torah thought for every week. Your dates are saved only on your phone. The tool is part of Gilad Rachamim's tools project.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How is the due date calculated?</summary><p>Add 280 days (40 weeks) to the first day of your last period. For a cycle longer or shorter than 28 days, shift by the difference.</p></details>
+  <details><summary>How many weeks pregnant am I?</summary><p>Count from the first day of your last period. Enter the date in the calculator and you'll get the week, the days and the trimester.</p></details>
+  <details><summary>How accurate is the estimated due date?</summary><p>It's an estimate. Most births happen between week 37 and week 42, and your doctor determines the exact date, usually based on the ultrasound.</p></details>
+  <details><summary>Can I calculate a due date after IVF?</summary><p>Yes. Choose "After an embryo transfer", then enter the transfer date and the day of the embryo (3 or 5).</p></details>
+  <details><summary>Is there a Hebrew date?</summary><p>Yes. The Hebrew date also appears next to the estimated due date.</p></details>
+  <details><summary>Can I add all the tests to my calendar?</summary><p>Yes. After calculating, tap "Add reminders to my calendar": all the tests and preparations go into your calendar, and three weeks before each test you get a reminder to ask for a referral and book an appointment.</p></details>
+  <details><summary>What do I have to buy before the birth?</summary><p>First of all, an infant car seat: the hospital won't discharge a baby without one, and a baby up to age one rides rear-facing. It's a good idea to install it in the car ahead of time.</p></details>
+  <details><summary>Do you store my dates?</summary><p>No. They are saved only on your phone and are never sent anywhere.</p></details>
+</section>
+<!--/seo-txt-->
