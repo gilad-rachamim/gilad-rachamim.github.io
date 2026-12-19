@@ -1,0 +1,111 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "eruim_tochnit_fr",
+ "title": "Programme de mariage à imprimer : horaires et responsables",
+ "description": "Programme de mariage à imprimer, gratuit : accueil, houppa, danses, discours et dessert, avec l’heure, le responsable et les téléphones de l’équipe.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quel est le déroulement d’un mariage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En général : accueil, houppa, entrée dans la salle, danses, repas, discours et dessert. Le modèle de la page part de là, et vous l’adaptez à votre fête.\"}}, {\"@type\": \"Question\", \"name\": \"Comment partager le programme avec le photographe et le DJ ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur « Envoyer à l’équipe » et envoyez-le par WhatsApp, ou imprimez-le.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un modèle pour une bar-mitsva et une brit mila ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, et aussi pour les fiançailles et la soirée en famille.\"}}, {\"@type\": \"Question\", \"name\": \"Gardez-vous le programme ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il est enregistré uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’écrit-on dans le programme d’un mariage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Accueil, houppa, repas, danses, discours et fin de soirée, avec l’heure et le responsable de chaque étape. Le modèle de la page vous donne un point de départ.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}},{\"@type\": \"Question\", \"name\": \"Comment imprimer le programme de mariage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez un style (blanc qui économise l’encre, vert olive ou parchemin), puis appuyez sur « Imprimer » et distribuez la feuille à l’équipe.\"}},{\"@type\": \"Question\", \"name\": \"Qui doit recevoir le programme de mariage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le photographe, le DJ, le responsable de la salle et la personne chargée de la houppa.\"}},{\"@type\": \"Question\", \"name\": \"Quels modèles de programme sont proposés ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mariage, bar-mitsva, brit mila, fiançailles et soirée en famille. Vous pouvez modifier les heures, supprimer des étapes et en ajouter.\"}},{\"@type\": \"Question\", \"name\": \"Comment envoyer le programme sous forme de texte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur « Copier » : le programme est copié en texte, prêt à envoyer par WhatsApp à toute l’équipe.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-tochnit-fr.js\" defer></script>",
+ "og_title": "Programme de mariage à imprimer, heure par heure",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils pour organiser un événement",
+   "/kelim/eruim/fr/"
+  ],
+  [
+   "Programme de la fête",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Programme de mariage à imprimer : le déroulé de la fête</h1>
+  <p class="sub">Ce qui se passe à chaque heure, et qui s’en occupe. Quand tout le monde a la même feuille, le photographe sait à quelle heure a lieu la houppa, le DJ sait quand arrive le discours, et les parents peuvent simplement se réjouir.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="tc-demo" hidden><span>Voici un exemple avec des noms inventés, pour que vous voyiez à quoi cela ressemble. Adaptez-le à votre fête, ou effacez tout et partez de zéro.</span><button class="btn btn-line btn-sm" type="button" id="tc-demo-x">Effacer et commencer</button></div>
+  <form class="k-form" id="tc-form" novalidate>
+    <div class="field"><label for="tc-title">Quelle fête ?</label><input id="tc-title" type="text" maxlength="70" placeholder="Le mariage de Noa et Aviatar"></div>
+    <div class="er-two">
+      <div class="field"><label for="tc-date">Date</label><input id="tc-date" type="date"></div>
+      <div class="field"><label for="tc-place">Lieu</label><input id="tc-place" type="text" maxlength="60" placeholder="Salle Oulmei HaGan, Netivot"></div>
+    </div>
+    <div class="field"><label>Partir d’un modèle <span class="opt">(remplace les étapes de la liste)</span></label>
+      <div class="er-chips" id="tc-tpl"><button type="button" data-k="chatuna">Mariage</button><button type="button" data-k="bar">Bar-mitsva</button><button type="button" data-k="brit">Brit mila</button><button type="button" data-k="erusin">Fiançailles</button><button type="button" data-k="erev">Soirée en famille</button></div></div>
+    <p class="res" id="tc-msg" aria-live="polite"></p>
+  </form>
+  <section class="er-sec"><h2>Les étapes</h2>
+    <p class="er-hint">Pour chaque étape : l’heure, ce qui se passe et le responsable. La liste se classe toute seule selon l’heure.</p>
+    <div id="tc-list"></div>
+    <div class="er-tools" style="margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tc-add">+ Ajouter une étape</button></div></section>
+  <section class="er-sec"><h2>L’équipe</h2>
+    <p class="er-hint">Les personnes à appeler le jour J. Rôle, nom et téléphone.</p>
+    <div id="tc-team"></div>
+    <div class="er-tools" style="margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tc-tadd">+ Ajouter un membre de l’équipe</button></div></section>
+  <div class="field" style="margin-top:1rem"><label>Style de la feuille à imprimer</label>
+    <div class="er-chips" id="tc-theme"><button type="button" data-t="lavan">Blanc (économise l’encre)</button><button type="button" data-t="zayit">Vert olive</button><button type="button" data-t="klaf">Parchemin</button></div></div>
+  <div class="er-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="tc-print">Imprimer</button>
+    <a class="btn btn-line btn-sm" href="#" id="tc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à l’équipe</a>
+    <button class="btn btn-line btn-sm" type="button" id="tc-copy">Copier</button>
+  </div>
+</div>
+<div id="tc-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">La feuille aide chacun à savoir ce qui se passe et quand. Tout est enregistré uniquement sur ce téléphone, et rien n’est envoyé nulle part tant que vous n’appuyez pas sur WhatsApp.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Programme de la fête : ce qui se passe à chaque heure et qui s’en occupe, une seule feuille pour l’équipe et la famille. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Le déroulé du mariage sur une seule feuille</h2>
+  <p>Quand tout le monde a la même feuille, le photographe sait à quelle heure a lieu la houppa, le DJ sait quand arrive le discours, et les parents peuvent simplement se réjouir. Ici, vous composez le programme de la fête : ce qui se passe à chaque heure et qui s’en occupe.</p>
+  <h3>Commencer avec un modèle</h3>
+  <p>Mariage, bar-mitsva, brit mila, fiançailles ou soirée en famille. Chaque étape reçoit une heure, un intitulé et un responsable, et la liste se classe toute seule selon l’heure : accueil, houppa, danses, discours et dessert.</p>
+  <h3>L’équipe au même endroit</h3>
+  <p>Le rôle, le nom et le téléphone de chaque personne à appeler le jour J : salle, photographe, DJ, traiteur.</p>
+  <h3>Imprimer et envoyer</h3>
+  <p>Une seule feuille à imprimer, en trois styles : blanc qui économise l’encre, vert olive ou parchemin. Ou bien envoyez-la à l’équipe par WhatsApp. Pour la fête, voyez aussi : <a class="gold" href="/kelim/eruim/hachana/fr/">budget et tâches</a> et <a class="gold" href="/kelim/eruim/hoshava/fr/">plan de table</a>.</p>
+  <h3>Cinq modèles prêts à l’emploi</h3>
+  <p>Choisissez un modèle (mariage, bar-mitsva, brit mila, fiançailles ou soirée en famille) : vous recevez une liste d’étapes en exemple. Modifiez les heures, supprimez ce qui est inutile et ajoutez des étapes. Elles se classent toutes seules selon l’heure.</p>
+  <h3>L’équipe de la fête</h3>
+  <p>Ajoutez les membres de l’équipe : photographe, DJ, salle, traiteur, rabbin et proches. À côté de chaque étape, notez qui en est responsable. Le jour J, chacun connaît son rôle, et personne n’a besoin de le demander aux mariés.</p>
+  <h3>Imprimer et envoyer le programme</h3>
+  <p>Imprimez dans l’un des trois styles (blanc qui économise l’encre, vert olive ou parchemin) et distribuez la feuille à l’équipe. « Copier » donne le programme sous forme de texte à envoyer par WhatsApp à toute l’équipe.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les outils de Gilad Rachamim sont créés comme un acte de bienfaisance (hessed) : sans paiement, sans publicité et sans inscription, pour que chacun puisse s’en servir. Si vous voulez aider, envoyez la page à un ami à qui elle peut être utile. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/en/">en demander un nouveau (en anglais)</a>.</p>
+  <p>Et pour après le repas : <a class="gold" href="/kelim/shir/karaoke/erev/">soirée karaoké (en hébreu)</a> – une liste de chansons et un écran pour la télé, gratuitement.</p>
+  <h3>Qui doit recevoir le programme</h3>
+  <p>Le photographe, le DJ, le responsable de la salle et la personne chargée de la houppa.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Ce que contient chaque modèle</h2>
+<p>Les heures proposées ne sont qu’un point de départ : chacune se modifie directement dans la liste.</p>
+<h3>Mariage</h3>
+<p>De 18:30 à 23:45 : accueil et photos de famille, voile de la mariée (badeken), houppa et kiddouchin, entrée des mariés et première danse, plat principal, toasts et discours, deuxième série de danses, dessert et Birkat Hamazon, puis fin et rangement.</p>
+<h3>Bar-mitsva et brit mila</h3>
+<p>Le modèle bar-mitsva commence à 19:00 avec l’accueil et comprend l’entrée du garçon, son discours, la vidéo et le diaporama, les danses et le mot des parents. Le modèle brit mila est matinal : prière de Chaharit à 07:30, brit mila à 08:30, attribution du prénom, séoudat mitsva, paroles de Torah et Birkat Hamazon.</p>
+<h3>Fiançailles et soirée en famille</h3>
+<p>Les fiançailles vont de l’arrivée des familles aux rafraîchissements, au bris de l’assiette, aux mots de félicitations et aux photos. La soirée en famille est plus courte : arrivée des invités, repas, vœux et diaporama, dessert.</p>
+<h2>Bien utiliser la feuille le jour J</h2>
+<p>Ce programme n’est pas un livret de cérémonie pour les invités : c’est le déroulé destiné à la famille et aux prestataires. La feuille affiche le titre de la fête, la date et le lieu, puis un tableau avec trois colonnes : heure, ce qui se passe et responsable. Sous le tableau figure l’équipe, avec les numéros de téléphone.</p>
+<p>Une étape sans intitulé n’apparaît pas sur la feuille. De même, une ligne de l’équipe doit avoir au moins un rôle ou un nom. Quand vous ajoutez une étape, l’outil propose automatiquement une heure située trente minutes après la dernière, que vous pouvez changer.</p>
+<p>Avant que votre propre liste ne soit remplacée par un autre modèle, une fenêtre vous demande de confirmer, pour que rien ne soit effacé par erreur. Et comme tout reste dans le navigateur de votre téléphone, vous retrouvez votre programme en revenant sur la page, sur le même appareil.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Quel est le déroulement d’un mariage ?</summary><p>En général : accueil, houppa, entrée dans la salle, danses, repas, discours et dessert. Le modèle de la page part de là, et vous l’adaptez à votre fête.</p></details>
+  <details><summary>Comment partager le programme avec le photographe et le DJ ?</summary><p>Appuyez sur « Envoyer à l’équipe » et envoyez-le par WhatsApp, ou imprimez-le.</p></details>
+  <details><summary>Y a-t-il un modèle pour une bar-mitsva et une brit mila ?</summary><p>Oui, et aussi pour les fiançailles et la soirée en famille.</p></details>
+  <details><summary>Gardez-vous le programme ?</summary><p>Non. Il est enregistré uniquement sur votre téléphone.</p></details>
+  <details><summary>Qu’écrit-on dans le programme d’un mariage ?</summary><p>Accueil, houppa, repas, danses, discours et fin de soirée, avec l’heure et le responsable de chaque étape. Le modèle de la page vous donne un point de départ.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Comment imprimer le programme de mariage ?</summary><p>Choisissez un style (blanc qui économise l’encre, vert olive ou parchemin), puis appuyez sur « Imprimer » et distribuez la feuille à l’équipe.</p></details>
+  <details><summary>Qui doit recevoir le programme de mariage ?</summary><p>Le photographe, le DJ, le responsable de la salle et la personne chargée de la houppa.</p></details>
+  <details><summary>Quels modèles de programme sont proposés ?</summary><p>Mariage, bar-mitsva, brit mila, fiançailles et soirée en famille. Vous pouvez modifier les heures, supprimer des étapes et en ajouter.</p></details>
+  <details><summary>Comment envoyer le programme sous forme de texte ?</summary><p>Appuyez sur « Copier » : le programme est copié en texte, prêt à envoyer par WhatsApp à toute l’équipe.</p></details>
+</section>
+<!--/seo-txt-->

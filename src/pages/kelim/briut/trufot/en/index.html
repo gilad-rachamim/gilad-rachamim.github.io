@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "trufot_en",
+ "title": "Medication Tracker: A List and Daily Check-Off | Gilad Rachamim's Tools",
+ "description": "Medication tracker by morning, noon, evening and night, with a daily check-off of what you took. Print it for your wallet or send it to your doctor.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.tf-times{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--body)}.tf-today h3{font-family:var(--serif);color:var(--cream);font-size:1.25rem;margin-top:1rem}.tf-slot{margin-top:.6rem}.tf-meds .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.tf-meds li{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;padding:.55rem .3rem;border-bottom:1px solid var(--line);color:var(--parchment)}.tf-meds small{display:block;color:var(--muted)}.tf-today li{border:0!important;padding:0!important}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How can I remember to take my medications?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Arrange all your medications by time of day and check each one off when you take it. The check marks reset every morning, so you see right away what hasn't been taken.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print a medication list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The \\\"Print a medication sheet\\\" button prepares a sheet for your wallet or fridge.\"}}, {\"@type\": \"Question\", \"name\": \"Can I record allergies?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. There is a place for allergies, and they also appear on the printed sheet.\"}}, {\"@type\": \"Question\", \"name\": \"Do you keep my list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Do the check marks reset every day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every morning the check marks reset on their own, and the list itself stays.\"}}, {\"@type\": \"Question\", \"name\": \"What should I write in a medication list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The medication name, the dose, and when you take it: morning, noon, evening or night. You can add a note, such as \\\"with food.\\\"\"}}, {\"@type\": \"Question\", \"name\": \"Can I send the list to a family member?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Send it on WhatsApp or print it. The list is saved only on your phone.\"}}]}</script>",
+ "foot": "<script src=\"/assets/trufot-en.js\" defer></script>",
+ "og_title": "My Medications – did I already take it today?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "בריאות",
+   "/kelim/briut/"
+  ],
+  [
+   "My Medications",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Medication tracker and daily check-off</h1>
+  <p class="sub">All your medications in one place, by time of day. Check off what you've already taken today, and the check marks reset on their own in the morning.</p>
+</header>
+<div class="tool no-print">
+  <div class="res tf-today" id="tf-today"></div>
+  <form class="k-form" id="tf-form" novalidate style="margin-top:1.2rem">
+    <h3 style="font-family:var(--serif);color:var(--cream)">Add a medication</h3>
+    <div class="field"><label for="tf-name">Medication name</label><input id="tf-name" type="text" maxlength="40" required placeholder="Omeprazole"></div>
+    <div class="field"><label for="tf-dose">Dose <span class="opt">(optional)</span></label><input id="tf-dose" type="text" maxlength="30" placeholder="20 mg, one pill"></div>
+    <div class="field"><span class="label">When?</span><div class="tf-times" id="tf-times"></div></div>
+    <div class="field"><label for="tf-note">Note <span class="opt">(optional)</span></label><input id="tf-note" type="text" maxlength="60" placeholder="Before food / with water"></div>
+    <button class="btn btn-gold btn-block" type="submit">Add to the list</button>
+    <p class="note" id="tf-msg" aria-live="polite"></p>
+  </form>
+  <h3 style="font-family:var(--serif);color:var(--cream);margin-top:1.4rem">The list</h3>
+  <ul class="tf-meds" id="tf-meds" style="list-style:none"></ul>
+  <div class="field" style="margin-top:1rem"><label for="tf-allerg">Allergies</label><input id="tf-allerg" type="text" maxlength="100" placeholder="None / penicillin"></div>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="tf-print">Print a medication sheet</button>
+    <a class="btn btn-line btn-sm" href="#" id="tf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the list</a>
+  </div>
+</div>
+<div id="tf-card" class="mp-card"></div>
+<div class="tool no-print">
+  <p class="disclaimer">This tool helps you remember and does not give medical advice. Change a dose or medication only with your doctor or pharmacist. Everything is saved only on this phone.</p>
+  <p class="k-next no-print">⏰ Want your phone to remind you on time, even with the page closed? <a class="gold" href="/kelim/briut/tizkorot/en/">Medication reminder</a> – brings this list into your calendar.</p>
+  <p class="k-next no-print">🩺 Have a doctor's appointment? <a class="gold" href="/kelim/briut/rofe/en/">Visit prep sheet</a>, with this list in hand.</p>
+  <p class="k-next no-print">🗂 Several doctors and documents? <a class="gold" href="/kelim/briut/tik-refui/">Personal medical file (Hebrew)</a> · <a class="gold" href="/kelim/briut/sikum-meida-refui/">How to get your medical summary (Hebrew)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A medication list on your phone with a daily check-off of what was already taken. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A tidy medication list with a daily check-off</h2>
+  <p>"Did I already take the morning pill?" All your medications are here in one list, by morning, noon, evening and night. Check off what you've already taken today, and the check marks reset on their own in the morning.</p>
+  <h3>For each medication: dose, time and note</h3>
+  <p>Write the medication name, the dose and when you take it, and add a note such as "after food." You can also record allergies, so they're in plain view for whoever needs them.</p>
+  <h3>A sheet for your wallet, your doctor and your family</h3>
+  <p>Print a medication sheet for your wallet or fridge, and send the list to your doctor, pharmacist or a family member who helps. When you see a new doctor or go to the emergency room, the list is ready.</p>
+  <p>This tool helps you remember and does not give medical advice. Change a dose or medication only with your doctor or pharmacist. Everything is saved only on your phone. More: <a class="gold" href="/kelim/briut/tizkorot/en/">a medication reminder</a> that rings on time, <a class="gold" href="/kelim/briut/rofe/en/">doctor visit prep</a> and<a class="gold" href="/kelim/briut/madadim/en/">a health readings log</a>.</p>
+  <h3>Who it helps</h3>
+  <p>People who take several medications a day, elderly parents, and anyone caring for a family member. In a home where someone gives medications to a relative, the phone with the list shows what has already been given today and what hasn't.</p>
+  <h3>Before a doctor's visit</h3>
+  <p>A new doctor first asks which medications you take. With the list printed or on your phone, you can answer right away, including dose and allergies. It's worth updating the list whenever your doctor changes something.</p>
+  <h3>Your list stays with you</h3>
+  <p>The list is saved only on your phone, with no sign-up, and no one sees which medications you take. The tool helps you remember and does not give medical advice: change a dose or medication only as your doctor says.</p>
+  <h3>Why it's free</h3>
+  <p>Gilad Rachamim's tools are built as an act of kindness: no payment, no ads and no sign-up, so anyone can use them. If you want to help, send the page to a friend it could help. Missing a tool? You can <a class="gold" href="/kelim/bakasha/en/">request a new tool</a>.</p>
+  <h3>Why a printed medication list matters</h3>
+  <p>In the emergency room, with a new doctor or in the hospital, the first question is "Which medications are you taking?" A printed list in your wallet answers it right away, even when it's hard to remember or speak. It also helps family members caring for an elderly parent, and prevents duplicates. Update the list after every change from your doctor. For a reminder that rings on time, there's a <a class="gold" href="/kelim/briut/tizkorot/en/">medication reminder</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>How to use the medication tracker</h2>
+<h3>Adding a medication</h3>
+<p>Type the medication name, which is the only required field. Then add the dose if you like, and tick the times of day when you take it: Morning, Noon, Evening or Bedtime. You can tick more than one. The optional note is a good place for instructions you were given, such as taking it before food or with water. Tap "Add to the list" and the medication appears under each time of day you chose.</p>
+<h3>Checking off and removing</h3>
+<p>At the top of the page, today's list is grouped by time of day, with a count of how many doses you have checked off out of the total. A medication with no time ticked is listed as "As needed". To remove a medication, tap the x next to it in the list and confirm. The allergies field below the list is saved as you type.</p>
+<h3>Printing and sharing</h3>
+<p>The print button makes a simple sheet with the date it was updated, a table of each medication with its dose and timing, and your allergies. The send button opens WhatsApp with the same list written out as text, so you choose who receives it. Because the list lives in this phone's browser, it won't appear on another device, and clearing the browser's data deletes it. A printed copy is a useful backup.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How can I remember to take my medications?</summary><p>Arrange all your medications by time of day and check each one off when you take it. The check marks reset every morning, so you see right away what hasn't been taken.</p></details>
+  <details><summary>Can I print a medication list?</summary><p>Yes. The "Print a medication sheet" button prepares a sheet for your wallet or fridge.</p></details>
+  <details><summary>Can I record allergies?</summary><p>Yes. There is a place for allergies, and they also appear on the printed sheet.</p></details>
+  <details><summary>Do you keep my list?</summary><p>No. It is saved only on your phone.</p></details>
+  <details><summary>Do the check marks reset every day?</summary><p>Yes. Every morning the check marks reset on their own, and the list itself stays.</p></details>
+  <details><summary>What should I write in a medication list?</summary><p>The medication name, the dose, and when you take it: morning, noon, evening or night. You can add a note, such as "with food."</p></details>
+  <details><summary>Can I send the list to a family member?</summary><p>Yes. Send it on WhatsApp or print it. The list is saved only on your phone.</p></details>
+</section>
+<!--/seo-txt-->
