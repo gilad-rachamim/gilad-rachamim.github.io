@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machol_tifzoret_fr",
+ "title": "Générateur de mots mêlés gratuit : grilles à imprimer",
+ "description": "Générateur de mots mêlés gratuit : écrivez vos mots ou choisissez un thème, et obtenez une grille à imprimer avec sa solution. Quatre niveaux, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment préparer des mots mêlés à imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez des mots (un par ligne ou séparés par des virgules) ou choisissez un thème prêt à l'emploi, choisissez un niveau et cliquez sur « Créer la grille ». Cliquez ensuite sur « Imprimer » ou « Fichier PDF ». Vous obtenez une feuille A4 avec la grille et la liste des mots, et une page de solution séparée.\"}}, {\"@type\": \"Question\", \"name\": \"Quel niveau convient au CP–CE1 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le niveau « Facile » : des mots seulement à l'horizontale et vers le bas, sans mots à l'envers et sans lettres communes, sur une petite grille de 8 à 10 lignes. Prévoyez de préférence 6 à 10 mots courts. À partir du CE2, vous pouvez passer au niveau « Moyen », avec les diagonales.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on préparer des mots mêlés en anglais ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez les mots en anglais, et la grille se construit en lettres majuscules, de gauche à droite. Dans le thème « Anglais », des listes toutes prêtes sont proposées pour les enfants : couleurs, famille, école et animaux.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de mots mettre dans une grille de mots mêlés ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour les jeunes enfants, 6 à 10 mots ; pour les classes plus avancées, 12 à 20 ; pour les adultes, jusqu'à 30. Plus il y a de mots, plus la grille est grande. Si un mot n'a pas trouvé sa place, un message l'indique : vous pouvez alors choisir une grille plus grande ou un niveau avec plus de directions.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une page de solution ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. À l'impression et dans le PDF, une page de solution marque chaque mot d'une couleur différente. À l'écran, le bouton « Révéler les mots » les affiche tous.\"}}, {\"@type\": \"Question\", \"name\": \"Comment résoudre des mots mêlés sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Faites glisser le doigt de la première lettre du mot jusqu'à la dernière, ou touchez la première lettre, puis la dernière. Un mot trouvé se colore et est rayé de la liste, et le chronomètre indique le temps écoulé.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-fr.js\" defer></script><script src=\"/assets/machol-core-fr.js\" defer></script><script src=\"/assets/machol-tifzoret-fr.js\" defer></script>",
+ "og_title": "Générateur de mots mêlés : une grille à imprimer, gratuite",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Générateur de mots mêlés",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Générateur de mots mêlés : une grille à imprimer avec vos propres mots</h1>
+  <p class="sub">Écrivez des mots, choisissez un thème, ou les deux : vous obtenez une grille prête, avec sa page de solution. Quatre niveaux, en français et en anglais. À résoudre sur téléphone, à imprimer ou à envoyer à la classe. Gratuit, sans inscription.</p>
+</header>
+<div class="tool" id="tz-app">
+  <div class="mc-from mc-sonly" id="tz-from" hidden>
+    <span>🔎 Vous avez reçu une grille</span><b id="tz-from-t">Mots mêlés</b>
+    <p class="note">Faites glisser le doigt de la première lettre du mot jusqu'à la dernière, ou touchez la première lettre, puis la dernière.</p>
+    <button class="btn btn-line btn-sm" type="button" id="tz-own">🔎 Créer ma propre grille</button>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> Les mots</h2>
+    <div class="mc-box-ui"><div id="tz-words"></div></div>
+    <h2 class="mc-step"><b>2</b> Niveau et grille</h2>
+    <div class="mc-box-ui">
+      <div class="mc-opts">
+        <div class="field"><label for="tz-lvl">Niveau</label><select id="tz-lvl"><option value="1">Facile – horizontalement et vers le bas (CP–CE1)</option><option value="2">Moyen – avec les diagonales</option><option value="3">Difficile – avec les mots à l'envers</option><option value="4">Expert – les 8 directions</option></select></div>
+        <div class="field"><label for="tz-size">Taille de la grille</label><select id="tz-size"><option value="0">Automatique – selon les mots</option><option value="10">10×10</option><option value="12">12×12</option><option value="15">15×15</option><option value="18">18×18</option></select></div>
+        <div class="field"><label for="tz-listm">Liste des mots sur la feuille</label><select id="tz-listm"><option value="w">Les mots eux-mêmes</option><option value="c">Définitions – à trouver grâce à un indice</option></select></div>
+        <div class="field"><label for="tz-title">Titre <span class="opt">(facultatif)</span></label><input id="tz-title" type="text" maxlength="50" placeholder="Mots mêlés : les animaux"></div>
+      </div>
+      <div class="mc-checks"><label><input type="checkbox" id="tz-ans"> Page de solution à l'impression</label></div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="tz-make">🔎 Créer la grille</button>
+  </div>
+
+  <div id="tz-play" hidden>
+    <h2 class="mc-step mc-build"><b>3</b> La grille est prête</h2>
+    <p class="mc-sum" id="tz-sum"></p>
+    <div class="mc-warn" id="tz-miss" hidden></div>
+    <div class="tz-bar"><span>Faites glisser de la première à la dernière lettre</span><span id="tz-time" aria-live="off"></span></div>
+    <div class="tz-grid" id="tz-grid" role="group" aria-label="Grille de mots mêlés"></div>
+    <p class="mc-msg" id="tz-msg" aria-live="polite"></p>
+    <div class="tz-list" id="tz-list"></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="tz-new">🔀 Nouvelle grille</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-reveal">Révéler les mots</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-restart">Recommencer</button>
+    </div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="tz-print">🖨️ Imprimer</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-pdf">📄 Fichier PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-send"><svg class="ic"><use href="#wa"/></svg> Envoyer pour résoudre sur téléphone</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-copy">🔗 Copier le lien</button>
+    </div>
+    <div class="mc-build">
+      <h2 class="mc-step"><b>4</b> Aperçu de la feuille</h2>
+      <div class="mc-prev" id="tz-prev"></div>
+    </div>
+  </div>
+
+  <p class="k-next mc-build">🧩 Autres générateurs : <a class="gold" href="/kelim/chashiva/tashbetz/">Générateur de mots croisés (en hébreu)</a> · <a class="gold" href="/kelim/chashiva/bingo/fr/">Générateur de bingo</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/fr/">Coloriage par numéros</a></p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Générateur de mots mêlés gratuit : écrivez des mots ou choisissez un thème, et obtenez une grille à imprimer avec sa solution, ou à résoudre sur téléphone :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Mots mêlés à imprimer en quelques secondes</h2>
+  <p>Les mots mêlés sont une grille de lettres dans laquelle se cachent des mots – à l'horizontale, à la verticale, en diagonale et parfois à l'envers – qu'il faut retrouver et entourer. C'est une activité calme et agréable pour les enfants comme pour les adultes, qui entraîne la lecture, l'orthographe, le balayage du regard et la concentration. Avec ce générateur de mots mêlés, vous préparez votre propre grille : à partir des mots de la leçon, du thème d'une fête, du vocabulaire d'anglais ou des prénoms des élèves de la classe. La grille se construit toute seule, les lettres autour des mots sont tirées au hasard, et vous obtenez une feuille prête à imprimer, avec une page de solution où chaque mot est marqué d'une couleur.</p>
+  <h3>Quatre niveaux : de la grille pour enfants à la grille difficile</h3>
+  <p><b>Facile</b> – les mots vont seulement à l'horizontale (de gauche à droite) et vers le bas, sans partager de lettres. Convient au CP–CE1 et à ceux qui viennent de commencer à lire. <b>Moyen</b> – ajoute les mots en diagonale. <b>Difficile</b> – ajoute les mots à l'envers, et les lettres de remplissage sont prises dans les mots eux-mêmes, ce qui rend les mots plus difficiles à repérer. <b>Expert</b> – les huit directions, et des mots qui partagent des lettres. La taille de la grille est calculée selon le nombre et la longueur des mots, mais vous pouvez aussi choisir une taille fixe.</p>
+  <h3>Mots mêlés par thème</h3>
+  <p>Cliquez sur un thème prêt à l'emploi – Hanoucca, Pourim, Pessah, Roch Hachana et Yom Kippour, Souccot, Tou Bichvat, Chavouot, Chabbat, animaux, fruits et légumes, corps humain, espace, sciences, Terre d'Israël, personnages de la Bible, métiers, sport, transports, hiver, été, école et musique – et vous obtenez une liste de mots toute prête. Vous pouvez effacer et ajouter des mots, ou choisir « Les deux » : écrire quelques mots de votre choix et laisser le générateur compléter.</p>
+  <h3>Mots mêlés en anglais</h3>
+  <p>Les mots anglais s'écrivent en lettres majuscules, et la grille se construit de gauche à droite. C'est un excellent entraînement à l'orthographe anglaise : l'enfant doit reconnaître la bonne suite de lettres. En mode « Définitions », la liste sous la grille affiche la traduction française, et l'enfant doit savoir quel mot anglais chercher – un double exercice de vocabulaire.</p>
+  <h3>Trouver d'après la définition</h3>
+  <p>Pour les plus grands : à la place de la liste de mots, des définitions apparaissent sous la grille (par exemple « le roi des animaux (4) »), et il faut d'abord deviner le mot, puis le repérer dans la grille. Les définitions viennent des thèmes prêts à l'emploi ; pour vos propres mots, vous pouvez ajouter une définition après un tiret.</p>
+  <h3>Résoudre sur téléphone et envoyer à la classe</h3>
+  <p>Les mots mêlés se jouent aussi à l'écran : on fait glisser le doigt sur le mot, et il se colore. Il y a un chronomètre, un compteur des mots trouvés et un message à la fin. « Envoyer pour résoudre sur téléphone » crée un lien qui ouvre exactement la même grille : toute la classe cherche donc les mêmes mots. Avec les mêmes mots, vous pouvez aussi préparer  <a class="gold" href="/kelim/chashiva/tashbetz/">des mots croisés personnalisés (en hébreu)</a>  et <a class="gold" href="/kelim/chashiva/bingo/fr/">des cartes de bingo</a>, et pour Hanoucca, vous trouverez des  <a class="gold" href="/kodesh/chanuka/tashbetz/">mots croisés et mots mêlés tout prêts (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+  <h2>Bien préparer ses mots mêlés à imprimer</h2>
+  <h3>Choisir les mots et la taille de la grille</h3>
+  <p>Chaque mot doit compter au moins deux lettres ; les espaces, les tirets et les apostrophes ne sont pas placés dans la grille, et un mot écrit deux fois n'est placé qu'une seule fois. La taille se règle automatiquement, de 8×8 à 20×20 cases, selon le nombre et la longueur des mots, mais vous pouvez aussi imposer 10×10, 12×12, 15×15 ou 18×18. Si la grille est trop petite pour tous les mots, la liste de ceux qui n'ont pas pu entrer s'affiche sous la grille : choisissez alors une grille plus grande ou un niveau avec plus de directions.</p>
+  <h3>La feuille imprimée</h3>
+  <p>La feuille A4 comporte le titre, le nombre de mots, le niveau, les directions utilisées, la grille, la liste des mots (ou des définitions) et une ligne pour le nom et la date. Si vous cochez « Page de solution à l'impression », une seconde page montre la grille corrigée, avec chaque mot marqué d'une couleur. Le bouton « Fichier PDF » enregistre la même feuille, et « Aperçu de la feuille » montre à l'écran ce qui sera imprimé.</p>
+  <h3>Jouer à l'écran et partager la grille</h3>
+  <p>À l'écran, la grille est interactive : chaque mot trouvé se colore, un chronomètre mesure le temps et un message de félicitations apparaît quand tous les mots sont trouvés. Si vous entourez une suite de lettres qui n'est pas dans la liste, la grille répond « Ce n'est pas l'un des mots. Essayez encore. ». « Nouvelle grille » place les mêmes mots autrement, et « Recommencer » efface ce qui a déjà été trouvé. Pour envoyer la grille, « Envoyer pour résoudre sur téléphone » ouvre WhatsApp avec le lien ; vous pouvez aussi « Copier le lien ».</p>
+  <p>Vous cherchez d'autres jeux du même genre ? Essayez le <a href="/kelim/chashiva/tashbetz/">générateur de mots croisés (en hébreu)</a> ou le <a href="/kelim/chashiva/bingo/fr/">générateur de bingo</a>, qui utilisent les mêmes listes de mots.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment préparer des mots mêlés à imprimer ?</summary><p>Écrivez des mots (un par ligne ou séparés par des virgules) ou choisissez un thème prêt à l'emploi, choisissez un niveau et cliquez sur « Créer la grille ». Cliquez ensuite sur « Imprimer » ou « Fichier PDF ». Vous obtenez une feuille A4 avec la grille et la liste des mots, et une page de solution séparée.</p></details>
+  <details><summary>Quel niveau convient au CP–CE1 ?</summary><p>Le niveau « Facile » : des mots seulement à l'horizontale et vers le bas, sans mots à l'envers et sans lettres communes, sur une petite grille de 8 à 10 lignes. Prévoyez de préférence 6 à 10 mots courts. À partir du CE2, vous pouvez passer au niveau « Moyen », avec les diagonales.</p></details>
+  <details><summary>Peut-on préparer des mots mêlés en anglais ?</summary><p>Oui. Écrivez les mots en anglais, et la grille se construit en lettres majuscules, de gauche à droite. Dans le thème « Anglais », des listes toutes prêtes sont proposées pour les enfants : couleurs, famille, école et animaux.</p></details>
+  <details><summary>Combien de mots mettre dans une grille de mots mêlés ?</summary><p>Pour les jeunes enfants, 6 à 10 mots ; pour les classes plus avancées, 12 à 20 ; pour les adultes, jusqu'à 30. Plus il y a de mots, plus la grille est grande. Si un mot n'a pas trouvé sa place, un message l'indique : vous pouvez alors choisir une grille plus grande ou un niveau avec plus de directions.</p></details>
+  <details><summary>Y a-t-il une page de solution ?</summary><p>Oui. À l'impression et dans le PDF, une page de solution marque chaque mot d'une couleur différente. À l'écran, le bouton « Révéler les mots » les affiche tous.</p></details>
+  <details><summary>Comment résoudre des mots mêlés sur téléphone ?</summary><p>Faites glisser le doigt de la première lettre du mot jusqu'à la dernière, ou touchez la première lettre, puis la dernière. Un mot trouvé se colore et est rayé de la liste, et le chronomètre indique le temps écoulé.</p></details>
+</section>
+<!--/seo-txt-->

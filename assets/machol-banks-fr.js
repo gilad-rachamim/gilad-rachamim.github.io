@@ -108,7 +108,7 @@ window.MC_BANKS = [
   { id: 'chalal', name: 'L’espace', em: '🚀', keys: ['espace', 'cosmos', 'étoiles', 'système solaire', 'planètes', 'astronomie', 'univers'], items: [
     'Soleil|l’étoile au centre du système solaire|☀️', 'Lune|elle éclaire la nuit et tourne autour de la Terre|🌙', 'étoile|point lumineux dans le ciel nocturne|⭐', 'Mars|la planète rouge|🔴',
     'Jupiter|la plus grande des planètes|', 'Saturne|planète entourée d’anneaux|🪐', 'Vénus|la planète la plus chaude|', 'Uranus|planète verdâtre qui tourne sur le côté|',
-    'Neptune|la planète la plus éloignée du Soleil|', 'astronaute|il part dans l’espace en combinaison spéciale|👩‍🚀', 'fusée|elle lance les vaisseaux dans l’espace|🚀', 'vaisseau spatial|engin qui voyage dans l’espace|',
+    'Neptune|la planète la plus éloignée du Soleil|', 'astronaute|il part dans l’espace en combinaison spéciale|👩‍🚀', 'fusée|elle lance les vaisseaux dans l’espace|🚀', 'vaisseau|engin qui voyage dans l’espace|',
     'satellite|il tourne autour de la Terre et transmet des signaux|🛰️', 'galaxie|des milliards d’étoiles réunies|🌌', 'météore|pierre qui brûle dans l’air et ressemble à une étoile filante|☄️', 'comète|corps de glace à longue queue|☄️',
     'télescope|on regarde les étoiles à travers lui|🔭', 'orbite|le chemin d’une planète autour du Soleil|', 'gravité|la force qui nous attire vers le sol|', 'atmosphère|la couche d’air autour de la Terre|',
     'éclipse|___ de Soleil – la Lune cache le Soleil|🌒', 'cratère|trou rond à la surface de la Lune|', 'astéroïde|gros rocher qui tourne dans l’espace|', 'Ramon|Ilan ___ – le premier astronaute israélien|',
@@ -191,7 +191,7 @@ window.MC_BANKS = [
     'classe|on y apprend ensemble|🏫', 'récréation|le temps de jouer entre les cours|', 'sonnerie|elle annonce la fin de la récréation|🔔', 'contrôle|il vérifie ce que nous avons appris|📝',
     'note|on la reçoit après le contrôle|', 'cours|___ de maths, ___ d’anglais|', 'directrice|la responsable de toute l’école|', 'cour|on y joue pendant la récréation|',
     'bibliothèque|on y emprunte des livres|📚', 'bulletin|on le reçoit à la fin du semestre|📜', 'ciseaux|ils servent à couper le papier|✂️', 'colle|elle fait tenir le papier au papier|',
-    'crayons de couleur|on colorie les dessins avec|🖍️', 'maths|on y apprend l’addition et la multiplication|➕', 'élève|il étudie à l’école|🧑‍🎓', 'ordinateur|on y écrit et on y cherche des informations|💻',
+    'feutres|on colorie les dessins avec|🖍️', 'maths|on y apprend l’addition et la multiplication|➕', 'élève|il étudie à l’école|🧑‍🎓', 'ordinateur|on y écrit et on y cherche des informations|💻',
     'compas|on y trace un cercle|'
   ] },
   { id: 'muzika', name: 'Musique et instruments', em: '🎵', keys: ['musique', 'instruments de musique', 'jouer de la musique', 'chansons', 'musiques'], items: [
