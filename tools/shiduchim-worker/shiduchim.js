@@ -13,7 +13,7 @@ const SHABBAT = ['shomer', 'masorti', 'lo'];
 const JOIN_PER_DAY = 10, HAK_PER_DAY = 5, EV_PER_DAY = 60;
 // אירועי מדידה: סוג בלבד + מקור + יום. בלי שם, מייל או טקסט חופשי. ip רק כ-hash להגבלת ספאם ולא יוצא החוצה.
 const EVENTS = ['card_built', 'card_download', 'share_click', 'join_click', 'meet_first', 'meet_continue', 'engaged', 'gift_click',
-  'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back', 'upload_open', 'upload_fail', 'upload_done'];
+  'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back', 'upload_open', 'upload_fail', 'upload_done', 'upload_exists', 'code_ok'];
 // פאנל "מינוף" בלוח: 7 הימים האחרונים מול 7 שלפניהם
 const MINUF = ['join', 'share_click', 'invite_join', 'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back'];
 
@@ -124,7 +124,34 @@ async function claim(req, env, d) {
   const w = await env.DB.prepare('SELECT email, code, token FROM waitlist WHERE id = ?').bind(q.who).first();
   if (!w) return json(req, { error: 'gone' }, 404);
   const t = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist').first();
-  return json(req, { ok: true, email: w.email, code: w.code, token: w.token, kind: q.kind, n: q.n, total: t.n });
+  const out = { ok: true, email: w.email, code: w.code, token: w.token, kind: q.kind, n: q.n, total: t.n };
+  if (q.kind === 'login') out.otp = await newOtp(env, q.who);
+  return json(req, out);
+}
+
+// קוד בן 6 ספרות במייל הכניסה: מקלידים אותו בדף שבו מולא הכרטיס (שנשמר רק בדפדפן ההוא), בלי לעבור דפדפן.
+// תקף 30 דקות, 5 ניסיונות, פעם אחת. נשמר רק hash; קוד חדש מחליף את הקודם.
+const OTP_MINUTES = 30, OTP_TRIES = 5, OTP_IP_PER_DAY = 30;
+async function otpHash(env, who, otp) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode((env.SALT || 'dev') + '|otp|' + who + '|' + otp));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function newOtp(env, who) {
+  const otp = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+  const exp = new Date(Date.now() + OTP_MINUTES * 60000).toISOString();
+  await env.DB.prepare('INSERT OR REPLACE INTO logincodes (who, hash, exp, tries) VALUES (?,?,?,0)').bind(who, await otpHash(env, who, otp), exp).run();
+  return otp;
+}
+// אותה תשובה לכל כישלון, כדי שאי אפשר לגלות מי רשום
+async function loginCode(req, env, d) {
+  const email = clip(d.email, 120).toLowerCase(), otp = clip(d.otp, 12).replace(/\D/g, '');
+  if (!(await take(env, 0, 'otp-' + await ipHash(req, env), day(), OTP_IP_PER_DAY))) return json(req, { error: 'limit' }, 429);
+  const w = otp.length === 6 && await env.DB.prepare('SELECT id, token FROM waitlist WHERE email = ?').bind(email).first();
+  const c = w && await env.DB.prepare('UPDATE logincodes SET tries = tries + 1 WHERE who = ? AND tries < ? AND exp > ? RETURNING hash')
+    .bind(w.id, OTP_TRIES, new Date().toISOString()).first();
+  if (!c || c.hash !== await otpHash(env, w.id, otp)) return json(req, { error: 'code' }, 400);
+  await env.DB.prepare('DELETE FROM logincodes WHERE who = ?').bind(w.id).run();
+  return json(req, { ok: true, token: w.token });
 }
 
 // שליחת מייל הפתיחה נכשלה: ה-nonce חוזר לתור, ו-openMail ידקור אותו שוב. רק kind='open'
@@ -797,6 +824,7 @@ export default {
       const d = await body(req, path === '/card/photo' ? 420000 : 4000);
       if (path.startsWith('/review/')) return await review(req, env, path, d);
       if (path === '/login') return await login(req, env, d, ctx);
+      if (path === '/login/code') return await loginCode(req, env, d);
       if (BROWSE.includes(path)) {
         const me = await byToken(env, d.t);
         if (!me) return json(req, { error: 'token' }, 404);

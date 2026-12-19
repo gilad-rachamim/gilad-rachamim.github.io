@@ -23,6 +23,39 @@
   ERR.contact = 'כתבו לאן לפנות אליכם (טלפון, מייל, הורה או שדכן).';
   function errText(j) { return ERR[j.error] || 'לא הצלחנו לשמור כרגע. נסו שוב בעוד כמה דקות.'; }
 
+  // ---------- קוד מהמייל: נשארים בדף ובדפדפן שבו הכרטיס שמור ----------
+  function codeBox(after, email, done) {
+    var box = $('ma-code');
+    if (box) box.parentNode.removeChild(box);
+    set('sh-wait', JSON.stringify({ e: email, t: Date.now() }));
+    box = document.createElement('div'); box.id = 'ma-code'; box.style.margin = '.8rem 0';
+    var p = document.createElement('p'), i = document.createElement('input'), b = document.createElement('button'), m = document.createElement('p');
+    p.textContent = 'שלחנו קוד בן 6 ספרות למייל (בדקו גם בספאם). הקלידו אותו כאן, בלי לסגור את הדף:';
+    i.type = 'text'; i.inputMode = 'numeric'; i.autocomplete = 'one-time-code'; i.maxLength = 8; i.dir = 'ltr';
+    i.setAttribute('aria-label', 'קוד מהמייל'); i.placeholder = '______';
+    i.style.cssText = 'font-size:1.6rem;letter-spacing:.3em;text-align:center;width:10ch;max-width:100%';
+    b.type = 'button'; b.className = 'sh-big'; b.textContent = 'אישור הקוד'; b.style.margin = '.5rem';
+    m.setAttribute('role', 'status');
+    function send() {
+      var otp = i.value.replace(/\D/g, '');
+      if (otp.length !== 6) { i.focus(); return; }
+      b.disabled = true; say(m, 'בודק…');
+      api('/login/code', { email: email, otp: otp }).then(function (j) {
+        b.disabled = false;
+        if (!j.ok) { say(m, j.error === 'code' ? 'הקוד לא נכון או שפג תוקפו. אפשר לבקש קוד חדש.' : j.error === 'limit' ? 'יותר מדי ניסיונות היום. נסו שוב מחר.' : OFFLINE, true); return; }
+        set('sh-me', j.token); set('sh-wait', ''); set('sh-back', ''); if (window.shEv) window.shEv('code_ok', true);
+        box.parentNode.removeChild(box); done();
+      }).catch(function () { b.disabled = false; say(m, OFFLINE, true); });
+    }
+    b.addEventListener('click', send);
+    // Enter בשדה הקוד לא שולח את הטופס שמסביב
+    i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } });
+    i.addEventListener('input', function () { if (i.value.replace(/\D/g, '').length === 6) send(); });
+    [p, i, b, m].forEach(function (x) { box.appendChild(x); });
+    after.parentNode.insertBefore(box, after.nextSibling);
+  }
+  function waiting() { try { var w = JSON.parse(get('sh-wait') || 'null'); return w && Date.now() - w.t < 1800000 ? w.e : ''; } catch (e) { return ''; } }
+
   // ---------- קישור כניסה למייל (בשני הדפים) ----------
   var lf = $('ma-login');
   if (lf) lf.addEventListener('submit', function (e) {
@@ -31,12 +64,13 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say(msg, 'כתובת המייל לא נראית תקינה.', true); return; }
     say(msg, 'שולח…');
     api('/login', { email: email }).then(function (j) {
-      if (j.ok) say(msg, 'אם המייל הזה רשום אצלנו, קישור כניסה בדרך אליו. בדקו גם בספאם. פתחו אותו באותו טלפון.');
+      if (j.ok) { say(msg, 'אם המייל הזה רשום אצלנו, קישור כניסה בדרך אליו. בדקו גם בספאם. פתחו אותו באותו טלפון.'); codeBox(msg, email, loggedIn); }
       else say(msg, j.error === 'limit' ? 'יותר מדי בקשות היום. נסו שוב מחר.' : OFFLINE, true);
     }).catch(function () { say(msg, OFFLINE, true); });
   });
 
   function noToken() { set('sh-me', ''); }
+  var loggedIn = function () { location.reload(); };
 
   // ---------- דף הכרטיס: העלאה ----------
   var openBtn = $('ma-open');
@@ -82,11 +116,13 @@
       return window.shJoin({ email: email, gender: k.gender, age: parseInt(k.age, 10), area: k.area, status: k.taken ? 'taken' : 'free', shabbat: '', agree: true, ref: get('sh-ref'), src: get('sh-src') }).then(function (j) {
         if (j.error) { fail(window.shJoinErr[j.error] || OFFLINE); return false; }
         if (j.exists) {
-          // 10.12.2026: נרשם קיים בדפדפן חדש – קישור הכניסה נשלח לבד, בלי עוד לחיצה
-          set('sh-back', 'kartis'); lf.elements.email.value = email;
-          var manual = 'המייל הזה כבר רשום. לחצו למטה "לשלוח לי קישור כניסה", ופתחו אותו בטלפון הזה.';
+          // נרשם קיים בדפדפן הזה בלי קוד אישי: שולחים קוד למייל, והכרטיס נשאר כאן
+          if (window.shEv) window.shEv('upload_exists', true);
+          lf.elements.email.value = email;
           return api('/login', { email: email }).then(function (l) {
-            fail(l.ok ? 'כבר נרשמתם 💛 שלחנו עכשיו קישור כניסה למייל. פתחו אותו בטלפון הזה, ואז העלו שוב.' : manual);
+            if (!l.ok) { fail(l.error === 'limit' ? 'יותר מדי ניסיונות היום. נסו שוב מחר.' : OFFLINE); return false; }
+            form.querySelector('[type="submit"]').disabled = false;
+            say(msg, 'כבר נרשמתם 💛 כדי להעלות, הקלידו את הקוד ששלחנו למייל.'); codeBox(msg, email, loggedIn);
             return false;
           });
         }
@@ -140,6 +176,13 @@
       });
     }
 
+    // אחרי הקוד: ממשיכים להעלות לבד (אם חסרה הסכמה אחרי טעינה מחדש, הדפדפן יבקש לסמן)
+    loggedIn = function () {
+      newBox.hidden = true; joinBox.hidden = true;
+      if (form.hidden) { location.reload(); return; }
+      say(msg, 'מצוין ✓ עכשיו לחצו להעלות את הכרטיס.');
+      if (form.requestSubmit) form.requestSubmit();
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = form.elements, m = mode(), btn = form.querySelector('[type="submit"]');
@@ -179,6 +222,8 @@
 
     // חזרה אחרי הרשמה או כניסה
     if (location.hash === '#maagar' && get('sh-me') && built()) open();
+    // הדף נטען מחדש בזמן שחיכו לקוד (קורה בדפדפן של וואטסאפ): מחזירים את שדה הקוד
+    if (!get('sh-me') && built() && waiting()) { open(); form.elements.email.value = waiting(); codeBox(msg, waiting(), loggedIn); }
   })();
 
   // ---------- הדף האישי: מצב הכרטיס ----------
