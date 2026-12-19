@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "iphone_nikud_en",
+ "title": "Hebrew Keyboard iPhone: On-Screen Nikud, Copy to WhatsApp",
+ "description": "Hebrew keyboard iPhone helper for nikud, no install: type a word, tap a letter and a vowel mark, then copy to WhatsApp. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><style>#nk-text{width:100%;font-size:1.6rem;line-height:2;min-height:4.2em;font-family:'Frank Ruhl Libre','David',serif}#nk-view{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;min-height:3.4rem;padding:.6rem;border:1px solid var(--line);border-radius:14px;margin:.6rem 0;direction:rtl}.nk-l{font-size:1.9rem;line-height:1.9;min-width:2.6rem;padding:0 .3rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--cream);font-family:'Frank Ruhl Libre','David',serif;cursor:pointer}.nk-l[aria-pressed=true]{border-color:var(--gold);background:var(--cta,var(--gold));color:#1a1408}.nk-s{font-size:1.6rem;min-width:.7rem;color:var(--muted)}.nk-br{flex-basis:100%;height:0}#nk-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.6rem 0}#nk-keys button{border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--cream);padding:.3rem .1rem .45rem;cursor:pointer;min-height:64px}#nk-keys button:active{background:var(--cta,var(--gold));color:#1a1408}#nk-keys .nk-g{display:block;font-size:1.7rem;line-height:1.7;font-family:'Frank Ruhl Libre','David',serif}#nk-keys small{display:block;font-size:.78rem;color:var(--muted)}#nk-keys .nk-w{grid-column:span 2;font-size:.95rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you add nikud on an iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"With the keyboard on this page: type a word, tap a letter and then the vowel mark, and copy. On the iPhone's own keyboard the nikud is hidden, and its location differs between versions.\"}}, {\"@type\": \"Question\", \"name\": \"How do you add nikud in WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Add the nikud here, tap 'Copy the text' and paste it into the chat, or tap 'Send on WhatsApp'.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to install a nikud keyboard?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The keyboard is a web page that works in the browser, with no installation and no permissions.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on Android too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. On any phone and any computer with a browser.\"}}, {\"@type\": \"Question\", \"name\": \"How do you add a dagesh together with a vowel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose the letter, tap 'Dagesh / Shuruk' and then the vowel. Both marks are kept on the same letter.\"}}, {\"@type\": \"Question\", \"name\": \"Do you save my text?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The text stays on your phone and is not sent to any server.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up and no ads.\"}},{\"@type\": \"Question\", \"name\": \"Can I type Hebrew letters with this page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You type the letters in the box with your phone's Hebrew keyboard, or paste Hebrew text. The buttons on the page add the vowel marks to those letters.\"}}]}</script>",
+ "foot": "<script src=\"/assets/iphone-install-en.js\" defer></script><script src=\"/assets/iphone-nikud-en.js\" defer></script>",
+ "og_title": "Hebrew keyboard iPhone: on-screen nikud",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים לאייפון",
+   "/kelim/iphone/"
+  ],
+  [
+   "Nikud",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Hebrew keyboard iPhone nikud: type, tap to add vowels and copy</h1>
+  <p class="sub">A nikud (Hebrew vowel marks) keyboard that works right on the page, with nothing to install. Type a word, tap a letter and then the mark, and the tool moves to the next letter by itself. When you are done, copy to WhatsApp, email or Word.</p>
+</header>
+<div data-ip-install hidden></div>
+<section class="k-sec" aria-labelledby="nk-h">
+  <h2 id="nk-h">The nikud keyboard</h2>
+  <div class="ip-field"><label for="nk-text">1. Type the word or sentence here</label>
+    <textarea id="nk-text" dir="rtl" lang="he" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: שלום"></textarea></div>
+  <p id="nk-view-l"><b>2. Tap a letter, then a vowel mark</b></p>
+  <div id="nk-view" role="group" aria-labelledby="nk-view-l"></div>
+  <div id="nk-keys" role="group" aria-label="Vowel marks"><button type="button" data-m="ָ" aria-label="Kamatz"><span class="nk-g" aria-hidden="true" lang="he">אָ</span><small>Kamatz</small></button><button type="button" data-m="ַ" aria-label="Patach"><span class="nk-g" aria-hidden="true" lang="he">אַ</span><small>Patach</small></button><button type="button" data-m="ֵ" aria-label="Tzeire"><span class="nk-g" aria-hidden="true" lang="he">אֵ</span><small>Tzeire</small></button><button type="button" data-m="ֶ" aria-label="Segol"><span class="nk-g" aria-hidden="true" lang="he">אֶ</span><small>Segol</small></button><button type="button" data-m="ִ" aria-label="Chirik"><span class="nk-g" aria-hidden="true" lang="he">אִ</span><small>Chirik</small></button><button type="button" data-m="ֹ" aria-label="Cholam"><span class="nk-g" aria-hidden="true" lang="he">אֹ</span><small>Cholam</small></button><button type="button" data-m="ֻ" aria-label="Kubutz"><span class="nk-g" aria-hidden="true" lang="he">אֻ</span><small>Kubutz</small></button><button type="button" data-m="ְ" aria-label="Sheva"><span class="nk-g" aria-hidden="true" lang="he">אְ</span><small>Sheva</small></button><button type="button" data-m="ֲ" aria-label="Chataf patach"><span class="nk-g" aria-hidden="true" lang="he">אֲ</span><small>Chataf patach</small></button><button type="button" data-m="ֱ" aria-label="Chataf segol"><span class="nk-g" aria-hidden="true" lang="he">אֱ</span><small>Chataf segol</small></button><button type="button" data-m="ֳ" aria-label="Chataf kamatz"><span class="nk-g" aria-hidden="true" lang="he">אֳ</span><small>Chataf kamatz</small></button><button type="button" data-m="ּ" aria-label="Dagesh / Shuruk"><span class="nk-g" aria-hidden="true" lang="he">בּ</span><small>Dagesh / Shuruk</small></button><button type="button" data-m="ׁ" aria-label="Right shin dot"><span class="nk-g" aria-hidden="true" lang="he">שׁ</span><small>Right shin dot</small></button><button type="button" data-m="ׂ" aria-label="Left sin dot"><span class="nk-g" aria-hidden="true" lang="he">שׂ</span><small>Left sin dot</small></button><button type="button" class="nk-w" data-act="skip">Skip to the next letter →</button><button type="button" class="nk-w" data-act="clear">Remove the marks from this letter</button></div>
+  <p class="ip-why" id="nk-msg" role="status" aria-live="polite"></p>
+  <p><b>3. Copy</b></p>
+  <div class="actions">
+    <button class="btn btn-gold btn-block" id="nk-copy" type="button">📋 Copy the text</button>
+    <button class="btn btn-line" id="nk-wa" type="button"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg> Send on WhatsApp</button>
+    <button class="btn btn-line btn-sm" id="nk-demo" type="button">Try an example</button>
+    <button class="btn btn-line btn-sm" id="nk-strip" type="button">Remove all nikud</button>
+  </div>
+  <p class="ip-warn">🔒 The text stays on your phone. It is not saved and not sent to any server.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="nk-h2">
+  <h2 id="nk-h2">The nikud built into the iPhone keyboard</h2>
+  <p>The iPhone's Hebrew keyboard has built-in nikud, but it is hidden. In different versions it is in different places: in some you long-press a letter and the marks appear above it, and in others there is a nikud key on the numbers and symbols screen (the <b>123</b> key). If you did not find it on yours, or it is too slow, the keyboard above does the same thing with big, clear buttons.</p>
+</section>
+<p class="ip-test">Tested in iPhone and Android simulation in a browser, not on a real iPhone. Found something that does not work? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Hebrew nikud on iPhone: every way, from easiest to hardest</h2>
+  <p>Most of the time Hebrew is written without nikud, and then comes the moment you need it: a name you are not sure how to read, a bar mitzvah blessing, the children's homework, or a word that changes meaning without nikud. You can add nikud on an iPhone, but the built-in way is hidden and awkward. Here is a nikud keyboard that works in the browser, plus an explanation of the other ways.</p>
+  <h3>How to add nikud with the keyboard on this page</h3>
+  <p>Type the word in the box, without nikud. Below the box every letter becomes a button. Tap the first letter, then the mark: kamatz, patach, tzeire and so on. The tool moves to the next letter by itself, so you can add nikud to a whole word in a few taps. A letter with no nikud? Tap "Skip". Made a mistake? Choose the letter again and tap another mark.</p>
+  <h3>How to add nikud in WhatsApp</h3>
+  <p>WhatsApp shows nikud without any problem; it just has no nikud keyboard of its own. Add the nikud here, tap "Copy the text", and paste it into the chat. Or tap "Send on WhatsApp" and choose who to send it to. The same works in email, Messages, Notes and Word.</p>
+  <h3>How to add nikud on a phone without installing a keyboard</h3>
+  <p>This keyboard is a web page, so it works on both iPhone and Android, with no installation and no permissions. Third-party keyboards sometimes ask for "Full Access", which means they can see what you type. There is no need for that here: the text stays on the page.</p>
+  <h3>Dagesh, shuruk and the right and left shin dots</h3>
+  <p>Dagesh and shuruk are the same dot: in a regular letter it is a dagesh, and in the letter <span lang="he" dir="rtl">ו'</span> it is a shuruk. The letter shin has two dots, right and left. All three can be added together with a vowel, for example <span lang="he" dir="rtl">בּ</span> with a patach. Tap the dagesh and then the vowel, and the tool keeps both on the same letter.</p>
+  <h3>Cholam male, chirik male and the other full vowels</h3>
+  <p>In cholam male the dot sits on the letter <span lang="he" dir="rtl">ו'</span>: choose the <span lang="he" dir="rtl">ו'</span> and tap "Cholam". In chirik male the chirik is under the letter before the <span lang="he" dir="rtl">י'</span>. For shuruk, choose the <span lang="he" dir="rtl">ו'</span> and tap "Dagesh / Shuruk".</p>
+  <h3>The vowel marks in brief</h3>
+  <p>Kamatz and patach sound like "<span lang="he" dir="rtl">אָ"</span> (a). Tzeire and segol sound like "<span lang="he" dir="rtl">אֶ"</span> (e). Chirik sounds like "<span lang="he" dir="rtl">אִי"</span> (ee). Cholam sounds like "<span lang="he" dir="rtl">אוֹ"</span> (o). Kubutz and shuruk sound like "<span lang="he" dir="rtl">אוּ"</span> (oo). Sheva is a very short vowel or a stop. The chataf vowels, chataf patach, chataf segol and chataf kamatz, appear mainly under the guttural letters <span lang="he" dir="rtl">א</span>, <span lang="he" dir="rtl">ה</span>, <span lang="he" dir="rtl">ח</span>, <span lang="he" dir="rtl">ע</span>.</p>
+  <h3>Automatic nikud for a whole text</h3>
+  <p>For a longer text there are websites that add nikud automatically. They are good, but they make mistakes in words with several possible readings, so you always need to go over the result. For a word, a name or a short sentence, adding nikud by hand is faster and more accurate.</p>
+  <h3>Why the nikud looks shifted or cut off</h3>
+  <p>It depends on the font. In some fonts the nikud sits too low or gets cut off. If this happens after pasting, switch to a font that supports vowelled Hebrew well. In WhatsApp and Messages the nikud is displayed properly.</p>
+  <h3>When you really need nikud</h3>
+  <p>For first names and family names that can be read in several ways, for foreign words, songs and blessings, for worksheets for children learning to read, and anywhere a word without nikud could be read differently. Usually it is enough to add nikud to one or two letters to make the reading clear, and you do not have to add nikud to the whole sentence.</p>
+  <h3>More tools for writing in Hebrew</h3>
+  <p><a class="gold" href="/kelim/tochen/sfirat-milim/">Word counter (Hebrew)</a>, <a class="gold" href="/kelim/tochen/ktav-yad/">Handwriting (Hebrew)</a>, <a class="gold" href="/kelim/tamlul/en/">Transcribe recordings to text</a>, <a class="gold" href="/kelim/tochen/tirgum/en/">Translation</a>, <a class="gold" href="/kelim/iphone/kizurei-derech/en/">iPhone shortcuts</a> and all the <a class="gold" href="/kelim/iphone/">iPhone tools (Hebrew)</a>. Everything is free, with no sign-up and no ads.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Hebrew keyboard on iPhone: what this page does and does not do</h2>
+<p>This page adds vowel marks to Hebrew letters; it does not replace the letter keyboard. You type the Hebrew letters in the box with your phone's Hebrew keyboard, or paste Hebrew text that you already have, and then use the buttons below to add the marks. Letters that are not Hebrew, such as English letters, numbers and punctuation, stay as they are and cannot take nikud.</p>
+<h3>How the buttons behave</h3>
+<p>After you tap a vowel mark, the selection jumps to the next Hebrew letter. Tapping a different vowel on the same letter replaces the earlier one. The dagesh and the shin and sin dots work like switches: tap once to add, tap again to remove, and the selection stays on the letter. "Remove the marks from this letter" clears one letter, and "Remove all nikud" clears the whole text.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you add nikud on an iPhone?</summary><p>With the keyboard on this page: type a word, tap a letter and then the vowel mark, and copy. On the iPhone's own keyboard the nikud is hidden, and its location differs between versions.</p></details>
+  <details><summary>How do you add nikud in WhatsApp?</summary><p>Add the nikud here, tap 'Copy the text' and paste it into the chat, or tap 'Send on WhatsApp'.</p></details>
+  <details><summary>Do I need to install a nikud keyboard?</summary><p>No. The keyboard is a web page that works in the browser, with no installation and no permissions.</p></details>
+  <details><summary>Does it work on Android too?</summary><p>Yes. On any phone and any computer with a browser.</p></details>
+  <details><summary>How do you add a dagesh together with a vowel?</summary><p>Choose the letter, tap 'Dagesh / Shuruk' and then the vowel. Both marks are kept on the same letter.</p></details>
+  <details><summary>Do you save my text?</summary><p>No. The text stays on your phone and is not sent to any server.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no sign-up and no ads.</p></details>
+  <details><summary>Can I type Hebrew letters with this page?</summary><p>You type the letters in the box with your phone's Hebrew keyboard, or paste Hebrew text. The buttons on the page add the vowel marks to those letters.</p></details>
+</section>
+<!--/seo-txt-->
