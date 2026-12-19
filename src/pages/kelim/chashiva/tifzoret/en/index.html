@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machol_tifzoret_en",
+ "title": "Word Search Generator: Printable Puzzles From Your Words",
+ "description": "Word search generator, free: type your words or pick a topic and get a printable word search with a solution page. Four levels, English or Hebrew. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a printable word search?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type words (one per line, or separated by commas) or choose a ready-made topic, choose a level, and press \\\"Create the word search.\\\" Then press \\\"Print\\\" or \\\"PDF file.\\\" You get an A4 page with the board and the word list, plus a separate solution page.\"}}, {\"@type\": \"Question\", \"name\": \"Which level suits grades 1–2?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The \\\"Easy\\\" level: words only across and down, with no backward words and no shared letters, and a small board of 8 to 10 rows. 6 to 10 short words work well. From grade 3 you can use \\\"Medium,\\\" with diagonals.\"}}, {\"@type\": \"Question\", \"name\": \"Can I make a word search in English?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Type the words in English, and the board is built in capital letters, from left to right. Under the \\\"ESL\\\" topics there are ready-made lists for kids: colors, family members, school, and animals.\"}}, {\"@type\": \"Question\", \"name\": \"How many words should I put in a word search?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For young children, 6 to 10 words; for the upper grades, 12 to 20; and for adults, up to 30. The more words there are, the bigger the board gets. If a word did not fit, a message appears, and you can choose a larger board or a level with more directions.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a solution page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Printouts and PDFs include a solution page where every word is marked in a different color. On the screen there is a \\\"Reveal the words\\\" button.\"}}, {\"@type\": \"Question\", \"name\": \"How do I solve a word search on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Drag your finger from the first letter of the word to the last, or tap the first letter and then the last. A word you found is colored and crossed off the list, and the timer shows how long it took.\"}},{\"@type\": \"Question\", \"name\": \"Is the word search generator free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It is free, with no sign-up and no ads. It is part of Gilad Rachamim's Tools project, a charity project with no profit motive.\"}},{\"@type\": \"Question\", \"name\": \"Can I make a word search in Hebrew?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Type the words in Hebrew, and the board is built from right to left with Hebrew letters. The four levels work the same way. Keep each word search in one language: the board follows the language of the first word.\"}},{\"@type\": \"Question\", \"name\": \"How do I add clues to my own words?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write each word on its own line, then a hyphen and the clue, for example \\\"lion - king of the animals.\\\" Then choose \\\"Clues – find them by hint\\\" under \\\"Word list on the page.\\\" A word with no clue stays a plain word on the list.\"}},{\"@type\": \"Question\", \"name\": \"Can I print the word search without the solution page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Under \\\"Level and board\\\" there is a checkbox called \\\"Solution page when printing.\\\" Clear it, and only the puzzle page is printed.\"}},{\"@type\": \"Question\", \"name\": \"Can I choose the size of the board?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The default is \\\"Automatic,\\\" which sizes the board by the number and length of the words. You can also choose 10×10, 12×12, 15×15, or 18×18.\"}},{\"@type\": \"Question\", \"name\": \"How do I send the word search to my students?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"After you create the word search, press \\\"Send to solve on a phone\\\" to send it by WhatsApp, or \\\"Copy link\\\" to paste it anywhere. Everyone who opens the link gets exactly the same board and can solve it on the screen.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-en.js\" defer></script><script src=\"/assets/machol-core-en.js\" defer></script><script src=\"/assets/machol-tifzoret-en.js\" defer></script>",
+ "og_title": "Word search generator – free printable word search",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Word search generator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Word Search Generator – Printable Word Search From Your Words</h1>
+  <p class="sub">Type your words, pick a topic, or do both – and get a ready word search with a solution page. Four levels, in English or Hebrew. Solve it on a phone, print it, or send it to the class. Free, no sign-up.</p>
+</header>
+<div class="tool" id="tz-app">
+  <div class="mc-from mc-sonly" id="tz-from" hidden>
+    <span>🔎 You received a word search</span><b id="tz-from-t">Word search</b>
+    <p class="note">Drag your finger from the first letter of the word to the last, or tap the first letter and then the last.</p>
+    <button class="btn btn-line btn-sm" type="button" id="tz-own">🔎 Make my own word search</button>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> Words</h2>
+    <div class="mc-box-ui"><div id="tz-words"></div></div>
+    <h2 class="mc-step"><b>2</b> Level and board</h2>
+    <div class="mc-box-ui">
+      <div class="mc-opts">
+        <div class="field"><label for="tz-lvl">Level</label><select id="tz-lvl"><option value="1">Easy – across and down (grades 1–2)</option><option value="2">Medium – also diagonal</option><option value="3">Hard – also backward</option><option value="4">Expert – all 8 directions</option></select></div>
+        <div class="field"><label for="tz-size">Board size</label><select id="tz-size"><option value="0">Automatic – based on the words</option><option value="10">10×10</option><option value="12">12×12</option><option value="15">15×15</option><option value="18">18×18</option></select></div>
+        <div class="field"><label for="tz-listm">Word list on the page</label><select id="tz-listm"><option value="w">The words themselves</option><option value="c">Clues – find them by hint</option></select></div>
+        <div class="field"><label for="tz-title">Title <span class="opt">(optional)</span></label><input id="tz-title" type="text" maxlength="50" placeholder="Animal word search"></div>
+      </div>
+      <div class="mc-checks"><label><input type="checkbox" id="tz-ans"> Solution page when printing</label></div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="tz-make">🔎 Create the word search</button>
+  </div>
+
+  <div id="tz-play" hidden>
+    <h2 class="mc-step mc-build"><b>3</b> Your word search is ready</h2>
+    <p class="mc-sum" id="tz-sum"></p>
+    <div class="mc-warn" id="tz-miss" hidden></div>
+    <div class="tz-bar"><span>Drag from the first letter to the last</span><span id="tz-time" aria-live="off"></span></div>
+    <div class="tz-grid" id="tz-grid" role="group" aria-label="Word search board"></div>
+    <p class="mc-msg" id="tz-msg" aria-live="polite"></p>
+    <div class="tz-list" id="tz-list"></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="tz-new">🔀 New board</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-reveal">Reveal the words</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-restart">Start over</button>
+    </div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="tz-print">🖨️ Print</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-pdf">📄 PDF file</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-send"><svg class="ic"><use href="#wa"/></svg> Send to solve on a phone</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-copy">🔗 Copy link</button>
+    </div>
+    <div class="mc-build">
+      <h2 class="mc-step"><b>4</b> This is how it will look on the page</h2>
+      <div class="mc-prev" id="tz-prev"></div>
+    </div>
+  </div>
+
+  <p class="k-next mc-build">🧩 More generators: <a class="gold" href="/kelim/chashiva/tashbetz/en/">Crossword generator</a> · <a class="gold" href="/kelim/chashiva/bingo/">Bingo generator (Hebrew)</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/en/">Color by number</a></p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Free word search generator: type your words or pick a topic, and get a printable word search with a solution, or one to solve on a phone:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Printable word search in a few seconds</h2>
+  <p>A word search is a grid of letters in which words are hidden – across, down, diagonally, and sometimes backward – and the goal is to find and mark all of them. It is a quiet, enjoyable activity for kids and adults, and it practices reading, spelling, scanning with the eyes, and focus. In the word search generator you make your own: from the words of the lesson, from a holiday theme, from an English vocabulary list, or from the names of the kids in the class. The board builds itself, the letters around the words are filled in at random, and in the end you get a page ready to print and a solution page where every word is marked in color.</p>
+  <h3>Four levels: from a kids' word search to a hard one</h3>
+  <p><b>Easy</b> – words go only across (left to right in English, right to left in Hebrew) and down, and they never share letters. It suits grades 1–2 and anyone who has just started reading. <b>Medium</b> – adds diagonal words. <b>Hard</b> – adds backward words. With Hebrew words, the filler letters are also taken from the words themselves, which makes them harder to spot. <b>Expert</b> – all eight directions, and words that share letters with each other. The board size is set automatically by the number and length of the words, or you can choose a fixed size.</p>
+  <h3>Word search by topic</h3>
+  <p>Tap a ready-made topic – Chanukah, Purim, Passover, Rosh Hashanah, Sukkot, Tu BiShvat, Shavuot, Shabbat, animals, fruits and vegetables, the human body, space, science, the Land of Israel, Bible characters, professions, sports, transportation, winter, summer, school, and music – and you get a ready word list. You can delete and add words, or choose "Both": write a few words of your own and let the generator fill in the rest.</p>
+  <h3>Word search in English</h3>
+  <p>English words are written in capital letters and the board is built from left to right. It is excellent spelling practice: the child has to recognize the right sequence of letters. In "Clues" mode, the list under the board shows a short clue instead of the word, and the child has to work out which English word to look for – double vocabulary practice.</p>
+  <h3>Find the words from clues</h3>
+  <p>For older kids: instead of the word list, clues appear under the board (for example "king of the animals (4)"), and you first solve the clue and then find the word. The clues come from the ready-made topics, and for words you wrote yourself you can add a clue after a hyphen.</p>
+  <h3>Solve on a phone and send to the class</h3>
+  <p>The word search also works on the screen: drag your finger over the word and it gets colored. There is a timer, a count of what you have found, and a message at the end. "Send to solve on a phone" creates a link with exactly the same word search, so the whole class solves the same board. From the same words you can also make a <a class="gold" href="/kelim/chashiva/tashbetz/en/">personal crossword</a>  and <a class="gold" href="/kelim/chashiva/bingo/">bingo cards (Hebrew)</a>, and for Chanukah there is a ready-made  <a class="gold" href="/kodesh/chanuka/tashbetz/">crossword and word search (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="tz-en-more">
+<h2 id="tz-en-more">Word search generator: what you get on paper and on screen</h2>
+<p>The generator builds the board from your list and shows it right away, so you can play it, print it, or send it. Words can be 2 to 20 letters long, and the board grows with the list, from a small grid for a handful of short words up to a large one for a long list. If you would rather decide yourself, pick a fixed size under "Level and board."</p>
+<h3>Print, PDF, and the solution page</h3>
+<p>"Print" and "PDF file" produce A4 pages with the board and the list of words. When the box "Solution page when printing" is checked, you also get a separate solution page in which every word is marked in a different color. The solution page is labeled "For the teacher / parent," so it is easy to keep apart from the puzzle itself. You can also give the puzzle a title of your own, such as "Animal word search," or leave the title empty.</p>
+<h3>Word list or clues on the printed page</h3>
+<p>Under "Word list on the page" you choose how the words appear. "The words themselves" prints the list for the child to look for. "Clues – find them by hint" prints a hint for every word instead, and the child solves the hint first. Hints work best for older kids and for vocabulary practice, because the child has to know the word before finding it on the board.</p>
+<h3>Words that do not fit</h3>
+<p>Very long lists on a small board can leave a word out. When that happens, the generator tells you which words did not fit and suggests a larger board or a level with more directions. A word needs at least two letters, and a word longer than 20 letters is skipped.</p>
+<h3>Three ways to get your words</h3>
+<p>You can write the words yourself, one per line or separated by commas, and short phrases work too. You can pick a ready-made topic and get a list with clues. Or you can combine the two: type a few words of your own and let the generator complete the list. Whatever the source, the list stays editable, so you can delete a word you do not like or add one of your own before you create the board.</p>
+<h3>Ideas for the classroom and for home</h3>
+<p>Use the words of the week for a spelling check, the names of the kids in the class for the first day of school, or a holiday topic for a quiet activity while the room fills up. For a mixed group, send the link and let everybody solve the same board on their own phone, then compare times. For kids who are just learning English, the ESL topics give short lists of colors, family members, school words, and animals, each with a simple clue.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I make a printable word search?</summary><p>Type words (one per line, or separated by commas) or choose a ready-made topic, choose a level, and press "Create the word search." Then press "Print" or "PDF file." You get an A4 page with the board and the word list, plus a separate solution page.</p></details>
+  <details><summary>Which level suits grades 1–2?</summary><p>The "Easy" level: words only across and down, with no backward words and no shared letters, and a small board of 8 to 10 rows. 6 to 10 short words work well. From grade 3 you can use "Medium," with diagonals.</p></details>
+  <details><summary>Can I make a word search in English?</summary><p>Yes. Type the words in English, and the board is built in capital letters, from left to right. Under the "ESL" topics there are ready-made lists for kids: colors, family members, school, and animals.</p></details>
+  <details><summary>How many words should I put in a word search?</summary><p>For young children, 6 to 10 words; for the upper grades, 12 to 20; and for adults, up to 30. The more words there are, the bigger the board gets. If a word did not fit, a message appears, and you can choose a larger board or a level with more directions.</p></details>
+  <details><summary>Is there a solution page?</summary><p>Yes. Printouts and PDFs include a solution page where every word is marked in a different color. On the screen there is a "Reveal the words" button.</p></details>
+  <details><summary>How do I solve a word search on a phone?</summary><p>Drag your finger from the first letter of the word to the last, or tap the first letter and then the last. A word you found is colored and crossed off the list, and the timer shows how long it took.</p></details>
+  <details><summary>Is the word search generator free?</summary><p>Yes. It is free, with no sign-up and no ads. It is part of Gilad Rachamim's Tools project, a charity project with no profit motive.</p></details>
+  <details><summary>Can I make a word search in Hebrew?</summary><p>Yes. Type the words in Hebrew, and the board is built from right to left with Hebrew letters. The four levels work the same way. Keep each word search in one language: the board follows the language of the first word.</p></details>
+  <details><summary>How do I add clues to my own words?</summary><p>Write each word on its own line, then a hyphen and the clue, for example "lion - king of the animals." Then choose "Clues – find them by hint" under "Word list on the page." A word with no clue stays a plain word on the list.</p></details>
+  <details><summary>Can I print the word search without the solution page?</summary><p>Yes. Under "Level and board" there is a checkbox called "Solution page when printing." Clear it, and only the puzzle page is printed.</p></details>
+  <details><summary>Can I choose the size of the board?</summary><p>Yes. The default is "Automatic," which sizes the board by the number and length of the words. You can also choose 10×10, 12×12, 15×15, or 18×18.</p></details>
+  <details><summary>How do I send the word search to my students?</summary><p>After you create the word search, press "Send to solve on a phone" to send it by WhatsApp, or "Copy link" to paste it anywhere. Everyone who opens the link gets exactly the same board and can solve it on the screen.</p></details>
+</section>
+<!--/seo-txt-->
