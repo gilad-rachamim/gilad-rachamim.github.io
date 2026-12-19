@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var L = self.Gesher;
-  var CHUNK = 192 * 1024, MAX_SIZE = 100 * 1024 * 1024, MAX_DIRECT = 1024 * 1024 * 1024, MAX_OUT = 500 * 1024 * 1024, IDLE = 60e3, ACK_WAIT = 30e3, PHONE_WAIT = 90e3, XFER_MAX = 20;
+  var CHUNK = 192 * 1024, MAX_SIZE = 100 * 1024 * 1024, MAX_DIRECT = 4096 * 1024 * 1024, MAX_OUT = 500 * 1024 * 1024, IDLE = 60e3, ACK_WAIT = 30e3, PHONE_WAIT = 90e3, XFER_MAX = 20;
   var inc = {}, outs = {}, doneIn = {}, sweepT = null;
 
   function fidNew() { return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
@@ -183,7 +183,7 @@
     if (!chrome.downloads) { pend[fid] = { f: f, url: url, at: Date.now() }; return Promise.resolve({ ok: false }); }
     return chrome.downloads.download({ url: url, filename: 'מהטלפון/' + f.name, conflictAction: 'uniquify', saveAs: false }).then(function (id) {
       dls[id] = fid;
-      setTimeout(function () { off({ t: 'gesher-blob-free', fid: fid }).catch(function () {}); }, 120e3);
+      setTimeout(function () { off({ t: 'gesher-blob-free', fid: fid }).catch(function () {}); }, f.size > MAX_SIZE ? 900e3 : 120e3);
       return { ok: true, id: id };
     }).catch(function () { pend[fid] = { f: f, url: url, at: Date.now() }; return { ok: false }; });
   }
