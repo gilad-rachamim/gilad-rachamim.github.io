@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "cheshbon_shaar_usd_en",
+ "title": "Dollar to shekel converter at today's official rate | Gilad Rachamim's tools",
+ "description": "Dollar to shekel converter, both ways, at the Bank of Israel representative rate for today or any date. Instant result, Excel lists, free, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you convert dollars to shekels?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiply the amount in dollars by the dollar rate. In the converter on this page, type the amount and the result in shekels appears right away, at the Bank of Israel representative rate.\"}}, {\"@type\": \"Question\", \"name\": \"What is the dollar rate today?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The latest representative rate appears at the top of the page, with its publication date. On Friday, Shabbat and holidays the last published rate remains.\"}}, {\"@type\": \"Question\", \"name\": \"Why was my credit card charged more?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Credit card companies and banks convert at a rate that includes a fee and a margin, so the charge is a little higher than the representative rate.\"}}, {\"@type\": \"Question\", \"name\": \"Can I convert shekels to dollars?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In the \\\"Direction\\\" field choose \\\"From shekels to the currency\\\", and you get how many dollars the shekel amount is worth.\"}}, {\"@type\": \"Question\", \"name\": \"Can I check by the date of an invoice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose the date, and the tool shows the representative rate for that day. To calculate the difference between the invoice date and the payment date there is a \\\"Rate differences\\\" button.\"}}, {\"@type\": \"Question\", \"name\": \"Is the dollar to shekel converter free here?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The converter is free, with no sign-up and no ads, and there is no limit on the number of conversions.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-en.js\" defer></script><script src=\"/assets/cheshbon-shaar-en.js\" defer></script>",
+ "og_title": "Dollar to shekel converter – at the representative rate",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Accountants and tax advisors",
+   "/kelim/cheshbon/en/"
+  ],
+  [
+   "Representative rate",
+   "/kelim/cheshbon/shaar/en/"
+  ],
+  [
+   "Dollar to shekel converter",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Dollar to shekel converter</h1>
+  <p class="sub">Type an amount in dollars and see what it is worth in shekels, at the Bank of Israel representative rate for today or any other date.</p>
+</header>
+
+<div class="tool ch" id="shaar" data-cur="USD">
+  <div class="res" id="sh-today" aria-live="polite"><p class="hint">Loading the representative rate…</p></div>
+
+  <div class="seg no-print" id="sh-mode" role="group" aria-label="What would you like to do">
+    <button type="button" data-v="conv" aria-pressed="true">Convert an amount</button>
+    <button type="button" data-v="diff" aria-pressed="false">Rate differences</button>
+    <button type="button" data-v="many" aria-pressed="false">List from Excel</button>
+  </div>
+
+  <form class="k-form" id="sh-conv" novalidate>
+    <div class="row2">
+      <div class="field"><label for="sh-amt">Amount</label><input id="sh-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="1,000"></div>
+      <div class="field"><label for="sh-cur">Currency</label><select id="sh-cur"></select></div>
+      <div class="field"><label for="sh-date">At the rate of this date</label><input id="sh-date" type="date"></div>
+      <div class="field"><label for="sh-dir">Direction</label><select id="sh-dir"><option value="to">From the currency to shekels</option><option value="from">From shekels to the currency</option></select></div>
+    </div>
+  </form>
+  <div class="res" id="sh-res" aria-live="polite"></div>
+
+  <form class="k-form" id="sh-diff" novalidate hidden>
+    <h2>Exchange rate differences between invoice and payment</h2>
+    <div class="row2">
+      <div class="field"><label for="sd-amt">Amount in foreign currency</label><input id="sd-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="sd-cur">Currency</label><select id="sd-cur"></select></div>
+      <div class="field"><label for="sd-d1">Invoice date</label><input id="sd-d1" type="date"></div>
+      <div class="field"><label for="sd-d2">Payment date</label><input id="sd-d2" type="date"></div>
+    </div>
+  </form>
+  <div class="res" id="sd-res" aria-live="polite" hidden></div>
+
+  <form class="k-form" id="sh-many" novalidate hidden>
+    <h2>List of foreign-currency invoices</h2>
+    <div class="field"><label for="sm-list">Paste from Excel: date · amount · currency (USD, EUR, $, €) on each line. A description is optional.</label>
+      <textarea id="sm-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="sm-go">Convert the whole list</button></div>
+    <p class="msg" id="sm-msg" aria-live="polite"></p>
+  </form>
+  <div id="sm-out" hidden></div>
+
+  <p class="src">Source: Bank of Israel – the representative rates it publishes every business day. On a day with no rate (Friday, Shabbat, holiday, or before today's publication) the last representative rate published before it is used, and the tool says which date it is from. The rates come through a small server of this site, because the Bank of Israel does not let the browser read them directly; the amounts you type are not sent anywhere.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Bank of Israel representative rate for today and any date, with a converter and rate differences – free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A dollar to shekel converter at the representative rate</h2>
+  <p>Converting dollars to shekels is one of the most common calculations: a purchase from a website abroad, a salary or invoice in dollars, a vacation or rent. Type the amount in dollars here, and the converter multiplies it by the Bank of Israel representative rate and shows the result in shekels, with the rate and date used. The representative rate is updated every business day.</p>
+  <h3>Shekels to dollars, and on any date</h3>
+  <p>Want to know how many dollars you will get for an amount in shekels? Choose "From shekels to the currency". If you need the rate of a particular day, such as the invoice date or payment date, choose the date, and the tool shows the rate for that day, or for the last business day before it.</p>
+  <h3>How much is really charged to your card?</h3>
+  <p>When you buy with a credit card or convert at a bank, the rate usually includes a conversion fee and a margin, so the actual amount is a bit higher than the result here. The representative rate is the official reference point: it is the rate you use when reporting to the Tax Authority, and what you should use to check how much commission you are charged.</p>
+  <h3>More currencies and calculations</h3>
+  <p>The same converter also works with the euro, the pound sterling and 11 more currencies: <a class="gold" href="/kelim/cheshbon/shaar/en/">Today's dollar rate and representative rate</a> and <a class="gold" href="/kelim/cheshbon/shaar/euro/">Today's euro rate (Hebrew)</a>. For businesses there is also a rate difference calculation between invoice and payment, and conversion of a whole list from Excel. And percentage and VAT calculations: <a class="gold" href="/kesef/achuzim/en/">Percentage calculator</a> and <a class="gold" href="/kesef/maam/en/">VAT calculator</a>.</p>
+  <h3>Example: how much is 100 dollars in shekels?</h3>
+  <p>If the representative rate is ₪3.20 to the dollar, 100 dollars are worth ₪320, and 1,000 dollars are worth ₪3,200. In the other direction you divide: ₪500 divided by 3.20 is about 156 dollars. With the converter above you don't need to calculate at all – type the amount, and the result appears at today's real rate, with its date.</p>
+  <h3>When do you need to convert dollars to shekels</h3>
+  <p>When you buy from a website abroad and want to know what the product costs in shekels. When you get paid in dollars by a client overseas and need to record it in shekels. When you rent an apartment at a price linked to the dollar. When you plan a trip and want to understand what your budget is worth. And in bookkeeping, when a dollar invoice is recorded at the representative rate of the invoice date.</p>
+  <h3>Representative rate, transfer rate and cash rate</h3>
+  <p>There are several rates for the dollar. The representative rate is an average rate published by the Bank of Israel, and it is the standard one in contracts and bookkeeping. A bank has a buying rate and a selling rate for transfers and checks, and a different rate for cash. Money changers and credit card companies use yet another rate. This converter works with the representative rate, so the result is a good point of comparison: if you were offered a rate far from it, ask how much commission is being taken. On large amounts even a small difference in the rate adds up to many shekels, so it is worth checking before you convert.</p>
+  <h3>Tips before converting a large amount</h3>
+  <p>Compare several places, and always ask for the rate and the commission together. Check that day's representative rate here to see how far the offer you got is from it. And note down the rate and date of the conversion, so it is easy to go back to them later.</p>
+  <h3>How to read the result</h3>
+  <p>The result shows how many shekels the dollar amount is worth at the representative rate. It is a point of comparison, not a price quote: the amount you actually receive or pay depends on the rate and fee of whoever converts for you.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you convert dollars to shekels?</summary><p>Multiply the amount in dollars by the dollar rate. In the converter on this page, type the amount and the result in shekels appears right away, at the Bank of Israel representative rate.</p></details>
+  <details><summary>What is the dollar rate today?</summary><p>The latest representative rate appears at the top of the page, with its publication date. On Friday, Shabbat and holidays the last published rate remains.</p></details>
+  <details><summary>Why was my credit card charged more?</summary><p>Credit card companies and banks convert at a rate that includes a fee and a margin, so the charge is a little higher than the representative rate.</p></details>
+  <details><summary>Can I convert shekels to dollars?</summary><p>Yes. In the "Direction" field choose "From shekels to the currency", and you get how many dollars the shekel amount is worth.</p></details>
+  <details><summary>Can I check by the date of an invoice?</summary><p>Yes. Choose the date, and the tool shows the representative rate for that day. To calculate the difference between the invoice date and the payment date there is a "Rate differences" button.</p></details>
+  <details><summary>Is the dollar to shekel converter free here?</summary><p>Yes. The converter is free, with no sign-up and no ads, and there is no limit on the number of conversions.</p></details>
+</section>
+<!--/seo-txt-->

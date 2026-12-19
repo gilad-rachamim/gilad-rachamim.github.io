@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "mechir",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "mechir_en",
+ "title": "Supermarket Price Comparison Israel: Is It a Fair Price? | Money tools",
+ "description": "Supermarket price comparison Israel: type a product or barcode to see the low, middle and high price at Shufersal, Carrefour and Hatzi Hinam. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Where is the cheapest place to buy a certain product?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type the product name or barcode and see the price at each chain, from cheapest to most expensive.\"}}, {\"@type\": \"Question\", \"name\": \"Do the prices include sales?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. This is the regular shelf price. During a sale the price may be lower.\"}}, {\"@type\": \"Question\", \"name\": \"Which chains are included?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Currently Shufersal, Carrefour and Hatzi Hinam. Chains that publish on a site requiring a login are not here yet.\"}}, {\"@type\": \"Question\", \"name\": \"Where does the data come from?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From the price files the chains publish under the price transparency law.\"}}, {\"@type\": \"Question\", \"name\": \"How do I search for a product by barcode?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type the number printed under the barcode on the package. That takes you to exactly the same product, in the same size, at every chain.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "og_title": "What is a fair price for this?",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "What is a fair price for this?",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Supermarket price comparison Israel: what should this cost?</h1>
+  <p class="sub">Standing in front of a supermarket shelf and not sure the price is fair? Type the product name or barcode and see what it costs at other chains.</p>
+</header>
+
+<div class="tool" id="mechir">
+  <section class="box">
+    <h2>Which product</h2>
+    <label class="field"><span>Product name or barcode</span><input id="m-q" type="search" autocomplete="off" placeholder="For example: cottage cheese, Bamba, Huggies 4"></label>
+    <div class="m-list" id="m-list" role="listbox" aria-label="Products found"></div>
+    <p class="note" id="m-src">Loading prices…</p>
+  </section>
+
+  <div id="m-out" hidden>
+    <section class="sum" aria-live="polite">
+      <div class="lbl" id="m-name"></div>
+      <div class="big" id="m-mid">-</div>
+      <div class="sub2">The middle price across chains</div>
+      <div class="stats">
+        <div><b id="m-lo">-</b><span>Cheapest</span></div>
+        <div><b id="m-mid2">-</b><span>Middle</span></div>
+        <div><b id="m-hi">-</b><span>Most expensive</span></div>
+      </div>
+      <div class="m-bar" aria-hidden="true"><i id="m-dot" hidden></i></div>
+    </section>
+
+    <section class="box">
+      <h2>And in your store?</h2>
+      <label class="field"><span>Price on the shelf</span><input id="m-my" class="num-in" inputmode="decimal" placeholder="₪"></label>
+      <p class="m-verdict" id="m-verdict" aria-live="polite"></p>
+    </section>
+
+    <section class="box">
+      <h2>Where it is cheapest</h2>
+      <div class="whatif"><table>
+        <thead><tr><th>Chain</th><th>Price</th></tr></thead>
+        <tbody id="m-chains"></tbody>
+      </table></div>
+      <p class="note" id="m-code"></p>
+    </section>
+  </div>
+
+  <section class="box">
+    <h2>Where the prices come from</h2>
+    <ul class="why">
+      <li>Under the <b>Food Law (price transparency)</b>, every large chain must publish the price of every product in every branch, every day.</li>
+      <li>Once a week we sample a few branches from each chain, and use each chain's middle price.</li>
+      <li>This is <b>the regular shelf price</b>, without sales, "2 for" deals or club discounts. During a sale the price may be lower.</li>
+      <li>Only common products with a barcode that are sold by more than one chain appear here. Fruit, vegetables and meat sold by weight are not included.</li>
+      <li>Currently: Shufersal, Carrefour and Hatzi Hinam. Chains such as Rami Levy and Yochananof publish on a site that requires a login, so they are not here yet.</li>
+      <li>Shufersal is updated every week. Carrefour and Hatzi Hinam block the server that does the updating, so the date the price was taken appears next to their prices.</li>
+    </ul>
+  </section>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>The price at a particular branch may differ. You need an internet connection to load the prices.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>What you type is not sent anywhere. The search happens on your phone.</span></div>
+</div>
+
+<p class="not-advice"><b>This is a calculator, not advice.</b> The tool compares prices the chains have published and does not recommend where to shop.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Supermarket price comparison, right at the shelf</h2>
+  <p>Standing at the shelf and not sure the price is fair? Type the product name or barcode and see what it costs at Shufersal, Carrefour and Hatzi Hinam: the cheapest, the middle and the most expensive.</p>
+  <h3>Expensive, reasonable or a bargain</h3>
+  <p>Type the shelf price, and the tool tells you whether it is expensive, reasonable or a bargain compared with the other chains.</p>
+  <h3>Where the prices come from</h3>
+  <p>Under the Food Law (price transparency), every large chain must publish the price of every product every day. Once a week a few branches are sampled from each chain and the chain's middle price is used. This is the regular shelf price, without sales or club discounts. Only barcoded products sold by more than one chain are included.</p>
+  <p>This is a calculator, not advice, and the tool does not recommend where to shop. What you type is not sent anywhere. More: <a class="gold" href="/bait/kniyot/">Shopping list (Hebrew)</a>.</p>
+  <h2>Comparing prices between Israeli supermarket chains</h2>
+  <p>The exact same product can cost a different amount at each chain. Here you see the prices side by side, from cheapest to most expensive, and know right away whether the price in front of you is reasonable. There is no app to install and no sign-up: open the page on your phone at the shelf and type the product name. You can also type the shelf price and get one clear answer: expensive, reasonable or a bargain.</p>
+  <h3>What you should know about the prices</h3>
+  <p>The price at a particular branch may differ from what appears here. Shufersal is updated every week, and the Carrefour and Hatzi Hinam prices show the date they were taken. Fruit, vegetables and meat sold by weight are not here, and chains such as Rami Levy and Yochananof are not included yet.</p>
+  <h3>Why it is free</h3>
+  <p>These prices are public by law, but the files the chains publish are hard to read. The tool shows them in plain language, with no ads and no sign-up, as part of Gilad Rachamim's tools project.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Where is the cheapest place to buy a certain product?</summary><p>Type the product name or barcode and see the price at each chain, from cheapest to most expensive.</p></details>
+  <details><summary>Do the prices include sales?</summary><p>No. This is the regular shelf price. During a sale the price may be lower.</p></details>
+  <details><summary>Which chains are included?</summary><p>Currently Shufersal, Carrefour and Hatzi Hinam. Chains that publish on a site requiring a login are not here yet.</p></details>
+  <details><summary>Where does the data come from?</summary><p>From the price files the chains publish under the price transparency law.</p></details>
+  <details><summary>How do I search for a product by barcode?</summary><p>Type the number printed under the barcode on the package. That takes you to exactly the same product, in the same size, at every chain.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:What should this cost? Type a supermarket product and see its price at Shufersal, Carrefour and Hatzi Hinam. A free tool}}

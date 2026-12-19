@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "bait",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "bait_mismachim_en",
+ "title": "Home document organizer: passport and insurance expiry dates | Gilad Rachamim's tools",
+ "description": "Home document organizer for passport, license and insurance expiry dates, with calendar reminders a month ahead. No ID numbers; saved only on your phone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I remember when my passport expires?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write the date in the list and add a calendar reminder. It arrives a month ahead.\"}}, {\"@type\": \"Question\", \"name\": \"Do I have to write an ID number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Only the document name and the expiry date.\"}}, {\"@type\": \"Question\", \"name\": \"Can I record product warranties?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, and also insurance, car test, parking permit and subscriptions or contracts.\"}}, {\"@type\": \"Question\", \"name\": \"Do you save my list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Where do I see the passport expiry date?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is printed on the passport’s details page, next to the photo. Enter it here once and the reminder arrives a month ahead. Some countries require at least six months of validity, so check your destination in advance.\"}}]}</script>",
+ "og_title": "Home document organizer: when does your passport expire?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Household documents",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Home document organizer: passport, license and insurance expiry</h1>
+  <p class="sub">Passports, licenses, insurance and warranties. See what is about to expire and get a calendar reminder a month before.</p>
+</header>
+<div class="tool bt">
+  <div class="no-print">
+    <h2>Add a document <small>Tap one, or type your own name</small></h2>
+    <div class="chips" id="ms-presets">
+      <button type="button" class="chip" data-pre="Passport">🛂 Passport</button>
+      <button type="button" class="chip" data-pre="Driver’s license">🚗 Driver’s license</button>
+      <button type="button" class="chip" data-pre="Vehicle license (car test)">🔧 Car test (annual inspection)</button>
+      <button type="button" class="chip" data-pre="Car insurance">🛡️ Car insurance</button>
+      <button type="button" class="chip" data-pre="Home insurance">🏠 Home insurance</button>
+      <button type="button" class="chip" data-pre="Health / life insurance">❤️ Health insurance</button>
+      <button type="button" class="chip" data-pre="ID card">🪪 ID card</button>
+      <button type="button" class="chip" data-pre="Product warranty">🧾 Product warranty</button>
+      <button type="button" class="chip" data-pre="Parking permit">🅿️ Parking permit</button>
+      <button type="button" class="chip" data-pre="Subscription / contract">📄 Subscription or contract</button>
+    </div>
+    <form class="ms-form box" id="ms-form">
+      <label>Which document? <input id="ms-n" type="text" maxlength="50" placeholder="e.g. passport, fridge warranty"></label>
+      <label>Whose? <span>(optional)</span> <input id="ms-who" type="text" maxlength="30" placeholder="Dad, Noa, the white car"></label>
+      <label>Valid until <input id="ms-exp" type="date"></label>
+      <label>Where is it kept? <span>(optional)</span> <input id="ms-where" type="text" maxlength="60" placeholder="Living room drawer, a Drive folder"></label>
+      <div class="tools" style="margin-top:.3rem;justify-content:flex-start">
+        <button class="btn btn-gold btn-sm" type="submit" id="ms-save">Add to the list</button>
+        <button class="btn btn-line btn-sm" type="button" id="ms-cancel">Clear</button>
+        <button class="btn btn-line btn-sm" type="button" id="ms-del" hidden>Delete</button>
+      </div>
+    </form>
+    <p class="muted" style="margin-top:.4rem">Don’t write document or policy numbers here. A name and a date are enough for a reminder.</p>
+
+    <h2>The list <small id="ms-sum"></small></h2>
+    <ul class="ms-list" id="ms-list"></ul>
+    <p class="muted" style="margin-top:.4rem">Tap a document to edit it. The reminder is set a month before it expires.</p>
+    <div class="tools">
+      <a class="btn btn-gold btn-sm" href="#" id="ms-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send what needs renewing</a>
+      <button class="btn btn-line btn-sm" type="button" id="ms-print">🖨️ Print the list</button>
+    </div>
+  </div>
+  <div class="paper print-me print-only">
+    <h3>📁 Our home documents</h3>
+    <table><tr><th>Document</th><th>Whose</th><th>Valid until</th><th>Where</th></tr><tbody id="ms-print-list"></tbody></table>
+    <p class="ft">hakelim.com/bait</p>
+  </div>
+  <p class="disclaimer no-print">The list is saved only on this phone and is not sent anywhere.</p>
+  <p class="k-next no-print">💾 Everything is saved only on this phone. Switching phones, or want it on your computer too? <a class="gold" href="/bait/#gibui">Back up all the home tools in one click →</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="All your home documents in one place: what is about to expire, with a calendar reminder a month ahead. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Renewal reminders for passport, license and insurance</h2>
+  <p>A week before the flight, you find out your passport has expired, or the car test has lapsed and the insurance was not renewed. Here all the home documents are in one list: passports, driver’s licenses, car test, insurance, ID cards, product warranties and parking permits.</p>
+  <h3>A reminder a month ahead</h3>
+  <p>Write which document, whose it is and how long it is valid, and add a Google Calendar or iPhone reminder a month before it expires. You can also note where it is kept at home.</p>
+  <h3>No sensitive numbers</h3>
+  <p>Don’t write document or policy numbers here, only a name and a date, which is enough for a reminder. Send your child or partner what needs renewing, or print it. The list is saved only on your phone. More for your money: <a class="gold" href="/kesef/mismachim/en/">Money document organizer</a>.</p>
+  <h2>Passport validity: check before booking a flight</h2>
+  <p>The expiry date is printed on the passport’s details page. Before booking, check the validity for everyone in the family, since children’s passports are usually issued for a shorter period and are easy to miss. Some countries require at least six months of validity, so check your destination too. When it is all written here, the reminder arrives a month ahead, leaving time to renew calmly.</p>
+  <h2>Driver’s license, car test and insurance: what else expires</h2>
+  <p>It’s not only the passport. Driver’s license, car test, car and home insurance, parking permit, subscription or contract, and the warranty on something you bought: each has its own date. Tap the document type, enter whose it is and when it expires, and optionally where it is kept. The list shows what is about to expire.</p>
+  <h3>Why it is free and needs no sign-up</h3>
+  <p>A list like this is a private family matter. So there is no sign-up, no ads, and the list is not sent anywhere. You can print it, or send your child or partner just what needs renewing. Changing phones? All the home tools can be backed up in one tap.</p>
+  <p>More for the home: <a class="gold" href="/bait/mazgan/en/">AC remote from your phone</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I remember when my passport expires?</summary><p>Write the date in the list and add a calendar reminder. It arrives a month ahead.</p></details>
+  <details><summary>Do I have to write an ID number?</summary><p>No. Only the document name and the expiry date.</p></details>
+  <details><summary>Can I record product warranties?</summary><p>Yes, and also insurance, car test, parking permit and subscriptions or contracts.</p></details>
+  <details><summary>Do you save my list?</summary><p>No. It is saved only on your phone.</p></details>
+  <details><summary>Where do I see the passport expiry date?</summary><p>It is printed on the passport’s details page, next to the photo. Enter it here once and the reminder arrives a month ahead. Some countries require at least six months of validity, so check your destination in advance.</p></details>
+  <details><summary>Need a photo to renew a passport or for a visa?</summary><p>In Israel the photo is taken at the Population Authority office, but for another country’s passport, a visa or certificates you can make one on your phone: <a class="gold" href="/kelim/machshev/pasport/en/">Passport photo online</a>.</p></details>
+</section>
+<!--/seo-txt-->

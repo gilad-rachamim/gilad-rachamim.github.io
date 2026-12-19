@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "bait",
+ "nav": "toranut",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "bait_toranut_en",
+ "title": "Chore chart maker for families, printable and free | Gilad Rachamim's tools",
+ "description": "Chore chart maker for home: dishes, trash, table, pickups. Enter who and what, and turns rotate weekly. Print, save as image or share on WhatsApp. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How does the rotation work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Rotating chores switch between household members every week automatically, so the split is fair.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print the chart?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Print it for the fridge or save it as an image.\"}}, {\"@type\": \"Question\", \"name\": \"What if someone was away?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Shift the rotation by one and carry on from there.\"}}, {\"@type\": \"Question\", \"name\": \"How do two people see the same chart?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Send a link with the whole chart inside. The other person taps \\\"Import\\\", and it is saved on their phone too.\"}}, {\"@type\": \"Question\", \"name\": \"Does the chart change by itself?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The rotation changes every week, with no manual updating.\"}}, {\"@type\": \"Question\", \"name\": \"Can roommates use it?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Enter your roommates instead of family members, and the chart divides the work among everyone.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script>",
+ "og_title": "Chore chart maker – the rotation moves by itself",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "a chore chart",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Family chore chart maker</h1>
+  <p class="sub">Who washes dishes, who takes out the trash, who does pickup. Write it once, and the turns rotate every week so it stays fair.</p>
+</header>
+<div class="tool bt">
+  <h2 class="no-print">Today</h2>
+  <div class="tr-today no-print" id="tr-today"></div>
+  <div class="tools no-print">
+    <a class="btn btn-gold btn-sm" href="#" id="tr-wa-today" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send who does what today</a>
+  </div>
+
+  <div class="row no-print" style="margin-top:1.6rem">
+    <button class="btn btn-line btn-sm" type="button" id="tr-prev" aria-label="Previous week">→</button>
+    <b id="tr-week" style="text-align:center;color:var(--cream);font-family:var(--serif);font-size:1.2rem"></b>
+    <button class="btn btn-line btn-sm" type="button" id="tr-next" aria-label="Next week">←</button>
+  </div>
+  <div class="paper print-me" id="tr-card"></div>
+  <div class="tools no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="tr-print">🖨️ Print for the fridge</button>
+    <button class="btn btn-line btn-sm" type="button" id="tr-img">Save as image</button>
+    <a class="btn btn-line btn-sm" href="#" id="tr-wa-week" target="_blank" rel="noopener">Send the whole week</a>
+  </div>
+
+  <div id="tr-edit" class="no-print">
+    <h2>Who’s at home</h2>
+    <div class="row"><input id="tr-fam" type="text" maxlength="30" placeholder="Family name (for the title)" aria-label="Family name"></div>
+    <div class="tr-ed" id="tr-people" style="margin-top:.5rem"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tr-padd">+ Someone else</button></div>
+
+    <h2>The chores <small>Daily or weekly, rotating or fixed to one person</small></h2>
+    <div id="tr-chores"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tr-cadd">+ Another chore</button></div>
+
+    <h2>On which days</h2>
+    <div class="chips" id="tr-days"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:1rem"><button class="btn btn-line btn-sm" type="button" id="tr-shift">Shift the rotation by one</button></div>
+    <p class="muted" style="margin-top:.3rem">Someone was away this week? Shift the rotation by one and carry on from there.</p>
+  </div>
+  <section class="box no-print bt-sync" aria-labelledby="tr-sync-h">
+    <h2 id="tr-sync-h">The same chart on your partner’s phone too</h2>
+    <p class="muted">The chart is saved only on this phone. To have it on your partner’s too, send a link with the whole chart inside. They open it, tap "Import", and you both have the same chart. Changed something? Send again.</p>
+    <div class="tools"><a class="btn btn-gold btn-sm" href="#" id="tr-sync-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to my partner</a><button class="btn btn-line btn-sm" type="button" id="tr-sync-copy">Copy the link</button></div>
+  </section>
+  <p class="disclaimer no-print">The chart travels only through the link you send. There is no server, and no one else sees it.</p>
+  <p class="k-next no-print">💾 The chart is saved only on this phone. Changing phones, or want it on a computer too? <a class="gold" href="/bait/#gibui">Back up all the home tools in one click →</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Family chore chart: the rotation changes every week by itself, with a fridge printout. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+
+<p class="k-next no-print">🏢 A cleaning rota for the building’s stairwell? Write the notice to residents here: <a href="/bait/hodaa-ladayarim/en/">A notice to residents to hang by the elevator</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Sharing house chores without arguments</h2>
+  <p>Who washes dishes, who takes out the trash, who sets the table and who does pickup. When it is written on the fridge, there is nothing to argue about. The chart suits families with children, couples who want a fair split and roommates.</p>
+  <h3>How to build the chart</h3>
+  <p>Write who is at home, then the chores. For each one choose daily or weekly and on which days, and whether it rotates among everyone or belongs to one person. You write it once.</p>
+  <h3>The rotation changes by itself</h3>
+  <p>Every week the rotation moves, so no one is stuck with the same chore, which keeps it fair. Someone was away this week? Shift the rotation by one and carry on. The top of the page shows who does what today.</p>
+  <h3>For the fridge and WhatsApp</h3>
+  <p>Print the chart for the fridge or save it as an image. You can send who does what today, or the whole week, on WhatsApp. To get it on your partner’s phone, send a link with the whole chart inside; they tap "Import" and you both have it.</p>
+  <h3>Privacy</h3>
+  <p>The chart is saved only on this phone. There is no server, and it travels only through the link you send. The tool is free, with no sign-up and no ads. For little ones there is also a morning and evening routine chart with pictures and stars.</p>
+  <h3>How to divide household chores fairly</h3>
+  <p>Write down every task, including the small ones (taking out the trash, setting the table, emptying the dishwasher), and everyone at home who can help. The chart rotates the tasks weekly, so no one is stuck with the least pleasant one. Young children get easy tasks and older ones harder ones. Hang it on the fridge, and in the morning send who does what today to the family group.</p>
+  <h3>Chore ideas by age</h3>
+  <p>Ages 3–5: tidy toys, bring laundry to the basket. 6–9: set and clear the table, feed a pet. 10 and up: wash dishes, take out the trash, vacuum.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How does the rotation work?</summary><p>Rotating chores switch between household members every week automatically, so the split is fair.</p></details>
+  <details><summary>Can I print the chart?</summary><p>Yes. Print it for the fridge or save it as an image.</p></details>
+  <details><summary>What if someone was away?</summary><p>Shift the rotation by one and carry on from there.</p></details>
+  <details><summary>How do two people see the same chart?</summary><p>Send a link with the whole chart inside. The other person taps "Import", and it is saved on their phone too.</p></details>
+  <details><summary>Does the chart change by itself?</summary><p>Yes. The rotation changes every week, with no manual updating.</p></details>
+  <details><summary>Can roommates use it?</summary><p>Yes. Enter your roommates instead of family members, and the chart divides the work among everyone.</p></details>
+</section>
+<!--/seo-txt-->

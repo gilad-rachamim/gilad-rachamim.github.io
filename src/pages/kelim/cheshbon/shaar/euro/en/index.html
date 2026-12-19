@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "cheshbon_shaar_euro_en",
+ "title": "Euro to shekel converter and today's euro rate | Gilad Rachamim's tools",
+ "description": "Euro to shekel converter at the Bank of Israel representative rate for today or any date, both directions. Rate differences, Excel lists, free, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the euro rate today?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The latest representative euro rate appears at the top of the page, with the date the Bank of Israel published it. On days with no publication (Friday, Shabbat and holidays) the last published rate is shown.\"}}, {\"@type\": \"Question\", \"name\": \"How do you convert euros to shekels?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiply the amount in euros by the representative rate. In the converter on this page, type the amount and the result in shekels appears right away. For the other direction choose \\\"From shekels to the currency\\\".\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between the representative rate and the bank rate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The representative rate is the official Bank of Israel rate, set once a day. A bank or money changer buys and sells at a rate that includes a margin and a fee, so it is a little different.\"}}, {\"@type\": \"Question\", \"name\": \"Can I check the euro rate on a past date?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose a date in the \\\"At the rate of this date\\\" field, and the tool shows the representative rate for that day, or for the last business day before it.\"}}, {\"@type\": \"Question\", \"name\": \"Where does the data come from?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From the Bank of Israel, the official representative rates. They pass through a small server of this site that caches them, because the Bank of Israel does not let the browser read them directly.\"}}, {\"@type\": \"Question\", \"name\": \"Is checking the euro rate here free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The rate, the converter and the rate differences are free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-en.js\" defer></script><script src=\"/assets/cheshbon-shaar-en.js\" defer></script>",
+ "og_title": "Euro to shekel converter – and today's euro rate",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Accountants and tax advisors",
+   "/kelim/cheshbon/en/"
+  ],
+  [
+   "Representative rate",
+   "/kelim/cheshbon/shaar/en/"
+  ],
+  [
+   "Euro rate",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Euro to shekel converter: today’s rate</h1>
+  <p class="sub">The Bank of Israel representative rate for the euro, for today and any date. Type an amount to see what it is in shekels, or how many euros your shekels get.</p>
+</header>
+
+<div class="tool ch" id="shaar" data-cur="EUR">
+  <div class="res" id="sh-today" aria-live="polite"><p class="hint">Loading the representative rate…</p></div>
+
+  <div class="seg no-print" id="sh-mode" role="group" aria-label="What would you like to do">
+    <button type="button" data-v="conv" aria-pressed="true">Convert an amount</button>
+    <button type="button" data-v="diff" aria-pressed="false">Rate differences</button>
+    <button type="button" data-v="many" aria-pressed="false">List from Excel</button>
+  </div>
+
+  <form class="k-form" id="sh-conv" novalidate>
+    <div class="row2">
+      <div class="field"><label for="sh-amt">Amount</label><input id="sh-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="1,000"></div>
+      <div class="field"><label for="sh-cur">Currency</label><select id="sh-cur"></select></div>
+      <div class="field"><label for="sh-date">At the rate of this date</label><input id="sh-date" type="date"></div>
+      <div class="field"><label for="sh-dir">Direction</label><select id="sh-dir"><option value="to">From the currency to shekels</option><option value="from">From shekels to the currency</option></select></div>
+    </div>
+  </form>
+  <div class="res" id="sh-res" aria-live="polite"></div>
+
+  <form class="k-form" id="sh-diff" novalidate hidden>
+    <h2>Exchange rate differences between invoice and payment</h2>
+    <div class="row2">
+      <div class="field"><label for="sd-amt">Amount in foreign currency</label><input id="sd-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="sd-cur">Currency</label><select id="sd-cur"></select></div>
+      <div class="field"><label for="sd-d1">Invoice date</label><input id="sd-d1" type="date"></div>
+      <div class="field"><label for="sd-d2">Payment date</label><input id="sd-d2" type="date"></div>
+    </div>
+  </form>
+  <div class="res" id="sd-res" aria-live="polite" hidden></div>
+
+  <form class="k-form" id="sh-many" novalidate hidden>
+    <h2>List of foreign-currency invoices</h2>
+    <div class="field"><label for="sm-list">Paste from Excel: date · amount · currency (USD, EUR, $, €) on each line. A description is optional.</label>
+      <textarea id="sm-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="sm-go">Convert the whole list</button></div>
+    <p class="msg" id="sm-msg" aria-live="polite"></p>
+  </form>
+  <div id="sm-out" hidden></div>
+
+  <p class="src">Source: Bank of Israel – the representative rates it publishes every business day. On a day with no rate (Friday, Shabbat, holiday, or before today's publication) the last representative rate published before it is used, and the tool says which date it is from. The rates come through a small server of this site, because the Bank of Israel does not let the browser read them directly; the amounts you type are not sent anywhere.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Bank of Israel representative rate for today and any date, with a converter and rate differences – free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Today's euro rate, straight from the Bank of Israel</h2>
+  <p>The top of the page shows the representative euro rate as published by the Bank of Israel, with its date. A representative rate is the official rate the Bank of Israel sets once a day, based on trading in the currency market. It is used to calculate invoices, contracts, reimbursing expenses incurred abroad and reports to the Tax Authority. The rate is updated every business day, and on Friday, Shabbat and holidays the last published rate remains.</p>
+  <h3>Convert euro to shekel and shekel to euro</h3>
+  <p>Type an amount in euros and see what it is worth in shekels at the representative rate. Want to know how many euros you will get for an amount in shekels? Switch the direction to "From shekels to the currency". You can choose any past date, such as the invoice date, and see that day's rate. The tool remembers your choice on the phone, so next time it opens straight on the euro.</p>
+  <h3>Why do you get a different rate at the bank?</h3>
+  <p>At a bank, a money changer or with a credit card you pay at a buying or selling rate that includes a fee and a margin. So the amount you get there will differ a little from the representative rate. The representative rate is the fair point of comparison: when comparing money changers, check how far each one is from it.</p>
+  <h3>For accountants and businesses</h3>
+  <p>The buttons above the converter also offer a rate difference calculation between the invoice date and the payment date, and conversion of a whole list of amounts and dates from Excel. All calculations are done on your phone. For the dollar and 12 more currencies: <a class="gold" href="/kelim/cheshbon/shaar/en/">Today's dollar rate and representative rate</a>, and for a quick conversion from dollars: <a class="gold" href="/kelim/cheshbon/shaar/dolar-leshekel/en/">Dollar to shekel converter</a>.</p>
+  <h3>Example: how much is 100 euros in shekels?</h3>
+  <p>If the representative euro rate is ₪3.50, 100 euros are worth ₪350, and 1,000 euros are worth ₪3,500. In the other direction you divide: ₪1,000 divided by 3.50 is about 286 euros. In the converter above, type the amount, and it is calculated at today's rate.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the euro rate today?</summary><p>The latest representative euro rate appears at the top of the page, with the date the Bank of Israel published it. On days with no publication (Friday, Shabbat and holidays) the last published rate is shown.</p></details>
+  <details><summary>How do you convert euros to shekels?</summary><p>Multiply the amount in euros by the representative rate. In the converter on this page, type the amount and the result in shekels appears right away. For the other direction choose "From shekels to the currency".</p></details>
+  <details><summary>What is the difference between the representative rate and the bank rate?</summary><p>The representative rate is the official Bank of Israel rate, set once a day. A bank or money changer buys and sells at a rate that includes a margin and a fee, so it is a little different.</p></details>
+  <details><summary>Can I check the euro rate on a past date?</summary><p>Yes. Choose a date in the "At the rate of this date" field, and the tool shows the representative rate for that day, or for the last business day before it.</p></details>
+  <details><summary>Where does the data come from?</summary><p>From the Bank of Israel, the official representative rates. They pass through a small server of this site that caches them, because the Bank of Israel does not let the browser read them directly.</p></details>
+  <details><summary>Is checking the euro rate here free?</summary><p>Yes. The rate, the converter and the rate differences are free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

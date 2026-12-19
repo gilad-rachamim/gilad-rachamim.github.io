@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "yeladim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "yeladim_en",
+ "title": "Kids Allowance Tracker and Child Savings Calculator | Money tools",
+ "description": "Kids allowance tracker and savings calculator: enter each child, the monthly deposit and return, and see what each will have. Free, no sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I calculate what my child will have at 18?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter the child's age, the monthly deposit, the amount already saved and the return you assume. The calculator shows the sum at age 18, 21 or 25.\"}}, {\"@type\": \"Question\", \"name\": \"What return should I enter?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The return is only an assumption, and nobody knows it in advance. 0% is like keeping the money in a jar at home. It is worth trying a few options.\"}}, {\"@type\": \"Question\", \"name\": \"Does the calculator recommend where to save?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is a calculator, not advice. Check where to save and in which track with the bank or a qualified advisor.\"}}, {\"@type\": \"Question\", \"name\": \"Do you store the numbers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"What is Savings for Every Child?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A National Insurance program that deposits a monthly amount into savings for every child up to age 18. Parents can add a deposit from the child allowance.\"}}, {\"@type\": \"Question\", \"name\": \"What return should I enter in the calculator?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No return is guaranteed. Try a few scenarios, such as 2%, 4% and 6%, to see the range.\"}}]}</script>",
+ "og_title": "Kids allowance tracker – what each child will have at 18",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Savings for the children",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Kids allowance tracker and savings calculator</h1>
+  <p class="sub">How much to put aside for each child every month, and how much will be waiting when they grow up. A small amount over many years becomes a large one.</p>
+</header>
+
+<div class="tool" id="yeladim">
+  <section class="box">
+    <h2>How much to put in</h2>
+    <div class="field" style="margin-top:.6rem"><span class="label">How to split it</span>
+      <div class="seg" id="y-mode" role="group" aria-label="How to split it">
+        <button type="button" data-m="each" aria-pressed="true">An amount for each child</button>
+        <button type="button" data-m="split" aria-pressed="false">One amount, split equally</button>
+      </div>
+    </div>
+    <div class="field" id="y-total-wrap" style="margin-top:.7rem" hidden><label for="y-total">Monthly total for all children (₪)</label><input id="y-total" class="num-in" type="text" inputmode="decimal" placeholder="300"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="y-rate">Annual return (%)</label><input id="y-rate" class="num-in" type="text" inputmode="decimal" placeholder="4"></div>
+      <div class="field"><label for="y-age">Until age</label><select id="y-age"><option>18</option><option>21</option><option>25</option></select></div>
+    </div>
+    <p class="note" style="margin-top:.4rem">The return is only an assumption. 0% = a jar at home. Nobody knows in advance what the real return will be.</p>
+  </section>
+
+  <section class="box">
+    <h2>The children <small id="y-month-sum"></small></h2>
+    <p class="note">Name, current age, amount already saved and monthly deposit.</p>
+    <div class="lrows" id="y-kids"></div>
+    <button class="add" type="button" id="y-add">+ Add child</button>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="y-lbl">All together, when they reach 18</div>
+    <div class="big" id="y-big">₪0</div>
+    <div class="sub2" id="y-sub"></div>
+    <div class="ykids" id="y-res"></div>
+  </section>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>The state deposits a small amount every month for each child in the National Insurance (Bituach Leumi) "Savings for Every Child" program, and you can add to it. You do not need to enter that money here unless you want the full picture.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Saved only on your phone.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="yeladim">Delete from this phone</button></div>
+</div>
+
+<p class="not-advice"><b>This is a calculator, not advice.</b> Where to save and in which track is worth checking with the bank or a qualified advisor.</p>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Children's savings: an Android app, free to download</h2>
+  <div class="ap-card ap-one" style="--ap:#c2410c">
+    <img src="/assets/apps/icon-yeladim-96.webp" srcset="/assets/apps/icon-yeladim-96.webp 1x, /assets/apps/icon-yeladim-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Children's savings app icon">
+    <p>Weekly pocket money, goals and compound interest</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.yeladim&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dyeladim_app" target="_blank" rel="noopener" data-app-dl="yeladim" data-mv="app_yeladim_tool" aria-label="Get it on Google Play: Children's savings"><span aria-hidden="true">▶</span> Get it on Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How much should you save for your children each month</h2>
+  <p>A small amount over many years becomes a large one. The calculator suits parents of young children who want to know what will be waiting when they grow up, grandparents who want to open savings for their grandchildren, and anyone already saving who wants to see the picture.</p>
+  <h3>How to use it</h3>
+  <p>Choose how to split it: a separate amount for each child, or one amount for all, divided equally. Enter the monthly deposit and the annual return you assume. For each child enter name, current age, amount already saved and monthly deposit. Choose the age you are saving until: 18, 21 or 25. The calculator shows how much each child will have, and the total for all of them.</p>
+  <h3>About the return</h3>
+  <p>The return is only an assumption. Nobody knows in advance what the real return will be. Zero percent is like a jar at home: what you put in is what you will have. Try a few numbers and see how big the difference is over the years.</p>
+  <h3>The state's Savings for Every Child program</h3>
+  <p>The state deposits a small amount every month for each child in the National Insurance (Bituach Leumi) "Savings for Every Child" program, and you can add to it. You do not have to enter this money in the calculator unless you want the full picture.</p>
+  <p>This is a calculator, not advice. Check with the bank or a qualified advisor where to save and in which track. The numbers are saved only on your phone, and the calculator is free with no sign-up. Want to save together with the children toward one goal? There is also "The family challenge".</p>
+  <h3>What compound interest does for a child's savings</h3>
+  <p>When you start saving at a young age, time does most of the work: each year's earnings join the principal and earn on their own the following year. That is why the same monthly amount started at birth adds up to far more than one started at age ten. In Israel there is also the Bituach Leumi "Savings for Every Child" program, and you can add a deposit to it from the child allowance. The tool is a calculator, not advice: actual returns vary.</p>
+  <h3>Why start early</h3>
+  <p>With children's savings, time does most of the work. Money deposited when a child is one works for seventeen years until age 18, while money deposited at 15 works for only three. So a small deposit that starts early can reach a similar sum to a large one that starts late. You can see this in the calculator: enter the same monthly amount for a young child and an older one and compare.</p>
+  <h3>Same deposit, a different sum for each child</h3>
+  <p>A family that puts the same amount aside each month for every child will see that the youngest reaches a higher sum than the oldest, simply because there are more years of saving. If you want all the children to reach a similar sum, try a higher deposit for the older child in the calculator and see the result right away.</p>
+  <h3>What the calculator does not do</h3>
+  <p>The calculator does not recommend a fund, a track or an investment house, and it is not investment advice. The return you enter is your own assumption; in reality returns change from year to year and can also be negative. It has one purpose: to give a simple picture of the orders of magnitude, so you can decide how much to put aside each month. Everything is free, with no sign-up and no ads.</p>
+  <h3>Tip: update once a year</h3>
+  <p>Once a year, for example on each child's birthday, open the calculator and update the amount already saved and the monthly deposit. That way you see whether you are on track for the goal you set, and whether to add a little or carry on as usual. Even a small change in the deposit, made early, adds up to a meaningful sum by the time the child grows up.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I calculate what my child will have at 18?</summary><p>Enter the child's age, the monthly deposit, the amount already saved and the return you assume. The calculator shows the sum at age 18, 21 or 25.</p></details>
+  <details><summary>What return should I enter?</summary><p>The return is only an assumption, and nobody knows it in advance. 0% is like keeping the money in a jar at home. It is worth trying a few options.</p></details>
+  <details><summary>Does the calculator recommend where to save?</summary><p>No. It is a calculator, not advice. Check where to save and in which track with the bank or a qualified advisor.</p></details>
+  <details><summary>Do you store the numbers?</summary><p>No. It is saved only on your phone.</p></details>
+  <details><summary>What is Savings for Every Child?</summary><p>A National Insurance program that deposits a monthly amount into savings for every child up to age 18. Parents can add a deposit from the child allowance.</p></details>
+  <details><summary>What return should I enter in the calculator?</summary><p>No return is guaranteed. Try a few scenarios, such as 2%, 4% and 6%, to see the range.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Children's savings: how much to put aside for each child each month, and what they will have at 18. A free tool}}
