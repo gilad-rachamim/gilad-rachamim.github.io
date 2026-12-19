@@ -36,7 +36,7 @@
     </div>
     <label class="vp-chk"><input type="checkbox" id="vp-pon" name="pon" checked> <span>Diapo avec le verset d’ouverture de la paracha</span></label>
     <div class="field" id="vp-pasuk-f"><label for="vp-pasuk">Le verset <span class="opt">(récupéré automatiquement sur Sefaria, modifiable)</span></label><textarea id="vp-pasuk" name="pasuk" maxlength="400"></textarea><small class="vp-st" id="vp-ref"></small></div>
-    <div class="field"><label for="vp-body">Le dvar Torah de la semaine</label><textarea id="vp-body" name="body" required maxlength="5000" placeholder="Collez ici le dvar Torah. Chaque phrase ou paire de phrases formera une diapo. Jusqu’à 8 à 10 phrases recommandées, pour que la vidéo reste courte."></textarea></div>
+    <div class="field"><label for="vp-body">Le dvar Torah de la semaine</label><textarea id="vp-body" name="body" required maxlength="5000" placeholder="Collez ici le dvar Torah. Chaque phrase ou paire de phrases formera une diapo. Nous conseillons 8 à 10 phrases au maximum, pour que la vidéo reste courte."></textarea></div>
     <div class="vd-row">
       <div class="field"><label for="vp-rav">Signature</label><input id="vp-rav" name="rav" type="text" maxlength="50" placeholder="Rav Moshé Cohen · Synagogue Ohel Itzhak"></div>
       <div class="field" id="vp-unit-f" hidden><label for="vp-unit">Nom de l’unité</label><input id="vp-unit" name="unit" type="text" maxlength="50" placeholder="Brigade Givati · bataillon Tsabar"></div>
@@ -59,7 +59,7 @@
   <div id="vd-stage"><canvas id="vd-canvas" width="720" height="1280" role="img" aria-label="Aperçu de la vidéo"></canvas></div>
   <p id="vd-info" aria-live="polite"></p>
   <div class="share-row">
-    <button class="btn btn-line btn-sm" type="button" id="vd-play">▶ Voir avant</button>
+    <button class="btn btn-line btn-sm" type="button" id="vd-play">▶ Aperçu</button>
     <button class="btn btn-gold btn-sm" type="button" id="vd-make">Créer la vidéo</button>
     <button class="btn btn-line btn-sm" type="button" id="vd-shuffle">Autres images</button>
   </div>
@@ -69,7 +69,7 @@
     <video id="vd-video" controls playsinline></video>
     <div class="share-row">
       <button class="btn btn-gold btn-sm" type="button" id="vd-share"><svg class="ic"><use href="#wa"/></svg> Partager sur WhatsApp</button>
-      <button class="btn btn-line btn-sm" type="button" id="vd-dl">Sauvegarder la vidéo</button>
+      <button class="btn btn-line btn-sm" type="button" id="vd-dl">Enregistrer la vidéo</button>
     </div>
     <p class="ios-tip" id="vd-tip" hidden>La vidéo est enregistrée. Ouvrez maintenant WhatsApp et joignez-la depuis la galerie ou les fichiers.</p>
     <p class="disclaimer" id="vd-fmt"></p>
