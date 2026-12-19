@@ -1,0 +1,119 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "poter_fr",
+ "title": "Résoudre un exercice de maths du bac israélien, étape par étape | Les outils de Gilad Rachamim",
+ "description": "Résoudre un exercice de maths du bagrout (3, 4 ou 5 unités) : tapez-le, photographiez-le ou dictez-le et recevez la solution détaillée, étape par étape.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/vendor/katex/katex.min.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Peut-on photographier la question ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous pouvez photographier la question sur la feuille, la taper ou la dicter.\"}}, {\"@type\": \"Question\", \"name\": \"Les solutions sont-elles toujours justes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pas toujours. Le solveur s’appuie sur l’intelligence artificielle, chaque solution est donc vérifiée deux fois et reçoit un signe : ✓ Vérifié, ou ⚠️ À vérifier avec le professeur.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps faut-il pour obtenir une solution ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une longue question prend d’une à quelques minutes, car elle est résolue puis vérifiée. Pensez à laisser l’écran allumé.\"}}, {\"@type\": \"Question\", \"name\": \"Le solveur est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, gratuit et sans inscription. Il y a un quota quotidien gratuit ; une fois atteint, vous pourrez réessayer plus tard.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de questions peut-on poser par jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu’à 12 questions par jour et par appareil, pour que le service reste gratuit pour tous.\"}}, {\"@type\": \"Question\", \"name\": \"A-t-on le droit d’utiliser le solveur pendant le bagrout ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Au bagrout, le téléphone est interdit et seule une calculatrice scientifique non graphique est autorisée. Le solveur sert à apprendre à la maison.\"}}, {\"@type\": \"Question\", \"name\": \"Le solveur convient-il aux niveaux 3, 4 et 5 unités ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez en haut de l’outil le nombre d’unités que vous étudiez, puis entrez la question.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire si ma réponse diffère de celle du solveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parcourez la démarche complète et cherchez l’étape où les chemins se séparent. Si la solution porte la mention « À vérifier avec le professeur », interrogez votre professeur.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela fonctionne aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/katex/katex.min.js\"></script><script src=\"/assets/limudim-poter-fr.js\"></script>",
+ "og_title": "Le solveur – Résoudre un exercice de maths du bagrout, avec la démarche complète",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשבון לבגרות",
+   "/limudim/machshevon/"
+  ],
+  [
+   "Le solveur",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Résoudre un exercice de maths : le solveur, avec la démarche complète</h1>
+  <p class="sub">Entrez une question, même la plus difficile, et recevez une solution complète comme dans un cahier : question par question, avec la formule, le remplacement, le calcul et la réponse. Chaque solution est vérifiée deux fois avant de vous parvenir.</p>
+</header>
+
+<div class="tool" id="pt-app">
+  <div class="cx-exam" role="note">
+    <b>Pour apprendre, pas pour l’examen.</b> Ici, on apprend à résoudre, puis on résout seul. Au bagrout, seule une calculatrice scientifique <b>non graphique</b> est autorisée, et le téléphone est interdit. Le solveur s’appuie sur l’intelligence artificielle. Elle est très performante mais pas parfaite, chaque solution est donc contrôlée et reçoit un signe : <b>✓ Vérifié</b> ou <b>⚠️ À vérifier avec le professeur</b>.
+  </div>
+
+  <div class="panel" id="pt-in">
+    <div class="cx-lv" role="group" aria-label="Combien d’unités j’étudie">
+      <span>J’étudie :</span><button type="button" data-lv="3">3 unités</button><button type="button" data-lv="4">4 unités</button><button type="button" data-lv="5" class="on">5 unités</button>
+    </div>
+    <label for="pt-q" class="pt-lbl">La question</label>
+    <textarea id="pt-q" rows="6" placeholder="Tapez ou collez la question, avec toutes ses parties. Par exemple : soit la fonction f(x) = x·ln(2x). a. Déterminez son ensemble de définition. b. Trouvez ses extremums et précisez leur nature."></textarea>
+    <div class="pt-topics" role="group" aria-label="Exemples par thème">
+      <span>Vous pouvez poser n’importe quelle question. Un exemple par thème :</span>
+      <button type="button" data-ex="rakevet">🚆 Mouvement et trains</button><button type="button" data-ex="ahuzim">% Pourcentages et intérêts</button><button type="button" data-ex="mashik">📈 Étude et tangente</button><button type="button" data-ex="shetach">▱ Aire et intégrale</button><button type="button" data-ex="sidra">🔢 Suites</button><button type="button" data-ex="hastabrut">🎲 Probabilités</button><button type="button" data-ex="trigo">📐 Trigonométrie</button><button type="button" data-ex="avoda">🛠 Débit et travail</button>
+    </div>
+    <div class="pt-tools">
+      <label class="btn pt-photo" for="pt-file">📷 Photo de la question</label>
+      <input type="file" id="pt-file" accept="image/*" hidden>
+      <button type="button" class="btn pt-mic" id="pt-mic" aria-pressed="false">🎤 Dicter</button>
+    </div>
+    <div class="pt-img" id="pt-img" hidden>
+      <img id="pt-imgp" alt="La photo de la question">
+      <button type="button" class="linkish" id="pt-imgx">Retirer la photo</button>
+    </div>
+    <p class="note" id="pt-mic-note" hidden></p>
+    <button type="button" class="btn btn-gold pt-go" id="pt-go">Résoudre avec la démarche complète</button>
+    <p class="note pt-demo">Envie de voir à quoi ça ressemble ? <button type="button" class="linkish" id="pt-demo">Exemple : une question du bagrout d’été 2024 (4 unités)</button></p>
+  </div>
+
+  <div class="pt-wait" id="pt-wait" hidden aria-live="polite">
+    <div class="pt-spin" aria-hidden="true"></div>
+    <p id="pt-stage">Lecture de la question…</p>
+    <ol class="pt-stages" id="pt-stages">
+      <li data-s="0">Lecture de la question</li>
+      <li data-s="1">Résolution question par question</li>
+      <li data-s="2">La calculatrice remplace et vérifie les calculs</li>
+      <li data-s="3">Un second vérificateur résout à nouveau et compare</li>
+    </ol>
+    <p class="note">Une longue question prend d’une à quelques minutes. L’attente en vaut la peine, car la vérification est ainsi approfondie. Pensez à laisser l’écran allumé.</p>
+  </div>
+
+  <p class="pt-err" id="pt-err" role="alert" hidden></p>
+
+  <div id="pt-out" aria-live="polite"></div>
+
+  <details class="panel pt-how">
+    <summary><b>Comment le solveur se vérifie-t-il ?</b></summary>
+    <ol class="cx-steps">
+      <li><b>Premier solveur</b> Il rédige la démarche complète et, pour chaque question, des contrôles en écriture de calculatrice : remplacement de la solution dans l’équation, dérivée, intégrale.</li>
+      <li><b>La calculatrice</b> Elle effectue elle-même les contrôles, avec des nombres, sans intelligence artificielle. Par exemple : on remplace x par la valeur trouvée et on vérifie qu’on obtient 0, ou on contrôle la dérivée en plusieurs points.</li>
+      <li><b>Second vérificateur</b> Il résout à nouveau la question de son côté et compare la réponse de chaque partie.</li>
+      <li>Si quelque chose ne colle pas, le solveur reçoit les remarques et vérifie à nouveau. Ce n’est que lorsque tout concorde qu’apparaît <b>✓ Vérifié</b>.</li>
+    </ol>
+    <p class="note">Nous avons testé le solveur sur 12 questions des examens du bagrout d’été 2024 et d’été 2025, en 3, 4 et 5 unités (problème rédigé, analyse, fonctions exponentielles et logarithmiques, trigonométrie, vecteurs, nombres complexes et géométrie analytique). Il les a reçues à partir d’une photo de la question et a trouvé la bonne réponse à toutes les parties. Pour autant, même « Vérifié » n’est pas une garantie. Si vous avez obtenu une autre réponse, c’est une bonne occasion d’interroger le professeur.</p>
+  </details>
+
+  <p class="note pt-priv">Aucune information sur la personne qui pose la question n’est conservée. Une solution qui a passé la vérification (✓) est enregistrée d’après la question elle-même, pour que la prochaine personne qui la pose la reçoive immédiatement. Un compteur quotidien est aussi conservé, pour que le service reste gratuit pour tous : jusqu’à 12 questions par jour et par appareil. Vous préférez résoudre seul, avec une vérification de chaque étape ? <a class="gold" href="/limudim/machberet/">Le cahier (en hébreu)</a> vérifie chaque ligne et donne des indices. Envie de vous entraîner sans intelligence artificielle ? <a class="gold" href="/limudim/machshevon/">La calculatrice du bagrout (en hébreu)</a> résout les équations avec les étapes, et<a class="gold" href="/limudim/maslul/">Mon parcours (en hébreu)</a> vous fait travailler pas à pas.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Résoudre les questions de maths du bagrout, pour apprendre à la maison</h2>
+  <p>Le solveur est conçu pour les élèves qui préparent le bagrout de mathématiques en 3, 4 ou 5 unités et qui bloquent sur une question entière : problème de mouvement, étude de fonction, probabilités, suites ou trigonométrie. Tapez la question, photographiez-la sur la feuille ou dites-la à voix haute, et recevez une solution comme dans un cahier : pour chaque partie, la formule, le remplacement, le calcul et la réponse.</p>
+  <h3>Comment le solveur se vérifie</h3>
+  <p>Le solveur s’appuie sur l’intelligence artificielle, il ne se fie donc pas à lui-même. La calculatrice remplace les réponses et vérifie les calculs avec des nombres, et un second vérificateur résout à nouveau la question et compare. Une solution qui passe tous les contrôles reçoit ✓ Vérifié ; si quelque chose ne va pas, ⚠️ À vérifier avec le professeur s’affiche. Une longue question prend d’une à quelques minutes. Il y a un quota quotidien gratuit, et il arrive que le solveur, très sollicité, demande de réessayer plus tard.</p>
+  <h3>Bien apprendre avec un solveur</h3>
+  <p>Le mieux est d’essayer d’abord seul, puis seulement d’ouvrir la solution pour comparer. Une fois que vous avez compris, résolvez une question semblable sans aide. Le solveur sert à apprendre, pas à passer l’examen : au bagrout, le téléphone est interdit et seule une calculatrice scientifique non graphique est autorisée.</p>
+  <h3>Pour les parents et les professeurs</h3>
+  <p>Un parent qui ne se souvient plus du programme peut parcourir la solution pas à pas avec son enfant et lui demander pourquoi chaque étape est juste. Les professeurs peuvent s’en servir pour préparer le corrigé d’une question d’un ancien examen, et le vérifier eux-mêmes avant de le distribuer à la classe. Vous voulez voir avant d’essayer ? La page contient un exemple complet, une question du bagrout d’été 2024 en 4 unités, avec toutes ses parties.</p>
+  <h3>Vérifier une solution que vous avez rédigée</h3>
+  <p>Vous avez résolu seul et voulez savoir si c’est juste ? Entrez la question et comparez votre réponse à celle de chaque partie. Si vous trouvez autre chose, parcourez la démarche complète et cherchez où les chemins se séparent : le plus souvent, c’est une erreur de signe, un remplacement dans la mauvaise formule ou un ensemble de définition oublié. Si vous voulez une vérification de chaque ligne que vous écrivez, vous la trouverez dans le<a class="gold" href="/limudim/machberet/">cahier (en hébreu)</a>, qui donne un indice au lieu de la réponse.</p>
+  <h3>Quelles questions peut-on résoudre ?</h3>
+  <p>Vous pouvez poser une question sur tous les thèmes du programme : problèmes de mouvement et de travail, pourcentages et intérêts, suites arithmétiques et géométriques, probabilités, trigonométrie, études de fonctions avec dérivée et tangente, et aires à l’aide d’une intégrale. En 5 unités, il y a aussi les vecteurs, les nombres complexes et la géométrie analytique. Sous la zone de saisie, il y a un exemple par thème : un clic remplit une question modèle.</p>
+  <h3>Comment saisir une question pour qu’elle soit bien résolue</h3>
+  <p>Le plus important : entrez la question en entier, avec toutes les données et toutes les parties, car la partie b s’appuie souvent sur la réponse de la partie a. En photo, veillez à ce que la feuille soit droite et bien éclairée, et que toute la question soit dans l’image. Au clavier, écrivez les puissances avec ^, par exemple x^2, et la racine avec sqrt. Choisissez en haut le nombre d’unités que vous étudiez, pour que la démarche corresponde à votre programme.</p>
+  <h3>Résoudre des exercices de maths avant le bagrout</h3>
+  <p>Dans les semaines qui précèdent le bagrout, beaucoup d’élèves refont les sujets des années précédentes. Le solveur les y aide : résolvez seul une question du sujet, puis entrez dans le solveur celles sur lesquelles vous avez bloqué et étudiez la démarche. Ensuite, revenez à la même question un ou deux jours plus tard et refaites-la sans aide : vous verrez si la méthode est vraiment acquise. Le service est gratuit, sans inscription et sans publicité, avec un quota quotidien par appareil.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Peut-on photographier la question ?</summary><p>Oui. Vous pouvez photographier la question sur la feuille, la taper ou la dicter.</p></details>
+  <details><summary>Les solutions sont-elles toujours justes ?</summary><p>Pas toujours. Le solveur s’appuie sur l’intelligence artificielle, chaque solution est donc vérifiée deux fois et reçoit un signe : ✓ Vérifié, ou ⚠️ À vérifier avec le professeur.</p></details>
+  <details><summary>Combien de temps faut-il pour obtenir une solution ?</summary><p>Une longue question prend d’une à quelques minutes, car elle est résolue puis vérifiée. Pensez à laisser l’écran allumé.</p></details>
+  <details><summary>Le solveur est-il gratuit ?</summary><p>Oui, gratuit et sans inscription. Il y a un quota quotidien gratuit ; une fois atteint, vous pourrez réessayer plus tard.</p></details>
+  <details><summary>Combien de questions peut-on poser par jour ?</summary><p>Jusqu’à 12 questions par jour et par appareil, pour que le service reste gratuit pour tous.</p></details>
+  <details><summary>A-t-on le droit d’utiliser le solveur pendant le bagrout ?</summary><p>Non. Au bagrout, le téléphone est interdit et seule une calculatrice scientifique non graphique est autorisée. Le solveur sert à apprendre à la maison.</p></details>
+  <details><summary>Le solveur convient-il aux niveaux 3, 4 et 5 unités ?</summary><p>Oui. Choisissez en haut de l’outil le nombre d’unités que vous étudiez, puis entrez la question.</p></details>
+  <details><summary>Que faire si ma réponse diffère de celle du solveur ?</summary><p>Parcourez la démarche complète et cherchez l’étape où les chemins se séparent. Si la solution porte la mention « À vérifier avec le professeur », interrogez votre professeur.</p></details>
+  <details><summary>Est-ce que cela fonctionne aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

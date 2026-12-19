@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "ishurim_fr",
+ "title": "Confirmations de présence en ligne : qui vient et à combien | Les outils de Gilad Rachamim",
+ "description": "Confirmations de présence en ligne pour un petit événement : collez la liste des invités, notez qui vient et comptez les personnes. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.is-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1rem}.is-sum div{padding:.7rem .4rem;border:1px solid var(--gold-soft);border-radius:12px;text-align:center}.is-sum b{display:block;font-family:var(--serif);font-size:1.8rem;color:var(--cream)}.is-sum span{color:var(--body);font-size:.9rem}.is-list{list-style:none;display:grid;gap:.4rem;margin-top:1rem}.is-list li{display:grid;grid-template-columns:1fr auto;gap:.4rem .6rem;align-items:center;padding:.6rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.is-list .nm{font-size:1.05rem}.is-list .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.is-b{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}.is-b button{font:inherit;font-size:.92rem;padding:.3rem .7rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer}.is-b button[aria-pressed=true]{background:var(--cta,var(--gold));color:var(--ink);border-color:var(--gold);font-weight:700}.is-b input{width:4.2rem;padding:.3rem .4rem}.is-b label{color:var(--muted);font-size:.9rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment gérer les confirmations de présence gratuitement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez la liste des invités, notez qui vient et à combien, puis envoyez un rappel sur WhatsApp à ceux qui n’ont pas répondu. L’outil fait le compte tout seul.\"}}, {\"@type\": \"Question\", \"name\": \"L’outil envoie-t-il lui-même des messages aux invités ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le message s’ouvre dans votre WhatsApp et vous choisissez à qui l’envoyer.\"}}, {\"@type\": \"Question\", \"name\": \"Pour combien d’invités est-ce adapté ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour les petits et moyens événements, où vous connaissez les invités et pouvez noter vous-même leurs réponses.\"}}, {\"@type\": \"Question\", \"name\": \"La liste est-elle enregistrée chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elle n’est enregistrée que sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on coller une liste d’invités depuis WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Collez la liste, un nom par ligne, et chaque nom est ajouté.\"}}, {\"@type\": \"Question\", \"name\": \"Comment savoir combien de personnes viennent ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Indiquez pour chaque invité s’il vient ou non, et le nombre de personnes. Le total se met à jour tout seul.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire avec ceux qui n’ont pas répondu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur le rappel prêt et envoyez-le-leur sur WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela fonctionne aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/ishurim-fr.js\" defer></script>",
+ "og_title": "Confirmations de présence – combien serez-vous ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Amis et relations",
+   "/kelim/kesharim/fr/"
+  ],
+  [
+   "Confirmations de présence",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Confirmations de présence</h1>
+  <p class="sub">Pour un petit événement : brit mila, bar-mitsva, soirée entre amis ou Chabbat hatan. Une seule liste : qui vient, à combien, et qui n’a pas encore répondu.</p>
+</header>
+<p class="note" style="text-align:center;margin:0 0 1rem">Vous voulez que les invités répondent eux-mêmes depuis un lien WhatsApp ? <a class="gold" href="/kelim/eruim/ishurim/fr/">Confirmations de présence et liste d’invités →</a></p>
+<div class="tool">
+  <form class="k-form" id="is-form" novalidate>
+    <div class="field"><label for="is-event">Quel événement ?</label><input id="is-event" name="event" type="text" maxlength="60" placeholder="Chabbat hatan de Yossi, 21.11"></div>
+    <div class="field"><label for="is-names">Ajouter des invités <span class="opt">(un nom par ligne, vous pouvez coller une liste)</span></label><textarea id="is-names" maxlength="3000" placeholder="Famille Cohen&amp;#10;Dani et Ruthie&amp;#10;Papi et mamie"></textarea></div>
+    <button class="btn btn-gold btn-block" type="submit">Ajouter à la liste</button>
+  </form>
+  <div class="is-sum"><div><b id="is-yes">0</b><span>personnes attendues</span></div><div><b id="is-no">0</b><span>ne viennent pas</span></div><div><b id="is-wait">0</b><span>sans réponse</span></div></div>
+  <ul class="is-list" id="is-list"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="is-remind" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Rappel aux sans réponse</a>
+    <a class="btn btn-line btn-sm" href="#" id="is-wa" target="_blank" rel="noopener">Envoyer le bilan</a>
+    <button class="btn btn-line btn-sm" type="button" id="is-clear">Nouvel événement (effacer)</button>
+  </div>
+  <p class="disclaimer">Le message s’ouvre dans WhatsApp, et vous choisissez le destinataire. La liste n’est enregistrée que sur ce téléphone.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Confirmation de présence en ligne pour un petit événement : qui vient, à combien, qui n’a pas répondu. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Des confirmations de présence gratuites, sans système ni centre d’appels</h2>
+  <p>Pour un grand événement, on loue un système de confirmation payant. Pour un petit événement, comme une brit mila, une bar-mitsva à la maison, une soirée entre amis ou un Chabbat hatan, une liste bien tenue suffit : qui vient, à combien, et qui n’a pas encore répondu.</p>
+  <h3>Collez la liste des invités</h3>
+  <p>Un nom par ligne, ou collez toute une liste depuis WhatsApp. À côté de chaque invité, indiquez s’il vient, ne vient pas ou n’a pas encore répondu, et à combien. Le total en haut se met à jour tout seul.</p>
+  <h3>Rappel à ceux qui n’ont pas répondu</h3>
+  <p>Un clic ouvre dans WhatsApp un message de rappel prêt, et vous choisissez le destinataire. À la fin, envoyez le bilan à votre conjoint, au traiteur ou à la salle.</p>
+  <h3>Et ensuite ?</h3>
+  <p>Une fois que vous savez qui vient, passez au<a class="gold" href="/kelim/eruim/hoshava/fr/">plan de table</a>. Quant à l’invitation elle-même, créez-la avec<a class="gold" href="/kelim/eruim/hazmana/fr/">le générateur d’invitations</a>. La liste n’est enregistrée que sur votre téléphone.</p>
+  <h3>Comment ça marche</h3>
+  <p>Écrivez le nom de l’événement et collez la liste des invités, un nom par ligne. Vous pouvez coller une liste entière depuis WhatsApp ou Excel. À côté de chaque nom, indiquez s’il vient, ne vient pas ou n’a pas répondu, et à combien. Le bilan en haut se met à jour tout seul.</p>
+  <h3>Pour le traiteur et la salle</h3>
+  <p>« Envoyer le bilan » transmet par WhatsApp le nombre de personnes attendues et de réponses manquantes, à votre conjoint, au traiteur ou à la salle. À l’approche de l’événement, vous n’appelez que ceux qui n’ont pas répondu.</p>
+  <h3>Et pour un grand événement</h3>
+  <p>Pour un mariage ou un événement avec des centaines d’invités, le site propose un système de confirmation où les invités répondent eux-mêmes depuis un lien. La liste manuelle de cette page convient à un petit événement, où l’on connaît tout le monde.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les outils de Gilad Rachamim sont créés comme un acte de hessed : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Pour aider, envoyez la page à un ami à qui elle peut être utile. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/fr/">demander un nouvel outil</a>.</p>
+  <h3>Confirmation de présence pour un petit événement</h3>
+  <p>Pour un anniversaire, un Chabbat avec des invités, une brit mila à la maison ou des retrouvailles de promotion, nul besoin d’un système de confirmation payant. Collez la liste des invités et notez pour chacun s’il vient, ne vient pas ou n’a pas encore répondu. Vous voyez aussitôt combien de personnes sont attendues et vous envoyez un rappel prêt sur WhatsApp à ceux qui n’ont pas répondu. Pour un grand événement, avec une invitation mise en page et un lien pour les invités, il y a <a class="gold" href="/kelim/eruim/ishurim/fr/">les confirmations de présence pour événements</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment gérer les confirmations de présence gratuitement ?</summary><p>Collez la liste des invités, notez qui vient et à combien, puis envoyez un rappel sur WhatsApp à ceux qui n’ont pas répondu. L’outil fait le compte tout seul.</p></details>
+  <details><summary>L’outil envoie-t-il lui-même des messages aux invités ?</summary><p>Non. Le message s’ouvre dans votre WhatsApp et vous choisissez à qui l’envoyer.</p></details>
+  <details><summary>Pour combien d’invités est-ce adapté ?</summary><p>Pour les petits et moyens événements, où vous connaissez les invités et pouvez noter vous-même leurs réponses.</p></details>
+  <details><summary>La liste est-elle enregistrée chez vous ?</summary><p>Non. Elle n’est enregistrée que sur votre téléphone.</p></details>
+  <details><summary>Peut-on coller une liste d’invités depuis WhatsApp ?</summary><p>Oui. Collez la liste, un nom par ligne, et chaque nom est ajouté.</p></details>
+  <details><summary>Comment savoir combien de personnes viennent ?</summary><p>Indiquez pour chaque invité s’il vient ou non, et le nombre de personnes. Le total se met à jour tout seul.</p></details>
+  <details><summary>Que faire avec ceux qui n’ont pas répondu ?</summary><p>Cliquez sur le rappel prêt et envoyez-le-leur sur WhatsApp.</p></details>
+  <details><summary>Est-ce que cela fonctionne aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

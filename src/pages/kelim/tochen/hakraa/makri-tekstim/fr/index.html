@@ -1,0 +1,154 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tochen_hakraa_makri_fr",
+ "title": "Lecteur de texte à voix haute en hébreu : PDF et Word gratuits | Les outils de Gilad Rachamim",
+ "description": "Lecteur de texte à voix haute en hébreu : collez un texte ou un fichier et écoutez une voix d’homme ou de femme. MP3, gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Existe-t-il un lecteur de texte en hébreu gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, c’est cette page. Collez ou importez un document et écoutez-le, sans inscription et sans paiement.\"}}, {\"@type\": \"Question\", \"name\": \"Le lecteur fonctionne-t-il aussi sur iPhone et Android ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, directement depuis le navigateur, sans rien télécharger depuis la boutique d’applications.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on voir les mots pendant qu’ils sont prononcés ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. « Afficher le texte lu » ouvre le passage en cours en grands caractères.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce adapté à un enfant dyslexique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est un outil d’aide : il permet d’écouter et de lire en même temps et de maîtriser le rythme. Il ne remplace ni un diagnostic ni une prise en charge.\"}}, {\"@type\": \"Question\", \"name\": \"Le lecteur retient-il où je me suis arrêté ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Les lectures restent sur l’appareil sous « Mes lectures », et l’on reprend à la seconde près.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on choisir qui lit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, un lecteur ou une lectrice, et le choix se fait pour chaque document.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour préparer la lecture, oui. Un fichier déjà téléchargé sur l’appareil se lit aussi hors connexion.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-fr.js\" defer></script>",
+ "og_title": "Lecteur de texte à voix haute en hébreu – gratuit",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Création de contenu",
+   "/kelim/tochen/fr/"
+  ],
+  [
+   "Lire un texte en hébreu",
+   "/kelim/tochen/hakraa/fr/"
+  ],
+  [
+   "Lecteur de texte",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lecteur de texte à voix haute en hébreu – une voix humaine</h1>
+  <p class="sub">Un lecteur de texte à voix haute qui vous lit tout ce qui est écrit : message, article, document <bdi>PDF</bdi> ou livre entier. Choisissez une voix, appuyez et écoutez.</p>
+  <p class="hk-free">Gratuit · sans inscription · sans publicité · accessible au lecteur d’écran et au clavier</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. Le texte à lire</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Importer un fichier ou des images</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Photographier une page</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (même scanné), Word, texte, ou photos de pages depuis la galerie. Les scans et les images sont lus sur votre appareil.</p>
+    <label for="hk-src">Ou collez un texte ici :</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Qui lit</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Voix d’homme</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Voix de femme</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. Que lire</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Lecture intégrale, mot à mot</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Court aperçu vocal du document</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Convertir en fichier audio</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Arrêter la conversion</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Lire avec la voix de l’appareil</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Progression de la conversion"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Le lecteur</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Écouter</button>
+      <button type="button" class="btn btn-line" id="hk-back">Reculer de 15 secondes</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">Avancer de 15 secondes</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Chapitre précédent</button>
+      <button type="button" class="btn btn-line" id="hk-next">Chapitre suivant</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Vitesse de lecture</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Lent, ×0,75</option>
+        <option value="1" selected>Normal, ×1</option>
+        <option value="1.25">×1,25</option>
+        <option value="1.5">×1,5</option>
+        <option value="2">×2</option>
+        <option value="2.5">×2,5</option>
+        <option value="3">×3</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Télécharger en MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Chapitres</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Afficher le texte lu</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Texte en cours de lecture"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Mes lectures</h2>
+    <p class="note">Enregistrées uniquement sur cet appareil. Ouvrez-en une et reprenez l’écoute là où vous l’aviez arrêtée.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Intégrer l’outil à votre site (associations, bibliothèques et institutions)</summary>
+    <p class="note">Copiez cette ligne dans une page de votre site et l’outil y apparaît tel quel : gratuit, sans inscription et sans publicité.</p>
+    <label for="hk-embed-code" class="sr">Ligne d’intégration</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copier la ligne</button>
+  </details>
+  <p class="hk-by">Un outil du <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">projet d’outils de Gilad Rachamim</a> – gratuit, pour tous.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un lecteur de texte agréable à écouter</h2>
+  <p>Un bon lecteur de texte est celui dont on oublie que c’est un logiciel. Il ne se presse pas, n’avale pas la fin des mots et ne chante pas chaque phrase sur le même air. Celui-ci parle hébreu avec une voix humaine, et on peut l’écouter une heure d’affilée sans fatigue : à la maison, sur le trajet du travail ou avant de dormir, quand on a envie de fermer les yeux.</p>
+  <h3>Pour les enfants, les parents et les grands-parents</h3>
+  <p>Un enfant qui peine encore à lire écoute l’histoire ou la fiche d’exercices en suivant du doigt. Un parent occupé écoute le long message de l’école en pliant le linge. Une grand-mère que les petits caractères fatiguent entend le courrier de la koupat holim. Le bouton « Afficher le texte lu » agrandit les mots à l’écran pendant qu’ils sont prononcés.</p>
+  <h3>Un logiciel de lecture en hébreu sans installation</h3>
+  <p>Rien à télécharger : ouvrez la page dans Chrome, Safari, Edge ou Firefox, sur Android, iPhone ou ordinateur. Si vous l’utilisez chaque jour, ajoutez un raccourci à l’écran d’accueil et elle s’ouvre comme une app. Une fois la lecture lancée, vous pouvez éteindre l’écran et continuer d’écouter.</p>
+  <h3>Logiciel de lecture gratuit : ce que vous obtenez ici</h3>
+  <p>Pas de période d’essai qui expire, pas de filigrane sonore et pas de publicité au milieu. La seule limite est le volume quotidien de parole, partagé entre tous. Si le plafond est atteint, la voix intégrée du téléphone ou de l’ordinateur continue de lire le même texte, avec un son moins naturel.</p>
+  <h3>Troubles de la lecture, dyslexie et yeux fatigués</h3>
+  <p>Écouter tout en lisant aide beaucoup de personnes dyslexiques à garder le fil. Ralentissez sur un passage difficile, accélérez sur un passage connu et réécoutez un paragraphe autant de fois que vous voulez. Un élève peut préparer ainsi ses révisions à la maison, et un étudiant parcourir un article pendant un trajet.</p>
+  <h3>Avec NVDA, VoiceOver et TalkBack</h3>
+  <p>Les utilisateurs d’un lecteur d’écran trouveront ici des boutons dont le nom est annoncé à voix haute, un ordre de tabulation logique et des annonces d’état lues automatiquement. La page est vérifiée selon la norme israélienne 5568 et WCAG 2.2 niveau AA. Détails dans la<a class="gold" href="/kelim/negishut/">déclaration d’accessibilité (en hébreu)</a>.</p>
+  <h3>Ce que le lecteur ne sait pas faire</h3>
+  <p>Il ne lit pas le texte contenu dans une image : une photo de page ou un scan ne fonctionneront donc pas. Il ne visite pas un site à partir d’un lien ; copiez les paragraphes et collez-les. Et il ne convient pas aux documents confidentiels, car les phrases passent par le serveur vocal de Google pour devenir de la parole.</p>
+  <h3>Où un lecteur de texte fait gagner du temps</h3>
+  <p>Dans les transports en commun, quand lire donne le tournis. Pendant le sport ou la marche, avec un article gardé depuis le matin. En cuisine, les mains dans la pâte et la recette longue. Après une opération des yeux, ou un soir où l’écran fait déjà mal. Les nouveaux immigrants et les apprenants d’hébreu entendent comment se prononce une phrase entière et suivent l’écrit à vitesse lente. Et une enseignante peut préparer pour un élève qui en a besoin les consignes d’un devoir, pour qu’il les réécoute seul sans demander de l’aide à chaque fois.</p>
+  <h3>Commencer à écouter en moins d’une minute</h3>
+  <p>Ouvrez la page, collez ce que vous avez copié du message ou de l’article, appuyez sur le grand bouton et attendez quelques secondes. Inutile de comprendre les réglages : on peut donc le montrer une seule fois, même à quelqu’un qui n’aime pas les ordinateurs. Au bout de quelques jours, beaucoup découvrent qu’ils parviennent à parcourir des documents repoussés depuis des semaines, car l’oreille reste libre même quand les yeux et les mains sont occupés. Commencez par un court passage, choisissez un rythme confortable et allongez peu à peu.</p>
+  <p>D’autres façons d’écouter : <a class="gold" href="/kelim/tochen/hakraa/sfarim-muklatim/">Livre audio à partir d’un fichier (en hébreu)</a>, <a class="gold" href="/kelim/tochen/hakraa/pdf/">Lecteur de PDF à voix haute (en hébreu)</a>, <a class="gold" href="/kelim/tochen/hakraa/tekst-ledibur/fr/">Synthèse vocale</a>, <a class="gold" href="/kelim/tochen/hakraa/fr/">Page principale de la lecture</a>. Vous pouvez aussi consulter <a class="gold" href="/kelim/negishut/">les outils d’accessibilité (en hébreu)</a>, <a class="gold" href="/kelim/pratiut/">la confidentialité (en hébreu)</a> et<a class="gold" href="/kelim/">les autres outils (en hébreu)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Existe-t-il un lecteur de texte en hébreu gratuit ?</summary><p>Oui, c’est cette page. Collez ou importez un document et écoutez-le, sans inscription et sans paiement.</p></details>
+  <details><summary>Le lecteur fonctionne-t-il aussi sur iPhone et Android ?</summary><p>Oui, directement depuis le navigateur, sans rien télécharger depuis la boutique d’applications.</p></details>
+  <details><summary>Peut-on voir les mots pendant qu’ils sont prononcés ?</summary><p>Oui. « Afficher le texte lu » ouvre le passage en cours en grands caractères.</p></details>
+  <details><summary>Est-ce adapté à un enfant dyslexique ?</summary><p>C’est un outil d’aide : il permet d’écouter et de lire en même temps et de maîtriser le rythme. Il ne remplace ni un diagnostic ni une prise en charge.</p></details>
+  <details><summary>Le lecteur retient-il où je me suis arrêté ?</summary><p>Oui. Les lectures restent sur l’appareil sous « Mes lectures », et l’on reprend à la seconde près.</p></details>
+  <details><summary>Peut-on choisir qui lit ?</summary><p>Oui, un lecteur ou une lectrice, et le choix se fait pour chaque document.</p></details>
+  <details><summary>Faut-il internet ?</summary><p>Pour préparer la lecture, oui. Un fichier déjà téléchargé sur l’appareil se lit aussi hors connexion.</p></details>
+</section>
