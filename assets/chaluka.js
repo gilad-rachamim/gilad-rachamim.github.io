@@ -119,6 +119,14 @@
     TXT[ref].catch(function () { delete TXT[ref]; });
     return TXT[ref];
   }
+  // דף גמרא הוא שני עמודים: מביאים גם את עמוד ב׳ ומצרפים (ref של דף מסתיים ב-a; תמיד כ״ה מתחיל ב-b)
+  function getDaf(ref) {
+    if (!/\.\d+a$/.test(ref)) return getText(ref);
+    return Promise.all([getText(ref), getText(ref.replace(/a$/, 'b')).catch(function () { return null; })]).then(function (p) {
+      var a = p[0], b = p[1];
+      return b ? { text: a.text.concat([null], b.text), split: a.text.length, title: a.title, lic: a.lic, src: a.src } : a;
+    });
+  }
   var RD = null, rdSize = +(ls('chaluka-fs') || 0) || 1.35;
   function openReader(key) {
     var x = parse(key), set = SETS[x.set], url = set.url(x.i), ref = url.slice(SEF.length);
@@ -142,15 +150,23 @@
       '<div class="ch-rd-f">' + (isDone ? '' : '<button class="ch-btn go" data-rd="done">סיימתי ללמוד – למדתי</button>') + '<a class="ch-btn line" href="' + url + '" target="_blank" rel="noopener">לפתוח בספריא</a><p class="ch-rd-src"></p></div>';
     if (!RD.open) RD.showModal();
     used('read');
-    getText(ref).then(function (d) { RD._data = d; paint(); if (isG) getText('Rashi_on_' + ref).then(function (r) { RD._r = r; paint(); }, function () { var b = RD.querySelector('[data-rd=rashi]'); if (b) b.hidden = true; }); },
+    (isG ? getDaf(ref) : getText(ref)).then(function (d) { RD._data = d; paint(); if (isG) getDaf('Rashi_on_' + ref).then(function (r) { RD._r = r; paint(); }, function () { var b = RD.querySelector('[data-rd=rashi]'); if (b) b.hidden = true; }); },
       function () { RD.querySelector('.ch-rd-t').innerHTML = '<p class="ch-rd-w">אין כאן טקסט זמין לחלק הזה (או שהחיבור נכשל). אפשר לבדוק בספריא בכפתור למטה.</p>'; });
     function paint() {
       if (!RD._data) return;
-      var d = RD._data, r = RD._rashi && RD._r ? RD._r.text : null, h = '';
+      var d = RD._data, r = RD._rashi && RD._r ? RD._r : null, h = '';
       d.text.forEach(function (seg, i) {
+        if (seg === null && i === d.split) { h += '<h3>עמוד ב׳</h3>'; return; }
         var t = clean(flatTxt(seg)); if (!t) return;
         h += '<p class="ch-rd-p">' + (isG ? '' : '<span class="ch-rd-n">' + gem(i + 1) + '</span> ') + t + '</p>';
-        if (r && r[i]) { var rt = clean(flatTxt(r[i])); if (rt) h += '<p class="ch-rd-r"><span>רש״י</span> ' + rt + '</p>'; }
+        // רש״י מיושר לפי עמוד: בעמוד ב׳ סופרים מתחילת העמוד
+        var sr = null;
+        if (r) {
+          if (d.split == null) sr = r.text[i];
+          else if (i < d.split) sr = i < (r.split == null ? r.text.length : r.split) ? r.text[i] : null;
+          else if (r.split != null) sr = r.text[r.split + (i - d.split)];
+        }
+        if (sr) { var rt = clean(flatTxt(sr)); if (rt) h += '<p class="ch-rd-r"><span>רש״י</span> ' + rt + '</p>'; }
       });
       RD.querySelector('.ch-rd-t').innerHTML = h || '<p class="ch-rd-w">אין טקסט להצגה.</p>';
       var src = RD.querySelector('.ch-rd-src'), parts = ['מקור הטקסט: ספריא – ' + d.title + (d.lic ? ' (' + d.lic + ')' : '')];
