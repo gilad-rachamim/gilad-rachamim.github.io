@@ -1,4 +1,5 @@
 /* גשר טלפון↔מחשב – שלב 4: תמונות, קבצים וקישורים בשני הכיוונים. נטען ב-service worker אחרי gesher/link.js.
+ * קודם מנסים נתיב ישיר ברשת המקומית (gesher/direct.js, file-offer / file-direct). לא הצליח – ממשיכים בממסר:
  * קובץ עובר בחלקים של 192KB (≈256KB אחרי base64), כל חלק מוצפן לבד ומחכה לאישור (file-ack) לפני הבא.
  * טלפון → מחשב: החלקים מתחברים בזיכרון של gesher/offscreen.js; רק כשכולם הגיעו וה-SHA-256 תואם – נשמר ב"הורדות/מהטלפון".
  * מחשב → טלפון: מהלחיצה הימנית ("📲 שלח לטלפון") או מכרטיס הקבצים בדף הגשר.
@@ -82,6 +83,76 @@
       return finish(fid, f, part);
     }).catch(function (e) { dropIn(fid, String(e && e.message || 'err'), true); });
   }
+  // ---------- נתיב ישיר: טלפון → מחשב ----------
+  var direct = function (fid, stage, extra, room) { return L.send(Object.assign({ type: 'file-direct', fid: fid, stage: stage }, extra || {}), room); };
+  function onOffer(o) {
+    var fid = String(o.fid || ''), sz = +o.size || 0;
+    if (!okFid(fid) || o.dir !== 'to-pc' || inc[fid]) return;
+    var d = doneIn[fid];
+    if (d) return direct(fid, 'done', Object.assign({ ok: d.ok }, d.extra), o._r);
+    if (sz <= 0 || sz > MAX_SIZE || !chrome.offscreen) return direct(fid, 'no', null, o._r);
+    var f = inc[fid] = { name: safeName(o.name), mime: String(o.mime || 'application/octet-stream').slice(0, 100), size: sz, parts: 0, sha: String(o.sha || '').toLowerCase(), clip: !!o.clip, next: 0, last: Date.now(), busy: true, direct: true, room: o._r };
+    xfer(fid, { dir: 'in', name: f.name, size: sz, pct: 0, state: 'run', direct: true });
+    sweep();
+    direct(fid, 'start', null, f.room);
+    return off({ t: 'gesher-blob-pull', fid: fid, size: sz, offer: { ips: o.ips, port: o.port, tok: o.tok, k: o.k, rec: o.rec } }).then(function (r) {
+      if (inc[fid] !== f) return;                                       // בוטל באמצע
+      if (!r || !r.ok) throw new Error((r && r.why) || 'err');
+      f.last = Date.now();
+      return finish(fid, f, -1);
+    }).catch(function () {
+      if (inc[fid] !== f) return;
+      delete inc[fid];
+      off({ t: 'gesher-blob-drop', fid: fid }).catch(function () {});
+      chrome.notifications.clear('gesher:fin:' + fid);
+      xfer(fid, { pct: 0, direct: false });
+      direct(fid, 'fail', null, f.room);                                // הטלפון ישלח בחלקים
+      setTimeout(function () { if (!inc[fid] && !doneIn[fid]) chrome.storage.session.get('gXfer').then(function (s) { if ((s.gXfer || []).some(function (x) { return x.fid === fid && x.state === 'run'; })) xfer(fid, { state: 'err', why: 'idle' }); }); }, 100e3);
+    });
+  }
+  function directProg(fid, n) {
+    var f = inc[fid];
+    if (!f || !f.direct) return;
+    f.last = Date.now();
+    var pct = Math.min(99, Math.round(n * 100 / f.size));
+    prog('gesher:fin:' + fid, '📥 מקבל מהטלפון: ' + f.name, size(f.size) + ' · ' + pct + '%', pct, true);
+    xfer(fid, { pct: pct });
+  }
+  // ---------- נתיב ישיר: מחשב → טלפון (ההצעה והסיום; הבתים עצמם נשלחים מ-gesher/direct.js) ----------
+  function offerDirect(fid) {
+    var x = outs[fid];
+    if (!x || x.cancel) return Promise.resolve({ ok: false, why: 'cancel' });
+    x.direct = true; x.last = Date.now();
+    return waitPhone(x).then(function (on) {
+      if (x.cancel) return { ok: false, why: 'cancel' };
+      if (!on) { x.direct = false; return { ok: false }; }
+      return new Promise(function (res) {
+        var t = setTimeout(function () { x.offer = null; x.direct = false; res({ ok: false }); }, 4000);   // אפליקציה ישנה לא עונה
+        x.offer = function (o) {
+          clearTimeout(t); x.offer = null;
+          if (o.stage !== 'ready') { x.direct = false; return res({ ok: false }); }
+          res({ ok: true, offer: { ips: o.ips, port: o.port, tok: o.tok, k: o.k, rec: o.rec } });
+        };
+        L.send({ type: 'file-offer', dir: 'to-phone', fid: fid, name: x.name, mime: x.mime, size: x.size, sha: x.sha }, x.room).catch(function () {});
+      });
+    });
+  }
+  function directSent(fid, pct) {
+    var x = outs[fid];
+    if (!x) return;
+    x.last = Date.now();
+    if (x.notif) prog('gesher:fout:' + fid, '📤 שולח לטלפון: ' + x.name, size(x.size) + ' · ' + pct + '%', pct, true);
+    xfer(fid, { pct: pct });
+  }
+  function directEnd(fid, ok) {
+    var x = outs[fid];
+    if (!x) return Promise.resolve({ ok: false, why: 'cancel' });
+    x.direct = false; x.last = Date.now();
+    if (ok) outEnd(x, '', false);
+    return Promise.resolve({ ok: ok });
+  }
+  var directApi = { offer: offerDirect, prog: directSent, end: directEnd };
+
   function finish(fid, f, part) {
     return L.opts().then(function (op) {
       var clip = /^image\//.test(f.mime) && op.fileClip !== false && f.clip !== false;
@@ -94,7 +165,8 @@
         var extra = { done: true, saved: dl.ok, clip: !!r.clip };
         doneIn[fid] = { at: Date.now(), ok: true, extra: extra };
         var ks = Object.keys(doneIn); if (ks.length > 50) ks.slice(0, ks.length - 50).forEach(function (k) { delete doneIn[k]; });
-        ack(fid, part, true, extra, f.room);
+        if (part < 0) direct(fid, 'done', Object.assign({ ok: true }, extra), f.room);
+        else ack(fid, part, true, extra, f.room);
         xfer(fid, { pct: 100, state: dl.ok ? 'ok' : 'wait', dl: dl.id || null, clip: !!r.clip });
         chrome.notifications.create('gesher:fdone:' + fid, {
           type: 'basic', iconUrl: 'icon128.png',
@@ -144,7 +216,7 @@
       Object.keys(inc).forEach(function (k) { if (now - inc[k].last > IDLE) dropIn(k, 'idle', true); else any = true; });
       Object.keys(outs).forEach(function (k) {                     // דף הקבצים נסגר באמצע → לא נשארים תקועים על "שולח"
         var x = outs[k];
-        if (!x.waiter && now - (x.last || 0) > IDLE) outEnd(x, 'idle', true); else any = true;
+        if (!x.waiter && now - (x.last || 0) > (x.direct ? 3 * IDLE : IDLE)) outEnd(x, 'idle', true); else any = true;
       });
       Object.keys(pend).forEach(function (k) { if (now - pend[k].at > 10 * 60e3) { delete pend[k]; off({ t: 'gesher-blob-free', fid: k }).catch(function () {}); } else any = true; });
       if (!any) { clearInterval(sweepT); sweepT = null; }
@@ -245,11 +317,14 @@
       outs[s.fid].notif = true;
       prog('gesher:fout:' + s.fid, '📤 שולח לטלפון: ' + safeName(name), size(u8.length) + ' · 0%', 0, true);
       var i = 0;
-      return (function next() {
-        if (i >= s.parts) return { ok: true };
-        var part = i++;
-        return outPart(s.fid, part, b64(u8.subarray(part * CHUNK, (part + 1) * CHUNK))).then(function (r) { return r.ok ? next() : r; });
-      })();
+      return self.GesherDirect.send(directApi, s.fid, u8).then(function (how) {
+        if (how !== 'chunks') return { ok: how === 'ok' };
+        return (function next() {
+          if (i >= s.parts) return { ok: true };
+          var part = i++;
+          return outPart(s.fid, part, b64(u8.subarray(part * CHUNK, (part + 1) * CHUNK))).then(function (r) { return r.ok ? next() : r; });
+        })();
+      });
     });
   }
   function note(title, msg) { chrome.notifications.create('gesher:fnote', { type: 'basic', iconUrl: 'icon128.png', priority: 0, title: title, message: msg || ' ' }); }
@@ -308,6 +383,8 @@
   // ---------- הודעות מהטלפון ----------
   function onMsg(o) {
     if (o.type === 'file') return onFile(o);
+    if (o.type === 'file-offer') return onOffer(o);
+    if (o.type === 'file-direct') { var z = outs[String(o.fid || '')]; if (z && z.room === o._r && z.offer) z.offer(o); return; }
     if (o.type === 'link') return onLink(o);
     var fid = String(o.fid || '');
     if (o.type === 'file-ack') {
@@ -355,11 +432,15 @@
 
   // ---------- דף הגשר (רק מדפי התוסף עצמו) ----------
   chrome.runtime.onMessage.addListener(function (m, sender, reply) {
-    if (!m || typeof m.t !== 'string' || m.t.indexOf('gesher-file-') !== 0) return;
+    if (!m || typeof m.t !== 'string' || !/^gesher-(file|direct)-/.test(m.t)) return;
     var own = sender.id === chrome.runtime.id && String(sender.url || '').indexOf(chrome.runtime.getURL('')) === 0;
     if (!own) return;
     var p = null;
+    if (m.t === 'gesher-direct-prog') { directProg(String(m.fid), +m.n || 0); return; }
     if (m.t === 'gesher-file-start') p = outStart(m);
+    else if (m.t === 'gesher-file-offer') p = offerDirect(String(m.fid));
+    else if (m.t === 'gesher-file-sent') { directSent(String(m.fid), m.pct | 0); p = Promise.resolve({ ok: true }); }
+    else if (m.t === 'gesher-file-done') p = directEnd(String(m.fid), !!m.ok);
     else if (m.t === 'gesher-file-part') p = outPart(String(m.fid), m.part | 0, String(m.data || ''));
     else if (m.t === 'gesher-file-cancel') p = outCancel(String(m.fid)).then(function (r) { if (inc[m.fid]) dropIn(String(m.fid), 'cancel', true); return r; });
     else if (m.t === 'gesher-file-flush') p = flushPending();

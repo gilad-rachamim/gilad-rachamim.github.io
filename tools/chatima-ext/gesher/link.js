@@ -133,7 +133,7 @@
       seenPhone(room);
       var o = r.obj || {};
       o._r = room;     // מאיזה טלפון הגיע – כל תשובה חוזרת לאותו טלפון
-      if (/^(file|file-ack|file-x|link)$/.test(o.type) && self.GesherFiles) return self.GesherFiles.onMsg(o);   // שלב 4 – gesher/files.js
+      if (/^(file|file-ack|file-x|file-offer|file-direct|link)$/.test(o.type) && self.GesherFiles) return self.GesherFiles.onMsg(o);   // שלב 4 – gesher/files.js
       if (o.type === 'otp') {
         // קוד כמו "123-456" או "123 456" – מנקים מקפים ורווחים. קוד שעדיין לא תקין מקבל ack (bad) כדי שהטלפון יפסיק לשלוח שוב
         var cc = String(o.code || '').replace(/[\s\-‐-―.]/g, '');

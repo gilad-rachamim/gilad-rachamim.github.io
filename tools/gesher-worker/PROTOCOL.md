@@ -152,3 +152,13 @@ node tools/check_gesher.js                                     # וקטורים,
 cd tools/gesher-worker && npx wrangler dev --local --port 8797
 node tools/check_gesher_worker.js http://127.0.0.1:8797        # השרת מקצה לקצה
 ```
+
+## נתיב ישיר (תוסף 3.15.0 ואפליקציה)
+
+הקובץ עובר ברשת המקומית דרך שרת HTTP זמני בטלפון; הממסר מעביר רק את ההצעה (מוצפנת כמו כל הודעה). לא הצליח → `file` / `file-ack` בחלקים, כמו קודם.
+
+- טלפון → מחשב: `file-offer {dir:"to-pc", fid, name, mime, size, sha, clip, ips, port, tok, k, rec}` → המחשב: `file-direct {stage:"start"}`, ובסוף `{stage:"done", ok}` או `{stage:"fail"}`.
+- מחשב → טלפון: `file-offer {dir:"to-phone", fid, name, mime, size, sha}` → הטלפון: `file-direct {stage:"ready", ips, port, tok, k, rec}` (או `"no"`).
+- HTTP: `GET /p/<tok>` בדיקת כתובת (204), `GET /f/<tok>` הורדה, `POST /f/<tok>` העלאה (תשובה `{ok, why}`).
+- הגוף: רשומות של `rec` בתים (1MB) ב-AES-256-GCM, מפתח חד-פעמי `k`, IV = מספר הרשומה.
+- תאימות: צד ישן לא עונה תוך 4 שניות → חלקים.

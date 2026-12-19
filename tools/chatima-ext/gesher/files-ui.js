@@ -22,7 +22,12 @@
         if (!s || !s.ok) { msg('"' + f.name + '" לא נשלח: ' + (WHY[s && s.why] || WHY.err)); return; }
         var u8 = new Uint8Array(ab), i = 0;
         live[s.fid] = { pct: 0 };
-        return (function next() {
+        var api = {
+          offer: function (fid) { return ask({ t: 'gesher-file-offer', fid: fid }); },
+          prog: function (fid, pct) { ask({ t: 'gesher-file-sent', fid: fid, pct: pct }); },
+          end: function (fid, ok) { return ask({ t: 'gesher-file-done', fid: fid, ok: ok }); }
+        };
+        function chunks() { return (function next() {
           if (i >= s.parts) { delete live[s.fid]; return; }
           var part = i++;
           return ask({ t: 'gesher-file-part', fid: s.fid, part: part, data: b64(u8.subarray(part * s.chunk, (part + 1) * s.chunk)) }).then(function (r) {
@@ -31,7 +36,11 @@
             bar(s.fid, live[s.fid].pct);
             return next();
           });
-        })();
+        })(); }
+        return self.GesherDirect.send(api, s.fid, u8, function (pct) { live[s.fid].pct = pct; bar(s.fid, pct); }).then(function (how) {
+          if (how === 'chunks') return chunks();
+          delete live[s.fid];
+        });
       });
     });
   }
