@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "luach_fr",
+ "title": "Calendrier de la synagogue : zmanim et paracha | Les outils de Gilad Rachamim",
+ "description": "Calendrier de la synagogue, chaque semaine : zmanim selon le lieu, paracha, Chabbat et colonnes au choix, pour le rav d’unité. À imprimer ou envoyer.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/luach.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment faire Le calendrier hebdomadaire d’une synagogue ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez le lieu et les détails, choisissez les colonnes, puis imprimez ou envoyez en image.\"}}, {\"@type\": \"Question\", \"name\": \"Les horaires se mettent-ils à jour seuls ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, selon le lieu et la semaine choisis.\"}}, {\"@type\": \"Question\", \"name\": \"Comment est fixé l’allumage des bougies ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Selon le lieu (Jérusalem 40, Haïfa 30, ailleurs 20) ou selon le nombre de minutes choisi.\"}}, {\"@type\": \"Question\", \"name\": \"L’affiche est-elle enregistrée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur le téléphone, et elle vous attend la semaine suivante.\"}}, {\"@type\": \"Question\", \"name\": \"Comment passer l’affiche à la semaine suivante ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Semaine suivante ». Les horaires et la paracha se mettent à jour, et vous pouvez effacer le contenu hebdomadaire en gardant les offices.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/hebcal-bundle/hebcal-core-6.14.7.min.js\" data-hebcal defer></script><script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/luach-fr.js\" defer></script>",
+ "og_title": "Calendrier de la synagogue de l’unité, chaque semaine",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Le calendrier hebdomadaire",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Calendrier de la synagogue, chaque semaine</h1>
+  <p class="sub">Une affiche pour la synagogue de l’unité, renouvelée chaque semaine : zmanim, paracha, Chabbat et ce que vous voulez écrire aux soldats. Remplissez une fois, puis mettez simplement à jour.</p>
+</header>
+<div class="tool lv-tool no-print">
+  <form class="k-form lead-form" id="lv-form" novalidate>
+    <details open><summary>Détails et semaine</summary>
+      <div class="field"><label for="lv-title">Titre</label><input id="lv-title" name="title" type="text" maxlength="40"></div>
+      <div class="field"><label for="lv-unit">Unité ou synagogue</label><input id="lv-unit" name="unit" type="text" maxlength="60" placeholder="Synagogue du bataillon 51"></div>
+      <div class="field"><label for="lv-week">Quelle semaine ?</label><input id="lv-week" name="week" type="date">
+        <div class="lv-row"><button class="btn btn-line btn-sm" type="button" id="lv-this">Cette semaine</button><button class="btn btn-gold btn-sm" type="button" id="lv-next">Semaine suivante ←</button></div>
+        <label class="check"><input type="checkbox" id="lv-clear" checked> <span>En passant à la semaine suivante : effacer le dvar Torah, le ’hizouk, le moussar, la michna et la halakha (les offices et les annonces restent)</span></label></div>
+      <div class="field"><label for="lv-sig">Signature</label><input id="lv-sig" name="sig" type="text" maxlength="60" placeholder="Rav de l’unité"></div>
+    </details>
+    <details open><summary>Lieu et horaires</summary>
+      <div class="field"><label for="lv-place">Où se trouve l’unité ?</label><select id="lv-place"></select></div>
+      <div class="field" id="lv-coords-row" hidden><label for="lv-coords">Coordonnées (latitude,longitude)</label><input id="lv-coords" type="text" dir="ltr" placeholder="31.5,34.6"></div>
+      <div class="field"><span class="label">Quels horaires dans le tableau ?</span><div class="lv-checks" id="lv-zm"></div></div>
+      <div class="field"><label for="lv-candle">Allumage des bougies</label><select id="lv-candle" name="candle"><option value="auto">Selon le lieu (Jérusalem 40, Haïfa 30, ailleurs 20)</option><option value="20">20 minutes avant la chkia</option><option value="30">30 minutes</option><option value="40">40 minutes</option></select></div>
+    </details>
+    <details open><summary>Les colonnes de l’affiche</summary>
+      <p class="note">Cochez ce qui apparaîtra et écrivez. Le titre de chaque colonne est modifiable.</p>
+      <div id="lv-cols"></div>
+      <div class="field"><label for="lv-pasuk">Verset d’encouragement en bas <span class="opt">(vide = un verset différent chaque semaine, parmi 12)</span></label><input id="lv-pasuk" name="pasuk" type="text" maxlength="140"></div>
+    </details>
+    <details open><summary>Style</summary>
+      <div class="field"><div class="radios lv-themes">
+        <label><input type="radio" name="theme" value="zayit"> Vert olive</label>
+        <label><input type="radio" name="theme" value="kachol"> Bleu et or</label>
+        <label><input type="radio" name="theme" value="klaf"> Parchemin</label>
+        <label><input type="radio" name="theme" value="lavan"> Blanc (économise l’encre)</label>
+        <label><input type="radio" name="theme" value="layla"> Nuit (pour image)</label>
+      </div></div>
+    </details>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="lv-print">Imprimer / enregistrer en PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="lv-img"><svg class="ic"><use href="#wa"/></svg> Envoyer en image</button>
+  </div>
+  <h2 class="lv-h">Aperçu de l’affiche</h2>
+</div>
+<div id="lv-wrap"><div id="lv-board" class="lv-board"></div></div>
+<div class="tool no-print">
+  <p class="disclaimer">Les horaires sont calculés selon le lieu (coucher du soleil au niveau de la mer, sortie des étoiles 8,5°). Pour des horaires halakhiques précis en un lieu donné, consultez un calendrier local. Le contenu halakhique relève du rav qui signe l’affiche.</p>
+  <p class="disclaimer">Tout est enregistré sur votre téléphone, et l’affiche vous attend la semaine suivante. Vous souhaitez une autre colonne ou un autre style ? <a class="gold" href="/kelim/bakasha/fr/">Dites-le-moi (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Calendrier hebdomadaire pour la synagogue de l’unité</h2>
+  <p>Une affiche renouvelée chaque semaine : zmanim selon le lieu, paracha, allumage des bougies et fin de Chabbat. Ajoutez des colonnes au choix : dvar Torah, ’hizouk, moussar, michna, halakha, offices et annonces.</p>
+  <h3>Une fois, puis chaque semaine</h3>
+  <p>Remplissez une fois. En passant à la semaine suivante, vous pouvez effacer le contenu hebdomadaire et garder les offices et les annonces. Cinq styles, à imprimer ou en image.</p>
+  <p>Les horaires sont calculés selon le lieu. Pour des horaires halakhiques précis, vérifiez dans un calendrier local, et pour toute question demandez au rav. Voir aussi : <a class="gold" href="/kodesh/zmanim/fr/">les zmanim par ville ou selon votre position</a>.</p>
+  <p><p>Pour le calendrier d’une année entière, avec parachiot, fêtes et horaires de Chabbat par ville : <a class="gold" href="/kodesh/luach-shana/fr/">calendrier hébraïque à imprimer</a>.</p></p>
+  <h3>Chaque semaine à nouveau</h3>
+  <p>La première fois, saisissez le titre, le nom de l’unité ou de la synagogue, le lieu et la signature. Ensuite, chaque semaine, choisissez « Semaine suivante » : les horaires et la paracha se mettent à jour seuls. Vous pouvez effacer le dvar Torah, le ’hizouk, le moussar, la michna et la halakha, et garder les offices et les annonces.</p>
+  <h3>Les horaires selon le lieu</h3>
+  <p>Les zmanim, l’allumage des bougies et la fin de Chabbat sont calculés selon le lieu de l’unité. Sur une base sans nom de localité, saisissez les coordonnées. L’allumage suit l’usage local, ou votre choix : 20, 30 ou 40 minutes.</p>
+  <h3>Style et impression</h3>
+  <p>Choisissez les colonnes et un style parmi cinq. Imprimez pour la synagogue ou le réfectoire, ou enregistrez en image pour le groupe.</p>
+  <h3>Combien cela coûte-t-il ?</h3>
+  <p>Rien. L’outil est un acte de ’hessed, sans publicité et sans collecte de données. Utilisez-le autant que vous voulez et envoyez-le au gabaï, au rav ou à vos amis.</p>
+  <h3>Afficher et envoyer</h3>
+  <p>La même affiche en PDF pour le mur et en image pour le groupe.</p>
+  <h3>Selon votre ville</h3>
+  <p>Les horaires sont calculés selon l’emplacement de la synagogue.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment faire Le calendrier hebdomadaire d’une synagogue ?</summary><p>Saisissez le lieu et les détails, choisissez les colonnes, puis imprimez ou envoyez en image.</p></details>
+  <details><summary>Les horaires se mettent-ils à jour seuls ?</summary><p>Oui, selon le lieu et la semaine choisis.</p></details>
+  <details><summary>Comment est fixé l’allumage des bougies ?</summary><p>Selon le lieu (Jérusalem 40, Haïfa 30, ailleurs 20) ou selon le nombre de minutes choisi.</p></details>
+  <details><summary>L’affiche est-elle enregistrée ?</summary><p>Oui, sur le téléphone, et elle vous attend la semaine suivante.</p></details>
+  <details><summary>Comment passer l’affiche à la semaine suivante ?</summary><p>Choisissez « Semaine suivante ». Les horaires et la paracha se mettent à jour, et vous pouvez effacer le contenu hebdomadaire en gardant les offices.</p></details>
+</section>
+<!--/seo-txt-->

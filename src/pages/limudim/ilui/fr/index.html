@@ -1,0 +1,109 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "ilui",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "ilui_fr",
+ "title": "Étude de la michna pour un défunt selon les lettres du nom | Les outils de Gilad Rachamim",
+ "description": "Étude de la michna pour un défunt : saisissez un nom et recevez des michnayot selon ses lettres, ou un programme à imprimer et partager. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelles michnayot étudie-t-on à la mémoire d’un défunt ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il est d’usage d’étudier des michnayot commençant par les lettres du prénom et, pour un défunt, aussi par les lettres de « néchama ». L’outil les trouve tout seul.\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il un programme d’étude pour les chelochim ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez 30 jours, michna ou Tanakh, et vous obtenez une répartition par jours.\"}}, {\"@type\": \"Question\", \"name\": \"Le nom est-il conservé chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il reste sur votre téléphone et dans le lien que vous envoyez.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une page de dédicace à imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, avec un mot sur la page et une signature si vous le souhaitez.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on aussi étudier pour la guérison ou la réussite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez l’intention : élévation de l’âme, guérison, réussite, bon mariage ou mérite, et la page de dédicace s’adapte.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-fr.js\"></script><script src=\"/assets/mishna-first-fr.js\"></script><script src=\"/assets/limudim-ilui-fr.js\"></script>",
+ "og_title": "Étude à la mémoire d’un proche – michnayot selon les lettres du nom",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Étude à la mémoire d’un défunt ou pour un mérite",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Étude de la michna pour un défunt, et pour le mérite</h1>
+  <p class="sub">Des michnayot selon les lettres du nom, ou un court programme pour la chiva, les chelochim ou l’année. Avec une page de dédicace à imprimer et un lien à partager avec la famille.</p>
+</header>
+
+<div class="tool">
+  <div id="il-out" hidden>
+    <div id="il-view"></div>
+    <div class="panel no-print">
+      <div class="btns">
+        <a class="btn btn-gold" id="il-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Partager sur WhatsApp</a>
+        <button class="btn btn-line" type="button" id="il-print">Imprimer la page de dédicace</button>
+      </div>
+      <div class="btns"><button class="linkish" type="button" id="il-copy">Copier le lien</button><button class="linkish" type="button" id="il-again">Nouvelle étude</button></div>
+      <p class="status" id="il-copy-st" aria-live="polite"></p>
+      <p class="note">Tous vos choix sont enregistrés dans le lien. Celui qui l’ouvre voit la même page et coche son étude sur son téléphone.</p>
+    </div>
+    <div class="panel no-print"><h3>D’autres outils dans le même but</h3><div class="il-more" id="il-more"></div></div>
+  </div>
+
+  <form class="panel no-print" id="il-new" novalidate>
+    <div id="il-form" style="display:grid;gap:.9rem">
+      <h2>Pour qui est l’étude</h2>
+      <div class="field"><label for="il-k">Dans quel but</label><select id="il-k"><option value="niftar">Pour l’élévation de l’âme (leïlouï nichmat)</option><option value="refua">Pour la guérison (refoua)</option><option value="hatzlacha">Pour la réussite</option><option value="zivug">Pour un bon mariage (zivoug)</option><option value="zchut">Pour le mérite</option></select></div>
+      <div class="field"><label for="il-n">Prénom</label><input id="il-n" type="text" maxlength="50" placeholder="Yaakov" autocomplete="off"></div>
+      <div class="row2">
+        <div class="field"><label for="il-bb">Fils / fille</label><select id="il-bb"><option>ben</option><option>bat</option></select></div>
+        <div class="field"><label for="il-par">Prénom du parent <span class="opt">(facultatif)</span></label><input id="il-par" type="text" maxlength="40" placeholder="Sarah" autocomplete="off"></div>
+      </div>
+
+      <div class="field"><span class="label">Que souhaitez-vous étudier</span>
+        <div class="seg2" role="radiogroup">
+          <label><input type="radio" name="il-mode" value="otiyot" checked><span><b>Michnayot selon les lettres du nom</b><small>Une michna pour chaque lettre</small></span></label>
+          <label><input type="radio" name="il-mode" value="plan"><span><b>Programme d’étude</b><small>Michna ou Tanakh, réparti par jours</small></span></label>
+        </div>
+      </div>
+      <div id="il-plan-f" hidden style="display:grid;gap:.9rem">
+        <div class="row2">
+          <div class="field"><label for="il-what">Quoi</label><select id="il-what"><option value="mishnah">Michna</option><option value="tanakh">Tanakh et Psaumes (téhilim)</option></select></div>
+          <div class="field" id="il-unit-w"><label for="il-unit">Chaque jour</label><select id="il-unit"><option value="c">Chapitres</option><option value="m">Michnayot</option></select></div>
+        </div>
+        <div class="field"><label for="il-part">Quelle partie</label><select id="il-part"></select></div>
+        <div class="row2">
+          <div class="field"><label for="il-len">En combien de temps</label><select id="il-len"><option value="7">Une semaine (chiva)</option><option value="30" selected>30 jours (chelochim)</option><option value="m11">11 mois</option><option value="y1">Un an</option><option value="date">Jusqu’à une date</option></select></div>
+          <div class="field"><label for="il-start">Début le</label><input id="il-start" type="date"></div>
+        </div>
+        <div class="field" id="il-until-w" hidden><label for="il-until">Fin le</label><input id="il-until" type="date"></div>
+      </div>
+      <div class="field"><label for="il-x">Un mot sur la page <span class="opt">(facultatif)</span></label><input id="il-x" type="text" maxlength="140" placeholder="Papa aimait étudier la michna chaque matin"></div>
+      <div class="field"><label for="il-by">Signature <span class="opt">(facultatif)</span></label><input id="il-by" type="text" maxlength="40" placeholder="La famille"></div>
+      <p class="status" id="il-st" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="submit">Préparer l’étude et la page de dédicace</button>
+    </div>
+  </form>
+
+  <div class="no-print">
+    <p class="local-note">🔒 Le nom reste sur votre téléphone et dans le lien que vous envoyez. Rien n’est conservé chez nous.</p>
+    <p class="note" style="text-align:center">La première lettre de chaque michna a été vérifiée dans le texte de Sefaria (sefaria.org). Numérotation des chapitres selon Sefaria.</p>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Étude à la mémoire d’un défunt : michnayot selon les lettres du nom, avec page de dédicace à imprimer" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami par WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/fr/">Tous les outils d’étude</a> · Gratuit · Sans inscription</p>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Étude de la michna pour un défunt selon les lettres du nom</h2>
+  <p>Saisissez un prénom et recevez une michna pour chacune de ses lettres. Pour un défunt, on ajoute les lettres du mot néchama (âme). Vous pouvez aussi choisir un programme d’étude de michna, de Tanakh ou de Psaumes (téhilim) pour la chiva, les chelochim, 11 mois ou jusqu’à une date.</p>
+  <h3>Pour toute intention</h3>
+  <p>Pour l’élévation de l’âme, la guérison, un bon mariage ou la réussite. Vous obtenez une page de dédicace à imprimer et un lien à partager avec la famille. Celui qui l’ouvre voit la même page et coche ce qu’il a étudié.</p>
+  <p>La première lettre de chaque michna a été vérifiée dans le texte de Sefaria. Le nom reste sur le téléphone et dans le lien que vous envoyez, et rien n’est conservé chez nous. Vous voulez répartir l’étude entre plusieurs personnes ? <a class="gold" href="/limudim/kvutza/fr/">Étude partagée en groupe</a>.</p>
+  <h2>Michnayot selon le prénom : comment fonctionne la coutume</h2>
+  <p>Il est d’usage d’étudier la michna pour l’élévation de l’âme du défunt, et beaucoup rappellent que le mot « michna » est composé des mêmes lettres que « néchama » (âme). On choisit des michnayot commençant par les lettres du prénom, lettre après lettre, et pour un défunt on en ajoute pour les lettres noun, chin, mèm et hé. L’outil fait la recherche à votre place : saisissez le prénom et recevez la liste des michnayot dans l’ordre, avec le texte de Sefaria dans la page.</p>
+  <h2>Programme d’étude pour la chiva, les chelochim et l’année</h2>
+  <p>Pour étudier davantage qu’une michna par lettre, choisissez un programme : michna, Tanakh ou Psaumes, combien de chapitres ou de michnayot par jour, et sur quelle durée : une semaine, trente jours, 11 mois, un an, ou jusqu’à une date que vous fixez, par exemple jusqu’à l’azkara. L’outil répartit l’étude par jours, et chacun coche ce qu’il a étudié.</p>
+  <h3>Étudier ensemble, chacun chez soi</h3>
+  <p>Tous vos choix sont enregistrés dans le lien. Envoyez-le sur WhatsApp à la famille et aux amis : tous ceux qui l’ouvrent voient la même étude et la page de dédicace. Aucune inscription, aucune publicité, et tout est gratuit. Pour toute question de halakha ou de coutume, adressez-vous au rav. Toute la famille participe ainsi à l’étude, même ceux qui habitent loin, et la page de dédicace peut être imprimée et posée près des livres de michna.</p>
+  <h3>Comment répartir l’étude en famille</h3><p>Pendant la chiva, quand la famille est réunie, il est pratique de choisir un programme court et de le répartir entre frères et sœurs, petits-enfants et amis. Chacun prend quelques michnayot et coche quand il a terminé. Celui qui habite loin et ne peut pas venir participe de chez lui grâce au même lien. Pour les chelochim ou pour l’azkara au bout d’un an, vous pouvez choisir un programme plus long et renvoyer le lien à l’approche du jour, pour terminer ensemble.</p><h3>La page de dédicace</h3><p>La page de dédicace indique le nom du défunt, l’intention de l’étude et les michnayot choisies. Vous pouvez l’imprimer et la placer dans la maison des endeuillés, à la synagogue ou près des livres de michna, pour que chaque visiteur sache ce qu’on étudie et pour le mérite de qui. Avant d’imprimer, vérifiez que le prénom et celui du parent sont écrits exactement comme la famille le souhaite.</p><h3>Pour ceux qui n’ont pas l’habitude d’étudier la michna</h3><p>Le texte apparaît dans la page, il n’est donc pas nécessaire d’avoir un livre pour commencer. Celui qui n’a pas l’habitude d’étudier peut lire la michna à voix haute, lentement, même sans comprendre chaque mot. Celui qui veut approfondir peut choisir un petit programme, une ou deux michnayot par jour, et interroger le rav ou un ami qui étudie quand quelque chose n’est pas clair.</p><h3>Étude pour la guérison et la réussite</h3><p>Cette page n’est pas réservée aux endeuillés. Vous pouvez choisir une étude pour la guérison d’un malade, la réussite à un examen, un mariage ou à l’approche d’une naissance, et envoyer le lien aux amis qui veulent aider. Quand de nombreuses personnes étudient ensemble pour le mérite de quelqu’un, elles sentent qu’elles ont fait quelque chose pour lui, même à distance.</p>
+  <h3>Avant l’azkara</h3><p>Quelques semaines avant l’azkara, il est conseillé de rouvrir le lien, de vérifier ce qui a déjà été étudié et d’envoyer un rappel à la famille. Ainsi chacun a le temps de terminer, et lors de l’azkara on peut annoncer que l’étude est achevée. Pour organiser un siyoum, choisissez un programme qui se termine exactement le jour de l’azkara et fixez une date cible dans l’outil.</p>
+  <p>L’outil est gratuit et sans inscription : vous pouvez y revenir à tout moment, pour un autre nom ou une autre intention, et composer une nouvelle étude en quelques minutes.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <p><strong>Vous avez un groupe d’étude qui se réunit chaque semaine ?</strong> Essayez<a href="/limudim/chaluka/">le partage d’étude en commun (en hébreu)</a> Ouvrez un tableau avec un seul lien : chacun prend une partie et coche « j’ai étudié », et le tableau se renouvelle chaque semaine.</p>
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelles michnayot étudie-t-on à la mémoire d’un défunt ?</summary><p>Il est d’usage d’étudier des michnayot commençant par les lettres du prénom et, pour un défunt, aussi par les lettres de « néchama ». L’outil les trouve tout seul.</p></details>
+  <details><summary>Existe-t-il un programme d’étude pour les chelochim ?</summary><p>Oui. Choisissez 30 jours, michna ou Tanakh, et vous obtenez une répartition par jours.</p></details>
+  <details><summary>Le nom est-il conservé chez vous ?</summary><p>Non. Il reste sur votre téléphone et dans le lien que vous envoyez.</p></details>
+  <details><summary>Y a-t-il une page de dédicace à imprimer ?</summary><p>Oui, avec un mot sur la page et une signature si vous le souhaitez.</p></details>
+  <details><summary>Peut-on aussi étudier pour la guérison ou la réussite ?</summary><p>Oui. Choisissez l’intention : élévation de l’âme, guérison, réussite, bon mariage ou mérite, et la page de dédicace s’adapte.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
