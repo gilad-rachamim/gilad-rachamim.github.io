@@ -26,16 +26,17 @@ const t = d => fmt.format(d), ts = d => fmts.format(d);
 const hdm = d => d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear();
 const de = n => /^([AEIOUÉ]|Hébron)/.test(n) ? 'd’' + n : 'de ' + n;
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const mn = m => m + (m > 1 ? ' minutes' : ' minute');
 const num = x => x.toFixed(1).replace('.', ',');
 const gl = c => new H.GeoLocation(c[1], c[3], c[4], 0, 'Asia/Jerusalem');
 const Z = (c, d) => new H.Zmanim(gl(c), d, false);
 const tod = d => d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
 const url = slug => HOME + slug + '/fr/';
 const ROWS = [
-  ['Aube (alot hacha\'har)', z => z.alotHaShachar()], ['Temps des tsitsit et des téfilines (michéyakir)', z => z.misheyakir()], ['Lever du soleil (netz)', z => z.sunrise(), 1],
+  ['Aube (alot hachahar)', z => z.alotHaShachar()], ['Heure des tsitsit et des téfilines (michéyakir)', z => z.misheyakir()], ['Lever du soleil (netz)', z => z.sunrise(), 1],
   ['Fin du temps du Chema', z => z.sofZmanShma(), 0, z => z.sofZmanShmaMGA()], ['Fin du temps de la prière', z => z.sofZmanTfilla(), 0, z => z.sofZmanTfillaMGA()],
-  ['\'Hatsot (milieu du jour)', z => z.chatzot()], ['Min\'ha guedola', z => z.minchaGedola()], ['Min\'ha ketana', z => z.minchaKetana()],
-  ['Plag hamin\'ha', z => z.plagHaMincha()], ['Coucher du soleil', z => z.sunset(), 1], ['Sortie des étoiles', z => z.tzeit(8.5)],
+  ['Mi-journée (hatsot)', z => z.chatzot()], ['Minha guedola', z => z.minchaGedola()], ['Minha ketana', z => z.minchaKetana()],
+  ['Plag haMinha', z => z.plagHaMincha()], ['Coucher du soleil', z => z.sunset(), 1], ['Sortie des étoiles', z => z.tzeit(8.5)],
   ['Sortie des étoiles selon Rabbénou Tam (72 minutes)', z => new Date(z.sunset().getTime() + 72 * 60000)]
 ];
 const DAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Chabbat'];
@@ -101,12 +102,12 @@ CITIES.forEach(function (c, ci) {
   const nearHtml = near.map(x => `<a href="${url(x[0][0])}">Zmanim ${x[0][2]}</a> (env. ${Math.round(x[1])} km, coucher du soleil <bdi>${ts(Z(x[0], NOW).sunset())}</bdi>)`).join(', ');
   const spk = num(secPerKm(c)), el = ELEV[c[0]];
   const elevTxt = el ? (() => { const ze = new H.Zmanim(new H.GeoLocation('', c[3], c[4], el, 'Asia/Jerusalem'), NOW, true);
-    return ` À environ ${el} mètres d’altitude, on voit le soleil environ ${Math.round((ze.sunset() - z.sunset()) / 60000)} minutes après son coucher au niveau de la mer (le ${date} : <bdi>${t(ze.sunset())}</bdi> au lieu de <bdi>${set}</bdi>).`; })() : '';
+    return ` À environ ${el} mètres d’altitude, on voit le soleil se coucher environ ${mn(Math.round((ze.sunset() - z.sunset()) / 60000))} plus tard qu’au niveau de la mer (le ${date} : <bdi>${t(ze.sunset())}</bdi> au lieu de <bdi>${set}</bdi>).`; })() : '';
 
   const intro = [
-    `Voici tous les zmanim ${loc} : aube, lever du soleil (netz), fin du temps du Chema et de la prière, 'hatsot, min'ha, plag hamin'ha, coucher du soleil et sortie des étoiles. Par exemple le ${date} : netz à <bdi>${rise}</bdi>, fin du temps du Chema à <bdi>${shma}</bdi>, et coucher du soleil à <bdi>${set}</bdi>. Sur le téléphone, la page calcule les horaires du jour, et vous pouvez choisir n’importe quelle date.`,
+    `Voici tous les zmanim ${loc} : aube, lever du soleil (netz), fin du temps du Chema et de la prière, hatsot, minha, plag haMinha, coucher du soleil et sortie des étoiles. Par exemple le ${date} : netz à <bdi>${rise}</bdi>, fin du temps du Chema à <bdi>${shma}</bdi>, et coucher du soleil à <bdi>${set}</bdi>. Sur le téléphone, la page calcule les horaires du jour, et vous pouvez choisir n’importe quelle date.`,
     `Les zmanim ${loc} changent chaque jour. Le ${date}, le lever du soleil (netz) ${loc} est à <bdi>${rise}</bdi>, la fin du temps du Chema selon le Gra à <bdi>${shma}</bdi>, le coucher du soleil à <bdi>${set}</bdi> et la sortie des étoiles à <bdi>${tzeit}</bdi>. L’outil ci-dessus calcule les horaires pour aujourd’hui ou pour la date de votre choix.`,
-    `À quelle heure le soleil se couche-t-il aujourd’hui ${loc} ? Jusqu’à quand peut-on lire le Chema ? Le tableau ci-dessus répond à tout, pour aujourd’hui ou pour toute date. Par exemple le ${date} : aube à <bdi>${t(z.alotHaShachar())}</bdi>, netz à <bdi>${rise}</bdi>, plag hamin'ha à <bdi>${plag}</bdi>, coucher du soleil à <bdi>${set}</bdi>.`
+    `À quelle heure le soleil se couche-t-il aujourd’hui ${loc} ? Jusqu’à quand peut-on lire le Chema ? Le tableau ci-dessus répond à tout, pour aujourd’hui ou pour toute date. Par exemple le ${date} : aube à <bdi>${t(z.alotHaShachar())}</bdi>, netz à <bdi>${rise}</bdi>, plag haMinha à <bdi>${plag}</bdi>, coucher du soleil à <bdi>${set}</bdi>.`
   ][v(0)];
   const exactP = [
     `Les horaires du tableau sont ceux du centre ${de(name)}. Mais le coucher du soleil dépend du lieu exact : ${loc}, chaque kilomètre vers l’est avance le coucher d’environ ${spk} secondes, et chaque kilomètre vers l’ouest le retarde. Dans un quartier en bordure de ville, l’écart peut donc aller de quelques secondes à quelques dizaines de secondes. Un clic sur « Ma position actuelle » donne l’heure de l’endroit où vous vous trouvez, à la seconde près, avec l’écart par rapport au centre-ville.`,
@@ -115,13 +116,13 @@ CITIES.forEach(function (c, ci) {
   ][v(1)] + elevTxt;
   const yearP = [
     `Dans l’année à venir, le lever du soleil ${loc} varie entre <bdi>${t(Y.riseE.rise)}</bdi> (${hdm(Y.riseE.d)}) et <bdi>${t(Y.riseL.rise)}</bdi> (${hdm(Y.riseL.d)}), et le coucher du soleil entre <bdi>${t(Y.setE.set)}</bdi> (${hdm(Y.setE.d)}) et <bdi>${t(Y.setL.set)}</bdi> (${hdm(Y.setL.d)}). Le jour le plus long est le ${hdm(Y.longD.d)}, ${dur(Y.len(Y.longD))} du lever au coucher, et le plus court le ${hdm(Y.shortD.d)}, ${dur(Y.len(Y.shortD))}.`,
-    `Dans l’année à venir, le coucher du soleil le plus tôt ${loc} aura lieu le ${hdm(Y.setE.d)}, à <bdi>${t(Y.setE.set)}</bdi>, et le plus tardif le ${hdm(Y.setL.d)}, à <bdi>${t(Y.setL.set)}</bdi>. Le lever du soleil le plus tôt : <bdi>${t(Y.riseE.rise)}</bdi>, et le plus tardif : <bdi>${t(Y.riseL.rise)}</bdi>. Le jour le plus long de l’année compte ${dur(Y.len(Y.longD))} de lumière, et le plus court ${dur(Y.len(Y.shortD))}.`,
-    `Au fil de l’année, les zmanim ${loc} se déplacent beaucoup : le jour le plus court (${hdm(Y.shortD.d)}) dure ${dur(Y.len(Y.shortD))}, et le plus long (${hdm(Y.longD.d)}) ${dur(Y.len(Y.longD))}. Le coucher du soleil varie entre <bdi>${t(Y.setE.set)}</bdi> et <bdi>${t(Y.setL.set)}</bdi>, et le lever entre <bdi>${t(Y.riseE.rise)}</bdi> et <bdi>${t(Y.riseL.rise)}</bdi>. Au passage à l’heure d’été et à l’heure d’hiver, tout se décale d’une heure, et la page en tient compte toute seule.`
+    `Dans l’année à venir, le coucher du soleil le plus précoce ${loc} aura lieu le ${hdm(Y.setE.d)}, à <bdi>${t(Y.setE.set)}</bdi>, et le plus tardif le ${hdm(Y.setL.d)}, à <bdi>${t(Y.setL.set)}</bdi>. Le lever du soleil le plus précoce : <bdi>${t(Y.riseE.rise)}</bdi>, et le plus tardif : <bdi>${t(Y.riseL.rise)}</bdi>. Le jour le plus long de l’année compte ${dur(Y.len(Y.longD))} de lumière, et le plus court ${dur(Y.len(Y.shortD))}.`,
+    `Au fil de l’année, les zmanim ${loc} varient beaucoup : le jour le plus court (${hdm(Y.shortD.d)}) dure ${dur(Y.len(Y.shortD))}, et le plus long (${hdm(Y.longD.d)}) ${dur(Y.len(Y.longD))}. Le coucher du soleil varie entre <bdi>${t(Y.setE.set)}</bdi> et <bdi>${t(Y.setL.set)}</bdi>, et le lever entre <bdi>${t(Y.riseE.rise)}</bdi> et <bdi>${t(Y.riseL.rise)}</bdi>. Au passage à l’heure d’été et à l’heure d’hiver, tout se décale d’une heure, et la page en tient compte toute seule.`
   ][v(2)];
   const shmaP = [
-    `La fin du temps du Chema est la fin de la troisième heure de la journée, en heures saisonnières. Selon le Gra, on compte du lever au coucher du soleil, et selon le Maguen Avraham de l’aube à la sortie des étoiles : son heure est donc plus tôt. Le ${date} ${loc} : <bdi>${shma}</bdi> selon le Gra, et <bdi>${shmaM}</bdi> selon le Maguen Avraham. Dans l’année à venir, l’heure selon le Gra varie entre <bdi>${t(Y.shmaE.shma)}</bdi> et <bdi>${t(Y.shmaL.shma)}</bdi>.`,
+    `La fin du temps du Chema est la fin de la troisième heure de la journée, en heures saisonnières. Selon le Gra, on compte du lever au coucher du soleil, et selon le Maguen Avraham de l’aube à la sortie des étoiles : la limite tombe donc plus tôt. Le ${date} ${loc} : <bdi>${shma}</bdi> selon le Gra, et <bdi>${shmaM}</bdi> selon le Maguen Avraham. Dans l’année à venir, l’heure selon le Gra varie entre <bdi>${t(Y.shmaE.shma)}</bdi> et <bdi>${t(Y.shmaL.shma)}</bdi>.`,
     `La fin du temps du Chema ${loc} est calculée en heures saisonnières (chaot zmaniot) : la journée est divisée en 12 parts égales, et la limite est la fin de la troisième part. Le ${date}, c’est <bdi>${shma}</bdi> selon le Gra, et <bdi>${shmaM}</bdi> selon le Maguen Avraham. Au fil de l’année, l’heure selon le Gra varie entre <bdi>${t(Y.shmaE.shma)}</bdi> et <bdi>${t(Y.shmaL.shma)}</bdi>, il vaut donc mieux la vérifier le jour même.`,
-    `Le tableau indique la fin du temps du Chema ${loc} selon les deux avis : le Gra, du lever au coucher du soleil, et le Maguen Avraham, de l’aube à la sortie des étoiles, en petits caractères. Le ${date} : <bdi>${shma}</bdi> selon le Gra, <bdi>${shmaM}</bdi> selon le Maguen Avraham. L’heure est plus tôt en hiver et plus tard en été ; cette année elle varie entre <bdi>${t(Y.shmaE.shma)}</bdi> et <bdi>${t(Y.shmaL.shma)}</bdi>.`
+    `Le tableau indique la fin du temps du Chema ${loc} selon les deux avis : le Gra, du lever au coucher du soleil, et le Maguen Avraham, de l’aube à la sortie des étoiles, en petits caractères. Le ${date} : <bdi>${shma}</bdi> selon le Gra, <bdi>${shmaM}</bdi> selon le Maguen Avraham. La limite tombe plus tôt en hiver et plus tard en été ; cette année elle varie entre <bdi>${t(Y.shmaE.shma)}</bdi> et <bdi>${t(Y.shmaL.shma)}</bdi>.`
   ][v(3)];
   const calcP = [
     'Le calcul est astronomique : à partir de la latitude, de la longitude et de la date, on calcule la position du soleil. Le coucher a lieu quand le bord supérieur du soleil atteint l’horizon, au niveau de la mer. La sortie des étoiles correspond à 8,5 degrés sous l’horizon, comme dans la plupart des calendriers du pays. Pour les horaires halakhiques en un lieu précis, demandez à votre rav.',
@@ -131,17 +132,17 @@ CITIES.forEach(function (c, ci) {
 
   const qa = [
     [[`À quelle heure se couche le soleil aujourd’hui ${loc} ?`, `La page calcule automatiquement le coucher du soleil du jour ${loc}. Par exemple, le ${date}, le coucher au centre-ville était à ${set}. Pour l’heure exacte de l’endroit où vous êtes, cliquez sur « Ma position actuelle ».`],
-     [`À quelle heure se couche le soleil ${loc} ?`, `Cela dépend de la date. Le ${date}, le coucher au centre ${de(name)} était à ${set}, et au cours de l’année il varie entre ${t(Y.setE.set)} et ${t(Y.setL.set)}. La page affiche le coucher du jour.`],
-     [`Quand le soleil se couche-t-il ${loc} aujourd’hui ?`, `Le coucher du jour figure en haut de la page, et sous le tableau à la seconde près. Le ${date}, par exemple : ${ts(z.sunset())}.`]][v(0)],
+     [`À quelle heure se couche le soleil ${loc} ?`, `Cela dépend de la date. Le ${date}, le coucher au centre ${de(name)} était à ${set}, et au cours de l’année il varie entre ${t(Y.setE.set)} et ${t(Y.setL.set)}. La page affiche le coucher du soleil du jour.`],
+     [`Quand le soleil se couche-t-il ${loc} aujourd’hui ?`, `Le coucher du soleil du jour figure en haut de la page, et sous le tableau à la seconde près. Le ${date}, par exemple : ${ts(z.sunset())}.`]][v(0)],
     [[`Quand est le netz ${loc} ?`, `Le ${date}, le netz (lever du soleil) ${loc} était à ${rise}. Au cours de l’année il varie entre ${t(Y.riseE.rise)} et ${t(Y.riseL.rise)}. La page affiche le netz du jour.`],
      [`Quand le soleil se lève-t-il ${loc} ?`, `Le lever du soleil (netz) ${loc} le ${date} était à ${rise}. Chaque jour, la page le recalcule.`],
-     [`À quelle heure est le lever du soleil ${loc} ?`, `Le ${date} : ${rise}. Le plus tôt de l’année est à ${t(Y.riseE.rise)}, et le plus tardif à ${t(Y.riseL.rise)}.`]][v(1)],
+     [`À quelle heure est le lever du soleil ${loc} ?`, `Le ${date} : ${rise}. Le plus précoce de l’année est à ${t(Y.riseE.rise)}, et le plus tardif à ${t(Y.riseL.rise)}.`]][v(1)],
     [[`Quand finit le temps du Chema ${loc} ?`, `Le ${date} : ${shma} selon le Gra, et ${shmaM} selon le Maguen Avraham. La page affiche les deux avis pour toute date.`],
-     [`Jusqu’à quelle heure peut-on lire le Chema ${loc} ?`, `Jusqu’à la fin de la troisième heure de la journée. Le ${date} ${loc} : ${shma} selon le Gra et ${shmaM} selon le Maguen Avraham. En cas de doute sur votre coutume, prenez l’heure la plus tôt.`],
+     [`Jusqu’à quelle heure peut-on lire le Chema ${loc} ?`, `Jusqu’à la fin de la troisième heure de la journée. Le ${date} ${loc} : ${shma} selon le Gra et ${shmaM} selon le Maguen Avraham. En cas de doute sur votre coutume, retenez l’horaire le plus précoce.`],
      [`Fin du temps du Chema ${loc} selon le Gra et le Maguen Avraham ?`, `Le ${date} : ${shma} selon le Gra, ${shmaM} selon le Maguen Avraham. L’écart entre les deux avis est d’environ 35 à 40 minutes.`]][v(2)],
     [[`Quand est la sortie des étoiles ${loc} ?`, `Le ${date}, la sortie des étoiles ${loc} était à ${tzeit}, quand le soleil est 8,5 degrés sous l’horizon, comme dans la plupart des calendriers du pays.`],
      [`Quand commence la nuit ${loc} ?`, `À la sortie des étoiles. Le ${date}, ${loc}, c’était à ${tzeit}. Le calcul : soleil 8,5 degrés sous l’horizon.`],
-     [`À quelle heure sortent les étoiles ${loc} aujourd’hui ?`, `La page le calcule pour chaque jour. Le ${date}, par exemple, ${tzeit}. C’est le moment où le jour se termine selon la halakha d’après la plupart des calendriers.`]][v(3)],
+     [`À quelle heure sortent les étoiles ${loc} aujourd’hui ?`, `La page le calcule pour chaque jour. Le ${date}, par exemple, ${tzeit}. Selon la plupart des calendriers, c’est le moment où le jour se termine d’après la halakha.`]][v(3)],
     [[`Les horaires valent-ils pour toute la ville ${de(name)} ?`, `Le tableau est celui du centre-ville. Chaque kilomètre vers l’est avance le coucher du soleil d’environ ${spk} secondes, et d’un point élevé on voit le soleil plus longtemps. « Ma position actuelle » donne l’heure exacte de l’endroit où vous êtes.`],
      [`Les horaires varient-ils d’un quartier à l’autre ${loc} ?`, `Oui, un peu. Environ ${spk} secondes par kilomètre vers l’est ou l’ouest, et quelques minutes en altitude. Un clic sur « Ma position actuelle » calcule pour votre maison.`],
      [`Peut-on obtenir les zmanim selon mon adresse ${loc} ?`, `Oui. Cliquez sur « Ma position actuelle » : les horaires sont calculés d’après l’emplacement exact du téléphone, avec le coucher du soleil à la seconde près et l’écart par rapport au centre-ville.`]][v(4)],
@@ -154,8 +155,8 @@ CITIES.forEach(function (c, ci) {
 
   let title = `Zmanim ${name} : coucher du soleil et horaires du jour`;
   if (title.length > 65) title = `Zmanim ${name} : coucher du soleil, horaires`;
-  let description = `Zmanim ${name} : coucher du soleil, netz, fin du Chema et de la prière, min'ha, sortie des étoiles. Pour toute date ou votre position. Gratuit.`;
-  if (description.length > 160) description = `Zmanim ${name} : coucher du soleil, netz, fin du Chema, min'ha, sortie des étoiles. Pour toute date ou votre position. Gratuit.`;
+  let description = `Zmanim ${name} : coucher du soleil, netz, fin du Chema et de la prière, minha, sortie des étoiles. Pour toute date ou votre position. Gratuit.`;
+  if (description.length > 160) description = `Zmanim ${name} : coucher du soleil, netz, fin du Chema, minha, sortie des étoiles. Pour toute date ou votre position. Gratuit.`;
   const meta = {
     site: 'kodesh', lang: 'fr', crumb_root: 'Outils juifs', tool: 'zmanim_ir_fr',
     title, description,
@@ -169,7 +170,7 @@ CITIES.forEach(function (c, ci) {
   if (tool.indexOf(`data-city="${c[0]}"`) < 0 || tool.indexOf(`${name}, centre-ville`) < 0) throw new Error('Le formulaire modèle a changé : mettre à jour zmanim_pages_fr.js');
   const body = `<header class="k-hero">
   <h1>Zmanim ${name} : coucher du soleil, lever et sortie des étoiles</h1>
-  <p class="sub">Lever du soleil, fin du temps du Chema, min'ha, coucher du soleil et sortie des étoiles ${loc}, pour aujourd'hui et toute date. Selon le centre-ville ou votre emplacement exact.</p>
+  <p class="sub">Lever du soleil, fin du temps du Chema, minha, coucher du soleil et sortie des étoiles ${loc}, pour aujourd’hui ou pour toute date. Selon le centre-ville ou votre emplacement exact.</p>
 </header>
 ${tool}
 <section class="k-sec" aria-labelledby="zm-sun-h">
@@ -193,7 +194,7 @@ ${tool}
   <p>${yearP}</p>
   <h3>${[`Fin du temps du Chema ${loc}`, `Le Chema ${loc} : Gra et Maguen Avraham`, `Jusqu’à quand lire le Chema ${loc}`][v(3)]}</h3>
   <p>${shmaP}</p>
-  <h3>${name} comparée à ${cmp.map(x => x.o[1]).join(' et ')}</h3>
+  <h3>${name} : comparaison avec ${cmp.map(x => x.o[1]).join(' et ')}</h3>
   <p>Le ${date} : ${cmpTxt}. Les villes proches : ${nearHtml}.</p>
   <h3>${['Comment sont calculés les horaires', 'D’où viennent les horaires', 'La précision des horaires'][v(4)]}</h3>
   <p>${calcP} ${[`Aussi : <a href="${SHABAT}${c[0]}/fr/">Entrée et sortie de Chabbat ${loc}</a>, <a href="${HOME}fr/">Zmanim selon la position, même sur une base ou sur le terrain</a>, et <a href="/kodesh/luach-shana/en/">Calendrier hébraïque à imprimer (en anglais)</a>. Le tout gratuitement, sans inscription et sans publicité.`,

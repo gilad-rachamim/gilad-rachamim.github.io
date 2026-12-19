@@ -94,7 +94,7 @@ CITIES.forEach(function (c, ci) {
   const nearHtml = near.map(([o, k]) => { const ow = C.week(o[3], o[4], fri, o[5]); return `<a href="${url(o[0])}">${o[1]}</a> (env. ${Math.round(k)} km : entrée <bdi>${C.t(ow.candle)}</bdi>, sortie <bdi>${C.t(ow.havdala)}</bdi>)`; }).join(', ');
   const cT = C.t(w0.candle), hT = C.t(w0.havdala), rT = C.t(w0.rt), T = sh(w0), P = par(w0);
   const intro = [
-    `Voici quand Chabbat entre et sort ${loc}, pour ce Chabbat et les suivants. Ce Chabbat est le ${T} (${w0.hdate}) : allumage des bougies ${loc} vendredi à <bdi>${cT}</bdi>, et sortie de Chabbat samedi soir à <bdi>${hT}</bdi>.`,
+    `Voici quand Chabbat entre et sort ${loc}, pour ce Chabbat et les suivants. Il s’agit du ${T} (${w0.hdate}) : allumage des bougies ${loc} vendredi à <bdi>${cT}</bdi>, et sortie de Chabbat samedi soir à <bdi>${hT}</bdi>.`,
     `${cap(P)} (${w0.hdate}) ${loc} : l’entrée de Chabbat, c’est-à-dire l’allumage des bougies, est vendredi à <bdi>${cT}</bdi>, et la sortie de Chabbat à <bdi>${hT}</bdi>. La page se met à jour toute seule chaque semaine, et le tableau ci-dessus donne les horaires des Chabbat suivants avec la paracha.`,
     `Vous cherchez à quelle heure sort Chabbat ${loc} ? Ce Chabbat, ${P} (${w0.hdate}), Chabbat entre à <bdi>${cT}</bdi> et sort à <bdi>${hT}</bdi>. Les horaires sont calculés automatiquement chaque semaine : la page affiche donc toujours le Chabbat qui vient.`
   ][ci % 3];
@@ -109,11 +109,11 @@ CITIES.forEach(function (c, ci) {
     L.q,
     [[`Quand sort Chabbat ${loc} ?`, `Ce Chabbat, la sortie de Chabbat ${loc} est à ${hT}. Le calcul suit la sortie des étoiles, quand le soleil est 8,5 degrés sous l’horizon.`],
      [`À quelle heure est la sortie de Chabbat ${loc} cette semaine ?`, `Pour le ${T}, Chabbat sort ${loc} à ${hT}, à la sortie des étoiles. Ceux qui suivent Rabbénou Tam attendent jusqu’à ${rT}.`],
-     [`Quand sort Chabbat ${loc} cette semaine ?`, `Sortie de Chabbat ${loc} ce Chabbat : ${hT}. C’est le moment où le soleil descend 8,5 degrés sous l’horizon, comme dans la plupart des calendriers.`]][v(4)],
+     [`Quand sort Chabbat ${loc} cette semaine ?`, `Sortie de Chabbat ${loc} ce Chabbat : ${hT}. C’est le moment où le soleil descend à 8,5 degrés sous l’horizon, comme dans la plupart des calendriers.`]][v(4)],
     [[`Quand sort Chabbat ${loc} selon Rabbénou Tam ?`, `Ce Chabbat, selon Rabbénou Tam, Chabbat sort ${loc} à ${rT}, 72 minutes après le coucher du soleil, comme dans les calendriers courants.`],
      [`Quel est l’horaire de Rabbénou Tam ${loc} ?`, `Selon Rabbénou Tam, Chabbat sort 72 minutes après le coucher du soleil. ${cap(loc)}, ce Chabbat, c’est à ${rT} ; l’heure figure en haut de la page et dans la colonne « R. T. » du tableau.`],
      [`Jusqu’à quelle heure attend-on ${loc} selon Rabbénou Tam ?`, `Jusqu’à ${rT} ce Chabbat : 72 minutes après le coucher du soleil ${loc}. Cette heure figure chaque semaine à côté de la sortie de Chabbat habituelle.`]][v(3)],
-    [[`Combien de minutes avant le coucher du soleil allume-t-on les bougies ${loc} ?`, `Sur cette page, le calcul ${loc} est de ${m} minutes avant le coucher du soleil, ${CUSTOM[m]}. Vous pouvez aussi choisir 18, 20, 30 ou 40 minutes. En cas de doute sur votre coutume, demandez à votre rav.`],
+    [[`Combien de minutes avant le coucher du soleil allume-t-on les bougies ${loc} ?`, `Sur cette page, l’allumage ${loc} est calculé ${m} minutes avant le coucher du soleil, ${CUSTOM[m]}. Vous pouvez aussi choisir 18, 20, 30 ou 40 minutes. En cas de doute sur votre coutume, demandez à votre rav.`],
      [`J’ai l’habitude d’allumer 18 minutes avant le coucher du soleil. Est-ce possible ?`, `Oui. Choisissez 18 minutes dans la liste « Allumage des bougies », et tous les horaires ${loc} s’actualisent. Le réglage par défaut est ici de ${m} minutes, ${CUSTOM[m]}.`],
      [`Pourquoi allume-t-on ${loc} ${m} minutes avant le coucher du soleil ?`, `Parce que c’est ${m === 20 ? 'l’usage de la plupart des calendriers du pays' : m === 40 ? 'l’usage à Jérusalem' : 'l’usage local'}. Certains font autrement : vous pouvez choisir sur la page 18, 20, 30 ou 40 minutes. En cas de doute, demandez à votre rav.`]][v(4)],
     [[`Quel Chabbat commence le plus tôt ${loc} ?`, `Dans l’année à venir, l’allumage le plus tôt ${loc} a lieu le ${sh(early)}, le ${hdm(early.fri)}, à ${C.t(early.candle)}. Le plus tardif : le ${sh(late)}, le ${hdm(late.fri)}, à ${C.t(late.candle)}.`],
@@ -129,6 +129,10 @@ CITIES.forEach(function (c, ci) {
      [`Comment envoyer les horaires de Chabbat ${de(name)} à un groupe ?`, 'Cliquez sur « Envoyer les horaires de Chabbat » : un message WhatsApp s’ouvre, prêt, avec la paracha, l’heure d’allumage et l’heure de sortie. Vous pouvez aussi « Copier » et coller où vous voulez.'],
      ['Faut-il télécharger une application ?', `Non. C’est une page web ordinaire. Enregistrez le lien ou ajoutez-le à l’écran d’accueil, et à chaque visite vous avez les horaires du prochain Chabbat ${loc}.`]][v(0)]
   ];
+  // pas deux fois la même question (la question locale peut recouper une question générale)
+  qa.forEach(function (x, i) {
+    if (i !== 1 && x[0] === L.q[0]) qa[i] = [`J’ai l’habitude d’allumer 18 minutes avant le coucher du soleil. Est-ce possible ?`, `Oui. Choisissez 18 minutes dans la liste « Allumage des bougies », et tous les horaires ${loc} s’actualisent. Le réglage par défaut est ici de ${m} minutes, ${CUSTOM[m]}.`];
+  });
   let title = `Horaire Chabbat ${name} : entrée et sortie cette semaine`;
   if (title.length > 65) title = `Horaire Chabbat ${name} : entrée et sortie`;
   let description = `Horaire Chabbat ${name} : allumage des bougies (${m} min avant le coucher du soleil), sortie de Chabbat, paracha et semaines à venir. Gratuit.`;
@@ -163,7 +167,7 @@ ${tool(c)}
   <p>${[
     `L’heure d’allumage ${loc} est calculée ici ${m} minutes avant le coucher du soleil, ${CUSTOM[m]}. Sur cette page : ${CANDLE_RULE}. Si votre coutume est différente, choisissez 18, 20, 30 ou 40 minutes, et l’heure s’actualise aussitôt.`,
     `La page calcule l’allumage ${loc} ${m} minutes avant le coucher du soleil, ${CUSTOM[m]}. Certaines familles font autrement : vous pouvez choisir un autre nombre de minutes dans la liste ci-dessus, et tout le tableau est recalculé.`,
-    `Selon ce calendrier, les bougies de Chabbat s’allument ${loc} ${m} minutes avant le coucher du soleil, ${CUSTOM[m]}. Si vous avez l’habitude de 18 minutes ou d’un autre usage, changez le choix ci-dessus et les horaires se décalent en conséquence.`
+    `Selon ce calendrier, les bougies de Chabbat s’allument ${loc} ${m} minutes avant le coucher du soleil, ${CUSTOM[m]}. Si vous suivez l’usage des 18 minutes ou un autre usage, changez le choix ci-dessus et les horaires se décalent en conséquence.`
   ][v(0)]} ${[
     `Dans l’année à venir, l’entrée de Chabbat ${loc} varie entre <bdi>${s.c0}</bdi> et <bdi>${s.c1}</bdi> : l’allumage le plus tôt a lieu le ${sh(early)} (${hdm(early.fri)}), et le plus tardif le ${sh(late)} (${hdm(late.fri)}).`,
     `L’amplitude cette année : de <bdi>${s.c0}</bdi> les Chabbat d’hiver à <bdi>${s.c1}</bdi> en été. Le plus tôt tombe le ${sh(early)} (${hdm(early.fri)}), et le plus tard le ${sh(late)} (${hdm(late.fri)}).`,
@@ -172,11 +176,11 @@ ${tool(c)}
   <h3>${[`Sortie de Chabbat ${loc} à la sortie des étoiles`, `Quand sort Chabbat ${loc}`, `Samedi soir ${loc} : sortie des étoiles et Rabbénou Tam`][v(1)]}</h3>
   <p>${[
     `La sortie de Chabbat est calculée selon la sortie des étoiles, quand le soleil est 8,5 degrés sous l’horizon, comme dans la plupart des calendriers du pays. Selon Rabbénou Tam, Chabbat sort 72 minutes après le coucher du soleil, soit ce Chabbat ${loc} à <bdi>${rT}</bdi>.`,
-    `Chabbat sort quand apparaissent trois étoiles moyennes, ce qui correspond dans le calcul au moment où le soleil descend 8,5 degrés sous l’horizon. C’est l’heure affichée en haut de la page. Ceux qui suivent l’avis plus strict de Rabbénou Tam attendent 72 minutes après le coucher du soleil, soit ce Chabbat ${loc} <bdi>${rT}</bdi>.`,
+    `Chabbat sort quand apparaissent trois étoiles moyennes, ce qui correspond dans le calcul au moment où le soleil descend à 8,5 degrés sous l’horizon. C’est l’heure affichée en haut de la page. Ceux qui suivent l’avis plus strict de Rabbénou Tam attendent 72 minutes après le coucher du soleil, soit ce Chabbat ${loc} <bdi>${rT}</bdi>.`,
     `En haut de la page figurent deux horaires pour la sortie de Chabbat. Le premier est la sortie des étoiles (soleil 8,5 degrés sous l’horizon), comme dans les calendriers courants. Le second suit l’avis de Rabbénou Tam, 72 minutes après le coucher du soleil, et ce Chabbat ${loc} il tombe à <bdi>${rT}</bdi>.`
   ][v(1)]} ${[
     `Dans l’année à venir, la sortie de Chabbat ${loc} varie entre <bdi>${s.h0}</bdi> et <bdi>${s.h1}</bdi>.`,
-    `Cette année, la sortie de Chabbat ${loc} commence à <bdi>${s.h0}</bdi> en hiver et va jusqu’à <bdi>${s.h1}</bdi> en été.`,
+    `Cette année, la sortie de Chabbat ${loc} va de <bdi>${s.h0}</bdi> en hiver jusqu’à <bdi>${s.h1}</bdi> en été.`,
     `La sortie de Chabbat la plus précoce ${loc} cette année est à <bdi>${s.h0}</bdi>, et la plus tardive à <bdi>${s.h1}</bdi>.`
   ][v(2)]} Le Chabbat le plus court ${loc} cette année est le ${sh(shortW)} (${dur(Math.min(...lens))} de l’allumage à la sortie), et le plus long le ${sh(longW)} (${dur(Math.max(...lens))}).${jumps.map(j => ` Le ${sh(j[0])} (${hdm(j[0].fri)}), les horaires se décalent d’un coup d’environ une heure, à cause du passage à l’heure ${j[1]}.`).join('')}</p>
   <h3>${[`${name} comparée à d’autres villes`, `La différence entre ${name} et les villes voisines`, `Chabbat ${loc} par rapport à ${cmp.map(x => x.o[1]).join(' et ')}`][v(2)]}</h3>
@@ -188,7 +192,7 @@ ${tool(c)}
   <h3>${['Comment sont calculés les horaires', 'D’où viennent les horaires', 'La précision des horaires'][v(0)]}</h3>
   <p>${[
     'Le coucher du soleil est calculé au niveau de la mer (horizon plat) : des écarts d’une à deux minutes avec d’autres calendriers sont donc possibles. L’heure d’allumage est arrondie à la minute inférieure, et la sortie de Chabbat à la minute supérieure.',
-    'Les horaires sont calculés sur le téléphone, à partir de la position de la ville et de la date du Chabbat, avec un coucher du soleil au niveau de la mer. L’allumage est arrondi à la minute la plus tôt et la sortie à la plus tardive, pour ne pas se tromper dans le sens de la souplesse.',
+    'Les horaires sont calculés sur le téléphone, à partir de la position de la ville et de la date du Chabbat, avec un coucher du soleil au niveau de la mer. L’allumage est arrondi à la minute la plus tôt et la sortie à la plus tardive, afin de toujours pencher du côté de la rigueur.',
     'Le calcul est astronomique, d’après la latitude et la longitude de la ville et un coucher du soleil au niveau de la mer. D’un calendrier à l’autre il y a parfois une ou deux minutes d’écart : mieux vaut donc ne pas laisser l’allumage à la dernière minute.'
   ][v(0)]} Tous les zmanim ${loc}, du lever du soleil à la sortie des étoiles : <a href="/kodesh/zmanim/${c[0]}/fr/">Zmanim ${loc}</a>. Pour les horaires halakhiques, demandez à votre rav. Autres villes, ou selon votre position : <a href="${HOME}fr/">Entrée et sortie de Chabbat par ville</a>. Et pour ceux qui reçoivent : <a href="/bait/shabat/">Menu de Chabbat et organisation des invités (en hébreu)</a>.</p>
 </section>

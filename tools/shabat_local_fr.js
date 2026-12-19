@@ -3,7 +3,7 @@
 module.exports = {
   "yerushalaim": {
     "geo": "Jérusalem est bâtie sur les monts de Judée, à environ 800 mètres au-dessus du niveau de la mer. Depuis les quartiers élevés, on voit le soleil quelques minutes après le coucher calculé pour la plaine, tandis que dans les quartiers des vallées il disparaît plus tôt derrière les montagnes. C’est pourquoi il existe à Jérusalem des calendriers qui calculent le coucher du soleil d’après les montagnes environnantes, et leur horaire diffère légèrement de celui indiqué ici, calculé au niveau de la mer.",
-    "fact": "La coutume d’allumer les bougies à Jérusalem 40 minutes avant le coucher du soleil est une ancienne coutume de la ville, et la plupart des calendriers locaux la suivent. Avant l’entrée de Chabbat, une sirène retentit dans la ville pour annoncer que Chabbat approche. Jérusalem est la ville où se dressait le Temple, et le vendredi soir, de nombreuses personnes se rendent au Mur occidental pour la prière de Kabbalat Chabbat.",
+    "fact": "L’usage d’allumer les bougies à Jérusalem 40 minutes avant le coucher du soleil est une ancienne coutume de la ville, et la plupart des calendriers locaux la suivent. Avant l’entrée de Chabbat, une sirène retentit dans la ville pour annoncer que Chabbat approche. Jérusalem est la ville où se dressait le Temple, et le vendredi soir, de nombreuses personnes se rendent au Mur occidental pour la prière de Kabbalat Chabbat.",
     "q": [
       "Pourquoi allume-t-on les bougies à Jérusalem 40 minutes avant le coucher du soleil ?",
       "C’est une ancienne coutume de Jérusalem, qui consiste à ajouter du temps profane au temps sacré. La plupart des calendriers de la ville la suivent. Celui qui a une autre coutume peut choisir sur la page 18, 20 ou 30 minutes."
@@ -38,12 +38,12 @@ module.exports = {
     "fact": "Petah Tikva a été fondée en 1878 et on l’appelle « la mère des mochavot », car elle est la première colonie agricole du nouveau Yichouv. Son nom est tiré d’Osée, chapitre 2 : « et la vallée d’Akhor, comme une porte d’espérance ».",
     "q": [
       "Pourquoi appelle-t-on Petah Tikva la mère des mochavot ?",
-      "Parce qu’elle a été fondée en 1878, avant toutes les mochavot de la première Alyah. Son nom vient du livre d’Osée : « et la vallée d’Akhor, comme une porte d’espérance »."
+      "Parce qu’elle a été fondée en 1878, avant toutes les mochavot de la première alyah. Son nom vient du livre d’Osée : « et la vallée d’Akhor, comme une porte d’espérance »."
     ]
   },
   "rishon-lezion": {
     "geo": "Rishon LeZion est située dans la plaine côtière, au sud de Tel Aviv et près de la mer. Le soleil s’y couche presque en même temps qu’à Holon et à Bat Yam.",
-    "fact": "Rishon LeZion a été fondée en 1882 ; c’est l’une des premières mochavot de la première Alyah. Son nom est tiré du livre d’Isaïe : « Le premier à Sion : les voici, les voici » (Isaïe 41, 27).",
+    "fact": "Rishon LeZion a été fondée en 1882 ; c’est l’une des premières mochavot de la première alyah. Son nom est tiré du livre d’Isaïe : « Le premier à Sion : les voici, les voici » (Isaïe 41, 27).",
     "q": [
       "D’où vient le nom de Rishon LeZion ?",
       "Du livre d’Isaïe, chapitre 41 : « Le premier à Sion : les voici, les voici, et à Jérusalem j’envoie un porteur de bonnes nouvelles. » La mochava a été fondée en 1882."
@@ -58,8 +58,8 @@ module.exports = {
     ]
   },
   "ashdod": {
-    "geo": "Ashdod est située au bord de la mer, dans le sud de la plaine côtière, à l’ouest de la Chefela. Elle se trouve à l’ouest de Jérusalem : la sortie de Chabbat y est donc un peu plus tardive.",
-    "fact": "Ashdod est mentionnée dans la Bible comme l’une des cinq villes des Philistins, et c’est là que fut emportée l’Arche d’alliance après sa capture, dans le temple de Dagon (I Samuel 5). La ville nouvelle a été fondée en 1956, et elle abrite le grand port du sud.",
+    "geo": "Ashdod est située au bord de la mer, dans le sud de la plaine côtière, à l’ouest de la Shéphéla. Elle se trouve à l’ouest de Jérusalem : la sortie de Chabbat y est donc un peu plus tardive.",
+    "fact": "Ashdod est mentionnée dans la Bible comme l’une des cinq villes des Philistins, et c’est là, dans le temple de Dagon, que fut emportée l’Arche d’alliance après sa capture (I Samuel 5). La ville nouvelle a été fondée en 1956, et elle abrite le grand port du sud.",
     "q": [
       "Quel est le lien entre Ashdod et l’Arche d’alliance ?",
       "D’après I Samuel, chapitre 5, les Philistins emportèrent l’Arche d’alliance à Ashdod et la placèrent dans le temple de Dagon, et la statue de Dagon tomba devant elle."
@@ -98,15 +98,15 @@ module.exports = {
     ]
   },
   "rehovot": {
-    "geo": "Rehovot est située dans la Chefela, au sud de Rishon LeZion, à une dizaine de kilomètres de la mer. Le soleil s’y couche presque comme dans le Goush Dan.",
+    "geo": "Rehovot est située dans la Shéphéla, au sud de Rishon LeZion, à une dizaine de kilomètres de la mer. Le soleil s’y couche presque comme dans le Goush Dan.",
     "fact": "Rehovot a été fondée en 1890. Son nom est tiré de la Genèse, du puits creusé par Isaac : « Il l’appela Rehovot, et dit : car maintenant l’Éternel nous a mis au large, et nous prospérerons dans le pays » (Genèse 26, 22). La ville abrite l’Institut Weizmann des sciences.",
     "q": [
       "D’où vient le nom de Rehovot ?",
-      "De la Genèse, chapitre 26 : Isaac creusa un puits pour lequel on ne lui chercha pas querelle, et « il l’appela Rehovot ». La mochava a été fondée en 1890."
+      "De la Genèse, chapitre 26 : Isaac creusa un puits au sujet duquel on ne lui chercha pas querelle, et « il l’appela Rehovot ». La mochava a été fondée en 1890."
     ]
   },
   "ashkelon": {
-    "geo": "Ashkelon est située au bord de la mer, dans le sud de la plaine côtière. Elle compte parmi les villes les plus à l’ouest de la page : le soleil s’y couche donc un peu plus tard que dans les villes de la Chefela situées à l’est.",
+    "geo": "Ashkelon est située au bord de la mer, dans le sud de la plaine côtière. Elle compte parmi les villes les plus à l’ouest de cette page : le soleil s’y couche donc un peu plus tard que dans les villes de la Shéphéla situées à l’est.",
     "fact": "Ashkelon est une ville très ancienne, l’une des cinq villes des Philistins, et elle est mentionnée dans la complainte de David sur Saül et Jonathan : « Ne l’annoncez pas à Gath, ne le publiez pas dans les rues d’Ashkelon » (II Samuel 1, 20). La ville nouvelle est née après la création de l’État.",
     "q": [
       "Où Ashkelon est-elle mentionnée dans la Bible ?",
@@ -114,15 +114,15 @@ module.exports = {
     ]
   },
   "beit-shemesh": {
-    "geo": "Beit Shemesh est située dans la Chefela de Judée, au pied des monts de Jérusalem, et une partie de ses quartiers monte sur les collines. Les montagnes à l’est ne cachent pas le coucher du soleil, car le soleil se couche à l’ouest, au-dessus de la Chefela.",
+    "geo": "Beit Shemesh est située dans la Shéphéla de Judée, au pied des monts de Jérusalem, et une partie de ses quartiers monte sur les collines. Les montagnes à l’est ne cachent pas le coucher du soleil, car le soleil se couche à l’ouest, au-dessus de la Shéphéla.",
     "fact": "À Beit Shemesh, l’allumage indiqué sur la page est fixé 30 minutes avant le coucher du soleil. Beit Shemesh est mentionnée en I Samuel, chapitre 6 : c’est là que les Philistins renvoyèrent l’Arche d’alliance sur un chariot, et les habitants de Beit Shemesh l’aperçurent depuis les champs et se réjouirent. La ville nouvelle a beaucoup grandi ces dernières années et compte de nombreuses communautés.",
     "q": [
       "Quel est le lien entre Beit Shemesh et l’Arche d’alliance ?",
-      "D’après I Samuel, chapitre 6, les Philistins renvoyèrent l’Arche sur un chariot, et les vaches allèrent tout droit sur la route de Beit Shemesh, où les habitants la virent au moment de la moisson des blés."
+      "D’après I Samuel, chapitre 6, les Philistins renvoyèrent l’Arche sur un chariot, et les vaches qui le tiraient allèrent tout droit sur la route de Beit Shemesh, où les habitants la virent au moment de la moisson des blés."
     ]
   },
   "modiin": {
-    "geo": "Modiine est située entre la Chefela et les monts de Jérusalem, à mi-chemin entre Jérusalem et Tel Aviv. Ses horaires de Chabbat se situent entre ceux des deux villes.",
+    "geo": "Modiine est située entre la Shéphéla et les monts de Jérusalem, à mi-chemin entre Jérusalem et Tel Aviv. Ses horaires de Chabbat se situent entre ceux des deux villes.",
     "fact": "Modiine est la ville de Mattathias le Cohen et de ses fils les Hasmonéens ; c’est de là qu’est partie la révolte contre les Grecs dont nous nous souvenons à Hanouka (I Maccabées, chapitre 2). La ville nouvelle a été construite dans les années 1990, près du site antique.",
     "q": [
       "Quel est le lien entre Modiine et Hanouka ?",
@@ -139,15 +139,15 @@ module.exports = {
   },
   "kfar-saba": {
     "geo": "Kfar Saba se trouve dans la plaine du Sharon, plus à l’est que les villes du littoral : le soleil s’y couche donc un peu plus tôt qu’à Herzliya ou à Netanya.",
-    "fact": "Kfar Saba a été fondée en 1903 en tant que moshava (village agricole). Elle porte le nom de l’antique Kfar Saba, mentionnée dans les écrits de Flavius Josèphe. C’est aujourd’hui une grande ville du centre du Sharon.",
+    "fact": "Kfar Saba a été fondée en 1903 en tant que mochava (village agricole). Elle porte le nom de l’antique Kfar Saba, mentionnée dans les écrits de Flavius Josèphe. C’est aujourd’hui une grande ville du centre du Sharon.",
     "q": [
-      "Pourquoi Chabbat se termine-t-il à Kfar Saba avant Netanya ?",
+      "Pourquoi Chabbat se termine-t-il plus tôt à Kfar Saba qu’à Netanya ?",
       "Parce que Kfar Saba est située plus à l’est, plus loin de la mer, et que le soleil s’y couche un peu plus tôt. L’écart est faible, en général d’une minute."
     ]
   },
   "raanana": {
     "geo": "Raanana se trouve dans la plaine du Sharon, entre Kfar Saba et Herzliya. Les horaires de Chabbat y sont presque identiques à ceux de Kfar Saba.",
-    "fact": "Raanana a été fondée en 1922 en tant que moshava par des Juifs de New York. La ville compte aujourd’hui d’importantes communautés d’immigrants venus de pays anglophones, avec de nombreuses synagogues.",
+    "fact": "Raanana a été fondée en 1922 en tant que mochava par des Juifs de New York. La ville compte aujourd’hui d’importantes communautés d’immigrants venus de pays anglophones, avec de nombreuses synagogues.",
     "q": [
       "Les horaires de Chabbat à Raanana sont-ils les mêmes qu’à Kfar Saba ?",
       "Presque. Les deux villes se touchent, et l’écart entre les heures du coucher du soleil est inférieur à une minute."
@@ -158,7 +158,7 @@ module.exports = {
     "fact": "Hadera a été fondée en 1891 sur des terres marécageuses. Les pionniers ont asséché les marais, et beaucoup d’entre eux sont tombés malades et sont morts du paludisme. C’est aujourd’hui la plus grande ville entre le Sharon et le Carmel.",
     "q": [
       "Quand Hadera a-t-elle été fondée ?",
-      "En 1891, comme moshava de la première alya, sur des terres marécageuses que les pionniers ont asséchées."
+      "En 1891, comme mochava de la première alyah, sur des terres marécageuses que les pionniers ont asséchées."
     ]
   },
   "lod": {
@@ -195,7 +195,7 @@ module.exports = {
   },
   "eilat": {
     "geo": "Eilat est la ville la plus méridionale du pays, au bord de la mer Rouge, et les monts d’Eilat la bordent à l’ouest. C’est la plus proche de l’équateur : l’écart entre un Chabbat d’hiver et un Chabbat d’été y est donc plus faible que dans toutes les autres villes de cette page. À l’ouest, les montagnes cachent le soleil avant l’heure calculée du coucher.",
-    "fact": "Eilat est mentionnée dans la Torah, dans les étapes des enfants d’Israël dans le désert : « d’Éilath et d’Etsion-Guéber » (Deutéronome 2, 8). Le roi Salomon construisit une flotte à Etsion-Guéber, « qui est près d’Éloth, sur le rivage de la mer Rouge » (I Rois 9, 26).",
+    "fact": "Eilat est mentionnée dans la Torah, parmi les étapes des enfants d’Israël dans le désert : « d’Éilath et d’Etsion-Guéber » (Deutéronome 2, 8). Le roi Salomon construisit une flotte à Etsion-Guéber, « qui est près d’Éloth, sur le rivage de la mer Rouge » (I Rois 9, 26).",
     "q": [
       "Pourquoi l’écart entre Chabbat d’hiver et Chabbat d’été est-il plus faible à Eilat ?",
       "Parce qu’Eilat est la ville la plus méridionale du pays et la plus proche de l’équateur, où la durée du jour varie moins au cours de l’année."
