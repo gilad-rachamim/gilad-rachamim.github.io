@@ -3,12 +3,17 @@
 // המיקום האחרון נשמר בטלפון (localStorage) ולא נשלח לשום מקום.
 (function () {
   'use strict';
+  // Noms en français (hebcal n'a pas de locale fr)
+  var FR_PAR = {"Bereshit":"Béréchit","Noach":"Noah","Lech-Lecha":"Lekh Lekha","Vayera":"Vayéra","Chayei Sara":"‘Hayé Sarah","Toldot":"Toledot","Vayetzei":"Vayétsé","Vayishlach":"Vayichla’h","Vayeshev":"Vayéchev","Miketz":"Mikets","Vayigash":"Vayigach","Vayechi":"Vaye’hi","Shemot":"Chemot","Vaera":"Vaéra","Bo":"Bo","Beshalach":"Béchala’h","Yitro":"Yitro","Mishpatim":"Michpatim","Terumah":"Térouma","Tetzaveh":"Tetsavé","Ki Tisa":"Ki Tissa","Vayakhel":"Vayakhel","Pekudei":"Pekoudé","Vayikra":"Vayikra","Tzav":"Tsav","Shmini":"Chemini","Tazria":"Tazria","Metzora":"Metsora","Achrei Mot":"A’haré Mot","Kedoshim":"Kedochim","Emor":"Emor","Behar":"Behar","Bechukotai":"Be’houkotaï","Bamidbar":"Bamidbar","Nasso":"Nasso","Beha’alotcha":"Behaalotekha","Beha'alotcha":"Behaalotekha","Sh’lach":"Chela’h Lekha","Sh'lach":"Chela’h Lekha","Korach":"Kora’h","Chukat":"‘Houkat","Balak":"Balak","Pinchas":"Pin’has","Matot":"Matot","Masei":"Massé","Devarim":"Devarim","Vaetchanan":"Vaét’hanan","Eikev":"Ekev","Re’eh":"Réé","Re'eh":"Réé","Shoftim":"Choftim","Ki Teitzei":"Ki Tetsé","Ki Tavo":"Ki Tavo","Nitzavim":"Nitsavim","Vayeilech":"Vayélekh","Ha'azinu":"Haazinou","Ha’azinu":"Haazinou","Pesach":"Pessa’h","Sukkot":"Souccot","Shavuot":"Chavouot","Rosh Hashana":"Roch Hachana","Yom Kippur":"Yom Kippour","Shmini Atzeret":"Chemini Atséret","Simchat Torah":"Sim’hat Torah"};
+  var FR_MON = {"Tishri":"Tichri","Heshvan":"Hechvan","Kislev":"Kislev","Tevet":"Tévet","Shevat":"Chevat","Adar":"Adar","Adar I":"Adar I","Adar II":"Adar II","Nisan":"Nissan","Iyar":"Iyar","Sivan":"Sivan","Tamuz":"Tamouz","Av":"Av","Elul":"Eloul"};
+  function frName(H, s) { var e = H.Locale.gettext(s, 'en'); return FR_PAR[e] || e; }
+  function frDate(d) { var o = {}; new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(d).forEach(function (q) { o[q.type] = q.value; }); return o.day + ' ' + (FR_MON[o.month] || o.month) + ' ' + o.year; }
   var $ = function (id) { return document.getElementById(id); };
   var form = $('zm-form'), res = $('zm-res');
   if (!form) return;
   var H = window.hebcal, KEY = 'kodesh-zmanim';
   // הערים: אותה רשימה כמו בדפי השבת (assets/kodesh-shabat.js), ועוד אזורים לחיילים בשטח.
-  var CITIES = [['31.778,35.235', 'Jérusalem', 40, 'yerushalaim'], ['32.08,34.78', 'Tel-Aviv', 20, 'tel-aviv'], ['32.79,34.99', 'Haïfa', 30, 'haifa'], ['31.25,34.79', 'Beer-Sheva', 20, 'beer-sheva'], ['32.09,34.88', 'Petah Tikva', 20, 'petah-tikva'], ['31.97,34.79', 'Rishon LeZion', 20, 'rishon-lezion'], ['32.32,34.85', 'Netanya', 20, 'netanya'], ['31.8,34.65', 'Ashdod', 20, 'ashdod'], ['32.08,34.83', 'Bnei Brak', 20, 'bnei-brak'], ['32.02,34.78', 'Holon', 20, 'holon'], ['32.07,34.82', 'Ramat Gan', 20, 'ramat-gan'], ['32.02,34.75', 'Bat Yam', 20, 'bat-yam'], ['31.89,34.81', 'Rehovot', 20, 'rehovot'], ['31.67,34.57', 'Ashkelon', 20, 'ashkelon'], ['31.71,35', 'Beit Shemesh', 30, 'beit-shemesh'], ['31.9,35', 'Modiin', 20, 'modiin'], ['32.17,34.84', 'Herzliya', 20, 'herzliya'], ['32.18,34.91', 'Kfar Saba', 20, 'kfar-saba'], ['32.18,34.87', 'Raanana', 20, 'raanana'], ['32.44,34.92', 'Hadera', 20, 'hadera'], ['31.95,34.89', 'Lod', 20, 'lod'], ['31.93,34.87', 'Ramla', 20, 'ramla'], ['31.61,34.77', 'Kiryat Gat', 20, 'kiryat-gat'], ['31.07,35.03', 'Dimona', 20, 'dimona'], ['29.557,34.952', 'Eilat', 20, 'eilat'], ['31.53,35.1', 'Hébron et Kiryat Arba', 20, 'hevron'], ['32.79,35.53', 'Tibériade', 20, 'tveria'], ['32.965,35.496', 'Safed', 20, 'tzfat'], ['32.61,35.29', 'Afoula', 20, 'afula'], ['32.93,35.08', 'Acre', 20, 'akko'], ['33.01,35.1', 'Nahariya', 20, 'nahariya'], ['32.92,35.3', 'Karmiel', 20, 'karmiel'], ['33.2,35.57', 'Kiryat Shmona', 20, 'kiryat-shmona'], ['31.35,34.3', 'Enveloppe de Gaza', 20], ['32.3,35.2', 'Samarie', 20], ['31.0,34.8', 'Néguev (Tseélim)', 20], ['32.9,35.75', 'Plateau du Golan', 20]], NCITY = 33;
+  var CITIES = [['31.778,35.235', 'Jérusalem', 40, 'yerushalaim'], ['32.08,34.78', 'Tel Aviv', 20, 'tel-aviv'], ['32.79,34.99', 'Haïfa', 30, 'haifa'], ['31.25,34.79', 'Beer Sheva', 20, 'beer-sheva'], ['32.09,34.88', 'Petah Tikva', 20, 'petah-tikva'], ['31.97,34.79', 'Rishon LeZion', 20, 'rishon-lezion'], ['32.32,34.85', 'Netanya', 20, 'netanya'], ['31.8,34.65', 'Ashdod', 20, 'ashdod'], ['32.08,34.83', 'Bnei Brak', 20, 'bnei-brak'], ['32.02,34.78', 'Holon', 20, 'holon'], ['32.07,34.82', 'Ramat Gan', 20, 'ramat-gan'], ['32.02,34.75', 'Bat Yam', 20, 'bat-yam'], ['31.89,34.81', 'Rehovot', 20, 'rehovot'], ['31.67,34.57', 'Ashkelon', 20, 'ashkelon'], ['31.71,35', 'Beit Shemesh', 30, 'beit-shemesh'], ['31.9,35', 'Modiine', 20, 'modiin'], ['32.17,34.84', 'Herzliya', 20, 'herzliya'], ['32.18,34.91', 'Kfar Saba', 20, 'kfar-saba'], ['32.18,34.87', 'Raanana', 20, 'raanana'], ['32.44,34.92', 'Hadera', 20, 'hadera'], ['31.95,34.89', 'Lod', 20, 'lod'], ['31.93,34.87', 'Ramla', 20, 'ramla'], ['31.61,34.77', 'Kiryat Gat', 20, 'kiryat-gat'], ['31.07,35.03', 'Dimona', 20, 'dimona'], ['29.557,34.952', 'Eilat', 20, 'eilat'], ['31.53,35.1', 'Hébron et Kiryat Arba', 20, 'hevron'], ['32.79,35.53', 'Tibériade', 20, 'tveria'], ['32.965,35.496', 'Safed', 20, 'tzfat'], ['32.61,35.29', 'Afoula', 20, 'afula'], ['32.93,35.08', 'Acre', 20, 'akko'], ['33.01,35.1', 'Nahariya', 20, 'nahariya'], ['32.92,35.3', 'Karmiel', 20, 'karmiel'], ['33.2,35.57', 'Kiryat Shmona', 20, 'kiryat-shmona'], ['31.35,34.3', 'Enveloppe de Gaza', 20], ['32.3,35.2', 'Samarie', 20], ['31.0,34.8', 'Néguev (Tseélim)', 20], ['32.9,35.75', 'Plateau du Golan', 20]], NCITY = 33;
   // בדף של עיר (/kodesh/zmanim/<עיר>/) הטופס מסומן data-city, והעיר קבועה. מעבר לעיר אחרת = מעבר לדף שלה.
   var FIXED = form.getAttribute('data-city') || '', PAGES = '/kodesh/zmanim/';
   var ZM = [
@@ -54,7 +59,7 @@
 
   sel.addEventListener('change', function () {
     var to = CITIES.filter(function (c) { return c[0] === sel.value; })[0];
-    if (FIXED && to && to[3] && to[3] !== FIXED) { location.href = PAGES + to[3] + '/'; return; }
+    if (FIXED && to && to[3] && to[3] !== FIXED) { location.href = PAGES + to[3] + '/fr/'; return; }
     if (sel.value === 'manual') { $('zm-coords-row').hidden = false; st.name = 'Coordonnées'; if ($('zm-coords').value) st.place = $('zm-coords').value; }
     else { $('zm-coords-row').hidden = true; st.place = sel.value; st.name = sel.options[sel.selectedIndex].text; }
     save(); draw();
@@ -83,7 +88,7 @@
   var tfs = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Jerusalem' });
   function ts(d) { return d && !isNaN(d) ? tfs.format(d) : '—'; }
   function km(a, b) { var r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.sqrt(x * x + y * y) * 6371; }
-  function secs(n) { var a = Math.abs(n), m = Math.floor(a / 60), s = a % 60; return (m ? m + ' min' + (s ? ' et' : '') : '') + (s || !m ? s + ' secondes' : ''); }
+  function secs(n) { var a = Math.abs(n), m = Math.floor(a / 60), s = a % 60; return (m ? m + ' min' + (s ? ' et ' : '') : '') + (s || !m ? s + ' secondes' : ''); }
   var DAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Chabbat'];
   var lastText = '';
 
@@ -104,7 +109,7 @@
     else {
       var n0 = nearest(ll), near = [n0[0], n0[0][0].split(',').map(Number), n0[1]];
       var sc = new H.Zmanim(new H.GeoLocation('', near[1][0], near[1][1], 0, 'Asia/Jerusalem'), d, false).sunset(), df = Math.round((ss - sc) / 1000);
-      out += '<p>Centre-ville : ' + near[0][1] + ' (à environ' + Math.max(1, Math.round(near[2])) + ' km d’ici) : coucher du soleil <bdi>' + ts(sc) + '</bdi>. ' + (df === 0 ? 'à la même seconde.' : 'Chez vous, le soleil se couche ' + secs(df) + ' ' + (df < 0 ? 'plus tôt' : 'plus tard') + '.') + '</p>';
+      out += '<p>Centre-ville : ' + near[0][1] + ' (à environ ' + Math.max(1, Math.round(near[2])) + ' km d’ici) : coucher du soleil <bdi>' + ts(sc) + '</bdi>. ' + (df === 0 ? 'à la même seconde.' : 'Chez vous, le soleil se couche ' + secs(df) + ' ' + (df < 0 ? 'plus tôt' : 'plus tard') + '.') + '</p>';
     }
     return out + '</div>';
   }
@@ -125,8 +130,8 @@
     var candle = down(new Date(new H.Zmanim(gl, fri, false).sunset().getTime() - mins * 60000));
     var havdala = up(new H.Zmanim(gl, sat, false).tzeit(8.5));
     var parsha = '';
-    try { var sd = H.getSedra(new H.HDate(sat).getFullYear(), true).lookup(new H.HDate(sat)); parsha = sd.chag ? '' : 'Paracha ' + sd.parsha.map(function (p) { return H.Locale.gettext(p, 'he-x-NoNikud'); }).join('-'); } catch (e) {}
-    var hd = new H.HDate(d).renderGematriya(true);
+    try { var sd = H.getSedra(new H.HDate(sat).getFullYear(), true).lookup(new H.HDate(sat)); parsha = sd.chag ? '' : 'Paracha ' + sd.parsha.map(function (p) { return frName(H, p); }).join('-'); } catch (e) {}
+    var hd = frDate(d);
     var where = city ? city[1] : (st.name === 'Ma position' ? 'D’après ma position' : 'D’après les coordonnées') + ' (' + ll[0].toFixed(3) + ', ' + ll[1].toFixed(3) + ')';
     var rows = ZM.map(function (x) {
       var main = t(x[1](z)), alt = x[3] ? ' <small>Maguen Avraham : ' + t(x[3](z)) + '</small>' : '';
@@ -139,7 +144,7 @@
     lastText = 'Zmanim du jour – ' + DAYS[d.getDay()] + ', ' + hd + '\n' + where + '\n\n' +
       ZM.map(function (x) { return x[0] + ': ' + t(x[1](z)); }).join('\n') +
       '\n\nChabbat' + (parsha ? ' ' + parsha : '') + ' :\nAllumage des bougies : ' + t(candle) + '\nSortie de Chabbat : ' + t(havdala) +
-      '\n\nDepuis les outils de kodesh : ' + location.origin + '/kodesh/zmanim/';
+      '\n\nDepuis les outils de kodesh : ' + location.origin + '/kodesh/zmanim/fr/';
     $('zm-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(lastText);
   }
   $('zm-wa').addEventListener('click', function () { if (window.toolUsed) window.toolUsed('zmanim', { how: 'wa' }); });
