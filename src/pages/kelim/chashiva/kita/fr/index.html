@@ -1,0 +1,137 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_kita_fr",
+ "title": "Tableau de points de classe en ligne : gratuit, sans inscription",
+ "description": "Tableau de points de classe en ligne, gratuit et sans inscription : l'enseignant ouvre une classe et reçoit un code, les élèves rejoignent avec un pseudo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/kita.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment ouvre-t-on une classe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez un nom de classe et cliquez sur « Ouvrir la classe ». Vous recevez un code à 6 chiffres pour les élèves et un lien de gestion personnel, sans e-mail et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Quelles informations les élèves doivent-ils donner ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Seulement un pseudo, de préférence pas leur nom complet. Ni téléphone, ni e-mail, ni adresse, et ils peuvent quitter la classe et tout effacer en un clic.\"}}, {\"@type\": \"Question\", \"name\": \"Comment les élèves gagnent-ils des points ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chaque jeu de réflexion résolu : 10 points ; défi du jour : 10 de plus ; sans indice : 5 de plus. À l'entraînement à la bagrout et au quiz, on ajoute les points obtenus. Maximum 400 points par jour.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C'est gratuit, sans publicité et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que ça marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s'ouvre dans le navigateur du téléphone comme dans celui de l'ordinateur, et il n'y a rien à installer.\"}},{\"@type\": \"Question\", \"name\": \"Quels jeux et exercices rapportent des points ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chaque jeu de réflexion résolu rapporte 10 points. À l'entraînement à la bagrout en maths et en anglais (duel ou entraînement en solo) et au quiz, chaque exercice terminé ajoute exactement les points obtenus.\"}},{\"@type\": \"Question\", \"name\": \"Qu'est-ce que le badge d'assiduité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Celui qui s'entraîne 5 jours différents dans la semaine reçoit un badge à côté de son pseudo, même s'il a cumulé peu de points. L'habitude compte plus que la quantité.\"}},{\"@type\": \"Question\", \"name\": \"Pourquoi un maximum de 400 points par jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour que chacun puisse y arriver. Les points sont envoyés automatiquement ; il suffit d'être connecté à la classe sur le même téléphone.\"}},{\"@type\": \"Question\", \"name\": \"Le tableau est-il remis à zéro ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est l'enseignant qui choisit : chaque semaine (le dimanche), chaque mois, ou seulement quand il lance une nouvelle manche.\"}},{\"@type\": \"Question\", \"name\": \"Le site donne-t-il des notes ou un bonus sur la note ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le site ne donne pas de notes et ne promet aucun bonus. Le bonus sur la note (maguen) est une décision de l'enseignant et de l'école uniquement.\"}},{\"@type\": \"Question\", \"name\": \"Y a-t-il un cadeau pour la première place ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, un cadeau de Gilad : chaque mois, la première place d'une classe active peut recevoir un bon numérique de 50 ₪, par l'intermédiaire de l'enseignant. 6 bons par mois, selon l'ordre des demandes des enseignants.\"}},{\"@type\": \"Question\", \"name\": \"Comment un élève quitte-t-il la classe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il clique sur « Quitter la classe et effacer mes points » : son pseudo et ses points sont supprimés d'un seul clic.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kita-app-fr.js\" defer></script>",
+ "og_title": "Tableau de points de classe en ligne, gratuit pour toute la classe",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Tableau de points de classe en ligne",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tableau de points de classe en ligne, gratuit</h1>
+  <p class="sub">L'enseignant ouvre une classe et reçoit un code. Les élèves rejoignent avec un pseudo, et chaque jeu ou exercice du site ajoute des points au tableau de la classe. Celui qui en cumule le plus gagne ce que l'enseignant a choisi.</p>
+</header>
+<div class="tool" id="kt-app" data-page="student">
+
+  <section class="kt-card" id="kt-mine" hidden>
+    <div class="kt-who"><div><span class="kt-pill" id="kt-mine-teacher"></span><br><b id="kt-mine-name"></b></div><span class="kt-pill">Mon pseudo : <span id="kt-mine-nick"></span></span></div>
+    <p class="kt-msg" id="kt-mine-msg"></p>
+    <div class="kt-tabs" id="kt-per" role="tablist"><button type="button" data-p="week" aria-selected="true">Cette semaine</button><button type="button" data-p="month" aria-selected="false">Ce mois-ci</button><button type="button" data-p="round" aria-selected="false">Cette manche</button><button type="button" data-p="all" aria-selected="false">Depuis le début</button></div>
+    <div id="kt-mine-goal" hidden></div>
+    <ol class="kt-board" id="kt-mine-board" aria-live="polite"></ol>
+    <p class="kt-msg" id="kt-mine-fire" hidden></p>
+    <p class="kt-err" id="kt-mine-err"></p>
+    <h3 id="kt-mine-gifts-h" hidden>🎁 Ce pour quoi on joue</h3>
+    <ul class="kt-gifts" id="kt-mine-gifts"></ul>
+    <p class="kt-note">🎁 Il y a aussi un cadeau de Gilad : chaque mois, la première place d'une classe active peut recevoir un bon numérique de 50 ₪, par l'intermédiaire de l'enseignant. 6 bons par mois, selon l'ordre des demandes des enseignants.</p>
+    <p class="kt-note" id="kt-mine-magen" hidden>Le bonus sur la note (maguen) est une décision de l'enseignant et de l'école uniquement. Le site ne donne pas de notes et ne promet aucun bonus.</p>
+    <div class="kt-btns"><a class="btn btn-gold" href="/kelim/chashiva/">🧩 Jouer et cumuler des points (en hébreu)</a><a class="btn btn-line" href="/limudim/">📚 Réviser ses cours (en hébreu)</a><a class="btn btn-line" id="kt-parents" href="#" target="_blank" rel="noopener">📨 Envoyer aux parents</a></div>
+    <details class="kt-note"><summary>Comment gagner des points ?</summary><ul class="kt-list">
+      <li>Chaque jeu de réflexion résolu : 10 points. Défi du jour : 10 de plus. Sans indice : 5 de plus.</li>
+      <li>À l'entraînement à la bagrout (le bac israélien) en maths et en anglais (duel ou entraînement en solo) et au quiz : chaque exercice terminé ajoute exactement les points que vous y avez obtenus.</li>
+      <li>🔥 Badge d'assiduité : celui qui s'entraîne 5 jours différents dans la semaine reçoit un badge à côté de son pseudo, même s'il a cumulé peu de points. L'habitude compte plus que la quantité.</li>
+      <li>Maximum 400 points par jour, pour que chacun puisse y arriver. Les points sont envoyés automatiquement ; il suffit d'être connecté à la classe sur ce téléphone.</li>
+    </ul></details>
+    <div class="kt-btns"><button class="kt-mini" type="button" id="kt-leave">Quitter la classe et effacer mes points</button></div>
+  </section>
+
+  <section class="kt-card" id="kt-quiz" hidden>
+    <h2 id="kt-q-title">📝 Exercices de l'enseignant</h2>
+    <p id="kt-q-sub"></p>
+    <div id="kt-q-box"></div>
+    <div class="kt-btns"><button class="btn btn-gold" type="button" id="kt-q-start">Commencer</button></div>
+  </section>
+
+  <section class="kt-card" id="kt-join-sec">
+    <h2>Élèves : rejoignez la classe</h2>
+    <p>Vous recevez de l'enseignant un code à 6 chiffres. Saisissez-le, choisissez un pseudo, et c'est tout.</p>
+    <form class="kt-f" id="kt-join" novalidate>
+      <label>Code de la classe<input class="kt-code-in" id="kt-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="000000"></label>
+      <p class="kt-ok" id="kt-code-name" aria-live="polite"></p>
+      <label>Mon pseudo au tableau <small>Mieux vaut éviter votre nom complet. Pas de numéro de téléphone ni de gros mots.</small><input id="kt-nick" maxlength="16" autocomplete="off" placeholder="Par exemple : Noa M. 🌸"></label>
+      <p class="kt-err" id="kt-join-err" aria-live="polite"></p>
+      <button class="btn btn-gold" type="submit">Rejoindre la classe</button>
+    </form>
+    <p class="kt-note">Seuls le pseudo et les points sont enregistrés. Aucun nom, téléphone, e-mail ni adresse. Vous pouvez quitter la classe et tout effacer en un clic.</p>
+  </section>
+
+  <section class="kt-card" id="kt-teach-sec">
+    <h2>Enseignants : ouvrez une classe en une minute</h2>
+    <p>Sans inscription et sans e-mail. Vous recevez un code de classe et un lien de gestion personnel. Sur la page de gestion, vous choisissez les cadeaux, attribuez une couronne et imprimez des certificats d'excellence.</p>
+    <div class="kt-mine" id="kt-my-classes" hidden></div>
+    <form class="kt-f" id="kt-new" novalidate>
+      <label>Nom de la classe<input id="kt-new-name" maxlength="40" placeholder="Par exemple : maths 5e B"></label>
+      <label>Comment signer le tableau <small>Facultatif</small><input id="kt-new-teacher" maxlength="30" placeholder="Par exemple : Mme Rachel"></label>
+      <label>Le tableau principal est remis à zéro<select id="kt-new-period"><option value="week">chaque semaine (le dimanche)</option><option value="month">chaque mois</option><option value="round">seulement quand je lance une nouvelle manche</option></select></label>
+      <p class="kt-err" id="kt-new-err" aria-live="polite"></p>
+      <button class="btn btn-gold" type="submit">Ouvrir la classe</button>
+    </form>
+    <div class="kt-btns"><a class="btn btn-line" href="/kelim/chashiva/kita/beit-sefer/">📄 Page d'explications pour l'école et les parents (en hébreu)</a></div>
+  </section>
+
+  <section class="k-sec no-print" aria-labelledby="kt-share-h">
+    <h2 id="kt-share-h">Vous connaissez un enseignant ?</h2>
+    <p class="lead2">Je suis Gilad, blessé à Khan Younès, et je construis ce site seul et avec amour, sans publicité. Ce tableau a été créé pour que les enfants s'investissent encore un peu en maths et en anglais, dans la bonne humeur. Le plus utile : l'envoyer à un enseignant.</p>
+    <div class="actions"><a class="btn btn-gold" href="#" data-share-tool="wa" data-text="Pour les enseignants : tableau de points de classe gratuit. On ouvre une classe, les élèves rejoignent avec un pseudo, et chaque jeu et exercice ajoute des points. L'enseignant choisit des cadeaux, et il y a des certificats à imprimer :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un enseignant</a></div>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un tableau de points de classe en ligne qui encourage à s'entraîner chaque jour</h2>
+  <p>Classe ludique a été conçue pour les enseignants, les professeurs principaux et les animateurs qui veulent encourager les élèves à réfléchir et à s'entraîner aussi en dehors des cours. Au lieu d'une fiche de travail de plus, la classe joue en équipe : chaque jeu de réflexion résolu et chaque entraînement à la bagrout ajoutent des points au tableau de la classe.</p>
+  <h3>Enseignants : ouvrez une classe en une minute</h3>
+  <p>Vous ouvrez une classe sans e-mail et sans inscription, et vous recevez un code à 6 chiffres et un lien de gestion personnel. Vous choisissez si le tableau est remis à zéro chaque semaine, chaque mois, ou seulement quand vous lancez une nouvelle manche. Sur la page de gestion, vous choisissez ce pour quoi la classe joue, vous attribuez une couronne et vous imprimez des certificats d'excellence. Il y a aussi une page d'explications pour l'école et un message prêt à envoyer aux parents.</p>
+  <h3>Élèves : rejoignez la classe et cumulez des points</h3>
+  <p>On entre avec le code, on choisit un pseudo, et c'est tout. Un jeu de réflexion résolu vaut 10 points, un défi du jour 10 de plus, et une réussite sans indice 5 de plus. À l'entraînement à la bagrout (le bac israélien) en maths et en anglais et au quiz, on ajoute les points obtenus. Celui qui s'entraîne 5 jours différents dans la semaine reçoit un badge d'assiduité, car l'habitude compte plus que la quantité. Le maximum est de 400 points par jour, pour que chacun ait sa chance.</p>
+  <h3>Confidentialité</h3>
+  <p>Seuls le pseudo et les points sont enregistrés. Aucun nom, téléphone, e-mail ni adresse, et chaque élève peut quitter la classe et tout effacer en un clic. Le site ne donne pas de notes, et tout cadeau ou bonus est une décision de l'enseignant et de l'école. Le tout est gratuit, sans publicité, dans le cadre du projet d'outils de Gilad Rachamim, créé pour aider les élèves et les enseignants dans tout le pays.</p>
+  <p>Pour une séance de révision ou un début de matinée sans écran, il y a aussi <a class="gold" href="/kelim/chashiva/chidon/sheelot/">100 questions de culture générale avec réponses (en hébreu)</a>, à imprimer ou à lire à voix haute en classe.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Cadeaux, objectifs et certificats : ce que l'enseignant peut régler</h2>
+<h3>Choisir ce pour quoi la classe joue</h3>
+<p>Sur la page de gestion, l'enseignant choisit parmi sept récompenses : une couronne au tableau de la classe (à côté du pseudo, jusqu'à la manche suivante), un certificat d'excellence imprimé et remis devant la classe, un bonus sur la note (maguen) selon la décision de l'enseignant et de l'école, une petite gourmandise, le choix de la chanson ou du jeu de fin de cours, une dispense d'un devoir à la maison, ou un mot gentil aux parents, c'est-à-dire un message personnel de l'enseignant à la maison. Chaque récompense peut être destinée à la première, à la deuxième ou à la troisième place, aux trois premiers, à tous ceux qui atteignent un nombre de points choisi, ou à tous ceux qui marquent des points.</p>
+<h3>Un objectif pour toute la classe</h3>
+<p>On peut aussi fixer un objectif commun, entre 50 et 99&nbsp;999 points, pour la semaine ou pour le mois. Tant qu'il n'est pas atteint, les élèves voient combien de points il reste à cumuler tous ensemble ; une fois atteint, un message félicite toute la classe.</p>
+<h3>Quand le tableau est remis à zéro</h3>
+<p>Le tableau principal est remis à zéro chaque semaine (le dimanche), chaque mois, ou seulement quand l'enseignant lance une nouvelle manche. Les points précédents restent visibles dans l'onglet « Depuis le début ».</p>
+<h2>Questions de l'enseignant et suivi de la classe</h2>
+<h3>Vos propres questions : 3 points par bonne réponse</h3>
+<p>L'enseignant peut publier jusqu'à 20 questions pour la classe. Il écrit une question par ligne, avec la bonne réponse et au moins une mauvaise réponse, séparées par |, ou il prend 10 questions dans la banque de maths ou d'anglais. Chaque bonne réponse du premier coup rapporte 3 points à l'élève. Un panneau « Ce qui est difficile pour la classe » montre combien d'élèves ont répondu juste, et une question est signalée quand moins de 60&nbsp;% ont répondu juste du premier coup.</p>
+<h3>Bilan de la semaine et certificats</h3>
+<p>La page de gestion résume chaque semaine qui a marqué des points, qui s'est montré assidu et quelles récompenses sont dues. Elle propose un message de félicitations à envoyer sur WhatsApp et un rappel hebdomadaire à ajouter à l'agenda, chaque dimanche. Les certificats d'excellence se préparent et s'impriment depuis la même page, avec le vrai nom de l'élève, enregistré uniquement sur le téléphone de l'enseignant. Une feuille à imprimer reprend le code de la classe et les étapes pour rejoindre.</p>
+<h3>Comparer plusieurs classes</h3>
+<p>Un enseignant qui a plusieurs classes peut les comparer sur la moyenne de points par élève, et envoyer le classement par WhatsApp.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment ouvre-t-on une classe ?</summary><p>Écrivez un nom de classe et cliquez sur « Ouvrir la classe ». Vous recevez un code à 6 chiffres pour les élèves et un lien de gestion personnel, sans e-mail et sans inscription.</p></details>
+  <details><summary>Quelles informations les élèves doivent-ils donner ?</summary><p>Seulement un pseudo, de préférence pas leur nom complet. Ni téléphone, ni e-mail, ni adresse, et ils peuvent quitter la classe et tout effacer en un clic.</p></details>
+  <details><summary>Comment les élèves gagnent-ils des points ?</summary><p>Chaque jeu de réflexion résolu : 10 points ; défi du jour : 10 de plus ; sans indice : 5 de plus. À l'entraînement à la bagrout et au quiz, on ajoute les points obtenus. Maximum 400 points par jour.</p></details>
+  <details><summary>Est-ce payant ?</summary><p>Non. C'est gratuit, sans publicité et sans inscription.</p></details>
+  <details><summary>Est-ce que ça marche aussi sur téléphone ?</summary><p>Oui. La page s'ouvre dans le navigateur du téléphone comme dans celui de l'ordinateur, et il n'y a rien à installer.</p></details>
+  <details><summary>Quels jeux et exercices rapportent des points ?</summary><p>Chaque jeu de réflexion résolu rapporte 10 points. À l'entraînement à la bagrout en maths et en anglais (duel ou entraînement en solo) et au quiz, chaque exercice terminé ajoute exactement les points obtenus.</p></details>
+  <details><summary>Qu'est-ce que le badge d'assiduité ?</summary><p>Celui qui s'entraîne 5 jours différents dans la semaine reçoit un badge à côté de son pseudo, même s'il a cumulé peu de points. L'habitude compte plus que la quantité.</p></details>
+  <details><summary>Pourquoi un maximum de 400 points par jour ?</summary><p>Pour que chacun puisse y arriver. Les points sont envoyés automatiquement ; il suffit d'être connecté à la classe sur le même téléphone.</p></details>
+  <details><summary>Le tableau est-il remis à zéro ?</summary><p>C'est l'enseignant qui choisit : chaque semaine (le dimanche), chaque mois, ou seulement quand il lance une nouvelle manche.</p></details>
+  <details><summary>Le site donne-t-il des notes ou un bonus sur la note ?</summary><p>Non. Le site ne donne pas de notes et ne promet aucun bonus. Le bonus sur la note (maguen) est une décision de l'enseignant et de l'école uniquement.</p></details>
+  <details><summary>Y a-t-il un cadeau pour la première place ?</summary><p>Oui, un cadeau de Gilad : chaque mois, la première place d'une classe active peut recevoir un bon numérique de 50 ₪, par l'intermédiaire de l'enseignant. 6 bons par mois, selon l'ordre des demandes des enseignants.</p></details>
+  <details><summary>Comment un élève quitte-t-il la classe ?</summary><p>Il clique sur « Quitter la classe et effacer mes points » : son pseudo et ses points sont supprimés d'un seul clic.</p></details>
+</section>
+<!--/seo-txt-->

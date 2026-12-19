@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_galgal_fr",
+ "title": "Roue de questions en ligne : roue de la chance et vos questions",
+ "description": "Roue de questions en ligne gratuite : 12 questions pour faire connaissance ou les vôtres, pour réviser, en famille ou en groupe. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment écrire mes propres questions dans la roue ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Effacez les questions prêtes à l'emploi dans la zone de texte et écrivez une question par ligne. Vous pouvez aussi coller toute une liste, et la roue se met à jour aussitôt.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on éviter qu'une même question revienne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Cochez « Retirer de la roue ce qui est tiré au sort » : une question posée sort de la roue. « Tout remettre » remet toutes les questions.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on envoyer la roue de questions aux élèves ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. « Envoyer la roue » crée un lien avec toutes les questions, et chaque élève peut faire tourner la roue lui-même.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de questions peut-on mettre dans la roue ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu'à 300. Quand il y a beaucoup de longues questions, elles sont raccourcies sur la roue, mais la question tirée s'affiche en entier.\"}}, {\"@type\": \"Question\", \"name\": \"Les questions sont-elles enregistrées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, uniquement sur votre téléphone ou votre ordinateur. Rien n'est envoyé nulle part.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on projeter la roue en classe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Ouvrez la page sur un ordinateur relié au projecteur, cliquez sur « Plein écran », et la roue remplit l'écran. On fait tourner en cliquant sur « Tourner ».\"}}, {\"@type\": \"Question\", \"name\": \"Que faire quand quelqu'un ne veut pas répondre ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Décidez d'avance qu'on a le droit de dire « je passe ». On refait tourner, et la question pourra revenir plus tard ou sortir de la roue.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. C'est gratuit, sans inscription et sans publicité, sur téléphone et sur ordinateur.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-fr.js\" defer></script>",
+ "og_title": "Roue de questions : la roue de la chance pour faire connaissance et pour la classe",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Roue de la chance en ligne",
+   "/kelim/chashiva/galgal/fr/"
+  ],
+  [
+   "Roue de questions en ligne",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Roue de questions en ligne : questions pour faire connaissance, ou les vôtres</h1>
+  <p class="sub">Faites tourner, et la roue choisit une question. Elle est prête avec des questions pour faire connaissance, et vous pouvez écrire les vôtres.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="wheel" data-start="sheelot" data-key="wheel-sheelot">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Roue"></canvas><button class="gr-hub" type="button" id="gr-spin">Tourner</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Faire tourner la roue</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">Que contient la roue ? <span class="opt">(une ligne par nom ou par option)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Mélanger</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Vider</button></div>
+    <div class="field"><label for="gr-title">Nom de la roue <span class="opt">(facultatif)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Roues prêtes à l'emploi</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="food">Que mange-t-on ?</button><button type="button" data-preset="yesno">Oui ou non</button><button type="button" data-preset="nums">Nombre de 1 à 10</button><button type="button" data-preset="chores">Tâches ménagères</button><button type="button" data-preset="prizes">Roue des prix</button><button type="button" data-preset="names">Prénoms</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Retirer de la roue ce qui est tiré au sort</label><label><input type="checkbox" id="gr-sound"> Sons</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Tirés au sort</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer les résultats</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Copier</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Effacer</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer la roue</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Copier le lien de la roue</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Plein écran</button></div>
+  <p class="gr-fair gr-hide">Le choix est entièrement aléatoire et se fait sur votre appareil. Rien n'est envoyé nulle part, et nous n'avons aucun moyen d'influencer le résultat.</p>
+  <nav class="gr-links gr-hide" aria-label="Autres façons de tirer au sort"><a href="/kelim/chashiva/galgal/fr/" aria-current="page">🎡 Roue de la chance</a><a href="/kelim/chashiva/galgal-shemot/fr/">👥 Roue des prénoms</a><a href="/kelim/chashiva/hagrala/fr/">🎟 Tirage au sort</a><a href="/kelim/chashiva/kubiya/fr/">🎲 Lancer de dé</a><a href="/kelim/chashiva/matbea/fr/">🌳 Pile ou face</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Roue de la chance gratuite : écrivez des noms ou des options, faites tourner, et la roue choisit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<nav class="gr-links" aria-label="Autres roues"><a href="/kelim/chashiva/galgal/fr/">🎡 Roue de la chance</a><a href="/kelim/chashiva/galgal/ken-o-lo/fr/">Roue oui ou non</a><a href="/kelim/chashiva/galgal/sheelot/fr/" aria-current="page">Roue de questions</a><a href="/kelim/chashiva/galgal-shemot/fr/">Roue des prénoms</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Roue de questions en ligne : la roue de la chance pour la conversation, la classe et la cohésion de groupe</h2>
+  <p>La roue de questions transforme toute conversation en jeu. Plutôt que de laisser quelqu'un choisir ce qu'il va demander, la roue tourne et choisit. La roue de cette page est livrée avec 12 questions pour faire connaissance, comme « Quel est ton talent secret ? » ou « Où aimerais-tu aller en voyage ? », et vous pouvez les effacer pour écrire les vôtres, une question par ligne.</p>
+  <h3>Questions pour faire connaissance en classe et en groupe</h3>
+  <p>En début d'année, lors d'une activité de mouvement de jeunesse ou d'une journée de cohésion au travail, une roue de questions brise la glace. Chaque participant, à son tour, fait tourner et répond. Pour qu'une même question ne revienne pas, cochez « Retirer de la roue ce qui est tiré au sort » : une question déjà posée sort de la roue. Quand toutes les questions ont été posées, « Tout remettre » recommence depuis le début.</p>
+  <h3>Roue de questions pour réviser avant un contrôle</h3>
+  <p>Les enseignants écrivent dans la roue les questions de révision avant un contrôle et la font tourner devant la classe. Les élèves ne savent pas quelle question va tomber, et tout le monde se prépare. On peut enregistrer plusieurs roues : donnez un nom à chacune (« Révision du chapitre 3 ») et envoyez aux élèves un lien pour qu'ils s'entraînent aussi à la maison.</p>
+  <h3>Questions pour la table familiale</h3>
+  <p>Au repas du vendredi soir ou pendant un long trajet, une roue de questions fait émerger des histoires que vous n'aviez jamais entendues : le souvenir d'enfance le plus drôle de papi, ou ce dont l'enfant est le plus fier cette semaine. Avec de jeunes enfants, écrivez leurs propres questions simples, comme « Quel animal aimerais-tu être ? ».</p>
+  <h3>Autres roues</h3>
+  <p>Pour choisir qui répond, il y a la <a href="/kelim/chashiva/galgal-shemot/fr/">roue des prénoms</a> , avec tous les noms de la classe. Pour les décisions rapides, il y a la <a href="/kelim/chashiva/galgal/ken-o-lo/fr/">roue oui ou non</a>, et pour un quiz prêt à l'emploi avec des points, il y a le <a href="/kelim/chashiva/chidon/">quiz de culture générale (en hébreu)</a>.</p>
+  <h3>Comment écrire de bonnes questions pour la roue</h3>
+  <p>Une bonne question pour la roue est ouverte, courte et pas gênante : « Qu'est-ce qui t'est arrivé de mieux cette semaine ? » vaut mieux que « oui ou non ». Mélangez questions légères et plus profondes, pour que chacun puisse répondre. Avec un nouveau groupe, commencez par des questions sur les goûts et les passe-temps, et gardez les questions personnelles pour le moment où tout le monde se sent à l'aise.</p>
+  <h3>Comment utiliser la roue de questions en ligne, étape par étape</h3>
+  <p>1. Ouvrez la page. La roue est déjà remplie de questions pour faire connaissance, vous pouvez la faire tourner tout de suite. 2. Vous voulez d'autres questions ? Ouvrez la zone « Que contient la roue ? », effacez et écrivez une question par ligne. 3. Donnez un nom à la roue, par exemple « Questions pour la soirée de classe ». 4. Cochez « Retirer de la roue ce qui est tiré au sort » si vous ne voulez pas de répétitions. 5. Cliquez sur « Tourner », lisez la question à voix haute, et la personne dont c'est le tour répond. 6. À la fin, vous pouvez envoyer la liste des questions tirées, ou envoyer la roue elle-même par lien.</p>
+  <h3>Idées de questions selon le groupe</h3>
+  <p>Pour les enfants de maternelle et des petites classes : « Quel est le meilleur plat du monde ? », « Si tu pouvais voler, où irais-tu ? », « À quoi aimes-tu le plus jouer à la récréation ? ». Des questions courtes, auxquelles on peut répondre en un ou deux mots.</p>
+  <p>Pour les adolescents : « Quel talent aimerais-tu recevoir pour une journée ? », « Qu'est-ce qui a le plus changé chez toi cette année ? », « Quel livre ou quel film t'a marqué ? ». Des questions qui invitent à raconter une courte histoire, sans trop se dévoiler.</p>
+  <p>Pour les adultes et les équipes au travail : « Quel a été ton premier emploi ? », « Qu'as-tu appris récemment qui t'a surpris ? », « Quelle bonne habitude as-tu réussi à garder ? ». Dans une équipe qui travaille ensemble depuis longtemps, ces questions révèlent de nouveaux côtés, même chez des gens qui se connaissent depuis des années.</p>
+  <p>Pour la table de Chabbat et des fêtes : « Quel est ton plus beau souvenir de cette fête ? », « Quelle personne t'a le plus marqué ? », « De quoi es-tu reconnaissant cette semaine ? ». Ces questions rapprochent les générations, et les grands-parents y racontent des choses que leurs petits-enfants n'ont jamais entendues.</p>
+  <h3>Erreurs fréquentes, et comment les éviter</h3>
+  <p>Une question à laquelle tout le monde répond « je ne sais pas » arrête le jeu. Si cela arrive, remplacez-la par une question plus concrète. Deuxième erreur : des questions trop longues. Sur la roue, elles sont raccourcies, et celui qui répond doit attendre qu'on lui lise tout. Mieux vaut une seule phrase. Troisième erreur : obliger à répondre. Mieux vaut décider d'avance qu'on a le droit de dire « je passe », et on fait tourner à nouveau. Ainsi personne n'est mis sous pression, et même les plus timides restent dans le jeu.</p>
+  <h3>Combien de temps dure un tour, et quand cela marche le mieux</h3>
+  <p>Dans un groupe de dix personnes, un tour où chacun répond une fois dure environ un quart d'heure, selon la longueur des récits. Dans une classe entière, mieux vaut former de petits groupes qui font tourner chacun la roue sur son téléphone, ou faire tourner sur le grand écran et choisir qui répond avec la <a href="/kelim/chashiva/galgal-shemot/fr/">roue des prénoms</a>. La roue fonctionne sur téléphone et sur ordinateur, gratuitement, sans inscription et sans publicité, et le bouton « Plein écran » convient à la projection en classe.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment écrire mes propres questions dans la roue ?</summary><p>Effacez les questions prêtes à l'emploi dans la zone de texte et écrivez une question par ligne. Vous pouvez aussi coller toute une liste, et la roue se met à jour aussitôt.</p></details>
+  <details><summary>Peut-on éviter qu'une même question revienne ?</summary><p>Oui. Cochez « Retirer de la roue ce qui est tiré au sort » : une question posée sort de la roue. « Tout remettre » remet toutes les questions.</p></details>
+  <details><summary>Peut-on envoyer la roue de questions aux élèves ?</summary><p>Oui. « Envoyer la roue » crée un lien avec toutes les questions, et chaque élève peut faire tourner la roue lui-même.</p></details>
+  <details><summary>Combien de questions peut-on mettre dans la roue ?</summary><p>Jusqu'à 300. Quand il y a beaucoup de longues questions, elles sont raccourcies sur la roue, mais la question tirée s'affiche en entier.</p></details>
+  <details><summary>Les questions sont-elles enregistrées ?</summary><p>Oui, uniquement sur votre téléphone ou votre ordinateur. Rien n'est envoyé nulle part.</p></details>
+  <details><summary>Peut-on projeter la roue en classe ?</summary><p>Oui. Ouvrez la page sur un ordinateur relié au projecteur, cliquez sur « Plein écran », et la roue remplit l'écran. On fait tourner en cliquant sur « Tourner ».</p></details>
+  <details><summary>Que faire quand quelqu'un ne veut pas répondre ?</summary><p>Décidez d'avance qu'on a le droit de dire « je passe ». On refait tourner, et la question pourra revenir plus tard ou sortir de la roue.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. C'est gratuit, sans inscription et sans publicité, sur téléphone et sur ordinateur.</p></details>
+</section>
+<!--/seo-txt-->
