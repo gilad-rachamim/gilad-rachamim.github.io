@@ -1816,7 +1816,7 @@ def latest_pages(n=10):
         parent = u.rstrip("/").rsplit("/", 1)[0]
         if per.get(parent, 0) < 2:
             per[parent] = per.get(parent, 0) + 1
-            out.append((u, re.split(r"\s\|\s", meta["title"])[0].split(":")[0].split(" – ")[0].strip(), meta.get("description") or ""))
+            out.append((u, meta.get("card_name") or re.split(r"\s\|\s", meta["title"])[0].split(":")[0].split(" – ")[0].strip(), meta.get("description") or ""))
         if len(out) == n:
             break
     return out
