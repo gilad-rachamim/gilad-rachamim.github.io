@@ -2724,7 +2724,7 @@ function bounceOne_(addr, kind, sh, bl, blocked, day, dryRun) {
     if (String(data[i][C['הערות']] || '').indexOf('תוקן מייל') > -1) again = true;
   }
   if (!rows.length) return blocked[addr] || fixedThere ? '' : addr + ' – לא בגיליון הלידים, לבדוק ידנית';
-  if (kind === 'full') return addr + ' – תיבה מלאה, לא נחסם';
+  if (kind === 'full') return addr + ' – תיבה מלאה, לא נחסם' + bounceWa_(data[rows[0]], addr);
   if (fix && !again) {
     var sentSrc = {}, result = [];
     rows.forEach(function (i) {
@@ -2742,7 +2742,7 @@ function bounceOne_(addr, kind, sh, bl, blocked, day, dryRun) {
     });
     return addr + ' -> ' + fix + ' – תוקן' + (result.length ? ' (' + result.join(', ') + ')' : '');
   }
-  if (kind === 'other' && !again) return addr + ' – חזר מסיבה אחרת, לא נחסם';
+  if (kind === 'other' && !again) return addr + ' – חזר מסיבה אחרת, לא נחסם' + bounceWa_(data[rows[0]], addr);
   if (!dryRun) {
     if (!blocked[addr]) { bl.appendRow([addr, 'כתובת שחזרה (לא קיימת)', new Date()]); blocked[addr] = 1; }
     rows.forEach(function (i) {
@@ -2752,7 +2752,15 @@ function bounceOne_(addr, kind, sh, bl, blocked, day, dryRun) {
       sh.getRange(i + 1, C['הערות'] + 1).setValue(addNote_(data[i][C['הערות']], 'כתובת לא קיימת ' + day));
     });
   }
-  return addr + ' – כתובת לא קיימת, נחסמה';
+  return addr + ' – כתובת לא קיימת, נחסמה' + bounceWa_(data[rows[0]], addr);
+}
+// המייל לא הגיע לליד: שורה לדוח עם ווטסאפ מוכן אליו (נשלח רק כשגילעד לוחץ)
+function bounceWa_(r, addr) {
+  var d = String(r[C['טלפון']] || '').replace(/\D/g, '').replace(/^972/, '').replace(/^0/, '');
+  if (d.length < 8 || d.length > 9) return '\n   אין טלפון בגיליון';
+  var name = String(r[C['שם']] || '').split(' ')[0];
+  var text = 'שלום' + (name && name !== 'ללא' ? ' ' + name : '') + ', זה גילעד. שלחתי לכם מייל לכתובת ' + addr + ' והוא חזר. מה הכתובת הנכונה? אשלח שוב.';
+  return '\n   לשלוח לו ווטסאפ: https://wa.me/972' + d + '?text=' + encodeURIComponent(text);
 }
 function bounceDry() { var r = bounceWatch(true); log('bounceDry: ' + (r.join(' | ') || 'אין')); return r; }
 function ensureBounceTrigger_() {

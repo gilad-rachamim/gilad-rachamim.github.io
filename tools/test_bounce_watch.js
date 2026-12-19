@@ -34,4 +34,5 @@ r = run([lead('a@gmail.com')], 'a@ail.com', 'dead'); assert.strictEqual(r.line, 
 assert.strictEqual(ctx.bounceKind_('הכתובת לא נמצאה ההודעה שלך לא נמסרה אל a@x.com מפני שהכתובת לא נמצאה. 550 5.1.1'), 'dead');
 assert.strictEqual(ctx.bounceKind_('לא נמסרה אל a@gmal.com מפני שהדומיין gmal.com לא נמצא.'), 'domain');
 r = run([lead('a@ail.com')], 'a@ail.com', 'other'); assert.deepStrictEqual(r.sent, ['a@gmail.com']);   // שרת לא ענה, טעות ברורה
+r = run([lead('b@gmail.com', { 'טלפון': '050-000-0000', 'שם': 'דנה' })], 'b@gmail.com', 'dead'); assert(r.line.includes('https://wa.me/972500000000?text='));
 console.log('OK bounce-watch');
