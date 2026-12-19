@@ -1,0 +1,150 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tochen_hakraa_kraynut_en",
+ "title": "Hebrew Voice Over Generator – Free AI Male and Female MP3 | Gilad Rachamim's tools",
+ "description": "Hebrew voice over generator, free: type text, pick a male or female AI voice and download an MP3 for video, slides or podcast. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is there a free AI voice over in Hebrew?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Type a script, choose a male or female voice and download an MP3, without signing up or buying minutes.\"}}, {\"@type\": \"Question\", \"name\": \"May I use the voice over in my video?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The file you produced is yours: for a video, a presentation or a voicemail box. You are responsible for the script's content, and on platforms that require AI-generated content to be labeled, label it.\"}}, {\"@type\": \"Question\", \"name\": \"What format is the voice over?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One MP3 for the whole script, which works with any common editing software.\"}}, {\"@type\": \"Question\", \"name\": \"How do I add a long pause?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The safe way: produce each part separately and leave a gap between them in editing.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add background music?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The tool produces speech only. Add music in editing, using only tracks you are allowed to use.\"}}, {\"@type\": \"Question\", \"name\": \"Can I clone my own voice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. There are two ready voices, male and female.\"}}, {\"@type\": \"Question\", \"name\": \"Is it suitable for an advertisement?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For a short social media spot, yes. For a large broadcast, compare it with a professional voice artist.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-en.js\" defer></script>",
+ "og_title": "Hebrew voice over generator – free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "Hebrew text to speech",
+   "/kelim/tochen/hakraa/en/"
+  ],
+  [
+   "Hebrew AI voice over",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Hebrew voice over generator – free male and female voices</h1>
+  <p class="sub">Type your text, choose a male or female voice, and download a Hebrew voice over as an <bdi>MP3</bdi>file: for a video, a presentation, a phone answering system or a podcast.</p>
+  <p class="hk-free">Free · No sign-up · No ads · Works with screen readers and keyboard</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. The text to read</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Upload a file or pictures</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Photograph a page</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (scanned too), Word, text, or pictures of pages from your gallery. Scans and pictures are read on your device.</p>
+    <label for="hk-src">Or paste text here:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Who reads</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Male voice</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Female voice</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. What to read</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Full reading, word for word</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> A short audio overview of the document</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Create audio file</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Stop converting</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Read aloud with the device voice</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Conversion progress"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Player</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Play</button>
+      <button type="button" class="btn btn-line" id="hk-back">Back 15 seconds</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">Forward 15 seconds</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Previous chapter</button>
+      <button type="button" class="btn btn-line" id="hk-next">Next chapter</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Reading speed</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Slow, 0.75x</option>
+        <option value="1" selected>Normal, 1x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+        <option value="2.5">2.5x</option>
+        <option value="3">3x</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Download as MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Chapters</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Show the text being read</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Text being read"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">My recordings</h2>
+    <p class="note">Saved only on this device. Open one and keep listening from where you stopped.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Embed the tool on your website (nonprofits, libraries and institutions)</summary>
+    <p class="note">Copy this line into a page on your website and the tool appears there as it is: free, no sign-up and no ads.</p>
+    <label for="hk-embed-code" class="sr">Embed line</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copy the line</button>
+  </details>
+  <p class="hk-by">A tool by <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">Gilad Rachamim's free tools project</a> – free, for everyone.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">AI voice over in natural-sounding Hebrew</h2>
+  <p>AI voice over is created by an artificial intelligence model instead of a studio recording. Hebrew AI voices were weak for years but have improved a lot recently: the stress is right, there are breaths, and it sounds like a person reading from a page. For a short video or a tutorial it saves a studio, a microphone and repeated takes.</p>
+  <h3>Voice over for videos, presentations and phone systems</h3>
+  <p>Write the script, download the soundtrack and place it on the timeline in any editing software. In a presentation, add an audio clip to each slide. A small business can prepare a greeting for its phone system, with "You have reached..." and your opening hours, and replace it before each holiday.</p>
+  <h3>Tips for a professional-sounding voice over</h3>
+  <p>Write the way you speak. A comma adds a breath, a period adds a pause, and a blank line separates ideas. Write a brand name or foreign term in Hebrew letters as it is pronounced. Every sentence in an ad should stand on its own, so it can be cut in editing.</p>
+  <h3>Male or female voice: how to choose</h3>
+  <p>Generate the opening sentence once in each voice and listen on a phone speaker, because that is where most viewers are. Long tutorial content needs a calm voice; a twenty-second ad benefits from a slightly faster pace. Changing the speed in the player affects only listening, so if you want a different pace in the video, set it in the editing software.</p>
+  <h3>How long will your text run?</h3>
+  <p>At a normal speaking pace, about a hundred and forty Hebrew words fill a minute. A half-minute spot is about seventy words, and a three-minute explainer about four hundred. Measure the clip you got before building the visuals on it.</p>
+  <h3>When you still need a human voice artist</h3>
+  <p>For a big campaign, voice acting, singing or a character with precise emotion, a person in a studio is better. When a contract or platform requires stating that the voice is artificial, state it. Do not present an AI voice as a particular person, and do not imitate anyone's voice.</p>
+  <h3>No credits and no packages</h3>
+  <p>Commercial voice over services sell minutes. Here there is no wallet and no subscription; there is one daily quota for the whole public, and whatever you produce is yours to keep. The script goes to Google's voice server only for production and is not kept by us, so it is better not to type in details of a secret launch before its date.</p>
+  <p>For the rest of your production: <a class="gold" href="/kelim/tochen/">Tools for videos and content (Hebrew)</a>, <a class="gold" href="/kelim/tochen/tirgum/koli/en/">Voice translation</a>, <a class="gold" href="/kelim/tochen/hakraa/tekst-ledibur/en/">Text to speech conversion</a>, <a class="gold" href="/kelim/tochen/hakraa/en/">Hebrew read-aloud</a>, <a class="gold" href="/kelim/tamlul/en/">Transcription for subtitles</a>. <a class="gold" href="/kelim/pratiut/">Privacy (Hebrew)</a> · <a class="gold" href="/kelim/">The whole project (Hebrew)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is there a free AI voice over in Hebrew?</summary><p>Yes. Type a script, choose a male or female voice and download an MP3, without signing up or buying minutes.</p></details>
+  <details><summary>May I use the voice over in my video?</summary><p>The file you produced is yours: for a video, a presentation or a voicemail box. You are responsible for the script's content, and on platforms that require AI-generated content to be labeled, label it.</p></details>
+  <details><summary>What format is the voice over?</summary><p>One MP3 for the whole script, which works with any common editing software.</p></details>
+  <details><summary>How do I add a long pause?</summary><p>The safe way: produce each part separately and leave a gap between them in editing.</p></details>
+  <details><summary>Can I add background music?</summary><p>The tool produces speech only. Add music in editing, using only tracks you are allowed to use.</p></details>
+  <details><summary>Can I clone my own voice?</summary><p>No. There are two ready voices, male and female.</p></details>
+  <details><summary>Is it suitable for an advertisement?</summary><p>For a short social media spot, yes. For a large broadcast, compare it with a professional voice artist.</p></details>
+</section>

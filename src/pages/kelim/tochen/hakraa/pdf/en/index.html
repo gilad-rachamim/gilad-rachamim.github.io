@@ -1,0 +1,150 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tochen_hakraa_pdf_en",
+ "title": "Read PDF Aloud in Hebrew – PDF File to Voice and MP3, Free | Gilad Rachamim's tools",
+ "description": "Read PDF aloud in Hebrew with a human voice: upload a PDF or Word file and hear it in a male or female voice. MP3 download. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I read a PDF file aloud in Hebrew?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Click \\\"Upload a file or pictures\\\", select the document and then \\\"Create audio file\\\". The first part plays within seconds.\"}}, {\"@type\": \"Question\", \"name\": \"Why was no text found in my PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Almost always because it is a scan. Try selecting a word with the mouse: if you cannot, it is an image.\"}}, {\"@type\": \"Question\", \"name\": \"Can I turn a PDF into an MP3 file?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. After the conversion, click \\\"Download as MP3\\\" and move it to your phone or car.\"}}, {\"@type\": \"Question\", \"name\": \"The Hebrew comes out backwards. What can I do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Some old files store letters in visual order. Try exporting the document again from the source, or copy it into Word and check that the sentences are correct.\"}}, {\"@type\": \"Question\", \"name\": \"Can I have only a few pages read?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes: copy them and paste into the text box, or use the chapter list.\"}}, {\"@type\": \"Question\", \"name\": \"Will a password-protected file work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. First save a copy without protection, if you are allowed to.\"}}, {\"@type\": \"Question\", \"name\": \"How much does it cost to have a document read?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing. No sign-up and no ads; only a shared daily speech quota.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-en.js\" defer></script>",
+ "og_title": "Read PDF aloud in Hebrew – free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "Hebrew text to speech",
+   "/kelim/tochen/hakraa/en/"
+  ],
+  [
+   "Read PDF aloud",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Read <bdi>PDF</bdi> aloud in Hebrew – from file to voice</h1>
+  <p class="sub">Upload a <bdi>PDF</bdi> or <bdi>Word</bdi>, click "Create audio file", and listen to the document in a human voice. You can download it as a file <bdi>MP3</bdi> and listen on the go.</p>
+  <p class="hk-free">Free · No sign-up · No ads · Works with screen readers and keyboard</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. The text to read</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Upload a file or pictures</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Photograph a page</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (scanned too), Word, text, or pictures of pages from your gallery. Scans and pictures are read on your device.</p>
+    <label for="hk-src">Or paste text here:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Who reads</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Male voice</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Female voice</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. What to read</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Full reading, word for word</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> A short audio overview of the document</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Create audio file</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Stop converting</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Read aloud with the device voice</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Conversion progress"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Player</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Play</button>
+      <button type="button" class="btn btn-line" id="hk-back">Back 15 seconds</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">Forward 15 seconds</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Previous chapter</button>
+      <button type="button" class="btn btn-line" id="hk-next">Next chapter</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Reading speed</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Slow, 0.75x</option>
+        <option value="1" selected>Normal, 1x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+        <option value="2.5">2.5x</option>
+        <option value="3">3x</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Download as MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Chapters</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Show the text being read</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Text being read"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">My recordings</h2>
+    <p class="note">Saved only on this device. Open one and keep listening from where you stopped.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Embed the tool on your website (nonprofits, libraries and institutions)</summary>
+    <p class="note">Copy this line into a page on your website and the tool appears there as it is: free, no sign-up and no ads.</p>
+    <label for="hk-embed-code" class="sr">Embed line</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copy the line</button>
+  </details>
+  <p class="hk-by">A tool by <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">Gilad Rachamim's free tools project</a> – free, for everyone.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Read PDF aloud: listen to the document instead of reading it</h2>
+  <p>A PDF file is handy for printing and less handy for reading on a phone, where you have to zoom and drag along every line. Viewer apps show you the page, and at best read it out in a metallic voice. Here the document becomes audio in a human voice that you can take with you.</p>
+  <h3>Which PDF can be read aloud</h3>
+  <p>Any file in which you can select words with the mouse: an article, a booklet, an office circular, bylaws, a digital book. The tool joins broken lines into sentences, so the voice does not stop at the end of every line. A scan or a photo is only an image, with nothing to read; run text recognition (OCR) on it first in other software, or paste the wording from a digital source.</p>
+  <h3>Reading a Word document aloud</h3>
+  <p>DOCX files are also read directly. Open a file with the old .doc extension in Word and save it again as docx. You can first run an English document through <a class="gold" href="/kelim/tochen/tirgum/mismachim/en/">Document translation</a> and listen in Hebrew.</p>
+  <h3>Tables, footnotes and two columns</h3>
+  <p>This is where PDFs are tricky for any reader: page numbers, headers and footnotes may slip into the middle of a sentence, and a table sounds like a list of numbers. On a two-column page, check the order of the parts in the window that shows the text being read. If something got mixed up, copy only the paragraphs you want into the box.</p>
+  <h3>Jump straight to the right section</h3>
+  <p>Headings such as "Introduction", "Chapter Two" or "Summary" become a clickable list, so in a forty-page booklet you can jump to the part you care about. The progress percentage shows how much is left, and when you return to the page the file waits under "My recordings" at the point where you stopped.</p>
+  <h3>An audio PDF summary before you decide</h3>
+  <p>Have a long document and aren't sure it is relevant? Choose "A short audio overview of the document" and in a minute or two you learn what it is, its main points and its conclusion. An automatic summary can leave out a detail, so for a contract, an official decision or a medical document, listen to the full text.</p>
+  <h3>Your file is not uploaded to a server</h3>
+  <p>The PDF is decoded by the browser on your device. Only the words, one portion after another, go to Google's speech service, and no copy is kept by the project. Think carefully before uploading a pay slip or a medical file that contains identifying details.</p>
+  <p>More for documents: <a class="gold" href="/kelim/tochen/hakraa/makri-tekstim/">A reader for any text (Hebrew)</a>, <a class="gold" href="/kelim/tochen/hakraa/sfarim-muklatim/">A whole book as audio (Hebrew)</a>, <a class="gold" href="/kelim/tochen/hakraa/en/">The main read-aloud page</a>, <a class="gold" href="/kelim/negishut/">Accessibility (Hebrew)</a>, <a class="gold" href="/kelim/tochen/">More text tools (Hebrew)</a>. <a class="gold" href="/kelim/pratiut/">How information is kept (Hebrew)</a> · <a class="gold" href="/kelim/">All the tools (Hebrew)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I read a PDF file aloud in Hebrew?</summary><p>Click "Upload a file or pictures", select the document and then "Create audio file". The first part plays within seconds.</p></details>
+  <details><summary>Why was no text found in my PDF?</summary><p>Almost always because it is a scan. Try selecting a word with the mouse: if you cannot, it is an image.</p></details>
+  <details><summary>Can I turn a PDF into an MP3 file?</summary><p>Yes. After the conversion, click "Download as MP3" and move it to your phone or car.</p></details>
+  <details><summary>The Hebrew comes out backwards. What can I do?</summary><p>Some old files store letters in visual order. Try exporting the document again from the source, or copy it into Word and check that the sentences are correct.</p></details>
+  <details><summary>Can I have only a few pages read?</summary><p>Yes: copy them and paste into the text box, or use the chapter list.</p></details>
+  <details><summary>Will a password-protected file work?</summary><p>No. First save a copy without protection, if you are allowed to.</p></details>
+  <details><summary>How much does it cost to have a document read?</summary><p>Nothing. No sign-up and no ads; only a shared daily speech quota.</p></details>
+</section>

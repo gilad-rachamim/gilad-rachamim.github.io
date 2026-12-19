@@ -1,0 +1,2129 @@
+{
+ "v": 1,
+ "updated": "2026-11-15",
+ "fields": {
+  "name": {
+   "l": "Your name",
+   "ex": "Yael Levy"
+  },
+  "to": {
+   "l": "Recipient's name",
+   "ex": "Danny"
+  }
+ },
+ "cats": [
+  {
+   "id": "lakoach",
+   "n": "Customers and business"
+  },
+  {
+   "id": "avoda",
+   "n": "Work"
+  },
+  {
+   "id": "limudim",
+   "n": "Studies"
+  },
+  {
+   "id": "rishmi",
+   "n": "Official requests and complaints"
+  },
+  {
+   "id": "mosdot",
+   "n": "Institutions, taxes and money"
+  },
+  {
+   "id": "horim",
+   "n": "Parents and community"
+  },
+  {
+   "id": "ishi",
+   "n": "Events and personal"
+  }
+ ],
+ "types": [
+  {
+   "id": "pnia",
+   "cat": "rishmi",
+   "i": "📨",
+   "n": "General formal request",
+   "f": [
+    {
+     "k": "to",
+     "l": "Who it's addressed to",
+     "ex": "Customer service department"
+    },
+    {
+     "k": "topic",
+     "l": "Subject in brief",
+     "ex": "Updating the billing address"
+    },
+    {
+     "k": "details",
+     "l": "What you're asking for",
+     "ex": "To update the mailing address to 4 HaZayit Street, Modiin",
+     "long": 1
+    },
+    {
+     "k": "num",
+     "l": "Customer / file number (if any)",
+     "ex": "48213",
+     "opt": 1
+    }
+   ],
+   "he": {
+    "s": [
+     "פנייה בנושא {topic}",
+     "בקשה: {topic}[[ (מס' {num})]]",
+     "{topic} – אשמח לטיפולכם"
+    ],
+    "b": "לכבוד {to},\n\nשלום רב,\n\nאני פונה אליכם בנושא {topic}.\n\nאבקש {details}.\n\n[[לנוחיותכם, מספר הלקוח שלי: {num}.\n\n]]אשמח לאישור שהפנייה התקבלה ולעדכון כשהטיפול יסתיים.\n\nתודה מראש,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Request regarding {topic}",
+     "{topic}[[ (ref. {num})]]",
+     "Inquiry: {topic}"
+    ],
+    "b": "Dear {to},\n\nI am writing regarding {topic}.\n\nI would like to ask you to {details}.\n\n[[For your reference, my customer number is {num}.\n\n]]I would appreciate a confirmation that this request has been received, and an update once it has been handled.\n\nThank you in advance,\n{name}"
+   }
+  },
+  {
+   "id": "lakoach-hatzaa",
+   "cat": "lakoach",
+   "i": "💼",
+   "n": "Email to a customer: price quote",
+   "f": [
+    {
+     "k": "to",
+     "l": "Customer's name",
+     "ex": "Moshe"
+    },
+    {
+     "k": "service",
+     "l": "The service / product",
+     "ex": "Logo and shop sign design"
+    },
+    {
+     "k": "price",
+     "l": "The price",
+     "ex": "₪2,400 including VAT"
+    },
+    {
+     "k": "date",
+     "l": "Quote validity / delivery date",
+     "ex": "Within 10 business days of approval"
+    },
+    {
+     "k": "biz",
+     "l": "Business name",
+     "ex": "Levy Studio"
+    }
+   ],
+   "he": {
+    "s": [
+     "הצעת מחיר: {service}",
+     "הצעת מחיר מ{biz} – {service}",
+     "{to}, הנה ההצעה שדיברנו עליה"
+    ],
+    "b": "שלום {to},\n\nתודה על הפנייה ועל השיחה הנעימה.\n\nכפי שסיכמנו, מצורפת הצעת מחיר עבור {service}:\n• המחיר: {price}\n• זמן ביצוע: {date}\n\nאם יש שאלות או משהו שתרצה לשנות, אשמח לדבר ולהתאים.\nלאישור מספיק להשיב למייל הזה.\n\nבברכה,\n{name}\n{biz}"
+   },
+   "en": {
+    "s": [
+     "Price quote: {service}",
+     "Your quote from {biz}",
+     "{to}, here is the quote we discussed"
+    ],
+    "b": "Hi {to},\n\nThank you for reaching out, and for the pleasant conversation.\n\nAs discussed, here is our quote for {service}:\n• Price: {price}\n• Timeline: {date}\n\nIf you have any questions or would like to adjust anything, I would be happy to talk.\nTo approve, simply reply to this email.\n\nBest regards,\n{name}\n{biz}"
+   }
+  },
+  {
+   "id": "lakoach-maakav",
+   "cat": "lakoach",
+   "i": "🔁",
+   "n": "Gentle reminder: I haven't heard back",
+   "f": [
+    {
+     "k": "to",
+     "l": "Recipient's name",
+     "ex": "Ronit"
+    },
+    {
+     "k": "topic",
+     "l": "What you wrote about",
+     "ex": "The price quote for the kitchen renovation"
+    },
+    {
+     "k": "date",
+     "l": "When you sent it",
+     "ex": "Last Sunday"
+    }
+   ],
+   "he": {
+    "s": [
+     "תזכורת: {topic}",
+     "רציתי לוודא שהמייל הקודם הגיע",
+     "המשך לגבי {topic}"
+    ],
+    "b": "שלום {to},\n\nרציתי לוודא שהמייל ששלחתי {date} בנושא {topic} הגיע.\n\nאני יודע/ת שיש הרבה על הראש, ולכן רק מזכיר/ה בעדינות. אם נוח לך, אפשר גם לדבר בטלפון כמה דקות.\n\nתודה רבה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Following up: {topic}",
+     "Just checking in on my previous email",
+     "Quick follow-up regarding {topic}"
+    ],
+    "b": "Hi {to},\n\nI wanted to follow up on the email I sent {date} regarding {topic}, in case it got buried.\n\nI know things get busy, so this is just a gentle reminder. If it is easier, I am happy to have a quick call.\n\nThank you,\n{name}"
+   }
+  },
+  {
+   "id": "lakoach-tashlum",
+   "cat": "lakoach",
+   "i": "🧾",
+   "n": "Payment reminder",
+   "f": [
+    {
+     "k": "to",
+     "l": "Customer's name",
+     "ex": "Avi"
+    },
+    {
+     "k": "inv",
+     "l": "Invoice number",
+     "ex": "1057"
+    },
+    {
+     "k": "price",
+     "l": "The amount",
+     "ex": "1,800 ₪"
+    },
+    {
+     "k": "date",
+     "l": "The payment due date that passed",
+     "ex": "November 1"
+    },
+    {
+     "k": "biz",
+     "l": "Business name",
+     "ex": "Levy Studio"
+    }
+   ],
+   "he": {
+    "s": [
+     "תזכורת: חשבונית {inv} לתשלום",
+     "חשבונית מס' {inv} – תזכורת ידידותית",
+     "תשלום פתוח: {price}"
+    ],
+    "b": "שלום {to},\n\nרציתי להזכיר שחשבונית מס' {inv} על סך {price} הייתה לתשלום ב-{date}, ולפי הרישום שלנו עדיין לא התקבלה.\n\nאם כבר שילמתם, תודה רבה ואפשר להתעלם מהמייל (ואשמח לאסמכתא כדי לעדכן אצלנו).\nאם יש שאלה או צורך בפריסה, אני כאן.\n\nבברכה,\n{name}\n{biz}"
+   },
+   "en": {
+    "s": [
+     "Payment reminder: invoice {inv}",
+     "Friendly reminder – invoice #{inv}",
+     "Outstanding payment: {price}"
+    ],
+    "b": "Hi {to},\n\nThis is a friendly reminder that invoice #{inv} for {price} was due on {date}, and according to our records it has not yet been paid.\n\nIf you have already paid, thank you, and please ignore this email (a payment confirmation would help us update our records).\nIf you have any questions or need a payment plan, I am here to help.\n\nBest regards,\n{name}\n{biz}"
+   }
+  },
+  {
+   "id": "lakoach-hodaa",
+   "cat": "lakoach",
+   "i": "📣",
+   "n": "Notice to customers (change, update, opening hours)",
+   "f": [
+    {
+     "k": "biz",
+     "l": "Business name",
+     "ex": "Levy Studio"
+    },
+    {
+     "k": "topic",
+     "l": "What's changing",
+     "ex": "Opening hours during Hanukkah"
+    },
+    {
+     "k": "details",
+     "l": "The details",
+     "ex": "Sunday–Thursday we'll be open 9:00–14:00, and closed on Friday",
+     "long": 1
+    },
+    {
+     "k": "date",
+     "l": "When it starts",
+     "ex": "Sunday, December 6"
+    }
+   ],
+   "he": {
+    "s": [
+     "עדכון חשוב: {topic}",
+     "לקוחות יקרים – {topic}",
+     "{biz}: שימו לב ל{topic}"
+    ],
+    "b": "לקוחות יקרים,\n\nרצינו לעדכן אתכם מראש: {topic}.\n\n{details}.\n\nהשינוי בתוקף מ{date}.\n\nלכל שאלה אנחנו זמינים בטלפון ובמייל. תודה שאתם איתנו!\n\nבברכה,\n{name}\n{biz}"
+   },
+   "en": {
+    "s": [
+     "Important update: {topic}",
+     "Dear customers – {topic}",
+     "{biz}: please note {topic}"
+    ],
+    "b": "Dear customers,\n\nWe wanted to let you know in advance about {topic}.\n\n{details}.\n\nThis change takes effect on {date}.\n\nIf you have any questions, we are available by phone and email. Thank you for being with us!\n\nBest regards,\n{name}\n{biz}"
+   }
+  },
+  {
+   "id": "pgisha",
+   "cat": "lakoach",
+   "i": "📅",
+   "n": "Request for a meeting or call",
+   "f": [
+    {
+     "k": "to",
+     "l": "Recipient's name",
+     "ex": "Adi"
+    },
+    {
+     "k": "topic",
+     "l": "What the meeting is about",
+     "ex": "Collaboration on the new project"
+    },
+    {
+     "k": "date",
+     "l": "Possible times",
+     "ex": "Monday or Tuesday between 10:00 and 13:00"
+    }
+   ],
+   "he": {
+    "s": [
+     "תיאום פגישה: {topic}",
+     "אפשר 20 דקות לשיחה על {topic}?",
+     "הצעה לפגישה קצרה"
+    ],
+    "b": "שלום {to},\n\nאשמח לקבוע פגישה קצרה (כ-20 דקות) כדי לדבר על {topic}.\n\nנוח לי {date}, ואם המועדים האלה לא מתאימים, אשמח לשמוע איזה זמן נוח לך. אפשר בזום, בטלפון או פנים אל פנים.\n\nתודה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Meeting request: {topic}",
+     "Do you have 20 minutes to discuss {topic}?",
+     "Scheduling a short call"
+    ],
+    "b": "Hi {to},\n\nI would love to set up a short meeting (about 20 minutes) to discuss {topic}.\n\nI am available {date}. If those times do not work for you, please suggest another time. We can meet on Zoom, by phone or in person.\n\nThank you,\n{name}"
+   }
+  },
+  {
+   "id": "toda",
+   "cat": "lakoach",
+   "i": "🙏",
+   "n": "Thank-you and appreciation email",
+   "f": [
+    {
+     "k": "to",
+     "l": "Who you're thanking",
+     "ex": "The office team"
+    },
+    {
+     "k": "details",
+     "l": "What for",
+     "ex": "The patient and professional guidance through the transition",
+     "long": 1
+    }
+   ],
+   "he": {
+    "s": [
+     "תודה גדולה",
+     "תודה על {details}",
+     "רציתי להגיד תודה"
+    ],
+    "b": "שלום {to},\n\nרציתי לעצור לרגע ולהגיד תודה על {details}.\n\nזה עשה לי הבדל גדול, ואני מעריך/ה מאוד את ההשקעה ואת היחס.\n\nבהערכה רבה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "A big thank you",
+     "Thank you for {details}",
+     "Just wanted to say thanks"
+    ],
+    "b": "Hi {to},\n\nI wanted to take a moment to thank you for {details}.\n\nIt made a real difference, and I truly appreciate your effort and care.\n\nWith appreciation,\n{name}"
+   }
+  },
+  {
+   "id": "hitnatzlut",
+   "cat": "lakoach",
+   "i": "🕊",
+   "n": "Apology for a delay or mistake",
+   "f": [
+    {
+     "k": "to",
+     "l": "Recipient's name",
+     "ex": "Shira"
+    },
+    {
+     "k": "topic",
+     "l": "What was delayed / what happened",
+     "ex": "The delay in shipping the order"
+    },
+    {
+     "k": "details",
+     "l": "What's being done now",
+     "ex": "The order was shipped today and will arrive by Thursday",
+     "long": 1
+    }
+   ],
+   "he": {
+    "s": [
+     "התנצלות על {topic}",
+     "עדכון והתנצלות",
+     "{to}, אנחנו מצטערים על {topic}"
+    ],
+    "b": "שלום {to},\n\nאני מתנצל/ת על {topic}. זה לא הסטנדרט שאנחנו רוצים לתת, ואני מבין/ה את אי הנוחות.\n\nמה קורה עכשיו: {details}.\n\nאם יש עוד משהו שאפשר לעשות כדי לתקן, אשמח לשמוע.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Our apologies for {topic}",
+     "An update and an apology",
+     "{to}, we are sorry about {topic}"
+    ],
+    "b": "Hi {to},\n\nI sincerely apologize for {topic}. This is not the standard we aim for, and I understand the inconvenience it caused.\n\nHere is what happens now: {details}.\n\nIf there is anything else we can do to make this right, please let me know.\n\nBest regards,\n{name}"
+   }
+  },
+  {
+   "id": "hitpatrut",
+   "cat": "avoda",
+   "i": "📝",
+   "n": "Resignation letter",
+   "f": [
+    {
+     "k": "to",
+     "l": "Manager's name",
+     "ex": "Orit"
+    },
+    {
+     "k": "role",
+     "l": "Your position",
+     "ex": "Marketing coordinator"
+    },
+    {
+     "k": "date",
+     "l": "Last working day",
+     "ex": "December 31, 2026"
+    }
+   ],
+   "he": {
+    "s": [
+     "הודעה על התפטרות – {name}",
+     "התפטרות מתפקיד {role}",
+     "מכתב התפטרות"
+    ],
+    "b": "שלום {to},\n\nבמייל הזה אני מבקש/ת להודיע על התפטרותי מתפקיד {role}. יום העבודה האחרון שלי יהיה {date}, בהתאם לתקופת ההודעה המוקדמת.\n\nאני רוצה להודות לך ולצוות על התקופה שעבדנו יחד, על האמון ועל מה שלמדתי כאן.\n\nעד סוף התקופה אדאג להעברה מסודרת של כל המשימות, ואשמח לעזור בחפיפה למי שיחליף אותי.\n\nבברכה ובהערכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Resignation – {name}",
+     "Resignation from the position of {role}",
+     "Letter of resignation"
+    ],
+    "b": "Dear {to},\n\nPlease accept this email as formal notice of my resignation from my position as {role}. My last working day will be {date}, in accordance with my notice period.\n\nI want to thank you and the team for the time we worked together, for your trust, and for everything I learned here.\n\nUntil my last day I will make sure all my work is handed over properly, and I will be glad to help train my replacement.\n\nWith appreciation,\n{name}"
+   }
+  },
+  {
+   "id": "hitpatrut-katzar",
+   "cat": "avoda",
+   "i": "✂",
+   "n": "Short resignation letter",
+   "f": [
+    {
+     "k": "to",
+     "l": "Manager's name",
+     "ex": "Orit"
+    },
+    {
+     "k": "role",
+     "l": "Your position",
+     "ex": "Marketing coordinator"
+    },
+    {
+     "k": "date",
+     "l": "Last working day",
+     "ex": "December 31, 2026"
+    }
+   ],
+   "he": {
+    "s": [
+     "הודעת התפטרות – {name}",
+     "התפטרות מתפקיד {role}",
+     "מכתב התפטרות"
+    ],
+    "b": "שלום {to},\n\nהריני להודיע על התפטרותי מתפקיד {role}. יום העבודה האחרון שלי יהיה {date}.\n\nתודה על התקופה המשותפת. אדאג להעברה מסודרת של העבודה.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Resignation – {name}",
+     "Resignation from {role}",
+     "Letter of resignation"
+    ],
+    "b": "Dear {to},\n\nPlease accept this as notice of my resignation from my position as {role}. My last working day will be {date}.\n\nThank you for the time we worked together. I will make sure my work is handed over properly.\n\nBest regards,\n{name}"
+   }
+  },
+  {
+   "id": "hitpatrut-harat",
+   "cat": "avoda",
+   "i": "⚖",
+   "n": "Resignation due to worsened conditions (legally treated as dismissal)",
+   "note": "Before resigning this way, you need to warn the employer in writing and give them reasonable time to fix things. Eligibility for severance pay depends on the conditions set by law. General wording, not legal advice: check Kol Zchut (kolzchut.org.il) or ask a lawyer.",
+   "f": [
+    {
+     "k": "to",
+     "l": "Employer's / manager's name",
+     "ex": "Orit"
+    },
+    {
+     "k": "role",
+     "l": "Your position",
+     "ex": "Warehouse worker"
+    },
+    {
+     "k": "details",
+     "l": "What changed for the worse",
+     "ex": "My salary has been late for three months in a row, and my hours were cut without my consent",
+     "long": 1
+    },
+    {
+     "k": "warn",
+     "l": "When you gave written warning",
+     "ex": "October 1, 2026"
+    },
+    {
+     "k": "date",
+     "l": "Last working day",
+     "ex": "November 30, 2026"
+    }
+   ],
+   "he": {
+    "s": [
+     "הודעה על התפטרות בדין מפוטר – {name}",
+     "התפטרות עקב הרעה מוחשית בתנאי העבודה",
+     "מכתב התפטרות – הרעת תנאים"
+    ],
+    "b": "לכבוד {to},\n\nהנדון: הודעה על התפטרות בדין מפוטר\n\n1. אני עובד/ת אצלכם בתפקיד {role}.\n\n2. {details}.\n\n3. במכתבי מיום {warn} התרעתי על כך וביקשתי לתקן, אך המצב לא תוקן.\n\n4. בנסיבות האלה לא ניתן לדרוש ממני להמשיך בעבודה, ולכן אני מתפטר/ת. לפי סעיף 11(א) לחוק פיצויי פיטורים, התפטרות עקב הרעה מוחשית בתנאי העבודה היא בדין פיטורים, ואבקש לקבל את פיצויי הפיטורים ואת כל הזכויות המגיעות לי.\n\n5. יום העבודה האחרון שלי יהיה {date}.\n\nבכבוד רב,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Resignation due to a substantial worsening of working conditions – {name}",
+     "Notice of constructive dismissal",
+     "Resignation – worsened conditions"
+    ],
+    "b": "To {to},\n\nRe: Notice of resignation (constructive dismissal)\n\n1. I work for you as {role}.\n\n2. {details}.\n\n3. In my letter of {warn} I raised this and asked for it to be corrected, but the situation has not changed.\n\n4. Under these circumstances I cannot be expected to continue working, and I am therefore resigning. Under section 11(a) of the Severance Pay Law, a resignation due to a substantial worsening of working conditions is treated as a dismissal, and I ask to receive severance pay and all my other entitlements.\n\n5. My last working day will be {date}.\n\nSincerely,\n{name}"
+   }
+  },
+  {
+   "id": "hitpatrut-yeled",
+   "cat": "avoda",
+   "i": "👶",
+   "n": "Resignation to raise a child",
+   "note": "This kind of resignation must take place within 9 months of the birth (or of receiving a child for adoption). Eligibility for severance pay depends on the conditions set by law. General wording, not legal advice: check Kol Zchut (kolzchut.org.il) or ask a lawyer.",
+   "f": [
+    {
+     "k": "to",
+     "l": "Manager's name",
+     "ex": "Orit"
+    },
+    {
+     "k": "role",
+     "l": "Your position",
+     "ex": "Kindergarten teacher"
+    },
+    {
+     "k": "birth",
+     "l": "Date of birth of the child",
+     "ex": "June 3, 2026"
+    },
+    {
+     "k": "date",
+     "l": "Last working day",
+     "ex": "February 28, 2027"
+    }
+   ],
+   "he": {
+    "s": [
+     "הודעה על התפטרות לטובת גידול הילד – {name}",
+     "התפטרות לפי סעיף 7 לחוק פיצויי פיטורים",
+     "מכתב התפטרות – גידול הילד"
+    ],
+    "b": "לכבוד {to},\n\nהנדון: התפטרות לטובת טיפול בילד\n\nבעקבות הלידה ב-{birth}, החלטתי להתפטר מתפקיד {role} כדי לטפל בילד.\n\nההתפטרות היא בתוך תשעה חודשים מהלידה, ולכן לפי סעיף 7 לחוק פיצויי פיטורים אבקש לקבל פיצויי פיטורים ואת כל הזכויות המגיעות לי.\n\nיום העבודה האחרון שלי יהיה {date}.\n\nתודה על התקופה המשותפת ועל ההתחשבות.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Resignation to care for my child – {name}",
+     "Resignation under section 7 of the Severance Pay Law",
+     "Resignation – childcare"
+    ],
+    "b": "To {to},\n\nRe: Resignation to care for my child\n\nFollowing the birth on {birth}, I have decided to resign from my position as {role} in order to care for my child.\n\nThis resignation is within nine months of the birth, and therefore, under section 7 of the Severance Pay Law, I ask to receive severance pay and all my other entitlements.\n\nMy last working day will be {date}.\n\nThank you for the time we worked together and for your understanding.\n\nBest regards,\n{name}"
+   }
+  },
+  {
+   "id": "hitpatrut-briut",
+   "cat": "avoda",
+   "i": "🩺",
+   "n": "Resignation due to a health condition",
+   "note": "Attach a medical certificate. Eligibility for severance pay depends on the conditions set by law. General wording, not legal advice: check Kol Zchut (kolzchut.org.il) or ask a lawyer.",
+   "f": [
+    {
+     "k": "to",
+     "l": "Manager's name",
+     "ex": "Orit"
+    },
+    {
+     "k": "role",
+     "l": "Your position",
+     "ex": "Delivery driver"
+    },
+    {
+     "k": "who",
+     "l": "Whose health condition",
+     "ex": "Mine"
+    },
+    {
+     "k": "date",
+     "l": "Last working day",
+     "ex": "December 31, 2026"
+    }
+   ],
+   "he": {
+    "s": [
+     "הודעה על התפטרות עקב מצב בריאותי – {name}",
+     "התפטרות מסיבות רפואיות",
+     "מכתב התפטרות – מצב בריאותי"
+    ],
+    "b": "לכבוד {to},\n\nהנדון: התפטרות עקב מצב בריאותי\n\nלצערי, בגלל מצב בריאותי ({who}), אין לי אפשרות להמשיך לעבוד בתפקיד {role}. מצורף אישור רפואי.\n\nלפי סעיף 6 לחוק פיצויי פיטורים, אבקש לראות בהתפטרות זו התפטרות בדין פיטורים ולשלם לי פיצויי פיטורים ואת כל הזכויות המגיעות לי.\n\nיום העבודה האחרון שלי יהיה {date}.\n\nתודה על התקופה המשותפת ועל ההבנה.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Resignation for health reasons – {name}",
+     "Resignation due to medical reasons",
+     "Resignation – health condition"
+    ],
+    "b": "To {to},\n\nRe: Resignation for health reasons\n\nUnfortunately, due to a health condition ({who}), I am unable to continue working as {role}. A medical certificate is attached.\n\nUnder section 6 of the Severance Pay Law, I ask that this resignation be treated as a dismissal and that I receive severance pay and all my other entitlements.\n\nMy last working day will be {date}.\n\nThank you for the time we worked together and for your understanding.\n\nBest regards,\n{name}"
+   }
+  },
+  {
+   "id": "hitpatrut-dira",
+   "cat": "avoda",
+   "i": "🚚",
+   "n": "Resignation due to moving home",
+   "note": "When moving home, severance pay is owed only in certain cases (for example, moving because of marriage). Eligibility for severance pay depends on the conditions set by law. General wording, not legal advice: check Kol Zchut (kolzchut.org.il) or ask a lawyer.",
+   "f": [
+    {
+     "k": "to",
+     "l": "Manager's name",
+     "ex": "Orit"
+    },
+    {
+     "k": "role",
+     "l": "Your position",
+     "ex": "Secretary"
+    },
+    {
+     "k": "place",
+     "l": "Where you're moving to",
+     "ex": "Beersheba"
+    },
+    {
+     "k": "date",
+     "l": "Last working day",
+     "ex": "January 31, 2027"
+    }
+   ],
+   "he": {
+    "s": [
+     "הודעה על התפטרות עקב מעבר דירה – {name}",
+     "התפטרות בעקבות מעבר ל{place}",
+     "מכתב התפטרות – מעבר דירה"
+    ],
+    "b": "שלום {to},\n\nבעקבות מעבר הדירה שלי ל{place}, המרחק לא מאפשר לי להמשיך לעבוד בתפקיד {role}, ולכן אני מבקש/ת להודיע על התפטרותי.\n\nיום העבודה האחרון שלי יהיה {date}, בהתאם להודעה המוקדמת.\n\nתודה רבה על התקופה המשותפת. אדאג להעברה מסודרת של העבודה.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Resignation due to relocation – {name}",
+     "Resignation – moving to {place}",
+     "Letter of resignation (relocation)"
+    ],
+    "b": "Dear {to},\n\nFollowing my move to {place}, the distance no longer allows me to continue working as {role}, and I would therefore like to give notice of my resignation.\n\nMy last working day will be {date}, in accordance with my notice period.\n\nThank you very much for the time we worked together. I will make sure my work is handed over properly.\n\nBest regards,\n{name}"
+   }
+  },
+  {
+   "id": "hitpatrut-pensia",
+   "cat": "avoda",
+   "i": "🌅",
+   "n": "Resignation due to retirement",
+   "f": [
+    {
+     "k": "to",
+     "l": "Manager's name",
+     "ex": "Orit"
+    },
+    {
+     "k": "role",
+     "l": "Your position",
+     "ex": "Bookkeeper"
+    },
+    {
+     "k": "years",
+     "l": "How many years you worked there",
+     "ex": "22"
+    },
+    {
+     "k": "date",
+     "l": "Last working day",
+     "ex": "March 31, 2027"
+    }
+   ],
+   "he": {
+    "s": [
+     "הודעה על פרישה לגמלאות – {name}",
+     "פרישה לפנסיה מתפקיד {role}",
+     "מכתב פרישה"
+    ],
+    "b": "שלום {to},\n\nאחרי {years} שנים בתפקיד {role}, הגיע הזמן לצאת לפנסיה. יום העבודה האחרון שלי יהיה {date}.\n\nאני רוצה להודות לך ולכל הצוות על השנים הטובות, על האמון ועל הדרך המשותפת.\n\nעד היציאה אדאג להעברה מסודרת של כל מה שבאחריותי, ואשמח לעזור בחפיפה.\n\nאבקש לקבל את כל הזכויות המגיעות לי בפרישה.\n\nבהערכה רבה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Retirement notice – {name}",
+     "Retiring from {role}",
+     "Letter of retirement"
+    ],
+    "b": "Dear {to},\n\nAfter {years} years as {role}, the time has come for me to retire. My last working day will be {date}.\n\nI want to thank you and the whole team for the good years, for your trust, and for the journey we shared.\n\nUntil then I will make sure everything under my responsibility is handed over properly, and I will be glad to help with the transition.\n\nI would appreciate receiving all the entitlements due to me upon retirement.\n\nWith great appreciation,\n{name}"
+   }
+  },
+  {
+   "id": "korot",
+   "cat": "avoda",
+   "i": "📄",
+   "n": "Sending a CV for a job",
+   "f": [
+    {
+     "k": "to",
+     "l": "Recruiter's name (if known)",
+     "ex": "Michal",
+     "opt": 1
+    },
+    {
+     "k": "role",
+     "l": "The position",
+     "ex": "Bookkeeper"
+    },
+    {
+     "k": "details",
+     "l": "A sentence about you",
+     "ex": "I'm a certified level 3 bookkeeper with 6 years of experience at an accounting firm",
+     "long": 1
+    },
+    {
+     "k": "phone",
+     "l": "Phone",
+     "ex": "050-1234567"
+    }
+   ],
+   "he": {
+    "s": [
+     "קורות חיים למשרת {role} – {name}",
+     "מועמדות למשרת {role}",
+     "{role}: {name}, קו\"ח מצורפים"
+    ],
+    "b": "שלום[[ {to}]],\n\nראיתי את המודעה למשרת {role} ואשמח להגיש מועמדות.\n\nבקצרה עליי: {details}.\n\nקורות החיים שלי מצורפים למייל. אשמח לשיחה ולהרחיב.\nאפשר להשיג אותי בטלפון {phone}.\n\nתודה על הזמן,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Application for {role} – {name}",
+     "{role} position – CV attached",
+     "Applying for the {role} role"
+    ],
+    "b": "Hello[[ {to}]],\n\nI saw your posting for the {role} position and would like to apply.\n\nA little about me: {details}.\n\nMy CV is attached. I would be happy to talk and tell you more.\nYou can reach me at {phone}.\n\nThank you for your time,\n{name}"
+   }
+  },
+  {
+   "id": "toda-reayon",
+   "cat": "avoda",
+   "i": "🤝",
+   "n": "Thank-you after a job interview",
+   "f": [
+    {
+     "k": "to",
+     "l": "Interviewer's name",
+     "ex": "Gil"
+    },
+    {
+     "k": "role",
+     "l": "The position",
+     "ex": "Front-end developer"
+    },
+    {
+     "k": "details",
+     "l": "Something you talked about",
+     "ex": "The plan to make the app accessible to all users"
+    }
+   ],
+   "he": {
+    "s": [
+     "תודה על הראיון – {role}",
+     "תודה על הזמן היום",
+     "{name} – המשך לראיון למשרת {role}"
+    ],
+    "b": "שלום {to},\n\nתודה על הראיון היום למשרת {role}. נהניתי מהשיחה, ובמיוחד מהחלק על {details}.\n\nהשיחה רק חיזקה את הרצון שלי להצטרף לצוות. אם צריך ממני עוד משהו, אשמח לשלוח.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Thank you for the interview – {role}",
+     "Thank you for your time today",
+     "{name} – following up on the {role} interview"
+    ],
+    "b": "Dear {to},\n\nThank you for interviewing me today for the {role} position. I enjoyed our conversation, especially the part about {details}.\n\nIt strengthened my wish to join the team. If you need anything else from me, I would be glad to send it.\n\nBest regards,\n{name}"
+   }
+  },
+  {
+   "id": "chofesh",
+   "cat": "avoda",
+   "i": "🏖",
+   "n": "Vacation request to your manager",
+   "f": [
+    {
+     "k": "to",
+     "l": "Manager's name",
+     "ex": "Orit"
+    },
+    {
+     "k": "date",
+     "l": "The dates",
+     "ex": "December 13–15"
+    },
+    {
+     "k": "details",
+     "l": "Who's covering / what's arranged",
+     "ex": "Noa will handle urgent requests, and the monthly report will be submitted beforehand"
+    }
+   ],
+   "he": {
+    "s": [
+     "בקשה לחופשה: {date}",
+     "חופשה ב-{date} – לאישורך",
+     "{name}: בקשת ימי חופש"
+    ],
+    "b": "שלום {to},\n\nאני מבקש/ת לצאת לחופשה בתאריכים {date}.\n\nדאגתי שהעבודה תמשיך כרגיל: {details}.\n\nאשמח לאישור, ואם התאריכים לא נוחים לצוות, אפשר לדבר ולהתאים.\n\nתודה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Vacation request: {date}",
+     "Time off on {date} – for your approval",
+     "{name}: leave request"
+    ],
+    "b": "Hi {to},\n\nI would like to request time off on {date}.\n\nI have made sure work will continue as usual: {details}.\n\nI would appreciate your approval, and if these dates are difficult for the team, I am happy to adjust.\n\nThank you,\n{name}"
+   }
+  },
+  {
+   "id": "michutz",
+   "cat": "avoda",
+   "i": "✈",
+   "n": "Out-of-office message (auto-reply)",
+   "f": [
+    {
+     "k": "date",
+     "l": "Unavailable until when",
+     "ex": "Sunday, November 22"
+    },
+    {
+     "k": "sub",
+     "l": "Who's covering (name and email)",
+     "ex": "Noa Cohen, noa@example.com"
+    }
+   ],
+   "he": {
+    "s": [
+     "מחוץ למשרד עד {date}",
+     "מענה אוטומטי: לא זמין/ה עד {date}",
+     "תודה על פנייתך – אחזור ב-{date}"
+    ],
+    "b": "שלום,\n\nתודה על פנייתך. אני מחוץ למשרד עד {date}, עם גישה מוגבלת למייל.\n\nאענה על המייל שלך כשאחזור.\nלעניין דחוף אפשר לפנות אל {sub}.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Out of office until {date}",
+     "Auto-reply: away until {date}",
+     "Thank you for your email – back on {date}"
+    ],
+    "b": "Hello,\n\nThank you for your email. I am out of the office until {date}, with limited access to email.\n\nI will reply when I return.\nFor urgent matters, please contact {sub}.\n\nBest regards,\n{name}"
+   }
+  },
+  {
+   "id": "lehamlitz",
+   "cat": "avoda",
+   "i": "📜",
+   "n": "\"To whom it may concern\" letter (recommendation / confirmation)",
+   "f": [
+    {
+     "k": "person",
+     "l": "Who the letter is about",
+     "ex": "Dana Cohen"
+    },
+    {
+     "k": "role",
+     "l": "Role and period",
+     "ex": "Worked for us as a medical secretary from 2022 to 2026"
+    },
+    {
+     "k": "details",
+     "l": "What's important to say about them",
+     "ex": "Responsible, organized and very patient with patients",
+     "long": 1
+    },
+    {
+     "k": "phone",
+     "l": "Phone for inquiries",
+     "ex": "050-1234567"
+    }
+   ],
+   "he": {
+    "s": [
+     "לכל המעוניין – {person}",
+     "מכתב המלצה: {person}",
+     "אישור והמלצה עבור {person}"
+    ],
+    "b": "לכל המעוניין,\n\nהנדון: מכתב המלצה עבור {person}\n\n{person} {role}.\n\nבתקופה הזאת הכרתי אדם {details}. אני ממליץ/ה בלב שלם.\n\nלפרטים נוספים אפשר לפנות אליי בטלפון {phone}.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "To whom it may concern – {person}",
+     "Letter of recommendation: {person}",
+     "Reference for {person}"
+    ],
+    "b": "To whom it may concern,\n\nRe: Letter of recommendation for {person}\n\n{person} {role}.\n\nDuring this time I came to know someone who is {details}. I recommend them wholeheartedly.\n\nFor further details, please contact me at {phone}.\n\nSincerely,\n{name}"
+   }
+  },
+  {
+   "id": "shimua",
+   "cat": "avoda",
+   "i": "🗓",
+   "n": "Invitation to a pre-dismissal hearing (for employers)",
+   "note": "Before a hearing, the employee must be given reasonable time to prepare and the claims must be spelled out. General wording, not legal advice.",
+   "f": [
+    {
+     "k": "emp",
+     "l": "Employee's name",
+     "ex": "Dana Cohen"
+    },
+    {
+     "k": "date",
+     "l": "Hearing date",
+     "ex": "Tuesday, December 1, 2026, at 10:00"
+    },
+    {
+     "k": "place",
+     "l": "Where",
+     "ex": "The meeting room at the office"
+    },
+    {
+     "k": "reasons",
+     "l": "The reasons being considered",
+     "ex": "A reduction in the department's workload, and repeated lateness in recent months",
+     "long": 1
+    },
+    {
+     "k": "biz",
+     "l": "Business name",
+     "ex": "Levy Studio"
+    }
+   ],
+   "he": {
+    "s": [
+     "זימון לשימוע – {emp}",
+     "הזמנה לשימוע בתאריך {date}",
+     "שימוע לפני החלטה על המשך העסקה"
+    ],
+    "b": "לכבוד {emp},\n\nהנדון: זימון לשימוע\n\n1. אנו שוקלים להפסיק את העסקתך ב{biz}, מהסיבות האלה: {reasons}.\n\n2. לפני שתתקבל החלטה, אנו מזמינים אותך לשימוע ב{date}, ב{place}, כדי לשמוע את עמדתך.\n\n3. אפשר להביא לשימוע מסמכים ולהגיע עם מלווה. אפשר גם להגיש את התגובה בכתב לפני השימוע.\n\n4. אם המועד לא מתאים, נשמח לתאם מועד אחר בהקדם.\n\nבברכה,\n{name}\n{biz}"
+   },
+   "en": {
+    "s": [
+     "Invitation to a hearing – {emp}",
+     "Hearing scheduled for {date}",
+     "Hearing before a decision on your employment"
+    ],
+    "b": "Dear {emp},\n\nRe: Invitation to a hearing\n\n1. We are considering ending your employment with {biz} for the following reasons: {reasons}.\n\n2. Before any decision is made, we invite you to a hearing on {date}, at {place}, so that we can hear your position.\n\n3. You may bring documents and be accompanied by a person of your choice. You may also submit your response in writing before the hearing.\n\n4. If this time does not suit you, we will be happy to arrange another time soon.\n\nSincerely,\n{name}\n{biz}"
+   }
+  },
+  {
+   "id": "pitturim",
+   "cat": "avoda",
+   "i": "📃",
+   "n": "Dismissal / termination of employment letter (for employers)",
+   "note": "Before dismissal you must hold a hearing and give advance notice as required by law. General wording, not legal advice.",
+   "f": [
+    {
+     "k": "emp",
+     "l": "Employee's name",
+     "ex": "Dana Cohen"
+    },
+    {
+     "k": "role",
+     "l": "The position",
+     "ex": "Secretary"
+    },
+    {
+     "k": "hearing",
+     "l": "Date of the hearing",
+     "ex": "December 1, 2026"
+    },
+    {
+     "k": "date",
+     "l": "Last working day",
+     "ex": "December 31, 2026"
+    },
+    {
+     "k": "biz",
+     "l": "Business name",
+     "ex": "Levy Studio"
+    }
+   ],
+   "he": {
+    "s": [
+     "הודעה על סיום העסקה – {emp}",
+     "מכתב פיטורים",
+     "סיום העסקה בתפקיד {role}"
+    ],
+    "b": "לכבוד {emp},\n\nהנדון: הודעה על סיום העסקה\n\n1. בהמשך לשימוע שהתקיים ב-{hearing}, ולאחר ששקלנו את דברייך, החלטנו לסיים את העסקתך בתפקיד {role} ב{biz}.\n\n2. מכתב זה הוא הודעה מוקדמת. יום העבודה האחרון יהיה {date}.\n\n3. בסיום העבודה ישולמו כל הזכויות המגיעות לפי החוק, ויימסרו מכתב שחרור לקופת הפנסיה וטופס 161.\n\n4. אנו מודים לך על עבודתך ומאחלים הצלחה בהמשך.\n\nבברכה,\n{name}\n{biz}"
+   },
+   "en": {
+    "s": [
+     "Notice of termination of employment – {emp}",
+     "Termination letter",
+     "End of employment as {role}"
+    ],
+    "b": "Dear {emp},\n\nRe: Notice of termination of employment\n\n1. Following the hearing held on {hearing}, and after considering what you said, we have decided to end your employment as {role} at {biz}.\n\n2. This letter serves as advance notice. Your last working day will be {date}.\n\n3. Upon termination, all entitlements due by law will be paid, and you will receive a release letter for your pension fund and Form 161.\n\n4. We thank you for your work and wish you success in the future.\n\nSincerely,\n{name}\n{biz}"
+   }
+  },
+  {
+   "id": "martze-arachat",
+   "cat": "limudim",
+   "i": "🎓",
+   "n": "Email to a lecturer: request for an extension",
+   "f": [
+    {
+     "k": "to",
+     "l": "Lecturer's name",
+     "ex": "Dr. Cohen"
+    },
+    {
+     "k": "course",
+     "l": "Course name",
+     "ex": "Introduction to Statistics"
+    },
+    {
+     "k": "task",
+     "l": "The assignment",
+     "ex": "Assignment no. 3"
+    },
+    {
+     "k": "reason",
+     "l": "The reason in brief",
+     "ex": "Army reserve duty over the past two weeks"
+    },
+    {
+     "k": "date",
+     "l": "Requested new deadline",
+     "ex": "Next Thursday"
+    },
+    {
+     "k": "id",
+     "l": "Student number (if needed)",
+     "ex": "301234567",
+     "opt": 1
+    }
+   ],
+   "he": {
+    "s": [
+     "בקשה להארכה – {task}, {course}",
+     "{course}: בקשה להגשה מאוחרת של {task}",
+     "הארכה ל{task} – {name}"
+    ],
+    "b": "שלום {to},\n\nאני סטודנט/ית בקורס {course}[[ (מספר סטודנט {id})]].\n\nבגלל {reason}, לא אצליח להגיש את {task} במועד. אבקש לאשר לי הארכה עד {date}.\n\nאם צריך אישור או מסמך, אשמח לשלוח.\n\nתודה רבה על ההתחשבות,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Extension request – {task}, {course}",
+     "{course}: request for a late submission of {task}",
+     "{task} extension – {name}"
+    ],
+    "b": "Dear {to},\n\nI am a student in your {course} course[[ (student ID {id})]].\n\nDue to {reason}, I will not be able to submit {task} on time. I would like to ask for an extension until {date}.\n\nIf any documentation is needed, I will be glad to send it.\n\nThank you for your consideration,\n{name}"
+   }
+  },
+  {
+   "id": "martze-sheela",
+   "cat": "limudim",
+   "i": "❓",
+   "n": "Email to a lecturer: question or meeting request",
+   "f": [
+    {
+     "k": "to",
+     "l": "Lecturer's name",
+     "ex": "Prof. Levy"
+    },
+    {
+     "k": "course",
+     "l": "Course name",
+     "ex": "Art History"
+    },
+    {
+     "k": "details",
+     "l": "The question",
+     "ex": "Whether the final paper can be about an Israeli artist",
+     "long": 1
+    }
+   ],
+   "he": {
+    "s": [
+     "שאלה בקורס {course}",
+     "{course}: שאלה לגבי העבודה",
+     "בקשה לשעת קבלה – {course}"
+    ],
+    "b": "שלום {to},\n\nאני סטודנט/ית בקורס {course}.\n\nרציתי לשאול {details}?\n\nאם קל יותר לענות על זה בשעת קבלה, אשמח לדעת מתי אפשר להגיע.\n\nתודה רבה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Question about {course}",
+     "{course}: a question about the assignment",
+     "Office hours request – {course}"
+    ],
+    "b": "Dear {to},\n\nI am a student in your {course} course.\n\nI wanted to ask: {details}?\n\nIf it is easier to discuss this during office hours, please let me know when I can come by.\n\nThank you very much,\n{name}"
+   }
+  },
+  {
+   "id": "hamlatza-student",
+   "cat": "limudim",
+   "i": "🎓",
+   "n": "Letter of recommendation for a student / master's application",
+   "f": [
+    {
+     "k": "person",
+     "l": "Who the letter is about",
+     "ex": "Noam Levy"
+    },
+    {
+     "k": "course",
+     "l": "How you know them",
+     "ex": "Was my student in three undergraduate computer science courses"
+    },
+    {
+     "k": "details",
+     "l": "What stands out about them",
+     "ex": "Independent thinking, thorough work and the ability to explain things to others",
+     "long": 1
+    },
+    {
+     "k": "program",
+     "l": "For which studies",
+     "ex": "A master's degree in Data Science"
+    },
+    {
+     "k": "phone",
+     "l": "Phone or email for inquiries",
+     "ex": "050-1234567"
+    }
+   ],
+   "he": {
+    "s": [
+     "מכתב המלצה – {person}",
+     "המלצה עבור {person}  – {program}",
+     "לכל המעוניין: המלצה על {person}"
+    ],
+    "b": "לכבוד ועדת הקבלה,\n\nהנדון: מכתב המלצה עבור {person}\n\nאני שמח/ה להמליץ על {person}, ש{course}.\n\nבתקופה הזאת בלטו {details}.\n\nאני ממליץ/ה בחום לקבל את {person} ללימודי {program}, ובטוח/ה שזה המקום הנכון.\n\nלפרטים נוספים: {phone}.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Letter of recommendation – {person}",
+     "Recommendation for {person} – {program}",
+     "Reference for {person}"
+    ],
+    "b": "Dear Admissions Committee,\n\nRe: Letter of recommendation for {person}\n\nI am pleased to recommend {person}, who {course}.\n\nDuring this time, {person} stood out for {details}.\n\nI warmly recommend {person} for {program}, and I am confident they will succeed there.\n\nFor further details: {phone}.\n\nSincerely,\n{name}"
+   }
+  },
+  {
+   "id": "mosad-irur",
+   "cat": "mosdot",
+   "i": "⚖",
+   "n": "Objection or appeal against a decision (National Insurance, Income Tax, municipal property tax)",
+   "note": "The deadline for objecting is written in the decision letter, and it is sometimes short: for Income Tax, 30 days from receiving the assessment; for municipal property tax (arnona), 90 days from receiving the payment notice. Send it before the deadline passes and keep proof that it was received. For a major matter, consult a lawyer, an accountant or a rights organization.",
+   "f": [
+    {
+     "k": "to",
+     "l": "To which authority",
+     "ex": "National Insurance Institute – Holon branch"
+    },
+    {
+     "k": "num",
+     "l": "File / customer / reference number",
+     "ex": "Claim 123456"
+    },
+    {
+     "k": "topic",
+     "l": "Which decision",
+     "ex": "Rejection of the unemployment benefit claim, in a letter dated November 2, 2026"
+    },
+    {
+     "k": "details",
+     "l": "Why the decision is wrong",
+     "ex": "I worked 12 of the last 18 months, and the pay slips are attached. It seems the months with the second employer weren't counted",
+     "long": 1
+    },
+    {
+     "k": "ask",
+     "l": "What you're asking for",
+     "ex": "To overturn the decision and approve the claim"
+    },
+    {
+     "k": "tz",
+     "l": "ID number (optional)",
+     "ex": "012345678"
+    },
+    {
+     "k": "phone",
+     "l": "Phone (optional)",
+     "ex": "050-1234567"
+    }
+   ],
+   "he": {
+    "s": [
+     "השגה על {topic} – {num}",
+     "בקשה לבחינה מחדש: {topic}",
+     "ערעור על החלטה – תיק {num}"
+    ],
+    "b": "לכבוד\n{to}\n\nהנדון: השגה על {topic}\nמספר תיק / אסמכתא: {num}\n\nאני מגיש/ה בזאת השגה על ההחלטה שבנדון, ומבקש/ת לבחון אותה מחדש.\n\nואלה הנימוקים:\n{details}.\n\nלאור זאת אבקש {ask}.\n\nאם חסר מסמך כלשהו לבחינת ההשגה, אשמח שתודיעו לי ואעביר אותו מיד. אבקש לקבל אישור על קבלת הפנייה, ואת ההחלטה בה בכתב.\n\nבכבוד רב,\n{name}[[\nת.ז. {tz}]][[\nטלפון: {phone}]]"
+   },
+   "en": {
+    "s": [
+     "Objection to {topic} – {num}",
+     "Request for reconsideration: {topic}",
+     "Appeal – file {num}"
+    ],
+    "b": "To\n{to}\n\nRe: Objection to {topic}\nFile / reference number: {num}\n\nI hereby submit an objection to the above decision and ask that it be reconsidered.\n\nMy reasons are as follows:\n{details}.\n\nI therefore ask that you {ask}.\n\nIf any document is missing for reviewing this objection, please let me know and I will send it immediately. Please confirm receipt of this request and send me the decision in writing.\n\nSincerely,\n{name}[[\nID no. {tz}]][[\nPhone: {phone}]]"
+   }
+  },
+  {
+   "id": "mosad-hesber",
+   "cat": "mosdot",
+   "i": "🔍",
+   "n": "Request to explain a charge (bank, credit card, municipal tax, electricity)",
+   "note": "A credit card charge you never made at all? First call the card company to block the card, and only then write.",
+   "f": [
+    {
+     "k": "to",
+     "l": "To which authority",
+     "ex": "Bank Leumi – branch 802"
+    },
+    {
+     "k": "num",
+     "l": "Account / customer / card number",
+     "ex": "Card ending in 1234"
+    },
+    {
+     "k": "sum",
+     "l": "The amount",
+     "ex": "348 ₪"
+    },
+    {
+     "k": "date",
+     "l": "Date of the charge",
+     "ex": "10.11.2026"
+    },
+    {
+     "k": "topic",
+     "l": "How the charge appears on the statement",
+     "ex": "Handling fee"
+    },
+    {
+     "k": "phone",
+     "l": "Phone (optional)",
+     "ex": "050-1234567"
+    }
+   ],
+   "he": {
+    "s": [
+     "בקשה להסבר על חיוב – {num}",
+     "חיוב לא מוכר בסך {sum} מ-{date}",
+     "בירור חיוב: {topic}"
+    ],
+    "b": "לכבוד\n{to}\n\nהנדון: בקשה להסבר על חיוב – {num}\n\nבדף החשבון מופיע חיוב בסך {sum} מתאריך {date}, בשם \"{topic}\".\n\nאינני מזהה את החיוב הזה, ולכן אבקש:\n1. הסבר מפורט: על מה החיוב, ולפי איזה הסכם או תעריף.\n2. העתק של המסמך או ההרשאה שעליהם הוא מבוסס.\n3. אם החיוב נעשה בטעות – לבטל אותו ולהחזיר את הסכום לחשבון.\n\nאבקש לקבל תשובה בכתב בתוך 14 ימים.\n\nבכבוד רב,\n{name}[[\nת.ז. {tz}]][[\nטלפון: {phone}]]"
+   },
+   "en": {
+    "s": [
+     "Request for explanation of a charge – {num}",
+     "Unrecognized charge of {sum} on {date}",
+     "Charge inquiry: {topic}"
+    ],
+    "b": "To\n{to}\n\nRe: Request for explanation of a charge – {num}\n\nMy statement shows a charge of {sum} dated {date}, described as \"{topic}\".\n\nI do not recognize this charge, and therefore ask for:\n1. A detailed explanation: what the charge is for, and under which agreement or rate.\n2. A copy of the document or authorization it is based on.\n3. If it was charged in error – to cancel it and refund the amount to my account.\n\nPlease reply in writing within 14 days.\n\nSincerely,\n{name}[[\nID no. {tz}]][[\nPhone: {phone}]]"
+   }
+  },
+  {
+   "id": "mosad-prisa",
+   "cat": "mosdot",
+   "i": "📆",
+   "n": "Request to pay a debt in installments (payment arrangement)",
+   "note": "For municipal property tax, Income Tax and National Insurance, there is sometimes an online request for an arrangement in your personal area. With the Enforcement and Collection Authority (Hotza'a LaPoal), you file on the Authority's own form (for example, a request for a financial capacity examination), not by email.",
+   "f": [
+    {
+     "k": "to",
+     "l": "To which authority",
+     "ex": "National Insurance Institute – Holon branch"
+    },
+    {
+     "k": "num",
+     "l": "File / customer / reference number",
+     "ex": "Claim 123456"
+    },
+    {
+     "k": "sum",
+     "l": "Amount of the debt",
+     "ex": "4,200 ₪"
+    },
+    {
+     "k": "pay",
+     "l": "How many installments",
+     "ex": "12 monthly installments"
+    },
+    {
+     "k": "reason",
+     "l": "Why it's hard to pay now",
+     "ex": "My income has dropped by half in recent months because I'm on long-term sick leave",
+     "long": 1
+    },
+    {
+     "k": "tz",
+     "l": "ID number (optional)",
+     "ex": "012345678"
+    },
+    {
+     "k": "phone",
+     "l": "Phone (optional)",
+     "ex": "050-1234567"
+    }
+   ],
+   "he": {
+    "s": [
+     "בקשה להסדר תשלומים – {num}",
+     "בקשה לפריסת חוב בסך {sum}",
+     "פריסת החוב ל-{pay}"
+    ],
+    "b": "לכבוד\n{to}\n\nהנדון: בקשה להסדר תשלומים – {num}\n\nקיבלתי דרישה לתשלום בסך {sum}. אני מבקש/ת להסדיר את התשלום, אך כרגע אינני יכול/ה לשלם את כל הסכום בבת אחת.\n\n{reason}.\n\nלכן אבקש לפרוס את הסכום ל-{pay}, החל מהחודש הקרוב, ולעכב בינתיים הליכי גבייה, ריבית ותוספות פיגור.\n\nאשמח לחתום על הסדר מסודר, ולצרף מסמכים על המצב אם תבקשו.\n\nבכבוד רב,\n{name}[[\nת.ז. {tz}]][[\nטלפון: {phone}]]"
+   },
+   "en": {
+    "s": [
+     "Request for a payment arrangement – {num}",
+     "Request to split a debt of {sum}",
+     "Spreading the debt over {pay}"
+    ],
+    "b": "To\n{to}\n\nRe: Request for a payment arrangement – {num}\n\nI received a demand for payment of {sum}. I wish to settle this, but I am currently unable to pay the full amount at once.\n\n{reason}.\n\nI therefore ask to spread the amount over {pay}, starting this coming month, and to suspend collection proceedings, interest and late fees in the meantime.\n\nI will gladly sign a formal arrangement and provide documents about my situation if requested.\n\nSincerely,\n{name}[[\nID no. {tz}]][[\nPhone: {phone}]]"
+   }
+  },
+  {
+   "id": "mosad-dchiya",
+   "cat": "mosdot",
+   "i": "⏳",
+   "n": "Request to postpone a date (payment, report filing, appointment)",
+   "note": "In court and in enforcement proceedings, a request within the case itself (postponing a hearing, extending a deadline) is usually filed through Net HaMishpat or the Enforcement and Collection Authority website, not by email. Email is suitable for inquiries and coordination.",
+   "f": [
+    {
+     "k": "to",
+     "l": "To which authority",
+     "ex": "National Insurance Institute – Holon branch"
+    },
+    {
+     "k": "num",
+     "l": "File / customer / reference number",
+     "ex": "Claim 123456"
+    },
+    {
+     "k": "topic",
+     "l": "What you want to postpone",
+     "ex": "Filing the annual report for 2025"
+    },
+    {
+     "k": "date",
+     "l": "The date that was set",
+     "ex": "30.11.2026"
+    },
+    {
+     "k": "newdate",
+     "l": "Requested new deadline",
+     "ex": "31.12.2026"
+    },
+    {
+     "k": "reason",
+     "l": "The reason",
+     "ex": "I've been hospitalized since the beginning of the month, and the documents at my accountant's aren't ready yet",
+     "long": 1
+    },
+    {
+     "k": "phone",
+     "l": "Phone (optional)",
+     "ex": "050-1234567"
+    }
+   ],
+   "he": {
+    "s": [
+     "בקשה לדחיית מועד – {topic} ({num})",
+     "בקשה להארכת מועד עד {newdate}",
+     "דחיית מועד: {topic}"
+    ],
+    "b": "לכבוד\n{to}\n\nהנדון: בקשה לדחיית מועד – {topic}\nמספר תיק / אסמכתא: {num}\n\nהמועד שנקבע ל{topic} הוא {date}. אני מבקש/ת לדחות אותו עד {newdate}.\n\nהסיבה: {reason}.\n\nאני פונה לפני המועד, כדי שלא ייגרמו עיכוב או קנס. אם צריך מסמך שמאשר את הסיבה, אצרף אותו.\n\nאבקש לקבל אישור בכתב על הדחייה.\n\nבכבוד רב,\n{name}[[\nת.ז. {tz}]][[\nטלפון: {phone}]]"
+   },
+   "en": {
+    "s": [
+     "Request to postpone a deadline – {topic} ({num})",
+     "Request for an extension until {newdate}",
+     "Deadline extension: {topic}"
+    ],
+    "b": "To\n{to}\n\nRe: Request to postpone a deadline – {topic}\nFile / reference number: {num}\n\nThe deadline set for {topic} is {date}. I kindly ask to postpone it until {newdate}.\n\nThe reason: {reason}.\n\nI am writing before the deadline so that no delay or fine is incurred. If a supporting document is needed, I will attach it.\n\nPlease confirm the postponement in writing.\n\nSincerely,\n{name}[[\nID no. {tz}]][[\nPhone: {phone}]]"
+   }
+  },
+  {
+   "id": "mosad-shilamti",
+   "cat": "mosdot",
+   "i": "✅",
+   "n": "Notice of a payment already made",
+   "f": [
+    {
+     "k": "to",
+     "l": "To which authority",
+     "ex": "National Insurance Institute – Holon branch"
+    },
+    {
+     "k": "num",
+     "l": "File / customer / reference number",
+     "ex": "Claim 123456"
+    },
+    {
+     "k": "sum",
+     "l": "How much you paid",
+     "ex": "1,150 ₪"
+    },
+    {
+     "k": "date",
+     "l": "Payment date",
+     "ex": "12.11.2026"
+    },
+    {
+     "k": "how",
+     "l": "How you paid",
+     "ex": "Bank transfer"
+    },
+    {
+     "k": "asm",
+     "l": "Reference number",
+     "ex": "88412390"
+    }
+   ],
+   "he": {
+    "s": [
+     "הודעה על תשלום – {num}",
+     "התשלום בסך {sum} בוצע ב-{date}",
+     "אישור תשלום, אסמכתא {asm}"
+    ],
+    "b": "לכבוד\n{to}\n\nהנדון: הודעה על תשלום – {num}\n\nהריני להודיע כי ביום {date} שילמתי {sum} ב{how}, מספר אסמכתא {asm}. אישור התשלום מצורף למייל.\n\nאבקש לעדכן את התשלום בחשבון, לעצור כל תזכורת או הליך גבייה בגין הסכום הזה, ולשלוח לי אישור שהחוב סגור.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Payment notice – {num}",
+     "Payment of {sum} made on {date}",
+     "Payment confirmation, reference {asm}"
+    ],
+    "b": "To\n{to}\n\nRe: Payment notice – {num}\n\nPlease note that on {date} I paid {sum} by {how}, reference number {asm}. The payment confirmation is attached.\n\nPlease record the payment in my account, stop any reminder or collection proceedings for this amount, and send me confirmation that the balance is cleared.\n\nBest regards,\n{name}"
+   }
+  },
+  {
+   "id": "mosad-mismach",
+   "cat": "mosdot",
+   "i": "📄",
+   "n": "Request for a document or confirmation (balance statement, minutes, payment confirmation)",
+   "note": "Many confirmations can be downloaded right away from your personal area on the website (payment receipts, Form 867 from the bank, National Insurance confirmations). Email is suitable when they aren't there.",
+   "f": [
+    {
+     "k": "to",
+     "l": "To which authority",
+     "ex": "National Insurance Institute – Holon branch"
+    },
+    {
+     "k": "num",
+     "l": "File / customer number (optional)",
+     "ex": "Account 12-345678"
+    },
+    {
+     "k": "doc",
+     "l": "Which document",
+     "ex": "Confirmation of the mortgage balance at the end of 2025"
+    },
+    {
+     "k": "why",
+     "l": "What it's for (optional)",
+     "ex": "Filing an annual income tax return"
+    },
+    {
+     "k": "tz",
+     "l": "ID number (optional)",
+     "ex": "012345678"
+    }
+   ],
+   "he": {
+    "s": [
+     "בקשה למסמך – {doc}",
+     "בקשה לקבלת {doc}",
+     "בקשה לאישור – {num}"
+    ],
+    "b": "לכבוד\n{to}\n\nהנדון: בקשה למסמך – {doc}[[\nמספר תיק / לקוח: {num}]]\n\nאבקש לקבל {doc}[[, לצורך {why}]].\n\nאפשר לשלוח אותו במייל חוזר לכתובת הזאת, כקובץ PDF.\n\nתודה מראש,\n{name}[[\nת.ז. {tz}]]"
+   },
+   "en": {
+    "s": [
+     "Document request – {doc}",
+     "Request to receive {doc}",
+     "Confirmation request – {num}"
+    ],
+    "b": "To\n{to}\n\nRe: Document request – {doc}[[\nFile / account number: {num}]]\n\nI kindly ask to receive {doc}[[, for {why}]].\n\nYou may send it by reply to this address, as a PDF file.\n\nThank you in advance,\n{name}[[\nID no. {tz}]]"
+   }
+  },
+  {
+   "id": "mosad-birur",
+   "cat": "mosdot",
+   "i": "🔁",
+   "n": "Follow-up: I haven't received an answer from an institution",
+   "note": "Still no answer after following up? Contact that body's public inquiries officer, or the Ombudsman at the State Comptroller's Office (for public bodies and authorities). For a bank, contact the public inquiries unit at the Bank of Israel.",
+   "f": [
+    {
+     "k": "to",
+     "l": "To which authority",
+     "ex": "National Insurance Institute – Holon branch"
+    },
+    {
+     "k": "num",
+     "l": "File / customer / reference number",
+     "ex": "Claim 123456"
+    },
+    {
+     "k": "topic",
+     "l": "What you contacted them about",
+     "ex": "Request for a municipal property tax refund on a vacant apartment"
+    },
+    {
+     "k": "date",
+     "l": "When you contacted them",
+     "ex": "1.10.2026"
+    },
+    {
+     "k": "phone",
+     "l": "Phone (optional)",
+     "ex": "050-1234567"
+    }
+   ],
+   "he": {
+    "s": [
+     "פנייה חוזרת – {topic} ({num})",
+     "טרם התקבלה תשובה לפנייה מ-{date}",
+     "בירור מצב הטיפול – {num}"
+    ],
+    "b": "לכבוד\n{to}\n\nהנדון: פנייה חוזרת – {topic}\nמספר תיק / אסמכתא: {num}\n\nביום {date} פניתי אליכם בעניין {topic}, ועד היום לא קיבלתי תשובה.\n\nאבקש לדעת מה מצב הטיפול, מי מטפל בפנייה, ומתי צפויה החלטה.\n\nאודה לתשובה בתוך 7 ימים.\n\nבכבוד רב,\n{name}[[\nת.ז. {tz}]][[\nטלפון: {phone}]]"
+   },
+   "en": {
+    "s": [
+     "Follow-up – {topic} ({num})",
+     "No reply yet to my request of {date}",
+     "Status inquiry – {num}"
+    ],
+    "b": "To\n{to}\n\nRe: Follow-up – {topic}\nFile / reference number: {num}\n\nOn {date} I contacted you regarding {topic}, and I have not yet received a reply.\n\nPlease let me know the status of my request, who is handling it, and when a decision is expected.\n\nI would appreciate a reply within 7 days.\n\nSincerely,\n{name}[[\nID no. {tz}]][[\nPhone: {phone}]]"
+   }
+  },
+  {
+   "id": "horim",
+   "cat": "horim",
+   "i": "🏫",
+   "n": "Message to parents (teacher / kindergarten teacher / instructor)",
+   "f": [
+    {
+     "k": "group",
+     "l": "The class / kindergarten",
+     "ex": "Class 3-2"
+    },
+    {
+     "k": "topic",
+     "l": "The topic",
+     "ex": "Annual school trip on Tuesday"
+    },
+    {
+     "k": "details",
+     "l": "What they need to know",
+     "ex": "We leave school at 8:00 and return at 14:00. Bring a hat, 2 bottles of water and a mid-morning snack",
+     "long": 1
+    },
+    {
+     "k": "date",
+     "l": "Deadline to confirm / return",
+     "ex": "Sunday"
+    }
+   ],
+   "he": {
+    "s": [
+     "{group}: {topic}",
+     "הורים יקרים – {topic}",
+     "חשוב לקרוא: {topic}"
+    ],
+    "b": "הורים יקרים של {group}, שלום רב,\n\nרציתי לעדכן לגבי {topic}.\n\n{details}.\n\nנא לאשר שקראתם עד {date} (מספיק להשיב \"קראתי\").\n\nלכל שאלה אני כאן.\nתודה ושבוע טוב,\n{name}"
+   },
+   "en": {
+    "s": [
+     "{group}: {topic}",
+     "Dear parents – {topic}",
+     "Please read: {topic}"
+    ],
+    "b": "Dear parents of {group},\n\nI would like to update you about {topic}.\n\n{details}.\n\nPlease confirm that you have read this by {date} (a short \"read\" reply is enough).\n\nIf you have any questions, I am here.\nThank you, and have a good week,\n{name}"
+   }
+  },
+  {
+   "id": "talona",
+   "cat": "rishmi",
+   "i": "⚠",
+   "n": "Complaint to a company or customer service",
+   "f": [
+    {
+     "k": "to",
+     "l": "Company name",
+     "ex": "The mobile phone company"
+    },
+    {
+     "k": "topic",
+     "l": "The problem in brief",
+     "ex": "Double charge on the October bill"
+    },
+    {
+     "k": "details",
+     "l": "What happened",
+     "ex": "I was charged twice for the same month, ₪89 each time. I called on November 3 and they promised to call back, but they didn't",
+     "long": 1
+    },
+    {
+     "k": "ask",
+     "l": "What you're asking for",
+     "ex": "To refund the double charge to my credit card"
+    },
+    {
+     "k": "num",
+     "l": "Customer / inquiry number",
+     "ex": "48213"
+    }
+   ],
+   "he": {
+    "s": [
+     "תלונה: {topic} (לקוח {num})",
+     "בקשה לטיפול דחוף – {topic}",
+     "פנייה חוזרת: {topic}"
+    ],
+    "b": "לכבוד {to},\n\nהנדון: {topic} – מספר לקוח {num}\n\nאני פונה אליכם בכתב לאחר שהבעיה לא נפתרה.\n\n{details}.\n\nאבקש {ask}, ולקבל אישור בכתב על הטיפול תוך 14 ימים.\n\nאני שומר/ת את התכתובת הזאת, ואם הבעיה לא תיפתר אשקול לפנות לגורמים המוסמכים.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Complaint: {topic} (account {num})",
+     "Request for urgent handling – {topic}",
+     "Second request: {topic}"
+    ],
+    "b": "To {to},\n\nRe: {topic} – account number {num}\n\nI am writing after this issue was not resolved.\n\n{details}.\n\nI ask that you {ask}, and that you confirm the resolution in writing within 14 days.\n\nI am keeping a record of this correspondence, and if the issue is not resolved I will consider contacting the relevant authorities.\n\nSincerely,\n{name}"
+   }
+  },
+  {
+   "id": "bitul",
+   "cat": "rishmi",
+   "i": "✂",
+   "n": "Cancelling a subscription or service",
+   "f": [
+    {
+     "k": "to",
+     "l": "Company name",
+     "ex": "The gym"
+    },
+    {
+     "k": "service",
+     "l": "What you're cancelling",
+     "ex": "The monthly subscription"
+    },
+    {
+     "k": "num",
+     "l": "Subscriber's customer / ID number",
+     "ex": "48213"
+    },
+    {
+     "k": "date",
+     "l": "Effective from",
+     "ex": "Immediately"
+    }
+   ],
+   "he": {
+    "s": [
+     "בקשה לביטול {service} – לקוח {num}",
+     "הודעת ביטול: {service}",
+     "ביטול {service} {date}"
+    ],
+    "b": "לכבוד {to},\n\nהנדון: ביטול {service} – מספר לקוח {num}\n\nאני מבקש/ת לבטל את {service} {date}, ולהפסיק את כל החיובים מעתה.\n\nאבקש אישור בכתב על הביטול, כולל תאריך החיוב האחרון.\n\nתודה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Cancellation request: {service} – account {num}",
+     "Notice of cancellation: {service}",
+     "Please cancel {service}"
+    ],
+    "b": "To {to},\n\nRe: Cancellation of {service} – account number {num}\n\nPlease cancel my {service}, effective {date}, and stop all future charges.\n\nI would appreciate a written confirmation of the cancellation, including the date of the final charge.\n\nThank you,\n{name}"
+   }
+  },
+  {
+   "id": "hechzer",
+   "cat": "rishmi",
+   "i": "💳",
+   "n": "Refund request",
+   "f": [
+    {
+     "k": "to",
+     "l": "Store / company name",
+     "ex": "The furniture store"
+    },
+    {
+     "k": "service",
+     "l": "What you bought",
+     "ex": "Office chair"
+    },
+    {
+     "k": "date",
+     "l": "Date of purchase",
+     "ex": "November 2"
+    },
+    {
+     "k": "num",
+     "l": "Order number",
+     "ex": "77120"
+    },
+    {
+     "k": "reason",
+     "l": "The reason",
+     "ex": "The chair arrived with a broken backrest"
+    }
+   ],
+   "he": {
+    "s": [
+     "בקשה להחזר כספי – הזמנה {num}",
+     "החזר עבור {service}",
+     "הזמנה {num}: {reason}"
+    ],
+    "b": "לכבוד {to},\n\nהנדון: בקשה להחזר כספי – הזמנה מס' {num}\n\nב-{date} רכשתי אצלכם {service}. לצערי, {reason}.\n\nאבקש לקבל החזר כספי מלא לאמצעי התשלום שבו שילמתי. אשמח לתאם את החזרת המוצר.\n\nמצורפת הקבלה.\n\nבברכה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Refund request – order {num}",
+     "Refund for {service}",
+     "Order {num}: {reason}"
+    ],
+    "b": "To {to},\n\nRe: Refund request – order #{num}\n\nOn {date} I purchased a {service} from you. Unfortunately, {reason}.\n\nI would like to request a full refund to my original payment method, and I am happy to arrange the return of the item.\n\nThe receipt is attached.\n\nBest regards,\n{name}"
+   }
+  },
+  {
+   "id": "hatraa",
+   "cat": "rishmi",
+   "i": "⚖",
+   "n": "Warning letter before a lawsuit (general wording)",
+   "note": "General wording only, not legal advice. For a significant matter, consult a lawyer.",
+   "f": [
+    {
+     "k": "to",
+     "l": "To whom (full name / company)",
+     "ex": "Shiputzim Ltd."
+    },
+    {
+     "k": "details",
+     "l": "What happened, briefly and with dates",
+     "ex": "On August 1 I paid a ₪6,000 deposit for a bathroom renovation. The work still hasn't started, despite three phone calls",
+     "long": 1
+    },
+    {
+     "k": "ask",
+     "l": "What you're demanding",
+     "ex": "A full refund of the deposit"
+    },
+    {
+     "k": "days",
+     "l": "Within how many days",
+     "ex": "14"
+    }
+   ],
+   "he": {
+    "s": [
+     "מכתב התראה לפני נקיטת הליכים משפטיים",
+     "התראה אחרונה: {ask}",
+     "דרישה לפני תביעה"
+    ],
+    "b": "לכבוד {to},\n\nהנדון: מכתב התראה לפני נקיטת הליכים משפטיים\n\n1. {details}.\n\n2. לאור האמור, אני דורש/ת {ask}, וזאת תוך {days} ימים מקבלת מכתב זה.\n\n3. אם הדרישה לא תתקיים במועד, אשקול להגיש תביעה (למשל בבית המשפט לתביעות קטנות) ללא הודעה נוספת, ואדרוש גם את ההוצאות.\n\n4. אין באמור כדי לגרוע מכל זכות או טענה העומדות לי.\n\nבכבוד רב,\n{name}"
+   },
+   "en": {
+    "s": [
+     "Letter before legal action",
+     "Final notice: {ask}",
+     "Formal demand before legal proceedings"
+    ],
+    "b": "To {to},\n\nRe: Letter before legal action\n\n1. {details}.\n\n2. Accordingly, I demand that you {ask} within {days} days of receiving this letter.\n\n3. If this demand is not met in time, I will consider filing a claim against you (for example in small claims court) without further notice, and will also seek my costs.\n\n4. Nothing in this letter waives any of my rights or claims.\n\nSincerely,\n{name}"
+   }
+  },
+  {
+   "id": "hazmana",
+   "cat": "ishi",
+   "i": "💌",
+   "n": "Email invitation to a wedding or event",
+   "f": [
+    {
+     "k": "event",
+     "l": "The event",
+     "ex": "Noa and Itai's wedding"
+    },
+    {
+     "k": "date",
+     "l": "When",
+     "ex": "Wednesday, December 9, reception at 19:00"
+    },
+    {
+     "k": "place",
+     "l": "Where",
+     "ex": "HaGan Event Hall, Modiin"
+    },
+    {
+     "k": "rsvp",
+     "l": "How to RSVP",
+     "ex": "By message to 050-1234567 by December 1"
+    }
+   ],
+   "he": {
+    "s": [
+     "הזמנה: {event}",
+     "נשמח לראותכם ב{event}",
+     "שמרו את התאריך – {event}"
+    ],
+    "b": "משפחה וחברים יקרים,\n\nבשמחה ובהתרגשות אנחנו מזמינים אתכם ל{event}.\n\n📅 {date}\n📍 {place}\n\nנשמח מאוד לראותכם איתנו. אישור הגעה: {rsvp}.\n\nבאהבה,\n{name}"
+   },
+   "en": {
+    "s": [
+     "You are invited: {event}",
+     "We would love to see you at {event}",
+     "Save the date – {event}"
+    ],
+    "b": "Dear family and friends,\n\nWith great joy we invite you to {event}.\n\n📅 {date}\n📍 {place}\n\nWe would be so happy to celebrate with you. Please RSVP {rsvp}.\n\nWith love,\n{name}"
+   }
+  },
+  {
+   "id": "hekerut",
+   "cat": "ishi",
+   "i": "👋",
+   "n": "Introduction: connecting two people",
+   "f": [
+    {
+     "k": "to",
+     "l": "The first person",
+     "ex": "Ron"
+    },
+    {
+     "k": "person",
+     "l": "The second person",
+     "ex": "Sarit"
+    },
+    {
+     "k": "details",
+     "l": "Why they should meet",
+     "ex": "Sarit runs a flower shop and is looking for a photographer for her products, and Ron is an excellent product photographer",
+     "long": 1
+    }
+   ],
+   "he": {
+    "s": [
+     "היכרות: {to} ו{person}",
+     "{to}, תכיר את {person}",
+     "חיבור שכדאי לכם"
+    ],
+    "b": "שלום לשניכם,\n\nרציתי להכיר ביניכם: {details}.\n\nאני משאיר/ה לכם להמשיך מכאן. {person}, אני מעביר/ה אותך להעתק כדי שיהיה לכם את המייל אחד של השני.\n\nבהצלחה!\n{name}"
+   },
+   "en": {
+    "s": [
+     "Introduction: {to} and {person}",
+     "{to}, meet {person}",
+     "An introduction worth making"
+    ],
+    "b": "Hi both,\n\nI wanted to introduce you to each other: {details}.\n\nI will let you take it from here. {person}, I am copying you so you both have each other's email.\n\nGood luck!\n{name}"
+   }
+  }
+ ],
+ "open": {
+  "he": [
+   "שלום {to},",
+   "שלום רב,",
+   "לכבוד {to},",
+   "{to} שלום,",
+   "בוקר טוב {to},"
+  ],
+  "en": [
+   "Dear {to},",
+   "Hi {to},",
+   "Hello {to},",
+   "Good morning {to},",
+   "To whom it may concern,"
+  ]
+ },
+ "close": {
+  "he": [
+   "בברכה,",
+   "תודה מראש,",
+   "בכבוד רב,",
+   "בהערכה,",
+   "יום נעים,",
+   "תודה רבה,"
+  ],
+  "en": [
+   "Best regards,",
+   "Kind regards,",
+   "Thank you in advance,",
+   "Sincerely,",
+   "Many thanks,",
+   "Have a great day,"
+  ]
+ },
+ "wa": [
+  {
+   "n": "To parents",
+   "items": [
+    "Dear parents, a reminder: tomorrow is the trip. Please bring a hat, 2 bottles of water and a mid-morning snack. Thank you! 🙏",
+    "Hello class parents, I'd appreciate it if everyone could confirm here with 👍 that they've read the message. Thank you!",
+    "Dear parents, tomorrow is White Day 🤍 – please dress your child in a white shirt.",
+    "Hello, I wanted to share that we had a lovely day in class today. The children were amazing! 🌟",
+    "Hello [name], I'd love to have a short talk about [child's name]. When is convenient for you?"
+   ]
+  },
+  {
+   "n": "To customers",
+   "items": [
+    "Hi [name], thanks for getting in touch! I've received the details and will get back to you by [date].",
+    "Hi [name], attached is the price quote we discussed. I'd love to hear what you think 🙂",
+    "Hi [name], your order is ready! You can pick it up from [place] between [hours].",
+    "Hi [name], just a gentle reminder about the payment for [what]. If you've already paid – thank you very much, and please ignore this 🙏",
+    "Thank you so much for your purchase! We'd love it if you wrote a few words about your experience ⭐"
+   ]
+  },
+  {
+   "n": "Appointment reminder",
+   "items": [
+    "Hi [name], a reminder of your appointment tomorrow, [day] at [time], at [place]. To confirm reply 1, to cancel reply 2.",
+    "Hi [name], just a reminder that we're meeting today at [time]. Looking forward to seeing you! 🙂",
+    "Hi [name], a slot has opened up on [day] at [time]. Would you like it?",
+    "Hi [name], I had to move our appointment. Would [day] at [time] work? Sorry for the change 🙏",
+    "Hi, I'm running about 10 minutes late. Sorry, and thanks for your patience!"
+   ]
+  },
+  {
+   "n": "Greetings",
+   "items": [
+    "Mazal tov! 🎉 Wishing you lots of joy and happiness",
+    "Happy birthday! 🎂 Wishing you a year full of health, love and success",
+    "Shabbat shalom and a blessed Shabbat! 🕯🕯",
+    "Happy holiday! 🌸 May it be a holiday of joy, health and togetherness",
+    "Get well soon! 💙 Looking forward to seeing you healthy",
+    "May the Almighty comfort you among the other mourners of Zion and Jerusalem. 🕯",
+    "Happy and sweet new year! 🍎🍯"
+   ]
+  },
+  {
+   "n": "Out of office",
+   "items": [
+    "Hi, thanks for your message! I'm not available right now and will get back to you as soon as possible.",
+    "Hi, I'm on vacation until [date]. For urgent matters: [name] at [number].",
+    "Hi, got it. I'm in a meeting now and will get back to you after [time].",
+    "Hello, thank you for contacting us! Our reply hours: Sunday–Thursday [hours]. We'll get back to you on the next business day."
+   ]
+  },
+  {
+   "n": "General",
+   "items": [
+    "Thank you so much! 🙏",
+    "Got it, I'll get back to you soon.",
+    "Can we set up a call? When is convenient for you?",
+    "The file is attached. Please confirm you received it.",
+    "I'm on my way, I'll be there in a few minutes"
+   ]
+  }
+ ],
+ "inst": [
+  {
+   "d": [
+    "btl.gov.il"
+   ],
+   "n": "National Insurance Institute",
+   "t": "mosad-irur",
+   "num": "ID number / claim number"
+  },
+  {
+   "d": [
+    "taxes.gov.il"
+   ],
+   "n": "Israel Tax Authority – Assessing Officer",
+   "t": "mosad-irur",
+   "num": "Income tax / VAT file number"
+  },
+  {
+   "d": [
+    "eca.gov.il"
+   ],
+   "n": "Enforcement Office – Enforcement and Collection Authority",
+   "t": "mosad-prisa",
+   "num": "Enforcement case file number"
+  },
+  {
+   "d": [
+    "court.gov.il"
+   ],
+   "n": "Court Secretariat",
+   "t": "mosad-mismach",
+   "num": "Case number"
+  },
+  {
+   "d": [
+    ".muni.il",
+    "tel-aviv.gov.il",
+    "jerusalem.muni.il",
+    "haifa.muni.il",
+    "arnona"
+   ],
+   "n": "Municipal property tax department",
+   "t": "mosad-hesber",
+   "num": "Payer number / property number"
+  },
+  {
+   "d": [
+    "bankhapoalim.co.il",
+    "poalim.co.il"
+   ],
+   "n": "Bank Hapoalim",
+   "t": "mosad-hesber",
+   "num": "Branch and account number"
+  },
+  {
+   "d": [
+    "leumi.co.il"
+   ],
+   "n": "Bank Leumi",
+   "t": "mosad-hesber",
+   "num": "Branch and account number"
+  },
+  {
+   "d": [
+    "discountbank.co.il",
+    "discount.co.il"
+   ],
+   "n": "Israel Discount Bank",
+   "t": "mosad-hesber",
+   "num": "Branch and account number"
+  },
+  {
+   "d": [
+    "mizrahi-tefahot.co.il",
+    "umtb.co.il"
+   ],
+   "n": "Mizrahi-Tefahot Bank",
+   "t": "mosad-hesber",
+   "num": "Branch and account number"
+  },
+  {
+   "d": [
+    "fibi.co.il"
+   ],
+   "n": "First International Bank",
+   "t": "mosad-hesber",
+   "num": "Branch and account number"
+  },
+  {
+   "d": [
+    "mercantile.co.il"
+   ],
+   "n": "Mercantile Bank",
+   "t": "mosad-hesber",
+   "num": "Branch and account number"
+  },
+  {
+   "d": [
+    "bank-yahav.co.il"
+   ],
+   "n": "Bank Yahav",
+   "t": "mosad-hesber",
+   "num": "Branch and account number"
+  },
+  {
+   "d": [
+    "isracard.co.il"
+   ],
+   "n": "Isracard",
+   "t": "mosad-hesber",
+   "num": "Last 4 digits of the card"
+  },
+  {
+   "d": [
+    "americanexpress.co.il"
+   ],
+   "n": "American Express",
+   "t": "mosad-hesber",
+   "num": "Last 4 digits of the card"
+  },
+  {
+   "d": [
+    "cal-online.co.il",
+    "icc.co.il"
+   ],
+   "n": "Cal",
+   "t": "mosad-hesber",
+   "num": "Last 4 digits of the card"
+  },
+  {
+   "d": [
+    "max.co.il",
+    "leumi-card.co.il"
+   ],
+   "n": "Max",
+   "t": "mosad-hesber",
+   "num": "Last 4 digits of the card"
+  },
+  {
+   "d": [
+    "iec.co.il"
+   ],
+   "n": "Israel Electric Corporation",
+   "t": "mosad-hesber",
+   "num": "Contract number"
+  },
+  {
+   "d": [
+    "gov.il"
+   ],
+   "n": "",
+   "t": "mosad-birur",
+   "num": "File / reference number"
+  }
+ ],
+ "instKw": [
+  [
+   "mosad-prisa",
+   "debt|payment demand|arrears|warning before|arrangement"
+  ],
+  [
+   "mosad-irur",
+   "decision|rejected|refused|claim rejection|assessment|fine"
+  ],
+  [
+   "mosad-dchiya",
+   "date|hearing|summons|report filing"
+  ],
+  [
+   "mosad-hesber",
+   "charge|property tax bill|invoice|periodic bill"
+  ],
+  [
+   "mosad-mismach",
+   "confirmation|document|minutes"
+  ]
+ ]
+}
