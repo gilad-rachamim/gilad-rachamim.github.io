@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_chidon_fr",
+ "title": "Quiz de culture générale avec réponses : gratuit, en ligne",
+ "description": "Quiz de culture générale avec réponses : dix questions par jour, les mêmes pour tous, à envoyer à vos amis. Gratuit et sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-krav.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment marque-t-on des points ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chaque question propose quatre réponses, dont une seule juste. Vous avez un seul essai. Bonne réponse : 3 points, plus 1 point si vous répondez juste en moins de 12 secondes. Le quiz du jour compte pour votre série de jours et pour le défi hebdomadaire des jeux de réflexion. « Défier un ami » envoie exactement le même quiz. Chaque joueur s’ajoute au classement inclus dans le lien : vous pouvez donc aussi l’envoyer à un groupe. Les points s’accumulent dans « Mes points », avec ceux des duels de maths et d’anglais pour le Bagrout. Les questions ont été rédigées et vérifiées spécialement pour le site. Chaque question ne porte que sur un fait établi. Vous avez trouvé une erreur ? Écrivez-moi (en anglais).\"}}, {\"@type\": \"Question\", \"name\": \"Combien de questions compte le quiz du jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dix questions par jour, identiques pour tous les joueurs. Demain, un nouveau quiz.\"}}, {\"@type\": \"Question\", \"name\": \"Comment marque-t-on des points ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une bonne réponse vaut 3 points, plus 1 point si vous répondez juste en moins de 12 secondes. Vous avez un seul essai par question.\"}}, {\"@type\": \"Question\", \"name\": \"Comment défier un ami ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur « Défier un ami » et envoyez le lien. Votre ami reçoit le même quiz, et chaque joueur entre dans le classement inclus dans le lien.\"}}, {\"@type\": \"Question\", \"name\": \"Le quiz est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription, avec un simple pseudo.\"}}, {\"@type\": \"Question\", \"name\": \"Les questions du quiz ont-elles des réponses ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Après chaque question, la bonne réponse s’affiche aussitôt, et à la fin du quiz vous voyez toutes les questions avec leurs réponses.\"}}, {\"@type\": \"Question\", \"name\": \"Sur quoi portent les questions du quiz ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Culture générale, sciences, corps humain, pays, fêtes, Bible et calcul mental. Vous pouvez aussi choisir un quiz libre par thème.\"}}, {\"@type\": \"Question\", \"name\": \"Comment jouer au quiz en groupe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ouvrez le quiz sur un seul écran et répondez ensemble, ou envoyez à tous le défi entre amis et comparez les scores à la fin.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un quiz pour les enfants ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les questions conviennent à la plupart des âges, et les enfants peuvent jouer avec leurs parents. Pour un quiz sur le programme de la classe, utilisez le créateur de quiz.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on projeter le quiz en classe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Ouvrez la page sur un ordinateur relié au projecteur, et la classe répond par équipes.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une liste de questions de quiz avec réponses ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur la page « questions de culture générale avec réponses » : toutes les questions de culture générale classées par thème, avec les réponses et la possibilité d’imprimer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-kahoot-data-fr.js\"></script><script src=\"/assets/chashiva-chidon-data-fr.js\"></script><script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/limudim-nekudot-fr.js\" defer></script><script src=\"/assets/limudim-krav-fr.js\" defer></script>",
+ "og_title": "Quiz culture générale du jour : qui en sait le plus ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Quiz et culture générale",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Quiz de culture générale avec réponses du jour ❓</h1>
+  <p class="sub">Dix questions par jour, les mêmes pour tous. Répondez, marquez des points et envoyez le quiz à un ami pour voir qui en sait le plus. Demain, un nouveau quiz.</p>
+</header>
+<div class="tool" id="kv-app" data-subject="trivia">
+  <div class="ch-tabs" id="kv-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Le quiz du jour</button><button type="button" role="tab" data-m="practice" aria-selected="false">🎲 Quiz libre</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <p style="text-align:center"><label class="kv-small" for="kv-cat">Thème du quiz libre : </label><select class="kv-cat" id="kv-cat"></select></p>
+  <div id="kv-home" hidden>
+    <div class="kv-banner" id="kv-banner" hidden></div>
+  </div>
+
+  <div id="kv-play" hidden>
+    <div class="kv-hud"><span>❓ Question<b id="kv-clock">1/10</b></span><span>⭐ Points<b id="kv-pts">0</b></span><span>✓ Justes<b id="kv-solved">0</b></span></div>
+    <div class="kv-q" id="kv-q" aria-live="polite"></div>
+    <div class="kv-after" id="kv-after" hidden><p class="kv-gain" id="kv-gain"></p><button class="btn btn-gold" type="button" id="kv-next">Question suivante →</button></div>
+    <p style="text-align:center"><button class="btn btn-line btn-sm" type="button" id="kv-skip">Passer la question</button> <button class="btn btn-line btn-sm" type="button" id="kv-stop" hidden>Terminer</button></p>
+  </div>
+
+  <div id="kv-end" hidden></div>
+  <div data-pts></div>
+  <details class="kv-card">
+    <summary><b>Comment marque-t-on des points ?</b></summary>
+    <ul class="kv-how">
+      <li>Chaque question propose quatre réponses, dont une seule juste. Vous avez un seul essai.</li>
+      <li><b>Bonne réponse : 3 points</b>, plus 1 point si vous répondez juste en moins de 12 secondes.</li>
+      <li>Le quiz du jour compte pour votre série de jours et pour le défi hebdomadaire des jeux de réflexion.</li>
+      <li>« Défier un ami » envoie exactement le même quiz. Chaque joueur s’ajoute au classement inclus dans le lien : vous pouvez donc aussi l’envoyer à un groupe.</li>
+      <li>Les points s’accumulent dans « Mes points », avec ceux des duels de maths et d’anglais pour le Bagrout.</li>
+    </ul>
+    <p class="kv-small">Les questions ont été rédigées et vérifiées spécialement pour le site. Chaque question ne porte que sur un fait établi. Vous avez trouvé une erreur ? <a class="gold" href="/kelim/bakasha/en/">Écrivez-moi (en anglais)</a>.</p>
+  </details>
+</div>
+
+<section class="k-sec">
+  <h2>Autres jeux et compétitions</h2>
+  <div class="lcards dom">
+    <a href="/limudim/krav/"><span class="badge">Nouveau</span><b>⚔️ Duel de maths pour le Bagrout (en hébreu)</b><span>Qui résout le plus d’exercices dans l’heure qui vient ? Niveaux 3, 4 et 5 unités.</span></a>
+    <a href="/limudim/krav-anglit/"><span class="badge">Nouveau</span><b>⚔️ Duel d’anglais pour le Bagrout (en hébreu)</b><span>Mots, phrases et compréhension écrite, contre un ami ou la classe.</span></a>
+    <a href="/kelim/chashiva/"><span class="badge">Ouvert</span><b>🧩 Tous les jeux de réflexion</b><span>Le mot du jour, sudoku, mots croisés et nonogrammes.</span></a>
+  </div>
+</section>
+
+<div class="tool">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Le quiz du jour, gratuit : dix questions, voyez si vous marquez plus de points que moi" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a></div>
+  <p class="disclaimer">Fait partie du <a class="gold" href="/kelim/">projet d’outils de Gilad Rachamim (en hébreu)</a> · Gratuit · Sans inscription · Un pseudo suffit, sans nom complet · Les points restent sur votre téléphone</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un quiz de culture générale quotidien pour toute la famille</h2>
+  <p>Le quiz convient aux enfants, aux adolescents et aux adultes qui aiment la culture générale. Dix questions prennent quelques minutes, assez pour apprendre quelque chose de nouveau chaque jour. Il est aussi idéal à la table de Chabbat, dans le groupe WhatsApp de la famille ou pour ouvrir un cours en classe.</p>
+  <h3>Comment jouer</h3>
+  <p>Chaque jour, un nouveau quiz de dix questions, identique pour tous les joueurs. Chaque question propose quatre réponses dont une seule juste, et vous avez un seul essai. Une bonne réponse vaut 3 points, et une réponse juste en moins de 12 secondes rapporte un point de plus. Les questions portent sur les sciences, le corps humain, les pays, les fêtes et la Bible, la culture générale et le calcul mental. Pour aller plus loin, passez au quiz libre et choisissez un thème.</p>
+  <h3>Défier un ami</h3>
+  <p>« Défier un ami » envoie exactement le même quiz. Chaque joueur entre dans le classement inclus dans le lien : vous pouvez donc aussi l’envoyer à un groupe et voir qui en sait le plus. Le quiz du jour compte pour votre série de jours et pour le défi hebdomadaire des jeux de réflexion, et les points s’accumulent dans « Mes points ». Les questions ont été rédigées et vérifiées spécialement pour le site, et chacune ne porte que sur un fait établi. Vous avez trouvé une erreur ? Vous pouvez m’écrire depuis la page.</p>
+  <h3>En classe et à la maison</h3>
+  <p>Les enseignants peuvent envoyer le quiz du jour au groupe de la classe et voir dans le classement qui a participé ; les points entrent aussi dans le classement de la « classe qui joue ». Les parents peuvent jouer avec leurs enfants au dîner et discuter ensemble de la bonne réponse après chaque question. Gratuit, sans publicité et sans inscription, avec un simple pseudo, sans nom complet ni numéro de téléphone.</p>
+  <h2>Le quiz de culture générale pour toute la famille</h2>
+  <p>Un quiz est une bonne façon de passer un moment ensemble devant un seul écran : à la table de Chabbat, pendant un long trajet, lors d’une soirée entre amis ou à la pause au travail. Chacun répond à son tour, ou bien tous répondent ensemble et comparent à la fin. Les questions sont courtes et adaptées à différents âges : les enfants peuvent deviner et les adultes apprennent aussi quelque chose.</p>
+  <h3>Un quiz pour la classe et les événements</h3>
+  <p>Les enseignants utilisent le quiz pour ouvrir un cours ou clore une longue journée. Projetez-le au tableau, répartissez la classe en équipes et faites répondre chaque équipe à tour de rôle. Lors d’événements, de soirées de cohésion ou de fêtes de classe, envoyez à tous le défi entre amis et voyez qui termine avec le plus de points. Pour un quiz sur votre propre programme, vous pouvez le créer avec le<a href="/limudim/kahoot/">créateur de quiz de classe (en hébreu)</a>.</p>
+  <h3>Comment répondre plus juste : quelques astuces</h3>
+  <p>Quand vous ne savez pas, éliminez d’abord les réponses sûrement fausses. Une réponse avec un nombre trop rond ou trop extrême est souvent la mauvaise. Lisez la question jusqu’au bout, car un seul mot comme « pas » ou « premier » change tout. Et après chaque erreur, retenez la bonne réponse : la question ratée aujourd’hui sera réussie demain.</p>
+  <h3>Le défi quotidien : pourquoi revenir chaque jour</h3>
+  <p>Le quiz du jour est le même pour tous ceux qui se connectent ce jour-là. Vous pouvez ainsi comparer vos résultats dans le groupe familial ou avec des collègues, et lancer une discussion sur une question intéressante. Dix questions prennent trois minutes : une bonne habitude pour le matin.</p>
+  <h3>Sur quoi portent les questions</h3>
+  <p>Les questions couvrent la culture générale, la géographie, l’histoire, les sciences, le sport, la nature, la langue hébraïque, les fêtes juives, la Bible et la terre d’Israël, ainsi que le calcul mental. Toutes ont été rédigées spécialement pour le quiz et vérifiées pour ne porter que sur des faits établis, sans opinions ni actualités changeantes. Le quiz convient ainsi aussi bien à une famille religieuse qu’à une classe.</p>
+  <h3>Un quiz gratuit, sans application</h3>
+  <p>Beaucoup d’applications de quiz exigent une inscription, affichent des publicités entre les questions ou vendent des « vies » supplémentaires. Ici, le quiz s’ouvre dans le navigateur, en français, sans inscription et sans publicité. Vous pouvez l’ajouter à l’écran d’accueil et l’ouvrir comme une application.</p>
+<h2>Questions de quiz avec réponses, à imprimer</h2>
+  <p>Besoin de questions toutes prêtes pour une soirée quiz, une classe ou une sortie ? La page <a href="/kelim/chashiva/chidon/sheelot/fr/">questions de culture générale avec réponses</a> réunit toutes les questions de culture générale de la banque, classées par thème, avec la réponse à côté de chacune et un bouton d’impression. Les questions sont mises à jour en même temps que le quiz.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Combien de questions compte le quiz du jour ?</summary><p>Dix questions par jour, identiques pour tous les joueurs. Demain, un nouveau quiz.</p></details>
+  <details><summary>Comment marque-t-on des points ?</summary><p>Une bonne réponse vaut 3 points, plus 1 point si vous répondez juste en moins de 12 secondes. Vous avez un seul essai par question.</p></details>
+  <details><summary>Comment défier un ami ?</summary><p>Appuyez sur « Défier un ami » et envoyez le lien. Votre ami reçoit le même quiz, et chaque joueur entre dans le classement inclus dans le lien.</p></details>
+  <details><summary>Le quiz est-il gratuit ?</summary><p>Oui. Gratuit, sans inscription, avec un simple pseudo.</p></details>
+  <details><summary>Les questions du quiz ont-elles des réponses ?</summary><p>Oui. Après chaque question, la bonne réponse s’affiche aussitôt, et à la fin du quiz vous voyez toutes les questions avec leurs réponses.</p></details>
+  <details><summary>Sur quoi portent les questions du quiz ?</summary><p>Culture générale, sciences, corps humain, pays, fêtes, Bible et calcul mental. Vous pouvez aussi choisir un quiz libre par thème.</p></details>
+  <details><summary>Comment jouer au quiz en groupe ?</summary><p>Ouvrez le quiz sur un seul écran et répondez ensemble, ou envoyez à tous le défi entre amis et comparez les scores à la fin.</p></details>
+  <details><summary>Y a-t-il un quiz pour les enfants ?</summary><p>Les questions conviennent à la plupart des âges, et les enfants peuvent jouer avec leurs parents. Pour un quiz sur le programme de la classe, utilisez le créateur de quiz.</p></details>
+  <details><summary>Peut-on projeter le quiz en classe ?</summary><p>Oui. Ouvrez la page sur un ordinateur relié au projecteur, et la classe répond par équipes.</p></details>
+  <details><summary>Y a-t-il une liste de questions de quiz avec réponses ?</summary><p>Oui, sur la page « questions de culture générale avec réponses » : toutes les questions de culture générale classées par thème, avec les réponses et la possibilité d’imprimer.</p></details>
+</section>
+<!--/seo-txt-->

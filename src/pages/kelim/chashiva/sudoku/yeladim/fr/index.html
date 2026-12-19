@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_sudoku_yeladim_fr",
+ "title": "Sudoku pour enfants : 4×4 et 6×6 en images, gratuit et imprimable",
+ "description": "Sudoku pour enfants gratuit : grilles 4×4 et 6×6 en chiffres ou en fruits, aide en cas de blocage, impression possible. Sans pub ni inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"À partir de quel âge peut-on jouer au sudoku ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vers 4–5 ans avec une grille 4×4 en images, accompagné d'un parent. À partir de 6–7 ans, la plupart des enfants résolvent seuls et passent au 6×6.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre 4×4 et 6×6 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En 4×4, il y a quatre symboles et des carrés de 2×2. En 6×6, il y a six symboles et des blocs de 2×3 : c'est l'étape avant le sudoku classique.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on jouer avec des images à la place des chiffres ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Images » remplace les chiffres par des fruits, pour que les enfants qui ne connaissent pas les chiffres puissent jouer eux aussi.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer un sudoku pour enfants ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur la page sudoku à imprimer : choisissez 4×4 ou 6×6, cochez les images et imprimez avec les solutions.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire quand l'enfant est bloqué ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le bouton « Aide » remplit une case. Mieux vaut d'abord lui demander ce qui manque dans la ligne ou dans le carré.\"}}, {\"@type\": \"Question\", \"name\": \"Le sudoku est-il bon pour les enfants ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le sudoku entraîne la concentration, la logique et la vérification de son travail, sans calcul. Il convient aussi aux enfants qui ont du mal avec les nombres.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-sudoku-kids-fr.js\" defer></script>",
+ "og_title": "Sudoku pour enfants – 4×4 et 6×6 en images",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/fr/"
+  ],
+  [
+   "Pour enfants",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku pour enfants</h1>
+  <p class="sub">De petites grilles, 4×4 ou 6×6, en chiffres ou en images. Chaque grille est nouvelle et n'a qu'une seule solution.</p>
+</header>
+<div class="tool">
+  <div class="ch-chips" id="sk-size" role="group" aria-label="Taille de la grille"><button type="button" data-n="4">4×4 pour les petits</button><button type="button" data-n="6">6×6 pour les enfants</button></div>
+  <div class="ch-chips" id="sk-lvl" role="group" aria-label="Niveau"><button type="button" data-l="kal">Facile</button><button type="button" data-l="kashe">Corsé</button></div>
+  <div class="sd-board" id="sk-board" dir="ltr" aria-label="Grille de sudoku pour enfants"></div>
+  <div id="sk-pad" dir="ltr"></div>
+  <div class="ch-tools"><button type="button" id="sk-pics" aria-pressed="false">🍎 Images</button><button type="button" id="sk-hint">💡 Aide</button><button type="button" id="sk-new">🎲 Nouvelle grille</button></div>
+  <p class="ch-msg" id="sk-msg" aria-live="polite"></p>
+  <div class="sk-win" id="sk-win" hidden><p id="sk-win-t" role="status"></p><button class="btn btn-gold" type="button" id="sk-again">🎲 Encore une grille</button></div>
+  <details class="ch-how"><summary>Comment jouer ?</summary><ul>
+    <li>Dans chaque ligne, chaque colonne et chaque carré délimité par un trait épais, chaque chiffre (ou image) n'apparaît qu'une seule fois.</li>
+    <li>Touchez une case vide, puis un chiffre en bas. Une erreur s'affiche en rouge.</li>
+    <li>« Images » remplace les chiffres par des fruits, pour ceux qui ne connaissent pas encore les chiffres.</li>
+    <li>Le 4×4 convient dès 4–5 ans environ, le 6×6 dès 6–7 ans. Quand cela devient trop facile, passez au <a href="/kelim/chashiva/sudoku/kal/fr/">sudoku facile</a>  classique.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Autres types de sudoku"><a href="/kelim/chashiva/sudoku/fr/">🔢 Sudoku du jour</a><a href="/kelim/chashiva/sudoku/kal/fr/">Facile</a><a href="/kelim/chashiva/sudoku/beinoni/fr/">Moyen</a><a href="/kelim/chashiva/sudoku/kashe/fr/">Difficile et très difficile</a><a href="/kelim/chashiva/sudoku/lehadpasa/">🖨 À imprimer (en hébreu)</a><a href="/kelim/chashiva/sudoku/yeladim/fr/" aria-current="page">🧒 Pour enfants</a><a href="/kelim/chashiva/sudoku/pitaron/">🧩 Solveur de sudoku (en hébreu)</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku pour enfants : on commence petit, avec des images</h2>
+  <p>Une grille de sudoku classique en 9×9 est trop grande pour un enfant de cinq ans. C'est pourquoi le sudoku pour enfants commence ici par une grille 4×4 : quatre lignes, quatre colonnes et quatre petits carrés de 2×2. La règle est la même que pour le sudoku des adultes, en plus court : dans chaque ligne, chaque colonne et chaque carré, chaque chiffre apparaît une seule fois. Un enfant qui a résolu quelques grilles de ce type passe au 6×6, puis au sudoku classique.</p>
+  <h3>Des images à la place des chiffres</h3>
+  <p>Le bouton « Images » remplace 1, 2, 3 et 4 par une pomme, une banane, du raisin et une fraise. Ainsi, même les enfants de maternelle, qui ne connaissent pas encore les chiffres, peuvent jouer. Ils apprennent à chercher « ce qui manque dans la ligne », et c'est exactement le raisonnement que le sudoku entraîne.</p>
+  <h3>À partir de quel âge</h3>
+  <p>Vers 4–5 ans, on peut commencer en 4×4 avec des images, aux côtés d'un parent. À partir de 6–7 ans, la plupart des enfants résolvent le 4×4 seuls et passent au 6×6. En CE2–CM1, on peut passer au <a href="/kelim/chashiva/sudoku/kal/fr/">sudoku facile</a>  en 9×9. Chaque enfant avance à son rythme, et aucun chronomètre ne met la pression.</p>
+  <h3>Ce que les enfants apprennent avec le sudoku</h3>
+  <p>Le sudoku apprend à regarder dans plusieurs directions à la fois (ligne, colonne et carré), à vérifier son travail et à ne pas abandonner quand on se trompe. Il n'y a aucun calcul : les chiffres ne sont que des symboles, il convient donc aussi aux enfants qui ont du mal en calcul. Quand la grille est pleine et qu'il reste une erreur, le jeu le dit gentiment et marque l'endroit en rouge.</p>
+  <h3>À imprimer pour la maternelle ou la classe</h3>
+  <p>Sur la page <a href="/kelim/chashiva/sudoku/lehadpasa/">sudoku à imprimer (en hébreu)</a> , choisissez 4×4 ou 6×6, cochez « Images » et imprimez 6 grilles par page avec une feuille de solutions. Des maîtresses de maternelle et des enseignantes impriment ce genre de feuille pour le coin réflexion ou pour ceux qui ont fini en avance.</p>
+  <h3>Conseils aux parents</h3>
+  <p>Asseyez-vous ensemble pour la première grille et posez des questions au lieu de donner les réponses : « Quel fruit manque dans cette ligne ? ». Quand l'enfant bloque, le bouton « Aide » remplit une seule case. Après chaque grille, le nombre de grilles résolues jusque-là s'affiche, ce qui donne envie de revenir le lendemain.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Le jeu en détail</h2>
+<h3>Combien de cases sont déjà remplies ?</h3>
+<p>La grille 4×4 compte 16 cases. En Facile, 8 d'entre elles environ sont remplies au départ, et en Corsé environ 6. La grille 6×6 compte 36 cases : environ 22 sont données en Facile et environ 16 en Corsé. Plus il y a de cases vides, plus l'enfant doit comparer la ligne, la colonne et le carré avant de choisir. Chaque grille garde une solution unique, si bien qu'il n'est jamais nécessaire de choisir au hasard.</p>
+<h3>Les six fruits de la grille 6×6</h3>
+<p>En mode images, la grille 6×6 utilise six fruits : la pomme, la banane, le raisin, la fraise, l'orange et la pastèque. Vous pouvez passer des chiffres aux images, et revenir aux chiffres, avec le même bouton, au milieu d'une partie : la grille en cours reste la même. C'est pratique pour un enfant qui commence à reconnaître les chiffres.</p>
+<h3>Comment fonctionne le bouton Aide</h3>
+<p>Si la case sélectionnée est vide ou fausse, l'aide la remplit avec le bon symbole. Sinon, elle choisit une autre case qui n'est pas encore juste. À la fin de la partie, le message de félicitations indique combien d'indices ont été utilisés, ou que la grille a été réussie sans aide. Vous pouvez vous en servir pour fixer un petit objectif : essayer la prochaine grille avec un indice de moins.</p>
+<h3>Sur téléphone ou sur ordinateur</h3>
+<p>Sur téléphone, l'enfant touche une case puis un symbole en bas ; la touche ⌫ efface ce qu'il a ajouté. Les cases données au départ ne peuvent pas être modifiées. Sur ordinateur, on peut aussi taper les chiffres au clavier et se déplacer avec les flèches. La taille, le niveau, le choix des images et le nombre de grilles résolues sont gardés sur l'appareil pour la visite suivante.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>À partir de quel âge peut-on jouer au sudoku ?</summary><p>Vers 4–5 ans avec une grille 4×4 en images, accompagné d'un parent. À partir de 6–7 ans, la plupart des enfants résolvent seuls et passent au 6×6.</p></details>
+  <details><summary>Quelle est la différence entre 4×4 et 6×6 ?</summary><p>En 4×4, il y a quatre symboles et des carrés de 2×2. En 6×6, il y a six symboles et des blocs de 2×3 : c'est l'étape avant le sudoku classique.</p></details>
+  <details><summary>Peut-on jouer avec des images à la place des chiffres ?</summary><p>Oui. Le bouton « Images » remplace les chiffres par des fruits, pour que les enfants qui ne connaissent pas les chiffres puissent jouer eux aussi.</p></details>
+  <details><summary>Peut-on imprimer un sudoku pour enfants ?</summary><p>Oui, sur la page sudoku à imprimer : choisissez 4×4 ou 6×6, cochez les images et imprimez avec les solutions.</p></details>
+  <details><summary>Que faire quand l'enfant est bloqué ?</summary><p>Le bouton « Aide » remplit une case. Mieux vaut d'abord lui demander ce qui manque dans la ligne ou dans le carré.</p></details>
+  <details><summary>Le sudoku est-il bon pour les enfants ?</summary><p>Le sudoku entraîne la concentration, la logique et la vérification de son travail, sans calcul. Il convient aussi aux enfants qui ont du mal avec les nombres.</p></details>
+</section>
+<!--/seo-txt-->

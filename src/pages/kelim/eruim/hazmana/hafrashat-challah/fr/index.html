@@ -1,0 +1,160 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "eruim_hazmana_challah_fr",
+ "title": "Invitation hafrachat challah : à créer en ligne, gratuite",
+ "description": "Invitation hafrachat challah personnalisée : kalla, bat-mitsva, henné. Date hébraïque, image WhatsApp, impression. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-challah.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment créer une invitation hafrachat challah ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez le type de soirée et un modèle, indiquez le nom, la date, l’heure et le lieu, puis envoyez-la sur WhatsApp, téléchargez l’image ou imprimez-la.\"}}, {\"@type\": \"Question\", \"name\": \"Comment fait-on le prélèvement de la challah ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On pétrit la pâte, on récite la bénédiction lorsqu’elle atteint la mesure qui l’impose, on prélève un petit morceau, on dit « Haré zo challah », puis on le brûle à part ou on l’enveloppe soigneusement dans deux emballages avant de le jeter. Il ne se mange pas.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’apporter à une soirée hafrachat challah ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les ingrédients de la pâte selon la recette, des saladiers, une balance, des nappes, des torchons, des tabliers, des sachets et une feuille avec la bénédiction.\"}}, {\"@type\": \"Question\", \"name\": \"Pour qui fait-on une hafrachat challah ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour une kalla, une bat-mitsva, lors d’un henné, pour la guérison d’un malade ou comme soirée entre femmes. Certaines ont l’usage de prier à cette occasion pour trouver un conjoint ou pour une guérison.\"}}, {\"@type\": \"Question\", \"name\": \"À partir de quelle quantité de farine récite-t-on la bénédiction ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les avis divergent. À partir d’environ 1,2 kg, on prélève sans bénédiction, et avec bénédiction à partir de 1,66 à 2,25 kg selon l’usage. Demandez à un rav.\"}}, {\"@type\": \"Question\", \"name\": \"L’invitation est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans limite, sans inscription, sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-challah-fr.js\" defer></script>",
+ "og_title": "Invitation hafrachat challah – créez-la gratuitement",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils pour organiser un événement",
+   "/kelim/eruim/fr/"
+  ],
+  [
+   "Créateur d’invitations",
+   "/kelim/eruim/hazmana/fr/"
+  ],
+  [
+   "Invitation hafrachat challah",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero ch-hero">
+  <h1>Invitation hafrachat challah personnalisée</h1>
+</header>
+
+<div class="tool ch-wrap">
+  <canvas id="ch-canvas" width="1080" height="1350" role="img" aria-label="Aperçu de l’invitation hafrachat challah"></canvas>
+  <div class="ch-actions">
+    <button type="button" class="btn btn-gold" id="ch-share">Envoyer sur WhatsApp</button>
+    <button type="button" class="btn btn-line" id="ch-down">Télécharger l’image</button>
+  </div>
+  <p id="ch-msg" class="ch-msg" role="status"></p>
+  <p class="sub">L’invitation est déjà prête avec un exemple : remplacez les détails, choisissez un modèle et envoyez. <strong>Gratuit, sans limite, sans inscription, sans publicité.</strong></p>
+  <form class="ch-form" onsubmit="return false">
+    <fieldset><legend>Pour quelle soirée ?</legend><div id="ch-kinds" class="ch-chips"></div></fieldset>
+    <fieldset><legend>Modèle</legend><div id="ch-themes" class="ch-chips"></div></fieldset>
+    <div><label for="ch-title">Titre</label><input type="text" id="ch-title"></div>
+    <div><label for="ch-intro">Texte d’ouverture</label><textarea id="ch-intro" rows="3"></textarea></div>
+    <div><label for="ch-name">Le nom au centre de l’invitation</label><input type="text" id="ch-name"></div>
+    <div class="ch-row">
+      <div><label for="ch-date">Date</label><input type="date" id="ch-date"></div>
+      <div><label for="ch-time">Heure</label><input type="time" id="ch-time"></div>
+    </div>
+    <label class="ch-check"><input type="checkbox" id="ch-night"> L’événement a lieu après le coucher du soleil : date hébraïque de la soirée</label>
+    <div><label for="ch-place">Lieu</label><input type="text" id="ch-place"></div>
+    <div><label for="ch-end">Phrase de conclusion</label><input type="text" id="ch-end"></div>
+    <div><label for="ch-hosts">Celles qui invitent, ou la famille</label><input type="text" id="ch-hosts"></div>
+    <div><label for="ch-rsvp">Téléphone pour confirmer la présence (facultatif)</label><input type="text" id="ch-rsvp" inputmode="tel"></div>
+    <div class="ch-more">
+      <button type="button" class="btn btn-line" id="ch-print">Imprimer / PDF</button>
+      <a class="btn btn-line" id="ch-watext" href="#" target="_blank" rel="noopener">Envoyer en texte</a>
+      <button type="button" class="btn btn-line" id="ch-reset">Revenir à l’exemple</button>
+    </div>
+  </form>
+  <img id="ch-printimg" alt="Invitation hafrachat challah, prête à imprimer">
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="nus-h">
+  <h2 id="nus-h">Textes prêts à copier</h2>
+  <div class="ch-nusachim">
+    <div class="ch-nusach"><h3>Texte d’invitation hafrachat challah pour la kalla (mariée)</h3><p class="ch-ntext">C’est avec joie et émotion
+que nous vous invitons à une soirée de hafrachat challah
+en l’honneur de la kalla ______
+le ______ à ______
+chez ______
+Venez prier, bénir et vous réjouir avec elle</p><button type="button" class="btn btn-line" data-nusach="kala">Copier le texte</button></div>
+    <div class="ch-nusach"><h3>Texte pour une bat-mitsva</h3><p class="ch-ntext">Je fête ma bat-mitsva
+et j’ai le mérite d’accomplir la mitsva du prélèvement de la challah
+Je serai heureuse que tu viennes fêter avec moi
+le ______ à ______
+chez ______
+______</p><button type="button" class="btn btn-line" data-nusach="bat">Copier le texte</button></div>
+    <div class="ch-nusach"><h3>Texte pour un henné avec hafrachat challah</h3><p class="ch-ntext">Une soirée de traditions, de chants et de bénédictions
+avant le mariage de ______
+Henné et hafrachat challah
+le ______ à ______
+chez ______
+Venez en tenue traditionnelle et le cœur joyeux</p><button type="button" class="btn btn-line" data-nusach="hina">Copier le texte</button></div>
+    <div class="ch-nusach"><h3>Texte court pour WhatsApp</h3><p class="ch-ntext">Soirée hafrachat challah chez ______
+le ______ à ______, adresse : ______
+Nous vous attendons ! Merci de confirmer votre présence</p><button type="button" class="btn btn-line" data-nusach="wa">Copier le texte</button></div>
+  </div>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment créer une invitation hafrachat challah</h2>
+  <p>Une bonne invitation dit en peu de mots en l’honneur de qui l’on se réunit, quand, où et qui invite. Dans le créateur en haut de la page, choisissez le type de soirée : kalla, bat-mitsva, henné, guérison ou soirée entre femmes. Chaque choix remplit un texte d’ouverture et de conclusion adapté, et ce que vous avez déjà saisi, comme la date, le lieu et le téléphone, reste en place.</p>
+  <h3>Modèles et couleurs</h3>
+  <p>Plusieurs modèles sont proposés : Blé et or, Rose fleuri, Vert olive, Nuit et or, Bleu ciel, et un Blanc pour l’impression, qui économise l’encre. Un clic suffit pour changer et voir aussitôt le résultat.</p>
+  <h3>Date hébraïque automatique</h3>
+  <p>Choisissez une date du calendrier civil : le jour de la semaine et la date hébraïque s’ajoutent tout seuls. Si la soirée commence après le coucher du soleil, cochez la case prévue et l’invitation affiche la date hébraïque de cette soirée, sous la forme « Soir du… ».</p>
+  <h3>Envoi et impression</h3>
+  <p>Le bouton « Envoyer sur WhatsApp » partage l’invitation sous forme d’image ; sur un appareil qui ne le permet pas, l’image est téléchargée et vous la joignez. Vous pouvez aussi l’envoyer en texte, l’imprimer sur une feuille A4 ou l’enregistrer en PDF depuis la fenêtre d’impression. Les détails restent uniquement sur votre appareil.</p>
+
+  <h3>Que mettre dans l’invitation</h3>
+  <p>En haut de l’invitation, un titre court, puis une phrase d’ouverture chaleureuse, dans la langue que vous parlez entre vous. Le nom de la kalla, de la bat-mitsva ou de la famille qui reçoit apparaît en grand. Viennent ensuite la date, l’heure du rendez-vous et l’adresse complète, avec l’étage ou les indications de stationnement si nécessaire. Une seule phrase de conclusion, par exemple une précision sur la tenue ou sur le saladier à apporter de la maison, évite bien des questions dans le groupe. Le téléphone pour confirmer la présence est un champ facultatif.</p>
+  <h3>Comment garder une invitation lisible</h3>
+  <p>L’invitation se lit surtout sur un téléphone : mieux vaut donc peu de mots. Si une ligne paraît chargée dans l’aperçu, raccourcissez-la ou coupez-la en deux. Vérifiez une fois de plus la date et l’heure avant l’envoi, et envoyez-la d’abord à vous-même pour voir le rendu de l’image dans la conversation. Pour une soirée de style traditionnel, un modèle aux tons chauds convient bien ; pour une bat-mitsva, vous pouvez choisir Rose fleuri ou Bleu ciel ; et pour une impression à la maison, le modèle blanc est pratique.</p>
+
+  <h2>Hafrachat challah : en quoi consiste la mitsva</h2>
+  <p>La source de la mitsva se trouve dans la Torah, au livre des Nombres (Bamidbar) 15, 20 : prélever une offrande des prémices de la pâte. Elle s’applique à une pâte faite de l’une des cinq céréales, à partir de la mesure fixée par le Choul’han Aroukh (Yoré Déa 324, 1), soit un volume de 43 œufs et un cinquième d’œuf.</p>
+  <h3>Quelle quantité de farine</h3>
+  <p>La conversion en poids fait l’objet d’avis différents. À partir d’environ 1,2 kg, on prélève sans bénédiction, et avec bénédiction à partir de 1,66 à 2,25 kg, selon l’usage. Demandez à un rav. Lors d’une soirée entre femmes où chacune pétrit sa propre pâte, celle qui pétrit moins que la mesure ne récite pas la bénédiction.</p>
+
+  <h2>Le prélèvement de la challah, étape par étape</h2>
+  <ol>
+    <li><b>Pétrir la pâte</b> avec tous les ingrédients jusqu’à ce qu’elle soit homogène.</li>
+    <li><b>Réciter la bénédiction</b> avant le prélèvement, lorsque la pâte atteint la mesure qui l’impose.</li>
+    <li><b>Prélever un petit morceau</b> de la pâte. L’usage est de prendre un kazayit (le volume d’une olive).</li>
+    <li><b>Dire « Haré zo challah »</b>.</li>
+    <li><b>Brûler le morceau à part</b>, ou bien l’envelopper soigneusement dans deux emballages et le mettre à la poubelle. La challah prélevée ne se mange pas.</li>
+  </ol>
+  <p>Vous prélevez pendant Chabbat ou Yom Tov, ou le liquide de la pâte n’est pas en majorité de l’eau ? Demandez à un rav.</p>
+
+  <h2>La bénédiction de la hafrachat challah</h2>
+  <p class="ch-bracha" lang="he" dir="rtl"><span lang="he" dir="rtl">ברוך אתה ה׳ אלוהינו מלך העולם אשר קידשנו במצוותיו וציוונו להפריש חלה</span></p>
+  <p>C’est la formule du Choul’han Aroukh, Yoré Déa 328, 1. Certaines ajoutent à la fin « lehafrich challah térouma ». Chacune selon son usage.</p>
+  <h3>La prière après le prélèvement</h3>
+  <p>Certaines ont l’usage de s’arrêter un instant après le prélèvement pour une prière personnelle, par exemple pour trouver son conjoint ou pour une guérison, et certaines ont l’usage de se réunir à 40 femmes qui prélèvent chacune la challah. Ce sont des coutumes facultatives.</p>
+
+  <p>Pour le moment du prélèvement lui-même, il existe un <a class="gold" href="/kodesh/hafrashat-challah/">calculateur de quantité, la bénédiction avec voyelles et une liste de noms pour la prière (en hébreu)</a>.</p>
+
+  <h2>Que prévoir pour la soirée hafrachat challah</h2>
+  <p>Une liste pratique pour l’organisatrice, afin que la soirée se déroule sans accroc :</p>
+  <ul>
+    <li>Farine tamisée, levure, eau, sucre, huile et sel, selon la recette choisie et en quantité adaptée au nombre de participantes.</li>
+    <li>De grands saladiers, des verres doseurs et une balance de cuisine.</li>
+    <li>Des nappes, des torchons pour couvrir la pâte, des tabliers et des lingettes.</li>
+    <li>Des sachets ou du papier pour emballer la challah prélevée, et des sachets pour rapporter la pâte à la maison.</li>
+    <li>Une feuille avec la bénédiction en gros caractères, et une petite collation.</li>
+  </ul>
+  <h3>Avant la soirée</h3>
+  <p>Envoyez l’invitation quelques jours à l’avance et recueillez les confirmations pour savoir quelle quantité d’ingrédients acheter. Pour tenir une liste d’invitées bien ordonnée, vous pouvez utiliser les <a class="gold" href="/kelim/eruim/ishurim/">confirmations de présence en ligne (en hébreu)</a>.</p>
+
+  <h3>Proposition de déroulement</h3>
+  <p>Commencez par un accueil et une petite collation, pour que les retardataires ne manquent pas la pâte. Ensuite, l’hôtesse ou une animatrice explique brièvement ce que l’on va faire, et chacune prend place à la table avec un saladier et les ingrédients. Pendant que la pâte lève, on peut chanter, parler de la mariée ou lui adresser des vœux. Quand la pâte est prête, on passe au prélèvement dans le calme, une par une ou ensemble, et pour finir on tresse de petites challot à rapporter chez soi.</p>
+  <h3>Conseils à l’organisatrice</h3>
+  <p>Préparez les tables avant l’arrivée des invitées, pesez la farine à l’avance dans des sachets individuels et notez le poids sur chacun : on sait ainsi tout de suite quelle quantité contient chaque saladier. Prévoyez un coin pour se laver et s’essuyer les mains, des chaises pour celles qui ont du mal à rester debout, et désignez une amie pour prendre des photos. Après la soirée, il est agréable d’envoyer à toutes les participantes un petit mot de remerciement avec une photo.</p>
+
+  <h2>Pour qui organise-t-on une hafrachat challah</h2>
+  <p>On organise une telle soirée pour une kalla avant son mariage, pour une jeune fille à l’approche de sa bat-mitsva, pour la guérison d’une amie, dans le cadre d’un henné, ou simplement comme soirée entre voisines et amies. La mitsva elle-même porte sur la pâte qui atteint la mesure, et la soirée partagée est une façon de s’en réjouir ensemble.</p>
+
+  <h2>D’autres invitations pour vos fêtes</h2>
+  <p>Dans le <a class="gold" href="/kelim/eruim/hazmana/fr/">créateur d’invitations</a> vous trouverez une page pour chaque événement, dont <a class="gold" href="/kelim/eruim/hazmana/china/fr/">l’invitation au henné</a>, <a class="gold" href="/kelim/eruim/hazmana/bat-mitzva/fr/">l’invitation à une bat-mitsva</a> et<a class="gold" href="/kelim/eruim/hazmana/chatuna/fr/">l’invitation de mariage</a>. Les autres outils pour préparer la fête se trouvent sur la page <a class="gold" href="/kelim/eruim/fr/">Outils pour les événements et les fêtes</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment créer une invitation hafrachat challah ?</summary><p>Choisissez le type de soirée et un modèle, indiquez le nom, la date, l’heure et le lieu, puis envoyez-la sur WhatsApp, téléchargez l’image ou imprimez-la.</p></details>
+  <details><summary>Comment fait-on le prélèvement de la challah ?</summary><p>On pétrit la pâte, on récite la bénédiction lorsqu’elle atteint la mesure qui l’impose, on prélève un petit morceau, on dit « Haré zo challah », puis on le brûle à part ou on l’enveloppe soigneusement dans deux emballages avant de le jeter. Il ne se mange pas.</p></details>
+  <details><summary>Qu’apporter à une soirée hafrachat challah ?</summary><p>Les ingrédients de la pâte selon la recette, des saladiers, une balance, des nappes, des torchons, des tabliers, des sachets et une feuille avec la bénédiction.</p></details>
+  <details><summary>Pour qui fait-on une hafrachat challah ?</summary><p>Pour une kalla, une bat-mitsva, lors d’un henné, pour la guérison d’un malade ou comme soirée entre femmes. Certaines ont l’usage de prier à cette occasion pour trouver un conjoint ou pour une guérison.</p></details>
+  <details><summary>À partir de quelle quantité de farine récite-t-on la bénédiction ?</summary><p>Les avis divergent. À partir d’environ 1,2 kg, on prélève sans bénédiction, et avec bénédiction à partir de 1,66 à 2,25 kg selon l’usage. Demandez à un rav.</p></details>
+  <details><summary>L’invitation est-elle gratuite ?</summary><p>Oui. Gratuit, sans limite, sans inscription, sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

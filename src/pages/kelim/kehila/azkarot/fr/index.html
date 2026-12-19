@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kehila_azkarot_fr",
+ "title": "Calendrier des yahrzeits de la communauté, gratuit",
+ "description": "Calendrier des yahrzeits pour le gabbaï : inscrivez les défunts avec la date hébraïque ou civile et voyez quels yahrzeits tombent cette semaine et ce mois-ci.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment connaître la date du yahrzeit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Inscrivez la date hébraïque du décès, et l’outil indique quand elle tombe cette année.\"}}, {\"@type\": \"Question\", \"name\": \"Je n’ai qu’une date civile. Que faire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez-la et indiquez si le décès a eu lieu après le coucher du soleil. L’outil la convertit.\"}}, {\"@type\": \"Question\", \"name\": \"Que fait-on une année embolismique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’outil calcule selon le calendrier, mais pour les questions d’Adar I et d’Adar II, demandez au rav.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer pour la synagogue ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, il y a une feuille à afficher.\"}}, {\"@type\": \"Question\", \"name\": \"Que fait-on le jour du yahrzeit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On dit le Kaddich, on allume une bougie du souvenir, on étudie des michnayot pour l’élévation de l’âme, et beaucoup se rendent sur la tombe. Les détails varient d’une communauté à l’autre ; pour toute question, demandez au rav.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Quand monte-t-on à la Torah en l’honneur du yahrzeit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’usage est de monter le Chabbat qui précède l’anniversaire, et certains montent aussi le jour même lorsqu’on y lit la Torah. Le gabbaï se coordonne avec la famille ; pour les questions de coutume, demandez au rav.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kehila-azkarot-fr.js\" defer></script>",
+ "og_title": "Calendrier des yahrzeits – n’oublier personne",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils pour la communauté et la synagogue",
+   "/kelim/kehila/"
+  ],
+  [
+   "Calendrier des yahrzeits",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Calendrier des yahrzeits de la communauté pour la synagogue</h1>
+  <p class="sub">Tout gabbaï connaît ce moment : quelqu’un s’approche après l’office et dit : « J’avais un yahrzeit (azkara) hier ». Ici, on inscrit les défunts de la communauté une fois pour toutes, on voit à l’avance les yahrzeits de la semaine et la date du Chabbat précédent, et l’on envoie à la famille un message chaleureux.</p>
+</header>
+<div class="tool no-print">
+  <div class="kh-note" id="az-demo" hidden><span>Voici un exemple avec des noms fictifs. Dès que vous ajouterez votre premier nom, l’exemple sera effacé.</span><button class="btn btn-line btn-sm" type="button" id="az-demo-x">Effacer l’exemple</button></div>
+  <details class="k-form" style="margin-bottom:1rem"><summary>Coordonnées de la synagogue (pour le message et la feuille)</summary>
+    <div class="kh-two" style="margin-top:.6rem">
+      <div class="field"><label for="az-shul">Synagogue</label><input id="az-shul" type="text" maxlength="60"></div>
+      <div class="field"><label for="az-sig">Signature</label><input id="az-sig" type="text" maxlength="60" placeholder="Le gabbaï, Yossi"></div>
+    </div>
+  </details>
+  <form class="k-form" id="az-form" novalidate>
+    <div class="field"><label for="az-name">Nom du défunt</label><input id="az-name" type="text" maxlength="80" placeholder="Yaakov ben Sarah"></div>
+    <div class="field"><label>Date hébraïque du décès</label>
+      <div class="kh-two"><select id="az-d" aria-label="Jour du mois"></select><select id="az-m" aria-label="Mois"></select></div>
+      <p class="kh-hint">Vous ne connaissez que la date civile ? <input id="az-greg" type="date" aria-label="Date civile du décès" style="width:auto;display:inline-block"> <label class="check" style="display:inline-flex"><input type="checkbox" id="az-night"> <span>Après le coucher du soleil</span></label> <button class="btn btn-line btn-sm" type="button" id="az-conv">Convertir</button></p></div>
+    <div class="kh-two">
+      <div class="field"><label for="az-fam">Qui dans la famille ? <span class="opt">(facultatif)</span></label><input id="az-fam" type="text" maxlength="60" placeholder="Le fils, Moshé"></div>
+      <div class="field"><label for="az-phone">Téléphone israélien, ou avec +33 <span class="opt">(facultatif)</span></label><input id="az-phone" type="tel" maxlength="20" inputmode="tel"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Ajouter à la liste</button>
+    <p class="res" id="az-msg" aria-live="polite"></p>
+  </form>
+  <section class="kh-sec" id="az-week-s"><h2>La semaine qui vient</h2><div id="az-week"></div></section>
+  <section class="kh-sec"><h2>Le mois qui vient</h2><div id="az-month"></div></section>
+  <section class="kh-sec"><h2>Toute la liste, dans l’ordre de l’année</h2><div id="az-all"></div></section>
+  <div class="field" style="margin-top:1rem"><label>Style de la feuille à afficher</label>
+    <div class="kh-chips" id="az-theme"><button type="button" data-t="lavan">Blanc (économise l’encre)</button><button type="button" data-t="zayit">Vert olive</button><button type="button" data-t="klaf">Parchemin</button></div></div>
+  <div class="kh-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="az-print">Imprimer pour l’affichage</button>
+    <a class="btn btn-line btn-sm" href="#" id="az-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Liste du mois pour le groupe</a>
+  </div>
+</div>
+<div id="az-card" class="kh-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Les dates sont calculées sur le téléphone selon le calendrier hébraïque. Pour les années embolismiques (Adar I et Adar II), les mois sans 30 cette année et toute question de coutume, demandez au rav de la synagogue. Tout est enregistré uniquement sur ce téléphone.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calendrier des yahrzeits de la communauté : qui tombe cette semaine, quand est le Chabbat précédent, et un message à la famille. Pour les gabbaïm, gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un gabbaï</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Le calendrier des yahrzeits pour la synagogue</h2>
+  <p>Inscrivez une fois les défunts de la communauté avec la date hébraïque du décès. Vous ne connaissez que la date civile ? L’outil la convertit, y compris si le décès a eu lieu après le coucher du soleil. Vous voyez les yahrzeits de la semaine et ceux du mois, ainsi que toute la liste dans l’ordre de l’année.</p>
+  <h3>Pour l’affichage et pour la famille</h3>
+  <p>Imprimez une feuille à afficher à la synagogue et envoyez au groupe la liste du mois. Vous pouvez aussi enregistrer le nom d’un proche et son téléphone, pour le lui rappeler.</p>
+  <p>Les dates sont calculées selon le calendrier hébraïque. Pour les années embolismiques, les mois sans 30 cette année et toute question de coutume, demandez au rav. Également pour le gabbaï : <a class="gold" href="/kelim/kehila/aliyot/">le tableau des montées à la Torah et des permanences (en hébreu)</a>. Et pour la famille : <a class="gold" href="/kodesh/azkara/">la page pour l’azkara (en hébreu)</a>.</p>
+  <h3>L’anniversaire du décès selon le calendrier hébraïque</h3>
+  <p>Le yahrzeit est fixé d’après la date hébraïque du décès. Si vous ne connaissez que la date civile, saisissez-la et indiquez si le décès a eu lieu après le coucher du soleil, car la date hébraïque est alors celle du lendemain. L’outil convertit et affiche la date hébraïque.</p>
+  <h3>Ce que vous voyez</h3>
+  <p>La liste est classée selon l’ordre des anniversaires hébraïques, et non selon l’ordre d’ajout : il est donc facile de voir ce qui approche. Vous voyez les yahrzeits de la semaine et du mois, ainsi que toute la liste dans l’ordre des anniversaires. Vous pouvez enregistrer le nom d’un proche et son téléphone, et lui envoyer un message avant le jour, par exemple pour lui demander s’il viendra dire le Kaddich ou s’il souhaite monter à la Torah le Chabbat précédent.</p>
+  <h3>Une feuille pour la synagogue</h3>
+  <p>Imprimez une feuille à afficher à la synagogue avec les yahrzeits du mois, et envoyez la liste au groupe de la communauté. Trois styles, dont un blanc qui économise l’encre. Une telle feuille près de la bibliothèque aide tout le monde : l’officiant sait qu’une personne en deuil souhaite diriger l’office, les fidèles savent qu’il faut compléter le minian, et celui qui étudie après la prière peut dédier son étude à l’élévation de l’âme de celui dont c’est le jour. Il est conseillé de remplacer la feuille au début de chaque mois hébraïque.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. Le site a été construit comme un acte de ‘hessed (bonté), sans publicité et sans collecte de données, et aucune inscription n’est nécessaire. Si l’outil vous a aidé, envoyez-le à un ami. Et s’il vous manque quelque chose, <a class="gold" href="/kelim/bakasha/en/">dites-nous quel outil créer (en anglais)</a>.</p>
+  <h3>Un message à la famille, à temps</h3>
+  <p>Une semaine avant le yahrzeit, on peut envoyer à la famille un court message sur WhatsApp, avec la date et le Chabbat où l’on monte à la Torah. Par exemple : « Chalom Moshé, mardi prochain, le 15 Chevat, c’est le yahrzeit de ton père Yaakov ben Sarah. Nous serons heureux de te donner une montée à la Torah le Chabbat précédent. Dis-nous si tu viens, et nous veillerons au minian. » Un tel message, envoyé à temps, est un grand acte de bonté. Il montre à la famille que la communauté se souvient, et lui laisse le temps de s’organiser.</p>
+  <h3>Les coutumes du jour du yahrzeit</h3>
+  <p>Les coutumes les plus connues : on dit le Kaddich aux offices de la journée, et certains dirigent l’office. On allume une bougie du souvenir qui brûle vingt-quatre heures. On étudie des michnayot pour l’élévation de l’âme du défunt, et certains étudient des chapitres qui commencent par les lettres de son nom. Beaucoup se rendent sur la tombe, et certains organisent un petit repas ou un « tikoun » avec des paroles de Torah. Pour la montée à la Torah, l’usage est de la faire le Chabbat qui précède le yahrzeit, et certains montent aussi le jour même lorsqu’on y lit la Torah. Les détails varient d’une tradition et d’une communauté à l’autre ; pour toute question, demandez donc au rav.</p>
+  <h3>La première année, et les mois sans 30</h3>
+  <p>Il arrive que la date ne soit pas simple à fixer. La première année après le décès, il existe des coutumes particulières, par exemple lorsque l’enterrement a eu lieu quelques jours après le décès. Il y a aussi le cas d’un décès le 30 Hechvan ou le 30 Kislev, alors que cette année le mois ne compte que 29 jours : les coutumes divergent sur le jour à marquer. De même, lors des années embolismiques, avec Adar I et Adar II, les coutumes diffèrent. L’outil affiche la date selon le calendrier ; dans ces cas-là, demandez au rav de la synagogue.</p>
+  <h3>Comment un gabbaï tient une liste en ordre</h3>
+  <p>Inscrivez chaque défunt avec son prénom et celui de sa mère, comme on le mentionne dans la prière : « Yaakov ben Sarah ». Ajoutez un proche que l’on peut appeler. Une fois par an, après les fêtes, parcourez la liste et mettez à jour les numéros qui ont changé. Il est bon de conserver aussi la liste chez un second gabbaï, car elle n’est enregistrée que sur le téléphone où vous l’avez saisie. Ainsi, même quand le gabbaï change, personne n’est oublié.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment connaître la date du yahrzeit ?</summary><p>Inscrivez la date hébraïque du décès, et l’outil indique quand elle tombe cette année.</p></details>
+  <details><summary>Je n’ai qu’une date civile. Que faire ?</summary><p>Saisissez-la et indiquez si le décès a eu lieu après le coucher du soleil. L’outil la convertit.</p></details>
+  <details><summary>Que fait-on une année embolismique ?</summary><p>L’outil calcule selon le calendrier, mais pour les questions d’Adar I et d’Adar II, demandez au rav.</p></details>
+  <details><summary>Peut-on imprimer pour la synagogue ?</summary><p>Oui, il y a une feuille à afficher.</p></details>
+  <details><summary>Que fait-on le jour du yahrzeit ?</summary><p>On dit le Kaddich, on allume une bougie du souvenir, on étudie des michnayot pour l’élévation de l’âme, et beaucoup se rendent sur la tombe. Les détails varient d’une communauté à l’autre ; pour toute question, demandez au rav.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Quand monte-t-on à la Torah en l’honneur du yahrzeit ?</summary><p>L’usage est de monter le Chabbat qui précède l’anniversaire, et certains montent aussi le jour même lorsqu’on y lit la Torah. Le gabbaï se coordonne avec la famille ; pour les questions de coutume, demandez au rav.</p></details>
+</section>
+<!--/seo-txt-->
