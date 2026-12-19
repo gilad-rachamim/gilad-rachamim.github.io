@@ -500,6 +500,7 @@ function dailyNurtureRun_(dryRun) {
     SERIES_START = Date.now();
     startBudget_();
     try { sesSync_(); } catch (eS) { log('sesSync: ' + eS); }
+    try { ensureBounceTrigger_(); } catch (eT) { log('bounceTrigger: ' + eT); }
     try { queueMissed_(); } catch (eQ) { log('queueMissed: ' + eQ); }
   }
   // ערכת הפרשה (ימי חמישי) ראשונה, כדי ששום סדרה לא תגמור לפניה את המכסה
@@ -639,6 +640,7 @@ function setupTriggers() {
   // ריצה שנייה: משלימה מה שלא נכנס ב-270 שניות; התקרה היומית משותפת
   ScriptApp.newTrigger('dailyNurture').timeBased().atHour(20).nearMinute(0).everyDays(1).inTimezone(CFG.TZ).create();
   ScriptApp.newTrigger('dailyWhatsappList').timeBased().atHour(9).everyDays(1).inTimezone(CFG.TZ).create();
+  ensureBounceTrigger_();
 }
 // בדיקה יבשה מהעורך: מה היה נשלח היום (בלי לשלוח) – נרשם ביומן
 function testDryRun() { return JSON.stringify({ mails: dailyNurture(true), whatsapp: dailyWhatsappList(true) }); }
@@ -2656,6 +2658,106 @@ function catchUp_() {
   }
   if (sent.length) log('catchUp: ' + sent.join(', '));
   return sent;
+}
+// ---------- שומר חזרות (19.12.2026): כל 15 דקות קורא את החזרות ב-Gmail ומטפל מיד ----------
+// טעות דומיין ברורה -> תיקון בגיליון ושליחה מחדש · כתובת לא קיימת (או מתוקנת שחזרה שוב) -> 'חסומים' והוסר
+// תיבה מלאה / סירוב אחר -> לא חוסמים, רק מדווחים. בשבת ובחג לא רץ (החיפוש מכסה 4 ימים אחורה). כיבוי: BOUNCE_ON = 0
+var TYPO_DOMAINS = {};
+'ail.com gmial.com gmal.com gmai.com gamil.com gmaill.com gnail.com gmail.co gmail.con gmail.cm gmail.om gmail.comm gmail.co.il'.split(' ').forEach(function (d) { TYPO_DOMAINS[d] = 'gmail.com'; });
+'walla.vo.il walla.co.ill walla.co.li walla.cil walla.col wala.co.il walla.co.i'.split(' ').forEach(function (d) { TYPO_DOMAINS[d] = 'walla.co.il'; });
+function typoFix_(email) { var p = String(email).split('@'); return p.length === 2 && TYPO_DOMAINS.hasOwnProperty(p[1]) ? p[0] + '@' + TYPO_DOMAINS[p[1]] : ''; }
+function bounceKind_(text) {
+  var t = String(text || '');
+  if (/(mailbox|inbox)( is)? full|over ?quota|out of storage|[45]\.2\.2|התיבה מלאה|תיבת הדואר מלאה/i.test(t)) return 'full';
+  if (/\b5\.7\.\d/.test(t)) return 'other';                 // סירוב מדיניות/ספאם: הכתובת חיה
+  if (/domain name not found|domain .{0,80}(couldn['’]t be|not) found|NXDOMAIN|Host or domain name|5\.4\.4|DNS Error|הדומיין (\S+ )?לא נמצא/i.test(t)) return 'domain';
+  if (/5\.1\.[123]\b|NoSuchUser|user unknown|address not found|does not exist|couldn['’]t be found|הכתובת לא נמצאה/i.test(t)) return 'dead';
+  return 'other';
+}
+function bounceWatch(dryRun) {
+  dryRun = dryRun === true;                                 // מטריגר מגיע אובייקט אירוע
+  var p = PropertiesService.getScriptProperties(), now = new Date();
+  if (typeof Gmail === 'undefined' || p.getProperty('BOUNCE_ON') === '0' || (!dryRun && isShabbatOrHoliday(now))) return [];
+  var lock = LockService.getDocumentLock();
+  if (!lock.tryLock(1000)) return [];
+  try {
+    var done = JSON.parse(p.getProperty('bounce-done') || '[]'), seen = {}, out = [];
+    done.forEach(function (id) { seen[id] = 1; });
+    var list = Gmail.Users.Messages.list('me', { q: 'from:mailer-daemon newer_than:4d', maxResults: 200 });
+    var msgs = ((list && list.messages) || []).filter(function (m) { return !seen[m.id]; });
+    if (!msgs.length) return [];
+    var ss = SpreadsheetApp.getActive(), sh = sheet(ss, CFG.SHEET_LEADS, COLS), bl = sheet(ss, 'חסומים', ['כתובת או טלפון', 'סיבה', 'תאריך']);
+    var blocked = {}, started = Date.now(), day = Utilities.formatDate(now, CFG.TZ, 'd.M');
+    bl.getDataRange().getValues().forEach(function (r) { blocked[String(r[0]).trim().toLowerCase()] = 1; });
+    for (var k = msgs.length - 1; k >= 0; k--) {            // מהישנה לחדשה
+      if (Date.now() - started > 240000) break;             // השאר בריצה הבאה
+      try {
+        var msg = Gmail.Users.Messages.get('me', msgs[k].id, { format: 'full' });
+        var text = String(msg.snippet || '') + '\n' + warmText_(msg.payload), subject = warmHeader_(msg, 'Subject');
+        if (!/delay|עיכוב/i.test(subject)) {
+          String(warmHeader_(msg, 'X-Failed-Recipients')).toLowerCase().split(',').forEach(function (a) {
+            var line = bounceOne_(a.trim(), bounceKind_(text), sh, bl, blocked, day, dryRun);
+            if (line) out.push(line);
+          });
+        }
+        if (!dryRun) { done.push(msgs[k].id); p.setProperty('bounce-done', JSON.stringify(done.slice(-300))); }   // מגבלת 9KB לערך
+      } catch (e) { log('bounceWatch: ' + e); }
+    }
+    if (dryRun) return out;
+    if (out.length) {
+      try { CacheService.getScriptCache().remove('blocked'); } catch (e) {}
+      log('bounceWatch: ' + out.join(' | '));
+      ownerMail_({ subject: 'מיילים שחזרו: ' + out.length + ' טופלו', body: out.join('\n') });
+    }
+    return out;
+  } finally { lock.releaseLock(); }
+}
+// כתובת אחת שחזרה. מחזיר שורה לדוח, או '' כשאין מה לעשות
+function bounceOne_(addr, kind, sh, bl, blocked, day, dryRun) {
+  if (!addr || addr.indexOf('@') < 0) return '';
+  var data = sh.getDataRange().getValues(), rows = [], again = false, fix = typoFix_(addr), fixedThere = false;
+  for (var i = 1; i < data.length; i++) {
+    var em = String(data[i][C['מייל']]).trim().toLowerCase();
+    if (fix && em === fix) fixedThere = true;
+    if (em !== addr) continue;
+    rows.push(i);
+    if (String(data[i][C['הערות']] || '').indexOf('תוקן מייל') > -1) again = true;
+  }
+  if (!rows.length) return blocked[addr] || fixedThere ? '' : addr + ' – לא בגיליון הלידים, לבדוק ידנית';
+  if (kind === 'full') return addr + ' – תיבה מלאה, לא נחסם';
+  if (fix && !again) {
+    var sentSrc = {}, result = [];
+    rows.forEach(function (i) {
+      var r = data[i], src = String(r[C['מקור']]), note = addNote_(r[C['הערות']], 'תוקן מייל ' + day);
+      if (dryRun) return;
+      sh.getRange(i + 1, C['מייל'] + 1).setValue(fix);
+      sh.getRange(i + 1, C['הערות'] + 1).setValue(note);
+      SpreadsheetApp.flush();                              // הכתובת מתוקנת לפני השליחה: ריצה חוזרת לא תשלח פעמיים
+      if (blocked[addr] || blocked[fix] || r[C['הסכמה לדיוור']] === 'הוסר' || !needsMail_(src) || sentSrc[src]) return;
+      sentSrc[src] = 1;
+      var res = sendNow_(r[C['שם']], fix, r[C['טוקן']], r[C['הסכמה לדיוור']], src);
+      if (res) sh.getRange(i + 1, C['הערות'] + 1).setValue(addNote_(note, res));
+      else sh.getRange(i + 1, C['נשלח לאחרונה'] + 1).setValue(new Date());
+      result.push(res || 'נשלח שוב');
+    });
+    return addr + ' -> ' + fix + ' – תוקן' + (result.length ? ' (' + result.join(', ') + ')' : '');
+  }
+  if (kind === 'other' && !again) return addr + ' – חזר מסיבה אחרת, לא נחסם';
+  if (!dryRun) {
+    if (!blocked[addr]) { bl.appendRow([addr, 'כתובת שחזרה (לא קיימת)', new Date()]); blocked[addr] = 1; }
+    rows.forEach(function (i) {
+      if (data[i][C['הסכמה לדיוור']] === 'הוסר') return;
+      sh.getRange(i + 1, C['הסכמה לדיוור'] + 1).setValue('הוסר');
+      sh.getRange(i + 1, C['מייל הבא'] + 1).setValue('');
+      sh.getRange(i + 1, C['הערות'] + 1).setValue(addNote_(data[i][C['הערות']], 'כתובת לא קיימת ' + day));
+    });
+  }
+  return addr + ' – כתובת לא קיימת, נחסמה';
+}
+function bounceDry() { var r = bounceWatch(true); log('bounceDry: ' + (r.join(' | ') || 'אין')); return r; }
+function ensureBounceTrigger_() {
+  if (ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'bounceWatch'; })) return;
+  ScriptApp.newTrigger('bounceWatch').timeBased().everyMinutes(15).create();
 }
 // סיכום יומי לגילעד: כל הלידים לפי מקור (כולל אלה בלי טלפון, שאין עליהם מייל מיידי)
 function ownerDigest_() {
