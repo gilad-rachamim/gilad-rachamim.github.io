@@ -1,0 +1,107 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "halvaa",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "halvaa_en",
+ "title": "Loan calculator Israel: monthly payment and interest | Money tools",
+ "description": "Loan calculator Israel, free: enter amount, interest rate and years to see the monthly payment, total interest and what-if scenarios. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the difference between Spitzer and equal principal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"With Spitzer you pay the same amount every month, and this is the common method. With equal principal the payment starts high and goes down over time.\"}}, {\"@type\": \"Question\", \"name\": \"Does the calculator work for a real mortgage?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It gives you a ballpark figure. The calculation uses a fixed rate, with no index linkage and no fees, while a real mortgage has several tracks.\"}}, {\"@type\": \"Question\", \"name\": \"Can I see what happens if interest rates go up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In the \\\"What if\\\" section, change the rate, the years or the extra monthly amount and see what changes.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator financial advice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is only a calculator. Before a loan or mortgage, get an offer from the bank and speak with a qualified advisor.\"}}, {\"@type\": \"Question\", \"name\": \"How much do I save by shortening the loan term?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on the amount and the rate. Change the number of years in the tool and you immediately see the monthly payment and the total interest.\"}}, {\"@type\": \"Question\", \"name\": \"How is a monthly mortgage payment calculated?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From the loan amount, the annual interest rate and the number of years. The calculator does the math and shows the monthly payment and total interest.\"}}, {\"@type\": \"Question\", \"name\": \"What affects total interest more: the rate or the number of years?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Both matter a lot. The longer the term, the more years you pay interest, and even a rate one percent higher adds up to a large sum. You can change each one in the calculator and see the difference.\"}}, {\"@type\": \"Question\", \"name\": \"Is the mortgage calculator free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It is free, with no sign-up and no ads, and it asks for no personal details.\"}}]}</script>",
+ "og_title": "Loan calculator Israel – monthly payment and what-ifs",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Loan calculator Israel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Loan calculator Israel: mortgage and loans</h1>
+  <p class="sub">What you pay each month, how much interest you pay in total, and what happens if something changes.</p>
+</header>
+
+<div class="tool" id="halvaa">
+  <section class="box">
+    <div class="field"><label for="h-amt">Loan amount (₪)</label><input id="h-amt" class="num-in" type="text" inputmode="decimal" placeholder="500,000"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="h-rate">Annual interest rate (%)</label><input id="h-rate" class="num-in" type="text" inputmode="decimal" placeholder="4.5"></div>
+      <div class="field"><label for="h-years">Number of years</label><input id="h-years" class="num-in" type="text" inputmode="decimal" placeholder="25"></div>
+    </div>
+    <div class="field" style="margin-top:.8rem"><span class="label">Repayment method</span>
+      <div class="seg" id="h-method" role="group" aria-label="Repayment method">
+        <button type="button" data-m="spitzer" aria-pressed="true">Spitzer (fixed payment)</button>
+        <button type="button" data-m="keren" aria-pressed="false">Equal principal</button>
+      </div>
+      <p class="note" id="h-method-note" style="margin-top:.3rem">Spitzer: the same amount every month. This is the common method.</p>
+    </div>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="h-pay-lbl">Monthly payment</div>
+    <div class="big" id="h-pay">₪0</div>
+    <div class="sub2" id="h-pay-sub"></div>
+    <div class="bar2" id="h-bar" aria-hidden="true"></div>
+    <div class="stats">
+      <div><b id="h-int">₪0</b><span>Total interest</span></div>
+      <div><b id="h-total">₪0</b><span>Total you repay</span></div>
+      <div><b id="h-ratio">0</b><span>For every ₪1 you borrow</span></div>
+    </div>
+  </section>
+
+  <section class="box whatif" aria-labelledby="wi-h">
+    <h2 id="wi-h">What if?</h2>
+    <p class="note">Move the sliders and see what changes compared with what you entered above.</p>
+    <div class="slide"><label for="h-wrate">Interest <b id="h-wrate-v"></b></label><input id="h-wrate" type="range" min="-3" max="3" step="0.25" value="1"></div>
+    <div class="slide"><label for="h-wyears">Years <b id="h-wyears-v"></b></label><input id="h-wyears" type="range" min="-15" max="10" step="1" value="-5"></div>
+    <div class="slide"><label for="h-wextra">Extra each month <b id="h-wextra-v"></b></label><input id="h-wextra" type="range" min="0" max="3000" step="100" value="500"></div>
+    <table>
+      <thead><tr><th></th><th>Monthly payment</th><th>Total interest</th><th>Paid off after</th></tr></thead>
+      <tbody id="h-table"></tbody>
+    </table>
+  </section>
+
+  <details class="years box"><summary>Year-by-year breakdown</summary>
+    <div class="whatif"><table><thead><tr><th>Year</th><th>Paid</th><th>Of which interest</th><th>Balance left</th></tr></thead><tbody id="h-years-t"></tbody></table></div>
+  </details>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>The calculation assumes a fixed interest rate, with no index linkage and no fees. A real Israeli mortgage has several tracks, and each one behaves differently. The numbers here give you a ballpark figure.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="halvaa">Clear</button></div>
+</div>
+
+<p class="not-advice"><b>This is a calculator, not advice.</b> Before taking a loan or a mortgage, it is worth getting a written offer from the bank and speaking with a qualified advisor.</p>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to calculate the monthly payment on a loan or mortgage</h2>
+  <p>Before you take a loan, it helps to understand what it will really cost. This calculator suits couples thinking about a mortgage, anyone considering a loan for a car or renovation, and people who already have a loan and want to know how much interest they are paying. It does not replace an offer from the bank, but it gives you a ballpark figure.</p>
+  <h3>How to use it</h3>
+  <p>Enter three numbers: the loan amount, the annual interest rate and the number of years. You immediately see the monthly payment, the total interest and how much you repay in total for every shekel you borrow. Below there is a year-by-year breakdown: how much you have paid, how much of that was interest and how much you still owe.</p>
+  <h3>Spitzer or equal principal</h3>
+  <p>With the Spitzer method you pay the same amount every month, and this is the common choice. With equal principal the payment starts high and goes down over time. Pick a method in the calculator and see the difference.</p>
+  <h3>What if?</h3>
+  <p>In the "What if" section, change the interest rate or the number of years, or add a fixed extra amount every month, and see what changes: the monthly payment, the total interest and when the loan ends. This way you can see, for example, how much you save by shortening the loan by a few years.</p>
+  <h3>Good to know</h3>
+  <p>The calculation uses a fixed interest rate, with no index linkage and no fees. A real mortgage has several tracks, and each one behaves differently. This is a calculator, not advice: before taking a loan or a mortgage, get a written offer from the bank and speak with a qualified advisor. The calculator is free, with no sign-up and no ads.</p>
+  <h3>Spitzer or equal principal?</h3>
+  <p>With<b>Spitzer</b> , the monthly payment stays the same for the whole term, and at the start most of it goes to interest. With<b>Equal principal</b> you repay the same share of the principal every month, so the payment starts high and goes down over time, and you pay less interest in total. Spitzer is convenient for a fixed budget, and equal principal is cheaper for anyone who can afford higher payments at the start. The tool shows both side by side. It is a calculator, not advice: check the exact terms with the bank.</p>
+  <h3>What the result shows</h3>
+  <p>The monthly payment, the total of all payments over the term, and how much of that is interest. The longer the term, the lower the monthly payment but the higher the total interest, and the calculator shows that price in numbers. That way you can compare a short term with a high payment against a long term with a low one, and choose what fits your income.</p>
+  <h3>Before you take a mortgage</h3>
+  <p>A real Israeli mortgage is usually built from several tracks, each with its own interest rate, and some are linked to the price index or have a variable rate. This calculator is good for getting a ballpark figure: roughly what the payment will be, and what each percent of interest or each extra five years will cost you. You can calculate each track separately and add up the payments. The actual offer comes from the bank, and it is worth comparing several banks and speaking with a mortgage advisor. The calculator is an aid and not financial advice.</p>
+  <h3>Tip: check what happens if interest rates rise</h3>
+  <p>Before you commit to a payment, raise the interest rate in the calculator by a point or two and see whether the new payment is still comfortable. If your payment is already tight today, you may struggle if rates go up. In the same way, you can shorten the number of years and see how much interest you save.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the difference between Spitzer and equal principal?</summary><p>With Spitzer you pay the same amount every month, and this is the common method. With equal principal the payment starts high and goes down over time.</p></details>
+  <details><summary>Does the calculator work for a real mortgage?</summary><p>It gives you a ballpark figure. The calculation uses a fixed rate, with no index linkage and no fees, while a real mortgage has several tracks.</p></details>
+  <details><summary>Can I see what happens if interest rates go up?</summary><p>Yes. In the "What if" section, change the rate, the years or the extra monthly amount and see what changes.</p></details>
+  <details><summary>Is the calculator financial advice?</summary><p>No. It is only a calculator. Before a loan or mortgage, get an offer from the bank and speak with a qualified advisor.</p></details>
+  <details><summary>How much do I save by shortening the loan term?</summary><p>It depends on the amount and the rate. Change the number of years in the tool and you immediately see the monthly payment and the total interest.</p></details>
+  <details><summary>How is a monthly mortgage payment calculated?</summary><p>From the loan amount, the annual interest rate and the number of years. The calculator does the math and shows the monthly payment and total interest.</p></details>
+  <details><summary>What affects total interest more: the rate or the number of years?</summary><p>Both matter a lot. The longer the term, the more years you pay interest, and even a rate one percent higher adds up to a large sum. You can change each one in the calculator and see the difference.</p></details>
+  <details><summary>Is the mortgage calculator free?</summary><p>Yes. It is free, with no sign-up and no ads, and it asks for no personal details.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Loan and mortgage calculator: monthly payment, total interest and what happens if things change. A free tool}}

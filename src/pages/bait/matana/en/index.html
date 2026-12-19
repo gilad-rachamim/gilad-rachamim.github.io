@@ -1,0 +1,88 @@
+<!--meta {
+ "site": "bait",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "bait_matana_en",
+ "title": "Group gift collection tracker: who chipped in and how much | Gilad Rachamim's tools",
+ "description": "Group gift collection for a teacher or friend: open it, share the link with the group, and everyone adds their name and amount. See what is still missing.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I organize a gift for a preschool teacher?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open a collection with the amount and payment method, send the link to the parents’ group, and each parent adds their own name. Everyone sees the total.\"}}, {\"@type\": \"Question\", \"name\": \"Can I hide how much each person gave?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Tick \\\"Show names only\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool transfer money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It only keeps track. You pay the way the organizer wrote.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It all lives in the link, with no app.\"}}, {\"@type\": \"Question\", \"name\": \"How much does each parent give for a teacher’s gift?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There is no fixed rule. Many groups choose ₪20–30 per parent so everyone can take part. In the tool you can leave the amount open and hide what each one gave.\"}}, {\"@type\": \"Question\", \"name\": \"How do I remind people who have not paid, without embarrassing them?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Send the group the update from the tool, showing what is in and what is missing. It is a general reminder to everyone, with no one named.\"}}, {\"@type\": \"Question\", \"name\": \"Can we collect with Bit or PayBox?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In the \\\"How do people pay\\\" field, write the phone number for Bit or the link to the PayBox group. The tool itself moves no money; it only tracks who joined.\"}}]}</script>",
+ "og_title": "Group gift collection – how much do we have so far?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Group gift",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Group gift collection</h1>
+  <p class="sub">Open a collection, share it with the group, and everyone writes down what they are giving. Everyone sees how much is in and how much is missing.</p>
+</header>
+<div class="tool bt" id="mt-root">
+  <div id="mt-edit" hidden>
+    <h2>The collection</h2>
+    <div class="ms-form">
+      <label>Who is the gift for? <input id="mt-t" type="text" maxlength="60" placeholder="A gift for our teacher Michal, end of year"></label>
+      <label>How much do you want to collect? <span>(₪, optional)</span> <input id="mt-g" type="number" inputmode="numeric" min="0" placeholder="600"></label>
+      <label>How do people pay? <span>(optional)</span> <input id="mt-p" type="text" maxlength="80" placeholder="Bit or PayBox to Danny, or cash at the preschool"></label>
+      <label>By when? <span>(optional)</span> <input id="mt-d" type="text" maxlength="60" placeholder="By Thursday"></label>
+      <label style="display:flex;gap:.6rem;align-items:center;font-weight:400"><input id="mt-h" type="checkbox" style="width:1.3rem;height:1.3rem;accent-color:var(--gold)"> Show names only, without each person’s amount</label>
+    </div>
+    <div class="tools"><button class="btn btn-gold" type="button" id="mt-go">Open the collection →</button></div>
+  </div>
+
+  <div id="mt-view" hidden>
+    <div class="mv-head"><h2 id="mt-title"></h2><p id="mt-when"></p></div>
+    <div class="mt-meter"><div class="track"><div class="fill" id="mt-bar"></div></div><p id="mt-sum" aria-live="polite"></p></div>
+    <div class="mv-banner" id="mt-pay" hidden><b>How to pay:</b> <span id="mt-pay-t"></span></div>
+    <form class="box" id="mt-join">
+      <b style="color:var(--cream)">I’m in too</b>
+      <div class="row" style="margin-top:.5rem"><input id="mt-me" type="text" maxlength="25" placeholder="My name" autocomplete="given-name" aria-label="My name"><input id="mt-amt" type="number" inputmode="decimal" min="1" placeholder="₪" aria-label="Amount" style="flex:0 0 5.5rem"></div>
+      <div class="mt-amts"><button type="button" class="chip" data-amt="20">20 ₪</button><button type="button" class="chip" data-amt="30">30 ₪</button><button type="button" class="chip" data-amt="50">50 ₪</button><button type="button" class="chip" data-amt="100">100 ₪</button></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.6rem"><button class="btn btn-gold btn-sm" type="submit">Add me</button></div>
+    </form>
+    <h2>Who is already in</h2>
+    <ul class="mv-list" id="mt-list"></ul>
+    <div class="mv-banner" id="mt-nudge" hidden>So that everyone sees the update, send the message to the group.</div>
+    <div class="tools">
+      <a class="btn btn-gold" href="#" id="mt-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send an update to the group</a>
+      <button class="btn btn-line btn-sm" type="button" id="mt-copy">Copy link</button>
+      <button class="btn btn-line btn-sm" type="button" id="mt-editbtn">Edit</button>
+      <button class="btn btn-line btn-sm" type="button" id="mt-new">New collection</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <b style="color:var(--cream)">Good to know</b>
+    <p class="muted" style="margin-top:.3rem">The tool does not move money; it only helps you keep track of who joined. Payment is made the way the organizer wrote. The whole list sits inside the link, so always open the link from the <b>latest</b> message in the group.</p>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Group gift without the mess: everyone adds what they are giving, and all see the total. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Collecting money for a group gift, without the mess</h2>
+  <p>A gift for the preschool teacher, an end-of-year thank-you for a teacher, a friend who is getting married or a grandmother. Instead of scrolling the chat to see who already paid, open a collection, share it, and everyone adds their name and amount.</p>
+  <h3>Everyone sees how much is in</h3>
+  <p>Write who the gift is for, how much you hope to collect, how to pay and by when. Everyone sees the total so far and what is still missing. You can also show names only, without individual amounts.</p>
+  <h3>The tool does not move money</h3>
+  <p>It only helps you track who joined. Payment is made the way the organizer wrote, for example Bit or PayBox. The whole list sits inside the link, so always open the link from the latest message.</p>
+  <p>More for your group: <a class="gold" href="/bait/mevi/">Who brings what (Hebrew)</a>.</p>
+  <h3>Group gift ideas</h3>
+  <p>An end-of-year present for a teacher, a gift for a colleague who is getting married or had a baby, a farewell for someone leaving work, a big birthday for grandpa, or help with treatment for a friend in need. In every case the hard part is not the gift but the tracking: who already paid, how much is in, and who has not answered. Here it is all in one list that everyone can see.</p>
+  <h3>How much does each person give?</h3>
+  <p>Most groups pick a small fixed sum, such as ₪20 or ₪30 per parent, so everyone can join without feeling awkward. You can also leave the amount open and tick "Show names only" so no one feels checked up on. When you set a goal ("we want to collect ₪600"), everyone sees what is missing, and that usually gets the rest to join.</p>
+  <h3>A gentle reminder</h3>
+  <p>Rather than messaging people one by one, send the group the update from the tool: "₪420 of ₪600 collected, three days left for the gift". It is a reminder that embarrasses no one. If you want to polish the wording, with bold text and lists, you can use the <a class="gold" href="/kelim/tochen/wa/en/">WhatsApp message editor</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I organize a gift for a preschool teacher?</summary><p>Open a collection with the amount and payment method, send the link to the parents’ group, and each parent adds their own name. Everyone sees the total.</p></details>
+  <details><summary>Can I hide how much each person gave?</summary><p>Yes. Tick "Show names only".</p></details>
+  <details><summary>Does the tool transfer money?</summary><p>No. It only keeps track. You pay the way the organizer wrote.</p></details>
+  <details><summary>Do I need to sign up?</summary><p>No. It all lives in the link, with no app.</p></details>
+  <details><summary>How much does each parent give for a teacher’s gift?</summary><p>There is no fixed rule. Many groups choose ₪20–30 per parent so everyone can take part. In the tool you can leave the amount open and hide what each one gave.</p></details>
+  <details><summary>How do I remind people who have not paid, without embarrassing them?</summary><p>Send the group the update from the tool, showing what is in and what is missing. It is a general reminder to everyone, with no one named.</p></details>
+  <details><summary>Can we collect with Bit or PayBox?</summary><p>Yes. In the "How do people pay" field, write the phone number for Bit or the link to the PayBox group. The tool itself moves no money; it only tracks who joined.</p></details>
+</section>
+<!--/seo-txt-->

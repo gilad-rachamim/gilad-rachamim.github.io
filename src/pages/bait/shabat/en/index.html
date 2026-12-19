@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "bait",
+ "nav": "shabat",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "bait_shabat_en",
+ "title": "Shabbat Preparation Checklist and Guest Planner | Gilad Rachamim's tools",
+ "description": "Shabbat preparation checklist on your phone: guests, dishes for each meal, how much to buy and what to cook on Thursday and Friday. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How much food should I make per guest?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The tool calculates from the number of adults and children and the dishes you chose. A child counts as 0.6 of an adult. These are starting estimates.\"}}, {\"@type\": \"Question\", \"name\": \"What can I prepare ahead on Thursday?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The page has a timetable that splits the preparation between Thursday and Friday, according to the dishes you chose.\"}}, {\"@type\": \"Question\", \"name\": \"Can I move it to a shopping list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, in one click.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. No sign-up, and it is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"How many challahs do I need for Shabbat with 15 people?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"About three or four challahs for each meal. The tool calculates from the number of adults and children you enter.\"}}, {\"@type\": \"Question\", \"name\": \"Can I move the menu to a shopping list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In one click all the ingredients move to the shopping list, or to the \\\"Who brings what\\\" list if the guests are bringing dishes.\"}}]}</script>",
+ "og_title": "Shabbat preparation checklist and guest planner: how much to buy and when to cook",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Shabbat and guest planner",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Shabbat preparation checklist: menu and guests</h1>
+  <p class="sub">How many are coming, what you're serving, how much to buy and what to prepare when. The quantities are a good estimate to start with, and you know your guests best.</p>
+</header>
+<div class="tool bt" id="sh-root">
+  <div class="no-print">
+    <h2>How many will be at the table?</h2>
+    <div class="sh-num">
+      <label>Adults <input id="sh-a" type="number" inputmode="numeric" min="0" max="200"></label>
+      <label>Children <input id="sh-k" type="number" inputmode="numeric" min="0" max="200"></label>
+    </div>
+    <h2>Meals and dishes <small>Tap to choose</small></h2>
+    <div class="sh-meals" id="sh-meals"></div>
+  </div>
+
+  <div class="paper print-me" id="sh-plan">
+    <h3>🕯️ Plan Shabbat</h3>
+    <p class="sub2" id="sh-sum"></p>
+    <h4>What to buy</h4>
+    <ul class="sh-out" id="sh-shop"></ul>
+    <h4>What to prepare and when</h4>
+    <div class="sh-time" id="sh-time"></div>
+    <p class="ft">hakelim.com/bait · Shabbat Shalom</p>
+  </div>
+
+  <div class="mv-banner no-print" id="sh-done" hidden><span id="sh-done-txt"></span> <a class="gold" href="/bait/kniyot/en/">To the shopping list →</a></div>
+  <div class="tools no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="sh-to-kn">🛒 Move to the shopping list</button>
+    <a class="btn btn-line btn-sm" href="/bait/mevi/" id="sh-mevi">🎉 Guests bringing food? To "Who brings what" (Hebrew)</a>
+    <a class="btn btn-line btn-sm" href="#" id="sh-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the plan</a>
+    <button class="btn btn-line btn-sm" type="button" id="sh-print">🖨️ Print</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-reset">Start over</button>
+  </div>
+  <p class="disclaimer no-print">A child counts as 0.6 of an adult. The plan is saved only on this phone.</p>
+  <p class="k-next no-print">💾 Everything is saved only on this phone. Switching phones, or want it on your computer too? <a class="gold" href="/bait/#gibui">Back up all the home tools in one click →</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Shabbat and guest planner: how much to buy and what to prepare when. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How much food to make for Shabbat with guests</h2>
+  <p>Guests coming for Shabbat and not sure how many challahs, how much chicken and how many salads you need? Enter how many adults and children will be there, choose dishes for each meal, and get how much to buy of everything.</p>
+  <h3>A preparation timetable</h3>
+  <p>What to cook on Thursday and what on Friday, so there is no rush before Shabbat comes in. The quantities are a good estimate to start with, and a child counts as about 0.6 of an adult. You know your guests best.</p>
+  <h3>Into the shopping list in one click</h3>
+  <p>Everything you need moves in one click to the <a class="gold" href="/bait/kniyot/en/">shopping list</a>. Are the guests bringing food? Move it to <a class="gold" href="/bait/mevi/">Who brings what (Hebrew)</a>. You can also send the plan or print it. Everything is saved only on your phone.</p>
+  <h2>Shabbat menu: choose dishes for every meal</h2>
+  <p>Build the menu meal by meal. Tap the dishes you want to serve, and the tool works out how much to buy of each thing based on the number of adults and children. You see the whole of Shabbat at a glance, instead of discovering on Friday afternoon that something is missing. You can pick different dishes for each meal and change them until the menu suits you.</p>
+  <h3>How much food to make without wasting it</h3>
+  <p>The most common hosting mistake is making far too much. The quantities here are an estimate to start with. Do you have guests with big appetites, or small children who hardly eat? Change the numbers and the list updates.</p>
+  <h3>Plan together with your guests</h3>
+  <p>When guests ask what to bring, move the menu to "Who brings what", and each person picks a dish. That way you don't end up with three desserts and no salad.</p>
+  <h3>Why it is free</h3>
+  <p>Hosting on Shabbat is a joy, and also a lot of work. The tool was built to take the pressure off: no sign-up, no ads, and the plan is saved only on your phone. You can send it to your partner, or print it and hang it on the fridge. The tool is one of the home tools of Gilad Rachamim's tools project.</p>
+  <h3>How much food to make for Shabbat with guests</h3>
+  <p>A common rule of thumb: one challah for every four or five diners at each meal, about 200–250 grams of main course (meat or chicken) per adult and half that per child, three or four salads on the table, and a 1.5-liter bottle of drink for every four people. The tool calculates the quantities from the number of adults and children, and splits up the work: what to make on Thursday (soups, cakes, dishes that keep) and what on Friday (fresh salads, rice, reheating).</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How much food should I make per guest?</summary><p>The tool calculates from the number of adults and children and the dishes you chose. A child counts as 0.6 of an adult. These are starting estimates.</p></details>
+  <details><summary>What can I prepare ahead on Thursday?</summary><p>The page has a timetable that splits the preparation between Thursday and Friday, according to the dishes you chose.</p></details>
+  <details><summary>Can I move it to a shopping list?</summary><p>Yes, in one click.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. No sign-up, and it is saved only on your phone.</p></details>
+  <details><summary>How many challahs do I need for Shabbat with 15 people?</summary><p>About three or four challahs for each meal. The tool calculates from the number of adults and children you enter.</p></details>
+  <details><summary>Can I move the menu to a shopping list?</summary><p>Yes. In one click all the ingredients move to the shopping list, or to the "Who brings what" list if the guests are bringing dishes.</p></details>
+</section>
+<!--/seo-txt-->

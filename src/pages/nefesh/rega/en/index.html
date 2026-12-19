@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "rega",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "rega_en",
+ "title": "Calming breathing exercise for a hard moment | Gilad Rachamim's tools",
+ "description": "Calming breathing exercise for panic attacks: animated 4-7-8 breathing, your own words, three people to call and support lines. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What should I do during a panic attack?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open this screen and press “Start breathing together”. Follow the circle, read the sentences you wrote to yourself, and if you need to, call one of your people or a support line. You don’t have to do everything. One step is enough.\"}}, {\"@type\": \"Question\", \"name\": \"How does 4-7-8 breathing work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Breathe in through your nose for 4 seconds, hold for 7, and breathe out slowly through your mouth for 8. The circle on the screen grows and shrinks at this pace, so there is no need to count. If 7 seconds is too long right now, breathe as slowly as you can. There is no wrong way.\"}}, {\"@type\": \"Question\", \"name\": \"What should I write in the sentences to myself?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Short sentences, in your own words, that helped you before or that you would like to hear. For example: “This is a moment. It will pass.”, “I’ve been through moments like this, and I got through them.” or “Step outside for a moment. Fresh air.” Write them on a good day, and they will wait here.\"}}, {\"@type\": \"Question\", \"name\": \"Can anyone see what I wrote?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The sentences and the people are saved only on your phone. You can save a copy to a file, and you can delete everything from the phone with one tap.\"}}, {\"@type\": \"Question\", \"name\": \"Does the screen work without internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Once you have opened it one time, it opens even with no reception. Add it to your phone’s home screen so it is close by when you need it.\"}}, {\"@type\": \"Question\", \"name\": \"Who can I contact when I have no one to call?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The page has support lines: ERAN by phone at 1201, 24 hours a day, and also on WhatsApp if talking is hard; Sahar for a written conversation, without giving your name; Nefesh Achat for IDF disabled veterans and combat soldiers; and NATAL for people affected by trauma from war and terror, and their families.\"}}, {\"@type\": \"Question\", \"name\": \"When do I need urgent help?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"If there is danger right now, to you or to someone else, call Magen David Adom, 101. If you are having thoughts of hurting yourself, don’t stay alone with them: call now, and ask someone to be with you.\"}}, {\"@type\": \"Question\", \"name\": \"Does this screen replace therapy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is meant to help in the moment itself. If moments like this keep coming back, talk about them with your family doctor or a mental health professional.\"}}, {\"@type\": \"Question\", \"name\": \"Does it cost money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The tool is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/rega-core-en.js\" defer></script>",
+ "og_title": "A hard moment – calming breathing exercise on one screen",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "A hard moment",
+   null
+  ]
+ ]
+} -->
+<div class="rega" id="rega">
+  <h1>Calming breathing exercise: I’m here with you</h1>
+  <p class="hello">You don’t need to explain anything.<br>Let’s take a moment, together.</p>
+
+  <div class="breath" id="breath" aria-hidden="true"><span class="ring"></span><span class="ball"></span><span class="say"></span></div>
+  <p class="breath-cap" id="breath-cap" aria-live="polite">Breathe in for 4 seconds, hold for 7, breathe out slowly for 8.</p>
+  <button class="big-btn calm" type="button" id="breath-go">Start breathing together</button>
+
+  <section class="rega-sec" aria-labelledby="w-h">
+    <h2 id="w-h">What you wrote to yourself</h2>
+    <div class="mywords" id="mywords"><blockquote>This is a moment. It will pass.</blockquote></div>
+  </section>
+
+  <section class="rega-sec" id="rega-letter" hidden aria-labelledby="l-h">
+    <h2 id="l-h">A letter from you, written on a good day</h2>
+    <div class="letter"></div>
+  </section>
+
+  <section class="rega-sec" aria-labelledby="p-h">
+    <h2 id="p-h">You can call</h2>
+    <div class="people" id="mypeople"></div>
+  </section>
+
+  <section class="rega-sec" aria-labelledby="h-h">
+    <h2 id="h-h">Support lines, at any hour</h2>
+    <div class="lines">
+      <a href="tel:*8944" data-line="8944"><b>*8944</b><span>Nefesh Achat</span><small>The support line for IDF disabled veterans, combat soldiers and people with combat PTSD. 24 hours.</small></a>
+      <a href="tel:1201" data-line="1201"><b>1201</b><span>ERAN</span><small>Emotional first aid. 24 hours.</small></a>
+      <a href="https://wa.me/972528451201" data-line="eran-wa"><b>💬</b><span>ERAN on WhatsApp</span><small>052-845-1201, if talking is hard right now.</small></a>
+      <a href="tel:*3362" data-line="3362"><b>*3362</b><span>NATAL</span><small>Emotional support for people affected by trauma from war and terror, and for their families.</small></a>
+      <a href="https://sahar.org.il" target="_blank" rel="noopener" data-line="sahar"><b>⌨️</b><span>Sahar</span><small>A written conversation, in a chat on their website, without giving your name.</small></a>
+      <a class="urgent" href="tel:101" data-line="101"><b>101</b><span>Magen David Adom (MDA)</span><small>If there is danger right now, to you or to someone else.</small></a>
+    </div>
+    <p class="note" style="text-align:center;margin-top:.8rem">If you are having thoughts of hurting yourself, don’t stay alone with them. Call now, and ask someone to be with you.</p>
+  </section>
+
+  <details class="edit-box" id="rega-edit-wrap">
+    <summary>Set up this screen ahead of time (on a good day)</summary>
+    <form id="rega-edit" class="lead-form">
+      <p class="note">Write when you have the strength, and it will wait here for the moment you need it. Everything is saved only on your phone.</p>
+      <div class="field"><span class="label">Sentences that help me <span class="opt">(in your own words)</span></span>
+        <div class="rows">
+          <input type="text" data-word maxlength="160" placeholder="For example: The body remembers. It’s OK to let it be.">
+          <input type="text" data-word maxlength="160" placeholder="For example: I’ve been through moments like this, and I got through them.">
+          <input type="text" data-word maxlength="160" placeholder="For example: Step outside for a moment. Fresh air.">
+        </div></div>
+      <div class="field"><span class="label">Three people you can call</span>
+        <div class="rows">
+          <div class="row2"><input type="text" data-person="0" data-k="n" placeholder="Name" maxlength="40"><input type="tel" data-person="0" data-k="p" placeholder="Phone" dir="ltr" style="text-align:right" maxlength="20"></div>
+          <div class="row2"><input type="text" data-person="1" data-k="n" placeholder="Name" maxlength="40"><input type="tel" data-person="1" data-k="p" placeholder="Phone" dir="ltr" style="text-align:right" maxlength="20"></div>
+          <div class="row2"><input type="text" data-person="2" data-k="n" placeholder="Name" maxlength="40"><input type="tel" data-person="2" data-k="p" placeholder="Phone" dir="ltr" style="text-align:right" maxlength="20"></div>
+        </div>
+        <button class="linkish" type="button" id="rega-import">Copy from the “support map”</button></div>
+      <button class="btn btn-gold btn-block" type="submit">Save on this phone</button>
+      <p class="saved" id="rega-saved" role="status"></p>
+      <p class="note">Want a letter to be waiting here too? <a class="gold" href="/nefesh/michtav/">A letter to myself for next time (Hebrew)</a></p>
+    </form>
+    <div class="data-acts"><button class="linkish" type="button" data-export="words,people" data-name="A hard moment">Save a copy to a file</button><button class="linkish" type="button" data-wipe="words,people">Delete from this phone</button></div>
+  </details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Calming breathing exercise: one screen for this moment</h2>
+  <p>A panic attack can come suddenly. Your heart beats fast, your breath gets short, your chest feels tight, you feel dizzy, or you sense that something terrible is about to happen. It is very frightening, and you are not alone in this. Many people describe a wave that rises, reaches a peak, and then slowly goes down. This screen was built for that moment: no explanations to read and nothing to decide. Breathe together with it, read a sentence you wrote to yourself, and if you need to, call someone.</p>
+  <p>If you have chest pain and are not sure what is happening, or there is danger right now, don’t wait: call Magen David Adom (ambulance), 101.</p>
+  <h3>Breathe slowly, together</h3>
+  <p>Press “Start breathing together” and the circle on the screen grows and shrinks. Breathe in as it grows, hold, and breathe out slowly as it shrinks. The long out-breath is the important part. You don’t need to count and you don’t need to succeed: if the pace is too long right now, breathe as slowly as you can and let the circle lead. You can rest a hand on your belly and feel it rise and fall. More breathing rhythms are on the Hebrew page <a class="gold" href="/nefesh/neshima/">Calming breathing (Hebrew)</a>.</p>
+  <h3>Your own words, from a good day</h3>
+  <p>In a hard moment it is hard to think of words. That is why you write them in advance, on an ordinary day, when you have the strength. They can be sentences that helped you before, or sentences you wish someone would say to you. They will wait here, at the top of the screen, exactly when you need them. If you like, you can also write <a class="gold" href="/nefesh/michtav/">A letter to myself for next time (Hebrew)</a>, and it will appear here.</p>
+  <h3>Three people you can call</h3>
+  <p>Choose in advance three people you can call even in the middle of the night, without having to explain. You don’t need to know what to say. This is enough: “I’m having a hard time right now, stay on the line with me.” You can copy them from the <a class="gold" href="/nefesh/tmicha/">support map (Hebrew)</a>, if you have already filled it in.</p>
+  <h3>Support lines, when there is no one to call</h3>
+  <p>At the bottom of the screen there are support lines. Some answer at any hour, and you can also write on WhatsApp or in a chat, without giving your name, if talking is hard right now. Whoever answers there is not in a hurry and does not judge. They simply stay with you.</p>
+  <h3>After the wave passes</h3>
+  <p>After a moment like this the body is tired. It is a good idea to drink water, sit quietly for a few minutes and, if you can, tell someone close what happened. If moments like this keep coming back, talk about them with your family doctor or a mental health professional. It is not a sign of weakness. It is a step in looking after yourself.</p>
+  <h3>Stays only with you</h3>
+  <p>Everything you wrote is saved only on your phone. No one sees it, and you can delete it all with one tap. The screen is free, with no sign-up and no ads, and it opens even without internet. Add it to your home screen so it is close by. More quiet tools: <a class="gold" href="/nefesh/koach/">Energy meter (Hebrew)</a> and <a class="gold" href="/nefesh/hayom/">Today’s one important thing (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What should I do during a panic attack?</summary><p>Open this screen and press “Start breathing together”. Follow the circle, read the sentences you wrote to yourself, and if you need to, call one of your people or a support line. You don’t have to do everything. One step is enough.</p></details>
+  <details><summary>How does 4-7-8 breathing work?</summary><p>Breathe in through your nose for 4 seconds, hold for 7, and breathe out slowly through your mouth for 8. The circle on the screen grows and shrinks at this pace, so there is no need to count. If 7 seconds is too long right now, breathe as slowly as you can. There is no wrong way.</p></details>
+  <details><summary>What should I write in the sentences to myself?</summary><p>Short sentences, in your own words, that helped you before or that you would like to hear. For example: “This is a moment. It will pass.”, “I’ve been through moments like this, and I got through them.” or “Step outside for a moment. Fresh air.” Write them on a good day, and they will wait here.</p></details>
+  <details><summary>Can anyone see what I wrote?</summary><p>No. The sentences and the people are saved only on your phone. You can save a copy to a file, and you can delete everything from the phone with one tap.</p></details>
+  <details><summary>Does the screen work without internet?</summary><p>Yes. Once you have opened it one time, it opens even with no reception. Add it to your phone’s home screen so it is close by when you need it.</p></details>
+  <details><summary>Who can I contact when I have no one to call?</summary><p>The page has support lines: ERAN by phone at 1201, 24 hours a day, and also on WhatsApp if talking is hard; Sahar for a written conversation, without giving your name; Nefesh Achat for IDF disabled veterans and combat soldiers; and NATAL for people affected by trauma from war and terror, and their families.</p></details>
+  <details><summary>When do I need urgent help?</summary><p>If there is danger right now, to you or to someone else, call Magen David Adom, 101. If you are having thoughts of hurting yourself, don’t stay alone with them: call now, and ask someone to be with you.</p></details>
+  <details><summary>Does this screen replace therapy?</summary><p>No. It is meant to help in the moment itself. If moments like this keep coming back, talk about them with your family doctor or a mental health professional.</p></details>
+  <details><summary>Does it cost money?</summary><p>No. The tool is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->
+
+{{N:foot:A hard moment: one screen for when you are overwhelmed. Breathing, your own words, people and support lines. Free, works without internet}}

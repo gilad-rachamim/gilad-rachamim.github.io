@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshevon_ragil_en",
+ "title": "Simple Online Calculator: Clean, No Ads | Gilad Rachamim's tools",
+ "description": "Simple online calculator with big keys, percent, memory, keyboard typing and a calculation tape saved on your device. Free, no sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshevon-ragil.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you calculate percentages on a simple calculator?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In addition and subtraction the percentage is taken from the first number, so 200+10% equals 220. In multiplication a percentage is a number divided by one hundred, so 200×10% equals 20.\"}}, {\"@type\": \"Question\", \"name\": \"How do you add 18% VAT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type the price, then +18% and equals. For example, 100+18% gives 118. To take the VAT out of a price that includes it, divide by 1.18.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use my computer keyboard?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Digits, plus, minus, asterisk to multiply, slash to divide, Enter for the result, Backspace to delete a digit and Esc to clear.\"}}, {\"@type\": \"Question\", \"name\": \"Are my calculations saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The tape and the memory are saved only in the browser on your device. The “Clear tape” button erases the list of calculations.\"}}, {\"@type\": \"Question\", \"name\": \"Why does 2+3×4 equal 14 and not 20?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because the calculator follows the order of operations: multiplication and division come before addition and subtraction. To add first, press equals after the addition.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, unlimited, no sign-up, no ads.\"}}]}</script>",
+ "og_title": "Simple Online Calculator – Clean and Free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Simple calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero mr-hero">
+  <h1>Simple online calculator</h1>
+</header>
+
+<div class="tool mr-wrap">
+  <div id="mr-app" class="mr-app">
+    <div class="mr-screen">
+      <div id="mr-expr" class="mr-expr">&nbsp;</div>
+      <output id="mr-out" class="mr-out" aria-live="polite">0</output>
+      <div class="mr-live"><span id="mr-live"></span><span id="mr-mem"></span></div>
+    </div>
+    <div id="mr-pad" class="mr-pad" dir="ltr" role="group" aria-label="Calculator keys">
+      <button type="button" data-k="MC" class="m" aria-label="Clear memory">MC</button>
+      <button type="button" data-k="MR" class="m" aria-label="Recall from memory">MR</button>
+      <button type="button" data-k="M−" class="m" aria-label="Subtract from memory">M−</button>
+      <button type="button" data-k="M+" class="m" aria-label="Add to memory">M+</button>
+      <button type="button" data-k="C" class="f" aria-label="Clear">C</button>
+      <button type="button" data-k="⌫" class="f" aria-label="Delete last digit">⌫</button>
+      <button type="button" data-k="%" class="f" aria-label="Percent">%</button>
+      <button type="button" data-k="÷" class="o" aria-label="Divide">÷</button>
+      <button type="button" data-k="7">7</button>
+      <button type="button" data-k="8">8</button>
+      <button type="button" data-k="9">9</button>
+      <button type="button" data-k="×" class="o" aria-label="Multiply">×</button>
+      <button type="button" data-k="4">4</button>
+      <button type="button" data-k="5">5</button>
+      <button type="button" data-k="6">6</button>
+      <button type="button" data-k="−" class="o" aria-label="Subtract">−</button>
+      <button type="button" data-k="1">1</button>
+      <button type="button" data-k="2">2</button>
+      <button type="button" data-k="3">3</button>
+      <button type="button" data-k="+" class="o" aria-label="Add">+</button>
+      <button type="button" data-k="±" class="f" aria-label="Change sign, plus or minus">±</button>
+      <button type="button" data-k="0">0</button>
+      <button type="button" data-k="." aria-label="Decimal point">.</button>
+      <button type="button" data-k="=" class="eq" aria-label="Equals">=</button>
+    </div>
+  </div>
+  <div class="mr-under no-print">
+    <button type="button" class="btn btn-line" id="mr-copy">Copy result</button>
+    <p id="mr-msg" class="mr-msg" role="status"></p>
+  </div>
+  <p class="sub">A simple calculator that works right away: tap the keys or type on your keyboard, and the result appears in large digits. <strong>Free, unlimited, no sign-up, no ads.</strong></p>
+  <div class="mr-print">
+    <h2>Tape: your recent calculations</h2>
+    <p id="mr-tape-note" class="note"></p>
+    <ol id="mr-tape" class="mr-tape"></ol>
+    <div class="mr-under no-print">
+      <button type="button" class="btn btn-line" id="mr-tape-copy">Copy tape</button>
+      <a class="btn btn-line" id="mr-tape-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button type="button" class="btn btn-line" id="mr-tape-print">Print</button>
+      <button type="button" class="btn btn-line" id="mr-tape-clear">Clear tape</button>
+    </div>
+  </div>
+</div>
+<!--inline-js:machshevon-ragil.js-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A simple calculator for everyday sums</h2>
+  <p>Most everyday calculations are short: adding up receipts, splitting a bill between friends, checking what something costs after a discount, or adding VAT to a price quote. None of that needs function and logarithm keys. Here you get a simple calculator on one screen: digits, the four operations, percent, sign change and memory. The keys are big and easy to tap even on a small phone, and the number on the screen is easy to read.</p>
+  <p>While you type, the whole expression stays visible above the number, so you can see what has already been entered. Mistyped a digit? The ⌫ key deletes only the last one, and the C key clears everything so you can start over. The “Copy result” button lets you paste the number into a message, a spreadsheet or a form without typing it again.</p>
+
+  <h2>Online calculator: keyboard, memory and calculation tape</h2>
+  <p>On a computer you can work without a mouse. Type the digits and the signs: plus, minus, asterisk to multiply and slash to divide. Enter calculates, Backspace deletes a digit, and Esc clears. A comma and a period both count as a decimal point, so the number pad works as usual.</p>
+  <h3>How to use the memory</h3>
+  <p>M+ adds the number on the screen to the memory, M− subtracts it, MR brings back the saved total and MC erases it. This is handy when you total several groups: work out one group, press M+, move on to the next, and press MR at the end. When something is stored in memory, it is shown below the result.</p>
+  <h3>The tape: go back to an earlier calculation</h3>
+  <p>Every finished calculation is listed on the tape below the calculator and saved on your device. Tap a line to bring its result back to the screen and continue from there. You can copy the whole tape, send it on WhatsApp, print it or clear it. On your first visit you see sample calculations, which are replaced by your first one.</p>
+
+  <h2>How to calculate percentages, VAT and discounts</h2>
+  <p>The percent key depends on the operation before it. In addition and subtraction, the percentage is taken from the number already entered: <b>200+10%=220</b>. In multiplication and division, a percentage is simply a number divided by one hundred: <b>200×10%=20</b>.</p>
+  <h3>Adding 18% VAT</h3>
+  <p>To add VAT to a price of 100 shekels, type 100+18% and you get 118. To find only the VAT amount, type 100×18% and you get 18. To take the VAT out of a price that already includes it, divide by 1.18. There is also a <a class="gold" href="/kesef/maam/en/">VAT calculator</a> that shows both amounts together.</p>
+  <h3>Calculating a discount</h3>
+  <p>A 200-shekel shirt at 10 percent off: 200−10% gives 180. Two discounts in a row do not add up: calculate the first, press equals, then apply the second to the result. For questions like “what percentage is this of that” or “by what percentage did the price go up”, it is easier to use the <a class="gold" href="/kesef/achuzim/en/">percentage calculator</a>.</p>
+  <h3>Order of operations: multiply and divide come first</h3>
+  <p>The calculator follows the standard order of operations. In 2+3×4 the multiplication is done first, and the result is 14, not 20. If you want to add first, press equals after the addition and then go on to multiply.</p>
+
+  <h2>Looking for a download? Nothing to install</h2>
+  <p>If you are looking for a calculator to download, you can simply use this page in your browser, with no app to install and no permissions to grant. To keep it close at hand, open the browser menu on your phone and choose “Add to Home screen”, or bookmark it on your computer. Once the page has loaded, the calculating happens on your device, and the numbers you type are not sent anywhere.</p>
+
+  <h2>Multiplication calculator, and what else you can work out</h2>
+  <p>To multiply, enter a number, press ×, then enter the second number. You can chain several products, for example 12×7×3. When shopping this is handy for quantity times price, and in home renovation for area, length times width. If you want to know the answers by heart, you will find practice and printables on the <a class="gold" href="/limudim/luach-hakefel/en/">multiplication table page</a>.</p>
+  <p>Need a square root, a power, sine or an equation solver? For that there is the <a class="gold" href="/limudim/machshevon/">scientific calculator for the Bagrut (matriculation) exams (Hebrew)</a> with an explanation for every key. Students who want to practice will find <a class="gold" href="/limudim/matematika/">math practice by topic (Hebrew)</a>, and anyone adding up grades can use the <a class="gold" href="/limudim/memutza-bagrut/en/">Bagrut average calculator</a>.</p>
+  <p>This page is part of Gilad Rachamim's tools project: free, unlimited, no sign-up, no ads.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you calculate percentages on a simple calculator?</summary><p>In addition and subtraction the percentage is taken from the first number, so 200+10% equals 220. In multiplication a percentage is a number divided by one hundred, so 200×10% equals 20.</p></details>
+  <details><summary>How do you add 18% VAT?</summary><p>Type the price, then +18% and equals. For example, 100+18% gives 118. To take the VAT out of a price that includes it, divide by 1.18.</p></details>
+  <details><summary>Can I use my computer keyboard?</summary><p>Yes. Digits, plus, minus, asterisk to multiply, slash to divide, Enter for the result, Backspace to delete a digit and Esc to clear.</p></details>
+  <details><summary>Are my calculations saved?</summary><p>Yes. The tape and the memory are saved only in the browser on your device. The “Clear tape” button erases the list of calculations.</p></details>
+  <details><summary>Why does 2+3×4 equal 14 and not 20?</summary><p>Because the calculator follows the order of operations: multiplication and division come before addition and subtraction. To add first, press equals after the addition.</p></details>
+  <details><summary>Is the calculator free?</summary><p>Yes. Free, unlimited, no sign-up, no ads.</p></details>
+</section>
+<!--/seo-txt-->

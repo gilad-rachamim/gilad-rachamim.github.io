@@ -1,0 +1,67 @@
+<!--meta {
+ "site": "esek",
+ "nav": "tmunat-profil",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "esek_profil_en",
+ "title": "Profile Picture Maker for WhatsApp, Free | Gilad Rachamim's tools",
+ "description": "Profile picture maker for WhatsApp: a name, initials, a symbol or your own photo, with colors and a frame. See it in a circle and save. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mizam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I change my WhatsApp profile picture?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open Settings, tap your picture, choose edit, and pick the image you saved from your gallery.\"}}, {\"@type\": \"Question\", \"name\": \"What is the recommended profile picture size?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A square image. Here it comes out 1080 by 1080, which suits every network.\"}}, {\"@type\": \"Question\", \"name\": \"Is my photo uploaded to a server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Editing happens only on your phone, and the photo is not sent anywhere.\"}}, {\"@type\": \"Question\", \"name\": \"Can I make a picture without a photo of myself?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can use a name, initials or a symbol on a colored background.\"}}, {\"@type\": \"Question\", \"name\": \"Why do the corners get cut off?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because WhatsApp and most networks show the picture as a circle. The small preview at the top shows exactly how it will look.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with no sign-up, no ads and no watermark.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-en.js\" defer></script><script src=\"/assets/mizam-core-en.js\" defer></script><script src=\"/assets/mizam-logo-en.js\" defer></script>",
+ "og_title": "Profile picture maker: your WhatsApp photo in a minute",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Profile picture",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Profile picture maker for WhatsApp: design it free</h1>
+  <p class="sub">Your name, initials, a symbol or a photo, in bold colors and a perfect circle.</p>
+</header>
+<div class="tool">
+<div class="mz-circle"><canvas id="pf-preview" width="96" height="96" style="width:56px;height:56px" role="img" aria-label="This is how it looks in a small circle"></canvas><span>This is how it appears in your chat list</span></div>
+<canvas id="pf-canvas" class="mz-canvas" width="1080" height="1080" role="img" aria-label="The profile picture"></canvas>
+<div class="share-row"><button type="button" class="btn btn-gold btn-sm" id="pf-share"><svg class="ic"><use href="#wa"/></svg> Share</button> <button type="button" class="btn btn-gold btn-sm" id="pf-dl">Save the picture</button></div>
+<form class="k-form lead-form" onsubmit="return false">
+<span class="mz-label" id="pf-mode-l">What goes in the picture?</span><div class="mz-picks" id="pf-mode" role="group" aria-labelledby="pf-mode-l"></div>
+<div class="field"><label for="pf-text">A name or a few words</label><input id="pf-text" type="text" maxlength="30" placeholder="Your name" value=""></div><span class="mz-label" id="pf-quick-l">A WhatsApp group picture in one tap</span><div class="mz-picks" id="pf-quick" role="group" aria-labelledby="pf-quick-l"></div>
+<div id="pf-photo-box" hidden><div class="field"><label for="pf-file">Choose a photo (it stays with you)</label><input id="pf-file" type="file" accept="image/*"></div>
+<div class="field"><label for="pf-zoom">Zoom (you can also drag the photo with your finger)</label><input id="pf-zoom" type="range" min="1" max="3" step="0.05" value="1"></div></div>
+<div id="pf-icon-box" hidden><span class="mz-label" id="pf-icons-l">Icon</span><div class="mz-picks" id="pf-icons" role="group" aria-labelledby="pf-icons-l"></div></div>
+<span class="mz-label" id="pf-pals-l">Colors</span><div class="mz-picks" id="pf-pals" role="group" aria-labelledby="pf-pals-l"></div>
+<span class="mz-label" id="pf-deco-l">Background</span><div class="mz-picks" id="pf-deco" role="group" aria-labelledby="pf-deco-l"></div>
+<span class="mz-label" id="pf-ring-l">Frame</span><div class="mz-picks" id="pf-ring" role="group" aria-labelledby="pf-ring-l"></div>
+</form>
+<p class="mz-label">Same name and same colors, continue with one tap:</p><div class="mz-next"><a class="btn btn-line" href="/esek/animatzia/">🎬 Animation video (Hebrew)</a><a class="btn btn-line" href="/esek/status/en/">📱 Promo status</a><a class="btn btn-line" href="/esek/logo/en/">✒️ Logo</a><a class="btn btn-line" href="/esek/prospekt/en/">📄 Brochure</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Create a profile picture for WhatsApp and social networks</h2>
+<h3>How to make a WhatsApp profile picture</h3>
+<p>Choose what goes in the picture: a name or a few words, initials, a symbol, or your own photo. Pick colors, a background and a frame, then save. In WhatsApp, open Settings, tap your profile picture and choose the image from your gallery.</p>
+<h3>What picture size works best</h3>
+<p>The picture here comes out square, 1080 by 1080, so it stays sharp on WhatsApp, Telegram, Instagram and Facebook. All these networks crop it to a circle, so the text and symbol are already in the middle and the corners don't cut them off.</p>
+<h3>WhatsApp group picture</h3>
+<p>For a building committee, class, family or neighbors' group, one or two big words are enough. Tap one of the ready-made examples, pick a color and save. In the group, open the group info and tap the picture.</p>
+<h3>Business profile picture</h3>
+<p>On WhatsApp Business, people see your picture as a very small circle. So a logo, two letters or one big word on a single strong color works best. If you already have a logo, choose "My photo" and upload it. Don't have one yet? <a class="gold" href="/esek/logo/en/">Design a logo for free</a>.</p>
+<h3>Personal picture with a name or a sentence</h3>
+<p>You can upload your own photo and add a colored strip with your name, or make a picture of words only: a holiday greeting, an encouraging line or support for a cause. Switch it for the holiday and switch back afterward, free and unlimited.</p>
+<h3>More picture tools</h3>
+<p>Need to remove a background? <a class="gold" href="/kelim/machshev/hasarat-reka/en/">Remove the background from a photo</a>. Several photos together: <a class="gold" href="/kelim/tochen/collage/en/">Photo collage</a>. A different size: <a class="gold" href="/kelim/tochen/gdalim/en/">image resizing</a>. For your business: <a class="gold" href="/esek/animatzia/">animation video for your status (Hebrew)</a> and <a class="gold" href="/esek/prospekt/en/">A brochure</a>.</p>
+</section>
+<section class="k-sec"><h2>Which style should you choose for your profile picture?</h2><p>Start from where people will see it. A profile picture appears mostly as a small circle in a chat list, so simple designs work best. For a person, a clear photo or initials on a strong background are easy to recognize. For a family or neighbors' group, one or two large words say at a glance what the group is for. For a business, use your logo, two letters or one short word, and keep the same colors everywhere so customers recognize you. Before saving, look at the small circular preview: if you can't read the text there, shorten it or choose colors with more contrast.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Questions and answers</h2>
+<details><summary>How do I change my WhatsApp profile picture?</summary><p>Open Settings, tap your picture, choose edit, and pick the image you saved from your gallery.</p></details>
+<details><summary>What is the recommended profile picture size?</summary><p>A square image. Here it comes out 1080 by 1080, which suits every network.</p></details>
+<details><summary>Is my photo uploaded to a server?</summary><p>No. Editing happens only on your phone, and the photo is not sent anywhere.</p></details>
+<details><summary>Can I make a picture without a photo of myself?</summary><p>Yes. You can use a name, initials or a symbol on a colored background.</p></details>
+<details><summary>Why do the corners get cut off?</summary><p>Because WhatsApp and most networks show the picture as a circle. The small preview at the top shows exactly how it will look.</p></details>
+<details><summary>Is it free?</summary><p>Yes, with no sign-up, no ads and no watermark.</p></details>
+</section>
+<!--/seo-txt-->

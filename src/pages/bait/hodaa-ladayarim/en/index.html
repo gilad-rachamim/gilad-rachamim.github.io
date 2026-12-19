@@ -1,0 +1,169 @@
+<!--meta {
+ "site": "bait",
+ "nav": "hodaa-ladayarim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "bait_vaad_en",
+ "title": "Notice to Building Residents: Free Maker for Print and Lobby | Gilad Rachamim's tools",
+ "description": "Notice to building residents, free: water cut, residents' meeting, committee fee and more. Print on one page, lobby screen and WhatsApp. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/vaad-bait.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I write a notice to residents?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose a template (for example, a water cut), adjust the date and time, and write what matters on separate lines. The designed page updates as you type, and you print it or send it on WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"How do I highlight something in red?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Every line you write in the \\\"Important, in red\\\" box is printed in red, inside a red frame with a warning sign. Within the text you can mark words by putting asterisks around them or by clicking the \\\"Mark in red\\\" button.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print the notice to hang by the elevator?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It prints on one page, in A4 portrait or landscape, A3 for a large sign, or two copies per page (A5). In black-and-white printing the important part still stands out thanks to a thick frame and a warning sign.\"}}, {\"@type\": \"Question\", \"name\": \"How do I show the notice on a lobby screen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Click \\\"Lobby screen\\\" and the page opens full screen with large letters, a clock and the date. If you have saved several notices, they rotate by themselves. You can also download a 1920 by 1080 image and move it to the screen on a USB stick.\"}}, {\"@type\": \"Question\", \"name\": \"How do I save the building details?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fill in the name, address, committee members, phone and signature once, and they appear on every notice. You can save several buildings and switch between them. Everything is stored only on your device, and you can back it up to a file.\"}}, {\"@type\": \"Question\", \"name\": \"How far in advance should a residents' meeting be announced?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Under the standard bylaws it is customary to send an invitation at least a week ahead, with the date, time, place and agenda. If your building has its own bylaws, they apply. This is general information, not legal advice.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes: free, unlimited, no sign-up, no ads. The tool is part of \\\"Gilad Rachamim's tools project\\\", a chesed project, not for profit.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/vaad-bait-en.js\" defer></script>",
+ "og_title": "Notice to building residents: a notice maker for house committees",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Notice to residents",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Notice to building residents: a notice maker for your house committee</h1>
+  <p class="sub">Write the notice, adjust the date and time, and get a designed page to hang by the elevator. What matters prints in red. You can also show it on a lobby screen and send it on WhatsApp. Free, no sign-up.</p>
+</header>
+<div class="vb-wrap no-print">
+  <form class="k-form vb-form" id="vb-form" novalidate autocomplete="off">
+    <fieldset class="vb-fs">
+      <legend>1. Ready-made template <span class="opt">(a click fills in an example you can edit)</span></legend>
+      <div class="vb-chips" id="vb-tpls"></div>
+    </fieldset>
+    <fieldset class="vb-fs">
+      <legend>2. Your building</legend>
+      <div class="vb-row">
+        <div class="field"><label for="vb-pick">Building</label><select id="vb-pick" name="p-pick"></select></div>
+        <div class="vb-btns"><button type="button" class="btn btn-line btn-sm" id="vb-p-new">+ New building</button><button type="button" class="btn btn-line btn-sm" id="vb-p-del">Delete this building</button></div>
+      </div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-pname">Building or street name</label><input id="vb-pname" name="p-name" type="text" maxlength="60" placeholder="12 Rimon Street"></div>
+        <div class="field"><label for="vb-paddr">City or neighborhood <span class="opt">(optional)</span></label><input id="vb-paddr" name="p-address" type="text" maxlength="60"></div>
+        <div class="field"><label for="vb-pent">Entrance <span class="opt">(optional)</span></label><input id="vb-pent" name="p-entrance" type="text" maxlength="20" placeholder="B"></div>
+        <div class="field"><label for="vb-pcom">Committee members <span class="opt">(optional)</span></label><input id="vb-pcom" name="p-committee" type="text" maxlength="80" placeholder="Dina, Yossi and Avi"></div>
+        <div class="field"><label for="vb-pphone">Contact phone</label><input id="vb-pphone" name="p-phone" type="text" inputmode="tel" maxlength="40" placeholder="050-0000000"></div>
+        <div class="field"><label for="vb-psign">Regular signature</label><input id="vb-psign" name="p-sign" type="text" maxlength="60" placeholder="The house committee"></div>
+      </div>
+      <div class="field"><label for="vb-pfix">Lines that appear on every notice <span class="opt">(one line per detail, as "Label: value")</span></label><textarea id="vb-pfix" name="p-fixedText" maxlength="400" rows="3" placeholder="Committee fee: Bit 050-0000000 Cleaner: Mondays and Thursdays"></textarea></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-pstyle">Preferred style for the building</label><select id="vb-pstyle" name="p-style"><option value="formal">Clean and official</option><option value="warm">Warm and friendly</option><option value="urgent">Urgent (red stripe)</option><option value="chag">Holiday</option><option value="bw">Black and white, saves ink</option></select></div>
+        <div class="field"><label for="vb-logo">Logo or picture <span class="opt">(stays on your device)</span></label><input id="vb-logo" type="file" accept="image/*"><span class="vb-hint"><span id="vb-logo-st">No logo</span> <button type="button" class="vb-lnk" id="vb-logo-rm">Remove</button></span></div>
+      </div>
+      <p class="vb-hint" id="vb-p-msg" role="status"></p>
+    </fieldset>
+    <fieldset class="vb-fs">
+      <legend>3. The notice</legend>
+      <div class="field"><label for="vb-title">Heading</label><input id="vb-title" name="m-title" type="text" maxlength="80"></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-date">Date</label><input id="vb-date" name="m-date" type="date"></div>
+        <div class="field"><label for="vb-date2">Until date <span class="opt">(for a date range, optional)</span></label><input id="vb-date2" name="m-dateEnd" type="date"></div>
+        <div class="field"><label for="vb-from">From time</label><input id="vb-from" name="m-from" type="time"></div>
+        <div class="field"><label for="vb-to">Until time</label><input id="vb-to" name="m-to" type="time"></div>
+      </div>
+      <div class="vb-checks">
+        <label class="vb-chk"><input type="checkbox" name="m-allDay"> <span>All day</span></label>
+        <label class="vb-chk"><input type="checkbox" name="m-heb"> <span>Show the Hebrew date</span></label>
+      </div>
+      <div class="field"><label for="vb-place">Place <span class="opt">(lobby, parking garage, apartment 12...)</span></label><input id="vb-place" name="m-place" type="text" maxlength="60"></div>
+      <div class="field"><label for="vb-body">Notice text <span class="opt">(a new line = a new paragraph; *words* in red)</span></label><textarea id="vb-body" name="m-body" maxlength="900" rows="5"></textarea><button type="button" class="btn btn-line btn-sm vb-red-btn" id="vb-red">Mark the selected text in red</button></div>
+      <div class="field vb-imp-f"><label for="vb-imp"><span class="vb-redt">Important, in red</span> <span class="opt">(one line per item)</span></label><textarea id="vb-imp" name="m-important" maxlength="600" rows="3"></textarea></div>
+      <div class="field"><label for="vb-req">Requests and reminders <span class="opt">(one line per item)</span></label><textarea id="vb-req" name="m-requests" maxlength="600" rows="3"></textarea></div>
+      <div class="field"><span class="label">Extra "Label: value" lines</span><div id="vb-extras"></div><button type="button" class="btn btn-line btn-sm" id="vb-extra-add">+ Add a line</button></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-phone">Phone for this notice <span class="opt">(instead of the building phone)</span></label><input id="vb-phone" name="m-phone" type="text" inputmode="tel" maxlength="40"></div>
+        <div class="field"><label for="vb-qr">Link for a QR code <span class="opt">(payment, WhatsApp group)</span></label><input id="vb-qr" name="m-qr" type="url" maxlength="300" placeholder="https://"></div>
+        <div class="field"><label for="vb-qrl">Text next to the code</label><input id="vb-qrl" name="m-qrLabel" type="text" maxlength="40" placeholder="Scan to pay"></div>
+      </div>
+    </fieldset>
+    <fieldset class="vb-fs">
+      <legend>4. Design and print</legend>
+      <div class="field"><span class="label">Style</span>
+        <div class="vb-radios" role="radiogroup" aria-label="Style">
+          <label><input type="radio" name="m-style" value="formal"> Clean and official</label>
+          <label><input type="radio" name="m-style" value="warm"> Warm and friendly</label>
+          <label><input type="radio" name="m-style" value="urgent"> Urgent</label>
+          <label><input type="radio" name="m-style" value="chag"> Holiday</label>
+          <label><input type="radio" name="m-style" value="bw"> Black and white</label>
+        </div></div>
+      <div class="vb-grid">
+        <div class="field"><label for="vb-fmt">Print size</label><select id="vb-fmt" name="m-fmt"><option value="a4p">A4 portrait</option><option value="a4l">A4 landscape</option><option value="a5x2">Two copies per page (A5)</option><option value="a3p">A3 portrait (large sign)</option></select></div>
+        <div class="field"><label for="vb-size">Text size: smaller ← → larger</label><input id="vb-size" name="m-size" type="range" min="-4" max="3" step="1"></div>
+      </div>
+      <div class="vb-checks"><label class="vb-chk"><input type="checkbox" name="m-credit"> <span>"Made free on hakelim.com" line at the bottom</span></label></div>
+    </fieldset>
+  </form>
+  <h2 class="vb-h">This is how the page will look</h2>
+  <div class="vb-view" id="vb-view" role="region" aria-label="Preview of the designed page" aria-live="polite"></div>
+  <div class="vb-outs">
+    <button class="btn btn-gold" type="button" id="vb-print">🖨️ Print (or save as PDF)</button>
+    <button class="btn btn-line" type="button" id="vb-lobby">📺 Lobby screen</button>
+    <button class="btn btn-line" type="button" id="vb-png">🖼️ Image for WhatsApp</button>
+    <button class="btn btn-line" type="button" id="vb-wa-text">💬 Text for WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-copy">Copy the text</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-png-hd">1920×1080 image for a screen</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-save">Save the notice</button>
+    <button class="btn btn-line btn-sm" type="button" id="vb-link">Link to share with a committee member</button>
+    <span class="vb-lbs"><label for="vb-secs">Switch notices on the lobby screen every</label> <input id="vb-secs" name="vb-secs" form="vb-form" type="number" min="5" max="120" value="12"> seconds</span>
+    <button class="vb-wa-hidden" type="button" id="vb-wa-img" hidden></button>
+  </div>
+  <p class="vb-hint" id="vb-out-msg" role="status"></p><p class="vb-hint" id="vb-save-msg" role="status"></p><p class="vb-hint" id="vb-link-msg" role="status"></p>
+  <p class="vb-note">To print: in the print window choose "Save as PDF" or a printer, and turn off "Headers and footers". The page comes out on one sheet, and the red stays red.</p>
+  <div id="vb-ctx" class="vb-ctx"></div>
+  <section class="vb-after" id="vb-after" hidden aria-labelledby="vb-after-h">
+    <h2 id="vb-after-h">What else you can do here for free</h2>
+    <p><a href="/kelim/chashiva/hagrala/" data-vb-rel="hagrala" data-vb-from="after">A fair lottery for parking spots and duty rotas</a> · <a href="/kelim/machshev/tizkoret/" data-vb-rel="tizkoret" data-vb-from="after">Reminder on your phone</a> · <a href="/kelim/tochen/wa/" data-vb-rel="wa" data-vb-from="after">WhatsApp text formatting</a> · <a href="/kelim/" data-vb-rel="home" data-vb-from="after">All tools →</a></p>
+  </section>
+  <details class="vb-fs vb-more"><summary>Saved notices, backup and restore</summary>
+    <div id="vb-saved"></div>
+    <div class="vb-btns"><button type="button" class="btn btn-line btn-sm" id="vb-export">Back up to a file</button><label class="btn btn-line btn-sm vb-filebtn">Restore from a file<input type="file" id="vb-import" accept=".json,application/json" hidden></label></div>
+    <p class="vb-hint">Everything is saved only in this browser. To move it to a committee member or another computer, use "Link to share" or back up to a file.</p>
+  </details>
+</div>
+<style id="vb-pg"></style>
+<div id="vb-sheet" aria-hidden="true"></div>
+<section class="k-sec vb-rel" id="vb-rel" aria-labelledby="vb-rel-h">
+  <h2 id="vb-rel-h">More tools for house committees and buildings</h2>
+  <p class="lead2">All tools are free, no sign-up. What you write stays on your phone.</p>
+  <div class="bcards">
+    <a href="/kelim/chashiva/hagrala/" data-vb-rel="hagrala" data-vb-from="block"><span class="em" aria-hidden="true">🎲</span><b>Lottery</b><span class="d">Assigning parking spots, a duty or an order? A fair lottery everyone can watch.</span></a>
+    <a href="/bait/toranut/" data-vb-rel="toranut" data-vb-from="block"><span class="em" aria-hidden="true">🧹</span><b>a chore chart</b><span class="d">A stairwell cleaning rotation that advances by itself every week.</span></a>
+    <a href="/kelim/mismach/yipui-koach/" data-vb-rel="yipui" data-vb-from="block"><span class="em" aria-hidden="true">📝</span><b>Proxy form</b><span class="d">A resident who cannot make it to the meeting appoints a neighbor to vote for them.</span></a>
+    <a href="/kesef/taktziv/" data-vb-rel="taktziv" data-vb-from="block"><span class="em" aria-hidden="true">💰</span><b>Budget</b><span class="d">The committee fund: income, expenses and what is left.</span></a>
+    <a href="/kelim/machshev/tizkoret/" data-vb-rel="tizkoret" data-vb-from="block"><span class="em" aria-hidden="true">⏰</span><b>Phone reminders</b><span class="d">So you don't forget to send or hang the notice on time.</span></a>
+    <a href="/kelim/tochen/wa/" data-vb-rel="wa" data-vb-from="block"><span class="em" aria-hidden="true">💬</span><b>WhatsApp text formatting</b><span class="d">Bold and tidy up a message for the building's group.</span></a>
+    <a href="/bait/mevi/" data-vb-rel="mevi" data-vb-from="block"><span class="em" aria-hidden="true">🎉</span><b>Who brings what</b><span class="d">A neighbors' party or meal in the building: everyone signs up for what they are bringing.</span></a>
+    <a href="/kelim/machshev/mad-raash/" data-vb-rel="raash" data-vb-from="block"><span class="em" aria-hidden="true">🔊</span><b>Noise meter</b><span class="d">Check how many decibels it really is before you approach the neighbor.</span></a>
+    <a href="/kelim/mismach/schirut/" data-vb-rel="schirut" data-vb-from="block"><span class="em" aria-hidden="true">📄</span><b>Rental agreement</b><span class="d">Have a rented apartment in the building? A contract for an unprotected tenancy.</span></a>
+    <a href="/kelim/tochen/moda/" data-vb-rel="moda" data-vb-from="block"><span class="em" aria-hidden="true">🖼️</span><b>Event poster</b><span class="d">An event in the building? A designed poster to print and to post on your status.</span></a>
+  </div>
+  <p class="vb-all"><a href="/kelim/" data-vb-rel="home" data-vb-from="block">All the tools on the site →</a> · <a href="/kelim/bakasha/" data-vb-rel="bakasha" data-vb-from="block">Missing a tool for your house committee? Tell us</a></p>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Notice to residents: what to write and how to post it</h2>
+  <p>A good notice to residents answers one question: what is happening, and what do I need to do? Someone stepping out of the elevator in the morning, bag in hand, reads for three seconds. So the heading is short, the date and time stand out, and what really matters appears in red, inside a frame. Everything else is smaller.</p>
+  <h3>Water cuts and power cuts</h3>
+  <p>A notice about a water or power cut should say when it starts, when it ends and what to do in the meantime: fill bottles, switch off the water heater, unplug sensitive devices. The ready-made templates include these details, and you can change them in seconds. Add the location (the whole building, only the upper floors) and an estimated end time, because a cut that runs long is the most common cause of complaints.</p>
+  <h3>Invitation to a residents' meeting</h3>
+  <p>A meeting invitation states the date, time, place and a short agenda. Under the standard bylaws (takanon matzui) it is customary to send the invitation at least a week ahead; if your building has its own bylaws, they apply, and this is general information, not legal advice. Anyone who cannot attend can give a <a href="/kelim/mismach/yipui-koach/">proxy form</a> to a neighbor. Hang the invitation in the lobby, send it on WhatsApp, and send a reminder the evening before the meeting.</p>
+  <h3>Committee fees without quarrels</h3>
+  <p>A reminder to pay the house committee fee works well when it is businesslike and polite: thanks to those who paid, the amount, the ways to pay and a QR code to scan. There is no need to name names. You can track the fund's transactions in an <a href="/kesef/taktziv/">income and expense table</a>, and show residents where the money goes.</p>
+  <h3>Cleaning, garbage, parking and quiet</h3>
+  <p>Standing requests (don't leave strollers in the lobby, flatten cardboard boxes, don't block the parking garage) are best hung once, in a pleasant design, instead of rewriting them every time. You can manage the stairwell cleaning rotation with <a href="/bait/toranut/">a chore chart</a>, and parking disputes can be settled with a fair lottery. When you need to say "please keep it quiet", a warm wording in the "Warm and friendly" style works better than an angry letter.</p>
+  <h3>Where to hang it and what suits a lobby screen</h3>
+  <p>People stop by the elevator, at the front door and at the notice board, so that is where to hang a single page with a big heading. Print it in A4, or in A3 for a larger sign. If your building has a lobby screen (a TV), click "Lobby screen": the notice fills the whole screen in huge letters, with a clock and date. Several saved notices rotate by themselves. No screen connection? Download a 1920 by 1080 image and move it over on a USB stick.</p>
+  <h3>Building profile: your details are saved</h3>
+  <p>Street name, entrance, committee members, phone, signature and also regular lines such as "Payment by Bit: ..." are written once in the building profile and appear on every notice. If you manage several buildings, save a profile for each and switch between them. You can share with a committee member by link, or back up to a file.</p>
+  <h3>The building's WhatsApp</h3>
+  <p>Most buildings communicate in a WhatsApp group. The tool prepares both an image of the designed page and ready text with bold formatting, so you can send it in one click. For more text styling there is <a href="/kelim/tochen/wa/">WhatsApp text formatting</a>, and for a poster about an event in the building, such as a party or a housewarming, there is <a href="/kelim/tochen/moda/">the event poster designer</a>. You will find more pages to print in <a href="/kelim/hadpasa/">printable pages</a>.</p>
+  <h3>Privacy</h3>
+  <p>The tool runs entirely in your browser. There is no server and no sign-up, and residents' names and phone numbers are not sent anywhere. If you prefer not to save details, simply leave them empty. The tool is free and unlimited, as part of "Gilad Rachamim's tools project": a chesed (kindness) project, not for profit.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I write a notice to residents?</summary><p>Choose a template (for example, a water cut), adjust the date and time, and write what matters on separate lines. The designed page updates as you type, and you print it or send it on WhatsApp.</p></details>
+  <details><summary>How do I highlight something in red?</summary><p>Every line you write in the "Important, in red" box is printed in red, inside a red frame with a warning sign. Within the text you can mark words by putting asterisks around them or by clicking the "Mark in red" button.</p></details>
+  <details><summary>Can I print the notice to hang by the elevator?</summary><p>Yes. It prints on one page, in A4 portrait or landscape, A3 for a large sign, or two copies per page (A5). In black-and-white printing the important part still stands out thanks to a thick frame and a warning sign.</p></details>
+  <details><summary>How do I show the notice on a lobby screen?</summary><p>Click "Lobby screen" and the page opens full screen with large letters, a clock and the date. If you have saved several notices, they rotate by themselves. You can also download a 1920 by 1080 image and move it to the screen on a USB stick.</p></details>
+  <details><summary>How do I save the building details?</summary><p>Fill in the name, address, committee members, phone and signature once, and they appear on every notice. You can save several buildings and switch between them. Everything is stored only on your device, and you can back it up to a file.</p></details>
+  <details><summary>How far in advance should a residents' meeting be announced?</summary><p>Under the standard bylaws it is customary to send an invitation at least a week ahead, with the date, time, place and agenda. If your building has its own bylaws, they apply. This is general information, not legal advice.</p></details>
+  <details><summary>Is it free?</summary><p>Yes: free, unlimited, no sign-up, no ads. The tool is part of "Gilad Rachamim's tools project", a chesed project, not for profit.</p></details>
+</section>
+<!--/seo-txt-->

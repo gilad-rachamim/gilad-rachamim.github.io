@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "eruim_tochnit_en",
+ "title": "Event Program Maker: Wedding, Bar Mitzvah and Brit Schedule | Gilad Rachamim's tools",
+ "description": "Event program maker, free: reception, chuppah, dancing, speeches and dessert, each step with a time and who is in charge, plus your team’s phones.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the order of events at a Jewish wedding?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Usually a reception, chuppah, entrance to the hall, dancing, the meal, speeches and dessert. The template on this page starts from that, and you change it to fit your celebration.\"}}, {\"@type\": \"Question\", \"name\": \"How do I share the program with the photographer and DJ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap “Send to the team” and send it on WhatsApp, or print it.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a template for a bar mitzvah and a brit milah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, and also for an engagement and a family evening.\"}}, {\"@type\": \"Question\", \"name\": \"Is the program saved on your side?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"What goes into a wedding day timeline?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Reception, chuppah, meal, dancing, speeches and the end of the evening, with a time and a person in charge for each step. The template on this page gives you a starting point.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-tochnit-en.js\" defer></script>",
+ "og_title": "Event program maker: what happens at every hour",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Event planning tools for celebrations",
+   "/kelim/eruim/en/"
+  ],
+  [
+   "Event timeline",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Event program maker: a timeline for weddings and celebrations</h1>
+  <p class="sub">What happens at every hour, and who is responsible for what. When everyone has the same page, the photographer knows when the chuppah is, the DJ knows when the speech is, and the parents can simply enjoy.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="tc-demo" hidden><span>This is an example with made-up names, so you can see how it looks. Change it to fit your celebration, or clear it and start fresh.</span><button class="btn btn-line btn-sm" type="button" id="tc-demo-x">Clear and start</button></div>
+  <form class="k-form" id="tc-form" novalidate>
+    <div class="field"><label for="tc-title">What are you celebrating?</label><input id="tc-title" type="text" maxlength="70" placeholder="Noa and Avitar’s wedding"></div>
+    <div class="er-two">
+      <div class="field"><label for="tc-date">Date</label><input id="tc-date" type="date"></div>
+      <div class="field"><label for="tc-place">Where</label><input id="tc-place" type="text" maxlength="60" placeholder="Gan Halls, Netivot"></div>
+    </div>
+    <div class="field"><label>Start from a template <span class="opt">(replaces the steps in the list)</span></label>
+      <div class="er-chips" id="tc-tpl"><button type="button" data-k="chatuna">Wedding</button><button type="button" data-k="bar">Bar mitzvah</button><button type="button" data-k="brit">Brit milah</button><button type="button" data-k="erusin">Engagement</button><button type="button" data-k="erev">Family evening</button></div></div>
+    <p class="res" id="tc-msg" aria-live="polite"></p>
+  </form>
+  <section class="er-sec"><h2>The steps</h2>
+    <p class="er-hint">Each step: a time, what happens and who is in charge. The list sorts itself by time.</p>
+    <div id="tc-list"></div>
+    <div class="er-tools" style="margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tc-add">+ Add a step</button></div></section>
+  <section class="er-sec"><h2>The team</h2>
+    <p class="er-hint">Who you call on the day itself. Role, name and phone.</p>
+    <div id="tc-team"></div>
+    <div class="er-tools" style="margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tc-tadd">+ Add a team member</button></div></section>
+  <div class="field" style="margin-top:1rem"><label>Print page style</label>
+    <div class="er-chips" id="tc-theme"><button type="button" data-t="lavan">White (saves ink)</button><button type="button" data-t="zayit">Olive green</button><button type="button" data-t="klaf">Parchment</button></div></div>
+  <div class="er-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="tc-print">Print</button>
+    <a class="btn btn-line btn-sm" href="#" id="tc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to the team</a>
+    <button class="btn btn-line btn-sm" type="button" id="tc-copy">Copy</button>
+  </div>
+</div>
+<div id="tc-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">This page helps everyone know what is happening and when. Everything is saved on this phone only, and nothing is sent anywhere until you tap WhatsApp.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Event program: what happens at every hour and who is in charge, one page for the team and the family. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">The wedding day timeline, on one page</h2>
+  <p>When everyone has the same page, the photographer knows when the chuppah is, the DJ knows when the speech is, and the parents can simply enjoy. Here you build the event program: what happens at every hour and who is in charge.</p>
+  <h3>Start from a template</h3>
+  <p>A wedding, bar mitzvah, brit milah, engagement or family evening. Each step gets a time, what happens and who is in charge, and the list sorts itself by time: reception, chuppah, dancing, speeches and dessert.</p>
+  <h3>The whole team in one place</h3>
+  <p>The role, name and phone number of everyone you call on the day itself: the hall, the photographer, the DJ, the caterer.</p>
+  <h3>Print and send</h3>
+  <p>One printable page in three styles: ink-saving white, olive green or parchment. Or send it to the team on WhatsApp. More for your event: <a class="gold" href="/kelim/eruim/hachana/en/">budget and tasks</a> and <a class="gold" href="/kelim/eruim/hoshava/">Table seating (Hebrew)</a>.</p>
+  <h3>Five ready-made templates</h3>
+  <p>Choose a template: wedding, bar mitzvah, brit milah, engagement or family evening, and get a sample list of steps. Change the times, delete what you don’t need and add steps. The steps sort themselves by time.</p>
+  <h3>The event team</h3>
+  <p>Add the team members: photographer, DJ, hall, caterer, rabbi and family members. Next to each step, write who is in charge. On the day itself everyone knows their job, and no one needs to ask the bride and groom.</p>
+  <h3>Print and send</h3>
+  <p>Print in one of three styles (ink-saving white, olive green or parchment) and hand it out to the team. “Copy” gives you the program as text, ready to send on WhatsApp to the whole team.</p>
+  <h3>Why it is free</h3>
+  <p>Gilad Rachamim's tools are built as a chesed (kindness): no payment, no ads and no sign-up, so that everyone can use them. If you want to help, send the page to a friend it could help. Missing a tool? You can <a class="gold" href="/kelim/bakasha/en/">ask for a new tool</a>.</p>
+  <p>And for the part after the meal: <a class="gold" href="/kelim/shir/karaoke/erev/">A karaoke evening (Hebrew)</a> – a song list and a TV screen, free.</p>
+  <h3>Who needs to get the program</h3>
+  <p>The photographer, the DJ, the hall manager and whoever is in charge of the chuppah.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the order of events at a Jewish wedding?</summary><p>Usually a reception, chuppah, entrance to the hall, dancing, the meal, speeches and dessert. The template on this page starts from that, and you change it to fit your celebration.</p></details>
+  <details><summary>How do I share the program with the photographer and DJ?</summary><p>Tap “Send to the team” and send it on WhatsApp, or print it.</p></details>
+  <details><summary>Is there a template for a bar mitzvah and a brit milah?</summary><p>Yes, and also for an engagement and a family evening.</p></details>
+  <details><summary>Is the program saved on your side?</summary><p>No. It is saved only on your phone.</p></details>
+  <details><summary>What goes into a wedding day timeline?</summary><p>Reception, chuppah, meal, dancing, speeches and the end of the evening, with a time and a person in charge for each step. The template on this page gives you a starting point.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->
