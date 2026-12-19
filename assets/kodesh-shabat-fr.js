@@ -15,9 +15,9 @@
   // [כתובת, שם, "ב..." , רוחב, אורך, דקות לפני השקיעה]. הדקות והמיקומים כמו בשאר הכלים באתר (zmanim.js, beit-knesset.js).
   var CITIES = [
     ['yerushalaim', 'Jérusalem', 'à Jérusalem', 31.778, 35.235, 40],
-    ['tel-aviv', 'Tel-Aviv', 'à Tel-Aviv', 32.08, 34.78, 20],
+    ['tel-aviv', 'Tel Aviv', 'à Tel Aviv', 32.08, 34.78, 20],
     ['haifa', 'Haïfa', 'à Haïfa', 32.79, 34.99, 30],
-    ['beer-sheva', 'Beer-Sheva', 'à Beer-Sheva', 31.25, 34.79, 20],
+    ['beer-sheva', 'Beer Sheva', 'à Beer Sheva', 31.25, 34.79, 20],
     ['petah-tikva', 'Petah Tikva', 'à Petah Tikva', 32.09, 34.88, 20],
     ['rishon-lezion', 'Rishon LeZion', 'à Rishon LeZion', 31.97, 34.79, 20],
     ['netanya', 'Netanya', 'à Netanya', 32.32, 34.85, 20],
@@ -29,7 +29,7 @@
     ['rehovot', 'Rehovot', 'à Rehovot', 31.89, 34.81, 20],
     ['ashkelon', 'Ashkelon', 'à Ashkelon', 31.67, 34.57, 20],
     ['beit-shemesh', 'Beit Shemesh', 'à Beit Shemesh', 31.71, 35.0, 30],
-    ['modiin', 'Modiin', 'à Modiin', 31.9, 35.0, 20],
+    ['modiin', 'Modiine', 'à Modiine', 31.9, 35.0, 20],
     ['herzliya', 'Herzliya', 'à Herzliya', 32.17, 34.84, 20],
     ['kfar-saba', 'Kfar Saba', 'à Kfar Saba', 32.18, 34.91, 20],
     ['raanana', 'Raanana', 'à Raanana', 32.18, 34.87, 20],
@@ -97,15 +97,15 @@
     function span(ms) {
       var m = Math.max(1, Math.round(ms / 60000)), h = Math.floor(m / 60), d = Math.floor(h / 24);
       function hrs(n) { return n === 1 ? '1 heure' : n === 2 ? '2 heures' : n + ' heures'; }
-      if (d >= 2) return d + ' jours' + (h % 24 ? ' et' + (h % 24 === 1 || h % 24 === 2 ? '' : '-') + hrs(h % 24) : '');
-      if (d === 1) return '1 jour' + (h % 24 ? ' et' + (h % 24 === 1 || h % 24 === 2 ? '' : '-') + hrs(h % 24) : '');
-      if (h >= 1) return hrs(h) + (m % 60 ? ' et' + (m % 60) + ' minutes' : '');
+      if (d >= 2) return d + ' jours' + (h % 24 ? ' et ' + hrs(h % 24) : '');
+      if (d === 1) return '1 jour' + (h % 24 ? ' et ' + hrs(h % 24) : '');
+      if (h >= 1) return hrs(h) + (m % 60 ? ' et ' + (m % 60 === 1 ? '1 minute' : m % 60 + ' minutes') : '');
       return m === 1 ? '1 minute' : m + ' minutes';
     }
     function countText(w, now) {
       if (!now) return '';
       if (now < w.candle) return 'Chabbat commence dans ' + span(w.candle - now);
-      if (now < w.havdala) return 'Chabbat chalom ! Chabbat se termine à' + t(w.havdala);
+      if (now < w.havdala) return 'Chabbat chalom ! Chabbat se termine à ' + t(w.havdala);
       return '';
     }
     // ---- HTML (משמש גם את הדף החי וגם את המחולל) ----
@@ -195,10 +195,10 @@
     var dSet = Math.round((z(p.lat, p.lon, w.fri).sunset() - z(c[3], c[4], w.fri).sunset()) / 1000);
     var dOut = Math.round((z(p.lat, p.lon, w.sat).tzeit(8.5) - z(c[3], c[4], w.sat).tzeit(8.5)) / 1000);
     var cw = C.week(c[3], c[4], w.fri, mins);
-    function sec(n) { if (n === 0) return 'à la même seconde'; var a = Math.abs(n), m = Math.floor(a / 60), s = a % 60; return (m ? m + ' min' + (s ? ' et' + s + ' s' : '') : s + ' secondes') + (n < 0 ? ' plus tôt' : ' plus tard'); }
+    function sec(n) { if (n === 0) return 'à la même seconde'; var a = Math.abs(n), m = Math.floor(a / 60), s = a % 60; return (m ? m + ' min' + (s ? ' et ' + s + ' s' : '') : s + ' secondes') + (n < 0 ? ' plus tôt' : ' plus tard'); }
     el.innerHTML = 'Comparaison avec le centre-ville, ' + c[1] + ' : vendredi, chez vous, le coucher du soleil a lieu ' + sec(dSet) + ', et la sortie de Chabbat ' + sec(dOut) + '. Au centre-ville : allumage <bdi>' + C.t(cw.candle) + '</bdi>, sortie <bdi>' + C.t(cw.havdala) + '</bdi>.' +
       (C.t(cw.candle) !== C.t(w.candle) || C.t(cw.havdala) !== C.t(w.havdala) ? ' <b>Chez vous, l’heure tombe sur une autre minute.</b>' : ' À la minute près, les horaires sont identiques.') +
-      (p.ref[1] > 10 ? ' (vous êtes à environ' + Math.round(p.ref[1]) + ' km de la ville de référence,' + c[1] + ', l’allumage est donc calculé à 20 minutes. Vous pouvez le modifier ci-dessous.)' : '');
+      (p.ref[1] > 10 ? ' (vous êtes à environ ' + Math.round(p.ref[1]) + ' km de la ville de référence, ' + c[1] + ', l’allumage est donc calculé à 20 minutes. Vous pouvez le modifier ci-dessous.)' : '');
     el.hidden = false;
   }
   sel.addEventListener('change', function () {

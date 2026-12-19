@@ -10,11 +10,11 @@ module.exports = {
     ]
   },
   "tel-aviv": {
-    "geo": "Tel-Aviv est située au bord de la Méditerranée, presque au niveau de la mer : le coucher du soleil calculé ici est donc très proche de celui que l’on voit à l’œil nu au-dessus de la mer. La ville se trouve à l’ouest de Jérusalem, le soleil s’y couche donc quelques minutes plus tard.",
-    "fact": "Tel-Aviv a été fondée en 1909 comme quartier juif à côté de Jaffa, et elle est devenue la grande ville du Goush Dan. Dans les anciennes synagogues du centre-ville, comme la Grande Synagogue de la rue Allenby, on prie encore aujourd’hui chaque Chabbat.",
+    "geo": "Tel Aviv est située au bord de la Méditerranée, presque au niveau de la mer : le coucher du soleil calculé ici est donc très proche de celui que l’on voit à l’œil nu au-dessus de la mer. La ville se trouve à l’ouest de Jérusalem, le soleil s’y couche donc quelques minutes plus tard.",
+    "fact": "Tel Aviv a été fondée en 1909 comme quartier juif à côté de Jaffa, et elle est devenue la grande ville du Goush Dan. Dans les anciennes synagogues du centre-ville, comme la Grande Synagogue de la rue Allenby, on prie encore aujourd’hui chaque Chabbat.",
     "q": [
-      "Pourquoi Chabbat entre-t-il plus tard à Tel-Aviv qu’à Jérusalem ?",
-      "Pour deux raisons. À Tel-Aviv, on allume généralement 20 minutes avant le coucher du soleil, et à Jérusalem 40 minutes avant ; de plus, Tel-Aviv est située plus à l’ouest, le soleil s’y couche donc quelques minutes plus tard."
+      "Pourquoi Chabbat entre-t-il plus tard à Tel Aviv qu’à Jérusalem ?",
+      "Pour deux raisons. À Tel Aviv, on allume généralement 20 minutes avant le coucher du soleil, et à Jérusalem 40 minutes avant ; de plus, Tel Aviv est située plus à l’ouest, le soleil s’y couche donc quelques minutes plus tard."
     ]
   },
   "haifa": {
@@ -26,15 +26,15 @@ module.exports = {
     ]
   },
   "beer-sheva": {
-    "geo": "Beer-Sheva est la grande ville du Néguev, à environ 260 mètres d’altitude. Elle est située plus au sud que la plupart des villes du pays : la différence entre un Chabbat d’hiver et un Chabbat d’été y est donc un peu plus faible que dans le nord.",
-    "fact": "Le nom de la ville apparaît déjà dans le livre de la Genèse : Abraham y conclut une alliance avec Avimélekh et creusa un puits, « c’est pourquoi on appela ce lieu Beer-Sheva » (Genèse 21). Isaac et Jacob habitèrent eux aussi à Beer-Sheva, et c’est de là que Jacob partit pour Haran.",
+    "geo": "Beer Sheva est la grande ville du Néguev, à environ 260 mètres d’altitude. Elle est située plus au sud que la plupart des villes du pays : la différence entre un Chabbat d’hiver et un Chabbat d’été y est donc un peu plus faible que dans le nord.",
+    "fact": "Le nom de la ville apparaît déjà dans le livre de la Genèse : Abraham y conclut une alliance avec Avimélekh et creusa un puits, « c’est pourquoi on appela ce lieu Beer Sheva » (Genèse 21). Isaac et Jacob habitèrent eux aussi à Beer Sheva, et c’est de là que Jacob partit pour Haran.",
     "q": [
-      "D’où vient le nom de Beer-Sheva ?",
-      "Du livre de la Genèse : Abraham et Avimélekh s’y prêtèrent serment près d’un puits qu’Abraham avait creusé, et c’est pourquoi le lieu fut appelé Beer-Sheva (Genèse 21, 31)."
+      "D’où vient le nom de Beer Sheva ?",
+      "Du livre de la Genèse : Abraham et Avimélekh s’y prêtèrent serment près d’un puits qu’Abraham avait creusé, et c’est pourquoi le lieu fut appelé Beer Sheva (Genèse 21, 31)."
     ]
   },
   "petah-tikva": {
-    "geo": "Petah Tikva est située dans la plaine côtière, à l’est de Tel-Aviv, et le soleil s’y couche presque en même temps que dans l’ensemble du Goush Dan. L’écart avec Tel-Aviv est inférieur à une minute.",
+    "geo": "Petah Tikva est située dans la plaine côtière, à l’est de Tel Aviv, et le soleil s’y couche presque en même temps que dans l’ensemble du Goush Dan. L’écart avec Tel Aviv est inférieur à une minute.",
     "fact": "Petah Tikva a été fondée en 1878 et on l’appelle « la mère des mochavot », car elle est la première colonie agricole du nouveau Yichouv. Son nom est tiré d’Osée, chapitre 2 : « et la vallée d’Akhor, comme une porte d’espérance ».",
     "q": [
       "Pourquoi appelle-t-on Petah Tikva la mère des mochavot ?",
@@ -42,7 +42,7 @@ module.exports = {
     ]
   },
   "rishon-lezion": {
-    "geo": "Rishon LeZion est située dans la plaine côtière, au sud de Tel-Aviv et près de la mer. Le soleil s’y couche presque en même temps qu’à Holon et à Bat Yam.",
+    "geo": "Rishon LeZion est située dans la plaine côtière, au sud de Tel Aviv et près de la mer. Le soleil s’y couche presque en même temps qu’à Holon et à Bat Yam.",
     "fact": "Rishon LeZion a été fondée en 1882 ; c’est l’une des premières mochavot de la première Alyah. Son nom est tiré du livre d’Isaïe : « Le premier à Sion : les voici, les voici » (Isaïe 41, 27).",
     "q": [
       "D’où vient le nom de Rishon LeZion ?",
@@ -66,7 +66,7 @@ module.exports = {
     ]
   },
   "bnei-brak": {
-    "geo": "Bnei Brak est située dans la plaine côtière, contiguë à Tel-Aviv et à Ramat Gan. L’écart des horaires de Chabbat avec les villes voisines est inférieur à une minute.",
+    "geo": "Bnei Brak est située dans la plaine côtière, contiguë à Tel Aviv et à Ramat Gan. L’écart des horaires de Chabbat avec les villes voisines est inférieur à une minute.",
     "fact": "Le nom de Bnei Brak apparaît dans le livre de Josué (19, 45), dans le territoire de la tribu de Dan. La Haggada de Pessah raconte que Rabbi Éliézer, Rabbi Yehochoua, Rabbi Élazar ben Azaria, Rabbi Akiva et Rabbi Tarfon étaient attablés à Bnei Brak et racontèrent la sortie d’Égypte toute la nuit. La ville nouvelle a été fondée en 1924.",
     "q": [
       "Où Bnei Brak est-elle mentionnée dans la Haggada ?",
@@ -74,15 +74,15 @@ module.exports = {
     ]
   },
   "holon": {
-    "geo": "Holon est située dans le Goush Dan, à l’est de Bat Yam et au sud de Tel-Aviv, sur un sol sablonneux d’où vient son nom. Le soleil s’y couche presque à la même minute qu’à Tel-Aviv.",
+    "geo": "Holon est située dans le Goush Dan, à l’est de Bat Yam et au sud de Tel Aviv, sur un sol sablonneux d’où vient son nom. Le soleil s’y couche presque à la même minute qu’à Tel Aviv.",
     "fact": "Le nom de Holon apparaît dans la Bible comme celui d’une ville du territoire de Juda (Josué 15, 51). La ville nouvelle est née dans les années 1930 de plusieurs quartiers établis sur les dunes, d’où aussi son nom.",
     "q": [
-      "Quelle est la différence entre les horaires de Chabbat à Holon et à Tel-Aviv ?",
+      "Quelle est la différence entre les horaires de Chabbat à Holon et à Tel Aviv ?",
       "Elle est très faible : en général la même minute, ou une minute d’écart. Les deux villes sont presque à la même longitude et proches de la mer."
     ]
   },
   "ramat-gan": {
-    "geo": "Ramat Gan est située dans le Goush Dan, à l’est de Tel-Aviv et contiguë à Bnei Brak. L’écart des horaires de Chabbat avec ses voisines est inférieur à une minute.",
+    "geo": "Ramat Gan est située dans le Goush Dan, à l’est de Tel Aviv et contiguë à Bnei Brak. L’écart des horaires de Chabbat avec ses voisines est inférieur à une minute.",
     "fact": "Ramat Gan a été fondée en 1921 comme colonie agricole sous le nom d’« Ir Ganim » (la cité-jardin), puis elle est devenue une grande ville du Goush Dan. La ville compte des dizaines de synagogues, et les quartiers voisins de Bnei Brak réunissent un grand nombre de communautés.",
     "q": [
       "Les horaires de Chabbat à Ramat Gan sont-ils les mêmes qu’à Bnei Brak ?",
@@ -122,15 +122,15 @@ module.exports = {
     ]
   },
   "modiin": {
-    "geo": "Modiin est située entre la Chefela et les monts de Jérusalem, à mi-chemin entre Jérusalem et Tel-Aviv. Ses horaires de Chabbat se situent entre ceux des deux villes.",
-    "fact": "Modiin est la ville de Mattathias le Cohen et de ses fils les Hasmonéens ; c’est de là qu’est partie la révolte contre les Grecs dont nous nous souvenons à Hanouka (I Maccabées, chapitre 2). La ville nouvelle a été construite dans les années 1990, près du site antique.",
+    "geo": "Modiine est située entre la Chefela et les monts de Jérusalem, à mi-chemin entre Jérusalem et Tel Aviv. Ses horaires de Chabbat se situent entre ceux des deux villes.",
+    "fact": "Modiine est la ville de Mattathias le Cohen et de ses fils les Hasmonéens ; c’est de là qu’est partie la révolte contre les Grecs dont nous nous souvenons à Hanouka (I Maccabées, chapitre 2). La ville nouvelle a été construite dans les années 1990, près du site antique.",
     "q": [
-      "Quel est le lien entre Modiin et Hanouka ?",
-      "Mattathias le Cohen et ses fils, Juda Maccabée et ses frères, sont partis de Modiin pour se révolter contre les Grecs, révolte au terme de laquelle le Temple fut purifié. C’est ce que raconte le premier livre des Maccabées."
+      "Quel est le lien entre Modiine et Hanouka ?",
+      "Mattathias le Cohen et ses fils, Juda Maccabée et ses frères, sont partis de Modiine pour se révolter contre les Grecs, révolte au terme de laquelle le Temple fut purifié. C’est ce que raconte le premier livre des Maccabées."
     ]
   },
   "herzliya": {
-    "geo": "Herzliya est située au bord de la mer, dans le sud du Sharon, au nord de Tel-Aviv. Le soleil s’y couche presque à la même minute qu’à Tel-Aviv.",
+    "geo": "Herzliya est située au bord de la mer, dans le sud du Sharon, au nord de Tel Aviv. Le soleil s’y couche presque à la même minute qu’à Tel Aviv.",
     "fact": "Herzliya a été fondée en 1924 comme mochava et porte le nom de Theodor (Binyamin Zeev) Herzl. La ville compte des quartiers anciens à côté de nouveaux quartiers au bord de la mer.",
     "q": [
       "En l’honneur de qui Herzliya est-elle nommée ?",
@@ -154,7 +154,7 @@ module.exports = {
     ]
   },
   "hadera": {
-    "geo": "Hadera se trouve dans le nord du Sharon, au bord de la mer, à mi-chemin entre Tel-Aviv et Haïfa. Elle est située au nord de l’agglomération de Tel-Aviv : en hiver, Chabbat s’y termine donc un peu plus tôt, et en été un peu plus tard.",
+    "geo": "Hadera se trouve dans le nord du Sharon, au bord de la mer, à mi-chemin entre Tel Aviv et Haïfa. Elle est située au nord de l’agglomération de Tel Aviv : en hiver, Chabbat s’y termine donc un peu plus tôt, et en été un peu plus tard.",
     "fact": "Hadera a été fondée en 1891 sur des terres marécageuses. Les pionniers ont asséché les marais, et beaucoup d’entre eux sont tombés malades et sont morts du paludisme. C’est aujourd’hui la plus grande ville entre le Sharon et le Carmel.",
     "q": [
       "Quand Hadera a-t-elle été fondée ?",
@@ -162,7 +162,7 @@ module.exports = {
     ]
   },
   "lod": {
-    "geo": "Lod se trouve dans la Shéphéla, à l’est de l’agglomération de Tel-Aviv et près de l’aéroport. Elle est située un peu à l’est de Tel-Aviv : le soleil s’y couche donc environ une demi-minute plus tôt.",
+    "geo": "Lod se trouve dans la Shéphéla, à l’est de l’agglomération de Tel Aviv et près de l’aéroport. Elle est située un peu à l’est de Tel Aviv : le soleil s’y couche donc environ une demi-minute plus tôt.",
     "fact": "Lod est une ville antique mentionnée dans la Bible (I Chroniques 8, 12). À l’époque de la Michna, de grands Sages y vivaient, parmi lesquels Rabbi Éliézer ben Hourkanos et Rabbi Tarfon, et la ville abritait une importante maison d’étude.",
     "q": [
       "Quels Sages vivaient à Lod ?",
@@ -178,7 +178,7 @@ module.exports = {
     ]
   },
   "kiryat-gat": {
-    "geo": "Kiryat Gat se trouve dans le sud de la Shéphéla, sur la route du Néguev. Elle est située au sud de l’agglomération de Tel-Aviv : en hiver, Chabbat y commence donc un peu plus tard que dans le nord.",
+    "geo": "Kiryat Gat se trouve dans le sud de la Shéphéla, sur la route du Néguev. Elle est située au sud de l’agglomération de Tel Aviv : en hiver, Chabbat y commence donc un peu plus tard que dans le nord.",
     "fact": "Kiryat Gat a été fondée en 1954 pour servir de centre à la région de Lakhich. Son nom vient de Gath, antique cité philistine mentionnée dans la Bible, la ville de Goliath.",
     "q": [
       "Quand Kiryat Gat a-t-elle été fondée ?",
@@ -186,7 +186,7 @@ module.exports = {
     ]
   },
   "dimona": {
-    "geo": "Dimona se trouve dans le Néguev, à environ 550 mètres d’altitude, au sud-est de Beer-Sheva. En raison de cette altitude, on y voit le soleil encore un peu après l’heure du coucher calculée ici pour un horizon plat.",
+    "geo": "Dimona se trouve dans le Néguev, à environ 550 mètres d’altitude, au sud-est de Beer Sheva. En raison de cette altitude, on y voit le soleil encore un peu après l’heure du coucher calculée ici pour un horizon plat.",
     "fact": "Dimona a été fondée en 1955. Son nom figure dans le livre de Josué, dans la liste des villes de la tribu de Juda situées dans le Néguev (Josué 15, 22).",
     "q": [
       "Où Dimona est-elle mentionnée dans la Bible ?",
