@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_kitzur_url_en",
+ "title": "Shorten URL free – a short web address in a second | Gilad Rachamim's tools",
+ "description": "Shorten URL for free: turn a long web address into a short one with your own name, a QR code and click counts. No sign-up, no ads, and it never expires.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the difference between an address, a link and a URL?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In practice they are the same thing. A URL is the address of a page on the internet, and a link is an address you can click.\"}}, {\"@type\": \"Question\", \"name\": \"How do I shorten a web address?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste it into the box at the top of the page and press \\\"Shorten the link\\\". You get a short address to copy and share.\"}}, {\"@type\": \"Question\", \"name\": \"Can I see where a short URL leads?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Add + to the end of the short address and you see a preview page with the full address.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a limit on the length of the address?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, up to 2,000 characters. A longer address is not accepted.\"}}, {\"@type\": \"Question\", \"name\": \"Which addresses are not accepted?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"IP addresses, local servers, links that are already shortened, executable files and sites marked as malicious.\"}}, {\"@type\": \"Question\", \"name\": \"Does the short URL expire?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It works until you delete it.\"}}, {\"@type\": \"Question\", \"name\": \"Can I shorten several addresses at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, up to 20, in the \\\"Several links\\\" tab.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The tool is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-en.js\" defer></script>",
+ "og_title": "Shorten URL – free",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computer and phone tools (Hebrew)",
+   "/kelim/machshev/"
+  ],
+  [
+   "URL shortener",
+   "/kelim/machshev/kitzur-kishurim/en/"
+  ],
+  [
+   "Shorten URL",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Shorten URL for free, no sign-up</h1>
+  <p class="sub">Paste a long address and get a short one that you can send or print, and you can check where it leads before clicking.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Free, no sign-up, no ads, unlimited. The short link doesn't expire, and you can see how many people clicked it.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">One link</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Several links</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Paste your long link here</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Paste</button></div>
+      <label for="kz-alias">Your own name for the link (optional)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Shorten the link</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">One link per line (up to 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Shorten them all</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">WhatsApp phone number</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Pre-written message (optional)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Hi, I'd like details about..."></textarea>
+      <label for="kz-wa-alias">Your own name for the link (optional)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Create a short WhatsApp link</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">My links</h2>
+    <p class="kz-hint">The list is saved in this browser only. To manage a link from another device, use the "Management link" on its card.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Report a dangerous or misleading short link</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">The short link you want to report</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Send report</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/en/">Need a QR code with colors and a logo? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What URL shortening is and how to do it</h2>
+  <p>A web address, or URL, is what appears in your browser's address bar. Addresses of articles, products and posts often turn into long lines full of symbols and codes. Shortening a URL creates a short address that leads to the same page, so it is easy to send, read out loud and print. Paste the long address into the box at the top of the page, press "Shorten the link", and you get an address like s.hakelim.com/code. Free, with no sign-up and no ads.</p>
+  <h3>What is inside a web address</h3>
+  <p>An address has several parts: the protocol, such as https; the site name, such as hakelim.com; the path to the page; and sometimes, after a question mark, parameters such as where the visitor came from. Campaign addresses tend to be long because of these parameters. The short address keeps all of them, and the browser gets the full address when someone clicks.</p>
+  <h3>When it is worth shortening an address</h3>
+  <p>When the address will be printed, for example on a business card, a sign or a flyer. When it will be said out loud, in a class or a lecture. When there is a character limit. And whenever you want to measure how many people clicked. Do not shorten an address that is already short, or one that leads somewhere sensitive.</p>
+  <h3>How to check where a short URL leads</h3>
+  <p>The problem with short addresses is that you cannot see the destination. With ours, add + to the end of the short address, for example s.hakelim.com/name+, and you see a preview page with the full address without visiting it. This is also useful for links you receive in messages from people you do not know.</p>
+  <h3>Which addresses cannot be shortened</h3>
+  <p>IP addresses, local servers, addresses that contain a username and password, links already shortened by another service and executable files are not accepted. Sites that a filtering service marks as malicious will not be shortened. The address itself must start with http or https and be no longer than 2,000 characters.</p>
+  <h3>Shorten several URLs at once</h3>
+  <p>In the "Several links" tab you can paste up to 20 addresses, one per line. You get a table with the original and short addresses, and you can copy them all together. This suits anyone preparing a source list, a report or a newsletter.</p>
+  <h3>Editing the address after shortening</h3>
+  <p>The short address is not tied to its destination forever. If you move the page to a new address, "Edit destination" updates the target, and the short address you already printed or sent keeps working. All you need is the "management link" saved in your list.</p>
+  <h3>What is saved when you shorten an address</h3>
+  <p>We save the address, the code and the number of clicks per day. Your IP address is not saved as it is, only in encrypted form, for rate limiting. Full details are on our<a href="/kelim/pratiut/">privacy page (Hebrew)</a>.</p>
+  <p>For the full tool, see<a href="/kelim/machshev/kitzur-kishurim/en/">URL shortener</a>. For social networks there is <a href="/kelim/machshev/kitzur-kishurim/link/en/">Link shortener</a>, and for WhatsApp, read about <a href="/kelim/machshev/kitzur-kishurim/whatsapp/en/">shortening a link for WhatsApp</a>. For a QR code of an address: <a href="/esek/qr/en/">Create a QR code</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the difference between an address, a link and a URL?</summary><p>In practice they are the same thing. A URL is the address of a page on the internet, and a link is an address you can click.</p></details>
+  <details><summary>How do I shorten a web address?</summary><p>Paste it into the box at the top of the page and press "Shorten the link". You get a short address to copy and share.</p></details>
+  <details><summary>Can I see where a short URL leads?</summary><p>Yes. Add + to the end of the short address and you see a preview page with the full address.</p></details>
+  <details><summary>Is there a limit on the length of the address?</summary><p>Yes, up to 2,000 characters. A longer address is not accepted.</p></details>
+  <details><summary>Which addresses are not accepted?</summary><p>IP addresses, local servers, links that are already shortened, executable files and sites marked as malicious.</p></details>
+  <details><summary>Does the short URL expire?</summary><p>No. It works until you delete it.</p></details>
+  <details><summary>Can I shorten several addresses at once?</summary><p>Yes, up to 20, in the "Several links" tab.</p></details>
+  <details><summary>Do I need to sign up?</summary><p>No. The tool is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

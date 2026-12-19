@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_pdf_jpg_en",
+ "title": "PDF to JPG: Free Converter, No Upload | Gilad Rachamim's Tools",
+ "description": "PDF to JPG free in your browser: every page becomes a JPG or PNG, one by one or as a ZIP. Nothing is uploaded, so personal documents are safe. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#f0a868}.kd-box .ok{color:#6fd28a}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.6rem;margin-top:.6rem}.pj-item{display:flex;flex-direction:column;align-items:center;gap:.3rem;color:var(--parchment);text-decoration:none;font-size:.8rem;border:1px solid var(--line);border-radius:10px;padding:.4rem}.pj-item img{max-width:100%;height:auto;background:#fff;border-radius:4px}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I convert a PDF to JPG on my phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open this page in your phone’s browser, choose the PDF file, choose JPG and press “Convert to images”. Then download, or share straight to WhatsApp. There is no app to install.\"}}, {\"@type\": \"Question\", \"name\": \"How do I convert just one page of the PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose “Only certain pages” and type the page number, for example 3. Several pages work too: 1-3, 5. Every page comes out as a separate image.\"}}, {\"@type\": \"Question\", \"name\": \"JPG or PNG – which is better?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"JPG is small and convenient for sending and for uploading to websites. PNG is sharper for small text, tables and drawings, but the file is larger.\"}}, {\"@type\": \"Question\", \"name\": \"How do I get a high-quality image?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose “For printing” (300 DPI). An A4 page comes out about 2,480 pixels wide, enough for full-size printing.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to convert a certificate or an ID card?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The conversion happens inside your browser, and the file is not sent to any server. There is no sign-up and we store nothing.\"}}, {\"@type\": \"Question\", \"name\": \"Can I convert images back to PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with a separate tool: images to PDF, which combines several photos into one PDF file.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a watermark or a limit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Free, with no watermark, no limit on the number of files, no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-pdf-jpg-en.js\" defer></script>",
+ "og_title": "PDF to JPG or PNG – free, with no upload",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computer and phone tools (Hebrew)",
+   "/kelim/machshev/"
+  ],
+  [
+   "PDF to image",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>PDF to JPG – every page as a JPG or PNG, right in your browser</h1>
+  <p class="sub">Choose a PDF, choose the quality and download an image of every page. The file stays on your device.</p>
+</header>
+
+<div class="tool" id="pj-tool">
+  <p class="kd-safe">🔒 Your file is not uploaded anywhere: the conversion happens inside your phone or computer.</p>
+  <label class="kd-drop" id="pj-drop" for="pj-file"><b>📄 Choose a PDF file</b>On a computer you can also drag it here.<input id="pj-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <p class="kd-info" id="pj-info" aria-live="polite">Sample file: Documents for accountant.pdf · 6 pages</p>
+  <fieldset class="kd-modes"><legend>Image type</legend>
+    <label><input type="radio" name="pj-fmt" value="jpg" checked> JPG (small, for sending)</label>
+    <label><input type="radio" name="pj-fmt" value="png"> PNG (sharp, for text and drawings)</label>
+  </fieldset>
+  <fieldset class="kd-modes"><legend>Quality</legend>
+    <label><input type="radio" name="pj-dpi" value="100"> Standard (100)</label>
+    <label><input type="radio" name="pj-dpi" value="150" checked> Good (150)</label>
+    <label><input type="radio" name="pj-dpi" value="300"> For printing (300)</label>
+  </fieldset>
+  <fieldset class="kd-modes"><legend>Which pages</legend>
+    <label><input type="radio" name="pj-which" value="all" checked> All pages</label>
+    <label><input type="radio" name="pj-which" value="some"> Only certain pages</label>
+  </fieldset>
+  <div class="field" id="pj-rf" hidden><label for="pj-ranges">Page numbers (for example 1-3, 5)</label><input id="pj-ranges" type="text" dir="ltr" inputmode="numeric" autocomplete="off" value="1"></div>
+  <p class="kd-plan" id="pj-plan" aria-live="polite">You’ll get 6 JPG images – one image per page, all together in a ZIP file · 150 DPI</p>
+  <div class="kd-row"><button class="btn btn-gold" type="button" id="pj-go">🖼️ Convert to images</button></div>
+  <div class="kd-box" id="pj-box" hidden aria-live="polite">
+    <div class="kd-big" id="pj-size"></div>
+    <p id="pj-msg"></p>
+    <div class="kd-row"><a class="btn btn-gold" id="pj-dl" href="#" hidden>⬇️ Download</a> <button type="button" class="btn btn-line" id="pj-share" hidden>Share</button></div>
+    <div class="pj-grid" id="pj-grid"></div>
+  </div>
+  <p class="disclaimer">The conversion runs in your browser using PDF.js (open source by Mozilla). No file is sent to a server.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="PDF to JPG free, without uploading the file to any website: https://hakelim.com/kelim/machshev/pdf-jpg/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/machshev/tzilumim/en/">🖼️ Image to PDF</a> · <a href="/kelim/machshev/pitzul-pdf/en/">Split PDF</a> · <a href="/kelim/machshev/ichud-pdf/en/">Merge PDF</a> · <a href="/kelim/machshev/pdf/">Compress PDF (Hebrew)</a> · <a href="/kelim/machshev/kelei-pdf/en/">All PDF tools</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">PDF to JPG without uploading your file</h2>
+  <p>Need to send a page of a PDF as a picture on WhatsApp, upload a certificate to a site that only accepts JPG, or put a page of a document into a presentation or post? Choose the file, pick JPG or PNG and the quality, and press “Convert to images”. Every page of the PDF becomes a separate image: when there are several pages you get them all together in one ZIP file, and you can also click a single image to download just that one. A 6-page sample file is already waiting when the page opens, so you can see exactly what comes out before you choose a file of your own.</p>
+  <p>The important difference: the conversion happens inside the browser, on your device. The file is not sent to any server – not ours and not anyone else’s. So it is safe to convert even a pay slip, an ID card, a contract or a medical document. There is no sign-up, no watermark on the images, no limit on the number of files and no ads.</p>
+  <h2>How to convert PDF to JPG, step by step</h2>
+  <ul>
+    <li><b>Choose a PDF file</b> From your phone or computer. On a computer you can simply drag the file into the box.</li>
+    <li><b>Choose the image type:</b> JPG for sending and uploading to websites, PNG for a document with lots of small text or a drawing.</li>
+    <li><b>Choose the quality:</b> Standard for viewing on a phone, Good for most uses, For printing when you need full sharpness.</li>
+    <li><b>Choose the pages:</b> All pages, or only what you need – for example <span dir="ltr">1-3, 5</span>.</li>
+    <li><b>Press “Convert to images”</b> and download: a single image directly, or several images in a ZIP file. On a phone you can also share straight to WhatsApp.</li>
+  </ul>
+  <h2>PDF to JPG converter</h2>
+  <p>JPG is the image type that every phone, computer, website and app recognizes, and it keeps the file small. That is why it is the default: a one-page document at “Good” quality usually comes out at a few hundred kilobytes, which suits email and online forms that limit file size. The background of every page is painted white, so even a PDF with a transparent background looks like a normal page in the image.</p>
+  <h2>PDF to PNG – for sharp text and drawings</h2>
+  <p>PNG keeps every pixel exactly, without the JPG compression that can slightly smear small letters and thin lines. Choose PNG when you convert a drawing, an apartment plan, a dense table, a scan of a Gemara page or any document where readable letters matter more than file size. The file comes out larger, so for ordinary sending on WhatsApp JPG is more convenient.</p>
+  <h2>High-quality PDF to JPG</h2>
+  <p>Quality is measured in DPI – how many dots fit into each inch of the page. At “Standard” (100) an A4 page comes out about 830 pixels wide, enough for viewing on a phone screen. At “Good” (150) it comes out about 1,240 pixels wide, which is what most websites and forms expect. At “For printing” (300) the page comes out about 2,480 pixels wide – sharp enough for full-size printing or for enlarging a small detail. A very large page, such as an A0 drawing, is scaled down slightly and automatically so your phone can handle it, and the tool tells you when that happens.</p>
+  <h2>Convert a PDF file to JPG free, on your phone too</h2>
+  <p>The tool works in your phone’s browser just as it does on a computer – on Android, Samsung and iPhone – with no app to install. On iPhone, after downloading, you can save a single image to Photos from the share button, and a ZIP file opens in the “Files” app with a tap. On Android the files are saved in the Downloads folder. With a very long document (hundreds of pages) at high quality, conversion on a phone takes a while, so it is better to choose only the pages you need.</p>
+  <h2>How to send a PDF as a picture on WhatsApp</h2>
+  <p>WhatsApp can send a PDF as a document, but not everyone who receives it opens it comfortably, and you can’t put a PDF in a Status at all. Convert the page you want to an image, then on your phone tap “Share” and choose the chat – the picture appears right in the chat. Tip: if the document must stay readable after WhatsApp compresses it, choose “For printing” quality, and in WhatsApp itself choose to send in HD.</p>
+  <h2>The other direction: images to PDF</h2>
+  <p>Need it the other way round – several photos of a document inside one PDF file? We have a separate tool for <a href="/kelim/machshev/tzilumim/en/">converting images to PDF</a>. There are also more <a href="/kelim/machshev/kelei-pdf/en/">free PDF tools</a>: <a href="/kelim/machshev/ichud-pdf/en/">Merge PDF</a> to combine several files into one, <a href="/kelim/machshev/pitzul-pdf/en/">Split PDF</a> to extract pages, <a href="/kelim/machshev/pdf/">Compress PDF (Hebrew)</a> for a file that is too large, and <a href="/kelim/machshev/pdf-word/en/">Convert PDF to Word</a> when you need to edit the text.</p>
+  <h2>Scanned or password-protected PDF – what to do</h2>
+  <p>A scanned PDF is really a set of pictures inside a file, and the conversion works on it very well – every scanned page comes out as an image. The tool cannot read a file that is locked with a password needed to open it: first open it in a program that knows the password, save a copy without the password, and convert the copy. A damaged file that doesn’t open in other programs won’t open here either, and the tool will tell you so.</p>
+  <h2>What is saved on your device</h2>
+  <p>The tool only remembers your last choice of image type and quality, so you don’t have to choose again next time. The files themselves, the file names and the images are not saved or sent anywhere. Close the page and everything is cleared from the browser’s memory.</p>
+  <p>PDF to JPG is part of Gilad Rachamim's tools project: free, unlimited, no sign-up, no ads, a non-profit chesed project.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I convert a PDF to JPG on my phone?</summary><p>Open this page in your phone’s browser, choose the PDF file, choose JPG and press “Convert to images”. Then download, or share straight to WhatsApp. There is no app to install.</p></details>
+  <details><summary>How do I convert just one page of the PDF?</summary><p>Choose “Only certain pages” and type the page number, for example 3. Several pages work too: 1-3, 5. Every page comes out as a separate image.</p></details>
+  <details><summary>JPG or PNG – which is better?</summary><p>JPG is small and convenient for sending and for uploading to websites. PNG is sharper for small text, tables and drawings, but the file is larger.</p></details>
+  <details><summary>How do I get a high-quality image?</summary><p>Choose “For printing” (300 DPI). An A4 page comes out about 2,480 pixels wide, enough for full-size printing.</p></details>
+  <details><summary>Is it safe to convert a certificate or an ID card?</summary><p>Yes. The conversion happens inside your browser, and the file is not sent to any server. There is no sign-up and we store nothing.</p></details>
+  <details><summary>Can I convert images back to PDF?</summary><p>Yes, with a separate tool: images to PDF, which combines several photos into one PDF file.</p></details>
+  <details><summary>Is there a watermark or a limit?</summary><p>No. Free, with no watermark, no limit on the number of files, no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

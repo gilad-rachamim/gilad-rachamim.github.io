@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_word_pdf_en",
+ "title": "Word to PDF, Free: Correct Hebrew, No File Upload | Gilad Rachamim's tools",
+ "description": "Word to PDF for free, with no sign-up and no file upload. Right-to-left Hebrew stays correct, with a preview before download. For phone and computer.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#wp [hidden]{display:none!important}.wp-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.5rem 1rem;cursor:pointer;color:var(--parchment)}.wp-drop.on{background:rgba(216,178,90,.12)}.wp-drop b{display:block;font-size:1.25rem;margin-bottom:.2rem;color:var(--cream)}.wp-safe{font-size:.92rem;color:var(--muted)}.wp-msg{min-height:1.4rem;margin:.6rem 0;color:var(--parchment)}.wp-msg.ok{color:#6fd28a}.wp-msg.warn{color:#f0a868}#wp-list{list-style:none;padding:0;margin:.6rem 0;display:flex;gap:.5rem;overflow-x:auto}#wp-list li{flex:0 0 auto}#wp-list button{max-width:12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--parchment);padding:.3rem .8rem;cursor:pointer}#wp-list li.on button{border-color:var(--gold);color:var(--cream)}.wp-acts{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}.wp-acts button{min-height:44px}.wp-scroll{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#e9e9e9;padding:.4rem}.wp-scroll .docx-wrapper{background:transparent!important;padding:8px 0!important}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is my file uploaded to the internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The conversion happens inside the browser on your phone or computer. The file is not sent to any server, so you can also convert personal documents, contracts and CVs.\"}}, {\"@type\": \"Question\", \"name\": \"Does Hebrew come out correctly, right to left?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The tool shows the document as it is in Word, including right-to-left direction, tables and mixed Hebrew and English. You can always see the preview before downloading and make sure everything is in place.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between \\\"Download PDF\\\" and \\\"Print / Save as PDF\\\"?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"\\\"Download PDF\\\" creates a PDF file directly, with each page saved as an image, so you cannot select or search its text. \\\"Print / Save as PDF\\\" opens the browser's print window, where you choose the Save as PDF destination. The resulting file contains real text you can select, copy and search.\"}}, {\"@type\": \"Question\", \"name\": \"Can I convert several files at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose several docx files, check each one in the preview, and download them one by one or all with one click. There is no limit on the number of files.\"}}, {\"@type\": \"Question\", \"name\": \"Why is an old doc file not supported?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The tool works with docx files, the format used by recent versions of Word. Open an old doc file in Word, choose \\\"Save As\\\" with the docx file type, and then upload it here.\"}}, {\"@type\": \"Question\", \"name\": \"Can I convert PDF to Word?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not on this page. Here you convert Word to PDF. For working with PDF files, the tools include Merge PDF and Compress PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Are tables and images kept?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Tables, images, headers and footers and numbered lists are shown as in the original document. Documents with very complex formatting, for example floating objects or special fonts, may look slightly different, so check the preview.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, no sign-up, unlimited and no ads, as part of Gilad Rachamim's tools project.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-word-pdf-en.js\" defer></script>",
+ "og_title": "Word to PDF – free, correct Hebrew, no upload",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Computer and phone tools (Hebrew)",
+   "/kelim/machshev/"
+  ],
+  [
+   "Convert Word to PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Convert Word to PDF</h1>
+  <p class="sub">Choose a Word file, see how the PDF will look, and download it. Hebrew comes out right to left, and the file is not uploaded to any website.</p>
+</header>
+<div class="tool" id="wp">
+  <p class="wp-safe">🔒 The file is not uploaded to any server: the conversion happens inside your phone or computer.</p>
+  <label class="wp-drop" id="wp-drop" for="wp-file"><b>📄 Choose a Word file</b>A docx file. You can pick several at once. On a computer you can drag them here.<input id="wp-file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden></label>
+  <p class="wp-msg" id="wp-msg" aria-live="polite"></p>
+  <div id="wp-listwrap" hidden><ul id="wp-list"></ul></div>
+  <div id="wp-box" hidden>
+    <div class="wp-acts">
+      <button class="btn btn-gold" type="button" id="wp-dl" disabled>⬇️ Download PDF</button>
+      <button class="btn btn-line" type="button" id="wp-print" disabled>🖨️ Print / Save as PDF (selectable text)</button>
+      <button class="btn btn-line" type="button" id="wp-all" hidden>Download all</button>
+      <button class="btn btn-line" type="button" id="wp-rm" disabled>Remove</button>
+    </div>
+    <div class="wp-scroll"><div id="wp-prev"></div><div id="wp-style"></div></div>
+  </div>
+</div>
+<p class="sub" style="text-align:center">Need the opposite direction? <a href="/kelim/machshev/pdf-word/en/">Convert PDF to Word</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Word to PDF without uploading the file to any website</h2>
+  <p>Want to send a Word document that looks the same to everyone, or submit a form that accepts only PDF? This page converts a Word file to PDF inside your browser. The file is not sent to any server, there is no sign-up, no watermark and no limit on the number of files.</p>
+  <h3>How to convert a Word file to PDF</h3>
+  <p>Choose the docx file from your phone or computer. The page shows the document as it looks in Word, and then you have two options. "Download PDF" creates the file directly and downloads it. "Print / Save as PDF" opens the browser's print window, where you choose the "Save as PDF" destination, and the resulting file contains real text.</p>
+  <h3>Correct Hebrew, right to left</h3>
+  <p>The most common conversion problem is reversed Hebrew or letters breaking in the middle of a line, especially when the document also has numbers and English. The tool shows the document with its original text direction, including right-to-left tables, headings and lists. You can always check the preview before downloading, instead of finding a problem only after the file has been sent.</p>
+  <h3>Which option to choose</h3>
+  <p>Direct download is fast and suits almost any document, including forms and certificates, but each page is saved as an image, so you cannot select or search its text. Printing to a PDF file gives a PDF you can search, copy text from and use with a screen reader, and it is usually smaller. For a long document, or one you need to search, we recommend printing to a file.</p>
+  <h3>Several files at once</h3>
+  <p>Choose several docx files, check each one in the preview, and download them with one click. This is useful when you need to submit several documents to the same organization, for example a form, a CV and a cover letter.</p>
+  <h3>Tables, images and headings</h3>
+  <p>Tables, images, headers and footers, page numbers and numbered lists are kept as in the document. If the document has very complex formatting, such as floating objects or a special font not installed on the device, there may be small differences, so it’s important to check the preview before downloading.</p>
+  <h3>Old doc files</h3>
+  <p>The tool works with docx, the format Word has used to save documents in recent years. Open an old doc file in Word, choose "Save As" and docx, and come back here.</p>
+  <h3>What to do with the PDF after converting</h3>
+  <p>PDF too big for a form? You can <a class="gold" href="/kelim/machshev/pdf/">compress the PDF file (Hebrew)</a>. Need to attach several documents as one file? <a class="gold" href="/kelim/machshev/ichud-pdf/en/">Merge PDF files</a> also combines images. Have a photo of a document? <a class="gold" href="/kelim/machshev/tmuna/en/">Shrink it here</a>, and if needed, <a class="gold" href="/kelim/machshev/hasarat-reka/en/">remove the background from an image</a>. All the tools in one place: <a class="gold" href="/kelim/machshev/">Computer and phone (Hebrew)</a>.</p>
+  <h3>Privacy</h3>
+  <p>Most conversion sites upload your document to a server. When the document is a contract, a medical certificate or a CV, that is not what you want. Here the document stays with you: the libraries that display it are hosted on the site itself and run on your device.</p>
+  <h3>Why it is free</h3>
+  <p>The tool is part of Gilad Rachamim's tools project: unlimited, no sign-up and no ads.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is my file uploaded to the internet?</summary><p>No. The conversion happens inside the browser on your phone or computer. The file is not sent to any server, so you can also convert personal documents, contracts and CVs.</p></details>
+  <details><summary>Does Hebrew come out correctly, right to left?</summary><p>Yes. The tool shows the document as it is in Word, including right-to-left direction, tables and mixed Hebrew and English. You can always see the preview before downloading and make sure everything is in place.</p></details>
+  <details><summary>What is the difference between "Download PDF" and "Print / Save as PDF"?</summary><p>"Download PDF" creates a PDF file directly, with each page saved as an image, so you cannot select or search its text. "Print / Save as PDF" opens the browser's print window, where you choose the Save as PDF destination. The resulting file contains real text you can select, copy and search.</p></details>
+  <details><summary>Can I convert several files at once?</summary><p>Yes. Choose several docx files, check each one in the preview, and download them one by one or all with one click. There is no limit on the number of files.</p></details>
+  <details><summary>Why is an old doc file not supported?</summary><p>The tool works with docx files, the format used by recent versions of Word. Open an old doc file in Word, choose "Save As" with the docx file type, and then upload it here.</p></details>
+  <details><summary>Can I convert PDF to Word?</summary><p>Not on this page. Here you convert Word to PDF. For working with PDF files, the tools include Merge PDF and Compress PDF.</p></details>
+  <details><summary>Are tables and images kept?</summary><p>Yes. Tables, images, headers and footers and numbered lists are shown as in the original document. Documents with very complex formatting, for example floating objects or special fonts, may look slightly different, so check the preview.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, no sign-up, unlimited and no ads, as part of Gilad Rachamim's tools project.</p></details>
+</section>
+<!--/seo-txt-->

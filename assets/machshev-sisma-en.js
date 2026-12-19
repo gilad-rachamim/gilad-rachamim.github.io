@@ -48,7 +48,7 @@
   }
   function when(sec) {
     if (sec < 1) return 'less than a second';
-    var U = [[1, 'second', 'seconds'], [60, 'one minute', 'minutes'], [3600, 'שעה', 'hours'], [86400, 'day', 'days'], [2629800, 'one month', 'months'], [31557600, 'one year', 'years']];
+    var U = [[1, 'second', 'seconds'], [60, 'one minute', 'minutes'], [3600, 'an hour', 'hours'], [86400, 'day', 'days'], [2629800, 'one month', 'months'], [31557600, 'one year', 'years']];
     var u = U[0];
     U.forEach(function (x) { if (sec >= x[0]) u = x; });
     var n = Math.round(sec / u[0]);

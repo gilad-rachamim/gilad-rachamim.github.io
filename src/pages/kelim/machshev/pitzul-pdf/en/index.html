@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_pitzul_pdf_en",
+ "title": "Split PDF Free: Separate Pages, No Upload | Gilad Rachamim's Tools",
+ "description": "Split PDF free in your browser: choose pages or ranges, split into several files and download. Nothing is uploaded. No sign-up, no ads, no watermark.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#f0a868}.kd-box .ok{color:#6fd28a}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.pz-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.5rem;margin:.6rem 0}.pz-thumbs button{position:relative;border:2px solid var(--line);border-radius:10px;padding:.25rem;background:#fff;cursor:pointer;min-height:44px}.pz-thumbs button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.pz-thumbs canvas{display:block;width:100%;height:auto}.pz-thumbs span{position:absolute;bottom:.25rem;inset-inline-start:.25rem;background:rgba(0,0,0,.7);color:#fff;border-radius:6px;padding:0 .35rem;font-size:.8rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I split a PDF without software?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open this page in your browser, choose the PDF file, choose how to split it (one file per page, by ranges or extracting pages) and press “Split the file”. There is nothing to install, and it works on a phone too.\"}}, {\"@type\": \"Question\", \"name\": \"How do I split a PDF into two files?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose “By ranges” and type, for example, 1-4, 5- . You get two files: pages 1 to 4, and from page 5 to the end. Both files download together in one ZIP file.\"}}, {\"@type\": \"Question\", \"name\": \"How do I extract one page from a PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose “Extract pages into one file” and type the page number, for example 3. You get a new PDF file containing only that page, in the same quality as the original.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to split a personal document on a website?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Here it is safe: the file is not uploaded to any server. The splitting happens inside your browser, so you can split pay slips, contracts and documents with ID numbers too.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a limit on file size or number of pages?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The site sets no limit. The only limit is your device’s memory, and files of hundreds of pages usually work without a problem.\"}}, {\"@type\": \"Question\", \"name\": \"How do I merge the files back together?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Use the merge PDF tool on this site: choose several files, arrange them in the order you want, and get one file – also without uploading anything to the internet.\"}}, {\"@type\": \"Question\", \"name\": \"Is the tool free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, unlimited, no sign-up, no ads and no watermark. It is part of Gilad Rachamim's tools project, a non-profit chesed project.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-pitzul-pdf-en.js\" defer></script>",
+ "og_title": "Split PDF – separate pages into files, free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computer and phone tools (Hebrew)",
+   "/kelim/machshev/"
+  ],
+  [
+   "Split PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Split PDF – separate pages into files, right in your browser</h1>
+  <p class="sub">One file per page, by ranges, or extract selected pages. The file stays with you – nothing is uploaded to the internet.</p>
+</header>
+
+<div class="tool" id="pz-tool">
+  <p class="kd-safe">🔒 Your file is not uploaded anywhere: the splitting happens on your phone or computer.</p>
+  <label class="kd-drop" id="pz-drop" for="pz-file"><b>📄 Choose a PDF file to split</b>On a computer you can also drag the file here.<input id="pz-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <p class="kd-info" id="pz-info" aria-live="polite">Sample file: Documents for accountant.pdf · 6 pages</p>
+  <div class="pz-thumbs" id="pz-thumbs" hidden></div>
+  <fieldset class="kd-modes">
+    <legend>How to split?</legend>
+    <label><input type="radio" name="pz-mode" value="each" checked> One file per page</label>
+    <label><input type="radio" name="pz-mode" value="ranges"> By ranges</label>
+    <label><input type="radio" name="pz-mode" value="pick"> Extract pages into one file</label>
+  </fieldset>
+  <div class="field" id="pz-rf" hidden><label for="pz-ranges">Which pages?</label><input id="pz-ranges" type="text" dir="ltr" inputmode="text" autocomplete="off" value="1-3, 4-6" aria-describedby="pz-rh"><small id="pz-rh">Separate with commas. 1-3 = pages 1 to 3, and 8- = from page 8 to the end. With ranges, each group becomes its own file.</small></div>
+  <p class="kd-plan" id="pz-plan" aria-live="polite"></p>
+  <div class="actions"><button class="btn btn-gold" type="button" id="pz-go">✂️ Split the file</button></div>
+  <div class="kd-box" id="pz-box" hidden aria-live="polite">
+    <div class="kd-big" id="pz-size"></div>
+    <p id="pz-msg"></p>
+    <div class="kd-row"><a class="btn btn-gold" id="pz-dl" href="#" hidden>⬇️ Download the file</a> <button type="button" class="btn btn-line" id="pz-share" hidden>Share</button></div>
+  </div>
+  <p class="disclaimer">The splitting runs in your browser using pdf-lib (open source). The pages come out as in the original, with no watermark.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Split PDF free, without uploading the file to any website: https://hakelim.com/kelim/machshev/pitzul-pdf/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/machshev/ichud-pdf/en/">📎 Merge PDF</a> · <a href="/kelim/machshev/pdf/">Compress PDF (Hebrew)</a> · <a href="/kelim/machshev/pdf-word/en/">PDF to Word</a> · <a href="/kelim/machshev/chatima/en/">✍️ Sign a PDF</a> · <a href="/kelim/machshev/kelei-pdf/en/">All PDF tools</a></nav>
+</div>
+
+<p class="sub" style="text-align:center">Need the page as an image rather than a PDF? <a href="/kelim/machshev/pdf-jpg/en/">Convert PDF to image</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Split a PDF into several files</h2>
+  <p>Received one long PDF file and need only part of it? It happens all the time: one scan that holds a pay slip, a confirmation and a photo of an ID card; an annual report from which you only need to send the summary page; or an online form where the Bituach Leumi (National Insurance), bank or health fund website asks for each document as a separate file. The split PDF tool above separates the file into several files, the way you choose, and hands them back ready to download or send. A six-page sample file is already waiting when the page opens, so you can press “Split the file” and see exactly what comes out before choosing your own file.</p>
+  <h2>Three ways to split a PDF</h2>
+  <p>Choose the way that fits what you need:</p>
+  <ul>
+    <li><b>One file per page</b> – every page in the file becomes its own PDF. Good for a scan of several different documents saved in one file.</li>
+    <li><b>By ranges</b> – type, for example, <span dir="ltr">1-3, 4-6</span> and you get two files: one with pages 1 to 3, and one with 4 to 6. Each range becomes a separate file.</li>
+    <li><b>Extract selected pages into one file</b> – type <span dir="ltr">2, 5, 7</span> and you get one file containing only those pages, in order.</li>
+  </ul>
+  <p>When there is one file, it downloads directly as a PDF. When there are several, they are packed together in one ZIP file, where each file is numbered and named by the pages in it, so you don’t get mixed up.</p>
+  <h2>Split a PDF by pages: how to type the ranges</h2>
+  <p>Separate the parts with commas. A number on its own is one page, and a hyphen between two numbers is a range. A hyphen after a number, such as <span dir="ltr">8-</span>, means “from page 8 to the end”, and a hyphen before a number, such as <span dir="ltr">-3</span>, means “from the start to page 3”. You can also type spaces and a long dash – the tool understands those too. If you type a page that doesn’t exist, for example page 9 in a 6-page file, a message explains what to fix before anything is split. Below the field there is always a summary of what is about to come out: how many files, and which pages are in each.</p>
+  <h2>Separate PDF pages without uploading the file to the internet</h2>
+  <p>Most splitting websites upload your file to their server, split it there and send it back. That means your document – sometimes a pay slip, a contract, a medical file or a photo of an ID card – is stored by someone else, and sometimes there is also a size limit, a daily quota or a requirement to register. Here the splitting happens inside the browser itself, on your phone or computer. The file does not leave your device, and you can check it: after the page has loaded you can even disconnect from the internet, and splitting will keep working. That is also why the site sets no limit on file size or number of files, and puts no watermark on the result.</p>
+  <h2>Cut a PDF – extract one page from a file</h2>
+  <p>Need just one page out of a long file? Choose “Extract pages into one file” and type the page number. It is the fastest way to cut a PDF so that only what you need is left, for example the signature page of a twenty-page contract, or one confirmation out of a whole folder. You can also extract several pages that are not next to each other, and they go into the new file in the order you typed. The pages come out exactly as in the original: same quality, same text and same links, with no conversion to images.</p>
+  <h2>Split a PDF into two files</h2>
+  <p>A common case: a file whose first half is one document and whose second half is another. Choose “By ranges” and type for example <span dir="ltr">1-4, 5-</span>. You get two files: the first with pages 1 to 4, and the second from page 5 to the end, even if you don’t know exactly how many pages the file has.</p>
+  <h2>Split PDF free on your phone</h2>
+  <p>The tool works in your phone’s browser just as it does on a computer – Android or iPhone, with no app to install. Choose the file from your Downloads or Files folder, split it, and on a phone there is also a “Share” button that sends the new file straight to WhatsApp, email or the website asking for it. All free, unlimited, no sign-up, no ads.</p>
+  <h2>What to do after splitting</h2>
+  <p>Did the file come out too large for an online form? Run it through <a href="/kelim/machshev/pdf/">Compress PDF (Hebrew)</a>. Need to turn several files back into one, or join them in a different order? There is <a href="/kelim/machshev/ichud-pdf/en/">Merge PDF files</a>. Need to sign one of the pages or fill in details on it? <a href="/kelim/machshev/chatima/en/">Edit and sign PDF</a>. And if you want to edit the text itself in Word, there is <a href="/kelim/machshev/pdf-word/en/">Convert PDF to Word</a> with Hebrew in the right direction. All the PDF file tools are gathered in <a href="/kelim/machshev/kelei-pdf/en/">free PDF tools</a>.</p>
+  <h2>Locked files and common problems</h2>
+  <p>A PDF locked with an opening password does not always open in the tool. In that case, open it in a program that has the password, save a copy without the password, and split the copy. A damaged file, or a file that is really a picture with a PDF extension, gets a clear message instead of an empty file. A file with only one page has nothing to split, and the tool will tell you that. Very large files, with hundreds of pages, work too – they may just take a few seconds longer on an old phone.</p>
+  <p>Split PDF is part of Gilad Rachamim's tools project: tools that are free, unlimited, no sign-up, no ads, a non-profit chesed project.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I split a PDF without software?</summary><p>Open this page in your browser, choose the PDF file, choose how to split it (one file per page, by ranges or extracting pages) and press “Split the file”. There is nothing to install, and it works on a phone too.</p></details>
+  <details><summary>How do I split a PDF into two files?</summary><p>Choose “By ranges” and type, for example, 1-4, 5- . You get two files: pages 1 to 4, and from page 5 to the end. Both files download together in one ZIP file.</p></details>
+  <details><summary>How do I extract one page from a PDF?</summary><p>Choose “Extract pages into one file” and type the page number, for example 3. You get a new PDF file containing only that page, in the same quality as the original.</p></details>
+  <details><summary>Is it safe to split a personal document on a website?</summary><p>Here it is safe: the file is not uploaded to any server. The splitting happens inside your browser, so you can split pay slips, contracts and documents with ID numbers too.</p></details>
+  <details><summary>Is there a limit on file size or number of pages?</summary><p>The site sets no limit. The only limit is your device’s memory, and files of hundreds of pages usually work without a problem.</p></details>
+  <details><summary>How do I merge the files back together?</summary><p>Use the merge PDF tool on this site: choose several files, arrange them in the order you want, and get one file – also without uploading anything to the internet.</p></details>
+  <details><summary>Is the tool free?</summary><p>Yes. Free, unlimited, no sign-up, no ads and no watermark. It is part of Gilad Rachamim's tools project, a non-profit chesed project.</p></details>
+</section>
+<!--/seo-txt-->

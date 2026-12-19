@@ -9,7 +9,7 @@
   if (!form) return;
   // שני דפים, מנוע אחד ורשימה אחת: תזכורת לתרופות (בריאות) ותזכורת כללית (מחשב וטלפון)
   var GEN = (form.closest('[data-tz-mode]') || form).getAttribute('data-tz-mode') === 'klali';
-  var KEY = 'kelim-tizkorot', TOOL = GEN ? 'tizkoret' : 'tizkorot', PAGE = GEN ? 'hakelim.com/kelim/machshev/tizkoret/' : 'hakelim.com/kelim/briut/tizkorot/en/';
+  var KEY = 'kelim-tizkorot', TOOL = GEN ? 'tizkoret' : 'tizkorot', PAGE = GEN ? 'hakelim.com/kelim/machshev/tizkoret/en/' : 'hakelim.com/kelim/briut/tizkorot/en/';
   var KINDS = GEN ? [['📋', L10N({ he: 'Task', fr: 'Tâche' })], ['📞', L10N({ he: 'Call', fr: 'Appeler' })], ['🎂', L10N({ he: 'Birthday or event', fr: 'Anniversaire ou événement' })], ['💳', L10N({ he: 'Payment', fr: 'Paiement' })], ['💧', L10N({ he: 'Drink', fr: 'Boire' })], ['💊', L10N({ he: 'Medication', fr: 'Médicament' })], ['⭐', L10N({ he: 'Other', fr: 'Autre' })]]
     : [['💊', L10N({ he: 'Medication', fr: 'Médicament' })], ['💧', L10N({ he: 'Drink', fr: 'Boire' })], ['🩺', L10N({ he: 'Test or appointment', fr: 'Examen ou rendez-vous' })], ['📋', L10N({ he: 'Task', fr: 'Tâche' })], ['⭐', L10N({ he: 'Other', fr: 'Autre' })]];
   var KIND0 = KINDS[0][0];
@@ -76,7 +76,7 @@
     var r = it.r === 'w' ? L10N({ he: 'on ', fr: 'les ' }) + it.days.slice().sort().map(function (d) { return DAYS[d]; }).join(' ') :
       it.r === 'n' ? L10N({ he: 'every ', fr: 'tous les ' }) + it.every + L10N({ he: ' days', fr: ' jours' }) : it.r === 'o' ? L10N({ he: 'once, on ', fr: 'une fois, le ' }) + heDate(it.s) :
       it.r === 'm' ? L10N({ he: 'every month on day ', fr: 'chaque mois le ' }) + +it.s.split('-')[2] + L10N({ he: ' of the month', fr: ' du mois' }) : it.r === 'y' ? L10N({ he: 'every year on ', fr: 'chaque année le ' }) + +it.s.split('-')[2] + '.' + +it.s.split('-')[1] : L10N({ he: 'every day', fr: 'tous les jours' });
-    var PRE = { PT15M: L10N({ he: 'רבע שעה', fr: 'un quart d\'heure' }), PT1H: L10N({ he: 'an hour', fr: 'une heure' }), P1D: L10N({ he: 'a day', fr: 'un jour' }), P7D: L10N({ he: 'a week', fr: 'une semaine' }) };
+    var PRE = { PT15M: L10N({ he: '15 minutes', fr: 'un quart d\'heure' }), PT1H: L10N({ he: 'an hour', fr: 'une heure' }), P1D: L10N({ he: 'a day', fr: 'un jour' }), P7D: L10N({ he: 'a week', fr: 'une semaine' }) };
     if (it.pre && PRE[it.pre]) t += L10N({ he: ' · also ', fr: ' · et aussi ' }) + PRE[it.pre] + L10N({ he: ' before', fr: ' avant' });
     var range = it.r === 'o' ? '' : (dnum(it.s) > dnum(today()) ? L10N({ he: ' · starts ', fr: ' · commence le ' }) + heDate(it.s) : '') + (it.e ? L10N({ he: ' · until ', fr: ' · jusqu\'au ' }) + heDate(it.e) : '');
     return r + ' ' + t + range;

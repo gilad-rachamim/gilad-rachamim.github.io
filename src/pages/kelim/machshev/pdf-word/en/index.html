@@ -1,0 +1,75 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_pdf_word_en",
+ "title": "PDF to Word, Hebrew Too: Free, No Upload | Gilad Rachamim's Tools",
+ "description": "PDF to Word free in your browser, with Hebrew that does not come out backwards. No upload, no sign-up, no ads, no watermark. Download an editable DOCX.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#f0a868}.kd-box .ok{color:#6fd28a}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.pw-prev{margin-top:1rem;max-height:22rem;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;background:rgba(255,255,255,.03);font-size:.95rem;line-height:1.7}.pw-prev h3{font-size:1.05rem;color:var(--gold);margin:.6rem 0 .3rem}.pw-prev p{margin:0 0 .6rem}.pw-prev hr{border:0;border-top:1px dashed var(--line);margin:.8rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Why does Hebrew come out backwards when converting PDF to Word?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because in many PDF files Hebrew is stored in the order it is drawn on the page, left to right. This tool orders every line by the position of the text on the page, so Hebrew comes out in the right direction, with numbers and English in their own order.\"}}, {\"@type\": \"Question\", \"name\": \"Does the conversion keep the design?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The text, paragraphs, headings and page breaks are kept. Fonts, colors, images and tables are not, and text in two columns may get mixed.\"}}, {\"@type\": \"Question\", \"name\": \"Can I convert a scanned PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not with this tool. A scanned file contains a picture, not text, and the tool will tell you so. To extract text from a scan you need character recognition, for example by opening it in Google Docs.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to convert a sensitive document?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The file is not uploaded to any server, and the conversion happens inside your browser. You can convert contracts, pay slips and medical documents.\"}}, {\"@type\": \"Question\", \"name\": \"Can you open a PDF directly in Word?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In Word on a computer, yes, through File and then Open. With Hebrew text the result is sometimes messy, and on a phone it isn’t possible – so this tool is simpler.\"}}, {\"@type\": \"Question\", \"name\": \"How much does it cost?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing. Free, unlimited, no sign-up, no ads and no watermark. It is part of Gilad Rachamim's tools project, a non-profit chesed project.\"}}, {\"@type\": \"Question\", \"name\": \"What format is the output file?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A regular DOCX file set to right-to-left, which opens in Word on a computer and phone, in Google Docs and in any program that reads Word files.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-pdf-word-en.js\" defer></script>",
+ "og_title": "PDF to Word – Hebrew in the right direction",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computer and phone tools (Hebrew)",
+   "/kelim/machshev/"
+  ],
+  [
+   "Convert PDF to Word",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>PDF to Word – Hebrew in the right direction</h1>
+  <p class="sub">Choose a PDF and get an editable Word file, with Hebrew running right to left and numbers in place. The file stays with you.</p>
+</header>
+
+<div class="tool" id="pw-tool">
+  <p class="kd-safe">🔒 Your file is not uploaded anywhere: the conversion happens inside your phone or computer.</p>
+  <label class="kd-drop" id="pw-drop" for="pw-file"><b>📄 Choose a PDF file to convert</b>The conversion starts right away. On a computer you can also drag the file here.<input id="pw-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <p class="kd-info" id="pw-info" aria-live="polite">Sample file: Severance rights for a dismissed employee.pdf – choose your own file above</p>
+  <div class="actions"><button class="btn btn-gold" type="button" id="pw-go">📝 Convert to Word</button></div>
+  <div class="kd-box" id="pw-box" hidden aria-live="polite">
+    <div class="kd-big" id="pw-size"></div>
+    <p id="pw-msg"></p>
+    <div class="kd-row"><a class="btn btn-gold" id="pw-dl" href="#" hidden>⬇️ Download Word file</a> <button type="button" class="btn btn-line" id="pw-share" hidden>Share</button> <button type="button" class="btn btn-line" id="pw-copy" hidden>Copy the text</button></div>
+  </div>
+  <div class="pw-prev" id="pw-prev" hidden aria-label="Text preview"></div>
+  <p class="disclaimer">The conversion carries over the text, not the design: images, colors and tables are not kept. A scanned PDF (a photo) cannot be converted here.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="PDF to Word with Hebrew text, free and without uploading the file: https://hakelim.com/kelim/machshev/pdf-word/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/machshev/word-pdf/en/">📄 Word to PDF</a> · <a href="/kelim/machshev/pitzul-pdf/en/">✂️ Split PDF</a> · <a href="/kelim/machshev/ichud-pdf/en/">Merge PDF</a> · <a href="/kelim/machshev/pdf/">Compress PDF (Hebrew)</a> · <a href="/kelim/machshev/kelei-pdf/en/">All PDF tools</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">PDF to Word with Hebrew text</h2>
+  <p>Anyone who has tried to convert a Hebrew PDF to Word knows the result: the words come out backwards, the lines get jumbled, numbers jump to the other side and the brackets face the wrong way. The tool above was built exactly for this. It reads the text from the PDF file, orders every Hebrew line right to left, leaves numbers and English words in their own order, rejoins letters that were split in the middle of a word, and returns a Word file (DOCX) set to right-to-left, ready for editing. A Hebrew sample file is waiting when the page opens – press “Convert to Word” and see the result, also in the preview under the button.</p>
+  <h2>Hebrew PDF to Word – how it works</h2>
+  <p>Choose a PDF file, and the conversion starts right away. After a few seconds you see a button to download the Word file, a button to copy all the text, and on a phone also a share button. The file opens in Word on a computer, in Word on a phone, in Google Docs and in any program that reads DOCX. Every PDF page starts a new page in the file, lines of the same paragraph are joined into one paragraph that is easy to edit, and headings written in a large font come out bold and larger.</p>
+  <h2>Why Hebrew comes out backwards, and how to fix it</h2>
+  <p>A PDF file has no “sentences”, only letters drawn at certain spots on the page. Many programs that save PDFs write the Hebrew in the order it is drawn on the page, left to right, so an ordinary converter that reads the file produces reversed words. Another problem is mixed passages: a phone number, a date or an English name in the middle of a Hebrew sentence. Brackets too: in some files they are stored in “mirrored” form, and come out )like this(. This tool looks at the position of each piece of text on the page, orders the line according to its direction, puts runs of numbers and English back in the right order, and checks the brackets across the whole document to choose the version in which they open and close properly.</p>
+  <h2>PDF to Word free, without uploading the file</h2>
+  <p>The well-known conversion sites upload your file to their server, and sometimes ask you to register, limit the number of conversions per day or require a subscription. Here the conversion happens inside the browser: the file does not leave your device, so you can safely convert even a contract, a letter from a lawyer, a pay slip, a medical document or a seminar paper. Free, unlimited, no sign-up, no ads and no watermark.</p>
+  <h2>What the conversion keeps and what it doesn’t</h2>
+  <p>Good to know in advance: the tool carries over the text, not the design. It keeps the text itself, its order, the paragraphs, the headings and the page breaks. It does not keep special fonts, colors, images, tables as tables, or newspaper or leaflet columns – text in two columns sometimes comes out as lines that mix both. With ordinary documents, such as letters, articles, contracts, summaries and information sheets, the result is a clean file that is easy to keep editing. If you need the document as it is, only with a signature or details filled in, it is better to use <a href="/kelim/machshev/chatima/en/">Edit and sign PDF</a> with no conversion at all.</p>
+  <h2>Scanned PDF – what to do</h2>
+  <p>A scanned PDF is really a photo of a page. It has no text, only a picture, so there is nothing to move into Word – the tool detects this and tells you, instead of producing an empty file. To get text out of a scan you need character recognition (OCR). A free way: upload the file to Google Drive, right-click it and choose “Open with Google Docs” – Google will recognize the text, including Hebrew, but the file is uploaded to their servers. For a single photo on your phone you can use <a href="/kelim/machshev/lens/en/">Google Lens</a>, which copies text from a picture.</p>
+  <h2>Can you open a PDF directly in Word?</h2>
+  <p>Yes, in recent versions of Word on a computer you can open a PDF file through “File” and then “Open”, and Word converts it itself. With Hebrew text the result is not always good – sometimes each line goes into a separate text box, and sometimes the order gets scrambled. It is worth trying both ways and keeping the more convenient result. On a phone, Word does not open a PDF for editing, so there this tool is the simple way.</p>
+  <h2>The other direction: Word to PDF</h2>
+  <p>Finished editing and want to send it as a PDF again? There is <a href="/kelim/machshev/word-pdf/en/">a Word to PDF converter</a>, also in the browser and without uploading the file. Need only part of the document? <a href="/kelim/machshev/pitzul-pdf/en/">Split PDF</a> pulls out the pages you need, and <a href="/kelim/machshev/ichud-pdf/en/">Merge PDF files</a> joins several files into one. You can find all the tools in <a href="/kelim/machshev/kelei-pdf/en/">free PDF tools</a>.</p>
+  <p>PDF to Word is part of Gilad Rachamim's tools project: tools that are free and unlimited, with no sign-up and no ads, a non-profit chesed project.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Why does Hebrew come out backwards when converting PDF to Word?</summary><p>Because in many PDF files Hebrew is stored in the order it is drawn on the page, left to right. This tool orders every line by the position of the text on the page, so Hebrew comes out in the right direction, with numbers and English in their own order.</p></details>
+  <details><summary>Does the conversion keep the design?</summary><p>No. The text, paragraphs, headings and page breaks are kept. Fonts, colors, images and tables are not, and text in two columns may get mixed.</p></details>
+  <details><summary>Can I convert a scanned PDF?</summary><p>Not with this tool. A scanned file contains a picture, not text, and the tool will tell you so. To extract text from a scan you need character recognition, for example by opening it in Google Docs.</p></details>
+  <details><summary>Is it safe to convert a sensitive document?</summary><p>Yes. The file is not uploaded to any server, and the conversion happens inside your browser. You can convert contracts, pay slips and medical documents.</p></details>
+  <details><summary>Can you open a PDF directly in Word?</summary><p>In Word on a computer, yes, through File and then Open. With Hebrew text the result is sometimes messy, and on a phone it isn’t possible – so this tool is simpler.</p></details>
+  <details><summary>How much does it cost?</summary><p>Nothing. Free, unlimited, no sign-up, no ads and no watermark. It is part of Gilad Rachamim's tools project, a non-profit chesed project.</p></details>
+  <details><summary>What format is the output file?</summary><p>A regular DOCX file set to right-to-left, which opens in Word on a computer and phone, in Google Docs and in any program that reads Word files.</p></details>
+</section>
+<!--/seo-txt-->
