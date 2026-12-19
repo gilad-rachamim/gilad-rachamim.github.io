@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_galgal_shemot_en",
+ "title": "Random Name Picker Wheel: Free Online | Gilad's Tools",
+ "description": "Random name picker wheel, free online: paste your class or group list, spin, and see who is picked. Picked names leave the wheel, so all get a turn.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I enter the names of the class?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste the list into the box, one name per line. You can copy it from Word, Excel or a WhatsApp group.\"}}, {\"@type\": \"Question\", \"name\": \"How do I make sure each student comes up only once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Keep \\\"Remove each picked name from the wheel\\\" checked. After every spin the name leaves the wheel, until everyone has been picked.\"}}, {\"@type\": \"Question\", \"name\": \"Are the names stored on a server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The list is saved only on your device, and is not sent anywhere.\"}}, {\"@type\": \"Question\", \"name\": \"Can I show the wheel on a projector?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Full screen\\\" shows only the wheel and the name that was picked, at a large size.\"}}, {\"@type\": \"Question\", \"name\": \"Is the pick fair?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every name has the same chance on every spin, and the pick is completely random.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up and no ads.\"}},{\"@type\": \"Question\", \"name\": \"Can I use names in any language on the wheel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The wheel shows whatever you type, one name per line, so names in any language work. The buttons on this page are in English.\"}},{\"@type\": \"Question\", \"name\": \"Does the list stay if I close the page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The list and the results are saved on your device, so you can continue with the same group later. Nothing is sent to a server.\"}},{\"@type\": \"Question\", \"name\": \"How do I start over with a new group?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Use the clear button to empty the list, then paste the new names, one per line.\"}},{\"@type\": \"Question\", \"name\": \"Can I send the results on WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Below the wheel, the results list has a button that sends it on WhatsApp, and a button that copies it.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-en.js\" defer></script>",
+ "og_title": "Random name picker wheel: who gets picked?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Random name picker wheel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Random name picker wheel</h1>
+  <p class="sub">Paste your list of names, spin, and see who is picked. Each name that is picked leaves the wheel, so everyone gets a turn.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="names">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Wheel"></canvas><button class="gr-hub" type="button" id="gr-spin">Spin</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Spin the wheel</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">What's on the wheel? <span class="opt">(one name or option per line)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Shuffle</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Clear</button></div>
+    <div class="field"><label for="gr-title">Wheel name <span class="opt">(optional)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Ready-made wheels</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="names">Sample names</button><button type="button" data-preset="nums">Numbers 1–10</button><button type="button" data-preset="yesno">Yes or no</button><button type="button" data-preset="chores">Chores at home</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Remove each picked name from the wheel</label><label><input type="checkbox" id="gr-sound"> Sounds</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Who was picked</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the results</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Copy</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Delete</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the wheel</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Copy wheel link</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Full screen</button></div>
+  <p class="gr-fair gr-hide">The pick is completely random and happens on your own device. Nothing is sent anywhere, and we have no way to influence the result.</p>
+  <nav class="gr-links gr-hide" aria-label="More ways to draw"><a href="/kelim/chashiva/galgal/en/">🎡 Lucky wheel</a><a href="/kelim/chashiva/galgal-shemot/en/" aria-current="page">👥 Name picker wheel</a><a href="/kelim/chashiva/hagrala/">🎟 Prize draw (Hebrew)</a><a href="/kelim/chashiva/kubiya/en/">🎲 Dice roll</a><a href="/kelim/chashiva/matbea/en/">🌳 Coin flip</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Random name picker wheel, free: paste a list, spin, and see who is picked:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Random name picker wheel for class, groups and family</h2>
+  <p>A random name picker wheel chooses someone from your list, at random and with no arguing. A teacher uses it to choose who answers, who reads and who is on duty. A group leader picks who starts a game. At home, families draw who chooses the movie, and at work, who brings the cake on Friday.</p>
+  <h3>How to use it</h3>
+  <p>Paste your list of names, one name per line, and press "Spin". The name that was picked is shown in large letters. By default it leaves the wheel, so the next spin picks someone else, until everyone has been picked. "Put everyone back" restores the full list. Want the names to stay on the wheel? Clear the checkbox "Remove each picked name from the wheel".</p>
+  <h3>The results list</h3>
+  <p>Below the wheel, the order is kept: who was picked first, second and third. You can use it to set the order of presentations, turns or seating, and send the list on WhatsApp. The list is saved on your device even if you close the page, so you can continue with the same class tomorrow.</p>
+  <h3>For the projector and the classroom</h3>
+  <p>"Full screen" shows only the wheel, at a large size. You can send the wheel as a link to another teacher or to parents, and they will get the same list. The names stay on your device and are not sent anywhere. Need several winners at once? Try the  <a href="/kelim/chashiva/hagrala/">name draw (Hebrew)</a>. Want a wheel with other options? Try the  <a href="/kelim/chashiva/galgal/en/">lucky wheel</a>. And teachers also have  <a href="/kelim/chashiva/kita/en/">Class at Play</a>.</p>
+  <h3>Without hurting anyone's feelings</h3>
+  <p>When a wheel does the choosing, nobody feels that the teacher or the parent picked them on purpose, and nobody is left out. With "Remove each picked name from the wheel", every name comes up once, until everyone has taken part, whether in class, in a duty rotation or when roles are handed out at home. You paste the list of names once, and it is saved on your phone for next time.</p>
+  <h3>Ideas for using it in class</h3>
+  <p>Teachers use a name wheel to choose who answers a question, who reads aloud, who presents first and who is on duty today. When the checkbox "Remove each picked name from the wheel" stays checked, every student comes up once until the list is finished, so nobody feels skipped or picked again and again. You can also divide the class into groups: spin, and each name that comes up goes to the next group in turn.</p>
+  <h3>At home and in the family</h3>
+  <p>A name wheel helps settle small arguments: who does the dishes, who chooses the movie, who sits by the window in the car. The ready-made wheels include a chores wheel, and you can change it to fit your family. Children accept a wheel's decision much more easily than a parent's.</p>
+  <h3>In a group, a club or a youth movement</h3>
+  <p>Group leaders and coaches use the wheel to choose who starts, who leads the next game and who gets the prize. For a draw at the end of a party or a class evening, show the wheel in full screen, and everyone sees that the choice was made right in front of them.</p>
+  <h3>Save the wheel for next time</h3>
+  <p>After you enter the names, you can copy a link to the wheel and keep it, or send it to another teacher or parent. Whoever opens the link gets the same list, ready to spin, without typing everything again.</p>
+  <h3>Tips for a clean list</h3>
+  <p>One name per line, with no numbers or bullets before the name. If two students have the same name, add a letter from the family name so it is clear who was picked. The shuffle button puts the names on the wheel in a different order, and the clear button deletes the list when you start a new group.</p>
+  <h3>Why a wheel and not slips of paper in a hat</h3><p>Slips of paper have to be cut, written, folded and collected again every time. The wheel is ready in a second, the list is saved for next time, and everyone watches the spin on the screen, so nobody suspects that someone peeked. The spin itself also creates a small moment of suspense and fun that children love.</p><h3>A name wheel in a remote lesson</h3><p>You can use the wheel in a Zoom lesson or a video call too: share your screen, switch to full screen and spin. All the students see the wheel turning and the name that comes up, just like in a classroom. That way it is clear in a remote lesson as well that the choice was not made in advance.</p>
+  <h3>After the name is picked</h3><p>You can decide in advance what happens to the name that was picked: leave it on the wheel, so anyone can come up again, or remove it, so everyone is chosen only once until the list is finished. It is a good idea to say the rule before the first spin, so everyone knows the game is fair.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Random name picker wheel: more details</h2>
+<p>This random name picker wheel is meant for quick, fair choices from a list of people. You type or paste the names, and the wheel does the rest. The names can be in any language, because they appear on the wheel exactly as you write them.</p>
+<h3>What you can change</h3>
+<p>You can give the wheel a name, shuffle the order of the names, clear the whole list, turn the sounds on or off, and choose whether a picked name leaves the wheel. The ready-made wheels (sample names, numbers 1–10, yes or no and chores at home) are a quick way to see how it works before you enter your own list.</p>
+<h3>Sharing the results</h3>
+<p>The results list can be sent on WhatsApp or copied, so you can keep a record of the order in which names came up. The wheel itself can be sent as a link, and whoever opens it gets the same list.</p>
+<h3>Privacy</h3>
+<p>The pick is made on your own device. The list of names is stored on your device and is not sent to a server, so a class list stays with you.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I enter the names of the class?</summary><p>Paste the list into the box, one name per line. You can copy it from Word, Excel or a WhatsApp group.</p></details>
+  <details><summary>How do I make sure each student comes up only once?</summary><p>Keep "Remove each picked name from the wheel" checked. After every spin the name leaves the wheel, until everyone has been picked.</p></details>
+  <details><summary>Are the names stored on a server?</summary><p>No. The list is saved only on your device, and is not sent anywhere.</p></details>
+  <details><summary>Can I show the wheel on a projector?</summary><p>Yes. "Full screen" shows only the wheel and the name that was picked, at a large size.</p></details>
+  <details><summary>Is the pick fair?</summary><p>Yes. Every name has the same chance on every spin, and the pick is completely random.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no sign-up and no ads.</p></details>
+  <details><summary>Can I use names in any language on the wheel?</summary><p>Yes. The wheel shows whatever you type, one name per line, so names in any language work. The buttons on this page are in English.</p></details>
+  <details><summary>Does the list stay if I close the page?</summary><p>Yes. The list and the results are saved on your device, so you can continue with the same group later. Nothing is sent to a server.</p></details>
+  <details><summary>How do I start over with a new group?</summary><p>Use the clear button to empty the list, then paste the new names, one per line.</p></details>
+  <details><summary>Can I send the results on WhatsApp?</summary><p>Yes. Below the wheel, the results list has a button that sends it on WhatsApp, and a button that copies it.</p></details>
+</section>
+<!--/seo-txt-->

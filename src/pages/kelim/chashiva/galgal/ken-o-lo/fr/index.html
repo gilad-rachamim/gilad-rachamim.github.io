@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_galgal_fr",
+ "title": "Roue oui ou non en ligne gratuite : elle répond à tout",
+ "description": "Roue oui ou non en ligne gratuite : posez une question, faites tourner, la roue répond oui ou non avec la même probabilité. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"La roue oui ou non est-elle vraiment aléatoire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La roue compte trois cases « oui » et trois cases « non », et chaque case a la même probabilité à chaque tour. Le choix se fait sur votre appareil.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ajouter « peut-être » à la roue ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez « peut-être » sur une nouvelle ligne dans la zone de texte, et la roue se met à jour aussitôt. Vous pouvez ajouter toutes les réponses que vous voulez.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on donner plus de chances à une réponse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez-la plusieurs fois. Par exemple, trois fois « oui » et une fois « non » donnent au « oui » trois chances sur quatre.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on envoyer la roue à un ami ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. « Envoyer la roue » crée un lien WhatsApp avec les mêmes réponses, et chacun peut faire tourner la roue lui-même.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre la roue oui ou non et le pile ou face ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour le résultat, aucune : une chance sur deux. Avec la roue, on peut ajouter des réponses comme « peut-être », et le tour est plus palpitant.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Elle est gratuite, sans inscription et sans publicité, sur téléphone comme sur ordinateur.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-fr.js\" defer></script>",
+ "og_title": "Roue oui ou non : posez une question, faites tourner, la roue répond",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Roue de la chance en ligne",
+   "/kelim/chashiva/galgal/fr/"
+  ],
+  [
+   "Roue oui ou non",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Roue oui ou non</h1>
+  <p class="sub">Posez une question, faites tourner, et la roue répond : oui ou non. Chaque réponse a exactement la même probabilité.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="wheel" data-start="yesno" data-key="wheel-yesno">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Roue"></canvas><button class="gr-hub" type="button" id="gr-spin">Tourner</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Faire tourner la roue</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">Que contient la roue ? <span class="opt">(une ligne par nom ou option)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Mélanger</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Vider</button></div>
+    <div class="field"><label for="gr-title">Nom de la roue <span class="opt">(facultatif)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Roues prêtes à l'emploi</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="food">On mange quoi ?</button><button type="button" data-preset="yesno">Oui ou non</button><button type="button" data-preset="nums">Nombre de 1 à 10</button><button type="button" data-preset="chores">Corvées de la maison</button><button type="button" data-preset="prizes">Roue des lots</button><button type="button" data-preset="names">Prénoms</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Retirer de la roue l'option tirée au sort</label><label><input type="checkbox" id="gr-sound"> Sons</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Déjà tirés au sort</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer les résultats</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Copier</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Effacer</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer la roue</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Copier le lien de la roue</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Plein écran</button></div>
+  <p class="gr-fair gr-hide">Le tirage est entièrement aléatoire et se fait sur votre appareil. Rien n'est envoyé nulle part, et nous n'avons aucun moyen d'influencer le résultat.</p>
+  <nav class="gr-links gr-hide" aria-label="Autres façons de tirer au sort"><a href="/kelim/chashiva/galgal/fr/" aria-current="page">🎡 Roue de la chance</a><a href="/kelim/chashiva/galgal-shemot/fr/">👥 Roue des prénoms</a><a href="/kelim/chashiva/hagrala/fr/">🎟 Tirage au sort</a><a href="/kelim/chashiva/kubiya/fr/">🎲 Lancer de dé</a><a href="/kelim/chashiva/matbea/fr/">🌳 Pile ou face</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Roue de la chance gratuite : écrivez des noms ou des options, faites tourner, et la roue choisit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<nav class="gr-links" aria-label="Autres roues"><a href="/kelim/chashiva/galgal/fr/">🎡 Roue de la chance</a><a href="/kelim/chashiva/galgal/ken-o-lo/fr/" aria-current="page">Roue oui ou non</a><a href="/kelim/chashiva/galgal/sheelot/">Roue de questions (en hébreu)</a><a href="/kelim/chashiva/galgal-shemot/fr/">Roue des prénoms</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Roue oui ou non : quand il est difficile de décider</h2>
+  <p>Parfois, hésiter prend plus de temps que décider. Sortir ce soir ou rester à la maison ? Acheter ou attendre ? La roue oui ou non met fin au débat en une seconde : pensez à une question, appuyez sur « Tourner », et la roue s'arrête sur oui ou sur non. La roue compte six cases, trois « oui » et trois « non », si bien que chaque réponse a exactement une chance sur deux à chaque tour.</p>
+  <h3>L'astuce des psychologues : qu'avez-vous ressenti quand la roue s'est arrêtée ?</h3>
+  <p>Il existe une méthode connue pour les petites décisions : on laisse le tirage au sort décider, et l'on observe ce que l'on ressent au moment où la réponse apparaît. Si vous avez ressenti du soulagement, c'est la bonne réponse. Si vous avez ressenti de la déception, c'est sans doute que vous vouliez en réalité l'autre réponse. La roue ne décide pas à votre place : elle vous aide à découvrir ce que vous vouliez.</p>
+  <h3>Ajouter « peut-être » et vos propres réponses</h3>
+  <p>Tout est modifiable dans la roue. Vous voulez une roue avec « oui », « non », « peut-être » et « redemandez demain » ? Écrivez chaque réponse sur une ligne séparée dans la zone de texte, et la roue se met à jour aussitôt. Si vous voulez qu'une des réponses ait plus de chances, écrivez-la simplement deux fois.</p>
+  <h3>Jouer avec la roue oui ou non</h3>
+  <p>À une fête, chacun pose à la roue une question amusante (« Est-ce que le prof donnera un contrôle demain ? »), et les amis devinent ce qui va sortir avant le tour. En classe, l'enseignant(e) fait tourner la roue pour décider si l'on lit à voix haute ou en silence. Et à la maison, quand les enfants se disputent pour savoir qui commence, la roue est un arbitre que personne ne peut accuser.</p>
+  <h3>Un tirage vraiment équitable</h3>
+  <p>Le choix se fait sur votre appareil, avec le générateur de nombres aléatoires du navigateur, et rien n'est envoyé nulle part. Pour choisir entre des prénoms, il y a la  <a href="/kelim/chashiva/galgal-shemot/fr/">roue des prénoms</a>, et pour tirer des gagnants, le  <a href="/kelim/chashiva/hagrala/fr/">tirage au sort</a>. Et si vous voulez seulement trancher entre deux faces, il y a le  <a href="/kelim/chashiva/matbea/fr/">pile ou face</a>.</p>
+  <h3>Quelles questions poser à la roue ?</h3>
+  <p>La roue convient aux petites décisions qui n'ont pas de bonne réponse : manger dehors ou cuisiner, regarder un film ou aller se promener, mettre la chemise bleue ou la blanche. Pour les décisions vraiment importantes, comme l'argent, la santé ou le travail, la roue n'est qu'un jeu : mieux vaut alors s'asseoir, écrire les avantages et les inconvénients, et consulter une personne compétente.</p>
+</section>
+<section class="k-sec seo-txt">
+  <h2>Comment utiliser la roue oui ou non</h2>
+  <h3>Faire tourner la roue et lire le résultat</h3>
+  <p>Appuyez sur le bouton central « Tourner » ou sur « Faire tourner la roue » : la roue tourne, s'arrête, et le résultat s'affiche en grand sous la roue. Vous pouvez alors « Tourner encore » ou « Retirer de la roue » l'option sortie ; « Remettre tout le monde » rétablit la liste complète. Si vous cochez « Retirer de la roue l'option tirée au sort », chaque réponse sortie quitte automatiquement la roue.</p>
+  <h3>Modifier la roue et garder la liste des résultats</h3>
+  <p>La zone « Que contient la roue ? » accepte une option par ligne, jusqu'à 300. Les boutons « Mélanger » et « Vider » réorganisent ou effacent la liste, et les « Roues prêtes à l'emploi » vous donnent un départ rapide : « On mange quoi ? », oui ou non, un nombre de 1 à 10, les corvées de la maison ou la roue des lots. Au-delà de 120 options, les noms ne sont plus écrits sur la roue elle-même, mais l'option tirée au sort s'affiche en grand. Chaque résultat s'ajoute à la liste « Déjà tirés au sort » (100 résultats au maximum), que vous pouvez envoyer par WhatsApp ou copier.</p>
+  <h3>Partager la roue, jouer en grand écran</h3>
+  <p>« Envoyer la roue » crée un lien qui contient les réponses elles-mêmes : la personne qui l'ouvre obtient la même roue et la fait tourner de son côté. Le bouton « Plein écran » n'affiche que la roue, en grand, ce qui est pratique pour un projecteur ou une télévision, et la case « Sons » permet de couper les bruitages. Sur téléphone comme sur ordinateur, tout se passe dans votre navigateur.</p>
+  <p>Pour d'autres façons de choisir au hasard, essayez la <a href="/kelim/chashiva/galgal/fr/">roue de la chance</a>, la <a href="/kelim/chashiva/galgal/sheelot/">roue de questions (en hébreu)</a>, le <a href="/kelim/chashiva/kubiya/fr/">lancer de dé</a> ou le <a href="/kelim/chashiva/matbea/fr/">pile ou face</a>.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>La roue oui ou non est-elle vraiment aléatoire ?</summary><p>Oui. La roue compte trois cases « oui » et trois cases « non », et chaque case a la même probabilité à chaque tour. Le choix se fait sur votre appareil.</p></details>
+  <details><summary>Peut-on ajouter « peut-être » à la roue ?</summary><p>Oui. Écrivez « peut-être » sur une nouvelle ligne dans la zone de texte, et la roue se met à jour aussitôt. Vous pouvez ajouter toutes les réponses que vous voulez.</p></details>
+  <details><summary>Peut-on donner plus de chances à une réponse ?</summary><p>Oui. Écrivez-la plusieurs fois. Par exemple, trois fois « oui » et une fois « non » donnent au « oui » trois chances sur quatre.</p></details>
+  <details><summary>Peut-on envoyer la roue à un ami ?</summary><p>Oui. « Envoyer la roue » crée un lien WhatsApp avec les mêmes réponses, et chacun peut faire tourner la roue lui-même.</p></details>
+  <details><summary>Quelle différence entre la roue oui ou non et le pile ou face ?</summary><p>Pour le résultat, aucune : une chance sur deux. Avec la roue, on peut ajouter des réponses comme « peut-être », et le tour est plus palpitant.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Elle est gratuite, sans inscription et sans publicité, sur téléphone comme sur ordinateur.</p></details>
+</section>
+<!--/seo-txt-->
