@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "azkara_fr",
+ "title": "Faire-part de deuil et azkara à créer | Les outils de Gilad Rachamim",
+ "description": "Faire-part de deuil et azkara, sobres et dignes : chlochim, anniversaire, pierre tombale, chiv’a. Image et texte WhatsApp, page à imprimer. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#az-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.az-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’écrit-on dans un faire-part d’azkara ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le nom complet du défunt ou de la défunte, le type d’azkara (chlochim, anniversaire, pose de la pierre tombale), la date, l’heure et le lieu, ainsi que la signature de la famille. La page dispose le tout avec dignité.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on envoyer le faire-part sur WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, en image ou en texte avec un lien d’itinéraire vers le lieu.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer la date des chlochim ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avec le calculateur de dates du site : saisissez la date du décès et obtenez la fin des chlochim et l’anniversaire en date hébraïque.\"}}, {\"@type\": \"Question\", \"name\": \"Le faire-part est-il conservé chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il est créé sur votre téléphone et ne nous est pas envoyé.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on préparer ici un faire-part de deuil ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Jours de chiv’a », indiquez le nom du défunt ou de la défunte, la date et le lieu, et recevez un faire-part de deuil sobre à envoyer sur WhatsApp ou à imprimer.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-fr.js\" defer></script><script src=\"/assets/azkara-fr.js\" defer></script>",
+ "og_title": "Faire-part d’azkara et de chlochim : image et texte pour WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Faire-part d’azkara et de chlochim",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Faire-part de deuil et azkara, chlochim</h1>
+  <p class="sub">Chlochim, anniversaire du décès, pose de la pierre tombale et jours de chiv’a. Indiquez le nom, la date et le lieu : vous recevez un faire-part digne pour WhatsApp et l’impression.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="az-form" novalidate>
+    <div class="field"><label for="az-k">Type de faire-part</label><select id="az-k" name="k"><option value="shloshim">Azkara des chlochim (30 jours)</option><option value="shana">Azkara à la fin de la première année</option><option value="yahrzeit">Azkara à l’anniversaire du décès</option><option value="matzeva">Pose de la pierre tombale</option><option value="shiva">Jours de chiv’a</option></select></div>
+    <div class="field"><label for="az-name">Nom du défunt ou de la défunte</label><input id="az-name" name="name" type="text" maxlength="50" placeholder="Rabbi Yaakov ben Sarah Cohen z&quot;l"></div>
+    <div class="field"><label for="az-rel">Ligne sous le nom <span class="opt">(facultatif)</span></label><input id="az-rel" name="rel" type="text" maxlength="60" placeholder="Notre père, grand-père et époux bien-aimé de Rachel"></div>
+    <div class="az-row">
+      <div class="field"><label for="az-date" id="az-date-l">Quand</label><input id="az-date" name="date" type="text" maxlength="50" placeholder="Mardi 15 Kislev"></div>
+      <div class="field"><label for="az-time">Heure</label><input id="az-time" name="time" type="text" maxlength="30" placeholder="16:00"></div>
+    </div>
+    <div class="field"><label for="az-place" id="az-place-l">Où</label><input id="az-place" name="place" type="text" maxlength="70" placeholder="Cimetière Har HaMenou’hot, Jérusalem"></div>
+    <div class="field"><label for="az-note">Ligne supplémentaire <span class="opt">(facultatif)</span></label><input id="az-note" name="note" type="text" maxlength="80" placeholder="Ensuite, cours et paroles de Torah à la synagogue pour l’élévation de son âme"></div>
+    <div class="field"><label for="az-family">Signature</label><input id="az-family" name="family" type="text" maxlength="50" placeholder="La famille"></div>
+    <div class="az-row">
+      <div class="field"><label for="az-theme">Style</label><select id="az-theme" name="theme"><option value="stone">Gris sobre</option><option value="paper">Blanc épuré</option><option value="night">Bleu nuit</option><option value="parch">Parchemin</option></select></div>
+      <div class="field"><label for="az-size">Taille</label><select id="az-size" name="size"><option value="square">Carré (groupe)</option><option value="story">Vertical (statut)</option><option value="a5">Page A5</option></select></div>
+    </div>
+  </form>
+  <canvas id="az-canvas" width="1080" height="1080" role="img" aria-label="Aperçu du faire-part"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="az-share"><svg class="ic"><use href="#wa"/></svg> Partager l’image</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="az-wa" target="_blank" rel="noopener">Envoyer en texte sur WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="az-print">Imprimer</button>
+    <button class="btn btn-line btn-sm" type="button" id="az-dl">Enregistrer l’image</button>
+    <button class="btn btn-line btn-sm" type="button" id="az-text">Copier le texte</button>
+  </div>
+  <p class="ios-tip" id="az-tip" hidden>L’image est enregistrée sur le téléphone. Ouvrez WhatsApp et joignez-la depuis la galerie.</p>
+  <p class="disclaimer">La date hébraïque des chlochim et de l’anniversaire peut se calculer avec le<a class="gold" href="/kodesh/taarichim/fr/">calculateur de dates</a>. Le faire-part est créé sur votre téléphone et n’est pas conservé chez nous.</p>
+  <p class="disclaimer">Fait partie de<a class="gold" href="/kodesh/fr/">Outils juifs</a>. Formules de condoléances : <a class="gold" href="/kodesh/brachot/#nichum">Vœux pour chaque événement</a>. Pour l’élévation de l’âme : <a class="gold" href="/kodesh/tehillim/">Partage des Psaumes par lien (en hébreu)</a> et<a class="gold" href="/kodesh/tehillim/shem/">Psaumes selon le nom (en hébreu)</a>.</p>
+</div>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Azkara et yahrzeit : application Android, à télécharger gratuitement (en hébreu)</h2>
+  <div class="ap-card ap-one" style="--ap:#475569">
+    <img src="/assets/apps/icon-azkara-96.webp" srcset="/assets/apps/icon-azkara-96.webp 1x, /assets/apps/icon-azkara-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Icône de l’application Azkara et Yahrzeit">
+    <p>Rappel de l’anniversaire selon la date hébraïque et ordre de l’étude</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.azkara&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dazkara_app" target="_blank" rel="noopener" data-app-dl="azkara" data-mv="app_azkara_tool" aria-label="Télécharger sur Google Play : Azkara et Yahrzeit"><span aria-hidden="true">▶</span> Télécharger sur Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un faire-part d’azkara digne, en quelques minutes</h2>
+  <p>Pendant le deuil, on n’a pas la force de concevoir des faire-part. Indiquez ici le nom du défunt ou de la défunte, la date et le lieu, et recevez un faire-part sobre et digne : une image pour le groupe familial, un texte WhatsApp avec un lien d’itinéraire et une page à imprimer.</p>
+  <h3>Pour tous les types d’azkara</h3>
+  <p>Azkara des chlochim, de fin de première année, d’anniversaire, pose de la pierre tombale et jours de chiv’a. Vous pouvez ajouter une ligne sous le nom, une ligne supplémentaire et la signature de la famille.</p>
+  <h3>Quatre styles et trois formats</h3>
+  <p>Gris sobre, blanc épuré, bleu nuit ou parchemin. Carré pour le groupe, vertical pour le statut, ou page A5 à afficher à la synagogue.</p>
+  <h3>La date hébraïque</h3>
+  <p>Les dates des chlochim et de l’anniversaire se calculent avec le<a class="gold" href="/kodesh/taarichim/fr/">calculateur de dates</a>. Pour l’élévation de l’âme, vous pouvez ouvrir <a class="gold" href="/kodesh/tehillim/">Partage des Psaumes par lien (en hébreu)</a> ou dire <a class="gold" href="/kodesh/tehillim/shem/">Psaumes selon le nom (en hébreu)</a>.</p>
+  <h2>Faire-part de deuil : annoncer les jours de chiv’a</h2>
+  <p>Les premiers jours, il faut informer beaucoup de monde à la fois du lieu de la chiv’a et des heures où venir consoler. Choisissez « Jours de chiv’a », indiquez le nom du défunt ou de la défunte, l’adresse et les heures de visite, et recevez un faire-part de deuil bien présenté. Envoyez-le en image aux groupes, ou en texte avec un lien d’itinéraire, pour que même ceux qui ne connaissent pas la maison la trouvent.</p>
+  <h2>Faire-part d’azkara : chlochim, année et pierre tombale</h2>
+  <p>Pour une azkara, indiquez quand et où l’on se réunit : au cimetière, à la synagogue ou à la maison. Vous pouvez ajouter une ligne sous le nom, et une autre pour des détails comme l’heure de l’office ou un transport. Terminez par la signature de la famille. Le faire-part sort en carré pour le groupe WhatsApp, en vertical pour le statut, ou en page A5 à afficher.</p>
+  <h3>Sans inscription et sans paiement</h3>
+  <p>Le faire-part est créé sur votre téléphone et n’est pas conservé chez nous. Ni inscription ni publicité. L’outil fait partie de Klei Kodesh, des outils gratuits pour la communauté. Cela prend quelques minutes, et vous pouvez corriger et renvoyer si un détail change. Il y a quatre styles sobres, et vous pouvez aussi copier le faire-part en texte seul.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Qu’écrit-on dans un faire-part d’azkara ?</summary><p>Le nom complet du défunt ou de la défunte, le type d’azkara (chlochim, anniversaire, pose de la pierre tombale), la date, l’heure et le lieu, ainsi que la signature de la famille. La page dispose le tout avec dignité.</p></details>
+  <details><summary>Peut-on envoyer le faire-part sur WhatsApp ?</summary><p>Oui, en image ou en texte avec un lien d’itinéraire vers le lieu.</p></details>
+  <details><summary>Comment calculer la date des chlochim ?</summary><p>Avec le calculateur de dates du site : saisissez la date du décès et obtenez la fin des chlochim et l’anniversaire en date hébraïque.</p></details>
+  <details><summary>Le faire-part est-il conservé chez vous ?</summary><p>Non. Il est créé sur votre téléphone et ne nous est pas envoyé.</p></details>
+  <details><summary>Peut-on préparer ici un faire-part de deuil ?</summary><p>Oui. Choisissez « Jours de chiv’a », indiquez le nom du défunt ou de la défunte, la date et le lieu, et recevez un faire-part de deuil sobre à envoyer sur WhatsApp ou à imprimer.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

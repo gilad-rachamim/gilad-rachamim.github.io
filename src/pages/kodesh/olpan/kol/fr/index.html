@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "kol_naki_fr",
+ "title": "Supprimer le bruit d’un enregistrement de cours | Outils Kodech",
+ "description": "Supprimer le bruit d’un enregistrement : moins de souffle et de bourdonnement, une voix régulière et claire. Écoutez avant et après. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.kn-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kn-time{font:700 2rem Assistant,Arial,sans-serif;text-align:center;margin:.6rem 0 0;color:var(--gold,#e6c57e)}#kn-out{margin-top:1rem}#kn-out audio{width:100%;margin-top:.3rem}#kn-out h3{margin:.9rem 0 0;font-size:1.05rem}#kn-prog{width:100%;accent-color:#d4b062}@media(max-width:520px){.kn-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment supprimer le bruit de fond d’un enregistrement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envoyez l’enregistrement, choisissez un niveau et touchez « Nettoyer le son ». Écoutez avant et après.\"}}, {\"@type\": \"Question\", \"name\": \"Cela marche-t-il sur un enregistrement que j’ai déjà ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Envoyez un fichier du téléphone, ou enregistrez directement sur la page.\"}}, {\"@type\": \"Question\", \"name\": \"L’enregistrement est-il envoyé à un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le traitement se fait sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Dans quel format est-il sauvegardé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En WAV, et vous pouvez aussi le partager depuis la page.\"}}, {\"@type\": \"Question\", \"name\": \"Quel fichier reçoit-on ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un fichier WAV en pleine qualité. Vous pouvez le garder dans le téléphone ou le partager, et l’envoyer à la transcription ou à une vidéo.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-kol-fr.js\" defer></script>",
+ "og_title": "Supprimer le bruit d’un enregistrement : gratuit",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Le studio du rav",
+   "/kodesh/olpan/fr/"
+  ],
+  [
+   "Son propre",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Supprimer le bruit d’un enregistrement de cours</h1>
+  <p class="sub">Enregistrez ici, ou envoyez un enregistrement de votre téléphone. Vous obtenez une voix plus claire : moins de bruit et de bourdonnement, un volume régulier et plein. Écoutez avant et après, puis enregistrez.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="kn-form" novalidate>
+    <div class="kn-row">
+      <div class="field"><label for="kn-file">Enregistrement existant</label><input id="kn-file" type="file" accept="audio/*,video/*"></div>
+      <div class="field"><label for="kn-strength">Intensité du nettoyage</label><select id="kn-strength" name="strength"><option value="1">Doux</option><option value="2" selected>Normal</option><option value="3">Fort (pièce bruyante)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold" type="button" id="kn-rec">● Enregistrer ici</button>
+    <button class="btn btn-line" type="button" id="kn-go" disabled>Nettoyer le son</button>
+  </div>
+  <p id="kn-time" hidden>00:00</p>
+  <progress id="kn-prog" max="1" value="0" hidden></progress>
+  <p class="disclaimer" id="kn-msg" aria-live="polite"></p>
+  <div id="kn-out" hidden>
+    <h3>Avant</h3><audio id="kn-before" controls></audio>
+    <h3>Après</h3><audio id="kn-after" controls></audio>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="kn-share"><svg class="ic"><use href="#wa"/></svg> Partager</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-dl">Sauvegarder (WAV)</button>
+    </div>
+  </div>
+  <p class="disclaimer">Ce que fait l’outil : il filtre le bourdonnement grave (climatiseur, voiture), baisse le bruit entre les phrases, égalise les passages forts et faibles et monte le volume à un niveau plein. L’enregistrement reste dans le téléphone et n’est envoyé nulle part. Un très long enregistrement (plus d’une heure) peut être lourd pour le téléphone.</p>
+  <p class="disclaimer">Fait partie de<a class="gold" href="/kodesh/olpan/fr/">Le studio du rav</a>. Vous voulez aussi le texte ? <a class="gold" href="/kelim/tamlul/fr/">Vers la transcription (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Supprimer le bruit d’un enregistrement de cours</h2>
+  <p>Enregistrez ici ou envoyez un enregistrement existant de votre téléphone. Choisissez l’intensité : doux, normal, ou fort pour une pièce bruyante. Écoutez avant et après, puis sauvegardez un fichier WAV ou partagez-le.</p>
+  <h3>Ce que fait l’outil</h3>
+  <p>Il filtre le bourdonnement grave d’un climatiseur ou d’une voiture, baisse le bruit entre les phrases, égalise les passages forts et faibles et monte le volume à un niveau plein.</p>
+  <p>L’enregistrement reste dans le téléphone. Vous voulez aussi le texte ? <a class="gold" href="/kelim/tamlul/fr/">Transcription de cours</a>. Fait partie de<a class="gold" href="/kodesh/olpan/fr/">Le studio du rav</a>.</p>
+  <h3>Mode d’emploi</h3>
+  <p>Enregistrez avec le bouton « Enregistrer ici », ou choisissez « Enregistrement existant » sur le téléphone. Choisissez doux, normal ou fort, puis touchez « Nettoyer le son ». Écoutez l’original et le résultat, puis sauvegardez un fichier WAV.</p>
+  <h3>Quel niveau choisir</h3>
+  <p>Doux : pièce plutôt calme, quand on veut juste réduire un bourdonnement. Normal : la plupart des enregistrements à la maison ou à la synagogue. Fort : pièce bruyante, climatiseur puissant ou rue. Un nettoyage trop fort peut modifier un peu le timbre de la voix : commencez donc par normal et écoutez.</p>
+  <h3>Un conseil pour le prochain enregistrement</h3>
+  <p>Le mieux est d’éviter le bruit à la source : enregistrez près de la bouche, éteignez climatiseur et ventilateur, et évitez une pièce vide qui résonne. Le nettoyage final sera plus doux et la voix naturelle.</p>
+  <h3>Que devient l’enregistrement</h3>
+  <p>Le nettoyage se fait sur le téléphone lui-même. L’enregistrement n’est envoyé à aucun serveur et nous ne le gardons pas. Même le long enregistrement d’un cours entier fonctionne, cela prend juste un peu plus de temps. Après le nettoyage, vous pouvez envoyer le fichier à la transcription et obtenir un texte plus précis, car le moteur entend les mots sans le bruit.</p>
+  <h3>Gratuit, pour le mérite de tous</h3>
+  <p>Ici, pas de paiement, d’abonnement ni de publicité, et aucune inscription. La page a été faite pour que chacun l’utilise facilement, sur téléphone ou ordinateur. Si elle vous a aidé, partagez-la avec la communauté ou la famille.</p>
+  <h3>D’abord bien enregistrer</h3>
+  <p>Un micro près de la bouche vaut mieux que tout nettoyage.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment supprimer le bruit de fond d’un enregistrement ?</summary><p>Envoyez l’enregistrement, choisissez un niveau et touchez « Nettoyer le son ». Écoutez avant et après.</p></details>
+  <details><summary>Cela marche-t-il sur un enregistrement que j’ai déjà ?</summary><p>Oui. Envoyez un fichier du téléphone, ou enregistrez directement sur la page.</p></details>
+  <details><summary>L’enregistrement est-il envoyé à un serveur ?</summary><p>Non. Le traitement se fait sur votre téléphone.</p></details>
+  <details><summary>Dans quel format est-il sauvegardé ?</summary><p>En WAV, et vous pouvez aussi le partager depuis la page.</p></details>
+  <details><summary>Quel fichier reçoit-on ?</summary><p>Un fichier WAV en pleine qualité. Vous pouvez le garder dans le téléphone ou le partager, et l’envoyer à la transcription ou à une vidéo.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

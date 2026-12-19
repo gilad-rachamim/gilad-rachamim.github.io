@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "album_fr",
+ "title": "Album photo à imprimer : bar-mitsva, mariage, PDF gratuit | Les outils de Gilad Rachamim",
+ "description": "Album photo à imprimer pour bar ou bat-mitsva, mariage ou brit mila : choisissez photos et style, obtenez un PDF. Gratuit, rien n’est envoyé.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/album.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment faire un album photo à imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez les photos, le style et la mise en page, écrivez un titre et une dédicace, puis cliquez sur « Enregistrer en PDF ou imprimer ». Envoyez le PDF à un imprimeur ou à un magasin photo.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi les couleurs ne s’impriment-elles pas ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans la fenêtre d’impression, cochez « Graphiques d’arrière-plan » : le fond et les couleurs seront alors imprimés.\"}}, {\"@type\": \"Question\", \"name\": \"Les photos sont-elles envoyées sur Internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elles restent dans votre navigateur et ne sont envoyées nulle part.\"}}, {\"@type\": \"Question\", \"name\": \"Combien ça coûte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’album lui-même est gratuit. Vous ne payez que l’impression.\"}}, {\"@type\": \"Question\", \"name\": \"Où imprimer l’album ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enregistrez le PDF et envoyez-le à un magasin photo ou à un imprimeur, ou imprimez-le chez vous sur une imprimante couleur.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/album-fr.js\" defer></script>",
+ "og_title": "Album photo à imprimer pour vos fêtes, en PDF",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Album photo à imprimer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Album photo à imprimer</h1>
+  <p class="sub">Pour une bar-mitsva, une bat-mitsva, un mariage, une brit mila et toute fête. Choisissez des photos et un style, écrivez les noms et une dédicace, et obtenez un PDF à imprimer chez vous ou chez un imprimeur.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="al-form" onsubmit="return false">
+    <label class="al-drop" id="al-drop"><b>📷 Choisir des photos</b><span>ou les glisser ici. Plusieurs à la fois possible.</span>
+      <input type="file" id="al-files" accept="image/*" multiple></label>
+    <p id="al-status" aria-live="polite"></p>
+    <ul class="al-thumbs" id="al-thumbs"></ul>
+    <div class="share-row" id="al-tools" hidden><span class="opt" style="align-self:center">☆ = photo de couverture · les flèches déplacent</span><button class="btn btn-line btn-sm" type="button" id="al-clear">Retirer toutes les photos</button></div>
+    <div class="al-row" style="margin-top:1rem">
+      <div class="field"><label for="al-event">La fête</label><select id="al-event" name="event"><option value="barmitzva">Bar-mitsva</option><option value="batmitzva">Bat-mitsva</option><option value="chatuna">Mariage</option><option value="brit">Brit mila</option><option value="other">Autre</option></select></div>
+      <div class="field"><label for="al-title">Titre <span class="opt">(modifiable)</span></label><input id="al-title" name="title" type="text" maxlength="50" placeholder="selon la fête"></div>
+    </div>
+    <div class="field"><label for="al-names">Noms</label><input id="al-names" name="names" type="text" maxlength="60" placeholder="Nathanaël · ou : Élie et Chira"></div>
+    <div class="field"><label for="al-date">Date</label><input id="al-date" name="date" type="text" maxlength="50" placeholder="Roch Hodech Adar 5787"></div>
+    <fieldset class="al-styles"><legend>Style</legend>
+      <label><input type="radio" name="st" value="lavan" checked><span class="sw sw-lavan"></span>Blanc et or</label>
+      <label><input type="radio" name="st" value="blue"><span class="sw sw-blue"></span>Bleu et or</label>
+      <label><input type="radio" name="st" value="black"><span class="sw sw-black"></span>Noir et or</label>
+      <label><input type="radio" name="st" value="pastel"><span class="sw sw-pastel"></span>Pastel doux</label>
+    </fieldset>
+    <div class="al-row">
+      <div class="field"><label for="al-layout">Photos par page</label><select id="al-layout" name="layout"><option value="mix" selected>Variable (1 à 4)</option><option value="1">Une photo</option><option value="2">Deux</option><option value="3">Trois</option><option value="4">Quatre</option></select></div>
+      <div class="field"><label for="al-size">Taille</label><select id="al-size" name="size"><option value="land" selected>A4 paysage</option><option value="port">A4 portrait</option><option value="sq">Carré 21 × 21</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" name="fit"> <span>Ne pas rogner les photos (photo entière)</span></label>
+    <div class="field" style="margin-top:.8rem"><label for="al-ded">Phrase pour la dernière page <span class="opt">(vœu ou dédicace)</span></label><textarea id="al-ded" name="ded" rows="2" maxlength="220"></textarea></div>
+    <div class="share-row"><button class="btn btn-gold" type="button" id="al-printbtn">🖨️ Enregistrer en PDF ou imprimer</button></div>
+    <p class="privacy">Les photos ne sont envoyées sur aucun serveur. Elles restent dans votre navigateur et rien n’est conservé après la fermeture de la page. Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » et cochez « Graphiques d’arrière-plan » pour que les couleurs soient imprimées. Vous pouvez envoyer le PDF à un imprimeur ou à un magasin photo.</p>
+  </form>
+</div>
+
+<div class="tool" id="al-prev-wrap">
+  <p class="al-prev-h">Voici le résultat <span id="al-count"></span></p>
+  <div class="al-book" id="al-book"></div>
+  <p class="disclaimer">Fait partie de<a class="gold" href="/kodesh/fr/">Outils juifs</a>. Aussi pour la fête : <a class="gold" href="/kodesh/brachon/">Livrets de Birkat Hamazon à imprimer avec dédicace (en hébreu)</a> · <a class="gold" href="/kelim/tochen/matzeget/fr/">Diaporama et vidéo à partir des photos</a> · <a class="gold" href="/kodesh/simcha/fr/">Invitations pour toutes les fêtes</a> · <a class="gold" href="/kodesh/brachot/">Vœux pour chaque événement (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un album photo mis en page, sans application et sans payer</h2>
+  <p>Un album de bar-mitsva, de bat-mitsva, de mariage ou de brit mila est un souvenir pour toute la vie. Choisissez les photos, le style et la mise en page, écrivez les noms, la date et une dédicace, et obtenez un PDF prêt à imprimer chez vous, dans un magasin photo ou chez un imprimeur.</p>
+  <h3>Organisez les pages</h3>
+  <p>Ajoutez plusieurs photos à la fois, marquez d’une étoile la photo de couverture et déplacez-les avec les flèches. Choisissez de une à quatre photos par page, ou un nombre variable, et si vous le souhaitez, gardez les photos sans recadrage.</p>
+  <h3>Quatre styles et trois formats</h3>
+  <p>Blanc et or, bleu et or, noir et or, et pastel doux. A4 paysage, A4 portrait ou carré 21 × 21. La dernière page laisse place à un vœu ou à une dédicace.</p>
+  <h3>Vos photos restent chez vous</h3>
+  <p>Les photos ne sont envoyées sur aucun serveur. Elles restent dans le navigateur et rien n’est conservé après la fermeture de la page. Aussi pour la fête : <a class="gold" href="/kodesh/brachon/">Livrets de Birkat Hamazon à imprimer (en hébreu)</a>, <a class="gold" href="/kelim/tochen/matzeget/fr/">Diaporama à partir des photos</a> et<a class="gold" href="/kodesh/simcha/fr/">Invitations pour toutes les fêtes</a>.</p>
+  <h3>Comment créer un album</h3>
+  <p>Choisissez des photos sur votre téléphone ou votre ordinateur, autant que vous voulez d’un coup. Marquez d’une étoile la photo de couverture et déplacez les photos avec les flèches pour les ordonner. Choisissez le nombre de photos par page, de une à quatre, ou « Variable » pour une mise en page variée.</p>
+  <h3>Format d’impression</h3>
+  <p>A4 paysage ou portrait, ou carré de 21 × 21 centimètres. « Ne pas rogner les photos » conserve chaque image entière. À la fin, enregistrez le PDF et envoyez-le à un magasin photo ou à un imprimeur, ou imprimez chez vous.</p>
+  <h3>Vos photos restent chez vous</h3>
+  <p>L’album est créé dans le navigateur. Les photos ne sont envoyées sur aucun serveur et aucune inscription n’est nécessaire. Vous pouvez ajouter un vœu ou une dédicace à la dernière page.</p>
+  <h3>Gratuit, pour le mérite de tous</h3>
+  <p>Ici, pas de paiement, d’abonnement ni de publicité, et aucune inscription. La page a été faite pour que chacun l’utilise facilement, sur téléphone ou ordinateur. Si elle vous a aidé, partagez-la avec la communauté ou la famille.</p>
+  <h3>Page de dédicace</h3>
+  <p>Une première page avec un vœu, un nom et une date.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment faire un album photo à imprimer ?</summary><p>Choisissez les photos, le style et la mise en page, écrivez un titre et une dédicace, puis cliquez sur « Enregistrer en PDF ou imprimer ». Envoyez le PDF à un imprimeur ou à un magasin photo.</p></details>
+  <details><summary>Pourquoi les couleurs ne s’impriment-elles pas ?</summary><p>Dans la fenêtre d’impression, cochez « Graphiques d’arrière-plan » : le fond et les couleurs seront alors imprimés.</p></details>
+  <details><summary>Les photos sont-elles envoyées sur Internet ?</summary><p>Non. Elles restent dans votre navigateur et ne sont envoyées nulle part.</p></details>
+  <details><summary>Combien ça coûte ?</summary><p>L’album lui-même est gratuit. Vous ne payez que l’impression.</p></details>
+  <details><summary>Où imprimer l’album ?</summary><p>Enregistrez le PDF et envoyez-le à un magasin photo ou à un imprimeur, ou imprimez-le chez vous sur une imprimante couleur.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "psak_fr",
+ "title": "Fiche de synthèse halakhique : question, sources, avis | Les outils de Gilad Rachamim",
+ "description": "Fiche de synthèse halakhique : question, sources, avis, conclusion pratique et remarques. Remplissez sur le téléphone, puis imprimez ou envoyez la page.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment résumer une souguia en halakha ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Question, sources, avis et mise en pratique. Le modèle organise tout sur une page.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, imprimez ou enregistrez en PDF.\"}}, {\"@type\": \"Question\", \"name\": \"L’outil tranche-t-il la halakha ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C’est un modèle pour organiser l’étude. Pour la pratique, on interroge le rav.\"}}, {\"@type\": \"Question\", \"name\": \"La synthèse est-elle conservée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Comment synthétiser une souguia halakhique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez la question, classez les sources dans l’ordre, détaillez les avis, puis notez ce qui se fait en pratique et ce qui reste ouvert. Le modèle en fait une page mise en forme.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/daf-print-fr.js\" defer></script>",
+ "og_title": "Fiche de synthèse halakhique – de la source à la décision",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "de la source à la décision",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Fiche de synthèse halakhique d’une souguia</h1>
+  <p class="sub">Un modèle ordonné pour résumer une souguia : question, sources, avis et conclusion pratique. Remplissez et recevez une page pour un cours, une révision ou un envoi.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-psak" novalidate>
+    <div class="field"><label for="ps-title">Le sujet</label><input id="ps-title" name="title" data-out="title" type="text" maxlength="80" placeholder="La bénédiction des lumières de Chabbat : avant ou après l’allumage ?"></div>
+    <div class="field"><label for="ps-q">La question</label><textarea id="ps-q" name="q" data-out="q" rows="2" placeholder="On bénit les mitsvot avant de les accomplir. Mais pour les lumières de Chabbat, si l’on bénit avant d’allumer, n’a-t-on pas déjà accueilli Chabbat ?"></textarea></div>
+    <div class="field"><label for="ps-src">Les sources, une ligne par source</label><textarea id="ps-src" name="src" data-out="src" data-lines="list" rows="4" placeholder="Pessa’him 7b – on bénit toute mitsva avant de l’accomplir Rema O’H 263, 5 – elle allume, se couvre les yeux et bénit"></textarea>
+      <p class="mk-ex">Vous voulez le texte complet des sources ? <a class="gold" href="/kodesh/mekorot/fr/">Feuille de sources pour un cours</a> va le chercher sur Sefaria.</p></div>
+    <div class="field"><label for="ps-shitot">Les avis, une ligne par avis</label><textarea id="ps-shitot" name="shitot" data-out="shitot" data-lines="list" rows="4" placeholder="Avis A : elle bénit puis allume, car l’allumage n’est pas considéré comme l’accueil de Chabbat Avis B (Rema) : elle allume, se couvre les yeux et bénit"></textarea></div>
+    <div class="field"><label for="ps-psak">En pratique</label><textarea id="ps-psak" name="psak" data-out="psak" rows="3" placeholder="L’usage répandu chez les Ashkénazes suit le Rema. Chez les Séfarades, beaucoup bénissent avant d’allumer. Chacun selon la coutume de ses pères."></textarea></div>
+    <div class="field"><label for="ps-notes">Remarques et questions ouvertes <span class="opt">(facultatif)</span></label><textarea id="ps-notes" name="notes" data-out="notes" rows="2"></textarea></div>
+    <div class="dp-row">
+      <div class="field"><label for="ps-sig">Signature <span class="opt">(facultatif)</span></label><input id="ps-sig" name="sig" data-out="sig" type="text" maxlength="60" placeholder="Résumé : Moché Cohen · kollel du soir"></div>
+      <div class="field"><label for="ps-theme">Style</label><select id="ps-theme" name="theme"><option value="klaf">Parchemin et or</option><option value="kachol">Bleu</option><option value="zayit">Vert olive</option><option value="lavan">Blanc (économise l’encre)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Imprimer / enregistrer en PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Envoyer sur WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Copier le texte</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd">בס"ד</span><p class="dp-kicker">de la source à la décision</p><h2 data-in="title"></h2></div>
+  <div class="dp-sec"><h3>La question</h3><p data-in="q"></p></div>
+  <div class="dp-sec"><h3>Les sources</h3><div data-in="src"></div></div>
+  <div class="dp-sec"><h3>Les avis</h3><div data-in="shitot"></div></div>
+  <div class="dp-sec dp-box"><h3>En pratique</h3><p data-in="psak"></p></div>
+  <div class="dp-sec" data-opt><h3>Notes</h3><p data-in="notes"></p></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">Ce modèle sert à organiser l’étude. La décision halakhique appartient à celui qui signe, et en pratique on interroge le rav.</p>
+  <p class="disclaimer">La synthèse est conservée sur votre téléphone. Cela fait partie des<a class="gold" href="/kodesh/fr/">Outils juifs</a>. Envie d’un autre modèle ? <a class="gold" href="/kelim/bakasha/fr/">Dites-le-moi</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un modèle pour résumer une souguia halakhique</h2>
+  <p>Remplissez le sujet, la question, les sources, les avis, la conclusion pratique et les remarques, et recevez une page claire et mise en forme : pour un cours, une révision d’examen ou un envoi à votre ’havrouta.</p>
+  <h3>À imprimer et pour WhatsApp</h3>
+  <p>Quatre designs, dont un blanc qui économise l’encre. Imprimez ou enregistrez en PDF, envoyez sur WhatsApp ou copiez en texte. Vous voulez le texte complet des sources ? <a class="gold" href="/kodesh/mekorot/fr/">Feuille de sources pour un cours</a> va le chercher.</p>
+  <p>Ce modèle sert à organiser l’étude. La décision appartient à celui qui signe, et pour toute question pratique on interroge le rav. La synthèse est conservée sur votre téléphone.</p>
+  <h3>L’ordre de la synthèse</h3>
+  <p>Une question claire en tête de page. Puis les sources dans l’ordre, de la Guemara aux Richonim jusqu’au Choul’han Aroukh. Ensuite les avis, un par ligne, et à la fin « En pratique ». Ce qui reste obscur va dans « Remarques et questions ouvertes », pour y revenir.</p>
+  <h3>Pour qui</h3>
+  <p>Aux avrekhim et aux étudiants de yéchiva qui résument une souguia avant un examen rabbinique, au rav qui prépare un cours de halakha et à la ’havrouta qui veut une page commune. Avec un modèle fixe, il est facile de comparer les souguiot et de les réviser.</p>
+  <h3>Bon à savoir</h3>
+  <p>C’est un modèle pour organiser la réflexion, pas une décision halakhique. Pour la pratique, on interroge le rav. Pour obtenir le texte complet des sources, utilisez la feuille de sources pour un cours.</p>
+  <h3>Gratuit, pour le mérite de tous</h3>
+  <p>Ici, pas de paiement, d’abonnement ni de publicité, et aucune inscription. La page a été faite pour que chacun l’utilise facilement, sur téléphone ou ordinateur. Si elle vous a aidé, partagez-la avec la communauté ou la famille.</p>
+  <h3>De la source à la conclusion, dans un ordre fixe</h3>
+  <p>La synthèse suit la manière d’étudier : la question, la source dans la Guemara, les Richonim, le Choul’han Aroukh et les A’haronim, puis la conclusion pratique telle que le rav la rédige. Un ordre fixe aide à réviser avant un examen et à transmettre à la ’havrouta. L’outil ne tranche pas : il met en ordre ce que le rav a écrit, en page à imprimer et en image pour WhatsApp.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment résumer une souguia en halakha ?</summary><p>Question, sources, avis et mise en pratique. Le modèle organise tout sur une page.</p></details>
+  <details><summary>Peut-on imprimer ?</summary><p>Oui, imprimez ou enregistrez en PDF.</p></details>
+  <details><summary>L’outil tranche-t-il la halakha ?</summary><p>Non. C’est un modèle pour organiser l’étude. Pour la pratique, on interroge le rav.</p></details>
+  <details><summary>La synthèse est-elle conservée ?</summary><p>Oui, sur votre téléphone.</p></details>
+  <details><summary>Comment synthétiser une souguia halakhique ?</summary><p>Écrivez la question, classez les sources dans l’ordre, détaillez les avis, puis notez ce qui se fait en pratique et ce qui reste ouvert. Le modèle en fait une page mise en forme.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

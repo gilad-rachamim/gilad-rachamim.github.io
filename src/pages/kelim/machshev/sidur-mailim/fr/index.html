@@ -1,0 +1,161 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "sidur_mailim_fr",
+ "title": "Trier ses mails Gmail automatiquement : règles et libellés | Les outils de Gilad Rachamim",
+ "description": "Trier ses mails Gmail automatiquement, sans les ouvrir un par un : libellés (dossiers) et règles automatiques, gratuit et sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-sikum.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment trier automatiquement ses mails dans Gmail ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez sur cette page quand recevoir le résumé et ce qui compte pour vous, copiez le code et collez-le une fois sur script.google.com dans votre compte. Dès lors, le code range les nouveaux mails dans des libellés (ventes, en attente, factures, livraisons, newsletters) et vous envoie un résumé à l’heure choisie.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence avec les filtres (règles) de Gmail ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un filtre Gmail examine chaque mail séparément, selon l’expéditeur ou un mot. Ici le code sait aussi ce qu’un filtre ignore : si vous avez déjà répondu, depuis combien de temps quelqu’un attend, s’il s’agit d’une newsletter et ce que vous avez envoyé sans recevoir de réponse. Et vous obtenez un seul mail ordonné au lieu de dizaines.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que quelqu’un lit mes mails ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le code tourne dans votre compte Google, comme un fichier à vous dans Drive, et n’envoie le résumé qu’à vous. Il n’appelle ni le site des outils ni un autre serveur, et vous pouvez le lire en entier avant l’installation. Le site des outils ne voit aucun mail.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi Google indique-t-il que l’application n’est pas validée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que c’est un code que vous avez créé vous-même dans votre compte, et non une application d’une boutique. Cliquez sur Paramètres avancés ← Accéder au projet ← Autoriser. L’autorisation n’est donnée qu’à votre propre code.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on recevoir un rappel pour les mails restés sans réponse de ma part ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Un mail qui attend votre réponse revient dans chaque résumé jusqu’à ce que vous répondiez (pendant deux semaines au plus). Il y a aussi la liste inverse : les mails envoyés il y a quelques jours et restés sans réponse, pour penser à relancer.\"}}, {\"@type\": \"Question\", \"name\": \"Comment arrêter ou modifier les réglages ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour modifier : revenez sur la page, changez les réglages, copiez le nouveau code, collez-le à la place de l’ancien et exécutez à nouveau setup. Pour arrêter : exécutez uninstall, ou supprimez le projet sur script.google.com. Les libellés et les mails restent tels quels.\"}}, {\"@type\": \"Question\", \"name\": \"Comment créer des règles dans Gmail ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans Gmail sur ordinateur : saisissez l’expéditeur ou le mot dans la recherche, cliquez sur l’icône des options dans la barre ← Créer un filtre ← choisissez un libellé ou l’archivage. Dans cet outil, une règle tient en une ligne, par exemple « syndic = Maison » : le code classe seul chaque mail correspondant, et cela se voit aussi sur le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Comment créer des dossiers dans Gmail ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans Gmail, les dossiers s’appellent des libellés. Vous pouvez en créer un dans le menu latéral ← Créer un libellé. L’outil crée lui-même des dossiers sous « סיכום » (résumé) : ventes, en attente de réponse, important, factures, livraisons et newsletters, et y range chaque nouveau mail.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-sikum-fr.js\" defer></script>",
+ "og_title": "Trier ses mails Gmail automatiquement – classement et résumé chaque matin",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone",
+   "/kelim/machshev/fr/"
+  ],
+  [
+   "Tri des mails Gmail",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Trier ses mails Gmail automatiquement – classement par dossiers et résumé chaque matin</h1>
+  <p class="sub">Une fois par jour (ou par semaine), vous recevez un seul mail bien rangé : qui veut acheter, qui attend une réponse, quelles factures sont arrivées et qui ne vous a pas répondu. Les mails reçoivent leurs libellés tout seuls. Gratuit, et tout tourne uniquement dans votre compte Google. Le résumé envoyé par le script est rédigé (en hébreu).</p>
+  <ul class="sk-trust" aria-label="Pourquoi c’est sûr">
+    <li>🔒 Personne ne lit vos mails</li>
+    <li>🆓 Gratuit, sans abonnement</li>
+    <li>⏱ Installation en 3 minutes, une seule fois</li>
+  </ul>
+</header>
+
+<div class="tool">
+  <div class="sk-grid">
+    <form class="k-form" id="sk-form" novalidate>
+      <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin-top:0">1. Que voulez-vous recevoir ?</h2>
+
+      <div class="field"><span class="label" id="sk-freq-l">Quand envoyer le résumé ?</span>
+        <div class="sk-freq" role="radiogroup" aria-labelledby="sk-freq-l">
+          <label><input type="radio" name="sk-freq" value="daily" checked><span>Chaque matin</span></label>
+          <label><input type="radio" name="sk-freq" value="weekly"><span>Une fois par semaine</span></label>
+          <label><input type="radio" name="sk-freq" value="every"><span>Tous les quelques jours</span></label>
+        </div>
+      </div>
+      <div class="field" id="sk-weekday-f" hidden><label for="sk-weekday">Quel jour ?</label>
+        <select id="sk-weekday"><option value="SUNDAY">Dimanche</option><option value="MONDAY">Lundi</option><option value="TUESDAY">Mardi</option><option value="WEDNESDAY">Mercredi</option><option value="THURSDAY">Jeudi</option><option value="FRIDAY">Vendredi</option></select>
+      </div>
+      <div class="field" id="sk-every-f" hidden><label for="sk-every">Tous les combien de jours ?</label><input id="sk-every" type="number" min="2" max="30" value="3" inputmode="numeric"></div>
+      <div class="field"><label for="sk-hour">Vers quelle heure ?</label>
+        <select id="sk-hour"><option value="5">05:00</option><option value="6">06:00</option><option value="7" selected>07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="12">12:00</option><option value="14">14:00</option><option value="17">17:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option></select>
+        <p class="note">Google envoie le mail dans l’heure choisie (par exemple entre 7 h et 8 h).</p>
+      </div>
+
+      <fieldset class="field"><legend class="label">Que mettre dans le résumé ?</legend>
+        <div class="sk-cats">
+          <label class="check"><input type="checkbox" id="sk-on-sales" checked><span>💰 Ventes et demandes <small>Clients qui demandent un devis, formulaire du site, commande</small></span></label>
+          <label class="check"><input type="checkbox" id="sk-on-reply" checked><span>✉️ En attente de votre réponse <small>On vous a écrit directement et vous n’avez pas encore répondu. Revient jusqu’à la réponse</small></span></label>
+          <label class="check"><input type="checkbox" id="sk-on-important" checked><span>⭐ Important <small>Alertes de services (compte bientôt suspendu, paiement refusé, service fermé) même depuis une adresse noreply, les personnes de votre liste et des mots hébreux comme « דחוף » (urgent)</small></span></label>
+          <label class="check"><input type="checkbox" id="sk-on-money" checked><span>🧾 Factures et paiements <small>Avec une ligne de synthèse : combien de documents par fournisseur, et pour quel montant</small></span></label>
+          <label class="check"><input type="checkbox" id="sk-on-follow" checked><span>⏳ Vos mails restés sans réponse <small>Les mails que vous avez envoyés et qui n’ont pas encore de réponse</small></span></label>
+          <label class="check"><input type="checkbox" id="sk-on-ship" checked><span>📦 Livraisons et commandes</span></label>
+          <label class="check"><input type="checkbox" id="sk-on-promo" checked><span>📣 Newsletters et publicités <small>Seulement leur nombre et leur provenance, sans longue liste</small></span></label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="sk-first">Qu’est-ce qui apparaît en premier dans le mail ?</label>
+        <select id="sk-first"><option value="sales">Ventes et demandes de clients</option><option value="reply">Mails qui attendent ma réponse</option></select>
+      </div>
+
+      <details class="sk-more"><summary>Personnaliser : vos personnes importantes, vos mots et vos libellés</summary>
+        <div class="field"><label for="sk-vip">Personnes importantes <span class="opt">(une adresse ou un domaine par ligne)</span></label>
+          <textarea id="sk-vip" dir="ltr" placeholder="boss@company.co.il&#10;@my-school.org.il&#10;mom@gmail.com"></textarea>
+        </div>
+        <div class="field"><label for="sk-sales">Mots qui signalent une vente chez vous <span class="opt">(en plus des mots intégrés, en hébreu : devis, intéressé, commande…)</span></label>
+          <textarea id="sk-sales" placeholder="commande de gâteau&amp;#10;rendez-vous de soin&amp;#10;cours d’essai"></textarea>
+        </div>
+        <div class="field"><label for="sk-rules">Vos libellés <span class="opt">(mot ou adresse = nom du libellé)</span></label>
+          <textarea id="sk-rules" placeholder="syndic = Maison&amp;#10;@school.org.il = Les enfants&amp;#10;Bitouah Leoumi = Bitouah Leoumi"></textarea>
+        </div>
+        <div class="field"><label for="sk-follow">« Sans réponse » au bout de combien de jours ?</label>
+          <select id="sk-follow"><option value="2">2 jours</option><option value="3" selected>3 jours</option><option value="5">5 jours</option><option value="7">1 semaine</option></select>
+        </div>
+        <div class="field"><label for="sk-to">Envoyer le résumé à une autre adresse ? <span class="opt">(facultatif. Vide = à vous-même)</span></label>
+          <input id="sk-to" type="email" dir="ltr" autocomplete="off" placeholder="name@gmail.com">
+        </div>
+      </details>
+
+      <fieldset class="field"><legend class="label">Et quoi d’autre ?</legend>
+        <label class="check"><input type="checkbox" id="sk-labels" checked><span>Ajouter des libellés aux mails eux-mêmes (sous « סיכום » (résumé), dans la barre latérale de Gmail)</span></label>
+        <label class="check"><input type="checkbox" id="sk-tasks"><span>Créer une tâche dans Google Tasks pour chaque mail à traiter (dans la liste « מיילים לטיפול » : mails à traiter)</span></label>
+        <p class="note" id="sk-tasks-help" hidden>Pour les tâches, il y a une petite étape de plus à l’installation (étape 3 ci-dessous).</p>
+        <label class="check"><input type="checkbox" id="sk-archive"><span>Archiver les newsletters et publicités (rien n’est supprimé, elles quittent seulement la boîte principale)</span></label>
+        <label class="check"><input type="checkbox" id="sk-skip"><span>Ne pas envoyer de résumé les jours où il n’y a rien d’important</span></label>
+      </fieldset>
+      <p class="note" id="sk-summary" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block" type="button" id="sk-copy" disabled>Copier le code avec mes réglages</button>
+      <p class="note sk-msg" id="sk-copy-msg" aria-live="polite"></p>
+      <button class="btn btn-line btn-sm" type="button" id="sk-reset" style="margin-top:.4rem">Revenir aux réglages par défaut</button>
+    </form>
+
+    <section class="sk-prevwrap" aria-labelledby="sk-prev-h">
+      <h2 id="sk-prev-h" style="font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin-top:0">Voici à quoi ressemblera le mail de résumé</h2>
+      <p class="note">Exemple. Il change selon vos choix dans le formulaire.</p>
+      <div class="sk-prev" id="sk-preview" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="k-sec" aria-labelledby="sk-inst-h" style="margin-top:1.6rem">
+    <h2 id="sk-inst-h">2. Installation, une seule fois, environ 3 minutes (sur ordinateur)</h2>
+    <ol class="sk-steps">
+      <li>Allez sur<a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> avec le compte Google de la messagerie. Un <b>nouveau projet</b>s’ouvre. Donnez-lui un nom : cliquez sur « Projet sans titre » et écrivez « Tri des mails ».</li>
+      <li>Cliquez sur <button class="btn btn-gold btn-sm" type="button" id="sk-copy2" disabled>Copier le code</button>, effacez ce qui se trouve dans l’éditeur (Ctrl+A puis Suppr) et collez (Ctrl+V). Enregistrez avec Ctrl+S.
+        <div class="sk-row" style="margin-top:.5rem">
+          <button class="btn btn-line btn-sm" type="button" id="sk-show" aria-pressed="false">👁 Voir le code avant de le copier</button>
+          <button class="btn btn-line btn-sm" type="button" id="sk-dl">Télécharger en fichier</button>
+        </div>
+        <textarea id="sk-code" class="sk-code" readonly hidden aria-label="Le code qui sera installé dans votre compte"></textarea>
+      </li>
+      <li><b>Seulement si vous avez coché les tâches :</b> Dans la barre latérale de l’éditeur, à côté de « Services », cliquez sur <b>+</b> ← choisissez <b>Google Tasks API</b> ← <b>Ajouter</b>.</li>
+      <li>En haut, à côté de « Exécuter », choisissez la fonction <code>setup</code> puis cliquez sur <b>Exécuter</b> (Run). Google demandera une autorisation : <b>Examiner les autorisations</b> ← choisissez le compte ← « Google n’a pas validé cette application » ← <b>Paramètres avancés</b> ← <b>Accéder à Tri des mails</b> ← cochez <b>« Tout sélectionner »</b> ← <b>Continuer</b>. Cet écran apparaît parce que c’est votre propre code et non une application d’une boutique.</li>
+      <li>C’est tout. En une minute environ arrive le premier résumé, puis il arrivera tout seul. Dans la barre latérale de Gmail apparaîtra le libellé <b>סיכום</b> (résumé, en hébreu) avec toutes les catégories.</li>
+    </ol>
+    <p class="note">Pour envoyer un résumé tout de suite : choisissez <code>runNow</code> puis cliquez sur Exécuter. Pour arrêter : <code>uninstall</code>. Pour modifier les réglages : changez-les ici, copiez le nouveau code, collez-le à la place de l’ancien et exécutez à nouveau <code>setup</code>.</p>
+    <p class="note">Autorisations demandées par le code : lire et classer les mails de votre compte, envoyer un mail (uniquement le résumé, uniquement à vous) et se programmer lui-même. Aucun accès à Internet : cherchez dans le code <code>UrlFetchApp</code> et vous verrez qu’il n’y est pas.</p>
+  </section>
+
+  <section class="k-sec" aria-labelledby="sk-more-h">
+    <h2 id="sk-more-h">Autres outils pour Gmail</h2>
+    <p><a class="gold" href="/kelim/machshev/gmail/fr/">Nettoyer Gmail et libérer de la place</a> · <a class="gold" href="/kelim/machshev/gmail/hasara/fr/">Se désabonner d’une liste de diffusion</a> · <a class="gold" href="/kelim/machshev/gmail/shichzur/fr/">Récupérer un mail supprimé</a> · <a class="gold" href="/kelim/machshev/chatima/fr/">Signature de mail</a> · <a class="gold" href="/kelim/machshev/achsun-google/fr/">Augmenter gratuitement le stockage Google</a> · <a class="gold" href="/kelim/machshev/tizkoret/fr/">Rappel sur le téléphone</a></p>
+    <div class="share-row"><button class="btn btn-line btn-sm" type="button" data-share-tool="wa"><svg class="ic"><use href="#wa"/></svg> L’envoyer à un ami qui se noie dans ses mails</button></div>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Trier ses mails : classer et filtrer Gmail sans ouvrir chaque message</h2>
+  <p>La boîte mail se remplit vite : publicités, factures, suivis de livraison, et au milieu le mail du client qui voulait un devis, ou la question du travail qui attend une réponse depuis deux jours. Cet outil fait ce que ferait une bonne secrétaire : il passe en revue tous les nouveaux mails, les range avec des libellés et vous envoie le matin un court mail avec ce qu’il faut vraiment traiter, et un lien direct vers chaque message.</p>
+  <h3>Un classement automatique selon ce qui compte pour vous</h3>
+  <p>Chaque nouveau mail entre dans une catégorie : ventes et demandes de clients (devis, formulaire du site, commande), mails qui attendent votre réponse, important (les personnes choisies, des mots comme « דחוף » (urgent) et ce que Google a marqué comme important), factures et paiements, livraisons et newsletters. Les commerçants peuvent placer les ventes en tête du résumé et ajouter leurs propres mots, comme « commande de gâteau » ou « rendez-vous de soin ».</p>
+  <h3>Les règles Gmail – et ce qu’elles ne savent pas faire</h3>
+  <p>Les filtres (règles) de Gmail sont bons pour une chose : « tout ce qui vient de cette adresse va dans ce libellé ». Ils ne savent pas si vous avez déjà répondu, depuis combien de temps quelqu’un attend, ni qu’un mail envoyé il y a trois jours n’a toujours pas de réponse. Ici le tri regarde toute la conversation : un mail qui vous attend revient dans chaque résumé jusqu’à votre réponse, et un simple « merci beaucoup » n’est pas compté comme une question. Vous pouvez aussi ajouter vos règles en une ligne, comme « syndic = Maison ».</p>
+  <h3>Dossiers et libellés dans Gmail, sans glisser les mails</h3>
+  <p>Gmail n’a pas de dossiers au sens habituel : il a des libellés, qui sont les dossiers de Gmail, et un mail peut en avoir plusieurs. Le code crée lui-même un libellé principal nommé « סיכום » (résumé), et en dessous un dossier par catégorie, avec des noms (en hébreu) : ventes et demandes, en attente de votre réponse, important, factures et paiements, livraisons et newsletters. Les dossiers apparaissent dans le menu latéral de Gmail sur ordinateur et dans le menu de l’application mobile, et vous pouvez leur donner une couleur. La gestion reste entre vos mains : vous pouvez supprimer ou renommer un libellé comme n’importe quel autre.</p>
+  <h3>Suivi des mails : qui ne vous a pas répondu et ce qui vous attend encore</h3>
+  <p>Vous avez envoyé une demande à la banque, à l’assurance ou à un fournisseur, et pas de réponse ? La liste des mails restés sans réponse montre ceux envoyés il y a quelques jours, pour penser à relancer. Et si vous le souhaitez, chaque mail à traiter devient aussi une tâche dans Google Tasks, avec un lien vers le mail, visible dans la barre latérale de Gmail et dans Google Agenda.</p>
+  <h3>Confidentialité : le code ne tourne que chez vous</h3>
+  <p>D’autres services qui résument les mails demandent l’accès à toute la boîte et envoient les messages sur leurs serveurs. Ici, c’est l’inverse : vous copiez un petit code dans votre compte Google (Google Apps Script), et il tourne là, comme un fichier à vous dans Drive. Le résumé part de votre compte vers vous, le site des outils ne voit aucun mail, et vous pouvez lire chaque ligne avant d’installer. Pas d’intelligence artificielle qui invente : le tri suit des règles claires, et l’extrait de chaque mail est repris tel quel.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment trier automatiquement ses mails dans Gmail ?</summary><p>Choisissez sur cette page quand recevoir le résumé et ce qui compte pour vous, copiez le code et collez-le une fois sur script.google.com dans votre compte. Dès lors, le code range les nouveaux mails dans des libellés (ventes, en attente, factures, livraisons, newsletters) et vous envoie un résumé à l’heure choisie.</p></details>
+  <details><summary>Quelle est la différence avec les filtres (règles) de Gmail ?</summary><p>Un filtre Gmail examine chaque mail séparément, selon l’expéditeur ou un mot. Ici le code sait aussi ce qu’un filtre ignore : si vous avez déjà répondu, depuis combien de temps quelqu’un attend, s’il s’agit d’une newsletter et ce que vous avez envoyé sans recevoir de réponse. Et vous obtenez un seul mail ordonné au lieu de dizaines.</p></details>
+  <details><summary>Est-ce que quelqu’un lit mes mails ?</summary><p>Non. Le code tourne dans votre compte Google, comme un fichier à vous dans Drive, et n’envoie le résumé qu’à vous. Il n’appelle ni le site des outils ni un autre serveur, et vous pouvez le lire en entier avant l’installation. Le site des outils ne voit aucun mail.</p></details>
+  <details><summary>Pourquoi Google indique-t-il que l’application n’est pas validée ?</summary><p>Parce que c’est un code que vous avez créé vous-même dans votre compte, et non une application d’une boutique. Cliquez sur Paramètres avancés ← Accéder au projet ← Autoriser. L’autorisation n’est donnée qu’à votre propre code.</p></details>
+  <details><summary>Peut-on recevoir un rappel pour les mails restés sans réponse de ma part ?</summary><p>Oui. Un mail qui attend votre réponse revient dans chaque résumé jusqu’à ce que vous répondiez (pendant deux semaines au plus). Il y a aussi la liste inverse : les mails envoyés il y a quelques jours et restés sans réponse, pour penser à relancer.</p></details>
+  <details><summary>Comment faire pour que le résumé ne répète plus le même mail, comme un prélèvement mensuel ?</summary><p>Dans le résumé, chaque mail a un lien « ✓ הבנתי, אל תחזור על זה » (compris, ne plus répéter). En cliquant dessus (même depuis l’application Gmail du téléphone), un court message à votre adresse s’ouvre : envoyez-le. À l’exécution suivante, le script ajoute au mail le libellé « סיכום/הבנתי » et il n’apparaîtra plus. Vous pouvez aussi ajouter ce libellé à la main, sans rien envoyer. La fonction existe depuis la version 6 du script : si vous l’avez installé avant, recopiez le code et exécutez <b>setup</b> une fois.</p></details>
+  <details><summary>Comment arrêter ou modifier les réglages ?</summary><p>Pour modifier : revenez sur la page, changez les réglages, copiez le nouveau code, collez-le à la place de l’ancien et exécutez à nouveau setup. Pour arrêter : exécutez uninstall, ou supprimez le projet sur script.google.com. Les libellés et les mails restent tels quels.</p></details>
+  <details><summary>Comment créer des règles dans Gmail ?</summary><p>Dans Gmail sur ordinateur : saisissez l’expéditeur ou le mot dans la recherche, cliquez sur l’icône des options dans la barre ← Créer un filtre ← choisissez un libellé ou l’archivage. Dans cet outil, une règle tient en une ligne, par exemple « syndic = Maison » : le code classe seul chaque mail correspondant, et cela se voit aussi sur le téléphone.</p></details>
+  <details><summary>Comment créer des dossiers dans Gmail ?</summary><p>Dans Gmail, les dossiers s’appellent des libellés. Vous pouvez en créer un dans le menu latéral ← Créer un libellé. L’outil crée lui-même des dossiers sous « סיכום » (résumé) : ventes, en attente de réponse, important, factures, livraisons et newsletters, et y range chaque nouveau mail.</p></details>
+</section>
+<!--/seo-txt-->

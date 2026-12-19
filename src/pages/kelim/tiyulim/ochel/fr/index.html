@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tiyulim_ochel_fr",
+ "title": "Nourriture pour randonnée : menu et liste de courses | Les outils de Gilad Rachamim",
+ "description": "Nourriture pour randonnée et en-cas : menu et liste de courses gratuits. Adultes, enfants, jours et cuisson : sans feu, barbecue ou réchaud.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tiyulim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien de nourriture emporter en sortie ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Indiquez adultes, enfants et jours, et l’outil calcule les quantités de la liste de courses. Un enfant compte pour environ un demi-adulte ; ajustez le reste à votre famille.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un menu pour une sortie barbecue ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Barbecue » et vous obtenez un menu organisé autour du gril.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on tout faire sans cuisson ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Sans cuisson » : le menu ne comporte que des repas sans feu.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un menu avec réchaud ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Réchaud en plein air » : des plats chauds et simples à préparer sur le réchaud.\"}}, {\"@type\": \"Question\", \"name\": \"Quels en-cas prendre pour une journée de marche ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ce qui ne fond pas et ne s’écrase pas : dattes, noix, bretzels, crackers, barres de céréales et fruits fermes comme les pommes.\"}}, {\"@type\": \"Question\", \"name\": \"Le menu respecte-t-il la séparation viande et lait ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Viande et lait dans des repas séparés. Vérifiez vous-même la certification de chaque produit.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription et sans publicité. La page fonctionne sur téléphone et ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tiyulim-ochel-fr.js\" defer></script>",
+ "og_title": "Nourriture pour randonnée et en-cas : quoi manger et combien acheter",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils de voyage",
+   "/kelim/tiyulim/fr/"
+  ],
+  [
+   "Repas et en-cas",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Nourriture pour randonnée et en-cas : menu et liste de courses avec quantités</h1>
+  <p class="sub">Combien de personnes, combien de jours, quelle cuisson. Vous recevez un menu pour chaque jour, avec de vrais repas et des en-cas pour la route, et une liste de courses avec les quantités. Fini de rentrer avec la moitié du supermarché ou d’avoir faim en pleine nature.</p>
+</header>
+<div class="tool no-print">
+  <div class="ty-note" id="oc-demo" hidden><span>Voici un exemple : 4 adultes et 3 enfants, deux jours au barbecue. Adaptez-le à votre sortie, ou effacez et recommencez.</span><button class="btn btn-line btn-sm" type="button" id="oc-demo-x">Effacer et commencer</button></div>
+  <form class="k-form" id="oc-form" novalidate>
+    <div class="field"><label for="oc-title">Quelle sortie ? <span class="opt">(facultatif)</span></label><input id="oc-title" type="text" maxlength="60" placeholder="Week-end dans le Nord"></div>
+    <div class="ty-two">
+      <div class="field"><label for="oc-adults">Adultes</label><input id="oc-adults" type="number" inputmode="numeric" min="1" max="60"></div>
+      <div class="field"><label for="oc-kids">Enfants</label><input id="oc-kids" type="number" inputmode="numeric" min="0" max="60"></div>
+    </div>
+    <div class="field"><label for="oc-days">Combien de jours ?</label><input id="oc-days" type="number" inputmode="numeric" min="1" max="14"></div>
+    <div class="field"><label>Quelle cuisson ?</label>
+      <div class="ty-chips" id="oc-style"><button type="button" data-k="bli">Sans cuisson</button><button type="button" data-k="esh">Barbecue</button><button type="button" data-k="gaz">Réchaud en plein air</button><button type="button" data-k="tzimer">Gîte avec cuisine</button></div></div>
+    <div class="field"><label>Quels repas ? <span class="opt">(touchez pour ajouter ou retirer)</span></label>
+      <div class="ty-chips" id="oc-meals"><button type="button" data-k="boker">Petit-déjeuner</button><button type="button" data-k="tzohorayim">Déjeuner</button><button type="button" data-k="erev">Dîner</button><button type="button" data-k="nishnush">En-cas</button></div></div>
+  </form>
+  <section class="ty-sec"><h2>Le menu</h2>
+    <p class="ty-hint">Chaque jour a son propre repas, pour ne pas manger deux fois la même chose.</p>
+    <div id="oc-menu"></div></section>
+  <section class="ty-sec"><h2>Liste de courses</h2>
+    <p class="ty-hint">Les quantités sont une estimation pour toute la sortie (un enfant compte pour environ un demi-adulte). Retirez avec × ce qui est inutile et ajoutez en bas ce qui manque.</p>
+    <div class="ty-meter"><div class="track"><div class="fill" id="oc-bar"></div></div><p id="oc-txt">0 sur 0</p></div>
+    <div id="oc-list"></div>
+    <div id="oc-offbox" hidden><p class="ty-hint" style="margin-top:1rem">Retirés de la liste (touchez pour remettre) :</p><div class="ty-chips" id="oc-off"></div></div>
+    <form class="ty-add field" id="oc-add"><input id="oc-new" type="text" maxlength="60" placeholder="Ajouter un article à la liste…" aria-label="Nouveau point"><button class="btn btn-gold btn-sm" type="submit">Ajouter</button></form>
+  </section>
+  <div class="ty-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="oc-wa-shop" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer la liste de courses</a>
+    <a class="btn btn-line btn-sm" href="#" id="oc-wa-menu" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer le menu</a>
+    <button class="btn btn-line btn-sm" type="button" id="oc-reset">Effacer les coches</button>
+  </div>
+  <div class="field" style="margin-top:1.4rem"><label>Style de la page à imprimer</label>
+    <div class="ty-chips" id="oc-theme"><button type="button" data-t="lavan">Blanc (économise l’encre)</button><button type="button" data-t="zayit">Vert olive</button><button type="button" data-t="klaf">Parchemin</button></div></div>
+  <div class="ty-tools"><button class="btn btn-gold btn-sm" type="button" id="oc-print">Imprimer menu et liste</button></div>
+</div>
+<div id="oc-card" class="ty-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Les quantités sont indicatives. Adaptez-les à votre famille et à la météo, et prenez plus d’eau par forte chaleur. Viande et lait dans des repas séparés, comme dans le menu. Tout est conservé uniquement sur ce téléphone.</p>
+  <p class="k-next no-print">Encore pour la sortie : 🎉 <a class="gold" href="/bait/mevi/fr/">Qui apporte quoi – répartir les courses</a> · 💸 <a class="gold" href="/kelim/tiyulim/hotzaot/fr/">Partage des dépenses</a> · 🎒 <a class="gold" href="/kelim/tiyulim/tziyud/fr/">Liste d’équipement</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Nourriture pour randonnée et en-cas : menu par jour et liste de courses avec quantités, selon le nombre de personnes et le mode de cuisson. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Nourriture pour randonnée et en-cas : quoi préparer et combien acheter</h2>
+  <p>Indiquez le nombre d’adultes et d’enfants, de jours et le mode de cuisson : sans cuisson, barbecue, réchaud en plein air ou gîte avec cuisine. Choisissez les repas et vous obtenez un menu pour chaque jour, avec un repas différent chaque jour et des en-cas pour la route. Le menu génère une liste de courses avec les quantités. L’outil est gratuit, sans inscription et sans publicité.</p>
+  <h3>Le menu selon la cuisson</h3>
+  <p>Sans cuisson, les repas n’ont pas besoin de feu : sandwichs, salades, thon, fromages et légumes coupés. Au barbecue, le menu s’organise autour du gril. Avec un réchaud, on a des plats chauds et simples comme des pâtes, une chakchouka ou une soupe, et en gîte avec cuisine on peut cuisiner presque comme à la maison. Vous pouvez retirer un repas pris dehors, par exemple un dîner au restaurant, et la liste se met à jour.</p>
+  <h3>Comment les quantités sont calculées</h3>
+  <p>Les quantités dépendent du nombre d’adultes, d’enfants, de jours et des repas choisis. Un enfant compte pour environ un demi-adulte. C’est une estimation, pas une science exacte : relisez la liste et adaptez-la à votre famille, aux gros mangeurs, à ceux qui ne mangent pas de viande et à ce que vous avez déjà. Retirez avec × ce qui est inutile et ajoutez en bas ce qui manque.</p>
+  <h3>Exemple : deux familles, deux jours au barbecue</h3>
+  <p>L’exemple affiché à l’ouverture compte 4 adultes et 3 enfants, deux jours au barbecue. En quantités, cela équivaut à environ cinq adultes et demi, car chaque enfant compte pour à peu près la moitié. Le menu du premier jour diffère de celui du second, pour ne pas manger deux fois la même chose, et la liste réunit tout le nécessaire : viande, petits pains, légumes pour la salade, charbon et boissons. Changez les chiffres selon votre sortie, la liste se met à jour aussitôt.</p>
+  <h3>Des en-cas pour la route qui ne s’écrasent pas</h3>
+  <p>Dans le sac d’une journée de marche, préférez ce qui ne fond pas et ne s’écrase pas : dattes, noix et amandes, bretzels, crackers, barres de céréales, pommes et concombres. En été, le chocolat fond vite, gardez-le pour la glacière. Pour les enfants, préparez un petit sachet d’en-cas chacun, pour éviter qu’ils n’ouvrent tous les paquets dès la première heure.</p>
+  <h3>Glacière et conservation par temps chaud</h3>
+  <ul>
+    <li>Congelez des bouteilles d’eau la veille. Elles refroidissent la glacière, puis on les boit.</li>
+    <li>Gardez la viande, le poulet et les produits laitiers toujours au frais, et sortez-les juste avant de cuisiner.</li>
+    <li>Ne laissez pas de nourriture dans une voiture fermée au soleil, même un court instant.</li>
+    <li>Ce qui est resté dehors des heures par une journée chaude, mieux vaut le jeter que prendre un risque.</li>
+  </ul>
+  <h3>Eau et boissons</h3>
+  <p>En randonnée en Israël, surtout en été et dans le désert, l’eau est ce qu’il y a de plus important dans le sac. Prenez-en plus que ce qui vous paraît nécessaire et laissez des bouteilles dans la voiture pour le retour. Avant un sentier, vérifiez les recommandations de la réserve ou de l’Autorité de la nature et des parcs : certains sentiers exigent une quantité d’eau minimale par randonneur.</p>
+  <h3>Viande et lait, et Chabbat en sortie</h3>
+  <p>Le menu sépare la viande et le lait dans des repas différents. Si quelqu’un observe une cacherout mehadrin, vérifiez la certification de chaque produit de la liste et ne vous fiez pas à l’outil. Pour Chabbat en gîte, ajoutez à la main ce qui manque : halot, vin pour le Kiddouch, bougies et plats à réchauffer sur une plata. Vérifiez aussi à l’avance qu’il y a au gîte une plata et une bouilloire de Chabbat.</p>
+  <h3>Feu et réchaud en plein air</h3>
+  <p>Cuisinez et allumez du feu uniquement là où c’est permis, par exemple dans les aires de camping aménagées. En été, le feu est parfois interdit dans les espaces ouverts : avant de partir, consultez les consignes de l’Autorité de la nature et des parcs ou du KKL. Après le barbecue, éteignez complètement à l’eau et ne laissez pas de braises.</p>
+  <h3>Imprimer, envoyer et enregistrer</h3>
+  <p>Envoyez la liste de courses par WhatsApp à la personne qui fait les courses, et le menu au groupe de la sortie. Les deux s’impriment en trois styles : blanc pour économiser l’encre, vert olive et parchemin. Tout est conservé sur le téléphone, et « Effacer les coches » prépare la liste pour la prochaine sortie. Vous partagez les courses avec d’autres familles ? Voyez <a class="gold" href="/bait/mevi/fr/">Qui apporte quoi</a>, puis après la sortie <a class="gold" href="/kelim/tiyulim/hotzaot/fr/">Partage des dépenses entre amis</a>. Pour planifier les journées, il y a <a class="gold" href="/kelim/tiyulim/maslul/fr/">l’itinéraire jour par jour</a>, et pour le matériel <a class="gold" href="/kelim/tiyulim/tziyud/fr/">Liste d’équipement</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Combien de nourriture emporter en sortie ?</summary><p>Indiquez adultes, enfants et jours, et l’outil calcule les quantités de la liste de courses. Un enfant compte pour environ un demi-adulte ; ajustez le reste à votre famille.</p></details>
+  <details><summary>Y a-t-il un menu pour une sortie barbecue ?</summary><p>Oui. Choisissez « Barbecue » et vous obtenez un menu organisé autour du gril.</p></details>
+  <details><summary>Peut-on tout faire sans cuisson ?</summary><p>Oui. Choisissez « Sans cuisson » : le menu ne comporte que des repas sans feu.</p></details>
+  <details><summary>Y a-t-il un menu avec réchaud ?</summary><p>Oui. Choisissez « Réchaud en plein air » : des plats chauds et simples à préparer sur le réchaud.</p></details>
+  <details><summary>Quels en-cas prendre pour une journée de marche ?</summary><p>Ce qui ne fond pas et ne s’écrase pas : dattes, noix, bretzels, crackers, barres de céréales et fruits fermes comme les pommes.</p></details>
+  <details><summary>Le menu respecte-t-il la séparation viande et lait ?</summary><p>Oui. Viande et lait dans des repas séparés. Vérifiez vous-même la certification de chaque produit.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Gratuit, sans inscription et sans publicité. La page fonctionne sur téléphone et ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

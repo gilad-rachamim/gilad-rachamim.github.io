@@ -88,7 +88,7 @@
     items.forEach(function (it, i) {
       L.push('BEGIN:VEVENT', 'UID:' + Date.now() + '-' + i + '@hakelim.com', 'DTSTAMP:' + now,
         'DTSTART;TZID=Asia/Jerusalem:' + stamp(it.date, it.time), 'DTEND;TZID=Asia/Jerusalem:' + endStamp(it),
-        'SUMMARY:' + icsText(it.title), 'DESCRIPTION:' + icsText(it.desc || opt.desc || 'Extrait d’un appel enregistré. hakelim.com'),
+        'SUMMARY:' + icsText(it.title), 'DESCRIPTION:' + icsText(it.desc || opt.desc || 'מתוך שיחה מוקלטת. hakelim.com'),
         'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(it.title), 'TRIGGER:-PT15M', 'END:VALARM', 'END:VEVENT');
     });
     L.push('END:VCALENDAR'); return L.join('\r\n');

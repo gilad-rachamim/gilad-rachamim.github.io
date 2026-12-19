@@ -1,0 +1,69 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "tehilim_yomi_fr",
+ "title": "Tehilim du jour selon la date hébraïque | Les outils de Gilad Rachamim",
+ "description": "Tehilim du jour : les Psaumes à lire selon la date hébraïque, en 30 jours ou sur la semaine, avec un lien vers chaque chapitre vocalisé. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-kria.css\"><style>.ty-box{display:grid;gap:.9rem}.ty-card{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;background:rgba(0,0,0,.12)}.ty-card h2{margin:0 0 .3rem;font-size:1.05rem}.ty-big{font-size:1.25rem;font-weight:700;margin:.2rem 0 .6rem}.ty-sel{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.ty-sel select{min-height:44px}.ty-card .kr-grid{margin-top:.4rem}.ty-card .more{padding:0 .6rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment lire les tehilim du jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il y a deux manières usuelles. Selon les jours du mois : le livre est divisé en trente parties, et chaque jour du mois hébraïque on lit la sienne, pour finir une fois par mois. Selon les jours de la semaine : sept parties, pour finir chaque semaine. L’outil en haut de la page montre les deux selon la date hébraïque du jour.\"}}, {\"@type\": \"Question\", \"name\": \"Quels tehilim lit-on aujourd’hui ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cela dépend de la date hébraïque. Par exemple, le 5 du mois on lit les psaumes 29 à 34, et le dimanche les psaumes 1 à 29. En haut de la page s’affiche la portion du jour, avec un lien vers chaque chapitre.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire dans un mois de 29 jours ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans les mois de 29 jours, on ajoute au dernier jour la portion du trentième, pour terminer tout le livre dans le mois. L’outil le signale le 29.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le psaume 119 est-il réparti sur deux jours ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le psaume 119 est le plus long, 176 versets ; dans le partage mensuel il se lit donc en deux jours : le 25 les versets 1 à 96, le 26 les versets 97 à 176.\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il une application pour les tehilim du jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une application Android gratuite appelée Tehilim Yomi (en hébreu) est en préparation : lecture du jour, reprise là où vous étiez, rappel quotidien, tehilim selon un prénom ou pour une azkara et Tikoun Haklali. Son texte est vocalisé et fonctionne hors connexion.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. L’outil et les pages sont ouverts à tous, gratuits, sans inscription et sans publicité. C’est un projet de bienfaisance de Gilad Rachamim, à but non lucratif.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tehilim-yomi-fr.js\" defer></script>",
+ "og_title": "Tehilim du jour – que lire aujourd’hui selon la date hébraïque",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Tehilim du jour",
+   null
+  ]
+ ],
+ "og_image": "og-tehillim.jpg"
+} -->
+<header class="k-hero">
+  <h1>Tehilim du jour</h1>
+  <p class="sub">Les tehilim à lire aujourd’hui selon la date hébraïque : partage mensuel et hebdomadaire, avec un lien vers chaque chapitre vocalisé (en hébreu)</p>
+</header>
+<div class="tool">
+<div class="ty-box" data-tool="tehilim_yomi">
+  <p class="ty-sel"><b id="ty-date">Chargement de la date…</b>
+    <label for="ty-day">Un autre jour du mois :</label> <select id="ty-day" aria-label="Choisir un jour du mois hébraïque"><option value="">Aujourd’hui</option></select></p>
+  <section class="ty-card" aria-labelledby="ty-h1">
+    <h2 id="ty-h1">Partage mensuel – finir le livre une fois par mois</h2>
+    <p class="ty-big" id="ty-month-t">Chapitres du jour selon le mois</p>
+    <nav class="kr-grid" id="ty-month-c" aria-label="Chapitres du jour selon le mois"></nav>
+  </section>
+  <section class="ty-card" aria-labelledby="ty-h2">
+    <h2 id="ty-h2">Partage hebdomadaire – finir le livre chaque semaine</h2>
+    <p class="ty-big" id="ty-week-t">Chapitres du jour selon la semaine</p>
+    <nav class="kr-grid" id="ty-week-c" aria-label="Chapitres du jour selon la semaine"></nav>
+    <p><a class="gold" id="ty-week-l" href="/kodesh/tehillim/sefer/">Tous les chapitres du jour à la suite, sur une page (en hébreu)</a></p>
+  </section>
+  <p class="ty-sel"><button type="button" class="btn" id="ty-wa">Envoyer par WhatsApp</button>
+    <a class="gold" href="/kodesh/tehillim/sefer/">Le livre des Tehilim complet, 150 chapitres (en hébreu)</a></p>
+</div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tehilim du jour – comment ça marche</h2>
+  <p>La lecture quotidienne des tehilim est une ancienne coutume : en lisant chaque jour une portion fixe, on arrive au bout du livre, puis on recommence. La portion du jour s’affiche en haut de la page selon la date hébraïque, sans calcul ni recherche. Touchez le numéro d’un chapitre : il s’ouvre vocalisé, en gros caractères (en hébreu).</p>
+  <h3>Partage selon les jours du mois</h3>
+  <p>Le livre des Tehilim est divisé en trente parties, une pour chaque jour du mois hébraïque, on le termine donc une fois par mois. Le long psaume 119 se lit en deux jours, le 25 et le 26. Dans un mois de 29 jours, on ajoute au dernier jour la portion du trentième.</p>
+  <h3>Partage selon les jours de la semaine</h3>
+  <p>Pour finir chaque semaine, on suit le partage en sept jours : dimanche psaumes 1 à 29, lundi 30 à 50, mardi 51 à 72, mercredi 73 à 89, jeudi 90 à 106, vendredi 107 à 119 et Chabbat 120 à 150. On peut suivre les deux partages, chacun selon sa coutume.</p>
+  <h3>Aussi pour une azkara, une guérison ou le deuil</h3>
+  <p>Pour dire des tehilim à la mémoire d’un défunt ou pour une guérison, ouvrez <a class="gold" href="/kodesh/tehillim/shem/">Psaumes selon le nom (en hébreu)</a>, qui classe les versets du psaume 119 selon les lettres du prénom. Et pour partager tout le livre entre famille et amis, il y a <a class="gold" href="/kodesh/tehillim/">Partage des Psaumes par lien (en hébreu)</a>, où chacun prend des chapitres et envoie sa confirmation.</p>
+  <h3>Application pour téléphone</h3>
+  <p>Une application Android gratuite appelée Tehilim Yomi (en hébreu) est en préparation : elle affiche la lecture du jour, retient où vous vous êtes arrêté, vous le rappelle à l’heure choisie et fonctionne sans internet. Quand elle sera sur le Play Store, le lien apparaîtra ici. Son texte est le « Mikra selon la Massorah », vocalisé sans cantillation, sous licence CC BY-SA 4.0, via Sefaria.</p>
+  <h3>Gratuit, sans inscription, sans publicité</h3>
+  <p>La page et les outils sont ouverts à tous. S’ils vous aident, partagez-les avec votre famille et vos amis en les envoyant par WhatsApp.</p>
+  <p class="disclaimer">La page présente les partages usuels et ne tranche pas la halakha. Cela fait partie des<a class="gold" href="/kodesh/fr/">Outils juifs</a>, un projet de bienfaisance de Gilad Rachamim.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment lire les tehilim du jour ?</summary><p>Il y a deux manières usuelles. Selon les jours du mois : le livre est divisé en trente parties, et chaque jour du mois hébraïque on lit la sienne, pour finir une fois par mois. Selon les jours de la semaine : sept parties, pour finir chaque semaine. L’outil en haut de la page montre les deux selon la date hébraïque du jour.</p></details>
+  <details><summary>Quels tehilim lit-on aujourd’hui ?</summary><p>Cela dépend de la date hébraïque. Par exemple, le 5 du mois on lit les psaumes 29 à 34, et le dimanche les psaumes 1 à 29. En haut de la page s’affiche la portion du jour, avec un lien vers chaque chapitre.</p></details>
+  <details><summary>Que faire dans un mois de 29 jours ?</summary><p>Dans les mois de 29 jours, on ajoute au dernier jour la portion du trentième, pour terminer tout le livre dans le mois. L’outil le signale le 29.</p></details>
+  <details><summary>Pourquoi le psaume 119 est-il réparti sur deux jours ?</summary><p>Le psaume 119 est le plus long, 176 versets ; dans le partage mensuel il se lit donc en deux jours : le 25 les versets 1 à 96, le 26 les versets 97 à 176.</p></details>
+  <details><summary>Existe-t-il une application pour les tehilim du jour ?</summary><p>Une application Android gratuite appelée Tehilim Yomi (en hébreu) est en préparation : lecture du jour, reprise là où vous étiez, rappel quotidien, tehilim selon un prénom ou pour une azkara et Tikoun Haklali. Son texte est vocalisé et fonctionne hors connexion.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. L’outil et les pages sont ouverts à tous, gratuits, sans inscription et sans publicité. C’est un projet de bienfaisance de Gilad Rachamim, à but non lucratif.</p></details>
+</section>
+<!--/seo-txt-->

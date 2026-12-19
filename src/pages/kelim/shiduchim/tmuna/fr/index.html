@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "shiduchim_tmuna_fr",
+ "title": "Photo pour fiche chidoukh : cadrage, lumière, fond | Les outils de Gilad Rachamim",
+ "description": "Photo pour fiche chidoukh à partir d’une image du téléphone : cadrage sur le visage, éclaircissement, fond net ou flouté. Gratuit, rien n’est envoyé.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shiduchim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Ma photo est-elle envoyée sur un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout le traitement se fait dans votre navigateur, et la photo n’est envoyée nulle part.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans limite du nombre de photos et sans filigrane.\"}}, {\"@type\": \"Question\", \"name\": \"Quel format de photo convient à une fiche ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un format 4 sur 5, vertical, convient à la fiche et à WhatsApp. Vous pouvez aussi choisir un carré.\"}}, {\"@type\": \"Question\", \"name\": \"Le fond est mal découpé, que faire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Photographiez-vous devant un fond clair et uni, choisissez « Flou », qui masque les imprécisions, ou utilisez l’outil de suppression de fond du site.\"}}, {\"@type\": \"Question\", \"name\": \"L’outil lisse-t-il la peau ou modifie-t-il le visage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Seulement le cadrage, la lumière, le contraste, la chaleur et le fond. L’autre personne vous voit ainsi tel que vous êtes.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de photos mettre sur la fiche ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une seule bonne photo vaut mieux que plusieurs moyennes. Si le chadkhan en demande davantage, envoyez aussi une photo en pied.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle photo de profil convient à une fiche chidoukh ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une photo récente et nette, à la lumière du jour, avec un sourire naturel et un fond simple. Mieux vaut une bonne photo que plusieurs moyennes, où vous ressemblez à ce que vous êtes dans la vie.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shiduchim-fr.js\" defer></script><script src=\"/assets/shiduchim-tmuna-fr.js\" defer></script>",
+ "og_title": "Photo pour fiche chidoukh, gratuite et sans envoi sur un serveur",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Chidoukhim – Kesher LaHaïm",
+   "/kelim/shiduchim/fr/"
+  ],
+  [
+   "La photo de la fiche",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Photo pour fiche chidoukh : cadrage, lumière et fond</h1>
+  <p class="sub">Choisissez une photo sur votre téléphone : l’outil cadre autour du visage, éclaircit et nettoie le fond. Tout se passe sur votre appareil, la photo n’est envoyée à personne.</p>
+</header>
+<a class="sh-banner" data-sh-banner href="/kelim/shiduchim/hakdasha/">La date d’aujourd’hui est libre pour une dédicace<small>Dédier un jour ou une semaine – projet de ‘hessed, non lucratif</small></a>
+<section class="k-sec" aria-label="Choix de la photo">
+  <div class="k-form">
+    <label class="sh-f">Choisissez une photo (JPG ou PNG)<input type="file" id="st-file" accept="image/*"></label>
+    <p class="sh-msg" id="st-msg" role="status"></p>
+  </div>
+</section>
+<section class="k-sec" id="st-demo" aria-labelledby="st-demo-h">
+  <h2 id="st-demo-h">Exemple : avant et après (illustration)</h2>
+  <div class="sh-ba">
+    <figure><canvas id="st-before" width="400" height="500" role="img" aria-label="Illustration avant : petite silhouette sombre sur un fond chargé"></canvas><figcaption>Avant : loin, sombre, fond chargé</figcaption></figure>
+    <figure><canvas id="st-after" width="400" height="500" role="img" aria-label="Illustration après : visage proche et lumineux sur un fond net"></canvas><figcaption>Après : proche, lumineux, fond net</figcaption></figure>
+  </div>
+</section>
+<section class="k-sec" id="st-work" hidden aria-label="Retouche de la photo">
+  <canvas class="sh-stage" id="st-canvas" role="img" aria-label="Votre photo après retouche"></canvas>
+  <div class="k-form" style="margin-top:1rem">
+    <div class="sh-row"><button type="button" class="btn btn-line" id="st-auto">Amélioration automatique</button></div>
+    <div class="sh-f"><span>Fond</span><div class="sh-chips" id="st-bg" role="group" aria-label="Fond"><button type="button" value="orig" aria-pressed="true">Original</button><button type="button" value="blur" aria-pressed="false">Flou</button><button type="button" value="white" aria-pressed="false">Blanc</button><button type="button" value="tchelet" aria-pressed="false">Bleu ciel</button><button type="button" value="krem" aria-pressed="false">Crème</button><button type="button" value="menta" aria-pressed="false">Menthe</button></div></div>
+    <div class="sh-f"><span>Format</span><div class="sh-chips" id="st-ratio" role="group" aria-label="Format de la photo"><button type="button" value="0.8" aria-pressed="true">Portrait 4:5</button><button type="button" value="1" aria-pressed="false">Carré</button></div></div>
+    <label class="sh-range">Lumière<input type="range" id="st-light" min="-40" max="60" value="0"></label>
+    <label class="sh-range">Contraste<input type="range" id="st-contrast" min="-30" max="30" value="0"></label>
+    <label class="sh-range">Chaleur<input type="range" id="st-warm" min="-60" max="60" value="0"></label>
+    <label class="sh-range">Zoom<input type="range" id="st-zoom" min="1" max="3" step="0.02" value="1"></label>
+    <label class="sh-range">Droite-gauche<input type="range" id="st-dx" min="-60" max="60" value="0"></label>
+    <label class="sh-range">Haut-bas<input type="range" id="st-dy" min="-60" max="60" value="0"></label>
+    <div class="sh-row"><button type="button" class="sh-big" id="st-card">Ajouter à ma fiche</button><button type="button" class="btn btn-line" id="st-dl">Télécharger la photo</button></div>
+  </div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Quelle photo mettre sur une fiche chidoukh</h2>
+  <p>La photo de la fiche doit vous montrer tel que vous serez au rendez-vous : récente, nette et agréable. Pas besoin d’un photographe. Un téléphone, une bonne lumière et un ami patient suffisent. La personne qui reçoit la fiche doit voir un visage, un regard et un sourire, sans devoir vous chercher dans un paysage.</p>
+  <h3>Lumière</h3>
+  <p>Le plus flatteur : près d’une fenêtre, ou dehors le matin et dans l’heure qui précède le coucher du soleil, quand la lumière est douce. Placez-vous face à la lumière, pas dos à elle. Le plein soleil de midi crée des ombres dures, et un flash de près aplatit le visage.</p>
+  <h3>Distance et angle</h3>
+  <p>L’appareil à hauteur des yeux ou légèrement au-dessus, à au moins un mètre et demi. Un selfie de près agrandit le nez et déforme. Mieux vaut demander à quelqu’un de vous photographier, ou poser le téléphone et utiliser le retardateur.</p>
+  <h3>Fond</h3>
+  <p>Un mur clair, de la verdure ou un arrière-plan lointain et calme. Si le fond est chargé, choisissez ici « Flou » ou une couleur unie. Pour un détourage particulièrement précis, il existe aussi  <a class="gold" href="/kelim/machshev/hasarat-reka/fr/">Supprimer le fond d’une photo</a>.</p>
+  <h3>Tenue et expression</h3>
+  <p>Un vêtement dans lequel vous vous sentez bien, soigné et qui vous ressemble. Une couleur unie fonctionne bien. Un vrai sourire vient quand on rit juste avant la prise : faites beaucoup de photos et choisissez-en une.</p>
+  <h3>Ce qu’il vaut mieux éviter</h3>
+  <p>Une photo de groupe, une photo recadrée où reste la main de quelqu’un d’autre, des lunettes de soleil, des filtres qui modifient le visage, et une vieille photo. Cet outil améliore seulement la lumière, le cadrage et le fond : il ne change pas les traits du visage.</p>
+  <h3>Comment fonctionne l’outil</h3>
+  <p>La détection du visage et la séparation du fond s’exécutent dans le navigateur. La première fois, quelques mégaoctets sont chargés : mieux vaut avoir une bonne connexion. Aucun envoi, aucun compte, aucune conservation chez nous.</p>
+  <h3>Se faire photographier par un ami, étape par étape</h3>
+  <p>Réservez dix minutes à une heure où la lumière est bonne. Nettoyez l’objectif avec un chiffon doux. L’ami se tient à deux pas, tient le téléphone à la verticale à hauteur des yeux et utilise l’appareil photo arrière. Parlez pendant la séance pour que l’expression soit naturelle, et prenez vingt photos d’affilée. Choisissez-en ensuite trois et demandez à un proche laquelle vous ressemble le plus un bon jour.</p>
+  <h3>Format et taille de la photo</h3>
+  <p>Une photo verticale convient à la plupart des fiches, car le visage y prend de la place. Dans l’outil, choisissez le format, agrandissez et déplacez jusqu’à avoir un peu d’air au-dessus de la tête et les épaules visibles. Ne cadrez pas trop serré : sur notre fiche, la photo est affichée en rond et les coins ne se voient pas.</p>
+  <h3>Jusqu’où retoucher</h3>
+  <p>Peu. Un léger éclaircissement et une teinte chaude aident une photo prise en intérieur. Si la peau paraît trop blanche ou orange, ramenez le curseur. Après un changement de fond, agrandissez et vérifiez le contour des cheveux et des épaules. Si le détourage n’est pas propre, choisissez plutôt « Flou » ou gardez le fond d’origine.</p>
+  <h3>À qui envoyer la photo</h3>
+  <p>N’envoyez une photo personnelle qu’à une personne de confiance, et vous pouvez lui demander de ne pas la transmettre sans vous consulter. Certains préfèrent envoyer d’abord une fiche sans photo et l’ajouter quand l’intérêt est réciproque. C’est tout à fait acceptable.</p>
+  <h3>Photo pour fiche chidoukh sur un vieux téléphone</h3>
+  <p>Même avec un téléphone simple, on obtient un bon résultat. Nettoyez l’objectif, photographiez près d’une fenêtre et utilisez l’appareil arrière. Si le fichier est très lourd, pas de souci : l’outil le réduit à une taille raisonnable pour la fiche, sans perte de netteté sensible. Si la détection automatique du visage n’a pas marché, déplacez et agrandissez à la main, cela prend quelques secondes.</p>
+  <h3>Les questions à se poser avant de choisir une photo</h3>
+  <p>Une personne qui me connaît me reconnaîtrait-elle tout de suite ? La photo date-t-elle de l’année écoulée ? Est-ce que j’y ressemble à ce que je suis un jour ordinaire et heureux ? N’y a-t-il ni autres personnes, ni documents, ni détails identifiants à l’arrière-plan, comme un portail ou une plaque de rue ? Si tout est bon, la photo est prête pour la fiche.</p>
+  <h3>Et après la photo</h3>
+  <p>Un clic sur « Ajouter à ma fiche » transfère la photo vers la <a class="gold" href="/kelim/shiduchim/kartis/fr/">Fiche chidoukh</a>. Vous pouvez ensuite la télécharger, l’envoyer et rejoindre <a class="gold" href="/kelim/shiduchim/fr/">Kesher LaHaïm – le site de chidoukhim</a>. Pour changer la taille et le poids d’un fichier, il y a l’ <a class="gold" href="/kelim/machshev/tmuna/fr/">outil pour les images</a>.</p>
+  <h3>Photo de profil pour un chidoukh</h3>
+  <p>Une photo de profil pour un chidoukh doit rester simple : visage net, lumière douce, sourire naturel. Une bonne photo vous montre tel que vous êtes un jour ordinaire ; préférez donc une photo récente, de l’année écoulée. Cela vaut pour toute personne qui cherche une relation sérieuse, à tout âge et quelle que soit sa situation familiale, et aussi pour qui recommence après une longue période et veut une photo dans laquelle il se reconnaît.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Ma photo est-elle envoyée sur un serveur ?</summary><p>Non. Tout le traitement se fait dans votre navigateur, et la photo n’est envoyée nulle part.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans limite du nombre de photos et sans filigrane.</p></details>
+  <details><summary>Quel format de photo convient à une fiche ?</summary><p>Un format 4 sur 5, vertical, convient à la fiche et à WhatsApp. Vous pouvez aussi choisir un carré.</p></details>
+  <details><summary>Le fond est mal découpé, que faire ?</summary><p>Photographiez-vous devant un fond clair et uni, choisissez « Flou », qui masque les imprécisions, ou utilisez l’outil de suppression de fond du site.</p></details>
+  <details><summary>L’outil lisse-t-il la peau ou modifie-t-il le visage ?</summary><p>Non. Seulement le cadrage, la lumière, le contraste, la chaleur et le fond. L’autre personne vous voit ainsi tel que vous êtes.</p></details>
+  <details><summary>Combien de photos mettre sur la fiche ?</summary><p>Une seule bonne photo vaut mieux que plusieurs moyennes. Si le chadkhan en demande davantage, envoyez aussi une photo en pied.</p></details>
+  <details><summary>Quelle photo de profil convient à une fiche chidoukh ?</summary><p>Une photo récente et nette, à la lumière du jour, avec un sourire naturel et un fond simple. Mieux vaut une bonne photo que plusieurs moyennes, où vous ressemblez à ce que vous êtes dans la vie.</p></details>
+</section>
+<!--/seo-txt-->
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/takanon/fr/">Règlement de Kesher LaHaïm</a> · <a class="gold" href="/kelim/pratiut/#kesher">Confidentialité</a></p>

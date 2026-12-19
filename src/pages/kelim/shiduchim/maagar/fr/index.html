@@ -1,0 +1,144 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kelim_shiduchim_maagar_fr",
+ "title": "Base de données chidoukhim gratuite pour se marier | Les outils de Gilad Rachamim",
+ "description": "Base de données chidoukhim gratuite : chaque fiche est validée, le contact ne s’ouvre que si les deux disent oui, sans abonnement ni frais ni publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/shiduchim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"La base des chidoukhim est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. L’inscription, le dépôt de la fiche, la consultation et la demande d’échange sont gratuits. Pas d’abonnement, pas de frais de chadkhan, pas de publicité. Ceux qui le souhaitent peuvent devenir partenaires du projet, et cela ne donne aucun avantage dans la base.\"}}, {\"@type\": \"Question\", \"name\": \"Qui voit ma fiche ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uniquement les personnes de l’autre sexe dont la fiche a elle-même été validée, après connexion depuis leur e-mail. Aucune fiche n’apparaît sur la page publique, dans le plan du site ni sur Google. L’e-mail et le contact ne sont pas affichés.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on déposer une fiche sans photo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous pouvez choisir une photo visible par tous ceux qui voient la fiche, une photo qui ne s’ouvre qu’après votre double oui, ou une fiche sans photo.\"}}, {\"@type\": \"Question\", \"name\": \"Comment obtient-on le téléphone de l’autre personne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur « J’aimerais échanger ». Si l’autre personne dit oui, chacun de vous accède au moyen de contact que l’autre a indiqué dans sa fiche : téléphone, e-mail, parent ou chadkhan. Avant cela, il n’est pas divulgué.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il si on ne me répond pas ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Après dix jours sans réponse, la demande est close et seul apparaît « Pas de suite cette fois ». Aucun message de refus et aucun motif, pour que personne ne soit blessé.\"}}, {\"@type\": \"Question\", \"name\": \"Comment supprimer mes données ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La page personnelle permet de supprimer la fiche et la photo, et l’espace personnel de vous retirer complètement de la liste. La suppression est immédiate. Dans les sauvegardes automatiques de l’hébergeur, les données disparaissent peu de temps après.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shiduchim-fr.js\" defer></script><script src=\"/assets/shiduchim-maagar-fr.js\" defer></script><script src=\"/assets/shiduchim-daf-fr.js\" defer></script>",
+ "og_title": "Base de données chidoukhim gratuite pour se marier | Les outils de Gilad Rachamim",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Chidoukhim – Kesher LaHaïm",
+   "/kelim/shiduchim/fr/"
+  ],
+  [
+   "La base des chidoukhim",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Base de données chidoukhim gratuite, pour ceux qui veulent se marier</h1>
+  <p class="sub">Des fiches validées une par une, et un contact qui ne s’ouvre que si vous dites oui tous les deux. Sans abonnement, sans frais de chadkhan et sans publicité.</p>
+  <nav class="sh-go no-print" aria-label="Connexion et inscription"><a class="sh-go-a" href="/kelim/shiduchim/kartis/?utm_source=maagar_top#sk-q">💍 Déposer une fiche et s’inscrire, gratuitement</a><a class="sh-go-b" href="#ma-login">Déjà inscrit ? Accéder à la base</a></nav><ol class="sh-steps"><li><b>1</b>Remplir la fiche</li><li><b>2</b>L’envoyer pour validation</li><li><b>3</b>Après validation, vous accédez à la base</li></ol>
+</header>
+
+<div class="mg">
+<section class="k-sec" id="mg-app" aria-label="Ma base" hidden>
+  <p class="sh-msg" id="mg-msg" role="status" aria-live="polite"></p>
+  <div class="sh-note" id="mg-state" aria-live="polite" hidden></div>
+  <div id="mg-main" hidden>
+    <div class="mg-tabs" id="mg-tabs" role="tablist" aria-label="Rubriques de la base">
+      <button type="button" role="tab" value="grid" aria-selected="true">La base</button>
+      <button type="button" role="tab" value="offers" aria-selected="false">Mes propositions et échanges</button>
+      <button type="button" role="tab" value="card" aria-selected="false">Ma fiche</button>
+    </div>
+    <div id="mg-p-grid" role="tabpanel">
+      <details id="mg-filterbox"><summary>Filtres : âge, région et situation familiale</summary>
+        <form class="k-form" id="mg-filter" novalidate>
+          <div class="sh-two">
+            <label class="sh-f">Âge minimum<input name="ageMin" type="number" min="18" max="99" inputmode="numeric"></label>
+            <label class="sh-f">Âge maximum<input name="ageMax" type="number" min="18" max="99" inputmode="numeric"></label>
+          </div>
+          <div class="sh-f" role="group" aria-label="Région"><span>Région (plusieurs choix possibles)</span><div class="sh-chips" data-f="areas"><button type="button" value="Nord" aria-pressed="false">Nord</button><button type="button" value="Haïfa et les Krayot" aria-pressed="false">Haïfa et les Krayot</button><button type="button" value="Sharon" aria-pressed="false">Sharon</button><button type="button" value="Centre" aria-pressed="false">Centre</button><button type="button" value="Jérusalem et environs" aria-pressed="false">Jérusalem et environs</button><button type="button" value="Judée-Samarie" aria-pressed="false">Judée-Samarie</button><button type="button" value="Shefela" aria-pressed="false">Shefela</button><button type="button" value="Sud" aria-pressed="false">Sud</button><button type="button" value="Hors d’Israël" aria-pressed="false">Hors d’Israël</button></div></div>
+          <div class="sh-f" role="group" aria-label="Situation familiale"><span>Situation familiale</span><div class="sh-chips" data-f="marital"><button type="button" value="רווק,רווקה" aria-pressed="false">Célibataire</button><button type="button" value="גרוש,גרושה" aria-pressed="false">Divorcé(e)</button><button type="button" value="אלמן,אלמנה" aria-pressed="false">Veuf / veuve</button></div></div>
+          <div class="sh-row"><button type="submit" class="sh-big">Afficher</button><button type="button" class="sh-link" id="mg-clear">Effacer les filtres</button></div>
+        </form>
+      </details>
+      <p class="sh-demo" id="mg-small" hidden></p>
+      <p class="sh-demo">Nous débutons. Chaque fiche est vérifiée personnellement et d’autres personnes s’inscrivent. Cela vaut la peine de revenir.</p>
+      <div class="mg-grid" id="mg-grid"></div>
+      <div class="sh-note" id="mg-empty" hidden><p id="mg-empty-t"></p><div class="sh-row"><button type="button" class="btn btn-line" id="mg-empty-clear">Effacer les filtres</button></div></div>
+      <div class="sh-row"><button type="button" class="btn btn-line" id="mg-more" hidden>Plus de fiches</button></div>
+      <div class="sh-note" style="margin-top:1rem"><b>Pas encore trouvé ?</b> La personne qui manque ici se trouve chez vos amis.<div data-sh-invite="maagar" style="margin-top:.6rem"></div></div>
+      <p class="sh-demo">☕ Vous vous êtes rencontrés grâce à la base ? 50 ₪ pour le café du premier rendez-vous, c’est moi qui offre, plus un cadeau personnel pour chacun. Écrivez-moi.</p>
+    </div>
+    <div id="mg-p-offers" role="tabpanel" hidden><div id="mg-offers"></div></div>
+    <div id="mg-p-card" role="tabpanel" hidden>
+      <div class="k-form">
+        <p>Vous modifiez la fiche, masquez la photo ou supprimez tout sur votre page personnelle.</p>
+        <div class="sh-row"><a class="sh-big" href="/kelim/shiduchim/sheli/#mycard">Vers ma page personnelle</a><button type="button" class="btn btn-line" id="mg-taken">Je suis en relation en ce moment, masquez-moi</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="mg-sheet" id="mg-sheet" aria-labelledby="mg-sheet-h"><div id="mg-sheet-body"></div></dialog>
+
+<section class="k-sec" id="mg-out" aria-labelledby="mg-in-h">
+  <h2 id="mg-in-h">Accéder à la base des chidoukhim</h2>
+  <form class="k-form" id="ma-login" novalidate>
+    <label class="sh-f">Déjà inscrit ? Nous envoyons un lien de connexion, sans mot de passe<input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="you@example.com"></label>
+    <div class="sh-row"><button type="submit" class="sh-big">M’envoyer un lien de connexion</button></div>
+    <p class="sh-msg" id="ma-login-msg" role="status"></p>
+  </form>
+  <div class="sh-row" style="margin-top:.7rem"><a class="btn btn-line" id="mg-join" href="/kelim/shiduchim/#join">Pas encore sur la liste ? Inscription gratuite</a></div>
+</section>
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/review/" lang="en" dir="ltr" rel="nofollow">For reviewers (en hébreu)</a></p>
+
+<section class="k-sec" aria-labelledby="mg-how-h">
+  <h2 id="mg-how-h">Comment ça marche, en quatre étapes</h2>
+  <ol class="sh-steps">
+    <li><b>Rejoindre la liste</b> E-mail, âge et région. À partir de 18 ans, et uniquement pour ceux qui cherchent à se marier.</li>
+    <li><b>Créer une fiche et l’envoyer</b> Avec <a class="gold" href="/kelim/shiduchim/kartis/fr/">l’outil de fiche chidoukh</a> Une question par écran. La fiche est validée avant que quiconque la voie.</li>
+    <li><b>Consulter les fiches et filtrer</b> Par âge, région et situation familiale. Vous ne voyez que des fiches validées de l’autre sexe.</li>
+    <li><b>Cliquer sur « J’aimerais échanger »</b> Si l’autre personne dit oui aussi, le contact s’ouvre pour vous deux. D’ici là, il reste masqué.</li>
+  </ol>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-ex-h">
+  <h2 id="mg-ex-h">Voici à quoi ressemble une fiche chidoukh dans la base</h2>
+  <div class="mg-sample"><div class="mg-tile">
+    <div class="mg-ph">Photo après accord mutuel</div>
+    <span class="mg-tx"><b>Noa</b><span>26 ans · Modiine</span><span>Dati leoumi · célibataire</span><span class="mg-tag">Exemple seulement</span></span>
+  </div></div>
+  <p class="sh-demo">Il s’agit d’un exemple, pas d’une vraie personne. En cliquant sur une vraie fiche, on voit aussi la profession, la famille, quelques mots sur la personne et ce qu’elle recherche.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-safe-h">
+  <h2 id="mg-safe-h">En sécurité ici : ce qui vous protège</h2>
+  <ul class="sh-q" style="columns:1">
+    <li>À partir de 18 ans uniquement, et dans le seul but du mariage.</li>
+    <li>Chaque fiche et chaque photo sont validées avant d’être affichées.</li>
+    <li>Sur chaque fiche, vous pouvez signaler ou bloquer. Deux signalements de personnes différentes masquent la fiche jusqu’à vérification.</li>
+    <li>La photo s’affiche avec le code de la personne qui la regarde, pour dissuader de la transférer. Impossible d’empêcher une capture d’écran : ne mettez donc que ce que vous acceptez qu’on voie.</li>
+    <li>Il n’y a ni chat ni paiement sur le site, et nous ne vérifions pas les cartes d’identité. Renseignez-vous avant de vous rencontrer.</li>
+    <li>Suppression en un clic, à tout moment.</li>
+    <li>Premier rendez-vous : dans un lieu public, en disant à un proche où vous allez.</li>
+  </ul>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-diff-h">
+  <h2 id="mg-diff-h">Ce qui diffère des autres bases de chidoukhim</h2>
+  <p>Certaines bases de chidoukhim font payer un abonnement, et certains chadkhanim demandent des honoraires. Ici, c’est une œuvre de hessed, sans but lucratif : aucun paiement à aucune étape et aucune publicité. La base est ouverte à tous ceux qui cherchent une relation menant au mariage, religieux, traditionalistes et non religieux, célibataires, divorcés et veufs, y compris pour un second mariage.</p>
+  <p>La base en est à ses débuts, et nous le disons franchement. Elle est ouverte depuis le 13.12.2026. Chaque personne qui s’inscrit et invite un ami augmente les chances de tous.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-faq-h">
+  <h2 id="mg-faq-h">Questions et réponses sur la base des chidoukhim</h2>
+  <details><summary>La base des chidoukhim est-elle gratuite ?</summary><p>Oui. L’inscription, le dépôt de la fiche, la consultation et la demande d’échange sont gratuits. Pas d’abonnement, pas de frais de chadkhan, pas de publicité. Ceux qui le souhaitent peuvent devenir partenaires du projet, et cela ne donne aucun avantage dans la base.</p></details>
+  <details><summary>Qui voit ma fiche ?</summary><p>Uniquement les personnes de l’autre sexe dont la fiche a elle-même été validée, après connexion depuis leur e-mail. Aucune fiche n’apparaît sur la page publique, dans le plan du site ni sur Google. L’e-mail et le contact ne sont pas affichés.</p></details>
+  <details><summary>Peut-on déposer une fiche sans photo ?</summary><p>Oui. Vous pouvez choisir une photo visible par tous ceux qui voient la fiche, une photo qui ne s’ouvre qu’après votre double oui, ou une fiche sans photo.</p></details>
+  <details><summary>Comment obtient-on le téléphone de l’autre personne ?</summary><p>Cliquez sur « J’aimerais échanger ». Si l’autre personne dit oui, chacun de vous accède au moyen de contact que l’autre a indiqué dans sa fiche : téléphone, e-mail, parent ou chadkhan. Avant cela, il n’est pas divulgué.</p></details>
+  <details><summary>Que se passe-t-il si on ne me répond pas ?</summary><p>Après dix jours sans réponse, la demande est close et seul apparaît « Pas de suite cette fois ». Aucun message de refus et aucun motif, pour que personne ne soit blessé.</p></details>
+  <details><summary>Comment supprimer mes données ?</summary><p>La page personnelle permet de supprimer la fiche et la photo, et l’espace personnel de vous retirer complètement de la liste. La suppression est immédiate. Dans les sauvegardes automatiques de l’hébergeur, les données disparaissent peu de temps après.</p></details>
+</section>
+
+<section class="k-sec" aria-labelledby="mg-more-h">
+  <h2 id="mg-more-h">D’autres outils pour le chidoukh</h2>
+  <div class="sh-row">
+    <a class="btn btn-line" href="/kelim/shiduchim/fr/">Le site de chidoukhim Kesher LaHaïm</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/kartis/fr/">La fiche chidoukh à remplir</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/tmuna/fr/">Photo pour la fiche chidoukh</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/hodaa-rishona/fr/">Premier message</a>
+    <a class="btn btn-line" href="/kelim/shiduchim/livui/fr/">Accompagnement de la relation : questions pour le rendez-vous</a>
+  </div>
+</section>
+</div>
+
+<p class="sh-demo"><a class="gold" href="/kelim/shiduchim/takanon/fr/">Règlement de Kesher LaHaïm</a> · <a class="gold" href="/kelim/pratiut/#kesher">Confidentialité</a></p>
