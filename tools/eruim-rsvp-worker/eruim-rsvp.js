@@ -17,7 +17,7 @@ const ORIGINS = ['https://gilad-rachamim.github.io', 'https://hakelim.com', 'htt
 // rsvp/create גבוהים כי בחתונה הרבה אורחים עונים מאותה רשת (אולם, בית כנסת)
 const LIM = { name: 60, note: 200, field: 140, answers: 1500, count: 30, create: 8, rsvp: 60, windowSec: 600 };
 const KINDS = ['chatuna', 'bar-mitzva', 'bat-mitzva', 'erusin', 'china', 'sheva-brachot', 'yom-huledet', 'chalake', 'sefer-torah', 'chanukat-bayit'];
-const PUB = ['k', 'vr', 'nm1', 'nm2', 'p1', 'p2', 'fam', 'gp', 'host', 'age', 'lzn', 'dt', 'tm', 't2', 'pl', 'pl2', 'ad', 'a_dt', 'a_par', 'a_pl', 'fm', 'vs', 'fr', 'end', 'st', 'nobsd'];
+const PUB = ['k', 'vr', 'nm1', 'nm2', 'p1', 'p2', 'fam', 'gp', 'host', 'age', 'lzn', 'dt', 'tm', 't2', 'pl', 'pl2', 'ad', 'a_dt', 'a_par', 'a_pl', 'fm', 'vs', 'op', 'fr', 'end', 'st', 'nobsd'];
 const KEEP_DAYS = 30;
 
 export default {
