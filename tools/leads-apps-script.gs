@@ -990,7 +990,7 @@ var DAILY_STEPS = ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10', 
 var STEP_ALIAS = { G1: 'D1', G2: 'D4', G3: 'D8', G4: 'D12', G5: 'D14' };   // לידים מהסדרה הישנה ממשיכים מאיפה שעצרו
 var DAILY_GAP_H = 20;        // לפחות 20 שעות בין שני מיילים לאותה כתובת
 var DAILY_WARM_DAYS = 3;     // בשלושת הימים הראשונים רק לידים מ-14 הימים האחרונים ביומי; הוותיקים כל 44 שעות
-var DAILY_STOP_RATE = 0.05;  // הסרות מעל 5% מהנשלחים (היום + אתמול, ולפחות 3) -> הסדרה נעצרת וגילעד מקבל התראה
+var DAILY_STOP_RATE = 0.05;  // הסרות מעל 5% מהנשלחים (היום + אתמול, ולפחות 3) -> גילעד מקבל התראה, הסדרה לא נעצרת
 function dailyOn_() { return PropertiesService.getScriptProperties().getProperty('DAILY_GIFT') !== '0'; }
 function dailyIdx_(step) { return DAILY_STEPS.indexOf(STEP_ALIAS[String(step)] || String(step)); }
 function dayKey_(offsetDays) { return Utilities.formatDate(new Date(Date.now() - (offsetDays || 0) * 864e5), CFG.TZ, 'yyyy-MM-dd'); }
@@ -1006,11 +1006,13 @@ function dailyDigestLine_() {
 function dailyGuard_() {
   var sent = dailyCount_('daily-sent', 0) + dailyCount_('daily-sent', 1), un = dailyCount_('unsub', 0) + dailyCount_('unsub', 1);
   if (un >= 3 && sent > 0 && un / sent > DAILY_STOP_RATE) {
-    PropertiesService.getScriptProperties().setProperty('DAILY_GIFT', '0');
-    try { ownerMail_({ subject: '⛔ הסדרה היומית נעצרה: ' + un + ' הסרות מתוך ' + sent, body: 'ב-48 השעות האחרונות ' + un + ' אנשים הסירו את עצמם מתוך ' + sent + ' מיילים בסדרה היומית (מעל 5%). הסדרה נעצרה אוטומטית.\nלהמשך: ב-Apps Script, הגדרות הפרויקט ← Script properties ← DAILY_GIFT = 1.' }); } catch (e) {}
-    try { push('הסדרה היומית נעצרה', un + ' הסרות מתוך ' + sent + ' (מעל 5%)'); } catch (eP) {}
-    log('dailyGuard: נעצר, ' + un + '/' + sent);
-    return false;
+    // 19.12.2026 (גילעד: "רק התראה"): לא עוצרים את הסדרה, רק מודיעים, פעם אחת ביום
+    var p = PropertiesService.getScriptProperties(), k = 'daily-alert:' + today_();
+    if (p.getProperty(k)) return true;
+    p.setProperty(k, '1');
+    try { ownerMail_({ subject: '⚠️ הסדרה היומית: ' + un + ' הסרות מתוך ' + sent, body: 'ב-48 השעות האחרונות ' + un + ' אנשים הסירו את עצמם מתוך ' + sent + ' מיילים בסדרה היומית (מעל 5%). זו התראה בלבד, הסדרה ממשיכה.\nלעצירה: Script property DAILY_GIFT = 0.' }); } catch (e) {}
+    try { push('התראת הסרות בסדרה היומית', un + ' הסרות מתוך ' + sent + ' (מעל 5%), הסדרה ממשיכה'); } catch (eP) {}
+    log('dailyGuard: התראה, ' + un + '/' + sent);
   }
   return true;
 }
