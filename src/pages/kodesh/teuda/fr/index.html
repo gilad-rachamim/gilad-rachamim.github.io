@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "teuda_fr",
+ "title": "Créer un certificat : ’hatan Torah, siyoum, gabaï | Les outils de Gilad Rachamim",
+ "description": "Créer un certificat d’honneur ou de reconnaissance en A4 : ’hatan Torah, siyoum massekhet, gabaï, donateur ou élève. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#te-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.te-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A4 landscape;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’écrit-on sur un certificat d’honneur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le nom du destinataire, le motif (par exemple « pour son dévouement envers la synagogue »), le nom de l’institution, la date et la signature. La page dispose le tout dans une présentation soignée.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on le faire imprimer chez un imprimeur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » et envoyez le fichier à l’imprimeur.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un certificat pour le ’hatan Torah et le ’hatan Béréchit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, et aussi pour un siyoum massekhet, un gabaï, un donateur et un élève méritant.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sans inscription, et le certificat n’est pas conservé chez nous.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on créer un certificat de reconnaissance ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Autre » et écrivez votre titre, par exemple « Certificat de reconnaissance » : pour un élève, un bénévole, un enseignant ou un employé.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur, sur téléphone comme sur ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-fr.js\" defer></script><script src=\"/assets/teuda-fr.js\" defer></script>",
+ "og_title": "Créer un certificat d’honneur à imprimer en A4",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Certificat d’honneur",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Créer un certificat d’honneur ou de reconnaissance</h1>
+  <p class="sub">Pour le ’hatan Torah et le ’hatan Béréchit, un siyoum massekhet, un gabaï, un donateur ou un élève méritant. Saisissez le nom et les signatures, et obtenez un certificat A4.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="te-form" novalidate>
+    <div class="field"><label for="te-k">Quel certificat ?</label><select id="te-k" name="k"><option value="torah">’Hatan Torah</option><option value="bereshit">’Hatan Béréchit</option><option value="siyum">Siyoum massekhet</option><option value="gabai">Hommage au gabaï</option><option value="torem">Hommage au donateur</option><option value="metzayen">Élève méritant</option><option value="other">Autre</option></select></div>
+    <div class="field"><label for="te-name">Nom du destinataire</label><input id="te-name" name="name" type="text" maxlength="40" placeholder="M. Avraham Lévy"></div>
+    <div class="field"><label for="te-title">Sous-titre</label><input id="te-title" name="title" type="text" maxlength="40" placeholder="’Hatan Torah"></div>
+    <div class="field"><label for="te-why">Motif</label><input id="te-why" name="why" type="text" maxlength="90" placeholder="En l’honneur de sa désignation comme ’Hatan Torah à Sim’hat Torah"></div>
+    <div class="te-row">
+      <div class="field"><label for="te-date">Date <span class="opt">(facultatif)</span></label><input id="te-date" name="date" type="text" maxlength="40" placeholder="Sim’hat Torah 5787"></div>
+      <div class="field"><label for="te-org">Synagogue ou institution</label><input id="te-org" name="org" type="text" maxlength="40" placeholder="Synagogue Ohel Yitshak"></div>
+    </div>
+    <div class="te-row">
+      <div class="field"><label for="te-sig1">Signature 1</label><input id="te-sig1" name="sig1" type="text" maxlength="30" placeholder="Rav Moché Cohen, rav de la communauté"></div>
+      <div class="field"><label for="te-sig2">Signature 2 <span class="opt">(facultatif)</span></label><input id="te-sig2" name="sig2" type="text" maxlength="30" placeholder="Yaakov Lévy, le gabaï"></div>
+    </div>
+    <div class="te-row">
+      <div class="field"><label for="te-theme">Style</label><select id="te-theme" name="theme"><option value="parch">Parchemin</option><option value="paper">Blanc épuré (économise l’encre)</option><option value="night">Bleu et or</option><option value="black">Noir et or</option></select></div>
+      <div class="field"><label for="te-size">Format</label><select id="te-size" name="size"><option value="a4l">Feuille A4 en paysage</option><option value="square">Carré (WhatsApp)</option></select></div>
+    </div>
+  </form>
+  <canvas id="te-canvas" width="1754" height="1240" role="img" aria-label="Aperçu du certificat"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="te-print">Imprimer le certificat A4</button>
+    <button class="btn btn-line btn-sm" type="button" id="te-share"><svg class="ic"><use href="#wa"/></svg> Partager en image</button>
+    <button class="btn btn-line btn-sm" type="button" id="te-dl">Enregistrer l’image</button>
+  </div>
+  <p class="ios-tip" id="te-tip" hidden>L’image est enregistrée sur votre téléphone. Ouvrez maintenant WhatsApp et joignez-la depuis la galerie.</p>
+  <p class="disclaimer">À l’impression, choisissez « Paysage » ; vous pouvez aussi « Enregistrer au format PDF » et l’envoyer à un imprimeur. Un papier épais est recommandé. Le certificat est créé sur votre téléphone et nous ne le conservons pas.</p>
+  <p class="disclaimer">Fait partie des <a class="gold" href="/kodesh/fr/">outils Kodech</a>. Vous souhaitez un autre style ? <a class="gold" href="/kelim/bakasha/fr/">Dites-le-moi (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un certificat élégant, sans graphiste</h2>
+  <p>Sim’hat Torah approche, un siyoum massekhet a lieu ce Chabbat, ou vous voulez remercier le gabaï qui travaille discrètement toute l’année. Saisissez le nom, le motif et les signataires : vous obtenez un certificat digne à imprimer, sans logiciel ni graphiste.</p>
+  <h3>Pour toutes les occasions</h3>
+  <p>’Hatan Torah, ’hatan Béréchit, siyoum massekhet, hommage au gabaï ou au donateur, élève méritant, ou tout autre titre de votre choix. Vous pouvez ajouter le nom de la synagogue ou de l’institution, une date et jusqu’à deux signatures.</p>
+  <h3>Quatre styles</h3>
+  <p>Parchemin, blanc épuré économe en encre, bleu et or, noir et or. Imprimez en A4 paysage sur papier épais, enregistrez en PDF pour l’imprimeur, ou envoyez en image carrée sur WhatsApp. Aussi pour la synagogue : <a class="gold" href="/kodesh/misheberach/">Mi chébérakh pour le gabaï (en hébreu)</a> et <a class="gold" href="/kodesh/simcha/fr/">invitations pour toutes les fêtes</a>.</p>
+  <h2>Certificat d’honneur : qu’écrire ?</h2>
+  <p>Un bon certificat est personnel. Indiquez le nom du destinataire, un sous-titre et une phrase sur le motif : pas « pour sa contribution » en général, mais ce qu’il a réellement fait, par exemple « pour avoir ouvert la synagogue chaque matin pendant des années ». Ajoutez le nom de la synagogue ou de l’institution, une date et une ou deux signatures, par exemple celles du rav et du gabaï. C’est la phrase personnelle qu’on retient. Quatre styles sont proposés.</p>
+  <h2>Certificat de reconnaissance pour un élève, un bénévole ou un employé</h2>
+  <p>La même page sert aussi au certificat de reconnaissance : choisissez « Autre » et écrivez le titre voulu. Les enseignants en préparent pour un élève méritant ou la fin d’année, les associations remercient leurs bénévoles, et les responsables saluent un employé qui part à la retraite. Imprimez sur papier épais, à encadrer si vous voulez. Vous pouvez aussi l’envoyer en image carrée sur WhatsApp aux personnes qui n’assistent pas à la cérémonie.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Un certificat est une façon simple de dire merci, sans graphiste ni logiciel. Même sans être à l’aise avec l’ordinateur, on le prépare en quelques minutes depuis le téléphone. L’outil fait partie des outils Kodech : sans inscription, sans publicité, et le certificat n’est pas conservé chez nous.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Qu’écrit-on sur un certificat d’honneur ?</summary><p>Le nom du destinataire, le motif (par exemple « pour son dévouement envers la synagogue »), le nom de l’institution, la date et la signature. La page dispose le tout dans une présentation soignée.</p></details>
+  <details><summary>Peut-on le faire imprimer chez un imprimeur ?</summary><p>Oui. Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » et envoyez le fichier à l’imprimeur.</p></details>
+  <details><summary>Y a-t-il un certificat pour le ’hatan Torah et le ’hatan Béréchit ?</summary><p>Oui, et aussi pour un siyoum massekhet, un gabaï, un donateur et un élève méritant.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Sans inscription, et le certificat n’est pas conservé chez nous.</p></details>
+  <details><summary>Peut-on créer un certificat de reconnaissance ?</summary><p>Oui. Choisissez « Autre » et écrivez votre titre, par exemple « Certificat de reconnaissance » : pour un élève, un bénévole, un enseignant ou un employé.</p></details>
+  <details><summary>Est-ce que cela marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur, sur téléphone comme sur ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

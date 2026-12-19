@@ -1,0 +1,242 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "cheshbon_tik_cheder_fr",
+ "title": "Portail client pour expert-comptable gratuit : documents sur Drive | Les outils de Gilad Rachamim",
+ "description": "Portail client pour expert-comptable, gratuit, pour cabinets et conseillers fiscaux : un lien par client, qui photographie reçus, 106 et dons.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon-tik.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon-hatzaa.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon-maam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien cela coûte-t-il ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Rien. Sans abonnement et sans limite du nombre de clients. Les fichiers sont conservés dans le Google Drive du cabinet, et 15 Go sont inclus gratuitement dans chaque compte Google.\"}}, {\"@type\": \"Question\", \"name\": \"Où sont conservés les documents des clients ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uniquement dans le Google Drive du cabinet, dans le dossier « תיק מסמכים ללקוחות » (dossiers de documents des clients), par année, client et rubrique. Le code qui reçoit les fichiers s’exécute sur le compte Google du cabinet, et le site des outils ne conserve aucun fichier.\"}}, {\"@type\": \"Question\", \"name\": \"Le client doit-il télécharger une application ou s’inscrire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il ouvre le lien personnel sur son téléphone, choisit une rubrique et photographie. Ni mot de passe ni inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi Google indique-t-il que l’application n’est pas validée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce qu’il s’agit d’un code que vous avez créé vous-même sur votre compte, et non d’une application publiée dans la boutique Google. L’autorisation n’est accordée qu’à votre code, et vous pouvez le lire entièrement avant d’accepter.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi ne s’identifie-t-on pas avec la carte d’identité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce qu’un numéro d’identité est facile à deviner ou à trouver. Chaque client reçoit un lien avec un long code aléatoire, que vous pouvez fermer d’un clic.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’apporte un partenariat dans le projet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le système complet est gratuit pour chaque cabinet, sans limite. Il s’agit d’un partenariat dans un projet de hessed, et non d’un investissement ou d’un abonnement, et chaque niveau est adapté personnellement avec Gilad à ce dont le cabinet a besoin. Les niveaux sont des multiples de Haï, par an : 180 ₪ ajoutent le logo et la couleur du cabinet, la lecture automatique des reçus, les rappels par e-mail, les rubriques personnelles, le dossier complet en un clic, l’import depuis Excel et les documents à signer ; 360 ₪ ajoutent l’installation avec Gilad et une assistance directe par WhatsApp pendant la saison des déclarations ; 900 ₪ correspondent au partenariat fondateur, avec le nom du cabinet sur la page, une adaptation au cabinet, la priorité pour les améliorations et des devis mis en forme pour les clients (ce qu’ils reçoivent, le prix, et un accord d’un clic enregistré dans la feuille) ; et 1 800 ₪ correspondent au partenariat VIP, avec une vidéo de démonstration, une brochure et des messages prêts à l’image du cabinet, à diffuser aux clients, et, si le cabinet n’a pas de logo, la création d’un logo.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-fr.js\" defer></script><script src=\"/assets/cheshbon-tik-fr.js\" defer></script><script src=\"/assets/cheshbon-maam-fr.js\" defer></script><script src=\"/assets/cheshbon-tik-maam-fr.js\" defer></script><script src=\"/assets/cheshbon-tik-cheder-fr.js\" defer></script><script src=\"/assets/cheshbon-hatzaa-fr.js\" defer></script>",
+ "og_title": "Portail client pour expert-comptable, gratuit",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Comptables et conseillers fiscaux",
+   "/kelim/cheshbon/fr/"
+  ],
+  [
+   "Documents pour le rapport annuel",
+   "/kelim/cheshbon/tik/fr/"
+  ],
+  [
+   "Espace pour expert-comptable",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Portail client pour expert-comptable, gratuit</h1>
+  <p class="sub">Chaque client reçoit un lien personnel, photographie reçus et documents au fil de l’année, et tout arrive dans votre Google Drive par année, client et rubrique. En fin d’année, le tableau est déjà prêt, sans que le client passe au cabinet.</p>
+</header>
+
+<div class="tool ch" id="cheder">
+  <p class="msg" id="cd-msg" aria-live="polite"></p>
+
+  <!-- לפני החיבור: התקנה -->
+  <div id="cd-setup">
+    <form class="k-form" id="cd-install" novalidate onsubmit="return false">
+      <h2>Installation, une seule fois, environ 5 minutes</h2>
+      <p class="hint">Le code s’exécute sur le compte Google du cabinet et les fichiers ne sont conservés que dans votre Drive. Le site des outils ne fournit que les pages.</p>
+      <ol class="cd-steps">
+        <li>Allez sur<a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> avec le compte Google du cabinet. Créez un <b>nouveau projet</b>.</li>
+        <li>Cliquez sur <button class="btn btn-gold btn-sm" type="button" id="cd-copy-code">Copier le code</button>, effacez ce qui est écrit dans l’éditeur et collez. Enregistrez (Ctrl+S).
+          <span class="msg" id="cd-code-msg"></span><textarea id="cd-code" readonly hidden aria-label="Code à copier"></textarea>
+          <span class="hint">Envie de lire avant ? <a class="gold" href="/assets/cheshbon-tik-script.txt" target="_blank" rel="noopener">Le code complet</a>, environ 200 lignes avec des explications en hébreu.</span></li>
+        <li>En haut, choisissez la fonction <code>setup</code> et cliquez sur <b>Exécuter</b> (Run). Google demandera une autorisation : <b>Vérifier les autorisations</b> → choisissez le compte → « Google n’a pas validé cette application » → <b>Paramètres avancés</b> ← <b>Accéder au projet</b> → cochez <b>« Tout sélectionner »</b> ← <b>Continuer</b>. Il est important de tout cocher : sinon les e-mails (rappels et « J’ai fini d’envoyer ») ne partent pas. Cela vient du fait qu’il s’agit de votre propre code, pas d’une application de la boutique. Autorisations : le Drive et la feuille de calcul, l’envoi d’e-mails depuis votre compte (pour les rappels et « J’ai fini d’envoyer ») et la planification.</li>
+        <li><b>Déployer</b> (Deploy) ← <b>Nouveau déploiement</b> → type : <b>Application Web</b> (Web app). « Exécuter en tant que » : <b>Moi</b>. « Qui a accès » : <b>Tout le monde</b> (Anyone). Cliquez sur <b>Déployer</b>. Google demandera de nouveau <b>Autoriser l’accès</b> : validez exactement comme à l’étape 3. À la fin, cliquez sur <b>Copier</b> à côté de l’adresse qui se termine par<code>/exec</code>.</li>
+        <li>Collez-la ici, écrivez le nom du cabinet, et c’est fait.</li>
+      </ol>
+    </form>
+    <form class="k-form" id="cd-connect" novalidate>
+      <div class="field"><label for="cd-url">Adresse de la Web app (se termine par /exec)</label><input id="cd-url" type="url" dir="ltr" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec"></div>
+      <div class="row2">
+        <div class="field"><label for="cd-oname">Nom du cabinet, tel que les clients le verront</label><input id="cd-oname" type="text" maxlength="80" autocomplete="organization"></div>
+        <div class="field"><label for="cd-key">Clé du cabinet (uniquement pour connecter un autre appareil)</label><input id="cd-key" type="text" dir="ltr" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <button class="btn btn-gold" type="submit">Ouvrir l’espace</button>
+      <p class="msg" id="cd-cmsg" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <!-- אחרי החיבור: החדר -->
+  <div id="cd-room" hidden>
+    <div class="tk-who"><b id="cd-office"></b> · L’espace est ouvert. <span id="cd-links"></span></div>
+    <form class="k-form" id="cd-add" novalidate>
+      <h2>Nouveau client</h2>
+      <div class="row2">
+        <div class="field"><label for="cd-name">Nom du client</label><input id="cd-name" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="cd-type">Type</label><select id="cd-type"><option value="sachir">Salarié / particulier (106, dons, retraite...)</option><option value="osek">Indépendant (aussi factures, banque et véhicule par mois)</option></select></div>
+      </div>
+      <button class="btn btn-gold" type="submit">+ Ouvrir un dossier et obtenir un lien</button>
+    </form>
+    <div class="k-form cd-adv" id="cd-office-adv" hidden>
+      <h2>Outils du cabinet pour les partenaires du projet</h2>
+      <p class="hint" id="cd-upgrade" hidden>⬆ Nouvelle version du code (6) : rubrique Déclaration de TVA – « J’ai terminé » pour chaque période et ZIP de la période seule (ainsi que les devis avec validation du client depuis la version 5). Recopiez le code ci-dessus, collez-le à la place de l’ancien, enregistrez, puis <b>Déployer → Gérer les déploiements → Modifier → Nouvelle version → Déployer</b>. Google demandera une autorisation supplémentaire (e-mail et planification). L’adresse reste la même.</p>
+      <div class="chips"><label><input type="checkbox" id="cd-remind"> Rappel automatique par e-mail le 1er de chaque mois, à chaque client à qui il manque encore quelque chose</label></div>
+      <div class="field"><label for="cd-paste">Ajouter de nombreux clients d’un coup : collez depuis Excel une ligne par client (nom, et si vous voulez e-mail et « osek »)</label><textarea id="cd-paste" spellcheck="false"></textarea></div>
+      <button class="btn btn-line btn-sm" type="button" id="cd-import">Ouvrir des dossiers pour toute la liste</button>
+      <p class="msg" id="cd-om" aria-live="polite"></p>
+    </div>
+    <h2 class="cd-title">Les clients</h2>
+    <div class="seg" id="cd-year" role="group" aria-label="Année fiscale"></div>
+    <div id="cd-table"></div>
+    <div class="btns no-print">
+      <button class="btn btn-line btn-sm" type="button" id="cd-csv">Télécharger tous les documents vers Excel</button>
+      <button class="btn btn-line btn-sm" type="button" id="cd-showkey">Clé du cabinet (pour un autre ordinateur)</button>
+      <button class="btn btn-line btn-sm" type="button" id="cd-logout">Déconnecter ce navigateur</button>
+    </div>
+    <section class="k-form tk-vat" id="cd-vat" aria-labelledby="cd-vat-h" hidden></section>
+    <div class="cd-keybox" id="cd-keybox" hidden>Clé du cabinet : <span class="cd-key" id="cd-keyval"></span><br><span class="hint">Conservez-la en lieu sûr. Elle permet de se connecter à l’espace depuis un autre ordinateur ou téléphone. Toute personne qui la détient voit tous les clients.</span></div>
+  </div>
+
+  <section class="k-form hz-build" id="hz-build" aria-labelledby="hz-h">
+    <h2 id="hz-h">Devis au client</h2>
+    <div class="hz-teaser" id="hz-teaser">
+      <p class="no-app"><b>📄 Devis mis en forme, avec un partenariat fondateur (900 ₪) ou VIP dans le projet.</b> Définissez une fois les tarifs du cabinet (suivi d’un osek mourshé ou patour, rapport annuel, déclaration de patrimoine, salaires, etc.), choisissez ce que reçoit le client, et il reçoit par WhatsApp une page claire avec votre logo : ce qui est inclus, le prix, l’explication du portail de documents et un bouton « J’accepte ». L’accord est enregistré dans votre feuille de calcul.</p>
+      <a class="btn btn-line btn-sm" href="/kelim/cheshbon/hatzaa/#demo" target="_blank" rel="noopener">Voir un exemple de devis</a>
+    </div>
+    <div id="hz-tool" hidden>
+      <p class="hint" id="hz-mode"></p>
+      <details class="cd-adv"><summary><b>Coordonnées du cabinet sur le devis</b> (une seule fois)</summary>
+        <div class="row2">
+          <div class="field"><label for="hz-o">Nom du cabinet</label><input id="hz-o" type="text" maxlength="80"></div>
+          <div class="field"><label for="hz-sig">Signature (par exemple : Yaakov Cohen, conseiller fiscal)</label><input id="hz-sig" type="text" maxlength="80"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="hz-ph">Téléphone du cabinet (pour l’accord et les questions par WhatsApp)</label><input id="hz-ph" type="tel" dir="ltr" maxlength="20"></div>
+          <div class="field"><label for="hz-em">E-mail du cabinet</label><input id="hz-em" type="email" dir="ltr" maxlength="80"></div>
+        </div>
+        <div class="field"><label for="hz-intro">Introduction</label><textarea id="hz-intro" rows="2"></textarea></div>
+        <div class="field"><label for="hz-terms">Conditions, une par ligne (paiement, durée, ce qui n’est pas inclus)</label><textarea id="hz-terms" rows="4"></textarea></div>
+      </details>
+      <div class="row2">
+        <div class="field"><label for="hz-cl">Nom du client</label><input id="hz-cl" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="hz-no">Numéro du devis</label><input id="hz-no" type="text" dir="ltr" maxlength="20" autocomplete="off"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="hz-vat">TVA</label><select id="hz-vat"><option value="inc">Les prix incluent la TVA</option><option value="plus">Les prix sont hors TVA</option><option value="none">Ne pas mentionner (osek patour)</option></select></div>
+        <div class="field"><label for="hz-vd">Valable (jours)</label><input id="hz-vd" type="number" min="0" max="365" inputmode="numeric"></div>
+      </div>
+      <p class="hint">Cochez ce que reçoit le client et indiquez le prix. Un prix de 0 apparaît comme « inclus », par exemple un rapport annuel compris dans le suivi. « Ce qui est inclus » s’ouvre pour modification. Les prix sont enregistrés pour la prochaine fois.</p>
+      <div id="hz-cat"></div>
+      <div class="btns"><button class="btn btn-line btn-sm" type="button" id="hz-addrow">+ Ajouter un service</button><button class="btn btn-line btn-sm" type="button" id="hz-reset">Rétablir la liste d’origine</button></div>
+      <div class="chips"><label><input type="checkbox" id="hz-portal"> Expliquer au client le portail personnel de documents (inclus dans le suivi)</label></div>
+      <p class="hz-sumline">Total : <b id="hz-sum"></b></p>
+      <div class="btns">
+        <button class="btn btn-gold" type="button" id="hz-wa"><svg class="ic"><use href="#wa"/></svg> Envoyer au client par WhatsApp</button>
+        <button class="btn btn-line btn-sm" type="button" id="hz-copy">Copier un message avec le lien</button>
+        <button class="btn btn-line btn-sm" type="button" id="hz-pdf">PDF à imprimer</button>
+      </div>
+      <p class="msg" id="hz-smsg" aria-live="polite"></p>
+      <h3>Voici comment le client verra le devis</h3>
+      <div class="hz-prev" id="hz-prev"></div>
+      <div id="hz-list"></div>
+    </div>
+  </section>
+
+  <section class="k-sec partner" aria-labelledby="cd-partner-h" style="margin-top:1.6rem">
+    <h2 id="cd-partner-h">Partenariat dans le projet</h2>
+    <div class="cd-value">
+      <p><b>Gratuit et complet, pour tous les cabinets :</b> tout ce qui précède, sans limite du nombre de clients, sans abonnement et sans publicité. Aujourd’hui et pour toujours. Vous avez aussi le bouton « J’ai fini d’envoyer », qui vous prévient par e-mail quand le client clique dessus, et la détection des fichiers envoyés deux fois.</p>
+      <p>Le système a demandé des dizaines d’heures de développement et de tests, et a été vérifié de bout en bout sur un vrai compte Google. Les portails clients payants coûtent de quelques centaines à plusieurs milliers de shekels par an. Ici, il est gratuit grâce aux partenaires du projet, et chaque shekel finance la suite des outils gratuits du site.</p>
+    </div>
+    <p class="lead2">Si le système fait gagner des heures à votre cabinet pendant la saison des déclarations, je serais heureux que vous deveniez partenaires du projet. Les niveaux sont des multiples de Haï, et ce qu’ils apportent est un plus, en remerciement :</p>
+    <div class="cd-tiers">
+      <div class="cd-tier">
+        <div class="cd-t-h"><span>10 fois Haï</span><b>180 ₪</b><small>par an, par cabinet</small></div>
+        <ul class="perks">
+          <li><b>Le logo et la couleur du cabinet</b> sur la page que voient les clients.</li>
+          <li><b>Lecture automatique des reçus :</b> le client photographie, et le montant, la date et le nom du commerce se remplissent tout seuls.</li>
+          <li><b>Rappels automatiques par e-mail</b> le 1er de chaque mois, à chaque client à qui il manque encore quelque chose.</li>
+          <li><b>Rubriques personnelles pour chaque client</b> et demandes spéciales (« attestation du second employeur »).</li>
+          <li><b>Dossier complet en un clic</b> (ZIP trié), <b>importation de clients depuis Excel</b> et<b>Documents à signer</b>.</li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%91%D7%9E%D7%93%D7%A8%D7%92%D7%94%20%D7%A9%D7%9C%20180%20%E2%82%AA%20%28%D7%A4%D7%95%D7%A8%D7%98%D7%9C%20%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener">Choisir 180 ₪</a>
+      </div>
+      <div class="cd-tier cd-tier-on">
+        <div class="cd-t-tag">Le plus adapté à la plupart des cabinets</div>
+        <div class="cd-t-h"><span>20 fois Haï</span><b>360 ₪</b><small>par an, par cabinet</small></div>
+        <ul class="perks">
+          <li><b>Tout ce qu’il y a à 180 ₪</b>, et en plus :</li>
+          <li><b>Installation avec moi</b> par téléphone ou Zoom, jusqu’à ce que le premier client envoie un fichier.</li>
+          <li><b>Assistance directe par WhatsApp</b> pendant toute la saison des déclarations.</li>
+        </ul>
+        <a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%91%D7%9E%D7%93%D7%A8%D7%92%D7%94%20%D7%A9%D7%9C%20360%20%E2%82%AA%20%28%D7%A4%D7%95%D7%A8%D7%98%D7%9C%20%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener">Choisir 360 ₪</a>
+      </div>
+      <div class="cd-tier">
+        <div class="cd-t-h"><span>50 fois Haï</span><b>900 ₪</b><small>par an, partenariat fondateur</small></div>
+        <ul class="perks">
+          <li><b>Tout ce qu’il y a à 360 ₪</b>, et en plus :</li>
+          <li><b>Le nom du cabinet et un lien vers son site</b> dans la liste des cabinets fondateurs sur cette page.</li>
+          <li><b>Adaptation au cabinet :</b> une rubrique ou un champ dont vous avez besoin, créé pour vous.</li>
+          <li><b>Priorité</b> pour les demandes d’amélioration.</li>
+          <li><b>Devis mis en forme pour les clients</b> avec le logo du cabinet : vous choisissez ce que reçoit le client, il reçoit une page claire avec le prix et accepte d’un clic. L’accord est enregistré dans la feuille et vous arrive par e-mail. <a class="gold" href="/kelim/cheshbon/hatzaa/#demo" target="_blank" rel="noopener">Voir un exemple</a></li>
+        </ul>
+        <a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%9E%D7%99%D7%99%D7%A1%D7%93%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%2C%20900%20%E2%82%AA%20%28%D7%A4%D7%95%D7%A8%D7%98%D7%9C%20%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener">Choisir 900 ₪</a>
+      </div>
+      <div class="cd-tier cd-tier-vip">
+        <div class="cd-t-tag">VIP</div>
+        <div class="cd-t-h"><span>100 fois Haï</span><b>1,800 ₪</b><small>par an, partenariat VIP dans le projet</small></div>
+        <ul class="perks">
+          <li><b>Tout ce qu’il y a à 900 ₪</b>, plus un kit marketing pour le cabinet :</li>
+          <li><b>Une superbe vidéo de démonstration</b> avec le nom et le logo du cabinet, qui montre aux clients comment envoyer des documents. À diffuser par WhatsApp et sur les réseaux.</li>
+          <li><b>Une brochure mise en page</b> du cabinet, à imprimer et à envoyer aux clients.</li>
+          <li><b>Messages prêts pour les clients</b> : invitation à rejoindre, rappel avant la saison des déclarations et publication pour les réseaux.</li>
+          <li><b>Le cabinet n’a pas de logo ?</b> Nous en préparerons un avec plaisir, dans le cadre du kit.</li>
+        </ul>
+        <a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20VIP%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%2C%201%2C800%20%E2%82%AA%20%28%D7%A4%D7%95%D7%A8%D7%98%D7%9C%20%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener">Choisir VIP</a>
+      </div>
+    </div>
+    <div class="cd-value cd-chesed">
+      <p><b>Adapté à chaque cabinet :</b> à chaque niveau, je suis là pour définir avec vous ce qui sera parfait pour votre cabinet. Écrivez-moi ce qu’il vous faut, et nous l’adapterons ensemble.</p>
+      <p><b>C’est un projet de bienfaisance :</b> le partenariat du projet n’est ni un investissement, ni un achat, ni un abonnement. C’est un partenariat dans un projet de hessed, qui fait vivre tous les outils gratuits du site pour tous ceux qui en ont besoin.</p>
+    </div>
+    <p class="hint">Vous hésitez sur le niveau ? Écrivez-moi et nous déciderons ensemble. Et si ce n’est pas le moment, aucun problème : le système reste à vous gratuitement, et il suffit d’en parler à un autre expert-comptable. Gilad Rachamim</p>
+    <details class="cd-partner" id="cd-partner"><summary>J’ai un code de partenaire du projet</summary>
+      <div class="field"><label for="cd-pcode">Le code de partenaire que je vous ai donné</label><input id="cd-pcode" type="text" inputmode="numeric" dir="ltr" maxlength="12" autocomplete="off" placeholder="123-45678"></div>
+      <div id="cd-brand" hidden>
+        <p class="hint">Merci d’être partenaires du projet ❤ Ajoutez ici un logo et choisissez une couleur. Les clients les verront sur la page d’envoi.</p>
+        <label class="btn btn-line btn-sm tk-file">Choisir un logo<input type="file" accept="image/png,image/jpeg,image/webp" id="cd-logo"></label>
+        <img class="tk-logo" id="cd-logo-prev" alt="Logo du cabinet" hidden>
+        <div class="cd-colors" id="cd-colors" role="group" aria-label="Couleur du cabinet"></div>
+        <button class="btn btn-gold btn-sm" type="button" id="cd-brand-save">Enregistrer l’identité visuelle</button>
+        <p class="msg" id="cd-bmsg" aria-live="polite"></p>
+        <div class="cd-ai" id="cd-ai">
+          <h3>Lecture du montant sur le reçu</h3>
+          <p class="hint">Quand un client photographie un reçu, la page lui demande s’il faut en lire le montant, la date et le nom du commerce. Ce n’est qu’avec son accord que l’image est envoyée pour lecture automatique (Workers AI de Cloudflare), sans y être conservée. Le client vérifie ce qui a été lu et corrige avant l’envoi, et le fichier arrive dans votre Drive comme d’habitude.</p>
+          <button class="btn btn-gold btn-sm" type="button" id="cd-ai-on">Activer pour mes clients</button>
+          <button class="btn btn-line btn-sm" type="button" id="cd-ai-off" hidden>Désactiver</button>
+          <p class="msg" id="cd-aimsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </details>
+    <div class="actions"><a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A9%D7%95%D7%AA%D7%A4%D7%95%D7%AA%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%28%D7%A4%D7%95%D7%A8%D7%98%D7%9C%20%D7%94%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA%29" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Parler d’un partenariat dans le projet</a><a class="btn btn-line" href="/kelim/bakasha/fr/">Proposer une amélioration</a><a class="btn btn-line" href="#" data-share-tool="wa" data-text="Portail client gratuit pour experts-comptables : un lien personnel par client, et les reçus arrivent directement dans le Google Drive du cabinet :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Le dire à un expert-comptable</a></div>
+    <div class="founders" id="cd-founders"><b>Cabinets fondateurs, partenaires du projet :</b> Les premières places sont encore libres. Un cabinet qui rejoint avec un partenariat fondateur apparaîtra ici, avec un lien vers son site.</div>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un portail client pour cabinet d’expertise comptable, sans abonnement</h2>
+  <p>Pendant la saison des rapports annuels, l’essentiel du temps du cabinet part en collecte : demander au client le formulaire 106, attendre les reçus de dons, recevoir une photo floue par WhatsApp et la ranger dans le bon dossier. Un portail client règle cela, mais les systèmes connus coûtent de quelques centaines à plusieurs milliers de shekels par an, et obligent parfois le client à payer son propre logiciel. Ici, c’est gratuit.</p>
+  <h3>Comment ça marche</h3>
+  <p>Vous ouvrez un espace une seule fois : un petit code exécuté sur le compte Google du cabinet crée un dossier et une feuille de calcul. Pour chaque client, vous ouvrez un dossier et lui envoyez un lien personnel par WhatsApp. Le client voit ses rubriques : 106, dons, retraite et assurance, 867, Bitouah Leoumi et points de crédit, et pour l’indépendant aussi factures, relevés bancaires et véhicule par mois. Il photographie, et le fichier arrive dans son dossier sur votre Drive, avec une ligne dans la feuille. Vous voyez pour chaque client ce qui est arrivé et ce qui manque, envoyez un rappel d’un clic et téléchargez tout vers Excel.</p>
+  <h3>Sécurité des données et confidentialité</h3>
+  <p>Les documents financiers et les numéros d’identité sont des informations sensibles. Le système est donc conçu pour qu’ils ne passent par aucun tiers : les fichiers vont directement du téléphone du client au Google Drive du cabinet, où vous conservez déjà les dossiers. Pas de connexion avec un numéro d’identité : chaque client reçoit un lien avec un long code aléatoire, que vous pouvez fermer à tout moment. Le téléphone compresse les photos avant l’envoi, si bien que même les 15 Go gratuits de Google suffisent pour de nombreux clients.</p>
+  <p>L’outil aide à collecter et ne remplace ni le jugement professionnel ni les procédures de sécurité des données du cabinet. D’autres outils pour le cabinet : <a class="gold" href="/kelim/cheshbon/moadim/fr/">Échéances de déclaration</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/fr/">Vérificateur de numéro d’allocation</a>, <a class="gold" href="/kelim/cheshbon/osek/fr/">Vérification du numéro de société</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/fr/">Acomptes et déclaration de TVA</a>.</p>
+  <h3>Moins de relances pour les documents</h3>
+  <p>Au lieu de demander encore et encore à chaque client par WhatsApp, envoyez-lui un seul lien avec la liste des documents manquants, et il les envoie depuis son téléphone. L’expert-comptable voit ce qui est arrivé et ce qui manque encore.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Combien cela coûte-t-il ?</summary><p>Rien. Sans abonnement et sans limite du nombre de clients. Les fichiers sont conservés dans le Google Drive du cabinet, et 15 Go sont inclus gratuitement dans chaque compte Google.</p></details>
+  <details><summary>Où sont conservés les documents des clients ?</summary><p>Uniquement dans le Google Drive du cabinet, dans le dossier « תיק מסמכים ללקוחות » (dossiers de documents des clients), par année, client et rubrique. Le code qui reçoit les fichiers s’exécute sur le compte Google du cabinet, et le site des outils ne conserve aucun fichier.</p></details>
+  <details><summary>Le client doit-il télécharger une application ou s’inscrire ?</summary><p>Non. Il ouvre le lien personnel sur son téléphone, choisit une rubrique et photographie. Ni mot de passe ni inscription.</p></details>
+  <details><summary>Pourquoi Google indique-t-il que l’application n’est pas validée ?</summary><p>Parce qu’il s’agit d’un code que vous avez créé vous-même sur votre compte, et non d’une application publiée dans la boutique Google. L’autorisation n’est accordée qu’à votre code, et vous pouvez le lire entièrement avant d’accepter.</p></details>
+  <details><summary>Pourquoi ne s’identifie-t-on pas avec la carte d’identité ?</summary><p>Parce qu’un numéro d’identité est facile à deviner ou à trouver. Chaque client reçoit un lien avec un long code aléatoire, que vous pouvez fermer d’un clic.</p></details>
+  <details class="no-app"><summary>Qu’apporte un partenariat dans le projet ?</summary><p>Le système complet est gratuit pour chaque cabinet, sans limite. Il s’agit d’un partenariat dans un projet de hessed, et non d’un investissement ou d’un abonnement, et chaque niveau est adapté personnellement avec Gilad à ce dont le cabinet a besoin. Les niveaux sont des multiples de Haï, par an : 180 ₪ ajoutent le logo et la couleur du cabinet, la lecture automatique des reçus, les rappels par e-mail, les rubriques personnelles, le dossier complet en un clic, l’import depuis Excel et les documents à signer ; 360 ₪ ajoutent l’installation avec Gilad et une assistance directe par WhatsApp pendant la saison des déclarations ; 900 ₪ correspondent au partenariat fondateur, avec le nom du cabinet sur la page, une adaptation au cabinet, la priorité pour les améliorations et des devis mis en forme pour les clients (ce qu’ils reçoivent, le prix, et un accord d’un clic enregistré dans la feuille) ; et 1 800 ₪ correspondent au partenariat VIP, avec une vidéo de démonstration, une brochure et des messages prêts à l’image du cabinet, à diffuser aux clients, et, si le cabinet n’a pas de logo, la création d’un logo.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Est-ce que cela marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

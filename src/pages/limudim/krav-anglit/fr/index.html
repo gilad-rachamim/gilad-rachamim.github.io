@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "kartisiot",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "krav_eng_fr",
+ "title": "Jeu de vocabulaire anglais, duel entre amis | Les outils de Gilad Rachamim",
+ "description": "Jeu de vocabulaire anglais pour le bagrout, gratuit et sans inscription : défiez un ami ou la classe. Niveaux 3, 4 et 5 unités, avec explications.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-krav.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quels sont les types de questions ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le sens d’un mot, comment on le dit en anglais, une phrase à compléter et un court texte. Chaque question propose quatre réponses, dont une juste.\"}}, {\"@type\": \"Question\", \"name\": \"À quel niveau cela convient-il ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Au bagrout à 3, 4 et 5 unités. Choisissez le niveau avant de lancer la course.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de points rapporte une bonne réponse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Bonne réponse : 3 points. Bonne réponse en moins de 15 secondes (40 secondes pour un texte) : un point de plus. Un seul essai par question.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps dure une course ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez 10 minutes, 20 minutes ou une heure. Ceux qui rejoignent par le lien reçoivent les mêmes questions jusqu’à la même heure de fin.\"}}, {\"@type\": \"Question\", \"name\": \"Comment apprendre vite le vocabulaire anglais ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un peu chaque jour, des mots dans des phrases plutôt qu’en liste, et la révision de vos erreurs. Une courte course chaque soir et quelques minutes sur les cartes font le travail.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C’est gratuit, sans inscription et sans publicité, avec seulement un pseudo au classement.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-krav-anglit-fr.js\"></script><script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/limudim-nekudot-fr.js\" defer></script><script src=\"/assets/limudim-krav-fr.js\" defer></script>",
+ "og_title": "Duel d’anglais pour le bagrout – qui répond le mieux ?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Duel d’anglais pour le bagrout",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>⚔️ Jeu de vocabulaire anglais en duel pour le bagrout</h1>
+  <p class="sub">Vocabulaire, phrases à compléter et compréhension écrite. Invitez un ami, recevez exactement les mêmes questions et voyez qui marque le plus de points avant la fin de l’heure.</p>
+</header>
+
+<div class="tool" id="kv-app" data-subject="eng">
+  <div id="kv-home">
+    <div class="kv-banner" id="kv-banner" hidden></div>
+    <div class="kv-resume" id="kv-resume" hidden></div>
+    <div class="kv-card">
+      <h2>Nouvelle course</h2>
+      <span class="kv-lbl">Combien d’unités ?</span>
+      <div class="kv-chips" id="kv-levels"></div>
+      <span class="kv-lbl">Quelle durée ?</span>
+      <div class="kv-chips" id="kv-durs"></div>
+      <span class="kv-lbl">Votre pseudo au classement (facultatif)</span>
+      <input class="kv-nick" id="kv-nick" type="text" maxlength="20" placeholder="Un pseudo seulement, pas de nom complet" aria-label="Pseudo">
+      <button class="btn btn-gold kv-go" type="button" data-start>⚔️ Lancer la course</button>
+      <p class="kv-note">Une fois la course lancée, envoyez un lien à un ami : il reçoit les mêmes questions jusqu’à la même heure de fin.</p>
+    </div>
+    <div data-pts></div>
+    <div id="kv-recent"></div>
+    <details class="kv-card">
+      <summary><b>Comment marque-t-on des points ?</b></summary>
+      <ul class="kv-how">
+        <li>Chaque question propose quatre réponses, dont une seule est juste. Vous n’avez qu’un essai.</li>
+        <li><b>Bonne réponse : 3 points.</b> Rapide, en moins de 15 secondes (40 secondes pour un texte) : un point de plus.</li>
+        <li>Après chaque question, la bonne réponse s’affiche, parfois avec une courte explication.</li>
+        <li>Les types de questions alternent : le sens d’un mot, comment on le dit en anglais, une phrase à compléter et un court texte.</li>
+        <li>Les points s’accumulent dans « Mes points », avec ceux du duel de maths et du quiz.</li>
+      </ul>
+      <p class="kv-small">Toutes les phrases et tous les textes ont été écrits spécialement pour ce site. Ils ne sont copiés ni d’examens ni de livres.</p>
+    </details>
+  </div>
+
+  <div id="kv-play" hidden>
+    <div class="kv-hud"><span>⏱ Temps restant<b id="kv-clock">0:00</b></span><span>⭐ Points<b id="kv-pts">0</b></span><span>✓ Justes<b id="kv-solved">0</b></span></div>
+    <div class="kv-tools"><button class="btn btn-line btn-sm" type="button" data-invite>📨 Inviter un ami à la course</button><button class="btn btn-line btn-sm" type="button" id="kv-stop">🏁 Terminer et voir le classement</button></div>
+    <div id="kv-invite" hidden></div>
+    <div class="kv-q" id="kv-q" aria-live="polite"></div>
+    <div class="kv-after" id="kv-after" hidden><p class="kv-gain" id="kv-gain"></p><button class="btn btn-gold" type="button" id="kv-next">Question suivante →</button></div>
+    <p style="text-align:center"><button class="btn btn-line btn-sm" type="button" id="kv-skip">Passer la question</button></p>
+  </div>
+
+  <div id="kv-end" hidden></div>
+</div>
+
+<section class="k-sec">
+  <h2>Pour s’entraîner encore</h2>
+  <div class="lcards">
+    <a href="/limudim/krav/"><span class="em" aria-hidden="true">➗</span><b>Duel de maths pour le bagrout (en hébreu)</b><span class="d">La même course, avec des exercices pas à pas pour 3, 4 et 5 unités.</span></a>
+    <a href="/kelim/chashiva/chidon/"><span class="em" aria-hidden="true">❓</span><b>Quiz avec un ami (en hébreu)</b><span class="d">Dix questions par jour, et un défi à un ami sur le même quiz.</span></a>
+    <a href="/limudim/kartisiot/"><span class="em" aria-hidden="true">🃏</span><b>Cartes mémoire intelligentes</b><span class="d">Collez une liste de mots et entraînez-vous : ce que vous ne saviez pas revient demain.</span></a>
+  </div>
+</section>
+
+<div class="tool">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Duel d’anglais pour le bagrout : qui répondra le mieux dans l’heure qui vient ? Gratuit et sans inscription" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami par WhatsApp</a></div>
+  <p class="disclaimer">Fait partie <a class="gold" href="/kelim/">du projet d’outils de Gilad Rachamim (en hébreu)</a> · Gratuit · Sans inscription · Un pseudo seulement, ni nom complet ni téléphone · Les points restent sur votre téléphone</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Le vocabulaire anglais du bagrout, en jouant contre un ami</h2>
+  <p>Ce duel s’adresse à ceux qui préparent le bagrout d’anglais à 3, 4 ou 5 unités et veulent renforcer leur vocabulaire et leur compréhension écrite sans rester devant un manuel. Il convient aux amis qui étudient ensemble et aux professeurs d’anglais qui veulent une courte compétition en classe.</p>
+  <h3>Comment jouer</h3>
+  <p>Choisissez un niveau et une durée : 10 minutes, 20 minutes ou une heure, puis lancez la course. Envoyez le lien à un ami ou au groupe de la classe : tous reçoivent les mêmes questions jusqu’à la même heure de fin. Les types de questions alternent : le sens d’un mot, comment on le dit en anglais, une phrase à compléter et un court texte suivi d’une question. Chaque question propose quatre réponses, avec un seul essai. Une bonne réponse vaut 3 points, et une réponse rapide ajoute un point. Après chaque question, la bonne réponse s’affiche, parfois avec une courte explication : chaque erreur est l’occasion d’apprendre un nouveau mot.</p>
+  <h3>Trois niveaux, selon le nombre d’unités</h3>
+  <p>Au niveau 3 unités, on trouve des mots courants, comme choisir, prudent, dangereux et tôt, dans des phrases courtes de la vie quotidienne. À 4 unités, les mots sont plus abstraits et les phrases plus longues. À 5 unités apparaissent les mots des textes informatifs, comme dans les articles et les textes de l’examen. Chaque mot a une phrase d’exemple, car un mot placé dans une phrase se retient bien mieux qu’un mot dans une liste. Commencez à votre niveau et, si tout est facile, montez d’un cran.</p>
+  <h3>Comment retenir les mots dans la durée</h3>
+  <ul>
+    <li><b>Un peu chaque jour :</b> une course de 10 minutes chaque soir vaut mieux que deux heures avant l’examen.</li>
+    <li><b>Revoir vos erreurs :</b> notez les mots sur lesquels vous vous êtes trompé et entraînez-vous avec les<a class="gold" href="/limudim/kartisiot/fr/">cartes de révision intelligentes</a>. Ce que vous ne saviez pas revient demain.</li>
+    <li><b>Les familles de mots :</b> quand vous apprenez un verbe, apprenez aussi le nom et l’adjectif correspondants. Un mot en devient trois.</li>
+    <li><b>Attention aux mots de liaison :</b> des mots comme « mais », « donc », « bien que » et « de plus » montrent où va le texte, et ils comptent beaucoup en compréhension écrite.</li>
+    <li><b>Ne traduisez pas chaque mot :</b> dans un texte, essayez de comprendre un mot inconnu grâce à la phrase qui l’entoure, et ne vérifiez qu’ensuite.</li>
+  </ul>
+  <h3>Les erreurs fréquentes à l’entraînement</h3>
+  <p>Répondre trop vite pour le seul point bonus et perdre les 3 points de la bonne réponse. Sauter l’explication qui suit une erreur. Et ne réviser que les mots déjà connus, parce que c’est agréable. La course aide justement quand elle est un peu difficile.</p>
+  <h3>Pour les parents et les enseignants</h3>
+  <p>Une enseignante peut ouvrir une course de 10 minutes en début de cours, comme échauffement, et voir au classement qui a participé. Les élèves entrent avec un pseudo seulement, sans nom complet ni téléphone. Toutes les phrases et tous les textes ont été écrits spécialement pour le site, et ne sont copiés ni d’examens ni de livres. Un parent peut affronter son enfant : même celui qui n’a pas parlé anglais depuis des années découvre avec plaisir tout ce qu’il a retenu.</p>
+  <h3>Pourquoi cela aide pour le bagrout</h3>
+  <p>À l’examen d’anglais, beaucoup de points dépendent du vocabulaire et de la lecture rapide. La course entraîne exactement cela : reconnaître un mot, comprendre une phrase et répondre à temps. Un mot vu une seule fois s’oublie vite. Un mot rencontré plusieurs fois, dans des contextes différents et avec un peu de pression, reste. Les points s’accumulent dans « Mes points », avec ceux du<a class="gold" href="/limudim/krav/">duel de maths (en hébreu)</a> et du quiz. Tout est gratuit, sans inscription et sans publicité.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quels sont les types de questions ?</summary><p>Le sens d’un mot, comment on le dit en anglais, une phrase à compléter et un court texte. Chaque question propose quatre réponses, dont une juste.</p></details>
+  <details><summary>À quel niveau cela convient-il ?</summary><p>Au bagrout à 3, 4 et 5 unités. Choisissez le niveau avant de lancer la course.</p></details>
+  <details><summary>Combien de points rapporte une bonne réponse ?</summary><p>Bonne réponse : 3 points. Bonne réponse en moins de 15 secondes (40 secondes pour un texte) : un point de plus. Un seul essai par question.</p></details>
+  <details><summary>Combien de temps dure une course ?</summary><p>Choisissez 10 minutes, 20 minutes ou une heure. Ceux qui rejoignent par le lien reçoivent les mêmes questions jusqu’à la même heure de fin.</p></details>
+  <details><summary>Comment apprendre vite le vocabulaire anglais ?</summary><p>Un peu chaque jour, des mots dans des phrases plutôt qu’en liste, et la révision de vos erreurs. Une courte course chaque soir et quelques minutes sur les cartes font le travail.</p></details>
+  <details><summary>Est-ce payant ?</summary><p>Non. C’est gratuit, sans inscription et sans publicité, avec seulement un pseudo au classement.</p></details>
+  <details><summary>Est-ce que cela marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

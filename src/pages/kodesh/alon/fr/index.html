@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "alon_fr",
+ "title": "Créer un feuillet de Chabbat à imprimer : cours en A4 et livret | Les outils de Gilad Rachamim",
+ "description": "Créer un feuillet de Chabbat : collez un cours, marquez titres et citation, imprimez un A4 mis en page sur deux colonnes, avec signature et logo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/alon.css\"><style>.al-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea.al-body{min-height:13rem;line-height:1.6}.al-marks{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.2rem 0 .5rem}.al-marks .btn{padding:.35rem .8rem}.al-marks small{opacity:.8;font-size:.82rem}.al-item{border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;margin:0 0 .7rem}.al-item legend{font-weight:700;padding:0 .3rem}.al-item-acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem}.al-item-acts .btn{padding:.25rem .7rem;font-size:.85rem}#al-info{text-align:center;opacity:.85;margin:.8rem 0 0}.al-help{font-size:.9rem;line-height:1.7;border:1px dashed var(--line);border-radius:12px;padding:.6rem .8rem;margin:.2rem 0 .8rem}.al-help code{background:rgba(255,255,255,.08);padding:0 .3rem;border-radius:4px;font-weight:700}.al-logo-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.al-logo-row img{max-height:44px;max-width:90px;background:#fff;border-radius:6px;padding:2px}@media(max-width:520px){.al-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment transformer un cours en feuillet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez le texte, marquez les titres et la citation, puis cliquez sur « Imprimer ou enregistrer en PDF ».\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on créer un livret de plusieurs cours ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Livret de plusieurs cours », ajoutez des cours et vous obtenez un sommaire.\"}}, {\"@type\": \"Question\", \"name\": \"L’outil modifie-t-il les mots ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il met seulement en page selon vos marques.\"}}, {\"@type\": \"Question\", \"name\": \"Comment enregistrer un PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF », format A4.\"}}, {\"@type\": \"Question\", \"name\": \"Comment marquer les titres du feuillet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une ligne commençant par # devient un sous-titre, une ligne avec > une citation encadrée, et les mots entre deux astérisques sont en gras. Les mots eux-mêmes ne changent pas.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/alon-fr.js\" defer></script><script src=\"/assets/alon-page-fr.js\" defer></script>",
+ "og_title": "Créer un feuillet de Chabbat – une page A4 mise en page et un livret de cours",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Créer un feuillet de Chabbat",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Créer un feuillet de Chabbat à imprimer et un livret de cours</h1>
+  <p class="sub">Collez un cours ou une transcription, marquez les titres et la phrase à citer, et obtenez un feuillet A4 mis en page à imprimer. Ou un livret de plusieurs cours avec sommaire. Vos mots restent exactement tels que vous les avez écrits.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="al-form" novalidate>
+    <div class="al-row">
+      <div class="field"><label for="al-mode">Que préparer</label><select id="al-mode" name="mode"><option value="alon">Feuillet d’un seul cours</option><option value="sefer">Livret de plusieurs cours</option></select></div>
+      <div class="field"><label for="al-theme">Style</label><select id="al-theme" name="theme"><option value="kachol">Bleu et or</option><option value="zahav">Brun et or</option><option value="bordo">Bordeaux</option><option value="zayit">Vert olive</option><option value="lavan">Noir et blanc (économise l’encre)</option></select></div>
+    </div>
+    <div class="field" data-for="sefer" hidden><label for="al-btitle">Nom du livret</label><input id="al-btitle" name="btitle" type="text" maxlength="60" placeholder="Cours sur la paracha de la semaine"></div>
+    <div class="al-row">
+      <div class="field"><label for="al-name">Nom du feuillet ou de la communauté <span class="opt">(facultatif)</span></label><input id="al-name" name="name" type="text" maxlength="60" placeholder="Feuillet hebdomadaire · Communauté Ohel Its’hak"></div>
+      <div class="field"><label for="al-par">Paracha, fête ou date <span class="opt">(facultatif)</span></label><input id="al-par" name="par" type="text" maxlength="50" placeholder="Paracha Lekh Lekha"></div>
+    </div>
+
+    <div class="al-help">
+      <b>Comment marquer (sans changer un seul mot) :</b><br>
+      Une ligne commençant par<code>#</code> est un sous-titre.<br>
+      Une ligne commençant par<code>&gt;</code> est une citation mise en valeur dans un encadré.<br>
+      <code>**Des mots**</code> entre deux astérisques sont en gras. Chaque ligne est un paragraphe.<br>
+      <a class="gold" href="#" id="al-demo">Insérer un texte d’exemple</a> · Vous avez un enregistrement ? <a class="gold" href="/kelim/tamlul/fr/">Transcrivez-le</a>, puis utilisez le bouton « vers le feuillet ».
+    </div>
+    <div class="al-marks" aria-label="Marquer la ligne où se trouve le curseur">
+      <button class="btn btn-line btn-sm" type="button" data-mark="#"># Titre</button>
+      <button class="btn btn-line btn-sm" type="button" data-mark=">">&gt; Citation</button>
+      <button class="btn btn-line btn-sm" type="button" data-mark="**">Gras</button>
+      <small>Placez-vous sur une ligne (ou sélectionnez des mots) et cliquez.</small>
+    </div>
+    <div id="al-items"></div>
+    <button class="btn btn-line btn-sm" type="button" id="al-add" data-for="sefer" hidden>+ Ajouter un cours au livret</button>
+
+    <div class="al-row" style="margin-top:.6rem">
+      <div class="field"><label for="al-rav">Nom du rav ou signature</label><input id="al-rav" name="rav" type="text" maxlength="60" placeholder="Rav Moché Cohen"></div>
+      <div class="field" data-for="alon"><label for="al-issue">Numéro <span class="opt">(facultatif)</span></label><input id="al-issue" name="issue" type="text" maxlength="12" placeholder="12"></div>
+    </div>
+    <div class="field"><label for="al-ded">Dédicace <span class="opt">(facultatif)</span></label><input id="al-ded" name="ded" type="text" maxlength="120" placeholder="Ce feuillet est dédié à la mémoire de… / pour la guérison de…"></div>
+    <div class="field"><label for="al-foot">Ligne en bas de chaque page <span class="opt">(facultatif)</span></label><input id="al-foot" name="foot" type="text" maxlength="80" placeholder="Pour rejoindre le groupe de cours : 050-0000000"></div>
+    <div class="al-row">
+      <div class="field"><label for="al-cols">Colonnes</label><select id="al-cols" name="cols"><option value="2">Deux colonnes</option><option value="1">Une colonne</option></select></div>
+      <div class="field"><label for="al-big">Taille du texte</label><select id="al-big" name="big"><option value="">Normale</option><option value="1">Grande (lecture facile)</option></select></div>
+    </div>
+    <div class="field"><label for="al-logo">Logo <span class="opt">(facultatif)</span></label>
+      <div class="al-logo-row"><input id="al-logo" type="file" accept="image/*"><img id="al-logo-img" alt="Logo choisi" hidden><button class="btn btn-line btn-sm" type="button" id="al-logo-x" hidden>Retirer</button></div>
+    </div>
+  </form>
+
+  <p id="al-info" aria-live="polite"></p>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="al-printbtn">Imprimer ou enregistrer en PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="al-shavua">Une semaine de contenu à partir de ce cours</button>
+  </div>
+  <div class="al-view" id="al-view" aria-label="Aperçu du feuillet"></div>
+  <p class="disclaimer">Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF » pour obtenir un fichier à envoyer. Choisissez le format A4 sans marges supplémentaires. Le texte reste sur votre téléphone ou votre ordinateur et n’est envoyé nulle part.</p>
+  <p class="disclaimer">Vous voulez aussi, à partir du même cours, des images de statut, une vidéo et des messages pour toute la semaine ? <a class="gold" href="/kodesh/shavua/">Un cours, une semaine de contenu (en hébreu)</a>. Pour un court dvar Torah en image : <a class="gold" href="/kodesh/dvar-torah/en/">dvar Torah mis en page (en anglais)</a>.</p>
+  <p class="disclaimer">Fait partie des <a class="gold" href="/kodesh/fr/">outils Kodech</a>. Vous souhaitez un autre style ? <a class="gold" href="/kelim/bakasha/fr/">Dites-le-moi (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Du cours au feuillet imprimé sur deux colonnes</h2>
+  <p>Collez un cours ou une transcription et marquez sans changer un mot : une ligne avec # est un sous-titre, une ligne avec &gt; est une citation encadrée, et les mots entre deux astérisques sont en gras. Vous obtenez un feuillet A4 mis en page à imprimer.</p>
+  <h3>Feuillet ou livret</h3>
+  <p>Un feuillet pour un cours, ou un livret de plusieurs cours avec sommaire. Ajoutez le nom du feuillet, la paracha, la signature, le numéro, une dédicace et un logo. Deux colonnes ou une, et trois styles, dont un noir et blanc qui économise l’encre.</p>
+  <p>Enregistrez en PDF depuis la fenêtre d’impression et envoyez. Vous avez un enregistrement ? <a class="gold" href="/kelim/tamlul/fr/">Transcription de cours</a>. Et à partir du même cours, des images, une vidéo et des messages : <a class="gold" href="/kodesh/shavua/">Un cours, une semaine de contenu (en hébreu)</a>.</p>
+  <h3>Un livret pour une fête ou une azkara</h3>
+  <p>Choisissez « Livret de plusieurs cours », donnez-lui un nom et ajoutez des cours avec le bouton « Ajouter un cours au livret ». Le sommaire se construit tout seul. Idéal pour un livret de fête, un récapitulatif de la période à la yéchiva ou une azkara.</p>
+  <h3>Pour une lecture confortable</h3>
+  <p>Une grande taille de texte aide les personnes âgées à la synagogue. La ligne en bas de chaque page peut porter une dédicace ou le nom de la communauté. Le noir et blanc économise l’encre quand on imprime des dizaines d’exemplaires pour Chabbat.</p>
+  <h3>Pour imprimer et envoyer</h3>
+  <p>Imprimez depuis la page, ou enregistrez en PDF et envoyez à un imprimeur ou au groupe. Quatre styles de couleurs : bleu et or, brun et or, bordeaux et vert olive, et noir et blanc pour économiser. Le texte reste sur votre téléphone ou votre ordinateur. Vous pouvez ajouter le logo de la communauté, le numéro et une dédicace, qui apparaissent au bon endroit dans le feuillet.</p>
+  <h3>Combien cela coûte-t-il ?</h3>
+  <p>Rien. L’outil est un acte de ’hessed, sans publicité et sans collecte de données. Utilisez-le autant que vous voulez et envoyez-le au gabaï, au rav ou à vos amis.</p>
+  <h3>Police et taille</h3>
+  <p>Un texte dans une police claire, 11 à 12 points pour un feuillet.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment transformer un cours en feuillet ?</summary><p>Collez le texte, marquez les titres et la citation, puis cliquez sur « Imprimer ou enregistrer en PDF ».</p></details>
+  <details><summary>Peut-on créer un livret de plusieurs cours ?</summary><p>Oui. Choisissez « Livret de plusieurs cours », ajoutez des cours et vous obtenez un sommaire.</p></details>
+  <details><summary>L’outil modifie-t-il les mots ?</summary><p>Non. Il met seulement en page selon vos marques.</p></details>
+  <details><summary>Comment enregistrer un PDF ?</summary><p>Dans la fenêtre d’impression, choisissez « Enregistrer au format PDF », format A4.</p></details>
+  <details><summary>Comment marquer les titres du feuillet ?</summary><p>Une ligne commençant par # devient un sous-titre, une ligne avec &gt; une citation encadrée, et les mots entre deux astérisques sont en gras. Les mots eux-mêmes ne changent pas.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

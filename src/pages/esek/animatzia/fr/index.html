@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "esek",
+ "nav": "animatzia",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "esek_animatzia_fr",
+ "title": "Créer une animation pour son entreprise, gratuit | Les outils de Gilad Rachamim",
+ "description": "Créer une animation pour son entreprise : choisissez un message et un style, puis téléchargez une courte vidéo. Sans inscription ni filigrane.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mizam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment créer une animation gratuitement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez une catégorie et un message, un style et des couleurs, puis cliquez sur créer. La vidéo se télécharge sur votre téléphone ou ordinateur, sans inscription ni paiement.\"}}, {\"@type\": \"Question\", \"name\": \"La vidéo a-t-elle un filigrane ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Pas de filigrane, pas de logo de notre part et aucune limite au nombre de vidéos.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps faut-il pour préparer une vidéo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La vidéo dure dix secondes et son enregistrement prend à peu près autant. Avec la rédaction du message, comptez une ou deux minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Quel fichier obtient-on ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sur la plupart des appareils, un MP4 compatible avec WhatsApp, Instagram et YouTube. Certains navigateurs donnent du WEBM.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il installer un logiciel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout fonctionne dans le navigateur du téléphone ou de l’ordinateur.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je écrire mon propre message ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Les messages prêts ne sont qu’un point de départ. Vous pouvez changer le titre, le message, le bouton de fin, le nom et le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on utiliser la vidéo pour une publicité payante ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La vidéo est à vous, et la musique, générée dans la page, n’appartient à personne d’autre.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-fr.js\" defer></script><script src=\"/assets/mizam-core-fr.js\" defer></script><script src=\"/assets/mizam-anim-fr.js\" defer></script>",
+ "og_title": "Une vidéo animée gratuite en une minute",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Animation vidéo",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Créer une animation pour son entreprise, gratuitement</h1>
+  <p class="sub">Choisissez ce que vous voulez dire et téléchargez une vidéo animée de 10 secondes. Sur votre téléphone, sans inscription.</p>
+</header>
+<div class="tool">
+<form class="k-form lead-form" onsubmit="return false">
+<span class="mz-label" id="an-cats-l">1. Le sujet de la vidéo</span><div class="mz-picks" id="an-cats" role="group" aria-labelledby="an-cats-l"></div>
+<span class="mz-label" id="an-msgs-l">2. Choisissez un message prêt (modifiable)</span><div class="mz-picks" id="an-msgs" role="group" aria-labelledby="an-msgs-l"></div>
+<div class="field"><label for="an-head">Titre d’ouverture</label><input id="an-head" type="text" maxlength="30" placeholder="" value=""></div>
+<div class="field"><label for="an-msg">Le message</label><textarea id="an-msg" rows="3" maxlength="120"></textarea></div>
+<div class="es-row"><div class="field"><label for="an-cta">Bouton de fin</label><input id="an-cta" type="text" maxlength="28" placeholder="" value=""></div></div>
+<div class="es-row"><div class="field"><label for="an-name">Nom du projet ou de l’entreprise</label><input id="an-name" type="text" maxlength="40" placeholder="Projet Maison ouverte" value=""></div><div class="field"><label for="an-contact">Téléphone ou site</label><input id="an-contact" type="text" maxlength="50" placeholder="050-0000000" value=""></div></div>
+<div class="field"><label for="an-size">Format</label><select id="an-size"><option value="story">Vertical 9:16 (statut, Reels, TikTok, Shorts)</option><option value="feed">4:5 (fil Instagram et Facebook)</option><option value="square">Carré 1:1</option><option value="wide">Horizontal 16:9 (YouTube, écran d’événement)</option></select></div>
+</form>
+<canvas id="an-canvas" class="mz-canvas" width="720" height="1280" role="img" aria-label="Aperçu de l’animation"></canvas>
+<p><button type="button" class="btn btn-line btn-sm" id="an-again">▶ Revoir depuis le début</button> <label class="check"><input type="checkbox" id="an-music" checked> <span>Avec musique</span></label></p>
+<span class="mz-label" id="an-styles-l">3. Style d’animation</span><div class="mz-picks" id="an-styles" role="group" aria-labelledby="an-styles-l"></div>
+<span class="mz-label" id="an-pals-l">Couleurs</span><div class="mz-picks" id="an-pals" role="group" aria-labelledby="an-pals-l"></div>
+<span class="mz-label" id="an-icons-l">Symbole</span><div class="mz-picks" id="an-icons" role="group" aria-labelledby="an-icons-l"></div><div class="field"><label for="an-logo">Un logo ? Ajoutez-le (il reste chez vous)</label><input id="an-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="an-logo-x" hidden>Retirer le logo</button></div><div class="field"><label for="an-logo">Un logo ? Ajoutez-le (il reste chez vous)</label><input id="an-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="an-logo-x" hidden>Retirer le logo</button></div>
+<button type="button" class="btn btn-gold mz-big" id="an-make">🎬 Créer la vidéo à télécharger</button>
+<p class="mz-status" id="an-status" role="status"></p>
+<div id="an-done" hidden><video id="an-video" class="mz-video" controls playsinline></video>
+<div class="share-row"><button type="button" class="btn btn-gold btn-sm" id="an-share"><svg class="ic"><use href="#wa"/></svg> Partager</button> <button type="button" class="btn btn-line btn-sm" id="an-dl">Télécharger la vidéo</button></div></div>
+<p><button type="button" class="btn btn-line btn-sm" id="an-png">Télécharger aussi en image</button></p>
+<p class="mz-label">Mêmes nom et couleurs, continuez en un clic :</p><div class="mz-next"><a class="btn btn-line" href="/esek/status/fr/">📱 Statut à publier</a><a class="btn btn-line" href="/esek/logo/fr/">✒️ Logo</a><a class="btn btn-line" href="/esek/tmunat-profil/fr/">🙂 Photo de profil</a><a class="btn btn-line" href="/esek/prospekt/fr/">📄 Prospectus</a></div>
+<p class="disclaimer">La vidéo est créée sur votre téléphone. Aucun texte ni fichier n’est envoyé à un serveur.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Créer une animation pour un projet ou une entreprise</h2>
+<h3>Comment créer une animation gratuitement en trois étapes</h3>
+<p>Créer une vidéo animée ne demande ni logiciel, ni formation, ni graphiste. Choisissez le sujet, prenez un des messages prêts ou écrivez le vôtre, puis choisissez le style et les couleurs. L’aperçu bouge aussitôt, vous voyez donc exactement le résultat. Un clic sur « Créer la vidéo » et, une dizaine de secondes plus tard, vous avez un fichier vidéo à télécharger ou partager.</p>
+<h3>Quels styles d’animation sont proposés</h3>
+<ul><li><b>Rayons de lumière</b> – fond tournant et titre qui bondit. Idéal pour lancer un nouveau projet ou commerce.</li><li><b>Confettis</b> – la fête sur tout l’écran. Pour un événement, une invitation ou l’anniversaire de l’entreprise.</li><li><b>Cœurs</b> – doux et chaleureux, pour le hessed, les dons et le bénévolat.</li><li><b>Lettres montantes</b> – des lettres qui montent du bas. Pour un cours, une étude partagée ou un appel au public.</li><li><b>Explosion promo</b> – anneaux et éclairs, pour arrêter le défilement.</li><li><b>Ciel étoilé</b> – calme et festif, pour un vœu ou une fête.</li></ul>
+<h3>Une courte vidéo de présentation : quoi écrire</h3>
+<p>Une vidéo pour les réseaux doit être courte. Ici, elle est construite en trois parties, comme dans la publicité : trois secondes d’ouverture avec un grand mot qui accroche l’œil, quatre secondes pour le message en lignes courtes, et trois secondes avec le nom, un appel à l’action et les coordonnées.</p>
+<p>Dans l’ouverture, écrivez seulement deux ou trois mots. Dans le message, un seul avantage clair : ce que le spectateur y gagne. À la fin, une seule action : appeler, rejoindre, commander ou visiter le site. Un seul message par vidéo fonctionne mieux que trois.</p>
+<h3>Exemples de messages qui marchent</h3>
+<ul><li>Projet de hessed : « Un coup de main ? », puis « Bénévoles recherchés, une heure par semaine », et enfin « Écrivez-nous ».</li><li>Commerce : « Promo ! », puis « 1+1 sur tout jusqu’à jeudi seulement », et enfin le numéro de commande.</li><li>Cours de Torah : « Venez étudier », puis le jour, l’heure et le lieu.</li><li>Événement : « Réservez la date », puis ce qu’on fête et quand.</li></ul>
+<h3>Vidéo pour un groupe WhatsApp et pour les commerçants</h3>
+<p>Vous gérez un groupe ? La catégorie « Groupe WhatsApp » propose bienvenue, rappel de réunion et règles du groupe. Une courte vidéo passe mieux qu’un long message. Les commerçants trouveront des messages pour un service, les horaires et les promos, et peuvent ajouter leur logo, qui apparaîtra dans la vidéo.</p>
+<h3>Où publier la vidéo</h3>
+<p>Pour un statut WhatsApp, les Reels, TikTok et les Shorts, choisissez le format vertical. Pour le fil Instagram et Facebook, le 4:5. Pour un écran d’événement, une présentation ou YouTube, l’horizontal. Vous pouvez faire la même vidéo dans tous les formats : changez seulement le choix et recréez-la, sans rien retaper.</p>
+<h3>Confidentialité, qualité et conseils</h3>
+<p>La vidéo est dessinée et enregistrée dans votre navigateur : rien n’est envoyé à un serveur. Laissez l’écran allumé pendant la préparation. Sur la plupart des téléphones et ordinateurs, vous obtenez un fichier MP4, et du WEBM sur certains navigateurs. Pour avoir du MP4, ouvrez la page dans Chrome ou Safari à jour.</p>
+<p>La musique est générée dans la page et n’est pas une chanson connue : aucun problème de droits d’auteur.</p>
+<h3>Complétez l’image de votre projet</h3>
+<p>Après la vidéo, harmonisez le reste : <a class="gold" href="/esek/logo/fr/">Créer un logo gratuitement</a>, <a class="gold" href="/esek/tmunat-profil/fr/">Photo de profil pour WhatsApp</a> et<a class="gold" href="/esek/prospekt/fr/">Prospectus pour entreprise</a> gardent le nom et les couleurs choisis. Il y a aussi <a class="gold" href="/kelim/tochen/matzeget/fr/">un diaporama photos pour un événement</a>, <a class="gold" href="/kelim/tochen/chaye/fr/">animer une image</a> et<a class="gold" href="/esek/mivtza/fr/">une annonce promo</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Questions et réponses</h2>
+<details><summary>Comment créer une animation gratuitement ?</summary><p>Choisissez une catégorie et un message, un style et des couleurs, puis cliquez sur créer. La vidéo se télécharge sur votre téléphone ou ordinateur, sans inscription ni paiement.</p></details>
+<details><summary>La vidéo a-t-elle un filigrane ?</summary><p>Non. Pas de filigrane, pas de logo de notre part et aucune limite au nombre de vidéos.</p></details>
+<details><summary>Combien de temps faut-il pour préparer une vidéo ?</summary><p>La vidéo dure dix secondes et son enregistrement prend à peu près autant. Avec la rédaction du message, comptez une ou deux minutes.</p></details>
+<details><summary>Quel fichier obtient-on ?</summary><p>Sur la plupart des appareils, un MP4 compatible avec WhatsApp, Instagram et YouTube. Certains navigateurs donnent du WEBM.</p></details>
+<details><summary>Faut-il installer un logiciel ?</summary><p>Non. Tout fonctionne dans le navigateur du téléphone ou de l’ordinateur.</p></details>
+<details><summary>Puis-je écrire mon propre message ?</summary><p>Oui. Les messages prêts ne sont qu’un point de départ. Vous pouvez changer le titre, le message, le bouton de fin, le nom et le téléphone.</p></details>
+<details><summary>Peut-on utiliser la vidéo pour une publicité payante ?</summary><p>Oui. La vidéo est à vous, et la musique, générée dans la page, n’appartient à personne d’autre.</p></details>
+</section>
+<!--/seo-txt-->

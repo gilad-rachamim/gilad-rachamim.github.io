@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "post_fr",
+ "title": "Créer une affiche de divré Torah et de messages | Les outils de Gilad Rachamim",
+ "description": "Créer une affiche de divré Torah : citation, annonce ou pensée en image signée pour statut, Facebook ou Instagram. Six styles, trois formats.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#pt-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.pt-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#pt-body{min-height:8rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment transformer un texte en image ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez le texte, choisissez le style et le format, puis enregistrez ou partagez l’image.\"}}, {\"@type\": \"Question\", \"name\": \"Quel format pour un statut WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Vertical (statut, story) » : l’image sort au bon format.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un filigrane ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce réservé aux paroles de Torah ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout texte convient : bénédiction, annonce à la communauté, phrase inspirante ou avis. Choisissez le style et le format, puis enregistrez l’image.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur, sur téléphone comme sur ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-fr.js\" defer></script><script src=\"/assets/post-fr.js\" defer></script>",
+ "og_title": "Créer une affiche de divré Torah ou de tout texte en image",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Affiche à partager",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Créer une affiche de divré Torah : un texte en image pour statut et réseaux</h1>
+  <p class="sub">Une phrase, une citation, une annonce à la communauté ou une pensée pour Chabbat. Écrivez, choisissez un style et obtenez une image pour votre statut, Facebook ou Instagram.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="pt-form" novalidate>
+    <div class="field"><label for="pt-head">Titre <span class="opt">(facultatif)</span></label><input id="pt-head" name="head" type="text" maxlength="50" placeholder="Pensée pour Chabbat"></div>
+    <div class="field"><label for="pt-body">Le texte</label><textarea id="pt-body" name="body" required maxlength="1500" placeholder="Rien ne résiste à la volonté."></textarea></div>
+    <div class="field"><label for="pt-sig">Signature <span class="opt">(facultatif)</span></label><input id="pt-sig" name="sig" type="text" maxlength="50" placeholder="Rav Moché Cohen · communauté Ohel Yitshak"></div>
+    <div class="pt-row">
+      <div class="field"><label for="pt-style">Présentation</label><select id="pt-style" name="style"><option value="quote">Grande citation</option><option value="text">Texte normal</option></select></div>
+      <div class="field"><label for="pt-align">Alignement</label><select id="pt-align" name="align"><option value="center">Centré</option><option value="right">À droite</option></select></div>
+    </div>
+    <div class="pt-row">
+      <div class="field"><label for="pt-theme">Style</label><select id="pt-theme" name="theme"><option value="night">Bleu et or</option><option value="parch">Parchemin</option><option value="black">Noir et or</option><option value="white">Blanc épuré</option><option value="sky">Bleu ciel</option><option value="olive">Vert olive</option></select></div>
+      <div class="field"><label for="pt-size">Format</label><select id="pt-size" name="size"><option value="square">Carré (Instagram, groupe)</option><option value="story">Vertical (statut, story)</option><option value="wide">Horizontal (Facebook)</option></select></div>
+    </div>
+    <div class="field"><label for="pt-foot">Petite ligne en bas <span class="opt">(facultatif)</span></label><input id="pt-foot" name="foot" type="text" maxlength="60" placeholder="Pour rejoindre le groupe : 050-0000000"></div>
+  </form>
+  <canvas id="pt-canvas" width="1080" height="1080" role="img" aria-label="Aperçu de l’affiche"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="pt-share"><svg class="ic"><use href="#wa"/></svg> Partager l’image</button>
+    <button class="btn btn-line btn-sm" type="button" id="pt-dl">Enregistrer l’image</button>
+    <button class="btn btn-line btn-sm" type="button" id="pt-text">Copier en texte</button>
+  </div>
+  <p class="ios-tip" id="pt-tip" hidden>L’image est enregistrée sur votre téléphone. Ouvrez maintenant l’application et joignez-la depuis la galerie.</p>
+  <p class="disclaimer">L’image est créée sur votre téléphone et nous ne la conservons pas. Pour les questions-réponses, il existe un outil dédié : <a class="gold" href="/kodesh/shut/">questions-réponses à publier (en hébreu)</a>.</p>
+  <p class="disclaimer">Fait partie des <a class="gold" href="/kodesh/fr/">outils Kodech</a>. Vous souhaitez un autre style ? <a class="gold" href="/kelim/bakasha/fr/">Dites-le-moi (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Transformer un texte en image pour le statut et Instagram</h2>
+  <p>Une phrase que vous aimez, une citation, une annonce à la communauté ou une pensée pour Chabbat. Écrivez, choisissez un style et obtenez une image signée pour votre statut WhatsApp, Facebook ou Instagram.</p>
+  <h3>Six styles et trois formats</h3>
+  <p>Bleu et or, parchemin, noir et or, blanc épuré, bleu ciel et vert olive. Grande citation ou texte normal, centré ou à droite. Carré pour Instagram, vertical pour le statut et la story, horizontal pour Facebook.</p>
+  <p>L’image est créée sur le téléphone, non conservée chez nous, sans filigrane. Pour les questions-réponses : <a class="gold" href="/kodesh/shut/">questions-réponses à publier (en hébreu)</a>, et pour un dvar Torah : <a class="gold" href="/kodesh/dvar-torah/en/">dvar Torah mis en page (en anglais)</a>.</p>
+  <h3>Quel format choisir</h3>
+  <p>Le carré convient à Instagram et aux groupes WhatsApp. Le vertical convient au statut et à la story, qui occupent tout l’écran du téléphone. L’horizontal convient à une publication Facebook. Vous pouvez créer le même texte en plusieurs formats et enregistrer chacun.</p>
+  <h3>Un texte qui se lit</h3>
+  <p>Une phrase forte vaut mieux qu’un long paragraphe. La grande citation convient à une phrase courte, le texte normal à quelques lignes. Une signature en bas rappelle la source, et « Copier en texte » donne aussi une version simple à coller.</p>
+  <h3>Style et signature</h3>
+  <p>Bleu et or, parchemin, noir et or, blanc épuré, bleu ciel et vert olive. Le texte s’aligne au centre ou à droite. Vous pouvez ajouter une petite ligne en bas, comme le nom de la communauté ou un lien. L’image est créée sur le téléphone et n’est pas conservée chez nous.</p>
+  <h3>Gratuit, pour le mérite de tous</h3>
+  <p>Ici, pas de paiement, pas d’abonnement, pas de publicité, et aucune inscription. La page a été conçue pour que chacun puisse l’utiliser facilement, sur téléphone ou sur ordinateur. Si elle vous a aidé, partagez-la avec votre communauté ou votre famille.</p>
+  <h3>Court, donc mieux lu</h3>
+  <p>Une publication courte est plus lue qu’un long paragraphe.</p>
+  <h3>Signer</h3>
+  <p>Le nom du rav ou de la synagogue en bas de l’affiche, pour qu’on sache d’où elle vient.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment transformer un texte en image ?</summary><p>Écrivez le texte, choisissez le style et le format, puis enregistrez ou partagez l’image.</p></details>
+  <details><summary>Quel format pour un statut WhatsApp ?</summary><p>Choisissez « Vertical (statut, story) » : l’image sort au bon format.</p></details>
+  <details><summary>Y a-t-il un filigrane ?</summary><p>Non.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription.</p></details>
+  <details><summary>Est-ce réservé aux paroles de Torah ?</summary><p>Non. Tout texte convient : bénédiction, annonce à la communauté, phrase inspirante ou avis. Choisissez le style et le format, puis enregistrez l’image.</p></details>
+  <details><summary>Est-ce que cela marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur, sur téléphone comme sur ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

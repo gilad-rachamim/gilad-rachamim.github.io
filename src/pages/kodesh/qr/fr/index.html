@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "qr_shelet_fr",
+ "title": "Code QR pour la synagogue : groupe WhatsApp, lien ou téléphone | Les outils de Gilad Rachamim",
+ "description": "Code QR pour la synagogue : affiche à accrocher menant au groupe WhatsApp, aux horaires des offices, aux dons, aux cours ou au gabaï.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#qr-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.qr-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment créer un QR pour un groupe WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Groupe WhatsApp », collez le lien d’invitation au groupe, ajoutez un titre et imprimez.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on faire un QR vers le téléphone du gabaï ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Appel téléphonique » ou « WhatsApp personnel ».\"}}, {\"@type\": \"Question\", \"name\": \"Le code fonctionnera-t-il toujours ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, tant que le lien lui-même fonctionne. Le code ne dépend pas de notre site.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Comment générer un code QR pour un groupe WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Copiez le lien d’invitation au groupe depuis WhatsApp, choisissez « Groupe WhatsApp », collez-le et imprimez l’affiche.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/kcard-fr.js\" defer></script><script src=\"/assets/qr-shelet-fr.js\" defer></script>",
+ "og_title": "Code QR pour la synagogue, à imprimer en une minute",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Code QR pour la synagogue",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Code QR pour la synagogue : groupe WhatsApp, lien ou téléphone</h1>
+  <p class="sub">Groupe WhatsApp, horaires des offices, dons, enregistrements de cours ou téléphone du gabaï. Saisissez un lien, ajoutez un titre et imprimez l’affiche.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="qr-form" novalidate>
+    <div class="qr-row">
+      <div class="field"><label for="qr-type">Où mène le code ?</label><select id="qr-type" name="type"><option value="group">Groupe WhatsApp</option><option value="link">Lien vers un site ou une page</option><option value="wa">WhatsApp personnel</option><option value="phone">Appel téléphonique</option></select></div>
+      <div class="field"><label for="qr-val" id="qr-val-l">Lien d’invitation au groupe</label><input id="qr-val" name="val" type="text" maxlength="300" dir="ltr" style="text-align:right" placeholder="https://chat.whatsapp.com/..."></div>
+    </div>
+    <div class="field"><label for="qr-title">Titre de l’affiche</label><input id="qr-title" name="title" type="text" maxlength="50" placeholder="Rejoignez le groupe de la synagogue"></div>
+    <div class="field"><label for="qr-sub">Ligne d’explication <span class="opt">(facultatif)</span></label><input id="qr-sub" name="sub" type="text" maxlength="70" placeholder="Horaires, cours et annonces, directement sur votre téléphone"></div>
+    <div class="qr-row">
+      <div class="field"><label for="qr-cta">Sous le code <span class="opt">(facultatif)</span></label><input id="qr-cta" name="cta" type="text" maxlength="40" placeholder="Scannez pour rejoindre le groupe"></div>
+      <div class="field"><label for="qr-org">Synagogue <span class="opt">(facultatif)</span></label><input id="qr-org" name="org" type="text" maxlength="40" placeholder="Synagogue Ohel Yitshak"></div>
+    </div>
+    <div class="qr-row">
+      <div class="field"><label for="qr-theme">Style</label><select id="qr-theme" name="theme"><option value="night">Bleu et or</option><option value="paper">Blanc épuré (économise l’encre)</option><option value="parch">Parchemin</option><option value="black">Noir et or</option><option value="sky">Bleu ciel</option></select></div>
+      <div class="field"><label for="qr-size">Format</label><select id="qr-size" name="size"><option value="a5">Feuille A5</option><option value="square">Carré (WhatsApp)</option></select></div>
+    </div>
+  </form>
+  <canvas id="qr-canvas" width="1240" height="1754" role="img" aria-label="Aperçu de l’affiche"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="qr-print">Imprimer l’affiche</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-share"><svg class="ic"><use href="#wa"/></svg> Partager en image</button>
+    <button class="btn btn-line btn-sm" type="button" id="qr-dl">Enregistrer l’image</button>
+  </div>
+  <p class="ios-tip" id="qr-tip" hidden>L’image est enregistrée sur votre téléphone.</p>
+  <p class="disclaimer">Avant d’accrocher l’affiche, scannez-la avec votre téléphone et vérifiez qu’elle mène au bon endroit. Le lien reste sur votre téléphone, nous ne le conservons pas.</p>
+  <p class="disclaimer">Fait partie des <a class="gold" href="/kodesh/fr/">Outils Kodech</a>. Une page complète pour la synagogue avec QR : <a class="gold" href="/kodesh/beit-knesset/">Page de la synagogue (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une affiche avec un code QR vers le groupe WhatsApp de la synagogue</h2>
+  <p>Au lieu de noter des numéros sur une feuille près de l’entrée, accrochez une affiche avec un code QR. Celui qui le scanne rejoint le groupe WhatsApp de la synagogue, consulte les horaires des offices, fait un don, écoute des cours ou appelle le gabaï.</p>
+  <h3>Où mène le code</h3>
+  <p>Groupe WhatsApp, lien vers un site ou une page, WhatsApp personnel ou appel téléphonique. Ajoutez un titre, une ligne d’explication et le nom de la synagogue.</p>
+  <h3>Style et impression</h3>
+  <p>Bleu et or, blanc épuré économe en encre, parchemin, noir et or ou bleu ciel. Feuille A5 à accrocher, ou carré à envoyer sur WhatsApp. Avant d’accrocher, scannez et vérifiez que le code mène au bon endroit.</p>
+  <p>Une page complète pour la synagogue avec horaires et QR : <a class="gold" href="/kodesh/beit-knesset/">Page de la synagogue (en hébreu)</a>.</p>
+  <h3>Comment obtenir le lien du groupe</h3>
+  <p>Dans WhatsApp, ouvrez les informations du groupe, choisissez l’invitation par lien et copiez-le.</p>
+  <h3>Où l’accrocher</h3>
+  <p>À l’entrée de la synagogue, près du panneau d’affichage, sur la table du cours ou dans la galerie des femmes. Une affiche A5 est assez petite pour ne pas gêner et assez grande pour être scannée à un mètre. Le format carré convient à l’envoi sur WhatsApp et au statut.</p>
+  <h3>Scanner avec un téléphone</h3>
+  <p>Sur la plupart des téléphones, on ouvre l’appareil photo, on vise le code et un lien apparaît. Aucune application spéciale n’est nécessaire. Écrivez sous le code ce qui va se passer, par exemple « Rejoindre le groupe de la synagogue ».</p>
+  <h3>Combien cela coûte-t-il ?</h3>
+  <p>Rien. L’outil est un acte de ’hessed, sans publicité et sans collecte de données. Utilisez-le autant que vous voulez et envoyez-le au gabaï, au rav ou à vos amis.</p>
+  <h3>Format d’impression</h3>
+  <p>Une affiche A5 se scanne facilement à un ou deux mètres.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment créer un QR pour un groupe WhatsApp ?</summary><p>Choisissez « Groupe WhatsApp », collez le lien d’invitation au groupe, ajoutez un titre et imprimez.</p></details>
+  <details><summary>Peut-on faire un QR vers le téléphone du gabaï ?</summary><p>Oui. Choisissez « Appel téléphonique » ou « WhatsApp personnel ».</p></details>
+  <details><summary>Le code fonctionnera-t-il toujours ?</summary><p>Oui, tant que le lien lui-même fonctionne. Le code ne dépend pas de notre site.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription.</p></details>
+  <details><summary>Comment générer un code QR pour un groupe WhatsApp ?</summary><p>Copiez le lien d’invitation au groupe depuis WhatsApp, choisissez « Groupe WhatsApp », collez-le et imprimez l’affiche.</p></details>
+</section>
+<!--/seo-txt-->

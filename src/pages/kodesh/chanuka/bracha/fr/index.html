@@ -1,0 +1,117 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "chanuka_bracha_fr",
+ "title": "Bénédictions de Hanouka et carte de vœux WhatsApp | Les outils de Gilad Rachamim",
+ "description": "Bénédictions de Hanouka et carte de vœux gratuite pour WhatsApp : choisissez le message, le dessin et les couleurs, puis partagez.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>.br-wrap{display:grid;gap:1rem}.br-prev{display:flex;justify-content:center}#br-canvas{width:100%;max-width:22rem;height:auto;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}.br-g{border:0;margin:0;padding:0;display:grid;gap:.45rem}.br-g legend{font-weight:700;color:var(--cream);margin-bottom:.35rem;padding:0}.br-ch{display:flex;flex-wrap:wrap;gap:.45rem}.br-ch label{position:relative}.br-ch input{position:absolute;opacity:0;inset:0}.br-ch span{display:inline-block;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;color:var(--body);cursor:pointer}.br-ch input:checked+span{border-color:var(--gold);color:var(--gold);background:rgba(212,176,98,.1);font-weight:700}.br-ch input:focus-visible+span{outline:2px solid var(--gold)}.br-f{display:grid;gap:.3rem;color:var(--body)}.br-f input{width:100%}.br-sug{display:flex;flex-wrap:wrap;gap:.35rem}.br-sug button{font-size:.88rem;padding:.3rem .7rem;border:1px dashed var(--line);border-radius:99px;background:none;color:var(--muted);cursor:pointer}.br-msg{color:var(--gold);min-height:1.4rem}@media(min-width:760px){.br-wrap{grid-template-columns:1fr 1fr;align-items:start}.br-prev{position:sticky;top:1rem}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quels vœux dit-on à Hanouka ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"« Joyeuse Hanouka » ou « Hanouka bénie », et certains disent « Joyeuse fête des Lumières ». Vous choisissez la formule sur la carte.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ajouter le nom de famille ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez votre signature, elle apparaît sur la carte.\"}}, {\"@type\": \"Question\", \"name\": \"Comment l’envoyer sur WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Touchez « Envoyer l’image » et, sur téléphone, choisissez WhatsApp dans le menu de partage.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription et sans filigrane.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’écrire aux employés pour Hanouka ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quelque chose de court et de respectueux : un merci pour l’année et le souhait d’une joyeuse fête des Lumières, avec santé et réussite. Avec le nom de l’entreprise, sans plaisanteries internes.\"}}, {\"@type\": \"Question\", \"name\": \"Quelles sont les bénédictions de l’allumage des bougies de Hanouka ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"« Lehadlik ner ‘Hanouka » et « chéassa nissim laavoténou », et le premier soir aussi « Chéhé’héyanou ». Le texte complet est sur la page d’allumage des bougies de Hanouka.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chanuka-bracha-fr.js\" defer></script>",
+ "og_title": "Carte de vœux de Hanouka – gratuite",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Hanoucca en famille",
+   "/kodesh/chanuka/fr/"
+  ],
+  [
+   "Carte de vœux",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <span class="bsd">B"H</span>
+  <h1>Bénédictions de Hanouka : votre carte de vœux</h1>
+  <p class="sub">Choisissez le message et le style, écrivez le nom de votre famille et envoyez l’image sur WhatsApp. Gratuit.</p>
+</header>
+
+<section class="k-sec" aria-label="La carte">
+  <div class="br-wrap">
+    <div class="br-prev"><canvas id="br-canvas" width="1080" height="1350" role="img" aria-label="Aperçu de la carte de vœux"></canvas></div>
+    <div style="display:grid;gap:1rem">
+      <fieldset class="br-g"><legend>Le message</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-greet" value="Joyeuse Hanouka !"><span>Joyeuse Hanouka !</span></label>
+          <label><input type="radio" name="br-greet" value="Hanouka bénie !"><span>Hanouka bénie !</span></label>
+          <label><input type="radio" name="br-greet" value="Joyeuse fête des Lumières !"><span>Joyeuse fête des Lumières !</span></label>
+        </div>
+      </fieldset>
+      <label class="br-f">La ligne sous le message<input type="text" id="br-line" maxlength="90"></label>
+      <div class="br-sug" aria-label="Suggestions de texte">
+        <button type="button" data-line="Que Hanouka vous apporte lumière, joie et miracles">Lumière, joie et miracles</button>
+        <button type="button" data-line="Puissions-nous voir des miracles et des merveilles de nos jours aussi">Des miracles de nos jours</button>
+        <button type="button" data-line="Toujours plus de lumière, de santé et de joie">Toujours plus</button>
+      </div>
+      <label class="br-f">Signature<input type="text" id="br-sign" maxlength="40" placeholder="Par exemple : famille Cohen"></label>
+      <fieldset class="br-g"><legend>Le dessin</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-art" value="chanukiya"><span>Hanoukia</span></label>
+          <label><input type="radio" name="br-art" value="candles"><span>Bougies colorées</span></label>
+          <label><input type="radio" name="br-art" value="sevivon"><span>Toupie</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="br-g"><legend>Les couleurs</legend>
+        <div class="br-ch">
+          <label><input type="radio" name="br-theme" value="zahav"><span>Or dans la nuit</span></label>
+          <label><input type="radio" name="br-theme" value="shelleg"><span>Blanc et or</span></label>
+          <label><input type="radio" name="br-theme" value="tchelet"><span>Bleu ciel</span></label>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="br-share">📤 Envoyer l’image</button>
+        <a class="btn btn-line" href="#" id="br-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Vœux en texte</a>
+      </div>
+      <p class="br-msg" id="br-msg" aria-live="polite"></p>
+      <p class="note">Sur téléphone, le menu de partage s’ouvre : choisissez WhatsApp. Sur ordinateur, l’image se télécharge.</p>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="br-more-h">
+  <h2 id="br-more-h">Encore pour Hanouka</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/fr/">Le pack Hanouka pour la famille (en hébreu)</a><a class="btn btn-line" href="/kodesh/chanuka/nerot/fr/">Tableau des huit bougies</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="Encore pour Hanouka">
+  <h2>Encore pour Hanouka</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/fr/">Jeux de Hanouka</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/">Bricolage de Hanouka (en hébreu)</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/fr/">Chansons de Hanouka pour enfants</a><a class="btn btn-line" href="/kodesh/chanuka/megila/fr/">Le rouleau d’Antiochus</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/">Le livre des Maccabées en bref (en hébreu)</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Envoyer les vœux de Hanouka sur WhatsApp</h2>
+  <p>Au lieu d’un énième « Bonne fête » en texte, envoyez à votre famille et à vos amis une carte de vœux de Hanouka avec votre nom de famille. Cela prend moins d’une minute.</p>
+  <h3>Choisir et personnaliser</h3>
+  <p>Le message : « Joyeuse Hanouka », « Hanouka bénie » ou « Joyeuse fête des Lumières ». La ligne du dessous : « Lumière, joie et miracles », « Des miracles de nos jours » ou « Toujours plus ». Un dessin de hanoukia, de bougies colorées ou de toupie, et trois harmonies : or dans la nuit, blanc et or ou bleu ciel.</p>
+  <p>Sur téléphone, le menu de partage s’ouvre et vous choisissez WhatsApp. Vous pouvez aussi envoyer les vœux en texte. D’autres vœux pour toutes les occasions : <a class="gold" href="/kodesh/brachot/">vœux du fond du cœur (en hébreu)</a>.</p>
+  <h2>Vœux de Hanouka : quoi écrire</h2>
+  <p>La formule la plus courante est « Joyeuse Hanouka » (‘Hanouka saméa’h). Certains disent « Hanouka bénie » ou « Joyeuse fête des Lumières », en l’honneur de la lumière des bougies. Sous le message, vous pouvez ajouter une ligne courte : « Lumière, joie et miracles », « Des miracles de nos jours » ou « Toujours plus », comme les bougies qui s’ajoutent chaque soir. Signez du nom de la famille, et c’est suffisant. Un message court se lit jusqu’au bout.</p>
+  <h2>Une carte de Hanouka plutôt qu’un message copié-collé</h2>
+  <p>À Hanouka, tout le monde reçoit beaucoup de messages identiques. Une carte portant votre nom reste personnelle, même envoyée à tous vos contacts. Choisissez un dessin de hanoukia, de bougies colorées ou de toupie, et l’une des trois harmonies de couleurs. Aucun logiciel de graphisme n’est nécessaire : quelques clics et la carte est prête. Elle convient à la famille, aux amis, au syndic de l’immeuble, aux clients et au groupe des parents du gan (jardin d’enfants).</p>
+  <h3>Quand l’envoyer</h3>
+  <p>Vous pouvez l’envoyer avant la première bougie ou n’importe lequel des huit jours. Si vous l’envoyez un vendredi, faites-le avant l’entrée de Chabbat. La carte part comme une image ordinaire : vous pouvez donc aussi la mettre en statut.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Des vœux de fête ne devraient rien coûter, ni porter le filigrane d’un autre site. La carte fait partie du pack Hanouka familial de la rubrique Kodesh : sans inscription et sans publicité. Préparez autant de cartes que vous voulez, une différente pour chaque groupe.</p>
+<h2>Vœux de Hanouka selon le destinataire</h2>
+  <p>Le même message ne convient pas à tout le monde. Voici quelques idées courtes, à copier dans la carte ci-dessus et à reformuler avec vos mots.</p>
+  <h3>Vœux de Hanouka pour la famille</h3>
+  <p>« Que ce soit pour nous une fête de lumière, de beignets tout chauds et de soirées réunis autour de la hanoukia. Joyeuse Hanouka, on vous aime. » Ou : « Comme chaque soir nous ajoutons une bougie, ajoutons chaque jour de la lumière et de la joie dans notre maison. Joyeuse fête des Lumières ! »</p>
+  <h3>Vœux de Hanouka pour les employés et les clients</h3>
+  <p>« Merci pour cette année de travail ensemble. Nous vous souhaitons, à vous et à vos familles, une joyeuse fête des Lumières, pleine de clarté, de santé et de réussite. » Pour les employés, mieux vaut un message court, avec le nom de l’entreprise sur la carte, et sans plaisanteries internes que tout le monde ne comprendrait pas.</p>
+  <h3>Vœux de Hanouka pour les enfants et le gan</h3>
+  <p>« Joyeuse Hanouka ! Tournez comme une toupie, brillez comme une bougie et soyez doux comme un beignet. » Pour les enfants, choisissez une carte colorée avec un dessin, et vous pouvez aussi leur envoyer <a href="/kodesh/chanuka/tzviya/fr/">un coloriage de Hanouka</a> à colorier et à renvoyer.</p>
+  <h3>Et quelles bénédictions dit-on sur les bougies ?</h3>
+  <p>Certaines personnes qui cherchent « bénédictions de Hanouka » veulent en réalité <b>les bénédictions de l’allumage</b>: « lehadlik ner ‘Hanouka », « chéassa nissim laavoténou », et le premier soir aussi « Chéhé’héyanou ». Le texte complet, avec « Hanerot hallalou », « Maoz Tsour » et les horaires d’allumage par ville, se trouve sur la page <a href="/kodesh/chanuka/nerot/fr/">Allumage des bougies de Hanouka</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quels vœux dit-on à Hanouka ?</summary><p>« Joyeuse Hanouka » ou « Hanouka bénie », et certains disent « Joyeuse fête des Lumières ». Vous choisissez la formule sur la carte.</p></details>
+  <details><summary>Peut-on ajouter le nom de famille ?</summary><p>Oui. Écrivez votre signature, elle apparaît sur la carte.</p></details>
+  <details><summary>Comment l’envoyer sur WhatsApp ?</summary><p>Touchez « Envoyer l’image » et, sur téléphone, choisissez WhatsApp dans le menu de partage.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription et sans filigrane.</p></details>
+  <details><summary>Qu’écrire aux employés pour Hanouka ?</summary><p>Quelque chose de court et de respectueux : un merci pour l’année et le souhait d’une joyeuse fête des Lumières, avec santé et réussite. Avec le nom de l’entreprise, sans plaisanteries internes.</p></details>
+  <details><summary>Quelles sont les bénédictions de l’allumage des bougies de Hanouka ?</summary><p>« Lehadlik ner ‘Hanouka » et « chéassa nissim laavoténou », et le premier soir aussi « Chéhé’héyanou ». Le texte complet est sur la page d’allumage des bougies de Hanouka.</p></details>
+  <details><summary>Est-ce que cela marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->
