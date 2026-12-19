@@ -1,0 +1,107 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "biyutz_en",
+ "title": "Ovulation Calculator: Fertile Days and When to Test",
+ "description": "Ovulation calculator: estimated ovulation, fertile days and test start date, even with irregular cycles. Calendar with Hebrew dates. No ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><link rel=\"stylesheet\" href=\"/assets/herayon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you calculate ovulation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Starting from the first day of your last period, add your cycle length and subtract 14 days. In a 28-day cycle, that is around day 14.\"}}, {\"@type\": \"Question\", \"name\": \"What are the fertile days?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From about five days before ovulation until a day after it.\"}}, {\"@type\": \"Question\", \"name\": \"When should you take an ovulation test?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A few days before the estimated ovulation. In a 28-day cycle, start on day 11 and test every day until the result is positive.\"}}, {\"@type\": \"Question\", \"name\": \"How does an ovulation test work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It detects a rise in the LH hormone in urine, which comes a day or two before ovulation. After a positive result, ovulation is expected within 24 to 36 hours.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use the calculator to prevent pregnancy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. This is an estimate only and not a method of preventing pregnancy.\"}}, {\"@type\": \"Question\", \"name\": \"What if my cycle is irregular?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Check \\\"My cycle is irregular\\\" and enter your shortest and longest cycles. It is also worth consulting your doctor.\"}},{\"@type\": \"Question\", \"name\": \"How accurate are home ovulation tests?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The tests are accurate about 9 out of 10 times. With an irregular cycle you can miss the hormone surge, and it is worth consulting your doctor.\"}},{\"@type\": \"Question\", \"name\": \"When should I see a doctor about getting pregnant?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"If you have not become pregnant after a year of trying, see a doctor. If you are over 35, see one after six months, and if you are over 40, it is worth going as soon as you start trying.\"}}]}</script>",
+ "foot": "<script src=\"/assets/biyutz-en.js\" defer></script>",
+ "og_title": "Ovulation calculator and fertile days",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "הריון ולידה",
+   "/kelim/herayon/"
+  ],
+  [
+   "Ovulation calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Ovulation calculator and fertile days</h1>
+  <p class="sub">Enter the first day of your last period and your cycle length, and get your estimated ovulation, your fertile days and when to start ovulation tests. With a monthly calendar and Hebrew dates.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="bz-form" novalidate>
+    <div class="field"><label for="bz-date">First day of your last period</label><input id="bz-date" type="date" required></div>
+    <div class="field" id="bz-reg"><label for="bz-cycle">Cycle length (in days)</label><input id="bz-cycle" type="number" min="21" max="40" value="28" inputmode="numeric"><span class="opt">From the first day of one period to the first day of the next. Not sure? Leave it at 28.</span></div>
+    <label class="bz-chk"><input type="checkbox" id="bz-irr"> My cycle is irregular</label>
+    <div class="bz-two" id="bz-irrf" hidden>
+      <div class="field"><label for="bz-short">Shortest cycle</label><input id="bz-short" type="number" min="21" max="40" value="26" inputmode="numeric"></div>
+      <div class="field"><label for="bz-long">Longest cycle</label><input id="bz-long" type="number" min="21" max="40" value="32" inputmode="numeric"></div>
+    </div>
+    <button class="btn btn-gold btn-block" type="submit">Calculate</button>
+    <p class="note" id="bz-err" aria-live="polite"></p>
+  </form>
+  <div id="bz-res" hidden aria-live="polite">
+    <div class="bz-out"></div>
+    <div id="bz-cal"></div>
+    <div class="bz-leg"><span><i class="l-p1"></i>Cycle day 1</span><span><i class="l-tst"></i>Ovulation test days</span><span><i class="l-fert"></i>Fertile days</span><span><i class="l-ov"></i>Estimated ovulation</span></div>
+  </div>
+  <p class="hr-safe">🔒 The dates are saved only on your phone and are not sent anywhere.</p>
+  <p class="note">Ovulation before immersion (tevilah)? There are solutions for this; speak with a doctor and with a rabbi or a yoetzet halacha (halachic adviser for women).</p>
+  <p class="disclaimer">This is an estimate only and not a method of preventing pregnancy. If you have not become pregnant after a year – or after six months if you are over 35 – see a doctor. The information is general and does not replace a doctor or a rabbi.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Ovulation calculator: fertile days, when to take an ovulation test, and a monthly calendar with Hebrew dates. No ads:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend</a></div>
+</div>
+<section class="k-sec" aria-labelledby="lh-h">
+  <h2 id="lh-h">How does an ovulation test work?</h2>
+  <p>A home ovulation test measures a hormone in urine called LH. A day or two before ovulation, the level of this hormone rises sharply – this is the "surge" that the test looks for. When the test is positive, ovulation is usually expected within 24 to 36 hours, and these are the best days to get pregnant.</p>
+  <ol class="bz-steps">
+    <li>Start on the date the calculator gives you – a few days before the estimated ovulation. In a 28-day cycle, that is day 11.</li>
+    <li>Test once a day, at the same time every day, following the instructions of the kit you bought.</li>
+    <li>Do not drink a lot before the test, so that the urine is not diluted.</li>
+    <li>To tell whether the result is positive, follow the kit instructions. Every kit is a little different.</li>
+    <li>Keep going until you get a positive result. A regular kit usually contains 5 to 7 tests.</li>
+  </ol>
+  <p>The tests are accurate about 9 out of 10 times. With an irregular cycle you can miss the surge, and it is worth consulting your doctor. Some medicines affect the result – if you are taking fertility medication, ask your doctor how to test.</p>
+</section>
+<section class="k-sec" aria-labelledby="more-h">
+  <h2 id="more-h">More in this area</h2>
+  <div class="dom">
+    <a href="/kelim/herayon/"><span class="badge">New</span><b>Pregnancy and due date calculator (Hebrew)</b><span>Which week you are in, your estimated due date with the Hebrew date too, and a page for every week.</span></a>
+    <a href="/kelim/briut/rofe/"><span class="badge">Open</span><b>Preparing for a doctor's visit</b><span>Questions and an organized list – so you don't forget anything at your appointment.</span></a>
+  </div>
+</section>
+<section class="k-sec hr-src" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul><li><a href="https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/" target="_blank" rel="noopener">NHS – Fertility in the menstrual cycle</a></li><li><a href="https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/" target="_blank" rel="noopener">NHS – Trying to get pregnant</a></li><li><a href="https://www.maccabi4u.co.il/maccabi_circles/fertility/ovulation_signs/" target="_blank" rel="noopener">Maccabi – Signs of ovulation (Hebrew)</a></li><li><a href="https://my.clevelandclinic.org/health/articles/23439-ovulation" target="_blank" rel="noopener">Cleveland Clinic – Ovulation</a></li><li><a href="https://www.fda.gov/medical-devices/home-use-tests/ovulation-urine-test" target="_blank" rel="noopener">FDA – Ovulation urine test</a></li><li><a href="https://medlineplus.gov/ency/article/007062.htm" target="_blank" rel="noopener">MedlinePlus – LH urine test</a></li><li><a href="https://www.acog.org/womens-health/faqs/evaluating-infertility" target="_blank" rel="noopener">ACOG – Evaluating infertility</a></li><li><a href="https://www.nhs.uk/conditions/infertility/" target="_blank" rel="noopener">NHS – Infertility</a></li></ul></section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">When does ovulation happen?</h2>
+  <p>Ovulation usually happens about 14 days before the start of the next period. So in a 28-day cycle it is expected around day 14, and in a 32-day cycle around day 18. The calculator takes the first day of your last period, adds your cycle length and subtracts 14 days. This is an estimate: for most women, ovulation happens between 10 and 16 days before the next period.</p>
+  <h3>Ovulation days and the fertile window</h3>
+  <p>The egg lives for about 12 to 24 hours after ovulation, but sperm can live for several days. That is why the fertile window starts about five days before ovulation and ends about a day after it. In the monthly calendar these days are marked in green, and the estimated ovulation day in gold.</p>
+  <h3>When to take an ovulation test</h3>
+  <p>So that you don't miss the hormone surge, start testing a few days before the estimated ovulation. In a 28-day cycle, start on day 11. The calculator works out the starting day from your cycle length and marks the test days in blue.</p>
+  <h3>Irregular cycles</h3>
+  <p>If your cycle changes from month to month, check "My cycle is irregular" and enter your shortest and longest cycles. The calculator starts the tests according to the shortest one, so you do not start too late, and shows a wider range of fertile days. With an irregular cycle it is worth consulting your doctor.</p>
+  <h3>When to see a doctor</h3>
+  <p>If you have not become pregnant after a year of trying, see a doctor. If you are over 35, see one after six months, and if you are over 40, it is worth going as soon as you start trying. A very irregular cycle is also a good reason to get advice.</p>
+  <h3>No ads and discreet</h3>
+  <p>The calculator was built for the religious community and for every woman: no ads, no brand recommendations, and gentle language. The dates are saved only on your phone, and you can come back to the page every month and calculate again for your new cycle. The tool is part of Gilad Rachamim's tools project.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Ovulation calculator: how to use it</h2>
+<p>Pick the first day of your last period and enter your cycle length, from 21 to 40 days. The field starts at 28. If your cycle is irregular, check the box and two fields appear instead: the shortest cycle and the longest cycle, which start at 26 and 32. The shortest cycle cannot be longer than the longest one. Then press Calculate.</p>
+<h3>What the results show</h3>
+<p>The results show your estimated ovulation date, your fertile days, the date to start ovulation tests with the cycle day, and when your next period is expected. Each date comes with its day of the week and its Hebrew date. With an irregular cycle, ovulation and the next period appear as a range.</p>
+<h3>The calendar and Hebrew dates</h3>
+<p>Below the results is a monthly calendar, and the arrows move between months. With a regular cycle it marks six cycles ahead, starting from the period you entered; with an irregular cycle it marks one. The colors distinguish cycle day 1, ovulation test days, fertile days and estimated ovulation. Hebrew days and years are written in Hebrew letters, and the month names are in English.</p>
+<h3>Privacy on your device</h3>
+<p>The calculation runs in your browser. What you enter is saved on your device, so when you come back to the page the fields are already filled in and the result is shown again.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you calculate ovulation?</summary><p>Starting from the first day of your last period, add your cycle length and subtract 14 days. In a 28-day cycle, that is around day 14.</p></details>
+  <details><summary>What are the fertile days?</summary><p>From about five days before ovulation until a day after it.</p></details>
+  <details><summary>When should you take an ovulation test?</summary><p>A few days before the estimated ovulation. In a 28-day cycle, start on day 11 and test every day until the result is positive.</p></details>
+  <details><summary>How does an ovulation test work?</summary><p>It detects a rise in the LH hormone in urine, which comes a day or two before ovulation. After a positive result, ovulation is expected within 24 to 36 hours.</p></details>
+  <details><summary>Can I use the calculator to prevent pregnancy?</summary><p>No. This is an estimate only and not a method of preventing pregnancy.</p></details>
+  <details><summary>What if my cycle is irregular?</summary><p>Check "My cycle is irregular" and enter your shortest and longest cycles. It is also worth consulting your doctor.</p></details>
+  <details><summary>How accurate are home ovulation tests?</summary><p>The tests are accurate about 9 out of 10 times. With an irregular cycle you can miss the hormone surge, and it is worth consulting your doctor.</p></details>
+  <details><summary>When should I see a doctor about getting pregnant?</summary><p>If you have not become pregnant after a year of trying, see a doctor. If you are over 35, see one after six months, and if you are over 40, it is worth going as soon as you start trying.</p></details>
+</section>
+<!--/seo-txt-->
