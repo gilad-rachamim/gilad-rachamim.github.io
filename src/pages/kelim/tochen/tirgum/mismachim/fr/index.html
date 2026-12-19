@@ -1,0 +1,148 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tochen_tirgum_docs_fr",
+ "title": "Traduction PDF hébreu français gratuite, Word aussi",
+ "description": "Traduction PDF hébreu français gratuite : choisissez un fichier PDF, Word ou TXT et obtenez le texte traduit, à télécharger en Word. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment traduire un fichier PDF gratuitement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur 📄 Document et choisissez votre fichier PDF. Le texte est lu puis traduit, et vous pouvez télécharger la traduction en fichier Word.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on traduire un fichier Word ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, un fichier docx. Pour un ancien fichier Word (doc), enregistrez-le d'abord dans Word au format docx.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi aucun texte n'est-il trouvé dans mon PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il est probablement scanné : c'est une image de page, sans texte. Photographiez la page et traduisez-la avec 📷 Photo.\"}}, {\"@type\": \"Question\", \"name\": \"Mon document est-il conservé chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le fichier est lu dans votre navigateur. Dans Chrome sur ordinateur, la traduction se fait aussi sur l'ordinateur ; sur téléphone, le texte est envoyé au serveur uniquement pour être traduit et n'est pas conservé.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle peut être la longueur du document ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu'à 60 000 caractères à la fois, soit environ 25 pages. Pour un document plus long, découpez-le en plusieurs fichiers.\"}}, {\"@type\": \"Question\", \"name\": \"La traduction de documents est-elle vraiment gratuite ici ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le traducteur est gratuit, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Le traducteur fonctionne-t-il aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page fonctionne dans le navigateur du téléphone comme de l'ordinateur, sans application à installer. Vous pouvez aussi parler dans le micro et photographier un texte.\"}}, {\"@type\": \"Question\", \"name\": \"Mes traductions sont-elles enregistrées chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L'historique des traductions est conservé uniquement sur votre appareil. Dans Chrome sur ordinateur, la traduction elle-même se fait aussi sur l'ordinateur.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on se fier à la traduction pour un document officiel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La traduction est bonne pour comprendre et échanger. Pour un document juridique, médical ou officiel que l'on dépose ou que l'on signe, il faut un traducteur professionnel.\"}},{\"@type\": \"Question\", \"name\": \"Peut-on glisser-déposer un fichier dans la page ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Déposez un fichier PDF, docx ou TXT dans la zone de texte du haut : il est lu aussitôt, puis traduit.\"}},{\"@type\": \"Question\", \"name\": \"Que faire si mon PDF est protégé par un mot de passe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ouvrez-le, enregistrez une copie sans mot de passe, puis recommencez avec cette copie.\"}},{\"@type\": \"Question\", \"name\": \"Dans quelles langues peut-on traduire un document ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hébreu, français, anglais, arabe, russe, espagnol, amharique et une quinzaine d'autres langues : 23 au total, dans les deux sens.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-fr.js\" defer></script>",
+ "og_title": "Traduction PDF hébreu français – PDF et Word gratuits",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "תרגום מאנגלית לעברית",
+   "/kelim/tochen/tirgum/"
+  ],
+  [
+   "Traduction de documents",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Traduction <bdi>PDF</bdi> hébreu français gratuite, ainsi que<bdi>Word</bdi></h1>
+  <p class="sub">Appuyez sur 📄 Document, choisissez un fichier <bdi>PDF</bdi>, <bdi>Word</bdi> ou <bdi>TXT</bdi>, et le texte est lu puis traduit. Enfin, appuyez sur ⬇️ <bdi>Word</bdi> pour obtenir la traduction sous forme de fichier.</p>
+  <p class="tg-free">🔒 Gratuit · sans inscription · dans Chrome sur ordinateur, la traduction reste sur votre ordinateur</p>
+</header>
+<div class="tool tg" id="tg-app" data-from="auto" data-to="he" data-ex-src="This agreement shall take effect on the date of signature and remain valid for twelve months." data-ex-out="Le présent contrat entre en vigueur à la date de signature et reste valable douze mois.">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Traduire de</span><select id="tg-from" aria-label="Langue d'origine"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Inverser les langues" title="Inverser les langues">⇄</button>
+    <label class="tg-l"><span class="sr">Traduire vers</span><select id="tg-to" aria-label="Langue de la traduction"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Écrivez ou collez votre texte ici, appuyez sur le micro et parlez, ou photographiez un panneau ou un courrier avec 📷" aria-label="Texte à traduire"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Parler au lieu de taper">🎙️<span>Parler</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Traduire à partir d'une photo ou d'une image">📷<span>Photo</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Traduire un document : PDF, Word ou TXT">📄<span>Document</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Traduire un message vocal ou un enregistrement">🎧<span>Enregistrement</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Lire le texte d'origine à voix haute">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Effacer">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="Traduction"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Lire la traduction à voix haute">🔊<span>Écouter</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Vitesse de lecture"><option value="0.75">Lent</option><option value="1" selected>Normale</option><option value="1.25">Rapide</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Copier">📋<span>Copier</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Télécharger la traduction en fichier Word">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Envoyer sur WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Traduire</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">Pour traduire sur votre ordinateur, Chrome télécharge une seule fois le modèle de traduction pour ces langues. Ensuite, c'est rapide et ça fonctionne même sans connexion.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Mode conversation</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Dictionnaire personnel</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 Historique</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Aa Grande police</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Mode conversation">
+    <p class="note">Deux personnes, deux langues, un seul téléphone. Chacun appuie sur son bouton et parle, et la traduction est lue à voix haute pour l'autre.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l">Hébreu</span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Dictionnaire personnel">
+    <p class="note">Un mot ou une expression qui doit toujours être traduit de la même façon : nom d'entreprise, terme professionnel, surnom. Le traducteur utilisera votre traduction à chaque fois.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="Mot d'origine (ex. : Board)" aria-label="Mot d'origine" required>
+      <input id="tg-gl-b" placeholder="Ma traduction (ex. : conseil d'administration)" aria-label="Traduction préférée" required>
+      <button class="btn btn-gold btn-sm" type="submit">Ajouter</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="Historique">
+    <p class="note">Vos dernières traductions, enregistrées uniquement sur cet appareil. Touchez-en une pour la réafficher.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Effacer l'historique</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Traduire un document sans qu'il quitte votre appareil</h2>
+  <p>Un contrat de location en anglais, un courrier d'une banque à l'étranger, la notice d'un appareil, un travail pour les études ou un document de l'ambassade : tout arrive sous forme de fichier. Au lieu de copier page après page, vous ouvrez le fichier en entier : son texte est lu dans le navigateur, puis traduit.</p>
+  <h3>Quels fichiers peut-on traduire</h3>
+  <p>Les PDF contenant du texte, les fichiers Word (docx) et les fichiers texte (TXT), jusqu'à 60 000 caractères à la fois, soit environ 25 pages. Un PDF scanné (une image de page) ne contient pas de texte à lire : photographiez la page et traduisez-la avec 📷 Photo. Pour un ancien fichier Word (doc), enregistrez-le d'abord au format docx.</p>
+  <h3>Le fichier n'est envoyé nulle part</h3>
+  <p>La lecture du fichier se fait dans votre navigateur. Dans Chrome sur ordinateur, la traduction elle-même se fait aussi sur l'ordinateur : un contrat ou un document médical ne quitte donc pas votre machine. Sur téléphone, le texte est envoyé au serveur de traduction du projet d'outils uniquement pour être traduit, et il n'est pas conservé.</p>
+  <h3>Télécharger en fichier Word</h3>
+  <p>Après la traduction, appuyez sur ⬇️ Word : vous obtenez un fichier docx contenant la traduction, mis en page de droite à gauche pour l'hébreu et l'arabe. Ouvrez-le dans Word ou Google Docs, corrigez ce qui doit l'être et envoyez-le. Vous pouvez aussi copier le texte ou l'envoyer par WhatsApp.</p>
+  <h3>Des termes toujours identiques grâce au dictionnaire</h3>
+  <p>Dans les documents professionnels, les mêmes termes reviennent : le nom de l'entreprise, « le locataire » et « le bailleur », le nom d'un médicament. Enregistrez-les dans le dictionnaire personnel, et le traducteur utilisera votre traduction tout au long du document. Pour un document juridique ou médical important, il vaut mieux qu'un professionnel relise la traduction.</p>
+  <h3>Comment l'utiliser : la traduction de documents en trois étapes</h3>
+  <p>Vérifiez d'abord la langue d'origine et la langue de la traduction : sur cette page, elles sont déjà préréglées. Appuyez sur 📄 Document et choisissez votre fichier ; le texte apparaît dans la première zone, vous pouvez aussi y écrire ou y coller du texte. La traduction s'affiche dans la deuxième zone, d'où vous pouvez la copier, l'écouter ou l'envoyer par WhatsApp. Si le résultat n'est pas satisfaisant, corrigez le texte d'origine et traduisez de nouveau.</p>
+  <h3>Tous les outils du traducteur sur une seule page</h3>
+  <p>Au-dessus de la traduction, vous trouvez le micro pour dicter et le bouton 📷 pour traduire une photo. Sous la traduction, vous pouvez l'écouter, la copier ou l'envoyer par WhatsApp. Le « mode conversation » permet à deux personnes de parler, chacune dans sa langue, et d'entendre la traduction. Le « dictionnaire personnel » garde les termes et les noms qui reviennent souvent, pour une traduction toujours identique, et l'historique ne conserve les dernières traductions que sur votre appareil.</p>
+  <h3>Conseils pour un document mieux traduit</h3>
+  <p>Utilisez de préférence un PDF issu d'un traitement de texte plutôt qu'un scan : le texte est alors lu sans erreur. Pour un long document, traduisez par parties et vérifiez chaque partie. Évitez les abréviations que seuls les initiés comprennent, et enregistrez les noms de personnes, d'entreprises et de lieux dans le dictionnaire personnel. Pour un document qui sera signé ou déposé – contrat, pièce médicale ou administrative –, la traduction ici aide à comprendre, mais il faut un traducteur professionnel.</p>
+  <h3>À qui s'adresse la traduction de documents</h3>
+  <p>Aux élèves et aux étudiants, aux nouveaux immigrants et à leurs familles, aux chefs d'entreprise qui écrivent à leurs clients et fournisseurs, aux voyageurs, et à toute personne qui a reçu un message ou un document dans une langue qu'elle ne lit pas. Les boutons, les explications et les exemples sont ici en français : inutile de connaître l'anglais pour utiliser le traducteur.</p>
+  <h3>Confidentialité, prix et limites</h3>
+  <p>Le traducteur est gratuit, sans inscription et sans publicité. Dans Chrome sur ordinateur, la traduction se fait sur votre ordinateur et le texte n'en sort pas. Sur téléphone, il existe un quota quotidien généreux. Aucune application à installer : la page fonctionne dans le navigateur du téléphone comme de l'ordinateur, et vous pouvez l'ajouter à vos favoris pour y revenir quand vous en avez besoin.</p>
+  <h3>Autres pages de traduction</h3>
+  <p><a class="gold" href="/kelim/tochen/tirgum/en/">Traduction de l'anglais vers l'hébreu (en anglais)</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/">Traduction de l'hébreu vers l'anglais (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/">Traduction de l'arabe vers l'hébreu (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/">Traduction de l'hébreu vers l'arabe (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/">Traduction du russe vers l'hébreu (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/mitzlema/fr/">Traduction par photo</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/">Traduction de l'hébreu vers le russe (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/fr/">Traduction du français vers l'hébreu</a> · <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/">Traduction de l'espagnol vers l'hébreu (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/">Traduction de l'amharique vers l'hébreu (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/koli/fr/">Traduction vocale</a>. Pour transcrire un enregistrement en hébreu avant de le traduire : <a class="gold" href="/kelim/tamlul/fr/">outil de transcription</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment traduire un fichier PDF gratuitement ?</summary><p>Appuyez sur 📄 Document et choisissez votre fichier PDF. Le texte est lu puis traduit, et vous pouvez télécharger la traduction en fichier Word.</p></details>
+  <details><summary>Peut-on traduire un fichier Word ?</summary><p>Oui, un fichier docx. Pour un ancien fichier Word (doc), enregistrez-le d'abord dans Word au format docx.</p></details>
+  <details><summary>Pourquoi aucun texte n'est-il trouvé dans mon PDF ?</summary><p>Il est probablement scanné : c'est une image de page, sans texte. Photographiez la page et traduisez-la avec 📷 Photo.</p></details>
+  <details><summary>Mon document est-il conservé chez vous ?</summary><p>Non. Le fichier est lu dans votre navigateur. Dans Chrome sur ordinateur, la traduction se fait aussi sur l'ordinateur ; sur téléphone, le texte est envoyé au serveur uniquement pour être traduit et n'est pas conservé.</p></details>
+  <details><summary>Quelle peut être la longueur du document ?</summary><p>Jusqu'à 60 000 caractères à la fois, soit environ 25 pages. Pour un document plus long, découpez-le en plusieurs fichiers.</p></details>
+  <details><summary>La traduction de documents est-elle vraiment gratuite ici ?</summary><p>Oui. Le traducteur est gratuit, sans inscription et sans publicité.</p></details>
+  <details><summary>Le traducteur fonctionne-t-il aussi sur téléphone ?</summary><p>Oui. La page fonctionne dans le navigateur du téléphone comme de l'ordinateur, sans application à installer. Vous pouvez aussi parler dans le micro et photographier un texte.</p></details>
+  <details><summary>Mes traductions sont-elles enregistrées chez vous ?</summary><p>L'historique des traductions est conservé uniquement sur votre appareil. Dans Chrome sur ordinateur, la traduction elle-même se fait aussi sur l'ordinateur.</p></details>
+  <details><summary>Peut-on se fier à la traduction pour un document officiel ?</summary><p>La traduction est bonne pour comprendre et échanger. Pour un document juridique, médical ou officiel que l'on dépose ou que l'on signe, il faut un traducteur professionnel.</p></details>
+  <details><summary>Peut-on glisser-déposer un fichier dans la page ?</summary><p>Oui. Déposez un fichier PDF, docx ou TXT dans la zone de texte du haut : il est lu aussitôt, puis traduit.</p></details>
+  <details><summary>Que faire si mon PDF est protégé par un mot de passe ?</summary><p>Ouvrez-le, enregistrez une copie sans mot de passe, puis recommencez avec cette copie.</p></details>
+  <details><summary>Dans quelles langues peut-on traduire un document ?</summary><p>Hébreu, français, anglais, arabe, russe, espagnol, amharique et une quinzaine d'autres langues : 23 au total, dans les deux sens.</p></details>
+</section>
+<!--/seo-txt-->
