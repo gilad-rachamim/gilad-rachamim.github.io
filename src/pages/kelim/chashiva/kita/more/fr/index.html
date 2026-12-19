@@ -1,0 +1,162 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_kita_more_fr",
+ "title": "Espace enseignant : points, cadeaux et diplômes | Les outils de Gilad Rachamim",
+ "description": "Espace enseignant de la classe ludique : tableau des points par jeu, cadeaux au choix, diplômes à imprimer, affiche avec le code et nouvelle manche.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/kita.css\">",
+ "foot": "<script src=\"/assets/kita-app-fr.js\" defer></script>",
+ "og_title": "Espace enseignant – Classe ludique",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "Jeux de réflexion",
+   "/kelim/chashiva/fr/"
+  ],
+  [
+   "Tableau de points de classe en ligne",
+   "/kelim/chashiva/kita/fr/"
+  ],
+  [
+   "Espace enseignant",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Espace enseignant</h1>
+  <p class="sub">Ici, vous gérez la classe : voyez qui accumule des points, choisissez des cadeaux, décernez la couronne et imprimez des diplômes.</p>
+</header>
+<div class="tool" id="kt-app" data-page="teacher">
+
+  <section class="kt-card" id="kt-nokey" hidden>
+    <h2>Aucune classe trouvée sur ce téléphone</h2>
+    <p>Ouvrez le lien de gestion enregistré à la création de la classe. Pas de lien ? Une nouvelle classe s’ouvre en une minute.</p>
+    <div class="kt-btns"><a class="btn btn-gold" href="/kelim/chashiva/kita/#kt-teach-sec">Créer une classe</a></div>
+  </section>
+
+  <div id="kt-t" hidden>
+    <section class="kt-card no-print">
+      <div class="kt-who"><div><span class="kt-pill" id="kt-t-teacher"></span><br><b id="kt-t-name"></b></div><span class="kt-pill" id="kt-t-count"></span></div>
+      <p style="margin-top:.6rem">Le code que les élèves saisissent :</p>
+      <div class="kt-code" id="kt-t-code"></div>
+      <div class="kt-btns"><a class="btn btn-gold" id="kt-t-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer au groupe de la classe</a><button class="btn btn-line" type="button" id="kt-t-poster-btn">🖨️ Affiche avec le code</button></div>
+      <p class="kt-ok" id="kt-t-copied" aria-live="polite"></p>
+      <div class="kt-warn" id="kt-t-save"><b>Important : conservez le lien de gestion.</b> C’est la clé de votre classe et il n’y a pas de récupération par e-mail. Quiconque a le lien peut gérer la classe : envoyez-le seulement à vous-même.
+        <div class="kt-btns"><a class="btn btn-line btn-sm" id="kt-t-self" href="#" target="_blank" rel="noopener">Me l’envoyer par WhatsApp</a><button class="btn btn-line btn-sm" type="button" id="kt-t-copy">Copier le lien</button></div>
+      </div>
+      <div class="kt-mine" id="kt-t-switch" hidden></div>
+    </section>
+
+    <div class="kt-tabs no-print" id="kt-t-tabs" role="tablist"><button type="button" data-tab="board" aria-selected="true">🏆 Tableau</button><button type="button" data-tab="gifts" aria-selected="false">🎁 Cadeaux</button><button type="button" data-tab="cert" aria-selected="false">📜 Diplômes</button><button type="button" data-tab="quiz" aria-selected="false">📝 Questions</button><button type="button" data-tab="school" aria-selected="false">🏫 Classes</button><button type="button" data-tab="set" aria-selected="false">⚙️ Réglages</button></div>
+
+    <section class="kt-card" data-panel="quiz" hidden>
+      <h2>Vos propres questions</h2>
+      <p>Rédigez des questions sur la matière de la semaine ; les élèves s’entraînent depuis la page de la classe. Chaque bonne réponse au premier essai donne 3 points au tableau.</p>
+      <div class="kt-bank" id="kt-bank">
+        <label for="kt-bank-t">📚 Banque de questions prête <small>Choisissez un sujet : en un clic, 10 questions s’ajoutent, modifiables avant publication. Chaque sujet compte environ 25 questions : vous pouvez donc proposer un autre entraînement la même semaine sans répétition. Les mauvaises réponses sont les erreurs courantes, pour voir ce qui est vraiment difficile.</small></label>
+        <div class="kt-bank-row"><select id="kt-bank-t" aria-label="Sujet"><option value="">Chargement des sujets…</option></select><button class="btn btn-line btn-sm" type="button" id="kt-bank-go" disabled>Ajouter 10 questions</button><button class="btn btn-line btn-sm" type="button" id="kt-bank-more" hidden>🔄 10 autres</button></div>
+      </div>
+      <div class="kt-f">
+        <label>Nom de l’entraînement<input id="kt-q-name" maxlength="60" placeholder="Par exemple : les fractions, avant le contrôle"></label>
+        <label>Les questions <small>Une ligne par question : question | bonne réponse | mauvaise réponse | autre mauvaise réponse. Jusqu’à 20 questions. Le téléphone mélange les réponses.</small>
+          <textarea id="kt-q-text" rows="8" dir="auto" placeholder="Combien font 3/4 + 1/4 ? | 1 | 4/8 | 3/16 | 2 Comment dit-on « livre » en anglais ? | book | look | cook | boot"></textarea></label>
+      </div>
+      <p class="kt-ok" id="kt-q-prev" aria-live="polite"></p>
+      <p class="kt-err" id="kt-q-err" aria-live="polite"></p>
+      <div class="kt-btns"><button class="btn btn-gold" type="button" id="kt-q-save">Enregistrer et publier à la classe</button><button class="btn btn-line btn-sm" type="button" id="kt-q-print">📄 Imprimer en fiche</button><button class="btn btn-line btn-sm" type="button" id="kt-q-clear">Télécharger les questions</button></div>
+      <p class="kt-note">« Imprimer en fiche » ouvre les questions de la zone dans le<a href="/limudim/dapim/">générateur de fiches d’exercices (en hébreu)</a>: une fiche mise en page avec des cercles à cocher, un corrigé pour l’enseignant et un lien vers une version numérique. Idéal pour les élèves sans téléphone et les cours sans ordinateur.</p>
+      <div id="kt-q-stats"></div>
+      <p class="kt-note">Un nouvel enregistrement ouvre une nouvelle manche de questions et remet le bilan à zéro. Ceux qui ont déjà répondu pourront recommencer et regagner des points.</p>
+    </section>
+
+    <section class="kt-card" data-panel="school" hidden>
+      <h2>Les classes face à face</h2>
+      <p>Toutes les classes créées sur ce téléphone, ainsi que celles d’autres enseignants ajoutées par leur code. On peut ainsi faire concourir un niveau ou toute une école. Le classement se fait à la moyenne par élève, pour qu’une petite classe puisse aussi gagner.</p>
+      <div class="kt-tabs" id="kt-sc-per" role="tablist"><button type="button" data-p="week" aria-selected="true">Cette semaine</button><button type="button" data-p="month" aria-selected="false">Ce mois-ci</button><button type="button" data-p="all" aria-selected="false">Depuis le début</button></div>
+      <ol class="kt-board" id="kt-sc-list" aria-live="polite"></ol>
+      <h3>Ajouter la classe d’un autre enseignant</h3>
+      <div class="kt-f"><input class="kt-in kt-code-in" id="kt-sc-code" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Code de la classe"><button class="btn btn-line btn-sm" type="button" id="kt-sc-add">+ Ajouter à la comparaison</button></div>
+      <p class="kt-err" id="kt-sc-err" aria-live="polite"></p>
+      <p class="kt-note">Vous ne voyez que le tableau de la classe (pseudos et points), comme ses élèves. Vous ne pouvez pas la gérer d’ici.</p>
+      <div class="kt-btns"><a class="btn btn-gold" id="kt-sc-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer le classement</a><a class="btn btn-line" href="/kelim/chashiva/kita/#kt-teach-sec">+ Créer une autre classe</a></div>
+    </section>
+
+    <section class="kt-card" data-panel="board">
+      <div class="kt-msg" id="kt-wk" hidden></div>
+      <div class="kt-tabs" id="kt-t-per" role="tablist"><button type="button" data-p="week">Cette semaine</button><button type="button" data-p="month">Ce mois-ci</button><button type="button" data-p="round">De la manche</button><button type="button" data-p="all">Depuis le début</button></div>
+      <div id="kt-t-goal" hidden></div>
+      <ol class="kt-board" id="kt-t-board"></ol>
+      <p class="kt-err" id="kt-t-err" aria-live="polite"></p>
+      <p class="kt-note">Le « vrai nom » est conservé uniquement sur votre téléphone, pour les diplômes. Il n’est pas envoyé au serveur et les élèves ne le voient pas.</p>
+      <div class="kt-btns"><button class="kt-mini" type="button" id="kt-t-refresh">↻ Actualiser</button></div>
+      <h3>📅 Rappel chaque dimanche</h3>
+      <p>Le dimanche matin, votre agenda vous rappelle de passer ici. En haut du tableau vous attend le bilan de la semaine passée : les premiers, ce qu’ils méritent et un message prêt pour la classe. Le rappel est enregistré dans votre agenda ; nous ne recevons ni adresse e-mail ni numéro de téléphone.</p>
+      <div class="kt-btns"><a class="btn btn-line btn-sm" id="kt-cal-g" href="#" target="_blank" rel="noopener">Vers Google Agenda</a><button class="btn btn-line btn-sm" type="button" id="kt-cal-ics">Autre agenda (iPhone)</button></div>
+    </section>
+
+    <section class="kt-card" data-panel="gifts" hidden>
+      <h2>Ce qu’on peut gagner</h2>
+      <p>Cochez ce qui vous convient et choisissez pour qui. Les élèves voient la liste au-dessus du tableau, et c’est ce qui leur donne envie de faire un exercice de plus.</p>
+      <div id="kt-g-list"></div>
+      <h3>🎯 Objectif de classe</h3>
+      <p>Toute la classe travaille ensemble vers un même nombre, et chaque élève voit une barre se remplir. Même ceux qui n’atteignent pas la première place participent à la victoire.</p>
+      <div class="kt-preset"><input type="checkbox" id="kt-goal-on" aria-label="Objectif de classe"><div><b>Activer un objectif de classe</b></div>
+        <div class="pd"><input type="text" id="kt-goal-n" inputmode="numeric" maxlength="5" value="2000" aria-label="Nombre de points">
+        <select id="kt-goal-p" aria-label="Jusqu’à quand"><option value="goalm">Jusqu’à la fin du mois</option><option value="goalw">Jusqu’à la fin de la semaine</option></select>
+        <input type="text" id="kt-goal-d" maxlength="160" placeholder="Le prix pour toute la classe, par exemple : un cours dehors"></div></div>
+      <h3>Votre propre cadeau</h3>
+      <div class="kt-f"><input class="kt-in" id="kt-g-new-t" maxlength="50" placeholder="Par exemple : s’asseoir près de la fenêtre une semaine"><button class="btn btn-line btn-sm" type="button" id="kt-g-add">+ Ajouter</button></div>
+      <p class="kt-warn">⭐ <b>Bonus sur la note</b> C’est uniquement votre décision et celle de l’école. L’outil ne note pas, ne promet aucun bonus et ne remplace pas votre jugement. Les points viennent des téléphones des élèves : c’est un encouragement, pas un examen.</p>
+      <p class="kt-ok" id="kt-g-ok" aria-live="polite"></p><p class="kt-err" id="kt-g-err" aria-live="polite"></p>
+      <button class="btn btn-gold" type="button" id="kt-g-save">Enregistrer et montrer à la classe</button>
+      <div class="kt-warn" id="kt-gilad" style="margin-top:1.2rem">
+        <b>🎁 Un cadeau de Gilad</b>
+        <p>Chaque mois, j’envoie 6 bons numériques de 50 ₪ (300 ₪ au total), dans l’ordre des demandes. Ils sont destinés au premier d’une classe active : au moins 5 élèves, et le premier a au moins 300 points dans le mois. Le bon vous est envoyé et vous le transmettez à l’élève. Sans adresse ni données sur l’enfant.</p>
+        <p id="kt-gilad-st"></p>
+        <div class="kt-btns"><a class="btn btn-gold" id="kt-gilad-btn" href="#" target="_blank" rel="noopener" hidden><svg class="ic"><use href="#wa"/></svg> Demander le bon à Gilad</a></div>
+      </div>
+    </section>
+
+    <section class="kt-card" data-panel="cert" id="kt-cert-sec" hidden>
+      <h2>Diplômes d’excellence</h2>
+      <p>Choisissez qui reçoit un diplôme. Si vous avez saisi un vrai nom au tableau, il figure sur le diplôme ; sinon, le pseudo.</p>
+      <div class="kt-f no-print">
+        <label>Pour qui<select id="kt-c-who"><option value="top3">Les trois premiers du tableau</option><option value="1">Le premier</option><option value="all">Tous ceux qui ont des points</option><option value="persist">Les élèves assidus (5 jours par semaine)</option></select></label>
+        <label>Pour quoi <small>Modifiable</small><input id="kt-c-what" maxlength="80" value="על השקעה, התמדה ואהבת לימוד"></label>
+        <label>Style<select id="kt-c-style"><option value="">Or</option><option value="s-white">Blanc, économise l’encre</option><option value="s-olive">Vert olive</option><option value="s-parch">Parchemin</option></select></label>
+      </div>
+      <div class="kt-btns no-print"><button class="btn btn-gold" type="button" id="kt-c-print">🖨️ Imprimer les diplômes</button></div>
+      <div class="kt-cert-wrap" id="kt-c-out"></div>
+    </section>
+
+    <section class="kt-card" data-panel="set" hidden>
+      <h2>Réglages de la classe</h2>
+      <form class="kt-f" id="kt-s-form" novalidate>
+        <label>Nom de la classe<input id="kt-s-name" maxlength="40"></label>
+        <label>Signature au tableau<input id="kt-s-teacher" maxlength="30"></label>
+        <label>Tableau principal<select id="kt-s-period"><option value="week">Hebdomadaire (remis à zéro le dimanche)</option><option value="month">Mensuel</option><option value="round">Depuis ma manche</option></select></label>
+        <label>Message à la classe <small>Affiché au-dessus du tableau. 140 caractères maximum.</small><textarea id="kt-s-msg" maxlength="140" rows="2" placeholder="Par exemple : qui atteint 300 cette semaine aura une surprise jeudi !"></textarea></label>
+        <label style="display:flex;gap:.5rem;align-items:center;font-weight:400"><input type="checkbox" id="kt-s-lock" style="width:auto"> Fermer les inscriptions de nouveaux élèves</label>
+        <p class="kt-ok" id="kt-s-ok" aria-live="polite"></p><p class="kt-err" id="kt-s-err" aria-live="polite"></p>
+        <button class="btn btn-gold" type="submit">Enregistrer</button>
+      </form>
+      <h3>Nouvelle manche</h3>
+      <p>Remet à zéro le tableau « De la manche » et retire les couronnes. Les élèves et les points précédents restent.</p>
+      <button class="btn btn-line" type="button" id="kt-s-round">Commencer une nouvelle manche</button>
+      <h3>Suppression de la classe</h3>
+      <p>Supprime du serveur la classe, les pseudos et les points. Irréversible. Une classe inactive pendant six mois est supprimée automatiquement.</p>
+      <button class="kt-mini" type="button" id="kt-s-delete">Supprimer définitivement la classe</button>
+    </section>
+
+    <section class="kt-card" id="kt-poster-sec" hidden>
+      <div class="kt-poster" id="kt-poster"></div>
+      <div class="kt-btns no-print"><button class="btn btn-gold" type="button" id="kt-p-print">🖨️ Imprimer</button><button class="btn btn-line" type="button" id="kt-p-close">Fermer</button></div>
+    </section>
+  </div>
+</div>
+
+<section class="k-sec" aria-labelledby="faq-fr-h"><h2 id="faq-fr-h">Questions fréquentes</h2><h3>Comment ouvrir l’espace enseignant ?</h3><p>Ouvrez le lien de gestion enregistré à la création de la classe.</p><h3>Que faire si j’ai perdu le lien de gestion ?</h3><p>Il n’y a pas de récupération par e-mail. Vous pouvez ouvrir une nouvelle classe.</p><h3>Puis-je ajouter mes propres questions ?</h3><p>Oui, une ligne par question, jusqu’à 20 questions, avec la bonne et les mauvaises réponses.</p><h3>Peut-on imprimer un entraînement ?</h3><p>Oui, le bouton « Imprimer en fiche » ouvre les questions dans le générateur de fiches d’exercices (en hébreu).</p></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment ouvrir l’espace enseignant ?", "acceptedAnswer": {"@type": "Answer", "text": "Ouvrez le lien de gestion enregistré à la création de la classe."}}, {"@type": "Question", "name": "Que faire si j’ai perdu le lien de gestion ?", "acceptedAnswer": {"@type": "Answer", "text": "Il n’y a pas de récupération par e-mail. Vous pouvez ouvrir une nouvelle classe."}}, {"@type": "Question", "name": "Puis-je ajouter mes propres questions ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, une ligne par question, jusqu’à 20 questions, avec la bonne et les mauvaises réponses."}}, {"@type": "Question", "name": "Peut-on imprimer un entraînement ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, le bouton « Imprimer en fiche » ouvre les questions dans le générateur de fiches d’exercices (en hébreu)."}}]}</script>

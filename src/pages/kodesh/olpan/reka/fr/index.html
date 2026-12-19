@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "reka_fr",
+ "title": "Flouter l’arrière-plan d’une vidéo, sans fond vert | Outils Kodech",
+ "description": "Flouter l’arrière-plan d’une vidéo sur téléphone, ou le remplacer : Jérusalem, Kotel, livres, bougies. Sans fond vert ni application. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#rk-wrap{position:relative;margin:1rem auto 0;max-width:520px;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}#rk-view{display:block;width:100%;height:auto}#rk-out{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.rk-title{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.8rem}.rk-title input{width:100%;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}#rk-fps{position:absolute;top:.5rem;inset-inline-start:.5rem;background:rgba(0,0,0,.55);color:#fff;font-size:.8rem;padding:.15rem .5rem;border-radius:8px}#rk-recdot{position:absolute;top:.5rem;inset-inline-end:.5rem;background:#c33;color:#fff;font-size:.85rem;padding:.15rem .55rem;border-radius:8px}.rk-modes{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.8rem}.rk-modes button[aria-pressed=true]{background:var(--gold,#e6c57e);color:#111}#rk-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.45rem;margin-top:.8rem}#rk-gal button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;aspect-ratio:3/4;cursor:pointer}#rk-gal button[aria-pressed=true]{border-color:var(--gold,#e6c57e)}#rk-gal img{width:100%;height:100%;object-fit:cover;display:block}#rk-gal label{display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:10px;aspect-ratio:3/4;font-size:.8rem;text-align:center;cursor:pointer;padding:.3rem}.rk-row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:.8rem;align-items:center}#rk-state{text-align:center;margin:.7rem 0 0;min-height:1.4em}#rk-result video{width:100%;max-width:520px;display:block;margin:.8rem auto 0;border-radius:12px}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment flouter l’arrière-plan d’une vidéo sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ouvrez la caméra, choisissez « Flou » et le niveau voulu, puis filmez. Sans application et sans fond vert.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on mettre un fond de Jérusalem ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il y a des images de Jérusalem, du Kotel, de livres et de bougies, et aussi une couleur unie au choix.\"}}, {\"@type\": \"Question\", \"name\": \"La vidéo est-elle envoyée sur Internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La vidéo et les photos restent dans le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il un fond vert ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le téléphone reconnaît tout seul la personne et la sépare du fond. La première fois, un modèle d’environ 6 Mo se charge, puis il est gardé.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce qui donne le meilleur résultat ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une lumière face à vous, un mur calme derrière, et ne pas coller au mur. Un court essai montre si les bords sont nets.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ajouter un nom sur la vidéo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez le nom et une deuxième ligne : ils apparaissent en bas de l’image.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-reka-fr.js\" defer></script>",
+ "og_title": "Flouter l’arrière-plan d’une vidéo de cours",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Le studio du rav",
+   "/kodesh/olpan/fr/"
+  ],
+  [
+   "Fond de poche",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Flouter l’arrière-plan d’une vidéo, sans fond vert</h1>
+  <p class="sub">Filmez un cours avec votre téléphone : le fond derrière vous est flouté ou remplacé par une image, sans fond vert. La cuisine, le linge et les enfants restent hors champ.</p>
+</header>
+<div class="tool">
+  <div class="rk-row" id="rk-pre"><button class="btn btn-gold" type="button" id="rk-start">Ouvrir la caméra</button>
+    <select id="rk-face" aria-label="Quelle caméra" class="btn btn-line btn-sm"><option value="user">Caméra avant</option><option value="environment">Caméra arrière</option></select>
+    <select id="rk-shape" aria-label="Format de tournage" class="btn btn-line btn-sm"><option value="v">Vertical (statut)</option><option value="h">Horizontal (YouTube)</option></select></div>
+  <p id="rk-state" aria-live="polite"></p>
+  <div id="rk-wrap" hidden>
+    <canvas id="rk-view" width="540" height="720" aria-label="Aperçu du tournage"></canvas>
+    <canvas id="rk-out" width="540" height="720" aria-hidden="true"></canvas>
+    <span id="rk-fps"></span><span id="rk-recdot" hidden>● Enregistrement</span>
+  </div>
+  <video id="rk-cam" playsinline muted hidden></video>
+  <div id="rk-panel" hidden>
+    <div class="rk-modes" role="group" aria-label="Type de fond">
+      <button class="btn btn-line btn-sm" type="button" data-mode="blur" aria-pressed="true">Flou</button>
+      <button class="btn btn-line btn-sm" type="button" data-mode="img" aria-pressed="false">photo</button>
+      <button class="btn btn-line btn-sm" type="button" data-mode="color" aria-pressed="false">Couleur unie</button>
+      <button class="btn btn-line btn-sm" type="button" data-mode="none" aria-pressed="false">Sans changement</button>
+    </div>
+    <div class="rk-row" id="rk-blurrow"><label for="rk-blur">Niveau de flou</label><input type="range" id="rk-blur" min="4" max="30" value="14"></div>
+    <div class="rk-row" id="rk-colorrow" hidden><label for="rk-color">La couleur</label><input type="color" id="rk-color" value="#1d2b45"></div>
+    <div class="rk-title"><input id="rk-name" maxlength="40" placeholder="Nom (facultatif)" aria-label="Nom dans le bandeau du bas"><input id="rk-sub" maxlength="50" placeholder="Deuxième ligne, ex. : cours sur la paracha" aria-label="Deuxième ligne du bandeau"></div>
+    <div class="rk-row"><button class="btn btn-gold" type="button" id="rk-rec">● Filmer</button><button class="btn btn-line btn-sm" type="button" id="rk-snap">📷 Photo</button><button class="btn btn-line btn-sm" type="button" id="rk-stop">Fermer</button></div>
+    <div id="rk-gal" hidden></div>
+  </div>
+  <div id="rk-result" hidden>
+    <video id="rk-video" controls playsinline></video>
+    <div class="rk-row"><button class="btn btn-gold" type="button" id="rk-share">Partager sur WhatsApp</button><button class="btn btn-line btn-sm" type="button" id="rk-dl">Télécharger</button></div>
+  </div>
+  <p class="disclaimer">Tout se passe sur votre téléphone : la vidéo et les photos ne sont envoyées nulle part. La première fois, un modèle d’environ 6 Mo se charge (une seule fois, il est ensuite gardé). Le mieux : une lumière face à vous et un mur peu chargé derrière. Un décompte de 3 secondes précède le tournage. Les cheveux et les mouvements rapides peuvent paraître un peu flous sur les bords.</p>
+  <p class="disclaimer">Images : Wikimedia Commons, licence CC0 (libre pour tout usage). Fait partie de<a class="gold" href="/kodesh/olpan/fr/">Le studio du rav</a>. Vous voulez un texte sous les yeux ? <a class="gold" href="/kodesh/olpan/prompter/fr/">Au téléprompteur</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Fond de poche : arrière-plan flouté ou remplacé, sans fond vert</h2>
+  <p>Filmez un cours ou un dvar Torah avec votre téléphone : le fond derrière vous est flouté, remplacé par une image de Jérusalem, du Kotel, de livres ou de bougies, ou par une couleur unie. La cuisine, le linge et les enfants restent hors champ. Gratuit, sans inscription, sans publicité et sans application à télécharger.</p>
+  <h3>Comment ça marche sans fond vert</h3>
+  <p>La première fois, un petit modèle d’environ 6 Mo se charge sur le téléphone, puis il est gardé. Le modèle repère à chaque instant où est la personne et où est le fond, et ne remplace que le fond. Tout se passe dans le téléphone : la vidéo et les photos ne sont envoyées nulle part.</p>
+  <h3>Quatre options, et quand choisir chacune</h3>
+  <ul>
+    <li><b>Flou :</b> le plus naturel. On voit que vous êtes chez vous, mais pas ce qu’il y a chez vous. Réglez le niveau avec le curseur.</li>
+    <li><b>Image :</b> Jérusalem, le Kotel, des livres ou des bougies. Idéal pour un court dvar Torah en statut.</li>
+    <li><b>Couleur unie :</b> net et calme, avec de la place pour un bandeau. Bien pour un long cours.</li>
+    <li><b>Sans changement :</b> quand le fond est déjà joli, par exemple une bibliothèque rangée.</li>
+  </ul>
+  <h3>Un bandeau avec le nom</h3>
+  <p>Vous pouvez ajouter en bas un nom et une deuxième ligne, par exemple « cours sur la paracha ». Cela aide celui qui reçoit la vidéo transférée et ne sait pas qui parle. Ce n’est pas obligatoire.</p>
+  <h3>Comment obtenir un bon résultat</h3>
+  <p>Asseyez-vous avec une bonne lumière sur le visage, sans coller au mur. Un mur calme derrière facilite la séparation. Les cheveux et les gestes rapides peuvent paraître un peu flous sur les bords, et un livre tenu en main peut parfois se brouiller : faites donc un court essai. Un décompte de 3 secondes précède chaque prise, pour vous installer et commencer calmement. Pour vérifier la lumière et le son avant de filmer, il y a le <a class="gold" href="/kodesh/olpan/mara/fr/">miroir intelligent</a>.</p>
+  <h3>Vertical ou horizontal</h3>
+  <p>Le vertical convient au statut WhatsApp et aux Shorts. L’horizontal convient à YouTube et à l’ordinateur. Choisissez avant de filmer, car le cadre dépend du format. Filmez une vidéo avec le bouton « Filmer » ou une photo avec « Photo », puis partagez sur WhatsApp ou téléchargez. Vous lisez un texte ? Il y a le <a class="gold" href="/kodesh/olpan/prompter/fr/">téléprompteur</a>.</p>
+  <h3>Pour qui</h3>
+  <p>Pour le rav qui filme un dvar Torah depuis son salon avant Chabbat, l’enseignante qui enregistre un cours pour des élèves malades, le gabbaï qui envoie un message filmé à la communauté, et tous ceux qui ne veulent pas montrer leur maison dans un statut. Pour un appel vidéo en famille aussi, on peut d’abord filmer un court passage avec un fond soigné et l’envoyer en vidéo. Pas besoin de matériel, de pièce spéciale ni de notions de montage : un téléphone, une bonne lumière et une minute d’essai.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les outils Kodech sont construits comme un acte de ’hessed, pour les rabbanim, les gabbaïm, les synagogues et toute la famille. Les images viennent de Wikimedia Commons, sous licence libre pour tout usage. Si vous voulez aider, envoyez la page à un rav ou à un enseignant qui filme chez lui.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment flouter l’arrière-plan d’une vidéo sur téléphone ?</summary><p>Ouvrez la caméra, choisissez « Flou » et le niveau voulu, puis filmez. Sans application et sans fond vert.</p></details>
+  <details><summary>Peut-on mettre un fond de Jérusalem ?</summary><p>Oui. Il y a des images de Jérusalem, du Kotel, de livres et de bougies, et aussi une couleur unie au choix.</p></details>
+  <details><summary>La vidéo est-elle envoyée sur Internet ?</summary><p>Non. La vidéo et les photos restent dans le téléphone.</p></details>
+  <details><summary>Faut-il un fond vert ?</summary><p>Non. Le téléphone reconnaît tout seul la personne et la sépare du fond. La première fois, un modèle d’environ 6 Mo se charge, puis il est gardé.</p></details>
+  <details><summary>Qu’est-ce qui donne le meilleur résultat ?</summary><p>Une lumière face à vous, un mur calme derrière, et ne pas coller au mur. Un court essai montre si les bords sont nets.</p></details>
+  <details><summary>Peut-on ajouter un nom sur la vidéo ?</summary><p>Oui. Écrivez le nom et une deuxième ligne : ils apparaissent en bas de l’image.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

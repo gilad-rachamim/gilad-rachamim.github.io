@@ -1,0 +1,80 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "shiur_fr",
+ "title": "Créer un flyer de cours de Torah : image et page A5 | Les outils de Gilad Rachamim",
+ "description": "Créer un flyer de cours de Torah gratuitement : sujet, orateur, date et lieu. Image pour WhatsApp, texte avec itinéraire et page A5 à afficher.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#si-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.si-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment faire une annonce de cours de Torah ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Indiquez le sujet, l’orateur, la date et le lieu, choisissez le design et le format, puis partagez.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, en A5 ou en PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il une annonce pour une étude à la mémoire d’un proche ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, c’est l’un des types d’annonce.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, gratuit et sans inscription.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-fr.js\" defer></script><script src=\"/assets/shiur-fr.js\" defer></script>",
+ "og_title": "Flyer de cours et de soirée d’étude – gratuit, en une minute",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Flyer de cours",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Créer un flyer de cours de Torah</h1>
+  <p class="sub">Pour un cours, un cours régulier, une soirée d’étude ou une conférence. Sujet, orateur, date et lieu : recevez une image pour le groupe et une page A5 pour la synagogue.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="si-form" novalidate>
+    <div class="si-row">
+      <div class="field"><label for="si-k">Type</label><select id="si-k" name="k"><option value="shiur">Cours</option><option value="kavua">Cours régulier</option><option value="erev">Soirée d’étude</option><option value="harzaa">Conférence</option><option value="siyum">Siyoum et séoudat mitsva</option><option value="limud">Étude à la mémoire de</option><option value="other">Autre</option></select></div>
+      <div class="field" id="si-kother-wrap" hidden><label for="si-kother">Texte du haut</label><input id="si-kother" name="kother" type="text" maxlength="30" placeholder="Kollel du soir"></div>
+    </div>
+    <div class="field"><label for="si-topic">Sujet</label><input id="si-topic" name="topic" type="text" maxlength="60" placeholder="Les lois de Chabbat à la maison"></div>
+    <div class="field"><label for="si-sub">Ligne d’explication <span class="opt">(facultatif)</span></label><input id="si-sub" name="sub" type="text" maxlength="80" placeholder="De la Guemara à la pratique, en termes simples"></div>
+    <div class="field"><label for="si-by">Orateur</label><input id="si-by" name="by" type="text" maxlength="40" placeholder="Rav Moshé Cohen"></div>
+    <div class="si-row">
+      <div class="field"><label for="si-day">Quand</label><input id="si-day" name="day" type="text" maxlength="50" placeholder="Chaque mardi"></div>
+      <div class="field"><label for="si-time">Heure</label><input id="si-time" name="time" type="text" maxlength="20" placeholder="20:30"></div>
+    </div>
+    <div class="field"><label for="si-place">Où</label><input id="si-place" name="place" type="text" maxlength="70" placeholder="Synagogue Ohel Its’hak, rue Herzl 10"></div>
+    <div class="field"><label for="si-note">Ligne supplémentaire <span class="opt">(facultatif)</span></label><input id="si-note" name="note" type="text" maxlength="70" placeholder="Collation légère · hommes et femmes"></div>
+    <div class="field"><label for="si-contact">Contact <span class="opt">(facultatif)</span></label><input id="si-contact" name="contact" type="text" maxlength="50" placeholder="Renseignements : 050-0000000"></div>
+    <div class="si-row">
+      <div class="field"><label for="si-theme">Style</label><select id="si-theme" name="theme"><option value="night">Bleu et or</option><option value="parch">Parchemin</option><option value="black">Noir et or</option><option value="white">Blanc (économise l’encre)</option><option value="sky">Bleu ciel</option><option value="olive">Vert olive</option></select></div>
+      <div class="field"><label for="si-size">Taille</label><select id="si-size" name="size"><option value="square">Carré (groupe)</option><option value="story">Vertical (statut)</option><option value="a5">Page A5</option></select></div>
+    </div>
+  </form>
+  <canvas id="si-canvas" width="1080" height="1080" role="img" aria-label="Aperçu du flyer"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="si-share"><svg class="ic"><use href="#wa"/></svg> Partager l’image</button>
+    <button class="btn btn-line btn-sm" type="button" id="si-print">Imprimer en A5</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="si-wa" target="_blank" rel="noopener">Envoyer en texte sur WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="si-dl">Enregistrer l’image</button>
+    <button class="btn btn-line btn-sm" type="button" id="si-text">Copier le texte</button>
+  </div>
+  <p class="ios-tip" id="si-tip" hidden>L’image est enregistrée sur le téléphone. Ouvrez WhatsApp et joignez-la depuis la galerie.</p>
+  <p class="disclaimer">À l’impression, vous pouvez choisir « Enregistrer au format PDF » et envoyer le fichier. Le flyer est créé sur votre téléphone et n’est pas conservé chez nous.</p>
+  <p class="disclaimer">Fait partie de<a class="gold" href="/kodesh/fr/">Outils juifs</a>. Vous enregistrez le cours ? <a class="gold" href="/kelim/tamlul/shiur/fr/">Transcription d’un cours en texte</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une annonce de cours et de soirée d’étude en une minute</h2>
+  <p>Pour un cours, un cours régulier, une soirée d’étude, une conférence, un siyoum avec séoudat mitsva ou une étude à la mémoire d’un proche. Indiquez le sujet, l’orateur, la date et le lieu, et recevez un flyer mis en page.</p>
+  <h3>Image et page à imprimer</h3>
+  <p>Carré pour le groupe, vertical pour le statut ou page A5 à afficher à la synagogue. Six designs. Vous pouvez aussi l’envoyer en texte sur WhatsApp.</p>
+  <p>Le flyer est créé sur le téléphone et n’est pas conservé chez nous. Vous enregistrez le cours ? <a class="gold" href="/kelim/tamlul/shiur/fr/">Transcription d’un cours en texte</a>. Et une feuille pour les participants : <a class="gold" href="/kodesh/mekorot/fr/">la feuille de sources</a>.</p>
+  <h2>Créer un flyer : ce qu’il faut écrire</h2>
+  <p>Un flyer de cours doit répondre vite aux questions de celui qui le voit : quel sujet, quel orateur, quand et où. Le sujet est l’essentiel, il apparaît donc en grand. Dessous, vous pouvez ajouter une ligne d’explication, par exemple « Les lois de Chabbat en pratique ». Puis l’orateur, le jour et l’heure, le lieu et une ligne comme « hommes et femmes » ou « collation légère ». Enfin un téléphone pour les renseignements. Faites relire le flyer avant l’envoi pour vérifier le jour et l’heure.</p>
+  <h3>Flyer pour un cours régulier ou un événement ponctuel</h3>
+  <p>Pour un cours régulier, préparez un seul flyer et réutilisez-le chaque semaine : envoyez-le au groupe le jour du cours et affichez-le à la synagogue. Pour une soirée d’étude, une conférence, un siyoum avec séoudat mitsva ou une étude à la mémoire d’un proche, choisissez le type adapté. Si l’heure change, corrigez une ligne et renvoyez.</p>
+  <h3>Six designs, trois formats</h3>
+  <p>Bleu et or, parchemin, noir et or, blanc qui économise l’encre, bleu ciel et vert olive. Carré pour le groupe WhatsApp, vertical pour le statut, page A5 à imprimer. Vous pouvez aussi envoyer les détails en texte à qui préfère un message classique. Choisissez selon l’ambiance : festif pour un siyoum, sobre pour une étude à la mémoire d’un proche.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Celui qui donne un cours ou organise une soirée d’étude le fait souvent bénévolement, sans temps ni budget pour un graphiste. L’outil fait partie du projet d’outils de Gilad Rachamim : sans inscription, sans publicité, et le flyer n’est pas conservé chez nous.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment faire une annonce de cours de Torah ?</summary><p>Indiquez le sujet, l’orateur, la date et le lieu, choisissez le design et le format, puis partagez.</p></details>
+  <details><summary>Peut-on imprimer ?</summary><p>Oui, en A5 ou en PDF.</p></details>
+  <details><summary>Existe-t-il une annonce pour une étude à la mémoire d’un proche ?</summary><p>Oui, c’est l’un des types d’annonce.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, gratuit et sans inscription.</p></details>
+</section>
+<!--/seo-txt-->

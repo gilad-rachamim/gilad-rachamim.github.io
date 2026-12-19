@@ -1079,6 +1079,18 @@ def shutaf_wa(code):
 def kesher_band(p, meta):
     if not p.startswith("/kelim/shiduchim/") or meta.get("noindex"):
         return ""
+    if "/fr/" in p:
+        return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">De la fiche à la houppa</h2>'
+                '<p>Quand arrive le « oui », les outils pour la fête vous attendent (pages en hébreu) :</p><div class="actions">'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/erusin/">Invitation de fiançailles (hébreu)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/chatuna/">Invitation de mariage (hébreu)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/ishurim/">Confirmations de présence (hébreu)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/sheva-brachot/">Invitation aux sheva brakhot (hébreu)</a></div></section>'
+                '<section class="k-sec sh-ladder no-print no-app" aria-labelledby="sh-shutaf-h"><h2 id="sh-shutaf-h">Les partenaires du projet reçoivent un cadeau de même valeur</h2>'
+                '<div class="sh-note">Chaque partenaire du projet, quel que soit le montant, reçoit de moi un cadeau de même valeur : écrivez-moi sur WhatsApp le mot <span lang="he" dir="rtl">שותף</span> (partenaire). '
+                'Ainsi le site reste gratuit pour tous ceux qui souhaitent se marier. Une œuvre de bienfaisance, sans but lucratif.</div><div class="actions">'
+                '<a class="btn btn-gold" href="/kelim/shutafim/fr/" data-sh="shutaf">Devenir partenaire du projet</a>'
+                f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">🎁 Écrivez-moi : <span lang="he" dir="rtl">שותף</span></a></div></section>')
     if "/en/" in p:
         return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">From the card to the wedding</h2>'
                 '<p>When the yes comes, the event tools are already waiting (the pages are in Hebrew):</p><div class="actions">'

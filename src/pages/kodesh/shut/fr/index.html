@@ -1,0 +1,76 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "shut_fr",
+ "title": "Questions-réponses de halakha en image pour WhatsApp | Les outils de Gilad Rachamim",
+ "description": "Questions-réponses de halakha en image : collez question et réponse, obtenez un visuel signé pour WhatsApp ou le feuillet. Gratuit et sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#sh-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.sh-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea{min-height:5.5rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment publier des questions-réponses dans un groupe WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez la question et la réponse, choisissez le design et le format, puis partagez l’image.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on numéroter les questions ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Un champ est prévu pour le numéro, afin de publier une série.\"}}, {\"@type\": \"Question\", \"name\": \"Qui est responsable du contenu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Celui qui le signe. L’outil ne fait que la mise en page.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Gratuit et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on l’utiliser pour un feuillet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez le format « Horizontal », enregistrez l’image et insérez-la dans le feuillet.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que ça marche sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone et de l’ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shut-fr.js\" defer></script>",
+ "og_title": "Questions-réponses de halakha en image, mises en page",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Questions-réponses de halakha",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Questions-réponses de halakha en image</h1>
+  <p class="sub">Collez une question et sa réponse, et recevez une image soignée pour le groupe, le statut ou le feuillet, numérotée et signée par vous.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="sh-form" novalidate>
+    <div class="field"><label for="sh-q">La question</label><textarea id="sh-q" name="q" required maxlength="700" placeholder="Peut-on bénir les lumières après le coucher du soleil ?"></textarea></div>
+    <div class="field"><label for="sh-a">La réponse</label><textarea id="sh-a" name="a" required maxlength="1400" placeholder="Écrivez ici la réponse, avec vos mots."></textarea></div>
+    <div class="sh-row">
+      <div class="field"><label for="sh-head">Titre</label><input id="sh-head" name="head" type="text" maxlength="30" placeholder="Question et réponse"></div>
+      <div class="field"><label for="sh-num">Numéro <span class="opt">(facultatif)</span></label><input id="sh-num" name="num" type="text" maxlength="8" placeholder="12"></div>
+    </div>
+    <div class="field"><label for="sh-sig">Signature <span class="opt">(Nom du rav ou de la communauté)</span></label><input id="sh-sig" name="sig" type="text" maxlength="50" placeholder="Rav Moché Cohen · communauté Ohel Its’hak"></div>
+    <div class="sh-row">
+      <div class="field"><label for="sh-theme">Style</label><select id="sh-theme" name="theme"><option value="night">Bleu et or</option><option value="parch">Parchemin</option><option value="black">Noir et or</option></select></div>
+      <div class="field"><label for="sh-size">Taille</label><select id="sh-size" name="size"><option value="square">Carré (groupe)</option><option value="story">Vertical (statut)</option><option value="wide">Horizontal (feuillet)</option></select></div>
+    </div>
+    <div class="field"><label for="sh-foot">Petite ligne en bas <span class="opt">(facultatif)</span></label><input id="sh-foot" name="foot" type="text" maxlength="60" placeholder="Pour rejoindre le groupe : 050-0000000"></div>
+  </form>
+  <canvas id="sh-canvas" width="1080" height="1080" role="img" aria-label="Aperçu de la carte question-réponse"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="sh-share"><svg class="ic"><use href="#wa"/></svg> Partager l’image</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-dl">Enregistrer l’image</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-text">Copier le texte</button>
+  </div>
+  <p class="ios-tip" id="sh-tip" hidden>L’image est enregistrée sur le téléphone. Ouvrez WhatsApp et joignez-la depuis la galerie.</p>
+  <p class="disclaimer">Le contenu halakhique engage celui qui le signe. L’image est créée sur votre téléphone et n’est pas conservée chez nous.</p>
+  <p class="disclaimer">Fait partie de<a class="gold" href="/kodesh/fr/">Outils juifs</a>. Envie d’un autre design ? <a class="gold" href="/kelim/bakasha/fr/">Dites-le-moi</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une question et sa réponse en image pour le groupe</h2>
+  <p>Collez la question et la réponse, ajoutez un titre, un numéro et une signature, et recevez une image pour le groupe WhatsApp, le statut ou le feuillet. Trois designs : bleu et or, parchemin, noir et or.</p>
+  <h3>Dans tous les formats</h3>
+  <p>Carré pour le groupe, vertical pour le statut ou horizontal pour le feuillet. Partagez directement, enregistrez l’image ou copiez en texte.</p>
+  <p>Le contenu halakhique engage celui qui le signe, et pour toute question pratique on interroge le rav. L’image est créée sur le téléphone et n’est pas conservée chez nous. Aussi : <a class="gold" href="/kodesh/dvar-torah/fr/">Dvar Torah mis en page</a> et<a class="gold" href="/kodesh/psak/fr/">de la source à la décision</a>.</p>
+  <h3>La question de la semaine</h3>
+  <p>Beaucoup de rabbanim répondent à une question par semaine dans le groupe de la communauté. Un numéro dans le champ « Numéro » en fait une série, « question 12 », et la communauté attend la suivante. La signature en bas montre qui a répondu.</p>
+  <h3>Écrire court</h3>
+  <p>En image, une réponse de quelques lignes est lue jusqu’au bout. Si elle est longue, envoyez une image avec la réponse résumée, puis le texte complet grâce au bouton « Copier le texte ».</p>
+  <h3>Trois formats</h3>
+  <p>Carré pour un groupe WhatsApp, vertical pour le statut, horizontal pour le feuillet imprimé. La même question-réponse peut être enregistrée dans tous les formats. Ainsi ceux qui n’ont rien demandé apprennent aussi, et les bonnes questions atteignent tout le monde.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les outils Kodech sont un acte de ’hessed, pour les rabbanim, les gabbaïm, les synagogues et toute la famille : sans paiement, sans publicité et sans inscription. Si vous voulez aider, envoyez la page à quelqu’un à qui elle peut servir.</p>
+  <h3>Des questions-réponses qui vont loin</h3>
+  <p>Une image avec une question et une réponse courte se transmet bien plus qu’un lien vers un long cours. Choisissez une question pratique de la semaine, que les gens se posent vraiment, et répondez en trois ou quatre lignes, avec la référence à la fin. Et pour la synthèse complète d’une souguia : <a class="gold" href="/kodesh/psak/fr/">de la source à la décision</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment publier des questions-réponses dans un groupe WhatsApp ?</summary><p>Collez la question et la réponse, choisissez le design et le format, puis partagez l’image.</p></details>
+  <details><summary>Peut-on numéroter les questions ?</summary><p>Oui. Un champ est prévu pour le numéro, afin de publier une série.</p></details>
+  <details><summary>Qui est responsable du contenu ?</summary><p>Celui qui le signe. L’outil ne fait que la mise en page.</p></details>
+  <details><summary>Est-ce payant ?</summary><p>Non. Gratuit et sans inscription.</p></details>
+  <details><summary>Peut-on l’utiliser pour un feuillet ?</summary><p>Oui. Choisissez le format « Horizontal », enregistrez l’image et insérez-la dans le feuillet.</p></details>
+  <details><summary>Est-ce que ça marche sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone et de l’ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->
