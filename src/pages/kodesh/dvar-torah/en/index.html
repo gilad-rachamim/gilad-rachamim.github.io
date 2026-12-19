@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "dvar_torah_en",
+ "title": "Dvar Torah Maker: Print an A4 Page or Share a WhatsApp Image",
+ "description": "Dvar Torah for the weekly portion, designed: paste a title and text, add the rabbi and synagogue, pick a design, and get an A4 page and a WhatsApp image.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#dt-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.dt-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#dt-body{min-height:11rem}#dt-print{display:none}@media print{@page{size:A4;margin:16mm}html,body{background:#fff!important;color:#111!important}body *{visibility:hidden}#dt-print,#dt-print *{visibility:visible}#dt-print{display:block;position:absolute;top:0;right:0;left:0}.topbar,.site-foot,.k-hero,.crumbs,#dt-form,#dt-canvas,.share-row,.disclaimer,.ios-tip{display:none!important}#dt-print .pg{direction:rtl;font-family:'Assistant',Arial,sans-serif;color:#111;border:2px solid var(--pf);outline:1px solid var(--pf);outline-offset:-8px;padding:12mm 14mm;min-height:250mm;box-sizing:border-box;position:relative}#dt-print .bsd{font-size:11pt;color:var(--pf)}#dt-print .par{text-align:center;font-size:13pt;color:var(--pf);font-weight:600;margin-top:4mm}#dt-print h1{text-align:center;font-family:'Frank Ruhl Libre',David,serif;font-size:26pt;color:var(--pc);margin:3mm 0 0}#dt-print .rule{width:40mm;height:1.5px;background:var(--pf);margin:5mm auto 7mm}#dt-print p{font-size:13.5pt;line-height:1.75;margin:0 0 4mm;text-align:justify}#dt-print .sig{text-align:center;font-family:'Frank Ruhl Libre',David,serif;font-size:16pt;font-weight:700;color:var(--pc);margin-top:9mm}#dt-print .ft{text-align:center;font-size:9pt;color:#777;margin-top:6mm}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I design a dvar Torah for printing?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste a title and text, add the rabbi's name and the synagogue, choose a design, and print it on A4.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send it as an image on WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, as a square for a group or in a tall format for a status.\"}}, {\"@type\": \"Question\", \"name\": \"Can I save it as a PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In the print window choose \\\"Save as PDF\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool write a dvar Torah for the portion?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. You write or paste your own dvar Torah, and the tool designs it into a page and an image.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on your phone and your computer, and there is nothing to install.\"}},{\"@type\": \"Question\", \"name\": \"Can I write my dvar Torah in English?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can type or paste text in any language. The tool was built for Hebrew, so the image and the printed page are laid out from right to left and English text is aligned to the right edge. Check the preview before you share.\"}},{\"@type\": \"Question\", \"name\": \"How long can the dvar Torah be?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The text box takes up to 6,000 characters. In the image, the font shrinks automatically to fit the text, and the printed A4 page has the full text.\"}},{\"@type\": \"Question\", \"name\": \"Does the tool store my text?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The text stays in your browser on your phone or computer. It is not sent to a server and it is not stored by us.\"}},{\"@type\": \"Question\", \"name\": \"What size is the image?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The square image is 1080 by 1080 pixels, for a WhatsApp group. The tall image is 1080 by 1920 pixels, for a status.\"}}]}</script>",
+ "foot": "<script src=\"/assets/dvar-en.js\" defer></script>",
+ "og_title": "Dvar Torah, Designed - A Page to Print and an Image for WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Designed dvar Torah",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Dvar Torah for the Weekly Portion, Designed for Print and WhatsApp</h1>
+  <p class="sub">Paste a title and text, add the rabbi's name and the synagogue, and choose a design. You get an A4 page to print and an image for a group and for your status.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="dt-form" novalidate>
+    <div class="dt-row">
+      <div class="field"><label for="dt-par">Torah portion or holiday <span class="opt">(optional)</span></label><input id="dt-par" name="par" type="text" maxlength="40" placeholder="Parashat Lech Lecha"></div>
+      <div class="field"><label for="dt-title">Title</label><input id="dt-title" name="title" type="text" maxlength="60" placeholder="Lech Lecha - walking toward yourself"></div>
+    </div>
+    <div class="field"><label for="dt-body">The dvar Torah</label><textarea id="dt-body" name="body" required maxlength="6000" placeholder="Paste the text here. A blank line starts a new paragraph. In the image the font shrinks by itself so that everything fits, and the printed page has the full text."></textarea></div>
+    <div class="dt-row">
+      <div class="field"><label for="dt-rav">Rabbi's name</label><input id="dt-rav" name="rav" type="text" maxlength="40" placeholder="Rabbi Moshe Cohen"></div>
+      <div class="field"><label for="dt-shul">Synagogue or community</label><input id="dt-shul" name="shul" type="text" maxlength="40" placeholder="Ohel Yitzchak Synagogue"></div>
+    </div>
+    <div class="dt-row">
+      <div class="field"><label for="dt-theme">Design</label><select id="dt-theme" name="theme"><option value="night">Blue and gold</option><option value="parch">Parchment</option><option value="black">Black and gold</option><option value="white">Clean white (saves ink)</option></select></div>
+      <div class="field"><label for="dt-size">Image size</label><select id="dt-size" name="size"><option value="square">Square (group)</option><option value="story">Tall (status)</option></select></div>
+    </div>
+    <div class="field"><label for="dt-foot">Small line at the bottom <span class="opt">(optional)</span></label><input id="dt-foot" name="foot" type="text" maxlength="60" placeholder="In memory of... / To join the group: 050-0000000"></div>
+  </form>
+  <canvas id="dt-canvas" width="1080" height="1080" role="img" aria-label="Preview of the dvar Torah image"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dt-share"><svg class="ic"><use href="#wa"/></svg> Share the image</button>
+    <button class="btn btn-line btn-sm" type="button" id="dt-printbtn">Print A4 page</button>
+    <button class="btn btn-line btn-sm" type="button" id="dt-dl">Save the image</button>
+    <button class="btn btn-line btn-sm" type="button" id="dt-text">Copy as text</button>
+  </div>
+  <p class="ios-tip" id="dt-tip" hidden>The image was saved to your phone. Now open WhatsApp and attach it from the gallery.</p>
+  <p class="disclaimer">When you print, you can choose "Save as PDF" and send the file. The text stays on your phone and is not stored by us.</p>
+  <p class="disclaimer">Part of the <a class="gold" href="/kodesh/">Jewish tools (Hebrew)</a>. Want another design?  <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+  <div id="dt-print" aria-hidden="true"></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A dvar Torah for Shabbat, designed and ready</h2>
+  <p>Did you write a dvar Torah for the weekly portion or for a holiday, and want to hand it out in the synagogue and in groups? Paste a title and text, add the rabbi's name and the synagogue, and get a designed A4 page to print and an image for WhatsApp and for your status.</p>
+  <h3>Four designs</h3>
+  <p>Blue and gold, parchment, black and gold, and clean white that saves ink. The image comes as a square for a group or in a tall format for a status. You can save as a PDF and send it.</p>
+  <p>The text stays on your phone and is not stored by us. More for rabbis: <a class="gold" href="/kodesh/alon/">A shiur for the bulletin (Hebrew)</a>, <a class="gold" href="/kodesh/post/">A designed post (Hebrew)</a> and<a class="gold" href="/kodesh/video/">From a written shiur to a video (Hebrew)</a>.</p>
+  <h3>What you get</h3>
+  <p>After you paste the text you get two things from the same content: an A4 page to print, to hand out in the synagogue or hang on the notice board, and an image to send to groups. The image comes out square, which suits a WhatsApp group, or tall, which suits a status. The "Copy as text" button also gives you a plain version, for someone who prefers to send words and not a picture.</p>
+  <h3>Tips for a short dvar Torah</h3>
+  <p>A dvar Torah that gets read to the end is usually short: one idea from the portion, one source, and one sentence to take into Shabbat. A short title helps, and a line at the bottom with the name of the rabbi and the community reminds the reader where it came from. The tool does not write the dvar Torah. It designs what you wrote.</p>
+  <h3>Which design to choose</h3>
+  <p>Blue and gold and parchment suit Shabbat and holidays, black and gold suits an event or a memorial, and clean white saves ink when you print dozens of copies. In the "Torah portion or holiday" field, write the name of the portion, and it appears at the top of the page. In the small line at the bottom you can write a dedication, for example in memory of someone. The text stays on your phone and is not sent to any server.</p>
+  <h3>Free, for everyone's benefit</h3>
+  <p>There is no payment, subscription or ads here, and no need to sign up. The page is built so that anyone can use it easily, from a phone or a computer. If it helped you, share it with your community or your family.</p>
+  <h3>Who uses this page</h3><p>Rabbis who hand out a dvar Torah in the synagogue every Shabbat, gabbaim who prepare the bulletin, yeshiva students who write a short idea on the portion, a bar mitzvah boy who wants to hand out his speech to his guests, and parents who write a short dvar Torah for the Shabbat table. They all write the content themselves, and the page makes sure it looks tidy and pleasant to read.</p><h3>A simple weekly routine</h3><p>On Wednesday or Thursday you write the dvar Torah, in Word, in your phone notes or in a WhatsApp message to yourself. Copy the title and the text here, choose a design, and save the image. Send the image to the groups the same day, so there is time to read it before Shabbat, and on Friday print as many A4 copies as you need for the worshippers. Once you have entered the rabbi's name and the synagogue, next week you only need to replace the text and the name of the portion.</p><h3>A dvar Torah for a memorial and for a celebration</h3><p>The page also suits a dvar Torah said at a memorial, at Sheva Brachot, at a brit or at the completion of a tractate. For a memorial choose the black and gold design, and in the small line at the bottom write "In memory of" and the name. For a celebration choose blue and gold or parchment, and write the names of the family in the small line. Send the image to the family group, and put the printed page on the tables.</p><h3>Before you send</h3><p>Read the text once on the screen, at the size in which it will be printed. Check the name of the portion and the name of the rabbi, and make sure there are no spelling mistakes in the verses and the sources. If the text is long, it is worth shortening it to one clear idea: a page that is read to the end is worth more than a full page that nobody finishes.</p>
+  <h3>A dvar Torah for children</h3><p>Children who write their first dvar Torah, for kindergarten, for class or for the Shabbat table, enjoy seeing it designed like the rabbi's. It helps to guide them to write three sentences: what happens in the portion, what we learned from it, and how we will put it into practice this week. Copy it here, choose a colorful design, write the child's name in the small line, and print. You can hang the page on the fridge, send it to grandma and grandpa on WhatsApp, or keep it in a folder, and by the end of the year the child has a small book of their own on all the portions. Kindergarten and school teachers can also use the page to prepare a short, clear weekly portion sheet for the children.</p>
+  <p>The tool is free, with no sign-up and no ads, and your text stays with you, on your phone or computer. You can come back every week, for the next portion, and prepare a new dvar Torah in a few minutes.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>What this dvar Torah maker does</h2>
+<p>This page turns a dvar Torah that you wrote into two things: a designed A4 page for printing and an image for WhatsApp. It does not write or check the content. You paste your own text, and the tool sets it in a frame with a title, the name of the Torah portion or holiday, the rabbi and the community.</p>
+<h3>The fields</h3>
+<p>You can fill in the Torah portion or holiday (up to 40 characters), a title (up to 60), the text of the dvar Torah (up to 6,000 characters), the name of the rabbi (up to 40), the synagogue or community (up to 40), and a small line at the bottom (up to 60). Only the text is required. The page remembers the rabbi, the synagogue, the design, the size and the bottom line on your device, so next week you only change the title and the text.</p>
+<h3>Image sizes and sharing</h3>
+<p>The image is a PNG. The square size is 1080 by 1080 pixels and suits a WhatsApp group. The tall size is 1080 by 1920 pixels and suits a status. On a phone, the "Share the image" button opens your phone's share sheet. If your browser cannot share an image, the image is saved instead, and you attach it from the gallery. You can also save the image, or copy the dvar Torah as plain text.</p>
+<h3>Printing and PDF</h3>
+<p>"Print A4 page" opens the print window with the full text on an A4 page. In the print window you can choose "Save as PDF" and send the file. In the image, the font shrinks automatically when the text is long, so everything fits; the printed page keeps the full text.</p>
+<h3>English text and right-to-left layout</h3>
+<p>The tool was built for Hebrew, and the picture and the printed page are laid out from right to left. You can type your dvar Torah in English or in any other language, and it will appear, but it is aligned to the right edge and the page header has the Hebrew abbreviation of B'siyata Dishmaya. Check the preview before you share.</p>
+<h3>Privacy</h3>
+<p>Your text stays in your browser. It is not sent to a server and it is not stored by us.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I design a dvar Torah for printing?</summary><p>Paste a title and text, add the rabbi's name and the synagogue, choose a design, and print it on A4.</p></details>
+  <details><summary>Can I send it as an image on WhatsApp?</summary><p>Yes, as a square for a group or in a tall format for a status.</p></details>
+  <details><summary>Can I save it as a PDF?</summary><p>Yes. In the print window choose "Save as PDF".</p></details>
+  <details><summary>Is it free?</summary><p>Yes, with no sign-up.</p></details>
+  <details><summary>Does the tool write a dvar Torah for the portion?</summary><p>No. You write or paste your own dvar Torah, and the tool designs it into a page and an image.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes. The page opens in the browser on your phone and your computer, and there is nothing to install.</p></details>
+  <details><summary>Can I write my dvar Torah in English?</summary><p>Yes. You can type or paste text in any language. The tool was built for Hebrew, so the image and the printed page are laid out from right to left and English text is aligned to the right edge. Check the preview before you share.</p></details>
+  <details><summary>How long can the dvar Torah be?</summary><p>The text box takes up to 6,000 characters. In the image, the font shrinks automatically to fit the text, and the printed A4 page has the full text.</p></details>
+  <details><summary>Does the tool store my text?</summary><p>No. The text stays in your browser on your phone or computer. It is not sent to a server and it is not stored by us.</p></details>
+  <details><summary>What size is the image?</summary><p>The square image is 1080 by 1080 pixels, for a WhatsApp group. The tall image is 1080 by 1920 pixels, for a status.</p></details>
+</section>
+<!--/seo-txt-->
