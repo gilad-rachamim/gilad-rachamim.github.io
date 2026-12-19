@@ -1,0 +1,115 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "rega",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "rega_fr",
+ "title": "Exercice d’ancrage 5 4 3 2 1 et écran pour les moments durs | Les outils de Gilad Rachamim",
+ "description": "Exercice d’ancrage 5 4 3 2 1 et crise d’angoisse : respiration 4-7-8 animée, vos phrases, trois proches à appeler et des lignes d’écoute. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Que faire pendant une crise d’angoisse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ouvrez cet écran et appuyez sur « Respirer ensemble ». Suivez le cercle, lisez les phrases que vous vous êtes écrites et, au besoin, appelez l’un de vos proches ou une ligne d’écoute. Vous n’avez pas à tout faire. Un seul pas suffit.\"}}, {\"@type\": \"Question\", \"name\": \"Comment fonctionne la respiration 4-7-8 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Inspirez par le nez 4 secondes, retenez 7, puis expirez lentement par la bouche 8. Le cercle grandit et rétrécit à ce rythme : pas besoin de compter. Si 7 secondes, c’est trop long pour le moment, respirez aussi lentement que possible. Il n’y a pas de mauvaise façon.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’écrire dans les phrases pour soi-même ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Des phrases courtes, avec vos mots, qui vous ont déjà aidé ou que vous aimeriez entendre. Par exemple : « C’est un instant. Il va passer. », « J’ai déjà traversé ces moments, et je les ai surmontés. » ou « Sortir un instant. Prendre l’air. » Écrivez-les dans un bon moment : elles vous attendront ici.\"}}, {\"@type\": \"Question\", \"name\": \"Quelqu’un voit-il ce que j’ai écrit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Les phrases et les contacts sont enregistrés uniquement sur votre téléphone. Vous pouvez en garder une copie dans un fichier, et tout effacer du téléphone en un clic.\"}}, {\"@type\": \"Question\", \"name\": \"L’écran fonctionne-t-il sans Internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Après une première ouverture, il s’affiche même sans réseau. Ajoutez-le à l’écran d’accueil de votre téléphone pour l’avoir sous la main.\"}}, {\"@type\": \"Question\", \"name\": \"Qui contacter quand je n’ai personne à appeler ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La page propose des lignes d’écoute : ERAN au 1201, 24 h/24, et aussi sur WhatsApp si parler est difficile ; SAHAR pour une conversation écrite, sans donner son nom ; Nefesh Ahat pour les blessés de Tsahal et les combattants ; et NATAL pour les victimes de traumatismes liés au conflit et leurs familles.\"}}, {\"@type\": \"Question\", \"name\": \"Quand faut-il une aide d’urgence ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En cas de danger immédiat, pour vous ou pour quelqu’un d’autre, appelez le Magen David Adom, 101. Si des pensées de vous faire du mal apparaissent, ne restez pas seul avec elles : appelez maintenant et demandez à quelqu’un d’être auprès de vous.\"}}, {\"@type\": \"Question\", \"name\": \"L’écran remplace-t-il un traitement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il sert à aider dans l’instant. Si ces moments reviennent, parlez-en à votre médecin de famille ou à un professionnel de la santé mentale.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L’outil est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/rega-core-fr.js\" defer></script>",
+ "og_title": "Exercice d’ancrage 5 4 3 2 1 et moment difficile",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Moment difficile",
+   null
+  ]
+ ]
+} -->
+<div class="rega" id="rega">
+  <h1>Exercice d’ancrage 5 4 3 2 1 : je suis là, avec vous</h1>
+  <p class="hello">Rien à expliquer.<br>Prenons un instant, ensemble.</p>
+
+  <div class="breath" id="breath" aria-hidden="true"><span class="ring"></span><span class="ball"></span><span class="say"></span></div>
+  <p class="breath-cap" id="breath-cap" aria-live="polite">Inspirez 4 secondes, retenez 7, expirez lentement 8.</p>
+  <button class="big-btn calm" type="button" id="breath-go">Respirer ensemble</button>
+
+  <section class="rega-sec" aria-labelledby="w-h">
+    <h2 id="w-h">Ce que vous vous êtes écrit</h2>
+    <div class="mywords" id="mywords"><blockquote>C’est un instant. Il va passer.</blockquote></div>
+  </section>
+
+  <section class="rega-sec" id="rega-letter" hidden aria-labelledby="l-h">
+    <h2 id="l-h">Une lettre de vous, écrite dans un bon moment</h2>
+    <div class="letter"></div>
+  </section>
+
+  <section class="rega-sec" aria-labelledby="p-h">
+    <h2 id="p-h">Vous pouvez appeler</h2>
+    <div class="people" id="mypeople"></div>
+  </section>
+
+  <section class="rega-sec" aria-labelledby="h-h">
+    <h2 id="h-h">Lignes d’écoute, à toute heure</h2>
+    <div class="lines">
+      <a href="tel:*8944" data-line="8944"><b>*8944</b><span>Nefesh Ahat</span><small>Ligne de soutien pour les blessés de Tsahal, les combattants et les personnes souffrant de trauma de guerre. 24 h/24.</small></a>
+      <a href="tel:1201" data-line="1201"><b>1201</b><span>ERAN</span><small>Premiers secours psychologiques. 24 h/24.</small></a>
+      <a href="https://wa.me/972528451201" data-line="eran-wa"><b>💬</b><span>ERAN sur WhatsApp</span><small>052-845-1201, si parler est trop difficile en ce moment.</small></a>
+      <a href="tel:*3362" data-line="3362"><b>*3362</b><span>NATAL</span><small>Aide psychologique aux victimes de traumatismes liés au conflit, et à leurs familles.</small></a>
+      <a href="https://sahar.org.il" target="_blank" rel="noopener" data-line="sahar"><b>⌨️</b><span>SAHAR</span><small>Conversation écrite, par chat sur le site, sans donner son nom.</small></a>
+      <a class="urgent" href="tel:101" data-line="101"><b>101</b><span>Magen David Adom</span><small>En cas de danger immédiat, pour vous ou pour quelqu’un d’autre.</small></a>
+    </div>
+    <p class="note" style="text-align:center;margin-top:.8rem">Si des pensées de vous faire du mal apparaissent, ne restez pas seul avec elles. Appelez maintenant et demandez à quelqu’un d’être auprès de vous.</p>
+  </section>
+
+  <details class="edit-box" id="rega-edit-wrap">
+    <summary>Préparer cet écran à l’avance (dans un bon moment)</summary>
+    <form id="rega-edit" class="lead-form">
+      <p class="note">Écrivez quand vous en avez la force : tout vous attendra ici au moment voulu. Tout est enregistré uniquement sur votre téléphone.</p>
+      <div class="field"><span class="label">Les phrases qui m’aident <span class="opt">(avec vos mots)</span></span>
+        <div class="rows">
+          <input type="text" data-word maxlength="160" placeholder="Par ex. : Le corps se souvient. J’ai le droit de laisser faire.">
+          <input type="text" data-word maxlength="160" placeholder="Par ex. : J’ai déjà traversé ces moments, et je les ai surmontés.">
+          <input type="text" data-word maxlength="160" placeholder="Par ex. : Sortir un instant. Prendre l’air.">
+        </div></div>
+      <div class="field"><span class="label">Trois personnes que vous pouvez appeler</span>
+        <div class="rows">
+          <div class="row2"><input type="text" data-person="0" data-k="n" placeholder="Nom" maxlength="40"><input type="tel" data-person="0" data-k="p" placeholder="Téléphone" dir="ltr" style="text-align:right" maxlength="20"></div>
+          <div class="row2"><input type="text" data-person="1" data-k="n" placeholder="Nom" maxlength="40"><input type="tel" data-person="1" data-k="p" placeholder="Téléphone" dir="ltr" style="text-align:right" maxlength="20"></div>
+          <div class="row2"><input type="text" data-person="2" data-k="n" placeholder="Nom" maxlength="40"><input type="tel" data-person="2" data-k="p" placeholder="Téléphone" dir="ltr" style="text-align:right" maxlength="20"></div>
+        </div>
+        <button class="linkish" type="button" id="rega-import">Copier depuis ma « Carte de soutien »</button></div>
+      <button class="btn btn-gold btn-block" type="submit">Enregistrer</button>
+      <p class="saved" id="rega-saved" role="status"></p>
+      <p class="note">Envie d’une lettre qui vous attende ici ? <a class="gold" href="/nefesh/michtav/fr/">Lettre à moi-même pour la prochaine fois</a></p>
+    </form>
+    <div class="data-acts"><button class="linkish" type="button" data-export="words,people" data-name="Moment difficile">Enregistrer une copie dans un fichier</button><button class="linkish" type="button" data-wipe="words,people">Effacer du téléphone</button></div>
+  </details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Crise d’angoisse : un écran pour ce moment</h2>
+  <p>Une crise d’angoisse peut survenir d’un coup. Le cœur bat vite, le souffle devient court, la poitrine se serre, la tête tourne, ou l’on a l’impression qu’une chose terrible va arriver. C’est très effrayant, et vous n’êtes pas seul à le vivre. Beaucoup décrivent une vague qui monte, atteint son sommet puis redescend lentement. Cet écran a été conçu pour ce moment : pas d’explications à lire, rien à décider. On respire ensemble, on lit une phrase qu’on s’est écrite et, au besoin, on appelle quelqu’un.</p>
+  <p>Si vous avez une douleur dans la poitrine et ne savez pas ce qui se passe, ou en cas de danger immédiat, n’attendez pas : appelez le Magen David Adom, 101.</p>
+  <h3>Respirer lentement, ensemble</h3>
+  <p>Appuyez sur « Respirer ensemble » et le cercle à l’écran grandit puis rétrécit. Inspirez quand il grandit, retenez, puis expirez lentement quand il rétrécit. La longue expiration est la partie importante. Pas besoin de compter ni de réussir : si le rythme est trop long pour le moment, respirez aussi lentement que possible et laissez le cercle vous guider. Vous pouvez poser une main sur le ventre et le sentir monter et descendre. D’autres rythmes se trouvent sur la page <a class="gold" href="/nefesh/neshima/fr/">Respiration anti stress</a>.</p>
+  <h3>Vos mots, écrits dans un bon moment</h3>
+  <p>Dans un moment difficile, il est dur de trouver les mots. C’est pourquoi on les écrit à l’avance, un jour ordinaire, quand on a de la force. Ce peuvent être des phrases qui vous ont déjà aidé, ou des phrases que vous aimeriez que quelqu’un vous dise. Elles vous attendront ici, en haut de l’écran, au moment où vous en aurez besoin. Vous pouvez aussi écrire une <a class="gold" href="/nefesh/michtav/fr/">lettre à vous-même pour la prochaine fois</a>, qui s’affichera ici.</p>
+  <h3>Trois personnes que vous pouvez appeler</h3>
+  <p>Choisissez à l’avance trois personnes que vous pouvez appeler même au milieu de la nuit, et même sans rien expliquer. Inutile de savoir quoi dire. Il suffit de dire : « Ça ne va pas, reste en ligne avec moi. » Vous pouvez les copier depuis la<a class="gold" href="/nefesh/tmicha/">Carte de soutien (en hébreu)</a>, si vous l’avez déjà remplie.</p>
+  <h3>Des lignes d’écoute quand il n’y a personne à appeler</h3>
+  <p>En bas de l’écran figurent des lignes d’écoute. Certaines répondent à toute heure, et on peut aussi écrire sur WhatsApp ou par chat, sans donner son nom, quand parler est trop difficile. La personne qui répond ne vous presse pas et ne vous juge pas. Elle reste simplement avec vous.</p>
+  <h3>Une fois la vague passée</h3>
+  <p>Après un tel moment, le corps est fatigué. Buvez de l’eau, restez assis au calme quelques minutes et, si possible, racontez à un proche ce qui s’est passé. Si ces moments reviennent, parlez-en à votre médecin de famille ou à un professionnel de la santé mentale. Ce n’est pas un signe de faiblesse : c’est prendre soin de vous.</p>
+  <h3>Enregistré chez vous uniquement</h3>
+  <p>Tout ce que vous avez écrit reste uniquement sur votre téléphone. Personne ne le voit, et vous pouvez tout effacer en un clic. L’écran est gratuit, sans inscription ni publicité, et s’ouvre même sans Internet. Ajoutez-le à l’écran d’accueil pour l’avoir sous la main. D’autres outils calmes : <a class="gold" href="/nefesh/koach/fr/">la jauge d’énergie</a> et<a class="gold" href="/nefesh/hayom/fr/">La chose importante du jour</a>.</p>
+</section>
+<section class="k-sec"><h2>L’exercice d’ancrage 5 4 3 2 1, pas à pas</h2><p>C’est un exercice simple pour revenir à ce qui vous entoure. Regardez autour de vous et nommez intérieurement cinq choses que vous voyez : tout compte. Puis quatre choses que vous pouvez toucher : un vêtement, la chaise, le sol sous vos pieds. Trois choses que vous entendez, proches ou lointaines. Deux odeurs, ou le souvenir d’une odeur que vous aimez. Enfin un goût : une gorgée d’eau, ou simplement le goût présent dans votre bouche. Inutile d’aller vite ou de tout réussir ; vous pouvez recommencer. C’est une aide pour l’instant présent, pas un traitement.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Que faire pendant une crise d’angoisse ?</summary><p>Ouvrez cet écran et appuyez sur « Respirer ensemble ». Suivez le cercle, lisez les phrases que vous vous êtes écrites et, au besoin, appelez l’un de vos proches ou une ligne d’écoute. Vous n’avez pas à tout faire. Un seul pas suffit.</p></details>
+  <details><summary>Comment fonctionne la respiration 4-7-8 ?</summary><p>Inspirez par le nez 4 secondes, retenez 7, puis expirez lentement par la bouche 8. Le cercle grandit et rétrécit à ce rythme : pas besoin de compter. Si 7 secondes, c’est trop long pour le moment, respirez aussi lentement que possible. Il n’y a pas de mauvaise façon.</p></details>
+  <details><summary>Qu’écrire dans les phrases pour soi-même ?</summary><p>Des phrases courtes, avec vos mots, qui vous ont déjà aidé ou que vous aimeriez entendre. Par exemple : « C’est un instant. Il va passer. », « J’ai déjà traversé ces moments, et je les ai surmontés. » ou « Sortir un instant. Prendre l’air. » Écrivez-les dans un bon moment : elles vous attendront ici.</p></details>
+  <details><summary>Quelqu’un voit-il ce que j’ai écrit ?</summary><p>Non. Les phrases et les contacts sont enregistrés uniquement sur votre téléphone. Vous pouvez en garder une copie dans un fichier, et tout effacer du téléphone en un clic.</p></details>
+  <details><summary>L’écran fonctionne-t-il sans Internet ?</summary><p>Oui. Après une première ouverture, il s’affiche même sans réseau. Ajoutez-le à l’écran d’accueil de votre téléphone pour l’avoir sous la main.</p></details>
+  <details><summary>Qui contacter quand je n’ai personne à appeler ?</summary><p>La page propose des lignes d’écoute : ERAN au 1201, 24 h/24, et aussi sur WhatsApp si parler est difficile ; SAHAR pour une conversation écrite, sans donner son nom ; Nefesh Ahat pour les blessés de Tsahal et les combattants ; et NATAL pour les victimes de traumatismes liés au conflit et leurs familles.</p></details>
+  <details><summary>Quand faut-il une aide d’urgence ?</summary><p>En cas de danger immédiat, pour vous ou pour quelqu’un d’autre, appelez le Magen David Adom, 101. Si des pensées de vous faire du mal apparaissent, ne restez pas seul avec elles : appelez maintenant et demandez à quelqu’un d’être auprès de vous.</p></details>
+  <details><summary>L’écran remplace-t-il un traitement ?</summary><p>Non. Il sert à aider dans l’instant. Si ces moments reviennent, parlez-en à votre médecin de famille ou à un professionnel de la santé mentale.</p></details>
+  <details><summary>Est-ce payant ?</summary><p>Non. L’outil est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
+
+{{N:foot:Moment difficile : un seul écran pour les moments de débordement. Respiration, vos mots, vos proches et des lignes d’écoute. Gratuit, fonctionne aussi sans Internet}} {{N:join:wait}}

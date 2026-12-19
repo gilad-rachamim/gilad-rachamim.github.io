@@ -1,0 +1,126 @@
+<!--meta {
+ "site": "bait",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "bait_shigra_fr",
+ "title": "Routine du matin enfant : tableau avec images et étoiles | Les outils de Gilad Rachamim",
+ "description": "Routine du matin enfant, et du soir : l’enfant coche ses tâches illustrées, gagne des étoiles puis un cadeau. Feuille à imprimer pour le frigo.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment amener les enfants à suivre leur routine le matin ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une liste illustrée, une coche pour chaque tâche et une étoile à la fin marchent mieux que les rappels. L’enfant voit sa progression et en est fier.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer un tableau pour le frigo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Feuille pour le frigo » prépare un tableau à imprimer.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ajouter plusieurs enfants ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Ajoutez des enfants : chacun a ses étoiles, son cadeau et ses bocaux.\"}}, {\"@type\": \"Question\", \"name\": \"Les données sont-elles enregistrées chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout reste sur le téléphone et ne passe sur un autre que par le lien que vous envoyez.\"}}, {\"@type\": \"Question\", \"name\": \"À partir de quel âge convient un tableau de routine illustré ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"À partir de trois ans environ. Les dessins permettent à l’enfant qui ne lit pas encore de comprendre seul la tâche.\"}}, {\"@type\": \"Question\", \"name\": \"Que sont les trois bocaux ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une répartition de l’argent que l’enfant accumule : un bocal pour dépenser, un pour épargner (que les parents doublent) et un pour la tsedaka.\"}}, {\"@type\": \"Question\", \"name\": \"À partir de quel âge convient un tableau de routine ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dès trois ans, avec des dessins sans mots. Les plus grands aiment cocher seuls et accumuler des étoiles pour un petit prix fixé à l’avance.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "og_title": "Routine du matin et du soir des enfants – avec des étoiles",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Routine des enfants",
+   null
+  ]
+ ]
+} -->
+<style>#sg-grid:empty{min-height:100vh}</style>
+<header class="k-hero no-print">
+  <h1>Routine du matin enfant : tableau des tâches du matin et du soir</h1>
+  <p class="sub">L’enfant touche chaque dessin quand il a fini, et reçoit une étoile à la fin. Moins de « combien de fois je te l’ai dit », plus de « regardez ce que j’ai fait ».</p>
+</header>
+<div class="tool bt">
+  <div class="no-print">
+    <div class="chips" id="sg-kids" style="justify-content:center"></div>
+    <div class="seg" role="group" aria-label="Matin ou soir">
+      <button type="button" data-sg-mode="boker" aria-pressed="true">☀️ Matin</button>
+      <button type="button" data-sg-mode="erev" aria-pressed="false">🌙 Soir</button>
+    </div>
+    <div class="kn-meter" style="position:static"><div class="track"><div class="fill" id="sg-bar"></div></div><p id="sg-txt" aria-live="polite"></p></div>
+    <div class="sg-win" id="sg-win" hidden>⭐</div>
+    <div class="sg-grid" id="sg-grid"></div>
+    <div class="tools">
+      <button class="btn btn-gold btn-sm" type="button" id="sg-print">🖨️ Feuille pour le frigo</button>
+      <button class="btn btn-line btn-sm" type="button" id="sg-again">Recommencer</button>
+    </div>
+    <section class="pz box" id="pz-root" aria-labelledby="pz-h">
+      <div class="pz-top"><h2 id="pz-h">🏆 Le défi de <span id="pz-name"></span></h2><span class="pz-stars" id="pz-stars"></span></div>
+      <div class="kn-meter" style="position:static;background:none;border:0;padding:.3rem 0 0;margin:0"><div class="track"><div class="fill" id="pz-goal-bar"></div></div><p id="pz-goal-txt" style="font-size:1rem"></p></div>
+      <div class="tools" style="margin-top:.5rem">
+        <button class="btn btn-gold btn-sm" type="button" id="pz-got" hidden>🎁 A reçu le cadeau</button>
+        <button class="btn btn-line btn-sm" type="button" id="pz-plus">+⭐ Une étoile pour une bonne action</button>
+        <button class="btn btn-line btn-sm" type="button" id="pz-minus" aria-label="Retirer une étoile">−⭐</button>
+      </div>
+
+      <h3 class="pz-h3">Les trois bocaux</h3>
+      <div class="pz-jars">
+        <div class="pz-jar"><span class="e">🛍️</span><b>Dépenser</b><span class="v" id="pz-j-sp"></span><button type="button" class="btn btn-line btn-sm" data-jar="spend">J’ai acheté quelque chose</button></div>
+        <div class="pz-jar sv"><span class="e">🐷</span><b>Épargne</b><span class="v" id="pz-j-sv"></span><button type="button" class="btn btn-line btn-sm" data-jar="save">On a ouvert</button></div>
+        <div class="pz-jar tz"><span class="e">💝</span><b>Tsedaka</b><span class="v" id="pz-j-tz"></span><button type="button" class="btn btn-line btn-sm" data-jar="tz">J’ai donné ✓</button></div>
+      </div>
+      <p class="pz-given" id="pz-given"></p>
+      <p class="pz-quote">La tsedaka est une partie de notre argent. Et quand nous le donnons généreusement, Hachem veille à nous en faire parvenir généreusement.</p>
+
+      <h3 class="pz-h3">Transformer les étoiles en argent</h3>
+      <div class="pz-form">
+        <label>Combien d’étoiles ? <input id="pz-n" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+        <label>💝 À la tsedaka <b id="pz-tz-v"></b><input id="pz-tz" type="range" min="10" max="50" step="5" value="10"></label>
+        <label>🐷 À l’épargne <b id="pz-sv-v"></b><input id="pz-sv" type="range" min="0" max="90" step="10" value="50"></label>
+        <p class="muted" id="pz-mult-t"></p>
+        <p class="pz-prev" id="pz-prev"></p>
+        <button class="btn btn-gold btn-sm" type="button" id="pz-go">Mettre dans les bocaux</button>
+      </div>
+
+      <details style="margin-top:1rem">
+        <summary style="cursor:pointer;color:var(--cream);font-weight:600">⚙️ Régler le défi</summary>
+        <div class="ms-form" style="margin-top:.6rem">
+          <label>Combien d’étoiles jusqu’au cadeau ? <input id="pz-g-n" type="number" inputmode="numeric" min="1"></label>
+          <label>Quel cadeau ? <input id="pz-g-p" type="text" maxlength="40" placeholder="🍦 Une sortie glace, 🚲 un vélo, un nouveau livre"></label>
+          <label>Combien vaut une étoile ? <span>(₪)</span> <input id="pz-val" type="number" inputmode="decimal" min="0" step="0.5"></label>
+          <label>Papa et maman complètent l’épargne <select id="pz-mult"><option value="1">Sans complément</option><option value="1.5">Un demi-shekel par shekel</option><option value="2">Un shekel par shekel (×2)</option><option value="3">×3</option></select></label>
+          <label>Tsedaka, au minimum <span>(%)</span> <input id="pz-mintz" type="number" inputmode="numeric" min="0" max="100"></label>
+        </div>
+        <p class="muted" style="margin-top:.4rem">Le cadeau et les bocaux sont propres à chaque enfant. Envie d’économiser ensemble pour un objectif familial ? <a class="gold" href="/kesef/mivtza/fr/">Le défi familial</a>.</p>
+      </details>
+    </section>
+    <details class="box" id="sg-edit">
+      <summary style="cursor:pointer;color:var(--cream);font-weight:600">✏️ Modifier la liste et les prénoms</summary>
+      <h2>Les tâches <small>La liste actuellement affichée</small></h2>
+      <div id="sg-items"></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="sg-iadd">+ Une tâche</button><button class="btn btn-line btn-sm" type="button" id="sg-reset">Revenir à la liste d’origine</button></div>
+      <h2>Les enfants</h2>
+      <div id="sg-kidlist"></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="sg-kadd">+ Un enfant</button></div>
+    </details>
+    <section class="box bt-sync" aria-labelledby="sg-sync-h">
+      <h2 id="sg-sync-h">La même routine chez votre conjoint</h2>
+      <p class="muted">Envoyez un lien contenant les listes, les étoiles, le défi et les bocaux. L’autre l’ouvre, touche « Importer », et vous voyez tous deux le même état. Un enfant a reçu une étoile chez l’un de vous ? Renvoyez le lien depuis le téléphone mis à jour.</p>
+      <div class="tools"><a class="btn btn-gold btn-sm" href="#" id="sg-sync-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à mon conjoint</a><button class="btn btn-line btn-sm" type="button" id="sg-sync-copy">Copier le lien</button></div>
+    </section>
+    <p class="disclaimer">Les cases se remettent à zéro toutes seules chaque jour. Les étoiles sont conservées et s’accumulent sur ce téléphone, et ne passent sur un autre que par le lien que vous envoyez.</p>
+  </div>
+  <div class="paper print-me print-only" id="sg-paper"></div>
+  <p class="k-next no-print">💾 Tout est enregistré uniquement sur ce téléphone. Vous en changez, ou vous le voulez aussi sur l’ordinateur ? <a class="gold" href="/bait/#gibui">Sauvegarde de tous les outils de la maison en un clic ←</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Tableau de routine du matin et du soir pour les enfants, avec des dessins et des étoiles. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un tableau de tâches pour enfants qui marche vraiment</h2>
+  <p>Se brosser les dents, s’habiller, préparer le cartable. Au lieu de le rappeler dix fois, l’enfant voit la liste illustrée et touche chaque tâche terminée. À la fin de la routine, il reçoit une étoile. Moins de « combien de fois je te l’ai dit », plus de « regardez ce que j’ai fait ».</p>
+  <h3>Routine du matin et routine du soir</h3>
+  <p>Vous pouvez modifier les tâches et les prénoms, et ajouter d’autres enfants. Les cases se remettent à zéro chaque jour, les étoiles sont conservées et s’accumulent. Il y a aussi une feuille à imprimer pour le frigo.</p>
+  <h3>Des étoiles, un cadeau et trois bocaux</h3>
+  <p>Fixez le nombre d’étoiles jusqu’au cadeau, ou transformez les étoiles en argent réparti dans trois bocaux : dépenser, épargner et tsedaka. Les parents peuvent compléter l’épargne et transmettre ainsi la valeur de l’argent et du don. Pour une épargne familiale commune : <a class="gold" href="/kesef/mivtza/fr/">Le défi familial</a>.</p>
+  <h3>Chez votre conjoint aussi</h3>
+  <p>Envoyez un lien, et l’autre voit le même état sur son téléphone. Tout reste uniquement sur vos téléphones.</p>
+  <h3>Pourquoi un tableau de routine aide les enfants</h3>
+  <p>Les enfants se sentent en sécurité quand ils savent ce qui les attend. Un tableau avec des dessins simples (se brosser les dents, s’habiller, préparer son sac) transforme le matin et le soir : au lieu des disputes, une liste que l’enfant coche lui-même. Chaque coche rapproche d’une étoile, et un nombre d’étoiles convenu d’avance donne un petit cadeau ou de l’argent pour les bocaux. Pour les plus grands qui veulent apprendre à économiser, il y a <a class="gold" href="/kesef/yeladim/fr/">l’épargne des enfants</a> et<a class="gold" href="/kesef/mivtza/fr/">le défi familial</a>.</p>
+  <h3>Combien de tâches mettre sur le tableau ?</h3>
+  <p>Pour les petits, mieux vaut peu : quatre à six tâches le matin et le soir, avec un dessin clair pour chacune – se brosser les dents, s’habiller, préparer le sac, se doucher, ranger les jouets. Quand l’enfant coche lui-même, il se l’approprie, et les rappels diminuent. Après une ou deux semaines, quand la routine est installée, vous pouvez ajouter une nouvelle tâche, pas plus.</p>
+  <h3>Une routine du soir apaisée</h3>
+  <p>Le soir, un ordre fixe et tranquille aide : douche, pyjama, brossage des dents, histoire et dodo, dans le même ordre chaque jour. Quand l’enfant voit sur le tableau ce qui vient après, il y a moins de disputes et moins de « encore cinq minutes ».</p>
+  <p>Une recette trouvée sur un site étranger ? <a class="gold" href="/kelim/cheshbon/hamara/fahrenheit-letzelzius/fr/">Convertissez les Fahrenheit en Celsius</a> pour le four.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment amener les enfants à suivre leur routine le matin ?</summary><p>Une liste illustrée, une coche pour chaque tâche et une étoile à la fin marchent mieux que les rappels. L’enfant voit sa progression et en est fier.</p></details>
+  <details><summary>Peut-on imprimer un tableau pour le frigo ?</summary><p>Oui. Le bouton « Feuille pour le frigo » prépare un tableau à imprimer.</p></details>
+  <details><summary>Peut-on ajouter plusieurs enfants ?</summary><p>Oui. Ajoutez des enfants : chacun a ses étoiles, son cadeau et ses bocaux.</p></details>
+  <details><summary>Les données sont-elles enregistrées chez vous ?</summary><p>Non. Tout reste sur le téléphone et ne passe sur un autre que par le lien que vous envoyez.</p></details>
+  <details><summary>À partir de quel âge convient un tableau de routine illustré ?</summary><p>À partir de trois ans environ. Les dessins permettent à l’enfant qui ne lit pas encore de comprendre seul la tâche.</p></details>
+  <details><summary>Que sont les trois bocaux ?</summary><p>Une répartition de l’argent que l’enfant accumule : un bocal pour dépenser, un pour épargner (que les parents doublent) et un pour la tsedaka.</p></details>
+  <details><summary>À partir de quel âge convient un tableau de routine ?</summary><p>Dès trois ans, avec des dessins sans mots. Les plus grands aiment cocher seuls et accumuler des étoiles pour un petit prix fixé à l’avance.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

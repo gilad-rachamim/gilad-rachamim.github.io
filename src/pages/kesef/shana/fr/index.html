@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "shana",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "shana_fr",
+ "title": "Budget annuel : vos dépenses fixes mois par mois | Les outils de Gilad Rachamim",
+ "description": "Budget annuel : toutes les dépenses fixes, mensuelles et annuelles, sur un tableau de 12 mois : ce qui part ce mois-ci et quel mois est lourd.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment savoir quel mois coûte cher ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez les dépenses fixes avec le mois où elles sont débitées, et le tableau montre le mois le plus lourd.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on saisir une dépense annuelle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez la fréquence et le mois.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce un conseil ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C’est une calculette.\"}}, {\"@type\": \"Question\", \"name\": \"Les informations sont-elles conservées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’une dépense fixe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une dépense qui revient avec un montant similaire à une date connue : loyer, arnona, assurances, gan, abonnements. Une dépense annuelle comme le contrôle technique est aussi fixe, juste à une autre fréquence.\"}}, {\"@type\": \"Question\", \"name\": \"Comment se préparer au mois le plus cher de l’année ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mettez de côté chaque mois la moyenne mensuelle que l’outil calcule. Quand le mois lourd arrive, l’argent vous attend déjà.\"}}]}</script>",
+ "og_title": "Budget annuel : les dépenses fixes",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Les dépenses de l’année",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Budget annuel : vos dépenses fixes</h1>
+  <p class="sub">Pas seulement ce qui part chaque mois, mais aussi ce qui part une fois par an et surprend. Voyez toute l’année à l’avance.</p>
+</header>
+
+<div class="tool" id="shana">
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="s-lbl">Ce mois-ci, il part</div>
+    <div class="big" id="s-now">₪0</div>
+    <div class="sub2" id="s-sub"></div>
+    <div class="months" id="s-chart" aria-label="Les 12 prochains mois"></div>
+    <div class="stats">
+      <div><b id="s-year">₪0</b><span>Par an</span></div>
+      <div><b id="s-avg">₪0</b><span>Moyenne par mois</span></div>
+      <div><b id="s-max">-</b><span>Le mois le plus lourd</span></div>
+    </div>
+  </section>
+
+  <section class="cancel-box" id="s-soon" hidden></section>
+
+  <section class="box">
+    <h2>Les dépenses fixes</h2>
+    <p class="note">Pour chaque dépense : combien, à quelle fréquence, et quel mois elle est débitée (pour un paiement annuel ou trimestriel).</p>
+    <div class="chips" id="s-chips" aria-label="Ajout rapide">
+      <button type="button" data-f="m">Loyer / prêt immobilier</button><button type="button" data-f="2">Arnona</button><button type="button" data-f="2">Électricité</button><button type="button" data-f="2">Eau</button><button type="button" data-f="y">Assurance auto</button><button type="button" data-f="y">Contrôle technique et carte grise</button><button type="button" data-f="m">Assurance maladie</button><button type="button" data-f="y">Assurance habitation</button><button type="button" data-f="m">Gan / garderie</button><button type="button" data-f="y">Colonie de vacances</button><button type="button" data-f="y">Manuels scolaires</button><button type="button" data-f="m">Charges de copropriété</button><button type="button" data-f="y">Cadeaux pour les fêtes</button>
+    </div>
+    <div class="lrows" id="s-list"></div>
+    <button class="add" type="button" id="s-add">+ Autre dépense</button>
+    <button class="add" type="button" id="s-import" hidden>Importer les abonnements depuis l’outil « Combien ça me coûte vraiment »</button>
+    <button class="add" type="button" id="s-import2" hidden>Importer les débits récurrents depuis « Analyse de relevé de carte »</button>
+  </section>
+
+  <button class="big-btn" type="button" id="s-csv">Enregistrer dans un fichier Excel</button>
+  <p class="saved" id="s-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">💡</span><span>Idée : on peut adoucir à l’avance le mois le plus lourd en mettant de côté chaque mois la moyenne.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Enregistré uniquement sur votre téléphone.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="shana">Effacer du téléphone</button></div>
+</div>
+
+<p class="not-advice"><b>C’est une calculette, pas un conseil.</b> Le calcul se base uniquement sur ce que vous avez saisi.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Toutes les dépenses fixes de l’année sur un seul tableau</h2>
+  <p>Notez chaque dépense fixe : combien, à quelle fréquence et quel mois elle est débitée. Loyer ou prêt immobilier, arnona, électricité, eau, assurances, contrôle technique, gan, colonie, manuels scolaires, charges de copropriété et cadeaux pour les fêtes.</p>
+  <h3>Pas de surprises</h3>
+  <p>Vous voyez ce qui part ce mois-ci, le total annuel, la moyenne mensuelle et le mois le plus lourd. Ainsi le paiement annuel de l’assurance auto ou de la colonie ne vous prend pas au dépourvu. Vous pouvez importer les abonnements depuis<a class="gold" href="/kesef/minuyim/fr/">Combien ça me coûte vraiment</a>.</p>
+  <p>C’est une calculette, pas un conseil. Tout est enregistré sur le téléphone. Plus : <a class="gold" href="/kesef/taktziv/fr/">Budget mensuel</a> et<a class="gold" href="/kesef/mismachim/fr/">Les papiers d’argent</a>.</p>
+  <h3>Les dépenses qui surprennent chaque année</h3>
+  <p><b>Août-septembre :</b> manuels, fournitures scolaires et frais d’école payés par les parents. <b>Fêtes de Tichri :</b> nourriture, cadeaux et vêtements. <b>Une fois par an :</b> assurance auto, contrôle technique et carte grise, assurance habitation, abonnements annuels. <b>Été :</b> colonies et vacances. <b>Tous les deux mois :</b> arnona, eau et électricité, débitées moins d’une fois par mois, pour un montant plus élevé. Aucune de ces dépenses n’est nouvelle, et pourtant elle surprend, parce qu’elle ne figure pas dans le budget mensuel.</p>
+  <h3>L’astuce : mettre la moyenne de côté</h3>
+  <p>L’outil calcule ce qui part en moyenne par mois pour toutes les dépenses fixes, annuelles comprises. Si vous mettez chaque mois ce montant de côté (sur un compte séparé ou un dépôt court), l’argent est déjà là quand arrive le mois lourd. Pour les débits cachés sur la carte de crédit, il y a <a class="gold" href="/kesef/ashrai/fr/">l’analyse de relevé de carte</a>, et pour les abonnements <a class="gold" href="/kesef/minuyim/fr/">Combien ça me coûte vraiment</a>.</p>
+  <h3>Un exemple concret</h3>
+  <p>Arnona tous les deux mois, assurance auto annuelle, contrôle technique, manuels en septembre et fêtes de Tichri : en divisant le tout par 12, vous savez combien mettre de côté chaque mois, et septembre ne plombe plus votre compte. À combiner avec <a class="gold" href="/kesef/taktziv/fr/">la gestion du budget familial</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment savoir quel mois coûte cher ?</summary><p>Notez les dépenses fixes avec le mois où elles sont débitées, et le tableau montre le mois le plus lourd.</p></details>
+  <details><summary>Peut-on saisir une dépense annuelle ?</summary><p>Oui. Choisissez la fréquence et le mois.</p></details>
+  <details><summary>Est-ce un conseil ?</summary><p>Non. C’est une calculette.</p></details>
+  <details><summary>Les informations sont-elles conservées ?</summary><p>Oui, uniquement sur votre téléphone.</p></details>
+  <details><summary>Qu’est-ce qu’une dépense fixe ?</summary><p>Une dépense qui revient avec un montant similaire à une date connue : loyer, arnona, assurances, gan, abonnements. Une dépense annuelle comme le contrôle technique est aussi fixe, juste à une autre fréquence.</p></details>
+  <details><summary>Comment se préparer au mois le plus cher de l’année ?</summary><p>Mettez de côté chaque mois la moyenne mensuelle que l’outil calcule. Quand le mois lourd arrive, l’argent vous attend déjà.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Budget annuel des dépenses fixes : ce qui part chaque mois, et quand arrive un gros paiement. Outil gratuit}}

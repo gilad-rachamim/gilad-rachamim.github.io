@@ -1,0 +1,111 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "ashrai",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "ashrai_fr",
+ "title": "Relevé de carte de crédit : analysez vos débits | Les outils de Gilad Rachamim",
+ "description": "Relevé de carte de crédit : importez votre fichier Isracard, Max ou Cal et voyez où part l’argent et vos abonnements. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment télécharger un relevé de carte en Excel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Connectez-vous au site ou à l’application de votre société de carte, puis, dans le détail des débits, touchez « Exporter vers Excel » ou « Télécharger ».\"}}, {\"@type\": \"Question\", \"name\": \"Comment retrouver des abonnements oubliés ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Importez le relevé : l’outil affiche tous les débits récurrents et abonnements dans une liste à part.\"}}, {\"@type\": \"Question\", \"name\": \"Le fichier est-il envoyé à un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il est lu sur votre téléphone et le numéro de carte n’est pas enregistré.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on importer un PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, s’il contient du texte sélectionnable. Les photos et PDF scannés ne sont pas encore pris en charge.\"}}, {\"@type\": \"Question\", \"name\": \"Comment télécharger le fichier du relevé sur le site de la société de carte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans votre espace personnel sur le site ou l’application de Max, Isracard ou Cal, vous pouvez exporter le détail des débits vers Excel. C’est ce fichier qu’il faut importer dans l’outil.\"}}, {\"@type\": \"Question\", \"name\": \"Comment retrouver des abonnements oubliés sur la carte de crédit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Importez le fichier du relevé : l’outil marque les débits qui reviennent chaque mois pour à peu près le même montant. Vous repérez ainsi un abonnement que vous n’utilisez plus.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "og_title": "Relevé de carte de crédit : où part l’argent",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Analyse de relevé de carte",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Relevé de carte de crédit : analysez vos débits</h1>
+  <p class="sub">Importez le fichier de votre carte de crédit et voyez où est passé l’argent : par catégorie, par commerçant, et quels débits reviennent chaque mois.</p>
+</header>
+
+<div class="tool" id="ashrai">
+  <section class="box">
+    <h2>Importer le fichier</h2>
+    <ol class="steps">
+      <li>Connectez-vous au site ou à l’application de votre société de carte (Max, Isracard, Cal, American Express).</li>
+      <li>Dans le détail des débits, touchez « Exporter vers Excel » ou « Télécharger ».</li>
+      <li>Choisissez ici le fichier. Vous pouvez sélectionner plusieurs mois à la fois (même plusieurs PDF) pour obtenir une comparaison.</li>
+    </ol>
+    <label class="big-btn" for="a-file" style="margin-top:1rem">📄 Choisir un fichier (Excel, CSV ou PDF)</label>
+    <input type="file" id="a-file" accept=".xlsx,.xls,.csv,.pdf,application/pdf" multiple hidden>
+    <button class="add" type="button" id="a-demo">Voir d’abord un exemple</button>
+    <p class="saved" id="a-msg" role="status"></p>
+    <div class="cancel-box" id="a-pdf-out" hidden role="status"></div>
+  </section>
+
+  <div id="a-out" hidden>
+    <section class="sum" aria-live="polite">
+      <div class="lbl" id="a-lbl">Total</div>
+      <div class="big" id="a-total">₪0</div>
+      <div class="sub2" id="a-sub"></div>
+      <div class="stats">
+        <div><b id="a-n">0</b><span>Débits</span></div>
+        <div><b id="a-rec">₪0</b><span>Récurrents par mois</span></div>
+        <div><b id="a-pay">0</b><span>En plusieurs fois</span></div>
+      </div>
+    </section>
+
+    <section class="cancel-box" id="a-sum5"></section>
+
+    <section class="box">
+      <h2>Par catégorie</h2>
+      <div class="ykids" id="a-cats"></div>
+    </section>
+
+    <section class="box">
+      <h2>Débits récurrents et abonnements</h2>
+      <p class="note">Prélèvements automatiques, abonnements connus, et commerçants qui ont débité le même montant sur plus d’un mois. Passez-les en revue et demandez-vous : est-ce que je m’en sers encore ?</p>
+      <div class="log" id="a-recs"></div>
+      <button class="add" type="button" id="a-send" hidden>Envoyer les débits récurrents vers l’outil abonnements et les dépenses de l’année</button>
+      <p class="saved" id="a-msg2" role="status"></p>
+    </section>
+
+    <section class="box">
+      <h2>Les commerçants chez qui vous avez le plus dépensé</h2>
+      <div class="log" id="a-top"></div>
+    </section>
+
+    <section class="box" id="a-months-box" hidden>
+      <h2>Mois par mois</h2>
+      <div class="log" id="a-months"></div>
+    </section>
+
+    <button class="big-btn" type="button" id="a-csv">Enregistrer le résumé dans un fichier Excel</button>
+  </div>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Le fichier est lu sur votre téléphone et n’est envoyé nulle part. Seuls le nom, le montant et le mois de chaque débit sont gardés sur le téléphone, pour comparer au mois suivant. Le numéro de carte n’est pas enregistré.</span></div>
+  <div class="local-note"><span class="ic2">💡</span><span>Un PDF de relevé fonctionne s’il contient du texte (que vous pouvez sélectionner et copier). Les photos et PDF scannés ne sont pas encore pris en charge. Le plus précis : un fichier Excel téléchargé sur le site de la société de carte.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="ashrai">Effacer du téléphone</button></div>
+</div>
+
+<p class="not-advice"><b>C’est une calculette, pas un conseil.</b> Le classement par catégorie est automatique d’après le nom du commerçant, et peut se tromper.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Relevé de carte de crédit : où part votre argent</h2>
+  <p>À la fin du mois le débit est élevé, et on ne sait pas bien pourquoi. Téléchargez le fichier du relevé sur le site de votre société de carte (Max, Isracard, Cal ou American Express), importez-le ici et voyez où est passé l’argent : par catégorie et par commerçant.</p>
+  <h3>Débits récurrents et abonnements</h3>
+  <p>L’outil repère les prélèvements automatiques, les abonnements connus et les commerçants qui ont débité le même montant sur plus d’un mois. Passez-les en revue et demandez-vous : est-ce que je m’en sers encore ? Les débits récurrents peuvent être envoyés vers<a class="gold" href="/kesef/minuyim/">l’outil abonnements (en hébreu)</a>.</p>
+  <h3>Mois par mois</h3>
+  <p>Importez plusieurs mois ensemble et comparez-les. Excel, CSV ou PDF contenant du texte. Le plus précis : un fichier Excel du site de la société de carte.</p>
+  <h3>Le fichier ne quitte pas votre téléphone</h3>
+  <p>Le fichier est lu sur votre téléphone et n’est envoyé nulle part. Le numéro de carte n’est pas enregistré. C’est une calculette, pas un conseil, et le classement par catégorie est automatique et peut se tromper.</p>
+  <h3>Ce qu’on découvre dans un relevé</h3>
+  <p>En général trois choses : des abonnements oubliés (applications, streaming, salle de sport), des débits récurrents dont le prix a augmenté discrètement, et une catégorie qui prend bien plus que ce que vous pensiez, comme les livraisons de repas ou les petits achats. L’outil regroupe par catégorie et par commerçant, et compare au mois précédent. Les abonnements trouvés peuvent être envoyés vers<a class="gold" href="/kesef/minuyim/">Combien ça me coûte vraiment (en hébreu)</a>, et les dépenses fixes vers le<a class="gold" href="/kesef/taktziv/fr/">budget familial</a>.</p>
+  <h2>Comment télécharger un relevé chez Isracard, Max et Cal</h2>
+  <p>Sur le site ou l’application de votre société de carte (Max, Isracard, Cal, American Express), ouvrez le détail des débits du mois et choisissez l’export vers Excel. Dans votre banque, le relevé de compte courant propose généralement une option similaire. Importez le fichier ici : il est lu sur votre téléphone et n’est envoyé à aucun serveur. Et après avoir trouvé des abonnements inutiles : <a class="gold" href="/kesef/minuyim/">suivi des abonnements (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment télécharger un relevé de carte en Excel ?</summary><p>Connectez-vous au site ou à l’application de votre société de carte, puis, dans le détail des débits, touchez « Exporter vers Excel » ou « Télécharger ».</p></details>
+  <details><summary>Comment retrouver des abonnements oubliés ?</summary><p>Importez le relevé : l’outil affiche tous les débits récurrents et abonnements dans une liste à part.</p></details>
+  <details><summary>Le fichier est-il envoyé à un serveur ?</summary><p>Non. Il est lu sur votre téléphone et le numéro de carte n’est pas enregistré.</p></details>
+  <details><summary>Peut-on importer un PDF ?</summary><p>Oui, s’il contient du texte sélectionnable. Les photos et PDF scannés ne sont pas encore pris en charge.</p></details>
+  <details><summary>Comment télécharger le fichier du relevé sur le site de la société de carte ?</summary><p>Dans votre espace personnel sur le site ou l’application de Max, Isracard ou Cal, vous pouvez exporter le détail des débits vers Excel. C’est ce fichier qu’il faut importer dans l’outil.</p></details>
+  <details><summary>Comment retrouver des abonnements oubliés sur la carte de crédit ?</summary><p>Importez le fichier du relevé : l’outil marque les débits qui reviennent chaque mois pour à peu près le même montant. Vous repérez ainsi un abonnement que vous n’utilisez plus.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Analyse de relevé de carte de crédit : où est passé l’argent et ce qui part chaque mois. Le fichier reste sur votre téléphone. Outil gratuit}}

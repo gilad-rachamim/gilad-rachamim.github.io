@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "nefesh",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tmicha_fr",
+ "title": "Numéro d’écoute psychologique en Israël : ma carte de soutien | Les outils de Gilad Rachamim",
+ "description": "Numéro d’écoute psychologique en Israël et carte de soutien : famille, médecin, thérapeute et lignes d’aide, avec un bouton d’appel. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Pourquoi préparer une carte de soutien ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour ne pas avoir à chercher vers qui se tourner dans un moment difficile. Tout est écrit, avec un bouton d’appel.\"}}, {\"@type\": \"Question\", \"name\": \"Quels numéros d’écoute mettre sur la carte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nefesh Ahat *8944, ERAN 1201, NATAL *3362 et Agaf HaShikoum *8150. Vous pouvez les ajouter en un clic.\"}}, {\"@type\": \"Question\", \"name\": \"La carte est-elle envoyée à quelqu’un ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elle est enregistrée uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire quand on n’a personne à qui s’adresser maintenant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appelez une ligne d’écoute, par exemple ERAN au 1201, ou contactez un professionnel.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’une carte de soutien ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une liste des personnes qui vous aident, avec pour chacune ce qu’elle apporte et un bouton d’appel. Ainsi, dans un moment difficile, pas besoin de chercher vers qui se tourner.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre Nefesh Ahat, ERAN et NATAL ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nefesh Ahat (*8944) s’adresse surtout aux soldats et aux réservistes, ERAN (1201) est une ligne de premiers secours psychologiques ouverte à tous, et NATAL (*3362) est spécialisé dans les traumatismes liés au conflit.\"}}]}</script>",
+ "og_title": "Numéro d’écoute psychologique Israël : ma carte de soutien",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Carte de soutien",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Numéro d’écoute psychologique : ma carte de soutien</h1>
+  <p class="sub">Dans les moments difficiles, on a aussi du mal à se rappeler vers qui se tourner. Une seule carte : qui m’aide pour quoi, avec un bouton d’appel.</p>
+</header>
+
+<div class="tool" id="tmicha">
+  <div id="t-list"></div>
+  <p class="saved" id="t-saved" role="status"></p>
+
+  <details class="edit-box" id="t-add" open style="margin-top:1.2rem">
+    <summary>Ajouter une personne à la carte</summary>
+    <form id="t-form" class="lead-form">
+      <input type="hidden" id="t-id">
+      <div class="field"><label for="t-n">Qui ?</label><input id="t-n" type="text" maxlength="40" required placeholder="Nom ou rôle (par ex. : mon médecin)"></div>
+      <div class="field"><label for="t-p">Téléphone <span class="opt">(facultatif)</span></label><input id="t-p" type="tel" maxlength="20" dir="ltr" style="text-align:right" placeholder="050-0000000"></div>
+      <div class="field"><label for="t-g">D’où ?</label>
+        <select id="t-g"><option>Famille</option><option>Amis</option><option>Médecin et santé</option><option>Suivi (thérapeute, assistant social)</option><option>Agaf HaShikoum et droits</option><option>Lignes d’écoute</option><option>Autre</option></select></div>
+      <div class="field"><span class="label">En quoi cette personne m’aide-t-elle ?</span>
+        <div class="chips" id="t-how">
+          <label><input type="checkbox" value="להקשיב"> Écouter</label>
+          <label><input type="checkbox" value="להיות איתי"> Être avec moi</label>
+          <label><input type="checkbox" value="להסיע"> Me conduire</label>
+          <label><input type="checkbox" value="ניירת ובירוקרטיה"> Paperasse et démarches</label>
+          <label><input type="checkbox" value="תרופות ובריאות"> Médicaments et santé</label>
+          <label><input type="checkbox" value="ילדים ובית"> Enfants et maison</label>
+          <label><input type="checkbox" value="לצאת לאוויר"> Sortir prendre l’air</label>
+          <label><input type="checkbox" value="לצחוק"> Rire</label>
+          <label><input type="checkbox" value="כסף וזכויות"> Argent et droits</label>
+        </div></div>
+      <div class="field"><label for="t-how-other">Autre chose ? <span class="opt">(facultatif)</span></label><input id="t-how-other" type="text" maxlength="60"></div>
+      <button class="big-btn" type="submit">Ajouter à la carte</button>
+      <button class="linkish" type="button" id="t-del" hidden>Retirer de la carte</button>
+    </form>
+  </details>
+
+  <section class="edit-box" style="margin-top:1rem">
+    <p style="font-weight:700;color:var(--cream)">Ajouter en un clic</p>
+    <p class="note">Des numéros à avoir sur la carte de chacun.</p>
+    <div class="btn-row two">
+      <button class="btn btn-line btn-sm" type="button" data-preset='{"n":"נפש אחת – קו התמיכה לנכי צה\"ל","p":"*8944","g":"קווי תמיכה","h":"להקשיב, בכל שעה"}'>+ Nefesh Ahat <span dir="ltr">*8944</span></button>
+      <button class="btn btn-line btn-sm" type="button" data-preset='{"n":"ער\"ן – עזרה ראשונה נפשית","p":"1201","g":"קווי תמיכה","h":"להקשיב, בכל שעה"}'>+ ERAN <span dir="ltr">1201</span></button>
+      <button class="btn btn-line btn-sm" type="button" data-preset='{"n":"נט\"ל – סיוע נפשי","p":"*3362","g":"קווי תמיכה","h":"להקשיב, גם למשפחה"}'>+ NATAL <span dir="ltr">*3362</span></button>
+      <button class="btn btn-line btn-sm" type="button" data-preset='{"n":"מוקד אגף השיקום, משרד הביטחון","p":"*8150","g":"אגף השיקום וזכויות","h":"ניירת ובירוקרטיה, כסף וזכויות"}'>+ Agaf HaShikoum <span dir="ltr">*8150</span></button>
+    </div>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>La carte est enregistrée uniquement sur votre téléphone. Les trois premiers contacts peuvent être copiés en un clic vers<a class="gold" href="/nefesh/rega/fr/">l’écran « Moment difficile »</a>.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="map" data-name="Carte de soutien">Enregistrer une copie</button><button class="linkish" type="button" data-wipe="map">Effacer du téléphone</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Droits des blessés de Tsahal – <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">sur Shikum App (en hébreu)</a>, le site de notre partenaire.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une carte des personnes qui m’aident</h2>
+  <p>Dans les moments difficiles, on a aussi du mal à se rappeler vers qui se tourner. Ajoutez à la carte famille, amis, médecin, thérapeute, Agaf HaShikoum (département de réadaptation du ministère de la Défense) et lignes d’écoute, en précisant pour chacun en quoi il aide : être avec vous, paperasse, médicaments, enfants et maison, sortir prendre l’air, argent et droits.</p>
+  <h3>Appeler en un clic</h3>
+  <p>Chaque contact a un bouton d’appel. Vous pouvez ajouter en un clic des numéros que chacun devrait avoir : Nefesh Ahat *8944, ERAN 1201, NATAL *3362 et Agaf HaShikoum *8150.</p>
+  <p>La carte reste uniquement sur le téléphone. Les trois premiers contacts peuvent être copiés vers<a class="gold" href="/nefesh/rega/fr/">l’écran « Moment difficile »</a>. À voir aussi : <a class="gold" href="/nefesh/michtav/fr/">Lettre à moi-même</a>.</p>
+</section>
+<section class="k-sec"><h2>Numéro d’écoute psychologique en Israël : lequel appeler ?</h2><p>ERAN, au 1201, propose une aide psychologique d’urgence à tous, 24 h/24. Si parler est difficile, ERAN répond aussi sur WhatsApp au 052-845-1201. NATAL, au *3362, accompagne les victimes de traumatismes liés au conflit ainsi que leurs familles. Nefesh Ahat, au *8944, est la ligne destinée aux blessés de Tsahal, aux combattants et aux personnes souffrant de trauma de guerre. En cas de danger immédiat, pour vous ou pour un proche, appelez le Magen David Adom au 101. Inscrire ces numéros sur votre carte à l’avance évite d’avoir à les chercher au moment où l’on en a besoin.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Pourquoi préparer une carte de soutien ?</summary><p>Pour ne pas avoir à chercher vers qui se tourner dans un moment difficile. Tout est écrit, avec un bouton d’appel.</p></details>
+  <details><summary>Quels numéros d’écoute mettre sur la carte ?</summary><p>Nefesh Ahat *8944, ERAN 1201, NATAL *3362 et Agaf HaShikoum *8150. Vous pouvez les ajouter en un clic.</p></details>
+  <details><summary>La carte est-elle envoyée à quelqu’un ?</summary><p>Non. Elle est enregistrée uniquement sur votre téléphone.</p></details>
+  <details><summary>Que faire quand on n’a personne à qui s’adresser maintenant ?</summary><p>Appelez une ligne d’écoute, par exemple ERAN au 1201, ou contactez un professionnel.</p></details>
+  <details><summary>Qu’est-ce qu’une carte de soutien ?</summary><p>Une liste des personnes qui vous aident, avec pour chacune ce qu’elle apporte et un bouton d’appel. Ainsi, dans un moment difficile, pas besoin de chercher vers qui se tourner.</p></details>
+  <details><summary>Quelle différence entre Nefesh Ahat, ERAN et NATAL ?</summary><p>Nefesh Ahat (*8944) s’adresse surtout aux soldats et aux réservistes, ERAN (1201) est une ligne de premiers secours psychologiques ouverte à tous, et NATAL (*3362) est spécialisé dans les traumatismes liés au conflit.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Carte de soutien : qui m’aide pour quoi, avec un bouton d’appel pour chacun. Outil gratuit}} {{N:join}}
