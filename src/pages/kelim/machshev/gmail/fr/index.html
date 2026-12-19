@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_gmail_fr",
+ "title": "Nettoyer Gmail : libérer de l’espace et stopper les newsletters",
+ "description": "Nettoyer Gmail étape par étape : retrouvez gros mails et vieilles newsletters, supprimez-les d'un coup. Extension gratuite qui ne lit pas vos mails.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ts-fig{margin:1rem auto;max-width:520px}.ts-fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.ts-fig figcaption{font-size:.92rem;margin-top:.4rem}kbd{direction:ltr;display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 .35rem;font-family:inherit}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment libérer de l'espace dans Gmail ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Recherchez larger:10M pour trouver les mails lourds, et category:promotions older_than:1y pour les anciennes newsletters. Cochez tout, sélectionnez toutes les conversations correspondantes, supprimez, puis videz la corbeille.\"}}, {\"@type\": \"Question\", \"name\": \"Comment supprimer beaucoup de mails d'un coup ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Après la recherche, cochez la case au-dessus de la liste et cliquez sur le lien « Sélectionner toutes les conversations correspondant à cette recherche ». Tous les mails trouvés sont ainsi supprimés, pas seulement les 50 premiers.\"}}, {\"@type\": \"Question\", \"name\": \"Comment supprimer tous les mails d'un même expéditeur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Recherchez from: suivi de l'adresse de l'expéditeur, cochez tout, sélectionnez toutes les conversations correspondantes et supprimez. La carte des expéditeurs de l'extension montre qui envoie le plus, et un clic sur 🏷 ouvre un filtre Gmail qui supprime ou classe sous un libellé tous ses mails.\"}}, {\"@type\": \"Question\", \"name\": \"Comment se désabonner d'une newsletter ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En haut d'une newsletter, Gmail affiche parfois « Se désabonner ». Sinon, dans l'extension, cliquez sur « להסיר אותי מרשימת הדיוור » (me retirer de la liste) : elle cherche le lien dans le mail. Elle reconnaît les formules anglaises (unsubscribe) et hébraïques ; pour un lien rédigé en français, cherchez-le vous-même en bas du mail.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi la place ne s'est-elle pas libérée après la suppression ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les mails supprimés restent 30 jours dans la corbeille. Il faut y aller et cliquer sur « Vider la corbeille maintenant ». L'espace est aussi partagé avec Drive et Photos.\"}}, {\"@type\": \"Question\", \"name\": \"L'extension lit-elle mes mails ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pas leur contenu. Les recherches sont seulement écrites dans la barre de recherche de Gmail, et la carte des expéditeurs ne relève que le nom, l'adresse et la date à partir de la liste affichée, à votre clic. Rien n'est enregistré ni envoyé, et l'extension n'a pas de serveur.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L'extension et les recherches sont gratuites, sans compte et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Comment trouver les plus gros mails dans Gmail ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tapez larger:10M (ou 5M) dans la recherche et vous obtenez tous les mails plus lourds que cette taille. Après la suppression, videz la corbeille.\"}}]}</script>",
+ "og_title": "Nettoyer Gmail : libérer de l’espace en un clic",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשב וטלפון",
+   "/kelim/machshev/"
+  ],
+  [
+   "Nettoyer Gmail",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Nettoyer Gmail : libérer de l'espace et se débarrasser des newsletters</h1>
+  <p class="sub">Le stockage Google se remplit ? L'essentiel de la place est occupé par les mails avec de grosses pièces jointes et par les newsletters que personne ne lit. Voici les recherches qui les trouvent, ainsi qu'une extension (en hébreu) qui les lance dans Gmail en un clic, sans lire vos mails.</p>
+  <div class="actions">
+    <a class="btn btn-gold" href="https://chromewebstore.google.com/detail/ckjmijllmaoooihonpedfajaofhbegfg?utm_source=hakelim&amp;utm_medium=gmail_hero" target="_blank" rel="noopener" data-store="gmail_hero">🧩 Ajouter à Chrome, gratuit</a>
+    <a class="btn btn-line" href="#how-h">Comment faire</a>
+  </div>
+  <p class="muted" style="font-size:.92rem;margin:.6rem 0 0">❤ Projet de hessed (bienfaisance) : gratuit, sans publicité et sans collecte de données. Sur le Chrome Web Store officiel.</p>
+</header>
+<section class="k-sec" aria-labelledby="how-h">
+  <h2 id="how-h">Les recherches qui nettoient Gmail</h2>
+  <p>Collez-les dans la barre de recherche de Gmail, cochez tout (la case en haut, puis « Sélectionner toutes les conversations correspondant à cette recherche ») et supprimez :</p>
+  <ul>
+    <li><b>Mails lourds :</b> <code dir="ltr">larger:10M</code> – tous les mails de plus de 10 Mo.</li>
+    <li><b>Anciennes newsletters :</b> <code dir="ltr">category:promotions older_than:1y</code></li>
+    <li><b>Notifications des réseaux sociaux :</b> <code dir="ltr">category:social older_than:6m</code></li>
+    <li><b>Tout ce qui a plus de deux ans :</b> <code dir="ltr">older_than:2y -is:starred</code> (hors mails marqués d'une étoile)</li>
+    <li><b>Mails avec pièces jointes :</b> <code dir="ltr">has:attachment</code></li>
+  </ul>
+  <p>Après la suppression : allez dans la « Corbeille » et cliquez sur « Vider la corbeille maintenant », sinon la place ne se libère qu'au bout de 30 jours.</p>
+</section>
+<section class="k-sec" aria-labelledby="tosaf-h">
+  <h2 id="tosaf-h">En un clic, avec l'extension</h2>
+  <figure class="ts-fig" style="max-width:300px"><img src="/assets/tosaf-gmail.webp" width="300" height="740" loading="lazy" alt="Fenêtre de l'extension dans Gmail : des boutons de recherche tout prêts (non lus, avec pièces jointes, plus de 10 Mo, anciennes newsletters, anciennes notifications sociales, plus de deux ans, suivis) et un bouton pour se désabonner d'une liste de diffusion"><figcaption>Capture réelle de l'extension, dans Gmail.</figcaption></figure>
+  <ol>
+    <li>Ajoutez l'extension à Chrome : <a class="gold" href="https://chromewebstore.google.com/detail/ckjmijllmaoooihonpedfajaofhbegfg?utm_source=hakelim&amp;utm_medium=gmail_steps" target="_blank" rel="noopener" data-store="gmail_steps">Ajouter à Chrome</a>.</li>
+    <li>Ouvrez Gmail et cliquez sur le bouton de l'extension. Dans la partie « ✉ <span lang="he" dir="rtl">לסדר את ג׳ימייל</span> » (organiser Gmail), toutes les recherches ci-dessus sont proposées sous forme de boutons. L'interface est en hébreu.</li>
+    <li>Vous avez ouvert une newsletter ? <b>« ✂ <span lang="he" dir="rtl">להסיר אותי מרשימת הדיוור</span> » (me retirer de la liste de diffusion)</b> cherche dans le mail le lien de désabonnement et l'ouvre.</li>
+    <li><b>« 🗺 <span lang="he" dir="rtl">מפת שולחים</span> » (carte des expéditeurs)</b>: compte les 500 derniers mails (ou 2 000) par expéditeur et montre qui vous écrit le plus, et combien de ces mails n'ont jamais été ouverts. Pour chaque expéditeur : 🔎 tous ses mails (d'où l'on supprime ou archive tout) et 🏷 un filtre Gmail qui les envoie vers un libellé ou les archives, y compris ceux déjà reçus. Il y a aussi ⬇ pour un export Excel.</li>
+  </ol>
+  <p class="note">L'extension ne lit pas le contenu des mails, ne les enregistre pas et ne les envoie nulle part. Les recherches sont écrites dans la barre de recherche de Gmail, comme si vous les tapiez vous-même. La carte des expéditeurs ne relève que le nom de l'expéditeur, l'adresse et la date à partir de la liste affichée, et uniquement quand vous cliquez.</p>
+  <h3>Supprimer les mails d'un même expéditeur</h3>
+  <p>Sans extension : recherchez <code dir="ltr">from:adresse@expediteur</code>, cochez tout, puis « Sélectionner toutes les conversations correspondant à cette recherche » et supprimez. Pour que cela ne revienne pas : ⋮, « Filtrer les messages similaires », puis « Supprimer » ou « Ignorer la boîte de réception », et cochez « Appliquer également le filtre aux conversations correspondantes ». Dans la carte des expéditeurs, c'est le bouton 🏷 à côté de chacun.</p>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Nettoyer sa boîte mail sans donner accès à personne</h2>
+  <p>Beaucoup de services de nettoyage de Gmail demandent un « accès complet au compte » : lire, supprimer et envoyer des mails en votre nom. C'est une autorisation très large à confier à une entreprise inconnue. La méthode de cette page fonctionne autrement : les recherches intégrées de Gmail savent déjà trouver exactement ce qui prend de la place, il suffit de savoir quoi taper. L'extension du projet vous évite de le taper, rien de plus.</p>
+  <h3>Ce qui prend le plus de place</h3>
+  <p>Dans la plupart des comptes, ce n'est pas le nombre de mails mais les pièces jointes : présentations, vidéos et photos envoyées il y a des années. La recherche <code dir="ltr">larger:10M</code> les trouve en une seconde. Viennent ensuite les newsletters : des milliers de petits mails de boutiques et de réseaux, accumulés au fil des ans.</p>
+  <h3>Garder ce qui compte</h3>
+  <p>Avant une suppression massive, marquez d'une étoile les mails à conserver (reçus, confirmations, contrats) et ajoutez à la recherche <code dir="ltr">-is:starred</code>. Ils ne seront pas supprimés. Commencez par les recherches sans risque, newsletters et réseaux, et passez ensuite aux anciens mails.</p>
+  <h3>Aussi dans la même extension</h3>
+  <p><a class="gold" href="/kelim/machshev/chatima/tosaf/fr/">Tout ce que contient l'extension Chrome</a> · <a class="gold" href="/kelim/machshev/kartisiot/fr/">Enregistrer et restaurer les onglets</a> · <a class="gold" href="/kelim/machshev/gmail/fr/">Nettoyer Gmail</a> · <a class="gold" href="/kelim/tochen/tirgum/atar/fr/">Traduire un site en hébreu</a> · <a class="gold" href="/kelim/tochen/tirgum/youtube/fr/">Traduire une vidéo YouTube en hébreu</a> · <a class="gold" href="/kelim/machshev/chatima/fr/">Signer un PDF</a>.</p>
+  <h3>Gmail plein : que faire d'abord</h3>
+  <p>Quand le message indiquant que le stockage est presque plein arrive, la place se libère le plus vite avec les mails à grosses pièces jointes. Dans la barre de recherche de Gmail, tapez larger:10M et vous obtenez tous les mails de plus de 10 Mo : en général peu de mails, mais qui prennent beaucoup de place. Supprimez ensuite les anciennes promotions et notifications sociales (dans les onglets « Promotions » et « Réseaux sociaux »), puis videz la corbeille, car tant qu'elle n'est pas vidée la place ne se libère pas.</p>
+  <h3>Avant d'acheter plus de stockage</h3>
+  <p>Avant de payer Google One, cela vaut la peine de faire de la place : on peut en général libérer quelques Go en une demi-heure. Le guide complet : <a class="gold" href="/kelim/machshev/achsun-google/fr/">Augmenter gratuitement l'espace de stockage Google</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Avant de lancer le grand ménage</h2>
+<h3>Une extension en hébreu</h3>
+<p>L’interface de l’extension est en hébreu : les boutons et les messages gardent leurs libellés hébreux, traduits entre parenthèses sur cette page. Les recherches Gmail indiquées plus haut, elles, fonctionnent quelle que soit la langue de votre Gmail, et vous pouvez les utiliser sans rien installer.</p>
+<h3>Vérifiez avant de supprimer</h3>
+<p>Après chaque recherche, parcourez la première page des résultats avant de tout cocher. Un mail de banque, une facture ou un billet peut se cacher parmi les pièces jointes lourdes. Procédez une recherche après l’autre : vous saurez exactement ce qui part, et la corbeille vous laisse encore la possibilité de récupérer un mail tant que vous ne l’avez pas vidée.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment libérer de l'espace dans Gmail ?</summary><p>Recherchez larger:10M pour trouver les mails lourds, et category:promotions older_than:1y pour les anciennes newsletters. Cochez tout, sélectionnez toutes les conversations correspondantes, supprimez, puis videz la corbeille.</p></details>
+  <details><summary>Comment supprimer beaucoup de mails d'un coup ?</summary><p>Après la recherche, cochez la case au-dessus de la liste et cliquez sur le lien « Sélectionner toutes les conversations correspondant à cette recherche ». Tous les mails trouvés sont ainsi supprimés, pas seulement les 50 premiers.</p></details>
+  <details><summary>Comment supprimer tous les mails d'un même expéditeur ?</summary><p>Recherchez from: suivi de l'adresse de l'expéditeur, cochez tout, sélectionnez toutes les conversations correspondantes et supprimez. La carte des expéditeurs de l'extension montre qui envoie le plus, et un clic sur 🏷 ouvre un filtre Gmail qui supprime ou classe sous un libellé tous ses mails.</p></details>
+  <details><summary>Comment se désabonner d'une newsletter ?</summary><p>En haut d'une newsletter, Gmail affiche parfois « Se désabonner ». Sinon, dans l'extension, cliquez sur « <span lang="he" dir="rtl">להסיר אותי מרשימת הדיוור</span> » (me retirer de la liste) : elle cherche le lien dans le mail. Elle reconnaît les formules anglaises (unsubscribe) et hébraïques ; pour un lien rédigé en français, cherchez-le vous-même en bas du mail.</p></details>
+  <details><summary>Pourquoi la place ne s'est-elle pas libérée après la suppression ?</summary><p>Les mails supprimés restent 30 jours dans la corbeille. Il faut y aller et cliquer sur « Vider la corbeille maintenant ». L'espace est aussi partagé avec Drive et Photos.</p></details>
+  <details><summary>L'extension lit-elle mes mails ?</summary><p>Pas leur contenu. Les recherches sont seulement écrites dans la barre de recherche de Gmail, et la carte des expéditeurs ne relève que le nom, l'adresse et la date à partir de la liste affichée, à votre clic. Rien n'est enregistré ni envoyé, et l'extension n'a pas de serveur.</p></details>
+  <details><summary>Est-ce payant ?</summary><p>Non. L'extension et les recherches sont gratuites, sans compte et sans publicité.</p></details>
+  <details><summary>Comment trouver les plus gros mails dans Gmail ?</summary><p>Tapez larger:10M (ou 5M) dans la recherche et vous obtenez tous les mails plus lourds que cette taille. Après la suppression, videz la corbeille.</p></details>
+</section>
+<!--/seo-txt-->

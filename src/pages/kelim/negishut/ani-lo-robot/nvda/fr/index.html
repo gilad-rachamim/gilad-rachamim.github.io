@@ -1,0 +1,77 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "negishut_nvda_fr",
+ "title": "Captcha NVDA : passer la vérification avec un lecteur d'écran",
+ "description": "Captcha NVDA : bloqué à la vérification ? Guide pas à pas : mode navigation et mode formulaire, raccourcis et défi audio. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/negishut-robot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"NVDA fonctionne-t-il avec reCAPTCHA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Google indique que le défi fonctionne avec des lecteurs d'écran comme NVDA, JAWS, ChromeVox et VoiceOver. Quand la vérification réussit, un message est annoncé, par exemple « You are verified ».\"}}, {\"@type\": \"Question\", \"name\": \"Comment passer du mode navigation au mode formulaire dans NVDA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur NVDA+Espace. D'après le guide officiel, NVDA passe aussi tout seul en mode formulaire quand vous atteignez avec Tab un contrôle qui l'exige.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la touche NVDA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Par défaut, c'est la touche Inser. Vous pouvez en définir une autre dans les paramètres de NVDA.\"}}, {\"@type\": \"Question\", \"name\": \"Comment sauter à la case à cocher de la vérification ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En mode navigation, appuyez sur X pour une case à cocher, F pour un champ de formulaire ou B pour un bouton. Tab fonctionne aussi.\"}}, {\"@type\": \"Question\", \"name\": \"J'ai tapé les chiffres mais ils ne se sont pas inscrits : que s'est-il passé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"NVDA était probablement en mode navigation. Appuyez sur NVDA+Espace pour passer en mode formulaire, puis tapez à nouveau dans la zone.\"}}, {\"@type\": \"Question\", \"name\": \"Comment faire taire NVDA pour entendre le défi ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur Ctrl. La parole s'arrête immédiatement et vous pouvez écouter le défi.\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il un outil qui résout la vérification à ma place ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non, et nous ne recommanderons pas un tel outil. La vérification sert à distinguer une personne d'une machine. Les bonnes solutions sont le défi audio officiel, une demande de solution de remplacement au site et un message au référent accessibilité.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire si le site ne propose aucune solution de remplacement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez au référent accessibilité du site. Le guide général contient un générateur de lettre prête à envoyer.\"}}]}</script>",
+ "og_title": "NVDA et « Je ne suis pas un robot » : guide accessible et gratuit",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Déclaration d’accessibilité",
+   "/kelim/fr/negishut/"
+  ],
+  [
+   "Je ne suis pas un robot",
+   "/kelim/negishut/ani-lo-robot/fr/"
+  ],
+  [
+   "Captcha NVDA : passer la vérification avec un lecteur d'écran",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Captcha NVDA : réussir la vérification sans voir l'écran</h1>
+  <p class="sub">Petit guide pour les utilisateurs de NVDA sous Windows : comment atteindre la case « Je ne suis pas un robot », lancer le défi audio et réagir quand le clavier reste bloqué.</p>
+</header>
+<div class="tool" id="nr-app">
+<p class="nr-safe">Cette page n'enseigne que les moyens officiels et accessibles de passer une vérification. Elle ne contient aucune méthode pour contourner une vérification ou la résoudre à la place de la personne, et vous n'y trouverez pas non plus d'outil de ce genre. Dernière vérification : 23.11.2026. Il s'agit d'informations générales et non d'un conseil juridique.</p>
+  <section class="nr-card" aria-labelledby="nr-q-h">
+    <h2 id="nr-q-h">En bref : quatre étapes</h2>
+    <ol><li>Appuyez sur Tab jusqu'à ce que le lecteur annonce « Je ne suis pas un robot » ou « reCAPTCHA », puis appuyez sur Espace. Si NVDA est en mode navigation sur la page, il passe tout seul en mode formulaire quand vous atteignez un champ qui l'exige.</li><li>Si un défi est apparu, cherchez le bouton en forme de casque (défi audio), appuyez sur Entrée, puis sur « Play ».</li><li>Saisissez les chiffres dans la zone de texte et appuyez sur Entrée. Si vous avez mal entendu, la touche R relance l'écoute.</li><li>Si vous êtes bloqué, appuyez sur NVDA+Espace pour basculer entre le mode navigation et le mode formulaire, puis réessayez.</li></ol>
+    <p class="nr-hint">Envie de vous entraîner d'abord sans risque ? Dans la zone d'entraînement du <a href="/kelim/negishut/ani-lo-robot/fr/">guide général</a> vous trouverez un exemple de défi audio. C'est gratuit, sans inscription.</p>
+  </section>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">NVDA : le guide complet</h2>
+<h2>Pourquoi NVDA se comporte différemment dans les formulaires</h2>
+<p>NVDA est un lecteur d'écran gratuit pour Windows. Quand il lit une page web, il travaille en mode navigation : votre clavier sert à vous déplacer entre les parties de la page et les lettres sont des raccourcis. Quand vous arrivez sur un champ où l'on peut écrire, il faut un autre mode, le mode formulaire (mode focus), dans lequel ce que vous tapez entre dans le champ. Le guide officiel de l'utilisateur de NVDA indique qu'il bascule automatiquement en mode formulaire quand vous atteignez avec Tab un contrôle qui l'exige, et que NVDA+Espace permet de passer d'un mode à l'autre. Dans NVDA, la touche NVDA est par défaut la touche Inser.</p>
+<p>Pourquoi est-ce important pour une vérification ? Le défi audio demande de saisir des chiffres. Si NVDA reste en mode navigation, la lettre ou le chiffre que vous tapez n'entre pas dans la zone et peut vous faire sauter ailleurs dans la page. C'est la cause la plus fréquente de l'impression que « le clavier ne marche pas ».</p>
+<h2>Pas à pas : la case « Je ne suis pas un robot »</h2>
+<ol>
+<li>Déplacez-vous avec Tab ou avec F (champ de formulaire suivant). Vous pouvez aussi appuyer sur X pour sauter à une case à cocher, et sur B pour un bouton.</li>
+<li>Quand le lecteur annonce que vous êtes sur la case, appuyez sur Espace pour la cocher.</li>
+<li>Attendez une seconde. Parfois la vérification se termine aussitôt et le lecteur annonce que vous êtes vérifié. Parfois une fenêtre de défi s'ouvre.</li>
+<li>Si un défi s'est ouvert, allez-y avec Tab et trouvez le bouton en forme de casque. Appuyez sur Entrée.</li>
+</ol>
+<h2>Les touches de navigation à connaître dans NVDA</h2>
+<p>D'après le guide officiel, en mode navigation, la lettre F saute au champ de formulaire suivant, E à une zone de saisie, B à un bouton, X à une case à cocher, H à un titre et K à un lien. Avec Maj en plus de la lettre, vous revenez en arrière, à l'élément précédent du même type. NVDA+F7 ouvre la liste des éléments de la page, ce qui permet de voir d'un coup les boutons et les champs. Pour interrompre la parole, appuyez sur Ctrl. Pour lire la ligne actuelle, appuyez sur NVDA+flèche haut avec la disposition de clavier pour ordinateur de bureau, et sur NVDA+L avec la disposition pour ordinateur portable.</p>
+<h2>Que faire quand on n'entend pas le défi audio</h2>
+<p>Vérifiez que le volume est activé et que le lecteur ne parle pas par-dessus le défi. Une fois « Play » lancé, sachez que NVDA risque de parler en même temps. Appuyez sur Ctrl pour le faire taire un instant et écoutez le défi. Si la zone n'accepte pas la saisie, appuyez sur NVDA+Espace pour passer en mode formulaire, puis tapez à nouveau. Si cela reste impossible, demandez un nouveau défi avec le bouton d'actualisation.</p>
+<h2>Autres pistes d'accessibilité avant de rester bloqué</h2>
+<p>Google explique que le message de « trafic inhabituel » apparaît parfois à cause d'un VPN, d'un réseau partagé, d'un logiciel malveillant ou du fournisseur d'accès à Internet. Si un tel message s'affiche, essayez de désactiver le VPN et réessayez. Dans le navigateur, vérifiez que JavaScript est activé.</p>
+
+<h3>Le défi audio de reCAPTCHA, en bref</h3>
+<p>Quand le défi reCAPTCHA apparaît, il comporte un bouton en forme de casque. Activez-le, appuyez sur « Play » (lecture) et écoutez. Saisissez les chiffres entendus dans la zone de texte, puis validez avec Entrée ou le bouton « Verify » (« Valider »). Si vous n'avez pas compris, la touche R relance l'écoute, et un autre bouton propose un nouveau défi. Si le focus sort de la zone, Tab vous y ramène. Gardez la vérification pour la fin, car sa validité expire au bout de peu de temps. Source officielle : Aide Google reCAPTCHA.</p>
+<h2>Si le site utilise hCaptcha ou Cloudflare</h2>
+<p>Tous les sites n'utilisent pas reCAPTCHA. Avec hCaptcha, le menu du widget propose une option « Accessibility Challenge » lorsque le site l'a activée. Vous pouvez aussi vous inscrire au service d'accessibilité sur le site de hCaptcha : un cookie chiffré est alors enregistré dans votre navigateur et le défi n'est pas affiché. Pour toute question, écrivez à support@hcaptcha.com. Avec Cloudflare Turnstile, la vérification se fait généralement en arrière-plan, sans défi, et le service est documenté comme conforme aux WCAG 2.2 niveau AA. Si vous êtes bloqué à ce stade, le problème vient probablement du site lui-même, et il vaut la peine de contacter son référent accessibilité.</p>
+<h3>Conseils généraux avant de commencer</h3>
+<p>Mettez à jour votre navigateur et votre lecteur d'écran. Fermez les fenêtres surgissantes qui gênent. Si la vérification échoue plusieurs fois, ne multipliez pas les essais, car le site risque de durcir le contrôle. Arrêtez-vous, respirez et réessayez dans quelques minutes, et ne demandez l'aide d'une personne voyante que si vous le souhaitez. La vérification concerne la personne, pas le logiciel.</p>
+<h2>Et si rien de tout cela ne fonctionne ?</h2>
+<p>Parfois, le site n'est tout simplement pas accessible, et ce n'est pas votre faute. En Israël, les sites sont tenus d'être accessibles selon la norme israélienne 5568, partie 1, et leur déclaration d'accessibilité doit indiquer des solutions de remplacement et les coordonnées du référent accessibilité. Écrivez au référent en décrivant ce qui s'est passé, et si le responsable ne corrige pas le problème, il existe une procédure de saisine de la Commission pour l'égalité des droits des personnes handicapées. La page du <a href="/kelim/negishut/ani-lo-robot/fr/">guide général</a> propose un générateur de lettre prête à envoyer au référent accessibilité, une zone d'entraînement sans risque à la vérification audio et des détails sur hCaptcha et Cloudflare. Si vous cherchez à écouter un long texte de la page, vous pouvez aussi utiliser la <a href="/kelim/tochen/hakraa/fr/">lecture vocale de page</a>.</p>
+<h2>Guides pour d'autres lecteurs d'écran</h2>
+<ul><li><a href="/kelim/negishut/ani-lo-robot/voiceover-iphone/fr/">VoiceOver sur iPhone</a></li><li><a href="/kelim/negishut/ani-lo-robot/voiceover-mac/fr/">VoiceOver sur Mac</a></li><li><a href="/kelim/negishut/ani-lo-robot/talkback/fr/">TalkBack sur Android</a></li><li><a href="/kelim/negishut/ani-lo-robot/fr/">Le guide général : Je ne suis pas un robot</a></li><li><a href="/kelim/negishut/">Tous les outils d'accessibilité (en hébreu)</a></li></ul>
+<h2>Sources</h2>
+<ul class="nr-src"><li><a href="https://download.nvaccess.org/documentation/userGuide.html" rel="noopener">NVDA 2026.3.1 User Guide</a></li><li><a href="https://support.google.com/recaptcha/answer/6175971" rel="noopener">Google reCAPTCHA Help</a></li><li><a href="https://support.google.com/websearch/answer/86640" rel="noopener">Google Search Help: Unusual traffic</a></li></ul>
+<p class="nr-src">Dernière vérification : 23.11.2026. Les commandes peuvent changer d'une version du logiciel ou du système d'exploitation à l'autre. Si quelque chose ne correspond pas, consultez l'aide officielle de votre lecteur d'écran.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions fréquentes</h2>
+  <details><summary>NVDA fonctionne-t-il avec reCAPTCHA ?</summary><p>Oui. Google indique que le défi fonctionne avec des lecteurs d'écran comme NVDA, JAWS, ChromeVox et VoiceOver. Quand la vérification réussit, un message est annoncé, par exemple « You are verified ».</p></details><details><summary>Comment passer du mode navigation au mode formulaire dans NVDA ?</summary><p>Appuyez sur NVDA+Espace. D'après le guide officiel, NVDA passe aussi tout seul en mode formulaire quand vous atteignez avec Tab un contrôle qui l'exige.</p></details><details><summary>Quelle est la touche NVDA ?</summary><p>Par défaut, c'est la touche Inser. Vous pouvez en définir une autre dans les paramètres de NVDA.</p></details><details><summary>Comment sauter à la case à cocher de la vérification ?</summary><p>En mode navigation, appuyez sur X pour une case à cocher, F pour un champ de formulaire ou B pour un bouton. Tab fonctionne aussi.</p></details><details><summary>J'ai tapé les chiffres et ils ne sont pas entrés, que s'est-il passé ?</summary><p>NVDA était probablement en mode navigation. Appuyez sur NVDA+Espace pour passer en mode formulaire, puis tapez à nouveau dans la zone.</p></details><details><summary>Comment faire taire NVDA pour entendre le défi ?</summary><p>Appuyez sur Ctrl. La parole s'arrête immédiatement et vous pouvez écouter le défi.</p></details><details><summary>Existe-t-il un outil qui résout la vérification à ma place ?</summary><p>Non, et nous ne recommanderons pas un tel outil. La vérification sert à distinguer une personne d'une machine. Les bonnes solutions sont le défi audio officiel, une demande de solution de remplacement au site et un message au référent accessibilité.</p></details><details><summary>Que faire si le site ne propose aucune solution de remplacement ?</summary><p>Écrivez au référent accessibilité du site. Le guide général contient un générateur de lettre prête à envoyer.</p></details>
+</section>
+<!--/seo-txt-->
