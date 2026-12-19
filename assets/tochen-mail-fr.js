@@ -1,5 +1,5 @@
 // ניסוח מייל רשמי: בוחרים סוג מייל, ממלאים פרטים, ומקבלים 3 נושאים וגוף מייל בעברית או באנגלית.
-// הנוסחים ב-/assets/tochen-mail.json (אותו קובץ משמש גם את התוסף לכרום), המילוי ב-tochen-mail-fill.js.
+// הנוסחים ב-/assets/tochen-mail-fr.json (אותו קובץ משמש גם את התוסף לכרום), המילוי ב-tochen-mail-fill.js.
 // הכול בדפדפן. הפרטים נשמרים רק בטלפון/במחשב (localStorage).
 (function () {
   'use strict';
@@ -146,7 +146,7 @@
   try { $('ml-to').value = localStorage.getItem(KEY + '-to') || ''; } catch (e) {}
   $('ml-to').addEventListener('input', function () { try { localStorage.setItem(KEY + '-to', $('ml-to').value); } catch (e) {} });
 
-  fetch('/assets/tochen-mail.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+  fetch('/assets/tochen-mail-fr.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
     D = j;
     // דף נחיתה (למשל /kelim/tochen/mail/hitpatrut/) פותח את הנוסח שלו
     if (!fromHash() && root.getAttribute('data-t')) {

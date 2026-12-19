@@ -1,0 +1,122 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tochen_memim_fr",
+ "title": "Créateur de mèmes gratuit : image sans filigrane | Les outils de Gilad Rachamim",
+ "description": "Créateur de mèmes gratuit : importez une image ou un modèle, écrivez, déplacez le texte et téléchargez sans filigrane. Sans inscription ni publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tochen-memim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment créer un mème ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Importez une image ou choisissez un modèle, écrivez le texte, glissez chaque texte à sa place, puis cliquez sur « Télécharger le mème » ou sur « Partager ».\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’un mème ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un mème est une image avec un texte court, souvent drôle, que l’on partage et que l’on transforme. La même image reçoit à chaque fois une nouvelle phrase sur une situation familière.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un filigrane sur l’image ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L’image est téléchargée propre, sans logo ni tampon.\"}}, {\"@type\": \"Question\", \"name\": \"Mon image est-elle envoyée à un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La retouche se fait entièrement dans le navigateur et l’image reste sur votre appareil.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela fonctionne sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez une image dans la galerie, écrivez votre texte et glissez-le avec le doigt.\"}}, {\"@type\": \"Question\", \"name\": \"Le créateur est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans limite, sans inscription, sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-memim-fr.js\" defer></script>",
+ "og_title": "Créateur de mèmes gratuit – sans filigrane",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Création de contenu",
+   "/kelim/tochen/fr/"
+  ],
+  [
+   "Créateur de mèmes",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero mm-hero">
+  <h1>Créateur de mèmes gratuit</h1>
+</header>
+
+<div class="tool mm-wrap">
+  <div class="mm-stage">
+    <canvas id="mm-canvas" width="1080" height="1080" tabindex="0" role="img" aria-label="Aperçu du mème"></canvas>
+  </div>
+  <div class="mm-actions">
+    <button type="button" class="btn btn-gold" id="mm-down">Télécharger le mème</button>
+    <button type="button" class="btn btn-line" id="mm-share">Partager</button>
+  </div>
+  <p id="mm-msg" class="mm-msg" role="status"></p>
+  <div class="mm-panel">
+    <div>
+      <label for="mm-file">Votre image</label>
+      <input type="file" id="mm-file" class="mm-file" accept="image/*">
+    </div>
+    <div id="mm-tabs" class="mm-tabs" role="group" aria-label="Choisir le texte à modifier"></div>
+    <div>
+      <label for="mm-text">Texte sélectionné</label>
+      <textarea id="mm-text" rows="2"></textarea>
+    </div>
+    <div>
+      <label for="mm-size">Taille des lettres</label>
+      <input type="range" id="mm-size" min="30" max="140" value="76">
+    </div>
+    <div class="mm-row">
+      <div>
+        <label for="mm-color">Couleur</label>
+        <select id="mm-color">
+          <option value="#ffffff">Blanc</option>
+          <option value="#111111">Noir</option>
+          <option value="#ffd23f">Jaune</option>
+          <option value="#ef4444">Rouge</option>
+          <option value="#22d3ee">Bleu ciel</option>
+        </select>
+      </div>
+      <div>
+        <label for="mm-style">Style</label>
+        <select id="mm-style">
+          <option value="outline">Avec contour</option>
+          <option value="box">Sur un fond</option>
+          <option value="plain">Simple</option>
+        </select>
+      </div>
+    </div>
+    <div class="mm-row">
+      <button type="button" class="btn btn-line" id="mm-add">Ajouter un texte</button>
+      <button type="button" class="btn btn-line" id="mm-del">Supprimer le texte</button>
+    </div>
+    <label class="mm-check"><input type="checkbox" id="mm-bar"> Bande blanche avec texte en haut</label>
+    <div>
+      <p class="note">Ou choisissez un modèle prêt :</p>
+      <div id="mm-tpls" class="mm-tpls" role="group" aria-label="Modèles prêts"></div>
+    </div>
+  </div>
+  <p class="sub">Importez une image ou choisissez un modèle, écrivez, glissez le texte à sa place et téléchargez sans filigrane. <strong>Gratuit, sans limite, sans inscription, sans publicité.</strong></p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Créer des mèmes en quatre étapes</h2>
+  <p>Beaucoup d’outils de mèmes ont été conçus pour l’anglais : les polices y gèrent parfois mal les accents, et le texte hébreu s’y affiche à l’envers. Ici, vous écrivez en français, accents compris. L’aperçu se met à jour pendant la saisie, et ce que vous voyez à l’écran est ce qui sera enregistré sur votre appareil.</p>
+  <h3>1. Choisissez une image</h3>
+  <p>Importez une image depuis votre téléphone ou votre ordinateur au format JPG, PNG ou WebP, ou collez une image copiée. Pas d’image adaptée ? Il y a des modèles que nous avons dessinés nous-mêmes : Surpris, Non et oui, Dimanche, Méfiant, Tout va bien, Fête, Attentes contre réalité et Fond uni. Chaque modèle est accompagné d’un exemple écrit : remplacez-le par votre blague.</p>
+  <h3>2. Écrivez le texte</h3>
+  <p>Sélectionnez un texte, écrivez dans la case et ajoutez autant de textes que nécessaire. Pour chacun, réglez la taille, la couleur et le style : un contour lisible sur tous les fonds, un texte sur fond ou un texte simple.</p>
+  <h3>3. Glissez à sa place</h3>
+  <p>Touchez le texte sur l’image et faites-le glisser avec le doigt ou la souris. Au clavier, sélectionnez l’image et déplacez le texte choisi avec les flèches.</p>
+  <h3>4. Téléchargez ou partagez</h3>
+  <p>« Télécharger le mème » enregistre un fichier image sans filigrane ni logo. Sur téléphone, le bouton de partage ouvre la liste des applications, dont WhatsApp. Si le navigateur ne prend pas en charge le partage direct, l’image est téléchargée et vous la joignez comme d’habitude.</p>
+
+  <h2>Meme generator en français : pourquoi ici</h2>
+  <p>Qui tape « meme generator » tombe le plus souvent sur des sites en anglais avec des publicités, une inscription ou un tampon sur l’image. Ce créateur fonctionne autrement : gratuit, sans limite, sans inscription, sans publicité. L’image choisie n’est envoyée à aucun serveur, et toute la retouche se fait dans votre navigateur. Les textes sont enregistrés sur l’appareil, vous pouvez donc y revenir ; l’image personnelle, elle, se choisit à nouveau à chaque visite.</p>
+
+  <h2>Un générateur de mèmes pour la classe, la famille et l’entreprise</h2>
+  <p>Vous cherchez un générateur de mèmes pour le groupe familial ? Une photo de la sortie et une seule phrase suffisent. Un enseignant peut ouvrir un cours avec un mème sur le sujet, les élèves peuvent en créer un pour résumer un chapitre, et un petit commerce peut annoncer ses horaires ou une promotion d’une façon qui donne envie de s’arrêter pour lire. Pour une publication plus soignée avec davantage de mise en page, passez au<a class="gold" href="/kelim/tochen/studio/fr/">studio de création de publications</a>.</p>
+
+  <h2>Créer un mème que l’on comprend tout de suite</h2>
+  <h3>Mieux vaut faire court</h3>
+  <p>Une ligne en haut qui pose la situation et une ligne en bas avec la réaction. S’il faut relire deux fois, raccourcissez.</p>
+  <h3>Lisibilité sur téléphone</h3>
+  <p>La plupart des gens voient l’image sur un petit écran. De grandes lettres avec contour restent lisibles même sur un fond chargé. Quand le fond gêne, cochez « Bande blanche avec texte en haut » : la phrase obtient sa propre place au-dessus de l’image.</p>
+  <h3>Le respect des personnes</h3>
+  <p>Avant d’importer la photo de quelqu’un, demandez-lui son accord, et ne riez pas aux dépens d’une personne. Une bonne blague est celle que même la personne représentée partagerait. Préférez des photos que vous avez prises vous-même ou les modèles de la page.</p>
+
+  <h2>Une fois le mème prêt</h2>
+  <p>Vous voulez adapter l’image au format d’un statut, d’une publication ou d’une couverture ? Voyez les <a class="gold" href="/kelim/tochen/gdalim/fr/">tailles d’images pour les réseaux</a>. Pour détourer un personnage et le coller ailleurs, il y a la <a class="gold" href="/kelim/machshev/hasarat-reka/fr/">suppression du fond d’une image</a>, et ceux qui préparent du contenu pour un couronnement (fête scolaire) trouveront d’autres outils sur le<a class="gold" href="/kelim/shichva/">portail de la promotion (en hébreu)</a>. Tous les outils d’écriture et de design sont réunis sur la page <a class="gold" href="/kelim/tochen/fr/">Outils de contenu</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment créer un mème ?</summary><p>Importez une image ou choisissez un modèle, écrivez le texte, glissez chaque texte à sa place, puis cliquez sur « Télécharger le mème » ou sur « Partager ».</p></details>
+  <details><summary>Qu’est-ce qu’un mème ?</summary><p>Un mème est une image avec un texte court, souvent drôle, que l’on partage et que l’on transforme. La même image reçoit à chaque fois une nouvelle phrase sur une situation familière.</p></details>
+  <details><summary>Y a-t-il un filigrane sur l’image ?</summary><p>Non. L’image est téléchargée propre, sans logo ni tampon.</p></details>
+  <details><summary>Mon image est-elle envoyée à un serveur ?</summary><p>Non. La retouche se fait entièrement dans le navigateur et l’image reste sur votre appareil.</p></details>
+  <details><summary>Est-ce que cela fonctionne sur téléphone ?</summary><p>Oui. Choisissez une image dans la galerie, écrivez votre texte et glissez-le avec le doigt.</p></details>
+  <details><summary>Le créateur est-il gratuit ?</summary><p>Oui. Gratuit, sans limite, sans inscription, sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

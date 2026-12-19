@@ -1,0 +1,151 @@
+<!--meta {
+ "nav": "hachana",
+ "lang": "fr",
+ "crumb_root": "Brit mila",
+ "tool": "mohel_kibudim_fr",
+ "title": "Kiboudim de la brit mila : le formulaire sur WhatsApp",
+ "description": "Kiboudim de la brit mila sur téléphone : kvater, sandak, bénédictions, chants, zimoun. Remplissez les noms et envoyez la liste au mohel sur WhatsApp.",
+ "head": "<style>.dock{display:none!important}.kb{display:grid;gap:1rem}.kb fieldset{min-width:0;margin:0;padding:1.05rem 1.1rem 1.15rem;border:1px solid rgba(201,165,92,.3);border-radius:16px;background:rgba(201,165,92,.03)}.kb legend{float:right;width:100%;padding:0;font-family:var(--serif);font-size:1.25rem;color:var(--gold)}.kb legend i{font-style:normal;color:var(--muted);margin-inline-end:.4rem}.kb legend+*{clear:both}.kb-sub{clear:both;color:var(--body);font-size:1rem;margin-top:.15rem}.kb-pair{clear:both;display:grid;grid-template-columns:3fr 2fr;gap:.6rem;margin-top:.75rem}.kb-two{display:grid;grid-template-columns:3fr 2fr;gap:.6rem}.kb-stack{clear:both;display:grid;gap:.85rem;margin-top:.75rem}.kb .field input{min-width:0;min-height:3rem}.kb-nusach{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.kb-nusach label{display:flex;align-items:center;justify-content:center;min-height:2.9rem;margin:0;padding:.4rem;border:1px solid rgba(201,165,92,.35);border-radius:10px;font-weight:400;cursor:pointer}.kb-nusach input{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0}.kb-nusach label:has(input:checked){border-color:var(--gold);background:var(--cta,var(--gold));color:var(--ink);font-weight:600}.kb-nusach label:has(input:focus-visible){outline:2px solid var(--cream);outline-offset:2px}.kb-more{margin-top:.85rem}.kb .tip{margin:0}.kb-hint{color:var(--body);font-size:1rem;text-align:center;margin-top:.6rem}.kb-err{color:#f0b9a0;text-align:center;margin-top:.6rem}.kb-err:empty{display:none}</style>",
+ "foot": "<script src=\"/assets/kibudim-fr.js\" defer></script>",
+ "og_title": "Kiboudim de la brit mila – remplir et envoyer sur WhatsApp",
+ "priority": "0.5",
+ "crumbs": [
+  [
+   "דפי הברית",
+   "/mohel/dapim/"
+  ],
+  [
+   "Formulaire des kiboudim",
+   null
+  ]
+ ],
+ "og_image": "og-dapim.jpg",
+ "no_cta": true
+} -->
+<header class="hero">
+  <span class="bsd">BS"D</span>
+  <h1>Les kiboudim (honneurs) de la brit</h1>
+  <!--לאישור--><p class="sub">Remplissez à l’avance et envoyez-moi sur WhatsApp : ainsi tout se déroule dans la joie.</p>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+<div class="wrap">
+  <form class="kb" id="kb-form" autocomplete="off">
+    <fieldset>
+      <legend>Détails de la brit</legend>
+      <div class="kb-stack">
+        <div class="field"><label for="kb-parents">Noms du père et de la mère</label><input id="kb-parents" type="text" data-detail="Noms du père et de la mère"></div>
+        <div class="kb-two">
+          <div class="field"><label for="kb-date">Date de la brit</label><input id="kb-date" type="date" data-detail="Date de la brit"></div>
+          <div class="field"><label for="kb-time">1 heure</label><input id="kb-time" type="time" data-detail="Heure"></div>
+        </div>
+        <div class="field"><label for="kb-place">Lieu de la brit</label><input id="kb-place" type="text" data-detail="Lieu de la brit"></div>
+        <div class="field">
+          <span class="label">Rite de la brit</span>
+          <div class="kb-nusach">
+            <label><input type="radio" name="nusach" value="ספרדי">Séfarade</label>
+            <label><input type="radio" name="nusach" value="עדות המזרח">Édot HaMizra’h</label>
+            <label><input type="radio" name="nusach" value="אשכנז">Ashkénaze</label>
+            <label><input type="radio" name="nusach" value="תימני">Yéménite</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">Sonorisation pour la salle ou la synagogue</span>
+          <!--לאישור--><p class="kb-sub">Ce n’est pas obligatoire, mais cela apporte énormément.</p>
+          <div class="kb-nusach">
+            <label><input type="radio" name="amp" value="יש">Avec sonorisation</label>
+            <label><input type="radio" name="amp" value="אין">Sans sonorisation</label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Kvater">
+      <legend><i>1</i>Kvater</legend>
+      <!--לאישור--><p class="kb-sub">Il apporte le bébé de la mère jusqu’à l’assemblée, selon la coutume de la famille. On peut aussi honorer plusieurs personnes.</p>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-1-n">Nom de la personne honorée</label><input id="kb-1-n" type="text" data-name></div>
+        <div class="field"><label for="kb-1-r">Lien de parenté</label><input id="kb-1-r" type="text" data-rel></div>
+      </div>
+      <button class="btn btn-line btn-sm kb-more" type="button" id="kb-add">Ajouter un kvater</button>
+    </fieldset>
+
+    <fieldset data-honor="Poser le bébé sur la chaise d’Éliyahou">
+      <legend><i>2</i>Poser le bébé sur la chaise d’Éliyahou</legend>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-2-n">Nom de la personne honorée</label><input id="kb-2-n" type="text" data-name></div>
+        <div class="field"><label for="kb-2-r">Lien de parenté</label><input id="kb-2-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Prendre le bébé de la chaise d’Éliyahou et le remettre au père">
+      <legend><i>3</i>Prendre le bébé de la chaise d’Éliyahou et le remettre au père</legend>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-3-n">Nom de la personne honorée</label><input id="kb-3-n" type="text" data-name></div>
+        <div class="field"><label for="kb-3-r">Lien de parenté</label><input id="kb-3-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Sandak">
+      <legend><i>4</i>Sandak</legend>
+      <!--לאישור--><p class="kb-sub">Il est assis sur la chaise d’Éliyahou et tient le bébé pendant la brit.</p>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-4-n">Nom de la personne honorée</label><input id="kb-4-n" type="text" data-name></div>
+        <div class="field"><label for="kb-4-r">Lien de parenté</label><input id="kb-4-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Tenir le bébé pendant les bénédictions">
+      <legend><i>5</i>Tenir le bébé pendant les bénédictions</legend>
+      <!--לאישור--><p class="kb-sub">Après la brit, une fois le bébé emmailloté (selon l’usage de certains).</p>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-5-n">Nom de la personne honorée</label><input id="kb-5-n" type="text" data-name></div>
+        <div class="field"><label for="kb-5-r">Lien de parenté</label><input id="kb-5-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Bénédictions sur la coupe et nom de l’enfant">
+      <legend><i>6</i>Bénédictions sur la coupe et nom de l’enfant</legend>
+      <!--לאישור--><p class="kb-sub">Vous pouvez demander au mohel de dire les bénédictions sur un air traditionnel.</p>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-6-n">Nom de la personne honorée</label><input id="kb-6-n" type="text" data-name></div>
+        <div class="field"><label for="kb-6-r">Lien de parenté</label><input id="kb-6-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Chants et piyoutim">
+      <legend><i>7</i>Chants et piyoutim</legend>
+      <!--לאישור--><p class="kb-sub">Qui mène les chants. Le mohel peut aussi y participer.</p>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-7-n">Nom de la personne honorée</label><input id="kb-7-n" type="text" data-name></div>
+        <div class="field"><label for="kb-7-r">Lien de parenté</label><input id="kb-7-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Paroles de Torah au repas">
+      <legend><i>8</i>Paroles de Torah au repas</legend>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-8-n">Nom de la personne honorée</label><input id="kb-8-n" type="text" data-name></div>
+        <div class="field"><label for="kb-8-r">Lien de parenté</label><input id="kb-8-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <fieldset data-honor="Zimoun au Birkat Hamazon">
+      <legend><i>9</i>Zimoun au Birkat Hamazon</legend>
+      <div class="kb-pair" data-pair>
+        <div class="field"><label for="kb-9-n">Nom de la personne honorée</label><input id="kb-9-n" type="text" data-name></div>
+        <div class="field"><label for="kb-9-r">Lien de parenté</label><input id="kb-9-r" type="text" data-rel></div>
+      </div>
+    </fieldset>
+
+    <!--לאישור--><div class="tip"><b>Remarque importante</b><p>Veillez à ne blesser aucun proche qui s’attend peut-être à un honneur. Renseignez-vous à l’avance dans la famille sur la personne à qui revient d’usage le rôle de sandak pour le premier fils, et ainsi de suite : tout le monde sera heureux 🙂</p></div>
+    <p class="note">Ce que signifie chaque honneur, et à qui il convient : <a class="gold" href="/mohel/hachana/sandak/">sandak, kvater et les kiboudim de la brit (en hébreu)</a>.</p>
+
+    <div>
+      <button class="btn btn-gold btn-block" type="button" id="kb-send" data-kibudim-send><svg class="ic"><use href="#wa"/></svg> Envoyer la liste sur WhatsApp</button>
+      <p class="kb-err" id="kb-err" role="alert"></p>
+      <!--לאישור--><p class="kb-hint">WhatsApp s’ouvrira avec la liste complète. Il ne restera qu’à appuyer sur Envoyer.</p>
+    </div>
+  </form>
+</div><section class="reveal"><h2>Kiboudim de la brit mila : comment bien les répartir</h2><p>Les kiboudim sont les honneurs confiés aux proches pendant la cérémonie : le kvater apporte le bébé, le sandak le tient sur ses genoux pendant la mila, et d’autres personnes posent le bébé sur la chaise d’Éliyahou, disent les bénédictions, mènent les chants, partagent des paroles de Torah ou dirigent le zimoun. Les usages varient d’une famille et d’une communauté à l’autre : parlez-en entre vous avant la cérémonie, et demandez à votre rav en cas de doute. Il n’est pas nécessaire de remplir tous les champs : le formulaire envoie ce que vous avez rempli, et vous pouvez compléter plus tard.</p></section>
+
+  

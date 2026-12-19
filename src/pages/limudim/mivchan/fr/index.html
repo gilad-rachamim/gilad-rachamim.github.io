@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "mivchan",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "mivchan_fr",
+ "title": "Planning de révision d’examen gratuit, jour par jour | Outils d’étude",
+ "description": "Planning de révision d’examen gratuit : indiquez la date et les thèmes, et recevez un programme jour par jour, avec des révisions générales à la fin.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment construire un planning de révision ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Indiquez la date de l’examen et les thèmes, choisissez la durée d’étude par jour : le planificateur répartit la matière et garde des jours de révision à la fin.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ajouter le planning à son agenda ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Téléchargez un fichier, et l’agenda Google, iPhone ou Outlook ajoute tous les jours d’étude avec un rappel.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire si j’ai manqué un jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Changez les dates et reconstruisez le planning. Les coches de ce qui est déjà appris sont conservées.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ne pas étudier le Chabbat ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Cochez « Pas d’étude le Chabbat », et vous pouvez aussi exclure le vendredi.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps avant un examen faut-il commencer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cela dépend de la quantité de matière. Pour la bagrout ou un gros examen, mieux vaut commencer deux à trois semaines avant, avec des jours de révision à la fin.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-fr.js\" defer></script>",
+ "og_title": "Planning de révision d’examen gratuit",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Planificateur d’examen",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Planning de révision d’examen</h1>
+  <p class="sub">Combien de thèmes, combien de jours, et quoi étudier aujourd’hui. Le planning répartit la matière et garde des jours de révision avant l’examen.</p>
+</header>
+
+<div class="tool">
+  <div class="panel no-print" id="mv-plans-wrap" hidden>
+    <div class="field"><label for="mv-plans">Mes examens</label><select id="mv-plans"></select></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="mv-newplan">+ Nouvel examen</button><button class="linkish" type="button" id="mv-del">Supprimer le planning</button></div>
+  </div>
+
+  <div id="mv-out" hidden style="margin-top:1.2rem">
+    <p class="hk-strip no-print" data-hk="mivchan" data-goal="5" data-tool="mivchan" data-what="étude" hidden></p>
+    <div class="sum-box" id="mv-sum"></div>
+    <div id="mv-hk" class="no-print" hidden></div>
+    <div class="btns c no-print" style="margin-top:1rem"><button class="btn btn-gold btn-sm" type="button" id="mv-ics">Ajouter à l’agenda (fichier ics)</button><button class="btn btn-line btn-sm" type="button" id="mv-print">Imprimer / PDF</button></div>
+    <p class="ios-tip no-print" id="mv-tip" hidden>Le fichier est téléchargé. Ouvrez-le, et l’agenda (Google, iPhone ou Outlook) propose d’ajouter tous les jours d’étude, avec un rappel 5 minutes avant. Sur Google Agenda à l’ordinateur : Paramètres → Importer.</p>
+    <table class="plan" style="margin-top:1rem"><tbody id="mv-table"></tbody></table>
+    <p class="note no-print" style="margin-top:.8rem">Cochez ✓ chaque jour étudié. Un jour manqué ? Cela arrive. Vous pouvez changer les dates et reconstruire le planning, les coches sont conservées.</p>
+  </div>
+
+  <form class="panel no-print" id="mv-form" novalidate>
+    <div class="field"><label for="mv-name">Quel examen ?</label><input id="mv-name" type="text" maxlength="50" placeholder="Par exemple : bagrout d’anglais, examen du rabbinat sur les lois de Chabbat"></div>
+    <div class="row2">
+      <div class="field"><label for="mv-date">Date de l’examen</label><input id="mv-date" type="date" required></div>
+      <div class="field"><label for="mv-start">Début des révisions</label><input id="mv-start" type="date"></div>
+    </div>
+    <div class="field"><label for="mv-topics">Les thèmes, un par ligne <span class="opt">(vous pouvez coller le programme officiel)</span></label>
+      <textarea id="mv-topics" placeholder="Temps du passé Vocabulaire unité 1 Compréhension écrite Rédaction"></textarea></div>
+    <div class="row2">
+      <div class="field"><label for="mv-rev">Jours de révision générale avant l’examen</label><select id="mv-rev"><option value="0">Aucun</option><option value="1">1 jour</option><option value="2" selected>2 jours</option><option value="3">3 jours</option><option value="4">4 jours</option><option value="5">5 jours</option></select></div>
+      <div class="field"><label for="mv-mins">Combien de minutes par jour ?</label><select id="mv-mins"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>1 heure</option><option value="90">1 h 30</option><option value="120">2 heures</option><option value="180">3 heures</option></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="mv-time">À quelle heure dans l’agenda ?</label><input id="mv-time" type="time" value="18:00"></div>
+      <div class="checks" style="align-self:end"><label><input type="checkbox" id="mv-shabbat" checked> Pas d’étude le Chabbat</label><label><input type="checkbox" id="mv-fri"> Ni le vendredi</label></div>
+    </div>
+    <button class="btn btn-gold btn-block big" type="submit">Créer mon planning</button>
+    <p class="status" id="mv-st" role="status"></p>
+  </form>
+
+  <div class="local-note no-print"><span>🔒</span><span>Le planning reste uniquement sur ce téléphone.</span></div>
+  <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="Planning de révision d’examen gratuit : une date, des thèmes, et un programme quotidien pour votre agenda" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami par WhatsApp</a></div>
+  <p class="disclaimer no-print">Envie de retenir la matière ? <a class="gold" href="/limudim/kartisiot/">Cartes de révision (en hébreu)</a> · Étudier concentré ? <a class="gold" href="/limudim/timer/fr/">Minuteur d’étude</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment construire un planning de révision</h2>
+  <p>Beaucoup d’élèves savent ce qu’ils doivent apprendre, sans savoir par où commencer. Le planificateur convient aux lycéens avant la bagrout, aux étudiants en période d’examens et aux parents qui veulent aider leur enfant à répartir la matière au lieu de tout apprendre la dernière nuit.</p>
+  <h3>Mode d’emploi</h3>
+  <p>Indiquez l’examen, sa date et la date de début des révisions. Écrivez les thèmes, un par ligne, ou collez-les directement du programme. Choisissez le nombre de jours de révision générale avant l’examen, la durée d’étude par jour, de 30 minutes à trois heures, et l’horaire. Vous pouvez exclure le Chabbat, et aussi le vendredi. Appuyez sur « Créer mon planning » : vous obtenez un calendrier avec le contenu de chaque jour.</p>
+  <h3>Agenda et impression</h3>
+  <p>Le planning s’imprime ou s’enregistre en PDF. Vous pouvez aussi télécharger un fichier qui ajoute tous les jours d’étude à l’agenda Google, iPhone ou Outlook, avec un rappel cinq minutes avant. Plusieurs examens peuvent être gérés en parallèle.</p>
+  <h3>Quand on manque un jour</h3>
+  <p>Cochez chaque jour étudié. Vous avez manqué un jour ? Cela arrive à tout le monde. Changez les dates et reconstruisez : les coches sont conservées. Le planning reste sur votre téléphone, gratuit et sans inscription. Pour retenir la matière, il y a les cartes de révision, et pour étudier concentré, le minuteur d’étude.</p>
+  <h3>Comment construire un planning de révision</h3>
+  <p>On part de la fin : combien de jours reste-t-il, et quels thèmes faut-il maîtriser ? Répartissez les thèmes sur les jours, placez les plus difficiles au début, quand l’énergie est là, et gardez au moins un ou deux jours pour la révision générale et les anciens sujets. Une journée d’étude est plus efficace en blocs de 25 à 45 minutes avec de courtes pauses. Pour vous entraîner seul, il y a les <a class="gold" href="/limudim/kartisiot/">Cartes de révision (en hébreu)</a>, et pour vos horaires d’étude, <a class="gold" href="/limudim/timer/fr/">un minuteur</a>.</p>
+  <h3>Révision à la fin</h3>
+  <p>Le dernier jour avant l’examen : révision uniquement.</p>
+  <p>Avant l’examen, on peut jouer à un <a class="gold" href="/limudim/kahoot/">quiz Kahoot prêt (en hébreu)</a> avec toute la classe.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment construire un planning de révision ?</summary><p>Indiquez la date de l’examen et les thèmes, choisissez la durée d’étude par jour : le planificateur répartit la matière et garde des jours de révision à la fin.</p></details>
+  <details><summary>Peut-on ajouter le planning à son agenda ?</summary><p>Oui. Téléchargez un fichier, et l’agenda Google, iPhone ou Outlook ajoute tous les jours d’étude avec un rappel.</p></details>
+  <details><summary>Que faire si j’ai manqué un jour ?</summary><p>Changez les dates et reconstruisez le planning. Les coches de ce qui est déjà appris sont conservées.</p></details>
+  <details><summary>Peut-on ne pas étudier le Chabbat ?</summary><p>Oui. Cochez « Pas d’étude le Chabbat », et vous pouvez aussi exclure le vendredi.</p></details>
+  <details><summary>Combien de temps avant un examen faut-il commencer ?</summary><p>Cela dépend de la quantité de matière. Pour la bagrout ou un gros examen, mieux vaut commencer deux à trois semaines avant, avec des jours de révision à la fin.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

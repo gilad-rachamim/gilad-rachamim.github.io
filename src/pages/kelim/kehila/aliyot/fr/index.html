@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kehila_aliyot_fr",
+ "title": "Gestion des montées à la Torah : qui monte, maftir, hazan | Les outils de Gilad Rachamim",
+ "description": "Gestion des montées à la Torah, outil gratuit pour le gabbaï : saisissez les fidèles et les rôles, la répartition est équitable. À imprimer.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment répartir équitablement les montées à la synagogue ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez les fidèles et les rôles, puis cliquez sur « Répartir automatiquement ».\"}}, {\"@type\": \"Question\", \"name\": \"Le tableau sait-il qui est Cohen et qui est Lévi ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Ajoutez (C) ou (L) après le nom.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on modifier à la main ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, chaque ligne. Certaines obligations sont à la discrétion du gabbaï.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on l’envoyer au groupe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, le prochain Chabbat ou tous les Chabbats.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela fonctionne aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de personnes montent à la Torah le Chabbat ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le Chabbat matin, sept personnes plus le maftir. Le lundi, le jeudi et à Minha de Chabbat, trois ; à Roch Hodech et à Hol Hamoëd, quatre ; à Yom Tov, cinq plus le maftir. Certaines communautés ajoutent des montées le Chabbat : demandez au rav.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire quand il n’y a pas de Cohen à la synagogue ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On appelle un Lévi ou un Israël à la première montée. S’il y a un Cohen mais pas de Lévi, l’usage est que le Cohen monte aussi à la place du Lévi. Modifiez la ligne à la main dans le tableau.\"}}, {\"@type\": \"Question\", \"name\": \"Qui passe en premier : le marié, le bar mitsva ou l’azkara ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’ordre de priorité entre les obligations varie selon les communautés. Le gabbaï décide selon l’usage et, en cas de doute, demande au rav. Dans le tableau, inscrivez à la main ceux qui ont une obligation ce Chabbat-là.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on appeler deux frères l’un après l’autre ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’usage est de ne pas appeler deux frères, ou un père et son fils, à des montées consécutives. Si le tableau les place à la suite, changez une ligne à la main.\"}}, {\"@type\": \"Question\", \"name\": \"Qui peut monter au maftir ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le maftir vient après les sept montées : un Cohen ou un Lévi peut donc aussi le faire. Pour les Chabbats particuliers et les bar mitsva, les usages varient : le gabbaï décide.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kehila-aliyot-fr.js\" defer></script>",
+ "og_title": "Gestion des montées à la Torah et des tours de rôle à la synagogue",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils pour la communauté et la synagogue",
+   "/kelim/kehila/fr/"
+  ],
+  [
+   "Tableau des montées et des tours de rôle",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Gestion des montées à la Torah et des tours de rôle à la synagogue</h1>
+  <p class="sub">Qui monte à la Torah, qui fait le maftir, qui est hazan et qui range après la prière, Chabbat après Chabbat. Saisissez les fidèles une seule fois et le tableau répartit équitablement, pour que chacun ait son tour. Modifiez à la main ce qu’il faut, imprimez pour l’affichage et envoyez au groupe.</p>
+</header>
+<div class="tool no-print">
+  <div class="kh-note" id="al-demo" hidden><span>Ceci est un exemple avec des noms fictifs, pour voir à quoi cela ressemble. Écrivez vos fidèles à la place, ou effacez et commencez.</span><button class="btn btn-line btn-sm" type="button" id="al-demo-x">Effacer et commencer</button></div>
+  <form class="k-form" id="al-form" novalidate>
+    <div class="kh-two">
+      <div class="field"><label for="al-shul">Synagogue</label><input id="al-shul" type="text" maxlength="60" placeholder="Synagogue Ohel Moshé"></div>
+      <div class="field"><label for="al-n">Combien de Chabbats à l’avance ?</label><select id="al-n"><option value="4">4 Chabbats</option><option value="6">6 Chabbats</option><option value="8">8 Chabbats</option></select></div>
+    </div>
+    <div class="field"><label for="al-people">Les fidèles <span class="opt">(un nom par ligne)</span></label>
+      <p class="kh-hint">Cohen : ajoutez (C) après le nom ; Lévi : (L). Par exemple : <b>Shimon Azoulay (C)</b></p>
+      <textarea id="al-people" rows="7" maxlength="3000"></textarea></div>
+    <div class="field"><label for="al-roles">Les rôles <span class="opt">(un rôle par ligne)</span></label>
+      <p class="kh-hint">« Cohen » n’est attribué qu’aux Cohanim, « Lévi » qu’aux Léviim, et de la 3e à la 7e montée qu’aux Israël. Les autres rôles sont ouverts à tous.</p>
+      <textarea id="al-roles" rows="6" maxlength="1500"></textarea></div>
+    <div class="kh-tools" style="margin-top:.4rem"><button class="btn btn-gold" type="button" id="al-auto">Répartir automatiquement</button></div>
+    <p class="res" id="al-msg" aria-live="polite"></p>
+  </form>
+  <section class="kh-sec"><h2>Les prochains Chabbats</h2>
+    <p class="kh-hint">Le tableau commence toujours au Chabbat le plus proche et avance tout seul chaque semaine. Chaque ligne peut être modifiée à la main.</p>
+    <div id="al-weeks"></div></section>
+  <div class="field" style="margin-top:1rem"><label>Style de la page à imprimer</label>
+    <div class="kh-chips" id="al-theme"><button type="button" data-t="lavan">Blanc (économise l’encre)</button><button type="button" data-t="zayit">Vert olive</button><button type="button" data-t="klaf">Parchemin</button></div></div>
+  <div class="kh-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="al-print">Imprimer pour l’affichage</button>
+    <a class="btn btn-line btn-sm" href="#" id="al-wa1" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer le prochain Chabbat au groupe</a>
+    <a class="btn btn-line btn-sm" href="#" id="al-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Tous les Chabbats</a>
+  </div>
+</div>
+<div id="al-card" class="kh-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Le tableau aide le gabbaï à se souvenir et à répartir équitablement. Pour les usages de la synagogue (obligations, azkara, marié, bar mitsva), c’est le gabbaï qui décide et modifie à la main. Tout est enregistré uniquement sur ce téléphone.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Gestion des montées à la Torah et des tours de rôle à la synagogue : répartition équitable Chabbat après Chabbat, à imprimer et à envoyer sur WhatsApp. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil au gabbaï</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un tableau des montées et des tours de rôle, réparti équitablement</h2>
+  <p>Saisissez les fidèles une seule fois, en indiquant les Cohanim et les Léviim. Saisissez les rôles : montées, maftir, hazan, rangement après la prière. Le tableau répartit automatiquement sur 4, 6 ou 8 Chabbats.</p>
+  <h3>Cohen, Lévi et Israël</h3>
+  <p>« Cohen » n’est attribué qu’aux Cohanim, « Lévi » qu’aux Léviim, et de la 3e à la 7e montée qu’aux Israël. Le tableau commence toujours au Chabbat le plus proche, avance tout seul, et chaque ligne peut être modifiée à la main.</p>
+  <p>Les usages de la synagogue, comme les obligations, l’azkara, le marié ou la bar mitsva, relèvent du gabbaï, qui décide et ajuste. Imprimez pour l’affichage ou envoyez au groupe. Aussi : <a class="gold" href="/kelim/kehila/azkarot/fr/">Dates d’azkara</a> et<a class="gold" href="/kelim/kehila/trumot/">Promesses et dons (en hébreu)</a>.</p>
+  <h3>Comment ça marche</h3>
+  <p>Écrivez les noms des fidèles, un par ligne, et indiquez qui est Cohen et qui est Lévi. Écrivez les rôles, un par ligne. Choisissez le nombre de Chabbats et cliquez sur « Répartir automatiquement ». Chacun aura son tour, sans que la même personne monte chaque semaine.</p>
+  <h3>Combien de montées chaque jour</h3>
+  <p>Le Chabbat matin, on appelle sept personnes, puis le maftir. Le lundi, le jeudi et à Minha de Chabbat, trois montent. À Roch Hodech et à Hol Hamoëd, quatre ; à Yom Tov, cinq plus le maftir ; à Yom Kippour, six plus le maftir. Certaines communautés ajoutent des montées le Chabbat quand il y a beaucoup d’obligations, d’autres s’en abstiennent. Pour l’usage chez vous, demandez au rav. Dans le tableau, écrivez simplement les rôles qui existent chez vous : seuls ceux-là seront répartis.</p>
+  <h3>Quand il n’y a pas de Cohen ou de Lévi</h3>
+  <p>S’il n’y a pas de Cohen à la synagogue, on appelle un Lévi ou un Israël à la première montée. S’il y a un Cohen mais pas de Lévi, l’usage est que le Cohen monte aussi à la place du Lévi. Dans le tableau, c’est simple : modifiez à la main la ligne de ce Chabbat. Et pour tout doute sur l’ordre des montées, demandez au rav.</p>
+  <h3>Un tableau au mur</h3>
+  <p>Imprimez le tableau pour l’afficher à la synagogue, au choix parmi trois styles. Chaque fidèle voit quand il monte, s’y prépare, et il n’y a plus de disputes de dernière minute.</p>
+  <h3>Gratuit et sans inscription</h3>
+  <p>Pas d’abonnement, pas de version premium et pas de publicité. L’outil est conçu comme un acte de ‘hessed, pour tous ceux qui en ont besoin, et il tourne dans votre navigateur. La meilleure façon d’aider est d’envoyer le lien à quelqu’un à qui il peut faire gagner du temps, ou de <a class="gold" href="/kelim/bakasha/fr/">nous dire ce qui manque encore</a>.</p>
+  <h3>Quand il y a une bar mitsva ou un marié le Chabbat</h3>
+  <p>Certains Chabbats, plusieurs personnes « doivent » monter : le marié avant ou après le mariage, le bar mitsva, le père d’un nouveau-né, celui qui a une azkara. L’ordre de priorité varie d’une communauté à l’autre, et le gabbaï tranche selon l’usage et le rav. Dans le tableau : ouvrez ce Chabbat, inscrivez à la main dans leurs rôles ceux qui ont une obligation, et laissez la répartition habituelle sur les autres lignes. La semaine suivante, le tableau reprend le tour normal.</p>
+  <h3>Les erreurs que les gabbaïm connaissent bien</h3>
+  <ul>
+    <li>Les trois mêmes personnes montent chaque Chabbat, et un nouveau fidèle attend des mois.</li>
+    <li>On oublie de mettre le tableau à jour quand une nouvelle famille rejoint la synagogue.</li>
+    <li>On appelle deux frères, ou un père et son fils, l’un après l’autre, alors que l’usage est de les séparer.</li>
+    <li>On ne prévient pas à l’avance, et la personne appelée n’est pas prête.</li>
+  </ul>
+  <p>Un tableau écrit et affiché règle la plupart de ces problèmes : chacun connaît son tour à l’avance et le gabbaï n’a pas à tout garder en tête. Et le prochain Chabbat s’envoie en un clic au groupe WhatsApp de la synagogue.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment répartir équitablement les montées à la synagogue ?</summary><p>Saisissez les fidèles et les rôles, puis cliquez sur « Répartir automatiquement ».</p></details>
+  <details><summary>Le tableau sait-il qui est Cohen et qui est Lévi ?</summary><p>Oui. Ajoutez (C) ou (L) après le nom.</p></details>
+  <details><summary>Peut-on modifier à la main ?</summary><p>Oui, chaque ligne. Certaines obligations sont à la discrétion du gabbaï.</p></details>
+  <details><summary>Peut-on l’envoyer au groupe ?</summary><p>Oui, le prochain Chabbat ou tous les Chabbats.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Est-ce que cela fonctionne aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.</p></details>
+  <details><summary>Combien de personnes montent à la Torah le Chabbat ?</summary><p>Le Chabbat matin, sept personnes plus le maftir. Le lundi, le jeudi et à Minha de Chabbat, trois ; à Roch Hodech et à Hol Hamoëd, quatre ; à Yom Tov, cinq plus le maftir. Certaines communautés ajoutent des montées le Chabbat : demandez au rav.</p></details>
+  <details><summary>Que faire quand il n’y a pas de Cohen à la synagogue ?</summary><p>On appelle un Lévi ou un Israël à la première montée. S’il y a un Cohen mais pas de Lévi, l’usage est que le Cohen monte aussi à la place du Lévi. Modifiez la ligne à la main dans le tableau.</p></details>
+  <details><summary>Qui passe en premier : le marié, le bar mitsva ou l’azkara ?</summary><p>L’ordre de priorité entre les obligations varie selon les communautés. Le gabbaï décide selon l’usage et, en cas de doute, demande au rav. Dans le tableau, inscrivez à la main ceux qui ont une obligation ce Chabbat-là.</p></details>
+  <details><summary>Peut-on appeler deux frères l’un après l’autre ?</summary><p>L’usage est de ne pas appeler deux frères, ou un père et son fils, à des montées consécutives. Si le tableau les place à la suite, changez une ligne à la main.</p></details>
+  <details><summary>Qui peut monter au maftir ?</summary><p>Le maftir vient après les sept montées : un Cohen ou un Lévi peut donc aussi le faire. Pour les Chabbats particuliers et les bar mitsva, les usages varient : le gabbaï décide.</p></details>
+</section>
+<!--/seo-txt-->
