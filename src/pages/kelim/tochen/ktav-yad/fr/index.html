@@ -1,0 +1,109 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "ktav_yad_fr",
+ "title": "Texte en écriture manuscrite : créer une signature PNG gratuite",
+ "description": "Texte en écriture manuscrite pour signer : au doigt, à la souris ou en tapant votre nom, 10 styles en hébreu et en anglais. PNG transparent, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>@font-face{font-family:'KY Great Vibes';src:url(/assets/fonts/ktav-yad/great-vibes-latin.woff2) format('woff2');font-display:swap}@font-face{font-family:'KY Dancing Script';font-weight:600;src:url(/assets/fonts/ktav-yad/dancing-script-latin.woff2) format('woff2');font-display:swap}@font-face{font-family:'KY Sacramento';src:url(/assets/fonts/ktav-yad/sacramento-latin.woff2) format('woff2');font-display:swap}@font-face{font-family:'KY Allura';src:url(/assets/fonts/ktav-yad/allura-latin.woff2) format('woff2');font-display:swap}@font-face{font-family:'KY Mr Dafoe';src:url(/assets/fonts/ktav-yad/mr-dafoe-latin.woff2) format('woff2');font-display:swap}@font-face{font-family:'KY Amatic';font-weight:700;src:url(/assets/fonts/studio/amatic-sc-700-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+FB1D-FB4F}@font-face{font-family:'KY Amatic';font-weight:700;src:url(/assets/fonts/studio/amatic-sc-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF}@font-face{font-family:'KY Amatic';font-weight:400;src:url(/assets/fonts/studio/amatic-sc-400-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+FB1D-FB4F}@font-face{font-family:'KY Amatic';font-weight:400;src:url(/assets/fonts/studio/amatic-sc-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF}@font-face{font-family:'KY Karantina';font-weight:700;src:url(/assets/fonts/studio/karantina-700-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+FB1D-FB4F}@font-face{font-family:'KY Karantina';font-weight:700;src:url(/assets/fonts/studio/karantina-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF}@font-face{font-family:'KY Rashi';src:url(/assets/fonts/studio/noto-rashi-hebrew-400_800-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+FB1D-FB4F}@font-face{font-family:'KY David';font-weight:700;src:url(/assets/fonts/studio/david-libre-700-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+FB1D-FB4F}@font-face{font-family:'KY David';font-weight:700;src:url(/assets/fonts/studio/david-libre-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF}.ky-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.ky-tabs button{font:inherit;font-size:1.02rem;padding:.65rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--cream);cursor:pointer}.ky-tabs button[aria-pressed=true]{border-color:var(--gold);background:rgba(201,165,92,.16)}.ky-padw{position:relative}#ky-pad{display:block;width:100%;height:220px;background:#fff;border-radius:14px;touch-action:none;cursor:crosshair;box-shadow:inset 0 0 0 2px rgba(201,165,92,.35)}.ky-line{position:absolute;left:8%;right:8%;bottom:28%;border-bottom:1.5px dashed #c9c2b2;pointer-events:none}.ky-hintx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9a907c;pointer-events:none;font-size:1.05rem}.ky-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.ky-pens button{width:2.3rem;height:2.3rem;border-radius:50%;border:2px solid rgba(255,255,255,.4);cursor:pointer}.ky-pens button[aria-pressed=true]{outline:3px solid var(--gold-hi);outline-offset:2px}.ky-row label{color:var(--body);font-size:.95rem}.ky-small{font:inherit;font-size:.92rem;padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cream);cursor:pointer}#ky-name{display:block;width:100%;margin-top:.25rem;font:inherit;font-size:1.1rem;color:var(--cream);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem}.ky-styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.6rem}.ky-st{display:grid;gap:.2rem;padding:.4rem;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;color:#555;font:inherit;font-size:.82rem}.ky-st canvas{width:100%;height:auto;display:block}.ky-st[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}.ky-outw h2{font-family:var(--serif);color:var(--cream);font-size:1.15rem;margin:1rem 0 .4rem}#ky-out{min-height:130px;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:1rem;background-color:#fff;background-image:linear-gradient(45deg,#eee 25%,transparent 25%),linear-gradient(-45deg,#eee 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#eee 75%),linear-gradient(-45deg,transparent 75%,#eee 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0}#ky-out.ky-white{background:#fff}#ky-out img{max-width:100%;max-height:170px}.ky-empty{color:#8a8070;margin:0}.ky-acts{display:grid;gap:.5rem;margin-top:.8rem}.ky-acts .btn{width:100%;justify-content:center}.ky-acts .ky-row{justify-content:center}.ky-msg{min-height:1.4em;text-align:center;color:var(--cream);margin:.6rem 0 0}.ky-saved{display:flex;flex-wrap:wrap;gap:.5rem}.ky-sv{position:relative;background:#fff;border-radius:10px;padding:.4rem .8rem}.ky-sv img{height:50px;display:block}.ky-sv button{position:absolute;top:-.5rem;left:-.5rem;width:1.7rem;height:1.7rem;border-radius:50%;border:0;background:#7a1f2b;color:#fff;cursor:pointer;font-size:1rem;line-height:1}@media print{.topbar,.site-foot,.crumbs,.no-print{display:none!important}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment créer une signature manuscrite sur ordinateur ou téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Signer moi-même » et signez au doigt sur l’écran du téléphone ou à la souris sur ordinateur, dans le cadre blanc. La signature apparaît aussitôt en dessous et vous la téléchargez en PNG.\"}}, {\"@type\": \"Question\", \"name\": \"Comment faire une belle signature ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une belle signature est courte, fluide et légèrement penchée vers l’avant : la première lettre grande, le reste du nom plus petit et un petit trait dessous. Vous pouvez taper votre nom et le voir en 10 styles pour trouver des idées, puis signer vous-même en vous en inspirant.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’une signature transparente et pourquoi en avoir besoin ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une signature transparente est un fichier PNG sans fond blanc. Posée sur un document, une ligne de signature ou un formulaire, elle donne l’impression que vous avez signé au stylo, sans rectangle blanc autour.\"}}, {\"@type\": \"Question\", \"name\": \"Comment ajouter la signature à Word ou à un PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans Word : Insertion, Images, puis choisissez le fichier téléchargé, ou collez après « Copier ». Pour un PDF, un bouton ouvre l’outil de signature avec votre signature prête.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce une signature numérique légale ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est une image de votre signature, qui convient à la plupart des formulaires, attestations et documents que l’on signe et envoie par e-mail. Certains documents officiels exigent une signature électronique certifiée avec certificat, et cet outil ne la remplace pas. En cas de doute, demandez à la personne qui réclame le document.\"}}, {\"@type\": \"Question\", \"name\": \"Ma signature est-elle enregistrée chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La signature est enregistrée uniquement dans votre navigateur, sur votre appareil, et rien n’est envoyé à un serveur. Vous pouvez la supprimer à tout moment.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on choisir la couleur du stylo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui : bleu, bleu foncé, noir ou vert. Le bleu distingue bien la signature du texte imprimé.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de signatures peut-on enregistrer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Trois au maximum, uniquement dans votre navigateur.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-ktav-yad-fr.js\" defer></script>",
+ "og_title": "Texte en écriture manuscrite : créez une belle signature gratuite",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Création de contenu",
+   "/kelim/tochen/fr/"
+  ],
+  [
+   "Créer une signature manuscrite",
+   null
+  ]
+ ]
+}
+-->
+<header class="k-hero">
+  <h1>Texte en écriture manuscrite : créez une belle signature, gratuitement</h1>
+  <p class="sub">Signez au doigt ou à la souris, ou tapez votre nom et choisissez un style. Vous obtenez une signature transparente pour Word, PDF et l’e-mail. Tout reste sur votre appareil.</p>
+</header>
+<div class="tool" data-ky-start>
+  <div class="k-form">
+    <div class="ky-tabs" role="group" aria-label="Comment créer">
+      <button type="button" id="ky-tab-draw" aria-pressed="false">✍ Signer moi-même</button>
+      <button type="button" id="ky-tab-type" aria-pressed="true">Aa Taper un nom et choisir un style</button>
+    </div>
+    <div id="ky-draw" hidden>
+      <div class="ky-padw">
+        <canvas id="ky-pad" aria-label="Cadre de signature – signez ici au doigt ou à la souris"></canvas>
+        <div class="ky-line" aria-hidden="true"></div>
+        <div class="ky-hintx" id="ky-hint" aria-hidden="true">Signez ici ✍</div>
+      </div>
+      <div class="ky-row" style="margin-top:.6rem">
+        <button type="button" class="ky-small" id="ky-undo">↶ Annuler le trait</button>
+        <button type="button" class="ky-small" id="ky-clear">Effacer</button>
+        <label style="flex:1;min-width:10rem">Épaisseur du stylo <input type="range" id="ky-w" min="1.5" max="7" step="0.5" style="width:100%"></label>
+      </div>
+    </div>
+    <div id="ky-type">
+      <label style="color:var(--body)">Votre nom (en hébreu ou en anglais)<input type="text" id="ky-name" autocomplete="name"></label>
+      <div class="ky-styles" id="ky-styles" aria-label="Styles de signature"></div>
+    </div>
+    <div class="ky-row ky-pens" aria-label="Couleur du stylo">
+      <span style="color:var(--body)">Couleur :</span>
+      <button type="button" data-pen="blue" style="background:#1b3a8f" aria-label="Bleu"></button>
+      <button type="button" data-pen="navy" style="background:#0f2a5c" aria-label="Bleu foncé"></button>
+      <button type="button" data-pen="black" style="background:#16130f" aria-label="Noir"></button>
+      <button type="button" data-pen="green" style="background:#0f5a3a" aria-label="Vert"></button>
+      <label style="margin-inline-start:auto"><input type="checkbox" id="ky-white"> Fond blanc (non transparent)</label>
+    </div>
+  </div>
+  <div class="ky-outw">
+    <h2>Votre signature</h2>
+    <div id="ky-out" aria-live="polite"></div>
+    <div class="ky-acts no-print">
+      <button class="btn btn-gold" type="button" id="ky-png">⬇ Télécharger la signature (PNG transparent)</button>
+      <button class="btn btn-line" type="button" id="ky-pdf">📄 Signer un PDF avec cette signature</button>
+      <div class="ky-row">
+        <button class="btn btn-line btn-sm" type="button" id="ky-copy">📋 Copier en image</button>
+        <button class="btn btn-line btn-sm" type="button" id="ky-mail">✉ Ajouter à la signature e-mail</button>
+        <button class="btn btn-line btn-sm" type="button" id="ky-save">💾 Enregistrer dans le navigateur</button>
+      </div>
+    </div>
+    <p class="ky-msg" id="ky-msg" role="status" aria-live="polite"></p>
+    <div id="ky-saved-wrap" hidden>
+      <h2>Vos signatures enregistrées</h2>
+      <div class="ky-saved" id="ky-saved"></div>
+      <p class="disclaimer" style="text-align:start;margin-top:.5rem">Enregistrées uniquement dans ce navigateur, et disponibles aussi dans<a class="gold" href="/kelim/machshev/chatima/fr/">Signature de PDF</a> et dans<a class="gold" href="/kelim/tochen/chatimat-mail/">Signature d’e-mail (en hébreu)</a>. 3 signatures au maximum.</p>
+    </div>
+  </div>
+  <p class="disclaimer">La signature est créée et enregistrée uniquement sur votre appareil. Rien n’est envoyé à un serveur.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Créer une signature manuscrite gratuitement : signez au doigt et obtenez une signature transparente pour Word et PDF :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Créer une signature manuscrite : belle et transparente, sans imprimer ni scanner</h2>
+  <p>Beaucoup de formulaires et de documents s’envoient aujourd’hui par e-mail ou WhatsApp, et on nous demande toujours de signer. Au lieu d’imprimer, signer au stylo, scanner et envoyer, créez ici une signature manuscrite une bonne fois et gardez-la en fichier. Vous pouvez signer au doigt sur l’écran du téléphone, à la souris ou au pavé tactile de l’ordinateur, ou taper votre nom et choisir l’un des dix styles de belle signature, en hébreu ou en anglais.</p>
+  <h3>Signature transparente : pourquoi c’est important</h3>
+  <p>Le fichier produit est un PNG à fond transparent. Posé sur la ligne de signature d’un formulaire, il ressemble à une signature au stylo, sans rectangle blanc qui cache la ligne ou le texte en dessous. Pour un fond blanc, par exemple à coller dans un logiciel qui ne gère pas la transparence, cochez « Fond blanc ». Vous pouvez choisir la couleur du stylo : bleu, bleu foncé, noir ou vert. Le bleu fait le plus « vrai » et distingue la signature du texte imprimé.</p>
+  <h3>Comment faire une belle signature : des idées</h3>
+  <p>Une belle signature n’est pas forcément le nom complet. La plupart sont construites avec l’initiale du prénom en grand, suivie du nom de famille en petite écriture fluide, avec une légère inclinaison vers l’avant et un petit trait dessous. Pour trouver des idées, tapez votre nom et voyez-le dans tous les styles. Choisissez celui qui vous convient et, si vous voulez une signature vraiment personnelle, passez à « Signer moi-même » et essayez plusieurs fois en vous inspirant du style. Le bouton « Annuler le trait » n’efface que le dernier trait : inutile de tout recommencer.</p>
+  <h3>Pour Word, le PDF et l’e-mail</h3>
+  <p>Dans Word : « Insertion » ← « Images » puis choisissez le fichier, ou copiez et collez. Pour un PDF, un bouton ouvre l’outil <a class="gold" href="/kelim/machshev/chatima/fr/">de signature de PDF</a> avec votre signature prête : il suffit de toucher l’endroit et de signer. Et pour l’e-mail, le bouton « Ajouter à la signature e-mail » place la signature manuscrite au-dessus du nom dans<a class="gold" href="/kelim/tochen/chatimat-mail/">le générateur de signature e-mail (en hébreu)</a>.</p>
+  <h3>Signature manuscrite et signature numérique</h3>
+  <p>La signature produite ici est une image de votre signature, et elle suffit pour la plupart des formulaires, attestations et documents que vous signez et envoyez vous-même. Certains documents officiels exigent une signature électronique certifiée, avec un certificat personnel délivré par un organisme agréé : cet outil ne la remplace pas. Une explication complète de la différence, et des cas où une image de signature suffit, figure sur la page <a class="gold" href="/kelim/tochen/ktav-yad/digitalit/fr/">la signature numérique</a>.</p>
+  <h3>Confidentialité</h3>
+  <p>Votre signature est une chose personnelle. Elle est créée et enregistrée uniquement dans votre navigateur et n’est envoyée à aucun serveur. Vous pouvez en garder jusqu’à trois et supprimer chacune d’un clic.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment créer une signature manuscrite sur ordinateur ou téléphone ?</summary><p>Choisissez « Signer moi-même » et signez au doigt sur l’écran du téléphone ou à la souris sur ordinateur, dans le cadre blanc. La signature apparaît aussitôt en dessous et vous la téléchargez en PNG.</p></details>
+  <details><summary>Comment faire une belle signature ?</summary><p>Une belle signature est courte, fluide et légèrement penchée vers l’avant : la première lettre grande, le reste du nom plus petit et un petit trait dessous. Vous pouvez taper votre nom et le voir en 10 styles pour trouver des idées, puis signer vous-même en vous en inspirant.</p></details>
+  <details><summary>Qu’est-ce qu’une signature transparente et pourquoi en avoir besoin ?</summary><p>Une signature transparente est un fichier PNG sans fond blanc. Posée sur un document, une ligne de signature ou un formulaire, elle donne l’impression que vous avez signé au stylo, sans rectangle blanc autour.</p></details>
+  <details><summary>Comment ajouter la signature à Word ou à un PDF ?</summary><p>Dans Word : Insertion, Images, puis choisissez le fichier téléchargé, ou collez après « Copier ». Pour un PDF, un bouton ouvre l’outil de signature avec votre signature prête.</p></details>
+  <details><summary>Est-ce une signature numérique légale ?</summary><p>C’est une image de votre signature, qui convient à la plupart des formulaires, attestations et documents que l’on signe et envoie par e-mail. Certains documents officiels exigent une signature électronique certifiée avec certificat, et cet outil ne la remplace pas. En cas de doute, demandez à la personne qui réclame le document.</p></details>
+  <details><summary>Ma signature est-elle enregistrée chez vous ?</summary><p>Non. La signature est enregistrée uniquement dans votre navigateur, sur votre appareil, et rien n’est envoyé à un serveur. Vous pouvez la supprimer à tout moment.</p></details>
+  <details><summary>Peut-on choisir la couleur du stylo ?</summary><p>Oui : bleu, bleu foncé, noir ou vert. Le bleu distingue bien la signature du texte imprimé.</p></details>
+  <details><summary>Combien de signatures peut-on enregistrer ?</summary><p>Trois au maximum, uniquement dans votre navigateur.</p></details>
+</section>
+<!--/seo-txt-->

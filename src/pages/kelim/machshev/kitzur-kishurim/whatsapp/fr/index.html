@@ -1,0 +1,127 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_kitzur_wa_fr",
+ "title": "Lien WhatsApp court et gratuit : discussion et groupe",
+ "description": "Lien WhatsApp court et gratuit : saisissez un numéro et un message, obtenez un lien court avec code QR et suivi des clics. Sans inscription ni pub.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment raccourcir un lien WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans l'onglet « WhatsApp », saisissez un numéro de téléphone et un message prérempli, puis cliquez pour créer un lien court. Vous obtenez une adresse courte qui ouvre une discussion.\"}}, {\"@type\": \"Question\", \"name\": \"Quel format de numéro faut-il saisir ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un numéro israélien ordinaire, avec ou sans trait d'union ou zéro initial. La page ajoute l'indicatif 972 et retire le zéro elle-même.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on raccourcir un lien d'invitation à un groupe WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Collez le lien d'invitation dans l'onglet « Un lien » et vous obtenez un lien court, avec au besoin un nom de votre choix.\"}}, {\"@type\": \"Question\", \"name\": \"Le lien court affiche-t-il un aperçu dans WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La redirection se fait sur le serveur : WhatsApp affiche donc normalement l'aperçu de la destination.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il des frais ou une inscription ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout est gratuit, sans inscription ni publicité, et le lien n'expire pas.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on voir combien de personnes ont cliqué sur le lien ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sur la fiche du lien, cliquez sur « Clics » pour voir le décompte par jour et un graphique sur 30 jours.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on changer le numéro ou le message après la création ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, avec « Modifier la destination » sur la fiche du lien. Il faut coller une nouvelle destination, par exemple un nouveau lien wa.me.\"}}, {\"@type\": \"Question\", \"name\": \"Le lien fonctionne-t-il aussi sur ordinateur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sur ordinateur, il ouvre WhatsApp Web ou l'application ; sur téléphone, l'application.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-fr.js\" defer></script>",
+ "og_title": "Lien WhatsApp court et gratuit",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone",
+   "/kelim/machshev/fr/"
+  ],
+  [
+   "Raccourcir un lien",
+   "/kelim/machshev/kitzur-kishurim/fr/"
+  ],
+  [
+   "Raccourcisseur de liens WhatsApp",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lien WhatsApp court et gratuit, sans inscription et sans publicité</h1>
+  <p class="sub">Saisissez un numéro de téléphone et un message prérempli, et obtenez un lien court qui ouvre une discussion WhatsApp en un clic. Idéal pour les entreprises, les cartes de visite et les groupes.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="wa">
+  <p class="kz-safe">🔗 Gratuit, sans inscription, sans publicité et sans limite. Le lien court n’expire pas, et vous voyez combien de fois il a été cliqué.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Un lien</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Plusieurs liens</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Collez ici le lien long</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Coller</button></div>
+      <label for="kz-alias">Votre propre nom pour le lien (facultatif)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex. : menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Raccourcir le lien</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">Un lien par ligne (20 maximum)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Tout raccourcir</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Numéro de téléphone WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Message prérempli (facultatif)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Bonjour, je souhaite des informations sur…"></textarea>
+      <label for="kz-wa-alias">Votre propre nom pour le lien (facultatif)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex. : whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Créer un lien court WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Mes liens</h2>
+    <p class="kz-hint">La liste est enregistrée dans ce navigateur seulement. Pour gérer un lien depuis un autre appareil, utilisez le « lien de gestion » de chaque fiche.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Signaler un lien court dangereux ou trompeur</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">Le lien court à signaler</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Envoyer le signalement</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/fr/">Besoin d’un QR code avec couleurs et logo ? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lien WhatsApp court : ce que c'est et pourquoi l'utiliser</h2>
+  <p>Un lien WhatsApp est une adresse qui ouvre une discussion avec un numéro précis, et l'on peut y ajouter un message déjà écrit dans la zone de saisie. Cette adresse se présente ainsi : wa.me, puis le numéro au format international, un point d'interrogation et le message encodé. Avec un message en hébreu, le lien s'allonge et devient une suite de signes % et de chiffres, difficile à envoyer et à imprimer. Raccourcir le lien WhatsApp résout ce problème : au lieu d'un lien de deux cents caractères, vous obtenez un lien court qui tient sur une carte de visite, dans une publication ou une bio. L'outil est gratuit, sans inscription ni publicité, et il s'ouvre en mode WhatsApp.</p>
+  <h3>Comment créer un lien court vers une discussion WhatsApp</h3>
+  <p>Dans l'onglet « WhatsApp », saisissez un numéro israélien, par exemple 050-1234567, et si vous le souhaitez un message prérempli, comme « Bonjour, j'aimerais des informations sur l'atelier ». La page ajoute elle-même l'indicatif 972, retire le zéro initial, construit le lien et le raccourcit. Celui qui clique arrive directement dans une discussion avec vous, le message déjà écrit : il n'a plus qu'à appuyer sur envoyer.</p>
+  <h3>Pourquoi un message prérempli change tout</h3>
+  <p>Face à une zone de saisie vide, les clients ne savent pas toujours quoi écrire, et beaucoup abandonnent. Un message tout prêt comme « Bonjour, j'ai vu votre annonce et j'aimerais convenir d'un rendez-vous » lève ce frein et vous permet de savoir d'où vient la demande. Créez de préférence un lien distinct pour chaque support, par exemple un pour Instagram et un pour les flyers, et voyez lequel reçoit le plus de clics.</p>
+  <h3>Un lien court vers un groupe WhatsApp</h3>
+  <p>Les liens d'invitation aux groupes, qui ressemblent à chat.whatsapp.com suivi d'un long code, peuvent aussi être raccourcis. Collez le lien d'invitation dans l'onglet « Un lien » et choisissez pour le groupe un nom en hébreu ou en lettres latines. Si vous créez plus tard un nouveau lien d'invitation, modifiez la destination et le lien court déjà imprimé continuera de fonctionner.</p>
+  <h3>Un code QR vers la discussion</h3>
+  <p>Chaque lien a un bouton « QR » qui télécharge un code à imprimer. Les commerçants le placent en vitrine, sur le menu ou sur la facture : le client le scanne et la discussion s'ouvre. Un code basé sur un lien court est plus simple et se scanne bien même imprimé en petit. Pour un code en couleurs avec logo, il y a <a href="/esek/qr/fr/">un outil QR dédié</a>.</p>
+  <h3>Comment voir combien de personnes ont cliqué</h3>
+  <p>Chaque lien court compte les clics par jour, sans compte : total, 7 derniers jours et graphique sur 30 jours. Les robots d'aperçu, comme celui de WhatsApp qui va chercher l'image quand on colle le lien, ne sont pas comptés. Le chiffre reflète donc les personnes qui ont vraiment cliqué.</p>
+  <h3>Lien WhatsApp court ou générateur de lien ?</h3>
+  <p>Si vous avez seulement besoin de créer un lien long avec un numéro et un message, sans le raccourcir, il existe <a href="/kelim/tochen/kishur-wa/fr/">un générateur de lien WhatsApp</a> conçu exactement pour cela. La présente page fait les deux étapes à la fois : elle crée le lien et le raccourcit, et vous obtenez ainsi une adresse courte avec un nom, un code QR et le suivi des clics.</p>
+  <h3>Quelques règles de bon usage</h3>
+  <p>N'envoyez un lien de discussion qu'à ceux qui ont demandé à recevoir un message ou qui vous considèrent comme un interlocuteur pertinent : vous éviterez ainsi les signalements pour spam. Ne mettez pas dans le message prérempli des informations personnelles concernant d'autres personnes. Et préférez un numéro professionnel dédié : quiconque clique sur le lien verra le numéro. Si le numéro change, vous pouvez mettre le lien à jour avec « Modifier la destination », mais un lien imprimé avec un ancien numéro continuera de mener au numéro avec lequel il a été créé tant que vous ne l'aurez pas remplacé.</p>
+  <h3>En quoi est-ce différent des autres liens</h3>
+  <p>D'autres services imposent un quota de liens, un blocage après quelques utilisations ou des publicités avant l'ouverture de la discussion. Chez nous, tout est direct : la redirection se fait sur le serveur, sans page intermédiaire, et l'aperçu WhatsApp s'affiche tel quel. La page fait partie de<a href="/kelim/machshev/kitzur-kishurim/fr/">l'outil de raccourcissement de liens</a> du projet d'outils, et les détails sur la confidentialité se trouvent dans<a href="/kelim/pratiut/">la page de confidentialité (en hébreu)</a>. Et pour raccourcir un lien destiné aux réseaux, voyez <a href="/kelim/machshev/kitzur-kishurim/link/fr/">raccourcir un lien pour Instagram et TikTok</a>.</p>
+  <h3>Que faire si le numéro ou le message est erroné</h3>
+  <p>Le lien d'origine est intégré au lien court : pour corriger, utilisez « Modifier la destination », ou créez un nouveau lien avec le bon numéro et le bon message, puis supprimez l'ancien. Si vous avez perdu la liste, utilisez le « lien de gestion » conservé lors de la création. Sans ce lien, aucune modification n'est possible, pour que personne d'autre ne puisse changer votre lien.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment raccourcir un lien WhatsApp ?</summary><p>Dans l'onglet « WhatsApp », saisissez un numéro de téléphone et un message prérempli, puis cliquez pour créer un lien court. Vous obtenez une adresse courte qui ouvre une discussion.</p></details>
+  <details><summary>Quel format de numéro faut-il saisir ?</summary><p>Un numéro israélien ordinaire, avec ou sans trait d'union ou zéro initial. La page ajoute l'indicatif 972 et retire le zéro elle-même.</p></details>
+  <details><summary>Peut-on raccourcir un lien d'invitation à un groupe WhatsApp ?</summary><p>Oui. Collez le lien d'invitation dans l'onglet « Un lien » et vous obtenez un lien court, avec au besoin un nom de votre choix.</p></details>
+  <details><summary>Le lien court affiche-t-il un aperçu dans WhatsApp ?</summary><p>Oui. La redirection se fait sur le serveur : WhatsApp affiche donc normalement l'aperçu de la destination.</p></details>
+  <details><summary>Y a-t-il des frais ou une inscription ?</summary><p>Non. Tout est gratuit, sans inscription ni publicité, et le lien n'expire pas.</p></details>
+  <details><summary>Peut-on voir combien de personnes ont cliqué sur le lien ?</summary><p>Oui. Sur la fiche du lien, cliquez sur « Clics » pour voir le décompte par jour et un graphique sur 30 jours.</p></details>
+  <details><summary>Peut-on changer le numéro ou le message après la création ?</summary><p>Oui, avec « Modifier la destination » sur la fiche du lien. Il faut coller une nouvelle destination, par exemple un nouveau lien wa.me.</p></details>
+  <details><summary>Le lien fonctionne-t-il aussi sur ordinateur ?</summary><p>Oui. Sur ordinateur, il ouvre WhatsApp Web ou l'application ; sur téléphone, l'application.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_kitzur_url_fr",
+ "title": "Raccourcisseur d'URL gratuit : une adresse courte en un clic",
+ "description": "Raccourcisseur d'URL gratuit : une adresse longue devient courte, avec nom au choix, QR code et comptage des clics. Sans inscription ni publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle différence entre adresse, lien et URL ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En pratique, c’est la même chose. L’URL est l’adresse d’une page sur Internet, et un lien est une adresse sur laquelle on peut cliquer.\"}}, {\"@type\": \"Question\", \"name\": \"Comment raccourcir une adresse web ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez-la dans le champ en haut de la page et cliquez sur « Raccourcir ». Vous obtenez une adresse courte à copier et à partager.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on voir où mène une adresse courte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Ajoutez + à la fin de l’adresse courte pour voir une page d’aperçu avec l’adresse complète.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une limite à la longueur de l’adresse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, 2 000 caractères. Une adresse plus longue n’est pas acceptée.\"}}, {\"@type\": \"Question\", \"name\": \"Quelles adresses ne sont pas acceptées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les adresses IP, les serveurs locaux, les liens déjà raccourcis, les fichiers exécutables et les sites signalés comme malveillants.\"}}, {\"@type\": \"Question\", \"name\": \"L’adresse courte expire-t-elle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elle fonctionne tant que vous ne la supprimez pas.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on raccourcir plusieurs adresses en une fois ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, jusqu’à 20, dans l’onglet « Plusieurs liens ».\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il s’inscrire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L’outil est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-fr.js\" defer></script>",
+ "og_title": "Raccourcisseur d'URL gratuit",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone",
+   "/kelim/machshev/fr/"
+  ],
+  [
+   "Raccourcir un lien",
+   "/kelim/machshev/kitzur-kishurim/fr/"
+  ],
+  [
+   "raccourcir une adresse",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Raccourcisseur d'URL gratuit, sans inscription</h1>
+  <p class="sub">Collez une longue adresse et obtenez une adresse courte à envoyer, à imprimer, et dont vous pouvez vérifier la destination avant de cliquer.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Gratuit, sans inscription, sans publicité et sans limite. Le lien court n’expire pas, et vous voyez combien de fois il a été cliqué.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Un lien</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Plusieurs liens</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Collez ici le lien long</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Coller</button></div>
+      <label for="kz-alias">Votre propre nom pour le lien (facultatif)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex. : menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Raccourcir le lien</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">Un lien par ligne (20 maximum)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Tout raccourcir</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Numéro de téléphone WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Message prérempli (facultatif)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Bonjour, je souhaite des informations sur…"></textarea>
+      <label for="kz-wa-alias">Votre propre nom pour le lien (facultatif)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex. : whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Créer un lien court WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Mes liens</h2>
+    <p class="kz-hint">La liste est enregistrée dans ce navigateur seulement. Pour gérer un lien depuis un autre appareil, utilisez le « lien de gestion » de chaque fiche.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Signaler un lien court dangereux ou trompeur</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">Le lien court à signaler</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Envoyer le signalement</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/fr/">Besoin d’un QR code avec couleurs et logo ? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Qu’est-ce que raccourcir une adresse, et comment faire</h2>
+  <p>Une adresse web, ou URL, est ce qui apparaît dans la barre d’adresse du navigateur. Les adresses d’articles, de produits et de publications deviennent parfois de longues lignes pleines de signes et de codes. Le raccourcissement crée une adresse courte qui renvoie à la même page : elle est donc facile à envoyer, à dicter et à imprimer. Collez la longue adresse dans le champ en haut de la page, cliquez pour raccourcir, et obtenez une adresse de la forme s.hakelim.com/code. Gratuit, sans inscription et sans publicité.</p>
+  <h3>Ce que contient une adresse web</h3>
+  <p>Une adresse se compose de plusieurs parties : le protocole, comme https ; le nom du site, comme hakelim.com ; le chemin vers la page ; et parfois, après un point d’interrogation, des paramètres comme la source du visiteur. Les adresses issues de campagnes sont souvent longues à cause de ces paramètres. L’adresse courte les conserve tous, et le navigateur reçoit l’adresse complète au clic.</p>
+  <h3>Quand raccourcir une adresse</h3>
+  <p>Quand l’adresse sera imprimée, sur une carte de visite, une affiche ou un flyer. Quand elle sera dite à voix haute, dans un cours ou une conférence. Quand le nombre de caractères est limité. Et chaque fois que vous voulez mesurer les clics. Inutile de raccourcir une adresse déjà courte, ni une adresse qui mène à un contenu sensible.</p>
+  <h3>Comment vérifier où mène une adresse courte</h3>
+  <p>Le problème des adresses courtes est qu’on ne voit pas la destination. Chez nous, ajoutez + à la fin de l’adresse courte, par exemple s.hakelim.com/nom+, et une page d’aperçu affiche l’adresse complète sans que vous ayez à y accéder. Utilisez aussi ce moyen pour les liens reçus de personnes inconnues.</p>
+  <h3>Quelles adresses ne peuvent pas être raccourcies</h3>
+  <p>Les adresses IP, les serveurs locaux, les adresses contenant un identifiant et un mot de passe, les liens déjà raccourcis par un autre service et les fichiers exécutables ne sont pas acceptés. Les adresses de sites signalés comme malveillants par un service de filtrage ne seront pas raccourcies. L’adresse doit commencer par http ou https et ne pas dépasser 2 000 caractères.</p>
+  <h3>Raccourcir plusieurs adresses en une fois</h3>
+  <p>Dans l’onglet « Plusieurs liens », vous pouvez coller jusqu’à 20 adresses, une par ligne. Vous obtenez un tableau avec l’adresse d’origine et l’adresse courte, et vous pouvez tout copier ensemble. Pratique pour préparer une liste de sources, un rapport ou une newsletter.</p>
+  <h3>Modifier l’adresse après le raccourcissement</h3>
+  <p>L’adresse courte n’est pas liée définitivement à la destination. Si vous déplacez la page, « Modifier la destination » met à jour la cible, et l’adresse courte déjà imprimée ou envoyée continue de fonctionner. Il suffit du « lien de gestion » enregistré dans votre liste.</p>
+  <h3>Ce qui est conservé quand vous raccourcissez</h3>
+  <p>Sont conservés l’adresse, le code et le nombre de clics par jour. L’adresse IP n’est pas conservée telle quelle, seulement sous forme chiffrée pour limiter le débit. Tout est détaillé dans<a href="/kelim/pratiut/">la page de confidentialité (en hébreu)</a>.</p>
+  <p>L’outil complet se trouve sur<a href="/kelim/machshev/kitzur-kishurim/fr/">Raccourcir un lien</a>. Pour les réseaux sociaux, il y a <a href="/kelim/machshev/kitzur-kishurim/link/">raccourcir un link (en hébreu)</a>, et pour WhatsApp il y a <a href="/kelim/machshev/kitzur-kishurim/whatsapp/">le raccourcisseur de liens WhatsApp (en hébreu)</a>. Pour un QR code vers une adresse : <a href="/esek/qr/fr/">créer un QR code</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelle différence entre adresse, lien et URL ?</summary><p>En pratique, c’est la même chose. L’URL est l’adresse d’une page sur Internet, et un lien est une adresse sur laquelle on peut cliquer.</p></details>
+  <details><summary>Comment raccourcir une adresse web ?</summary><p>Collez-la dans le champ en haut de la page et cliquez sur « Raccourcir ». Vous obtenez une adresse courte à copier et à partager.</p></details>
+  <details><summary>Peut-on voir où mène une adresse courte ?</summary><p>Oui. Ajoutez + à la fin de l’adresse courte pour voir une page d’aperçu avec l’adresse complète.</p></details>
+  <details><summary>Y a-t-il une limite à la longueur de l’adresse ?</summary><p>Oui, 2 000 caractères. Une adresse plus longue n’est pas acceptée.</p></details>
+  <details><summary>Quelles adresses ne sont pas acceptées ?</summary><p>Les adresses IP, les serveurs locaux, les liens déjà raccourcis, les fichiers exécutables et les sites signalés comme malveillants.</p></details>
+  <details><summary>L’adresse courte expire-t-elle ?</summary><p>Non. Elle fonctionne tant que vous ne la supprimez pas.</p></details>
+  <details><summary>Peut-on raccourcir plusieurs adresses en une fois ?</summary><p>Oui, jusqu’à 20, dans l’onglet « Plusieurs liens ».</p></details>
+  <details><summary>Faut-il s’inscrire ?</summary><p>Non. L’outil est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

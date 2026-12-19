@@ -1,0 +1,87 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "iphone_nikud_fr",
+ "title": "Nikoud hébreu en ligne : clavier à voyelles pour iPhone",
+ "description": "Nikoud hébreu en ligne sur iPhone, sans installer de clavier : tapez un mot, touchez une lettre puis le signe, copiez vers WhatsApp. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><style>#nk-text{width:100%;font-size:1.6rem;line-height:2;min-height:4.2em;font-family:'Frank Ruhl Libre','David',serif}#nk-view{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;min-height:3.4rem;padding:.6rem;border:1px solid var(--line);border-radius:14px;margin:.6rem 0;direction:rtl}.nk-l{font-size:1.9rem;line-height:1.9;min-width:2.6rem;padding:0 .3rem;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--cream);font-family:'Frank Ruhl Libre','David',serif;cursor:pointer}.nk-l[aria-pressed=true]{border-color:var(--gold);background:var(--cta,var(--gold));color:#1a1408}.nk-s{font-size:1.6rem;min-width:.7rem;color:var(--muted)}.nk-br{flex-basis:100%;height:0}#nk-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.6rem 0}#nk-keys button{border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--cream);padding:.3rem .1rem .45rem;cursor:pointer;min-height:64px}#nk-keys button:active{background:var(--cta,var(--gold));color:#1a1408}#nk-keys .nk-g{display:block;font-size:1.7rem;line-height:1.7;font-family:'Frank Ruhl Libre','David',serif}#nk-keys small{display:block;font-size:.78rem;color:var(--muted)}#nk-keys .nk-w{grid-column:span 2;font-size:.95rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment mettre le nikoud sur iPhone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avec le clavier de la page : tapez un mot, touchez une lettre puis le signe de nikoud, et copiez. Sur le clavier de l'iPhone lui-même, le nikoud est caché et son emplacement change selon les versions.\"}}, {\"@type\": \"Question\", \"name\": \"Comment ajouter le nikoud sur WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vocalisez ici, touchez « Copier le texte » et collez dans la discussion, ou touchez « Envoyer par WhatsApp ».\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il installer un clavier de nikoud ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le clavier est une page web qui fonctionne dans le navigateur, sans installation et sans autorisations.\"}}, {\"@type\": \"Question\", \"name\": \"Cela fonctionne-t-il aussi sur Android ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sur tout téléphone et tout ordinateur doté d'un navigateur.\"}}, {\"@type\": \"Question\", \"name\": \"Comment ajouter un daguech avec une voyelle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sélectionnez la lettre, touchez « Daguech / chourouk », puis la voyelle. Les deux signes restent sur la même lettre.\"}}, {\"@type\": \"Question\", \"name\": \"Mon texte est-il enregistré chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le texte reste sur votre téléphone et n'est envoyé à aucun serveur.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/iphone-install-fr.js\" defer></script><script src=\"/assets/iphone-nikud-fr.js\" defer></script>",
+ "og_title": "Nikoud hébreu en ligne sur iPhone : le clavier à l'écran",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils pour iPhone",
+   "/kelim/iphone/fr/"
+  ],
+  [
+   "Nikoud",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Nikoud hébreu en ligne : tapez, vocalisez d'un toucher et copiez</h1>
+  <p class="sub">Un clavier de nikoud qui fonctionne directement depuis la page, sans rien installer. Tapez un mot, touchez une lettre puis le signe, et l'outil passe tout seul à la lettre suivante. À la fin, copiez vers WhatsApp, un e-mail ou Word.</p>
+</header>
+<div data-ip-install hidden></div>
+<section class="k-sec" aria-labelledby="nk-h">
+  <h2 id="nk-h">Le clavier de nikoud</h2>
+  <div class="ip-field"><label for="nk-text">1. Tapez ici le mot ou la phrase en hébreu</label>
+    <textarea id="nk-text" dir="rtl" lang="he" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="למשל: שלום"></textarea></div>
+  <p id="nk-view-l"><b>2. Touchez une lettre, puis un signe de nikoud</b></p>
+  <div id="nk-view" role="group" aria-labelledby="nk-view-l"></div>
+  <div id="nk-keys" role="group" aria-label="Signes de nikoud"><button type="button" data-m="ָ" aria-label="Kamats"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">אָ</span></span><small>Kamats</small></button><button type="button" data-m="ַ" aria-label="Patah"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">אַ</span></span><small>Patah</small></button><button type="button" data-m="ֵ" aria-label="Tséré"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">אֵ</span></span><small>Tséré</small></button><button type="button" data-m="ֶ" aria-label="Ségol"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">אֶ</span></span><small>Ségol</small></button><button type="button" data-m="ִ" aria-label="Hirik"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">אִ</span></span><small>Hirik</small></button><button type="button" data-m="ֹ" aria-label="Holam"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">אֹ</span></span><small>Holam</small></button><button type="button" data-m="ֻ" aria-label="Koubouts"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">אֻ</span></span><small>Koubouts</small></button><button type="button" data-m="ְ" aria-label="Cheva"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">אְ</span></span><small>Cheva</small></button><button type="button" data-m="ֲ" aria-label="Hataf patah"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">אֲ</span></span><small>Hataf patah</small></button><button type="button" data-m="ֱ" aria-label="Hataf ségol"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">אֱ</span></span><small>Hataf ségol</small></button><button type="button" data-m="ֳ" aria-label="Hataf kamats"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">אֳ</span></span><small>Hataf kamats</small></button><button type="button" data-m="ּ" aria-label="Daguech / chourouk"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">בּ</span></span><small>Daguech / chourouk</small></button><button type="button" data-m="ׁ" aria-label="Chin (point à droite)"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">שׁ</span></span><small>Chin (point à droite)</small></button><button type="button" data-m="ׂ" aria-label="Sin (point à gauche)"><span class="nk-g" aria-hidden="true"><span lang="he" dir="rtl">שׂ</span></span><small>Sin (point à gauche)</small></button><button type="button" class="nk-w" data-act="skip">Passer à la lettre suivante →</button><button type="button" class="nk-w" data-act="clear">Effacer le nikoud de la lettre</button></div>
+  <p class="ip-why" id="nk-msg" role="status" aria-live="polite"></p>
+  <p><b>3. Copiez</b></p>
+  <div class="actions">
+    <button class="btn btn-gold btn-block" id="nk-copy" type="button">📋 Copier le texte</button>
+    <button class="btn btn-line" id="nk-wa" type="button"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg> Envoyer par WhatsApp</button>
+    <button class="btn btn-line btn-sm" id="nk-demo" type="button">Essayer sur un exemple</button>
+    <button class="btn btn-line btn-sm" id="nk-strip" type="button">Retirer tout le nikoud</button>
+  </div>
+  <p class="ip-warn">🔒 Le texte reste sur votre téléphone. Il n'est ni enregistré ni envoyé à un serveur.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="nk-h2">
+  <h2 id="nk-h2">Le nikoud intégré au clavier de l'iPhone</h2>
+  <p>Le clavier hébreu de l'iPhone possède un nikoud intégré, mais il est caché. Selon les versions, il se trouve à des endroits différents : sur certaines, un appui long sur une lettre fait apparaître les signes au-dessus d'elle ; sur d'autres, il y a une touche de nikoud sur l'écran des chiffres et symboles (la touche <b>123</b>). Si vous ne le trouvez pas chez vous, ou si c'est trop lent, le clavier ci-dessus fait la même chose avec de grands boutons bien clairs.</p>
+</section>
+<p class="ip-test">Testé sur une simulation d'iPhone et d'Android dans le navigateur, pas sur un vrai iPhone. Quelque chose ne fonctionne pas ? <a class="gold" href="/kelim/bakasha/en/">Dites-le-moi (en anglais)</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Nikoud sur iPhone : toutes les méthodes, de la plus simple à la plus difficile</h2>
+  <p>La plupart du temps, on écrit l'hébreu sans nikoud, puis vient le moment où il en faut : un nom dont la lecture n'est pas évidente, un vœu de bar mitsva, les devoirs des enfants, ou un mot dont le sens change sans nikoud. Sur iPhone, on peut vocaliser, mais la méthode intégrée est cachée et peu pratique. Voici un clavier de nikoud qui fonctionne dans le navigateur, et l'explication des autres méthodes.</p>
+  <h3>Comment vocaliser avec le clavier de la page</h3>
+  <p>Tapez le mot dans le champ, sans nikoud. Sous le champ, chaque lettre devient un bouton. Touchez la première lettre, puis le signe : kamats, patah, tséré, etc. L'outil passe tout seul à la lettre suivante, de sorte qu'un mot entier se vocalise en quelques touches. Une lettre sans nikoud ? Touchez « Passer ». Une erreur ? Sélectionnez de nouveau la lettre et touchez un autre signe.</p>
+  <h3>Comment ajouter le nikoud sur WhatsApp</h3>
+  <p>WhatsApp affiche le nikoud sans problème, il n'a simplement pas son propre clavier de nikoud. Vocalisez ici, touchez « Copier le texte » et collez dans la discussion. Ou touchez « Envoyer par WhatsApp » et choisissez le destinataire. Cela fonctionne de la même façon dans les e-mails, les messages, les notes et Word.</p>
+  <h3>Comment vocaliser sur mobile sans installer de clavier</h3>
+  <p>Ce clavier est une page web : il fonctionne donc sur iPhone comme sur Android, sans installation et sans autorisations. Les claviers tiers demandent parfois un « accès complet », ce qui signifie qu'ils peuvent voir ce que vous tapez. Ici, ce n'est pas nécessaire : le texte reste sur la page.</p>
+  <h3>Daguech, chourouk, chin et sin</h3>
+  <p>Le daguech et le chourouk sont le même point : dans une lettre ordinaire, c'est un daguech, et dans la lettre vav (<span lang="he" dir="rtl">ו</span>), c'est un chourouk. La lettre <span lang="he" dir="rtl">ש</span> a deux points possibles, à droite (chin) ou à gauche (sin). Ces trois signes peuvent être combinés à une voyelle, par exemple <span lang="he" dir="rtl">בּ</span> avec un patah. Touchez le daguech puis la voyelle, et l'outil conserve les deux sur la même lettre.</p>
+  <h3>Holam malé, hirik malé et autres voyelles pleines</h3>
+  <p>Pour le holam malé, le point est posé sur la lettre vav (<span lang="he" dir="rtl">ו</span>) : sélectionnez le vav et touchez « Holam ». Pour le hirik malé, le hirik se place sous la lettre qui précède le youd (<span lang="he" dir="rtl">י</span>). Pour le chourouk, sélectionnez le vav et touchez « Daguech / chourouk ».</p>
+  <h3>Les signes de nikoud en bref</h3>
+  <p>Le kamats et le patah se prononcent « a ». Le tséré et le ségol se prononcent « è ». Le hirik se prononce « i ». Le holam se prononce « o ». Le koubouts et le chourouk se prononcent « ou ». Le cheva est une voyelle très brève ou un arrêt. Quant aux hataf (hataf patah, hataf ségol et hataf kamats), ils apparaissent surtout sous les lettres gutturales <span lang="he" dir="rtl">א</span>, <span lang="he" dir="rtl">ה</span>, <span lang="he" dir="rtl">ח</span> et <span lang="he" dir="rtl">ע</span>.</p>
+  <h3>Nikoud automatique d'un texte entier</h3>
+  <p>Pour un long texte, il existe des sites qui vocalisent automatiquement. Ils sont bons, mais se trompent sur les mots qui admettent plusieurs lectures, et il faut donc toujours relire le résultat. Pour un mot, un nom ou une courte phrase, le nikoud manuel est plus rapide et plus précis.</p>
+  <h3>Pourquoi le nikoud semble décalé ou coupé</h3>
+  <p>Cela dépend de la police. Dans certaines polices, le nikoud est placé trop bas ou coupé. Si cela arrive après le collage, choisissez une police qui gère bien l'hébreu vocalisé. Sur WhatsApp et dans les messages, le nikoud s'affiche correctement.</p>
+  <h3>Quand a-t-on vraiment besoin du nikoud ?</h3>
+  <p>Pour les prénoms et noms de famille qui peuvent se lire de plusieurs façons, les mots étrangers, les chants et les bénédictions, les fiches d'exercices des enfants qui apprennent à lire, et partout où un mot sans nikoud peut être compris autrement. Le plus souvent, il suffit de vocaliser une ou deux lettres pour que la lecture soit claire, sans devoir vocaliser toute la phrase.</p>
+  <h3>Autres outils pour écrire en hébreu</h3>
+  <p><a class="gold" href="/kelim/tochen/sfirat-milim/fr/">Compteur de mots</a>, <a class="gold" href="/kelim/tochen/ktav-yad/fr/">Écriture manuscrite</a>, <a class="gold" href="/kelim/tamlul/fr/">Transcription d'enregistrements en texte</a>, <a class="gold" href="/kelim/tochen/tirgum/fr/">Traduction</a>, <a class="gold" href="/kelim/iphone/kizurei-derech/fr/">Raccourcis sur iPhone</a> et tous les <a class="gold" href="/kelim/iphone/fr/">outils pour iPhone</a>. Le tout gratuitement, sans inscription et sans publicité.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment mettre le nikoud sur iPhone ?</summary><p>Avec le clavier de la page : tapez un mot, touchez une lettre puis le signe de nikoud, et copiez. Sur le clavier de l'iPhone lui-même, le nikoud est caché et son emplacement change selon les versions.</p></details>
+  <details><summary>Comment ajouter le nikoud sur WhatsApp ?</summary><p>Vocalisez ici, touchez « Copier le texte » et collez dans la discussion, ou touchez « Envoyer sur WhatsApp ».</p></details>
+  <details><summary>Faut-il installer un clavier de nikoud ?</summary><p>Non. Le clavier est une page web qui fonctionne dans le navigateur, sans installation et sans autorisations.</p></details>
+  <details><summary>Cela fonctionne-t-il aussi sur Android ?</summary><p>Oui. Sur tout téléphone et tout ordinateur doté d'un navigateur.</p></details>
+  <details><summary>Comment ajouter un daguech avec une voyelle ?</summary><p>Sélectionnez la lettre, touchez « Daguech / chourouk », puis la voyelle. Les deux signes restent sur la même lettre.</p></details>
+  <details><summary>Mon texte est-il enregistré chez vous ?</summary><p>Non. Le texte reste sur votre téléphone et n'est envoyé à aucun serveur.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

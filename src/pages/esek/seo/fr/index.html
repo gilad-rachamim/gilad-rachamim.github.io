@@ -1,0 +1,138 @@
+<!--meta {
+ "site": "esek",
+ "nav": "seo",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "esek_seo_fr",
+ "title": "Référencement Google gratuit : testez le SEO de votre site",
+ "description": "Référencement Google gratuit : analyse SEO, score, vitesse et accessibilité via les outils Google, corrections classées, même pour Wix et WordPress.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/esek-seo.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment analyser le SEO d'un site gratuitement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez l'adresse dans la case ci-dessus et cliquez sur « Analyser le site ». Après 20 à 60 secondes, vous obtenez un score SEO, la vitesse, l'accessibilité et la sécurité, ainsi qu'une liste de corrections en hébreu classées par importance. Sans inscription, sans e-mail et sans limite.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que le score SEO, et qu'est-ce qu'un bon score ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le score SEO de Lighthouse, l'outil de Google, vérifie les bases techniques de la page. 90 et plus est bon, de 50 à 89 il faut améliorer, et en dessous de 50 un problème mérite d'être traité tout de suite. Un score de 100 signifie que la base est saine, pas que la page sera première sur Google.\"}}, {\"@type\": \"Question\", \"name\": \"Comment tester la vitesse d'un site avec Google ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L'analyse lance PageSpeed Insights de Google et affiche les Core Web Vitals : LCP, INP et CLS. Choisissez « Sur mobile » pour voir ce que Google classe, ou « Sur ordinateur » pour comparer.\"}}, {\"@type\": \"Question\", \"name\": \"L'analyse fera-t-elle monter mon site à la première place sur Google ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Personne ne peut promettre une place sur Google. L'analyse trouve les problèmes techniques qui gênent Google, et les corriger lève des obstacles. La place sur Google dépend aussi du contenu, de la façon dont la page répond à la recherche et des liens provenant d'autres sites.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le score varie-t-il un peu d'une analyse à l'autre ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le score de vitesse est mesuré à chaque fois, et il dépend de la charge du serveur et du réseau. Des écarts de quelques points sont normaux. Pour comparer avant et après une correction, testez la même adresse dans le même mode (mobile ou ordinateur).\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on analyser tout le site et pas seulement une page ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ici, chaque analyse porte sur une page, et vous pouvez en tester plusieurs l'une après l'autre. Pour une exploration de tout le site, jusqu'à 50 pages, avec les titres en double, les liens cassés et les pages orphelines, vous pouvez la demander gratuitement à Gilad sur WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Que devient l'adresse que je teste ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elle est envoyée uniquement à Google PageSpeed Insights pour l'analyse. Notre site ne l'enregistre pas. La liste « Mes analyses » est conservée uniquement dans votre navigateur, et vous pouvez l'effacer d'un clic.\"}}]}</script>",
+ "foot": "<script src=\"/assets/esek-seo-fr.js\" defer></script>",
+ "og_title": "Référencement Google gratuit : test SEO et corrections expliquées",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Audit SEO d’un site",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Référencement Google gratuit : analysez votre site</h1>
+  <p class="sub">Saisissez l'adresse d'un site, et Google lui-même l'analyse : score SEO, vitesse sur mobile, accessibilité et sécurité. Vous recevez une liste de corrections classées par importance, avec pour chacune une explication simple : pourquoi c'est important et comment corriger, même avec Wix et WordPress. Sans inscription et sans e-mail.</p>
+</header>
+
+<div class="tool sx">
+  <form class="sx-box no-print" id="sx-form" novalidate aria-labelledby="sx-form-h">
+    <h2 id="sx-form-h" class="vh">Analyse du site</h2>
+    <label for="sx-url">L'adresse du site ou d'une page précise</label>
+    <div class="sx-in">
+      <input id="sx-url" type="url" inputmode="url" dir="ltr" autocomplete="url" spellcheck="false" placeholder="example.co.il" required>
+      <button class="btn btn-gold" id="sx-go" type="submit">Analyser le site</button>
+    </div>
+    <div class="es-tabs" id="sx-strat" role="group" aria-label="Tester sur mobile ou sur ordinateur">
+      <button type="button" data-s="mobile" aria-pressed="true">📱 Sur mobile (ce que Google classe)</button>
+      <button type="button" data-s="desktop" aria-pressed="false">💻 Sur ordinateur</button>
+    </div>
+    <div class="sx-prog" id="sx-prog" hidden role="status" aria-live="polite"><span class="sx-spin" aria-hidden="true"></span><span id="sx-step"></span></div>
+    <p class="sx-msg" id="sx-msg" role="alert"></p>
+    <p class="sx-small">L'analyse prend 20 à 60 secondes et s'exécute sur les serveurs de Google (PageSpeed Insights). L'adresse n'est envoyée qu'à Google, et vos analyses précédentes sont enregistrées uniquement dans ce navigateur.</p>
+  </form>
+
+  <section class="sx-out" id="sx-out" hidden aria-labelledby="sx-rep-h" aria-live="polite"></section>
+
+  <section class="sx-hist no-print" id="sx-hist" hidden aria-labelledby="sx-hist-h">
+    <h2 id="sx-hist-h">Mes analyses</h2>
+    <p class="sx-small" style="margin:0 0 .5rem">Un clic relance l'analyse et montre les progrès depuis.</p>
+    <ul id="sx-hlist"></ul>
+    <button class="sx-hclear" type="button" id="sx-hclear">Effacer la liste</button>
+  </section>
+
+  <section class="k-sec sx-partner no-print" aria-labelledby="sx-partner-h" style="padding-inline:0">
+    <h2 id="sx-partner-h">Envie d'aller plus loin qu'un test ? Devenez partenaire du projet</h2>
+    <div class="sx-value">
+      <p><b>L'analyse ici est gratuite pour tous, sans limite.</b> Elle fait partie du projet d'outils de Gilad Rachamim : des outils numériques gratuits, pour que le monde soit vraiment accessible.</p>
+      <p>Si vous voulez que votre site aille le plus loin possible, vous pouvez devenir partenaire du projet. Les paliers sont des multiples de 'haï, et chaque shekel sert à poursuivre les outils gratuits du site.</p>
+    </div>
+    <div class="sx-tiers">
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>Exploration de tout le site</span><b>Gratuit</b><small>Jusqu'à 50 pages, rapport complet en hébreu</small></div>
+        <ul>
+          <li>Toutes les pages du site, pas une seule : titres en double, pages sans H1, liens cassés, pages orphelines et plan du site.</li>
+          <li>Chaque problème classé par importance, avec la façon de le corriger.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="Je souhaite une exploration gratuite de tout le site (analyse SEO sur le site des outils)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Demander une exploration</a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>'Haï</span><b>18 ₪</b><small>Partenariat dans le projet</small></div>
+        <ul>
+          <li>Le rapport, et en plus <b>les 5 corrections les plus importantes pour votre site</b>, expliquées étape par étape pour que vous les fassiez vous-même.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="Je souhaite devenir partenaire du projet au palier de 18 ₪ (analyse SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Choisir 18 ₪</a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>'Haï × 10</span><b>180 ₪</b><small>Partenariat dans le projet</small></div>
+        <ul>
+          <li><b>Examen d'expert :</b> ce que les gens recherchent dans votre domaine, et les 5 concurrents qui apparaissent avant vous sur Google.</li>
+          <li>Un plan de travail page par page, pour 5 pages principales au maximum.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="Je souhaite devenir partenaire du projet au palier de 180 ₪ (examen d'expert SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Choisir 180 ₪</a>
+      </div>
+      <div class="sx-tier sx-tier-on">
+        <div class="sx-t-tag">Idéal pour le site d'une petite entreprise</div>
+        <div class="sx-t-h"><span>'Haï × 20</span><b>360 ₪</b><small>Partenariat dans le projet, site jusqu'à 15 pages</small></div>
+        <ul>
+          <li><b>Correction complète :</b> toutes les corrections techniques, titres, descriptions, H1, Schema et liens internes.</li>
+          <li>Nouvelle exploration après 30 jours, avec un rapport avant et après.</li>
+        </ul>
+        <a class="btn btn-gold" data-sx-tier="Je souhaite devenir partenaire du projet au palier de 360 ₪ (correction SEO complète)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Choisir 360 ₪</a>
+      </div>
+      <div class="sx-tier">
+        <div class="sx-t-h"><span>'Haï × 50</span><b>900 ₪</b><small>Partenariat fondateur dans le projet, site jusqu'à 50 pages</small></div>
+        <ul>
+          <li><b>Tout ce qui est inclus à 360 ₪</b>, pour un site de 50 pages au maximum.</li>
+          <li>Mise en ordre de la fiche de l'entreprise sur Google (Google Business).</li>
+          <li><b>2 nouvelles pages</b> pour les expressions que les gens recherchent et qui manquent sur le site.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="Je souhaite un partenariat fondateur dans le projet, 900 ₪ (SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Choisir 900 ₪</a>
+      </div>
+      <div class="sx-tier sx-tier-vip">
+        <div class="sx-t-tag">VIP</div>
+        <div class="sx-t-h"><span>'Haï × 100</span><b>1,800 ₪</b><small>Partenariat VIP dans le projet, un an d'accompagnement</small></div>
+        <ul>
+          <li><b>Tous</b>, avec en plus un an d'accompagnement : une exploration chaque mois et un rapport avant et après.</li>
+          <li>Une page d'atterrissage adaptée à l'expression principale de l'entreprise.</li>
+          <li>Le nom de l'entreprise sur la page des partenaires du projet.</li>
+        </ul>
+        <a class="btn btn-line" data-sx-tier="Je souhaite un partenariat VIP dans le projet, 1 800 ₪ (SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener">Choisir VIP</a>
+      </div>
+    </div>
+    <p class="sx-chesed"><b>Gilad est là pour trouver avec chacun la formule qui lui convient.</b> Un site plus grand ou une demande particulière ? Parlons-en et adaptons ensemble. C'est <b>un projet de 'hessed : ni un investissement, ni un achat, ni un abonnement</b>.</p>
+    <p class="sx-small">Personne ne peut promettre une place sur Google, et nous non plus. Ce qui est garanti : tout ce qui est écrit dans le palier sera fait, et vous recevrez un rapport montrant ce qui a changé.</p>
+    <div class="actions"><a class="btn btn-gold" data-sx-tier="Je souhaite parler d'un partenariat dans le projet (analyse SEO)." href="https://wa.me/972584049049" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Parler avec Gilad sur WhatsApp</a><a class="btn btn-line" href="#" data-share-tool="wa" data-text="Analyse SEO gratuite d'un site, en hébreu, avec la façon de corriger chaque problème :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami qui a un site</a></div>
+  </section>
+</div>
+<script type="application/json" id="sx-demo-data">{"url":"https://hakelim.com/esek/","final":"https://hakelim.com/esek/","strategy":"mobile","t":1794674865379,"lh":"13.6.0","s":{"seo":100,"performance":90,"accessibility":100,"best-practices":100},"issues":[{"id":"render-blocking-insight","cat":"performance","sev":3,"ti":"Ressources qui bloquent l’affichage","why":"Le navigateur attend les fichiers CSS et JavaScript avant d’afficher quoi que ce soit.","fix":"Chargez les scripts avec defer et ne gardez en tête de page que le CSS indispensable.","wix":"","wp":"","dv":"Économie estimée : 150 ms","it":["https://hakelim.com/assets/esek.css?v=57a23893","https://hakelim.com/assets/kelim.css?v=fc6db9fc","https://hakelim.com/assets/site.css?v=416f172f","https://hakelim.com/assets/seo-txt.css?v=821664ee"],"lt":"Requêtes qui bloquent le rendu"},{"id":"unused-javascript","cat":"performance","sev":3,"ti":"Code JavaScript inutilisé","why":"Le téléphone télécharge et analyse du code qui ne fait rien sur cette page.","fix":"Supprimez les extensions et scripts superflus et ne chargez le code que sur les pages qui en ont besoin.","wix":"","wp":"","dv":"Économie estimée : 74 Kio","it":["https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST"],"lt":"Réduire le JavaScript inutilisé"}],"pass":["L’indexation de la page n’est pas bloquée","Le document contient un élément <title>","Le document contient une méta description","Le code d’état HTTP de la page indique la réussite","Les liens ont un texte descriptif","Les liens peuvent être explorés","Le fichier robots.txt est valide","Les images ont un attribut [alt]","Le document a un hreflang valide","Le document a un rel=canonical valide"],"field":null,"lab":{"largest-contentful-paint":{"v":"2.6 s","sc":0.86},"cumulative-layout-shift":{"v":"0","sc":1},"total-blocking-time":{"v":"90 ms","sc":0.99},"first-contentful-paint":{"v":"2.6 s","sc":0.62},"speed-index":{"v":"4.4 s","sc":0.73}},"stack":[]}</script>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Analyse SEO d'un site : ce qu'on vérifie et pourquoi c'est important</h2>
+  <p>Le SEO (référencement naturel) regroupe tout ce qui aide Google à comprendre votre site et à le présenter à ceux qui cherchent. L'analyse SEO repère ce qui gêne : une page bloquée à Google par erreur, un titre manquant, une description qui ne donne pas envie de cliquer, des images lourdes qui ralentissent le téléphone, ou des liens que Google ne peut pas suivre. L'analyse ici utilise PageSpeed Insights et Lighthouse, les outils de Google, et traduit les résultats en hébreu simple avec un ordre de travail clair.</p>
+  <h3>Tester son référencement sur Google : quatre scores</h3>
+  <p><b>SEO</b> Vérifie les bases techniques : que la page est ouverte à Google, avec un titre et une description, des liens valides, un canonical correct et un robots.txt valide. <b>Vitesse</b> Mesure la rapidité de chargement de la page sur un téléphone moyen en réseau mobile. <b>Accessibilité</b> Vérifie que le site est confortable pour chacun, y compris les utilisateurs d'un lecteur d'écran ; en Israël, la plupart des sites d'entreprises et de prestataires de services sont soumis à l'obligation d'accessibilité par la réglementation. <b>Fiabilité et sécurité</b> Vérifie le HTTPS, les erreurs de la page et les bonnes pratiques. Un score de 90 et plus est bon, de 50 à 89 il faut améliorer, et en dessous de 50 mieux vaut agir rapidement.</p>
+  <h3>Test de vitesse du site : Core Web Vitals</h3>
+  <p>Google mesure trois choses que les visiteurs ressentent : LCP, le temps avant l'apparition du contenu principal (bon : jusqu'à 2,5 secondes) ; INP, la rapidité de réaction à un clic (bon : jusqu'à 200 millisecondes) ; et CLS, l'ampleur des sauts de la page pendant le chargement (bon : jusqu'à 0,1). Quand il y a assez de visiteurs, le rapport montre leurs données réelles issues de Chrome sur les 28 derniers jours. Pour un petit site, ce sont les mesures en laboratoire de Google qui apparaissent.</p>
+  <h3>Que faire du rapport</h3>
+  <p>Commencez par le haut. Un problème critique (par exemple une page bloquée à Google) compte plus que tous les autres réunis. Après correction, relancez la même adresse, et le rapport montre ce qui s'est amélioré depuis l'analyse précédente. Testez la page d'accueil, mais aussi les pages qui amènent des clients : page de service, tarifs ou contact. L'analyse technique n'est qu'un début ; pour bien se classer sur Google, il faut aussi un contenu qui répond précisément à ce que les gens cherchent, et des liens depuis d'autres sites. Autres outils pour les entreprises : <a class="gold" href="/esek/qr/fr/">QR code personnalisé</a>, <a class="gold" href="/esek/tfutsa/">Liste de diffusion pour les clients (en hébreu)</a> et<a class="gold" href="/esek/ptiha/fr/">Liste pour ouvrir une entreprise</a>, avec l'étape Google Business.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment analyser le SEO d'un site gratuitement ?</summary><p>Saisissez l'adresse dans la case ci-dessus et cliquez sur « Analyser le site ». Après 20 à 60 secondes, vous obtenez un score SEO, la vitesse, l'accessibilité et la sécurité, ainsi qu'une liste de corrections en hébreu classées par importance. Sans inscription, sans e-mail et sans limite.</p></details>
+  <details><summary>Qu'est-ce que le score SEO, et qu'est-ce qu'un bon score ?</summary><p>Le score SEO de Lighthouse, l'outil de Google, vérifie les bases techniques de la page. 90 et plus est bon, de 50 à 89 il faut améliorer, et en dessous de 50 un problème mérite d'être traité tout de suite. Un score de 100 signifie que la base est saine, pas que la page sera première sur Google.</p></details>
+  <details><summary>Comment tester la vitesse d'un site avec Google ?</summary><p>L'analyse lance PageSpeed Insights de Google et affiche les Core Web Vitals : LCP, INP et CLS. Choisissez « Sur mobile » pour voir ce que Google classe, ou « Sur ordinateur » pour comparer.</p></details>
+  <details><summary>L'analyse fera-t-elle monter mon site à la première place sur Google ?</summary><p>Non. Personne ne peut promettre une place sur Google. L'analyse trouve les problèmes techniques qui gênent Google, et les corriger lève des obstacles. La place sur Google dépend aussi du contenu, de la façon dont la page répond à la recherche et des liens provenant d'autres sites.</p></details>
+  <details><summary>Pourquoi le score varie-t-il un peu d'une analyse à l'autre ?</summary><p>Le score de vitesse est mesuré à chaque fois, et il dépend de la charge du serveur et du réseau. Des écarts de quelques points sont normaux. Pour comparer avant et après une correction, testez la même adresse dans le même mode (mobile ou ordinateur).</p></details>
+  <details><summary>Peut-on analyser tout le site et pas seulement une page ?</summary><p>Ici, chaque analyse porte sur une page, et vous pouvez en tester plusieurs l'une après l'autre. Pour une exploration de tout le site, jusqu'à 50 pages, avec les titres en double, les liens cassés et les pages orphelines, vous pouvez la demander gratuitement à Gilad sur WhatsApp.</p></details>
+  <details><summary>Que devient l'adresse que je teste ?</summary><p>Elle est envoyée uniquement à Google PageSpeed Insights pour l'analyse. Notre site ne l'enregistre pas. La liste « Mes analyses » est conservée uniquement dans votre navigateur, et vous pouvez l'effacer d'un clic.</p></details>
+</section>
+<!--/seo-txt-->

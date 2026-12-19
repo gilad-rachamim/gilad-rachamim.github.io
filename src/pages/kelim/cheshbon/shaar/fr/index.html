@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "cheshbon_shaar_fr",
+ "title": "Convertisseur de devises shekel : dollar du jour, 14 devises",
+ "description": "Convertisseur de devises shekel : taux représentatif de la Banque d'Israël à toute date, dollar, euro, écarts de change et factures Excel. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quel est le taux représentatif du dollar aujourd'hui ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L'outil affiche en haut de la page le dernier taux représentatif publié par la Banque d'Israël, avec sa date. Le taux du jour est publié les jours ouvrés ; en attendant, c'est celui du jour ouvré précédent qui s'affiche.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre le taux représentatif et le taux bancaire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le taux représentatif est le taux officiel que la Banque d'Israël publie une fois par jour. À la banque et au bureau de change, vous payez un taux d'achat ou de vente qui inclut une marge : il diffère donc du taux représentatif.\"}}, {\"@type\": \"Question\", \"name\": \"Quel taux prend-on un vendredi ou un jour de fête ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les jours où la Banque d'Israël ne publie pas de taux, on utilise le dernier taux représentatif publié auparavant. L'outil le fait tout seul et indique la date du taux.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calcule-t-on les écarts de change ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multipliez le montant en devise par le taux du jour du paiement, puis soustrayez le montant enregistré au taux du jour de la facture. Un résultat positif est un gain de change ; un résultat négatif, une perte.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le taux du yen paraît-il si petit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La Banque d'Israël publie le taux du yen japonais pour 100 yens. L'outil en tient compte dans la conversion.\"}}, {\"@type\": \"Question\", \"name\": \"D'où viennent les données ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"De la Banque d'Israël : ce sont les taux représentatifs officiels. Ils passent par un petit serveur du site qui ne fait que les mettre en cache, car la Banque d'Israël ne permet pas au navigateur de les lire directement.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-fr.js\" defer></script><script src=\"/assets/cheshbon-shaar-fr.js\" defer></script>",
+ "og_title": "Convertisseur de devises shekel : taux représentatif et écarts",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Comptables et conseillers fiscaux",
+   "/kelim/cheshbon/fr/"
+  ],
+  [
+   "Taux représentatif",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Convertisseur de devises shekel : dollar et taux représentatif</h1>
+  <p class="sub">Le taux représentatif de la Banque d'Israël d'aujourd'hui et de toute date. Convertissez un montant en shekels, vérifiez les écarts de change entre la facture et le paiement, et traitez une liste entière depuis Excel.</p>
+</header>
+
+<div class="tool ch" id="shaar">
+  <div class="res" id="sh-today" aria-live="polite"><p class="hint">Chargement du taux représentatif…</p></div>
+
+  <div class="seg no-print" id="sh-mode" role="group" aria-label="Que voulez-vous faire ?">
+    <button type="button" data-v="conv" aria-pressed="true">Convertir un montant</button>
+    <button type="button" data-v="diff" aria-pressed="false">Écarts de change</button>
+    <button type="button" data-v="many" aria-pressed="false">Liste depuis Excel</button>
+  </div>
+
+  <form class="k-form" id="sh-conv" novalidate>
+    <div class="row2">
+      <div class="field"><label for="sh-amt">Montant</label><input id="sh-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="1,000"></div>
+      <div class="field"><label for="sh-cur">Devise</label><select id="sh-cur"></select></div>
+      <div class="field"><label for="sh-date">Au taux de la date</label><input id="sh-date" type="date"></div>
+      <div class="field"><label for="sh-dir">Sens</label><select id="sh-dir"><option value="to">De la devise vers le shekel</option><option value="from">Du shekel vers la devise</option></select></div>
+    </div>
+  </form>
+  <div class="res" id="sh-res" aria-live="polite"></div>
+
+  <form class="k-form" id="sh-diff" novalidate hidden>
+    <h2>Écarts de change entre la facture et le paiement</h2>
+    <div class="row2">
+      <div class="field"><label for="sd-amt">Montant en devise</label><input id="sd-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="sd-cur">Devise</label><select id="sd-cur"></select></div>
+      <div class="field"><label for="sd-d1">Date de la facture</label><input id="sd-d1" type="date"></div>
+      <div class="field"><label for="sd-d2">Date du paiement</label><input id="sd-d2" type="date"></div>
+    </div>
+  </form>
+  <div class="res" id="sd-res" aria-live="polite" hidden></div>
+
+  <form class="k-form" id="sh-many" novalidate hidden>
+    <h2>Liste de factures en devises</h2>
+    <div class="field"><label for="sm-list">Collez depuis Excel : date · montant · devise (USD, EUR, $, €) sur chaque ligne. Vous pouvez ajouter une description.</label>
+      <textarea id="sm-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="sm-go">Convertir toute la liste</button></div>
+    <p class="msg" id="sm-msg" aria-live="polite"></p>
+  </form>
+  <div id="sm-out" hidden></div>
+
+  <p class="src">Source : la Banque d'Israël, les taux représentatifs qu'elle publie chaque jour ouvré. Un jour sans taux (vendredi, Chabbat, fête, ou avant la publication du jour), on utilise le dernier taux représentatif publié auparavant, et l'outil indique sa date. Les taux passent par un petit serveur du site, car la Banque d'Israël ne permet pas au navigateur de les lire directement ; les montants saisis ne sont envoyés nulle part.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Le taux représentatif de la Banque d'Israël d'aujourd'hui et de toute date, avec convertisseur et écarts de change, gratuitement :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Qu'est-ce que le taux représentatif, et à quoi sert-il</h2>
+  <p>Le taux représentatif est le taux de change que la Banque d'Israël publie chaque jour ouvré pour le dollar, l'euro et d'autres devises. Il est établi d'après les échanges du marché des changes ce jour-là et sert de taux officiel : pour les factures et encaissements en devises, la comptabilité, les déclarations à l'administration fiscale, les contrats indexés sur le dollar et les jugements. Les banques et les bureaux de change appliquent des taux d'achat et de vente différents du taux représentatif ; si vous avez besoin du taux officiel, vérifiez-le donc ici.</p>
+  <h3>Le taux représentatif à toute date</h3>
+  <p>Choisissez une date et l'outil affiche le taux représentatif de ce jour pour toutes les devises. Si la date est un vendredi, un Chabbat, une fête ou un jour pour lequel la Banque d'Israël n'a pas encore publié de taux, l'outil prend le dernier taux publié auparavant et indique de quel jour il date. C'est aussi la pratique en comptabilité : pour une facture datée d'un jour sans taux, on enregistre au dernier taux représentatif connu. Les instructions de l'administration fiscale prévoient toutefois des cas différents : en cas de doute, demandez à votre comptable.</p>
+  <h3>Écarts de change</h3>
+  <p>Quand une facture en dollars est enregistrée au taux du jour de la facture et que le client paie un mois plus tard à un autre taux, il se crée un écart de change : un gain si le taux a monté, une perte s'il a baissé. Dans le calculateur d'écarts de change, saisissez le montant, la devise, la date de la facture et la date du paiement : vous verrez les deux montants en shekels et la différence. Un cabinet comptable peut coller depuis Excel une liste de factures en devises, obtenir pour chaque ligne le taux représentatif à sa date et le montant en shekels, puis réexporter le tout vers Excel.</p>
+  <h3>Yen et livre libanaise</h3>
+  <p>La Banque d'Israël publie le taux du yen japonais pour 100 yens, et celui de la livre libanaise pour 10 livres. L'outil calcule selon la bonne unité et l'indique à côté du taux.</p>
+  <p>Autres outils : <a class="gold" href="/kelim/cheshbon/hakzaa/fr/">vérificateur de numéro d’allocation</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/fr/">Calculateur d'acomptes et de déclaration de TVA</a>, <a class="gold" href="/kelim/cheshbon/moadim/fr/">Calendrier des échéances déclaratives</a>, <a class="gold" href="/kesef/maam/fr/">Calculateur de TVA</a>, et tous <a class="gold" href="/kelim/cheshbon/fr/">les outils pour comptables et conseillers fiscaux</a>.</p>
+  <p>Il existe aussi des pages prêtes pour une seule devise : <a class="gold" href="/kelim/cheshbon/shaar/euro/fr/">Taux de l'euro aujourd'hui</a> s'ouvre directement sur l'euro.</p>
+  <p>Et pour convertir rapidement des dollars : <a class="gold" href="/kelim/cheshbon/shaar/dolar-leshekel/">Conversion dollar en shekel (en hébreu)</a>, au taux représentatif du jour ou de n'importe quelle date.</p>
+  <h3>À qui sert le cours du dollar du jour</h3>
+  <p>Aux travailleurs indépendants et chefs d'entreprise qui émettent une facture en dollars ou en euros et doivent l'enregistrer en shekels. Aux comptables qui vérifient que le taux de la facture est correct. À ceux qui achètent en ligne à l'étranger et veulent savoir ce que cela fait en shekels. Et à ceux dont le salaire, le loyer ou la pension est indexé sur le dollar. Dans tous ces cas, le taux représentatif est le point de départ admis, et la page l'affiche sans que vous ayez à fouiller dans des tableaux.</p>
+  <h3>Taux représentatif et taux de la carte bancaire</h3>
+  <p>Le taux représentatif est un taux moyen publié par la Banque d'Israël, et personne n'achète ni ne vend réellement à ce taux. Quand vous payez par carte en devise étrangère, ou que vous changez de l'argent à la banque ou chez un changeur, vous obtenez un autre taux, généralement assorti d'une commission de change. La somme réellement débitée peut donc dépasser de quelques pour cent celle obtenue au taux représentatif. Le convertisseur présente le calcul au seul taux représentatif, qui est aussi celui utilisé en comptabilité et dans les contrats. Tout est gratuit ici, sans inscription ni publicité.</p>
+  <h3>Quand le taux représentatif est-il mis à jour</h3>
+  <p>La Banque d'Israël publie un taux représentatif les jours de marché ; il n'y a pas de nouveau taux le vendredi, le Chabbat et les fêtes. Un jour sans taux, on utilise généralement le dernier taux connu publié auparavant.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quel est le taux représentatif du dollar aujourd'hui ?</summary><p>L'outil affiche en haut de la page le dernier taux représentatif publié par la Banque d'Israël, avec sa date. Le taux du jour est publié les jours ouvrés ; en attendant, c'est celui du jour ouvré précédent qui s'affiche.</p></details>
+  <details><summary>Quelle différence entre le taux représentatif et le taux bancaire ?</summary><p>Le taux représentatif est le taux officiel que la Banque d'Israël publie une fois par jour. À la banque et au bureau de change, vous payez un taux d'achat ou de vente qui inclut une marge : il diffère donc du taux représentatif.</p></details>
+  <details><summary>Quel taux prend-on un vendredi ou un jour de fête ?</summary><p>Les jours où la Banque d'Israël ne publie pas de taux, on utilise le dernier taux représentatif publié auparavant. L'outil le fait tout seul et indique la date du taux.</p></details>
+  <details><summary>Comment calcule-t-on les écarts de change ?</summary><p>Multipliez le montant en devise par le taux du jour du paiement, puis soustrayez le montant enregistré au taux du jour de la facture. Un résultat positif est un gain de change ; un résultat négatif, une perte.</p></details>
+  <details><summary>Pourquoi le taux du yen paraît-il si petit ?</summary><p>La Banque d'Israël publie le taux du yen japonais pour 100 yens. L'outil en tient compte dans la conversion.</p></details>
+  <details><summary>D'où viennent les données ?</summary><p>De la Banque d'Israël : ce sont les taux représentatifs officiels. Ils passent par un petit serveur du site qui ne fait que les mettre en cache, car la Banque d'Israël ne permet pas au navigateur de les lire directement.</p></details>
+</section>
+<!--/seo-txt-->
