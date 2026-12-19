@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "eruim_tabaat_fr",
+ "title": "Mesurer son tour de doigt en ligne : tailles de bague",
+ "description": "Mesurer son tour de doigt en ligne : posez une bague sur l'écran ou utilisez un fil, et obtenez la taille israélienne, US et UK. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.kd-safe{font-size:.92rem;color:var(--muted)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.sr-status{text-align:center;font-size:.95rem;margin:.2rem 0 .6rem;min-height:2.6em}.sr-status.warn{color:#f0a868}.sr-status.ok{color:#6fd28a}.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.55rem .8rem;margin:.4rem 0 .8rem}.kf label{display:block;font-weight:700;font-size:.93rem;margin-bottom:.2rem}.kf input,.kf select{width:100%;min-height:44px;box-sizing:border-box}.kpills{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.kpills label{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;min-height:44px;cursor:pointer}.kpills input{accent-color:var(--gold)}.ktab{width:100%;border-collapse:collapse;font-size:.95rem}.ktab th,.ktab td{border:1px solid var(--line);padding:.35rem .4rem;text-align:center}.rt-stage{display:flex;justify-content:center;align-items:center;min-height:9rem;margin:.6rem 0}.rt-ring{border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.4) inset;background:rgba(216,178,90,.08)}.rt-card{border:2px dashed var(--gold);border-radius:8px;margin:.5rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment connaître sa taille de bague ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Posez sur le cercle de l'outil une bague qui vous va et changez la taille jusqu'à ce que le cercle soit exactement sur son bord intérieur, ou mesurez le tour de votre doigt avec un fil et saisissez la longueur en millimètres.\"}}, {\"@type\": \"Question\", \"name\": \"Que signifie la taille 54 pour une bague ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En Israël et en Europe, la taille est le tour intérieur en millimètres. Taille 54 = tour de 54 mm, diamètre d'environ 17,2 mm, soit environ US 7 ou UK N½.\"}}, {\"@type\": \"Question\", \"name\": \"Comment convertir une taille israélienne en taille américaine ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On calcule le diamètre (tour divisé par 3,14), puis taille américaine = (diamètre moins 11,63) divisé par 0,81. Dans le tableau de l'outil, la conversion est déjà faite.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi faut-il calibrer l'écran ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le navigateur ne connaît pas la taille réelle de votre écran. Le calibrage avec une carte bancaire, au format normalisé, met le cercle en taille réelle.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la taille de bague moyenne pour une femme et pour un homme ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour les femmes, environ 50–56 (US 5–7½) ; pour les hommes, environ 58–66 (US 8½–11). Ce n'est qu'une moyenne : mieux vaut mesurer.\"}}, {\"@type\": \"Question\", \"name\": \"J'hésite entre deux tailles : laquelle choisir ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La plus grande. La bague doit passer l'articulation du doigt, et une bague large demande en général une demi-taille de plus.\"}}, {\"@type\": \"Question\", \"name\": \"La mesure est-elle enregistrée ou envoyée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elle n'est pas envoyée. Seul le calibrage de l'écran est enregistré sur votre appareil, pour vous éviter de recommencer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/bait-tabaat-fr.js\" defer></script>",
+ "og_title": "Taille de bague : la mesure à l'écran en taille réelle",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils pour organiser un événement",
+   "/kelim/eruim/fr/"
+  ],
+  [
+   "Taille de bague",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Mesurer son tour de doigt en ligne, en taille réelle</h1>
+  <p class="sub">Posez une bague sur le cercle ou mesurez votre doigt avec un fil : vous obtenez la taille israélienne, US et UK.</p>
+</header>
+
+<div class="tool" id="rt-tool">
+  <p class="sr-status warn" id="rt-status" aria-live="polite"></p>
+  <p class="kd-safe">Posez sur le cercle une bague qui vous va, puis agrandissez ou réduisez jusqu'à ce que le trait doré soit exactement sur le bord intérieur de la bague.</p>
+  <div class="rt-stage"><div class="rt-ring" id="rt-ring" aria-hidden="true"></div></div>
+  <div class="kd-row">
+    <button class="btn btn-line" type="button" id="rt-minus" aria-label="Réduire le cercle">➖</button>
+    <input type="range" id="rt-range" min="12" max="25" step="0.1" value="17.3" aria-label="Diamètre intérieur en millimètres">
+    <button class="btn btn-line" type="button" id="rt-plus" aria-label="Agrandir le cercle">➕</button>
+  </div>
+  <p class="kd-safe" style="text-align:center">Diamètre : <b id="rt-dia" dir="ltr">17.3</b> mm</p>
+  <div class="kd-box" aria-live="polite"><div class="kd-big" id="rt-out"></div></div>
+  <div class="kd-row"><button class="btn btn-gold" type="button" id="rt-cal">💳 Calibrer l'écran avec une carte bancaire</button></div>
+  <div class="kd-box" id="rt-calbox" hidden>
+    <p><b>Calibrage :</b> Posez une carte bancaire (ou une carte Rav-Kav, un permis de conduire : même format) sur le cadre, calée dans le coin gauche, et ajustez jusqu'à ce que le cadre ait exactement la taille de la carte.</p>
+    <div dir="ltr" style="overflow:hidden"><div class="rt-card" id="rt-card"></div></div>
+    <div class="kd-row">
+      <button class="btn btn-line" type="button" id="rt-cmin" aria-label="Réduire le cadre">➖</button>
+      <input type="range" id="rt-calrange" min="2" max="15" step="0.002" aria-label="Taille du cadre">
+      <button class="btn btn-line" type="button" id="rt-cplus" aria-label="Agrandir le cadre">➕</button>
+    </div>
+    <button class="btn btn-gold" type="button" id="rt-csave">✓ Taille exacte : enregistrer</button>
+  </div>
+  <div class="kd-box">
+    <label for="rt-circ"><b>Pas de bague ? Mesurez votre doigt</b></label>
+    <p class="kd-safe">Enroulez un fil ou une bande de papier autour de la base du doigt, faites une marque et mesurez la longueur en millimètres avec une règle.</p>
+    <input id="rt-circ" type="text" inputmode="decimal" placeholder="Tour en mm, par ex. 54" style="max-width:14rem;min-height:44px">
+    <p id="rt-circout" aria-live="polite"></p>
+  </div>
+  <h2 style="margin-top:1.2rem">Tableau des tailles de bague : Israël, États-Unis et Royaume-Uni</h2>
+  <div style="overflow-x:auto"><table class="ktab"><thead><tr><th>Taille israélienne / européenne (tour en mm)</th><th>Diamètre en mm</th><th>US</th><th>UK</th></tr></thead><tbody id="rt-table"></tbody></table></div>
+  <p class="kd-safe">🔒 Tout se passe dans le navigateur. Le calibrage est enregistré uniquement sur votre appareil, et il est partagé avec <a href="/kelim/machshev/sargel/fr/">la règle en ligne</a>.</p>
+  <p class="disclaimer">La mesure à l'écran n'est précise qu'après calibrage. Avant un achat coûteux, surtout pour une bague qu'on ne peut pas modifier, faites vérifier la taille chez un bijoutier.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Mesurer sa taille de bague à l'écran, en taille réelle, sans aller chez le bijoutier : https://hakelim.com/kelim/eruim/midat-tabaat/fr/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+  <nav class="gr-links" aria-label="Outils proches"><a href="/kelim/eruim/matana-chatuna/fr/">💰 Combien donner pour un mariage</a> · <a href="/kelim/eruim/hazmana/fr/">Créateur d'invitations</a> · <a href="/kelim/machshev/sargel/fr/">📏 Règle en ligne</a> · <a href="/kelim/eruim/hoshava/fr/">Plan de table</a> · <a href="/kelim/eruim/fr/">Tous les outils pour les événements</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Taille de bague : comment la mesurer chez soi</h2>
+  <p>Il y a deux façons de trouver sa taille de bague sans aller chez le bijoutier. La première, avec une bague qui vous va déjà : posez-la sur le cercle ci-dessus et changez la taille jusqu'à ce que le trait doré soit exactement sur son bord intérieur. L'outil calcule le diamètre et le tour intérieurs et affiche aussitôt la taille israélienne, américaine et britannique. La seconde, sans bague : mesurez le tour de votre doigt avec un fil ou une bande de papier, et saisissez le nombre en millimètres. Gratuit, sans inscription et sans publicité.</p>
+  <p>Pour que le cercle à l'écran soit en taille réelle, calibrez une fois avec une carte bancaire : dix secondes. Sans calibrage, le cercle n'est qu'approximatif, car le navigateur ne connaît pas la taille réelle de votre écran. Si vous avez déjà calibré la règle du site, le calibrage est conservé et il est inutile de le refaire.</p>
+  <h2>Comment mesurer sa taille de bague avec un fil</h2>
+  <ol>
+    <li>Enroulez un fil fin ou une bande de papier autour de la base du doigt, la partie large, là où se porte la bague.</li>
+    <li>Serrez doucement : ajusté, mais sans faire mal. La bague doit aussi pouvoir passer l'articulation.</li>
+    <li>Marquez au stylo l'endroit où le fil se rejoint, puis mesurez la longueur en millimètres avec une règle.</li>
+    <li>Saisissez le nombre dans l'outil. Vous hésitez entre deux tailles ? Choisissez la plus grande.</li>
+  </ol>
+  <p>Conseils : mesurez en fin de journée, quand les doigts sont un peu gonflés, et pas quand il fait froid dehors (les doigts rétrécissent alors). Mesurez trois fois et faites la moyenne. Une bague large (6 mm et plus) demande en général une demi-taille à une taille de plus.</p>
+  <h2>Tailles de bague en Israël : ce que signifie le chiffre</h2>
+  <p>En Israël et en Europe, la taille correspond au tour intérieur de la bague en millimètres, selon la norme internationale ISO 8653. Une bague de taille 54 a un tour intérieur de 54 millimètres et un diamètre d'environ 17,2 millimètres. Il est donc facile de passer de la taille à la mesure au fil : la longueur du fil en millimètres est déjà la taille. Aux États-Unis, les tailles sont de petits nombres (5, 6, 7), et au Royaume-Uni des lettres (L, N, P). Le tableau ci-dessus les présente toutes côte à côte.</p>
+  <h2>Tailles de bague femme et homme : les valeurs courantes</h2>
+  <p>Chez les femmes, les tailles courantes vont d'environ 50 à 56 (US 5 à 7½), et chez les hommes de 58 à 66 (US 8½ à 11). Ce ne sont que des moyennes : il y a des doigts fins et épais à tout âge. Le doigt de la main dominante (la droite chez la plupart des gens) est généralement un peu plus épais ; mesurez donc le doigt qui portera la bague.</p>
+  <h2>Taille de bague de fiançailles : pour faire une surprise</h2>
+  <p>Vous voulez acheter une bague de fiançailles sans qu'elle le sache ? « Empruntez » discrètement une bague qu'elle porte déjà au même doigt, mesurez-la ici à l'écran (deux minutes) et remettez-la en place. Si la bague empruntée se porte à un autre doigt, ajoutez une demi-taille pour un doigt plus épais. La plupart des bijouteries agrandissent ou réduisent une bague simple, mais une bague entourée de pierres (alliance tour complet) est presque impossible à modifier : là, la précision compte.</p>
+  <h2>La mesure à l'écran est-elle précise ?</h2>
+  <p>Après calibrage avec une carte, la précision est d'environ un quart de millimètre sur le diamètre, soit moins d'une demi-taille. Pour être précis : regardez la bague bien d'en haut, posez-la sans appuyer et visez le bord intérieur, pas l'extérieur. Sur téléphone, vous pouvez agrandir le cercle par dixièmes de millimètre avec les boutons ➕ et ➖.</p>
+  <h2>Autres outils pour le mariage et la fête</h2>
+  <p>Vous préparez un mariage ? <a href="/kelim/eruim/matana-chatuna/fr/">Combien donner pour un mariage : le calculateur</a>, <a href="/kelim/eruim/hazmana/fr/">Créateur d'invitations</a>, <a href="/kelim/eruim/hoshava/fr/">Plan de table</a> et<a href="/kelim/eruim/hachana/fr/">Budget et tâches de la fête</a>. Pour d'autres mesures : <a href="/kelim/machshev/sargel/fr/">Règle en ligne en taille réelle</a>. Tous les outils sont dans<a href="/kelim/eruim/fr/">Outils pour les événements et les fêtes</a> , le projet d'outils de Gilad Rachamim : gratuit, sans limite, sans inscription, sans publicité.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment connaître sa taille de bague ?</summary><p>Posez sur le cercle de l'outil une bague qui vous va et changez la taille jusqu'à ce que le cercle soit exactement sur son bord intérieur, ou mesurez le tour de votre doigt avec un fil et saisissez la longueur en millimètres.</p></details>
+  <details><summary>Que signifie la taille 54 pour une bague ?</summary><p>En Israël et en Europe, la taille est le tour intérieur en millimètres. Taille 54 = tour de 54 mm, diamètre d'environ 17,2 mm, soit environ US 7 ou UK N½.</p></details>
+  <details><summary>Comment convertir une taille israélienne en taille américaine ?</summary><p>On calcule le diamètre (tour divisé par 3,14), puis taille américaine = (diamètre moins 11,63) divisé par 0,81. Dans le tableau de l'outil, la conversion est déjà faite.</p></details>
+  <details><summary>Pourquoi faut-il calibrer l'écran ?</summary><p>Le navigateur ne connaît pas la taille réelle de votre écran. Le calibrage avec une carte bancaire, au format normalisé, met le cercle en taille réelle.</p></details>
+  <details><summary>Quelle est la taille de bague moyenne pour une femme et pour un homme ?</summary><p>Pour les femmes, environ 50–56 (US 5–7½) ; pour les hommes, environ 58–66 (US 8½–11). Ce n'est qu'une moyenne : mieux vaut mesurer.</p></details>
+  <details><summary>J'hésite entre deux tailles : laquelle choisir ?</summary><p>La plus grande. La bague doit passer l'articulation du doigt, et une bague large demande en général une demi-taille de plus.</p></details>
+  <details><summary>La mesure est-elle enregistrée ou envoyée ?</summary><p>Elle n'est pas envoyée. Seul le calibrage de l'écran est enregistré sur votre appareil, pour vous éviter de recommencer.</p></details>
+</section>
+<!--/seo-txt-->
