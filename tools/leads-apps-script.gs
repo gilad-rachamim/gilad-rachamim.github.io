@@ -92,10 +92,12 @@ function doPost(e) {
       if (late) sh.getRange(sh.getLastRow(), C['הערות'] + 1).setValue(addNote_(row[C['הערות']], late));
       else if (isParasha_(src)) parashaMark_(sh, sh.getLastRow());
     }
-    try { notifyOwner(row, dup); } catch (eO) { log('התראה לגילעד נכשלה: ' + eO); }
-    // כל נרשם → מיד לאנשי הקשר של גילעד, שם מלא + תיאור (30.11.2026). לא מפיל את הטופס; מה שנכשל מושלם בריצה היומית
-    try { saveLeadContact_({ name: name, phone: phone, email: email, due: row[C['מועד לידה']], city: row[C['עיר']], date: row[C['תאריך']], source: row[C['מקור']] }, contactKeys_()); }
+    // כל נרשם → מיד לאנשי הקשר של גילעד, שם מלא + תיאור (30.11.2026), ולפני ההתראה – כדי שהשם כבר שמור כשהוא לוחץ על הקישור
+    // לווטסאפ (19.12.2026). לא מפיל את הטופס; מה שנכשל מושלם בריצה היומית
+    var saved = '';
+    try { saved = saveLeadContact_({ name: name, phone: phone, email: email, due: row[C['מועד לידה']], city: row[C['עיר']], date: row[C['תאריך']], source: row[C['מקור']] }, contactKeys_()); }
     catch (eC) { log('שמירת איש קשר נכשלה: ' + eC + ' | ' + name); }
+    try { notifyOwner(row, dup, saved); } catch (eO) { log('התראה לגילעד נכשלה: ' + eO); }
     return txt('ok');
   } catch (err) {
     log('doPost error: ' + err + ' | ' + JSON.stringify(p));
@@ -589,6 +591,20 @@ function waGiftFirst_(name, slug, email) {
     'השארת פרטים לקבלת ' + (GIFT_WA[slug] || 'המתנה') + '. המייל הגיע אליך? לפעמים זה נופל לספאם.\n' +
     'אם לא, אפשר להשיב כאן ואשלח קישור ישיר.';
 }
+// ההודעה המוכנה במייל ההתראה (נוסח של גילעד, 19.12.2026) – כמו ב-lead_new.py בסקיל matana-gift
+var GIFT_WA_LINK = { 'claude': ['את המדריך הקצר ל-Claude', '/go/d/claude/?v=2'], 'kelim': ['את 10 הכלים הכי שימושיים', '/matana/kelim/asara/'] };
+function waGiftReady_(name, slug, when) {
+  var first = String(name || '').trim();
+  first = !first || first === 'ללא שם' ? '' : heName_(first.split(/\s+/)[0]);
+  if (/[A-Za-z]/.test(first)) first = '';
+  var motzash = Utilities.formatDate(when || new Date(), CFG.TZ, 'u') === '6';
+  var g = GIFT_WA_LINK[slug];
+  return (motzash ? 'שבוע טוב ומבורך! היי' : 'שלום') + (first ? ' ' + first : '') + ', כאן גילעד רחמים ממיזם הכלים 🙂\n' +
+    'ביקשת באתר ' + (g ? g[0] : 'את ' + (GIFT_WA[slug] || 'המתנה')) + ', והנה:\n' +
+    (g ? CFG.SITE + g[1] : giftUrl_(slug, 'pniya1')) + '\n' +
+    'רוצים עוד מתנה, ומדי פעם כלים שימושיים? כתבו "כן".\n' +
+    'בלי תשובה לא אכתוב שוב.';
+}
 // הקישור למתנה; ל-30 השאלות בפנייה הראשונה – הקישור הקצר שמוביל גם להצטרפות ל"קשר לחיים"
 function giftUrl_(slug, medium) {
   if (slug === 'sheelot' && medium === 'pniya1') return CFG.SITE + '/go/kesher';
@@ -679,6 +695,26 @@ function leadTag_(src) {
   if (/^מחולל הודעה/.test(s)) return ' ליד ' + s.replace('מחולל הודעה', 'מחולל').slice(0, 40);
   return LEAD_TAG;
 }
+// שם באנגלית -> עברית לאנשי הקשר ולהודעה (19.12.2026). קודם המפה (כמו LATIN_HE ב-lead_round.py), ואחריה תרגום של Google
+var LATIN_HE = {};
+('haim:חיים chaim:חיים shir:שיר talis:טלי tali:טלי david:דוד moshe:משה yosef:יוסף yossi:יוסי avi:אבי dan:דן daniel:דניאל ron:רון ' +
+ 'roni:רוני tal:טל gal:גל noa:נועה noam:נועם michal:מיכל sara:שרה sarah:שרה rachel:רחל lea:לאה leah:לאה yael:יעל adi:עדי shira:שירה ' +
+ 'tamar:תמר ayelet:איילת hila:הילה maya:מאיה itay:איתי ido:עידו omer:עומר amit:עמית yair:יאיר eli:אלי elad:אלעד eyal:אייל oren:אורן ' +
+ 'ori:אורי uri:אורי shay:שי shai:שי ofir:אופיר lior:ליאור liat:ליאת orly:אורלי orna:אורנה dana:דנה nir:ניר guy:גיא tomer:תומר yaniv:יניב ' +
+ 'shimon:שמעון aharon:אהרן itzik:איציק yitzhak:יצחק isaac:יצחק avraham:אברהם abraham:אברהם yaakov:יעקב jacob:יעקב shlomo:שלמה meir:מאיר ' +
+ 'eitan:איתן ethan:איתן yonatan:יונתן jonathan:יונתן nati:נתי natan:נתן benny:בני ben:בן kobi:קובי roi:רועי roy:רועי')
+  .split(' ').forEach(function (x) { var a = x.split(':'); LATIN_HE[a[0]] = a[1]; });
+function heName_(name) {
+  return String(name || '').replace(/[A-Za-z][A-Za-z'\-]*/g, function (w) {
+    var k = w.toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(LATIN_HE, k)) return LATIN_HE[k];
+    try {
+      var t = LanguageApp.translate(k.charAt(0).toUpperCase() + k.slice(1), 'en', 'iw');
+      if (/^[א-ת'"\- ]+$/.test(t)) return t;
+    } catch (e) { log('תרגום שם נכשל: ' + e); }
+    return w;
+  });
+}
 function saveLeadContact_(lead, keys) {
   var name = String(lead.name || '').trim(), phone = String(lead.phone || ''), em = String(lead.email || '').toLowerCase();
   var d = phone.replace(/\D/g, '').slice(-9);
@@ -690,7 +726,9 @@ function saveLeadContact_(lead, keys) {
   var bio = [tag === LEAD_TAG ? 'מדריך לקראת הולדת הבן' : 'מקור: ' + String(lead.source).trim().slice(0, 200), 'נרשם ' + Utilities.formatDate(when, CFG.TZ, 'dd.MM.yyyy')];
   if (lead.due) bio.push('מועד לידה: ' + (lead.due instanceof Date ? Utilities.formatDate(lead.due, CFG.TZ, 'dd.MM.yyyy') : lead.due));
   if (lead.city) bio.push('עיר: ' + lead.city);
-  var body = { names: [{ givenName: name + tag }], biographies: [{ value: bio.join(' · '), contentType: 'TEXT_PLAIN' }] };
+  var he = heName_(name);
+  if (he !== name) bio.push('שם בטופס: ' + name);
+  var body = { names: [{ givenName: he + tag }], biographies: [{ value: bio.join(' · '), contentType: 'TEXT_PLAIN' }] };
   if (d.length === 9) body.phoneNumbers = [{ value: phone, type: 'mobile' }];
   if (em) body.emailAddresses = [{ value: em }];
   People.People.createContact(body);
@@ -1906,16 +1944,20 @@ function ownerMail_(m) {
   }
 }
 
-function notifyOwner(row, dup) {
+function notifyOwner(row, dup, saved) {
   var name = row[C['שם']], phone = row[C['טלפון']], email = row[C['מייל']], due = row[C['מועד לידה']], city = row[C['עיר']], source = row[C['מקור']];
   var line = (/^מתנה:/.test(String(source)) ? '🎁 ליד ממתנה: ' : /^כלים: שיפור/.test(String(source)) ? '💡 הצעה לשיפור כלי: ' : /^כלים: משפחת הכלים/.test(String(source)) ? 'הצטרפות למשפחת הכלים: ' : dup ? 'ליד חוזר: ' : 'ליד חדש: ') + name + (city ? ' · ' + city : '') + (due ? ' · ' + dueLabel(due) : '');
+  var wa = phone ? waLink(phone, isGift_(source) ? waGiftReady_(name, giftSlug_(source)) : /^כלים:/.test(String(source)) ? 'שלום' + waFirst_(name) + 'כאן גילעד מהכלים של גילעד רחמים. תודה שכתבת לי! ' : waMessage('WA-1', row)) : '';
   var body = line + '\nטלפון: ' + phone + '\nמייל: ' + email + '\nמקור: ' + source +
-    (phone ? '\n\nווטסאפ – פנייה ראשונה שלך:\n' + waLink(phone, isGift_(source) ? waGiftFirst_(name, giftSlug_(source), email) : /^כלים:/.test(String(source)) ? 'שלום' + waFirst_(name) + 'כאן גילעד מהכלים של גילעד רחמים. תודה שכתבת לי! ' : waMessage('WA-1', row)) : '') +
-    (phone && isGift_(source) ? '\n\nאחרי שענו – להעתקה:\n' + waGiftNext_(giftSlug_(source)) : '') +
+    (saved === 'נשמר' ? '\nנשמר באנשי הקשר ✔' : saved === 'קיים' ? '\nכבר שמור באנשי הקשר' : '') +
+    (wa ? '\n\nווטסאפ – ההודעה מוכנה, רק ללחוץ ולשלוח:\n' + wa : '') +
     '\n\nהגיליון: ' + SpreadsheetApp.getActive().getUrl();
   // 29.11.2026: מייל מיידי גם על ליד ממתנה שהשאיר טלפון; כשל במייל לא מבטל את ה-push
   if (phone && !/^כלים:/.test(String(source))) {
-    try { ownerMail_({ subject: line, body: body }); }
+    var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px">' +
+      (wa ? '<p><a href="' + wa + '" style="display:inline-block;background:#1faa59;color:#fff;font-weight:bold;font-size:20px;text-decoration:none;padding:14px 24px;border-radius:10px">💬 לפתוח בווטסאפ – ההודעה מוכנה</a></p>' : '') +
+      '<div style="white-space:pre-wrap">' + esc(body).replace(/https:\/\/[^\s<]+/g, function (u) { return '<a href="' + u + '">' + (u.indexOf('https://wa.me/') === 0 ? 'קישור לווטסאפ' : u) + '</a>'; }) + '</div></div>';
+    try { ownerMail_({ subject: line, body: body, htmlBody: html }); }
     catch (eM) { log('מייל לגילעד על ליד נכשל: ' + eM); }
   }
   push(line, 'טלפון ' + phone + (email ? ' · ' + email : ''));
