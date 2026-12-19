@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_sudoku_yeladim_en",
+ "title": "Sudoku for Kids: Free 4×4 and 6×6 Puzzles with Pictures",
+ "description": "Sudoku for kids, free: 4×4 puzzles for little ones and 6×6 for older kids, with numbers or fruit pictures. Hints, printing, no ads, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What age can children start playing Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From about age 4–5 with a 4×4 puzzle and pictures, together with a parent. From age 6–7, most children solve on their own and move on to 6×6.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between 4×4 and 6×6?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A 4×4 puzzle has four symbols and 2×2 boxes. A 6×6 puzzle has six symbols and 2×3 boxes, and it is the step before regular Sudoku.\"}}, {\"@type\": \"Question\", \"name\": \"Can you play with pictures instead of numbers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The \\\"Pictures\\\" button swaps the numbers for fruit, so children who don't know digits can play too.\"}}, {\"@type\": \"Question\", \"name\": \"Can you print Sudoku for kids?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on the printable Sudoku page: choose 4×4 or 6×6, check the pictures box and print with answers.\"}}, {\"@type\": \"Question\", \"name\": \"What do you do when a child gets stuck?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The \\\"Hint\\\" button fills in one cell. It is better to first ask the child what is missing in the row or box.\"}}, {\"@type\": \"Question\", \"name\": \"Is Sudoku good for children?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sudoku trains concentration, logic and self-checking, with no arithmetic. It also suits children who find numbers hard.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-sudoku-kids-en.js\" defer></script>",
+ "og_title": "Sudoku for kids – 4×4 and 6×6 with pictures",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/en/"
+  ],
+  [
+   "For kids",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku for Kids</h1>
+  <p class="sub">Small puzzles, 4×4 or 6×6, with numbers or pictures. Every puzzle is new, and each one has exactly one solution.</p>
+</header>
+<div class="tool">
+  <div class="ch-chips" id="sk-size" role="group" aria-label="Puzzle size"><button type="button" data-n="4">4×4 for little ones</button><button type="button" data-n="6">6×6 for kids</button></div>
+  <div class="ch-chips" id="sk-lvl" role="group" aria-label="Level"><button type="button" data-l="kal">Easy</button><button type="button" data-l="kashe">Challenging</button></div>
+  <div class="sd-board" id="sk-board" dir="ltr" aria-label="Sudoku puzzle for kids"></div>
+  <div id="sk-pad" dir="ltr"></div>
+  <div class="ch-tools"><button type="button" id="sk-pics" aria-pressed="false">🍎 Pictures</button><button type="button" id="sk-hint">💡 Hint</button><button type="button" id="sk-new">🎲 New puzzle</button></div>
+  <p class="ch-msg" id="sk-msg" aria-live="polite"></p>
+  <div class="sk-win" id="sk-win" hidden><p id="sk-win-t" role="status"></p><button class="btn btn-gold" type="button" id="sk-again">🎲 Another puzzle</button></div>
+  <details class="ch-how"><summary>How do you play?</summary><ul>
+    <li>Each number (or picture) appears only once in every row, column and bold box.</li>
+    <li>Tap an empty cell and then a number below. A mistake turns red.</li>
+    <li>"Pictures" swaps the numbers for fruit, for children who don't know digits yet.</li>
+    <li>4×4 suits children from about age 4–5, and 6×6 from age 6–7. When it gets too easy, move on to regular <a href="/kelim/chashiva/sudoku/kal/en/">easy Sudoku</a> .</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="More kinds of Sudoku"><a href="/kelim/chashiva/sudoku/en/">🔢 Daily Sudoku</a><a href="/kelim/chashiva/sudoku/kal/en/">Easy</a><a href="/kelim/chashiva/sudoku/beinoni/en/">Medium</a><a href="/kelim/chashiva/sudoku/kashe/en/">Hard and Expert</a><a href="/kelim/chashiva/sudoku/lehadpasa/en/">🖨 Printable</a><a href="/kelim/chashiva/sudoku/yeladim/en/" aria-current="page">🧒 For kids</a><a href="/kelim/chashiva/sudoku/pitaron/en/">🧩 Sudoku solver</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku for kids: start small, with pictures</h2>
+  <p>A regular 9×9 Sudoku is too big for a five-year-old. That is why Sudoku for kids here starts with a 4×4 puzzle: four rows, four columns and four small 2×2 boxes. The rule is the same as in grown-up Sudoku, just smaller: in every row, every column and every box, each number appears once. A child who has solved a few of these moves on to 6×6, and from there to regular Sudoku.</p>
+  <h3>Pictures instead of numbers</h3>
+  <p>The "Pictures" button swaps 1, 2, 3 and 4 for an apple, a banana, grapes and a strawberry. That way even preschoolers who don't know digits yet can play. They learn to look for "what is missing in this row", which is exactly the kind of thinking Sudoku trains.</p>
+  <h3>What age is it for?</h3>
+  <p>From about age 4–5, a child can start with 4×4 and pictures, together with a parent. From age 6–7, most children solve 4×4 on their own and move on to 6×6. In grades 3–4 they can move on to <a href="/kelim/chashiva/sudoku/kal/en/">easy Sudoku</a>  on a 9×9 grid. Every child goes at their own pace, and there is no clock pushing them.</p>
+  <h3>What children learn from Sudoku</h3>
+  <p>Sudoku teaches children to look in several directions at once (row, column and box), to check their own work, and not to give up after a mistake. There is no arithmetic in it: the numbers are just symbols, so it also suits children who find math hard. When the puzzle is full and something is wrong, the game says so gently and marks the spot in red.</p>
+  <h3>Print for preschool or class</h3>
+  <p>On the <a href="/kelim/chashiva/sudoku/lehadpasa/en/">printable Sudoku</a>  page, choose 4×4 or 6×6, check "Pictures instead of numbers", and print 6 puzzles per page with an answer sheet. Preschool and elementary teachers print a page like this for the puzzle corner or for children who finish early.</p>
+  <h3>Tips for parents</h3>
+  <p>Sit together for the first puzzle and ask questions instead of giving answers: "Which fruit is missing in this row?" When your child is stuck, the "Hint" button fills in just one cell. After each puzzle, you can see how many have been solved so far, which encourages coming back tomorrow.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Easy or Challenging: what changes</h2>
+<p>Each size has two levels, and the only difference between the levels is how many cells are already filled in. On a 4×4 puzzle, Easy starts with 8 filled cells and Challenging with 6. On a 6×6 puzzle, Easy starts with 22 filled cells and Challenging with 16. A good way to begin is 4×4 on Easy, then Challenging, and only after that 6×6.</p>
+<h3>Fruit pictures on the bigger puzzle</h3>
+<p>With pictures turned on, the 6×6 puzzle uses six different fruits: apple, banana, grapes, strawberry, orange and watermelon. You can switch between numbers and pictures in the middle of a puzzle, and the board stays as it is.</p>
+<h3>How the Hint button helps</h3>
+<p>If your child has tapped a cell that is empty or wrong, the Hint button fills in that exact cell. Otherwise it picks one of the cells that still need filling in and marks it, so you can look at it together and ask why this picture or number belongs there.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What age can children start playing Sudoku?</summary><p>From about age 4–5 with a 4×4 puzzle and pictures, together with a parent. From age 6–7, most children solve on their own and move on to 6×6.</p></details>
+  <details><summary>What is the difference between 4×4 and 6×6?</summary><p>A 4×4 puzzle has four symbols and 2×2 boxes. A 6×6 puzzle has six symbols and 2×3 boxes, and it is the step before regular Sudoku.</p></details>
+  <details><summary>Can you play with pictures instead of numbers?</summary><p>Yes. The "Pictures" button swaps the numbers for fruit, so children who don't know digits can play too.</p></details>
+  <details><summary>Can you print Sudoku for kids?</summary><p>Yes, on the printable Sudoku page: choose 4×4 or 6×6, check the pictures box and print with answers.</p></details>
+  <details><summary>What do you do when a child gets stuck?</summary><p>The "Hint" button fills in one cell. It is better to first ask the child what is missing in the row or box.</p></details>
+  <details><summary>Is Sudoku good for children?</summary><p>Sudoku trains concentration, logic and self-checking, with no arithmetic. It also suits children who find numbers hard.</p></details>
+</section>
+<!--/seo-txt-->

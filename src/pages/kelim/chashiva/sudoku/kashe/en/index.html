@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_sudoku_en",
+ "title": "Hard Sudoku Online: Free Hard and Very Hard Puzzles",
+ "description": "Hard sudoku online, free: about 27 or 22 given numbers, one solution per puzzle. Pencil notes, undo, hints and advanced techniques explained. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the difference between hard and very hard Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hard has about 27 given numbers, and Very Hard (Expert) about 22. Both kinds call for advanced techniques, and Very Hard sometimes calls for chains.\"}}, {\"@type\": \"Question\", \"name\": \"Do you need to guess in hard Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Every puzzle has one solution, and you can always reach it by logic, even if that means checking two cases.\"}}, {\"@type\": \"Question\", \"name\": \"How do you solve a hard Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write pencil notes in all the cells, and look for naked pairs, pointing pairs and X-Wing. The full explanation is on this page.\"}}, {\"@type\": \"Question\", \"name\": \"What is X-Wing in Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is a pattern where a number can only go in the same two columns in two different rows. So it must take two diagonally opposite corners, and you can remove it from the rest of those columns.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print hard Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on the printable Sudoku page: choose \\\"Hard\\\" or \\\"Very Hard\\\", with an answer page.\"}}, {\"@type\": \"Question\", \"name\": \"How long does a very hard puzzle take?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"20–45 minutes for experienced players, and sometimes longer. The clock stops when you close the page, and the puzzle is saved.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-sudoku-en.js\" defer></script>",
+ "og_title": "Hard and Very Hard Sudoku – for experts",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/en/"
+  ],
+  [
+   "Hard",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Hard Sudoku Online</h1>
+  <p class="sub">A hard puzzle with about 27 given numbers, and a "Very Hard" one with about 22. You need the pencil and you need to think a few steps ahead.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Daily challenge</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Four levels</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" data-level="kashe" dir="ltr" aria-label="Sudoku board"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Pencil</button><button type="button" id="sd-erase">⌫ Erase</button><button type="button" id="sd-undo">↶ Undo</button><button type="button" id="sd-hint">💡 Hint</button><button type="button" id="sd-check">✓ Check</button><button type="button" id="sd-new" hidden>🎲 New puzzle</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>How do you play?</summary><ul>
+    <li>Tap an empty cell, then tap a digit below. The small number under each digit shows how many of it are still missing.</li>
+    <li>"Pencil": jot down several possible digits in a cell as small notes. When you fill in a digit, it is automatically removed from the notes of the related cells.</li>
+    <li>A digit that appears twice in the same row, column or box turns red.</li>
+    <li>Easy and Medium can be solved without guessing. Hard and Expert have fewer digits, and you need to think a few steps ahead.</li>
+    <li>The puzzle is saved on your phone. You can close it and come back whenever you like.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="More kinds of Sudoku"><a href="/kelim/chashiva/sudoku/en/">🔢 Daily Sudoku</a><a href="/kelim/chashiva/sudoku/kal/en/">Easy</a><a href="/kelim/chashiva/sudoku/beinoni/en/">Medium</a><a href="/kelim/chashiva/sudoku/kashe/en/" aria-current="page">Hard and Very Hard</a><a href="/kelim/chashiva/sudoku/lehadpasa/en/">🖨 Printable</a><a href="/kelim/chashiva/sudoku/yeladim/en/">🧒 For kids</a><a href="/kelim/chashiva/sudoku/pitaron/en/">🧩 Sudoku solver</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Hard and very hard Sudoku: puzzles that simple steps cannot solve</h2>
+  <p>A hard puzzle here is not just a puzzle with fewer numbers. The computer checks every hard puzzle: if it can be solved using only "one number fits the cell" and "one cell fits the number", it is thrown out and another puzzle is created. That way you get a puzzle that really calls for advanced techniques, and still has only one solution that can be reached without guessing. The <b>Hard</b> level has about 27 numbers, and the <b>Very Hard</b> (Expert) level about 22. Choose "Expert" in the level row at the top.</p>
+  <h3>The most important tool: the pencil</h3>
+  <p>In a hard puzzle it is almost impossible to keep everything in your head. Turn on "Pencil" and write in each empty cell all the numbers that are possible there. When you fill in a digit, it is automatically removed from the notes of all the related cells, so there is very little manual work.</p>
+  <h3>Techniques for the Hard level</h3>
+  <p><b>Naked pair and naked triple:</b> if only 4 and 7 are possible in two cells of the same row, then 4 and 7 cannot be in any other cell of that row. The same goes for three cells and three numbers. <b>Pointing pair:</b> if inside a certain box the number 3 can only be in one row, you can remove 3 from the rest of that row outside the box. <b>X-Wing:</b> when a number can only go in the same two columns in two rows, you can remove it from the rest of those two columns.</p>
+  <h3>And for Very Hard</h3>
+  <p>At the Expert level there are moments when no simple technique works. This is where <b>chains</b>help: take a cell with only two options, and follow where each one leads. If both paths reach the same conclusion in another cell, the conclusion is correct. This is not guessing; it is a proof by two cases.</p>
+  <h3>Challenge friends and print</h3>
+  <p>When you finish, you can send the exact same puzzle to a friend and see who solves it faster. If you like solving on paper, there is also <a href="/kelim/chashiva/sudoku/lehadpasa/en/">hard printable Sudoku</a>. And if the puzzle is too hard for now, <a href="/kelim/chashiva/sudoku/beinoni/en/">medium Sudoku</a> is the step before it.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>How to work through a hard Sudoku online</h2>
+<p>Start with the easy openings: cells where only one number fits, and boxes where a number has only one place. Once those run out, fill in pencil notes and scan the board for pairs, triples and pointing pairs. Every time you place a digit, look again at its row, column and box, because new openings often appear there.</p>
+<h3>Undo, hint and check</h3>
+<p>"Undo" takes back a move, which is useful when you follow a chain and want to return. "Check" tells you whether any digit is in the wrong place, and "Hint" fills in one cell. The result shows how many hints you used, and your best time at each level is saved on your phone.</p>
+<h3>No ads and no account</h3>
+<p>Hard and Very Hard puzzles are open from the start. You do not need to solve easier levels first, and there is no sign-up or subscription.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the difference between hard and very hard Sudoku?</summary><p>Hard has about 27 given numbers, and Very Hard (Expert) about 22. Both kinds call for advanced techniques, and Very Hard sometimes calls for chains.</p></details>
+  <details><summary>Do you need to guess in hard Sudoku?</summary><p>No. Every puzzle has one solution, and you can always reach it by logic, even if that means checking two cases.</p></details>
+  <details><summary>How do you solve a hard Sudoku?</summary><p>Write pencil notes in all the cells, and look for naked pairs, pointing pairs and X-Wing. The full explanation is on this page.</p></details>
+  <details><summary>What is X-Wing in Sudoku?</summary><p>It is a pattern where a number can only go in the same two columns in two different rows. So it must take two diagonally opposite corners, and you can remove it from the rest of those columns.</p></details>
+  <details><summary>Can I print hard Sudoku?</summary><p>Yes, on the printable Sudoku page: choose "Hard" or "Very Hard", with an answer page.</p></details>
+  <details><summary>How long does a very hard puzzle take?</summary><p>20–45 minutes for experienced players, and sometimes longer. The clock stops when you close the page, and the puzzle is saved.</p></details>
+</section>
+<!--/seo-txt-->

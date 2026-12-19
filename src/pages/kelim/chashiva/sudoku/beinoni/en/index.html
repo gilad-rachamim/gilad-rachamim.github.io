@@ -1,0 +1,87 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_sudoku_en",
+ "title": "Medium Sudoku Online: Free New Puzzle Every Time, No Sign-up",
+ "description": "Medium sudoku online, free: about 32 given numbers, solved by logic without guessing. New puzzles, pencil notes, hints, undo and check. No ads or sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How many numbers are in a medium Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"About 32 out of 81. An easy puzzle has about 40, and a hard one about 27.\"}}, {\"@type\": \"Question\", \"name\": \"Do you need to guess in medium Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Every medium puzzle here is checked and can be solved to the end with logical steps only.\"}}, {\"@type\": \"Question\", \"name\": \"How long does it take to solve a medium Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"10–25 minutes for most players. Your best time is saved on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print medium Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on the printable Sudoku page: choose \\\"Medium\\\" and up to 6 puzzles per page, with an answer page.\"}}, {\"@type\": \"Question\", \"name\": \"Is the puzzle saved if I leave the page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The puzzle is saved on your phone, and when you return, it is waiting exactly where you left off.\"}},{\"@type\": \"Question\", \"name\": \"Is there a daily medium Sudoku challenge?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The daily challenge on the main Sudoku page is at the Medium level and is the same for everyone who plays, so you can compare times with friends.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-sudoku-en.js\" defer></script>",
+ "og_title": "Medium Sudoku – a new puzzle every time",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/en/"
+  ],
+  [
+   "Medium",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Medium Sudoku Online</h1>
+  <p class="sub">A medium puzzle with about 32 given numbers. Still no guessing, but you do have to think. A new puzzle with every click.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Daily challenge</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Four levels</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" data-level="beinoni" dir="ltr" aria-label="Sudoku board"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Pencil</button><button type="button" id="sd-erase">⌫ Erase</button><button type="button" id="sd-undo">↶ Undo</button><button type="button" id="sd-hint">💡 Hint</button><button type="button" id="sd-check">✓ Check</button><button type="button" id="sd-new" hidden>🎲 New puzzle</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>How do you play?</summary><ul>
+    <li>Tap an empty cell, then tap a digit below. The small number under each digit shows how many of it are still missing.</li>
+    <li>"Pencil": jot down several possible digits in a cell as small notes. When you fill in a digit, it is automatically removed from the notes of the related cells.</li>
+    <li>A digit that appears twice in the same row, column or box turns red.</li>
+    <li>Easy and Medium can be solved without guessing. Hard and Expert have fewer digits, and you need to think a few steps ahead.</li>
+    <li>The puzzle is saved on your phone. You can close it and come back whenever you like.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="More kinds of Sudoku"><a href="/kelim/chashiva/sudoku/en/">🔢 Daily Sudoku</a><a href="/kelim/chashiva/sudoku/kal/en/">Easy</a><a href="/kelim/chashiva/sudoku/beinoni/en/" aria-current="page">Medium</a><a href="/kelim/chashiva/sudoku/kashe/en/">Hard and Very Hard</a><a href="/kelim/chashiva/sudoku/lehadpasa/en/">🖨 Printable</a><a href="/kelim/chashiva/sudoku/yeladim/en/">🧒 For kids</a><a href="/kelim/chashiva/sudoku/pitaron/en/">🧩 Sudoku solver</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Medium Sudoku: the most popular level</h2>
+  <p>Medium Sudoku is the level most people look for: challenging enough to be interesting, and still solvable without guessing. A medium puzzle here has about 32 given numbers. Every puzzle is checked before it is shown: it has only one solution, and it can be solved to the end with logical steps, with no trial and error.</p>
+  <h3>How it differs from easy Sudoku</h3>
+  <p>In an easy puzzle there is almost always a cell you can fill right away. In a medium one there are moments when you have to search harder: pick a number, go through it box by box, and ask "where else can it be?". This technique, "only one cell fits the number", is the key to the Medium level.</p>
+  <h3>When to use the pencil</h3>
+  <p>When you get stuck, turn on "Pencil" and pencil in the possibilities in several cells of the same row or box. Sometimes you will discover a <b>naked pair</b>: two cells in which only the same two numbers are possible, and then you can remove those two numbers from the other cells in the row. When you fill in a digit, it is automatically removed from the notes of the related cells.</p>
+  <h3>How long it takes</h3>
+  <p>A medium puzzle takes most players 10–25 minutes. The clock at the top keeps time, and your best time at each level is saved on your phone. The daily challenge on the main <a href="/kelim/chashiva/sudoku/en/">Sudoku</a> page is at the Medium level, the same for everyone who plays, so you can compare times with friends.</p>
+  <h3>Print it or move up a level</h3>
+  <p>There is also <a href="/kelim/chashiva/sudoku/lehadpasa/en/">printable medium Sudoku</a>, up to 6 puzzles per page with solutions. When you solve Medium in under 10 minutes, try <a href="/kelim/chashiva/sudoku/kashe/en/">hard Sudoku</a>.</p>
+  <h3>A common mistake at the Medium level</h3>
+  <p>The most common mistake is filling in an "almost certain" digit. At Medium you never need to guess, so if you are torn between two options, there is probably another cell you can already solve. Move to a different row or box, and come back to this cell later. A wrong digit placed early spoils the whole board, and fixing it takes longer than searching.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Playing medium Sudoku online on this page</h2>
+<p>Tap an empty cell and then a digit below the board. The small number under each digit shows how many of that digit are still missing, which is a quick way to decide what to look for next. A digit that appears twice in the same row, column or box turns red, so a clash is visible right away.</p>
+<h3>Undo, hint and check</h3>
+<p>"Undo" takes back a move, "Erase" clears a cell you filled in, and "Check" tells you whether any digit is in the wrong place. If you are completely stuck, "Hint" fills in one cell, and the result shows how many hints you used.</p>
+<h3>Daily challenge or a new puzzle</h3>
+<p>The "Daily challenge" tab gives you one puzzle a day. The "Four levels" tab lets you create a new puzzle whenever you want and switch between Easy, Medium, Hard and Expert. Everything is free, with no ads and no sign-up.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How many numbers are in a medium Sudoku?</summary><p>About 32 out of 81. An easy puzzle has about 40, and a hard one about 27.</p></details>
+  <details><summary>Do you need to guess in medium Sudoku?</summary><p>No. Every medium puzzle here is checked and can be solved to the end with logical steps only.</p></details>
+  <details><summary>How long does it take to solve a medium Sudoku?</summary><p>10–25 minutes for most players. Your best time is saved on your phone.</p></details>
+  <details><summary>Can I print medium Sudoku?</summary><p>Yes, on the printable Sudoku page: choose "Medium" and up to 6 puzzles per page, with an answer page.</p></details>
+  <details><summary>Is the puzzle saved if I leave the page?</summary><p>Yes. The puzzle is saved on your phone, and when you return, it is waiting exactly where you left off.</p></details>
+  <details><summary>Is there a daily medium Sudoku challenge?</summary><p>Yes. The daily challenge on the main Sudoku page is at the Medium level and is the same for everyone who plays, so you can compare times with friends.</p></details>
+</section>
+<!--/seo-txt-->

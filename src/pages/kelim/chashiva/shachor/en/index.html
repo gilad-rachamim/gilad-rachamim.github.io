@@ -1,0 +1,87 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_nono_en",
+ "title": "Nonogram Online Free: Daily Puzzle and Levels | Gilad's Tools",
+ "description": "Nonogram online, free: color squares by the numbers to reveal a picture. Daily puzzle, levels from 5×5 to 15×15, hints and undo. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is a nonogram?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is a puzzle in which you color squares according to numbers beside the board, and at the end a picture appears. In Hebrew it is called shachor u'ftor.\"}}, {\"@type\": \"Question\", \"name\": \"What do the numbers next to a row mean?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"They show how many consecutive colored squares are in each run, and in what order. Between one run and the next there is at least one empty square.\"}}, {\"@type\": \"Question\", \"name\": \"What size do you start with?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The levels start on a 5×5 board and continue to 8×8, 10×10 and up to 15×15. Each level you solve unlocks the next one.\"}}, {\"@type\": \"Question\", \"name\": \"Do you need to guess to solve it?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Every board here has a single solution that you reach by logic alone, step by step.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between the daily puzzle and the levels?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The daily puzzle is one board that is the same for everyone and changes every day. In the levels you advance gradually, from 5×5 boards up to 15×15, and on the free board you choose a size and play as much as you like.\"}}, {\"@type\": \"Question\", \"name\": \"Can I close the page in the middle and come back later?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The board is saved on your phone, so you can close the page and come back to continue from the same spot.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-nono-en.js\" defer></script>",
+ "og_title": "Nonogram – a free daily puzzle",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Nonogram",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Nonogram Online</h1>
+  <p class="sub">The numbers on the side tell you how many consecutive squares to color in each row and column. Color, mark ✕ where a square is surely empty, and the picture slowly appears.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="nn-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Daily puzzle</button><button type="button" role="tab" data-m="level" aria-selected="false">🪜 Levels</button><button type="button" role="tab" data-m="free" aria-selected="false">🎲 Free board</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="nn-lvlbox" hidden><div class="ch-chips" id="nn-levels"></div><p class="ch-hint">Levels 1–5: 5×5 boards. Then 8×8, 10×10, and from level 31: 15×15. Each level you solve unlocks the next one.</p></div>
+  <div id="nn-freebox" hidden><div class="ch-chips" id="nn-sizes"><button type="button" data-n="5">5×5</button><button type="button" data-n="8" class="on">8×8</button><button type="button" data-n="10">10×10</button><button type="button" data-n="15">15×15</button></div></div>
+  <div class="ch-done-today" id="nn-today" hidden></div>
+  <div class="ch-bar"><span id="nn-label"></span><span>⏱ <b id="nn-time">0:00</b></span></div>
+  <div class="nn-wrap"><div class="nn-board" id="nn-board" aria-label="Nonogram board"></div></div>
+  <div class="ch-tools" id="nn-tool"><button type="button" data-t="f" class="on">■ Color</button><button type="button" data-t="x">✕ Mark empty</button></div>
+  <div class="ch-tools"><button type="button" id="nn-undo">↶ Undo</button><button type="button" id="nn-hint">💡 Hint</button><button type="button" id="nn-check">✓ Check</button><button type="button" id="nn-clear">🧹 Clear</button></div>
+  <p class="ch-msg" id="nn-msg" aria-live="polite"></p>
+  <div id="nn-win"></div>
+  <details class="ch-how"><summary>How do you play?</summary><ul>
+    <li>"3 1" next to a row = three consecutive colored squares, then at least one empty square, and then one more colored square. In that order, from left to right.</li>
+    <li>A big number is a good place to start: in a row of 10 with "8", the six middle squares are surely colored.</li>
+    <li>You can drag your finger across several squares in a row. A second tap on the same square erases it.</li>
+    <li>When a number is complete, it gets crossed out. The board is saved on your phone, so you can close and come back.</li>
+    <li>Every board here has a single solution, and you reach it by logic, without guessing.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Nonogram: the rules and some tips</h2>
+  <p>A nonogram (also called Picross or Griddlers, and in Hebrew shachor u'ftor) is a logic puzzle that reveals a picture at the end. It suits children who love coloring and discovering, and adults who like Sudoku and want something different. There is no need to guess: every board here has a single solution, and you reach it by logic.</p>
+  <h3>Rules of the game</h3>
+  <p>Next to every row and above every column there are numbers. They tell you how many consecutive squares to color. For example, "3 1" next to a row means: three consecutive colored squares, then at least one empty square, and then one more colored square, in that order. Color the squares that must be colored, and mark ✕ on the squares that are surely empty. Little by little all the rows and columns fall into place, and the picture appears.</p>
+  <h3>How to play here, plus a few tips</h3>
+  <p>There is a daily puzzle that is the same for everyone; levels that unlock one after another, from 5×5 for beginners up to 15×15; and a free board in the size you choose. You can drag your finger across several squares in a row, and a completed number gets crossed out. Tip: start with the big numbers. In a row of 10 with "8", the six middle squares are surely colored. There are also hint, check and undo buttons, and the board is saved on your phone.</p>
+  <h3>Who is it for?</h3>
+  <p>Nonograms suit anyone who likes quiet logic puzzles. Children can start with 5×5 boards, which take a few minutes to solve, and adults can move up to 15×15 boards that take longer. You need no prior knowledge or math, just methodical thinking and a little patience and focus. Everything is free, with no ads and no sign-up.</p>
+  <h3>How to solve a nonogram</h3>
+  <p>The numbers beside each row and above each column tell you how many consecutive colored squares it has, and in what order. "3 1" means: three consecutive colored squares, at least one empty square, and then one more square. You solve by logic, without guessing: start with rows that have a big number. In a row of 10 squares with the number 8, for example, the six middle squares are surely colored, because wherever the run of eight is placed, it covers them.</p>
+  <h3>Where to go next</h3>
+  <p>After a few small boards, move on to 10×10 and 15×15. If you like this kind of thinking, you will also enjoy <a class="gold" href="/kelim/chashiva/sudoku/en/">Sudoku</a>  and <a class="gold" href="/kelim/chashiva/mila/en/">Hebrew Wordle</a>.</p>
+  <h3>Common mistakes and how to avoid them</h3>
+  <p>The most common mistake is coloring a square on a hunch instead of by logic, and then the whole board goes wrong. When you are not sure, mark as empty only the squares that are surely empty, and leave the rest. A second mistake is forgetting that there must be at least one empty square between two groups in the same row. And if you did make a mistake, there is an undo button that takes you one step back, and a check button that shows whether there is an error.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="nn-en-more">
+<h2 id="nn-en-more">What you get on this nonogram page</h2>
+<p>There are three ways to play, and you switch between them with the tabs above the board. The daily puzzle is a 10×10 board that is the same for everyone, so you can compare times with a friend. The levels start small and grow: levels 1 to 5 are 5×5, then come 8×8 and 10×10, and from level 31 the boards are 15×15. The free board lets you pick 5×5, 8×8, 10×10 or 15×15 whenever you want one more round.</p>
+<h3>The buttons under the board</h3>
+<p>Choose "Color" to fill squares or "Mark empty" to put an ✕ where a square should stay empty. "Undo" takes you one step back. "Hint" fixes a square you colored by mistake or colors one correct square for you. "Check" shows wrongly colored squares in red, and "Clear" empties the board, which you can still undo. A timer runs while you play, and your result shows how many hints you used.</p>
+<h3>Challenge a friend and keep a streak</h3>
+<p>After you solve a board you can send it to a friend on WhatsApp. Your friend gets exactly the same board along with your time, and at the end sees who was faster. Solving the daily puzzle day after day builds a streak, and there is a weekly challenge with a badge. Progress is saved on your phone only, with no account.</p>
+<h3>More free brain games</h3>
+<p>Looking for another kind of puzzle or a game for two? Try <a class="gold" href="/kelim/chashiva/sudoku/en/">Sudoku (Hebrew)</a>, <a class="gold" href="/kelim/chashiva/mila/en/">Hebrew Wordle (Hebrew)</a>, <a class="gold" href="/kelim/chashiva/shachmat/en/">chess (Hebrew)</a>, <a class="gold" href="/kelim/chashiva/damka/en/">checkers (Hebrew)</a> or <a class="gold" href="/kelim/chashiva/shesh-besh/en/">backgammon (Hebrew)</a>. All of them run in the browser, on a phone or a computer. If there is a game you would like to see here, you can <a class="gold" href="/kelim/bakasha/en/">suggest it (Hebrew)</a>.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is a nonogram?</summary><p>It is a puzzle in which you color squares according to numbers beside the board, and at the end a picture appears. In Hebrew it is called shachor u'ftor.</p></details>
+  <details><summary>What do the numbers next to a row mean?</summary><p>They show how many consecutive colored squares are in each run, and in what order. Between one run and the next there is at least one empty square.</p></details>
+  <details><summary>What size do you start with?</summary><p>The levels start on a 5×5 board and continue to 8×8, 10×10 and up to 15×15. Each level you solve unlocks the next one.</p></details>
+  <details><summary>Do you need to guess to solve it?</summary><p>No. Every board here has a single solution that you reach by logic alone, step by step.</p></details>
+  <details><summary>What is the difference between the daily puzzle and the levels?</summary><p>The daily puzzle is one board that is the same for everyone and changes every day. In the levels you advance gradually, from 5×5 boards up to 15×15, and on the free board you choose a size and play as much as you like.</p></details>
+  <details><summary>Can I close the page in the middle and come back later?</summary><p>Yes. The board is saved on your phone, so you can close the page and come back to continue from the same spot.</p></details>
+</section>
+<!--/seo-txt-->
