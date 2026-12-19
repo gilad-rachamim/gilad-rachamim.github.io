@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "matematika",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "luach_hakefel_en",
+ "title": "Multiplication table to 12: free chart and practice | Study Tools",
+ "description": "Multiplication table up to 10 or 12: touch a square to see where the answer comes from, practice 10 questions with a score, and print it. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-kefel.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I learn the multiplication table fast?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One row at a time, from easy to hard: first 1, 2, 5 and 10, then 3, 4 and 9, and last 6, 7 and 8. A few minutes of short practice every day is better than one hour a week. In the practice here, the exercises you got wrong come back more often, until they stick.\"}}, {\"@type\": \"Question\", \"name\": \"What is the trick for the 9 row?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For 9 times any number up to 10, the digits of the result add up to 9, and the first digit is one less than the number you multiplied by. For example 9 × 7: the first digit is 6 and the second is 3 (because 6 + 3 = 9), which gives 63.\"}}, {\"@type\": \"Question\", \"name\": \"Why is 7 × 8 the same as 8 × 7?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because in multiplication the order does not matter (the commutative property). So it is enough to remember half of the chart: anyone who knows 3 × 8 also knows 8 × 3. On the chart you can see it by touching the two squares.\"}}, {\"@type\": \"Question\", \"name\": \"Up to which number do I need to know the multiplication table?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In elementary school the multiplication table is taught up to 10, usually in second and third grade. Some add 11 and 12. On this page you can choose a chart up to 10 or up to 12.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print the multiplication table?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The print button prints only the chart, clean and in black and white, to hang by the study desk or on the fridge.\"}}, {\"@type\": \"Question\", \"name\": \"Is the multiplication table practice free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It is free, with no sign-up and no ads. There is nothing to install.\"}},{\"@type\": \"Question\", \"name\": \"Does the multiplication table tool work in English?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The chart, the practice questions and the buttons all work in English, and the numbers are the same everywhere. You can choose a chart up to 10 or up to 12.\"}},{\"@type\": \"Question\", \"name\": \"Where are my score and my mistakes saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only in your own browser on the device you are using. The tool saves your chart size, your best score and the exercises you missed. Nothing is sent to a server, and clearing your browser data removes them.\"}},{\"@type\": \"Question\", \"name\": \"How many questions are in one round?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ten. You choose which rows to practice, and the exercises you got wrong come back more often in later rounds. At the end you see your score, how long it took and what to review.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-kefel-en.js\" defer></script>",
+ "og_title": "Multiplication table – chart, practice and printing",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Multiplication table",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Multiplication table</h1>
+  <p class="sub">The full multiplication chart up to 10 or 12. Touch a square to see where the number comes from, then practice with a score.</p>
+</header>
+
+<div class="tool" id="kefel">
+  <div class="kf-seg" id="kf-size" role="group" aria-label="Table size">
+    <button type="button" data-n="10" aria-pressed="true">Up to 10</button>
+    <button type="button" data-n="12" aria-pressed="false">Up to 12</button>
+    <button type="button" id="kf-print">🖨️ Print</button>
+  </div>
+  <div id="kf-print-area">
+    <div class="kf-wrap"><table id="kf-tbl" aria-label="Multiplication table"></table></div>
+  </div>
+  <p class="kf-say" id="kf-say" aria-live="polite"></p>
+</div>
+
+<div class="tool">
+  <h2>Multiplication table practice</h2>
+  <p>Choose which rows to practice and answer 10 questions. Anything you got wrong comes back in the next rounds, until it sticks.</p>
+  <div class="kf-rows" id="kf-rows" role="group" aria-label="Which rows to practice"></div>
+  <button type="button" class="btn btn-gold" id="kf-start">Start practicing</button>
+  <div id="kf-quiz" hidden>
+    <p class="kf-prog" id="kf-prog"></p>
+    <p class="kf-q" id="kf-q" aria-live="polite"></p>
+    <form id="kf-form" autocomplete="off">
+      <label for="kf-a" class="vh">Answer</label>
+      <input id="kf-a" class="num-in" type="text" inputmode="numeric" pattern="[0-9]*">
+      <button type="submit" class="btn btn-gold">Check</button>
+    </form>
+    <p class="kf-fb" id="kf-fb" aria-live="polite"></p>
+  </div>
+  <div id="kf-end" hidden><p id="kf-sum" aria-live="polite"></p></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Multiplication table to 10: chart, explanation and practice</h2>
+  <p>The multiplication table is a chart of all the products of the numbers 1 to 10: the first number runs along a row, the second number runs down a column, and the square where they meet shows the result. Children usually learn it in second and third grade, and it is the foundation for division, fractions and all the arithmetic that follows. Here the chart is shown large, and when you touch a square its row and column light up, so you can see where the result comes from instead of only memorizing it. The tool works in English, and the chart can go up to 10 or up to 12.</p>
+  <h3>How to learn the multiplication table easily</h3>
+  <p>You do not need to memorize all one hundred squares. Rows 1 and 10 are easy, row 2 is just doubling, and row 5 always ends in 0 or 5. In multiplication the order does not matter, so anyone who knows 3 × 8 already knows 8 × 3, which saves half of the chart. Row 9 has a trick: the digits of every result add up to 9. The really hard ones are mostly 6, 7 and 8, and that is where practice helps more than anything else.</p>
+  <h3>Practice with a score, no pressure</h3>
+  <p>In the practice you choose which rows to work on and answer ten questions. Every correct answer gets a cheer, and every mistake shows the right answer right away. The exercises you got wrong are saved on your device and come back more often in later rounds, and your best score is saved too, so there is something to beat tomorrow. Five minutes a day does the job.</p>
+  <h3>Printable multiplication table</h3>
+  <p>The "Print" button prints only the chart, clean and in black and white, at a size that is easy to hang by the study desk. Want more practice on paper? The <a class="gold" href="/limudim/dapim/">printable math worksheets (Hebrew)</a>  include multiplication sheets by grade, with an answer sheet. And for practice on your phone by topic, see  <a class="gold" href="/limudim/matematika/">math exercises (Hebrew)</a>. And when you want to turn it into a game, try  <a class="gold" href="/kelim/chashiva/bingo/">printable multiplication bingo (Hebrew)</a>.</p>
+  <h3>Tricks for the easy rows</h3>
+  <p>It helps to start with the rows that hardly need remembering. Multiplying by 1 leaves the number as it is. Multiplying by 2 means adding the number to itself. Multiplying by 10 adds a zero at the end. Multiplying by 5 always ends in 0 or 5, and it is half of multiplying by 10. And multiplying by 4 is multiplying by 2 twice. After these rows, far fewer facts are left to learn by heart than it looks at first.</p>
+  <h3>How long to practice each day</h3>
+  <p>Five minutes every day is better than an hour once a week. Short, daily practice sticks in memory much better than long, occasional sessions. Stop while the child is still enjoying it, so they want to come back tomorrow, and praise the progress, not only the result. When one fact just won't stick, say it out loud a few times and come back to it the next day.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Using the multiplication table chart: what to know</h2>
+<p>This is a free multiplication table with a chart, a practice mode and a print button. Everything runs in your browser, with no server and no account. It is a general school tool, so it works the same for any child or adult who wants to learn or refresh the times tables, wherever you live.</p>
+<h3>How the chart works</h3>
+<p>Pick a size, up to 10 or up to 12. The chart appears as a grid. When you touch a square, the row and the column of that square are highlighted and a line below the chart says the full fact, for example 6 times 7 equals 42. That makes it easy to see that the same number appears twice, once as 6 × 7 and once as 7 × 6.</p>
+<h3>How the practice rounds work</h3>
+<p>A round of practice has ten questions. You choose which rows to include, so a child who already knows the easy rows can spend the time on 6, 7 and 8 only. After you answer, the page tells you right away whether you were right, and when you were wrong it shows the correct answer. At the end of the round you see your score, the time it took and a list of the facts to review. A perfect round gets a star.</p>
+<h3>What stays on your device</h3>
+<p>The tool saves three things in your browser: the chart size you chose, your best score and the exercises you missed, so that they come up more often next time. Nothing is sent anywhere. If you clear your browser data, these are cleared too, and the next round simply starts fresh.</p>
+<h3>Tips for parents and teachers</h3>
+<p>Start with one row at a time and move on only when the answers come quickly. Let the child touch squares on the chart before practicing, because seeing the pattern makes the facts easier to remember. Keep rounds short and finish on a success. A printed chart on the wall works well alongside the on-screen practice.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I learn the multiplication table fast?</summary><p>One row at a time, from easy to hard: first 1, 2, 5 and 10, then 3, 4 and 9, and last 6, 7 and 8. A few minutes of short practice every day is better than one hour a week. In the practice here, the exercises you got wrong come back more often, until they stick.</p></details>
+  <details><summary>What is the trick for the 9 row?</summary><p>For 9 times any number up to 10, the digits of the result add up to 9, and the first digit is one less than the number you multiplied by. For example 9 × 7: the first digit is 6 and the second is 3 (because 6 + 3 = 9), which gives 63.</p></details>
+  <details><summary>Why is 7 × 8 the same as 8 × 7?</summary><p>Because in multiplication the order does not matter (the commutative property). So it is enough to remember half of the chart: anyone who knows 3 × 8 also knows 8 × 3. On the chart you can see it by touching the two squares.</p></details>
+  <details><summary>Up to which number do I need to know the multiplication table?</summary><p>In elementary school the multiplication table is taught up to 10, usually in second and third grade. Some add 11 and 12. On this page you can choose a chart up to 10 or up to 12.</p></details>
+  <details><summary>Can I print the multiplication table?</summary><p>Yes. The print button prints only the chart, clean and in black and white, to hang by the study desk or on the fridge.</p></details>
+  <details><summary>Is the multiplication table practice free?</summary><p>Yes. It is free, with no sign-up and no ads. There is nothing to install.</p></details>
+  <details><summary>Does the multiplication table tool work in English?</summary><p>Yes. The chart, the practice questions and the buttons all work in English, and the numbers are the same everywhere. You can choose a chart up to 10 or up to 12.</p></details>
+  <details><summary>Where are my score and my mistakes saved?</summary><p>Only in your own browser on the device you are using. The tool saves your chart size, your best score and the exercises you missed. Nothing is sent to a server, and clearing your browser data removes them.</p></details>
+  <details><summary>How many questions are in one round?</summary><p>Ten. You choose which rows to practice, and the exercises you got wrong come back more often in later rounds. At the end you see your score, how long it took and what to review.</p></details>
+</section>
+<!--/seo-txt-->
