@@ -5,7 +5,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var ask = function (m) { return chrome.runtime.sendMessage(m); };
-  var WHY = { cancel: 'בוטל', timeout: 'הטלפון לא ענה', hash: 'הקובץ הגיע פגום ונמחק', size: 'גדול מדי (עד 100MB)', idle: 'החיבור נקטע באמצע – לא נשאר קובץ חלקי', nophone: 'הטלפון לא מחובר – פתחו את נעילת הטלפון ונסו שוב', unpaired: 'אין טלפון מחובר', space: 'אין מקום בטלפון', order: 'שגיאת סדר', err: 'שגיאה' };
+  var WHY = { cancel: 'בוטל', timeout: 'הטלפון לא ענה', hash: 'הקובץ הגיע פגום ונמחק', size: 'גדול מדי (עד 500MB לטלפון)', bignet: 'מעל 100MB עובר רק כשהטלפון והמחשב באותה רשת', idle: 'החיבור נקטע באמצע – לא נשאר קובץ חלקי', nophone: 'הטלפון לא מחובר – פתחו את נעילת הטלפון ונסו שוב', unpaired: 'אין טלפון מחובר', space: 'אין מקום בטלפון', order: 'שגיאת סדר', err: 'שגיאה' };
   var live = {};   // fid -> {pct} להעברות שיוצאות מהדף הזה (מהיר יותר מהרשימה)
 
   function size(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB'; }
@@ -14,7 +14,7 @@
   function msg(t) { $('file-msg').textContent = t || ''; }
 
   function sendFile(f) {
-    if (f.size > 100 * 1024 * 1024) { msg('"' + f.name + '" גדול מדי (עד 100MB)'); return Promise.resolve(); }
+    if (f.size > 500 * 1024 * 1024) { msg('"' + f.name + '" גדול מדי (עד 500MB)'); return Promise.resolve(); }
     return f.arrayBuffer().then(function (ab) {
       return crypto.subtle.digest('SHA-256', ab).then(function (d) {
         return ask({ t: 'gesher-file-start', name: f.name, mime: f.type || 'application/octet-stream', size: f.size, sha: hex(d), room: $('file-to').value || undefined });

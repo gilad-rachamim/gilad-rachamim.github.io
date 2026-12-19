@@ -87,7 +87,8 @@ function blob(m, reply) {
       if (!x) return reply({ ok: false, why: 'gone' });
       var b = new Blob(x.parts, { type: m.mime || 'application/octet-stream' });
       x.parts = [];
-      b.arrayBuffer().then(function (ab) { return crypto.subtle.digest('SHA-256', ab); }).then(function (d) {
+      // בלי sha (קובץ גדול בנתיב הישיר): כל רשומה כבר אומתה ב-GCM והאורך נבדק – לא טוענים את כולו לזיכרון
+      (m.sha ? b.arrayBuffer().then(function (ab) { return crypto.subtle.digest('SHA-256', ab); }) : Promise.resolve(null)).then(function (d) {
         if (m.sha && hex(d) !== String(m.sha).toLowerCase()) { delete blobs[m.fid]; closeSoon(); return reply({ ok: false, why: 'hash' }); }
         x.url = URL.createObjectURL(b);
         var c = m.clip ? clipImage(b) : Promise.resolve(false);

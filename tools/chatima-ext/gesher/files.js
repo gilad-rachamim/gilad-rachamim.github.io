@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var L = self.Gesher;
-  var CHUNK = 192 * 1024, MAX_SIZE = 100 * 1024 * 1024, IDLE = 60e3, ACK_WAIT = 30e3, PHONE_WAIT = 90e3, XFER_MAX = 20;
+  var CHUNK = 192 * 1024, MAX_SIZE = 100 * 1024 * 1024, MAX_DIRECT = 1024 * 1024 * 1024, MAX_OUT = 500 * 1024 * 1024, IDLE = 60e3, ACK_WAIT = 30e3, PHONE_WAIT = 90e3, XFER_MAX = 20;
   var inc = {}, outs = {}, doneIn = {}, sweepT = null;
 
   function fidNew() { return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
@@ -22,7 +22,7 @@
   function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
   function off(m) { return L.offscreen().then(function () { return chrome.runtime.sendMessage(m); }); }
-  var WHY = { cancel: 'בוטל', timeout: 'הטלפון לא ענה', hash: 'הקובץ הגיע פגום ונמחק', size: 'הקובץ גדול מדי (עד 100MB)', idle: 'החיבור נקטע באמצע', order: 'חלקים הגיעו לא לפי הסדר', nophone: 'הטלפון לא מחובר – פתחו את נעילת הטלפון ונסו שוב', space: 'אין מקום בטלפון', perm: 'אין הרשאה לשמור', err: 'שגיאה' };
+  var WHY = { cancel: 'בוטל', timeout: 'הטלפון לא ענה', hash: 'הקובץ הגיע פגום ונמחק', size: 'הקובץ גדול מדי', bignet: 'מעל 100MB עובר רק כשהטלפון והמחשב באותה רשת', idle: 'החיבור נקטע באמצע', order: 'חלקים הגיעו לא לפי הסדר', nophone: 'הטלפון לא מחובר – פתחו את נעילת הטלפון ונסו שוב', space: 'אין מקום בטלפון', perm: 'אין הרשאה לשמור', err: 'שגיאה' };
   function why(w) { return WHY[w] || w || WHY.err; }
 
   // ---------- רשימת ההעברות (לדף הגשר) ----------
@@ -90,7 +90,7 @@
     if (!okFid(fid) || o.dir !== 'to-pc' || inc[fid]) return;
     var d = doneIn[fid];
     if (d) return direct(fid, 'done', Object.assign({ ok: d.ok }, d.extra), o._r);
-    if (sz <= 0 || sz > MAX_SIZE || !chrome.offscreen) return direct(fid, 'no', null, o._r);
+    if (sz <= 0 || sz > MAX_DIRECT || !chrome.offscreen) return direct(fid, 'no', null, o._r);
     var f = inc[fid] = { name: safeName(o.name), mime: String(o.mime || 'application/octet-stream').slice(0, 100), size: sz, parts: 0, sha: String(o.sha || '').toLowerCase(), clip: !!o.clip, next: 0, last: Date.now(), busy: true, direct: true, room: o._r };
     xfer(fid, { dir: 'in', name: f.name, size: sz, pct: 0, state: 'run', direct: true });
     sweep();
@@ -156,7 +156,7 @@
   function finish(fid, f, part) {
     return L.opts().then(function (op) {
       var clip = /^image\//.test(f.mime) && op.fileClip !== false && f.clip !== false;
-      return off({ t: 'gesher-blob-make', fid: fid, mime: f.mime, sha: f.sha, clip: clip });
+      return off({ t: 'gesher-blob-make', fid: fid, mime: f.mime, sha: f.size > MAX_SIZE ? '' : f.sha, clip: clip && f.size <= MAX_SIZE });
     }).then(function (r) {
       if (!r || !r.ok) throw new Error((r && r.why) || 'err');
       delete inc[fid];
@@ -240,7 +240,7 @@
   }
   function outStart(meta) {
     var sz = +meta.size || 0;
-    if (sz > MAX_SIZE) return Promise.resolve({ ok: false, why: 'size' });
+    if (sz > MAX_OUT) return Promise.resolve({ ok: false, why: 'size' });
     return Promise.all([L.load(meta.room ? String(meta.room) : undefined), L.loadAll()]).then(function (r) {
       var p = r[0];
       if (!p) return { ok: false, why: 'unpaired' };
@@ -256,6 +256,7 @@
     var x = outs[fid];
     if (!x || x.cancel) return Promise.resolve({ ok: false, why: 'cancel' });
     if (part !== x.next) return Promise.resolve({ ok: false, why: 'order' });
+    if (x.size > MAX_SIZE) { outEnd(x, 'bignet', true); return Promise.resolve({ ok: false, why: 'bignet' }); }
     x.last = Date.now();
     var msg = { type: 'file', fid: fid, part: part, parts: x.parts, data: data };
     if (part === 0) { msg.name = x.name; msg.mime = x.mime; msg.size = x.size; msg.sha = x.sha; }

@@ -37,7 +37,7 @@
     function open() {
       var i = index++, data = buf.subarray(0, fill);
       return crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv(i) }, k, data).then(function (p) {
-        parts.push(new Uint8Array(p));
+        parts.push(new Blob([p]));                                     // Blob ולא מערך – כרום מעביר לדיסק בקבצים גדולים
         got += p.byteLength; fill = 0;
         if (got > size) throw new Error('size');
         if (onProg) onProg(got);
