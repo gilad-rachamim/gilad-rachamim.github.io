@@ -1,0 +1,122 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "eruim_hachana_fr",
+ "title": "Checklist organisation mariage : budget et tâches gratuits",
+ "description": "Checklist organisation mariage gratuite : prestataires, paiements et tâches, d’un mois avant au jour J, pour un mariage ou une bar-mitsva. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment construire le budget d’un mariage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez chaque dépense avec le prestataire et le prix, mettez à jour ce qui a été payé et comparez avec la somme totale que vous avez fixée. L’outil additionne tout seul et montre ce qu’il reste à payer.\"}}, {\"@type\": \"Question\", \"name\": \"Que faut-il faire une semaine avant le mariage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’outil propose une liste de tâches par échéance : un mois avant, une semaine avant, la veille et le jour J. Vous pouvez ajouter vos propres tâches.\"}}, {\"@type\": \"Question\", \"name\": \"L’outil donne-t-il des conseils financiers ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il se contente d’additionner ce que vous saisissez et de vous rappeler ce qu’il y a à faire.\"}}, {\"@type\": \"Question\", \"name\": \"Mes données sont-elles enregistrées chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout est enregistré uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"L’outil indique-t-il ce qu’il reste à payer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Pour chaque dépense, vous indiquez le coût et ce qui est déjà payé, et l’outil additionne et affiche ce qu’il reste.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-hachana-fr.js\" defer></script>",
+ "og_title": "Budget et tâches pour un événement",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils pour organiser un événement",
+   "/kelim/eruim/fr/"
+  ],
+  [
+   "Budget et tâches",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Checklist organisation mariage : budget et tâches jusqu’au jour J</h1>
+  <p class="sub">Ce qu’il faut, auprès de qui, combien cela coûte et ce qui est déjà payé. Et ce que l’on fait un mois avant, une semaine avant et la veille, pour que le jour de la fête vous n’ayez plus rien à retenir.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="hc-demo" hidden><span>Ceci est un exemple avec des noms et des montants fictifs, pour que vous voyiez à quoi cela ressemble. Saisissez les vôtres, ou effacez tout et repartez de zéro.</span><button class="btn btn-line btn-sm" type="button" id="hc-demo-x">Effacer et recommencer</button></div>
+  <div class="k-form">
+    <div class="er-two">
+      <div class="field"><label for="hc-title">Quel événement ?</label><input id="hc-title" type="text" maxlength="70" placeholder="Le mariage de Noa et Evyatar"></div>
+      <div class="field"><label for="hc-date">Date de la fête</label><input id="hc-date" type="date"></div>
+    </div>
+    <div class="field"><label for="hc-budget">Combien avez-vous décidé de dépenser au total ? <span class="opt">(facultatif)</span></label><input id="hc-budget" type="number" min="0" step="1" inputmode="numeric" placeholder="par exemple 60000"></div>
+  </div>
+  <section class="er-sec"><h2>Dépenses et prestataires</h2>
+    <div class="er-sum" id="hc-sum"></div>
+    <form class="k-form" id="hc-form" novalidate>
+      <div class="er-two">
+        <div class="field"><label for="hc-what">Quoi</label><input id="hc-what" type="text" maxlength="50" placeholder="photographe" list="hc-whats"></div>
+        <div class="field"><label for="hc-who">Auprès de qui <span class="opt">(prestataire)</span></label><input id="hc-who" type="text" maxlength="50" placeholder="Studio Lumière"></div>
+      </div>
+      <div class="er-two">
+        <div class="field"><label for="hc-cost">Coût</label><input id="hc-cost" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="hc-paid">Déjà payé</label><input id="hc-paid" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <datalist id="hc-whats"><option value="Salle et traiteur"><option value="Photographe"><option value="DJ et musique"><option value="Invitations"><option value="Robe et costume"><option value="Maquillage et coiffure"><option value="Fleurs et décoration"><option value="Alliances"><option value="Transports"><option value="Cadeaux pour les invités"></datalist>
+      <button class="btn btn-gold btn-block" type="submit">Ajouter la dépense</button>
+      <p class="res" id="hc-msg" aria-live="polite"></p>
+    </form>
+    <div id="hc-list"></div>
+  </section>
+  <section class="er-sec"><h2>Que faire, et quand ?</h2>
+    <p class="er-hint" id="hc-when"></p>
+    <div id="hc-phases"></div>
+    <form class="k-form" id="hc-tform" novalidate>
+      <div class="er-two">
+        <div class="field"><label for="hc-task">Nouvelle tâche</label><input id="hc-task" type="text" maxlength="80" placeholder="Valider le menu avec la salle"></div>
+        <div class="field"><label for="hc-phase">Quand</label><select id="hc-phase"><option value="m">Un mois avant</option><option value="w">Une semaine avant</option><option value="d">La veille</option><option value="h">Le jour J</option></select></div>
+      </div>
+      <button class="btn btn-line btn-block" type="submit">+ Ajouter la tâche</button>
+    </form>
+  </section>
+  <div class="er-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="hc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer le récapitulatif</a>
+    <button class="btn btn-line btn-sm" type="button" id="hc-print">Imprimer</button>
+  </div>
+</div>
+<div id="hc-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Tous les montants sont ceux que vous saisissez. L’outil se contente d’additionner et de rappeler : il ne donne aucun conseil financier et ne recommande aucun prestataire. Tout est enregistré uniquement sur ce téléphone.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Budget et tâches pour un événement : ce qu’il faut, combien cela coûte, ce qui est payé, et quoi faire un mois, une semaine et la veille. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Budget de mariage et d’événement, sans Excel</h2>
+  <p>Avant un mariage, une bar-mitsva ou une brit mila, il y a des dizaines de prestataires, de paiements et de tâches. L’outil met tout sur une seule page : ce qu’il faut, auprès de qui, combien cela coûte, combien est déjà payé et combien il reste à payer.</p>
+  <h3>Dépenses et prestataires</h3>
+  <p>Notez chaque dépense : salle, photographe, DJ, invitations, robe. À côté de chacune : le prestataire, le prix et ce qui est déjà payé. Vous pouvez aussi indiquer le budget total que vous avez fixé. Les montants sont ceux que vous saisissez, et l’outil ne recommande aucun prestataire.</p>
+  <h3>Que faire, et quand ?</h3>
+  <p>Les tâches sont classées en un mois avant, une semaine avant, la veille et le jour J, avec les dates calculées à partir du jour de la fête. Ainsi, le jour J, vous n’avez plus rien à retenir.</p>
+  <h3>Partager et imprimer</h3>
+  <p>Envoyez un récapitulatif par WhatsApp à votre fiancé(e) et à vos parents, ou imprimez-le. Autres outils pour l’événement : <a class="gold" href="/kelim/eruim/tochnit/">programme de la journée (en hébreu)</a>, <a class="gold" href="/kelim/eruim/hoshava/fr/">plan de table</a>  et <a class="gold" href="/kelim/eruim/hazmana/fr/">invitations gratuites</a>.</p>
+  <h3>Comment construire le budget d’un événement</h3>
+  <p>Commencez par la somme totale que vous avez fixée, s’il y en a une. Ajoutez ensuite chaque dépense avec le prestataire et le prix, et quand vous versez un acompte, notez ce qui a été payé. L’outil additionne tout et montre le total des dépenses, ce qui est déjà payé et ce qu’il reste à payer. Vous pouvez aussi tout imprimer.</p>
+  <h3>Des tâches classées par échéance</h3>
+  <p>Pour chaque tâche, vous choisissez le moment : un mois avant, une semaine avant, la veille ou le jour J. La date est calculée à partir du jour de la fête, ce qui montre jusqu’à quand chaque chose doit être réglée. Le jour même, la liste du jour montre ce qu’il reste à faire.</p>
+  <h3>Partager avec ceux qui vous aident</h3>
+  <p>Envoyez un récapitulatif par WhatsApp à votre fiancé(e) et à vos parents, ou imprimez-le. Tout est enregistré sur le téléphone, sans inscription, et personne d’autre que vous ne voit les montants.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. Le site est un projet de bienfaisance, sans publicité et sans collecte de données, et il n’y a pas besoin de s’inscrire. Si l’outil vous a aidés, envoyez-le à un ami. Et s’il vous manque quelque chose, <a class="gold" href="/kelim/bakasha/en/">dites-nous quel outil construire (en anglais)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Checklist organisation mariage : comment l’outil fonctionne</h2>
+<p>Cette checklist organisation mariage s’utilise aussi pour une bar-mitsva ou une brit mila. Elle réunit deux choses sur la même page : le suivi de l’argent (prestataires, prix, acomptes) et la liste des tâches à faire avant la fête. Voici, concrètement, ce qui se passe quand vous l’utilisez.</p>
+<h3>Un exemple complet dès l’ouverture</h3>
+<p>À votre première visite, la page affiche un exemple avec des noms et des montants fictifs : un mariage dans quarante jours, un budget de 60 000 ₪, six dépenses (salle et traiteur, photographe, DJ et musique, invitations, robe et costume, fleurs et décoration) et onze tâches réparties sur les quatre échéances. Le bouton « Effacer et recommencer » vide les dépenses, le titre, la date et le budget, et décoche les tâches, que vous pouvez garder, modifier ou supprimer. Dès que vous ajoutez votre première dépense, celles de l’exemple sont remplacées par les vôtres.</p>
+<h3>Ce que l’outil additionne pour vous</h3>
+<p>En haut de la section des dépenses, une ligne de synthèse affiche le budget que vous avez fixé (s’il y en a un), le total des dépenses, la somme déjà payée et ce qu’il reste à payer. Si le total dépasse votre budget, la ligne indique de combien. Sinon, elle indique ce qui reste de disponible. Les montants s’affichent en shekels (₪). Pour chaque dépense, une barre de progression montre la part déjà payée, et le montant payé ne peut jamais dépasser le coût.</p>
+<h3>Enregistrer les paiements au fil de l’eau</h3>
+<p>Sous chaque dépense non soldée, vous saisissez un montant et vous cliquez sur « Enregistrer un paiement » : il s’ajoute à ce qui a déjà été versé. Le bouton « Tout payé » solde la dépense en une fois. Une dépense entièrement payée affiche « Tout est payé ». La suppression d’une ligne demande d’abord une confirmation.</p>
+<h3>Des suggestions pour ne rien oublier</h3>
+<p>Quand vous tapez le nom d’un poste, l’outil propose des idées : salle et traiteur, photographe, DJ et musique, invitations, robe et costume, maquillage et coiffure, fleurs et décoration, alliances, transports et cadeaux pour les invités. Vous pouvez bien sûr écrire tout autre poste.</p>
+<h3>Quatre échéances, calculées à partir de la date de la fête</h3>
+<p>Les tâches sont rangées en quatre blocs : un mois avant (30 jours), une semaine avant (7 jours), la veille et le jour J. Quand vous indiquez la date de la fête, chaque bloc affiche sa date limite et le nombre de tâches faites, par exemple « 2/3 faites ». L’outil met en évidence le bloc en cours : plus de sept jours avant la fête, c’est « un mois avant » ; entre sept jours et deux jours avant, « une semaine avant » ; à un jour, « la veille » ; le jour même, « le jour J ». Un compteur indique aussi le nombre de jours restants.</p>
+<h3>Vos propres tâches</h3>
+<p>Pour ajouter une tâche, écrivez-la, choisissez l’échéance dans la liste et validez. Chaque tâche se coche quand elle est faite, et se supprime d’un clic sur la croix. Si un bloc est vide, il affiche simplement qu’il n’y a pas encore de tâche.</p>
+<h3>Récapitulatif WhatsApp et version imprimée</h3>
+<p>Le bouton « Envoyer le récapitulatif » prépare un message WhatsApp avec le titre de la fête, le nombre de jours restants, le total, ce qui est payé et ce qu’il reste, la liste des dépenses non soldées, puis les tâches encore à faire par échéance (ou « Toutes les tâches sont faites »). Le bouton « Imprimer » produit une fiche avec le tableau des dépenses et la liste des tâches restantes. Les données restent sur votre téléphone : personne d’autre ne voit vos montants.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment construire le budget d’un mariage ?</summary><p>Notez chaque dépense avec le prestataire et le prix, mettez à jour ce qui a été payé et comparez avec la somme totale que vous avez fixée. L’outil additionne tout seul et montre ce qu’il reste à payer.</p></details>
+  <details><summary>Que faut-il faire une semaine avant le mariage ?</summary><p>L’outil propose une liste de tâches par échéance : un mois avant, une semaine avant, la veille et le jour J. Vous pouvez ajouter vos propres tâches.</p></details>
+  <details><summary>L’outil donne-t-il des conseils financiers ?</summary><p>Non. Il se contente d’additionner ce que vous saisissez et de vous rappeler ce qu’il y a à faire.</p></details>
+  <details><summary>Mes données sont-elles enregistrées chez vous ?</summary><p>Non. Tout est enregistré uniquement sur votre téléphone.</p></details>
+  <details><summary>L’outil indique-t-il ce qu’il reste à payer ?</summary><p>Oui. Pour chaque dépense, vous indiquez le coût et ce qui est déjà payé, et l’outil additionne et affiche ce qu’il reste.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,127 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "eruim_hoshava_fr",
+ "title": "Plan de table mariage en ligne : gratuit, avec liste d’accueil",
+ "description": "Plan de table mariage en ligne gratuit : ajoutez vos tables, collez votre liste d’invités et placez chacun d’un clic. Sans inscription ni publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment faire le plan de table d’un mariage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez la liste des invités avec le nombre de personnes, ajoutez des tables et placez chaque famille d’un clic. L’outil montre quelle table est pleine, et vous imprimez à la fin une liste d’accueil.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on placer les invités automatiquement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Placer automatiquement les invités restants » remplit les places libres.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer la liste par ordre alphabétique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous pouvez imprimer une liste d’accueil par ordre alphabétique, ou une page par tables, en trois styles.\"}}, {\"@type\": \"Question\", \"name\": \"La liste est-elle enregistrée chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elle est enregistrée uniquement sur votre téléphone. L’outil est gratuit et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de personnes s’assoient à une table ronde ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En général, 10 à 12 personnes autour d’une table ronde standard dans une salle. Dans l’outil, vous fixez le nombre de places de chaque table.\"}}, {\"@type\": \"Question\", \"name\": \"Quand faut-il faire le plan de table ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un brouillon quand la liste des invités est prête, et le plan définitif quand la plupart des réponses sont revenues, en général la dernière semaine avant l’événement.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de places libres faut-il laisser ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On laisse habituellement une ou deux places libres toutes les quelques tables, pour les invités qui arrivent sans prévenir.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on importer la liste des invités depuis Excel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Copiez la colonne dans Excel et collez-la, éventuellement avec le nombre de personnes à côté de chaque nom.\"}},{\"@type\": \"Question\", \"name\": \"Peut-on placer les invités en les faisant glisser ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur ordinateur. Vous pouvez faire glisser un invité sur sa table, ou cliquer sur l’invité puis sur la table, ce qui fonctionne aussi sur téléphone.\"}},{\"@type\": \"Question\", \"name\": \"Peut-on indiquer de quel côté vient chaque invité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Avant d’ajouter les invités, vous pouvez choisir : côté du marié, côté de la mariée, famille, amis ou travail. Cette mention s’affiche à côté du nom de chaque invité.\"}},{\"@type\": \"Question\", \"name\": \"Quelle est la différence entre la liste alphabétique et la liste par tables ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La liste d’accueil par ordre alphabétique sert à l’entrée de la salle : chaque invité cherche son nom et voit sa table. La page par tables sert au service : elle montre qui est assis à chaque table.\"}},{\"@type\": \"Question\", \"name\": \"Comment écrire le nombre de personnes d’une famille ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez une ligne par famille, avec le nombre de personnes à la fin, par exemple « Famille Cohen 4 ». Sans nombre, l’outil compte une personne.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-hoshava-fr.js\" defer></script>",
+ "og_title": "Plan de table : qui s’assoit où",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils pour organiser un événement",
+   "/kelim/eruim/fr/"
+  ],
+  [
+   "Plan de table",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Plan de table mariage en ligne : qui s’assoit où</h1>
+  <p class="sub">Combien de tables, combien de places à chacune, et qui s’assoit où. Cliquez sur un invité puis sur sa table (sur ordinateur, vous pouvez aussi le faire glisser). À la fin, imprimez une liste d’accueil par ordre alphabétique, pour que chacun trouve sa table en une seconde.</p>
+</header>
+<div class="tool no-print">
+  <div class="er-note" id="hs-demo" hidden><span>Ceci est un exemple avec des noms fictifs, pour que vous voyiez à quoi cela ressemble. Ajoutez vos invités, ou effacez tout et repartez de zéro.</span><button class="btn btn-line btn-sm" type="button" id="hs-demo-x">Effacer et recommencer</button></div>
+  <form class="k-form" id="hs-form" novalidate>
+    <div class="field"><label for="hs-title">Quel événement ?</label><input id="hs-title" type="text" maxlength="70" placeholder="La bar-mitsva d’Élia"></div>
+    <div class="field"><label for="hs-names">Ajouter des invités <span class="opt">(une ligne par famille, avec le nombre de personnes à la fin)</span></label>
+      <p class="er-hint">Par exemple : <b>Famille Cohen 4</b>. Sans nombre : une personne.</p>
+      <textarea id="hs-names" rows="4" maxlength="4000" placeholder="Famille Cohen 4 David et Ruth 2 Mamie Chochana"></textarea></div>
+    <div class="field"><label>De quel côté ? <span class="opt">(facultatif)</span></label>
+      <div class="er-chips" id="hs-side"><button type="button" data-s="">Aucun</button><button type="button" data-s="Côté du marié">Côté du marié</button><button type="button" data-s="Côté de la mariée">Côté de la mariée</button><button type="button" data-s="Famille">Famille</button><button type="button" data-s="Amis">Amis</button><button type="button" data-s="Travail">Travail</button></div></div>
+    <button class="btn btn-gold btn-block" type="submit">Ajouter à la liste</button>
+    <p class="res" id="hs-msg" aria-live="polite"></p>
+  </form>
+  <section class="er-sec"><h2>Tables</h2>
+    <div class="er-tadd">
+      <div class="field" style="margin:0"><label for="hs-tname">Nom ou numéro</label><input id="hs-tname" type="text" maxlength="30" placeholder="Table 5"></div>
+      <div class="field" style="margin:0"><label for="hs-tseats">Places</label><input id="hs-tseats" type="number" min="1" max="60" inputmode="numeric" value="10"></div>
+      <button class="btn btn-line btn-sm" type="button" id="hs-tadd">+ Table</button>
+    </div>
+    <div class="er-sum" id="hs-sum"></div>
+  </section>
+  <section class="er-sec"><h2>Pas encore placés</h2>
+    <div class="er-chips2" id="hs-free"></div>
+    <div class="er-pick" id="hs-pick" hidden></div>
+    <div class="er-tools" style="margin-top:.3rem"><button class="btn btn-line btn-sm" type="button" id="hs-auto">Placer automatiquement les invités restants</button></div>
+  </section>
+  <section class="er-sec"><div class="er-tables" id="hs-tables"></div></section>
+  <div class="field" style="margin-top:1rem"><label>Que faut-il imprimer ?</label>
+    <div class="er-chips" id="hs-view"><button type="button" data-v="ab">Liste d’accueil (A-Z)</button><button type="button" data-v="tables">Par tables</button></div></div>
+  <div class="field"><label>Style de la page</label>
+    <div class="er-chips" id="hs-theme"><button type="button" data-t="lavan">Blanc (économise l’encre)</button><button type="button" data-t="zayit">Vert olive</button><button type="button" data-t="klaf">Parchemin</button></div></div>
+  <div class="er-tools">
+    <button class="btn btn-gold btn-sm" type="button" id="hs-print">Imprimer</button>
+    <a class="btn btn-line btn-sm" href="#" id="hs-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer par WhatsApp</a>
+  </div>
+</div>
+<div id="hs-card" class="er-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">La liste est enregistrée uniquement sur ce téléphone. Les réponses des invités elles-mêmes se gèrent dans l’outil <a href="/kelim/kesharim/ishurim/">Réponses des invités (en hébreu)</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Plan de table pour un événement : tables, places et qui s’assoit où, avec une liste d’accueil. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Plan de table sans tableur et sans prise de tête</h2>
+  <p>Qui est assis à côté de qui, quelle table est déjà pleine, et où mettre la tante arrivée avec trois personnes de plus. Un outil gratuit pour faire le plan de table d’un mariage, d’une bar-mitsva, d’une brit mila ou de tout événement de famille, directement depuis le téléphone.</p>
+  <h3>Collez la liste des invités</h3>
+  <p>Une ligne par famille, avec le nombre de personnes à la fin : « Famille Cohen 4 ». Vous pouvez indiquer de quel côté vient chacun : côté du marié, côté de la mariée, famille, amis ou travail. Qui vient ou non se gère dans l’outil <a class="gold" href="/kelim/kesharim/ishurim/">Réponses des invités (en hébreu)</a>, d’où vous copiez la liste.</p>
+  <h3>Placez les invités d’un clic</h3>
+  <p>Ajoutez des tables et le nombre de places de chacune. Cliquez sur un invité puis sur sa table ; sur ordinateur, vous pouvez aussi le faire glisser. Vous voyez tout de suite quelle table est pleine et qui n’est pas encore placé, et un bouton place automatiquement ceux qui restent.</p>
+  <h3>Une liste d’accueil pour l’entrée de la salle</h3>
+  <p>À la fin, imprimez une liste d’accueil par ordre alphabétique, pour que chaque invité trouve sa table en une seconde, ou une page par tables pour le service. Trois styles : blanc qui économise l’encre, vert olive et parchemin. Vous pouvez aussi l’envoyer par WhatsApp. Autres outils pour l’événement : <a class="gold" href="/kelim/eruim/tochnit/">programme de la journée (en hébreu)</a>  et <a class="gold" href="/kelim/eruim/hachana/fr/">budget et tâches</a>.</p>
+  <h3>Comment organiser un plan de table sans prise de tête</h3>
+  <p>Commencez par les tables les plus faciles : la famille proche près de la piste de danse, et les amis du même groupe ensemble. Ensuite, des tables mixtes selon l’âge et les centres d’intérêt. Gardez une ou deux places libres toutes les quelques tables, pour les invités qui arrivent sans prévenir. Et ceux qui ne s’entendent pas ne s’assoient pas à la même table. À la fin, imprimez une liste d’accueil par ordre alphabétique, pour que chaque invité trouve sa table en une seconde.</p>
+  <h3>Plan de table de mariage : l’ordre de travail</h3>
+  <p>D’abord la famille proche des mariés, près de la piste de danse et pas loin de la table centrale. Ensuite les amis, par groupes : amis de la yéchiva ou des études, de l’armée, du travail. Chaque groupe a sa propre table, pour que chacun se sente à l’aise. Enfin, les voisins, les connaissances et les invités qui connaissent peu de monde : placez-les près de personnes qu’ils connaissent, plutôt que seuls à une table d’inconnus. Puis imprimez la liste d’accueil « Où suis-je assis ? » pour l’entrée.</p>
+  <h3>Quand commencer, et quand finaliser</h3>
+  <p>Vous pouvez faire un premier brouillon dès que la liste des invités est prête, pour savoir à peu près combien de tables demander à la salle. Le vrai plan se fait quand la plupart des réponses sont revenues, en général la dernière semaine. Et la liste d’accueil s’imprime un ou deux jours avant, après les changements de dernière minute. Demandez à la salle jusqu’à quand elle a besoin du nombre final de tables.</p>
+  <h3>Bar-mitsva, brit mila et petit événement</h3>
+  <p>À une bar-mitsva, il y a généralement une table pour les amis du garçon, avec un ou deux adultes qui les surveillent. À une brit mila ou aux cheva brakhot, l’événement est plus petit, et deux ou trois longues tables suffisent parfois. Même alors, le plan aide : on voit à l’avance combien de places il faut, et personne ne cherche une chaise quand le repas est déjà servi.</p>
+  <h3>De combien de tables avez-vous besoin ?</h3>
+  <p>Un calcul simple : le nombre d’invités confirmés, divisé par le nombre de places par table, plus une table par sécurité. Par exemple, 230 invités à des tables de 12 places : 230 divisé par 12 fait un peu plus de 19, donc 20 tables, plus une de réserve. L’outil compte pour vous les places libres et occupées à chaque instant, ce qui permet de voir tout de suite s’il manque une table.</p>
+  <h3>Erreurs fréquentes dans un plan de table</h3>
+  <ul>
+    <li>Remplir chaque table jusqu’à la dernière place : il n’y a alors plus où mettre celui qui arrive sans prévenir.</li>
+    <li>Oublier les chaises pour les bébés et les enfants, ou compter un petit enfant comme une personne entière alors qu’il est sur les genoux.</li>
+    <li>Placer les personnes âgées loin des toilettes ou tout contre les haut-parleurs.</li>
+    <li>Imprimer la liste d’accueil trop tôt : chaque changement oblige alors à réimprimer.</li>
+  </ul>
+  <p>L’outil est gratuit, sans inscription et sans publicité. Envoyez  <a class="gold" href="/kelim/eruim/hazmana/fr/">une invitation à l’événement</a>, recueillez  <a class="gold" href="/kelim/kesharim/ishurim/">les réponses des invités (en hébreu)</a>, puis placez-les ici.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Plan de table mariage en ligne : ce que fait l’outil, pas à pas</h2>
+<p>Ce plan de table mariage en ligne reste volontairement simple : des invités, des tables, et un clic pour relier les deux. Voici ce qui se passe en coulisses.</p>
+<h3>Comment la liste est lue</h3>
+<p>Chaque ligne est une famille ou un groupe. Si la ligne se termine par un nombre de un ou deux chiffres, ce nombre est le nombre de personnes ; sinon, l’outil compte une personne. Le nom peut être séparé du nombre par un espace, une virgule ou un tiret. Si vous avez choisi un côté avant d’ajouter la liste (côté du marié, côté de la mariée, famille, amis ou travail), il est ajouté à toutes les lignes.</p>
+<h3>Les tables et leurs places</h3>
+<p>Pour chaque table, vous indiquez un nom ou un numéro et un nombre de places, de 1 à 60 ; par défaut, il y a 10 places. Sans nom, l’outil écrit « Table » et le numéro suivant. Chaque table affiche le nombre de personnes placées et le nombre de places, par exemple 8/10. Quand une table est pleine, elle est signalée ; quand elle dépasse ses places, un message indique de combien. Supprimer une table ne supprime pas les invités : ils retournent dans la liste « Pas encore placés ».</p>
+<h3>Le bouton de placement automatique</h3>
+<p>Le bouton « Placer automatiquement les invités restants » traite d’abord les plus gros groupes. Chaque groupe est placé à la table qui a le plus de places libres, à condition qu’il y ait assez de place pour tout le groupe. Si aucune table ne convient, le groupe reste dans la liste, et l’outil indique combien n’ont pas pu être placés : il suffit alors d’ajouter une table ou d’agrandir une table existante. Vous pouvez ensuite déplacer à la main ce qui doit l’être.</p>
+<h3>Le résumé en haut des tables</h3>
+<p>Une ligne de synthèse affiche le nombre d’invités, le nombre de places, combien sont placés et combien restent. S’il y a plus d’invités que de places, elle indique aussi combien de places manquent.</p>
+<h3>Imprimer ou envoyer</h3>
+<p>La liste d’accueil par ordre alphabétique affiche chaque nom avec sa table ; la version par tables regroupe les invités sous chaque table, avec le nombre de personnes. Le message WhatsApp reprend le titre, chaque table avec son remplissage (par exemple 8/10), les invités de chaque table, puis ceux qui ne sont pas encore placés.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment faire le plan de table d’un mariage ?</summary><p>Saisissez la liste des invités avec le nombre de personnes, ajoutez des tables et placez chaque famille d’un clic. L’outil montre quelle table est pleine, et vous imprimez à la fin une liste d’accueil.</p></details>
+  <details><summary>Peut-on placer les invités automatiquement ?</summary><p>Oui. Le bouton « Placer automatiquement les invités restants » remplit les places libres.</p></details>
+  <details><summary>Peut-on imprimer la liste par ordre alphabétique ?</summary><p>Oui. Vous pouvez imprimer une liste d’accueil par ordre alphabétique, ou une page par tables, en trois styles.</p></details>
+  <details><summary>La liste est-elle enregistrée chez vous ?</summary><p>Non. Elle est enregistrée uniquement sur votre téléphone. L’outil est gratuit et sans inscription.</p></details>
+  <details><summary>Combien de personnes s’assoient à une table ronde ?</summary><p>En général, 10 à 12 personnes autour d’une table ronde standard dans une salle. Dans l’outil, vous fixez le nombre de places de chaque table.</p></details>
+  <details><summary>Quand faut-il faire le plan de table ?</summary><p>Un brouillon quand la liste des invités est prête, et le plan définitif quand la plupart des réponses sont revenues, en général la dernière semaine avant l’événement.</p></details>
+  <details><summary>Combien de places libres faut-il laisser ?</summary><p>On laisse habituellement une ou deux places libres toutes les quelques tables, pour les invités qui arrivent sans prévenir.</p></details>
+  <details><summary>Peut-on importer la liste des invités depuis Excel ?</summary><p>Oui. Copiez la colonne dans Excel et collez-la, éventuellement avec le nombre de personnes à côté de chaque nom.</p></details>
+  <details><summary>Peut-on placer les invités en les faisant glisser ?</summary><p>Oui, sur ordinateur. Vous pouvez faire glisser un invité sur sa table, ou cliquer sur l’invité puis sur la table, ce qui fonctionne aussi sur téléphone.</p></details>
+  <details><summary>Peut-on indiquer de quel côté vient chaque invité ?</summary><p>Oui. Avant d’ajouter les invités, vous pouvez choisir : côté du marié, côté de la mariée, famille, amis ou travail. Cette mention s’affiche à côté du nom de chaque invité.</p></details>
+  <details><summary>Quelle est la différence entre la liste alphabétique et la liste par tables ?</summary><p>La liste d’accueil par ordre alphabétique sert à l’entrée de la salle : chaque invité cherche son nom et voit sa table. La page par tables sert au service : elle montre qui est assis à chaque table.</p></details>
+  <details><summary>Comment écrire le nombre de personnes d’une famille ?</summary><p>Écrivez une ligne par famille, avec le nombre de personnes à la fin, par exemple « Famille Cohen 4 ». Sans nombre, l’outil compte une personne.</p></details>
+</section>
+<!--/seo-txt-->
