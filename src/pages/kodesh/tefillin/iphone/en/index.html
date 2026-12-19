@@ -1,0 +1,137 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "tefillin-iphone_en",
+ "title": "Tefillin reminder on iPhone: lock apps until you put them on",
+ "description": "Tefillin reminder on iPhone: take a photo in tefillin, the server confirms, and your chosen apps open for the day. No download, 3-step shortcut. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kodesh-tefillin.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can I lock the whole iPhone until I put on tefillin?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Apple does not let any website or app lock the entire iPhone. What you can do: choose apps, and every time you open one of them your iPhone asks our server whether you have already put on tefillin today. If not, the page with the camera opens instead of the app. Phone calls, including emergency calls, always work.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to download an app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. You use the Shortcuts app, which comes with every iPhone, and this page. You build a 3-action automation once, and the page gives you the addresses ready to copy.\"}}, {\"@type\": \"Question\", \"name\": \"How does the server know I really put on tefillin?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Each time the server picks a different hand sign, and you take a photo of yourself with the tefillin and the sign within 3 minutes. AI checks that the head and arm tefillin and the sign are visible, and that it is not a photo of a screen. The photo is not saved.\"}}, {\"@type\": \"Question\", \"name\": \"What happens on Shabbat, holidays and at night?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The server answers \\\"open\\\" on Shabbat, Yom Tov, Chol HaMoed, on Tisha B'Av until midday (chatzot), before the time of misheyakir and after sunset, by Jerusalem time. Apps are not locked when there is no mitzvah to put on tefillin.\"}}, {\"@type\": \"Question\", \"name\": \"Can it be turned off?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Someone who insists can turn off the automation. If you want that to be hard, let a friend set a Screen Time passcode for the Shortcuts app and keep it.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work without internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Without internet or in airplane mode the shortcut gets no answer, and the app opens as usual. Most of the apps people choose do not work without internet anyway.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kodesh-tefillin-iphone-en.js\" defer></script>",
+ "og_title": "Tefillin reminder on iPhone: apps stay locked until you put them on",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Order of putting on tefillin",
+   "/kodesh/tefillin/en/"
+  ],
+  [
+   "iPhone lock",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tefillin reminder on iPhone: apps stay locked until you put them on</h1>
+  <p class="sub">Choose apps (WhatsApp, YouTube, Instagram...), and until you photograph yourself wearing tefillin they open this page instead. Our server checks the photo. No app to download, and free.</p>
+</header>
+
+<div class="tool tf-card" id="ti">
+  <div class="tf-status" id="ti-status" aria-live="polite"><b>Checking…</b></div>
+
+  <div class="ti-box">
+    <h2>📸 Confirm for today</h2>
+    <p>Put on tefillin, tap, and the server gives you a hand sign. Take a photo of yourself with the tefillin and the sign within 3 minutes.</p>
+    <button type="button" class="tf-done" id="ti-start">Take a photo with tefillin</button>
+    <div class="ti-sign" id="ti-sign" hidden>
+      <p id="ti-sign-txt"></p>
+      <small>Your face, the head tefillin, the arm tefillin and the sign must all be visible. Time left: <b id="ti-left">3:00</b></small>
+    </div>
+    <div id="ti-cam-wrap" hidden>
+      <label class="btn btn-gold ti-cam" for="ti-cam">📸 Open the camera and take a photo</label>
+      <input type="file" id="ti-cam" accept="image/*" capture="user" hidden>
+    </div>
+    <p class="ti-msg" id="ti-msg" aria-live="polite"></p>
+  </div>
+
+  <div class="ti-box">
+    <h2>🔑 This phone's personal code</h2>
+    <p>A random code just created on this phone. No name, no phone number and no sign-up. It is sent only to our tefillin server.</p>
+    <div class="ti-code"><code id="ti-code"></code><button type="button" class="btn btn-sm btn-line" data-copy="ti-code">Copy</button></div>
+    <button type="button" class="ti-link" id="ti-new">Create a new code</button>
+  </div>
+</div>
+
+<section class="tool tf-card tf-set" id="ti-setup" aria-labelledby="ti-setup-h">
+  <h2 id="ti-setup-h">iPhone setup: once only, 3 actions</h2>
+  <p>In the <b>Shortcuts</b> app, which comes with every iPhone. This way your iPhone asks the server every time you open an app you chose.</p>
+  <ol class="ti-steps">
+    <li>Open <b>Shortcuts</b> → on the tab <b>Automation</b> ← <b>+</b> (or <b>Create Personal Automation</b>).</li>
+    <li>Choose <b>App</b> ← <b>Choose</b> → check the apps you want to lock → check <b>Is Opened</b> ← <b>Run Immediately</b> ← <b>Next</b> ← <b>New Blank Automation</b>.</li>
+    <li><b>Action 1:</b> Search for <b>Get Contents of URL</b> and paste this address into it:
+      <div class="ti-url"><code id="ti-url1"></code><button type="button" class="btn btn-sm btn-gold" data-copy="ti-url1">Copy</button></div>
+      <label class="ti-from">Lock from what time in the morning:
+        <select id="ti-from">
+          <option value="">From "misheyakir" (the earliest time tefillin may be put on)</option>
+          <option value="06:00">From 06:00</option><option value="06:30">From 06:30</option>
+          <option value="07:00">From 07:00</option><option value="07:30">From 07:30</option>
+          <option value="08:00">From 08:00</option><option value="09:00">From 09:00</option>
+          <option value="10:00">From 10:00</option>
+        </select>
+      </label>
+    </li>
+    <li><b>Action 2:</b> Search for <b>If</b>. In the condition choose <b>Contents of URL</b> ← <b>is not</b> → type <code>ok</code> (in lowercase).</li>
+    <li><b>Action 3</b> (inside the "If"): <b>Open URLs</b> with this address:
+      <div class="ti-url"><code id="ti-url3"></code><button type="button" class="btn btn-sm btn-gold" data-copy="ti-url3">Copy</button></div>
+    </li>
+    <li>Tap <b>Done</b>. To test: open one of the apps you chose. If you have not confirmed yet today, this page opens.</li>
+  </ol>
+  <div class="tf-note"><b>Important:</b> Do not select <b>Safari</b> or <b>Shortcuts</b>in the list, otherwise this page itself will be locked and you will get a loop. Button names may differ slightly between iOS versions. An iOS update can also switch the automation back to "Ask Before Running": after every update, check that this is selected: <b>Run Immediately</b>.</div>
+  <details class="tf-how"><summary>Make it hard to turn off (a friend holds the code)</summary>
+    <ol>
+      <li>Settings → <b>Screen Time</b> → turn it on, and choose <b>Use Screen Time Passcode</b>. Let a friend type a passcode that only they know.</li>
+      <li>Screen Time → <b>App Limits</b> → add <b>Shortcuts</b> with a limit of one minute a day, and check <b>Block at End of Limit</b>.</li>
+      <li>From now on, changing or turning off the automation requires your friend's passcode.</li>
+    </ol>
+    <p>The server checks by itself, without waiting for anyone. Your friend only holds the key for turning it off.</p>
+  </details>
+</section>
+
+<section class="tool tf-card tf-set" id="ios-tip" aria-labelledby="ti-inst-h">
+  <h2 id="ti-inst-h">📲 Install this page as an app on your iPhone</h2>
+  <p>The page then opens full screen, without the address bar, and faster in the morning.</p>
+  <ol class="ti-steps">
+    <li>Open the page in<b>Safari</b>.</li>
+    <li>Tap the <b>Share</b> button (a square with an up arrow ⬆︎) at the bottom of the screen.</li>
+    <li>Scroll and choose <b>Add to Home Screen</b> ← <b>Add</b>.</li>
+  </ol>
+  <p class="tf-small">On iPhone, website notifications work only after you add the site to the Home Screen (iOS 16.4 and later). A reminder that always works: <a href="/kodesh/tefillin/#tf-set">the calendar file on the tefillin page (Hebrew)</a>.</p>
+</section>
+
+<section class="tool tf-card tf-set" aria-labelledby="ti-honest-h">
+  <h2 id="ti-honest-h">Honestly: what it does and what it doesn't</h2>
+  <ul class="tf-app-list">
+    <li><b>✓ Locks the apps you chose</b>, not the whole phone. Apple does not let any website lock the entire iPhone.</li>
+    <li><b>✓ The server checks by itself:</b> a hand sign that changes every time, and AI that checks for both the head and arm tefillin. 6 attempts a day.</li>
+    <li><b>✓ Shabbat, holidays, night:</b> no lock.</li>
+    <li><b>✓ Privacy:</b> the photo is checked and deleted, not saved. The server keeps only "this code confirmed today".</li>
+    <li><b>✗ You can turn off</b> the automation, unless a friend holds the Screen Time passcode (above).</li>
+    <li><b>✗ Without internet</b> or in airplane mode, the shortcut gets no answer and the app opens.</li>
+    <li><b>✓ Calls and emergencies</b> are always available. Do not select "Phone" in the list.</li>
+  </ul>
+  <p>Do you have Android? There is <a href="/kodesh/tefillin/#tf-app">an app that locks the whole phone</a>, with a reminder before sunset.</p>
+  <p>📄 <a href="/assets/demo/tefillin-iphone.pdf" download data-mv="tefillin_iphone_pdf">A step-by-step printable guide (PDF, Hebrew)</a> · 📱 <a href="/kelim/iphone/">More iPhone tools (Hebrew)</a></p>
+</section>
+
+<section class="seo-txt" aria-labelledby="ti-seo-h">
+  <h2 id="ti-seo-h">A tefillin reminder on iPhone that locks apps: why tefillin first</h2>
+  <p>Many people start the morning on WhatsApp, YouTube or the news, and suddenly an hour has passed. If you want tefillin to be the first thing in your day, your phone needs to help, not get in the way. On Android you can build an app that locks the whole screen. On iPhone, Apple blocks that, so most people who search for how to lock apps on iPhone find paid apps, or a guide explaining how to put a password on an app.</p>
+  <p>Here it works differently: the <b>Shortcuts</b>app, which comes with every iPhone, can run an action every time an app is opened. The action asks our server one question: "Has this code already confirmed today?". If the answer is <code>ok</code>, the app opens as usual. If not, this page opens, with one button: take a photo with tefillin.</p>
+  <h3>Why it is not easy to cheat</h3>
+  <p>Each time the server picks one of six hand signs, and the sign is valid for only 3 minutes. An old photo from the gallery will not pass, because the sign will not match, and the camera opens straight into photo mode. AI checks that a live person is visible with both the head and arm tefillin, that the hand is making the sign, and that it is not a photo of a screen. The same method already works in the Android app.</p>
+  <h3>What to block</h3>
+  <p>Whatever steals your morning: WhatsApp, YouTube, Instagram, TikTok, Facebook, news apps, games. Do not block Safari or Shortcuts (the page needs them), or the phone. You can choose several apps in one automation, or create an automation for each.</p>
+  <h3>What about a real iPhone app?</h3>
+  <p>We are working on it. An iPhone app that locks apps needs special approval from Apple (Family Controls), and that takes time. Until then this page gives most of the benefit, with nothing to download. If you try it on your iPhone and send us screenshots, you help us improve the instructions for everyone.</p>
+</section>
+
+<section class="tool tf-card tf-daily" aria-labelledby="ti-faq-h">
+  <h2 id="ti-faq-h">Frequently asked questions</h2>
+  <details><summary>Can I lock the whole iPhone until I put on tefillin?</summary><p>No. Apple does not let any website or app lock the entire iPhone. What you can do: choose apps, and every time you open one of them your iPhone asks our server whether you have already put on tefillin today. If not, the page with the camera opens instead of the app. Phone calls, including emergency calls, always work.</p></details>
+  <details><summary>Do I need to download an app?</summary><p>No. You use the Shortcuts app, which comes with every iPhone, and this page. You build a 3-action automation once, and the page gives you the addresses ready to copy.</p></details>
+  <details><summary>How does the server know I really put on tefillin?</summary><p>Each time the server picks a different hand sign, and you take a photo of yourself with the tefillin and the sign within 3 minutes. AI checks that the head and arm tefillin and the sign are visible, and that it is not a photo of a screen. The photo is not saved.</p></details>
+  <details><summary>What happens on Shabbat, holidays and at night?</summary><p>The server answers "open" on Shabbat, Yom Tov, Chol HaMoed, on Tisha B'Av until midday (chatzot), before the time of misheyakir and after sunset, by Jerusalem time. Apps are not locked when there is no mitzvah to put on tefillin.</p></details>
+  <details><summary>Can it be turned off?</summary><p>Yes. Someone who insists can turn off the automation. If you want that to be hard, let a friend set a Screen Time passcode for the Shortcuts app and keep it.</p></details>
+  <details><summary>Does it work without internet?</summary><p>No. Without internet or in airplane mode the shortcut gets no answer, and the app opens as usual. Most of the apps people choose do not work without internet anyway.</p></details>
+  <details><summary>How do I put a password or Face ID on an app on iPhone?</summary><p>From iOS 18: touch and hold the app on the Home Screen, and in the menu choose to require Face ID (the exact wording varies slightly between versions). This locks the app against other people, but it does not help you put on tefillin first. That is what this page is for.</p></details>
+</section>

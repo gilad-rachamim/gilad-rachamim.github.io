@@ -1,0 +1,145 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tochen_tirgum_he_en_en",
+ "title": "Hebrew to English translator: free, for emails and CVs | Gilad Rachamim's tools",
+ "description": "Hebrew to English translator, free with no sign-up: emails, CVs and messages in natural English. Speak Hebrew, hear the English, send on WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I translate from Hebrew to English for free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type or paste the Hebrew text in the top box, and the English translation appears right away in the second box. There is no sign-up and no payment. You can copy it, hear it aloud or send it on WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Is the translation suitable for a formal email or a CV?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The translator translates by meaning and returns natural English. For a CV it is worth saving your job title and professional terms in the personal dictionary, and reading through the result once before sending.\"}}, {\"@type\": \"Question\", \"name\": \"Can I speak Hebrew and get English?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Press the microphone and speak Hebrew. The text is written as you speak and translated into English. The read-aloud button plays the English.\"}}, {\"@type\": \"Question\", \"name\": \"How do I check that the translation is correct?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Press ⇄: the English moves to the top box and is translated back into Hebrew. If the meaning was kept, the translation is good.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a limit on text length?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In Chrome on a computer there is no limit, because the translation is done on your computer. On a phone you can translate up to a few thousand characters at a time, with a generous daily quota.\"}}, {\"@type\": \"Question\", \"name\": \"Is the Hebrew to English translator here really free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The translator is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does the translator work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page works in the browser on your phone and computer, with no app to install. You can also speak into the microphone and photograph text.\"}}, {\"@type\": \"Question\", \"name\": \"Do you keep my translations?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Translation history is saved on your device only. In Chrome on a computer the translation itself is also done on your computer.\"}}, {\"@type\": \"Question\", \"name\": \"Can I rely on the translation for an official document?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The translation is good for understanding and corresponding. For a legal, medical or official document that you submit or sign, you need a professional translator.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-en.js\" defer></script>",
+ "og_title": "Hebrew to English translation – free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "English to Hebrew translator",
+   "/kelim/tochen/tirgum/en/"
+  ],
+  [
+   "Hebrew to English translation",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Hebrew to English translator – whole sentences in natural English</h1>
+  <p class="sub">Type or say it in Hebrew and get English that sounds the way people really write it: for an email, a CV, a client or a friend abroad. Hear how it is pronounced and copy it with one click.</p>
+  <p class="tg-free">🔒 Free · No sign-up · In Chrome on a computer the translation stays on your computer</p>
+</header>
+<div class="tool tg" id="tg-app" data-from="he" data-to="en" data-ex-src="שלום רב, מצורפים קורות החיים שלי למשרת מנהל הפרויקטים. אשמח לתאם ראיון בזמן שנוח לכם." data-ex-out="Hello, please find attached my résumé for the project manager position. I would be happy to schedule an interview at a time that suits you.">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Translate from</span><select id="tg-from" aria-label="Source language"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Swap languages" title="Swap languages">⇄</button>
+    <label class="tg-l"><span class="sr">Translate to</span><select id="tg-to" aria-label="Target language"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Type or paste text here, press the microphone and speak, or take a photo of a sign or letter with 📷" aria-label="Text to translate"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Speak instead of typing">🎙️<span>Speak</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Translate from a picture or photo">📷<span>Picture</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Translate a document: PDF, Word or TXT">📄<span>Document</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Translate a voice message or recording">🎧<span>Recording</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Read the source aloud">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Clear">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="Translation"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Read the translation aloud">🔊<span>Read aloud</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Reading speed"><option value="0.75">Slow</option><option value="1" selected>Normal</option><option value="1.25">Fast</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Copy">📋<span>Copy</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Download the translation as a Word file">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Send on WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Translate</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">To translate on your computer, Chrome downloads the translation model for these languages once. After that it is fast and works even without internet.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Conversation mode</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Personal dictionary</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 History</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Aa Large font</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Conversation mode">
+    <p class="note">Two people, two languages, one phone. Each one presses their own button and speaks, and the translation is read aloud to the other side.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l">Hebrew</span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Personal dictionary">
+    <p class="note">A word or phrase that you want translated the same way every time: a company name, a professional term, a nickname. The translator will use your translation each time.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="In the source (for example: Board)" aria-label="Word in the source" required>
+      <input id="tg-gl-b" placeholder="My translation (for example: management committee)" aria-label="Preferred translation" required>
+      <button class="btn btn-gold btn-sm" type="submit">Add</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="History">
+    <p class="note">Recent translations, saved on this device only. Tap one to bring it back to the screen.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Delete history</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Hebrew to English translation that doesn't sound like a machine</h2>
+  <p>Most people looking for a Hebrew to English translator need to write something real: an email to a company abroad, a message to customer service, a CV, a product description or a note to a friend. Word-for-word translation comes out ridiculous, so this translator works on whole sentences and returns natural English, with the right word order and expressions people actually use.</p>
+  <h3>Email in English, CV and cover letter</h3>
+  <p>Write in Hebrew the way you speak, and the translation turns it into polite, to-the-point English. Terms that come up often for you – the company name, the job title, a professional term – can be saved in the personal dictionary, and the translator will use them every time. So the Hebrew job title you saved always comes out as Project Manager, not one way one time and another way the next.</p>
+  <h3>Hear how to say it</h3>
+  <p>Before a phone call or meeting in English, press 🔊 and hear the sentence aloud, slowly or at normal speed. You can also press the microphone, say the sentence in Hebrew, and get it in English, ready to be read aloud. It also helps students preparing for an oral matriculation (Bagrut) exam.</p>
+  <h3>Double check: translate it back</h3>
+  <p>Want to make sure the translation says what you meant? Press ⇄, and the English goes back into the box and is translated back into Hebrew. If the meaning was kept, you can send it with peace of mind. In Chrome on a computer all this happens on your computer, so even a personal letter doesn't go to any server.</p>
+  <h3>English for work, studies and travel</h3>
+  <p>Beyond emails, the translator also helps with small everyday things: writing a product review, asking a question in an English forum, sending a message to a host abroad, or preparing sentences before a flight. History keeps what you translated on your device, so you can return to a sentence you sent yesterday, copy it again and send it on WhatsApp in one click. And for those who find reading hard, there is a "Large font" button.</p>
+  <h3>How to use it: Hebrew to English translation in three steps</h3>
+  <p>Type, paste, speak or photograph the text in the top box. Check that the source and target languages are right – on this page they are already set. The translation appears in the second box, and from there you can copy it, hear it aloud or send it on WhatsApp. If something didn't come out well, fix the source and translate again.</p>
+  <h3>All the translator's tools on one page</h3>
+  <p>Next to the text box there is a microphone for voice dictation and a 📷 button for translating from a picture or photo. Next to the translation there are buttons to read it aloud, copy it and send it on WhatsApp. In "Conversation mode" two people speak, each in their own language, and hear the translation. In the "Personal dictionary" you save terms and names that come up often, so they are always translated the same way. And History keeps your recent translations on your device only.</p>
+  <h3>Tips for a more accurate translation</h3>
+  <p>Write short, complete sentences, with a full stop at the end of each. Avoid abbreviations and slang that only people who know you understand. It is worth saving names of people, companies and places in the personal dictionary. A long text is best translated paragraph by paragraph, which makes each part easier to check. And with an important document – a contract, a medical document or an official document – the translation here helps you understand it, but for signing or submitting you need a professional translator.</p>
+  <h3>Who the Hebrew to English translator is for</h3>
+  <p>For school and university students, new immigrants and their families, business owners writing to clients and suppliers, travellers, and anyone who received a message or document in a language they don't read. The buttons, explanations and examples on this page are in English, so you don't need to know Hebrew well to use the translator.</p>
+  <h3>Privacy, price and limits</h3>
+  <p>The translator is free, with no sign-up and no ads. In Chrome on a computer the translation is done on your computer, and the text doesn't leave it. On a phone there is a generous daily quota. There is no app to install: the page works in the browser on your phone and computer, and you can bookmark it and come back whenever you need.</p>
+  <h3>More translation pages</h3>
+  <p><a class="gold" href="/kelim/tochen/tirgum/en/">English to Hebrew translation</a> · <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/">Arabic to Hebrew translation (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-aravit/">Hebrew to Arabic translation (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/">Russian to Hebrew translation (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/mitzlema/en/">Camera translation</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/">Hebrew to Russian translation (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/">French to Hebrew translation (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/">Spanish to Hebrew translation (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/">Amharic to Hebrew translation (Hebrew)</a> · <a class="gold" href="/kelim/tochen/tirgum/koli/en/">Voice translation</a> · <a class="gold" href="/kelim/tochen/tirgum/mismachim/">Document translation (Hebrew)</a>. And to transcribe a recording before translating – <a class="gold" href="/kelim/tamlul/en/">the transcription tool</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I translate from Hebrew to English for free?</summary><p>Type or paste the Hebrew text in the top box, and the English translation appears right away in the second box. There is no sign-up and no payment. You can copy it, hear it aloud or send it on WhatsApp.</p></details>
+  <details><summary>Is the translation suitable for a formal email or a CV?</summary><p>Yes. The translator translates by meaning and returns natural English. For a CV it is worth saving your job title and professional terms in the personal dictionary, and reading through the result once before sending.</p></details>
+  <details><summary>Can I speak Hebrew and get English?</summary><p>Yes. Press the microphone and speak Hebrew. The text is written as you speak and translated into English. The read-aloud button plays the English.</p></details>
+  <details><summary>How do I check that the translation is correct?</summary><p>Press ⇄: the English moves to the top box and is translated back into Hebrew. If the meaning was kept, the translation is good.</p></details>
+  <details><summary>Is there a limit on text length?</summary><p>In Chrome on a computer there is no limit, because the translation is done on your computer. On a phone you can translate up to a few thousand characters at a time, with a generous daily quota.</p></details>
+  <details><summary>Is the Hebrew to English translator here really free?</summary><p>Yes. The translator is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does the translator work on a phone?</summary><p>Yes. The page works in the browser on your phone and computer, with no app to install. You can also speak into the microphone and photograph text.</p></details>
+  <details><summary>Do you keep my translations?</summary><p>Translation history is saved on your device only. In Chrome on a computer the translation itself is also done on your computer.</p></details>
+  <details><summary>Can I rely on the translation for an official document?</summary><p>The translation is good for understanding and corresponding. For a legal, medical or official document that you submit or sign, you need a professional translator.</p></details>
+</section>
+<!--/seo-txt-->
