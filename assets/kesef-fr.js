@@ -1545,7 +1545,7 @@
     drawKinds();
     fetch('/kesef/kranot.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       D = d; d.funds.forEach(function (f) { byId[f.i] = f; });
-      $('f-src').textContent = 'Données ' + d.source + ', à jour à fin ' + per(d.period) + '. ' + d.funds.length + ' filières.';
+      $('f-src').innerHTML = 'Données <span lang="he" dir="rtl">' + esc(d.source) + '</span>, à jour à fin ' + per(d.period) + '. ' + d.funds.length + ' filières.';
       drawCorps(); drawMine();
     }).catch(function () { $('f-src').textContent = 'Impossible de charger les données. Vérifiez la connexion et actualisez la page.'; });
   })();
