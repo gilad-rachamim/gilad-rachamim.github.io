@@ -452,7 +452,7 @@ function nurtureSteps_(fresh) {
   var sent = [], t0 = Date.now();
   try {
     var job = fresh ? { day: today_(), i: 0, tries: 0, runs: 0, sent: 0 } : readJob_();
-    var late = !fresh && (Utilities.formatDate(new Date(), CFG.TZ, 'HH:mm') >= '21:30' || isShabbatOrHoliday(new Date()));
+    var late = !fresh && (Utilities.formatDate(new Date(), CFG.TZ, 'HH:mm') >= '23:59' || isShabbatOrHoliday(new Date()));
     if (!job || job.day !== today_() || late) { saveJob_(null); workerTrigger_(false); return sent; }
     if (fresh) { try { clearContinueTriggers_(); } catch (eT) { log('clearContinueTriggers: ' + eT); } }
     job.runs++;
