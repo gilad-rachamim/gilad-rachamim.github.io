@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "miluim_tagmul_fr",
+ "title": "Indemnité miluim 2026 : calculez le montant par jour de réserve",
+ "description": "Indemnité miluim 2026 : calculateur gratuit pour salarié, indépendant ou étudiant, avec les 40 % en plus, le minimum et le maximum. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/miluim-tagmul.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien paie-t-on pour un jour de miluim en 2026 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le salaire brut des 3 mois précédant le service divisé par 90, au minimum 328,76 ₪ et au maximum 1 730,33 ₪ par jour. Un salaire de 15 000 ₪ par mois donne 500 ₪ par jour.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que le supplément de 40 % de l'indemnité miluim ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Des jours ajoutés selon le reste de la division des jours de service par 7 : 0,4 jour pour chaque jour du reste jusqu'à 5, et un jour entier pour un reste de 6. C'est pourquoi 20 jours de service sont payés comme 21.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est l'indemnité miluim minimale et maximale ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Minimum 328,76 ₪ par jour (9 863 ₪ par mois) et maximum 1 730,33 ₪ par jour (51 910 ₪ par mois), depuis le 1er janvier 2026.\"}}, {\"@type\": \"Question\", \"name\": \"Combien reçoit un étudiant pour le miluim ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L'étudiant ou la personne qui ne travaillait pas avant le service reçoit le montant minimal, 328,76 ₪ par jour, auquel s'ajoutent les jours supplémentaires.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calcule-t-on l'indemnité miluim d'un indépendant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"D'après les acomptes versés au Bitouah Leoumi sur les 3 mois précédant le service, divisés par 90, plus une compensation de 25 %. L'indemnité et la compensation réunies ne dépassent pas l'indemnité maximale.\"}}, {\"@type\": \"Question\", \"name\": \"L'indemnité miluim est-elle imposable ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. L'impôt sur le revenu et les cotisations sociales sont déduits de l'indemnité : le net est donc inférieur au montant du calculateur.\"}}, {\"@type\": \"Question\", \"name\": \"Le calculateur est-il gratuit, et mes données sont-elles conservées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gratuit, sans limite, sans inscription et sans publicité. Le calcul se fait dans votre navigateur et les données ne sont envoyées à aucun serveur.\"}}]}</script>",
+ "foot": "<script src=\"/assets/miluim-tagmul-fr.js\" defer></script>",
+ "og_title": "Indemnité miluim : combien allez-vous toucher ?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Armée et milouim",
+   "/kelim/miluim/fr/"
+  ],
+  [
+   "Indemnité miluim",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Indemnité miluim 2026 : le calculateur</h1>
+  <p class="sub">Saisissez votre salaire et vos jours de service, et voyez combien le Bitouah Leoumi (assurance nationale) paie pour le miluim (réserve militaire), jours supplémentaires compris. Montant brut, avant impôt.</p>
+</header>
+
+<div class="tool" id="tg-tool">
+  <div class="tg-type" role="group" aria-label="Situation professionnelle avant le service"><button type="button" class="btn btn-line btn-sm" data-type="s" aria-pressed="true">Salarié</button><button type="button" class="btn btn-line btn-sm" data-type="a" aria-pressed="false">Indépendant</button><button type="button" class="btn btn-line btn-sm" data-type="m" aria-pressed="false">Étudiant ou sans emploi</button></div>
+  <div class="field" id="tg-inc-f"><label for="tg-inc" id="tg-inc-l">Salaire brut mensuel moyen sur les 3 mois précédant le service (₪)</label><input id="tg-inc" type="text" inputmode="decimal" autocomplete="off" value="15000" dir="ltr"></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="tg-days">Jours complets de miluim</label><input id="tg-days" type="text" inputmode="numeric" autocomplete="off" value="20" dir="ltr"></div>
+    <div class="field"><label for="tg-half">Demi-journées (jusqu'à 6 heures)</label><input id="tg-half" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div>
+  <div id="tg-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Indemnité miluim estimée, en brut :</span><br><b class="ns-big" id="tg-total"></b><br><span id="tg-note"></span></div>
+    <table class="ns-tbl tg-tbl"><tbody>
+      <tr><th scope="row">Indemnité par jour</th><td id="tg-daily"></td></tr>
+      <tr><th scope="row">Jours supplémentaires (40 %)</th><td id="tg-extra"></td></tr>
+      <tr><th scope="row">Jours payés</th><td id="tg-paid"></td></tr>
+      <tr><th scope="row">Indemnité</th><td id="tg-tag"></td></tr>
+      <tr id="tg-comp-r" hidden><th scope="row">Compensation pour indépendant (25 %)</th><td id="tg-comp"></td></tr>
+    </tbody></table>
+    <p class="tg-actions"><button type="button" class="btn btn-line btn-sm" id="tg-copy">Copier le résultat</button> <span id="tg-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Estimation uniquement, en brut avant impôt, d'après le site du Bitouah Leoumi. Le montant réel est fixé par le Bitouah Leoumi. Ceci n'est pas un conseil juridique.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculateur d'indemnité miluim 2026 :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+  <nav class="gr-links" aria-label="Outils similaires"><a href="/kelim/miluim/yamim/fr/">📅 Compteur de jours de miluim</a> · <a href="/kelim/miluim/maanak-shichrur/">Prime de libération (en hébreu)</a> · <a href="/kelim/miluim/tziyud/fr/">Liste d'équipement</a> · <a href="/kesef/bruto-neto/fr/">💼 Brut / net</a> · <a href="/kelim/miluim/fr/">Tous les outils armée et miluim</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Indemnité miluim 2026 : ce que le Bitouah Leoumi paie par jour de service</h2>
+  <p>Pour chaque jour de miluim, le Bitouah Leoumi verse une indemnité qui remplace le revenu du travail. Le salarié la reçoit par son employeur, avec son salaire ; l'indépendant, l'étudiant ou la personne sans emploi la reçoivent directement sur leur compte bancaire. Le calculateur ci-dessus calcule l'indemnité journalière, les jours supplémentaires et le montant total, selon les règles et les montants en vigueur depuis le 1er janvier 2026. Il est gratuit, sans inscription et sans publicité. Pour compter les jours eux-mêmes, il y a <a href="/kelim/miluim/yamim/fr/">le calculateur de miluim : compteur de jours de réserve</a>.</p>
+  <h2>Comment l'indemnité miluim est calculée pour un salarié</h2>
+  <p>Pour un salarié, on prend le salaire brut des trois mois précédant le service et on le divise par 90. C'est l'indemnité journalière. Par exemple, un salaire de 15 000 ₪ par mois donne 45 000 ₪ sur trois mois, soit 500 ₪ par jour. On multiplie ensuite par le nombre de jours, après avoir ajouté les jours supplémentaires.</p>
+  <h2>Minimum et maximum de l'indemnité miluim 2026</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col"></th><th scope="col">Par jour</th><th scope="col">Par mois</th></tr></thead><tbody><tr><td>Indemnité minimale</td><td>328.76 ₪</td><td>9,863 ₪</td></tr><tr><td>Indemnité maximale</td><td>1,730.33 ₪</td><td>51,910 ₪</td></tr></tbody></table>
+  <p>Celui dont le salaire journalier est inférieur au minimum reçoit le minimum, et celui dont le salaire dépasse le plafond reçoit le plafond. Les étudiants et les personnes qui ne travaillaient pas avant le service reçoivent le montant minimal, soit 328,76 ₪ par jour.</p>
+  <h2>Les 40 % en plus : pourquoi 20 jours de miluim sont payés comme 21</h2>
+  <p>L'indemnité miluim comprend le salaire journalier et un supplément de 40 %, mais ce supplément n'est pas payé sur tous les jours de service. On divise le nombre de jours de miluim par 7, et le supplément dépend du reste de la division.</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Reste de la division par 7</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><td>Jours supplémentaires</td><td>0</td><td>0.4</td><td>0.8</td><td>1.2</td><td>1.6</td><td>2</td><td>1</td></tr></tbody></table>
+  <p>D'après l'exemple du Bitouah Leoumi, 20 jours de service correspondent à 14 jours avec un reste de 6 ; on paie donc 21 jours : 20 jours effectifs et un jour supplémentaire. Une semaine complète de 7 jours est payée comme 7 jours.</p>
+  <h2>Demi-journée de miluim</h2>
+  <p>Pour un service d'une demi-journée, jusqu'à 6 heures, trajets compris, on paie la moitié de l'indemnité journalière. Le paiement n'a lieu que sur attestation spéciale de l'armée. Dans le calculateur, les demi-journées se saisissent dans un champ séparé.</p>
+  <h2>Indemnité miluim pour un indépendant</h2>
+  <p>Pour un indépendant, l'indemnité est calculée d'après les acomptes déclarés au Bitouah Leoumi sur les trois mois précédant le service, divisés par 90. L'acompte mensuel correspond au revenu annuel brut divisé par 12 : un revenu de 27 000 ₪ par an, par exemple, donne un acompte de 2 250 ₪ par mois. Une fois l'avis d'imposition de l'année reçu, l'indemnité est recalculée. En plus de l'indemnité, l'indépendant reçoit une compensation de 25 %, et l'indemnité et la compensation réunies ne dépassent pas l'indemnité maximale. Le calculateur calcule aussi bien la compensation que le plafond.</p>
+  <h2>Exemples d'indemnité miluim selon le salaire</h2>
+  <table class="ns-tbl"><thead><tr><th scope="col">Situation</th><th scope="col">Indemnité par jour</th><th scope="col">20 jours (21 payés)</th></tr></thead><tbody><tr><td>Étudiant</td><td>328.76 ₪</td><td>6,903.96 ₪</td></tr><tr><td>Salaire de 10 000 ₪</td><td>333.33 ₪</td><td>7,000 ₪</td></tr><tr><td>Salaire de 15 000 ₪</td><td>500 ₪</td><td>10,500 ₪</td></tr><tr><td>Salaire de 25 000 ₪</td><td>833.33 ₪</td><td>17,500 ₪</td></tr><tr><td>Salaire de 60 000 ₪</td><td>1 730,33 ₪ (plafond)</td><td>36,336.93 ₪</td></tr></tbody></table>
+  <h2>Qui paie l'indemnité et quand</h2>
+  <p>Au salarié, l'employeur verse l'indemnité avec le salaire, puis se la fait rembourser par le Bitouah Leoumi. L'indépendant, l'étudiant et la personne sans emploi déposent la déclaration, et l'indemnité leur est versée directement. L'indemnité est soumise à l'impôt sur le revenu et aux cotisations sociales : le montant net est donc inférieur à celui du calculateur. Vous pouvez estimer le net avec<a href="/kesef/bruto-neto/fr/">Calculateur brut net</a>.</p>
+  <h2>Autres primes pour les réservistes</h2>
+  <p>Au-delà de l'indemnité du Bitouah Leoumi, les réservistes qui effectuent un service prolongé ont droit à des primes et avantages supplémentaires de l'État et de Tsahal, selon le nombre de jours et la période. Leurs montants et conditions changent au gré des décisions du gouvernement, et ils ne sont donc pas inclus dans ce calculateur. Vérifiez-les sur le site du miluim de Tsahal et sur celui du Bitouah Leoumi.</p>
+  <h2>Autres outils pour les réservistes</h2>
+  <p>Avant de partir pour une période de service, consultez la <a href="/kelim/miluim/tziyud/fr/">liste d'équipement pour le miluim</a> et laissez à la famille <a href="/kelim/miluim/bait/fr/">une fiche pour la maison</a>. Celui qui termine son service régulier peut calculer la<a href="/kelim/miluim/maanak-shichrur/">prime de libération et le pikadon (dépôt) (en hébreu)</a>, et la vérification de la fiche de paie après le retour au travail se fait avec le<a href="/kesef/tlush/fr/">vérificateur de fiche de paie</a>. Tous les outils se trouvent sur<a href="/kelim/miluim/fr/">la page Armée et miluim</a>.</p>
+  <h2>Sources des données</h2>
+  <p>Les données proviennent du site du Bitouah Leoumi : la page <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx" rel="noopener" target="_blank">Montant de l'indemnité</a> (montants à compter du 1.1.2026), la page <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/hefreshimLeatzmayi.aspx" rel="noopener" target="_blank">Compensation pour le travailleur indépendant</a> et la page <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/default.aspx" rel="noopener" target="_blank">Indemnité miluim</a>. Elles ont été vérifiées le 3 décembre 2026. Il existe aussi <a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/Calculator.aspx" rel="noopener" target="_blank">un calculateur du Bitouah Leoumi</a>.</p>
+  <p>Le calculateur est gratuit, sans limite, sans inscription et sans publicité, et le calcul se fait dans votre navigateur. Il fait partie du projet des outils de Gilad Rachamim, un projet de hessed (bienfaisance) à but non lucratif.</p>
+  <p>Quelqu'un dans votre unité ou votre famille est plus à l'aise en russe ? <a href="/kelim/miluim/ru/" hreflang="ru">Calculateur et explications sur le miluim en russe (en hébreu)</a> (<span lang="ru" dir="ltr">милуим на русском</span>).</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Combien paie-t-on pour un jour de miluim en 2026 ?</summary><p>Le salaire brut des 3 mois précédant le service divisé par 90, au minimum 328,76 ₪ et au maximum 1 730,33 ₪ par jour. Un salaire de 15 000 ₪ par mois donne 500 ₪ par jour.</p></details>
+  <details><summary>Qu'est-ce que le supplément de 40 % de l'indemnité miluim ?</summary><p>Des jours ajoutés selon le reste de la division des jours de service par 7 : 0,4 jour pour chaque jour du reste jusqu'à 5, et un jour entier pour un reste de 6. C'est pourquoi 20 jours de service sont payés comme 21.</p></details>
+  <details><summary>Quelle est l'indemnité miluim minimale et maximale ?</summary><p>Minimum 328,76 ₪ par jour (9 863 ₪ par mois) et maximum 1 730,33 ₪ par jour (51 910 ₪ par mois), depuis le 1er janvier 2026.</p></details>
+  <details><summary>Combien reçoit un étudiant pour le miluim ?</summary><p>L'étudiant ou la personne qui ne travaillait pas avant le service reçoit le montant minimal, 328,76 ₪ par jour, auquel s'ajoutent les jours supplémentaires.</p></details>
+  <details><summary>Comment calcule-t-on l'indemnité miluim d'un indépendant ?</summary><p>D'après les acomptes versés au Bitouah Leoumi sur les 3 mois précédant le service, divisés par 90, plus une compensation de 25 %. L'indemnité et la compensation réunies ne dépassent pas l'indemnité maximale.</p></details>
+  <details><summary>L'indemnité miluim est-elle imposable ?</summary><p>Oui. L'impôt sur le revenu et les cotisations sociales sont déduits de l'indemnité : le net est donc inférieur au montant du calculateur.</p></details>
+  <details><summary>Le calculateur est-il gratuit, et mes données sont-elles conservées ?</summary><p>Gratuit, sans limite, sans inscription et sans publicité. Le calcul se fait dans votre navigateur et les données ne sont envoyées à aucun serveur.</p></details>
+</section>
+<!--/seo-txt-->

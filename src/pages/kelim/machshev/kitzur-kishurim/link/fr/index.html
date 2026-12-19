@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_kitzur_link_fr",
+ "title": "Raccourcir un lien gratuit : Instagram, TikTok, Facebook",
+ "description": "Raccourcir un lien gratuitement : collez un lien long, obtenez un lien court à votre nom, pour Instagram et TikTok. Sans inscription ni pub, il n'expire pas.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment raccourcir un lien pour Instagram ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez le long lien dans le champ en haut de la page, choisissez un nom si vous le souhaitez, puis cliquez sur « Raccourcir ». Copiez le lien court et collez-le dans votre bio.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on changer la destination du lien sans le remplacer dans la bio ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. « Modifier la destination », sur la fiche du lien, remplace l'adresse vers laquelle il mène, et le lien court reste tel quel.\"}}, {\"@type\": \"Question\", \"name\": \"Le lien court est-il vraiment gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Aucun paiement, aucune inscription, aucune publicité, et le lien n'expire pas.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on créer un lien en hébreu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, vous pouvez choisir un nom en hébreu. Dans certaines applications, il apparaîtra comme une suite de signes % une fois copié ; un nom en lettres latines est donc plus net partout.\"}}, {\"@type\": \"Question\", \"name\": \"Comment voir combien de personnes ont cliqué sur le lien ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur « Clics » sur la fiche du lien : vous verrez le total, les 7 derniers jours et un graphique sur 30 jours.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de liens peut-on raccourcir à la fois ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu'à 20, dans l'onglet « Plusieurs liens », un par ligne.\"}}, {\"@type\": \"Question\", \"name\": \"Le lien fonctionnera-t-il aussi sur TikTok et Facebook ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. C'est un lien ordinaire qui ouvre la destination : il fonctionne donc dans toute application, sur un site et dans un message.\"}}, {\"@type\": \"Question\", \"name\": \"Comment supprimer un lien que j'ai créé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sur la fiche du lien, cliquez sur « Supprimer ». Toute personne qui cliquera ensuite verra un message indiquant que le lien a été supprimé.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-fr.js\" defer></script>",
+ "og_title": "Raccourcir un lien gratuit pour Instagram, TikTok et Facebook",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone",
+   "/kelim/machshev/fr/"
+  ],
+  [
+   "Raccourcir un lien",
+   "/kelim/machshev/kitzur-kishurim/fr/"
+  ],
+  [
+   "Raccourcir un link",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Raccourcir un lien gratuit, sans inscription et sans publicité</h1>
+  <p class="sub">Un lien long devient un lien court au nom de votre choix, prêt pour la bio Instagram, TikTok et vos messages. Et le lien reste valable pour toujours.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Gratuit, sans inscription, sans publicité et sans limite. Le lien court n’expire pas, et vous voyez combien de fois il a été cliqué.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Un lien</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Plusieurs liens</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Collez ici le lien long</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Coller</button></div>
+      <label for="kz-alias">Votre propre nom pour le lien (facultatif)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex. : menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Raccourcir le lien</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">Un lien par ligne (20 maximum)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Tout raccourcir</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Numéro de téléphone WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Message prérempli (facultatif)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Bonjour, je souhaite des informations sur…"></textarea>
+      <label for="kz-wa-alias">Votre propre nom pour le lien (facultatif)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex. : whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Créer un lien court WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Mes liens</h2>
+    <p class="kz-hint">La liste est enregistrée dans ce navigateur seulement. Pour gérer un lien depuis un autre appareil, utilisez le « lien de gestion » de chaque fiche.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Signaler un lien court dangereux ou trompeur</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">Le lien court à signaler</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Envoyer le signalement</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/fr/">Besoin d’un QR code avec couleurs et logo ? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment raccourcir un lien pour les réseaux sociaux</h2>
+  <p>La plupart des gens cherchent à raccourcir un lien quand ils n'ont qu'un seul endroit où l'écrire : la bio Instagram, le profil TikTok, la description d'une vidéo ou un message dans un groupe. À tous ces endroits, un long lien rempli de points d'interrogation, de signes % et de chiffres fait désordre et rebute. Sur cette page, vous collez le lien et vous obtenez en une seconde un lien court et propre, à copier et coller. Le tout gratuitement, sans inscription et sans publicité.</p>
+  <h3>Un lien pour la bio Instagram</h3>
+  <p>Instagram permet d'afficher une adresse dans la bio : autant qu'elle soit efficace. Choisissez un nom à vous, par exemple celui de votre entreprise ou de votre page, et le lien ressemblera à un nom plutôt qu'à une suite de lettres. Quand une nouvelle promotion commence, inutile de toucher à la bio : ouvrez « Modifier la destination » et changez l'adresse vers laquelle le lien mène ; le lien court, lui, ne change pas.</p>
+  <h3>Un lien pour le profil TikTok</h3>
+  <p>Sur TikTok, le lien du profil est parfois le seul moyen d'amener les gens vers une boutique, un formulaire ou un groupe. Un lien court est facile à taper, même pour quelqu'un qui regarde la vidéo sur un téléphone et doit saisir le lien sur un autre appareil. Et avec un code QR, vous pouvez aussi l'afficher dans la vidéo elle-même.</p>
+  <h3>Un lien sur Facebook et dans les groupes</h3>
+  <p>Dans les groupes et les publications Facebook, on partage des liens vers des événements, des formulaires d'inscription et des documents. Un lien court laisse plus de place au texte et risque moins d'être coupé au milieu. Si vous le diffusez à plusieurs endroits, vous pouvez créer un lien distinct pour chacun et voir ainsi lequel a reçu le plus de clics.</p>
+  <h3>Raccourcir plusieurs liens en une seule fois</h3>
+  <p>Si vous préparez une liste de liens, par exemple pour une newsletter ou un tableau, passez à l'onglet « Plusieurs liens » et collez jusqu'à 20 liens, un par ligne. Vous obtenez un tableau avec le lien d'origine et le lien court, et un bouton pour tout copier. Un lien non valide est signalé, les autres sont raccourcis normalement.</p>
+  <h3>Qui a cliqué ? Compter les clics sans compte</h3>
+  <p>Chaque lien a un bouton « Clics » avec le total, les 7 derniers jours et un graphique sur 30 jours. Vous voyez ainsi si votre publication a amené du monde, sans vous connecter à aucun service. Les robots d'aperçu ne sont pas comptés.</p>
+  <h3>Un lien court en hébreu</h3>
+  <p>Vous pouvez choisir un nom en hébreu, comme s.hakelim.com/<span lang="he" dir="rtl">מבצע</span> (« promo »), et pas seulement en lettres latines. Certaines applications affichent le lien en hébreu tel quel, d'autres le transforment en une suite de signes % quand on le copie. Si vous voulez un lien net partout, choisissez un nom en lettres latines. La page vérifie pendant la saisie si le nom est libre.</p>
+  <h3>Quelques conseils pour bien nommer son lien</h3>
+  <p>Un nom court et clair fonctionne le mieux : le nom de l'entreprise, celui de la campagne ou un mot que l'on prononce facilement. Le trait d'union est permis, mais pas au début ni à la fin. Évitez les noms de grandes entreprises : ils sont bloqués pour empêcher l'usurpation. Et conservez le « lien de gestion » de chaque lien important, afin de pouvoir le modifier depuis un autre appareil.</p>
+  <p>Pour en savoir plus sur l'outil complet (code QR, aperçu et signalement d'un lien dangereux), voyez<a href="/kelim/machshev/kitzur-kishurim/fr/">Raccourcir un lien</a>. Pour envoyer un lien sur WhatsApp, il y a <a href="/kelim/machshev/kitzur-kishurim/whatsapp/">le raccourcisseur de liens WhatsApp (en hébreu)</a>, ainsi que <a href="/kelim/machshev/kitzur-kishurim/url/fr/">le raccourcissement d'adresses web</a>. Pour un code QR à imprimer, il existe <a href="/esek/qr/fr/">un outil dédié</a>, et pour savoir ce qui est conservé ou non, voyez<a href="/kelim/pratiut/">la page de confidentialité (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment raccourcir un lien pour Instagram ?</summary><p>Collez le long lien dans le champ en haut de la page, choisissez un nom si vous le souhaitez, puis cliquez sur « Raccourcir ». Copiez le lien court et collez-le dans votre bio.</p></details>
+  <details><summary>Peut-on changer la destination du lien sans le remplacer dans la bio ?</summary><p>Oui. « Modifier la destination », sur la fiche du lien, remplace l'adresse vers laquelle il mène, et le lien court reste tel quel.</p></details>
+  <details><summary>Le lien court est-il vraiment gratuit ?</summary><p>Oui. Aucun paiement, aucune inscription, aucune publicité, et le lien n'expire pas.</p></details>
+  <details><summary>Peut-on créer un lien en hébreu ?</summary><p>Oui, vous pouvez choisir un nom en hébreu. Dans certaines applications, il apparaîtra comme une suite de signes % une fois copié ; un nom en lettres latines est donc plus net partout.</p></details>
+  <details><summary>Comment voir combien de personnes ont cliqué sur le lien ?</summary><p>Cliquez sur « Clics » sur la fiche du lien : vous verrez le total, les 7 derniers jours et un graphique sur 30 jours.</p></details>
+  <details><summary>Combien de liens peut-on raccourcir à la fois ?</summary><p>Jusqu'à 20, dans l'onglet « Plusieurs liens », un par ligne.</p></details>
+  <details><summary>Le lien fonctionnera-t-il aussi sur TikTok et Facebook ?</summary><p>Oui. C'est un lien ordinaire qui ouvre la destination : il fonctionne donc dans toute application, sur un site et dans un message.</p></details>
+  <details><summary>Comment supprimer un lien que j'ai créé ?</summary><p>Sur la fiche du lien, cliquez sur « Supprimer ». Toute personne qui cliquera ensuite verra un message indiquant que le lien a été supprimé.</p></details>
+</section>
+<!--/seo-txt-->

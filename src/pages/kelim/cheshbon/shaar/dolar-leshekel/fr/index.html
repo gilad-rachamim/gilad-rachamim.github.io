@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "cheshbon_shaar_usd_fr",
+ "title": "Dollar en shekel : convertisseur au taux du jour, gratuit",
+ "description": "Dollar en shekel et shekel en dollar au taux représentatif de la Banque d'Israël, du jour ou de toute date. Résultat immédiat, gratuit et sans publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment convertir des dollars en shekels ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multipliez le montant en dollars par le cours du dollar. Dans le convertisseur de la page, saisissez le montant : le résultat en shekels s'affiche immédiatement, au taux représentatif de la Banque d'Israël.\"}}, {\"@type\": \"Question\", \"name\": \"Quel est le cours du dollar aujourd'hui ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le dernier taux représentatif s'affiche en haut de la page, avec sa date de publication. Le vendredi, le Chabbat et les jours de fête, le dernier taux publié reste affiché.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi ma carte bancaire a-t-elle été débitée davantage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les sociétés de cartes et les banques convertissent à un taux qui inclut une commission et une marge : le débit est donc un peu supérieur au taux représentatif.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on convertir des shekels en dollars ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Dans le champ « Sens », choisissez « Du shekel vers la devise » pour savoir combien de dollars vaut la somme en shekels.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on vérifier selon la date d'une facture ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez la date et l'outil va chercher le taux représentatif de ce jour. Pour calculer l'écart entre le jour de la facture et celui du paiement, il y a le bouton « Écarts de change ».\"}}, {\"@type\": \"Question\", \"name\": \"La conversion dollar en shekel est-elle gratuite ici ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le convertisseur est gratuit, sans inscription ni publicité, et le nombre de conversions n'est pas limité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-fr.js\" defer></script><script src=\"/assets/cheshbon-shaar-fr.js\" defer></script>",
+ "og_title": "Dollar en shekel : au taux représentatif",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Comptables et conseillers fiscaux",
+   "/kelim/cheshbon/fr/"
+  ],
+  [
+   "Taux représentatif",
+   "/kelim/cheshbon/shaar/fr/"
+  ],
+  [
+   "Conversion dollar en shekel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Conversion dollar en shekel</h1>
+  <p class="sub">Saisissez un montant en dollars et découvrez ce qu'il vaut en shekels, au taux représentatif de la Banque d'Israël d'aujourd'hui ou de toute autre date.</p>
+</header>
+
+<div class="tool ch" id="shaar" data-cur="USD">
+  <div class="res" id="sh-today" aria-live="polite"><p class="hint">Chargement du taux représentatif…</p></div>
+
+  <div class="seg no-print" id="sh-mode" role="group" aria-label="Que voulez-vous faire ?">
+    <button type="button" data-v="conv" aria-pressed="true">Convertir un montant</button>
+    <button type="button" data-v="diff" aria-pressed="false">Écarts de change</button>
+    <button type="button" data-v="many" aria-pressed="false">Liste depuis Excel</button>
+  </div>
+
+  <form class="k-form" id="sh-conv" novalidate>
+    <div class="row2">
+      <div class="field"><label for="sh-amt">Montant</label><input id="sh-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="1,000"></div>
+      <div class="field"><label for="sh-cur">Devise</label><select id="sh-cur"></select></div>
+      <div class="field"><label for="sh-date">Au taux de la date</label><input id="sh-date" type="date"></div>
+      <div class="field"><label for="sh-dir">Sens</label><select id="sh-dir"><option value="to">De la devise vers le shekel</option><option value="from">Du shekel vers la devise</option></select></div>
+    </div>
+  </form>
+  <div class="res" id="sh-res" aria-live="polite"></div>
+
+  <form class="k-form" id="sh-diff" novalidate hidden>
+    <h2>Écarts de change entre la facture et le paiement</h2>
+    <div class="row2">
+      <div class="field"><label for="sd-amt">Montant en devise</label><input id="sd-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="sd-cur">Devise</label><select id="sd-cur"></select></div>
+      <div class="field"><label for="sd-d1">Date de la facture</label><input id="sd-d1" type="date"></div>
+      <div class="field"><label for="sd-d2">Date du paiement</label><input id="sd-d2" type="date"></div>
+    </div>
+  </form>
+  <div class="res" id="sd-res" aria-live="polite" hidden></div>
+
+  <form class="k-form" id="sh-many" novalidate hidden>
+    <h2>Liste de factures en devises</h2>
+    <div class="field"><label for="sm-list">Collez depuis Excel : date · montant · devise (USD, EUR, $, €) sur chaque ligne. Vous pouvez ajouter une description.</label>
+      <textarea id="sm-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="sm-go">Convertir toute la liste</button></div>
+    <p class="msg" id="sm-msg" aria-live="polite"></p>
+  </form>
+  <div id="sm-out" hidden></div>
+
+  <p class="src">Source : la Banque d'Israël, les taux représentatifs qu'elle publie chaque jour ouvré. Un jour sans taux (vendredi, Chabbat, fête, ou avant la publication du jour), on utilise le dernier taux représentatif publié auparavant, et l'outil indique sa date. Les taux passent par un petit serveur du site, car la Banque d'Israël ne permet pas au navigateur de les lire directement ; les montants saisis ne sont envoyés nulle part.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Le taux représentatif de la Banque d'Israël d'aujourd'hui et de toute date, avec convertisseur et écarts de change, gratuitement :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Convertisseur dollar en shekel au taux représentatif</h2>
+  <p>La conversion du dollar en shekel est l'un des calculs les plus courants : achat sur un site étranger, salaire ou facture en dollars, vacances ou loyer. Saisissez ici le montant en dollars : le convertisseur le multiplie par le taux représentatif de la Banque d'Israël et affiche le résultat en shekels, avec le taux et la date utilisés. Le taux représentatif est mis à jour chaque jour ouvré.</p>
+  <h3>Des shekels aux dollars, et à toute date</h3>
+  <p>Vous voulez savoir combien de dollars représente une somme en shekels ? Choisissez « Du shekel vers la devise ». Et s'il vous faut le taux d'un jour précis, par exemple celui de la facture ou du paiement, choisissez une date : l'outil va chercher le taux de ce jour, ou celui du dernier jour ouvré précédent.</p>
+  <h3>Combien est réellement débité de la carte ?</h3>
+  <p>Pour un achat par carte bancaire ou un change à la banque, le taux inclut généralement une commission de change et une marge : la somme réelle est donc un peu supérieure au résultat affiché ici. Le taux représentatif est la référence officielle : c'est d'après lui qu'on déclare à l'administration fiscale, et d'après lui que vous pouvez vérifier quelle commission on vous prélève.</p>
+  <h3>D'autres devises et calculs</h3>
+  <p>Le même convertisseur fonctionne aussi avec l'euro, la livre sterling et 11 autres devises : <a class="gold" href="/kelim/cheshbon/shaar/fr/">Convertisseur de devises shekel : dollar et taux représentatif</a> ainsi que<a class="gold" href="/kelim/cheshbon/shaar/euro/fr/">Taux de l'euro aujourd'hui</a>. Les entreprises disposent également du calcul des écarts de change entre facture et paiement, et de la conversion d'une liste entière depuis Excel. Et pour les pourcentages et la TVA : <a class="gold" href="/kesef/achuzim/fr/">Calculateur de pourcentages</a> ainsi que<a class="gold" href="/kesef/maam/fr/">Calculateur de TVA</a>.</p>
+  <h3>Exemple : combien font 100 dollars en shekels ?</h3>
+  <p>Si le taux représentatif est de 3,20 ₪ pour un dollar, 100 dollars valent 320 ₪ et 1 000 dollars valent 3 200 ₪. Dans l'autre sens, on divise : 500 ₪ divisés par 3,20 font environ 156 dollars. Avec le convertisseur ci-dessus, aucun calcul n'est nécessaire : saisissez le montant et le résultat apparaît au vrai taux du jour, avec sa date.</p>
+  <h3>Quand a-t-on besoin de convertir des dollars en shekels</h3>
+  <p>Quand vous achetez sur un site étranger et voulez savoir combien coûte le produit en shekels. Quand un client à l'étranger vous paie en dollars et qu'il faut l'enregistrer en shekels. Quand vous louez un logement à un prix indexé sur le dollar. Quand vous préparez un voyage et voulez savoir ce que vaut votre budget. Et en comptabilité, quand une facture en dollars est enregistrée au taux représentatif du jour de la facture.</p>
+  <h3>Taux représentatif, taux des virements et taux des espèces</h3>
+  <p>Il existe plusieurs taux du dollar. Le taux représentatif est un taux moyen publié par la Banque d'Israël, celui qui est admis dans les contrats et en comptabilité. La banque applique un taux d'achat et un taux de vente pour les virements et les chèques, et un autre pour les espèces. Chez les changeurs et les émetteurs de cartes, le taux est encore différent. Le convertisseur travaille au taux représentatif : le résultat est donc un bon point de comparaison. Si l'on vous propose un taux qui s'en éloigne beaucoup, demandez quelle commission est prélevée. Sur de grosses sommes, même un petit écart de taux représente beaucoup de shekels : cela vaut la peine de vérifier avant de convertir.</p>
+  <h3>Conseils avant de convertir une grosse somme</h3>
+  <p>Comparez plusieurs établissements et demandez toujours à la fois le taux et la commission. Vérifiez ici le taux représentatif du jour, pour savoir de combien s'en écarte l'offre reçue. Et notez le taux et la date de la conversion, pour les retrouver facilement par la suite.</p>
+  <h3>Comment lire le résultat</h3>
+  <p>Le résultat indique combien de shekels vaut le montant en dollars au taux représentatif. C'est un point de comparaison et non une offre de prix : la somme que vous recevrez ou paierez réellement dépend du taux et de la commission de celui qui effectue le change.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment convertir des dollars en shekels ?</summary><p>Multipliez le montant en dollars par le cours du dollar. Dans le convertisseur de la page, saisissez le montant : le résultat en shekels s'affiche immédiatement, au taux représentatif de la Banque d'Israël.</p></details>
+  <details><summary>Quel est le cours du dollar aujourd'hui ?</summary><p>Le dernier taux représentatif s'affiche en haut de la page, avec sa date de publication. Le vendredi, le Chabbat et les jours de fête, le dernier taux publié reste affiché.</p></details>
+  <details><summary>Pourquoi ma carte bancaire a-t-elle été débitée davantage ?</summary><p>Les sociétés de cartes et les banques convertissent à un taux qui inclut une commission et une marge : le débit est donc un peu supérieur au taux représentatif.</p></details>
+  <details><summary>Peut-on convertir des shekels en dollars ?</summary><p>Oui. Dans le champ « Sens », choisissez « Du shekel vers la devise » pour savoir combien de dollars vaut la somme en shekels.</p></details>
+  <details><summary>Peut-on vérifier selon la date d'une facture ?</summary><p>Oui. Choisissez la date et l'outil va chercher le taux représentatif de ce jour. Pour calculer l'écart entre le jour de la facture et celui du paiement, il y a le bouton « Écarts de change ».</p></details>
+  <details><summary>La conversion dollar en shekel est-elle gratuite ici ?</summary><p>Oui. Le convertisseur est gratuit, sans inscription ni publicité, et le nombre de conversions n'est pas limité.</p></details>
+</section>
+<!--/seo-txt-->

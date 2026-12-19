@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_kitzur_bitly_fr",
+ "title": "Bitly gratuit : l'alternative sans inscription",
+ "description": "Bitly gratuit : comprendre ce service et raccourcir un lien sans inscription, sans pub et sans formule payante. Nom en hébreu, code QR et suivi des clics.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"« Bitly » en hébreu, est-ce le même service ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. En hébreu, on écrit simplement le nom Bitly avec des lettres hébraïques ; c'est un service de raccourcissement bien connu. Cette page n'a aucun lien avec lui et n'émane pas de lui.\"}}, {\"@type\": \"Question\", \"name\": \"Cet outil appartient-il à Bitly ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C'est un outil distinct, celui du site d'outils, avec son propre serveur, et ses liens commencent par s.hakelim.com.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on raccourcir un lien sans compte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il n'y a ici aucune inscription : collez une adresse et vous obtenez un lien court. Votre navigateur conserve la liste des liens que vous avez créés.\"}}, {\"@type\": \"Question\", \"name\": \"Combien ça coûte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Rien. Il n'y a pas de formule payante, pas de publicité, et tout est ouvert à tous. Pour les autres services, consultez leurs sites.\"}}, {\"@type\": \"Question\", \"name\": \"Puis-je choisir mon propre nom de lien, même en hébreu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous pouvez choisir la terminaison du lien, même en lettres hébraïques ; si le nom est déjà pris, un message vous le signale.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on voir combien de personnes ont cliqué sur le lien ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Les clics sont comptés par jour, avec un graphique sur trente jours, sur la page de gestion du lien.\"}}, {\"@type\": \"Question\", \"name\": \"Le lien court expire-t-il au bout d'un certain temps ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Les liens n'expirent pas et le nombre de clics n'est pas limité. Vous pouvez modifier la destination ou supprimer le lien via le lien de gestion.\"}}, {\"@type\": \"Question\", \"name\": \"Quand un service payant comme Bitly vaut-il quand même la peine ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quand vous avez besoin de votre propre domaine, d'une gestion d'équipe, de connexions à des outils marketing ou de rapports avancés. Pour l'usage quotidien dans les groupes, sur des cartes et dans une petite entreprise, l'outil présenté ici suffit.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-fr.js\" defer></script>",
+ "og_title": "Bitly gratuit : une alternative en hébreu sans inscription",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone",
+   "/kelim/machshev/fr/"
+  ],
+  [
+   "Raccourcir un lien",
+   "/kelim/machshev/kitzur-kishurim/fr/"
+  ],
+  [
+   "Bitly en hébreu",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Bitly gratuit : ce que c'est, et l'alternative sans inscription</h1>
+  <p class="sub">Vous cherchez Bitly ? Voici un raccourcisseur de liens en hébreu, sans compte, sans publicité et sans formule payante.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Gratuit, sans inscription, sans publicité et sans limite. Le lien court n’expire pas, et vous voyez combien de fois il a été cliqué.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">Un lien</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Plusieurs liens</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Collez ici le lien long</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Coller</button></div>
+      <label for="kz-alias">Votre propre nom pour le lien (facultatif)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex. : menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Raccourcir le lien</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">Un lien par ligne (20 maximum)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Tout raccourcir</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">Numéro de téléphone WhatsApp</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Message prérempli (facultatif)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Bonjour, je souhaite des informations sur…"></textarea>
+      <label for="kz-wa-alias">Votre propre nom pour le lien (facultatif)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ex. : whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Créer un lien court WhatsApp</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">Mes liens</h2>
+    <p class="kz-hint">La liste est enregistrée dans ce navigateur seulement. Pour gérer un lien depuis un autre appareil, utilisez le « lien de gestion » de chaque fiche.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Signaler un lien court dangereux ou trompeur</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">Le lien court à signaler</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Envoyer le signalement</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/fr/">Besoin d’un QR code avec couleurs et logo ? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Bitly : ce que c'est et quand une alternative s'impose</h2>
+  <p>Bitly est l'un des services de raccourcissement de liens les plus connus au monde : on colle une longue adresse et l'on repart avec une adresse courte, facile à envoyer, imprimer et taper. Cette page n'a aucun lien avec Bitly et n'émane pas de l'entreprise. Elle s'adresse à ceux qui ont cherché ce nom et veulent comprendre de quoi il s'agit, et savoir qu'on peut aussi raccourcir un lien en hébreu, gratuitement, sans ouvrir de compte.</p>
+  <h3>Ce que fait un service comme Bitly</h3>
+  <p>Il raccourcit une adresse, permet de choisir sa terminaison, crée un code QR et indique combien de personnes ont cliqué. Ces services reposent généralement sur un compte, avec une formule gratuite et des formules payantes. Le contenu exact de chaque formule et les limites de la version gratuite changent de temps en temps : vérifiez donc les détails à jour sur le site de Bitly, sans vous fier à la page d'un tiers, pas même à celle-ci.</p>
+  <h3>Ce que vous obtenez ici à la place</h3>
+  <p>L'outil ci-dessus est une alternative en hébreu, réellement gratuite. Vous collez une adresse et obtenez un lien court sur s.hakelim.com, avec un code automatique ou un nom de votre choix, même en lettres hébraïques. Pas d'inscription, pas d'e-mail, pas de publicité, pas de page intermédiaire : celui qui clique arrive directement à destination. Toutes les fonctions sont ouvertes à tous, sans formule payante, car cela fait partie du projet de bienfaisance du site d'outils.</p>
+  <h3>Ce qui est inclus</h3>
+  <p>Un code QR à télécharger pour chaque lien. Le décompte des clics par jour, avec un graphique sur trente jours. La modification de la destination et la suppression à tout moment, grâce à un lien de gestion privé à conserver et ouvrir sur n'importe quel appareil. Un aperçu : ajoutez un + à la fin du lien court pour voir où il mène avant d'y aller. La possibilité de raccourcir jusqu'à vingt liens à la fois. Et un mode spécial pour les liens WhatsApp.</p>
+  <h3>Comment raccourcir un lien, en bref</h3>
+  <p>Collez l'adresse dans le champ, choisissez un nom si vous voulez, cliquez sur le bouton et copiez le résultat. Le lien n'expire pas et le nombre de clics n'est pas limité. Si vous voulez seulement un code QR, il y a aussi <a href="/esek/qr/fr/">le générateur de codes QR</a>, et pour un lien qui ouvre une discussion WhatsApp, il y a <a href="/kelim/tochen/kishur-wa/fr/">Un lien WhatsApp</a>.</p>
+  <h3>Quand Bitly est préférable</h3>
+  <p>En toute honnêteté : si vous avez besoin de votre propre domaine dans l'adresse courte, d'une gestion d'équipe à plusieurs utilisateurs, de connexions à des outils marketing ou de rapports avancés sur la durée, vous les trouverez dans des services payants, dont Bitly. Ici, l'adresse est toujours s.hakelim.com et il n'y a pas de compte partagé. Pour qui envoie des liens dans un groupe, imprime une carte de visite, gère une association ou une petite entreprise et veut simplement que cela marche, l'outil présenté ici suffit généralement.</p>
+  <h3>Quelle est la seule limite</h3>
+  <p>Pour protéger tout le monde : jusqu'à vingt nouveaux liens par heure et cent par jour pour chaque connexion. Au-delà, un message s'affiche et il faut réessayer plus tard. Les liens existants ne sont pas affectés.</p>
+  <h3>Sécurité</h3>
+  <p>Un lien court peut masquer sa destination, d'où des contrôles : les sites malveillants sont bloqués, chaque lien est revérifié une fois par jour, et un lien signalé plusieurs fois est désactivé. Avec n'importe quel service, mieux vaut vérifier tout lien court inconnu avec un + avant de l'ouvrir.</p>
+  <p>Pour l’outil complet, allez sur<a href="/kelim/machshev/kitzur-kishurim/fr/">Raccourcir un lien</a>. Voir aussi : <a href="/kelim/machshev/kitzur-kishurim/link/fr/">raccourcir un link</a>, <a href="/kelim/machshev/kitzur-kishurim/url/fr/">raccourcir une adresse</a> ainsi que<a href="/kelim/machshev/kitzur-kishurim/bechinam/fr/">Raccourcir un lien gratuitement</a>. Pour savoir ce qui est conservé, consultez<a href="/kelim/pratiut/">la page de confidentialité (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>« Bitly » en hébreu, est-ce le même service ?</summary><p>Oui. En hébreu, on écrit simplement le nom Bitly avec des lettres hébraïques ; c'est un service de raccourcissement bien connu. Cette page n'a aucun lien avec lui et n'émane pas de lui.</p></details>
+  <details><summary>Cet outil appartient-il à Bitly ?</summary><p>Non. C'est un outil distinct, celui du site d'outils, avec son propre serveur, et ses liens commencent par s.hakelim.com.</p></details>
+  <details><summary>Peut-on raccourcir un lien sans compte ?</summary><p>Oui. Il n'y a ici aucune inscription : collez une adresse et vous obtenez un lien court. Votre navigateur conserve la liste des liens que vous avez créés.</p></details>
+  <details><summary>Combien ça coûte ?</summary><p>Rien. Il n'y a pas de formule payante, pas de publicité, et tout est ouvert à tous. Pour les autres services, consultez leurs sites.</p></details>
+  <details><summary>Puis-je choisir mon propre nom de lien, même en hébreu ?</summary><p>Oui. Vous pouvez choisir la terminaison du lien, même en lettres hébraïques ; si le nom est déjà pris, un message vous le signale.</p></details>
+  <details><summary>Peut-on voir combien de personnes ont cliqué sur le lien ?</summary><p>Oui. Les clics sont comptés par jour, avec un graphique sur trente jours, sur la page de gestion du lien.</p></details>
+  <details><summary>Le lien court expire-t-il au bout d'un certain temps ?</summary><p>Non. Les liens n'expirent pas et le nombre de clics n'est pas limité. Vous pouvez modifier la destination ou supprimer le lien via le lien de gestion.</p></details>
+  <details><summary>Quand un service payant comme Bitly vaut-il quand même la peine ?</summary><p>Quand vous avez besoin de votre propre domaine, d'une gestion d'équipe, de connexions à des outils marketing ou de rapports avancés. Pour l'usage quotidien dans les groupes, sur des cartes et dans une petite entreprise, l'outil présenté ici suffit.</p></details>
+</section>
+<!--/seo-txt-->
