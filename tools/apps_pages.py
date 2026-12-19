@@ -119,6 +119,33 @@ def split(apps):
     return live, [a for a in apps if a["status"] == "soon"], [a for a in apps if a["status"] == "testing"]
 
 
+# 19.12.2026 (גילעד): הייחוד בולט – כל האפליקציות בחינם, בלי הגבלה, הרשמה ופרסומות. מדבר רק על האפליקציות (באתר יש גם קורס וחנות).
+FREE_CSS = ("<style>.ap-free{max-width:66rem;width:calc(100% - 1.2rem);box-sizing:border-box;margin:1rem auto;padding:1.4rem 1rem;border-radius:20px;background:#3b0d8f;color:#fff;text-align:center}"
+            ".ap-free h2{margin:0 0 .8rem;color:#fff;font-size:clamp(1.55rem,6.5vw,2.4rem);line-height:1.25}"
+            ".ap-free ul{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;list-style:none;margin:0 auto .8rem;padding:0;max-width:34rem}"
+            ".ap-free li{margin:0;background:#ffd23f;color:#1f1300;border-radius:14px;padding:.6rem .3rem;font-weight:900;font-size:clamp(1.1rem,5vw,1.45rem)}"
+            ".ap-free p{margin:.4rem auto;max-width:38rem;color:#fff;font-weight:700;line-height:1.55}"
+            ".ap-free small{display:block;margin-top:.5rem;color:#e9ddff;font-size:.85rem}"
+            ".ap-free a{display:inline-block;margin-top:.5rem;padding:.7rem 1.4rem;border-radius:99px;background:#fff;color:#3b0d8f;font-weight:900;text-decoration:none}</style>")
+
+
+def free_block(live, button):
+    if not all(all_flag(live, f) for f in ("free", "unlimited", "no_signup", "no_ads")):
+        return ""
+    chips = "".join(f"<li>{t}</li>" for t in SLOGAN.split(", "))
+    notes = " ".join(a["limit_note"] for a in live if a.get("limit_note"))
+    notes = f"\n  <small>{esc(notes)}</small>" if notes else ""
+    link = '\n  <a href="/kelim/apps/" data-mv="apps_free">לכל האפליקציות ←</a>' if button else ""
+    return f'''
+{FREE_CSS}
+<section class="ap-free ap-promo no-app no-print" aria-labelledby="ap-free-h">
+  <h2 id="ap-free-h">תוכן שימושי וחשוב, וכל האפליקציות שלנו בחינם לגמרי</h2>
+  <ul>{chips}</ul>
+  <p>בלי לשלם, בלי להשאיר פרטים ובלי פרסומות באמצע. מיזם חסד, בלי כוונת רווח.</p>{link}{notes}
+</section>
+'''
+
+
 # ---------- דף האפליקציות ----------
 
 def card_live(a):
@@ -263,7 +290,7 @@ def apps_page(apps):
     <a class="btn btn-line" href="#" data-share-tool="wa" data-text="האפליקציות של מיזם הכלים כבר ב-Google Play, בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לחברים</a>
   </div>
 </header>
-
+{free_block(live, False)}
 <section class="k-sec" id="live" aria-labelledby="live-h">
   <span id="apps"></span>
   <h2 id="live-h">חדש! כבר ב-Google Play</h2>
@@ -461,6 +488,8 @@ def main():
     APPS_PAGE.write_text(apps_page(apps), encoding="utf-8", newline="\n")
     hero, strip, card = home_blocks(apps)
     text = HOME.read_text(encoding="utf-8")
+    text = between(text, "apps-free", free_block(split(apps)[0], True), HOME)
+    text = between(text, "apps-count", str(len(split(apps)[0])), HOME)
     text = between(text, "apps-new", hero, HOME)
     text = between(text, "apps-strip", strip, HOME)
     text = between(text, "apps-card", card, HOME)
