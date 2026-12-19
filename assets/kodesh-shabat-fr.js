@@ -7,6 +7,11 @@
 // הקובץ נטען גם ב-node (tools/shabat_pages.js) כדי שהטבלאות שבדף עצמו ייצאו מאותו קוד.
 (function (root) {
   'use strict';
+  // Noms en français (hebcal n'a pas de locale fr)
+  var FR_PAR = {"Bereshit":"Béréchit","Noach":"Noah","Lech-Lecha":"Lekh Lekha","Vayera":"Vayéra","Chayei Sara":"‘Hayé Sarah","Toldot":"Toledot","Vayetzei":"Vayétsé","Vayishlach":"Vayichla’h","Vayeshev":"Vayéchev","Miketz":"Mikets","Vayigash":"Vayigach","Vayechi":"Vaye’hi","Shemot":"Chemot","Vaera":"Vaéra","Bo":"Bo","Beshalach":"Béchala’h","Yitro":"Yitro","Mishpatim":"Michpatim","Terumah":"Térouma","Tetzaveh":"Tetsavé","Ki Tisa":"Ki Tissa","Vayakhel":"Vayakhel","Pekudei":"Pekoudé","Vayikra":"Vayikra","Tzav":"Tsav","Shmini":"Chemini","Tazria":"Tazria","Metzora":"Metsora","Achrei Mot":"A’haré Mot","Kedoshim":"Kedochim","Emor":"Emor","Behar":"Behar","Bechukotai":"Be’houkotaï","Bamidbar":"Bamidbar","Nasso":"Nasso","Beha’alotcha":"Behaalotekha","Beha'alotcha":"Behaalotekha","Sh’lach":"Chela’h Lekha","Sh'lach":"Chela’h Lekha","Korach":"Kora’h","Chukat":"‘Houkat","Balak":"Balak","Pinchas":"Pin’has","Matot":"Matot","Masei":"Massé","Devarim":"Devarim","Vaetchanan":"Vaét’hanan","Eikev":"Ekev","Re’eh":"Réé","Re'eh":"Réé","Shoftim":"Choftim","Ki Teitzei":"Ki Tetsé","Ki Tavo":"Ki Tavo","Nitzavim":"Nitsavim","Vayeilech":"Vayélekh","Ha'azinu":"Haazinou","Ha’azinu":"Haazinou","Pesach":"Pessa’h","Sukkot":"Souccot","Shavuot":"Chavouot","Rosh Hashana":"Roch Hachana","Yom Kippur":"Yom Kippour","Shmini Atzeret":"Chemini Atséret","Simchat Torah":"Sim’hat Torah"};
+  var FR_MON = {"Tishri":"Tichri","Heshvan":"Hechvan","Kislev":"Kislev","Tevet":"Tévet","Shevat":"Chevat","Adar":"Adar","Adar I":"Adar I","Adar II":"Adar II","Nisan":"Nissan","Iyar":"Iyar","Sivan":"Sivan","Tamuz":"Tamouz","Av":"Av","Elul":"Eloul"};
+  function frName(H, s) { var e = H.Locale.gettext(s, 'en'); return FR_PAR[e] || e; }
+  function frDate(d) { var o = {}; new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(d).forEach(function (q) { o[q.type] = q.value; }); return o.day + ' ' + (FR_MON[o.month] || o.month) + ' ' + o.year; }
   // [כתובת, שם, "ב..." , רוחב, אורך, דקות לפני השקיעה]. הדקות והמיקומים כמו בשאר הכלים באתר (zmanim.js, beit-knesset.js).
   var CITIES = [
     ['yerushalaim', 'Jérusalem', 'à Jérusalem', 31.778, 35.235, 40],
@@ -53,7 +58,7 @@
     function add(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
     function noon(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); }
     function dm(d) { return d.getDate() + '.' + (d.getMonth() + 1); }
-    function he(s) { return H.Locale.gettext(s, 'he-x-NoNikud'); }
+    function he(s) { return frName(H, s); }
     function chagOn(d) {
       var ev = H.HebrewCalendar.getHolidaysOnDate(new H.HDate(d), true) || [];
       for (var i = 0; i < ev.length; i++) if (ev[i].getFlags() & (H.flags.CHAG | H.flags.CHOL_HAMOED)) return ev[i];
@@ -67,7 +72,7 @@
         candle: down(new Date(new H.Zmanim(gl, fri, false).sunset().getTime() - mins * 60000)),
         havdala: up(new H.Zmanim(gl, sat, false).tzeit(8.5)),
         rt: up(new Date(new H.Zmanim(gl, sat, false).sunset().getTime() + 72 * 60000)),
-        hdate: hd.renderGematriya(true), name: '', title: 'Chabbat', notes: []
+        hdate: frDate(sat), name: '', title: 'Chabbat', notes: []
       };
       try {
         var sd = H.getSedra(hd.getFullYear(), true).lookup(hd);
@@ -123,7 +128,7 @@
       return '<table class="sb-tbl"><thead><tr><th scope="col">Ville</th><th scope="col" class="c">Entrée de Chabbat</th><th scope="col" class="c">Sortie de Chabbat</th><th scope="col" class="c rt">Rabbénou Tam</th></tr></thead><tbody>' +
         CITIES.map(function (c) {
           var w = week(c[3], c[4], fri, c[5]);
-          return '<tr><th scope="row"><a href="' + HOME + c[0] + '/">' + c[1] + '</a></th><td class="t">' + t(w.candle) + '</td><td class="t">' + t(w.havdala) + '</td><td class="t rt">' + t(w.rt) + '</td></tr>';
+          return '<tr><th scope="row"><a href="' + HOME + c[0] + '/fr/">' + c[1] + '</a></th><td class="t">' + t(w.candle) + '</td><td class="t">' + t(w.havdala) + '</td><td class="t rt">' + t(w.rt) + '</td></tr>';
         }).join('') + '</tbody></table>';
     }
     function shareText(w, where, url) {
@@ -156,9 +161,9 @@
   function used(how) { if (window.toolUsed) window.toolUsed('shabat', { how: how }); }
   function cityOf(slug) { return CITIES.filter(function (c) { return c[0] === slug; })[0] || CITIES[0]; }
   function place() {
-    if (st.gps) { var nc = nearCity(st.gps[0], st.gps[1]); return { name: fixed ? 'Ma position ' + nc[0][2] : 'D’après ma position', lat: st.gps[0], lon: st.gps[1], mins: nc[1] <= 10 ? nc[0][5] : 20, url: HOME + (fixed ? fixed + '/' : ''), ref: nc }; }
+    if (st.gps) { var nc = nearCity(st.gps[0], st.gps[1]); return { name: fixed ? 'Ma position ' + nc[0][2] : 'D’après ma position', lat: st.gps[0], lon: st.gps[1], mins: nc[1] <= 10 ? nc[0][5] : 20, url: HOME + (fixed ? fixed + '/fr/' : 'fr/'), ref: nc }; }
     var c = cityOf(st.city);
-    return { name: c[1], lat: c[3], lon: c[4], mins: c[5], url: HOME + c[0] + '/' };
+    return { name: c[1], lat: c[3], lon: c[4], mins: c[5], url: HOME + c[0] + '/fr/' };
   }
   var sel = $('sb-place'), cand = $('sb-candle');
   sel.innerHTML = CITIES.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join('') + (fixed ? '' : '<option value="gps" hidden>Ma position</option>');
@@ -198,7 +203,7 @@
   }
   sel.addEventListener('change', function () {
     if (sel.value === 'gps') return;
-    if (fixed) { used('city'); location.href = HOME + sel.value + '/'; return; }
+    if (fixed) { used('city'); location.href = HOME + sel.value + '/fr/'; return; }
     st.city = sel.value; st.gps = null; if ($('sb-st')) $('sb-st').textContent = ''; save(); draw(); say(); used('city');
   });
   cand.addEventListener('change', function () { st.candle = cand.value; save(); draw(); say(); used('candle'); });

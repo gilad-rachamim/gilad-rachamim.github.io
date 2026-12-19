@@ -3,6 +3,11 @@
 // המיקום האחרון נשמר בטלפון (localStorage) ולא נשלח לשום מקום.
 (function () {
   'use strict';
+  // Noms en français (hebcal n'a pas de locale fr)
+  var FR_PAR = {"Bereshit":"Béréchit","Noach":"Noah","Lech-Lecha":"Lekh Lekha","Vayera":"Vayéra","Chayei Sara":"‘Hayé Sarah","Toldot":"Toledot","Vayetzei":"Vayétsé","Vayishlach":"Vayichla’h","Vayeshev":"Vayéchev","Miketz":"Mikets","Vayigash":"Vayigach","Vayechi":"Vaye’hi","Shemot":"Chemot","Vaera":"Vaéra","Bo":"Bo","Beshalach":"Béchala’h","Yitro":"Yitro","Mishpatim":"Michpatim","Terumah":"Térouma","Tetzaveh":"Tetsavé","Ki Tisa":"Ki Tissa","Vayakhel":"Vayakhel","Pekudei":"Pekoudé","Vayikra":"Vayikra","Tzav":"Tsav","Shmini":"Chemini","Tazria":"Tazria","Metzora":"Metsora","Achrei Mot":"A’haré Mot","Kedoshim":"Kedochim","Emor":"Emor","Behar":"Behar","Bechukotai":"Be’houkotaï","Bamidbar":"Bamidbar","Nasso":"Nasso","Beha’alotcha":"Behaalotekha","Beha'alotcha":"Behaalotekha","Sh’lach":"Chela’h Lekha","Sh'lach":"Chela’h Lekha","Korach":"Kora’h","Chukat":"‘Houkat","Balak":"Balak","Pinchas":"Pin’has","Matot":"Matot","Masei":"Massé","Devarim":"Devarim","Vaetchanan":"Vaét’hanan","Eikev":"Ekev","Re’eh":"Réé","Re'eh":"Réé","Shoftim":"Choftim","Ki Teitzei":"Ki Tetsé","Ki Tavo":"Ki Tavo","Nitzavim":"Nitsavim","Vayeilech":"Vayélekh","Ha'azinu":"Haazinou","Ha’azinu":"Haazinou","Pesach":"Pessa’h","Sukkot":"Souccot","Shavuot":"Chavouot","Rosh Hashana":"Roch Hachana","Yom Kippur":"Yom Kippour","Shmini Atzeret":"Chemini Atséret","Simchat Torah":"Sim’hat Torah"};
+  var FR_MON = {"Tishri":"Tichri","Heshvan":"Hechvan","Kislev":"Kislev","Tevet":"Tévet","Shevat":"Chevat","Adar":"Adar","Adar I":"Adar I","Adar II":"Adar II","Nisan":"Nissan","Iyar":"Iyar","Sivan":"Sivan","Tamuz":"Tamouz","Av":"Av","Elul":"Eloul"};
+  function frName(H, s) { var e = H.Locale.gettext(s, 'en'); return FR_PAR[e] || e; }
+  function frDate(d) { var o = {}; new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(d).forEach(function (q) { o[q.type] = q.value; }); return o.day + ' ' + (FR_MON[o.month] || o.month) + ' ' + o.year; }
   var $ = function (id) { return document.getElementById(id); };
   var form = $('zm-form'), res = $('zm-res');
   if (!form) return;
@@ -54,7 +59,7 @@
 
   sel.addEventListener('change', function () {
     var to = CITIES.filter(function (c) { return c[0] === sel.value; })[0];
-    if (FIXED && to && to[3] && to[3] !== FIXED) { location.href = PAGES + to[3] + '/'; return; }
+    if (FIXED && to && to[3] && to[3] !== FIXED) { location.href = PAGES + to[3] + '/fr/'; return; }
     if (sel.value === 'manual') { $('zm-coords-row').hidden = false; st.name = 'Coordonnées'; if ($('zm-coords').value) st.place = $('zm-coords').value; }
     else { $('zm-coords-row').hidden = true; st.place = sel.value; st.name = sel.options[sel.selectedIndex].text; }
     save(); draw();
@@ -125,8 +130,8 @@
     var candle = down(new Date(new H.Zmanim(gl, fri, false).sunset().getTime() - mins * 60000));
     var havdala = up(new H.Zmanim(gl, sat, false).tzeit(8.5));
     var parsha = '';
-    try { var sd = H.getSedra(new H.HDate(sat).getFullYear(), true).lookup(new H.HDate(sat)); parsha = sd.chag ? '' : 'Paracha ' + sd.parsha.map(function (p) { return H.Locale.gettext(p, 'he-x-NoNikud'); }).join('-'); } catch (e) {}
-    var hd = new H.HDate(d).renderGematriya(true);
+    try { var sd = H.getSedra(new H.HDate(sat).getFullYear(), true).lookup(new H.HDate(sat)); parsha = sd.chag ? '' : 'Paracha ' + sd.parsha.map(function (p) { return frName(H, p); }).join('-'); } catch (e) {}
+    var hd = frDate(d);
     var where = city ? city[1] : (st.name === 'Ma position' ? 'D’après ma position' : 'D’après les coordonnées') + ' (' + ll[0].toFixed(3) + ', ' + ll[1].toFixed(3) + ')';
     var rows = ZM.map(function (x) {
       var main = t(x[1](z)), alt = x[3] ? ' <small>Maguen Avraham : ' + t(x[3](z)) + '</small>' : '';
@@ -139,7 +144,7 @@
     lastText = 'Zmanim du jour – ' + DAYS[d.getDay()] + ', ' + hd + '\n' + where + '\n\n' +
       ZM.map(function (x) { return x[0] + ': ' + t(x[1](z)); }).join('\n') +
       '\n\nChabbat' + (parsha ? ' ' + parsha : '') + ' :\nAllumage des bougies : ' + t(candle) + '\nSortie de Chabbat : ' + t(havdala) +
-      '\n\nDepuis les outils de kodesh : ' + location.origin + '/kodesh/zmanim/';
+      '\n\nDepuis les outils de kodesh : ' + location.origin + '/kodesh/zmanim/fr/';
     $('zm-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(lastText);
   }
   $('zm-wa').addEventListener('click', function () { if (window.toolUsed) window.toolUsed('zmanim', { how: 'wa' }); });
