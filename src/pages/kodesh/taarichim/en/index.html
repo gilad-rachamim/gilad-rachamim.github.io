@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "taarichim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "taarichim_en",
+ "title": "Hebrew Date Converter: Brit, Bar Mitzvah and Yahrzeit Dates",
+ "description": "Hebrew date converter for life-cycle dates: brit milah, pidyon haben, bar and bat mitzvah, shiva, shloshim and yahrzeit. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you calculate the day of the brit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The brit is on the eighth day after birth, where the day of birth is the first day. If the baby was born after sunset, the count starts from the next Hebrew day. The calculator does this for you.\"}}, {\"@type\": \"Question\", \"name\": \"How do I find the bar mitzvah date on the Hebrew calendar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter the date of birth and whether it was before or after sunset. The calculator shows the Hebrew day of age 13 for a boy and age 12 for a girl, with the civil date as well.\"}}, {\"@type\": \"Question\", \"name\": \"How do you calculate the yahrzeit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter the date of death and whether it was before or after sunset, and you get the anniversary on the Hebrew calendar for the coming years.\"}}, {\"@type\": \"Question\", \"name\": \"Can I save the dates to my calendar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Each date is saved to your phone calendar with one tap.\"}}, {\"@type\": \"Question\", \"name\": \"Does this replace asking a rabbi?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The calculator helps you work out and plan dates. For a practical question, ask your rabbi.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on your phone and your computer, and there is nothing to install.\"}},{\"@type\": \"Question\", \"name\": \"Can I use the Hebrew date converter outside Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The Hebrew date comes from the civil date and from your choice of before or after sunset. The sunset time, however, is calculated in Israel time and the list of places is in Israel. Outside Israel, leave the time field empty, choose before or after sunset yourself, and use a local calendar for the exact sunset.\"}},{\"@type\": \"Question\", \"name\": \"What if the birth or death was close to sunset?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"If you enter a time within 20 minutes of sunset, the converter adds a note that this is twilight (bein hashmashot) and that it is worth asking your rabbi.\"}},{\"@type\": \"Question\", \"name\": \"How is the pidyon haben date counted?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It falls on day 31 after the Hebrew day of birth. If that day is Shabbat or a festival, the converter moves it to the next day and says so. After a cesarean section it says there is no pidyon haben obligation.\"}},{\"@type\": \"Question\", \"name\": \"Why are the dates shown with Hebrew letters?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hebrew dates are written the traditional way, with the day and the year in Hebrew letters, for example the 15th is written as the two letters of fifteen. The civil date appears next to it in numbers.\"}}]}</script>",
+ "foot": "<script src=\"/assets/taarichim-en.js\" defer></script>",
+ "og_title": "Hebrew Date Converter for Rabbis and Families",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Hebrew date converter",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Hebrew Date Converter for Rabbis and Families</h1>
+  <p class="sub">Brit, pidyon haben, bar and bat mitzvah, shiva, shloshim, yahrzeit and sunset. All on one page, in Hebrew and civil dates.</p>
+</header>
+<div class="tool" id="taarichim">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-for="lida">Birth</button>
+    <button type="button" role="tab" aria-selected="false" data-for="avel">Mourning and yahrzeit</button>
+    <button type="button" role="tab" aria-selected="false" data-for="shkia">Sunset</button>
+  </div>
+  <form class="panel lead-form" data-pane="lida" novalidate>
+    <div class="field"><span class="label">Who was born?</span><div class="radios"><label><input type="radio" name="sex" value="boy" checked> Boy</label><label><input type="radio" name="sex" value="girl"> Girl</label></div></div>
+    <div class="field"><label for="l-date">Date of birth (civil)</label><input id="l-date" name="date" type="date" required></div>
+    <div class="field"><label for="l-time">At what time? <span class="opt">(optional, if you know it)</span></label><input id="l-time" name="time" type="time"></div>
+    <div class="field"><span class="label">Was the birth before or after sunset?</span><div class="radios"><label><input type="radio" name="when" value="before" checked> Before sunset (daytime)</label><label><input type="radio" name="when" value="after"> After sunset (night)</label></div></div>
+    <div class="field"><label for="l-pl">Where? <span class="opt">(sunset differs a little from place to place)</span></label><select id="l-pl" data-place><option value="31.778,35.235" data-city="Jerusalem">Jerusalem</option><option value="32.08,34.78" data-city="Tel Aviv">Tel Aviv</option><option value="32.084,34.834" data-city="Bnei Brak">Bnei Brak</option><option value="32.79,34.99" data-city="Haifa">Haifa</option><option value="31.25,34.79" data-city="Beersheba">Beersheba</option><option value="31.8,34.65" data-city="Ashdod">Ashdod</option><option value="32.33,34.86" data-city="Netanya">Netanya</option><option value="31.9,35.01" data-city="Modi’in">Modi’in</option><option value="32.965,35.496" data-city="Safed">Safed</option><option value="32.79,35.53" data-city="Tiberias">Tiberias</option><option value="32.105,35.18" data-city="Ariel">Ariel</option><option value="31.53,35.1" data-city="Hebron and Kiryat Arba">Hebron and Kiryat Arba</option><option value="29.557,34.952" data-city="Eilat">Eilat</option><option value="gps">My location (from the phone)</option></select></div>
+    <label class="check"><input type="checkbox" name="cs"> <span>Born by cesarean section</span></label>
+    <button class="btn btn-gold btn-block" type="submit">Calculate</button>
+  </form>
+  <form class="panel lead-form" data-pane="avel" novalidate hidden>
+    <div class="field"><label for="a-date">Date of death (civil)</label><input id="a-date" name="date" type="date" required></div>
+    <div class="field"><label for="a-time">At what time? <span class="opt">(optional, if you know it)</span></label><input id="a-time" name="time" type="time"></div>
+    <div class="field"><span class="label">Was the death before or after sunset?</span><div class="radios"><label><input type="radio" name="when" value="before" checked> Before sunset (daytime)</label><label><input type="radio" name="when" value="after"> After sunset (night)</label></div></div>
+    <div class="field"><label for="a-pl">Where? <span class="opt">(sunset differs a little from place to place)</span></label><select id="a-pl" data-place><option value="31.778,35.235" data-city="Jerusalem">Jerusalem</option><option value="32.08,34.78" data-city="Tel Aviv">Tel Aviv</option><option value="32.084,34.834" data-city="Bnei Brak">Bnei Brak</option><option value="32.79,34.99" data-city="Haifa">Haifa</option><option value="31.25,34.79" data-city="Beersheba">Beersheba</option><option value="31.8,34.65" data-city="Ashdod">Ashdod</option><option value="32.33,34.86" data-city="Netanya">Netanya</option><option value="31.9,35.01" data-city="Modi’in">Modi’in</option><option value="32.965,35.496" data-city="Safed">Safed</option><option value="32.79,35.53" data-city="Tiberias">Tiberias</option><option value="32.105,35.18" data-city="Ariel">Ariel</option><option value="31.53,35.1" data-city="Hebron and Kiryat Arba">Hebron and Kiryat Arba</option><option value="29.557,34.952" data-city="Eilat">Eilat</option><option value="gps">My location (from the phone)</option></select></div>
+    <div class="field"><label for="a-kv">Date of burial <span class="opt">(optional; if left empty, the same as the day of death)</span></label><input id="a-kv" name="kvura" type="date"></div>
+    <button class="btn btn-gold btn-block" type="submit">Calculate</button>
+  </form>
+  <form class="panel lead-form" data-pane="shkia" novalidate hidden>
+    <div class="field"><label for="s-date">Date</label><input id="s-date" name="date" type="date" required></div>
+    <div class="field"><label for="s-pl">Where? <span class="opt">(sunset differs a little from place to place)</span></label><select id="s-pl" data-place><option value="31.778,35.235" data-city="Jerusalem">Jerusalem</option><option value="32.08,34.78" data-city="Tel Aviv">Tel Aviv</option><option value="32.084,34.834" data-city="Bnei Brak">Bnei Brak</option><option value="32.79,34.99" data-city="Haifa">Haifa</option><option value="31.25,34.79" data-city="Beersheba">Beersheba</option><option value="31.8,34.65" data-city="Ashdod">Ashdod</option><option value="32.33,34.86" data-city="Netanya">Netanya</option><option value="31.9,35.01" data-city="Modi’in">Modi’in</option><option value="32.965,35.496" data-city="Safed">Safed</option><option value="32.79,35.53" data-city="Tiberias">Tiberias</option><option value="32.105,35.18" data-city="Ariel">Ariel</option><option value="31.53,35.1" data-city="Hebron and Kiryat Arba">Hebron and Kiryat Arba</option><option value="29.557,34.952" data-city="Eilat">Eilat</option><option value="gps">My location (from the phone)</option></select></div>
+    <button class="btn btn-gold btn-block" type="submit">Calculate</button>
+  </form>
+  <div id="t-out" aria-live="polite" hidden></div>
+  <p class="disclaimer">The calculator helps you work out and plan dates. For any practical halachic question, and in edge cases (twilight, Adar in a leap year, a festival during mourning), ask your rabbi.</p>
+  <p class="disclaimer">Missing a calculation? <a class="gold" href="/kelim/bakasha/en/">Tell me</a> (Hebrew), and I will add it.</p>
+</div>
+<script>document.addEventListener('DOMContentLoaded',function(){var t=new Date(),v=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');var s=document.getElementById('s-date');if(s&&!s.value)s.value=v;});</script>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">All the life-cycle dates in one place</h2>
+  <p>When is the brit, when is the pidyon haben, when is the bar mitzvah on the Hebrew calendar, when does shiva end, when do the thirty days end, and when is the yahrzeit in the coming years? Instead of counting days on a calendar, you enter a date and get every answer, in Hebrew and civil dates.</p>
+  <h3>Before or after sunset</h3>
+  <p>In Jewish law the day begins at sunset. A baby born after sunset, or a death after sunset, is counted as the next Hebrew day. That is why the calculator asks whether it was before or after sunset, and it works out sunset for your city or for your phone's location.</p>
+  <h3>Brit, pidyon haben and bar mitzvah</h3>
+  <p>The calculator shows the date of the brit on the eighth day, the pidyon haben, and the day of bar mitzvah and bat mitzvah on the Hebrew calendar. There is also a box for birth by cesarean section.</p>
+  <h3>Shiva, shloshim and yahrzeit</h3>
+  <p>Enter the date of death and the day of burial, and you get the end of shiva, the end of the thirty days and the yahrzeit for the coming years, with an option to save each date to your calendar. The calculator helps you plan. For a practical halachic question, and in edge cases such as twilight or Adar in a leap year, ask your rabbi.</p>
+  <p>Want to know only today's Hebrew date, or to convert a civil date to a Hebrew date and back? There is a page for  <a class="gold" href="/kodesh/taarich-ivri/en/">today's Hebrew date and date conversion</a>, and a monthly calendar with holidays and Torah portions:  <a class="gold" href="/kodesh/luach-ivri/en/">Hebrew and civil calendar</a>.</p>
+  <h3>A Hebrew date converter, not only for rabbis</h3>
+  <p>The calculator answers the questions that keep coming up around the life cycle: when the brit falls if the baby was born after sunset, when the pidyon haben is, when bar or bat mitzvah falls by the Hebrew date, and when the shloshim and yahrzeit are. You type a civil date and time, and it converts them to the Hebrew date and adds the days by the accepted rules, with the civil date of each one. In any complicated case, such as a birth close to sunset, twilight or unusual situations, ask a rabbi; the calculator also tells you when it is worth asking. For today's Hebrew date and general conversion: <a class="gold" href="/kodesh/taarich-ivri/en/">today's Hebrew date</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>How this Hebrew date converter works</h2>
+<p>The page has three tabs: Birth, Mourning and yahrzeit, and Sunset. In each one you enter a civil date and, if you wish, the time. The converter turns it into the Hebrew date and then counts forward the days that matter, showing the Hebrew date and the civil date of each one.</p>
+<h3>Birth: brit, pidyon haben and bar or bat mitzvah</h3>
+<p>Choose boy or girl, enter the date of birth and say whether the birth was before or after sunset. You get the Hebrew date of birth, the brit milah on the eighth day (the day of birth counts as the first), the pidyon haben on day 31, and bar mitzvah at age 13 for a boy or bat mitzvah at age 12 for a girl, by the Hebrew date. The page also shows the next Hebrew birthday. When the brit or the pidyon haben falls on Shabbat or a festival, the result says so. If you tick "Born by cesarean section", the notes change: the brit is moved from Shabbat or a festival to the next weekday, and the page says there is no pidyon haben obligation.</p>
+<h3>Mourning: shiva, shloshim and yahrzeit</h3>
+<p>Enter the date of death, whether it was before or after sunset and, if you know it, the date of burial. Without a burial date, the day of death is used. The converter shows the end of shiva on the morning of the seventh day and the end of shloshim on the morning of day 30, both counted from the day of burial, and the yahrzeit for the first three years. Each date can be saved to your phone calendar with one tap. A note reminds you that the yahrzeit begins the evening before.</p>
+<h3>Leap years and Adar</h3>
+<p>For bar or bat mitzvah of someone born in Adar in a regular year, the converter uses Adar II when the year is a leap year, and says so. For a yahrzeit of someone who died in Adar in a regular year, it lists Adar II (Shulchan Aruch) and Adar I (Rema), and notes that some observe both. When a month has no 30th day that year, a note explains which day is used and when to ask your rabbi.</p>
+<h3>The Sunset tab</h3>
+<p>Enter a date and a place to see the time of sunset. On a Friday the page adds the candle-lighting time, 40 minutes before sunset for Jerusalem and 20 minutes before sunset for the other places, and it tells you which Hebrew date begins after sunset.</p>
+<h3>What to know before you rely on it</h3>
+<p>Hebrew dates are shown with the day and the year in Hebrew letters, next to the civil date. Sunset is calculated astronomically for a flat horizon, accurate to a minute or two, using Israel time. The list of places has 13 places in Israel plus your phone's location, so the tool is made for Israel. Outside Israel, leave the time field empty and choose before or after sunset yourself. The converter is a planning aid, not a ruling: for a practical question, ask your rabbi. It runs in your browser and it is free, with no sign-up.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you calculate the day of the brit?</summary><p>The brit is on the eighth day after birth, where the day of birth is the first day. If the baby was born after sunset, the count starts from the next Hebrew day. The calculator does this for you.</p></details>
+  <details><summary>How do I find the bar mitzvah date on the Hebrew calendar?</summary><p>Enter the date of birth and whether it was before or after sunset. The calculator shows the Hebrew day of age 13 for a boy and age 12 for a girl, with the civil date as well.</p></details>
+  <details><summary>How do you calculate the yahrzeit?</summary><p>Enter the date of death and whether it was before or after sunset, and you get the anniversary on the Hebrew calendar for the coming years.</p></details>
+  <details><summary>Can I save the dates to my calendar?</summary><p>Yes. Each date is saved to your phone calendar with one tap.</p></details>
+  <details><summary>Does this replace asking a rabbi?</summary><p>No. The calculator helps you work out and plan dates. For a practical question, ask your rabbi.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes. The page opens in the browser on your phone and your computer, and there is nothing to install.</p></details>
+  <details><summary>Can I use the Hebrew date converter outside Israel?</summary><p>The Hebrew date comes from the civil date and from your choice of before or after sunset. The sunset time, however, is calculated in Israel time and the list of places is in Israel. Outside Israel, leave the time field empty, choose before or after sunset yourself, and use a local calendar for the exact sunset.</p></details>
+  <details><summary>What if the birth or death was close to sunset?</summary><p>If you enter a time within 20 minutes of sunset, the converter adds a note that this is twilight (bein hashmashot) and that it is worth asking your rabbi.</p></details>
+  <details><summary>How is the pidyon haben date counted?</summary><p>It falls on day 31 after the Hebrew day of birth. If that day is Shabbat or a festival, the converter moves it to the next day and says so. After a cesarean section it says there is no pidyon haben obligation.</p></details>
+  <details><summary>Why are the dates shown with Hebrew letters?</summary><p>Hebrew dates are written the traditional way, with the day and the year in Hebrew letters, for example the 15th is written as the two letters of fifteen. The civil date appears next to it in numbers.</p></details>
+</section>
+<!--/seo-txt-->
