@@ -73,12 +73,12 @@
       h += '<div class="bg-c' + (marks && marks[i] ? ' on' : '') + '" data-i="' + i + '">' + (e ? '<span class="bg-e" style="font-size:' + (cs * 0.34).toFixed(1) + 'mm">' + e + '</span>' : '') +
         '<span style="font-size:' + fit(v, cs, !!e) + 'mm">' + MC.esc(v) + '</span></div>';
     });
-    return '<div class="bg-card" style="width:' + gs.toFixed(1) + 'mm"><div class="bg-ttl"><b>' + MC.esc(title) + '</b><span>Carte' + k + '</span></div>' + head +
+    return '<div class="bg-card" style="width:' + gs.toFixed(1) + 'mm"><div class="bg-ttl"><b>' + MC.esc(title) + '</b><span>Carte ' + k + '</span></div>' + head +
       '<div class="bg-grid" style="grid-template-columns:repeat(' + z + ',minmax(0,1fr));height:' + gs.toFixed(1) + 'mm">' + h + '</div>' +
-      (O.name ? '<div class="bg-name">Nom : ______________________</div>' : '') + '</div>';
+      (O.name ? '<div class="bg-name">Nom : ______________________</div>' : '') + '</div>';
   }
   function scrGs(el) { var w = (el && el.clientWidth) || 330; return Math.max(50, Math.min(120, (w - 28) / 3.7795)); }
-  function title() { return O.title || (O.k === 'n' ? 'Bingo' : ('Bingo' + (panel ? panel.topicName() : '')).trim()); }
+  function title() { return O.title || (O.k === 'n' ? 'Bingo' : ('Bingo ' + (panel ? panel.topicName() : '')).trim()); }
 
   // ================= דפים להדפסה =================
   function pages() {
@@ -96,12 +96,12 @@
     if (O.call) {
       var items = O.k === 'n' ? P : P.slice().sort(function (a, b) { return a.localeCompare(b, 'he'); });
       var fs = items.length > 90 ? 8.5 : items.length > 60 ? 9.5 : 11;
-      out.push(MC.head('Feuille de l’animateur :' + t, 'On tire un élément, on le lit à voix haute et on le coche ici ✓. Quand quelqu’un crie « Bingo ! », on vérifie avec le numéro de sa carte dans l’outil du site.', false) +
+      out.push(MC.head('Feuille de l’animateur : ' + t, 'On tire un élément, on le lit à voix haute et on le coche ici ✓. Quand quelqu’un crie « Bingo ! », on vérifie avec le numéro de sa carte dans l’outil du site.', false) +
         '<ul class="bg-call' + (O.k === 'n' ? ' num' : '') + '" style="font-size:' + fs + 'pt">' + items.map(function (x) { return '<li><span class="mc-box"></span>' + MC.esc(x) + '</li>'; }).join('') + '</ul>' + MC.foot());
     }
     if (O.slips) {
       for (var s = 0; s < P.length; s += 48) {
-        out.push(MC.head('Papiers à découper :' + t, 'Découpez le long des lignes, pliez les papiers et tirez-les au sort dans un chapeau ou une boîte.', false) +
+        out.push(MC.head('Papiers à découper : ' + t, 'Découpez le long des lignes, pliez les papiers et tirez-les au sort dans un chapeau ou une boîte.', false) +
           '<div class="bg-slips">' + P.slice(s, s + 48).map(function (x) { var e = O.k === 'w' && O.em && EMO[x] ? EMO[x] + ' ' : ''; return '<div>' + e + MC.esc(x) + '</div>'; }).join('') + '</div>' + MC.foot());
       }
     }
@@ -114,16 +114,16 @@
   function show() {
     var z = +O.z, free = !!O.free && z % 2 === 1, need = cellsN(z, free), P = pool();
     var ok = P.length >= need;
-    $('bg-need').innerHTML = ok ? (O.k === 'w' && P.length < need * 1.5 ? '⚠️ Il y a' + P.length + ' mots pour une grille de' + need + ' cases. Les cartes seront très semblables et plusieurs enfants feront bingo en même temps. Nous recommandons au moins <b>' + Math.ceil(need * 1.5) + '</b> mots.' : '') :
-      'Pour une grille' + z + '×' + z + ' il faut au moins <b>' + need + '</b> ' + (O.k === 'n' ? 'nombres' : 'mots') + ' (il y en a' + P.length + '). Ajoutez des mots, choisissez un thème ou prenez une grille plus petite.';
+    $('bg-need').innerHTML = ok ? (O.k === 'w' && P.length < need * 1.5 ? '⚠️ Il y a ' + P.length + ' mots pour une grille de ' + need + ' cases. Les cartes seront très semblables et plusieurs enfants feront bingo en même temps. Nous recommandons au moins <b>' + Math.ceil(need * 1.5) + '</b> mots.' : '') :
+      'Pour une grille ' + z + '×' + z + ', il faut au moins <b>' + need + '</b> ' + (O.k === 'n' ? 'nombres' : 'mots') + ' (vous en avez ' + P.length + '). Ajoutez des mots, choisissez un thème ou une grille plus petite.';
     $('bg-need').className = 'mc-msg' + (ok ? '' : ' bad');
     $('bg-out').hidden = !ok;
     if (!ok) return;
     var n = Math.max(1, Math.min(200, +O.cnt || 30)); if (view > n) view = 1;
     var c = card(view);
     $('bg-one').innerHTML = cardHtml(c, view, scrGs($('bg-one')), title());
-    $('bg-pos').textContent = 'Carte' + view + ' sur' + n;
-    $('bg-sum').textContent = n + ' cartes ·' + z + '×' + z + ' · ' + P.length + (O.k === 'n' ? ' nombres' : ' mots');
+    $('bg-pos').textContent = 'Carte ' + view + ' sur ' + n;
+    $('bg-sum').textContent = n + ' cartes · ' + z + '×' + z + ' · ' + P.length + (O.k === 'n' ? ' nombres' : ' mots');
     refreshPreview();
     caller.reset(false);
   }
@@ -139,8 +139,8 @@
     }
     function render() {
       var o = order(), done = o.slice(0, st.n), now = done[done.length - 1];
-      $('bg-now').innerHTML = now ? (O.em && EMO[now] ? '<span class="bg-e">' + EMO[now] + '</span>' : '') + MC.esc(now) : '<small>Appuyez sur « Tirer au sort »</small>';
-      $('bg-cnt').textContent = st.n ? 'Tirés :' + st.n + ' sur' + o.length : '';
+      $('bg-now').innerHTML = now ? (O.em && EMO[now] ? '<span class="bg-e">' + EMO[now] + '</span>' : '') + MC.esc(now) : '<small>Cliquez sur « Tirer au sort »</small>';
+      $('bg-cnt').textContent = st.n ? 'Tirés : ' + st.n + ' sur ' + o.length : '';
       $('bg-hist').innerHTML = done.slice(0, -1).reverse().map(function (x) { return '<li>' + MC.esc(x) + '</li>'; }).join('');
       $('bg-next').disabled = st.n >= o.length;
       $('bg-undo').disabled = !st.n;
@@ -159,7 +159,7 @@
       var c = card(k); if (!c) return;
       var called = {}; order().slice(0, st.n).forEach(function (x) { called[x] = 1; });
       var marks = c.map(function (v) { return v != null && !!called[v]; }), w = wins(c, marks, +O.z);
-      out.innerHTML = cardHtml(c, k, scrGs(out) - 4, title(), marks) + '<p class="mc-msg ' + (w.lines ? 'ok' : 'bad') + '">' + (w.full ? '🎉 Carte pleine ! Bingo !' : w.lines ? '✓ Il y a' + (w.lines === 1 ? 'une ligne complète' : w.lines + ' lignes complètes') + ' (ligne, colonne ou diagonale).' : 'Pas encore de ligne complète sur cette carte.') + '</p>';
+      out.innerHTML = cardHtml(c, k, scrGs(out) - 4, title(), marks) + '<p class="mc-msg ' + (w.lines ? 'ok' : 'bad') + '">' + (w.full ? '🎉 Carte pleine ! Bingo !' : w.lines ? '✓ Il y a ' + (w.lines === 1 ? 'une ligne complète' : w.lines + ' lignes complètes') + ' (ligne, colonne ou diagonale).' : 'Pas encore de ligne complète sur cette carte.') + '</p>';
       MC.used(TOOL, 'verify');
     });
     return { reset: reset, render: render };
@@ -178,7 +178,7 @@
       var marks = c.map(function (v, i) { return !!me.m[i]; });
       $('bg-mine').innerHTML = cardHtml(c, me.k, scrGs($('bg-mine')), O.title, marks);
       var w = wins(c, marks, z), b = $('bg-yes');
-      b.hidden = !w.lines; b.innerHTML = w.full ? '🎉 Bingo ! Carte pleine – montrez à l’animateur la carte' + me.k : '🎉 Bingo ! Vous avez une ligne – criez « Bingo » et montrez à l’animateur la carte' + me.k;
+      b.hidden = !w.lines; b.innerHTML = w.full ? '🎉 Bingo ! Carte pleine – montrez à l’animateur la carte ' + me.k : '🎉 Bingo ! Vous avez une ligne – criez « Bingo » et montrez à l’animateur la carte ' + me.k;
       if (w.lines && !me.won) { me.won = 1; MC.save(LK, me); MC.used(TOOL, 'player_bingo'); }
       [].forEach.call($('bg-mine').querySelectorAll('.bg-c[data-i]'), function (el) {
         el.setAttribute('role', 'button'); el.tabIndex = 0;
@@ -228,7 +228,7 @@
     $('bg-make').addEventListener('click', function () { POOL = panel ? panel.items().map(function (x) { return x.w; }) : POOL; show(); MC.used(TOOL, 'make', { k: O.k, z: O.z, n: O.cnt, mode: panel ? panel.mode() : '' }); var t = $('bg-out'); if (t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('bg-print').addEventListener('click', function () { var p = pages(); if (!p.length) return; MC.print(p, title()); MC.used(TOOL, 'print', { k: O.k, z: O.z, n: O.cnt }); });
     MC.pdfButton($('bg-pdf'), pages, title, TOOL);
-    $('bg-send').addEventListener('click', function () { MC.wa('🎉 ' + title() + ' – chacun ouvre le lien et reçoit sa propre carte sur son téléphone :\n' + MC.link(shareData())); MC.used(TOOL, 'send_link'); });
+    $('bg-send').addEventListener('click', function () { MC.wa('🎉 ' + title() + ' – chacun ouvre le lien et reçoit sa propre carte sur son téléphone :\n' + MC.link(shareData())); MC.used(TOOL, 'send_link'); });
     $('bg-copy').addEventListener('click', function () { MC.copy(MC.link(shareData()), this); MC.used(TOOL, 'copy_link'); });
   }
   function fromPanel(items) {

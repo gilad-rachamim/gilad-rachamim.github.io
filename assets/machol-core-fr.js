@@ -27,6 +27,7 @@
   // רק האותיות (בלי ניקוד, רווחים, גרש ומקף). אנגלית – באותיות גדולות.
   MC.letters = function (w) {
     w = String(w || '').replace(/[֑-ׇ]/g, '');
+    w = w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0153/gi, 'oe').replace(/\u00e6/gi, 'ae');
     return MC.isEn(w) ? w.toUpperCase().replace(/[^A-Z]/g, '') : w.replace(/[^א-ת]/g, '');
   };
   MC.key = function (w) { return MC.letters(w).split('').map(MC.norm).join(''); };
