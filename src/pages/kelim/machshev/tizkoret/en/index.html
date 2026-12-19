@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tizkoret_en",
+ "title": "Online reminder – daily, monthly or one-time, free | Gilad Rachamim's Tools",
+ "description": "Online reminder for your phone: bills, birthdays, calls, water. Set a time and how often, add it to iPhone, Samsung or Google Calendar. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizkorot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I set a reminder on my phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write down what you need to remember, pick a time and how often: every day, certain days, every month, every year or once. Tap 'Add to phone calendar' on iPhone and Samsung, or 'To Google Calendar', and the calendar rings on time. No app to download and no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"How do I set a daily reminder that repeats every day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose 'Every day' and one or more times. The reminder goes into your calendar as a repeating event and rings every day at that time until you delete it, or until an end date you choose.\"}}, {\"@type\": \"Question\", \"name\": \"Can I set a monthly reminder for a bill or a yearly one for a birthday?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. 'Every month' repeats on the same date each month (for example, building fees on the 10th), and 'Every year' repeats on the same date every year (birthday, anniversary, insurance renewal). You can add an advance alert: 15 minutes, an hour, a day or a week before.\"}}, {\"@type\": \"Question\", \"name\": \"Does the reminder ring when the page is closed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, once you add it to your calendar. The alert is sent by your phone's calendar, even when the page and the browser are closed. The page's own alerts and read-aloud work only while it is open.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a voice reminder?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The 'Read aloud' button reads the reminder out at its time, as long as the page is open. In your phone's calendar you can choose an alert sound, and there's also an option for the reminder to ring again after 10 minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work with iPhone, Samsung and Google Calendar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. On iPhone and Samsung the button opens \\\"add to calendar\\\" on your phone, and there's a separate button for Google. In Google Calendar the alert time follows your calendar's settings (sometimes 30 minutes before), and you can change it to 'At time of event' by editing the event.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizkorot-en.js\" defer></script>",
+ "og_title": "Online reminder for anything – free, no app",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computer and phone tools (Hebrew)",
+   "/kelim/machshev/"
+  ],
+  [
+   "Online reminder",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Online reminder – for everything you mustn't forget</h1>
+  <p class="sub">A bill, a birthday, a phone call, taking out the trash. Choose a time and how often, and add it to your calendar in one tap. The reminder rings on time, even when the page is closed. Free, no sign-up and no app.</p>
+</header>
+<div class="tool" data-tz-mode="klali">
+  <div class="res tz-today" id="tz-today" aria-live="polite"></div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="tz-notif" aria-pressed="false">🔔 Turn on alerts while the page is open</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-voice" aria-pressed="false">🔊 Read aloud</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-big" aria-pressed="false">🔠 Large text</button>
+    <a class="btn btn-line btn-sm tz-hide" href="#" id="tz-fam" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Update the family on what was taken</a>
+  </div>
+  <p class="note tz-msg" id="tz-nmsg" aria-live="polite"></p>
+  <p class="note tz-msg" id="tz-vmsg" aria-live="polite"></p>
+
+
+  <form class="k-form" id="tz-form" novalidate style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem">New reminder</h2>
+    <div class="field"><span class="label" id="tz-kinds-l">What kind of reminder?</span><div class="tz-chips" id="tz-kinds" role="group" aria-labelledby="tz-kinds-l"></div></div>
+    <div class="field"><label for="tz-name">What should we remind you of?</label><input id="tz-name" type="text" maxlength="60" required placeholder="Pay the property tax / call Grandma / Noa's birthday"></div>
+    <div class="field"><label for="tz-who">Who is it for? <span class="opt">(optional)</span></label><input id="tz-who" type="text" maxlength="30" placeholder="Mom / Grandpa / me"></div>
+    <div class="field"><span class="label" id="tz-presets-l">At what times? <span class="opt">(you can pick several)</span></span>
+      <div class="tz-chips" id="tz-presets" role="group" aria-labelledby="tz-presets-l"></div>
+      <div class="tz-row"><input id="tz-time" type="time" aria-label="Another time"><button class="btn btn-line btn-sm" type="button" id="tz-addtime">+ Another time</button></div>
+      <div class="tz-picked" id="tz-picked" aria-live="polite"></div>
+    </div>
+    <div class="field"><label for="tz-rep">How often?</label>
+      <select id="tz-rep"><option value="d">Every day</option><option value="w">Only on certain days of the week</option><option value="n">Every few days</option><option value="o">Once</option><option value="m">Every month</option><option value="y">Every year</option></select>
+    </div>
+    <div class="field tz-hide" id="tz-days-f"><span class="label" id="tz-days-l">On which days?</span><div class="tz-chips" id="tz-days" role="group" aria-labelledby="tz-days-l"></div></div>
+    <div class="field tz-hide" id="tz-every-f"><label for="tz-every">Every how many days?</label><input id="tz-every" type="number" min="2" max="60" value="2" inputmode="numeric"></div>
+    <div class="field"><label for="tz-start" id="tz-start-l">Starting on</label><input id="tz-start" type="date"></div>
+    <div class="field" id="tz-end-f"><label for="tz-end">End date <span class="opt">(optional – for example, the end of a treatment)</span></label><input id="tz-end" type="date"></div>
+    <div class="field"><label for="tz-note">Note <span class="opt">(optional)</span></label><input id="tz-note" type="text" maxlength="80" placeholder="Phone number / what to bring"></div>
+    <details class="tz-more" id="tz-more"><summary>More options: advance alert, second reminder</summary>
+      <input id="tz-stock" type="hidden">
+      <input id="tz-refill" type="hidden">
+      <div class="field"><label for="tz-pre">Remind you in advance too? <span class="opt">(in the calendar)</span></label><select id="tz-pre"><option value="">No, only on time</option><option value="PT15M">15 minutes before</option><option value="PT1H">An hour before</option><option value="P1D">A day before</option><option value="P7D">A week before</option></select></div>
+      <label class="check"><input type="checkbox" id="tz-again"> <span>Remind again after 10 minutes (in the calendar)</span></label>
+    </details>
+    <button class="btn btn-gold btn-block" type="submit" id="tz-save">Save the reminder</button>
+    <button class="btn btn-line btn-block tz-hide" type="button" id="tz-cancel" style="margin-top:.5rem">Cancel editing</button>
+    <p class="note tz-msg" id="tz-fmsg" aria-live="polite"></p>
+  </form>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-list-h">
+    <h3 id="tz-list-h">My reminders</h3>
+    <p class="note">To make the reminder ring even when the page is closed: tap "Add to phone calendar" (iPhone and Samsung) or "To Google Calendar".</p>
+    <ul class="tz-items" id="tz-items"></ul>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm tz-hide" type="button" id="tz-all">📲 All reminders to the calendar, at once</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-print">🖨️ Print a weekly chart for the fridge</button>
+      <a class="btn btn-line btn-sm" href="#" id="tz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the list to the family</a>
+    </div>
+    <div class="tz-banner tz-hide" id="tz-after" role="status">
+      <b>The file has downloaded. What now?</b>
+      <ul class="tz-how">
+        <li><b>iPhone:</b> A window opens – tap "Add All" and choose a calendar.</li>
+        <li><b>Samsung:</b> Open the downloaded file (from the notification at the top or in "My Files") → "Samsung Calendar" → Save.</li>
+        <li><b>Google Calendar on Android:</b> The app doesn't open files – use the "To Google Calendar" button.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-hist-h">
+    <h3 id="tz-hist-h">What was checked off in recent days</h3>
+    <div id="tz-hist"></div>
+  </section>
+
+  <p class="disclaimer">Everything is saved only on this phone, with no sign-up. Reminders go only into your own calendar.</p>
+  <p class="k-next">💊 Medication reminders, with a pill count and prescription renewal: <a class="gold" href="/kelim/briut/tizkorot/en/">Medication reminder</a> (the same list). 🛂 Passport, license and insurance expiry: <a class="gold" href="/bait/mismachim/">Household documents (Hebrew)</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Online reminder for anything – daily, weekly, monthly or one-time. It goes into your calendar and rings on time, even when the page is closed. Free, no app:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+<div id="tz-sheet" class="tz-sheet" aria-hidden="true"></div>
+<p class="k-next no-print">🏢 A reminder to put up a notice in your building? <a href="/bait/hodaa-ladayarim/">Create a designed notice for the residents, with the key point in red (Hebrew)</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">An online reminder that rings on time, with no app</h2>
+  <p>We all forget things: the building committee fee, a friend's birthday, the call we promised Mom, putting out the trash the day before collection. Your phone can remind you, but it isn't always clear how to set up a reminder that repeats by itself, on iPhone or Samsung. Here it's simple: write down what you need to remember on one page, and add it to the calendar you already have on your phone. The calendar rings on time, even when the page is closed, and keeps repeating as long as you need.</p>
+  <h3>Daily, weekly, monthly or yearly reminder</h3>
+  <p>Choose one time or several, and how often: every day (drink water, go for a walk), only on certain days of the week (trash on Sunday and Wednesday, a class on Tuesday), every few days, every month on the same date (rent, building fees, electricity bill), every year (birthdays, anniversary, insurance renewal), or just once (an appointment, a meeting, a delivery). You can also set an end date.</p>
+  <h3>Get reminded early, and again</h3>
+  <p>For a birthday it helps to know a day ahead, so there's time to buy a present, and for a payment, a week ahead. You can add an advance alert to any reminder: 15 minutes, an hour, a day or a week before. And for anyone who missed it the first time, the calendar reminder can ring again ten minutes later.</p>
+  <h3>Voice reminder and large text</h3>
+  <p>The "Read aloud" button reads the reminder out at its time, as long as the page is open – like a talking alarm clock. The "Large text" button makes the tool bigger, which especially helps parents and older people. At the top of the page there's a list of what's needed today, and you tick off each thing as you do it.</p>
+  <h3>For the whole family, without sharing your data</h3>
+  <p>Send the list to your household on WhatsApp, print a weekly chart for the fridge, and send an update on what has already been done today. There's no sign-up and no server: reminders are saved only on your phone and go only into your calendar. For medication there is a <a class="gold" href="/kelim/briut/tizkorot/en/">Medication reminder</a> with a pill count and prescription renewal, in the same list. For passport, license and insurance expiry dates: <a class="gold" href="/bait/mismachim/">Household documents (Hebrew)</a>. And more <a class="gold" href="/kelim/machshev/">Computer and phone tools (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I set a reminder on my phone?</summary><p>Write down what you need to remember, pick a time and how often: every day, certain days, every month, every year or once. Tap 'Add to phone calendar' on iPhone and Samsung, or 'To Google Calendar', and the calendar rings on time. No app to download and no sign-up.</p></details>
+  <details><summary>How do I set a daily reminder that repeats every day?</summary><p>Choose 'Every day' and one or more times. The reminder goes into your calendar as a repeating event and rings every day at that time until you delete it, or until an end date you choose.</p></details>
+  <details><summary>Can I set a monthly reminder for a bill or a yearly one for a birthday?</summary><p>Yes. 'Every month' repeats on the same date each month (for example, building fees on the 10th), and 'Every year' repeats on the same date every year (birthday, anniversary, insurance renewal). You can add an advance alert: 15 minutes, an hour, a day or a week before.</p></details>
+  <details><summary>Does the reminder ring when the page is closed?</summary><p>Yes, once you add it to your calendar. The alert is sent by your phone's calendar, even when the page and the browser are closed. The page's own alerts and read-aloud work only while it is open.</p></details>
+  <details><summary>Is there a voice reminder?</summary><p>Yes. The 'Read aloud' button reads the reminder out at its time, as long as the page is open. In your phone's calendar you can choose an alert sound, and there's also an option for the reminder to ring again after 10 minutes.</p></details>
+  <details><summary>Does it work with iPhone, Samsung and Google Calendar?</summary><p>Yes. On iPhone and Samsung the button opens "add to calendar" on your phone, and there's a separate button for Google. In Google Calendar the alert time follows your calendar's settings (sometimes 30 minutes before), and you can change it to 'At time of event' by editing the event.</p></details>
+</section>
+<!--/seo-txt-->

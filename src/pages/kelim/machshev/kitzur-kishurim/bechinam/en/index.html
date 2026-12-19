@@ -1,0 +1,122 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_kitzur_free_en",
+ "title": "Free URL shortener – no sign-up, no ads, no limits | Gilad Rachamim's tools",
+ "description": "Free URL shortener, truly free: no sign-up, no ads, no paid plan, and short links never expire. Custom names, QR codes and click counts included.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is the link shortener really free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. No payment, no sign-up and no ads, and all features are available.\"}}, {\"@type\": \"Question\", \"name\": \"What is the only limit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Up to 20 new links per hour and 100 per day from each connection, to prevent abuse.\"}}, {\"@type\": \"Question\", \"name\": \"Will the short link expire?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It works until you delete it.\"}}, {\"@type\": \"Question\", \"name\": \"Why is no account needed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Your browser keeps the list of links, and a private \\\"management link\\\" lets you edit them from another device too.\"}}, {\"@type\": \"Question\", \"name\": \"Are there ads before the link?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The link goes straight to the destination.\"}}, {\"@type\": \"Question\", \"name\": \"Who pays for this?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is a non-profit chesed project of Gilad Rachamim's tools site, with no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use it for a business?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, for free. The short address is s.hakelim.com/name, not your own domain.\"}}, {\"@type\": \"Question\", \"name\": \"How do I make sure a short link is safe?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Add + to the end of the short link and you see the full destination on a preview page.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-en.js\" defer></script>",
+ "og_title": "Free URL shortener – really free",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computer and phone tools (Hebrew)",
+   "/kelim/machshev/"
+  ],
+  [
+   "URL shortener",
+   "/kelim/machshev/kitzur-kishurim/en/"
+  ],
+  [
+   "Free URL shortener",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Free URL shortener – no sign-up, no ads, no limits</h1>
+  <p class="sub">A link shortener that is really free: no account, no paid plan, and no links that disappear after a month.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Free, no sign-up, no ads, unlimited. The short link doesn't expire, and you can see how many people clicked it.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">One link</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Several links</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Paste your long link here</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Paste</button></div>
+      <label for="kz-alias">Your own name for the link (optional)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Shorten the link</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">One link per line (up to 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Shorten them all</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">WhatsApp phone number</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Pre-written message (optional)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Hi, I'd like details about..."></textarea>
+      <label for="kz-wa-alias">Your own name for the link (optional)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Create a short WhatsApp link</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">My links</h2>
+    <p class="kz-hint">The list is saved in this browser only. To manage a link from another device, use the "Management link" on its card.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Report a dangerous or misleading short link</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">The short link you want to report</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Send report</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/en/">Need a QR code with colors and a logo? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Free URL shortener: what "free" means here</h2>
+  <p>Many services offer free link shortening, and then it turns out that free means only a few links, or links with ads, or only until your account gets blocked. On this page, free means that everything you can do here costs nothing, and you never have to enter an email address. It is part of a chesed (kindness) project: free tools for everyone, built to help, not to sell.</p>
+  <h3>What is included for free</h3>
+  <p>A short link with an automatic code or with your own name, even in Hebrew. A QR code to download. Click counts per day, with a 30-day chart. Editing the destination and deleting links. A preview of every link by adding a plus sign. Shortening up to 20 links at once. And a special mode for WhatsApp links. No feature is locked behind a paid plan.</p>
+  <h3>Are there any limits at all?</h3>
+  <p>There is one limit, to protect everyone: up to 20 new links per hour and 100 per day from each connection. Anyone who goes over that sees a message and can try again later. The links themselves do not expire, and there is no limit on how many clicks they get.</p>
+  <h3>Why no sign-up</h3>
+  <p>An account means personal information that we have no reason to keep. Instead of an account, your browser keeps a list of the links you created, and you get a private "management link" for each one, which you can save and open on any device. Whoever has that link can edit and delete, and whoever does not have it cannot.</p>
+  <h3>Why no ads</h3>
+  <p>When someone clicks the short link, they go straight to the destination: no page in between, no waiting and no banner. Services that earn money from ads place them before the destination, so everyone who clicks your link gets an ad. That does not happen here.</p>
+  <h3>Safety and transparency</h3>
+  <p>A short link can hide its destination, so there are checks: malicious sites are blocked, each link is rechecked once a day, a link that is reported several times is disabled, and you can add + to any short link to see where it leads before you visit.</p>
+  <h3>Who it's for</h3>
+  <p>For small businesses printing cards, teachers and instructors sending links to groups, non-profits, and anyone who wants to send a clean link. If you need a brand name or your own domain, note that the address here is s.hakelim.com, not a domain of your own.</p>
+  <p>For the full tool go to<a href="/kelim/machshev/kitzur-kishurim/en/">URL shortener</a>. Also: <a href="/kelim/machshev/kitzur-kishurim/link/en/">Link shortener</a>, <a href="/kelim/machshev/kitzur-kishurim/whatsapp/en/">WhatsApp link</a> and<a href="/kelim/machshev/kitzur-kishurim/url/en/">Shorten URL</a>. For details on what is saved, see the<a href="/kelim/pratiut/">privacy page (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is the link shortener really free?</summary><p>Yes. No payment, no sign-up and no ads, and all features are available.</p></details>
+  <details><summary>What is the only limit?</summary><p>Up to 20 new links per hour and 100 per day from each connection, to prevent abuse.</p></details>
+  <details><summary>Will the short link expire?</summary><p>No. It works until you delete it.</p></details>
+  <details><summary>Why is no account needed?</summary><p>Your browser keeps the list of links, and a private "management link" lets you edit them from another device too.</p></details>
+  <details><summary>Are there ads before the link?</summary><p>No. The link goes straight to the destination.</p></details>
+  <details><summary>Who pays for this?</summary><p>It is a non-profit chesed project of Gilad Rachamim's tools site, with no ads.</p></details>
+  <details><summary>Can I use it for a business?</summary><p>Yes, for free. The short address is s.hakelim.com/name, not your own domain.</p></details>
+  <details><summary>How do I make sure a short link is safe?</summary><p>Add + to the end of the short link and you see the full destination on a preview page.</p></details>
+</section>
+<!--/seo-txt-->
