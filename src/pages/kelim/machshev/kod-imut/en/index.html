@@ -1,0 +1,134 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_kod_imut_en",
+ "title": "Verification Code Autofill and One-Click Copy | Gilad Rachamim",
+ "description": "Verification code autofill made easy: paste your SMS, WhatsApp or email message and get the code in big digits, already copied. Free, stays on your phone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machshev-kod-imut.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Verification code not arriving – what should I do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Wait a minute and request it once more. Check that the number is right, that you have signal, that messages from business numbers aren't blocked by your carrier (especially on a kosher phone), and that the email isn't in spam. If there's a voice call option, choose it.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to paste the message with the code here?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Detection runs only on your phone: the message and the code are not sent anywhere, not saved and not tracked.\"}}, {\"@type\": \"Question\", \"name\": \"What is OTP?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One Time Password: a short code sent to you for a single sign-in, which expires after a few minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Can the code be filled in by itself, without tapping?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Android – yes, in the kelim project app (coming soon to the store): the code from the notification is entered into the code field by itself. On the website – one tap. On iPhone the keyboard already suggests the code from the message above the keys.\"}}, {\"@type\": \"Question\", \"name\": \"Voice verification code – how does it work here?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Put the call on speaker, tap \\\"Listen for the code\\\", and the tool hears the digits and shows them. The sound is not saved.\"}}, {\"@type\": \"Question\", \"name\": \"Who should I never give a verification code to?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anyone. Not even someone who says they are from the bank, WhatsApp or the police. Anyone who asks you for the code over the phone is almost always trying to steal your account.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kod-imut-en.js\" defer></script><script src=\"/assets/machshev-kod-imut-en.js\" defer></script>",
+ "og_title": "Verification code in one click – no more copying digits",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשב וטלפון",
+   "/kelim/machshev/"
+  ],
+  [
+   "Verification code",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Verification code autofill: find, copy and fill in one click</h1>
+  <p class="sub">Got a code by SMS, WhatsApp, email or voice call? Paste the message – and the code appears in big digits, already copied. No digits to remember.</p>
+</header>
+<div class="tool">
+  <div class="ki-actions">
+    <button class="btn btn-gold ki-big" type="button" id="ki-paste">📋 Paste the message</button>
+    <button class="btn btn-line ki-big" type="button" id="ki-mic" hidden>🎤 Listen for the code</button>
+  </div>
+  <p class="note ki-mic-note" id="ki-mic-note" hidden></p>
+
+  <div class="field">
+    <label for="ki-text">Or paste the message here</label>
+    <textarea id="ki-text" rows="4" autocomplete="off" spellcheck="false" placeholder="For example: Your verification code is 482913. Do not share it with anyone"></textarea>
+  </div>
+
+  <div class="ki-result" id="ki-result" aria-live="polite">
+    <p class="ki-label" id="ki-label">Example – this is how it looks:</p>
+    <div class="ki-code" id="ki-code" dir="ltr">482913</div>
+    <p class="ki-from" id="ki-from">From: "Your verification code is 482913"</p>
+    <div class="share-row ki-row">
+      <button class="btn btn-gold" type="button" id="ki-copy">Copy the code</button>
+      <a class="btn btn-line" id="ki-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open the verification link</a>
+      <button class="btn btn-line" type="button" id="ki-clear">Clear</button>
+    </div>
+    <p class="ki-copied" id="ki-copied" role="status"></p>
+  </div>
+
+  <p class="ki-safe">🔒 Detection runs only on your phone. The message and the code are not sent anywhere, not saved and not tracked. And never give the code to anyone, not even a "representative".</p>
+
+  <div class="app-only ki-app">
+    <b>In the app: the code fills itself in</b>
+    <p>Turn it on once, and from then on every code that arrives in a notification (SMS, WhatsApp, email) is copied, and if there's a code field, it's filled in and the screen moves on.</p>
+    <a class="btn btn-gold" href="intent://kod-imut#Intent;scheme=hakelim;package=com.hakelim.kelim;end">Turn on autofill</a>
+  </div>
+
+  <h2 class="ki-h2">Three ways, depending on how the code arrived</h2>
+  <ol class="ki-ways">
+    <li><b>A written message</b> (SMS, WhatsApp, email, notification): copy the whole message and tap "Paste the message". The tool finds the code even when the message also has an amount, a date, a phone number or 4 card digits.</li>
+    <li class="no-ios"><b>Share</b> (Android, after "Add to Home screen"): long-press the message → Share → "<span lang="he" dir="rtl">הכלים"</span> (the Tools app, named in Hebrew). The Hebrew version of this page opens with the code on the screen.</li>
+    <li><b>Voice call</b>: put the call on speaker and tap "Listen for the code". Digits said as words, such as "four seven one nine", become numbers too. On this English page the microphone listens in English.</li>
+  </ol>
+
+  <h2 class="ki-h2">What your phone already does</h2>
+  <div class="ki-os">
+    <div class="ki-os-card">
+      <b>Android</b>
+      <p>In Google Messages and the Gboard keyboard the code is suggested above the keyboard. To check, go to Settings → Google → Autofill and make sure "SMS verification codes" is turned on.</p>
+      <p>Want the code entered automatically from WhatsApp and email too, without a tap? That is what the kelim project app does. <span class="no-app">The Android app is coming soon to Google Play.</span></p>
+    </div>
+    <div class="ki-os-card">
+      <b>iPhone</b>
+      <p>Apple already suggests the code from SMS and Mail above the keyboard – just tap it. To have verification code messages deleted automatically after use: Settings → General → AutoFill &amp; Passwords → "Delete After Use" (on older versions: Settings → Passwords → Password Options).</p>
+      <p>What works here on iPhone: one-tap paste and the microphone. What doesn't: there is no sharing into the website and no filling inside other apps – Apple doesn't allow that for any website or app.</p>
+    </div>
+  </div>
+
+  <details class="ki-dev">
+    <summary>For website builders: a code field the phone fills by itself</summary>
+    <p>Two lines, and all your visitors get the code above the keyboard (Android and iPhone):</p>
+    <pre dir="ltr" id="ki-dev-1">&lt;input name="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*"&gt;</pre>
+    <p>And end the SMS you send with a line in this format – Chrome on Android will fill in the code by itself (WebOTP):</p>
+    <pre dir="ltr" id="ki-dev-2">Your code is 123456.
+
+@your-site.co.il #123456</pre>
+    <button class="btn btn-line btn-sm" type="button" id="ki-dev-copy">Copy the code</button>
+  </details>
+
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Verification code in one click: paste the message and the code is already copied. Everything stays on your phone, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+  <p class="note"><a href="/kelim/machshev/sisma/">After the code: password checker and password generator → (Hebrew)</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Verification code not arriving? 8 checks before you give up</h2>
+  <ol>
+    <li><b>Wait a minute, then request it once more.</b> Several requests in a row block sending for a few minutes.</li>
+    <li><b>Check the number.</b> One wrong digit, or an old number you no longer have, is the most common reason.</li>
+    <li><b>Signal and airplane mode.</b> Without signal the SMS waits. A new eSIM or a switch of carrier can also take a few hours.</li>
+    <li><b>Kosher or filtered phone.</b> Many carriers block messages from business numbers or sender names (such as "Google"). Ask your carrier to allow verification messages, or choose "voice call".</li>
+    <li><b>Blocked advertising messages.</b> If you blocked "advertising messages" with your carrier or in your message settings, check there, and also the "Spam" or "Blocked" folder in your messages.</li>
+    <li><b>In email:</b> Look in the spam and promotions folders, and search for the word "code".</li>
+    <li><b>Abroad:</b> You need roaming turned on to receive texts on your Israeli number. It's better to get the code by email or from an authenticator app.</li>
+    <li><b>Voice call.</b> Almost everywhere there is a "call me" option. Put it on speaker and tap "Listen for the code" here.</li>
+  </ol>
+  <h2>What are OTP, one-time password and verification code</h2>
+  <p>A verification code, one-time code, one-time password and OTP (One Time Password) are the same thing: a short number, usually 4 to 8 digits, that a website sends you to make sure it's really you. It works for one sign-in and expires after a few minutes. The code arrives by SMS, WhatsApp, email, in a voice call that reads it out, or from an authenticator app. This is what's called "two-step verification": a password you know, and a code from the phone that only you have.</p>
+  <h3>How the tool finds the code inside a message</h3>
+  <p>A bank message can contain an amount, a date, a phone number for inquiries, the last 4 digits of your card and an order number – and also the code. The tool looks for a number of 4 to 8 digits (or letters and digits, such as G-482913) that appears near words like "code", "verification", "one-time password" or OTP, in English or Hebrew, and skips amounts, times, dates, phone numbers and card numbers. It was tested on more than a hundred messages in the style of banks, health funds, gov.il, Bituach Leumi (National Insurance), Google, WhatsApp, PayPal and mobile carriers, and also on messages with no code – so that it doesn't invent one that isn't there.</p>
+  <h3>Most important: never give a code to anyone</h3>
+  <p>A verification code is the key to your account. No bank, health fund, WhatsApp or police will ask you to read it out over the phone. Anyone who asks is trying to steal your account. Type the code only into a website or app that you opened yourself.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Verification code autofill: what fills itself and what takes one tap</h2>
+<p>There are three levels of convenience. First, your phone's keyboard: Android with Google Messages and Gboard, and iPhone with SMS and Mail, often suggest the code above the keys, and one tap enters it. Second, this page: when the suggestion doesn't appear, for example with a long message or a code you received somewhere else, paste the text and the code is picked out and copied. Third, the Android app of the kelim project, coming soon, which fills the code field from the notification.</p>
+<h3>When no code is found</h3>
+<p>Copy the entire message, including the words around the number, because words such as "code" or "verification" help the tool choose correctly. You can also type just the code. Some messages contain a verification link instead of a code; in that case the page shows a button to open it. Check that the link really comes from the site you requested it from before you open it.</p>
+<h3>Related tools</h3>
+<p>Once you're signed in, make sure the password behind the code is a good one with the <a href="/kelim/machshev/sisma/">password checker (Hebrew)</a>, and find out <a href="/kelim/machshev/sismaot/en/">where your passwords are saved</a>. You may also like <a href="/kelim/machshev/whatsapp-web/en/">WhatsApp Web in Hebrew</a>, <a href="/kelim/machshev/whatsapp-lo-shamur/">messaging a number you haven't saved (Hebrew)</a>, <a href="/kelim/machshev/gmail/">cleaning up Gmail (Hebrew)</a> and <a href="/kelim/machshev/">more computer and phone tools (Hebrew)</a>.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Verification code not arriving – what should I do?</summary><p>Wait a minute and request it once more. Check that the number is right, that you have signal, that messages from business numbers aren't blocked by your carrier (especially on a kosher phone), and that the email isn't in spam. If there's a voice call option, choose it.</p></details>
+  <details><summary>Is it safe to paste the message with the code here?</summary><p>Yes. Detection runs only on your phone: the message and the code are not sent anywhere, not saved and not tracked.</p></details>
+  <details><summary>What is OTP?</summary><p>One Time Password: a short code sent to you for a single sign-in, which expires after a few minutes.</p></details>
+  <details><summary>Can the code be filled in by itself, without tapping?</summary><p>On Android – yes, in the kelim project app (coming soon to the store): the code from the notification is entered into the code field by itself. On the website – one tap. On iPhone the keyboard already suggests the code from the message above the keys.</p></details>
+  <details><summary>Voice verification code – how does it work here?</summary><p>Put the call on speaker, tap "Listen for the code", and the tool hears the digits and shows them. The sound is not saved.</p></details>
+  <details><summary>Who should I never give a verification code to?</summary><p>Anyone. Not even someone who says they are from the bank, WhatsApp or the police. Anyone who asks you for the code over the phone is almost always trying to steal your account.</p></details>
+</section>
+<!--/seo-txt-->
