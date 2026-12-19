@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_sudoku_en",
+ "title": "Easy Sudoku Online: Free New Puzzle Every Time, for Beginners",
+ "description": "Easy sudoku online, free: about 40 given numbers, solved by logic without guessing. A new puzzle with every click, pencil, hint and check. No ads or sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is easy Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A puzzle with about 40 given numbers that can be solved to the end with two simple techniques, without guessing. It suits beginners.\"}}, {\"@type\": \"Question\", \"name\": \"How long does it take to solve an easy Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"About 10–20 minutes for beginners. People who play a lot solve an easy puzzle in 3–6 minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a new puzzle every time?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every click on \\\"New puzzle\\\" creates a new easy puzzle, with no limit.\"}}, {\"@type\": \"Question\", \"name\": \"Can I get a hint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The \\\"Hint\\\" button fills in one cell. The result shows how many hints you used.\"}}, {\"@type\": \"Question\", \"name\": \"What do I do when easy Sudoku gets too easy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Move on to medium Sudoku: still no guessing, but with fewer numbers at the start.\"}}, {\"@type\": \"Question\", \"name\": \"Can I play easy Sudoku on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The board fits phones, computers and tablets, and you play right in the browser without installing an app.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-sudoku-en.js\" defer></script>",
+ "og_title": "Easy Sudoku – a new puzzle every time",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/en/"
+  ],
+  [
+   "Easy",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Easy Sudoku Online</h1>
+  <p class="sub">An easy puzzle with about 40 given numbers. It is solved in simple steps, with no guessing. A new puzzle with every click.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Daily challenge</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Four levels</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" data-level="kal" dir="ltr" aria-label="Sudoku board"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Pencil</button><button type="button" id="sd-erase">⌫ Erase</button><button type="button" id="sd-undo">↶ Undo</button><button type="button" id="sd-hint">💡 Hint</button><button type="button" id="sd-check">✓ Check</button><button type="button" id="sd-new" hidden>🎲 New puzzle</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>How do you play?</summary><ul>
+    <li>Tap an empty cell, then tap a digit below. The small number under each digit shows how many of it are still missing.</li>
+    <li>"Pencil": jot down several possible digits in a cell as small notes. When you fill in a digit, it is automatically removed from the notes of the related cells.</li>
+    <li>A digit that appears twice in the same row, column or box turns red.</li>
+    <li>Easy and Medium can be solved without guessing. Hard and Expert have fewer digits, and you need to think a few steps ahead.</li>
+    <li>The puzzle is saved on your phone. You can close it and come back whenever you like.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="More kinds of Sudoku"><a href="/kelim/chashiva/sudoku/en/">🔢 Daily Sudoku</a><a href="/kelim/chashiva/sudoku/kal/en/" aria-current="page">Easy</a><a href="/kelim/chashiva/sudoku/beinoni/en/">Medium</a><a href="/kelim/chashiva/sudoku/kashe/en/">Hard and Very Hard</a><a href="/kelim/chashiva/sudoku/lehadpasa/en/">🖨 Printable</a><a href="/kelim/chashiva/sudoku/yeladim/en/">🧒 For kids</a><a href="/kelim/chashiva/sudoku/pitaron/en/">🧩 Sudoku solver</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Easy Sudoku: the right place to start</h2>
+  <p>An easy Sudoku has about 40 of its 81 cells already filled in, so almost half the board is full before you start. Every puzzle here is checked before it is shown: it has only one solution, and it can be solved to the end with two simple techniques, without ever guessing. That makes the Easy level the best place to learn the game, or to unwind with a 5–10-minute puzzle.</p>
+  <h3>The two techniques that solve every easy puzzle</h3>
+  <p><b>Only one number fits the cell:</b> Pick an empty cell and check which numbers already appear in its row, column and box. If only one number is still possible, that is the answer. <b>Only one cell fits the number:</b> Pick a number, say 5, and check where in a particular box it can still go. If there is only one spot, write it in. Alternate between the two techniques, and the board gradually opens up.</p>
+  <h3>How to start a puzzle</h3>
+  <p>Start with the row, column or box that is missing the fewest numbers. The small number under each button at the bottom shows how many of that digit are still missing from the board: a digit with only one or two left to place is an easy one to start with. If you make a mistake, the digit turns red, and you can undo.</p>
+  <h3>Who easy Sudoku is for</h3>
+  <p>Beginners who have never played, children from about third grade up, and seniors looking for daily concentration practice. For younger children there is <a href="/kelim/chashiva/sudoku/yeladim/en/">Sudoku for kids</a> with 4×4 and 6×6 puzzles. If you prefer paper, there are also <a href="/kelim/chashiva/sudoku/lehadpasa/en/">easy printable puzzles</a>.</p>
+  <h3>When to move up a level</h3>
+  <p>When an easy puzzle takes you less than 10 minutes without hints, it is time for <a href="/kelim/chashiva/sudoku/beinoni/en/">Medium Sudoku</a>. There is no guessing there either, but there are fewer numbers at the start and you need the second technique more often.</p>
+  <h3>Easy Sudoku for seniors</h3>
+  <p>Many grandparents solve Sudoku every morning. Small digits can be hard to see on a phone, so the cells here are large, and the selected digit is highlighted in color across the whole board. If you prefer paper, you can print one large puzzle per page at the Easy level and solve it with a pen.</p>
+  <h3>Common mistakes in easy Sudoku</h3>
+  <p>The most common mistake is guessing when you get stuck. In easy Sudoku you never need to guess: if you are stuck, there is another cell that can be solved by logic, so it pays to go over the rows and columns again. A second mistake is checking only the row and forgetting the small box. Each number must appear once in the row, once in the column and once in the box.</p>
+  <h3>When to use the pencil</h3>
+  <p>In an easy puzzle you usually do not need the pencil at all. But when a cell can only be one of two numbers, it is worth penciling both in. As soon as one of them shows up in the same row or column, you know the other is the answer. It is also good practice before moving to medium Sudoku, where the pencil is already essential.</p>
+  <h3>A puzzle a day, a small habit</h3>
+  <p>Many people solve one easy puzzle in the morning with their coffee. The daily challenge is the same for everyone and changes every day, and your progress is saved on your phone, with no sign-up.</p>
+  <h3>Solving together</h3><p>Easy Sudoku also works well for solving together: a parent and child, or a grandparent and grandchild, share one screen, and each takes a turn finding one number and explaining why it has to be there. Explaining out loud is half the learning, and an easy puzzle leaves room for conversation without frustration.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is easy Sudoku?</summary><p>A puzzle with about 40 given numbers that can be solved to the end with two simple techniques, without guessing. It suits beginners.</p></details>
+  <details><summary>How long does it take to solve an easy Sudoku?</summary><p>About 10–20 minutes for beginners. People who play a lot solve an easy puzzle in 3–6 minutes.</p></details>
+  <details><summary>Is there a new puzzle every time?</summary><p>Yes. Every click on "New puzzle" creates a new easy puzzle, with no limit.</p></details>
+  <details><summary>Can I get a hint?</summary><p>Yes. The "Hint" button fills in one cell. The result shows how many hints you used.</p></details>
+  <details><summary>What do I do when easy Sudoku gets too easy?</summary><p>Move on to medium Sudoku: still no guessing, but with fewer numbers at the start.</p></details>
+  <details><summary>Can I play easy Sudoku on a phone?</summary><p>Yes. The board fits phones, computers and tablets, and you play right in the browser without installing an app.</p></details>
+</section>
+<!--/seo-txt-->

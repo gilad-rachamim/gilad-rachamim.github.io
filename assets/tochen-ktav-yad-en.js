@@ -224,12 +224,12 @@
       msg(keep(c) ? L({ he: '✓ Saved in the browser. It is now waiting for you in the “Sign PDF” tool and in the email signature.', fr: '✓ Enregistrée dans le navigateur. Elle vous attend dans l\'outil « Signer un PDF » et dans la signature d\'e-mail.' }) : L({ he: 'Couldn\'t save in this browser (maybe private browsing mode).', fr: 'Impossible d\'enregistrer dans ce navigateur (peut-être en navigation privée).' }));
       savedList(); used('save');
     });
-    $('ky-pdf').addEventListener('click', function () { var c = render(3); if (c) keep(c); used('to_pdf'); location.href = '/kelim/machshev/chatima/'; });
+    $('ky-pdf').addEventListener('click', function () { var c = render(3); if (c) keep(c); used('to_pdf'); location.href = '/kelim/machshev/chatima/en/'; });
     $('ky-mail').addEventListener('click', function () {
       var c = need(); if (!c) return;
       keep(c);
       try { var m = JSON.parse(localStorage.getItem(MAIL) || 'null'); if (m) { m.hand = true; localStorage.setItem(MAIL, JSON.stringify(m)); } } catch (e) {}
-      used('to_mail'); location.href = '/kelim/tochen/chatimat-mail/';
+      used('to_mail'); location.href = '/kelim/tochen/chatimat-mail/en/';
     });
     savedList();
     var go = function () { mode(st.mode === 'draw' ? 'draw' : 'type'); };

@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_sudoku_en",
+ "title": "Sudoku Online Free: 4 Levels, Daily Puzzle and Pencil Notes",
+ "description": "Sudoku online free with no ads: four levels from Easy to Expert, one solution per puzzle, pencil notes, hints and a daily challenge. No sign-up needed.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Are there printable Sudoku puzzles and Sudoku for kids?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. On the printable Sudoku page you choose a level and up to 6 puzzles per page, with solutions. The Sudoku for kids page has 4×4 and 6×6 puzzles with pictures.\"}}, {\"@type\": \"Question\", \"name\": \"What are the rules of Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fill the board so that every row, every column and every 3×3 box contains the digits 1 to 9, each exactly once.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between the levels?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Easy and Medium start with more digits, and the puzzle can be solved without guessing. Hard and Expert have fewer digits, and you need to think a few steps ahead.\"}}, {\"@type\": \"Question\", \"name\": \"What is the daily challenge?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A new puzzle every day, the same for everyone who plays. Solve it, keep your daily streak going and compare with friends.\"}}, {\"@type\": \"Question\", \"name\": \"Is the puzzle saved if I close the page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The puzzle is saved on your phone, and you can return to it whenever you like.\"}}, {\"@type\": \"Question\", \"name\": \"How do you solve a hard Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Use pencil notes: write the possible numbers in every cell, then look for naked pairs, pointing pairs and X-Wing. The full explanation is higher up on this page.\"}}, {\"@type\": \"Question\", \"name\": \"How many numbers does a Sudoku puzzle start with?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"An easy puzzle usually has 36 to 45 given numbers, and a hard one has fewer. The minimum that allows a unique solution is 17.\"}}, {\"@type\": \"Question\", \"name\": \"Is there any guessing in Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Every puzzle in this tool has a unique solution, and you can always reach it by logic alone.\"}}, {\"@type\": \"Question\", \"name\": \"Is Sudoku good for memory?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sudoku trains concentration and logical thinking, and many people play it as a daily habit to stay sharp. It is not a substitute for medical advice.\"}}, {\"@type\": \"Question\", \"name\": \"Who invented Sudoku?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The puzzle was first published in the United States in 1979 and got its name in Japan in 1984.\"}}, {\"@type\": \"Question\", \"name\": \"Which technique do you need at each level?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"At the Easy level it is enough to look for the only number that fits a cell. At Medium you also need the only cell that fits a number. Hard and Expert call for pencil notes and techniques such as the naked pair and X-Wing.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-sudoku-en.js\" defer></script>",
+ "og_title": "Sudoku – a free daily challenge",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku Online Free</h1>
+  <p class="sub">Every row, every column and every 3×3 box holds the digits 1 to 9, each exactly once. Every puzzle here has only one solution.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Daily challenge</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Four levels</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" dir="ltr" aria-label="Sudoku board"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Pencil</button><button type="button" id="sd-erase">⌫ Erase</button><button type="button" id="sd-undo">↶ Undo</button><button type="button" id="sd-hint">💡 Hint</button><button type="button" id="sd-check">✓ Check</button><button type="button" id="sd-new" hidden>🎲 New puzzle</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>How do you play?</summary><ul>
+    <li>Tap an empty cell, then tap a digit below. The small number under each digit shows how many of it are still missing.</li>
+    <li>"Pencil": jot down several possible digits in a cell as small notes. When you fill in a digit, it is automatically removed from the notes of the related cells.</li>
+    <li>A digit that appears twice in the same row, column or box turns red.</li>
+    <li>Easy and Medium can be solved without guessing. Hard and Expert have fewer digits, and you need to think a few steps ahead.</li>
+    <li>The puzzle is saved on your phone. You can close it and come back whenever you like.</li>
+  </ul></details>
+</div>
+
+<nav class="gr-links sd-links" aria-label="More kinds of Sudoku"><a href="/kelim/chashiva/sudoku/en/" aria-current="page">🔢 Daily Sudoku</a><a href="/kelim/chashiva/sudoku/kal/en/">Easy</a><a href="/kelim/chashiva/sudoku/beinoni/en/">Medium</a><a href="/kelim/chashiva/sudoku/kashe/en/">Hard and Very Hard</a><a href="/kelim/chashiva/sudoku/lehadpasa/en/">🖨 Printable</a><a href="/kelim/chashiva/sudoku/yeladim/en/">🧒 For kids</a><a href="/kelim/chashiva/sudoku/pitaron/en/">🧩 Sudoku solver</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Free Sudoku: the rules, the levels and a few tips</h2>
+  <p>Sudoku suits every age: children who are learning to think logically, and adults who want a few minutes of quiet and focus. The board is large and comfortable on a phone too, and there is no sign-up.</p>
+  <h3>The rules of the game</h3>
+  <p>The board is made of 9 rows, 9 columns and 9 boxes of 3×3. Fill in the empty cells so that every row, every column and every box contains the digits 1 to 9, each exactly once. Some digits are filled in from the start; these are the clues. Every puzzle here has only one solution.</p>
+  <h3>How to play here</h3>
+  <p>Tap an empty cell and then a digit. In pencil mode you jot down several possibilities as small notes, and they are removed automatically when you fill in that digit in the same row, column or box. A digit that appears twice turns red. You can undo, ask for a hint and check your work. Choose between the daily challenge, which is the same for everyone who plays, and four levels: Easy, Medium, Hard and Expert.</p>
+  <h3>Tips for beginners</h3>
+  <p>Start with the row, column or box that is missing the fewest digits. Look for a digit that has only one possible place in a box. At the Easy and Medium levels you never need to guess, and at Hard and Expert it helps to use the pencil and think a few steps ahead.</p>
+  <h3>Why Sudoku is good for your mind</h3>
+  <p>Sudoku needs no arithmetic, only logic and patience. It trains concentration and planning, and also works well as a warm-up activity in class. Just starting? Choose the Easy level and move up once the puzzle feels simple. One challenge a day is enough to build a habit.</p>
+  <h2>How to solve Sudoku: techniques from easy to hard</h2>
+  <p>Most Sudoku puzzles can be solved with just four techniques. <b>Only one number fits the cell:</b> Look at one cell and check which numbers already appear in its row, column and box. If only one number is still possible, that is the answer. <b>Only one cell fits the number:</b> Pick a number, say 7, and check within one box where it can still go. If there is only one cell, write it in. <b>Naked pair:</b> If only the same two numbers are possible in two cells of one row, you can remove those two numbers from the other cells in that row. <b>Pointing pair:</b> If a number can appear in only one row inside a box, you can remove it from that row in the other boxes. The pencil notes in the tool are made exactly for this: write the small candidates in a cell and erase them as you go.</p>
+  <h3>Techniques for Hard and Expert</h3>
+  <p>At the higher levels there are moments when no cell can be solved right away. This is where techniques help, such as the <b>naked triple</b> (three cells that share three numbers), <b>X-Wing</b> (a number that appears in exactly two places in two rows, in the same two columns, so it can be removed from the rest of those columns), and the<b>chain</b>: put a number in a cell and see where it leads. A good Sudoku can always be solved by logic, without guessing. Every puzzle in this tool has only one solution.</p>
+  <h3>A bit of history: where Sudoku came from</h3>
+  <p>The puzzle was born in the United States in 1979 under the name Number Place, and reached Japan in 1984, where it got the name Sudoku (in Japanese: "the numbers must be single"). In 2004 newspapers in Britain began publishing it, and from there it became the most widely played puzzle in the world. Mathematicians have proved that a Sudoku puzzle needs at least 17 given numbers to have a unique solution.</p>
+  <h3>Why play Sudoku every day</h3>
+  <p>Sudoku trains concentration, working memory and logical thinking, with no arithmetic at all: the numbers are just symbols and could be replaced with letters. Ten minutes a day makes a good habit before bed, on a work break or while waiting in line. The daily challenge gives everyone the same puzzle, so you can compare times with friends and family.</p>
+  <h3>Sudoku online versus an app</h3>
+  <p>Many Sudoku apps show ads between puzzles, or require an account or a subscription for the hard levels. Here everything is open in the browser, in English, with no ads and no account. You can add the page to your phone's home screen, and it opens like an app.</p>
+  <h3>Sudoku for children and beginners</h3>
+  <p>A first-time player should start at the Easy level and look for just one number at a time: for example, where on the board the 1s are still missing. Children from about age 7 can solve an easy puzzle on their own, and it teaches them patience and self-checking. When they make a mistake, the tool marks it, and they can try again without starting over. Parents can sit beside them and ask "which number is missing in this row?" instead of giving the answer.</p>
+  <p>Want something calmer? <a class="gold" href="/kelim/chashiva/tzviya-misparim/en/">Color by number</a> from any picture, online or printed.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Are there printable Sudoku puzzles and Sudoku for kids?</summary><p>Yes. On the <a href="/kelim/chashiva/sudoku/lehadpasa/en/">printable Sudoku</a> page you choose a level and up to 6 puzzles per page, with solutions. The <a href="/kelim/chashiva/sudoku/yeladim/en/">Sudoku for kids</a> page has 4×4 and 6×6 puzzles with pictures.</p></details>
+  <details><summary>What are the rules of Sudoku?</summary><p>Fill the board so that every row, every column and every 3×3 box contains the digits 1 to 9, each exactly once.</p></details>
+  <details><summary>What is the difference between the levels?</summary><p>Easy and Medium start with more digits, and the puzzle can be solved without guessing. Hard and Expert have fewer digits, and you need to think a few steps ahead.</p></details>
+  <details><summary>What is the daily challenge?</summary><p>A new puzzle every day, the same for everyone who plays. Solve it, keep your daily streak going and compare with friends.</p></details>
+  <details><summary>Is the puzzle saved if I close the page?</summary><p>Yes. The puzzle is saved on your phone, and you can return to it whenever you like.</p></details>
+  <details><summary>How do you solve a hard Sudoku?</summary><p>Use pencil notes: write the possible numbers in every cell, then look for naked pairs, pointing pairs and X-Wing. The full explanation is higher up on this page.</p></details>
+  <details><summary>How many numbers does a Sudoku puzzle start with?</summary><p>An easy puzzle usually has 36 to 45 given numbers, and a hard one has fewer. The minimum that allows a unique solution is 17.</p></details>
+  <details><summary>Is there any guessing in Sudoku?</summary><p>No. Every puzzle in this tool has a unique solution, and you can always reach it by logic alone.</p></details>
+  <details><summary>Is Sudoku good for memory?</summary><p>Sudoku trains concentration and logical thinking, and many people play it as a daily habit to stay sharp. It is not a substitute for medical advice.</p></details>
+  <details><summary>Who invented Sudoku?</summary><p>The puzzle was first published in the United States in 1979 and got its name in Japan in 1984.</p></details>
+  <details><summary>Which technique do you need at each level?</summary><p>At the Easy level it is enough to look for the only number that fits a cell. At Medium you also need the only cell that fits a number. Hard and Expert call for pencil notes and techniques such as the naked pair and X-Wing.</p></details>
+</section>
+<!--/seo-txt-->

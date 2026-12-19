@@ -1,0 +1,88 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_sudoku_pitaron_en",
+ "title": "Sudoku Solver: Free Online, Explains Every Step",
+ "description": "Sudoku solver, free online: type in the puzzle from a newspaper or app and get the full solution, or just the next step with the reason why.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>\n#sp-app .sd-board button{cursor:pointer}\n#sp-app .sd-board button.g{color:#14211f;font-weight:800}\n#sp-app .sd-board button:not(.g){color:#1d7a4f}\n#sp-app .sd-board button.hinted{background:#bfe6c9;color:#0d5a33;font-weight:800}\n#sp-app .sd-pad{grid-template-columns:repeat(10,1fr)}\n#sp-app .sd-pad button.er{font-size:1.05rem}\n.sp-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;max-width:460px;margin:0 auto;font-size:.95rem;color:var(--muted)}\n.sp-top button{border:1px solid var(--line);background:transparent;color:var(--parchment);border-radius:99px;padding:.35rem .8rem;font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}\n.sp-main{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}\n.sp-main button{min-height:48px;font-size:1.05rem}\n#sp-msg{max-width:520px;margin:.5rem auto;line-height:1.55}\n#sp-msg.warn{color:#f0a49a}\n#sp-msg.ok{color:#9fdcb3}\n.sp-paste{max-width:520px;margin:.8rem auto 0}\n.sp-paste textarea{width:100%;box-sizing:border-box;min-height:64px;font:inherit;font-size:.95rem;direction:ltr;text-align:left;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--cream);padding:.5rem}\n</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you solve a Sudoku from the newspaper?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type the numbers from the newspaper puzzle into the cells, in exactly the same places, and press \\\"Solve it all\\\". The solver first checks for typing mistakes, and then shows the full solution or just the next step.\"}}, {\"@type\": \"Question\", \"name\": \"Can I get just a hint and not the whole solution?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Next step\\\" reveals only one cell and explains why that particular number: because all the other numbers are already in the row, column or box, or because it is the only place left for it.\"}}, {\"@type\": \"Question\", \"name\": \"Why does it say the puzzle has no solution?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Almost always because of one digit typed incorrectly. Compare the grid with the original again. A digit that appears twice in the same row, column or box turns red.\"}}, {\"@type\": \"Question\", \"name\": \"How many numbers do I need to type in?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"All the numbers that appear in the original puzzle. A real Sudoku puzzle has at least 17 given numbers; with fewer than that there is more than one solution.\"}}, {\"@type\": \"Question\", \"name\": \"Can the solver tell how hard the puzzle is?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. After the solution it says whether the puzzle was solved with simple steps (easy to medium) or needs advanced techniques such as naked pairs and X-Wing (hard).\"}}, {\"@type\": \"Question\", \"name\": \"Does it cost money or require signing up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The solver is free, with no sign-up and no ads, and works on phones and computers. The puzzle is saved on your device, and you can send it as a link.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-sudoku-pitaron-en.js\" defer></script>",
+ "og_title": "Sudoku solver – full solution or just the next step",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/en/"
+  ],
+  [
+   "Sudoku solver",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku Solver – Solve Any Sudoku Online</h1>
+  <p class="sub">Type in the puzzle from your newspaper, puzzle book or app, and get the full solution – or just the next step, with an explanation. Free, no sign-up.</p>
+</header>
+<div class="tool" id="sp-app">
+  <div class="sp-top"><span id="sp-count"></span><span><button type="button" id="sp-example">Sample puzzle</button> <button type="button" id="sp-clear">🧹 Clear</button></span></div>
+  <div class="sd-board" id="sp-board" dir="ltr" aria-label="Sudoku grid for typing in your puzzle"></div>
+  <div class="sd-pad" id="sp-pad" dir="ltr"><button type="button" data-d="1">1</button><button type="button" data-d="2">2</button><button type="button" data-d="3">3</button><button type="button" data-d="4">4</button><button type="button" data-d="5">5</button><button type="button" data-d="6">6</button><button type="button" data-d="7">7</button><button type="button" data-d="8">8</button><button type="button" data-d="9">9</button><button type="button" data-d="0" class="er" aria-label="Erase">⌫</button></div>
+  <div class="sp-main ch-tools">
+    <button type="button" id="sp-step">💡 Next step</button>
+    <button type="button" id="sp-solve">✅ Solve it all</button>
+    <button type="button" id="sp-check">🔍 Check the puzzle</button>
+  </div>
+  <div class="ch-tools"><button type="button" id="sp-take" hidden>✏️ Write in this step</button><button type="button" id="sp-mine">↶ Back to my puzzle</button><button type="button" id="sp-share">🔗 Share the puzzle</button></div>
+  <p class="ch-msg" id="sp-msg" aria-live="polite"></p>
+  <details class="sp-paste"><summary>Have the puzzle as text? Paste it</summary>
+    <p class="note">81 characters, row by row: a digit for a filled cell, and 0 or a dot for an empty cell.</p>
+    <textarea id="sp-paste" aria-label="Paste a Sudoku puzzle as text" placeholder="530070000600195000..."></textarea>
+    <div class="ch-tools"><button type="button" id="sp-paste-go">Load the puzzle</button></div>
+  </details>
+  <details class="ch-how"><summary>How do you use it?</summary><ul>
+    <li>Tap a cell and then a digit below. On a computer you can simply type, and the arrow keys move between cells.</li>
+    <li>After each digit the cursor moves to the next cell on its own, so you type row by row, just like in the newspaper.</li>
+    <li>"Next step" reveals one cell and explains it. "Write in this step" adds it to the grid, and you carry on.</li>
+    <li>"Solve it all" shows the solution in green. "Back to my puzzle" returns to the puzzle you typed.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="More kinds of Sudoku"><a href="/kelim/chashiva/sudoku/en/">🔢 Daily Sudoku</a><a href="/kelim/chashiva/sudoku/kal/en/">Easy</a><a href="/kelim/chashiva/sudoku/beinoni/en/">Medium</a><a href="/kelim/chashiva/sudoku/kashe/en/">Hard and Expert</a><a href="/kelim/chashiva/sudoku/lehadpasa/en/">🖨 Printable</a><a href="/kelim/chashiva/sudoku/yeladim/en/">🧒 For kids</a><a href="/kelim/chashiva/sudoku/pitaron/en/" aria-current="page">🧩 Sudoku solver</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">A Sudoku solver that doesn't just give the answer – it teaches</h2>
+  <p>Stuck on the Sudoku in the newspaper – including Israeli papers such as Yedioth Ahronoth, Israel Hayom, Haaretz or Maariv – in a puzzle book or in an app? No need to wait for tomorrow's issue to see the solution. Copy the puzzle here and choose how much help you want.  <b>Next step</b>  reveals just one cell and explains why that particular number goes there, so you can carry on by yourself from that point.  <b>Solve it all</b>  shows the complete grid at once, in a different color from the numbers you typed, so it is easy to copy back into the newspaper.</p>
+  <h3>It checks for typing mistakes before solving</h3>
+  <p>The most common mistake is a digit typed in the wrong place. The solver highlights in red every digit that appears twice in the same row, column or box, and checks whether the puzzle has a solution at all. If there is no solution, or there is more than one, it says so clearly – a sign that a number is missing or one of them is wrong. A real Sudoku puzzle needs at least 17 given numbers.</p>
+  <h3>The two kinds of steps the solver explains</h3>
+  <p><b>Naked single:</b>  in a certain cell, all the numbers from 1 to 9 already appear across its row, column and box, except one – and that is the answer.  <b>Hidden single:</b>  in a row, column or box, a number can go into only one cell because it is blocked everywhere else. When there is no simple step like this, the solver says that the puzzle needs advanced techniques, shows the options for the cell and gives the correct answer.</p>
+  <h3>How hard is the puzzle?</h3>
+  <p>After the solution you see a difficulty estimate: a puzzle solved with only the two simple steps is easy to medium. A puzzle that needs naked pairs, pointing pairs or X-Wing is hard. These techniques are explained on the  <a href="/kelim/chashiva/sudoku/kashe/en/">hard Sudoku</a> page, where you can also practice them on new puzzles.</p>
+  <h3>Want a new puzzle?</h3>
+  <p>After you've solved it, you can play <a href="/kelim/chashiva/sudoku/en/">Sudoku online</a>  with a daily challenge, start with <a href="/kelim/chashiva/sudoku/kal/en/">easy Sudoku</a>, or print  <a href="/kelim/chashiva/sudoku/lehadpasa/en/">printable Sudoku</a>  with an answer sheet. All free, with no sign-up and no ads.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Typing a puzzle into the Sudoku solver</h2>
+<p>Start at the top left cell and type row by row, using the number pad under the grid or your keyboard. The counter above the grid shows how many numbers are on the board, which is a quick way to spot one you skipped. Press "Sample puzzle" if you just want to see how the solver behaves before typing your own.</p>
+<h3>Check the grid before you ask for help</h3>
+<p>"Check the puzzle" tells you whether anything is repeated, whether there is a solution and whether that solution is the only one, without revealing any answers. It is worth doing when you think you copied a number wrong but don't want any spoilers.</p>
+<h3>Paste or share a puzzle</h3>
+<p>If you already have the puzzle as text, paste all 81 characters at once instead of tapping them in. "Share the puzzle" creates a link that opens the same grid, so you can send it to a friend or family member who is just as stuck as you are.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you solve a Sudoku from the newspaper?</summary><p>Type the numbers from the newspaper puzzle into the cells, in exactly the same places, and press "Solve it all". The solver first checks for typing mistakes, and then shows the full solution or just the next step.</p></details>
+  <details><summary>Can I get just a hint and not the whole solution?</summary><p>Yes. "Next step" reveals only one cell and explains why that particular number: because all the other numbers are already in the row, column or box, or because it is the only place left for it.</p></details>
+  <details><summary>Why does it say the puzzle has no solution?</summary><p>Almost always because of one digit typed incorrectly. Compare the grid with the original again. A digit that appears twice in the same row, column or box turns red.</p></details>
+  <details><summary>How many numbers do I need to type in?</summary><p>All the numbers that appear in the original puzzle. A real Sudoku puzzle has at least 17 given numbers; with fewer than that there is more than one solution.</p></details>
+  <details><summary>Can the solver tell how hard the puzzle is?</summary><p>Yes. After the solution it says whether the puzzle was solved with simple steps (easy to medium) or needs advanced techniques such as naked pairs and X-Wing (hard).</p></details>
+  <details><summary>Does it cost money or require signing up?</summary><p>No. The solver is free, with no sign-up and no ads, and works on phones and computers. The puzzle is saved on your device, and you can send it as a link.</p></details>
+</section>
+<!--/seo-txt-->
