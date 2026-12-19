@@ -1,0 +1,102 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tichnut_emet_en",
+ "title": "Truth table generator – tautology, contradiction and DNF",
+ "description": "Truth table generator: type a logic expression (¬, ∧, ∨, ⊕, →, ↔) and get the full table, tautology, contradiction or satisfiable, and DNF. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.em-in{width:100%;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:1.1rem;padding:.75rem .85rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--cream)}.em-keys{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem;direction:ltr}.em-keys button,.em-ex button{border:1px solid var(--line);border-radius:8px;background:none;color:var(--parchment);font:inherit;cursor:pointer}.em-keys button{min-width:2.6rem;padding:.35rem .5rem;font-family:ui-monospace,Consolas,monospace}.em-ex{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}.em-ex button{padding:.3rem .7rem;font-size:.85rem;direction:ltr}.em-ex button:hover,.em-keys button:hover{border-color:var(--gold)}.em-kind{margin-top:1rem;padding:.7rem .9rem;border-radius:12px;font-size:1.05rem}.em-kind.tauto{background:rgba(159,211,155,.12);color:#b8e4b4}.em-kind.contra,.em-kind.bad{background:rgba(240,163,155,.1);color:#f0c2bb}.em-kind.sat{background:rgba(216,179,95,.1);color:var(--cream)}.em-tw{overflow-x:auto;margin-top:.7rem}.em-t{border-collapse:collapse;margin:0 auto;font-family:ui-monospace,Consolas,monospace}.em-t th,.em-t td{padding:.3rem .8rem;border:1px solid var(--line);text-align:center;color:var(--body)}.em-t th{color:var(--gold)}.em-t td.r,.em-t th.r{border-left:2px solid var(--gold-soft);font-weight:700}.em-t tr.t td.r{color:#9fd39b}.em-t tr.t{background:rgba(159,211,155,.05)}.em-h{color:var(--cream);margin-top:1rem;font-size:1.05rem}.em-dnf{font-family:ui-monospace,Consolas,monospace;color:var(--parchment);word-break:break-word;margin-top:.3rem;text-align:left}.em-help{margin-top:.6rem;color:var(--muted);font-size:.88rem;line-height:1.7}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you build a truth table?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"List all the combinations of the variables (2 to the power of the number of variables) and evaluate the expression for each row. The tool does this for you.\"}}, {\"@type\": \"Question\", \"name\": \"What is a tautology?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"An expression that is true in every row of the table, for example A or not A.\"}}, {\"@type\": \"Question\", \"name\": \"What is the order of precedence?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Negation, then AND, then XOR, then OR, then implication, then equivalence.\"}}, {\"@type\": \"Question\", \"name\": \"What is DNF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Disjunctive normal form: an \\\"or\\\" of several \\\"ands\\\". Every row where the expression is true becomes one term.\"}}, {\"@type\": \"Question\", \"name\": \"How do you check that two expressions are equivalent?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write both with ↔ between them. If you get a tautology, they are equivalent.\"}}, {\"@type\": \"Question\", \"name\": \"How many rows are in a truth table?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"2 to the power of the number of variables: 4 rows for two variables, 8 for three, 16 for four.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between a tautology and a contradiction?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A tautology is true in every row of the truth table, and a contradiction is false in all of them.\"}}, {\"@type\": \"Question\", \"name\": \"Why is an implication true when the premise is false?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because an implication is broken only when the premise is true and the conclusion is false. When the premise is false, the promise was never tested, so the expression is true. That is why p→q is equivalent to not p or q.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-en.js\" defer></script><script src=\"/assets/tichnut-emet-en.js\" defer></script>",
+ "og_title": "Truth table: type an expression, get the answer",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Truth table",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Truth table generator: an online logic calculator</h1>
+  <p class="sub">Type a logic expression and get the whole table, whether it is a tautology, and its DNF. For logic, discrete math and digital systems.</p>
+</header>
+<div class="tool">
+  <label for="em-in" class="tn-lab" style="display:block;margin-bottom:.35rem;color:var(--cream);font-weight:600">The expression</label>
+  <input id="em-in" class="em-in" type="text" spellcheck="false" autocomplete="off">
+  <div class="em-ex" id="em-ex">
+    <div class="em-keys" style="width:100%"><button type="button" data-k="¬">¬</button><button type="button" data-k=" ∧ ">∧</button><button type="button" data-k=" ∨ ">∨</button><button type="button" data-k=" ⊕ ">⊕</button><button type="button" data-k=" → ">→</button><button type="button" data-k=" ↔ ">↔</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button></div>
+    <span class="note">Examples:</span>
+    <button type="button" data-e="(A -> B) <-> (!B -> !A)">Contrapositive</button>
+    <button type="button" data-e="!(A & B) <-> (!A | !B)">De Morgan</button>
+    <button type="button" data-e="A & !A">Contradiction</button>
+    <button type="button" data-e="(A ^ B) ^ C">XOR of 3</button>
+    <button type="button" data-e="(A & B) | (C & !A)">Multiplexer</button>
+  </div>
+  <p class="em-help">You can also type on a regular keyboard: <code>!</code> or NOT, <code>&amp;</code> or AND, <code>|</code> or OR, <code>^</code> XOR, <code>-&gt;</code> implication, <code>&lt;-&gt;</code> equivalence, and 0 and 1 as constants. Order of precedence: ¬, then ∧, then ⊕, then ∨, then →, then ↔.</p>
+  <div id="em-out" aria-live="polite"></div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Online truth table generator: tautology, contradiction and DNF. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a study partner</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A truth table calculator for logic</h2>
+  <p>In a logic course, in discrete math or in digital systems, the truth table is the basic tool. Type a logic expression and you immediately get the whole table, for every combination of the variables.</p>
+  <h3>Tautology, contradiction or satisfiable</h3>
+  <p>The tool tells you whether the expression is always true (a tautology), always false (a contradiction), or sometimes true (satisfiable). It also gives you the disjunctive normal form, DNF.</p>
+  <h3>Type it whichever way is easiest</h3>
+  <p>With the buttons: ¬, ∧, ∨, ⊕, →, ↔. Or on a regular keyboard: ! or NOT, &amp; or AND, | or OR, ^ for XOR, -&gt; for implication and &lt;-&gt; for equivalence. There are ready-made examples: De Morgan, contrapositive, XOR of three variables and a multiplexer. Also: <a class="gold" href="/kelim/tichnut/bits/">Base and bit converter (Hebrew)</a>.</p>
+  <h3>How to read a truth table</h3>
+  <p>Each row holds one combination of values for the variables, true or false. With two variables there are four rows, with three there are eight, and with n variables there are 2 to the power of n. The last column shows the value of the expression for each combination. If the whole column is true, the expression is a tautology. Parentheses set the order of operations, just as in arithmetic.</p>
+  <h3>DNF: disjunctive normal form</h3>
+  <p>For every row where the expression is true, a term is built from the variables (AND), and all the terms are joined with OR. The result is equivalent to the original expression. That is how you check an exercise, or build a logic circuit from a table. It is very useful for homework.</p>
+  <h3>For logic courses and digital systems</h3>
+  <p>In discrete math you can check here whether two expressions are equivalent, for example De Morgan's laws. In digital systems you can check XOR and a multiplexer. The tool does not replace working it out yourself, but it shows right away whether your answer is correct. There are also ready-made examples you can click.</p>
+  <h3>Why it is free</h3>
+  <p>Gilad Rachamim's tools are built as an act of kindness: no charge, no ads and no sign-up, so that everyone can use them. If you want to help, send the page to a friend who could use it. Missing a tool? You can <a class="gold" href="/kelim/bakasha/en/">ask for a new tool (Hebrew)</a>.</p>
+  <h3>What a truth table is</h3>
+  <p>A truth table shows the value of a logic expression for every possible combination of its variables. Two variables give four rows, three give eight, and each additional variable doubles the number of rows. <b>A tautology</b> is an expression that is true in every row, for example p∨¬p. <b>A contradiction</b> is false in every row, for example p∧¬p. A <b>satisfiable</b> expression is true in at least one row.</p>
+  <h3>DNF and how to use it in a course</h3>
+  <p>Disjunctive normal form (DNF) is an "or" of "ands": you take every row where the expression is true and build a term from it. It is the basis for designing digital circuits and for simplifying expressions in logic and discrete math. If you go on to actual programming, there is a <a class="gold" href="/kelim/tichnut/bits/">base and bit converter (Hebrew)</a>.</p>
+  <h3>A full example: the truth table of implication</h3>
+  <p>The implication p→q ("if p then q") is where students make the most mistakes. Here are its four rows:</p>
+  <ul>
+  <li>p true, q true: the implication is true.</li>
+  <li>p true, q false: the implication is <b>false</b>. This is the only such case.</li>
+  <li>p false, q true: the implication is true.</li>
+  <li>p false, q false: the implication is true.</li>
+  </ul>
+  <p>Why is it true when p is false? Because the promise "if it rains, I will take an umbrella" is not broken on a day without rain, even if I did not take an umbrella. This also gives an important equivalence: p→q is equivalent to ¬p∨q. Type into the tool <code>(p-&gt;q)&lt;-&gt;(!p|q)</code> and you will see a tautology.</p>
+  <h3>Equivalences worth checking yourself</h3>
+  <ul>
+  <li><b>De Morgan</b>: ¬(p∧q) is equivalent to ¬p∨¬q, and ¬(p∨q) is equivalent to ¬p∧¬q.</li>
+  <li><b>Contrapositive</b>: p→q is equivalent to ¬q→¬p.</li>
+  <li><b>Distribution</b>: p∧(q∨r) is equivalent to (p∧q)∨(p∧r).</li>
+  <li><b>XOR</b>: p⊕q is equivalent to (p∨q)∧¬(p∧q), meaning "one of them, but not both".</li>
+  </ul>
+  <p>Each of these can be checked here in one line: put ↔ between the two sides, and if the whole last column is true, the equivalence holds.</p>
+  <h3>Common exam mistakes</h3>
+  <ul>
+  <li>Confusing the converse q→p with the contrapositive ¬q→¬p. Only the second is equivalent to the original implication.</li>
+  <li>Thinking that "or" in logic means "only one of the two". ∨ is also true when both are true; the one that excludes that case is called XOR.</li>
+  <li>Forgetting parentheses. ¬p∧q is not the same as ¬(p∧q), because negation binds first.</li>
+  <li>Skipping rows. With three variables there must be eight rows, and a fixed method (such as counting in binary) keeps you from missing any.</li>
+  </ul>
+  <h3>From logic to code</h3>
+  <p>The same laws live in every programming language: <code>&amp;&amp;</code> is "and", <code>||</code> is "or", and<code>!</code> is negation. De Morgan's laws help simplify a complicated condition such as <code>!(a &amp;&amp; b)</code> into<code>!a || !b</code>. Questions like these also come up in job interviews, so it is worth practicing them before your <a class="gold" href="/kelim/tichnut/reayon-tech/">first technical interview (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you build a truth table?</summary><p>List all the combinations of the variables (2 to the power of the number of variables) and evaluate the expression for each row. The tool does this for you.</p></details>
+  <details><summary>What is a tautology?</summary><p>An expression that is true in every row of the table, for example A or not A.</p></details>
+  <details><summary>What is the order of precedence?</summary><p>Negation, then AND, then XOR, then OR, then implication, then equivalence.</p></details>
+  <details><summary>What is DNF?</summary><p>Disjunctive normal form: an "or" of several "ands". Every row where the expression is true becomes one term.</p></details>
+  <details><summary>How do you check that two expressions are equivalent?</summary><p>Write both with ↔ between them. If you get a tautology, they are equivalent.</p></details>
+  <details><summary>How many rows are in a truth table?</summary><p>2 to the power of the number of variables: 4 rows for two variables, 8 for three, 16 for four.</p></details>
+  <details><summary>What is the difference between a tautology and a contradiction?</summary><p>A tautology is true in every row of the truth table, and a contradiction is false in all of them.</p></details>
+  <details><summary>Why is an implication true when the premise is false?</summary><p>Because an implication is broken only when the premise is true and the conclusion is false. When the premise is false, the promise was never tested, so the expression is true. That is why p→q is equivalent to not p or q.</p></details>
+</section>
+<!--/seo-txt-->
