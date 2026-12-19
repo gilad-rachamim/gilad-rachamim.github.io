@@ -1,0 +1,150 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "eruim_ishurim_fr",
+ "title": "Confirmation de présence mariage en ligne : RSVP gratuit",
+ "description": "Confirmation de présence mariage en ligne, gratuite et sans publicité : un lien sur WhatsApp, les réponses des invités, le suivi et l’export Excel.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-hazmana.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-ishurim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment faire une confirmation de présence gratuite pour un événement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Créez un événement avec un nom, une date et un lieu, et vous recevez un lien. Envoyez-le sur WhatsApp ; les invités cliquent et répondent présent, peut-être ou absent, avec le nombre de personnes, et les réponses apparaissent sur le tableau de suivi. Sans paiement, sans publicité et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Comment savoir qui n’a pas encore répondu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez la liste des invités, un nom et un téléphone par ligne. Un lien personnel est créé pour chaque invité, et dès qu’il répond, c’est indiqué dans la liste. Celui qui confirme passe automatiquement dans la liste des présents. À côté de chaque invité sans réponse, un bouton envoie une invitation ou un rappel personnel sur WhatsApp, et le bouton « Suivant » les passe en revue l’un après l’autre.\"}}, {\"@type\": \"Question\", \"name\": \"L’outil envoie-t-il des messages tout seul ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Chaque message s’ouvre dans votre WhatsApp et c’est vous qui appuyez sur envoyer. Il n’y a ni messages automatiques ni appels téléphoniques.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce qui est enregistré chez vous, et combien de temps ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le serveur conserve les détails de l’événement et les réponses des invités : nom, nombre de personnes et remarque. Tout est supprimé automatiquement 30 jours après l’événement, ou immédiatement en un clic. La liste des invités et les numéros restent uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce adapté à un mariage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Créez le mariage comme un événement, collez la liste des invités et envoyez à chacun un lien sur WhatsApp. À la fin, téléchargez le fichier Excel avec le nombre de présents et envoyez-le à la salle.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que ça marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, et il n’y a rien à installer.\"}},{\"@type\": \"Question\", \"name\": \"Quand envoyer le lien de confirmation avant un mariage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mieux vaut envoyer le lien une à deux semaines avant le mariage, puis relancer avec délicatesse quelques jours plus tard ceux qui n’ont pas répondu.\"}},{\"@type\": \"Question\", \"name\": \"Pourquoi l’outil est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il fait partie du projet d’outils de Gilad Rachamim : il n’y a ni paiement, ni publicité, ni inscription. Vous envoyez les messages depuis votre WhatsApp.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-ishurim-fr.js\" defer></script>",
+ "og_title": "Confirmation de présence en ligne, gratuite",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils pour organiser un événement",
+   "/kelim/eruim/fr/"
+  ],
+  [
+   "Confirmation de présence",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Confirmation de présence mariage en ligne, gratuite</h1>
+  <p class="sub">Vous envoyez un seul lien sur WhatsApp et les invités répondent en un clic (page de réponse en hébreu) : présent, peut-être ou absent, et combien ils seront. Vous voyez tout sur un seul tableau et savez exactement à qui envoyer un rappel. Gratuit, sans publicité et sans inscription.</p>
+</header>
+<div class="eh-wrap ish" id="ish">
+  <div class="er-note" id="ish-off" hidden><span>Le serveur des confirmations de présence n’est pas accessible depuis ce réseau pour le moment. Réessayez dans quelques minutes, et en attendant, notez les réponses à la main dans la<a class="gold" href="/kelim/kesharim/ishurim/">liste simple de confirmations (en hébreu)</a>, qui reste enregistrée sur votre téléphone.</span></div>
+
+  <section class="panel ish-mine" id="ish-mine" hidden>
+    <h2>Mes événements</h2>
+    <ul class="ish-evs" id="ish-evs"></ul>
+    <button class="btn btn-line btn-block" type="button" id="ish-new">Nouvel événement +</button>
+  </section>
+
+  <form class="panel ish-form" id="ish-form" novalidate hidden>
+    <h2 id="ish-form-h">Nouvel événement</h2>
+    <div class="field"><label for="f-ttl">Nom de l’événement</label><input id="f-ttl" name="host" type="text" maxlength="90" required placeholder="Le mariage de Daniel et Michal"></div>
+    <div class="eh-two">
+      <div class="field"><label for="f-dt">Date</label><input id="f-dt" name="dt" type="date" required></div>
+      <div class="field"><label for="f-tm">Heure <span class="opt">(facultatif)</span></label><input id="f-tm" name="tm" type="time"></div>
+    </div>
+    <div class="field"><label for="f-pl">Lieu <span class="opt">(facultatif)</span></label><input id="f-pl" name="pl" type="text" maxlength="90" placeholder="Salle du Jardin, Modiin"></div>
+    <div class="field"><label for="f-ad">Adresse pour l’itinéraire <span class="opt">(facultatif)</span></label><input id="f-ad" name="ad" type="text" maxlength="90" placeholder="5 rue HaNahal, Modiin"></div>
+    <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="eh-err" id="f-err" hidden></p>
+    <button class="btn btn-gold btn-block" type="submit" id="f-go">Créer le lien de confirmation</button>
+    <button class="btn btn-line btn-block" type="button" id="f-cancel" hidden>Annuler</button>
+    <p class="eh-hint">Vous avez déjà créé une invitation avec confirmation de présence dans le <a class="gold" href="/kelim/eruim/hazmana/?utm_source=ishurim_fr">créateur d’invitations (en hébreu)</a> ? Dans son tableau de suivi, un bouton l’amène ici, avec la liste des invités.</p>
+  </form>
+
+  <section id="ish-ev" hidden>
+    <header class="eh-dash-h">
+      <p class="eh-hint">Tableau des confirmations</p>
+      <h2 id="ev-title" class="ish-title"></h2>
+      <p id="ev-when" class="note"></p>
+      <button class="ish-link" type="button" id="ev-edit">Modifier les détails</button>
+    </header>
+
+    <div class="panel ish-send">
+      <h3>1. Envoyez le lien aux invités</h3>
+      <p class="eh-short"><bdi dir="ltr" id="ev-short"></bdi> <button class="btn btn-line" type="button" id="ev-copy">Copier</button></p>
+      <div class="eh-btns">
+        <a class="btn btn-gold wide" id="ev-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer sur WhatsApp</a>
+        <a class="btn btn-line wide" id="ev-view" href="#" target="_blank" rel="noopener">Ce que voient les invités</a>
+      </div>
+      <p class="eh-hint">Le même lien peut être envoyé à un groupe ou à chacun séparément. Vous voulez savoir exactement qui n’a pas répondu ? Collez la liste des invités ci-dessous.</p>
+    </div>
+
+    <h3 class="ish-h3">2. Qui répond</h3>
+    <div class="eh-stats ish-stats">
+      <div class="stat on"><b id="st-people">0</b><span>personnes attendues</span></div>
+      <div class="stat"><b id="st-yes">0</b><span>ont confirmé</span></div>
+      <div class="stat"><b id="st-maybe">0</b><span>peut-être</span></div>
+      <div class="stat"><b id="st-no">0</b><span>ne viendront pas</span></div>
+      <div class="stat" id="st-wait-box" hidden><b id="st-wait">0</b><span>sans réponse</span></div>
+    </div>
+    <div class="eh-tabs" id="ev-tabs" role="group" aria-label="Filtrer">
+      <button type="button" data-f="all" aria-pressed="true">Tous</button>
+      <button type="button" data-f="yes" aria-pressed="false">Présents</button>
+      <button type="button" data-f="maybe" aria-pressed="false">Peut-être</button>
+      <button type="button" data-f="no" aria-pressed="false">Absents</button>
+      <button type="button" data-f="wait" aria-pressed="false" id="tab-wait" hidden>Sans réponse</button>
+      <button type="button" id="ev-refresh">Actualiser ↻</button>
+    </div>
+    <ul class="eh-list" id="ev-list"></ul>
+    <p class="eh-err" id="ev-err" hidden></p>
+
+    <div class="panel ish-guests">
+      <h3>3. Liste des invités <span class="opt">(facultatif)</span></h3>
+      <p class="eh-hint">Un nom et un téléphone par ligne. Vous pouvez coller depuis Excel ou vos contacts. Chaque invité reçoit un lien personnel, et vous voyez ainsi qui n’a pas encore répondu. La liste et les numéros restent uniquement sur ce téléphone. Un numéro qui commence par 0 est considéré comme israélien ; pour un autre pays, écrivez l’indicatif (par exemple +33).</p>
+      <textarea id="g-paste" rows="4" maxlength="20000" placeholder="Famille Cohen 050-1234567&#10;David Lévy, 052-7654321&#10;Papi et Mamie"></textarea>
+      <button class="btn btn-gold btn-block" type="button" id="g-add">Ajouter à la liste</button>
+      <p class="eh-hint" id="g-sum" hidden></p>
+      <a class="btn btn-gold btn-block ish-next" id="g-next" target="_blank" rel="noopener" hidden></a>
+      <ul class="ish-glist" id="g-list"></ul>
+    </div>
+
+    <div class="panel eh-dash-acts">
+      <h3>4. Récapitulatif et sauvegarde</h3>
+      <div class="eh-btns">
+        <a class="btn btn-line wide" id="ev-remind" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Rappel général au groupe</a>
+        <button class="btn btn-line" type="button" id="ev-copylist">Copier la liste</button>
+        <button class="btn btn-line" type="button" id="ev-csv">Télécharger pour Excel</button>
+        <a class="btn btn-line wide" id="ev-self" href="#" target="_blank" rel="noopener">M’envoyer le tableau sur WhatsApp</a>
+      </div>
+      <p class="eh-hint">Le tableau est privé : seules les personnes qui ont le lien de gestion voient les réponses. Ne le transmettez pas aux invités. Tout est supprimé automatiquement 30 jours après l’événement.</p>
+      <button class="btn btn-line eh-danger" type="button" id="ev-del">Supprimer maintenant l’événement et toutes les réponses</button>
+    </div>
+    <div class="eh-btns ish-more">
+      <a class="btn btn-line" href="/kelim/eruim/hoshava/fr/">Quand vous savez qui vient : le plan de table →</a>
+      <a class="btn btn-line" href="#" data-share-tool="wa" data-text="Confirmation de présence gratuite pour un événement : lien WhatsApp, tableau de suivi et liste d’invités, sans publicité et sans inscription :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à quelqu’un qui organise une fête</a>
+    </div>
+  </section>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Confirmation de présence sans centre d’appels et sans frais</h2>
+  <p>Avant un mariage, une bar mitsva ou toute grande fête, il faut savoir combien de personnes viendront : pour la salle, le traiteur et le plan de table. Les sociétés de confirmation de présence font payer ce service et appellent les invités. Ici, vous le faites vous-même, gratuitement, avec le WhatsApp que vous avez déjà.</p>
+  <h3>Un seul lien, et les invités répondent en un clic</h3>
+  <p>Vous créez un événement : nom, date, heure et lieu. Vous recevez un lien court et l’envoyez sur WhatsApp. L’invité l’ouvre, choisit présent, peut-être ou absent, indique combien ils seront et ajoute une remarque si besoin, par exemple un repas végétarien. La réponse apparaît aussitôt sur le tableau de suivi et le compte se met à jour tout seul.</p>
+  <h3>Liste des invités : sachez exactement qui n’a pas répondu</h3>
+  <p>Collez la liste des invités, un nom et un téléphone par ligne. Un lien personnel est créé pour chaque invité, et dès qu’il répond, c’est indiqué dans la liste. À côté de ceux qui n’ont pas encore répondu, un bouton WhatsApp ouvre un message personnel tout prêt, et vous appuyez sur envoyer. À la fin, vous téléchargez le tout pour Excel et l’envoyez à la salle.</p>
+  <h3>Confidentialité</h3>
+  <p>La liste des invités et les numéros restent uniquement sur votre téléphone. Le serveur conserve les détails de l’événement et les réponses des invités, et les supprime automatiquement 30 jours après l’événement. Vous voulez aussi une belle invitation ? Elle se trouve dans le<a class="gold" href="/kelim/eruim/hazmana/fr/">créateur d’invitations</a>, et après les confirmations, passez au<a class="gold" href="/kelim/eruim/hoshava/fr/">plan de table</a>.</p>
+  <h2>Confirmation de présence au mariage : quand commencer</h2>
+  <p>Les confirmations prennent du temps, car tout le monde ne répond pas tout de suite. Mieux vaut envoyer le lien une à deux semaines avant le mariage, puis relancer avec délicatesse quelques jours plus tard ceux qui n’ont pas répondu. Demandez à chaque invité d’indiquer combien de personnes l’accompagneront, conjoint et enfants compris, car ce nombre détermine combien de repas vous commandez à la salle. Vous savez ainsi tôt combien de places réserver, sans payer des repas pour rien.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Un mariage coûte déjà assez cher. Cet outil fait partie du projet d’outils de Gilad Rachamim : il n’y a donc ni paiement, ni publicité, ni inscription. Vous envoyez les messages depuis votre WhatsApp, et les invités les reçoivent de quelqu’un qu’ils connaissent.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Ce que voient vos invités : une page en hébreu</h2>
+<p>Le tableau de gestion et les messages WhatsApp sont en français, mais la page sur laquelle les invités répondent est pour l’instant en hébreu. Pour les proches qui ne lisent pas l’hébreu, voici les trois boutons : <span lang="he" dir="rtl">מגיעים</span> (nous venons), <span lang="he" dir="rtl">אולי</span> (peut-être) et <span lang="he" dir="rtl">לא נוכל</span> (nous ne pourrons pas). Les messages préparés par l’outil le rappellent aux invités.</p>
+<h3>Numéros de téléphone</h3>
+<p>Un numéro qui commence par 0 est traité comme un numéro israélien. Pour un invité à l’étranger, écrivez le numéro avec l’indicatif du pays, par exemple +33 pour la France.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment faire une confirmation de présence gratuite pour un événement ?</summary><p>Créez un événement avec un nom, une date et un lieu, et vous recevez un lien. Envoyez-le sur WhatsApp ; les invités cliquent et répondent présent, peut-être ou absent, avec le nombre de personnes, et les réponses apparaissent sur le tableau de suivi. Sans paiement, sans publicité et sans inscription.</p></details>
+  <details><summary>Comment savoir qui n’a pas encore répondu ?</summary><p>Collez la liste des invités, un nom et un téléphone par ligne. Un lien personnel est créé pour chaque invité, et dès qu’il répond, c’est indiqué dans la liste. Celui qui confirme passe automatiquement dans la liste des présents. À côté de chaque invité sans réponse, un bouton envoie une invitation ou un rappel personnel sur WhatsApp, et le bouton « Suivant » les passe en revue l’un après l’autre.</p></details>
+  <details><summary>L’outil envoie-t-il des messages tout seul ?</summary><p>Non. Chaque message s’ouvre dans votre WhatsApp et c’est vous qui appuyez sur envoyer. Il n’y a ni messages automatiques ni appels téléphoniques.</p></details>
+  <details><summary>Qu’est-ce qui est enregistré chez vous, et combien de temps ?</summary><p>Le serveur conserve les détails de l’événement et les réponses des invités : nom, nombre de personnes et remarque. Tout est supprimé automatiquement 30 jours après l’événement, ou immédiatement en un clic. La liste des invités et les numéros restent uniquement sur votre téléphone.</p></details>
+  <details><summary>Est-ce adapté à un mariage ?</summary><p>Oui. Créez le mariage comme un événement, collez la liste des invités et envoyez à chacun un lien sur WhatsApp. À la fin, téléchargez le fichier Excel avec le nombre de présents et envoyez-le à la salle.</p></details>
+  <details><summary>Est-ce que ça marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, et il n’y a rien à installer.</p></details>
+  <details><summary>Quand envoyer le lien de confirmation avant un mariage ?</summary><p>Mieux vaut envoyer le lien une à deux semaines avant le mariage, puis relancer avec délicatesse quelques jours plus tard ceux qui n’ont pas répondu.</p></details>
+  <details><summary>Pourquoi l’outil est-il gratuit ?</summary><p>Il fait partie du projet d’outils de Gilad Rachamim : il n’y a ni paiement, ni publicité, ni inscription. Vous envoyez les messages depuis votre WhatsApp.</p></details>
+</section>
+<!--/seo-txt-->

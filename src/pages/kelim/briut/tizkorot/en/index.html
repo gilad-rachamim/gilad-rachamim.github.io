@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tizkorot_en",
+ "title": "Medication Reminder on Your Phone – Free, No App Download | Gilad Rachamim's Tools",
+ "description": "Medication reminder that rings on time even with the page closed: pick times and days, add it to your phone calendar. Free, no sign-up, no app.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizkorot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is there a free medication reminder app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, and it works without downloading anything. Open the page on your phone, write the medication name, pick the times and tap to add it to the calendar. Your phone's calendar rings on time every day. Free, with no sign-up and no ads, and everything is saved only on your phone. You can also add the page to your home screen, and then it opens like an app.\"}}, {\"@type\": \"Question\", \"name\": \"Does the reminder ring even when the page is closed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, once you add it to the calendar. Your phone's calendar sends the alert, even when the page and browser are closed. The page's own alerts and read-aloud work only while it is open.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on iPhone and Samsung?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. On iPhone and Samsung the button lets you add it to your phone's calendar, and if you use Google Calendar, tap the Google Calendar button. In Google Calendar the alert follows the calendar's settings (sometimes 30 minutes before), and you can change it to \\\"At time of event\\\" by editing the event.\"}}, {\"@type\": \"Question\", \"name\": \"Can I manage medication reminders for an elderly parent?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Write who it's for (Mom, Dad, Grandpa), print a weekly chart for the fridge, and send your siblings the list or an update on what was already taken today on WhatsApp. It's best to add the reminders to the calendar on your parent's own phone, so the alert pops up for them.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a voice reminder and large text?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The \\\"Read aloud\\\" button reads out the medication name when it's due, as long as the page is open, and the \\\"Large text\\\" button enlarges the whole tool. In the calendar you can choose an alert sound, and there is also an option for the reminder to repeat after 10 minutes.\"}}, {\"@type\": \"Question\", \"name\": \"How do I know when the pills are running out?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter how many pills are in the box, and with each \\\"Taken\\\" check-off the number goes down. The tool works out how many days that will last and warns you when a week is left. You can also set a prescription renewal date, and it goes into the calendar with the reminder.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizkorot-en.js\" defer></script>",
+ "og_title": "Medication Reminder on Your Phone – Free, No App",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "בריאות",
+   "/kelim/briut/"
+  ],
+  [
+   "Medication reminder",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Medication Reminder – No App to Download</h1>
+  <p class="sub">Pick the times and days and add them to your phone calendar with a tap. The reminder rings on time, even with the page closed. Good for parents too, with large text and voice. Free, no sign-up, and everything stays with you.</p>
+</header>
+<div class="tool">
+  <div class="res tz-today" id="tz-today" aria-live="polite"></div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="tz-notif" aria-pressed="false">🔔 Turn on alerts while the page is open</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-voice" aria-pressed="false">🔊 Read aloud</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-big" aria-pressed="false">🔠 Large text</button>
+    <a class="btn btn-line btn-sm tz-hide" href="#" id="tz-fam" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Update the family on what was taken</a>
+  </div>
+  <p class="note tz-msg" id="tz-nmsg" aria-live="polite"></p>
+  <p class="note tz-msg" id="tz-vmsg" aria-live="polite"></p>
+
+  <p class="tz-banner tz-hide" id="tz-import">You have a list in "My Medications" (<b id="tz-import-n"></b>). <button type="button" id="tz-import-b">Bring them here</button><span class="tz-msg" id="tz-import-msg" aria-live="polite" style="display:block"></span></p>
+
+  <form class="k-form" id="tz-form" novalidate style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem">New reminder</h2>
+    <div class="field"><span class="label" id="tz-kinds-l">What kind of reminder?</span><div class="tz-chips" id="tz-kinds" role="group" aria-labelledby="tz-kinds-l"></div></div>
+    <div class="field"><label for="tz-name">What should we remind you of?</label><input id="tz-name" type="text" maxlength="60" required placeholder="Omeprazole 20 mg / check blood pressure"></div>
+    <div class="field"><label for="tz-who">Who is it for? <span class="opt">(optional)</span></label><input id="tz-who" type="text" maxlength="30" placeholder="Mom / Grandpa / Me"></div>
+    <div class="field"><span class="label" id="tz-presets-l">At what times? <span class="opt">(you can pick several)</span></span>
+      <div class="tz-chips" id="tz-presets" role="group" aria-labelledby="tz-presets-l"></div>
+      <div class="tz-row"><input id="tz-time" type="time" aria-label="Another time"><button class="btn btn-line btn-sm" type="button" id="tz-addtime">+ Another time</button></div>
+      <div class="tz-picked" id="tz-picked" aria-live="polite"></div>
+    </div>
+    <div class="field"><label for="tz-rep">How often?</label>
+      <select id="tz-rep"><option value="d">Every day</option><option value="w">Only certain days of the week</option><option value="n">Every few days</option><option value="o">Once</option><option value="m">Every month</option><option value="y">Every year</option></select>
+    </div>
+    <div class="field tz-hide" id="tz-days-f"><span class="label" id="tz-days-l">On which days?</span><div class="tz-chips" id="tz-days" role="group" aria-labelledby="tz-days-l"></div></div>
+    <div class="field tz-hide" id="tz-every-f"><label for="tz-every">Every how many days?</label><input id="tz-every" type="number" min="2" max="60" value="2" inputmode="numeric"></div>
+    <div class="field"><label for="tz-start" id="tz-start-l">Starting on</label><input id="tz-start" type="date"></div>
+    <div class="field" id="tz-end-f"><label for="tz-end">Until <span class="opt">(optional – e.g., end of a course)</span></label><input id="tz-end" type="date"></div>
+    <div class="field"><label for="tz-note">Note <span class="opt">(optional)</span></label><input id="tz-note" type="text" maxlength="80" placeholder="After food / with a glass of water"></div>
+    <details class="tz-more" id="tz-more"><summary>More options: pill count, prescription renewal, second alert</summary>
+      <div class="field"><label for="tz-stock">How many pills are in the box? <span class="opt">(optional – goes down with each check-off)</span></label><input id="tz-stock" type="number" min="0" max="9999" inputmode="numeric" placeholder="30"></div>
+      <div class="field"><label for="tz-refill">When to renew the prescription? <span class="opt">(optional – added to the calendar)</span></label><input id="tz-refill" type="date"></div>
+      <div class="field"><label for="tz-pre">Remind me in advance too? <span class="opt">(in the calendar)</span></label><select id="tz-pre"><option value="">No, only on time</option><option value="PT15M">15 minutes before</option><option value="PT1H">An hour before</option><option value="P1D">A day before</option><option value="P7D">A week before</option></select></div>
+      <label class="check"><input type="checkbox" id="tz-again"> <span>Alert me again after 10 minutes (in the calendar)</span></label>
+    </details>
+    <button class="btn btn-gold btn-block" type="submit" id="tz-save">Save the reminder</button>
+    <button class="btn btn-line btn-block tz-hide" type="button" id="tz-cancel" style="margin-top:.5rem">Cancel editing</button>
+    <p class="note tz-msg" id="tz-fmsg" aria-live="polite"></p>
+  </form>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-list-h">
+    <h3 id="tz-list-h">My reminders</h3>
+    <p class="note">To get the reminder to ring even with the page closed, tap "Add to phone calendar" (iPhone and Samsung) or "To Google Calendar."</p>
+    <ul class="tz-items" id="tz-items"></ul>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm tz-hide" type="button" id="tz-all">📲 Add all reminders to the calendar at once</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-print">🖨️ Print a weekly chart for the fridge</button>
+      <a class="btn btn-line btn-sm" href="#" id="tz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the list to the family</a>
+    </div>
+    <div class="tz-banner tz-hide" id="tz-after" role="status">
+      <b>The file downloaded. What now?</b>
+      <ul class="tz-how">
+        <li><b>iPhone:</b> A window opens – tap "Add All" and choose a calendar.</li>
+        <li><b>Samsung:</b> Open the downloaded file (from the notification at the top or in "My Files") → "Samsung Calendar" → Save.</li>
+        <li><b>Google Calendar on Android:</b> The app doesn't open files – use the "To Google Calendar" button.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-hist-h">
+    <h3 id="tz-hist-h">What was checked off in recent days</h3>
+    <div id="tz-hist"></div>
+  </section>
+
+  <p class="disclaimer">The tool helps you remember and does not give medical advice. Take medication only when and how your doctor or pharmacist tells you to. Missed a dose? Ask the pharmacist what to do, and don't double up on your own. Everything is saved only on this phone.</p>
+  <p class="k-next">⏰ A reminder for something else – a payment, a birthday, a call? <a class="gold" href="/kelim/machshev/tizkoret/">A phone reminder for anything (Hebrew)</a> (Hebrew; same list).</p>
+  <p class="k-next">💊 A medication list to print and show your doctor, with allergies: <a class="gold" href="/kelim/briut/trufot/en/">My Medications</a>. 🩺 Have an appointment? <a class="gold" href="/kelim/briut/rofe/en/">Doctor visit prep</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A medication reminder that really rings on time – it goes into your phone calendar, with read-aloud and large text, good for parents too. Free and with no app to download:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<div id="tz-sheet" class="tz-sheet" aria-hidden="true"></div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A medication reminder that rings on time, with no app to download</h2>
+  <p>"Did I already take my pill?" It's one of the most common questions at home, especially with several medications at several times, or when you're looking out for an elderly parent. Most people searching for a medication reminder app find that they have to download it, sign up, see ads, and sometimes pay. Here it works differently: you build the reminder on a single page and put it into the calendar already on your phone. The calendar rings at the right time every day, even with the page and browser closed, with no account and without anything leaving your phone.</p>
+  <h3>How to set a medication reminder on your phone in three steps</h3>
+  <p>Write down what you want to be reminded of – the medication name and dose, or anything else: drink water, check blood pressure or sugar, change a patch, the birth control pill, a test appointment. Pick one time or several (morning, noon, evening, bedtime, or any other time) and how often: every day, only certain days of the week, every few days, or once. You can also set an end date, for example for a week of antibiotics. Then tap "Add to phone calendar" on iPhone and Samsung, or "To Google Calendar," and you're done.</p>
+  <h3>Like a medication reminder clock, but on your phone</h3>
+  <p>If you want a talking alarm clock that reminds you to take your pills, you can turn on read-aloud here: at the set time the page says out loud what to take, as long as it is open. The "Large text" button enlarges the whole tool, and the calendar reminder can repeat after ten minutes for anyone who didn't hear it the first time.</p>
+  <h3>What was taken today, and when the box will run out</h3>
+  <p>At the top of the page is today's list by time, where you check off "Taken" or "Done." Anything that's due and not yet checked is highlighted in gold, and the check marks reset on their own every morning. Below you can see what was checked off on each of the last 14 days. If you enter how many pills are in the box, the number goes down with each check-off, and the tool warns you when a week's supply is left – time to buy more or renew the prescription. You can also add the renewal date to the calendar along with the reminder.</p>
+  <h3>Medication reminders for elderly parents and caregivers</h3>
+  <p>There is a "Who is it for?" field, so you can manage reminders for Mom, Dad or Grandpa. Print a weekly chart for the fridge with boxes to tick, send your siblings the list on WhatsApp, and at the end of the day send a short update on what was already taken and what wasn't. It's best to open the page on your parent's phone and add to the calendar there – then the alert pops up for them.</p>
+  <h3>Privacy, and what the tool doesn't do</h3>
+  <p>There is no sign-up and no server. Your reminders are saved only on your phone and go only into your calendar. The tool helps you remember and does not give medical advice: set the times and dose with your doctor or pharmacist, and if you miss a dose, ask the pharmacist what to do. More health tools: <a class="gold" href="/kelim/briut/trufot/en/">My Medications</a> – a printable list with allergies, <a class="gold" href="/kelim/briut/madadim/en/">a health readings log</a> for blood pressure and sugar, <a class="gold" href="/kelim/briut/rofe/en/">doctor visit prep</a>, and<a class="gold" href="/kelim/briut/">all health tools (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is there a free medication reminder app?</summary><p>Yes, and it works without downloading anything. Open the page on your phone, write the medication name, pick the times and tap to add it to the calendar. Your phone's calendar rings on time every day. Free, with no sign-up and no ads, and everything is saved only on your phone. You can also add the page to your home screen, and then it opens like an app.</p></details>
+  <details><summary>Does the reminder ring even when the page is closed?</summary><p>Yes, once you add it to the calendar. Your phone's calendar sends the alert, even when the page and browser are closed. The page's own alerts and read-aloud work only while it is open.</p></details>
+  <details><summary>Does it work on iPhone and Samsung?</summary><p>Yes. On iPhone and Samsung the button lets you add it to your phone's calendar, and if you use Google Calendar, tap the Google Calendar button. In Google Calendar the alert follows the calendar's settings (sometimes 30 minutes before), and you can change it to "At time of event" by editing the event.</p></details>
+  <details><summary>Can I manage medication reminders for an elderly parent?</summary><p>Yes. Write who it's for (Mom, Dad, Grandpa), print a weekly chart for the fridge, and send your siblings the list or an update on what was already taken today on WhatsApp. It's best to add the reminders to the calendar on your parent's own phone, so the alert pops up for them.</p></details>
+  <details><summary>Is there a voice reminder and large text?</summary><p>Yes. The "Read aloud" button reads out the medication name when it's due, as long as the page is open, and the "Large text" button enlarges the whole tool. In the calendar you can choose an alert sound, and there is also an option for the reminder to repeat after 10 minutes.</p></details>
+  <details><summary>How do I know when the pills are running out?</summary><p>Enter how many pills are in the box, and with each "Taken" check-off the number goes down. The tool works out how many days that will last and warns you when a week is left. You can also set a prescription renewal date, and it goes into the calendar with the reminder.</p></details>
+</section>
+<!--/seo-txt-->

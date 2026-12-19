@@ -1,0 +1,92 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_sudoku_pitaron_fr",
+ "title": "Résoudre un sudoku en ligne : solveur gratuit qui explique",
+ "description": "Résoudre un sudoku en ligne gratuitement : saisissez la grille du journal ou d'une appli et obtenez la solution ou le coup suivant expliqué.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>\n#sp-app .sd-board button{cursor:pointer}\n#sp-app .sd-board button.g{color:#14211f;font-weight:800}\n#sp-app .sd-board button:not(.g){color:#1d7a4f}\n#sp-app .sd-board button.hinted{background:#bfe6c9;color:#0d5a33;font-weight:800}\n#sp-app .sd-pad{grid-template-columns:repeat(10,1fr)}\n#sp-app .sd-pad button.er{font-size:1.05rem}\n.sp-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;max-width:460px;margin:0 auto;font-size:.95rem;color:var(--muted)}\n.sp-top button{border:1px solid var(--line);background:transparent;color:var(--parchment);border-radius:99px;padding:.35rem .8rem;font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}\n.sp-main{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}\n.sp-main button{min-height:48px;font-size:1.05rem}\n#sp-msg{max-width:520px;margin:.5rem auto;line-height:1.55}\n#sp-msg.warn{color:#f0a49a}\n#sp-msg.ok{color:#9fdcb3}\n.sp-paste{max-width:520px;margin:.8rem auto 0}\n.sp-paste textarea{width:100%;box-sizing:border-box;min-height:64px;font:inherit;font-size:.95rem;direction:ltr;text-align:left;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--cream);padding:.5rem}\n</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment résoudre le sudoku du journal ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Recopiez les chiffres de la grille du journal dans les cases, exactement à la même place, puis appuyez sur « Tout résoudre ». Le solveur vérifie d'abord qu'il n'y a pas d'erreur de saisie, puis affiche la solution complète ou seulement le coup suivant.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on obtenir un indice plutôt que toute la solution ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. « Coup suivant » révèle une seule case et explique pourquoi ce chiffre précisément : soit tous les autres chiffres sont déjà dans la ligne, la colonne ou le carré, soit c'est la seule place qui lui reste.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi est-il indiqué que la grille n'a pas de solution ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Presque toujours à cause d'un chiffre mal saisi. Comparez à nouveau la grille avec l'original. Un chiffre présent deux fois dans la même ligne, la même colonne ou le même carré s'affiche en rouge.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de chiffres faut-il saisir ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tous les chiffres qui figurent dans la grille d'origine. Une vraie grille de sudoku a au moins 17 chiffres donnés ; avec moins, il y a plusieurs solutions.\"}}, {\"@type\": \"Question\", \"name\": \"Le solveur sait-il dire à quel point la grille est difficile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Après la résolution, il est indiqué si la grille se résout avec des coups simples (facile à moyen) ou s'il faut des techniques avancées comme les paires nues et le X-Wing (difficile).\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce payant ou faut-il s'inscrire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le solveur est gratuit, sans inscription et sans publicité, et fonctionne sur téléphone comme sur ordinateur. La grille est enregistrée sur votre appareil et vous pouvez l'envoyer par un lien.\"}},{\"@type\": \"Question\", \"name\": \"Comment saisir une grille rapidement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Après chaque chiffre, le curseur passe tout seul à la case suivante. Si vous avez la grille sous forme de texte, collez les 81 caractères, avec 0 ou un point pour les cases vides.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-sudoku-pitaron-fr.js\" defer></script>",
+ "og_title": "Solveur de sudoku – solution complète ou coup suivant",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/fr/"
+  ],
+  [
+   "Solveur de sudoku",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Résoudre un sudoku en ligne – solveur de sudoku</h1>
+  <p class="sub">Saisissez la grille du journal, du livret ou de l'application, et obtenez la solution complète – ou seulement le coup suivant, avec l'explication. Gratuit et sans inscription.</p>
+</header>
+<div class="tool" id="sp-app">
+  <div class="sp-top"><span id="sp-count"></span><span><button type="button" id="sp-example">Grille d'exemple</button> <button type="button" id="sp-clear">🧹 Effacer</button></span></div>
+  <div class="sd-board" id="sp-board" dir="ltr" aria-label="Grille de sudoku à remplir"></div>
+  <div class="sd-pad" id="sp-pad" dir="ltr"><button type="button" data-d="1">1</button><button type="button" data-d="2">2</button><button type="button" data-d="3">3</button><button type="button" data-d="4">4</button><button type="button" data-d="5">5</button><button type="button" data-d="6">6</button><button type="button" data-d="7">7</button><button type="button" data-d="8">8</button><button type="button" data-d="9">9</button><button type="button" data-d="0" class="er" aria-label="Effacer">⌫</button></div>
+  <div class="sp-main ch-tools">
+    <button type="button" id="sp-step">💡 Coup suivant</button>
+    <button type="button" id="sp-solve">✅ Tout résoudre</button>
+    <button type="button" id="sp-check">🔍 Vérifier la grille</button>
+  </div>
+  <div class="ch-tools"><button type="button" id="sp-take" hidden>✏️ Inscrire ce coup</button><button type="button" id="sp-mine">↶ Retour à ma grille</button><button type="button" id="sp-share">🔗 Envoyer la grille</button></div>
+  <p class="ch-msg" id="sp-msg" aria-live="polite"></p>
+  <details class="sp-paste"><summary>Vous avez la grille sous forme de texte ? Collez-la</summary>
+    <p class="note">81 caractères, ligne après ligne : un chiffre pour une case remplie, et 0 ou un point pour une case vide.</p>
+    <textarea id="sp-paste" aria-label="Coller une grille de sudoku en texte" placeholder="530070000600195000..."></textarea>
+    <div class="ch-tools"><button type="button" id="sp-paste-go">Charger la grille</button></div>
+  </details>
+  <details class="ch-how"><summary>Comment l'utiliser ?</summary><ul>
+    <li>Touchez une case, puis un chiffre en bas. Sur ordinateur, vous pouvez simplement taper au clavier, et les flèches permettent de passer d'une case à l'autre.</li>
+    <li>Après chaque chiffre, le curseur passe tout seul à la case suivante : vous saisissez ligne après ligne, comme dans le journal.</li>
+    <li>« Coup suivant » révèle une case et l'explique. « Inscrire ce coup » l'ajoute à la grille, et on continue.</li>
+    <li>« Tout résoudre » affiche la solution en vert. « Retour à ma grille » revient à la grille que vous avez saisie.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Autres types de sudoku"><a href="/kelim/chashiva/sudoku/fr/">🔢 Sudoku du jour</a><a href="/kelim/chashiva/sudoku/kal/fr/">Facile</a><a href="/kelim/chashiva/sudoku/beinoni/fr/">Moyen</a><a href="/kelim/chashiva/sudoku/kashe/fr/">Difficile et très difficile</a><a href="/kelim/chashiva/sudoku/lehadpasa/">🖨 À imprimer (en hébreu)</a><a href="/kelim/chashiva/sudoku/yeladim/fr/">🧒 Pour enfants</a><a href="/kelim/chashiva/sudoku/pitaron/fr/" aria-current="page">🧩 Solveur de sudoku</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Un solveur de sudoku automatique qui ne donne pas seulement la réponse, mais qui apprend à la trouver</h2>
+  <p>Vous êtes bloqué sur le sudoku du journal – Yediot Aharonot, Israel Hayom, Haaretz ou Maariv – d'un livret ou d'une application ? Inutile d'attendre le numéro de demain pour voir la solution. Recopiez la grille ici et choisissez le degré d'aide souhaité. <b>Coup suivant</b> Révèle une seule case et explique pourquoi c'est précisément ce chiffre qu'il faut y placer, pour que vous puissiez continuer seul à partir de là. <b>Tout résoudre</b> Affiche la grille complète d'un seul coup, dans une autre couleur que vos chiffres, pour la recopier facilement dans le journal.</p>
+  <h3>Détecte les erreurs de saisie avant de résoudre</h3>
+  <p>L'erreur la plus fréquente est un chiffre saisi au mauvais endroit. Le solveur colore en rouge tout chiffre présent deux fois dans la même ligne, la même colonne ou le même carré, et vérifie si la grille a bien une solution. S'il n'y en a aucune, ou s'il y en a plusieurs, il le dit clairement – signe qu'un chiffre manque ou que l'un d'eux est faux. Une vraie grille de sudoku a besoin d'au moins 17 chiffres donnés.</p>
+  <h3>Les deux types de coups que le solveur explique</h3>
+  <p><b>Candidat unique :</b>  dans une case donnée, tous les chiffres de 1 à 9 figurent déjà dans sa ligne, sa colonne ou son carré, sauf un – c'est la réponse. <b>Place unique :</b>  dans une ligne, une colonne ou un carré, un chiffre ne peut aller que dans une seule case, car toutes les autres lui sont interdites. Quand il n'y a pas de coup simple de ce genre, le solveur indique que la grille exige des techniques avancées, montre les possibilités de la case et donne la bonne réponse.</p>
+  <h3>Quelle est la difficulté de la grille ?</h3>
+  <p>Après la résolution, une estimation du niveau s'affiche : une grille résolue avec les deux coups simples seulement est facile à moyenne. Une grille qui demande des paires nues, des paires pointantes ou un X-Wing est difficile. Ces techniques sont expliquées sur la page  <a href="/kelim/chashiva/sudoku/kashe/fr/">sudoku difficile</a>, où l'on peut aussi s'entraîner sur de nouvelles grilles.</p>
+  <h3>Envie d'une nouvelle grille ?</h3>
+  <p>Après avoir résolu la vôtre, vous pouvez jouer au <a href="/kelim/chashiva/sudoku/fr/">sudoku en ligne</a>  avec un défi du jour, commencer par le <a href="/kelim/chashiva/sudoku/kal/fr/">sudoku facile</a>, ou passer au  <a href="/kelim/chashiva/sudoku/lehadpasa/">sudoku à imprimer (en hébreu)</a>  avec sa feuille de solutions. Tout est gratuit, sans inscription et sans publicité.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Bien utiliser le solveur</h2>
+<h3>Saisir une grille au clavier</h3>
+<p>Sur ordinateur, tapez les chiffres de 1 à 9 ; la touche 0, la barre d'espace ou Suppr vident une case, et la touche Retour arrière permet de revenir en arrière. Les quatre flèches déplacent la sélection. Pour une case vide dans le journal, il suffit d'appuyer sur la flèche vers la droite et de continuer. Le compteur au-dessus de la grille indique combien de chiffres sont déjà saisis.</p>
+<h3>Ce que dit le bouton « Vérifier la grille »</h3>
+<p>La vérification ne dévoile rien de la solution. Elle signale d'abord les chiffres en double. Avec moins de 17 chiffres, elle vous invite à continuer la saisie. Ensuite, elle indique si la grille a exactement une solution, aucune solution ou plusieurs solutions. C'est le bon réflexe après avoir recopié une grille, avant de demander un coup.</p>
+<h3>Avancer pas à pas</h3>
+<p>Demandez un coup, lisez l'explication, puis essayez de trouver vous-même la case suivante. Si vous voulez conserver le chiffre proposé, appuyez sur « Inscrire ce coup ». La grille d'exemple permet de découvrir ce fonctionnement sans rien saisir. Après « Tout résoudre », le bouton « Retour à ma grille » cache à nouveau la solution.</p>
+<h3>Garder et partager votre grille</h3>
+<p>La grille saisie est enregistrée sur votre appareil, dans le navigateur, et les calculs se font localement. Le bouton « Envoyer la grille » prépare un lien qui contient les 81 cases : la personne qui l'ouvre retrouve la même grille et peut la résoudre à son tour. Vous pouvez aussi coller une grille en texte, avec 0 ou un point pour les cases vides.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment résoudre le sudoku du journal ?</summary><p>Recopiez les chiffres de la grille du journal dans les cases, exactement à la même place, puis appuyez sur « Tout résoudre ». Le solveur vérifie d'abord qu'il n'y a pas d'erreur de saisie, puis affiche la solution complète ou seulement le coup suivant.</p></details>
+  <details><summary>Peut-on obtenir un indice plutôt que toute la solution ?</summary><p>Oui. « Coup suivant » révèle une seule case et explique pourquoi ce chiffre précisément : soit tous les autres chiffres sont déjà dans la ligne, la colonne ou le carré, soit c'est la seule place qui lui reste.</p></details>
+  <details><summary>Pourquoi est-il indiqué que la grille n'a pas de solution ?</summary><p>Presque toujours à cause d'un chiffre mal saisi. Comparez à nouveau la grille avec l'original. Un chiffre présent deux fois dans la même ligne, la même colonne ou le même carré s'affiche en rouge.</p></details>
+  <details><summary>Combien de chiffres faut-il saisir ?</summary><p>Tous les chiffres qui figurent dans la grille d'origine. Une vraie grille de sudoku a au moins 17 chiffres donnés ; avec moins, il y a plusieurs solutions.</p></details>
+  <details><summary>Le solveur sait-il dire à quel point la grille est difficile ?</summary><p>Oui. Après la résolution, il est indiqué si la grille se résout avec des coups simples (facile à moyen) ou s'il faut des techniques avancées comme les paires nues et le X-Wing (difficile).</p></details>
+  <details><summary>Est-ce payant ou faut-il s'inscrire ?</summary><p>Non. Le solveur est gratuit, sans inscription et sans publicité, et fonctionne sur téléphone comme sur ordinateur. La grille est enregistrée sur votre appareil et vous pouvez l'envoyer par un lien.</p></details>
+  <details><summary>Comment saisir une grille rapidement ?</summary><p>Après chaque chiffre, le curseur passe tout seul à la case suivante. Si vous avez la grille sous forme de texte, collez les 81 caractères, avec 0 ou un point pour les cases vides.</p></details>
+</section>
+<!--/seo-txt-->
