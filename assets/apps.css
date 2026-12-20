@@ -23,15 +23,14 @@ html.in-app .ap-promo,html.hk-app .ap-promo{display:none}
 .ap-pn{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;max-width:30rem;margin:.8rem auto 0}
 .ap-pn a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .9rem;border-radius:99px;background:#fff;color:#2a0a6b;font-weight:800;text-decoration:none}
 
-body[data-tool="apps_home"]{background:#220a5c linear-gradient(180deg,#3b0d8f 0,#220a5c 40rem,#10275e 100%);color:#fff}
-body[data-tool="apps_home"] .ap-hero{max-width:60rem;padding-block:2.4rem 1.2rem}
-body[data-tool="apps_home"] .ap-hero h1{color:#fff;font-family:inherit;font-weight:900;font-size:clamp(2.2rem,10vw,4rem);line-height:1.1}
-body[data-tool="apps_home"] .ap-hero .sub{color:#fff;font-size:1.25rem;font-weight:700}
-body[data-tool="apps_home"] main .k-sec>h2,body[data-tool="apps_home"] .ap-show h2{font-family:inherit;font-weight:900;color:#ffd23f;font-size:clamp(1.6rem,6.5vw,2.4rem);line-height:1.2}
-body[data-tool="apps_home"] main .k-sec>p.lead2,body[data-tool="apps_home"] main .seo-txt p{color:#f1ecff}
-body[data-tool="apps_home"] main .seo-txt h3{color:#fff}
-body[data-tool="apps_home"] main .seo-txt a.gold{color:#ffe08a;text-decoration:underline}
-body[data-tool="apps_home"] .ap-wide{max-width:66rem;margin-inline:auto}
+html:not(#_) body[data-tool="apps_home"]{background:#220a5c linear-gradient(180deg,#3b0d8f 0,#220a5c 40rem,#10275e 100%);color:#fff}
+html:not(#_) body[data-tool="apps_home"] .ap-hero{max-width:60rem;padding-block:2.4rem 1.2rem}
+html:not(#_) body[data-tool="apps_home"] .ap-hero h1{color:#fff;font-family:inherit;font-weight:900;font-size:clamp(2.2rem,10vw,4rem);line-height:1.1}
+html:not(#_) body[data-tool="apps_home"] .ap-hero .sub{color:#fff;font-size:1.25rem;font-weight:700}
+html:not(#_) body[data-tool="apps_home"] main>:is(#live,#soon)>h2,html:not(#_) body[data-tool="apps_home"] .ap-show h2{font-family:inherit;font-weight:900;color:#ffd23f;font-size:clamp(1.6rem,6.5vw,2.4rem);line-height:1.2}
+html:not(#_) body[data-tool="apps_home"] main>#soon>p.lead2{color:#f1ecff}
+html:not(#_) body[data-tool="apps_home"] main>:is(#live,#soon){background:transparent;box-shadow:none;border:0;color:#fff}
+html:not(#_) body[data-tool="apps_home"] .ap-wide{max-width:66rem;margin-inline:auto}
 .ap-show{padding:1rem 0;text-align:center}
 .ap-strip-shots{display:flex;gap:1rem;margin:0;padding:.6rem 1.25rem 1.2rem;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory}
 .ap-strip-shots li{flex:0 0 min(46vw,13rem);margin:0;scroll-snap-align:center}
@@ -50,17 +49,20 @@ body[data-tool="apps_home"] .ap-wide{max-width:66rem;margin-inline:auto}
 .ap-filters button:last-child{margin-inline-end:auto}
 .ap-filters button[aria-pressed="true"]{background:#ffd23f;border-color:#ffd23f;color:#1f0a00}
 .ap-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-body[data-tool="apps_home"] #live,body[data-tool="apps_home"] #soon{scroll-margin-top:4.5rem}
-body[data-tool="apps_home"] .ap-grid .ap-card{border:0;color:#fff;background:linear-gradient(160deg,var(--ap),#14053a 190%);box-shadow:0 10px 24px rgba(0,0,0,.35)}
-body[data-tool="apps_home"] .ap-grid .ap-card h3{color:#fff;font-size:1.55rem;font-weight:900}
-body[data-tool="apps_home"] .ap-grid .ap-card p{color:#fff;font-size:1.08rem}
-body[data-tool="apps_home"] .ap-grid .ap-tags li{background:#fff;color:#1e1b4b}
-body[data-tool="apps_home"] .ap-grid .ap-dl{background:#fff;color:#111827}
-body[data-tool="apps_home"] .ap-grid .ap-links a{color:#fff;text-decoration:underline}
-body[data-tool="apps_home"] .ap-grid .is-soon{outline:3px dashed rgba(255,255,255,.6);outline-offset:-9px;padding:1.3rem}
-body[data-tool="apps_home"] .ap-grid .is-soon .ap-new{background:#fff;color:#1e1b4b;top:1rem}
-body[data-tool="apps_home"] .ap-grid [hidden],body[data-tool="apps_home"] .ap-strip-shots [hidden],body[data-tool="apps_home"] main section[hidden]{display:none}
-body[data-tool="apps_home"] :is(a,button,summary):focus-visible{outline:3px solid #7df9ff;outline-offset:3px}
+html:not(#_) body[data-tool="apps_home"] #live,html:not(#_) body[data-tool="apps_home"] #soon{scroll-margin-top:4.5rem}
+html:not(#_) body[data-tool="apps_home"] .ap-grid .ap-card{border:0;color:#fff;background:linear-gradient(160deg,var(--ap),#14053a 190%);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+html:not(#_) body[data-tool="apps_home"] .ap-grid .ap-card h3{color:#fff;font-size:1.55rem;font-weight:900}
+html:not(#_) body[data-tool="apps_home"] .ap-grid .ap-card p{color:#fff;font-size:1.08rem}
+html:not(#_) body[data-tool="apps_home"] .ap-grid .ap-tags li{background:#fff;color:#1e1b4b}
+html:not(#_) body[data-tool="apps_home"] .ap-grid .ap-dl{background:#fff;color:#111827}
+html:not(#_) body[data-tool="apps_home"] .ap-grid .ap-links a{color:#fff;text-decoration:underline}
+html:not(#_) body[data-tool="apps_home"] .ap-grid .is-soon{outline:3px dashed rgba(255,255,255,.6);outline-offset:-9px;padding:1.3rem}
+html:not(#_) body[data-tool="apps_home"] .ap-grid .is-soon .ap-new{background:#fff;color:#1e1b4b;top:1rem}
+html:not(#_) body[data-tool="apps_home"] .ap-grid [hidden],html:not(#_) body[data-tool="apps_home"] .ap-strip-shots [hidden],html:not(#_) body[data-tool="apps_home"] main section[hidden]{display:none}
+html:not(#_) body[data-tool="apps_home"] main .chesed p,html:not(#_) body[data-tool="apps_home"] main .crumbs,html:not(#_) body[data-tool="apps_home"] main .crumbs :is(a,span){color:#fff}
+html:not(#_) body[data-tool="apps_home"] main .chesed b{color:#1f0a00;background:#ffd23f;border-color:#ffd23f}
+html:not(#_) body[data-tool="apps_home"] main :is(.rel-sec,.kurs-band){box-sizing:border-box;width:calc(100% - 1.2rem);margin:1rem auto;padding:1rem .8rem;border-radius:22px;background:#fff;color:#0f172a}
+html:not(#_) body[data-tool="apps_home"] :is(a,button,summary):focus-visible{outline:3px solid #7df9ff;outline-offset:3px}
 
 .ap-screen{box-sizing:border-box;width:min(34rem,100%);max-width:100%;height:100%;max-height:100%;margin:auto;padding:0;border:0;color:#fff;background:var(--ap,#3b0d8f);overflow:hidden}
 .ap-screen[open]{display:flex;flex-direction:column}
@@ -88,3 +90,4 @@ body[data-tool="apps_home"] :is(a,button,summary):focus-visible{outline:3px soli
 html:has(.ap-screen[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){.ap-s-body.from-next,.ap-s-body.from-prev{animation:none}.ap-strip-shots a{transition:none}.ap-strip-shots a:hover{transform:none}}
 @media print{.ap-screen,.ap-show{display:none}}
+html:not(#_) body[data-tool="apps_home"] .seo-txt p>a.gold{display:inline-block;padding:.3rem 0}

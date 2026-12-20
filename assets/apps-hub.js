@@ -79,7 +79,10 @@
     if (act === 'close') close(); else step(act === 'next' ? 1 : -1);
   });
   dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
-  dlg.addEventListener('close', function () { pushed = false; if (opener) { opener.focus({ preventScroll: true }); opener = null; } });
+  dlg.addEventListener('close', function () { pushed = false; 
+    /* Esc פעמיים סוגר בלי לעבור דרך close(): מנקים את הכתובת */
+    if (/^#app-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    if (opener) { opener.focus({ preventScroll: true }); opener = null; } });
   dlg.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); step(-1); }
