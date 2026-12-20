@@ -12,7 +12,7 @@
   function tr(d) { return d[LANG] || d.he; }
   var TOOL = 'machshev_chatima' + SFX, V = '/assets/vendor/', SAMPLE = '/assets/machshev-chatima-dugma' + (RTL ? '' : '-' + LANG) + '.pdf';
   var $ = function (id) { return document.getElementById(id); };
-  var root = $('ch-app'); if (!root) return;
+  var root = $('ch-app'); if (!root) return; if (root.dataset.tool) TOOL = root.dataset.tool;
   var sent = {};
   function used(how, x) { if (!window.toolUsed) return; var k = how + (x && x.type || ''); if (sent[k] && Date.now() - sent[k] < 30000) return; sent[k] = Date.now(); window.toolUsed(TOOL, Object.assign({ how: how }, x || {})); }
   function script(src) {
@@ -33,6 +33,7 @@
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 
   var S = { bytes: null, name: '', doc: null, pages: [], items: [], mode: 'text', zoom: 1, dirty: false, sample: false, sel: null, color: '#111111', id: 1, busy: false, pending: null, out: null };
+  if (root.dataset.start) { S.mode = root.dataset.start; [].forEach.call(root.querySelectorAll('#ch-modes button'), function (x) { x.setAttribute('aria-pressed', String(x.dataset.m === S.mode)); }); }
   var MODES = { text: tr({ he: 'לחצו על קו ריק או בכל מקום בדף – ומקלידים.', en: 'Click a blank line or anywhere on the page and type.', fr: 'Cliquez sur une ligne vide ou n’importe où sur la page, puis tapez.', ru: 'Нажмите на пустую строку или в любое место страницы и печатайте.' }), sig: tr({ he: 'לחצו במקום שבו צריך לחתום.', en: 'Click where you need to sign.', fr: 'Cliquez à l’endroit où il faut signer.', ru: 'Нажмите там, где нужно подписаться.' }), date: tr({ he: 'לחצו איפה לכתוב את התאריך של היום.', en: 'Click where today’s date should go.', fr: 'Cliquez là où écrire la date du jour.', ru: 'Нажмите там, где нужно вписать сегодняшнюю дату.' }), check: tr({ he: 'לחצו על תיבה או במקום שבו צריך וי.', en: 'Click a checkbox or the spot that needs a tick.', fr: 'Cliquez sur une case ou là où il faut une coche.', ru: 'Нажмите на квадратик или туда, где нужна галочка.' }), white: tr({ he: 'לחצו על מה שרוצים לכסות. שימו לב: המלבן הלבן רק מכסה ולא מוחק – הטקסט שמתחתיו נשאר בקובץ.', en: 'Click on what you want to cover. Note: the white box only covers, it does not delete. The text underneath stays in the file.', fr: 'Cliquez sur ce que vous voulez masquer. Attention : le rectangle blanc masque seulement, il n’efface pas. Le texte en dessous reste dans le fichier.', ru: 'Нажмите на то, что хотите закрыть. Внимание: белый прямоугольник только закрывает, а не удаляет. Текст под ним остаётся в файле.' }) };
   function msg(t, cls) { var m = $('ch-msg'); m.textContent = t || ''; m.className = 'ch-msg ' + (cls || ''); }
   function hint() { $('ch-hint').textContent = MODES[S.mode]; }
