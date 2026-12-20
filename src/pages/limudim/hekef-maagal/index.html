@@ -1,0 +1,62 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "limudim_hekef_maagal",
+  "title": "היקף מעגל: מחשבון ונוסחה, לפי רדיוס או קוטר",
+  "description": "היקף מעגל לפי רדיוס, קוטר או שטח, עם הנוסחה, דרך החישוב ובחירת הערך של פאי. מחשב גם רדיוס מתוך היקף. בחינם, בלי הרשמה ובלי פרסומות.",
+  "og_title": "היקף מעגל: מחשבון ונוסחה, לפי רדיוס או קוטר",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "כלים ללימודים",
+      "/limudim/"
+    ],
+    [
+      "היקף מעגל",
+      null
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal14.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"מה הנוסחה להיקף מעגל?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"שני פאי כפול הרדיוס, או פאי כפול הקוטר.\"}}, {\"@type\": \"Question\", \"name\": \"כמה זה פאי?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בערך 3.14159. בחישובי בית ספר משתמשים לרוב ב-3.14.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחשבים היקף לפי קוטר?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כופלים את הקוטר בפאי.\"}}, {\"@type\": \"Question\", \"name\": \"איך מוצאים רדיוס מתוך היקף?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מחלקים את ההיקף בשני פאי.\"}}, {\"@type\": \"Question\", \"name\": \"מה היקף של מעגל ברדיוס 7?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"בערך 43.98, ועם פאי 3.14 יוצא 43.96.\"}}, {\"@type\": \"Question\", \"name\": \"המחשבון בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, בחינם, בלי הרשמה ובלי פרסומות.\"}}]}</script>",
+  "foot": "<script src=\"/assets/gal14.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>היקף מעגל: מחשבון ונוסחה</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. ועוד מאות כלים במתנה.</p>
+  <p class="sub">כותבים נתון אחד ומקבלים את כל השאר. לדוגמה: מעגל ברדיוס 5 ס"מ, היקפו בערך 31.42 ס"מ.</p>
+</header>
+
+<section class="k-sec g14" data-g14="circle">
+  <div class="g14-f"><label for="hm-k">ידוע לי</label><select id="hm-k" data-kind><option value="r">רדיוס</option><option value="d">קוטר</option><option value="c">היקף</option><option value="a">שטח</option></select><input type="number" min="0" step="any" inputmode="decimal" value="5" data-v aria-label="הערך הידוע"></div>
+  <div class="g14-f"><label for="hm-p">ערך פאי</label><select id="hm-p" data-pi><option value="pi">π מדויק</option><option value="3.14">3.14</option><option value="3">3</option></select></div>
+  <div class="g14-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>הנוסחה של היקף מעגל</h2>
+  <p>היקף מעגל שווה לשני פאי כפול הרדיוס: <bdi>P = 2πr</bdi>. מכיוון שהקוטר הוא פעמיים הרדיוס, אפשר לכתוב גם <bdi>P = πd</bdi>. פאי הוא היחס בין ההיקף לקוטר, אותו מספר בכל מעגל בעולם, בערך 3.14159. בבית ספר משתמשים בדרך כלל ב-3.14, ובספרים ישנים ובהלכה מוצאים לעיתים קירוב של 3.</p>
+  <h2>רדיוס וקוטר, מה ההבדל?</h2>
+  <p>רדיוס הוא קטע מהמרכז אל המעגל. קוטר הוא קטע שעובר דרך המרכז מצד לצד, ואורכו שני רדיוסים. לפני שמציבים בנוסחה בודקים מה נתון בשאלה: זו הטעות הנפוצה ביותר, והיא נותנת תשובה כפולה או חצויה.</p>
+  <h2>דוגמה פתורה</h2>
+  <p>גלגל אופניים בקוטר 60 ס"מ. היקפו <bdi>3.14 × 60 = 188.4</bdi> ס"מ. כלומר בכל סיבוב מלא האופניים מתקדמים כמעט מטר ותשעים. בקילומטר, שהוא 100,000 ס"מ, הגלגל יסתובב בערך 531 פעמים.</p>
+  <h2>מציאת רדיוס כשההיקף ידוע</h2>
+  <p>הופכים את הנוסחה: מחלקים את ההיקף בשני פאי. אם היקף של עץ הוא 157 ס"מ, הרדיוס הוא <bdi>157 ÷ 6.28 = 25</bdi> ס"מ, והקוטר 50 ס"מ. כך מודדים קוטר של גזע, עמוד או צינור בלי לחתוך אותו, עם סרט מידה בלבד.</p>
+  <h2>היקף ושטח, לא אותו דבר</h2>
+  <p>היקף הוא אורך הקו שסביב, ונמדד ביחידות אורך. שטח הוא כל מה שבתוך, <bdi>πr²</bdi>, ונמדד ביחידות ריבועיות. כשמגדילים את הרדיוס פי שניים, ההיקף גדל פי שניים והשטח פי ארבעה. במחשבון בוחרים „שטח" כשזה הנתון היחיד.</p>
+  <h2>היקף של חצי מעגל ורבע מעגל</h2>
+  <p>בחצי מעגל לא מספיק לחלק את ההיקף בשניים, צריך להוסיף את הקוטר שסוגר את הצורה: <bdi>πr + 2r</bdi>. ברבע מעגל ההיקף הוא רבע קשת ועוד שני רדיוסים: <bdi>πr/2 + 2r</bdi>.</p>
+  <h2>שימושים בבית</h2>
+  <p>כמה סרט צריך להדביק סביב עוגה, כמה גדר סביב בריכה עגולה, איזה אורך למפה של שולחן. מודדים קוטר, בוחרים „קוטר" ומוסיפים כמה סנטימטרים לחפיפה.</p>
+  <h2>עוד כלים למתמטיקה</h2>
+  <p><a class="gold" href="/limudim/shvarim/">מחשבון שברים</a> · <a class="gold" href="/limudim/pitagoras/">משפט פיתגורס</a> · <a class="gold" href="/limudim/machshevon/">מחשבון מדעי</a> · <a class="gold" href="/limudim/luach-hakefel/">לוח הכפל</a> · <a class="gold" href="/kelim/machshev/sargel/">סרגל אונליין</a> · <a class="gold" href="/limudim/">כל כלי הלימודים</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>מה הנוסחה להיקף מעגל?</summary><p>שני פאי כפול הרדיוס, או פאי כפול הקוטר.</p></details>
+  <details><summary>כמה זה פאי?</summary><p>בערך 3.14159. בחישובי בית ספר משתמשים לרוב ב-3.14.</p></details>
+  <details><summary>איך מחשבים היקף לפי קוטר?</summary><p>כופלים את הקוטר בפאי.</p></details>
+  <details><summary>איך מוצאים רדיוס מתוך היקף?</summary><p>מחלקים את ההיקף בשני פאי.</p></details>
+  <details><summary>מה היקף של מעגל ברדיוס 7?</summary><p>בערך 43.98, ועם פאי 3.14 יוצא 43.96.</p></details>
+  <details><summary>המחשבון בחינם?</summary><p>כן, בחינם, בלי הרשמה ובלי פרסומות.</p></details>
+</section>
+<!--/seo-txt-->
