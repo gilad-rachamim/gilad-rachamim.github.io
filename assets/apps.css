@@ -91,3 +91,9 @@ html:has(.ap-screen[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){.ap-s-body.from-next,.ap-s-body.from-prev{animation:none}.ap-strip-shots a{transition:none}.ap-strip-shots a:hover{transform:none}}
 @media print{.ap-screen,.ap-show{display:none}}
 html:not(#_) body[data-tool="apps_home"] .seo-txt p>a.gold{display:inline-block;padding:.3rem 0}
+/* כפתורי ההורדה והשיתוף בראש הדף: רשת ממורכזת ומאוזנת (20.12) */
+.ap-hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;max-width:24rem;margin-inline:auto}
+.ap-hero .actions>.btn-gold,.ap-hero .actions>[data-share-tool="wa"]{grid-column:1/-1}
+.ap-hero .actions .share-alts{display:contents}
+.ap-hero .actions .btn{display:flex;align-items:center;justify-content:center;gap:.4rem;box-sizing:border-box;width:100%;min-height:48px;margin:0}
+.ap-hero .actions .btn:last-child:nth-child(odd){grid-column:1/-1}
