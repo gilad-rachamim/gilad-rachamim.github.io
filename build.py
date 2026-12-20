@@ -7,7 +7,7 @@
 
 הרצה:  python3 build.py
 """
-import json, os, re, sys, pathlib, datetime, hashlib
+import json, os, re, sys, pathlib, datetime, hashlib, subprocess
 import urllib.parse
 import html as html_lib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "tools"))
@@ -24,6 +24,9 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media
 media.write_js()  # לפני שמחשבים ?v= : assets/media-split.js
 SRC = ROOT / "src" / "pages"
+
+# דפי האפליקציות נוצרים מ-tools/apps_data.json לפני שמשהו קורא את src/pages (20.12.2026).
+subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools" / "apps_pages.py")], check=True)
 LAYOUT = (ROOT / "src" / "layout.html").read_text(encoding="utf-8")
 # כותרת ארוכה (29.11.2026): גוגל חותך אחרי כ-60 תווים. מעל 60 תווים הסיומת הארוכה מוחלפת ב"| הכלים",
 # ואם גם כך ארוך מדי – יורדת. הביטוי הראשי (תחילת הכותרת) לא משתנה. חל רק על <title>.
@@ -1050,7 +1053,7 @@ def kurs_band(p, meta):
 # אין בדפי guest ו-noindex. הקוד #atar-<tool> בסוף הודעת הווטסאפ מזהה שזו מילה טובה מהאתר - אין חובה לענות.
 # 20.12.2026 (גילעד): מספרי האפליקציות ב"מי אני" מתעדכנים לבד מ-tools/apps_data.json.
 # בטקסט כותבים %APPS_MIN% (מעוגל למטה לחמישייה, כולל אפליקציית הכלים) ו-%APPS_LIVE% (כבר בחנות).
-_apps = json.loads((ROOT / "tools" / "apps_data.json").read_text(encoding="utf-8"))
+_apps = [a for a in json.loads((ROOT / "tools" / "apps_data.json").read_text(encoding="utf-8")) if a.get("status") != "hidden"]
 APPS_MIN = len(_apps) // 5 * 5
 APPS_LIVE = sum(a.get("status") == "live" for a in _apps)
 FOUNDER_ON = True
