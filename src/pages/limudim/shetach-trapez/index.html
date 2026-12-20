@@ -1,0 +1,67 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "limudim_shetach_trapez",
+  "title": "חישוב שטח טרפז: מחשבון לפי בסיסים וגובה או ארבע צלעות",
+  "description": "חישוב שטח טרפז לפי שני בסיסים וגובה או לפי ארבע צלעות, עם הנוסחה, ציור ודרך הפתרון. מחשבים גם גובה. בחינם, בלי הרשמה.",
+  "og_title": "חישוב שטח טרפז: מחשבון לפי בסיסים וגובה או ארבע צלעות",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "כלים ללימודים",
+      "/limudim/"
+    ],
+    [
+      "שטח טרפז",
+      null
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"מה הנוסחה לשטח טרפז?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"שטח טרפז = ((בסיס א + בסיס ב) × גובה) ÷ 2. הבסיסים הם הצלעות המקבילות.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחשבים שטח טרפז כשאין גובה?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מחשבים את הגובה ממשולש עזר שצלעותיו הפרש הבסיסים והשוקיים, ואז מציבים בנוסחה. המחשבון מבצע זאת בבחירה של ארבע צלעות.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחשבים שטח טרפז שווה שוקיים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מוצאים את הגובה בעזרת פיתגורס, גובה בריבוע שווה שוק בריבוע פחות חצי הפרש הבסיסים בריבוע, ומציבים בנוסחה.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחשבים שטח טרפז לפי האלכסונים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"אם האלכסונים ידועים עם הזווית ביניהם, השטח הוא חצי מכפלת האלכסונים כפול סינוס הזווית. הדף מחשב לפי בסיסים וגובה או לפי צלעות.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחשבים את הגובה כשהשטח ידוע?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"גובה = (2 × שטח) ÷ (a + b). בוחרים בדף את האפשרות של גובה משטח.\"}}, {\"@type\": \"Question\", \"name\": \"האם בטרפז כל הצלעות חייבות להיות שונות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. מספיק זוג צלעות מקבילות אחד. אם השוקיים שוות הטרפז שווה שוקיים.\"}}, {\"@type\": \"Question\", \"name\": \"זה בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, בלי הרשמה ובלי פרסומות ובלי הגבלה.\"}}]}</script>",
+  "foot": "<script src=\"/assets/gal15.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>חישוב שטח טרפז: מחשבון ונוסחה</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. ועוד מאות כלים במתנה.</p>
+  <p class="sub">כותבים את הבסיסים והגובה ומקבלים שטח וציור. לדוגמה: בסיסים 10 ו-6 וגובה 4 נותנים שטח 32.</p>
+</header>
+
+<section class="k-sec g15" data-g15="trapezoid">
+  <div class="g15-f"><label>מה ידוע לי <select data-mode><option value="abh">שני בסיסים וגובה</option><option value="legs">ארבע צלעות (בלי גובה)</option><option value="h">שטח ושני בסיסים: מחפשים גובה</option></select></label></div>
+  <div class="g15-f" data-pane="abh"><label>בסיס גדול <input type="number" step="any" min="0" inputmode="decimal" data-a value="10" ></label><label>בסיס קטן <input type="number" step="any" min="0" inputmode="decimal" data-b value="6" ></label><label>גובה <input type="number" step="any" min="0" inputmode="decimal" data-h value="4" ></label></div>
+  <div class="g15-f" data-pane="legs" hidden><label>בסיס א <input type="number" step="any" min="0" inputmode="decimal" data-la value="10" ></label><label>בסיס ב <input type="number" step="any" min="0" inputmode="decimal" data-lb value="6" ></label><label>שוק ימנית <input type="number" step="any" min="0" inputmode="decimal" data-lc value="5" ></label><label>שוק שמאלית <input type="number" step="any" min="0" inputmode="decimal" data-ld value="5" ></label></div>
+  <div class="g15-f" data-pane="h" hidden><label>שטח <input type="number" step="any" min="0" inputmode="decimal" data-area value="32" ></label><label>בסיס א <input type="number" step="any" min="0" inputmode="decimal" data-sa value="10" ></label><label>בסיס ב <input type="number" step="any" min="0" inputmode="decimal" data-sb value="6" ></label></div>
+  <div class="g15-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>הנוסחה</h2>
+  <p>שטח טרפז שווה לסכום הבסיסים כפול הגובה, חלקי שניים: שטח = ((a + b) × h) ÷ 2. הבסיסים הם שתי הצלעות המקבילות, והגובה הוא המרחק הניצב ביניהן. הביטוי (a + b) ÷ 2 הוא קו האמצע של הטרפז, כלומר הממוצע של הבסיסים, והשטח הוא פשוט קו האמצע כפול הגובה.</p>
+<h2>איך ההוכחה עובדת</h2>
+  <p>מעתיקים את הטרפז, מסובבים אותו בחצי סיבוב ומצמידים אותו לשוק. מתקבלת מקבילית שבסיסה a + b וגובהה h, ושטחה (a + b) × h. הטרפז המקורי הוא חצי ממנה, ולכן מקבלים את הנוסחה. כך אפשר לזכור אותה גם בלי לשנן.</p>
+<h2>מה זה בסיס ומה זה שוק</h2>
+  <p>בטרפז רק זוג צלעות אחד מקביל, והן הבסיסים. שתי הצלעות האחרות הן השוקיים, והן לא חייבות להיות שוות או מקבילות. בטרפז שווה שוקיים השוקיים שוות, ובטרפז ישר זווית אחת השוקיים ניצבת לבסיסים, ולכן היא עצמה הגובה.</p>
+<h2>כשאין גובה</h2>
+  <p>לפעמים נתונות ארבע צלעות בלבד. מוצאים את הגובה כך: מורידים את הפרש הבסיסים לצלע של משולש עזר, ששתי הצלעות האחרות שלו הן השוקיים. חישוב השטח של משולש העזר בנוסחת הרון נותן גובה: גובה = 2 × שטח המשולש ÷ הפרש הבסיסים. אחר כך אפשר להציב בנוסחה הרגילה. המחשבון בדף עושה זאת כשבוחרים „ארבע צלעות”.</p>
+<h2>חישוב הגובה משטח</h2>
+  <p>אם השטח ידוע ורוצים את הגובה, מסדרים את הנוסחה: גובה = (2 × שטח) ÷ (a + b). זה שימושי בבעיות מילוליות, כגון מגרש בצורת טרפז ששטחו נתון ואורך שני הצדדים המקבילים ידוע, ושואלים מה רוחבו. הדף מחשב זאת בבחירה של „שטח ושני בסיסים”.</p>
+<h2>טרפז שווה שוקיים וישר זווית</h2>
+  <p>בטרפז שווה שוקיים הגובה מתקבל ממשפט פיתגורס: גובה² = שוק² − ((a − b) ÷ 2)². בטרפז ישר זווית הגובה הוא השוק הניצבת, ואין צורך בחישוב נוסף. בשני המקרים משתמשים אחר כך באותה נוסחת שטח, והציור בדף מראה את הגובה בקו מקווקו.</p>
+<h2>טעויות נפוצות</h2>
+  <p>ממש נפוץ לבלבל בין גובה לשוק נוטה: השוק ארוכה מהגובה, אלא אם כן הטרפז ישר זווית. כדאי גם לבדוק שמשתמשים בשני הבסיסים המקבילים ולא באחד מהם עם שוק. ולבסוף, חשוב לא לשכוח לחלק בשניים. אם שני הבסיסים שווים, הצורה היא מקבילית, והשטח הוא בסיס כפול גובה.</p>
+<h2>שימושים</h2>
+  <p>שטח גג, קרקע בצורת טרפז, חתך של תעלה, שולחן או תבנית מאפה. ובבית הספר: בכיתות ח׳ ו-ט׳ וברמה גבוהה יותר בבגרות ובפסיכומטרי. אפשר להדפיס את התוצאה או לצלם מסך, ולצרף אותה לשיעורי בית.</p>
+<h2>עוד כלים</h2>
+  <p><a class="gold" href="/limudim/">כל כלי הלימוד</a> · <a class="gold" href="/limudim/shetach-meshulash/">שטח משולש</a> · <a class="gold" href="/limudim/pitagoras/">משפט פיתגורס</a> · <a class="gold" href="/limudim/hekef-maagal/">היקף מעגל</a> · <a class="gold" href="/limudim/shvarim/">מחשבון שברים</a> · <a class="gold" href="/limudim/machshevon/">מחשבון</a> · <a class="gold" href="/limudim/matematika/">מתמטיקה</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>מה הנוסחה לשטח טרפז?</summary><p>שטח טרפז = ((בסיס א + בסיס ב) × גובה) ÷ 2. הבסיסים הם הצלעות המקבילות.</p></details>
+  <details><summary>איך מחשבים שטח טרפז כשאין גובה?</summary><p>מחשבים את הגובה ממשולש עזר שצלעותיו הפרש הבסיסים והשוקיים, ואז מציבים בנוסחה. המחשבון מבצע זאת בבחירה של ארבע צלעות.</p></details>
+  <details><summary>איך מחשבים שטח טרפז שווה שוקיים?</summary><p>מוצאים את הגובה בעזרת פיתגורס, גובה בריבוע שווה שוק בריבוע פחות חצי הפרש הבסיסים בריבוע, ומציבים בנוסחה.</p></details>
+  <details><summary>איך מחשבים שטח טרפז לפי האלכסונים?</summary><p>אם האלכסונים ידועים עם הזווית ביניהם, השטח הוא חצי מכפלת האלכסונים כפול סינוס הזווית. הדף מחשב לפי בסיסים וגובה או לפי צלעות.</p></details>
+  <details><summary>איך מחשבים את הגובה כשהשטח ידוע?</summary><p>גובה = (2 × שטח) ÷ (a + b). בוחרים בדף את האפשרות של גובה משטח.</p></details>
+  <details><summary>האם בטרפז כל הצלעות חייבות להיות שונות?</summary><p>לא. מספיק זוג צלעות מקבילות אחד. אם השוקיים שוות הטרפז שווה שוקיים.</p></details>
+  <details><summary>זה בחינם?</summary><p>כן, בלי הרשמה ובלי פרסומות ובלי הגבלה.</p></details>
+</section>
+<!--/seo-txt-->

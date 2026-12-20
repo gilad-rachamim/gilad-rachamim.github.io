@@ -1,0 +1,72 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "limudim_shetach_meshulash",
+  "title": "חישוב שטח משולש: מחשבון לפי בסיס וגובה או צלעות",
+  "description": "חישוב שטח משולש לפי בסיס וגובה, שלוש צלעות, שתי צלעות וזווית או קואורדינטות, עם הנוסחה ודרך הפתרון. בחינם, בלי הרשמה.",
+  "og_title": "חישוב שטח משולש: מחשבון לפי בסיס וגובה או צלעות",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "כלים ללימודים",
+      "/limudim/"
+    ],
+    [
+      "שטח משולש",
+      null
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"מה הנוסחה לחישוב שטח משולש?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"שטח משולש = (בסיס × גובה) ÷ 2, כאשר הגובה ניצב לבסיס.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחשבים שטח משולש כשיש רק שלוש צלעות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"משתמשים בנוסחת הרון: מחשבים חצי היקף s, והשטח הוא שורש של s(s−a)(s−b)(s−c).\"}}, {\"@type\": \"Question\", \"name\": \"איך מחשבים שטח משולש עם זווית?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"אם ידועות שתי צלעות והזווית שביניהן, השטח הוא ½ × a × b × sin של הזווית.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחשבים שטח משולש לפי נקודות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מציבים את הקואורדינטות בנוסחה x1(y2−y3) + x2(y3−y1) + x3(y1−y2), לוקחים ערך מוחלט ומחלקים בשניים.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחשבים את הגובה של משולש?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"גובה = (2 × שטח) ÷ בסיס. אם ידועות שלוש צלעות, מחשבים שטח בנוסחת הרון ואז מוצאים את הגובה.\"}}, {\"@type\": \"Question\", \"name\": \"מה השטח של משולש שווה צלעות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"שטח = (a² × √3) ÷ 4, כאשר a הוא אורך הצלע.\"}}, {\"@type\": \"Question\", \"name\": \"איך מחשבים שטח משולש ישר זווית?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מכפילים את שני הניצבים ומחלקים בשניים.\"}}, {\"@type\": \"Question\", \"name\": \"האם אפשר לבחור כל צלע בתור בסיס?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, אבל חייבים להשתמש בגובה שיורד לאותה צלע. התוצאה תהיה זהה.\"}}, {\"@type\": \"Question\", \"name\": \"באילו יחידות השטח?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ביחידות אורך בריבוע: אם הצלעות בסנטימטרים, השטח בסנטימטרים רבועים.\"}}, {\"@type\": \"Question\", \"name\": \"למה לפעמים המחשבון אומר שמשולש לא קיים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כי בכל משולש סכום שתי צלעות חייב להיות גדול מהצלע השלישית. אחרת הצלעות לא סוגרות צורה.\"}}, {\"@type\": \"Question\", \"name\": \"זה בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, בלי הרשמה, בלי פרסומות ובלי הגבלה.\"}}]}</script>",
+  "foot": "<script src=\"/assets/gal15.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>חישוב שטח משולש: מחשבון ונוסחאות</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. ועוד מאות כלים במתנה.</p>
+  <p class="sub">בוחרים אילו נתונים יש לכם ומקבלים את השטח עם דרך החישוב. לדוגמה: בסיס 8 וגובה 5 נותנים שטח 20.</p>
+</header>
+
+<section class="k-sec g15" data-g15="triangle">
+  <div class="g15-f"><label>נתונים שיש לי <select data-mode><option value="bh">בסיס וגובה</option><option value="sss">שלוש צלעות (הרון)</option><option value="sas">שתי צלעות וזווית ביניהן</option><option value="xy">שלוש קודקודים (קואורדינטות)</option></select></label></div>
+  <div class="g15-f" data-pane="bh"><label>בסיס <input type="number" step="any" min="0" inputmode="decimal" data-b value="8" ></label><label>גובה <input type="number" step="any" min="0" inputmode="decimal" data-h value="5" ></label></div>
+  <div class="g15-f" data-pane="sss" hidden><label>צלע א <input type="number" step="any" min="0" inputmode="decimal" data-sa value="7" ></label><label>צלע ב <input type="number" step="any" min="0" inputmode="decimal" data-sb value="8" ></label><label>צלע ג <input type="number" step="any" min="0" inputmode="decimal" data-sc value="9" ></label></div>
+  <div class="g15-f" data-pane="sas" hidden><label>צלע א <input type="number" step="any" min="0" inputmode="decimal" data-p value="7" ></label><label>צלע ב <input type="number" step="any" min="0" inputmode="decimal" data-q value="10" ></label><label>הזווית (מעלות) <input type="number" step="any" min="0" inputmode="decimal" data-g value="40" max="179"></label></div>
+  <div class="g15-f" data-pane="xy" hidden><label>x1 <input type="number" step="any" data-x1 value="0"></label><label>y1 <input type="number" step="any" data-y1 value="0"></label><label>x2 <input type="number" step="any" data-x2 value="6"></label><label>y2 <input type="number" step="any" data-y2 value="0"></label><label>x3 <input type="number" step="any" data-x3 value="2"></label><label>y3 <input type="number" step="any" data-y3 value="5"></label></div>
+  <div class="g15-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>הנוסחה הבסיסית</h2>
+  <p>שטח משולש שווה למחצית המכפלה של בסיס וגובה: שטח = (בסיס × גובה) ÷ 2. הבסיס הוא אחת הצלעות, והגובה הוא הקטע הניצב לבסיס היוצא מהקודקוד שמולו. אפשר לבחור כל צלע בתור בסיס, ובלבד שמשתמשים בגובה המתאים לה. בכל המקרים התוצאה זהה.</p>
+<h2>למה חצי</h2>
+  <p>משולש הוא בדיוק מחצית של מקבילית שהבסיס והגובה שלה זהים לשלו. אם מעתיקים את המשולש, הופכים אותו ומצמידים לצלע, מקבלים מקבילית ששטחה בסיס כפול גובה. לכן שטח המשולש הוא חצי מכך. הנימוק הזה מסביר את הנוסחה, ולא רק מאפשר לשנן אותה.</p>
+<h2>שלוש צלעות ונוסחת הרון</h2>
+  <p>כשאין גובה, ויש רק אורכי הצלעות, משתמשים בנוסחת הרון. מחשבים חצי היקף s = (a + b + c) ÷ 2, ואז השטח הוא שורש של s כפול (s−a) כפול (s−b) כפול (s−c). הנוסחה עובדת לכל משולש, לא רק ישר זווית. אם סכום שתי צלעות קטן מהשלישית או שווה לה, משולש כזה לא קיים, והמחשבון יגיד זאת.</p>
+<h2>שתי צלעות וזווית</h2>
+  <p>כשידועות שתי צלעות והזווית שביניהן, השטח הוא חצי מכפלת הצלעות כפול סינוס הזווית: ½ × a × b × sin(γ). זו נוסחה נוחה בגיאומטריה ובטריגונומטריה, ומחשבים אותה במעלות. שימו לב שהזווית חייבת להיות בין שתי הצלעות הידועות, ולא מול אחת מהן. כך מקבלים את השטח בלי למדוד גובה.</p>
+<h2>שטח לפי קואורדינטות</h2>
+  <p>אם ידועות שלוש הנקודות במערכת צירים, אפשר לחשב שטח בלי אורכי צלעות. הנוסחה היא הערך המוחלט של x1(y2−y3) + x2(y3−y1) + x3(y1−y2), חלקי שניים. היא שימושית במפות, בתכנון, ובשאלות של גיאומטריה אנליטית, והתוצאה אינה תלויה בסדר שבו מזינים את הנקודות.</p>
+<h2>משולש ישר זווית, שווה שוקיים ושווה צלעות</h2>
+  <p>במשולש ישר זווית אפשר לבחור את שני הניצבים בתור בסיס וגובה: שטח = ½ × ניצב × ניצב. במשולש שווה צלעות שאורך צלעו a, הגובה הוא a√3/2, והשטח a²√3/4. במשולש שווה שוקיים מוצאים את הגובה לבסיס באמצעות משפט פיתגורס, ואז משתמשים בנוסחה הבסיסית.</p>
+<h2>טעויות נפוצות</h2>
+  <p>הטעות הנפוצה ביותר היא להשתמש בצלע נוטה בתור גובה. הגובה תמיד ניצב לבסיס, וברוב המקרים הוא קצר מהצלע. טעות נוספת היא לשכוח את החילוק בשניים, ולקבל שטח כפול. ויש מי שמערבים יחידות: אם בסיס במטרים וגובה בסנטימטרים, צריך להמיר קודם. השטח יוצא ביחידות בריבוע, למשל סנטימטרים רבועים.</p>
+<h2>שימושים יומיומיים</h2>
+  <p>חישוב שטח גג משופע, פינת גינה משולשת, בד לחלון, או אריח משולש. ולמבחנים: במתמטיקה ובפסיכומטרי שואלים לא פעם על משולש שמשולב בצורה גדולה יותר. מי שזוכר את שתי הנוסחאות, בסיס וגובה או הרון, יכול לפתור כמעט כל שאלה.</p>
+<h2>עוד כלים</h2>
+  <p><a class="gold" href="/limudim/">כל כלי הלימוד</a> · <a class="gold" href="/limudim/pitagoras/">משפט פיתגורס</a> · <a class="gold" href="/limudim/hekef-maagal/">היקף מעגל</a> · <a class="gold" href="/limudim/shetach-trapez/">שטח טרפז</a> · <a class="gold" href="/limudim/shvarim/">מחשבון שברים</a> · <a class="gold" href="/limudim/machshevon/">מחשבון</a> · <a class="gold" href="/limudim/matematika/">מתמטיקה</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>מה הנוסחה לחישוב שטח משולש?</summary><p>שטח משולש = (בסיס × גובה) ÷ 2, כאשר הגובה ניצב לבסיס.</p></details>
+  <details><summary>איך מחשבים שטח משולש כשיש רק שלוש צלעות?</summary><p>משתמשים בנוסחת הרון: מחשבים חצי היקף s, והשטח הוא שורש של s(s−a)(s−b)(s−c).</p></details>
+  <details><summary>איך מחשבים שטח משולש עם זווית?</summary><p>אם ידועות שתי צלעות והזווית שביניהן, השטח הוא ½ × a × b × sin של הזווית.</p></details>
+  <details><summary>איך מחשבים שטח משולש לפי נקודות?</summary><p>מציבים את הקואורדינטות בנוסחה x1(y2−y3) + x2(y3−y1) + x3(y1−y2), לוקחים ערך מוחלט ומחלקים בשניים.</p></details>
+  <details><summary>איך מחשבים את הגובה של משולש?</summary><p>גובה = (2 × שטח) ÷ בסיס. אם ידועות שלוש צלעות, מחשבים שטח בנוסחת הרון ואז מוצאים את הגובה.</p></details>
+  <details><summary>מה השטח של משולש שווה צלעות?</summary><p>שטח = (a² × √3) ÷ 4, כאשר a הוא אורך הצלע.</p></details>
+  <details><summary>איך מחשבים שטח משולש ישר זווית?</summary><p>מכפילים את שני הניצבים ומחלקים בשניים.</p></details>
+  <details><summary>האם אפשר לבחור כל צלע בתור בסיס?</summary><p>כן, אבל חייבים להשתמש בגובה שיורד לאותה צלע. התוצאה תהיה זהה.</p></details>
+  <details><summary>באילו יחידות השטח?</summary><p>ביחידות אורך בריבוע: אם הצלעות בסנטימטרים, השטח בסנטימטרים רבועים.</p></details>
+  <details><summary>למה לפעמים המחשבון אומר שמשולש לא קיים?</summary><p>כי בכל משולש סכום שתי צלעות חייב להיות גדול מהצלע השלישית. אחרת הצלעות לא סוגרות צורה.</p></details>
+  <details><summary>זה בחינם?</summary><p>כן, בלי הרשמה, בלי פרסומות ובלי הגבלה.</p></details>
+</section>
+<!--/seo-txt-->
