@@ -5,11 +5,12 @@
     python -X utf8 tools/apps_live_check.py --write    # מעדכן את apps_data.json
 
 חי = קוד 200 וגם שם החבילה בגוף הדף. 404 = לא חי. כל דבר אחר = לא ידוע, לא משנים.
-קודי יציאה: 0 אין שינוי, 10 יש שינוי, 2 תקלת רשת. אחרי שינוי: apps_pages.py ואז בנייה נקייה ו-PR.
+קודי יציאה: 0 אין שינוי, 10 יש שינוי, 2 תקלת רשת. עם --write גם הדפים נוצרים מחדש; נשאר רק PR.
 """
 import datetime
 import json
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -67,6 +68,7 @@ def main():
             if a["status"] != "live":
                 a["status"] = "live"
                 a["live_since"] = datetime.date.today().isoformat()
+                a.pop("join", None)  # בחנות: כבר לא מגייסים בודקים
                 new.append(a["slug"])
         elif a["status"] == "live":
             a["status"], a["live_since"] = "soon", ""
@@ -80,6 +82,8 @@ def main():
     print(f"סך הכול חיות: {sum(a['status'] == 'live' for a in apps)}")
     if write and (new or gone):
         DATA.write_text(dumps(apps), encoding="utf-8", newline="\n")
+        # כל הדפים והמספרים מתעדכנים מיד מהנתונים
+        subprocess.run([sys.executable, "-X", "utf8", str(DATA.with_name("apps_pages.py"))], check=True)
     sys.exit(10 if (new or gone) else 2 if unknown else 0)
 
 
