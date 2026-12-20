@@ -1145,7 +1145,8 @@ def founder_block(p, meta):
     if not t:
         return ""
     # בדפים שכבר יש בהם את הפסקאות האלה ב"מי אני" לא חוזרים עליהן
-    about = "" if p in ("/kelim/", "/kelim/apps/", "/kelim/apps/fr/") else t["about"]
+    about = "" if p in ("/kelim/", "/kelim/apps/", "/kelim/apps/fr/", "/kelim/al-hamizam/fr/",
+                          "/kelim/shutafim/en/", "/kelim/shutafim/fr/") else t["about"]
     tool = meta.get("tool") or ""
     code = re.sub(r"[^a-z0-9_-]", "", (tool or p.strip("/").replace("/", "-") or "home").lower()) or "home"
     crumbs = meta.get("crumbs") or []
