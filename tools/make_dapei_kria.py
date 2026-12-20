@@ -593,8 +593,8 @@ for n in range(1, 151):
     ]
     m = {
         "site": "kodesh", "nav": "rabanim", "tool": "tehillim_perek",
-        "title": f"תהילים פרק {h} – הטקסט המלא בניקוד | כלי קודש",
-        "description": f"תהילים פרק {h} ({start}...) בניקוד מלא ובאות גדולה, {nv} פסוקים. נקרא {yom_t} ו{'ב' + wk[0] if wk[0] != 'שבת' else 'בשבת'}. עם מעבר לפרק הקודם והבא, בלי פרסומות.",
+        "title": f"תהילים פרק {h} (מזמור {h}) מלא ומנוקד | כלי קודש",
+        "description": f"מזמור {h}: תהילים פרק {h} ({start}...) בניקוד מלא ובאות גדולה, {nv} פסוקים. נקרא {yom_t} ו{'ב' + wk[0] if wk[0] != 'שבת' else 'בשבת'}. עם מעבר לפרק הקודם והבא, בלי פרסומות.",
         "og_title": f"תהילים פרק {h}",
         "og_image": "og/kodesh-tehillim-sefer.jpg?v=4",
         "priority": "0.5",
