@@ -100,31 +100,6 @@
     setInterval(tick, 500); tick();
   }
 
-  /* ---- קובייה ---- */
-  function dice(root) {
-    var box = $("[data-dice]", root), out = $("[data-out]", root), hist = $("[data-hist]", root);
-    var count = 1, sides = 6, log = [];
-    var FACE = ["", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-    function rnd(n) { var a = new Uint32Array(1), max = 4294967296 - (4294967296 % n); do { crypto.getRandomValues(a); } while (a[0] >= max); return (a[0] % n) + 1; }
-    function draw(v) { box.innerHTML = v.map(function (x) { return "<span>" + (sides === 6 ? FACE[x] : x) + "</span>"; }).join(""); }
-    function roll() {
-      var v = [], s = 0;
-      for (var i = 0; i < count; i++) { v.push(rnd(sides)); s += v[i]; }
-      draw(v);
-      out.textContent = count > 1 ? v.join(" + ") + " = " + s : "יצא " + s;
-      log.unshift(count > 1 ? s + " (" + v.join(",") + ")" : String(s)); log = log.slice(0, 10);
-      hist.textContent = "הטלות אחרונות: " + log.join(" · ");
-    }
-    root.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      if (b.dataset.count) { count = +b.dataset.count; press("count", b); roll(); }
-      if (b.dataset.sides) { sides = +b.dataset.sides; press("sides", b); log = []; roll(); }
-      if (b.hasAttribute("data-roll")) roll();
-    });
-    function press(k, b) { $$("[data-" + k + "]", root).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); }
-    draw([6]);
-  }
-
   /* ---- משוואות ---- */
   // פולינום = מערך מקדמים לפי חזקה
   function add(a, b, s) { var r = []; for (var i = 0; i < Math.max(a.length, b.length); i++) r[i] = (a[i] || 0) + s * (b[i] || 0); return r; }
@@ -190,7 +165,7 @@
     run();
   }
 
-  var MAP = { bagrut: bagrut, alarm: alarm, dice: dice, equations: equations };
+  var MAP = { bagrut: bagrut, alarm: alarm, equations: equations };
   $$("[data-g6]").forEach(function (r) { MAP[r.dataset.g6](r); });
   window.g6solve = solve;
 })();
