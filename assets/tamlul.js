@@ -282,12 +282,12 @@
   }
   function textOf(r) { return parasOf(r.segs, $('tl-stamps-m').checked).join('\n\n'); }
   function footLine() { return 'תומלל בכלי התמלול של הכלים של גילעד רחמים · hakelim.com/kelim/tamlul/'; }
-  function saveDoc(title, paras) {
+  function saveDoc(title, paras, how) {
     var a = document.createElement('a');
     a.href = URL.createObjectURL(docx(title, paras, footLine()));
     a.download = title.replace(/[\/:*?"<>|]/g, '') + ' - תמלול.docx';
     document.body.appendChild(a); a.click(); a.remove();
-    if (window.kelimEv) window.kelimEv('tamlul_export', { how: 'word' });
+    if (how !== false && window.kelimEv) window.kelimEv('tamlul_export', { how: how || 'word' });
   }
   function rowSay(r, t, busy) { r.state.innerHTML = (busy ? '<span class="spin" aria-hidden="true"></span> ' : '') + t; }
   function fileJob(r, lang) {
@@ -339,7 +339,8 @@
     }
     var busy = active > 0 || waiting.length > 0;
     fileIn.disabled = busy; recBtn.disabled = busy;
-    $('tl-all').hidden = busy || rows.filter(function (r) { return r.segs && r.segs.length; }).length < 2;
+    $('tl-all').hidden = $('tl-each').hidden = busy || rows.filter(function (r) { return r.segs && r.segs.length; }).length < 2;
+    if ($('tl-each').hidden) $('tl-each-note').hidden = true;
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function makeRow(file) {
@@ -386,6 +387,18 @@
       var paras = [];
       rows.forEach(function (r) { if (r.segs && r.segs.length) paras = paras.concat(['— ' + r.name + ' —'], textOf(r).split('\n\n')); });
       saveDoc('כל התמלולים', paras);
+    });
+    $('tl-each').addEventListener('click', function () {   // קובץ וורד נפרד לכל הקלטה, ברווחים קטנים כדי שהדפדפן לא יבלע הורדות
+      var b = this, done = rows.filter(function (r) { return r.segs && r.segs.length; }), used = {};
+      b.disabled = true; $('tl-each-note').hidden = false;
+      done.forEach(function (r, i) {
+        var n = (used[r.name] = (used[r.name] || 0) + 1), name = n > 1 ? r.name + ' (' + n + ')' : r.name;
+        setTimeout(function () {
+          saveDoc(name, textOf(r).split('\n\n'), false);
+          if (i === done.length - 1) b.disabled = false;
+        }, i * 700);
+      });
+      if (window.kelimEv) window.kelimEv('tamlul_export', { how: 'word_each', n: done.length });
     });
   }
 
