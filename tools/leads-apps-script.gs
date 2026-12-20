@@ -1667,6 +1667,10 @@ var PARASHA_KITS = [
   { date: '2027-01-02', name: 'שמות', pdf: 'https://hakelim.com/assets/erka/shemot-5787.pdf', dedication: '',
     mekarev: 'ראיתי כמה השקעת.',
     mekarevWhy: 'משה יוצא אל אחיו „וירא בסבלתם” (שמות ב׳, י״א) – הוא רואה אותם. ילדים צריכים שיראו את המאמץ שלהם, לא רק את התוצאה.',
+    mekarevLink: '/kelim/horut/hadrachat-horim/' },
+  { date: '2027-01-09', name: 'וארא', pdf: 'https://hakelim.com/assets/erka/vaera-5787.pdf', dedication: '',
+    mekarev: 'נראה שהיה לך יום ארוך. אני פה כשתרצה לדבר.',
+    mekarevWhy: 'בפרשה העם לא שומע את משה „מקצר רוח ומעבדה קשה” (שמות ו׳, ט׳). גם ילד שלא מקשיב אולי פשוט עייף – אפשר לחכות לו.',
     mekarevLink: '/kelim/horut/hadrachat-horim/' }
 ];
 function isParasha_(src) { return isGift_(src) && giftSlug_(src) === PARASHA_SLUG; }

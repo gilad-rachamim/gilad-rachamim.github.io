@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8"><script>(function(){var N="https://hakelim.com",O="gilad-rachamim.github.io",L=location,k;function go(){try{var d={},n=0,ks=[],i,v,e;for(i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.sort(function(a,b){return localStorage.getItem(a).length-localStorage.getItem(b).length});for(i=0;i<ks.length;i++){k=ks[i];v=localStorage.getItem(k);e=encodeURIComponent(k).length+encodeURIComponent(v).length+12;if(n+e>1400000)continue;d[k]=v;n+=e}L.replace(N+L.pathname+L.search+(ks.length?"#__mig="+encodeURIComponent(JSON.stringify({d:d,h:L.hash})):L.hash))}catch(x){L.replace(N+L.pathname+L.search+L.hash)}}try{if(L.hostname===O){var im=new Image(),t=setTimeout(function(){im.onload=null},5000);im.onload=function(){clearTimeout(t);go()};im.src=N+"/assets/mig-ready.png?p="+Date.now()}else if(L.hash.indexOf("#__mig=")===0){if(document.referrer.indexOf("https://"+O+"/")!==0){history.replaceState(null,"",L.pathname+L.search);return}var o=JSON.parse(decodeURIComponent(L.hash.slice(7)));for(k in o.d)if(localStorage.getItem(k)===null)localStorage.setItem(k,o.d[k]);history.replaceState(null,"",L.pathname+L.search+(o.h||""))}}catch(x){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprendre CUDA : par où commencer ? Parcours GPU gratuit</title>
+<meta name="description" content="Apprendre CUDA en deux parcours : exécuter de l'IA sur une carte NVIDIA, ou programmation parallèle, mémoire, occupancy et débogage. Gratuit.">
+<link rel="canonical" href="https://hakelim.com/kelim/tichnut/maslul/fr/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Outils gratuits · hakelim.com">
+<meta property="og:title" content="Apprendre CUDA : par où commencer avec le GPU ?">
+<meta property="og:description" content="Apprendre CUDA en deux parcours : exécuter de l'IA sur une carte NVIDIA, ou programmation parallèle, mémoire, occupancy et débogage. Gratuit.">
+<meta property="og:image" content="https://hakelim.com/assets/og-kelim.jpg?v=cc7578e4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Apprendre CUDA : par où commencer avec le GPU ?">
+<meta property="og:url" content="https://hakelim.com/kelim/tichnut/maslul/fr/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/icon-kelim-192.png?v=fed82887" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-kelim-180.png?v=c5c7b63f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Outils gratuits">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/kelim/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/Assistant-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/FrankRuhlLibre-wght.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=dab04aaf">
+
+<link rel="stylesheet" href="/assets/kelim.css?v=c30f9146">
+<script>(function(){try{var r=document.documentElement,a=JSON.parse(localStorage.getItem("hk-a11y")||"{}");if(a.fs)r.setAttribute("data-fs",a.fs);if(a.ul)r.classList.add("a-ul");if(a.hc)r.classList.add("a-hc");if(a.rm)r.classList.add("a-rm");if(a.theme==="dark"||(a.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))r.setAttribute("data-theme","dark");if((JSON.parse(localStorage.getItem("hk-recent")||"[]")).length)r.classList.add("has-rc");if((JSON.parse(localStorage.getItem("hk-fav")||"[]")).length)r.classList.add("has-fav");}catch(e){}})();</script>
+
+<script>(function(w){var a=!!w.HakelimApp;try{if(/[?&]utm_source=play_/.test(location.search))sessionStorage.setItem('hk_app','1');if(sessionStorage.getItem('hk_app'))a=true}catch(e){}if(a){w.hkApp=1;w['ga-disable-G-4QR4583VST']=true;w.fbq=function(){};var c=document.createElement('style');c.textContent='.fb-q,.fb-rate,.fb-thanks,.fb-more{display:none!important}';document.head.appendChild(c)}})(window)</script>
+<script>(function(w,d){var M='optout',K='hk-consent',S='hk-consent-seen',v=null,box=null,t=0,tm=0;try{v=localStorage.getItem(K)}catch(e){}
+var gpc=!!navigator.globalPrivacyControl,z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+var o=M==='optin'||/^(Europe\/|Atlantic\/(Canary|Madeira|Reykjavik|Azores|Faroe)|Africa\/Ceuta|Asia\/(Nicosia|Famagusta))/.test(z);
+function off(){w.hkNo=1;w['ga-disable-G-4QR4583VST']=true}
+if(v==='no'||gpc||(o&&v!=='yes')){off();w.fbq=w._fbq=function(){}}
+function app(){return w.hkApp||d.documentElement.classList.contains('in-app')}
+function place(){if(!box)return;var h=0;[].forEach.call(d.querySelectorAll('.hk-bnav,.dock,.install-bar'),function(e){var r=e.getBoundingClientRect();if(r.height&&getComputedStyle(e).position==='fixed'&&r.top>w.innerHeight/2&&r.top<w.innerHeight)h=Math.max(h,w.innerHeight-r.top)});
+box.style.bottom='calc('+(h+8)+'px + '+(h?'0px':'env(safe-area-inset-bottom,0px)')+')'}
+function close(){if(!box)return;clearInterval(t);clearTimeout(tm);w.removeEventListener('resize',place);w.removeEventListener('scroll',sc);w.removeEventListener('pagehide',close);box.remove();box=null}
+function busy(){return box&&(box.matches(':hover')||box.contains(d.activeElement))}
+function hide(){if(busy())tm=setTimeout(hide,3000);else close()}
+function sc(){if(w.scrollY>300&&!busy())close()}
+function choose(x){v=x;try{localStorage.setItem(K,x)}catch(e){}close();
+if(x==='no'){off();if(w.fbq)w.fbq('consent','revoke')}else if(w.hkNo&&!gpc)location.reload()}
+function show(auto){if(box||app()||!d.body)return;var l=(d.documentElement.lang||'he').slice(0,2),two=o||!auto;
+var T=l==='en'?['We measure visits and ads.','May we measure visits and ads?','Privacy','Decline','Yes','No','Close','Measurement consent']:l==='fr'?['Nous mesurons les visites et la publicité.','Pouvons-nous mesurer les visites et la publicité ?','Confidentialité','Refuser','Oui','Non','Fermer','Consentement à la mesure']:l==='ru'?['Измеряем посещения и рекламу.','Можно измерять посещения и рекламу?','Подробнее','Отказ','Да','Нет','Закрыть','Согласие на измерение']:['מודדים כניסות ופרסום.','למדוד כניסות ופרסום?','פרטיות','לסרב','כן','לא','סגירה','הסכמה למדידה'];
+if(!d.getElementById('hk-cs-css')){var c=d.createElement('style');c.id='hk-cs-css';c.textContent='#hk-cs{position:fixed;left:8px;z-index:60;box-sizing:border-box;max-width:min(260px,calc(100vw - 16px));display:flex;flex-wrap:wrap;align-items:center;gap:0 .5rem;margin:0;padding:2px 8px;background:#fff;color:#333;border:1px solid #bbb;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.14);font-size:12px;line-height:1.3;text-align:start}#hk-cs a,#hk-cs button{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;margin:0;padding:0 2px;border:0;background:none;color:#0b4f8a;font:inherit;text-decoration:underline;cursor:pointer}#hk-cs button.x{color:#444;text-decoration:none;font-size:14px}@media print{#hk-cs{display:none!important}}';d.head.appendChild(c)}
+box=d.createElement('div');box.id='hk-cs';box.className='no-print';box.dir=l==='en'||l==='fr'||l==='ru'?'ltr':'rtl';box.setAttribute('role','region');box.setAttribute('aria-label',T[7]);box.setAttribute('data-nosnippet','');
+function B(v,t){return '<button type="button" data-v="'+v+'">'+t+'</button>'}
+box.innerHTML='<span>'+T[two?1:0]+'</span><a href="/kelim/'+(l==='en'||l==='fr'||l==='ru'?l+'/':'')+'pratiut/">'+T[2]+'</a>'+(two?B('yes',T[4])+B('no',T[5]):B('no',T[3])+'<button type="button" class="x" data-v="x" aria-label="'+T[6]+'">✕</button>');
+box.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var x=b.getAttribute('data-v');if(x==='x')close();else choose(x)});
+d.body.appendChild(box);place();t=setInterval(place,1000);w.addEventListener('resize',place);w.addEventListener('pagehide',close);
+if(auto&&!o){tm=setTimeout(hide,8000);w.addEventListener('scroll',sc,{passive:true})}}
+d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-hk-consent]')){e.preventDefault();close();show()}});
+function start(){if(v==='yes'||v==='no'||gpc||app())return;try{if(localStorage.getItem(S))return;localStorage.setItem(S,'1')}catch(e){}show(1)}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start()})(window,document)</script>
+<script>(function(w,d){var q=[],z=[],on=0,E=['pointerdown','keydown','touchstart','scroll','wheel'];function add(s){if(w.hkApp||w.hkNo)return;var e=d.createElement('script');e.async=true;e.src=s;d.head.appendChild(e)}function go(e){var t=e&&e.target;if(on>1||(t&&t.closest&&t.closest('#hk-cs'))||(e&&e.type==='scroll'&&t!==d))return;on=2;q.splice(0).concat(z.splice(0)).forEach(add)}w.hkLater=function(s,slow){if(on>1||on&&!slow)add(s);else (slow?z:q).push(s)};function soon(){if(!on){on=1;q.splice(0).forEach(add)}}if(/\/todah?(\/|$)/.test(location.pathname)||/[?&](gclid|gbraid|wbraid|fbclid|utm_[a-z]+)=/.test(location.search)){on=2;return}E.forEach(function(n){w.addEventListener(n,go,{passive:true,capture:true})});d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')go()});function arm(){setTimeout(soon,3000);setTimeout(go,10000)}if(d.readyState==='complete')arm();else w.addEventListener('load',arm)})(window,document);</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4QR4583VST');hkLater('https://www.googletagmanager.com/gtag/js?id=G-4QR4583VST');</script>
+<script src="/assets/track.js?v=23aa1bf6" defer></script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];f.hkLater(v,1)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,'4627297074222937');fbq('init','4627297074222937');fbq('track','PageView');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="payhip.com"]');if(a&&window.fbq)fbq('track','InitiateCheckout');});</script>
+<link rel="stylesheet" href="/assets/seo-txt.css?v=821664ee"><style>.ms-tabs{display:flex;gap:.4rem;margin-bottom:1rem}.ms-tabs button{flex:1;padding:.7rem .5rem;border:1px solid var(--line);border-radius:14px;background:none;color:var(--body);font:inherit;cursor:pointer;line-height:1.35}.ms-tabs button b{display:block;font-size:1.05rem;color:var(--parchment)}.ms-tabs button small{color:var(--muted);font-size:.82rem}.ms-tabs button[aria-pressed=true]{border-color:var(--gold);background:rgba(216,179,95,.1)}.ms-tabs button[aria-pressed=true] b{color:var(--cream)}.ms-prog{display:flex;align-items:center;gap:.6rem;margin:.2rem 0 1rem;color:var(--muted);font-size:.9rem}.ms-prog div{flex:1;height:.5rem;border-radius:99px;background:var(--line);overflow:hidden}.ms-prog i{display:block;height:100%;width:0;background:var(--cta,var(--gold));transition:width .3s}.ms-intro{color:var(--parchment);line-height:1.7;margin-bottom:.8rem}.ms-step{position:relative;padding:1rem 1rem 1rem 1rem;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;counter-increment:st}.ms-step.done{border-color:var(--gold-soft);background:rgba(216,179,95,.05)}.ms-step h3{color:var(--cream);font-size:1.15rem;margin-bottom:.35rem;padding-left:5.5rem}.ms-step h3::before{content:counter(st) '. ';color:var(--gold)}.ms-step p,.ms-step li{color:var(--parchment);line-height:1.7}.ms-step ul{padding-right:1.2rem;margin:.3rem 0}.ms-con{margin:.6rem 0;padding:.55rem .75rem;border-right:3px solid var(--gold);background:rgba(216,179,95,.07);border-radius:6px}.ms-con b{color:var(--gold)}.ms-ex{margin-top:.6rem}.ms-ex>b{color:var(--cream)}.ms-ex pre{margin-top:.35rem;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;line-height:1.5;padding:.7rem;border-radius:10px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre;overflow-x:auto}.ms-ex button{margin-top:.35rem}.ms-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}.ms-done{position:absolute;top:.9rem;left:.9rem;display:flex;align-items:center;gap:.3rem;color:var(--muted);font-size:.88rem;cursor:pointer}.ms-done input{accent-color:var(--gold);width:1.1rem;height:1.1rem}.ms-track{counter-reset:st}.ms-ans{margin-top:.4rem;color:var(--body)}.ms-ans summary{cursor:pointer;color:var(--gold)}@media print{.topbar,.site-foot,.crumbs,.no-print,.ms-tabs,.ms-done{display:none!important}.ms-track{display:block!important}body{background:#fff}.ms-step,.ms-step p,.ms-step li,.ms-step h3{color:#000;border-color:#999}.ms-ex pre{background:#f3f3f3;color:#000}}.tn-shut{margin:1.2rem 0 .6rem;padding:.75rem .9rem;border-inline-start:3px solid var(--gold-soft);border-radius:10px;background:rgba(216,179,95,.05);color:var(--parchment);font-size:.92rem;line-height:1.65}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Par où commencer pour apprendre CUDA ?", "acceptedAnswer": {"@type": "Answer", "text": "Par le modèle de programmation : grid, block et thread, puis la hiérarchie de la mémoire. Dans le parcours pour étudiants, les étapes suivent cet ordre."}}, {"@type": "Question", "name": "Faut-il une carte NVIDIA pour commencer ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour le parcours pratique, oui. Vous pouvez commencer par les étapes explicatives, puis passer à l'exécution plus tard."}}, {"@type": "Question", "name": "Le parcours convient-il à quelqu'un qui ne programme pas ?", "acceptedAnswer": {"@type": "Answer", "text": "Le premier parcours convient aux débutants qui veulent exécuter un modèle. Le second demande des bases en programmation."}}, {"@type": "Question", "name": "Les explications sont-elles en français ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, toutes les explications sont en français. Les termes techniques restent en anglais, comme dans le travail quotidien."}}, {"@type": "Question", "name": "Faut-il une carte NVIDIA pour apprendre CUDA ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour exécuter du code CUDA, oui. Les notions peuvent s'apprendre sans carte, et le code peut s'exécuter dans le cloud, par exemple sur Google Colab."}},{"@type": "Question", "name": "Combien de temps faut-il prévoir ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ deux à trois heures par semaine, pendant quelques mois."}},{"@type": "Question", "name": "Est-ce que cela coûte quelque chose ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Le site est un projet de bienfaisance, sans but lucratif, sans publicité, sans collecte de données et sans inscription."}},{"@type": "Question", "name": "Mes étapes terminées sont-elles enregistrées ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, sur votre appareil, ce qui permet de reprendre le lendemain."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Outils gratuits", "item": "https://hakelim.com/kelim/fr/"}, {"@type": "ListItem", "position": 2, "name": "כלים למתכנתים", "item": "https://hakelim.com/kelim/tichnut/"}, {"@type": "ListItem", "position": 3, "name": "Par où commencer", "item": "https://hakelim.com/kelim/tichnut/maslul/fr/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Apprendre CUDA : parcours GPU, par où commencer ?", "description": "Apprendre CUDA en deux parcours : exécuter de l'IA sur une carte NVIDIA, ou programmation parallèle, mémoire, occupancy et débogage. Gratuit.", "url": "https://hakelim.com/kelim/tichnut/maslul/fr/", "inLanguage": "fr", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Sur n’importe quel navigateur, téléphone ou ordinateur, sans installation.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}, "author": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "publisher": {"@type": "Person", "name": "Gilad Rachamim", "url": "https://hakelim.com/kelim/#mi"}, "isPartOf": {"@type": "WebSite", "name": "hakelim.com", "url": "https://hakelim.com/kelim/"}}</script><link rel="alternate" hreflang="he" href="https://hakelim.com/kelim/tichnut/maslul/"><link rel="alternate" hreflang="fr" href="https://hakelim.com/kelim/tichnut/maslul/fr/"><link rel="alternate" hreflang="x-default" href="https://hakelim.com/kelim/tichnut/maslul/">
+<!-- in-app: באפליקציות Google Play (TWA) בלי מכירה, תשלום ותרומה (כללי Play Billing). באתר הרגיל אין שום שינוי.
+     טקסט או קוביה שצריך להסתיר רק באפליקציה: class="no-app". דף שכולו מכירה: להוסיף לביטוי ההפניה. -->
+<script>(function(){var k="kelim-in-app",d=document.documentElement,on=/^android-app:\/\/com\.hakelim\.(kelim|shabat|birkon|tahara)/.test(document.referrer||"");try{if(on)sessionStorage.setItem(k,"1");on=on||sessionStorage.getItem(k)==="1";}catch(e){}if(!on)return;d.classList.add("in-app");if(/^\/(kelim\/(chanut|claude\/(kurs|chavilat-skilim|bdikat-kli|shivuk-leasakim|shutafim)|bniyat-machshevon|sfarim\/super-al|shiduchim\/hakdasha)|claude-kvutza|kesef\/sefer-kesef|matana\/[^\/]+\/(shidrug|toda-kniya)|kelim\/(briut|herayon|tipul-post-trauma))(\/|$)/.test(location.pathname))location.replace("/kelim/");})();</script>
+<style>html.in-app #litmoch,html.in-app #truma,html.in-app a[href*="#litmoch"],html.in-app a[href*="#truma"],html.in-app [data-donate],html.in-app .give,html.in-app .pr-help,html.in-app .dv-help,html.in-app .mx-support,html.in-app [data-support],html.in-app [data-ch-give],html.in-app [data-hk-give],html.in-app .ch-give,html.in-app .hk-give,html.in-app .ch-help ol li:nth-child(2),html.in-app .hk-help ol li:nth-child(2),html.in-app details:has([data-donate]),html.in-app section:has(> .actions > [data-donate]),html.in-app p:has(> a[href*="#litmoch"]),html.in-app p:has(> a[href*="#truma"]),html.in-app .tn-ways > div:last-child,html.in-app .free-note p:last-child,html.in-app .gb-price,html.in-app .gb-why,html.in-app .gb-steps,html.in-app .gb-pay,html.in-app .gb-gift,html.in-app .no-app,html.in-app .chesed-p,html.in-app .sx-partner,html.in-app [data-sx-tier],html.in-app section:has(> #tp-partner-h),html.in-app a[href="#tp-partner-h"],html.in-app [data-m="acc"],html.in-app .tp-mode[data-mode="acc"],html.in-app section:has(> #cd-partner-h),html.in-app #cd-office-adv,html.in-app .cd-adv,html.in-app #cd-founders,html.in-app #gb-partner,html.in-app a[href="#gb-partner"],html.in-app p:has(> a[href="#gb-partner"]),html.in-app li:has(> a[href="#gb-partner"]),html.in-app .kp-tiers,html.in-app h3:has(+ .kp-tiers),html.in-app #shutafim,html.in-app a[href*="#shutafim"],html.in-app .tn-shut,html.in-app #mm-photo-note,html.in-app .ch-partner{display:none!important}</style>
+<style>html.in-app [data-kurs-buy],html.in-app [data-co],html.in-app .no-app,html.in-app .mt-price,html.in-app .mt-tier,html.in-app body.mt .mc,html.in-app a[href*="payhip.com"],html.in-app a[href*="paypal.me/giladrachamim"],html.in-app a[href*="superalbook.com"],html.in-app a[href*="/kelim/chanut"],html.in-app a[href*="/kelim/claude/kurs"],html.in-app a[href*="/claude-kvutza"],html.in-app a[href*="/kelim/claude/chavilat-skilim"],html.in-app a[href*="/kelim/claude/bdikat-kli"],html.in-app a[href*="/kelim/claude/shivuk-leasakim"],html.in-app a[href*="/kelim/claude/shutafim"],html.in-app a[href*="/kelim/bniyat-machshevon"],html.in-app a[href*="/kelim/sfarim/super-al"],html.in-app a[href*="/kesef/sefer-kesef"],html.in-app a[href*="/kelim/shiduchim/hakdasha"],html.in-app a[href*="/shidrug/"]{display:none!important}</style>
+<style>html.in-app :is(p,li):has(> :is(a[href*="payhip.com"],a[href*="paypal.me/giladrachamim"],a[href*="superalbook.com"],a[href*="/kelim/chanut"],a[href*="/kelim/claude/kurs"],a[href*="/claude-kvutza"],a[href*="/kelim/claude/chavilat-skilim"],a[href*="/kelim/claude/bdikat-kli"],a[href*="/kelim/claude/shivuk-leasakim"],a[href*="/kelim/claude/shutafim"],a[href*="/kelim/bniyat-machshevon"],a[href*="/kelim/sfarim/super-al"],a[href*="/kesef/sefer-kesef"],a[href*="/kelim/shiduchim/hakdasha"],a[href*="/shidrug/"],[data-co])),html.in-app tr:has(:is(a[href*="payhip.com"],a[href*="paypal.me/giladrachamim"],a[href*="superalbook.com"],a[href*="/kelim/chanut"],a[href*="/kelim/claude/kurs"],a[href*="/claude-kvutza"],a[href*="/kelim/claude/chavilat-skilim"],a[href*="/kelim/claude/bdikat-kli"],a[href*="/kelim/claude/shivuk-leasakim"],a[href*="/kelim/claude/shutafim"],a[href*="/kelim/bniyat-machshevon"],a[href*="/kelim/sfarim/super-al"],a[href*="/kesef/sefer-kesef"],a[href*="/kelim/shiduchim/hakdasha"],a[href*="/shidrug/"])),html.in-app .mt-up:has(:is(a[href*="payhip.com"],a[href*="paypal.me/giladrachamim"],a[href*="superalbook.com"],a[href*="/kelim/chanut"],a[href*="/kelim/claude/kurs"],a[href*="/claude-kvutza"],a[href*="/kelim/claude/chavilat-skilim"],a[href*="/kelim/claude/bdikat-kli"],a[href*="/kelim/claude/shivuk-leasakim"],a[href*="/kelim/claude/shutafim"],a[href*="/kelim/bniyat-machshevon"],a[href*="/kelim/sfarim/super-al"],a[href*="/kesef/sefer-kesef"],a[href*="/kelim/shiduchim/hakdasha"],a[href*="/shidrug/"],[data-co],[data-kurs-buy])){display:none!important}</style>
+<!-- בלי כלים רפואיים באפליקציה: הצהרת הבריאות ב-Play (דחייה 17.12.2026), וחשבון אישי לא רשאי להצהיר על אפליקציה רפואית -->
+<style>html.in-app :is(a[href*="briut/"],a[href*="herayon/"],a[href*="tipul-post-trauma"]),html.in-app li:has(> :is(a[href*="briut/"],a[href*="herayon/"],a[href*="tipul-post-trauma"])){display:none!important}</style>
+</head>
+<body class="site-kelim " data-site="kelim" data-tool="tichnut_maslul_fr" data-home="/kelim/">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- איורי קו בזהב – מצוירים לאתר של גילעד רחמים המוהל. שימוש: <svg class="ic"><use href="/assets/icons.svg#kos"/></svg> -->
+  <symbol id="kos" viewBox="0 0 48 48"><path d="M15 6h18c0 11-3 18-9 20-6-2-9-9-9-20Z"/><path d="M17 11c3 1.5 11 1.5 14 0"/><path d="M24 26v12"/><path d="M16 42c2-3 14-3 16 0"/><path d="M16 42h16"/></symbol>
+  <symbol id="kise" viewBox="0 0 48 48"><path d="M14 6v18h20V6"/><path d="M14 12h20"/><path d="M11 24h26v7H11z"/><path d="M14 31v12M34 31v12"/><path d="M17 7c2-2 12-2 14 0"/></symbol>
+  <symbol id="talit" viewBox="0 0 48 48"><path d="M8 10h32v26H8z"/><path d="M8 16h32M8 20h32"/><path d="M12 36v6M18 36v6M30 36v6M36 36v6"/><path d="M14 10v-3M34 10v-3"/></symbol>
+  <symbol id="hadas" viewBox="0 0 48 48"><path d="M24 44V12"/><path d="M24 18c-6-2-10-6-10-12 6 0 10 4 10 12Z"/><path d="M24 18c6-2 10-6 10-12-6 0-10 4-10 12Z"/><path d="M24 28c-6-2-10-6-10-12 6 0 10 4 10 12Z"/><path d="M24 28c6-2 10-6 10-12-6 0-10 4-10 12Z"/><path d="M24 38c-6-2-10-6-10-12 6 0 10 4 10 12Z"/><path d="M24 38c6-2 10-6 10-12-6 0-10 4-10 12Z"/></symbol>
+  <symbol id="karit" viewBox="0 0 48 48"><path d="M8 14c8-3 24-3 32 0 2 6 2 14 0 20-8 3-24 3-32 0-2-6-2-14 0-20Z"/><path d="M8 14c-2-3 0-5 3-4M40 14c2-3 0-5-3-4M8 34c-2 3 0 5 3 4M40 34c2 3 0 5-3 4"/></symbol>
+  <symbol id="baby" viewBox="0 0 48 48"><circle cx="24" cy="15" r="7"/><path d="M12 42c0-9 5-16 12-16s12 7 12 16"/><path d="M14 36c6 3 14 3 20 0"/><path d="M19 14c1-3 9-3 10 0"/></symbol>
+  <symbol id="eight" viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="32" rx="3"/><path d="M7 17h34"/><path d="M15 6v6M33 6v6"/><path d="M24 23c-3 0-5 2-5 4s2 3 5 3 5 1 5 3-2 4-5 4-5-2-5-4"/><path d="M24 23c3 0 5 2 5 4s-2 3-5 3"/></symbol>
+  <symbol id="sun" viewBox="0 0 48 48"><path d="M8 34h32"/><path d="M14 34a10 10 0 0 1 20 0"/><path d="M24 12v4M10 20l3 2M38 20l-3 2M5 40h38"/></symbol>
+  <symbol id="hands" viewBox="0 0 48 48"><path d="M10 30c-2-6 0-14 4-14l4 6 2-10c3-1 5 1 5 4l1 8 3-6c3-1 5 1 4 4l-2 8 3-4c3 0 4 2 3 5l-4 10c-2 4-6 5-11 5-6 0-10-3-12-9Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="24" rx="3"/><path d="M6 15l18 12 18-12"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/><path d="M19 3v6M16 6h6"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><rect x="4" y="5" width="4" height="4" rx="1"/><rect x="4" y="15" width="4" height="4" rx="1"/><path d="M11 7h9M11 17h9"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4Z"/><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7Z"/></symbol>
+  <symbol id="seal" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="16" stroke-dasharray="2 3"/><text x="24" y="31" text-anchor="middle" font-family="Frank Ruhl Libre,serif" font-size="20" fill="currentColor" stroke="none">ב</text></symbol>
+  <symbol id="qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 14h2M14 19h2M19 19h2v2"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="/kelim/fr/" aria-label="Page d’accueil du projet d’outils gratuits"><img src="/assets/icon-kelim-192.png?v=fed82887" alt="" width="192" height="192"><b>Outils gratuits</b></a>
+    <nav class="topnav" aria-label="Navigation principale"><a href="/fr/">Tous les outils</a><a href="https://wa.me/972584049049?text=Bonjour%20Gilad%2C%20j%E2%80%99utilise%20le%20site%20d%E2%80%99outils%20et%20je%20voulais%20vous%20%C3%A9crire%C2%A0%3A%20" rel="noopener">Écrire à Gilad</a></nav>
+    </div>
+</header>
+<nav class="hk-lang no-print" dir="ltr" aria-label="Choisir une langue"><a href="/kelim/tichnut/maslul/" lang="he" hreflang="he" data-real>עברית</a><a href="/kelim/en/" lang="en">English</a><a href="/kelim/tichnut/maslul/fr/" lang="fr" hreflang="fr" data-real aria-current="page">Français</a><a href="/kelim/ru/" lang="ru">Русский</a></nav>
+<script src="/assets/lang-hint.js?v=3ae8cf0d" defer></script>
+<nav class="crumbs" aria-label="Fil d’Ariane"><a href="/kelim/fr/">Outils gratuits</a><span><a href="/kelim/tichnut/">כלים למתכנתים</a></span><span>Par où commencer</span></nav>
+<main id="main">
+<div class="chesed no-print" role="note"><p class="chesed-t"><b>✓ Gratuit</b><b>✓ Sans limites</b><b>✓ Sans publicité</b></p><p class="chesed-s">Beaucoup d’outils de ce genre en ligne sont limités et remplis de publicités. Pas ici : sans inscription et sans publicité, par désir de faire le bien (hessed).</p></div>
+<header class="k-hero">
+  <h1>Apprendre CUDA : parcours GPU, par où commencer ?</h1>
+  <p class="sub">Deux parcours courts : l'un pour ceux qui veulent exécuter des modèles d'IA sur une carte NVIDIA, l'autre pour les étudiants en informatique qui apprennent la programmation parallèle et l'architecture. À chaque étape : une notion, un petit exercice et l'outil qui aide.</p>
+</header>
+<div class="tool">
+  <div class="ms-tabs" role="group" aria-label="Choix du parcours">
+    <button type="button" data-t="ai" aria-pressed="true"><b>🤖 Débuter avec l'IA</b><small>Exécuter et entraîner des modèles</small></button>
+    <button type="button" data-t="eng" aria-pressed="false"><b>🎓 Ingénierie informatique</b><small>CUDA, mémoire et performances</small></button>
+  </div>
+
+  <section class="ms-track" id="ms-ai">
+    <div class="ms-prog"><div><i id="ms-bar-ai"></i></div><span id="ms-cnt-ai"></span></div>
+    <p class="ms-intro">Aucune connaissance préalable du GPU n'est nécessaire. Il faut un ordinateur avec une carte NVIDIA (ou un compte cloud) et des bases de Python.</p>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai1"> Terminé</label>
+      <h3>Découvrir votre carte</h3>
+      <p>Avant tout : quelle carte vous avez, combien de mémoire, et quel pilote.</p>
+      <p class="ms-con"><b>VRAM</b> – la mémoire de la carte elle-même. Elle détermine quel modèle peut y tenir. <b>Compute Capability</b> – la génération de la carte (par exemple 8.9 = RTX 40).</p>
+      <div class="ms-ex"><b>Exercice :</b> Lancez la commande, puis notez le nom de la carte, le nombre de Go et la « CUDA Version ».<pre>nvidia-smi</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copier</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/">Générateur de commandes (en hébreu) →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/fr/">Comparatif des cartes →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai2"> Terminé</label>
+      <h3>Installer PyTorch pour qu'il voie la carte</h3>
+      <p>L'erreur la plus courante : installer PyTorch sans CUDA. Tout tourne alors lentement sur le processeur, sans qu'on s'en rende compte.</p>
+      <p class="ms-con"><b>CUDA</b> – le langage et les bibliothèques de NVIDIA qui permettent aux programmes d'exécuter des calculs sur la carte.</p>
+      <div class="ms-ex"><b>Exercice :</b> Vous devez voir <code>True</code> et le nom de la carte.<pre>python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copier</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/">La bonne commande d'installation (en hébreu) →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/">Une erreur s'affiche ? (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai3"> Terminé</label>
+      <h3>Lancer un premier modèle de langage</h3>
+      <p>Le plus simple est Ollama : une seule commande, et le modèle tourne chez vous, sans internet et sans payer.</p>
+      <p class="ms-con"><b>Quantification</b> – stocker chaque nombre du modèle avec moins de bits (8 ou 4 au lieu de 16). Le modèle est 2 à 4 fois plus petit et tient sur une carte plus petite.</p>
+      <div class="ms-ex"><b>Exercice :</b> Vérifiez dans le calculateur combien de VRAM il faut, puis obtenez les réglages exacts pour votre carte.</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/vram/fr/">Calculateur de VRAM (en hébreu) →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/hagdarot/">Réglages pour l'exécution (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai4"> Terminé</label>
+      <h3>Comprendre pourquoi c'est rapide (ou lent)</h3>
+      <p>Pour écrire chaque mot, la carte lit tout le modèle en mémoire. C'est pourquoi la vitesse de la mémoire compte plus que la puissance de calcul.</p>
+      <p class="ms-con"><b>Token</b> – un morceau de mot (environ ¾ de mot en anglais). <b>Bande passante</b> – combien de Go la carte lit par seconde.</p>
+      <div class="ms-ex"><b>Exercice :</b> Comparez dans le calculateur le même modèle en FP16 et en 4 bits. Combien de fois plus rapide, et pourquoi ?</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/fr/">Combien de tokens par seconde →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="ai5"> Terminé</label>
+      <h3>Entraîner votre propre petit modèle (LoRA)</h3>
+      <p>On n'entraîne pas un modèle à partir de zéro. On prend un modèle existant et on lui apprend une petite chose – un style, un sujet, un format – avec LoRA.</p>
+      <p class="ms-con"><b>LoRA</b> – au lieu de modifier tout le modèle, on lui ajoute de petits « adaptateurs » et on n'entraîne qu'eux. Cela économise beaucoup de mémoire et de temps.</p>
+      <div class="ms-ex"><b>Exercice :</b> Calculez combien de temps il faudrait pour entraîner un modèle 3B sur 2 000 exemples avec votre carte.</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/imun/">Temps et coût d'entraînement (en hébreu) →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/json/fr/">Mettre en ordre le fichier de données (JSON) →</a></div>
+    </div>
+  </section>
+
+  <section class="ms-track" id="ms-eng" hidden>
+    <div class="ms-prog"><div><i id="ms-bar-eng"></i></div><span id="ms-cnt-eng"></span></div>
+    <p class="ms-intro">Ce parcours convient aux cours de programmation parallèle, d'architecture des ordinateurs et de systèmes informatiques. Il faut des bases de C, une carte NVIDIA et le CUDA Toolkit (ou Google Colab avec GPU).</p>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en1"> Terminé</label>
+      <h3>Le modèle de programmation : grid, block, thread</h3>
+      <p>Un kernel est une fonction qui s'exécute des milliers de fois en parallèle. Chaque exécution est un thread ; les threads sont regroupés en blocs, et les blocs en grid.</p>
+      <p class="ms-con"><b>warp</b> – un groupe de 32 threads qui exécutent la même instruction au même moment (SIMT). Si un if les sépare, ils s'attendent les uns les autres (divergence).</p>
+      <div class="ms-ex"><b>Exercice :</b> Addition de vecteurs. Notez le test <code>i &lt; n</code> – sans lui, on accède à de la mémoire hors du tableau.<pre>__global__ void add(const float* a, const float* b, float* c, int n) {
+  int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i &lt; n) c[i] = a[i] + b[i];
+}
+// launch: add&lt;&lt;&lt;(n + 255) / 256, 256&gt;&gt;&gt;(a, b, c, n);</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copier</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/">Compiler avec nvcc (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en2"> Terminé</label>
+      <h3>La hiérarchie de la mémoire</h3>
+      <p>Registres (les plus rapides, privés à chaque thread) → shared memory (partagée par le bloc, sur la puce) → global memory (la VRAM, grande et relativement lente).</p>
+      <p class="ms-con"><b>coalescing</b> – quand les 32 threads d'un warp lisent des adresses consécutives, la carte les regroupe en une seule lecture. Une lecture « dispersée » peut être plusieurs fois plus lente.</p>
+      <div class="ms-ex"><b>Question à méditer :</b> Dans une multiplication de matrices, pourquoi charge-t-on une « tuile » (tile) dans la shared memory avant le calcul ?
+        <details class="ms-ans"><summary>Réponse</summary>Parce que chaque valeur est lue plusieurs fois par des threads différents. On la charge une seule fois depuis la global memory, lente, vers la mémoire partagée, rapide, et tout le monde lit à partir de là. Cela divise le nombre d'accès à la mémoire globale par la taille de la tuile.</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/fr/">Bande passante de chaque carte →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en3"> Terminé</label>
+      <h3>Occupancy et masquage de la latence</h3>
+      <p>Un accès mémoire prend des centaines de cycles d'horloge. Pendant qu'un warp attend, le SM passe à un autre warp. Plus il y a de warps actifs, plus il est facile de masquer l'attente.</p>
+      <p class="ms-con"><b>occupancy</b> – le nombre de warps actifs sur un SM par rapport au maximum. Limité par les registres, la shared memory et la taille du bloc.</p>
+      <div class="ms-ex"><b>Exercice :</b> Dans le calculateur, réglez CC 8.9, un bloc de 256, 64 registres et 0 shared memory. Quel est le facteur limitant ? Que se passe-t-il avec 32 registres ?
+        <details class="ms-ans"><summary>Réponse</summary>Avec 64 registres : les registres limitent à 4 blocs = 32 warps sur 48 (67 %). Avec 32 registres : 6 blocs = 48 warps (100 %).</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/occupancy/">Calculateur d'Occupancy (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en4"> Terminé</label>
+      <h3>Déboguer sur la carte</h3>
+      <p>Une erreur dans un kernel n'apparaît pas toujours à l'endroit où elle s'est produite : les appels à la carte sont asynchrones. On vérifie donc les erreurs après chaque appel, et on lance un outil qui contrôle chaque accès mémoire.</p>
+      <p class="ms-con"><b>Asynchrone</b> – le processeur envoie du travail à la carte et continue sans attendre. L'erreur n'apparaît qu'à la synchronisation suivante.</p>
+      <div class="ms-ex"><b>Exercice :</b> Supprimez <code>if (i &lt; n)</code> du premier exercice, lancez avec un n qui n'est pas divisible par 256, puis :<pre>compute-sanitizer ./add</pre><button type="button" class="btn btn-line btn-sm" data-copy>Copier</button></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/shgiot/">Explication des erreurs CUDA (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en5"> Terminé</label>
+      <h3>Roofline : limité par la mémoire ou par le calcul ?</h3>
+      <p>Chaque kernel a une <b>intensité arithmétique</b> – le nombre d'opérations de calcul par octet lu. Si elle est faible, le kernel est limité par la bande passante, et il est inutile d'améliorer le calcul.</p>
+      <p class="ms-con"><b>Roofline</b> – un graphique qui montre le plafond de la carte : vitesse maximale = min(puissance de calcul, bande passante × intensité arithmétique).</p>
+      <div class="ms-ex"><b>Exercice :</b> Quelle est l'intensité arithmétique de l'addition de vecteurs (float) ?
+        <details class="ms-ans"><summary>Réponse</summary>Une opération (l'addition) pour 12 octets (on lit 2 × 4 et on écrit 4) ≈ 0,08 FLOP/octet. C'est très loin du point où la carte est limitée par le calcul : c'est donc un kernel limité par la mémoire. Le même principe explique pourquoi les modèles de langage écrivent au rythme de la bande passante.</details></div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/mehirut/fr/">Démo : vitesse d'un modèle de langage →</a><a class="btn btn-line btn-sm" href="/kelim/tichnut/pkudot/">ncu et nsys pour mesurer (en hébreu) →</a></div>
+    </div>
+
+    <div class="ms-step"><label class="ms-done"><input type="checkbox" data-step="en6"> Terminé</label>
+      <h3>Les générations : de Volta à Blackwell</h3>
+      <p>Chaque génération a ajouté quelque chose : Volta – premiers Tensor Cores ; Ampere – BF16 et TF32 ; Ada et Hopper – FP8 ; Hopper – Thread Block Clusters et TMA ; Blackwell – FP4.</p>
+      <p class="ms-con"><b>Tensor Core</b> – une unité qui effectue de petites multiplications de matrices en une seule instruction. C'est de là que vient l'essentiel de la puissance des cartes pour l'IA.</p>
+      <div class="ms-ex"><b>Exercice :</b> Comparez dans l'outil V100, A100 et H100 : de combien la bande passante a-t-elle augmenté, et de combien la mémoire ?</div>
+      <div class="ms-links"><a class="btn btn-line btn-sm" href="/kelim/tichnut/gpu/fr/">Comparatif des cartes →</a></div>
+    </div>
+  </section>
+
+  <p class="tn-shut">💛 Cet outil est gratuit et sans publicité. Je le construis seul et je le finance de ma poche, avec plaisir. S'il vous aide, vous pouvez <a class="gold" href="/kelim/tichnut/#shutafim">devenir partenaires du projet</a> : sponsoring, un exercice que vous écririez, ou un petit soutien.</p>
+  <div class="share-row no-print">
+    <button class="btn btn-line btn-sm" type="button" id="ms-print">Imprimer les deux parcours</button>
+    <a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Parcours d'apprentissage GPU et CUDA – pour débutants et étudiants en informatique, avec exercices et outils. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un camarade d'études</a>
+  </div>
+  <p class="disclaimer">Les cases « Terminé » ne sont enregistrées que sur votre appareil. Le parcours est une introduction : il ne remplace ni un cours ni le CUDA Programming Guide de NVIDIA.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Apprendre CUDA et le GPU, étape par étape</h2>
+  <p>Deux parcours. Le premier s'adresse aux débutants qui veulent exécuter des modèles d'IA sur une carte NVIDIA : découvrir la carte, installer un PyTorch qui la voit, lancer un premier modèle de langage, comprendre pourquoi c'est rapide ou lent, et entraîner un petit modèle avec LoRA.</p>
+  <h3>Pour les étudiants en ingénierie informatique</h3>
+  <p>Le second parcours est la programmation parallèle en CUDA : modèle grid, block et thread, hiérarchie de la mémoire, occupancy et masquage de la latence, et plus encore. À côté de beaucoup d'étapes, un lien vers un outil du site aide à s'entraîner.</p>
+  <p>Gratuit et sans inscription. Outils du parcours : <a class="gold" href="/kelim/tichnut/pkudot/">Générateur de commandes GPU (en hébreu)</a>, <a class="gold" href="/kelim/tichnut/occupancy/">Calculateur d'Occupancy (en hébreu)</a>  et <a class="gold" href="/kelim/tichnut/vram/fr/">Calculateur de VRAM (en hébreu)</a>.</p>
+  <p><p>Pour l'architecture des ordinateurs : <a class="gold" href="/kelim/tichnut/bits/fr/">Convertisseur de bases et de bits</a>.</p></p>
+  <h3>Comment utiliser le parcours</h3>
+  <p>Choisissez un parcours : « Débuter avec l'IA » ou « Ingénierie informatique ». Chaque étape est une petite tâche, avec « Terminé » à côté. Les étapes terminées sont enregistrées sur votre appareil, vous pouvez donc reprendre demain. Pour certaines étapes, il y a une commande à copier ou une question avec sa réponse ; pour d'autres, un lien vers un outil qui permet de s'exercer exactement sur ce qu'on apprend.</p>
+  <h3>À qui cela s'adresse</h3>
+  <p>Aux étudiants en architecture des ordinateurs et en programmation parallèle, aux développeurs qui veulent débuter avec l'IA sur une carte à la maison, et à ceux qui ont acheté une carte NVIDIA sans savoir par où commencer. Aucune connaissance préalable de CUDA n'est nécessaire, et pour le parcours IA, pas besoin non plus de programmation avancée.</p>
+  <h3>Ce qu'on apprend dans chaque parcours</h3>
+  <p>Parcours IA : découvrir la carte, installer PyTorch, exécuter un modèle de langage, comprendre la vitesse et la mémoire, et entraîner avec LoRA. Parcours ingénierie informatique : grid, block et thread, hiérarchie de la mémoire, occupancy, et mesure avec ncu et nsys.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. Le site est un projet de bienfaisance, sans but lucratif, sans publicité, sans collecte de données et sans inscription. Si l'outil vous a aidé, envoyez-le à un ami. Et s'il vous manque quelque chose, <a class="gold" href="/kelim/bakasha/en/">dites-nous quel outil construire (en hébreu) (en anglais)</a>.</p>
+  <h3>Combien de temps cela prend-il ?</h3>
+  <p>Environ deux à trois heures par semaine, pendant quelques mois.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Par où commencer pour apprendre CUDA ?</summary><p>Par le modèle de programmation : grid, block et thread, puis la hiérarchie de la mémoire. Dans le parcours pour étudiants, les étapes suivent cet ordre.</p></details>
+  <details><summary>Faut-il une carte NVIDIA pour commencer ?</summary><p>Pour le parcours pratique, oui. Vous pouvez commencer par les étapes explicatives, puis passer à l'exécution plus tard.</p></details>
+  <details><summary>Le parcours convient-il à quelqu'un qui ne programme pas ?</summary><p>Le premier parcours convient aux débutants qui veulent exécuter un modèle. Le second demande des bases en programmation.</p></details>
+  <details><summary>Les explications sont-elles en français ?</summary><p>Oui, toutes les explications sont en français. Les termes techniques restent en anglais, comme dans le travail quotidien.</p></details>
+  <details><summary>Faut-il une carte NVIDIA pour apprendre CUDA ?</summary><p>Pour exécuter du code CUDA, oui. Les notions peuvent s'apprendre sans carte, et le code peut s'exécuter dans le cloud, par exemple sur Google Colab.</p></details>
+  <details><summary>Combien de temps faut-il prévoir ?</summary><p>Environ deux à trois heures par semaine, pendant quelques mois.</p></details>
+  <details><summary>Est-ce que cela coûte quelque chose ?</summary><p>Non. Le site est un projet de bienfaisance, sans but lucratif, sans publicité, sans collecte de données et sans inscription.</p></details>
+  <details><summary>Mes étapes terminées sont-elles enregistrées ?</summary><p>Oui, sur votre appareil, ce qui permet de reprendre le lendemain.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="k-sec rel no-print" aria-labelledby="rel-h">
+  <h2 id="rel-h">D’autres outils gratuits qui peuvent vous aider</h2>
+  <div class="dom"><a href="/kelim/machshev/kitzur-kishurim/link/fr/"><b>Raccourcir un lien gratuit, sans inscription et sans publicité</b><span>Raccourcir un lien gratuitement : collez un lien long, obtenez un lien court à votre nom, pour…</span></a><a href="/kelim/machshev/kitzur-kishurim/url/fr/"><b>Raccourcisseur d'URL gratuit, sans inscription</b><span>Raccourcisseur d'URL gratuit : une adresse longue devient courte, avec nom au choix, QR code…</span></a><a href="/kelim/machshev/kitzur-kishurim/whatsapp/fr/"><b>Lien WhatsApp court et gratuit, sans inscription et sans publicité</b><span>Lien WhatsApp court et gratuit : saisissez un numéro et un message, obtenez un lien court avec…</span></a><a href="/kelim/machshev/kod-bamachshev/fr/"><b>Code de vérification SMS sur ordinateur : il arrive tout seul</b><span>Code de vérification SMS sur ordinateur : liez votre téléphone une fois par QR code et le code…</span></a></div>
+  <p class="rel-all"><a class="gold" href="/kelim/fr/">Tous les outils de la rubrique “Outils du quotidien” →</a></p>
+</section>
+<style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">Plus sur ce sujet</h2><ul><li><a href="/kelim/tichnut/mehirut/fr/">Tokens par seconde LLM</a></li><li><a href="/kelim/tichnut/miunim/fr/">Tri à bulles animation et autres tris en mouvement</a></li><li><a href="/kelim/tichnut/occupancy/fr/">cuda occupancy calculator en ligne</a></li><li><a href="/kelim/tichnut/pkudot/fr/">Commandes nvidia-smi, Docker, PyTorch, nvcc</a></li><li><a href="/kelim/tichnut/reayon-tech/fr/">Questions entretien technique développeur</a></li><li><a href="/kelim/tichnut/regex/fr/">Testeur regex en ligne : expressions régulières expliquées</a></li><li><a href="/kelim/tichnut/shgiot/fr/">cuda out of memory solution</a></li><li><a href="/kelim/tichnut/sibuchiyut/fr/">Complexité algorithmique : calculateur Big-O selon n</a></li><li><a href="/kelim/tichnut/sql/fr/">Exercices SQL en ligne gratuits : du SELECT au JOIN</a></li><li><a href="/kelim/tichnut/vram/fr/">Calculateur VRAM LLM</a></li></ul></nav>
+
+<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">Pourquoi tout est gratuit ici</h2><p>Je m’appelle Gilad. Invalide de Tsahal, je vis avec un grave stress post-traumatique de combat. Depuis ma blessure à la guerre, même la vie quotidienne la plus simple est devenue difficile. Avec Claude, je me suis fabriqué de petits outils qui m’ont rendu mon quotidien. Quand j’ai vu à quel point cela aidait, j’ai décidé de tout mettre à la disposition de tous : gratuitement, sans limites, sans inscription, sans publicité. Un projet de hessed, à but non lucratif.</p><p>Je construis tout moi-même, et je n’ai pas toujours la force de répondre. Mais je lis chaque mot gentil, et il me donne plus de force que vous ne l’imaginez.</p><p class="follow-h">Nous suivre, c’est aussi être partenaire du projet, sans rien payer</p><div class="follow-row"><a class="btn btn-line" href="https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q?sub_confirmation=1" target="_blank" rel="noopener" data-founder="follow_youtube">YouTube</a><a class="btn btn-line" href="https://www.instagram.com/hakelim.gilad/" target="_blank" rel="noopener" data-founder="follow_instagram">Instagram</a><a class="btn btn-line" href="https://www.facebook.com/1394494510419888" target="_blank" rel="noopener" data-founder="follow_facebook">Facebook</a></div><div class="founder-btns"><a class="btn btn-gold" href="https://wa.me/972584049049?text=Gilad%2C%20j%E2%80%99ai%20utilis%C3%A9%20%C2%AB%C2%A0Par%20o%C3%B9%20commencer%C2%A0%C2%BB%20sur%20le%20site%20d%E2%80%99outils%20et%20je%20voulais%20vous%20dire%20merci.%20Ce%20que%20vous%20faites%20pour%20tout%20le%20monde%2C%20%C3%A0%20partir%20de%20ce%20que%20vous%20avez%20v%C3%A9cu%2C%20est%20%C3%A9mouvant%20et%20donne%20de%20la%20force%20%F0%9F%92%9A%20%28%23atar-tichnut_maslul_fr%29" target="_blank" rel="noopener" data-founder="praise">💚 Envoyer un mot gentil à Gilad</a><a class="btn btn-line" href="/kelim/bakasha/?utm_source=founder" data-founder="bakasha">🛠 Il vous manque un outil ? Je le créerai</a></div><p class="founder-note">Inutile d’attendre une réponse. Vos mots ont déjà fait leur effet 💚</p><p class="founder-gift">Chaque partenaire du projet, quel que soit le montant, reçoit de ma part un beau cadeau : envoyez-moi le mot <span lang="he" dir="rtl">שותף</span> (partenaire) sur WhatsApp.</p><div class="founder-btns"><a class="btn btn-line" href="https://wa.me/972584049049?text=%D7%A9%D7%95%D7%AA%D7%A3%20%F0%9F%92%9A%20%D7%94%D7%A6%D7%98%D7%A8%D7%A4%D7%AA%D7%99%20%D7%9B%D7%A9%D7%95%D7%AA%D7%A3%20%D7%91%D7%9E%D7%99%D7%96%D7%9D%20%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%28%23shutaf-tichnut_maslul_fr%29" target="_blank" rel="noopener" data-shutaf-wa="tichnut_maslul_fr">🎁 Envoyez-moi : partenaire</a></div></section>
+</main>
+<section class="fb no-print" id="fb"><div class="in"><p class="fb-q">Vous connaissez quelqu’un que cela pourrait aider ? Envoyez-lui cette page.</p><p><a class="btn btn-gold btn-sm" href="https://wa.me/?text=Un%20outil%20gratuit%2C%20sans%20inscription%20et%20sans%20publicit%C3%A9%C2%A0%3A%20https%3A//hakelim.com/kelim/tichnut/maslul/fr/" target="_blank" rel="noopener">💬 Partager sur WhatsApp</a></p><p class="fb-note"><a class="gold" href="https://wa.me/972584049049?text=Bonjour%20Gilad%2C%20voici%20une%20suggestion%20au%20sujet%20du%20site%20d%E2%80%99outils%C2%A0%3A%20" target="_blank" rel="noopener">Il manque quelque chose ou ce n’est pas clair ? Dites-le-moi sur WhatsApp</a></p></div></section>
+<footer class="site-foot ft"><div class="cols"><div><b>Contact</b><a href="https://wa.me/972584049049?text=Bonjour%20Gilad%2C%20j%E2%80%99utilise%20le%20site%20d%E2%80%99outils%20et%20je%20voulais%20vous%20%C3%A9crire%C2%A0%3A%20"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (WhatsApp)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a></div><div><b>Liens</b><a href="/fr/">Tous les outils</a><a href="/kelim/" hreflang="he">Tous les outils gratuits en hébreu</a><a href="/kelim/fr/pratiut/">Confidentialité</a><a href="/kelim/fr/takanon/">Conditions d’utilisation</a><a href="/kelim/fr/negishut/">Accessibilité</a></div></div><ul class="ft-promise"><li>✓ Gratuit</li><li>✓ Sans publicité</li><li>✓ Sans inscription</li><li>✓ Fonctionne sur téléphone et ordinateur</li></ul><div class="end"><span>Réalisé par Gilad Rachamim Aviad, invalide de Tsahal souffrant d’un grave stress post-traumatique de combat. Un projet de hessed, à but non lucratif.</span><span><a class="ft-up" href="#" data-ft="up">Haut de page ↑</a></span></div></footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('[data-ft]');if(!a)return;if(a.getAttribute('data-ft')==='up'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}if(window.gtag)gtag('event','footer_click',{link:a.getAttribute('data-ft')});});</script>
+<div class="install-bar" id="install-bar" role="region" aria-label="Installer comme application" hidden><span data-install-text>📲 Ajoutez-le à votre écran d’accueil, comme une application.</span><button class="btn btn-gold btn-sm" type="button" data-install>Installer</button><button class="x" type="button" data-install-close aria-label="Fermer">×</button></div>
+<script src="/assets/kelim.js?v=26ed10ae" defer></script>
+<script src="/assets/tichnut-data-fr.js?v=7e35d489" defer></script><script src="/assets/tichnut-maslul-fr.js?v=e7041c6e" defer></script>
+</body>
+</html>
