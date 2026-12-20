@@ -54,3 +54,11 @@ body.hk-free .hk-credit{font-size:.95rem}
 
 /* סרטון ההדגמה של האתר (מוזרק ב-kelim.js) לא מופיע בדף של לקוח */
 body[data-brand] .dv-sec{display:none!important}
+.hk-more{max-width:44rem;margin:1.6rem auto;padding:1.2rem;border-radius:16px;background:#fff;color:#1b1f27;border-top:6px solid var(--hk-c);box-shadow:0 4px 18px rgba(20,30,50,.14);text-align:center}
+.hk-more h2{margin:0 0 .4rem;font-size:1.35rem;color:var(--hk-c)}
+.hk-more p{margin:0 0 .5rem}
+.hk-more ul{margin:0 auto 1rem;padding:0 1.2rem 0 0;max-width:30rem;text-align:right}
+.hk-more li{margin:.3rem 0}
+body.hk-brand .hk-more a.hk-more-btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;background:var(--hk-c);color:var(--hk-on);font-weight:800;text-decoration:none}
+body.hk-brand .hk-more a.hk-more-rec{display:block;margin-top:.8rem;text-decoration:underline}
+@media print{.hk-more{display:none}}
