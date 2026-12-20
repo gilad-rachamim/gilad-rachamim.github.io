@@ -1049,10 +1049,17 @@ def kurs_band(p, meta):
 # HTML סטטי בלי JS חדש; הלחיצות נספרות ב-kurs.js (founder_click). מתג כללי FOUNDER_ON, ולדף בודד "no_founder": true.
 # אין בדפי guest ו-noindex. הקוד #atar-<tool> בסוף הודעת הווטסאפ מזהה שזו מילה טובה מהאתר - אין חובה לענות.
 FOUNDER_ON = True
+# 20.12.2026 (גילעד): הספרים, האפליקציות והתמיכה - בבלוק המייסד בכל דף.
+FOUNDER_ABOUT = {
+    "he": '<p>אני מחבר שני ספרים: <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/">איך לחיות כמו מיליארדרים מגיל צעיר</a> ו<a class="gold" href="/kelim/chanut/hasuper-al-shebach/">הסופר-על שבך</a>.</p><p>כחלק מהמיזם בניתי יותר מ-30 אפליקציות חסד, בחינם ובלי פרסומות: חלקן כבר ב-Google Play והשאר בדרך.</p><p>לראות הכול: <a class="gold" href="/kelim/">כל הכלים</a> · <a class="gold" href="/kelim/apps/">האפליקציות</a> · <a class="gold" href="/kelim/chanut/">הספרים והחנות</a></p><p>אני עושה את זה לבד. מי שרוצה לתמוך ולהיות חלק, מוזמן: <a class="gold" href="/kelim/shutafim/">שותפים במיזם</a>.</p>',
+    "en": '<p>I wrote two books (in Hebrew): <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">How to Live Like a Billionaire from a Young Age</a> and <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">The Super in You</a>.</p><p>As part of the project I built more than 30 apps as an act of kindness, free and with no ads: some are already on Google Play and the rest are on the way.</p><p>See it all: <a class="gold" href="/kelim/">all the tools</a> · <a class="gold" href="/kelim/apps/">the apps</a> · <a class="gold" href="/kelim/chanut/en/">books and shop</a></p><p>I do this on my own. If you would like to support it and be part of it, you are welcome: <a class="gold" href="/kelim/shutafim/en/">partners in the project</a>.</p>',
+    "fr": '<p>Je suis l’auteur de deux livres (en hébreu) : <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/fr/">Vivre comme un milliardaire dès le plus jeune âge</a> et <a class="gold" href="/kelim/chanut/hasuper-al-shebach/fr/">Le Super en vous</a>.</p><p>Dans le cadre du projet, j’ai créé plus de 30 applications de hessed, gratuites et sans publicité : certaines sont déjà sur Google Play, les autres arrivent.</p><p>Tout voir : <a class="gold" href="/kelim/">tous les outils</a> · <a class="gold" href="/kelim/apps/fr/">les applications</a> · <a class="gold" href="/kelim/chanut/fr/">les livres et la boutique</a></p><p>Je fais tout cela seul. Si vous voulez soutenir le projet et en faire partie, vous êtes les bienvenus : <a class="gold" href="/kelim/shutafim/fr/">partenaires du projet</a>.</p>',
+    "ru": '<p>Я автор двух книг (на иврите): <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">«Как жить как миллиардер с юных лет»</a> и <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">«Супер внутри тебя»</a>.</p><p>В рамках проекта я создал более 30 приложений ради добра, бесплатных и без рекламы: часть уже в Google Play, остальные на подходе.</p><p>Посмотреть всё: <a class="gold" href="/kelim/">все инструменты</a> · <a class="gold" href="/kelim/apps/">приложения</a> · <a class="gold" href="/kelim/chanut/en/">книги и магазин</a></p><p>Я делаю это один. Кто хочет поддержать и быть частью проекта, добро пожаловать: <a class="gold" href="/kelim/shutafim/en/">партнёры проекта</a>.</p>',
+}
 FOUNDER_TXT = {
     "he": {"h": "למה הכול כאן בחינם",
            "p1": "אני גילעד, נכה צה״ל, הלום קרב קשה. אחרי הפציעה במלחמה גם היום-יום הפשוט נהיה לי קשה. בעזרת Claude בניתי לעצמי כלים קטנים שהחזירו לי את היום-יום. כשראיתי כמה זה עוזר, החלטתי לפתוח הכול לכולם: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
-           "p2": "אני בונה את הכול לבד, ולא תמיד יש לי כוח לענות. אבל כל מילה טובה אני קורא, והיא מחזקת אותי יותר ממה שנדמה לכם.",
+           "p2": "לא תמיד יש לי כוח לענות, אבל כל מילה טובה אני קורא, והיא מחזקת אותי יותר ממה שנדמה לכם.",
            "follow": "גם מעקב הוא שותפות במיזם, בלי לשלם שקל", "follow_names": ("יוטיוב", "אינסטגרם", "פייסבוק"),
            "praise": "💚 לשלוח לגילעד מילה טובה", "ask": "🛠 חסר לכם כלי? אבנה אותו",
            "note": "אין צורך לחכות לתשובה. המילה שלכם כבר עשתה את שלה 💚",
@@ -1060,6 +1067,9 @@ FOUNDER_TXT = {
            "wa_gen": "גילעד, אני משתמש/ת באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})"},
     **i18n.of("founder"),
 }
+for _lang, _about in FOUNDER_ABOUT.items():
+    if _lang in FOUNDER_TXT:
+        FOUNDER_TXT[_lang]["about"] = _about
 
 
 # מתנה לכל שותף במיזם (7.12.2026, גילעד: "לא משנה כמה הוא שותף הוא יקבל מתנה שווה"). משפט אחד קבוע, צמוד לבלוק המייסד.
@@ -1134,6 +1144,8 @@ def founder_block(p, meta):
     t = FOUNDER_TXT.get(meta.get("lang") or "he")
     if not t:
         return ""
+    # בדפים שכבר יש בהם את הפסקאות האלה ב"מי אני" לא חוזרים עליהן
+    about = "" if p in ("/kelim/", "/kelim/apps/", "/kelim/apps/fr/") else t["about"]
     tool = meta.get("tool") or ""
     code = re.sub(r"[^a-z0-9_-]", "", (tool or p.strip("/").replace("/", "-") or "home").lower()) or "home"
     crumbs = meta.get("crumbs") or []
@@ -1149,7 +1161,7 @@ def founder_block(p, meta):
     if p.startswith("/kelim/shiduchim/"):  # שם המתנה לשותף כבר בבלוק של kesher_band
         gift = ""
     return (f'<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">{t["h"]}</h2>'
-            f'<p>{t["p1"]}</p><p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
+            f'<p>{t["p1"]}</p>{about}<p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
             f'<p class="founder-note">{t["note"]}</p>{gift}</section>')
 
 
