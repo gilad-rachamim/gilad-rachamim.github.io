@@ -29,6 +29,7 @@ SCHEMA_CAT = {"kodesh": "LifestyleApplication", "kesef": "FinanceApplication",
               "mishpacha": "EntertainmentApplication", "kehila": "UtilitiesApplication"}
 SLOGAN = "בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות"
 esc = html.escape
+STORE_SHOTS = "~/kelim-android/theme/store-shots/{}/shot-1.png"  # העיצוב החדש, גובר על כל מקור אחר
 SHOT_SRC = {"birkon": "~/kelim-android/shots-2026-11-19/store-birkon/shot-1.png",
             "miluim": "~/kelim-android/shots-miluim/store/shot-1.png",
             "shabat": "~/kelim-android/shots-2026-11-19/store-shabat/shot-1.png",
@@ -523,7 +524,7 @@ def icons(apps):
             with urllib.request.urlopen(src, timeout=30) as r:
                 img = Image.open(io.BytesIO(r.read()))
         else:
-            img = Image.open(Path(src).expanduser())
+            img = Image.open(ROOT / Path(src).expanduser())
         img = img.convert("RGBA")
         for size in (96, 192):
             out = ICONS / f"icon-{a['slug']}-{size}.webp"
@@ -534,11 +535,14 @@ def icons(apps):
 def shots(apps):
     from PIL import Image
     for a in apps:
-        if a["status"] != "live":
+        if a["status"] == "hidden":
             continue
-        src = Path(SHOT_SRC.get(a["slug"], f"~/kelim-android/store/{a['slug']}/shot-1.png")).expanduser()
+        src = Path(STORE_SHOTS.format(a["slug"])).expanduser()
+        if not src.is_file() and a["status"] == "live":
+            src = Path(SHOT_SRC.get(a["slug"], f"~/kelim-android/store/{a['slug']}/shot-1.png")).expanduser()
         if not src.is_file():
-            print(f"  אין צילום: {a['slug']}")
+            if a["status"] == "live":
+                print(f"  אין צילום: {a['slug']}")
             continue
         img = Image.open(src).convert("RGB")
         img = img.resize((540, round(img.height * 540 / img.width)), Image.LANCZOS)
