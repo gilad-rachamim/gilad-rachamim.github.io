@@ -144,3 +144,4 @@ body.ch.tz{background:#7d0000}
 .ch-rd-src{color:#4a4a4a}
 @media (max-width:480px){.ch-rd{width:100vw}.ch-rd-t{padding:12px}}
 @media (prefers-reduced-motion:no-preference){.ch-rd[open]{animation:chrd .18s ease-out}@keyframes chrd{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
+.ch-left{margin:.5em 0}.ch-left .ch-bar{height:10px}
