@@ -14,7 +14,15 @@ def write(root, base, topics, items, count):
            f"> יותר מ-{count // 10 * 10} כלים דיגיטליים בעברית: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
            "", f"על המיזם, מי בונה אותו ואיך נבדקים הכלים: {base}/kelim/al-hamizam/", "", "## תחומים", ""]
     out += [f"- {t['n']}" for t in topics if t.get("show", True)]
-    out += ["", f"קטלוג כל הכלים: {base}/kelim/katalog/", f"מפת האתר: {base}/sitemap.xml", "", "## הכלים המובילים", ""]
+    out += ["", f"קטלוג כל הכלים: {base}/kelim/katalog/", f"מפת האתר: {base}/sitemap.xml", ""]
+    # נעוצים: סדרות שרוצים שמנועי בינה יכירו גם לפני שצברו כניסות
+    pinned = [x for x in items if x["u"].startswith("/kelim/prompts/") and x["l"] == "he"]
+    if pinned:
+        out += ["## מחולל פרומפטים בעברית", ""]
+        for x in sorted(pinned, key=lambda y: y["u"]):
+            out.append(f"- [{x['n']}]({base}{x['u']}): {x['d'].strip().rsplit(' ', 1)[0] if len(x['d']) >= 120 else x['d'].strip()}")
+        out.append("")
+    out += ["## הכלים המובילים", ""]
     for x in tools[:TOP]:
         desc = x["d"].strip()
         # התיאור בקטלוג חתוך באורך קבוע: חוזרים לסוף המשפט האחרון

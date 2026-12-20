@@ -1,0 +1,17 @@
+.pg-tool{max-width:46rem;margin-inline:auto}
+.pg-demo{background:rgba(230,197,126,.12);border:1px dashed rgba(230,197,126,.5);border-radius:.6rem;padding:.6rem .8rem;font-size:.95rem}
+.pg-h{font-family:var(--serif,inherit);margin:1.2rem 0 .5rem}
+.pg-out,.pg-pre{white-space:pre-wrap;word-break:break-word;text-align:right;line-height:1.7;font-family:inherit;font-size:1.02rem;background:rgba(255,255,255,.06);border:1px solid rgba(230,197,126,.35);border-radius:.7rem;padding:.9rem 1rem;margin:.4rem 0}
+.pg-btns{margin-top:.6rem}
+.pg-hint{opacity:.85}
+.pg-cats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 1rem}
+.pg-cats a{border:1px solid rgba(230,197,126,.5);border-radius:2rem;padding:.25rem .8rem;text-decoration:none;font-size:.92rem}
+.pg-item{margin:.9rem 0}
+.pg-item h3{margin:.2rem 0;font-size:1.05rem}
+.pg-item[hidden],.pg-cat[hidden]{display:none}
+.pg-checks{list-style:none;padding:0;margin:1rem 0}
+.pg-checks li{padding:.55rem .8rem;border-radius:.5rem;margin:.35rem 0;background:rgba(255,255,255,.05)}
+.pg-checks li.ok{border-right:4px solid #5fb878}
+.pg-checks li.miss{border-right:4px solid #e08a5f}
+.pg-checks li[data-st]::after{content:" · " attr(data-st);font-weight:700}
+.pg-score{font-weight:700;margin:.8rem 0 0}

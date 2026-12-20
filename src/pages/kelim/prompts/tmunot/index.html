@@ -1,0 +1,61 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "prompts_tmunot",
+  "title": "פרומפטים ליצירת תמונות: מחולל בחינם בעברית | הכלים של גילעד רחמים",
+  "description": "מחולל פרומפטים ליצירת תמונות בבינה מלאכותית: בוחרים נושא, סגנון, תאורה ויחס, ומקבלים פרומפט מוכן ל-Midjourney, DALL-E ו-Gemini. בחינם, בלי הרשמה.",
+  "og_title": "פרומפטים ליצירת תמונות – מחולל בחינם",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "מחולל פרומפטים",
+      "/kelim/prompts/"
+    ],
+    [
+      "פרומפטים לתמונות",
+      null
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"למה הפרומפט לתמונה באנגלית?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כלי יצירת התמונות הוכשרו בעיקר על תיאורים באנגלית ולכן מבינים אותה הכי טוב. את הנושא אפשר לכתוב גם בעברית, אבל התוצאה לרוב מדויקת יותר באנגלית.\"}}, {\"@type\": \"Question\", \"name\": \"מה זה --ar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"זה סימון ב-Midjourney ובכלים דומים ליחס התמונה, למשל 16:9 לרוחב או 9:16 לסטורי. בכלים אחרים אפשר למחוק אותו ולכתוב את היחס במילים.\"}}, {\"@type\": \"Question\", \"name\": \"עם אילו כלים הפרומפט עובד?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Midjourney, DALL-E ב-ChatGPT, Gemini, Leonardo, Ideogram ועוד. כל כלי מפרש מעט אחרת, ולכן כדאי להתאים אחרי הניסיון הראשון.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר להשתמש בתמונות מסחרית?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"תלוי בכלי ובתוכנית שלו. בדקו את תנאי השימוש לפני פרסום או מכירה.\"}}, {\"@type\": \"Question\", \"name\": \"זה עולה כסף?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"המחולל בחינם, בלי הרשמה. הכלים ליצירת תמונות עצמם עשויים לדרוש מנוי.\"}}, {\"@type\": \"Question\", \"name\": \"מה ההבדל בין פרומפט לתמונה לפרומפט לטקסט?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"פרומפט לטקסט נותן הוראות, ופרומפט לתמונה מתאר סצנה: נושא, סגנון, תאורה, זווית ויחס תמונה. לכן הוא קצר יותר ומורכב מביטויים ולא ממשפטים.\"}}]}</script>",
+  "foot": "<script src=\"/assets/prompts.js\" defer></script>"
+} -->
+<header class="k-hero"><h1>פרומפטים ליצירת תמונות</h1><p class="sub">כלי יצירת התמונות עובדים הכי טוב באנגלית. כותבים בעברית מה רוצים לראות, בוחרים סגנון ותאורה, ומקבלים פרומפט באנגלית מוכן להדבקה.</p></header>
+<div class="tool pg-tool">
+<p class="pg-demo" id="pg-demo">זו דוגמה מלאה, כדי שיהיה ברור מה מקבלים. משנים את השדות והפרומפט מתעדכן מיד.</p>
+<form class="k-form" id="pg-form" novalidate><div class="field"><label for="pg-subject">מה בתמונה? (באנגלית או בעברית)</label><input id="pg-subject" name="subject" type="text" maxlength="200" value="a small bakery on a quiet Jerusalem street, a baker placing fresh challah in the window"></div><div class="field"><label for="pg-style">סגנון</label><select id="pg-style" name="style"><option selected>warm watercolor illustration</option><option>realistic photograph</option><option>flat vector illustration</option><option>3D render, soft clay</option><option>pencil sketch</option><option>cinematic film still</option><option>oil painting</option></select></div><div class="field"><label for="pg-light">תאורה</label><select id="pg-light" name="light"><option selected>golden hour light</option><option>soft morning light</option><option>dramatic evening light</option><option>bright studio lighting</option><option>moody overcast light</option></select></div><div class="field"><label for="pg-mood">אווירה</label><input id="pg-mood" name="mood" type="text" maxlength="200" value="cozy and nostalgic"></div><div class="field"><label for="pg-shot">זווית</label><select id="pg-shot" name="shot"><option selected>wide shot</option><option>close-up</option><option>eye-level medium shot</option><option>aerial view</option><option>low angle</option></select></div><div class="field"><label for="pg-ratio">יחס תמונה</label><select id="pg-ratio" name="ratio"><option>1:1</option><option selected>3:2</option><option>16:9</option><option>9:16</option><option>4:5</option></select></div><div class="field"><label for="pg-avoid">מה לא לכלול</label><input id="pg-avoid" name="avoid" type="text" maxlength="200" value="text, watermark, extra fingers"></div></form>
+<h2 class="pg-h">הפרומפט המוכן</h2>
+<pre class="pg-out" id="pg-out" dir="rtl">a small bakery on a quiet Jerusalem street, a baker placing fresh challah in the window, warm watercolor illustration, golden hour light, cozy and nostalgic mood, wide shot, high detail, balanced composition --ar 3:2
+Avoid: text, watermark, extra fingers</pre>
+<div class="share-row pg-btns">
+<button class="btn btn-gold" type="button" id="pg-copy">להעתיק את הפרומפט</button>
+<a class="btn btn-line btn-sm" id="pg-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">לפתוח ב-ChatGPT</a>
+<a class="btn btn-line btn-sm" id="pg-claude" href="https://claude.ai/new" target="_blank" rel="noopener">לפתוח ב-Claude</a>
+<a class="btn btn-line btn-sm" id="pg-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לעצמי בווטסאפ</a>
+</div>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_tmunot", "tpl": "{{subject}}, {{style}}, {{light}}, {{mood}} mood, {{shot}}, high detail, balanced composition --ar {{ratio}}\nAvoid: {{avoid}}", "fields": ["subject", "style", "light", "mood", "shot", "ratio", "avoid"]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="פרומפטים ליצירת תמונות: בוחרים סגנון ותאורה ומקבלים פרומפט מוכן, בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">איך כותבים פרומפט ליצירת תמונה</h2>
+<p>פרומפט לתמונה שונה מפרומפט לטקסט. במקום הוראות, מתארים סצנה: מה רואים, באיזה סגנון, באיזו תאורה ומאיזו זווית. כלי כמו Midjourney, DALL-E, Gemini ו-Leonardo הוכשרו בעיקר על תיאורים באנגלית, ולכן פרומפט באנגלית נותן בדרך כלל תוצאה קרובה יותר למה שדמיינתם. המחולל כאן מרכיב עבורכם את הפרומפט בסדר שעובד: נושא, סגנון, תאורה, אווירה, זווית ויחס תמונה.</p>
+<h3>איך משתמשים</h3>
+<p>בדוגמה שבכניסה: מאפייה קטנה ברחוב שקט בירושלים, באקוורל חם ובאור של שעת הזהב. מחליפים את הנושא בתיאור שלכם, בוחרים סגנון ותאורה מהרשימות, ומעתיקים. בשדה "מה לא לכלול" כותבים דברים שהכלים נוטים להוסיף בטעות: טקסט מעוות, סימני מים או אצבעות מיותרות. חלק מהכלים, כמו Midjourney, מבינים את הסימון <span dir="ltr">--ar</span> לגודל התמונה. בכלים אחרים מסירים אותו ומציינים את היחס במילים.</p>
+<h3>טיפים לתמונה טובה יותר</h3>
+<p>נושא אחד ברור עדיף על חמישה. תיאור מדויק של הסגנון ("אקוורל חם" ולא "יפה") חשוב יותר מאורך הפרומפט. תאורה היא הבדל גדול: אותה סצנה באור שעת הזהב ובאור פלורסנט נראית כמו שני עולמות. ואם אתם צריכים תמונה לשימוש עסקי, בדקו את תנאי השימוש של הכלי ואת הזכויות על התוצר לפני פרסום.</p>
+<p>חסר לכם פרומפט לטקסט ולא לתמונה? <a class="gold" href="/kelim/prompts/">מחולל הפרומפטים הכללי</a> ו<a class="gold" href="/kelim/prompts/muchanim/">הספרייה המוכנה</a> מכסים מיילים, שיעורים, עסק וקריירה. וכל הכלים בחינם, בלי הרשמה.</p>
+<h3>איך מתקנים תמונה שלא יצאה טוב</h3>
+<p>משנים דבר אחד בכל ניסיון: סגנון, תאורה או זווית. אם יש טקסט מעוות, מוחקים אותו מהפרומפט ומוסיפים את הטקסט ידנית בתוכנת עריכה. ואם הדמויות נראות מוזרות, מוסיפים "natural proportions" ומקצרים את התיאור.</p>
+<h3>שימוש בתמונות בעסק</h3>
+<p>לפני שמעלים תמונה מבינה מלאכותית לאתר או לפרסום, בדקו את תנאי הרישיון של הכלי, ושקלו לציין שהתמונה נוצרה בבינה מלאכותית. תמונה של אדם אמיתי או של סימן מסחרי דורשת זהירות מיוחדת.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">שאלות ותשובות</h2>
+<details><summary>למה הפרומפט לתמונה באנגלית?</summary><p>כלי יצירת התמונות הוכשרו בעיקר על תיאורים באנגלית ולכן מבינים אותה הכי טוב. את הנושא אפשר לכתוב גם בעברית, אבל התוצאה לרוב מדויקת יותר באנגלית.</p></details>
+<details><summary>מה זה --ar?</summary><p>זה סימון ב-Midjourney ובכלים דומים ליחס התמונה, למשל 16:9 לרוחב או 9:16 לסטורי. בכלים אחרים אפשר למחוק אותו ולכתוב את היחס במילים.</p></details>
+<details><summary>עם אילו כלים הפרומפט עובד?</summary><p>Midjourney, DALL-E ב-ChatGPT, Gemini, Leonardo, Ideogram ועוד. כל כלי מפרש מעט אחרת, ולכן כדאי להתאים אחרי הניסיון הראשון.</p></details>
+<details><summary>אפשר להשתמש בתמונות מסחרית?</summary><p>תלוי בכלי ובתוכנית שלו. בדקו את תנאי השימוש לפני פרסום או מכירה.</p></details>
+<details><summary>זה עולה כסף?</summary><p>המחולל בחינם, בלי הרשמה. הכלים ליצירת תמונות עצמם עשויים לדרוש מנוי.</p></details>
+<details><summary>מה ההבדל בין פרומפט לתמונה לפרומפט לטקסט?</summary><p>פרומפט לטקסט נותן הוראות, ופרומפט לתמונה מתאר סצנה: נושא, סגנון, תאורה, זווית ויחס תמונה. לכן הוא קצר יותר ומורכב מביטויים ולא ממשפטים.</p></details>
+</section>
+<!--/seo-txt-->
