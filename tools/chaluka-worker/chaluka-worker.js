@@ -280,6 +280,11 @@ export class Board {
       await this.ctx.storage.put('st', st);
       return json({ ok: true, keep: st.keep });
     }
+    if (b.op === 'sub') {
+      st.m.sub = clean(b.sub, 140);
+      await this.ctx.storage.put('st', st);
+      return json({ ok: true, sub: st.m.sub });
+    }
     // גיבוי: כל מה ששמור בלוח, למנהל בלבד
     if (b.op === 'export') return json({ ok: true, data: Object.fromEntries(await this.ctx.storage.list()) });
     if (b.op !== 'delete') return json({ error: 'פעולה לא מוכרת' }, 400);
