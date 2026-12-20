@@ -473,7 +473,7 @@ body.is-hub .dom>a:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(15,2
 /* דף כלי: תגית תחום, יתרונות, מועדפים */
 .k-perks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .8rem;margin:.6rem auto 0;padding:0;font-size:.95rem}
 .k-perks .k-tag{display:inline-flex;align-items:center;min-height:32px;padding:.1rem .8rem;border-radius:999px;background:var(--brand);color:#fff;font-weight:800;text-decoration:none}
-.k-perks .k-pk{color:var(--parchment);font-weight:600}
+.k-perks .k-pk{background:#ffe000;color:#111!important;font-weight:900;font-size:1.05rem;padding:.25rem .9rem;border-radius:999px;box-shadow:0 2px 0 #c9a800}
 .k-perks .k-favtop{min-height:44px;padding:.2rem 1rem;border-radius:999px;border:2px solid var(--brand);background:#fff;color:var(--brand);font:inherit;font-weight:700;cursor:pointer}
 .k-perks .k-favtop[aria-pressed="true"]{background:#fff3c4;border-color:#f0c24b;color:#3b2a00}
 @media print{.k-perks{display:none}}
