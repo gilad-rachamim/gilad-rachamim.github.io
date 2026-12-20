@@ -5,46 +5,6 @@
   var num = function (v) { var n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : null; };
   var fmt = function (n) { return String(Math.round(n * 10000) / 10000).replace("-0", "-0"); };
 
-  /* ---- ממוצע בגרות ---- */
-  function bagrut(root) {
-    var body = $("[data-rows]", root), out = $("[data-out]", root), msg = $("[data-msg]", root);
-    var DEF = [["מתמטיקה", 4], ["אנגלית", 5], ["עברית: לשון", 2], ["ספרות", 2], ["היסטוריה", 2], ["תנ\"ך", 2], ["אזרחות", 2], ["מגמה / בחירה", 5]];
-    function bonusFor(name, units, grade) {
-      if (grade === null || grade < 60) return 0;
-      var math = /מתמט/.test(name), eng = /אנגל/.test(name);
-      if (units >= 5) return math ? 35 : eng ? 25 : 20;
-      if (units === 4) return math || eng ? 12.5 : 10;
-      return 0;
-    }
-    function add(name, units) {
-      var tr = document.createElement("tr");
-      tr.innerHTML = '<td><input aria-label="שם המקצוע" data-n></td><td><input aria-label="יחידות לימוד" data-u type="number" min="1" max="10" inputmode="numeric"></td><td><input aria-label="ציון סופי" data-g type="number" min="0" max="100" inputmode="numeric"></td><td><input aria-label="נקודות בונוס" data-b type="number" min="0" max="50" inputmode="decimal"></td><td><button type="button" data-del aria-label="הסרת השורה">✕</button></td>';
-      $("[data-n]", tr).value = name; $("[data-u]", tr).value = units;
-      body.appendChild(tr);
-    }
-    function calc() {
-      var units = 0, plain = 0, bon = 0, n = 0;
-      $$("tr", body).forEach(function (tr) {
-        var u = num($("[data-u]", tr).value), g = num($("[data-g]", tr).value), b = $("[data-b]", tr);
-        if (!b.dataset.manual) b.value = u === null || g === null ? "" : bonusFor($("[data-n]", tr).value, u, g);
-        if (u === null || g === null || u <= 0 || g < 0 || g > 100) return;
-        var x = num(b.value) || 0;
-        units += u; plain += u * g; bon += u * (g + x); n++;
-      });
-      out.textContent = n ? "ממוצע עם בונוסים: " + (bon / units).toFixed(2) : "–";
-      msg.textContent = n ? "ממוצע בלי בונוסים: " + (plain / units).toFixed(2) + " · " + units + " יחידות" + (units < 20 ? " (לתעודת בגרות מלאה נדרשות לרוב 20 ומעלה)" : "") : "מלאו ציון ליד כל מקצוע. הבונוס מתמלא לבד ואפשר לשנות אותו.";
-    }
-    DEF.forEach(function (d) { add(d[0], d[1]); });
-    root.addEventListener("input", function (e) { if (e.target.hasAttribute("data-b")) e.target.dataset.manual = e.target.value === "" ? "" : "1"; calc(); });
-    root.addEventListener("click", function (e) {
-      if (e.target.closest("[data-add]")) add("", "");
-      if (e.target.closest("[data-del]")) e.target.closest("tr").remove();
-      if (e.target.closest("[data-clear]")) { body.innerHTML = ""; DEF.forEach(function (d) { add(d[0], d[1]); }); }
-      calc();
-    });
-    calc();
-  }
-
   /* ---- שעון מעורר ---- */
   function alarm(root) {
     var now = $("[data-now]", root), msg = $("[data-msg]", root), input = $("[data-time]", root);
@@ -165,7 +125,7 @@
     run();
   }
 
-  var MAP = { bagrut: bagrut, alarm: alarm, equations: equations };
+  var MAP = { alarm: alarm, equations: equations };
   $$("[data-g6]").forEach(function (r) { MAP[r.dataset.g6](r); });
   window.g6solve = solve;
 })();
