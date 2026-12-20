@@ -143,7 +143,9 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
     <p class="note" id="tl-spk-many" hidden>חלוקה לפי דוברים אפשרית כשמעלים קובץ אחד בכל פעם.</p>
     <label class="check"><input type="checkbox" id="tl-stamps-m"> <span>להראות זמנים בתחילת כל פסקה</span></label>
     <div id="tl-rows"></div>
-    <button class="btn btn-gold btn-sm" id="tl-all" type="button" hidden>לשמור הכול בקובץ וורד אחד</button>
+    <div class="tl-acts"><button class="btn btn-gold btn-sm" id="tl-each" type="button" hidden>להוריד את הכול, קובץ לכל הקלטה</button>
+    <button class="btn btn-line btn-sm" id="tl-all" type="button" hidden>לשמור הכול בקובץ וורד אחד</button></div>
+    <p class="note" id="tl-each-note" hidden>הקבצים יורדים אחד אחרי השני. אם הדפדפן שואל אם לאפשר הורדה של כמה קבצים, לוחצים "אישור".</p>
   </div>
 
   <div class="res" id="tl-limit" hidden>
@@ -222,7 +224,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
   <p>בראיון, בפגישה או בשיחה חשוב לדעת מי אמר כל משפט. לפני שמעלים את הקובץ מסמנים "לחלק לפי דוברים" ובוחרים כמה דוברים יש: 2, 3 או 4. קודם מופיע התמלול הרגיל, ואחר כך כל קטע מקבל "דובר 1", "דובר 2" וכן הלאה. הסימון נשאר גם בהעתקה, בוורד, ב-PDF ובווטסאפ.</p>
   <p>זיהוי הקולות רץ בדפדפן, על המכשיר שלכם, ולכן הוא תלוי במהירות שלו: בהקלטה קצרה ההמתנה קצרה, ובהקלטה ארוכה היא יכולה להימשך דקות רבות, ובמחשב ישן או בטלפון עוד יותר. להקלטות ארוכות עדיף להשתמש במחשב. את הדף משאירים פתוח עד שזה מסתיים. הדיוק טוב כשמדברים לסירוגין ובקול ברור, ויורד כשמדברים יחד, במשפטים קצרים מאוד או בהקלטה רועשת.</p>
   <h3>תמלול כמה קבצים בבת אחת</h3>
-  <p>יש כמה הקלטות? בחלון הבחירה מסמנים את כולן יחד. עד שלושה קבצים מתומללים במקביל והשאר מחכים בתור, ולכל קובץ יש תמלול משלו להעתקה או לשמירה כוורד. בסוף אפשר לשמור את הכול בקובץ וורד אחד.</p>
+  <p>יש כמה הקלטות? בחלון הבחירה מסמנים את כולן יחד. עד שלושה קבצים מתומללים במקביל והשאר מחכים בתור, ולכל קובץ יש תמלול משלו להעתקה או לשמירה כוורד. בסוף אפשר להוריד את כולם בלחיצה אחת כקבצי וורד נפרדים, או לשמור הכול בקובץ וורד אחד.</p>
   <h3>תמלול הודעה קולית מהווטסאפ</h3>
   <p>בווטסאפ לוחצים לחיצה ארוכה על ההודעה, בוחרים שיתוף ושומרים לקבצים. אחר כך בוחרים אותה כאן. התמלול אוטומטי, ולפעמים יש בו טעויות קטנות, ולכן כדאי לעבור עליו לפני ששולחים.</p>
   <h3>כמה זה עולה, ומה עם הפרטיות</h3>
@@ -277,7 +279,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
 
 <section class="k-sec rel rel-v2 no-print" aria-labelledby="rel-h" data-rel="6">
   <h2 id="rel-h">עוד כלים שיעזרו לכם</h2>
-  <div class="dom"><div class="rc" data-slot="sib"><a href="/kelim/tipul-post-trauma/">טיפול בפוסט טראומה: מטפלים מומלצים להלומי קרב</a><span>טיפול בפוסט טראומה: פסיכולוגים, פסיכיאטרים ומטפלים שהלומי קרב ממליצים עליהם. מחפשים לפי תחום…</span></div><div class="rc" data-slot="sib"><a href="/kelim/yutub-bli-pirsomot/">יוטיוב בלי פרסומות בחינם – גם ברקע ועם מסך כבוי</a><span>יוטיוב בלי פרסומות בחינם: מדריך צעד אחר צעד לאנדרואיד, אייפון ומחשב. דפדפן עם חוסם מובנה…</span></div><div class="rc" data-slot="rel"><a href="/kodesh/alon/">שיעור לעלון: עלון שבת להדפסה וחוברת שיעורים</a><span>עלון שבת: מדביקים שיעור או תמלול, מסמנים כותרות וציטוט, ומקבלים עלון A4 מעוצב להדפסה: שני…</span></div><div class="rc" data-slot="rel"><a href="/kelim/tochen/tirgum/koli/">תרגום קולי – מדברים, והתרגום נשמע בקול</a><span>תרגום קולי בחינם: מדברים בעברית או בשפה אחרת, והתרגום מוקרא בקול. מצב שיחה לשני אנשים בטלפון…</span></div><div class="rc" data-slot="top"><a href="/kelim/machshev/chatima/">עריכת PDF וחתימה: ממלאים טופס וחותמים</a><span>עריכת PDF וחתימה על PDF: עריכת PDF בחינם, בלי הרשמה ובלי להעלות את הקובץ לאף אתר: פותחים טופס…</span></div><div class="rc" data-slot="new"><a href="/kelim/shir/metronom/">מטרונום</a><span class="badge">חדש</span><span>מטרונום אונליין בחינם ובעברית: 30 עד 240 פעימות בדקה, הקשת קצב (טאפ), משקלים 2/4, 3/4, 4/4…</span></div></div>
+  <div class="dom"><div class="rc" data-slot="sib"><a href="/kelim/tipul-post-trauma/">טיפול בפוסט טראומה: מטפלים מומלצים להלומי קרב</a><span>טיפול בפוסט טראומה: פסיכולוגים, פסיכיאטרים ומטפלים שהלומי קרב ממליצים עליהם. מחפשים לפי תחום…</span></div><div class="rc" data-slot="sib"><a href="/kelim/yutub-bli-pirsomot/">יוטיוב בלי פרסומות בחינם – גם ברקע ועם מסך כבוי</a><span>יוטיוב בלי פרסומות בחינם: מדריך צעד אחר צעד לאנדרואיד, אייפון ומחשב. דפדפן עם חוסם מובנה…</span></div><div class="rc" data-slot="rel"><a href="/kodesh/alon/">שיעור לעלון: עלון שבת להדפסה וחוברת שיעורים</a><span>עלון שבת: מדביקים שיעור או תמלול, מסמנים כותרות וציטוט, ומקבלים עלון A4 מעוצב להדפסה: שני…</span></div><div class="rc" data-slot="rel"><a href="/kelim/tochen/tirgum/koli/">תרגום קולי – מדברים, והתרגום נשמע בקול</a><span>תרגום קולי בחינם: מדברים בעברית או בשפה אחרת, והתרגום מוקרא בקול. מצב שיחה לשני אנשים בטלפון…</span></div><div class="rc" data-slot="top"><a href="/kelim/machshev/chatima/">עריכת PDF בחינם: עורך PDF בעברית</a><span>עורך PDF (‏PDF Editor) בעברית: כותבים, חותמים ומתקנים. מיזם חסד: בחינם, בלי הגבלה ובלי…</span></div><div class="rc" data-slot="new"><a href="/kelim/shir/kivun-gitara/">כיוון גיטרה</a><span class="badge">חדש</span><span>כיוון גיטרה אונליין בחינם: טיונר שמקשיב דרך המיקרופון ומראה אם המיתר נמוך או גבוה, וגם צלילי…</span></div></div>
   <p class="rel-all"><a class="gold" href="/kelim/">לכל הכלים בנושא ←</a></p>
 </section>
 <nav class="tnav no-print" aria-label="ניווט בין כלים בתחום מחשב, טלפון ותמלול"><a class="tn-prev" href="/kelim/chanut/kli-mamutag-lesek/" rel="prev"><small>הכלי הקודם במחשב, טלפון ותמלול</small><b>כלי ממותג לעסק</b></a><a class="tn-next" href="/kelim/machshev/chatima/" rel="next"><small>הכלי הבא במחשב, טלפון ותמלול</small><b>עריכת PDF וחתימה</b></a></nav><style>.rel-sec{max-width:46rem;margin:1.5rem auto;padding:0 1.1rem}.rel-sec ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0}.rel-sec a{display:inline-block;border:1px solid var(--line,#8886);border-radius:2rem;padding:.45rem .9rem;min-height:2.75rem;line-height:1.7}</style><nav class="rel-sec no-print" aria-labelledby="rel-h"><h2 id="rel-h">עוד באותו נושא</h2><ul><li><a href="/kelim/tamlul/nahalat-avot/">תמלול שיעורי כולל נחלת אבות</a></li><li><a href="/kelim/tamlul/shiur/">תמלול שיעורים והרצאות, בחינם</a></li><li><a href="/kelim/tamlul/sicha/">תמלול שיחה מוקלטת, פגישה או ראיון</a></li><li><a href="/kelim/tamlul/sirton/">תמלול סרטון לטקסט, בעברית ובחינם</a></li><li><a href="/kelim/tamlul/telegram/">בוט תמלול בטלגרם, בעברית ובחינם</a></li><li><a href="/kelim/tamlul/whatsapp/">תמלול הודעות קוליות בוואטסאפ, גם בעברית</a></li><li><a href="/kelim/tamlul/yutub/">תמלול מיוטיוב ל-PDF ולוורד</a></li><li><a href="/kelim/tichnut/">כלים למתכנתים בעברית: AI, NVIDIA, סטודנטים וראיונות</a></li><li><a href="/kelim/tichnut/base64/">ממיר Base64 בעברית, קידוד URL ופענוח JWT</a></li><li><a href="/kelim/tichnut/bits/">ממיר בסיסים וביטים: בינארי, הקסה, משלים ל-2 ו-IEEE-754</a></li></ul></nav>
@@ -354,11 +356,11 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
 </div>
 <script src="/assets/kelim.js?v=26ed10ae" defer></script>
 <script src="/assets/kurs.js?v=a39d9992" defer></script>
-<script src="/assets/tamlul.js?v=fead6da9" defer></script><script src="/assets/shir-pop.js?v=116d1795" defer></script><script src="/assets/news-bar.js?v=3a61b81b" defer></script>
+<script src="/assets/tamlul.js?v=d8ea2f59" defer></script><script src="/assets/shir-pop.js?v=116d1795" defer></script><script src="/assets/news-bar.js?v=3a61b81b" defer></script>
 <script src="/assets/hakraa-daf.js?v=d0d9063c" defer></script>
 <script src="/assets/search.js?v=3312c41b" defer></script>
 <script src="/assets/discover.js?v=2f413188" defer></script>
-<script src="/assets/discover2.js?v=efe09703" defer></script>
-<script src="/assets/helper.js?v=54bb1d9d" defer></script>
+<script src="/assets/discover2.js?v=d4c2644d" defer></script>
+<script src="/assets/helper.js?v=308dc38b" defer></script>
 <script src="/assets/media-split.js?v=377c080a" defer></script></body>
 </html>
