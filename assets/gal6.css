@@ -1,0 +1,15 @@
+.g6 input{min-height:44px;font:inherit;box-sizing:border-box;border:2px solid #0a5cff;border-radius:10px;padding:6px 10px;background:#fff;color:#14213d}
+.g6 .g5-tbl input{padding:4px;min-width:0;width:100%}
+.g6 .g5-tbl{table-layout:fixed}
+.g6 .g5-tbl th:first-child{width:34%}
+.g6 .g5-tbl th:last-child{width:44px}
+.g6 .g5-tbl th{font-size:.85rem}
+.g6 [data-del]{min-height:40px;width:100%;border:0;background:#fff;color:#c1121f;font-weight:800;cursor:pointer}
+.g6-dice{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0;min-height:96px}
+.g6-dice span{display:flex;align-items:center;justify-content:center;min-width:88px;height:88px;border-radius:18px;background:#fff;color:#0a3ea8;border:4px solid #0a5cff;font-size:3.6rem;line-height:1;font-weight:800}
+.g6-ring .g5-big{background:#c1121f;color:#fff}
+.g6-eq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;direction:ltr;margin:8px 0}
+.g6-eq input{width:72px}
+.g6 [data-eq]{width:100%;direction:ltr;font-size:1.3rem}
+.g6-steps{background:#fff;color:#14213d;border:2px solid #ffd166;border-radius:14px;padding:12px 32px;margin:10px 0}
+.g6 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
