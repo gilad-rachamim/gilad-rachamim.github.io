@@ -1023,6 +1023,21 @@ def chesed_band(p, meta):
     return ('<div class="chesed no-print" role="note"><p class="chesed-t">' + "".join(f"<b>✓ {c}</b>" for c in chips)
             + f'</p><p class="chesed-s">{sub}</p>{box}</div>')
 
+# שורת מיזם החסד בסוף התיאור לגוגל (20.12.2026, גילעד: "התיאור החזק שלי ושל המיזם חסד"). רק לתיאור: השיתוף והקטלוג לא משתנים.
+# קבוצת ביקורת: דף מכל חמישה נשאר בלי שינוי, כדי למדוד אם השורה עוזרת. כלי עם מכסה לא מקבל "בלי הגבלה".
+def chesed_desc(p, meta, desc):
+    if not meta.get("site") or meta.get("site") == "nefesh" or meta.get("lang") or meta.get("noindex") or meta.get("no_chesed") or meta.get("guest") or meta.get("neutral"):
+        return desc
+    if "חסד" in desc or p.rstrip("/").rsplit("/", 1)[-1] in CHESED_SKIP or p.startswith("/nefesh/"):
+        return desc
+    if int(hashlib.md5(p.encode("utf-8")).hexdigest()[:8], 16) % 5 == 0:
+        return desc
+    limited = p.startswith("/kelim/tamlul/") or any(p.startswith(l) for l in CHESED_PARTNER)
+    free = "בחינם ובלי פרסומות" if limited else "בחינם, בלי הגבלה ובלי פרסומות"
+    end = "" if desc.rstrip().endswith((".", "!", "?", "…")) else "."
+    return desc.rstrip() + end + " מיזם חסד: " + free + ". ועוד מאות כלים במתנה."
+
+
 # הפניה שקטה לקורס אחרי כל כלי (24.11.2026, גילעד: "הכלי האולטימטיבי שיבנה עבורכם את כל הכלים... חלק מהמיזם").
 # שורה אחת, בלי חלון קופץ ובלי חסימה; no-app = לא מופיעה באפליקציות Play. אין בדפי noindex, מצוקה, תפילה, גיור, אבל וזכרון.
 # מתג ביטול לדף: "no_kurs": true. הסיבות לכל החרגה: דף שנקרא בזמן טקס/אבל/מצוקה, או דף שהוא עצמו מכירה/מרכז.
@@ -1978,7 +1993,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     rep = {
         "title": short_title(meta["title"]),
         "og_description": og_desc,
-        "description": meta["description"],
+        "description": chesed_desc(url_path, meta, meta["description"]),
         "url": url,
         "base": BASE,
         "migrate": MIGRATE,
