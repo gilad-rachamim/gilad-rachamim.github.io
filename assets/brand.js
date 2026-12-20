@@ -37,7 +37,7 @@
   }
 
   function build() {
-    var old = document.querySelectorAll(".hk-top,.hk-lead,.hk-credit,.hk-note,.hk-disc"); old.forEach(function (n) { n.remove(); });
+    var old = document.querySelectorAll(".hk-top,.hk-lead,.hk-credit,.hk-note,.hk-disc,.hk-more"); old.forEach(function (n) { n.remove(); });
     var mode = B.mode || "brand";
     body.classList.add("hk-brand-on");
     if (mode === "brand" || mode === "hub") {
@@ -91,7 +91,29 @@
       credit.appendChild(l2);
     }
     main.parentNode.insertBefore(credit, main.nextSibling);
+    if ((mode === "brand" || mode === "hub") && !embed && !preview && !B.demo && !body.classList.contains("hk-pro")) more(main);
     sendHeight();
+  }
+
+  // "זו רק ההתחלה" (20.12.2026): שדרוג, אתר מלא והמלצה. לא מוצג בהטמעה באתר של הלקוח.
+  function more(main) {
+    var old = document.querySelector(".hk-more"); if (old) old.remove();
+    var box = el("section", "hk-more"); box.setAttribute("aria-label", "עוד אפשרויות מגילעד");
+    box.appendChild(el("h2", "", "זו רק ההתחלה 🚀"));
+    box.appendChild(el("p", "", "הכלי שלכם הוא טעימה קטנה ממה שאפשר לבנות:"));
+    var ul = el("ul");
+    ["עוד כלים עם הלוגו והצבעים שלכם, מותאמים לעבודה שלכם",
+     "הטמעת הכלי בתוך האתר שלכם, שהלקוחות ישתמשו בו אצלכם",
+     "אין לכם אתר מלא? אשמח להכין לכם אחד"].forEach(function (t) { ul.appendChild(el("li", "", t)); });
+    box.appendChild(ul);
+    function wa(cls, label, msg, ev) {
+      var a = el("a", cls, label); a.href = "https://wa.me/972584049049?text=" + encodeURIComponent(msg);
+      a.target = "_blank"; a.rel = "noopener"; a.addEventListener("click", function () { ga(ev); }); box.appendChild(a);
+    }
+    var who = B.name ? " (" + B.name + ")" : "";
+    wa("hk-more-btn", "ספרו לי מה אפשר", "היי גילעד, ראיתי את הכלי הממותג שלי" + who + " ואשמח לשמוע על: ", "brand_more_click");
+    wa("hk-more-rec", "נהניתם? כתבו לי שתי שורות המלצה 💛", "היי גילעד, ההמלצה שלי על הכלי" + who + ": ", "brand_recommend_click");
+    main.parentNode.insertBefore(box, main.nextSibling);
   }
 
   function sendHeight() {
