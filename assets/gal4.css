@@ -1,0 +1,23 @@
+.g4-f{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.g4-f button,.g4 .field button{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #0a5cff;background:#fff;color:#0a3ea8;font:inherit;font-weight:700;cursor:pointer}
+.g4-f button[aria-pressed=true]{background:#0a5cff;color:#fff}
+.g4-list{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.g4-list li{background:#fff;color:#14213d;border:2px solid #ffd166;border-radius:14px;padding:12px}
+.g4-list li[hidden]{display:none}
+.g4-list .t{display:block;font-size:1.1rem}
+.g4-list summary{cursor:pointer;color:#0a3ea8;font-weight:700;padding:8px 0;min-height:40px}
+.g4-list p{color:#14213d}
+.g4-list li>button{min-height:40px;border:0;border-radius:10px;background:#ffd166;color:#14213d;font:inherit;font-weight:700;padding:6px 12px;margin-top:6px;cursor:pointer}
+.g4-pick{background:#fff3c4;color:#14213d;border-radius:14px;padding:14px;margin:10px 0;font-size:1.15rem}
+.g4-tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.g4-tags div{background:#fff;color:#14213d;border:2px dashed #0a5cff;border-radius:12px;padding:14px;text-align:center;font-weight:700;break-inside:avoid}
+.g4-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:0 auto;direction:ltr}
+.g4-board button{aspect-ratio:1;font-size:3rem;font-weight:800;background:#fff;color:#0a3ea8;border:3px solid #0a5cff;border-radius:14px;cursor:pointer}
+.g4-man{direction:ltr;text-align:center;background:#fff;color:#14213d;border-radius:14px;padding:8px;font-size:1.2rem;line-height:1.3}
+.g4-word{font-size:2rem;text-align:center;letter-spacing:.35em;font-weight:800}
+.g4-keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.g4-keys button{min-width:44px;min-height:44px;font:inherit;font-size:1.3rem;font-weight:800;border:2px solid #0a5cff;background:#fff;color:#0a3ea8;border-radius:10px;cursor:pointer}
+.g4-keys button:disabled{opacity:.35}
+@media print{.g4-f,.g4 .field,.g4-list li>button,.seo-txt,.seo-faq,.chesed-line,.k-hero .sub{display:none}.g4-list li{break-inside:avoid}.g4-list details p{display:block}}
+
+.g4-hide{-webkit-text-security:disc}
