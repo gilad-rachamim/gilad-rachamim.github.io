@@ -258,7 +258,7 @@ def page_html(p, verses, hub, by_n, m_data):
             '  <div class="pr-nav">%s<a class="btn btn-line" href="/kodesh/parasha/">פרשת השבוע הזה</a>%s</div>'
             % (near(n - 1, 'הקודמת'), near(n + 1, 'הבאה')),
             box.book_links(p, by_n),
-            '  <p>עוד לשבת: <a href="/kodesh/zmanim/">זמני כניסת ויציאת השבת</a> · <a href="/kodesh/birkat-hamazon/">ברכת המזון</a> · <a href="/kodesh/luach-ivri/">הלוח העברי</a>.</p>',
+            '  <p>עוד לשבת: <a href="/kodesh/zmanim/">זמני כניסת ויציאת השבת</a> · <a href="/kodesh/birkat-hamazon/">ברכת המזון</a> · <a href="/kodesh/luach-ivri/">הלוח העברי</a> · <a href="/kelim/hadpasa/dapei-tzvia/shabbat/">דפי צביעה לשבת</a>.</p>',
             '  <p class="disclaimer">דברי התורה נכתבו לדף הזה על פי פשט הכתובים, ובמקום שנזכר רש״י הוא נמסר בקצרה ובלשוננו. נוסח הפסוקים מאתר ספריא. מיזם חסד, בלי כוונת רווח.</p>',
             '</section>',
             '<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">',
