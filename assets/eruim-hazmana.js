@@ -13,7 +13,7 @@
   var DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
   var STORE = 'eruim-hazmana' + (FR ? '-fr' : '');
   var BASE_PATH = '/kelim/eruim/hazmana/';
-  var CREDIT = 'הזמנה כזאת בחינם: hakelim.com/kelim/eruim/hazmana';
+  var CREDIT = 'הוכן בחינם במיזם הכלים של גילעד רחמים · hakelim.com';
 
   // אישורי הגעה ולוח מעקב: Worker נפרד (tools/eruim-rsvp-worker). מקומית – wrangler dev על 8788.
   // השרת: קודם rsvp.hakelim.com (עובר גם ברשתות מסוננות שחוסמות workers.dev), ואם לא עונה – הכתובת הישנה.
@@ -721,6 +721,7 @@
     if (d.pl || d.ad) L.push(T('ניווט: ') + navUrl(d));
     if (!FR) L.push('ההזמנה המלאה' + (d.tel || (evts[d.k] && evts[d.k].sig === sigOf(raw)) ? ', אישור הגעה' : '') + ' והוספה ליומן: ' + guestUrl(raw));
     var s = signLines(d); if (s.length) { L.push(''); L.push(s.join(' · ')); }
+    L.push(''); L.push(T('ההזמנה הוכנה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד. להכנת הזמנה משלכם: ') + 'https://hakelim.com' + BASE_PATH + (FR ? 'fr/' : ''));
     return L.join('\n');
   }
   function telIntl(t) {
