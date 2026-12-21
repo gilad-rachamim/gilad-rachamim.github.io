@@ -602,8 +602,10 @@ function waGiftReady_(name, slug, when) {
   var motzash = Utilities.formatDate(when || new Date(), CFG.TZ, 'u') === '6';
   var g = GIFT_WA_LINK[slug];
   return (motzash ? 'שבוע טוב ומבורך! היי' : 'שלום') + (first ? ' ' + first : '') + ', כאן גילעד רחמים ממיזם הכלים 🙂\n' +
+    // פרשה (21.12.2026): הערכה כבר יצאה למייל, וקישור לדף ההרשמה מבלבל – בלי קישור
+    (slug === 'parasha' ? 'ערכת שולחן השבת שביקשת נשלחה אליך למייל. לא מוצאים? בדקו בספאם, או כתבו לי "ערכה" ואשלח לכאן.\n' :
     'ביקשת באתר ' + (g ? g[0] : 'את ' + (GIFT_WA[slug] || 'המתנה')) + ', והנה:\n' +
-    (g ? CFG.SITE + g[1] : giftUrl_(slug, 'pniya1')) + '\n' +
+    (g ? CFG.SITE + g[1] : giftUrl_(slug, 'pniya1')) + '\n') +
     'רוצים עוד מתנה, ומדי פעם כלים שימושיים? כתבו "כן".\n' +
     'בלי תשובה לא אכתוב שוב.';
 }
