@@ -1862,6 +1862,7 @@ function sipurimMiketzSend() {
 // מי שקיבל ב-21.12 מייל אחר – מקבל מ-23.12. מריצים מהעורך: yomShanaTest, yomShanaCount, yomShanaSend. ממשיך לבד בטריגר.
 var YS3_TAG = 'יום-שנה3';
 var YS3_DAY = '2026-12-21', YS3_LATE = '2026-12-23', YS3_END = '2026-12-27';
+var YS3_FIRST_DAY_SES = 150;   // ביום הראשון: רק SES, מעבר לסולם החימום ועד המספר הזה
 function yomShanaMail_(to, unsub) {
   var today = today_(), BR = '<br><br>';
   var link = '<a href="' + CFG.SITE + '/kelim/?utm_source=email&utm_medium=nurture&utm_campaign=yom-shana">hakelim.com/kelim</a>';
@@ -1876,7 +1877,7 @@ function yomShanaMail_(to, unsub) {
   return { to: to, subject: 'שלוש שנים עם הלם קרב קשה. ובקשה אחת', htmlBody: pre + html, body: toText(html), name: 'גילעד רחמים – מיזם הכלים' };
 }
 function yomShanaTest() {
-  sendOut_(yomShanaMail_(CFG.OWNER_EMAIL, unsubLink('test')));
+  sesSend_(yomShanaMail_(CFG.OWNER_EMAIL, unsubLink('test')));   // דרך אמזון, לבדיקת הגעה לתיבה
   log('yomShanaTest: נשלח לגילעד בלבד');
 }
 function yomShanaRun_(dryRun) {
@@ -1900,6 +1901,10 @@ function yomShanaRun_(dryRun) {
         if (d === day || (d === YS3_DAY && day < YS3_LATE)) later[em] = 1;
       }
     });
+    if (day === YS3_DAY && sesOn_()) {
+      var out = data.filter(function (r) { return String(r[C['הערות']] || '').indexOf(YS3_TAG + ' ' + YS3_DAY) > -1; }).length;
+      SES_LEFT = SERIES_LEFT = Math.max(0, YS3_FIRST_DAY_SES - out);
+    }
     var seen = {}, waiting = 0;
     for (var i = data.length - 1; i >= 1; i--) {
       var r = data[i], em = key(r);
