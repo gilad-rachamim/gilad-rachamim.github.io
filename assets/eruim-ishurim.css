@@ -58,3 +58,14 @@
 .ish-guest #ga-form .field input{width:100%;box-sizing:border-box}
 .ish-guest .eh-dash-h h1{font-size:1.8rem}
 @media (max-width:420px){.ish-stats,.ish-stats:has(#st-wait-box:not([hidden])){grid-template-columns:repeat(3,1fr)}.ish-yesno{grid-template-columns:1fr 1fr 1fr}}
+
+/* תמונת ההזמנה: בדף האורח ובלוח */
+.ish-invite{display:block;margin:0 auto 14px;max-width:460px}
+.ish-invite[hidden]{display:none}
+.ish-invite img{display:block;width:100%;height:auto;border-radius:12px}
+.ish-pic{margin-bottom:18px}
+.ish-pic img{display:block;max-width:180px;width:100%;height:auto;margin:0 auto 10px;border-radius:10px}
+.ish-pic img[hidden]{display:none}
+.ish-file{position:relative;cursor:pointer}
+.ish-file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.ish [data-picside][hidden],.ish #ev-pic-wa[hidden]{display:none}

@@ -44,6 +44,15 @@
     }
     return at(0);
   }
+  function imgUrl(id, img) { return API + '/img/' + id + '.jpg?v=' + encodeURIComponent(img.v); }
+  // הקישור ששולחים לאורחים: דף קטן בשרת עם תמונת ההזמנה בתצוגה המקדימה, שמעביר לדף האורח. תמיד בכתובת hakelim.com.
+  var SHARE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? API : 'https://rsvp.hakelim.com';
+  var HEB = 'אבגדהוזחטיךכלםמןנסעףפץצקרשת', LAT = 'abcdefghijklmnopqrstuvwxyzA';
+  function nameParam(n) { // שם בעברית: תו אחד לכל אות (h=) במקום שישה תווים (n=)
+    var s = String(n).trim().replace(/\s+/g, ' ');
+    if (!/^[\u05d0-\u05ea]([\u05d0-\u05ea \-]*[\u05d0-\u05ea])?$/.test(s)) return 'n=' + encodeURIComponent(s);
+    return 'h=' + s.split('').map(function (c) { return c === ' ' ? '_' : c === '-' ? '-' : LAT.charAt(HEB.indexOf(c)); }).join('');
+  }
   function copy(text, btn) {
     var done = function () { if (!btn) return; var o = btn.innerHTML; btn.textContent = 'הועתק ✓'; setTimeout(function () { btn.innerHTML = o; }, 1800); };
     var fb = function () { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); };
@@ -116,6 +125,8 @@
       document.title = titleOf(d) + ' – אישור הגעה';
       $('#ga-title').textContent = titleOf(d);
       $('#ga-when').textContent = whenText(d);
+      // עם תמונת הזמנה: ההזמנה בראש, מיד מתחתיה האישור, ופרטי האירוע אחריו
+      if (j.img) { var im = $('#ga-img'); if (im) { ga.insertBefore($('#ga-head'), $('#ga-links')); im.width = j.img.w; im.height = j.img.h; im.onload = function () { $('#ga-pic').hidden = false; }; im.src = imgUrl(eid, j.img); $('#ga-pic').href = im.src; } }
       $('#ga-place').textContent = [noNav(d.pl), noNav(d.ad)].filter(Boolean).join(', ');
       if (navQ(d) || navLink(d)) {
         $('#ga-waze').href = /waze\.com\//i.test(navLink(d)) ? navLink(d) : 'https://waze.com/ul?q=' + encodeURIComponent(navQ(d)) + '&navigate=yes';
@@ -184,8 +195,12 @@
   var srv = null, sending = false, drawn = ''; // הרשימה מהשרת, ושליחה שבדרך
   var form = $('#ish-form');
   function cur() { return st.evs[st.cur]; }
-  function guestBase(ev) { return location.origin + (ev.src === 'h' ? HAZ + 'v/' : BASE + 'a/') + '?e=' + ev.id; }
-  function personalUrl(ev, g) { return guestBase(ev) + '&g=' + g.c + '&n=' + encodeURIComponent(g.n); }
+  function guestBase(ev) { return location.origin + (ev.src === 'h' ? HAZ + 'v/' : BASE + 'a/') + '?e=' + ev.id; } // דף האורח עצמו
+  function inviteUrl(ev, more) {
+    var p = (ev.src === 'h' ? ['v=h'] : []).concat(more || []);
+    return SHARE + '/i/' + ev.id + (p.length ? '?' + p.join('&') : '');
+  }
+  function personalUrl(ev, g) { return inviteUrl(ev, ['g=' + g.c, nameParam(g.n)]); }
   function adminUrl(ev) { return location.origin + BASE + '?e=' + ev.id + '&t=' + ev.tok + (ev.src === 'h' ? '&src=h' : '') + (ev.t ? '&ttl=' + encodeURIComponent(ev.t) : ''); }
   function norm(s) { return String(s || '').replace(/["'״׳.,\-–()]/g, ' ').replace(/^\s*(משפחת|משפ׳|מש׳)\s+/, '').replace(/\s+/g, ' ').trim(); }
 
@@ -231,7 +246,7 @@
       .then(function (j) { take(ev, j); });
   }
   function sideName(i, L) { return (L || view()).sides[i - 1] || (i === 1 ? 'צד א׳' : 'צד ב׳'); }
-  function sideLink(ev, i) { return guestBase(ev) + '&s=' + i; }
+  function sideLink(ev, i) { return inviteUrl(ev, ['s=' + i]); }
   function inSide(sd) { return side === 'all' || +side === (sd || 0); }
   function redraw() { if (data) show(); else drawGuests(); }
 
@@ -287,7 +302,8 @@
   // ---------- הלוח ----------
   function openEv() {
     var ev = cur(); if (!ev) { newForm(); return; }
-    data = null; filter = 'all'; side = 'all'; srv = null; drawn = ''; round = {};
+    data = null; filter = 'all'; side = 'all'; srv = null; drawn = ''; round = {}; pic = { key: '', file: null }; picMsg('');
+    $('#pic-prev').removeAttribute('src'); $('#pic-prev').hidden = true; $('#ev-pic-wa').hidden = true;
     $('#g-side').value = String(ev.mySide || 0);
     document.querySelectorAll('#ev-tabs [data-f]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-f') === 'all' ? 'true' : 'false'); });
     $('#ev-title').textContent = ev.t || ev.title || 'טוען…'; $('#ev-when').textContent = ev.when || '';
@@ -309,7 +325,7 @@
       var j = r[0];
       data = j; ev.title = titleOf(j.d, ev); ev.when = whenText(j.d); save();
       // בלי לצייר מחדש כשאין שינוי, או באמצע בחירה/הקלדה (כדי שהתפריט לא ייסגר ביד)
-      var sig = JSON.stringify([j.d, j.answers, srv && srv.v, (ev.q || []).length]), a = document.activeElement;
+      var sig = JSON.stringify([j.d, j.answers, srv && srv.v, (ev.q || []).length, j.img]), a = document.activeElement;
       if (sig !== drawn && !(a && root.contains(a) && /^(SELECT|INPUT)$/.test(a.tagName))) { drawn = sig; show(); }
       if (listErr) { $('#ev-err').textContent = 'רשימת המוזמנים המשותפת לא נטענה. התשובות מעודכנות; נסו "רענון" בעוד רגע.'; $('#ev-err').hidden = false; }
     }, function (x) {
@@ -368,10 +384,11 @@
     $('#ev-edit').hidden = ev.src === 'h'; // הזמנה מהמחולל: עורכים שם, כדי לא לדרוס את פרטי ההזמנה
     $('#st-people').textContent = people(yes); $('#st-yes').textContent = yes.length; $('#st-maybe').textContent = maybe.length; $('#st-no').textContent = no.length;
     $('#st-wait').textContent = wait.length; $('#st-wait-box').hidden = !L.g.length; $('#tab-wait').hidden = !L.g.length;
-    var link = guestBase(ev), ul = $('#ev-list'), list;
+    var link = inviteUrl(ev), ul = $('#ev-list'), list;
     $('#ev-short').textContent = link.replace(/^https?:\/\//, '');
-    $('#ev-view').href = link;
-    var invite = titleOf(d, ev) + '\n' + whenText(d) + (noNav(d.pl) ? '\n' + noNav(d.pl) : '') + '\n\nנשמח לדעת אם תגיעו. אישור הגעה בלחיצה:\n';
+    $('#ev-view').href = guestBase(ev);
+    var invite = inviteText(ev, d);
+    drawPic(ev);
     $('#ev-wa').href = 'https://wa.me/?text=' + encodeURIComponent(invite + link);
     var rlink = side === '1' || side === '2' ? sideLink(ev, side) : link;
     $('#ev-remind').href = 'https://wa.me/?text=' + encodeURIComponent('תזכורת: ' + titleOf(d, ev) + ', ' + whenText(d) + ' 🎉\nעוד לא עניתם? כאן מאשרים הגעה בלחיצה: ' + rlink);
@@ -400,6 +417,85 @@
     drawGuests();
     showView('ev');
   }
+  function inviteText(ev, d) { return titleOf(d, ev) + '\n' + whenText(d) + (noNav(d.pl) ? '\n' + noNav(d.pl) : '') + '\n\nנשמח לדעת אם תגיעו. אישור הגעה בלחיצה:\n'; }
+
+  // ---------- תמונת ההזמנה ----------
+  // נשמרת בשרת (מוקטנת ל-JPEG), מופיעה בתצוגה המקדימה של כל קישור ובדף האורחים, ואפשר לשלוח אותה יחד עם ההודעה.
+  var pic = { key: '', file: null }; // הקובץ מוכן מראש: navigator.share דורש לחיצה טרייה
+  function canFiles() { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.jpg', { type: 'image/jpeg' })] })); } catch (e) { return false; } }
+  function drawPic(ev) {
+    var img = data && data.img, key = img ? ev.id + ':' + img.v : '';
+    $('#pic-prev').hidden = !img; $('#pic-del').hidden = !img;
+    $('#pic-pick-t').textContent = img ? 'להחליף תמונה' : '🖼 להעלות תמונת הזמנה';
+    if (img && $('#pic-prev').getAttribute('src') !== imgUrl(ev.id, img)) $('#pic-prev').src = imgUrl(ev.id, img);
+    if (pic.key !== key) {
+      pic = { key: key, file: null };
+      if (img && canFiles()) fetch(imgUrl(ev.id, img)).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        if (pic.key !== key) return;
+        pic.file = new File([b], 'hazmana.jpg', { type: 'image/jpeg' }); redraw();
+      }).catch(function () { if (pic.key === key) pic.key = ''; });
+    }
+    document.querySelectorAll('#ev-pic-wa, [data-picside]').forEach(function (b) { b.hidden = !pic.file; });
+    $('#pic-share-hint').hidden = !pic.file;
+  }
+  function sharePic(text, done) {
+    if (!pic.file) return;
+    navigator.share({ files: [pic.file], text: text }).then(function () { used('share_pic'); if (done) done(); }, function (x) {
+      if (x && x.name !== 'AbortError') alert('השיתוף לא הצליח בדפדפן הזה. אפשר לשלוח בכפתור הווטסאפ הרגיל.');
+    });
+  }
+  // הקטנה בטלפון לפני ההעלאה: JPEG עד 300KB בערך
+  function shrink(file, square) { // square: תמונה ריבועית עם כל ההזמנה, לתצוגה מקדימה גדולה בווטסאפ
+    return new Promise(function (ok, no) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onerror = function () { URL.revokeObjectURL(u); no(new Error('לא הצלחנו לקרוא את התמונה. בחרו קובץ JPG או PNG.')); };
+      im.onload = function () {
+        URL.revokeObjectURL(u);
+        var max = square ? 1080 : 1350, q = 0.9;
+        (function draw() {
+          var k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+          var w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+          c.width = square ? Math.max(w, h) : w; c.height = square ? Math.max(w, h) : h;
+          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+          if (square) { // השוליים בצבע הרקע של ההזמנה (לפי הפינה שלה)
+            x.drawImage(im, 2, 2, 1, 1, 0, 0, c.width, c.height);
+          }
+          x.drawImage(im, Math.round((c.width - w) / 2), Math.round((c.height - h) / 2), w, h);
+          c.toBlob(function (b) {
+            if (!b) return no(new Error('לא הצלחנו לעבד את התמונה'));
+            if (b.size <= 300 * 1024 || max <= 700) return ok(b);
+            if (q > 0.72) q -= 0.08; else max = Math.round(max * 0.85);
+            draw();
+          }, 'image/jpeg', q);
+        })();
+      };
+      im.src = u;
+    });
+  }
+  function picMsg(t) { var m = $('#pic-msg'); m.textContent = t; m.hidden = !t; }
+  $('#pic-file').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0], ev = cur(); e.target.value = '';
+    if (!file || !ev || !data) return;
+    picMsg('מעלים את התמונה…');
+    var up = function (b, og) {
+      return fetch(API + '/ev/' + ev.id + '/image?t=' + encodeURIComponent(ev.tok) + (og ? '&og=1' : ''), { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.img) throw new Error(j.error || 'ההעלאה לא הצליחה'); return j; }); }, function () { throw new Error(NET_ERR); });
+    };
+    Promise.all([shrink(file), shrink(file, true)]).then(function (b) {
+      return up(b[0]).then(function () { return up(b[1], true); });
+    }).then(function (j) {
+      if (cur() !== ev) return;
+      data.img = j.img; picMsg('התמונה נשמרה ✓ היא תופיע בתצוגה המקדימה של הקישורים ובדף האורחים.'); show(); used('image_up');
+    }, function (x) { picMsg((x && x.message) || 'ההעלאה לא הצליחה'); });
+  });
+  $('#pic-del').addEventListener('click', function () {
+    var ev = cur(); if (!ev || !data || !confirm('להסיר את תמונת ההזמנה?')) return;
+    api('/ev/' + ev.id + '/noimage?t=' + encodeURIComponent(ev.tok), {}).then(function () { data.img = null; picMsg('התמונה הוסרה'); show(); }, function (x) { picMsg(x.message); });
+  });
+  $('#ev-pic-wa').addEventListener('click', function () { if (data) sharePic(inviteText(cur(), data.d) + inviteUrl(cur())); });
+  document.querySelectorAll('[data-picside]').forEach(function (b) {
+    b.addEventListener('click', function () { if (data) sharePic(inviteText(cur(), data.d) + sideLink(cur(), +b.getAttribute('data-picside'))); });
+  });
   // סינון וסיכום לפי צד (מופיע רק כשמשתמשים בצדדים)
   function drawSides(L, m, own) {
     var A = answers(), on = L.sides[0] || L.sides[1] || L.g.some(function (g) { return g.sd; }) || A.some(function (a) { return a.s; });
@@ -448,7 +544,7 @@
   });
   $('#ev-refresh').addEventListener('click', function () { drawn = ''; load(); used('refresh'); });
   $('#ev-edit').addEventListener('click', function () { if (data) newForm(cur()); });
-  $('#ev-copy').addEventListener('click', function (e) { copy(guestBase(cur()), e.currentTarget); used('copy_link'); });
+  $('#ev-copy').addEventListener('click', function (e) { copy(inviteUrl(cur()), e.currentTarget); used('copy_link'); });
   $('#ev-wa').addEventListener('click', function () { used('share_wa'); });
   $('#ev-remind').addEventListener('click', function () { used('remind_all'); });
   $('#ev-self').addEventListener('click', function () { used('self'); });
@@ -547,6 +643,7 @@
         var href = waHref(ev, g, a, d), lbl = (a || g.s) ? 'תזכורת' : 'הזמנה';
         act = href ? '<a class="go" href="' + href + '" target="_blank" rel="noopener" data-wa="' + g.c + '"><svg class="ic"><use href="#wa"/></svg> ' + lbl + '</a>'
           : '<button class="go line" type="button" data-copy="' + g.c + '">העתקת קישור</button>';
+        if (pic.file) act = '<button class="go line" type="button" data-pic="' + g.c + '" aria-label="' + lbl + ' עם תמונת ההזמנה ל' + esc(g.n) + '">🖼 עם תמונה</button>' + act;
         if (a) act = chip(a) + act;
       } else if (a) act = chip(a);
       if (g.s && needs(g, m)) meta.push('נשלח ' + dm(g.s));
@@ -597,6 +694,9 @@
       var c = b.getAttribute('data-del');
       var del = view().g.filter(function (x) { return x.c === c; })[0];
       if (del && confirm('להסיר את ' + del.n + ' מהרשימה? ההסרה תהיה גם אצל בן או בת הזוג.')) push([{ op: 'del', c: c }]);
+    } else if (b.hasAttribute('data-pic')) {
+      var pc = b.getAttribute('data-pic'), pg = view().g.filter(function (x) { return x.c === pc; })[0];
+      if (pg && data) sharePic(waText(ev, pg, matchGuests()[pc], data.d), function () { markSent(pc); });
     } else if (b.hasAttribute('data-copy')) {
       var g = view().g.filter(function (x) { return x.c === b.getAttribute('data-copy'); })[0];
       if (g) { copy(personalUrl(ev, g), b); used('copy_personal'); }
