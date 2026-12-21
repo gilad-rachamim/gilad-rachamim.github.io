@@ -1858,6 +1858,91 @@ function sipurimMiketzSend() {
   try { SERIES_RUN = true; return parashaSendOnce_('2026-12-12', false, sipurimMiketzMail_, 'sipurim-miketz'); }
   finally { lock.releaseLock(); }
 }
+// משלוח חד-פעמי (21.12.2026): שלוש שנים לפציעה – לכל מי שהסכים לדיוור, פעם אחת לכתובת (סימון בעמודת הערות).
+// מי שקיבל ב-21.12 מייל אחר – מקבל מ-23.12. מריצים מהעורך: yomShanaTest, yomShanaCount, yomShanaSend. ממשיך לבד בטריגר.
+var YS3_TAG = 'יום-שנה3';
+var YS3_DAY = '2026-12-21', YS3_LATE = '2026-12-23', YS3_END = '2026-12-27';
+function yomShanaMail_(to, unsub) {
+  var today = today_(), BR = '<br><br>';
+  var link = '<a href="' + CFG.SITE + '/kelim/?utm_source=email&utm_medium=nurture&utm_campaign=yom-shana">hakelim.com/kelim</a>';
+  var pre = '<div style="display:none;max-height:0;overflow:hidden;opacity:0">נפצעתי בחאן יונס, ומזה נולדו הכלים שקיבלתם בחינם' + new Array(61).join('&zwnj;&nbsp;') + '</div>';
+  var inner = 'שלום,' + BR + (today === YS3_DAY ? 'היום לפני שלוש שנים, ב-21.12.2023,' : 'השבוע מלאו שלוש שנים. ב-21.12.2023') + ' נפצעתי קשה בחאן יונס.<br>' +
+    'מאז אני חי עם הלם קרב קשה, ונושא את זה בשביל כל עם ישראל.<br>' +
+    'מתוך זה נולד מיזם הכלים: בחינם, בלי הרשמה ובלי פרסומות. מיזם חסד, בלי כוונת רווח.' + BR +
+    'ביום הזה יש לי בקשה אחת:<br>בחרו כלי אחד, ושלחו אותו לאדם אחד שהוא יכול לעזור לו.<br>' + link + BR +
+    'אם שלחתם, אשמח לשמוע למי.<br>תודה שאתם איתי,<br>גילעד';
+  var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65">' + shorten(inner) +
+    (unsub ? BR + '<div style="font-size:12px;color:#888"><a href="' + unsub + '" style="color:#888">להסרה מרשימת הדיוור</a></div>' : '') + '</div>';
+  return { to: to, subject: 'שלוש שנים עם הלם קרב קשה. ובקשה אחת', htmlBody: pre + html, body: toText(html), name: 'גילעד רחמים – מיזם הכלים' };
+}
+function yomShanaTest() {
+  sendOut_(yomShanaMail_(CFG.OWNER_EMAIL, unsubLink('test')));
+  log('yomShanaTest: נשלח לגילעד בלבד');
+}
+function yomShanaRun_(dryRun) {
+  dryRun = dryRun !== false;
+  var now = new Date(), day = today_(), sent = [];
+  if (day < YS3_DAY || day > YS3_END) { log('yomShana: מחוץ לחלון השליחה (' + day + ')'); return sent; }
+  if (!dryRun && isShabbatOrHoliday(now)) return sent;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) { log('yomShana: ריצה אחרת פעילה, יוצא'); if (!dryRun) yomShanaNext_(10); return sent; }
+  try {
+    SERIES_RUN = true; SERIES_START = Date.now(); STOP_BY_TIME = false; startBudget_();
+    var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS), data = sh.getDataRange().getValues();
+    var blocked = removedEmails_(data), skip = {}, later = {}, todo = [];
+    var key = function (r) { return String(r[C['מייל']] || '').trim().toLowerCase(); };
+    data.slice(1).forEach(function (r) {   // לפי כתובת, בכל השורות שלה
+      var em = key(r), note = String(r[C['הערות']] || ''), last = r[C['נשלח לאחרונה']];
+      if (note.indexOf(YS3_TAG) > -1 || note.indexOf('מייל נכשל') > -1 || r[C['סטטוס']] === 'לא רלוונטי') skip[em] = 1;
+      if (note.indexOf(PENDING) > -1) later[em] = 1;
+      if (last instanceof Date) {
+        var d = Utilities.formatDate(last, CFG.TZ, 'yyyy-MM-dd');
+        if (d === day || (d === YS3_DAY && day < YS3_LATE)) later[em] = 1;
+      }
+    });
+    var seen = {}, waiting = 0;
+    for (var i = data.length - 1; i >= 1; i--) {
+      var r = data[i], em = key(r);
+      if (r[C['הסכמה לדיוור']] !== 'כן' || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/.test(em) || em === CFG.OWNER_EMAIL) continue;
+      if (seen[em] || skip[em] || blocked[em] || isBlocked_({ email: em })) continue;
+      seen[em] = 1;
+      if (later[em]) waiting++; else todo.push(i);
+    }
+    log('yomShana: מוכנים ' + todo.length + ', למועד מאוחר ' + waiting + ', תקציב ' + SERIES_LEFT + ' (מתוכו אמזון ' + SES_LEFT + ')');
+    if (dryRun) return todo;
+    for (var j = 0; j < todo.length; j++) {
+      var n = todo[j], row = data[n];
+      if (!takeSeries_()) break;
+      var cell = sh.getRange(n + 1, C['הערות'] + 1), old = String(cell.getValue() || '');
+      cell.setValue(addNote_(old, YS3_TAG + ' ' + day));   // מסמנים לפני השליחה, כדי שלא יישלח פעמיים
+      try {
+        sendOut_(yomShanaMail_(key(row), unsubLink(row[C['טוקן']])));
+        sh.getRange(n + 1, C['נשלח לאחרונה'] + 1).setValue(new Date());
+        sent.push(n + 1);
+      } catch (err) {
+        if (err.sesCode === 400 || /invalid (to|recipient|email)/i.test(String(err))) cell.setValue(addNote_(old, YS3_TAG + ' נכשל'));
+        log('yomShana, שורה ' + (n + 1) + ': ' + err);
+      }
+    }
+    var left = todo.length - j;
+    log('yomShana: נשלחו ' + sent.length + ', נשארו ' + left + ', למועד מאוחר ' + waiting);
+    if (left > 0 && STOP_BY_TIME) yomShanaNext_(10);                       // מגבלת 6 הדקות: ממשיכים עוד מעט
+    else if (left > 0 || waiting > 0) yomShanaNext_(0);                    // נגמרה המכסה או מחכים למועד: מחר ב-07:00
+    else yomShanaClear_();
+    return sent;
+  } finally { lock.releaseLock(); }
+}
+function yomShanaClear_() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'yomShanaSend') ScriptApp.deleteTrigger(t); });
+}
+function yomShanaNext_(minutes) {   // 0 = מחר ב-07:00, לפני הסדרה היומית
+  yomShanaClear_();
+  var at = minutes ? new Date(Date.now() + minutes * 60000) : new Date(Utilities.formatDate(addDays(new Date(), 1), CFG.TZ, "yyyy-MM-dd'T'07:00:00") + '+02:00');
+  ScriptApp.newTrigger('yomShanaSend').timeBased().at(at).create();
+}
+function yomShanaCount() { return yomShanaRun_(true).length; }
+function yomShanaSend() { return yomShanaRun_(false).length; }
+
 // "איך היה?": פעם אחת לכל כתובת, ביום ראשון שאחרי שבת שבה כבר הייתה לה ערכה, ולפחות יומיים מההרשמה
 function parashaFeedback_(dryRun) {
   dryRun = dryRun === true;
