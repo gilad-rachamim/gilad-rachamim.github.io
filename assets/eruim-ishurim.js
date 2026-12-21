@@ -125,7 +125,8 @@
       document.title = titleOf(d) + ' – אישור הגעה';
       $('#ga-title').textContent = titleOf(d);
       $('#ga-when').textContent = whenText(d);
-      if (j.img) { var im = $('#ga-img'); if (im) { im.width = j.img.w; im.height = j.img.h; im.onload = function () { $('#ga-pic').hidden = false; }; im.src = imgUrl(eid, j.img); $('#ga-pic').href = im.src; } }
+      // עם תמונת הזמנה: ההזמנה בראש, מיד מתחתיה האישור, ופרטי האירוע אחריו
+      if (j.img) { var im = $('#ga-img'); if (im) { ga.insertBefore($('#ga-head'), $('#ga-links')); im.width = j.img.w; im.height = j.img.h; im.onload = function () { $('#ga-pic').hidden = false; }; im.src = imgUrl(eid, j.img); $('#ga-pic').href = im.src; } }
       $('#ga-place').textContent = [noNav(d.pl), noNav(d.ad)].filter(Boolean).join(', ');
       if (navQ(d) || navLink(d)) {
         $('#ga-waze').href = /waze\.com\//i.test(navLink(d)) ? navLink(d) : 'https://waze.com/ul?q=' + encodeURIComponent(navQ(d)) + '&navigate=yes';
@@ -444,17 +445,22 @@
     });
   }
   // הקטנה בטלפון לפני ההעלאה: JPEG עד 300KB בערך
-  function shrink(file) {
+  function shrink(file, square) { // square: תמונה ריבועית עם כל ההזמנה, לתצוגה מקדימה גדולה בווטסאפ
     return new Promise(function (ok, no) {
       var u = URL.createObjectURL(file), im = new Image();
       im.onerror = function () { URL.revokeObjectURL(u); no(new Error('לא הצלחנו לקרוא את התמונה. בחרו קובץ JPG או PNG.')); };
       im.onload = function () {
         URL.revokeObjectURL(u);
-        var max = 1350, q = 0.9;
+        var max = square ? 1080 : 1350, q = 0.9;
         (function draw() {
           var k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
-          c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
-          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+          var w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+          c.width = square ? Math.max(w, h) : w; c.height = square ? Math.max(w, h) : h;
+          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+          if (square) { // השוליים בצבע הרקע של ההזמנה (לפי הפינה שלה)
+            x.drawImage(im, 2, 2, 1, 1, 0, 0, c.width, c.height);
+          }
+          x.drawImage(im, Math.round((c.width - w) / 2), Math.round((c.height - h) / 2), w, h);
           c.toBlob(function (b) {
             if (!b) return no(new Error('לא הצלחנו לעבד את התמונה'));
             if (b.size <= 300 * 1024 || max <= 700) return ok(b);
@@ -471,9 +477,12 @@
     var file = e.target.files && e.target.files[0], ev = cur(); e.target.value = '';
     if (!file || !ev || !data) return;
     picMsg('מעלים את התמונה…');
-    shrink(file).then(function (b) {
-      return fetch(API + '/ev/' + ev.id + '/image?t=' + encodeURIComponent(ev.tok), { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b })
+    var up = function (b, og) {
+      return fetch(API + '/ev/' + ev.id + '/image?t=' + encodeURIComponent(ev.tok) + (og ? '&og=1' : ''), { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.img) throw new Error(j.error || 'ההעלאה לא הצליחה'); return j; }); }, function () { throw new Error(NET_ERR); });
+    };
+    Promise.all([shrink(file), shrink(file, true)]).then(function (b) {
+      return up(b[0]).then(function () { return up(b[1], true); });
     }).then(function (j) {
       if (cur() !== ev) return;
       data.img = j.img; picMsg('התמונה נשמרה ✓ היא תופיע בתצוגה המקדימה של הקישורים ובדף האורחים.'); show(); used('image_up');

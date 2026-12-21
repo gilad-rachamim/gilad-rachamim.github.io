@@ -15,7 +15,7 @@
 <div class="eh-guest ish-guest">
   <div id="ga" hidden>
     <a id="ga-pic" class="ish-invite" target="_blank" rel="noopener" hidden><img id="ga-img" alt="תמונת ההזמנה"></a>
-    <header class="eh-dash-h">
+    <header class="eh-dash-h" id="ga-head">
       <p class="eh-hint">הוזמנתם</p>
       <h1 id="ga-title"></h1>
       <p id="ga-when" class="note"></p>
@@ -34,8 +34,8 @@
           <label class="eh-choice" id="ga-maybe-l"><input type="radio" name="ok" value="2"> אולי</label>
           <label class="eh-choice"><input type="radio" name="ok" value="0"> לא נוכל</label>
         </div>
-        <div class="field"><label for="ga-n">השם שלכם</label><input id="ga-n" name="n" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="משפחת לוי"></div>
         <div class="field" id="ga-cwrap"><label for="ga-c">כמה תגיעו? (כולל ילדים)</label><input id="ga-c" name="c" type="number" min="1" max="30" inputmode="numeric" placeholder="למשל: 1, 2 או 5"></div>
+        <div class="field"><label for="ga-n">השם שלכם</label><input id="ga-n" name="n" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="משפחת לוי"></div>
         <div class="field"><label for="ga-note">הערה <span class="opt">(לא חובה)</span></label><input id="ga-note" name="note" type="text" maxlength="200" placeholder="למשל: מנה צמחונית, נגיע מאוחר"></div>
         <div class="hp" aria-hidden="true"><label>אל תמלאו <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="eh-err" id="ga-err" hidden></p>

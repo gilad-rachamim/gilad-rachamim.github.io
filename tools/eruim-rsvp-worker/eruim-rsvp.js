@@ -20,6 +20,7 @@ import { DurableObject } from 'cloudflare:workers';
 //
 // תמונת ההזמנה (ציבורית למי שיש לו את הקישור, נמחקת עם האירוע):
 //   POST /ev/:id/image?t=<tok>  (גוף: JPEG)              -> {img}       העלאה / החלפה
+//   POST /ev/:id/image?t=<tok>&og=1                      -> {img}       תמונה ריבועית לתצוגה המקדימה (אחרי ההעלאה)
 //   POST /ev/:id/noimage?t=<tok>                         -> {ok}        הסרה
 //   GET  /img/:id.jpg                                    -> התמונה
 //   GET  /i/:id?s=&g=&n=|h=&v=h                          -> דף קטן עם תצוגה מקדימה לווטסאפ (og) שמעביר לדף האורח
@@ -43,10 +44,10 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     let res;
     try {
-      const pic = url.pathname.match(/^\/img\/([a-z0-9]{6,12})\.jpg$/);
+      const pic = url.pathname.match(/^\/img\/([a-z0-9]{6,12})(-og)?\.jpg$/);
       const inv = url.pathname.match(/^\/i\/([a-z0-9]{6,12})\/?$/);
       if (req.method === 'GET' || req.method === 'HEAD') {
-        if (pic) return await getImage(pic[1], env);
+        if (pic) return await getImage(pic[1], !!pic[2], env);
         if (inv) return await invitePage(inv[1], url, env);
       }
       const m = url.pathname.match(/^\/ev(?:\/([a-z0-9]{6,12}))?(?:\/(rsvp|admin|update|delete|list|image|noimage))?\/?$/);
@@ -245,11 +246,11 @@ async function admin(id, action, url, req, env) {
   if (action === 'admin' && req.method === 'GET') return json({ d: ev.d, created: ev.created, answers: ev.answers, exp: KEEP_DAYS, img: ev.img || null });
   if (action === 'list' && req.method === 'GET') return json(await listStub(env, id).read());
   if (req.method !== 'POST') return json({ error: 'not found' }, 404);
-  if (action === 'image') return putImage(ev, req, env);
+  if (action === 'image') return putImage(ev, url.searchParams.get('og') === '1', req, env);
   if (action === 'noimage') {
     delete ev.img;
     await save(env, ev);
-    await env.ERSVP.delete(imgKey(id));
+    await dropImages(env, id);
     return json({ ok: true });
   }
   const b = (await readJson(req)) || {};
@@ -264,18 +265,22 @@ async function admin(id, action, url, req, env) {
     ev.d = d;
     await save(env, ev);
     if (moved && ev.img) { // התמונה נמחקת יחד עם האירוע
-      const buf = await env.ERSVP.get(imgKey(id), 'arrayBuffer');
-      if (buf) await env.ERSVP.put(imgKey(id), buf, { expirationTtl: ttlFor(d) });
+      for (const key of [imgKey(id), ogKey(id)]) {
+        const buf = await env.ERSVP.get(key, 'arrayBuffer');
+        if (buf) await env.ERSVP.put(key, buf, { expirationTtl: ttlFor(d) });
+      }
     }
     await listStub(env, id).expire(listExpiry(d));
     return json({ ok: true });
   }
-  if (action === 'delete') { await listStub(env, id).wipe(); await env.ERSVP.delete(evKey(id)); await env.ERSVP.delete(imgKey(id)); return json({ ok: true }); }
+  if (action === 'delete') { await listStub(env, id).wipe(); await env.ERSVP.delete(evKey(id)); await dropImages(env, id); return json({ ok: true }); }
   return json({ error: 'not found' }, 404);
 }
 
 // ---------- תמונת ההזמנה ----------
 const imgKey = id => 'img:' + id;
+const ogKey = id => 'imgog:' + id;
+const dropImages = (env, id) => Promise.all([env.ERSVP.delete(imgKey(id)), env.ERSVP.delete(ogKey(id))]);
 // רוחב וגובה מתוך כותרות ה-JPEG עצמו
 function jpegSize(a) {
   if (a.length < 4 || a[0] !== 0xff || a[1] !== 0xd8 || a[2] !== 0xff) return null;
@@ -292,7 +297,7 @@ function jpegSize(a) {
   }
   return null;
 }
-async function putImage(ev, req, env) {
+async function putImage(ev, og, req, env) {
   const rl = await rateLimit(req, env, 'img', LIM.rsvp);
   if (rl) return rl;
   if (+(req.headers.get('Content-Length') || 0) > IMG_MAX) return json({ error: 'התמונה גדולה מדי' }, 413);
@@ -300,13 +305,19 @@ async function putImage(ev, req, env) {
   if (buf.byteLength > IMG_MAX) return json({ error: 'התמונה גדולה מדי' }, 413);
   const size = jpegSize(new Uint8Array(buf));
   if (!size) return json({ error: 'הקובץ אינו תמונת JPEG תקינה' }, 400);
-  ev.img = { w: size.w, h: size.h, v: Date.now().toString(36) };
-  await env.ERSVP.put(imgKey(ev.id), buf, { expirationTtl: ttlFor(ev.d) });
+  if (og) {
+    if (!ev.img) return json({ error: 'קודם מעלים את תמונת ההזמנה' }, 400);
+    ev.img.og = { w: size.w, h: size.h };
+  } else {
+    ev.img = { w: size.w, h: size.h, v: Date.now().toString(36) };
+    await env.ERSVP.delete(ogKey(ev.id)); // התצוגה המקדימה הישנה לא מתאימה לתמונה החדשה
+  }
+  await env.ERSVP.put(og ? ogKey(ev.id) : imgKey(ev.id), buf, { expirationTtl: ttlFor(ev.d) });
   await save(env, ev);
   return json({ ok: true, img: ev.img });
 }
-async function getImage(id, env) {
-  const buf = await env.ERSVP.get(imgKey(id), 'arrayBuffer');
+async function getImage(id, og, env) {
+  const buf = await env.ERSVP.get(og ? ogKey(id) : imgKey(id), 'arrayBuffer');
   const h = { 'Access-Control-Allow-Origin': '*' };
   if (!buf) return new Response('not found', { status: 404, headers: Object.assign(h, { 'Cache-Control': 'no-store' }) });
   return new Response(buf, { headers: Object.assign(h, { 'Content-Type': 'image/jpeg', 'Content-Length': String(buf.byteLength), 'Cache-Control': 'public, max-age=3600', 'X-Robots-Tag': 'noindex' }) });
@@ -355,7 +366,8 @@ async function invitePage(id, url, env) {
   const dt = d ? d.dt.split('-') : null;
   const title = dt ? name + ' · ' + +dt[2] + '.' + +dt[1] + '.' + dt[0] : name;
   const desc = (d ? [whenText(d), noUrl(d.pl)].filter(Boolean).join(' · ') + '. ' : '') + 'לחצו לאישור הגעה.';
-  const img = ev && ev.img ? { url: url.origin + '/img/' + id + '.jpg?v=' + ev.img.v, w: ev.img.w, h: ev.img.h } : OG_FALLBACK;
+  const sq = ev && ev.img && ev.img.og;
+  const img = ev && ev.img ? { url: url.origin + '/img/' + id + (sq ? '-og' : '') + '.jpg?v=' + ev.img.v, w: (sq || ev.img).w, h: (sq || ev.img).h } : OG_FALLBACK;
   const meta = (k, v) => '<meta property="' + k + '" content="' + escHtml(v) + '">';
   const js = JSON.stringify(target).replace(/</g, '\\u003c');
   const html = '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
