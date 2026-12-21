@@ -3,7 +3,7 @@
 .g24-card h3{margin:0 0 6px;color:#0a3fb5;font-size:1.15rem}
 .g24-card p{margin:6px 0;color:#14213d;line-height:1.7}
 .g24-card ul{margin:6px 0;padding-inline-start:18px;line-height:1.8}
-.g24-past{opacity:.65;border-color:#8a94a6}
+.g24-past{background:#eef0f4;border-color:#8a94a6}
 .g24-left{font-weight:800;background:#fff3cd;border-radius:8px;padding:6px 8px}
 .g24-btn{display:inline-flex;align-items:center;min-height:44px;border:2px solid #0a5cff;border-radius:10px;padding:6px 14px;background:#fff;color:#0a3fb5;font-weight:700;text-decoration:none;box-sizing:border-box}
 .g24-m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math",Cambria,serif;font-size:1.2rem;white-space:nowrap;max-width:100%}
