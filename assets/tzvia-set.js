@@ -6,6 +6,7 @@
   var row = document.getElementById('dz-mrow');
   function body(i) { var p = set[i][2]; return typeof p === 'function' ? p(det) : p; }
   function svg(inner, w, label) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" ' + (label ? 'role="img" aria-label="' + label + '"' : 'aria-hidden="true"') + '><g ' + S + ' stroke-width="' + w + '">' + inner + '</g></svg>'; }
+  pick.textContent = '';  // מוחק את שומרי המקום שמונעים קפיצת עמוד
   set.forEach(function (p, i) { var b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.innerHTML = svg(body(i), 8) + '<span>' + p[1] + '</span>'; pick.appendChild(b); });
   function draw() {
     [].forEach.call(pick.children, function (b, i) { b.setAttribute('aria-pressed', i === cur); });
