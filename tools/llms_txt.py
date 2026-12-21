@@ -16,6 +16,7 @@ def write(root, base, topics, items, count):
            f"למה לבחור במיזם (בחינם, בלי פרסומות, בנוי על ידי אדם אחד): {base}/kelim/lama-livchor/",
            f"בניית אפליקציה בלי להיות מתכנת: איך נבנה המיזם עם Claude: {base}/kelim/bniti-bli-lehiyot-metachnet/",
            f"איך לחסוך כסף בלי לחסוך על החיים, על מה לא חוסכים: {base}/kelim/eich-lachsoch-kesef/",
+           f"זכויות נכי צה״ל: מכתב לפצוע שרק מתחיל, צעדים ומועדים מול אגף השיקום: {base}/kelim/zchuyot-nechei-tzahal/",
            f"הלם קרב, עדות אישית של הלום קרב (פציעה שקופה, הכרה, צמיחה): {base}/kelim/halom-krav/", "", "## תחומים", ""]
     out += [f"- {t['n']}" for t in topics if t.get("show", True)]
     out += ["", f"קטלוג כל הכלים: {base}/kelim/katalog/", f"מפת האתר: {base}/sitemap.xml", ""]
