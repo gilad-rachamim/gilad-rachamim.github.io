@@ -9,7 +9,7 @@
     var tools = [].map.call(f.querySelectorAll("input[name=tool]:checked"), function (i) { return i.value; });
     var pl = $("[data-o-plan]"), plan = pl ? pl.value : "", max = plan === "290" ? 1 : 3;
     var name = $("[data-o-name]").value.trim(), tel = $("[data-o-phone]").value.trim();
-    var msg = "Bonjour Gilad, je viens de la page : " + (f.getAttribute("data-o-from") || "Calculateur pour experts-comptables") + " et j’aimerais voir un aperçu à mes couleurs.\n" +
+    var msg = "Bonjour Gilad Rachamim, je viens de la page : " + (f.getAttribute("data-o-from") || "Calculateur pour experts-comptables") + " et j’aimerais voir un aperçu à mes couleurs.\n" +
       (plan ? "Formule : " + plans[plan] + "\n" : "") + "Outils : " + (tools.join(", ") || "Pas encore choisi") +
       "\nNom du cabinet : " + (name || "—") + "\nWhatsApp pour les demandes : " + (tel || "—") +
       "\nSite : " + $("[data-o-site]").value + "\nCouleur : " + $("[data-o-color]").value +

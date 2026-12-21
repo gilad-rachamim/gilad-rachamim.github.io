@@ -171,7 +171,7 @@ def free_block(live, button):
 FILTERS = (("all", "הכול"), ("kodesh", "יהדות ולימוד"), ("kesef", "כסף ועבודה"),
            ("mishpacha", "בית ומשפחה"), ("kehila", "קהילה ושימושי"))
 CALL_H = "אם יש אפליקציה שלוקחת לכם כסף היום – דברו איתי ואשתדל להכין לכם חלק מהמיזם"
-CALL_WA = "https://wa.me/972584049049?text=" + urllib.parse.quote("שלום גילעד, יש אפליקציה שאני משלם עליה, ורציתי לדבר איתך: ")
+CALL_WA = "https://wa.me/972584049049?text=" + urllib.parse.quote("שלום גילעד רחמים, יש אפליקציה שאני משלם עליה, ורציתי לדבר איתך: ")
 
 
 def shot_img(app, cls):

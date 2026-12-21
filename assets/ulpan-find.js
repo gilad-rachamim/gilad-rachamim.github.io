@@ -175,7 +175,7 @@
     o.appendChild(el('p', 'ulw-offer-t', 'רוצים שההקלטה תקבל גם פנים? נשמח להכין לכם קליפ תמונות מושקע (עד 10 תמונות והקדשה), ב־150 ₪ סמליים שמכסים את ההכנה בלבד.'));
     o.appendChild(el('p', 'ulw-offer-f', 'ההקלטה והקליפ הפשוט בחינם.'));
     var a = el('a', 'btn btn-gold', '📸 לשלוח תמונות בוואטסאפ'); a.target = '_blank'; a.rel = 'noopener';
-    a.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('היי גילעד, אשמח לקליפ תמונות מושקע (150 ₪). השיר: ' + name + '. שולח/ת עכשיו את התמונות וההקדשה.');
+    a.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('היי גילעד רחמים, אשמח לקליפ תמונות מושקע (150 ₪). השיר: ' + name + '. שולח/ת עכשיו את התמונות וההקדשה.');
     a.onclick = function () {
       track('ulpan_web_offer150');
       ensureId().then(function () { window.fetch(HUB + '/kf/web/ev', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Web': store.id + '.' + store.sig }, body: '{"k":"offer150"}' }).catch(function () {}); }).catch(function () {});

@@ -85,7 +85,7 @@ MSG_OFFICE = """בשמחה! הכנתי לכם דף קצר עם שלוש האפש
 קחו את הזמן, ואם יש שאלה אני כאן.
 
 מיזם חסד, בלי כוונת רווח.
-גילעד"""
+גילעד רחמים"""
 
 
 def load(slug, kind):
@@ -98,7 +98,7 @@ def load(slug, kind):
 
 
 def wa(name, t):
-    txt = "היי גילעד, כאן %s. מעניין אותנו: %s (%s ₪)." % (name, t["name"], t["p"])
+    txt = "היי גילעד רחמים, כאן %s. מעניין אותנו: %s (%s ₪)." % (name, t["name"], t["p"])
     return "https://wa.me/%s?text=%s" % (GILAD_WA, urllib.parse.quote(txt))
 
 
@@ -170,7 +170,7 @@ def build(slug, kind=None, card=True):
             " best" if t.get("best") else "", '<span class="bo-rib">★ %s</span>' % e(t["best"]) if t.get("best") else "",
             e(t["small"]), e(t["name"]), t["p"], e(t["line"]), mock(K, t, logo_url, qr_url),
             "".join("<li>%s</li>" % e(x) for x in t["li"]), t["p"], e(wa(name, t)), t["p"], PAY[t["p"]])
-    ask = "https://wa.me/%s?text=%s" % (GILAD_WA, urllib.parse.quote("היי גילעד, כאן %s. יש לי שאלה על השדרוגים:" % name))
+    ask = "https://wa.me/%s?text=%s" % (GILAD_WA, urllib.parse.quote("היי גילעד רחמים, כאן %s. יש לי שאלה על השדרוגים:" % name))
     page = head + GA % {"slug": slug} + """</head>
 <body class="bo hk-brand-offer" data-brand="%s" style="%s">
 <header class="bo-hero bo-wrap">%s<div><span class="bo-kick">%s · %s</span></div><h1>%s</h1><p>%s</p></header>
@@ -199,7 +199,7 @@ def build(slug, kind=None, card=True):
     mp = SRC_B / slug / "offer-message.txt"
     if not mp.exists():
         mp.write_text(msg + "\n", encoding="utf-8")
-    log("קישור:", link, "\nנוסח ההודעה (לאישור גילעד לפני שליחה):", mp)
+    log("קישור:", link, "\nנוסח ההודעה (לאישור גילעד רחמים לפני שליחה):", mp)
     return mb.check()
 
 
@@ -233,7 +233,7 @@ MSG = """בשמחה! הכנתי לכם דף קצר עם שלוש האפשרוי�
 קחו את הזמן, ואם יש שאלה אני כאן.
 
 מיזם חסד, בלי כוונת רווח.
-גילעד"""
+גילעד רחמים"""
 
 
 def main():

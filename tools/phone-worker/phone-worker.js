@@ -463,7 +463,7 @@ function decide(v, sponsor = '', news = null) {
     if (v[`r${r}`] === undefined) {
       return { text: readRecord(['אחרי הצפצוף אמרו את השם ומספר הטלפון ובמה אפשר לעזור. למשל פקס דחוף. בסיום הקישו סולמית'], `r${r}`, `${Date.now()}`) };
     }
-    return { text: after(['ההודעה נשמרה. תודה. גילעד יחזור אליכם בהקדם']), event: 'message' };
+    return { text: after(['ההודעה נשמרה. תודה. גילעד רחמים יחזור אליכם בהקדם']), event: 'message' };
   }
   return { text: menuRead(next) };
 }

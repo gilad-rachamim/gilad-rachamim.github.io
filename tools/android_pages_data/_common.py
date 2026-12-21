@@ -31,7 +31,7 @@ def TAMLUL(h2_id, title, donate):
       <div class="field"><label for="tl-lang">שפת השיחה</label>
         <select id="tl-lang"><option value="he">עברית</option><option value="en">אנגלית</option><option value="ar">ערבית</option><option value="ru">רוסית</option><option value="fr">צרפתית</option><option value="">לזהות לבד</option></select></div>
     </div>
-    <p class="ip-why">💡 באנדרואיד אפשר גם בלי לפתוח את הדף: בהקלטה לוחצים <b>שיתוף</b> ובוחרים <b>הכלים של גילעד</b> (אחרי שהתקנתם את האתר או את האפליקציה). הקלטת שיחה מגיעה ישר ל<a class="gold" href="/kelim/android/yoman-sichot/">יומן השיחות</a>.</p>
+    <p class="ip-why">💡 באנדרואיד אפשר גם בלי לפתוח את הדף: בהקלטה לוחצים <b>שיתוף</b> ובוחרים <b>הכלים של גילעד רחמים</b> (אחרי שהתקנתם את האתר או את האפליקציה). הקלטת שיחה מגיעה ישר ל<a class="gold" href="/kelim/android/yoman-sichot/">יומן השיחות</a>.</p>
     <p id="tl-quota"></p>
     <div id="tl-status" role="status" aria-live="polite" hidden></div>
     <div class="res" id="tl-limit" hidden>

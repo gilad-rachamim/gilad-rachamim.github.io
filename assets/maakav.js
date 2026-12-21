@@ -48,9 +48,9 @@
       var lu = last('urine'), sinceU = now - (lu || st.t0);
       if (sinceU >= 8 * H) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-gold btn-block';
-        b.innerHTML = 'לכתוב לגילעד (ווטסאפ)';
+        b.innerHTML = 'לכתוב לגילעד רחמים (ווטסאפ)';
         b.addEventListener('click', function () {
-          open('שלום גילעד, הברית הייתה ב-' + stamp(st.t0) + (lu ? ', השתן האחרון היה ב-' + stamp(lu) : ', ועוד לא ראינו שתן') + '. עברו ' + dur(now - (lu || st.t0)) + ' בלי שתן. מה לעשות?');
+          open('שלום גילעד רחמים, הברית הייתה ב-' + stamp(st.t0) + (lu ? ', השתן האחרון היה ב-' + stamp(lu) : ', ועוד לא ראינו שתן') + '. עברו ' + dur(now - (lu || st.t0)) + ' בלי שתן. מה לעשות?');
         });
         add('mk-alert strong', 'עברו ' + dur(sinceU) + ' בלי שתן. כתבו לי עכשיו, ואחזור אליכם.', b);
       } else if (sinceU >= 6 * H) {
@@ -84,7 +84,7 @@
   $('mk-edit').addEventListener('click', function () { inp.value = toLocalInput(st.t0); st.t0 = 0; $('mk-start').hidden = false; $('mk-main').hidden = true; });
   $('mk-reset').addEventListener('click', function () { st = { t0: 0, ev: [] }; save(); inp.value = toLocalInput(Date.now()); render(); });
   $('mk-send').addEventListener('click', function () {
-    var lines = ['שלום גילעד 🙂 סיכום המעקב אחרי הברית.', 'הברית הייתה ב-' + stamp(st.t0) + '.'];
+    var lines = ['שלום גילעד רחמים 🙂 סיכום המעקב אחרי הברית.', 'הברית הייתה ב-' + stamp(st.t0) + '.'];
     ['urine', 'fed', 'oil', 'novimol', 'bath'].forEach(function (k) {
       var t = st.ev.filter(function (e) { return e.k === k; }).sort(function (a, b) { return a.t - b.t; }).map(function (e) { return stamp(e.t); });
       if (t.length) lines.push(NAMES[k] + ' (' + t.length + '): ' + t.join(', '));

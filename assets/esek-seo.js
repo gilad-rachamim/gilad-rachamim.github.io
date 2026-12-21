@@ -196,7 +196,7 @@
     // רשימת התיקונים
     if (m.issues.length) h += '<h3>מה לתקן, לפי סדר החשיבות</h3><ol class="sx-list">' + m.issues.map(issueHtml).join('') + '</ol>';
     if (m.pass.length) h += '<details class="sx-pass"><summary>✓ מה כבר תקין ב-SEO (' + m.pass.length + ')</summary><ul>' + m.pass.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></details>';
-    h += '<div class="sx-limits"><h3>מה הבדיקה הזאת לא בודקת</h3><p>היא בודקת דף אחד, טכנית, דרך הכלים של גוגל. היא לא בודקת מה אנשים מחפשים בתחום שלכם, מי מופיע לפניכם בגוגל ולמה, אם יש לאתר מספיק תוכן, ומי מקשר אליכם. שם נמצא רוב ההפרש בין המקום העשירי לראשון. <a class="gold" href="#sx-partner-h">כאן גילעד יכול לעזור</a>.</p></div>';
+    h += '<div class="sx-limits"><h3>מה הבדיקה הזאת לא בודקת</h3><p>היא בודקת דף אחד, טכנית, דרך הכלים של גוגל. היא לא בודקת מה אנשים מחפשים בתחום שלכם, מי מופיע לפניכם בגוגל ולמה, אם יש לאתר מספיק תוכן, ומי מקשר אליכם. שם נמצא רוב ההפרש בין המקום העשירי לראשון. <a class="gold" href="#sx-partner-h">כאן גילעד רחמים יכול לעזור</a>.</p></div>';
     h += '<div class="sx-acts no-print"><a class="btn btn-gold" id="sx-share" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את התוצאה</a><button class="btn btn-line" type="button" id="sx-print">להדפיס / לשמור PDF</button><button class="btn btn-line" type="button" id="sx-again">לבדוק דף אחר</button></div>';
     out.innerHTML = h; out.hidden = false;
     var link = location.origin + '/esek/seo/?url=' + encodeURIComponent(m.url) + (m.strategy === 'desktop' ? '&d=1' : '');
@@ -226,7 +226,7 @@
 
   function partnerLinks(u) {
     document.querySelectorAll('[data-sx-tier]').forEach(function (a) {
-      var t = 'שלום גילעד, ' + a.getAttribute('data-sx-tier') + (u ? '\nהאתר שלי: ' + u : '');
+      var t = 'שלום גילעד רחמים, ' + a.getAttribute('data-sx-tier') + (u ? '\nהאתר שלי: ' + u : '');
       a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
     });
   }
@@ -256,7 +256,7 @@
     else if (/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS|NO_FCP|unreachable/i.test(text)) m = 'גוגל לא הצליח לפתוח את הדף. בדקו שהכתובת נכונה ושהאתר עולה בדפדפן.';
     else if (/NOT_HTML/i.test(text)) m = 'הכתובת לא מובילה לדף אינטרנט (אולי קובץ או תמונה).';
     else if (/timeout|abort/i.test(text)) m = 'הדף לקח יותר מדי זמן להיטען אצל גוגל.';
-    msg.innerHTML = esc(m) + ' <a class="gold" href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(url) + '&form_factor=' + strategy + '" target="_blank" rel="noopener">לבדוק ישירות ב-PageSpeed של גוגל</a>, או <a class="gold" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('שלום גילעד, הבדיקה באתר הכלים לא הצליחה לסרוק את האתר שלי ואשמח לעזרה: ' + url) + '" target="_blank" rel="noopener">לשלוח לגילעד</a>.';
+    msg.innerHTML = esc(m) + ' <a class="gold" href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(url) + '&form_factor=' + strategy + '" target="_blank" rel="noopener">לבדוק ישירות ב-PageSpeed של גוגל</a>, או <a class="gold" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('שלום גילעד רחמים, הבדיקה באתר הכלים לא הצליחה לסרוק את האתר שלי ואשמח לעזרה: ' + url) + '" target="_blank" rel="noopener">לשלוח לגילעד רחמים</a>.';
   }
   function run() {
     if (busy) return;

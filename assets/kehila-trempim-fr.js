@@ -48,7 +48,7 @@
     'name': 'Il manque le prénom.', 'agree': 'Cochez que vous avez plus de 18 ans et que vous acceptez les règles.', 'paybox': 'Le lien PayBox semble incorrect.', 'profile': 'Complétez votre profil.',
     'seats': 'En taxi, 3 passagers au maximum.', 'too many rides': 'Vous avez déjà beaucoup de trajets ouverts.', 'too many requests': 'Vous avez envoyé beaucoup de demandes aujourd’hui. Réessayez demain.', 'place out of range': 'L’adresse est hors d’Israël.',
     'already rated': 'Vous avez déjà noté ce trajet.', 'too early': 'Vous pourrez noter après le trajet.', 'stars': 'Choisissez le nombre d’étoiles.',
-    'too many wants': 'Vous avez déjà 10 demandes « Prévenez-moi ». Supprimez-en une dans la liste et réessayez.', 'blocked': 'Le compte est bloqué. Vous pouvez écrire à Gilad.',
+    'too many wants': 'Vous avez déjà 10 demandes « Prévenez-moi ». Supprimez-en une dans la liste et réessayez.', 'blocked': 'Le compte est bloqué. Vous pouvez écrire à Gilad Rachamim.',
   };
   var errText = function (e) { return ERR[e && e.code] || 'Une erreur s’est produite. Réessayez dans un instant.'; };
 
@@ -553,7 +553,7 @@
       if (e.target.closest('#wt-save')) { saveWant(); return; }
       var f = e.target.closest('button[data-flag]');
       if (f) {
-        var why = prompt('Qu’est-ce qui pose problème dans ce commentaire ? (Gilad vérifiera)', 'commentaire offensant');
+        var why = prompt('Qu’est-ce qui pose problème dans ce commentaire ? (Gilad Rachamim vérifiera)', 'commentaire offensant');
         if (why === null) return;
         f.disabled = true;
         api('/report', { rating: f.getAttribute('data-flag'), text: (why || 'commentaire offensant').slice(0, 600) })
@@ -854,7 +854,7 @@
   function initIdeas() {
     $('id-send').addEventListener('click', function () {
       var t = $('id-text').value.trim(); if (t.length < 3) return;
-      api('/ideas', { text: t }).then(function () { $('id-msg').textContent = 'Merci ! L’idée est arrivée à Gilad.'; $('id-text').value = ''; used('idea'); })
+      api('/ideas', { text: t }).then(function () { $('id-msg').textContent = 'Merci ! L’idée est arrivée à Gilad Rachamim.'; $('id-text').value = ''; used('idea'); })
         .catch(function () { $('id-msg').textContent = 'Non envoyé. Réessayez.'; });
     });
   }

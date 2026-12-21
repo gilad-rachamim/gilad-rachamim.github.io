@@ -307,7 +307,7 @@
     };
   };
   GM.prize = function (box, st) {
-    var d = GM.el('div', 'gm-card'); d.innerHTML = '<h3>🎁 מתנה מגילעד</h3><p>מי שעבר מבחן יכול לבחור כלי דיגיטלי במתנה (ממיזם הכלים). גילעד נותן אותה בעצמו, באהבה. זה מיזם חסד, בלי כוונת רווח.</p><form id="gm-pf" novalidate><div class="gm-hp" style="position:absolute;left:-9999px" aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off"></div>' +
+    var d = GM.el('div', 'gm-card'); d.innerHTML = '<h3>🎁 מתנה מגילעד רחמים</h3><p>מי שעבר מבחן יכול לבחור כלי דיגיטלי במתנה (ממיזם הכלים). גילעד רחמים נותן אותה בעצמו, באהבה. זה מיזם חסד, בלי כוונת רווח.</p><form id="gm-pf" novalidate><div class="gm-hp" style="position:absolute;left:-9999px" aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off"></div>' +
       '<p><input class="gm-in" name="שם" autocomplete="given-name" placeholder="שם פרטי" aria-label="שם פרטי"></p><p><input class="gm-in" name="email" type="email" dir="ltr" autocomplete="email" placeholder="מייל (או טלפון בשורה הבאה)" aria-label="מייל"></p><p><input class="gm-in" name="טלפון" type="tel" autocomplete="tel" placeholder="טלפון לווטסאפ (לא חובה אם מילאתם מייל)" aria-label="טלפון"></p>' +
       '<p><input class="gm-in" name="הכלי" placeholder="איזה כלי הייתם רוצים במתנה?" aria-label="איזה כלי" maxlength="120"></p><p class="gm-note" role="alert" id="gm-pe"></p><button class="gm-btn g" type="submit">שלחו לי את המתנה</button></form><p class="gm-note">הפרטים מגיעים לגילעד רחמים אביעד כדי ליצור קשר ולמסור את המתנה. אין חובה למסור. אפשר לבקש לעיין, לתקן או למחוק. <a href="/kelim/pratiut/">פרטיות</a></p>';
     box.appendChild(d); var f = GM.$('#gm-pf', d);
@@ -317,7 +317,7 @@
       if (!(fd.get('הכלי') || '').trim()) { err.textContent = 'נא לכתוב איזה כלי הייתם רוצים.'; return; }
       var p = new URLSearchParams(); p.set('מקור', 'gemara-pras'); p.set('_page', location.pathname); p.set('שם', (fd.get('שם') || '').trim()); p.set('email', mail); p.set('טלפון', ph); p.set('כלי מבוקש', (fd.get('הכלי') || '').trim()); p.set('שלב', st.n); p.set('_honey', fd.get('_honey') || '');
       if (window.__GM_TEST) { window.__GM_TEST(p.toString()); } else { try { fetch(EP, { method: 'POST', mode: 'no-cors', body: p }); } catch (x) {} }
-      GM.ev('gemara_prize_submit', { stage: st.k }); S.prize = day(); sv(); d.innerHTML = '<h3>תודה! 🙏</h3><p>הבקשה התקבלה. גילעד יחזור אליכם בקרוב עם המתנה.</p>';
+      GM.ev('gemara_prize_submit', { stage: st.k }); S.prize = day(); sv(); d.innerHTML = '<h3>תודה! 🙏</h3><p>הבקשה התקבלה. גילעד רחמים יחזור אליכם בקרוב עם המתנה.</p>';
     };
   };
 })();

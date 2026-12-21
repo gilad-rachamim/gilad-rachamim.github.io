@@ -307,7 +307,7 @@
     };
   };
   GM.prize = function (box, st) {
-    var d = GM.el('div', 'gm-card'); d.innerHTML = '<h3>🎁 Un cadeau de Gilad</h3><p>Après un examen réussi, vous pouvez choisir un outil numérique en cadeau (issu du projet d’outils). Gilad l’offre lui-même, avec affection. C’est un projet de bienfaisance, à but non lucratif.</p><form id="gm-pf" novalidate><div class="gm-hp" style="position:absolute;left:-9999px" aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off"></div>' +
+    var d = GM.el('div', 'gm-card'); d.innerHTML = '<h3>🎁 Un cadeau de Gilad Rachamim</h3><p>Après un examen réussi, vous pouvez choisir un outil numérique en cadeau (issu du projet d’outils). Gilad Rachamim l’offre lui-même, avec affection. C’est un projet de bienfaisance, à but non lucratif.</p><form id="gm-pf" novalidate><div class="gm-hp" style="position:absolute;left:-9999px" aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off"></div>' +
       '<p><input class="gm-in" name="שם" autocomplete="given-name" placeholder="Prénom" aria-label="Prénom"></p><p><input class="gm-in" name="email" type="email" dir="ltr" autocomplete="email" placeholder="E-mail (ou téléphone ci-dessous)" aria-label="E-mail"></p><p><input class="gm-in" name="טלפון" type="tel" autocomplete="tel" placeholder="Numéro WhatsApp (facultatif avec e-mail)" aria-label="Téléphone"></p>' +
       '<p><input class="gm-in" name="הכלי" placeholder="Quel outil aimeriez-vous en cadeau ?" aria-label="Quel outil" maxlength="120"></p><p class="gm-note" role="alert" id="gm-pe"></p><button class="gm-btn g" type="submit">Envoyez-moi le cadeau</button></form><p class="gm-note">Les informations sont transmises à Gilad Rachamim Aviad pour vous contacter et vous remettre le cadeau. Rien n’est obligatoire. Vous pouvez demander à les consulter, les corriger ou les supprimer. <a href="/kelim/pratiut/">Confidentialité</a> (en hébreu)</p>';
     box.appendChild(d); var f = GM.$('#gm-pf', d);
@@ -317,7 +317,7 @@
       if (!(fd.get('הכלי') || '').trim()) { err.textContent = 'Veuillez indiquer l’outil souhaité.'; return; }
       var p = new URLSearchParams(); p.set('מקור', 'gemara-pras'); p.set('_page', location.pathname); p.set('שם', (fd.get('שם') || '').trim()); p.set('email', mail); p.set('טלפון', ph); p.set('כלי מבוקש', (fd.get('הכלי') || '').trim()); p.set('שלב', st.n); p.set('_honey', fd.get('_honey') || '');
       if (window.__GM_TEST) { window.__GM_TEST(p.toString()); } else { try { fetch(EP, { method: 'POST', mode: 'no-cors', body: p }); } catch (x) {} }
-      GM.ev('gemara_prize_submit', { stage: st.k }); S.prize = day(); sv(); d.innerHTML = '<h3>Merci ! 🙏</h3><p>Votre demande a bien été reçue. Gilad reviendra bientôt vers vous avec le cadeau.</p>';
+      GM.ev('gemara_prize_submit', { stage: st.k }); S.prize = day(); sv(); d.innerHTML = '<h3>Merci ! 🙏</h3><p>Votre demande a bien été reçue. Gilad Rachamim reviendra bientôt vers vous avec le cadeau.</p>';
     };
   };
 })();

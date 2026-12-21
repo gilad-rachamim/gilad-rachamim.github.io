@@ -54,7 +54,7 @@ window.MB_MAROKO_TPL = function (t, src, get, name) {
 def main():
     data = {k: mark(v) for k, v in parse().items()}
     js = ('// נוצר אוטומטית מ-tools/maroko-misheberach-source.txt על ידי tools/gen_maroko.py. לא לערוך ידנית.\n'
-          '// נוסח מרוקאי של מי שברך, מילה במילה מהסידור ששלח גילעד ("שער הגבאי", עמ\' 1247–1258).\n'
+          '// נוסח מרוקאי של מי שברך, מילה במילה מהסידור ששלח גילעד רחמים ("שער הגבאי", עמ\' 1247–1258).\n'
           'window.MB_MAROKO = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n' + TPL)
     OUT.write_text(js, encoding='utf-8', newline='\n')
     print('נכתב', OUT.name, len(data), 'נוסחים')

@@ -20,7 +20,7 @@
   });
   form.elements.name.addEventListener('input', preview);
   var d = new Date(); form.elements.date.min = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  var ERR = { name: 'Écrivez un nom pour la dédicace.', date: 'Choisissez une date.', contact: 'Indiquez un e-mail ou un téléphone pour que nous puissions confirmer.', limit: 'Trop de demandes aujourd’hui. Écrivez à Gilad sur WhatsApp.' };
+  var ERR = { name: 'Écrivez un nom pour la dédicace.', date: 'Choisissez une date.', contact: 'Indiquez un e-mail ou un téléphone pour que nous puissions confirmer.', limit: 'Trop de demandes aujourd’hui. Écrivez à Gilad Rachamim sur WhatsApp.' };
   function say(t, bad) { var m = $('hk-msg'); m.textContent = t; m.className = 'sh-msg' + (bad ? ' err' : ''); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();

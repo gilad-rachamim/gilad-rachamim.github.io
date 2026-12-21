@@ -57,13 +57,13 @@
       w.innerHTML = '<label>מה צריך לעשות?<input type="text" maxlength="200" data-k="what" placeholder="למשל: לחשב ימי מילואים"></label>' +
         '<label>למי זה מיועד?<input type="text" maxlength="120" data-k="who" placeholder="למשל: לי, לעובדים שלי, להורים"></label>' +
         '<label>דוגמה קצרה (לא חובה)<input type="text" maxlength="200" data-k="ex" placeholder="מה נכנס ומה אמור לצאת"></label>' +
-        '<a class="hk-wa" href="#" target="_blank" rel="noopener">לשלוח לגילעד בווטסאפ</a>' +
+        '<a class="hk-wa" href="#" target="_blank" rel="noopener">לשלוח לגילעד רחמים בווטסאפ</a>' +
         '<small>נפתח ווטסאפ עם הודעה מוכנה. אתם שולחים בעצמכם, ורק אם תרצו. אין שליחה אוטומטית. אין ווטסאפ? <a href="/kelim/bakasha/">אפשר גם בטופס באתר</a>.</small>';
       r.appendChild(w);
       var ins = w.querySelectorAll('input'), a = w.querySelector('.hk-wa');
       ins[0].value = ta.value.trim().slice(0, 200);
       function msg() {
-        var t = 'שלום גילעד, אני מבקש כלי חדש באתר הכלים.\nמה צריך לעשות: ' + ins[0].value.trim() + '\nלמי זה מיועד: ' + ins[1].value.trim() + (ins[2].value.trim() ? '\nדוגמה: ' + ins[2].value.trim() : '') + '\n(נשלח מהעוזר באתר, דף: ' + p + ')';
+        var t = 'שלום גילעד רחמים, אני מבקש כלי חדש באתר הכלים.\nמה צריך לעשות: ' + ins[0].value.trim() + '\nלמי זה מיועד: ' + ins[1].value.trim() + (ins[2].value.trim() ? '\nדוגמה: ' + ins[2].value.trim() : '') + '\n(נשלח מהעוזר באתר, דף: ' + p + ')';
         a.href = 'https://wa.me/972584049049?text=' + encodeURIComponent(t);
       }
       ins.forEach(function (i) { i.addEventListener('input', msg); }); msg();

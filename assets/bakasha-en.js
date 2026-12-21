@@ -83,7 +83,7 @@
   else key = ls('bk-admin') || '';
   var sumEl = $('[data-bk-sum]'), aList = $('[data-bk-alist]'), addForm = $('[data-bk-add]'), open = null;
   function locked() {
-    adm.innerHTML = '<p class="lead2">This page is reserved for Gilad. Want to request a tool?</p><div class="actions"><a class="btn btn-gold" href="/kelim/bakasha/en/">Request a tool</a></div>';
+    adm.innerHTML = '<p class="lead2">This page is reserved for Gilad Rachamim. Want to request a tool?</p><div class="actions"><a class="btn btn-gold" href="/kelim/bakasha/en/">Request a tool</a></div>';
   }
   if (!key) { locked(); return; }
   var ORDER = { build: 0, 'new': 1, later: 2, done: 3 };

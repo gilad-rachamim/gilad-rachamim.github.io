@@ -20,7 +20,7 @@
   });
   form.elements.name.addEventListener('input', preview);
   var d = new Date(); form.elements.date.min = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-  var ERR = { name: 'כתבו שם להקדשה.', date: 'בחרו תאריך.', contact: 'כתבו מייל או טלפון, כדי שנוכל לאשר.', limit: 'נשלחו הרבה בקשות היום. כתבו לגילעד בווטסאפ.' };
+  var ERR = { name: 'כתבו שם להקדשה.', date: 'בחרו תאריך.', contact: 'כתבו מייל או טלפון, כדי שנוכל לאשר.', limit: 'נשלחו הרבה בקשות היום. כתבו לגילעד רחמים בווטסאפ.' };
   function say(t, bad) { var m = $('hk-msg'); m.textContent = t; m.className = 'sh-msg' + (bad ? ' err' : ''); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();

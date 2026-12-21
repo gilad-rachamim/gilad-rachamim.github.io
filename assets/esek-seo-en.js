@@ -196,7 +196,7 @@
     // רשימת התיקונים
     if (m.issues.length) h += '<h3>What to fix, in order of importance</h3><ol class="sx-list">' + m.issues.map(issueHtml).join('') + '</ol>';
     if (m.pass.length) h += '<details class="sx-pass"><summary>✓ Already fine in SEO (' + m.pass.length + ')</summary><ul>' + m.pass.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></details>';
-    h += '<div class="sx-limits"><h3>What this check does not cover</h3><p>It checks one page, technically, through the Google tools. It does not check what people search for in your field, who appears ahead of you on Google and why, whether the site has enough content, or who links to you. That is where most of the gap between tenth place and first place lies. <a class="gold" href="#sx-partner-h">This is where Gilad can help</a>.</p></div>';
+    h += '<div class="sx-limits"><h3>What this check does not cover</h3><p>It checks one page, technically, through the Google tools. It does not check what people search for in your field, who appears ahead of you on Google and why, whether the site has enough content, or who links to you. That is where most of the gap between tenth place and first place lies. <a class="gold" href="#sx-partner-h">This is where Gilad Rachamim can help</a>.</p></div>';
     h += '<div class="sx-acts no-print"><a class="btn btn-gold" id="sx-share" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the result</a><button class="btn btn-line" type="button" id="sx-print">Print / save as PDF</button><button class="btn btn-line" type="button" id="sx-again">Check another page</button></div>';
     out.innerHTML = h; out.hidden = false;
     var link = location.origin + '/esek/seo/?url=' + encodeURIComponent(m.url) + (m.strategy === 'desktop' ? '&d=1' : '');
@@ -226,7 +226,7 @@
 
   function partnerLinks(u) {
     document.querySelectorAll('[data-sx-tier]').forEach(function (a) {
-      var t = 'Hi Gilad, ' + a.getAttribute('data-sx-tier') + (u ? '\nMy site: ' + u : '');
+      var t = 'Hi Gilad Rachamim, ' + a.getAttribute('data-sx-tier') + (u ? '\nMy site: ' + u : '');
       a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
     });
   }
@@ -256,7 +256,7 @@
     else if (/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS|NO_FCP|unreachable/i.test(text)) m = 'Google could not open the page. Check that the address is correct and that the site opens in your browser.';
     else if (/NOT_HTML/i.test(text)) m = 'The address does not lead to a web page (maybe a file or an image).';
     else if (/timeout|abort/i.test(text)) m = 'The page took too long to load for Google.';
-    msg.innerHTML = esc(m) + ' <a class="gold" href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(url) + '&form_factor=' + strategy + '" target="_blank" rel="noopener">check it directly in Google PageSpeed</a>, or <a class="gold" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Gilad, the check on the tools site could not scan my site and I would appreciate help: ' + url) + '" target="_blank" rel="noopener">send it to Gilad</a>.';
+    msg.innerHTML = esc(m) + ' <a class="gold" href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(url) + '&form_factor=' + strategy + '" target="_blank" rel="noopener">check it directly in Google PageSpeed</a>, or <a class="gold" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Gilad Rachamim, the check on the tools site could not scan my site and I would appreciate help: ' + url) + '" target="_blank" rel="noopener">send it to Gilad Rachamim</a>.';
   }
   function run() {
     if (busy) return;

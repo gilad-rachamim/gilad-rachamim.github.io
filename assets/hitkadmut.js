@@ -162,7 +162,7 @@
         '<div class="hk-pills">' + pills + '</div>' +
         (r.earned ? '<div class="hk-badge-new"><b>🏅 השלמתם את היעד השבועי!</b><span>' + HK.days(st.goal) + ' השבוע. התג נשמר אצלכם, ויעד חדש מתחיל ביום ראשון.</span></div>' : '') +
         '<div class="hk-help"><b>רגע אחד, מכל הלב 🙏</b>' +
-          '<p>' + esc(o.help || 'הכלים כאן בחינם ובלי פרסומות') + '. אני גילעד, נפגעתי בחאן יונס, ואני בונה את האתר הזה לבד ובאהבה. גם לי הוא עולה כסף כל חודש. אם זה עוזר לכם, שתי דרכים לעזור:</p>' +
+          '<p>' + esc(o.help || 'הכלים כאן בחינם ובלי פרסומות') + '. אני גילעד רחמים, נפגעתי בחאן יונס, ואני בונה את האתר הזה לבד ובאהבה. גם לי הוא עולה כסף כל חודש. אם זה עוזר לכם, שתי דרכים לעזור:</p>' +
           '<ol><li><b>לשלוח לחבר אחד</b> שזה יכול לעזור לו. זה הכי עוזר.</li><li>מי שרוצה ויכול: <b>לתמוך במיזם</b>, בכל סכום.</li></ol>' +
           '<div class="hk-acts"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח לחבר בווטסאפ</a>' +
           '<button class="btn btn-line btn-sm" type="button" data-hk-give>💛 לתמוך במיזם</button></div>' +

@@ -103,7 +103,7 @@ export class Families {
     if (email && !/^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/.test(email)) return json({ error: 'כתובת המייל לא נראית תקינה. אפשר לתקן, או להשאיר ריק.' }, 400);
     if (b.consent !== true) return json({ error: 'כדי להירשם צריך לסמן את ההסכמה להעביר את הפרטים לגופי הגיור הרשמיים.' }, 400);
     const offer = (Array.isArray(b.offer) ? b.offer : []).filter(o => OFFERS.includes(o));
-    if (await this.bump('j:' + iph, LIM.IP)) return json({ error: 'קיבלנו מכם כבר כמה רישומים היום. תודה! אם צריך לתקן משהו, כתבו לגילעד.' }, 429);
+    if (await this.bump('j:' + iph, LIM.IP)) return json({ error: 'קיבלנו מכם כבר כמה רישומים היום. תודה! אם צריך לתקן משהו, כתבו לגילעד רחמים.' }, 429);
     if (await this.bump('j:all', LIM.ALL)) return json({ error: 'הגיעו היום הרבה מאוד רישומים. נסו שוב מחר.' }, 429);
 
     const rec = { fam, city, phone, email, kehila: clean(b.kehila, 80), offer, note: clean(b.note, 300),

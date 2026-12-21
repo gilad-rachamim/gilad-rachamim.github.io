@@ -172,7 +172,7 @@ def jsonld(o):
 def card_html(p, wide=False):
     pid = p["slug"]
     page = p.get("existing") or (f"/kelim/chanut/{pid}/" if p.get("h1") else None)
-    wa = wa_url(f"שלום גילעד, אשמח לשמוע עוד על \"{p['name']}\" (מהחנות באתר)")
+    wa = wa_url(f"שלום גילעד רחמים, אשמח לשמוע עוד על \"{p['name']}\" (מהחנות באתר)")
     labels = ""
     if p.get("free_label"):
         labels = '<span class="lab">מחולק בחינם באהבה למי שקשה לו</span>'
@@ -196,7 +196,7 @@ def listed():
 def feature(p):
     """קורס Claude במרכז החנות (17.12.2026)."""
     pid = p["slug"]
-    wa = wa_url("שלום גילעד, קשה לי כלכלית כרגע ואשמח לדעת אם יש קופון לקורס Claude")
+    wa = wa_url("שלום גילעד רחמים, קשה לי כלכלית כרגע ואשמח לדעת אם יש קופון לקורס Claude")
     stats = "".join(f"<li>{esc(x)}</li>" for x in p["stats"])
     return (f'<section class="feat" id="p-{pid}" aria-labelledby="h-feat"><p class="feat-k">הקורס המרכזי שלנו</p>'
             f'<h2 id="h-feat">{esc(p["name"])}</h2>'
@@ -254,7 +254,7 @@ def build_shop():
 <section aria-labelledby="h-why"><h2 id="h-why">למה חנות במיזם חינם</h2>
 <p>מאות הכלים באתר נשארים בחינם, תמיד. החנות היא בשביל מה שדורש עבודה אישית או לימוד מסודר: קורס שמלמד לבנות עם Claude, ערכות שמתאימות לעסק שלכם, וספרים שנכתבו מחיים אמיתיים.</p>
 <p>המחירים נמוכים בכוונה. אנחנו מאמינים שמי שמשלם משהו, אפילו סמלי, גם קורא ועושה, ואז יוצא שינוי אמיתי. ומי שקשה לו, פשוט כותב לי.</p>
-<p><a class="btn btn-gold" href="{wa_url('שלום גילעד, יש לי שאלה על החנות באתר')}" rel="noopener" data-ch="chanut_wa" data-p="shop" data-pl="shop-bottom">שאלו אותי בווטסאפ על כל דבר</a></p></section>
+<p><a class="btn btn-gold" href="{wa_url('שלום גילעד רחמים, יש לי שאלה על החנות באתר')}" rel="noopener" data-ch="chanut_wa" data-p="shop" data-pl="shop-bottom">שאלו אותי בווטסאפ על כל דבר</a></p></section>
 <section aria-labelledby="h-faq"><h2 id="h-faq">שאלות נפוצות על החנות</h2>
 {"".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)}
 <p class="fine">הקורסים והספרים הם של גילעד רחמים, מוהל מוסמך ויוצר מיזם הכלים. השירות עצמאי ואינו מטעם Anthropic. <a href="/kelim/">לכל הכלים החינמיים</a> · <a href="/kelim/claude/">קלוד קוד בעברית</a></p></section>
@@ -267,7 +267,7 @@ def build_product(p):
     pid = p["slug"]
     cat = CATN[p["cat"]]
     pr = p["price"]
-    wa = wa_url(f"שלום גילעד, אשמח לשמוע עוד על \"{p['name']}\" (מדף המוצר באתר)")
+    wa = wa_url(f"שלום גילעד רחמים, אשמח לשמוע עוד על \"{p['name']}\" (מדף המוצר באתר)")
     faq = p["faq"]
     ptype = "Book" if p["kind"] == "book" else "Product"
     low = pr.replace("מ-", "")
@@ -302,7 +302,7 @@ def build_product(p):
 <div class="pbox" id="buy">{label}{price_line}{pw}
 <a class="btn btn-gold" href="{buy_url(p, 'top')}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="top">לרכישה מאובטחת ב-Payhip</a>
 <a class="btn" href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="top">שאלו אותי בווטסאפ</a>
-<span class="quiet">קשה כלכלית? <a href="{wa_url('שלום גילעד, קשה לי כלכלית כרגע ואשמח לדעת אם יש קופון עבור ' + p['name'])}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="coupon">כתבו לי בווטסאפ ואשמח לתת קופון</a></span></div>
+<span class="quiet">קשה כלכלית? <a href="{wa_url('שלום גילעד רחמים, קשה לי כלכלית כרגע ואשמח לדעת אם יש קופון עבור ' + p['name'])}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="coupon">כתבו לי בווטסאפ ואשמח לתת קופון</a></span></div>
 <section><h2>מה כלול</h2><ul class="ok">{"".join(f"<li>{esc(x)}</li>" for x in p['includes'])}</ul></section>
 <section><h2>למי זה מתאים</h2><ul class="ok">{"".join(f"<li>{esc(x)}</li>" for x in p['forwho'])}</ul></section>
 {secs}
