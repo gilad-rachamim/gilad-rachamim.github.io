@@ -43,7 +43,7 @@ def short_title(title):
     if suffix == "גילעד רחמים המוהל":
         return title if len(title) <= 60 else base
     if suffix not in TITLE_SUFFIXES:  # שפות זרות: הסיומת יורדת רק כשהכותרת ארוכה מ-60
-        return base if len(title) > 60 and re.search(r"Gilad|Study tools|Money tools|Outils|Инструменты", suffix) else title
+        return base if len(title) > 60 and re.search(r"Gilad|Rahamim|Tools|tools|Free|Gratuit|Outils|outils|Инструменты", suffix) else title
     return base + " | גילעד" if len(base) + len(" | גילעד") <= TITLE_W else base
 
 
@@ -63,6 +63,26 @@ def apply_titles(url_path, meta):
         meta.pop("og_title", None)
     if ov.get("description"):
         meta["description"] = ov["description"]
+
+
+# "בחינם" גם בכותרת (21.12.2026, גילעד): נוסף כשיש מקום, גם על חשבון הסיומת "| גילעד". לא בדפים בתשלום, נפש ואבל.
+FREE_WORD = {"he": ("בחינם", "חינם"), "en": ("Free", "free"), "fr": ("gratuit", "gratuit"), "ru": ("бесплатно", "бесплатн")}
+FREE_SKIP = ("/kodesh/azkara/", "/kodesh/kaddish/", "/kodesh/yahrzeit/", "/kodesh/tziyud/")
+
+
+def free_title(url_path, meta, title):
+    lang = meta.get("lang") or "he"
+    if (lang not in FREE_WORD or meta.get("site") in (None, "", "nefesh") or meta.get("noindex") or meta.get("no_chesed")
+            or url_path.startswith(CHESED_PAID + FREE_SKIP)):
+        return title
+    word, stem = FREE_WORD[lang]
+    base = title.rsplit(" | ", 1)[0]
+    if stem in base.lower() or base.endswith("?") or base[-1:].isdigit():
+        return title
+    new = base + (", " if " – " in base or " - " in base else " – ") + word
+    if len(new) > (55 if lang == "he" else 60):
+        return title
+    return new + " | גילעד" if title.endswith(" | גילעד") and len(new) + 8 <= 55 else new
 
 
 OG_V = "6"  # גרסת תמונות השיתוף: הלוגו והצבעים החדשים (17.12.2026); תואם ל-OG_V ב-tools/og_images.py. מחליפים כשמציירים מחדש.
@@ -1134,6 +1154,8 @@ def chesed_desc(p, meta, desc):
         head = _desc_cut(head, DESC_PROMISE_END - len(promise) - 1, 35)
     out = head + " " + promise
     for s in rest:
+        if "בלי הרשמה" in s or "בלי פרסומות" in s:  # כבר נאמר בשורת ההבטחה
+            continue
         room = DESC_W - len(out) - 1
         if len(s) <= room:
             out += " " + s
@@ -2104,7 +2126,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         head = og_t.rsplit(" | ", 1)[0]
         og_t = head if 30 <= len(head) <= 70 else og_t[:69].rsplit(" ", 1)[0].rstrip(" ,.;:-–|") + "…"
     rep = {
-        "title": short_title(meta["title"]),
+        "title": free_title(url_path, meta, short_title(meta["title"])),
         "og_description": og_desc,
         "description": chesed_desc(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw), meta["description"]),
         "url": url,
