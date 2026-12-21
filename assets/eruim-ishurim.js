@@ -1,8 +1,9 @@
 // אישורי הגעה ורשימת מוזמנים – הכלים של גילעד רחמים (/kelim/eruim/ishurim/)
 // כלי עצמאי: יוצרים אירוע, שולחים קישור בווטסאפ, ורואים בלוח מי מגיע / אולי / לא, וכמה אנשים.
 // השרת: Worker eruim-rsvp (tools/eruim-rsvp-worker), אותו שרת של אישורי ההגעה במחולל ההזמנות.
-//   בשרת: פרטי האירוע ותשובות האורחים (נמחקים 30 יום אחרי האירוע).
-//   בטלפון בלבד (localStorage): רשימת המוזמנים והטלפונים, וקישור הניהול.
+//   בשרת: פרטי האירוע, תשובות האורחים, ורשימת המוזמנים המשותפת (שמות, טלפונים, צדדים) – נגישה רק עם טוקן
+//   הניהול. הכול נמחק 30 יום אחרי האירוע.
+//   בטלפון (localStorage): קישור הניהול, ושינויים ברשימה שעוד לא הגיעו לשרת (ev.q).
 // שם האירוע נשמר בשדה host של השרת (שדה טקסט קיים), כדי שהכלי יעבוד גם בלי שינוי בשרת.
 // שני מצבים באותו קובץ: הלוח (#ish) ודף האורח (#ga, /kelim/eruim/ishurim/a/?e=ID&g=CODE&n=NAME).
 (function () {
@@ -139,6 +140,7 @@
         var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'שולח…'; err.hidden = true;
         var body = { aid: mine && mine.aid, n: f.elements.n.value.trim(), c: f.elements.c.value, ok: +ok.value, note: f.elements.note.value.trim(), website: f.elements.website.value };
         if (gcode) body.g = gcode;
+        if (/^[12]$/.test(q.get('s') || '')) body.s = +q.get('s');
         api('/ev/' + eid + '/rsvp', body).then(function (r) {
           mine = { aid: r.aid, n: body.n, c: +body.c, ok: body.ok, note: body.note };
           try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (x) {}
@@ -162,9 +164,9 @@
 
   // קישור ניהול שהגיע בכתובת (מטלפון אחר, או מלוח המעקב של מחולל ההזמנות)
   (function importFromUrl() {
-    var q = new URLSearchParams(location.search), id = (q.get('e') || '').replace(/[^a-z0-9]/g, ''), tok = (q.get('t') || '').replace(/[^a-z0-9]/g, '');
+    var q = new URLSearchParams(window.ishQ || location.search), id = (q.get('e') || '').replace(/[^a-z0-9]/g, ''), tok = (q.get('t') || '').replace(/[^a-z0-9]/g, '');
     if (!id || !tok) return;
-    var ev = st.evs[id] || { id: id, g: [] };
+    var ev = st.evs[id] || { id: id };
     ev.tok = tok;
     if (q.get('src') === 'h') ev.src = 'h';
     if (q.get('ttl')) ev.t = q.get('ttl').slice(0, 90);
@@ -173,7 +175,8 @@
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
   })();
 
-  var data = null, filter = 'all';
+  var data = null, filter = 'all', side = 'all';
+  var srv = null, sending = false, drawn = ''; // הרשימה מהשרת, ושליחה שבדרך
   var form = $('#ish-form');
   function cur() { return st.evs[st.cur]; }
   function guestBase(ev) { return location.origin + (ev.src === 'h' ? HAZ + 'v/' : BASE + 'a/') + '?e=' + ev.id; }
@@ -181,13 +184,59 @@
   function adminUrl(ev) { return location.origin + BASE + '?e=' + ev.id + '&t=' + ev.tok + (ev.src === 'h' ? '&src=h' : '') + (ev.t ? '&ttl=' + encodeURIComponent(ev.t) : ''); }
   function norm(s) { return String(s || '').replace(/["'״׳.,\-–()]/g, ' ').replace(/^\s*(משפחת|משפ׳|מש׳)\s+/, '').replace(/\s+/g, ' ').trim(); }
 
+  // ---------- הרשימה המשותפת ----------
+  // השרת מחזיק את הרשימה. שינוי נרשם קודם ב-ev.q (נשמר גם בלי רשת), מוצג מיד, ונשלח.
+  function view() {
+    var ev = cur(), L = { sides: ['', ''], g: [] };
+    if (srv) { L.sides = srv.sides.slice(); L.g = srv.g.map(function (g) { return Object.assign({}, g); }); }
+    function find(c) { return L.g.filter(function (g) { return g.c === c || (g.al || []).indexOf(c) >= 0; })[0]; }
+    ((ev && ev.q) || []).forEach(function (o) {
+      var g = o.op === 'add' ? find(o.g.c) : o.c ? find(o.c) : null;
+      if (o.op === 'add') { if (!g && !L.g.some(function (x) { return norm(x.n) === norm(o.g.n) && telIntl(x.p) === telIntl(o.g.p); })) L.g.push(Object.assign({}, o.g)); }
+      else if (o.op === 'side') L.sides[o.i - 1] = o.name;
+      else if (g && o.op === 'del') L.g.splice(L.g.indexOf(g), 1);
+      else if (g && o.op === 'set') { if (o.f.a) L.g.forEach(function (x) { if (x.a === o.f.a) delete x.a; }); Object.assign(g, o.f); }
+    });
+    return L;
+  }
+  function take(ev, j) { // תשובה ישנה שהגיעה באיחור לא דורסת חדשה
+    if (cur() !== ev || (srv && j.v < srv.v)) return;
+    srv = j; ev.n = j.g.length; save();
+  }
+  function push(ops) {
+    var ev = cur(); if (!ev || !ops.length) return;
+    ev.q = (ev.q || []).concat(ops); save(); redraw(); flush();
+  }
+  function flush() {
+    var ev = cur(); if (!ev || sending || !ev.q || !ev.q.length) return Promise.resolve();
+    var ops = ev.q.slice(0, 500); sending = true;
+    return api('/ev/' + ev.id + '/list?t=' + encodeURIComponent(ev.tok), { ops: ops }).then(function (j) {
+      sending = false; ev.q = (ev.q || []).slice(ops.length); save(); take(ev, j); redraw();
+      if (ev.q.length) return flush();
+    }, function () { sending = false; redraw(); }); // נשאר בתור, ויישלח ברענון הבא
+  }
+  function loadList() {
+    var ev = cur(); if (!ev) return Promise.resolve();
+    // רשימה שנשמרה בטלפון לפני הרשימה המשותפת: עוברת לתור פעם אחת, עם אותם קודים אישיים
+    if (ev.g) {
+      if (ev.g.length) ev.q = ev.g.map(function (g) { return { op: 'add', g: g }; }).concat(ev.q || []);
+      delete ev.g; save();
+    }
+    return flush().then(function () { return api('/ev/' + ev.id + '/list?t=' + encodeURIComponent(ev.tok)); })
+      .then(function (j) { take(ev, j); });
+  }
+  function sideName(i, L) { return (L || view()).sides[i - 1] || (i === 1 ? 'צד א׳' : 'צד ב׳'); }
+  function sideLink(ev, i) { return guestBase(ev) + '&s=' + i; }
+  function inSide(sd) { return side === 'all' || +side === (sd || 0); }
+  function redraw() { if (data) show(); else drawGuests(); }
+
   function showView(v) {
     form.hidden = v !== 'form'; $('#ish-ev').hidden = v !== 'ev';
     var ids = Object.keys(st.evs);
     $('#ish-mine').hidden = !ids.length;
     $('#ish-evs').innerHTML = ids.map(function (id) {
       var e = st.evs[id];
-      return '<li><a href="#" data-ev="' + id + '"' + (id === st.cur && v === 'ev' ? ' aria-current="true"' : '') + '><b>' + esc(e.t || e.title || 'אירוע') + '</b><small>' + esc(e.when || '') + (e.g && e.g.length ? ' · ' + e.g.length + ' מוזמנים ברשימה' : '') + '</small></a></li>';
+      return '<li><a href="#" data-ev="' + id + '"' + (id === st.cur && v === 'ev' ? ' aria-current="true"' : '') + '><b>' + esc(e.t || e.title || 'אירוע') + '</b><small>' + esc(e.when || '') + (e.n || (e.g && e.g.length) ? ' · ' + (e.n || e.g.length) + ' מוזמנים ברשימה' : '') + '</small></a></li>';
     }).join('');
   }
   $('#ish-evs').addEventListener('click', function (e) {
@@ -223,7 +272,7 @@
       p = api('/ev/' + ev.id + '/update?t=' + encodeURIComponent(ev.tok), { d: full }).then(function () { ev.t = ''; used('edit'); });
     } else {
       p = api('/ev', { d: d, website: el.website.value }).then(function (j) {
-        st.evs[j.id] = { id: j.id, tok: j.tok, g: [] }; st.cur = j.id; used('create');
+        st.evs[j.id] = { id: j.id, tok: j.tok }; st.cur = j.id; used('create');
       });
     }
     p.then(function () { save(); openEv(); }, function (x) { err.textContent = x.message || 'לא הצלחנו להתחבר. בדקו את האינטרנט ונסו שוב.'; err.hidden = false; })
@@ -233,7 +282,8 @@
   // ---------- הלוח ----------
   function openEv() {
     var ev = cur(); if (!ev) { newForm(); return; }
-    data = null; filter = 'all';
+    data = null; filter = 'all'; side = 'all'; srv = null; drawn = ''; round = {};
+    $('#g-side').value = String(ev.mySide || 0);
     document.querySelectorAll('#ev-tabs [data-f]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-f') === 'all' ? 'true' : 'false'); });
     $('#ev-title').textContent = ev.t || ev.title || 'טוען…'; $('#ev-when').textContent = ev.when || '';
     $('#ev-list').innerHTML = '<li class="eh-empty">טוען…</li>';
@@ -245,11 +295,20 @@
   function load() {
     var ev = cur(); if (!ev) return Promise.resolve();
     $('#ev-err').hidden = true;
-    return api('/ev/' + ev.id + '/admin?t=' + encodeURIComponent(ev.tok)).then(function (j) {
+    var listErr = false;
+    return Promise.all([
+      api('/ev/' + ev.id + '/admin?t=' + encodeURIComponent(ev.tok)),
+      loadList().catch(function () { listErr = true; })
+    ]).then(function (r) {
       if (cur() !== ev) return;
+      var j = r[0];
       data = j; ev.title = titleOf(j.d, ev); ev.when = whenText(j.d); save();
-      show();
+      // בלי לצייר מחדש כשאין שינוי, או באמצע בחירה/הקלדה (כדי שהתפריט לא ייסגר ביד)
+      var sig = JSON.stringify([j.d, j.answers, srv && srv.v, (ev.q || []).length]), a = document.activeElement;
+      if (sig !== drawn && !(a && root.contains(a) && /^(SELECT|INPUT)$/.test(a.tagName))) { drawn = sig; show(); }
+      if (listErr) { $('#ev-err').textContent = 'רשימת המוזמנים המשותפת לא נטענה. התשובות מעודכנות; נסו "רענון" בעוד רגע.'; $('#ev-err').hidden = false; }
     }, function (x) {
+      if (cur() !== ev) return;
       var gone = /לא נמצא|לא תקין|403|404/.test(x.message);
       $('#ev-err').textContent = gone ? 'האירוע הזה כבר לא נמצא בשרת (נמחק, או שעברו 30 יום מהאירוע). אפשר להסיר אותו מהרשימה שלכם.' : (x.message || 'לא הצלחנו להתחבר') + '. נסו "רענון" בעוד רגע.';
       $('#ev-err').hidden = false;
@@ -266,13 +325,24 @@
     if (!data) return [];
     return Object.keys(data.answers || {}).map(function (k) { return Object.assign({ id: k }, data.answers[k]); }).sort(function (a, b) { return a.ts < b.ts ? 1 : -1; });
   }
-  // מי מהמוזמנים ענה: לפי הקוד מהקישור האישי, ואם אין – לפי השם
-  function matchGuests() {
-    var ev = cur(), A = answers(), byG = {}, byN = {}, out = {};
-    A.forEach(function (a) { if (a.g) byG[a.g] = a; else { var k = norm(a.n); if (k && !byN[k]) byN[k] = a; } });
-    (ev.g || []).forEach(function (g) { out[g.c] = byG[g.c] || byN[norm(g.n)] || null; });
+  // מי מהמוזמנים ענה: שיוך ידני, אחר כך הקוד מהקישור האישי, ואם אין – לפי השם. תשובה נספרת למוזמן אחד.
+  function matchGuests(L) {
+    var A = answers(), G = (L || view()).g, byId = {}, byG = {}, byN = {}, out = {}, taken = {};
+    A.forEach(function (a) { byId[a.id] = a; if (a.g) { if (!byG[a.g]) byG[a.g] = a; } else { var k = norm(a.n); if (k) (byN[k] = byN[k] || []).push(a); } });
+    function give(g, a) { if (a && !out[g.c] && !taken[a.id]) { out[g.c] = a; taken[a.id] = 1; } }
+    G.forEach(function (g) { give(g, byId[g.a]); });
+    G.forEach(function (g) { [g.c].concat(g.al || []).forEach(function (c) { give(g, byG[c]); }); });
+    G.forEach(function (g) { (byN[norm(g.n)] || []).forEach(function (a) { give(g, a); }); });
     return out;
   }
+  // לאיזה מוזמן שייכת כל תשובה (גם תשובה ישנה מאותו קישור אישי)
+  function owners(L, m) {
+    var o = {}, byC = {};
+    L.g.forEach(function (g) { [g.c].concat(g.al || []).forEach(function (c) { byC[c] = g; }); if (m[g.c]) o[m[g.c].id] = g; });
+    answers().forEach(function (a) { if (!o[a.id] && a.g && byC[a.g]) o[a.id] = byC[a.g]; });
+    return o;
+  }
+  function sideOfAnswer(a, o) { var g = o[a.id]; return (g && g.sd) || a.s || 0; }
   function chip(a) {
     if (!a) return '<span class="chip wait">לא ענו</span>';
     if (a.ok === 1) return '<span class="chip yes">מגיעים' + (a.c > 1 ? ' · ' + a.c : '') + '</span>';
@@ -280,37 +350,90 @@
     return '<span class="chip no">לא מגיעים</span>';
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function people(L) { return L.reduce(function (s, a) { return s + (+a.c || 1); }, 0); }
   function show() {
-    var ev = cur(), d = data.d, A = answers();
+    var ev = cur(), d = data.d, L = view(), m = matchGuests(L), own = owners(L, m);
+    drawSides(L, m, own);
+    var A = answers().filter(function (a) { return inSide(sideOfAnswer(a, own)); });
+    var G = L.g.filter(function (g) { return inSide(g.sd); });
     var yes = A.filter(function (a) { return a.ok === 1; }), maybe = A.filter(function (a) { return a.ok === 2; }), no = A.filter(function (a) { return !a.ok; });
-    var people = yes.reduce(function (s, a) { return s + (+a.c || 1); }, 0);
-    var m = matchGuests(), wait = (ev.g || []).filter(function (g) { return !m[g.c]; });
+    var wait = G.filter(function (g) { return !m[g.c]; });
     $('#ev-title').textContent = titleOf(d, ev);
     $('#ev-when').textContent = whenText(d) + (d.pl ? ' · ' + d.pl : '');
     $('#ev-edit').hidden = ev.src === 'h'; // הזמנה מהמחולל: עורכים שם, כדי לא לדרוס את פרטי ההזמנה
-    $('#st-people').textContent = people; $('#st-yes').textContent = yes.length; $('#st-maybe').textContent = maybe.length; $('#st-no').textContent = no.length;
-    $('#st-wait').textContent = wait.length; $('#st-wait-box').hidden = !(ev.g && ev.g.length); $('#tab-wait').hidden = !(ev.g && ev.g.length);
+    $('#st-people').textContent = people(yes); $('#st-yes').textContent = yes.length; $('#st-maybe').textContent = maybe.length; $('#st-no').textContent = no.length;
+    $('#st-wait').textContent = wait.length; $('#st-wait-box').hidden = !L.g.length; $('#tab-wait').hidden = !L.g.length;
     var link = guestBase(ev), ul = $('#ev-list'), list;
     $('#ev-short').textContent = link.replace(/^https?:\/\//, '');
     $('#ev-view').href = link;
-    var msg = titleOf(d, ev) + '\n' + whenText(d) + (d.pl ? '\n' + d.pl : '') + '\n\nנשמח לדעת אם תגיעו. אישור הגעה בלחיצה:\n' + link;
-    $('#ev-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
-    $('#ev-remind').href = 'https://wa.me/?text=' + encodeURIComponent('תזכורת: ' + titleOf(d, ev) + ', ' + whenText(d) + ' 🎉\nעוד לא עניתם? כאן מאשרים הגעה בלחיצה: ' + link);
+    var invite = titleOf(d, ev) + '\n' + whenText(d) + (d.pl ? '\n' + d.pl : '') + '\n\nנשמח לדעת אם תגיעו. אישור הגעה בלחיצה:\n';
+    $('#ev-wa').href = 'https://wa.me/?text=' + encodeURIComponent(invite + link);
+    var rlink = side === '1' || side === '2' ? sideLink(ev, side) : link;
+    $('#ev-remind').href = 'https://wa.me/?text=' + encodeURIComponent('תזכורת: ' + titleOf(d, ev) + ', ' + whenText(d) + ' 🎉\nעוד לא עניתם? כאן מאשרים הגעה בלחיצה: ' + rlink);
     $('#ev-self').href = 'https://wa.me/?text=' + encodeURIComponent('לוח אישורי ההגעה – ' + titleOf(d, ev) + ' (לשמור, לא להעביר לאורחים): ' + adminUrl(ev));
+    [1, 2].forEach(function (i) {
+      var el = $('#side-name-' + i); if (document.activeElement !== el) el.value = L.sides[i - 1];
+      $('#side-wa-' + i).href = 'https://wa.me/?text=' + encodeURIComponent(invite + sideLink(ev, i));
+    });
     if (filter === 'wait') {
       ul.innerHTML = wait.length ? wait.map(function (g) { return '<li class="eh-row"><span class="who">' + esc(g.n) + '</span>' + chip(null) + '</li>'; }).join('') : '<li class="eh-empty">כל המוזמנים ברשימה ענו 🎉</li>';
     } else {
       list = filter === 'yes' ? yes : filter === 'maybe' ? maybe : filter === 'no' ? no : A;
-      var gName = {}; (ev.g || []).forEach(function (g) { gName[g.c] = g.n; });
+      var free = L.g.filter(function (g) { return !m[g.c]; });
       ul.innerHTML = list.length ? list.map(function (a) {
-        var t = new Date(a.ts), from = a.g && gName[a.g] && norm(gName[a.g]) !== norm(a.n) ? ' <small class="meta">(' + esc(gName[a.g]) + ')</small>' : '';
-        return '<li class="eh-row"><span class="who">' + esc(a.n) + from + '</span>' + chip(a) +
-          (a.note ? '<span class="meta">💬 ' + esc(a.note) + '</span>' : '') + '<span class="meta">' + t.getDate() + '.' + (t.getMonth() + 1) + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + '</span></li>';
-      }).join('') : '<li class="eh-empty">' + (A.length ? 'אין תשובות בסינון הזה.' : 'עוד אין תשובות. שלחו את הקישור לאורחים, והתשובות יופיעו כאן.') + '</li>';
+        var t = new Date(a.ts), g = own[a.id], from = g && norm(g.n) !== norm(a.n) ? ' <small class="meta">(' + esc(g.n) + ')</small>' : '';
+        var sd = sideOfAnswer(a, own), tie = '';
+        if (g && g.a === a.id) tie = '<button class="ish-link" type="button" data-unlink="' + g.c + '">ביטול השיוך</button>';
+        else if (!g && L.g.length) tie = '<select class="ish-sel" data-link="' + a.id + '" aria-label="לשייך את ' + esc(a.n) + ' למוזמן ברשימה"><option value="">לשייך למוזמן ברשימה…</option>' +
+          free.map(function (x) { return '<option value="' + x.c + '">' + esc(x.n) + (x.sd ? ' – ' + esc(sideName(x.sd, L)) : '') + '</option>'; }).join('') +
+          [1, 2].map(function (i) { return '<option value="+' + i + '">+ מוזמן חדש: ' + esc(sideName(i, L)) + '</option>'; }).join('') + '</select>';
+        return '<li class="eh-row"><span class="who">' + esc(a.n) + from + (sd ? ' <small class="side s' + sd + '">' + esc(sideName(sd, L)) + '</small>' : '') + '</span>' + chip(a) +
+          (a.note ? '<span class="meta">💬 ' + esc(a.note) + '</span>' : '') + '<span class="meta">' + t.getDate() + '.' + (t.getMonth() + 1) + ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + '</span>' +
+          (tie ? '<span class="tie">' + tie + '</span>' : '') + '</li>';
+      }).join('') : '<li class="eh-empty">' + (answers().length ? 'אין תשובות בסינון הזה.' : 'עוד אין תשובות. שלחו את הקישור לאורחים, והתשובות יופיעו כאן.') + '</li>';
     }
-    drawGuests(m);
+    drawGuests();
     showView('ev');
   }
+  // סינון וסיכום לפי צד (מופיע רק כשמשתמשים בצדדים)
+  function drawSides(L, m, own) {
+    var A = answers(), on = L.sides[0] || L.sides[1] || L.g.some(function (g) { return g.sd; }) || A.some(function (a) { return a.s; });
+    $('#ev-sides').hidden = !on; if (!on) { side = 'all'; return; }
+    var rows = [1, 2, 0].map(function (i) {
+      var mine = A.filter(function (a) { return sideOfAnswer(a, own) === i; });
+      var G = L.g.filter(function (g) { return (g.sd || 0) === i; });
+      return { i: i, has: i || mine.length || G.length, name: i ? sideName(i, L) : 'בלי צד',
+        ppl: people(mine.filter(function (a) { return a.ok === 1; })), wait: G.filter(function (g) { return !m[g.c]; }).length, n: G.length };
+    }).filter(function (r) { return r.has; });
+    if (side === '0' && !rows.some(function (r) { return r.i === 0; })) side = 'all';
+    $('#ev-side-tabs').innerHTML = [{ i: 'all', name: 'כל הצדדים' }].concat(rows).map(function (r) {
+      return '<button type="button" data-side="' + r.i + '" aria-pressed="' + (side === String(r.i)) + '">' + esc(r.name) + '</button>';
+    }).join('');
+    $('#ev-side-sum').innerHTML = rows.map(function (r) {
+      return '<li><b class="side s' + r.i + '">' + esc(r.name) + '</b> ' + r.ppl + ' אנשים מגיעים' + (r.n ? ' · ' + r.n + ' ברשימה, ' + r.wait + ' לא ענו' : '') + '</li>';
+    }).join('');
+  }
+  $('#ev-sides').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-side]'); if (!b) return;
+    side = b.getAttribute('data-side'); redraw(); used('side_filter');
+  });
+  [1, 2].forEach(function (i) {
+    $('#side-name-' + i).addEventListener('change', function (e) { push([{ op: 'side', i: i, name: e.target.value.trim() }]); used('side_name'); });
+    $('#side-copy-' + i).addEventListener('click', function (e) { copy(sideLink(cur(), i), e.currentTarget); used('copy_side'); });
+    $('#side-wa-' + i).addEventListener('click', function () { used('share_side'); });
+  });
+  $('#ev-list').addEventListener('change', function (e) {
+    var sel = e.target.closest('[data-link]'); if (!sel || !sel.value) return;
+    var aid = sel.getAttribute('data-link'), v = sel.value; sel.blur();
+    if (v.charAt(0) === '+') {
+      var a = answers().filter(function (x) { return x.id === aid; })[0]; if (!a) return;
+      push([{ op: 'add', g: { c: newCode(view().g), n: a.n, p: '', sd: +v.charAt(1), a: aid } }]);
+    } else push([{ op: 'set', c: v, f: { a: aid } }]);
+    used('link_answer');
+  });
+  $('#ev-list').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-unlink]'); if (b) push([{ op: 'set', c: b.getAttribute('data-unlink'), f: { a: '' } }]);
+  });
   document.querySelectorAll('#ev-tabs [data-f]').forEach(function (b) {
     b.addEventListener('click', function () {
       filter = b.getAttribute('data-f');
@@ -318,15 +441,23 @@
       if (data) show();
     });
   });
-  $('#ev-refresh').addEventListener('click', function () { load(); used('refresh'); });
+  $('#ev-refresh').addEventListener('click', function () { drawn = ''; load(); used('refresh'); });
   $('#ev-edit').addEventListener('click', function () { if (data) newForm(cur()); });
   $('#ev-copy').addEventListener('click', function (e) { copy(guestBase(cur()), e.currentTarget); used('copy_link'); });
   $('#ev-wa').addEventListener('click', function () { used('share_wa'); });
   $('#ev-remind').addEventListener('click', function () { used('remind_all'); });
   $('#ev-self').addEventListener('click', function () { used('self'); });
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !$('#ish-ev').hidden) load(); });
+  function visibleLoad() { if (document.visibilityState === 'visible' && !$('#ish-ev').hidden) load(); }
+  document.addEventListener('visibilitychange', visibleLoad);
+  window.addEventListener('online', visibleLoad);
+  setInterval(visibleLoad, 30000); // כדי לראות מה בן או בת הזוג הוסיפו
 
-  // ---------- רשימת המוזמנים (רק בטלפון) ----------
+  // ---------- רשימת המוזמנים ----------
+  function newCode(G) {
+    var codes = {}; G.forEach(function (g) { codes[g.c] = 1; });
+    var c; do { c = rid(4); } while (codes[c]);
+    return c;
+  }
   function parseLines(txt) {
     var out = [];
     txt.split(/\r?\n/).forEach(function (line) {
@@ -341,18 +472,21 @@
   $('#g-add').addEventListener('click', function () {
     var ev = cur(), ta = $('#g-paste'); if (!ev) return;
     var L = parseLines(ta.value); if (!L.length) { ta.focus(); return; }
-    ev.g = ev.g || [];
-    var seen = {}; ev.g.forEach(function (g) { seen[norm(g.n) + '|' + g.p] = 1; });
-    var codes = {}; ev.g.forEach(function (g) { codes[g.c] = 1; });
-    var added = 0;
+    var G = view().g, sd = +$('#g-side').value || 0, seen = {}, ops = [];
+    G.forEach(function (g) { seen[norm(g.n) + '|' + telIntl(g.p)] = 1; });
     L.forEach(function (x) {
-      var k = norm(x.n) + '|' + x.p; if (seen[k]) return; seen[k] = 1;
-      var c; do { c = rid(4); } while (codes[c]); codes[c] = 1;
-      ev.g.push({ c: c, n: x.n, p: x.p }); added++;
+      var k = norm(x.n) + '|' + telIntl(x.p); if (seen[k]) return; seen[k] = 1;
+      var g = { c: newCode(G), n: x.n, p: x.p, sd: sd }; G.push(g); ops.push({ op: 'add', g: g });
     });
-    save(); ta.value = '';
-    used('guests_add', { n: added });
-    if (data) show(); else drawGuests();
+    ta.value = ''; ev.mySide = sd; save();
+    used('guests_add', { n: ops.length });
+    push(ops);
+  });
+  $('#g-bulk').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-bulk]'); if (!b) return;
+    var i = +b.getAttribute('data-bulk');
+    push(view().g.filter(function (g) { return !g.sd; }).map(function (g) { return { op: 'set', c: g.c, f: { sd: i } }; }));
+    used('side_bulk');
   });
   // הרשימה מחולקת: מחכים לתשובה (עם הזמנה / תזכורת אישית), אולי, אישרו, לא מגיעים.
   // g.s = מתי נפתחה לו הודעה בפעם האחרונה (רק בטלפון), כדי לדעת אם לשלוח הזמנה או תזכורת.
@@ -366,14 +500,21 @@
   function waHref(ev, g, a, d) { var tel = telIntl(g.p); return tel ? 'https://wa.me/' + tel + '?text=' + encodeURIComponent(waText(ev, g, a, d)) : ''; }
   function needs(g, m) { var a = m[g.c]; return !a || a.ok === 2; }
   var round = {}; // מי כבר נפתח בסבב הנוכחי של "הבא בתור"
-  function nextInQueue(ev, m) {
-    return (ev.g || []).filter(function (g) { return !m[g.c] && telIntl(g.p) && !round[g.c]; })[0] ||
-      (ev.g || []).filter(function (g) { return m[g.c] && m[g.c].ok === 2 && telIntl(g.p) && !round[g.c]; })[0] || null;
+  function nextInQueue(G, m) {
+    return G.filter(function (g) { return !m[g.c] && telIntl(g.p) && !round[g.c]; })[0] ||
+      G.filter(function (g) { return m[g.c] && m[g.c].ok === 2 && telIntl(g.p) && !round[g.c]; })[0] || null;
   }
-  function drawGuests(m) {
+  function drawGuests() {
     var ev = cur(), ul = $('#g-list'); if (!ev) return;
-    m = m || (data ? matchGuests() : {});
-    var G = ev.g || [], d = data ? data.d : {};
+    var L = view(), m = data ? matchGuests(L) : {};
+    var G = L.g.filter(function (g) { return inSide(g.sd); }), d = data ? data.d : {};
+    var bare = L.g.filter(function (g) { return !g.sd; }).length;
+    $('#g-bulk').hidden = !bare;
+    $('#g-bulk').innerHTML = !bare ? '' : '<span>' + bare + ' בלי צד. לשייך את כולם ל:</span>' + [1, 2].map(function (i) { return '<button class="btn btn-line" type="button" data-bulk="' + i + '">' + esc(sideName(i, L)) + '</button>'; }).join('');
+    [1, 2].forEach(function (i) { $('#g-side').options[i].textContent = sideName(i, L); });
+    var waiting = (ev.q || []).length && !sending;
+    $('#g-sync').hidden = !waiting;
+    $('#g-sync').textContent = waiting ? 'יש שינויים שעוד לא נשמרו בשרת. הם שמורים בטלפון ויישלחו כשהחיבור יחזור.' : '';
     function row(g) {
       var a = m[g.c], act = '', meta = [];
       if (data && needs(g, m)) {
@@ -384,7 +525,8 @@
       } else if (a) act = chip(a);
       if (g.s && needs(g, m)) meta.push('נשלח ' + dm(g.s));
       if (g.p) meta.push('<span dir="ltr">' + esc(g.p) + '</span>');
-      return '<li class="' + (a && a.ok !== 2 ? 'ans' : '') + '"><span class="nm">' + esc(g.n) + '</span><span class="acts">' + act + '</span><button class="x" type="button" data-del="' + g.c + '" aria-label="להסיר את ' + esc(g.n) + '">×</button>' + (meta.length ? '<span class="ph">' + meta.join(' · ') + '</span>' : '') + '</li>';
+      var pick = '<select class="ish-sel s' + (g.sd || 0) + '" data-sd="' + g.c + '" aria-label="צד של ' + esc(g.n) + '">' + [0, 1, 2].map(function (i) { return '<option value="' + i + '"' + ((g.sd || 0) === i ? ' selected' : '') + '>' + (i ? esc(sideName(i, L)) : 'בלי צד') + '</option>'; }).join('') + '</select>';
+      return '<li class="' + (a && a.ok !== 2 ? 'ans' : '') + '"><span class="nm">' + esc(g.n) + '</span><span class="acts">' + act + '</span><button class="x" type="button" data-del="' + g.c + '" aria-label="להסיר את ' + esc(g.n) + '">×</button><span class="sub">' + pick + (meta.length ? '<span>' + meta.join(' · ') + '</span>' : '') + '</span></li>';
     }
     if (!data) { ul.innerHTML = G.map(row).join(''); }
     else {
@@ -402,7 +544,7 @@
     var n = G.length, ans = G.filter(function (g) { return m[g.c]; }).length, left = G.filter(function (g) { return needs(g, m); }).length;
     $('#g-sum').hidden = !n;
     $('#g-sum').textContent = !n ? '' : !data ? 'טוען תשובות…' : 'ענו ' + ans + ' מתוך ' + n + '. ' + (left ? 'מי שמאשר עובר לבד ל"אישרו הגעה". ליד מי שעוד לא ענה יש כפתור הזמנה או תזכורת, וההודעה האישית נפתחת בווטסאפ. אתם לוחצים שלח.' : 'כולם ענו 🎉');
-    var q = $('#g-next'), nx = data ? nextInQueue(ev, m) : null;
+    var q = $('#g-next'), nx = data ? nextInQueue(G, m) : null;
     q.hidden = !data || !left;
     if (nx) {
       var lbl = m[nx.c] ? 'תזכורת' : nx.s ? 'תזכורת' : 'הזמנה';
@@ -419,46 +561,55 @@
     round[c] = 1; markSent(c); used('remind_next');
   });
   function markSent(c) {
-    var ev = cur(); (ev.g || []).forEach(function (g) { if (g.c === c) g.s = Date.now(); }); save();
-    setTimeout(function () { drawGuests(); }, 400);
+    var ev = cur();
+    ev.q = (ev.q || []).concat({ op: 'set', c: c, f: { s: Date.now() } }); save();
+    setTimeout(function () { redraw(); flush(); }, 400);
   }
   $('#g-list').addEventListener('click', function (e) {
     var ev = cur(), b = e.target.closest('button,a'); if (!b || !ev) return;
     if (b.hasAttribute('data-del')) {
       var c = b.getAttribute('data-del');
-      ev.g = ev.g.filter(function (g) { return g.c !== c; }); save();
-      if (data) show(); else drawGuests();
+      var del = view().g.filter(function (x) { return x.c === c; })[0];
+      if (del && confirm('להסיר את ' + del.n + ' מהרשימה? ההסרה תהיה גם אצל בן או בת הזוג.')) push([{ op: 'del', c: c }]);
     } else if (b.hasAttribute('data-copy')) {
-      var g = ev.g.filter(function (x) { return x.c === b.getAttribute('data-copy'); })[0];
+      var g = view().g.filter(function (x) { return x.c === b.getAttribute('data-copy'); })[0];
       if (g) { copy(personalUrl(ev, g), b); used('copy_personal'); }
     } else if (b.hasAttribute('data-wa')) { markSent(b.getAttribute('data-wa')); used('remind_one'); }
+  });
+
+  $('#g-list').addEventListener('change', function (e) {
+    var sel = e.target.closest('[data-sd]'); if (!sel) return;
+    var c = sel.getAttribute('data-sd'), sd = +sel.value; sel.blur();
+    push([{ op: 'set', c: c, f: { sd: sd } }]); used('side_set');
   });
 
   // ---------- סיכום, ייצוא ומחיקה ----------
   function statusText(a) { return !a ? 'לא ענו' : a.ok === 1 ? 'מגיעים' : a.ok === 2 ? 'אולי' : 'לא מגיעים'; }
   $('#ev-copylist').addEventListener('click', function (e) {
     if (!data) return;
-    var ev = cur(), A = answers(), m = matchGuests(), out = [titleOf(data.d, ev), whenText(data.d), ''];
+    var ev = cur(), A = answers(), L0 = view(), m = matchGuests(L0), own = owners(L0, m), out = [titleOf(data.d, ev), whenText(data.d), ''];
+    var bySide = !$('#ev-sides').hidden, tag = function (sd) { return bySide && sd ? ' (' + sideName(sd, L0) + ')' : ''; };
+    if (bySide) { [1, 2].forEach(function (i) { out.push(sideName(i, L0) + ': ' + people(A.filter(function (a) { return a.ok === 1 && sideOfAnswer(a, own) === i; })) + ' אנשים מגיעים'); }); out.push(''); }
     [[1, 'מגיעים'], [2, 'אולי'], [0, 'לא מגיעים']].forEach(function (s) {
       var L = A.filter(function (a) { return (a.ok || 0) === s[0]; });
       if (!L.length) return;
       var sum = s[0] ? ' (' + L.reduce(function (t, a) { return t + (+a.c || 1); }, 0) + ' אנשים)' : '';
       out.push(s[1] + ' – ' + L.length + sum + ':');
-      L.forEach(function (a) { out.push('• ' + a.n + (a.c > 1 ? ' – ' + a.c : '') + (a.note ? ' – ' + a.note : '')); });
+      L.forEach(function (a) { out.push('• ' + a.n + tag(sideOfAnswer(a, own)) + (a.c > 1 ? ' – ' + a.c : '') + (a.note ? ' – ' + a.note : '')); });
       out.push('');
     });
-    var W = (ev.g || []).filter(function (g) { return !m[g.c]; });
-    if (W.length) { out.push('עוד לא ענו – ' + W.length + ':'); W.forEach(function (g) { out.push('• ' + g.n); }); }
+    var W = L0.g.filter(function (g) { return !m[g.c]; });
+    if (W.length) { out.push('עוד לא ענו – ' + W.length + ':'); W.forEach(function (g) { out.push('• ' + g.n + tag(g.sd)); }); }
     copy(out.join('\n').trim(), e.currentTarget); used('copy_list');
   });
   $('#ev-csv').addEventListener('click', function () {
     if (!data) return;
-    var ev = cur(), A = answers(), m = matchGuests(), gBy = {};
-    (ev.g || []).forEach(function (g) { gBy[g.c] = g; });
-    var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
-    var used2 = {}, rows = [['שם', 'תשובה', 'כמה', 'הערה', 'מהרשימה', 'טלפון', 'מתי']];
-    (ev.g || []).forEach(function (g) { var a = m[g.c]; if (a) used2[a.id] = 1; rows.push([a ? a.n : g.n, statusText(a), a && a.ok ? a.c : '', a ? a.note : '', g.n, g.p, a ? a.ts.slice(0, 16).replace('T', ' ') : '']); });
-    A.forEach(function (a) { if (!used2[a.id]) rows.push([a.n, statusText(a), a.ok ? a.c : '', a.note, '', '', a.ts.slice(0, 16).replace('T', ' ')]); });
+    var ev = cur(), A = answers(), L0 = view(), m = matchGuests(L0), own = owners(L0, m);
+    var q = function (v) { v = String(v == null ? '' : v); if (/^[=@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    var sn = function (sd) { return sd ? sideName(sd, L0) : ''; };
+    var used2 = {}, rows = [['שם', 'תשובה', 'כמה', 'הערה', 'מהרשימה', 'טלפון', 'מתי', 'צד']];
+    L0.g.forEach(function (g) { var a = m[g.c]; if (a) used2[a.id] = 1; rows.push([a ? a.n : g.n, statusText(a), a && a.ok ? a.c : '', a ? a.note : '', g.n, g.p, a ? a.ts.slice(0, 16).replace('T', ' ') : '', sn(g.sd || (a && a.s))]); });
+    A.forEach(function (a) { if (!used2[a.id]) rows.push([a.n, statusText(a), a.ok ? a.c : '', a.note, own[a.id] ? own[a.id].n : '', '', a.ts.slice(0, 16).replace('T', ' '), sn(sideOfAnswer(a, own))]); });
     var csv = '﻿' + rows.map(function (r) { return r.map(q).join(','); }).join('\r\n');
     var el = document.createElement('a'); el.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     el.download = 'ishurei-hagaa-' + (data.d.dt || ev.id) + '.csv'; document.body.appendChild(el); el.click(); setTimeout(function () { el.remove(); }, 1000);
@@ -466,7 +617,7 @@
   });
   $('#ev-del').addEventListener('click', function () {
     var ev = cur(); if (!ev) return;
-    if (!confirm('למחוק את האירוע ואת כל התשובות עכשיו? אי אפשר לשחזר. גם רשימת המוזמנים בטלפון תימחק.')) return;
+    if (!confirm('למחוק את האירוע, את כל התשובות ואת רשימת המוזמנים עכשיו? אי אפשר לשחזר, וזה נמחק גם אצל בן או בת הזוג.')) return;
     api('/ev/' + ev.id + '/delete?t=' + encodeURIComponent(ev.tok), {}).then(function () {
       delete st.evs[ev.id]; st.cur = Object.keys(st.evs)[0] || ''; save(); used('delete');
       if (st.cur) openEv(); else newForm();
@@ -485,5 +636,5 @@
     $('#ish-off').hidden = false;
     if (!Object.keys(st.evs).length) form.hidden = true;
   });
-  window.__ish = { st: function () { return st; }, parseLines: parseLines, norm: norm, load: load };
+  window.__ish = { st: function () { return st; }, list: view, parseLines: parseLines, norm: norm, load: load };
 })();

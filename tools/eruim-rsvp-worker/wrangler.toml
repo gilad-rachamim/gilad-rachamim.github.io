@@ -14,5 +14,14 @@ routes = [{ pattern = "rsvp.hakelim.com", custom_domain = true }]
 binding = "ERSVP"
 id = "836f9929e3324c268c4e8cf221cadf0b"
 
+# רשימת המוזמנים המשותפת: Durable Object לכל אירוע (SQLite, מסלול חינמי)
+[[durable_objects.bindings]]
+name = "GUESTS"
+class_name = "GuestList"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GuestList"]
+
 [vars]
 EXTRA_ORIGINS = ""
