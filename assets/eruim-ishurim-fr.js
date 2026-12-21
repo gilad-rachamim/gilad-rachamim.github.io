@@ -126,7 +126,8 @@
       if (isPast(d)) { $('#ga-after').hidden = false; $('#ga-links').hidden = true; return; }
       try { mine = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
       if (gname && gname.length > 1) { $('#ga-hi').textContent = 'Bonjour ' + gname + ' ! Les organisateurs seraient heureux de savoir si vous venez.'; }
-      function toggle() { var ok = f.querySelector('input[name=ok]:checked'); $('#ga-cwrap').hidden = !(ok && ok.value !== '0'); $('#ga-cwrap label').textContent = ok && ok.value === '2' ? 'Si vous venez, combien serez-vous ?' : 'Combien serez-vous ?'; }
+      // שדה הכמות גלוי מראש (כדי שיידעו שאפשר), ומוסתר רק ב"לא נוכל"; ב"מגיעים" חובה למלא
+      function toggle() { var ok = f.querySelector('input[name=ok]:checked'), v = ok ? ok.value : ''; $('#ga-cwrap').hidden = v === '0'; $('#ga-cwrap label').textContent = v === '2' ? 'Si vous venez, combien serez-vous ?' : 'Combien serez-vous ? (enfants compris)'; f.elements.c.required = v === '1'; }
       function fill(a) { f.elements.n.value = a.n || ''; f.elements.note.value = a.note || ''; f.elements.c.value = a.c || 1; var r = f.querySelector('input[name=ok][value="' + a.ok + '"]'); if (r) r.checked = true; }
       function showDone(a) {
         f.hidden = true; done.hidden = false;
