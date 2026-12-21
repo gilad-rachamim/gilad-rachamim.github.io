@@ -1169,6 +1169,83 @@ def chesed_desc(p, meta, desc):
     return out
 
 
+# קריאה לפעולה (21.12.2026, גילעד: "שתחדד"): פועל קצר לפי סוג הדף, ממש לפני שורת ההבטחה. רק כשיש מקום.
+CTA_WORDS = {  # סוג: (he, en, fr, ru)
+    "print": ("הדפיסו עכשיו.", "Print it now.", "Imprimez maintenant.", "Распечатайте сейчас."),
+    "calc": ("חשבו עכשיו.", "Calculate now.", "Calculez maintenant.", "Посчитайте сейчас."),
+    "play": ("שחקו עכשיו.", "Play now.", "Jouez maintenant.", "Играйте сейчас."),
+    "sing": ("שרו עכשיו.", "Sing now.", "Chantez maintenant.", "Пойте сейчас."),
+    "check": ("בדקו עכשיו.", "Check it now.", "Vérifiez maintenant.", "Проверьте сейчас."),
+    "read": ("קראו עכשיו.", "Read it now.", "Lisez maintenant.", "Читайте сейчас."),
+    "try": ("נסו עכשיו.", "Try it now.", "Essayez maintenant.", "Попробуйте сейчас."),
+}
+CTA_MAX_END = 142  # ההבטחה צריכה להיגמר עד כאן
+
+
+def cta_kind(p, title):
+    t = title.lower()
+    if "/karaoke/" in p:
+        return "sing"
+    if re.search(r"להדפס|להדפיס|print|imprim|печат", t):
+        return "print"
+    if re.search(r"מחשבון|calculat|calcul|калькулятор", t):
+        return "calc"
+    if re.search(r"/bedichot/|/chidot/|/bedichot|/emet-o-chova|/chidon", p):
+        return "read"
+    if not re.search(r"פתרון|פותר|solver|solveur|решател", t) and re.search(r"משחק|אונליין מול|מול המחשב|\bgame\b|\bjeu\b|игра", t):
+        return "play"
+    if re.search(r"/(zmanim|shabat|tefillin)/|בדיקת|מועד|תאריך|מתי |שעת |\bdates?\b|\btime\b|heure|когда", p + " " + t):
+        return "check"
+    if re.search(r"/(tehillim|parasha|sipurim|chadashot|chanuka|shut|giur|herayon)/", p):
+        return "read"
+    return "try"
+
+
+_LANGS = ("he", "en", "fr", "ru")
+_NOW = re.compile(r"(?i)עכשיו|\bnow\b|maintenant|сейчас")
+
+
+def add_cta(p, meta, title, desc):
+    """קריאה לפעולה בכל תיאור, בלי יוצא מן הכלל (גילעד, 21.12.2026). עם שורת הבטחה – ממש לפניה; בלעדיה – בסוף."""
+    lang = meta.get("lang") or "he"
+    if lang not in _LANGS or meta.get("noindex") or _NOW.search(desc):
+        return desc
+    cta = CTA_WORDS[cta_kind(p, title)][_LANGS.index(lang)]
+    marks = ("מיזם חסד:", "Free community project", "Projet solidaire 100", "Некоммерческий проект:")
+    at = next((desc.find(m) for m in marks if m in desc), -1)
+    if at < 0:
+        head, promise, rest = desc.strip(), "", ""
+    else:
+        end = desc.find(".", at) + 1
+        head, promise, rest = desc[:at].strip(), desc[at:end], desc[end:].strip()
+    room = DESC_W - len(cta) - len(promise) - (2 if promise else 1)
+    if len(head) > room:
+        head = _desc_cut(head, room, 25)
+    elif head and not head.endswith((".", "!", "?", "…")):
+        head += "."
+    out = " ".join(x for x in (head, cta, promise) if x)
+    for s in re.split(r"(?<=[.!?…])\s+", rest):
+        if not s or len(out) + 1 + len(s) > DESC_W:
+            break
+        out += " " + s
+    return out
+
+
+def cta_title(p, meta, title):
+    """קריאה לפעולה בסוף הכותרת. הביטוי נשאר בהתחלה, כך שאם גוגל חותך – נחתכת רק הקריאה."""
+    lang = meta.get("lang") or "he"
+    if lang not in _LANGS or meta.get("noindex"):
+        return title
+    base, sep, suffix = title.rpartition(" | ")
+    if not sep:
+        base, suffix = title, ""
+    if _NOW.search(base):
+        return title
+    cta = CTA_WORDS[cta_kind(p, title)][_LANGS.index(lang)].rstrip(".")
+    new = base.rstrip(" .") + (" " if base.endswith("?") else ", " if " – " in base or " - " in base else " – ") + cta
+    return new + " | " + suffix if suffix and len(new) + len(suffix) + 3 <= 60 else new
+
+
 # הפניה שקטה לקורס אחרי כל כלי (24.11.2026, גילעד: "הכלי האולטימטיבי שיבנה עבורכם את כל הכלים... חלק מהמיזם").
 # שורה אחת, בלי חלון קופץ ובלי חסימה; no-app = לא מופיעה באפליקציות Play. אין בדפי noindex, מצוקה, תפילה, גיור, אבל וזכרון.
 # מתג ביטול לדף: "no_kurs": true. הסיבות לכל החרגה: דף שנקרא בזמן טקס/אבל/מצוקה, או דף שהוא עצמו מכירה/מרכז.
@@ -2126,9 +2203,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         head = og_t.rsplit(" | ", 1)[0]
         og_t = head if 30 <= len(head) <= 70 else og_t[:69].rsplit(" ", 1)[0].rstrip(" ,.;:-–|") + "…"
     rep = {
-        "title": free_title(url_path, meta, short_title(meta["title"])),
+        "title": cta_title(url_path, meta, free_title(url_path, meta, short_title(meta["title"]))),
         "og_description": og_desc,
-        "description": chesed_desc(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw), meta["description"]),
+        "description": add_cta(url_path, meta, meta["title"], chesed_desc(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw), meta["description"])),
         "url": url,
         "base": BASE,
         "migrate": MIGRATE,
