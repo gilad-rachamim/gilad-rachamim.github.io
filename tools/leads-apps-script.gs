@@ -1862,7 +1862,7 @@ function sipurimMiketzSend() {
 // מי שקיבל ב-21.12 מייל אחר – מקבל מ-23.12. מריצים מהעורך: yomShanaTest, yomShanaCount, yomShanaSend. ממשיך לבד בטריגר.
 var YS3_TAG = 'יום-שנה3';
 var YS3_DAY = '2026-12-21', YS3_LATE = '2026-12-23', YS3_END = '2026-12-27';
-var YS3_FIRST_DAY_SES = 150;   // ביום הראשון: רק SES, מעבר לסולם החימום ועד המספר הזה
+var YS3_FIRST_DAY_SES = 1000;   // ביום הראשון: רק SES, מעבר לסולם החימום ועד המספר הזה
 function yomShanaMail_(to, unsub) {
   var today = today_(), BR = '<br><br>';
   var link = '<a href="' + CFG.SITE + '/kelim/?utm_source=email&utm_medium=nurture&utm_campaign=yom-shana">hakelim.com/kelim</a>';
