@@ -248,7 +248,7 @@ function wrapHtml(inner, unsubUrl) {
   return '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
     '<div style="margin-top:18px;padding:12px 14px;background:#f3faf6;border:1px solid #cfe9da;border-radius:10px"><div style="font-size:14px;margin-bottom:8px">כדי שהמיילים ממני יגיעו לתיבה הראשית ולא לספאם: ⭐ סמנו את המייל הזה בכוכב, או שמרו אותי באנשי קשר בלחיצה אחת.</div><a href="https://hakelim.com/mohel/kartis/gilad-rachamim-mohel.vcf" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר והמייל שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">' + SIG + '</div>' +
-    (unsubUrl ? '<div style="margin-top:10px;font-size:12px;color:#999">קיבלתם את המייל כי ביקשתם את המדריך באתר וסימנתם שתרצו טיפים. לא רוצים יותר? <a href="' + unsubUrl + '" style="color:#999">להסרה בלחיצה אחת</a> – ואני עדיין כאן לכל שאלה.</div>' : '') +
+    (unsubUrl ? '<div style="margin-top:10px;font-size:12px;color:#999">קיבלתם את המייל כי ביקשתם את המדריך באתר וסימנתם שתרצו טיפים. לא רוצים יותר? <a href="' + unsubUrl + '" style="color:#999">להסרה בלחיצה אחת</a>, או השיבו למייל במילה "הסר" – ואני עדיין כאן לכל שאלה.</div>' : '') +
     '</div>';
 }
 // קישורים קצרים: כל קישור מוכר (באתר או ב-Payhip) -> hakelim.com/go/e/<שם>/?c=<קוד>. הטבלה נכתבת ע"י tools/go_short.py
@@ -862,7 +862,7 @@ function wrapGift(inner, unsub, slug, pre) {
   return (pre ? '<div style="display:none;max-height:0;overflow:hidden;opacity:0">' + pre + '</div>' : '') + '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222;max-width:560px">' + shorten(inner) +
     '<div style="margin-top:18px"><a href="https://hakelim.com/shmor/" style="display:inline-block;background:#128c4b;color:#fff;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px">📇 לשמור את המספר שלי</a></div>' +
     '<div style="margin-top:16px;padding-top:10px;border-top:1px solid #eee;font-size:13px;color:#666">' + LOGO_MAIL + '<span style="display:inline-block;vertical-align:middle">גילעד רחמים אביעד · מיזם הכלים של גילעד רחמים · ' + CHESED + '<br><a href="https://wa.me/' + CFG.WA_INTL + '">058-404-9049 (ווטסאפ)</a> · hakelim.com<br>עקבו: <a href="https://www.instagram.com/hakelim.gilad/">אינסטגרם</a> · <a href="https://www.facebook.com/1394494510419888">פייסבוק</a></span></div>' +
-    (unsub ? '<div style="margin-top:10px;font-size:12px;color:#999">' + (slug === PARASHA_SLUG ? 'קיבלתם את המייל כי נרשמתם באתר לערכה השבועית לפרשה.' : 'קיבלתם את המייל כי ביקשתם מתנה באתר וסימנתם שתרצו טיפים וכלים.') + ' לא רוצים יותר? <a href="' + unsub + '" style="color:#999">להסרה בלחיצה אחת</a>.</div>' : '') +
+    (unsub ? '<div style="margin-top:10px;font-size:12px;color:#999">' + (slug === PARASHA_SLUG ? 'קיבלתם את המייל כי נרשמתם באתר לערכה השבועית לפרשה.' : 'קיבלתם את המייל כי ביקשתם מתנה באתר וסימנתם שתרצו טיפים וכלים.') + ' לא רוצים יותר? <a href="' + unsub + '" style="color:#999">להסרה בלחיצה אחת</a>, או השיבו למייל במילה "הסר".</div>' : '') +
     '</div>';
 }
 function giftSend(email, subject, html, slug, replyTo) {
@@ -1891,7 +1891,7 @@ function yomShanaMail_(to, unsub) {
     'ביום הזה יש לי בקשה אחת:<br>בחרו כלי אחד, ושלחו אותו לאדם אחד שהוא יכול לעזור לו.<br>' + link + BR +
     'אם שלחתם, אשמח לשמוע למי.<br>תודה שאתם איתי,<br>גילעד';
   var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65">' + shorten(inner) +
-    (unsub ? BR + '<div style="font-size:12px;color:#888"><a href="' + unsub + '" style="color:#888">להסרה מרשימת הדיוור</a></div>' : '') + '</div>';
+    (unsub ? BR + '<div style="font-size:12px;color:#888"><a href="' + unsub + '" style="color:#888">להסרה מרשימת הדיוור</a>, או השיבו למייל במילה "הסר"</div>' : '') + '</div>';
   return { to: to, subject: 'שלוש שנים עם הלם קרב קשה. ובקשה אחת', htmlBody: pre + html, body: toText(html), name: 'גילעד רחמים – מיזם הכלים' };
 }
 function yomShanaTest() {
@@ -2537,7 +2537,7 @@ function warmLink_(path) { return '<a href="' + CFG.SITE + path + '?utm_source=e
 function warmMail_(to, subject, inner, unsub) {
   // עטיפה פשוטה, כמו מייל אישי (בלי כפתורים ותחתית) – כדי לנחות בדואר הנכנס
   var html = '<div dir="rtl">' + shorten(inner) +
-    (unsub ? '<br><br><div style="font-size:12px;color:#888"><a href="' + unsub + '" style="color:#888">להסרה</a></div>' : '') + '</div>';
+    (unsub ? '<br><br><div style="font-size:12px;color:#888"><a href="' + unsub + '" style="color:#888">להסרה</a>, או השיבו למייל במילה "הסר"</div>' : '') + '</div>';
   return { to: to, subject: subject, htmlBody: html, body: toText(html), name: CFG.OWNER_NAME };
 }
 function warmMail1_(to, unsub) {
@@ -2839,6 +2839,7 @@ function bounceWatch(dryRun) {
   dryRun = dryRun === true;                                 // מטריגר מגיע אובייקט אירוע
   var p = PropertiesService.getScriptProperties(), now = new Date();
   if (typeof Gmail === 'undefined' || p.getProperty('BOUNCE_ON') === '0' || (!dryRun && isShabbatOrHoliday(now))) return [];
+  try { unsubReplies_(dryRun); } catch (eU) { log('unsubReplies: ' + eU); }
   var lock = LockService.getDocumentLock();
   if (!lock.tryLock(1000)) return [];
   try {
@@ -2872,6 +2873,35 @@ function bounceWatch(dryRun) {
     }
     return out;
   } finally { lock.releaseLock(); }
+}
+// מי שהשיב "הסר" למייל (21.12.2026): אצל חלק מהנמענים קישור ההסרה חסום בסינון. נבדקת רק השורה הראשונה של התשובה, ורק כתובת שבגיליון
+function unsubReplies_(dryRun) {
+  var p = PropertiesService.getScriptProperties(), done = JSON.parse(p.getProperty('unsub-reply-done') || '[]'), out = [];
+  var list = Gmail.Users.Messages.list('me', { q: '{הסר הסרה הסירו להסיר תסיר תסירו הסירי unsubscribe} newer_than:4d -from:me', maxResults: 100 });
+  var msgs = ((list && list.messages) || []).filter(function (m) { return done.indexOf(m.id) < 0; });
+  if (!msgs.length) return out;
+  var data = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues();
+  msgs.forEach(function (m) {
+    var msg = Gmail.Users.Messages.get('me', m.id, { format: 'full' });
+    var from = warmHeader_(msg, 'From'), addr = ((from.match(/<([^>]+)>/) || [])[1] || from).trim().toLowerCase();
+    var first = String(warmText_(msg.payload) || '').trim().split(/\n/)[0];
+    if (first.indexOf('?') < 0 && warmParseReply_(from, first).unsub) {
+      var rows = data.filter(function (x) { return String(x[C['מייל']]).trim().toLowerCase() === addr && x[C['הסכמה לדיוור']] !== 'הוסר'; });
+      if (rows.length) {
+        if (!dryRun) rows.forEach(function (x) { unsubscribe_(String(x[C['טוקן']])); });
+        out.push(addr);
+      }
+    }
+    done.push(m.id);
+  });
+  if (dryRun) return out;
+  p.setProperty('unsub-reply-done', JSON.stringify(done.slice(-300)));
+  if (out.length) {
+    try { CacheService.getScriptCache().remove('blocked'); } catch (e) {}
+    log('unsubReplies: הוסרו ' + out.length);
+    ownerMail_({ subject: 'הוסרו לפי תשובה "הסר": ' + out.length, body: out.join('\n') });
+  }
+  return out;
 }
 // כתובת אחת שחזרה. מחזיר שורה לדוח, או '' כשאין מה לעשות
 function bounceOne_(addr, kind, sh, bl, blocked, day, dryRun) {
