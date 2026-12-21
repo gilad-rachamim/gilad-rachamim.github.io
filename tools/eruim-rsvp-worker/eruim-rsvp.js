@@ -18,7 +18,13 @@ import { DurableObject } from 'cloudflare:workers';
 //   GET  /ev/:id/list                                    -> {v, sides, g}  רשימת המוזמנים המשותפת
 //   POST /ev/:id/list           {ops:[...]}              -> {v, sides, g}  פעולות add / del / set / side שמתמזגות בשרת
 //
-// KV: ev:<id> -> האירוע (JSON) · rl:<ip>:<kind> -> מונה לקצב
+// תמונת ההזמנה (ציבורית למי שיש לו את הקישור, נמחקת עם האירוע):
+//   POST /ev/:id/image?t=<tok>  (גוף: JPEG)              -> {img}       העלאה / החלפה
+//   POST /ev/:id/noimage?t=<tok>                         -> {ok}        הסרה
+//   GET  /img/:id.jpg                                    -> התמונה
+//   GET  /i/:id?s=&g=&n=|h=&v=h                          -> דף קטן עם תצוגה מקדימה לווטסאפ (og) שמעביר לדף האורח
+//
+// KV: ev:<id> -> האירוע (JSON) · img:<id> -> תמונת ההזמנה · rl:<ip>:<kind> -> מונה לקצב
 const ORIGINS = ['https://gilad-rachamim.github.io', 'https://hakelim.com', 'https://www.hakelim.com'];
 // rsvp/create גבוהים כי בחתונה הרבה אורחים עונים מאותה רשת (אולם, בית כנסת)
 const LIM = { name: 60, note: 200, field: 140, answers: 1500, count: 30, create: 8, rsvp: 60, windowSec: 600 };
@@ -26,6 +32,9 @@ const KINDS = ['chatuna', 'bar-mitzva', 'bat-mitzva', 'erusin', 'china', 'sheva-
 const PUB = ['k', 'vr', 'nm1', 'nm2', 'p1', 'p2', 'fam', 'gp', 'host', 'age', 'lzn', 'dt', 'tm', 't2', 'pl', 'pl2', 'ad', 'a_dt', 'a_par', 'a_pl', 'fm', 'vs', 'op', 'fr', 'end', 'st', 'nobsd'];
 const KEEP_DAYS = 30;
 const LIST = { guests: 1500, ops: 2000, phone: 24, side: 30 };
+const IMG_MAX = 600 * 1024;
+const SITE = 'https://hakelim.com';
+const OG_FALLBACK = { url: SITE + '/assets/og-ishurim-hazmana.jpg?v=1', w: 1200, h: 630 };
 
 export default {
   async fetch(req, env) {
@@ -34,7 +43,13 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     let res;
     try {
-      const m = url.pathname.match(/^\/ev(?:\/([a-z0-9]{6,12}))?(?:\/(rsvp|admin|update|delete|list))?\/?$/);
+      const pic = url.pathname.match(/^\/img\/([a-z0-9]{6,12})\.jpg$/);
+      const inv = url.pathname.match(/^\/i\/([a-z0-9]{6,12})\/?$/);
+      if (req.method === 'GET' || req.method === 'HEAD') {
+        if (pic) return await getImage(pic[1], env);
+        if (inv) return await invitePage(inv[1], url, env);
+      }
+      const m = url.pathname.match(/^\/ev(?:\/([a-z0-9]{6,12}))?(?:\/(rsvp|admin|update|delete|list|image|noimage))?\/?$/);
       if (!m) res = json({ error: 'not found' }, 404);
       else if (!m[1] && req.method === 'POST') res = await createEvent(req, env);
       else if (m[1] && !m[2] && req.method === 'GET') res = await getEvent(m[1], env);
@@ -195,7 +210,7 @@ async function createEvent(req, env) {
 async function getEvent(id, env) {
   const ev = await load(env, id);
   if (!ev) return json({ error: 'האירוע לא נמצא, או שהנתונים כבר נמחקו' }, 404);
-  return json({ d: ev.d, exp: KEEP_DAYS, v: 2 }); // v: 2 = יודע "אולי" וקוד מוזמן
+  return json({ d: ev.d, exp: KEEP_DAYS, v: 2, img: ev.img || null }); // v: 2 = יודע "אולי" וקוד מוזמן
 }
 
 async function rsvp(id, req, env) {
@@ -227,9 +242,16 @@ async function admin(id, action, url, req, env) {
   if (!ev) return json({ error: 'האירוע לא נמצא, או שהנתונים כבר נמחקו' }, 404);
   const tok = url.searchParams.get('t') || '';
   if (!tok || (await sha(tok)) !== ev.th) return json({ error: 'קישור הניהול לא תקין' }, 403);
-  if (action === 'admin' && req.method === 'GET') return json({ d: ev.d, created: ev.created, answers: ev.answers, exp: KEEP_DAYS });
+  if (action === 'admin' && req.method === 'GET') return json({ d: ev.d, created: ev.created, answers: ev.answers, exp: KEEP_DAYS, img: ev.img || null });
   if (action === 'list' && req.method === 'GET') return json(await listStub(env, id).read());
   if (req.method !== 'POST') return json({ error: 'not found' }, 404);
+  if (action === 'image') return putImage(ev, req, env);
+  if (action === 'noimage') {
+    delete ev.img;
+    await save(env, ev);
+    await env.ERSVP.delete(imgKey(id));
+    return json({ ok: true });
+  }
   const b = (await readJson(req)) || {};
   if (action === 'list') {
     if (!Array.isArray(b.ops) || b.ops.length > LIST.ops) return json({ error: 'גוף הבקשה לא תקין' }, 400);
@@ -238,11 +260,112 @@ async function admin(id, action, url, req, env) {
   if (action === 'update') {
     const d = pubDetails(b.d);
     if (!d) return json({ error: 'חסר תאריך האירוע' }, 400);
+    const moved = ev.d.dt !== d.dt;
     ev.d = d;
     await save(env, ev);
+    if (moved && ev.img) { // התמונה נמחקת יחד עם האירוע
+      const buf = await env.ERSVP.get(imgKey(id), 'arrayBuffer');
+      if (buf) await env.ERSVP.put(imgKey(id), buf, { expirationTtl: ttlFor(d) });
+    }
     await listStub(env, id).expire(listExpiry(d));
     return json({ ok: true });
   }
-  if (action === 'delete') { await listStub(env, id).wipe(); await env.ERSVP.delete(evKey(id)); return json({ ok: true }); }
+  if (action === 'delete') { await listStub(env, id).wipe(); await env.ERSVP.delete(evKey(id)); await env.ERSVP.delete(imgKey(id)); return json({ ok: true }); }
   return json({ error: 'not found' }, 404);
+}
+
+// ---------- תמונת ההזמנה ----------
+const imgKey = id => 'img:' + id;
+// רוחב וגובה מתוך כותרות ה-JPEG עצמו
+function jpegSize(a) {
+  if (a.length < 4 || a[0] !== 0xff || a[1] !== 0xd8 || a[2] !== 0xff) return null;
+  let i = 2;
+  while (i + 9 < a.length) {
+    if (a[i] !== 0xff) return null;
+    const m = a[i + 1];
+    if (m === 0xff) { i++; continue; }
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
+      const h = (a[i + 5] << 8) | a[i + 6], w = (a[i + 7] << 8) | a[i + 8];
+      return w && h ? { w, h } : null;
+    }
+    i += 2 + ((a[i + 2] << 8) | a[i + 3]);
+  }
+  return null;
+}
+async function putImage(ev, req, env) {
+  const rl = await rateLimit(req, env, 'img', LIM.rsvp);
+  if (rl) return rl;
+  if (+(req.headers.get('Content-Length') || 0) > IMG_MAX) return json({ error: 'התמונה גדולה מדי' }, 413);
+  const buf = await req.arrayBuffer();
+  if (buf.byteLength > IMG_MAX) return json({ error: 'התמונה גדולה מדי' }, 413);
+  const size = jpegSize(new Uint8Array(buf));
+  if (!size) return json({ error: 'הקובץ אינו תמונת JPEG תקינה' }, 400);
+  ev.img = { w: size.w, h: size.h, v: Date.now().toString(36) };
+  await env.ERSVP.put(imgKey(ev.id), buf, { expirationTtl: ttlFor(ev.d) });
+  await save(env, ev);
+  return json({ ok: true, img: ev.img });
+}
+async function getImage(id, env) {
+  const buf = await env.ERSVP.get(imgKey(id), 'arrayBuffer');
+  const h = { 'Access-Control-Allow-Origin': '*' };
+  if (!buf) return new Response('not found', { status: 404, headers: Object.assign(h, { 'Cache-Control': 'no-store' }) });
+  return new Response(buf, { headers: Object.assign(h, { 'Content-Type': 'image/jpeg', 'Content-Length': String(buf.byteLength), 'Cache-Control': 'public, max-age=3600', 'X-Robots-Tag': 'noindex' }) });
+}
+
+// ---------- דף ההזמנה: תצוגה מקדימה לווטסאפ, והעברה לדף האורח ----------
+const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+const MONTHS = { tishri: 'תשרי', tishrei: 'תשרי', heshvan: 'חשוון', cheshvan: 'חשוון', kislev: 'כסלו', tevet: 'טבת', shevat: 'שבט', 'adar i': 'אדר א׳', 'adar ii': 'אדר ב׳', adar: 'אדר', nisan: 'ניסן', iyar: 'אייר', sivan: 'סיוון', tamuz: 'תמוז', av: 'אב', elul: 'אלול' };
+function gem(n) {
+  const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], hunds = ['', 'ק', 'ר', 'ש', 'ת'];
+  let s = '';
+  while (n >= 400) { s += 'ת'; n -= 400; }
+  s += hunds[Math.floor(n / 100)]; n %= 100;
+  if (n === 15) s += 'טו'; else if (n === 16) s += 'טז'; else { s += tens[Math.floor(n / 10)]; s += ones[n % 10]; }
+  return s.length === 1 ? s + '׳' : s.slice(0, -1) + '״' + s.slice(-1);
+}
+function whenText(d) {
+  const t = new Date(d.dt + 'T12:00:00Z');
+  if (isNaN(t)) return '';
+  let heb = '';
+  try {
+    const o = {};
+    new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).formatToParts(t).forEach(p => { o[p.type] = p.value; });
+    heb = gem(parseInt(o.day, 10)) + ' ב' + (MONTHS[(o.month || '').toLowerCase()] || o.month) + ' ' + gem(parseInt(o.year, 10) % 1000);
+  } catch (e) {}
+  const g = t.getUTCDate() + '.' + (t.getUTCMonth() + 1) + '.' + t.getUTCFullYear();
+  return (t.getUTCDay() === 6 ? 'בשבת קודש, ' : 'ביום ' + DAYS[t.getUTCDay()] + ', ') + (heb ? heb + ' (' + g + ')' : g) + (d.tm ? ', בשעה ' + d.tm.replace(/^0(\d)/, '$1') : '');
+}
+const noUrl = s => String(s || '').replace(/(?:https?:\/\/|waze\.com|maps\.app\.goo\.gl)\S*/gi, ' ').replace(/\s+/g, ' ').trim();
+const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// שם קצר בקישור (h=): אות עברית = תו לטיני אחד, רווח = קו תחתון
+const HEB = 'אבגדהוזחטיךכלםמןנסעףפץצקרשת', LAT = 'abcdefghijklmnopqrstuvwxyzA';
+const unpackName = h => String(h).slice(0, LIM.name).split('').map(c => (c === '_' ? ' ' : c === '-' ? '-' : LAT.indexOf(c) >= 0 ? HEB[LAT.indexOf(c)] : '')).join('');
+
+async function invitePage(id, url, env) {
+  const ev = await load(env, id);
+  const q = url.searchParams, p = new URLSearchParams({ e: id });
+  const s = sideOf(q.get('s')), g = q.get('g') || '', n = clean(q.get('n') || unpackName(q.get('h') || ''), LIM.name);
+  if (s) p.set('s', String(s));
+  if (codeOk(g)) p.set('g', g);
+  if (n) p.set('n', n);
+  const site = env.SITE || SITE;
+  const target = site + (q.get('v') === 'h' ? '/kelim/eruim/hazmana/v/' : '/kelim/eruim/ishurim/a/') + '?' + p.toString();
+  const d = ev ? ev.d : null;
+  const name = d ? d.host || [d.nm1, d.nm2].filter(Boolean).join(' ו') || 'הזמנה לשמחה' : 'אישור הגעה לשמחה';
+  const dt = d ? d.dt.split('-') : null;
+  const title = dt ? name + ' · ' + +dt[2] + '.' + +dt[1] + '.' + dt[0] : name;
+  const desc = (d ? [whenText(d), noUrl(d.pl)].filter(Boolean).join(' · ') + '. ' : '') + 'לחצו לאישור הגעה.';
+  const img = ev && ev.img ? { url: url.origin + '/img/' + id + '.jpg?v=' + ev.img.v, w: ev.img.w, h: ev.img.h } : OG_FALLBACK;
+  const meta = (k, v) => '<meta property="' + k + '" content="' + escHtml(v) + '">';
+  const js = JSON.stringify(target).replace(/</g, '\\u003c');
+  const html = '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
+    '<title>' + escHtml(title) + '</title><meta name="description" content="' + escHtml(desc) + '">' +
+    meta('og:type', 'website') + meta('og:locale', 'he_IL') + meta('og:site_name', 'הכלים של גילעד רחמים') +
+    meta('og:title', title) + meta('og:description', desc) + meta('og:url', url.href) +
+    meta('og:image', img.url) + meta('og:image:secure_url', img.url) + meta('og:image:type', 'image/jpeg') +
+    meta('og:image:width', img.w) + meta('og:image:height', img.h) + meta('og:image:alt', 'תמונת ההזמנה: ' + name) +
+    '<meta name="twitter:card" content="summary_large_image">' +
+    '<script>location.replace(' + js + ')</script><noscript><meta http-equiv="refresh" content="0;url=' + escHtml(target) + '"></noscript></head>' +
+    '<body style="margin:0;font-family:Arial,sans-serif;text-align:center;padding:3rem 1rem"><p>פותחים את ההזמנה…</p><p><a href="' + escHtml(target) + '">לאישור ההגעה</a></p></body></html>';
+  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex' } });
 }
