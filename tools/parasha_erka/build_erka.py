@@ -9,7 +9,7 @@ import html, json, re, subprocess, sys, tempfile, urllib.parse, urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from shem import shem  # noqa: E402
+from shem import shem_all  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,7 +24,7 @@ def sefaria(ref):
 
         def flat(x):
             return [x] if isinstance(x, str) else [s for y in (x or []) for s in flat(y)]
-        _cache[ref] = shem(" ".join(re.sub(r"<[^>]+>", "", html.unescape(s)) for s in flat(d["versions"][0]["text"])))
+        _cache[ref] = shem_all(" ".join(re.sub(r"<[^>]+>", "", html.unescape(s)) for s in flat(d["versions"][0]["text"])))
     return _cache[ref]
 
 
@@ -42,7 +42,7 @@ def norm_map(s):
 def find(ref, frag):
     src = sefaria(ref)
     n, pos = norm_map(src)
-    f = norm_map(frag)[0].strip()
+    f = norm_map(shem_all(frag))[0].strip()
     k = n.find(f)
     if k < 0:
         return None

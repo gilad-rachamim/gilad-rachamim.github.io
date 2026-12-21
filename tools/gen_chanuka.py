@@ -3,7 +3,7 @@
 (ספריא: Siddur Edot HaMizrach, Hanukkah, Menorah Lighting – מהדורת שלייסבו, CC0).
 
 לוקחים רק חלק מהקטעים (ברכות, הנרות הללו, מזמור שיר, מעוז צור) – כל קטע כמו שהוא.
-השינוי היחיד במילים: שם יי נכתב ה' (הדף מודפס), כמו ב-gen_brachon.py.
+השינוי היחיד במילים: שם ה' נכתב ה' (הדף מודפס), כמו ב-gen_brachon.py.
 בדיקה שהפלט זהה למקור: python tools/check_chanuka.py
 מריצים:  python tools/gen_chanuka.py  ואז  python build.py
 """
@@ -44,7 +44,7 @@ text = SRC["text"]
 out = {"src": "סידור עדות המזרח, מהדורת שלייסבו, CC0, נחלת הכלל, דרך ספריא", "ref": SRC["ref"],
        "parts": {k: [{"i": i, "h": clean(text[i])} for i in v] for k, v in PICK.items()}}
 js = ("// נוצר אוטומטית ע\"י tools/gen_chanuka.py מתוך tools/chanuka-source.json – לא לערוך ביד.\n"
-      "// הנוסח מספריא מילה במילה; השינוי היחיד: שם יי נכתב יי. בדיקה: python tools/check_chanuka.py\n"
+      "// הנוסח מספריא מילה במילה; השינוי היחיד: שם ה' נכתב ה'. בדיקה: python tools/check_chanuka.py\n"
       "window.CHANUKA_NUSACH = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
 (ROOT / "assets" / "chanuka-nusach.js").write_text(js, encoding="utf-8")
 print("chanuka-nusach.js:", {k: len(v) for k, v in out["parts"].items()})

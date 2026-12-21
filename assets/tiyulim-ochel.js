@@ -112,7 +112,7 @@
     c.innerHTML = '<h3>' + esc(title) + '</h3><p class="s2">' + esc(sub) + '</p>' +
       '<table><thead><tr><th>יום</th><th>ארוחה</th><th>מה אוכלים</th></tr></thead><tbody>' + p.days.map(function (d, i) { return d.map(function (m, j) { return '<tr>' + (j ? '' : '<td class="rl" rowspan="' + d.length + '">יום ' + (i + 1) + '</td>') + '<td>' + esc(m[0]) + '</td><td>' + esc(m[1]) + '</td></tr>'; }).join(''); }).join('') + '</tbody></table>' +
       '<h4>רשימת קניות</h4><div class="cols">' + p.list.map(function (cc) { return cc[1].map(function (i) { return '<div><span>☐ ' + esc(i.name) + '</span><b>' + esc(i.q !== '' ? i.q + ' ' + i.u : '') + '</b></div>'; }).join(''); }).join('') + '</div>' +
-      '<p class="ft">בתיאבון, ודרך צלחה בעזרת יי</p>';
+      '<p class="ft">בתיאבון, ודרך צלחה בעזרת ה׳</p>';
   }
   function fill() { $('oc-title').value = st.title || ''; $('oc-adults').value = st.adults; $('oc-kids').value = st.kids; $('oc-days').value = st.days; }
   $('oc-form').addEventListener('submit', function (e) { e.preventDefault(); });

@@ -13,8 +13,8 @@
     banim: ['Pour une descendance de', 'Pour une descendance'], shalom: ['Pour la paix du foyer de', 'Pour la paix du foyer'], yeshua: ['Pour la délivrance de', 'Pour la délivrance'],
     hatzlacha: ['Pour la réussite de', 'Pour la réussite'], other: ['Demande pour', 'Demande']
   };
-  // שם יי נכתב יי; מילים פוגעניות ופרטי קשר נחסמים (אותה רשימה כמו בשרת)
-  function holyName(s) { return s.replace(/י[\s'"׳״-]*ה[\s'"׳״-]*ו[\s'"׳״-]*ה/g, 'יי').replace(/אלוהים/g, 'אלוקים'); }
+  // שם ה' נכתב ה׳; מילים פוגעניות ופרטי קשר נחסמים (אותה רשימה כמו בשרת)
+  function holyName(s) { return s.replace(/י[\s'"׳״-]*ה[\s'"׳״-]*ו[\s'"׳״-]*ה/g, 'ה׳').replace(/אלוהים/g, 'אלוקים'); }
   var BAD_SUB = ['שרמוט', 'זונה', 'כוסאמ', 'כוס אמ', 'כוסעמ', 'מניאק', 'קוקסינ', 'בןזונה', 'ימח שמ', 'מוות ל', 'שימות', 'שתמות', 'נאצי', 'fuck', 'shit', 'bitch', 'cunt', 'porn', 'dick', 'whore', 'slut', 'nigg', 'פורנו', 'סקס'];
   var BAD_WORD = /(^|[^א-ת])[והשלבכמ]?(זין|חרא|זבל|דפוק|מפגר|אידיוט|טמבל|כלב|חזיר|לעזאזל|תמות)([^א-ת]|$)/;
   function badWords(s) { var t = s.toLowerCase(); return BAD_SUB.some(function (w) { return t.indexOf(w) >= 0; }) || BAD_WORD.test(t); }
