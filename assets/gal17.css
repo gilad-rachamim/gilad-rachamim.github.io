@@ -21,8 +21,9 @@
 .g17-gscroll{overflow-x:auto;background:#fff;border-radius:10px;direction:ltr}
 .g17-gscroll svg{display:block;max-width:none}
 @media print{
-  body *{visibility:hidden}
+  body:has(.g17-gscroll) *{visibility:hidden}
   .g17-gscroll,.g17-gscroll *{visibility:visible}
   .g17-gscroll{position:absolute;inset:0 auto auto 0;width:100%;overflow:visible}
-  @page{size:A4 landscape;margin:8mm}
+  @page gscroll{size:A4 landscape;margin:8mm}
+  .g17-gscroll{page:gscroll}
 }
