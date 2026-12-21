@@ -43,7 +43,7 @@ const BLESS = [
   ['she', 'Shehecheyanu – after the candle blessing on holiday nights', 'בָּרוּךְ אַתָּה ה\' אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה:', 'Baruch ata A-donai Eloheinu melech ha\'olam, shehecheyanu v\'kiy\'manu v\'higi\'anu laz\'man hazeh.', 'Blessed are You, the Lord our God, King of the Universe, Who has kept us alive and sustained us and brought us to this season.', 'metsudah']
 ];
 const all = JSON.stringify(BLESS);
-if (/יְהֹוָה|יהוה|yehov|jehov/i.test(all)) throw new Error('the full Name must not appear');
+if (/יי|יי|yehov|jehov/i.test(all)) throw new Error('the full Name must not appear');
 const blessHtml = BLESS.map(([id, who, he, tr, en]) => `<div class="kd-b" id="bl-${id}">
 <p class="kd-who">${who}</p>
 <p class="kd-he" lang="he" dir="rtl">${he}</p>

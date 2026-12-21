@@ -37,7 +37,7 @@
     var simanEl = $('sh-siman'); if (simanEl && P.maoz[1]) simanEl.innerHTML = noTaamim(P.maoz[1].h.replace(/<[^>]+>/g, ''));
     put('sh-mizmor', P.mizmor, verses);
     put('sh-segula', P.segula, function (s) { return isNote(s.h) ? para(s, 'sh-ins') : verses(s); });
-    $('sh-src').textContent = 'Texte : ' + N.src + '. Paroles et vocalisation conformes à la source ; le nom de Dieu est écrit ה׳ et les signes de cantillation sont masqués pour faciliter la lecture.';
+    $('sh-src').textContent = 'Texte : ' + N.src + '. Paroles et vocalisation conformes à la source ; le nom de Dieu est écrit יי et les signes de cantillation sont masqués pour faciliter la lecture.';
   }
 
   var SIZES = [1.15, 1.3, 1.5, 1.75, 2.05, 2.4];

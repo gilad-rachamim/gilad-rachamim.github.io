@@ -183,8 +183,8 @@ function view(st, rq) {
     nr: req.length, r: req.slice(-150).reverse().map(x => x.slice(0, 6)) };
 }
 
-// שם ה' נכתב ה׳; מילים פוגעניות ופרטי קשר נחסמים (אותה רשימה כמו בדף).
-function holyName(s) { return s.replace(/י[\s'"׳״-]*ה[\s'"׳״-]*ו[\s'"׳״-]*ה/g, 'ה׳').replace(/אלוהים/g, 'אלוקים'); }
+// שם יי נכתב יי; מילים פוגעניות ופרטי קשר נחסמים (אותה רשימה כמו בדף).
+function holyName(s) { return s.replace(/י[\s'"׳״-]*ה[\s'"׳״-]*ו[\s'"׳״-]*ה/g, 'יי').replace(/אלוהים/g, 'אלוקים'); }
 const BAD_SUB = ['שרמוט', 'זונה', 'כוסאמ', 'כוס אמ', 'כוסעמ', 'מניאק', 'קוקסינ', 'בןזונה', 'ימח שמ', 'מוות ל', 'שימות', 'שתמות', 'נאצי', 'fuck', 'shit', 'bitch', 'cunt', 'porn', 'dick', 'whore', 'slut', 'nigg', 'פורנו', 'סקס'];
 const BAD_WORD = /(^|[^א-ת])[והשלבכמ]?(זין|חרא|זבל|דפוק|מפגר|אידיוט|טמבל|כלב|חזיר|לעזאזל|תמות)([^א-ת]|$)/;
 function badWords(s) { const t = s.toLowerCase(); return BAD_SUB.some(w => t.includes(w)) || BAD_WORD.test(t); }

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Havdalah in English – /kodesh/havdala/en/.
 Hebrew word for word from tools/data/havdala-source.json (Sefaria v3: Torat Emet siddur, Nusach Sefard,
-public domain; checked against the Daat siddur, Nusach Ashkenaz). The Name is written ה'.
+public domain; checked against the Daat siddur, Nusach Ashkenaz). The Name is written יי.
 English: the verses from The Holy Scriptures, JPS 1917 (public domain); the four blessings from the
 Sefaria Community Translation of Siddur Ashkenaz (CC0) – both in tools/data/havdala-en-source.json.
 "Savri maranan" and "Ken tihyeh lanu" have no translation in those sources: a short gloss, marked as such.
@@ -20,7 +20,7 @@ OUT = ROOT / "src/pages/kodesh/havdala/en/index.html"
 
 src = json.loads(SRC.read_text(encoding="utf-8"))
 SF = src["Siddur Sefard, Motzaei Shabbat , Havdala"]["text"]
-NAME = "יְהֹוָה"
+NAME = "יי"
 EN = json.loads(SRC_EN.read_text(encoding="utf-8"))
 
 

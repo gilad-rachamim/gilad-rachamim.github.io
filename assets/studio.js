@@ -259,7 +259,7 @@
       I('magen', { x: 465, y: 120, w: 150, h: 150, fill: '#a8823a' }),
       T({ y: 300, text: 'בשעה טובה ומוצלחת', size: 52, weight: 500, color: '#a8823a', font: 'Frank Ruhl Libre' }),
       T({ y: 380, text: 'הזמנה לברית', size: 130, weight: 700, color: '#1e3a5f', font: 'Frank Ruhl Libre' }),
-      T({ x: 140, w: 800, y: 580, text: 'בשמחה ובהודיה לה׳ יתברך, אנו שמחים להזמינכם להשתתף בשמחת הכנסת בננו בבריתו של אברהם אבינו', size: 46, weight: 500, color: '#3b2a12', font: 'Assistant', lh: 1.5 }),
+      T({ x: 140, w: 800, y: 580, text: 'בשמחה ובהודיה ליי יתברך, אנו שמחים להזמינכם להשתתף בשמחת הכנסת בננו בבריתו של אברהם אבינו', size: 46, weight: 500, color: '#3b2a12', font: 'Assistant', lh: 1.5 }),
       S('line', { x: 440, y: 830, w: 200, h: 3, stroke: '#a8823a', sw: 3 }),
       T({ x: 170, w: 740, y: 880, text: 'יום ראשון · 9:00 בבוקר\nבית הכנסת המרכזי', size: 50, weight: 700, color: '#1e3a5f', font: 'Heebo', lh: 1.45 }),
       T({ y: 1110, text: 'נשמח לראותכם · משפחת ישראלי', size: 44, weight: 400, color: '#6b5428', font: 'Assistant' })] },
@@ -284,7 +284,7 @@
     { g: 'שמחות ואירועים', n: 'חתונה', w: 1080, h: 1350, bg: BG('#ffffff', '#f6f1e7', 180), els: () => [
       S('rect', { x: 60, y: 60, w: 960, h: 1230, fill: null, stroke: '#c9a55c', sw: 2, radius: 40 }),
       T({ x: 90, w: 880, y: 95, text: 'בס״ד', size: 32, weight: 400, color: '#8a6a2c', font: 'Frank Ruhl Libre', align: 'right' }),
-      T({ y: 210, text: 'בשמחה רבה ובהודיה לה׳', size: 46, weight: 500, color: '#8a6a2c', font: 'Frank Ruhl Libre' }),
+      T({ y: 210, text: 'בשמחה רבה ובהודיה ליי', size: 46, weight: 500, color: '#8a6a2c', font: 'Frank Ruhl Libre' }),
       T({ y: 300, text: 'יוסף\nונועה', size: 150, weight: 400, color: '#3b2a12', font: 'Bellefair', lh: 1.05 }),
       S('line', { x: 440, y: 650, w: 200, h: 2, stroke: '#c9a55c', sw: 2 }),
       T({ x: 140, w: 800, y: 700, text: 'מתכבדים להזמינכם להשתתף בשמחת נישואיהם', size: 50, weight: 500, color: '#3b2a12', font: 'Frank Ruhl Libre' }),

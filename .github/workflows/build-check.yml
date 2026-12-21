@@ -27,6 +27,8 @@ jobs:
         env:
           ENFORCE: "1"   # PR לא נוגע בקבצים בנויים (הם נבנים ב-mirror אחרי מיזוג)
         run: python tools/ci/ci_build.py check-pr "origin/${{ github.base_ref }}"
+      - name: the Divine name is always written as two yods (python tools/shem_fix.py --fix)
+        run: python tools/shem_fix.py
       - name: full build
         run: python build.py > "$RUNNER_TEMP/build.log" 2>&1 || { tail -50 "$RUNNER_TEMP/build.log"; exit 1; }
       - name: build is deterministic for this PR (no timestamps in output)

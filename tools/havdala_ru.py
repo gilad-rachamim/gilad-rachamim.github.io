@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Авдала по-русски – /kodesh/havdala/ru/.
 Иврит слово в слово из tools/data/havdala-source.json (Sefaria v3: сидур «Тора Эмет», нусах Сфарад,
-общественное достояние; для сравнения – сидур «Даат», нусах Ашкеназ). Имя Всевышнего – ה'.
+общественное достояние; для сравнения – сидур «Даат», нусах Ашкеназ). Имя Всевышнего – יי.
 Транслитерация русскими буквами написана для этой страницы. Перевода нет – только пояснения.
 Запуск: python -X utf8 tools/havdala_ru.py"""
 import html
@@ -16,7 +16,7 @@ OUT = ROOT / "src/pages/kodesh/havdala/ru/index.html"
 
 src = json.loads(SRC.read_text(encoding="utf-8"))
 SF = src["Siddur Sefard, Motzaei Shabbat , Havdala"]["text"]
-NAME = "יְהֹוָה"
+NAME = "יי"
 
 
 def clean(s):
