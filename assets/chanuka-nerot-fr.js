@@ -114,7 +114,7 @@
     ['brachot', 'halalu', 'mizmor', 'maoz'].forEach(function (k) {
       var el = $('cn-' + k); if (el) el.innerHTML = N.parts[k].map(function (s) { return '<p>' + s.h + '</p>'; }).join('');
     });
-    $('cn-src').textContent = 'Texte : ' + N.src + '. Le nom de Dieu est écrit יי.';
+    $('cn-src').textContent = 'Texte : ' + N.src + '. Le nom de Dieu est écrit ה׳.';
   }
 
   // ---------- קובץ יומן ----------

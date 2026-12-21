@@ -70,7 +70,7 @@
     if (remind === 'tomorrow') {
       return 'שלום ' + first + ', מחכים לכם מחר ב' + K.full.replace(/^ה/, '') + '! 🎉\n' + H.timeText(d) + ', ' + H.placeQuery(d) + '.\nניווט: ' + H.wazeUrl(d) + (sign ? '\n\n' + sign : '');
     }
-    return 'שלום ' + first + '! בעזרת יי ' + K.full + ' ' + H.whenText(d) + ', ' + H.timeText(d) + ', ' + H.placeQuery(d) + '.\nנשמח לדעת אם תגיעו, בלחיצה כאן: ' + (r.personal ? H.shortUrl(eid, r.id) : H.shortUrl(eid)) + ' 🙏' + (sign ? '\n\n' + sign : '');
+    return 'שלום ' + first + '! בעזרת ה׳ ' + K.full + ' ' + H.whenText(d) + ', ' + H.timeText(d) + ', ' + H.placeQuery(d) + '.\nנשמח לדעת אם תגיעו, בלחיצה כאן: ' + (r.personal ? H.shortUrl(eid, r.id) : H.shortUrl(eid)) + ' 🙏' + (sign ? '\n\n' + sign : '');
   }
 
   function render() {

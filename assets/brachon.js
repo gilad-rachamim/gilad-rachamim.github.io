@@ -1,5 +1,5 @@
 // ברכונים להדפסה (כלי קודש): קריאת שמע שעל המיטה, ברכת המזון, מעין שלוש, תפילת הדרך – עם עמוד הקדשה לאירוע.
-// המילים והניקוד מספריא בלי שינוי (assets/brachon-data.js, נבנה ע"י tools/gen_brachon.py). שם יי נכתב יי.
+// המילים והניקוד מספריא בלי שינוי (assets/brachon-data.js, נבנה ע"י tools/gen_brachon.py). שם ה' נכתב ה'.
 // BRACHON_BUILD הוא פונקציה טהורה, ו-tools/check_brachon.js מריץ אותה ובודק שהטקסט זהה למקור.
 (function () {
   'use strict';

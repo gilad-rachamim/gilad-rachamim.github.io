@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """בונה את assets/brachon-data.js מתוך tools/brachon-source.json (הנוסחים מספריא, בלי שינוי).
 
-השינוי היחיד במילים: שם יי נכתב ה' (כי הברכון מודפס), למשל לַיי ← לַה'.
+השינוי היחיד במילים: שם ה' נכתב ה' (כי הברכון מודפס), למשל לַיי ← לַה'.
 תגיות: נשארות רק b, small, big, br. כל השאר יורד (התוכן שבתוכן נשאר).
 הבדיקה שהפלט זהה למקור: node tools/check_brachon.js
 מריצים:  python tools/gen_brachon.py  ואז  python build.py
@@ -18,7 +18,7 @@ PREFIX = set("ובלכמש")
 
 
 def name_fix(word):
-    """אם המילה היא שם ה' (עם אותיות שימוש לפניה) מחזיר את האותיות שלפני + יי. אחרת – את המילה כמו שהיא."""
+    """אם המילה היא שם ה' (עם אותיות שימוש לפניה) מחזיר את האותיות שלפני + ה'. אחרת – את המילה כמו שהיא."""
     letters = [(i, ch) for i, ch in enumerate(word) if "א" <= ch <= "ת"]
     cons = "".join(ch for _, ch in letters)
     for core in ("יי", "יי"):
@@ -34,7 +34,7 @@ def clean(seg):
     seg = re.sub(r"<(?!/?(?:b|small|big|br)\b)[^>]*>", "", seg)  # רק התגיות שמותרות
     seg = re.sub(r"<(/?)(b|small|big)\b[^>]*>", r"<\1\2>", seg)
     seg = re.sub(r"<br\s*/?>", "<br>", seg)
-    # שם יי רק בטקסט, לא בתוך תגית
+    # שם ה' רק בטקסט, לא בתוך תגית
     parts = re.split(r"(<[^>]+>)", seg)
     parts = [p if p.startswith("<") else WORD.sub(lambda m: name_fix(m.group(0)), p) for p in parts]
     return re.sub(r"[ \t]+", " ", "".join(parts)).strip()
@@ -55,7 +55,7 @@ for k, v in SRC.items():
               "ref": v["ref"], "segs": segs}
 
 js = ("// נוצר אוטומטית ע\"י tools/gen_brachon.py מתוך tools/brachon-source.json – לא לערוך ביד.\n"
-      "// הנוסחים מספריא מילה במילה; השינוי היחיד: שם יי נכתב יי. בדיקה: node tools/check_brachon.js\n"
+      "// הנוסחים מספריא מילה במילה; השינוי היחיד: שם ה' נכתב ה'. בדיקה: node tools/check_brachon.js\n"
       "window.BRACHON_DATA = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
 (ROOT / "assets" / "brachon-data.js").write_text(js, encoding="utf-8")
 print("brachon-data.js:", {k: len(v["segs"]) for k, v in out.items()})

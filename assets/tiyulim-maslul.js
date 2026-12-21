@@ -15,7 +15,7 @@
       ['13:30', 'ארוחת צהריים ליד המים', ''], ['16:00', 'כניסה לצימר', 'הטלפון של המקום בקבוצה'], ['19:30', 'על האש וערב שירה', 'השירון מודפס']]) },
     { id: 'd2', title: 'היום השני: צפת וחזרה', date: inDays(22), driver: 'דנה, אבי', bring: 'בגדים צנועים לעיר העתיקה, כסף קטן', items: stops([
       ['08:30', 'ארוחת בוקר ופינוי הצימר', ''], ['10:00', 'העיר העתיקה בצפת', 'סמטת הגלריות ובתי הכנסת'], ['13:00', 'צהריים בעיר', ''],
-      ['15:00', 'יוצאים הביתה', ''], ['18:00', 'מגיעים הביתה, בעזרת יי', '']]) }
+      ['15:00', 'יוצאים הביתה', ''], ['18:00', 'מגיעים הביתה, בעזרת ה׳', '']]) }
   ] };
   try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && sv.days) st = sv; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
@@ -57,14 +57,14 @@
           (mt.length ? '<p class="mt">' + mt.map(esc).join(' · ') + '</p>' : '') +
           '<table><tbody>' + (items.length ? items.map(function (r) { return '<tr><td class="rl">' + esc(r.t) + '</td><td>' + esc(r.what) + '</td><td class="nt">' + esc(r.note) + '</td></tr>'; }).join('') : '<tr><td colspan="3">עוד אין תחנות</td></tr>') + '</tbody></table></div>';
       }).join('') : '<p class="s2">עוד אין ימים</p>') +
-      '<p class="ft">נסיעה טובה, ודרך צלחה בעזרת יי</p>';
+      '<p class="ft">נסיעה טובה, ודרך צלחה בעזרת ה׳</p>';
     text = '*' + (st.title || 'המסלול שלנו') + '*\n' +
       days.map(function (d, i) {
         var items = d.items.filter(function (r) { return r.what; });
         return '\n*' + (d.title || 'יום ' + (i + 1) + ' בטיול') + '*' + (d.date ? ' (' + dow(d.date) + ', ' + heb(d.date) + ')' : '') +
           (d.driver ? '\n🚗 נוהגים: ' + d.driver : '') + (d.bring ? '\n🎒 לוקחים: ' + d.bring : '') + '\n' +
           items.map(function (r) { return (r.t ? r.t + ' – ' : '') + r.what + (r.note ? ' (' + r.note + ')' : ''); }).join('\n');
-      }).join('\n') + '\n\nנסיעה טובה, ודרך צלחה בעזרת יי';
+      }).join('\n') + '\n\nנסיעה טובה, ודרך צלחה בעזרת ה׳';
     $('ms-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
   }
   function draw() { drawList(); drawCard(); }

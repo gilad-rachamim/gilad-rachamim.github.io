@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""שער לסיפור ילדים לפני השינה: אורך, שדות חובה, מקורות, מילים מפחידות, כתיבת שם יי.
+"""שער לסיפור ילדים לפני השינה: אורך, שדות חובה, מקורות, מילים מפחידות, כתיבת שם ה'.
 
 שימוש: python -I -X utf8 tools/sipur_gate.py [קובץ.json ...]   (ברירת מחדל: כל data/sipurim)
 יציאה 1 = יש סיפור שנכשל.
@@ -39,9 +39,9 @@ def check(st, strict):
     if st.get("question") and not st["question"].rstrip().endswith("?"):
         bad.append("השאלה לא נגמרת בסימן שאלה")
     if "יי" in full:
-        bad.append("שם יי כתוב במלואו")
+        bad.append("שם ה' כתוב במלואו")
     if re.search(r"(?<![א-ת])[ולמבש]?השם(?![א-ת])", full):
-        bad.append("בטקסט הגלוי כותבים יי ולא 'השם'")
+        bad.append("בטקסט הגלוי כותבים ה' ולא 'השם'")
     if strict:
         n = words(full)
         if not 200 <= n <= 380:
