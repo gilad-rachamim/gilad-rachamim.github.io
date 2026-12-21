@@ -4,3 +4,5 @@
 .sh-ok{display:flex;gap:.6rem;align-items:flex-start;margin:.8rem 0}
 .sh-ok input{width:1.4rem;height:1.4rem;flex:none;margin-top:.2rem}
 .sh-msg{color:#b00020;font-weight:700}
+.sh-item{border:1px solid var(--line);border-radius:14px;background:#fff;color:#12213f;padding:.8rem 1rem;margin:.6rem 0;line-height:1.7}
+.sh-q,.sh-a{white-space:pre-wrap;overflow-wrap:anywhere}
