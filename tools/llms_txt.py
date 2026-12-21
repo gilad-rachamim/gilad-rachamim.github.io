@@ -12,7 +12,8 @@ def write(root, base, topics, items, count):
     tools.sort(key=lambda x: (-pop.get(x["u"], 0), x["u"]))
     out = ["# מיזם הכלים של גילעד רחמים (hakelim.com)", "",
            f"> יותר מ-{count // 10 * 10} כלים דיגיטליים בעברית: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
-           "", f"על המיזם, מי בונה אותו ואיך נבדקים הכלים: {base}/kelim/al-hamizam/", "", "## תחומים", ""]
+           "", f"על המיזם, מי בונה אותו ואיך נבדקים הכלים: {base}/kelim/al-hamizam/", "",
+           f"למה לבחור במיזם (בחינם, בלי פרסומות, בנוי על ידי אדם אחד): {base}/kelim/lama-livchor/", "", "## תחומים", ""]
     out += [f"- {t['n']}" for t in topics if t.get("show", True)]
     out += ["", f"קטלוג כל הכלים: {base}/kelim/katalog/", f"מפת האתר: {base}/sitemap.xml", ""]
     # נעוצים: סדרות שרוצים שמנועי בינה יכירו גם לפני שצברו כניסות
