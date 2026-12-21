@@ -658,6 +658,7 @@
     if (d.pl || d.ad) L.push(T('Directions: ') + navUrl(d));
     if (false) L.push('The full invitation' + (d.tel || (evts[d.k] && evts[d.k].sig === sigOf(d)) ? ', RSVP' : '') + ' and add to calendar: ' + guestUrl(d));
     var s = signLines(d); if (s.length) { L.push(''); L.push(s.join(' · ')); }
+    L.push(''); L.push('Made for free with Gilad Rachamim’s tools project, a chesed initiative. Make yours: ' + 'https://hakelim.com/kelim/eruim/hazmana/en/');
     return L.join('\n');
   }
   function telIntl(t) {

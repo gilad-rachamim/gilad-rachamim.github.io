@@ -504,7 +504,7 @@
     }
     // שורת קרדיט עדינה בתחתית: כל העברה של התמונה מביאה עוד הורים
     ctx.font = '400 22px ' + SANS; ctx.fillStyle = th.muted; ctx.globalAlpha = 0.75;
-    ctx.fillText(TL(d, { he: 'הודעה כזאת בחינם: hakelim.com/mohel/hazmana', ru: 'Такое приглашение бесплатно: hakelim.com/mohel/ru/hazmana', en: 'Free invitation like this: hakelim.com/mohel/en/hazmana', fr: 'Invitation gratuite comme celle-ci\u00a0: hakelim.com/mohel/fr/hazmana' }), W / 2, th.creditY || H - 92);
+    ctx.fillText(TL(d, { he: 'הוכן בחינם במיזם הכלים של גילעד רחמים · hakelim.com', ru: 'Такое приглашение бесплатно: hakelim.com/mohel/ru/hazmana', en: 'Free invitation like this: hakelim.com/mohel/en/hazmana', fr: 'Invitation gratuite comme celle-ci\u00a0: hakelim.com/mohel/fr/hazmana' }), W / 2, th.creditY || H - 92);
     ctx.globalAlpha = 1;
     var y0 = top + (availH - total) / 2;
     laid.forEach(function (l) {
@@ -592,6 +592,9 @@
     L.push(TL(d, { he: 'ניווט: ', ru: 'Маршрут: ', en: 'Directions: ', fr: 'Itinéraire\u00a0: ' }) + (view(d).nv || wazeUrl(d)));
     L.push(TL(d, { he: 'ההודעה המלאה והוספה ליומן: ', ru: 'Полное приглашение и добавление в календарь: ', en: 'Full invitation and add to calendar: ', fr: 'Invitation complète et ajout à l’agenda\u00a0: ' }) + guestUrl(d));
     var s = signText(d); if (s) { L.push(''); L.push(s); }
+    L.push(''); // קרדיט: כל הזמנה שנשלחת מביאה את השמחה הבאה
+    L.push(TL(d, { he: 'ההזמנה הוכנה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד. להכנת הזמנה משלכם: ', ru: 'Приглашение создано бесплатно в проекте инструментов Гилада Рахамима (проект хесед). Сделать своё: ', en: 'Made for free with Gilad Rachamim’s tools project, a chesed initiative. Make yours: ', fr: 'Invitation créée gratuitement avec le projet d’outils de Gilad Rahamim, un projet de hessed. Créez la vôtre\u00a0: ' }) +
+      (lgOf(d) !== 'he' ? 'https://hakelim.com' + HZ_PATH[lgOf(d)] : d.k && d.k !== 'brit' ? 'https://hakelim.com/mohel/hazmana/kol-simcha/' : 'https://hakelim.com/go/e/hazmana/'));
     return L.join('\n');
   }
 
@@ -664,7 +667,7 @@
     if (qc) ctx.drawImage(qc, qx, qy, qs, qs);
     ctx.font = '600 34px ' + SANS; ctx.fillStyle = th.strong; ctx.fillText(TL(d, { he: 'סורקים: ניווט ואישור הגעה', ru: 'Сканируйте: маршрут и подтверждение прихода', en: 'Scan for directions and RSVP', fr: 'Scannez\u00a0: itinéraire et confirmation de présence' }), W / 2, qy + qs + 66);
     ctx.font = '400 22px ' + SANS; ctx.fillStyle = th.muted; ctx.globalAlpha = 0.75;
-    ctx.fillText(TL(d, { he: 'מודעה כזאת בחינם: hakelim.com/mohel/hazmana', ru: 'Такое объявление бесплатно: hakelim.com/mohel/ru/hazmana', en: 'Free notice like this: hakelim.com/mohel/en/hazmana', fr: 'Affiche gratuite comme celle-ci\u00a0: hakelim.com/mohel/fr/hazmana' }), W / 2, PH - (th.creditY ? H - th.creditY : 92)); // אותו מרחק מהמסגרת כמו בתמונה
+    ctx.fillText(TL(d, { he: 'הוכן בחינם במיזם הכלים של גילעד רחמים · hakelim.com', ru: 'Такое объявление бесплатно: hakelim.com/mohel/ru/hazmana', en: 'Free notice like this: hakelim.com/mohel/en/hazmana', fr: 'Affiche gratuite comme celle-ci\u00a0: hakelim.com/mohel/fr/hazmana' }), W / 2, PH - (th.creditY ? H - th.creditY : 92)); // אותו מרחק מהמסגרת כמו בתמונה
     ctx.globalAlpha = 1;
     return { x: qx - 16, y: qy - 16, w: qs + 32, h: qs + 32 };
   }
@@ -762,7 +765,7 @@
       $('label[for=r-bl]').firstChild.textContent = 'ברכה ' + K.baby + ' ';
       $('#gb-form h3').textContent = 'ברכה ' + K.baby;
       $('#hz-rsvp .privacy').firstChild.textContent = 'השם והתשובה נראים רק למשפחה, ונמחקים מעצמם 30 יום אחרי השמחה. ';
-      var cr = $('.hz-credit'); if (cr) { cr.firstChild.textContent = 'רוצים הודעה כזאת לשמחה שלכם? '; cr.querySelector('a').href = '/mohel/hazmana/?k=' + K.slug + '&utm_source=guest&utm_medium=hazmana'; }
+      var cr = $('.hz-credit'); if (cr) { cr.firstChild.textContent = 'הזמנה זו נבנתה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד בלי כוונת רווח. '; cr.querySelector('a').href = '/mohel/hazmana/?k=' + K.slug + '&utm_source=guest&utm_medium=hazmana'; }
     }
     if (after) { $('#hz-after').hidden = false; ['#g-nav', '#g-gcal', '#g-ics'].forEach(function (s) { $(s).hidden = true; }); ev('hazmana_guest_after', { kind: K.slug }); }
     fontsReady.then(function () { draw(gc, gd); });

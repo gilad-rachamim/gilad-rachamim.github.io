@@ -12,6 +12,7 @@
   D['הועתק ✓'] = "Copié ✓";
   D[' <span class="opt">(לא חובה)</span>'] = " <span class=\"opt\">(facultatif)</span>";
   D[' <span class="opt">(בשביל כפתור הניווט)</span>'] = " <span class=\"opt\">(pour le bouton d’itinéraire)</span>";
+  D['ההזמנה הוכנה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד. להכנת הזמנה משלכם: '] = 'Invitation créée gratuitement avec le projet d’outils de Gilad Rahamim, un projet de hessed. Créez la vôtre : ';
   D['<p class="eh-hint">למיקום מדויק: ב-Waze בוחרים את המקום, „שיתוף”, „העתקה”, ומדביקים כאן.</p>'] = "<p class=\"eh-hint\">Pour un lieu précis : dans Waze, choisissez l’endroit, « Partager », « Copier », puis collez ici.</p>";
   D['<fieldset class="eh-step"><legend>איזו שמחה?</legend><div class="eh-kinds" role="radiogroup" aria-label="סוג האירוע">'] = "<fieldset class=\"eh-step\"><legend>Quelle fête ?</legend><div class=\"eh-kinds\" role=\"radiogroup\" aria-label=\"Type d’événement\">";
   D['<a class="eh-kind-out" href="/mohel/hazmana/?utm_source=eruim_hazmana">ברית, זבד הבת, פדיון הבן ←</a></div></fieldset>'] = "<a class=\"eh-kind-out\" href=\"/mohel/hazmana/?utm_source=eruim_hazmana\">Brit mila, zeved habat, pidyon haben (en hébreu) →</a></div></fieldset>";
