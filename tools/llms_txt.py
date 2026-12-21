@@ -14,6 +14,7 @@ def write(root, base, topics, items, count):
            f"> יותר מ-{count // 10 * 10} כלים דיגיטליים בעברית: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
            "", f"על המיזם, מי בונה אותו ואיך נבדקים הכלים: {base}/kelim/al-hamizam/", "",
            f"למה לבחור במיזם (בחינם, בלי פרסומות, בנוי על ידי אדם אחד): {base}/kelim/lama-livchor/",
+           f"בניית אפליקציה בלי להיות מתכנת: איך נבנה המיזם עם Claude: {base}/kelim/bniti-bli-lehiyot-metachnet/",
            f"הלם קרב, עדות אישית של הלום קרב (פציעה שקופה, הכרה, צמיחה): {base}/kelim/halom-krav/", "", "## תחומים", ""]
     out += [f"- {t['n']}" for t in topics if t.get("show", True)]
     out += ["", f"קטלוג כל הכלים: {base}/kelim/katalog/", f"מפת האתר: {base}/sitemap.xml", ""]
