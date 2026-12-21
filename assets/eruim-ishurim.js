@@ -73,7 +73,11 @@
   }
   function isPast(d) { var dt = parseDate(d.dt), t = new Date(); t.setHours(0, 0, 0, 0); return dt && dt < t; }
   function titleOf(d, ev) { return (ev && ev.t) || d.host || [d.nm1, d.nm2].filter(Boolean).join(' ו') || 'השמחה'; }
-  function navQ(d) { return d.ad || d.pl || ''; }
+  // קישור Waze / Google Maps שהודבק בכתובת או במקום: הוא הניווט, ולא חלק מהטקסט
+  var NAV_RE = /(?:https?:\/\/)?(?:(?:www\.|ul\.)?waze\.com\/|maps\.app\.goo\.gl\/|goo\.gl\/maps\/|(?:www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+\/)[^\s]*/i;
+  function navLink(d) { var m = ((d.ad || '') + ' ' + (d.pl || '')).match(NAV_RE); return m ? (/^https?:/i.test(m[0]) ? m[0] : 'https://' + m[0]).replace(/[.,;:)\]]+$/, '') : ''; }
+  function noNav(s) { return NAV_RE.test(s || '') ? s.replace(NAV_RE, ' ').replace(/(?:(?:נסיעה|ניווט)\s+(?:עם|ב-?)\s*)?(?:Waze|וויז)(?:\s+אל)?/i, ' ').replace(/\s+/g, ' ').replace(/^[\s,:;–—-]+|[\s,:;–—-]+$/g, '') : (s || ''); }
+  function navQ(d) { return noNav(d.ad) || noNav(d.pl); }
   function gcalUrl(d) {
     var p = d.dt.replace(/-/g, ''), dates;
     if (d.tm) {
@@ -85,7 +89,7 @@
       var n = parseDate(d.dt); n.setDate(n.getDate() + 1);
       dates = p + '/' + n.getFullYear() + String(n.getMonth() + 1).padStart(2, '0') + String(n.getDate()).padStart(2, '0');
     }
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titleOf(d)) + '&dates=' + dates + '&location=' + encodeURIComponent([d.pl, d.ad].filter(Boolean).join(', '));
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titleOf(d)) + '&dates=' + dates + '&location=' + encodeURIComponent([noNav(d.pl), noNav(d.ad)].filter(Boolean).join(', '));
   }
   function telIntl(t) {
     var n = (t || '').replace(/[^\d+]/g, '');
@@ -112,10 +116,10 @@
       document.title = titleOf(d) + ' – אישור הגעה';
       $('#ga-title').textContent = titleOf(d);
       $('#ga-when').textContent = whenText(d);
-      $('#ga-place').textContent = [d.pl, d.ad].filter(Boolean).join(', ');
-      if (navQ(d)) {
-        $('#ga-waze').href = 'https://waze.com/ul?q=' + encodeURIComponent(navQ(d)) + '&navigate=yes';
-        $('#ga-maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(navQ(d));
+      $('#ga-place').textContent = [noNav(d.pl), noNav(d.ad)].filter(Boolean).join(', ');
+      if (navQ(d) || navLink(d)) {
+        $('#ga-waze').href = /waze\.com\//i.test(navLink(d)) ? navLink(d) : 'https://waze.com/ul?q=' + encodeURIComponent(navQ(d)) + '&navigate=yes';
+        $('#ga-maps').href = navLink(d) && !/waze\.com\//i.test(navLink(d)) ? navLink(d) : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(navQ(d));
       } else $('#ga-nav').hidden = true;
       $('#ga-gcal').href = gcalUrl(d);
       if (!(j.v >= 2)) $('#ga-maybe-l').remove(); // שרת ישן: בלי "אולי"
@@ -359,14 +363,14 @@
     var yes = A.filter(function (a) { return a.ok === 1; }), maybe = A.filter(function (a) { return a.ok === 2; }), no = A.filter(function (a) { return !a.ok; });
     var wait = G.filter(function (g) { return !m[g.c]; });
     $('#ev-title').textContent = titleOf(d, ev);
-    $('#ev-when').textContent = whenText(d) + (d.pl ? ' · ' + d.pl : '');
+    $('#ev-when').textContent = whenText(d) + (noNav(d.pl) ? ' · ' + noNav(d.pl) : '');
     $('#ev-edit').hidden = ev.src === 'h'; // הזמנה מהמחולל: עורכים שם, כדי לא לדרוס את פרטי ההזמנה
     $('#st-people').textContent = people(yes); $('#st-yes').textContent = yes.length; $('#st-maybe').textContent = maybe.length; $('#st-no').textContent = no.length;
     $('#st-wait').textContent = wait.length; $('#st-wait-box').hidden = !L.g.length; $('#tab-wait').hidden = !L.g.length;
     var link = guestBase(ev), ul = $('#ev-list'), list;
     $('#ev-short').textContent = link.replace(/^https?:\/\//, '');
     $('#ev-view').href = link;
-    var invite = titleOf(d, ev) + '\n' + whenText(d) + (d.pl ? '\n' + d.pl : '') + '\n\nנשמח לדעת אם תגיעו. אישור הגעה בלחיצה:\n';
+    var invite = titleOf(d, ev) + '\n' + whenText(d) + (noNav(d.pl) ? '\n' + noNav(d.pl) : '') + '\n\nנשמח לדעת אם תגיעו. אישור הגעה בלחיצה:\n';
     $('#ev-wa').href = 'https://wa.me/?text=' + encodeURIComponent(invite + link);
     var rlink = side === '1' || side === '2' ? sideLink(ev, side) : link;
     $('#ev-remind').href = 'https://wa.me/?text=' + encodeURIComponent('תזכורת: ' + titleOf(d, ev) + ', ' + whenText(d) + ' 🎉\nעוד לא עניתם? כאן מאשרים הגעה בלחיצה: ' + rlink);
