@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_erka import sefaria, find, norm_map  # noqa: E402
+from shem import shem  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
@@ -421,6 +422,9 @@ def main():
         print("נרשם review: %s" % sha[:12])
         return 0
     errs, notes = gate(d)
+    raw = json.dumps(d, ensure_ascii=False)
+    if shem(raw) != raw:
+        errs.append("שם ה' בתוכן: כותבים תמיד \"יי\" (גם בתוך ציטוט) – דף מודפס לא יהיה טעון גניזה")
     for n in notes:
         print(n)
     if errs:
