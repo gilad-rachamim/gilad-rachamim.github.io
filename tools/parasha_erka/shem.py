@@ -55,7 +55,7 @@ def _sub(code, strict):
                 return m.group(0)
             if code:                                # בקוד ' יכול לסגור מחרוזת: מחליפים רק כשברור שזה טקסט
                 nxt = s[b:b + 2]
-                if not (re.match(r" [א-ת]", nxt) or (m.group(1) in ("", "ל") and re.match(r"[.!?:<]", nxt))):
+                if not (re.match(r" [א-ת]", nxt) or (m.group(1) in ("", "ל") and re.match(r"[.,;!?:<]", nxt))):
                     return m.group(0)
         return m.group(1) + "יי"
     return f
