@@ -28,19 +28,23 @@ SRC = ROOT / "src" / "pages"
 # דפי האפליקציות נוצרים מ-tools/apps_data.json לפני שמשהו קורא את src/pages (20.12.2026).
 subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools" / "apps_pages.py")], check=True)
 LAYOUT = (ROOT / "src" / "layout.html").read_text(encoding="utf-8")
-# כותרת ארוכה (29.11.2026): גוגל חותך אחרי כ-60 תווים. מעל 60 תווים הסיומת הארוכה מוחלפת ב"| הכלים",
-# ואם גם כך ארוך מדי – יורדת. הביטוי הראשי (תחילת הכותרת) לא משתנה. חל רק על <title>.
-TITLE_SUFFIXES = ("הכלים של גילעד רחמים", "מיזם הכלים של גילעד רחמים", "כלי קודש", "גילעד רחמים המוהל", "כלים ללימודים",
+# סיומת הכותרת (21.12.2026): גוגל חותך אחרי כ-55–60 תווים, והמקום שמור לביטוי ולדחיפה לשימוש. הסיומת הארוכה
+# מוחלפת ב"| גילעד", ואם גם כך מעל 55 תווים – יורדת. תחילת הכותרת לא משתנה. חל רק על <title>.
+# "גילעד רחמים המוהל" נשאר כשיש מקום (מיתוג המוהל).
+TITLE_SUFFIXES = ("הכלים של גילעד רחמים", "מיזם הכלים של גילעד רחמים", "הכלים", "כלי קודש", "כלים ללימודים",
                   "כלים לכסף", "כלים למשפחה ולבית", "כלים לעסק קטן", "נפש ויום-יום")
+TITLE_W = 55
 
 
 def short_title(title):
-    if len(title) <= 60 or " | " not in title:
+    if " | " not in title:
         return title
     base, suffix = title.rsplit(" | ", 1)
+    if suffix == "גילעד רחמים המוהל":
+        return title if len(title) <= 60 else base
     if suffix not in TITLE_SUFFIXES:
         return title
-    return base + " | הכלים" if len(base) + len(" | הכלים") <= 60 else base
+    return base + " | גילעד" if len(base) + len(" | גילעד") <= TITLE_W else base
 
 
 OG_V = "6"  # גרסת תמונות השיתוף: הלוגו והצבעים החדשים (17.12.2026); תואם ל-OG_V ב-tools/og_images.py. מחליפים כשמציירים מחדש.
@@ -1023,10 +1027,36 @@ def chesed_band(p, meta):
     return ('<div class="chesed no-print" role="note"><p class="chesed-t">' + "".join(f"<b>✓ {c}</b>" for c in chips)
             + f'</p><p class="chesed-s">{sub}</p>{box}</div>')
 
-# התיאור לגוגל (21.12.2026, גילעד: "שילחצו הרבה יותר"): "בחינם, בלי פרסומות ומיזם חסד" חייבים להיראות לפני החיתוך של גוגל (כ-155 תווים),
-# לכן מקצרים את גוף התיאור בגבול משפט ומוסיפים אחריו. דפים בתשלום, שירותים ודפי נפש לא מקבלים. בלי "בלי הגבלה": יש כלים עם מכסה.
+# התיאור לגוגל (21.12.2026, גילעד): פעולה ותוצאה, ואז "מיזם חסד: בחינם, בלי הרשמה ובלי פרסומות." שנגמר עד תו 120,
+# כדי שההבטחה תיראה גם בטלפון; אחריה יתר התיאור, עד 155 תווים. דף עם כניסת גוגל לא אומר "בלי הרשמה".
+# דפים בתשלום, שירותים ודפי נפש לא מקבלים. בלי "בלי הגבלה": יש כלים עם מכסה.
 DESC_W = 155
+DESC_PROMISE_END = 120  # עד כאן ההבטחה צריכה להיגמר
+DESC_FIRST = 85  # משפט פתיחה עד האורך הזה נשאר שלם
 CHESED_PAID = ("/nefesh/", "/mohel/", "/matana/", "/claude-kvutza/", "/kelim/chanut/", "/kelim/claude/kurs/", "/kelim/shutafim/", "/kelim/claude/shutafim/")
+_PROMISE_W = r"(?:ו?(?:בחינם|חינם|בלי|ללא|הרשמה|פרסומות|הגבלה|לגמרי|הכול|הכל))"
+_PROMISE_ONLY = re.compile(rf"(?:{_PROMISE_W}[\s,·–-]*)+[.!]?")  # משפט שכולו הבטחה
+_PROMISE_TAIL = re.compile(rf"(?:\s*[,;·]|\s+[–-]|\s+(?=ו(?:בחינם|בלי|ללא)))\s*(?:{_PROMISE_W}[\s,·]*)+(?=[.!?]?$)")  # זנב הבטחה בסוף משפט
+_DANGLING = {"ובאות", "של", "את", "עם", "על", "או", "גם", "כל", "לפי", "בין", "עד", "אם", "כדי", "אבל", "וגם", "ואת", "ועם", "ועוד", "כמו", "אל", "מן", "זה", "אחד", "לא", "בלי"}
+
+
+def _desc_cut(s, limit, least, log=None):
+    """מקצר משפט לעד limit תווים (כולל הנקודה): בגבול פסוקית, ואם אין – בגבול מילה."""
+    if len(s) <= limit:
+        return s
+    cut = s[:limit]
+    ends = [m.start() for m in re.finditer(r"[,;:](?= )| [–-] | \(| (?=ו(?:גם|עוד) )", cut) if m.start() >= least]
+    body = cut[:ends[-1]] if ends else cut.rsplit(" ", 1)[0]
+    if body.count("(") > body.count(")"):
+        body = body[:body.rindex("(")]
+    if body.count("“") > body.count("”"):
+        body = body[:body.rindex("“")]
+    if not ends and log is not None:
+        log.append(s)
+    words = body.rstrip(" ,;:·–-").split()
+    while not ends and len(words) > 3 and words[-1] in _DANGLING:
+        words.pop()
+    return " ".join(words).rstrip(" ,;:·–-") + "."
 
 
 def chesed_desc(p, meta, desc):
@@ -1034,29 +1064,36 @@ def chesed_desc(p, meta, desc):
         return desc
     if p.rstrip("/").rsplit("/", 1)[-1] in CHESED_SKIP or p.startswith(CHESED_PAID):
         return desc
-    body = re.sub(r"\s*מיזם חסד:.*$", "", desc).rstrip()
-    seen = body[:DESC_W]
-    if len(body) <= DESC_W and "חינם" in seen and ("בלי פרסומות" in seen or "חסד" in seen):
-        return body
-
-    def tail(t):
-        free, ads = "חינם" in t, "בלי פרסומות" in t
-        words = [] if free and ads else ["בלי פרסומות"] if free else ["בחינם"] if ads else ["בחינם, בלי פרסומות"]
-        if "חסד" not in t:
-            words.append("מיזם חסד")
-        return " " + " · ".join(words) + "." if words else ""
-
-    room = DESC_W - len(" בחינם, בלי פרסומות · מיזם חסד.")
-    if len(body) > DESC_W - len(tail(body)):
-        cut = body[:room + 1]
-        ends = [m.end() for m in re.finditer(r"[.!?](?= )", cut) if m.end() >= 60]
-        ends = ends or [m.start() for m in re.finditer(r"[,;:](?= )| [–-] ", cut) if m.start() >= 70]
-        body = cut[:ends[-1]] if ends else cut.rsplit(" ", 1)[0]
-        body = body.rstrip(" ,;:–-(")
-        if body.count("(") > body.count(")"):
-            body = body[:body.rindex("(")].rstrip(" ,;:–-")
-    end = "" if body.endswith((".", "!", "?", "…")) else "."
-    return body + end + tail(body)
+    promise = "מיזם חסד: בחינם ובלי פרסומות." if meta.get("_login") else "מיזם חסד: בחינם, בלי הרשמה ובלי פרסומות."
+    body = re.sub(rf"\s*(?:·\s*)?מיזם חסד(?::(?:[\s,·–-]*{_PROMISE_W})+)?(?:[\s,·]*בלי כוונת רווח)?[.!]?", "", desc).replace("::", ":").strip()
+    parts = []
+    for s in re.split(r"(?<=[.!?…])\s+", body):
+        if not s or _PROMISE_ONLY.fullmatch(s):
+            continue
+        s = _PROMISE_TAIL.sub("", s).strip()
+        parts.append(s if s.endswith((".", "!", "?", "…")) else s.rstrip(" ,;:·–-") + ".")
+    if not parts:
+        return promise
+    head, rest = parts[0], parts[1:]
+    while rest and len(head) + 1 + len(rest[0]) <= DESC_FIRST:
+        head += " " + rest.pop(0)
+    if len(head) < 40 and rest and len(head) + 1 + len(rest[0]) > DESC_FIRST:  # פתיחה קצרה (שאלה): מצרפים את תחילת ההמשך
+        head += " " + rest.pop(0)
+    if len(head) > DESC_FIRST:
+        head = _desc_cut(head, DESC_PROMISE_END - len(promise) - 1, 35)
+    out = head + " " + promise
+    for s in rest:
+        room = DESC_W - len(out) - 1
+        if len(s) <= room:
+            out += " " + s
+            continue
+        if room >= 30:
+            bad = []
+            short = _desc_cut(s, room, 25, bad)
+            if not bad:  # משלימים משפט ארוך רק כשנחתך נקי, בגבול פסוקית
+                out += " " + short
+        break
+    return out
 
 
 # הפניה שקטה לקורס אחרי כל כלי (24.11.2026, גילעד: "הכלי האולטימטיבי שיבנה עבורכם את כל הכלים... חלק מהמיזם").
@@ -2017,7 +2054,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     rep = {
         "title": short_title(meta["title"]),
         "og_description": og_desc,
-        "description": chesed_desc(url_path, meta, meta["description"]),
+        "description": chesed_desc(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw), meta["description"]),
         "url": url,
         "base": BASE,
         "migrate": MIGRATE,
