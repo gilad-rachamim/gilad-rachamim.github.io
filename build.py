@@ -1023,19 +1023,40 @@ def chesed_band(p, meta):
     return ('<div class="chesed no-print" role="note"><p class="chesed-t">' + "".join(f"<b>✓ {c}</b>" for c in chips)
             + f'</p><p class="chesed-s">{sub}</p>{box}</div>')
 
-# שורת מיזם החסד בסוף התיאור לגוגל (20.12.2026, גילעד: "התיאור החזק שלי ושל המיזם חסד"). רק לתיאור: השיתוף והקטלוג לא משתנים.
-# קבוצת ביקורת: דף מכל חמישה נשאר בלי שינוי, כדי למדוד אם השורה עוזרת. כלי עם מכסה לא מקבל "בלי הגבלה".
+# התיאור לגוגל (21.12.2026, גילעד: "שילחצו הרבה יותר"): "בחינם, בלי פרסומות ומיזם חסד" חייבים להיראות לפני החיתוך של גוגל (כ-155 תווים),
+# לכן מקצרים את גוף התיאור בגבול משפט ומוסיפים אחריו. דפים בתשלום, שירותים ודפי נפש לא מקבלים. בלי "בלי הגבלה": יש כלים עם מכסה.
+DESC_W = 155
+CHESED_PAID = ("/nefesh/", "/mohel/", "/matana/", "/claude-kvutza/", "/kelim/chanut/", "/kelim/claude/kurs/", "/kelim/shutafim/", "/kelim/claude/shutafim/")
+
+
 def chesed_desc(p, meta, desc):
     if not meta.get("site") or meta.get("site") == "nefesh" or meta.get("lang") or meta.get("noindex") or meta.get("no_chesed") or meta.get("guest") or meta.get("neutral"):
         return desc
-    if "חסד" in desc or p.rstrip("/").rsplit("/", 1)[-1] in CHESED_SKIP or p.startswith("/nefesh/"):
+    if p.rstrip("/").rsplit("/", 1)[-1] in CHESED_SKIP or p.startswith(CHESED_PAID):
         return desc
-    if int(hashlib.md5(p.encode("utf-8")).hexdigest()[:8], 16) % 5 == 0:
-        return desc
-    limited = p.startswith("/kelim/tamlul/") or any(p.startswith(l) for l in CHESED_PARTNER)
-    free = "בחינם ובלי פרסומות" if limited else "בחינם, בלי הגבלה ובלי פרסומות"
-    end = "" if desc.rstrip().endswith((".", "!", "?", "…")) else "."
-    return desc.rstrip() + end + " מיזם חסד: " + free + ". ועוד מאות כלים במתנה."
+    body = re.sub(r"\s*מיזם חסד:.*$", "", desc).rstrip()
+    seen = body[:DESC_W]
+    if len(body) <= DESC_W and "חינם" in seen and ("בלי פרסומות" in seen or "חסד" in seen):
+        return body
+
+    def tail(t):
+        free, ads = "חינם" in t, "בלי פרסומות" in t
+        words = [] if free and ads else ["בלי פרסומות"] if free else ["בחינם"] if ads else ["בחינם, בלי פרסומות"]
+        if "חסד" not in t:
+            words.append("מיזם חסד")
+        return " " + " · ".join(words) + "." if words else ""
+
+    room = DESC_W - len(" בחינם, בלי פרסומות · מיזם חסד.")
+    if len(body) > DESC_W - len(tail(body)):
+        cut = body[:room + 1]
+        ends = [m.end() for m in re.finditer(r"[.!?](?= )", cut) if m.end() >= 60]
+        ends = ends or [m.start() for m in re.finditer(r"[,;:](?= )| [–-] ", cut) if m.start() >= 70]
+        body = cut[:ends[-1]] if ends else cut.rsplit(" ", 1)[0]
+        body = body.rstrip(" ,;:–-(")
+        if body.count("(") > body.count(")"):
+            body = body[:body.rindex("(")].rstrip(" ,;:–-")
+    end = "" if body.endswith((".", "!", "?", "…")) else "."
+    return body + end + tail(body)
 
 
 # הפניה שקטה לקורס אחרי כל כלי (24.11.2026, גילעד: "הכלי האולטימטיבי שיבנה עבורכם את כל הכלים... חלק מהמיזם").
