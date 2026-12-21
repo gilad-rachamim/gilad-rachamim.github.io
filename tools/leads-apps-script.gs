@@ -46,6 +46,7 @@ function doPost(e) {
     if (p._honey) return txt('ok');                       // בוט
     if (isBlocked_(p)) return txt('ok');                // כתובת או טלפון בלשונית "חסומים": בלי שורה, בלי מייל, בלי התראה
     if (p._bk) return txt(bakashaMail(p));                // בקשות כלים: מייל אישור / "הכלי מוכן"
+    if (p._sh) return txt(shaalaMail(p));                // שאלה/תגובה ממאמר: "יש פנייה חדשה" לגילעד בלבד
     if (clean(p['מקור']) === KESHER_MAIL_SRC) return txt(kesherMail_(p));   // "קשר לחיים": מתנה על 3 ומייל חד-פעמי, לפי nonce מהשרת
     if (clean(p['מקור']) === KESHER_SRC) return txt(kesherJoin_(p));   // הצטרפות ל"קשר לחיים" מדף המתנה: המתנה השנייה במייל
     var name = clean(p['שם']), phone = normPhone(p['טלפון']), email = clean(p['email']).toLowerCase();
@@ -144,6 +145,21 @@ function bakashaMail(p) {
   return 'sent';
 }
 
+// ---------- שאלה או תגובה מהמאמרים האישיים ----------
+// ה-Worker kelim-shaalot מבקש התראה (no + nonce חד-פעמי). מאמתים מולו ב-/mailcheck ושולחים רק לגילעד, בלי תוכן הפנייה.
+var SH_API = 'https://kelim-shaalot.gilad4049.workers.dev';
+function shaalaMail(p) {
+  var no = String(parseInt(p.no, 10) || ''), n = clean(p.n);
+  if (!no || !n) return 'missing';
+  var r = UrlFetchApp.fetch(SH_API + '/mailcheck?no=' + no + '&n=' + encodeURIComponent(n), { muteHttpExceptions: true });
+  var j; try { j = JSON.parse(r.getContentText()); } catch (e) { return 'no'; }
+  if (!j || !j.ok || String(j.board).indexOf(SH_API + '/luach#') !== 0) return 'no';
+  var html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#222">יש פנייה חדשה (מספר ' + no + ') מתחת למאמרים.<br><br>' +
+    '<a href="' + esc(j.board) + '" style="color:#1a5fb4;font-weight:bold">לפתוח את הלוח</a><br><br>התוכן לא נשלח במייל, הוא נמצא רק בלוח.</div>';
+  ownerMail_({ subject: 'שאלה או תגובה חדשה מהאתר (' + no + ')', htmlBody: html, body: 'יש פנייה חדשה (מספר ' + no + '). הלוח: ' + j.board });
+  return 'sent';
+}
+
 // ---------- הסרה / בדיקה ----------
 function unsubscribe_(token) {
   var sh = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS);
@@ -162,7 +178,7 @@ function unsubscribe_(token) {
 }
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return txt('alive ' + new Date() + ' · api-pace · reply-all · reply-gift · kelim-join · shipur-anon · bakasha · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup · daily-series · origin-block · follow');
+  if (p.ping) return txt('alive ' + new Date() + ' · api-pace · reply-all · reply-gift · kelim-join · shipur-anon · bakasha · shaalot · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup · daily-series · origin-block · follow');
   if (p.run === 'nurture') return txt(runNurtureNow_(p.key));
   if (p.mailstats) return txt(JSON.stringify(mailStats_()));   // מספרי שליחה לפי קוד מייל, בלי נמענים
   if (p.u) {
