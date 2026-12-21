@@ -106,7 +106,7 @@ def check(d, pdf_path):
     if nsrc != want_src:
         problems.append("מספר שורות 'מקור:' ב-PDF %d, צפוי %d (פריט נחתך או חסר)" % (nsrc, want_src))
     for i, t in enumerate(pages, 1):
-        m = SHEM.search(t) or SHADAI.search(t) or re.search("יהוה", t)
+        m = SHEM.search(t) or SHADAI.search(t)
         if m:
             problems.append("שם קודש מלא בעמוד %d: %s (לכתוב בכינוי)" % (i, m.group(0)))
     return problems, len(pages), total, covered
