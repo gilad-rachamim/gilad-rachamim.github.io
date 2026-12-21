@@ -342,6 +342,27 @@
     });
     return out;
   }
+  // בחירה מרובה מאנשי הקשר (Chrome באנדרואיד). במכשיר בלי תמיכה – הכפתור לא מופיע, ומדביקים כרגיל.
+  (function () {
+    var ta = $('#g-paste');
+    if (!ta || !navigator.contacts || !navigator.contacts.select || !window.ContactsManager) return;
+    var b = document.createElement('button'), h = document.createElement('p');
+    b.type = 'button'; b.id = 'g-contacts'; b.className = 'btn btn-line btn-block'; b.textContent = '📇 Choisir dans les contacts';
+    h.className = 'eh-hint'; h.textContent = 'Cochez les personnes, choisissez le côté puis ajoutez à la liste.';
+    ta.parentNode.insertBefore(b, ta); ta.parentNode.insertBefore(h, ta);
+    b.addEventListener('click', function () {
+      navigator.contacts.select(['name', 'tel'], { multiple: true }).then(function (list) {
+        var lines = (list || []).map(function (c) {
+          var tels = (c.tel || []).map(function (t) { return String(t).replace(/[^\d+]/g, ''); }).filter(Boolean);
+          var tel = tels.filter(function (t) { return /^(05|\+?9725)/.test(t); })[0] || tels[0] || '';
+          return [String((c.name || [])[0] || '').replace(/\s+/g, ' ').trim(), tel].filter(Boolean).join(' ');
+        }).filter(Boolean);
+        if (!lines.length) return;
+        ta.value = (ta.value.trim() ? ta.value.trim() + '\n' : '') + lines.join('\n');
+        used('contacts_pick', { n: lines.length });
+      }, function () {});
+    });
+  })();
   $('#g-add').addEventListener('click', function () {
     var ev = cur(), ta = $('#g-paste'); if (!ev) return;
     var L = parseLines(ta.value); if (!L.length) { ta.focus(); return; }
