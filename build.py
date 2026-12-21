@@ -1174,7 +1174,7 @@ CTA_WORDS = {  # סוג: (he, en, fr, ru)
     "print": ("הדפיסו עכשיו.", "Print it now.", "Imprimez maintenant.", "Распечатайте сейчас."),
     "calc": ("חשבו עכשיו.", "Calculate now.", "Calculez maintenant.", "Посчитайте сейчас."),
     "play": ("שחקו עכשיו.", "Play now.", "Jouez maintenant.", "Играйте сейчас."),
-    "sing": ("שרו עכשיו.", "Sing now.", "Chantez maintenant.", "Пойте сейчас."),
+    "sing": ("שירו עכשיו.", "Sing now.", "Chantez maintenant.", "Пойте сейчас."),
     "check": ("בדקו עכשיו.", "Check it now.", "Vérifiez maintenant.", "Проверьте сейчас."),
     "read": ("קראו עכשיו.", "Read it now.", "Lisez maintenant.", "Читайте сейчас."),
     "try": ("נסו עכשיו.", "Try it now.", "Essayez maintenant.", "Попробуйте сейчас."),
