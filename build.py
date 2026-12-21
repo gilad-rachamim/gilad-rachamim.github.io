@@ -47,6 +47,24 @@ def short_title(title):
     return base + " | גילעד" if len(base) + len(" | גילעד") <= TITLE_W else base
 
 
+# כותרות ותיאורים ידניים (21.12.2026): נשמרים כאן ולא בדפים, כדי שמחוללי הדפים לא ידרסו אותם.
+# {"path": {"title"?: בלי הסיומת, "description"?: בלי שורת החסד}}. מוחל רק על <head> של הדף.
+TITLES_FILE = ROOT / "src" / "titles.json"
+TITLES = json.loads(TITLES_FILE.read_text(encoding="utf-8")) if TITLES_FILE.is_file() else {}
+
+
+def apply_titles(url_path, meta):
+    ov = TITLES.get(url_path.strip("/"))
+    if not ov:
+        return
+    if ov.get("title"):
+        _, sep, suffix = meta["title"].rpartition(" | ")
+        meta["title"] = ov["title"] + (sep + suffix if sep else "")
+        meta.pop("og_title", None)
+    if ov.get("description"):
+        meta["description"] = ov["description"]
+
+
 OG_V = "6"  # גרסת תמונות השיתוף: הלוגו והצבעים החדשים (17.12.2026); תואם ל-OG_V ב-tools/og_images.py. מחליפים כשמציירים מחדש.
 
 
@@ -2006,6 +2024,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     out = ROOT / rel
     url_path = "/" + rel[:-len("index.html")] if rel.endswith("index.html") else "/" + rel
     url = BASE + url_path
+    apply_titles(url_path, meta)
     site = SITES.get(meta.get("site", ""))
     root = (site["name"], site["home"]) if site else ("עמוד המוהל", "/mohel/")
     if meta.get("lang"):  # דף בשפה אחרת: שם השורש בפירורי הלחם בשפת הדף, והקישור למרכז באותה שפה
