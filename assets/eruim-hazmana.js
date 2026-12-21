@@ -906,6 +906,7 @@
       var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'שולח…'; err.hidden = true;
       var body = { aid: mine && mine.aid, n: f.elements.n.value.trim(), c: f.elements.c.value, ok: ok.value === '1' ? 1 : 0, note: f.elements.note.value.trim(), website: f.elements.website.value };
       if (gcode) body.g = gcode;
+      if (/^[12]$/.test(gq.get('s') || '')) body.s = +gq.get('s'); // קישור של צד, מכלי אישורי ההגעה
       api('/ev/' + eid + '/rsvp', body).then(function (j) {
         mine = { aid: j.aid, n: body.n, c: +body.c, ok: body.ok, note: body.note };
         try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (x) {}
