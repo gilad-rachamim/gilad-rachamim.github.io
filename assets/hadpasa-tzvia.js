@@ -25,10 +25,10 @@
     if (detail === 1) n = Math.min(n, 8);
     o += '<circle cx="' + c + '" cy="' + c + '" r="' + R + '"/><circle cx="' + c + '" cy="' + c + '" r="24"/>';
     for (var i = 0; i < rings; i++) {
-      var r0 = 26 + i * step, r1 = r0 + step, mid = (r0 + r1) / 2, t = Math.floor(Math.random() * 4), k, a;
-      if (t === 0) o += petals(c, c, mid, Math.max(6, mid * Math.sin(Math.PI / n) * rnd(.55, .9)), step / 2, n);
-      else if (t === 1) { for (k = 0; k < n; k++) { a = k * 2 * Math.PI / n; o += '<circle cx="' + (c + mid * Math.cos(a)) + '" cy="' + (c + mid * Math.sin(a)) + '" r="' + Math.min(step / 2, mid * Math.sin(Math.PI / n) * .9) + '"/>'; } }
-      else if (t === 2) { var p = []; for (k = 0; k < n * 2; k++) { a = k * Math.PI / n; var q = k % 2 ? r0 : r1; p.push((c + q * Math.cos(a)).toFixed(1) + ',' + (c + q * Math.sin(a)).toFixed(1)); } o += '<polygon points="' + p.join(' ') + '"/>'; }
+      var r0 = 26 + i * step, r1 = r0 + step, mid = (r0 + r1) / 2, kind = Math.floor(Math.random() * 4), k, a;
+      if (kind === 0) o += petals(c, c, mid, Math.max(6, mid * Math.sin(Math.PI / n) * rnd(.55, .9)), step / 2, n);
+      else if (kind === 1) { for (k = 0; k < n; k++) { a = k * 2 * Math.PI / n; o += '<circle cx="' + (c + mid * Math.cos(a)) + '" cy="' + (c + mid * Math.sin(a)) + '" r="' + Math.min(step / 2, mid * Math.sin(Math.PI / n) * .9) + '"/>'; } }
+      else if (kind === 2) { var p = []; for (k = 0; k < n * 2; k++) { a = k * Math.PI / n; var q = k % 2 ? r0 : r1; p.push((c + q * Math.cos(a)).toFixed(1) + ',' + (c + q * Math.sin(a)).toFixed(1)); } o += '<polygon points="' + p.join(' ') + '"/>'; }
       else { for (k = 0; k < n; k++) { a = k * 2 * Math.PI / n; var b = a + 2 * Math.PI / n, m = a + Math.PI / n; o += '<path d="M' + (c + r0 * Math.cos(a)) + ' ' + (c + r0 * Math.sin(a)) + 'Q' + (c + r1 * 1.12 * Math.cos(m)) + ' ' + (c + r1 * 1.12 * Math.sin(m)) + ' ' + (c + r0 * Math.cos(b)) + ' ' + (c + r0 * Math.sin(b)) + '"/>'; } }
       if (i < rings - 1 && Math.random() < .5) o += '<circle cx="' + c + '" cy="' + c + '" r="' + r1 + '"/>';
     }
