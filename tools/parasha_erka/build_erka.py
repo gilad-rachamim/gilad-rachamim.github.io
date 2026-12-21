@@ -263,6 +263,8 @@ def main():
     print("בדיקת מקורות: %d תקינים, %d נכשלו" % (ok, len(bad)))
     if bad:
         print("\n".join(bad)); return 1
+    import erka_parity
+    d = erka_parity.kinui(d)
     out = ROOT / "assets" / "erka" / (d["slug"] + ".pdf")
     out.parent.mkdir(parents=True, exist_ok=True)
     zm = zmanim(d)
@@ -270,7 +272,6 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         page = Path(td) / "erka.html"
         page.write_text(render(d, zm), encoding="utf-8")
-        import erka_parity
         bad = erka_parity.dom_audit(render(d, zm), d, CHROME, td) + contrast_problems()
         if bad:
             print("שער התוכן נכשל (ביקורת הדף לפני ה-PDF) – לא בונים:\n  ✗ " + "\n  ✗ ".join(bad))
