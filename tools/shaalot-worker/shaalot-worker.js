@@ -1,4 +1,7 @@
 // "שאלה או תגובה" – פניות פרטיות מהמאמרים האישיים. שום דבר לא מתפרסם אוטומטית.
+//   GET  /public?page           -> {items:[{q,a}]}  רק מה שגילעד לחץ "לפרסם"; בלי כינוי ובלי מייל
+//   POST /admin/pub {no, q, a} , POST /admin/unpub {no}   (פרסום רק לפנייה עם הסכמה)
+//   POST /admin/draft {no, q, a}  נוסח מוצע (Claude שומר לבקשת גילעד); לא מתפרסם בלי לחיצה שלו
 //   POST /send {text, nick, email, ok, page, hp} -> {ok}
 //   GET  /mailcheck?no&n        -> {ok, board}   רק לסקריפט המיילים (nonce חד-פעמי); אין בתשובה תוכן הפנייה
 //   GET  /luach                 -> הלוח הפרטי (המפתח אחרי #, לא נשלח לשרת בכתובת)
@@ -41,10 +44,41 @@ export class Box {
     if (req.method === 'POST') { try { b = JSON.parse(await req.text() || '{}') || {}; } catch (e) { return json({ error: 'בקשה לא תקינה' }, 400); } }
     if (p === '/send' && req.method === 'POST') return this.add(b, req.headers.get('X-Iph') || 'x');
     if (p === '/mailcheck') return this.mailcheck(url.searchParams);
+    if (p === '/public') return this.publicList(url.searchParams.get('page'));
+    if (p === '/admin/pub' && req.method === 'POST') {
+      const r = await this.get(b.no);
+      if (!r) return json({ error: 'not found' }, 404);
+      if (!r.ok || !PAGES.includes(r.page)) return json({ error: 'אין הסכמה לפרסום' }, 400);
+      const q = clean(b.q, 2000, true), a = clean(b.a, 4000, true);
+      if (q.length < 4) return json({ error: 'חסר נוסח' }, 400);
+      r.pub = { q, a, t: (r.pub && r.pub.t) || Date.now() };
+      await this.s.put('r:' + pad(r.no), r);
+      return json({ ok: true });
+    }
+    if (p === '/admin/draft' && req.method === 'POST') {
+      const r = await this.get(b.no);
+      if (!r) return json({ error: 'not found' }, 404);
+      if (!r.ok) return json({ error: 'אין הסכמה לפרסום' }, 400);
+      r.draft = { q: clean(b.q, 2000, true), a: clean(b.a, 4000, true) };
+      await this.s.put('r:' + pad(r.no), r);
+      return json({ ok: true });
+    }
+    if (p === '/admin/unpub' && req.method === 'POST') {
+      const r = await this.get(b.no);
+      if (!r) return json({ error: 'not found' }, 404);
+      delete r.pub;
+      await this.s.put('r:' + pad(r.no), r);
+      return json({ ok: true });
+    }
     if (p === '/admin/list') return json({ items: (await this.all()).map(({ nonce, ...r }) => r) });
     if (p === '/admin/set' && req.method === 'POST') { const r = await this.get(b.no); if (!r) return json({ error: 'not found' }, 404); r.done = !!b.done; await this.s.put('r:' + pad(r.no), r); return json({ ok: true }); }
     if (p === '/admin/del' && req.method === 'POST') { await this.s.delete('r:' + pad(parseInt(b.no, 10))); return json({ ok: true }); }
     return json({ error: 'not found' }, 404);
+  }
+
+  async publicList(page) {
+    const items = (await this.all()).filter(r => r.pub && r.ok && r.page === page).sort((x, y) => y.pub.t - x.pub.t).slice(0, 50);
+    return json({ items: items.map(r => ({ q: r.pub.q, a: r.pub.a })) });
   }
 
   get(no) { return this.s.get('r:' + pad(parseInt(no, 10))); }
@@ -122,7 +156,7 @@ async function sha(s) {
 // הלוח הפרטי. תוכן הפניות נכנס ל-DOM רק דרך textContent.
 const BOARD_HTML = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>שאלות ותגובות מהמאמרים</title>
 <style>body{font-family:Arial,sans-serif;background:#eef4ff;color:#12213f;margin:0;padding:1rem;max-width:40rem;margin-inline:auto}
-h1{font-size:1.35rem}.c{background:#fff;border:1px solid #b8c6e0;border-radius:14px;padding:.9rem 1rem;margin:.8rem 0}.c.done{opacity:.55}
+h1{font-size:1.35rem}.c{background:#fff;border:1px solid #b8c6e0;border-radius:14px;padding:.9rem 1rem;margin:.8rem 0}.c.done{opacity:.55}textarea{display:block;width:100%;box-sizing:border-box;min-height:6rem;font:inherit;padding:.55rem;border-radius:10px;border:1px solid #4a5a82;margin:.25rem 0 .6rem}.pub{color:#0a6b34;font-weight:700}
 .m{font-size:.9rem;color:#4a5a82}.t{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.1rem;line-height:1.6}
 button,input{font:inherit;padding:.55rem .9rem;border-radius:10px;border:1px solid #4a5a82;background:#fff;color:#12213f;margin-inline-end:.4rem}</style></head><body>
 <h1>שאלות ותגובות מהמאמרים</h1><div id="o">טוען…</div>
@@ -132,6 +166,21 @@ var o=document.getElementById('o'),m=location.hash.match(/k=([^&]+)/),key='';
 try{if(m){localStorage.setItem('shk',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname);}key=localStorage.getItem('shk')||'';}catch(e){if(m)key=decodeURIComponent(m[1]);}
 function el(tag,cls,text){var x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x;}
 function call(path,body){return fetch(path,{method:body?'POST':'GET',headers:{'X-Admin-Key':key},body:body?JSON.stringify(body):undefined}).then(function(r){if(!r.ok)throw r.status;return r.json();});}
+function publisher(r){
+  var w=el('div');
+  if(r.pub)w.appendChild(el('p','pub','🌍 מתפרסם עכשיו באתר, מתחת למאמר'));
+  var s=r.pub||r.draft;
+  if(!r.pub&&r.draft)w.appendChild(el('p','pub','✍️ נוסח מוצע מחכה לאישור שלך. אפשר לערוך לפני הפרסום.'));
+  w.appendChild(el('div','m','הנוסח שיופיע באתר (להוריד פרטים מזהים):'));
+  var q=el('textarea');q.value=s?s.q:r.text;w.appendChild(q);
+  w.appendChild(el('div','m','התשובה שלך (לא חובה):'));
+  var a=el('textarea');a.value=s?s.a:'';w.appendChild(a);
+  var go=el('button','',r.pub?'לעדכן באתר':'לפרסם');
+  go.onclick=function(){if(confirm('לפרסם באתר, בעילום שם?'))call('/admin/pub',{no:r.no,q:q.value,a:a.value}).then(load).catch(function(){alert('לא הצלחתי לפרסם. נסו שוב.');});};
+  w.appendChild(go);
+  if(r.pub){var u=el('button','','להוריד מהאתר');u.onclick=function(){call('/admin/unpub',{no:r.no}).then(load);};w.appendChild(u);}
+  return w;
+}
 function load(){call('/admin/list').then(function(j){
   o.textContent='';if(!j.items.length)o.textContent='אין עדיין פניות.';
   j.items.forEach(function(r){
@@ -139,6 +188,7 @@ function load(){call('/admin/list').then(function(j){
     c.appendChild(el('div','m',r.no+' · '+new Date(r.t).toLocaleString('he-IL')+' · '+r.page));
     c.appendChild(el('p','t',r.text));
     c.appendChild(el('div','m',(r.nick||'בלי כינוי')+(r.email?' · '+r.email:'')+' · '+(r.ok?'✅ מותר לפרסם בעילום שם':'⛔ לא לפרסם')));
+    if(r.ok&&r.page)c.appendChild(publisher(r));
     var p=el('p'),d=el('button','',r.done?'להחזיר לפתוחות':'טופל'),x=el('button','','למחוק');
     d.onclick=function(){call('/admin/set',{no:r.no,done:!r.done}).then(load);};
     x.onclick=function(){if(confirm('למחוק לתמיד את פנייה '+r.no+'?'))call('/admin/del',{no:r.no}).then(load);};

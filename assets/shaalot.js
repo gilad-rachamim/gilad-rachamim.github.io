@@ -6,6 +6,24 @@
   try { var o = localStorage.getItem('sh-api'); if (o && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) API = o; } catch (e) {}
   var form = document.querySelector('[data-shaalot]');
   if (!form) return;
+  // פניות שגילעד בחר לפרסם (בעילום שם). הטקסט נכנס לדף רק דרך textContent.
+  fetch(API + '/public?page=' + encodeURIComponent(form.getAttribute('data-shaalot')))
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j.items || !j.items.length) return;
+      var el = function (tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+      var box = el('div', 'sh-pub');
+      box.appendChild(el('h3', '', 'שאלות ותגובות מהקוראים'));
+      j.items.forEach(function (it) {
+        var item = el('div', 'sh-item');
+        item.appendChild(el('p', 'sh-q', it.q));
+        if (it.a) { item.appendChild(el('b', '', 'התשובה של גילעד:')); item.appendChild(el('p', 'sh-a', it.a)); }
+        box.appendChild(item);
+      });
+      var sec = form.parentNode;
+      sec.insertBefore(box, sec.querySelector('.sh-help'));
+    })
+    .catch(function () {});
   var msg = form.querySelector('.sh-msg'), btn = form.querySelector('button[type=submit]'), done = document.querySelector('[data-shaalot-done]');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
