@@ -300,6 +300,25 @@
 
   // ---------- הנוסח ----------
   function whenText(d) { return whenOf(d.dt, d.fm) || T('on ___'); }
+  // קישור Waze / Google Maps שהודבק בשדה המקום או הכתובת: הוא הניווט, ולא חלק מהטקסט
+  var NAV_RE = /(?:https?:\/\/)?(?:(?:www\.|ul\.)?waze\.com\/|maps\.app\.goo\.gl\/|goo\.gl\/maps\/|(?:www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+\/)[^\s]*/gi;
+  var SHARE_RE = /(?:השתמש\S*\s+ב-?\s*)?(?:(?:נסיעה|ניווט|נווטו?|סעו?)\s+(?:עם|ב-?)\s*)?(?:Waze|וויז)(?:\s+כדי\s+(?:לנהוג|לנסוע|להגיע|לנווט))?(?:\s+(?:אל(?![א-ת])|ל-))?|(?:use|drive with|navigate with)\s+waze(?:\s+to\s+(?:drive|get|navigate)(?:\s+to)?)?/gi;
+  function splitNav(s) {
+    var u = '', t = (s || '').trim();
+    var rest = t.replace(NAV_RE, function (m) { u = u || m; return ' '; });
+    if (!u) return { t: t, u: '' };
+    u = u.replace(/[.,;:)\]]+$/, '');
+    rest = rest.replace(SHARE_RE, ' ').replace(/\(\s*\)/g, ' ').replace(/\s+/g, ' ').replace(/^[\s,:;|–—-]+|[\s,:;|–—-]+$/g, '');
+    return { t: rest, u: /^https?:/i.test(u) ? u : 'https://' + u };
+  }
+  // עותק להצגה בלבד; הנתונים השמורים והקישור לאורחים נשארים כמו שהוקלדו
+  function view(d) {
+    var a = splitNav(d.ad), p = splitNav(d.pl), o = Object.assign({}, d, { ad: a.t, pl: p.t, nv: a.u || p.u || d.nv || '' });
+    if (a.u && o.ad && o.pl.indexOf(o.ad) >= 0) o.ad = ''; // שם המקום שהגיע עם השיתוף כבר כתוב
+    if (d.pl2) o.pl2 = splitNav(d.pl2).t;
+    return o;
+  }
+  function isWaze(u) { return /waze\.com\//i.test(u || ''); }
   function placeLines(d) {
     var K = kindOf(d);
     if (K.place) return K.place(d);
@@ -315,6 +334,7 @@
   function titleOf(d) { var K = kindOf(d), b = K.big(d); return K.name + (b && b !== K.name && b !== '' + K.name ? ' – ' + b : ''); }
 
   function blocks(d, th) {
+    d = view(d);
     var b = [], K = kindOf(d), T = th.titleFont, B = th.bodyFont;
     var v = verseOf(d);
     if (v) { b.push({ t: v[0], size: 36, w: 400, f: SERIF, c: th.accent, gap: 0 }); b.push({ t: v[1], size: 24, w: 400, f: SANS, c: th.muted, gap: 6 }); }
@@ -591,10 +611,11 @@
   function adminUrl(e) { return location.origin + BASE_PATH + 'm/?e=' + e.id + '&t=' + e.tok; }
   function hashUrl(d) { return location.origin + BASE_PATH + 'v/#d=' + enc(pubOf(d)); }
   function guestUrl(d) { var e = evts[d.k]; return e && e.sig === sigOf(d) ? shortUrl(e.id) : hashUrl(d); }
-  function placeQuery(d) { return [stripB(clean(d.pl)).replace(/^מ(?=בית)/, ''), clean(d.ad)].filter(String).join(', '); }
+  function placeQuery(d) { d = view(d); return [stripB(clean(d.pl)).replace(/^מ(?=בית)/, ''), clean(d.ad)].filter(String).join(', '); }
   function navQuery(d) { return clean(d.ad) || placeQuery(d); }
-  function wazeUrl(d) { return 'https://waze.com/ul?q=' + encodeURIComponent(navQuery(d)) + '&navigate=yes'; }
-  function mapsUrl(d) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(navQuery(d)); }
+  function wazeUrl(d) { var v = view(d); return isWaze(v.nv) ? v.nv : 'https://waze.com/ul?q=' + encodeURIComponent(navQuery(v)) + '&navigate=yes'; }
+  function mapsUrl(d) { var v = view(d); return v.nv && !isWaze(v.nv) ? v.nv : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(navQuery(v)); }
+  function navUrl(d) { return view(d).nv || wazeUrl(d); }
   function israelToUtc(dt, tm) {
     var p = dt.split('-').map(Number), t = (tm || '19:00').split(':').map(Number);
     var guess = Date.UTC(p[0], p[1] - 1, p[2], t[0], t[1]);
@@ -605,7 +626,7 @@
   }
   function utcStamp(x) { return x.getUTCFullYear() + pad(x.getUTCMonth() + 1) + pad(x.getUTCDate()) + 'T' + pad(x.getUTCHours()) + pad(x.getUTCMinutes()) + '00Z'; }
   function calTimes(d) { var a = israelToUtc(d.dt, d.tm || d.t2); return [a, new Date(a.getTime() + kindOf(d).hours * 3600e3)]; }
-  function calDetails(d) { return kindOf(d).time(d) + T('\n\nA free invitation like this for your celebration: ') + location.origin + BASE_PATH + 'en/'; }
+  function calDetails(d) { return kindOf(d).time(view(d)) + T('\n\nA free invitation like this for your celebration: ') + location.origin + BASE_PATH + 'en/'; }
   function gcalUrl(d) {
     var t = calTimes(d);
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titleOf(d)) +
@@ -622,6 +643,7 @@
   }
   function icsData(d) { return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsText(d)); }
   function waText(d) {
+    var raw = d; d = view(d); // raw לקישור לאורחים ולחתימה, d לטקסט
     var K = kindOf(d), L = [], big = K.big(d);
     if (!d.nobsd) L.push('B\'ezrat Hashem');
     var open = K.open(d);
@@ -633,7 +655,7 @@
     if (d.fr) L.push(clean(d.fr));
     var end = endText(d); if (end) L.push(end);
     L.push('');
-    if (d.pl || d.ad) L.push(T('Directions: ') + wazeUrl(d));
+    if (d.pl || d.ad) L.push(T('Directions: ') + navUrl(d));
     if (false) L.push('The full invitation' + (d.tel || (evts[d.k] && evts[d.k].sig === sigOf(d)) ? ', RSVP' : '') + ' and add to calendar: ' + guestUrl(d));
     var s = signLines(d); if (s.length) { L.push(''); L.push(s.join(' · ')); }
     return L.join('\n');
@@ -919,7 +941,7 @@
     var opt = OPT[key] ? T(' <span class="opt">(optional)</span>') : key === 'ad' ? T(' <span class="opt">(for the navigation button)</span>') : '';
     var v = d[key] == null ? '' : d[key];
     return '<div class="field"><label for="' + id + '">' + esc(lab) + opt + '</label><input id="' + id + '" name="' + key + '" type="' + f[2] + '"' +
-      (ph && f[2] === 'text' ? ' placeholder="' + esc(ph) + '"' : '') + ' value="' + esc(v) + '"' + (f[2] === 'text' ? ' maxlength="90"' : '') + '></div>';
+      (ph && f[2] === 'text' ? ' placeholder="' + esc(ph) + '"' : '') + ' value="' + esc(v) + '"' + (f[2] === 'text' ? ' maxlength="' + (/^(pl|pl2|ad)$/.test(key) ? 300 : 90) + '"' : '') + '>' + (key === 'ad' ? '<p class="eh-hint">For an exact location: in Waze choose the place, tap Share, then Copy, and paste it here.</p>' : '') + '</div>';
   }
   function pairs(K, keys, d) { // שני שדות קצרים בשורה
     var h = '', row = [];
