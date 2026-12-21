@@ -7173,7 +7173,7 @@
 },
 "kodesh/gimatria": {
 "description": "מחשבים גימטריה של מילה, שם או פסוק אונליין. התוצאה מגיעה עם פירוט לכל אות.",
-"title": "גימטריה: מחשבון למילה, לשם ולפסוק תוך שניות"
+"title": "גימטריה: מחשבון גימטריה לשם ולפסוק"
 },
 "kodesh/gimatria/en": {
 "description": "Hebrew gematria calculator: enter a word or name, get its value. Letter by letter, with Tanach verses and words of equal value.",

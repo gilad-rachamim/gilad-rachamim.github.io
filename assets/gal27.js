@@ -71,7 +71,7 @@
         lines.push(c + " – " + line);
       });
       text = raw + "\n\n" + lines.join("\n");
-      out.innerHTML = '<h3 class="g27-name">' + esc(raw) + "</h3>" + html;
+      out.innerHTML = '<p class="g27-name"><b>' + esc(raw) + '</b></p>' + html;
       count.textContent = st === "pesukim" ? "פסוקים מתהלים קי״ט, לפי אותיות השם" : "אקרוסטיכון לשם " + raw;
       acts.hidden = false;
     }
