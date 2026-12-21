@@ -42,8 +42,8 @@ def short_title(title):
     base, suffix = title.rsplit(" | ", 1)
     if suffix == "גילעד רחמים המוהל":
         return title if len(title) <= 60 else base
-    if suffix not in TITLE_SUFFIXES:
-        return title
+    if suffix not in TITLE_SUFFIXES:  # שפות זרות: הסיומת יורדת רק כשהכותרת ארוכה מ-60
+        return base if len(title) > 60 and re.search(r"Gilad|Study tools|Money tools|Outils|Инструменты", suffix) else title
     return base + " | גילעד" if len(base) + len(" | גילעד") <= TITLE_W else base
 
 
@@ -1055,7 +1055,14 @@ CHESED_PAID = ("/nefesh/", "/mohel/", "/matana/", "/claude-kvutza/", "/kelim/cha
 _PROMISE_W = r"(?:ו?(?:בחינם|חינם|בלי|ללא|הרשמה|פרסומות|הגבלה|לגמרי|הכול|הכל))"
 _PROMISE_ONLY = re.compile(rf"(?:{_PROMISE_W}[\s,·–-]*)+[.!]?")  # משפט שכולו הבטחה
 _PROMISE_TAIL = re.compile(rf"(?:\s*[,;·]|\s+[–-]|\s+(?=ו(?:בחינם|בלי|ללא)))\s*(?:{_PROMISE_W}[\s,·]*)+(?=[.!?]?$)")  # זנב הבטחה בסוף משפט
-_DANGLING = {"ובאות", "של", "את", "עם", "על", "או", "גם", "כל", "לפי", "בין", "עד", "אם", "כדי", "אבל", "וגם", "ואת", "ועם", "ועוד", "כמו", "אל", "מן", "זה", "אחד", "לא", "בלי"}
+_PROMISE_LANG = {  # 21.12.2026: אותה הבטחה בדפים בשפות זרות (נוסח שנבדק עם פייבל)
+    "en": ("Free community project: no sign-up, no ads.", "Free community project: no ads."),
+    "fr": ("Projet solidaire 100 % gratuit : sans inscription, sans pub.", "Projet solidaire 100 % gratuit, sans pub."),
+    "ru": ("Некоммерческий проект: бесплатно, без регистрации и без рекламы.", "Некоммерческий проект: бесплатно и без рекламы."),
+}
+_DANGLING = {"the", "a", "an", "and", "or", "your", "with", "for", "to", "of", "in", "on", "see", "get", "each", "every", "is", "if",
+             "de", "des", "du", "la", "le", "les", "et", "ou", "votre", "avec", "sur", "pour", "à", "un", "une", "voyez",
+             "и", "или", "в", "на", "с", "для", "по", "а", "из", "от", "до", "к", "ובאות", "של", "את", "עם", "על", "או", "גם", "כל", "לפי", "בין", "עד", "אם", "כדי", "אבל", "וגם", "ואת", "ועם", "ועוד", "כמו", "אל", "מן", "זה", "אחד", "לא", "בלי"}
 
 
 def _desc_cut(s, limit, least, log=None):
@@ -1077,7 +1084,33 @@ def _desc_cut(s, limit, least, log=None):
     return " ".join(words).rstrip(" ,;:·–-") + "."
 
 
+def _lang_desc(meta, desc):
+    promise = _PROMISE_LANG[meta["lang"]][1 if meta.get("_login") else 0]
+    body = re.sub(r"(?<=[.!?])\s*(?:Free|Gratuit|Бесплатно)[^.!?]{0,60}(?:sign-up|registration|inscription|регистрации)[^.!?]{0,30}[.!]", "", desc).strip()
+    if promise in body:
+        return desc
+    parts = re.split(r"(?<=[.!?…])\s+", body)
+    head, rest = parts[0], parts[1:]
+    if not head.endswith((".", "!", "?", "…")):
+        head += "."
+    if len(head) > DESC_FIRST:
+        bad = []
+        short = _desc_cut(head, max(DESC_PROMISE_END - len(promise) - 1, 60), 35, bad)
+        if not bad or len(head) + 1 + len(promise) > DESC_W:  # בלי גבול נקי לחיתוך, עדיף משפט שלם אם הוא נכנס
+            head = short
+    out = head + " " + promise
+    for s in rest:
+        if re.search(r"(?i)sign[- ]?up|no ads|sans inscription|sans pub|без регистрации|без рекламы|^Бесплатно[.!]?$", s):
+            continue
+        if len(out) + 1 + len(s) > DESC_W:
+            break
+        out += " " + s
+    return out
+
+
 def chesed_desc(p, meta, desc):
+    if meta.get("lang") in _PROMISE_LANG and meta.get("site") not in (None, "", "nefesh") and not (meta.get("noindex") or meta.get("no_chesed") or meta.get("guest") or meta.get("neutral") or p.startswith(CHESED_PAID)):
+        return _lang_desc(meta, desc)
     if not meta.get("site") or meta.get("site") == "nefesh" or meta.get("lang") or meta.get("noindex") or meta.get("no_chesed") or meta.get("guest") or meta.get("neutral"):
         return desc
     if p.rstrip("/").rsplit("/", 1)[-1] in CHESED_SKIP or p.startswith(CHESED_PAID):
