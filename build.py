@@ -1178,12 +1178,46 @@ CTA_WORDS = {  # סוג: (he, en, fr, ru)
     "check": ("בדקו עכשיו.", "Check it now.", "Vérifiez maintenant.", "Проверьте сейчас."),
     "read": ("קראו עכשיו.", "Read it now.", "Lisez maintenant.", "Читайте сейчас."),
     "try": ("נסו עכשיו.", "Try it now.", "Essayez maintenant.", "Попробуйте сейчас."),
+    "bris": ("תאמו ברית עכשיו.", "Book a bris now.", "Réservez la brit maintenant.", "Запишитесь на брит сейчас."),
+    "make": ("צרו עכשיו.", "Create it now.", "Créez-la maintenant.", "Создайте сейчас."),
+    "listen": ("האזינו עכשיו.", "Listen now.", "Écoutez maintenant.", "Слушайте сейчас."),
+    # תפילה, אבל, מצוקה ודפי מדיניות: בלי "עכשיו" (21.12.2026, פייבל: דחיפות שיווקית צורמת שם)
+    "fulltext": ("לנוסח המלא.", "Read the full text.", "Lire le texte complet.", "Читать полный текст."),
+    "more": ("לפרטים.", "Learn more.", "En savoir plus.", "Подробнее."),
+    "help": ("עזרה כאן.", "Help is here.", "De l’aide ici.", "Помощь здесь."),
 }
+_PRAYER = re.compile(r"^/kodesh/(al-hanisim|arvit|asher-yatzar|birkat-hamazon|boker|havdala|igeret-haramban|kaddish|mincha|misheberach|modeh-ani|musaf-[a-z-]+|nishmat-kol-chai|omer-avot|parashat-haman|perek-shira|pitum-haketoret|shacharit|shema-al-hamita|shema-israel|sheva-brachot|shlichei-tzibur|tefila-lechayal|tefilat-haderech|tehillim|tikun-haklali)/")
+
+
+def cta_quiet(q):
+    """דפים שהפועל שלהם נקבע לפי הנתיב (בלי קידומת השפה); None = לפי הכותרת, כמו קודם."""
+    if re.search(r"/(privacy|negishut|hatzharat-negishut)/$", q) or q in ("/mohel/sipur/", "/nefesh/mishpacha/", "/kodesh/azkara/"):
+        return "more"
+    if q.startswith(("/nefesh/hetkef-charada/", "/nefesh/rega/")):
+        return "help"
+    if q.startswith("/mohel/"):
+        if q in ("/mohel/", "/mohel/yerushalaim/", "/mohel/sviva/"):
+            return "bris"
+        if q.startswith("/mohel/shirim/"):
+            return "listen"
+        if q.startswith(("/mohel/hazmana/brachot/", "/mohel/hazmana/nusach/")):
+            return "read"
+        if q.startswith(("/mohel/hazmana/", "/mohel/kibudim/")):
+            return "make"
+        if q.startswith(("/mohel/brit-mila/", "/mohel/hachana/", "/mohel/madrich/")) and not q.startswith("/mohel/hachana/moed/"):
+            return "read"
+    return None
 CTA_MAX_END = 142  # ההבטחה צריכה להיגמר עד כאן
 
 
 def cta_kind(p, title):
     t = title.lower()
+    q = re.sub(r"/(en|fr|ru)(?=/)", "", "/" + p.strip("/") + "/")
+    quiet = cta_quiet(q)
+    if quiet:
+        return quiet
+    if _PRAYER.match(q) and not re.search(r"להדפס|להדפיס|print|imprim|печат|מחשבון|calculat", t):
+        return "fulltext"
     if "/karaoke/" in p:
         return "sing"
     if re.search(r"להדפס|להדפיס|print|imprim|печат", t):
@@ -1203,14 +1237,26 @@ def cta_kind(p, title):
 
 _LANGS = ("he", "en", "fr", "ru")
 _NOW = re.compile(r"(?i)עכשיו|\bnow\b|maintenant|сейчас")
+_HERE = (("עכשיו", "כאן"), (" now", " here"), ("maintenant", "ici"), ("сейчас", "здесь"))
+# כבר יש קריאה לפעולה בטקסט עצמו (ולא סתם המילה "עכשיו", למשל בשם של שיר)
+_HAS_CTA = re.compile("(?i)" + "|".join([re.escape(w.rstrip(".")) for ws in CTA_WORDS.values() for w in ws] + [r"\bplay online now\b"]))
+
+
+def cta_word(p, title, text, lang):
+    """הפועל לדף. כשהטקסט כבר מכיל "עכשיו" טבעי ("מה השעה עכשיו") – "כאן", בלי לחזור על המילה."""
+    w = CTA_WORDS[cta_kind(p, title)][_LANGS.index(lang)]
+    if _NOW.search(text):
+        for a, b in _HERE:
+            w = w.replace(a, b)
+    return w
 
 
 def add_cta(p, meta, title, desc):
     """קריאה לפעולה בכל תיאור, בלי יוצא מן הכלל (גילעד, 21.12.2026). עם שורת הבטחה – ממש לפניה; בלעדיה – בסוף."""
     lang = meta.get("lang") or "he"
-    if lang not in _LANGS or meta.get("noindex") or _NOW.search(desc):
+    if lang not in _LANGS or meta.get("noindex") or _HAS_CTA.search(desc):
         return desc
-    cta = CTA_WORDS[cta_kind(p, title)][_LANGS.index(lang)]
+    cta = cta_word(p, title, desc, lang)
     marks = ("מיזם חסד:", "Free community project", "Projet solidaire 100", "Некоммерческий проект:")
     at = next((desc.find(m) for m in marks if m in desc), -1)
     if at < 0:
@@ -1239,9 +1285,9 @@ def cta_title(p, meta, title):
     base, sep, suffix = title.rpartition(" | ")
     if not sep:
         base, suffix = title, ""
-    if _NOW.search(base):
+    if _HAS_CTA.search(base):
         return title
-    cta = CTA_WORDS[cta_kind(p, title)][_LANGS.index(lang)].rstrip(".")
+    cta = cta_word(p, title, base, lang).rstrip(".")
     new = base.rstrip(" .") + (" " if base.endswith("?") else ", " if " – " in base or " - " in base else " – ") + cta
     return new + " | " + suffix if suffix and len(new) + len(suffix) + 3 <= 60 else new
 
