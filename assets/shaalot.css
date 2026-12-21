@@ -1,0 +1,6 @@
+/* "שאלה או תגובה" מתחת למאמרים האישיים */
+.sh-help{border:2px solid #c2410c;background:#fff4ec;color:#5a1e06;border-radius:14px;padding:.8rem 1rem;margin:.8rem 0;line-height:1.7}
+.sh-help a{color:#5a1e06;font-weight:700;text-decoration:underline;display:inline-block;padding:.2rem 0}
+.sh-ok{display:flex;gap:.6rem;align-items:flex-start;margin:.8rem 0}
+.sh-ok input{width:1.4rem;height:1.4rem;flex:none;margin-top:.2rem}
+.sh-msg{color:#b00020;font-weight:700}
