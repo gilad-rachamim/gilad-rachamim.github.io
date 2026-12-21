@@ -10,7 +10,7 @@ FREE = [
          lyrics='מָעוֹז צוּר יְשׁוּעָתִי, לְךָ נָאֶה לְשַׁבֵּחַ.\nתִּכּוֹן בֵּית תְּפִלָּתִי, וְשָׁם תּוֹדָה נְזַבֵּחַ.\nלְעֵת תָּכִין מַטְבֵּחַ, מִצָּר הַמְנַבֵּחַ.\nאָז אֶגְמוֹר בְּשִׁיר מִזְמוֹר חֲנֻכַּת הַמִּזְבֵּחַ.',
          translit='Ma\'oz tzur yeshu\'ati, lekha na\'eh leshabe\'ach. Tikon beit tefilati, veshAm todah nezabe\'ach. Le\'et tachin matbe\'ach, mitzar hamenabe\'ach. Az egmor beshir mizmor, chanukat hamizbe\'ach.'),
     dict(id='mizmor-shir', name='מזמור שיר חנוכת הבית (תהילים ל, א-ב)', who='תהילים, פרק ל, מזמור לדוד', status='נחלת הכלל',
-         lyrics='מִזְמוֹר שִׁיר חֲנֻכַּת הַבַּיִת לְדָוִד.\nאֲרוֹמִמְךָ ה׳ כִּי דִלִּיתָנִי, וְלֹא שִׂמַּחְתָּ אֹיְבַי לִי.',
+         lyrics='מִזְמוֹר שִׁיר חֲנֻכַּת הַבַּיִת לְדָוִד.\nאֲרוֹמִמְךָ יי כִּי דִלִּיתָנִי, וְלֹא שִׂמַּחְתָּ אֹיְבַי לִי.',
          translit='Mizmor shir chanukat habayit leDavid. Aromimkha Adonai ki dilitani, velo simachta oyevai li.'),
 ]
 

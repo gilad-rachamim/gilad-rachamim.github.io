@@ -30,7 +30,7 @@
       ((st.kids || '').trim() ? '<h4>מי אוסף ומי מסיע</h4><p class="nt">' + esc(st.kids) + '</p>' : '') +
       ((st.pay || '').trim() ? '<h4>תשלומים ודברים לזכור</h4><p class="nt">' + esc(st.pay) + '</p>' : '') +
       '<h4>חירום</h4><div class="em">' + EM.map(function (e) { return '<span>' + e[0] + ' <b>' + e[1] + '</b></span>'; }).join('') + '</div>' +
-      '<p class="ft">נחזור בשלום, בעזרת ה׳ ❤</p>';
+      '<p class="ft">נחזור בשלום, בעזרת יי ❤</p>';
     text = ((st.name || '').trim() ? st.name.trim() + ' במילואים' : 'בזמן המילואים') +((st.dates || '').trim() ? ' (' + st.dates + ')' : '') + '\n\n' +
       (cs.length ? 'למי מתקשרים:\n' + cs.map(function (c) { return '▫️ ' + c[0] + ' ' + c[1]; }).join('\n') + '\n\n' : '') +
       ((st.kids || '').trim() ? 'מי אוסף ומי מסיע:\n' + st.kids + '\n\n' : '') +

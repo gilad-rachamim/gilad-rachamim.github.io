@@ -233,7 +233,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function chips(list) {
     return list.map(function (x) {
-      return '<button type="button" data-w="' + esc(x.t) + '">' + esc(x.t) + (x.r ? '<small>' + esc(refText(x.r)) + '</small>' : '') + '</button>';
+      return '<button type="button" data-w="' + esc(x.t) + '">' + esc(x.t).replace(/יהוה/g, 'יי') + (x.r ? '<small>' + esc(refText(x.r)) + '</small>' : '') + '</button>';
     }).join('');
   }
   // רשימת ההתאמות: 100 בכל פעם, וכפתור "עוד 100"

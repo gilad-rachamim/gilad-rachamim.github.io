@@ -114,7 +114,7 @@
     ['brachot', 'halalu', 'mizmor', 'maoz'].forEach(function (k) {
       var el = $('cn-' + k); if (el) el.innerHTML = N.parts[k].map(function (s) { return '<p>' + s.h + '</p>'; }).join('');
     });
-    $('cn-src').textContent = 'הנוסח: ' + N.src + '. שם ה׳ נכתב ה׳.';
+    $('cn-src').textContent = 'הנוסח: ' + N.src + '. שם יי נכתב יי.';
   }
 
   // ---------- קובץ יומן ----------

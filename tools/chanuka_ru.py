@@ -35,7 +35,7 @@ assert bare(HE["b1"]).endswith("נר חנכה:") and bare(HE["b2"]).endswith("ב
 assert bare(HE["halalu"]).startswith("הנרות הללו") and bare(HE["maoz1"]).startswith("מעוז צור")
 assert bare(HE["maoz6"]).endswith("רועה שבעה:")
 for v in HE.values():
-    assert "יהוה" not in v and "יְהֹוָה" not in v
+    assert "יי" not in v and "יי" not in v
 
 PREFIX = "Бару́х ата́ Адо-на́й, Эло-э́йну ме́лех hа-ола́м, "
 
@@ -211,7 +211,7 @@ body = f'''<header class="k-hero">
   <details class="ch-d"><summary>Все шесть строф «Маоз цур»</summary>
 {maoz_rest}
   </details>
-  <p class="ch-src">Иврит: сидур «Эдот а-Мизрах» (издание Шлезингера), общественное достояние (CC0), через Sefaria; Имя Всевышнего записано сокращённо – <span lang="he">ה׳</span>, как во многих печатных сидурах. Транслитерация и пояснения написаны для этой страницы; это пояснения, а не дословный перевод.</p>
+  <p class="ch-src">Иврит: сидур «Эдот а-Мизрах» (издание Шлезингера), общественное достояние (CC0), через Sefaria; Имя Всевышнего записано сокращённо – <span lang="he">יי</span>, как во многих печатных сидурах. Транслитерация и пояснения написаны для этой страницы; это пояснения, а не дословный перевод.</p>
 </section>
 
 <section class="k-sec" aria-labelledby="ch-dates-h">

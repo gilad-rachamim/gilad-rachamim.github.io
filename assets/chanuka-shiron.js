@@ -37,7 +37,7 @@
     var simanEl = $('sh-siman'); if (simanEl && P.maoz[1]) simanEl.innerHTML = noTaamim(P.maoz[1].h.replace(/<[^>]+>/g, ''));
     put('sh-mizmor', P.mizmor, verses);
     put('sh-segula', P.segula, function (s) { return isNote(s.h) ? para(s, 'sh-ins') : verses(s); });
-    $('sh-src').textContent = 'הנוסח: ' + N.src + '. המילים והניקוד כמו במקור; שם ה׳ נכתב ה׳, וסימני הטעמים הוסתרו לנוחות הקריאה.';
+    $('sh-src').textContent = 'הנוסח: ' + N.src + '. המילים והניקוד כמו במקור; שם יי נכתב יי, וסימני הטעמים הוסתרו לנוחות הקריאה.';
   }
 
   var SIZES = [1.15, 1.3, 1.5, 1.75, 2.05, 2.4];
