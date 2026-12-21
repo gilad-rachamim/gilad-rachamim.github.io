@@ -10,7 +10,10 @@
   fetch(API + '/public?page=' + encodeURIComponent(form.getAttribute('data-shaalot')))
     .then(function (r) { return r.json(); })
     .then(function (j) {
-      if (!j.items || !j.items.length) return;
+      if (!j.items) return;
+      var sec = form.parentNode, old = sec.querySelector('.sh-pub');
+      if (old) old.remove();   // הבלוק שנבנה בדף: מתחלף בגרסה החיה
+      if (!j.items.length) return;
       var el = function (tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
       var box = el('div', 'sh-pub');
       box.appendChild(el('h3', '', 'שאלות ותגובות מהקוראים'));
@@ -20,7 +23,6 @@
         if (it.a) { item.appendChild(el('b', '', 'התשובה של גילעד:')); item.appendChild(el('p', 'sh-a', it.a)); }
         box.appendChild(item);
       });
-      var sec = form.parentNode;
       sec.insertBefore(box, sec.querySelector('.sh-help'));
     })
     .catch(function () {});

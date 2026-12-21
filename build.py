@@ -21,7 +21,7 @@ _ap.add_argument("--lang", choices=("he",) + tuple(i18n.FOREIGN), default=os.env
 LANG = _ap.parse_known_args()[0].lang
 
 ROOT = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media
+sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media, maamarim
 media.write_js()  # לפני שמחשבים ?v= : assets/media-split.js
 SRC = ROOT / "src" / "pages"
 
@@ -1244,6 +1244,11 @@ _HERE = (("עכשיו", "כאן"), (" now", " here"), ("maintenant", "ici"), ("�
 _HAS_CTA = re.compile("(?i)" + "|".join([re.escape(w.rstrip(".")) for ws in CTA_WORDS.values() for w in ws] + [r"\bplay online now\b"]))
 
 
+def _has_cta(meta, text):
+    # מאמר אישי: הפועל הוא "קראו"; אם כבר כתוב "קראו" בטקסט – לא מוסיפים שוב
+    return bool(_HAS_CTA.search(text)) or bool(meta.get("maamar") and "קראו" in text)
+
+
 def cta_word(p, title, text, lang):
     """הפועל לדף. כשהטקסט כבר מכיל "עכשיו" טבעי ("מה השעה עכשיו") – "כאן", בלי לחזור על המילה."""
     w = CTA_WORDS[cta_kind(p, title)][_LANGS.index(lang)]
@@ -1256,9 +1261,9 @@ def cta_word(p, title, text, lang):
 def add_cta(p, meta, title, desc):
     """קריאה לפעולה בכל תיאור, בלי יוצא מן הכלל (גילעד, 21.12.2026). עם שורת הבטחה – ממש לפניה; בלעדיה – בסוף."""
     lang = meta.get("lang") or "he"
-    if lang not in _LANGS or meta.get("noindex") or _HAS_CTA.search(desc):
+    if lang not in _LANGS or meta.get("noindex") or _has_cta(meta, desc):
         return desc
-    cta = cta_word(p, title, desc, lang)
+    cta = CTA_WORDS["read"][0] if meta.get("maamar") else cta_word(p, title, desc, lang)
     marks = ("מיזם חסד:", "Free community project", "Projet solidaire 100", "Некоммерческий проект:")
     at = next((desc.find(m) for m in marks if m in desc), -1)
     if at < 0:
@@ -1287,9 +1292,9 @@ def cta_title(p, meta, title):
     base, sep, suffix = title.rpartition(" | ")
     if not sep:
         base, suffix = title, ""
-    if _HAS_CTA.search(base):
+    if _has_cta(meta, base):
         return title
-    cta = cta_word(p, title, base, lang).rstrip(".")
+    cta = (CTA_WORDS["read"][0] if meta.get("maamar") else cta_word(p, title, base, lang)).rstrip(".")
     new = base.rstrip(" .") + (" " if base.endswith("?") else ", " if " – " in base or " - " in base else " – ") + cta
     return new + " | " + suffix if suffix and len(new) + len(suffix) + 3 <= 60 else new
 
@@ -2180,6 +2185,7 @@ def chadash_html():
     cards = "".join('<a href="%s"><span class="badge">חדש</span><b>%s</b><span>%s</span></a>' % (u, html_lib.escape(name, quote=False), html_lib.escape(d[:100], quote=False)) for u, name, d in latest_pages())
     return '<p class="lead2">10 הדפים שנוספו לאחרונה:</p><div class="dom">' + cards + '</div>'
 
+MAAMARIM = maamarim.load(SRC)
 pages = []
 TOOLS_JSON = []
 site_pages = {k: [] for k in SITES}
@@ -2217,6 +2223,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         content = re.sub(r"<!--include:([\w-]+)-->", lambda m: (ROOT / "src" / "partials" / (m[1] + ".html")).read_text(encoding="utf-8"), content)
     content = eshkol.apply(url_path, content)  # אשכולות נושא: tools/eshkol.py
     content = autolink.apply(url_path, meta, content, ROOT, {x["u"] for x in catalog()[1] if x["sf"]})  # קישורים בתוך הטקסט: tools/autolink.py
+    content = maamarim.decorate(MAAMARIM, url_path, content)  # מאמרים אישיים: tools/maamarim.py
     content += "" if (meta.get("bare") or meta.get("guest") or meta.get("neutral")) else seo_related(url_path) + (tool_nav(url_path) if site else "")
     dv_blk, dv_ld = demo_block(meta, url) if site else ("", "")
     content = insert_demo(content, dv_blk)
@@ -2260,7 +2267,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         "og_title": og_t,
         "og_image": og_versioned(meta.get("og_image", og_default)),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else '<meta name="robots" content="max-image-preview:large">',
-        "head": meta.get("head_pre", "") + APP_GUARD + consent_head(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + watch_head + watch_ld + mdr_head + mdr_ld + mdr_list + I18N.hreflang(url_path, BASE),
+        "head": meta.get("head_pre", "") + APP_GUARD + consent_head(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + watch_head + watch_ld + mdr_head + mdr_ld + mdr_list + maamarim.ld(MAAMARIM, url_path, url, BASE, content, BASE + "/assets/" + meta.get("og_image", og_default)) + I18N.hreflang(url_path, BASE),
         "body_class": (meta.get("body_class", "") + (" is-hub" if seo_is_hub(url_path) else "")).strip(),
         "sprite": SPRITE,
         "mt_legal": '<p class="no-print" style="text-align:center;font-size:.8rem;margin:1rem 0;padding:0 .75rem"><a href="/kelim/pratiut/" style="color:inherit">פרטיות</a> · <a href="/kelim/takanon/" style="color:inherit">תקנון</a> · <a href="/kelim/negishut/" style="color:inherit">הצהרת נגישות</a></p>' if url_path.startswith("/matana/") else "",
@@ -2345,6 +2352,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     html = html.replace("</head>", IN_APP + "</head>", 1)
     out.parent.mkdir(parents=True, exist_ok=True)
     html = html.replace("%APPS_MIN%", str(APPS_MIN)).replace("%APPS_LIVE%", str(APPS_LIVE))
+    html = maamarim.inject(html)  # פניות שפורסמו: בסוף, כדי שטקסט של קורא לא יעבור עיבוד תבנית
     out.write_text(html, encoding="utf-8")
     if meta.get("manifest"):
         man = dict({"id": url_path, "start_url": url_path, "scope": url_path, "dir": "rtl", "lang": "he"}, **meta["manifest"])
