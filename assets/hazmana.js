@@ -461,7 +461,39 @@
       sep: function (ctx, y) { ctx.fillStyle = '#e6c27a'; star8(ctx, W / 2, y, 14); ctx.fill(); ctx.fillRect(W / 2 - 180, y - 1, 150, 2); ctx.fillRect(W / 2 + 30, y - 1, 150, 2); }
     }
   };
-  var ORDER = ['zahav', 'modern', 'yerushalmi', 'prachim', 'sfaradi'];
+  // ירושלמי מרוקאי: הקשת הירושלמית בתוך מסגרת זליג (כוכבי שמונה), רוזטות בפינות וקשת מנוקדת
+  function zstar(ctx, x, y, r, outer, mid) {
+    [[1, outer], [.74, '#faf3e0'], [.58, mid], [.38, '#faf3e0'], [.27, '#b28634']].forEach(function (l) {
+      var a = r * l[0] * 0.707;
+      ctx.save(); ctx.translate(x, y); ctx.fillStyle = l[1];
+      ctx.fillRect(-a, -a, 2 * a, 2 * a); ctx.rotate(Math.PI / 4); ctx.fillRect(-a, -a, 2 * a, 2 * a); ctx.restore();
+    });
+    ctx.fillStyle = mid; ctx.beginPath(); ctx.arc(x, y, r * .09, 0, 7); ctx.fill();
+  }
+  function moroccan(ctx) {
+    var T1 = '#14686c', B1 = '#1f3e80', TC = '#ac4a2d', GD = '#b28634', big = H > 1350 ? 62 : 92;
+    function run(x0, y0, x1, y1) {
+      var n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 66)), i, t;
+      for (i = 0; i <= n; i++) {
+        t = i / n; zstar(ctx, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 28, i % 2 ? B1 : T1, i % 2 ? T1 : B1);
+        if (i < n) { t = (i + .5) / n; ctx.fillStyle = TC; diamond(ctx, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 7); }
+      }
+    }
+    run(35, 236, 35, H - 101); run(W - 35, 236, W - 35, H - 101); run(101, H - 35, W - 101, H - 35);
+    zstar(ctx, 35, H - 35, 30, TC, B1); zstar(ctx, W - 35, H - 35, 30, TC, B1);
+    [108, W - 108].forEach(function (x) { zstar(ctx, x, 108, big, T1, B1); });
+    zstar(ctx, 30, 30, 24, TC, B1); zstar(ctx, W - 30, 30, 24, TC, B1);
+    zstar(ctx, W / 2, 70, 38, T1, TC);
+    [-1, 1].forEach(function (s) {
+      for (var i = 0; i <= 14; i++) {
+        var t = i / 14 * .84, u = 1 - t, x = u * u * 122 + 2 * u * t * 122 + t * t * (W / 2), y = u * u * 366 + 2 * u * t * 118 + t * t * 112;
+        ctx.fillStyle = i % 2 ? GD : T1; diamond(ctx, s < 0 ? x : W - x, y, 8);
+      }
+      zstar(ctx, W / 2 + s * 95, 172, 16, B1, T1); zstar(ctx, W / 2 + s * 190, 172, 11, TC, B1);
+    });
+  }
+  THEMES.marokai = Object.assign({}, THEMES.yerushalmi, { name: 'ירושלמי מרוקאי', bg: function (ctx) { THEMES.yerushalmi.bg(ctx); moroccan(ctx); } });
+  var ORDER = ['zahav', 'modern', 'yerushalmi', 'marokai', 'prachim', 'sfaradi'];
 
   // ---------- ציור ----------
   function wrap(ctx, text, maxW) {
@@ -540,7 +572,9 @@
   try { evt = JSON.parse(localStorage.getItem(EV_STORE) || 'null'); } catch (e) {}
   // ?l= בקישור הקצר: ה-Worker שומר רק את מפתחות PUB שלו, אז השפה עוברת גם בכתובת (בעברית – בלי תוספת)
   function lq() { return DL === 'he' ? '' : '&l=' + DL; }
-  function shortUrl(id, gid) { return location.origin + '/mohel/hazmana/v/?e=' + id + (gid ? '&g=' + gid : '') + lq(); }
+  // הקישור לאורחים עובר דרך השרת, כדי שבווטסאפ תופיע תמונת ההזמנה בתצוגה המקדימה
+  var SHARE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? API : 'https://mrsvp.hakelim.com';
+  function shortUrl(id, gid) { var q = (gid ? '&g=' + gid : '') + lq(); return SHARE + '/i/' + id + (q ? '?' + q.slice(1) : ''); }
   function adminUrl(e) { return location.origin + '/mohel/hazmana/m/?e=' + e.id + '&t=' + e.tok + lq(); }
   function hashUrl(d) { return location.origin + '/mohel/hazmana/v/#d=' + enc(pubOf(d)); }
   // קישור לאורחים: קצר כשיש אירוע ברשת ופרטיו מעודכנים, אחרת הקישור הארוך (עובד גם בלי רשת)
@@ -589,8 +623,8 @@
     if (d.se) L.push(seudahText(d) + '.');
     if (d.sz && d.k === 'brit' && dt) L.push(szText(d) + '.');
     L.push('');
-    L.push(TL(d, { he: 'ניווט: ', ru: 'Маршрут: ', en: 'Directions: ', fr: 'Itinéraire\u00a0: ' }) + (view(d).nv || wazeUrl(d)));
     L.push(TL(d, { he: 'ההודעה המלאה והוספה ליומן: ', ru: 'Полное приглашение и добавление в календарь: ', en: 'Full invitation and add to calendar: ', fr: 'Invitation complète et ajout à l’agenda\u00a0: ' }) + guestUrl(d));
+    L.push(TL(d, { he: 'ניווט: ', ru: 'Маршрут: ', en: 'Directions: ', fr: 'Itinéraire\u00a0: ' }) + (view(d).nv || wazeUrl(d)));
     var s = signText(d); if (s) { L.push(''); L.push(s); }
     L.push(''); // קרדיט: כל הזמנה שנשלחת מביאה את השמחה הבאה
     L.push(TL(d, { he: 'ההזמנה הוכנה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד. להכנת הזמנה משלכם: ', ru: 'Приглашение создано бесплатно в проекте инструментов Гилада Рахамима (проект хесед). Сделать своё: ', en: 'Made for free with Gilad Rachamim’s tools project, a chesed initiative. Make yours: ', fr: 'Invitation créée gratuitement avec le projet d’outils de Gilad Rahamim, un projet de hessed. Créez la vôtre\u00a0: ' }) +
@@ -764,11 +798,17 @@
       $('#r-bl').placeholder = K.bless; $('#gb-bl').placeholder = K.bless;
       $('label[for=r-bl]').firstChild.textContent = 'ברכה ' + K.baby + ' ';
       $('#gb-form h3').textContent = 'ברכה ' + K.baby;
-      $('#hz-rsvp .privacy').firstChild.textContent = 'השם והתשובה נראים רק למשפחה, ונמחקים מעצמם 30 יום אחרי השמחה. ';
+      $('#hz-rsvp .privacy').firstChild.textContent = 'השם והתשובה נראים רק למשפחה. הם, פרטי השמחה ותמונת ההזמנה נמחקים מעצמם 30 יום אחרי השמחה. ';
       var cr = $('.hz-credit'); if (cr) { cr.firstChild.textContent = 'הזמנה זו נבנתה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד בלי כוונת רווח. '; cr.querySelector('a').href = '/mohel/hazmana/?k=' + K.slug + '&utm_source=guest&utm_medium=hazmana'; }
     }
     if (after) { $('#hz-after').hidden = false; ['#g-nav', '#g-gcal', '#g-ics'].forEach(function (s) { $(s).hidden = true; }); ev('hazmana_guest_after', { kind: K.slug }); }
-    fontsReady.then(function () { draw(gc, gd); });
+    var pic = srv && srv.img;
+    if (pic && !pic.auto) { // תמונה שהועלתה ידנית מוצגת כמו שהיא; אחרת מציירים מהפרטים העדכניים
+      var im = new Image(); im.alt = gc.getAttribute('aria-label'); im.width = pic.w; im.height = pic.h;
+      im.style.cssText = 'width:100%;height:auto;display:block;border-radius:14px';
+      im.onerror = function () { im.replaceWith(gc); draw(gc, gd); };
+      im.src = API + '/img/' + new URLSearchParams(location.search).get('e') + '.jpg?v=' + pic.v; gc.replaceWith(im);
+    } else fontsReady.then(function () { draw(gc, gd); });
     if (gd.pl || gd.ad) { $('#g-waze').href = wazeUrl(gd); $('#g-maps').href = mapsUrl(gd); } else { $('#g-nav').hidden = true; }
     $('#g-gcal').href = gcalUrl(gd);
     $('#g-ics').href = icsData(gd);
@@ -1147,13 +1187,55 @@
   });
   $('#a-guide').href = GUIDE;
 
+  // תמונת ההזמנה לשרת: JPEG עד 300KB בערך. square: ריבוע עם כל ההזמנה, לתצוגה מקדימה גדולה בווטסאפ
+  function shrink(src, square) {
+    return new Promise(function (ok, no) {
+      var max = square ? 1080 : 1350, q = 0.9;
+      (function step() {
+        var k = Math.min(1, max / Math.max(src.width, src.height)), c = document.createElement('canvas');
+        var w = Math.round(src.width * k), h = Math.round(src.height * k);
+        c.width = square ? Math.max(w, h) : w; c.height = square ? Math.max(w, h) : h;
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        if (square) x.drawImage(src, 2, 2, 1, 1, 0, 0, c.width, c.height); // השוליים בצבע הרקע של ההזמנה
+        x.drawImage(src, Math.round((c.width - w) / 2), Math.round((c.height - h) / 2), w, h);
+        c.toBlob(function (b) {
+          if (!b) return no(new Error('image'));
+          if (b.size <= 300 * 1024 || max <= 700) return ok(b);
+          if (q > 0.72) q -= 0.08; else max = Math.round(max * 0.85);
+          step();
+        }, 'image/jpeg', q);
+      })();
+    });
+  }
+  // העלאה אוטומטית. auto= מסמן תמונה של המחולל: השרת לא דורס איתה תמונה שהועלתה ידנית
+  function uploadPic(base, e, d, lang) {
+    function post(b, og) {
+      return fetch(base + '/ev/' + e.id + '/image?t=' + encodeURIComponent(e.tok) + '&auto=' + lang + og, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); });
+    }
+    return fontsReady.then(function () {
+      var c = document.createElement('canvas'); c.width = 1080; c.height = 1350; draw(c, d);
+      return Promise.all([shrink(c), shrink(c, true)]);
+    }).then(function (b) { return post(b[0], '').then(function (j) { return j.kept ? j : post(b[1], '&og=1'); }); });
+  }
+
   // ---------- אישורי הגעה: יצירת האירוע ב-Worker ועדכונו כשהפרטים משתנים ----------
+  var picBusy = false;
+  function syncPic() {
+    if (!evt || picBusy || evt.sig !== JSON.stringify(pubOf(data)) || evt.pic === evt.sig) return;
+    var e = evt, sig = e.sig; picBusy = true;
+    uploadPic(API, e, data, lgOf(data)).then(function () {
+      picBusy = false;
+      if (evt && evt.id === e.id) { evt.pic = sig; try { localStorage.setItem(EV_STORE, JSON.stringify(evt)); } catch (err) {} }
+      syncPic();
+    }, function () { picBusy = false; });
+  }
   var evBusy = null, evTimer = null;
   function detailsReady() { return data.dt && data.tm && data.pl; }
   function ensureEvent() {
     if (!registered() || !detailsReady() || evBusy) return;
     var sig = JSON.stringify(pubOf(data));
-    if (evt && evt.sig === sig) return;
+    if (evt && evt.sig === sig) { syncPic(); return; }
     var pub = pubOf(data);
     evBusy = (evt ? api('/ev/' + evt.id + '/update?t=' + encodeURIComponent(evt.tok), { d: pub }).then(function () { return evt; })
                   : api('/ev', { d: pub }).then(function (j) { ev('rsvp_create', { style: data.st, kind: data.k }); return { id: j.id, tok: j.tok }; }))
@@ -1161,6 +1243,7 @@
         evt = { id: e.id, tok: e.tok, sig: sig };
         try { localStorage.setItem(EV_STORE, JSON.stringify(evt)); } catch (err) {}
         showRsvpPanel();
+        syncPic();
         if (poster && !acts.hidden) fontsReady.then(function () { drawPoster(poster, data, guestUrl(data)); }); // ה-QR עובר לקישור הקצר
       }, function (err) {
         // אירוע שנמחק (30 יום אחרי הברית) או טוקן לא תקין: מתחילים אירוע חדש

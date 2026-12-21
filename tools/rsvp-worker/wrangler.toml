@@ -6,6 +6,8 @@ name = "mohel-rsvp"
 main = "rsvp-worker.js"
 compatibility_date = "2026-09-01"
 workers_dev = true
+# כתובת תחת hakelim.com לקישורי ההזמנה: ברשתות מסוננות workers.dev נחסם לפעמים.
+routes = [{ pattern = "mrsvp.hakelim.com", custom_domain = true }]
 
 [[kv_namespaces]]
 binding = "RSVP"

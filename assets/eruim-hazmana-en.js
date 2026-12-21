@@ -523,7 +523,39 @@
       sep: function (ctx, y) { ctx.fillStyle = '#f1d48a'; star5(ctx, W / 2, y, 12); ctx.fillRect(W / 2 - 170, y - 1, 140, 1.5); ctx.fillRect(W / 2 + 30, y - 1, 140, 1.5); }
     }
   };
-  var ORDER = ['zahav', 'modern', 'yerushalmi', 'prachim', 'sfaradi', 'lavan', 'zayit', 'layla'];
+  // ירושלמי מרוקאי: הקשת הירושלמית בתוך מסגרת זליג (כוכבי שמונה), רוזטות בפינות וקשת מנוקדת
+  function zstar(ctx, x, y, r, outer, mid) {
+    [[1, outer], [.74, '#faf3e0'], [.58, mid], [.38, '#faf3e0'], [.27, '#b28634']].forEach(function (l) {
+      var a = r * l[0] * 0.707;
+      ctx.save(); ctx.translate(x, y); ctx.fillStyle = l[1];
+      ctx.fillRect(-a, -a, 2 * a, 2 * a); ctx.rotate(Math.PI / 4); ctx.fillRect(-a, -a, 2 * a, 2 * a); ctx.restore();
+    });
+    ctx.fillStyle = mid; ctx.beginPath(); ctx.arc(x, y, r * .09, 0, 7); ctx.fill();
+  }
+  function moroccan(ctx) {
+    var T1 = '#14686c', B1 = '#1f3e80', TC = '#ac4a2d', GD = '#b28634', big = H > 1350 ? 62 : 92;
+    function run(x0, y0, x1, y1) {
+      var n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 66)), i, t;
+      for (i = 0; i <= n; i++) {
+        t = i / n; zstar(ctx, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 28, i % 2 ? B1 : T1, i % 2 ? T1 : B1);
+        if (i < n) { t = (i + .5) / n; ctx.fillStyle = TC; diamond(ctx, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 7); }
+      }
+    }
+    run(35, 236, 35, H - 101); run(W - 35, 236, W - 35, H - 101); run(101, H - 35, W - 101, H - 35);
+    zstar(ctx, 35, H - 35, 30, TC, B1); zstar(ctx, W - 35, H - 35, 30, TC, B1);
+    [108, W - 108].forEach(function (x) { zstar(ctx, x, 108, big, T1, B1); });
+    zstar(ctx, 30, 30, 24, TC, B1); zstar(ctx, W - 30, 30, 24, TC, B1);
+    zstar(ctx, W / 2, 70, 38, T1, TC);
+    [-1, 1].forEach(function (s) {
+      for (var i = 0; i <= 14; i++) {
+        var t = i / 14 * .84, u = 1 - t, x = u * u * 122 + 2 * u * t * 122 + t * t * (W / 2), y = u * u * 366 + 2 * u * t * 118 + t * t * 112;
+        ctx.fillStyle = i % 2 ? GD : T1; diamond(ctx, s < 0 ? x : W - x, y, 8);
+      }
+      zstar(ctx, W / 2 + s * 95, 172, 16, B1, T1); zstar(ctx, W / 2 + s * 190, 172, 11, TC, B1);
+    });
+  }
+  THEMES.marokai = Object.assign({}, THEMES.yerushalmi, { name: 'Jerusalem Moroccan', bg: function (ctx) { THEMES.yerushalmi.bg(ctx); moroccan(ctx); } });
+  var ORDER = ['zahav', 'modern', 'yerushalmi', 'marokai', 'prachim', 'sfaradi', 'lavan', 'zayit', 'layla'];
 
   if (FR) {
     X.patch(KINDS, FIELDS, PSUKIM, THEMES);
@@ -607,7 +639,9 @@
   var PUB = ['k', 'vr', 'nm1', 'nm2', 'p1', 'p2', 'fam', 'gp', 'host', 'age', 'lzn', 'dt', 'tm', 't2', 'pl', 'pl2', 'ad', 'a_dt', 'a_par', 'a_pl', 'fm', 'vs', 'fr', 'end', 'st', 'tel', 'nobsd'];
   function pubOf(d) { var o = {}; PUB.forEach(function (k) { if (d[k] !== undefined && d[k] !== '' && d[k] !== 0) o[k] = d[k]; }); if (d.end === '') o.end = ''; return o; }
   function sigOf(d) { var o = pubOf(d); delete o.tel; return JSON.stringify(o); }
-  function shortUrl(id) { return location.origin + BASE_PATH + 'v/?e=' + id; }
+  // הקישור לאורחים עובר דרך השרת, כדי שבווטסאפ תופיע תמונת ההזמנה בתצוגה המקדימה
+  var SHARE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://rsvp.hakelim.com';
+  function shortUrl(id) { return SHARE + '/i/' + id + '?v=h'; }
   function adminUrl(e) { return location.origin + BASE_PATH + 'm/?e=' + e.id + '&t=' + e.tok; }
   function hashUrl(d) { return location.origin + BASE_PATH + 'v/#d=' + enc(pubOf(d)); }
   function guestUrl(d) { var e = evts[d.k]; return e && e.sig === sigOf(d) ? shortUrl(e.id) : hashUrl(d); }
@@ -791,7 +825,7 @@
     var eid = '';
     try { eid = (new URLSearchParams(location.search).get('e') || '').replace(/[^a-z0-9]/g, ''); } catch (e) {}
     if (eid) {
-      api('/ev/' + eid).then(function (j) { showGuest(j.d, eid); }, function (x) { if (x.net && $('#eh-down')) $('#eh-down').hidden = false; else $('#eh-missing').hidden = false; });
+      api('/ev/' + eid).then(function (j) { showGuest(j.d, eid, j.img); }, function (x) { if (x.net && $('#eh-down')) $('#eh-down').hidden = false; else $('#eh-missing').hidden = false; });
       return;
     }
     var gd0 = null;
@@ -799,14 +833,20 @@
     showGuest(gd0, '');
     return;
   }
-  function showGuest(gd, eid) {
+  function showGuest(gd, eid, pic) {
     if (!gd || !gd.dt) { $('#eh-missing').hidden = false; return; }
     var K = kindOf(gd), gc = $('#eh-guest-canvas'), slug = KINDS[gd.k] ? gd.k : 'chatuna';
     var bd = parseDate(gd.dt), today = new Date(); today.setHours(0, 0, 0, 0);
     var after = bd && bd < today;
     document.title = titleOf(gd) + ' – invitation, directions and add to calendar';
     gc.setAttribute('aria-label', 'The invitation ' + K.of + ': ' + K.big(gd));
-    fontsReady.then(function () { draw(gc, gd); });
+    // תמונה שהועלתה ידנית (או נוסח באנגלית) מוצגת כמו שהיא; אחרת מציירים מהפרטים העדכניים
+    if (pic && pic.auto !== 'he') {
+      var im = new Image(); im.alt = gc.getAttribute('aria-label'); im.width = pic.w; im.height = pic.h;
+      im.style.cssText = 'width:100%;height:auto;display:block;border-radius:14px';
+      im.onerror = function () { im.replaceWith(gc); draw(gc, gd); };
+      im.src = (apiOk || APIS[0]) + '/img/' + eid + '.jpg?v=' + pic.v; gc.replaceWith(im);
+    } else fontsReady.then(function () { draw(gc, gd); });
     if (gd.pl || gd.ad) { $('#g-waze').href = wazeUrl(gd); $('#g-maps').href = mapsUrl(gd); } else $('#g-nav').hidden = true;
     $('#g-gcal').href = gcalUrl(gd);
     $('#g-ics').href = icsData(gd); $('#g-ics').setAttribute('download', slug + '.ics');
@@ -830,7 +870,7 @@
     try { mine = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
     var sg = signLines(gd).join(' and ');
     $('#g-hi').textContent = (sg ? sg + ' would be happy' : 'The hosts would be happy') + ' to know if you\'re coming.';
-    function toggle() { var ok = f.querySelector('input[name=ok]:checked'); $('#g-cwrap').hidden = !(ok && ok.value === '1'); }
+    function toggle() { var ok = f.querySelector('input[name=ok]:checked'); $('#g-cwrap').hidden = !!(ok && ok.value === '0'); }
     function fill(a) { f.elements.n.value = a.n || ''; f.elements.note.value = a.note || ''; f.elements.c.value = a.c || 1; var r = f.querySelector('input[name=ok][value="' + (a.ok ? 1 : 0) + '"]'); if (r) r.checked = true; }
     function showDone(a) { f.hidden = true; done.hidden = false; $('#g-done-txt').textContent = a.ok ? 'Thank you! Registered: ' + (a.c > 1 ? a.c + ' coming' : 'coming') + '. See you at the celebration 🎉' : 'Thanks for letting us know. See you at the next celebration!'; }
     f.addEventListener('change', toggle);
@@ -1010,7 +1050,7 @@
     '</div>' +
     T('<p class="eh-hint">In the guest link: the invitation, Waze navigation and add to calendar.</p>') +
     T('<div class="eh-rsvp-panel" id="eh-rsvp-panel"><h3>RSVPs and a tracking board, free</h3>') +
-    T('<p class="eh-hint" id="r-off-txt">Guests tap "Coming? How many?" in the link, and on the board you see who confirmed, how many are coming in total and who won\'t be coming. Replies are stored on our server and are deleted automatically 30 days after the event.</p>') +
+    T('<p class="eh-hint" id="r-off-txt">Guests tap "Coming? How many?" in the link, and on the board you see who confirmed, how many are coming in total and who won\'t be coming. Replies are stored on our server and are deleted automatically 30 days after the event. The event details, the invitation image and the replies are stored on our server and deleted automatically 30 days after the event.</p>') +
     T('<button class="btn btn-gold btn-block" type="button" id="r-on">Turn on RSVPs</button>') +
     T('<div id="r-live" hidden><p class="eh-short">The guest link: <bdi dir="ltr" id="r-short"></bdi> <button class="btn btn-line" type="button" id="r-copy">Copy</button></p>') +
     T('<a class="btn btn-gold btn-block" id="r-dash" href="#" target="_blank" rel="noopener">To my tracking board</a>') +
@@ -1121,7 +1161,46 @@
   on('#a-gcal', 'cal', function (e) { e.currentTarget.href = gcalUrl(data); });
   on('#a-ics', 'cal', function (e) { e.currentTarget.href = icsData(data); });
 
+  // תמונת ההזמנה לשרת: JPEG עד 300KB בערך. square: ריבוע עם כל ההזמנה, לתצוגה מקדימה גדולה בווטסאפ
+  function shrink(src, square) {
+    return new Promise(function (ok, no) {
+      var max = square ? 1080 : 1350, q = 0.9;
+      (function step() {
+        var k = Math.min(1, max / Math.max(src.width, src.height)), c = document.createElement('canvas');
+        var w = Math.round(src.width * k), h = Math.round(src.height * k);
+        c.width = square ? Math.max(w, h) : w; c.height = square ? Math.max(w, h) : h;
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        if (square) x.drawImage(src, 2, 2, 1, 1, 0, 0, c.width, c.height); // השוליים בצבע הרקע של ההזמנה
+        x.drawImage(src, Math.round((c.width - w) / 2), Math.round((c.height - h) / 2), w, h);
+        c.toBlob(function (b) {
+          if (!b) return no(new Error('image'));
+          if (b.size <= 300 * 1024 || max <= 700) return ok(b);
+          if (q > 0.72) q -= 0.08; else max = Math.round(max * 0.85);
+          step();
+        }, 'image/jpeg', q);
+      })();
+    });
+  }
+  // העלאה אוטומטית. auto= מסמן תמונה של המחולל: השרת לא דורס איתה תמונה שהועלתה ידנית
+  function uploadPic(base, e, d, lang) {
+    function post(b, og) {
+      return fetch(base + '/ev/' + e.id + '/image?t=' + encodeURIComponent(e.tok) + '&auto=' + lang + og, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); });
+    }
+    return fontsReady.then(function () {
+      var c = document.createElement('canvas'); c.width = 1080; c.height = 1350; draw(c, d);
+      return Promise.all([shrink(c), shrink(c, true)]);
+    }).then(function (b) { return post(b[0], '').then(function (j) { return j.kept ? j : post(b[1], '&og=1'); }); });
+  }
+
   // ---------- אישורי הגעה: יצירת האירוע בשרת ועדכונו כשהפרטים משתנים ----------
+  var picBusy = false;
+  function syncPic() {
+    var e = evts[cur], k = cur;
+    if (!e || picBusy || data._demo || !data.dt || e.sig !== sigOf(data) || e.pic === e.sig) return;
+    var sig = e.sig; picBusy = true;
+    uploadPic(apiOk || APIS[0], e, data, 'en').then(function () { picBusy = false; if (evts[k]) { evts[k].pic = sig; saveEvts(); } syncPic(); }, function () { picBusy = false; });
+  }
   var evBusy = null, evTimer = null;
   function rsvpUi() {
     var e = evts[cur], on2 = !!e;
@@ -1136,10 +1215,10 @@
   function syncEvent() {
     var e = evts[cur];
     if (!e || evBusy || data._demo || !data.dt) return;
-    var sig = sigOf(data); if (e.sig === sig) return;
+    var sig = sigOf(data); if (e.sig === sig) { syncPic(); return; }
     var k = cur;
     evBusy = api('/ev/' + e.id + '/update?t=' + encodeURIComponent(e.tok), { d: Object.assign(pubOf(data), { tel: undefined }) }).then(function () {
-      evts[k].sig = sig; saveEvts(); if (k === cur) render(true);
+      evts[k].sig = sig; saveEvts(); if (k === cur) { render(true); syncPic(); }
     }, function (x) { if (/לא נמצא|לא תקין/.test(x.message)) { delete evts[k]; saveEvts(); rsvpUi(); } }).then(function () { evBusy = null; });
   }
   $('#r-on').addEventListener('click', function () {
@@ -1149,7 +1228,7 @@
     var btn = $('#r-on'), k = cur; btn.disabled = true; btn.textContent = 'One moment…';
     var pub = pubOf(data); delete pub.tel;
     api('/ev', { d: pub }).then(function (j) {
-      evts[k] = { id: j.id, tok: j.tok, sig: sigOf(data) }; saveEvts(); used('rsvp_on', k); rsvpUi(); render(true);
+      evts[k] = { id: j.id, tok: j.tok, sig: sigOf(data) }; saveEvts(); used('rsvp_on', k); rsvpUi(); render(true); syncPic();
     }, function (x) { err.textContent = x.message || 'We couldn\'t connect. Check your internet and try again.'; err.hidden = false; }).then(function () { btn.disabled = false; btn.textContent = 'Turn on RSVPs'; });
   });
   $('#r-copy').addEventListener('click', function (e) { if (evts[cur]) { copy(shortUrl(evts[cur].id), e.currentTarget); used('link', cur); } });

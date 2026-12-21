@@ -246,7 +246,7 @@ async function admin(id, action, url, req, env) {
   if (action === 'admin' && req.method === 'GET') return json({ d: ev.d, created: ev.created, answers: ev.answers, exp: KEEP_DAYS, img: ev.img || null });
   if (action === 'list' && req.method === 'GET') return json(await listStub(env, id).read());
   if (req.method !== 'POST') return json({ error: 'not found' }, 404);
-  if (action === 'image') return putImage(ev, url.searchParams.get('og') === '1', req, env);
+  if (action === 'image') return putImage(ev, url.searchParams.get('og') === '1', url.searchParams.get('auto') || '', req, env);
   if (action === 'noimage') {
     delete ev.img;
     await save(env, ev);
@@ -297,9 +297,12 @@ function jpegSize(a) {
   }
   return null;
 }
-async function putImage(ev, og, req, env) {
-  const rl = await rateLimit(req, env, 'img', LIM.rsvp);
+// auto = תמונה שהמחולל העלה לבד (ערכו: שפת הנוסח). היא לא דורסת תמונה שבעל האירוע העלה ידנית.
+async function putImage(ev, og, auto, req, env) {
+  const rl = await rateLimit(req, env, 'img', LIM.rsvp * 6);
   if (rl) return rl;
+  auto = /^(he|en|fr|ru)$/.test(auto) ? auto : '';
+  if (auto && ev.img && !ev.img.auto) return json({ ok: true, img: ev.img, kept: true });
   if (+(req.headers.get('Content-Length') || 0) > IMG_MAX) return json({ error: 'התמונה גדולה מדי' }, 413);
   const buf = await req.arrayBuffer();
   if (buf.byteLength > IMG_MAX) return json({ error: 'התמונה גדולה מדי' }, 413);
@@ -310,6 +313,7 @@ async function putImage(ev, og, req, env) {
     ev.img.og = { w: size.w, h: size.h };
   } else {
     ev.img = { w: size.w, h: size.h, v: Date.now().toString(36) };
+    if (auto) ev.img.auto = auto;
     await env.ERSVP.delete(ogKey(ev.id)); // התצוגה המקדימה הישנה לא מתאימה לתמונה החדשה
   }
   await env.ERSVP.put(og ? ogKey(ev.id) : imgKey(ev.id), buf, { expirationTtl: ttlFor(ev.d) });
@@ -365,7 +369,7 @@ async function invitePage(id, url, env) {
   const name = d ? d.host || [d.nm1, d.nm2].filter(Boolean).join(' ו') || 'הזמנה לשמחה' : 'אישור הגעה לשמחה';
   const dt = d ? d.dt.split('-') : null;
   const title = dt ? name + ' · ' + +dt[2] + '.' + +dt[1] + '.' + dt[0] : name;
-  const desc = (d ? [whenText(d), noUrl(d.pl)].filter(Boolean).join(' · ') + '. ' : '') + 'לחצו לאישור הגעה.';
+  const desc = (d ? [whenText(d), noUrl(d.pl)].filter(Boolean).join(' · ') + '. ' : '') + (ev && ev.img && ev.img.auto === 'en' ? 'Tap to RSVP.' : 'לחצו לאישור הגעה.');
   const sq = ev && ev.img && ev.img.og;
   const img = ev && ev.img ? { url: url.origin + '/img/' + id + (sq ? '-og' : '') + '.jpg?v=' + ev.img.v, w: (sq || ev.img).w, h: (sq || ev.img).h } : OG_FALLBACK;
   const meta = (k, v) => '<meta property="' + k + '" content="' + escHtml(v) + '">';
