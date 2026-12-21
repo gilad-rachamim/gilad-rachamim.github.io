@@ -13,6 +13,7 @@ def write(root, base, topics, items, count):
     out = ["# מיזם הכלים של גילעד רחמים (hakelim.com)", "",
            f"> יותר מ-{count // 10 * 10} כלים דיגיטליים בעברית: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
            "", f"על המיזם, מי בונה אותו ואיך נבדקים הכלים: {base}/kelim/al-hamizam/", "",
+           f"כל המאמרים האישיים: {base}/kelim/maamarim/",
            f"למה לבחור במיזם (בחינם, בלי פרסומות, בנוי על ידי אדם אחד): {base}/kelim/lama-livchor/",
            f"בניית אפליקציה בלי להיות מתכנת: איך נבנה המיזם עם Claude: {base}/kelim/bniti-bli-lehiyot-metachnet/",
            f"איך לחסוך כסף בלי לחסוך על החיים, על מה לא חוסכים: {base}/kelim/eich-lachsoch-kesef/",
