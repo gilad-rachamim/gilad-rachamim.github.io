@@ -1083,6 +1083,7 @@ FOUNDER_TXT = {
     "he": {"h": "למה הכול כאן בחינם",
            "p1": "אני גילעד, נכה צה״ל, הלום קרב קשה. אחרי הפציעה במלחמה גם היום-יום הפשוט נהיה לי קשה. בעזרת Claude בניתי לעצמי כלים קטנים שהחזירו לי את היום-יום. כשראיתי כמה זה עוזר, החלטתי לפתוח הכול לכולם: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
            "p2": "לא תמיד יש לי כוח לענות, אבל כל מילה טובה אני קורא, והיא מחזקת אותי יותר ממה שנדמה לכם.",
+           "quote": '<p class="founder-quote">״בחרת לשקם את עצמך בדרך של נתינה ואני מאד מכבד אותך.״ (חיים) · <a class="gold" href="/kelim/hamlatzot/">לכל ההמלצות</a></p>',
            "follow": "גם מעקב הוא שותפות במיזם, בלי לשלם שקל", "follow_names": ("יוטיוב", "אינסטגרם", "פייסבוק"),
            "praise": "💚 לשלוח לגילעד מילה טובה", "ask": "🛠 חסר לכם כלי? אבנה אותו",
            "note": "אין צורך לחכות לתשובה. המילה שלכם כבר עשתה את שלה 💚",
@@ -1168,6 +1169,8 @@ def founder_block(p, meta):
     if not t:
         return ""
     # בדפים שכבר יש בהם את הפסקאות האלה ב"מי אני" לא חוזרים עליהן
+    # 21.12.2026: מילים של חיים (ליד Claude), בשם פרטי. בדף ההמלצות הציטוט המלא כבר מופיע.
+    quote_p = t.get("quote", "") if p != "/kelim/hamlatzot/" else ""
     about = "" if p in ("/kelim/", "/kelim/apps/", "/kelim/apps/fr/", "/kelim/al-hamizam/fr/",
                           "/kelim/shutafim/en/", "/kelim/shutafim/fr/") else t["about"]
     tool = meta.get("tool") or ""
@@ -1185,7 +1188,7 @@ def founder_block(p, meta):
     if p.startswith("/kelim/shiduchim/"):  # שם המתנה לשותף כבר בבלוק של kesher_band
         gift = ""
     return (f'<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">{t["h"]}</h2>'
-            f'<p>{t["p1"]}</p>{about}<p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
+            f'<p>{t["p1"]}</p>{quote_p}{about}<p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
             f'<p class="founder-note">{t["note"]}</p>{gift}</section>')
 
 
