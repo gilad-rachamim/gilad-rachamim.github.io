@@ -1,0 +1,30 @@
+.g25-in{width:100%;box-sizing:border-box;min-height:48px;font-size:1.15rem;border:2px solid #0a5cff;border-radius:10px;padding:8px 12px;background:#fff;color:#14213d;font-family:inherit}
+textarea.g25-in{min-height:110px}
+.g25-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.g17 .g25-chips button,.g25-btn{min-height:44px;border:2px solid #0a5cff;border-radius:999px;background:#fff;color:#0a3fb5;font-weight:700;padding:6px 14px;cursor:pointer;font-family:inherit;font-size:1rem}
+.g17 .g25-chips button[aria-pressed="true"],.g25-btn.g25-main{background:#0a5cff;color:#fff}
+.g25-res{background:#fff;color:#14213d;border-radius:12px;padding:4px 12px}
+.g25-res:empty{display:none}
+.g25-res p,.g25-list p{margin:0;padding:8px 0;border-bottom:1px solid #d5dbe8;line-height:1.6;overflow-wrap:anywhere}
+.g25-list{background:#fff;color:#14213d;border-radius:0 0 12px 12px;padding:0 12px}
+.g25-list b,.g25-res b{color:#0a3fb5;margin-inline-end:8px}
+.g25-letter{margin:6px 0}
+.g25-letter>summary{min-height:44px;display:flex;align-items:center;gap:8px;background:#fff;color:#0a3fb5;border:2px solid #0a5cff;border-radius:10px;padding:4px 12px;font-weight:800;font-size:1.15rem;cursor:pointer}
+.g25-card{background:#fff;color:#14213d;border:2px solid #0a5cff;border-radius:14px;padding:14px;margin:10px 0}
+.g25-card h3{margin:0 0 8px;color:#0a3fb5}
+.g25-card p,.g25-card li{color:#14213d;line-height:1.7}
+.g25-bar{height:12px;background:#dbe4fb;border-radius:8px;overflow:hidden;margin:6px 0}
+.g25-bar>i{display:block;height:100%;background:#0a5cff}
+.g25-q{font-size:1.25rem;font-weight:700;margin:8px 0;color:#14213d}
+.g25-seq{direction:ltr;text-align:center;font-size:1.6rem;font-weight:800;margin:10px 0;color:#14213d}
+.g25-fig{display:block;margin:8px auto;max-width:300px;width:100%;height:auto}
+.g25-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.g25-opts.g25-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g17 .g25-opts button,.g25-opts button{min-height:56px;border:2px solid #7d8fb8;border-radius:12px;background:#fff;color:#14213d;font-size:1.2rem;font-weight:700;padding:6px;cursor:pointer;font-family:inherit}
+.g25-opts button svg{width:100%;max-width:90px;height:auto;display:block;margin:auto}
+.g25-likert{display:grid;gap:8px;margin:10px 0}
+.g17 .g25-likert button{min-height:48px;border:2px solid #7d8fb8;border-radius:12px;background:#fff;color:#14213d;font-weight:700;font-size:1.05rem;cursor:pointer;font-family:inherit}
+.g25-ok{color:#06642f;font-weight:800}
+.g25-no{color:#a11b12;font-weight:800}
+.g25-note{font-size:.95rem}
+.g17-wrap{overflow-x:auto}
