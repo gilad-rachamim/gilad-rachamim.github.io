@@ -8,7 +8,7 @@
 //   GET  /admin/list , POST /admin/set {no, done} , POST /admin/del {no}     (כותרת X-Admin-Key)
 // מייל: ה-Worker מבקש מסקריפט הלידים, והסקריפט שולח רק לגילעד. תוכן הפנייה לא יוצא במייל.
 const ORIGINS = ['https://hakelim.com', 'https://www.hakelim.com'];
-const PAGES = ['zchuyot-nechei-tzahal', 'halom-krav', 'bniti-bli-lehiyot-metachnet', 'eich-lachsoch-kesef', 'lama-livchor'];
+const PAGES = ['zchuyot-nechei-tzahal', 'halom-krav', 'bniti-bli-lehiyot-metachnet', 'eich-lachsoch-kesef', 'lama-livchor', 'hatmada'];
 const LIM = { IP: 5, ALL: 40 };   // ליום
 
 export default {
