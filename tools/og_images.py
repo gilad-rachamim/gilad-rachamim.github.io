@@ -92,6 +92,8 @@ def pages():
         key = p.parent.relative_to(SRC).as_posix().replace("/", "-")
         if key in TAMLUL_EN:   # תמונות באנגלית: python tools/og_images.py --tamlul-en
             continue
+        if key.startswith("kelim-hadpasa-dapei-tzvia-pesach"):   # תמונות עם הציור עצמו: python tools/og_tzvia.py
+            continue
         if key in SITES:   # דף הבית של תת-אתר נשאר עם התמונה המעוצבת שלו
             continue
         url = "/" + p.parent.relative_to(SRC).as_posix() + "/"
