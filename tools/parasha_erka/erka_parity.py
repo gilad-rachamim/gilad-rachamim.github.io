@@ -21,6 +21,22 @@ MAX_PAGES = 6
 MIN_WORDS_PER_PAGE = 40
 
 
+# שמות קודש בדף מודפס נכתבים בכינוי (21.12.2026, הערת נרשם: הדף טעון גניזה)
+_N = "[\u0591-\u05c7]*"
+SHEM = re.compile("(א%sל%s)(?:ו%s)?ה%s(?=(?:י%sם|י%sנ%sו|י%sך|י%sכ%sם|י%sה%sם|י%sו|י)(?![א-ת]))".replace("%s", _N))
+SHADAI = re.compile("(?<![א-ת])(ו?[בלמ]?)א%sל%s ש%sד%sי(?![א-ת])".replace("%s", _N))
+
+
+def kinui(x):
+    if isinstance(x, str):
+        return SHADAI.sub(r"\1א-ל ש-די", SHEM.sub(r"\1וק", x))
+    if isinstance(x, list):
+        return [kinui(v) for v in x]
+    if isinstance(x, dict):
+        return {k: (v if k in ("checks", "refs", "slug") else kinui(v)) for k, v in x.items()}
+    return x
+
+
 def words(s):
     """מילים מנורמלות: בלי ניקוד, בלי גרשיים/מירכאות; כל סימן אחר מפריד (חילוץ ה-PDF של Chrome מדביק מילים סביב פיסוק)."""
     s = re.sub(r"[֑-ׇ]", "", s)
@@ -89,6 +105,10 @@ def check(d, pdf_path):
     want_src = len(d["items"]) + 1
     if nsrc != want_src:
         problems.append("מספר שורות 'מקור:' ב-PDF %d, צפוי %d (פריט נחתך או חסר)" % (nsrc, want_src))
+    for i, t in enumerate(pages, 1):
+        m = SHEM.search(t) or SHADAI.search(t)
+        if m:
+            problems.append("שם קודש מלא בעמוד %d: %s (לכתוב בכינוי)" % (i, m.group(0)))
     return problems, len(pages), total, covered
 
 
@@ -136,7 +156,7 @@ def dom_audit(html_text, d, chrome, tmpdir):
 
 def main():
     src = Path(sys.argv[1])
-    d = json.loads(src.read_text(encoding="utf-8"))
+    d = kinui(json.loads(src.read_text(encoding="utf-8")))
     pdf = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "assets" / "erka" / (d["slug"] + ".pdf")
     problems, n, want, have = check(d, pdf)
     print("שער תוכן: %s · %d עמודים · כיסוי מילים %d/%d" % (pdf.name, n, have, want))
