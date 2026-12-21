@@ -1224,7 +1224,9 @@ def cta_kind(p, title):
         return "print"
     if re.search(r"מחשבון|calculat|calcul|калькулятор", t):
         return "calc"
-    if re.search(r"/bedichot/|/chidot/|/bedichot|/emet-o-chova|/chidon", p):
+    if "/akrostichon/" in q:
+        return "make"
+    if re.search(r"/bedichot/|/chidot/|/bedichot|/emet-o-chova|/chidon|/pitgamim", p):
         return "read"
     if not re.search(r"פתרון|פותר|solver|solveur|решател", t) and re.search(r"משחק|אונליין מול|מול המחשב|\bgame\b|\bjeu\b|игра", t):
         return "play"
