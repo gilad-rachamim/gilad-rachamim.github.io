@@ -1244,6 +1244,11 @@ _HERE = (("עכשיו", "כאן"), (" now", " here"), ("maintenant", "ici"), ("�
 _HAS_CTA = re.compile("(?i)" + "|".join([re.escape(w.rstrip(".")) for ws in CTA_WORDS.values() for w in ws] + [r"\bplay online now\b"]))
 
 
+def _has_cta(meta, text):
+    # מאמר אישי: הפועל הוא "קראו"; אם כבר כתוב "קראו" בטקסט – לא מוסיפים שוב
+    return bool(_HAS_CTA.search(text)) or bool(meta.get("maamar") and "קראו" in text)
+
+
 def cta_word(p, title, text, lang):
     """הפועל לדף. כשהטקסט כבר מכיל "עכשיו" טבעי ("מה השעה עכשיו") – "כאן", בלי לחזור על המילה."""
     w = CTA_WORDS[cta_kind(p, title)][_LANGS.index(lang)]
@@ -1256,9 +1261,9 @@ def cta_word(p, title, text, lang):
 def add_cta(p, meta, title, desc):
     """קריאה לפעולה בכל תיאור, בלי יוצא מן הכלל (גילעד, 21.12.2026). עם שורת הבטחה – ממש לפניה; בלעדיה – בסוף."""
     lang = meta.get("lang") or "he"
-    if lang not in _LANGS or meta.get("noindex") or _HAS_CTA.search(desc):
+    if lang not in _LANGS or meta.get("noindex") or _has_cta(meta, desc):
         return desc
-    cta = cta_word(p, title, desc, lang)
+    cta = CTA_WORDS["read"][0] if meta.get("maamar") else cta_word(p, title, desc, lang)
     marks = ("מיזם חסד:", "Free community project", "Projet solidaire 100", "Некоммерческий проект:")
     at = next((desc.find(m) for m in marks if m in desc), -1)
     if at < 0:
@@ -1287,9 +1292,9 @@ def cta_title(p, meta, title):
     base, sep, suffix = title.rpartition(" | ")
     if not sep:
         base, suffix = title, ""
-    if _HAS_CTA.search(base):
+    if _has_cta(meta, base):
         return title
-    cta = cta_word(p, title, base, lang).rstrip(".")
+    cta = (CTA_WORDS["read"][0] if meta.get("maamar") else cta_word(p, title, base, lang)).rstrip(".")
     new = base.rstrip(" .") + (" " if base.endswith("?") else ", " if " – " in base or " - " in base else " – ") + cta
     return new + " | " + suffix if suffix and len(new) + len(suffix) + 3 <= 60 else new
 
