@@ -1,0 +1,632 @@
+<!--meta {
+  "site": "limudim",
+  "nav": "gemara",
+  "tool": "gemara_milon_arami",
+  "title": "מילון ארמי עברי לגמרא ופירוש קטע שלם | גילעד",
+  "description": "מילון ארמי עברי: מחפשים מילה או מדביקים קטע גמרא ומקבלים פירוש. מיזם חסד: בחינם, בלי הרשמה ובלי פרסומות.",
+  "og_title": "מילון ארמי עברי לגמרא ופירוש קטע שלם | גילעד",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "מסע הגמרא",
+      "/limudim/gemara/"
+    ],
+    [
+      "מילון ארמי-עברי",
+      null
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/gemara.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><link rel=\"stylesheet\" href=\"/assets/gal25.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"יש מילון ארמי עברי בחינם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, זה הדף. אין הרשמה ואין פרסומות.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לתרגם קטע גמרא שלם?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"אפשר להדביק קטע ולקבל את פירוש המילים שנמצאות במילון. זה לא תרגום מלא של המשפטים.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לחפש מעברית לארמית?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. מקלידים את המילה בעברית ומקבלים את הערכים שהפירוש שלהם כולל אותה.\"}}, {\"@type\": \"Question\", \"name\": \"מאיפה הדוגמאות?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"מהתלמוד הבבלי ומהמפרשים, עם קישור לכל מקור בספריא.\"}}, {\"@type\": \"Question\", \"name\": \"המילון מתאים למתחילים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן. הוא מתחיל מהמילים הנפוצות ביותר, ויש לידו משחקים לתרגול.\"}}, {\"@type\": \"Question\", \"name\": \"חסרה מילה, מה עושים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כתבו לנו ונוסיף אחרי בדיקה.\"}}]}</script>",
+  "foot": "<script src=\"/assets/gal26.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>מילון ארמי עברי לגמרא</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה, בלי הרשמה ובלי פרסומות. ועוד מאות כלים במתנה.</p>
+  <p class="sub">מחפשים מילה בארמית או בעברית, או מדביקים קטע ומקבלים את פירוש המילים שבו.</p>
+</header>
+
+<section class="k-sec g17" data-g26="arami">
+  <label for="ar-q"><b>מילה בארמית, או פירוש בעברית</b></label>
+  <input id="ar-q" class="g25-in" type="search" data-q autocomplete="off" placeholder="לדוגמה: מאי, או: כאן">
+  <div class="g25-chips" role="group" aria-label="דוגמאות לחיפוש"><button type="button" data-try="מאי">מאי</button><button type="button" data-try="הכא">הכא</button><button type="button" data-try="התם">התם</button><button type="button" data-try="תנן">תנן</button><button type="button" data-try="כאן">כאן</button></div>
+  <p data-count role="status"></p>
+  <div class="g25-res" data-res><p><b>מאי</b> מה (פתיחת שאלה)<i> · תולדה דקרן מאי היא נגיפה נשיכה רביצה ובעיטה (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.2b?lang=he" rel="noopener">בבא קמא ב ע"ב</a>)</i></p><p><b>הכא</b> כאן<i> · והא הכא כיון דתפיס אנן סהדי דמאי דתפיס הילך הוא וקתני (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.4a?lang=he" rel="noopener">בבא מציעא ד ע"א</a>)</i></p></div>
+  <h2>פירוש מילים בקטע שלם</h2>
+  <label for="ar-t">מדביקים קטע גמרא ומקבלים את פירוש המילים שנמצאות במילון</label>
+  <textarea id="ar-t" class="g25-in" data-text>מאי שנא גבי סוכה דתני פסולה ומאי שנא גבי מבוי דתני תקנתא</textarea>
+  <p><button type="button" class="g25-btn g25-main" data-decode>לפרש את המילים</button></p>
+  <div class="g25-res" data-dres></div>
+  <h2>כל המילים לפי אות</h2>
+  <div data-list>
+<details class="g25-letter"><summary>א <span>(102)</span></summary><div class="g25-list">
+<p><b>א"ד</b> איכא דאמרי (יש אומרים) / אליבא דאמת / אליבא דידי (דידיה)</p>
+<p><b>א"ה</b> אי הכי (אם כך)</p>
+<p><b>א"ל</b> אמר ליה (קיצור)<i> · ושכיר נמי א"ל לבעה"ב אנא עבדי עבידתא גבך מאי אית לי גבי חנוני אע"ג דמשתבע (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.3a?lang=he" rel="noopener">בבא מציעא ג ע"א</a>)</i></p>
+<p><b>א"נ</b> אי נמי (מילולית: או גם. משמעות: תירוץ נוסף) / אי נימא (אם נאׂמר)</p>
+<p><b>א"ק</b> אמר קרא</p>
+<p><b>אב"א</b> אי בעית אימא (אם תרצה אמור...)</p>
+<p><b>אבן אכף</b> לוח קטן העשוי מאבן / משקולת</p>
+<p><b>אבק</b> גרגירים דקים מאוד של חומר מוצק, חלקיקי עפר הנישאים ברוח / משהו שהוא כמו עבירה אך פחות חמור; בתחום האפור, האבחנה אינה מוחלטת</p>
+<p><b>אבקה</b> מוצק שחוק או טחון לגרגירים דקים ביותר / תאי הזרע בצמחים</p>
+<p><b>אגב</b> על ידי; דרך אגב<i> · מלתא אגב אורחיה קמשמע לן כהנים אימת קא אכלי בתרומה משעת צאת הכוכבים (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2a?lang=he" rel="noopener">ברכות ב ע"א</a>)</i></p>
+<p><b>אגב אורחא</b> בהזדמנות זו, תוך כדי כך; דרך מקרה, שלא בכוונת מכוון</p>
+<p><b>אגב אורחיה</b> דרך הילוכו<i> · מלתא אגב אורחיה קמשמע לן כהנים אימת קא אכלי בתרומה משעת צאת הכוכבים (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2a?lang=he" rel="noopener">ברכות ב ע"א</a>)</i></p>
+<p><b>אדר</b> שם פרטי לזכר ולנקבה</p>
+<p><b>אדרה</b> עצם של דג</p>
+<p><b>אדריכל</b> בעל מקצוע העוסק בתכנון מבנים (חוץ ופנים), בתכנון ערים או בתכנון נוף</p>
+<p><b>אה"נ</b> אין הכי נמי</p>
+<p><b>אורינות</b> היכולת לקרוא ולכתוב / היכולת להשתמש ולתקשר בצורות שונות ובמגוון טכנולוגיות</p>
+<p><b>אורתא</b> ערב<i> · לילי ארבעה עשר בודקין את החמץ לאור הנר אלמא אור אורתא הוא (<a class="gold" href="https://www.sefaria.org.il/Pesachim.3a?lang=he" rel="noopener">פסחים ג ע"א</a>)</i></p>
+<p><b>אזל</b> הלך<i> · זיל שקול מניה קיבורא דאהיני אזל לאתויי רמא ביה קלא אמר ליה גלית (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.5a?lang=he" rel="noopener">בבא בתרא ה ע"א</a>)</i></p>
+<p><b>אטב</b> תפס שמשמש להצמיד ולהחזיק דברים יחד</p>
+<p><b>אטו</b> וכי<i> · אטו בתלתא מי לא הוו יושבי קרנות אי אפשר דלית בהו חד דגמיר (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.3a?lang=he" rel="noopener">סנהדרין ג ע"א</a>)</i></p>
+<p><b>אטלולית</b> ציור דיוקן של אדם בצורה הומוריסטית ומוגזמת</p>
+<p><b>אי</b> אם (פתיחת הנחה: "אי ... הכי")<i> · מאי ניהו אי לשמואל דאמר מבעה זו שן הא אוקימנא תולדה דשן כשן אי לרב דאמר מבעה (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.3b?lang=he" rel="noopener">בבא קמא ג ע"ב</a>)</i></p>
+<p><b>אי אמרת בשלמא</b> אם אתה אומר כך – מובן<i> · האי מאי אי אמרת בשלמא רבנן התם דודאי האי מנה דחד מינייהו הוא אמרי רבנן (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.3a?lang=he" rel="noopener">בבא מציעא ג ע"א</a>)</i></p>
+<p><b>אי בעית</b> אם תרצה<i> · עד דבני בי כנישתא אחריתא אי בעית אימא תיוהא חזא ביה איבעית אימא מלכותא (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.3b?lang=he" rel="noopener">בבא בתרא ג ע"ב</a>)</i></p>
+<p><b>אי בעית אימא</b> אם תרצה אמור<i> · דלת הא דלית ליה דלת אי בעית אימא הא והא דאית ליה דלת ולא קשיא (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.7b?lang=he" rel="noopener">בבא בתרא ז ע"ב</a>)</i></p>
+<p><b>אי בעית אימא</b> ואם תרצה אמור (תירוץ אחר)<i> · דלית ליה דלת אי בעית אימא הא והא דאית ליה דלת ולא קשיא הא דאית ליה פותחת הא דלית ליה (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.7b?lang=he" rel="noopener">בבא בתרא ז ע"ב</a>)</i></p>
+<p><b>אי הכי</b> אם כך (קושיה)<i> · אי הכי לכתוב מהנשף ועד הנשף או מהערב ועד הערב (<a class="gold" href="https://www.sefaria.org.il/Berakhot.3b?lang=he" rel="noopener">ברכות ג ע"ב</a>)</i></p>
+<p><b>אי הכי</b> אם כך<i> · אי הכי ליתני נמי יתירה סוכה דעלמא אסוכה דשבת (<a class="gold" href="https://www.sefaria.org.il/Sukkah.7a?lang=he" rel="noopener">סוכה ז ע"א</a>)</i></p>
+<p><b>אי מהתם</b> אם משם<i> · רוצים אפילו פחות מכאן חולקין אי מהתם הוה אמינא אפילו פחות מכאן במסיפס בעלמא (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.3a?lang=he" rel="noopener">בבא בתרא ג ע"א</a>)</i></p>
+<p><b>אי נמי</b> או<i> · איכא בינייהו דאתיוהו בי תרי אי נמי ממדינה למדינה בארץ ישראל (<a class="gold" href="https://www.sefaria.org.il/Gittin.2b?lang=he" rel="noopener">גיטין ב ע"ב</a>)</i></p>
+<p><b>אי סלקא דעתך</b> אם עולה על דעתך<i> · לא אמר כרב אמר לך אי סלקא דעתך אדם הא קתני סיפא שור המועד ושור (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.4a?lang=he" rel="noopener">בבא קמא ד ע"א</a>)</i></p>
+<p><b>איבעיא</b> שאלה<i> · סנהדרין ההורגת וכו׳ איבעיא להו אחת לשבעים שנה נקראת חבלנית או דלמא אורח ארעא היא (<a class="gold" href="https://www.sefaria.org.il/Makkot.7a?lang=he" rel="noopener">מכות ז ע"א</a>)</i></p>
+<p><b>איבעיא להו</b> שאלו (שאלה שנשארה לבירור)<i> · איבעיא להו מיוחדת לי מהו מיועדת לי מהו עזרתי מהו נגדתי מהו עצורתי מהו צלעתי מהו (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.6a?lang=he" rel="noopener">קידושין ו ע"א</a>)</i></p>
+<p><b>איבעית</b> אם תרצה<i> · ובמשנה תורה מאי טעמא דדריש איבעית אימא משום דמוכח ואיבעית אימא משום דמופני (<a class="gold" href="https://www.sefaria.org.il/Yevamot.4a?lang=he" rel="noopener">יבמות ד ע"א</a>)</i></p>
+<p><b>איהו</b> הוא<i> · הא איהו נמי שלא תיזקק לעדים קאמר ליה לא סיימוה קמיה (<a class="gold" href="https://www.sefaria.org.il/Gittin.6b?lang=he" rel="noopener">גיטין ו ע"ב</a>)</i></p>
+<p><b>איכא</b> יש<i> · איכא דאמרי אמר רב נחמן אחזיק להורדי אחזיק לכשורי לכשורי אחזיק להורדי (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.6a?lang=he" rel="noopener">בבא בתרא ו ע"א</a>)</i></p>
+<p><b>איכא בינייהו</b> יש ביניהם (הבדל)<i> · מאי בינייהו איכא בינייהו דאתיוהו בי תרי אי נמי ממדינה למדינה בארץ ישראל (<a class="gold" href="https://www.sefaria.org.il/Gittin.2b?lang=he" rel="noopener">גיטין ב ע"ב</a>)</i></p>
+<p><b>איכא בינייהו</b> יש ביניהם<i> · מאי בינייהו איכא בינייהו דאתיוהו בי תרי אי נמי ממדינה למדינה בארץ ישראל (<a class="gold" href="https://www.sefaria.org.il/Gittin.2b?lang=he" rel="noopener">גיטין ב ע"ב</a>)</i></p>
+<p><b>איכא דאמרי</b> יש אומרים (נוסח אחר של דברי אמורא)<i> · איכא דאמרי אמר רב הונא מיכפא לקרנא מלגיו ונעבד מלבר גייז ליה חבריה ואמר דידי ודידיה (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.4a?lang=he" rel="noopener">בבא בתרא ד ע"א</a>)</i></p>
+<p><b>איכא דאמרי</b> יש אומרים<i> · איכא דאמרי הניחא למאן דאמר דבר הגורם לממון לאו כממון דמי (<a class="gold" href="https://www.sefaria.org.il/Pesachim.5b?lang=he" rel="noopener">פסחים ה ע"ב</a>)</i></p>
+<p><b>אילימא</b> אם תאמר<i> · וכולן ששחטו אהייא אילימא אחרש שוטה וקטן עלה קאי ואם שחטו מבעי ליה (<a class="gold" href="https://www.sefaria.org.il/Chullin.3a?lang=he" rel="noopener">חולין ג ע"א</a>)</i></p>
+<p><b>אימא</b> אמור (הצעה: "אולי...")<i> · ואי בעית אימא הא בצנעא הא בפרהסיא (<a class="gold" href="https://www.sefaria.org.il/Berakhot.5b?lang=he" rel="noopener">ברכות ה ע"ב</a>)</i></p>
+<p><b>אימת</b> מתי<i> · והכי קתני זמן קריאת שמע דשכיבה אימת משעה שהכהנים נכנסין לאכול בתרומתן (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2a?lang=he" rel="noopener">ברכות ב ע"א</a>)</i></p>
+<p><b>אינהו</b> הם<i> · נסך מהתם גזרו בהו רבנן אינהו גזור ולא קבלו מינייהו אתו רבי אמי (<a class="gold" href="https://www.sefaria.org.il/Chullin.6a?lang=he" rel="noopener">חולין ו ע"א</a>)</i></p>
+<p><b>איני</b> האמנם? (וכי כך הוא?)<i> · דלא ביירי תרביצי ואיכא דאמרי דלא שקיל שודפנא איני והאמר רב חסדא טבא לשתא דטבת מנוולתא (<a class="gold" href="https://www.sefaria.org.il/Taanit.6b?lang=he" rel="noopener">תענית ו ע"ב</a>)</i></p>
+<p><b>איני</b> האמנם? (תמיהה: וכי כך הוא)<i> · איני והאמר רב חסדא טבא לשתא דטבת מנוולתא (<a class="gold" href="https://www.sefaria.org.il/Taanit.6b?lang=he" rel="noopener">תענית ו ע"ב</a>)</i></p>
+<p><b>אינשי</b> אנשים<i> · טפי ושרי מומי דלא ידעי אינשי ואמרי כי האי גוונא שרא רב ואתו (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.5b?lang=he" rel="noopener">סנהדרין ה ע"ב</a>)</i></p>
+<p><b>איסורא</b> איסור<i> · כיון דאיכא התירא ואיסורא לא שביק התירא ואכיל איסורא (<a class="gold" href="https://www.sefaria.org.il/Chullin.4a?lang=he" rel="noopener">חולין ד ע"א</a>)</i></p>
+<p><b>איפכא מסתברא</b> ביטוי מהתלמוד הבבלי שמבטא תמיהה על דברים שהיפוכם נראה הגיוני יותר, ומשמש בדרך כלל לתקיפת עמדה שנשמעת לא הגיונית / בענף המודיעין זהו שמה של גישה שמציגה באופן שיטתי עמדה המנוגדת לגישה המקובלת בארגון</p>
+<p><b>איצטריך</b> היה צריך<i> · אמר לך איצטריך קרא היכא דחפר בה בורות שיחין ומערות (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.5a?lang=he" rel="noopener">בבא מציעא ה ע"א</a>)</i></p>
+<p><b>איש"ר</b> "אמן יהא שמיה רבה"</p>
+<p><b>אית</b> יש<i> · כל שעתא אית ביה שורייקי סומקי בההיא שעתא לית ביה שורייקי סומקי (<a class="gold" href="https://www.sefaria.org.il/Berakhot.7a?lang=he" rel="noopener">ברכות ז ע"א</a>)</i></p>
+<p><b>אית ליה</b> יש לו<i> · ותסברא והא רבה אית ליה דרבא ועוד הא אמרינן שמא יחזור דבר לקלקולו (<a class="gold" href="https://www.sefaria.org.il/Gittin.5b?lang=he" rel="noopener">גיטין ה ע"ב</a>)</i></p>
+<p><b>איתא</b> יש<i> · פוסלין ובית הלל מכשירין ואם איתא מחזקת ואינה מחזקת מיבעי ליה (<a class="gold" href="https://www.sefaria.org.il/Sukkah.3a?lang=he" rel="noopener">סוכה ג ע"א</a>)</i></p>
+<p><b>איתון</b> מבואה בכניסה למבנה</p>
+<p><b>איתיביה</b> הקשה לו (מקור שסותר)<i> · איתיביה אין לו אלא עידית כולם גובין מן העידית בינונית כולם גובין בינונית זיבורית כולם (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.7b?lang=he" rel="noopener">בבא קמא ז ע"ב</a>)</i></p>
+<p><b>איתתא</b> אשה</p>
+<p><b>אכל קרצה</b> הלשין. דיווח לשלטונות על מעשה לא חוקי של רעו, למרות, שהדבר נוגע למדווח</p>
+<p><b>אכלי</b> אוכלים<i> · בתרומתן מכדי כהנים אימת קא אכלי תרומה משעת צאת הכוכבים לתני משעת צאת (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2a?lang=he" rel="noopener">ברכות ב ע"א</a>)</i></p>
+<p><b>אכתי</b> עדיין</p>
+<p><b>אלא</b> אלא (קושיה: "אם כן, מה עם...")<i> · משום אוירא אלא למאן דאמר בסוכה קטנה מחלוקת וכי דרכה של מלכה לישב בסוכה קטנה אמר רבה (<a class="gold" href="https://www.sefaria.org.il/Sukkah.3a?lang=he" rel="noopener">סוכה ג ע"א</a>)</i></p>
+<p><b>אלא אימא</b> אלא אמור (תיקון הנוסח)<i> · תימא שמץ פסול אלא אימא שחץ פסול ואי בעית אימא שאני התם דאיהו דארע נפשיה (<a class="gold" href="https://www.sefaria.org.il/Pesachim.3b?lang=he" rel="noopener">פסחים ג ע"ב</a>)</i></p>
+<p><b>אלא הא</b> אלא הרי<i> · אלא הא דאמר רב הונא משביעין אותו שבועה שאינה ברשותו נימא מיגו דחשיד אממונא חשיד אשבועתא (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.5b?lang=he" rel="noopener">בבא מציעא ה ע"ב</a>)</i></p>
+<p><b>אלא לאו</b> אלא, האם לא (הצעה בלשון שאלה)<i> · הא לא קא חזי ליה אלא לאו כגון דשמע קן קולמוסא וקן מגילתא (<a class="gold" href="https://www.sefaria.org.il/Gittin.6a?lang=he" rel="noopener">גיטין ו ע"א</a>)</i></p>
+<p><b>אלא מאי</b> אלא מה<i> · אלא מאי רבנן כיון דאמרי רבנן השאר יהא מונח (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.3a?lang=he" rel="noopener">בבא מציעא ג ע"א</a>)</i></p>
+<p><b>אלא מעתה</b> אם כן, אז מה (הקשה ממסקנה לא נעימה)<i> · חייבין לא קאמינא אלא מעתה הכל סומכין אחד האנשים ואחד הנשים הכי נמי דלאו לכתחלה והא כתיב וסמך ידו (<a class="gold" href="https://www.sefaria.org.il/Chullin.2b?lang=he" rel="noopener">חולין ב ע"ב</a>)</i></p>
+<p><b>אלא מעתה</b> אם כן<i> · חייבין לא קאמינא אלא מעתה הכל סומכין אחד האנשים ואחד הנשים הכי נמי דלאו לכתחלה (<a class="gold" href="https://www.sefaria.org.il/Chullin.2b?lang=he" rel="noopener">חולין ב ע"ב</a>)</i></p>
+<p><b>אלא שמע מינה</b> אלא למד מכאן (מסקנה סופית)<i> · אלא שמע מינה עני שעורא לחוד וכהן שעורא לחוד לא עני וכהן חד שעורא הוא ועני ובני (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2b?lang=he" rel="noopener">ברכות ב ע"ב</a>)</i></p>
+<p><b>אליבא</b> ספרותי לְפִי, לְדעת</p>
+<p><b>אליבא דכלי עלמא</b> הדעה הרווחת בקרב הציבור</p>
+<p><b>אליבא ריקנא</b> על בטן ריקה; קודם לאכילה</p>
+<p><b>אלמא</b> מכאן ש-<i> · וטעמא דרצו הא לא רצו אין מחייבין אותו אלמא היזק ראיה לאו שמיה היזק (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.3a?lang=he" rel="noopener">בבא בתרא ג ע"א</a>)</i></p>
+<p><b>אלנקה</b> מיטה בעלת מוטות לנשיאה על הכתף. משמשת לרוב לנשיאת חולים או פצועים</p>
+<p><b>אלפן</b> מקום לימוד, לרוב ללימוד השפה העברית / חדר עבודה של פסל או ציר. מקום שבו מקליטים קול או מצלמים. מקום שממנו משדרים שידורי רדיו או טלוויזיה</p>
+<p><b>אמאי</b> למה<i> · דאמר הילך פטור אמאי איצטריך קרא למעוטי קרקע משבועה הא כל קרקע הילך הוא (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.5a?lang=he" rel="noopener">בבא מציעא ה ע"א</a>)</i></p>
+<p><b>אמינא</b> אמרתי<i> · רחבו אמר להו רבה לאו אמינא לכו לא תיתלו ביה בוקי סריקי ברב (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.7a?lang=he" rel="noopener">בבא בתרא ז ע"א</a>)</i></p>
+<p><b>אמר ליה</b> אמר לו (תשובה בדיאלוג)<i> · דלא מצי אמר ליה תא את גבי מזיבורית אלא גבי ממיטב (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.6b?lang=he" rel="noopener">בבא קמא ו ע"ב</a>)</i></p>
+<p><b>אמר מר</b> אמר החכם (ציטוט של מה שנאמר קודם)<i> · אמר מר משעה שהכהנים נכנסין לאכול בתרומתן (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2b?lang=he" rel="noopener">ברכות ב ע"ב</a>)</i></p>
+<p><b>אמר קרא</b> אמר הפסוק (ראיה מהתורה)<i> · רבא אמר אמר קרא וכתב לה בכתיבה מתגרשת ואינה מתגרשת בכסף ואימא בכתיבה מתגרשת ואינה מתקדשת בכתיבה הא (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.5a?lang=he" rel="noopener">קידושין ה ע"א</a>)</i></p>
+<p><b>אמתלה</b> סיבה שנועדה לדחות טענה ולרצות את השומע, אף על פי שאינה בהכרח נכונה</p>
+<p><b>אנא</b> אני<i> · איבעיא להו כגון אנא דגמירנא וסבירנא ונקיטנא רשותא אבל לא נקיט רשותא דיניה לא דינא (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.5a?lang=he" rel="noopener">סנהדרין ה ע"א</a>)</i></p>
+<p><b>אנגריא</b> החרמה זמנית של רכוש על-ידי הרשויות לצורך עבודת המלך / שעבוד זמני של תושבי מקום לצורך עבודת המלך או עבודות העיר / שעבוד של בני אדם לצורך לוחמה</p>
+<p><b>אנן</b> אנחנו<i> · לרבינא אתון מהכא מתניתו לה אנן מהכא מתנינן לה ואתה תשמע השמים וסלחת (<a class="gold" href="https://www.sefaria.org.il/Taanit.7b?lang=he" rel="noopener">תענית ז ע"ב</a>)</i></p>
+<p><b>אסיא אסי חגרתך</b> תקן את פגמיך לפני שתוכיח אחרים</p>
+<p><b>אסתרא בלגינא קיש קיש קריא</b> אדם טיפש עושה רעש גדול</p>
+<p><b>אפ"ה</b> אפילו הכי. (אפילו כך)</p>
+<p><b>אצוה</b> כמות מסוימת של חומרים, חלקים, קבצים וכדומה המעובדים ומנוהלים כיחידה אחת</p>
+<p><b>ארבה</b> מין חגב במופעו המתלהק. הארבה נודד בנחילים של רבבות פרטים, המשמידים את התבואה, ועושים נזק רב לחקלאות</p>
+<p><b>ארחי פרחי</b> באים והולכים, נוודים / כינוי להולכי בטל ויושבי קרנות</p>
+<p><b>ארכביה אתרי רכשי</b> נתן לדבר שני פירושים סותרים. בלבל בין עניינים וחיבר מין בשאינו מינו. בתרגום מילולי: ארכביה - הרכיב אותם, אַתְּרֵי - על שני, ריכשי - סוסים</p>
+<p><b>ארמית</b> שפה שמית שהייתה רווחת במזרח התיכון ובמרכז אסיה בתקופה קדומה. שימשה גם בכתבי קודש יהודיים</p>
+<p><b>ארעא</b> ארץ, קרקע</p>
+<p><b>אשפיז</b> אורח, אדם המבקר במקום כלשהו באופן זמני / מלון, מקום המספק לינה בתשלום</p>
+<p><b>את"ל</b> אי תימא לי (אם תאמר לי) / אם תמצא לומר (אם תוכל לומר)</p>
+<p><b>אתא</b> בא</p>
+<p><b>אתו</b> באו<i> · לחמרא במני דהבא וכספא ותקיף אתו ואמרו ליה אמר לה לברתיה מאן אמר (<a class="gold" href="https://www.sefaria.org.il/Taanit.7a?lang=he" rel="noopener">תענית ז ע"א</a>)</i></p>
+<p><b>אתון</b> אתם<i> · אלא במאי נירמי אמר לה אתון דחשביתו רמו במאני דהבא וכספא (<a class="gold" href="https://www.sefaria.org.il/Taanit.7a?lang=he" rel="noopener">תענית ז ע"א</a>)</i></p>
+<p><b>אתיא</b> באה, נלמדת<i> · ותני רב יוסף למעלה מששים רבוא אתיא רביה רביה כתיב הכא רבו למעלה וכתיב התם (<a class="gold" href="https://www.sefaria.org.il/Berakhot.7a?lang=he" rel="noopener">ברכות ז ע"א</a>)</i></p>
+<p><b>אתנחתא</b> טעם (סימן) מטעמי המקרא, המסמן הפרדה בין חלקו הראשון של הפסוק לבין חלקו השני / הפסקה או הפסקה למנוחה שבין סיום חלק אחד לבין התחלת חלק שני / קטע מעבר, מוזיקלי בד"כ, בין חלקי מופע, בין חלקי ארוע או בין פרקי יצירה</p>
+<p><b>אתנחתה</b> הפסקה קצרה, פסק זמן / אחד מטעמי המקרא</p>
+<p><b>אתרע מזלו</b> הנסיבות היו לרעתו; לא היה לו מזל (טוב)</p>
+</div></details>
+<details class="g25-letter"><summary>ב <span>(49)</span></summary><div class="g25-list">
+<p><b>ב"ד</b> בעל דבבו (-שונא בארמית)</p>
+<p><b>ב"ק</b> בוצינא (ד)קרדוניתא</p>
+<p><b>בא בטרוניא עמו</b> טען טענות קשות</p>
+<p><b>בדחילו ורחימו</b> בזהירות רבה, בזהירות וביראת כבוד, תוך חששות רבים</p>
+<p><b>בדידה</b> בה<i> · משום דקא בעי למיתנא סיפא וקונה את עצמה בדידה תנא נמי רישא בדידה (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.2b?lang=he" rel="noopener">קידושין ב ע"ב</a>)</i></p>
+<p><b>בדידי הווה עובדא</b> בי היה המעשה ,הדבר שעליו אני מספר קרה לי בגוף ראשון</p>
+<p><b>בהא</b> בזה<i> · אומר דמי מזיק מאי לאו בהא קא מיפלגי דמר סבר כופרא ממונא ומר (<a class="gold" href="https://www.sefaria.org.il/Makkot.2b?lang=he" rel="noopener">מכות ב ע"ב</a>)</i></p>
+<p><b>בהא קמיפלגי</b> בזה חולקים<i> · אלא הכא בהא קמיפלגי דמר סבר כיון דאשה כשירה להביא את (<a class="gold" href="https://www.sefaria.org.il/Gittin.5b?lang=he" rel="noopener">גיטין ה ע"ב</a>)</i></p>
+<p><b>בהאי</b> בזה<i> · הכא כי היכי דאנן סהדי בהאי אנן סהדי בהאי ואפילו הכי משתבעי (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.4a?lang=he" rel="noopener">בבא מציעא ד ע"א</a>)</i></p>
+<p><b>בהדי</b> עם<i> · וממאי דחללה עשרה בר מסככה אימא בהדי סככה (<a class="gold" href="https://www.sefaria.org.il/Sukkah.5b?lang=he" rel="noopener">סוכה ה ע"ב</a>)</i></p>
+<p><b>בהדיה</b> עמו<i> · חסר בה איזל אתפיס ואתפליג בהדיה אבל מקח וממכר דליכא למימר הכי אימא (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.2b?lang=he" rel="noopener">בבא מציעא ב ע"ב</a>)</i></p>
+<p><b>בהני</b> באלה<i> · לעולם דאפקרינהו ולא דמי לבור מה לבור שכן שלא ברשות תאמר בהני דברשות (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.6a?lang=he" rel="noopener">בבא קמא ו ע"א</a>)</i></p>
+<p><b>בולשת</b> גוף משטרתי המפעיל שוטרים ובלשים העוסקים בתפקידי בילוש / חיילי המלך שהיו עוברים בערים ולוקחים מהסחורות והנכסים בכח</p>
+<p><b>בוצית</b> סירה קטנה, הנישאת בספינה או נגררת אחריה ומהווה חלק מציודה. נקראת גם בִּצִּית</p>
+<p><b>בוקי סריקי</b> דברים בטלים, דברים שגויים, דברים שאין בהם טעם</p>
+<p><b>בחדא מחתא</b> ביחד, בפעם אחת</p>
+<p><b>ביה</b> בו<i> · אישתרבובי אישתרבב ליה כסא עד עשרה ונקט ביה (<a class="gold" href="https://www.sefaria.org.il/Sukkah.5a?lang=he" rel="noopener">סוכה ה ע"א</a>)</i></p>
+<p><b>ביש גדא</b> מי שמזלו אינו טוב, קורים לו מקרים רעים</p>
+<p><b>בית עלמין</b> מקום קבורתם של מתים</p>
+<p><b>ביתא</b> בית<i> · אמר ליה רב אחא בריה דרבא לרב אשי תינח בחד ביתא בשאר בתי מאי (<a class="gold" href="https://www.sefaria.org.il/Berakhot.6a?lang=he" rel="noopener">ברכות ו ע"א</a>)</i></p>
+<p><b>בכנה</b> גליל מתכת הנע בתנועה קווית בתוך צילינדר של מכונה או מנוע / ראשו של עלי המכתש / הקצה המחודד של פטמת האתרוג</p>
+<p><b>בלו</b> מס. מס עקיף המוטל על מוצרי מותרות כגון סיגריות, משקאות חריפים ודלק</p>
+<p><b>בלוט</b> פרי של עץ האלון. הבלוט מכיל זרע בודד, הנתון בתוך ספלול קשה עטוי קשקשים</p>
+<p><b>בלוש ותשכח</b> אם תרצה לדעת, עליך לחפש ולעיין</p>
+<p><b>בלש</b> עקב וחיפש על מנת לגלות פעילות או מעשה של אדם או של קבוצה, במיוחד אלה הנעשים בסתר</p>
+<p><b>במאי קמיפלגי</b> במה הם חולקים<i> · במאי קמיפלגי רבנן סברי יש אם למסורת ור' שמעון סבר יש אם למקרא (<a class="gold" href="https://www.sefaria.org.il/Sukkah.6b?lang=he" rel="noopener">סוכה ו ע"ב</a>)</i></p>
+<p><b>במאי קמיפלגי</b> במה חולקים<i> · במאי קמיפלגי רבנן סברי יש אם למסורת ור' שמעון (<a class="gold" href="https://www.sefaria.org.il/Sukkah.6b?lang=he" rel="noopener">סוכה ו ע"ב</a>)</i></p>
+<p><b>בס"ד</b> בסייעתא דשמיא (מילולית: בסיוע השמיים. משמעות: בעזרת השם)</p>
+<p><b>בסיעתא דשמיא</b> ביטוי בארמית שפירושו "בסיוע השמיים", במובן של "בעזרת השם"</p>
+<p><b>בסיפא</b> בסוף<i> · ורב נמי הא קתני אדם בסיפא אמר לך רב ההוא למחשביה בהדי מועדין הוא דאתא (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.4a?lang=he" rel="noopener">בבא קמא ד ע"א</a>)</i></p>
+<p><b>בעדנא דרתחא</b> בשעת כעס</p>
+<p><b>בעי</b> שאל (בשאלה על דין)<i> · בעי אביי ידו של אדם מהו שתעשה ככרמלי' (<a class="gold" href="https://www.sefaria.org.il/Shabbat.3b?lang=he" rel="noopener">שבת ג ע"ב</a>)</i></p>
+<p><b>בעי</b> שואל, מבקש לברר<i> · בעי אביי ידו של אדם מהו שתעשה ככרמלית (<a class="gold" href="https://www.sefaria.org.il/Shabbat.3b?lang=he" rel="noopener">שבת ג ע"ב</a>)</i></p>
+<p><b>בעי רבא</b> שאל רבא<i> · בעי רבא הילך מנה ואקדש אני לך מהו אמר מר זוטרא משמיה דרב פפא (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.7a?lang=he" rel="noopener">קידושין ז ע"א</a>)</i></p>
+<p><b>בעינן</b> אנו צריכים (תנאי הכרחי)<i> · רבא אמר בעינן כאשר זמם לעשות לאחיו וליכא אי הכי ממון נמי ממון מצטרף מלקות לא מצטרף (<a class="gold" href="https://www.sefaria.org.il/Makkot.5a?lang=he" rel="noopener">מכות ה ע"א</a>)</i></p>
+<p><b>בעינן</b> צריכים אנו<i> · אי להיזק ראיה ארבע אמות בעינן אי לנתפס עליו כגנב במסיפס בעלמא סגיא (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.6b?lang=he" rel="noopener">בבא בתרא ו ע"ב</a>)</i></p>
+<p><b>בעלמא</b> סתם<i> · הא יש בה כדי לזה וכדי לזה חולקין מאי לאו בכותל לא במסיפס בעלמא (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.2b?lang=he" rel="noopener">בבא בתרא ב ע"ב</a>)</i></p>
+<p><b>בציר</b> פחות</p>
+<p><b>בצית</b> סירה קטנה הנישאת על סיפונה של ספינה או נגררת אחריה ומהווה חלק מציודה. נקראת גם בּוּצִית</p>
+<p><b>בר אורין</b> כינוי לאדם בעל ידיעות רבות בתורה וביהדות</p>
+<p><b>בר בי רב</b> תלמיד, בחור ישיבה / מקור הפתגם במסכת חגיגה (דף ה, ב): (היה רגיל שהיה הולך שלשה חודשים לעסקיו ויום אחד היה בבית הרב, ושוב נוסע לעסקיו ושוב חוזר ליום אחד לבית הרב). (והיו קוראים לו בלגלוג)</p>
+<p><b>בר בי רב דחד יומא</b> תלמיד חדש שזהו יומו הראשון / מקור הפתגם במסכת חגיגה (דף ה, ב): (היה רגיל שהיה הולך שלשה חודשים לעסקיו ויום אחד היה בבית הרב, ושוב נוסע לעסקיו ושוב חוזר ליום אחד לבית הרב). (והיו קוראים לו בלגלוג)</p>
+<p><b>בר מינן</b> מי שנפטר, מת / לא עלינו, שלא יקרה לנו</p>
+<p><b>ברז</b> שסתום קטן־מידות הפותח, מנתק או מווסת את הזרימה של נוזל או גז במערכת / אי-הגעה לפגישה שנקבעה מראש</p>
+<p><b>בריה</b> בנו<i> · ואמרי לה אמר רב יצחק בריה דרב אידי מאי קרא עורה כבודי עורה (<a class="gold" href="https://www.sefaria.org.il/Berakhot.4a?lang=he" rel="noopener">ברכות ד ע"א</a>)</i></p>
+<p><b>ברישא</b> בתחילה<i> · גמ׳ מכדי כולהו מאחות אשה ילפינן ליתני אחות אשה ברישא (<a class="gold" href="https://www.sefaria.org.il/Yevamot.2b?lang=he" rel="noopener">יבמות ב ע"ב</a>)</i></p>
+<p><b>בשלמא</b> מובן (בשלמא כך – מובן; אלא כך – קשה)<i> · בשלמא רביעה ראשונה לשאול שלישית להתענות שניה למאי (<a class="gold" href="https://www.sefaria.org.il/Taanit.6a?lang=he" rel="noopener">תענית ו ע"א</a>)</i></p>
+<p><b>בתר</b> אחרי<i> · בנותיך לשני בני בפרוטה מהו בתר נותן ומקבל אזלינן והאיכא ממונא או דילמא (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.7b?lang=he" rel="noopener">קידושין ז ע"ב</a>)</i></p>
+<p><b>בתרא</b> אחרון<i> · אפילו כי לא רבתה מצה נמי ניזיל בתר בתרא (<a class="gold" href="https://www.sefaria.org.il/Pesachim.7a?lang=he" rel="noopener">פסחים ז ע"א</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>ג <span>(13)</span></summary><div class="g25-list">
+<p><b>גב</b> חלק הגוף מהעורף עד השת אצל האדם ובעלי־חיים. אחורי הגוף באדם, ואצל בעלי־חיים בעלי רגליים, הצד העליון של הגוף כשהם עומדים על הקרקע / חלק עליון; מה שגבוה מעל סביבתו / שעליו מוסיפים דבר</p>
+<p><b>גבי</b> אצל, לגבי</p>
+<p><b>גברא</b> אדם<i> · שנים שדנו לדברי הכל אין דיניהם דין גברא אגברא קא רמית (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.6a?lang=he" rel="noopener">סנהדרין ו ע"א</a>)</i></p>
+<p><b>גברי</b> אנשים<i> · אדא בר מניומי ודלמא תרי גברי דהוי שמייהו עורבים מי לא כתיב ויהרגו (<a class="gold" href="https://www.sefaria.org.il/Chullin.5a?lang=he" rel="noopener">חולין ה ע"א</a>)</i></p>
+<p><b>גופא</b> עצם הדבר (חוזרים לבחון את הציטוט)<i> · גופא ויצאה חנם אלו ימי בגרות אין כסף אלו ימי נערות ולכתוב רחמנא נערות ולא (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.4a?lang=he" rel="noopener">קידושין ד ע"א</a>)</i></p>
+<p><b>גופא</b> עצם הדבר<i> · גופא אמר רב חסדא נעץ קנה ברשות היחיד (<a class="gold" href="https://www.sefaria.org.il/Shabbat.7b?lang=he" rel="noopener">שבת ז ע"ב</a>)</i></p>
+<p><b>גלוסקה</b> כִּכָּר לֶחֶם עֲשׂוּיָה קֶמַח הַסֹּלֶת</p>
+<p><b>גמ'</b> "גמרא" – מכאן מתחיל הדיון בגמרא על המשנה<i> · גמ' תנא היכא קאי דקתני מאימתי (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2a?lang=he" rel="noopener">ברכות ב ע"א</a>)</i></p>
+<p><b>גמר</b> למד<i> · וכסף מנא לן גמר קיחה קיחה משדה עפרון כתיב הכא כי יקח איש אשה וכתיב התם (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.2a?lang=he" rel="noopener">קידושין ב ע"א</a>)</i></p>
+<p><b>גמרא</b> כינוי נפוץ לדברי האמוראים בתלמוד / כינוי נפוץ לספר של תלמוד בבלי</p>
+<p><b>גר'</b> גְּרָם. אלפית הקילוגרם / גָּרַם / גרמא - תוצאה לא ישרה של מעשה</p>
+<p><b>גרסא דינקותא</b> דבר שאותו למד אדם בהיותו בגיל ילדות, ונחקק בזיכרונו חזק יותר מאשר לימודים שלמד בגיל מאוחר יותר</p>
+<p><b>גשפנקה</b> סגר האוטם את פיו של כלי קיבול / חותם, טבעת חותם / חותם רשמי של בעל סמכות (אדם או מוסד) למסמך, להתנהגות או לפעולה</p>
+</div></details>
+<details class="g25-letter"><summary>ד <span>(32)</span></summary><div class="g25-list">
+<p><b>דא עקא</b> זהו החיסרון שבדבר, זוהי הבעיה; עם זאת; עם כל הצער שבדבר; למרבה הצער / מארמית, מילולית: זו הצרה. מקור הביטוי בתלמוד הבבלי</p>
+<p><b>דאורייתא</b> מן התורה<i> · דרבנן ואת אמרת לי חמץ דאורייתא דעד הכא אסר רחמנא ועד הכא שרא (<a class="gold" href="https://www.sefaria.org.il/Pesachim.2b?lang=he" rel="noopener">פסחים ב ע"ב</a>)</i></p>
+<p><b>דאי</b> שאם<i> · בדין הוא דליתני הכי אלא דאי מפשת ליה דיבורא אתי למגזייה (<a class="gold" href="https://www.sefaria.org.il/Gittin.3a?lang=he" rel="noopener">גיטין ג ע"א</a>)</i></p>
+<p><b>דאיכא</b> שיש<i> · אבות מלאכות ארבעים חסר אחת אבות מכלל דאיכא תולדות (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.2a?lang=he" rel="noopener">בבא קמא ב ע"א</a>)</i></p>
+<p><b>דאמר</b> שאמר<i> · לה כר' יהודה בן בתירה דאמר רמיזי מיא (<a class="gold" href="https://www.sefaria.org.il/Taanit.2b?lang=he" rel="noopener">תענית ב ע"ב</a>)</i></p>
+<p><b>דאמר קרא</b> שאמר הפסוק<i> · יהודה אמר רב דאמר קרא ויצאה חנם אין כסף אין כסף לאדון זה אבל יש כסף לאדון אחר ומאן (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.3b?lang=he" rel="noopener">קידושין ג ע"ב</a>)</i></p>
+<p><b>דאמרי</b> שאומרים<i> · דבני בי כנישתא אחריתי איכא דאמרי משום פשיעותא ואיכא דאמרי משום צלויי (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.3b?lang=he" rel="noopener">בבא בתרא ג ע"ב</a>)</i></p>
+<p><b>דגמה</b> פרט המעיד על דברים הדומים לו; המושא לחיקוי</p>
+<p><b>דהא</b> שהרי<i> · דהא איתקש השבתת שאור לאכילת חמץ ואכילת חמץ לאכילת מצה (<a class="gold" href="https://www.sefaria.org.il/Pesachim.5a?lang=he" rel="noopener">פסחים ה ע"א</a>)</i></p>
+<p><b>דהאי</b> שזה<i> · מילי דהאי שטרא לחוד ומילי דהאי שטרא לחוד הכא נמי האי כספא לחוד והאי כספא לחוד (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.5a?lang=he" rel="noopener">קידושין ה ע"א</a>)</i></p>
+<p><b>דהוה</b> שהיה<i> · ההוא דהוה קא אזיל ואמר אכיף ימא אסיסני ביראתא (<a class="gold" href="https://www.sefaria.org.il/Pesachim.4a?lang=he" rel="noopener">פסחים ד ע"א</a>)</i></p>
+<p><b>דהוו</b> שהיו<i> · אתא איתרמי על בההוא פיתחא דהוו קיימין ביה כודנייתא חוורתא אמר מלאך המות (<a class="gold" href="https://www.sefaria.org.il/Chullin.7b?lang=he" rel="noopener">חולין ז ע"ב</a>)</i></p>
+<p><b>דהכא</b> שכאן<i> · ומהתם להתם ומהכא להתם מהני דהכא שבט והתם מחוקק (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.5a?lang=he" rel="noopener">סנהדרין ה ע"א</a>)</i></p>
+<p><b>דהכי</b> שכך<i> · סבר למשעייה בדהבא אמרו ליה רבנן שבקיה דהכי שפיר טפי דמיחזי כי אידוותא דימא (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.4a?lang=he" rel="noopener">בבא בתרא ד ע"א</a>)</i></p>
+<p><b>דהתם</b> ששם<i> · בחד ובחורבה חדתי דקאי בדברא דהתם משום חשד ליכא דהא אשה בדברא לא (<a class="gold" href="https://www.sefaria.org.il/Berakhot.3b?lang=he" rel="noopener">ברכות ג ע"ב</a>)</i></p>
+<p><b>דו"ר</b> דחילו ורחימו (יראה ואהבה)</p>
+<p><b>דוק ותשכח</b> אם תרצה לדעת, עליך לדקדק/לעיין שם / אם תעיין/תדקדק תמצא שהאמת כדבריי</p>
+<p><b>דוק מינה</b> דקדק והוצא מזה</p>
+<p><b>דחליל</b> בובה בדמות אדם שמעמידים בגן או בשדה כדי להפחיד ולהבריח ציפורים לבל ינקרו את הפירות וגידולי השדה / כינוי גנאי לאדם העומד מן הצד כגולם חסר-מוח</p>
+<p><b>די לחכימא ברמיזא</b> החכם מבין דברים נרמזים, הטיפש צריך שיבארו לו את הכל</p>
+<p><b>דידי</b> שלי<i> · מלבר גייז ליה חבריה ואמר דידי ודידיה הוא אי הכי השתא נמי לייף (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.4a?lang=he" rel="noopener">בבא בתרא ד ע"א</a>)</i></p>
+<p><b>דידיה</b> שלו<i> · לא קשיא הא במילי דידיה הא במילי דשמיא (<a class="gold" href="https://www.sefaria.org.il/Berakhot.7b?lang=he" rel="noopener">ברכות ז ע"ב</a>)</i></p>
+<p><b>דילמא</b> שמא<i> · מי אמרינן למלאכה קאמר לה או דילמא לגמרי קאמר לה (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.6b?lang=he" rel="noopener">קידושין ו ע"ב</a>)</i></p>
+<p><b>דירה</b> מעון, בית מגורים; בשימוש בן ימינו: כל אחת מיחידותיו של בית משותף, הכוללת חדר אחד או כמה חדרים באותה הקומה</p>
+<p><b>דכ"ע</b> דכולי עלמא. ארמית -של כל העולם</p>
+<p><b>דכתיב</b> שכתוב (פסוק)<i> · שיעורין דאורייתא נינהו דכתיב ארץ חטה ושעורה וגפן ותאנה ורמון ארץ זית שמן ודבש ואמר רב חנין כל (<a class="gold" href="https://www.sefaria.org.il/Sukkah.5b?lang=he" rel="noopener">סוכה ה ע"ב</a>)</i></p>
+<p><b>דלית</b> שאין<i> · אחא בר יעקב מי איכא דלית לי' יש אם למקרא והתניא בחלב אמו (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.4a?lang=he" rel="noopener">סנהדרין ד ע"א</a>)</i></p>
+<p><b>דלמא</b> שמא<i> · מיטב שדהו אמר רחמנא למעוטי דניזק או דלמא למעוטי דעלמא נמי (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.7b?lang=he" rel="noopener">בבא קמא ז ע"ב</a>)</i></p>
+<p><b>דנן</b> הזה, הזאת</p>
+<p><b>דרבנן</b> מדרבנן<i> · בעי והא שלשה גיטין פסולין דרבנן ולא בעי רבי אלעזר חתימה לשמה (<a class="gold" href="https://www.sefaria.org.il/Gittin.3b?lang=he" rel="noopener">גיטין ג ע"ב</a>)</i></p>
+<p><b>דתניא</b> ששנינו בברייתא (הוכחה)<i> · ואלא הא דתניא בשבעה דרכים בודקין את הזב ניתני שבע משום דקא בעי למיתני דרך ואשכחן דרך (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.2b?lang=he" rel="noopener">קידושין ב ע"ב</a>)</i></p>
+<p><b>דתנן</b> ששנינו<i> · לא קשיא הא רבי יוחנן בן נורי הא רבנן דתנן שלשת לוגין מים (<a class="gold" href="https://www.sefaria.org.il/Makkot.3b?lang=he" rel="noopener">מכות ג ע"ב</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>ה <span>(33)</span></summary><div class="g25-list">
+<p><b>ה"ה</b> הכי השתא</p>
+<p><b>ה"נ</b> הכא/הכי נמי (=כאן/כך גם) / הוה נמי (=היה גם)</p>
+<p><b>הא</b> הרי<i> · רגל הא אוקימנא תולדה דרגל כרגל בחצי נזק צרורות דהלכתא גמירי לה (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.3b?lang=he" rel="noopener">בבא קמא ג ע"ב</a>)</i></p>
+<p><b>הא בהא תליא</b> שני העניינים קשורים ותלויים זה בזה. האחד משפיע על מצב השני</p>
+<p><b>האי</b> זה<i> · ורבנן האי כריתות מאי עבדי ליה מיבעי ליה לדבר (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.5a?lang=he" rel="noopener">קידושין ה ע"א</a>)</i></p>
+<p><b>הארקה</b> חיבור חשמלי הנעשה בידי האדם, בין גוף מוליך חשמל לקרקע</p>
+<p><b>הגיב</b> ענה משהו בתשובה. התייחס לפנייה אליו / עושה פעולה כתוצאה מפעולתו של אחר / קורית בו תופעה שהיא תוצאה של מה שמופעל עליו</p>
+<p><b>הדדי</b> זה לזה<i> · וכל היכא דכי הדדי נינהו משתעי בלשון כבוד והא רוכבת ו"יושבת דכי הדדי נינהו וקאמר רוכבת (<a class="gold" href="https://www.sefaria.org.il/Pesachim.3b?lang=he" rel="noopener">פסחים ג ע"ב</a>)</i></p>
+<p><b>הדר</b> חזר<i> · ואף רב הדר ביה דאמר רב חננאל אמר רב מונה (<a class="gold" href="https://www.sefaria.org.il/Taanit.5a?lang=he" rel="noopener">תענית ה ע"א</a>)</i></p>
+<p><b>הה"נ</b> הוא הכא נמי (=כך גם)</p>
+<p><b>ההוא</b> אותו<i> · ההוא גברא דקא מצלי אחורי בי כנישתא ולא מהדר אפיה לבי כנישתא (<a class="gold" href="https://www.sefaria.org.il/Berakhot.6b?lang=he" rel="noopener">ברכות ו ע"ב</a>)</i></p>
+<p><b>הו"ל</b> הֲוָה לֵיהּ (היה לו)</p>
+<p><b>הוה</b> היה<i> · ודלמא סימנא הוה יהיב ליה בגויה אמר רב משרשיא דממסמס ליה מסמוסי (<a class="gold" href="https://www.sefaria.org.il/Chullin.4a?lang=he" rel="noopener">חולין ד ע"א</a>)</i></p>
+<p><b>הוה אמינא</b> הייתי אומר<i> · וצריכא דאי תנא דיני ממונות הוה אמינא דאפי' הודאות והלואות תנא גזילות וחבלות ואי (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.2b?lang=he" rel="noopener">סנהדרין ב ע"ב</a>)</i></p>
+<p><b>הוה אמינא</b> הייתי חושב<i> · תנא דיני ממונות הוה אמינא דאפי' הודאות והלואות תנא גזילות וחבלות ואי תנא גזילות וחבלות ולא קתני דיני ממונות (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.2b?lang=he" rel="noopener">סנהדרין ב ע"ב</a>)</i></p>
+<p><b>הוו</b> היו<i> · ודלמא גברי דיהושפט נמי לא הוו מעלו זבוח גברי דאחאב אכול גברי דיהושפט (<a class="gold" href="https://www.sefaria.org.il/Chullin.4b?lang=he" rel="noopener">חולין ד ע"ב</a>)</i></p>
+<p><b>היינו</b> זהו<i> · אי דאפקרינהו בין לרב ובין לשמואל היינו בור (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.3a?lang=he" rel="noopener">בבא קמא ג ע"א</a>)</i></p>
+<p><b>היכי</b> איך<i> · מה יעשו שני אחים כו' היכי אמרינן להו (<a class="gold" href="https://www.sefaria.org.il/Makkot.6a?lang=he" rel="noopener">מכות ו ע"א</a>)</i></p>
+<p><b>היכי דמי</b> באיזה מקרה מדובר<i> · היכי דמי אילימא דאמר ליה פרעתיך בזמני פשיטא בחזקת שנתן אלא לאו דאמר ליה פרעתיך בתוך (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.5b?lang=he" rel="noopener">בבא בתרא ה ע"ב</a>)</i></p>
+<p><b>הינו הך</b> אותו הדבר</p>
+<p><b>הך</b> זו<i> · מאי קא משמע לן דאמרינן דופן עקומה היינו הך (<a class="gold" href="https://www.sefaria.org.il/Sukkah.4a?lang=he" rel="noopener">סוכה ד ע"א</a>)</i></p>
+<p><b>הכא</b> כאן<i> · והא הכא כיון דתפיס אנן סהדי דמאי דתפיס הילך הוא וקתני (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.4a?lang=he" rel="noopener">בבא מציעא ד ע"א</a>)</i></p>
+<p><b>הכא במאי</b> כאן במה<i> · הכא במאי עסקינן לאחר שלמדו אי הכי יכול נמי (<a class="gold" href="https://www.sefaria.org.il/Gittin.5a?lang=he" rel="noopener">גיטין ה ע"א</a>)</i></p>
+<p><b>הכא במאי עסקינן</b> כאן במה מדובר (פתיחת תירוץ)<i> · לא הכא במאי עסקינן כגון דאתו לקמן כדתפיסו לה תרוייהו ואמרינן להו זילו פלוגו ונפקו והדר אתו כי (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.6a?lang=he" rel="noopener">בבא מציעא ו ע"א</a>)</i></p>
+<p><b>הכי</b> כך<i> · אי הכי הכופר בפקדון אמאי פסול לעדות נימא אשתמוטי קא משתמיט סבר עד דבחשנא ומשכחנא ליה (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.5b?lang=he" rel="noopener">בבא מציעא ה ע"ב</a>)</i></p>
+<p><b>הלכתא</b> ההלכה<i> · כי אתאי הלכתא לשערו כדרבה בר בר חנה דאמר רבה בר בר חנא נימא אחת קשורה חוצצת (<a class="gold" href="https://www.sefaria.org.il/Sukkah.6a?lang=he" rel="noopener">סוכה ו ע"א</a>)</i></p>
+<p><b>הלכתא</b> הלכה<i> · רבי יהושע היא וניסוך המים כל שבעה הלכתא גמירי לה (<a class="gold" href="https://www.sefaria.org.il/Taanit.3a?lang=he" rel="noopener">תענית ג ע"א</a>)</i></p>
+<p><b>הנדסה</b> מקצוע או עיסוק בתחומי הטכנולוגיה של הכנת תכניות, תכנון וביצוע של מבנים, מתקנים מכניים וחלקיהם, תהליכים כימיים, מחשבים ודומיהם / תכנון והכנה של תוצר בתחום הבנין והטכנולוגיה / גאומטריה</p>
+<p><b>הני</b> אלה<i> · ואי אשמעינן הני תרתי מחמירתא לקילתא אבל מקילתא לחמירתא אימא לא צריכא (<a class="gold" href="https://www.sefaria.org.il/Sukkah.7b?lang=he" rel="noopener">סוכה ז ע"ב</a>)</i></p>
+<p><b>הפוכי מטרתא למה לי</b> ביטוי המציין שדבר מסוים הוא מיותר מכיון שהוא אינו משנה את המציאות הנוכחית כלל</p>
+<p><b>השתא</b> עכשיו<i> · מיהא השתא מסרהיבנא דבמלתא דמצוה קא טרחנא כי הדרנא אתינא עיילנא לגבך (<a class="gold" href="https://www.sefaria.org.il/Chullin.7b?lang=he" rel="noopener">חולין ז ע"ב</a>)</i></p>
+<p><b>השתמש</b> עשה מעשה במשהו או במישהו על מנת להשיג את מטרתו או את הרצוי לו</p>
+<p><b>התם</b> שם<i> · תימא רבי יוסי בר' יהודה התם למעלה מי' הכא למטה מי' (<a class="gold" href="https://www.sefaria.org.il/Shabbat.5a?lang=he" rel="noopener">שבת ה ע"א</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>ו <span>(19)</span></summary><div class="g25-list">
+<p><b>ואי</b> ואם<i> · ואי לאו דעסוקין באותו ענין מנא ידעה מאי קאמר לה (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.6a?lang=he" rel="noopener">קידושין ו ע"א</a>)</i></p>
+<p><b>ואי אמרת</b> ואם תאמר<i> · ליתן מכאן ועד עשר שנים ואי אמרת שביעית משמטתו כולהו נמי בעו שלומי ליה (<a class="gold" href="https://www.sefaria.org.il/Makkot.3b?lang=he" rel="noopener">מכות ג ע"ב</a>)</i></p>
+<p><b>ואיבעית</b> ואם תרצה<i> · וגבי ציצית נמי איבעית אימא משום דמוכח ואיבעית אימא משום דמופנה (<a class="gold" href="https://www.sefaria.org.il/Yevamot.4b?lang=he" rel="noopener">יבמות ד ע"ב</a>)</i></p>
+<p><b>ואיתימא</b> ויש אומרים<i> · אמר רב פפא ואיתימא רב שימי בר אשי ואמרי לה כדי (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.2a?lang=he" rel="noopener">בבא מציעא ב ע"א</a>)</i></p>
+<p><b>ודאי</b> בוודאי</p>
+<p><b>והא</b> והרי (קושיה מדבר ידוע)<i> · איני והא כתיב וכל העם רואים את הקולת (<a class="gold" href="https://www.sefaria.org.il/Berakhot.6b?lang=he" rel="noopener">ברכות ו ע"ב</a>)</i></p>
+<p><b>והא</b> והרי<i> · והא יציאות קתני אמר רב אשי תנא הכנסה נמי הוצאה קרי לה (<a class="gold" href="https://www.sefaria.org.il/Shabbat.2b?lang=he" rel="noopener">שבת ב ע"ב</a>)</i></p>
+<p><b>והאי</b> וזה<i> · והאי בכוליה בעי דלודי ליה והאי דלא אודי אשתמוטי הוא דקא מישתמט מיניה סבר (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.3b?lang=he" rel="noopener">בבא מציעא ג ע"ב</a>)</i></p>
+<p><b>והאמר</b> והרי אמר (קושיה מדברי חכם)<i> · והאמר רב שמונה עשר חדשים גדלתי אצל רועה בהמה לידע איזה מום קבוע ואיזה מום (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.5b?lang=he" rel="noopener">סנהדרין ה ע"ב</a>)</i></p>
+<p><b>והאמר</b> והרי אמר<i> · וכי תימא הכי הוה מעשה והאמר מר (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.5a?lang=he" rel="noopener">סנהדרין ה ע"א</a>)</i></p>
+<p><b>והדר</b> ואחר כך<i> · בעלמא קני תנא אני מצאתיה והדר תנא כולה שלי דממשנה יתירה אשמעינן דראיה (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.2a?lang=he" rel="noopener">בבא מציעא ב ע"א</a>)</i></p>
+<p><b>והכא</b> וכאן<i> · רבוון דאילו התם חד זימנא והכא תלתא זימנין ודלמא הכא נמי חדא זימנא (<a class="gold" href="https://www.sefaria.org.il/Chullin.7a?lang=he" rel="noopener">חולין ז ע"א</a>)</i></p>
+<p><b>והכי</b> וכך<i> · והכי קא מיבעי ליה הני לישני לקידושי קאמר לה או דילמא למלאכה קאמר לה (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.6a?lang=he" rel="noopener">קידושין ו ע"א</a>)</i></p>
+<p><b>והני</b> ואלה<i> · לימא קסבר לפי שאין בקיאין לשמה והני גמירי (<a class="gold" href="https://www.sefaria.org.il/Gittin.6b?lang=he" rel="noopener">גיטין ו ע"ב</a>)</i></p>
+<p><b>והתם</b> ושם<i> · ומהכא להתם מהני דהכא שבט והתם מחוקק (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.5a?lang=he" rel="noopener">סנהדרין ה ע"א</a>)</i></p>
+<p><b>וצריכא</b> וצריך (שני הדינים נצרכים)<i> · וצריכא דאי אשמעינן מבוי משום דאיכא שתי דפנות מעלייתא אבל גבי פסי ביראות דליכא שתי (<a class="gold" href="https://www.sefaria.org.il/Sukkah.7b?lang=he" rel="noopener">סוכה ז ע"ב</a>)</i></p>
+<p><b>ורמינהו</b> וסותרים (מקשים מדבר אחר שסותר)<i> · חד שעורא הוא ורמינהו מאימתי מתחילין לקרות שמע בערבין משעה שקדש היום בערבי שבתות דברי רבי אליעזר רבי (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2b?lang=he" rel="noopener">ברכות ב ע"ב</a>)</i></p>
+<p><b>ותו</b> ועוד<i> · שיש בו כרת מי דחי ותו לא תעשה גרידא מנלן דדחי (<a class="gold" href="https://www.sefaria.org.il/Yevamot.3b?lang=he" rel="noopener">יבמות ג ע"ב</a>)</i></p>
+<p><b>ותו לא</b> ושוב לא, ולא עוד, ולא יותר / ולא יותר מזה / מארמית; ראה תּוּ. בספרות הרבנית של האחרונים מימי הביניים והלאה, רווחת הצורה "ותו לאו"</p>
+</div></details>
+<details class="g25-letter"><summary>ז <span>(2)</span></summary><div class="g25-list">
+<p><b>זבן</b> קנה; זבין: מכר</p>
+<p><b>זים</b> איבר הנשימה של בעלי החיים הימיים</p>
+</div></details>
+<details class="g25-letter"><summary>ח <span>(9)</span></summary><div class="g25-list">
+<p><b>חברה קדישא</b> חברה קדוֹשה / אנשים העוסקים בקבורת המת</p>
+<p><b>חד</b> אחד<i> · מי דמי התם חד איסורא הכא תרי איסורי מהו דתימא הואיל ואישתרי אישתרי (<a class="gold" href="https://www.sefaria.org.il/Yevamot.7b?lang=he" rel="noopener">יבמות ז ע"ב</a>)</i></p>
+<p><b>חדא</b> אחת<i> · לכתוב רחמנא תרתי ותיתי אידך מינייהו הדר אמר חדא מתרתי לא אתי (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.5b?lang=he" rel="noopener">בבא קמא ה ע"ב</a>)</i></p>
+<p><b>חוכא ואיטלולה</b> צחוק וליצנות עד כדי לעג</p>
+<p><b>חזו</b> ראו<i> · דכתיב וימכר את בכרתו ליעקב חזו מה כתיב ביה וישטם עשו את יעקב (<a class="gold" href="https://www.sefaria.org.il/Berakhot.7b?lang=he" rel="noopener">ברכות ז ע"ב</a>)</i></p>
+<p><b>חזי</b> רואה<i> · וסופר בעלייה הא לא קא חזי ליה אלא לאו כגון דשמע קן קולמוסא (<a class="gold" href="https://www.sefaria.org.il/Gittin.6a?lang=he" rel="noopener">גיטין ו ע"א</a>)</i></p>
+<p><b>חלט</b> הביא לידי מצב קבוע, עשה שיהיה סופי ולא ניתן לשנוי, קבע קביעה סופית / נתן מאכל במים רותחים, או במשקה חריף מאוד, במטרה לעצור את אותו מהשפעות ושינויים / נתן מאכל או כלי בנוזלים רותחים למטרת בישול מהיר או למטרת נקיון</p>
+<p><b>חמרא</b> יין<i> · איכא דאמרי הדר חלא והוה חמרא ואיכא דאמרי אייקר חלא ואיזדבן בדמי דחמרא (<a class="gold" href="https://www.sefaria.org.il/Berakhot.5b?lang=he" rel="noopener">ברכות ה ע"ב</a>)</i></p>
+<p><b>חסה</b> חסת התרבות (שם מדעי: Lactuca sativa), ירק־גינה שעליו ירוקים או סגולים ונאכלים טריים / סוג בוטני Lactuca ממשפחת המורכבים ובו כמה מיני בר וזנים רבים של חסה תרבותית, (1) לעיל</p>
+</div></details>
+<details class="g25-letter"><summary>ט <span>(10)</span></summary><div class="g25-list">
+<p><b>טב למיתב טן דו מלמיתב ארמלו</b> טוב לשבת טן דו מלשבת באלמנות. אמירה בשבח הזוגיות והישיבה בצוותא</p>
+<p><b>טבין ותקילין</b> כסף טוב, מזומן, המחיר המלא</p>
+<p><b>טובא</b> הרבה<i> · שלח ליה קא מצערי לי טובא ולא מצינא דאיקום בהו שלח ליה דום (<a class="gold" href="https://www.sefaria.org.il/Gittin.7a?lang=he" rel="noopener">גיטין ז ע"א</a>)</i></p>
+<p><b>טוביה חטא וזיגוד מינגד</b> מצב שבו אדם מסויים חוטא, ואדם אחר נענש</p>
+<p><b>טיוטה</b> נוסח ראשוני, שרבוט התחלתי</p>
+<p><b>טין</b> טיט / בֹּץ, משקע בוצי דק גרגר / מרכיב הקרקע שהוא גרגרים שקטרם 2 עד 60 מיקרומטר</p>
+<p><b>טעמא</b> הטעם, הנימוק</p>
+<p><b>טפי</b> יותר<i> · אי הוו סנו טפי הוו גמירי דבר אחר מה שלשה משקין (<a class="gold" href="https://www.sefaria.org.il/Taanit.7b?lang=he" rel="noopener">תענית ז ע"ב</a>)</i></p>
+<p><b>טרוניא</b> עלילה / טענה כלפי מישהו; תלונה; תרעומת</p>
+<p><b>טרין</b> קערה או צלחת המשמשת להגשת מזון ומשקאות</p>
+</div></details>
+<details class="g25-letter"><summary>י <span>(5)</span></summary><div class="g25-list">
+<p><b>יגר שהדותא</b> גלעד</p>
+<p><b>יהיב</b> נותן</p>
+<p><b>יומא</b> יום<i> · כיון שרבו ימי מצה עילויה אמרינן כל יומא ויומא נהמא חמימא אפה ושדא עילויה ועפשא טפי (<a class="gold" href="https://www.sefaria.org.il/Pesachim.7a?lang=he" rel="noopener">פסחים ז ע"א</a>)</i></p>
+<p><b>יש"ר</b> "יהא שמיה רבה". (ארמית "יהא שמו הגדול". תחילת ברכה מרכזית מתוך הקדיש)</p>
+<p><b>יתבי</b> יושבים<i> · סברי בניה בסוכה מעליא הוו יתבי ואיהי יתבה בקיטוניות משום צניעותא ומשום הכי (<a class="gold" href="https://www.sefaria.org.il/Sukkah.3a?lang=he" rel="noopener">סוכה ג ע"א</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>כ <span>(20)</span></summary><div class="g25-list">
+<p><b>כ"ע</b> כולי עלמא (כֻּלֵּי עָלְמָא, כל העולם)</p>
+<p><b>כדאמר</b> כמו שאמר<i> · דנפישין מילי משתעי בלשון קצרה כדאמר רב הונא אמר רב ואמרי לה אמר (<a class="gold" href="https://www.sefaria.org.il/Pesachim.3b?lang=he" rel="noopener">פסחים ג ע"ב</a>)</i></p>
+<p><b>כדאמרי</b> כמו שאומרים<i> · ורבי יונתן לישנא דעלמא נקט כדאמרי אינשי מאן דאית ליה דינא ליקרב לגבי דיינא (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.3b?lang=he" rel="noopener">סנהדרין ג ע"ב</a>)</i></p>
+<p><b>כדבעי</b> כמבוקש, כדרוש, כראוי, כמו שצריך</p>
+<p><b>כדלהלן</b> באופן המתואר להלן</p>
+<p><b>כדלקמן</b> להלן, לפי המופיע מטה</p>
+<p><b>כדתניא</b> כמו ששנינו בברייתא<i> · כדתניא לא יסור שבט מיהודה אלו ראשי גליות שבבבל שרודין את ישראל בשבט ומחוקק מבין (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.5a?lang=he" rel="noopener">סנהדרין ה ע"א</a>)</i></p>
+<p><b>כה"ג</b> כהאי גוונא. כי האי גוונא. (ארמית -בזה הגון =בזה האופן)</p>
+<p><b>כולהו</b> כולם<i> · והכרמלית אטו כולהו נמי לאו כרמלית נינהו כי אתא רב דימי אמר רבי יוחנן (<a class="gold" href="https://www.sefaria.org.il/Shabbat.7a?lang=he" rel="noopener">שבת ז ע"א</a>)</i></p>
+<p><b>כולי</b> כל<i> · הני מילי בריכסא אבל בטינא לא בעי כולי האי (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.3a?lang=he" rel="noopener">בבא בתרא ג ע"א</a>)</i></p>
+<p><b>כוליה</b> כולו<i> · מי קא שביק לי מידי מיניה הא קא גניב ליה כוליה (<a class="gold" href="https://www.sefaria.org.il/Berakhot.5b?lang=he" rel="noopener">ברכות ה ע"ב</a>)</i></p>
+<p><b>כי איתמר</b> כשנאמר (בהקשר אחר)<i> · אלא כי איתמר ותנא תונא אאידך דרבי חייא איתמר דאמר ר' חייא מנה לי בידך והלה אומר (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.4a?lang=he" rel="noopener">בבא מציעא ד ע"א</a>)</i></p>
+<p><b>כי האי</b> כמו זה<i> · זימנין הוו יתבי קמיה דרבי יוחנן אתא כי האי מעשה לקמייהו אמר ריש לקיש הוחזקה זו (<a class="gold" href="https://www.sefaria.org.il/Makkot.5b?lang=he" rel="noopener">מכות ה ע"ב</a>)</i></p>
+<p><b>כיל</b> התאים את הוראת מכשיר המדידה למִדָּה הנמדדת; כִּוֵּן את מכשיר המדידה כך שיראה את המִדָּה הנכונה / סִמֵּן ביחידות מִדָּה את התצוגה של מכשיר מדידה</p>
+<p><b>כל בר בי רב</b> כל אדם, כל אחד ואחד</p>
+<p><b>כל דעביד רחמנא לטב עביד</b> כל דבר שעושה הקדוש ברוך הוא, הוא לטובה</p>
+<p><b>כמאן</b> כמי (כאילו)<i> · לא מחייב רבי אלא ברשות היחיד מקורה דאמרינן ביתא כמאן דמליא דמיא אבל שאינו מקורה לא (<a class="gold" href="https://www.sefaria.org.il/Shabbat.5a?lang=he" rel="noopener">שבת ה ע"א</a>)</i></p>
+<p><b>כמתה</b> כובע עגול ושטוח הנחבש לרוב על ידי חיילים בצבא</p>
+<p><b>כרכשת</b> הַחֵלֶק הָאָרֹךְ בְּיוֹתֵר בַּמְּעִי הַגַּס, מִן המעי העיוור ועד החלחולת</p>
+<p><b>כתיב</b> כתוב<i> · נהי דלענין ייבום אתיין מדרשא עיקר איסורייהו בהדיא כתיב בהו בתו עיקר איסורא מדרשא (<a class="gold" href="https://www.sefaria.org.il/Yevamot.3a?lang=he" rel="noopener">יבמות ג ע"א</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>ל <span>(33)</span></summary><div class="g25-list">
+<p><b>ל"ל</b> לית ליה, לית לן, (ארמית-אין לו, אין לה, אין לנו)</p>
+<p><b>ל"ק</b> לא קשיא. (ארמית- לא קשה)</p>
+<p><b>לא מיניה ולא מקצתיה</b> אף לא קצת ממנה. היום משתמשים בביטוי לשלילת אמירה של הזולת. במקרה זה, משמעות הביטוי תהא "אין האמירה נכונה ואפילו חלק ממנה אינו נכון"</p>
+<p><b>לא פליגי</b> לא חולקים<i> · על ביעור חמץ ב"לבער כולי עלמא לא פליגי דודאי להבא משמע (<a class="gold" href="https://www.sefaria.org.il/Pesachim.7a?lang=he" rel="noopener">פסחים ז ע"א</a>)</i></p>
+<p><b>לא צריכא</b> לא נצרכה אלא למקרה מסוים<i> · ואמר מר עלה לא צריכא דביומי ניסן יקרא ארעתא וביומי תשרי זל ארעתא (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.7b?lang=he" rel="noopener">בבא קמא ז ע"ב</a>)</i></p>
+<p><b>לא קשיא</b> אין קושי (פתיחת תירוץ)<i> · אמר אביי לא קשיא כאן בארץ ישראל כאן בחוצה לארץ (<a class="gold" href="https://www.sefaria.org.il/Makkot.7a?lang=he" rel="noopener">מכות ז ע"א</a>)</i></p>
+<p><b>לא קשיא</b> אין קושי<i> · קשיא רוחות ארוחות קשיא עבים אעבים עבים אעבים לא קשיא הא בחרפי הא באפלי (<a class="gold" href="https://www.sefaria.org.il/Taanit.3b?lang=he" rel="noopener">תענית ג ע"ב</a>)</i></p>
+<p><b>לא קשיין</b> אינם קשים<i> · קראי אהדדי לא קשיין הכא דבתורה קאי ותורה איקרי לשון נקבה דכתיב (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.2b?lang=he" rel="noopener">קידושין ב ע"ב</a>)</i></p>
+<p><b>לא שנא</b> אין הבדל<i> · דומיא דרגל מה רגל לא שנא מכליא קרנא ולא שנא לא מכליא קרנא (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.3a?lang=he" rel="noopener">בבא קמא ג ע"א</a>)</i></p>
+<p><b>לאו מילתא</b> אינו דבר<i> · הדר אמר אביי לאו מילתא היא דאמרי דספיקא לאו בר עשורי היא דתנן (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.6b?lang=he" rel="noopener">בבא מציעא ו ע"ב</a>)</i></p>
+<p><b>לאתויי</b> להביא<i> · רבא אמר לאתויי בור המתגלגל ברגלי אדם וברגלי בהמה (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.6a?lang=he" rel="noopener">בבא קמא ו ע"א</a>)</i></p>
+<p><b>לגין</b> כד, בקבוק</p>
+<p><b>לגמרי</b> בהחלט, לחלוטין, באופן מלא, עד הסוף, בתכלית / הבעת אישור והסכמה שלמה עם בן השיח, עם הנאמר בשיחה</p>
+<p><b>להו</b> להם, אותם</p>
+<p><b>לטעמיה</b> לשיטתו<i> · רבא מתרץ לטעמיה דכולי עלמא לפי שאין עדים מצויין לקיימו (<a class="gold" href="https://www.sefaria.org.il/Gittin.4a?lang=he" rel="noopener">גיטין ד ע"א</a>)</i></p>
+<p><b>ליה</b> לו, אותו</p>
+<p><b>ליכא</b> אין<i> · בתר נותן ומקבל אזלינן והאיכא ממונא או דילמא בתר דידהו אזלינן והא ליכא תיקו (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.7b?lang=he" rel="noopener">קידושין ז ע"ב</a>)</i></p>
+<p><b>ליליא</b> לילה<i> · אלא אמר רבא תרי נשפי הוו נשף ליליא ואתי יממא נשף יממא ואתי ליליא (<a class="gold" href="https://www.sefaria.org.il/Berakhot.3b?lang=he" rel="noopener">ברכות ג ע"ב</a>)</i></p>
+<p><b>לימא</b> האם נאמר?<i> · לימא מתני' דלא כסומכוס דאי כסומכוס האמר ממון (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.2b?lang=he" rel="noopener">בבא מציעא ב ע"ב</a>)</i></p>
+<p><b>לית</b> אין<i> · יוחנן דבר תורה אפי' עשה לית ביה (<a class="gold" href="https://www.sefaria.org.il/Yevamot.7b?lang=he" rel="noopener">יבמות ז ע"ב</a>)</i></p>
+<p><b>לית דין ולית דין</b> שחרור הרסן, מצב בו כל אחד עושה כחפץ לבו ללא התחשבות בכללים</p>
+<p><b>לית ליה</b> אין לו<i> · והא תנא דבי רבי ישמעאל לית ליה דרבא (<a class="gold" href="https://www.sefaria.org.il/Yevamot.4b?lang=he" rel="noopener">יבמות ד ע"ב</a>)</i></p>
+<p><b>לכל מאן דבעי</b> לכל מי שחפץ, לכל המעוניין / נוסח שמופיע בראש מסמך (אישור, המלצה, תעודה, ...) ללא נמען מסוים: המסמך ממוען לכל מי ששואל, לכל מי שמעוניין</p>
+<p><b>למאי נפקא מינה</b> למה זה חשוב<i> · למאי נפקא מינה למיקרי קריאת שמע למאן דגני בבית אפל ולא ידע זמן קריאת שמע אימת (<a class="gold" href="https://www.sefaria.org.il/Berakhot.3a?lang=he" rel="noopener">ברכות ג ע"א</a>)</i></p>
+<p><b>למה לי</b> למה צריך (שאלה על מילה מיותרת)<i> · גמ' למה לי למתנא זה אומר אני מצאתיה וזה אומר אני מצאתיה זה אומר כולה שלי וזה (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.2a?lang=he" rel="noopener">בבא מציעא ב ע"א</a>)</i></p>
+<p><b>למה לי</b> למה צריך<i> · דאמר כממון דמי לא ימצא למה לי איצטריך סלקא דעתך אמינא הואיל וכי איתיה (<a class="gold" href="https://www.sefaria.org.il/Pesachim.6a?lang=he" rel="noopener">פסחים ו ע"א</a>)</i></p>
+<p><b>למעוטי</b> למעט<i> · מניינא דרישא למעוטי חופה ולרב הונא דאמר חופה קונה מקל וחומר למעוטי מאי (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.3a?lang=he" rel="noopener">קידושין ג ע"א</a>)</i></p>
+<p><b>לעולם</b> באמת, בעצם (חוזרים להנחה הראשונה ומעמידים אותה)<i> · רבא אמר לעולם לא תיפוך וארישא קאי שלך אי אתה רואה אבל אתה רואה של אחרים ושל (<a class="gold" href="https://www.sefaria.org.il/Pesachim.5b?lang=he" rel="noopener">פסחים ה ע"ב</a>)</i></p>
+<p><b>לפום גמלא שחנא</b> מילולית: לפי הגמל – המשא. מטעינים את הגמלים החזקים במשא רב, שכן ביכולתם לסחוב יותר</p>
+<p><b>לפום צערא אגרא</b> לפי הצער - השכר. השכר נמדד לפי כמות הצער והיגיעה בדבר</p>
+<p><b>לקמיה</b> לפניו<i> · אושפיזכניה דרב אתא לקמיה לדינא אמר לו לאו אושפיזכני את אמר לו (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.7b?lang=he" rel="noopener">סנהדרין ז ע"ב</a>)</i></p>
+<p><b>לקמן</b> הפנייה לנכתב אחרי, בהמשך (בספר או מאמר)</p>
+<p><b>לתני</b> שישנה<i> · מאי שנא דתני בערבית ברישא לתני דשחרית ברישא (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2a?lang=he" rel="noopener">ברכות ב ע"א</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>מ <span>(64)</span></summary><div class="g25-list">
+<p><b>מאי</b> מה (פתיחת שאלה)<i> · תולדה דקרן מאי היא נגיפה נשיכה רביצה ובעיטה (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.2b?lang=he" rel="noopener">בבא קמא ב ע"ב</a>)</i></p>
+<p><b>מאי</b> מה<i> · מאי שנא גבי סוכה דתני פסולה ומאי שנא גבי מבוי דתני תקנתא (<a class="gold" href="https://www.sefaria.org.il/Sukkah.2a?lang=he" rel="noopener">סוכה ב ע"א</a>)</i></p>
+<p><b>מאי בינייהו</b> מה ההבדל ביניהם<i> · ואמרינן מאי בינייהו ואמר רב המנונא מומר לאכול חלב והביא (<a class="gold" href="https://www.sefaria.org.il/Chullin.5b?lang=he" rel="noopener">חולין ה ע"ב</a>)</i></p>
+<p><b>מאי טעמא</b> מה הטעם<i> · ורב מאי טעמא לא אמר כשמואל אמר לך מי קתני נבעה (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.3b?lang=he" rel="noopener">בבא קמא ג ע"ב</a>)</i></p>
+<p><b>מאי נפקא מינה</b> מה יוצא ממנה? מה אפשר ללמוד ממה שנאמר, או ממה שנעשה? / מה ההבדל בין שתי אפשרויות</p>
+<p><b>מאי קמ"ל</b> מה מחדש לנו<i> · מאי קמ"ל דכי לית ביה דין חלוקה כי רצו פליגי תנינא אימתי בזמן שאין שניהם רוצים (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.3a?lang=he" rel="noopener">בבא בתרא ג ע"א</a>)</i></p>
+<p><b>מאי שנא</b> מה שונה (שאלה על ההבדל)<i> · מאי שנא שן דיש הנאה להזיקו וממונך ושמירתו עליך הני נמי יש הנאה להזיקן וממונך ושמירתן (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.3a?lang=he" rel="noopener">בבא קמא ג ע"א</a>)</i></p>
+<p><b>מאי שנא</b> מה שונה<i> · מאי שנא גבי אדם דכתיב כי יגח ומאי שנא גבי בהמה דכתיב כי יגף (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.2b?lang=he" rel="noopener">בבא קמא ב ע"ב</a>)</i></p>
+<p><b>מאיגרא רמא לבירא עמיקתא</b> לשון משל לנפילתו של אדם משיא ההצלחה עד לעמקי השפל</p>
+<p><b>מגביה</b> אָלוּם</p>
+<p><b>מהדורה</b> הדפסה ראשונה או מחודשת של ספר / כלל העותקים המודפסים בהדפסה אחת</p>
+<p><b>מהכא</b> מכאן<i> · רב הונא אמר מהכא על פני הכפורת קדמה ואין פנים פחות מטפח (<a class="gold" href="https://www.sefaria.org.il/Sukkah.5a?lang=he" rel="noopener">סוכה ה ע"א</a>)</i></p>
+<p><b>מהתם</b> משם<i> · מה להנך שכן הכשר מצוה הכשר מצוה תיפוק לי מהתם (<a class="gold" href="https://www.sefaria.org.il/Yevamot.6a?lang=he" rel="noopener">יבמות ו ע"א</a>)</i></p>
+<p><b>מורסה</b> מקום בגוף שמתאספת בו מוגלה עקב זיהום חידקי, וסביבו ריקמה מודלקת</p>
+<p><b>מחד גיסא ואידך גיסא</b> שני שיקולים. מצד אחד נראה כך ומצד שני אחרת</p>
+<p><b>מי</b> האם<i> · מי דמי התם כלל באיסור ופרט באיסור הכא (<a class="gold" href="https://www.sefaria.org.il/Yevamot.7a?lang=he" rel="noopener">יבמות ז ע"א</a>)</i></p>
+<p><b>מי לימא</b> האם נאמר<i> · סיפא ודאי פליגא אמתניתין רישא מי לימא פליגא אמתניתין (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2b?lang=he" rel="noopener">ברכות ב ע"ב</a>)</i></p>
+<p><b>מיא</b> מים</p>
+<p><b>מיבעי</b> צריך<i> · מזמור לדוד בברחו מפני אבשלום בנו מזמור לדוד קינה לדוד מיבעי ליה (<a class="gold" href="https://www.sefaria.org.il/Berakhot.7b?lang=he" rel="noopener">ברכות ז ע"ב</a>)</i></p>
+<p><b>מיבעיא</b> האם צריך לומר?<i> · השתא מיגזל גזלה חלופי מיבעיא אמר רב יוסף התם נמי מוריא ואמרה תורא מדישיה קאכיל (<a class="gold" href="https://www.sefaria.org.il/Chullin.6b?lang=he" rel="noopener">חולין ו ע"ב</a>)</i></p>
+<p><b>מיגו</b> מתוך<i> · ואלא הא דאמר רב נחמן משביעין אותו שבועת היסת נימא מיגו דחשיד אממונא חשיד אשבועתא (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.6a?lang=he" rel="noopener">בבא מציעא ו ע"א</a>)</i></p>
+<p><b>מידי</b> דבר<i> · מיטב שדהו ומיטב כרמו ישלם מיטב אין מידי אחרינא לא (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.7a?lang=he" rel="noopener">בבא קמא ז ע"א</a>)</i></p>
+<p><b>מילי</b> דברים<i> · דהני מילי בית דלמהוי קאי יהבינא ליה חצר האי (<a class="gold" href="https://www.sefaria.org.il/Sukkah.3b?lang=he" rel="noopener">סוכה ג ע"ב</a>)</i></p>
+<p><b>מילתא</b> דבר<i> · וליהדריה לטל דברכה משום דלא מינכרא מילתא (<a class="gold" href="https://www.sefaria.org.il/Taanit.3b?lang=he" rel="noopener">תענית ג ע"ב</a>)</i></p>
+<p><b>מילתא דעבידא לאיגלויי</b> דבר שסופו להתגלות</p>
+<p><b>מינה</b> ממנה<i> · מאי שנא אור שמונים ואחד מיום שמונים ואחד שמע מינה אור אורתא הוא שמע מינה (<a class="gold" href="https://www.sefaria.org.il/Pesachim.3a?lang=he" rel="noopener">פסחים ג ע"א</a>)</i></p>
+<p><b>מיניה</b> ממנו<i> · ואי סלקא דעתיך לא קבלה מיניה לישני ליה כאן כשישראל עומד על גביו (<a class="gold" href="https://www.sefaria.org.il/Chullin.6a?lang=he" rel="noopener">חולין ו ע"א</a>)</i></p>
+<p><b>מינייהו</b> מהם<i> · אלא כגון דאיתזום חד מינייהו דמשלם פלגא דידיה ומי משלם והא תניא (<a class="gold" href="https://www.sefaria.org.il/Makkot.3a?lang=he" rel="noopener">מכות ג ע"א</a>)</i></p>
+<p><b>מיתיבי</b> מקשים (מתוך משנה או ברייתא)<i> · מיתיבי הבקר אור והאנשים שולחו אלמא אור יממא הוא מי כתיב האור בקר הבקר אור (<a class="gold" href="https://www.sefaria.org.il/Pesachim.2a?lang=he" rel="noopener">פסחים ב ע"א</a>)</i></p>
+<p><b>מיתיבי</b> מקשים מברייתא<i> · מיתיבי לאור יקום רוצח יקטל עני ואביון ובלילה יהי כגנב (<a class="gold" href="https://www.sefaria.org.il/Pesachim.2a?lang=he" rel="noopener">פסחים ב ע"א</a>)</i></p>
+<p><b>מכדי</b> הרי<i> · גמ׳ מכדי כולהו מאחות אשה ילפינן ליתני אחות אשה ברישא (<a class="gold" href="https://www.sefaria.org.il/Yevamot.2b?lang=he" rel="noopener">יבמות ב ע"ב</a>)</i></p>
+<p><b>מלה בסלע משתוקא בתרין</b> השתיקה עדיפה פי שנים על הדיבור</p>
+<p><b>מלעיל</b> בדיבור, הטעמת ההברה לפני האחרונה</p>
+<p><b>מלעיל דמלעיל</b> בדיבור, הטעמת ההברה השנייה לפני האחרונה</p>
+<p><b>מלרע</b> בדיבור, הטעמת ההברה האחרונה</p>
+<p><b>מלתא</b> דבר<i> · אי איכא מאן דשמיע עלי מלתא לימא אמרו ליה הכי שמיע לן דלא (<a class="gold" href="https://www.sefaria.org.il/Berakhot.5b?lang=he" rel="noopener">ברכות ה ע"ב</a>)</i></p>
+<p><b>מלתא אגב</b> דבר דרך אגב<i> · מלתא אגב אורחיה קמשמע לן כהנים אימת קא אכלי בתרומה משעת צאת הכוכבים (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2a?lang=he" rel="noopener">ברכות ב ע"א</a>)</i></p>
+<p><b>ממאי</b> מנין (ממה אתה מסיק)<i> · ממאי דבריש ירחא קאי דילמא בארבעה בירחא או בחמשה בירחא קאי (<a class="gold" href="https://www.sefaria.org.il/Pesachim.6b?lang=he" rel="noopener">פסחים ו ע"ב</a>)</i></p>
+<p><b>ממאי</b> מנין<i> · הכל דיעבד אלא הכל דהכא ממאי דלכתחלה הוא דתקשי לך דלמא דיעבד הוא (<a class="gold" href="https://www.sefaria.org.il/Chullin.2b?lang=he" rel="noopener">חולין ב ע"ב</a>)</i></p>
+<p><b>ממונא</b> ממון<i> · ואי אשמועינן ממונא משום דאיתיהיב למחילה אבל קידושין אימא לא צריכא (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.7a?lang=he" rel="noopener">קידושין ז ע"א</a>)</i></p>
+<p><b>מנא</b> מניין<i> · שלחו ליה למר עוקבא זמרא מנא לן דאסיר שרטט וכתב להו אל תשמח (<a class="gold" href="https://www.sefaria.org.il/Gittin.7a?lang=he" rel="noopener">גיטין ז ע"א</a>)</i></p>
+<p><b>מנא הני מילי</b> מניין הדברים האלה (מקור)<i> · לאור הנר וכו' מנא הני מילי אמר רב חסדא למדנו מציאה ממציאה ומציאה מחיפוש וחיפוש מחיפוש וחיפוש מנרות ונרות מנר (<a class="gold" href="https://www.sefaria.org.il/Pesachim.7b?lang=he" rel="noopener">פסחים ז ע"ב</a>)</i></p>
+<p><b>מנא הני מילי</b> מניין הדברים<i> · לאור הנר וכו׳ מנא הני מילי אמר רב חסדא למדנו מציאה ממציאה ומציאה (<a class="gold" href="https://www.sefaria.org.il/Pesachim.7b?lang=he" rel="noopener">פסחים ז ע"ב</a>)</i></p>
+<p><b>מנא ליה</b> מניין לו<i> · שאינה מתגרשת בכסף מנא ליה אמר קרא ספר כריתות ספר כורתה ואין דבר אחר כורתה (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.5a?lang=he" rel="noopener">קידושין ה ע"א</a>)</i></p>
+<p><b>מנה</b> כמות סופית בדידה / (בפרט), כמות של מזון; פרק של ארוחה שלמה / תוצאת פעולת החילוק</p>
+<p><b>מנה"מ</b> מניין הדברים (קיצור)<i> · מנה"מ דת"ר אשה אל אחותה לא תקח לצרור לגלות ערותה עליה בחייה עליה מה (<a class="gold" href="https://www.sefaria.org.il/Yevamot.3b?lang=he" rel="noopener">יבמות ג ע"ב</a>)</i></p>
+<p><b>מנלן</b> מניין לנו<i> · ויורה גופיה מנלן דכתיב ובני ציון גילו ושמחו בה' אלהיכם כי נתן לכם את המורה לצדקה ויורד (<a class="gold" href="https://www.sefaria.org.il/Taanit.6a?lang=he" rel="noopener">תענית ו ע"א</a>)</i></p>
+<p><b>מסתברא</b> מסתבר<i> · אלא מסתברא דכי קא ממעט (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.3b?lang=he" rel="noopener">קידושין ג ע"ב</a>)</i></p>
+<p><b>מעיקרא</b> מתחילה<i> · וחילים יגבר ויתרון הכשיר חכמה כל שכן אם הוכשרו מעשיהן מעיקרא (<a class="gold" href="https://www.sefaria.org.il/Taanit.7b?lang=he" rel="noopener">תענית ז ע"ב</a>)</i></p>
+<p><b>מצי</b> יכול<i> · דלא מצי אמר ליה תא את גבי מזיבורית אלא גבי ממיטב (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.6b?lang=he" rel="noopener">בבא קמא ו ע"ב</a>)</i></p>
+<p><b>מציעתא</b> אמצע (החלק האמצעי)<i> · לכל התורה כולה מציעתא מומר לדבר אחד (<a class="gold" href="https://www.sefaria.org.il/Chullin.5a?lang=he" rel="noopener">חולין ה ע"א</a>)</i></p>
+<p><b>מציעתא</b> אמצע<i> · רישא מומר לכל התורה כולה מציעתא מומר לדבר אחד (<a class="gold" href="https://www.sefaria.org.il/Chullin.5a?lang=he" rel="noopener">חולין ה ע"א</a>)</i></p>
+<p><b>מקדמת דנא</b> מקודם לזה, מלפני זה, לפני כן / מאז ומתמיד, מלפני זמן רב</p>
+<p><b>מר</b> טַעֲמוֹ הָיָה מַר / צַר לוֹ, סָבַל מִצַּעַר</p>
+<p><b>מרן</b> כינוי לרב גדול, מנהיג קהילה</p>
+<p><b>מרעין בישין</b> מחלות רעות / בהשאלה צרות, תקלות, קשיים</p>
+<p><b>משו"ה</b> משום הכי</p>
+<p><b>משכנתה</b> הלוואה הניתנת ללווה תמורת שעבוד עד לפירעון החוב / משכון של נכסי דלא ניידי תמורת הלוואה כספית גדולה / אשראי לצרכי דיור הנמכר בידי המדינה באמצעות סוכניה הפיננסיים, קרי הבנקים</p>
+<p><b>משמיה</b> בשמו<i> · שמעת מילי מבר נפחא ולא אמרת לי משמיה (<a class="gold" href="https://www.sefaria.org.il/Makkot.5b?lang=he" rel="noopener">מכות ה ע"ב</a>)</i></p>
+<p><b>מתחל</b> מעטפת, כעין עלה, סביב התפרחת של כמה מיני צמחים</p>
+<p><b>מתני'</b> "משנה" – פתיחה של קטע המשנה<i> · מתני' שנים אוחזין בטלית זה אומר אני מצאתיה וזה אומר אני מצאתיה (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.2a?lang=he" rel="noopener">בבא מציעא ב ע"א</a>)</i></p>
+<p><b>מתניתין</b> משנתנו<i> · אמר רבינא מתניתין נמי דיקא דקתני יציאות וקא מפרש הכנסה לאלתר (<a class="gold" href="https://www.sefaria.org.il/Shabbat.2b?lang=he" rel="noopener">שבת ב ע"ב</a>)</i></p>
+<p><b>מתקיף</b> מקשה<i> · מתקיף לה רב פפא הניחא לרבנן דאמרי צדי רשות הרבים לאו כרשות הרבים דמי (<a class="gold" href="https://www.sefaria.org.il/Shabbat.6a?lang=he" rel="noopener">שבת ו ע"א</a>)</i></p>
+<p><b>מתקיף לה</b> מקשה על כך<i> · מתקיף לה רב ששת וכי אומרים לו לאדם חטא כדי שיזכה חבירך (<a class="gold" href="https://www.sefaria.org.il/Shabbat.4a?lang=he" rel="noopener">שבת ד ע"א</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>נ <span>(11)</span></summary><div class="g25-list">
+<p><b>נחותי ימא</b> יורדי ים; ספנים המפליגים אל ארצות הים</p>
+<p><b>ניהו</b> הוא<i> · מאי ניהו דלא עשו מעשה היינו דרבה אימא וכן אמר רב נחמן (<a class="gold" href="https://www.sefaria.org.il/Makkot.3a?lang=he" rel="noopener">מכות ג ע"א</a>)</i></p>
+<p><b>ניחא</b> נוח<i> · אמר ליה גלית דעתך דמינח ניחא לך לא יהא אלא עיזא בעלמא מי לא בעי נטירותא (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.5a?lang=he" rel="noopener">בבא בתרא ה ע"א</a>)</i></p>
+<p><b>נים ולא נים</b> שינה לא עמוקה, מצב ביניים בין שינה לעירות</p>
+<p><b>נימא</b> נאמר</p>
+<p><b>נינהו</b> הם<i> · גזילות וחבלות לאו דיני ממונות נינהו אמר רבי אבהו מה הן קתני מה (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.2b?lang=he" rel="noopener">סנהדרין ב ע"ב</a>)</i></p>
+<p><b>נמי</b> גם<i> · ואימא הכי נמי חליפין איתנהו בפחות משוה פרוטה ואשה בפחות משוה פרוטה (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.3a?lang=he" rel="noopener">קידושין ג ע"א</a>)</i></p>
+<p><b>נפיק</b> יוצא<i> · אמר הכי ברעות נפשיה לקטלא נפיק וצבי ביתיה לית הוא עביד וריקן לביתיה (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.7b?lang=he" rel="noopener">סנהדרין ז ע"ב</a>)</i></p>
+<p><b>נפקא</b> יוצא, נלמד<i> · ואכתי מיבעי ליה עד שיהא שוע טווי ונוז אלא כולה מ"שעטנז נפקא (<a class="gold" href="https://www.sefaria.org.il/Yevamot.5b?lang=he" rel="noopener">יבמות ה ע"ב</a>)</i></p>
+<p><b>נפשיה</b> עצמו<i> · ואי בעית אימא שאני התם דאיהו דארע נפשיה (<a class="gold" href="https://www.sefaria.org.il/Pesachim.3b?lang=he" rel="noopener">פסחים ג ע"ב</a>)</i></p>
+<p><b>נקט</b> לקח<i> · מקח וממכר ולחזי זוזי ממאן נקט לא צריכא דנקט מתרוייהו מחד מדעתיה ומחד (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.2b?lang=he" rel="noopener">בבא מציעא ב ע"ב</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>ס <span>(13)</span></summary><div class="g25-list">
+<p><b>ס"ל</b> סבירא ליה ( הוא סבור, מסתבר לו) / סמיך ליה (ארמית:סמוך לו)</p>
+<p><b>סאסא</b> שערות ארוכות שבראשי השיבולים</p>
+<p><b>סבר</b> סבור<i> · ובהא פליגי רבי ישמעאל סבר בדניזק שיימינן ורבי עקיבא סבר בדמזיק שיימינן (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.6b?lang=he" rel="noopener">בבא קמא ו ע"ב</a>)</i></p>
+<p><b>סברא</b> טעם והגיון<i> · אית ליה לרבי יוסי האי סברא והתנן רבי יוסי אומר השונא נהרג מפני (<a class="gold" href="https://www.sefaria.org.il/Makkot.6b?lang=he" rel="noopener">מכות ו ע"ב</a>)</i></p>
+<p><b>סדן</b> גוש מוצק וגדול המשמש נפחים כמשטח עבודה בעת שהם מכים בחלקי מתכת ומעצבים את צורתם. חלקו העליון שטוח וצדו לרוב מחודד וקעור מעט / אחת משלוש עצמות השמע הזעירות אשר מצויות באוזן התיכונה / גדם עץ, גזע שנכרת</p>
+<p><b>סדנא דארעא חד הוא</b> גזע (יסוד) הארץ אחד הוא, בני האדם מכל רחבי העולם דומים ברצונותיהם, באופיים, ובהתנהגותם (גם אם הם ממקומות שונים ומתנאים אחרים)</p>
+<p><b>סהדי שקרי אאוגרייהו זילי</b> עדי שקר – בזויים בעיני שוכריהם</p>
+<p><b>סורית</b> ניב של ארמית המשמש את הנוצרים במזרח התיכון</p>
+<p><b>סיפא</b> סוף (חלק שני של המשנה או הברייתא)<i> · רישא דוקא סיפא כדי נסבה ותני סיפא מילתא דסתרא לה לרישא (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.5b?lang=he" rel="noopener">קידושין ה ע"ב</a>)</i></p>
+<p><b>סיפא</b> סוף<i> · רישא דוקא סיפא כדי נסבה ותני סיפא מילתא דסתרא לה לרישא (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.5b?lang=he" rel="noopener">קידושין ה ע"ב</a>)</i></p>
+<p><b>סלקא</b> עולה<i> · שכל שיעוריה כזיתים כל שיעוריה סלקא דעתך הא איכא הני דאמרינן אלא אימא (<a class="gold" href="https://www.sefaria.org.il/Sukkah.6a?lang=he" rel="noopener">סוכה ו ע"א</a>)</i></p>
+<p><b>סלקא דעתך</b> עולה על דעתך (פתיחת קושיה: "אי סלקא דעתך")<i> · אי סלקא דעתך אדם הא קתני סיפא שור המועד ושור (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.4a?lang=he" rel="noopener">בבא קמא ד ע"א</a>)</i></p>
+<p><b>סלקא דעתך</b> עולה על דעתך<i> · אמר כרב אמר לך אי סלקא דעתך אדם הא קתני סיפא שור המועד ושור (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.4a?lang=he" rel="noopener">בבא קמא ד ע"א</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>ע <span>(11)</span></summary><div class="g25-list">
+<p><b>עבדי</b> עושים<i> · ורב הונא בריה דרב יהושע עבדי כאביי ורבא מר בר רב אשי עבד (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.5b?lang=he" rel="noopener">בבא בתרא ה ע"ב</a>)</i></p>
+<p><b>עביד</b> עושה<i> · כי איצטריך ליה לשמואל פטורי דקא עביד מעשה פטורי דלא קא עביד מעשה איכא טובא (<a class="gold" href="https://www.sefaria.org.il/Shabbat.3a?lang=he" rel="noopener">שבת ג ע"א</a>)</i></p>
+<p><b>עד דקאי</b> בעודו עוסק (בדבר)<i> · תנא פתח בערבית והדר תני בשחרית עד דקאי בשחרית פריש מילי דשחרית והדר פריש מילי דערבית (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2a?lang=he" rel="noopener">ברכות ב ע"א</a>)</i></p>
+<p><b>עומקא</b> ארמית עומק</p>
+<p><b>עורבא פרח</b> דבר חסר אחיזה במציאות</p>
+<p><b>עטרן</b> נוזל צמיג, מוצר לוואי בזיקוק יבש של עץ לשם הפקת זפת</p>
+<p><b>עלה</b> עליה<i> · ומאי שנא לכי תיכול עלה כורא דמילחא התם לא איתעבידא מחשבתו הכא איתעבידא מחשבתו (<a class="gold" href="https://www.sefaria.org.il/Shabbat.4a?lang=he" rel="noopener">שבת ד ע"א</a>)</i></p>
+<p><b>עלמא</b> עולם<i> · מעיקרא תני לישנא דאורייתא ולבסוף תני לישנא דרבנן ומאי לישנא דרבנן דאסר לה אכולי עלמא כהקדש (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.2b?lang=he" rel="noopener">קידושין ב ע"ב</a>)</i></p>
+<p><b>עסקינן</b> עוסקים<i> · הכא במאי עסקינן לאחר שלמדו אי הכי יכול נמי גזירה שמא יחזור דבר לקלקולו (<a class="gold" href="https://www.sefaria.org.il/Gittin.5a?lang=he" rel="noopener">גיטין ה ע"א</a>)</i></p>
+<p><b>ערגל</b> נתן למוצר מתכת את הצורה הרצויה באמצעות העברת חומר בין גלילים</p>
+<p><b>עתיק</b> ישן מאוד</p>
+</div></details>
+<details class="g25-letter"><summary>פ <span>(13)</span></summary><div class="g25-list">
+<p><b>פ"ק</b> פרק קמא (=הפרק הראשון, בארמית)</p>
+<p><b>פורתא</b> מעט, חלק קטן</p>
+<p><b>פיס</b> שיכך כעס, הביא לרגיעה ולהסכמה בין צדדים יריבים</p>
+<p><b>פכר</b> מתח והפריד אצבעותיו ע"פ רוב כביטוי רגשי / מוטט,סכל</p>
+<p><b>פלגא</b> חצי<i> · כגון דאיתזום חד מינייהו דמשלם פלגא דידיה ומי משלם והא תניא אין עד (<a class="gold" href="https://www.sefaria.org.il/Makkot.3a?lang=he" rel="noopener">מכות ג ע"א</a>)</i></p>
+<p><b>פליג</b> חולק<i> · ור' יוחנן בן נורי כי פליג אסיפא הוא דפליג (<a class="gold" href="https://www.sefaria.org.il/Makkot.4a?lang=he" rel="noopener">מכות ד ע"א</a>)</i></p>
+<p><b>פליגא</b> חולקת<i> · בשלמא דרבי יאשיה פליגא אדרב הונא ורב חנן בר רבה דאינהו (<a class="gold" href="https://www.sefaria.org.il/Sukkah.2b?lang=he" rel="noopener">סוכה ב ע"ב</a>)</i></p>
+<p><b>פליגי</b> חולקים<i> · אי דאמר לה בכל דהו כולי עלמא לא פליגי דלא צריכי שומא (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.7b?lang=he" rel="noopener">קידושין ז ע"ב</a>)</i></p>
+<p><b>פליז</b> סגסוגת אבץ ונחושת שצבעה צהב</p>
+<p><b>פצה</b> נתן תשלום או דבר־מה אחר לאדם בעקבות נזק שגרם לו / אִזן או כִּסה על חיסרון</p>
+<p><b>פרח</b> איבר בחלק מהצמחים, העשוי מעלים סדורים, המשמש לרבייה זוויגית / מי שחדש בתחום, ולומד מאלו שמעליו בהיררכיה / כינוי לאישה יפה</p>
+<p><b>פשיטא</b> פשוט! (מה החידוש?)<i> · אי הכי פשיטא לא צריכא דעיפושה מרובה מהו דתימא כיון דעיפושה מרובה איגליא מילתא דודאי חמץ מעליא (<a class="gold" href="https://www.sefaria.org.il/Pesachim.7a?lang=he" rel="noopener">פסחים ז ע"א</a>)</i></p>
+<p><b>פשיטא</b> פשוט<i> · זה עושה מעקה לחצי גגו וזה עושה מעקה לחצי גגו זה שלא כנגד זה ומעדיף פשיטא (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.6b?lang=he" rel="noopener">בבא בתרא ו ע"ב</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>צ <span>(3)</span></summary><div class="g25-list">
+<p><b>ציר</b> בליטות בדלת הנתונות בשקעים ועליהן סובבת הדלת / חלק מהתקן או ממתקן שעליו סובב חלק אחר שלו / עניין מרכזי שמביא לדיונים או לפעילות סביבו</p>
+<p><b>צית</b> הטה אוזנו להוראה או בקשה ופעל לפיה</p>
+<p><b>צריכא</b> צריך<i> · אבל קידושין אימא לא. צריכא (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.7a?lang=he" rel="noopener">קידושין ז ע"א</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>ק <span>(23)</span></summary><div class="g25-list">
+<p><b>קא</b> מילה המציינת הווה נמשך</p>
+<p><b>קא משמע לן</b> משמיע לנו<i> · מאי קא משמע לן דאמרינן דופן עקומה היינו הך (<a class="gold" href="https://www.sefaria.org.il/Sukkah.4a?lang=he" rel="noopener">סוכה ד ע"א</a>)</i></p>
+<p><b>קא סלקא דעתך</b> עלה על דעתך<i> · יהודה אמר לילי קא סלקא דעתך דמאן דאמר נגהי נגהי ממש ומאן דאמר לילי לילי ממש (<a class="gold" href="https://www.sefaria.org.il/Pesachim.2a?lang=he" rel="noopener">פסחים ב ע"א</a>)</i></p>
+<p><b>קאי</b> עומד<i> · ממאי דבריש ירחא קאי דילמא בארבעה בירחא או בחמשה בירחא קאי (<a class="gold" href="https://www.sefaria.org.il/Pesachim.6b?lang=he" rel="noopener">פסחים ו ע"ב</a>)</i></p>
+<p><b>קאמר</b> אומר<i> · חספא בעלמא הוא מאן קא משוי ליה להאי שטרא לוה הא קאמר דפריע (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.7a?lang=he" rel="noopener">בבא מציעא ז ע"א</a>)</i></p>
+<p><b>קי"ל</b> קיימא לן. (ארמית: מוחזק לנו ידוע לנו)</p>
+<p><b>קיט</b> עשה קיוט / בילה חופשת קיץ; היה בקיטנה</p>
+<p><b>קיימא</b> עומד<i> · במסותא מקרקעי עסקינן דכי יכול להוציאה בדיינין ברשותיה קיימא (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.7a?lang=he" rel="noopener">בבא מציעא ז ע"א</a>)</i></p>
+<p><b>קלח</b> זרם; גם בהשאלה</p>
+<p><b>קם</b> עמד<i> · אמר ליה רב אחא בריה דרבא לרב אשי דלמא בדינא קם בהדיה אי נמי פיוסי פייסיה (<a class="gold" href="https://www.sefaria.org.il/Makkot.5b?lang=he" rel="noopener">מכות ה ע"ב</a>)</i></p>
+<p><b>קמא</b> ראשון<i> · מקרא קמא אם כן לימא קרא ציצית תעשה לך גדילים למה לי (<a class="gold" href="https://www.sefaria.org.il/Yevamot.5b?lang=he" rel="noopener">יבמות ה ע"ב</a>)</i></p>
+<p><b>קמאי</b> קדום, קדמוני</p>
+<p><b>קמי</b> לפני<i> · הוא כחצות מי איכא ספיקא קמי שמיא אלא דאמר ליה בחצות ואתא איהו (<a class="gold" href="https://www.sefaria.org.il/Berakhot.3b?lang=he" rel="noopener">ברכות ג ע"ב</a>)</i></p>
+<p><b>קמיה</b> לפניו<i> · חנה אייתי גיטא פלגא איכתב קמיה ופלגא לא איכתב קמיה אתא לקמיה דרבי (<a class="gold" href="https://www.sefaria.org.il/Gittin.5b?lang=he" rel="noopener">גיטין ה ע"ב</a>)</i></p>
+<p><b>קסבר</b> סבור<i> · רב אשי לא אמר כתרוייהו קסבר כותים גרי אריות הן (<a class="gold" href="https://www.sefaria.org.il/Chullin.3b?lang=he" rel="noopener">חולין ג ע"ב</a>)</i></p>
+<p><b>קרא</b> פסוק<i> · והאי תנא מיהדר אהיתירא ונסיב לה קרא לאיסורא משום שנאמר לך לך תרי זימני (<a class="gold" href="https://www.sefaria.org.il/Pesachim.5b?lang=he" rel="noopener">פסחים ה ע"ב</a>)</i></p>
+<p><b>קרינא דאגרתא איהו להוי פרונקא</b> אדם הקורא לעשות מעשה מסוים, עליו לעשותו בעצמו</p>
+<p><b>קרץ</b> צמצם והידק. עצם עין אחת או משך שפתו בהבעה ורמיזה של היתול ושחוק או חיבה. עפ"ר להעביר מסר בערמה ובלי שאחרים יבינו או ישימו לב / משך תשומת לב ורצון / חתך, גזר, שחט</p>
+<p><b>קשוט עצמך תחלה</b> תקן את פגמיך שלך קודם שאתה מצביע על פגמי זולתך</p>
+<p><b>קשיא</b> קשה (אין לנו תירוץ)<i> · קשיא עבים אעבים (<a class="gold" href="https://www.sefaria.org.il/Taanit.3b?lang=he" rel="noopener">תענית ג ע"ב</a>)</i></p>
+<p><b>קשיא</b> קשה<i> · אימא הא והא לגלות ולא קשיא הא דאתליע הא דלא אתליע (<a class="gold" href="https://www.sefaria.org.il/Makkot.7b?lang=he" rel="noopener">מכות ז ע"ב</a>)</i></p>
+<p><b>קשיש</b> אדם זקן, מבוגר מאוד</p>
+<p><b>קתני</b> שונה (כך כתוב במשנה)<i> · אי סלקא דעתך אדם הא קתני סיפא (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.4a?lang=he" rel="noopener">בבא קמא ד ע"א</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>ר <span>(5)</span></summary><div class="g25-list">
+<p><b>רח"ל</b> רחמנא ליצלן</p>
+<p><b>רחמנא ליצלן</b> ביטוי הנאמר אחרי אזכור של תופעה שלילית: אסון, חטא וכדומה, בדרך כלל כניסיון להתנער ממנה. בראשי תיבות: ר"ל או רח"ל</p>
+<p><b>רחמנא לשיזבן</b> ביטוי הנאמר אחרי אזכור של תופעה שלילית: אסון, חטא וכדומה, בדרך כלל כניסיון להתנער ממנה</p>
+<p><b>רישא</b> ראש (חלק ראשון של המשנה או הברייתא)<i> · גמורה איידי דתנא רישא גמורה תנא נמי סיפא גמורה (<a class="gold" href="https://www.sefaria.org.il/Shabbat.6b?lang=he" rel="noopener">שבת ו ע"ב</a>)</i></p>
+<p><b>רישא</b> ראש<i> · ואמאי קרו ליה גמורה איידי דתנא רישא גמורה תנא נמי סיפא גמורה (<a class="gold" href="https://www.sefaria.org.il/Shabbat.6b?lang=he" rel="noopener">שבת ו ע"ב</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>ש <span>(19)</span></summary><div class="g25-list">
+<p><b>ש"מ</b> שמע מינה (קיצור)<i> · אמר רב משרשיא ש"מ האי סודרא כיון דתפיס ביה שלש על שלש קרינן ביה ונתן לרעהו (<a class="gold" href="https://www.sefaria.org.il/Bava_Metzia.7a?lang=he" rel="noopener">בבא מציעא ז ע"א</a>)</i></p>
+<p><b>שאני</b> שונה (אחר)<i> · היה עומד כל הלילה ומקריב על המזבח לאורה טעון קידוש ידים ורגלים דברי רבי אורה שאני (<a class="gold" href="https://www.sefaria.org.il/Pesachim.2b?lang=he" rel="noopener">פסחים ב ע"ב</a>)</i></p>
+<p><b>שבע דנחמתא</b> שבע ההפטרות שקוראים בשבע השבתות שבין תשעה באב לראש השנה, העוסקות בנבואות נחמה ובחזון הגאולה, כפי שיהיה באחרית הימים</p>
+<p><b>שדך</b> הביא להסכמה, במיוחד נאמר על על הסכמה לארוסים ולתנאי הנשואים / בהשאלה הביא לקשר בין שניים, חבֵּר</p>
+<p><b>שחלה</b> איבר רבייה המצוי בתוך הנקבות של היצורים החיים המתרבים ברבייה זוויגית שתפקידו לייצר את הביציות / חלק בצמח</p>
+<p><b>שכיב מרע</b> חולה במחלה קשה</p>
+<p><b>שכם נסיב ומבגאי גזיר</b> מצב שבו אדם מסויים חוטא, ואדם אחר נענש</p>
+<p><b>שלימזל</b> (שם עצם מופשט) מזל רע / (תאר) מחוסר מזל</p>
+<p><b>שלק</b> בִּשֵׁל במים רותחים, בישל בישול ממושך</p>
+<p><b>שמד</b> כפייה על יהודי להמיר את דתו (בעיקר לנצרות)</p>
+<p><b>שמע</b> שמע; תא שמע: בוא ושמע</p>
+<p><b>שמע מינה</b> למד מכאן (מסקנה)<i> · דונו דיני אמרי שמע מינה מדן קאתי דכתיב דן ידין עמו כאחד שבטי ישראל (<a class="gold" href="https://www.sefaria.org.il/Pesachim.4a?lang=he" rel="noopener">פסחים ד ע"א</a>)</i></p>
+<p><b>שמע מינה</b> למד מכאן<i> · היה יושב בתוך בית המדרש שמע מינה (<a class="gold" href="https://www.sefaria.org.il/Pesachim.7a?lang=he" rel="noopener">פסחים ז ע"א</a>)</i></p>
+<p><b>שמשא</b> שמש<i> · וכי תימא מכי ערבא שמשא ליליא הוא ואינהו דמחשכי ומקדמי תא שמע (<a class="gold" href="https://www.sefaria.org.il/Berakhot.2b?lang=he" rel="noopener">ברכות ב ע"ב</a>)</i></p>
+<p><b>שנא</b> שונה; מאי שנא: במה שונה</p>
+<p><b>שפיר</b> יפה<i> · השתא מיהת שפיר משני לך דתניא היה טעון אוכלין ומשקין (<a class="gold" href="https://www.sefaria.org.il/Shabbat.3b?lang=he" rel="noopener">שבת ג ע"ב</a>)</i></p>
+<p><b>שקיל</b> נוטל</p>
+<p><b>שרי</b> מותר<i> · הוא דלא עבדי הא דעץ שרי אמר רב אשי אלוה הבא בשביל כסף (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.7b?lang=he" rel="noopener">סנהדרין ז ע"ב</a>)</i></p>
+<p><b>שתא</b> שנה<i> · אמר ליה שדר שליחא וליזיל שתא וליעכב שתא ולהדר שתא אדהכי והכי סתרית ליה ובניית ליה (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.4a?lang=he" rel="noopener">בבא בתרא ד ע"א</a>)</i></p>
+</div></details>
+<details class="g25-letter"><summary>ת <span>(22)</span></summary><div class="g25-list">
+<p><b>ת"ל</b> תיפוק ליה (ביטוי תלמודי מילולית "תצא לו" הכוונה יִלָּמֵד מכך)</p>
+<p><b>תא</b> בוא</p>
+<p><b>תא שמע</b> בוא ושמע (ראיה או קושיה ממקור)<i> · תא שמע אור של יום הכפורים מתפלל שבע ומתודה שחרית מתפלל שבע ומתודה במוסף מתפלל שבע (<a class="gold" href="https://www.sefaria.org.il/Pesachim.3a?lang=he" rel="noopener">פסחים ג ע"א</a>)</i></p>
+<p><b>תא שמע</b> בוא ושמע<i> · תא שמע בחזקת שלא נתן עד שיביא ראיה שנתן (<a class="gold" href="https://www.sefaria.org.il/Bava_Batra.5b?lang=he" rel="noopener">בבא בתרא ה ע"ב</a>)</i></p>
+<p><b>תוספתא</b> קובץ הבריתות המכיל בתוכו הלכות שנותרו מחוץ למשנה</p>
+<p><b>תיובתא</b> הוכחה שסותרת, הדעה נדחתה<i> · ותיובתא דרב ענן תיובתא (<a class="gold" href="https://www.sefaria.org.il/Chullin.5a?lang=he" rel="noopener">חולין ה ע"א</a>)</i></p>
+<p><b>תימא</b> תאמר<i> · וכי תימא נילף ממילה מה למילה שכן נכרתו עליה שלש עשרה בריתות (<a class="gold" href="https://www.sefaria.org.il/Yevamot.5b?lang=he" rel="noopener">יבמות ה ע"ב</a>)</i></p>
+<p><b>תיקו</b> יעמוד (השאלה נשארה בלי תשובה)<i> · אזלינן והא ליכא תיקו (<a class="gold" href="https://www.sefaria.org.il/Kiddushin.7b?lang=he" rel="noopener">קידושין ז ע"ב</a>)</i></p>
+<p><b>תיתורה</b> שולי הכובע שהם בזוית לחלק המתאים לראש, ומקיפים אותו מסביב</p>
+<p><b>תלת דפורענותא</b> כינוי לשלושת שבתות האבל שבין י"ז בתמוז לתשעה באב, שבהן קוראים את ההפטרות שעוסקות בחורבן בית המקדש וירושלים</p>
+<p><b>תלתא</b> שלושה<i> · מפני שגמר דין בשלשה אלמא קסבר תלתא כי כתיבי בגמר דינא כתיבי (<a class="gold" href="https://www.sefaria.org.il/Sanhedrin.3b?lang=he" rel="noopener">סנהדרין ג ע"ב</a>)</i></p>
+<p><b>תנא רישא</b> שנה בתחילה<i> · אין הכי נמי ומשום דקא בעי למיתנא סיפא לישב בסוכה תנא רישא נמי לצאת בו (<a class="gold" href="https://www.sefaria.org.il/Pesachim.7b?lang=he" rel="noopener">פסחים ז ע"ב</a>)</i></p>
+<p><b>תנו רבנן</b> שנו חכמים (בברייתא)<i> · תנו רבנן מפני שלשה דברים אין נכנסין לחורבה מפני חשד מפני המפולת ומפני המזיקין מפני חשד (<a class="gold" href="https://www.sefaria.org.il/Berakhot.3a?lang=he" rel="noopener">ברכות ג ע"א</a>)</i></p>
+<p><b>תני</b> שנה<i> · תני תנא קמיה דר' יוחנן כל העוסק בתורה (<a class="gold" href="https://www.sefaria.org.il/Berakhot.5a?lang=he" rel="noopener">ברכות ה ע"א</a>)</i></p>
+<p><b>תניא</b> שנינו בברייתא<i> · תניא רבי שמעון בן יוחאי אומר שלש מתנות טובות נתן הקדוש ברוך הוא לישראל וכולן (<a class="gold" href="https://www.sefaria.org.il/Berakhot.5a?lang=he" rel="noopener">ברכות ה ע"א</a>)</i></p>
+<p><b>תנן</b> שנינו (במשנה)<i> · גבי שבת תנן אבות מלאכות ארבעים חסר אחת אבות מכלל דאיכא תולדות (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.2a?lang=he" rel="noopener">בבא קמא ב ע"א</a>)</i></p>
+<p><b>תנן</b> שנינו<i> · גבי שבת תנן אבות מלאכות ארבעים חסר אחת אבות מכלל דאיכא תולדות (<a class="gold" href="https://www.sefaria.org.il/Bava_Kamma.2a?lang=he" rel="noopener">בבא קמא ב ע"א</a>)</i></p>
+<p><b>תקנתא</b> תקנה, דרך תיקון</p>
+<p><b>תרוייהו</b> שניהם<i> · ואימא תרוייהו דחמרא סבר לה כר' יהודה בן בתירה (<a class="gold" href="https://www.sefaria.org.il/Taanit.2b?lang=he" rel="noopener">תענית ב ע"ב</a>)</i></p>
+<p><b>תרי</b> שניים<i> · וכי מאחר דאפילו חד תרי מבעיא תרי מכתבן מלייהו בספר הזכרונות חד (<a class="gold" href="https://www.sefaria.org.il/Berakhot.6a?lang=he" rel="noopener">ברכות ו ע"א</a>)</i></p>
+<p><b>תרתי דסתרי</b> שני דברים שאינם תואמים זה לזה, מנוגדים זה לזה</p>
+<p><b>תרתי משמע</b> ישנם שני מובנים. (בדר"כ נאמר על ביטוי או מילה שיש להבין בו שתי הבנות)</p>
+</div></details>
+  </div>
+  <p class="g25-note">511 מילים ומונחים מלשון התלמוד, עם דוגמאות מהגמרא וקישור למקור בספריא.</p>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>מילות היסוד של הגמרא</h2>
+  <div class="g17-wrap"><table class="g17-tb"><thead><tr><th>ארמית</th><th>עברית</th></tr></thead><tbody><tr><td>מאי</td><td>מה</td></tr><tr><td>הכא</td><td>כאן</td></tr><tr><td>התם</td><td>שם</td></tr><tr><td>האי</td><td>זה</td></tr><tr><td>הני</td><td>אלה</td></tr><tr><td>נמי</td><td>גם</td></tr><tr><td>איכא</td><td>יש</td></tr><tr><td>ליכא</td><td>אין</td></tr><tr><td>היכי</td><td>איך</td></tr><tr><td>אימת</td><td>מתי</td></tr></tbody></table></div>
+<h2>באיזו ארמית כתובה הגמרא</h2>
+  <p>התלמוד הבבלי כתוב ברובו בארמית בבלית, לצד עברית של המשנה והברייתות. באותה סוגיה השפה מתחלפת: ציטוט תנאי בעברית, ודיון האמוראים והסתמא בארמית. התלמוד הירושלמי כתוב בניב אחר, ארמית ארץ-ישראלית, ולכן חלק מהמילים שם שונות.</p>
+<h2>איך משתמשים במילון תוך כדי לימוד</h2>
+  <p>כשנתקעים במילה, מקלידים אותה בתיבה. אם היא באה עם אות צמודה (ד, ו, ל, ב, כ, מ, ה), נסו גם בלי האות. בפירוש קטע שלם הכלי עושה זאת לבד. אחרי שמצאתם, פתחו את המקור בספריא וקראו את המילה בתוך הסוגיה, כך היא נזכרת טוב יותר.</p>
+<h2>אותיות השימוש בארמית</h2>
+  <p>ד בתחילת מילה פירושה לרוב "ש" או "של": "דתני" הוא ששנה. ו היא ו החיבור, ל היא "ל", ב היא "ב", ומ היא "מ". זיהוי האות הצמודה הוא חצי מהפענוח, כי אחריה נשארת מילה שכבר מכירים.</p>
+<h2>סיומות שכדאי להכיר</h2>
+  <p>הסיומת א בסוף שם עצם היא לרוב ה' הידיעה: "גברא" הוא האיש, "ביתא" הוא הבית. ברבים מופיעה לרוב הסיומת ין או י: "תרתין", "מילי". פעלים בעתיד בארמית בבלית מתחילים פעמים רבות בנ או בל: "לימא" הוא נאמר.</p>
+<h2>מונחי סוגיה</h2>
+  <p>חלק מהמילים הן לא רק תרגום אלא סימן למבנה: "תנן" פותח ציטוט ממשנה, "תניא" ציטוט מברייתא, "מיתיבי" קושיה ממקור תנאי, ו"תיקו" שאלה שנשארה בלי הכרעה. כשמזהים את המונח יודעים מה עומד לקרות. אפשר לתרגל אותם ב<a class="gold" href="/limudim/gemara/munachim/">מונחי הסוגיה</a>.</p>
+<h2>לתרגל ולא רק לחפש</h2>
+  <p>מילון עוזר ברגע, ותרגול נשאר בזיכרון. ב<a class="gold" href="/limudim/gemara/milim/">משחק המילים בארמית</a> חוזרים על אותן מילים עד שמכירים אותן, וב<a class="gold" href="/limudim/gemara/pisuk/">פיסוק גמרא</a> לומדים לקרוא משפט שלם.</p>
+<h2>ראשי תיבות בדף</h2>
+  <p>בדף הגמרא ובמפרשים יש הרבה קיצורים. לפענוח שלהם יש דף נפרד של <a class="gold" href="/limudim/gemara/rashei-tevot/">ראשי תיבות בגמרא</a>.</p>
+<h2>מה המילון לא עושה</h2>
+  <p>המילון מפרש מילים, לא מתרגם סוגיה. לאותה מילה יכולות להיות משמעויות שונות לפי ההקשר. להבנת הסוגיה צריך את רש"י, ביאור או רב.</p>
+<h2>עוד כלים</h2>
+  <p><a class="gold" href="/limudim/gemara/milim/">משחק מילים בארמית</a> · <a class="gold" href="/limudim/gemara/munachim/">מונחי הסוגיה</a> · <a class="gold" href="/limudim/gemara/rashei-tevot/">ראשי תיבות בגמרא</a> · <a class="gold" href="/limudim/gemara/pisuk/">פיסוק גמרא</a> · <a class="gold" href="/kelim/tochen/milim-nirdafot/">מילים נרדפות</a> · <a class="gold" href="/limudim/gemara/">מסע הגמרא</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>יש מילון ארמי עברי בחינם?</summary><p>כן, זה הדף. אין הרשמה ואין פרסומות.</p></details>
+  <details><summary>אפשר לתרגם קטע גמרא שלם?</summary><p>אפשר להדביק קטע ולקבל את פירוש המילים שנמצאות במילון. זה לא תרגום מלא של המשפטים.</p></details>
+  <details><summary>אפשר לחפש מעברית לארמית?</summary><p>כן. מקלידים את המילה בעברית ומקבלים את הערכים שהפירוש שלהם כולל אותה.</p></details>
+  <details><summary>מאיפה הדוגמאות?</summary><p>מהתלמוד הבבלי ומהמפרשים, עם קישור לכל מקור בספריא.</p></details>
+  <details><summary>המילון מתאים למתחילים?</summary><p>כן. הוא מתחיל מהמילים הנפוצות ביותר, ויש לידו משחקים לתרגול.</p></details>
+  <details><summary>חסרה מילה, מה עושים?</summary><p>כתבו לנו ונוסיף אחרי בדיקה.</p></details>
+</section>
+<!--/seo-txt-->
