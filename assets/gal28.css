@@ -1,0 +1,7 @@
+.g28-out{font-size:1.5em;white-space:pre-wrap;overflow-wrap:anywhere;min-height:2em;text-align:center}
+.g28-key{columns:3;text-align:center;font-size:1.2em}
+.g28-board{display:block;width:100%;max-width:520px;margin:0 auto;direction:ltr}
+.g28-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.g28-die{font-size:2.4em;min-width:2.6em;text-align:center}
+[data-g28] [hidden]{display:none!important}
+[data-g28] input[type=range]{width:100%;min-height:44px}
