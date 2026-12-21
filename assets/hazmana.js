@@ -295,10 +295,30 @@
   function kohenText(d) { return d.k === 'pidyon' && d.kh ? TL(d, { he: 'הכהן: ', ru: 'Коэн: ', en: 'Kohen: ', fr: 'Cohen\u00a0: ' }) + d.kh.trim() : ''; }
   // ברוסית/אנגלית/צרפתית: אות גדולה בתחילת שורה בתמונה (בעברית – בלי שינוי)
   function capX(d, s) { return lgOf(d) === 'he' ? s : s.charAt(0).toUpperCase() + s.slice(1); }
+  // קישור Waze / Google Maps שהודבק בשדה המקום או הכתובת: הוא הניווט, ולא חלק מהטקסט
+  var NAV_RE = /(?:https?:\/\/)?(?:(?:www\.|ul\.)?waze\.com\/|maps\.app\.goo\.gl\/|goo\.gl\/maps\/|(?:www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+\/)[^\s]*/gi;
+  var SHARE_RE = /(?:השתמש\S*\s+ב-?\s*)?(?:(?:נסיעה|ניווט|נווטו?|סעו?)\s+(?:עם|ב-?)\s*)?(?:Waze|וויז)(?:\s+כדי\s+(?:לנהוג|לנסוע|להגיע|לנווט))?(?:\s+(?:אל(?![א-ת])|ל-))?|(?:use|drive with|navigate with)\s+waze(?:\s+to\s+(?:drive|get|navigate)(?:\s+to)?)?/gi;
+  function splitNav(s) {
+    var u = '', t = (s || '').trim();
+    var rest = t.replace(NAV_RE, function (m) { u = u || m; return ' '; });
+    if (!u) return { t: t, u: '' };
+    u = u.replace(/[.,;:)\]]+$/, '');
+    rest = rest.replace(SHARE_RE, ' ').replace(/\(\s*\)/g, ' ').replace(/\s+/g, ' ').replace(/^[\s,:;|–—-]+|[\s,:;|–—-]+$/g, '');
+    return { t: rest, u: /^https?:/i.test(u) ? u : 'https://' + u };
+  }
+  // עותק להצגה בלבד; הנתונים השמורים והקישור לאורחים נשארים כמו שהוקלדו
+  function view(d) {
+    var a = splitNav(d.ad), p = splitNav(d.pl), o = Object.assign({}, d, { ad: a.t, pl: p.t, nv: a.u || p.u || d.nv || '' });
+    if (a.u && o.ad && o.pl.indexOf(o.ad) >= 0) o.ad = ''; // שם המקום שהגיע עם השיתוף כבר כתוב
+    if (d.pl2) o.pl2 = splitNav(d.pl2).t;
+    return o;
+  }
+  function isWaze(u) { return /waze\.com\//i.test(u || ''); }
   function placeText(d) { return d.pl ? (lgOf(d) === 'he' ? stripB(d.pl) : d.pl.trim()) : TL(d, { he: 'המקום ___', ru: 'Место ___', en: 'Venue ___', fr: 'Lieu ___' }); }
 
   // רשימת השורות לציור. size ביחידות של הקנבס המלא (1080).
   function blocks(d, th) {
+    d = view(d);
     var b = [], K = kindOf(d);
     var T = th.titleFont, B = th.bodyFont;
     var v = +d.vs || 0, verse = K.verses[v];
@@ -527,9 +547,9 @@
   function guestUrl(d) {
     return (evt && evt.sig === JSON.stringify(pubOf(d))) ? shortUrl(evt.id) : hashUrl(d);
   }
-  function placeQuery(d) { return [lgOf(d) === 'he' ? stripB(d.pl || '') : (d.pl || '').trim(), d.ad || ''].filter(String).join(', '); }
-  function wazeUrl(d) { return 'https://waze.com/ul?q=' + encodeURIComponent(placeQuery(d)) + '&navigate=yes'; }
-  function mapsUrl(d) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(placeQuery(d)); }
+  function placeQuery(d) { d = view(d); return [lgOf(d) === 'he' ? stripB(d.pl || '') : (d.pl || '').trim(), d.ad || ''].filter(String).join(', '); }
+  function wazeUrl(d) { var v = view(d); return isWaze(v.nv) ? v.nv : 'https://waze.com/ul?q=' + encodeURIComponent(placeQuery(v)) + '&navigate=yes'; }
+  function mapsUrl(d) { var v = view(d); return v.nv && !isWaze(v.nv) ? v.nv : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(placeQuery(v)); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   // שעה בישראל → UTC (בלי ספריות: בודקים את ההפרש של Asia/Jerusalem באותו רגע)
   function israelToUtc(dt, tm) {
@@ -569,7 +589,7 @@
     if (d.se) L.push(seudahText(d) + '.');
     if (d.sz && d.k === 'brit' && dt) L.push(szText(d) + '.');
     L.push('');
-    L.push(TL(d, { he: 'ניווט: ', ru: 'Маршрут: ', en: 'Directions: ', fr: 'Itinéraire\u00a0: ' }) + wazeUrl(d));
+    L.push(TL(d, { he: 'ניווט: ', ru: 'Маршрут: ', en: 'Directions: ', fr: 'Itinéraire\u00a0: ' }) + (view(d).nv || wazeUrl(d)));
     L.push(TL(d, { he: 'ההודעה המלאה והוספה ליומן: ', ru: 'Полное приглашение и добавление в календарь: ', en: 'Full invitation and add to calendar: ', fr: 'Invitation complète et ajout à l’agenda\u00a0: ' }) + guestUrl(d));
     var s = signText(d); if (s) { L.push(''); L.push(s); }
     return L.join('\n');
@@ -833,6 +853,18 @@
   // המחולל
   // =========================================================
   var form = $('#hz-form');
+  // שורת הסבר מתחת לשדה הכתובת (לפי שפת הדף)
+  (function () {
+    var ad = form && form.elements['ad'];
+    if (!ad) return;
+    var lg = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2), p = document.createElement('p');
+    p.className = 'note';
+    p.textContent = { he: 'למיקום מדויק: ב-Waze בוחרים את המקום, „שיתוף”, „העתקה”, ומדביקים כאן.',
+      en: 'For an exact location: in Waze choose the place, tap Share, then Copy, and paste it here.',
+      fr: 'Pour un lieu précis : dans Waze, choisissez l’endroit, « Partager », « Copier », puis collez ici.',
+      ru: 'Для точного адреса: в Waze выберите место, «Поделиться», «Копировать» и вставьте сюда.' }[lg] || '';
+    if (p.textContent) ad.parentNode.appendChild(p);
+  })();
   if (!form) return;
   var big = $('#hz-canvas');
   var data = {};
