@@ -81,6 +81,20 @@ test('מי שלא אישר דיוור וענה למייל המתנה: מתנה �
   assert.deepStrictEqual(t.replies(8), []);
 });
 
+test('תשובה "הסר": רק שורה ראשונה קצרה, בלי שאלה, ורק כתובת שבגיליון; פעם אחת', () => {
+  const t = setup(false); const mail = []; t.ctx.ownerMail_ = (m) => mail.push(m);
+  const rows = ['a', 'b', 'c', 'd'].map((a) => t.lead({ 'מייל': a + '@x.test', 'טוקן': 'tok-' + a, 'הסכמה לדיוור': 'כן' }));
+  t.reply('A <a@x.test>', 'תסיר אותי בבקשה מהרשימה\nהאתר חסום לי כך שאין לי אפשרות לבקש הסרה\n\nשרגא\nמוהל מומחה');
+  t.reply('b@x.test', 'איך להסיר רקע?');
+  t.reply('c@x.test', 'תודה רבה!\nהסר');
+  t.reply('zz@x.test', 'הסר');
+  t.at(day(7));
+  assert.deepStrictEqual(plain(t.ctx.unsubReplies_(false)), ['a@x.test']);
+  assert.deepStrictEqual(rows.map((r) => t.cell(r, 'הסכמה לדיוור')), ['הוסר', 'כן', 'כן', 'כן']);
+  assert.strictEqual(mail.length, 1);
+  assert.deepStrictEqual(plain(t.ctx.unsubReplies_(false)), []);
+});
+
 test('שורה שכבר סומנה "תשובה לגילעד" לא מקבלת מייל אוטומטי', () => {
   const t = setup(false); t.world.props.BRIDGE_ON = '1';
   t.lead({ 'מייל': 'a@x.test', 'מקור': 'מתנה: claude', 'הסכמה לדיוור': 'לא', 'תאריך': t.when(day(6, 18)), 'הערות': 'תשובה לגילעד' });
