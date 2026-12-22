@@ -47,7 +47,7 @@
   D['<a class="btn btn-line" id="a-ics" href="#" download="hazmana.ics"><svg class="ic"><use href="#cal"/></svg> ליומן בטלפון</a>'] = "<a class=\"btn btn-line\" id=\"a-ics\" href=\"#\" download=\"hazmana.ics\"><svg class=\"ic\"><use href=\"#cal\"/></svg> Agenda du téléphone</a>";
   D['<p class="eh-hint">בקישור לאורחים: ההזמנה, ניווט ב-Waze והוספה ליומן.</p>'] = "<p class=\"eh-hint\">Les fichiers d’agenda contiennent le lieu de la fête.</p>";
   D['<div class="eh-rsvp-panel" id="eh-rsvp-panel"><h3>אישורי הגעה ולוח מעקב, בחינם</h3>'] = "<div class=\"eh-rsvp-panel\" id=\"eh-rsvp-panel\"><h3>Réponses des invités</h3>";
-  D['<p class="eh-hint" id="r-off-txt">האורחים לוחצים בקישור "מגיעים? כמה?", ואתם רואים בלוח מי אישר, כמה מגיעים בסך הכול ומי לא יגיע. התשובות נשמרות בשרת שלנו ונמחקות מעצמן 30 יום אחרי האירוע.</p>'] = "<p class=\"eh-hint\" id=\"r-off-txt\">Disponible dans la version en hébreu.</p>";
+  D['<p class="eh-hint" id="r-off-txt">האורחים לוחצים בקישור "מגיעים? כמה?", ואתם רואים בלוח מי אישר, כמה מגיעים בסך הכול ומי לא יגיע. פרטי האירוע, תמונת ההזמנה והתשובות נשמרים בשרת שלנו ונמחקים מעצמם 30 יום אחרי האירוע.</p>'] = "<p class=\"eh-hint\" id=\"r-off-txt\">Disponible dans la version en hébreu.</p>";
   D['<button class="btn btn-gold btn-block" type="button" id="r-on">להפעיל אישורי הגעה</button>'] = "<button class=\"btn btn-gold btn-block\" type=\"button\" id=\"r-on\">Activer</button>";
   D['<div id="r-live" hidden><p class="eh-short">הקישור לאורחים: <bdi dir="ltr" id="r-short"></bdi> <button class="btn btn-line" type="button" id="r-copy">העתקה</button></p>'] = "<div id=\"r-live\" hidden><p class=\"eh-short\">Lien : <bdi dir=\"ltr\" id=\"r-short\"></bdi> <button class=\"btn btn-line\" type=\"button\" id=\"r-copy\">Copier</button></p>";
   D['<a class="btn btn-gold btn-block" id="r-dash" href="#" target="_blank" rel="noopener">ללוח המעקב שלי</a>'] = "<a class=\"btn btn-gold btn-block\" id=\"r-dash\" href=\"#\" target=\"_blank\" rel=\"noopener\">Tableau de suivi</a>";
@@ -187,7 +187,7 @@
   var REF = { kol: 'Jérémie 33, 11', matza: 'Proverbes 18, 22', zehayom: 'Psaumes 118, 24', dodi: 'Cantique 5, 16', kechatan: 'Isaïe 61, 10', achim: 'Psaumes 133, 1',
     torah: 'Deutéronome 33, 4', etz: 'Proverbes 3, 18', chanoch: 'Proverbes 22, 6', lekach: 'Proverbes 4, 2', kvuda: 'Psaumes 45, 14', bruchah: 'Ruth 3, 10',
     rabot: 'Proverbes 31, 29', higdil: 'Psaumes 126, 3', banim: 'Psaumes 128, 6', baruch: 'Psaumes 118, 26', mizmor: 'Psaumes 30, 1', chochma: 'Proverbes 24, 3', imhashem: 'Psaumes 127, 1' };
-  var THEMES = { zahav: 'Or classique', modern: 'Moderne épuré', yerushalmi: 'Jérusalem', prachim: 'Fleuri délicat', sfaradi: 'Séfarade', lavan: 'Blanc (peu d’encre)', zayit: 'Vert olive', layla: 'Nuit étoilée' };
+  var THEMES = { zahav: 'Or classique', modern: 'Moderne épuré', yerushalmi: 'Jérusalem', marokai: 'Jérusalem marocain', prachim: 'Fleuri délicat', sfaradi: 'Séfarade', lavan: 'Blanc (peu d’encre)', zayit: 'Vert olive', layla: 'Nuit étoilée' };
 
   window.EH_FR = {
     D: D,
