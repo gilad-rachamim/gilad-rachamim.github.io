@@ -118,6 +118,13 @@ def strip_page(h, brand, tool_path, tool_slug):
         h = re.sub(r"<nav class=\"gr-links\".*?</nav>", "", h, flags=re.S)
         h = re.sub(r"<div class=\"share-row\">.*?</div>", "", h, flags=re.S)
     if tool_path.strip("/") == "kelim/tamlul":  # בלי הבוט, הקישורים והסיפור של האתר אצל לקוחות העסק
+        # 22.12.2026: בלי סרטון המדריך, קידום האולפן וההקראה, "עקבו אחרי" וחלון השירים של האתר
+        h = re.sub(r"<section class=\"k-sec yte-sec.*?</section>\s*", "", h, flags=re.S)
+        h = re.sub(r"<section class=\"k-sec no-al\"><p>[^\n]*?/kelim/tochen/hakraa/.*?</section>\s*", "", h, flags=re.S)
+        h = re.sub(r"<p class=\"note no-app no-print\"[^>]*>[^\n]*?/kelim/shir/ulpan/.*?</p>\s*", "", h, flags=re.S)
+        h = re.sub(r"<aside class=\"flw.*?</aside>\s*", "", h, flags=re.S)
+        h = re.sub(r"<link rel=\"stylesheet\" href=\"/assets/yt-embed\.css[^\"]*\">", "", h)
+        h = re.sub(r"<script src=\"/assets/(?:yt-embed|shir-pop)\.js[^\"]*\" defer></script>\s*", "", h)
         h = h.replace('<div id="tl-text"', '<div id="tl-text" data-brand-result')  # בוואטסאפ נשלח התמלול עצמו
         h = re.sub(r"<section class=\"mdr[ \"].*?</section>\s*", "", h, flags=re.S)  # בלי מדריך הווידאו של האתר
         h = re.sub(r"<div class=\"panel tl-bot\".*?</a>\s*</div>", "", h, flags=re.S)
