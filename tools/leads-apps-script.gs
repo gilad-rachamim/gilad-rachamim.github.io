@@ -2158,7 +2158,9 @@ function findLead(sh, phone, email) {
   }
   return 0;
 }
-function clean(v) { return v ? String(v).trim().slice(0, 200) : ''; }
+// תווים נסתרים (כיוון כתיבה, רוחב אפס) שנדבקים בהעתקה: אמזון דוחה כתובת כזו (22.12.2026)
+function noHidden_(s) { return String(s).replace(/[\u200B-\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF]/g, ''); }
+function clean(v) { return v ? noHidden_(v).trim().slice(0, 200) : ''; }
 // טקסט שמתחיל ב-= + - @ הגיליון מפרש כנוסחה (למשל IMAGE ששולחת נתונים החוצה) – גרש בהתחלה שומר אותו כטקסט
 function sheetSafe(v) { return typeof v === 'string' && /^[=+\-@]/.test(v) ? "'" + v : v; }
 // שם שנכנס ל-HTML של מייל: בלי תגיות וקישורים שמישהו הקליד בטופס
@@ -2462,6 +2464,7 @@ function deliver_(m) {
   countSent_(code);
 }
 function sendOut_(m) {
+  m.to = noHidden_(m.to).trim();                           // גם לשורות ישנות בגיליון
   if (NOW_API) { gmailApiSend_(m); return; }               // מייל מיידי: לא נספר בימי החימום של הסדרות
   if (useSes_() && !m.threadId) {                          // תשובה בתוך שרשור נשארת ב-Gmail
     try { sesSend_(m); SES_LEFT--; sesCount_(); return; }
