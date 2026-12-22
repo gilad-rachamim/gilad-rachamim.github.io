@@ -24,6 +24,7 @@ DATA = ROOT / "tools" / "apps_data.json"
 ICONS = ROOT / "assets" / "apps"
 APPS_PAGE = ROOT / "src" / "pages" / "kelim" / "apps" / "index.html"
 FR_PAGE = APPS_PAGE.parent / "fr" / "index.html"
+RATE_PAGE = ROOT / "src" / "pages" / "kelim" / "dargu" / "index.html"
 FR_TEMPLATE = ROOT / "tools" / "apps_fr_template.html"
 HOME = ROOT / "src" / "pages" / "kelim" / "index.html"
 NEW_DAYS = 30
@@ -400,6 +401,7 @@ def apps_page(apps):
   <ul class="ap-grid">
 {chr(10).join(card_live(a) for a in live)}
   </ul>
+  <p class="no-print"><a class="gold" href="/kelim/dargu/" data-ft="apps_dargu">כבר השתמשתם? דקה של חסד: לדרג ולעקוב</a></p>
 </section>
 {soon_sec}
 <script type="application/json" id="ap-data">{screens_data(live + coming)}</script>
@@ -440,6 +442,60 @@ def apps_page(apps):
 <section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
   <h2 id="seo-faq-h">שאלות ותשובות</h2>
 {faqs}
+</section>
+'''
+    return "<!--meta " + json.dumps(meta, ensure_ascii=False, indent=1) + " -->\n" + body
+
+
+# ---------- דף "דקה של חסד": דירוג בחנות ומעקב (/kelim/dargu/) ----------
+# כללי Play: לא מבקשים מספר כוכבים, לא מציעים תמורה, ולא מזמינים לדרג את מי שלא השתמש.
+
+FOLLOW = (("follow_ig", "https://www.instagram.com/hakelim.gilad/", "אינסטגרם"),
+          ("follow_fb", "https://www.facebook.com/1394494510419888", "פייסבוק"),
+          ("follow_youtube", "https://www.youtube.com/channel/UCOvIQu0Ha6vUeegvR-vK6-Q", "יוטיוב"),
+          ("follow_tiktok", "https://www.tiktok.com/@hakelim.gilad", "טיקטוק"))
+
+
+def rate_card(a):
+    return f'''    <li class="ap-card" style="--ap:{a["color"]}">
+      {icon(a, 72, "אייקון האפליקציה " + a["name"])}
+      <h3>{esc(a["name"])}</h3>
+      <a class="ap-dl" href="{esc(play_url(a, "dargu"))}" target="_blank" rel="noopener" data-ft="rate_{a["slug"]}" aria-label="לדרג ב-Google Play: {esc(a["name"])}">לדרג ב-Google Play</a>
+    </li>'''
+
+
+def rate_page(apps):
+    live = split(apps)[0]
+    meta = {"site": "kelim", "nav": "tchumim", "tool": "dargu",
+            "title": "דקה של חסד: דרגו כאן את האפליקציות | הכלים של גילעד רחמים",
+            "description": "השתמשתם באפליקציה של מיזם הכלים של גילעד רחמים? דרגו כאן בכנות ב-Google Play ועקבו ברשתות. זה עוזר לאחרים למצוא את הכלי.",
+            "head": '<link rel="stylesheet" href="/assets/apps.css"><style>.rate-follow{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}</style>',
+            "no_chesed": True, "no_kurs": True, "no_rel": True, "priority": "0.4",
+            "crumbs": [["דקה של חסד", None]]}
+    follow = "\n".join(f'    <a class="btn btn-line" href="{url}" target="_blank" rel="noopener" data-ft="{ft}">לעקוב ב{name}</a>' for ft, url, name in FOLLOW)
+    body = f'''<!-- נוצר על ידי tools/apps_pages.py – לא לערוך ביד -->
+<header class="k-hero">
+  <h1>השתמשתם? דקה של חסד</h1>
+  <p class="sub">ספרו בכנות איך היה. זה עוזר לאחרים למצוא את הכלי</p>
+</header>
+<section class="k-sec ap-wide" aria-labelledby="rate-h">
+  <h2 id="rate-h">איזו אפליקציה אתם מכירים?</h2>
+  <p class="lead2">מתקינים, משתמשים, ואז לוחצים על הכוכבים בדף האפליקציה בחנות, לפי מה שחוויתם באמת. מדרגים רק אפליקציה שהשתמשתם בה. אין בזה שום תמורה, רק חסד.</p>
+  <ul class="ap-grid">
+{chr(10).join(rate_card(a) for a in live)}
+  </ul>
+</section>
+<section class="k-sec" aria-labelledby="follow-h">
+  <h2 id="follow-h">רוצים להישאר בקשר?</h2>
+  <p class="lead2">מי שנוח לו, אפשר לעקוב אחרי המיזם ברשתות.</p>
+  <div class="rate-follow">
+{follow}
+  </div>
+</section>
+<section class="k-sec no-print" aria-labelledby="share-h">
+  <h2 id="share-h">מכירים מישהו שישמח לעזור?</h2>
+  <div class="rate-follow"><a class="btn btn-gold" href="#" data-share-tool="wa" data-text="השתמשתם בכלים של מיזם הכלים של גילעד רחמים? דקה של חסד:" data-ft="share_dargu" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשתף את הדף בווטסאפ</a></div>
+  <p class="lead2"><a class="gold" href="/kelim/apps/" data-ft="dargu_apps">עוד לא התקנתם? לכל האפליקציות</a></p>
 </section>
 '''
     return "<!--meta " + json.dumps(meta, ensure_ascii=False, indent=1) + " -->\n" + body
@@ -782,6 +838,8 @@ def main():
     check_icons(apps)
     check_data(apps)
     APPS_PAGE.write_text(apps_page(apps), encoding="utf-8", newline="\n")
+    RATE_PAGE.parent.mkdir(parents=True, exist_ok=True)
+    RATE_PAGE.write_text(rate_page(apps), encoding="utf-8", newline="\n")
     FR_PAGE.write_text(fr_page(apps), encoding="utf-8", newline="\n")
     hero, strip, card = home_blocks(apps)
     text = HOME.read_text(encoding="utf-8")
