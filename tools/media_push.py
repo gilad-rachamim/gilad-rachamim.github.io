@@ -25,8 +25,8 @@ import media  # noqa: E402
 
 ROOT = media.ROOT
 OWNER = "gilad-rachamim"
-REPOS = {"a": "hakelim-media", "b": "hakelim-media-b"}  # מאגר נוסף: להוסיף כאן "c" (ראו tools/MEDIA.md)
-DEMO_REPO, OTHER_REPO = "a", "b"
+REPOS = {"a": "hakelim-media", "b": "hakelim-media-b", "c": "hakelim-media-c"}  # c = תמונות שיתוף. מאגר נוסף: ראו tools/MEDIA.md
+DEMO_REPO, OTHER_REPO, OG_REPO = "a", "b", "c"
 LIMIT = 800 * 10**6
 BATCH = 200 * 10**6
 CLONES = pathlib.Path.home() / "sites"
@@ -62,6 +62,8 @@ def candidates():
             m = media.KIT.match(rel)
             if not m or m.group(1) not in media.INDEX or m.group(1) in kept:
                 continue
+        if rel.startswith("assets/og/dugma-"):  # tools/go_short.py קורא אותן מהדיסק
+            continue
         out.append(rel)
     return out
 
@@ -72,7 +74,7 @@ def target(rel):
     m = media.KIT.match(rel)
     if m:
         return media.INDEX[m.group(1)].get("m") or DEMO_REPO
-    return OTHER_REPO
+    return OG_REPO if rel.startswith("assets/og/") else OTHER_REPO
 
 
 def clone(key):
