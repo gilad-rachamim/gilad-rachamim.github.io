@@ -184,9 +184,22 @@
     new Int16Array(b, 44).set(pcm);
     return new Blob([b], { type: 'audio/wav' });
   }
+  // החתך נופל ברגע השקט ביותר ב-15 השניות שלפני סוף החלק, כדי לא לחתוך מילה באמצע (22.12.2026).
+  function cutAt(pcm, end) {
+    var win = 6400, step = 1600, best = end, low = Infinity;   // 0.4 ו-0.1 שניות ב-16kHz
+    for (var p = end - win; p >= end - 240000; p -= step) {
+      var sum = 0;
+      for (var i = p; i < p + win; i++) sum += Math.abs(pcm[i]);
+      if (sum < low) { low = sum; best = p + win / 2; }
+    }
+    return best;
+  }
   function pieces(pcm) {
     var per = PIECE * RATE, out = [];
-    for (var s = 0; s < pcm.length; s += per) out.push({ off: s / RATE, pcm: pcm.subarray(s, s + per) });
+    for (var s = 0, e; s < pcm.length; s = e) {
+      e = pcm.length - s > per ? cutAt(pcm, s + per) : pcm.length;
+      out.push({ off: s / RATE, pcm: pcm.subarray(s, e) });
+    }
     return out;
   }
   function b64(blob) {
