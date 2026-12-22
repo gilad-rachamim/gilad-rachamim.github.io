@@ -202,7 +202,7 @@
     function draw() {
       paper.className = 'g40-paper ' + style + ' per-' + per + (set === 'num' || set === 'en' || (set === 'own' && !/[א-ת]/.test(word.value)) ? ' ltr' : '');
       paper.textContent = '';
-      items().forEach(function (c) { paper.appendChild(el('span', null, c)); });
+      items().forEach(function (c) { paper.appendChild(el('span', c.length > 1 ? 'two' : null, c)); });
     }
     function clear() { if (area) { area.remove(); area = null; } document.body.classList.remove('g40-printing'); }
     function prepare() {

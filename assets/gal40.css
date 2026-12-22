@@ -53,4 +53,5 @@
   .g40-printarea .per-all span{font-size:58pt;width:34mm}
   .g40-printarea .per-4 span{font-size:220pt;width:92mm}
   .g40-printarea .per-1 span{font-size:520pt;width:100%;line-height:1}
+  .g40-printarea .per-1 span.two{font-size:420pt}
 }
