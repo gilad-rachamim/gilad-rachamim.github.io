@@ -1,0 +1,11 @@
+{
+ "name": "Studio tiki – רוח וחומר",
+ "plan": "290",
+ "tools": [
+  "kelim/tamlul"
+ ],
+ "logo": "logo.png",
+ "color": "#6b4a26",
+ "color2": "#b8957a",
+ "disclaimer": "התמלול אוטומטי ועלולות להיות בו טעויות. כדאי לעבור על הטקסט לפני שמשתמשים בו."
+}
