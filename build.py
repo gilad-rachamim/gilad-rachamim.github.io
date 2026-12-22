@@ -1185,6 +1185,7 @@ CTA_WORDS = {  # סוג: (he, en, fr, ru)
     "try": ("נסו עכשיו.", "Try it now.", "Essayez maintenant.", "Попробуйте сейчас."),
     "bris": ("תאמו ברית עכשיו.", "Book a bris now.", "Réservez la brit maintenant.", "Запишитесь на брит сейчас."),
     "make": ("צרו עכשיו.", "Create it now.", "Créez-la maintenant.", "Создайте сейчас."),
+    "rate": ("דרגו כאן.", "Rate it here.", "Notez-la ici.", "Оцените здесь."),
     "listen": ("האזינו עכשיו.", "Listen now.", "Écoutez maintenant.", "Слушайте сейчас."),
     # תפילה, אבל, מצוקה ודפי מדיניות: בלי "עכשיו" (21.12.2026, פייבל: דחיפות שיווקית צורמת שם)
     "fulltext": ("לנוסח המלא.", "Read the full text.", "Lire le texte complet.", "Читать полный текст."),
@@ -1198,6 +1199,8 @@ def cta_quiet(q):
     """דפים שהפועל שלהם נקבע לפי הנתיב (בלי קידומת השפה); None = לפי הכותרת, כמו קודם."""
     if re.search(r"/(privacy|negishut|hatzharat-negishut)/$", q) or q in ("/mohel/sipur/", "/nefesh/mishpacha/", "/kodesh/azkara/"):
         return "more"
+    if q == "/kelim/dargu/":
+        return "rate"
     if q.startswith(("/nefesh/hetkef-charada/", "/nefesh/rega/")):
         return "help"
     if q.startswith("/mohel/"):

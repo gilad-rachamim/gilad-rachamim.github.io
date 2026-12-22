@@ -183,6 +183,7 @@
     "/kelim/chanut/",
     "/claude-kvutza/",
     "/kelim/apps/",
+    "/kelim/dargu/",
     "/kelim/bakasha/",
     "/kelim/shipurim/",
     "/kelim/shutafim/",
@@ -302,6 +303,7 @@
   "/kelim/itonut/",
   "/kelim/shipurim/",
   "/kelim/bakasha/",
+  "/kelim/dargu/",
   "/mohel/"
  ],
  "_הערה": "הנושא הראשון שהתחילית שלו מתאימה זוכה. ty=info: דפי מערכת (פרטיות, נגישות) – לא כלים ולא בקטלוג. build.py נכשל על דף בלי נושא."
