@@ -392,6 +392,20 @@ def meta_of(title, desc, og, crumbs, head, foot, priority="0.6", many=True):
 
 
 # ---------- דף שיר ----------
+def compare(song, f, x):
+    """משפט אחד: במה השיר שונה מהשיר x, לפי נתוני התזמון של שניהם."""
+    g, eS, eX = x["facts"], esc(song), esc(x["song"])
+    d = f["pace"] - g["pace"]
+    pace = (f"{eS} מהיר מ{eX} ב-{d} מילים בדקה" if d > 0 else f"{eX} מהיר מ{eS} ב-{-d} מילים בדקה" if d < 0
+            else f"{eS} ו{eX} באותו קצב, {f['pace']} מילים בדקה")
+    a, b = f["start"], g["start"]
+    start = (f"ב{eS} נכנסים ב-{mmss(a)} וב{eX} ב-{mmss(b)}" if a != b else f"ב{eS} וב{eX} נכנסים באותו רגע, {mmss(a)}")
+    w = f["words"] - g["words"]
+    words = (f"ב{eS} יש {w} מילים יותר מאשר ב{eX}" if w > 0 else f"ב{eX} יש {-w} מילים יותר מאשר ב{eS}" if w < 0
+             else f"בשניהם {f['words']} מילים")
+    return f"{pace}. {start}. {words}."
+
+
 RIGHTS_SHORT = '<p class="ko-cap">הזמנים נמדדו אוטומטית ומקורבים. לשימוש אישי. בעל זכויות? כתבו לנו ונסיר.</p>'
 
 
@@ -472,6 +486,12 @@ def song_page(s, songs, artists):
     else:
         near = [x for x in songs if x["page"] and x is not s and x not in same][:3]
         near_h = "עוד שירים מוכנים"
+    # השוואה לשירים אחרים: תוכן שונה בכל דף (שמות ומספרים), כדי שדפי שיר לא יהיו כמעט זהים (שער הדמיון, 22.12.2026)
+    if f:
+        rows = "".join(f'<li><b>{esc(x["song"])} – {esc(x["artist"])}</b><span>{compare(S, f, x)}</span></li>'
+                       for x in (same + near)[:5] if x.get("facts"))
+        if rows:
+            blocks += "\n" + sec("ko-vs", f"{eS} ביחס לשירים אחרים", f'<ul class="ko-list">{rows}</ul>')
 
     def li(x):
         g = x.get("facts")
