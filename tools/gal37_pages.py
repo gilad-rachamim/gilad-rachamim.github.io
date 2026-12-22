@@ -64,7 +64,7 @@ def cps():
     w += '<button type="button" class="g37-pad">לחצו כאן כדי להתחיל</button>' + STATUS
     w += '<p class="g37-status" data-best></p>'
     w += group('משך המבחן', ''.join(b('data-sec="%d"' % s, '%d שנ\'' % s, pressed=s == 5) for s in (1, 5, 10, 15, 30, 60)))
-    w += group('אחרי המבחן', b('data-again', 'עוד ניסיון', True) + b('data-copy', '📋 להעתיק אתגר לחבר'))
+    w += group('אחרי המבחן', b('data-again', 'עוד ניסיון', True) + b('data-g37copy', '📋 להעתיק אתגר לחבר'))
 
     secs = [
         ('מה זה CPS Test', p('CPS הם ראשי התיבות של Clicks Per Second, כלומר לחיצות בשנייה. המבחן סופר כמה פעמים הצלחתם ללחוץ בזמן קצוב, ומחלק את המספר בזמן. מי שלחץ 35 פעמים בחמש שניות קיבל 7 לחיצות בשנייה.') +
@@ -200,7 +200,7 @@ def mile():
     w += '<label class="g37-f">קילומטר<input type="text" inputmode="decimal" autocomplete="off" data-km dir="ltr"></label></div>'
     w += '<p class="g37-status" data-out aria-live="polite">1 מייל = 1.609 קילומטר</p><p class="g37-status" data-extra></p>'
     w += group('ערכים נפוצים', ''.join(b('data-q="%s"' % v, t) for v, t in (('1', '1'), ('3.1', '3.1'), ('10', '10'), ('26.2', '26.2'), ('60', '60'), ('100', '100'))))
-    w += group('העתקה', b('data-copy', '📋 להעתיק את התוצאה'))
+    w += group('העתקה', b('data-g37copy', '📋 להעתיק את התוצאה'))
 
     def row(m):
         return ['{:,}'.format(m), '{:,.2f}'.format(m * 1.609344)]
