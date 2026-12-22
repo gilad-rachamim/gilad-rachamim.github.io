@@ -21,7 +21,9 @@
       $('[data-count]').textContent = c;
       $('[data-cps]').textContent = (start && secs - t > 0.3 ? c / (secs - t) : 0).toFixed(1);
     }
-    function showBest() { $('[data-best]').textContent = best[secs] ? 'השיא שלכם ל-' + secs + ' שניות: ' + best[secs].toFixed(2) + ' לחיצות בשנייה' : 'עוד אין שיא ל-' + secs + ' שניות'; }
+    function secsText(n) { return n === 1 ? 'שנייה אחת' : n + ' שניות'; }
+    function secsFor(n) { return n === 1 ? 'שנייה אחת' : '-' + n + ' שניות'; }
+    function showBest() { $('[data-best]').textContent = best[secs] ? 'השיא שלכם ל' + secsFor(secs) + ': ' + best[secs].toFixed(2) + ' לחיצות בשנייה' : 'עוד אין שיא ל' + secsFor(secs); }
     function reset() {
       clearInterval(timer); start = 0; count = 0; lock = false; pad.classList.remove('over');
       pad.textContent = 'לחצו כאן כדי להתחיל';
@@ -39,7 +41,7 @@
       pad.textContent = r.toFixed(2) + ' CPS';
       var record = !best[secs] || r > best[secs];
       if (record) { best[secs] = r; save('g37-cps', best); }
-      $('[data-status]').textContent = count + ' לחיצות ב-' + secs + ' שניות. דרגה: ' + level + (record ? ' שיא חדש!' : '');
+      $('[data-status]').textContent = count + ' לחיצות ב' + secsFor(secs) + '. דרגה: ' + level + (record ? ' שיא חדש!' : '');
       $('[data-g37copy]').hidden = false;
       showBest(); used('finish');
     }
@@ -63,7 +65,7 @@
     times.forEach(function (b) { b.addEventListener('click', function () { secs = +b.getAttribute('data-sec'); press(times, b); reset(); }); });
     $('[data-again]').addEventListener('click', function () { reset(); pad.focus(); });
     $('[data-g37copy]').addEventListener('click', function () {
-      var t = 'עשיתי ' + (count / secs).toFixed(2) + ' לחיצות בשנייה (' + secs + ' שניות). תנסו לעבור אותי: https://hakelim.com/kelim/machshev/cps/';
+      var t = 'עשיתי ' + (count / secs).toFixed(2) + ' לחיצות בשנייה (' + secsText(secs) + '). תנסו לעבור אותי: https://hakelim.com/kelim/machshev/cps/';
       var btn = this;
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { btn.textContent = 'הועתק ✓'; });
     });
