@@ -164,6 +164,7 @@
 /kelim/shir/karaoke/shirim/lalechet-shevi-acharayich/
 /kelim/shir/karaoke/shirim/od-tiri-et-haderech/
 /kelim/shir/karaoke/shirim/erev-yom-shishi/
+/kelim/shir/karaoke/shirim/keevim-shel-ahava/
 /kelim/shir/karaoke/shirim/avraham-yitzhak-yaakov/
 /kelim/shir/karaoke/shirim/haya-nechmad/
 /kelim/shir/karaoke/shirim/rak-al-telchi/
@@ -194,10 +195,14 @@
 /kelim/shir/karaoke/shirim/stromae/
 /kelim/shir/karaoke/shirim/ey-sham-balev/
 /kelim/shir/karaoke/shirim/ani-maamin/
+/kelim/shir/karaoke/shirim/kvar-lo-kaze/
 /kelim/shir/karaoke/shirim/ein-li-siba-lihyot-atzuva/
+/kelim/shir/karaoke/shirim/at-al-halev-sheli/
 /kelim/shir/karaoke/shirim/zamar-shel-shir-echad/
 /kelim/shir/karaoke/shirim/bein-kol-haavudim/
+/kelim/shir/karaoke/shirim/ktzat-yoter/
 /kelim/shir/karaoke/shirim/yemey-binyamina/
+/kelim/shir/karaoke/shirim/nivchar-beahava/
 /kelim/shir/karaoke/shirim/harikud/
 /kelim/shir/karaoke/zamar/ravid-plotnik/
 /kelim/shir/karaoke/zamar/omer-adam/

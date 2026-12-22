@@ -106,7 +106,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
       <a href="/mohel/moed/">מחשבון</a>
       <a href="/mohel/madrich/">מדריך חינם</a>
       <a href="/mohel/kartis/">כרטיס</a>
-      <a class="wa" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%91%D7%A8%D7%99%D7%AA%20%D7%9E%D7%99%D7%9C%D7%94">ווטסאפ</a>
+      <a class="wa" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%91%D7%A8%D7%99%D7%AA%20%D7%9E%D7%99%D7%9C%D7%94">ווטסאפ</a>
     </nav>
   </div>
 </header>
@@ -125,14 +125,6 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
       </div>
     </div>
     <canvas id="hz-guest-canvas" width="1080" height="1350" role="img" aria-label="ההודעה על ברית המילה"></canvas>
-    <div class="hz-btns">
-      <div class="hz-btns wide" id="g-nav" style="margin:0">
-        <a class="btn btn-gold" id="g-waze" href="#" target="_blank" rel="noopener">ניווט ב-Waze</a>
-        <a class="btn btn-line" id="g-maps" href="#" target="_blank" rel="noopener">מפות גוגל</a>
-      </div>
-      <a class="btn btn-line" id="g-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> ליומן גוגל</a>
-      <a class="btn btn-line" id="g-ics" href="#" download="brit.ics"><svg class="ic"><use href="#cal"/></svg> ליומן בטלפון</a>
-    </div>
     <div id="hz-rsvp" class="panel hz-rsvp" hidden>
       <h2>מגיעים?</h2>
       <p id="r-hi" class="note"></p>
@@ -142,7 +134,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
           <label class="hz-choice"><input type="radio" name="ok" value="0"> <span>לצערנו לא נוכל</span></label>
         </div>
         <div class="field"><label for="r-n">שם</label><input id="r-n" name="n" type="text" autocomplete="name" required minlength="2" maxlength="60" placeholder="משפחת כהן"></div>
-        <div class="field" id="r-cwrap"><label for="r-c">כמה אנשים מגיעים?</label>
+        <div class="field" id="r-cwrap"><label for="r-c">כמה תגיעו? (כולל ילדים)</label>
           <select id="r-c" name="c"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
         <div class="field"><label for="r-note">הערה <span class="opt">(לא חובה)</span></label><input id="r-note" name="note" type="text" maxlength="200" placeholder="נגיע רק לסעודה"></div>
         <div class="field"><label for="r-bl">ברכה לתינוק <span class="opt">(לא חובה, ההורים יראו אותה)</span></label><textarea id="r-bl" name="bl" maxlength="200" rows="2" placeholder="שיגדל לתורה, לחופה ולמעשים טובים"></textarea>
@@ -150,12 +142,20 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
         <div class="hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <p id="r-err" class="note hz-err" hidden></p>
         <button class="btn btn-gold btn-block" type="submit">שליחת התשובה</button>
-        <p class="privacy">השם והתשובה נראים רק למשפחה, ונמחקים מעצמם 30 יום אחרי הברית. <a href="/mohel/hazmana/privacy/">פרטיות</a></p>
+        <p class="privacy">השם והתשובה נראים רק למשפחה. הם, פרטי הברית ותמונת ההזמנה נמחקים מעצמם 30 יום אחרי הברית. <a href="/mohel/hazmana/privacy/">פרטיות</a></p>
       </form>
       <div id="r-done" hidden>
         <p id="r-done-txt" class="note"></p>
         <button type="button" class="btn btn-line" id="r-edit">לשנות את התשובה</button>
       </div>
+    </div>
+    <div class="hz-btns">
+      <div class="hz-btns wide" id="g-nav" style="margin:0">
+        <a class="btn btn-gold" id="g-waze" href="#" target="_blank" rel="noopener">ניווט ב-Waze</a>
+        <a class="btn btn-line" id="g-maps" href="#" target="_blank" rel="noopener">מפות גוגל</a>
+      </div>
+      <a class="btn btn-line" id="g-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> ליומן גוגל</a>
+      <a class="btn btn-line" id="g-ics" href="#" download="brit.ics"><svg class="ic"><use href="#cal"/></svg> ליומן בטלפון</a>
     </div>
     <div id="hz-gift" class="panel hz-gift" hidden>
       <h2>🎁 מתנה להורים</h2>
@@ -175,7 +175,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
     </div>
   </div>
   <p id="hz-missing" class="note" hidden style="text-align:center;margin-top:2rem">הקישור לא שלם. בקשו מהמשפחה לשלוח אותו שוב.</p>
-  <p class="hz-credit">רוצים הודעה כזאת לברית שלכם? <a href="/mohel/hazmana/?utm_source=guest&amp;utm_medium=hazmana">מכינים בחינם, תוך דקה</a></p>
+  <p class="hz-credit">הזמנה זו נבנתה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד בלי כוונת רווח. <a href="/mohel/hazmana/?utm_source=guest&amp;utm_medium=hazmana">מכינים בחינם, תוך דקה ←</a></p>
 </div>
 
 </main>
@@ -185,17 +185,17 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
     <div><b>ברית מילה</b><a href="/mohel/">עמוד המוהל</a><a href="/mohel/yerushalaim/">מוהל בירושלים</a><a href="/mohel/sviva/">ירושלים והסביבה</a><a href="/mohel/brit-mila/">ברית מילה, שלב אחרי שלב</a><a href="/mohel/sipur/">הסיפור שלי</a><a href="/mohel/kartis/">כרטיס ביקור</a></div>
     <div><b>הכנה לברית</b><a href="/mohel/hachana/kniyot/">רשימת קניות</a><a href="/mohel/hachana/moed/">מועד הברית וצהבת</a><a href="/mohel/hachana/tekes/">הכנות לטקס</a><a href="/mohel/hachana/yom/">יום הברית</a><a href="/mohel/hachana/sandak/">סנדק וכיבודים</a><a href="/mohel/hachana/mohel/">איך בוחרים מוהל</a><a href="/mohel/hachana/achrei/">טיפול אחרי הברית</a><a href="/mohel/hachana/pidyon/">פדיון הבן</a></div>
     <div><b>כלים חינם</b><a href="/mohel/moed/">מחשבון מועד הברית</a><a href="/mohel/checklist/">רשימת ההכנה</a><a href="/mohel/madrich/">המדריך להורים</a><a href="/mohel/hazmana/">הזמנה לברית</a><a href="/mohel/hazmana/brachot/">ברכות לברית</a><a href="/mohel/shirim/">שירים לברית</a><a href="/mohel/dapim/">דפי הברית להורדה</a></div>
-    <div><b>יצירת קשר</b><a href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%91%D7%A8%D7%99%D7%AA%20%D7%9E%D7%99%D7%9C%D7%94"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (ווטסאפ)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a><a href="/">גילעד רחמים אביעד</a><a href="/kelim/">הכלים של גילעד רחמים – מיזם חסד</a><a href="/mapa/">מפת האתר</a><a href="/mohel/privacy/">פרטיות</a><a href="/kelim/takanon/">תקנון</a><a href="/mohel/negishut/">הצהרת נגישות</a></div>
+    <div><b>יצירת קשר</b><a href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%91%D7%A8%D7%99%D7%AA%20%D7%9E%D7%99%D7%9C%D7%94"><span dir="ltr" style="white-space:nowrap">058-404-9049</span> (ווטסאפ)</a><a href="mailto:gilad4049@gmail.com">gilad4049@gmail.com</a><a href="/">גילעד רחמים אביעד</a><a href="/kelim/">הכלים של גילעד רחמים – מיזם חסד</a><a href="/mapa/">מפת האתר</a><a href="/mohel/privacy/">פרטיות</a><a href="/kelim/takanon/">תקנון</a><a href="/mohel/negishut/">הצהרת נגישות</a></div>
   </div>
   <div class="end"><span>בס"ד · גילעד רחמים אביעד, מוהל מוסמך · ירושלים</span><span>ברית מכל הלב והנשמה</span></div>
   <p class="copy">© 2026 גילעד רחמים אביעד · שם העסק הרשום: אביעד גילעד רחמים (המוהל גילעד רחמים) · כל הזכויות שמורות. אין להעתיק, לשכפל או לפרסם תוכן, עיצוב או קוד מהאתר בלי אישור בכתב. · <a href="/kelim/takanon/">תקנון</a></p>
 </footer>
 <nav class="dock" aria-label="פעולות מהירות">
-  <a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%91%D7%A8%D7%99%D7%AA%20%D7%9E%D7%99%D7%9C%D7%94">ווטסאפ</a>
+  <a class="btn btn-gold" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%91%D7%A8%D7%99%D7%AA%20%D7%9E%D7%99%D7%9C%D7%94">ווטסאפ</a>
   <a class="btn btn-line" href="/mohel/madrich/">מדריך חינם</a>
 </nav>
-<script src="/assets/hazmana.js?v=4a365a5a" defer></script>
+<script src="/assets/hazmana.js?v=b8138d5f" defer></script>
 <script src="/assets/hakraa-daf.js?v=d0d9063c" defer></script>
-<script src="/assets/search.js?v=3312c41b" defer></script>
+<script src="/assets/search.js?v=fbc9df06" defer></script>
 </body>
 </html>

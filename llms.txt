@@ -1,10 +1,14 @@
 # מיזם הכלים של גילעד רחמים (hakelim.com)
 
-> יותר מ-620 כלים דיגיטליים בעברית: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.
+> יותר מ-760 כלים דיגיטליים בעברית: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.
 
 על המיזם, מי בונה אותו ואיך נבדקים הכלים: https://hakelim.com/kelim/al-hamizam/
 
+כל המאמרים האישיים: https://hakelim.com/kelim/maamarim/
 למה לבחור במיזם (בחינם, בלי פרסומות, בנוי על ידי אדם אחד): https://hakelim.com/kelim/lama-livchor/
+בניית אפליקציה בלי להיות מתכנת: איך נבנה המיזם עם Claude: https://hakelim.com/kelim/bniti-bli-lehiyot-metachnet/
+איך לחסוך כסף בלי לחסוך על החיים, על מה לא חוסכים: https://hakelim.com/kelim/eich-lachsoch-kesef/
+זכויות נכי צה״ל: מכתב לפצוע שרק מתחיל, צעדים ומועדים מול אגף השיקום: https://hakelim.com/kelim/zchuyot-nechei-tzahal/
 הלם קרב, עדות אישית של הלום קרב (פציעה שקופה, הכרה, צמיחה): https://hakelim.com/kelim/halom-krav/
 
 ## תחומים
