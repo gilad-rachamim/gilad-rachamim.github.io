@@ -1,0 +1,74 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "limudim_shetach_meshulash_en",
+ "title": "Triangle Area Calculator – Base, Height or 3 Sides",
+ "description": "Triangle area calculator: enter base and height, three sides, two sides and an angle, or coordinates and see the area with every step. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the formula for the area of a triangle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Triangle area = (base × height) ÷ 2, where the height is perpendicular to the base.\"}}, {\"@type\": \"Question\", \"name\": \"How do you find the area of a triangle with only three sides?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Use Heron's formula: work out the semi-perimeter s, and the area is the square root of s(s−a)(s−b)(s−c).\"}}, {\"@type\": \"Question\", \"name\": \"How do you find the area of a triangle with an angle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"If you know two sides and the angle between them, the area is ½ × a × b × sin of the angle.\"}}, {\"@type\": \"Question\", \"name\": \"How do you find the area of a triangle from its points?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Put the coordinates into x1(y2−y3) + x2(y3−y1) + x3(y1−y2), take the absolute value and divide by two.\"}}, {\"@type\": \"Question\", \"name\": \"How do you find the height of a triangle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Height = (2 × area) ÷ base. If you know three sides, find the area with Heron's formula first, then the height.\"}}, {\"@type\": \"Question\", \"name\": \"What is the area of an equilateral triangle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Area = (a² × √3) ÷ 4, where a is the side length.\"}}, {\"@type\": \"Question\", \"name\": \"How do you find the area of a right triangle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiply the two legs and divide by two.\"}}, {\"@type\": \"Question\", \"name\": \"Can any side be the base?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, but you must use the height that drops to that side. The result will be the same.\"}}, {\"@type\": \"Question\", \"name\": \"What units is the area in?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Square length units: if the sides are in centimeters, the area is in square centimeters.\"}}, {\"@type\": \"Question\", \"name\": \"Why does the calculator sometimes say the triangle doesn't exist?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because in every triangle, any two sides must add up to more than the third. Otherwise the sides can't close into a shape.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with no sign-up, no ads and no limits.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal15-en.js\" defer></script>",
+ "og_title": "Triangle Area Calculator – Base, Height or 3 Sides",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "כלים ללימודים",
+   "/limudim/"
+  ],
+  [
+   "Area of a triangle",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Triangle Area Calculator and Formulas</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A chesed project: free, unlimited, no sign-up, no ads. Plus hundreds more tools as a gift.</p>
+  <p class="sub">Choose the data you have and get the area with the working shown. For example, a base of 8 and a height of 5 give an area of 20.</p>
+</header>
+
+<section class="k-sec g15" data-g15="triangle">
+  <div class="g15-f"><label>What I know <select data-mode><option value="bh">Base and height</option><option value="sss">Three sides (Heron)</option><option value="sas">Two sides and the angle between them</option><option value="xy">Three vertices (coordinates)</option></select></label></div>
+  <div class="g15-f" data-pane="bh"><label>Base <input type="number" step="any" min="0" inputmode="decimal" data-b value="8" ></label><label>Height <input type="number" step="any" min="0" inputmode="decimal" data-h value="5" ></label></div>
+  <div class="g15-f" data-pane="sss" hidden><label>Side a <input type="number" step="any" min="0" inputmode="decimal" data-sa value="7" ></label><label>Side b <input type="number" step="any" min="0" inputmode="decimal" data-sb value="8" ></label><label>Side c <input type="number" step="any" min="0" inputmode="decimal" data-sc value="9" ></label></div>
+  <div class="g15-f" data-pane="sas" hidden><label>Side a <input type="number" step="any" min="0" inputmode="decimal" data-p value="7" ></label><label>Side b <input type="number" step="any" min="0" inputmode="decimal" data-q value="10" ></label><label>Angle (degrees) <input type="number" step="any" min="0" inputmode="decimal" data-g value="40" max="179"></label></div>
+  <div class="g15-f" data-pane="xy" hidden><label>x1 <input type="number" step="any" data-x1 value="0"></label><label>y1 <input type="number" step="any" data-y1 value="0"></label><label>x2 <input type="number" step="any" data-x2 value="6"></label><label>y2 <input type="number" step="any" data-y2 value="0"></label><label>x3 <input type="number" step="any" data-x3 value="2"></label><label>y3 <input type="number" step="any" data-y3 value="5"></label></div>
+  <div class="g15-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>The basic triangle area formula</h2>
+  <p>The area of a triangle is half the base times the height: area = (base × height) ÷ 2. The base is one of the sides, and the height is the segment from the opposite vertex that meets the base at a right angle. You can pick any side as the base, as long as you use the height that belongs to it. The result is the same every time.</p>
+<h2>Why half</h2>
+  <p>A triangle is exactly half of a parallelogram with the same base and height. Copy the triangle, turn the copy around and join it along one side, and you get a parallelogram whose area is base times height. So the triangle's area is half of that. This explains the formula, so you don't just have to memorize it.</p>
+<h2>Three sides and Heron's formula</h2>
+  <p>When you don't have a height, only the side lengths, use Heron's formula. Work out the semi-perimeter s = (a + b + c) ÷ 2; the area is then the square root of s times (s−a) times (s−b) times (s−c). It works for every triangle, not just right triangles. If two sides add up to less than the third, or exactly the same, no such triangle exists, and the calculator will tell you so.</p>
+<h2>Two sides and an angle</h2>
+  <p>When you know two sides and the angle between them, the area is half the product of the sides times the sine of the angle: ½ × a × b × sin(γ). It's a handy formula in geometry and trigonometry, with the angle entered in degrees. Note that the angle must be the one between the two known sides, not opposite one of them. This gives you the area without measuring a height.</p>
+<h2>Area from coordinates</h2>
+  <p>If you know the three points on a coordinate plane, you can find the area without any side lengths. The formula is the absolute value of x1(y2−y3) + x2(y3−y1) + x3(y1−y2), divided by two. It's useful for maps, planning and analytic geometry questions, and the result doesn't depend on the order in which you enter the points.</p>
+<h2>Right, isosceles and equilateral triangles</h2>
+  <p>In a right triangle you can use the two legs as base and height: area = ½ × leg × leg. In an equilateral triangle with side a, the height is a√3/2 and the area is a²√3/4. In an isosceles triangle, find the height to the base with the Pythagorean theorem, then use the basic formula.</p>
+<h2>Common mistakes</h2>
+  <p>The most common mistake is using a slanted side as the height. The height is always perpendicular to the base, and in most cases it is shorter than the side. Another mistake is forgetting to divide by two, which doubles the area. Some people also mix units: if the base is in meters and the height in centimeters, convert first. The area comes out in square units, such as square centimeters.</p>
+<h2>Everyday uses</h2>
+  <p>Work out the area of a sloped roof, a triangular garden corner, fabric for a window or a triangular tile. And for exams: math tests and Israel's psychometric exam often ask about a triangle inside a larger shape. If you remember both formulas, base and height and Heron, you can solve almost any such question.</p>
+<h2>More tools</h2>
+  <p><a class="gold" href="/limudim/">All study tools (Hebrew)</a> · <a class="gold" href="/limudim/pitagoras/en/">Pythagorean theorem</a> · <a class="gold" href="/limudim/hekef-maagal/en/">Circumference of a circle</a> · <a class="gold" href="/limudim/shetach-trapez/">Area of a trapezoid (Hebrew)</a> · <a class="gold" href="/limudim/shvarim/">Fraction calculator (Hebrew)</a> · <a class="gold" href="/limudim/machshevon/">Calculator (Hebrew)</a> · <a class="gold" href="/limudim/matematika/">Math (Hebrew)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the formula for the area of a triangle?</summary><p>Triangle area = (base × height) ÷ 2, where the height is perpendicular to the base.</p></details>
+  <details><summary>How do you find the area of a triangle with only three sides?</summary><p>Use Heron's formula: work out the semi-perimeter s, and the area is the square root of s(s−a)(s−b)(s−c).</p></details>
+  <details><summary>How do you find the area of a triangle with an angle?</summary><p>If you know two sides and the angle between them, the area is ½ × a × b × sin of the angle.</p></details>
+  <details><summary>How do you find the area of a triangle from its points?</summary><p>Put the coordinates into x1(y2−y3) + x2(y3−y1) + x3(y1−y2), take the absolute value and divide by two.</p></details>
+  <details><summary>How do you find the height of a triangle?</summary><p>Height = (2 × area) ÷ base. If you know three sides, find the area with Heron's formula first, then the height.</p></details>
+  <details><summary>What is the area of an equilateral triangle?</summary><p>Area = (a² × √3) ÷ 4, where a is the side length.</p></details>
+  <details><summary>How do you find the area of a right triangle?</summary><p>Multiply the two legs and divide by two.</p></details>
+  <details><summary>Can any side be the base?</summary><p>Yes, but you must use the height that drops to that side. The result will be the same.</p></details>
+  <details><summary>What units is the area in?</summary><p>Square length units: if the sides are in centimeters, the area is in square centimeters.</p></details>
+  <details><summary>Why does the calculator sometimes say the triangle doesn't exist?</summary><p>Because in every triangle, any two sides must add up to more than the third. Otherwise the sides can't close into a shape.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, with no sign-up, no ads and no limits.</p></details>
+</section>
+<!--/seo-txt-->

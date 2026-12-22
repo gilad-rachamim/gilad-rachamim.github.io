@@ -1,0 +1,72 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "limudim_stiyat_teken_en",
+ "title": "Standard Deviation Calculator – Steps in Seconds",
+ "description": "Standard deviation calculator: paste your numbers and get the SD, variance and mean, with a deviation table for a sample or population. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the difference between a sample and a population?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For a population you divide by n, and for a sample by n−1, so that the spread is not underestimated.\"}}, {\"@type\": \"Question\", \"name\": \"What is the formula for standard deviation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The square root of the sum of squared deviations from the mean, divided by n or n−1.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between variance and standard deviation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Variance is the standard deviation squared.\"}}, {\"@type\": \"Question\", \"name\": \"Can standard deviation be negative?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is always zero or greater, and it is zero only when all the numbers are identical.\"}}, {\"@type\": \"Question\", \"name\": \"What does a large standard deviation mean?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"That the data is spread far from the mean.\"}}, {\"@type\": \"Question\", \"name\": \"How many numbers can I enter?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You can paste a long list. The table shows the first 12, and the calculation includes all of them.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate it in Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"STDEV.S for a sample and STDEV.P for a population.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with no sign-up, no ads and no limits.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal17-en.js\" defer></script>",
+ "og_title": "Standard Deviation Calculator – Steps in Seconds",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "כלים ללימודים",
+   "/limudim/"
+  ],
+  [
+   "Standard deviation",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Standard deviation calculator with steps</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A chesed project: free, unlimited, no sign-up, no ads. Plus hundreds more tools as a gift.</p>
+  <p class="sub">Paste your numbers, choose sample or population, and see every step. For example, 4, 8, 6, 5, 3, 7 give a sample standard deviation of 1.87.</p>
+</header>
+
+<section class="k-sec g17" data-g17="stdev">
+  <div class="g17-f"><label>Type <select data-kind><option value="s">Sample (n−1)</option><option value="p">Population (n)</option></select></label></div>
+  <label>Numbers (separate with a space, comma or new line; use a dot for decimals)<textarea data-nums dir="ltr">4, 8, 6, 5, 3, 7</textarea></label>
+  <div class="g17-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>What is standard deviation?</h2>
+  <p>Standard deviation measures how spread out the numbers in a group are around their mean. If all the numbers are close to the mean, the standard deviation is small. If they are far apart, it is large. It is expressed in the same unit as the data: scores in points, heights in centimeters, prices in shekels. That is why it is usually preferred to variance, which is in squared units.</p>
+<h2>How to calculate standard deviation by hand</h2>
+  <p>First, find the mean of all the numbers. Then subtract the mean from each number and square the difference. Add up all the squares and divide by n or by (n−1). The result is the variance, and its square root is the standard deviation. The table below the calculator shows exactly these deviation and squared-deviation steps.</p>
+<h2>Sample or population standard deviation?</h2>
+  <p>If you have all the data, for example every score in a class, choose population and divide by n. If you have a sample from a larger group, for example 30 customers out of thousands, divide by n−1. Dividing by n−1 is called Bessel's correction, and it keeps you from underestimating the spread. Textbooks and exams usually say which one is required; when in doubt, use the sample.</p>
+<h2>A worked example</h2>
+  <p>Suppose the scores are 4, 8, 6, 5, 3, 7. The sum is 33 and the mean is 5.5. The deviations are minus 1.5, plus 2.5, plus 0.5, minus 0.5, minus 2.5 and plus 1.5. The squares are 2.25, 6.25, 0.25, 0.25, 6.25 and 2.25, and they add up to 17.5. For a sample, divide by 5 to get a variance of 3.5 and a standard deviation of 1.87. For a population, divide by 6 to get a standard deviation of 1.71.</p>
+<h2>How to interpret the result</h2>
+  <p>The rule of thumb for a normal distribution: about 68 percent of the data lies within one standard deviation of the mean, about 95 percent within two, and about 99.7 percent within three. So a score more than two standard deviations from the mean is considered unusual. This is how extreme values are spotted in quality control, test scores and measurements.</p>
+<h2>Variance and standard deviation</h2>
+  <p>Variance is the standard deviation squared. It is handy in statistical calculations because variances can be added together, but it is hard to interpret. The calculator shows both numbers so you can copy whichever you need. If the variance is 3.5, the standard deviation is √3.5, about 1.87.</p>
+<h2>When is it used?</h2>
+  <p>In school and university statistics, in quality control, in economics to measure price volatility, in sports to compare how consistent players are, and in medical and psychology research. When two groups have the same mean, the one with the smaller standard deviation is more consistent.</p>
+<h2>Common mistakes</h2>
+  <p>The most common mistake is choosing population when you need sample, or the other way around. Next come forgetting to square the deviations, or using the absolute value instead of the square. And if you enter only one number for a sample, it cannot be calculated, because that would mean dividing by zero. The calculator will tell you.</p>
+<h2>Standard deviation in Excel and on a scientific calculator</h2>
+  <p>In Excel, STDEV.S calculates the standard deviation of a sample and STDEV.P that of a population. A scientific calculator has two keys, one marked s and one marked σ. If you are practicing for an exam, you can work through it here with a full table and compare with the result on your device.</p>
+<h2>More tools</h2>
+  <p>Mean, median and variance belong to the same family. If you need to average your grades, there is a Bagrut (matriculation) calculator, and the math pages offer organized practice in statistics topics.</p>
+<h2>More tools</h2>
+  <p><a class="gold" href="/limudim/">All study tools (Hebrew)</a> · <a class="gold" href="/limudim/memutza-bagrut/en/">Bagrut average calculator</a> · <a class="gold" href="/limudim/machshevon/">Scientific calculator (Hebrew)</a> · <a class="gold" href="/limudim/machshevon-ragil/en/">Basic calculator</a> · <a class="gold" href="/limudim/shvarim/">Fraction calculator (Hebrew)</a> · <a class="gold" href="/limudim/matematika/">Math (Hebrew)</a> · <a class="gold" href="/limudim/shetach-maagal/">Circle area calculator (Hebrew)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the difference between a sample and a population?</summary><p>For a population you divide by n, and for a sample by n−1, so that the spread is not underestimated.</p></details>
+  <details><summary>What is the formula for standard deviation?</summary><p>The square root of the sum of squared deviations from the mean, divided by n or n−1.</p></details>
+  <details><summary>What is the difference between variance and standard deviation?</summary><p>Variance is the standard deviation squared.</p></details>
+  <details><summary>Can standard deviation be negative?</summary><p>No. It is always zero or greater, and it is zero only when all the numbers are identical.</p></details>
+  <details><summary>What does a large standard deviation mean?</summary><p>That the data is spread far from the mean.</p></details>
+  <details><summary>How many numbers can I enter?</summary><p>You can paste a long list. The table shows the first 12, and the calculation includes all of them.</p></details>
+  <details><summary>How do I calculate it in Excel?</summary><p>STDEV.S for a sample and STDEV.P for a population.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, with no sign-up, no ads and no limits.</p></details>
+</section>
+<!--/seo-txt-->
