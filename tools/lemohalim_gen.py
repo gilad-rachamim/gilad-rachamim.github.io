@@ -94,9 +94,9 @@ all_text = "מזל טוב! כמה כלים חינמיים לקראת הברית:
     f"{label}:\n{tool_url(paths[k], k)}" for k, label in ALL_KEYS) + "\n\nהכלים של גילעד רחמים, מוהל, קולגה שלי וחבר איתי בפורום המוהלים."
 
 GILAD = "https://wa.me/972584049049?text="
-wa_fix = GILAD + quote("שלום גילעד, ראיתי את דף הכלים למוהלים. רציתי לכתוב לך: ")
-wa_add = GILAD + quote("שלום גילעד, ראיתי את דף הכלים למוהלים. אשמח שתוסיף כלי: ")
-wa_top = GILAD + quote("שלום גילעד, ראיתי את דף הכלים למוהלים. ")
+wa_fix = GILAD + quote("שלום גילעד רחמים, ראיתי את דף הכלים למוהלים. רציתי לכתוב לך: ")
+wa_add = GILAD + quote("שלום גילעד רחמים, ראיתי את דף הכלים למוהלים. אשמח שתוסיף כלי: ")
+wa_top = GILAD + quote("שלום גילעד רחמים, ראיתי את דף הכלים למוהלים. ")
 
 cards = []
 for key, path, icon, title, line, notice, msg in TOOLS:
@@ -251,7 +251,7 @@ print("page:", PAGE)
 
 if MD.parent.exists():
     lines = ["# הודעות מוכנות למוהלים: מה הכפתורים בדף /mohel/lemohalim/ שולחים להורים", "",
-             "נוצר מ-`tools/lemohalim_gen.py` בריפו. לשון רבים להורים, עם קישור לכל כלי, ובסוף שורת קרדיט: גילעד רחמים, קולגה וחבר בפורום (גילעד, 06.11.2026).", ""]
+             "נוצר מ-`tools/lemohalim_gen.py` בריפו. לשון רבים להורים, עם קישור לכל כלי, ובסוף שורת קרדיט: גילעד רחמים, קולגה וחבר בפורום (גילעד רחמים, 06.11.2026).", ""]
     for key, path, icon, title, line, notice, msg in TOOLS:
         lines += [f"## {title}", "", msg.format(url=tool_url(path, key)), ""]
     for key, path, title, line, msg in MORE:

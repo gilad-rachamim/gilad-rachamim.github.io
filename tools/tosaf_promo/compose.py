@@ -61,7 +61,7 @@ def cards(w, h):
     cta = card('<div class=c>%s<h1 style="font-size:%dpx">להוסיף לכרום<b>בחינם</b></h1><p class=sub style="font-size:%dpx">בחנות של כרום: <span class=gold>"הכלים של גילעד רחמים"</span></p><p class="btn" style="font-size:%dpx;padding:18px 46px;direction:ltr">hakelim.com/kelim/machshev/chatima/tosaf</p></div>' % (brand, big, mid, int(38 * s)), w, h, "cta")
     # "🎤 לדבר" (תוסף 3.5): מה שאמרתם ← מה שנכנס למייל. הטקסט המסודר = הפלט של HKDibur.tidy על אותו דיבור.
     said = "שלום דני אממ רציתי לשאול לגבי החשבונית של אוקטובר כאילו היא עוד לא הגיעה אליי אפשר לשלוח שוב תודה רבה"
-    mail = "<span class=gold>נושא: בעניין החשבונית של אוקטובר</span><br><br>שלום דני,<br><br>רציתי לשאול לגבי החשבונית של אוקטובר. היא עוד לא הגיעה אליי. אפשר לשלוח שוב?<br><br>תודה רבה!<br>בברכה,<br>גילעד"
+    mail = "<span class=gold>נושא: בעניין החשבונית של אוקטובר</span><br><br>שלום דני,<br><br>רציתי לשאול לגבי החשבונית של אוקטובר. היא עוד לא הגיעה אליי. אפשר לשלוח שוב?<br><br>תודה רבה!<br>בברכה,<br>גילעד רחמים"
     fs = int(30 * s)
     box = 'border:1px solid #4a3f2a;background:rgba(255,255,255,.05);border-radius:22px;padding:24px 28px;text-align:right;line-height:1.5;font-size:%dpx' % fs
     lab = 'display:block;color:#e2b85c;font-weight:800;margin-bottom:10px;font-size:%dpx' % int(28 * s)

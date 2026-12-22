@@ -83,7 +83,7 @@
   else key = ls('bk-admin') || '';
   var sumEl = $('[data-bk-sum]'), aList = $('[data-bk-alist]'), addForm = $('[data-bk-add]'), open = null;
   function locked() {
-    adm.innerHTML = '<p class="lead2">הדף הזה שמור לגילעד. רוצים לבקש כלי?</p><div class="actions"><a class="btn btn-gold" href="/kelim/bakasha/">לבקשת כלי</a></div>';
+    adm.innerHTML = '<p class="lead2">הדף הזה שמור לגילעד רחמים. רוצים לבקש כלי?</p><div class="actions"><a class="btn btn-gold" href="/kelim/bakasha/">לבקשת כלי</a></div>';
   }
   if (!key) { locked(); return; }
   var ORDER = { build: 0, 'new': 1, later: 2, done: 3 };

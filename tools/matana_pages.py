@@ -170,8 +170,8 @@ CHEAP = {
     "orchei-din": ("ערכת דפי לקוח לדיני עבודה", 39, "2sQ9Y", "דפי לקוח מוכנים למשרד: זכויות בפיטורין, טפסי איסוף מסמכים והסברים ללקוח, כקבצי PDF ו-Word.", "אני רוצה את הערכה"),
     "esek": ("ערכת השקה לעסק", 39, "uYQyE", "30 פוסטים מוכנים בחמש קבוצות, כולל מבצעים והזמנות, לעריכה ולהדפסה.", "אני רוצה את הערכה"),
     "kelim": ("ערכת השקה לעסק", 39, "uYQyE", "30 פוסטים מוכנים בחמש קבוצות, כולל מבצעים והזמנות, לעריכה ולהדפסה.", "אני רוצה את הערכה"),
-    "claude": ("קבוצת עבודה עם Claude", 18, "kNyeO", "קבוצת ווטסאפ פרטית עם גילעד כמנטור, ערכה של 30 פרומפטים ב-PDF, וטיפ יומי.", "אני רוצה להצטרף"),
-    "mohel-kurs": ("תיק המוהל", 97, "08VGv", "ערכה מסודרת למוהל בתחילת הדרך, מאת גילעד. הפרטים המלאים בדף המוצר.", "אני רוצה את התיק"),
+    "claude": ("קבוצת עבודה עם Claude", 18, "kNyeO", "קבוצת ווטסאפ פרטית עם גילעד רחמים כמנטור, ערכה של 30 פרומפטים ב-PDF, וטיפ יומי.", "אני רוצה להצטרף"),
+    "mohel-kurs": ("תיק המוהל", 97, "08VGv", "ערכה מסודרת למוהל בתחילת הדרך, מאת גילעד רחמים. הפרטים המלאים בדף המוצר.", "אני רוצה את התיק"),
 }
 # מדרגות השידרוג: (שם, מחיר, קישור, שורות, מומלץ)
 BIZ_LADDER = [
@@ -195,10 +195,10 @@ KURS_INTRO = "רוצים ללמוד לבנות כלים כאלה בעצמכם? �
 def trust(refund=True, mode="sale"):
     """רצועת אמון: רק טענות אמיתיות. mode="free" לדף מתנה חינמי (24.11.2026) – בלי תגי תשלום וקבלה."""
     if mode == "free":
-        fr = [("🤝", "מיזם חסד, ללא כוונת רווח"), ("🎁", "בחינם, בלי כרטיס אשראי"), ("✉️", "מסירים מהרשימה בלחיצה"), ("💬", "מענה אישי מגילעד בווטסאפ")]
+        fr = [("🤝", "מיזם חסד, ללא כוונת רווח"), ("🎁", "בחינם, בלי כרטיס אשראי"), ("✉️", "מסירים מהרשימה בלחיצה"), ("💬", "מענה אישי מגילעד רחמים בווטסאפ")]
         li = "".join(f'<li><span aria-hidden="true">{i}</span> {esc(t)}</li>' for i, t in fr)
         return f'<ul class="mt-badges" aria-label="למה אפשר לסמוך">{li}</ul>'
-    items = [("🤝", "מיזם חסד, ללא כוונת רווח"), ("🔒", "תשלום מאובטח (PayPal / כרטיס אשראי דרך Payhip)"), ("🧾", "קבלה על כל רכישה"), ("💬", "מענה אישי מגילעד בווטסאפ")]
+    items = [("🤝", "מיזם חסד, ללא כוונת רווח"), ("🔒", "תשלום מאובטח (PayPal / כרטיס אשראי דרך Payhip)"), ("🧾", "קבלה על כל רכישה"), ("💬", "מענה אישי מגילעד רחמים בווטסאפ")]
     if refund:
         items.append(("↩️", "14 יום להחזר כספי"))
     li = "".join(f'<li><span aria-hidden="true">{i}</span> {esc(t)}</li>' for i, t in items)
@@ -217,7 +217,7 @@ def launch(pr):
     return f'<span class="mt-launch">מחיר השקה · חוסכים {round((a - pr) * 100 / a)}%</span> <span class="mt-after">אחרי ההשקה: <s>{a:,} ₪</s></span> '
 HARD = 'זה מיזם חסד, והמטרה שלי שהכלים יגיעו לכמה שיותר אנשים. אם התשלום קשה לכם כרגע, כתבו לי בווטסאפ ואשלח לכם קופון הנחה אישי. בלי בושה ובלי הסברים.'
 def hard_box(slug):
-    return f'<aside class="mt-hard"><p>{esc(HARD)}</p><a class="mt-btn mt-green" data-wa="kashe" href="{wa("שלום גילעד, התשלום קשה לי כרגע. אפשר קופון הנחה?")}" rel="noopener">לבקש קופון הנחה בווטסאפ</a></aside>'
+    return f'<aside class="mt-hard"><p>{esc(HARD)}</p><a class="mt-btn mt-green" data-wa="kashe" href="{wa("שלום גילעד רחמים, התשלום קשה לי כרגע. אפשר קופון הנחה?")}" rel="noopener">לבקש קופון הנחה בווטסאפ</a></aside>'
 SMALL = {18: "פחות מקפה ומאפה", 39: "פחות ממנת המבורגר עם צ'יפס ושתייה", 97: "כמו ארוחת בוקר זוגית"}
 
 
@@ -239,7 +239,7 @@ SAVE = {'roe': 'משרד ששולח ל-40 לקוחות בחודש רשימת מ�
 
 def why_box(slug):
     inc = "" if slug == "mohel-kurs" else f" {INCOME}. {WIN}"
-    return f'<aside class="mt-why"><p>{esc(WHY)}{esc(inc)}</p><p class="mt-sign">גילעד</p></aside>'
+    return f'<aside class="mt-why"><p>{esc(WHY)}{esc(inc)}</p><p class="mt-sign">גילעד רחמים</p></aside>'
 
 
 def co(name, price, code, label, cls="mt-gold"):
@@ -258,7 +258,7 @@ def cheap(p):
 {trust(s != "mohel-kurs")}
 {refund_box(s)}
 {why_box(s)}
-<a class="mt-btn mt-green" data-wa="presale" href="{wa('שלום גילעד, יש לי שאלה לפני שאני קונה/ה')}" rel="noopener">שאלה לפני שקונים?</a>
+<a class="mt-btn mt-green" data-wa="presale" href="{wa('שלום גילעד רחמים, יש לי שאלה לפני שאני קונה/ה')}" rel="noopener">שאלה לפני שקונים?</a>
 </section>"""
 
 
@@ -287,7 +287,7 @@ def shidrug(p):
 {trust(s != "mohel-kurs")}
 {refund_box(s)}
 {why_box(s)}
-<a class="mt-btn mt-green" data-wa="shidrug" href="{wa('שלום גילעד, יש לי שאלה לפני שאני קונה/ה')}" rel="noopener">שאלה לפני שקונים?</a>
+<a class="mt-btn mt-green" data-wa="shidrug" href="{wa('שלום גילעד רחמים, יש לי שאלה לפני שאני קונה/ה')}" rel="noopener">שאלה לפני שקונים?</a>
 {g}
 <p class="mt-trust">{esc(C['chesed'])}</p>
 """
@@ -304,7 +304,7 @@ def toda_shidrug(p):
     return meta("תודה על ההזמנה", "ההזמנה התקבלה.") + buy + f"""<p class="mt-ok" aria-hidden="true">✅</p>
 <h1 class="mt-center">תודה, ההזמנה התקבלה</h1>
 <p class="mt-center">הקבלה והקבצים נשלחו למייל. {extra}</p>
-{CLAUDE_GIFT if s == "claude" else ""}<a class="mt-btn mt-green" data-wa="toda-shidrug" href="{wa('שלום גילעד, רכשתי ואני רוצה להתחיל')}" rel="noopener">לכתוב לי בווטסאפ</a>
+{CLAUDE_GIFT if s == "claude" else ""}<a class="mt-btn mt-green" data-wa="toda-shidrug" href="{wa('שלום גילעד רחמים, רכשתי ואני רוצה להתחיל')}" rel="noopener">לכתוב לי בווטסאפ</a>
 <p class="mt-trust">{esc(C['chesed'])}</p>
 """
 
@@ -313,7 +313,7 @@ def upsell(p):
     if p["upsell"] == "claude":
         return f"""<section class="mt-up" aria-labelledby="up-h">
 <h2 id="up-h">רוצים ללמוד לעבוד עם Claude יחד איתי?</h2>
-<ul><li>קבוצת ווטסאפ פרטית עם גילעד כמנטור</li><li>ערכה של 30 פרומפטים ב-PDF</li><li>טיפ יומי ו"כלי היום"</li></ul>
+<ul><li>קבוצת ווטסאפ פרטית עם גילעד רחמים כמנטור</li><li>ערכה של 30 פרומפטים ב-PDF</li><li>טיפ יומי ו"כלי היום"</li></ul>
 <p class="mt-price">{launch(18)}18 ₪, תשלום חד-פעמי, בלי חיוב אוטומטי. 14 יום להחזר כספי.</p>
 <a class="mt-btn mt-gold" href="https://payhip.com/b/kNyeO" rel="noopener">אני רוצה להצטרף לקבוצה</a>
 </section>"""
@@ -359,7 +359,7 @@ def toda_kniya(p):
 <a class="mt-btn mt-gold mt-pulse" data-next="kniya" href="/matana/{s}/shidrug/">כן, להמשיך לשלב הבא <span aria-hidden="true">←</span></a>
 <p class="mt-small">תשלום חד-פעמי, בלי מנוי, כולל קבלה.</p>
 </section>
-<p class="mt-small">הקבצים מחכים לכם במייל, בהודעה מ-Payhip עם כפתורי ההורדה. לא הגיע? כדאי לבדוק בספאם, או <a data-wa="kniya" href="{wa('שלום גילעד, קניתי ולא קיבלתי את הקבצים במייל')}" rel="noopener">לכתוב לי בווטסאפ</a>.</p>
+<p class="mt-small">הקבצים מחכים לכם במייל, בהודעה מ-Payhip עם כפתורי ההורדה. לא הגיע? כדאי לבדוק בספאם, או <a data-wa="kniya" href="{wa('שלום גילעד רחמים, קניתי ולא קיבלתי את הקבצים במייל')}" rel="noopener">לכתוב לי בווטסאפ</a>.</p>
 <p class="mt-trust">{esc(C['chesed'])}</p>
 """
 
@@ -370,9 +370,9 @@ def thanks(p):
 <h1 class="mt-center">המתנות בדרך למייל שלכם</h1>
 <p class="mt-center">זה יגיע תוך דקות. אם לא רואים, כדאי להסתכל גם בספאם ובלשונית "קידומי מכירות".</p>
 {'<p class="mt-center"><b>לא חייבים ווטסאפ, הכול כבר בדרך למייל.</b></p>' + chr(10) if s == "claude" else ""}<a class="mt-btn mt-green" data-wa="thanks" href="{wa_gift(p, 'wa_thanks')}" rel="noopener">בונוס בווטסאפ: {esc(p['wa_bonus'])}</a>
-<p class="mt-center">לא הגיע מייל? <a data-wa="lo-higia" href="{wa('שלום גילעד, נרשמתי ולא קיבלתי את המייל עם המתנה.')}" rel="noopener">כתבו לי בווטסאפ</a> ואשלח לכם.</p>
+<p class="mt-center">לא הגיע מייל? <a data-wa="lo-higia" href="{wa('שלום גילעד רחמים, נרשמתי ולא קיבלתי את המייל עם המתנה.')}" rel="noopener">כתבו לי בווטסאפ</a> ואשלח לכם.</p>
 <a class="mt-btn mt-gold" data-save="toda" href="/assets/gilad-kelim.vcf">📇 לשמור את המספר שלי</a>
-<p class="mt-trust">שמרתם? <a data-wa="shamarti-toda" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%A9%D7%9E%D7%A8%D7%AA%D7%99%21%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%9E%D7%AA%D7%A0%D7%94%20%D7%94%D7%A0%D7%95%D7%A1%D7%A4%D7%AA%20%F0%9F%8E%81" rel="noopener">כתבו לי "שמרתי"</a> ותקבלו מתנה נוספת 🎁 ובסטטוס שלי תראו כלים חדשים בחינם.</p>
+<p class="mt-trust">שמרתם? <a data-wa="shamarti-toda" href="https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%A9%D7%9E%D7%A8%D7%AA%D7%99%21%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%9E%D7%AA%D7%A0%D7%94%20%D7%94%D7%A0%D7%95%D7%A1%D7%A4%D7%AA%20%F0%9F%8E%81" rel="noopener">כתבו לי "שמרתי"</a> ותקבלו מתנה נוספת 🎁 ובסטטוס שלי תראו כלים חדשים בחינם.</p>
 {(next_link(s) + chr(10) + cheap(p)) if s == "mohel-kurs" else (cheap(p) + chr(10) + next_link(s))}
 <p class="mt-trust">{esc(C['chesed'])}</p>
 <p class="mt-priv"><a href="/kelim/pratiut/">פרטיות</a></p>

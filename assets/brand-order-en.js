@@ -9,7 +9,7 @@
     var tools = [].map.call(f.querySelectorAll("input[name=tool]:checked"), function (i) { return i.value; });
     var pl = $("[data-o-plan]"), plan = pl ? pl.value : "", max = plan === "290" ? 1 : 3;
     var name = $("[data-o-name]").value.trim(), tel = $("[data-o-phone]").value.trim();
-    var msg = "Hi Gilad, I came from the page '" + (f.getAttribute("data-o-from") || "Calculator for accountants") + "' and I'd love a preview in my colors.\n" +
+    var msg = "Hi Gilad Rachamim, I came from the page '" + (f.getAttribute("data-o-from") || "Calculator for accountants") + "' and I'd love a preview in my colors.\n" +
       (plan ? "Package: " + plans[plan] + "\n" : "") + "Tools: " + (tools.join(", ") || "I haven't chosen yet") +
       "\nFirm name: " + (name || "—") + "\nWhatsApp for inquiries: " + (tel || "—") +
       "\nSite: " + $("[data-o-site]").value + "\nColor: " + $("[data-o-color]").value +

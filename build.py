@@ -29,11 +29,16 @@ SRC = ROOT / "src" / "pages"
 subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools" / "apps_pages.py")], check=True)
 LAYOUT = (ROOT / "src" / "layout.html").read_text(encoding="utf-8")
 # סיומת הכותרת (21.12.2026): גוגל חותך אחרי כ-55–60 תווים, והמקום שמור לביטוי ולדחיפה לשימוש. הסיומת הארוכה
-# מוחלפת ב"| גילעד", ואם גם כך מעל 55 תווים – יורדת. תחילת הכותרת לא משתנה. חל רק על <title>.
+# מוחלפת ב"| גילעד רחמים", ואם גם כך מעל 55 תווים – יורדת. תחילת הכותרת לא משתנה. חל רק על <title>.
 # "גילעד רחמים המוהל" נשאר כשיש מקום (מיתוג המוהל).
-TITLE_SUFFIXES = ("הכלים של גילעד רחמים", "מיזם הכלים של גילעד רחמים", "הכלים", "כלי קודש", "כלים ללימודים",
+TITLE_SUFFIXES = ("הכלים של גילעד רחמים", "מיזם הכלים של גילעד רחמים", "גילעד רחמים", "הכלים", "כלי קודש", "כלים ללימודים",
                   "כלים לכסף", "כלים למשפחה ולבית", "כלים לעסק קטן", "נפש ויום-יום")
 TITLE_W = 55
+
+
+def keep_name(cut):
+    """קיטוע טקסט לא משאיר שם פרטי לבד: אם שם המשפחה נחתך, גם הפרטי יורד (22.12.2026)."""
+    return re.sub(r" (?:\S?\S?גילעד|Gilad)(?: (?:ר|R)\S{0,3})?$", "", cut.rstrip())
 
 
 def short_title(title):
@@ -43,8 +48,8 @@ def short_title(title):
     if suffix == "גילעד רחמים המוהל":
         return title if len(title) <= 60 else base
     if suffix not in TITLE_SUFFIXES:  # שפות זרות: הסיומת יורדת רק כשהכותרת ארוכה מ-60
-        return base if len(title) > 60 and re.search(r"Gilad|Rahamim|Tools|tools|Free|Gratuit|Outils|outils|Инструменты", suffix) else title
-    return base + " | גילעד" if len(base) + len(" | גילעד") <= TITLE_W else base
+        return base if len(title) > 60 and re.search(r"Gilad Rachamim|Rahamim|Tools|tools|Free|Gratuit|Outils|outils|Инструменты", suffix) else title
+    return base + " | גילעד רחמים" if len(base) + len(" | גילעד רחמים") <= TITLE_W else base
 
 
 # כותרות ותיאורים ידניים (21.12.2026): נשמרים כאן ולא בדפים, כדי שמחוללי הדפים לא ידרסו אותם.
@@ -65,7 +70,7 @@ def apply_titles(url_path, meta):
         meta["description"] = ov["description"]
 
 
-# "בחינם" גם בכותרת (21.12.2026, גילעד): נוסף כשיש מקום, גם על חשבון הסיומת "| גילעד". לא בדפים בתשלום, נפש ואבל.
+# "בחינם" גם בכותרת (21.12.2026, גילעד): נוסף כשיש מקום, גם על חשבון הסיומת "| גילעד רחמים". לא בדפים בתשלום, נפש ואבל.
 FREE_WORD = {"he": ("בחינם", "חינם"), "en": ("Free", "free"), "fr": ("gratuit", "gratuit"), "ru": ("бесплатно", "бесплатн")}
 FREE_SKIP = ("/kodesh/azkara/", "/kodesh/kaddish/", "/kodesh/yahrzeit/", "/kodesh/tziyud/")
 
@@ -82,7 +87,7 @@ def free_title(url_path, meta, title):
     new = base + (", " if " – " in base or " - " in base else " – ") + word
     if len(new) > (55 if lang == "he" else 60):
         return title
-    return new + " | גילעד" if title.endswith(" | גילעד") and len(new) + 8 <= 55 else new
+    return new + " | גילעד רחמים" if title.endswith(" | גילעד רחמים") and len(new) + len(" | גילעד רחמים") <= 55 else new
 
 
 OG_V = "6"  # גרסת תמונות השיתוף: הלוגו והצבעים החדשים (17.12.2026); תואם ל-OG_V ב-tools/og_images.py. מחליפים כשמציירים מחדש.
@@ -319,7 +324,7 @@ def ga_for(meta, url_path):
     return (LATER_MOHEL if url_path.startswith("/mohel/") else LATER) + GA.replace(tag, "").replace("</script>", f"hkLater('https://www.googletagmanager.com/gtag/js?id={GA_ID}');</script>", 1)
 # קישור קצר בכל שיתוף מהאתר (assets/kishur.js): ווטסאפ, SMS, שיתוף בטלפון, העתקה
 KISHUR = '<script src="/assets/kishur.js" defer></script>\n'
-WA_TEXT = "שלום גילעד, אשמח לשמוע פרטים על ברית מילה"
+WA_TEXT = "שלום גילעד רחמים, אשמח לשמוע פרטים על ברית מילה"
 
 from urllib.parse import quote
 WA = "https://wa.me/972584049049?text=" + quote(WA_TEXT)
@@ -411,7 +416,7 @@ NEFESH_JOIN = """<section class="join" id="join" aria-labelledby="join-h"><div c
     <div class="field"><label for="j-mail">מייל</label><input id="j-mail" name="mail" type="email" autocomplete="email" required dir="ltr" style="text-align:right" placeholder="name@gmail.com"></div>
     <label class="check"><input type="checkbox" required> <span>אני רוצה לקבל מיילים ממשפחת הכלים (כלים חדשים, עדכונים, ולפעמים הטבות). אפשר להסיר בלחיצה בכל רגע.</span></label>
     <button class="btn btn-gold btn-block" type="submit">להצטרף</button>
-    <p class="privacy">נשמרים רק השם הפרטי והמייל, אצל גילעד בלבד, ולא מועברים לאף אחד. מה שכתבת בכלים עצמם לא נשלח לשום מקום. אפשר לבקש למחוק בכל רגע. <a href="/mohel/privacy/">פרטיות</a></p>
+    <p class="privacy">נשמרים רק השם הפרטי והמייל, אצל גילעד רחמים בלבד, ולא מועברים לאף אחד. מה שכתבת בכלים עצמם לא נשלח לשום מקום. אפשר לבקש למחוק בכל רגע. <a href="/mohel/privacy/">פרטיות</a></p>
   </form>
 </div></section>"""
 
@@ -435,7 +440,7 @@ NEFESH_JOIN_FR = """<section class="join" id="join" aria-labelledby="join-h"><di
     <div class="field"><label for="j-mail">E-mail</label><input id="j-mail" name="mail" type="email" autocomplete="email" required dir="ltr" placeholder="name@gmail.com"></div>
     <label class="check"><input type="checkbox" required> <span>Je souhaite recevoir des e-mails de la famille des outils (nouveaux outils, actualités, parfois des avantages). Désinscription en un clic à tout moment.</span></label>
     <button class="btn btn-gold btn-block" type="submit">Rejoindre</button>
-    <p class="privacy">Seuls le prénom et l’e-mail sont enregistrés, chez Gilad uniquement, et ne sont transmis à personne. Ce que vous écrivez dans les outils n’est envoyé nulle part. Vous pouvez demander la suppression à tout moment. <a href="/mohel/privacy/">Confidentialité (en hébreu)</a></p>
+    <p class="privacy">Seuls le prénom et l’e-mail sont enregistrés, chez Gilad Rachamim uniquement, et ne sont transmis à personne. Ce que vous écrivez dans les outils n’est envoyé nulle part. Vous pouvez demander la suppression à tout moment. <a href="/mohel/privacy/">Confidentialité (en hébreu)</a></p>
   </form>
 </div></section>"""
 
@@ -459,7 +464,7 @@ NEFESH_JOIN_EN = """<section class="join" id="join" aria-labelledby="join-h"><di
     <div class="field"><label for="j-mail">Email</label><input id="j-mail" name="mail" type="email" autocomplete="email" required dir="ltr" placeholder="name@gmail.com"></div>
     <label class="check"><input type="checkbox" required> <span>I want to receive emails from the tools family (new tools, updates and sometimes perks). You can unsubscribe with one click at any time.</span></label>
     <button class="btn btn-gold btn-block" type="submit">Join</button>
-    <p class="privacy">Only your first name and email are saved, with Gilad only, and are not passed to anyone. What you write in the tools is not sent anywhere. You can ask to be deleted at any time. <a href="/mohel/privacy/">Privacy (in Hebrew)</a></p>
+    <p class="privacy">Only your first name and email are saved, with Gilad Rachamim only, and are not passed to anyone. What you write in the tools is not sent anywhere. You can ask to be deleted at any time. <a href="/mohel/privacy/">Privacy (in Hebrew)</a></p>
   </form>
 </div></section>"""
 
@@ -571,7 +576,7 @@ SEO_AUTHOR = {"@type": "Person", "name": "גילעד רחמים אביעד", "ur
 # המסגרת של האתר (תפריט, משוב, תחתית) נשארת בעברית ומסומנת lang=he dir=rtl. "alt": {"he": ..., "en": ..., "ru": ...} -> hreflang.
 # כל מחרוזות המסגרת לפי שפה: src/i18n/{en,fr,ru}.json (tools/i18n.py)
 LANG_UI = i18n.of("ui")
-GIUR_WA_TEXT = {"he": "שלום גילעד, אשמח לשאול על ברית מילה בגיור", **i18n.of("giur_wa")}
+GIUR_WA_TEXT = {"he": "שלום גילעד רחמים, אשמח לשאול על ברית מילה בגיור", **i18n.of("giur_wa")}
 # מסגרת האתר (תפריט, משוב, תחתית, הודעת התקנה) בשפת הדף: גר שלא קורא עברית לא פוגש עברית בדף
 LANG_FRAME = i18n.of("frame")
 # מסגרת דפי הכלים למוהלים בשפה אחרת
@@ -630,8 +635,8 @@ def giur_cta(lang, url):
     wa = "https://wa.me/972584049049?text=" + quote(GIUR_WA_TEXT[lang])
     if lang == "he":
         h, pp, b1, b2 = ("צריכים ברית מילה למבוגרים או הטפת דם ברית?",
-                         "כתבו לי, גילעד, בווטסאפ ואדאג לכם באהבה: אקשיב, אסביר ואחבר אתכם למוהל מקצועי ומנוסה בקליניקה מסודרת. בלי התחייבות.",
-                         "לכתוב לגילעד בווטסאפ", "עוד על ברית מילה בגיור")
+                         "כתבו לי, גילעד רחמים, בווטסאפ ואדאג לכם באהבה: אקשיב, אסביר ואחבר אתכם למוהל מקצועי ומנוסה בקליניקה מסודרת. בלי התחייבות.",
+                         "לכתוב לגילעד רחמים בווטסאפ", "עוד על ברית מילה בגיור")
     else:
         f = LANG_FRAME[lang]
         h, pp, b1, b2 = f["cta_h"], f["cta_p"], f["cta_wa"], f["cta_more"]
@@ -890,7 +895,7 @@ def lang_related(p, lang):
 
     def card(c):
         d = INDEX[c]["description"]
-        d = d if len(d) <= 95 else d[:95].rsplit(" ", 1)[0].rstrip(" ,.:;–-(") + "…"
+        d = d if len(d) <= 95 else keep_name(d[:95].rsplit(" ", 1)[0]).rstrip(" ,.:;–-(") + "…"
         return f'<a href="{c}"><b>{html_lib.escape(INDEX[c]["_name"], quote=False)}</b><span>{html_lib.escape(d, quote=False)}</span></a>'
     ui, hub = LANG_UI[lang], I18N.home(p, lang)
     name = i18n.T[lang]["gen"]["domains"].get(dom, dom)
@@ -915,7 +920,7 @@ def seo_related(p):
     pick = [sibs[(i + k) % len(sibs)] for k in range(1, min(4, len(sibs) - 1) + 1)]
     def card(c):
         d = INDEX[c]["description"]
-        d = d if len(d) <= 95 else d[:95].rsplit(" ", 1)[0].rstrip(" ,.:;–-(") + "…"
+        d = d if len(d) <= 95 else keep_name(d[:95].rsplit(" ", 1)[0]).rstrip(" ,.:;–-(") + "…"
         return f'<a href="{c}"><b>{html_lib.escape(INDEX[c]["_name"], quote=False)}</b><span>{html_lib.escape(d, quote=False)}</span></a>'
     ui = LANG_UI.get(meta.get("lang"))
     if ui:
@@ -1342,14 +1347,14 @@ FOUNDER_ABOUT = {
 }
 FOUNDER_TXT = {
     "he": {"h": "למה הכול כאן בחינם",
-           "p1": "אני גילעד, נכה צה״ל, הלום קרב קשה. אחרי הפציעה במלחמה גם היום-יום הפשוט נהיה לי קשה. בעזרת Claude בניתי לעצמי כלים קטנים שהחזירו לי את היום-יום. כשראיתי כמה זה עוזר, החלטתי לפתוח הכול לכולם: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
+           "p1": "אני גילעד רחמים, נכה צה״ל, הלום קרב קשה. אחרי הפציעה במלחמה גם היום-יום הפשוט נהיה לי קשה. בעזרת Claude בניתי לעצמי כלים קטנים שהחזירו לי את היום-יום. כשראיתי כמה זה עוזר, החלטתי לפתוח הכול לכולם: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
            "p2": "לא תמיד יש לי כוח לענות, אבל כל מילה טובה אני קורא, והיא מחזקת אותי יותר ממה שנדמה לכם.",
            "quote": '<p class="founder-quote">״בחרת לשקם את עצמך בדרך של נתינה ואני מאד מכבד אותך.״ (חיים) · <a class="gold" href="/kelim/hamlatzot/">לכל ההמלצות</a></p>',
            "follow": "גם מעקב הוא שותפות במיזם, בלי לשלם שקל", "follow_names": ("יוטיוב", "אינסטגרם", "פייסבוק"),
-           "praise": "💚 לשלוח לגילעד מילה טובה", "ask": "🛠 חסר לכם כלי? אבנה אותו",
+           "praise": "💚 לשלוח לגילעד רחמים מילה טובה", "ask": "🛠 חסר לכם כלי? אבנה אותו",
            "note": "אין צורך לחכות לתשובה. המילה שלכם כבר עשתה את שלה 💚",
-           "wa_tool": 'גילעד, השתמשתי ב"{name}" באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})',
-           "wa_gen": "גילעד, אני משתמש/ת באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})"},
+           "wa_tool": 'גילעד רחמים, השתמשתי ב"{name}" באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})',
+           "wa_gen": "גילעד רחמים, אני משתמש/ת באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})"},
     **i18n.of("founder"),
 }
 for _lang, _about in FOUNDER_ABOUT.items():
@@ -1855,7 +1860,7 @@ def build_catalog():
         crumbs = _meta.get("crumbs") or []
         short = _meta.get("short") or (crumbs[-1][0] if crumbs else name)
         if len(short) > 22:
-            short = short[:21].rstrip() + "…"
+            short = keep_name(short[:21]).rstrip() + "…"
         rows.append({"u": u, "meta": _meta, "n": name, "s": short, "t": re.split(r"\s\|\s", _meta["title"])[0].strip(),
                      "d": (_meta.get("description") or "")[:120], "src": "src/pages/" + rel})
         fam.setdefault(_meta.get("tool"), []).append(u)
@@ -2099,7 +2104,7 @@ def seo_related_v2(p, meta):
     REL_LOG.append((p, [x["u"] for x, _ in picks]))
     def card(x, slot):
         d = x["d"]
-        d = d if len(d) <= 95 else d[:95].rsplit(" ", 1)[0].rstrip(" ,.:;–-(") + "…"
+        d = d if len(d) <= 95 else keep_name(d[:95].rsplit(" ", 1)[0]).rstrip(" ,.:;–-(") + "…"
         new = '<span class="badge">חדש</span>' if slot == "new" and x["nw"] and not x["sf"] else ""
         return (f'<div class="rc" data-slot="{slot}">' + f'<a href="{x["u"]}">{html_lib.escape(x["n"], quote=False)}</a>' + new
                 + f'<span>{html_lib.escape(d, quote=False)}</span></div>')
@@ -2251,12 +2256,12 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         og_desc = lead + re.sub(r"^בחינם[,.]?\s*", "", og_desc)
     # תצוגת ווטסאפ חותכת תיאור ארוך: מקצרים ל-155 תווים בגבול מילה (ה-description של הגוגל לא משתנה)
     if len(og_desc) > 155:
-        og_desc = og_desc[:155].rsplit(" ", 1)[0].rstrip(" ,.;:-–") + "…"
+        og_desc = keep_name(og_desc[:155].rsplit(" ", 1)[0]).rstrip(" ,.;:-–") + "…"
     # כותרת שיתוף ארוכה (בעיקר ברוסית) נחתכת בתצוגה: מורידים את הסיומת אחרי " | " ואם עדיין ארוך – חותכים בגבול מילה
     og_t = meta.get("og_title", meta["title"])
     if len(og_t) > 70:
         head = og_t.rsplit(" | ", 1)[0]
-        og_t = head if 30 <= len(head) <= 70 else og_t[:69].rsplit(" ", 1)[0].rstrip(" ,.;:-–|") + "…"
+        og_t = head if 30 <= len(head) <= 70 else keep_name(og_t[:69].rsplit(" ", 1)[0]).rstrip(" ,.;:-–|") + "…"
     rep = {
         "title": cta_title(url_path, meta, free_title(url_path, meta, short_title(meta["title"]))),
         "og_description": og_desc,

@@ -48,7 +48,7 @@
     'name': 'Missing name.', 'agree': 'Please check that you are over 18 and agree to the rules.', 'paybox': 'The PayBox link does not look valid.', 'profile': 'Please complete your profile.',
     'seats': 'A taxi can take up to 3 riders.', 'too many rides': 'You already have many open rides.', 'too many requests': 'You sent many requests today. Try again tomorrow.', 'place out of range': 'The address is outside Israel.',
     'already rated': 'You already rated this ride.', 'too early': 'You can rate after the ride.', 'stars': 'Choose how many stars.',
-    'too many wants': 'You already have 10 "notify me" requests. Delete one from the list and try again.', 'blocked': 'Your account is blocked. You can write to Gilad.',
+    'too many wants': 'You already have 10 "notify me" requests. Delete one from the list and try again.', 'blocked': 'Your account is blocked. You can write to Gilad Rachamim.',
   };
   var errText = function (e) { return ERR[e && e.code] || 'Something went wrong. Try again in a moment.'; };
 
@@ -553,7 +553,7 @@
       if (e.target.closest('#wt-save')) { saveWant(); return; }
       var f = e.target.closest('button[data-flag]');
       if (f) {
-        var why = prompt('What is offensive about this comment? (Gilad will review it)', 'Offensive comment');
+        var why = prompt('What is offensive about this comment? (Gilad Rachamim will review it)', 'Offensive comment');
         if (why === null) return;
         f.disabled = true;
         api('/report', { rating: f.getAttribute('data-flag'), text: (why || 'Offensive comment').slice(0, 600) })
@@ -854,7 +854,7 @@
   function initIdeas() {
     $('id-send').addEventListener('click', function () {
       var t = $('id-text').value.trim(); if (t.length < 3) return;
-      api('/ideas', { text: t }).then(function () { $('id-msg').textContent = 'Thank you! The idea reached Gilad.'; $('id-text').value = ''; used('idea'); })
+      api('/ideas', { text: t }).then(function () { $('id-msg').textContent = 'Thank you! The idea reached Gilad Rachamim.'; $('id-text').value = ''; used('idea'); })
         .catch(function () { $('id-msg').textContent = 'Not sent. Try again.'; });
     });
   }

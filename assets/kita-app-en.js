@@ -337,7 +337,7 @@
         btn.hidden = !ok;
         if (ok) {
           var mon = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-          btn.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('Hello Gilad, I\'m ' + (d.teacher || 'a teacher') + ' from Classroom Games, class "' + d.name + '" (code ' + T.code + '). First place for ' + mon + ': the nickname "' + top.nick + '" with ' + top.pts + ' points, ' + n + ' students in the class. I would be happy to receive the gift voucher, and I will pass it on to the student. To check: https://kelim-kita.gilad4049.workers.dev/c/' + T.code + '/board?p=month');
+          btn.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('Hello Gilad Rachamim, I\'m ' + (d.teacher || 'a teacher') + ' from Classroom Games, class "' + d.name + '" (code ' + T.code + '). First place for ' + mon + ': the nickname "' + top.nick + '" with ' + top.pts + ' points, ' + n + ' students in the class. I would be happy to receive the gift voucher, and I will pass it on to the student. To check: https://kelim-kita.gilad4049.workers.dev/c/' + T.code + '/board?p=month');
           btn.onclick = function () { used('chashiva_kita_more', 'gilad-gift'); };
         }
       });

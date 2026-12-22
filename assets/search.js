@@ -333,7 +333,7 @@
   function suggest(text) {
     shown = [];
     if (LANG !== 'he') { out.innerHTML = '<div class="hk-none"><p>' + UI.all + '</p></div>'; return; }
-    out.innerHTML = '<div class="hk-none"><p>לא מצאנו כלי כזה אצלנו.</p>' + askHtml() + '<p class="no-app">רוצים לא לחכות? <a href="/kelim/claude/kurs/?utm_source=search" data-kurs="search_none">ככה בונים לבד</a>.</p>' + '<p>אפשר גם להציע אותו, וגילעד יראה את ההצעה.</p>' +
+    out.innerHTML = '<div class="hk-none"><p>לא מצאנו כלי כזה אצלנו.</p>' + askHtml() + '<p class="no-app">רוצים לא לחכות? <a href="/kelim/claude/kurs/?utm_source=search" data-kurs="search_none">ככה בונים לבד</a>.</p>' + '<p>אפשר גם להציע אותו, וגילעד רחמים יראה את ההצעה.</p>' +
       '<div class="hk-sg"><textarea rows="2" maxlength="160" aria-label="מה הכלי שחסר">' + esc(text) + '</textarea>' +
       '<input type="email" placeholder="מייל, אם רוצים הודעה כשהכלי מוכן (לא חובה)" maxlength="120" dir="ltr">' +
       '<input class="hk-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
@@ -350,7 +350,7 @@
         .then(function (r) { return r.json(); }).then(function (j) {
           if (j && j.error) { m.textContent = j.error; b.disabled = false; return; }
           track('hakelim_search', { how: 'suggest_sent' });
-          d.innerHTML = '<p class="hk-ok">תודה! ההצעה התקבלה' + (j && j.no ? ' (בקשה ' + j.no + ')' : '') + ', וגילעד יראה אותה. <a href="/kelim/bakasha/">לוח הבקשות</a></p>';
+          d.innerHTML = '<p class="hk-ok">תודה! ההצעה התקבלה' + (j && j.no ? ' (בקשה ' + j.no + ')' : '') + ', וגילעד רחמים יראה אותה. <a href="/kelim/bakasha/">לוח הבקשות</a></p>';
         }).catch(function () { m.textContent = 'השליחה לא הצליחה כרגע. נסו שוב בעוד רגע.'; b.disabled = false; });
     };
   }

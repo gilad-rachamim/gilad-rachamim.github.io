@@ -38,7 +38,7 @@
       });
     });
 
-    var parts = ['Bonjour Gilad, voici la liste des kiboudim pour la brit :'];
+    var parts = ['Bonjour Gilad Rachamim, voici la liste des kiboudim pour la brit :'];
     if (details.length) parts.push('*Détails de la brit*\n' + details.join('\n'));
     if (honors.length) parts.push('*Les kiboudim*\n' + honors.join('\n'));
     return {

@@ -20,7 +20,7 @@
       j.items.forEach(function (it) {
         var item = el('div', 'sh-item');
         item.appendChild(el('p', 'sh-q', it.q));
-        if (it.a) { item.appendChild(el('b', '', 'התשובה של גילעד:')); item.appendChild(el('p', 'sh-a', it.a)); }
+        if (it.a) { item.appendChild(el('b', '', 'התשובה של גילעד רחמים:')); item.appendChild(el('p', 'sh-a', it.a)); }
         box.appendChild(item);
       });
       sec.insertBefore(box, sec.querySelector('.sh-help'));

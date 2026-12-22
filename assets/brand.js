@@ -62,7 +62,7 @@
       if (B.phone) { var t = el("a", "hk-tel", B.phone); t.href = "tel:" + telDigits(B.phone); top.appendChild(t); }
       body.insertBefore(top, body.firstChild);
     }
-    if (B.demo) { var d = el("p", "hk-note", "זה עסק לדוגמה, בדוי. כך ייראה הכלי אצלכם, והכפתור למטה שולח את ההודעה אל גילעד."); main.parentNode.insertBefore(d, main); }
+    if (B.demo) { var d = el("p", "hk-note", "זה עסק לדוגמה, בדוי. כך ייראה הכלי אצלכם, והכפתור למטה שולח את ההודעה אל גילעד רחמים."); main.parentNode.insertBefore(d, main); }
 
     var tool = main.querySelector(".tool") || main;
     if (mode === "brand" && B.whatsapp) {
@@ -98,7 +98,7 @@
   // "זו רק ההתחלה" (20.12.2026): שדרוג, אתר מלא והמלצה. לא מוצג בהטמעה באתר של הלקוח.
   function more(main) {
     var old = document.querySelector(".hk-more"); if (old) old.remove();
-    var box = el("section", "hk-more"); box.setAttribute("aria-label", "עוד אפשרויות מגילעד");
+    var box = el("section", "hk-more"); box.setAttribute("aria-label", "עוד אפשרויות מגילעד רחמים");
     box.appendChild(el("h2", "", "זו רק ההתחלה 🚀"));
     box.appendChild(el("p", "", "הכלי שלכם הוא טעימה קטנה ממה שאפשר לבנות:"));
     var ul = el("ul");
@@ -111,8 +111,8 @@
       a.target = "_blank"; a.rel = "noopener"; a.addEventListener("click", function () { ga(ev); }); box.appendChild(a);
     }
     var who = B.name ? " (" + B.name + ")" : "";
-    wa("hk-more-btn", "ספרו לי מה אפשר", "היי גילעד, ראיתי את הכלי הממותג שלי" + who + " ואשמח לשמוע על: ", "brand_more_click");
-    wa("hk-more-rec", "נהניתם? כתבו לי שתי שורות המלצה 💛", "היי גילעד, ההמלצה שלי על הכלי" + who + ": ", "brand_recommend_click");
+    wa("hk-more-btn", "ספרו לי מה אפשר", "היי גילעד רחמים, ראיתי את הכלי הממותג שלי" + who + " ואשמח לשמוע על: ", "brand_more_click");
+    wa("hk-more-rec", "נהניתם? כתבו לי שתי שורות המלצה 💛", "היי גילעד רחמים, ההמלצה שלי על הכלי" + who + ": ", "brand_recommend_click");
     main.parentNode.insertBefore(box, main.nextSibling);
   }
 

@@ -130,7 +130,7 @@ landing = f"""
 <div class="mt-dock"><a class="mt-btn mt-gold" href="#form">לקבל את הערכה בחינם</a></div>
 """
 
-AHAVA = "שלום גילעד, קיבלתי את ערכת שולחן השבת ורציתי להגיד… "
+AHAVA = "שלום גילעד רחמים, קיבלתי את ערכת שולחן השבת ורציתי להגיד… "
 SHARE_TXT = f"מצאתי ערכת שולחן שבת בחינם לפרשת {d['parasha']}: 10 דברי תורה של דקה וחידון לילדים. נרשמים כאן ומקבלים למייל: {SHARE}"
 mk = mekarev(d["parasha"])
 mk_html = f"<p><b>המשפט המקרב של השבוע:</b></p><blockquote>“{e(mk)}”</blockquote>" if mk else ""
@@ -174,7 +174,7 @@ thanks = f"""
 <p><b>1. לשתף את הערכה עם חבר</b> – עוד משפחה תקבל שולחן שבת מוכן.</p>
 <a class="mt-btn mt-green" data-ev="share_wa" href="https://wa.me/?text={U.quote(SHARE_TXT)}" rel="noopener">לשתף בווטסאפ</a>
 <p><b>2. לכתוב לי מילה טובה</b> – איך היה בשולחן, איזו שאלה תפסה את הילדים, או סתם שלום.</p>
-<a class="mt-btn pr-line" data-wa="ahava" href="{wa(AHAVA)}" rel="noopener">לכתוב לגילעד בווטסאפ</a>
+<a class="mt-btn pr-line" data-wa="ahava" href="{wa(AHAVA)}" rel="noopener">לכתוב לגילעד רחמים בווטסאפ</a>
 <p><b>3. לתמוך במיזם</b> בכל סכום, או להקדיש את דברי התורה של השבוע. מיזם חסד, בלי כוונת רווח.</p>
 <a class="mt-btn pr-line" data-ev="support_toda" href="#hk-h">לתמיכה ולהקדשה</a>
 </section>

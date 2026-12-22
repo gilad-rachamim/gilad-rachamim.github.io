@@ -1035,7 +1035,7 @@
       var b = $(q[0] + '-wa'); if (!b) return;
       b.addEventListener('click', function () {
         var txt = $(q[0]).value.trim();
-        b.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('שלום גילעד, ' + q[1] + ':\n' + (txt || '...'));
+        b.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('שלום גילעד רחמים, ' + q[1] + ':\n' + (txt || '...'));
         used(q[0] === 'dp-idea' ? 'idea' : 'personal_tool');
       });
     });

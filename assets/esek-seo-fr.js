@@ -196,7 +196,7 @@
     // רשימת התיקונים
     if (m.issues.length) h += '<h3>Quoi corriger, par ordre d’importance</h3><ol class="sx-list">' + m.issues.map(issueHtml).join('') + '</ol>';
     if (m.pass.length) h += '<details class="sx-pass"><summary>✓ Ce qui est déjà correct en SEO (' + m.pass.length + ')</summary><ul>' + m.pass.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></details>';
-    h += '<div class="sx-limits"><h3>Ce que cette analyse ne vérifie pas</h3><p>Elle examine une seule page, sur le plan technique, avec les outils de Google. Elle ne vérifie pas ce que les gens recherchent dans votre domaine, qui apparaît avant vous sur Google et pourquoi, si le site a assez de contenu, ni qui fait des liens vers vous. C’est là que se joue l’essentiel de l’écart entre la dixième et la première place. <a class="gold" href="#sx-partner-h">C’est là que Gilad peut vous aider</a>.</p></div>';
+    h += '<div class="sx-limits"><h3>Ce que cette analyse ne vérifie pas</h3><p>Elle examine une seule page, sur le plan technique, avec les outils de Google. Elle ne vérifie pas ce que les gens recherchent dans votre domaine, qui apparaît avant vous sur Google et pourquoi, si le site a assez de contenu, ni qui fait des liens vers vous. C’est là que se joue l’essentiel de l’écart entre la dixième et la première place. <a class="gold" href="#sx-partner-h">C’est là que Gilad Rachamim peut vous aider</a>.</p></div>';
     h += '<div class="sx-acts no-print"><a class="btn btn-gold" id="sx-share" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer le résultat</a><button class="btn btn-line" type="button" id="sx-print">Imprimer / enregistrer en PDF</button><button class="btn btn-line" type="button" id="sx-again">Analyser une autre page</button></div>';
     out.innerHTML = h; out.hidden = false;
     var link = location.origin + '/esek/seo/?url=' + encodeURIComponent(m.url) + (m.strategy === 'desktop' ? '&d=1' : '');
@@ -226,7 +226,7 @@
 
   function partnerLinks(u) {
     document.querySelectorAll('[data-sx-tier]').forEach(function (a) {
-      var t = 'Bonjour Gilad, ' + a.getAttribute('data-sx-tier') + (u ? '\nMon site : ' + u : '');
+      var t = 'Bonjour Gilad Rachamim, ' + a.getAttribute('data-sx-tier') + (u ? '\nMon site : ' + u : '');
       a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
     });
   }
@@ -256,7 +256,7 @@
     else if (/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS|NO_FCP|unreachable/i.test(text)) m = 'Google n’a pas réussi à ouvrir la page. Vérifiez que l’adresse est correcte et que le site s’affiche dans le navigateur.';
     else if (/NOT_HTML/i.test(text)) m = 'L’adresse ne mène pas à une page web (peut-être un fichier ou une image).';
     else if (/timeout|abort/i.test(text)) m = 'La page a mis trop de temps à se charger chez Google.';
-    msg.innerHTML = esc(m) + ' <a class="gold" href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(url) + '&form_factor=' + strategy + '" target="_blank" rel="noopener">Vérifier directement dans PageSpeed de Google</a>, ou <a class="gold" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Bonjour Gilad, l’analyse sur le site des outils n’a pas réussi à examiner mon site et j’aimerais de l’aide : ' + url) + '" target="_blank" rel="noopener">Écrire à Gilad</a>.';
+    msg.innerHTML = esc(m) + ' <a class="gold" href="https://pagespeed.web.dev/analysis?url=' + encodeURIComponent(url) + '&form_factor=' + strategy + '" target="_blank" rel="noopener">Vérifier directement dans PageSpeed de Google</a>, ou <a class="gold" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Bonjour Gilad Rachamim, l’analyse sur le site des outils n’a pas réussi à examiner mon site et j’aimerais de l’aide : ' + url) + '" target="_blank" rel="noopener">Écrire à Gilad Rachamim</a>.';
   }
   function run() {
     if (busy) return;

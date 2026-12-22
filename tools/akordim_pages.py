@@ -44,7 +44,7 @@ def links(s, songs):
 def req_block(name):
     """5.12.2026 (Gilad): a visitor who did not find a song or chord asks on WhatsApp; a gift on the way."""
     import urllib.parse
-    msg = "שלום גילעד, הגעתי מדף " + name + " אקורדים באתר הכלים. אשמח לאקורדים לשיר: "
+    msg = "שלום גילעד רחמים, הגעתי מדף " + name + " אקורדים באתר הכלים. אשמח לאקורדים לשיר: "
     href = "https://wa.me/972584049049?text=" + urllib.parse.quote(msg)
     nl = chr(10)
     return nl.join([

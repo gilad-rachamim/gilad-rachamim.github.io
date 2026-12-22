@@ -958,58 +958,58 @@
   var UI = {
     brit: ['תאריך הברית', 'שעת הברית', 'תפילה לפני הברית', 'הזמנה לברית מילה, בחינם ותוך דקה',
       'השאירו שם וטלפון, ותקבלו את ההזמנה: תמונה, טקסט לווטסאפ וקישור לאורחים. במתנה תקבלו גם את המדריך להורים לקראת הברית.',
-      'תודה! המדריך להורים מחכה לכם למטה.', 'לתאם את הברית עם גילעד', 'סעודת מצווה אחרי הברית',
+      'תודה! המדריך להורים מחכה לכם למטה.', 'לתאם את הברית עם גילעד רחמים', 'סעודת מצווה אחרי הברית',
       'ממלאים מתי ואיפה, בוחרים עיצוב, ושולחים לכל המשפחה בווטסאפ. בלי תשלום. משאירים פרטים פעם אחת, ומקבלים במתנה גם את המדריך להורים לקראת הברית.'],
     zeved: ['תאריך זבד הבת', 'שעת הקידוש או הסעודה', 'תפילה וקריאת השם לפני', 'הזמנה לזבד הבת, בחינם ותוך דקה',
       'השאירו שם וטלפון, ותקבלו את ההזמנה: תמונה, טקסט לווטסאפ וקישור לאורחים עם ניווט, יומן ואישורי הגעה.',
-      'תודה! ההזמנה שלכם מוכנה.', 'להכיר את גילעד, מוהל בירושלים', 'קידוש וסעודה אחרי התפילה',
+      'תודה! ההזמנה שלכם מוכנה.', 'להכיר את גילעד רחמים, מוהל בירושלים', 'קידוש וסעודה אחרי התפילה',
       'ממלאים מתי ואיפה, בוחרים עיצוב, ושולחים לכל המשפחה בווטסאפ. בלי תשלום. משאירים פרטים פעם אחת, ומקבלים את ההזמנה, קישור לאורחים ואישורי הגעה.'],
     pidyon: ['תאריך הפדיון', 'שעת הפדיון', 'תפילה לפני הפדיון', 'הזמנה לפדיון הבן, בחינם ותוך דקה',
       'השאירו שם וטלפון, ותקבלו את ההזמנה: תמונה, טקסט לווטסאפ וקישור לאורחים. במתנה תקבלו גם את המדריך להורים, עם הפרק על פדיון הבן.',
-      'תודה! המדריך להורים מחכה לכם למטה.', 'שאלה על הפדיון? גילעד בווטסאפ', 'סעודת מצווה אחרי הפדיון',
+      'תודה! המדריך להורים מחכה לכם למטה.', 'שאלה על הפדיון? גילעד רחמים בווטסאפ', 'סעודת מצווה אחרי הפדיון',
       'ממלאים מתי ואיפה, בוחרים עיצוב, ושולחים לכל המשפחה בווטסאפ. בלי תשלום. משאירים פרטים פעם אחת, ומקבלים במתנה גם את המדריך להורים, עם הפרק על פדיון הבן.']
   };
   var UI_X = {
     ru: {
       brit: ['Дата брит-милы', 'Время брит-милы', 'Молитва перед брит-милой', 'Приглашение на брит милу – бесплатно и за минуту',
         'Оставьте имя и телефон – и получите приглашение: картинку, текст для WhatsApp и ссылку для гостей. В подарок – руководство для родителей перед брит-милой (на иврите).',
-        'Спасибо! Руководство для родителей ждёт вас ниже.', 'Договориться о брит-миле с Гиладом', 'Сеуда мицва после брит-милы',
+        'Спасибо! Руководство для родителей ждёт вас ниже.', 'Договориться о брит-миле с Гиладом Рахамимом', 'Сеуда мицва после брит-милы',
         'Укажите, когда и где, выберите оформление и отправьте всей семье в WhatsApp. Бесплатно и без регистрации: данные оставляете один раз и получаете в подарок руководство для родителей.'],
       zeved: ['Дата зевед а-бат', 'Время кидуша или трапезы', 'Молитва и наречение имени перед этим', 'Приглашение на зевед а-бат – бесплатно и за минуту',
         'Оставьте имя и телефон – и получите приглашение: картинку, текст для WhatsApp и ссылку для гостей с маршрутом, календарём и подтверждениями.',
-        'Спасибо! Ваше приглашение готово.', 'Познакомиться с Гиладом, моэлем в Иерусалиме', 'Кидуш и трапеза после молитвы',
+        'Спасибо! Ваше приглашение готово.', 'Познакомиться с Гиладом Рахамимом, моэлем в Иерусалиме', 'Кидуш и трапеза после молитвы',
         'Укажите, когда и где, выберите оформление и отправьте всей семье в WhatsApp. Бесплатно: данные оставляете один раз и получаете приглашение, ссылку для гостей и подтверждения прихода.'],
       pidyon: ['Дата пидьона', 'Время пидьона', 'Молитва перед пидьоном', 'Приглашение на пидьон а-бен – бесплатно и за минуту',
         'Оставьте имя и телефон – и получите приглашение: картинку, текст для WhatsApp и ссылку для гостей. В подарок – руководство для родителей с главой о пидьон а-бен (на иврите).',
-        'Спасибо! Руководство для родителей ждёт вас ниже.', 'Вопрос о пидьоне? Гилад в WhatsApp', 'Сеуда мицва после пидьона',
+        'Спасибо! Руководство для родителей ждёт вас ниже.', 'Вопрос о пидьоне? Гилад Рахамим в WhatsApp', 'Сеуда мицва после пидьона',
         'Укажите, когда и где, выберите оформление и отправьте всей семье в WhatsApp. Бесплатно: данные оставляете один раз и получаете в подарок руководство для родителей с главой о пидьон а-бен.']
     },
     en: {
       brit: ['Date of the brit', 'Time of the brit', 'Prayers before the brit', 'Free Bris Invitation Maker – Ready in a Minute',
         'Leave your name and phone and get the invitation: an image, WhatsApp text and a guest link. As a gift you also get the parents\' guide to the brit (in Hebrew).',
-        'Thank you! The parents\' guide is waiting for you below.', 'Book the brit with Gilad', 'Seudat mitzvah after the brit',
+        'Thank you! The parents\' guide is waiting for you below.', 'Book the brit with Gilad Rachamim', 'Seudat mitzvah after the brit',
         'Fill in when and where, pick a design and send it to the whole family on WhatsApp. Free, no sign-up: leave your details once and get the parents\' guide as a gift.'],
       zeved: ['Date of the Zeved Habat', 'Time of the Kiddush or meal', 'Prayers and naming before', 'Zeved Habat Invitation – Free, Ready in a Minute',
         'Leave your name and phone and get the invitation: an image, WhatsApp text and a guest link with directions, calendar and RSVPs.',
-        'Thank you! Your invitation is ready.', 'Meet Gilad, a mohel in Jerusalem', 'Kiddush and a meal after the prayers',
+        'Thank you! Your invitation is ready.', 'Meet Gilad Rachamim, a mohel in Jerusalem', 'Kiddush and a meal after the prayers',
         'Fill in when and where, pick a design and send it to the whole family on WhatsApp. Free: leave your details once and get the invitation, a guest link and RSVPs.'],
       pidyon: ['Date of the pidyon', 'Time of the pidyon', 'Prayers before the pidyon', 'Pidyon Haben Invitation – Free, Ready in a Minute',
         'Leave your name and phone and get the invitation: an image, WhatsApp text and a guest link. As a gift you also get the parents\' guide with its chapter on pidyon haben (in Hebrew).',
-        'Thank you! The parents\' guide is waiting for you below.', 'Question about the pidyon? Gilad on WhatsApp', 'Seudat mitzvah after the pidyon',
+        'Thank you! The parents\' guide is waiting for you below.', 'Question about the pidyon? Gilad Rachamim on WhatsApp', 'Seudat mitzvah after the pidyon',
         'Fill in when and where, pick a design and send it to the whole family on WhatsApp. Free: leave your details once and get the parents\' guide with its chapter on pidyon haben.']
     },
     fr: {
       brit: ['Date de la brit', 'Heure de la brit', 'Office avant la brit', 'Invitation brit mila gratuite, prête en une minute',
         'Laissez votre nom et votre téléphone et recevez l’invitation\u00a0: une image, un texte pour WhatsApp et un lien pour les invités. En cadeau, vous recevez aussi le guide des parents pour la brit (en hébreu).',
-        'Merci\u00a0! Le guide des parents vous attend ci-dessous.', 'Réserver la brit avec Gilad', 'Séoudat mitsva après la brit',
+        'Merci\u00a0! Le guide des parents vous attend ci-dessous.', 'Réserver la brit avec Gilad Rachamim', 'Séoudat mitsva après la brit',
         'Indiquez quand et où, choisissez un modèle et envoyez à toute la famille sur WhatsApp. Gratuit, sans inscription\u00a0: laissez vos coordonnées une seule fois et recevez en cadeau le guide des parents.'],
       zeved: ['Date du Zeved Habat', 'Heure du Kiddouch ou du repas', 'Office et attribution du prénom avant', 'Invitation Zeved Habat gratuite, en une minute',
         'Laissez votre nom et votre téléphone et recevez l’invitation\u00a0: une image, un texte pour WhatsApp et un lien pour les invités avec itinéraire, agenda et confirmations de présence.',
-        'Merci\u00a0! Votre invitation est prête.', 'Faire la connaissance de Gilad, mohel à Jérusalem', 'Kiddouch et repas après la prière',
+        'Merci\u00a0! Votre invitation est prête.', 'Faire la connaissance de Gilad Rachamim, mohel à Jérusalem', 'Kiddouch et repas après la prière',
         'Indiquez quand et où, choisissez un modèle et envoyez à toute la famille sur WhatsApp. Gratuit\u00a0: laissez vos coordonnées une seule fois et recevez l’invitation, un lien pour les invités et les confirmations de présence.'],
       pidyon: ['Date du pidyone', 'Heure du pidyone', 'Office avant le pidyone', 'Invitation Pidyon Haben gratuite, en une minute',
         'Laissez votre nom et votre téléphone et recevez l’invitation\u00a0: une image, un texte pour WhatsApp et un lien pour les invités. En cadeau, vous recevez aussi le guide des parents, avec le chapitre sur le pidyone haben (en hébreu).',
-        'Merci\u00a0! Le guide des parents vous attend ci-dessous.', 'Une question sur le pidyone\u00a0? Gilad sur WhatsApp', 'Séoudat mitsva après le pidyone',
+        'Merci\u00a0! Le guide des parents vous attend ci-dessous.', 'Une question sur le pidyone\u00a0? Gilad Rachamim sur WhatsApp', 'Séoudat mitsva après le pidyone',
         'Indiquez quand et où, choisissez un modèle et envoyez à toute la famille sur WhatsApp. Gratuit\u00a0: laissez vos coordonnées une seule fois et recevez le guide des parents, avec le chapitre sur le pidyone haben.']
     }
   };
@@ -1171,18 +1171,18 @@
     if (data.k === 'zeved') { e.currentTarget.href = '/mohel/?utm_source=hazmana_zeved&utm_medium=hazmana'; return; }
     if (L !== 'he') {
       var wm = L === 'fr'
-        ? (data.k === 'pidyon' ? 'Bonjour Gilad, j’ai préparé sur le site une invitation pour un pidyone haben. J’ai une question\u00a0: '
-          : 'Bonjour Gilad, j’ai préparé sur le site une invitation de brit mila' + (dt ? '\u00a0: ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. J’aimerais organiser la brit avec vous.')
+        ? (data.k === 'pidyon' ? 'Bonjour Gilad Rachamim, j’ai préparé sur le site une invitation pour un pidyone haben. J’ai une question\u00a0: '
+          : 'Bonjour Gilad Rachamim, j’ai préparé sur le site une invitation de brit mila' + (dt ? '\u00a0: ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. J’aimerais organiser la brit avec vous.')
         : L === 'ru'
-        ? (data.k === 'pidyon' ? 'Здравствуйте, Гилад! Я сделал(а) на сайте приглашение на пидьон а-бен. У меня вопрос: '
-          : 'Здравствуйте, Гилад! Я сделал(а) на сайте приглашение на брит-милу' + (dt ? ': ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. Хотел(а) бы договориться с вами о брит-миле.')
-        : (data.k === 'pidyon' ? 'Hello Gilad, I made a pidyon haben invitation on the site. I have a question: '
-          : 'Hello Gilad, I made a bris invitation on the site' + (dt ? ': ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. I would like to arrange the brit with you.');
+        ? (data.k === 'pidyon' ? 'Здравствуйте, Гилад Рахамим! Я сделал(а) на сайте приглашение на пидьон а-бен. У меня вопрос: '
+          : 'Здравствуйте, Гилад Рахамим! Я сделал(а) на сайте приглашение на брит-милу' + (dt ? ': ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. Хотел(а) бы договориться с вами о брит-миле.')
+        : (data.k === 'pidyon' ? 'Hello Gilad Rachamim, I made a pidyon haben invitation on the site. I have a question: '
+          : 'Hello Gilad Rachamim, I made a bris invitation on the site' + (dt ? ': ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. I would like to arrange the brit with you.');
       e.currentTarget.href = 'https://wa.me/' + GILAD_WA + '?text=' + encodeURIComponent(wm);
       return;
     }
-    var msg = data.k === 'pidyon' ? 'שלום גילעד, הכנתי באתר הודעה לפדיון הבן. יש לי שאלה: '
-      : 'שלום גילעד, הכנתי באתר הזמנה לברית' + (dt ? ' ב' + whenText(data).replace(/^ב/, '') + ' ' + timeText(data) : '') + (data.pl ? ', ב' + stripB(data.pl) : '') + '. אשמח לתאם איתך את הברית.';
+    var msg = data.k === 'pidyon' ? 'שלום גילעד רחמים, הכנתי באתר הודעה לפדיון הבן. יש לי שאלה: '
+      : 'שלום גילעד רחמים, הכנתי באתר הזמנה לברית' + (dt ? ' ב' + whenText(data).replace(/^ב/, '') + ' ' + timeText(data) : '') + (data.pl ? ', ב' + stripB(data.pl) : '') + '. אשמח לתאם איתך את הברית.';
     e.currentTarget.href = 'https://wa.me/' + GILAD_WA + '?text=' + encodeURIComponent(msg);
   });
   $('#a-guide').href = GUIDE;

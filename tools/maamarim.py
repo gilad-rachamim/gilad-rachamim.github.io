@@ -108,7 +108,7 @@ def inject(page):
         return page
     rows = "".join(
         f'<div class="sh-item"><p class="sh-q">{_safe(i["q"])}</p>'
-        + (f'<b>התשובה של גילעד:</b><p class="sh-a">{_safe(i["a"])}</p>' if i["a"] else "") + "</div>"
+        + (f'<b>התשובה של גילעד רחמים:</b><p class="sh-a">{_safe(i["a"])}</p>' if i["a"] else "") + "</div>"
         for i in items)
     block = f'<div class="sh-pub"><h3>שאלות ותגובות מהקוראים</h3>{rows}</div>\n  '
     at = page.find('id="shaala"')

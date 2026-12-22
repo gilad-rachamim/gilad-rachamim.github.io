@@ -11,7 +11,7 @@
     key = localStorage.getItem('sh-admin') || '';
   } catch (e) {}
   var msg = $('lu-msg');
-  if (!key) { msg.textContent = 'הדף נפתח רק עם הקישור הפרטי של גילעד.'; return; }
+  if (!key) { msg.textContent = 'הדף נפתח רק עם הקישור הפרטי של גילעד רחמים.'; return; }
   function big(box, items) {
     box.textContent = '';
     items.forEach(function (it) { var d = el('div'); d.appendChild(el('b', String(it[1]))); d.appendChild(el('span', it[0])); box.appendChild(d); });

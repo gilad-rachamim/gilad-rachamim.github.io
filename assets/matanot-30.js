@@ -30,7 +30,7 @@
     if (!a) return;
     try {
       var u = new URL(a.href), c = code();
-      u.searchParams.set('text', 'שלום גילעד, נרשמתי לקשר לחיים ואשמח למתנה שלי' + (c ? '\n(קוד: ' + c + ')' : ''));
+      u.searchParams.set('text', 'שלום גילעד רחמים, נרשמתי לקשר לחיים ואשמח למתנה שלי' + (c ? '\n(קוד: ' + c + ')' : ''));
       a.href = u.toString();
     } catch (e) {}
   }
@@ -230,7 +230,7 @@
   }
   $('m30-help').addEventListener('click', function () {
     ga('sh_card_help', { page: 'matanot_30' });
-    this.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('שלום גילעד, אשמח לעזרה בכרטיס השידוכים 💍\nשם: ' + ($('m30-cname').value.trim() || lsGet('m30-name')) +
+    this.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('שלום גילעד רחמים, אשמח לעזרה בכרטיס השידוכים 💍\nשם: ' + ($('m30-cname').value.trim() || lsGet('m30-name')) +
       '\nגיל: \nאזור: \nעיסוק: \n3 מילים עליי: \nאת מי אני מחפש/ת: \n(את הנוסח הסופי אאשר לפני שעולה)');
   });
   $('m30-card-a').addEventListener('click', function () {

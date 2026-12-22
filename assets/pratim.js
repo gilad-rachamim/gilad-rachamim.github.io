@@ -70,7 +70,7 @@
       var pct = (num(bw) - num(lw)) * 100 / num(bw);
       if (pct > 0) lines.push(T({ he: 'ירידת משקל', ru: 'Снижение веса', en: 'Weight drop', fr: 'Perte de poids' }) + sep + dec(pct) + (L === 'fr' ? '\u00a0%' : '%'));
     }
-    return { count: lines.length, text: T({ he: 'שלום גילעד 🙂 אלה הפרטים לפני הברית:', ru: 'Здравствуйте, Гилад 🙂 Вот данные перед брит-милой:', en: 'Hi Gilad 🙂 Here are the details before the brit:', fr: 'Bonjour Gilad 🙂 Voici les informations avant la brit\u00a0:' }) + '\n' + lines.join('\n') };
+    return { count: lines.length, text: T({ he: 'שלום גילעד רחמים 🙂 אלה הפרטים לפני הברית:', ru: 'Здравствуйте, Гилад Рахамим 🙂 Вот данные перед брит-милой:', en: 'Hi Gilad Rachamim 🙂 Here are the details before the brit:', fr: 'Bonjour Gilad Rachamim 🙂 Voici les informations avant la brit\u00a0:' }) + '\n' + lines.join('\n') };
   }
 
   form.addEventListener('input', showCalc);

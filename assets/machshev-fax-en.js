@@ -317,7 +317,7 @@
   // הכפתור "לכתוב לגילעד" בסעיף הפקס האמיתי, עם המספר שהוקלד
   function askLink() {
     var d = onlyDigits($('fx-fax').value), a = $('fx-ask'); if (!a) return;
-    var t = 'Hi Gilad, I need to send an urgent fax to ' + (d.length >= 9 ? pretty(d) : '____') + ', and I couldn\'t find an email.\nBy when it has to arrive: ____';
+    var t = 'Hi Gilad Rachamim, I need to send an urgent fax to ' + (d.length >= 9 ? pretty(d) : '____') + ', and I couldn\'t find an email.\nBy when it has to arrive: ____';
     a.href = 'https://wa.me/972584049049?text=' + encodeURIComponent(t);
   }
   function track(d, found) { if (lookSent === d) return; lookSent = d; used('lookup', { found: found }); }

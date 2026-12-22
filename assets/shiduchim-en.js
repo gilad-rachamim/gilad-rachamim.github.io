@@ -5,7 +5,7 @@
   var API = 'https://shiduchim.gilad4049.workers.dev';
   try { var o = localStorage.getItem('sh-api'); if (o && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API = o; } catch (e) {}
   var HOME = 'https://hakelim.com/kelim/shiduchim/';
-  var HELP_WA = 'https://wa.me/972584049049?text=' + encodeURIComponent('Hi Gilad, I joined "Kesher LaChayim" and I have no one to invite right now. I would love the designed card :)');
+  var HELP_WA = 'https://wa.me/972584049049?text=' + encodeURIComponent('Hi Gilad Rachamim, I joined "Kesher LaChayim" and I have no one to invite right now. I would love the designed card :)');
   function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
   function used(how) { if (window.toolUsed) window.toolUsed('shiduchim', { how: how }); }

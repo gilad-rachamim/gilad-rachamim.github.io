@@ -205,15 +205,15 @@
 
     var aft = halachic.getTime() !== born.getTime();
     var wa = T({
-      he: 'שלום גילעד 🙂 ' + (mode === 'born' ? 'הבן נולד ב-' + fmtG(born) : 'הלידה צפויה ב-' + fmtG(born)) +
+      he: 'שלום גילעד רחמים 🙂 ' + (mode === 'born' ? 'הבן נולד ב-' + fmtG(born) : 'הלידה צפויה ב-' + fmtG(born)) +
       (mode === 'born' ? (aft ? ' אחרי השקיעה' : ' לפני השקיעה') : '') +
       ', ולפי המחשבון הברית יוצאת ביום ' + DAYS[main.getDay()] + ', ' + hebrew(main) + ' (' + fmtG(main) + '). אשמח לדבר על הברית.',
-      ru: 'Здравствуйте, Гилад 🙂 ' + (mode === 'born' ? 'Сын родился ' + fmtG(born) : 'Роды ожидаются ' + fmtG(born)) +
+      ru: 'Здравствуйте, Гилад Рахамим 🙂 ' + (mode === 'born' ? 'Сын родился ' + fmtG(born) : 'Роды ожидаются ' + fmtG(born)) +
       (mode === 'born' ? (aft ? ' после заката' : ' до заката') : '') +
       ', и по калькулятору брит-мила выпадает на ' + dayW(main, true) + ', ' + hebText(main) + ' (' + fmtG(main) + '). Хотелось бы поговорить о брит-миле.',
-      en: 'Hello Gilad 🙂 ' + (mode === 'born' ? 'Our son was born on ' + fmtG(born) : 'The birth is expected on ' + fmtG(born)) +
+      en: 'Hello Gilad Rachamim 🙂 ' + (mode === 'born' ? 'Our son was born on ' + fmtG(born) : 'The birth is expected on ' + fmtG(born)) +
       (mode === 'born' ? (aft ? ' after sunset' : ' before sunset') : '') +
-      ', and according to the calculator the brit falls on ' + dayW(main) + ', ' + hebText(main) + ' (' + fmtG(main) + '). I would love to talk about the brit.', fr: 'Bonjour Gilad 🙂 ' + (mode === 'born' ? 'Notre fils est né le ' + fmtG(born) : 'La naissance est prévue le ' + fmtG(born)) +
+      ', and according to the calculator the brit falls on ' + dayW(main) + ', ' + hebText(main) + ' (' + fmtG(main) + '). I would love to talk about the brit.', fr: 'Bonjour Gilad Rachamim 🙂 ' + (mode === 'born' ? 'Notre fils est né le ' + fmtG(born) : 'La naissance est prévue le ' + fmtG(born)) +
       (mode === 'born' ? (aft ? ' après le coucher du soleil' : ' avant le coucher du soleil') : '') +
       ', et selon le calculateur la brit tombe le ' + dayW(main) + ', ' + hebText(main) + ' (' + fmtG(main) + '). J’aimerais parler de la brit.'
     });
@@ -253,7 +253,7 @@
     }
     html += '</tbody></table>';
     html += '<ul class="res-notes"><li>' + T({ he: 'לידה אחרי השקיעה נחשבת ליום המחרת, והברית מתאחרת ביום.', ru: 'Роды после заката считаются следующим днём, и брит-мила сдвигается на день.', en: 'A birth after sunset counts as the next day, and the brit moves one day later.', fr: 'Une naissance après le coucher du soleil compte pour le lendemain, et la brit se décale d’un jour.' }) + '</li><li>' + T({ he: 'ברגע שהבן ייוולד, חזרו לכאן עם התאריך המדויק, או פשוט כתבו לי.', ru: 'Как только сын родится, вернитесь сюда с точной датой или просто напишите мне.', en: 'Once your son is born, come back here with the exact date, or just write to me.', fr: 'Dès que votre fils est né, revenez avec la date exacte, ou écrivez-moi.' }) + '</li></ul>';
-    var wa = T({ he: 'שלום גילעד 🙂 הלידה צפויה בסביבות ' + fmtG(expected) + '. אשמח להכיר ולדבר על הברית מראש.', ru: 'Здравствуйте, Гилад 🙂 Роды ожидаются около ' + fmtG(expected) + '. Хотелось бы познакомиться и заранее поговорить о брит-миле.', en: 'Hello Gilad 🙂 The birth is expected around ' + fmtG(expected) + '. I would love to get acquainted and talk about the brit in advance.', fr: 'Bonjour Gilad 🙂 La naissance est prévue vers le ' + fmtG(expected) + '. J’aimerais faire connaissance et parler de la brit à l’avance.' });
+    var wa = T({ he: 'שלום גילעד רחמים 🙂 הלידה צפויה בסביבות ' + fmtG(expected) + '. אשמח להכיר ולדבר על הברית מראש.', ru: 'Здравствуйте, Гилад Рахамим 🙂 Роды ожидаются около ' + fmtG(expected) + '. Хотелось бы познакомиться и заранее поговорить о брит-миле.', en: 'Hello Gilad Rachamim 🙂 The birth is expected around ' + fmtG(expected) + '. I would love to get acquainted and talk about the brit in advance.', fr: 'Bonjour Gilad Rachamim 🙂 La naissance est prévue vers le ' + fmtG(expected) + '. J’aimerais faire connaissance et parler de la brit à l’avance.' });
     html += '<div class="actions" style="margin-top:1.4rem"><a class="btn btn-gold" href="https://wa.me/972584049049?text=' + encodeURIComponent(wa) + '"><svg class="ic"><use href="#wa"/></svg> ' + T({ he: 'נדבר כבר עכשיו', ru: 'Поговорим уже сейчас', en: 'Let\'s talk now', fr: 'Parlons-en dès maintenant' }) + '</a><a class="btn btn-line" href="' + P('/mohel/madrich/') + '">' + T({ he: 'המדריך להכנה', ru: 'Руководство по подготовке', en: 'The preparation guide', fr: 'Le guide de préparation' }) + '</a></div></div>';
     out.innerHTML = html; out.hidden = false; out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
