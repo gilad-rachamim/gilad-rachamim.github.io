@@ -26,7 +26,7 @@
       clearInterval(timer); start = 0; count = 0; lock = false; pad.classList.remove('over');
       pad.textContent = 'לחצו כאן כדי להתחיל';
       $('[data-status]').textContent = '';
-      $('[data-copy]').hidden = true;
+      $('[data-g37copy]').hidden = true;
       show(secs, 0); showBest();
     }
     function finish() {
@@ -40,7 +40,7 @@
       var record = !best[secs] || r > best[secs];
       if (record) { best[secs] = r; save('g37-cps', best); }
       $('[data-status]').textContent = count + ' לחיצות ב-' + secs + ' שניות. דרגה: ' + level + (record ? ' שיא חדש!' : '');
-      $('[data-copy]').hidden = false;
+      $('[data-g37copy]').hidden = false;
       showBest(); used('finish');
     }
     function hit() {
@@ -62,7 +62,7 @@
     pad.addEventListener('keyup', function (e) { if (e.code === 'Space') e.preventDefault(); });
     times.forEach(function (b) { b.addEventListener('click', function () { secs = +b.getAttribute('data-sec'); press(times, b); reset(); }); });
     $('[data-again]').addEventListener('click', function () { reset(); pad.focus(); });
-    $('[data-copy]').addEventListener('click', function () {
+    $('[data-g37copy]').addEventListener('click', function () {
       var t = 'עשיתי ' + (count / secs).toFixed(2) + ' לחיצות בשנייה (' + secs + ' שניות). תנסו לעבור אותי: https://hakelim.com/kelim/machshev/cps/';
       var btn = this;
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { btn.textContent = 'הועתק ✓'; });
@@ -349,7 +349,7 @@
     a.addEventListener('input', function () { update(a, true); });
     k.addEventListener('input', function () { update(k, true); });
     $$('[data-q]').forEach(function (b) { b.addEventListener('click', function () { a.value = b.getAttribute('data-q'); update(a, true); }); });
-    $('[data-copy]').addEventListener('click', function () {
+    $('[data-g37copy]').addEventListener('click', function () {
       var btn = this;
       if (navigator.clipboard) navigator.clipboard.writeText($('[data-out]').textContent).then(function () { btn.textContent = 'הועתק ✓'; });
     });
