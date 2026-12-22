@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_ocr_en",
+ "title": "Image to Text in Hebrew & English, Free OCR | Gilad Rachamim",
+ "description": "Image to text, free: paste a screenshot or pick several images and copy the Hebrew and English text. No upload, no sign-up and no quota.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#f0a868}.kd-box .ok{color:#6fd28a}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.oc-img{display:block;width:auto;max-width:100%;max-height:300px;height:auto;margin:.6rem auto;border-radius:10px;background:#fff;object-fit:contain}.oc-text{width:100%;min-height:12rem;font-size:1.05rem;line-height:1.6;border-radius:10px;padding:.7rem;box-sizing:border-box}.oc-prog{width:100%;height:10px;margin:.4rem 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I copy text from an image on my phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open this page in your phone’s browser, choose the image from your gallery, choose a language and press “Recognize the text”. Then press “Copy the text” and paste it into any app.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work with Hebrew?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The tool uses a full Hebrew dictionary, and there is also a combined Hebrew and English mode for mixed text. With a good photo of printed text, most words are recognized correctly.\"}}, {\"@type\": \"Question\", \"name\": \"Can I convert handwriting to text?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Usually not well. The tool is built for printed text. Very neat handwriting is sometimes partly recognized, but don’t rely on it.\"}}, {\"@type\": \"Question\", \"name\": \"How do I move the text into Word?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Press “Copy the text” and paste it into a Word document, or download a “Text file” and open it in Word. The original layout is not kept, only the text.\"}}, {\"@type\": \"Question\", \"name\": \"Is it safe to convert a personal document?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The recognition happens inside your browser, and the image is not sent to any server. There is no sign-up and we save nothing.\"}}, {\"@type\": \"Question\", \"name\": \"Can I convert several images or a scanned PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You can choose several images at once, and the text of all of them appears one after another. For a scanned PDF, first turn it into images with the PDF to image tool, then recognize them here.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a limit on the number of images?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Free, with no daily quota, no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-ocr-en.js\" defer></script>",
+ "og_title": "Image to Text in Hebrew and English – Free OCR, No Upload",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Computer and phone tools (Hebrew)",
+   "/kelim/machshev/"
+  ],
+  [
+   "Image to text",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Image to Text – Extract Text from a Picture in Hebrew and English</h1>
+  <p class="sub">Choose an image or paste a screenshot and get text ready to copy. The image stays on your device.</p>
+</header>
+
+<div class="tool" id="oc-tool">
+  <p class="kd-safe">🔒 Your image is not uploaded anywhere: text recognition happens inside your own phone or computer.</p>
+  <label class="kd-drop" id="oc-drop" for="oc-file"><b>📷 Choose an image or screenshot</b>JPG, PNG, WEBP – several images at once are fine. On a computer you can also drag them in, or paste a screenshot with Ctrl+V.<input id="oc-file" type="file" accept="image/*" multiple hidden></label>
+  <img id="oc-img" class="oc-img" src="/assets/demo/ocr-dugma.jpg" width="1222" height="1130" alt="Sample image: a printed letter in Hebrew photographed with a phone">
+  <p class="kd-info" id="oc-info" aria-live="polite">Sample image: a letter in Hebrew photographed with a phone – recognize it right away, or choose your own image</p>
+  <fieldset class="kd-modes"><legend>Language of the text in the image</legend>
+    <label><input type="radio" name="oc-lang" value="heb" checked> Hebrew</label>
+    <label><input type="radio" name="oc-lang" value="heb+eng"> Hebrew and English</label>
+    <label><input type="radio" name="oc-lang" value="eng"> English</label>
+  </fieldset>
+  <div class="kd-row"><button class="btn btn-gold" type="button" id="oc-go">🔤 Recognize the text</button></div>
+  <progress id="oc-prog" class="oc-prog" max="1" value="0" hidden></progress>
+  <p class="kd-plan" id="oc-plan" aria-live="polite"></p>
+  <div class="kd-box" id="oc-box" aria-live="polite">
+    <p id="oc-msg">The recognized text will appear here. You can fix words right in the box, then copy.</p>
+    <label class="sr-only" for="oc-text">Recognized text</label>
+    <textarea id="oc-text" class="oc-text" dir="auto" rows="9" placeholder="The text from your image will appear here"></textarea>
+    <div class="kd-row"><button type="button" class="btn btn-gold" id="oc-copy" disabled>📋 Copy the text</button> <a class="btn btn-line" id="oc-dl" href="#" hidden>⬇️ Text file</a> <button type="button" class="btn btn-line" id="oc-share" hidden>Share</button></div>
+  </div>
+  <p class="disclaimer">Recognition runs in the browser using Tesseract.js (open source). No image is sent to a server. Recognition is automatic – check the text before you use it.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Image to text in Hebrew, free, without uploading the image to any site: https://hakelim.com/kelim/machshev/ocr/en/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/machshev/heic/en/">🖼️ HEIC to JPG</a> · <a href="/kelim/machshev/tishtush/en/">Blur an image</a> · <a href="/kelim/machshev/pdf-jpg/en/">PDF to image</a> · <a href="/kelim/machshev/pdf-word/en/">PDF to Word</a> · <a href="/kelim/machshev/lens/en/">Google Lens</a> · <a href="/kelim/machshev/">All computer and phone tools (Hebrew)</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Image to text without uploading the image</h2>
+  <p>Got a photographed letter on WhatsApp and need to quote from it? Photographed a notebook page, a sign, a recipe or a notice and don’t feel like typing it all again? Choose the image – or paste a screenshot – choose the language of the text, and press “Recognize the text”. After a few seconds the text appears in the box, ready to copy. You can fix words right in the box before copying, download it as a text file, or share it. A sample image is already waiting when you open the page – a letter in Hebrew photographed with a phone – so you can see at once what comes out.</p>
+  <p>What is special here: the recognition happens inside your browser, on your device. The image is not sent to any server, so it is safe to turn a medical document, pay slip, contract or personal letter into text. No sign-up, no daily quota, no limit on the number of images and no ads.</p>
+  <h2>Extracting text from an image – how it works</h2>
+  <ul>
+    <li><b>Choose an image</b> – JPG, PNG or WEBP – from your phone or computer. You can pick several images at once, and the text of all of them appears one after another, with a heading for each image.</li>
+    <li><b>On a computer you can paste:</b> take a screenshot, open the page and press Ctrl+V. You can also drag an image into the box.</li>
+    <li><b>Choose a language:</b> Hebrew, Hebrew and English (for mixed text), or English.</li>
+    <li><b>Press “Recognize the text”</b>. The first time, the tool loads the recognition engine and the language dictionary, so it takes a little longer. From the second time it is fast.</li>
+    <li><b>Copy or download:</b> “Copy the text” puts it on your clipboard, and from there you paste it into WhatsApp, email or Word.</li>
+  </ul>
+  <h2>Hebrew OCR – what is OCR</h2>
+  <p>OCR (short for Optical Character Recognition) is software that looks at a picture of text and identifies the letters and words in it, so the picture becomes text you can edit, copy and search. Most free OCR tools online are built for English, and Hebrew comes out of them reversed or garbled. This tool uses Tesseract, an open-source recognition engine, with a full Hebrew dictionary. Before recognition the tool improves the image automatically – it enlarges a small image, converts it to grayscale and handles light text on a dark background – so that recognition is more accurate. On an ordinary phone photo of a printed letter, the tool gets most of the words right.</p>
+  <h2>Image to text for English too</h2>
+  <p>The same tool also reads English: choose “English” as the language of the text, and recognition is tuned to Latin letters. For text that mixes both languages – for example a Hebrew document with product names, email addresses or numbers – choose “Hebrew and English”.</p>
+  <h2>Copying text from an image – on a computer, Android and iPhone</h2>
+  <p>On a computer the quickest way is to take a screenshot and paste it: on Windows press Win+Shift+S, select the area with the text, open the page and press Ctrl+V. On Android and iPhone, choose the image from your gallery, recognize it and press “Copy the text” – then paste into any app. iPhones and some Android phones also have a built-in option to select text inside a picture, and <a href="/kelim/machshev/lens/en/">Google Lens</a> can do it too – but there the image is sent to Google’s servers, and Hebrew is not always read well. Here the image stays with you, and you get a tidy box where you can make fixes before copying.</p>
+  <h2>Screenshot to text</h2>
+  <p>A screenshot is the easiest case to recognize: the letters are sharp, straight and free of shadows, and the result is almost perfect. Common uses: copying text from a video or presentation, from a group message you can’t copy, from a website that blocks copying, or from a PDF that is really a picture. On a computer – take a screenshot and press Ctrl+V straight into the page, without saving a file at all.</p>
+  <h2>Image to text for Word</h2>
+  <p>After recognition, press “Copy the text”, open a Word document and paste. The text goes in as ordinary text that you can edit, change the font of and print. You can also download a “Text file” and open it in Word. The tool does not keep the original layout – columns, tables and fonts – only the text itself, line by line. If you have a PDF file that needs to become a Word document, <a href="/kelim/machshev/pdf-word/en/">Convert PDF to Word</a> is a better fit. And a scanned PDF? First turn the pages into images with<a href="/kelim/machshev/pdf-jpg/en/">Convert PDF to image</a>, then recognize the text here – you can choose all the images at once.</p>
+  <h2>Tips for accurate recognition – lighting, sharpness and handwriting</h2>
+  <ul>
+    <li><b>Shoot straight from above</b>, with the page filling most of the picture. A curved page, or one photographed at an angle, lowers accuracy.</li>
+    <li><b>Even lighting:</b> no shadow of your hand or phone on the page, and no flash reflection on glossy paper.</li>
+    <li><b>Sharpness:</b> hold the phone steady and tap the screen to focus before shooting. A blurry picture gives garbled text.</li>
+    <li><b>Handwriting:</b> the tool is built for printed text. Very neat handwriting is sometimes partly recognized, but most handwriting will not be read well – it’s worth knowing this in advance.</li>
+    <li><b>Vowel points and special fonts:</b> text with nikud (Hebrew vowel points), Rashi script and decorative fonts are read less well than a regular font. After recognition, check the text and fix it in the box.</li>
+  </ul>
+  <h2>More image tools</h2>
+  <p>Are your iPhone photos in HEIC format? <a href="/kelim/machshev/heic/en/">HEIC to JPG</a> turns them into ordinary photos. Need to hide details before sending? <a href="/kelim/machshev/tishtush/en/">Blur an image</a> blurs faces, names and numbers. And if the image is too large to send – <a href="/kelim/machshev/tmuna/en/">Resize images</a>.</p>
+  <p>Image to text is part of Gilad Rachamim’s tools project: free, unlimited, no sign-up, no ads, a non-profit chesed project.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I copy text from an image on my phone?</summary><p>Open this page in your phone’s browser, choose the image from your gallery, choose a language and press “Recognize the text”. Then press “Copy the text” and paste it into any app.</p></details>
+  <details><summary>Does it work with Hebrew?</summary><p>Yes. The tool uses a full Hebrew dictionary, and there is also a combined Hebrew and English mode for mixed text. With a good photo of printed text, most words are recognized correctly.</p></details>
+  <details><summary>Can I convert handwriting to text?</summary><p>Usually not well. The tool is built for printed text. Very neat handwriting is sometimes partly recognized, but don’t rely on it.</p></details>
+  <details><summary>How do I move the text into Word?</summary><p>Press “Copy the text” and paste it into a Word document, or download a “Text file” and open it in Word. The original layout is not kept, only the text.</p></details>
+  <details><summary>Is it safe to convert a personal document?</summary><p>Yes. The recognition happens inside your browser, and the image is not sent to any server. There is no sign-up and we save nothing.</p></details>
+  <details><summary>Can I convert several images or a scanned PDF?</summary><p>You can choose several images at once, and the text of all of them appears one after another. For a scanned PDF, first turn it into images with the PDF to image tool, then recognize them here.</p></details>
+  <details><summary>Is there a limit on the number of images?</summary><p>No. Free, with no daily quota, no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

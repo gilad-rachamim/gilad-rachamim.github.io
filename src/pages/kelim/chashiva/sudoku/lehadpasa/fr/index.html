@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_sudoku_lehadpasa_fr",
+ "title": "Sudoku à imprimer gratuit en PDF : 4 niveaux avec solutions",
+ "description": "Sudoku à imprimer gratuit, en PDF : 4 niveaux, 1 à 6 grilles par page, jusqu'à 5 pages et les solutions à la fin. Aussi en 4×4 et 6×6 pour enfants.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Peut-on télécharger un sudoku gratuitement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez le niveau et le nombre de grilles, appuyez sur « Imprimer » puis, dans la fenêtre d'impression, sur « Enregistrer au format PDF ». Vous obtenez un fichier de sudoku à télécharger, avec sa feuille de solutions, à conserver sur le téléphone ou l'ordinateur et à imprimer quand vous voulez. Sans inscription et sans installer d'application.\"}}, {\"@type\": \"Question\", \"name\": \"Comment imprimer un sudoku gratuitement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez le niveau et le nombre de grilles par page, puis appuyez sur « Imprimer ou enregistrer en PDF ». Les grilles sont nouvelles à chaque fois et une feuille de solutions figure à la fin.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on enregistrer les grilles en PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » au lieu d'une imprimante, puis envoyez le fichier par e-mail ou WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Les grilles ont-elles des solutions ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Quand la case « Feuille de solutions à la fin » est cochée, une page supplémentaire s'imprime avec la solution de chaque grille, repérée par son numéro.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de grilles peut-on imprimer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu'à 6 grilles par page et jusqu'à 5 pages par impression, soit 30 grilles. Ensuite, appuyez sur « Nouvelles grilles » et imprimez à nouveau, sans limite.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il des sudokus à imprimer pour les enfants ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez 4×4 ou 6×6 ; vous pouvez aussi remplacer les chiffres par des images de fruits.\"}}, {\"@type\": \"Question\", \"name\": \"Les grilles conviennent-elles aux seniors ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « 1 grande grille » et le niveau facile : les chiffres s'impriment en grand et bien lisibles.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer un sudoku très difficile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez le niveau Expert, et vous pouvez ajouter une feuille de solutions à la fin. Les grilles se résolvent par la logique, sans deviner.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-sudoku-fr.js\" defer></script><script src=\"/assets/chashiva-sudoku-kids-fr.js\" defer></script><script src=\"/assets/chashiva-sudoku-print-fr.js\" defer></script>",
+ "og_title": "Sudoku à imprimer – de nouvelles grilles à chaque clic",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/fr/"
+  ],
+  [
+   "À imprimer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku à imprimer et à télécharger</h1>
+  <p class="sub">Choisissez le niveau et le nombre de grilles par page, puis imprimez. Chaque clic crée de nouvelles grilles, et chacune n'a qu'une seule solution.</p>
+</header>
+<div class="tool">
+  <div class="pr-ctl">
+    <span class="lbl" id="pr-size-l">Taille de la grille</span><div class="ch-chips" id="pr-size" role="group" aria-labelledby="pr-size-l"></div>
+    <span class="lbl" id="pr-lv-l">Niveau</span><div class="ch-chips" id="pr-lv" role="group" aria-labelledby="pr-lv-l"></div>
+    <span class="lbl" id="pr-per-l">Combien de grilles par page</span><div class="ch-chips" id="pr-per" role="group" aria-labelledby="pr-per-l"></div>
+    <span class="lbl" id="pr-pages-l">Combien de pages</span><div class="ch-chips" id="pr-pages" role="group" aria-labelledby="pr-pages-l"></div>
+  </div>
+  <div class="pr-checks"><label><input type="checkbox" id="pr-sol" checked> Feuille de solutions à la fin</label><label id="pr-pics-row" hidden><input type="checkbox" id="pr-pics"> Images à la place des chiffres</label></div>
+  <div class="pr-btns"><button class="btn btn-gold" type="button" id="pr-print">🖨 Imprimer ou enregistrer en PDF</button><button class="btn btn-line" type="button" id="pr-make">🎲 Nouvelles grilles</button></div>
+  <p class="pr-status" id="pr-status" role="status"></p>
+  <div id="pr-sheets" aria-label="Aperçu des pages"></div>
+  <p class="ch-hint">Pour enregistrer en PDF : appuyez sur « Imprimer », puis, dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » comme imprimante. Sur téléphone : « Partager » puis « Imprimer ».</p>
+</div>
+<nav class="gr-links sd-links" aria-label="Autres types de sudoku"><a href="/kelim/chashiva/sudoku/fr/">🔢 Sudoku du jour</a><a href="/kelim/chashiva/sudoku/kal/fr/">Facile</a><a href="/kelim/chashiva/sudoku/beinoni/fr/">Moyen</a><a href="/kelim/chashiva/sudoku/kashe/fr/">Difficile et très difficile</a><a href="/kelim/chashiva/sudoku/lehadpasa/fr/" aria-current="page">🖨 À imprimer</a><a href="/kelim/chashiva/sudoku/yeladim/fr/">🧒 Pour enfants</a><a href="/kelim/chashiva/sudoku/pitaron/fr/">🧩 Solveur de sudoku</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku à imprimer : de nouvelles grilles à chaque fois, avec les solutions</h2>
+  <p>La plupart des sites proposent quelques dizaines de grilles fixes à imprimer. Ici, l'ordinateur fabrique de nouvelles grilles à chaque clic, si bien qu'on ne peut pas les « épuiser ». Chaque grille est vérifiée avant d'être affichée : elle n'a qu'une seule solution et, en Facile et en Moyen, elle se résout par la logique, sans deviner. Choisissez le niveau, le nombre de grilles par page et le nombre de pages, et vous obtenez une feuille de solutions à la fin.</p>
+  <h3>Comment imprimer ou enregistrer en PDF</h3>
+  <p>Appuyez sur « Imprimer ou enregistrer en PDF ». Sur ordinateur, la fenêtre d'impression s'ouvre : choisissez une imprimante, ou « Enregistrer au format PDF » pour garder un fichier et l'envoyer. Sur un téléphone Android, choisissez « Enregistrer au format PDF » en haut de la fenêtre d'impression ; sur iPhone, appuyez sur « Imprimer » : vous pouvez ensuite partager le fichier. La page s'imprime proprement, sans menus ni publicité, et chaque grille porte un numéro pour retrouver facilement sa solution.</p>
+  <h3>Combien de grilles par page choisir</h3>
+  <p><b>1 grande grille</b>  convient aux personnes malvoyantes, aux seniors et à ceux qui aiment écrire de petites notes dans chaque case. <b>2 par page</b>  donne la taille d'un journal. <b>4 par page</b>  est le choix le plus courant pour un livret de voyage ou de vacances. <b>6 par page</b>  économise le papier et convient aux fiches de travail en classe. Vous pouvez choisir jusqu'à 5 pages à la fois, soit jusqu'à 30 grilles en une seule impression.</p>
+  <h3>Les niveaux</h3>
+  <p><b>Facile</b> : environ 40 chiffres donnés, se résout avec des coups simples. <b>Moyen</b> : environ 32 chiffres, toujours sans deviner. <b>Difficile</b> : environ 27 chiffres, les notes au crayon sont nécessaires. <b>Expert</b> : environ 22 chiffres, des grilles pour les experts. Une grille très difficile demande un peu plus de temps de préparation à l'ordinateur, car il vérifie qu'elle est vraiment difficile et qu'elle garde une solution unique.</p>
+  <h3>Sudoku à imprimer pour les enfants</h3>
+  <p>En choisissant « 4×4 pour les petits » ou « 6×6 pour les enfants », vous obtenez de petites grilles, et vous pouvez cocher « Images à la place des chiffres » : pomme, banane, raisin et fraise à la place de 1 à 4. Cela convient à la maternelle et au CP–CE1, avant que les enfants ne connaissent tous les chiffres. Les grilles pour enfants ont aussi une  <a href="/kelim/chashiva/sudoku/yeladim/fr/">page pour jouer sur téléphone</a>.</p>
+  <h3>Pour la maternelle, les enseignants et les maisons de retraite</h3>
+  <p>Les enseignants impriment une page de 6 grilles comme activité d'ouverture ou comme exercice pour ceux qui ont fini en avance. Dans les maisons de retraite et les centres de jour, on imprime une grande grille par page, en niveau facile, comme activité de concentration au calme. Tout est gratuit et sans inscription, et vous pouvez imprimer autant de grilles que vous voulez.</p>
+  <h3>Un livret de sudoku pour les vacances, les voyages et Chabbat</h3>
+  <p>Avant des vacances ou un long trajet, vous pouvez préparer un livret complet : choisissez le niveau, le nombre de grilles par page et jusqu'à 5 pages. Cochez « Feuille de solutions à la fin », imprimez et agrafez. Pendant Chabbat, quand on n'utilise pas le téléphone, un livret imprimé est un moyen pratique de continuer à résoudre. Pour garder le livret pour plus tard, enregistrez-le en PDF et imprimez-le quand vous en avez besoin.</p>
+  <h3>Combien de grilles par page selon le joueur</h3>
+  <p>Une grille par page donne de grandes cases et convient aux enfants, aux seniors et à ceux qui ont du mal à lire les petits chiffres. Quatre grilles par page sont un bon équilibre pour la plupart des gens. Six grilles par page économisent le papier et conviennent à ceux qui résolvent vite et n'ont pas besoin de beaucoup de place pour écrire.</p>
+  <h3>Conseils pour une impression nette</h3>
+  <p>Dans la fenêtre d'impression, vérifiez que le format est A4 et que l'impression est en taille réelle, sans réduction. Si les grilles sortent trop petites, choisissez moins de grilles par page. Il vaut mieux imprimer la feuille de solutions à part et la confier à l'adulte, pour que personne n'y jette un œil en cours de route.</p>
+  <h3>De nouvelles grilles à chaque fois</h3>
+  <p>Chaque clic sur « Nouvelles grilles » crée une autre série : vous pouvez imprimer chaque semaine un nouveau livret sans retomber sur les mêmes grilles.</p>
+  <h3>Comment utiliser la feuille de solutions</h3><p>La feuille de solutions s'imprime à la fin et chaque grille porte un numéro : on trouve facilement la bonne solution. Les enseignants peuvent détacher cette feuille avant de distribuer les pages et la garder pour corriger. À la maison, elle permet de vérifier une seule case quand on bloque, sans dévoiler toute la grille.</p><h3>Conseils pour imprimer à moindre coût</h3><p>Avec 6 grilles par page, on économise le plus de papier et d'encre. Si vous imprimez pour toute une classe, mieux vaut imprimer une page et la photocopier, car chaque clic fabrique des grilles nouvelles et différentes. Et si vous enregistrez en PDF, vous pouvez envoyer le fichier à la famille ou à un groupe WhatsApp, et chacun l'imprime chez soi.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Peut-on télécharger un sudoku gratuitement ?</summary><p>Oui. Choisissez le niveau et le nombre de grilles, appuyez sur « Imprimer » puis, dans la fenêtre d'impression, sur « Enregistrer au format PDF ». Vous obtenez un fichier de sudoku à télécharger, avec sa feuille de solutions, à conserver sur le téléphone ou l'ordinateur et à imprimer quand vous voulez. Sans inscription et sans installer d'application.</p></details>
+  <details><summary>Comment imprimer un sudoku gratuitement ?</summary><p>Choisissez le niveau et le nombre de grilles par page, puis appuyez sur « Imprimer ou enregistrer en PDF ». Les grilles sont nouvelles à chaque fois et une feuille de solutions figure à la fin.</p></details>
+  <details><summary>Peut-on enregistrer les grilles en PDF ?</summary><p>Oui. Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » au lieu d'une imprimante, puis envoyez le fichier par e-mail ou WhatsApp.</p></details>
+  <details><summary>Les grilles ont-elles des solutions ?</summary><p>Oui. Quand la case « Feuille de solutions à la fin » est cochée, une page supplémentaire s'imprime avec la solution de chaque grille, repérée par son numéro.</p></details>
+  <details><summary>Combien de grilles peut-on imprimer ?</summary><p>Jusqu'à 6 grilles par page et jusqu'à 5 pages par impression, soit 30 grilles. Ensuite, appuyez sur « Nouvelles grilles » et imprimez à nouveau, sans limite.</p></details>
+  <details><summary>Y a-t-il des sudokus à imprimer pour les enfants ?</summary><p>Oui. Choisissez 4×4 ou 6×6 ; vous pouvez aussi remplacer les chiffres par des images de fruits.</p></details>
+  <details><summary>Les grilles conviennent-elles aux seniors ?</summary><p>Oui. Choisissez « 1 grande grille » et le niveau facile : les chiffres s'impriment en grand et bien lisibles.</p></details>
+  <details><summary>Peut-on imprimer un sudoku très difficile ?</summary><p>Oui. Choisissez le niveau Expert, et vous pouvez ajouter une feuille de solutions à la fin. Les grilles se résolvent par la logique, sans deviner.</p></details>
+</section>
+<!--/seo-txt-->

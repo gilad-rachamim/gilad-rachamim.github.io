@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "briut_kaloriot_fr",
+ "title": "Calcul calories par jour : votre besoin calorique",
+ "description": "Calcul calories par jour gratuit : selon le sexe, l'âge, la taille, le poids et l'activité. Maintien, perte ou prise de poids. Estimation, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/briut-cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"De combien de calories a-t-on besoin par jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cela dépend du sexe, de l’âge, de la taille, du poids et de l’activité. En moyenne, une femme a besoin d’environ 1 800 à 2 200 calories et un homme d’environ 2 200 à 2 800. Le calculateur vous donne une estimation personnelle.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de calories manger pour perdre du poids ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Environ 500 calories de moins que ce qu’il faut pour garder votre poids, pour perdre à peu près un demi-kilo par semaine. Sans suivi professionnel, pas en dessous de 1 200 pour une femme et de 1 500 pour un homme.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle formule le calculateur utilise-t-il ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La formule de Mifflin-St Jeor, multipliée par un coefficient d’activité physique.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce que le BMR ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est le nombre de calories que le corps brûle au repos complet, simplement pour vivre : respirer, se réchauffer et faire fonctionner les organes.\"}}, {\"@type\": \"Question\", \"name\": \"Le calculateur convient-il pendant la grossesse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Pendant la grossesse et l’allaitement, les besoins sont différents : demandez à votre médecin ou à votre diététicienne.\"}}, {\"@type\": \"Question\", \"name\": \"1 500 calories par jour, est-ce beaucoup ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cela dépend du corps. Pour une femme de petite taille peu active, c’est proche de ses besoins quotidiens ; pour un homme grand et actif, c’est trop peu. Le calculateur vous donne votre chiffre personnel.\"}}, {\"@type\": \"Question\", \"name\": \"7 000 calories, est-ce un kilo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"À peu près. Un kilo de graisse corporelle équivaut à environ 7 000 à 7 700 calories, donc un déficit de 500 par jour mène à un demi-kilo environ par semaine.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de calories est-il recommandé de manger par jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le chiffre que le calculateur affiche pour le maintien, si vous voulez garder le même poids. Pour perdre du poids, environ 500 de moins. En cas de situation médicale particulière, demandez à votre médecin.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de calories brûle-t-on en marchant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Environ 250 à 350 calories pour une heure de marche rapide, selon le poids et l’allure.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de calories y a-t-il dans un gramme de lipides ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"9 calories. Un gramme de protéines ou de glucides en contient 4.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. C’est gratuit, sans inscription, et le calcul se fait uniquement sur votre appareil.\"}}]}</script>",
+ "foot": "<script src=\"/assets/briut-cheshbon.js\" defer></script>",
+ "og_title": "De combien de calories avez-vous besoin par jour ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils santé (en hébreu)",
+   "/kelim/briut/"
+  ],
+  [
+   "Calcul des calories",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calcul calories par jour : votre besoin calorique</h1>
+  <p class="sub">De combien de calories votre corps a-t-il besoin par jour, selon votre âge, votre taille, votre poids et votre activité ?</p>
+</header>
+
+<div class="tool" id="kl">
+<div class="k-form">
+    <div class="bm-row"><div class="field"><label for="kl-sex">Sexe</label><select id="kl-sex"><option value="m">Homme</option><option value="f">Femme</option></select></div>
+    <div class="field"><label for="kl-age">Âge</label><input id="kl-age" type="number" inputmode="numeric" min="18" max="99" placeholder="35"></div></div>
+    <div class="bm-row"><div class="field"><label for="kl-h">Taille (cm)</label><input id="kl-h" type="number" inputmode="decimal" placeholder="170"></div>
+    <div class="field"><label for="kl-w">Poids (kg)</label><input id="kl-w" type="number" inputmode="decimal" step="0.1" placeholder="70"></div></div>
+    <div class="field"><label for="kl-act">Activité physique</label><select id="kl-act"><option value="1.2">Presque aucune (travail sédentaire)</option><option value="1.375" selected>Légère (1 à 3 fois par semaine)</option><option value="1.55">Modérée (3 à 5 fois par semaine)</option><option value="1.725">Élevée (6 à 7 fois par semaine)</option><option value="1.9">Très élevée (travail physique ou double entraînement)</option></select></div>
+    <button class="btn btn-gold btn-block" type="button" id="kl-go">Calculer mes calories</button>
+  </div>
+  <div class="res" id="kl-res" aria-live="polite" hidden></div>
+  <nav class="gr-links" aria-label="Autres outils santé"><a href="/kelim/briut/bmi/fr/">⚖️ Calculateur d’IMC</a> · <a href="/kelim/briut/kaloriot/fr/">🍽 Calcul des calories</a> · <a href="/kelim/briut/madadim/fr/">📈 Journal de suivi</a> · <a href="/kelim/briut/fr/">Tous les outils santé</a></nav>
+  <p class="disclaimer">⚠️ Estimation seulement, pas un diagnostic médical. Pour toute question sur le poids, l’alimentation ou la santé, demandez à votre médecin ou à votre diététicienne.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="מחשבון קלוריות יומי בחינם:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">De combien de calories a-t-on besoin par jour ?</h2>
+  <p>Le corps brûle de l’énergie en permanence : pour respirer, produire de la chaleur, digérer et bouger. Cette énergie se mesure en calories. Le calcul calories par jour estime de combien de calories votre corps a besoin chaque jour pour garder le même poids, puis en déduit combien manger pour perdre ou prendre du poids progressivement.</p>
+  <h3>Comment est-ce calculé ?</h3>
+  <p>On calcule d’abord la dépense au repos complet (BMR, métabolisme de base) avec la formule de Mifflin-St Jeor, la plus utilisée aujourd’hui par les diététiciennes. Pour un homme : 10 × le poids, plus 6,25 × la taille, moins 5 × l’âge, plus 5. Pour une femme, c’est pareil, mais moins 161 à la fin. On multiplie ensuite le résultat par un coefficient d’activité, de 1,2 pour quelqu’un qui bouge à peine jusqu’à 1,9 pour un travail physique. Vous obtenez le nombre de calories par jour pour garder votre poids.</p>
+  <h3>Perte de poids</h3>
+  <p>Un déficit d’environ 500 calories par jour fait généralement perdre à peu près un demi-kilo par semaine, un rythme considéré comme sûr. Le calculateur ne descend pas sous 1 200 calories pour une femme et 1 500 pour un homme, car en dessous il faut un suivi professionnel. Un amaigrissement trop rapide fait perdre du muscle et provoque de la fatigue.</p>
+  <h3>Prise de poids</h3>
+  <p>Si vous avez besoin de prendre du poids, après une maladie ou en cas d’insuffisance pondérale, vous pouvez ajouter environ 300 calories par jour, de préférence avec des aliments nutritifs plutôt que des sucreries.</p>
+  <h3>À savoir</h3>
+  <p>Il s’agit d’une estimation. Deux personnes ayant les mêmes données brûlent parfois un nombre de calories différent. Pendant la grossesse, l’allaitement, en cas de diabète, de maladie chronique ou à l’adolescence, demandez conseil à votre médecin ou à votre diététicienne. Pensez aussi à essayer le  <a href="/kelim/briut/bmi/fr/">calculateur d’IMC</a>  et à noter votre poids dans le <a href="/kelim/briut/madadim/fr/">journal de suivi</a>. Tous les outils sont réunis dans les <a href="/kelim/briut/fr/">outils santé</a>.</p>
+  <h3>Les niveaux d’activité du calculateur</h3>
+  <p><b>Presque aucune activité</b> : travail sédentaire et pas de sport. <b>Activité légère</b> : marche ou entraînement léger une à trois fois par semaine. <b>Activité modérée</b> : un vrai entraînement trois à cinq fois par semaine. <b>Activité élevée</b> : entraînement presque tous les jours. <b>Activité très élevée</b> : travail physique dur ou deux entraînements par jour. La plupart des gens se placent un niveau trop haut ; si vous hésitez entre deux niveaux, choisissez le plus bas.</p>
+  <h3>1 500 calories par jour, est-ce beaucoup ?</h3>
+  <p>Cela dépend de la personne. Pour une femme de petite taille qui reste assise la majeure partie de la journée, 1 500 calories peuvent être proches de ses besoins. Pour un homme grand et actif, c’est trop peu : il aura faim et se sentira fatigué. Il n’existe donc pas de chiffre unique qui convienne à tout le monde, et c’est pour cela qu’il y a un calculateur : vous saisissez vos données et vous obtenez votre chiffre.</p>
+  <h3>7 000 calories, est-ce un kilo ?</h3>
+  <p>À peu près. On estime généralement qu’un kilo de graisse corporelle équivaut à environ 7 000 à 7 700 calories. D’où la règle connue : un déficit de 500 calories par jour, multiplié par sept jours, fait 3 500 calories, soit environ un demi-kilo par semaine. En pratique, le corps ne fonctionne pas comme une calculatrice. Pendant les premières semaines, on perd aussi de l’eau, puis le rythme ralentit. Regardez donc la tendance sur un mois, pas la pesée d’un seul jour.</p>
+  <h3>Combien de calories dans les aliments du quotidien ?</h3>
+  <p>Quelques repères pour estimer, tous approximatifs : une tranche de pain, 70 à 80 calories. Un œuf, 70 à 80. Une pomme moyenne, 80. Une pita, 250. Une cuillère à soupe d’huile d’olive, 120. Un verre de cola, 100. Une poignée de noix, 180. Les chiffres exacts figurent sur l’emballage, dans le tableau des valeurs nutritionnelles, pour 100 grammes.</p>
+  <h3>Protéines, glucides et lipides</h3>
+  <p>Toutes les calories ne viennent pas de la même source. Un gramme de protéines et un gramme de glucides apportent chacun 4 calories, un gramme de lipides en apporte 9. Un aliment gras est donc « dense » en calories, même en petite quantité. Les protéines, les légumes et les aliments riches en fibres rassasient plus longtemps, ce qui aide à tenir son objectif sans avoir faim toute la journée.</p>
+  <h3>Combien de calories brûle-t-on en bougeant ?</h3>
+  <p>Une heure de marche rapide brûle chez la plupart des gens environ 250 à 350 calories, selon le poids et l’allure. C’est moins qu’on ne l’imagine : il est donc difficile de « brûler » un gros repas avec le sport seul. En revanche, bouger régulièrement préserve les muscles, améliore l’humeur et aide à garder son poids après un régime. Manger un peu moins et bouger un peu plus, c’est cette combinaison qui tient dans la durée.</p>
+  <h3>Calcul des calories gratuit, sans inscription et sans publicité</h3>
+  <p>Pas besoin de créer un compte ni de télécharger une application. Vous saisissez vos données, vous obtenez le résultat, et c’est tout. Vos données ne sont envoyées nulle part.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>De combien de calories a-t-on besoin par jour ?</summary><p>Cela dépend du sexe, de l’âge, de la taille, du poids et de l’activité. En moyenne, une femme a besoin d’environ 1 800 à 2 200 calories et un homme d’environ 2 200 à 2 800. Le calculateur vous donne une estimation personnelle.</p></details>
+  <details><summary>Combien de calories manger pour perdre du poids ?</summary><p>Environ 500 calories de moins que ce qu’il faut pour garder votre poids, pour perdre à peu près un demi-kilo par semaine. Pas moins de 1 200 pour une femme et de 1 500 pour un homme, sans suivi professionnel.</p></details>
+  <details><summary>Quelle formule le calculateur utilise-t-il ?</summary><p>La formule de Mifflin-St Jeor, multipliée par un coefficient d’activité physique.</p></details>
+  <details><summary>Qu’est-ce que le BMR ?</summary><p>C’est le nombre de calories que le corps brûle au repos complet, simplement pour vivre : respirer, se réchauffer et faire fonctionner les organes.</p></details>
+  <details><summary>Le calculateur convient-il pendant la grossesse ?</summary><p>Non. Pendant la grossesse et l’allaitement, les besoins sont différents : demandez à votre médecin ou à votre diététicienne.</p></details>
+  <details><summary>1 500 calories par jour, est-ce beaucoup ?</summary><p>Cela dépend du corps. Pour une femme de petite taille peu active, c’est proche de ses besoins quotidiens ; pour un homme grand et actif, c’est trop peu. Le calculateur vous donne votre chiffre personnel.</p></details>
+  <details><summary>7 000 calories, est-ce un kilo ?</summary><p>À peu près. Un kilo de graisse corporelle équivaut à environ 7 000 à 7 700 calories, donc un déficit de 500 par jour mène à un demi-kilo environ par semaine.</p></details>
+  <details><summary>Combien de calories est-il recommandé de manger par jour ?</summary><p>Le chiffre que le calculateur affiche pour le maintien, si vous voulez garder le même poids. Pour perdre du poids, environ 500 de moins. En cas de situation médicale particulière, demandez à votre médecin.</p></details>
+  <details><summary>Combien de calories brûle-t-on en marchant ?</summary><p>Environ 250 à 350 calories pour une heure de marche rapide, selon le poids et l’allure.</p></details>
+  <details><summary>Combien de calories y a-t-il dans un gramme de lipides ?</summary><p>9 calories. Un gramme de protéines ou de glucides en contient 4.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. C’est gratuit, sans inscription, et le calcul se fait uniquement sur votre appareil.</p></details>
+</section>
+<!--/seo-txt-->

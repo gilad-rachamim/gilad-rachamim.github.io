@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_tzilumim_fr",
+ "title": "Convertir plusieurs photos en un seul PDF, gratuit, sur mobile",
+ "description": "Convertir plusieurs photos en un seul PDF : prenez ou choisissez vos clichés, classez, pivotez. Gratuit, illimité, sans envoi en ligne.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tm-pick{display:block;text-align:center;border:2px dashed var(--gold-soft);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.tm-pick b{display:block;font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-bottom:.3rem}.tm-pick:hover{border-color:var(--gold)}.tz-picks{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tm-safe{border:1px solid var(--gold-soft);border-radius:12px;padding:.7rem .9rem;color:var(--parchment);margin-bottom:1.1rem;font-size:.98rem}.tz-list{list-style:none;display:grid;gap:.55rem;margin:1rem 0 0;padding:0}.tz-list li{display:grid;grid-template-columns:4.6rem 1fr;gap:.8rem;align-items:center;padding:.55rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.tz-th{width:4.6rem;height:4.6rem;border-radius:8px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}.tz-th img{max-width:100%;max-height:100%;transition:transform .2s}.tz-list .nm{display:block;font-size:.9rem;color:var(--muted);word-break:break-all}.tz-list .pg{font-family:var(--serif);color:var(--cream);font-size:1.08rem}.tz-bt{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.3rem}.tz-bt button{font:inherit;font-size:.95rem;min-width:2.4rem;padding:.3rem .55rem;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--body);cursor:pointer}.tz-bt button:disabled{opacity:.35;cursor:default}.pd-box{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-top:1rem;color:var(--parchment)}.pd-big{font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin:.3rem 0}.pd-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:.6rem 0}.pd-bar i{display:block;height:100%;width:0;background:var(--cta,var(--gold));transition:width .2s}.pd-err{color:#e8833a}.pd-ok{color:var(--gold)}.pd-note{border-inline-start:3px solid var(--gold);padding:.2rem .8rem;margin:1rem 0;color:var(--parchment)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment convertir plusieurs photos en un seul PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez les photos dans la galerie ou photographiez page après page, classez-les, puis touchez « Créer un seul PDF ».\"}}, {\"@type\": \"Question\", \"name\": \"Mes photos sont-elles envoyées sur Internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le fichier est créé sur votre téléphone ou votre ordinateur, et rien n’est envoyé à un serveur.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on changer l’ordre des pages ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous pouvez monter ou descendre une page, la faire pivoter ou la retirer.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire quand le site n’accepte que 2 Mo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « 2 Mo » sous « Le site accepte jusqu’à », et l’outil réduit le fichier tout seul jusqu’à ce qu’il passe.\"}}, {\"@type\": \"Question\", \"name\": \"Comment convertir plusieurs photos en un seul PDF sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez les photos ou photographiez, réglez l’ordre, puis touchez pour enregistrer. Vous obtenez un seul PDF avec toutes les pages.\"}}, {\"@type\": \"Question\", \"name\": \"Les photos sont-elles envoyées sur un site ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le PDF est créé sur votre téléphone, et les photos ne sont envoyées nulle part.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-tzilumim.js\" defer></script>",
+ "og_title": "Vous avez photographié 4 pages ? Un seul PDF, simple, sur mobile",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone (en hébreu)",
+   "/kelim/machshev/"
+  ],
+  [
+   "Photos en PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Convertir plusieurs photos en un seul PDF : des clichés en un seul fichier</h1>
+  <p class="sub">Vous avez photographié quatre pages d’un formulaire avec votre téléphone, et le site demande « un seul fichier, 2 Mo maximum » ? Ici, elles deviennent un seul PDF, bien rangé et léger, d’un geste.</p>
+</header>
+<div class="tool">
+  <p class="tm-safe">🔒 Vos photos ne sont envoyées nulle part : le fichier est créé sur votre téléphone ou votre ordinateur. Vous pouvez aussi y ranger en toute discrétion des documents médicaux.</p>
+  <div class="tz-picks">
+    <label class="tm-pick" for="tz-file"><b>🖼️ Choisir des photos</b>dans la galerie, plusieurs à la fois<input id="tz-file" type="file" accept="image/*" multiple hidden></label>
+    <label class="tm-pick" for="tz-cam"><b>📷 Photographier une page</b>page après page<input id="tz-cam" type="file" accept="image/*" capture="environment" hidden></label>
+  </div>
+  <ul class="tz-list" id="tz-list"></ul>
+  <div class="field" style="margin-top:1.1rem"><label>Le site accepte jusqu’à</label>
+    <div class="tabs" id="tz-lim" role="tablist">
+      <button type="button" role="tab" data-l="1">1 Mo</button>
+      <button type="button" role="tab" data-l="2">2 Mo</button>
+      <button type="button" role="tab" data-l="5">5 Mo</button>
+      <button type="button" role="tab" data-l="0">Sans limite</button>
+    </div>
+    <p class="note">Vous ne savez pas ? « 2 Mo » passe dans presque tous les formulaires en ligne. L’outil réduit le fichier tout seul jusqu’à ce qu’il passe.</p>
+  </div>
+  <div class="field"><label>Netteté</label>
+    <div class="tabs" id="tz-q" role="tablist">
+      <button type="button" role="tab" data-q="3">Normale</button>
+      <button type="button" role="tab" data-q="1">Haute</button>
+    </div>
+    <p class="note">« Haute » convient aux petits caractères et aux signatures. Si le fichier ne passe pas dans la limite, l’outil baisse la netteté tout seul.</p>
+  </div>
+  <div class="actions"><button class="btn btn-gold" type="button" id="tz-go" disabled>Créer un seul PDF</button></div>
+  <div class="pd-box" id="tz-box" hidden aria-live="polite">
+    <div class="pd-big" id="tz-size"></div>
+    <div class="pd-bar" id="tz-barw" hidden><i id="tz-bar"></i></div>
+    <p id="tz-msg"></p>
+    <div class="share-row" id="tz-out" hidden>
+      <a class="btn btn-gold btn-sm" id="tz-dl" href="#" download>Télécharger le PDF</a>
+      <button class="btn btn-line btn-sm" type="button" id="tz-share" hidden>Envoyer (WhatsApp, e-mail…)</button>
+    </div>
+  </div>
+  <p class="pd-note"><b>Conseils pour une bonne photo :</b> Posez la feuille sur une table sombre, près d’une fenêtre. Photographiez de dessus, bien droit, sans l’ombre du téléphone. Toute la page doit être dans l’image, avec une petite marge.</p>
+  <p class="disclaimer">Chaque photo devient une page au format A4, dans l’ordre de la liste. Vous pouvez monter ou descendre une page, la faire pivoter ou la retirer. Pour une photo HEIC d’iPhone, choisissez-la via « Photothèque » et non via « Fichiers ». Les photos d’origine restent dans la galerie, sans modification.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Vous avez photographié un formulaire avec votre téléphone ? Transformez les photos en un seul PDF facile à envoyer, sans rien téléverser sur un site, gratuitement :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<p class="sub" style="text-align:center">Besoin de faire l’inverse ? <a href="/kelim/machshev/pdf-jpg/fr/">convertir un PDF en images</a> · Plusieurs photos dans une seule image : <a href="/kelim/tochen/collage/">collage de photos (en hébreu)</a></p>
+<p class="sub" style="text-align:center">Besoin du texte contenu dans la photo ? <a href="/kelim/machshev/ocr/fr/">convertir une image en texte</a> · Photos d’iPhone au format HEIC : <a href="/kelim/machshev/heic/fr/">convertir HEIC en JPG</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Scanner des documents avec son téléphone en un seul PDF</h2>
+  <p>Vous avez photographié quatre pages d’un formulaire avec votre téléphone, et le site demande « un seul fichier, 2 Mo maximum » ? L’outil transforme vos photos en un seul PDF, bien rangé et léger. Il convient à toute personne qui n’a pas de scanner chez elle et doit envoyer des documents à la caisse maladie, à la Sécurité sociale israélienne (Bitouah Leoumi), au ministère de la Défense, à l’école ou au travail.</p>
+  <h3>Comment l’utiliser</h3>
+  <p>Choisissez des photos dans la galerie, plusieurs à la fois, ou photographiez page après page. Chaque photo devient une page au format A4, dans l’ordre de la liste. Vous pouvez monter ou descendre une page, la faire pivoter ou la retirer. Choisissez la taille maximale acceptée par le site : 1, 2 ou 5 Mo. Vous ne savez pas ? « 2 Mo » passe dans presque tous les formulaires en ligne. L’outil réduit tout seul jusqu’à ce que le fichier passe. Pour les petits caractères et les signatures, choisissez la netteté « Haute ». À la fin, téléchargez le fichier ou envoyez-le.</p>
+  <h3>Conseils pour une bonne photo</h3>
+  <p>Posez la feuille sur une table sombre, près d’une fenêtre. Photographiez de dessus, bien droit, sans l’ombre du téléphone, de sorte que toute la page soit dans l’image avec une petite marge. Sur iPhone, choisissez les photos HEIC via « Photothèque » et non via « Fichiers ».</p>
+  <h3>Confidentialité</h3>
+  <p>Vos photos ne sont envoyées nulle part. Le fichier est créé sur votre téléphone ou votre ordinateur, vous pouvez donc ranger ici en toute discrétion des documents médicaux. Les photos d’origine restent dans la galerie, sans modification. Tout est gratuit et sans inscription.</p>
+  <h3>Conseils pour photographier un document lisible</h3>
+  <p>Photographiez à la lumière du jour ou près d’une fenêtre, sans flash qui laisse une tache blanche. Posez la feuille sur une surface sombre pour que les bords soient bien visibles. Photographiez bien de dessus, pas en biais, et remplissez l’écran avec la feuille. Une fois le PDF obtenu, si le site demande un fichier encore plus petit, il y a <a class="gold" href="/kelim/machshev/pdf/">réduire un PDF (en hébreu)</a>, et s’il faut signer un formulaire, il y a <a class="gold" href="/kelim/machshev/chatima/fr/">modifier et signer un PDF</a>.</p>
+  <h3>Aussi depuis l’ordinateur</h3>
+  <p>Sur ordinateur aussi, vous choisissez plusieurs photos à la fois.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment convertir plusieurs photos en un seul PDF ?</summary><p>Choisissez les photos dans la galerie ou photographiez page après page, classez-les, puis touchez « Créer un seul PDF ».</p></details>
+  <details><summary>Mes photos sont-elles envoyées sur Internet ?</summary><p>Non. Le fichier est créé sur votre téléphone ou votre ordinateur, et rien n’est envoyé à un serveur.</p></details>
+  <details><summary>Peut-on changer l’ordre des pages ?</summary><p>Oui. Vous pouvez monter ou descendre une page, la faire pivoter ou la retirer.</p></details>
+  <details><summary>Que faire quand le site n’accepte que 2 Mo ?</summary><p>Choisissez « 2 Mo » sous « Le site accepte jusqu’à », et l’outil réduit le fichier tout seul jusqu’à ce qu’il passe.</p></details>
+  <details><summary>Comment convertir plusieurs photos en un seul PDF sur téléphone ?</summary><p>Choisissez les photos ou photographiez, réglez l’ordre, puis touchez pour enregistrer. Vous obtenez un seul PDF avec toutes les pages.</p></details>
+  <details><summary>Les photos sont-elles envoyées sur un site ?</summary><p>Non. Le PDF est créé sur votre téléphone, et les photos ne sont envoyées nulle part.</p></details>
+  <details><summary>Faut-il une photo pour un passeport ou un visa ?</summary><p>Il existe un outil séparé qui recadre un selfie à la taille d’une photo de passeport : <a class="gold" href="/kelim/machshev/pasport/fr/">photo de passeport en ligne</a>.</p></details>
+</section>
+<!--/seo-txt-->

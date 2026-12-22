@@ -3,17 +3,18 @@
 // בדף עצמו: תצוגת "היום" עם סימון, והתראה בדפדפן כל עוד הדף פתוח. הכול נשמר רק בטלפון (localStorage).
 (function () {
   'use strict';
+  var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
   var $ = function (id) { return document.getElementById(id); };
   var form = $('tz-form');
   if (!form) return;
   // שני דפים, מנוע אחד ורשימה אחת: תזכורת לתרופות (בריאות) ותזכורת כללית (מחשב וטלפון)
   var GEN = (form.closest('[data-tz-mode]') || form).getAttribute('data-tz-mode') === 'klali';
   var KEY = 'kelim-tizkorot', TOOL = GEN ? 'tizkoret' : 'tizkorot', PAGE = GEN ? 'hakelim.com/kelim/machshev/tizkoret/' : 'hakelim.com/kelim/briut/tizkorot/';
-  var KINDS = GEN ? [['📋', 'משימה'], ['📞', 'להתקשר'], ['🎂', 'יום הולדת או אירוע'], ['💳', 'תשלום'], ['💧', 'לשתות'], ['💊', 'תרופה'], ['⭐', 'אחר']]
-    : [['💊', 'תרופה'], ['💧', 'לשתות'], ['🩺', 'בדיקה או תור'], ['📋', 'משימה'], ['⭐', 'אחר']];
+  var KINDS = GEN ? [['📋', L10N({ he: 'משימה', fr: 'Tâche' })], ['📞', L10N({ he: 'להתקשר', fr: 'Appeler' })], ['🎂', L10N({ he: 'יום הולדת או אירוע', fr: 'Anniversaire ou événement' })], ['💳', L10N({ he: 'תשלום', fr: 'Paiement' })], ['💧', L10N({ he: 'לשתות', fr: 'Boire' })], ['💊', L10N({ he: 'תרופה', fr: 'Médicament' })], ['⭐', L10N({ he: 'אחר', fr: 'Autre' })]]
+    : [['💊', L10N({ he: 'תרופה', fr: 'Médicament' })], ['💧', L10N({ he: 'לשתות', fr: 'Boire' })], ['🩺', L10N({ he: 'בדיקה או תור', fr: 'Examen ou rendez-vous' })], ['📋', L10N({ he: 'משימה', fr: 'Tâche' })], ['⭐', L10N({ he: 'אחר', fr: 'Autre' })]];
   var KIND0 = KINDS[0][0];
-  var PRESETS = [['08:00', 'בוקר'], ['13:00', 'צהריים'], ['19:00', 'ערב'], ['22:00', 'לפני השינה']];
-  var DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'], BYDAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+  var PRESETS = [['08:00', L10N({ he: 'בוקר', fr: 'Matin' })], ['13:00', L10N({ he: 'צהריים', fr: 'Midi' })], ['19:00', L10N({ he: 'ערב', fr: 'Soir' })], ['22:00', L10N({ he: 'לפני השינה', fr: 'Au coucher' })]];
+  var DAYS = [L10N({ he: 'א׳', fr: 'Dim' }), L10N({ he: 'ב׳', fr: 'Lun' }), L10N({ he: 'ג׳', fr: 'Mar' }), L10N({ he: 'ד׳', fr: 'Mer' }), L10N({ he: 'ה׳', fr: 'Jeu' }), L10N({ he: 'ו׳', fr: 'Ven' }), L10N({ he: 'ש׳', fr: 'Sam' })], BYDAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
   var TZ = 'Asia/Jerusalem';
   try { TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || TZ; } catch (e) {}
 
@@ -39,14 +40,14 @@
   if (!st.started) { // דוגמה מלאה בכניסה הראשונה
     var t0 = today(), nx = function (dow) { var n = dnum(t0); while (new Date(n * 864e5).getUTCDay() !== dow) n++; return fromNum(n); };
     st.items = GEN ? [
-      { id: 'ex1', k: '📋', n: 'להוציא את הזבל', w: '', times: ['20:00'], r: 'w', days: [0, 3], every: 2, s: t0, e: '', o: '', ex: 1 },
-      { id: 'ex2', k: '📞', n: 'להתקשר לאמא', w: '', times: ['12:00'], r: 'w', days: [5], every: 2, s: nx(5), e: '', o: 'לפני שבת', ex: 1 },
-      { id: 'ex3', k: '💳', n: 'לשלם ועד בית', w: '', times: ['09:00'], r: 'm', days: [], every: 2, s: t0.slice(0, 8) + '10', e: '', o: '', pre: 'P1D', ex: 1 },
-      { id: 'ex4', k: '💧', n: 'לשתות כוס מים', w: '', times: ['10:00', '13:00', '16:00'], r: 'd', days: [], every: 2, s: t0, e: '', o: '', ex: 1 }
+      { id: 'ex1', k: '📋', n: L10N({ he: 'להוציא את הזבל', fr: 'Sortir les poubelles' }), w: '', times: ['20:00'], r: 'w', days: [0, 3], every: 2, s: t0, e: '', o: '', ex: 1 },
+      { id: 'ex2', k: '📞', n: L10N({ he: 'להתקשר לאמא', fr: 'Appeler maman' }), w: '', times: ['12:00'], r: 'w', days: [5], every: 2, s: nx(5), e: '', o: L10N({ he: 'לפני שבת', fr: 'avant Chabbat' }), ex: 1 },
+      { id: 'ex3', k: '💳', n: L10N({ he: 'לשלם ועד בית', fr: 'Payer les charges de l\'immeuble' }), w: '', times: ['09:00'], r: 'm', days: [], every: 2, s: t0.slice(0, 8) + '10', e: '', o: '', pre: 'P1D', ex: 1 },
+      { id: 'ex4', k: '💧', n: L10N({ he: 'לשתות כוס מים', fr: 'Boire un verre d\'eau' }), w: '', times: ['10:00', '13:00', '16:00'], r: 'd', days: [], every: 2, s: t0, e: '', o: '', ex: 1 }
     ] : [
-      { id: 'ex1', k: '💊', n: 'אומפרדקס 20 מ״ג', w: '', times: ['08:00'], r: 'd', days: [], every: 2, s: t0, e: '', o: 'חצי שעה לפני ארוחת הבוקר', stock: 9, again: 1, ex: 1 },
-      { id: 'ex2', k: '💧', n: 'לשתות כוס מים', w: 'אבא', times: ['10:00', '13:00', '16:00'], r: 'd', days: [], every: 2, s: t0, e: '', o: '', ex: 1 },
-      { id: 'ex3', k: '💊', n: 'ויטמין D', w: '', times: ['20:00'], r: 'w', days: [0, 3], every: 2, s: t0, e: '', o: 'עם האוכל', ex: 1 }
+      { id: 'ex1', k: '💊', n: L10N({ he: 'אומפרדקס 20 מ״ג', fr: 'Oméprazole 20 mg' }), w: '', times: ['08:00'], r: 'd', days: [], every: 2, s: t0, e: '', o: L10N({ he: 'חצי שעה לפני ארוחת הבוקר', fr: 'une demi-heure avant le petit-déjeuner' }), stock: 9, again: 1, ex: 1 },
+      { id: 'ex2', k: '💧', n: L10N({ he: 'לשתות כוס מים', fr: 'Boire un verre d\'eau' }), w: L10N({ he: 'אבא', fr: 'Papa' }), times: ['10:00', '13:00', '16:00'], r: 'd', days: [], every: 2, s: t0, e: '', o: '', ex: 1 },
+      { id: 'ex3', k: '💊', n: L10N({ he: 'ויטמין D', fr: 'Vitamine D' }), w: '', times: ['20:00'], r: 'w', days: [0, 3], every: 2, s: t0, e: '', o: L10N({ he: 'עם האוכל', fr: 'avec le repas' }), ex: 1 }
     ];
     st.started = true; save();
   }
@@ -71,17 +72,17 @@
     return it.s;
   }
   function whenText(it) {
-    var t = 'ב-' + it.times.map(function (x) { return '<bdi dir="ltr">' + x + '</bdi>'; }).join(', ');
-    var r = it.r === 'w' ? 'בימים ' + it.days.slice().sort().map(function (d) { return DAYS[d]; }).join(' ') :
-      it.r === 'n' ? 'כל ' + it.every + ' ימים' : it.r === 'o' ? 'פעם אחת, ' + heDate(it.s) :
-      it.r === 'm' ? 'כל חודש ב-' + +it.s.split('-')[2] + ' בחודש' : it.r === 'y' ? 'כל שנה ב-' + +it.s.split('-')[2] + '.' + +it.s.split('-')[1] : 'כל יום';
-    var PRE = { PT15M: 'רבע שעה', PT1H: 'שעה', P1D: 'יום', P7D: 'שבוע' };
-    if (it.pre && PRE[it.pre]) t += ' · וגם ' + PRE[it.pre] + ' לפני';
-    var range = it.r === 'o' ? '' : (dnum(it.s) > dnum(today()) ? ' · מתחיל ' + heDate(it.s) : '') + (it.e ? ' · עד ' + heDate(it.e) : '');
+    var t = L10N({ he: 'ב-', fr: 'à ' }) + it.times.map(function (x) { return '<bdi dir="ltr">' + x + '</bdi>'; }).join(', ');
+    var r = it.r === 'w' ? L10N({ he: 'בימים ', fr: 'les ' }) + it.days.slice().sort().map(function (d) { return DAYS[d]; }).join(' ') :
+      it.r === 'n' ? L10N({ he: 'כל ', fr: 'tous les ' }) + it.every + L10N({ he: ' ימים', fr: ' jours' }) : it.r === 'o' ? L10N({ he: 'פעם אחת, ', fr: 'une fois, le ' }) + heDate(it.s) :
+      it.r === 'm' ? L10N({ he: 'כל חודש ב-', fr: 'chaque mois le ' }) + +it.s.split('-')[2] + L10N({ he: ' בחודש', fr: ' du mois' }) : it.r === 'y' ? L10N({ he: 'כל שנה ב-', fr: 'chaque année le ' }) + +it.s.split('-')[2] + '.' + +it.s.split('-')[1] : L10N({ he: 'כל יום', fr: 'tous les jours' });
+    var PRE = { PT15M: L10N({ he: 'רבע שעה', fr: 'un quart d\'heure' }), PT1H: L10N({ he: 'שעה', fr: 'une heure' }), P1D: L10N({ he: 'יום', fr: 'un jour' }), P7D: L10N({ he: 'שבוע', fr: 'une semaine' }) };
+    if (it.pre && PRE[it.pre]) t += L10N({ he: ' · וגם ', fr: ' · et aussi ' }) + PRE[it.pre] + L10N({ he: ' לפני', fr: ' avant' });
+    var range = it.r === 'o' ? '' : (dnum(it.s) > dnum(today()) ? L10N({ he: ' · מתחיל ', fr: ' · commence le ' }) + heDate(it.s) : '') + (it.e ? L10N({ he: ' · עד ', fr: ' · jusqu\'au ' }) + heDate(it.e) : '');
     return r + ' ' + t + range;
   }
   function title(it) { return it.k + ' ' + it.n + (it.w ? ' – ' + it.w : ''); }
-  function doneWord(it) { return it.k === '💊' ? 'נלקח' : 'בוצע'; }
+  function doneWord(it) { return it.k === '💊' ? L10N({ he: 'נלקח', fr: 'Pris' }) : L10N({ he: 'בוצע', fr: 'Fait' }); }
 
   // ---------- קובץ יומן (ics) ----------
   var VTZ_IL = ['BEGIN:VTIMEZONE', 'TZID:Asia/Jerusalem',
@@ -116,21 +117,21 @@
   function dt(prop, val) { return IL ? prop + ';TZID=Asia/Jerusalem:' + val : prop + ':' + val; }
   function events(it) {
     var fd = firstDay(it), now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    var desc = (it.o ? it.o + '\n' : '') + 'תזכורת מ-' + PAGE;
+    var desc = (it.o ? it.o + '\n' : '') + L10N({ he: 'תזכורת מ-', fr: 'Rappel de ' }) + PAGE;
     return it.times.map(function (hm) {
       var L = ['BEGIN:VEVENT', 'UID:' + it.id + '-' + hm.replace(':', '') + '@hakelim.com', 'DTSTAMP:' + now,
         dt('DTSTART', stamp(fd, hm)), dt('DTEND', plusMin(fd, hm, 5))];
       var rr = rrule(it); if (rr) L.push(rr);
       L.push('SUMMARY:' + icsText(title(it)), 'DESCRIPTION:' + icsText(desc), 'TRANSP:TRANSPARENT',
         'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(title(it)), 'TRIGGER:-PT0M', 'END:VALARM');
-      if (it.pre && /^P(T\d+[MH]|\d+D)$/.test(it.pre)) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText('בקרוב: ' + title(it)), 'TRIGGER:-' + it.pre, 'END:VALARM'); // תזכורת מראש
-      if (it.again) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText('שוב: ' + title(it)), 'TRIGGER:PT10M', 'END:VALARM'); // תזכורת שנייה אחרי 10 דקות
+      if (it.pre && /^P(T\d+[MH]|\d+D)$/.test(it.pre)) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(L10N({ he: 'בקרוב: ', fr: 'Bientôt : ' }) + title(it)), 'TRIGGER:-' + it.pre, 'END:VALARM'); // תזכורת מראש
+      if (it.again) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(L10N({ he: 'שוב: ', fr: 'Rappel : ' }) + title(it)), 'TRIGGER:PT10M', 'END:VALARM'); // תזכורת שנייה אחרי 10 דקות
       L.push('END:VEVENT');
       return L;
     }).reduce(function (a, b) { return a.concat(b); }, []).concat(it.refill ? [ // אירוע חד-פעמי: לחדש מרשם
       'BEGIN:VEVENT', 'UID:' + it.id + '-refill@hakelim.com', 'DTSTAMP:' + now, dt('DTSTART', stamp(it.refill, '10:00')), dt('DTEND', plusMin(it.refill, '10:00', 15)),
-      'SUMMARY:' + icsText('🧾 לחדש מרשם: ' + it.n + (it.w ? ' – ' + it.w : '')), 'DESCRIPTION:' + icsText('לבקש מרשם חדש מהרופא או בקופה. תזכורת מ-' + PAGE), 'TRANSP:TRANSPARENT',
-      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText('לחדש מרשם: ' + it.n), 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT'] : []);
+      'SUMMARY:' + icsText(L10N({ he: '🧾 לחדש מרשם: ', fr: '🧾 Renouveler l\'ordonnance : ' }) + it.n + (it.w ? ' – ' + it.w : '')), 'DESCRIPTION:' + icsText(L10N({ he: 'לבקש מרשם חדש מהרופא או בקופה. תזכורת מ-', fr: 'Demander une nouvelle ordonnance au médecin ou à la caisse. Rappel de ' }) + PAGE), 'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(L10N({ he: 'לחדש מרשם: ', fr: 'Renouveler l\'ordonnance : ' }) + it.n), 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT'] : []);
   }
   function ics(items) {
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//hakelim.com//tizkorot//HE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
@@ -154,24 +155,24 @@
     var fd = firstDay(it), rr = rrule(it);
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title(it)) +
       '&dates=' + stamp(fd, hm) + '/' + plusMin(fd, hm, 5) + '&ctz=' + encodeURIComponent(TZ) +
-      '&details=' + encodeURIComponent((it.o ? it.o + '\n' : '') + 'תזכורת מ-' + PAGE) + (rr ? '&recur=' + encodeURIComponent(rr) : '');
+      '&details=' + encodeURIComponent((it.o ? it.o + '\n' : '') + L10N({ he: 'תזכורת מ-', fr: 'Rappel de ' }) + PAGE) + (rr ? '&recur=' + encodeURIComponent(rr) : '');
   }
 
   // ---------- הטופס ----------
   var kind = KIND0, times = [], editId = null;
   $('tz-kinds').innerHTML = KINDS.map(function (k) { return '<button type="button" data-kind="' + k[0] + '" aria-pressed="false">' + k[0] + ' ' + k[1] + '</button>'; }).join('');
   $('tz-presets').innerHTML = PRESETS.map(function (p) { return '<button type="button" data-hm="' + p[0] + '" aria-pressed="false">' + p[1] + ' <bdi dir="ltr">' + p[0] + '</bdi></button>'; }).join('');
-  $('tz-days').innerHTML = DAYS.map(function (d, i) { return '<button type="button" data-day="' + i + '" aria-pressed="false" aria-label="יום ' + d + '">' + d + '</button>'; }).join('');
+  $('tz-days').innerHTML = DAYS.map(function (d, i) { return '<button type="button" data-day="' + i + L10N({ he: '" aria-pressed="false" aria-label="יום ', fr: '" aria-pressed="false" aria-label="Jour : ' }) + d + '">' + d + '</button>'; }).join('');
   function paintForm() {
     form.querySelectorAll('[data-kind]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-kind') === kind ? 'true' : 'false'); });
     form.querySelectorAll('[data-hm]').forEach(function (b) { b.setAttribute('aria-pressed', times.indexOf(b.getAttribute('data-hm')) >= 0 ? 'true' : 'false'); });
     times.sort();
-    $('tz-picked').innerHTML = times.length ? times.map(function (t) { return '<span><bdi dir="ltr">' + t + '</bdi><button type="button" data-unhm="' + t + '" aria-label="להוריד את השעה ' + t + '">×</button></span>'; }).join('') : '<small class="note">עוד לא נבחרה שעה</small>';
+    $('tz-picked').innerHTML = times.length ? times.map(function (t) { return '<span><bdi dir="ltr">' + t + '</bdi><button type="button" data-unhm="' + t + L10N({ he: '" aria-label="להוריד את השעה ', fr: '" aria-label="Retirer l\'heure ' }) + t + '">×</button></span>'; }).join('') : L10N({ he: '<small class="note">עוד לא נבחרה שעה</small>', fr: '<small class="note">Aucune heure choisie pour l\'instant</small>' });
     var r = $('tz-rep').value;
     $('tz-days-f').classList.toggle('tz-hide', r !== 'w');
     $('tz-every-f').classList.toggle('tz-hide', r !== 'n');
     $('tz-end-f').classList.toggle('tz-hide', r === 'o');
-    $('tz-start-l').textContent = r === 'o' ? 'באיזה תאריך?' : r === 'm' ? 'מתאריך (היום בחודש נקבע לפיו)' : r === 'y' ? 'איזה תאריך בשנה?' : 'מתחילים מתאריך';
+    $('tz-start-l').textContent = r === 'o' ? L10N({ he: 'באיזה תאריך?', fr: 'À quelle date ?' }) : r === 'm' ? L10N({ he: 'מתאריך (היום בחודש נקבע לפיו)', fr: 'À partir du (fixe le jour du mois)' }) : r === 'y' ? L10N({ he: 'איזה תאריך בשנה?', fr: 'Quelle date dans l\'année ?' }) : L10N({ he: 'מתחילים מתאריך', fr: 'À partir du' });
   }
   function resetForm() {
     editId = null; kind = KIND0; times = []; $('tz-pre').value = '';
@@ -179,7 +180,7 @@
     $('tz-again').checked = false;
     $('tz-rep').value = 'd'; $('tz-every').value = '2'; $('tz-start').value = today();
     form.querySelectorAll('[data-day]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-    $('tz-save').textContent = 'לשמור את התזכורת'; $('tz-cancel').classList.add('tz-hide');
+    $('tz-save').textContent = L10N({ he: 'לשמור את התזכורת', fr: 'Enregistrer le rappel' }); $('tz-cancel').classList.add('tz-hide');
     paintForm();
   }
   form.addEventListener('click', function (e) {
@@ -198,10 +199,10 @@
     var tv = $('tz-time').value; if (/^\d\d:\d\d$/.test(tv) && times.indexOf(tv) < 0) { times.push(tv); $('tz-time').value = ''; }
     var days = []; form.querySelectorAll('[data-day]').forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') days.push(+b.getAttribute('data-day')); });
     var s = $('tz-start').value || today(), en = r === 'o' ? '' : $('tz-end').value;
-    if (!n) { msg.textContent = 'חסר: מה להזכיר?'; $('tz-name').focus(); return; }
-    if (!times.length) { msg.textContent = 'חסרה שעה. בוחרים בוקר / צהריים / ערב, או שעה אחרת.'; return; }
-    if (r === 'w' && !days.length) { msg.textContent = 'חסר: באילו ימים בשבוע?'; return; }
-    if (en && dnum(en) < dnum(s)) { msg.textContent = 'תאריך הסיום לפני תאריך ההתחלה.'; return; }
+    if (!n) { msg.textContent = L10N({ he: 'חסר: מה להזכיר?', fr: 'Il manque : quoi rappeler ?' }); $('tz-name').focus(); return; }
+    if (!times.length) { msg.textContent = L10N({ he: 'חסרה שעה. בוחרים בוקר / צהריים / ערב, או שעה אחרת.', fr: 'Il manque une heure. Choisissez matin / midi / soir, ou une autre heure.' }); return; }
+    if (r === 'w' && !days.length) { msg.textContent = L10N({ he: 'חסר: באילו ימים בשבוע?', fr: 'Il manque : quels jours de la semaine ?' }); return; }
+    if (en && dnum(en) < dnum(s)) { msg.textContent = L10N({ he: 'תאריך הסיום לפני תאריך ההתחלה.', fr: 'La date de fin précède la date de début.' }); return; }
     var it = { id: editId || 't' + Date.now().toString(36), k: kind, n: n, w: $('tz-who').value.trim(), times: times.slice().sort(), r: r, days: days,
       every: Math.min(60, Math.max(2, +$('tz-every').value || 2)), s: s, e: en, o: $('tz-note').value.trim(),
       again: $('tz-again').checked ? 1 : 0, refill: $('tz-refill').value || '', pre: $('tz-pre').value || '' };
@@ -210,7 +211,7 @@
     st.items = st.items.filter(function (x) { return !x.ex && x.id !== it.id; }); // הדוגמה יורדת כשמוסיפים תזכורת אמיתית
     st.items.push(it);
     save(); draw();
-    msg.textContent = (editId ? 'עודכן ✓ ' : 'נשמר ✓ ') + n + (hadEx ? ' (הדוגמה ירדה)' : '') + '. עכשיו מוסיפים ליומן – הכפתורים ליד התזכורת למטה.';
+    msg.textContent = (editId ? L10N({ he: 'עודכן ✓ ', fr: 'Mis à jour ✓ ' }) : L10N({ he: 'נשמר ✓ ', fr: 'Enregistré ✓ ' })) + n + (hadEx ? L10N({ he: ' (הדוגמה ירדה)', fr: ' (l\'exemple a été retiré)' }) : '') + L10N({ he: '. עכשיו מוסיפים ליומן – הכפתורים ליד התזכורת למטה.', fr: '. Ajoutez-le maintenant à l\'agenda : les boutons sont sous le rappel, plus bas.' });
     if (!editId) use('add');
     resetForm();
     var li = document.querySelector('[data-item="' + it.id + '"]'); if (li) li.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -230,34 +231,34 @@
     var rows = occ.map(function (o) {
       var ok = !!st.took[o.key], due = !ok && o.hm <= now;
       if (ok) done++; else if (!due && !next) next = o;
-      var stt = ok ? '✓ ' + doneWord(o.it) : due ? '⏰ הגיע הזמן' : '';
-      return '<li class="' + (ok ? 'done' : due ? 'due' : '') + '"><label><input type="checkbox" data-took="' + esc(o.key) + '"' + (ok ? ' checked' : '') + ' aria-label="' + esc(doneWord(o.it) + ': ' + o.it.n + ' ב-' + o.hm) + '"><span class="tm">' + o.hm + '</span><span><b>' + esc(title(o.it)) + '</b>' + (stt || o.it.o ? '<small>' + esc([stt, o.it.o].filter(Boolean).join(' · ')) + '</small>' : '') + '</span></label></li>';
+      var stt = ok ? '✓ ' + doneWord(o.it) : due ? L10N({ he: '⏰ הגיע הזמן', fr: '⏰ C\'est l\'heure' }) : '';
+      return '<li class="' + (ok ? 'done' : due ? 'due' : '') + '"><label><input type="checkbox" data-took="' + esc(o.key) + '"' + (ok ? ' checked' : '') + ' aria-label="' + esc(doneWord(o.it) + ': ' + o.it.n + L10N({ he: ' ב-', fr: ' à ' }) + o.hm) + '"><span class="tm">' + o.hm + '</span><span><b>' + esc(title(o.it)) + '</b>' + (stt || o.it.o ? '<small>' + esc([stt, o.it.o].filter(Boolean).join(' · ')) + '</small>' : '') + '</span></label></li>';
     }).join('');
     var ex = st.items.some(function (x) { return x.ex; });
-    $('tz-today').innerHTML = '<h3>היום, ' + new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'numeric' }) + (occ.length ? ' · ' + done + ' מתוך ' + occ.length + (done === occ.length ? ' ✓' : '') : '') + '</h3>' +
-      (ex ? '<p class="tz-banner">זו דוגמה, כדי לראות איך זה נראה. <button type="button" id="tz-clear-ex">למחוק את הדוגמה ולהתחיל</button></p>' : '') +
-      (rows ? '<ul>' + rows + '</ul>' : '<p class="note">היום אין תזכורות. מוסיפים למטה.</p>') +
-      (next ? '<p class="note">הבאה: <bdi dir="ltr">' + next.hm + '</bdi> – ' + esc(title(next.it)) + '</p>' : '');
+    $('tz-today').innerHTML = L10N({ he: '<h3>היום, ', fr: '<h3>Aujourd\'hui, ' }) + new Date().toLocaleDateString(L10N({ he: 'he-IL', fr: 'fr-FR' }), { weekday: 'long', day: 'numeric', month: 'numeric' }) + (occ.length ? ' · ' + done + L10N({ he: ' מתוך ', fr: ' sur ' }) + occ.length + (done === occ.length ? ' ✓' : '') : '') + '</h3>' +
+      (ex ? L10N({ he: '<p class="tz-banner">זו דוגמה, כדי לראות איך זה נראה. <button type="button" id="tz-clear-ex">למחוק את הדוגמה ולהתחיל</button></p>', fr: '<p class="tz-banner">Ceci est un exemple, pour voir à quoi ça ressemble. <button type="button" id="tz-clear-ex">Supprimer l\'exemple et commencer</button></p>' }) : '') +
+      (rows ? '<ul>' + rows + '</ul>' : L10N({ he: '<p class="note">היום אין תזכורות. מוסיפים למטה.</p>', fr: '<p class="note">Aucun rappel aujourd\'hui. Ajoutez-en ci-dessous.</p>' })) +
+      (next ? L10N({ he: '<p class="note">הבאה: <bdi dir="ltr">', fr: '<p class="note">Prochain : <bdi dir="ltr">' }) + next.hm + '</bdi> – ' + esc(title(next.it)) + '</p>' : '');
     // הרשימה
     $('tz-items').innerHTML = st.items.length ? st.items.map(function (it) {
-      var g = it.times.map(function (hm) { return '<a class="btn btn-line btn-sm" href="' + esc(gcal(it, hm)) + '" target="_blank" rel="noopener" data-gcal="1">📅 ליומן גוגל' + (it.times.length > 1 ? ' <bdi dir="ltr">' + hm + '</bdi>' : '') + '</a>'; }).join('');
+      var g = it.times.map(function (hm) { return '<a class="btn btn-line btn-sm" href="' + esc(gcal(it, hm)) + L10N({ he: '" target="_blank" rel="noopener" data-gcal="1">📅 ליומן גוגל', fr: '" target="_blank" rel="noopener" data-gcal="1">📅 Vers Google Agenda' }) + (it.times.length > 1 ? ' <bdi dir="ltr">' + hm + '</bdi>' : '') + '</a>'; }).join('');
       var left = daysLeft(it);
-      var stock = it.stock == null ? '' : '<div class="o' + (left != null && left <= 7 ? ' low' : '') + '">' + (it.stock === 0 ? '⚠️ נגמרה הקופסה' : '📦 נשארו ' + it.stock + (left != null ? ' · מספיק לעוד כ-' + left + ' ימים' : '')) + (left != null && left <= 7 ? ' – זה הזמן לקנות או לחדש מרשם' : '') + '</div>';
-      var refill = it.refill ? '<div class="o">🧾 לחדש מרשם: ' + heDate(it.refill) + ' (נכנס ליומן עם התזכורת)</div>' : '';
-      return '<li data-item="' + it.id + '"><div class="t">' + esc(title(it)) + '</div><div class="w">' + whenText(it) + (it.again ? ' · ושוב אחרי 10 דקות' : '') + '</div>' + (it.o ? '<div class="o">' + esc(it.o) + '</div>' : '') + stock + refill +
-        '<div class="tz-acts"><button type="button" class="btn btn-gold btn-sm" data-ics="' + it.id + '">📲 להוסיף ליומן בטלפון</button>' + g +
-        '<button type="button" class="lnk" data-edit="' + it.id + '">לערוך</button><button type="button" class="lnk" data-del="' + it.id + '">למחוק</button></div></li>';
-    }).join('') : '<li><p class="note">אין עדיין תזכורות.</p></li>';
+      var stock = it.stock == null ? '' : '<div class="o' + (left != null && left <= 7 ? ' low' : '') + '">' + (it.stock === 0 ? L10N({ he: '⚠️ נגמרה הקופסה', fr: '⚠️ La boîte est vide' }) : L10N({ he: '📦 נשארו ', fr: '📦 Il reste ' }) + it.stock + (left != null ? L10N({ he: ' · מספיק לעוד כ-', fr: ' · assez pour encore environ ' }) + left + L10N({ he: ' ימים', fr: ' jours' }) : '')) + (left != null && left <= 7 ? L10N({ he: ' – זה הזמן לקנות או לחדש מרשם', fr: ' – c\'est le moment d\'acheter ou de renouveler l\'ordonnance' }) : '') + '</div>';
+      var refill = it.refill ? L10N({ he: '<div class="o">🧾 לחדש מרשם: ', fr: '<div class="o">🧾 Renouveler l\'ordonnance : ' }) + heDate(it.refill) + L10N({ he: ' (נכנס ליומן עם התזכורת)</div>', fr: ' (ajouté à l\'agenda avec le rappel)</div>' }) : '';
+      return '<li data-item="' + it.id + '"><div class="t">' + esc(title(it)) + '</div><div class="w">' + whenText(it) + (it.again ? L10N({ he: ' · ושוב אחרי 10 דקות', fr: ' · et encore 10 minutes après' }) : '') + '</div>' + (it.o ? '<div class="o">' + esc(it.o) + '</div>' : '') + stock + refill +
+        '<div class="tz-acts"><button type="button" class="btn btn-gold btn-sm" data-ics="' + it.id + L10N({ he: '">📲 להוסיף ליומן בטלפון</button>', fr: '">📲 Ajouter à l\'agenda du téléphone</button>' }) + g +
+        '<button type="button" class="lnk" data-edit="' + it.id + L10N({ he: '">לערוך</button><button type="button" class="lnk" data-del="', fr: '">Modifier</button><button type="button" class="lnk" data-del="' }) + it.id + L10N({ he: '">למחוק</button></div></li>', fr: '">Supprimer</button></div></li>' });
+    }).join('') : L10N({ he: '<li><p class="note">אין עדיין תזכורות.</p></li>', fr: '<li><p class="note">Aucun rappel pour l\'instant.</p></li>' });
     $('tz-all').classList.toggle('tz-hide', st.items.length < 2);
     var who = st.items.length && st.items.every(function (x) { return x.w && x.w === st.items[0].w; }) ? st.items[0].w : '';
-    waText = '⏰ התזכורות' + (who ? ' של ' + who : '') + '\n\n' + st.items.map(function (it) {
+    waText = L10N({ he: '⏰ התזכורות', fr: '⏰ Les rappels' }) + (who ? L10N({ he: ' של ', fr: ' de ' }) + who : '') + '\n\n' + st.items.map(function (it) {
       return '▫️ ' + title(it) + ' – ' + whenText(it).replace(/<[^>]+>/g, '') + (it.o ? ' (' + it.o + ')' : '');
-    }).join('\n') + '\n\nלהוסיף ליומן עם התראה: https://' + PAGE;
+    }).join('\n') + L10N({ he: '\n\nלהוסיף ליומן עם התראה: https://', fr: '\n\nAjouter à l\'agenda avec alerte : https://' }) + PAGE;
     $('tz-wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(waText);
     // עדכון למשפחה: מה כבר נלקח היום ומה עוד לא
-    var fam = '✅ עדכון להיום' + (who ? ' (' + who + ')' : '') + '\n\n' + (occ.length ? occ.map(function (o) {
-      return (st.took[o.key] ? '✓ ' : '⏳ ') + o.hm + ' ' + o.it.n + (st.took[o.key] ? ' – ' + doneWord(o.it) : ' – עוד לא');
-    }).join('\n') : 'היום אין תזכורות.') + '\n\n' + done + ' מתוך ' + occ.length;
+    var fam = L10N({ he: '✅ עדכון להיום', fr: '✅ Point du jour' }) + (who ? ' (' + who + ')' : '') + '\n\n' + (occ.length ? occ.map(function (o) {
+      return (st.took[o.key] ? '✓ ' : '⏳ ') + o.hm + ' ' + o.it.n + (st.took[o.key] ? ' – ' + doneWord(o.it) : L10N({ he: ' – עוד לא', fr: ' – pas encore' }));
+    }).join('\n') : L10N({ he: 'היום אין תזכורות.', fr: 'Aucun rappel aujourd\'hui.' })) + '\n\n' + done + L10N({ he: ' מתוך ', fr: ' sur ' }) + occ.length;
     $('tz-fam').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(fam);
     $('tz-fam').classList.toggle('tz-hide', !occ.length);
     drawHist(); drawSheet();
@@ -280,10 +281,10 @@
       var ds = fromNum(n), r = dayStat(ds); if (!r[1]) continue;
       if (n < t) { sOk += r[0]; sTot += r[1]; }
       var full = r[0] === r[1];
-      rows.push('<li class="' + (full ? 'full' : r[0] ? 'part' : 'none') + '"><span>' + (n === t ? 'היום' : new Date(n * 864e5).toLocaleDateString('he-IL', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' })) + '</span><b>' + r[0] + '/' + r[1] + (full ? ' ✓' : '') + '</b></li>');
+      rows.push('<li class="' + (full ? 'full' : r[0] ? 'part' : 'none') + '"><span>' + (n === t ? L10N({ he: 'היום', fr: 'aujourd\'hui' }) : new Date(n * 864e5).toLocaleDateString(L10N({ he: 'he-IL', fr: 'fr-FR' }), { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' })) + '</span><b>' + r[0] + '/' + r[1] + (full ? ' ✓' : '') + '</b></li>');
     }
-    $('tz-hist').innerHTML = rows.length > 1 ? '<p class="note">' + (sTot ? 'בימים שעברו סומנו ' + sOk + ' מתוך ' + sTot + ' (' + Math.round(100 * sOk / sTot) + '%). כל יום הוא התחלה חדשה.' : '') + '</p><ul class="tz-hist">' + rows.join('') + '</ul>'
-      : '<p class="note">כאן יופיע מה סומן בכל יום, ב-14 הימים האחרונים. ההיסטוריה נשמרת רק בטלפון הזה.</p>';
+    $('tz-hist').innerHTML = rows.length > 1 ? '<p class="note">' + (sTot ? L10N({ he: 'בימים שעברו סומנו ', fr: 'Les jours précédents, cochés : ' }) + sOk + L10N({ he: ' מתוך ', fr: ' sur ' }) + sTot + ' (' + Math.round(100 * sOk / sTot) + L10N({ he: '%). כל יום הוא התחלה חדשה.', fr: '%). Chaque jour est un nouveau départ.' }) : '') + '</p><ul class="tz-hist">' + rows.join('') + '</ul>'
+      : L10N({ he: '<p class="note">כאן יופיע מה סומן בכל יום, ב-14 הימים האחרונים. ההיסטוריה נשמרת רק בטלפון הזה.</p>', fr: '<p class="note">Ici apparaîtra ce qui a été coché chaque jour, sur les 14 derniers jours. L\'historique n\'est conservé que sur ce téléphone.</p>' });
   }
   function drawSheet() { // לוח שבועי להדפסה למקרר
     var t = dnum(today()), ds = []; for (var i = 0; i < 7; i++) ds.push(fromNum(t + i));
@@ -293,9 +294,9 @@
       rows.push([hm, '<tr><th><b>' + hm + '</b> ' + esc(title(it)) + (it.o ? '<small>' + esc(it.o) + '</small>' : '') + '</th>' + ds.map(function (d) { return '<td>' + (activeOn(it, d) ? '☐' : '–') + '</td>'; }).join('') + '</tr>']);
     }); });
     rows.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
-    $('tz-sheet').innerHTML = '<h2>⏰ התזכורות לשבוע' + (who0() ? ' – ' + esc(who0()) : '') + '</h2><p>מסמנים ✓ בכל פעם שלוקחים. ' + heDate(ds[0]) + ' עד ' + heDate(ds[6]) + '</p>' +
+    $('tz-sheet').innerHTML = L10N({ he: '<h2>⏰ התזכורות לשבוע', fr: '<h2>⏰ Les rappels de la semaine' }) + (who0() ? ' – ' + esc(who0()) : '') + L10N({ he: '</h2><p>מסמנים ✓ בכל פעם שלוקחים. ', fr: '</h2><p>Cochez ✓ à chaque prise. ' }) + heDate(ds[0]) + L10N({ he: ' עד ', fr: ' au ' }) + heDate(ds[6]) + '</p>' +
       '<table><tr><th></th>' + ds.map(function (d) { return '<th>' + DAYS[new Date(dnum(d) * 864e5).getUTCDay()] + '<br><small>' + +d.split('-')[2] + '.' + +d.split('-')[1] + '</small></th>'; }).join('') + '</tr>' + rows.map(function (r) { return r[1]; }).join('') + '</table>' +
-      '<p class="ft">hakelim.com/kelim/briut/tizkorot · הכלי עוזר לזכור ולא נותן ייעוץ רפואי</p>';
+      L10N({ he: '<p class="ft">hakelim.com/kelim/briut/tizkorot · הכלי עוזר לזכור ולא נותן ייעוץ רפואי</p>', fr: '<p class="ft">hakelim.com/kelim/briut/tizkorot · l\'outil aide à se souvenir et ne donne pas de conseil médical</p>' });
   }
   function who0() { return st.items.length && st.items.every(function (x) { return x.w && x.w === st.items[0].w; }) ? st.items[0].w : ''; }
   function use(how) { if (window.toolUsed) window.toolUsed(TOOL, { how: how }); }
@@ -319,7 +320,7 @@
     if (b.hasAttribute('data-gcal')) { use('gcal'); return; }
     if (!it) return;
     if (b.hasAttribute('data-ics')) { download([it], 'tizkoret'); use('ics'); $('tz-after').classList.remove('tz-hide'); }
-    else if (b.hasAttribute('data-del')) { if (confirm('למחוק את התזכורת "' + it.n + '"?\nאם הוספתם אותה ליומן, מוחקים אותה גם שם.')) { st.items = st.items.filter(function (x) { return x.id !== id; }); save(); draw(); } }
+    else if (b.hasAttribute('data-del')) { if (confirm(L10N({ he: 'למחוק את התזכורת "', fr: 'Supprimer le rappel « ' }) + it.n + L10N({ he: '"?\nאם הוספתם אותה ליומן, מוחקים אותה גם שם.', fr: ' » ?\nSi vous l\'avez ajouté à l\'agenda, supprimez-le aussi là-bas.' }))) { st.items = st.items.filter(function (x) { return x.id !== id; }); save(); draw(); } }
     else if (b.hasAttribute('data-edit')) {
       editId = it.id; kind = it.k; times = it.times.slice();
       $('tz-name').value = it.n; $('tz-who').value = it.w; $('tz-note').value = it.o; $('tz-rep').value = it.r;
@@ -327,7 +328,7 @@
       $('tz-stock').value = it.stock == null ? '' : it.stock; $('tz-refill').value = it.refill || ''; $('tz-again').checked = !!it.again; $('tz-pre').value = it.pre || '';
       if (it.stock != null || it.refill || it.again || it.pre) $('tz-more').open = true;
       form.querySelectorAll('[data-day]').forEach(function (x) { x.setAttribute('aria-pressed', it.days.indexOf(+x.getAttribute('data-day')) >= 0 ? 'true' : 'false'); });
-      $('tz-save').textContent = 'לשמור את השינוי'; $('tz-cancel').classList.remove('tz-hide');
+      $('tz-save').textContent = L10N({ he: 'לשמור את השינוי', fr: 'Enregistrer la modification' }); $('tz-cancel').classList.remove('tz-hide');
       paintForm(); form.scrollIntoView({ behavior: 'smooth' }); $('tz-name').focus();
     }
   });
@@ -349,7 +350,7 @@
       });
       if (add.length) st.items = st.items.filter(function (x) { return !x.ex; }).concat(add);
       save(); draw(); use('import');
-      $('tz-import-msg').textContent = add.length ? (add.length === 1 ? 'נוספה תרופה אחת' : 'נוספו ' + add.length + ' תרופות') + ' ✓ השעות לפי בוקר 08:00, צהריים 13:00, ערב 19:00, לילה 22:00 – אפשר לערוך.' : 'כל התרופות כבר כאן.';
+      $('tz-import-msg').textContent = add.length ? (add.length === 1 ? L10N({ he: 'נוספה תרופה אחת', fr: '1 médicament ajouté' }) : L10N({ he: 'נוספו ', fr: 'Médicaments ajoutés : ' }) + add.length + L10N({ he: ' תרופות', fr: ' ' })) + L10N({ he: ' ✓ השעות לפי בוקר 08:00, צהריים 13:00, ערב 19:00, לילה 22:00 – אפשר לערוך.', fr: ' ✓ Heures : matin 08:00, midi 13:00, soir 19:00, nuit 22:00 – modifiables.' }) : L10N({ he: 'כל התרופות כבר כאן.', fr: 'Tous les médicaments sont déjà là.' });
     });
   })();
 
@@ -357,18 +358,18 @@
   var hasN = 'Notification' in window;
   function paintNotif() {
     var b = $('tz-notif'), m = $('tz-nmsg');
-    if (!hasN) { b.classList.add('tz-hide'); m.textContent = 'הדפדפן הזה לא תומך בהתראות. ההתראה תגיע מהיומן.'; return; }
+    if (!hasN) { b.classList.add('tz-hide'); m.textContent = L10N({ he: 'הדפדפן הזה לא תומך בהתראות. ההתראה תגיע מהיומן.', fr: 'Ce navigateur ne gère pas les notifications. L\'alerte viendra de l\'agenda.' }); return; }
     var on = st.notif && Notification.permission === 'granted';
-    b.textContent = on ? '🔔 ההתראות בדף פועלות' : '🔔 להפעיל התראות כשהדף פתוח';
+    b.textContent = on ? L10N({ he: '🔔 ההתראות בדף פועלות', fr: '🔔 Notifications de la page activées' }) : L10N({ he: '🔔 להפעיל התראות כשהדף פתוח', fr: '🔔 Activer les notifications quand la page est ouverte' });
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    m.textContent = Notification.permission === 'denied' ? 'ההתראות חסומות בדפדפן. אפשר לפתוח אותן בהגדרות האתר (המנעול ליד הכתובת).' : on ? 'כל עוד הדף פתוח, תקפוץ התראה בשעה. כשהדף סגור – ההתראה מגיעה מהיומן.' : '';
+    m.textContent = Notification.permission === 'denied' ? L10N({ he: 'ההתראות חסומות בדפדפן. אפשר לפתוח אותן בהגדרות האתר (המנעול ליד הכתובת).', fr: 'Les notifications sont bloquées dans le navigateur. Autorisez-les dans les réglages du site (le cadenas près de l\'adresse).' }) : on ? L10N({ he: 'כל עוד הדף פתוח, תקפוץ התראה בשעה. כשהדף סגור – ההתראה מגיעה מהיומן.', fr: 'Tant que la page est ouverte, une notification s\'affiche à l\'heure. Quand elle est fermée, l\'alerte vient de l\'agenda.' }) : '';
   }
   $('tz-notif').addEventListener('click', function () {
     if (!hasN) return;
     if (st.notif && Notification.permission === 'granted') { st.notif = false; save(); paintNotif(); return; }
     Notification.requestPermission().then(function (p) {
       st.notif = p === 'granted'; save(); paintNotif();
-      if (st.notif) { use('notif'); show('🔔 ההתראות פועלות', 'כך תיראה תזכורת. כשהדף סגור – ההתראה מגיעה מהיומן.', 'tz-test'); }
+      if (st.notif) { use('notif'); show(L10N({ he: '🔔 ההתראות פועלות', fr: '🔔 Les notifications sont activées' }), L10N({ he: 'כך תיראה תזכורת. כשהדף סגור – ההתראה מגיעה מהיומן.', fr: 'Voici à quoi ressemblera un rappel. Quand la page est fermée, l\'alerte vient de l\'agenda.' }), 'tz-test'); }
     });
   });
   function show(t, body, tag) {
@@ -385,8 +386,8 @@
       var q = o.hm.split(':'), m = +q[0] * 60 + +q[1];
       if (m <= mins && mins - m <= 15 && !st.took[o.key] && !st.sent[o.key]) { // בשעה, ועד רבע שעה אחריה
         st.sent[o.key] = 1; changed = true;
-        if (st.voice) speak('הגיע הזמן: ' + o.it.n + (o.it.w ? ', ל' + o.it.w : ''));
-        if (st.notif && hasN && Notification.permission === 'granted') show('⏰ ' + title(o.it), 'עכשיו ' + o.hm + (o.it.o ? ' · ' + o.it.o : '') + '. מסמנים בדף כש' + doneWord(o.it) + '.', o.key);
+        if (st.voice) speak(L10N({ he: 'הגיע הזמן: ', fr: 'C\'est l\'heure : ' }) + o.it.n + (o.it.w ? L10N({ he: ', ל', fr: ', pour ' }) + o.it.w : ''));
+        if (st.notif && hasN && Notification.permission === 'granted') show('⏰ ' + title(o.it), L10N({ he: 'עכשיו ', fr: 'Il est ' }) + o.hm + (o.it.o ? ' · ' + o.it.o : '') + L10N({ he: '. מסמנים בדף כש', fr: '. Cochez-le sur la page : ' }) + doneWord(o.it) + '.', o.key);
       }
     });
     if (changed) save();
@@ -394,27 +395,27 @@
   }
   // ---------- הקראה בקול, כתב גדול, הדפסה ----------
   var hasV = 'speechSynthesis' in window;
-  function heVoice() { try { return speechSynthesis.getVoices().filter(function (v) { return /^(he|iw)/i.test(v.lang); })[0] || null; } catch (e) { return null; } }
+  function heVoice() { try { return speechSynthesis.getVoices().filter(function (v) { return L10N({ he: /^(he|iw)/i, fr: /^fr/i }).test(v.lang); })[0] || null; } catch (e) { return null; } }
   function speak(text) {
     if (!hasV) return;
-    try { var u = new SpeechSynthesisUtterance(text), v = heVoice(); u.lang = 'he-IL'; if (v) u.voice = v; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+    try { var u = new SpeechSynthesisUtterance(text), v = heVoice(); u.lang = L10N({ he: 'he-IL', fr: 'fr-FR' }); if (v) u.voice = v; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
   }
   function paintPrefs() {
     document.documentElement.classList.toggle('tz-big', !!st.big);
     $('tz-big').setAttribute('aria-pressed', st.big ? 'true' : 'false');
-    $('tz-big').textContent = st.big ? '🔠 כתב גדול: פועל' : '🔠 כתב גדול';
+    $('tz-big').textContent = st.big ? L10N({ he: '🔠 כתב גדול: פועל', fr: '🔠 Grands caractères : activés' }) : L10N({ he: '🔠 כתב גדול', fr: '🔠 Grands caractères' });
     var vb = $('tz-voice');
     if (!hasV) { vb.classList.add('tz-hide'); return; }
     vb.setAttribute('aria-pressed', st.voice ? 'true' : 'false');
-    vb.textContent = st.voice ? '🔊 הקראה בקול: פועלת' : '🔊 להקריא בקול';
+    vb.textContent = st.voice ? L10N({ he: '🔊 הקראה בקול: פועלת', fr: '🔊 Lecture à voix haute : activée' }) : L10N({ he: '🔊 להקריא בקול', fr: '🔊 Lire à voix haute' });
   }
   $('tz-big').addEventListener('click', function () { st.big = !st.big; save(); paintPrefs(); if (st.big) use('big'); });
   $('tz-voice').addEventListener('click', function () {
     st.voice = !st.voice; save(); paintPrefs();
     var m = $('tz-vmsg'); m.textContent = '';
     if (st.voice) {
-      use('voice'); speak('שלום. כך תישמע התזכורת: הגיע הזמן לקחת את הכדור.');
-      m.textContent = (heVoice() ? '' : 'במכשיר הזה אין קול בעברית, אז ההקראה עלולה להישמע לא טוב. ') + 'ההקראה פועלת כל עוד הדף פתוח. כשהדף סגור – ההתראה מגיעה מהיומן.';
+      use('voice'); speak(L10N({ he: 'שלום. כך תישמע התזכורת: הגיע הזמן לקחת את הכדור.', fr: 'Bonjour. Voici comment sonnera le rappel : c\'est l\'heure de prendre le comprimé.' }));
+      m.textContent = (heVoice() ? '' : L10N({ he: 'במכשיר הזה אין קול בעברית, אז ההקראה עלולה להישמע לא טוב. ', fr: 'Aucune voix française sur cet appareil : la lecture risque d\'être mal prononcée. ' })) + L10N({ he: 'ההקראה פועלת כל עוד הדף פתוח. כשהדף סגור – ההתראה מגיעה מהיומן.', fr: 'La lecture fonctionne tant que la page est ouverte. Quand elle est fermée, l\'alerte vient de l\'agenda.' });
     }
   });
   $('tz-print').addEventListener('click', function () { drawSheet(); use('print'); window.print(); });

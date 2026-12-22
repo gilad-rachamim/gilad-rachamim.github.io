@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "prompter_fr",
+ "title": "Téléprompteur gratuit qui suit la voix, pour vos cours | Outils Kodech",
+ "description": "Téléprompteur gratuit qui suit la voix : collez un texte, parlez, il défile tout seul. Mode miroir, taille du texte et tournage avec la caméra avant.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tp-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.k-form textarea#tp-text{min-height:13rem;font-size:1.05rem;line-height:1.6}#tp-stage{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:none;overflow:hidden}#tp-stage.on{display:block}#tp-cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;transform:scaleX(-1)}#tp-scroll{position:absolute;inset:0;overflow:hidden;padding:0 7vw}#tp-words{direction:rtl;text-align:right;font-family:Assistant,Arial,sans-serif;font-weight:600;line-height:1.45;padding:38vh 0 80vh;will-change:transform}#tp-words.mirror{transform-origin:center}#tp-words span{transition:color .2s}#tp-words span.done{color:rgba(255,255,255,.38)}#tp-words span.now{color:#e6c57e}#tp-mark{position:absolute;left:0;right:0;top:34vh;height:0;border-top:2px dashed rgba(230,197,126,.45);pointer-events:none}#tp-bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85))}#tp-bar button{font:inherit;font-size:1rem;padding:.55rem .9rem;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(20,20,20,.75);color:#fff;cursor:pointer}#tp-bar button.rec{border-color:#e55;color:#f88}#tp-state{position:absolute;top:.6rem;right:.8rem;font:600 .95rem Assistant,Arial,sans-serif;color:#e6c57e;background:rgba(0,0,0,.55);padding:.25rem .6rem;border-radius:9px}#tp-result{margin-top:1rem;text-align:center}#tp-result video{max-width:100%;max-height:60vh;border-radius:14px;background:#000}@media(max-width:520px){.tp-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment fonctionne un téléprompteur qui suit la voix ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le navigateur reconnaît les mots prononcés, et le texte défile jusqu’à ce mot.\"}}, {\"@type\": \"Question\", \"name\": \"Ça marche sur iPhone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans un navigateur qui ne gère pas la reconnaissance vocale, le texte défile à la vitesse constante choisie.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on filmer une vidéo en même temps ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Me voir et filmer une vidéo » et sauvegardez à la fin.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il s’inscrire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Gratuit et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on filmer une vidéo avec le téléprompteur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Me voir et filmer une vidéo », filmez avec la caméra avant et sauvegardez la vidéo dans le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-prompter-fr.js\" defer></script>",
+ "og_title": "Téléprompteur gratuit qui suit la voix",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Le studio du rav",
+   "/kodesh/olpan/fr/"
+  ],
+  [
+   "téléprompteur",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Téléprompteur gratuit qui suit la voix</h1>
+  <p class="sub">Collez votre cours ou votre dvar Torah et commencez à parler. Le texte défile tout seul selon ce que vous dites, et le mot en cours est surligné en or. Vous vous arrêtez ? Il s’arrête aussi.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="tp-form" novalidate>
+    <div class="field"><label for="tp-text">Le texte</label><textarea id="tp-text" name="text" maxlength="20000" placeholder="Collez ici le texte que vous voulez dire. Un simple plan avec les grandes lignes convient aussi."></textarea></div>
+    <div class="tp-row">
+      <div class="field"><label for="tp-mode">Mode de défilement</label><select id="tp-mode" name="mode"><option value="voice">Selon la voix (recommandé)</option><option value="fixed">À vitesse constante</option></select></div>
+      <div class="field"><label for="tp-speed">Vitesse du défilement constant</label><select id="tp-speed" name="speed"><option value="25">Lente</option><option value="40" selected>Normale</option><option value="60">Rapide</option></select></div>
+    </div>
+    <div class="tp-row">
+      <div class="field"><label for="tp-size">Taille du texte</label><select id="tp-size" name="size"><option value="32">Normal</option><option value="42" selected>Grand</option><option value="56">Très grand</option></select></div>
+      <div class="field"><label for="tp-cam-on">Caméra</label><select id="tp-cam-on" name="cam"><option value="off">Sans caméra</option><option value="show">Me voir en arrière-plan</option><option value="rec">Me voir et filmer une vidéo</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="tp-mirror" name="mirror"> <span>Mode miroir (texte inversé, pour la vitre d’un téléprompteur)</span></label>
+  </form>
+  <div class="share-row"><button class="btn btn-gold" type="button" id="tp-start">▶ Commencer</button></div>
+  <p class="disclaimer" id="tp-note">Le suivi de la voix fonctionne dans Chrome, sur Android et sur ordinateur. Dans un navigateur qui ne le gère pas, le texte défile à vitesse constante. Nous ne gardons pas la voix ; dans Chrome, la reconnaissance vocale passe par le service de Google.</p>
+  <p class="disclaimer">⌨️ <b>Sur ordinateur :</b> Espace = pause et reprise · Flèche bas / haut = sauter dans le texte · Esc = terminer</p>
+  <div id="tp-result" hidden>
+    <video id="tp-video" controls playsinline></video>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="tp-share"><svg class="ic"><use href="#wa"/></svg> Partager</button>
+      <button class="btn btn-line btn-sm" type="button" id="tp-dl">Sauvegarder la vidéo</button>
+    </div>
+  </div>
+  <p class="disclaimer">Fait partie de<a class="gold" href="/kodesh/olpan/fr/">Le studio du rav</a>. Avant de filmer, passez par le<a class="gold" href="/kodesh/olpan/mara/fr/">miroir intelligent</a>.</p>
+</div>
+<div id="tp-stage" aria-live="off">
+  <video id="tp-cam" playsinline muted hidden></video>
+  <div id="tp-scroll"><div id="tp-words"></div></div>
+  <div id="tp-mark"></div>
+  <div id="tp-state"></div>
+  <div id="tp-bar">
+    <button type="button" id="tp-pause">⏸ Pause</button>
+    <button type="button" id="tp-back">↑ Reculer</button>
+    <button type="button" id="tp-fwd">↓ Avancer</button>
+    <button type="button" id="tp-rec" hidden class="rec">● Filmer</button>
+    <button type="button" id="tp-exit">✕ Terminer</button>
+  </div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Téléprompteur gratuit sur téléphone, qui défile selon la voix</h2>
+  <p>Collez votre cours ou votre dvar Torah et commencez à parler. Le texte défile tout seul selon ce que vous dites, et le mot en cours est surligné en or. Vous vous arrêtez ? Il s’arrête aussi. Un défilement à vitesse constante est aussi possible.</p>
+  <h3>Filmer en même temps</h3>
+  <p>Choisissez la taille du texte, voyez-vous en arrière-plan ou filmez une vidéo avec la caméra avant. Il y a un mode miroir pour la vitre d’un téléprompteur. Sur ordinateur : Espace pour la pause, les flèches pour sauter et Esc pour terminer.</p>
+  <p>Le suivi de la voix fonctionne dans Chrome, sur Android et sur ordinateur. Avant de filmer, passez par le<a class="gold" href="/kodesh/olpan/mara/fr/">miroir intelligent</a>. Fait partie de<a class="gold" href="/kodesh/olpan/fr/">Le studio du rav</a>.</p>
+  <h3>Mode d’emploi</h3>
+  <p>Collez le texte, choisissez le défilement, selon la voix ou à vitesse constante (lente, normale ou rapide), puis la taille du texte. Touchez « Commencer » et parlez. Les boutons « Reculer » et « Avancer » déplacent le texte si vous vous êtes trompé, et « Pause » l’arrête. Vous pouvez à tout moment revenir au texte et le corriger.</p>
+  <h3>Filmer avec la caméra du téléphone</h3>
+  <p>En mode « Me voir et filmer une vidéo », l’image de la caméra avant s’affiche derrière le texte, et vous touchez « Filmer ». À la fin, sauvegardez la vidéo dans le téléphone. Placez le téléphone à hauteur des yeux et lisez en haut de l’écran, près de la caméra, pour que le regard paraisse droit. Faites de préférence un court essai avant le vrai tournage.</p>
+  <h3>Pour un cours, un dvar Torah ou une conférence</h3>
+  <p>Le téléprompteur a été conçu pour les rabbanim qui filment un cours ou un dvar Torah, mais il convient à quiconque parle face à une caméra : un enseignant qui enregistre un cours, un conférencier, ou quelqu’un qui prépare une vidéo de vœux pour un événement.</p>
+  <h3>Sur ordinateur et avec la vitre d’un téléprompteur</h3>
+  <p>Sur ordinateur, tout se commande au clavier : Espace pour la pause, les flèches pour avancer ou reculer, et Esc pour terminer. Le mode miroir inverse le texte pour ceux qui utilisent une vitre de téléprompteur devant la caméra. Le suivi de la voix fonctionne dans Chrome, sur Android et sur ordinateur.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. L’outil est fait comme un acte de ’hessed, sans publicité ni collecte de données. Utilisez-le autant que vous voulez, et envoyez-le au gabbaï, au rav ou à des amis.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment fonctionne un téléprompteur qui suit la voix ?</summary><p>Le navigateur reconnaît les mots prononcés, et le texte défile jusqu’à ce mot.</p></details>
+  <details><summary>Ça marche sur iPhone ?</summary><p>Dans un navigateur qui ne gère pas la reconnaissance vocale, le texte défile à la vitesse constante choisie.</p></details>
+  <details><summary>Peut-on filmer une vidéo en même temps ?</summary><p>Oui. Choisissez « Me voir et filmer une vidéo » et sauvegardez à la fin.</p></details>
+  <details><summary>Faut-il s’inscrire ?</summary><p>Non. Gratuit et sans inscription.</p></details>
+  <details><summary>Peut-on filmer une vidéo avec le téléprompteur ?</summary><p>Oui. Choisissez « Me voir et filmer une vidéo », filmez avec la caméra avant et sauvegardez la vidéo dans le téléphone.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

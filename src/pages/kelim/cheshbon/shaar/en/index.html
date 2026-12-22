@@ -1,0 +1,108 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "cheshbon_shaar_en",
+ "title": "Dollar Rate Today Israel: Official Rate, Any Date | Gilad Rachamim's Tools",
+ "description": "Dollar rate today Israel: the Bank of Israel representative rate for today or any date, with a shekel converter. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the dollar's representative rate today?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"At the top of the page the tool shows the latest representative rate the Bank of Israel has published, with its date. Today's rate is published on a business day, and until then the rate of the previous business day is shown.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between the representative rate and the bank's rate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The representative rate is the official rate that the Bank of Israel publishes once a day. A bank or a currency exchange office uses its own buy or sell rate, which includes a margin, so it differs from the representative rate.\"}}, {\"@type\": \"Question\", \"name\": \"Which rate do I use on a Friday or a holiday?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On days when the Bank of Israel does not publish a rate, you use the last representative rate published before that day. The tool does this automatically and tells you which date the rate is from.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate an exchange-rate difference?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multiply the amount in the currency by the rate on the payment date, and subtract the amount that was recorded at the rate on the invoice date. If the result is positive, it is an exchange-rate gain; if it is negative, it is a loss.\"}}, {\"@type\": \"Question\", \"name\": \"Why does the yen rate look small?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The Bank of Israel publishes the Japanese yen rate per 100 yen. The tool divides by that when it converts.\"}}, {\"@type\": \"Question\", \"name\": \"Where does the data come from?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From the Bank of Israel, the official representative rates. They pass through a small server run by this site, which only caches them, because the Bank of Israel does not let a browser read them directly.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-en.js\" defer></script><script src=\"/assets/cheshbon-shaar-en.js\" defer></script>",
+ "og_title": "Dollar rate today in Israel: the official rate for any date, with a converter",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Accountants and tax consultants",
+   "/kelim/cheshbon/"
+  ],
+  [
+   "Representative rate",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Dollar rate today Israel and the representative rate</h1>
+  <p class="sub">The Bank of Israel representative rate for today or any date. Convert an amount to shekels, check the exchange-rate difference between an invoice and a payment, and convert a whole list pasted from Excel.</p>
+</header>
+
+<div class="tool ch" id="shaar">
+  <div class="res" id="sh-today" aria-live="polite"><p class="hint">Loading the representative rate…</p></div>
+
+  <div class="seg no-print" id="sh-mode" role="group" aria-label="What would you like to do?">
+    <button type="button" data-v="conv" aria-pressed="true">Convert an amount</button>
+    <button type="button" data-v="diff" aria-pressed="false">Rate difference</button>
+    <button type="button" data-v="many" aria-pressed="false">List from Excel</button>
+  </div>
+
+  <form class="k-form" id="sh-conv" novalidate>
+    <div class="row2">
+      <div class="field"><label for="sh-amt">Amount</label><input id="sh-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="1,000"></div>
+      <div class="field"><label for="sh-cur">Currency</label><select id="sh-cur"></select></div>
+      <div class="field"><label for="sh-date">Using the rate of the date</label><input id="sh-date" type="date"></div>
+      <div class="field"><label for="sh-dir">Direction</label><select id="sh-dir"><option value="to">Currency to shekels</option><option value="from">Shekels to currency</option></select></div>
+    </div>
+  </form>
+  <div class="res" id="sh-res" aria-live="polite"></div>
+
+  <form class="k-form" id="sh-diff" novalidate hidden>
+    <h2>Exchange-rate difference between the invoice and the payment</h2>
+    <div class="row2">
+      <div class="field"><label for="sd-amt">Amount in the currency</label><input id="sd-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="sd-cur">Currency</label><select id="sd-cur"></select></div>
+      <div class="field"><label for="sd-d1">Invoice date</label><input id="sd-d1" type="date"></div>
+      <div class="field"><label for="sd-d2">Payment date</label><input id="sd-d2" type="date"></div>
+    </div>
+  </form>
+  <div class="res" id="sd-res" aria-live="polite" hidden></div>
+
+  <form class="k-form" id="sh-many" novalidate hidden>
+    <h2>List of foreign-currency invoices</h2>
+    <div class="field"><label for="sm-list">Paste from Excel: date · amount · currency (USD, EUR, $, €) on each row. A description is optional.</label>
+      <textarea id="sm-list" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="sm-go">Convert the whole list</button></div>
+    <p class="msg" id="sm-msg" aria-live="polite"></p>
+  </form>
+  <div id="sm-out" hidden></div>
+
+  <p class="src">Source: the Bank of Israel, which publishes representative rates every business day. On a day with no rate (Friday, Saturday, a holiday, or before today's rate is published) the tool uses the last representative rate published before that day, and tells you which date it came from. The rates reach your browser through a small server run by this site, because the Bank of Israel does not let a browser read them directly. The amounts you type are not sent anywhere.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Bank of Israel representative rate for today or any date, with a converter and exchange-rate differences – free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What is the representative rate, and why use it?</h2>
+  <p>The representative rate is the exchange rate that the Bank of Israel publishes every business day for the dollar, the euro and other currencies. It is set according to trading in the currency market that day, and it serves as the official rate: for invoices and receipts in foreign currency, bookkeeping, reporting to the Israel Tax Authority, dollar-linked contracts and court judgments. Banks and currency exchange offices quote buy and sell rates that differ from the representative rate, so anyone who needs the official rate checks it here.</p>
+  <h3>Representative rate for any date</h3>
+  <p>Pick a date and the tool shows the representative rate of that day for all currencies. If the date is a Friday, a Saturday, a holiday, or a day on which the Bank of Israel has not yet published a rate, the tool takes the last rate published before it and tells you which day it is from. Bookkeepers do the same: an invoice dated on a day without a rate is recorded at the last known representative rate. The Tax Authority's instructions set a different rule in some cases, so if you are in doubt, ask your accountant.</p>
+  <h3>Exchange-rate differences</h3>
+  <p>When an invoice in dollars is recorded at the rate of the invoice date, and the customer pays a month later at a different rate, an exchange-rate difference arises: a gain if the rate went up, a loss if it went down. In the rate-difference calculator you enter an amount, a currency, an invoice date and a payment date, and you see both amounts in shekels and the difference between them. An accounting firm can paste a list of foreign-currency invoices from Excel, get the representative rate of each row's date and the amount in shekels, and download the result back to Excel.</p>
+  <h3>Yen and Lebanese pound</h3>
+  <p>The Bank of Israel publishes the Japanese yen rate per 100 yen, and the Lebanese pound rate per 10 pounds. The tool calculates with the correct unit and writes it next to the rate.</p>
+  <p>More tools: <a class="gold" href="/kelim/cheshbon/hakzaa/en/">Allocation number checker</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/en/">Advances and VAT report calculator</a>, <a class="gold" href="/kelim/cheshbon/moadim/en/">Reporting deadlines calendar</a>, <a class="gold" href="/kesef/maam/">VAT calculator (Hebrew)</a>, and all the <a class="gold" href="/kelim/cheshbon/">tools for accountants and tax advisers (Hebrew)</a>.</p>
+  <p>There are also ready-made pages for a single currency: <a class="gold" href="/kelim/cheshbon/shaar/euro/">Euro rate today (Hebrew)</a> It opens straight on the euro.</p>
+  <p>And for a quick conversion from dollars: <a class="gold" href="/kelim/cheshbon/shaar/dolar-leshekel/">Convert dollars to shekels (Hebrew)</a>, at today's rate or the rate of any date.</p>
+  <h3>Who is the dollar rate today useful for?</h3>
+  <p>Self-employed people and business owners who issue an invoice in dollars or euros and need to record it in shekels. Bookkeepers and accountants who check that the rate on an invoice is correct. People who shop online abroad and want to know what it comes to in shekels. And anyone whose salary, rent or allowance is linked to the dollar. In all of these cases the representative rate is the accepted starting point, and this page shows it without making you search through tables.</p>
+  <h3>Representative rate versus the credit card rate</h3>
+  <p>The representative rate is an average rate that the Bank of Israel publishes, and nobody actually buys or sells at it. When you pay by credit card in a foreign currency, or exchange money at a bank or at a currency exchange office, you get a different rate, and a conversion fee is usually added. So the amount actually charged to your account can be a few percent higher than what comes out at the representative rate. The converter here shows the calculation at the representative rate only, which is also the rate used in bookkeeping and in contracts. Everything here is free, with no sign-up and no ads.</p>
+  <h3>When is the representative rate updated?</h3>
+  <p>The Bank of Israel publishes a representative rate on business days, and on Fridays, Saturdays and holidays there is no new rate. On a day without a rate, the last known rate published before it is usually used.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Using this page from outside Israel</h2>
+<p>All rates on this page are Bank of Israel representative rates, quoted against the Israeli shekel (₪). That is why every conversion is to or from shekels: the tool does not convert one foreign currency directly into another. You can use it from anywhere, but it answers one question only: what a currency was worth in shekels according to the official Israeli rate on a given day.</p>
+<h3>What you can paste into the Excel list</h3>
+<p>In the list from Excel, each row can hold a date, an amount and a currency. The currency can be a three-letter code (USD, EUR, GBP) or a symbol ($, €, £, ¥), and Hebrew currency words also work. If a row has no currency, the tool assumes dollars and marks the row with an asterisk. The list is limited to 1,000 rows, and you can download the result as a file that opens in Excel.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the dollar's representative rate today?</summary><p>At the top of the page the tool shows the latest representative rate the Bank of Israel has published, with its date. Today's rate is published on a business day, and until then the rate of the previous business day is shown.</p></details>
+  <details><summary>What is the difference between the representative rate and the bank's rate?</summary><p>The representative rate is the official rate that the Bank of Israel publishes once a day. A bank or a currency exchange office uses its own buy or sell rate, which includes a margin, so it differs from the representative rate.</p></details>
+  <details><summary>Which rate do I use on a Friday or a holiday?</summary><p>On days when the Bank of Israel does not publish a rate, you use the last representative rate published before that day. The tool does this automatically and tells you which date the rate is from.</p></details>
+  <details><summary>How do I calculate an exchange-rate difference?</summary><p>Multiply the amount in the currency by the rate on the payment date, and subtract the amount that was recorded at the rate on the invoice date. If the result is positive, it is an exchange-rate gain; if it is negative, it is a loss.</p></details>
+  <details><summary>Why does the yen rate look small?</summary><p>The Bank of Israel publishes the Japanese yen rate per 100 yen. The tool divides by that when it converts.</p></details>
+  <details><summary>Where does the data come from?</summary><p>From the Bank of Israel, the official representative rates. They pass through a small server run by this site, which only caches them, because the Bank of Israel does not let a browser read them directly.</p></details>
+</section>
+<!--/seo-txt-->

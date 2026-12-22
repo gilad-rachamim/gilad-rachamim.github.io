@@ -259,7 +259,7 @@ def page():
       <textarea aria-label="{html.escape(title)}" rows="9">{html.escape(fill_sample(t))}</textarea>
       <div class="share-row"><a class="btn btn-gold btn-sm" data-wa href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח בווטסאפ</a><button class="btn btn-line btn-sm" type="button" data-copy>להעתיק</button><button class="btn btn-line btn-sm" type="button" data-reset>לנוסח המקורי</button></div>
     </article>""")
-    wa_me = "https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%95%D7%93%D7%A2%D7%95%D7%AA%20%D7%94%D7%94%D7%97%D7%9C%D7%9E%D7%94.%20"
+    wa_me = "https://wa.me/972584049049?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%92%D7%99%D7%9C%D7%A2%D7%93%20%D7%A8%D7%97%D7%9E%D7%99%D7%9D%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%95%D7%93%D7%A2%D7%95%D7%AA%20%D7%94%D7%94%D7%97%D7%9C%D7%9E%D7%94.%20"
     meta = {
         "site": "kodesh",
         "nav": "mohalim",

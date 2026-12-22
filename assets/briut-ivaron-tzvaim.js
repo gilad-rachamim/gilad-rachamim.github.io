@@ -6,6 +6,8 @@
 // מדידה: window.toolUsed – answer / finish / restart / share, פעם אחת לכל פעולה בביקור. בלי התשובות עצמן.
 (function () {
   'use strict';
+  var FR = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2) === 'fr';
+  function t(o) { return FR ? o.fr : o.he; }
   var $ = function (id) { return document.getElementById(id); };
   var cv = $('it-plate'); if (!cv) return;
   var done = {};
@@ -88,9 +90,9 @@
   // ---------- מהלך המבחן ----------
   function show() {
     draw(cv, cur);
-    $('it-step').textContent = 'לוח ' + (cur + 1) + ' מתוך ' + plates.length;
+    $('it-step').textContent = t({ he: 'לוח ', fr: 'Planche ' }) + (cur + 1) + t({ he: ' מתוך ', fr: ' sur ' }) + plates.length;
     $('it-bar').value = cur; $('it-bar').max = plates.length;
-    cv.setAttribute('aria-label', 'לוח ' + (cur + 1) + ': עיגול של נקודות צבעוניות, ובתוכו אולי מספר');
+    cv.setAttribute('aria-label', t({ he: 'לוח ', fr: 'Planche ' }) + (cur + 1) + t({ he: ': עיגול של נקודות צבעוניות, ובתוכו אולי מספר', fr: ' : un cercle de points colorés, avec peut-être un nombre à l’intérieur' }));
     $('it-ans').value = '';
   }
   function answer(v) {
@@ -106,19 +108,19 @@
     var nd = 0, np = 0, ctl = answers[0] === '12';
     plates.forEach(function (P, i) { if (P.t !== 'c' && answers[i] !== String(P.n)) { if (P.t === 'd') nd++; else np++; } });
     var tot = nd + np, big, msg, cls;
-    if (!ctl) { big = 'כדאי לחזור על המבחן'; msg = 'גם את לוח הביקורת (12), שכמעט כולם רואים, לא זיהיתם. אולי המסך כהה, מסנן אור כחול או מצב לילה פועל, או שהתשובה הוקלדה לא נכון. הגבירו בהירות, כבו מסנן אור כחול ונסו שוב.'; cls = 'warn'; }
-    else if (tot <= 1) { big = '✅ ראיית צבעים אדום-ירוק תקינה'; msg = 'זיהיתם ' + (10 - tot) + ' מתוך 10 לוחות. לפי המבחן הזה אין סימן לעיוורון צבעים אדום-ירוק. טעות אחת בלוח הקשה ביותר נפוצה גם אצל מי שרואה צבעים מצוין.'; cls = 'ok'; }
+    if (!ctl) { big = t({ he: 'כדאי לחזור על המבחן', fr: 'Mieux vaut refaire le test' }); msg = t({ he: 'גם את לוח הביקורת (12), שכמעט כולם רואים, לא זיהיתם. אולי המסך כהה, מסנן אור כחול או מצב לילה פועל, או שהתשובה הוקלדה לא נכון. הגבירו בהירות, כבו מסנן אור כחול ונסו שוב.', fr: 'Vous n’avez pas non plus reconnu la planche de contrôle (12), que presque tout le monde voit. L’écran est peut-être sombre, un filtre de lumière bleue ou le mode nuit est actif, ou la réponse a été mal saisie. Augmentez la luminosité, désactivez le filtre de lumière bleue et réessayez.' }); cls = 'warn'; }
+    else if (tot <= 1) { big = t({ he: '✅ ראיית צבעים אדום-ירוק תקינה', fr: '✅ Vision rouge-vert normale' }); msg = t({ he: 'זיהיתם ', fr: 'Vous avez reconnu ' }) + (10 - tot) + t({ he: ' מתוך 10 לוחות. לפי המבחן הזה אין סימן לעיוורון צבעים אדום-ירוק. טעות אחת בלוח הקשה ביותר נפוצה גם אצל מי שרואה צבעים מצוין.', fr: ' planches sur 10. Selon ce test, rien n’indique un daltonisme rouge-vert. Une erreur sur la planche la plus difficile est courante, même avec une très bonne vision des couleurs.' }); cls = 'ok'; }
     else {
-      var type = nd >= np + 2 ? 'דויטרן – חולשה בזיהוי ירוק (הסוג הנפוץ ביותר)' : np >= nd + 2 ? 'פרוטן – חולשה בזיהוי אדום' : 'אדום-ירוק (הסוג המדויק לא ברור מהמבחן)';
-      var sev = Math.max(nd, np) >= 4 ? 'ברמה בולטת' : 'ברמה קלה עד בינונית';
-      big = '⚠️ ייתכן עיוורון צבעים אדום-ירוק'; msg = 'פספסתם ' + tot + ' מתוך 10 לוחות. הדפוס מתאים ל' + type + ', ' + sev + '. זה לא אבחון: כדאי לעשות בדיקה מסודרת אצל אופטומטריסט או רופא עיניים (מבחן אישיהרה מודפס).'; cls = 'warn';
+      var type = nd >= np + 2 ? t({ he: 'דויטרן – חולשה בזיהוי ירוק (הסוג הנפוץ ביותר)', fr: 'deutan : difficulté à repérer le vert (le type le plus fréquent)' }) : np >= nd + 2 ? t({ he: 'פרוטן – חולשה בזיהוי אדום', fr: 'protan : difficulté à repérer le rouge' }) : t({ he: 'אדום-ירוק (הסוג המדויק לא ברור מהמבחן)', fr: 'rouge-vert (le type exact n’est pas clair d’après le test)' });
+      var sev = Math.max(nd, np) >= 4 ? t({ he: 'ברמה בולטת', fr: 'de niveau marqué' }) : t({ he: 'ברמה קלה עד בינונית', fr: 'de niveau léger à modéré' });
+      big = t({ he: '⚠️ ייתכן עיוורון צבעים אדום-ירוק', fr: '⚠️ Daltonisme rouge-vert possible' }); msg = t({ he: 'פספסתם ', fr: 'Vous avez raté ' }) + tot + t({ he: ' מתוך 10 לוחות. הדפוס מתאים ל', fr: ' planches sur 10. Le profil correspond à un ' }) + type + ', ' + sev + t({ he: '. זה לא אבחון: כדאי לעשות בדיקה מסודרת אצל אופטומטריסט או רופא עיניים (מבחן אישיהרה מודפס).', fr: '. Ce n’est pas un diagnostic : mieux vaut un examen en règle chez un optométriste ou un ophtalmologue (test d’Ishihara imprimé).' }); cls = 'warn';
     }
     $('it-big').textContent = big; $('it-big').className = 'kd-big ' + cls; $('it-msg').textContent = msg;
     var ul = $('it-list'); ul.textContent = '';
     plates.forEach(function (P, i) {
       var li = document.createElement('li'), okk = answers[i] === String(P.n);
-      li.textContent = (okk ? '✅ ' : '❌ ') + 'לוח ' + (i + 1) + (P.t === 'c' ? ' (ביקורת)' : P.t === 'd' ? ' (ירוק, רמה ' + (P.lv + 1) + ')' : ' (אדום, רמה ' + (P.lv + 1) + ')') +
-        ': המספר ' + P.n + ' · ענית ' + (answers[i] ? answers[i] : '"לא רואה"');
+      li.textContent = (okk ? '✅ ' : '❌ ') + t({ he: 'לוח ', fr: 'Planche ' }) + (i + 1) + (P.t === 'c' ? t({ he: ' (ביקורת)', fr: ' (contrôle)' }) : P.t === 'd' ? t({ he: ' (ירוק, רמה ', fr: ' (vert, niveau ' }) + (P.lv + 1) + ')' : t({ he: ' (אדום, רמה ', fr: ' (rouge, niveau ' }) + (P.lv + 1) + ')') +
+        t({ he: ': המספר ', fr: ' : le nombre ' }) + P.n + t({ he: ' · ענית ', fr: ' · votre réponse : ' }) + (answers[i] ? answers[i] : t({ he: '"לא רואה"', fr: '« je ne vois rien »' }));
       ul.appendChild(li);
     });
     $('it-q').hidden = true; $('it-box').hidden = false;
@@ -136,8 +138,8 @@
   $('it-sim-plate').addEventListener('change', simShow);
   $('it-share').addEventListener('click', function () {
     used('share');
-    var t = 'עשיתי מבחן עיוורון צבעים בחינם, 11 לוחות בדקה. נסו גם אתם: https://hakelim.com/kelim/briut/ivaron-tzvaim/';
-    if (navigator.share) navigator.share({ text: t }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
+    var shareText = FR ? 'J’ai fait un test de daltonisme gratuit, 11 planches en une minute. Essayez aussi : https://hakelim.com/kelim/briut/ivaron-tzvaim/fr/' : 'עשיתי מבחן עיוורון צבעים בחינם, 11 לוחות בדקה. נסו גם אתם: https://hakelim.com/kelim/briut/ivaron-tzvaim/';
+    if (navigator.share) navigator.share({ text: shareText }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(shareText), '_blank', 'noopener');
   });
   window.IT_API = { data: function (i) { return data(i); }, sim: sim, plates: function () { return plates; }, toLMS: toLMS };
   setup(); show();

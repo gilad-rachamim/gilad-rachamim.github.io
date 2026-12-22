@@ -1042,7 +1042,7 @@
     $('mb-given').value = P.given; $('mb-prove').value = P.prove; used('demo');
   }
   // ---------- שיעורי בית מהמורה (השרת של "כיתה משחקת": kelim-kita) ----------
-  var KAPI = (function () { try { var o = localStorage.getItem('kita-api'); if (o) return o; } catch (e) {} return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8796' : 'https://kelim-kita.gilad4049.workers.dev'; })();
+  var KAPI = (function () { try { var o = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?localStorage.getItem('kita-api'):null); if (o) return o; } catch (e) {} return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8796' : 'https://kelim-kita.gilad4049.workers.dev'; })();
   function kcall(path, body) {
     return fetch(KAPI + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (d) { d._s = r.status; if (r.status === 404 && d.error === 'לא נמצא') d.error = 'שיעורי הבית במחברת יופעלו ממש בקרוב.'; return d; }); })

@@ -1,3 +1,4 @@
+var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
 /* "A code a friend holds" for Screen Time. Everything happens on the device:
    the code is drawn with crypto.getRandomValues, put only in the link hash (never sent to a server). */
 (function () {
@@ -23,7 +24,7 @@
   if (code && friend) {
     friend.hidden = false; if (owner) owner.hidden = true;
     var box = $('ip-code'), tog = $('ip-code-tog'), shown = false;
-    function paint() { box.textContent = shown ? code.split('').join(' ') : '• • • •'; tog.textContent = shown ? 'להסתיר את הקוד' : 'להציג את הקוד'; tog.setAttribute('aria-pressed', shown ? 'true' : 'false'); }
+    function paint() { box.textContent = shown ? code.split('').join(' ') : '• • • •'; tog.textContent = shown ? L10N({ he: 'להסתיר את הקוד', fr: 'Masquer le code' }) : L10N({ he: 'להציג את הקוד', fr: 'Afficher le code' }); tog.setAttribute('aria-pressed', shown ? 'true' : 'false'); }
     tog.addEventListener('click', function () { shown = !shown; paint(); use('friend_show'); });
     paint();
     try { friend.scrollIntoView({ block: 'start' }); } catch (e) {}
@@ -32,19 +33,19 @@
 
   var gen = $('ip-gen'); if (!gen) return;
   var out = $('ip-share'), link = '';
-  function msg() { return 'ביקשתי ממך לשמור לי קוד לזמן מסך באייפון. הקוד נמצא בקישור הזה, אל תגלה לי אותו 🙂\n' + link; }
+  function msg() { return L10N({ he: 'ביקשתי ממך לשמור לי קוד לזמן מסך באייפון. הקוד נמצא בקישור הזה, אל תגלה לי אותו 🙂\n', fr: 'Je t’ai demandé de garder pour moi un code Temps d’écran sur l’iPhone. Le code se trouve dans ce lien, ne me le révèle pas 🙂\\n' }) + link; }
   gen.addEventListener('click', function () {
     link = 'https://hakelim.com/kelim/iphone/zman-masach/#k=' + enc(draw());
     out.hidden = false;
     $('ip-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg());
     $('ip-native').hidden = !navigator.share;
-    gen.textContent = '🎲 להגריל קוד אחר';
-    $('ip-done').textContent = 'הקוד הוגרל ונמצא בתוך הקישור. הוא לא מוצג לכם.';
+    gen.textContent = L10N({ he: '🎲 להגריל קוד אחר', fr: '🎲 Tirer un autre code' });
+    $('ip-done').textContent = L10N({ he: 'הקוד הוגרל ונמצא בתוך הקישור. הוא לא מוצג לכם.', fr: 'Le code a été tiré au sort et se trouve dans le lien. Il ne vous est pas affiché.' });
     use('draw');
   });
   $('ip-native').addEventListener('click', function () { navigator.share({ text: msg() }).catch(function () {}); });
   $('ip-copy').addEventListener('click', function () {
     var b = this;
-    (navigator.clipboard ? navigator.clipboard.writeText(msg()) : Promise.reject()).then(function () { b.textContent = 'הועתק ✓'; }, function () { b.textContent = 'לא הצלחתי להעתיק'; });
+    (navigator.clipboard ? navigator.clipboard.writeText(msg()) : Promise.reject()).then(function () { b.textContent = L10N({ he: 'הועתק ✓', fr: 'Copié ✓' }); }, function () { b.textContent = L10N({ he: 'לא הצלחתי להעתיק', fr: 'Copie impossible' }); });
   });
 })();

@@ -1,3 +1,4 @@
+var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
 // נתוני כרטיסי NVIDIA ויכולות CUDA – משותף לכלי התכנות (VRAM, Occupancy, השוואה).
 // המספרים מהמפרטים הרשמיים של NVIDIA. רוחב פס ב-GB/s, הספק בוואט.
 (function () {
@@ -50,7 +51,7 @@
   window.TICHNUT = {
     gpus: G.map(function (g) { return { name: g[0], arch: g[1], fam: g[2], year: g[3], cc: g[4], vram: g[5], bw: g[6], w: g[7] }; }),
     cc: CC,
-    fam: { geforce: 'GeForce (בית/גיימינג)', pro: 'תחנת עבודה', dc: 'שרת / ענן', edge: 'Jetson (קצה)' },
+    fam: { geforce: L10N({ he: 'GeForce (בית/גיימינג)', fr: 'GeForce (grand public/jeu)' }), pro: L10N({ he: 'תחנת עבודה', fr: 'Station de travail' }), dc: L10N({ he: 'שרת / ענן', fr: 'Serveur / cloud' }), edge: 'Jetson (' + L10N({ he: 'קצה', fr: 'embarqué' }) + ')' },
     load: function (k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     save: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
     used: function (t, how) { if (window.toolUsed) window.toolUsed(t, { how: how }); },

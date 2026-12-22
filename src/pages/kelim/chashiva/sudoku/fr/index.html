@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_sudoku_fr",
+ "title": "Sudoku en ligne gratuit : 4 niveaux, défi du jour et crayon",
+ "description": "Sudoku en ligne gratuit, sans publicité : quatre niveaux, une seule solution par grille, notes au crayon, indice et défi du jour, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Existe-t-il des sudokus à imprimer et pour les enfants ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page sudoku à imprimer (en hébreu) permet de choisir le niveau et jusqu'à 6 grilles par feuille, avec les solutions. La page sudoku pour enfants (en hébreu) propose des grilles 4×4 et 6×6 illustrées.\"}}, {\"@type\": \"Question\", \"name\": \"Quelles sont les règles du sudoku ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Remplissez la grille de façon que chaque ligne, chaque colonne et chaque carré 3×3 contienne les chiffres de 1 à 9, chacun exactement une fois.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre les niveaux ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En Facile et en Moyen, il y a plus de chiffres au départ et la grille se résout sans deviner. En Difficile et en Expert, il y en a moins et il faut réfléchir quelques coups à l'avance.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que le défi du jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une nouvelle grille chaque jour, identique pour tous les joueurs. Résolvez-la, entretenez votre série de jours et comparez avec vos amis.\"}}, {\"@type\": \"Question\", \"name\": \"La grille est-elle conservée si je ferme la page ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La grille est enregistrée sur le téléphone et vous pouvez y revenir quand vous voulez.\"}}, {\"@type\": \"Question\", \"name\": \"Comment résoudre un sudoku difficile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Utilisez les notes au crayon : écrivez dans chaque case les chiffres possibles, puis cherchez les paires nues, les paires pointantes et les X-Wing. L'explication complète se trouve plus haut sur la page.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de chiffres une grille contient-elle au départ ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une grille facile contient généralement de 36 à 45 chiffres donnés, une grille difficile en contient moins. Le minimum pour qu'une grille ait une solution unique est de 17.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il deviner au sudoku ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Chaque grille de l'outil a une solution unique, que l'on peut toujours atteindre par la seule logique.\"}}, {\"@type\": \"Question\", \"name\": \"Le sudoku est-il bon pour la mémoire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le sudoku entraîne la concentration et la pensée logique, et beaucoup y jouent chaque jour pour garder l'esprit vif. Il ne remplace pas un avis médical.\"}}, {\"@type\": \"Question\", \"name\": \"Qui a inventé le sudoku ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le casse-tête a été publié pour la première fois aux États-Unis en 1979 et a reçu son nom au Japon en 1984.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle technique faut-il à chaque niveau ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Au niveau Facile, chercher le candidat unique suffit. Au niveau Moyen, il faut aussi la place unique pour un chiffre. En Difficile et en Expert, il faut les notes au crayon et des techniques comme la paire nue et le X-Wing.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva.js\" defer></script><script src=\"/assets/chashiva-sudoku.js\" defer></script>",
+ "og_title": "Sudoku en ligne gratuit, défi du jour",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jeux de réflexion",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku en ligne gratuit</h1>
+  <p class="sub">Dans chaque ligne, chaque colonne et chaque carré 3×3, les chiffres de 1 à 9 apparaissent une seule fois. Chaque grille proposée ici a une solution unique.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Défi du jour</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Quatre niveaux</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" dir="ltr" aria-label="Grille de sudoku"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Crayon</button><button type="button" id="sd-erase">⌫ Effacer</button><button type="button" id="sd-undo">↶ Annuler</button><button type="button" id="sd-hint">💡 Indice</button><button type="button" id="sd-check">✓ Vérifier</button><button type="button" id="sd-new" hidden>🎲 Nouvelle grille</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>Comment jouer ?</summary><ul>
+    <li>Touchez une case vide, puis un chiffre en bas. Le petit nombre sous chaque chiffre indique combien il en manque encore.</li>
+    <li>« Crayon » : notez en petit plusieurs possibilités dans une case. Quand vous placez un chiffre, il s'efface tout seul des notes des cases voisines.</li>
+    <li>Un chiffre présent deux fois dans la même ligne, colonne ou carré s'affiche en rouge.</li>
+    <li>Facile et Moyen se résolvent sans deviner. En Difficile et Expert, il y a moins de chiffres et il faut réfléchir quelques coups à l'avance.</li>
+    <li>La grille est enregistrée sur le téléphone. Vous pouvez fermer la page et y revenir quand vous voulez.</li>
+  </ul></details>
+</div>
+
+<nav class="gr-links sd-links" aria-label="Autres types de sudoku"><a href="/kelim/chashiva/sudoku/fr/" aria-current="page">🔢 Sudoku du jour</a><a href="/kelim/chashiva/sudoku/kal/">Facile (en hébreu)</a><a href="/kelim/chashiva/sudoku/beinoni/">Moyen (en hébreu)</a><a href="/kelim/chashiva/sudoku/kashe/">Difficile et très difficile (en hébreu)</a><a href="/kelim/chashiva/sudoku/lehadpasa/">🖨 À imprimer (en hébreu)</a><a href="/kelim/chashiva/sudoku/yeladim/">🧒 Pour enfants (en hébreu)</a><a href="/kelim/chashiva/sudoku/pitaron/">🧩 Solveur de sudoku (en hébreu)</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Sudoku gratuit : règles, niveaux et conseils</h2>
+  <p>Le sudoku convient à tous les âges : aux enfants qui apprennent à raisonner comme aux adultes qui veulent quelques minutes de calme et de concentration. La grille est grande, confortable aussi sur téléphone, et aucune inscription n'est demandée.</p>
+  <h3>Les règles du jeu</h3>
+  <p>La grille est composée de 9 lignes, 9 colonnes et 9 carrés de 3×3. Il faut remplir les cases vides de façon que chaque ligne, chaque colonne et chaque carré contienne les chiffres de 1 à 9, chacun exactement une fois. Certains chiffres sont déjà inscrits au départ : ce sont les chiffres donnés. Chaque grille proposée ici a une solution unique.</p>
+  <h3>Comment on joue ici</h3>
+  <p>Touchez une case vide, puis un chiffre. En mode crayon, vous notez en petit plusieurs possibilités, qui s'effacent toutes seules quand un chiffre est placé dans la même ligne, colonne ou carré. Un chiffre en double s'affiche en rouge. Vous pouvez annuler, demander un indice et vérifier. Choisissez entre le défi du jour, identique pour tous les joueurs, et quatre niveaux : Facile, Moyen, Difficile et Expert.</p>
+  <h3>Conseils pour débutants</h3>
+  <p>Commencez par la ligne, la colonne ou le carré où il manque le moins de chiffres. Cherchez un chiffre qui n'a qu'une seule place possible dans un carré. En Facile et en Moyen, il n'y a jamais besoin de deviner ; en Difficile et en Expert, aidez-vous du crayon et réfléchissez quelques coups à l'avance.</p>
+  <h3>Pourquoi le sudoku fait du bien à la tête</h3>
+  <p>Le sudoku ne demande aucun calcul, seulement de la logique et de la patience. Il entraîne la concentration et l'anticipation, et peut aussi servir d'activité de début de cours. Vous débutez ? Choisissez le niveau Facile et montez d'un cran quand la grille vous paraît simple. Un défi du jour suffit pour prendre l'habitude.</p>
+  <h2>Comment résoudre un sudoku : les techniques, de la plus simple à la plus difficile</h2>
+  <p>La plupart des sudokus se résolvent avec seulement quatre techniques. <b>Candidat unique dans une case :</b> regardez une case et vérifiez quels chiffres figurent déjà dans sa ligne, sa colonne et son carré. S'il ne reste qu'un chiffre possible, c'est la réponse. <b>Place unique pour un chiffre :</b> choisissez un chiffre, par exemple le 7, et cherchez dans un carré où il peut encore se placer. S'il n'y a qu'une case, écrivez-le. <b>Paire nue :</b> si deux cases d'une même ligne n'acceptent que les deux mêmes chiffres, vous pouvez éliminer ces deux chiffres des autres cases de la ligne. <b>Paire pointante :</b> si, dans un carré, un chiffre ne peut apparaître que sur une seule ligne, vous pouvez l'éliminer de cette ligne dans les autres carrés. Les notes au crayon servent justement à cela : écrivez les petites possibilités dans les cases et effacez-les au fur et à mesure.</p>
+  <h3>Techniques pour les niveaux Difficile et Expert</h3>
+  <p>Aux niveaux élevés, il arrive qu'aucune case ne se résolve immédiatement. C'est là qu'aident des techniques comme le <b>triplet nu</b> (trois cases qui se partagent trois chiffres), le <b>X-Wing</b> (un chiffre qui n'a que deux places dans deux lignes, sur les mêmes colonnes, ce qui permet de l'éliminer du reste de ces colonnes) et la<b>chaîne</b>: on suppose un chiffre dans une case et on regarde où cela mène. Un bon sudoku se résout toujours par la logique, sans deviner. Chaque grille de l'outil a une solution unique.</p>
+  <h3>Un peu d'histoire : d'où vient le sudoku</h3>
+  <p>Le casse-tête est né aux États-Unis en 1979 sous le nom de Number Place et il est arrivé au Japon en 1984, où il a reçu le nom de sudoku (en japonais : « les chiffres doivent être uniques »). En 2004, des journaux britanniques ont commencé à le publier, et il est ensuite devenu le casse-tête le plus répandu au monde. Des mathématiciens ont prouvé qu'une grille doit contenir au moins 17 chiffres donnés pour avoir une solution unique.</p>
+  <h3>Pourquoi jouer au sudoku chaque jour</h3>
+  <p>Le sudoku entraîne la concentration, la mémoire de travail et la pensée logique, sans aucun calcul : les chiffres ne sont que des symboles, qu'on aurait pu remplacer par des lettres. Dix minutes par jour, c'est une bonne habitude : avant de dormir, pendant une pause au travail ou dans une file d'attente. Le défi du jour propose la même grille à tous, ce qui permet de comparer les temps entre amis et en famille.</p>
+  <h3>Sudoku en ligne ou application ?</h3>
+  <p>Beaucoup d'applications de sudoku affichent des publicités entre les grilles et exigent une inscription ou un abonnement pour les niveaux difficiles. Ici, tout est ouvert dans le navigateur, en français, sans publicité et sans compte. Vous pouvez ajouter la page à l'écran d'accueil du téléphone : elle s'ouvre alors comme une application.</p>
+  <h3>Sudoku pour les enfants et les débutants</h3>
+  <p>Pour une première partie, mieux vaut commencer au niveau Facile et ne chercher qu'un chiffre à la fois : par exemple, où manquent tous les 1 de la grille. Les enfants à partir de 7 ans environ peuvent résoudre seuls une grille facile, ce qui leur apprend la patience et l'autocorrection. En cas d'erreur, l'outil la signale et on peut réessayer sans tout recommencer. Les parents peuvent s'asseoir à côté et demander « Quel chiffre manque dans cette ligne ? » au lieu de donner la réponse.</p>
+  <p>Envie de quelque chose de plus reposant ? <a class="gold" href="/kelim/chashiva/tzviya-misparim/">Le coloriage par numéros (en hébreu)</a> à partir de n'importe quelle image, en ligne ou à imprimer.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Existe-t-il des sudokus à imprimer et pour les enfants ?</summary><p>Oui. La page<a href="/kelim/chashiva/sudoku/lehadpasa/">sudoku à imprimer (en hébreu)</a> permet de choisir le niveau et jusqu'à 6 grilles par feuille, avec les solutions. La page<a href="/kelim/chashiva/sudoku/yeladim/">sudoku pour enfants (en hébreu)</a> propose des grilles 4×4 et 6×6 illustrées.</p></details>
+  <details><summary>Quelles sont les règles du sudoku ?</summary><p>Remplissez la grille de façon que chaque ligne, chaque colonne et chaque carré 3×3 contienne les chiffres de 1 à 9, chacun exactement une fois.</p></details>
+  <details><summary>Quelle est la différence entre les niveaux ?</summary><p>En Facile et en Moyen, il y a plus de chiffres au départ et la grille se résout sans deviner. En Difficile et en Expert, il y en a moins et il faut réfléchir quelques coups à l'avance.</p></details>
+  <details><summary>Qu'est-ce que le défi du jour ?</summary><p>Une nouvelle grille chaque jour, identique pour tous les joueurs. Résolvez-la, entretenez votre série de jours et comparez avec vos amis.</p></details>
+  <details><summary>La grille est-elle conservée si je ferme la page ?</summary><p>Oui. La grille est enregistrée sur le téléphone et vous pouvez y revenir quand vous voulez.</p></details>
+  <details><summary>Comment résoudre un sudoku difficile ?</summary><p>Utilisez les notes au crayon : écrivez dans chaque case les chiffres possibles, puis cherchez les paires nues, les paires pointantes et les X-Wing. L'explication complète se trouve plus haut sur la page.</p></details>
+  <details><summary>Combien de chiffres une grille contient-elle au départ ?</summary><p>Une grille facile contient généralement de 36 à 45 chiffres donnés, une grille difficile en contient moins. Le minimum pour qu'une grille ait une solution unique est de 17.</p></details>
+  <details><summary>Faut-il deviner au sudoku ?</summary><p>Non. Chaque grille de l'outil a une solution unique, que l'on peut toujours atteindre par la seule logique.</p></details>
+  <details><summary>Le sudoku est-il bon pour la mémoire ?</summary><p>Le sudoku entraîne la concentration et la pensée logique, et beaucoup y jouent chaque jour pour garder l'esprit vif. Il ne remplace pas un avis médical.</p></details>
+  <details><summary>Qui a inventé le sudoku ?</summary><p>Le casse-tête a été publié pour la première fois aux États-Unis en 1979 et a reçu son nom au Japon en 1984.</p></details>
+  <details><summary>Quelle technique faut-il à chaque niveau ?</summary><p>Au niveau Facile, chercher le candidat unique suffit. Au niveau Moyen, il faut aussi la place unique pour un chiffre. En Difficile et en Expert, il faut les notes au crayon et des techniques comme la paire nue et le X-Wing.</p></details>
+</section>
+<!--/seo-txt-->

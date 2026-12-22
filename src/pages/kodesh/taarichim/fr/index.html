@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "taarichim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "taarichim_fr",
+ "title": "Calcul date bar mitsva et dates hébraïques : brit mila, deuil",
+ "description": "Calcul date bar mitsva et bat mitsva, brit mila, pidyon haben, fin de la shiva et des trente jours, yartsaït : un calculateur gratuit, en une seule page.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment calcule-t-on le jour de la brit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La brit a lieu le huitième jour après la naissance, le jour de la naissance étant le premier jour. Si le bébé est né après le coucher du soleil, on compte à partir du jour hébraïque suivant. Le calculateur le fait tout seul.\"}}, {\"@type\": \"Question\", \"name\": \"Comment connaître la date hébraïque de la bar mitsva ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez la date de naissance et indiquez si c’était avant ou après le coucher du soleil. Le calculateur affiche le jour hébraïque des 13 ans pour un garçon et des 12 ans pour une fille, aussi en date civile.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calcule-t-on la date du yartsaït ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez la date du décès et indiquez si c’était avant ou après le coucher du soleil : vous obtenez la date anniversaire en date hébraïque pour les années à venir.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on enregistrer les dates dans l’agenda ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Chaque date s’enregistre dans l’agenda du téléphone d’un clic.\"}}, {\"@type\": \"Question\", \"name\": \"Cela remplace-t-il une question au rabbin ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le calculateur aide à calculer et à planifier ; pour une question de halakha pratique, demandez au rabbin.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Cela fonctionne-t-il aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone et de l’ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/taarichim.js\" defer></script>",
+ "og_title": "Calcul de dates hébraïques pour le rabbin",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Calcul de dates hébraïques",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calcul date bar mitsva : calculateur de dates hébraïques pour le rabbin et la famille</h1>
+  <p class="sub">Brit mila, pidyon haben, bar et bat mitsva, shiva, trente jours, yartsaït et coucher du soleil. Tout sur une page, en date hébraïque et en date civile.</p>
+</header>
+<div class="tool" id="taarichim">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-for="lida">Naissance</button>
+    <button type="button" role="tab" aria-selected="false" data-for="avel">Deuil et yartsaït</button>
+    <button type="button" role="tab" aria-selected="false" data-for="shkia">Coucher du soleil</button>
+  </div>
+  <form class="panel lead-form" data-pane="lida" novalidate>
+    <div class="field"><span class="label">Qui est né ?</span><div class="radios"><label><input type="radio" name="sex" value="boy" checked> Garçon</label><label><input type="radio" name="sex" value="girl"> Fille</label></div></div>
+    <div class="field"><label for="l-date">Date de naissance (civile)</label><input id="l-date" name="date" type="date" required></div>
+    <div class="field"><label for="l-time">À quelle heure ? <span class="opt">(facultatif, si vous la connaissez)</span></label><input id="l-time" name="time" type="time"></div>
+    <div class="field"><span class="label">La naissance a-t-elle eu lieu avant ou après le coucher du soleil ?</span><div class="radios"><label><input type="radio" name="when" value="before" checked> Avant le coucher du soleil (de jour)</label><label><input type="radio" name="when" value="after"> Après le coucher du soleil (de nuit)</label></div></div>
+    <div class="field"><label for="l-pl">Où ? <span class="opt">(le coucher du soleil varie un peu selon le lieu)</span></label><select id="l-pl" data-place><option value="31.778,35.235" data-city="Jérusalem">Jérusalem</option><option value="32.08,34.78" data-city="Tel-Aviv">Tel-Aviv</option><option value="32.084,34.834" data-city="Bnei Brak">Bnei Brak</option><option value="32.79,34.99" data-city="Haïfa">Haïfa</option><option value="31.25,34.79" data-city="Beer-Chéva">Beer-Chéva</option><option value="31.8,34.65" data-city="Ashdod">Ashdod</option><option value="32.33,34.86" data-city="Netanya">Netanya</option><option value="31.9,35.01" data-city="Modiin">Modiin</option><option value="32.965,35.496" data-city="Safed">Safed</option><option value="32.79,35.53" data-city="Tibériade">Tibériade</option><option value="32.105,35.18" data-city="Ariel">Ariel</option><option value="31.53,35.1" data-city="Hébron et Kiryat Arba">Hébron et Kiryat Arba</option><option value="29.557,34.952" data-city="Eilat">Eilat</option><option value="gps">Ma position (depuis le téléphone)</option></select></div>
+    <label class="check"><input type="checkbox" name="cs"> <span>Né par césarienne</span></label>
+    <button class="btn btn-gold btn-block" type="submit">Calculer</button>
+  </form>
+  <form class="panel lead-form" data-pane="avel" novalidate hidden>
+    <div class="field"><label for="a-date">Date du décès (civile)</label><input id="a-date" name="date" type="date" required></div>
+    <div class="field"><label for="a-time">À quelle heure ? <span class="opt">(facultatif, si vous la connaissez)</span></label><input id="a-time" name="time" type="time"></div>
+    <div class="field"><span class="label">Le décès a-t-il eu lieu avant ou après le coucher du soleil ?</span><div class="radios"><label><input type="radio" name="when" value="before" checked> Avant le coucher du soleil (de jour)</label><label><input type="radio" name="when" value="after"> Après le coucher du soleil (de nuit)</label></div></div>
+    <div class="field"><label for="a-pl">Où ? <span class="opt">(le coucher du soleil varie un peu selon le lieu)</span></label><select id="a-pl" data-place><option value="31.778,35.235" data-city="Jérusalem">Jérusalem</option><option value="32.08,34.78" data-city="Tel-Aviv">Tel-Aviv</option><option value="32.084,34.834" data-city="Bnei Brak">Bnei Brak</option><option value="32.79,34.99" data-city="Haïfa">Haïfa</option><option value="31.25,34.79" data-city="Beer-Chéva">Beer-Chéva</option><option value="31.8,34.65" data-city="Ashdod">Ashdod</option><option value="32.33,34.86" data-city="Netanya">Netanya</option><option value="31.9,35.01" data-city="Modiin">Modiin</option><option value="32.965,35.496" data-city="Safed">Safed</option><option value="32.79,35.53" data-city="Tibériade">Tibériade</option><option value="32.105,35.18" data-city="Ariel">Ariel</option><option value="31.53,35.1" data-city="Hébron et Kiryat Arba">Hébron et Kiryat Arba</option><option value="29.557,34.952" data-city="Eilat">Eilat</option><option value="gps">Ma position (depuis le téléphone)</option></select></div>
+    <div class="field"><label for="a-kv">Date de l’inhumation <span class="opt">(facultatif ; sans elle, on prend le jour du décès)</span></label><input id="a-kv" name="kvura" type="date"></div>
+    <button class="btn btn-gold btn-block" type="submit">Calculer</button>
+  </form>
+  <form class="panel lead-form" data-pane="shkia" novalidate hidden>
+    <div class="field"><label for="s-date">Date</label><input id="s-date" name="date" type="date" required></div>
+    <div class="field"><label for="s-pl">Où ? <span class="opt">(le coucher du soleil varie un peu selon le lieu)</span></label><select id="s-pl" data-place><option value="31.778,35.235" data-city="Jérusalem">Jérusalem</option><option value="32.08,34.78" data-city="Tel-Aviv">Tel-Aviv</option><option value="32.084,34.834" data-city="Bnei Brak">Bnei Brak</option><option value="32.79,34.99" data-city="Haïfa">Haïfa</option><option value="31.25,34.79" data-city="Beer-Chéva">Beer-Chéva</option><option value="31.8,34.65" data-city="Ashdod">Ashdod</option><option value="32.33,34.86" data-city="Netanya">Netanya</option><option value="31.9,35.01" data-city="Modiin">Modiin</option><option value="32.965,35.496" data-city="Safed">Safed</option><option value="32.79,35.53" data-city="Tibériade">Tibériade</option><option value="32.105,35.18" data-city="Ariel">Ariel</option><option value="31.53,35.1" data-city="Hébron et Kiryat Arba">Hébron et Kiryat Arba</option><option value="29.557,34.952" data-city="Eilat">Eilat</option><option value="gps">Ma position (depuis le téléphone)</option></select></div>
+    <button class="btn btn-gold btn-block" type="submit">Calculer</button>
+  </form>
+  <div id="t-out" aria-live="polite" hidden></div>
+  <p class="disclaimer">Le calculateur aide à calculer et à planifier. Pour toute question de halakha pratique, et dans les cas limites (crépuscule, Adar d’une année embolismique, fête pendant le deuil), demandez au rabbin.</p>
+  <p class="disclaimer">Il manque un calcul ? <a class="gold" href="/kelim/bakasha/">Écrivez-moi (en hébreu)</a>, et je l’ajouterai.</p>
+</div>
+<script>document.addEventListener('DOMContentLoaded',function(){var t=new Date(),v=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');var s=document.getElementById('s-date');if(s&&!s.value)s.value=v;});</script>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Toutes les dates du cycle de la vie, au même endroit</h2>
+  <p>Quand a lieu la brit, quand est le pidyon haben, quand tombe la bar mitsva en date hébraïque, quand se lève-t-on de la shiva, quand finissent les trente jours et quand est le yartsaït dans les années à venir. Au lieu de compter les jours sur un calendrier, vous saisissez une date et obtenez toutes les réponses, en date hébraïque et en date civile.</p>
+  <h3>Avant ou après le coucher du soleil</h3>
+  <p>Dans le judaïsme, le jour commence au coucher du soleil. Un bébé né après le coucher du soleil, ou un décès survenu après le coucher du soleil, comptent pour le jour hébraïque suivant. C’est pourquoi le calculateur demande si c’était avant ou après le coucher du soleil, et calcule l’heure du coucher selon votre ville ou selon la position de votre téléphone.</p>
+  <h3>Brit mila, pidyon haben et bar mitsva</h3>
+  <p>Le calculateur indique la date du brit mila au huitième jour, celle du pidyon haben, et le jour de la bar mitsva et de la bat mitsva en date hébraïque. Une case permet aussi d’indiquer une naissance par césarienne.</p>
+  <h3>Shiva, trente jours et yartsaït</h3>
+  <p>Vous saisissez la date du décès et celle de l’inhumation, et vous obtenez la fin de la shiva, la fin des trente jours et le yartsaït pour les années à venir, avec enregistrement dans l’agenda. Le calculateur aide à planifier. Pour une question de halakha pratique et dans les cas limites, comme le crépuscule ou Adar d’une année embolismique, demandez au rabbin.</p>
+  <p>Vous voulez seulement connaître la date hébraïque d’aujourd’hui, ou convertir une date civile en date hébraïque et inversement ? Il y a <a class="gold" href="/kodesh/taarich-ivri/fr/">la date hébraïque et la conversion de dates</a>, et un calendrier mensuel avec fêtes et paracha : <a class="gold" href="/kodesh/luach-ivri/fr/">le calendrier hébraïque et civil</a>.</p>
+  <h3>Un calculateur de dates hébraïques, pas seulement pour les rabbins</h3>
+  <p>Le calculateur répond aux questions qui reviennent dans le cycle de la vie : quel jour tombe la brit si le bébé est né après le coucher du soleil, quand est le pidyon haben, quand tombe la bar ou la bat mitsva selon la date hébraïque, et quand sont les trente jours et le yartsaït. Vous saisissez une date civile et une heure, et il la convertit en date hébraïque et ajoute les jours selon les règles habituelles, avec la date civile de chacun. Dans tous les cas compliqués (naissance proche du coucher du soleil, crépuscule ou cas particuliers), demandez à un rabbin ; le calculateur indique quand il vaut la peine de demander. Pour la date hébraïque du jour et la conversion générale : <a class="gold" href="/kodesh/taarich-ivri/fr/">date hébraïque d’aujourd’hui</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment calcule-t-on le jour de la brit ?</summary><p>La brit a lieu le huitième jour après la naissance, le jour de la naissance étant le premier jour. Si le bébé est né après le coucher du soleil, on compte à partir du jour hébraïque suivant. Le calculateur le fait tout seul.</p></details>
+  <details><summary>Comment connaître la date hébraïque de la bar mitsva ?</summary><p>Saisissez la date de naissance et indiquez si c’était avant ou après le coucher du soleil. Le calculateur affiche le jour hébraïque des 13 ans pour un garçon et des 12 ans pour une fille, aussi en date civile.</p></details>
+  <details><summary>Comment calcule-t-on la date du yartsaït ?</summary><p>Saisissez la date du décès et indiquez si c’était avant ou après le coucher du soleil : vous obtenez la date anniversaire en date hébraïque pour les années à venir.</p></details>
+  <details><summary>Peut-on enregistrer les dates dans l’agenda ?</summary><p>Oui. Chaque date s’enregistre dans l’agenda du téléphone d’un clic.</p></details>
+  <details><summary>Cela remplace-t-il une question au rabbin ?</summary><p>Non. Le calculateur aide à calculer et à planifier ; pour une question de halakha pratique, demandez au rabbin.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Cela fonctionne-t-il aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone et de l’ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

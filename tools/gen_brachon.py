@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """בונה את assets/brachon-data.js מתוך tools/brachon-source.json (הנוסחים מספריא, בלי שינוי).
 
-השינוי היחיד במילים: שם ה' נכתב ה' (כי הברכון מודפס), למשל לַיהֹוָה ← לַה'.
+השינוי היחיד במילים: שם ה' נכתב ה' (כי הברכון מודפס), למשל לַיי ← לַה'.
 תגיות: נשארות רק b, small, big, br. כל השאר יורד (התוכן שבתוכן נשאר).
 הבדיקה שהפלט זהה למקור: node tools/check_brachon.js
 מריצים:  python tools/gen_brachon.py  ואז  python build.py
@@ -11,7 +11,7 @@ import json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = json.loads((ROOT / "tools" / "brachon-source.json").read_text(encoding="utf-8"))
 
-MARKS = "֑-ֽֿ-ׇ"  # ניקוד וטעמים, בלי המקף העברי (־), כדי ש-אֶת־יְהֹוָה יתפצל
+MARKS = "֑-ֽֿ-ׇ"  # ניקוד וטעמים, בלי המקף העברי (־), כדי ש-אֶת־יי יתפצל
 # מילה = אותיות עבריות, ניקוד וטעמים, גרש ומקף "קשיח" (‑) שמופיע ב-יְ‑יָ
 WORD = re.compile(r"[א-ת" + MARKS + r"‑]+")
 PREFIX = set("ובלכמש")
@@ -21,7 +21,7 @@ def name_fix(word):
     """אם המילה היא שם ה' (עם אותיות שימוש לפניה) מחזיר את האותיות שלפני + ה'. אחרת – את המילה כמו שהיא."""
     letters = [(i, ch) for i, ch in enumerate(word) if "א" <= ch <= "ת"]
     cons = "".join(ch for _, ch in letters)
-    for core in ("יהוה", "יי"):
+    for core in ("יי", "יי"):
         if cons.endswith(core):
             pre = cons[: -len(core)]
             if len(pre) <= 2 and all(c in PREFIX for c in pre):

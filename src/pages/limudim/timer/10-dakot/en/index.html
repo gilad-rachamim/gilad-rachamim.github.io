@@ -1,0 +1,153 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "timer",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "timer_en",
+ "title": "10 minute timer online: countdown with a ring | Study tools",
+ "description": "10 minute timer online, free: a ten-minute countdown in one tap, with a ring and full screen. For a short workout, daily reading, a class quiz or cooking.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-shaon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I start a 10 minute timer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The timer on this page is already set to ten minutes. Tap \\\"Start\\\", and it rings at the end.\"}}, {\"@type\": \"Question\", \"name\": \"How long does pasta take to cook?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Most dry pasta: 8 to 12 minutes. The exact time is written on the package.\"}}, {\"@type\": \"Question\", \"name\": \"Why ten minutes a day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is enough to make progress and short enough to do every day. Consistency matters more than length.\"}}, {\"@type\": \"Question\", \"name\": \"Does the timer keep running when the screen is off?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Time is measured by the device clock, so the count is correct even if the screen turns off or you switch to another app. To hear a ring with the screen off, turn on \\\"Notifications\\\" in the settings.\"}}, {\"@type\": \"Question\", \"name\": \"Is the timer free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up and no ads. Open the page on a phone or computer and start.\"}}, {\"@type\": \"Question\", \"name\": \"Can I change the time?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Use the time buttons at the top, \\\"+ 1 min\\\", or the hours, minutes and seconds fields in the settings.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-en.js\" defer></script><script src=\"/assets/limudim-shaon-en.js\" defer></script>",
+ "og_title": "10 minute timer: starts with one tap, free",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Timer",
+   "/limudim/timer/en/"
+  ],
+  [
+   "10 minute timer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>10 minute timer</h1>
+  <p class="sub">Ten minutes, ready to go. Tap "Start" and hear a ring at the end.</p>
+</header>
+
+<div class="tool">
+  <div class="modes tk-tabs hide-focus" role="group" aria-label="Which clock">
+    <button type="button" data-kind="ft" aria-pressed="true">⏲ Timer</button><button type="button" data-kind="sw" aria-pressed="false">⏱ Stopwatch</button><button type="button" data-kind="pomo" aria-pressed="false">📚 Pomodoro study timer</button>
+  </div>
+
+  <div id="tk-ft" role="group" aria-label="Timer">
+    <div class="modes hide-focus" role="group" aria-label="How long">
+      <button type="button" data-mins="1">1 min</button><button type="button" data-mins="3">3 min</button><button type="button" data-mins="5">5 min</button><button type="button" data-mins="10">10 min</button><button type="button" data-mins="15">15 min</button><button type="button" data-mins="20">20 min</button><button type="button" data-mins="30">30 min</button><button type="button" data-mins="45">45 min</button><button type="button" data-mins="60">1 hour</button>
+    </div>
+    <div class="clock" id="ft-clock" data-preset="600" style="margin-top:.8rem">
+      <div class="lbl" id="ft-lbl">Timer</div>
+      <div class="t" id="ft-t">05:00</div>
+      <div class="ring"><i id="ft-ring"></i></div>
+    </div>
+    <p class="vh" id="ft-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="ft-go">Start ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="ft-plus">+ 1 min</button><button class="btn btn-line btn-sm" type="button" id="ft-reset">Reset</button><button class="btn btn-line btn-sm" type="button" data-full>Full screen</button></div>
+    <div class="panel hide-focus">
+      <div class="ft-hms">
+        <div class="field"><label for="ft-h">Hours</label><input id="ft-h" type="number" min="0" max="99" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-m">Minutes</label><input id="ft-m" type="number" min="0" max="999" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-s">Seconds</label><input id="ft-s" type="number" min="0" max="59" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="ft-label">What is the timer for? <span class="opt">(optional)</span></label>
+        <input id="ft-label" type="text" maxlength="60" placeholder="For example: the cake in the oven"></div>
+      <div class="checks"><label><input type="checkbox" id="ft-sound"> Ring when time is up</label></div>
+      <button class="btn btn-line btn-sm" type="button" id="ft-notif" style="justify-self:start">Turn on notifications (also when the screen is off)</button>
+      <p class="note">The timer counts by the clock, so the time stays correct even if you close the page and come back. To hear the ring on time, it is safest to keep the screen on. While the timer runs, the page asks the screen not to turn off.</p>
+    </div>
+  </div>
+
+  <div id="tk-sw" role="group" aria-label="Stopwatch" hidden>
+    <div class="clock" id="sw-clock">
+      <div class="lbl" id="sw-lbl">Stopwatch</div>
+      <div class="t long" id="sw-t"><span id="sw-main">00:00</span><small id="sw-cs">.00</small></div>
+    </div>
+    <p class="vh" id="sw-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="sw-go">Start ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="sw-lap" disabled>🏁 Lap</button><button class="btn btn-line btn-sm" type="button" id="sw-reset" disabled>Reset</button><button class="btn btn-line btn-sm" type="button" data-full>Full screen</button></div>
+    <div id="sw-laps"></div>
+    <div class="share-row hide-focus" id="sw-share" hidden>
+      <a class="btn btn-gold btn-sm" href="#" id="sw-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the results</a>
+      <button class="btn btn-line btn-sm" type="button" id="sw-copy">Copy</button>
+    </div>
+    <p class="note hide-focus" style="margin-top:1rem">"Lap" saves a split time without stopping the clock. The stopwatch keeps running even if you close the page and come back.</p>
+  </div>
+
+  <div id="tk-pomo" role="group" aria-label="Pomodoro study timer" hidden>
+    <div class="panel hide-focus">
+      <div class="field"><label for="tm-why">Why am I studying? <span class="opt">(one sentence of your own, shown in front of you)</span></label>
+        <input id="tm-why" type="text" maxlength="120" placeholder="For example: to pass the exam and help people"></div>
+      <div class="modes" role="group" aria-label="Round length">
+        <button type="button" data-mode="25"><span dir="ltr">25 / 5</span></button><button type="button" data-mode="50"><span dir="ltr">50 / 10</span></button><button type="button" data-mode="15"><span dir="ltr">15 / 3</span> (hard day)</button><button type="button" data-mode="custom">Other</button>
+      </div>
+      <div class="row2" id="tm-custom" hidden>
+        <div class="field"><label for="tm-cf">Study minutes</label><input id="tm-cf" type="number" min="1" max="180" inputmode="numeric"></div>
+        <div class="field"><label for="tm-cb">Break minutes</label><input id="tm-cb" type="number" min="1" max="60" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="clock" id="tm-clock" style="margin-top:1rem" aria-live="off">
+      <div class="lbl" id="tm-lbl">Study time</div>
+      <div class="t" id="tm-t">25:00</div>
+      <div class="why" id="tm-whyshow"></div>
+      <div class="ring"><i id="tm-ring"></i></div>
+      <div class="dots" id="tm-dots" role="img" aria-label="Rounds"></div>
+    </div>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="tm-go">Start studying ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="tm-skip">Skip ⏭</button><button class="btn btn-line btn-sm" type="button" id="tm-reset">Start over</button><button class="btn btn-line btn-sm" type="button" id="tm-full">Focus screen (hide everything else)</button></div>
+
+    <div class="panel hide-focus">
+      <h3>Settings</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="tm-sound"> Ring at the end of each stage</label>
+        <label><input type="checkbox" id="tm-wake"> Keep the screen on while studying</label>
+        <label><input type="checkbox" id="tm-noise"> Quiet background noise for focus</label>
+        <label><input type="checkbox" id="tm-auto"> After the break, start studying automatically</label>
+      </div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-notif" style="justify-self:start">Turn on notifications (also when the screen is off)</button>
+      <p class="note">When the screen is off, the phone sometimes puts the page to "sleep". The timer counts by the clock, so the time is always correct when you return. To hear a ring even with the screen off: turn on notifications, and on Android the background noise also helps the page stay awake. Safest: keep the screen on.</p>
+    </div>
+
+    <div class="panel hide-focus">
+      <h3>How much you studied</h3>
+      <p class="hk-strip" data-hk="timer" data-goal="5" data-tool="timer" data-what="Study" hidden></p>
+      <div class="stat3"><div><b id="tm-s-today">0</b><span>Minutes today</span></div><div><b id="tm-s-n">0</b><span>Rounds today</span></div><div><b id="tm-s-week">0</b><span>Minutes this week</span></div></div>
+      <div id="tm-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="hide-focus">
+    <div class="local-note"><span>🔒</span><span>Everything is saved only on this device.</span></div>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="טיימר אונליין בחינם: טיימר לכל משך, שעון עצר ופומודורו לStudyים" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend on WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/">All study tools (Hebrew)</a> · Free · No sign-up</p>
+  </div>
+</div>
+<nav class="gr-links tm-links" aria-label="More timers"><a href="/limudim/timer/en/">⏲ Timer for any length</a><a href="/limudim/timer/daka/en/">1 minute timer</a><a href="/limudim/timer/2-dakot/en/">2 minute timer</a><a href="/limudim/timer/3-dakot/en/">3 minute timer</a><a href="/limudim/timer/5-dakot/en/">5 minute timer</a><a href="/limudim/timer/10-dakot/en/" aria-current="page">10 minute timer</a><a href="/limudim/timer/15-dakot/">15 minute timer (Hebrew)</a><a href="/limudim/timer/20-dakot/">20 minute timer (Hebrew)</a><a href="/limudim/timer/30-dakot/">30 minute timer (Hebrew)</a><a href="/limudim/shaon-etzer/en/">⏱ Stopwatch</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">10 minute timer: enough to build a habit</h2>
+  <p>Ten minutes is the classic time for a daily habit: enough to make real progress, and short enough to do every day. The timer here is set to 10:00. Tap "Start", the circle fills up, and it rings at the end. The count stays accurate even when the screen turns off.</p>
+  <h3>Ten minutes of reading or study</h3>
+  <p>Someone who reads ten minutes every evening finishes several books a year. Students who review for ten minutes after each school day remember far more than after one night before the exam. The trick is consistency: same hour, same place, and the timer says when you may stop.</p>
+  <h3>A ten-minute workout</h3>
+  <p>A short, effective home workout: rounds of 40 seconds of work and 20 seconds of rest, ten rounds. Or ten minutes of brisk walking after a meal. To time every round, use the <a href="/limudim/shaon-etzer/en/">the stopwatch</a> that saves laps.</p>
+  <h3>In class</h3>
+  <p>Ten minutes for a short quiz, group work or writing a paragraph. The teacher projects the timer in full screen, and students see how much time is left without asking. When something takes longer, "+ 1 min" adds time without stopping.</p>
+  <h3>In the kitchen and at home</h3>
+  <p>Ten minutes is about the time it takes to cook regular pasta, soak couscous, or let dough rest. At home it is a one-room cleaning sprint. For nearby times: <a href="/limudim/timer/5-dakot/en/">5 minute timer</a> and a<a href="/limudim/timer/15-dakot/">15 minute timer (Hebrew)</a>.</p>
+  <h3>Ten minutes of planning</h3>
+  <p>Before a busy day, ten minutes of planning saves an hour of chaos. Write down three important tasks, put them in order, and decide what will not be done today. Planning with a timer leaves no room to drift: ten minutes, then start working on the first item on the list.</p>
+  <h3>Ten minutes before sleep</h3>
+  <p>Ten minutes of reading a printed book, without a screen, helps you fall asleep. Start the timer, put the phone far from the bed, and when it rings, turn off the light.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I start a 10 minute timer?</summary><p>The timer on this page is already set to ten minutes. Tap "Start", and it rings at the end.</p></details>
+  <details><summary>How long does pasta take to cook?</summary><p>Most dry pasta: 8 to 12 minutes. The exact time is written on the package.</p></details>
+  <details><summary>Why ten minutes a day?</summary><p>It is enough to make progress and short enough to do every day. Consistency matters more than length.</p></details>
+  <details><summary>Does the timer keep running when the screen is off?</summary><p>Yes. Time is measured by the device clock, so the count is correct even if the screen turns off or you switch to another app. To hear a ring with the screen off, turn on "Notifications" in the settings.</p></details>
+  <details><summary>Is the timer free?</summary><p>Yes. Free, with no sign-up and no ads. Open the page on a phone or computer and start.</p></details>
+  <details><summary>Can I change the time?</summary><p>Yes. Use the time buttons at the top, "+ 1 min", or the hours, minutes and seconds fields in the settings.</p></details>
+</section>
+<!--/seo-txt-->

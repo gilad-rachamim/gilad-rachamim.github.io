@@ -33,3 +33,7 @@
   .ms-tbl input[dir=ltr]{font-size:.7rem;padding:2px 0;letter-spacing:-.02em}
 }
 @media screen and (max-width:340px){.ms-tbl th{font-size:.64rem}}
+.dz-thumbs{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.dz-thumbs button svg{display:block;width:100%;height:auto;aspect-ratio:400/520}
+#dz-svg:empty{aspect-ratio:400/520}
+nav.chips .chip{display:inline-flex;align-items:center;min-height:28px}

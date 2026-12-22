@@ -1,0 +1,284 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kehila_trempim_fr",
+ "title": "Covoiturage entre voisins : qui passe près de chez vous ? | Les outils de Gilad Rachamim",
+ "description": "Covoiturage entre voisins, projet solidaire : les conducteurs publient leur trajet, les passagers voient qui passe près d’eux et envoient une demande.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><link rel=\"stylesheet\" href=\"/assets/kehila-trempim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien coûte un trajet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le conducteur choisit : gratuit, ou participation à l’essence à 1 ₪ le km, avec un plafond à 1,5 fois ce tarif. Un calculateur selon la distance est disponible.\"}}, {\"@type\": \"Question\", \"name\": \"Quand mon numéro est-il visible ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Seulement après que vous avez accepté un passager, ou qu’on vous a accepté.\"}}, {\"@type\": \"Question\", \"name\": \"Comment se connecter ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Avec un compte Google, en un clic et sans mot de passe.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce un service de transport ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il met en relation des personnes qui font de toute façon le trajet. La participation ne couvre que les frais d’essence.\"}}, {\"@type\": \"Question\", \"name\": \"Comment être averti quand quelqu’un passe sur ma route ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cherchez un trajet, et si personne ne le propose encore, touchez « Prévenez-moi ». Quand un conducteur publie un trajet qui passe près de chez vous, une notification arrive sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Comment installer le covoiturage sur le téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sur Android, touchez « Installer » sur la page. Sur iPhone : le bouton Partager de Safari, « Sur l’écran d’accueil », puis ouvrez-le depuis l’écran d’accueil et activez les notifications. Gratuit et sans boutique d’applications.\"}}, {\"@type\": \"Question\", \"name\": \"Comment publier un trajet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Touchez « Publier un trajet », indiquez le départ, l’arrivée et l’heure, ou dictez le trajet à voix haute (en hébreu). Vous pouvez aussi enregistrer un planning fixe.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il s’inscrire pour voir les trajets ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le tableau ouvert du quartier est gratuit et sans inscription : prénom, secteur, heure et places. La connexion avec un compte Google, en un clic, n’est demandée que pour publier un trajet ou demander une place.\"}}, {\"@type\": \"Question\", \"name\": \"Qui peut utiliser le covoiturage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Uniquement les personnes de 18 ans et plus. Chacun voyage sous sa propre responsabilité, et le conducteur décide toujours s’il prend un passager.\"}}]}</script>",
+ "foot": "<script src=\"https://accounts.google.com/gsi/client\" async defer></script><script src=\"/assets/kehila-trempim-fr.js\" defer></script>",
+ "og_title": "Covoiturage entre voisins : qui roule aujourd’hui près de chez vous ?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "כלים לקהילה ולבית הכנסת",
+   "/kelim/kehila/"
+  ],
+  [
+   "Covoiturage",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Covoiturage entre voisins : qui passe près de chez vous aujourd’hui ?</h1>
+  <p class="sub">Vous faites ce trajet de toute façon, et vous avez une place libre dans la voiture. Un voisin a justement besoin de ce trajet. Publiez le trajet une seule fois, et le site le montre à ceux qui sont sur votre route. On économise de l’essence, on retire des voitures de la route, et on fait un ‘hessed (acte de bonté).</p>
+  <div class="tp-stats" id="tp-stats" aria-live="polite"></div>
+</header>
+
+<div class="tool">
+  <!-- נסיעה אחת מקישור ששיתפו (?r=) -->
+  <section class="kh-sec tp-one" id="tp-one" hidden></section>
+
+  <!-- האפליקציה: חיפוש ופרסום פתוחים לכולם; כניסה רק כשמבקשים, מפרסמים או שומרים -->
+  <section id="tp-app">
+    <div class="tp-me" id="tp-me" hidden></div>
+    <div class="tp-rank" id="tp-rank" hidden></div>
+    <div class="tp-cert" id="tp-cert" hidden>
+      <canvas id="tp-cert-canvas" width="1200" height="1500" aria-label="Diplôme d’honneur"></canvas>
+      <div class="acts"><button class="btn btn-gold btn-sm" type="button" id="tp-cert-share">Partager sur WhatsApp</button><button class="btn btn-line btn-sm" type="button" id="tp-cert-dl">Télécharger l’image</button><button class="btn btn-line btn-sm" type="button" id="tp-cert-x">Fermer</button></div>
+    </div>
+
+    <form class="k-form" id="tp-profile" novalidate hidden>
+      <b class="tp-title">On démarre dans un instant</b>
+      <p class="kh-hint">Le téléphone n’est visible qu’après l’acceptation d’un trajet (par vous ou par le conducteur), pour que vous puissiez vous parler sur WhatsApp.</p>
+      <div class="kh-two">
+        <div class="field"><label for="pf-name">Prénom</label><input id="pf-name" type="text" maxlength="40" autocomplete="name"></div>
+        <div class="field"><label for="pf-phone">Téléphone (WhatsApp)</label><input id="pf-phone" type="tel" maxlength="14" inputmode="tel" placeholder="050-0000000" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="pf-paybox">Lien PayBox <span class="opt">(pour les conducteurs, facultatif. Bit fonctionne avec le numéro de téléphone)</span></label><input id="pf-paybox" type="text" maxlength="200" placeholder="https://payboxapp.page.link/..." dir="ltr"></div>
+      <details class="tp-rules"><summary>Les règles, en bref</summary>
+        <ul>
+          <li>Réservé aux plus de 18 ans.</li>
+          <li>Le paiement est une participation aux frais d’essence, selon un barème fixe (1 ₪ le km, avec un plafond à 1,5 fois ce tarif). Ce n’est pas un service de transport payant.</li>
+          <li>Partage de taxi : on voyage dans un taxi agréé avec compteur et on se partage le montant affiché. Celui qui commande le taxi ne gagne rien. Ce n’est pas du transport rémunéré.</li>
+          <li>Le conducteur décide s’il prend le passager, gratuitement ou avec participation.</li>
+          <li>Indiquez à un proche avec qui vous voyagez et quand. Quelque chose vous semble anormal ? Ne montez pas, et signalez-le.</li>
+          <li>Le site met des personnes en relation et n’est pas responsable du trajet lui-même. Chacun conduit et voyage sous sa propre responsabilité.</li>
+        </ul>
+        <p><a href="/kelim/kehila/trempim/pratiut/" target="_blank">Confidentialité et conditions d’utilisation complètes (en hébreu)</a></p>
+      </details>
+      <label class="tp-check"><input type="checkbox" id="pf-board" checked> Afficher mon prénom au tableau d’honneur</label>
+      <label class="tp-check"><input type="checkbox" id="pf-agree"> J’ai plus de 18 ans et j’accepte les règles</label>
+      <button class="btn btn-gold" type="submit">Enregistrer et commencer</button>
+      <p class="res" id="pf-msg" aria-live="polite"></p>
+    </form>
+
+    <div id="tp-main">
+      <div id="tp-push-slot"></div>
+      <div class="kh-chips tp-tabs" role="tablist">
+        <button type="button" data-tab="ride" class="on">🙋 Je cherche un trajet</button>
+        <button type="button" data-tab="drive">🚗 Publier un trajet</button>
+        <button type="button" data-tab="inbox">📬 Demandes <span class="tp-badge" id="tp-badge" hidden></span></button>
+      </div>
+
+      <!-- טרמפיסט -->
+      <section class="tp-pane" data-pane="ride">
+        <form class="k-form" id="rd-form" novalidate>
+          <div class="field tp-ac"><label for="rd-from">Où venir vous chercher ?</label>
+            <div class="tp-row"><input id="rd-from" type="text" autocomplete="off" placeholder="Rue et numéro, ville"><button class="btn btn-line btn-sm" type="button" id="rd-here">Ma position</button></div></div>
+          <div class="field tp-ac"><label for="rd-to">Destination ?</label><input id="rd-to" type="text" autocomplete="off" placeholder="Rue, lieu ou ville"></div>
+          <div class="field"><span class="label">Quand ?</span>
+            <div class="kh-chips" id="rd-when"><button type="button" data-w="today" class="on">Aujourd’hui</button><button type="button" data-w="tomorrow">Demain</button><button type="button" data-w="week">Toute la semaine</button></div></div>
+          <div class="field"><span class="label">Quelle distance à pied jusqu’au point de prise en charge ?</span>
+            <div class="kh-chips" id="rd-radius"><button type="button" data-r="1">Jusqu’à 1 km</button><button type="button" data-r="2" class="on">Jusqu’à 2 km</button><button type="button" data-r="4">Jusqu’à 4 km</button></div></div>
+          <button class="btn btn-gold" type="submit">Qui passe par chez moi ?</button>
+          <p class="res" id="rd-msg" aria-live="polite"></p>
+        </form>
+        <div id="rd-list" class="kh-sec"></div>
+        <div id="rd-wants" class="kh-sec tp-mywants" hidden></div>
+      </section>
+
+      <!-- נהג -->
+      <section class="tp-pane" data-pane="drive" hidden>
+        <div class="tp-fast">
+          <button class="btn btn-gold" type="button" id="dr-now">🚗 Je pars maintenant</button>
+          <div class="tp-say field">
+            <button class="btn btn-line" type="button" id="dr-mic">🎙️ Dicter le trajet</button>
+            <ul class="tp-say-list" id="dr-say-list" hidden aria-live="polite">
+              <li data-k="when"><b>Quand ?</b> Aujourd’hui, demain, jeudi, ou « chaque jour » (en hébreu)</li>
+              <li data-k="time"><b>À quelle heure ?</b> « <span lang="he" dir="rtl">בשבע וחצי</span> » (à sept heures et demie), « <span lang="he" dir="rtl">ב-</span>17:30 » ou « <span lang="he" dir="rtl">עכשיו</span> » (maintenant)</li>
+              <li data-k="from"><b>D’où ?</b> « <span lang="he" dir="rtl">מקריית משה</span> » (de Kiryat Moshé) <span>(sinon : depuis votre position)</span></li>
+              <li data-k="to"><b>Vers où ?</b> « <span lang="he" dir="rtl">לתל אביב</span> » (à Tel-Aviv), « <span lang="he" dir="rtl">לרחוב יפו</span> 20 <span lang="he" dir="rtl">בירושלים</span> »</li>
+              <li data-k="seats" class="opt"><b>Combien de places ?</b> « <span lang="he" dir="rtl">שני מקומות</span> » (deux places) <span>(facultatif)</span></li>
+              <li data-k="free" class="opt"><b>Gratuit ?</b> « <span lang="he" dir="rtl">בחינם</span> » (gratuit) ou « <span lang="he" dir="rtl">במונית</span> » (en taxi) <span>(facultatif)</span></li>
+            </ul>
+            <div class="tp-row"><input id="dr-say" type="text" maxlength="200" placeholder="Ou écrivez en hébreu : מחר ב-7:30 מקריית משה לתל אביב"><button class="btn btn-line btn-sm" type="button" id="dr-say-go">Remplir</button></div>
+          </div>
+          <div id="dr-again"></div>
+        </div>
+        <div class="kh-note tp-cal"><span><b>Depuis l’agenda et Waze :</b> Vos trajets sont déjà dans Google Agenda, et Waze les planifie à partir de là. Importez la semaine à venir et transformez chaque événement en covoiturage d’un clic.</span><button class="btn btn-line btn-sm" type="button" id="dr-cal">Importer depuis l’agenda</button></div>
+        <div id="dr-cal-list"></div>
+        <div class="kh-note tp-cal"><span><b>Votre agenda n’est pas à jour ?</b> Saisissez une fois vos trajets fixes de la semaine : ils entrent dans l’agenda (puis dans Waze) et dans le covoiturage.</span><a class="btn btn-line btn-sm" href="/kelim/kehila/trempim/luz/">Mon planning fixe (en hébreu)</a></div>
+        <form class="k-form" id="dr-form" novalidate>
+          <div class="field"><span class="label">Comment voyagez-vous ?</span>
+            <div class="kh-chips tp-mode" id="dr-mode"><button type="button" data-m="car" class="on">🚗 Dans ma voiture</button><button type="button" data-m="taxi">🚕 En taxi, qui vient ?</button></div></div>
+          <p class="kh-hint" id="dr-taxi-hint" hidden>Vous prenez un taxi de toute façon ? Publiez-le ici : ceux qui sont sur votre trajet vous rejoignent et partagent le compteur avec vous. On voyage en taxi agréé et on paie le chauffeur au compteur.</p>
+          <div class="field tp-ac"><label for="dr-from">Départ de...</label>
+            <div class="tp-row"><input id="dr-from" type="text" autocomplete="off" placeholder="Rue et numéro, ville"><button class="btn btn-line btn-sm" type="button" id="dr-here">Ma position</button></div></div>
+          <div class="field tp-ac"><label for="dr-to">Destination...</label><input id="dr-to" type="text" autocomplete="off" placeholder="Rue, lieu ou ville"></div>
+          <div class="field"><span class="label">Quand ?</span>
+            <div class="kh-chips" id="dr-kind"><button type="button" data-k="once" class="on">Une fois</button><button type="button" data-k="regular">Trajet régulier</button></div></div>
+          <div class="kh-two">
+            <div class="field" id="dr-date-f"><label for="dr-date">Date</label><input id="dr-date" type="date"></div>
+            <div class="field"><label for="dr-time">Heure de départ</label><input id="dr-time" type="time" value="07:30"></div>
+          </div>
+          <div class="field" id="dr-days-f" hidden><span class="label">Quels jours ?</span>
+            <div class="kh-chips" id="dr-days"><button type="button" data-d="0" class="on">Dim</button><button type="button" data-d="1" class="on">Lun</button><button type="button" data-d="2" class="on">Mar</button><button type="button" data-d="3" class="on">Mer</button><button type="button" data-d="4" class="on">Jeu</button><button type="button" data-d="5">Ven</button></div></div>
+          <div class="kh-two" id="dr-car-f">
+            <div class="field"><label for="dr-seats">Places libres</label><select id="dr-seats"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+            <div class="field"><label for="dr-rate">Participation à l’essence</label><select id="dr-rate"><option value="0">Gratuit, pour la mitsva</option><option value="1" selected>Barème : 1 ₪ le km</option><option value="1.2">1,2 ₪ le km</option><option value="1.5">1,5 ₪ le km (plafond)</option></select></div>
+          </div>
+          <div id="dr-taxi-f" hidden>
+            <div class="field"><label for="dr-tseats">Combien de personnes peuvent venir ?</label><select id="dr-tseats"><option value="1">Une</option><option value="2">Jusqu’à 2</option><option value="3" selected>Jusqu’à 3</option></select></div>
+            <div class="field"><span class="label">Comment partager le compteur ?</span>
+              <div class="kh-chips" id="dr-split"><button type="button" data-s="equal" class="on">À parts égales</button><button type="button" data-s="km">Selon les km de chacun</button></div>
+              <p class="kh-hint" id="dr-split-hint">Tous les passagers du taxi paient la même somme.</p></div>
+          </div>
+          <div class="field"><label for="dr-note">Remarque <span class="opt">(facultatif)</span></label><input id="dr-note" type="text" maxlength="200" placeholder="Prise en charge à l’entrée du quartier, sans tabac"></div>
+          <div class="res" id="dr-route" aria-live="polite"></div>
+          <button class="btn btn-gold" type="submit" id="dr-go">Calculer l’itinéraire et publier</button>
+          <p class="res" id="dr-msg" aria-live="polite"></p>
+        </form>
+        <div class="kh-sec"><h2>Mes trajets</h2><div id="dr-list"></div></div>
+      </section>
+
+      <!-- בקשות -->
+      <section class="tp-pane" data-pane="inbox" hidden>
+        <div class="kh-sec"><h2>Demandes reçues</h2><div id="ib-driver"></div></div>
+        <div class="kh-sec"><h2>Mes demandes envoyées</h2><div id="ib-rider"></div></div>
+      </section>
+
+      <details class="k-form tp-idea"><summary>Une idée pour améliorer le projet ?</summary>
+        <div class="field"><label for="id-text">Qu’est-ce qui vous aiderait ?</label><textarea id="id-text" maxlength="800" placeholder="Par exemple : une alerte sur le téléphone quand quelqu’un demande à venir"></textarea></div>
+        <button class="btn btn-gold btn-sm" type="button" id="id-send">Envoyer à Gilad Rachamim</button>
+        <p class="res" id="id-msg" aria-live="polite"></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- לוח פתוח: מי נוסע בקרוב ומי מחפש, בלי הרשמה -->
+  <section class="kh-sec tp-open" id="tp-open" hidden>
+    <h2>🚗 Les prochains trajets</h2>
+    <p class="kh-hint">Trajets ouverts du quartier, sans inscription : prénom, secteur, heure et places. L’adresse exacte et le téléphone ne sont visibles qu’après l’accord du conducteur.</p>
+    <div id="op-rides"></div>
+    <div id="op-wants"></div>
+  </section>
+
+  <!-- להתקין בטלפון: אנדרואיד בלחיצה, אייפון ב-3 צעדים -->
+  <div class="kh-note tp-install" data-install-wrap hidden>
+    <span><b>📲 Le covoiturage du quartier sur votre téléphone :</b> une icône sur l’écran, qui s’ouvre d’un toucher, et une alerte quand quelqu’un demande à venir ou quand on vous accepte.</span>
+    <button class="btn btn-gold btn-sm" type="button" data-install>Installer</button>
+    <p class="ios-tip tp-ios" id="ios-tip" hidden><b>Sur iPhone, 3 étapes :</b> 1. Ouvrez la page dans Safari. 2. Touchez le bouton Partager <b>⬆︎</b> en bas. 3. Choisissez « Sur l’écran d’accueil » puis « Ajouter ». Ouvrez ensuite « <span lang="he" dir="rtl">טרמפים</span> » depuis l’écran et activez les notifications.</p>
+  </div>
+
+  <!-- כניסה: רק כשמבקשים טרמפ, מפרסמים נסיעה או שומרים "להודיע לי" -->
+  <section id="tp-guest">
+    <div class="k-form tp-login" id="tp-login-box">
+      <b class="tp-title">Connexion en un clic</b>
+      <p class="tp-why" id="tp-login-why" hidden></p>
+      <p class="kh-hint">On peut chercher et voir qui roule sans se connecter. Pour demander un trajet ou en publier un, on se connecte avec un compte Google, sans mot de passe. Ainsi chacun est identifié, et votre téléphone n’est visible que par les personnes que vous avez acceptées.</p>
+      <div id="tp-gbtn" class="tp-gbtn"></div>
+      <p class="res" id="tp-login-msg" aria-live="polite"></p>
+    </div>
+    <div class="tp-how">
+
+      <div><b>1</b><span><strong>Conducteur</strong> Il publie où il va et quand, même une semaine à l’avance ou « chaque matin à 7h30 ».</span></div>
+
+      <div><b>2</b><span><strong>Passager</strong> Il voit qui passe près de chez lui, combien cela coûte, et envoie une demande : gratuite ou avec participation à l’essence.</span></div>
+
+      <div><b>3</b><span><strong>Le conducteur décide.</strong> Après accord, WhatsApp, Bit ou PayBox s’ouvrent, ainsi que le guidage Waze vers le point de prise en charge.</span></div>
+
+      <div><b>🚕</b><span><strong>En taxi, qui vient avec vous ?</strong> Vous prenez un taxi de toute façon ? Publiez-le : jusqu’à 3 personnes sur votre trajet vous rejoignent et partagent le compteur. Tout le monde paie moins.</span></div>
+
+    </div>
+
+  </section>
+
+  <!-- מחשבון מחיר: פתוח לכולם -->
+
+  <details class="k-form tp-calc" id="tp-calc">
+
+    <summary>Combien coûte un trajet ? Calculateur selon la distance</summary>
+
+    <div class="field tp-ac"><label for="tc-from">D’où ?</label><input id="tc-from" type="text" autocomplete="off" placeholder="Rue et numéro, ville"></div>
+
+    <div class="field tp-ac"><label for="tc-to">Vers où ?</label><input id="tc-to" type="text" autocomplete="off" placeholder="Rue, lieu ou ville"></div>
+
+    <button class="btn btn-gold btn-sm" type="button" id="tc-go">Calculer</button>
+
+    <div class="res" id="tc-res" aria-live="polite"></div>
+
+  </details>
+
+
+
+  <!-- לוח כבוד: פתוח לכולם -->
+
+  <section class="kh-sec tp-board" id="tp-board" hidden>
+
+    <h2>🏅 Tableau d’honneur du mois</h2>
+
+    <p class="kh-hint">Les conducteurs qui ont le plus donné ce mois-ci : trajets réguliers, passagers acceptés et commentaires chaleureux. Prénom uniquement.</p>
+
+    <ol id="tp-board-list"></ol>
+
+    <details class="tp-ladder"><summary>Comment monter en grade ?</summary>
+
+      <ul>
+
+        <li><b>🥉 Conducteur solidaire</b> – 3 trajets réguliers actifs. Un badge à côté du nom dans la recherche, et un diplôme d’honneur numérique.</li>
+
+        <li><b>🥈 Conducteur fidèle</b> – 6 trajets actifs, ou 10 passagers acceptés. Affiché en premier dans les résultats de recherche.</li>
+
+        <li><b>🥇 Pilier du projet</b> – 10 trajets actifs, ou 30 passagers. Un diplôme imprimé envoyé chez vous.</li>
+
+        <li><b>💎 Ambassadeur du quartier</b> – vous avez amené 5 conducteurs qui ont publié un trajet, avec votre lien d’invitation personnel.</li>
+
+      </ul>
+
+      <p class="kh-hint">Un trajet régulier est considéré comme <b>actif</b> après deux semaines en ligne, ou dès que quelqu’un s’y est joint. Points : publication d’un trajet 2 (régulier 5), trajet actif 15, passager accepté 10 (gratuit 15), commentaire chaleureux (5 étoiles) 5.</p>
+
+    </details>
+
+  </section>
+
+
+
+  <p class="kh-hint tp-luz-link">Vous allez chaque semaine aux mêmes endroits ? <a href="/kelim/kehila/trempim/luz/">Mon planning fixe (en hébreu)</a>: une seule saisie, puis il s’ajoute à l’agenda, à Waze et au covoiturage.</p>
+
+
+
+  <p class="disclaimer">Le projet met en relation conducteurs et passagers. Le paiement est une participation aux frais d’essence selon la distance, pas un transport rémunéré. En partage de taxi, on voyage dans un taxi agréé et on se partage le montant du compteur ; le prix du taxi affiché sur le site est une estimation selon le tarif du ministère des Transports, et c’est le compteur qui fait foi. Chacun conduit et voyage sous sa propre responsabilité. Réservé aux plus de 18 ans. Les adresses sont transmises à la carte libre (OpenStreetMap) pour calculer l’itinéraire, et le téléphone n’est visible qu’après accord. <a href="/kelim/kehila/trempim/pratiut/">Confidentialité et conditions d’utilisation (en hébreu)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Projet de covoiturage solidaire entre voisins : les conducteurs publient leur trajet, les passagers voient qui passe près d’eux. Gratuit ou avec une participation équitable à l’essence. Plus il y a de participants, mieux ça marche :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Partager dans le groupe du quartier</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Covoiturage entre voisins, avec une participation équitable à l’essence</h2>
+  <p>Le conducteur publie où il va et quand, même une semaine à l’avance, ou sous forme de trajet régulier comme « chaque matin à 7h30 ». Le passager voit qui passe près de chez lui, combien cela coûte, et envoie une demande : gratuite ou avec participation à l’essence. Le conducteur décide.</p>
+  <h3>Après accord</h3>
+  <p>WhatsApp, Bit ou PayBox s’ouvrent, ainsi que le guidage Waze vers le point de prise en charge. Le téléphone n’est visible qu’après accord. Vous prenez un taxi de toute façon ? Publiez-le : jusqu’à 3 personnes vous rejoignent et partagent le compteur.</p>
+  <p>La participation à l’essence suit un barème fixe : ce n’est pas un service de transport payant. Réservé aux plus de 18 ans, et chacun voyage sous sa propre responsabilité. Vous faites les mêmes trajets chaque semaine ? <a class="gold" href="/kelim/kehila/trempim/luz/">Mon planning fixe (en hébreu)</a>. Les règles : <a class="gold" href="/kelim/kehila/trempim/pratiut/">Confidentialité et conditions d’utilisation (en hébreu)</a>.</p>
+  <h3>Si vous cherchez un trajet</h3>
+  <p>Touchez « Je cherche un trajet », choisissez d’où venir vous chercher et votre destination, pour aujourd’hui, demain ou toute la semaine, et quelle distance vous êtes prêt à parcourir à pied jusqu’au point de prise en charge. Vous voyez qui passe sur la route et à quelle heure il part, puis vous envoyez une demande, gratuite ou avec participation à l’essence. Votre numéro n’est visible par le conducteur qu’après son accord ; WhatsApp et la navigation vers le point de prise en charge s’ouvrent alors.</p>
+  <h3>Si vous conduisez</h3>
+  <p>Touchez « Publier un trajet » et indiquez le départ, l’arrivée et l’heure. Vous pouvez aussi dicter le trajet à voix haute (en hébreu), l’importer depuis l’agenda ou enregistrer un planning fixe. Les demandes arrivent dans « Demandes » : le conducteur accepte ou refuse, comme cela lui convient. Un trajet régulier, comme le trajet du matin vers le travail, se publie une seule fois.</p>
+  <h3>Participation à l’essence selon la distance</h3>
+  <p>Un calculateur selon la distance est disponible : indiquez le départ et l’arrivée, et vous voyez la participation à l’essence selon le barème. C’est un barème fixe, pas le prix d’un transport payant. On peut toujours demander un trajet gratuit, et c’est le conducteur qui décide.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. Le projet est gratuit et sans inscription : le tableau ouvert, avec ceux qui partent bientôt et ceux qui cherchent un trajet, se consulte sans aucun compte. Pour publier un trajet ou demander une place, on se connecte en un clic avec un compte Google, sans mot de passe ni formulaire. Le site est un projet de ‘hessed, sans publicité. Si l’outil vous a aidé, envoyez-le à un ami. Et s’il vous manque quelque chose, <a class="gold" href="/kelim/bakasha/fr/">dites-nous quel outil créer</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Combien coûte un trajet ?</summary><p>Le conducteur choisit : gratuit, ou participation à l’essence à 1 ₪ le km, avec un plafond à 1,5 fois ce tarif. Un calculateur selon la distance est disponible.</p></details>
+  <details><summary>Quand mon numéro est-il visible ?</summary><p>Seulement après que vous avez accepté un passager, ou qu’on vous a accepté.</p></details>
+  <details><summary>Comment se connecter ?</summary><p>Avec un compte Google, en un clic et sans mot de passe.</p></details>
+  <details><summary>Est-ce un service de transport ?</summary><p>Non. Il met en relation des personnes qui font de toute façon le trajet. La participation ne couvre que les frais d’essence.</p></details>
+  <details><summary>Comment être averti quand quelqu’un passe sur ma route ?</summary><p>Cherchez un trajet, et si personne ne le propose encore, touchez « Prévenez-moi ». Quand un conducteur publie un trajet qui passe près de chez vous, une notification arrive sur votre téléphone.</p></details>
+  <details><summary>Comment installer le covoiturage sur le téléphone ?</summary><p>Sur Android, touchez « Installer » sur la page. Sur iPhone : le bouton Partager de Safari, « Sur l’écran d’accueil », puis ouvrez-le depuis l’écran d’accueil et activez les notifications. Gratuit et sans boutique d’applications.</p></details>
+  <details><summary>Comment publier un trajet ?</summary><p>Touchez « Publier un trajet », indiquez le départ, l’arrivée et l’heure, ou dictez le trajet à voix haute (en hébreu). Vous pouvez aussi enregistrer un planning fixe.</p></details>
+  <details><summary>Faut-il s’inscrire pour voir les trajets ?</summary><p>Non. Le tableau ouvert du quartier est gratuit et sans inscription : prénom, secteur, heure et places. La connexion avec un compte Google, en un clic, n’est demandée que pour publier un trajet ou demander une place.</p></details>
+  <details><summary>Qui peut utiliser le covoiturage ?</summary><p>Uniquement les personnes de 18 ans et plus. Chacun voyage sous sa propre responsabilité, et le conducteur décide toujours s’il prend un passager.</p></details>
+</section>
+<!--/seo-txt-->

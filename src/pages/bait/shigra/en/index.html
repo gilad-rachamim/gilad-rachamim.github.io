@@ -1,0 +1,126 @@
+<!--meta {
+ "site": "bait",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "bait_shigra_en",
+ "title": "Daily routine chart for kids: pictures and stars | Gilad Rachamim's tools",
+ "description": "Daily routine chart for kids, morning and evening, with pictures: your child ticks tasks and earns stars toward a gift or savings jars. Printable and free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I get kids to do the morning routine?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A picture list, ticking each task and a star at the end work better than reminders. Children see their progress and feel proud.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print a chart for the fridge?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The \\\"Fridge sheet\\\" button prepares a chart for printing.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use it for several children?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Add children, and each has their own stars, gift and jars.\"}}, {\"@type\": \"Question\", \"name\": \"Do you store the data?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Everything is saved only on the phone and reaches another phone only through a link you send.\"}}, {\"@type\": \"Question\", \"name\": \"From what age does a picture routine chart work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From about age three. The pictures let a child who can’t read yet understand the task alone.\"}}, {\"@type\": \"Question\", \"name\": \"What are the three jars?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A split of the money your child earns: a spend jar, a save jar (which parents multiply) and a tzedakah jar.\"}}, {\"@type\": \"Question\", \"name\": \"From what age is a routine chart suitable?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From age three, with pictures and no words. Older children like to tick on their own and collect stars toward a small prize you agreed on.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "og_title": "Daily routine chart: mornings and evenings with stars",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Kids’ routine",
+   null
+  ]
+ ]
+} -->
+<style>#sg-grid:empty{min-height:100vh}</style>
+<header class="k-hero no-print">
+  <h1>Daily routine chart for kids: morning and evening</h1>
+  <p class="sub">Your child taps each picture when done, and gets a star at the end. Less "how many times did I tell you", more "look what I did".</p>
+</header>
+<div class="tool bt">
+  <div class="no-print">
+    <div class="chips" id="sg-kids" style="justify-content:center"></div>
+    <div class="seg" role="group" aria-label="Morning or evening">
+      <button type="button" data-sg-mode="boker" aria-pressed="true">☀️ Morning</button>
+      <button type="button" data-sg-mode="erev" aria-pressed="false">🌙 Evening</button>
+    </div>
+    <div class="kn-meter" style="position:static"><div class="track"><div class="fill" id="sg-bar"></div></div><p id="sg-txt" aria-live="polite"></p></div>
+    <div class="sg-win" id="sg-win" hidden>⭐</div>
+    <div class="sg-grid" id="sg-grid"></div>
+    <div class="tools">
+      <button class="btn btn-gold btn-sm" type="button" id="sg-print">🖨️ Fridge sheet</button>
+      <button class="btn btn-line btn-sm" type="button" id="sg-again">Start again</button>
+    </div>
+    <section class="pz box" id="pz-root" aria-labelledby="pz-h">
+      <div class="pz-top"><h2 id="pz-h">🏆 Goal of <span id="pz-name"></span></h2><span class="pz-stars" id="pz-stars"></span></div>
+      <div class="kn-meter" style="position:static;background:none;border:0;padding:.3rem 0 0;margin:0"><div class="track"><div class="fill" id="pz-goal-bar"></div></div><p id="pz-goal-txt" style="font-size:1rem"></p></div>
+      <div class="tools" style="margin-top:.5rem">
+        <button class="btn btn-gold btn-sm" type="button" id="pz-got" hidden>🎁 Got the gift</button>
+        <button class="btn btn-line btn-sm" type="button" id="pz-plus">+⭐ Star for a good deed</button>
+        <button class="btn btn-line btn-sm" type="button" id="pz-minus" aria-label="Remove a star">−⭐</button>
+      </div>
+
+      <h3 class="pz-h3">The three jars</h3>
+      <div class="pz-jars">
+        <div class="pz-jar"><span class="e">🛍️</span><b>Spend</b><span class="v" id="pz-j-sp"></span><button type="button" class="btn btn-line btn-sm" data-jar="spend">I bought something</button></div>
+        <div class="pz-jar sv"><span class="e">🐷</span><b>Save</b><span class="v" id="pz-j-sv"></span><button type="button" class="btn btn-line btn-sm" data-jar="save">We opened</button></div>
+        <div class="pz-jar tz"><span class="e">💝</span><b>Tzedakah</b><span class="v" id="pz-j-tz"></span><button type="button" class="btn btn-line btn-sm" data-jar="tz">I gave ✓</button></div>
+      </div>
+      <p class="pz-given" id="pz-given"></p>
+      <p class="pz-quote">Tzedakah (charity) is part of our money. And when money flows out from us generously, God makes sure to send it to us generously.</p>
+
+      <h3 class="pz-h3">Turn stars into money</h3>
+      <div class="pz-form">
+        <label>How many stars? <input id="pz-n" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+        <label>💝 To tzedakah <b id="pz-tz-v"></b><input id="pz-tz" type="range" min="10" max="50" step="5" value="10"></label>
+        <label>🐷 To savings <b id="pz-sv-v"></b><input id="pz-sv" type="range" min="0" max="90" step="10" value="50"></label>
+        <p class="muted" id="pz-mult-t"></p>
+        <p class="pz-prev" id="pz-prev"></p>
+        <button class="btn btn-gold btn-sm" type="button" id="pz-go">Move to the jars</button>
+      </div>
+
+      <details style="margin-top:1rem">
+        <summary style="cursor:pointer;color:var(--cream);font-weight:600">⚙️ Set up the goal</summary>
+        <div class="ms-form" style="margin-top:.6rem">
+          <label>How many stars to the gift? <input id="pz-g-n" type="number" inputmode="numeric" min="1"></label>
+          <label>What’s the gift? <input id="pz-g-p" type="text" maxlength="40" placeholder="🍦 Ice cream outing, 🚲 bike, a new book"></label>
+          <label>How much is one star worth? <span>(₪)</span> <input id="pz-val" type="number" inputmode="decimal" min="0" step="0.5"></label>
+          <label>Mom and Dad add to the savings <select id="pz-mult"><option value="1">No top-up</option><option value="1.5">Half a shekel per shekel</option><option value="2">A shekel per shekel (x2)</option><option value="3">x3</option></select></label>
+          <label>Tzedakah, at least <span>(%)</span> <input id="pz-mintz" type="number" inputmode="numeric" min="0" max="100"></label>
+        </div>
+        <p class="muted" style="margin-top:.4rem">The gift and the jars are separate for each child. Want to save together for a family goal? <a class="gold" href="/kesef/mivtza/">The family challenge (Hebrew)</a>.</p>
+      </details>
+    </section>
+    <details class="box" id="sg-edit">
+      <summary style="cursor:pointer;color:var(--cream);font-weight:600">✏️ Edit the list and names</summary>
+      <h2>Tasks <small>The list shown now</small></h2>
+      <div id="sg-items"></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="sg-iadd">+ Another task</button><button class="btn btn-line btn-sm" type="button" id="sg-reset">Back to the original list</button></div>
+      <h2>The children</h2>
+      <div id="sg-kidlist"></div>
+      <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="sg-kadd">+ Another child</button></div>
+    </details>
+    <section class="box bt-sync" aria-labelledby="sg-sync-h">
+      <h2 id="sg-sync-h">The same routine on your partner’s phone too</h2>
+      <p class="muted">Send a link that carries the lists, stars, goal and jars. The other parent opens it, taps "Import", and you both see the same state. Your child got a star with one of you? Send again from the phone where it was updated.</p>
+      <div class="tools"><a class="btn btn-gold btn-sm" href="#" id="sg-sync-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to my partner</a><button class="btn btn-line btn-sm" type="button" id="sg-sync-copy">Copy the link</button></div>
+    </section>
+    <p class="disclaimer">Ticks reset by themselves every day. Stars are kept and add up on this phone, and reach another phone only through a link you send.</p>
+  </div>
+  <div class="paper print-me print-only" id="sg-paper"></div>
+  <p class="k-next no-print">💾 Everything is saved only on this phone. Switching phones, or want it on your computer too? <a class="gold" href="/bait/#gibui">Back up all the home tools in one click →</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A morning and evening routine chart for kids, with pictures and stars. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A kids’ routine chart that really works</h2>
+  <p>Brush teeth, get dressed, pack the school bag. Instead of reminding ten times, your child sees the list in pictures and taps each finished task. At the end of the routine they get a star. Less "how many times did I tell you", more "look what I did".</p>
+  <h3>Morning routine and evening routine</h3>
+  <p>You can change tasks and names and add more children. Ticks reset by themselves daily, and stars are kept and add up. There is also a printable fridge sheet.</p>
+  <h3>Stars, a gift and three jars</h3>
+  <p>Decide how many stars earn a gift, or turn stars into money in three jars: spend, save and tzedakah. Parents can add to the savings, teaching the value of money and giving along the way. For shared family savings: <a class="gold" href="/kesef/mivtza/">The family challenge (Hebrew)</a>.</p>
+  <h3>On your partner’s phone too</h3>
+  <p>Send a link and the other parent sees the same state on their phone. Everything is saved only on your phones.</p>
+  <h3>Why a routine chart works for children</h3>
+  <p>Children feel secure when they know what comes next. A chart with simple pictures (brush teeth, get dressed, pack the bag) turns mornings and evenings from arguments into a list the child ticks alone. Each tick earns toward a star, and an agreed number of stars brings a small gift or money for the jars. For older children who want to learn to save there is <a class="gold" href="/kesef/yeladim/en/">Savings for the children</a> and <a class="gold" href="/kesef/mivtza/">The family challenge (Hebrew)</a>.</p>
+  <h3>How many tasks should be on the chart?</h3>
+  <p>For little ones fewer is better: four to six tasks in the morning and evening, each with a clear picture – brush teeth, get dressed, pack the bag, shower, tidy toys. When children tick them off themselves they feel it is theirs and need fewer reminders. After a week or two, once the routine has settled, add one new task and no more.</p>
+  <h3>A calm evening routine</h3>
+  <p>In the evening a fixed, quiet order helps: bath, pajamas, teeth, story and bed, the same way every day. When the chart shows what comes next, there are fewer arguments and fewer "five more minutes".</p>
+  <p>A recipe from an overseas site? <a class="gold" href="/kelim/cheshbon/hamara/fahrenheit-letzelzius/en/">Convert Fahrenheit to Celsius</a> for the oven.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I get kids to do the morning routine?</summary><p>A picture list, ticking each task and a star at the end work better than reminders. Children see their progress and feel proud.</p></details>
+  <details><summary>Can I print a chart for the fridge?</summary><p>Yes. The "Fridge sheet" button prepares a chart for printing.</p></details>
+  <details><summary>Can I use it for several children?</summary><p>Yes. Add children, and each has their own stars, gift and jars.</p></details>
+  <details><summary>Do you store the data?</summary><p>No. Everything is saved only on the phone and reaches another phone only through a link you send.</p></details>
+  <details><summary>From what age does a picture routine chart work?</summary><p>From about age three. The pictures let a child who can’t read yet understand the task alone.</p></details>
+  <details><summary>What are the three jars?</summary><p>A split of the money your child earns: a spend jar, a save jar (which parents multiply) and a tzedakah jar.</p></details>
+  <details><summary>From what age is a routine chart suitable?</summary><p>From age three, with pictures and no words. Older children like to tick on their own and collect stars toward a small prize you agreed on.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

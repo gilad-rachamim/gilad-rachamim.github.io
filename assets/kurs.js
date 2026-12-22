@@ -46,3 +46,57 @@
     }
   }, true);
 })();
+
+/* חלון תחתון לקורס (16.12.2026, גילעד). רק אחרי שכלי הצליח (toolUsed) או בגלילה של 40% מהדף, לעולם לא בכניסה לדף.
+   מוצג רק בדפים שיש בהם פס הקורס (kurs-band) – כך כל ההחרגות (מצוקה, תפילה, אבל, שפות, אפליקציה) חלות גם כאן.
+   פעם ב-30 יום. אירועים: kurs_pop (show / yes / no / store). */
+(function () {
+  var K = "hk-kurs-pop", EVERY = 30 * 864e5, orig = window.toolUsed, touched = false, queued = false;
+  if (!orig) return;
+  document.addEventListener("pointerdown", function () { touched = true; }, { once: true, capture: true });
+  document.addEventListener("keydown", function () { touched = true; }, { once: true, capture: true });
+  function ev(a) { if (window.gtag) gtag("event", "kurs_pop", { action: a, tool: document.body.getAttribute("data-tool") || location.pathname }); }
+  function recent() { try { return Date.now() - (+localStorage.getItem(K) || 0) < EVERY; } catch (e) { return true; } }
+  function show() {
+    var band = document.querySelector(".kurs-band");
+    if (!band || !band.offsetParent || recent()) return;
+    try { localStorage.setItem(K, String(Date.now())); } catch (e) { return; }
+    var box = document.createElement("aside");
+    box.className = "kurs-pop no-print";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-labelledby", "kurs-pop-h");
+    box.innerHTML = '<button type="button" class="kurs-pop-x" data-p="no" aria-label="סגירה">×</button>' +
+      '<span class="kurs-pop-g" aria-hidden="true">🎁</span>' +
+      '<b id="kurs-pop-h">12 בקשות מוכנות ל-Claude, מתנה</b>' +
+      '<p>מעתיקים, מדביקים, וזה עובד. בחינם, ישר למייל.</p>' +
+      '<a class="kurs-pop-yes" data-p="gift" href="/matana/claude/?utm_source=pop">לקבל את המתנה</a>' +
+      '<a class="kurs-pop-wa" data-p="wa" href="https://wa.me/972584049049?text=' + encodeURIComponent('מתנה') + '" rel="noopener">רוצים גם מדריך בונוס? כתבו לי "מתנה" בוואטסאפ</a>' +
+      '<a class="kurs-pop-store" data-p="yes" data-kurs="popup" href="/kelim/claude/kurs/?utm_source=pop">ולקורס Claude המלא, 147 ₪ ←</a>';
+    var nav = document.querySelector(".hk-bnav");
+    if (nav && nav.offsetHeight) box.style.bottom = (nav.offsetHeight + 8) + "px";
+    box.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-p]");
+      if (!t) return;
+      ev(t.getAttribute("data-p"));
+      if (t.tagName === "BUTTON") box.remove();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.remove(); });
+    document.body.appendChild(box);
+    ev("show");
+  }
+  /* גם בגלילה: מי שהגיע ל-40% מהדף (לא בדפי השינה) */
+  var t0 = Date.now();
+  addEventListener("scroll", function () {
+    var h = document.documentElement;
+    if (queued || Date.now() - t0 < 8000 || /^\/nefesh\/(shena|meditatzia|raash-lavan|neshima|rega|hetkef)/.test(location.pathname)) return;
+    if ((scrollY + innerHeight) / h.scrollHeight < .4) return;
+    var a = document.activeElement;
+    if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+    queued = true; show();
+  }, { passive: true });
+  window.toolUsed = function () {
+    var r = orig.apply(this, arguments);
+    if (touched && !queued) { queued = true; setTimeout(show, 6000); }
+    return r;
+  };
+})();

@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_sudoku_fr",
+ "title": "Sudoku difficile en ligne gratuit : grilles pour experts",
+ "description": "Sudoku difficile en ligne gratuit : environ 27 et 22 chiffres donnés, une seule solution sans deviner. Techniques avancées expliquées, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle différence entre le sudoku difficile et très difficile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Au niveau Difficile, il y a environ 27 chiffres donnés, et au niveau très difficile (Expert) environ 22. Les deux exigent des techniques avancées, et le très difficile demande parfois des chaînes.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il deviner au sudoku difficile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Chaque grille a une seule solution, que l’on peut toujours atteindre par la logique, même s’il faut pour cela examiner deux cas.\"}}, {\"@type\": \"Question\", \"name\": \"Comment résoudre un sudoku difficile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez les possibilités au crayon dans toutes les cases, puis cherchez les paires nues, les paires pointantes et le X-Wing. L’explication complète se trouve plus haut sur cette page.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce que le X-Wing au sudoku ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un chiffre qui ne peut se trouver, dans deux lignes, que dans les deux mêmes colonnes. Il occupe alors forcément deux des quatre coins, et on peut l’effacer du reste de ces colonnes.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer un sudoku difficile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur la page des sudokus à imprimer : choisissez « Difficile » ou « Très difficile », avec une page de solutions.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps prend une grille très difficile ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour des joueurs expérimentés, de 20 à 45 minutes, parfois plus. Le chronomètre s’arrête quand vous fermez la page, et la grille est enregistrée.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-sudoku-fr.js\" defer></script>",
+ "og_title": "Sudoku difficile et très difficile pour experts",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/fr/"
+  ],
+  [
+   "Difficile",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku difficile en ligne</h1>
+  <p class="sub">Une grille difficile avec environ 27 chiffres donnés, et une grille « très difficile » avec environ 22. Il faut un crayon et réfléchir plusieurs coups à l’avance.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Défi du jour</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Quatre niveaux</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" data-level="kashe" dir="ltr" aria-label="Grille de sudoku"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Crayon</button><button type="button" id="sd-erase">⌫ Effacer</button><button type="button" id="sd-undo">↶ Annuler</button><button type="button" id="sd-hint">💡 Indice</button><button type="button" id="sd-check">✓ Vérifier</button><button type="button" id="sd-new" hidden>🎲 Nouvelle grille</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>Comment jouer ?</summary><ul>
+    <li>Touchez une case vide, puis un chiffre en bas. Le petit nombre sous chaque chiffre indique combien il en reste à placer.</li>
+    <li>« Crayon » : notez en petit les chiffres possibles dans une case. Quand vous placez un chiffre, il disparaît tout seul des notes des cases voisines.</li>
+    <li>Un chiffre qui apparaît deux fois dans la même ligne, la même colonne ou le même carré devient rouge.</li>
+    <li>Facile et Moyen se résolvent sans deviner. Aux niveaux Difficile et Expert, il y a moins de chiffres et il faut réfléchir quelques coups à l’avance.</li>
+    <li>La grille est enregistrée sur votre téléphone. Vous pouvez fermer la page et y revenir quand vous voulez.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Autres types de sudoku"><a href="/kelim/chashiva/sudoku/fr/">🔢 Sudoku du jour</a><a href="/kelim/chashiva/sudoku/kal/fr/">Facile</a><a href="/kelim/chashiva/sudoku/beinoni/fr/">Moyen</a><a href="/kelim/chashiva/sudoku/kashe/fr/" aria-current="page">Difficile et très difficile</a><a href="/kelim/chashiva/sudoku/lehadpasa/">🖨 À imprimer (en hébreu)</a><a href="/kelim/chashiva/sudoku/yeladim/">🧒 Pour enfants (en hébreu)</a><a href="/kelim/chashiva/sudoku/pitaron/">🧩 Résolution de sudoku (en hébreu)</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku difficile et très difficile : des grilles qui résistent aux étapes simples</h2>
+  <p>Ici, une grille difficile n’est pas seulement une grille avec moins de chiffres. L’ordinateur teste chaque grille difficile : si elle peut se résoudre avec le seul « chiffre unique » et le seul « emplacement unique », elle est écartée et une autre est générée. Vous recevez ainsi une grille qui exige vraiment des techniques avancées, et qui n’a pourtant qu’une seule solution, atteignable sans deviner. Au niveau  <b>Difficile</b>  il y a environ 27 chiffres, et au niveau  <b>très difficile</b>  (Expert) environ 22. Pour jouer à ce niveau, choisissez « Expert » dans la barre des niveaux en haut.</p>
+  <h3>L’outil le plus important : le crayon</h3>
+  <p>Dans une grille difficile, il est presque impossible de tout garder en tête. Activez « Crayon » et notez dans chaque case vide tous les chiffres qui y sont possibles. Quand vous placez un chiffre, il s’efface tout seul des notes de toutes les cases voisines : le travail manuel reste très réduit.</p>
+  <h3>Les techniques du niveau difficile</h3>
+  <p><b>Paire nue et triplet nu :</b>  Deux cases d’une même ligne où seuls le 4 et le 7 sont possibles : le 4 et le 7 ne peuvent alors se trouver dans aucune autre case de la ligne. Même principe avec trois cases et trois chiffres.  <b>Paire pointante :</b>  Si, dans un carré donné, le 3 ne peut se trouver que sur une seule ligne, on peut effacer le 3 du reste de cette ligne, en dehors du carré.  <b>X-Wing:</b>  Si un chiffre ne peut se trouver, dans deux lignes, que dans les deux mêmes colonnes, on peut l’effacer du reste de ces deux colonnes.</p>
+  <h3>Et pour le niveau très difficile</h3>
+  <p>Au niveau Expert, il arrive un moment où aucune technique simple ne fonctionne. Les  <b>chaînes</b> : on prend une case qui n’a que deux possibilités et on suit où mène chacune. Si les deux voies aboutissent à la même conclusion dans une autre case, cette conclusion est juste. Ce n’est pas une devinette, c’est une preuve par deux cas.</p>
+  <h3>Défi entre amis et impression</h3>
+  <p>Une fois la grille terminée, vous pouvez envoyer exactement la même grille à un ami et voir qui la résout le plus vite. Si vous aimez résoudre sur papier, vous pouvez imprimer des  <a href="/kelim/chashiva/sudoku/lehadpasa/">sudokus difficiles à imprimer (en hébreu)</a>. Et si la grille est encore trop difficile pour l’instant, le  <a href="/kelim/chashiva/sudoku/beinoni/fr/">sudoku moyen</a>  est l’étape qui précède.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Utiliser ce sudoku difficile en ligne</h2>
+<p>Ce sudoku difficile en ligne est gratuit, sans inscription et sans publicité, et il fonctionne sur téléphone comme sur ordinateur. Touchez une case, puis un chiffre en bas : le petit nombre sous chaque chiffre indique combien il en reste à placer. Un doublon dans une ligne, une colonne ou un carré apparaît en rouge. Tous les niveaux sont ouverts dès le départ, vous pouvez donc commencer directement par une grille difficile.</p>
+<h3>Une méthode pour une grille difficile</h3>
+<p>Commencez par activer le crayon et noter les possibilités dans toutes les cases vides. Cherchez d’abord les cases qui n’ont qu’un seul chiffre possible, puis les chiffres qui n’ont qu’un seul emplacement dans une ligne, une colonne ou un carré. Quand ces étapes ne donnent plus rien, passez aux paires nues, aux paires pointantes et au X-Wing, puis, au niveau Expert, aux chaînes.</p>
+<h3>Annuler, indice et vérification</h3>
+<p>Si vous vous trompez, « Annuler » revient en arrière. « Vérifier » colore en rouge les chiffres mal placés, ou indique que tout est juste jusqu’ici. « Indice » dévoile quel chiffre va dans la case marquée : les indices utilisés sont comptés, et une grille résolue sans aucun indice est signalée comme telle.</p>
+<h3>Combien de temps prévoir</h3>
+<p>Pour des joueurs expérimentés, une grille très difficile prend de 20 à 45 minutes, parfois plus. Le chronomètre s’arrête quand vous fermez la page, et la grille est enregistrée sur votre téléphone : vous reprenez exactement là où vous vous étiez arrêté. Votre record pour chaque niveau est conservé, uniquement sur ce téléphone.</p>
+<h3>Envoyer la grille à un ami</h3>
+<p>Après une grille résolue, vous pouvez envoyer à un ami la même grille avec votre temps, sur WhatsApp ou par lien copié. Il la joue à son tour, et vous voyez qui a été le plus rapide.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Quelle différence entre le sudoku difficile et très difficile ?</summary><p>Au niveau Difficile, il y a environ 27 chiffres donnés, et au niveau très difficile (Expert) environ 22. Les deux exigent des techniques avancées, et le très difficile demande parfois des chaînes.</p></details>
+  <details><summary>Faut-il deviner au sudoku difficile ?</summary><p>Non. Chaque grille a une seule solution, que l’on peut toujours atteindre par la logique, même s’il faut pour cela examiner deux cas.</p></details>
+  <details><summary>Comment résoudre un sudoku difficile ?</summary><p>Notez les possibilités au crayon dans toutes les cases, puis cherchez les paires nues, les paires pointantes et le X-Wing. L’explication complète se trouve plus haut sur cette page.</p></details>
+  <details><summary>Qu’est-ce que le X-Wing au sudoku ?</summary><p>Un chiffre qui ne peut se trouver, dans deux lignes, que dans les deux mêmes colonnes. Il occupe alors forcément deux des quatre coins, et on peut l’effacer du reste de ces colonnes.</p></details>
+  <details><summary>Peut-on imprimer un sudoku difficile ?</summary><p>Oui, sur la page des sudokus à imprimer : choisissez « Difficile » ou « Très difficile », avec une page de solutions.</p></details>
+  <details><summary>Combien de temps prend une grille très difficile ?</summary><p>Pour des joueurs expérimentés, de 20 à 45 minutes, parfois plus. Le chronomètre s’arrête quand vous fermez la page, et la grille est enregistrée.</p></details>
+</section>
+<!--/seo-txt-->

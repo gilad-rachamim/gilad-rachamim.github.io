@@ -7,41 +7,97 @@
 
 הרצה:  python3 build.py
 """
-import json, os, re, sys, pathlib, datetime, hashlib
+import json, os, re, sys, pathlib, datetime, hashlib, subprocess
 import urllib.parse
 import html as html_lib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "tools"))
 import i18n
 
+# --lang <he|en|fr|ru>: בונה רק את הדפים של שפה אחת (לגלי תרגום, בדיקה מקומית מהירה). בלי הדגל: בנייה מלאה.
+# עם הדגל לא נכתבים הקבצים המשותפים (sitemap, sw.js, catalog...): הם נבנים רק בבנייה מלאה, ב-CI אחרי מיזוג.
+import argparse
+_ap = argparse.ArgumentParser(add_help=False)
+_ap.add_argument("--lang", choices=("he",) + tuple(i18n.FOREIGN), default=os.environ.get("HK_LANG") or None)
+LANG = _ap.parse_known_args()[0].lang
+
 ROOT = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media
+sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media, maamarim
 media.write_js()  # לפני שמחשבים ?v= : assets/media-split.js
 SRC = ROOT / "src" / "pages"
+
+# דפי האפליקציות נוצרים מ-tools/apps_data.json לפני שמשהו קורא את src/pages (20.12.2026).
+subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools" / "apps_pages.py")], check=True)
 LAYOUT = (ROOT / "src" / "layout.html").read_text(encoding="utf-8")
-# כותרת ארוכה (29.11.2026): גוגל חותך אחרי כ-60 תווים. מעל 60 תווים הסיומת הארוכה מוחלפת ב"| הכלים",
-# ואם גם כך ארוך מדי – יורדת. הביטוי הראשי (תחילת הכותרת) לא משתנה. חל רק על <title>.
-TITLE_SUFFIXES = ("הכלים של גילעד רחמים", "מיזם הכלים של גילעד רחמים", "כלי קודש", "גילעד רחמים המוהל", "כלים ללימודים",
+# סיומת הכותרת (21.12.2026): גוגל חותך אחרי כ-55–60 תווים, והמקום שמור לביטוי ולדחיפה לשימוש. הסיומת הארוכה
+# מוחלפת ב"| גילעד רחמים", ואם גם כך מעל 55 תווים – יורדת. תחילת הכותרת לא משתנה. חל רק על <title>.
+# "גילעד רחמים המוהל" נשאר כשיש מקום (מיתוג המוהל).
+TITLE_SUFFIXES = ("הכלים של גילעד רחמים", "מיזם הכלים של גילעד רחמים", "גילעד רחמים", "הכלים", "כלי קודש", "כלים ללימודים",
                   "כלים לכסף", "כלים למשפחה ולבית", "כלים לעסק קטן", "נפש ויום-יום")
+TITLE_W = 55
+
+
+def keep_name(cut):
+    """קיטוע טקסט לא משאיר שם פרטי לבד: אם שם המשפחה נחתך, גם הפרטי יורד (22.12.2026)."""
+    return re.sub(r" (?:\S?\S?גילעד|Gilad)(?: (?:ר|R)\S{0,3})?$", "", cut.rstrip())
 
 
 def short_title(title):
-    if len(title) <= 60 or " | " not in title:
+    if " | " not in title:
         return title
     base, suffix = title.rsplit(" | ", 1)
-    if suffix not in TITLE_SUFFIXES:
+    if suffix == "גילעד רחמים המוהל":
+        return title if len(title) <= 60 else base
+    if suffix not in TITLE_SUFFIXES:  # שפות זרות: הסיומת יורדת רק כשהכותרת ארוכה מ-60
+        return base if len(title) > 60 and re.search(r"Gilad Rachamim|Rahamim|Tools|tools|Free|Gratuit|Outils|outils|Инструменты", suffix) else title
+    return base + " | גילעד רחמים" if len(base) + len(" | גילעד רחמים") <= TITLE_W else base
+
+
+# כותרות ותיאורים ידניים (21.12.2026): נשמרים כאן ולא בדפים, כדי שמחוללי הדפים לא ידרסו אותם.
+# {"path": {"title"?: בלי הסיומת, "description"?: בלי שורת החסד}}. מוחל רק על <head> של הדף.
+TITLES_FILE = ROOT / "src" / "titles.json"
+TITLES = json.loads(TITLES_FILE.read_text(encoding="utf-8")) if TITLES_FILE.is_file() else {}
+
+
+def apply_titles(url_path, meta):
+    ov = TITLES.get(url_path.strip("/"))
+    if not ov:
+        return
+    if ov.get("title"):
+        _, sep, suffix = meta["title"].rpartition(" | ")
+        meta["title"] = ov["title"] + (sep + suffix if sep else "")
+        meta.pop("og_title", None)
+    if ov.get("description"):
+        meta["description"] = ov["description"]
+
+
+# "בחינם" גם בכותרת (21.12.2026, גילעד): נוסף כשיש מקום, גם על חשבון הסיומת "| גילעד רחמים". לא בדפים בתשלום, נפש ואבל.
+FREE_WORD = {"he": ("בחינם", "חינם"), "en": ("Free", "free"), "fr": ("gratuit", "gratuit"), "ru": ("бесплатно", "бесплатн")}
+FREE_SKIP = ("/kodesh/azkara/", "/kodesh/kaddish/", "/kodesh/yahrzeit/", "/kodesh/tziyud/")
+
+
+def free_title(url_path, meta, title):
+    lang = meta.get("lang") or "he"
+    if (lang not in FREE_WORD or meta.get("site") in (None, "", "nefesh") or meta.get("noindex") or meta.get("no_chesed")
+            or url_path.startswith(CHESED_PAID + FREE_SKIP)):
         return title
-    return base + " | הכלים" if len(base) + len(" | הכלים") <= 60 else base
+    word, stem = FREE_WORD[lang]
+    base = title.rsplit(" | ", 1)[0]
+    if stem in base.lower() or base.endswith("?") or base[-1:].isdigit():
+        return title
+    new = base + (", " if " – " in base or " - " in base else " – ") + word
+    if len(new) > (55 if lang == "he" else 60):
+        return title
+    return new + " | גילעד רחמים" if title.endswith(" | גילעד רחמים") and len(new) + len(" | גילעד רחמים") <= 55 else new
 
 
-OG_V = "5"  # גרסת תמונות השיתוף של העיצוב החדש (2.12.2026); תואם ל-OG_V ב-tools/og_images.py. מחליפים כשמציירים מחדש.
+OG_V = "6"  # גרסת תמונות השיתוף: הלוגו והצבעים החדשים (17.12.2026); תואם ל-OG_V ב-tools/og_images.py. מחליפים כשמציירים מחדש.
 
 
 def og_versioned(img):
-    """תמונות השיתוף של אתר הכלים (assets/og/*.jpg ו-og-<תחום>.jpg) מקבלות ?v=OG_V אחיד, כדי לעקוף מטמון בווטסאפ ובפייסבוק."""
+    """תמונות שיתוף מ-assets/ מקבלות ?v= לפי תוכן הקובץ, כדי שווטסאפ ופייסבוק לא יציגו תמונה ישנה מהמטמון."""
     name = img.split("?")[0]
-    if name.startswith("og/") or re.fullmatch(r"og-(kelim|kodesh|nefesh|esek|bait|kesef|limudim|matana)\.jpg", name):
-        return name + "?v=" + OG_V
-    return img
+    f = ROOT / "assets" / name
+    return name + "?v=" + hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else img
 
 
 # תת-אתרים של "הכלים של גילעד רחמים" (meta "site"): תבנית משותפת, ניווט, צבעים ופוטר משלהם.
@@ -50,20 +106,22 @@ LAYOUT_KELIM = (ROOT / "src" / "layout-kelim.html").read_text(encoding="utf-8")
 LAYOUT_MATANA = (ROOT / "src" / "layout-matana.html").read_text(encoding="utf-8")
 # 13.12.2026: דף "neutral" (חלוקת לימוד) – מסגרת בלי שם, בלי תפריטים ובלי קידומים; לוחות שנפתחים בו שייכים למי שפתח
 LAYOUT_NEUTRAL = (ROOT / "src" / "layout-neutral.html").read_text(encoding="utf-8")
+IN_APP = (ROOT / "src" / "partials" / "in-app.html").read_text(encoding="utf-8")
 SITES = {
     "kelim": {
         "name": "הכלים של גילעד רחמים", "brand": "מיזם הכלים של גילעד רחמים", "short": "הכלים", "home": "/kelim/", "theme": "#ffffff",
-        "og": "og-kelim.jpg?v=4", "icon": "kelim",
+        "og": "og-kelim.jpg?v=6", "icon": "kelim",
         "desc": "כלים פשוטים, בחינם, לכל מי שצריך הנגשה",
         # התיק הרפואי: מסך הבית ו"קשה לי עכשיו" חייבים לעבוד גם בלי אינטרנט
         "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/tik-refui-bayit.js", "/assets/tik-refui-bayit.css", "/assets/tik-refui-sidur.js", "/assets/tik-refui-zip.js", "/assets/tik-refui-megamot.js", "/assets/tik-refui-tizkorot.js", "/assets/tik-refui-merkaz.js", "/assets/tik-refui-maakavim.js", "/assets/tik-refui-melave.js"],
         "nav": [("tchumim", "/kelim/#tchumim", "התחומים"), ("tamlul", "/kelim/tamlul/", "תמלול"),
                 ("kodesh", "/kodesh/", "כלי קודש"), ("rotzim", "/kelim/bakasha/", "רוצים כלי?"),
+                ("chanut", "/kelim/chanut/", "חנות"),
                 ("litmoch", "/kelim/#litmoch", "לתמוך"), ("mi", "/kelim/#mi", "מי אני")],
     },
     "kodesh": {
         "name": "כלי קודש", "short": "כלי קודש", "home": "/kodesh/", "theme": "#ffffff",
-        "og": "og-kodesh.jpg?v=4", "icon": "kodesh",
+        "og": "og-kodesh.jpg?v=6", "icon": "kodesh",
         "desc": "כלים דיגיטליים לאנשי קודש, בחינם",
         "nav": [("rabanim", "/kodesh/#rabanim", "לרבנים"), ("taarichim", "/kodesh/taarichim/", "מחשבון תאריכים"),
                 ("mohalim", "/kodesh/mohalim/", "למוהלים"), ("tamlul", "/kelim/tamlul/", "תמלול"),
@@ -76,7 +134,7 @@ SITES = {
         "og": "og-nefesh.jpg", "icon": "nefesh",
         "desc": "כלים שקטים לימים קשים: להלומי קרב, לחרדה, ולמשפחה שסביבם. בחינם.",
         "css": ["/assets/nefesh.css"], "js": ["/assets/nefesh.js"],
-        "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/neshima.js", "/assets/hetkef.js", "/assets/raash.js"],  # נטען רק בדפים שצריכים אותו, אבל חייב לעבוד גם בלי אינטרנט
+        "precache": ["/assets/rega-core.js", "/assets/rega-core.css", "/assets/neshima.js", "/assets/hetkef.js", "/assets/raash.js", "/assets/shena.js", "/assets/shena-data.js", "/assets/shena.css"],  # נטען רק בדפים שצריכים אותו, אבל חייב לעבוד גם בלי אינטרנט
         "nav": [("rega", "/nefesh/rega/", "רגע קשה"), ("hayom", "/nefesh/hayom/", "הדבר החשוב"),
                 ("koach", "/nefesh/koach/", "מד כוח"), ("yoman", "/nefesh/yoman/", "יומן קול"),
                 ("mishpacha", "/nefesh/mishpacha/", "למשפחה"), ("kelim", "/nefesh/#kelim", "כל הכלים")],
@@ -84,7 +142,7 @@ SITES = {
     # כלים לעסק קטן: תפריט דיגיטלי עם QR, מודעת מבצע, QR מעוצב וצ'ק-ליסט לפתיחת עסק. הכול בטלפון, בלי שרת.
     "esek": {
         "name": "כלים לעסק קטן", "short": "כלים לעסק", "home": "/esek/", "theme": "#ffffff",
-        "og": "og-esek.jpg?v=4", "icon": "esek",
+        "og": "og-esek.jpg?v=6", "icon": "esek",
         "desc": "כלים חינמיים לעסק קטן: תפריט בקישור ו-QR, מודעת מבצע, QR מעוצב וצ'ק-ליסט לפתיחת עסק",
         "css": ["/assets/esek.css"],
         "nav": [("tafrit", "/esek/tafrit/", "תפריט ו-QR"), ("mivtza", "/esek/mivtza/", "מודעת מבצע"),
@@ -94,7 +152,7 @@ SITES = {
     # ושיתוף עם אחרים דרך ווטסאפ וקישור שמכיל את המצב (#d=...).
     "bait": {
         "name": "כלים למשפחה ולבית", "short": "משפחה ובית", "home": "/bait/", "theme": "#ffffff",
-        "og": "og-bait.jpg?v=4", "icon": "bait",
+        "og": "og-bait.jpg?v=6", "icon": "bait",
         "desc": "קניות, תורנויות, שבת ואורחים ומי מביא מה. בחינם, בלי הרשמה.",
         "css": ["/assets/bait.css"], "js": ["/assets/bait.js"],
         "nav": [("kniyot", "/bait/kniyot/", "קניות"), ("toranut", "/bait/toranut/", "תורנויות"),
@@ -105,7 +163,7 @@ SITES = {
     # כלים לכסף: מחשבונים בלבד, לא ייעוץ. הכול בטלפון (localStorage), בלי שרת.
     "kesef": {
         "name": "כלים לכסף", "short": "כלים לכסף", "home": "/kesef/", "theme": "#ffffff",
-        "og": "og-kesef.jpg?v=4", "icon": "kesef",
+        "og": "og-kesef.jpg?v=6", "icon": "kesef",
         "desc": "מחשבונים פשוטים לכסף של הבית: תקציב, הלוואה, מנויים וחיסכון עם הילדים. בחינם.",
         "css": ["/assets/kesef.css"], "js": ["/assets/kesef.js"],
         "nav": [("taktziv", "/kesef/taktziv/", "תקציב"), ("halvaa", "/kesef/halvaa/", "הלוואה"),
@@ -115,7 +173,7 @@ SITES = {
     # כלים ללימודים: כרטיסיות חזרה, מתכנן למבחן, טיימר למידה, לימוד יומי לסיום. הכול בטלפון (localStorage), בלי שרת.
     "limudim": {
         "name": "כלים ללימודים", "short": "כלים ללימודים", "home": "/limudim/", "theme": "#ffffff",
-        "og": "og-limudim.jpg?v=4", "icon": "limudim",
+        "og": "og-limudim.jpg?v=6", "icon": "limudim",
         "desc": "כלים פשוטים ללמידה: כרטיסיות חזרה, תוכנית למבחן, טיימר, ולימוד יומי לסיום התנ״ך והמשנה. בחינם.",
         "css": ["/assets/limudim.css"], "js": ["/assets/limudim.js"],
         "nav": [("kartisiot", "/limudim/kartisiot/", "כרטיסיות"), ("mivchan", "/limudim/mivchan/", "למבחן"),
@@ -133,7 +191,7 @@ BASE = "https://hakelim.com"
 # לפני ההעברה הדף הישן טוען תמונה קטנה מהכתובת החדשה: אם היא לא נטענת (סינון אינטרנט שעוד לא מכיר את הכתובת,
 # או תעודת אבטחה שעוד לא מוכנה), הגולש נשאר בכתובת הישנה והכול ממשיך לעבוד לו שם.
 OLD_HOST = "gilad-rachamim.github.io"
-MIGRATE_JS = """<script>(function(){var N="__NEW__",O="__OLD__",L=location,k;function go(){try{var d={},n=0,ks=[],i,v,e;for(i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.sort(function(a,b){return localStorage.getItem(a).length-localStorage.getItem(b).length});for(i=0;i<ks.length;i++){k=ks[i];v=localStorage.getItem(k);e=encodeURIComponent(k).length+encodeURIComponent(v).length+12;if(n+e>1400000)continue;d[k]=v;n+=e}L.replace(N+L.pathname+L.search+(ks.length?"#__mig="+encodeURIComponent(JSON.stringify({d:d,h:L.hash})):L.hash))}catch(x){L.replace(N+L.pathname+L.search+L.hash)}}try{if(L.hostname===O){var im=new Image(),t=setTimeout(function(){im.onload=null},5000);im.onload=function(){clearTimeout(t);go()};im.src=N+"/assets/mig-ready.png?p="+Date.now()}else if(L.hash.indexOf("#__mig=")===0){var o=JSON.parse(decodeURIComponent(L.hash.slice(7)));for(k in o.d)if(localStorage.getItem(k)===null)localStorage.setItem(k,o.d[k]);history.replaceState(null,"",L.pathname+L.search+(o.h||""))}}catch(x){}})();</script>"""
+MIGRATE_JS = """<script>(function(){var N="__NEW__",O="__OLD__",L=location,k;function go(){try{var d={},n=0,ks=[],i,v,e;for(i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.sort(function(a,b){return localStorage.getItem(a).length-localStorage.getItem(b).length});for(i=0;i<ks.length;i++){k=ks[i];v=localStorage.getItem(k);e=encodeURIComponent(k).length+encodeURIComponent(v).length+12;if(n+e>1400000)continue;d[k]=v;n+=e}L.replace(N+L.pathname+L.search+(ks.length?"#__mig="+encodeURIComponent(JSON.stringify({d:d,h:L.hash})):L.hash))}catch(x){L.replace(N+L.pathname+L.search+L.hash)}}try{if(L.hostname===O){var im=new Image(),t=setTimeout(function(){im.onload=null},5000);im.onload=function(){clearTimeout(t);go()};im.src=N+"/assets/mig-ready.png?p="+Date.now()}else if(L.hash.indexOf("#__mig=")===0){if(document.referrer.indexOf("https://"+O+"/")!==0){history.replaceState(null,"",L.pathname+L.search);return}var o=JSON.parse(decodeURIComponent(L.hash.slice(7)));for(k in o.d)if(localStorage.getItem(k)===null)localStorage.setItem(k,o.d[k]);history.replaceState(null,"",L.pathname+L.search+(o.h||""))}}catch(x){}})();</script>"""
 MIGRATE = "" if BASE == "https://" + OLD_HOST else MIGRATE_JS.replace("__NEW__", BASE).replace("__OLD__", OLD_HOST)
 # מזהה Google Analytics 4 (G-XXXXXXXXXX). ריק = בלי מעקב.
 GA_ID = "G-4QR4583VST"
@@ -147,7 +205,7 @@ GA = "" if not GA_ID else f"""<script async src="https://www.googletagmanager.co
 # רק בדפים עם "site" (אתר הכלים), לא בדפים עם no_ga / no_pixel, ולא בדפי /nefesh/ (מידע רגיש – מדיניות Meta).
 # שולח PageView, ו-InitiateCheckout בלחיצה על קישור קנייה ב-Payhip. בלי התאמה מתקדמת ובלי שום פרט אישי.
 META_PIXEL_ID = "4627297074222937"
-PIXEL = "" if not META_PIXEL_ID else f"""<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','{META_PIXEL_ID}');fbq('track','PageView');document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*="payhip.com"]');if(a&&window.fbq)fbq('track','InitiateCheckout');}});</script>
+PIXEL = "" if not META_PIXEL_ID else f"""<script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('set','autoConfig',false,'{META_PIXEL_ID}');fbq('init','{META_PIXEL_ID}');fbq('track','PageView');document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*="payhip.com"]');if(a&&window.fbq)fbq('track','InitiateCheckout');}});</script>
 """
 MT_TEST = "<script>try{var mtq=new URLSearchParams(location.search).get('mt_test');if(mtq==='1')localStorage.setItem('mt_notrack','1');if(mtq==='0')localStorage.removeItem('mt_notrack');if(localStorage.getItem('mt_notrack')==='1'){window._mtq=[];window.fbq=window._fbq=function(){window._mtq.push([].slice.call(arguments))};}}catch(e){}</script>"
 # 8.12.2026: דף שמשתמש בספריית @hebcal (רישיון GPL) מקבל קישור לרישיון ולקוד המקור. תחת /assets/ כדי ש-bundle_site יארוז אותו באפליקציות.
@@ -213,7 +271,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else st
 """.replace("__GA__", GA_ID).replace("__MODE__", CONSENT_MODE)
 # דפים רגישים בלי פיקסל – אושר על ידי גילעד 11.12.2026
 SENSITIVE_NO_PIXEL = True
-SENSITIVE_PATHS = ("/kelim/shiduchim/", "/kelim/tipul-post-trauma", "/kelim/briut/tik-refui", "/kelim/briut/sikum-meida-refui")
+SENSITIVE_PATHS = ("/kelim/shiduchim/", "/kelim/tipul-post-trauma", "/kelim/briut/", "/kodesh/tahara/", "/kelim/shikum/", "/kelim/herayon/")
 def pixel_for(meta, url_path):
     if SENSITIVE_NO_PIXEL and url_path.startswith(SENSITIVE_PATHS):
         return ""
@@ -266,7 +324,7 @@ def ga_for(meta, url_path):
     return (LATER_MOHEL if url_path.startswith("/mohel/") else LATER) + GA.replace(tag, "").replace("</script>", f"hkLater('https://www.googletagmanager.com/gtag/js?id={GA_ID}');</script>", 1)
 # קישור קצר בכל שיתוף מהאתר (assets/kishur.js): ווטסאפ, SMS, שיתוף בטלפון, העתקה
 KISHUR = '<script src="/assets/kishur.js" defer></script>\n'
-WA_TEXT = "שלום גילעד, אשמח לשמוע פרטים על ברית מילה"
+WA_TEXT = "שלום גילעד רחמים, אשמח לשמוע פרטים על ברית מילה"
 
 from urllib.parse import quote
 WA = "https://wa.me/972584049049?text=" + quote(WA_TEXT)
@@ -358,16 +416,64 @@ NEFESH_JOIN = """<section class="join" id="join" aria-labelledby="join-h"><div c
     <div class="field"><label for="j-mail">מייל</label><input id="j-mail" name="mail" type="email" autocomplete="email" required dir="ltr" style="text-align:right" placeholder="name@gmail.com"></div>
     <label class="check"><input type="checkbox" required> <span>אני רוצה לקבל מיילים ממשפחת הכלים (כלים חדשים, עדכונים, ולפעמים הטבות). אפשר להסיר בלחיצה בכל רגע.</span></label>
     <button class="btn btn-gold btn-block" type="submit">להצטרף</button>
-    <p class="privacy">נשמרים רק השם הפרטי והמייל, אצל גילעד בלבד, ולא מועברים לאף אחד. מה שכתבת בכלים עצמם לא נשלח לשום מקום. אפשר לבקש למחוק בכל רגע. <a href="/mohel/privacy/">פרטיות</a></p>
+    <p class="privacy">נשמרים רק השם הפרטי והמייל, אצל גילעד רחמים בלבד, ולא מועברים לאף אחד. מה שכתבת בכלים עצמם לא נשלח לשום מקום. אפשר לבקש למחוק בכל רגע. <a href="/mohel/privacy/">פרטיות</a></p>
   </form>
 </div></section>"""
 
-def nefesh_blocks(html):
-    html = html.replace("{{N:help}}", NEFESH_HELP)
-    join = NEFESH_JOIN.format(ready="1" if KELIM_JOIN_READY else "0", endpoint=LEAD_ENDPOINT)
+# ---------- גרסאות צרפתיות לחלקים הקבועים (דפי /fr/) ----------
+def fr_foot(home, label, text, extra=""):
+    return ("""<div class="tool-foot">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="%s" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a></div>
+  <div data-install-wrap hidden><button class="btn btn-line btn-sm" type="button" data-install>Installer sur le téléphone, comme une application</button>
+    <p class="ios-tip" id="ios-tip" hidden>Sur iPhone : touchez le bouton de partage <b>⬆︎</b> en bas de Safari, puis « Sur l’écran d’accueil ».%s</p></div>
+  <p class="note" style="margin-top:.8rem"><a class="gold" href="%s">%s (en hébreu)</a> · Gratuit · Sans inscription · Les données restent sur votre téléphone</p>
+</div>""" % (text, extra, home, label))
+
+NEFESH_HELP_FR = """<aside class="help-strip" aria-label="Aide immédiate"><div class="in"><span>Ça ne va pas, là ?</span><a class="rega" href="/nefesh/rega/fr/">Écran moment difficile ←</a><a href="tel:*8944" data-line="8944">Nefesh Ahat <span dir="ltr">*8944</span></a><a href="tel:1201" data-line="1201">ERAN <span dir="ltr">1201</span></a><a href="tel:*3362" data-line="3362">NATAL <span dir="ltr">*3362</span></a></div></aside>"""
+
+NEFESH_JOIN_FR = """<section class="join" id="join" aria-labelledby="join-h"><div class="in">
+  <h2 id="join-h">Rester en contact ?</h2>
+  <p>Si cela vous a aidé, vous pouvez rejoindre la famille des outils : un e-mail par semaine au maximum, avec un nouvel outil, un mot gentil et parfois un avantage. Les outils fonctionneront toujours, même sans cela.</p>
+  <form class="lead-form" id="join-form" data-ready="{ready}" action="{endpoint}" method="POST">
+    <div class="hp" aria-hidden="true"><label>Ne remplissez pas ce champ <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field"><label for="j-name">Prénom</label><input id="j-name" name="fname" type="text" autocomplete="given-name" required maxlength="40"></div>
+    <div class="field"><label for="j-mail">E-mail</label><input id="j-mail" name="mail" type="email" autocomplete="email" required dir="ltr" placeholder="name@gmail.com"></div>
+    <label class="check"><input type="checkbox" required> <span>Je souhaite recevoir des e-mails de la famille des outils (nouveaux outils, actualités, parfois des avantages). Désinscription en un clic à tout moment.</span></label>
+    <button class="btn btn-gold btn-block" type="submit">Rejoindre</button>
+    <p class="privacy">Seuls le prénom et l’e-mail sont enregistrés, chez Gilad Rachamim uniquement, et ne sont transmis à personne. Ce que vous écrivez dans les outils n’est envoyé nulle part. Vous pouvez demander la suppression à tout moment. <a href="/mohel/privacy/">Confidentialité (en hébreu)</a></p>
+  </form>
+</div></section>"""
+
+# ---------- גרסאות אנגליות לחלקים הקבועים (דפי /en/) ----------
+def en_foot(home, label, text, extra=""):
+    return ("""<div class="tool-foot">
+  <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="%s" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend on WhatsApp</a></div>
+  <div data-install-wrap hidden><button class="btn btn-line btn-sm" type="button" data-install>Install on your phone, like an app</button>
+    <p class="ios-tip" id="ios-tip" hidden>On iPhone: tap the share button <b>⬆︎</b> at the bottom of Safari, then “Add to Home Screen”.%s</p></div>
+  <p class="note" style="margin-top:.8rem"><a class="gold" href="%s">%s (in Hebrew)</a> · Free · No sign-up · Your data stays on your phone</p>
+</div>""" % (text, extra, home, label))
+
+NEFESH_HELP_EN = """<aside class="help-strip" aria-label="Immediate help"><div class="in"><span>Struggling right now?</span><a class="rega" href="/nefesh/rega/en/">Hard moment screen →</a><a href="tel:*8944" data-line="8944">Nefesh Ahat <span dir="ltr">*8944</span></a><a href="tel:1201" data-line="1201">ERAN <span dir="ltr">1201</span></a><a href="tel:*3362" data-line="3362">NATAL <span dir="ltr">*3362</span></a></div></aside>"""
+
+NEFESH_JOIN_EN = """<section class="join" id="join" aria-labelledby="join-h"><div class="in">
+  <h2 id="join-h">Stay in touch?</h2>
+  <p>If this helped you, you can join the tools family: at most one email a week, with a new tool, a kind word and sometimes a perk. The tools will always work without it too.</p>
+  <form class="lead-form" id="join-form" data-ready="{ready}" action="{endpoint}" method="POST">
+    <div class="hp" aria-hidden="true"><label>Do not fill in this field <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field"><label for="j-name">First name</label><input id="j-name" name="fname" type="text" autocomplete="given-name" required maxlength="40"></div>
+    <div class="field"><label for="j-mail">Email</label><input id="j-mail" name="mail" type="email" autocomplete="email" required dir="ltr" placeholder="name@gmail.com"></div>
+    <label class="check"><input type="checkbox" required> <span>I want to receive emails from the tools family (new tools, updates and sometimes perks). You can unsubscribe with one click at any time.</span></label>
+    <button class="btn btn-gold btn-block" type="submit">Join</button>
+    <p class="privacy">Only your first name and email are saved, with Gilad Rachamim only, and are not passed to anyone. What you write in the tools is not sent anywhere. You can ask to be deleted at any time. <a href="/mohel/privacy/">Privacy (in Hebrew)</a></p>
+  </form>
+</div></section>"""
+
+def nefesh_blocks(html, lang=None):
+    html = html.replace("{{N:help}}", {"fr": NEFESH_HELP_FR, "en": NEFESH_HELP_EN}.get(lang, NEFESH_HELP))
+    join = {"fr": NEFESH_JOIN_FR, "en": NEFESH_JOIN_EN}.get(lang, NEFESH_JOIN).format(ready="1" if KELIM_JOIN_READY else "0", endpoint=LEAD_ENDPOINT)
     html = html.replace("{{N:join:wait}}", join.replace('class="join"', 'class="join wait"', 1))
     html = html.replace("{{N:join}}", join)
-    return re.sub(r"\{\{N:foot:([^}]+)\}\}", lambda m: NEFESH_FOOT.format(text=m.group(1)), html)
+    return re.sub(r"\{\{N:foot:([^}]+)\}\}", lambda m: fr_foot("/nefesh/", "Tous les outils bien-être", m.group(1), " Il s’ouvre alors comme une application, même hors connexion.") if lang == "fr" else en_foot("/nefesh/", "All wellbeing tools", m.group(1), " It then opens like an app, even offline.") if lang == "en" else NEFESH_FOOT.format(text=m.group(1)), html)
 
 # ---------- כלים לכסף: פוטר קבוע בכל כלי ----------
 KESEF_FOOT = """<div class="tool-foot">
@@ -377,8 +483,8 @@ KESEF_FOOT = """<div class="tool-foot">
   <p class="note" style="margin-top:.8rem"><a class="gold" href="/kesef/">כל הכלים לכסף</a> · חינם · בלי הרשמה · הנתונים נשארים בטלפון שלך</p>
 </div>"""
 
-def kesef_blocks(html):
-    return re.sub(r"\{\{K:foot:([^}]+)\}\}", lambda m: KESEF_FOOT.format(text=m.group(1)), html)
+def kesef_blocks(html, lang=None):
+    return re.sub(r"\{\{K:foot:([^}]+)\}\}", lambda m: fr_foot("/kesef/", "Tous les outils pour l’argent", m.group(1)) if lang == "fr" else en_foot("/kesef/", "All money tools", m.group(1)) if lang == "en" else KESEF_FOOT.format(text=m.group(1)), html)
 
 # מספר גרסה לכל קובץ ב-/assets/ (?v=<טביעה של התוכן>): כשהקובץ משתנה הכתובת משתנה,
 # ולכן ה-service worker והדפדפן לא מגישים את הגרסה הישנה מהשמור (נצפה ב-08.11 בכלי מי שברך).
@@ -413,7 +519,7 @@ def media_pages(html):
 
 
 def version_assets(html):
-    return re.sub(r'((?:src|href)=")(/assets/[^"?#]+\.(?:js|css))"', lambda m: m.group(1) + vurl(m.group(2)) + '"', html)
+    return re.sub(r'((?:src|href)=")(/assets/(?:[^"?#]+\.(?:js|css)|icon-[a-z-]+-\d+\.png))"', lambda m: m.group(1) + vurl(m.group(2)) + '"', html)
 
 # "שופר בזכותכם": src/shipurim.json (מפתח = tool של הכלי) מזין את הרשימה בדף /kelim/shipurim/
 # ואת השורה הקטנה מעל תיבת המשוב בכל כלי. כלי בלי שיפורים: לא מוצג כלום.
@@ -470,7 +576,7 @@ SEO_AUTHOR = {"@type": "Person", "name": "גילעד רחמים אביעד", "ur
 # המסגרת של האתר (תפריט, משוב, תחתית) נשארת בעברית ומסומנת lang=he dir=rtl. "alt": {"he": ..., "en": ..., "ru": ...} -> hreflang.
 # כל מחרוזות המסגרת לפי שפה: src/i18n/{en,fr,ru}.json (tools/i18n.py)
 LANG_UI = i18n.of("ui")
-GIUR_WA_TEXT = {"he": "שלום גילעד, אשמח לשאול על ברית מילה בגיור", **i18n.of("giur_wa")}
+GIUR_WA_TEXT = {"he": "שלום גילעד רחמים, אשמח לשאול על ברית מילה בגיור", **i18n.of("giur_wa")}
 # מסגרת האתר (תפריט, משוב, תחתית, הודעת התקנה) בשפת הדף: גר שלא קורא עברית לא פוגש עברית בדף
 LANG_FRAME = i18n.of("frame")
 # מסגרת דפי הכלים למוהלים בשפה אחרת
@@ -529,8 +635,8 @@ def giur_cta(lang, url):
     wa = "https://wa.me/972584049049?text=" + quote(GIUR_WA_TEXT[lang])
     if lang == "he":
         h, pp, b1, b2 = ("צריכים ברית מילה למבוגרים או הטפת דם ברית?",
-                         "כתבו לי, גילעד, בווטסאפ ואדאג לכם באהבה: אקשיב, אסביר ואחבר אתכם למוהל מקצועי ומנוסה בקליניקה מסודרת. בלי התחייבות.",
-                         "לכתוב לגילעד בווטסאפ", "עוד על ברית מילה בגיור")
+                         "כתבו לי, גילעד רחמים, בווטסאפ ואדאג לכם באהבה: אקשיב, אסביר ואחבר אתכם למוהל מקצועי ומנוסה בקליניקה מסודרת. בלי התחייבות.",
+                         "לכתוב לגילעד רחמים בווטסאפ", "עוד על ברית מילה בגיור")
     else:
         f = LANG_FRAME[lang]
         h, pp, b1, b2 = f["cta_h"], f["cta_p"], f["cta_wa"], f["cta_more"]
@@ -789,7 +895,7 @@ def lang_related(p, lang):
 
     def card(c):
         d = INDEX[c]["description"]
-        d = d if len(d) <= 95 else d[:95].rsplit(" ", 1)[0].rstrip(" ,.:;–-(") + "…"
+        d = d if len(d) <= 95 else keep_name(d[:95].rsplit(" ", 1)[0]).rstrip(" ,.:;–-(") + "…"
         return f'<a href="{c}"><b>{html_lib.escape(INDEX[c]["_name"], quote=False)}</b><span>{html_lib.escape(d, quote=False)}</span></a>'
     ui, hub = LANG_UI[lang], I18N.home(p, lang)
     name = i18n.T[lang]["gen"]["domains"].get(dom, dom)
@@ -814,7 +920,7 @@ def seo_related(p):
     pick = [sibs[(i + k) % len(sibs)] for k in range(1, min(4, len(sibs) - 1) + 1)]
     def card(c):
         d = INDEX[c]["description"]
-        d = d if len(d) <= 95 else d[:95].rsplit(" ", 1)[0].rstrip(" ,.:;–-(") + "…"
+        d = d if len(d) <= 95 else keep_name(d[:95].rsplit(" ", 1)[0]).rstrip(" ,.:;–-(") + "…"
         return f'<a href="{c}"><b>{html_lib.escape(INDEX[c]["_name"], quote=False)}</b><span>{html_lib.escape(d, quote=False)}</span></a>'
     ui = LANG_UI.get(meta.get("lang"))
     if ui:
@@ -964,6 +1070,240 @@ def chesed_band(p, meta):
     return ('<div class="chesed no-print" role="note"><p class="chesed-t">' + "".join(f"<b>✓ {c}</b>" for c in chips)
             + f'</p><p class="chesed-s">{sub}</p>{box}</div>')
 
+# התיאור לגוגל (21.12.2026, גילעד): פעולה ותוצאה, ואז "מיזם חסד: בחינם, בלי הרשמה ובלי פרסומות." שנגמר עד תו 120,
+# כדי שההבטחה תיראה גם בטלפון; אחריה יתר התיאור, עד 155 תווים. דף עם כניסת גוגל לא אומר "בלי הרשמה".
+# דפים בתשלום, שירותים ודפי נפש לא מקבלים. בלי "בלי הגבלה": יש כלים עם מכסה.
+DESC_W = 155
+DESC_PROMISE_END = 120  # עד כאן ההבטחה צריכה להיגמר
+DESC_FIRST = 85  # משפט פתיחה עד האורך הזה נשאר שלם
+CHESED_PAID = ("/nefesh/", "/mohel/", "/matana/", "/claude-kvutza/", "/kelim/chanut/", "/kelim/claude/kurs/", "/kelim/shutafim/", "/kelim/claude/shutafim/")
+_PROMISE_W = r"(?:ו?(?:בחינם|חינם|בלי|ללא|הרשמה|פרסומות|הגבלה|לגמרי|הכול|הכל))"
+_PROMISE_ONLY = re.compile(rf"(?:{_PROMISE_W}[\s,·–-]*)+[.!]?")  # משפט שכולו הבטחה
+_PROMISE_TAIL = re.compile(rf"(?:\s*[,;·]|\s+[–-]|\s+(?=ו(?:בחינם|בלי|ללא)))\s*(?:{_PROMISE_W}[\s,·]*)+(?=[.!?]?$)")  # זנב הבטחה בסוף משפט
+_PROMISE_LANG = {  # 21.12.2026: אותה הבטחה בדפים בשפות זרות (נוסח שנבדק עם פייבל)
+    "en": ("Free community project: no sign-up, no ads.", "Free community project: no ads."),
+    "fr": ("Projet solidaire 100 % gratuit : sans inscription, sans pub.", "Projet solidaire 100 % gratuit, sans pub."),
+    "ru": ("Некоммерческий проект: бесплатно, без регистрации и без рекламы.", "Некоммерческий проект: бесплатно и без рекламы."),
+}
+_DANGLING = {"the", "a", "an", "and", "or", "your", "with", "for", "to", "of", "in", "on", "see", "get", "each", "every", "is", "if",
+             "de", "des", "du", "la", "le", "les", "et", "ou", "votre", "avec", "sur", "pour", "à", "un", "une", "voyez",
+             "и", "или", "в", "на", "с", "для", "по", "а", "из", "от", "до", "к", "ובאות", "של", "את", "עם", "על", "או", "גם", "כל", "לפי", "בין", "עד", "אם", "כדי", "אבל", "וגם", "ואת", "ועם", "ועוד", "כמו", "אל", "מן", "זה", "אחד", "לא", "בלי"}
+
+
+def _desc_cut(s, limit, least, log=None):
+    """מקצר משפט לעד limit תווים (כולל הנקודה): בגבול פסוקית, ואם אין – בגבול מילה."""
+    if len(s) <= limit:
+        return s
+    cut = s[:limit]
+    ends = [m.start() for m in re.finditer(r"[,;:](?= )| [–-] | \(| (?=ו(?:גם|עוד) )", cut) if m.start() >= least]
+    body = cut[:ends[-1]] if ends else cut.rsplit(" ", 1)[0]
+    if body.count("(") > body.count(")"):
+        body = body[:body.rindex("(")]
+    if body.count("“") > body.count("”"):
+        body = body[:body.rindex("“")]
+    if not ends and log is not None:
+        log.append(s)
+    words = body.rstrip(" ,;:·–-").split()
+    while not ends and len(words) > 3 and words[-1] in _DANGLING:
+        words.pop()
+    return " ".join(words).rstrip(" ,;:·–-") + "."
+
+
+def _lang_desc(meta, desc):
+    promise = _PROMISE_LANG[meta["lang"]][1 if meta.get("_login") else 0]
+    body = re.sub(r"(?<=[.!?])\s*(?:Free|Gratuit|Бесплатно)[^.!?]{0,60}(?:sign-up|registration|inscription|регистрации)[^.!?]{0,30}[.!]", "", desc).strip()
+    if promise in body:
+        return desc
+    parts = re.split(r"(?<=[.!?…])\s+", body)
+    head, rest = parts[0], parts[1:]
+    if not head.endswith((".", "!", "?", "…")):
+        head += "."
+    if len(head) > DESC_FIRST:
+        bad = []
+        short = _desc_cut(head, max(DESC_PROMISE_END - len(promise) - 1, 60), 35, bad)
+        if not bad or len(head) + 1 + len(promise) > DESC_W:  # בלי גבול נקי לחיתוך, עדיף משפט שלם אם הוא נכנס
+            head = short
+    out = head + " " + promise
+    for s in rest:
+        if re.search(r"(?i)sign[- ]?up|no ads|sans inscription|sans pub|без регистрации|без рекламы|^Бесплатно[.!]?$", s):
+            continue
+        if len(out) + 1 + len(s) > DESC_W:
+            break
+        out += " " + s
+    return out
+
+
+def chesed_desc(p, meta, desc):
+    if meta.get("lang") in _PROMISE_LANG and meta.get("site") not in (None, "", "nefesh") and not (meta.get("noindex") or meta.get("no_chesed") or meta.get("guest") or meta.get("neutral") or p.startswith(CHESED_PAID)):
+        return _lang_desc(meta, desc)
+    if not meta.get("site") or meta.get("site") == "nefesh" or meta.get("lang") or meta.get("noindex") or meta.get("no_chesed") or meta.get("guest") or meta.get("neutral"):
+        return desc
+    if p.rstrip("/").rsplit("/", 1)[-1] in CHESED_SKIP or p.startswith(CHESED_PAID):
+        return desc
+    promise = "מיזם חסד: בחינם ובלי פרסומות." if meta.get("_login") else "מיזם חסד: בחינם, בלי הרשמה ובלי פרסומות."
+    body = re.sub(rf"\s*(?:·\s*)?מיזם חסד(?::(?:[\s,·–-]*{_PROMISE_W})+)?(?:[\s,·]*בלי כוונת רווח)?[.!]?", "", desc).replace("::", ":").strip()
+    parts = []
+    for s in re.split(r"(?<=[.!?…])\s+", body):
+        if not s or _PROMISE_ONLY.fullmatch(s):
+            continue
+        s = _PROMISE_TAIL.sub("", s).strip()
+        parts.append(s if s.endswith((".", "!", "?", "…")) else s.rstrip(" ,;:·–-") + ".")
+    if not parts:
+        return promise
+    head, rest = parts[0], parts[1:]
+    while rest and len(head) + 1 + len(rest[0]) <= DESC_FIRST:
+        head += " " + rest.pop(0)
+    if len(head) < 40 and rest and len(head) + 1 + len(rest[0]) > DESC_FIRST:  # פתיחה קצרה (שאלה): מצרפים את תחילת ההמשך
+        head += " " + rest.pop(0)
+    if len(head) > DESC_FIRST:
+        head = _desc_cut(head, DESC_PROMISE_END - len(promise) - 1, 35)
+    out = head + " " + promise
+    for s in rest:
+        if "בלי הרשמה" in s or "בלי פרסומות" in s:  # כבר נאמר בשורת ההבטחה
+            continue
+        room = DESC_W - len(out) - 1
+        if len(s) <= room:
+            out += " " + s
+            continue
+        if room >= 30:
+            bad = []
+            short = _desc_cut(s, room, 25, bad)
+            if not bad:  # משלימים משפט ארוך רק כשנחתך נקי, בגבול פסוקית
+                out += " " + short
+        break
+    return out
+
+
+# קריאה לפעולה (21.12.2026, גילעד: "שתחדד"): פועל קצר לפי סוג הדף, ממש לפני שורת ההבטחה. רק כשיש מקום.
+CTA_WORDS = {  # סוג: (he, en, fr, ru)
+    "print": ("הדפיסו עכשיו.", "Print it now.", "Imprimez maintenant.", "Распечатайте сейчас."),
+    "calc": ("חשבו עכשיו.", "Calculate now.", "Calculez maintenant.", "Посчитайте сейчас."),
+    "play": ("שחקו עכשיו.", "Play now.", "Jouez maintenant.", "Играйте сейчас."),
+    "sing": ("שירו עכשיו.", "Sing now.", "Chantez maintenant.", "Пойте сейчас."),
+    "check": ("בדקו עכשיו.", "Check it now.", "Vérifiez maintenant.", "Проверьте сейчас."),
+    "read": ("קראו עכשיו.", "Read it now.", "Lisez maintenant.", "Читайте сейчас."),
+    "try": ("נסו עכשיו.", "Try it now.", "Essayez maintenant.", "Попробуйте сейчас."),
+    "bris": ("תאמו ברית עכשיו.", "Book a bris now.", "Réservez la brit maintenant.", "Запишитесь на брит сейчас."),
+    "make": ("צרו עכשיו.", "Create it now.", "Créez-la maintenant.", "Создайте сейчас."),
+    "listen": ("האזינו עכשיו.", "Listen now.", "Écoutez maintenant.", "Слушайте сейчас."),
+    # תפילה, אבל, מצוקה ודפי מדיניות: בלי "עכשיו" (21.12.2026, פייבל: דחיפות שיווקית צורמת שם)
+    "fulltext": ("לנוסח המלא.", "Read the full text.", "Lire le texte complet.", "Читать полный текст."),
+    "more": ("לפרטים.", "Learn more.", "En savoir plus.", "Подробнее."),
+    "help": ("עזרה כאן.", "Help is here.", "De l’aide ici.", "Помощь здесь."),
+}
+_PRAYER = re.compile(r"^/kodesh/(al-hanisim|arvit|asher-yatzar|birkat-hamazon|boker|havdala|igeret-haramban|kaddish|mincha|misheberach|modeh-ani|musaf-[a-z-]+|nishmat-kol-chai|omer-avot|parashat-haman|perek-shira|pitum-haketoret|shacharit|shema-al-hamita|shema-israel|sheva-brachot|shlichei-tzibur|tefila-lechayal|tefilat-haderech|tehillim|tikun-haklali)/")
+
+
+def cta_quiet(q):
+    """דפים שהפועל שלהם נקבע לפי הנתיב (בלי קידומת השפה); None = לפי הכותרת, כמו קודם."""
+    if re.search(r"/(privacy|negishut|hatzharat-negishut)/$", q) or q in ("/mohel/sipur/", "/nefesh/mishpacha/", "/kodesh/azkara/"):
+        return "more"
+    if q.startswith(("/nefesh/hetkef-charada/", "/nefesh/rega/")):
+        return "help"
+    if q.startswith("/mohel/"):
+        if q in ("/mohel/", "/mohel/yerushalaim/", "/mohel/sviva/"):
+            return "bris"
+        if q.startswith("/mohel/shirim/"):
+            return "listen"
+        if q.startswith(("/mohel/hazmana/brachot/", "/mohel/hazmana/nusach/")):
+            return "read"
+        if q.startswith(("/mohel/hazmana/", "/mohel/kibudim/")):
+            return "make"
+        if q.startswith(("/mohel/brit-mila/", "/mohel/hachana/", "/mohel/madrich/")) and not q.startswith("/mohel/hachana/moed/"):
+            return "read"
+    return None
+CTA_MAX_END = 142  # ההבטחה צריכה להיגמר עד כאן
+
+
+def cta_kind(p, title):
+    t = title.lower()
+    q = re.sub(r"/(en|fr|ru)(?=/)", "", "/" + p.strip("/") + "/")
+    quiet = cta_quiet(q)
+    if quiet:
+        return quiet
+    if _PRAYER.match(q) and not re.search(r"להדפס|להדפיס|print|imprim|печат|מחשבון|calculat", t):
+        return "fulltext"
+    if "/karaoke/" in p:
+        return "sing"
+    if re.search(r"להדפס|להדפיס|print|imprim|печат", t):
+        return "print"
+    if re.search(r"מחשבון|calculat|calcul|калькулятор", t):
+        return "calc"
+    if "/akrostichon/" in q:
+        return "make"
+    if re.search(r"/bedichot/|/chidot/|/bedichot|/emet-o-chova|/chidon|/pitgamim", p):
+        return "read"
+    if not re.search(r"פתרון|פותר|solver|solveur|решател", t) and re.search(r"משחק|אונליין מול|מול המחשב|\bgame\b|\bjeu\b|игра", t):
+        return "play"
+    if re.search(r"/(zmanim|shabat|tefillin)/|בדיקת|מועד|תאריך|מתי |שעת |\bdates?\b|\btime\b|heure|когда", p + " " + t):
+        return "check"
+    if re.search(r"/(tehillim|parasha|sipurim|chadashot|chanuka|shut|giur|herayon)/", p):
+        return "read"
+    return "try"
+
+
+_LANGS = ("he", "en", "fr", "ru")
+_NOW = re.compile(r"(?i)עכשיו|\bnow\b|maintenant|сейчас")
+_HERE = (("עכשיו", "כאן"), (" now", " here"), ("maintenant", "ici"), ("сейчас", "здесь"))
+# כבר יש קריאה לפעולה בטקסט עצמו (ולא סתם המילה "עכשיו", למשל בשם של שיר)
+_HAS_CTA = re.compile("(?i)" + "|".join([re.escape(w.rstrip(".")) for ws in CTA_WORDS.values() for w in ws] + [r"\bplay online now\b"]))
+
+
+def _has_cta(meta, text):
+    # מאמר אישי: הפועל הוא "קראו"; אם כבר כתוב "קראו" בטקסט – לא מוסיפים שוב
+    return bool(_HAS_CTA.search(text)) or bool(meta.get("maamar") and "קראו" in text)
+
+
+def cta_word(p, title, text, lang):
+    """הפועל לדף. כשהטקסט כבר מכיל "עכשיו" טבעי ("מה השעה עכשיו") – "כאן", בלי לחזור על המילה."""
+    w = CTA_WORDS[cta_kind(p, title)][_LANGS.index(lang)]
+    if _NOW.search(text):
+        for a, b in _HERE:
+            w = w.replace(a, b)
+    return w
+
+
+def add_cta(p, meta, title, desc):
+    """קריאה לפעולה בכל תיאור, בלי יוצא מן הכלל (גילעד, 21.12.2026). עם שורת הבטחה – ממש לפניה; בלעדיה – בסוף."""
+    lang = meta.get("lang") or "he"
+    if lang not in _LANGS or meta.get("noindex") or _has_cta(meta, desc):
+        return desc
+    cta = CTA_WORDS["read"][0] if meta.get("maamar") else cta_word(p, title, desc, lang)
+    marks = ("מיזם חסד:", "Free community project", "Projet solidaire 100", "Некоммерческий проект:")
+    at = next((desc.find(m) for m in marks if m in desc), -1)
+    if at < 0:
+        head, promise, rest = desc.strip(), "", ""
+    else:
+        end = desc.find(".", at) + 1
+        head, promise, rest = desc[:at].strip(), desc[at:end], desc[end:].strip()
+    room = DESC_W - len(cta) - len(promise) - (2 if promise else 1)
+    if len(head) > room:
+        head = _desc_cut(head, room, 25)
+    elif head and not head.endswith((".", "!", "?", "…")):
+        head += "."
+    out = " ".join(x for x in (head, cta, promise) if x)
+    for s in re.split(r"(?<=[.!?…])\s+", rest):
+        if not s or len(out) + 1 + len(s) > DESC_W:
+            break
+        out += " " + s
+    return out
+
+
+def cta_title(p, meta, title):
+    """קריאה לפעולה בסוף הכותרת. הביטוי נשאר בהתחלה, כך שאם גוגל חותך – נחתכת רק הקריאה."""
+    lang = meta.get("lang") or "he"
+    if lang not in _LANGS or meta.get("noindex"):
+        return title
+    base, sep, suffix = title.rpartition(" | ")
+    if not sep:
+        base, suffix = title, ""
+    if _has_cta(meta, base):
+        return title
+    cta = (CTA_WORDS["read"][0] if meta.get("maamar") else cta_word(p, title, base, lang)).rstrip(".")
+    new = base.rstrip(" .") + (" " if base.endswith("?") else ", " if " – " in base or " - " in base else " – ") + cta
+    return new + " | " + suffix if suffix and len(new) + len(suffix) + 3 <= 60 else new
+
+
 # הפניה שקטה לקורס אחרי כל כלי (24.11.2026, גילעד: "הכלי האולטימטיבי שיבנה עבורכם את כל הכלים... חלק מהמיזם").
 # שורה אחת, בלי חלון קופץ ובלי חסימה; no-app = לא מופיעה באפליקציות Play. אין בדפי noindex, מצוקה, תפילה, גיור, אבל וזכרון.
 # מתג ביטול לדף: "no_kurs": true. הסיבות לכל החרגה: דף שנקרא בזמן טקס/אבל/מצוקה, או דף שהוא עצמו מכירה/מרכז.
@@ -975,8 +1315,10 @@ KURS_SKIP_PREFIX = ("/nefesh/", "/mohel/", "/kodesh/giur/", "/kodesh/azkara/", "
                     "/kelim/claude/kurs/", "/kelim/claude/shutafim/", "/claude-kvutza/", "/kelim/shutafim/", "/kelim/pratiut/", "/kelim/takanon/", "/kelim/negishut/",
                     "/kelim/bakasha/", "/kelim/katalog/", "/kelim/shipurim/")
 KURS_SKIP_EXACT = {"/kelim/"}  # דף הבית והקטלוג מקבלים מקטע משלהם, לא פס
-KURS_BAND = ('<aside class="kurs-band no-print no-app" aria-label="ללמוד לבנות כלים"><p>את הכלי הזה בניתי עם Claude, בלי להיות מתכנת. '
-             'רוצים לבנות כלי כזה בעצמכם? <a href="/kelim/claude/kurs/?utm_source=tool" data-kurs="band">להכיר את הקורס ←</a></p></aside>')
+KURS_BAND = ('<aside class="kurs-band no-print no-app" aria-label="ללמוד לבנות כלים"><p><b>🛠️ את הכלי הזה בניתי עם Claude, בלי להיות מתכנת.</b> '
+             'רוצים לבנות כלי כזה בעצמכם? </p>'
+             '<p class="kurs-band-go"><a class="btn btn-gold" href="/kelim/claude/kurs/?utm_source=tool" data-kurs="band">להכיר את הקורס ←</a> '
+             '<a class="kurs-band-store" href="/kelim/chanut/" data-kurs="band_store">לספרים ולקורסים בחנות</a></p></aside>')
 
 
 def kurs_band(p, meta):
@@ -990,18 +1332,34 @@ def kurs_band(p, meta):
 # בלוק אישי מהמייסד בסוף כל דף (3.12.2026, גילעד: "נימה אישית ממני מייסד המיזם מה עומד מאחוריו וזה למה גם כל הכלים בחינם").
 # HTML סטטי בלי JS חדש; הלחיצות נספרות ב-kurs.js (founder_click). מתג כללי FOUNDER_ON, ולדף בודד "no_founder": true.
 # אין בדפי guest ו-noindex. הקוד #atar-<tool> בסוף הודעת הווטסאפ מזהה שזו מילה טובה מהאתר - אין חובה לענות.
+# 20.12.2026 (גילעד): מספרי האפליקציות ב"מי אני" מתעדכנים לבד מ-tools/apps_data.json.
+# בטקסט כותבים %APPS_MIN% (מעוגל למטה לחמישייה, כולל אפליקציית הכלים) ו-%APPS_LIVE% (כבר בחנות).
+_apps = [a for a in json.loads((ROOT / "tools" / "apps_data.json").read_text(encoding="utf-8")) if a.get("status") != "hidden"]
+APPS_MIN = len(_apps) // 5 * 5
+APPS_LIVE = sum(a.get("status") == "live" for a in _apps)
 FOUNDER_ON = True
+# 20.12.2026 (גילעד): הספרים, האפליקציות והתמיכה - בבלוק המייסד בכל דף.
+FOUNDER_ABOUT = {
+    "he": '<p>אני מחבר שני ספרים: <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/">איך לחיות כמו מיליארדרים מגיל צעיר</a> ו<a class="gold" href="/kelim/chanut/hasuper-al-shebach/">הסופר-על שבך</a>.</p><p>כחלק מהמיזם בניתי יותר מ-%APPS_MIN% אפליקציות חסד, בחינם ובלי פרסומות: %APPS_LIVE% מהן כבר ב-Google Play והשאר בדרך.</p><p>לראות הכול: <a class="gold" href="/kelim/">כל הכלים</a> · <a class="gold" href="/kelim/apps/">האפליקציות</a> · <a class="gold" href="/kelim/chanut/">הספרים והחנות</a></p><p>אני עושה את זה לבד. מי שרוצה לתמוך ולהיות חלק, מוזמן: <a class="gold" href="/kelim/shutafim/">שותפים במיזם</a>.</p>',
+    "en": '<p>I wrote two books (in Hebrew): <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">How to Live Like a Billionaire from a Young Age</a> and <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">The Super in You</a>.</p><p>As part of the project I built more than %APPS_MIN% apps as an act of kindness, free and with no ads: %APPS_LIVE% are already on Google Play and the rest are on the way.</p><p>See it all: <a class="gold" href="/kelim/">all the tools</a> · <a class="gold" href="/kelim/apps/">the apps</a> · <a class="gold" href="/kelim/chanut/en/">books and shop</a></p><p>I do this on my own. If you would like to support it and be part of it, you are welcome: <a class="gold" href="/kelim/shutafim/en/">partners in the project</a>.</p>',
+    "fr": '<p>Je suis l’auteur de deux livres (en hébreu) : <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/fr/">Vivre comme un milliardaire dès le plus jeune âge</a> et <a class="gold" href="/kelim/chanut/hasuper-al-shebach/fr/">Le Super en vous</a>.</p><p>Dans le cadre du projet, j’ai créé plus de %APPS_MIN% applications de hessed, gratuites et sans publicité : %APPS_LIVE% sont déjà sur Google Play, les autres arrivent.</p><p>Tout voir : <a class="gold" href="/kelim/">tous les outils</a> · <a class="gold" href="/kelim/apps/fr/">les applications</a> · <a class="gold" href="/kelim/chanut/fr/">les livres et la boutique</a></p><p>Je fais tout cela seul. Si vous voulez soutenir le projet et en faire partie, vous êtes les bienvenus : <a class="gold" href="/kelim/shutafim/fr/">partenaires du projet</a>.</p>',
+    "ru": '<p>Я автор двух книг (на иврите): <a class="gold" href="/kelim/chanut/sefer-kesef-lezugot/en/">«Как жить как миллиардер с юных лет»</a> и <a class="gold" href="/kelim/chanut/hasuper-al-shebach/en/">«Супер внутри тебя»</a>.</p><p>В рамках проекта я создал более %APPS_MIN% приложений ради добра, бесплатных и без рекламы: %APPS_LIVE% уже в Google Play, остальные на подходе.</p><p>Посмотреть всё: <a class="gold" href="/kelim/">все инструменты</a> · <a class="gold" href="/kelim/apps/">приложения</a> · <a class="gold" href="/kelim/chanut/en/">книги и магазин</a></p><p>Я делаю это один. Кто хочет поддержать и быть частью проекта, добро пожаловать: <a class="gold" href="/kelim/shutafim/en/">партнёры проекта</a>.</p>',
+}
 FOUNDER_TXT = {
     "he": {"h": "למה הכול כאן בחינם",
-           "p1": "אני גילעד, נכה צה״ל, הלום קרב קשה. אחרי הפציעה במלחמה גם היום-יום הפשוט נהיה לי קשה. בעזרת Claude בניתי לעצמי כלים קטנים שהחזירו לי את היום-יום. כשראיתי כמה זה עוזר, החלטתי לפתוח הכול לכולם: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
-           "p2": "אני בונה את הכול לבד, ולא תמיד יש לי כוח לענות. אבל כל מילה טובה אני קורא, והיא מחזקת אותי יותר ממה שנדמה לכם.",
+           "p1": "אני גילעד רחמים, נכה צה״ל, הלום קרב קשה. אחרי הפציעה במלחמה גם היום-יום הפשוט נהיה לי קשה. בעזרת Claude בניתי לעצמי כלים קטנים שהחזירו לי את היום-יום. כשראיתי כמה זה עוזר, החלטתי לפתוח הכול לכולם: בחינם, בלי הגבלה, בלי הרשמה, בלי פרסומות. מיזם חסד, בלי כוונת רווח.",
+           "p2": "לא תמיד יש לי כוח לענות, אבל כל מילה טובה אני קורא, והיא מחזקת אותי יותר ממה שנדמה לכם.",
+           "quote": '<p class="founder-quote">״בחרת לשקם את עצמך בדרך של נתינה ואני מאד מכבד אותך.״ (חיים) · <a class="gold" href="/kelim/hamlatzot/">לכל ההמלצות</a></p>',
            "follow": "גם מעקב הוא שותפות במיזם, בלי לשלם שקל", "follow_names": ("יוטיוב", "אינסטגרם", "פייסבוק"),
-           "praise": "💚 לשלוח לגילעד מילה טובה", "ask": "🛠 חסר לכם כלי? אבנה אותו",
+           "praise": "💚 לשלוח לגילעד רחמים מילה טובה", "ask": "🛠 חסר לכם כלי? אבנה אותו",
            "note": "אין צורך לחכות לתשובה. המילה שלכם כבר עשתה את שלה 💚",
-           "wa_tool": 'גילעד, השתמשתי ב"{name}" באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})',
-           "wa_gen": "גילעד, אני משתמש/ת באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})"},
+           "wa_tool": 'גילעד רחמים, השתמשתי ב"{name}" באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})',
+           "wa_gen": "גילעד רחמים, אני משתמש/ת באתר הכלים ורציתי להגיד תודה. מה שאתה עושה בשביל כולם, מתוך מה שעברת, מחזק ומרגש 💚 (#atar-{code})"},
     **i18n.of("founder"),
 }
+for _lang, _about in FOUNDER_ABOUT.items():
+    if _lang in FOUNDER_TXT:
+        FOUNDER_TXT[_lang]["about"] = _about
 
 
 # מתנה לכל שותף במיזם (7.12.2026, גילעד: "לא משנה כמה הוא שותף הוא יקבל מתנה שווה"). משפט אחד קבוע, צמוד לבלוק המייסד.
@@ -1021,6 +1379,30 @@ def shutaf_wa(code):
 def kesher_band(p, meta):
     if not p.startswith("/kelim/shiduchim/") or meta.get("noindex"):
         return ""
+    if "/fr/" in p:
+        return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">De la fiche à la houppa</h2>'
+                '<p>Quand arrive le « oui », les outils pour la fête vous attendent (pages en hébreu) :</p><div class="actions">'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/erusin/">Invitation de fiançailles (hébreu)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/chatuna/">Invitation de mariage (hébreu)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/ishurim/">Confirmations de présence (hébreu)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/sheva-brachot/">Invitation aux sheva brakhot (hébreu)</a></div></section>'
+                '<section class="k-sec sh-ladder no-print no-app" aria-labelledby="sh-shutaf-h"><h2 id="sh-shutaf-h">Les partenaires du projet reçoivent un cadeau de même valeur</h2>'
+                '<div class="sh-note">Chaque partenaire du projet, quel que soit le montant, reçoit de moi un cadeau de même valeur : écrivez-moi sur WhatsApp le mot <span lang="he" dir="rtl">שותף</span> (partenaire). '
+                'Ainsi le site reste gratuit pour tous ceux qui souhaitent se marier. Une œuvre de bienfaisance, sans but lucratif.</div><div class="actions">'
+                '<a class="btn btn-gold" href="/kelim/shutafim/fr/" data-sh="shutaf">Devenir partenaire du projet</a>'
+                f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">🎁 Écrivez-moi : <span lang="he" dir="rtl">שותף</span></a></div></section>')
+    if "/en/" in p:
+        return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">From the card to the wedding</h2>'
+                '<p>When the yes comes, the event tools are already waiting (the pages are in Hebrew):</p><div class="actions">'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/erusin/">Engagement invitation (Hebrew)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/chatuna/">Wedding invitation (Hebrew)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/ishurim/">RSVPs (Hebrew)</a>'
+                '<a class="btn btn-line" href="/kelim/eruim/hazmana/sheva-brachot/">Sheva Brachot invitation (Hebrew)</a></div></section>'
+                '<section class="k-sec sh-ladder no-print no-app" aria-labelledby="sh-shutaf-h"><h2 id="sh-shutaf-h">Project partners get an equal gift</h2>'
+                '<div class="sh-note">Every partner in the project, at any amount, gets an equal gift from me: message me on WhatsApp with the word <span lang="he" dir="rtl">שותף</span> (partner). '
+                'That is how the site stays free for everyone looking to get married. A non-profit project of kindness (chesed).</div><div class="actions">'
+                '<a class="btn btn-gold" href="/kelim/shutafim/en/" data-sh="shutaf">Become a partner in the project</a>'
+                f'<a class="btn btn-line" href="{shutaf_wa("kesher")}" target="_blank" rel="noopener" data-sh="shutaf">🎁 Message me: <span lang="he" dir="rtl">שותף</span></a></div></section>')
     return ('<section class="k-sec sh-ladder no-print" aria-labelledby="sh-chupa-h"><h2 id="sh-chupa-h">מהכרטיס עד החופה</h2>'
             '<p>כשיגיע ה"כן", הכלים לאירוע כבר מחכים:</p><div class="actions">'
             '<a class="btn btn-line" href="/kelim/eruim/hazmana/erusin/">הזמנה לאירוסין</a>'
@@ -1052,6 +1434,11 @@ def founder_block(p, meta):
     t = FOUNDER_TXT.get(meta.get("lang") or "he")
     if not t:
         return ""
+    # בדפים שכבר יש בהם את הפסקאות האלה ב"מי אני" לא חוזרים עליהן
+    # 21.12.2026: מילים של חיים (ליד Claude), בשם פרטי. בדף ההמלצות הציטוט המלא כבר מופיע.
+    quote_p = t.get("quote", "") if p != "/kelim/hamlatzot/" else ""
+    about = "" if p in ("/kelim/", "/kelim/apps/", "/kelim/apps/fr/", "/kelim/al-hamizam/fr/",
+                          "/kelim/shutafim/en/", "/kelim/shutafim/fr/") else t["about"]
     tool = meta.get("tool") or ""
     code = re.sub(r"[^a-z0-9_-]", "", (tool or p.strip("/").replace("/", "-") or "home").lower()) or "home"
     crumbs = meta.get("crumbs") or []
@@ -1067,7 +1454,7 @@ def founder_block(p, meta):
     if p.startswith("/kelim/shiduchim/"):  # שם המתנה לשותף כבר בבלוק של kesher_band
         gift = ""
     return (f'<section class="founder-band no-print no-app" aria-labelledby="founder-h"><h2 id="founder-h">{t["h"]}</h2>'
-            f'<p>{t["p1"]}</p><p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
+            f'<p>{t["p1"]}</p>{quote_p}{about}<p>{t["p2"]}</p>{follow_row(t)}<div class="founder-btns">{praise}{ask}</div>'
             f'<p class="founder-note">{t["note"]}</p>{gift}</section>')
 
 
@@ -1077,7 +1464,7 @@ def founder_block(p, meta):
 DEMO_DIR = ROOT / "assets" / "demo"
 DEMO_SPECS = ROOT / "tools" / "demo_video" / "specs"
 
-NO_DEMO_VIDEO = {"/kelim/", "/kelim/apps/"}
+NO_DEMO_VIDEO = {"/kelim/", "/kelim/apps/", "/kelim/katalog/"}
 
 def demo_block(meta, url):
     tool = meta.get("tool", "")
@@ -1473,7 +1860,7 @@ def build_catalog():
         crumbs = _meta.get("crumbs") or []
         short = _meta.get("short") or (crumbs[-1][0] if crumbs else name)
         if len(short) > 22:
-            short = short[:21].rstrip() + "…"
+            short = keep_name(short[:21]).rstrip() + "…"
         rows.append({"u": u, "meta": _meta, "n": name, "s": short, "t": re.split(r"\s\|\s", _meta["title"])[0].strip(),
                      "d": (_meta.get("description") or "")[:120], "src": "src/pages/" + rel})
         fam.setdefault(_meta.get("tool"), []).append(u)
@@ -1602,7 +1989,8 @@ def katalog_fill(html):
         html = html.replace("<!--TOP10-->", top10_html(tools, sh, esc))
     tp = catalog_topics()
     parts = []
-    for t in tp:
+    colors = ("#6d28d9", "#1d4ed8", "#be185d", "#c2410c", "#0e7490", "#15803d", "#4338ca", "#b91c1c", "#a21caf", "#0369a1", "#a16207", "#047857", "#334155", "#9f1239", "#5b21b6")
+    for i, t in enumerate(tp):
         ts = sorted((x for x in tools if x["g"] == t["id"]), key=lambda x: (-x["p"], x["n"]))
         if not ts:
             continue
@@ -1612,9 +2000,9 @@ def katalog_fill(html):
         extra = [h for h in hubs[1:] if h["u"] in TOPIC_PAGES]
         if extra:
             hub += '<p class="kt-hub">עמודי נושא נוספים: %s</p>' % " · ".join('<a href="%s">%s</a>' % (h["u"], esc(h["n"])) for h in extra)
-        parts.append('<details class="kt-d"><summary>%s %s <small>(%d דפים)</small></summary>%s<ul class="kt-list">%s</ul></details>' % (
-            t["e"], esc(t["n"]), len(ts), hub, "".join('<li><a href="%s">%s</a></li>' % (x["u"], esc(sh(x))) for x in ts)))
-    return html.replace("<!--KATALOG-TOPICS-->", "".join(parts))
+        parts.append('<details class="kt-d" style="--c:%s"><summary><span class="kt-e" aria-hidden="true">%s</span> <span class="kt-n">%s</span> <small>(%d דפים)</small></summary>%s<ul class="kt-list">%s</ul></details>' % (
+            colors[i % len(colors)], t["e"], esc(t["n"]), len(ts), hub, "".join('<li><a href="%s">%s</a></li>' % (x["u"], esc(sh(x))) for x in ts)))
+    return html.replace("<!--KATALOG-TOPICS-->", '<div class="kt-grid">%s</div>' % "".join(parts))
 # עשרת הכלים הנפוצים בראש דף הבית, לפי השימוש (src/pop.json); שם קצר וברור לכפתור
 TOP10_NAMES = {"/kelim/tamlul/": "תמלול הקלטות", "/kelim/tochen/hakraa/tekst-ledibur/": "הקראת טקסט", "/kodesh/shabat/": "זמני שבת",
                "/kelim/kehila/gabai/": "כלים לגבאי", "/kelim/hadpasa/maarechet-shaot/": "מערכת שעות", "/kodesh/tehillim/": "תהילים",
@@ -1716,7 +2104,7 @@ def seo_related_v2(p, meta):
     REL_LOG.append((p, [x["u"] for x, _ in picks]))
     def card(x, slot):
         d = x["d"]
-        d = d if len(d) <= 95 else d[:95].rsplit(" ", 1)[0].rstrip(" ,.:;–-(") + "…"
+        d = d if len(d) <= 95 else keep_name(d[:95].rsplit(" ", 1)[0]).rstrip(" ,.:;–-(") + "…"
         new = '<span class="badge">חדש</span>' if slot == "new" and x["nw"] and not x["sf"] else ""
         return (f'<div class="rc" data-slot="{slot}">' + f'<a href="{x["u"]}">{html_lib.escape(x["n"], quote=False)}</a>' + new
                 + f'<span>{html_lib.escape(d, quote=False)}</span></div>')
@@ -1793,7 +2181,7 @@ def latest_pages(n=10):
         parent = u.rstrip("/").rsplit("/", 1)[0]
         if per.get(parent, 0) < 2:
             per[parent] = per.get(parent, 0) + 1
-            out.append((u, re.split(r"\s\|\s", meta["title"])[0].split(":")[0].split(" – ")[0].strip(), meta.get("description") or ""))
+            out.append((u, meta.get("card_name") or re.split(r"\s\|\s", meta["title"])[0].split(":")[0].split(" – ")[0].strip(), meta.get("description") or ""))
         if len(out) == n:
             break
     return out
@@ -1802,6 +2190,7 @@ def chadash_html():
     cards = "".join('<a href="%s"><span class="badge">חדש</span><b>%s</b><span>%s</span></a>' % (u, html_lib.escape(name, quote=False), html_lib.escape(d[:100], quote=False)) for u, name, d in latest_pages())
     return '<p class="lead2">10 הדפים שנוספו לאחרונה:</p><div class="dom">' + cards + '</div>'
 
+MAAMARIM = maamarim.load(SRC)
 pages = []
 TOOLS_JSON = []
 site_pages = {k: [] for k in SITES}
@@ -1812,18 +2201,21 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if not m:
         raise SystemExit(f"{path}: חסר בלוק meta")
     meta = json.loads(m.group(1))
+    if LANG and (meta.get("lang") or "he") != LANG:
+        continue
     content = leadforms(raw[m.end():]).replace("{{shipurim_list}}", shipurim_list())
     content = re.sub(r'<nav class="gr-lang[^"]*"[^>]*>.*?</nav>\s*', "", content, flags=re.S)  # המחליף הישן שבתוך הדף: התבנית שמה אחד
     if "{{mapa}}" in content:
         content = content.replace("{{mapa}}", mapa_html())
     if meta.get("site") == "nefesh":
-        content = nefesh_blocks(content)
+        content = nefesh_blocks(content, next((l for l in ("fr", "en") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
     if meta.get("site") == "kesef":
-        content = kesef_blocks(content)
+        content = kesef_blocks(content, next((l for l in ("fr", "en") if f"/{l}/" in "/" + path.relative_to(SRC).as_posix()), None))
     rel = path.relative_to(SRC).as_posix()            # e.g. mohel/moed/index.html
     out = ROOT / rel
     url_path = "/" + rel[:-len("index.html")] if rel.endswith("index.html") else "/" + rel
     url = BASE + url_path
+    apply_titles(url_path, meta)
     site = SITES.get(meta.get("site", ""))
     root = (site["name"], site["home"]) if site else ("עמוד המוהל", "/mohel/")
     if meta.get("lang"):  # דף בשפה אחרת: שם השורש בפירורי הלחם בשפת הדף, והקישור למרכז באותה שפה
@@ -1836,6 +2228,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         content = re.sub(r"<!--include:([\w-]+)-->", lambda m: (ROOT / "src" / "partials" / (m[1] + ".html")).read_text(encoding="utf-8"), content)
     content = eshkol.apply(url_path, content)  # אשכולות נושא: tools/eshkol.py
     content = autolink.apply(url_path, meta, content, ROOT, {x["u"] for x in catalog()[1] if x["sf"]})  # קישורים בתוך הטקסט: tools/autolink.py
+    content = maamarim.decorate(MAAMARIM, url_path, content)  # מאמרים אישיים: tools/maamarim.py
     content += "" if (meta.get("bare") or meta.get("guest") or meta.get("neutral")) else seo_related(url_path) + (tool_nav(url_path) if site else "")
     dv_blk, dv_ld = demo_block(meta, url) if site else ("", "")
     content = insert_demo(content, dv_blk)
@@ -1847,10 +2240,10 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
                                 else (content.replace("<!--video-->", ""), "", ""))
     content += "" if (meta.get("guest") or meta.get("neutral")) else tik_line(url) + related_block(meta, url)
     og_own = "og/" + url_path.strip("/").replace("/", "-") + ".jpg"
-    og_default = og_own + "?v=4" if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
+    og_default = og_own + "?v=" + OG_V if (site and (ROOT / "assets" / og_own).exists()) else (site["og"] if site else "og-mohel.jpg")
     # דפי המתנה (29.11.2026): הקישור נשלח בווטסאפ, ולכן צריך תמונת שיתוף של מיזם הכלים (חוץ מדפי המוהל)
     if url_path.startswith("/matana/") and not url_path.startswith("/matana/mohel-kurs"):
-        og_default = "og-matana.jpg?v=1"  # בלי "בלי הרשמה": בדפים האלה משאירים מייל
+        og_default = og_own if (ROOT / "assets" / og_own).exists() else "og-matana.jpg?v=1"  # בלי "בלי הרשמה": בדפים האלה משאירים מייל
     # תיאור השיתוף (og:description) פותח ב"בחינם, בלי הגבלה ובלי הרשמה" - גילעד 11.11.2026.
     # כלי עם מכסה (CHESED_PARTNER) לא מקבל "בלי הגבלה"; כלי עם כניסת גוגל לא מקבל "בלי הרשמה". נפש נשאר בטון הרך שלו.
     og_desc = meta["description"]
@@ -1863,23 +2256,23 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         og_desc = lead + re.sub(r"^בחינם[,.]?\s*", "", og_desc)
     # תצוגת ווטסאפ חותכת תיאור ארוך: מקצרים ל-155 תווים בגבול מילה (ה-description של הגוגל לא משתנה)
     if len(og_desc) > 155:
-        og_desc = og_desc[:155].rsplit(" ", 1)[0].rstrip(" ,.;:-–") + "…"
+        og_desc = keep_name(og_desc[:155].rsplit(" ", 1)[0]).rstrip(" ,.;:-–") + "…"
     # כותרת שיתוף ארוכה (בעיקר ברוסית) נחתכת בתצוגה: מורידים את הסיומת אחרי " | " ואם עדיין ארוך – חותכים בגבול מילה
     og_t = meta.get("og_title", meta["title"])
     if len(og_t) > 70:
         head = og_t.rsplit(" | ", 1)[0]
-        og_t = head if 30 <= len(head) <= 70 else og_t[:69].rsplit(" ", 1)[0].rstrip(" ,.;:-–|") + "…"
+        og_t = head if 30 <= len(head) <= 70 else keep_name(og_t[:69].rsplit(" ", 1)[0]).rstrip(" ,.;:-–|") + "…"
     rep = {
-        "title": short_title(meta["title"]),
+        "title": cta_title(url_path, meta, free_title(url_path, meta, short_title(meta["title"]))),
         "og_description": og_desc,
-        "description": meta["description"],
+        "description": add_cta(url_path, meta, meta["title"], chesed_desc(url_path, dict(meta, _login="gsi/client" in raw or "accounts.google.com" in raw), meta["description"])),
         "url": url,
         "base": BASE,
         "migrate": MIGRATE,
         "og_title": og_t,
         "og_image": og_versioned(meta.get("og_image", og_default)),
         "robots": '<meta name="robots" content="noindex">' if meta.get("noindex") else '<meta name="robots" content="max-image-preview:large">',
-        "head": meta.get("head_pre", "") + APP_GUARD + consent_head(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + watch_head + watch_ld + mdr_head + mdr_ld + mdr_list + I18N.hreflang(url_path, BASE),
+        "head": meta.get("head_pre", "") + APP_GUARD + consent_head(meta, url_path) + ("" if meta.get("bare") or meta.get("no_kishur") else KISHUR) + meta.get("head", "") + crumbs_ld(meta.get("crumbs"), url, root) + seo_ld(url_path, url) + dv_ld + yv_head + yv_ld + watch_head + watch_ld + mdr_head + mdr_ld + mdr_list + maamarim.ld(MAAMARIM, url_path, url, BASE, content, BASE + "/assets/" + meta.get("og_image", og_default)) + I18N.hreflang(url_path, BASE),
         "body_class": (meta.get("body_class", "") + (" is-hub" if seo_is_hub(url_path) else "")).strip(),
         "sprite": SPRITE,
         "mt_legal": '<p class="no-print" style="text-align:center;font-size:.8rem;margin:1rem 0;padding:0 .75rem"><a href="/kelim/pratiut/" style="color:inherit">פרטיות</a> · <a href="/kelim/takanon/" style="color:inherit">תקנון</a> · <a href="/kelim/negishut/" style="color:inherit">הצהרת נגישות</a></p>' if url_path.startswith("/matana/") else "",
@@ -1913,13 +2306,17 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
             "lead_endpoint": LEAD_ENDPOINT,
             "site_css": "".join(f'<link rel="stylesheet" href="{c}">' for c in site.get("css", [])),
         })
-        rep["foot"] += "".join(f'<script src="{j}" defer></script>' for j in site.get("js", []))
+        lg = re.search(r"/(fr|en)/", url_path)  # דף בצרפתית/אנגלית טוען את גרסת -fr.js / -en.js של סקריפט התחום, אם יש
+        rep["foot"] += "".join(f'<script src="{j}" defer></script>' for j in (
+            f"{j[:-3]}-{lg[1]}.js" if lg and os.path.exists(f"{j.lstrip('/')[:-3]}-{lg[1]}.js") else j for j in site.get("js", [])))
         if url_path in NEWSBAR_PAGES:
             rep["foot"] += '<script src="/assets/news-bar.js" defer></script>'
         if not meta.get("no_precache"):  # דפים רבים מאותו סוג (פרקי תהילים): לא נשמרים מראש בטלפון, רק כשנכנסים אליהם
             site_pages[key].append(url_path)
     for k, v in rep.items():
         html = html.replace("{{" + k + "}}", v)
+    if re.search(r"/en/", url_path):  # דף אנגלי: kelim-en.js
+        html = html.replace("/assets/kelim.js", "/assets/kelim-en.js")
     if meta.get("guest"):  # דף אורח של אירוע (נשלח בווטסאפ): נקי לגמרי, בלי מעטפת האתר, עוזר, חיפוש, נגישות צפה או סרגל תחתון
         html = guest_clean(html)
     if meta.get("no_hakraa"):  # דף עם מידע אישי רגיש (התיק הרפואי): ההקראה שולחת טקסט לשרת, ולכן לא נטענת
@@ -1949,11 +2346,18 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     if "<!--KATALOG-" in html:
         html = katalog_fill(html)
     html = oss_notice(html, meta.get("lang"))
+    if not site and url_path.startswith("/mohel/") and "/assets/site.css" in html:  # דפי המוהל בעיצוב הבהיר, אחרי סגנון הדף
+        html = html.replace("</head>", '<link rel="stylesheet" href="/assets/mohel-light.css"></head>', 1)
+        html = html.replace('<meta name="theme-color" content="#16130f">', '<meta name="theme-color" content="#001a5c">', 1)
     html = version_assets(html)
     if url_path not in EAGER_POSTERS:
         html = lazy_posters(html)
     html = media_pages(html)
+    # בתוך אפליקציית Play בלי תשלומים: כל דף, בכל אחת מהמסגרות (src/partials/in-app.html)
+    html = html.replace("</head>", IN_APP + "</head>", 1)
     out.parent.mkdir(parents=True, exist_ok=True)
+    html = html.replace("%APPS_MIN%", str(APPS_MIN)).replace("%APPS_LIVE%", str(APPS_LIVE))
+    html = maamarim.inject(html)  # פניות שפורסמו: בסוף, כדי שטקסט של קורא לא יעבור עיבוד תבנית
     out.write_text(html, encoding="utf-8")
     if meta.get("manifest"):
         man = dict({"id": url_path, "start_url": url_path, "scope": url_path, "dir": "rtl", "lang": "he"}, **meta["manifest"])
@@ -1961,7 +2365,7 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         (out.parent / "manifest.webmanifest").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
     if meta.get("sw_src"):  # service worker משלו לאפליקציה של הדף (טווח = תיקיית הדף), למשל התראות הטרמפים
         _sw = (ROOT / meta["sw_src"]).read_text(encoding="utf-8")
-        _sw = _sw.replace("__CACHE__", url_path.strip("/").replace("/", "-") + "-" + datetime.datetime.now().strftime("%Y%m%d%H%M"))
+        _sw = _sw.replace("__CACHE__", url_path.strip("/").replace("/", "-") + "-" + hashlib.md5(_sw.encode("utf-8")).hexdigest()[:10])  # טביעת תוכן, לא שעה: בנייה זהה = קובץ זהה
         (out.parent / "sw.js").write_text(_sw, encoding="utf-8")
     if site and not meta.get("noindex") and not meta.get("no_precache") and not meta.get("watch") and not meta.get("lang") and not re.search(r"/(pratiut|takanon|negishut|tosaf)/$", url_path):
         # רשימת הכלים לתוסף הכרום (kelim/tools.json): כלי חדש באתר מופיע בתוסף בלי לשלוח גרסה לחנות
@@ -1976,6 +2380,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
         pages.append((url, meta.get("priority", "0.6"), path))
     print("built", url_path)
 
+if LANG:
+    print(f"--lang {LANG}: נבנו רק דפי השפה; קבצים משותפים לא נכתבו (בנייה מלאה ב-CI)")
+    sys.exit(0)
 # PWA לכל תת-אתר: manifest + service worker בתיקייה של התת-אתר (הטווח שלו = התיקייה).
 SW_SRC = (ROOT / "src" / "sw.js").read_text(encoding="utf-8")
 for key, site in SITES.items():
@@ -1986,8 +2393,8 @@ for key, site in SITES.items():
         "id": site["home"], "start_url": site["home"] + "?utm_source=pwa", "scope": site["home"],
         "display": "standalone", "background_color": site["theme"], "theme_color": site["theme"],
         "dir": "rtl", "lang": "he",
-        "icons": [{"src": f"/assets/icon-{site['icon']}-192.png", "sizes": "192x192", "type": "image/png"},
-                  {"src": f"/assets/icon-{site['icon']}-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
+        "icons": [{"src": vurl(f"/assets/icon-{site['icon']}-192.png"), "sizes": "192x192", "type": "image/png"},
+                  {"src": vurl(f"/assets/icon-{site['icon']}-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
     }
     if key == "kelim":  # לחיצה ארוכה על האייקון: ישר לכלים הכי שימושיים
         man["shortcuts"] = [{"name": n, "short_name": n, "url": u + "?utm_source=pwa_shortcut", "icons": [{"src": "/assets/icon-kelim-192.png", "sizes": "192x192"}]}
@@ -2002,7 +2409,7 @@ for key, site in SITES.items():
                              "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff",
                              f"/assets/icon-{site['icon']}-192.png"] + site.get("css", []) + site.get("js", []) + site.get("precache", [])
     pre = [vurl(p) if re.search(r"^/assets/.*\.(js|css)$", p) else p for p in pre]
-    ver = datetime.datetime.now().strftime("%Y%m%d%H%M")
+    ver = hashlib.md5((SW_SRC + json.dumps(pre)).encode("utf-8")).hexdigest()[:10]  # טביעת תוכן (קבצים קבועים עם ?v= + רשימת הדפים), לא שעת הבנייה: בנייה זהה = sw.js זהה
     (d / "sw.js").write_text(SW_SRC.replace("__CACHE__", f"{key}-{ver}").replace("__PRECACHE__", json.dumps(pre)), encoding="utf-8")
     print(f"pwa {key}: {len(site_pages[key])} pages")
 
@@ -2089,6 +2496,8 @@ def write_search_index():
     print("search-index:", len(out), "pages")
 write_search_index()
 write_catalog()
+import make_suggest  # הקובץ הקטן של החיפוש (assets/search-suggest.json): tools/make_suggest.py
+make_suggest.write()
 # דף אישור הכרטיסים של קשר לחיים (8.12.2026): מקור אחד, בלי תבנית האתר ובלי מעקב כי מוצגים בו פרטי נרשמים. נעול במפתח בשרת.
 (ROOT / "kelim" / "shiduchim" / "ishur").mkdir(parents=True, exist_ok=True)
 (ROOT / "kelim" / "shiduchim" / "ishur" / "index.html").write_bytes((ROOT / "tools" / "shiduchim-worker" / "admin.html").read_bytes())

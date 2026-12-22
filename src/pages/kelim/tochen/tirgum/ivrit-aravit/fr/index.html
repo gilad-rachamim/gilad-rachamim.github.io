@@ -1,0 +1,147 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tochen_tirgum_he_ar_fr",
+ "title": "Traduction hébreu arabe : gratuite, avec lecture vocale",
+ "description": "Traduction hébreu arabe gratuite : écrivez ou parlez en hébreu, obtenez de l’arabe écrit à écouter et à envoyer par WhatsApp. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-tirgum.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment traduire de l’hébreu vers l’arabe gratuitement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez en hébreu dans la zone du haut, et la traduction en arabe apparaît aussitôt. Vous pouvez la copier, l’envoyer par WhatsApp ou l’écouter. Sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Comment savoir que la traduction en arabe est juste sans lire l’arabe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur ⇄ : l’arabe est retraduit en hébreu. Si le sens est conservé, la traduction est bonne. Vous pouvez aussi l’écouter.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on écouter la traduction en arabe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, avec le bouton 🔊. Si l’appareil n’a pas de voix arabe, un message s’affiche et vous pouvez en ajouter une dans les paramètres de langue du téléphone ou de l’ordinateur.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on parler en hébreu et obtenir de l’arabe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Appuyez sur le micro, dites la phrase en hébreu, et elle est traduite en arabe.\"}}, {\"@type\": \"Question\", \"name\": \"La traduction est-elle en arabe parlé ou littéraire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En arabe écrit et simple, compris de tout arabophone. Pour une lettre officielle ou juridique, mieux vaut montrer la traduction à un arabophone avant de l’envoyer.\"}}, {\"@type\": \"Question\", \"name\": \"La traduction hébreu-arabe est-elle vraiment gratuite ici ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le traducteur est gratuit, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Le traducteur fonctionne-t-il aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page fonctionne dans le navigateur du téléphone et de l’ordinateur, sans application à installer. Vous pouvez aussi parler dans le micro et photographier un texte.\"}}, {\"@type\": \"Question\", \"name\": \"Mes traductions sont-elles conservées chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’historique des traductions est conservé uniquement sur votre appareil. Sur Chrome pour ordinateur, la traduction elle-même se fait aussi sur l’ordinateur.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on se fier à la traduction pour un document officiel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La traduction convient pour comprendre et correspondre. Pour un document juridique, médical ou officiel à déposer ou à signer, il faut un traducteur professionnel.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-tirgum-fr.js\" defer></script>",
+ "og_title": "Traduction hébreu arabe – gratuite",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Création de contenu",
+   "/kelim/tochen/fr/"
+  ],
+  [
+   "Traduction anglais-hébreu",
+   "/kelim/tochen/tirgum/fr/"
+  ],
+  [
+   "Traduction de l’hébreu vers l’arabe",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Traduction hébreu arabe : écrire, envoyer et écouter la prononciation</h1>
+  <p class="sub">Écrivez ou dictez en hébreu et obtenez la phrase en arabe, prête à envoyer par WhatsApp, à imprimer sur une affiche ou à faire entendre à la personne en face de vous.</p>
+  <p class="tg-free">🔒 Gratuit · Sans inscription · Sur Chrome pour ordinateur, la traduction reste sur votre ordinateur</p>
+</header>
+<div class="tool tg" id="tg-app" data-from="he" data-to="ar" data-ex-src="Bonjour, la réunion est reportée à mercredi à 10 h 00. Merci de confirmer que vous avez bien reçu ce message." data-ex-out="مرحبا، تم تأجيل الاجتماع إلى يوم الأربعاء الساعة 10:00. يرجى تأكيد استلام الرسالة.">
+  <div class="tg-langs">
+    <label class="tg-l"><span class="sr">Traduire depuis</span><select id="tg-from" aria-label="Langue source"></select></label>
+    <button type="button" class="tg-swap" id="tg-swap" aria-label="Inverser les langues" title="Inverser les langues">⇄</button>
+    <label class="tg-l"><span class="sr">Traduire vers</span><select id="tg-to" aria-label="Langue cible"></select></label>
+  </div>
+
+  <div class="tg-panes">
+    <div class="tg-pane">
+      <textarea id="tg-src" class="tg-text" rows="6" placeholder="Écrivez ou collez un texte ici, appuyez sur le micro et parlez, ou photographiez un panneau ou une lettre avec 📷" aria-label="Texte à traduire"></textarea>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic tg-mic" id="tg-mic" aria-pressed="false" title="Parler au lieu de taper">🎙️<span>Parler</span></button>
+        <button type="button" class="tg-ic" id="tg-cam" title="Traduire depuis une image ou une photo">📷<span>Photo</span></button><input type="file" id="tg-file" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-doc" title="Traduire un document : PDF, Word ou TXT">📄<span>Document</span></button><input type="file" id="tg-docfile" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-voice" title="Traduire un message vocal ou un enregistrement">🎧<span>Audio</span></button><input type="file" id="tg-voicefile" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr" hidden aria-hidden="true" tabindex="-1">
+        <button type="button" class="tg-ic" id="tg-say-src" title="Lire le texte source">🔊</button>
+        <button type="button" class="tg-ic" id="tg-clear" title="Effacer">✕</button>
+        <span class="tg-count" id="tg-count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="tg-pane tg-outp">
+      <div id="tg-out" class="tg-text tg-result" role="region" aria-live="polite" tabindex="0" aria-label="La traduction"></div>
+      <div class="tg-bar">
+        <button type="button" class="tg-ic" id="tg-say" title="Lire la traduction">🔊<span>Écouter</span></button>
+        <select id="tg-rate" class="tg-rate" aria-label="Vitesse de lecture"><option value="0.75">Lente</option><option value="1" selected>Normale</option><option value="1.25">Rapide</option></select>
+        <button type="button" class="tg-ic" id="tg-copy" title="Copier">📋<span>Copier</span></button>
+        <button type="button" class="tg-ic" id="tg-word" title="Télécharger la traduction en fichier Word">⬇️<span>Word</span></button>
+        <a class="tg-ic tg-wa" id="tg-wa" href="#" target="_blank" rel="noopener" title="Envoyer par WhatsApp"><svg class="ic"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tg-go-row">
+    <button type="button" class="btn btn-gold tg-go" id="tg-go">Traduire</button>
+    <span class="tg-status" id="tg-status" role="status"></span>
+  </div>
+  <div class="tg-dl" id="tg-dl" hidden>
+    <p id="tg-dl-t">Pour traduire sur votre ordinateur, Chrome télécharge une seule fois le modèle de traduction de ces langues. Ensuite, c’est rapide et cela fonctionne aussi sans Internet.</p>
+    <div class="tg-prog" aria-hidden="true"><i id="tg-prog"></i></div>
+  </div>
+  <p class="tg-engine" id="tg-engine"></p>
+
+  <div class="tg-tools">
+    <button type="button" class="tg-tab" data-tab="conv" aria-expanded="false">🗣️ Mode conversation</button>
+    <button type="button" class="tg-tab" data-tab="gl" aria-expanded="false">📖 Dictionnaire perso</button>
+    <button type="button" class="tg-tab" data-tab="hist" aria-expanded="false">🕘 Historique</button>
+    <button type="button" class="tg-tab" id="tg-big" aria-pressed="false">Aa Grande police</button>
+  </div>
+
+  <section class="tg-box" id="tg-conv" hidden aria-label="Mode conversation">
+    <p class="note">Deux personnes, deux langues, un téléphone. Chacun appuie sur son bouton et parle, et la traduction est lue à voix haute à l’autre.</p>
+    <div class="tg-conv-btns">
+      <button type="button" class="btn btn-gold" id="tg-conv-a">🎙️ <span id="tg-conv-a-l">Hébreu</span></button>
+      <button type="button" class="btn btn-line" id="tg-conv-b">🎙️ <span id="tg-conv-b-l">English</span></button>
+    </div>
+    <ol class="tg-conv-log" id="tg-conv-log"></ol>
+  </section>
+
+  <section class="tg-box" id="tg-gl" hidden aria-label="Dictionnaire personnel">
+    <p class="note">Un mot ou une expression qui doit toujours être traduit de la même façon : nom de société, terme professionnel, surnom. Le traducteur utilisera votre traduction à chaque fois.</p>
+    <form class="tg-gl-add" id="tg-gl-form">
+      <input id="tg-gl-a" placeholder="Dans l’original (ex. : Board)" aria-label="Mot dans l’original" required>
+      <input id="tg-gl-b" placeholder="Ma traduction (ex. : conseil d’administration)" aria-label="Traduction préférée" required>
+      <button class="btn btn-gold btn-sm" type="submit">Ajouter</button>
+    </form>
+    <ul class="tg-list" id="tg-gl-list"></ul>
+  </section>
+
+  <section class="tg-box" id="tg-hist" hidden aria-label="Historique">
+    <p class="note">Les dernières traductions, enregistrées sur cet appareil seulement. Touchez une traduction pour la réafficher.</p>
+    <ul class="tg-list" id="tg-hist-list"></ul>
+    <button type="button" class="btn btn-line btn-sm" id="tg-hist-clear">Effacer l’historique</button>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">De l’hébreu à l’arabe quand on ne lit pas l’arabe</h2>
+  <p>Quand on traduit vers l’arabe, le résultat est difficile à vérifier : les lettres sont inconnues et on ne sait pas si c’est juste. Ce traducteur offre donc trois façons de travailler en confiance : écouter l’arabe à voix haute, retraduire en hébreu d’un clic sur ⇄ et enregistrer les termes récurrents dans le dictionnaire personnel.</p>
+  <h3>Un message aux employés, aux voisins et aux clients</h3>
+  <p>Employeurs, syndics d’immeuble, dispensaires et commerçants doivent envoyer de courts messages en arabe : changement d’horaires, consignes de sécurité, rappel de rendez-vous. Écrivez en hébreu, obtenez l’arabe et appuyez sur « WhatsApp » pour envoyer. Vous pouvez aussi l’imprimer en affiche.</p>
+  <h3>Écouter et faire entendre</h3>
+  <p>Le bouton 🔊 lit l’arabe à voix haute, à la vitesse choisie. Si la personne en face lit mal, faites-lui simplement entendre la phrase. Et en mode conversation, elle répond en arabe au micro et vous entendez la réponse en hébreu.</p>
+  <h3>Un arabe écrit, compris de tous</h3>
+  <p>La traduction est en arabe standard et simple, compris des arabophones de partout. Les noms, les nombres et les heures restent tels que vous les avez écrits, et les termes particuliers se fixent dans le dictionnaire personnel.</p>
+  <h3>Une affiche ou un avis imprimé</h3>
+  <p>Besoin d’une affiche en arabe pour un chantier, une cantine ou un immeuble ? Écrivez la consigne en hébreu, obtenez-la en arabe, agrandissez avec « Grande police » et imprimez depuis le navigateur. De même pour une liste d’instructions à une aide à domicile, à un employé de cuisine ou à un chauffeur. L’historique conserve vos traductions sur votre appareil seulement : vous pouvez revenir à la même formulation la prochaine fois et la renvoyer sans retraduire.</p>
+  <h3>Le dire correctement dans la conversation</h3>
+  <p>Appuyez sur le haut-parleur et écoutez la phrase en arabe pour la prononcer correctement dans la conversation.</p>
+  <h3>Mode d’emploi : de l’hébreu à l’arabe en trois étapes</h3>
+  <p>Écrivez, collez, dictez ou photographiez le texte dans la zone du haut. Vérifiez que la langue source et la langue cible sont correctes : sur cette page, elles sont déjà réglées. La traduction apparaît dans la deuxième zone ; vous pouvez la copier, l’écouter ou l’envoyer par WhatsApp. Si le résultat ne convient pas, corrigez l’original et retraduisez.</p>
+  <h3>Tous les outils du traducteur sur une seule page</h3>
+  <p>À côté de la zone de texte, un micro pour la dictée et un bouton 📷 pour traduire depuis une image ou une photo. À côté de la traduction, la lecture à voix haute, la copie et l’envoi par WhatsApp. En « mode conversation », deux personnes parlent, chacune dans sa langue, et entendent la traduction. Dans le « dictionnaire perso », enregistrez les termes et noms qui reviennent chez vous pour qu’ils soient toujours traduits de la même façon. Et l’historique conserve les dernières traductions sur votre appareil seulement.</p>
+  <h3>Conseils pour une traduction plus précise</h3>
+  <p>Écrivez des phrases complètes et courtes, avec un point à la fin de chacune. Évitez les abréviations et l’argot que seuls vos proches comprennent. Enregistrez les noms de personnes, de sociétés et de lieux dans le dictionnaire personnel. Pour un long texte, mieux vaut traduire paragraphe par paragraphe : chaque partie est plus facile à vérifier. Pour un document important (contrat, document médical ou officiel), la traduction aide à comprendre, mais pour signer ou déposer il faut un traducteur professionnel.</p>
+  <h3>À qui s’adresse la traduction hébreu-arabe</h3>
+  <p>Aux élèves et aux étudiants, aux nouveaux immigrants et à leurs familles, aux chefs d’entreprise qui écrivent à des clients et des fournisseurs, aux voyageurs et à toute personne qui a reçu un message ou un document dans une langue qu’elle ne lit pas. Les boutons, les explications et les exemples sont en français : pas besoin de connaître l’anglais pour utiliser le traducteur.</p>
+  <h3>Confidentialité, prix et limites</h3>
+  <p>Le traducteur est gratuit, sans inscription et sans publicité. Sur Chrome pour ordinateur, la traduction se fait sur l’ordinateur et le texte n’en sort pas. Sur téléphone, il y a un quota quotidien généreux. Aucune application à installer : la page fonctionne dans le navigateur du téléphone et de l’ordinateur, et vous pouvez l’ajouter à vos favoris pour y revenir à tout moment.</p>
+  <h3>Autres pages de traduction</h3>
+  <p><a class="gold" href="/kelim/tochen/tirgum/fr/">Traduction anglais-hébreu</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-anglit/">Traduction hébreu-anglais (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/aravit-ivrit/">Traduction arabe-hébreu (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/rusit-ivrit/">Traduction russe-hébreu (en hébreu)</a> · <a class="gold" href="/kelim/tochen/tirgum/mitzlema/fr/">Traduction par photo</a> · <a class="gold" href="/kelim/tochen/tirgum/ivrit-rusit/fr/">Traduction de l’hébreu vers le russe</a> · <a class="gold" href="/kelim/tochen/tirgum/tzarfatit-ivrit/fr/">Traduction du français vers l’hébreu</a> · <a class="gold" href="/kelim/tochen/tirgum/sfaradit-ivrit/fr/">Traduction de l’espagnol vers l’hébreu</a> · <a class="gold" href="/kelim/tochen/tirgum/amharit-ivrit/fr/">Traduction de l’amharique vers l’hébreu</a> · <a class="gold" href="/kelim/tochen/tirgum/koli/fr/">Traduction vocale</a> · <a class="gold" href="/kelim/tochen/tirgum/mismachim/fr/">Traduction de documents</a>. Et pour transcrire un enregistrement avant de le traduire : <a class="gold" href="/kelim/tamlul/fr/">l’outil de transcription</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment traduire de l’hébreu vers l’arabe gratuitement ?</summary><p>Écrivez en hébreu dans la zone du haut, et la traduction en arabe apparaît aussitôt. Vous pouvez la copier, l’envoyer par WhatsApp ou l’écouter. Sans inscription.</p></details>
+  <details><summary>Comment savoir que la traduction en arabe est juste sans lire l’arabe ?</summary><p>Appuyez sur ⇄ : l’arabe est retraduit en hébreu. Si le sens est conservé, la traduction est bonne. Vous pouvez aussi l’écouter.</p></details>
+  <details><summary>Peut-on écouter la traduction en arabe ?</summary><p>Oui, avec le bouton 🔊. Si l’appareil n’a pas de voix arabe, un message s’affiche et vous pouvez en ajouter une dans les paramètres de langue du téléphone ou de l’ordinateur.</p></details>
+  <details><summary>Peut-on parler en hébreu et obtenir de l’arabe ?</summary><p>Oui. Appuyez sur le micro, dites la phrase en hébreu, et elle est traduite en arabe.</p></details>
+  <details><summary>La traduction est-elle en arabe parlé ou littéraire ?</summary><p>En arabe écrit et simple, compris de tout arabophone. Pour une lettre officielle ou juridique, mieux vaut montrer la traduction à un arabophone avant de l’envoyer.</p></details>
+  <details><summary>La traduction hébreu-arabe est-elle vraiment gratuite ici ?</summary><p>Oui. Le traducteur est gratuit, sans inscription et sans publicité.</p></details>
+  <details><summary>Le traducteur fonctionne-t-il aussi sur téléphone ?</summary><p>Oui. La page fonctionne dans le navigateur du téléphone et de l’ordinateur, sans application à installer. Vous pouvez aussi parler dans le micro et photographier un texte.</p></details>
+  <details><summary>Mes traductions sont-elles conservées chez vous ?</summary><p>L’historique des traductions est conservé uniquement sur votre appareil. Sur Chrome pour ordinateur, la traduction elle-même se fait aussi sur l’ordinateur.</p></details>
+  <details><summary>Peut-on se fier à la traduction pour un document officiel ?</summary><p>La traduction convient pour comprendre et correspondre. Pour un document juridique, médical ou officiel à déposer ou à signer, il faut un traducteur professionnel.</p></details>
+</section>
+<!--/seo-txt-->

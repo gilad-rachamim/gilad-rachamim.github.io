@@ -1,5 +1,7 @@
 /* משחק הנחש – הכלים של גילעד רחמים */
 (function () {
+  var FR = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2) === 'fr';
+  function t(o) { return FR ? o.fr : o.he; }
   var cv = document.getElementById('sn-cv'); if (!cv) return;
   var ctx = cv.getContext('2d'), G = 18, S, dir, next, food, score, alive, loop = null, speed, firstUse = true,
       scoreEl = document.getElementById('sn-score'), bestEl = document.getElementById('sn-best'), msg = document.getElementById('sn-msg'),
@@ -44,14 +46,14 @@
   function die() {
     alive = false; clearInterval(loop); loop = null;
     var b = best(), rec = score > b; if (rec) { setBest(score); bestEl.textContent = score; }
-    msg.textContent = (rec && score ? '🏆 שיא חדש: ' : 'הנחש נתקע. אכלתם ') + score + (rec && score ? ' תפוחים!' : ' תפוחים.') + ' לוחצים "לשחק" ומנסים שוב.';
-    goBtn.textContent = '▶ לשחק שוב'; used('end');
+    msg.textContent = (rec && score ? t({ he: '🏆 שיא חדש: ', fr: '🏆 Nouveau record : ' }) : t({ he: 'הנחש נתקע. אכלתם ', fr: 'Le serpent est bloqué. Pommes mangées : ' })) + score + t({ he: rec && score ? ' תפוחים!' : ' תפוחים.', fr: '.' }) + t({ he: ' לוחצים "לשחק" ומנסים שוב.', fr: ' Appuyez sur « Jouer » pour réessayer.' });
+    goBtn.textContent = t({ he: '▶ לשחק שוב', fr: '▶ Rejouer' }); used('end');
   }
   function go() {
-    if (loop) { clearInterval(loop); loop = null; goBtn.textContent = '▶ להמשיך'; msg.textContent = 'בהפסקה.'; return; }
+    if (loop) { clearInterval(loop); loop = null; goBtn.textContent = t({ he: '▶ להמשיך', fr: '▶ Reprendre' }); msg.textContent = t({ he: 'בהפסקה.', fr: 'En pause.' }); return; }
     if (!alive) reset();
-    loop = setInterval(step, speed); goBtn.textContent = '⏸ הפסקה';
-    msg.textContent = 'מחליקים על הלוח, לוחצים על החיצים או משתמשים במקשי החיצים.';
+    loop = setInterval(step, speed); goBtn.textContent = t({ he: '⏸ הפסקה', fr: '⏸ Pause' });
+    msg.textContent = t({ he: 'מחליקים על הלוח, לוחצים על החיצים או משתמשים במקשי החיצים.', fr: 'Glissez le doigt sur la grille, touchez les flèches ou utilisez les touches fléchées.' });
     if (firstUse) { used('start'); firstUse = false; }
   }
   function turn(d) {

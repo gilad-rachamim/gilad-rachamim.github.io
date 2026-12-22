@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "trufot_fr",
+ "title": "Tableau de prise de médicaments : suivi quotidien",
+ "description": "Tableau de prise de médicaments : matin, midi, soir, nuit, avec suivi de ce qui est pris. À imprimer ou envoyer au médecin. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.tf-times{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:var(--body)}.tf-today h3{font-family:var(--serif);color:var(--cream);font-size:1.25rem;margin-top:1rem}.tf-slot{margin-top:.6rem}.tf-meds .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.tf-meds li{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;padding:.55rem .3rem;border-bottom:1px solid var(--line);color:var(--parchment)}.tf-meds small{display:block;color:var(--muted)}.tf-today li{border:0!important;padding:0!important}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment penser à prendre ses médicaments ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vous classez tous vos médicaments selon les moments de la journée, et vous cochez chacun quand vous le prenez. Les coches se remettent à zéro chaque matin, donc vous voyez tout de suite ce qui reste à prendre.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer un tableau de prise de médicaments ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Imprimer la fiche des médicaments » prépare une fiche pour le portefeuille ou pour le frigo.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on noter ses allergies ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il y a un champ pour les allergies, et elles apparaissent aussi sur la fiche imprimée.\"}}, {\"@type\": \"Question\", \"name\": \"La liste est-elle enregistrée chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, uniquement sur votre téléphone, nulle part ailleurs.\"}}, {\"@type\": \"Question\", \"name\": \"Les coches se remettent-elles à zéro chaque jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Chaque matin, les coches se remettent à zéro toutes seules, et la liste elle-même reste.\"}}, {\"@type\": \"Question\", \"name\": \"Que note-t-on dans un tableau de prise de médicaments ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le nom du médicament, le dosage, et le moment de la prise : matin, midi, soir ou nuit. Vous pouvez ajouter une remarque, comme « avec de la nourriture ».\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on envoyer la liste à un proche ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous l’envoyez par WhatsApp ou vous l’imprimez. La liste reste enregistrée uniquement sur votre téléphone.\"}}]}</script>",
+ "foot": "<script src=\"/assets/trufot.js\" defer></script>",
+ "og_title": "Mes médicaments : pris aujourd'hui ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Santé",
+   "/kelim/briut/fr/"
+  ],
+  [
+   "Mes médicaments",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Tableau de prise de médicaments et suivi quotidien</h1>
+  <p class="sub">Tous vos médicaments au même endroit, selon les moments de la journée. Vous cochez ce que vous avez déjà pris aujourd’hui, et chaque matin les coches se remettent à zéro toutes seules.</p>
+</header>
+<div class="tool no-print">
+  <div class="res tf-today" id="tf-today"></div>
+  <form class="k-form" id="tf-form" novalidate style="margin-top:1.2rem">
+    <h3 style="font-family:var(--serif);color:var(--cream)">Ajouter un médicament</h3>
+    <div class="field"><label for="tf-name">Nom du médicament</label><input id="tf-name" type="text" maxlength="40" required placeholder="Oméprazole"></div>
+    <div class="field"><label for="tf-dose">Dosage <span class="opt">(facultatif)</span></label><input id="tf-dose" type="text" maxlength="30" placeholder="20 mg, 1 comprimé"></div>
+    <div class="field"><span class="label">Quand ?</span><div class="tf-times" id="tf-times"></div></div>
+    <div class="field"><label for="tf-note">Remarque <span class="opt">(facultatif)</span></label><input id="tf-note" type="text" maxlength="60" placeholder="Avant le repas / avec de l’eau"></div>
+    <button class="btn btn-gold btn-block" type="submit">Ajouter à la liste</button>
+    <p class="note" id="tf-msg" aria-live="polite"></p>
+  </form>
+  <h3 style="font-family:var(--serif);color:var(--cream);margin-top:1.4rem">La liste</h3>
+  <ul class="tf-meds" id="tf-meds" style="list-style:none"></ul>
+  <div class="field" style="margin-top:1rem"><label for="tf-allerg">Allergies</label><input id="tf-allerg" type="text" maxlength="100" placeholder="Aucune / pénicilline"></div>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="tf-print">Imprimer la fiche des médicaments</button>
+    <a class="btn btn-line btn-sm" href="#" id="tf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer la liste</a>
+  </div>
+</div>
+<div id="tf-card" class="mp-card"></div>
+<div class="tool no-print">
+  <p class="disclaimer">L’outil aide à ne pas oublier ; il ne donne pas de conseil médical. Tout changement de dosage ou de médicament : uniquement avec votre médecin ou votre pharmacien. Tout est enregistré uniquement sur ce téléphone.</p>
+  <p class="k-next no-print">⏰ Vous voulez que le téléphone vous le rappelle à l’heure, même quand la page est fermée ? <a class="gold" href="/kelim/briut/tizkorot/fr/">Rappel de médicaments</a> – ajoute cette liste à votre agenda.</p>
+  <p class="k-next no-print">🩺 Vous avez rendez-vous chez le médecin ? <a class="gold" href="/kelim/briut/rofe/fr/">Page de préparation à la visite</a>, avec cette liste en main.</p>
+  <p class="k-next no-print">🗂 Plusieurs médecins et plusieurs documents ? <a class="gold" href="/kelim/briut/tik-refui/">Dossier médical personnel (en hébreu)</a> · <a class="gold" href="/kelim/briut/sikum-meida-refui/">Comment obtenir un résumé de dossier médical (en hébreu)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Tableau de prise de médicaments sur téléphone, avec suivi quotidien de ce qui est déjà pris. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tableau de prise de médicaments organisé, avec suivi quotidien</h2>
+  <p>« Ai-je déjà pris le comprimé du matin ? » Tous vos médicaments sont ici dans une seule liste, classés par moment de la journée : matin, midi, soir et nuit. Vous cochez ce qui a déjà été pris aujourd’hui, et chaque matin les coches se remettent à zéro toutes seules.</p>
+  <h3>Pour chaque médicament : dosage, moment et remarque</h3>
+  <p>Vous écrivez le nom du médicament, le dosage et le moment de la prise, et vous ajoutez une remarque comme « après le repas ». Vous pouvez aussi noter vos allergies, pour qu’elles soient sous les yeux de ceux qui en ont besoin.</p>
+  <h3>Une fiche pour le portefeuille, le médecin et la famille</h3>
+  <p>Vous imprimez une fiche de médicaments pour votre portefeuille ou pour le frigo, et vous envoyez la liste au médecin, au pharmacien ou à un proche qui vous aide. Chez un nouveau médecin, ou aux urgences, la liste est déjà prête.</p>
+  <p>L’outil aide à ne pas oublier, il ne donne pas de conseil médical. Tout changement de dosage ou de médicament se fait uniquement avec votre médecin ou votre pharmacien. Tout est enregistré uniquement sur le téléphone. Voir aussi : <a class="gold" href="/kelim/briut/tizkorot/fr/">rappel de médicaments</a> qui sonne à l’heure, <a class="gold" href="/kelim/briut/rofe/fr/">préparation à la visite chez le médecin</a> et<a class="gold" href="/kelim/briut/madadim/fr/">journal de mesures</a>.</p>
+  <h3>À qui cela sert</h3>
+  <p>À ceux qui prennent plusieurs médicaments par jour, aux parents âgés, et à ceux qui s’occupent d’un proche. Dans une maison où l’on donne des médicaments à un proche, le téléphone avec la liste montre ce qui a déjà été donné aujourd’hui et ce qui reste à donner.</p>
+  <h3>Avant une visite chez le médecin</h3>
+  <p>Un nouveau médecin demande d’abord quels médicaments vous prenez. Avec la liste imprimée, ou sur votre téléphone, vous répondez tout de suite, dosage et allergies compris. Pensez à mettre la liste à jour à chaque changement fait par le médecin.</p>
+  <h3>La liste reste chez vous</h3>
+  <p>La liste est enregistrée uniquement sur votre téléphone, sans inscription, et personne ne voit les médicaments que vous prenez. L’outil aide à ne pas oublier, il ne donne pas de conseil médical : tout changement de dosage ou de médicament se fait uniquement sur les indications de votre médecin.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les outils de Gilad Rahamim sont créés comme une œuvre de bienfaisance : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Si vous voulez aider, envoyez cette page à un ami à qui elle peut servir. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/">demander un nouvel outil (en hébreu)</a>.</p>
+  <h3>Pourquoi une liste de médicaments imprimée est utile</h3>
+  <p>Aux urgences, chez un nouveau médecin ou à l’hôpital, la première question est : « Quels médicaments prenez-vous ? » Une liste imprimée dans le portefeuille y répond tout de suite, même quand il est difficile de se souvenir ou de parler. Elle aide aussi les proches qui s’occupent d’un parent âgé, et évite les doublons. Mettez la liste à jour à chaque changement fait par le médecin. Pour un rappel qui sonne à l’heure, il y a le <a class="gold" href="/kelim/briut/tizkorot/fr/">rappel de médicaments</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment penser à prendre ses médicaments ?</summary><p>Vous classez tous vos médicaments selon les moments de la journée, et vous cochez chacun quand vous le prenez. Les coches se remettent à zéro chaque matin, donc vous voyez tout de suite ce qui reste à prendre.</p></details>
+  <details><summary>Peut-on imprimer un tableau de prise de médicaments ?</summary><p>Oui. Le bouton « Imprimer la fiche des médicaments » prépare une fiche pour le portefeuille ou pour le frigo.</p></details>
+  <details><summary>Peut-on noter ses allergies ?</summary><p>Oui. Il y a un champ pour les allergies, et elles apparaissent aussi sur la fiche imprimée.</p></details>
+  <details><summary>La liste est-elle enregistrée chez vous ?</summary><p>Oui, uniquement sur votre téléphone, nulle part ailleurs.</p></details>
+  <details><summary>Les coches se remettent-elles à zéro chaque jour ?</summary><p>Oui. Chaque matin, les coches se remettent à zéro toutes seules, et la liste elle-même reste.</p></details>
+  <details><summary>Que note-t-on dans un tableau de prise de médicaments ?</summary><p>Le nom du médicament, le dosage, et le moment de la prise : matin, midi, soir ou nuit. Vous pouvez ajouter une remarque, comme « avec de la nourriture ».</p></details>
+  <details><summary>Peut-on envoyer la liste à un proche ?</summary><p>Oui. Vous l’envoyez par WhatsApp ou vous l’imprimez. La liste reste enregistrée uniquement sur votre téléphone.</p></details>
+</section>
+<!--/seo-txt-->

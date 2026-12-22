@@ -1,0 +1,133 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "cheshbon_doch_maam_en",
+ "title": "Israel VAT Report Calculator: From Your Invoices | Gilad Rachamim's Tools",
+ "description": "Israel VAT report calculator: free tool to prepare your VAT return from invoices. All report fields, amount due or refund, deadline, Excel export, no signup.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon-maam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you calculate how much VAT to pay in the periodic report?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You total the VAT you charged on income invoices (output VAT) and subtract the VAT you paid on tax invoices for business expenses (input VAT, equipment and other). If the result is positive, you pay. If it is negative, you get a refund.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between output VAT and input VAT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Output VAT is the VAT on your sales, which you charged customers and which belongs to the state. Input VAT is the VAT you paid suppliers on purchases for the business, and you may deduct it. Equipment inputs are VAT on fixed assets such as a computer or a machine, and they are reported on a separate line.\"}}, {\"@type\": \"Question\", \"name\": \"Is the VAT report monthly or bimonthly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Most small licensed dealers report every two months, for January–February, March–April and so on. A dealer with a large turnover reports every month. The frequency is set when you register for VAT, and it appears in your personal area on the Tax Authority website.\"}}, {\"@type\": \"Question\", \"name\": \"By when do you file and pay the VAT report?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"By law it is the 15th of the month after the period, but the Tax Authority sets updated deadlines every year because of holidays and weekends. For example, for November–December 2026 the deadline is 18.1.2027. The tool shows the deadline for each period, and all the deadlines are in the reporting deadlines calendar.\"}}, {\"@type\": \"Question\", \"name\": \"When do you need an allocation number to deduct VAT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From 1.6.2026, on a tax invoice whose amount before VAT is over ₪5,000, an allocation number from the Tax Authority has to appear in order to deduct the VAT on it. The tool marks such invoices and asks for the number.\"}}, {\"@type\": \"Question\", \"name\": \"Does an exempt dealer (osek patur) have to file a VAT report?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not a periodic report. An exempt dealer doesn't charge VAT and doesn't deduct it, and files a turnover declaration once a year. The calculator here is meant for a licensed dealer (osek murshe) and for a company.\"}}, {\"@type\": \"Question\", \"name\": \"How do you pay VAT online?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You file the report and pay on the Tax Authority website, in the service for filing and paying VAT reports, by credit card or transfer. You can also pay at the bank with the payment slip. The tool here only prepares the numbers.\"}},{\"@type\": \"Question\", \"name\": \"Are my invoices sent to the site?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The invoices are saved only in your browser, and no figure is sent to the site. The tool prepares the report; filing and payment are done on the Tax Authority's website. The only exception is a photo that you choose to have read automatically.\"}},{\"@type\": \"Question\", \"name\": \"Can I paste many invoices at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Paste a list from Excel, one row per invoice, in this order: type (income, expense, equipment or exempt), date, supplier or customer, business ID, invoice number, total including VAT, and VAT (optional). Then add them all with one click.\"}},{\"@type\": \"Question\", \"name\": \"Does the calculator work for VAT outside Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is built for Israeli VAT and for a licensed dealer or a company in Israel, with the 18% rate (17% for older invoices), the Tax Authority deadlines for 2026 and 2027, and the Israeli business ID check.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-en.js\" defer></script><script src=\"/assets/cheshbon-tik-en.js\" defer></script><script src=\"/assets/cheshbon-maam-en.js\" defer></script>",
+ "og_title": "Israel VAT report calculator: prepare your online VAT return from invoices",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Accountants and tax consultants",
+   "/kelim/cheshbon/"
+  ],
+  [
+   "VAT report from invoices",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel VAT report calculator: prepare the return from your invoices</h1>
+  <p class="sub">Add the invoices for the period, income or expense, and get the report fields just as in the online form: how much VAT to pay or get back, and by when. Every invoice is checked before you file.</p>
+</header>
+
+<div class="tool ch" id="maam">
+  <div class="row2 no-print">
+    <div class="field"><span class="lbl" id="mm-freq-l">Reporting</span>
+      <div class="seg" id="mm-freq" role="group" aria-labelledby="mm-freq-l">
+        <button type="button" data-v="2" aria-pressed="true">Bimonthly</button>
+        <button type="button" data-v="1" aria-pressed="false">Monthly</button>
+      </div></div>
+    <div class="field"><label for="mm-per">Reporting period</label><select id="mm-per"></select></div>
+  </div>
+
+  <form class="k-form mm-form no-print" id="mm-form" novalidate>
+    <h2>Invoice</h2>
+    <div class="seg" id="mm-kind" role="group" aria-label="Invoice type">
+      <button type="button" data-v="sale" aria-pressed="true">Income</button>
+      <button type="button" data-v="exp" aria-pressed="false">Expense</button>
+      <button type="button" data-v="eq" aria-pressed="false">Equipment</button>
+      <button type="button" data-v="zero" aria-pressed="false">Exempt / zero</button>
+    </div>
+    <p class="hint" id="mm-kh"></p>
+    <div class="mm-photo" id="mm-photo-box" hidden><label class="btn btn-line btn-sm tk-file">📷 Photograph an invoice and read it automatically<input type="file" accept="image/*,application/pdf" id="mm-photo"></label></div>
+    <div class="row2">
+      <div class="field"><label for="mm-tot">Total amount incl. VAT</label><input id="mm-tot" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mm-d">Invoice date</label><input id="mm-d" type="date"></div>
+      <div class="field" id="mm-vat-box"><label for="mm-vat">VAT on the invoice <span class="opt">(empty = automatic)</span></label><input id="mm-vat" class="num-in" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="mm-who">Supplier or customer</label><input id="mm-who" type="text" maxlength="60" autocomplete="off"></div>
+      <div class="field"><label for="mm-osek">Business ID (<span lang="he" dir="rtl">ח.פ</span> / <span lang="he" dir="rtl">ע.מ</span>) <span class="opt">(required for expenses)</span></label><input id="mm-osek" type="text" inputmode="numeric" maxlength="12" autocomplete="off" dir="ltr"></div>
+      <div class="field"><label for="mm-no">Invoice number <span class="opt">(optional)</span></label><input id="mm-no" type="text" maxlength="20" autocomplete="off" dir="ltr"></div>
+    </div>
+    <div class="field" id="mm-hk-box" hidden><label for="mm-hk">Allocation number (9 digits) – needed to deduct the VAT</label><input id="mm-hk" type="text" inputmode="numeric" maxlength="9" autocomplete="off" dir="ltr"></div>
+    <div class="btns"><button class="btn btn-gold" type="submit" id="mm-add-btn">+ Add invoice</button><button class="btn btn-line btn-sm" type="button" id="mm-cancel" hidden>Cancel</button></div>
+    <p class="msg" id="mm-msg" aria-live="polite"></p>
+    <p class="hint" id="mm-photo-note">📷 Photograph an invoice and have the amount, date and supplier read automatically – for partners in the Tools Project, through the  <a class="gold" href="/kelim/cheshbon/tik/cheder/#cd-partner-h">client portal</a>.</p>
+  </form>
+
+  <details class="mm-paste no-print">
+    <summary>Lots of invoices? Paste a list from Excel</summary>
+    <div class="field"><label for="mm-paste">One row per invoice, in this order: type (income / expense / equipment / exempt) · date · supplier or customer · business ID · invoice number · total including VAT · VAT (optional)</label>
+      <textarea id="mm-paste" spellcheck="false"></textarea></div>
+    <div class="btns"><button class="btn btn-gold btn-sm" type="button" id="mm-paste-go">Add them all</button></div>
+    <p class="msg" id="mm-pmsg" aria-live="polite"></p>
+  </details>
+
+  <div id="mm-list"></div>
+  <div class="field no-print"><label for="mm-name">Business name <span class="opt">(optional, for the summary and printing)</span></label><input id="mm-name" type="text" maxlength="60" autocomplete="off"></div>
+  <div class="res" id="mm-res" aria-live="polite"></div>
+  <div class="btns no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="mm-csv">⬇ To Excel, for your accountant</button>
+    <a class="btn btn-line btn-sm" id="mm-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send summary on WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="mm-copy">Copy summary</button>
+    <button class="btn btn-line btn-sm" type="button" id="mm-print">Print</button>
+    <button class="btn btn-line btn-sm" type="button" id="mm-clear">Clear the period</button>
+  </div>
+  <p class="msg" id="mm-msg2" aria-live="polite"></p>
+  <p class="tk-lock">🔒 Invoices are saved only in this browser. No figure is sent to the site, except a photo you choose to have read automatically. This is a helper for preparing the report; filing and payment themselves are done on the Tax Authority's website.</p>
+
+  <section class="k-sec no-print" aria-labelledby="mm-cpa-h" style="margin-top:1.4rem">
+    <h2 id="mm-cpa-h">Accountant? Your clients take the photos, and you get a finished report</h2>
+    <p class="lead2">The free client portal has a drawer for the VAT report: each client picks a period, photographs invoices and marks them as income or expense. The files go into your Google Drive, and for each client you see the summary for the period – to pay or to be refunded – what's missing, what needs checking, plus an Excel file and a ZIP package for entering into your software.</p>
+    <div class="actions"><a class="btn btn-gold" href="/kelim/cheshbon/tik/cheder/">Open a client portal for your firm (Hebrew)</a><a class="btn btn-line" href="/kelim/cheshbon/moadim/en/">VAT reporting deadlines</a></div>
+  </section>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Israel VAT report calculator from invoices – how much to pay or get back and by when, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to prepare a periodic VAT report before filing online</h2>
+  <p>A licensed dealer (osek murshe) and a company file a VAT report every month or every two months. The report has only a few fields, but to fill them in you have to go through all of the period's invoices: total the income, separate out the VAT, and know which expenses you may deduct. The calculator here does it straight from the invoices. You add each invoice with its total amount, the VAT is calculated automatically (18% from 1.1.2025, and 17% for older invoices), and the report fields fill in as you go.</p>
+  <h3>The fields in the online report</h3>
+  <p><b>Taxable transactions</b> – total sales before VAT, and <b>output VAT</b> – the VAT you charged on them. <b>Exempt or zero-rated transactions</b> – for example export of services abroad or sales in Eilat: they count toward turnover, with no VAT. <b>Equipment inputs</b> – the VAT on fixed assets, such as a computer, a machine or furniture. <b>Other inputs</b> – the VAT on all other expenses: materials, phone, rent, fuel. At the bottom: output VAT minus all the input VAT. A positive result means you pay. A negative result means you get a refund.</p>
+  <h3>Checking every invoice before you file</h3>
+  <p>The tool marks in red any invoice worth checking: a date outside the period, an expense invoice without the supplier's business ID, a business ID with an invalid check digit, VAT that doesn't match the rate (maybe partial VAT, as with a car or a phone), the same invoice twice, and an invoice that passes the threshold for an  <a class="gold" href="/kelim/cheshbon/hakzaa/en/">allocation number</a> – from 1.6.2026, any tax invoice over ₪5,000 before VAT that doesn't have one. These are exactly the things your accountant looks for before typing.</p>
+  <h3>A report simulator: before you file</h3>
+  <p>Many people search for a "VAT simulator" to see the result before filing on the Tax Authority's website. Here you see the same fields, with the filing deadline for the period according to the official notices for 2026 and 2027, and you can send the summary to your accountant on WhatsApp or as an Excel file with all the invoices. If you file on your own, copy the numbers into the online form.</p>
+  <h3>For accounting firms: client invoices, straight to Drive</h3>
+  <p>At the end of every period the accountant chases clients for invoices on WhatsApp and by email. In the <a class="gold" href="/kelim/cheshbon/tik/cheder/">client portal (Hebrew)</a> each client gets a personal link, picks the period, photographs every invoice and marks whether it is income, an expense or equipment. The files go into the firm's Google Drive, not to the site, and the firm sees, for each client, the summary for the period, who hasn't uploaded yet, and what needs checking.</p>
+  <p>More tools: <a class="gold" href="/kelim/cheshbon/mikdamot/en/">advances and VAT report calculator</a> (when the totals are already summed), <a class="gold" href="/kesef/maam/">VAT calculator (Hebrew)</a> to add VAT to a price or remove it, <a class="gold" href="/kelim/cheshbon/osek/en/">business ID and licensed dealer number check</a>, <a class="gold" href="/kelim/cheshbon/moadim/en/">reporting deadlines calendar</a>, and all the  <a class="gold" href="/kelim/cheshbon/">tools for accountants and tax advisers (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>How the Israel VAT report calculator works</h2>
+<h3>From invoice to report field</h3>
+<p>You enter each invoice with its total amount including VAT. Unless you type the VAT yourself, the tool calculates it from the total: total x 18 / 118 for invoices dated from 1.1.2025, and total x 17 / 117 for older ones. The amount before VAT is the total minus the VAT. Income invoices feed the taxable sales and the output VAT. Expense invoices feed the other input VAT, equipment invoices feed the equipment input VAT, and exempt or zero-rated invoices count only toward turnover, with the VAT set to zero. The amount to pay or get back is the output VAT minus all the input VAT, and a negative result is shown as a refund.</p>
+<h3>Which invoices get a red mark</h3>
+<p>An invoice is marked if it has no date, no amount, or a date outside the period you chose. On expense and equipment invoices the supplier's business ID must be filled in, and it must pass the check-digit test for a nine-digit number. On income invoices the customer's ID is checked only if you enter it. The tool also flags the same invoice number from the same business ID twice, and a VAT amount you typed yourself that differs from the standard rate by more than 0.4% of the total, which often means partial VAT.</p>
+<h3>Allocation number thresholds by date</h3>
+<p>The allocation number threshold is applied to the amount before VAT, according to the date of the invoice: ₪25,000 from 5.5.2024, ₪20,000 from 1.1.2025, ₪10,000 from 1.1.2026, and ₪5,000 from 1.6.2026, following the Tax Authority notice of 24.5.2026. The check applies to expense and equipment invoices, where you need the number in order to deduct the VAT. The allocation number is nine digits.</p>
+<h3>Saving, pasting and exporting</h3>
+<p>Everything you enter is saved in your own browser, and invoices from other periods stay saved while you work on one period. You can paste a list of invoices from Excel, one row per invoice. When the period is ready you can download an Excel file with one row per invoice (type, date, supplier or customer, business ID, invoice number, allocation number, before VAT, VAT, total and a column of things to check), send the summary on WhatsApp, copy it or print it. The button that clears the period asks you to confirm first.</p>
+<h3>Who this calculator is for</h3>
+<p>The tool is built for Israeli VAT only: the 18% and 17% rates, the Israeli business ID check digit, and the Tax Authority reporting deadlines for 2026 and 2027. The page, the sample data and the invoice type words are made for an Israeli licensed dealer (osek murshe) or a company. It prepares the numbers and is not tax advice, so your accountant should confirm anything you are unsure about.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers about the VAT report</h2>
+  <details><summary>How do you calculate how much VAT to pay in the periodic report?</summary><p>You total the VAT you charged on income invoices (output VAT) and subtract the VAT you paid on tax invoices for business expenses (input VAT, equipment and other). If the result is positive, you pay. If it is negative, you get a refund.</p></details>
+  <details><summary>What is the difference between output VAT and input VAT?</summary><p>Output VAT is the VAT on your sales, which you charged customers and which belongs to the state. Input VAT is the VAT you paid suppliers on purchases for the business, and you may deduct it. Equipment inputs are VAT on fixed assets such as a computer or a machine, and they are reported on a separate line.</p></details>
+  <details><summary>Is the VAT report monthly or bimonthly?</summary><p>Most small licensed dealers report every two months, for January–February, March–April and so on. A dealer with a large turnover reports every month. The frequency is set when you register for VAT, and it appears in your personal area on the Tax Authority website.</p></details>
+  <details><summary>By when do you file and pay the VAT report?</summary><p>By law it is the 15th of the month after the period, but the Tax Authority sets updated deadlines every year because of holidays and weekends. For example, for November–December 2026 the deadline is 18.1.2027. The tool shows the deadline for each period, and all the deadlines are in the <a class="gold" href="/kelim/cheshbon/moadim/en/">reporting deadlines calendar</a>.</p></details>
+  <details><summary>When do you need an allocation number to deduct VAT?</summary><p>From 1.6.2026, on a tax invoice whose amount before VAT is over ₪5,000, an allocation number from the Tax Authority has to appear in order to deduct the VAT on it. The tool marks such invoices and asks for the number.</p></details>
+  <details><summary>Does an exempt dealer (osek patur) have to file a VAT report?</summary><p>Not a periodic report. An exempt dealer doesn't charge VAT and doesn't deduct it, and files a turnover declaration once a year. The calculator here is meant for a licensed dealer (osek murshe) and for a company.</p></details>
+  <details><summary>How do you pay VAT online?</summary><p>You file the report and pay on the Tax Authority website, in the service for filing and paying VAT reports, by credit card or transfer. You can also pay at the bank with the payment slip. The tool here only prepares the numbers.</p></details>
+  <details><summary>Are my invoices sent to the site?</summary><p>No. The invoices are saved only in your browser, and no figure is sent to the site. The tool prepares the report; filing and payment are done on the Tax Authority's website. The only exception is a photo that you choose to have read automatically.</p></details>
+  <details><summary>Can I paste many invoices at once?</summary><p>Yes. Paste a list from Excel, one row per invoice, in this order: type (income, expense, equipment or exempt), date, supplier or customer, business ID, invoice number, total including VAT, and VAT (optional). Then add them all with one click.</p></details>
+  <details><summary>Does the calculator work for VAT outside Israel?</summary><p>No. It is built for Israeli VAT and for a licensed dealer or a company in Israel, with the 18% rate (17% for older invoices), the Tax Authority deadlines for 2026 and 2027, and the Israeli business ID check.</p></details>
+</section>
+<!--/seo-txt-->

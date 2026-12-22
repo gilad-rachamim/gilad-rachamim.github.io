@@ -1,0 +1,164 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tochen_hakraa_tts_fr",
+ "title": "Synthèse vocale hébreu – MP3 | Les outils de Gilad Rahamim",
+ "description": "Synthèse vocale hébreu gratuite, sans inscription : texte, PDF ou Word, voix d'homme ou de femme, parole naturelle jusqu'à x3 et fichier MP3.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu'est-ce que la synthèse vocale ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un logiciel qui reçoit des mots écrits et les fait entendre. En anglais : Text to Speech ou TTS. La version proposée ici parle hébreu, avec une voix masculine ou féminine.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on télécharger la parole sous forme de fichier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. À la fin de la conversion, appuyez sur « Télécharger en MP3 » et vous obtenez un fichier audio qui se lit sur le téléphone, l'ordinateur et en voiture.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle quantité de texte peut-on convertir en une fois ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La zone de texte ne se bloque pas au bout de quelques centaines de caractères. Un long texte est découpé en passages. Si l'allocation quotidienne partagée s'épuise en cours de route, vous reprenez le lendemain au même endroit.\"}}, {\"@type\": \"Question\", \"name\": \"Comment corriger un mot mal prononcé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ajoutez-lui les voyelles (nikoud), ou écrivez-le comme il se prononce, puis relancez la conversion.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il une clé API ou un compte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Pas d'inscription, pas de carte bancaire et pas de publicité. C'est un projet de bienfaisance.\"}}, {\"@type\": \"Question\", \"name\": \"S'agit-il de la voix d'une vraie personne ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C'est une voix créée par intelligence artificielle, très proche de celle d'une personne qui lit.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on écouter le résultat plus lentement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le lecteur propose une vitesse lente, une vitesse normale et plusieurs paliers accélérés jusqu'à x3, sans nouvelle conversion.\"}},{\"@type\": \"Question\", \"name\": \"Quels fichiers peut-on importer pour les faire lire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Des fichiers PDF (même scannés), Word ou texte, ainsi que des photos de pages depuis votre galerie. Les scans et les images sont lus sur votre appareil.\"}},{\"@type\": \"Question\", \"name\": \"Voix d'homme ou voix de femme ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les deux sont proposées : choisissez la voix avant de convertir le texte en fichier audio.\"}},{\"@type\": \"Question\", \"name\": \"Puis-je intégrer l'outil à mon propre site ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Copiez la ligne d'intégration en bas de l'outil dans une page de votre site. C'est gratuit, sans inscription et sans publicité, avec un plafond commun à tous les utilisateurs.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-fr.js\" defer></script>",
+ "og_title": "Synthèse vocale hébreu – gratuite et sans inscription",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Création de contenu (en hébreu)",
+   "/kelim/tochen/"
+  ],
+  [
+   "Lire un texte en hébreu",
+   "/kelim/tochen/hakraa/fr/"
+  ],
+  [
+   "Synthèse vocale hébreu",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Synthèse vocale hébreu : une voix naturelle</h1>
+  <p class="sub">Conversion de texte en parole (<bdi>Text to Speech</bdi>) en hébreu : collez un texte ou importez un fichier et obtenez une parole qui sonne comme celle d'une personne. Téléchargez-la en fichier <bdi>MP3</bdi>.</p>
+  <p class="hk-free">Gratuit · sans inscription · sans publicité · accessible au lecteur d'écran et au clavier</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. Le texte à lire</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Importer un fichier ou des images</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Photographier une page</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (même scanné), Word, texte, ou photos de pages depuis votre galerie. Les scans et les images sont lus sur votre appareil.</p>
+    <label for="hk-src">Ou collez le texte ici :</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Qui lit</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Voix d'homme</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Voix de femme</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. Ce qu'il faut lire</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Lecture intégrale, mot à mot</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Bref résumé audio du document</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Convertir en fichier audio</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Arrêter la conversion</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Lire avec la voix de l'appareil</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Progression de la conversion"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Le lecteur</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Lecture</button>
+      <button type="button" class="btn btn-line" id="hk-back">Reculer de 15 secondes</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">Avancer de 15 secondes</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Chapitre précédent</button>
+      <button type="button" class="btn btn-line" id="hk-next">Chapitre suivant</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Vitesse de lecture</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Lent, x0,75</option>
+        <option value="1" selected>Normal, x1</option>
+        <option value="1.25">x1,25</option>
+        <option value="1.5">x1,5</option>
+        <option value="2">x2</option>
+        <option value="2.5">x2,5</option>
+        <option value="3">x3</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Télécharger en MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Chapitres</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Afficher le texte lu</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Le texte lu"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Mes lectures</h2>
+    <p class="note">Elles sont enregistrées uniquement sur cet appareil. Ouvrez-les et reprenez l'écoute là où vous vous étiez arrêté.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Intégrer l'outil à votre site (associations, bibliothèques et institutions)</summary>
+    <p class="note">Copiez cette ligne dans une page de votre site et l'outil y apparaît tel quel : gratuit, sans inscription et sans publicité.</p>
+    <label for="hk-embed-code" class="sr">La ligne d'intégration</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copier la ligne</button>
+  </details>
+  <p class="hk-by">L'outil de <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">Le projet d'outils de Gilad Rahamim</a> – gratuit, pour tous.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">La synthèse vocale en hébreu, sans compte ni crédits</h2>
+  <p>La synthèse vocale, en anglais Text to Speech ou TTS en abrégé, est un logiciel qui transforme des mots écrits en voix. La plupart des sites qui le font en hébreu demandent d'ouvrir un compte, offrent quelques centaines de caractères d'essai puis réclament un paiement. Ici, on colle et on clique.</p>
+  <h3>Que faire d'un texte transformé en parole</h3>
+  <p>Écouter un long e-mail en cuisinant. Transformer le résumé d'un cours en fichier audio pour réviser avant un examen. Préparer un message vocal pour un groupe WhatsApp, à l'intention de quelqu'un qui a du mal à lire. Ajouter de la parole à une explication filmée. Le fichier MP3 téléchargé peut être envoyé, gardé sur le téléphone ou diffusé sur une enceinte.</p>
+  <h3>Comment écrire un texte qui sonne bien</h3>
+  <p>Des phrases courtes terminées par un point sont les plus claires. Écrivez les nombres, les dates et les abréviations comme on les dit en hébreu : "שלושים אחוז" plutôt que le signe pour cent, "עמוד שלוש" plutôt que ע׳ 3. Un mot qui peut se lire de deux façons, comme "ספר" ou "דבר", mérite d'être vocalisé, et le moteur suivra le nikoud.</p>
+  <h3>Text to Speech Hebrew : ce qui change en hébreu</h3>
+  <p>L'hébreu s'écrit presque sans voyelles ; un ancien moteur vocal devinait donc chaque mot séparément et le résultat était maladroit. Un moteur récent lit toute la phrase avant de la prononcer : il distingue d'après le contexte "בֹּקֶר" de "בָּקָר", monte la voix pour une question et marque une pause à la virgule. Des erreurs subsistent, surtout sur les noms propres et les mots étrangers ; une écriture phonétique en règle la plupart.</p>
+  <h3>Du texte au fichier, en trois clics</h3>
+  <p>Collez dans la zone, ou importez un fichier TXT, Word ou PDF contenant du texte. Choisissez une voix masculine ou féminine. Appuyez sur « Convertir en fichier audio ». Un long texte est découpé en courts passages : le premier est prêt en quelques secondes et peut être écouté aussitôt, les autres s'ajoutent l'un après l'autre. Quand tout est prêt, « Télécharger en MP3 » donne un seul fichier complet.</p>
+  <h3>La synthèse vocale en hébreu sur votre site</h3>
+  <p>Les propriétaires de sites peuvent installer chez eux la zone de texte et le lecteur grâce à une ligne à copier en bas de l'outil. Aucune clé API à gérer et aucune facture en fin de mois, mais il y a un plafond : tous les utilisateurs partagent la même allocation quotidienne de parole ; pour un usage commercial intensif, un service payant est donc préférable.</p>
+  <h3>Où va le texte</h3>
+  <p>Votre navigateur ouvre lui-même le fichier. Seuls les passages à convertir partent vers le serveur vocal de Google, passage après passage, et nous n'en gardons aucune copie. Mieux vaut ne coller ni mots de passe, ni informations médicales, ni documents confidentiels dans un outil en ligne, celui-ci compris.</p>
+  <h3>Convertir en parole avant de publier</h3>
+  <p>Écouter son texte est aussi une excellente relecture. Quand les mots sont prononcés, on entend aussitôt une phrase trop longue, un mot répété ou une virgule manquante que l'œil avait sautés. Si vous écrivez un discours, des vœux pour un événement ou un dvar Torah, vous pouvez convertir un brouillon, l'écouter montre en main, raccourcir et recommencer. On sait ainsi combien de minutes il faudra pour le dire à voix haute, et l'on travaille les intonations avant de se présenter devant un public. Si vous préparez une annonce pour les haut-parleurs d'un événement ou des consignes de sécurité pour une excursion, vous pouvez vérifier que chaque phrase se comprend dès la première écoute, même dans le bruit et même pour un auditeur qui n'a pas la page sous les yeux.</p>
+  <p>Pour d'autres besoins : <a class="gold" href="/kelim/tochen/hakraa/fr/">Lire un texte en hébreu</a>, <a class="gold" href="/kelim/tochen/hakraa/kraynut/fr/">Voix off pour vidéo</a>, <a class="gold" href="/kelim/tochen/hakraa/pdf/">Parole à partir d'un PDF (en hébreu)</a>. Et dans l'autre sens, <a class="gold" href="/kelim/tamlul/fr/">transcription d'un enregistrement en texte</a>. <a class="gold" href="/kelim/pratiut/">Politique de confidentialité (en hébreu)</a> · <a class="gold" href="/kelim/tochen/">Outils pour créateurs de contenu (en hébreu)</a> · <a class="gold" href="/kelim/">Voir tous les outils (en hébreu)</a></p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Préparer le fichier avant la synthèse vocale</h2>
+<p>La zone de l'outil accepte le texte collé, mais aussi un PDF, un document Word au format docx ou un fichier TXT. L'ancien format Word « doc » n'est pas pris en charge : enregistrez d'abord le document en docx dans Word. Si aucun texte n'est trouvé dans le fichier, photographiez les pages et importez-les comme images ; elles seront alors lues avec la voix de l'appareil. Après l'import, l'outil indique le nombre de mots et une durée de lecture approximative, ce qui permet de savoir à quoi s'attendre avant de lancer la conversion.</p>
+<h2>Si la conversion s'interrompt</h2>
+<p>Une coupure d'Internet, un serveur vocal surchargé ou un quota épuisé ne font pas perdre le travail : les passages déjà convertis restent enregistrés sur l'appareil. Vous pouvez aussi arrêter vous-même la conversion, puis appuyer sur « Reprendre la conversion » quand vous le souhaitez. La partie prête se télécharge en MP3 sans attendre le reste.</p>
+<h3>Voix humaine ou voix de l'appareil</h3>
+<p>Le bouton « Lire avec la voix de l'appareil » utilise la voix intégrée au téléphone ou à l'ordinateur, quand le navigateur en possède une. Elle permet d'écouter tout de suite, mais ne produit pas de fichier à télécharger. Pour obtenir un MP3, utilisez « Convertir en fichier audio ».</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Qu'est-ce que la synthèse vocale ?</summary><p>Un logiciel qui reçoit des mots écrits et les fait entendre. En anglais : Text to Speech ou TTS. La version proposée ici parle hébreu, avec une voix masculine ou féminine.</p></details>
+  <details><summary>Peut-on télécharger la parole sous forme de fichier ?</summary><p>Oui. À la fin de la conversion, appuyez sur « Télécharger en MP3 » et vous obtenez un fichier audio qui se lit sur le téléphone, l'ordinateur et en voiture.</p></details>
+  <details><summary>Quelle quantité de texte peut-on convertir en une fois ?</summary><p>La zone de texte ne se bloque pas au bout de quelques centaines de caractères. Un long texte est découpé en passages. Si l'allocation quotidienne partagée s'épuise en cours de route, vous reprenez le lendemain au même endroit.</p></details>
+  <details><summary>Comment corriger un mot mal prononcé ?</summary><p>Ajoutez-lui les voyelles (nikoud), ou écrivez-le comme il se prononce, puis relancez la conversion.</p></details>
+  <details><summary>Faut-il une clé API ou un compte ?</summary><p>Non. Pas d'inscription, pas de carte bancaire et pas de publicité. C'est un projet de bienfaisance.</p></details>
+  <details><summary>S'agit-il de la voix d'une vraie personne ?</summary><p>Non. C'est une voix créée par intelligence artificielle, très proche de celle d'une personne qui lit.</p></details>
+  <details><summary>Peut-on écouter le résultat plus lentement ?</summary><p>Oui. Le lecteur propose une vitesse lente, une vitesse normale et plusieurs paliers accélérés jusqu'à x3, sans nouvelle conversion.</p></details>
+  <details><summary>Quels fichiers peut-on importer pour les faire lire ?</summary><p>Des fichiers PDF (même scannés), Word ou texte, ainsi que des photos de pages depuis votre galerie. Les scans et les images sont lus sur votre appareil.</p></details>
+  <details><summary>Voix d'homme ou voix de femme ?</summary><p>Les deux sont proposées : choisissez la voix avant de convertir le texte en fichier audio.</p></details>
+  <details><summary>Puis-je intégrer l'outil à mon propre site ?</summary><p>Oui. Copiez la ligne d'intégration en bas de l'outil dans une page de votre site. C'est gratuit, sans inscription et sans publicité, avec un plafond commun à tous les utilisateurs.</p></details>
+</section>

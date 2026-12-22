@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "cheshbon_moadim_en",
+ "title": "Israel VAT Reporting Dates 2026–2027: Calendar | Gilad Rachamim's Tools",
+ "description": "Israel VAT reporting dates for 2026 and 2027: periodic VAT return, income tax advances, Form 102 withholding and the 874 report, monthly or bimonthly.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the deadline for the VAT report for October 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"By 16.11.2026 for the periodic report and advances, and also for withholding. The detailed report (874) is due by 23.11.2026.\"}}, {\"@type\": \"Question\", \"name\": \"What is the deadline for November 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The VAT report and advances by 15.12.2026, withholding by 16.12.2026, and the detailed report by 23.12.2026.\"}}, {\"@type\": \"Question\", \"name\": \"What is the deadline for the bimonthly report for September–October?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The deadline of the second month of the period, which means October: 16.11.2026.\"}}, {\"@type\": \"Question\", \"name\": \"Why isn't the deadline always on the 15th of the month?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"When the 15th falls on a Friday, Saturday, Sunday or holiday, the Tax Authority pushes the deadline to the next business day. It publishes the full table once a year.\"}}, {\"@type\": \"Question\", \"name\": \"What are the deadlines in 2027?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The Tax Authority published them on 13.10.2026. For example: for January 2027, by 15.2.2027; for March, by 15.4.2027; and for September, by 28.10.2027. They are all in the calendar.\"}}, {\"@type\": \"Question\", \"name\": \"How do I get a reminder before the deadline?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Press \\\"Add all deadlines to my calendar\\\". The tool creates a calendar file with all the deadlines you selected, and a reminder two days before each one.\"}},{\"@type\": \"Question\", \"name\": \"Does this calendar work for VAT outside Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It contains only the deadlines announced by the Israel Tax Authority for Israeli VAT, income tax advances and withholding. Other countries have their own rules and dates.\"}},{\"@type\": \"Question\", \"name\": \"When is the detailed VAT report (874) due?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"By the 23rd of the month after the period, unless the Tax Authority moves the date. For example, for October 2026 it is due by 23.11.2026, and for November 2026 by 23.12.2026.\"}},{\"@type\": \"Question\", \"name\": \"Is the calendar tax advice, and what if the Tax Authority extends a deadline?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is not tax advice. The dates were copied from the official announcements for 2026 and 2027. If the Tax Authority publishes a special extension or postponement, its announcement governs.\"}},{\"@type\": \"Question\", \"name\": \"Are my clients' names sent anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The client list is saved only in your browser.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-en.js\" defer></script><script src=\"/assets/cheshbon-moadim-en.js\" defer></script>",
+ "og_title": "Israel VAT reporting dates and advances 2026–2027",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Accountants and tax consultants",
+   "/kelim/cheshbon/"
+  ],
+  [
+   "Reporting calendar",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Israel VAT reporting dates, tax advances and withholding</h1>
+  <p class="sub">The deadlines set by the Israel Tax Authority for 2026 and 2027, based on what you report. Countdown, a reminder in your phone calendar, and one calendar for all of your office's clients. For Israeli taxpayers only.</p>
+</header>
+
+<div class="tool ch" id="moadim">
+  <div class="res" id="md-next" aria-live="polite"></div>
+
+  <form class="k-form" id="md-form" novalidate>
+    <h2>What do you report?</h2>
+    <div class="row2">
+      <div class="field"><label for="md-vat">VAT return and advances</label><select id="md-vat"><option value="1">Monthly</option><option value="2">Bimonthly</option><option value="0">Not reporting</option></select></div>
+      <div class="field"><label for="md-nik">Income tax withholding (Form 102)</label><select id="md-nik"><option value="1">Monthly</option><option value="2">Bimonthly</option><option value="0">No employees / not reporting</option></select></div>
+    </div>
+    <div class="chips"><label><input type="checkbox" id="md-mef"> Also the detailed VAT report (874)</label></div>
+  </form>
+
+  <div class="btns no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="md-ics">📅 Add all deadlines to my calendar</button>
+    <a class="btn btn-line btn-sm" id="md-gcal" href="#" target="_blank" rel="noopener">Next deadline in Google Calendar</a>
+    <button class="btn btn-line btn-sm" type="button" onclick="window.print()">Print</button>
+  </div>
+  <p class="hint">Your phone calendar will remind you two days before each deadline. On iPhone and Android the file opens straight in your calendar.</p>
+  <ul class="up" id="md-list"></ul>
+
+  <form class="k-form" id="md-clients" novalidate style="margin-top:1.6rem">
+    <h2>Office calendar: all clients</h2>
+    <p class="hint">Add clients with their reporting frequency, and for every deadline you get the list of clients you need to report for. Saved only in this browser.</p>
+    <div class="row2">
+      <div class="field"><label for="mc-name">Client name</label><input id="mc-name" type="text" maxlength="50" autocomplete="off"></div>
+      <div class="field"><label for="mc-vat">VAT and advances</label><select id="mc-vat"><option value="1">Monthly</option><option value="2">Bimonthly</option><option value="0">No</option></select></div>
+      <div class="field"><label for="mc-nik">Withholding</label><select id="mc-nik"><option value="0">No</option><option value="1">Monthly</option><option value="2">Bimonthly</option></select></div>
+      <div class="field" style="align-self:end"><button class="btn btn-gold" type="submit">+ Add client</button></div>
+    </div>
+    <div class="field"><label for="mc-paste">Or paste from Excel: name · VAT frequency (monthly/bimonthly) · withholding (monthly/bimonthly/no)</label><textarea id="mc-paste" spellcheck="false" style="min-height:4rem"></textarea></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="mc-add-paste">Add from the list</button><button class="btn btn-line btn-sm" type="button" id="mc-csv">Download for Excel</button></div>
+    <ul class="clients" id="mc-list"></ul>
+  </form>
+  <div id="mc-out"></div>
+
+  <p class="src">Source: Israel Tax Authority announcements "Setting the reporting and payment dates" (Hebrew) <a href="https://www.gov.il/he/pages/pa151025-2" target="_blank" rel="noopener">for 2026</a>  and <a href="https://www.gov.il/he/pages/pa131026-1" target="_blank" rel="noopener">for 2027</a> (published 13.10.2026). Bimonthly: the deadline is the one for the second month of the period. If there is a special extension or postponement, the Tax Authority announcement governs.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Israel VAT reporting dates, tax advances and withholding for 2026–2027, with a calendar reminder – free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Israel VAT reporting dates and Tax Authority deadlines, 2026–2027</h2>
+  <p>By law, the periodic VAT return and the income tax advances are filed and paid by the 15th of the month after the period, payroll withholding (Form 102) by the 16th, and the detailed VAT report (874) by the 23rd. In practice, the Israel Tax Authority publishes an updated table of dates every year, because a deadline that falls on a Friday, Saturday, Sunday or holiday is pushed back. So in 2026, for example, the March report was postponed to April 27, and the August report to September 24, after the holidays.</p>
+  <h3>Monthly or bimonthly</h3>
+  <p>A dealer with a small turnover usually reports VAT once every two months: January–February, March–April, and so on. Its deadline is the deadline of the second month of the period. A large dealer reports every month. Withholding can also be monthly or bimonthly, depending on the number of employees and the amount withheld. In the tool you choose the frequency for each type of report, and you get only the relevant deadlines, with a countdown.</p>
+  <h3>A calendar reminder, and a calendar for the whole office</h3>
+  <p>With one click, all the deadlines go into the calendar on your phone or computer, with a reminder two days before. An accounting firm adds its clients with each one's frequency, and for every deadline gets the list of clients it has to report for, to print or to open in Excel. The list is saved only in your browser.</p>
+  <p>The deadlines in the tool were copied from the official Israel Tax Authority announcements for 2026 and 2027. If the Tax Authority publishes a special extension (for example, in wartime), its announcement governs. More tools: <a class="gold" href="/kelim/cheshbon/mikdamot/">VAT report and advances calculator (Hebrew)</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/">Allocation number checker (Hebrew)</a>, <a class="gold" href="/kelim/cheshbon/osek/en/">Israel company number check</a>, <a class="gold" href="/kelim/briut/tizkorot/">Calendar reminders (Hebrew)</a>.</p>
+  <h3>What happens when you report late</h3>
+  <p>Linkage differences and interest accrue on a late report or payment, and sometimes a fine too. That is why it is worth putting all the deadlines in your calendar at the start of the year. To calculate how much to pay: <a class="gold" href="/kelim/cheshbon/mikdamot/">VAT report and advances calculator (Hebrew)</a>, or straight from your invoices: <a class="gold" href="/kelim/cheshbon/doch-maam/">VAT report from invoices (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Israel VAT reporting dates: how to use this calendar</h2>
+<p>This calendar is for taxpayers in Israel. Every deadline in it comes from announcements of the Israel Tax Authority, and it covers VAT and income tax obligations under Israeli rules only. Tax reporting in other countries follows different dates, so do not use it for them. It is a planning aid and not tax advice.</p>
+<h3>The three reports in the calendar</h3>
+<p>The first is the VAT return together with the income tax advances. The second is the payroll withholding report, Form 102. The third is the detailed VAT report (874), which you turn on with a checkbox when it applies to you. Each one has its own deadline: the 15th, the 16th and the 23rd of the month after the period, moved to the next business day when the date falls on a Friday, Saturday, Sunday or holiday.</p>
+<h3>Setting up your own calendar</h3>
+<p>Choose monthly, bimonthly or not reporting for the VAT return, and monthly, bimonthly or no employees for withholding. The tool then shows the next deadline with a countdown (today, tomorrow, or the number of days left) and a list of the following deadlines. Dates are written as day.month.year, for example 16.11.2026. Your choices are saved in your browser, so you do not need to select them again.</p>
+<h3>Adding the deadlines to your calendar</h3>
+<p>The calendar button creates a file that opens in the calendar app on an iPhone, an Android phone or a computer. Every deadline is an all-day event with a reminder two days earlier, at 9:00 a.m. A separate button sends only the next deadline to Google Calendar. You can also print the list.</p>
+<h3>For accounting offices</h3>
+<p>Add each client with a name (up to 50 characters), the VAT frequency and the withholding frequency, or paste rows from Excel in the order name, VAT frequency, withholding frequency. For every deadline the tool lists the clients you must report for. You can download the full table, with date, report, period and client, as an Excel file, or send all the client deadlines to your calendar. Three example clients appear at first and are removed as soon as you add your own. Client names stay in your browser and are not sent anywhere.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Frequently asked questions</h2>
+  <details><summary>What is the deadline for the VAT report for October 2026?</summary><p>By 16.11.2026 for the periodic report and advances, and also for withholding. The detailed report (874) is due by 23.11.2026.</p></details>
+  <details><summary>What is the deadline for November 2026?</summary><p>The VAT report and advances by 15.12.2026, withholding by 16.12.2026, and the detailed report by 23.12.2026.</p></details>
+  <details><summary>What is the deadline for the bimonthly report for September–October?</summary><p>The deadline of the second month of the period, which means October: 16.11.2026.</p></details>
+  <details><summary>Why isn't the deadline always on the 15th of the month?</summary><p>When the 15th falls on a Friday, Saturday, Sunday or holiday, the Tax Authority pushes the deadline to the next business day. It publishes the full table once a year.</p></details>
+  <details><summary>What are the deadlines in 2027?</summary><p>The Tax Authority published them on 13.10.2026. For example: for January 2027, by 15.2.2027; for March, by 15.4.2027; and for September, by 28.10.2027. They are all in the calendar.</p></details>
+  <details><summary>How do I get a reminder before the deadline?</summary><p>Press "Add all deadlines to my calendar". The tool creates a calendar file with all the deadlines you selected, and a reminder two days before each one.</p></details>
+  <details><summary>Does this calendar work for VAT outside Israel?</summary><p>No. It contains only the deadlines announced by the Israel Tax Authority for Israeli VAT, income tax advances and withholding. Other countries have their own rules and dates.</p></details>
+  <details><summary>When is the detailed VAT report (874) due?</summary><p>By the 23rd of the month after the period, unless the Tax Authority moves the date. For example, for October 2026 it is due by 23.11.2026, and for November 2026 by 23.12.2026.</p></details>
+  <details><summary>Is the calendar tax advice, and what if the Tax Authority extends a deadline?</summary><p>It is not tax advice. The dates were copied from the official announcements for 2026 and 2027. If the Tax Authority publishes a special extension or postponement, its announcement governs.</p></details>
+  <details><summary>Are my clients' names sent anywhere?</summary><p>No. The client list is saved only in your browser.</p></details>
+</section>
+<!--/seo-txt-->

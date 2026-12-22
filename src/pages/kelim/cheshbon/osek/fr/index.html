@@ -1,0 +1,83 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "cheshbon_osek_fr",
+ "title": "Vérifier un numéro d'osek et de société (H.P.) gratuitement",
+ "description": "Vérifier un numéro d'osek, de société ou de téoudat zéhout : chiffre de contrôle, type, nom et statut au registre. Aussi par listes Excel. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment vérifier qu'un numéro de société (H.P.) est valide ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez le numéro dans l'outil. Il calcule le chiffre de contrôle (le dernier chiffre) et indique si le numéro est valide. Pour les sociétés et associations, il fournit aussi le nom et le statut issus de la base ouverte du registre des sociétés.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre numéro d'osek et téoudat zéhout ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour une personne physique, osek mourché ou patour, le numéro d'osek est son numéro de téoudat zéhout. Pour une société, c'est le numéro de société (H.P.), qui commence généralement par 51.\"}}, {\"@type\": \"Question\", \"name\": \"Un numéro qui commence par 58 ou 51, qu'est-ce que cela signifie ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"58 est généralement une association, 51 une société à responsabilité limitée, 57 une coopérative et 55 une société de personnes enregistrée. C'est une indication d'après le préfixe ; le nom et le statut exacts figurent dans le résultat quand l'entité est dans la base.\"}}, {\"@type\": \"Question\", \"name\": \"Un chiffre de contrôle valide signifie-t-il que l'osek est enregistré à la TVA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il signifie seulement que le numéro est bien construit. L'enregistrement à la TVA se vérifie sur le site de l'Autorité fiscale, avec la vérification d'un osek mourché.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on vérifier beaucoup de numéros d'un coup ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. En mode « Liste Excel », collez une colonne de numéros, éventuellement avec le nom du client à côté, et obtenez un tableau à retélécharger vers Excel.\"}}, {\"@type\": \"Question\", \"name\": \"Les numéros sont-ils enregistrés ou envoyés quelque part ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le chiffre de contrôle est calculé dans votre navigateur, et aucune liste n'est conservée chez nous. Ce n'est que lorsque vous demandez le nom et le statut que le numéro de société ou d'association est envoyé à la recherche dans la base ouverte de l'État, data.gov.il.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-fr.js\" defer></script><script src=\"/assets/cheshbon-osek-fr.js\" defer></script>",
+ "og_title": "Vérifier un numéro de société (H.P.) ou d'osek : contrôle, nom, statut",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Comptables et conseillers fiscaux",
+   "/kelim/cheshbon/fr/"
+  ],
+  [
+   "Vérification de numéro H.P. et d’entreprise",
+   null
+  ]
+ ]
+}
+-->
+<header class="k-hero">
+  <h1>Vérifier un numéro d'osek ou de société (H.P.)</h1>
+  <p class="sub">Saisissez un numéro de société, d'osek ou de téoudat zéhout et voyez aussitôt s'il est valide, de quel type d'entité il s'agit et ce qu'indique le registre des sociétés. Fonctionne aussi pour des centaines de numéros d'un coup, depuis Excel.</p>
+</header>
+
+<div class="tool ch" id="osek">
+  <div class="seg no-print" id="os-mode" role="group" aria-label="Un numéro ou une liste">
+    <button type="button" data-v="one" aria-pressed="true">Un seul numéro</button>
+    <button type="button" data-v="many" aria-pressed="false">Liste Excel (pour le cabinet)</button>
+  </div>
+
+  <form class="k-form" id="os-one" novalidate>
+    <div class="field"><label for="os-in">H.P., numéro d'osek ou téoudat zéhout</label>
+      <input id="os-in" class="num-in" type="text" inputmode="numeric" autocomplete="off" maxlength="40" placeholder="510529068"></div>
+    <p class="hint">Pour un osek mourché ou patour personne physique, le numéro est celui de la téoudat zéhout.</p>
+  </form>
+  <div class="res" id="os-res" aria-live="polite"></div>
+
+  <form class="k-form" id="os-many" novalidate hidden>
+    <h2>Beaucoup de numéros d'un coup</h2>
+    <div class="field"><label for="os-list">Collez une colonne d'Excel, un numéro par ligne (le nom du client peut figurer dans la deuxième colonne)</label>
+      <textarea id="os-list" spellcheck="false" placeholder="510529068 Client A 580094068 Client B"></textarea></div>
+    <div class="chips"><label><input type="checkbox" id="os-reg" checked> Vérifier aussi le nom et le statut au registre (sociétés et associations)</label></div>
+    <div class="btns"><button class="btn btn-gold" type="button" id="os-go">Vérifier toute la liste</button></div>
+    <p class="msg" id="os-msg" aria-live="polite"></p>
+  </form>
+  <div id="os-out"></div>
+
+  <p class="src">Sources : le chiffre de contrôle est calculé dans votre navigateur. Le nom et le statut proviennent des bases ouvertes de <a href="https://data.gov.il/" target="_blank" rel="noopener">data.gov.il</a> (registre des sociétés et registre des associations), mises à jour périodiquement. Pour une vérification officielle : <a href="https://ica.justice.gov.il/GenericCorporarionInfo/SearchCorporation?unit=8" target="_blank" rel="noopener">Registre des sociétés</a> · <a href="https://www.misim.gov.il/emosek/wHzanatTik.aspx" target="_blank" rel="noopener">Vérification d'un osek mourché à l'Autorité fiscale</a>.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Vérification gratuite d'un numéro de société ou d'osek : chiffre de contrôle, nom et statut, même pour toute une liste Excel :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment vérifier un numéro de société (H.P.) ou d'osek</h2>
+  <p>Tout numéro d'identité, numéro de société (H.P.) et numéro d'association en Israël comporte neuf chiffres, et le dernier est un chiffre de contrôle : il est calculé à partir des chiffres précédents. Quand un numéro est saisi avec une erreur sur un chiffre, ou avec deux chiffres inversés, le chiffre de contrôle ne correspond presque jamais, et l'outil le signale en rouge. C'est la première vérification à faire avant de saisir un nouveau client ou fournisseur en comptabilité, avant d'émettre une facture et avant de transférer de l'argent.</p>
+  <h3>Ce que l'outil montre aussi</h3>
+  <p>Les deux premiers chiffres indiquent généralement le type d'entité : un numéro commençant par 51 est presque toujours une société à responsabilité limitée, 58 une association, 57 une coopérative, 55 une société de personnes enregistrée. Un numéro commençant par 0 à 4 est généralement la téoudat zéhout d'une personne, qui est aussi son numéro d'osek. Pour les sociétés et associations, l'outil récupère dans la base ouverte du registre des sociétés et du registre des associations le nom enregistré, le statut (active, radiée, en liquidation), la forme juridique, la ville et l'année du dernier rapport annuel.</p>
+  <h3>Vérification d'une liste entière, pour le cabinet</h3>
+  <p>Un cabinet d'expertise comptable avec de nombreux clients, ou un service comptable avec une longue liste de fournisseurs, peut coller une colonne entière d'Excel et obtenir un tableau : valide ou non, type d'entité, nom et statut. Le tableau se retélécharge vers Excel en un clic. On repère ainsi vite un fournisseur dont le numéro a été mal saisi, ou une société radiée qui figure encore dans la fiche fournisseurs.</p>
+  <h3>Ce que l'outil ne vérifie pas</h3>
+  <p>Un chiffre de contrôle valide signifie que le numéro est bien construit, pas que l'entreprise est enregistrée à la TVA. Pour savoir si un osek est enregistré comme osek mourché et actif, consultez la vérification sur le site de l'Autorité fiscale. Les bases ouvertes sont mises à jour périodiquement : avant une décision importante (contrat, gros paiement), vérifiez aussi sur le site officiel du registre des sociétés. Tous les numéros sont vérifiés dans votre navigateur ; seul un numéro de société ou d'association est envoyé à la recherche dans la base ouverte de l'État.</p>
+  <p>Autres outils pour le cabinet : <a class="gold" href="/kelim/cheshbon/shaar/fr/">Calculateur de taux de change officiel</a>, <a class="gold" href="/kelim/cheshbon/tik/">Liste des documents pour la déclaration annuelle (en hébreu)</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/fr/">vérificateur de numéro d’allocation</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/fr/">Calculateur de déclaration TVA et d'acomptes</a>, <a class="gold" href="/kelim/cheshbon/moadim/fr/">Calendrier des échéances déclaratives</a>, et tous <a class="gold" href="/kelim/cheshbon/fr/">les outils pour comptables et conseillers fiscaux</a>.</p>
+</section>
+<section class="k-sec">
+  <h2>Quand faire cette vérification</h2>
+  <p>Avant d’enregistrer un nouveau client ou fournisseur, avant d’émettre une facture et avant de virer de l’argent. Pour une confirmation officielle, consultez toujours le registre des sociétés ou l’Autorité fiscale.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment vérifier qu'un numéro de société (H.P.) est valide ?</summary><p>Saisissez le numéro dans l'outil. Il calcule le chiffre de contrôle (le dernier chiffre) et indique si le numéro est valide. Pour les sociétés et associations, il fournit aussi le nom et le statut issus de la base ouverte du registre des sociétés.</p></details>
+  <details><summary>Quelle différence entre numéro d'osek et téoudat zéhout ?</summary><p>Pour une personne physique, osek mourché ou patour, le numéro d'osek est son numéro de téoudat zéhout. Pour une société, c'est le numéro de société (H.P.), qui commence généralement par 51.</p></details>
+  <details><summary>Un numéro qui commence par 58 ou 51, qu'est-ce que cela signifie ?</summary><p>58 est généralement une association, 51 une société à responsabilité limitée, 57 une coopérative et 55 une société de personnes enregistrée. C'est une indication d'après le préfixe ; le nom et le statut exacts figurent dans le résultat quand l'entité est dans la base.</p></details>
+  <details><summary>Un chiffre de contrôle valide signifie-t-il que l'osek est enregistré à la TVA ?</summary><p>Non. Il signifie seulement que le numéro est bien construit. L'enregistrement à la TVA se vérifie sur le site de l'Autorité fiscale, avec la vérification d'un osek mourché.</p></details>
+  <details><summary>Peut-on vérifier beaucoup de numéros d'un coup ?</summary><p>Oui. En mode « Liste Excel », collez une colonne de numéros, éventuellement avec le nom du client à côté, et obtenez un tableau à retélécharger vers Excel.</p></details>
+  <details><summary>Les numéros sont-ils enregistrés ou envoyés quelque part ?</summary><p>Le chiffre de contrôle est calculé dans votre navigateur, et aucune liste n'est conservée chez nous. Ce n'est que lorsque vous demandez le nom et le statut que le numéro de société ou d'association est envoyé à la recherche dans la base ouverte de l'État, data.gov.il.</p></details>
+</section>
+<!--/seo-txt-->

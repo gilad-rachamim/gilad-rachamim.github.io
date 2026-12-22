@@ -1,0 +1,101 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_pdf_jpg_fr",
+ "title": "Convertir PDF en JPG gratuit | Les outils de Gilad Rahamim",
+ "description": "Convertir PDF en JPG gratuitement : chaque page en JPG ou PNG, à l’unité ou en ZIP. Le fichier n’est envoyé sur aucun serveur, sans inscription ni pub.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#f0a868}.kd-box .ok{color:#6fd28a}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:.6rem;margin-top:.6rem}.pj-item{display:flex;flex-direction:column;align-items:center;gap:.3rem;color:var(--parchment);text-decoration:none;font-size:.8rem;border:1px solid var(--line);border-radius:10px;padding:.4rem}.pj-item img{max-width:100%;height:auto;background:#fff;border-radius:4px}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment convertir un PDF en image sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ouvrez cette page dans le navigateur du téléphone, choisissez le fichier PDF, sélectionnez JPG et touchez « Convertir en images ». Téléchargez ensuite ou partagez directement sur WhatsApp. Aucune application à installer.\"}}, {\"@type\": \"Question\", \"name\": \"Comment convertir une seule page du PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Certaines pages seulement » et indiquez le numéro de la page, par exemple 3. Vous pouvez aussi indiquer plusieurs pages : 1-3, 5. Chaque page devient une image distincte.\"}}, {\"@type\": \"Question\", \"name\": \"JPG ou PNG : que choisir ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le JPG est léger et pratique pour l’envoi et le dépôt sur des sites. Le PNG est plus net pour les petits caractères, les tableaux et les plans, mais le fichier est plus lourd.\"}}, {\"@type\": \"Question\", \"name\": \"Comment obtenir une image de haute qualité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez la qualité « impression » (300 DPI). Une page A4 mesure alors environ 2 480 pixels de large, assez pour une impression complète.\"}}, {\"@type\": \"Question\", \"name\": \"Est-il sûr de convertir une attestation ou une carte d’identité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La conversion se fait dans votre navigateur et le fichier n’est envoyé à aucun serveur. Il n’y a pas d’inscription et rien n’est conservé chez nous.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on reconvertir des images en PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, avec un outil séparé : « Image en PDF », qui réunit plusieurs photos dans un seul fichier PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un filigrane ou une limite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C’est gratuit, sans filigrane, sans limite au nombre de fichiers, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-pdf-jpg-fr.js\" defer></script>",
+ "og_title": "Convertir PDF en JPG ou PNG – gratuit et sans envoi du fichier",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשב וטלפון",
+   "/kelim/machshev/"
+  ],
+  [
+   "PDF en image",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Convertir PDF en JPG ou PNG – chaque page, directement dans le navigateur</h1>
+  <p class="sub">Choisissez un PDF, la qualité, puis téléchargez une image par page. Le fichier reste sur votre appareil.</p>
+</header>
+
+<div class="tool" id="pj-tool">
+  <p class="kd-safe">🔒 Le fichier n’est envoyé nulle part : la conversion se fait sur votre téléphone ou votre ordinateur.</p>
+  <label class="kd-drop" id="pj-drop" for="pj-file"><b>📄 Choisir un fichier PDF</b>Sur ordinateur, vous pouvez aussi le glisser ici.<input id="pj-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <p class="kd-info" id="pj-info" aria-live="polite">Fichier d’exemple : Documents pour le comptable.pdf · 6 pages</p>
+  <fieldset class="kd-modes"><legend>Type d’image</legend>
+    <label><input type="radio" name="pj-fmt" value="jpg" checked> JPG (léger, pour l’envoi)</label>
+    <label><input type="radio" name="pj-fmt" value="png"> PNG (net, pour le texte et les plans)</label>
+  </fieldset>
+  <fieldset class="kd-modes"><legend>Qualité</legend>
+    <label><input type="radio" name="pj-dpi" value="100"> Normale (100)</label>
+    <label><input type="radio" name="pj-dpi" value="150" checked> Bonne (150)</label>
+    <label><input type="radio" name="pj-dpi" value="300"> Pour impression (300)</label>
+  </fieldset>
+  <fieldset class="kd-modes"><legend>Quelles pages</legend>
+    <label><input type="radio" name="pj-which" value="all" checked> Toutes les pages</label>
+    <label><input type="radio" name="pj-which" value="some"> Certaines pages seulement</label>
+  </fieldset>
+  <div class="field" id="pj-rf" hidden><label for="pj-ranges">Numéros de page (par exemple 1-3, 5)</label><input id="pj-ranges" type="text" dir="ltr" inputmode="numeric" autocomplete="off" value="1"></div>
+  <p class="kd-plan" id="pj-plan" aria-live="polite">Vous obtiendrez 6 images JPG – une par page, réunies dans un fichier ZIP · 150 DPI</p>
+  <div class="kd-row"><button class="btn btn-gold" type="button" id="pj-go">🖼️ Convertir en images</button></div>
+  <div class="kd-box" id="pj-box" hidden aria-live="polite">
+    <div class="kd-big" id="pj-size"></div>
+    <p id="pj-msg"></p>
+    <div class="kd-row"><a class="btn btn-gold" id="pj-dl" href="#" hidden>⬇️ Télécharger</a> <button type="button" class="btn btn-line" id="pj-share" hidden>Partager</button></div>
+    <div class="pj-grid" id="pj-grid"></div>
+  </div>
+  <p class="disclaimer">La conversion se fait dans le navigateur grâce à PDF.js (logiciel libre de Mozilla). Aucun fichier n’est envoyé à un serveur.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Convertir un PDF en JPG gratuitement, sans envoyer le fichier sur aucun site : https://hakelim.com/kelim/machshev/pdf-jpg/fr/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+  <nav class="gr-links" aria-label="Outils similaires"><a href="/kelim/machshev/tzilumim/fr/">🖼️ Image en PDF</a> · <a href="/kelim/machshev/pitzul-pdf/fr/">Diviser un PDF</a> · <a href="/kelim/machshev/ichud-pdf/fr/">Fusionner des PDF</a> · <a href="/kelim/machshev/pdf/">Compresser un PDF (en hébreu)</a> · <a href="/kelim/machshev/kelei-pdf/fr/">Tous les outils PDF</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Convertir un PDF en image sans envoyer le fichier</h2>
+  <p>Vous devez envoyer une page de PDF sous forme d’image sur WhatsApp, déposer une attestation ou un diplôme sur un site qui n’accepte que le JPG, ou insérer une page d’un document dans une présentation ou une publication ? Choisissez le fichier, le format JPG ou PNG et la qualité, puis touchez « Convertir en images ». Chaque page du PDF devient une image distincte : s’il y en a plusieurs, vous les recevez toutes dans un seul fichier ZIP, et vous pouvez aussi toucher une image pour ne télécharger que celle-là. À l’ouverture de la page, un fichier d’exemple de 6 pages vous attend déjà, pour voir exactement le résultat avant de choisir votre propre fichier.</p>
+  <p>La différence importante : la conversion se fait dans le navigateur, sur votre appareil. Le fichier n’est envoyé à aucun serveur – ni le nôtre ni celui de qui que ce soit. Vous pouvez donc convertir sans crainte une fiche de paie, une carte d’identité, un contrat ou un document médical. Pas d’inscription, pas de filigrane sur les images, pas de limite au nombre de fichiers et pas de publicité.</p>
+  <h2>Comment convertir un PDF en image, étape par étape</h2>
+  <ul>
+    <li><b>Choisissez un fichier PDF</b> Depuis le téléphone ou l’ordinateur. Sur ordinateur, il suffit de glisser le fichier dans le cadre.</li>
+    <li><b>Choisissez le type d’image :</b> JPG pour l’envoi et le dépôt sur des sites, PNG pour un document avec beaucoup de petits caractères ou un plan.</li>
+    <li><b>Choisissez la qualité :</b> normale pour regarder sur le téléphone, bonne pour la plupart des usages, impression quand il faut une netteté maximale.</li>
+    <li><b>Choisissez les pages :</b> toutes les pages, ou seulement celles dont vous avez besoin – par exemple <span dir="ltr">1-3, 5</span>.</li>
+    <li><b>Touchez « Convertir en images »</b> puis téléchargez : une image directement, ou plusieurs images dans un fichier ZIP. Sur le téléphone, vous pouvez aussi partager directement sur WhatsApp.</li>
+  </ul>
+  <h2>Convertir un PDF en JPG (PDF to JPG)</h2>
+  <p>Le JPG est le format d’image que tous les téléphones, ordinateurs, sites et applications reconnaissent, et il produit des fichiers légers. C’est pourquoi il est proposé par défaut : un document d’une page en qualité « bonne » pèse en général quelques centaines de kilo-octets, ce qui convient à un envoi par e-mail et aux formulaires en ligne qui limitent la taille des fichiers. Le fond de chaque page est peint en blanc, si bien qu’un PDF à fond transparent ressemble lui aussi à une page normale. Ceux qui cherchent « PDF to JPG » en anglais trouvent ici exactement la même conversion, avec une interface en français.</p>
+  <h2>Convertir un PDF en PNG – pour un texte net et des plans</h2>
+  <p>Le PNG conserve chaque pixel à l’identique, sans la compression du JPG qui peut un peu baver sur les petites lettres et les traits fins. Préférez le PNG pour convertir un plan, par exemple celui d’un appartement, un tableau dense, la photo d’une page de Guemara ou tout document où la lisibilité des lettres compte plus que la taille du fichier. Le fichier est plus lourd : pour un envoi courant sur WhatsApp, le JPG est plus pratique.</p>
+  <h2>Convertir un PDF en image haute qualité</h2>
+  <p>La qualité se mesure en DPI, c’est-à-dire le nombre de points par pouce de la page. En qualité « normale » (100), une page A4 mesure environ 830 pixels de large, assez pour l’écran du téléphone. En qualité « bonne » (150), elle mesure environ 1 240 pixels, ce qu’attendent la plupart des sites et des formulaires. En qualité « impression » (300), elle mesure environ 2 480 pixels, assez net pour une impression complète ou pour agrandir un petit détail. Une page exceptionnellement grande, comme un plan au format A0, est légèrement réduite automatiquement pour que le téléphone puisse la traiter, et l’outil vous le signale.</p>
+  <h2>Convertir gratuitement un fichier PDF en image, aussi sur téléphone</h2>
+  <p>L’outil fonctionne dans le navigateur du téléphone exactement comme sur ordinateur – sur Android, Samsung et iPhone – sans installer d’application. Sur iPhone, après le téléchargement, une image seule peut être enregistrée dans Photos avec le bouton de partage, et un fichier ZIP s’ouvre d’un toucher dans l’application « Fichiers ». Sur Android, les fichiers sont enregistrés dans le dossier Téléchargements. Pour un très long document (des centaines de pages) en haute qualité, la conversion prend du temps sur téléphone : mieux vaut alors ne choisir que les pages nécessaires.</p>
+  <h2>Comment envoyer un PDF en image sur WhatsApp</h2>
+  <p>WhatsApp sait envoyer un PDF comme document, mais tous les destinataires ne l’ouvrent pas facilement, et il est impossible de mettre un PDF en statut. Convertissez la page voulue en image, touchez « Partager » sur le téléphone et choisissez la discussion : l’image est envoyée et apparaît aussitôt dans la conversation. Astuce : si le document doit rester lisible après la compression de WhatsApp, choisissez la qualité « impression », puis, dans WhatsApp, l’envoi en qualité HD.</p>
+  <h2>La conversion inverse : image en PDF</h2>
+  <p>Besoin de l’autre sens – plusieurs photos d’un document dans un seul fichier PDF ? Nous avons un outil séparé pour<a href="/kelim/machshev/tzilumim/fr/">convertir des images en PDF</a>. Et il y a aussi d’autres <a href="/kelim/machshev/kelei-pdf/fr/">outils PDF</a>: <a href="/kelim/machshev/ichud-pdf/fr/">Fusionner des PDF</a> pour réunir plusieurs fichiers en un seul, <a href="/kelim/machshev/pitzul-pdf/fr/">Diviser un PDF</a> pour extraire des pages, <a href="/kelim/machshev/pdf/">Compresser un PDF (en hébreu)</a> pour un fichier trop lourd, et<a href="/kelim/machshev/pdf-word/fr/">PDF en Word</a> quand il faut modifier le texte.</p>
+  <h2>PDF scanné ou protégé par mot de passe : que faire ?</h2>
+  <p>Un PDF scanné est en réalité une suite d’images dans un fichier, et la conversion fonctionne très bien : chaque page scannée devient une image. L’outil ne peut pas lire un fichier verrouillé par un mot de passe d’ouverture : ouvrez-le d’abord dans un logiciel qui accepte ce mot de passe, enregistrez une copie sans mot de passe et convertissez la copie. Un fichier endommagé qui ne s’ouvre dans aucun autre logiciel ne s’ouvrira pas non plus ici, et l’outil vous le dira clairement.</p>
+  <h2>Ce qui est conservé sur l’appareil</h2>
+  <p>L’outil retient seulement votre dernier choix de type d’image et de qualité, pour vous éviter de choisir à nouveau la prochaine fois. Les fichiers, leurs noms et les images ne sont ni conservés ni envoyés nulle part. Fermez la page et tout est effacé de la mémoire du navigateur.</p>
+  <p>La conversion de PDF en image fait partie du projet d’outils de Gilad Rahamim : gratuit, sans limite, sans inscription et sans publicité, une initiative de bienfaisance sans but lucratif.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment convertir un PDF en image sur téléphone ?</summary><p>Ouvrez cette page dans le navigateur du téléphone, choisissez le fichier PDF, sélectionnez JPG et touchez « Convertir en images ». Téléchargez ensuite ou partagez directement sur WhatsApp. Aucune application à installer.</p></details>
+  <details><summary>Comment convertir une seule page du PDF ?</summary><p>Choisissez « Certaines pages seulement » et indiquez le numéro de la page, par exemple 3. Vous pouvez aussi indiquer plusieurs pages : 1-3, 5. Chaque page devient une image distincte.</p></details>
+  <details><summary>JPG ou PNG : que choisir ?</summary><p>Le JPG est léger et pratique pour l’envoi et le dépôt sur des sites. Le PNG est plus net pour les petits caractères, les tableaux et les plans, mais le fichier est plus lourd.</p></details>
+  <details><summary>Comment obtenir une image de haute qualité ?</summary><p>Choisissez la qualité « impression » (300 DPI). Une page A4 mesure alors environ 2 480 pixels de large, assez pour une impression complète.</p></details>
+  <details><summary>Est-il sûr de convertir une attestation ou une carte d’identité ?</summary><p>Oui. La conversion se fait dans votre navigateur et le fichier n’est envoyé à aucun serveur. Il n’y a pas d’inscription et rien n’est conservé chez nous.</p></details>
+  <details><summary>Peut-on reconvertir des images en PDF ?</summary><p>Oui, avec un outil séparé : « Image en PDF », qui réunit plusieurs photos dans un seul fichier PDF.</p></details>
+  <details><summary>Y a-t-il un filigrane ou une limite ?</summary><p>Non. C’est gratuit, sans filigrane, sans limite au nombre de fichiers, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

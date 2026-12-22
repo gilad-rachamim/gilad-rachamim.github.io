@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tiyulim_ochel_en",
+ "title": "Trip food calculator: menu and shopping list | Gilad Rachamim's tools",
+ "description": "Trip food calculator, free: build a menu and shopping list by adults, kids, days and cooking style (no cooking, barbecue, camp stove or cabin kitchen).",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tiyulim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How much food should I take on a trip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter adults, kids and days, and the tool calculates quantities for the shopping list. A child counts as about half an adult, and you adjust the rest to your family.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a menu for a barbecue trip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose “Barbecue” and you get a menu built around the grill.\"}}, {\"@type\": \"Question\", \"name\": \"Can we do it with no cooking at all?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose “No cooking” and the menu is built from meals that need no fire.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a menu for a trip with a camp stove?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose “Camp stove” and the menu is built from simple hot meals made on the stove.\"}}, {\"@type\": \"Question\", \"name\": \"Which snacks are good for a day hike?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Things that don’t melt or get crushed: dates, nuts, pretzels, crackers, cereal bars and firm fruit such as apples.\"}}, {\"@type\": \"Question\", \"name\": \"Does the menu keep meat and dairy apart?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Meat and dairy are in separate meals. Check the kosher certification of each product yourself.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up and no ads. The page works on phones and computers, with nothing to install.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tiyulim-ochel-en.js\" defer></script>",
+ "og_title": "Trip food calculator: what to eat and how much to buy",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Trip planning tools",
+   "/kelim/tiyulim/en/"
+  ],
+  [
+   "Food and snacks",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Trip food calculator: menu and shopping list with quantities</h1>
+  <p class="sub">How many people, how many days, and how you cook. You get a menu for each day, with real meals and snacks for the road, and a shopping list with quantities. No coming home with half a supermarket, and nobody goes hungry outdoors.</p>
+</header>
+<div class="tool no-print">
+  <div class="ty-note" id="oc-demo" hidden><span>This is an example: 4 adults and 3 kids, two days of barbecue. Change it to match your trip, or clear it and start.</span><button class="btn btn-line btn-sm" type="button" id="oc-demo-x">Clear and start</button></div>
+  <form class="k-form" id="oc-form" novalidate>
+    <div class="field"><label for="oc-title">Which trip? <span class="opt">(optional)</span></label><input id="oc-title" type="text" maxlength="60" placeholder="Weekend in the north"></div>
+    <div class="ty-two">
+      <div class="field"><label for="oc-adults">Adults</label><input id="oc-adults" type="number" inputmode="numeric" min="1" max="60"></div>
+      <div class="field"><label for="oc-kids">Children</label><input id="oc-kids" type="number" inputmode="numeric" min="0" max="60"></div>
+    </div>
+    <div class="field"><label for="oc-days">How many days?</label><input id="oc-days" type="number" inputmode="numeric" min="1" max="14"></div>
+    <div class="field"><label>How will you cook?</label>
+      <div class="ty-chips" id="oc-style"><button type="button" data-k="bli">No cooking</button><button type="button" data-k="esh">Barbecue</button><button type="button" data-k="gaz">Camp stove</button><button type="button" data-k="tzimer">Cabin with a kitchen</button></div></div>
+    <div class="field"><label>Which meals? <span class="opt">(tap to add or remove)</span></label>
+      <div class="ty-chips" id="oc-meals"><button type="button" data-k="boker">Breakfast</button><button type="button" data-k="tzohorayim">Lunch</button><button type="button" data-k="erev">Dinner</button><button type="button" data-k="nishnush">Snacks</button></div></div>
+  </form>
+  <section class="ty-sec"><h2>The menu</h2>
+    <p class="ty-hint">Each day gets a different meal, so nobody eats the same thing twice.</p>
+    <div id="oc-menu"></div></section>
+  <section class="ty-sec"><h2>Shopping list</h2>
+    <p class="ty-hint">Quantities are an estimate for the whole trip (a child counts as about half an adult). Remove what you don’t need with ×, and add what’s missing below.</p>
+    <div class="ty-meter"><div class="track"><div class="fill" id="oc-bar"></div></div><p id="oc-txt">0 of 0</p></div>
+    <div id="oc-list"></div>
+    <div id="oc-offbox" hidden><p class="ty-hint" style="margin-top:1rem">Removed from the list (tap to restore):</p><div class="ty-chips" id="oc-off"></div></div>
+    <form class="ty-add field" id="oc-add"><input id="oc-new" type="text" maxlength="60" placeholder="Add something to the list…" aria-label="New item"><button class="btn btn-gold btn-sm" type="submit">Add</button></form>
+  </section>
+  <div class="ty-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="oc-wa-shop" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send shopping list</a>
+    <a class="btn btn-line btn-sm" href="#" id="oc-wa-menu" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the menu</a>
+    <button class="btn btn-line btn-sm" type="button" id="oc-reset">Clear ticks</button>
+  </div>
+  <div class="field" style="margin-top:1.4rem"><label>Print page style</label>
+    <div class="ty-chips" id="oc-theme"><button type="button" data-t="lavan">White (saves ink)</button><button type="button" data-t="zayit">Olive green</button><button type="button" data-t="klaf">Parchment</button></div></div>
+  <div class="ty-tools"><button class="btn btn-gold btn-sm" type="button" id="oc-print">Print menu and list</button></div>
+</div>
+<div id="oc-card" class="ty-card t-lavan"></div>
+<div class="tool no-print">
+  <p class="disclaimer">Quantities are a general estimate. Adjust them to your family and the weather, and take more water when it’s hot. Meat and dairy are in separate meals, as in the menu. Everything is saved only on this phone.</p>
+  <p class="k-next no-print">More for your trip: 🎉 <a class="gold" href="/bait/mevi/en/">Who brings what – divide the shopping</a> · 💸 <a class="gold" href="/kelim/tiyulim/hotzaot/en/">Expense splitting</a> · 🎒 <a class="gold" href="/kelim/tiyulim/tziyud/en/">A packing list</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Food and snacks for a trip: a menu for each day and a shopping list with quantities, by number of people and cooking style. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Food and snacks for a trip: what to make and how much to buy</h2>
+  <p>Enter how many adults and kids, how many days, and how you cook: no cooking, barbecue, camp stove or a cabin with a kitchen. Choose the meals and get a menu for each day, with a different meal every day and snacks for the road. A shopping list with quantities is built from the menu. The tool is free, with no sign-up and no ads.</p>
+  <h3>The menu by cooking style</h3>
+  <p>On a no-cooking trip you get meals that need no fire: sandwiches, salads, tuna, cheese and cut vegetables. For a barbecue, the menu is built around the grill. With a camp stove there are simple hot meals such as pasta, shakshuka or soup, and in a cabin with a kitchen you can cook almost as you would at home. You can remove a meal you’ll eat out, for example dinner at a restaurant, and the list updates.</p>
+  <h3>How the quantities are calculated</h3>
+  <p>Quantities are calculated from the number of adults, the number of kids, the number of days and the meals you chose. A child counts as about half an adult. It’s an estimate, not an exact science: go over the list and adjust it for your family, for big eaters, for anyone who doesn’t eat meat, and for what you already have at home. Remove what you don’t need with ×, and add what’s missing in the line below.</p>
+  <h3>Example: two families, two days of barbecue</h3>
+  <p>The example you see when you open the page has 4 adults and 3 kids, for two days of barbecue. In quantity terms that is about five and a half adults, since each child counts as about half. The first day’s menu differs from the second, so nobody eats the same thing twice, and the list shows everything needed for both together: the meat, buns, salad vegetables, charcoal and drinks. Change the numbers to match your trip and the list updates at once.</p>
+  <h3>Snacks for the road that don’t get squashed</h3>
+  <p>In a day-hike backpack, pack food that doesn’t melt or get crushed: dates, nuts and almonds, pretzels, crackers, cereal bars, apples and cucumbers. Chocolate melts fast in summer, so leave it in the cooler. For kids, pack each child a small snack bag, so they don’t open every packet in the first hour.</p>
+  <h3>Coolers and keeping food safe in the heat</h3>
+  <ul>
+    <li>Freeze water bottles the night before. They keep the cooler cold, and later you drink them.</li>
+    <li>Keep meat, chicken and dairy cold at all times, and take them out just before cooking.</li>
+    <li>Don’t leave food in a closed car in the sun, even for a short time.</li>
+    <li>Anything left out for hours on a hot day is better thrown away than risked.</li>
+  </ul>
+  <h3>Water and drinks</h3>
+  <p>On a trip in Israel, especially in summer and in the desert, water is the most important thing in your bag. Take more than you think you need, and leave extra bottles in the car for the way back. Before a hike, check the recommendations of the reserve or of the Israel Nature and Parks Authority, since some trails ask for a minimum amount of water per hiker.</p>
+  <h3>Meat and dairy, and Shabbat on a trip</h3>
+  <p>The menu keeps meat and dairy in separate meals. If someone keeps a stricter standard of kashrut (mehadrin), check the certification (hechsher) of every product on the list and don’t rely on the tool. For Shabbat at a cabin, add what’s missing to the list by hand: challahs, wine for Kiddush, candles, and food that can be warmed on a hot plate (plata). Also check in advance that the cabin has a hot plate and a hot water urn.</p>
+  <h3>Fire and camp stoves outdoors</h3>
+  <p>Cook and light fires only where it is allowed, for example at organized overnight campsites. In summer there are periods when lighting fires in open areas is forbidden, so before you leave, check the instructions of the Israel Nature and Parks Authority or of KKL-JNF. After the barbecue, put the fire out completely with water and leave no embers.</p>
+  <h3>Print, send and save</h3>
+  <p>Send the shopping list on WhatsApp to whoever is doing the shopping, and the menu to the trip group. You can print both in three styles: ink-saving white, olive green and parchment. Everything is saved on your phone, and “Clear ticks” gets the list ready for the next trip. Sharing the shopping with other families? There is <a class="gold" href="/bait/mevi/en/">Who brings what</a>, and after the trip <a class="gold" href="/kelim/tiyulim/hotzaot/en/">Split expenses between friends</a>. For planning the days themselves there is <a class="gold" href="/kelim/tiyulim/maslul/en/">Daily itinerary</a>, and for gear <a class="gold" href="/kelim/tiyulim/tziyud/en/">A packing list</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How much food should I take on a trip?</summary><p>Enter adults, kids and days, and the tool calculates quantities for the shopping list. A child counts as about half an adult, and you adjust the rest to your family.</p></details>
+  <details><summary>Is there a menu for a barbecue trip?</summary><p>Yes. Choose “Barbecue” and you get a menu built around the grill.</p></details>
+  <details><summary>Can we do it with no cooking at all?</summary><p>Yes. Choose “No cooking” and the menu is built from meals that need no fire.</p></details>
+  <details><summary>Is there a menu for a trip with a camp stove?</summary><p>Yes. Choose “Camp stove” and the menu is built from simple hot meals made on the stove.</p></details>
+  <details><summary>Which snacks are good for a day hike?</summary><p>Things that don’t melt or get crushed: dates, nuts, pretzels, crackers, cereal bars and firm fruit such as apples.</p></details>
+  <details><summary>Does the menu keep meat and dairy apart?</summary><p>Yes. Meat and dairy are in separate meals. Check the kosher certification of each product yourself.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no sign-up and no ads. The page works on phones and computers, with nothing to install.</p></details>
+</section>
+<!--/seo-txt-->

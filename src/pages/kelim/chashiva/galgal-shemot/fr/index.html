@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_galgal_shemot_fr",
+ "title": "Tirage au sort de prénoms en ligne gratuit | Gilad Rachamim",
+ "description": "Tirage au sort de prénoms en ligne gratuit : collez la liste de la classe ou du groupe, tournez la roue et voyez qui est tiré. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment saisir les prénoms de la classe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez la liste dans la zone de texte, un prénom par ligne. Vous pouvez la copier depuis Word, Excel ou le groupe WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Comment faire pour que chaque élève ne sorte qu'une fois ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Laissez coché « Retirer de la roue la personne tirée au sort ». Après chaque tour, le prénom sort de la roue, jusqu'à ce que tout le monde soit passé.\"}}, {\"@type\": \"Question\", \"name\": \"Les prénoms sont-ils enregistrés chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La liste est enregistrée uniquement sur votre appareil et n'est envoyée nulle part.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on afficher la roue avec un vidéoprojecteur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. « Plein écran » n'affiche que la roue et la personne tirée au sort, en grand.\"}}, {\"@type\": \"Question\", \"name\": \"Le tirage est-il équitable ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Chaque prénom a la même chance à chaque tour, et le choix est entièrement aléatoire.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-fr.js\" defer></script>",
+ "og_title": "Tirage au sort de prénoms : qui est tiré ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Tirage au sort de prénoms",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tirage au sort de prénoms</h1>
+  <p class="sub">Collez votre liste de prénoms, tournez la roue et voyez qui est tiré au sort. Le prénom tiré quitte la roue : chacun a ainsi son tour.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="names">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Roue"></canvas><button class="gr-hub" type="button" id="gr-spin">Tourner</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Tourner la roue</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">Que contient la roue ? <span class="opt">(une ligne par prénom ou option)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Mélanger</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Vider</button></div>
+    <div class="field"><label for="gr-title">Nom de la roue <span class="opt">(facultatif)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Roues prêtes à l'emploi</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="names">Prénoms d'exemple</button><button type="button" data-preset="nums">Nombres de 1 à 10</button><button type="button" data-preset="yesno">Oui ou non</button><button type="button" data-preset="chores">Tâches ménagères</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Retirer de la roue la personne tirée au sort</label><label><input type="checkbox" id="gr-sound"> Sons</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Qui a été tiré</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer les résultats</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Copier</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Effacer</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer la roue</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Copier le lien de la roue</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Plein écran</button></div>
+  <p class="gr-fair gr-hide">Le choix est entièrement aléatoire et se fait sur votre appareil. Rien n'est envoyé nulle part, et nous n'avons aucun moyen d'influencer le résultat.</p>
+  <nav class="gr-links gr-hide" aria-label="Autres façons de tirer au sort"><a href="/kelim/chashiva/galgal/fr/">🎡 Roue de la chance</a><a href="/kelim/chashiva/galgal-shemot/fr/" aria-current="page">👥 Tirage au sort de prénoms</a><a href="/kelim/chashiva/hagrala/fr/">🎟 Tirage au sort</a><a href="/kelim/chashiva/kubiya/fr/">🎲 Lancer de dé</a><a href="/kelim/chashiva/matbea/fr/">🌳 Pile ou face</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Tirage au sort de prénoms gratuit : collez une liste, tournez, et voyez qui est tiré :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Tirage au sort de prénoms pour la classe, un groupe ou la famille</h2>
+  <p>Le tirage au sort de prénoms désigne quelqu'un dans la liste, au hasard et sans discussion. Une enseignante s'en sert pour choisir qui répond, qui lit et qui est de service. Un animateur décide ainsi qui commence le jeu. En famille, on tire au sort qui choisit le film ; au travail, qui apporte le gâteau le vendredi.</p>
+  <h3>Comment l'utiliser</h3>
+  <p>Collez la liste des prénoms, un par ligne, puis cliquez sur « Tourner ». Le prénom tiré s'affiche en grand. Par défaut, il sort de la roue : au tour suivant, quelqu'un d'autre est désigné, jusqu'à ce que tout le monde soit passé. « Remettre tout le monde » rétablit la liste complète. Vous voulez que les prénoms restent ? Décochez « Retirer de la roue la personne tirée au sort ».</p>
+  <h3>La liste des résultats</h3>
+  <p>Sous la roue, l'ordre est conservé : qui est sorti en premier, en deuxième, en troisième. Vous pouvez ainsi fixer un ordre de passage, des tours de rôle ou des places, et envoyer la liste sur WhatsApp. La liste reste enregistrée sur l'appareil même si vous fermez la page : vous pouvez donc reprendre avec la même classe dès demain.</p>
+  <h3>Pour le vidéoprojecteur et la classe</h3>
+  <p>« Plein écran » n'affiche que la roue, en grand. Vous pouvez envoyer la roue par lien à une autre enseignante ou aux parents : ils recevront la même liste. Les prénoms restent sur l'appareil et ne sont envoyés nulle part. Besoin de plusieurs gagnants à la fois ? Essayez le  <a href="/kelim/chashiva/hagrala/fr/">tirage au sort</a>. Vous voulez une roue avec d'autres options ? Voici la  <a href="/kelim/chashiva/galgal/fr/">roue de la chance</a>. Et pour les enseignants, il y a aussi  <a href="/kelim/chashiva/kita/en/">La classe joue (en anglais)</a>.</p>
+  <h3>Sans vexer personne</h3>
+  <p>Quand c'est la roue qui choisit, personne n'a l'impression que l'enseignant ou le parent l'a désigné exprès, et personne n'est laissé de côté. Avec « Retirer la personne tirée », chaque prénom ne sort qu'une fois, jusqu'à ce que tous aient participé : en classe, pour un tour de service ou pour répartir les rôles à la maison. Vous collez la liste une seule fois, et elle reste enregistrée sur le téléphone pour la prochaine fois.</p>
+  <h3>Idées d'utilisation en classe</h3>
+  <p>Les enseignants se servent de la roue des prénoms pour choisir qui répond à une question, qui lit à voix haute, qui présente en premier et qui est de service aujourd'hui. Si vous laissez coché « Retirer de la roue la personne tirée au sort », chaque élève ne sort qu'une fois jusqu'à la fin de la liste : personne n'a le sentiment d'être oublié ou choisi sans cesse. On peut aussi former des groupes : vous tournez, et chaque prénom tiré passe dans le groupe suivant à tour de rôle.</p>
+  <h3>À la maison et en famille</h3>
+  <p>La roue des prénoms aide à régler les petites disputes : qui fait la vaisselle, qui choisit le film, qui s'assoit près de la fenêtre en voiture. Parmi les roues prêtes à l'emploi, il y a aussi une roue des tâches ménagères, que vous pouvez adapter à votre famille. Les enfants acceptent beaucoup plus facilement la décision de la roue que celle d'un parent.</p>
+  <h3>En groupe, en club ou en mouvement de jeunesse</h3>
+  <p>Les animateurs et les entraîneurs utilisent la roue pour décider qui commence, qui mène le prochain jeu et qui reçoit le prix. Pour un tirage à la fin d'une fête ou d'une soirée de classe, affichez la roue en plein écran : tout le monde voit que le choix se fait sous ses yeux.</p>
+  <h3>Garder la roue pour la prochaine fois</h3>
+  <p>Une fois les prénoms saisis, vous pouvez copier le lien de la roue et le conserver, ou l'envoyer à une autre enseignante ou à un parent. Celui qui ouvre le lien reçoit la même liste, prête à tourner, sans tout retaper.</p>
+  <h3>Conseils pour une liste propre</h3>
+  <p>Un prénom par ligne, sans numéro ni puce devant le prénom. Si deux élèves ont le même prénom, ajoutez une lettre de leur nom de famille pour qu'on sache bien qui est tiré. Le bouton « Mélanger » dispose les prénoms sur la roue dans un autre ordre, et le bouton « Vider » efface la liste quand vous commencez un nouveau groupe.</p>
+  <h3>Pourquoi une roue plutôt que des papiers dans un chapeau</h3><p>Avec des papiers, il faut les découper, y écrire les noms, les plier et les ramasser à chaque fois. La roue est prête en une seconde, la liste est enregistrée pour la prochaine fois, et tout le monde voit le tour sur l'écran : personne ne soupçonne que quelqu'un a regardé. Le tour lui-même crée en plus un petit moment de suspense et de plaisir que les enfants adorent.</p><h3>La roue des prénoms pour les cours à distance</h3><p>Même pendant un cours sur Zoom ou un appel vidéo, la roue est utilisable : vous partagez votre écran, passez en plein écran et tournez. Tous les élèves voient la roue tourner et le prénom qui sort, exactement comme en classe. Ainsi, même à distance, il est clair que le choix n'a pas été fait d'avance.</p>
+  <h3>Après la sortie d'un prénom</h3><p>Vous pouvez décider à l'avance ce qui arrive au prénom tiré : le laisser dans la roue, pour que chacun puisse sortir de nouveau, ou le retirer, pour que chacun ne soit choisi qu'une seule fois jusqu'à la fin de la liste. Mieux vaut énoncer la règle avant le premier tour, afin que tout le monde sache que le jeu est équitable.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment saisir les prénoms de la classe ?</summary><p>Collez la liste dans la zone de texte, un prénom par ligne. Vous pouvez la copier depuis Word, Excel ou le groupe WhatsApp.</p></details>
+  <details><summary>Comment faire pour que chaque élève ne sorte qu'une fois ?</summary><p>Laissez coché « Retirer de la roue la personne tirée au sort ». Après chaque tour, le prénom sort de la roue, jusqu'à ce que tout le monde soit passé.</p></details>
+  <details><summary>Les prénoms sont-ils enregistrés chez vous ?</summary><p>Non. La liste est enregistrée uniquement sur votre appareil et n'est envoyée nulle part.</p></details>
+  <details><summary>Peut-on afficher la roue avec un vidéoprojecteur ?</summary><p>Oui. « Plein écran » n'affiche que la roue et la personne tirée au sort, en grand.</p></details>
+  <details><summary>Le tirage est-il équitable ?</summary><p>Oui. Chaque prénom a la même chance à chaque tour, et le choix est entièrement aléatoire.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

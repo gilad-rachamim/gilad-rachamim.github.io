@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_gpu_fr",
+ "title": "Comparatif carte graphique NVIDIA : VRAM, bande passante et CC",
+ "description": "Comparatif carte graphique NVIDIA : 30 cartes côte à côte, de la RTX 3060 à la RTX 5090, A100, H100, H200 et B200. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-h{margin-top:1.3rem;color:var(--cream);font-size:1.2rem}.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.gp-cmp{margin-top:1rem;overflow-x:auto}.gp-cmp table{width:100%;border-collapse:collapse;font-size:.92rem}.gp-cmp th,.gp-cmp td{padding:.5rem .45rem;border-bottom:1px solid var(--line);text-align:center;color:var(--parchment)}.gp-cmp thead th{color:var(--cream);font-family:var(--serif)}.gp-cmp tbody th{text-align:right;color:var(--muted);font-weight:400}.gp-cmp td{direction:ltr}.gp-cmp td.best{color:var(--gold);font-weight:700}.gp-top{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;color:var(--muted)}.gp-list{list-style:none;display:grid;gap:.5rem;margin-top:.5rem}.gp-list li{display:grid;grid-template-columns:auto 1fr;gap:.2rem .6rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px}.gp-list li.on{border-color:var(--gold)}.gp-list li.empty{display:block;color:var(--muted)}.gp-list button{grid-row:span 2;background:none;border:0;color:var(--gold);font-size:1.5rem;cursor:pointer;align-self:start}.gp-list b{color:var(--cream)}.gp-list small{display:block;color:var(--muted);font-size:.85rem}.gp-list i{display:block;height:.3rem;border-radius:99px;background:var(--gold-soft);margin-top:.35rem}.gp-list dl{grid-column:2;display:grid;grid-template-columns:repeat(4,auto);gap:0 .7rem;font-size:.88rem}.gp-list dt{color:var(--muted);grid-row:1}.gp-list dd{color:var(--parchment);grid-row:2;direction:ltr;text-align:right}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-form,.gp-list,.gp-top{display:none!important}body{background:#fff}.gp-cmp th,.gp-cmp td{color:#000;border-color:#999}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle carte NVIDIA convient pour faire tourner de l'IA à la maison ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cela dépend de la taille du modèle. Vérifiez d'abord dans le calculateur combien de VRAM il faut, puis filtrez ici selon cette mémoire.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que la Compute Capability ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La génération de la carte, du point de vue des fonctions qu'elle prend en charge. Par exemple, 8.0 et plus prend en charge le BF16.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on comparer plusieurs cartes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, jusqu'à trois. Cochez ★ à côté de chacune et la comparaison s'affiche en dessous.\"}}, {\"@type\": \"Question\", \"name\": \"Les données sont-elles à jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Elles viennent des fiches techniques officielles. Certains modèles existent avec une autre quantité de mémoire : avant d'acheter, vérifiez donc le modèle.\"}}, {\"@type\": \"Question\", \"name\": \"De combien de VRAM a-t-on besoin pour faire tourner un modèle de langage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Environ 2 Go par milliard de paramètres en FP16, et 0,5 Go en 4 bits, plus la place pour le contexte. Le calculateur « Combien de VRAM faut-il » du site le calcule précisément.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce qui compte le plus pour l'IA : la VRAM ou la bande passante ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"D'abord la VRAM, car sans assez de mémoire le modèle ne tient pas du tout. Entre des cartes où le modèle tient, la bande passante détermine laquelle répond plus vite.\"}},{\"@type\": \"Question\", \"name\": \"Quelle est la différence entre GeForce, station de travail et serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les cartes GeForce sont moins chères et conviennent à un usage domestique et au jeu. Les cartes de station de travail ont en général plus de mémoire et sont conçues pour un travail continu. Les cartes de serveur comme la H100 sont destinées aux salles de serveurs et au cloud, et on les loue en général à l'heure.\"}},{\"@type\": \"Question\", \"name\": \"Pourquoi la bande passante détermine-t-elle la vitesse d'un modèle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que, pour chaque token, la carte lit tous les poids depuis la mémoire. Pour un seul utilisateur, le plafond approximatif est la bande passante divisée par la taille du modèle en mémoire. En pratique, on obtient moins, mais le rapport entre les cartes se conserve.\"}},{\"@type\": \"Question\", \"name\": \"Quelles erreurs éviter quand on compare des cartes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ne comparez pas le nombre de cœurs CUDA entre générations, n'oubliez pas qu'une carte pour ordinateur portable est une autre carte, ne croyez pas que deux cartes de 24 Go font une carte de 48 Go, et vérifiez l'alimentation électrique.\"}},{\"@type\": \"Question\", \"name\": \"Comment voir quelle carte j'ai déjà ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sur un ordinateur avec un pilote NVIDIA, lancez nvidia-smi dans un terminal : vous voyez le nom de la carte, la mémoire disponible et celle qui est occupée. Avec les versions récentes du pilote, on peut aussi obtenir la Compute Capability.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/tichnut-gpu-fr.js\" defer></script>",
+ "og_title": "Comparatif carte graphique NVIDIA : laquelle me convient ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Comparatif de cartes",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Comparatif carte graphique NVIDIA : de la maison au serveur</h1>
+  <p class="sub">De la carte pour la maison au serveur dans le cloud. Filtrez selon vos besoins, cochez ★ et comparez côte à côte.</p>
+</header>
+<div class="tool">
+  <form class="k-form no-print" id="gp-form" novalidate>
+    <div class="tn-row">
+      <div class="field"><label for="gp-fam">Type</label><select id="gp-fam"><option value="all">Tout</option><option value="geforce">GeForce (grand public/jeu)</option><option value="pro">Station de travail</option><option value="dc">Serveur / cloud</option><option value="edge">Jetson (embarqué)</option></select></div>
+      <div class="field"><label for="gp-min">VRAM minimale</label><select id="gp-min"><option value="0">Peu importe</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24">24 GB</option><option value="48">48 GB</option><option value="80">80 GB</option></select></div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="gp-cc">Compute Capability minimale</label><select id="gp-cc"><option value="0">Peu importe</option><option value="7.5">7.5 (Turing)</option><option value="8">8.0 (Ampere, BF16)</option><option value="8.9">8.9 (Ada, FP8)</option><option value="9">9.0 (Hopper)</option><option value="10">10.0+ (Blackwell)</option></select></div>
+      <div class="field"><label for="gp-sort">Tri</label><select id="gp-sort"><option value="vram">Le plus de VRAM</option><option value="bw">Le plus rapide en mémoire</option><option value="gbw">Le plus de VRAM par watt</option><option value="year">Le plus récent</option></select></div>
+    </div>
+    <div class="field"><label for="gp-q">Recherche</label><input id="gp-q" type="search" placeholder="par ex. 4090, H100, Ada"></div>
+  </form>
+  <h2 class="tn-h">La comparaison</h2>
+  <div class="gp-cmp" id="gp-cmp"></div>
+  <div class="share-row no-print">
+    <a class="btn btn-gold btn-sm" href="#" id="gp-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer la comparaison</a>
+    <button class="btn btn-line btn-sm" type="button" id="gp-print">Imprimer</button>
+    <button class="btn btn-line btn-sm" type="button" id="gp-reset">Revenir à l'exemple</button>
+  </div>
+  <div class="gp-top"><span>Toutes les cartes</span><span id="gp-count"></span></div>
+  <ul class="gp-list" id="gp-list"></ul>
+  <p class="disclaimer">Les données viennent des fiches techniques officielles de NVIDIA, pour la version la plus courante de chaque carte (certains modèles existent avec une autre quantité de mémoire). Avant d'acheter, vérifiez le modèle exact. Une Compute Capability de 8.0 ou plus prend en charge le BF16, et de 8.9 ou plus le FP8.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Comparatif carte graphique NVIDIA côte à côte : VRAM, bande passante et Compute Capability. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comparatif carte graphique NVIDIA, de la maison au serveur</h2>
+  <p>30 cartes réunies : GeForce pour la maison, cartes de station de travail, serveurs comme A100, H100, H200 et B200, et aussi Jetson. Filtrez par VRAM minimale et Compute Capability, triez, et cochez ★ jusqu'à trois cartes pour les comparer côte à côte.</p>
+  <h3>Ce qu'on vérifie</h3>
+  <p>La quantité de mémoire, la bande passante, la puissance, l'architecture et la Compute Capability. Une CC de 8.0 ou plus prend en charge le BF16, et de 8.9 ou plus le FP8. On peut aussi trier par VRAM par watt.</p>
+  <p>Les données viennent des fiches techniques officielles de NVIDIA, pour la version la plus courante de chaque carte. Avant d'acheter, vérifiez le modèle exact. Plus : <a class="gold" href="/kelim/tichnut/vram/fr/">Combien de VRAM faut-il</a> et<a class="gold" href="/kelim/tichnut/imun/">temps et coût d'entraînement (en hébreu)</a>.</p>
+  <h3>Comment choisir une carte pour l'IA</h3>
+  <p>Quand on travaille avec des modèles, la mémoire (VRAM) détermine ce qui tient dans la carte, et la bande passante détermine la rapidité de réponse du modèle. Une carte avec plus de VRAM fait tourner de plus gros modèles, et une carte d'une génération récente prend en charge des formats comme le BF16 et le FP8, qui économisent de la mémoire et accélèrent.</p>
+  <h3>GeForce, station de travail ou serveur</h3>
+  <p>Les cartes GeForce sont moins chères et conviennent à un usage domestique et au jeu. Les cartes de station de travail ont en général plus de mémoire et sont conçues pour un travail continu dans les ordinateurs professionnels. Les cartes de serveur comme la H100 sont destinées aux salles de serveurs et au cloud, et on les loue en général à l'heure.</p>
+  <h3>Comparer trois cartes</h3>
+  <p>Cochez ★ pour trois cartes au maximum et voyez-les côte à côte : mémoire, bande passante, puissance et génération. Vous pouvez aussi chercher un modèle par son nom, et imprimer le tableau avant d'aller en magasin ou de demander un devis.</p>
+  <h3>Gratuit, et sans inscription</h3>
+  <p>Il n'y a ici ni abonnement, ni version premium, ni publicité. L'outil est créé comme un acte de bienveillance, pour tous ceux qui en ont besoin, et il tourne dans votre navigateur. La meilleure façon d'aider est d'envoyer le lien à quelqu'un à qui il peut faire gagner du temps, ou de <a class="gold" href="/kelim/bakasha/en/">nous dire ce qui manque (en hébreu) (en anglais)</a>.</p>
+  <h3>Bande passante : pourquoi elle détermine la vitesse</h3>
+  <p>Quand un modèle de langage écrit une réponse, chaque mot (token) demande de lire tous les poids depuis la mémoire. Pour un seul utilisateur, on peut donc estimer un plafond approximatif : la bande passante divisée par la taille du modèle en mémoire. Exemple : une RTX 4090 avec environ 1 000 Go/s et un modèle de 8 milliards de paramètres en 4 bits, qui occupe environ 5 Go, donnent un plafond d'environ 200 tokens par seconde. En pratique, on obtient moins, mais le rapport entre les cartes se conserve. C'est pourquoi la H100, avec plus de trois fois la bande passante, est bien plus rapide, même quand les deux cartes ont assez de mémoire.</p>
+  <h3>Ce que le numéro de Compute Capability signifie concrètement</h3>
+  <ul>
+  <li><b>8.0 et 8.6 (Ampere)</b> : A100 et série RTX 30. Prise en charge du BF16, importante pour un entraînement stable.</li>
+  <li><b>8.9 (Ada)</b> : série RTX 40 et L40S. Ajout de la prise en charge du FP8.</li>
+  <li><b>9.0 (Hopper)</b> : H100 et H200, conçues pour les serveurs et le grand entraînement.</li>
+  <li><b>10.0 et plus (Blackwell)</b> : B200 et la nouvelle génération.</li>
+  </ul>
+  <p>Des bibliothèques comme PyTorch et vLLM exigent une Compute Capability minimale, et les nouvelles versions cessent parfois de prendre en charge les anciennes cartes. Avant d'acheter d'occasion une carte d'une ancienne génération, vérifiez donc que votre logiciel la prend encore en charge.</p>
+  <h3>Erreurs fréquentes lors d'une comparaison</h3>
+  <ul>
+  <li>Comparer le nombre de cœurs CUDA entre des générations différentes. Un cœur d'une génération récente fait plus, et le chiffre seul est trompeur.</li>
+  <li>Oublier que la version pour ordinateur portable d'une carte est une autre carte, souvent avec moins de mémoire et moins de puissance, même quand le nom est presque identique.</li>
+  <li>Croire que deux cartes de 24 Go font une carte de 48 Go. Certains logiciels savent répartir un modèle entre plusieurs cartes, d'autres non, et la communication entre elles ralentit.</li>
+  <li>Ne pas vérifier l'alimentation. Une carte de 450 watts demande une alimentation adaptée et les bons connecteurs électriques.</li>
+  </ul>
+  <h3>Vérifier la carte que vous avez déjà</h3>
+  <p>Sur un ordinateur avec un pilote NVIDIA, lancez dans un terminal <code>nvidia-smi</code>, et vous voyez le nom de la carte, la mémoire disponible et celle qui est occupée en ce moment. Avec les versions récentes du pilote, on peut aussi obtenir la Compute Capability : <code>nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv</code>. Avec ces chiffres, retournez au tableau et comparez avec la carte que vous envisagez. Et une fois la carte choisie, vous pouvez obtenir <a class="gold" href="/kelim/tichnut/hagdarot/">des réglages prêts pour Ollama et vLLM (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Comment utiliser le comparatif</h2>
+<h3>Filtrer et trier les cartes</h3>
+<p>Filtrez par type (GeForce, station de travail, serveur / cloud ou Jetson embarqué), par VRAM minimale et par Compute Capability minimale. Vous pouvez aussi chercher par nom ou par architecture, par exemple 4090, H100 ou Ada. Quatre tris sont proposés : le plus de VRAM, le plus rapide en mémoire, le plus de VRAM par watt et le plus récent. Le nombre de cartes affichées est indiqué au-dessus de la liste.</p>
+<h3>Lire la comparaison</h3>
+<p>Le tableau montre, pour chaque carte cochée avec ★, l'architecture, la Compute Capability, la VRAM, la bande passante, la puissance et l'année. Pour la VRAM et la bande passante, la meilleure valeur est mise en évidence. Si vous cochez plus de trois cartes, la plus ancienne sélection est retirée.</p>
+<h3>Envoyer ou imprimer la comparaison</h3>
+<p>Le bouton d'envoi prépare un message avec le nom, la VRAM, la bande passante, la CC et la puissance de chaque carte choisie. Vous pouvez aussi imprimer le tableau avant d'aller en magasin ou de demander un devis.</p>
+<h3>Compléter avec d'autres outils</h3>
+<p>Pour savoir si un modèle tient dans la mémoire, utilisez le <a class="gold" href="/kelim/tichnut/vram/fr/">calculateur de VRAM</a>. Pour estimer la vitesse d'un modèle sur une carte, voyez les <a class="gold" href="/kelim/tichnut/mehirut/fr/">tokens par seconde LLM</a>, et pour le temps d'entraînement, <a class="gold" href="/kelim/tichnut/imun/">temps et coût d'entraînement (en hébreu)</a>.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Quelle carte NVIDIA convient pour faire tourner de l'IA à la maison ?</summary><p>Cela dépend de la taille du modèle. Vérifiez d'abord dans le calculateur combien de VRAM il faut, puis filtrez ici selon cette mémoire.</p></details>
+  <details><summary>Qu'est-ce que la Compute Capability ?</summary><p>La génération de la carte, du point de vue des fonctions qu'elle prend en charge. Par exemple, 8.0 et plus prend en charge le BF16.</p></details>
+  <details><summary>Peut-on comparer plusieurs cartes ?</summary><p>Oui, jusqu'à trois. Cochez ★ à côté de chacune et la comparaison s'affiche en dessous.</p></details>
+  <details><summary>Les données sont-elles à jour ?</summary><p>Elles viennent des fiches techniques officielles. Certains modèles existent avec une autre quantité de mémoire : avant d'acheter, vérifiez donc le modèle.</p></details>
+  <details><summary>De combien de VRAM a-t-on besoin pour faire tourner un modèle de langage ?</summary><p>Environ 2 Go par milliard de paramètres en FP16, et 0,5 Go en 4 bits, plus la place pour le contexte. Le calculateur « Combien de VRAM faut-il » du site le calcule précisément.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+  <details><summary>Qu'est-ce qui compte le plus pour l'IA : la VRAM ou la bande passante ?</summary><p>D'abord la VRAM, car sans assez de mémoire le modèle ne tient pas du tout. Entre des cartes où le modèle tient, la bande passante détermine laquelle répond plus vite.</p></details>
+  <details><summary>Quelle est la différence entre GeForce, station de travail et serveur ?</summary><p>Les cartes GeForce sont moins chères et conviennent à un usage domestique et au jeu. Les cartes de station de travail ont en général plus de mémoire et sont conçues pour un travail continu. Les cartes de serveur comme la H100 sont destinées aux salles de serveurs et au cloud, et on les loue en général à l'heure.</p></details>
+  <details><summary>Pourquoi la bande passante détermine-t-elle la vitesse d'un modèle ?</summary><p>Parce que, pour chaque token, la carte lit tous les poids depuis la mémoire. Pour un seul utilisateur, le plafond approximatif est la bande passante divisée par la taille du modèle en mémoire. En pratique, on obtient moins, mais le rapport entre les cartes se conserve.</p></details>
+  <details><summary>Quelles erreurs éviter quand on compare des cartes ?</summary><p>Ne comparez pas le nombre de cœurs CUDA entre générations, n'oubliez pas qu'une carte pour ordinateur portable est une autre carte, ne croyez pas que deux cartes de 24 Go font une carte de 48 Go, et vérifiez l'alimentation électrique.</p></details>
+  <details><summary>Comment voir quelle carte j'ai déjà ?</summary><p>Sur un ordinateur avec un pilote NVIDIA, lancez nvidia-smi dans un terminal : vous voyez le nom de la carte, la mémoire disponible et celle qui est occupée. Avec les versions récentes du pilote, on peut aussi obtenir la Compute Capability.</p></details>
+</section>
+<!--/seo-txt-->

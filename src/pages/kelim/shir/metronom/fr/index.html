@@ -1,0 +1,87 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "shir_metronom_fr",
+ "title": "Métronome en ligne gratuit : 30 à 240 BPM, tap tempo, mesures",
+ "description": "Métronome en ligne : 30 à 240 BPM, tap tempo, mesures 2/4, 3/4, 4/4 et 6/8, premier temps accentué. Gratuit, sans inscription, sans publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’un métronome ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est un appareil qui produit un tic-tac à rythme constant, pour aider les musiciens et les chanteurs à garder un tempo régulier pendant l’entraînement.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce que le BPM ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ce sont les battements par minute. 60 BPM, c’est un battement par seconde, et 120 BPM, deux battements par seconde.\"}}, {\"@type\": \"Question\", \"name\": \"Comment connaître le tempo d’une chanson ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Appuyez sur le bouton « Tap tempo » en suivant la chanson, quatre ou cinq fois, et le métronome calcule le tempo.\"}}, {\"@type\": \"Question\", \"name\": \"À quel tempo commencer à s’entraîner ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"À celui où vous jouez le passage sans erreur, même s’il est lent. Augmentez ensuite de cinq battements à chaque fois.\"}}, {\"@type\": \"Question\", \"name\": \"Le métronome fonctionne-t-il sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur iPhone et sur Android, directement dans le navigateur et sans installer d’application. L’écran reste allumé pendant qu’il fonctionne.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi je n’entends pas le tic-tac ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vérifiez que le téléphone n’est pas en mode silencieux et que le volume des médias est monté, puis appuyez de nouveau sur « Démarrer ».\"}}, {\"@type\": \"Question\", \"name\": \"Le métronome est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans limite, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-metronom.js\" defer></script>",
+ "og_title": "Métronome en ligne, en un clic",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Chant et musique (en hébreu)",
+   "/kelim/shir/"
+  ],
+  [
+   "Métronome",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Métronome en ligne</h1>
+  <p class="sub">Métronome en ligne : choisissez le tempo, appuyez sur Démarrer et jouez. Avec tap tempo et choix de la mesure.</p>
+</header>
+
+<div class="tool" id="mt">
+<div id="mt-bpm" class="ns-big" aria-live="off">100</div>
+  <p class="ns-sub"><span>Battements par minute (BPM)</span> · <span id="mt-name"></span></p>
+  <div class="ns-dots" id="mt-dots" aria-hidden="true"></div>
+  <button class="btn btn-gold btn-block" type="button" id="mt-go" aria-pressed="false">▶ Démarrer</button>
+  <label class="vh" for="mt-range">Tempo en battements par minute</label>
+  <input class="ns-range" id="mt-range" type="range" min="30" max="240" step="1" value="100">
+  <div class="ns-row">
+    <button class="btn btn-line btn-sm" type="button" data-d="-5" aria-label="Moins cinq battements">−5</button>
+    <button class="btn btn-line btn-sm" type="button" data-d="-1" aria-label="Moins un battement">−1</button>
+    <button class="btn btn-line" type="button" id="mt-tap">👆 Tap tempo</button>
+    <button class="btn btn-line btn-sm" type="button" data-d="1" aria-label="Plus un battement">+1</button>
+    <button class="btn btn-line btn-sm" type="button" data-d="5" aria-label="Plus cinq battements">+5</button>
+  </div>
+  <div class="ns-chips" id="mt-sig" role="group" aria-label="Mesure">
+    <button type="button" data-b="1" aria-pressed="false">Sans accent</button>
+    <button type="button" data-b="2" aria-pressed="false">2/4</button>
+    <button type="button" data-b="3" aria-pressed="false">3/4</button>
+    <button type="button" data-b="4" aria-pressed="true">4/4</button>
+    <button type="button" data-b="6" aria-pressed="false">6/8</button>
+  </div>
+  <nav class="gr-links" aria-label="Plus d’outils de musique"><a href="/kelim/shir/metronom/fr/">🥁 Métronome</a> · <a href="/kelim/shir/kivun-gitara/fr/">🎸 Accordeur de guitare</a> · <a href="/kelim/shir/kivun-yukalili/en/">Accordeur d’ukulélé</a> · <a href="/kelim/shir/">Créer une chanson (en hébreu)</a> · <a href="/kelim/shir/karaoke/">Karaoké (en hébreu)</a> · <a href="/mapa/">Plan du site (en hébreu)</a></nav>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Métronome en ligne gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Métronome en ligne : mode d’emploi</h2>
+  <p>Un métronome est un appareil qui produit un tic-tac à rythme constant, pour que vous puissiez jouer, chanter ou vous entraîner sans accélérer ni ralentir. Ici, il fonctionne directement dans votre navigateur : choisissez le tempo avec le curseur ou les boutons plus et moins, appuyez sur « Démarrer », et le tic-tac commence. Sur ordinateur, vous pouvez aussi lancer et arrêter avec la barre d’espace. Le dernier tempo et la dernière mesure choisis sont enregistrés sur votre appareil pour la prochaine fois.</p>
+  <h3>Qu’est-ce que le BPM ?</h3>
+  <p>BPM signifie « Beats Per Minute », soit battements par minute. 60 BPM, c’est un battement par seconde, comme l’aiguille des secondes d’une montre. 120 BPM, ce sont deux battements par seconde, le tempo de la plupart des chansons pop et des musiques de danse. Le métronome fonctionne ici de 30 à 240 battements par minute, ce qui couvre presque toutes les œuvres, de la ballade lente au passage très rapide.</p>
+  <h3>Tap tempo : trouver le tempo d’une chanson</h3>
+  <p>Vous écoutez une chanson et vous voulez connaître son tempo ? Appuyez sur le bouton « Tap tempo » en suivant les battements du morceau, quatre ou cinq fois : le métronome calcule tout seul le nombre de battements par minute et s’y règle. Vous trouvez ainsi le tempo d’une chanson sans le chercher sur Internet.</p>
+  <h3>Mesures et temps accentué</h3>
+  <p>Dans la plupart des musiques, les battements sont regroupés, et le premier de chaque groupe est plus fort. À 4/4, la mesure la plus courante, on compte un, deux, trois, quatre. À 3/4, on compte jusqu’à trois, comme dans une valse. Le 2/4 convient aux marches, et le 6/8 aux chansons « balancées ». Quand vous choisissez une mesure, le premier battement sonne plus aigu et le premier point s’allume en vert : vous savez toujours où vous en êtes dans la mesure. Si vous préférez un tic-tac uniforme, choisissez « Sans accent ».</p>
+  <h3>Les noms des tempos</h3>
+  <p>Sur les partitions, on trouve parfois des noms italiens à la place d’un nombre. Largo est un tempo lent et large, d’environ 40 à 60 battements par minute. Adagio est calme, de 60 à 76. Andante est un tempo de marche, de 76 à 108. Moderato est modéré, de 108 à 120. Allegro est vif et joyeux, de 120 à 156, et Presto est très rapide, au-dessus de 168. Le métronome affiche, sous le nombre, le nom qui correspond au tempo choisi.</p>
+  <h3>Comment s’entraîner avec un métronome</h3>
+  <p>Commencez lentement. Choisissez un tempo où vous jouez le passage sans une seule erreur, même s’il paraît trop lent. Jouez-le trois fois de suite sans faute, et seulement ensuite augmentez de cinq battements. Continuez ainsi jusqu’au tempo de l’œuvre. C’est la méthode que recommandent les professeurs de musique, car elle construit la précision avant la vitesse. Pensez aussi à vous entraîner parfois à un tempo très lent : c’est là qu’il est le plus difficile de rester régulier, et c’est là que se construit le sens interne du rythme.</p>
+  <h3>À qui s’adresse le métronome ?</h3>
+  <p>À tous ceux qui jouent d’un instrument : guitare, piano, batterie, violon, flûte. Mais aussi aux chanteurs et aux chorales, aux danseurs qui répètent des pas, et à ceux qui courent ou font du sport et veulent garder une cadence régulière. Les professeurs de musique l’utilisent en cours, et les élèves à la maison.</p>
+  <h3>Métronome sur téléphone, sans application</h3>
+  <p>La page fonctionne sur tous les téléphones, iPhone et Android, sans télécharger d’application. Tant que le métronome tourne, l’écran reste allumé, pour que le tic-tac ne s’interrompe pas en plein entraînement. Si vous n’entendez rien, vérifiez que le téléphone n’est pas en mode silencieux et que le volume des médias est monté. Vous pouvez ajouter la page à l’écran d’accueil : elle s’ouvrira comme une application.</p>
+  <h3>Gratuit, sans inscription, sans publicité</h3>
+  <p>Beaucoup de métronomes en ligne sont en anglais, remplis de publicités, ou réservent certaines options aux abonnés. Ici, tout est ouvert : gratuit, sans limite, sans inscription et sans publicité. Cela fait partie d’un projet de bienfaisance (hessed) qui propose des outils gratuits en hébreu.</p>
+  <h3>Plus d’outils de musique</h3>
+  <p>Avant de jouer, accordez votre instrument : vous trouverez ici un <a href="/kelim/shir/kivun-gitara/fr/">accordeur de guitare</a> et un<a href="/kelim/shir/kivun-yukalili/en/">accordeur d’ukulélé</a> , grâce au micro. Envie d’écrire votre propre chanson ? Commencez par<a href="/kelim/shir/">créer une chanson (en hébreu)</a>, continuez avec<a href="/kelim/shir/lachan/">la composition (en hébreu)</a>, puis chantez avec le <a href="/kelim/shir/karaoke/">karaoké (en hébreu)</a>. Et pour imprimer les paroles, il y a le<a href="/kelim/tochen/shiron/fr/">recueil de chansons à imprimer</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Qu’est-ce qu’un métronome ?</summary><p>C’est un appareil qui produit un tic-tac à rythme constant, pour aider les musiciens et les chanteurs à garder un tempo régulier pendant l’entraînement.</p></details>
+  <details><summary>Qu’est-ce que le BPM ?</summary><p>Ce sont les battements par minute. 60 BPM, c’est un battement par seconde, et 120 BPM, deux battements par seconde.</p></details>
+  <details><summary>Comment connaître le tempo d’une chanson ?</summary><p>Appuyez sur le bouton « Tap tempo » en suivant la chanson, quatre ou cinq fois, et le métronome calcule le tempo.</p></details>
+  <details><summary>À quel tempo commencer à s’entraîner ?</summary><p>À celui où vous jouez le passage sans erreur, même s’il est lent. Augmentez ensuite de cinq battements à chaque fois.</p></details>
+  <details><summary>Le métronome fonctionne-t-il sur téléphone ?</summary><p>Oui, sur iPhone et sur Android, directement dans le navigateur et sans installer d’application. L’écran reste allumé pendant qu’il fonctionne.</p></details>
+  <details><summary>Pourquoi je n’entends pas le tic-tac ?</summary><p>Vérifiez que le téléphone n’est pas en mode silencieux et que le volume des médias est monté, puis appuyez de nouveau sur « Démarrer ».</p></details>
+  <details><summary>Le métronome est-il gratuit ?</summary><p>Oui. Gratuit, sans limite, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

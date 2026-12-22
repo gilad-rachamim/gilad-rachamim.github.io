@@ -1,0 +1,120 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "taktziv",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "taktziv_en",
+ "title": "Family Budget Planner: See What Is Left Each Week | Money tools",
+ "description": "Family budget planner, free with no sign-up: enter income and fixed expenses and see right away what is left for the month, the week and each day.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Do I need Excel to use the tool?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. You fill in the numbers on the page itself. If you like, you can save to a file that opens in Excel.\"}}, {\"@type\": \"Question\", \"name\": \"Do you store my numbers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The budget is saved only on your phone, and no number is sent anywhere.\"}}, {\"@type\": \"Question\", \"name\": \"How do I know how much is left for the week?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Once you enter income and fixed expenses, the tool calculates what is left for the month, the week and the day.\"}}, {\"@type\": \"Question\", \"name\": \"Is the tool free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between plan and actual in a budget?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Under plan you write what you expected to spend, and under actual what you really spent. The gap shows where to change.\"}}, {\"@type\": \"Question\", \"name\": \"Can I open the budget in Excel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Save it to a file that opens in Excel or Google Sheets.\"}}]}</script>",
+ "og_title": "Family budget planner – what is left for this week",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Family budget",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Family budget planner</h1>
+  <p class="sub">What comes in, what goes out every month, and how much is left for the week. No complicated spreadsheets.</p>
+</header>
+
+<div class="tool" id="taktziv">
+  <section class="box" aria-labelledby="in-h">
+    <h2 id="in-h">Monthly income <small id="t-in-sum">₪0</small></h2>
+    <p class="note">Salaries, benefits, rent you receive. After tax, what actually reaches your account.</p>
+    <div class="lrows" id="t-in"></div>
+    <button class="add" type="button" data-add="in">+ Add income</button>
+  </section>
+
+  <section class="box" aria-labelledby="fix-h">
+    <h2 id="fix-h">Fixed monthly expenses <small id="t-fix-sum">₪0</small></h2>
+    <p class="note">Rent or mortgage, bills, insurance, preschool, loans, subscriptions. Whatever goes out every month.</p>
+    <div class="chips" id="t-fix-chips" aria-label="Quick add">
+      <button type="button">Rent / mortgage</button><button type="button">Electricity</button><button type="button">Water</button><button type="button">Arnona (municipal tax)</button><button type="button">Building committee fee</button><button type="button">Gas</button><button type="button">Phone and internet</button><button type="button">Insurance</button><button type="button">Preschool / after-school care</button><button type="button">After-school classes</button><button type="button">Fuel and transport</button><button type="button">Loan repayment</button><button type="button">Regular savings</button>
+    </div>
+    <div class="lrows" id="t-fix"></div>
+    <button class="add" type="button" data-add="fix">+ Add fixed expense</button>
+  </section>
+
+  <section class="box" aria-labelledby="spent-h">
+    <h2 id="spent-h">Already spent this month</h2>
+    <p class="note">Food, shopping, outings. Optional: if you fill it in, the weekly figure is based on what is left until the end of the month.</p>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="t-spent">Spent so far</label><input id="t-spent" class="num-in" type="text" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label for="t-save">Want to set aside</label><input id="t-save" class="num-in" type="text" inputmode="decimal" placeholder="0"></div>
+    </div>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="t-week-lbl">Left for the week</div>
+    <div class="big" id="t-week">₪0</div>
+    <div class="sub2" id="t-week-sub"></div>
+    <div class="bar2" id="t-bar" aria-hidden="true"></div>
+    <div class="stats">
+      <div><b id="t-left">₪0</b><span>Left for the month</span></div>
+      <div><b id="t-day">₪0</b><span>Per day</span></div>
+      <div><b id="t-fixpct">0%</b><span>of income goes to fixed costs</span></div>
+    </div>
+  </section>
+
+  <section class="box" id="t-plan-box" hidden>
+    <h2>Plan vs. actual <small id="t-plan-m"></small></h2>
+    <p class="note">What went out in each category, from the "Credit card statement scan" tool. Write how much you plan next to each category and see where you went over.</p>
+    <p class="sub2" id="t-plan-sum" style="margin:.5rem 0"></p>
+    <div class="ykids" id="t-plan"></div>
+    <button class="add" type="button" id="t-plan-fill">Fill the plan from this month</button>
+    <button class="add" type="button" id="t-plan-spent">Add the variable expenses to "Spent so far"</button>
+    <p class="saved" id="t-plan-msg" role="status"></p>
+  </section>
+
+  <button class="big-btn" type="button" id="t-csv">Save to a file that opens in Excel</button>
+  <button class="big-btn soft" type="button" id="t-print">Print</button>
+  <p class="saved" id="t-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Saved automatically, only on your phone. No number is sent anywhere.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="taktziv">Delete from this phone</button></div>
+</div>
+
+<p class="not-advice"><b>This is a calculator, not advice.</b> The calculation is based only on the numbers you entered.</p>
+
+<p class="k-next no-print">🏢 Do you manage a building committee fund? <a href="/bait/hodaa-ladayarim/">A notice to residents about committee fee payments, designed for printing and WhatsApp (Hebrew)</a>.</p>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Expense and budget tracker: an Android app, free to download</h2>
+  <div class="ap-card ap-one" style="--ap:#9f1239">
+    <img src="/assets/apps/icon-hotzaot-96.webp" srcset="/assets/apps/icon-hotzaot-96.webp 1x, /assets/apps/icon-hotzaot-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Expense and budget tracker app icon">
+    <p>Log an expense in a second and see what is left this month</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.hotzaot&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dhotzaot_app" target="_blank" rel="noopener" data-app-dl="hotzaot" data-mv="app_hotzaot_tool" aria-label="Get it on Google Play: Expense and budget tracker"><span aria-hidden="true">▶</span> Get it on Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A family budget without complicated spreadsheets</h2>
+  <p>Most families do not need complicated software. They need to know one thing: how much is left this week. The tool suits young couples, families who want to get organized, and anyone who tried an Excel sheet and gave up halfway.</p>
+  <h3>How to build the budget</h3>
+  <p>First enter what comes in each month: salaries, benefits and rent you receive, after tax. Then enter what goes out regularly: rent or mortgage, electricity, water, arnona, phone and internet, insurance, preschool, classes, fuel, loan repayments and regular savings. The list is ready, so you just fill in amounts and add what is missing. Right away you see what is left for the month, the week and the day, and what percentage of your income goes to fixed costs.</p>
+  <h3>In the middle of the month</h3>
+  <p>You can enter how much you have already spent this month on food, shopping and outings, and how much you want to set aside. The weekly figure then updates based on what is left until the end of the month. There is also a plan vs. actual section: write how much you plan next to each category and see where you went over.</p>
+  <h3>Saving and privacy</h3>
+  <p>The budget is saved automatically, only on your phone, and no number is sent anywhere. You can save it to a file that opens in Excel, or print it. This is a calculator, not advice, and it works only from the numbers you entered. The tool is free, with no sign-up and no ads. Want to see where your money goes? The "Credit card statement scan" tool sorts expenses into categories.</p>
+  <h3>How to build a family budget in three steps</h3>
+  <p><b>1. Income:</b> Net salaries, benefits and anything that comes in regularly. <b>2. Fixed expenses:</b> Rent or mortgage, arnona, bills, insurance, preschool, transport and subscriptions. <b>3. What is left:</b> The tool splits it into month, week and day. The daily amount is the most useful number, because it is easy to remember at the supermarket. At the end of the month, compare the plan with what actually happened and adjust. For yearly expenses that catch you by surprise there is <a class="gold" href="/kesef/shana/">Expenses through the year (Hebrew)</a>.</p>
+  <p>Before building a budget, it is worth going through your <a class="gold" href="/kesef/ashrai/">Credit card statement (Hebrew)</a> and seeing where the money goes.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Do I need Excel to use the tool?</summary><p>No. You fill in the numbers on the page itself. If you like, you can save to a file that opens in Excel.</p></details>
+  <details><summary>Do you store my numbers?</summary><p>No. The budget is saved only on your phone, and no number is sent anywhere.</p></details>
+  <details><summary>How do I know how much is left for the week?</summary><p>Once you enter income and fixed expenses, the tool calculates what is left for the month, the week and the day.</p></details>
+  <details><summary>Is the tool free?</summary><p>Yes. Free, no sign-up and no ads.</p></details>
+  <details><summary>What is the difference between plan and actual in a budget?</summary><p>Under plan you write what you expected to spend, and under actual what you really spent. The gap shows where to change.</p></details>
+  <details><summary>Can I open the budget in Excel?</summary><p>Yes. Save it to a file that opens in Excel or Google Sheets.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:A simple family budget: income, fixed expenses and how much is left for the week. A free tool}}

@@ -10,16 +10,16 @@ const ROOT = path.resolve(__dirname, '..');
 const DIR = path.join(ROOT, 'src/pages/kodesh/havdala');
 
 const SF = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/data/havdala-source.json'), 'utf8'))['Siddur Sefard, Motzaei Shabbat , Havdala'].text;
-const NAME = 'יְהֹוָה'.normalize('NFC');
+const NAME = 'יי'.normalize('NFC');
 const clean = s => {
   if (s.trimStart().startsWith('<small>')) s = s.replace(/<small>[\s\S]*?<\/small>/g, '');
-  return s.replace(/<[^>]+>/g, '').trim().split('יְהֹוָה').join("ה'");
+  return s.replace(/<[^>]+>/g, '').trim().split('יי').join("ה'");
 };
 const HE = {};
 [2, 3, 4, 5, 6, 7].forEach((n, i) => { HE['h' + (i + 1)] = clean(SF[n]); });
 const bare = s => s.replace(/[֑-ׇ]/g, '');
 assert(bare(HE.h1).startsWith('הנה אל') && bare(HE.h6).endsWith('לחול:'), 'source changed');
-Object.values(HE).forEach(v => assert(v && !v.includes('<') && !v.includes('יְהֹוָה'), 'source not clean'));
+Object.values(HE).forEach(v => assert(v && !v.includes('<') && !v.includes('יי'), 'source not clean'));
 
 // ---------------- phonétique ----------------
 const SHEVA = 'ְ', DAGESH = 'ּ', SHIN_DOT = 'ׁ', SIN_DOT = 'ׂ', HOLAM = 'ֹ';
@@ -31,7 +31,7 @@ const isVowel = c => /[aeiouéèï]/.test(c);
 
 function word(w) {
   if (w === "ה'") return 'A-donaï';
-  if (bare(w).endsWith('יהוה')) { assert(bare(w) === 'ליהוה', w); return 'LA-donaï'; }
+  if (bare(w).endsWith('יי')) { assert(bare(w) === 'ליי', w); return 'LA-donaï'; }
   const L = [];
   for (const c of w) {
     if (/[א-ת]/.test(c)) L.push({ c, m: '' });

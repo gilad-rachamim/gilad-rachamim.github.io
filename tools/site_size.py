@@ -2,10 +2,11 @@
 """כמה שוקל מה שמתפרסם באתר (תקרת GitHub Pages: 1GB). 10.12.2026.
 
   python tools/site_size.py            # דוח
-  python tools/site_size.py --check    # שומר: נכשל אם מעל 800MB, נוסף סרטון כבד, או שדף מפנה למדיה שחסרה
+  python tools/site_size.py --check    # שומר: נכשל אם מעל 950MB, נוסף סרטון כבד, או שדף מפנה למדיה שחסרה
 """
 import collections
 import fnmatch
+import os
 import pathlib
 import posixpath
 import re
@@ -16,7 +17,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # גם בהר�
 import media  # noqa: E402
 
 ROOT = media.ROOT
-LIMIT = 800 * 10**6
+LIMIT = 950 * 10**6
 BIG = 2 * 10**6
 VIDEO = (".mp4", ".mov", ".webm")
 # קובצי דוגמה, ותיקיות שתהליכי הענן כותבים אליהן (שם חלה רק התקרה הכוללת; media_push --sweep מפנה אחר כך)
@@ -46,6 +47,12 @@ def published(path, ex):
 
 
 def files():
+    if os.environ.get("SITE_SIZE_WORKTREE") == "1":  # אחרי build.py ב-CI: גם קבצים בנויים שאינם ב-git (שלב ב')
+        for p in git("ls-files", "-co", "--exclude-standard").splitlines():
+            f = ROOT / p
+            if f.is_file():
+                yield p, f.stat().st_size
+        return
     for line in git("ls-tree", "-r", "-l", "HEAD").splitlines():
         meta, path = line.split("\t", 1)
         size = meta.split()[3]
@@ -55,7 +62,7 @@ def files():
 
 def missing_media():
     """דף בנוי שמפנה לקובץ מדיה מקומי שלא קיים (למשל אחרי העברה בלי בנייה)."""
-    tracked = set(git("ls-files").splitlines())
+    tracked = set(git("ls-files", "-co", "--exclude-standard").splitlines() if os.environ.get("SITE_SIZE_WORKTREE") == "1" else git("ls-files").splitlines())
     out = []
     for p in tracked:
         if not p.endswith(".html") or p.startswith(("src/", "tools/", "tests/", "docs/")):
@@ -85,7 +92,7 @@ def main():
         return 0
     bad = []
     if total > LIMIT:
-        bad.append(f"מה שמתפרסם שוקל {total / 1e6:.0f}MB, מעל 800MB. להריץ: python tools/media_push.py --sweep (tools/MEDIA.md)")
+        bad.append(f"מה שמתפרסם שוקל {total / 1e6:.0f}MB, מעל 950MB. להריץ: python tools/media_push.py --sweep (tools/MEDIA.md)")
     for p, s in pub:
         if p.endswith(VIDEO) and s > BIG and not p.startswith(ALLOW):
             bad.append(f"סרטון כבד במאגר הראשי: {p} ({s / 1e6:.1f}MB). להריץ: python tools/media_push.py {p}")

@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_sudoku_fr",
+ "title": "Sudoku moyen en ligne gratuit : nouvelle grille à chaque partie",
+ "description": "Sudoku moyen en ligne gratuit : environ 32 chiffres donnés, résolu par la logique, sans deviner. Nouvelle grille à chaque clic, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-sudoku-extra.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien de chiffres y a-t-il dans un sudoku moyen ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Environ 32 sur 81. Une grille facile en compte environ 40, une grille difficile environ 27.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il deviner au sudoku moyen ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Chaque grille moyenne est vérifiée et se résout jusqu’au bout par des étapes logiques uniquement.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps faut-il pour résoudre un sudoku moyen ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La plupart des joueurs mettent entre 10 et 25 minutes. Votre record est enregistré sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer un sudoku moyen ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur la page des sudokus à imprimer : choisissez « Moyen » et jusqu’à 6 grilles par page, avec une page de solutions.\"}}, {\"@type\": \"Question\", \"name\": \"La grille est-elle conservée si je quitte la page ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La grille est enregistrée sur votre téléphone, et à votre retour elle vous attend exactement là où vous vous étiez arrêté.\"}},{\"@type\": \"Question\", \"name\": \"Quelle est la différence entre un sudoku facile et un sudoku moyen ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans une grille facile, il y a presque toujours une case à remplir tout de suite, et environ 40 chiffres sont donnés. En moyen, il y en a environ 32 et il faut parfois chercher le seul emplacement possible d’un chiffre, carré après carré.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-sudoku-fr.js\" defer></script>",
+ "og_title": "Sudoku moyen en ligne : une nouvelle grille à chaque partie",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Sudoku",
+   "/kelim/chashiva/sudoku/fr/"
+  ],
+  [
+   "Moyen",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Sudoku moyen en ligne</h1>
+  <p class="sub">Une grille moyenne avec environ 32 chiffres donnés. Toujours sans deviner, mais il faut réfléchir. Nouvelle grille à chaque clic.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sd-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Défi du jour</button><button type="button" role="tab" data-m="levels" aria-selected="false">🪜 Quatre niveaux</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sd-lvlbox" hidden><div class="ch-chips" id="sd-levels"></div><p class="ch-hint" id="sd-lockmsg"></p></div>
+  <div class="ch-done-today" id="sd-today" hidden></div>
+  <div class="ch-bar"><span id="sd-label"></span><span>⏱ <b id="sd-time">0:00</b></span></div>
+  <div class="sd-board" id="sd-board" data-level="beinoni" dir="ltr" aria-label="Grille de sudoku"></div>
+  <div class="sd-pad" id="sd-pad" dir="ltr"><button type="button" data-d="1">1<small></small></button><button type="button" data-d="2">2<small></small></button><button type="button" data-d="3">3<small></small></button><button type="button" data-d="4">4<small></small></button><button type="button" data-d="5">5<small></small></button><button type="button" data-d="6">6<small></small></button><button type="button" data-d="7">7<small></small></button><button type="button" data-d="8">8<small></small></button><button type="button" data-d="9">9<small></small></button></div>
+  <div class="ch-tools"><button type="button" id="sd-pencil" aria-pressed="false">✏️ Crayon</button><button type="button" id="sd-erase">⌫ Effacer</button><button type="button" id="sd-undo">↶ Annuler</button><button type="button" id="sd-hint">💡 Indice</button><button type="button" id="sd-check">✓ Vérifier</button><button type="button" id="sd-new" hidden>🎲 Nouvelle grille</button></div>
+  <p class="ch-msg" id="sd-msg" aria-live="polite"></p>
+  <div id="sd-win"></div>
+  <details class="ch-how"><summary>Comment jouer ?</summary><ul>
+    <li>Touchez une case vide, puis un chiffre en bas. Le petit nombre sous chaque chiffre indique combien il en reste à placer.</li>
+    <li>« Crayon » : notez en petit les chiffres possibles dans une case. Quand vous placez un chiffre, il disparaît tout seul des notes des cases voisines.</li>
+    <li>Un chiffre qui apparaît deux fois dans la même ligne, la même colonne ou le même carré devient rouge.</li>
+    <li>Facile et Moyen se résolvent sans deviner. Aux niveaux Difficile et Expert, il y a moins de chiffres et il faut réfléchir quelques coups à l’avance.</li>
+    <li>La grille est enregistrée sur votre téléphone. Vous pouvez fermer la page et y revenir quand vous voulez.</li>
+  </ul></details>
+</div>
+<nav class="gr-links sd-links" aria-label="Autres types de sudoku"><a href="/kelim/chashiva/sudoku/fr/">🔢 Sudoku du jour</a><a href="/kelim/chashiva/sudoku/kal/fr/">Facile</a><a href="/kelim/chashiva/sudoku/beinoni/fr/" aria-current="page">Moyen</a><a href="/kelim/chashiva/sudoku/kashe/fr/">Difficile et très difficile</a><a href="/kelim/chashiva/sudoku/lehadpasa/">🖨 À imprimer (en hébreu)</a><a href="/kelim/chashiva/sudoku/yeladim/">🧒 Pour enfants (en hébreu)</a><a href="/kelim/chashiva/sudoku/pitaron/">🧩 Résolution de sudoku (en hébreu)</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Sudoku moyen : le niveau le plus recherché</h2>
+  <p>Le sudoku moyen est le niveau que cherchent le plus de joueurs : assez relevé pour rester intéressant, mais toujours résoluble sans deviner. Une grille moyenne contient ici environ 32 chiffres donnés. Chaque grille est vérifiée avant d’être affichée : elle n’a qu’une seule solution, que l’on atteint jusqu’au bout par des déductions logiques, sans « on essaie pour voir ».</p>
+  <h3>Quelle différence avec le sudoku facile ?</h3>
+  <p>Dans une grille facile, il y a presque toujours une case à remplir tout de suite. En moyen, il arrive qu’il faille chercher davantage : choisir un chiffre, le suivre carré après carré et se demander « où peut-il encore se trouver ? ». Cette méthode, le « seul emplacement possible pour un chiffre », est la clé du niveau moyen.</p>
+  <h3>Quand utiliser le crayon ?</h3>
+  <p>Quand vous êtes bloqué, activez « Crayon » et notez en petit les possibilités de quelques cases d’une même ligne ou d’un même carré. Parfois, on découvre une  <b>paire nue</b> : deux cases où seuls les deux mêmes chiffres sont possibles. On peut alors effacer ces deux chiffres des autres cases de la ligne. Quand vous placez un chiffre, il disparaît tout seul des notes des cases voisines.</p>
+  <h3>Combien de temps cela prend-il ?</h3>
+  <p>Une grille moyenne prend à la plupart des joueurs entre 10 et 25 minutes. Le chronomètre en haut mesure votre temps, et votre record pour chaque niveau reste enregistré sur votre téléphone. Le défi du jour de la page principale du  <a href="/kelim/chashiva/sudoku/fr/">sudoku</a>  est de niveau moyen, identique pour tous les joueurs : vous pouvez donc comparer vos temps avec vos amis.</p>
+  <h3>Imprimer ou changer de niveau</h3>
+  <p>Vous pouvez imprimer des  <a href="/kelim/chashiva/sudoku/lehadpasa/">sudokus moyens à imprimer (en hébreu)</a>, jusqu’à 6 grilles par page, avec les solutions. Quand vous venez à bout d’une grille moyenne en moins de 10 minutes, essayez le  <a href="/kelim/chashiva/sudoku/kashe/fr/">sudoku difficile</a>.</p>
+  <h3>Une erreur courante au niveau moyen</h3>
+  <p>L’erreur la plus courante est de placer un chiffre « presque sûr ». En moyen, il n’est jamais nécessaire de deviner : si vous hésitez entre deux possibilités, c’est qu’il existe sans doute une autre case que vous pouvez déjà résoudre. Passez à une autre ligne ou à un autre carré, puis revenez à cette case plus tard. Un chiffre faux posé trop tôt gâche toute la grille, et la correction prend plus de temps que la recherche.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Comment fonctionne ce sudoku moyen en ligne</h2>
+<p>Ce sudoku moyen en ligne est gratuit, sans inscription et sans publicité. Il fonctionne dans votre navigateur, sur téléphone comme sur ordinateur. Les boutons sous la grille sont simples : « Annuler » revient en arrière, « Indice » vous dit quel chiffre va dans la case marquée, et « Vérifier » colore en rouge les chiffres mal placés ou confirme que tout est juste jusqu’ici. « Nouvelle grille » en génère une autre à chaque clic.</p>
+<h3>Le seul emplacement possible pour un chiffre</h3>
+<p>C’est la méthode centrale du niveau moyen. Choisissez un chiffre, par exemple le 5, et regardez un carré : les 5 déjà présents dans les lignes et les colonnes voisines éliminent des cases. S’il ne reste qu’une case libre pour le 5 dans ce carré, c’est là qu’il va. Répétez avec le même chiffre sur les autres carrés, puis passez au chiffre suivant.</p>
+<h3>Quatre niveaux, tous ouverts dès le départ</h3>
+<p>Le jeu propose quatre niveaux : Facile (environ 40 chiffres donnés), Moyen (environ 32), Difficile (environ 27) et Expert, dit « très difficile » (environ 22). Tous sont ouverts dès le début : vous pouvez jouer directement au niveau qui vous convient. Facile et Moyen se résolvent sans deviner ; à partir de Difficile, il faut réfléchir quelques coups à l’avance.</p>
+<h3>Défier un ami avec la même grille</h3>
+<p>Une fois la grille résolue, vous pouvez envoyer à un ami, sur WhatsApp, exactement la même grille avec votre temps, ou simplement copier le lien. Il la joue à son tour et voit qui a été le plus rapide. Si vous avez utilisé des indices, ils sont mentionnés dans le message.</p>
+<h3>Défi du jour et progression</h3>
+<p>Le défi du jour est le même pour tous les joueurs et change chaque jour. Quand vous le résolvez, votre série de jours augmente. Votre progression et vos records restent uniquement sur ce téléphone, sans inscription.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Combien de chiffres y a-t-il dans un sudoku moyen ?</summary><p>Environ 32 sur 81. Une grille facile en compte environ 40, une grille difficile environ 27.</p></details>
+  <details><summary>Faut-il deviner au sudoku moyen ?</summary><p>Non. Chaque grille moyenne est vérifiée et se résout jusqu’au bout par des étapes logiques uniquement.</p></details>
+  <details><summary>Combien de temps faut-il pour résoudre un sudoku moyen ?</summary><p>La plupart des joueurs mettent entre 10 et 25 minutes. Votre record est enregistré sur votre téléphone.</p></details>
+  <details><summary>Peut-on imprimer un sudoku moyen ?</summary><p>Oui, sur la page des sudokus à imprimer : choisissez « Moyen » et jusqu’à 6 grilles par page, avec une page de solutions.</p></details>
+  <details><summary>La grille est-elle conservée si je quitte la page ?</summary><p>Oui. La grille est enregistrée sur votre téléphone, et à votre retour elle vous attend exactement là où vous vous étiez arrêté.</p></details>
+  <details><summary>Quelle est la différence entre un sudoku facile et un sudoku moyen ?</summary><p>Dans une grille facile, il y a presque toujours une case à remplir tout de suite, et environ 40 chiffres sont donnés. En moyen, il y en a environ 32 et il faut parfois chercher le seul emplacement possible d’un chiffre, carré après carré.</p></details>
+</section>
+<!--/seo-txt-->

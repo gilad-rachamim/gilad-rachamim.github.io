@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "yeladim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "yeladim_fr",
+ "title": "Épargne enfant : combien chacun aura à 18 ans | Les outils de Gilad Rachamim",
+ "description": "Épargne enfant : saisissez vos enfants et le montant mensuel, et voyez la somme de chacun à 18 ans. Gratuit, sans inscription ni publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment calculer ce que l’enfant aura à 18 ans ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Indiquez l’âge de l’enfant, la somme mensuelle, le montant déjà épargné et le rendement supposé. La calculette affiche la somme à 18, 21 ou 25 ans.\"}}, {\"@type\": \"Question\", \"name\": \"Quel rendement indiquer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le rendement n’est qu’une hypothèse, et personne ne le connaît à l’avance. 0 % revient à une tirelire à la maison. Essayez plusieurs valeurs.\"}}, {\"@type\": \"Question\", \"name\": \"La calculette recommande-t-elle où épargner ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C’est une calculette, pas un conseil. Pour savoir où épargner et dans quelle filière, voyez avec la banque ou un conseiller agréé.\"}}, {\"@type\": \"Question\", \"name\": \"Les chiffres sont-ils conservés chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Ils sont conservés uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce que « Hisakhon lekol yeled » ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un programme du Bitouah Leoumi qui verse chaque mois une somme en épargne pour chaque enfant jusqu’à 18 ans. Les parents peuvent ajouter un versement pris sur les allocations familiales.\"}}, {\"@type\": \"Question\", \"name\": \"Quel rendement saisir dans la calculette ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aucun rendement n’est garanti. Vous pouvez tester plusieurs scénarios, par exemple 2 %, 4 % et 6 %, pour voir la fourchette.\"}}]}</script>",
+ "og_title": "Épargne enfant : la somme de chacun à 18 ans",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Épargne pour les enfants",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Épargne enfant : la somme de chacun à 18 ans</h1>
+  <p class="sub">Combien mettre par mois pour chaque enfant, et combien l’attendra quand il sera grand. Une petite somme sur des années devient une grande.</p>
+</header>
+
+<div class="tool" id="yeladim">
+  <section class="box">
+    <h2>Combien on met</h2>
+    <div class="field" style="margin-top:.6rem"><span class="label">Comment répartir</span>
+      <div class="seg" id="y-mode" role="group" aria-label="Comment répartir">
+        <button type="button" data-m="each" aria-pressed="true">Un montant par enfant</button>
+        <button type="button" data-m="split" aria-pressed="false">Un seul montant, parts égales</button>
+      </div>
+    </div>
+    <div class="field" id="y-total-wrap" style="margin-top:.7rem" hidden><label for="y-total">Combien par mois pour tous ensemble (₪)</label><input id="y-total" class="num-in" type="text" inputmode="decimal" placeholder="300"></div>
+    <div class="grid2" style="margin-top:.7rem">
+      <div class="field"><label for="y-rate">Rendement annuel (%)</label><input id="y-rate" class="num-in" type="text" inputmode="decimal" placeholder="4"></div>
+      <div class="field"><label for="y-age">Jusqu’à l’âge de</label><select id="y-age"><option>18</option><option>21</option><option>25</option></select></div>
+    </div>
+    <p class="note" style="margin-top:.4rem">Le rendement n’est qu’une hypothèse. 0 % = tirelire à la maison. Personne ne sait à l’avance quel sera le vrai rendement.</p>
+  </section>
+
+  <section class="box">
+    <h2>Les enfants <small id="y-month-sum"></small></h2>
+    <p class="note">Prénom, âge actuel, montant déjà épargné et montant mensuel.</p>
+    <div class="lrows" id="y-kids"></div>
+    <button class="add" type="button" id="y-add">+ Un autre enfant</button>
+  </section>
+
+  <section class="sum" aria-live="polite">
+    <div class="lbl" id="y-lbl">Tous ensemble, à leurs 18 ans</div>
+    <div class="big" id="y-big">₪0</div>
+    <div class="sub2" id="y-sub"></div>
+    <div class="ykids" id="y-res"></div>
+  </section>
+
+  <div class="local-note"><span class="ic2">ℹ️</span><span>L’État verse chaque mois une petite somme pour chaque enfant dans le programme « Hisakhon lekol yeled » (épargne pour chaque enfant) du Bitouah Leoumi, et vous pouvez y ajouter. Inutile de saisir cet argent ici, sauf si vous voulez voir le tableau complet.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Enregistré uniquement sur votre téléphone.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-wipe="yeladim">Effacer du téléphone</button></div>
+</div>
+
+<p class="not-advice"><b>C’est une calculette, pas un conseil.</b> Où épargner et dans quelle filière : voyez avec la banque ou un conseiller agréé.</p>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Épargne enfants : application Android à télécharger gratuitement</h2>
+  <div class="ap-card ap-one" style="--ap:#c2410c">
+    <img src="/assets/apps/icon-yeladim-96.webp" srcset="/assets/apps/icon-yeladim-96.webp 1x, /assets/apps/icon-yeladim-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Icône de l’application Épargne enfants">
+    <p>Argent de poche hebdomadaire, objectifs et intérêts composés</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.yeladim&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dyeladim_app" target="_blank" rel="noopener" data-app-dl="yeladim" data-mv="app_yeladim_tool" aria-label="Télécharger sur Google Play : Épargne enfants"><span aria-hidden="true">▶</span> Télécharger sur Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Combien épargner pour les enfants chaque mois</h2>
+  <p>Une petite somme sur des années devient une grande. La calculette convient aux parents de jeunes enfants qui veulent savoir ce qui attendra l’enfant quand il sera grand, aux grands-parents qui veulent ouvrir une épargne pour leurs petits-enfants, et à ceux qui épargnent déjà et veulent voir le tableau.</p>
+  <h3>Comment l’utiliser</h3>
+  <p>Choisissez la répartition : un montant séparé par enfant, ou un seul montant partagé à parts égales. Indiquez la somme mensuelle et le rendement annuel supposé. Pour chaque enfant : prénom, âge actuel, montant déjà épargné et montant mensuel. Choisissez jusqu’à quel âge vous épargnez : 18, 21 ou 25 ans. La calculette montre la somme de chaque enfant, et de tous ensemble.</p>
+  <h3>Sur le rendement</h3>
+  <p>Le rendement n’est qu’une hypothèse. Personne ne sait à l’avance quel sera le vrai rendement. Zéro pour cent, c’est comme une tirelire à la maison : ce que vous mettez est ce que vous aurez. Essayez plusieurs chiffres et voyez l’ampleur de la différence sur des années.</p>
+  <h3>L’épargne « Hisakhon lekol yeled » de l’État</h3>
+  <p>L’État verse chaque mois une petite somme pour chaque enfant dans le programme « Hisakhon lekol yeled » du Bitouah Leoumi, et vous pouvez y ajouter. Il n’est pas obligatoire de saisir cet argent dans la calculette, sauf si vous voulez voir le tableau complet.</p>
+  <p>C’est une calculette, pas un conseil. Pour savoir où épargner et dans quelle filière, voyez avec la banque ou un conseiller agréé. Les chiffres sont enregistrés uniquement sur votre téléphone, et la calculette est gratuite et sans inscription. Envie d’épargner avec les enfants pour un seul objectif ? Il y a aussi « Le défi familial ».</p>
+  <h3>Ce que font les intérêts composés sur l’épargne d’un enfant</h3>
+  <p>Quand on épargne dès le plus jeune âge, le temps fait l’essentiel du travail : les gains de chaque année s’ajoutent au capital et rapportent à leur tour l’année suivante. La même somme mensuelle commencée à la naissance s’accumule donc bien plus que si elle commence à dix ans. En Israël il existe aussi le programme « Hisakhon lekol yeled » du Bitouah Leoumi, auquel on peut ajouter un versement pris sur les allocations familiales. L’outil est une calculette, pas un conseil : le rendement réel varie.</p>
+  <h3>Pourquoi commencer tôt</h3>
+  <p>Dans l’épargne pour les enfants, le temps fait l’essentiel du travail. Une somme versée quand l’enfant a un an travaille dix-sept ans jusqu’à 18 ans ; une somme versée à 15 ans ne travaille que trois ans. Un petit versement commencé tôt peut ainsi atteindre un montant proche de celui d’un gros versement commencé tard. La calculette le montre : entrez la même somme mensuelle pour un petit et un grand, et voyez la différence.</p>
+  <h3>Même versement, somme différente pour chaque enfant</h3>
+  <p>Une famille qui met chaque mois la même somme pour chaque enfant verra le plus jeune atteindre un montant plus élevé que son aîné, simplement parce qu’il a plus d’années d’épargne. Si vous voulez que tous les enfants arrivent à un montant proche, essayez dans la calculette un versement plus élevé pour l’aîné et voyez le résultat aussitôt.</p>
+  <h3>Ce que la calculette ne fait pas</h3>
+  <p>La calculette ne recommande ni caisse, ni filière, ni maison de placement, et ce n’est pas un conseil en investissement. Le rendement que vous saisissez est votre hypothèse ; en réalité il varie d’une année à l’autre et peut même être négatif. Son seul but : donner une image simple des ordres de grandeur pour décider combien mettre chaque mois. Tout est gratuit, sans inscription et sans publicité.</p>
+  <h3>Astuce : mettre à jour une fois par an</h3>
+  <p>Une fois par an, par exemple à l’anniversaire de chaque enfant, ouvrez la calculette et mettez à jour le montant déjà accumulé et le versement mensuel. Vous verrez si vous êtes en bonne voie pour atteindre l’objectif fixé, et s’il faut ajouter un peu ou continuer comme avant. Même un petit changement du versement, fait tôt, finit par représenter une somme importante quand l’enfant grandit.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment calculer ce que l’enfant aura à 18 ans ?</summary><p>Indiquez l’âge de l’enfant, la somme mensuelle, le montant déjà épargné et le rendement supposé. La calculette affiche la somme à 18, 21 ou 25 ans.</p></details>
+  <details><summary>Quel rendement indiquer ?</summary><p>Le rendement n’est qu’une hypothèse, et personne ne le connaît à l’avance. 0 % revient à une tirelire à la maison. Essayez plusieurs valeurs.</p></details>
+  <details><summary>La calculette recommande-t-elle où épargner ?</summary><p>Non. C’est une calculette, pas un conseil. Pour savoir où épargner et dans quelle filière, voyez avec la banque ou un conseiller agréé.</p></details>
+  <details><summary>Les chiffres sont-ils conservés chez vous ?</summary><p>Non. Ils sont conservés uniquement sur votre téléphone.</p></details>
+  <details><summary>Qu’est-ce que « Hisakhon lekol yeled » ?</summary><p>Un programme du Bitouah Leoumi qui verse chaque mois une somme en épargne pour chaque enfant jusqu’à 18 ans. Les parents peuvent ajouter un versement pris sur les allocations familiales.</p></details>
+  <details><summary>Quel rendement saisir dans la calculette ?</summary><p>Aucun rendement n’est garanti. Vous pouvez tester plusieurs scénarios, par exemple 2 %, 4 % et 6 %, pour voir la fourchette.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Épargne pour les enfants : combien mettre par mois pour chacun, et combien il aura à 18 ans. Outil gratuit}}

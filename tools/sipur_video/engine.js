@@ -12,7 +12,7 @@
     A.ell(c, 0, 2, 100, 14, 'rgba(0,0,0,.22)');
     A.P(c, 'M-82 -50 L82 -50 L62 0 L-62 0 Z', '#2f86d6'); A.ell(c, 0, -50, 82, 20, '#7cc0ff'); A.ell(c, 0, -52, 66, 13, '#8a4f22');
     for (let i = 0; i < 12; i++) A.ell(c, -48 + (i * 37) % 98, -60 - (i % 3) * 6, 12, 9, i % 2 ? '#b9712f' : '#9b5a26');
-    A.ell(c, -2, -24, 14, 11, '#fff'); [-16, 0, 14].forEach(x => A.ell(c, x, -38, 5, 6, '#fff'));
+    if (o.bread) { A.ell(c, -36, -66, 40, 22, '#d99a45'); A.ell(c, 32, -68, 42, 23, '#e3a852'); A.ell(c, -2, -84, 36, 20, '#eab868'); [-12, 0, 12].forEach(d => A.line(c, [d - 4, -96, d + 4, -76], '#a86a22', 4)); } else { A.ell(c, -2, -24, 14, 11, '#fff'); [-16, 0, 14].forEach(x => A.ell(c, x, -38, 5, 6, '#fff')); }
     c.restore();
   }
   function donkey(c, o) {
@@ -124,6 +124,7 @@
     const o = Object.assign({}, it, { x, y, t });
     switch (it.k) {
       case 'baby': return A.baby(c, o);
+      case 'sandals': return A.sandals(c, o);
       case 'teiva': return A.teiva(c, o);
       case 'reeds': return A.reeds(c, o);
       case 'pot': return A.pot(c, o);
@@ -145,9 +146,20 @@
       case 'basket': return basket(c, o);
       case 'chair': return chair(c, o);
       case 'chanukiah': return chanukiah(c, o);
+      case 'gedi': return A.gedi(c, o);
+      case 'tzon': return A.tzon(c, o);
+      case 'mateh': return A.mateh(c, o);
+      case 'sneh': return A.sneh(c, o);
+      case 'beer': return A.beer(c, o);
+      case 'choshen': return A.breastplate(c, o);
+      case 'arisa': return A.arisa(c, o);
+      case 'kubiyot': return A.kubiyot(c, o);
+      case 'lapid': return A.lapid(c, x, y, it.s || 1, t, it.ph || 0);
       case 'q': return bigq(c, o, t);
       case 'camel': return A.camel(c, x, y, it.s || 1, t, it.ph || 0);
       case 'wagon': return A.wagon(c, x, y, it.s || 1, t);
+      case 'mita': case 'shikul': o.mouth = it.talk ? mouth : 0; return A[it.k](c, o);
+      case 'banim12': case 'mapa': case 'dubi': case 'buba': case 'arye': case 'ayala': case 'zeev': case 'sira': case 'lechem': case 'nerot11': case 'ner': return A[it.k](c, o);
       default:
         o.mouth = it.talk ? mouth : 0; o.walk = it.from != null && k < 0.55; o.phase = it.phase != null ? it.phase : Math.abs(it.x || 0) / 97;
         return A.person(c, it.k, o);
@@ -159,7 +171,7 @@
     const V = D.vertical, base = (V ? 1.3 : 1) * W / (V ? 1080 : 1920), vx = V ? 0.55 : 1;
     const m = sh.cam || [0, 1.05, 0, 1.15], e = ease(clamp(k, 0, 1));
     const camx = (m[0] + (m[2] - m[0]) * e) * vx, zr = m[1] + (m[3] - m[1]) * e;
-    const fy = (V ? 1330 : 880) * H / (V ? 1920 : 1080) + (zr - 1) * 190 * base + (sh.dy || 0) * (V ? 0 : 1) * W / 1920;
+    const fy = (V ? 1330 : 840) * H / (V ? 1920 : 1080) + (zr - 1) * (V ? 190 : 120) * base + (sh.dy || 0) * (V ? 0 : 1) * W / 1920;
     const bg = A.BG[sh.bg || 'shulchan'];
     const layer = (par, zk, fn) => {
       const z = (1 + (zr - 1) * zk) * base, lx = camx * par;
@@ -167,9 +179,9 @@
       fn({ l: lx - W / 2 / z - 20, r: lx + W / 2 / z + 20, t: -fy / z - 20, b: (H - fy) / z + 20 });
       c.restore();
     };
-    layer(0.4, 0.5, v => bg.back(c, v, t));
-    layer(1, 1, v => { bg.mid(c, v, t); (sh.a || []).forEach(it => item(c, it, t, k, mouth, vx)); });
-    layer(1.25, 1.15, v => bg.front(c, v, t));
+    if (!sh.nobg) layer(0.4, 0.5, v => bg.back(c, v, t));
+    layer(1, 1, v => { if (!sh.nobg) bg.mid(c, v, t); (sh.a || []).forEach(it => item(c, it, t, k, mouth, vx)); });
+    if (!sh.nobg) layer(1.25, 1.15, v => bg.front(c, v, t));
     if (sh.dream) { const g = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.85); g.addColorStop(0, 'rgba(255,235,180,0)'); g.addColorStop(1, 'rgba(255,225,150,.75)'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
   }
 
@@ -181,22 +193,27 @@
   function block(c, text, x, y, px, maxw, col, stroke) {
     c.save(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(px);
     let lines = wrap(c, text, maxw);
+    if (lines.length > 1) { let lo = maxw * 0.4, hi = maxw; const n0 = lines.length; for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (wrap(c, text, mid).length <= n0) hi = mid; else lo = mid; } lines = wrap(c, text, hi); }
     lines.forEach((l, i) => stroked(c, l, x, y + (i - (lines.length - 1) / 2) * px * 1.12, col, px * 0.2, stroke));
     c.restore(); return lines.length * px * 1.12;
   }
+  /* נקודה/פסיק אחרי ו' נראים כמו ן': רק למילים כאלה ריווח אותיות רחב יותר (בלי רווח) */
+  const spacing = (w, px) => Math.round(px * (/ו[.,]"?$/.test(w) ? 0.11 : 0.05)) + 'px';
+  const sh = w => w;  /* פיסוק ומירכאות צמודים למילה; ההפרדה מ-ו' נעשית בריווח אותיות (letterSpacing), לא ברווח */
   function caption(c, W, H, t) {
     const cap = D.caps.find(q => t >= q.t0 && t < q.t1); if (!cap) return;
-    let px = D.vertical ? 98 : 100; const y = D.vertical ? 1540 : 985;
+    let px = D.vertical ? 98 : (cap.intro ? 120 : 92); const y = D.vertical ? 1540 : (cap.intro ? 1000 : 1005);
     c.save(); c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
-    const meas = () => { c.font = FONT(px); const sp = px * 0.3, ws = cap.words.map(w => c.measureText(w.w).width); return { sp, ws, tot: ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1) }; };
+    const meas = () => { c.font = FONT(px); const sp = px * 0.3, ws = cap.words.map(w => { c.letterSpacing = spacing(w.w, px); return c.measureText(sh(w.w)).width; }); return { sp, ws, tot: ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1) }; };
     let m = meas(); while (m.tot > W * 0.9 && px > 40) { px -= 4; m = meas(); }
     let x = W / 2 + m.tot / 2;
     const pop = 1 + 0.07 * (1 - clamp((t - cap.t0) / 0.14, 0, 1));
     c.translate(W / 2, y); c.scale(pop, pop); c.translate(-W / 2, -y);
     cap.words.forEach((w, i) => {
       const on = t >= w.t0 && (t < w.t1 || i === cap.words.length - 1);
-      if (on) { c.fillStyle = '#ff2e74'; c.beginPath(); c.roundRect(x - m.ws[i] - 14, y - px * 0.66, m.ws[i] + 28, px * 1.32, 24); c.fill(); }
-      stroked(c, w.w, x, y, on ? '#ffe600' : '#ffffff', px * 0.2);
+      if (on) { c.fillStyle = '#6a1bd0'; c.beginPath(); c.roundRect(x - m.ws[i] - 14, y - px * 0.66, m.ws[i] + 28, px * 1.32, 24); c.fill(); }
+      c.letterSpacing = spacing(w.w, px);
+      stroked(c, sh(w.w), x, y, on ? '#ffe600' : '#ffffff', px * 0.2);
       x -= m.ws[i] + m.sp;
     });
     c.restore();
@@ -212,20 +229,45 @@
   }
   function band(c, W, y, h, a) { const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(75,20,140,0)'); g.addColorStop(0.2, `rgba(75,20,140,${a})`); g.addColorStop(0.8, `rgba(200,30,120,${a})`); g.addColorStop(1, 'rgba(200,30,120,0)'); c.fillStyle = g; c.fillRect(0, y, W, h); }
 
+  /* שורה אחת שמתכווצת עד שנכנסת ברוחב (בלי שבירת שורה) */
+  function line1(c, text, x, y, px, maxw, col, stroke) {
+    c.save(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = FONT(px); while (c.measureText(text).width > maxw && px > 30) { px -= 4; c.font = FONT(px); }
+    stroked(c, text, x, y, col, px * 0.2, stroke); c.restore(); return px;
+  }
+  function burst(c, W, H, t, cx0, cy0, col) {
+    c.save(); c.translate(cx0, cy0); c.rotate(t * 0.1); c.fillStyle = col;
+    for (let i = 0; i < 16; i++) { const a = i * TAU / 16; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 2400, Math.sin(a) * 2400); c.lineTo(Math.cos(a + TAU / 32) * 2400, Math.sin(a + TAU / 32) * 2400); c.closePath(); c.fill(); }
+    c.restore();
+  }
   function openCard(c, W, H, t) {
     const o = D.open, V = D.vertical;
-    scene(c, W, H, o.shot, t / o.t1, t, 0);
-    const y = V ? 1520 : 900;
-    band(c, W, y - (V ? 330 : 220), V ? 660 : 440, 0.9);
-    const pop = 1 + 0.12 * (1 - ease(clamp(t / 0.35, 0, 1)));
-    c.save(); c.translate(W / 2, y); c.scale(pop, pop);
-    block(c, o.q, 0, 0, V ? 150 : 140, W * 0.94, '#ffe600'); c.restore();
-    if (o.tag) block(c, o.tag, V ? W / 2 : W - 440, V ? 250 : 130, V ? 120 : 96, V ? W * 0.9 : 800, '#ffffff', '#d6246e');
+    const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#ffd400'); g.addColorStop(0.5, '#ff8a1f'); g.addColorStop(1, '#ff2e74'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    burst(c, W, H, t, W / 2, H * 0.62, 'rgba(255,255,255,.17)');
+    const r = A.rnd(9); for (let i = 0; i < 40; i++) { c.save(); c.globalAlpha = 0.35 + 0.35 * Math.sin(t * 3 + i); A.star5(c, r() * W, r() * H, 8 + r() * 16, '#ffffff'); c.restore(); }
+    scene(c, W, H, Object.assign({}, o.shot, { nobg: true, dy: 40, cam: [0, 0.75, 0, 0.78] }), t / o.t1, t, 0);
+    const pop = 1 + 0.1 * (1 - ease(clamp(t / 0.35, 0, 1)));
+    if (o.tag) line1(c, o.tag, W / 2, V ? 250 : 215, V ? 130 : 130, W * 0.94, '#ffffff', '#5b1fb0');
+    const qy = V ? 560 : 350;
+    c.save(); c.translate(W / 2, qy); c.scale(pop, pop);
+    line1(c, o.q, 0, 0, V ? 150 : 170, W * 0.82, '#ffe600', '#5b1fb0'); c.restore();
   }
   function endCard(c, W, H, t) {
     const o = D.end, V = D.vertical, u = t - o.t0;
     const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#5b1fb0'); g.addColorStop(0.55, '#d6246e'); g.addColorStop(1, '#ff8a1f'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     const r = A.rnd(4); for (let i = 0; i < 70; i++) { c.save(); c.globalAlpha = 0.25 + 0.2 * Math.sin(t * 2 + i); A.star5(c, r() * W, r() * H, 8 + r() * 18, '#fff3a8'); c.restore(); }
+    if (o.more) {  /* כרטיס סיום מלא, כל שורה גדולה (מעל 6% מגובה הפריים) ושוליים של לפחות 6% */
+      const Y = V ? [330, 560, 760, 1050, 1250, 1450, 1650] : [95, 230, 440, 640, 700, 775, 925];
+      const mw = W * 0.8;
+      line1(c, o.more, W / 2, Y[0], V ? 130 : 130, mw, '#ffe600', '#241047');
+      if (o.table) { line1(c, 'שאלה לשולחן השבת:', W / 2, Y[1], V ? 84 : 100, mw, '#ffffff', '#241047'); block(c, o.table, W / 2, Y[2], V ? 100 : 104, mw, '#ffe600', '#241047'); }
+      line1(c, o.next || o.sub, W / 2, Y[3], V ? 90 : 100, mw, '#ffffff', '#241047');
+      line1(c, o.parents, W / 2, Y[5], V ? 76 : 96, mw, '#ffffff', '#241047');
+      const url = o.url || 'hakelim.com', ph = V ? 130 : 130; c.font = FONT(76, 800); const pw = Math.max(760, c.measureText(url).width + 120);
+      c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(W / 2 - pw / 2, Y[6] - ph / 2, pw, ph, ph / 2); c.fill();
+      c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(76, 800); c.fillStyle = '#3a1768'; c.fillText(url, W / 2, Y[6] + 4); c.restore();
+      return;
+    }
     if (o.more_at != null && u >= o.more_at) {
       block(c, 'עוד סיפור לשבת', W / 2, V ? 600 : 260, V ? 150 : 160, W * 0.92, '#ffe600');
       block(c, 'להורים: המקורות ועוד סיפורים באתר', W / 2, V ? 1000 : 560, V ? 90 : 100, W * 0.92, '#ffffff');
@@ -241,9 +283,9 @@
 
   /* כתובת צרובה: הסרטון מסתובב בווטסאפ בלי הדף, וכך חוזרים אלינו */
   function mark(c, W) {
-    const V = D.vertical, px = V ? 56 : 68;
+    const V = D.vertical, px = V ? 56 : 92;
     c.save(); c.direction = 'ltr'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = FONT(px, 800);
-    const w = c.measureText(D.mark).width, x = 28, y = V ? 96 : 52;
+    const w = c.measureText(D.mark).width, x = V ? 28 : W - w - 68, y = V ? 96 : 64;
     c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(x, y - px * 0.8, w + 40, px * 1.6, px * 0.8); c.fill();
     c.fillStyle = '#3a1768'; c.fillText(D.mark, x + 20, y + 2); c.restore();
   }
@@ -255,7 +297,10 @@
   function paint(c, W, H, key, t, mouth) {
     if (key === 'open') openCard(c, W, H, t);
     else if (key === 'end') endCard(c, W, H, t);
-    else { const s = D.shots[key]; scene(c, W, H, s, (t - s.t0) / (s.t1 - s.t0), t, mouth); }
+    else {
+      const s = D.shots[key]; scene(c, W, H, s, (t - s.t0) / (s.t1 - s.t0), t, mouth);
+      if (s.banner) { const V = D.vertical; { const bx = V ? W / 2 : W * 0.36, by = V ? 240 : 212, px = V ? 100 : 84; c.save(); c.font = FONT(px); const bw = Math.min(W * 0.56, c.measureText(s.banner).width + 90); c.fillStyle = 'rgba(91,31,176,.94)'; c.beginPath(); c.roundRect(bx - bw / 2, by - px * 0.75, bw, px * 1.5, px * 0.75); c.fill(); c.restore(); line1(c, s.banner, bx, by, px, bw - 70, '#ffffff', '#d6246e'); } }
+    }
   }
 
   window.draw = n => {
@@ -264,35 +309,49 @@
     const t0 = key === 'open' ? 0 : key === 'end' ? D.end.t0 : D.shots[key].t0;
     cx.clearRect(0, 0, W, H);
     paint(cx, W, H, key, t, mouth);
-    if (t0 > 0 && t - t0 < 0.3) {
+    if (false) {
       const pk = frameAt(cx, W, H, t0 - 0.001);
       ox.clearRect(0, 0, W, H); paint(ox, W, H, pk, t0 - 0.001, 0);
       cx.save(); cx.globalAlpha = 1 - ease((t - t0) / 0.3); cx.drawImage(off, 0, 0); cx.restore();
     }
     sparkle(cx, W, H, t);
-    if (key !== 'open' && key !== 'end' && t - D.open.t1 >= 0.3) caption(cx, W, H, t);
+    if (key === 'open' ? true : (key !== 'end' && t - D.open.t1 >= 0.3)) caption(cx, W, H, t);
     if (D.mark && key !== 'end') mark(cx, W);
+  };
+  /* שוליים בטוחים: רוחב הכתובית הרחבה ביותר ביחס לרוחב המסך (אחרי הקטנת הגופן) */
+  window.capFits = () => {
+    const W = cv.width, c = cx; let worst = 0;
+    c.save(); c.direction = 'rtl';
+    D.caps.forEach(cap => { let px = D.vertical ? 98 : (cap.intro ? 120 : 92); const meas = () => { c.font = FONT(px); return cap.words.reduce((a, w) => a + c.measureText(sh(w.w)).width, 0) + px * 0.3 * (cap.words.length - 1); };
+      c.letterSpacing = Math.round(px * 0.05) + 'px'; let m = meas(); while (m > W * 0.9 && px > 40) { px -= 4; m = meas(); } worst = Math.max(worst, (m + 28) / W); });
+    c.restore(); return worst;
   };
   window.jpg = n => { window.draw(n); return cv.toDataURL('image/jpeg', 0.92).slice(23); };
 
-  window.sheet = (frames, cols, tw) => {
+  window.sheet = (frames, cols, tw, labels) => {
     const th = Math.round(tw * cv.height / cv.width), s = document.createElement('canvas'); s.width = cols * tw; s.height = Math.ceil(frames.length / cols) * th;
     const c = s.getContext('2d');
-    frames.forEach((n, i) => { window.draw(n); const x = (i % cols) * tw, y = Math.floor(i / cols) * th; c.drawImage(cv, x, y, tw, th); c.fillStyle = '#000'; c.fillRect(x, y, 44, 22); c.fillStyle = '#fff'; c.font = '16px sans-serif'; c.fillText(String(i), x + 6, y + 17); c.strokeStyle = '#000'; c.strokeRect(x, y, tw, th); });
+    frames.forEach((n, i) => { window.draw(n); const x = (i % cols) * tw, y = Math.floor(i / cols) * th; c.drawImage(cv, x, y, tw, th); c.fillStyle = '#000'; c.fillRect(x, y, 64, 34); c.fillStyle = '#fff'; c.font = '26px sans-serif'; c.fillText(String(labels ? labels[i] : i), x + 8, y + 26); c.strokeStyle = '#000'; c.strokeRect(x, y, tw, th); });
     return s.toDataURL('image/jpeg', 0.8).slice(23);
   };
 
   window.thumb = th => {
     const W = 1280, H = 720, s = document.createElement('canvas'); s.width = W; s.height = H; const c = s.getContext('2d');
     D.vertical = false;
-    c.save(); c.filter = 'saturate(1.55) contrast(1.08) brightness(1.05)';
-    const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; scene(tmp.getContext('2d'), W, H, th.shot, 1, 1.3, 0); c.drawImage(tmp, 0, 0); c.restore();
-    const g = c.createLinearGradient(W, 0, W * 0.4, 0); g.addColorStop(0, 'rgba(70,10,160,.96)'); g.addColorStop(0.7, 'rgba(210,20,110,.75)'); g.addColorStop(1, 'rgba(210,20,110,0)'); c.fillStyle = g; c.fillRect(W * 0.4, 0, W * 0.6, H);
-    const draw = (txt, y, px, col) => { c.save(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; let p = px; c.font = FONT(p); while (c.measureText(txt).width > 660) { p -= 4; c.font = FONT(p); } stroked(c, txt, 910, y, col, p * 0.22, '#16052e'); c.restore(); };
-    draw(th.title[0], 190, 260, '#ffe600'); draw(th.title[1], 430, 220, '#ffffff');
-    c.save(); c.translate(950, 600); c.rotate(-0.06); c.fillStyle = '#00c853'; c.strokeStyle = '#fff'; c.lineWidth = 10; c.beginPath(); c.roundRect(-220, -68, 440, 136, 36); c.fill(); c.stroke(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(th.pill ? 78 : 100); c.fillStyle = '#fff'; c.fillText(th.pill || 'בחינם!', 0, 6); c.restore();
-    if (th.free) { c.save(); c.translate(450, 92); c.rotate(-0.09); c.fillStyle = '#ffe600'; c.strokeStyle = '#16052e'; c.lineWidth = 10; c.beginPath(); c.roundRect(-128, -54, 256, 108, 30); c.fill(); c.stroke(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(68); c.fillStyle = '#16052e'; c.fillText('בחינם!', 0, 6); c.restore(); }
-    if (!th.free) { c.save(); c.direction = 'ltr'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(56, 900); c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(24, 24, 400, 88, 44); c.fill(); c.fillStyle = '#3a1768'; c.fillText('hakelim.com', 224, 71); c.restore(); }
+    const g0 = c.createLinearGradient(0, 0, W, H); g0.addColorStop(0, '#ffd400'); g0.addColorStop(1, '#ff7a1f'); c.fillStyle = g0; c.fillRect(0, 0, W, H);
+    const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const tc = tmp.getContext('2d');
+    const acts = (th.shot.a || []).filter(a => a.k !== 'q'); const xs = acts.map(a => a.x || 0);
+    const mean = xs.reduce((a, b) => a + b, 0) / (xs.length || 1), dev = Math.max(...xs.map(x => Math.abs(x - mean)), 1);
+    const zt = Math.max(0.7, Math.min(1.15, 300 / (dev + 240)));
+    const sh = Object.assign({}, th.shot, { a: acts, dy: -20, cam: [mean + (640 - 350) / zt, zt, mean + (640 - 350) / zt, zt] });
+    c.save(); c.filter = 'saturate(1.4) contrast(1.06)'; scene(tc, W, H, sh, 1, 1.3, 0); c.drawImage(tmp, 0, 0); c.restore();
+    c.fillStyle = '#3a1768'; c.fillRect(700, 0, 580, H);
+    c.fillStyle = '#ffe600'; c.fillRect(700, 0, 12, H);
+    const fit = (txt, px, maxw) => { c.font = FONT(px); while (c.measureText(txt).width > maxw && px > 40) { px -= 4; c.font = FONT(px); } return px; };
+    const draw = (txt, y, px, col, stroke) => { c.save(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; const p = fit(txt, px, 530); stroked(c, txt, 990, y, col, p * 0.14, stroke || '#16052e'); c.restore(); };
+    draw(th.parasha || 'פרשת שמות', 190, 190, '#ffffff'); draw(th.kids || 'לילדים', 360, 230, '#ffe600');
+    c.save(); c.translate(990, 540); c.fillStyle = '#00a844'; c.strokeStyle = '#ffffff'; c.lineWidth = 8; c.beginPath(); c.roundRect(-230, -62, 460, 124, 40); c.fill(); c.stroke(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(84); c.fillStyle = '#fff'; c.fillText(th.chapter || '', 0, 6); c.restore();
+    c.save(); c.translate(990, 660); c.fillStyle = '#ff2e74'; c.beginPath(); c.roundRect(-190, -40, 380, 80, 30); c.fill(); c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(58); c.fillStyle = '#fff'; c.fillText('בחינם!', 0, 4); c.restore();
     return s.toDataURL('image/jpeg', 0.93).slice(23);
   };
 

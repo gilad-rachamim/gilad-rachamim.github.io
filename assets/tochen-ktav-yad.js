@@ -3,7 +3,9 @@
 // כך שחתימה שיצרתם כאן מוכנה גם לחתימה על מסמך וגם לחתימת המייל.
 (function () {
   'use strict';
-  var TOOL = 'ktav_yad', SIGS = 'chatima-sigs', STATE = 'hk_ktav_yad_v1', MAIL = 'hk_chatimat_mail_v1';
+  var LANG = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2);
+  function L(o) { return o[LANG] || o.he; }
+  var TOOL = 'ktav_yad', SIGS = 'chatima-sigs', STATE = 'hk_ktav_yad_v1' + (LANG === 'he' ? '' : '_' + LANG), MAIL = 'hk_chatimat_mail_v1';
   var $ = function (id) { return document.getElementById(id); };
   var HE = /[֐-׿]/;
   var STYLES = [
@@ -12,15 +14,15 @@
     { id: 'sa', label: 'Sacramento', fam: '"KY Sacramento"', size: 66, slant: 0, fl: true, latin: true },
     { id: 'al', label: 'Allura', fam: '"KY Allura"', size: 66, slant: 0, fl: false, latin: true },
     { id: 'md', label: 'Mr Dafoe', fam: '"KY Mr Dafoe"', size: 62, slant: 0, fl: true, latin: true },
-    { id: 'am', label: 'כתב יד דק', fam: '"KY Amatic"', size: 66, slant: -0.18, fl: true, he: true, latin: true, w: 700 },
-    { id: 'ka', label: 'כתב יד מודגש', fam: '"KY Karantina"', size: 64, slant: -0.2, fl: false, he: true, latin: true, w: 700 },
-    { id: 'ra', label: 'כתב רש״י', fam: '"KY Rashi"', size: 50, slant: -0.12, fl: true, he: true },
-    { id: 'dv', label: 'דוד נטוי', fam: '"KY David"', size: 50, slant: -0.25, fl: false, he: true, latin: true, w: 700 },
-    { id: 'am2', label: 'כתב יד עם קו', fam: '"KY Amatic"', size: 70, slant: -0.28, fl: true, he: true, latin: true, w: 400, line: true }
+    { id: 'am', label: L({ he: 'כתב יד דק', fr: 'Écriture fine' }), fam: '"KY Amatic"', size: 66, slant: -0.18, fl: true, he: true, latin: true, w: 700 },
+    { id: 'ka', label: L({ he: 'כתב יד מודגש', fr: 'Écriture épaisse' }), fam: '"KY Karantina"', size: 64, slant: -0.2, fl: false, he: true, latin: true, w: 700 },
+    { id: 'ra', label: L({ he: 'כתב רש״י', fr: 'Écriture Rachi' }), fam: '"KY Rashi"', size: 50, slant: -0.12, fl: true, he: true },
+    { id: 'dv', label: L({ he: 'דוד נטוי', fr: 'David penché' }), fam: '"KY David"', size: 50, slant: -0.25, fl: false, he: true, latin: true, w: 700 },
+    { id: 'am2', label: L({ he: 'כתב יד עם קו', fr: 'Écriture avec trait' }), fam: '"KY Amatic"', size: 70, slant: -0.28, fl: true, he: true, latin: true, w: 400, line: true }
   ];
   var PENS = { blue: '#1b3a8f', black: '#16130f', navy: '#0f2a5c', green: '#0f5a3a' };
 
-  var st = { mode: 'type', name: 'נועה לוי', style: 'am', pen: 'blue', w: 3, white: false };
+  var st = { mode: 'type', name: L({ he: 'נועה לוי', fr: 'Marie Dupont' }), style: 'am', pen: 'blue', w: 3, white: false };
   try { var o = JSON.parse(localStorage.getItem(STATE) || 'null'); if (o) for (var k in o) st[k] = o[k]; } catch (e) {}
   function saveSt() { try { localStorage.setItem(STATE, JSON.stringify(st)); } catch (e) {} }
   function msg(t) { var m = $('ky-msg'); if (m) m.textContent = t; }
@@ -130,19 +132,19 @@
     var c = render(2);
     lastOut = c;
     box.innerHTML = '';
-    if (!c) { box.innerHTML = '<p class="ky-empty">' + (st.mode === 'draw' ? 'חותמים בתוך המסגרת למעלה' : 'כותבים שם למעלה') + ' – והחתימה תופיע כאן.</p>'; return; }
-    var im = new Image(); im.alt = 'החתימה שלכם'; im.src = c.toDataURL('image/png'); box.appendChild(im);
+    if (!c) { box.innerHTML = '<p class="ky-empty">' + (st.mode === 'draw' ? L({ he: 'חותמים בתוך המסגרת למעלה', fr: 'Signez dans le cadre ci-dessus' }) : L({ he: 'כותבים שם למעלה', fr: 'Écrivez un nom ci-dessus' })) + L({ he: ' – והחתימה תופיע כאן.</p>', fr: ' : la signature apparaîtra ici.</p>' }); return; }
+    var im = new Image(); im.alt = L({ he: 'החתימה שלכם', fr: 'Votre signature' }); im.src = c.toDataURL('image/png'); box.appendChild(im);
     box.classList.toggle('ky-white', !!st.white);
   }
 
   // ---------- סגנונות להקלדה ----------
   function stylesGrid() {
     var grid = $('ky-styles'); if (!grid) return;
-    var name = (st.name || '').trim() || 'החתימה שלי', he = HE.test(name);
+    var name = (st.name || '').trim() || L({ he: 'החתימה שלי', fr: 'Ma signature' }), he = HE.test(name);
     grid.innerHTML = '';
     STYLES.filter(function (s) { return he ? s.he : s.latin; }).forEach(function (s) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'ky-st'; b.setAttribute('aria-pressed', String(s.id === st.style));
-      b.setAttribute('aria-label', 'סגנון ' + s.label);
+      b.setAttribute('aria-label', L({ he: 'סגנון ', fr: 'Style ' }) + s.label);
       var cv = document.createElement('canvas'); cv.width = 520; cv.height = 180; drawName(cv.getContext('2d'), 520, 180, s, name, PENS[st.pen], 1.6);
       var l = document.createElement('span'); l.textContent = s.label;
       b.appendChild(cv); b.appendChild(l);
@@ -165,8 +167,8 @@
     $('ky-saved-wrap').hidden = !l.length;
     l.forEach(function (s, i) {
       var d = document.createElement('div'); d.className = 'ky-sv';
-      var im = new Image(); im.src = s.url; im.alt = 'חתימה שמורה ' + (i + 1);
-      var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'למחוק את החתימה השמורה');
+      var im = new Image(); im.src = s.url; im.alt = L({ he: 'חתימה שמורה ', fr: 'Signature enregistrée ' }) + (i + 1);
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', L({ he: 'למחוק את החתימה השמורה', fr: 'Supprimer la signature enregistrée' }));
       x.addEventListener('click', function () { var a = sigs(); a.splice(i, 1); try { localStorage.setItem(SIGS, JSON.stringify(a)); } catch (e) {} savedList(); });
       d.appendChild(im); d.appendChild(x); box.appendChild(d);
     });
@@ -202,24 +204,24 @@
     $('ky-white').addEventListener('change', function () { st.white = this.checked; saveSt(); out(); });
     $('ky-undo').addEventListener('click', function () { strokes.pop(); redraw(); out(); });
     $('ky-clear').addEventListener('click', function () { strokes = []; redraw(); out(); });
-    function need() { var c = render(3); if (!c) msg(st.mode === 'draw' ? 'קודם חותמים בתוך המסגרת.' : 'קודם כותבים שם.'); return c; }
+    function need() { var c = render(3); if (!c) msg(st.mode === 'draw' ? L({ he: 'קודם חותמים בתוך המסגרת.', fr: 'Signez d\'abord dans le cadre.' }) : L({ he: 'קודם כותבים שם.', fr: 'Écrivez d\'abord un nom.' })); return c; }
     $('ky-png').addEventListener('click', function () {
       var c = need(); if (!c) return;
       var a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = st.white ? 'chatima.png' : 'chatima-shkufa.png';
       document.body.appendChild(a); a.click(); a.remove(); used('download');
-      msg('✓ החתימה ירדה כקובץ PNG' + (st.white ? ' עם רקע לבן.' : ' עם רקע שקוף – אפשר לשים אותה על כל מסמך.'));
+      msg(L({ he: '✓ החתימה ירדה כקובץ PNG', fr: '✓ La signature a été téléchargée en PNG' }) + (st.white ? L({ he: ' עם רקע לבן.', fr: ' sur fond blanc.' }) : L({ he: ' עם רקע שקוף – אפשר לשים אותה על כל מסמך.', fr: ' sur fond transparent : vous pouvez la placer sur n\'importe quel document.' })));
     });
     $('ky-copy').addEventListener('click', function () {
       var c = need(); if (!c) return;
-      if (!(navigator.clipboard && window.ClipboardItem)) { msg('הדפדפן הזה לא מעתיק תמונות. מורידים כ-PNG.'); return; }
+      if (!(navigator.clipboard && window.ClipboardItem)) { msg(L({ he: 'הדפדפן הזה לא מעתיק תמונות. מורידים כ-PNG.', fr: 'Ce navigateur ne copie pas les images. Téléchargez en PNG.' })); return; }
       c.toBlob(function (b) {
-        navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(function () { msg('✓ החתימה הועתקה כתמונה. מדביקים (Ctrl+V) בוורד, במייל או במסמך.'); used('copy'); },
-          function () { msg('ההעתקה לא עבדה. מורידים כ-PNG.'); });
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]).then(function () { msg(L({ he: '✓ החתימה הועתקה כתמונה. מדביקים (Ctrl+V) בוורד, במייל או במסמך.', fr: '✓ Signature copiée comme image. Collez-la (Ctrl+V) dans Word, un e-mail ou un document.' })); used('copy'); },
+          function () { msg(L({ he: 'ההעתקה לא עבדה. מורידים כ-PNG.', fr: 'La copie a échoué. Téléchargez en PNG.' })); });
       }, 'image/png');
     });
     $('ky-save').addEventListener('click', function () {
       var c = need(); if (!c) return;
-      msg(keep(c) ? '✓ נשמרה בדפדפן. עכשיו היא מחכה לכם בכלי "חתימה על PDF" ובחתימת המייל.' : 'לא הצלחתי לשמור בדפדפן הזה (אולי מצב גלישה פרטית).');
+      msg(keep(c) ? L({ he: '✓ נשמרה בדפדפן. עכשיו היא מחכה לכם בכלי "חתימה על PDF" ובחתימת המייל.', fr: '✓ Enregistrée dans le navigateur. Elle vous attend dans l\'outil « Signer un PDF » et dans la signature d\'e-mail.' }) : L({ he: 'לא הצלחתי לשמור בדפדפן הזה (אולי מצב גלישה פרטית).', fr: 'Impossible d\'enregistrer dans ce navigateur (peut-être en navigation privée).' }));
       savedList(); used('save');
     });
     $('ky-pdf').addEventListener('click', function () { var c = render(3); if (c) keep(c); used('to_pdf'); location.href = '/kelim/machshev/chatima/'; });
@@ -232,7 +234,7 @@
     savedList();
     var go = function () { mode(st.mode === 'draw' ? 'draw' : 'type'); };
     if (document.fonts && document.fonts.load) {
-      Promise.all(STYLES.map(function (s) { return document.fonts.load((s.w || 400) + ' 40px ' + s.fam, HE.test(s.label) ? 'אב' : 'Ab').catch(function () {}); })).then(go, go);
+      Promise.all(STYLES.map(function (s) { return document.fonts.load((s.w || 400) + ' 40px ' + s.fam, HE.test(s.label) ? L({ he: 'אב', fr: 'Ab' }) : 'Ab').catch(function () {}); })).then(go, go);
       setTimeout(function () { if (st.mode === 'type') stylesGrid(); out(); }, 1500);
     } else go();
   }

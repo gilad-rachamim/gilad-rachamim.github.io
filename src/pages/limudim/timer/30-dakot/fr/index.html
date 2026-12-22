@@ -1,0 +1,164 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "timer",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "timer_fr",
+ "title": "Minuteur 30 minutes (demi-heure) : décompte avec alarme | Outils pour les études",
+ "description": "Minuteur 30 minutes (demi-heure) en ligne gratuit : un clic et le décompte commence, avec alarme et plein écran. Devoirs, examen et marche.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/limudim-shaon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien y a-t-il de secondes dans une demi-heure ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"1 800 secondes : 30 minutes multipliées par 60.\"}}, {\"@type\": \"Question\", \"name\": \"Comment découper une demi-heure pour étudier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"25 minutes d’étude et 5 minutes de pause, ou deux parties d’un quart d’heure avec un court arrêt entre les deux.\"}}, {\"@type\": \"Question\", \"name\": \"Comment lancer un minuteur d’une demi-heure ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le minuteur de cette page est déjà réglé sur 30 minutes. Cliquez sur « Démarrer » et une alarme sonne à la fin.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on l’utiliser pour s’entraîner à la rédaction du psychométrique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. L’épreuve d’écriture dure généralement environ une demi-heure ; vérifiez la durée exacte dans les consignes à jour.\"}}, {\"@type\": \"Question\", \"name\": \"Comment aider un enfant à se concentrer sur ses devoirs ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Convenez à l’avance d’une demi-heure avec une fin claire, lancez le minuteur devant lui et accordez une pause à la fin.\"}}, {\"@type\": \"Question\", \"name\": \"Le minuteur continue-t-il quand l’écran est éteint ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le temps est mesuré d’après l’horloge de l’appareil : même si l’écran s’éteint ou si vous passez à une autre application, le décompte reste juste. Pour entendre la sonnerie écran éteint, activez les « Notifications » dans les réglages.\"}}, {\"@type\": \"Question\", \"name\": \"Le minuteur est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription et sans publicité. Ouvrez la page sur votre téléphone ou votre ordinateur et commencez.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on modifier la durée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Avec les boutons de durée en haut, « + 1 min », ou les champs heures, minutes et secondes dans les réglages.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-fr.js\" defer></script><script src=\"/assets/limudim-shaon-fr.js\" defer></script>",
+ "og_title": "Minuteur 30 minutes – démarre en un clic, gratuit",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Minuteur",
+   "/limudim/timer/fr/"
+  ],
+  [
+   "Minuteur 30 minutes",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Minuteur 30 minutes</h1>
+  <p class="sub">Une demi-heure, déjà réglée. Cliquez sur « Démarrer » et une alarme sonne à la fin.</p>
+</header>
+
+<div class="tool">
+  <div class="modes tk-tabs hide-focus" role="group" aria-label="Quelle horloge">
+    <button type="button" data-kind="ft" aria-pressed="true">⏲ Minuteur</button><button type="button" data-kind="sw" aria-pressed="false">⏱ Chronomètre</button><button type="button" data-kind="pomo" aria-pressed="false">📚 Pomodoro d’étude</button>
+  </div>
+
+  <div id="tk-ft" role="group" aria-label="Minuteur">
+    <div class="modes hide-focus" role="group" aria-label="Quelle durée">
+      <button type="button" data-mins="1">1 min</button><button type="button" data-mins="3">3 min</button><button type="button" data-mins="5">5 min</button><button type="button" data-mins="10">10 min</button><button type="button" data-mins="15">15 min</button><button type="button" data-mins="20">20 min</button><button type="button" data-mins="30">30 min</button><button type="button" data-mins="45">45 min</button><button type="button" data-mins="60">1 heure</button>
+    </div>
+    <div class="clock" id="ft-clock" data-preset="1800" style="margin-top:.8rem">
+      <div class="lbl" id="ft-lbl">Minuteur</div>
+      <div class="t" id="ft-t">05:00</div>
+      <div class="ring"><i id="ft-ring"></i></div>
+    </div>
+    <p class="vh" id="ft-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="ft-go">Démarrer ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="ft-plus">+ 1 min</button><button class="btn btn-line btn-sm" type="button" id="ft-reset">Réinitialiser</button><button class="btn btn-line btn-sm" type="button" data-full>Plein écran</button></div>
+    <div class="panel hide-focus">
+      <div class="ft-hms">
+        <div class="field"><label for="ft-h">Heures</label><input id="ft-h" type="number" min="0" max="99" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-m">Minutes</label><input id="ft-m" type="number" min="0" max="999" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="ft-s">Secondes</label><input id="ft-s" type="number" min="0" max="59" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="ft-label">Pour quoi le minuteur ? <span class="opt">(facultatif)</span></label>
+        <input id="ft-label" type="text" maxlength="60" placeholder="Par exemple : le gâteau au four"></div>
+      <div class="checks"><label><input type="checkbox" id="ft-sound"> Sonnerie à la fin du temps</label></div>
+      <button class="btn btn-line btn-sm" type="button" id="ft-notif" style="justify-self:start">Activer les notifications (même écran éteint)</button>
+      <p class="note">Le minuteur calcule d’après l’horloge : le temps reste donc juste même si vous fermez la page et revenez. Pour entendre la sonnerie à l’heure, le plus sûr est de laisser l’écran allumé. Pendant que le minuteur tourne, la page demande à l’écran de ne pas s’éteindre.</p>
+    </div>
+  </div>
+
+  <div id="tk-sw" role="group" aria-label="Chronomètre" hidden>
+    <div class="clock" id="sw-clock">
+      <div class="lbl" id="sw-lbl">Chronomètre</div>
+      <div class="t long" id="sw-t"><span id="sw-main">00:00</span><small id="sw-cs">.00</small></div>
+    </div>
+    <p class="vh" id="sw-live" role="status"></p>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="sw-go">Démarrer ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="sw-lap" disabled>🏁 Tour</button><button class="btn btn-line btn-sm" type="button" id="sw-reset" disabled>Réinitialiser</button><button class="btn btn-line btn-sm" type="button" data-full>Plein écran</button></div>
+    <div id="sw-laps"></div>
+    <div class="share-row hide-focus" id="sw-share" hidden>
+      <a class="btn btn-gold btn-sm" href="#" id="sw-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer les résultats</a>
+      <button class="btn btn-line btn-sm" type="button" id="sw-copy">Copier</button>
+    </div>
+    <p class="note hide-focus" style="margin-top:1rem">« Tour » enregistre un temps intermédiaire sans arrêter le chronomètre. Celui-ci continue de tourner même si vous fermez la page et revenez.</p>
+  </div>
+
+  <div id="tk-pomo" role="group" aria-label="Pomodoro d’étude" hidden>
+    <div class="panel hide-focus">
+      <div class="field"><label for="tm-why">Pourquoi est-ce que j’étudie ? <span class="opt">(une phrase à vous, qui restera sous vos yeux)</span></label>
+        <input id="tm-why" type="text" maxlength="120" placeholder="Par exemple : pour réussir l’examen et aider les gens"></div>
+      <div class="modes" role="group" aria-label="Durée du cycle">
+        <button type="button" data-mode="25"><span dir="ltr">25 / 5</span></button><button type="button" data-mode="50"><span dir="ltr">50 / 10</span></button><button type="button" data-mode="15"><span dir="ltr">15 / 3</span> (jour difficile)</button><button type="button" data-mode="custom">Autre</button>
+      </div>
+      <div class="row2" id="tm-custom" hidden>
+        <div class="field"><label for="tm-cf">Minutes d’étude</label><input id="tm-cf" type="number" min="1" max="180" inputmode="numeric"></div>
+        <div class="field"><label for="tm-cb">Minutes de pause</label><input id="tm-cb" type="number" min="1" max="60" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="clock" id="tm-clock" style="margin-top:1rem" aria-live="off">
+      <div class="lbl" id="tm-lbl">Temps d’étude</div>
+      <div class="t" id="tm-t">25:00</div>
+      <div class="why" id="tm-whyshow"></div>
+      <div class="ring"><i id="tm-ring"></i></div>
+      <div class="dots" id="tm-dots" role="img" aria-label="Cycles"></div>
+    </div>
+    <div class="btns" style="margin-top:1rem"><button class="btn btn-gold btn-block big" type="button" id="tm-go">Commencer à étudier ▶</button></div>
+    <div class="btns c" style="margin-top:.6rem"><button class="btn btn-line btn-sm" type="button" id="tm-skip">Passer ⏭</button><button class="btn btn-line btn-sm" type="button" id="tm-reset">Recommencer</button><button class="btn btn-line btn-sm" type="button" id="tm-full">Mode concentration (sans tout le reste)</button></div>
+
+    <div class="panel hide-focus">
+      <h3>Réglages</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="tm-sound"> Sonnerie à la fin de chaque étape</label>
+        <label><input type="checkbox" id="tm-wake"> Garder l’écran allumé pendant l’étude</label>
+        <label><input type="checkbox" id="tm-noise"> Bruit de fond discret pour se concentrer</label>
+        <label><input type="checkbox" id="tm-auto"> Après la pause, reprendre l’étude automatiquement</label>
+      </div>
+      <button class="btn btn-line btn-sm" type="button" id="tm-notif" style="justify-self:start">Activer les notifications (même écran éteint)</button>
+      <p class="note">Quand l’écran est éteint, le téléphone « endort » parfois la page. Le minuteur calcule d’après l’horloge : au retour, le temps est donc toujours juste. Pour entendre la sonnerie même écran éteint : activez les notifications ; sur Android, le bruit de fond aide aussi la page à rester éveillée. Le plus sûr : laisser l’écran allumé.</p>
+    </div>
+
+    <div class="panel hide-focus">
+      <h3>Ce que vous avez étudié</h3>
+      <p class="hk-strip" data-hk="timer" data-goal="5" data-tool="timer" data-what="étude" hidden></p>
+      <div class="stat3"><div><b id="tm-s-today">0</b><span>minutes aujourd’hui</span></div><div><b id="tm-s-n">0</b><span>cycles aujourd’hui</span></div><div><b id="tm-s-week">0</b><span>minutes cette semaine</span></div></div>
+      <div id="tm-hk" hidden></div>
+    </div>
+  </div>
+
+  <div class="hide-focus">
+    <div class="local-note"><span>🔒</span><span>Tout est enregistré uniquement sur cet appareil.</span></div>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="טיימר אונליין בחינם: טיימר לכל משך, שעון עצר ופומודורו לétudeים" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami sur WhatsApp</a></div>
+    <p class="disclaimer"><a class="gold" href="/limudim/">Tous les outils pour les études (en hébreu)</a> · Gratuit · Sans inscription</p>
+  </div>
+</div>
+<nav class="gr-links tm-links" aria-label="D’autres minuteurs"><a href="/limudim/timer/fr/">⏲ Minuteur pour toute durée</a><a href="/limudim/timer/daka/fr/">Minuteur 1 minute</a><a href="/limudim/timer/2-dakot/fr/">Minuteur 2 minutes</a><a href="/limudim/timer/3-dakot/fr/">Minuteur 3 minutes</a><a href="/limudim/timer/5-dakot/fr/">Minuteur 5 minutes</a><a href="/limudim/timer/10-dakot/fr/">Minuteur 10 minutes</a><a href="/limudim/timer/15-dakot/fr/">Minuteur 15 minutes</a><a href="/limudim/timer/20-dakot/fr/">Minuteur 20 minutes</a><a href="/limudim/timer/30-dakot/fr/" aria-current="page">Minuteur 30 minutes</a><a href="/limudim/shaon-etzer/fr/">⏱ Chronomètre</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Minuteur 30 minutes : une demi-heure de concentration</h2>
+  <p>Une demi-heure, c’est le temps du « maintenant, on le fait » : devoirs, examen blanc, sport ou ménage. Le minuteur de cette page est réglé sur 30:00 et démarre en un seul clic. Le cercle montre le temps écoulé, et une alarme sonne à la fin. Le temps reste exact même quand l’écran est éteint.</p>
+  <h3>Comment découper une demi-heure</h3>
+  <p>Une demi-heure, c’est 30 minutes, soit 1 800 secondes. Vous pouvez la faire d’une traite ou la découper selon la tâche :</p>
+  <ul>
+    <li><b>25 et 5</b> – un cycle Pomodoro : 25 minutes d’étude et 5 minutes de pause. Cela fait exactement une demi-heure.</li>
+    <li><b>Deux fois 15</b> – un quart d’heure chacun, par exemple quand deux enfants se partagent un jeu ou l’ordinateur.</li>
+    <li><b>Trois fois 10</b> – trois matières courtes, ou trois pièces à ranger.</li>
+    <li><b>5, 20 et 5</b> – échauffement, cœur de la séance et retour au calme.</li>
+  </ul>
+  <p>À mi-parcours, quand le minuteur affiche 15:00, le cercle est rempli à moitié. C’est le bon moment pour vérifier si le rythme convient ou s’il faut renoncer à une partie de la tâche.</p>
+  <h3>Les devoirs sans disputes</h3>
+  <p>Les enfants se concentrent mieux quand la fin est claire. Mettez-vous d’accord à l’avance : une demi-heure de travail, puis une pause. Lancez le minuteur devant eux et, entre-temps, on ne regarde pas le téléphone. Pour ceux qui ont du mal à se concentrer une demi-heure d’affilée, le <a href="/limudim/timer/fr/">Le minuteur Pomodoro</a> découpe le temps en courts cycles avec des pauses.</p>
+  <h3>S’entraîner à la rédaction et aux examens</h3>
+  <p>Beaucoup d’examens comportent une épreuve d’écriture en temps limité, et au psychométrique la rédaction dure généralement environ une demi-heure (vérifiez dans les consignes à jour du Centre national d’examens et d’évaluation). Écrivez face à un vrai minuteur et apprenez combien de temps consacrer au plan, à la rédaction et à la relecture.</p>
+  <h3>Une demi-heure de mouvement</h3>
+  <p>De nombreuses recommandations de santé parlent d’environ une demi-heure d’activité physique modérée par jour, par exemple de la marche rapide. Lancez le minuteur et partez : 15 minutes à l’aller et 15 au retour. C’est une recommandation générale ; en cas de restriction médicale, demandez à votre médecin.</p>
+  <h3>En cuisine et à la maison</h3>
+  <p>Une demi-heure, c’est à peu près le temps qu’il faut pour cuire un gâteau dans un moule plat, préparer une soupe de légumes ou rôtir du blanc de poulet au four. C’est aussi un bon moment pour ranger une pièce à fond. Pour d’autres durées, il y a <a href="/limudim/timer/20-dakot/fr/">Minuteur 20 minutes</a> et<a href="/limudim/timer/fr/">Minuteur à durée libre</a>, jusqu’à 99 heures.</p>
+  <h3>Une demi-heure sans écrans</h3>
+  <p>Beaucoup de familles instaurent chaque jour une demi-heure sans écrans pour tous, parents compris. Le minuteur à l’écran est la dernière chose qu’on regarde avant de déposer les téléphones dans un panier, et l’alarme est le signal qu’on peut les reprendre. Pendant ce temps, on lit, on joue à un jeu de société ou simplement on discute.</p>
+  <h3>Une demi-heure pour un repas tranquille</h3>
+  <p>Manger vite devant un écran est une habitude répandue. Réserver une demi-heure au repas, sans se lever en cours de route, aide à manger lentement et à savourer. C’est une suggestion générale, pas un conseil nutritionnel.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Combien y a-t-il de secondes dans une demi-heure ?</summary><p>1 800 secondes : 30 minutes multipliées par 60.</p></details>
+  <details><summary>Comment découper une demi-heure pour étudier ?</summary><p>25 minutes d’étude et 5 minutes de pause, ou deux parties d’un quart d’heure avec un court arrêt entre les deux.</p></details>
+  <details><summary>Comment lancer un minuteur d’une demi-heure ?</summary><p>Le minuteur de cette page est déjà réglé sur 30 minutes. Cliquez sur « Démarrer » et une alarme sonne à la fin.</p></details>
+  <details><summary>Peut-on l’utiliser pour s’entraîner à la rédaction du psychométrique ?</summary><p>Oui. L’épreuve d’écriture dure généralement environ une demi-heure ; vérifiez la durée exacte dans les consignes à jour.</p></details>
+  <details><summary>Comment aider un enfant à se concentrer sur ses devoirs ?</summary><p>Convenez à l’avance d’une demi-heure avec une fin claire, lancez le minuteur devant lui et accordez une pause à la fin.</p></details>
+  <details><summary>Le minuteur continue-t-il quand l’écran est éteint ?</summary><p>Oui. Le temps est mesuré d’après l’horloge de l’appareil : même si l’écran s’éteint ou si vous passez à une autre application, le décompte reste juste. Pour entendre la sonnerie écran éteint, activez les « Notifications » dans les réglages.</p></details>
+  <details><summary>Le minuteur est-il gratuit ?</summary><p>Oui. Gratuit, sans inscription et sans publicité. Ouvrez la page sur votre téléphone ou votre ordinateur et commencez.</p></details>
+  <details><summary>Peut-on modifier la durée ?</summary><p>Oui. Avec les boutons de durée en haut, « + 1 min », ou les champs heures, minutes et secondes dans les réglages.</p></details>
+</section>
+<!--/seo-txt-->

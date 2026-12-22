@@ -1,0 +1,103 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "eruim_sfira_en",
+ "title": "Event Countdown Timer: Days Until a Birthday or Wedding | Gilad Rachamim's tools",
+ "description": "Event countdown timer for any date: birthday, vacation, wedding or exam. Share a live link on WhatsApp. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-sfira.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a countdown to a date?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter a name, pick a date and, if you like, a time. The countdown starts right away and shows how many days, hours, minutes and seconds are left.\"}}, {\"@type\": \"Question\", \"name\": \"How do I share the countdown?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap “Send the countdown” and send it on WhatsApp, or copy the link. Whoever opens the link sees the same countdown, and it updates by itself.\"}}, {\"@type\": \"Question\", \"name\": \"Can I save several countdowns?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every countdown is saved in the “My countdowns” list on the same device, and you can switch between them or delete them.\"}}, {\"@type\": \"Question\", \"name\": \"What happens when the date arrives?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On the day itself you will see “Today’s the day!”. After that the page shows how many days have passed since.\"}}, {\"@type\": \"Question\", \"name\": \"Do you keep my details?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Countdowns are saved only on your device. In a share link, the name and date are inside the link itself.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"How do I send a countdown on WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter a name and a date, then send the link. Whoever opens it sees the countdown updating on their own screen.\"}}, {\"@type\": \"Question\", \"name\": \"Can I count down to a specific time?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Pick a date and a time, and the countdown shows days, hours, minutes and seconds.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-sfira-en.js\" defer></script>",
+ "og_title": "Event countdown timer: how many days are left?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Event planning tools for celebrations",
+   "/kelim/eruim/en/"
+  ],
+  [
+   "Countdown",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Event countdown timer</h1>
+  <p class="sub">How many days until the birthday, vacation, wedding or exam? Enter a name and a date, then send a link that keeps counting by itself.</p>
+</header>
+
+<div class="tool">
+  <div class="sf-card s0" id="sf-card">
+    <div class="sf-em" id="sf-em" aria-hidden="true">🎂</div>
+    <h2 class="sf-name" id="sf-name">Grandma Rachel’s birthday</h2>
+    <p class="sf-pre" id="sf-pre">More</p>
+    <div class="sf-nums" id="sf-nums">
+      <div><b id="sf-d">30</b><span id="sf-dl">days</span></div>
+      <div><b id="sf-h">00</b><span>hours</span></div>
+      <div><b id="sf-m">00</b><span>minutes</span></div>
+      <div><b id="sf-s">00</b><span>seconds</span></div>
+    </div>
+    <p class="sf-extra" id="sf-extra"></p>
+    <p class="sf-date" id="sf-date"></p>
+  </div>
+  <p class="vh" id="sf-live" role="status"></p>
+  <p class="sf-note sf-hide" id="sf-note"><span>This is an example. Enter your own name and date below and it will be replaced.</span></p>
+
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm sf-hide" href="#" id="sf-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the countdown</a>
+    <button class="btn btn-line btn-sm sf-hide" type="button" id="sf-copy">🔗 Copy link</button>
+    <a class="btn btn-line btn-sm sf-hide" href="#" id="sf-cal" target="_blank" rel="noopener">📅 Add to Google Calendar</a>
+    <button class="btn btn-line btn-sm" type="button" id="sf-full">Full screen</button>
+  </div>
+
+  <form class="k-form sf-form sf-hide" id="sf-form" novalidate>
+    <div class="field"><label for="sf-n">What are you counting down to?</label><input id="sf-n" type="text" maxlength="60" autocomplete="off" placeholder="For example: Dad’s birthday"></div>
+    <div class="er-two">
+      <div class="field"><label for="sf-dt">Date</label><input id="sf-dt" type="date"></div>
+      <div class="field"><label for="sf-tm">Time <span class="opt">(optional)</span></label><input id="sf-tm" type="time"></div>
+    </div>
+    <div class="field"><span class="label" id="sf-types-l">What kind of event?</span><div class="er-chips" id="sf-types" role="group" aria-labelledby="sf-types-l"></div></div>
+    <div class="field"><span class="label" id="sf-styles-l">Color</span><div class="er-chips" id="sf-styles" role="group" aria-labelledby="sf-styles-l"></div></div>
+    <p class="er-hint">The countdown is saved automatically, on this device only.</p>
+  </form>
+
+  <section class="er-sec sf-hide" id="sf-mine" hidden aria-labelledby="sf-mine-h">
+    <h2 id="sf-mine-h">My countdowns</h2>
+    <div id="sf-list"></div>
+  </section>
+  <div class="er-tools sf-hide"><button class="btn btn-line btn-sm" type="button" id="sf-new">➕ New countdown</button></div>
+
+  <div class="sf-hide">
+    <p class="disclaimer">Need a timer for minutes or a stopwatch? <a class="gold" href="/limudim/timer/en/">Online timer</a> · <a class="gold" href="/limudim/shaon-etzer/en/">Stopwatch</a></p>
+    <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A countdown to any date: birthday, vacation, wedding or exam. With a link that keeps counting. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+  </div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A countdown to any date, with a link you can share</h2>
+  <p>How many days until the birthday? The flight? The wedding? Enter a name and a date here and the page counts down: days, hours, minutes and seconds. It works for a birthday, a vacation, a wedding, a bar or bat mitzvah, a school or matriculation exam, a due date, an army discharge and any other day you are waiting for.</p>
+  <h3>How to use it</h3>
+  <p>Write what you are counting down to, pick a date and, if you like, a time. Choose an icon for the event and one of three colors. The countdown starts right away and is saved automatically on your device. You can keep several countdowns and switch between them in the “My countdowns” list.</p>
+  <h3>Send a link that keeps counting</h3>
+  <p>The “Send the countdown” button opens a WhatsApp message with a link. Whoever opens it sees the same countdown, and it keeps updating for them every second. That way the whole family counts the days to the vacation together, and guests see how long is left until the celebration. You can also add the date to Google Calendar with one tap, and show the countdown full screen on a computer or TV.</p>
+  <h3>More event tools</h3>
+  <p>Planning an event? You will also find <a href="/kelim/eruim/hazmana/">Invitation maker (Hebrew)</a>, <a href="/kelim/eruim/ishurim/">RSVPs (Hebrew)</a> and <a href="/kelim/eruim/hachana/en/">budget and tasks</a>. For birthdays across the whole family there is the <a href="/kelim/kesharim/yomulda/">birthday tracker (Hebrew)</a>, and for measuring minutes and seconds there is the <a href="/limudim/timer/en/">timer and stopwatch</a>.</p>
+  <h3>Countdown ideas</h3>
+  <p>A wedding countdown to send to friends, a countdown to a vacation you are looking forward to, to an army discharge or the end of reserve duty, to a matriculation exam, to the birthday of a child who keeps asking “how many more days?”, or to a holiday. The link keeps counting for everyone who opens it, so you can put it in your status or in a group. And if you want a full event invitation, try the <a class="gold" href="/kelim/eruim/hazmana/">invitation maker (Hebrew)</a>.</p>
+  <h3>Days left, also in weeks and hours</h3>
+  <p>The countdown shows days, hours and minutes, and also how many weeks that is.</p>
+  <p>Celebrating? <a class="gold" href="/kodesh/brachot/yom-huledet/">Birthday wishes (Hebrew)</a> For a wife, a mom, a friend or a 50th birthday, with the name included.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I make a countdown to a date?</summary><p>Enter a name, pick a date and, if you like, a time. The countdown starts right away and shows how many days, hours, minutes and seconds are left.</p></details>
+  <details><summary>How do I share the countdown?</summary><p>Tap “Send the countdown” and send it on WhatsApp, or copy the link. Whoever opens the link sees the same countdown, and it updates by itself.</p></details>
+  <details><summary>Can I save several countdowns?</summary><p>Yes. Every countdown is saved in the “My countdowns” list on the same device, and you can switch between them or delete them.</p></details>
+  <details><summary>What happens when the date arrives?</summary><p>On the day itself you will see “Today’s the day!”. After that the page shows how many days have passed since.</p></details>
+  <details><summary>Do you keep my details?</summary><p>No. Countdowns are saved only on your device. In a share link, the name and date are inside the link itself.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, no sign-up and no ads.</p></details>
+  <details><summary>How do I send a countdown on WhatsApp?</summary><p>Enter a name and a date, then send the link. Whoever opens it sees the countdown updating on their own screen.</p></details>
+  <details><summary>Can I count down to a specific time?</summary><p>Yes. Pick a date and a time, and the countdown shows days, hours, minutes and seconds.</p></details>
+</section>
+<!--/seo-txt-->

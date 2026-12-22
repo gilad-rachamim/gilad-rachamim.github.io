@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "avoda_reayon_fr",
+ "title": "Questions entretien d'embauche : se préparer gratuitement",
+ "description": "Questions entretien d'embauche : une fiche gratuite avec dix questions fréquentes, vos réponses et ce qu'il faut apporter. À imprimer ou en PDF.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/avoda.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelles questions pose-t-on en entretien d'embauche ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Certaines questions reviennent presque à chaque entretien. La fiche en contient dix, avec de la place pour écrire votre réponse.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il apprendre les réponses par cœur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il suffit de les lire à voix haute une ou deux fois à la maison, pour que les mots soient prêts.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer la fiche ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous pouvez l'imprimer ou l'enregistrer en PDF, et laisser sur la version imprimée des lignes vides pour les questions auxquelles vous n'avez pas répondu.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C'est gratuit, sans inscription, et tout reste uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Que répondre à « Quels sont vos points faibles » ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une faiblesse réelle, sans gravité pour le poste, et ce que vous faites pour progresser. Par exemple : « J'ai du mal à demander de l'aide, alors j'ai instauré un point hebdomadaire avec mon responsable. »\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps avant l'entretien faut-il arriver ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dix minutes avant, pas plus. Pour un entretien sur Zoom, connectez-vous quelques minutes plus tôt et vérifiez la caméra, le micro et l'arrière-plan.\"}}]}</script>",
+ "foot": "<script src=\"/assets/avoda-reayon-fr.js\" defer></script>",
+ "og_title": "Questions entretien d'embauche : arrivez préparé",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Travail et recherche d’emploi",
+   "/kelim/avoda/fr/"
+  ],
+  [
+   "Préparer un entretien",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Questions entretien d'embauche</h1>
+  <p class="sub">En entretien, le stress efface les mots. Répondez ici, chez vous, au calme, aux questions qui reviennent presque à chaque fois, et arrivez avec une seule fiche.</p>
+</header>
+<div class="tool no-print">
+  <div class="av-note" id="re-demo" hidden><span>Ceci est un exemple, pour vous montrer à quoi ressemble la fiche. Effacez et écrivez à la place.</span><button class="btn btn-line btn-sm" type="button" id="re-clear">Effacer l'exemple</button></div>
+  <form class="k-form" id="re-form" novalidate>
+    <h2 class="av-cat">L'entretien</h2>
+    <div class="av-two">
+      <div class="field"><label for="re-at">Où, et pour quel poste ?</label><input id="re-at" name="at" type="text" maxlength="80"></div>
+      <div class="field"><label for="re-when">Quand ?</label><input id="re-when" name="when" type="text" maxlength="40" placeholder="Mardi, 10 h 00"></div>
+    </div>
+    <div class="field"><label for="re-where">Comment s'y rendre et qui demander ? <span class="opt">(facultatif)</span></label><input id="re-where" name="where" type="text" maxlength="120"></div>
+    <h2 class="av-cat">Les questions qui reviennent</h2>
+    <p class="av-hint">Écrivez deux ou trois lignes, avec vos propres mots. Laissez vide ce qui ne vous concerne pas.</p>
+    <div id="re-qs"></div>
+    <h2 class="av-cat">Et ce que je veux demander</h2>
+    <div class="field"><label for="re-ask">Mes questions <span class="opt">(une question par ligne)</span></label><textarea id="re-ask" name="ask" maxlength="600"></textarea></div>
+    <div class="field"><label for="re-bring">À apporter <span class="opt">(facultatif)</span></label><input id="re-bring" name="bring" type="text" maxlength="160"></div>
+    <div class="field"><label>Style de la fiche</label>
+      <div class="av-chips" id="re-theme"><button type="button" data-t="lavan">Blanc (économise l'encre)</button><button type="button" data-t="zayit">Vert olive</button><button type="button" data-t="klaf">Parchemin</button></div></div>
+    <div class="field"><label><input type="checkbox" id="re-blank" name="blank"> Sur la fiche imprimée : laisser des lignes vides pour les questions sans réponse</label></div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="re-print">Imprimer / enregistrer en PDF</button>
+    <a class="btn btn-line btn-sm" href="#" id="re-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Me l'envoyer par WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="re-new">Nouvelle fiche (effacer)</button>
+  </div>
+  <h2 style="text-align:center;font-family:var(--serif);color:var(--cream);margin-top:1rem">Aperçu de la fiche</h2>
+</div>
+<div id="re-card" class="av-card t-lavan"></div>
+<div class="tool no-print">
+  <h2 style="font-family:var(--serif);color:var(--cream);margin-top:1.4rem">Quelques conseils qui aident</h2>
+  <ul class="av-tips">
+    <li>Lisez vos réponses à voix haute une ou deux fois à la maison. Inutile de les apprendre mot à mot.</li>
+    <li>Face à une question difficile, vous pouvez vous arrêter un instant, respirer, puis répondre. « Bonne question, laissez-moi un instant pour réfléchir » est une réponse tout à fait acceptable.</li>
+    <li>Arrivez dix minutes en avance, avec votre CV imprimé. Vous pouvez créer votre CV avec<a href="/kelim/avoda/korot/fr/">l'outil CV</a>.</li>
+    <li>Si vous êtes en réadaptation professionnelle et ne savez pas quoi dire de votre blessure ou des aménagements nécessaires, demandez à la personne qui vous accompagne avant l'entretien.</li>
+    <li>Après l'entretien, notez dans le<a href="/kelim/avoda/misrot/">suivi des candidatures (en hébreu)</a> ce qui s'est dit et quelle est la prochaine étape.</li>
+  </ul>
+  <p class="disclaimer">Cet outil vous aide à vous préparer. Il ne donne pas de conseils sur le salaire ni sur les droits des salariés. Ce que vous écrivez reste uniquement sur ce téléphone.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Préparer un entretien d'embauche : les questions fréquentes avec de la place pour vos réponses, et quoi demander. Une fiche à imprimer, gratuite :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment se préparer à un entretien d'embauche</h2>
+  <p>En entretien d'embauche, le stress efface les mots. Celui qui a répondu chez lui, au calme, aux questions qui reviennent presque à chaque fois arrive plus serein. L'outil convient à ceux qui passent le premier entretien de leur vie, à ceux qui n'en ont pas passé depuis des années, et à tous ceux qui veulent arriver avec une fiche bien organisée.</p>
+  <h3>Comment s’en servir</h3>
+  <p>À l'ouverture s'affiche un exemple complet. Effacez-le et écrivez à la place. Notez d'abord les détails de l'entretien : où, pour quel poste, quand et comment vous y rendre. Répondez ensuite aux dix questions qui reviennent en entretien, deux ou trois lignes par question, avec vos propres mots. Laissez vide une question qui ne vous concerne pas. À la fin, notez ce que vous voulez demander au recruteur et ce qu'il faut apporter. La fiche s'imprime ou s'enregistre en PDF, dans l'un des trois styles.</p>
+  <h3>Quelques conseils qui aident</h3>
+  <p>Lisez vos réponses à voix haute une ou deux fois à la maison. Inutile de les apprendre mot à mot. Face à une question difficile, vous pouvez vous arrêter un instant pour réfléchir, et « Bonne question, laissez-moi un instant » est aussi une réponse acceptable. Arrivez dix minutes en avance, avec votre CV imprimé. Après l'entretien, il est utile de noter dans le suivi des candidatures ce qui s'est dit et la prochaine étape.</p>
+  <p>L'outil vous aide à vous préparer, mais il ne donne pas de conseils sur le salaire ni sur les droits des salariés. Ce que vous écrivez reste uniquement sur le téléphone. Tout est gratuit, sans inscription et sans publicité.</p>
+  <h3>Les questions qui reviennent presque à chaque entretien d'embauche</h3>
+  <p>Parlez-moi de vous. Pourquoi voulez-vous travailler chez nous ? Quels sont vos points forts et vos points faibles ? Où vous voyez-vous dans cinq ans ? Racontez une situation où vous avez surmonté une difficulté au travail. Pourquoi avez-vous quitté votre emploi précédent ? Quelles sont vos prétentions salariales ? Pour chacune, préparez une réponse courte, sincère, avec un exemple vécu, et pas un discours. Pour le point faible, par exemple, mieux vaut parler de quelque chose de vrai sur lequel vous travaillez déjà. À la fin, on demande presque toujours « Avez-vous des questions ? », et une bonne question sur le poste laisse une bonne impression.</p>
+  <h3>Quand l'entretien est terminé</h3>
+  <p>Le jour même, envoyez un court message de remerciement et notez ce qu'on vous a demandé et ce que vous répondriez autrement. Pour ne pas vous perdre entre plusieurs candidatures en parallèle : <a class="gold" href="/kelim/avoda/misrot/">Suivi des candidatures (en hébreu)</a>. Et avant l'entretien, <a class="gold" href="/kelim/avoda/korot/fr/">Un CV gratuit</a> en hébreu, prêt en PDF.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelles questions pose-t-on en entretien d'embauche ?</summary><p>Certaines questions reviennent presque à chaque entretien. La fiche en contient dix, avec de la place pour écrire votre réponse.</p></details>
+  <details><summary>Faut-il apprendre les réponses par cœur ?</summary><p>Non. Il suffit de les lire à voix haute une ou deux fois à la maison, pour que les mots soient prêts.</p></details>
+  <details><summary>Peut-on imprimer la fiche ?</summary><p>Oui. Vous pouvez l'imprimer ou l'enregistrer en PDF, et laisser sur la version imprimée des lignes vides pour les questions auxquelles vous n'avez pas répondu.</p></details>
+  <details><summary>Est-ce payant ?</summary><p>Non. C'est gratuit, sans inscription, et tout reste uniquement sur votre téléphone.</p></details>
+  <details><summary>Que répondre à « Quels sont vos points faibles » ?</summary><p>Une faiblesse réelle, sans gravité pour le poste, et ce que vous faites pour progresser. Par exemple : « J'ai du mal à demander de l'aide, alors j'ai instauré un point hebdomadaire avec mon responsable. »</p></details>
+  <details><summary>Combien de temps avant l'entretien faut-il arriver ?</summary><p>Dix minutes avant, pas plus. Pour un entretien sur Zoom, connectez-vous quelques minutes plus tôt et vérifiez la caméra, le micro et l'arrière-plan.</p></details>
+</section>
+<!--/seo-txt-->

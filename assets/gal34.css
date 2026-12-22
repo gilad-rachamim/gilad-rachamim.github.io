@@ -1,0 +1,14 @@
+[data-g34] [hidden]{display:none!important}
+.g34-res{background:#fff;color:#14213d;border:2px solid #0a5cff;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.7}
+.g34-res h2{margin:4px 0;font-size:1.17em;color:#0a3fb5}
+.g34-res p{color:#14213d;margin:6px 0}
+.g34-res .g34-big{font-size:1.5rem;font-weight:800;color:#0a3fb5}
+.g34-res table{width:100%;border-collapse:collapse;margin-top:8px}
+.g34-res td,.g34-res th{padding:6px;border-bottom:1px solid #d5dbe8;text-align:start;color:#14213d}
+.g34-signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
+.g34-signs a{display:block;text-align:center;background:#fff;color:#14213d;border:2px solid #0a5cff;border-radius:14px;padding:10px 6px;text-decoration:none;font-weight:800}
+.g34-signs a span{display:block;font-size:2rem;line-height:1.4}
+.g34-signs a small{display:block;font-weight:600;color:#3b4a6b;direction:rtl}
+.g34-fun{font-size:.95rem;opacity:.9}
+.g34-chk{display:flex;gap:8px;align-items:center;margin:6px 0}
+.g34-chk input{width:22px;height:22px}

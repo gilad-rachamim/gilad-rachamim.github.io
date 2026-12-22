@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "bait",
+ "nav": "mevi",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "bait_mevi_fr",
+ "title": "Qui apporte quoi : liste partagée via WhatsApp | Les outils de Gilad Rachamim",
+ "description": "Qui apporte quoi : barbecue, fête de classe, Chabbat en famille. Créez la liste, envoyez-la au groupe, et chacun s’inscrit sur son téléphone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment faire une liste « qui apporte quoi » sur WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Créez la liste sur la page, envoyez le lien au groupe, et chacun l’ouvre, note son nom à côté de ce qu’il apporte et envoie la mise à jour.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il télécharger une application ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout fonctionne à partir du lien, sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Comment savoir quelle liste est à jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ouvrez toujours le lien du dernier message du groupe.\"}}, {\"@type\": \"Question\", \"name\": \"La liste est-elle enregistrée chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elle n’existe que dans le lien.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’apporte-t-on à un barbecue entre amis ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Viande, petits pains, salades, sauces, charbon, boissons, glaçons et vaisselle jetable. L’outil propose un modèle prêt pour le barbecue, et chacun s’inscrit pour ce qu’il apporte.\"}}, {\"@type\": \"Question\", \"name\": \"Comment éviter d’arriver avec cinq gâteaux et aucune salade ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Indiquez une quantité pour chaque article, et que chacun s’inscrive sur un article précis. On voit ainsi ce qui est pris et ce qui manque.\"}}]}</script>",
+ "og_title": "Qui apporte quoi ? La liste d’un événement, directement depuis WhatsApp",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Qui apporte quoi",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Qui apporte quoi</h1>
+  <p class="sub">Créez une liste, envoyez-la au groupe, et chacun s’inscrit sur son téléphone. Sans application ni inscription.</p>
+</header>
+<div class="tool bt" id="mv-root">
+  <div id="mv-edit" hidden>
+    <h2>L’événement</h2>
+    <div style="display:grid;gap:.5rem">
+      <input id="mv-t" type="text" maxlength="60" placeholder="Quel est l’événement ? (ex. : barbecue chez Dany)" aria-label="Nom de l’événement">
+      <input id="mv-w" type="text" maxlength="80" placeholder="Quand et où ? (facultatif)" aria-label="Quand et où">
+    </div>
+    <h2>Partir d’un modèle <small>ou écrire vous-même</small></h2>
+    <div class="chips" id="mv-tpl"></div>
+    <h2>Ce qu’il faut</h2>
+    <ul class="mv-list" id="mv-items"></ul>
+    <form class="row" id="mv-add" style="margin-top:.6rem">
+      <input id="mv-new" type="text" maxlength="200" placeholder="Encore un article…" aria-label="Nouvel article" autocomplete="off">
+      <button class="btn btn-gold" type="submit">+</button>
+    </form>
+    <div class="tools"><button class="btn btn-gold" type="button" id="mv-go">Terminé, voir la liste ←</button></div>
+  </div>
+
+  <div id="mv-view" hidden>
+    <div class="mv-head"><h2 id="mv-title"></h2><p id="mv-when"></p><p id="mv-count" style="color:var(--gold);font-family:var(--serif);font-size:1.1rem"></p></div>
+    <div class="row" style="margin-top:.8rem"><label class="no-flex" for="mv-me" style="color:var(--cream);font-weight:600">Mon nom</label><input id="mv-me" type="text" maxlength="20" placeholder="Tel qu’il apparaîtra sur la liste" autocomplete="given-name"></div>
+    <ul class="mv-list" id="mv-list"></ul>
+    <form class="row" id="mv-mine" style="margin-top:.7rem">
+      <input id="mv-mine-n" type="text" maxlength="50" placeholder="J’apporte aussi quelque chose hors liste…" aria-label="Ce que j’apporte" autocomplete="off">
+      <button class="btn btn-line" type="submit">Ajouter</button>
+    </form>
+    <div class="mv-banner" id="mv-nudge" hidden>Pour que tout le monde voie la liste à jour, envoyez-la au groupe. Vous pouvez ouvrir le groupe et coller.</div>
+    <div class="tools">
+      <a class="btn btn-gold" href="#" id="mv-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer la mise à jour au groupe</a>
+      <button class="btn btn-line btn-sm" type="button" id="mv-copy">Copier le lien</button>
+      <button class="btn btn-line btn-sm" type="button" id="mv-editbtn">Modifier la liste</button>
+      <button class="btn btn-line btn-sm" type="button" id="mv-newev">Nouvel événement</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <b style="color:var(--cream)">Comment ça marche sans application ?</b>
+    <p class="muted" style="margin-top:.3rem">Toute la liste est contenue dans le lien lui-même. Celui qui s’inscrit touche « Envoyer la mise à jour au groupe », et un nouveau message part avec la liste complète et un lien à jour. Il faut donc toujours ouvrir le lien du <b>dernier</b> message du groupe. Rien n’est enregistré chez nous.</p>
+  </div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Qui apporte quoi ? Une liste pour un événement, où chacun s’inscrit depuis WhatsApp. Gratuit, sans inscription :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<p class="k-next no-print">🏢 Une fête entre voisins ou un repas dans l’immeuble ? <a href="/bait/hodaa-ladayarim/fr/">Un message aux voisins à afficher dans le hall et à envoyer sur WhatsApp</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">La liste « qui apporte quoi », directement depuis le groupe</h2>
+  <p>Barbecue, fête de classe, Chabbat en famille ou pique-nique : le groupe compte déjà cent messages « j’apporte les boissons ». Ici, on crée une seule liste de ce qu’il faut, on l’envoie au groupe, et chacun s’inscrit sur son téléphone pour ce qu’il apporte.</p>
+  <h3>On part d’un modèle</h3>
+  <p>Utilisez un modèle prêt ou écrivez vous-même ce qu’il faut. Chacun note son nom à côté de ce qu’il apporte, et l’on voit ce qui manque encore.</p>
+  <h3>Sans application ni inscription</h3>
+  <p>Toute la liste est contenue dans le lien lui-même. Celui qui s’inscrit touche « Envoyer la mise à jour au groupe », et un nouveau message part avec la liste complète et un lien à jour. Ouvrez donc toujours le lien du dernier message. Rien n’est enregistré chez nous.</p>
+  <p>Vous préparez un Chabbat avec des invités ? <a class="gold" href="/bait/shabat/">Planificateur de Chabbat et d’invités (en hébreu)</a>. Vous réunissez de l’argent pour un cadeau ? <a class="gold" href="/bait/matana/fr/">Cadeau de groupe</a>.</p>
+  <h3>Ce qu’il faut généralement : des listes prêtes</h3>
+  <p><b>Barbecue :</b> viande et volaille, petits pains et pitas, salades, sauces, charbon et allume-feu, boissons, glaçons, assiettes et gobelets jetables, sacs poubelle. <b>Pique-nique de classe :</b> couvertures, fruits coupés, gâteaux, boissons, encas, lingettes et un ballon. <b>Chabbat en famille :</b> hallot, vin pour le Kiddouch, salades, plat principal, accompagnements, dessert et fruits. Partez d’un des modèles de l’outil, supprimez l’inutile et ajoutez ce qui manque.</p>
+  <h3>Trois conseils pour une liste qui marche</h3>
+  <p>Indiquez les quantités (« 2 salades », « boissons pour 30 personnes »), pour éviter cinq gâteaux et aucune salade. Ajoutez aussi ce qu’on oublie facilement : sel, couverts, briquet, sacs poubelle. Envoyez la liste quelques jours à l’avance, et la dernière mise à jour la veille, pour que chacun voie ce qui reste à prendre.</p>
+  <h3>Qui apporte quoi pour Chabbat, un pique-nique ou une fête de classe</h3>
+  <p>La liste convient à tout événement où chacun apporte quelque chose : repas de Chabbat en famille, pique-nique, fête de fin d’année au gan, soirée entre amis ou Chabbat hatan. Envoyez un seul lien au groupe WhatsApp, et chacun note ce qu’il apporte – fini les cinq gâteaux et zéro salade.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment faire une liste « qui apporte quoi » sur WhatsApp ?</summary><p>Créez la liste sur la page, envoyez le lien au groupe, et chacun l’ouvre, note son nom à côté de ce qu’il apporte et envoie la mise à jour.</p></details>
+  <details><summary>Faut-il télécharger une application ?</summary><p>Non. Tout fonctionne à partir du lien, sans inscription.</p></details>
+  <details><summary>Comment savoir quelle liste est à jour ?</summary><p>Ouvrez toujours le lien du dernier message du groupe.</p></details>
+  <details><summary>La liste est-elle enregistrée chez vous ?</summary><p>Non. Elle n’existe que dans le lien.</p></details>
+  <details><summary>Qu’apporte-t-on à un barbecue entre amis ?</summary><p>Viande, petits pains, salades, sauces, charbon, boissons, glaçons et vaisselle jetable. L’outil propose un modèle prêt pour le barbecue, et chacun s’inscrit pour ce qu’il apporte.</p></details>
+  <details><summary>Comment éviter d’arriver avec cinq gâteaux et aucune salade ?</summary><p>Indiquez une quantité pour chaque article, et que chacun s’inscrive sur un article précis. On voit ainsi ce qui est pris et ce qui manque.</p></details>
+</section>
+<!--/seo-txt-->

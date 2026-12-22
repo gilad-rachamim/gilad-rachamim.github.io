@@ -1,0 +1,141 @@
+<!--meta {
+ "site": "bait",
+ "nav": "kniyot",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "bait_kniyot_en",
+ "title": "Shared Shopping List on Your Phone, Sent via WhatsApp | Gilad Rachamim's tools",
+ "description": "Shared shopping list on your phone, free: add your regulars in one tap, tick off in the store, send on WhatsApp. Plus a kids' shopping game. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Do I need to download an app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The list works in your browser and is saved on your phone, with no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"How do I share the list with my partner?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Send it on WhatsApp or copy a link. Whoever taps the link gets the list on their phone, ready to tick off.\"}}, {\"@type\": \"Question\", \"name\": \"What is the shopping game?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A game for kids: they get a budget, write down the price of each product, and try to buy everything without going over budget.\"}}, {\"@type\": \"Question\", \"name\": \"Do you save my list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a ready-made shopping list for a baby or a birth?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page has ready lists for a baby, a first birth, the army, a barbecue and a new home. Each one goes into your phone in one tap, and you can edit it.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print the shopping list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Once the list is ready, print it from your browser (menu, then \\\"Print\\\"), or send it on WhatsApp to whoever is shopping.\"}}]}</script>",
+ "og_title": "Shared shopping list for the week, with a kids' shopping game",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Shopping list",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Shared shopping list for the week</h1>
+  <p class="sub">Write it at home, tick it off in the store. What you always buy goes in with one tap, and the list stays on your phone.</p>
+</header>
+<div class="tool bt">
+  <div class="mv-banner" id="kn-import" hidden>
+    <p id="kn-import-txt"></p>
+    <div class="tools" style="margin-top:.6rem">
+      <button class="btn btn-gold btn-sm" type="button" id="kn-import-add">Add to my list</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-import-rep">Replace my list</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-import-no">Not now</button>
+    </div>
+  </div>
+
+  <form class="row" id="kn-add" style="margin-top:1rem">
+    <input id="kn-new" type="text" maxlength="80" placeholder="What do you need to buy?" aria-label="New item" autocomplete="off">
+    <input id="kn-qty" type="text" maxlength="15" placeholder="How many?" aria-label="Quantity" style="flex:0 0 5.5rem">
+    <button class="btn btn-gold" type="submit">+</button>
+  </form>
+
+  <div id="kn-home-only">
+    <h2>Regulars <small>Tap, and it goes into the list</small></h2>
+    <div class="chips" id="kn-always"></div>
+    <div class="tools" style="margin-top:.7rem;justify-content:flex-start"><button class="btn btn-line btn-sm" type="button" id="kn-all">Add all the regulars</button></div>
+    <p class="muted" style="margin-top:.4rem">Want to make an item a regular? Tap the ☆ next to it in the list.</p>
+  </div>
+
+  <div class="seg" id="kn-modes" role="group" aria-label="Mode">
+    <button type="button" data-mode="home" aria-pressed="true">✏️ At home</button>
+    <button type="button" data-mode="shop" aria-pressed="false">🛒 In the store</button>
+    <button type="button" data-mode="game" aria-pressed="false">🎲 Game</button>
+  </div>
+
+  <div class="kn-game" id="kn-game" hidden>
+    <h3>🎲 Shopping game</h3>
+    <p class="muted">The kids get a budget. For every product that goes into the cart, they write down its shelf price. Did they buy everything without going over budget? Stars!</p>
+    <div class="row" style="margin-top:.7rem">
+      <label class="muted no-flex" for="kn-budget">Budget ₪</label>
+      <input id="kn-budget" type="number" inputmode="decimal" min="0" step="1" style="flex:0 0 6rem">
+      <input id="kn-kid" type="text" maxlength="20" placeholder="Young shopper's name" aria-label="Your child's name">
+    </div>
+    <p id="kn-ch" style="margin-top:.8rem;color:var(--cream)"></p>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem">
+      <button class="btn btn-line btn-sm" type="button" id="kn-ch-next">Another challenge</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-prices-reset">New game (clear prices)</button>
+    </div>
+    <div class="kn-stars" id="kn-stars" aria-live="polite"></div>
+  </div>
+
+  <div class="kn-meter"><div class="track"><div class="fill" id="kn-bar"></div></div><p id="kn-txt" aria-live="polite"></p></div>
+  <div id="kn-list"></div>
+
+  <div class="tools">
+    <a class="btn btn-gold btn-sm" href="#" id="kn-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the list on WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="kn-link">Copy a link to the list</button>
+    <button class="btn btn-line btn-sm" type="button" id="kn-clear-done">Remove what was bought</button>
+    <button class="btn btn-line btn-sm" type="button" id="kn-clear-all">Clear everything</button>
+  </div>
+  <p class="disclaimer">Whoever gets the message taps the link, and the list opens on their phone, ready to tick off in the store. The list is saved only on your phone.</p>
+  <p class="disclaimer">Planning Shabbat with guests? <a class="gold" href="/bait/shabat/">The Shabbat planner (Hebrew)</a> adds everything you need here, with quantities.</p>
+  <p class="k-next no-print">💾 The list is saved only on this phone. Switching phones, or want it on your computer too? <a class="gold" href="/bait/#gibui">Back up all the home tools in one click →</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Shared shopping list for your phone, with a kids' shopping game. Free, no sign-up:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Grocery shopping list: a free Android app to download</h2>
+  <div class="ap-card ap-one" style="--ap:#166534">
+    <img src="/assets/apps/icon-kniyot-96.webp" srcset="/assets/apps/icon-kniyot-96.webp 1x, /assets/apps/icon-kniyot-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Grocery shopping list app icon">
+    <p>A list sorted by store section and sent on WhatsApp</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.kniyot&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dkniyot_app" target="_blank" rel="noopener" data-app-dl="kniyot" data-mv="app_kniyot_tool" aria-label="Get it on Google Play: grocery shopping list"><span aria-hidden="true">▶</span> Get it on Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A shopping list that stays on your phone</h2>
+  <p>A note on the fridge stays at home, and a WhatsApp message gets buried among other messages. This list suits families who shop once a week, couples who split the shopping, and anyone who always forgets the milk. No app to download and no sign-up.</p>
+  <h3>At home: write the list</h3>
+  <p>The things you always buy appear as buttons: tap them and they go into the list. You can add all the regulars in one tap, and add any other item. Star an item you want to make a regular.</p>
+  <h3>In the store: tick off</h3>
+  <p>In "In the store" mode you tick every product that goes into the cart. At the end you can remove what was bought from the list, and whatever wasn't found stays for next time.</p>
+  <h3>Send it to whoever is shopping</h3>
+  <p>Send the list on WhatsApp or copy a link. Whoever gets it taps the link, and the list opens on their phone, ready to tick off in the store. Planning Shabbat with guests? The Shabbat planner adds everything you need to the list, with quantities.</p>
+  <h3>The kids' shopping game</h3>
+  <p>The kids get a budget. For every product that goes into the cart, they write down the price from the shelf. Did they buy everything without going over budget? They earn stars. Shopping turns into a little lesson in arithmetic and the value of money. The list is saved only on your phone, and it's all free with no ads.</p>
+  <p>Want to know if the shelf price is fair? <a class="gold" href="/kesef/mechir/en/">Supermarket price comparison</a>.</p>
+<h2>Ready-made shopping lists</h2>
+  <p>Sometimes you don't need to start from scratch. Here are ready lists for the occasions people search for most. Each list goes into your phone list in one tap: press the button and choose whether to add it to your existing list or replace it. Then delete what you don't need and add what's missing.</p>
+  <h3>Baby shopping list</h3>
+  <p>The basics for the first weeks at home. Check quantities and sizes to suit your baby, and simply delete what you don't need.</p>
+  <ul class="kn-ready"><li>Diapers size 1</li><li>Wet wipes</li><li>Diaper rash cream</li><li>Bodysuits 0–3 months</li><li>Hat and booties</li><li>Cloth diapers</li><li>Light crib blanket</li><li>Baby soap and shampoo</li><li>Hooded towel</li><li>Thermometer</li><li>Cotton wool and swabs</li><li>Baby moisturizer</li><li>Bags for used diapers</li><li>Nursing pads</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/?list=tinok#d=eyJrIjpbWyLXl9eZ16rXldec15nXnSDXnteZ15PXlCAxIiwiIl0sWyLXnteS15HXldeg15nXnSDXnNeX15nXnSIsIiJdLFsi157XqdeX15Qg15zXqtek16jXl9eqINeX15nXqteV15zXmdedIiwiIl0sWyLXkdeS15PXmSDXkteV16MgMOKAkzMg15fXldeT16nXmdedIiwiIl0sWyLXm9eV15HXoiDXldek15XXltee16fXkNeV16oiLCIiXSxbIteX15nXqteV15zXmSDXkdeTIiwiIl0sWyLXqdee15nXm9eUINeT16fXlCDXnNei16jXmdeh15QiLCIiXSxbIteh15HXldefINeV16nXntek15Ug15zXqteZ16DXldenIiwiIl0sWyLXnteS15HXqiDXotedINeb15XXkdeiIiwiIl0sWyLXnteT15fXldedIiwiIl0sWyLXptee16gg15LXpNefINeV157Xp9ec15XXoNeZ150iLCIiXSxbIten16jXnSDXnNeX15XXqiDXnNeq15nXoNeV16ciLCIiXSxbItep16fXmdeV16og15zXl9eZ16rXldec15nXnSDXntep15XXntep15nXnSIsIiJdLFsi16HXpNeV15LXmdeV16og15TXoNen15QiLCIiXV0sImYiOiLXqNep15nXnteUINee15XXm9eg15QifQ">➕ Add the list to your phone (14 items)</a></p>
+  <h3>First birth shopping list (hospital bag)</h3>
+  <p>What to have in your bag a few weeks before the birth. Ask the hospital what they already provide.</p>
+  <ul class="kn-ready"><li>Comfortable nightgown or pajamas</li><li>Robe</li><li>Slippers</li><li>Warm socks</li><li>Maternity pads</li><li>Disposable underwear</li><li>Nursing bra</li><li>Phone charger</li><li>Water bottle</li><li>Snacks and dried fruit</li><li>Toothbrush and toothpaste</li><li>Going-home outfit for the baby</li><li>Baby blanket</li><li>Infant car seat for leaving the hospital</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/?list=leida#d=eyJrIjpbWyLXm9eV16rXldeg16og15DXlSDXpNeZ15In157XlCDXoNeV15fXlCIsIiJdLFsi15fXnNeV16ciLCIiXSxbIteg16LXnNeZINeR15nXqiIsIiJdLFsi15LXqNeR15nXmdedINeX157XldeqIiwiIl0sWyLXqteX15HXldep15XXqiDXnNeQ15fXqCDXnNeZ15PXlCIsIiJdLFsi16rXl9eq15XXoNeZ150g15fXky3XpNei157XmdeZ150iLCIiXSxbIteX15bXmdeZ16og15TXoNen15QiLCIiXSxbItee15jXotefINec15jXnNek15XXnyIsIiJdLFsi15HXp9eR15XXpyDXnteZ150iLCIiXSxbIteX15jXmdek15nXnSDXldek15nXqNeV16og15nXkdep15nXnSIsIiJdLFsi157Xkdeo16nXqiDXqdeZ16DXmdeZ150g15XXntep15fXlCIsIiJdLFsi15HXkteTINec15nXpteZ15DXlCDXnNeq15nXoNeV16ciLCIiXSxbItep157Xmdeb15Qg15zXqteZ16DXldenIiwiIl0sWyLXodec16fXnCDXnNeo15vXkSDXnNeZ16bXmdeQ15Qg157XkdeZ16og15TXl9eV15zXmdedIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Add the list to your phone (14 items)</a></p>
+  <h3>Army shopping list (enlistment and basic training)</h3>
+  <p>What veteran soldiers recommend preparing before enlisting. Military gear is issued by your unit.</p>
+  <ul class="kn-ready"><li>Socks (several pairs)</li><li>Underwear</li><li>Undershirts</li><li>Quick-drying towel</li><li>Soap and shampoo</li><li>Toothbrush and toothpaste</li><li>Deodorant</li><li>Shower flip-flops</li><li>Charger and power bank</li><li>Small locker padlock</li><li>Plastic and zip-top bags</li><li>Earplugs</li><li>Headlamp</li><li>Snacks and chocolate</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/?list=tzava#d=eyJrIjpbWyLXkteo15HXmdeZ150gKNeb157XlCDXlteV15LXldeqKSIsIiJdLFsi16rXl9eq15XXoNeZ150iLCIiXSxbIteS15XXpNeZ15XXqiIsIiJdLFsi157XkteR16og16nXnteq15nXmdeR16nXqiDXnteU16giLCIiXSxbIteh15HXldefINeV16nXntek15UiLCIiXSxbItee15HXqNep16og16nXmdeg15nXmdedINeV157XqdeX15QiLCIiXSxbIteT15DXldeT15XXqNeg15giLCIiXSxbIteb16TXm9ek15nXnSDXnNee16fXnNeX16oiLCIiXSxbItee15jXotefINeV157XmNei158g16DXmdeZ15MiLCIiXSxbItee16DXoteV15wg16fXmNefINec15DXqNeV158iLCIiXSxbItep16fXmdeV16og16DXmdeZ15zXldefINeV15bXmdek15zXldenIiwiIl0sWyLXkNeY157XmSDXkNeV15bXoNeZ15nXnSIsIiJdLFsi16TXoNehINeo15DXqSIsIiJdLFsi15fXmNeZ16TXmdedINeV16nXlden15XXnNeTIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Add the list to your phone (14 items)</a></p>
+  <h3>Barbecue shopping list</h3>
+  <p>For a meal for about 8–10 people. Add or reduce according to the number of people.</p>
+  <ul class="kn-ready"><li>Charcoal</li><li>Firelighter cubes</li><li>Lighter or matches</li><li>Skewers or kebabs</li><li>Boneless chicken thighs or wings</li><li>Steaks</li><li>Pitas or rolls</li><li>Hummus</li><li>Tahini</li><li>Vegetable salad</li><li>Pickles</li><li>Potatoes for the coals</li><li>Disposable plates and cups</li><li>Napkins</li><li>Trash bags</li><li>Cold drinks</li><li>Ice</li><li>Tongs</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/?list=al-haesh#d=eyJrIjpbWyLXpNeX157XmdedIiwiIl0sWyLXp9eV15HXmdeV16og15TXpteq15QiLCIiXSxbItee16bXmdeqINeQ15Ug15LXpNeo15XXqNeZ150iLCIiXSxbItep15nXpNeV15PXmdedINeQ15Ug16fXkdeRIiwiIl0sWyLXpNeo15LXmdeV16og15DXlSDXm9eg16TXmdeZ150iLCIiXSxbIteh15jXmdeZ16fXmdedIiwiIl0sWyLXpNeZ16rXldeqINeQ15Ug15zXl9ee16DXmdeV16oiLCIiXSxbIteX15XXnteV16EiLCIiXSxbIteY15fXmdeg15QiLCIiXSxbIteh15zXmCDXmdeo16fXldeqIiwiIl0sWyLXl9ee15XXpteZ150iLCIiXSxbIteq16TXldeX15kg15DXk9ee15Qg15zXkteX15zXmdedIiwiIl0sWyLXptec15fXldeqINeV15vXldeh15XXqiDXl9eTLdek16LXnteZ15XXqiIsIiJdLFsi157XpNeZ15XXqiIsIiJdLFsi16nXp9eZ15XXqiDXlteR15wiLCIiXSxbItep16rXmdeZ15Qg16fXqNeUIiwiIl0sWyLXp9eo15ciLCIiXSxbItee15zXp9eX15nXmdedIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Add the list to your phone (18 items)</a></p>
+  <h3>New home shopping list</h3>
+  <p>What you need on your first day in the apartment, before the boxes are opened.</p>
+  <ul class="kn-ready"><li>Toilet paper</li><li>Hand soap</li><li>Dish soap and sponge</li><li>Trash bags</li><li>All-purpose cleaner</li><li>Cleaning cloths</li><li>Kitchen towels</li><li>Light bulbs</li><li>Flashlight and batteries</li><li>First aid kit</li><li>Salt, sugar and oil</li><li>Coffee, tea and milk</li><li>Bread</li><li>Mezuzot (with a kosher scroll)</li><li>Screwdriver and hammer</li></ul>
+  <p><a class="btn btn-gold btn-sm" href="/bait/kniyot/?list=bait-chadash#d=eyJrIjpbWyLXoNeZ15nXqCDXmNeV15DXnNeYIiwiIl0sWyLXodeR15XXnyDXmdeT15nXmdedIiwiIl0sWyLXodeR15XXnyDXm9ec15nXnSDXldeh16TXldeSIiwiIl0sWyLXqden15nXldeqINeW15HXnCIsIiJdLFsi15fXldee16gg16DXmden15XXmSDXm9ec15zXmSIsIiJdLFsi157XmNec15nXldeqIiwiIl0sWyLXnteS15HXldeqINee15jXkdeXIiwiIl0sWyLXoNeV16jXldeqIiwiIl0sWyLXpNeg16Eg15XXodeV15zXnNeV16oiLCIiXSxbItei16jXm9eqINei15bXqNeUINeo15DXqdeV16DXlCIsIiJdLFsi157XnNeXLCDXodeV15vXqCDXldep157XnyIsIiJdLFsi16fXpNeULCDXqteUINeV15fXnNeRIiwiIl0sWyLXnNeX150iLCIiXSxbItee15bXldeW15XXqiAo16LXnSDXp9ec16Mg15vXqdeoKSIsIiJdLFsi157XpNeq15cg15HXqNeS15nXnSDXldek15jXmdepIiwiIl1dLCJmIjoi16jXqdeZ157XlCDXnteV15vXoNeUIn0">➕ Add the list to your phone (15 items)</a></p>
+  <p>How much went on groceries this month? <a class="gold" href="/kesef/ashrai/en/">Scanning your credit card statement</a> shows it by category and by business.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Do I need to download an app?</summary><p>No. The list works in your browser and is saved on your phone, with no sign-up.</p></details>
+  <details><summary>How do I share the list with my partner?</summary><p>Send it on WhatsApp or copy a link. Whoever taps the link gets the list on their phone, ready to tick off.</p></details>
+  <details><summary>What is the shopping game?</summary><p>A game for kids: they get a budget, write down the price of each product, and try to buy everything without going over budget.</p></details>
+  <details><summary>Do you save my list?</summary><p>No. It is saved only on your phone.</p></details>
+  <details><summary>Is there a ready-made shopping list for a baby or a birth?</summary><p>Yes. The page has ready lists for a baby, a first birth, the army, a barbecue and a new home. Each one goes into your phone in one tap, and you can edit it.</p></details>
+  <details><summary>Can I print the shopping list?</summary><p>Yes. Once the list is ready, print it from your browser (menu, then "Print"), or send it on WhatsApp to whoever is shopping.</p></details>
+</section>
+<!--/seo-txt-->

@@ -38,7 +38,7 @@
       });
     });
 
-    var parts = ['שלום גילעד, זו רשימת הכיבודים לברית:'];
+    var parts = ['שלום גילעד רחמים, זו רשימת הכיבודים לברית:'];
     if (details.length) parts.push('*פרטי הברית*\n' + details.join('\n'));
     if (honors.length) parts.push('*הכיבודים*\n' + honors.join('\n'));
     return {

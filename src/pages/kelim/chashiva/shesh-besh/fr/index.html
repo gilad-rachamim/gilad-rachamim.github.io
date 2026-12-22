@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chashiva_shesh_fr",
+ "title": "Backgammon en ligne gratuit : contre l'ordinateur ou un ami",
+ "description": "Backgammon en ligne gratuit et sans publicité : défi du jour, coach qui explique, trois niveaux, partie avec un ami sur WhatsApp. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu’est-ce qu’un gammon au backgammon ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C’est quand un joueur a sorti tous ses pions alors que l’adversaire n’en a encore sorti aucun. La victoire compte double.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il quand un pion est frappé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le pion part sur la barre. Le joueur doit le remettre sur le plateau avant de déplacer un autre pion.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on jouer au backgammon avec un ami sur WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous jouez un tour, vous envoyez le lien, et votre ami répond à son tour. Les dés sont fixés à l’avance : on ne peut pas relancer.\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce que le défi du jour au backgammon ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une partie par jour contre l’ordinateur, avec les mêmes dés pour tous les joueurs. Le premier essai est le résultat officiel, et vous pouvez l’envoyer à vos amis sur WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans publicité et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on jouer au backgammon contre l’ordinateur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, à trois niveaux. Gratuit, sans publicité, sans limite de parties et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire si je me suis trompé de coup ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tant que vous n’avez pas cliqué sur « Fin du tour », cliquez sur « Recommencer le tour » et rejouez-le.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-fr.js\" defer></script><script src=\"/assets/chashiva-shesh-coach-fr.js\" defer></script><script src=\"/assets/chashiva-shesh-fr.js\" defer></script>",
+ "og_title": "Backgammon – jouer avec un ami sur WhatsApp, gratuit",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Backgammon",
+   null
+  ]
+ ],
+ "og_image": "og/kelim-chashiva-shesh-besh-2.jpg"
+} -->
+<header class="k-hero">
+  <h1>Backgammon en ligne gratuit</h1>
+  <p class="sub">Comme sur la table de la maison : contre l’ordinateur, contre un ami sur WhatsApp (chacun joue quand cela lui convient), ou à deux sur un seul téléphone.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sb-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Défi du jour</button><button type="button" role="tab" data-m="bot" aria-selected="false">🤖 Contre l’ordinateur</button><button type="button" role="tab" data-m="friend" aria-selected="false">📨 Avec un ami sur WhatsApp</button><button type="button" role="tab" data-m="phone" aria-selected="false">📱 À deux sur un téléphone</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sb-botopts"><div class="ch-chips" id="sb-levels"></div></div>
+  <div id="sb-fropts" hidden><p class="ch-hint">Chaque tour est envoyé à votre ami par un lien. Les dés sont fixés à l’avance pour chaque tour : personne ne peut « relancer ».</p><div class="ch-chips"><button type="button" id="sb-fr-me">⚪ Je commence (blancs)</button><button type="button" id="sb-fr-them">⚫ Mon ami commence</button></div></div>
+  <div id="sb-phopts" hidden><p class="ch-hint">Comment êtes-vous installés ?</p><div class="ch-chips" id="sb-seats" role="group" aria-label="Installation"><button type="button" data-s="face">🔃 Face à face (le plateau pivote)</button><button type="button" data-s="pass">📱 On se passe le téléphone</button><button type="button" data-s="same">👫 Côte à côte (plateau fixe)</button></div></div>
+  <div id="sb-play">
+  <p class="sb-turnbar" id="sb-turnbar" hidden></p>
+  <div class="ch-bar"><span id="sb-status" aria-live="polite"></span></div>
+  <div class="sb-wrap">
+    <div class="sb-stage" data-theme="sea">
+      <div class="sb-board" id="sb-board" aria-label="Plateau de backgammon"></div>
+      <div class="sb-mid"><div class="sb-dice" id="sb-dice" dir="ltr" aria-live="polite"></div><button type="button" id="sb-roll">🎲 Lancer les dés</button><button type="button" id="sb-end" hidden>✓ Fin du tour</button></div>
+    </div>
+    <div class="sb-side"><div id="sb-off"></div></div>
+    <p class="sb-pips" id="sb-pips"></p>
+  </div>
+  <div class="ch-tools"><button type="button" id="sb-reset" hidden>↶ Recommencer le tour</button><button type="button" id="sb-coach" hidden>💡 Que dit le coach ?</button><button type="button" id="sb-new">🎲 Nouvelle partie</button></div>
+  <p class="ch-msg" id="sb-msg" aria-live="polite"></p>
+  <div class="sb-tip" id="sb-tip" aria-live="polite" hidden></div>
+  </div>
+  <div class="ch-chips sb-look"><span id="sb-themes" role="group" aria-label="Couleur du plateau"></span><button type="button" id="sb-mute">🔊 Son activé</button></div>
+  <div id="sb-send"></div>
+  <div id="sb-win"></div>
+  <details class="ch-how"><summary>Comment jouer ?</summary><ul>
+    <li>Lancez les dés, touchez une case où se trouve un de vos pions, puis la case verte où il va. Votre maison est en bas à droite.</li>
+    <li>Un pion seul sur une case (un « blot ») peut être frappé : il part sur la barre. Si vous avez un pion sur la barre, vous devez d’abord le remettre en jeu.</li>
+    <li>Vous devez jouer le plus de dés possible. Si un seul dé peut être joué, jouez le plus fort. Un double compte quatre fois.</li>
+    <li>Quand vos 15 pions sont dans la maison, vous pouvez les sortir (touchez « 🏠 Sortie »). Le premier à sortir tous ses pions gagne. Si l’adversaire n’en a sorti aucun, c’est un gammon (appelé « mars » en hébreu) : victoire double.</li>
+    <li><b>Défi du jour :</b> Les mêmes dés pour tout le monde, contre le même ordinateur. Le premier essai de la journée est l’essai officiel, et vous pouvez le partager.</li>
+    <li><b>À deux sur un téléphone :</b> Choisissez « Face à face » : le plateau et les boutons pivotent tout seuls vers le joueur dont c’est le tour.</li>
+    <li>Vous vous êtes trompé en cours de tour ? « Recommencer le tour » remet les pions en place, avec les mêmes dés.</li>
+    <li><b>Avec un ami sur WhatsApp :</b> Vous jouez un tour, vous envoyez le lien, et votre ami répond à son tour. Une victoire par jour compte pour la série et pour le défi de la semaine.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Backgammon gratuit, comme sur la table de la maison</h2>
+  <p>Le backgammon est un jeu de hasard, mais aussi de beaucoup de réflexion. Il convient au grand-père et à son petit-fils sur un seul téléphone, aux amis qui jouent sur WhatsApp tour après tour, et à ceux qui veulent une partie rapide contre l’ordinateur pendant la pause.</p>
+  <h3>Défi du jour au backgammon : les mêmes dés pour tout le monde</h3>
+  <p>Chaque jour, un nouveau défi. Tous ceux qui entrent reçoivent les mêmes dés et jouent contre le même adversaire informatique : on peut ainsi comparer les résultats avec ses amis et sa famille (qui a gagné, avec quel écart et en combien de tours). Cela n’élimine pas tout à fait le hasard, mais tout le monde part des mêmes lancers. À la fin de la partie, le coach montre jusqu’à trois tours où un meilleur coup était possible.</p>
+  <h3>Un coach de backgammon qui explique en hébreu</h3>
+  <p>Dans une partie contre l’ordinateur, après avoir déplacé vos pions et avant de cliquer sur « Fin du tour », vous pouvez cliquer sur « Que dit le coach ? ». Il ne fait une remarque que lorsqu’il y a une raison claire : un pion exposé, une occasion de frapper manquée ou une case qu’on pouvait former. Le coach est un logiciel, pas un champion, et il y a parfois plus d’un bon coup.</p>
+  <h3>Règles du backgammon en bref</h3>
+  <p>Chaque joueur a 15 pions. Le but est de les amener tous dans sa maison, puis de les sortir du plateau avant l’adversaire. À chaque tour, on lance deux dés et on déplace ses pions selon les nombres obtenus. Un double, c’est-à-dire deux dés identiques, donne quatre déplacements. Un pion seul sur une case peut être frappé : il part sur la barre, et un joueur qui a un pion sur la barre doit d’abord le remettre en jeu. Il faut jouer le plus de dés possible, et si l’on ne peut jouer qu’un seul dé, on joue le plus fort. Celui qui sort tous ses pions le premier gagne. Si l’adversaire n’en a sorti aucun, c’est un gammon : victoire double.</p>
+  <h3>Comment jouer ici</h3>
+  <p>Lancez les dés, touchez une case où se trouve un de vos pions, puis la case verte où il va. Votre maison est en bas à droite. Vous vous êtes trompé en cours de tour ? « Recommencer le tour » remet les pions en place, avec les mêmes dés. Contre l’ordinateur, il y a trois niveaux. Avec un ami sur WhatsApp, les dés sont fixés à l’avance pour chaque tour : personne ne peut relancer.</p>
+  <p>Conseil pour les débutants : évitez de laisser des pions seuls sur des cases que l’adversaire peut atteindre, et formez des cases de deux pions ou plus, qu’on ne peut pas frapper. Sur un seul téléphone, chaque joueur voit le plateau de son côté. Le jeu est gratuit, sans publicité et sans inscription, et la progression est enregistrée sur le téléphone.</p>
+  <h3>Petits conseils pour débutants</h3>
+  <p>Ne laissez pas un pion seul quand l’adversaire est proche, formez une case d’au moins deux pions et faites avancer tôt vos pions de l’arrière. Et pour les doubles : un double se joue quatre fois.</p>
+  <h3>Contre l’ordinateur : quel niveau choisir ?</h3>
+  <p>Si vous apprenez tout juste les règles, commencez par le niveau facile : vous y voyez tranquillement comment les pions bougent et ce qui se passe quand on frappe. Quand vous battez l’ordinateur dans la plupart des parties, passez au niveau suivant. Au niveau difficile, l’ordinateur joue plus fort : chaque pion seul resté exposé devient plus dangereux.</p>
+  <h3>Avec un ami sur WhatsApp, tour après tour</h3>
+  <p>Choisissez la partie avec un ami sur WhatsApp, jouez un tour, puis envoyez. Votre ami ouvre le lien, voit le plateau exactement comme vous l’avez laissé, joue son tour et renvoie. Il n’est pas nécessaire d’être connecté en même temps : on peut jouer une même partie tout au long de la journée.</p>
+  <h3>Une erreur en cours de tour</h3>
+  <p>Tant que vous n’avez pas cliqué sur « Fin du tour », vous pouvez cliquer sur « Recommencer le tour » et jouer autrement. À deux sur un téléphone, vous choisissez comment vous êtes installés : face à face avec un plateau qui pivote, en vous passant le téléphone, ou avec un plateau fixe.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Autres jeux de réflexion et de plateau gratuits</h2>
+<p>Si vous aimez le backgammon, essayez aussi les <a href="/kelim/chashiva/damka/fr/">dames (en hébreu)</a> et les <a href="/kelim/chashiva/shachmat/fr/">échecs (en hébreu)</a>, deux jeux de plateau à deux joueurs. Pour les jeux de cartes, il y a le <a href="/kelim/chashiva/yaniv/fr/">yaniv (en hébreu)</a>, le <a href="/kelim/chashiva/blackjack/fr/">blackjack (en hébreu)</a> et le <a href="/kelim/chashiva/solitaire/fr/">solitaire (en hébreu)</a>. Le <a href="/kelim/chashiva/avanim/fr/">rami à tuiles (en hébreu)</a> et le <a href="/kelim/chashiva/sudoku/fr/">sudoku (en hébreu)</a> complètent la série. Tous sont gratuits, sans publicité et sans inscription.</p>
+<h3>Un jeu qui garde votre progression sur le téléphone</h3>
+<p>Le backgammon garde vos parties, votre série de victoires et vos résultats du défi du jour sur le téléphone que vous utilisez, sans compte à créer.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Qu’est-ce qu’un gammon au backgammon ?</summary><p>C’est quand un joueur a sorti tous ses pions alors que l’adversaire n’en a encore sorti aucun. La victoire compte double.</p></details>
+  <details><summary>Que se passe-t-il quand un pion est frappé ?</summary><p>Le pion part sur la barre. Le joueur doit le remettre sur le plateau avant de déplacer un autre pion.</p></details>
+  <details><summary>Peut-on jouer au backgammon avec un ami sur WhatsApp ?</summary><p>Oui. Vous jouez un tour, vous envoyez le lien, et votre ami répond à son tour. Les dés sont fixés à l’avance : on ne peut pas relancer.</p></details>
+  <details><summary>Qu’est-ce que le défi du jour au backgammon ?</summary><p>Une partie par jour contre l’ordinateur, avec les mêmes dés pour tous les joueurs. Le premier essai est le résultat officiel, et vous pouvez l’envoyer à vos amis sur WhatsApp.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Gratuit, sans publicité et sans inscription.</p></details>
+  <details><summary>Peut-on jouer au backgammon contre l’ordinateur ?</summary><p>Oui, à trois niveaux. Gratuit, sans publicité, sans limite de parties et sans inscription.</p></details>
+  <details><summary>Que faire si je me suis trompé de coup ?</summary><p>Tant que vous n’avez pas cliqué sur « Fin du tour », cliquez sur « Recommencer le tour » et rejouez-le.</p></details>
+</section>
+<!--/seo-txt-->

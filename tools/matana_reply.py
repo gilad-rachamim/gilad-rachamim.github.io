@@ -31,6 +31,7 @@ LADDER_CLAUDE = [
 def norm(s):
     s = re.sub(r'[‎‏‪-‮]', '', s or '')
     s = s.replace('׳', "'").replace('״', '"')
+    s = re.sub(r'(גילעד) רחמים', r'\1', s)  # נוסחים ישנים בלי שם המשפחה עדיין מותאמים (22.12.2026)
     return re.sub(r'\s+', ' ', s).strip()
 
 
@@ -95,7 +96,7 @@ def reply_for(p, stage, extra, name):
                 nxt = 'אין שם עסק בפרופיל: מחכים לשם בלבד, ואז בונים (סקיל matana-gift); הפניות למספר שממנו כתבו.'
             lines += ex + [tail]
             ladder = LADDER_BIZ
-        nxt += ' הטיוטה לאישור גילעד, והוא שולח ביד.'
+        nxt += ' הטיוטה לאישור גילעד רחמים, והוא שולח ביד.'
         if extra:
             nxt = f'הליד הוסיף: "{extra}" – להתייחס לזה בתשובה. ' + nxt
     elif kind == 'mohel':

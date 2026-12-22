@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "sfirat_milim_fr",
+ "title": "Compteur de mots en ligne : mots, caractères, phrases",
+ "description": "Compteur de mots en ligne gratuit : collez un texte et voyez les mots, caractères (avec ou sans espaces), phrases, paragraphes et le temps de lecture.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment compter les mots d’un texte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez le texte dans la zone : le compte apparaît aussitôt, avec les mots, les caractères, les phrases et les paragraphes.\"}}, {\"@type\": \"Question\", \"name\": \"Le compte inclut-il les espaces ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’outil affiche deux nombres : les caractères avec espaces et les caractères sans espaces.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de mots y a-t-il sur une page ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une page imprimée ordinaire compte environ 250 à 300 mots, selon la taille de la police et l’interligne.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps faut-il pour lire 500 mots à voix haute ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Environ quatre minutes, à un rythme de parole moyen de 130 mots par minute.\"}}, {\"@type\": \"Question\", \"name\": \"L’outil fonctionne-t-il en hébreu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. En hébreu, en anglais et dans toute autre langue. Dans un texte vocalisé, chaque signe de voyelle compte comme un caractère.\"}}, {\"@type\": \"Question\", \"name\": \"Mon texte est-il conservé chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le compte se fait dans votre navigateur et le texte n’est envoyé à aucun serveur.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il installer quelque chose ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L’outil s’ouvre dans le navigateur, sur téléphone comme sur ordinateur, sans installation et sans compte.\"}}, {\"@type\": \"Question\", \"name\": \"C’est gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans limite, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-sfirat-milim.js\" defer></script>",
+ "og_title": "Combien de mots dans votre texte ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Création de contenu (en hébreu)",
+   "/kelim/tochen/"
+  ],
+  [
+   "Compteur de mots",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Compteur de mots en ligne</h1>
+  <p class="sub">Collez ou écrivez un texte et voyez aussitôt le nombre de mots, de caractères, de phrases et de paragraphes.</p>
+</header>
+
+<div class="tool" id="sm-t">
+<div id="sm">
+    <div class="field"><label for="sm-txt">Votre texte</label><textarea id="sm-txt" rows="8" placeholder="Collez ou écrivez ici..."></textarea></div>
+    <div class="ns-row"><button class="btn btn-line btn-sm" type="button" id="sm-paste">📋 Coller</button><button class="btn btn-line btn-sm" type="button" id="sm-clear">Effacer</button></div>
+    <div class="ns-res" aria-live="polite"><b><span id="sm-w">0</span> Mots</b> · <b><span id="sm-c">0</span> Caractères</b></div>
+    <table class="ns-tbl"><tbody>
+      <tr><td>Caractères sans espaces</td><td id="sm-n">0</td></tr>
+      <tr><td>Phrases</td><td id="sm-s">0</td></tr>
+      <tr><td>Paragraphes</td><td id="sm-p">0</td></tr>
+      <tr><td>Temps de lecture silencieuse</td><td id="sm-r">0</td></tr>
+      <tr><td>Temps de lecture à voix haute</td><td id="sm-d">0</td></tr>
+    </tbody></table>
+    <table class="ns-tbl" id="sm-lim"><thead><tr><th>Limite courante</th><th>Caractères</th><th>Votre texte</th></tr></thead><tbody>
+      <tr data-max="60"><td>Titre pour Google</td><td>60</td><td class="sm-st"></td></tr>
+      <tr data-max="155"><td>Description pour Google</td><td>155</td><td class="sm-st"></td></tr>
+      <tr data-max="70"><td>Un SMS en hébreu</td><td>70</td><td class="sm-st"></td></tr>
+      <tr data-max="280"><td>Un post sur X (Twitter)</td><td>280</td><td class="sm-st"></td></tr>
+      <tr data-max="2200"><td>Légende Instagram</td><td>2,200</td><td class="sm-st"></td></tr>
+    </tbody></table>
+  </div>
+  <nav class="gr-links" aria-label="Outils voisins"><a href="/kelim/tochen/kishur-wa/fr/">🔗 Lien WhatsApp</a> · <a href="/kelim/tochen/sfirat-milim/fr/">🔢 Compteur de mots</a> · <a href="/kelim/tochen/wa/fr/">💬 Mise en forme WhatsApp</a> · <a href="/kelim/tochen/tirgum/">🌍 Traducteur (en hébreu)</a> · <a href="/kelim/tochen/moda/fr/">📣 Annonce</a> · <a href="/mapa/">Plan du site (en hébreu)</a></nav>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Compteur de mots et de caractères :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Compteur de mots : comment ça marche</h2>
+  <p>Collez un texte dans la zone ci-dessus : le compte se met à jour tout de suite, sans toucher aucun bouton. L’outil compte les mots, les caractères avec et sans espaces, les phrases et les paragraphes, et estime le temps nécessaire pour lire le texte en silence ou à voix haute. Il fonctionne en hébreu, en anglais et dans toute autre langue, y compris avec un texte vocalisé.</p>
+  <h3>Ce qui compte pour un mot</h3>
+  <p>Un mot est toute suite de lettres ou de chiffres précédée et suivie d’une espace. Ainsi « porte-monnaie » avec un trait d’union compte pour un seul mot, et « porte monnaie » avec une espace pour deux. Les nombres, les dates et les adresses web comptent chacun pour un mot. C’est aussi ce que font Word et Google Docs : le résultat ici sera donc identique ou très proche du leur.</p>
+  <h3>Caractères avec et sans espaces</h3>
+  <p>Le compte des caractères inclut chaque lettre, chiffre, signe de ponctuation et espace. Certains services fixent une limite en caractères avec espaces, comme les SMS et les réseaux sociaux ; d’autres demandent sans espaces, comme certains bureaux de traduction et de relecture qui facturent au caractère. L’outil affiche les deux nombres. Attention : dans un texte hébreu vocalisé, chaque signe de voyelle compte comme un caractère à part.</p>
+  <h3>Pourquoi compter les mots</h3>
+  <p>Les devoirs scolaires et universitaires imposent en général un nombre de mots. Un CV, une lettre de motivation et les dossiers de bourse ont une limite de longueur. Les rédacteurs et les traducteurs sont payés au mot. Et si vous préparez un discours, un sermon ou des vœux, vous voulez savoir combien de temps cela prendra : une page imprimée ordinaire compte environ 250 à 300 mots, et trois minutes de parole font environ 400 mots.</p>
+  <h3>Temps de lecture et de lecture à voix haute</h3>
+  <p>L’estimation repose sur un rythme moyen : environ 200 mots par minute en lecture silencieuse, et environ 130 mots par minute à voix haute. Ce n’est qu’une estimation, car chacun lit à son rythme, et un texte technique se lit plus lentement.</p>
+  <h3>Limites de caractères courantes</h3>
+  <p>Le tableau sous le compteur montre si le texte respecte les limites courantes : titre d’une page Google (environ 60 caractères maximum), description Google (155 maximum), un SMS en hébreu (70 caractères, et 160 en anglais), un post sur X (280) et une légende Instagram (2 200).</p>
+  <h3>Confidentialité</h3>
+  <p>Votre texte reste sur votre appareil. Le compte se fait dans le navigateur et rien n’est envoyé à un serveur. Le texte est gardé uniquement dans votre navigateur, pour ne pas disparaître si la page se ferme par erreur, et le bouton « Effacer » le supprime.</p>
+  <h3>D’autres outils pour le texte</h3>
+  <p>Une fois vos mots comptés, vous pouvez continuer : <a href="/kelim/tochen/wa/fr/">mise en forme du texte pour WhatsApp</a>, <a href="/kelim/tochen/kishur-wa/fr/">créer un lien WhatsApp</a>, <a href="/kelim/tochen/tirgum/">traducteur (en hébreu)</a>, <a href="/kelim/tochen/mail/">rédaction d’e-mail (en hébreu)</a>, <a href="/kelim/tochen/moda/fr/">création d’annonce</a> et le reste des <a href="/kelim/tochen/">outils de contenu (en hébreu)</a>.</p>
+  <h3>Gratuit, sans inscription et sans publicité</h3>
+  <p>L’outil est gratuit, sans limite, sans inscription et sans publicité. Tout se passe dans votre navigateur : ce que vous écrivez ici n’est envoyé à aucun serveur et n’est pas conservé chez nous. Il fait partie d’un projet de bienfaisance d’outils gratuits en hébreu.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment compter les mots d’un texte ?</summary><p>Collez le texte dans la zone : le compte apparaît aussitôt, avec les mots, les caractères, les phrases et les paragraphes.</p></details>
+  <details><summary>Le compte inclut-il les espaces ?</summary><p>L’outil affiche deux nombres : les caractères avec espaces et les caractères sans espaces.</p></details>
+  <details><summary>Combien de mots y a-t-il sur une page ?</summary><p>Une page imprimée ordinaire compte environ 250 à 300 mots, selon la taille de la police et l’interligne.</p></details>
+  <details><summary>Combien de temps faut-il pour lire 500 mots à voix haute ?</summary><p>Environ quatre minutes, à un rythme de parole moyen de 130 mots par minute.</p></details>
+  <details><summary>L’outil fonctionne-t-il en hébreu ?</summary><p>Oui. En hébreu, en anglais et dans toute autre langue. Dans un texte vocalisé, chaque signe de voyelle compte comme un caractère.</p></details>
+  <details><summary>Mon texte est-il conservé chez vous ?</summary><p>Non. Le compte se fait dans votre navigateur et le texte n’est envoyé à aucun serveur.</p></details>
+  <details><summary>Faut-il installer quelque chose ?</summary><p>Non. L’outil s’ouvre dans le navigateur, sur téléphone comme sur ordinateur, sans installation et sans compte.</p></details>
+  <details><summary>C’est gratuit ?</summary><p>Oui. Gratuit, sans limite, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

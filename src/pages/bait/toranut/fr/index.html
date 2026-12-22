@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "bait",
+ "nav": "toranut",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "bait_toranut_fr",
+ "title": "Tableau des tâches ménagères gratuit, à imprimer | Les outils de Gilad Rachamim",
+ "description": "Tableau des tâches ménagères gratuit : vaisselle, poubelles, table. La rotation change seule chaque semaine. À imprimer ou à envoyer sur WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment fonctionne la rotation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les tâches en rotation changent de personne chaque semaine, automatiquement, pour un partage équitable.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on imprimer le tableau ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Imprimez-le pour le frigo, ou enregistrez-le en image.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire quand quelqu’un était absent ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Décalez la rotation d’un cran et continuez.\"}}, {\"@type\": \"Question\", \"name\": \"Comment deux personnes voient-elles le même tableau ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Envoyez un lien qui contient tout le tableau. L’autre touche « Importer », et le tableau est enregistré chez lui aussi.\"}}, {\"@type\": \"Question\", \"name\": \"Le tableau change-t-il tout seul ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La rotation change chaque semaine, sans mise à jour manuelle.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on l’utiliser en colocation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez les colocataires à la place des membres de la famille, et le tableau répartit entre tous.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script>",
+ "og_title": "Tableau des tâches familiales – la rotation avance toute seule",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Tableau des tâches",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Tableau des tâches ménagères pour la famille</h1>
+  <p class="sub">Qui fait la vaisselle, qui sort les poubelles, qui va chercher les petits au gan. On l’écrit une fois, et la rotation change seule chaque semaine, pour que ce soit équitable.</p>
+</header>
+<div class="tool bt">
+  <h2 class="no-print">Aujourd’hui</h2>
+  <div class="tr-today no-print" id="tr-today"></div>
+  <div class="tools no-print">
+    <a class="btn btn-gold btn-sm" href="#" id="tr-wa-today" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer qui fait quoi aujourd’hui</a>
+  </div>
+
+  <div class="row no-print" style="margin-top:1.6rem">
+    <button class="btn btn-line btn-sm" type="button" id="tr-prev" aria-label="Semaine précédente">→</button>
+    <b id="tr-week" style="text-align:center;color:var(--cream);font-family:var(--serif);font-size:1.2rem"></b>
+    <button class="btn btn-line btn-sm" type="button" id="tr-next" aria-label="Semaine suivante">←</button>
+  </div>
+  <div class="paper print-me" id="tr-card"></div>
+  <div class="tools no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="tr-print">🖨️ Imprimer pour le frigo</button>
+    <button class="btn btn-line btn-sm" type="button" id="tr-img">Enregistrer en image</button>
+    <a class="btn btn-line btn-sm" href="#" id="tr-wa-week" target="_blank" rel="noopener">Envoyer toute la semaine</a>
+  </div>
+
+  <div id="tr-edit" class="no-print">
+    <h2>Qui est à la maison</h2>
+    <div class="row"><input id="tr-fam" type="text" maxlength="30" placeholder="Nom de famille (pour le titre)" aria-label="Nom de famille"></div>
+    <div class="tr-ed" id="tr-people" style="margin-top:.5rem"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tr-padd">+ Une autre personne</button></div>
+
+    <h2>Les tâches <small>Chaque jour ou une fois par semaine, en rotation ou attribuée à quelqu’un</small></h2>
+    <div id="tr-chores"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:.5rem"><button class="btn btn-line btn-sm" type="button" id="tr-cadd">+ Une tâche</button></div>
+
+    <h2>Quels jours</h2>
+    <div class="chips" id="tr-days"></div>
+    <div class="tools" style="justify-content:flex-start;margin-top:1rem"><button class="btn btn-line btn-sm" type="button" id="tr-shift">Décaler la rotation d’un cran</button></div>
+    <p class="muted" style="margin-top:.3rem">Quelqu’un n’était pas à la maison cette semaine ? Décalez la rotation d’un cran et continuez.</p>
+  </div>
+  <section class="box no-print bt-sync" aria-labelledby="tr-sync-h">
+    <h2 id="tr-sync-h">Le même tableau chez votre conjoint</h2>
+    <p class="muted">Le tableau est enregistré uniquement sur ce téléphone. Pour que l’autre l’ait aussi, envoyez-lui un lien qui contient tout le tableau. Il l’ouvre, touche « Importer », et vous avez tous deux le même. Vous avez changé quelque chose ? Renvoyez-le.</p>
+    <div class="tools"><a class="btn btn-gold btn-sm" href="#" id="tr-sync-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à mon conjoint</a><button class="btn btn-line btn-sm" type="button" id="tr-sync-copy">Copier le lien</button></div>
+  </section>
+  <p class="disclaimer no-print">Le tableau passe uniquement par le lien que vous envoyez. Il n’y a pas de serveur et personne d’autre ne le voit.</p>
+  <p class="k-next no-print">💾 Le tableau est enregistré uniquement sur ce téléphone. Vous en changez, ou vous le voulez aussi sur l’ordinateur ? <a class="gold" href="/bait/#gibui">Sauvegarde de tous les outils de la maison en un clic ←</a></p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Tableau des tâches familiales : la rotation change toute seule chaque semaine, avec une feuille pour le frigo. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<p class="k-next no-print">🏢 Une rotation du ménage de la cage d’escalier ? Le message aux résidents s’écrit ici : <a href="/bait/hodaa-ladayarim/fr/">Un message aux voisins à afficher près de l’ascenseur</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Répartir les tâches à la maison, sans disputes</h2>
+  <p>Qui fait la vaisselle, qui descend les poubelles, qui met la table et qui va chercher les petits au gan. Quand c’est écrit sur le frigo, on ne discute plus. Le tableau convient aux familles avec enfants, aux couples qui veulent un partage équitable et aux colocataires.</p>
+  <h3>Comment construire le tableau</h3>
+  <p>Indiquez qui vit à la maison, puis les tâches. Pour chacune, choisissez si elle est quotidienne ou hebdomadaire, et quels jours. Choisissez aussi si elle tourne entre tous ou reste attribuée à une personne. On ne l’écrit qu’une fois.</p>
+  <h3>La rotation change toute seule</h3>
+  <p>Chaque semaine la rotation avance : personne ne reste coincé avec la même tâche, et c’est équitable. Quelqu’un était absent cette semaine ? Décalez la rotation d’un cran et continuez. En haut de la page, on voit qui fait quoi aujourd’hui.</p>
+  <h3>Pour le frigo et WhatsApp</h3>
+  <p>Imprimez le tableau pour le frigo ou enregistrez-le en image. Vous pouvez envoyer sur WhatsApp qui fait quoi aujourd’hui, ou toute la semaine. Pour que votre conjoint l’ait aussi, envoyez un lien qui contient tout le tableau. L’autre touche « Importer », et vous avez tous deux le même.</p>
+  <h3>Confidentialité</h3>
+  <p>Le tableau est enregistré uniquement sur ce téléphone. Pas de serveur : il ne passe que par le lien que vous envoyez. L’outil est gratuit, sans inscription et sans publicité. Pour les petits, il y a aussi un tableau de routine du matin et du soir avec dessins et étoiles.</p>
+  <h3>Comment répartir équitablement les tâches à la maison</h3>
+  <p>Écrivez toutes les tâches, même les petites (sortir les poubelles, mettre la table, vider le lave-vaisselle), et tous ceux qui vivent à la maison et peuvent aider. Le tableau fait tourner les tâches chaque semaine, pour que personne ne reste avec la moins agréable. Les petits reçoivent des tâches faciles, les grands des tâches plus difficiles. Accrochez-le au frigo et envoyez le matin au groupe familial qui fait quoi.</p>
+  <h3>Des idées de tâches selon l’âge</h3>
+  <p>3–5 ans : ranger les jouets, mettre le linge dans le panier. 6–9 ans : mettre et débarrasser la table, nourrir l’animal. 10 ans et plus : faire la vaisselle, sortir les poubelles, passer l’aspirateur.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment fonctionne la rotation ?</summary><p>Les tâches en rotation changent de personne chaque semaine, automatiquement, pour un partage équitable.</p></details>
+  <details><summary>Peut-on imprimer le tableau ?</summary><p>Oui. Imprimez-le pour le frigo, ou enregistrez-le en image.</p></details>
+  <details><summary>Que faire quand quelqu’un était absent ?</summary><p>Décalez la rotation d’un cran et continuez.</p></details>
+  <details><summary>Comment deux personnes voient-elles le même tableau ?</summary><p>Envoyez un lien qui contient tout le tableau. L’autre touche « Importer », et le tableau est enregistré chez lui aussi.</p></details>
+  <details><summary>Le tableau change-t-il tout seul ?</summary><p>Oui. La rotation change chaque semaine, sans mise à jour manuelle.</p></details>
+  <details><summary>Peut-on l’utiliser en colocation ?</summary><p>Oui. Écrivez les colocataires à la place des membres de la famille, et le tableau répartit entre tous.</p></details>
+</section>
+<!--/seo-txt-->

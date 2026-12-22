@@ -7,10 +7,11 @@
   var DEF = { m: [45, 64], f: [57, 76], child: [60, 74] };
   var MA = ['מה', 'מה', 'מה', 'מה', 'מה', 'מה', 'מה', 'מה', 'מה'];
   var EX = {
-    breath: { name: 'נשימה', kind: 'breath', big: 'נשיפה', how: 'שואפים בשקט דרך האף, כתפיים רפויות. נושפים לאט על "ססס".' },
+    breath: { name: 'נשימה', kind: 'breath', big: 'נשיפה', how: 'שואפים בשקט דרך האף, כתפיים רפויות. נושפים לאט ובשקט דרך הפה.' },
     stretch: { name: 'שחרור פנים ולשון', kind: 'still', big: '😛', how: 'לסת רפויה. מוציאים לשון ומזיזים ימינה ושמאלה. "או-אי" בשפתיים בלי קול.' },
     yawn: { name: 'פיהוק ואנחה', kind: 'still', big: '🥱', how: 'שואפים כמו בתחילת פיהוק, ומשחררים אנחה קלה מלמעלה למטה. שלוש-ארבע פעמים.' },
-    sss: { name: 'צליל ארוך על ססס', kind: 'breath', big: 'ססס', how: 'שואפים 4 שניות ונושפים על "ססס" או "זזז" אחיד, בלי ללחוץ.' },
+    sss: { name: 'צליל ארוך על ססס', kind: 'breath', big: 'ססס', how: 'שואפים 4 שניות ונושפים על "ססס" אחיד, שפתיים פרושות כמו בחיוך.' },
+    shh: { name: 'צליל ארוך על ששש', kind: 'breath', big: 'ששש', how: 'שואפים 4 שניות ונושפים על "ששש" אחיד, שפתיים מעוגלות וקדימה, כמו ב"שקט".' },
     lips: { name: 'טריל שפתיים', kind: 'glide', big: 'בררר', how: 'שפתיים רפויות שרוטטות ביחד, עולים ויורדים עם הצליל. קשה? משולשים את הלחיים באצבעות.', path: [0, 7, 0], secs: 3 },
     straw: { name: 'שירה דרך קשית', kind: 'glide', big: 'אוּ', how: 'שרים "או" דרך קשית, עולים ויורדים. אין קשית? שפתיים כמו לשריקה.', path: [0, 7, 0], secs: 3 },
     hum: { name: 'זמזום', kind: 'notes', how: 'שפתיים סגורות, שיניים מעט פתוחות. מרגישים רטט בשפתיים ובאף.', pat: [0, 2, 4, 2, 0], syl: ['מממ', 'מממ', 'מממ', 'מממ', 'מממ'], dur: 0.5, last: 1 },
@@ -22,8 +23,8 @@
     cool: { name: 'הורדה רגועה', kind: 'glide', big: 'מממ', how: 'זמזום רך שגולש למטה. כאן שרים בשקט.', path: [7, 0], secs: 3.5 }
   };
   var PLANS = {
-    5: [['breath', 30], ['lips', 40], ['hum', 40], ['ma1', 40], ['ma5', 80], ['siren', 40], ['cool', 30]],
-    10: [['breath', 30], ['stretch', 30], ['yawn', 30], ['sss', 40], ['lips', 55], ['straw', 45], ['hum', 50], ['ma1', 50], ['ma5', 85], ['mime', 45], ['arp', 55], ['siren', 45], ['cool', 40]]
+    5: [['sss', 24], ['shh', 24], ['lips', 40], ['hum', 40], ['ma1', 40], ['ma5', 80], ['siren', 40], ['cool', 30]],
+    10: [['breath', 30], ['stretch', 30], ['yawn', 30], ['sss', 36], ['shh', 36], ['lips', 50], ['straw', 40], ['hum', 45], ['ma1', 45], ['ma5', 80], ['mime', 45], ['arp', 55], ['siren', 45], ['cool', 40]]
   };
 
   // מקטעים: [{t0,t1,m0,m1,syl}] בשניות מתחילת התבנית, m יחסי לתו הבסיס
@@ -90,6 +91,7 @@
     '<div id="kch-start">' +
     '<div id="kch-who"><label for="kch-sex">מי שר?</label><select id="kch-sex"><option value="m">גבר</option><option value="f">אישה</option><option value="child">ילד או ילדה</option></select></div>' +
     '<p class="ns-sub" id="kch-range"></p>' +
+    '<div id="kch-resume" hidden><button type="button" class="btn btn-gold btn-block" id="kch-cont"></button><p class="ns-sub">או מתחילים מההתחלה:</p></div>' +
     '<button type="button" class="btn btn-gold btn-block" data-min="5">🔥 חימום של 5 דקות</button>' +
     '<button type="button" class="btn btn-gold btn-block" data-min="10">🔥 חימום מלא של 10 דקות</button>' +
     '<label><input type="checkbox" id="kch-mic"> להראות איזה תו אני שר (עם מיקרופון)</label>' +
@@ -117,10 +119,22 @@
     var d = DEF[$('kch-sex').value];
     return { lo: d[0], hi: d[1], mine: false };
   }
+  // רצף: איפה עצרנו (עד 7 ימים), כדי להמשיך משם
+  function saved() {
+    var p = load().resume;
+    return p && (p.min === 5 || p.min === 10) && (p.i > 0 || p.r > 0) && Date.now() - p.at < 7 * 864e5 ? p : null;
+  }
+  function mark() { var d = load(); d.resume = { min: S.min, i: S.i, r: S.r, shift: S.shift, at: Date.now() }; save(d); }
+  function offer(r) {
+    var p = saved(), list = p && plan(p.min, r.lo, r.hi), x = list && list[p.i];
+    $('kch-resume').hidden = !x;
+    if (x) $('kch-cont').textContent = '▶ להמשיך מאיפה שעצרתי: ' + x.name + ' (' + (p.i + 1) + ' מתוך ' + list.length + ')';
+  }
   function intro() {
     var r = range();
     $('kch-who').hidden = r.mine;
     $('kch-range').innerHTML = r.mine ? 'התרגילים מותאמים למנעד שנמדד: מ־' + K.note(r.lo).he + ' עד ' + K.note(r.hi).he + '.' : 'עדיין לא בדקתם מנעד, אז בוחרים מי שר. <a href="/kelim/shir/menad-kol/">לבדיקת מנעד</a>';
+    offer(r);
     $('kch-list').innerHTML = plan(5, r.lo, r.hi).map(function (x) { return '<li><b>' + x.name + '</b> · ' + x.how + '</li>'; }).join('');
   }
 
@@ -157,7 +171,7 @@
   }
 
   // ---------- מהלך ----------
-  function start(min) {
+  function start(min, from) {
     ac(); // בתוך הלחיצה, בגלל אייפון
     var wantMic = $('kch-mic').checked && !$('kch-with').checked;
     $('kch-err').textContent = '';
@@ -165,18 +179,19 @@
       var r = range();
       S = { list: plan(min, r.lo, r.hi), min: min, i: 0, r: 0, shift: 0, done: 0, paused: false, with: $('kch-with').checked, you: [] };
       S.total = total(S.list);
+      if (from) { S.i = Math.min(from.i, S.list.length - 1); S.shift = from.shift || 0; S.done = total(S.list.slice(0, S.i)); }
       $('kch-start').hidden = true; $('kch-done').hidden = true; $('kch-run').hidden = false;
       $('kch-pause').textContent = '⏸ עצירה';
-      used('warm' + min); wake(true); exercise();
+      used(from ? 'warm_resume' : 'warm' + min); wake(true); exercise(from && from.r);
       clearInterval(timer); timer = setInterval(tick, 40);
       $('kch-run').scrollIntoView({ block: 'start', behavior: 'smooth' });
     };
     if (wantMic && !stream) micOn().then(go, function () { $('kch-err').textContent = 'אין גישה למיקרופון, אז ממשיכים בלי להציג תווים.'; go(); });
     else go();
   }
-  function exercise() {
+  function exercise(r) {
     var x = S.list[S.i];
-    S.r = 0;
+    S.r = x.roots ? Math.min(r || 0, x.roots.length - 1) : 0;
     $('kch-idx').textContent = 'תרגיל ' + (S.i + 1) + ' מתוך ' + S.list.length;
     $('kch-name').textContent = x.name; $('kch-how').textContent = x.how;
     var sung = !!x.segs;
@@ -186,7 +201,7 @@
   }
   function round() {
     var x = S.list[S.i];
-    hush(); S.you = []; S.sm = K.smoother();
+    hush(); S.you = []; S.sm = K.smoother(); mark();
     S.t0 = ctx.currentTime + 0.1;
     if (!x.segs) { tone(72, 72, S.t0, 0.25, 0.15); return; }
     S.root = x.roots[S.r] + S.shift;
@@ -274,7 +289,7 @@
   function finish() {
     var min = S.min;
     end(); used('warm_done');
-    var d = load(); d.warm = today(); d.warmups = (d.warmups || []).concat({ d: today(), min: min }).slice(-60); save(d);
+    var d = load(); delete d.resume; d.warm = today(); d.warmups = (d.warmups || []).concat({ d: today(), min: min }).slice(-60); save(d);
     var inPage = !!document.querySelector('#kv [data-tab="game"]');
     $('kch-start').hidden = true;
     $('kch-done').innerHTML = '<p class="kch-phase me">🎉 סיימתם חימום של ' + min + ' דקות. הקול מוכן.</p>' +
@@ -287,6 +302,7 @@
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.min) return start(+b.dataset.min);
+    if (b.id === 'kch-cont') { var p = saved(); return p && start(p.min, p); }
     if (b.hasAttribute('data-again')) { $('kch-done').hidden = true; $('kch-start').hidden = false; return; }
     if (!S) return;
     if (b.id === 'kch-pause') pause(!S.paused);

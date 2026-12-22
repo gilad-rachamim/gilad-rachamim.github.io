@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "mara_fr",
+ "title": "Tester sa caméra, lumière et son avant de filmer | Outils Kodech",
+ "description": "Tester sa caméra, lumière et son : le miroir vérifie l’éclairage, le visage au centre et le bruit, et dit quoi corriger avant de filmer. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#mr-wrap{position:relative;margin:1rem auto 0;max-width:720px;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}#mr-video{display:block;width:100%;transform:scaleX(-1);aspect-ratio:3/4;object-fit:cover;max-height:70vh}#mr-grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#mr-tips{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem}#mr-tips li{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;line-height:1.5}#mr-tips li b{font-size:1.15rem}#mr-tips .ok{border-color:rgba(110,190,130,.5)}#mr-tips .warn{border-color:rgba(230,197,126,.6)}#mr-meter{height:12px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:.4rem}#mr-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6c9,#e6c57e,#e66);transition:width .1s}.mr-row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:.8rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment savoir s’il y a assez de lumière pour filmer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ouvrez le miroir : il indique si c’est trop sombre, trop clair ou si la lumière est derrière vous. Le mieux est une fenêtre ou une lampe face à vous.\"}}, {\"@type\": \"Question\", \"name\": \"Où placer le téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"À hauteur des yeux, avec les yeux à peu près sur la ligne du haut et la tête au centre. Les lignes à l’écran aident. Un téléphone trop bas filme d’en bas.\"}}, {\"@type\": \"Question\", \"name\": \"Le miroir intelligent enregistre-t-il ou envoie-t-il quelque chose ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le test se fait en direct sur le téléphone, rien n’est enregistré ni envoyé.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on utiliser la caméra arrière ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, vous pouvez choisir la caméra avant ou arrière. L’arrière est souvent de meilleure qualité, mais vous ne vous y voyez pas.\"}}, {\"@type\": \"Question\", \"name\": \"Comment réduire le bruit et l’écho dans la pièce ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Éteignez climatiseur et ventilateur, fermez la fenêtre et filmez dans une pièce avec tapis, rideaux ou livres. Le bouton « 5 secondes de silence » mesure le bruit restant.\"}}, {\"@type\": \"Question\", \"name\": \"La caméra ne s’ouvre pas, que faire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Autorisez l’accès à la caméra et au micro avec l’icône du cadenas à côté de l’adresse. Actualisez ensuite la page.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-mara-fr.js\" defer></script>",
+ "og_title": "Tester sa caméra, lumière et son avant de filmer",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Le studio du rav",
+   "/kodesh/olpan/fr/"
+  ],
+  [
+   "Miroir intelligent",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tester sa caméra, lumière et son : le miroir intelligent</h1>
+  <p class="sub">Ouvrez la caméra et installez-vous comme pour filmer. Le miroir vérifie la lumière, la position dans le cadre et le bruit de fond, et dit quoi corriger. Rien n’est enregistré ni envoyé.</p>
+</header>
+<div class="tool">
+  <div class="share-row"><button class="btn btn-gold" type="button" id="mr-start">Ouvrir caméra et micro</button>
+    <select id="mr-face" aria-label="Quelle caméra" class="btn btn-line btn-sm"><option value="user">Caméra avant</option><option value="environment">Caméra arrière</option></select></div>
+  <div id="mr-wrap" hidden>
+    <video id="mr-video" playsinline muted></video>
+    <canvas id="mr-grid"></canvas>
+  </div>
+  <div id="mr-panel" hidden>
+    <p style="margin:.8rem 0 0">Volume de la voix en ce moment <span id="mr-db"></span></p>
+    <div id="mr-meter"><i></i></div>
+    <ul id="mr-tips" aria-live="polite"></ul>
+    <div class="mr-row"><button class="btn btn-line btn-sm" type="button" id="mr-quiet">Tester le bruit : 5 secondes de silence</button><button class="btn btn-line btn-sm" type="button" id="mr-stop">Fermer la caméra</button></div>
+  </div>
+  <p class="disclaimer">Le test se fait uniquement sur votre téléphone. Les lignes à l’écran : les yeux à peu près sur la ligne du haut, la tête au centre. Le mieux : une fenêtre ou une lampe face à vous, pas derrière.</p>
+  <p class="disclaimer">Fait partie de<a class="gold" href="/kodesh/olpan/fr/">Le studio du rav</a>. Prêt ? <a class="gold" href="/kodesh/olpan/prompter/fr/">Au téléprompteur</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Miroir intelligent : un test d’une demi-minute avant de filmer</h2>
+  <p>Ouvrez la caméra et installez-vous comme pour filmer. Le miroir intelligent vérifie cinq choses en temps réel et dit en mots simples quoi corriger. L’outil est gratuit, sans inscription et sans publicité, et rien n’est enregistré ni envoyé : le test se fait uniquement sur le téléphone.</p>
+  <h3>Ce que le miroir vérifie</h3>
+  <ul>
+    <li><b>La quantité de lumière :</b> trop sombre, trop claire ou juste comme il faut.</li>
+    <li><b>La direction de la lumière :</b> si la lumière est derrière vous et que le visage sort sombre, ou si un côté du visage est dans l’ombre.</li>
+    <li><b>Les zones « brûlées » :</b> une fenêtre ou une lampe dans l’image qui devient une tache blanche.</li>
+    <li><b>L’orientation du téléphone :</b> à la verticale pour le statut et les Shorts, à l’horizontale pour YouTube.</li>
+    <li><b>La voix et le bruit :</b> si la parole est faible ou saturée, et combien de bruit il y a dans la pièce quand on se tait.</li>
+  </ul>
+  <h3>Comment faire le test, étape par étape</h3>
+  <p>Touchez « Ouvrir caméra et micro » et, la première fois, autorisez l’accès dans le navigateur. Choisissez la caméra avant ou arrière. Installez-vous exactement comme pendant le cours et dites quelques phrases d’une voix normale. Le miroir met ses remarques à jour en direct. Touchez ensuite « Tester le bruit : 5 secondes de silence » et ne parlez pas. À la fin, touchez « Fermer la caméra ». La caméra ne s’ouvre pas ? Vérifiez l’autorisation avec l’icône du cadenas à côté de l’adresse.</p>
+  <h3>L’éclairage : ce qui change le plus</h3>
+  <p>La caméra d’un téléphone ordinaire filme très bien quand le visage est assez éclairé. Le meilleur endroit est face à une fenêtre, de jour, sans lumière directe ni éblouissante. Le soir, une lampe face à vous, un peu au-dessus des yeux, vaut mieux qu’un plafonnier puissant qui creuse des ombres sous les yeux. Si un côté du visage est sombre, tournez-vous un peu vers la lumière, ou ajoutez une petite lampe de ce côté. Et ne mélangez pas : la lumière jaune d’une ampoule avec la lumière bleutée d’une fenêtre donne une couleur de peau étrange.</p>
+  <h3>Le cadre : où placer la tête et le téléphone</h3>
+  <p>Les lignes à l’écran divisent l’image en trois. Les yeux à peu près sur la ligne du haut, la tête au centre, avec un peu d’espace au-dessus. Le téléphone doit être à hauteur des yeux. Posé sur la table, il filme d’en bas et montre le plafond et le menton. Une pile de livres ou un trépied bon marché règlent le problème. Derrière vous, préférez un fond calme : une bibliothèque rangée est parfaite pour un cours de Torah, un tas de linge moins. Vous voulez flouter ce qui est derrière vous ? C’est à cela que sert le <a class="gold" href="/kodesh/olpan/reka/fr/">Fond de poche</a>.</p>
+  <h3>La voix : près, calme, sans écho</h3>
+  <p>On remarque bien plus un mauvais son qu’une image imparfaite. Rapprochez-vous du téléphone, à une longueur de bras environ. Éteignez climatiseur et ventilateur, fermez la fenêtre sur la rue et mettez le téléphone en mode « Ne pas déranger » pour éviter les sonneries. Une pièce vide aux murs nus résonne. Une pièce avec tapis, rideaux et livres sonne beaucoup plus propre. Un petit micro branché au téléphone améliore beaucoup, mais on obtient aussi un bon résultat sans. S’il reste du bruit dans l’enregistrement, nettoyez-le ensuite avec<a class="gold" href="/kodesh/olpan/kol/fr/">Son propre</a>.</p>
+  <h3>Petite liste avant chaque tournage</h3>
+  <ul>
+    <li>Le téléphone est chargé et a assez de place pour une longue vidéo.</li>
+    <li>Le mode « Ne pas déranger » est activé.</li>
+    <li>L’objectif est propre. Un coup de chiffon doux change beaucoup.</li>
+    <li>La lumière est face à vous, et le miroir dit que la quantité de lumière est bonne.</li>
+    <li>Le téléphone est stable à hauteur des yeux, à la verticale ou à l’horizontale selon la destination.</li>
+    <li>Le test de silence de 5 secondes est passé sans remarque sur le bruit.</li>
+    <li>Un essai d’une demi-minute, réécouté avec des écouteurs.</li>
+  </ul>
+  <h3>Filmer à la synagogue ou en classe</h3>
+  <p>Dans une grande salle, le téléphone est loin du rav et le son se remplit d’écho et de chuchotements du public. Placez le téléphone près du pupitre et non au fond de la salle, et testez avec le miroir depuis l’endroit où le rav se tient vraiment. Des lampes puissantes au-dessus du pupitre font de l’ombre sur les yeux, et il suffit parfois de déplacer le pupitre d’un mètre.</p>
+  <h3>Trois erreurs fréquentes</h3>
+  <p>Une fenêtre derrière vous, qui met le visage dans l’ombre. Un téléphone trop bas, qui filme d’en bas. Et une pièce avec écho ou climatiseur, où l’on entend mal. Les trois se découvrent avec un test d’une demi-minute, avant de filmer un cours entier et non après une heure de tournage.</p>
+  <h3>Après le test</h3>
+  <p>Quand tout est en place, ne bougez plus. Gardez la même position et la même lumière pendant tout le tournage. Si vous lisez un texte, continuez vers le<a class="gold" href="/kodesh/olpan/prompter/fr/">téléprompteur</a>, qui fait défiler le texte selon la voix. Le test fonctionne sur téléphone et sur ordinateur avec caméra. Tous les outils se trouvent dans le<a class="gold" href="/kodesh/olpan/fr/">Le studio du rav</a>.</p>
+  <h3>Combien ça coûte ?</h3>
+  <p>Rien. L’outil est fait comme un acte de ’hessed, sans collecte de données. Utilisez-le autant que vous voulez, et envoyez-le au gabbaï, au rav ou à des amis.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment savoir s’il y a assez de lumière pour filmer ?</summary><p>Ouvrez le miroir : il indique si c’est trop sombre, trop clair ou si la lumière est derrière vous. Le mieux est une fenêtre ou une lampe face à vous.</p></details>
+  <details><summary>Où placer le téléphone ?</summary><p>À hauteur des yeux, avec les yeux à peu près sur la ligne du haut et la tête au centre. Les lignes à l’écran aident. Un téléphone trop bas filme d’en bas.</p></details>
+  <details><summary>Le miroir intelligent enregistre-t-il ou envoie-t-il quelque chose ?</summary><p>Non. Le test se fait en direct sur le téléphone, rien n’est enregistré ni envoyé.</p></details>
+  <details><summary>Peut-on utiliser la caméra arrière ?</summary><p>Oui, vous pouvez choisir la caméra avant ou arrière. L’arrière est souvent de meilleure qualité, mais vous ne vous y voyez pas.</p></details>
+  <details><summary>Comment réduire le bruit et l’écho dans la pièce ?</summary><p>Éteignez climatiseur et ventilateur, fermez la fenêtre et filmez dans une pièce avec tapis, rideaux ou livres. Le bouton « 5 secondes de silence » mesure le bruit restant.</p></details>
+  <details><summary>La caméra ne s’ouvre pas, que faire ?</summary><p>Autorisez l’accès à la caméra et au micro avec l’icône du cadenas à côté de l’adresse. Actualisez ensuite la page.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

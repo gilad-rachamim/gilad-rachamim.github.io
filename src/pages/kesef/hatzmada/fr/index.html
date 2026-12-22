@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kesef_hatzmada_fr",
+ "title": "Calcul d'indexation sur l'indice des prix en Israël (madad)",
+ "description": "Calcul d'indexation sur l'indice des prix en Israël : montant, mois de base et mois final, résultat immédiat. Loyer, prêt, pension. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-hatzmada.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment calculer l’indexation sur l’indice des prix à la consommation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divisez l’indice final par l’indice de base, puis multipliez par le montant. Si l’indice est passé de 104,1 à 105,2, le montant augmente de 1,06 %, et 100 000 ₪ deviennent 101 057 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre l’indice connu et l’indice « bégine » ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’indice bégine est celui du mois auquel il se rapporte, publié en général le 15 du mois suivant. L’indice connu est le dernier déjà publié le jour du calcul. Le contrat précise lequel s’applique.\"}}, {\"@type\": \"Question\", \"name\": \"Quel indice choisir pour indexer un loyer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Celui qui est écrit dans le contrat. En général, l’indice de base est celui du mois de signature ou du mois précédent, et l’indice final celui du mois où le loyer est révisé.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il si l’indice a baissé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Si le contrat prévoit que la somme ne descend pas sous le principal, elle reste inchangée. Sinon, elle baisse du même pourcentage. Dans la calculatrice, cochez « Sans baisse » pour voir les deux cas.\"}}, {\"@type\": \"Question\", \"name\": \"Quel indice la calculatrice utilise-t-elle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’indice général des prix à la consommation du Bureau central des statistiques, base moyenne 2024 = 100. L’indice d’octobre 2026 est de 105,2. Les indices antérieurs à 2025 ont été ramenés à la base 2024, avec un écart possible allant jusqu’à 0,5 %.\"}}, {\"@type\": \"Question\", \"name\": \"Quand le nouvel indice est-il publié ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En général le 15 du mois, pour le mois précédent. Si ce jour tombe un Chabbat ou une fête, la publication est avancée. La calculatrice est mise à jour après la publication ; en attendant, elle affiche le dernier indice disponible.\"}}, {\"@type\": \"Question\", \"name\": \"La calculatrice est-elle gratuite et mes montants sont-ils enregistrés ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gratuite, sans limite, sans inscription ni publicité. Le calcul se fait dans votre navigateur et le montant n’est envoyé à aucun serveur. Il reste uniquement sur votre appareil, pour ne pas avoir à le ressaisir.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-hatzmada-data.js\" defer></script><script src=\"/assets/kesef-hatzmada.js\" defer></script>",
+ "og_title": "Combien vaut votre montant après indexation ?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils argent",
+   "/kesef/fr/"
+  ],
+  [
+   "Calcul indexation",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calcul indexation sur l'indice des prix en Israël</h1>
+  <p class="sub">Saisissez un montant, choisissez le mois de base et le mois final, et voyez ce qu’il vaut après indexation. Dernier indice disponible sur le site : octobre 2026.</p>
+</header>
+
+<div class="tool" id="hz-tool">
+  <div class="field"><label for="hz-amount">Montant à indexer (₪) : loyer, prêt, pension alimentaire ou capital</label><input id="hz-amount" type="text" inputmode="decimal" autocomplete="off" value="100000" dir="ltr"></div>
+  <div class="ns-chips" id="hz-quick" role="group" aria-label="Montants d’exemple"><button type="button" data-v="3000">3 000</button><button type="button" data-v="5000">5 000</button><button type="button" data-v="100000">100 000</button><button type="button" data-v="1000000">1 000 000</button></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="hz-fy">Indice de base : année</label><select id="hz-fy"></select></div>
+    <div class="field"><label for="hz-fm">Indice de base : mois concerné</label><select id="hz-fm"></select></div>
+    <div class="field"><label for="hz-ty">Indice final : année</label><select id="hz-ty"></select></div>
+    <div class="field"><label for="hz-tm">Indice final : mois concerné</label><select id="hz-tm"></select></div>
+  </div>
+  <label class="hz-check"><input id="hz-floor" type="checkbox"> Sans baisse : si l’indice recule, le montant ne descend pas sous le principal</label>
+  <p id="hz-err" class="ma-note" role="alert"></p>
+  <div id="hz-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Montant après indexation :</span><br><b class="ns-big" id="hz-res"></b><br><span id="hz-sub"></span></div>
+    <div class="hz-kpi"><div><span>Indice de base</span><b id="hz-s"></b></div><div><span>Indice final</span><b id="hz-e"></b></div><div><span>Variation de l’indice</span><b id="hz-r"></b></div></div>
+    <p class="hz-note" id="hz-note"></p>
+    <p class="hz-actions"><button type="button" class="btn btn-line btn-sm" id="hz-copy">Copier le résultat</button> <span id="hz-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Estimation uniquement, d’après l’indice général des prix à la consommation du Bureau central des statistiques. Ce qui s’applique à votre contrat est fixé par le contrat. Ce n’est pas un conseil juridique.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calcul indexation sur l’indice des prix en Israël :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+  <nav class="gr-links" aria-label="Outils proches"><a href="/kesef/ribit-dribit/fr/">📈 Intérêts composés</a> · <a href="/kesef/achuzim/fr/">Pourcentages</a> · <a href="/kesef/maam/fr/">Calcul TVA</a> · <a href="/kesef/halvaa/fr/">Remboursement de prêt</a> · <a href="/kesef/mas-rechisha/fr/">Taxe d’achat</a> · <a href="/kesef/fr/">Tous les outils argent</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Calcul indexation sur l’indice des prix : comment ça marche</h2>
+  <p>L’indexation sur l’indice des prix est un moyen de préserver la valeur de l’argent dans le temps. Un loyer, un prêt entre particuliers, une pension alimentaire ou une somme inscrite dans un contrat sont indexés pour qu’ils augmentent exactement comme les prix dans l’économie. La calculatrice ci-dessus prend le montant, l’indice de base et l’indice final, et montre ce que la somme vaut aujourd’hui.</p>
+  <p>La formule est simple : montant × (indice final ÷ indice de base). Si l’indice est passé de 104,1 à 105,2, il a augmenté de 1,06 %, et 100 000 ₪ deviennent 101 057 ₪. Les données sont celles de l’indice général, base moyenne 2024 = 100, et couvrent tous les mois de janvier 1999 à octobre 2026.</p>
+  <h2>Indice connu et indice « bégine » : la différence qui trompe tout le monde</h2>
+  <p>L’indice de chaque mois est publié par le Bureau central des statistiques, en général le 15 du mois suivant. Il y a donc deux façons de s’y référer. <b>L’indice « bégine » (du mois concerné)</b> est l’indice du mois auquel il se rapporte, par exemple l’indice bégine d’octobre, publié à la mi-novembre. <b>L’indice connu (madad yadoua)</b> est le dernier indice déjà publié le jour du calcul : à la mi-novembre, avant la publication, l’indice connu est donc celui de septembre.</p>
+  <p>Les listes ci-dessus indiquent le « mois concerné ». Pour calculer d’après l’indice connu, choisissez le mois qui précède le jour du calcul. Ce qui s’applique dans votre cas est écrit dans le contrat ou l’accord ; s’il n’y est rien, mieux vaut se renseigner avant de calculer.</p>
+  <h3>Exemples d’indexation selon la période</h3>
+  <table class="ns-tbl"><thead><tr><th scope="col">Montant</th><th scope="col">Depuis</th><th scope="col">Jusqu’à</th><th scope="col">Variation de l’indice</th><th scope="col">Après indexation</th></tr></thead><tbody><tr><td>5 000 ₪</td><td>janvier 2021</td><td>octobre 2026</td><td>20,01 %</td><td>6 001 ₪</td></tr><tr><td>3 000 ₪</td><td>janvier 2022</td><td>octobre 2026</td><td>16,39 %</td><td>3 492 ₪</td></tr><tr><td>250 000 ₪</td><td>janvier 2023</td><td>octobre 2026</td><td>10,45 %</td><td>276 113 ₪</td></tr><tr><td>1 000 000 ₪</td><td>janvier 2016</td><td>octobre 2026</td><td>21,58 %</td><td>1 215 791 ₪</td></tr></tbody></table>
+  <h2>Indexation du loyer sur l’indice</h2>
+  <p>De nombreux baux prévoient que le loyer est indexé une fois par an sur l’indice des prix à la consommation. Pour le recalculer, choisissez comme indice de base celui fixé dans le contrat (en général celui du mois de signature), et comme indice final celui que le contrat prévoit pour le mois de révision. Si le loyer était de 5 000 ₪ et qu’une année s’est écoulée pendant laquelle l’indice a augmenté de 2,6 %, le nouveau loyer est de 5 130 ₪. Le calcul des intérêts et du capital d’un prêt se trouve dans la<a href="/kesef/ribit-dribit/fr/">calculatrice d’intérêts composés</a>.</p>
+  <h3>Que se passe-t-il quand l’indice baisse</h3>
+  <p>Il arrive que l’indice baisse d’un mois à l’autre : en 2026, l’indice d’octobre était inférieur de 0,1 % à celui de septembre. De nombreux contrats précisent que la somme ne descend pas sous le principal, c’est-à-dire que l’indexation ne joue qu’à la hausse. Cochez la case « Sans baisse », et la calculatrice affichera le principal quand l’indice recule. Sans cette case, la somme baisse avec l’indice.</p>
+  <h2>Indexation d’un prêt, d’une pension alimentaire et des prestations</h2>
+  <p>Un prêt signé entre membres d’une famille, un salaire fixé par un accord, une pension alimentaire fixée par un jugement ou un capital sont parfois indexés eux aussi. Le calcul est le même pour tous, et la question principale est de savoir quel indice et quel mois ont été convenus. Le pourcentage d’indexation s’affiche dans la calculatrice : vous pouvez le comparer au décompte que vous avez reçu.</p>
+  <h2>Sources des données</h2>
+  <p>Les données de l’indice viennent du site du Bureau central des statistiques (indice des prix à la consommation, général, base moyenne 2024 = 100), et le dernier indice disponible sur le site est celui d’octobre 2026. Les valeurs des mois antérieurs à 2025 ont été ramenées à la base 2024 à l’aide des coefficients de raccordement officiels : de petits écarts, jusqu’à 0,5 %, sont donc possibles par rapport aux tableaux publiés sur l’ancienne base. Pour un calcul juridique précis, on utilise l’indice prévu au contrat et le tableau officiel du <a href="https://www.cbs.gov.il/he/Pages/%D7%9E%D7%93%D7%93-%D7%94%D7%9E%D7%97%D7%99%D7%A8%D7%99%D7%9D-%D7%9C%D7%A6%D7%A8%D7%9B%D7%9F.aspx" rel="noopener" target="_blank">Bureau central des statistiques</a>.</p>
+  <p>La calculatrice est gratuite, sans limite, sans inscription ni publicité, et le calcul se fait dans votre navigateur. Elle fait partie du projet d’outils de Gilad Rahamim, un projet de bienfaisance sans but lucratif. D’autres outils d’argent se trouvent sur la page <a href="/kesef/fr/">Mon argent</a>, et vous pouvez aussi consulter <a href="/kesef/achuzim/fr/">les pourcentages</a>, <a href="/kesef/maam/fr/">la TVA</a> et<a href="/kesef/halvaa/fr/">le remboursement d’un prêt</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment calculer l’indexation sur l’indice des prix à la consommation ?</summary><p>Divisez l’indice final par l’indice de base, puis multipliez par le montant. Si l’indice est passé de 104,1 à 105,2, le montant augmente de 1,06 %, et 100 000 ₪ deviennent 101 057 ₪.</p></details>
+  <details><summary>Quelle différence entre l’indice connu et l’indice « bégine » ?</summary><p>L’indice bégine est celui du mois auquel il se rapporte, publié en général le 15 du mois suivant. L’indice connu est le dernier déjà publié le jour du calcul. Le contrat précise lequel s’applique.</p></details>
+  <details><summary>Quel indice choisir pour indexer un loyer ?</summary><p>Celui qui est écrit dans le contrat. En général, l’indice de base est celui du mois de signature ou du mois précédent, et l’indice final celui du mois où le loyer est révisé.</p></details>
+  <details><summary>Que se passe-t-il si l’indice a baissé ?</summary><p>Si le contrat prévoit que la somme ne descend pas sous le principal, elle reste inchangée. Sinon, elle baisse du même pourcentage. Dans la calculatrice, cochez « Sans baisse » pour voir les deux cas.</p></details>
+  <details><summary>Quel indice la calculatrice utilise-t-elle ?</summary><p>L’indice général des prix à la consommation du Bureau central des statistiques, base moyenne 2024 = 100. L’indice d’octobre 2026 est de 105,2. Les indices antérieurs à 2025 ont été ramenés à la base 2024, avec un écart possible allant jusqu’à 0,5 %.</p></details>
+  <details><summary>Quand le nouvel indice est-il publié ?</summary><p>En général le 15 du mois, pour le mois précédent. Si ce jour tombe un Chabbat ou une fête, la publication est avancée. La calculatrice est mise à jour après la publication ; en attendant, elle affiche le dernier indice disponible.</p></details>
+  <details><summary>La calculatrice est-elle gratuite et mes montants sont-ils enregistrés ?</summary><p>Gratuite, sans limite, sans inscription ni publicité. Le calcul se fait dans votre navigateur et le montant n’est envoyé à aucun serveur. Il reste uniquement sur votre appareil, pour ne pas avoir à le ressaisir.</p></details>
+</section>
+<!--/seo-txt-->

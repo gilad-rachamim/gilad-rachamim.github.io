@@ -1,0 +1,297 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kehila_trempim_en",
+ "title": "Community Carpool App – Free Neighborhood Rides",
+ "description": "Community carpool app for neighbors in Israel: drivers post a ride, riders see who passes near them and send a request. Free to browse, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><link rel=\"stylesheet\" href=\"/assets/kehila-trempim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How much does a ride cost?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The driver chooses a free ride or a fuel contribution of 1 shekel per km, up to 1.5 times that. There is a calculator by distance.\"}}, {\"@type\": \"Question\", \"name\": \"When is my phone number revealed?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only after you approve a ride, or someone approves you.\"}}, {\"@type\": \"Question\", \"name\": \"How do I sign in?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"With a Google account, with one tap and no password.\"}}, {\"@type\": \"Question\", \"name\": \"Is this a ride service?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It connects people who are traveling anyway. The contribution covers fuel costs only.\"}}, {\"@type\": \"Question\", \"name\": \"How do I get a notification when someone drives my way?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Search for a ride, and if no one is driving yet, tap \\\"Notify me\\\". When a driver posts a ride that passes near you, a notification arrives on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"How do I install Carpool on my phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Android, tap \\\"Install\\\" on the page. On iPhone: the share button in Safari, \\\"Add to Home Screen\\\", then open it from your home screen and turn on notifications. Free, and no app store needed.\"}}, {\"@type\": \"Question\", \"name\": \"How do I post a ride?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap \\\"Post a ride\\\", enter where you are leaving from, where you are going and when, or say the ride out loud (in Hebrew). You can also save a regular schedule.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up to see rides?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The open neighborhood board is free and needs no sign-up: first name, area, time and seats. You sign in with a Google account, with one tap, only to post a ride or request one.\"}}, {\"@type\": \"Question\", \"name\": \"Who can use Carpool?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ages 18 and over only. Everyone rides at their own responsibility, and the driver always decides whether to take you.\"}}]}</script>",
+ "foot": "<script src=\"https://accounts.google.com/gsi/client\" async defer></script><script src=\"/assets/kehila-trempim-en.js\" defer></script>",
+ "og_title": "Community carpool app – who is driving your way today?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "כלים לקהילה ולבית הכנסת",
+   "/kelim/kehila/"
+  ],
+  [
+   "Carpool",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Community Carpool App: Who Is Driving Your Way Today?</h1>
+  <p class="sub">You are driving anyway, and you have an empty seat. Someone in the neighborhood needs exactly this route. Post your ride once, and the site shows everyone along your route that you are passing by. Save fuel, take cars off the road, and do a good deed. Please note: this service works in Israel only.</p>
+  <div class="tp-stats" id="tp-stats" aria-live="polite"></div>
+</header>
+
+<div class="tool">
+  <!-- נסיעה אחת מקישור ששיתפו (?r=) -->
+  <section class="kh-sec tp-one" id="tp-one" hidden></section>
+
+  <!-- האפליקציה: חיפוש ופרסום פתוחים לכולם; כניסה רק כשמבקשים, מפרסמים או שומרים -->
+  <section id="tp-app">
+    <div class="tp-me" id="tp-me" hidden></div>
+    <div class="tp-rank" id="tp-rank" hidden></div>
+    <div class="tp-cert" id="tp-cert" hidden>
+      <canvas id="tp-cert-canvas" width="1200" height="1500" aria-label="Certificate of appreciation"></canvas>
+      <div class="acts"><button class="btn btn-gold btn-sm" type="button" id="tp-cert-share">Share on WhatsApp</button><button class="btn btn-line btn-sm" type="button" id="tp-cert-dl">Download image</button><button class="btn btn-line btn-sm" type="button" id="tp-cert-x">Close</button></div>
+    </div>
+
+    <form class="k-form" id="tp-profile" novalidate hidden>
+      <b class="tp-title">Almost ready to start</b>
+      <p class="kh-hint">Your phone number is revealed only after you approve a ride (or someone approves you), so that you can talk on WhatsApp.</p>
+      <div class="kh-two">
+        <div class="field"><label for="pf-name">Name</label><input id="pf-name" type="text" maxlength="40" autocomplete="name"></div>
+        <div class="field"><label for="pf-phone">Phone (WhatsApp)</label><input id="pf-phone" type="tel" maxlength="14" inputmode="tel" placeholder="050-0000000" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="pf-paybox">PayBox link <span class="opt">(for drivers, optional; Bit works by phone number)</span></label><input id="pf-paybox" type="text" maxlength="200" placeholder="https://payboxapp.page.link/..." dir="ltr"></div>
+      <details class="tp-rules"><summary>The rules, in short</summary>
+        <ul>
+          <li>18 and over only.</li>
+          <li>Payment is a contribution to fuel costs, at a fixed rate (1 shekel per km, up to 1.5 times that). This is not a paid ride service.</li>
+          <li>Taxi sharing: you ride in a licensed taxi with a meter, and split what the meter shows. Whoever orders the taxi earns nothing. This is not a paid ride service.</li>
+          <li>The driver decides whether to take you, and whether the ride is free or with a contribution.</li>
+          <li>Tell a family member who you are riding with and when. If something does not feel right, do not get in, and report it.</li>
+          <li>The site connects people and is not responsible for the ride itself. Everyone drives and rides at their own responsibility.</li>
+        </ul>
+        <p><a href="/kelim/kehila/trempim/pratiut/" target="_blank">Full privacy policy and terms of use (Hebrew)</a></p>
+      </details>
+      <label class="tp-check"><input type="checkbox" id="pf-board" checked> Show my first name on the leaderboard</label>
+      <label class="tp-check"><input type="checkbox" id="pf-agree"> I am over 18 and I agree to the rules</label>
+      <button class="btn btn-gold" type="submit">Save and get started</button>
+      <p class="res" id="pf-msg" aria-live="polite"></p>
+    </form>
+
+    <div id="tp-main">
+      <div id="tp-push-slot"></div>
+      <div class="kh-chips tp-tabs" role="tablist">
+        <button type="button" data-tab="ride" class="on">🙋 Looking for a ride</button>
+        <button type="button" data-tab="drive">🚗 Post a ride</button>
+        <button type="button" data-tab="inbox">📬 Requests <span class="tp-badge" id="tp-badge" hidden></span></button>
+      </div>
+
+      <!-- טרמפיסט -->
+      <section class="tp-pane" data-pane="ride">
+        <form class="k-form" id="rd-form" novalidate>
+          <div class="field tp-ac"><label for="rd-from">Where should we pick you up?</label>
+            <div class="tp-row"><input id="rd-from" type="text" autocomplete="off" placeholder="Street and number, city"><button class="btn btn-line btn-sm" type="button" id="rd-here">My location</button></div></div>
+          <div class="field tp-ac"><label for="rd-to">Where to?</label><input id="rd-to" type="text" autocomplete="off" placeholder="Street, place, or city"></div>
+          <div class="field"><span class="label">When?</span>
+            <div class="kh-chips" id="rd-when"><button type="button" data-w="today" class="on">Today</button><button type="button" data-w="tomorrow">Tomorrow</button><button type="button" data-w="week">All week</button></div></div>
+          <div class="field"><span class="label">How far are you willing to walk to a pickup point?</span>
+            <div class="kh-chips" id="rd-radius"><button type="button" data-r="1">Up to 1 km</button><button type="button" data-r="2" class="on">Up to 2 km</button><button type="button" data-r="4">Up to 4 km</button></div></div>
+          <button class="btn btn-gold" type="submit">Who is passing near me?</button>
+          <p class="res" id="rd-msg" aria-live="polite"></p>
+        </form>
+        <div id="rd-list" class="kh-sec"></div>
+        <div id="rd-wants" class="kh-sec tp-mywants" hidden></div>
+      </section>
+
+      <!-- נהג -->
+      <section class="tp-pane" data-pane="drive" hidden>
+        <div class="tp-fast">
+          <button class="btn btn-gold" type="button" id="dr-now">🚗 Leaving now</button>
+          <div class="tp-say field">
+            <button class="btn btn-line" type="button" id="dr-mic">🎙️ Say your ride (in Hebrew)</button>
+            <ul class="tp-say-list" id="dr-say-list" hidden aria-live="polite">
+              <li data-k="when"><b>When?</b> Today, tomorrow, Thursday, or "every day" (say it in Hebrew: "<span lang="he" dir="rtl">היום", "מחר", "ביום חמישי", "כל יום</span>")</li>
+              <li data-k="time"><b>What time?</b> "<span lang="he" dir="rtl">בשבע וחצי</span>" (seven thirty), "<span lang="he" dir="rtl">ב</span>-17:30", or "<span lang="he" dir="rtl">עכשיו</span>" (now)</li>
+              <li data-k="from"><b>From where?</b> "<span lang="he" dir="rtl">מקריית משה</span>" (from Kiryat Moshe) <span>(if you skip it: from your location)</span></li>
+              <li data-k="to"><b>To where?</b> "<span lang="he" dir="rtl">לתל אביב</span>" (to Tel Aviv), "<span lang="he" dir="rtl">לרחוב יפו</span> 20 <span lang="he" dir="rtl">בירושלים</span>" (to 20 Jaffa Street in Jerusalem)</li>
+              <li data-k="seats" class="opt"><b>How many seats?</b> "<span lang="he" dir="rtl">שני מקומות</span>" (two seats) <span>(optional)</span></li>
+              <li data-k="free" class="opt"><b>Free?</b> "<span lang="he" dir="rtl">בחינם</span>" (free) or "<span lang="he" dir="rtl">במונית</span>" (by taxi) <span>(optional)</span></li>
+            </ul>
+            <div class="tp-row"><input id="dr-say" type="text" maxlength="200" placeholder="Or type it in Hebrew: מחר ב-7:30 מקריית משה לתל אביב (tomorrow at 7:30 from Kiryat Moshe to Tel Aviv)"><button class="btn btn-line btn-sm" type="button" id="dr-say-go">Fill in</button></div>
+          </div>
+          <div id="dr-again"></div>
+        </div>
+        <div class="kh-note tp-cal"><span><b>From your calendar and Waze:</b> Your rides are probably already in Google Calendar, and Waze plans them from there. Import the coming week and turn any event into a ride with one tap.</span><button class="btn btn-line btn-sm" type="button" id="dr-cal">Import from calendar</button></div>
+        <div id="dr-cal-list"></div>
+        <div class="kh-note tp-cal"><span><b>Calendar not organized?</b> Write your regular weekly rides once, and they are added to your calendar (and from there to Waze) and to the carpool.</span><a class="btn btn-line btn-sm" href="/kelim/kehila/trempim/luz/">My regular schedule (Hebrew)</a></div>
+        <form class="k-form" id="dr-form" novalidate>
+          <div class="field"><span class="label">How are you traveling?</span>
+            <div class="kh-chips tp-mode" id="dr-mode"><button type="button" data-m="car" class="on">🚗 In my car</button><button type="button" data-m="taxi">🚕 In a taxi, who wants to join?</button></div></div>
+          <p class="kh-hint" id="dr-taxi-hint" hidden>Taking a taxi anyway? Post it here, and anyone headed the same way joins and shares the meter with you. You ride in a licensed taxi and pay the taxi driver according to the meter.</p>
+          <div class="field tp-ac"><label for="dr-from">Leaving from...</label>
+            <div class="tp-row"><input id="dr-from" type="text" autocomplete="off" placeholder="Street and number, city"><button class="btn btn-line btn-sm" type="button" id="dr-here">My location</button></div></div>
+          <div class="field tp-ac"><label for="dr-to">Going to...</label><input id="dr-to" type="text" autocomplete="off" placeholder="Street, place, or city"></div>
+          <div class="field"><span class="label">When?</span>
+            <div class="kh-chips" id="dr-kind"><button type="button" data-k="once" class="on">One time</button><button type="button" data-k="regular">Regular ride</button></div></div>
+          <div class="kh-two">
+            <div class="field" id="dr-date-f"><label for="dr-date">Date</label><input id="dr-date" type="date"></div>
+            <div class="field"><label for="dr-time">Departure time</label><input id="dr-time" type="time" value="07:30"></div>
+          </div>
+          <div class="field" id="dr-days-f" hidden><span class="label">Which days?</span>
+            <div class="kh-chips" id="dr-days"><button type="button" data-d="0" class="on">Su'</button><button type="button" data-d="1" class="on">Mo'</button><button type="button" data-d="2" class="on">Tu'</button><button type="button" data-d="3" class="on">We'</button><button type="button" data-d="4" class="on">Th'</button><button type="button" data-d="5">Fr'</button></div></div>
+          <div class="kh-two" id="dr-car-f">
+            <div class="field"><label for="dr-seats">Open seats</label><select id="dr-seats"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+            <div class="field"><label for="dr-rate">Fuel contribution</label><select id="dr-rate"><option value="0">Free, as an act of kindness</option><option value="1" selected>Rate: 1 ₪ per km</option><option value="1.2">1.2 ₪ per km</option><option value="1.5">1.5 ₪ per km (the cap)</option></select></div>
+          </div>
+          <div id="dr-taxi-f" hidden>
+            <div class="field"><label for="dr-tseats">How many can join?</label><select id="dr-tseats"><option value="1">One</option><option value="2">Up to 2</option><option value="3" selected>Up to 3</option></select></div>
+            <div class="field"><span class="label">How do you split the meter?</span>
+              <div class="kh-chips" id="dr-split"><button type="button" data-s="equal" class="on">Equal split</button><button type="button" data-s="km">By each person's km</button></div>
+              <p class="kh-hint" id="dr-split-hint">Everyone in the taxi pays the same amount.</p></div>
+          </div>
+          <div class="field"><label for="dr-note">Note <span class="opt">(optional)</span></label><input id="dr-note" type="text" maxlength="200" placeholder="Picking up near the neighborhood entrance, no smoking"></div>
+          <div class="res" id="dr-route" aria-live="polite"></div>
+          <button class="btn btn-gold" type="submit" id="dr-go">Calculate route and post</button>
+          <p class="res" id="dr-msg" aria-live="polite"></p>
+        </form>
+        <div class="kh-sec"><h2>My rides</h2><div id="dr-list"></div></div>
+      </section>
+
+      <!-- בקשות -->
+      <section class="tp-pane" data-pane="inbox" hidden>
+        <div class="kh-sec"><h2>People asking to join me</h2><div id="ib-driver"></div></div>
+        <div class="kh-sec"><h2>Requests I sent</h2><div id="ib-rider"></div></div>
+      </section>
+
+      <details class="k-form tp-idea"><summary>Do you have an idea for improving the project?</summary>
+        <div class="field"><label for="id-text">What would help?</label><textarea id="id-text" maxlength="800" placeholder="For example: a phone notification when someone asks to join"></textarea></div>
+        <button class="btn btn-gold btn-sm" type="button" id="id-send">Send to Gilad Rachamim</button>
+        <p class="res" id="id-msg" aria-live="polite"></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- לוח פתוח: מי נוסע בקרוב ומי מחפש, בלי הרשמה -->
+  <section class="kh-sec tp-open" id="tp-open" hidden>
+    <h2>🚗 Who is driving soon</h2>
+    <p class="kh-hint">Open rides from the neighborhood, no sign-up: first name, area, time and seats. The exact address and phone number are revealed only after the driver approves.</p>
+    <div id="op-rides"></div>
+    <div id="op-wants"></div>
+  </section>
+
+  <!-- להתקין בטלפון: אנדרואיד בלחיצה, אייפון ב-3 צעדים -->
+  <div class="kh-note tp-install" data-install-wrap hidden>
+    <span><b>📲 Carpool on your phone:</b> An icon on your screen that opens with one tap, and a notification when someone asks to join or when you are approved.</span>
+    <button class="btn btn-gold btn-sm" type="button" data-install>Install</button>
+    <p class="ios-tip tp-ios" id="ios-tip" hidden><b>On iPhone, 3 steps:</b> 1. Open the page in Safari. 2. Tap the share button <b>⬆︎</b> at the bottom. 3. Choose "Add to Home Screen" and tap "Add". Then open "Carpool" from your home screen and turn on notifications.</p>
+  </div>
+
+  <!-- כניסה: רק כשמבקשים טרמפ, מפרסמים נסיעה או שומרים "להודיע לי" -->
+  <section id="tp-guest">
+    <div class="k-form tp-login" id="tp-login-box">
+      <b class="tp-title">Sign in with one tap</b>
+      <p class="tp-why" id="tp-login-why" hidden></p>
+      <p class="kh-hint">You can search and see who is driving without signing in. To request a ride or post one, you sign in with a Google account, with no password. That way everyone is identified, and your phone number is revealed only to people you approved.</p>
+      <div id="tp-gbtn" class="tp-gbtn"></div>
+      <p class="res" id="tp-login-msg" aria-live="polite"></p>
+    </div>
+    <div class="tp-how">
+
+      <div><b>1</b><span><strong>Driver</strong> Posts where they are going and when, even a week ahead or "every morning at 7:30".</span></div>
+
+      <div><b>2</b><span><strong>Rider</strong> Sees who is passing near them and what it costs, and sends a request: free or with a fuel contribution.</span></div>
+
+      <div><b>3</b><span><strong>The driver decides.</strong> After approval, WhatsApp, Bit or PayBox open, along with Waze navigation to the pickup point.</span></div>
+
+      <div><b>🚕</b><span><strong>Taking a taxi? Who wants to join?</strong> Taking a taxi anyway? Post it, and up to 3 people headed the same way join and share the meter. Everyone pays less.</span></div>
+
+    </div>
+
+  </section>
+
+  <!-- מחשבון מחיר: פתוח לכולם -->
+
+  <details class="k-form tp-calc" id="tp-calc">
+
+    <summary>How much does a ride cost? A distance calculator</summary>
+
+    <div class="field tp-ac"><label for="tc-from">From where?</label><input id="tc-from" type="text" autocomplete="off" placeholder="Street and number, city"></div>
+
+    <div class="field tp-ac"><label for="tc-to">To where?</label><input id="tc-to" type="text" autocomplete="off" placeholder="Street, place, or city"></div>
+
+    <button class="btn btn-gold btn-sm" type="button" id="tc-go">Calculate</button>
+
+    <div class="res" id="tc-res" aria-live="polite"></div>
+
+  </details>
+
+
+
+  <!-- לוח כבוד: פתוח לכולם -->
+
+  <section class="kh-sec tp-board" id="tp-board" hidden>
+
+    <h2>🏅 This month's leaderboard</h2>
+
+    <p class="kh-hint">The drivers who gave the most this month: regular rides, approved carpools and warm reviews. First name only.</p>
+
+    <ol id="tp-board-list"></ol>
+
+    <details class="tp-ladder"><summary>How do you move up?</summary>
+
+      <ul>
+
+        <li><b>🥉 Kindness Driver</b> – 3 active regular rides. A badge next to your name in search, and a digital certificate of appreciation.</li>
+
+        <li><b>🥈 Regular Driver</b> – 6 active rides, or 10 approved carpools. You appear first in the search results.</li>
+
+        <li><b>🥇 Pillar</b> – 10 active rides, or 30 carpools. A printed certificate mailed to your home.</li>
+
+        <li><b>💎 Neighborhood Ambassador</b> – Bring 5 drivers who posted a ride, using your personal invitation link.</li>
+
+      </ul>
+
+      <p class="kh-hint">A regular ride counts as <b>active</b> after it has been open for two weeks, or when someone joins it. Points: posting a ride 2 (regular ride 5), active ride 15, approved carpool 10 (free 15), warm 5-star review 5.</p>
+
+    </details>
+
+  </section>
+
+
+
+  <p class="kh-hint tp-luz-link">Do you travel to the same places every week? <a href="/kelim/kehila/trempim/luz/">My regular schedule (Hebrew)</a>: post once, and from there to your calendar, Waze and the carpool.</p>
+
+
+
+  <p class="disclaimer">The project connects drivers and riders. Payment is a contribution to fuel costs by distance, not a paid ride service. With taxi sharing, you ride in a licensed taxi and split what the meter shows; the taxi price on the site is an estimate based on the Ministry of Transport rate, and the meter decides. Everyone drives and rides at their own responsibility. 18 and over only. Addresses are sent to the open map (OpenStreetMap) to calculate a route, and your phone number is revealed only after approval. <a href="/kelim/kehila/trempim/pratiut/">Privacy and terms of use (Hebrew)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Community carpool project: drivers post their ride, and riders see who is passing near them. Free, or with a fair fuel contribution. The more people join, the better it works:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Share in the neighborhood group</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Neighborhood carpools, with a fair fuel contribution</h2>
+  <p>A driver posts where they are going and when, even a week ahead or a regular ride such as "every morning at 7:30". A rider sees who is passing near them and what it costs, and sends a request: free or with a fuel contribution. The driver decides.</p>
+  <h3>After approval</h3>
+  <p>WhatsApp, Bit or PayBox open, along with Waze navigation to the pickup point. Your phone number is revealed only after approval. Taking a taxi anyway? Post it, and up to 3 people join and share the meter.</p>
+  <p>The fuel contribution follows a fixed rate and is not a paid ride service. 18 and over only, and everyone rides at their own responsibility. Do you travel every week? <a class="gold" href="/kelim/kehila/trempim/luz/">My regular schedule (Hebrew)</a>. The rules: <a class="gold" href="/kelim/kehila/trempim/pratiut/">Privacy and terms of use (Hebrew)</a>.</p>
+  <h3>For riders</h3>
+  <p>Tap "Looking for a ride", enter your pickup point and destination, choose today, tomorrow or all week, and how far you are willing to walk to a pickup point. You see who is driving your way and when they leave, and send a request, free or with a fuel contribution. Your phone number is revealed to the driver only after they approve, and then WhatsApp and navigation to the pickup point open.</p>
+  <h3>For drivers</h3>
+  <p>Tap "Post a ride" and enter where you are leaving from, where you are going and when. You can also say the ride out loud (in Hebrew), import it from your calendar, or save a regular schedule. Requests arrive under "Requests", and you approve or decline each one as you see fit. A regular ride, such as every morning to work, is posted only once.</p>
+  <h3>Fuel contribution by distance</h3>
+  <p>Use the distance calculator: type where you are leaving from and where you are going, and see the fuel contribution according to the rate. It is a fixed rate, not the price of a paid ride. You can always ask for a free ride, and the driver decides.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The project is free and needs no sign-up: you can see the open board, who is driving soon and who is looking, without any account. To post a ride or request one, you sign in with one tap using a Google account, with no password and no form. The site is built as an act of kindness, with no ads. If the tool helped you, send it to a friend. And if something is missing, <a class="gold" href="/kelim/bakasha/en/">write to us and tell us which tool to build</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Community carpool app: what to know before you use it</h2>
+<p>This community carpool app works in Israel only. The place search covers Israel, and an address outside Israel is rejected. Place names come from OpenStreetMap and appear in Hebrew, so type streets and cities in Hebrew. Messages to riders and drivers go through WhatsApp, and a phone number that starts with 0 is converted to the Israeli country code (972). Payment between neighbors is made with Bit or PayBox, which are Israeli payment apps. To post a ride or ask for one you sign in with a Google account, and the calendar import reads your Google Calendar only after you give permission.</p>
+<h3>Speaking your ride: Hebrew only</h3>
+<p>The "Say your ride" button uses your browser's speech recognition set to Hebrew, and the sentence box understands Hebrew phrases such as the time of day, the day of the week and the number of seats. If you prefer English, use the form: choose where from, where to, the date, the time and the number of seats.</p>
+<h3>How the fuel contribution is calculated</h3>
+<p>The route length comes from a driving route on the open map, and the contribution is the distance multiplied by the rate the driver chose: 1 shekel per km, 1.2, or 1.5 shekels per km, which is the cap. Someone who rides only part of the way pays by their own kilometers, with a minimum of 5 shekels. The distance calculator also shows an estimate of the driver's fuel cost, at about 0.75 shekel per km, so you can see that the contribution stays within a fair range. A rider can always ask for a free ride, and the driver decides.</p>
+<h3>Sharing a taxi</h3>
+<p>If you are taking a licensed taxi anyway, you can post it, and up to 3 people headed the same way can join. The price shown is an estimate based on the Ministry of Transport rate, and the meter decides. The cost is split equally, or by each person's kilometers. Whoever orders the taxi earns nothing.</p>
+<h3>Privacy and safety</h3>
+<p>A first name, an area, a time and the number of seats are visible on the open board without signing in. The exact address and phone number are revealed only after the driver approves. Tell a family member who you are riding with and when, and if something does not feel right, do not get in and report it. Everyone drives and rides at their own responsibility, and the project is for ages 18 and over only.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How much does a ride cost?</summary><p>The driver chooses a free ride or a fuel contribution of 1 shekel per km, up to 1.5 times that. There is a calculator by distance.</p></details>
+  <details><summary>When is my phone number revealed?</summary><p>Only after you approve a ride, or someone approves you.</p></details>
+  <details><summary>How do I sign in?</summary><p>With a Google account, with one tap and no password.</p></details>
+  <details><summary>Is this a ride service?</summary><p>No. It connects people who are traveling anyway. The contribution covers fuel costs only.</p></details>
+  <details><summary>How do I get a notification when someone drives my way?</summary><p>Search for a ride, and if no one is driving yet, tap "Notify me". When a driver posts a ride that passes near you, a notification arrives on your phone.</p></details>
+  <details><summary>How do I install Carpool on my phone?</summary><p>On Android, tap "Install" on the page. On iPhone: the share button in Safari, "Add to Home Screen", then open it from your home screen and turn on notifications. Free, and no app store needed.</p></details>
+  <details><summary>How do I post a ride?</summary><p>Tap "Post a ride", enter where you are leaving from, where you are going and when, or say the ride out loud (in Hebrew). You can also save a regular schedule.</p></details>
+  <details><summary>Do I need to sign up to see rides?</summary><p>No. The open neighborhood board is free and needs no sign-up: first name, area, time and seats. You sign in with a Google account, with one tap, only to post a ride or request one.</p></details>
+  <details><summary>Who can use Carpool?</summary><p>Ages 18 and over only. Everyone rides at their own responsibility, and the driver always decides whether to take you.</p></details>
+</section>
+<!--/seo-txt-->

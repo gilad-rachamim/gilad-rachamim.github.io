@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_galgal_en",
+ "title": "Spin the wheel random picker: free online wheel of names",
+ "description": "Spin the wheel random picker, free: type your own names or options, spin, and the wheel picks at random. For class, parties and small decisions. Share by link.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I add names to the wheel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type a name or option on each line in the box, or paste a ready list. The wheel updates right away.\"}}, {\"@type\": \"Question\", \"name\": \"Is the wheel really random?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every option has the same chance on every spin, and the pick is made on your own device with the browser's random number generator.\"}}, {\"@type\": \"Question\", \"name\": \"Can I remove someone who was already picked?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Check \\\"Remove the picked option from the wheel\\\", or tap \\\"Remove from the wheel\\\" after the spin. \\\"Put everyone back\\\" restores the full list.\"}}, {\"@type\": \"Question\", \"name\": \"Can I share the wheel I made?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Share the wheel\\\" creates a WhatsApp link. Whoever opens it gets the same wheel with the same options.\"}}, {\"@type\": \"Question\", \"name\": \"How many options can the wheel hold?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Up to 300. When there are more than 120 options, the names are not written on the wheel itself, but the picked option is shown large.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up and no ads.\"}},{\"@type\": \"Question\", \"name\": \"Can I use the wheel for names in any language?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You type the names or options yourself, and they appear on the wheel exactly as you wrote them.\"}},{\"@type\": \"Question\", \"name\": \"Can I make one option come up more often?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Type that option on several lines. Each line gets an equal share of the wheel, so an option on two lines has twice the chance.\"}},{\"@type\": \"Question\", \"name\": \"Does the wheel work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It works in the browser on a phone, a tablet and a computer, and there is nothing to install.\"}},{\"@type\": \"Question\", \"name\": \"Can I show the wheel on a big screen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The \\\"Full screen\\\" button shows only the wheel, large, which works well on a projector or a TV.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-en.js\" defer></script>",
+ "og_title": "Spin the wheel: type, spin, and the wheel picks",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Spin the wheel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Spin the wheel random picker</h1>
+  <p class="sub">Type names or options, spin, and the wheel picks. For class, family, parties and any small decision.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="wheel">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Wheel"></canvas><button class="gr-hub" type="button" id="gr-spin">Spin</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Spin the wheel</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">What's on the wheel? <span class="opt">(one line per name or option)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Shuffle</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Clear</button></div>
+    <div class="field"><label for="gr-title">Wheel name <span class="opt">(optional)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Ready-made wheels</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="food">What's for dinner?</button><button type="button" data-preset="yesno">Yes or no</button><button type="button" data-preset="nums">Number 1–10</button><button type="button" data-preset="chores">Chores at home</button><button type="button" data-preset="prizes">Prize wheel</button><button type="button" data-preset="names">Names</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Remove the picked option from the wheel</label><label><input type="checkbox" id="gr-sound"> Sounds</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Who got picked</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Share the results</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Copy</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Clear</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Share the wheel</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Copy wheel link</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Full screen</button></div>
+  <p class="gr-fair gr-hide">The pick is completely random and happens on your own device. Nothing is sent anywhere, and we have no way to influence the result.</p>
+  <nav class="gr-links gr-hide" aria-label="More ways to draw"><a href="/kelim/chashiva/galgal/en/" aria-current="page">🎡 Spin the wheel</a><a href="/kelim/chashiva/galgal-shemot/">👥 Name wheel (Hebrew)</a><a href="/kelim/chashiva/hagrala/en/">🎟 Random draw</a><a href="/kelim/chashiva/kubiya/en/">🎲 Dice roller</a><a href="/kelim/chashiva/matbea/en/">🌳 Coin flip</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Free spin the wheel picker: type names or options, spin, and the wheel picks:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+
+<nav class="gr-links" aria-label="More wheels"><a href="/kelim/chashiva/galgal/en/" aria-current="page">🎡 Spin the wheel</a><a href="/kelim/chashiva/galgal/ken-o-lo/">Yes or no wheel (Hebrew)</a><a href="/kelim/chashiva/galgal/sheelot/">Questions wheel (Hebrew)</a><a href="/kelim/chashiva/galgal-shemot/">Name wheel (Hebrew)</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Spin the wheel online: type, spin, and the wheel decides</h2>
+  <p>The wheel is the most fun way to pick at random. Type a name or an option on each line, tap "Spin", and the wheel turns and stops on one of them. It suits a classroom or kindergarten, a family evening, a birthday party, handing out prizes, a draw among friends, and small decisions too: what to eat tonight, which movie to watch, and who washes the dishes.</p>
+  <h3>How to use it</h3>
+  <p>Delete the example and type your own options, one per line. You can also paste a whole list. Give the wheel a name, then tap the wheel or the button. After the spin you see who got picked, and you can spin again or remove that option from the wheel. There are also ready-made wheels: yes or no, numbers, chores at home and a prize wheel.</p>
+  <h3>Share the wheel by link</h3>
+  <p>The "Share the wheel" button creates a link that holds all the options you typed. Whoever opens it gets the same wheel and can spin it too. That way you can prepare one wheel for the whole class or the whole family. "Full screen" shows only the wheel, large, for a projector or a TV.</p>
+  <h3>A fair draw</h3>
+  <p>On every spin, each option has exactly the same chance. The pick is made on your own device, using the browser's random number generator, and nothing is sent anywhere. Want an option to come up more often? Type it on several lines. Need to pick several winners at once? There is a <a href="/kelim/chashiva/hagrala/en/">name and number draw</a>, and also a <a href="/kelim/chashiva/kubiya/en/">dice roller</a> and a<a href="/kelim/chashiva/matbea/en/">coin flip</a>.</p>
+  <h3>Ideas for the wheel</h3>
+  <p>In class: who answers the next question, who cleans the board, or which topic to review today. At home: what to eat tonight, who picks the movie, which chore each child does. At work: who presents first in the meeting, and who wins the draw among employees. At events: a questions wheel for a get-to-know-you evening or a tasks wheel for a party. Each idea becomes your own wheel in a minute, and you can save it in a link and use it again.</p>
+  <h3>A spin the wheel picker for classrooms and kindergartens</h3>
+  <p>Teachers use the wheel to choose a student to answer, assign duties, set the order of presentations or draw a small prize at the end of a lesson. You type the children's names once, project the wheel on the board, and each spin picks one child. Because the pick is random and everyone sees it on screen, no child feels singled out, and the class waits to see where the wheel will stop.</p>
+  <h3>A spin the wheel picker for parties, family and work</h3>
+  <p>At a birthday party the wheel picks who gets a task or who opens a gift. At home it settles what to eat tonight, which movie to watch or who washes the dishes. In a work team it picks who presents first in the meeting or who brings a cake on Thursday. When there are several good options and nobody wants to decide, one spin settles it without an argument. The wheel works on a phone and on a computer, free, with no sign-up and no ads, and there is no limit on the number of spins.</p>
+  <h3>Tips for a fair wheel</h3>
+  <p>Type all the options before the first spin, and agree in advance that whatever comes up is binding. If you want to give one option a bigger chance, type it twice. With many participants, spin in front of everyone or project the screen, so everyone sees the result is random. And if nobody likes the result, that is a sign you already knew what you wanted, and that is an answer too.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Spin the wheel random picker: a quick guide</h2>
+<p>This spin the wheel random picker turns any list into a colorful wheel. You type your names or options, tap "Spin the wheel", and the wheel turns and stops on one of them. It is free, with no sign-up and no ads, and it works on phones, tablets and computers. The page and the ready-made wheels are in English, and the names or options are whatever you type, in any language.</p>
+<h3>Ready-made wheels</h3>
+<p>If you do not want to type a list, choose one of the ready-made wheels: what to eat, yes or no, a number from 1 to 10, chores at home, a prize wheel or a wheel of names. Each one fills the box with an example that you can edit, so you can use it as a starting point for your own wheel.</p>
+<h3>Remove the picked option</h3>
+<p>Check "Remove the picked option from the wheel" if you want each option to come up only once. After the spin you can also tap "Remove from the wheel", and "Put everyone back" restores the full list. When only one option is left, the wheel tells you that everyone has been picked.</p>
+<h3>Share the results and the wheel</h3>
+<p>After a spin, "Share the results" sends the result on WhatsApp, and "Copy" copies it. "Share the wheel" creates a link that holds all your options, and "Copy wheel link" copies it. Whoever opens the link gets the same wheel, with a button to go back to their own wheel.</p>
+<h3>Limits to know about</h3>
+<p>The wheel holds up to 300 options. When there are more than 120, the names are not written on the wheel itself, but the picked option is shown large. The options are limited to what you type, one per line, and an option typed on several lines gets a bigger share of the wheel.</p>
+<h3>Fair and private</h3>
+<p>The pick is made on your own device with the browser's random number generator, and nothing is sent anywhere. We have no way to see or influence the result, and every option has the same chance on every spin.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I add names to the wheel?</summary><p>Type a name or option on each line in the box, or paste a ready list. The wheel updates right away.</p></details>
+  <details><summary>Is the wheel really random?</summary><p>Yes. Every option has the same chance on every spin, and the pick is made on your own device with the browser's random number generator.</p></details>
+  <details><summary>Can I remove someone who was already picked?</summary><p>Yes. Check "Remove the picked option from the wheel", or tap "Remove from the wheel" after the spin. "Put everyone back" restores the full list.</p></details>
+  <details><summary>Can I share the wheel I made?</summary><p>Yes. "Share the wheel" creates a WhatsApp link. Whoever opens it gets the same wheel with the same options.</p></details>
+  <details><summary>How many options can the wheel hold?</summary><p>Up to 300. When there are more than 120 options, the names are not written on the wheel itself, but the picked option is shown large.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no sign-up and no ads.</p></details>
+  <details><summary>Can I use the wheel for names in any language?</summary><p>Yes. You type the names or options yourself, and they appear on the wheel exactly as you wrote them.</p></details>
+  <details><summary>Can I make one option come up more often?</summary><p>Yes. Type that option on several lines. Each line gets an equal share of the wheel, so an option on two lines has twice the chance.</p></details>
+  <details><summary>Does the wheel work on a phone?</summary><p>Yes. It works in the browser on a phone, a tablet and a computer, and there is nothing to install.</p></details>
+  <details><summary>Can I show the wheel on a big screen?</summary><p>Yes. The "Full screen" button shows only the wheel, large, which works well on a projector or a TV.</p></details>
+</section>
+<!--/seo-txt-->

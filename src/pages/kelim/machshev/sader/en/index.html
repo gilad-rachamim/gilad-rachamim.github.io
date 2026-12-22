@@ -1,0 +1,152 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "sader_en",
+ "title": "Folder organizer: sort all your files without deleting anything",
+ "description": "Folder organizer: pick a messy folder and get a sorted copy with documents, photos by year and month, videos, recordings and receipts. Nothing is deleted.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/sader.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I sort photos by date?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pick the folder, and the tool sorts a copy of the photos by year and month, using the date the camera wrote into the file.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool delete files?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It only copies into a new folder, and the original stays as it is.\"}}, {\"@type\": \"Question\", \"name\": \"How do I find duplicate files?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The tool detects completely identical files and puts them in a folder called \\\"Duplicates – to check\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. On a phone you pick files, and the result comes out as a sorted ZIP file.\"}}, {\"@type\": \"Question\", \"name\": \"Does the folder organizer delete anything from my computer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It only reads the folder and copies it into a new folder or a ZIP. The original stays as it is.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/sader-en.js\" defer></script>",
+ "og_title": "Folder organizer: nothing deleted, everything sorted",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשב וטלפון",
+   "/kelim/machshev/"
+  ],
+  [
+   "Folder organizer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero" id="sd-top">
+  <h1>Folder organizer: sort your files safely</h1>
+  <p class="sub">Pick a messy folder and get a sorted copy of it: documents, photos by year and month, videos, recordings, receipts and invoices. Anything unclear is left for you to decide.</p>
+</header>
+<div class="tool">
+  <section id="sd-pick">
+    <p class="sd-safe"><b>No file is deleted or moved.</b> The tool only reads your folder and copies it into a new folder named "… – Sorted" (or into a ZIP). The original stays exactly as it was.<br><b>Your files are not uploaded anywhere.</b> Everything happens inside the browser, on your own computer or phone.</p>
+    <ol class="sd-steps">
+      <li>Pick a folder (or a few files).</li>
+      <li>See how it will look once sorted, and move whatever you like.</li>
+      <li>Press "Copy", and you get a new folder and a report of what went where.</li>
+    </ol>
+    <div class="sd-pickrow">
+      <button class="btn btn-gold" type="button" id="sd-pick-dir" hidden>📂 Pick a folder on this computer</button>
+      <label class="btn btn-gold" hidden>📂 Pick a folder<input type="file" id="sd-dir-in" webkitdirectory multiple></label>
+      <label class="btn btn-line">🗂 Pick files<input type="file" id="sd-files-in" multiple></label>
+    </div>
+    <p class="k-next no-print">📲 <b>On your phone:</b> Once you add "<span lang="he" dir="rtl">הכלים"</span> (The Tools) to your home screen, you can select photos in the gallery, tap "Share" and choose "<span lang="he" dir="rtl">הכלים"</span>. They arrive straight here.</p>
+    <div id="sd-drop"><b>Or drag a folder or files here</b>from File Explorer on a computer</div>
+    <p class="disclaimer">On a computer, in Chrome or Edge, the tool creates the sorted folder directly on your computer. On phones and in other browsers you pick files, and the result comes out as one sorted ZIP file.</p>
+  </section>
+
+  <section id="sd-work" hidden aria-live="polite">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem">Working on it…</h2>
+    <div class="sd-barw"><div id="sd-bar"></div></div>
+    <p id="sd-prog-l" class="note">Starting</p>
+    <p class="disclaimer">A large folder can take a few minutes. Please don't close the page.</p>
+  </section>
+
+  <section id="sd-preview" hidden>
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.25rem">This is how it will look once sorted</h2>
+    <p id="sd-sum"></p>
+    <p class="sd-newname">New folder: <b id="sd-newname"></b></p>
+    <div class="sd-opts">
+      <b class="sd-opts-h">How to sort</b>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-keep"> <span><b>Keep folder names</b> – a folder such as "Trip to Eilat" stays whole inside its year (generic names like DCIM or "Downloads" are not kept)</span></label>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-ev"> <span><b>Events</b> – a day with many photos gets its own folder, and on a Jewish holiday it also gets the holiday name (in Hebrew)</span></label>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-sim"> <span><b>Similar photos</b> – burst shots or an edited photo go to "Similar – to check" <small id="sd-o-sim-note"></small></span></label>
+      <label class="sd-chk"><input type="checkbox" id="sd-o-ren"> <span><b>Date at the start of the name</b> – "2023-05-12 – IMG_1234.jpg", so the files line up in order. The original name stays at the end</span></label>
+      <details class="sd-rules-box"><summary><b>My rules</b> – a word in the file name → a folder</summary>
+        <p class="disclaimer">One rule per line. For example:<br><code>house committee = Home/House committee</code><br><code>car, test, car insurance = Car</code><br>Your rules come before everything else, and are saved in this browser for next time.</p>
+        <textarea id="sd-rules" rows="4" aria-label="My rules" placeholder="house committee = Home/House committee"></textarea>
+        <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="sd-rules-apply">Apply the rules</button> <span class="note" id="sd-rules-n"></span></div>
+      </details>
+    </div>
+    <div id="sd-events" class="sd-events" hidden>
+      <b>Events I found</b> <span class="note">– you can name each one, and the folder will be called that.</span>
+      <ul id="sd-ev-list"></ul>
+    </div>
+    <p class="disclaimer">Open a folder to see what's inside. You can move a whole folder into another one, or choose "Don't copy". In "To sort", "Duplicates" and "Similar" you can decide about each file separately.</p>
+    <div id="sd-tree"></div>
+    <details class="sd-big"><summary><b>What takes up the most space</b> <span class="note" id="sd-big-sum"></span></summary><ol id="sd-big-list" class="sd-files"></ol></details>
+    <div class="share-row">
+      <button class="btn btn-gold" type="button" id="sd-to-folder" hidden>📂 Copy to a new folder on this computer</button>
+      <button class="btn btn-gold" type="button" id="sd-to-zip">⬇ Download the sorted files as a ZIP</button>
+      <button class="btn btn-line" type="button" id="sd-to-add" hidden>➕ Add to a sorted folder I already have</button>
+      <button class="btn btn-line btn-sm" type="button" id="sd-back">Pick something else</button>
+    </div>
+    <p class="disclaimer">With "Copy to a new folder" you choose where to create it, for example "Documents" or the desktop. You need enough free space, because it is a copy. With "Add to a sorted folder" you pick a "… – Sorted" folder from a previous run: files that are already in it are not copied again.</p>
+  </section>
+
+  <section id="sd-done" hidden>
+    <div class="sd-donebox">
+      <h2 id="sd-done-h">All sorted</h2>
+      <p id="sd-done-p"></p>
+      <div id="sd-zips"></div>
+    </div>
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem;margin-top:1.2rem">Report: how many files in each folder</h2>
+    <div id="sd-rep"></div>
+    <p class="note">Now it's worth going through "To sort – you decide" and "Duplicates – to check". When everything looks good, you decide what to do with the old folder.</p>
+    <div class="share-row">
+      <button class="btn btn-line btn-sm" type="button" id="sd-rep-dl">⬇ Save the full report</button>
+      <button class="btn btn-line btn-sm" type="button" id="sd-again">Sort another folder</button>
+    </div>
+  </section>
+
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem;margin-top:1.6rem">How the tool decides</h2>
+  <ul class="sd-how">
+    <li><b>Personal documents</b>  and <b>Receipts and invoices</b>: by words in the file or folder name (ID card, passport, receipt, invoice, payslip and the like).</li>
+    <li><b>Torah classes and study</b>: recordings, documents and videos with words such as shiur (Torah class), halacha, gemara or drasha. When the name includes a parasha ("<span lang="he" dir="rtl">פרשת נח"</span>) or a Talmud tractate ("<span lang="he" dir="rtl">מסכת ברכות"</span>), each one gets its own folder, in order. These Torah names are recognized in Hebrew.</li>
+    <li><b>Photos and videos</b> by year and month: from the date the camera wrote inside the file (including on iPhones and in videos), from the file name, or from the date the file was last changed.</li>
+    <li><b>Events</b>: a day with many photos gets its own folder. If it was a Jewish holiday, the folder is named after it (in Hebrew).</li>
+    <li><b>Duplicates</b>: only a completely identical file (same size and same content "fingerprint"). One copy goes into place, and the rest are set aside to check.</li>
+    <li><b>Similar</b>: photos that look almost the same. The larger one stays in place, and the rest are set aside to check.</li>
+    <li><b>On your phone</b>: after adding "<span lang="he" dir="rtl">הכלים"</span> (The Tools) to your home screen, you can select photos in the gallery, tap "Share" and choose "<span lang="he" dir="rtl">הכלים"</span>.</li>
+    <li><b>To sort – you decide</b>: files with no extension, unknown types and temporary system files. The tool doesn't guess for you.</li>
+  </ul>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Free folder organizer: sorts all your files into folders, without deleting anything or uploading it anywhere:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Sort all the files on your computer, without deleting anything</h2>
+  <p>A Downloads folder with thousands of files, or ten years of photos in no order. Pick a messy folder and the tool sorts a copy of it: documents, photos by year and month, videos, recordings, receipts and invoices.</p>
+  <h3>Nothing is deleted</h3>
+  <p>The tool only reads the folder and copies it into a new folder or a ZIP file. The original stays exactly as it was, and the files are not uploaded anywhere.</p>
+  <h3>Smart, but it doesn't guess</h3>
+  <p>Photos are sorted by the date the camera recorded. A day with many photos gets its own folder, and on a Jewish holiday it also gets the holiday name. Identical duplicates and similar photos are set aside to check, and unclear files stay in "To sort", so you decide. You can also add your own rules.</p>
+  <p>You see in advance how it will look, move whatever you like, and at the end get a report of what went where. See also: <a class="gold" href="/kelim/machshev/gibui/">Phone backup checklist (Hebrew)</a>.</p>
+  <h3>How it works</h3>
+  <p>Pick a folder on a computer or phone, or pick files. The tool reads them and suggests how to organize them: documents, photos by year and month, videos, recordings, and receipts and invoices. You can keep existing folder names, group by events, find similar photos and add the date at the start of the name.</p>
+  <h3>What takes up space</h3>
+  <p>"What takes up the most space" shows the large files, so you can decide for yourself what to delete. The tool itself deletes nothing.</p>
+  <h3>Why it's free</h3>
+  <p>Gilad Rachamim's tools are built as a chesed (kindness) project: no payment, no ads and no sign-up, so that anyone can use them. If you want to help, send the page to a friend who could use it. Missing a tool? You can <a class="gold" href="/kelim/bakasha/en/">request a new tool</a>.</p>
+  <h3>How often to sort</h3>
+  <p>Once a month is enough for the Downloads folder.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>What a folder organizer does for you</h2>
+<h3>Where the dates and groups come from</h3>
+<p>The folder organizer looks for the date in the photo's camera data or the video's own data, then in the file name, and finally uses the date the file was last changed. Photos and videos land in folders by year and month. When a single day holds many of them, at least twelve, the tool can group them as an event, and you can type a name for it before copying anything.</p>
+<h3>Your own rules come first</h3>
+<p>If some files matter to you in a special way, write one rule per line: a word, or several words separated by commas, then an equals sign and the folder name. Rules are checked before the built-in categories, so a file that matches your rule goes where you said. The rules are saved in the browser you are using, ready for the next run.</p>
+<h3>Check before you delete anything</h3>
+<p>Keep the original folder until you have looked through the sorted copy. Open the folders for unclear files, duplicates and similar photos, and read the report that lists what went where. Similar-photo detection is skipped for very large collections of more than 4,000 images, so it doesn't run for hours.</p>
+<h3>Which languages does it understand?</h3>
+<p>The tool recognizes common words in English and Hebrew in file and folder names, such as passport, invoice, receipt or payslip. Parasha and tractate names, and the names of Jewish holidays on event folders, are in Hebrew.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I sort photos by date?</summary><p>Pick the folder, and the tool sorts a copy of the photos by year and month, using the date the camera wrote into the file.</p></details>
+  <details><summary>Does the tool delete files?</summary><p>No. It only copies into a new folder, and the original stays as it is.</p></details>
+  <details><summary>How do I find duplicate files?</summary><p>The tool detects completely identical files and puts them in a folder called "Duplicates – to check".</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. On a phone you pick files, and the result comes out as a sorted ZIP file.</p></details>
+  <details><summary>Does the folder organizer delete anything from my computer?</summary><p>No. It only reads the folder and copies it into a new folder or a ZIP. The original stays as it is.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,116 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "herayon_fr",
+ "title": "Calcul grossesse : date d'accouchement et semaine (SA)",
+ "description": "Calcul grossesse gratuit : date d'accouchement selon vos dernières règles, semaine d'aménorrhée, trimestre et dates des examens. Sans pub, privé.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><link rel=\"stylesheet\" href=\"/assets/herayon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment calculer la date d'accouchement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On ajoute 280 jours (40 semaines) au premier jour des dernières règles. Avec un cycle plus long ou plus court que 28 jours, on décale de la différence.\"}}, {\"@type\": \"Question\", \"name\": \"À quelle semaine de grossesse suis-je ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On compte à partir du premier jour des dernières règles. Saisissez la date dans le calculateur : vous obtenez la semaine, les jours et le trimestre.\"}}, {\"@type\": \"Question\", \"name\": \"La date d'accouchement prévue est-elle précise ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"C'est une estimation. La plupart des naissances ont lieu entre la semaine 37 et la semaine 42, et c'est le médecin qui détermine la date exacte, généralement d'après l'échographie.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on calculer la date après une fécondation in vitro ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez « Après transfert d'embryon », puis indiquez la date du transfert et le jour de l'embryon (3 ou 5).\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une date hébraïque ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La date hébraïque s'affiche à côté de la date d'accouchement prévue.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on mettre tous les examens dans l'agenda ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Après le calcul, touchez « Ajouter les rappels à l'agenda » : tous les examens et préparatifs entrent dans l'agenda, et trois semaines avant chaque examen un rappel vous invite à demander l'ordonnance et à prendre rendez-vous.\"}}, {\"@type\": \"Question\", \"name\": \"Que faut-il absolument acheter avant la naissance ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"D'abord un siège auto pour bébé (cosy) : la maternité ne laisse pas sortir un bébé sans siège, et jusqu'à un an il voyage dos à la route. Mieux vaut l'installer à l'avance dans la voiture.\"}}, {\"@type\": \"Question\", \"name\": \"Mes dates sont-elles enregistrées chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Elles restent uniquement sur votre téléphone et ne sont envoyées nulle part.\"}}]}</script>",
+ "foot": "<script src=\"/assets/herayon-fr.js\" defer></script>",
+ "og_title": "Calcul grossesse et date d'accouchement prévue",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Grossesse et naissance",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calcul grossesse : date d'accouchement et semaine</h1>
+  <p class="sub">Saisissez le premier jour de vos dernières règles et obtenez la date d'accouchement prévue (aussi en date hébraïque), votre semaine et ce qui vous attend cette semaine. Exemple : pour des règles commencées le 1er janvier 2026 (cycle de 28 jours), le terme est prévu le 8 octobre 2026. Sans publicité, vos dates restent sur votre téléphone.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="hr-form" novalidate>
+    <div class="tabs" id="hr-mode" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-m="lmp">Dernières règles</button>
+      <button type="button" role="tab" aria-selected="false" data-m="edd">J'ai une date du médecin</button>
+      <button type="button" role="tab" aria-selected="false" data-m="ivf">Après transfert d'embryon</button>
+    </div>
+    <div class="field"><label for="hr-date" id="hr-date-l">Premier jour des dernières règles</label><input id="hr-date" type="date" required></div>
+    <div class="field" data-for="lmp"><label for="hr-cycle">Durée du cycle (en jours)</label><input id="hr-cycle" type="number" min="21" max="40" value="28" inputmode="numeric"><span class="opt">Pas sûre ? Laissez 28.</span></div>
+    <div class="field" data-for="ivf" hidden><label for="hr-emb">Âge de l'embryon au transfert</label><select id="hr-emb"><option value="5">Embryon de 5 jours (blastocyste)</option><option value="3">Embryon de 3 jours</option></select></div>
+    <button class="btn btn-gold btn-block" type="submit">Calculer</button>
+    <p class="note" id="hr-err" aria-live="polite"></p>
+  </form>
+  <div id="hr-res" hidden aria-live="polite"></div>
+  <template id="hr-mohel-tpl"><aside class="hr-mohel"><b>Mazal tov : si c'est un garçon</b><p>Gilad Rahamim, mohel certifié, sera heureux de vous accompagner pour la brit mila de tout son cœur. <a class="gold" href="/mohel/fr/">Découvrir le mohel</a> · <a class="gold" href="/mohel/fr/hachana/">Préparer la brit mila</a> · <a class="gold" href="https://wa.me/972584049049" target="_blank" rel="noopener">058-404-9049 (WhatsApp)</a></p></aside></template>
+  <p class="hr-safe">🔒 Les dates sont enregistrées uniquement sur votre téléphone et ne sont envoyées nulle part.</p>
+  <p class="disclaimer">Ces informations sont générales et ne remplacent ni un médecin ni un rav. La date est une estimation : la plupart des naissances ont lieu entre la semaine 37 et la semaine 42, et c'est le médecin qui détermine la date exacte.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calcul grossesse gratuit : date d'accouchement, semaine et dates des examens, sans pub :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à une amie</a></div>
+</div>
+<section class="k-sec" aria-labelledby="prep-h">
+  <h2 id="prep-h">Liste des préparatifs, du début de la grossesse à l'accouchement</h2>
+  <p>Une bonne préparation réduit le stress et laisse de la place à la joie. Après le calcul ci-dessus, vous pouvez toucher « Ajouter les rappels à l'agenda » : tous ces points entreront dans votre agenda au bon moment.</p>
+  <div class="hr-prep">
+    <div class="hr-part"><h3>Que demander au médecin à la première visite</h3><span class="when">Dans les premières semaines</span><ul>
+      <li>Les ordonnances pour les examens du premier trimestre, et demander quand réclamer les suivantes.</li>
+      <li>Parler des compléments alimentaires : pendant la grossesse, le ministère israélien de la Santé recommande l'acide folique, le fer, la vitamine D et l'iode. La dose et ce qui vous convient sont décidés par le médecin.</li>
+      <li>Passer en revue ensemble tout traitement régulier. N'arrêtez jamais un médicament de vous-même : le médecin dira ce que l'on continue et ce que l'on remplace.</li>
+      <li>Demander ce que l'on a le droit de prendre contre les maux de tête ou la fièvre, pour l'avoir à la maison avant d'en avoir besoin.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Ordonnances et rendez-vous, au lieu et à l'heure qui vous conviennent</h3><span class="when">Environ trois semaines avant chaque examen</span><ul>
+      <li>Demander l'ordonnance à l'avance et non au dernier moment : pour les examens très demandés, les créneaux se remplissent.</li>
+      <li>Demander à votre caisse maladie (koupat holim) où l'examen peut être fait, et choisir un lieu proche de chez vous ou du travail, à une heure qui vous arrange.</li>
+      <li>Garder tous les résultats dans un seul classeur : il devra vous accompagner à la maternité.</li>
+    </ul></div>
+    <div class="hr-part"><h3>La maternité</h3><span class="when">Entre les semaines 26 et 30</span><ul>
+      <li>Choisir la maternité tôt : vérifier le temps de trajet et lire sur son site ce qu'il faut savoir.</li>
+      <li>S'inscrire à la visite de la salle de naissance. Certaines maternités demandent de s'inscrire environ 6 à 8 semaines avant l'accouchement ; les visites sont généralement gratuites.</li>
+      <li>En Israël, les frais d'hospitalisation de l'accouchement sont payés directement à l'hôpital par le Bitouah Leoumi (assurance nationale), et la prime de naissance est en général versée automatiquement.</li>
+    </ul></div>
+    <div class="hr-part"><h3>Achats indispensables avant la naissance</h3><span class="when">Vers la semaine 32 au plus tard</span><ul>
+      <li><b>Siège auto pour bébé (cosy)</b> – jusqu'à l'âge d'un an, le bébé voyage uniquement dans un siège dos à la route, et la maternité ne laisse pas sortir un bébé sans siège auto. Choisissez un siège homologué, installez-le à l'avance dans la voiture selon la notice du fabricant et entraînez-vous une fois.</li>
+      <li>Des vêtements pour la sortie de bébé, une petite couverture et des couches pour les premiers jours.</li>
+    </ul></div>
+    <div class="hr-part"><h3>La valise de maternité</h3><span class="when">Quelques semaines avant : qu'elle soit prête près de la porte</span><ul>
+      <li>Les cartes d'identité des deux parents et la carte de la caisse maladie.</li>
+      <li>La carte de suivi de grossesse et le classeur des examens.</li>
+      <li>Des affaires personnelles pour quelques jours, et ce qu'il faut pour la sortie du bébé.</li>
+    </ul></div>
+  </div>
+</section>
+<section class="k-sec" aria-labelledby="all-h">
+  <h2 id="all-h">La grossesse semaine par semaine</h2>
+  <p>Chaque semaine a sa page (en hébreu) : ce qui se passe chez le bébé et sa taille, ce que vous pouvez ressentir, un petit conseil, un mot gentil, une pensée de Torah et quand consulter le médecin.</p>
+  <p class="hr-tri">Premier trimestre</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-4/">4</a><a href="/kelim/herayon/shavua-5/">5</a><a href="/kelim/herayon/shavua-6/">6</a><a href="/kelim/herayon/shavua-7/">7</a><a href="/kelim/herayon/shavua-8/">8</a><a href="/kelim/herayon/shavua-9/">9</a><a href="/kelim/herayon/shavua-10/">10</a><a href="/kelim/herayon/shavua-11/">11</a><a href="/kelim/herayon/shavua-12/">12</a></div><p class="hr-tri">Deuxième trimestre</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-13/">13</a><a href="/kelim/herayon/shavua-14/">14</a><a href="/kelim/herayon/shavua-15/">15</a><a href="/kelim/herayon/shavua-16/">16</a><a href="/kelim/herayon/shavua-17/">17</a><a href="/kelim/herayon/shavua-18/">18</a><a href="/kelim/herayon/shavua-19/">19</a><a href="/kelim/herayon/shavua-20/">20</a><a href="/kelim/herayon/shavua-21/">21</a><a href="/kelim/herayon/shavua-22/">22</a><a href="/kelim/herayon/shavua-23/">23</a><a href="/kelim/herayon/shavua-24/">24</a><a href="/kelim/herayon/shavua-25/">25</a><a href="/kelim/herayon/shavua-26/">26</a><a href="/kelim/herayon/shavua-27/">27</a></div><p class="hr-tri">Troisième trimestre</p><div class="hr-weeks"><a href="/kelim/herayon/shavua-28/">28</a><a href="/kelim/herayon/shavua-29/">29</a><a href="/kelim/herayon/shavua-30/">30</a><a href="/kelim/herayon/shavua-31/">31</a><a href="/kelim/herayon/shavua-32/">32</a><a href="/kelim/herayon/shavua-33/">33</a><a href="/kelim/herayon/shavua-34/">34</a><a href="/kelim/herayon/shavua-35/">35</a><a href="/kelim/herayon/shavua-36/">36</a><a href="/kelim/herayon/shavua-37/">37</a><a href="/kelim/herayon/shavua-38/">38</a><a href="/kelim/herayon/shavua-39/">39</a><a href="/kelim/herayon/shavua-40/">40</a><a href="/kelim/herayon/shavua-41/">41</a><a href="/kelim/herayon/shavua-42/">42</a></div>
+</section>
+<section class="k-sec" aria-labelledby="more-h">
+  <h2 id="more-h">Plus dans ce domaine</h2>
+  <div class="dom">
+    <a href="/kelim/herayon/biyutz/fr/"><span class="badge">Nouveau</span><b>Calcul ovulation</b><span>Les jours fertiles, quand faire un test d'ovulation et un calendrier mensuel avec la date hébraïque. Avec une explication simple du fonctionnement des tests.</span></a>
+    <a href="/mohel/fr/hachana/"><span class="badge">Ouvrir</span><b>Préparer la brit mila</b><span>Ce qu'il faut préparer, les honneurs, le Chalom Zakhar et le rachat du premier-né, au même endroit.</span></a>
+    <a href="/kelim/briut/fr/"><span class="badge">Ouvrir</span><b>Outils santé</b><span>Préparer une visite chez le médecin, carnet de mesures et rappel de médicaments.</span></a>
+  </div>
+</section>
+<section class="k-sec hr-src" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul><li><a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener">ACOG : méthodes de calcul de la date d'accouchement prévue (en anglais)</a></li><li><a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" target="_blank" rel="noopener">NHS : calculateur de date d'accouchement et explications (en anglais)</a></li><li><a href="https://www.acog.org/clinical/guidance/committee-opinion/2013/11/definition-of-term-pregnancy" target="_blank" rel="noopener">ACOG : définition d'une naissance à terme (en anglais)</a></li><li><a href="https://www.acog.org/womens-health/faqs/when-pregnancy-goes-past-your-due-date" target="_blank" rel="noopener">ACOG : grossesse au-delà du terme (en anglais)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/pregnancy-monitoring/tests-during/screening/" target="_blank" rel="noopener">Ministère israélien de la Santé : dépistages pendant la grossesse (en hébreu)</a></li><li><a href="https://www.leumit.co.il/pregnancy/during-your-pregnancy/the-tests-are-recommended-during-pregnancy/" target="_blank" rel="noopener">Leumit : examens recommandés pendant la grossesse (en hébreu)</a></li><li><a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-12/" target="_blank" rel="noopener">NHS : guide de la grossesse semaine par semaine (en anglais)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/healthy-pregnancy/healthy-lifestyle/supplements/" target="_blank" rel="noopener">Ministère israélien de la Santé : compléments alimentaires pendant la grossesse (en hébreu)</a></li><li><a href="https://www.clalit.co.il/he/pregnancy_and_birth/pregnacy/Pages/pregnancy_meds.aspx" target="_blank" rel="noopener">Clalit : les médicaments pendant la grossesse (en hébreu)</a></li><li><a href="https://me.health.gov.il/parenting/family-planning/preparing-for-labor/labor-bag/" target="_blank" rel="noopener">Ministère israélien de la Santé : préparer la valise de maternité (en hébreu)</a></li><li><a href="https://hospitals.clalit.co.il/carmel/he/Departments-and-Outpatient-Clinics-main/Clinical-departments-and-clinics/Obstetrics-and-Gynecology/Pregnancy-and-Birth/Birth/Pages/delivery-room-tour.aspx" target="_blank" rel="noopener">Hôpital Carmel : visite de la salle de naissance (en hébreu)</a></li><li><a href="https://www.oryarok.org.il/faq" target="_blank" rel="noopener">Or Yarok : siège auto pour bébé (en hébreu)</a></li><li><a href="https://www.sii.org.il/he/safetychair" target="_blank" rel="noopener">Institut israélien des normes : sièges de sécurité (en hébreu)</a></li><li><a href="https://www.btl.gov.il/benefits/maternity/maanakleda/Pages/OfenHagashatTvia.aspx" target="_blank" rel="noopener">Bitouah Leoumi : prime de naissance (en hébreu)</a></li></ul></section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment calculer la date d'accouchement</h2>
+  <p>La date d'accouchement prévue se calcule à partir du premier jour des dernières règles : on ajoute 280 jours, soit 40 semaines. C'est la méthode utilisée par les médecins du monde entier. Si votre cycle est plus long ou plus court que 28 jours, le calculateur décale la date en conséquence : par exemple, avec un cycle de 32 jours, elle est repoussée de quatre jours. À la première échographie, le médecin mesure l'embryon et ajuste parfois la date en fonction.</p>
+  <h3>Calcul de la semaine de grossesse : où en suis-je ?</h3>
+  <p>Les semaines de grossesse (semaines d'aménorrhée, SA) se comptent à partir du premier jour des dernières règles, et non du jour de la conception. Ainsi, quand on dit « semaine 6 », environ quatre semaines se sont écoulées depuis la conception. Le calculateur affiche la semaine et les jours (par exemple 12+3, douze semaines et trois jours), votre trimestre, le temps restant et un lien vers la page de votre semaine (en hébreu).</p>
+  <h3>J'ai déjà une date du médecin</h3>
+  <p>Si le médecin ou l'échographie vous a donné une date d'accouchement prévue, choisissez « J'ai une date du médecin » : le calculateur compte à rebours à partir de celle-ci. Ainsi toutes les dates, les semaines et les examens suivent la date actualisée.</p>
+  <h3>Grossesse après un transfert d'embryon</h3>
+  <p>Après une fécondation in vitro, la date est plus précise, car on sait exactement quand l'embryon a été transféré. Selon l'ACOG, après le transfert d'un embryon de 5 jours, on ajoute 261 jours, et après un embryon de 3 jours, 263 jours.</p>
+  <h3>Date d'accouchement en calendrier hébraïque</h3>
+  <p>À côté de chaque date civile figure aussi la date hébraïque : vous savez à l'avance vers quel mois hébraïque la naissance est attendue.</p>
+  <h3>Pourquoi la plupart des bébés ne naissent pas le jour prévu</h3>
+  <p>La date prévue est le milieu d'une fourchette, pas un rendez-vous fixe. Une naissance entre la semaine 37 et la semaine 42 est considérée à terme, et seule une petite partie des bébés naît le jour même. Les dates des examens et les décisions se prennent avec le médecin ou l'infirmière.</p>
+  <h3>Sans publicité, avec délicatesse et respect</h3>
+  <p>Le calculateur et les pages hebdomadaires ont été conçus pour le public religieux comme pour toutes les femmes : sans publicité, dans un langage doux et encourageant, avec une petite pensée de Torah pour chaque semaine. Les dates restent uniquement sur votre téléphone. L'outil fait partie du projet d'outils de Gilad Rahamim.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment calculer la date d'accouchement ?</summary><p>On ajoute 280 jours (40 semaines) au premier jour des dernières règles. Avec un cycle plus long ou plus court que 28 jours, on décale de la différence.</p></details>
+  <details><summary>À quelle semaine de grossesse suis-je ?</summary><p>On compte à partir du premier jour des dernières règles. Saisissez la date dans le calculateur : vous obtenez la semaine, les jours et le trimestre.</p></details>
+  <details><summary>La date d'accouchement prévue est-elle précise ?</summary><p>C'est une estimation. La plupart des naissances ont lieu entre la semaine 37 et la semaine 42, et c'est le médecin qui détermine la date exacte, généralement d'après l'échographie.</p></details>
+  <details><summary>Peut-on calculer la date après une fécondation in vitro ?</summary><p>Oui. Choisissez « Après transfert d'embryon », puis indiquez la date du transfert et le jour de l'embryon (3 ou 5).</p></details>
+  <details><summary>Y a-t-il une date hébraïque ?</summary><p>Oui. La date hébraïque s'affiche à côté de la date d'accouchement prévue.</p></details>
+  <details><summary>Peut-on mettre tous les examens dans l'agenda ?</summary><p>Oui. Après le calcul, touchez « Ajouter les rappels à l'agenda » : tous les examens et préparatifs entrent dans l'agenda, et trois semaines avant chaque examen un rappel vous invite à demander l'ordonnance et à prendre rendez-vous.</p></details>
+  <details><summary>Que faut-il absolument acheter avant la naissance ?</summary><p>D'abord un siège auto pour bébé (cosy) : la maternité ne laisse pas sortir un bébé sans siège, et jusqu'à un an il voyage dos à la route. Mieux vaut l'installer à l'avance dans la voiture.</p></details>
+  <details><summary>Mes dates sont-elles enregistrées chez vous ?</summary><p>Non. Elles restent uniquement sur votre téléphone et ne sont envoyées nulle part.</p></details>
+</section>
+<!--/seo-txt-->

@@ -113,3 +113,11 @@ assert.equal(res.headers.get('access-control-allow-origin'), '*');
 }
 
 console.log('✓ הכול עבר');
+{
+  const { parseC14, SOURCES } = await import('./news-worker.js');
+  const c14 = SOURCES.find(s => s[0] === 'c14');
+  const it = parseC14([{ date_gmt: '2026-12-20T22:30:15', link: '/article/1', title: { rendered: 'כותרת &amp; בדיקה' }, excerpt: { rendered: '<p>תקציר</p>' } }], c14);
+  assert.equal(it.length, 1); assert.equal(it[0].link, 'https://www.c14.co.il/article/1'); assert.equal(it[0].title, 'כותרת & בדיקה'); assert.ok(it[0].t > 0);
+  assert.equal(parseC14(null, c14).length, 0);
+  console.log('✓ ערוץ 14 מה-API');
+}

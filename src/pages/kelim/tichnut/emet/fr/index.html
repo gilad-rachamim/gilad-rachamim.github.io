@@ -1,0 +1,113 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tichnut_emet_fr",
+ "title": "Table de vérité en ligne : tautologie, DNF | Gilad Rahamim",
+ "description": "Table de vérité en ligne gratuite : saisissez une expression logique et voyez chaque ligne, tautologie, contradiction, satisfiabilité et DNF.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.em-in{width:100%;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:1.1rem;padding:.75rem .85rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25);color:var(--cream)}.em-keys{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem;direction:ltr}.em-keys button,.em-ex button{border:1px solid var(--line);border-radius:8px;background:none;color:var(--parchment);font:inherit;cursor:pointer}.em-keys button{min-width:2.6rem;padding:.35rem .5rem;font-family:ui-monospace,Consolas,monospace}.em-ex{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}.em-ex button{padding:.3rem .7rem;font-size:.85rem;direction:ltr}.em-ex button:hover,.em-keys button:hover{border-color:var(--gold)}.em-kind{margin-top:1rem;padding:.7rem .9rem;border-radius:12px;font-size:1.05rem}.em-kind.tauto{background:rgba(159,211,155,.12);color:#b8e4b4}.em-kind.contra,.em-kind.bad{background:rgba(240,163,155,.1);color:#f0c2bb}.em-kind.sat{background:rgba(216,179,95,.1);color:var(--cream)}.em-tw{overflow-x:auto;margin-top:.7rem}.em-t{border-collapse:collapse;margin:0 auto;font-family:ui-monospace,Consolas,monospace}.em-t th,.em-t td{padding:.3rem .8rem;border:1px solid var(--line);text-align:center;color:var(--body)}.em-t th{color:var(--gold)}.em-t td.r,.em-t th.r{border-left:2px solid var(--gold-soft);font-weight:700}.em-t tr.t td.r{color:#9fd39b}.em-t tr.t{background:rgba(159,211,155,.05)}.em-h{color:var(--cream);margin-top:1rem;font-size:1.05rem}.em-dnf{font-family:ui-monospace,Consolas,monospace;color:var(--parchment);word-break:break-word;margin-top:.3rem;text-align:left}.em-help{margin-top:.6rem;color:var(--muted);font-size:.88rem;line-height:1.7}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment construire une table de vérité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On écrit toutes les combinaisons des variables (2 puissance n, n étant le nombre de variables) et on calcule l'expression pour chaque ligne. L'outil le fait tout seul.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce qu'une tautologie ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une expression vraie sur chaque ligne du tableau, par exemple A ou non A.\"}}, {\"@type\": \"Question\", \"name\": \"Quel est l'ordre de priorité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La négation, puis le et, puis le XOR, puis le ou, puis l'implication, puis l'équivalence.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce que la DNF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La forme normale disjonctive : un « ou » de plusieurs « et ». Chaque ligne où l'expression est vraie devient un terme.\"}}, {\"@type\": \"Question\", \"name\": \"Comment vérifier que deux expressions sont équivalentes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On écrit les deux avec ↔ entre elles. Si on obtient une tautologie, elles sont équivalentes.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de lignes y a-t-il dans une table de vérité ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"2 puissance n, où n est le nombre de variables : 4 lignes pour deux variables, 8 pour trois, 16 pour quatre.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre tautologie et contradiction ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une tautologie est vraie sur toutes les lignes de la table de vérité, une contradiction est fausse sur toutes.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi l'implication est-elle vraie quand l'hypothèse est fausse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que l'implication n'est violée que lorsque l'hypothèse est vraie et la conclusion fausse. Quand l'hypothèse est fausse, la promesse n'a pas été mise à l'épreuve, l'expression est donc vraie. C'est pourquoi p→q équivaut à non p ou q.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-fr.js\" defer></script><script src=\"/assets/tichnut-emet-fr.js\" defer></script>",
+ "og_title": "Table de vérité en ligne : saisissez une expression, obtenez la réponse",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים למתכנתים",
+   "/kelim/tichnut/"
+  ],
+  [
+   "Table de vérité",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Table de vérité en ligne : calculateur de logique en français</h1>
+  <p class="sub">Saisissez une expression logique et obtenez le tableau complet, voyez s'il s'agit d'une tautologie et consultez la DNF. Pour la logique, les maths discrètes et les systèmes numériques.</p>
+</header>
+<div class="tool">
+  <label for="em-in" class="tn-lab" style="display:block;margin-bottom:.35rem;color:var(--cream);font-weight:600">L'expression</label>
+  <input id="em-in" class="em-in" type="text" spellcheck="false" autocomplete="off">
+  <div class="em-ex" id="em-ex">
+    <div class="em-keys" style="width:100%"><button type="button" data-k="¬">¬</button><button type="button" data-k=" ∧ ">∧</button><button type="button" data-k=" ∨ ">∨</button><button type="button" data-k=" ⊕ ">⊕</button><button type="button" data-k=" → ">→</button><button type="button" data-k=" ↔ ">↔</button><button type="button" data-k="(">(</button><button type="button" data-k=")">)</button></div>
+    <span class="note">Exemples :</span>
+    <button type="button" data-e="(A -> B) <-> (!B -> !A)">Contraposée</button>
+    <button type="button" data-e="!(A & B) <-> (!A | !B)">De Morgan</button>
+    <button type="button" data-e="A & !A">Contradiction</button>
+    <button type="button" data-e="(A ^ B) ^ C">XOR à 3</button>
+    <button type="button" data-e="(A & B) | (C & !A)">Multiplexeur</button>
+  </div>
+  <p class="em-help">On peut aussi écrire au clavier ordinaire : <code>!</code> ou NOT, <code>&amp;</code> ou AND, <code>|</code> ou OR, <code>^</code> XOR, <code>-&gt;</code> implication, <code>&lt;-&gt;</code> équivalence, 0 et 1 comme constantes. Ordre de priorité : ¬ puis ∧ puis ⊕ puis ∨ puis → puis ↔.</p>
+  <div id="em-out" aria-live="polite"></div>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Table de vérité en ligne en français : tautologie, contradiction et DNF. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami de la fac</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un calculateur de table de vérité pour la logique</h2>
+  <p>En cours de logique, de mathématiques discrètes ou de systèmes numériques, la table de vérité est l'outil de base. Saisissez une expression logique et obtenez aussitôt le tableau complet, pour chaque combinaison des variables.</p>
+  <h3>Tautologie, contradiction ou satisfiable</h3>
+  <p>L'outil indique si l'expression est toujours vraie (tautologie), toujours fausse (contradiction) ou parfois vraie (satisfiable). Il donne aussi la forme normale disjonctive, la DNF.</p>
+  <h3>Écrivez comme vous voulez</h3>
+  <p>Avec les boutons : ¬, ∧, ∨, ⊕, →, ↔. Ou au clavier : ! ou NOT, &amp; ou AND, | ou OR, ^ pour XOR, -&gt; pour l'implication et &lt;-&gt; pour l'équivalence. Des exemples sont prêts : De Morgan, contraposée, XOR à trois variables et multiplexeur. Voir aussi : <a class="gold" href="/kelim/tichnut/bits/">Convertisseur de bases et de bits (en hébreu)</a>.</p>
+  <h3>Comment lire une table de vérité</h3>
+  <p>Chaque ligne contient une combinaison de valeurs des variables, vrai ou faux. Avec deux variables il y a quatre lignes, avec trois il y en a huit, et avec n variables 2 puissance n. La dernière colonne montre la valeur de l'expression pour chaque combinaison. Si toute la colonne est vraie, l'expression est une tautologie. Les parenthèses fixent l'ordre des opérations, comme en arithmétique.</p>
+  <h3>DNF : la forme normale disjonctive</h3>
+  <p>Pour chaque ligne où l'expression est vraie, on construit une combinaison des variables (« et »), puis toutes ces combinaisons sont reliées par « ou ». On obtient une expression équivalente à l'originale. C'est ainsi qu'on vérifie un exercice, ou qu'on construit un circuit logique à partir d'un tableau. Très utile pour les devoirs.</p>
+  <h3>Pour les cours de logique et de systèmes numériques</h3>
+  <p>En mathématiques discrètes, on vérifie ici si deux expressions sont équivalentes, par exemple les lois de De Morgan. En systèmes numériques, on teste XOR et multiplexeur. L'outil ne remplace pas la démarche, mais il montre tout de suite si la réponse est juste. Des exemples prêts à l'emploi sont aussi disponibles.</p>
+  <h3>Pourquoi c'est gratuit</h3>
+  <p>Les outils de Gilad Rahamim sont créés comme un acte de bienfaisance (hessed) : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Pour aider, envoyez la page à un ami à qui elle peut être utile. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/">demander un nouvel outil (en hébreu)</a>.</p>
+  <h3>Qu'est-ce qu'une table de vérité ? ?</h3>
+  <p>Une table de vérité montre la valeur d'une expression logique pour chaque combinaison possible des variables. Deux variables donnent quatre lignes, trois en donnent huit, et chaque variable supplémentaire double le nombre de lignes. <b>Tautologie</b> C'est une expression vraie sur toutes les lignes, par exemple p∨¬p. <b>Contradiction</b> Elle est fausse sur toutes les lignes, par exemple p∧¬p. Une expression <b>Satisfiable</b> est vraie sur au moins une ligne.</p>
+  <h3>La DNF et son usage en cours</h3>
+  <p>La forme normale disjonctive (DNF) est un « ou » de « et » : on prend chaque ligne où l'expression est vraie et on en tire une combinaison. C'est la base de la conception des circuits numériques et de la simplification d'expressions en logique et en mathématiques discrètes. Pour ceux qui passent à la programmation, il y a <a class="gold" href="/kelim/tichnut/bits/">un convertisseur de bases et de bits (en hébreu)</a>.</p>
+  <h3>Exemple complet : la table de vérité de l'implication</h3>
+  <p>L'implication p→q (« si p alors q ») est le point où les étudiants se trompent le plus. Voici ses quatre lignes :</p>
+  <ul>
+  <li>p vrai, q vrai : l'implication est vraie.</li>
+  <li>p vrai, q faux : l'implication est <b>fausse</b>. C'est le seul cas.</li>
+  <li>p faux, q vrai : l'implication est vraie.</li>
+  <li>p faux, q faux : l'implication est vraie.</li>
+  </ul>
+  <p>Pourquoi vraie quand p est faux ? Parce que la promesse « s'il pleut, je prendrai un parapluie » n'est pas rompue un jour sans pluie, même si je n'ai pas pris de parapluie. D'où aussi l'équivalence importante : p→q équivaut à ¬p∨q. Saisissez dans l'outil <code>(p-&gt;q)&lt;-&gt;(!p|q)</code> et vous verrez une tautologie.</p>
+  <h3>Des équivalences à vérifier vous-même</h3>
+  <ul>
+  <li><b>De Morgan</b> : ¬(p∧q) équivaut à ¬p∨¬q, et ¬(p∨q) équivaut à ¬p∧¬q.</li>
+  <li><b>Contraposée</b> : p→q équivaut à ¬q→¬p.</li>
+  <li><b>Distributivité</b> : p∧(q∨r) équivaut à (p∧q)∨(p∧r).</li>
+  <li><b>XOR</b> : p⊕q équivaut à (p∨q)∧¬(p∧q), c'est-à-dire « l'un des deux, mais pas les deux ».</li>
+  </ul>
+  <p>Chacune se vérifie ici en une ligne : les deux côtés avec ↔ entre eux, et si toute la dernière colonne est vraie, l'équivalence est correcte.</p>
+  <h3>Erreurs fréquentes à l'examen</h3>
+  <ul>
+  <li>Confondre la réciproque q→p avec la contraposée ¬q→¬p. Seule la seconde équivaut à l'implication d'origine.</li>
+  <li>Croire qu'en logique « ou » signifie « seulement l'un des deux ». ∨ est vrai aussi quand les deux le sont ; le « ou » exclusif s'appelle XOR.</li>
+  <li>Oublier les parenthèses. ¬p∧q n'est pas la même chose que ¬(p∧q), car la négation s'applique en premier.</li>
+  <li>Sauter des lignes. Avec trois variables il doit y avoir huit lignes, et une méthode fixe (comme compter en binaire) évite les oublis.</li>
+  </ul>
+  <h3>De la logique au code</h3>
+  <p>Les mêmes lois se retrouvent dans tous les langages de programmation : <code>&amp;&amp;</code> est le « et », <code>||</code> est le « ou », et <code>!</code> est la négation. De Morgan aide à simplifier une condition compliquée comme <code>!(a &amp;&amp; b)</code> en <code>!a || !b</code>. Ce genre de question revient aussi en entretien d'embauche ; il vaut donc la peine de s'entraîner avant <a class="gold" href="/kelim/tichnut/reayon-tech/">un premier entretien technique (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Table de vérité en ligne : comment utiliser le calculateur</h2>
+<p>Commencez par écrire votre expression dans le champ prévu, avec les boutons de symboles ou avec le clavier ordinaire. Vous pouvez aussi cliquer sur un exemple prêt à l'emploi, puis le modifier pour l'adapter à votre exercice. Le tableau affiche une ligne par combinaison de valeurs, et la colonne du résultat donne la valeur de l'expression entière.</p>
+<h3>Jusqu'à six variables</h3>
+<p>Le calculateur accepte au maximum 6 variables, soit 64 lignes. Au-delà, un message l'indique. Si votre expression en contient davantage, découpez-la en parties plus petites et vérifiez chacune séparément.</p>
+<h3>Comprendre les messages d'erreur</h3>
+<p>Quand l'expression est mal écrite, l'outil explique le problème : un caractère non reconnu avec sa position, une expression qui s'arrête au milieu, une parenthèse attendue, ou du texte en trop à la fin. Relisez alors l'endroit indiqué, vérifiez que chaque parenthèse ouverte est bien fermée et que chaque opérateur a bien une expression de chaque côté.</p>
+<h3>Quand la DNF s'affiche</h3>
+<p>La forme normale disjonctive apparaît sous le tableau lorsque l'expression est vraie sur certaines lignes et fausse sur d'autres. Pour une tautologie ou une contradiction, le verdict affiché au-dessus du tableau suffit à résumer le résultat.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment construire une table de vérité ?</summary><p>On écrit toutes les combinaisons des variables (2 puissance n, n étant le nombre de variables) et on calcule l'expression pour chaque ligne. L'outil le fait tout seul.</p></details>
+  <details><summary>Qu'est-ce qu'une tautologie ?</summary><p>Une expression vraie sur chaque ligne du tableau, par exemple A ou non A.</p></details>
+  <details><summary>Quel est l'ordre de priorité ?</summary><p>La négation, puis le et, puis le XOR, puis le ou, puis l'implication, puis l'équivalence.</p></details>
+  <details><summary>Qu'est-ce que la DNF ?</summary><p>La forme normale disjonctive : un « ou » de plusieurs « et ». Chaque ligne où l'expression est vraie devient un terme.</p></details>
+  <details><summary>Comment vérifier que deux expressions sont équivalentes ?</summary><p>On écrit les deux avec ↔ entre elles. Si on obtient une tautologie, elles sont équivalentes.</p></details>
+  <details><summary>Combien de lignes y a-t-il dans une table de vérité ?</summary><p>2 puissance n, où n est le nombre de variables : 4 lignes pour deux variables, 8 pour trois, 16 pour quatre.</p></details>
+  <details><summary>Quelle est la différence entre tautologie et contradiction ?</summary><p>Une tautologie est vraie sur toutes les lignes de la table de vérité, une contradiction est fausse sur toutes.</p></details>
+  <details><summary>Pourquoi l'implication est-elle vraie quand l'hypothèse est fausse ?</summary><p>Parce que l'implication n'est violée que lorsque l'hypothèse est vraie et la conclusion fausse. Quand l'hypothèse est fausse, la promesse n'a pas été mise à l'épreuve, l'expression est donc vraie. C'est pourquoi p→q équivaut à non p ou q.</p></details>
+</section>
+<!--/seo-txt-->

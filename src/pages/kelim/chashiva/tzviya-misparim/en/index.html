@@ -1,0 +1,132 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machol_tzviya_en",
+ "title": "Color by Number Printable: From Your Own Photo, Free",
+ "description": "Color by number printable, free: turn any photo into a numbered coloring page with a color key. Color online or print. Your photo never leaves your device.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I turn a photo into color by number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose \\\"My own photo,\\\" pick a photo from your gallery or take one, and choose the level of detail and the number of colors. Within seconds you get a numbered coloring page with a color key, which you can color on the screen, print, or save as a PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Is my photo uploaded to the internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. All the processing happens inside the browser on your phone or computer, and the photo is not sent to any server. It is also not saved after you close the page.\"}}, {\"@type\": \"Question\", \"name\": \"How many colors should I choose?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For young children, 5 to 8 colors and the \\\"Easy\\\" level. For school-age kids, 10 to 14. For adults who want a result that looks like the photo, 18 to 24 colors and the \\\"Detailed\\\" level.\"}}, {\"@type\": \"Question\", \"name\": \"Can I color on my phone without printing?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose a color in the color row and tap the regions that have the same number. Progress is saved in the ready-made drawings, and at the end you can download the colored picture as an image.\"}}, {\"@type\": \"Question\", \"name\": \"How do I print a color by number page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap \\\"Print\\\" and choose a printer, or \\\"PDF file\\\" to save and send it. You get an A4 page with the numbered picture and the color key with a name for each color, plus another page that shows how the picture will look when colored.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between \\\"regions\\\" and \\\"squares\\\"?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In \\\"regions\\\" the picture is divided into free-form shapes, like in paint-by-number kits. In \\\"squares\\\" it is divided into a grid of squares with a number in each one, like a mosaic – simpler for young children.\"}},{\"@type\": \"Question\", \"name\": \"What kinds of images work best for color by number?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One clear subject, good light, and a simple background. Faces come out better in a close-up. If the page looks too busy, lower the number of colors or the level of detail.\"}},{\"@type\": \"Question\", \"name\": \"Is the tool free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It is free, with no sign-up and no ads. It is part of Gilad Rachamim's Tools project, a charity project with no profit motive.\"}},{\"@type\": \"Question\", \"name\": \"Can I print the page that shows the finished picture?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. When you print, you get the numbered A4 page with the color key, and a second page that shows how the picture will look when colored, for comparison at the end.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-core-en.js\" defer></script><script src=\"/assets/machol-tzviya-en.js\" defer></script>",
+ "og_title": "Color by number printable – from any photo, free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Color by number",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Color by Number Printable – From Any Photo, Print or Online</h1>
+  <p class="sub">Choose a ready-made drawing or a photo from your phone – your kids, a pet, a landscape – and get a numbered coloring page with a color key. Color by tapping the screen or print it. The photo never leaves your device. Free, no sign-up.</p>
+</header>
+<div class="tool" id="cz-app" data-src="tpl" data-style="r">
+  <h2 class="mc-step"><b>1</b> What do you want to color?</h2>
+  <div class="mc-seg" id="cz-srcs" role="radiogroup" aria-label="Source of the picture">
+    <button type="button" role="radio" data-s="tpl" aria-checked="true">🎨 Ready-made drawing</button>
+    <button type="button" role="radio" data-s="img" aria-checked="false">🖼️ My own photo</button>
+  </div>
+  <div class="mc-box-ui" style="margin-top:.8rem">
+    <div class="cz-tplonly"><div class="cz-tpls" id="cz-tpls" role="radiogroup" aria-label="Ready-made drawings"></div></div>
+    <div class="cz-imgonly cz-drop">
+      <span>📷 Choose a photo from your gallery or take one</span>
+      <button class="btn btn-gold btn-sm" type="button" id="cz-pick">Choose a photo</button>
+      <input type="file" id="cz-file" accept="image/*" hidden>
+      <span class="note">🔒 The photo is processed on your phone and is not uploaded anywhere. Best results: one clear subject, good light, and a simple background.</span>
+    </div>
+  </div>
+
+  <h2 class="mc-step"><b>2</b> Style and level</h2>
+  <div class="mc-box-ui">
+    <div class="field"><span class="label" id="cz-styles-l">Style</span>
+      <div class="mc-seg" id="cz-styles" role="radiogroup" aria-labelledby="cz-styles-l">
+        <button type="button" role="radio" data-s="r">🖌️ Regions – like a paint-by-number picture</button>
+        <button type="button" role="radio" data-s="g">🟦 Squares – like a mosaic</button>
+      </div>
+    </div>
+    <div class="mc-opts" style="margin-top:.8rem">
+      <div class="field"><label for="cz-det">Level of detail</label><select id="cz-det"><option value="1">Easy – large regions (for little ones)</option><option value="2">Medium</option><option value="3">Detailed – for adults</option></select></div>
+      <div class="field" id="cz-kf"><label for="cz-k">How many colors</label><select id="cz-k"><option value="5">5 – very simple</option><option value="8">8</option><option value="10">10</option><option value="14">14</option><option value="18">18</option><option value="24">24 – most accurate</option></select></div>
+      <div class="field"><label for="cz-title">Title <span class="opt">(optional)</span></label><input id="cz-title" type="text" maxlength="50" placeholder="Our dog, Rex"></div>
+    </div>
+    <div class="mc-checks">
+      <label><input type="checkbox" id="cz-light"> Light lines and numbers (less noticeable after coloring)</label>
+      <label><input type="checkbox" id="cz-ans"> Print a "how it will look" page</label>
+    </div>
+  </div>
+
+  <div class="cz-busy" id="cz-busy" role="status" hidden>⏳ Preparing your coloring page...</div>
+  <div id="cz-out" hidden>
+    <h2 class="mc-step"><b>3</b> Color</h2>
+    <p class="mc-sum" id="cz-sum"></p>
+    <p class="mc-msg" id="cz-msg" aria-live="polite"></p>
+    <div class="cz-box" id="cz-box"><canvas id="cz-cv" role="img" aria-label="The coloring page. Choose a color and tap a region with the same number."></canvas></div>
+    <p class="mc-sum" id="cz-prog" aria-live="polite"></p>
+    <div class="cz-pal" id="cz-pal" role="radiogroup" aria-label="The colors"></div>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="cz-hint">💡 Where is this color?</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-zoom" aria-pressed="false">🔍 Zoom</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-reset">Clear</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-fillall">Color everything</button>
+    </div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="cz-print">🖨️ Print</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-pdf">📄 PDF file</button>
+      <button class="btn btn-line btn-sm" type="button" id="cz-png">⬇️ Colored picture as an image</button>
+    </div>
+    <h2 class="mc-step"><b>4</b> How it will look on the page</h2>
+    <div class="mc-prev" id="cz-prev"></div>
+  </div>
+
+  <p class="k-next">🧩 More printable pages: <a class="gold" href="/kodesh/chanuka/tzviya/">Chanukah coloring pages (Hebrew)</a> · <a class="gold" href="/kelim/chashiva/tifzoret/en/">Word search generator</a> · <a class="gold" href="/kelim/chashiva/tashbetz/en/">Crossword generator</a> · <a class="gold" href="/kelim/chashiva/bingo/">Bingo generator (Hebrew)</a>. And if you like mosaics: <a class="gold" href="/kelim/chashiva/shachor/">Black and solve (Hebrew)</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Color by number printable, free: turn any photo into a numbered coloring page, to print or to color on your phone: https://hakelim.com/kelim/chashiva/tzviya-misparim/en/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A color by number page from your own photo</h2>
+  <p>Color by number is a page where the picture is divided into regions, and each region has a number written in it. At the bottom there is a color key: every number has a color. You color each region in the color of its number, and little by little a complete picture appears. It is a calming activity that suits toddlers, kids, teens, and adults – and custom "color by number" kits sell for quite a lot of money. Here you can turn any photo into such a page for free: a picture of your kids, your pet, your grandparents, or a landscape from a trip.</p>
+  <h3>How it works</h3>
+  <p>The generator shrinks the photo, picks the colors that represent it best (using a method called k-means), and smooths the borders so there are no tiny specks. It then merges regions that are too small into their neighbors, so every region has enough room to color and to write a number. The number is placed at the widest point of each region. All the work happens in your browser, on your phone or computer – the photo is not sent to any server.</p>
+  <h3>Color by number for kids and adults</h3>
+  <p>At the <b>Easy</b> level the regions are large, and it is best to choose 5 to 8 colors – suitable for toddlers and early grades. At the <b>Medium</b> level there are more details, and at the <b>Detailed</b> level, with 18 to 24 colors, you get a challenging page for adults that is similar to canvas kits. In the ready-made drawings – house and sun, fish in the sea, butterfly, flower in a pot, hot-air balloon, Chanukah menorah, car, and rainbow – the colors are already chosen and the lines are especially clean.</p>
+  <h3>Regions or squares</h3>
+  <p><b>Regions</b> is the classic style: free-form shapes, like a paint-by-number picture on canvas. <b>Squares</b> divides the picture into a grid of squares with a number in each square – like a mosaic or pixel art. With squares it is easier for kids to stay inside the borders, and it is also excellent practice for recognizing numbers.</p>
+  <h3>Tips for a photo that comes out nicely</h3>
+  <p>Choose a photo with one clear subject and a simple background, in good light. Faces come out better in a close-up. If the page is too busy, lower the number of colors or the level of detail. If important details are missing (the eyes, for example), raise the level of detail. You can choose "light lines" so that the lines and numbers are almost invisible after coloring.</p>
+  <h3>Color online, print, and PDF</h3>
+  <p>On the screen, choose a color from the row below and tap the regions with the same number. "Where is this color?" highlights all of its regions, and "Zoom" helps with small regions. When you print, you get an A4 page with the picture and the color key, and a "how it will look" page at the end for comparison. For the holidays there are also <a class="gold" href="/kodesh/chanuka/tzviya/">Chanukah coloring pages (Hebrew)</a>, and if you like drawing puzzles, there is <a class="gold" href="/kelim/chashiva/shachor/">Black and solve (Hebrew)</a>.</p>
+  <p>You can come back to this page every time with a new photo, and print as many copies as you like.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="mk-en-more">
+<h2 id="mk-en-more">Color by number printable: what you get on paper</h2>
+<p>When you press "Print," the generator builds A4 pages from your picture. The first page holds the numbered drawing, and the color key sits at the bottom, with a name for every color. A second page shows how the picture will look when it is fully colored, so a child or an adult can check their work at the end. You can also save everything as a PDF file and send it to someone, or print as many copies as you want.</p>
+<h3>Pick the right number of colors</h3>
+<p>The color menu runs from 5 colors ("very simple") up to 24 colors ("most accurate"). Fewer colors mean larger regions and a faster page, which is good for little hands. More colors mean smaller regions and a result that looks closer to the original photo, which adults usually enjoy more.</p>
+<h3>Easy, medium, or detailed</h3>
+<p>The level of detail controls how small a region can be before it is merged into a neighbor. Easy gives big regions for young children. Medium is a good default for school-age kids. Detailed keeps small features such as eyes, and it is meant for adults.</p>
+<h3>Color on the screen instead of paper</h3>
+<p>You do not have to print. Choose a color from the row under the picture, then tap every region that carries the same number. A finished color turns into a check mark in the row. "Where is this color?" highlights the regions you still have to find, and "Zoom" makes tiny regions easier to touch. When you finish, you can download the colored picture as an image.</p>
+<h3>Privacy of your photos</h3>
+<p>Photos of children and family are personal, so the work is done on your own device. The page reads the photo in your browser and does not upload it. Nothing is stored after you close the page.</p>
+<h3>Where this tool works</h3>
+<p>The generator itself works with any photo in any country. Note that the interface and the ready-made drawing names are shown in Hebrew on the Hebrew page, and some printed text, such as the "Name" and "Date" line, follows the page language. The tool is free, with no sign-up and no ads, and it is a charity project by Gilad Rachamim with no profit motive.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I turn a photo into color by number?</summary><p>Choose "My own photo," pick a photo from your gallery or take one, and choose the level of detail and the number of colors. Within seconds you get a numbered coloring page with a color key, which you can color on the screen, print, or save as a PDF.</p></details>
+  <details><summary>Is my photo uploaded to the internet?</summary><p>No. All the processing happens inside the browser on your phone or computer, and the photo is not sent to any server. It is also not saved after you close the page.</p></details>
+  <details><summary>How many colors should I choose?</summary><p>For young children, 5 to 8 colors and the "Easy" level. For school-age kids, 10 to 14. For adults who want a result that looks like the photo, 18 to 24 colors and the "Detailed" level.</p></details>
+  <details><summary>Can I color on my phone without printing?</summary><p>Yes. Choose a color in the color row and tap the regions that have the same number. Progress is saved in the ready-made drawings, and at the end you can download the colored picture as an image.</p></details>
+  <details><summary>How do I print a color by number page?</summary><p>Tap "Print" and choose a printer, or "PDF file" to save and send it. You get an A4 page with the numbered picture and the color key with a name for each color, plus another page that shows how the picture will look when colored.</p></details>
+  <details><summary>What is the difference between "regions" and "squares"?</summary><p>In "regions" the picture is divided into free-form shapes, like in paint-by-number kits. In "squares" it is divided into a grid of squares with a number in each one, like a mosaic – simpler for young children.</p></details>
+  <details><summary>What kinds of images work best for color by number?</summary><p>One clear subject, good light, and a simple background. Faces come out better in a close-up. If the page looks too busy, lower the number of colors or the level of detail.</p></details>
+  <details><summary>Is the tool free?</summary><p>Yes. It is free, with no sign-up and no ads. It is part of Gilad Rachamim's Tools project, a charity project with no profit motive.</p></details>
+  <details><summary>Can I print the page that shows the finished picture?</summary><p>Yes. When you print, you get the numbered A4 page with the color key, and a second page that shows how the picture will look when colored, for comparison at the end.</p></details>
+</section>
+<!--/seo-txt-->

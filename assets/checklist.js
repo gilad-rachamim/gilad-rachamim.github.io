@@ -20,7 +20,7 @@
       var gb = g.querySelectorAll('input[type=checkbox]'), gd = g.querySelectorAll('input:checked');
       g.querySelector('.ck-count').textContent = gd.length + '/' + gb.length;
     });
-    var wa = T({ he: 'שלום גילעד 🙂 אני מתכונן/ת לברית עם הרשימה באתר שלך, סיימתי ', ru: 'Здравствуйте, Гилад 🙂 Готовлюсь к брит-миле по списку на вашем сайте, готово ', en: 'Hi Gilad 🙂 I am getting ready for the brit with the checklist on your site, I have done ', fr: 'Bonjour Gilad 🙂 Je prépare la brit avec la liste de votre site, j’ai fait ' }) + done + T({ he: ' מתוך ', ru: ' из ', en: ' of ', fr: ' sur ' }) + boxes.length + T({ he: '. יש לי כמה שאלות.', ru: '. У меня есть несколько вопросов.', en: '. I have a few questions.', fr: '. J’ai quelques questions.' });
+    var wa = T({ he: 'שלום גילעד רחמים 🙂 אני מתכונן/ת לברית עם הרשימה באתר שלך, סיימתי ', ru: 'Здравствуйте, Гилад Рахамим 🙂 Готовлюсь к брит-миле по списку на вашем сайте, готово ', en: 'Hi Gilad Rachamim 🙂 I am getting ready for the brit with the checklist on your site, I have done ', fr: 'Bonjour Gilad Rachamim 🙂 Je prépare la brit avec la liste de votre site, j’ai fait ' }) + done + T({ he: ' מתוך ', ru: ' из ', en: ' of ', fr: ' sur ' }) + boxes.length + T({ he: '. יש לי כמה שאלות.', ru: '. У меня есть несколько вопросов.', en: '. I have a few questions.', fr: '. J’ai quelques questions.' });
     document.querySelectorAll('a[data-wa-ck]').forEach(function (a) { a.href = 'https://wa.me/972584049049?text=' + encodeURIComponent(wa); });
   }
   boxes.forEach(function (b) { b.addEventListener('change', update); });

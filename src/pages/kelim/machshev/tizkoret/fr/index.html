@@ -1,0 +1,121 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tizkoret_fr",
+ "title": "Rappel sur téléphone : quotidien, mensuel ou unique, gratuit",
+ "description": "Rappel sur téléphone pour payer, appeler, boire de l'eau : choisissez l'heure et la fréquence, ajoutez à l'agenda. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizkorot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment créer un rappel sur son téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez quoi rappeler, choisissez l'heure et la fréquence : tous les jours, certains jours, chaque mois, chaque année ou une seule fois. Touchez « Ajouter à l'agenda du téléphone » sur iPhone et Samsung, ou « Vers Google Agenda », et l'agenda sonnera à l'heure. Sans télécharger d'application et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Comment créer un rappel quotidien qui se répète chaque jour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez « Tous les jours » et une ou plusieurs heures. Le rappel entre dans l'agenda comme un événement répétitif et sonne chaque jour à la même heure jusqu'à ce que vous le supprimiez, ou jusqu'à la date de fin choisie.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on avoir un rappel mensuel pour un paiement ou annuel pour un anniversaire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. « Tous les mois » se répète à la même date chaque mois (par exemple les charges de l'immeuble le 10), et « Tous les ans » à la même date chaque année (anniversaire, anniversaire de mariage, renouvellement d'assurance). Vous pouvez ajouter une alerte anticipée : un quart d'heure, une heure, un jour ou une semaine avant.\"}}, {\"@type\": \"Question\", \"name\": \"Le rappel sonne-t-il même quand la page est fermée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, une fois ajouté à l'agenda. C'est l'agenda du téléphone qui envoie l'alerte, même quand la page et le navigateur sont fermés. Les notifications et la lecture vocale de la page elle-même ne fonctionnent que tant qu'elle est ouverte.\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il un rappel vocal ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Lire à voix haute » lit le rappel en français à l'heure prévue, tant que la page est ouverte. Dans l'agenda du téléphone, vous pouvez choisir le son de l'alerte, et le rappel peut aussi revenir 10 minutes plus tard.\"}}, {\"@type\": \"Question\", \"name\": \"Cela fonctionne-t-il sur iPhone, Samsung et Google Agenda ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sur iPhone et Samsung, le bouton ouvre l'ajout à l'agenda du téléphone, et il y a un bouton séparé pour Google. Dans Google Agenda, l'alerte suit le réglage de l'agenda (parfois 30 minutes avant) ; vous pouvez la changer en « Au moment de l'événement » en modifiant l'événement.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizkorot-fr.js\" defer></script>",
+ "og_title": "Rappel sur téléphone pour tout : gratuit, sans application",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשב וטלפון",
+   "/kelim/machshev/"
+  ],
+  [
+   "Rappel sur téléphone",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Rappel sur téléphone : pour tout ce qu'il ne faut pas oublier</h1>
+  <p class="sub">Un paiement, un anniversaire, un appel, les poubelles. Choisissez l'heure et la fréquence, puis ajoutez à l'agenda en un clic. Le rappel sonne à l'heure, même quand la page est fermée. Gratuit, sans inscription et sans application.</p>
+</header>
+<div class="tool" data-tz-mode="klali">
+  <div class="res tz-today" id="tz-today" aria-live="polite"></div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="tz-notif" aria-pressed="false">🔔 Activer les notifications quand la page est ouverte</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-voice" aria-pressed="false">🔊 Lire à voix haute</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-big" aria-pressed="false">🔠 Grands caractères</button>
+    <a class="btn btn-line btn-sm tz-hide" href="#" id="tz-fam" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Informer la famille de ce qui a été pris</a>
+  </div>
+  <p class="note tz-msg" id="tz-nmsg" aria-live="polite"></p>
+  <p class="note tz-msg" id="tz-vmsg" aria-live="polite"></p>
+
+
+  <form class="k-form" id="tz-form" novalidate style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem">Nouveau rappel</h2>
+    <div class="field"><span class="label" id="tz-kinds-l">Quel type de rappel ?</span><div class="tz-chips" id="tz-kinds" role="group" aria-labelledby="tz-kinds-l"></div></div>
+    <div class="field"><label for="tz-name">Quoi rappeler ?</label><input id="tz-name" type="text" maxlength="60" required placeholder="Payer la taxe municipale / Appeler mamie / Anniversaire de Noa"></div>
+    <div class="field"><label for="tz-who">Pour qui ? <span class="opt">(facultatif)</span></label><input id="tz-who" type="text" maxlength="30" placeholder="Maman / Papi / Moi"></div>
+    <div class="field"><span class="label" id="tz-presets-l">À quelles heures ? <span class="opt">(plusieurs possibles)</span></span>
+      <div class="tz-chips" id="tz-presets" role="group" aria-labelledby="tz-presets-l"></div>
+      <div class="tz-row"><input id="tz-time" type="time" aria-label="Autre heure"><button class="btn btn-line btn-sm" type="button" id="tz-addtime">+ Autre heure</button></div>
+      <div class="tz-picked" id="tz-picked" aria-live="polite"></div>
+    </div>
+    <div class="field"><label for="tz-rep">À quelle fréquence ?</label>
+      <select id="tz-rep"><option value="d">Tous les jours</option><option value="w">Seulement certains jours de la semaine</option><option value="n">Tous les quelques jours</option><option value="o">Une seule fois</option><option value="m">Tous les mois</option><option value="y">Tous les ans</option></select>
+    </div>
+    <div class="field tz-hide" id="tz-days-f"><span class="label" id="tz-days-l">Quels jours ?</span><div class="tz-chips" id="tz-days" role="group" aria-labelledby="tz-days-l"></div></div>
+    <div class="field tz-hide" id="tz-every-f"><label for="tz-every">Tous les combien de jours ?</label><input id="tz-every" type="number" min="2" max="60" value="2" inputmode="numeric"></div>
+    <div class="field"><label for="tz-start" id="tz-start-l">À partir du</label><input id="tz-start" type="date"></div>
+    <div class="field" id="tz-end-f"><label for="tz-end">Jusqu'au <span class="opt">(facultatif, par exemple la fin d'un traitement)</span></label><input id="tz-end" type="date"></div>
+    <div class="field"><label for="tz-note">Note <span class="opt">(facultatif)</span></label><input id="tz-note" type="text" maxlength="80" placeholder="Numéro de téléphone / quoi apporter"></div>
+    <details class="tz-more" id="tz-more"><summary>Plus d'options : prévenir à l'avance, second rappel</summary>
+      <input id="tz-stock" type="hidden">
+      <input id="tz-refill" type="hidden">
+      <div class="field"><label for="tz-pre">Prévenir aussi à l'avance ? <span class="opt">(dans l'agenda)</span></label><select id="tz-pre"><option value="">Non, seulement à l'heure</option><option value="PT15M">Un quart d'heure avant</option><option value="PT1H">Une heure avant</option><option value="P1D">Un jour avant</option><option value="P7D">Une semaine avant</option></select></div>
+      <label class="check"><input type="checkbox" id="tz-again"> <span>Rappeler de nouveau 10 minutes plus tard (dans l'agenda)</span></label>
+    </details>
+    <button class="btn btn-gold btn-block" type="submit" id="tz-save">Enregistrer le rappel</button>
+    <button class="btn btn-line btn-block tz-hide" type="button" id="tz-cancel" style="margin-top:.5rem">Annuler la modification</button>
+    <p class="note tz-msg" id="tz-fmsg" aria-live="polite"></p>
+  </form>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-list-h">
+    <h3 id="tz-list-h">Mes rappels</h3>
+    <p class="note">Pour que le rappel sonne même quand la page est fermée : touchez « Ajouter à l'agenda du téléphone » (iPhone et Samsung) ou « Vers Google Agenda ».</p>
+    <ul class="tz-items" id="tz-items"></ul>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm tz-hide" type="button" id="tz-all">📲 Tous les rappels dans l'agenda, d'un seul coup</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-print">🖨️ Imprimer un planning hebdomadaire pour le frigo</button>
+      <a class="btn btn-line btn-sm" href="#" id="tz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer la liste à la famille</a>
+    </div>
+    <div class="tz-banner tz-hide" id="tz-after" role="status">
+      <b>Le fichier est téléchargé. Et maintenant ?</b>
+      <ul class="tz-how">
+        <li><b>iPhone :</b> une fenêtre s'ouvre ; touchez « Tout ajouter » et choisissez un agenda.</li>
+        <li><b>Samsung :</b> ouvrez le fichier téléchargé (dans la notification en haut ou dans « Mes fichiers ») → « Samsung Calendar » → Enregistrer.</li>
+        <li><b>Google Agenda sur Android :</b> l'application n'ouvre pas les fichiers ; utilisez le bouton « Vers Google Agenda ».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-hist-h">
+    <h3 id="tz-hist-h">Ce qui a été coché ces derniers jours</h3>
+    <div id="tz-hist"></div>
+  </section>
+
+  <p class="disclaimer">Tout est conservé uniquement sur ce téléphone, sans inscription. Les rappels n'entrent que dans votre agenda.</p>
+  <p class="k-next">💊 Rappels de médicaments, avec décompte des comprimés et renouvellement d'ordonnance : <a class="gold" href="/kelim/briut/tizkorot/fr/">rappel de médicaments</a> (la même liste). 🛂 Validité du passeport, du permis et des assurances : <a class="gold" href="/bait/mismachim/">les documents de la maison (en hébreu)</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un rappel sur téléphone pour tout : quotidien, hebdomadaire, mensuel ou une seule fois. Il entre dans l'agenda et sonne à l'heure, même page fermée. Gratuit et sans application :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<div id="tz-sheet" class="tz-sheet" aria-hidden="true"></div>
+<p class="k-next no-print">🏢 Un rappel pour afficher un avis dans l'immeuble ? <a href="/bait/hodaa-ladayarim/">Préparez une annonce soignée aux résidents, avec l'essentiel en rouge (en hébreu)</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un rappel sur téléphone qui sonne à l'heure, sans application</h2>
+  <p>Nous oublions tous : le paiement des charges de l'immeuble, l'anniversaire d'un ami, l'appel promis à maman, les poubelles la veille du ramassage. Le téléphone sait rappeler, mais on ne sait pas toujours comment créer, sur iPhone ou Samsung, un rappel qui se répète tout seul. Ici, c'est simple : écrivez sur une seule page ce qu'il faut rappeler, puis ajoutez-le à l'agenda déjà présent sur le téléphone. L'agenda sonne à l'heure, même quand la page est fermée, et continue de répéter aussi longtemps que nécessaire.</p>
+  <h3>Rappel quotidien, hebdomadaire, mensuel ou annuel</h3>
+  <p>Choisissez une ou plusieurs heures, et la fréquence : tous les jours (boire de l'eau, faire une marche), seulement certains jours de la semaine (les poubelles le dimanche et le mercredi, une activité le mardi), tous les quelques jours, chaque mois à la même date (loyer, charges de l'immeuble, facture d'électricité), chaque année (anniversaires, anniversaire de mariage, renouvellement d'assurance), ou une seule fois (rendez-vous, réunion, livraison). Vous pouvez aussi fixer une date de fin.</p>
+  <h3>Prévenir à l'avance, et rappeler à nouveau</h3>
+  <p>Pour un anniversaire, mieux vaut le savoir la veille afin d'avoir le temps d'acheter un cadeau ; pour un paiement, une semaine avant. Chaque rappel peut recevoir une alerte anticipée : un quart d'heure, une heure, un jour ou une semaine avant. Et pour ceux qui n'ont pas entendu la première fois, le rappel dans l'agenda peut revenir dix minutes plus tard.</p>
+  <h3>Rappel vocal et grands caractères</h3>
+  <p>Le bouton « Lire à voix haute » lit le rappel en français à l'heure prévue, tant que la page est ouverte, comme un réveil parlant. Le bouton « Grands caractères » agrandit l'outil, ce qui aide surtout les parents et les personnes âgées. En haut de la page figure la liste de ce qu'il faut faire aujourd'hui, et vous marquez « Fait » chaque chose accomplie.</p>
+  <h3>Pour toute la famille, sans partager de données</h3>
+  <p>Envoyez la liste par WhatsApp aux membres du foyer, imprimez un planning hebdomadaire pour le frigo et envoyez un récapitulatif de ce qui a déjà été fait aujourd'hui. Pas d'inscription ni de serveur : les rappels sont conservés uniquement sur votre téléphone et n'entrent que dans votre agenda. Pour les médicaments, il y a le <a class="gold" href="/kelim/briut/tizkorot/fr/">rappel de médicaments</a> avec décompte des comprimés et renouvellement d'ordonnance, dans la même liste. Pour la validité du passeport, du permis et des assurances : <a class="gold" href="/bait/mismachim/">les documents de la maison (en hébreu)</a>. Et aussi <a class="gold" href="/kelim/machshev/">des outils pour ordinateur et téléphone (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment créer un rappel sur son téléphone ?</summary><p>Écrivez quoi rappeler, choisissez l'heure et la fréquence : tous les jours, certains jours, chaque mois, chaque année ou une seule fois. Touchez « Ajouter à l'agenda du téléphone » sur iPhone et Samsung, ou « Vers Google Agenda », et l'agenda sonnera à l'heure. Sans télécharger d'application et sans inscription.</p></details>
+  <details><summary>Comment créer un rappel quotidien qui se répète chaque jour ?</summary><p>Choisissez « Tous les jours » et une ou plusieurs heures. Le rappel entre dans l'agenda comme un événement répétitif et sonne chaque jour à la même heure jusqu'à ce que vous le supprimiez, ou jusqu'à la date de fin choisie.</p></details>
+  <details><summary>Peut-on avoir un rappel mensuel pour un paiement ou annuel pour un anniversaire ?</summary><p>Oui. « Tous les mois » se répète à la même date chaque mois (par exemple les charges de l'immeuble le 10), et « Tous les ans » à la même date chaque année (anniversaire, anniversaire de mariage, renouvellement d'assurance). Vous pouvez ajouter une alerte anticipée : un quart d'heure, une heure, un jour ou une semaine avant.</p></details>
+  <details><summary>Le rappel sonne-t-il même quand la page est fermée ?</summary><p>Oui, une fois ajouté à l'agenda. C'est l'agenda du téléphone qui envoie l'alerte, même quand la page et le navigateur sont fermés. Les notifications et la lecture vocale de la page elle-même ne fonctionnent que tant qu'elle est ouverte.</p></details>
+  <details><summary>Existe-t-il un rappel vocal ?</summary><p>Oui. Le bouton « Lire à voix haute » lit le rappel en français à l'heure prévue, tant que la page est ouverte. Dans l'agenda du téléphone, vous pouvez choisir le son de l'alerte, et le rappel peut aussi revenir 10 minutes plus tard.</p></details>
+  <details><summary>Cela fonctionne-t-il sur iPhone, Samsung et Google Agenda ?</summary><p>Oui. Sur iPhone et Samsung, le bouton ouvre l'ajout à l'agenda du téléphone, et il y a un bouton séparé pour Google. Dans Google Agenda, l'alerte suit le réglage de l'agenda (parfois 30 minutes avant) ; vous pouvez la changer en « Au moment de l'événement » en modifiant l'événement.</p></details>
+</section>
+<!--/seo-txt-->

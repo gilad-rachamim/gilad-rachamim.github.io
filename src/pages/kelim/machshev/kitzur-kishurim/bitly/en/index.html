@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_kitzur_bitly_en",
+ "title": "Bitly Alternative: Free Link Shortener, No Sign-Up | Gilad Rachamim's Tools",
+ "description": "Bitly alternative: what Bitly does and how to shorten a link free, with no sign-up, no ads and no paid plan. Custom names, QR codes and click counts.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is this page connected to Bitly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Bitly is a well-known link shortening service. This page is not affiliated with it and does not represent it.\"}}, {\"@type\": \"Question\", \"name\": \"Is this tool made by Bitly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It's a separate tool on the tools site, with its own server, and its links start with s.hakelim.com.\"}}, {\"@type\": \"Question\", \"name\": \"Can I shorten a link without an account?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. There's no sign-up here at all: paste an address and get a short link. Your browser keeps a list of the links you created.\"}}, {\"@type\": \"Question\", \"name\": \"How much does it cost?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nothing. There's no paid plan, no ads, and everything is available to everyone. To find out what other services offer, check their websites.\"}}, {\"@type\": \"Question\", \"name\": \"Can I choose my own name for the link, even in Hebrew?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can choose your own ending for the link, even in Hebrew letters, and if the name is taken you'll get a message.\"}}, {\"@type\": \"Question\", \"name\": \"Can I see how many people clicked the link?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The link's management page shows clicks by day and a 30-day chart.\"}}, {\"@type\": \"Question\", \"name\": \"Will the short link expire after a while?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Links don't expire and there's no limit on clicks. You can edit the destination or delete the link through the management link.\"}}, {\"@type\": \"Question\", \"name\": \"When is a paid service like Bitly still worth it?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"When you need your own domain, team management, marketing tool integrations or advanced reports. For everyday use in groups, on cards and in a small business, the tool here is enough.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-en.js\" defer></script>",
+ "og_title": "Bitly alternative – free, with no sign-up",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computer and phone tools (Hebrew)",
+   "/kelim/machshev/"
+  ],
+  [
+   "URL shortener",
+   "/kelim/machshev/kitzur-kishurim/en/"
+  ],
+  [
+   "Bitly alternative",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Bitly alternative: what Bitly is, and a free option with no sign-up</h1>
+  <p class="sub">Looking for Bitly? Here's a link shortener with no account, no ads and no paid plan. Custom names work in Hebrew too.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Free, no sign-up, no ads, unlimited. The short link doesn't expire, and you can see how many people clicked it.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">One link</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Several links</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Paste your long link here</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Paste</button></div>
+      <label for="kz-alias">Your own name for the link (optional)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Shorten the link</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">One link per line (up to 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Shorten them all</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">WhatsApp phone number</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Pre-written message (optional)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Hi, I'd like details about..."></textarea>
+      <label for="kz-wa-alias">Your own name for the link (optional)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Create a short WhatsApp link</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">My links</h2>
+    <p class="kz-hint">The list is saved in this browser only. To manage a link from another device, use the "Management link" on its card.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Report a dangerous or misleading short link</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">The short link you want to report</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Send report</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/en/">Need a QR code with colors and a logo? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Bitly: what it is and when you need an alternative</h2>
+  <p>Bitly is one of the world's best-known link shortening services: you paste a long address and get back a short one that's easy to send, print and type. This page is not affiliated with Bitly and does not represent the company. It's for people who searched for the name, want to understand what it is, and want to know that there's also a way to shorten a link for free, without opening an account.</p>
+  <h3>What a service like Bitly does</h3>
+  <p>It shortens an address, lets you choose your own ending for it, creates a QR code, and shows how many people clicked. Such services are usually account-based, with a free plan and paid plans. What exactly each plan includes, and what limits the free one has, changes from time to time, so check the current details on Bitly's own site rather than relying on a third-party page, including this one.</p>
+  <h3>What you get here instead</h3>
+  <p>The tool above is a truly free alternative. Paste an address and get a short link at s.hakelim.com, with an automatic code or with your own name, even in Hebrew letters. No sign-up, no email, no ads and no in-between page: whoever clicks goes straight to the destination. All features are available to everyone and there's no paid plan, because it's part of the tools site's chesed (kindness) project.</p>
+  <h3>What's included</h3>
+  <p>A downloadable QR code for every link. Click counts by day, with a 30-day chart. Edit the destination or delete the link at any time, through a private management link that you can save and open on any device. Preview: add a plus sign to the end of the short link and see where it leads before you go there. Shorten up to twenty links at once. And a special mode for WhatsApp links.</p>
+  <h3>How to shorten a link, in brief</h3>
+  <p>Paste the address into the field, choose your own name if you like, press the button and copy the result. The link doesn't expire and there's no limit on clicks. If you only want a QR code, there's also a <a href="/esek/qr/en/">QR code generator (Hebrew)</a>, and for a link that starts a WhatsApp chat there's <a href="/kelim/tochen/kishur-wa/en/">WhatsApp link</a>.</p>
+  <h3>When Bitly is the better choice</h3>
+  <p>To be fair: if you need your own domain in the short address, team management with several users, integrations with marketing tools, or advanced long-term reports, you'll find these in paid services, and Bitly is one of them. Here the address is always s.hakelim.com, and there's no shared account. If you send links in a group, print a business card, run a non-profit or a small business and want it to simply work, the tool here is usually enough.</p>
+  <h3>The only limit</h3>
+  <p>To protect everyone: up to twenty new links an hour and a hundred a day from each connection. If you go over that, you will see a message and can try again later. Existing links are not affected.</p>
+  <h3>Safety</h3>
+  <p>A short link can hide its destination, so there are checks: malicious sites are blocked, each link is rechecked once a day, and a link that is reported several times is disabled. Before opening an unfamiliar short link from any service, check it with the plus sign.</p>
+  <p>For the full tool go to<a href="/kelim/machshev/kitzur-kishurim/en/">URL shortener</a>. Also: <a href="/kelim/machshev/kitzur-kishurim/link/en/">Link shortener</a>, <a href="/kelim/machshev/kitzur-kishurim/url/en/">Shorten URL</a> and<a href="/kelim/machshev/kitzur-kishurim/bechinam/en/">Free URL shortener</a>. For details on what is saved, see the<a href="/kelim/pratiut/">privacy page (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is this page connected to Bitly?</summary><p>No. Bitly is a well-known link shortening service. This page is not affiliated with it and does not represent it.</p></details>
+  <details><summary>Is this tool made by Bitly?</summary><p>No. It's a separate tool on the tools site, with its own server, and its links start with s.hakelim.com.</p></details>
+  <details><summary>Can I shorten a link without an account?</summary><p>Yes. There's no sign-up here at all: paste an address and get a short link. Your browser keeps a list of the links you created.</p></details>
+  <details><summary>How much does it cost?</summary><p>Nothing. There's no paid plan, no ads, and everything is available to everyone. To find out what other services offer, check their websites.</p></details>
+  <details><summary>Can I choose my own name for the link, even in Hebrew?</summary><p>Yes. You can choose your own ending for the link, even in Hebrew letters, and if the name is taken you'll get a message.</p></details>
+  <details><summary>Can I see how many people clicked the link?</summary><p>Yes. The link's management page shows clicks by day and a 30-day chart.</p></details>
+  <details><summary>Will the short link expire after a while?</summary><p>No. Links don't expire and there's no limit on clicks. You can edit the destination or delete the link through the management link.</p></details>
+  <details><summary>When is a paid service like Bitly still worth it?</summary><p>When you need your own domain, team management, marketing tool integrations or advanced reports. For everyday use in groups, on cards and in a small business, the tool here is enough.</p></details>
+</section>
+<!--/seo-txt-->

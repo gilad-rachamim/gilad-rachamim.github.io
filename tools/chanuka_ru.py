@@ -35,7 +35,7 @@ assert bare(HE["b1"]).endswith("נר חנכה:") and bare(HE["b2"]).endswith("ב
 assert bare(HE["halalu"]).startswith("הנרות הללו") and bare(HE["maoz1"]).startswith("מעוז צור")
 assert bare(HE["maoz6"]).endswith("רועה שבעה:")
 for v in HE.values():
-    assert "יהוה" not in v and "יְהֹוָה" not in v
+    assert "יי" not in v and "יי" not in v
 
 PREFIX = "Бару́х ата́ Адо-на́й, Эло-э́йну ме́лех hа-ола́м, "
 

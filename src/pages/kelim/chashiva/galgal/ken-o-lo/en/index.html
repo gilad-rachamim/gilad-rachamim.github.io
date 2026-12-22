@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_galgal_en",
+ "title": "Yes or No Wheel: Free Online, Spin for an Answer | Gilad Rachamim's Tools",
+ "description": "Yes or no wheel, free online: ask a question, spin, and the wheel answers yes or no, with an equal chance for each. Add \"maybe\", share a link. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chashiva-goral.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is the yes or no wheel really random?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The wheel has three yes slots and three no slots, and every slot has the same chance on every spin. The pick is made on your device.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add \\\"maybe\\\" to the wheel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Write \\\"maybe\\\" on a new line in the box, and the wheel updates right away. You can add any answer you like.\"}}, {\"@type\": \"Question\", \"name\": \"Can I give one answer a bigger chance?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Write it more times. For example, writing yes three times and no once gives yes a three-in-four chance.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send the wheel to a friend?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Send the wheel\\\" creates a WhatsApp link with the same answers, and anyone can spin it themselves.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between a yes or no wheel and a coin flip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The result is the same: half and half. On the wheel you can add answers like \\\"maybe\\\", and the spin is more suspenseful.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up and no ads, on phone and computer.\"}},{\"@type\": \"Question\", \"name\": \"Can I show the yes or no wheel on a big screen?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Full screen\\\" shows only the wheel and the answer it picked, in large type.\"}},{\"@type\": \"Question\", \"name\": \"Are my questions or answers sent anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The pick is made on your device and nothing is sent anywhere.\"}},{\"@type\": \"Question\", \"name\": \"Can I change the answers on the wheel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything in the box can be changed: write one answer per line, shuffle them, or clear the box and start again.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-goral-en.js\" defer></script>",
+ "og_title": "Yes or no wheel: ask, spin, and the wheel answers",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Spin the wheel",
+   "/kelim/chashiva/galgal/en/"
+  ],
+  [
+   "Yes or no wheel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Yes or no wheel</h1>
+  <p class="sub">Ask a question, spin, and the wheel answers: yes or no. Each answer has exactly the same chance.</p>
+</header>
+
+<div class="tool" id="gr" data-mode="wheel" data-start="yesno" data-key="wheel-yesno">
+  <p class="gr-head" id="gr-head"></p>
+  <div class="gr-wheel"><span class="gr-pointer" aria-hidden="true"></span><canvas id="gr-canvas" width="640" height="640" role="img" aria-label="Wheel"></canvas><button class="gr-hub" type="button" id="gr-spin">Spin</button></div>
+  <p class="gr-count" id="gr-count"></p>
+  <div class="gr-res" id="gr-res" role="status" hidden></div>
+  <div class="gr-main"><button class="btn btn-gold btn-block gr-big" type="button" id="gr-spin2">🎡 Spin the wheel</button></div>
+  <p class="gr-note gr-hide" id="gr-note" hidden></p>
+  <form class="k-form gr-form gr-hide" id="gr-form" novalidate>
+    <div class="field"><label for="gr-text">What's on the wheel? <span class="opt">(one name or option per line)</span></label><textarea id="gr-text" rows="7" dir="auto"></textarea></div>
+    <div class="gr-btns s"><button class="btn btn-line btn-sm" type="button" id="gr-shuffle">🔀 Shuffle</button><button class="btn btn-line btn-sm" type="button" id="gr-clear">Clear</button></div>
+    <div class="field"><label for="gr-title">Wheel name <span class="opt">(optional)</span></label><input id="gr-title" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="field"><span class="label" id="gr-pre-l">Ready-made wheels</span><div class="gr-chips" role="group" aria-labelledby="gr-pre-l"><button type="button" data-preset="food">What's for dinner?</button><button type="button" data-preset="yesno">Yes or no</button><button type="button" data-preset="nums">Number 1–10</button><button type="button" data-preset="chores">Chores at home</button><button type="button" data-preset="prizes">Prize wheel</button><button type="button" data-preset="names">Names</button></div></div>
+    <div class="gr-checks"><label><input type="checkbox" id="gr-remove"> Remove each picked name from the wheel</label><label><input type="checkbox" id="gr-sound"> Sounds</label></div>
+  </form>
+  <div class="gr-sec gr-hide" id="gr-hist-sec" hidden>
+    <h2>Who was picked</h2>
+    <ol class="gr-hist" id="gr-hist"></ol>
+    <div class="share-row"><a class="btn btn-gold btn-sm" href="#" id="gr-hist-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the results</a><button class="btn btn-line btn-sm" type="button" id="gr-hist-copy">Copy</button><button class="btn btn-line btn-sm" type="button" id="gr-hist-clear">Delete</button></div>
+  </div>
+  <div class="share-row gr-hide"><a class="btn btn-gold btn-sm" href="#" id="gr-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the wheel</a><button class="btn btn-line btn-sm" type="button" id="gr-copy">🔗 Copy wheel link</button></div>
+  <div class="share-row"><button class="btn btn-line btn-sm" type="button" id="gr-full">Full screen</button></div>
+  <p class="gr-fair gr-hide">The pick is completely random and happens on your own device. Nothing is sent anywhere, and we have no way to influence the result.</p>
+  <nav class="gr-links gr-hide" aria-label="More ways to draw"><a href="/kelim/chashiva/galgal/en/" aria-current="page">🎡 Lucky wheel</a><a href="/kelim/chashiva/galgal-shemot/en/">👥 Name picker wheel</a><a href="/kelim/chashiva/hagrala/">🎟 Prize draw (Hebrew)</a><a href="/kelim/chashiva/kubiya/en/">🎲 Dice roll</a><a href="/kelim/chashiva/matbea/en/">🌳 Coin flip</a></nav>
+  <div class="share-row gr-hide"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Lucky wheel, free: write names or options, spin, and the wheel picks:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<nav class="gr-links" aria-label="More wheels"><a href="/kelim/chashiva/galgal/en/">🎡 Lucky wheel</a><a href="/kelim/chashiva/galgal/ken-o-lo/en/" aria-current="page">Yes or no wheel</a><a href="/kelim/chashiva/galgal/sheelot/">Questions wheel (Hebrew)</a><a href="/kelim/chashiva/galgal-shemot/en/">Name picker wheel</a></nav>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Yes or no wheel: when it's hard to decide</h2>
+  <p>Sometimes deciding takes longer than the decision itself. Go out tonight or stay home? Buy now or wait? A yes or no wheel ends the argument in a second: think of a question, press "Spin", and the wheel stops on yes or on no. The wheel has six slots, three for yes and three for no, so each answer has exactly a one-in-two chance on every spin.</p>
+  <h3>A psychologist's trick: how did you feel when the wheel stopped?</h3>
+  <p>There is a well-known method for small decisions: let the draw decide, and notice how you feel at the moment the answer appears. If you felt relief, that is your answer. If you felt disappointment, you probably wanted the other answer after all. The wheel does not decide for you; it helps you find out what you wanted.</p>
+  <h3>Add "maybe" and your own answers</h3>
+  <p>Everything on the wheel can be changed. Want a wheel with "yes", "no", "maybe" and "ask again tomorrow"? Write each answer on its own line in the box, and the wheel updates right away. If you want one of the answers to have a bigger chance, just write it twice.</p>
+  <h3>Playing with the yes or no wheel</h3>
+  <p>At a party, each person asks the wheel a funny question ("Will the teacher give a test tomorrow?"), and the friends guess what will come up before the spin. In class, the teacher spins to decide whether the class reads aloud or silently. And at home, when the kids argue about who goes first, the wheel is a judge nobody can blame.</p>
+  <h3>Truly fair</h3>
+  <p>The pick is made on your device, using the browser's random number generator, and nothing is sent anywhere. To choose between names there is a  <a href="/kelim/chashiva/galgal-shemot/en/">name picker wheel</a>, and for drawing winners a  <a href="/kelim/chashiva/hagrala/">prize draw (Hebrew)</a>. And if you simply want heads or tails, there is a  <a href="/kelim/chashiva/matbea/en/">coin flip</a>.</p>
+  <h3>Questions worth asking the wheel</h3>
+  <p>The wheel suits small decisions that have no right answer: eat out or cook, watch a movie or go for a walk, wear the blue shirt or the white one. For truly big decisions, such as money, health or work, the wheel is only a game: there it is better to sit down, write the pros and cons and consult someone who knows.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Yes or no wheel: how it works</h2>
+<p>The yes or no wheel opens with six slots, three marked yes and three marked no. Press the spin button, or the center of the wheel, and it stops on one of them. Because the slots are equal, the chance is exactly half for each answer.</p>
+<h3>Change the answers</h3>
+<p>The box under the wheel holds the answers, one per line. Add "maybe", "ask again tomorrow" or anything else, shuffle them, or clear the box and start from scratch. You can also give the wheel a name, which is useful when you share it.</p>
+<h3>Share and show the wheel</h3>
+<p>"Send the wheel" creates a link with your answers, so a friend can open the same wheel and spin it. "Full screen" shows only the wheel, which works well for a group or a projector. You can also copy the results of your spins and send them on WhatsApp.</p>
+<h3>Privacy</h3>
+<p>The pick is made on your device and nothing is sent anywhere.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is the yes or no wheel really random?</summary><p>Yes. The wheel has three yes slots and three no slots, and every slot has the same chance on every spin. The pick is made on your device.</p></details>
+  <details><summary>Can I add "maybe" to the wheel?</summary><p>Yes. Write "maybe" on a new line in the box, and the wheel updates right away. You can add any answer you like.</p></details>
+  <details><summary>Can I give one answer a bigger chance?</summary><p>Yes. Write it more times. For example, writing yes three times and no once gives yes a three-in-four chance.</p></details>
+  <details><summary>Can I send the wheel to a friend?</summary><p>Yes. "Send the wheel" creates a WhatsApp link with the same answers, and anyone can spin it themselves.</p></details>
+  <details><summary>What is the difference between a yes or no wheel and a coin flip?</summary><p>The result is the same: half and half. On the wheel you can add answers like "maybe", and the spin is more suspenseful.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Free, with no sign-up and no ads, on phone and computer.</p></details>
+  <details><summary>Can I show the yes or no wheel on a big screen?</summary><p>Yes. "Full screen" shows only the wheel and the answer it picked, in large type.</p></details>
+  <details><summary>Are my questions or answers sent anywhere?</summary><p>No. The pick is made on your device and nothing is sent anywhere.</p></details>
+  <details><summary>Can I change the answers on the wheel?</summary><p>Yes. Everything in the box can be changed: write one answer per line, shuffle them, or clear the box and start again.</p></details>
+</section>
+<!--/seo-txt-->

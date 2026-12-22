@@ -186,6 +186,12 @@ assert.equal(mails.length, 3);
 assert.equal((await call('/me', { t: u.token }))[0], 200);
 const li = (await call('/claim', { nonce: mails[2] }, '9.9.9.9', ''))[1];
 assert.equal(li.kind, 'login'); assert.notEqual(li.token, u.token);
+assert.match(li.otp, /^\d{6}$/);
+const bad = li.otp === '000000' ? '111111' : '000000';
+assert.equal((await call('/login/code', { email: li.email, otp: bad }, '31.0.0.1'))[1].error, 'code');
+assert.equal((await call('/login/code', { email: 'nobody@example.com', otp: li.otp }, '31.0.0.1'))[1].error, 'code');
+assert.deepEqual(await call('/login/code', { email: li.email.toUpperCase(), otp: li.otp }, '31.0.0.1'), [200, { ok: true, token: li.token }]);
+assert.equal((await call('/login/code', { email: li.email, otp: li.otp }, '31.0.0.1'))[1].error, 'code');
 assert.equal((await call('/me', { t: u.token }))[0], 404);
 assert.equal((await call('/card/mine', { t: li.token }))[1].state, 'pending');
 db.prepare("UPDATE mailq SET created = '2000-01-01T00:00:00Z' WHERE nonce = ?").run(mails[1]);
@@ -336,6 +342,17 @@ for (const [m, state] of [[raw1, 'mail'], [none, 'nocard'], [waiting, 'pending']
 // גברים רואים רק נשים, ובלי דרך קשר
 assert.deepEqual(await seenBy(him), [her.id, her2.id, raw1.id]);
 assert.deepEqual(await seenBy(her), [him.id, him2.id]);
+// לא פעיל שנה: מוסתר מאחרים בלי להימחק, וכניסה אחת מחזירה אותו
+db.prepare("UPDATE waitlist SET seen = '2000-01-01' WHERE id = ?").run(him2.id);
+assert.deepEqual(await seenBy(her), [him.id]);
+assert.ok(db.prepare('SELECT 1 AS x FROM cards WHERE who = ?').get(him2.id));
+await seenBy(him2);
+assert.deepEqual(await seenBy(her), [him.id, him2.id]);
+// hash של IP ישן נמחק בביקור הבא, הרשומה נשארת
+db.prepare("INSERT INTO events (type, src, day, ip) VALUES ('card_built','old','2000-01-01','abc')").run();
+await call('/count');
+assert.equal(db.prepare("SELECT ip FROM events WHERE src = 'old'").get().ip, '');
+db.prepare("DELETE FROM events WHERE src = 'old'").run();
 const b1 = (await as(him, '/browse'))[1];
 assert.ok(!JSON.stringify(b1).includes('CONTACT-') && !JSON.stringify(b1).includes('@'));
 assert.equal(b1.cards.find((c) => c.id === her.id).photo, 'yes');

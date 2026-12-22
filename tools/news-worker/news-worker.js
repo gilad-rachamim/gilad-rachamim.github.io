@@ -15,9 +15,6 @@ const JLM = new GeoLocation('ירושלים', 31.778, 35.235, 754, TZ);
 
 // [מזהה, שם, נושא, כתובת]
 export const SOURCES = [
-  ['ynet', 'ynet', 'כללי', 'https://www.ynet.co.il/Integration/StoryRss1854.xml'],
-  ['israelhayom', 'ישראל היום', 'כללי', 'https://www.israelhayom.co.il/rss.xml'],
-  ['maariv', 'מעריב', 'כללי', 'https://www.maariv.co.il/rss/rsschadashot'],
   ['inn', 'ערוץ 7', 'כללי', 'https://www.inn.co.il/Rss.aspx'],
   ['c14', 'ערוץ 14', 'כללי', 'https://www.c14.co.il/feed/'],
   ['srugim', 'סרוגים', 'כללי', 'https://www.srugim.co.il/feed'],
@@ -30,7 +27,8 @@ export const SOURCES = [
 ];
 
 // תקרת ידיעות למקור (ברירת מחדל 14): שאתר אחד לא ישתלט, והקו נשען על מקורות לאומיים ודתיים
-const CAPS = { ynet: 8, maariv: 8, kikar: 10, emess: 10 };
+// איזון (21.12.2026, בקשת גילעד): רוב הידיעות מערוץ 14 וממקורות ימניים-מסורתיים, קצת מהכלליים לאיזון
+const CAPS = { c14: 16, inn: 14, srugim: 12, kipa: 10, kikar: 10, emess: 10, bhol: 8, jdn: 8, globes: 6 };
 
 // ---------- סינון לקו כשר ----------
 // ידיעה עם אחת המילים האלה לא נכנסת בכלל (גם לא לבינה)
@@ -73,8 +71,27 @@ export function parseRss(xml, src) {
   return items;
 }
 
+// ערוץ 14: ה-RSS שלהם כמעט מת (10 ידיעות, רובן בנות שבוע), אבל ה-API של האתר חי ומחזיר את החדשות העדכניות (21.12.2026)
+const C14_API = 'https://www.c14.co.il/wp-json/wp/v2/posts?per_page=40&_fields=date_gmt,link,title,excerpt';
+export function parseC14(arr, src) {
+  const items = [];
+  for (const p of Array.isArray(arr) ? arr : []) {
+    const title = strip(p.title?.rendered), desc = strip(p.excerpt?.rendered).slice(0, 400);
+    const link = String(p.link || '').startsWith('/') ? 'https://www.c14.co.il' + p.link : String(p.link || '');
+    const t = Date.parse((p.date_gmt || '') + 'Z') || 0;
+    if (title && link.startsWith('http')) items.push({ src: src[0], name: src[1], topic: src[2], title, desc, link, t });
+  }
+  return items;
+}
+
 async function fetchAll(sinceMs, cap = 14) {
   const res = await Promise.allSettled(SOURCES.map(async s => {
+    if (s[0] === 'c14') {
+      try {
+        const r = await fetch(C14_API, { headers: { 'user-agent': 'Mozilla/5.0 (kelim-news; hakelim.com)' }, cf: { cacheTtl: 300 } });
+        if (r.ok) { const it = parseC14(await r.json(), s); if (it.length) return it; }
+      } catch (e) { /* ממשיכים ל-RSS */ }
+    }
     const r = await fetch(s[3], { headers: { 'user-agent': 'Mozilla/5.0 (kelim-news; hakelim.com)' }, redirect: 'follow', cf: { cacheTtl: 300 } });
     if (!r.ok) throw new Error(s[0] + ' ' + r.status);
     return parseRss(await r.text(), s);
@@ -102,6 +119,8 @@ const EDITORIAL = `
 • מונחים: יהודה ושומרון (לא ״הגדה המערבית״), מתיישבים, מחבלים, לוחמי צה״ל, הר הבית, לומדי תורה. לא כינויי גנאי כמו ״משתמטים״.
 • על הדת, הרבנים, מוסדות התורה והציבור הדתי והחרדי כותבים בכבוד, עם תואר לרבנים, בלי הכללות על ציבור שלם, גם אם המקור כתב אחרת. מסגור עוין מהמקור לא מעתיקים.
 • כשכמה מקורות מדווחים על אותו דבר, מעדיפים את הזווית של מקור לאומי או דתי.
+• איזון מקורות: הנקודות נשענות על ערוץ 14, ערוץ 7, סרוגים, כיפה והמקורות החרדיים והכלכליים שברשימה.
+• הניסוח רגוע ועובדתי, בלי הטיה פוליטית בנוסח עצמו, גם כשהמקור נוטה לצד אחד. דעה או האשמה – רק בשם האומר.
 • לא ממציאים, לא מוסיפים פרשנות ולא משמיטים עובדה מהותית גם כשהיא לא נוחה. בלי דעות ובלי לעג ליריבים. טענה או ביקורת מובאות רק בשם האומר.`;
 
 const WRITE_TPL = `אתה עורך של "החדשות ב-3 דקות": סיכום חדשות רגוע לציבור הדתי, המסורתי והחרדי, למי שרוצה להפסיק לרפרש אתרי חדשות.

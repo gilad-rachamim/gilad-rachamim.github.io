@@ -24,7 +24,7 @@ PREFIX = set("ובלכמש")
 def name_fix(word):
     letters = [(i, ch) for i, ch in enumerate(word) if "א" <= ch <= "ת"]
     cons = "".join(ch for _, ch in letters)
-    for core in ("יהוה", "יי", "אדני"):
+    for core in ("יי", "יי", "אדני"):
         if cons.endswith(core):
             pre = cons[: -len(core)]
             if len(pre) <= 2 and all(c in PREFIX for c in pre):

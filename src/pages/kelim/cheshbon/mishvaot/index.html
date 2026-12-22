@@ -1,0 +1,60 @@
+<!--meta {
+  "site": "kelim",
+  "nav": "tchumim",
+  "tool": "cheshbon_mishvaot",
+  "title": "מחשבון משוואות: פותר משוואות עם דרך הפתרון",
+  "description": "מחשבון משוואות: משוואה ממעלה ראשונה, משוואה ריבועית ומערכת של שתי משוואות בשני נעלמים, עם שלבים. מיזם חסד: בחינם, בלי הגבלה ובלי פרסומות. ועוד מאות כלים במתנה.",
+  "og_title": "מחשבון משוואות: פותר משוואות עם דרך הפתרון",
+  "priority": "0.8",
+  "crumbs": [
+    [
+      "חישובים",
+      "/kelim/cheshbon/"
+    ],
+    [
+      "מחשבון משוואות",
+      null
+    ]
+  ],
+  "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal4.css\"><link rel=\"stylesheet\" href=\"/assets/gal5.css\"><link rel=\"stylesheet\" href=\"/assets/gal6.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"איזה משוואות המחשבון פותר?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ממעלה ראשונה, ממעלה שנייה ומערכת של שתי משוואות ליניאריות בשני נעלמים.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לכתוב סוגריים?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כן, וגם כפל צמוד כמו 2(x+1).\"}}, {\"@type\": \"Question\", \"name\": \"למה כתוב שאין פתרון?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"או שה-x מצטמצם ונשאר שוויון לא נכון, או שבמשוואה ריבועית הדיסקרימיננטה שלילית.\"}}, {\"@type\": \"Question\", \"name\": \"אפשר לפתור נעלם אחר מ-x?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כרגע משתמשים ב-x. אם בתרגיל יש אות אחרת, מחליפים אותה ב-x.\"}}, {\"@type\": \"Question\", \"name\": \"התשובה מוצגת כשבר?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"כמספר עשרוני, מעוגל לארבע ספרות אחרי הנקודה.\"}}, {\"@type\": \"Question\", \"name\": \"המשוואה שלי נשלחת לשרת?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"לא. הפתרון מחושב במכשיר שלכם.\"}}]}</script>",
+  "foot": "<script src=\"/assets/gal6.js\" defer></script>"
+} -->
+<header class="k-hero">
+  <h1>מחשבון משוואות עם דרך הפתרון</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">מיזם חסד: בחינם, בלי הגבלה ובלי פרסומות. ועוד מאות כלים במתנה.</p>
+  <p class="sub">כותבים משוואה ב-x ומקבלים פתרון עם השלבים.</p>
+</header>
+
+<section class="k-sec g4 g6" data-g6="equations">
+  <div class="field"><label for="g6-eq">המשוואה</label><input id="g6-eq" data-eq value="2x+3=11" autocomplete="off" spellcheck="false"></div>
+  <div class="g4-f"><button type="button" data-go>✅ פתרון</button><button type="button" data-ex="2x+3=11"><bdi dir="ltr">2x+3=11</bdi></button><button type="button" data-ex="3(x-2)=2x+5"><bdi dir="ltr">3(x-2)=2x+5</bdi></button><button type="button" data-ex="x^2-5x+6=0"><bdi dir="ltr">x^2-5x+6=0</bdi></button><button type="button" data-ex="x/4+1=3"><bdi dir="ltr">x/4+1=3</bdi></button></div>
+  <ul class="g6-steps" data-out aria-live="polite"></ul>
+  <h2>שתי משוואות בשני נעלמים</h2>
+  <div class="g6-eq"><input data-s aria-label="מקדם x במשוואה 1" inputmode="decimal" value="1"><span>x +</span><input data-s aria-label="מקדם y במשוואה 1" inputmode="decimal" value="1"><span>y =</span><input data-s aria-label="אגף ימין במשוואה 1" inputmode="decimal" value="10"></div>
+  <div class="g6-eq"><input data-s aria-label="מקדם x במשוואה 2" inputmode="decimal" value="1"><span>x +</span><input data-s aria-label="מקדם y במשוואה 2" inputmode="decimal" value="-1"><span>y =</span><input data-s aria-label="אגף ימין במשוואה 2" inputmode="decimal" value="2"></div>
+  <div class="g4-f"><button type="button" data-sys>פתרון המערכת</button></div>
+  <p class="g5-big" data-out2 dir="ltr" aria-live="polite">–</p>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+  <h2>פתרון משוואה ממעלה ראשונה</h2>
+  <p>מעבירים את כל האיברים עם x לאגף אחד ואת המספרים לאגף השני, ומחלקים במקדם של x. כשמעבירים איבר מאגף לאגף הסימן שלו מתהפך. לדוגמה, בתרגיל 2x+3=11 מחסרים 3 ומקבלים 2x=8, ולכן x=4.</p>
+  <h2>משוואה ריבועית ונוסחת השורשים</h2>
+  <p>מסדרים את המשוואה לצורה ax²+bx+c=0 ומחשבים את הדיסקרימיננטה b²-4ac. כשהיא חיובית יש שני פתרונות, כשהיא אפס יש פתרון אחד, וכשהיא שלילית אין פתרון ממשי. המחשבון מציג את a, b ו-c ואת החישוב.</p>
+  <h2>איך כותבים את המשוואה</h2>
+  <p>הנעלם הוא x. חזקה כותבים עם הסימן ^, למשל x^2. כפל אפשר לכתוב בכוכבית או בצמוד, כמו 3(x-2). חילוק כותבים בלוכסן, ומחלקים רק במספר. שברים עשרוניים כותבים בנקודה.</p>
+  <h2>להבין, לא רק להעתיק</h2>
+  <p>כדאי לפתור קודם לבד על הדף ורק אז להקליד ולבדוק. אם התוצאה שונה, משווים שורה מול שורה ומוצאים את השלב שבו נפלה הטעות. אפשר גם להציב את הפתרון במשוואה המקורית ולראות ששני האגפים שווים.</p>
+  <p>עוד כלים: <a class="gold" href="/kesef/achuzim/">מחשבון אחוזים</a> · <a class="gold" href="/kelim/cheshbon/bagrut/">מחשבון בגרויות</a> · <a class="gold" href="/kelim/cheshbon/">כל המחשבונים</a> · <a class="gold" href="/limudim/">כלים ללימודים</a> · <a class="gold" href="/kelim/cheshbon/yamim-bein-taarichim/">ימים בין תאריכים</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">שאלות ותשובות</h2>
+  <details><summary>איזה משוואות המחשבון פותר?</summary><p>ממעלה ראשונה, ממעלה שנייה ומערכת של שתי משוואות ליניאריות בשני נעלמים.</p></details>
+  <details><summary>אפשר לכתוב סוגריים?</summary><p>כן, וגם כפל צמוד כמו 2(x+1).</p></details>
+  <details><summary>למה כתוב שאין פתרון?</summary><p>או שה-x מצטמצם ונשאר שוויון לא נכון, או שבמשוואה ריבועית הדיסקרימיננטה שלילית.</p></details>
+  <details><summary>אפשר לפתור נעלם אחר מ-x?</summary><p>כרגע משתמשים ב-x. אם בתרגיל יש אות אחרת, מחליפים אותה ב-x.</p></details>
+  <details><summary>התשובה מוצגת כשבר?</summary><p>כמספר עשרוני, מעוגל לארבע ספרות אחרי הנקודה.</p></details>
+  <details><summary>המשוואה שלי נשלחת לשרת?</summary><p>לא. הפתרון מחושב במכשיר שלכם.</p></details>
+</section>
+<!--/seo-txt-->

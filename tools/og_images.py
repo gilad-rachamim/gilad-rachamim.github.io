@@ -2,7 +2,7 @@
 """תמונת שיתוף (1200x630) לכל כלי בתתי-האתרים: assets/og/<נתיב-עם-מקפים>.jpg
 
 עיצוב (2.12.2026, אחרי העיצוב החדש של האתר): מעבר צבעוני אלכסוני כמו ה-hero ב-assets/kelim.css, כותרת ענק לבנה,
-כפתור כתום "בחינם · בלי הרשמה" (צבע הכפתור של האתר) ופס לבן בתחתית עם hakelim.com. כל צבע עם לבן עובר AA.
+כפתור צהוב "בחינם · בלי הרשמה" (צבע הכפתור של האתר) ופס לבן בתחתית עם hakelim.com. כל צבע עם לבן עובר AA.
 כשמשתפים כלי בפייסבוק או בווטסאפ רואים את השם שלו ו"בחינם · בלי הגבלה · בלי הרשמה", ולא תמונה אחת לכל האתר.
 כלי עם מכסה (CHESED_PARTNER ב-build.py, למשל התמלול: 60 דקות בחודש) לא מקבל "בלי הגבלה" בתמונה.
 build.py משתמש בתמונה אוטומטית אם הקובץ קיים ואין "og_image" ב-meta של הדף, ומוסיף לכל תמונה ?v=OG_V.
@@ -22,20 +22,22 @@ SRC = ROOT / "src" / "pages"
 OUT = ROOT / "assets" / "og"
 SKIP = {"pratiut", "privacy", "shipurim", "hitkadmut", "negishut"}
 # שם התת-אתר ושלושה צבעי מעבר (כמו --hero-a/b/c ב-assets/kelim.css). כל צבע עם לבן עובר AA (4.5:1 ומעלה).
+# צבעי הלוגו ודף הבית (17.12.2026): כחול עמוק לכל התחומים
+BLUES = ("#001a5c", "#0a2f8f", "#0a4fd6")
 SITES = {
-    "kelim": ("מיזם הכלים של גילעד רחמים", ("#5b21b6", "#be185d", "#c2410c")),
-    "kodesh": ("כלי קודש", ("#1d4ed8", "#5b21b6", "#be185d")),
-    "nefesh": ("נפש ויום-יום", ("#0f766e", "#1d4ed8", "#5b21b6")),
-    "esek": ("כלים לעסק קטן", ("#0e7490", "#1d4ed8", "#5b21b6")),
-    "bait": ("כלים למשפחה ולבית", ("#c2410c", "#be185d", "#5b21b6")),
-    "kesef": ("כלים לכסף", ("#166534", "#0f766e", "#1d4ed8")),
-    "limudim": ("כלים ללימודים", ("#5b21b6", "#1d4ed8", "#0e7490")),
+    "kelim": ("מיזם הכלים של גילעד רחמים", BLUES),
+    "kodesh": ("כלי קודש", BLUES),
+    "nefesh": ("נפש ויום-יום", BLUES),
+    "esek": ("כלים לעסק קטן", BLUES),
+    "bait": ("כלים למשפחה ולבית", BLUES),
+    "kesef": ("כלים לכסף", BLUES),
+    "limudim": ("כלים ללימודים", BLUES),
 }
 # כלים עם מכסה בחינם: נקראים מ-CHESED_PARTNER ב-build.py, כדי שלא נכתוב עליהם "בלי הגבלה"
 _bp = (ROOT / "build.py").read_text(encoding="utf-8")
 LIMITED = re.findall(r'^\s*"(/[^"]+/)":', _bp.split("CHESED_PARTNER = {", 1)[1].split("}", 1)[0], re.M)
 # מערכת העיצוב של האתר (assets/kelim.css, body[data-site]): כפתור כתום #f97316 עם טקסט #1a0d00, דיו #0f172a, כחול #1d4ed8
-WHITE, INK, CTA, ON_CTA, BLUE, SLATE = "#ffffff", "#0f172a", "#f97316", "#1a0d00", "#1d4ed8", "#334155"
+WHITE, INK, CTA, ON_CTA, BLUE, SLATE = "#ffffff", "#0b1330", "#ffd400", "#14100a", "#001a5c", "#334155"
 FONT_BOLD = [r"C:\Windows\Fonts\arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
 FONT_REG = [r"C:\Windows\Fonts\arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
 W, H = 1200, 630
@@ -89,6 +91,8 @@ def pages():
         name = re.sub(r"[^\u0000-\u05ff\u2000-\u206f״׳]", "", name).strip()   # בלי אימוג'י (אין בגופן)
         key = p.parent.relative_to(SRC).as_posix().replace("/", "-")
         if key in TAMLUL_EN:   # תמונות באנגלית: python tools/og_images.py --tamlul-en
+            continue
+        if key.startswith("kelim-hadpasa-dapei-tzvia-pesach"):   # תמונות עם הציור עצמו: python tools/og_tzvia.py
             continue
         if key in SITES:   # דף הבית של תת-אתר נשאר עם התמונה המעוצבת שלו
             continue
@@ -180,9 +184,22 @@ def pill(im, cx, y, text, size=52, h=88):
     d.text((cx, y + h / 2 + 1), visual(text), font=f, fill=ON_CTA, anchor="mm")
 
 
-def top_row(d, site_name):
+LOGO = None
+
+
+def top_row(im, site_name):
+    """הלוגו בפינה הימנית העליונה (17.12.2026), שם התחום לצדו, בס"ד משמאל."""
+    global LOGO
+    if LOGO is None:
+        LOGO = Image.open(ROOT / "assets" / "icon-kelim-512.png").convert("RGB").resize((84, 84), Image.LANCZOS)
+    mask = Image.new("L", (336, 336), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, 335, 335], radius=80, fill=255)
+    d = ImageDraw.Draw(im)
+    x, y = W - 56 - 84, 22
+    d.rounded_rectangle([x - 4, y - 4, x + 87, y + 87], radius=23, fill=WHITE)
+    im.paste(LOGO, (x, y), mask.resize((84, 84), Image.LANCZOS))
     if site_name:
-        d.text((W - 56, 52), visual(site_name), font=font(FONT_BOLD, 34), fill=WHITE, anchor="ra")
+        d.text((x - 20, y + 42), visual(site_name), font=font(FONT_BOLD, 34), fill=WHITE, anchor="rm")
     d.text((56, 56), 'בס"ד'[::-1], font=font(FONT_REG, 28), fill=WHITE, anchor="la")
 
 
@@ -203,8 +220,8 @@ def draw_title(im, text, zone_top, zone_bot, sizes=(124, 108, 96, 86, 76, 68, 62
 def draw_one(key, name, site, login=False, limited=False):
     site_name, cols = SITES[site]
     im = background(cols)
-    top_row(ImageDraw.Draw(im), site_name)
-    draw_title(im, name, 100, 385)
+    top_row(im, site_name)
+    draw_title(im, name, 112, 392)
     # גילעד (11.11.2026): "בתצוגה המקדימה של האתר יכנס גם בלי הגבלה ובלי הרשמה ובחינם"
     words = ["בחינם"] + ([] if limited else ["בלי הגבלה"]) + ([] if login else ["בלי הרשמה"])
     words += ["בלי פרסומות", "עובד בטלפון"][: 3 - len(words)]
@@ -216,7 +233,7 @@ def draw_one(key, name, site, login=False, limited=False):
 def draw_home(site, free="בחינם  ·  בלי הרשמה", out=None):
     title, sub, chips, path = HOMES[site]
     im = background(SITES[site][1])
-    top_row(ImageDraw.Draw(im), "" if site == "kelim" else SITES["kelim"][0])
+    top_row(im, "" if site == "kelim" else SITES["kelim"][0])
     d = ImageDraw.Draw(im)
     for size in (112, 100, 88, 76, 64):
         f = font(FONT_BOLD, size)
@@ -240,19 +257,101 @@ def draw_home(site, free="בחינם  ·  בלי הרשמה", out=None):
     im.save(ROOT / "assets" / (out or f"og-{site}.jpg"), quality=86, optimize=True)
 
 
-def draw_dugma(key):
-    title, sub, label = DUGMA[key]
+def draw_card(out, title, sub, label, path=""):
+    """כרטיס שיתוף לדף שנשלח ביד (go/d, מתנות, שמירת איש קשר, פרשה): כותרת, שורת משנה ותווית."""
     im = background(SITES["kelim"][1])
-    top_row(ImageDraw.Draw(im), SITES["kelim"][0])
+    top_row(im, SITES["kelim"][0])
     draw_title(im, title, 84, 322, sizes=(100, 92, 84, 76, 68, 62))
     shadow_text(im, (W / 2, 356), visual(sub), font(FONT_BOLD, 42))
     pill(im, W / 2, 402, label, size=48)
-    domain_bar(ImageDraw.Draw(im))
-    im.save(OUT / f"dugma-{key}.jpg", quality=86, optimize=True)
+    domain_bar(ImageDraw.Draw(im), path)
+    im.save(ROOT / "assets" / out, quality=86, optimize=True)
+
+
+def draw_dugma(key):
+    draw_card("og/dugma-%s.jpg" % key, *DUGMA[key])
+
+
+# דפים שנשלחים בווטסאפ ואין להם כותרת כלי: python tools/og_images.py --cards
+CARDS = {
+    "og/matana-30-sheelot.jpg": ("30 שאלות לפגישה ראשונה", "להדפסה או לשמירה בטלפון", "מתנה בחינם"),
+    "og-tehillim.jpg": ("סיום תהילים בקישור", "כל אחד לוקח פרק, וקורא ישר בקישור", "בחינם  ·  בלי הרשמה"),
+    "og/kelim-g.jpg": ("הגשר: טלפון ומחשב", "טקסט, קישורים, תמונות וקבצים, בלי להתקין", "בחינם  ·  בלי הרשמה"),
+    "og/kelim-chashiva-kita-horim.jpg": ("ההתקדמות שלי בכיתה", "דף קצר להורים: נקודות, תרגול ותגים", "בחינם  ·  בלי הרשמה"),
+    "og/limudim-kita-horim.jpg": ("עדכונים להורים", "הודעות מהמורה ושיעורי הבית", "בחינם  ·  בלי הרשמה"),
+    "og/limudim-kita-makren.jpg": ("מקרן לכיתה", "לוח הנקודות וההתקדמות, מתעדכן לבד", "בחינם  ·  בלי הרשמה"),
+    "og/limudim-kita-talmidim.jpg": ("הכיתה הווירטואלית", "נכנסים עם קוד הכיתה מהמורה", "בחינם  ·  בלי הרשמה"),
+
+    "og/matana-claude.jpg": ("12 בקשות ל-Claude", "מוכנות להעתקה: מעתיקים, מדביקים, עובד", "מתנה בחינם  ·  למייל"),
+    "og/matana-kelim-asara.jpg": ("10 הכלים הכי שימושיים", "מסודרים לפי תחום, בעברית", "בחינם  ·  בלי פרסומות"),
+    "og-shmor.jpg": ("שמרו את גילעד רחמים", "באנשי הקשר, וכלים חדשים יגיעו בסטטוס", "לחיצה אחת ושומרים"),
+    "og-shmor-mohel.jpg": ("שמרו את גילעד רחמים", "באנשי הקשר: מוהל מוסמך וכלים בחינם", "לחיצה אחת ושומרים"),
+}
 
 
 TAMLUL_EN = {"kelim-tamlul-en": "Audio to text", "kelim-tamlul-en-ogg-to-text": "OGG to text",
              "kelim-tamlul-en-voice-message-to-text": "Voice message to text"}
+
+
+# אתר המוהל (17.12.2026): אותו כחול כמו האתר, הגביע כלוגו. python tools/og_images.py --mohel
+# (כותרת, שורת משנה, תווית, תמונה מ-assets/og-src או אות, עיגול?)
+MOHEL = {
+    "og-mohel.jpg": ("גילעד רחמים המוהל", "ברית מכל הלב והנשמה", "058-4049049", "photo.jpg", True),
+    "og-sipur.jpg": ("מוהל מוסמך, ואבא שעמד שם בעצמו", "הסיפור של גילעד רחמים המוהל", "058-4049049", "photo.jpg", True),
+    "og-madrich.jpg": ("המדריך המושלם להכנה לקראת הולדת הבן", "גילעד רחמים המוהל", "מדריך חינם", "madrich.jpg", False),
+    "og-hazmana.jpg": ("הודעה מעוצבת לברית מילה", "ממלאים, בוחרים עיצוב ושולחים בוואטסאפ", "בחינם, תוך דקה", "hazmana.jpg", False),
+    "og-dapim.jpg": ("דפים להדפסה לברית", "סדר ברית מילה, שירון ופיוטים", "בחינם להדפסה", "dapim.jpg", False),
+    "og-moed.jpg": ("מתי הברית?", "מחשבון מועד הברית, בלועזי ובעברי", "כלי חינם", "ח׳", False),
+    "og-tefila-bechi.jpg": ("תפילה בשעת בכי התינוק", "דף מעוצב מהמוהל", "להדפסה בחינם", "tefila.jpg", False),
+}
+
+
+def draw_mohel(out, title, sub, label, art, circle):
+    im = background(BLUES)
+    d = ImageDraw.Draw(im)
+    zone = H - BAR
+    if art.endswith(".jpg"):
+        pic = Image.open(ROOT / "assets" / "og-src" / art).convert("RGB")
+        pic.thumbnail((440, 420), Image.LANCZOS)
+        if circle:
+            pic = pic.resize((360, 360), Image.LANCZOS)
+        w, h = pic.size
+        x, y = 56 + (440 - w) // 2, (zone - h) // 2
+        rad = w // 2 if circle else 18
+        d.rounded_rectangle([x - 8, y - 8, x + w + 7, y + h + 7], radius=rad + 8, fill=CTA)
+        mask = Image.new("L", (w * 4, h * 4), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, w * 4 - 1, h * 4 - 1], radius=rad * 4, fill=255)
+        im.paste(pic, (x, y), mask.resize((w, h), Image.LANCZOS))
+    else:
+        shadow_text(im, (276, zone / 2 + 20), visual(art), font(FONT_BOLD, 300), fill=CTA)
+    logo = Image.open(ROOT / "assets" / "icon-512.png").convert("RGBA").resize((84, 84), Image.LANCZOS)
+    im.paste(logo, (W - 56 - 84, 26), logo)
+    d = ImageDraw.Draw(im)
+    d.text((W - 56 - 100, 68), visual("אתר המוהל"), font=font(FONT_BOLD, 32), fill=WHITE, anchor="rm")
+    cx, width = 850, 600
+    for size in (80, 72, 64, 56):
+        f = font(FONT_BOLD, size)
+        lines = wrap(d, title, f, width)
+        if len(lines) <= 2:
+            break
+    lh = int(size * 1.18)
+    y = 232 - len(lines) * lh / 2 + lh / 2
+    for ln in lines:
+        shadow_text(im, (cx, y), visual(ln), f)
+        y += lh
+    for size in (36, 32, 28):
+        sf = font(FONT_BOLD, size)
+        if ImageDraw.Draw(im).textlength(sub, font=sf) <= width:
+            break
+    shadow_text(im, (cx, y + 4), visual(sub), sf)
+    pill(im, cx, 408, label, size=44, h=82)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, zone, W, H], fill=WHITE)
+    d.rectangle([0, zone, W, zone + 6], fill=CTA)
+    cy = zone + 6 + (BAR - 6) / 2
+    d.text((56, cy), DOMAIN, font=font(FONT_BOLD, 64), fill=INK, anchor="lm")
+    d.text((W - 56, cy), visual("גילעד רחמים · מוהל מוסמך"), font=font(FONT_BOLD, 36), fill=BLUE, anchor="rm")
+    im.save(ROOT / "assets" / out, quality=88, optimize=True)
 
 
 def draw_tamlul_en():
@@ -279,6 +378,14 @@ def main():
         for site in HOMES:
             draw_home(site)
         print("home images:", len(HOMES))
+    if "--cards" in sys.argv:
+        for out, card in CARDS.items():
+            draw_card(out, *card)
+        print("card images:", len(CARDS))
+    if "--mohel" in sys.argv:
+        for out, card in MOHEL.items():
+            draw_mohel(out, *card)
+        print("mohel images:", len(MOHEL))
     if "--dugma" in sys.argv:
         for k in DUGMA:
             draw_dugma(k)
@@ -286,14 +393,14 @@ def main():
     if "--matana" in sys.argv:   # דפי המתנה מבקשים מייל, ולכן בתמונה שלהם אין טענת הרשמה (29.11.2026)
         draw_home("kelim", free="בחינם  ·  בלי פרסומות", out="og-matana.jpg")
         print("matana image: 1")
-    if any(a in sys.argv for a in ("--homes", "--dugma", "--matana")):
+    if any(a in sys.argv for a in ("--homes", "--dugma", "--matana", "--cards", "--mohel")):
         return
     stamp = OUT / "names.json"   # שם שכבר צויר לכל קובץ: מציירים שוב רק כשהשם השתנה
     done = json.loads(stamp.read_text(encoding="utf-8")) if stamp.exists() and "--all" not in sys.argv else {}
     n = 0
     seen = {}
     for key, name, site, login, limited in pages():
-        sig = hashlib.md5((name + site + str(login) + str(limited) + "v5").encode("utf-8")).hexdigest()[:10]
+        sig = hashlib.md5((name + site + str(login) + str(limited) + "v6").encode("utf-8")).hexdigest()[:10]
         seen[key] = sig
         if done.get(key) == sig and (OUT / f"{key}.jpg").exists():
             continue
@@ -303,5 +410,66 @@ def main():
     print("og images:", n, "new,", len(seen), "total")
 
 
+def shesh():
+    """תמונת השיתוף של השש-בש: לוח צבעוני, קוביות, כותרת ענק ו"בחינם!" (python tools/og_images.py --shesh)."""
+    im = background(("#06154a", "#0a3fbf", "#0e8fd0"))
+    d = ImageDraw.Draw(im)
+    x0, y0, x1, y1 = 34, 30, 634, H - BAR - 26
+    d.rounded_rectangle([x0 - 8, y0 - 8, x1 + 8, y1 + 8], radius=34, fill="#ffd400")
+    d.rounded_rectangle([x0, y0, x1, y1], radius=28, fill="#0b2a6f")
+    ix0, iy0, ix1, iy1 = x0 + 18, y0 + 18, x1 - 18, y1 - 18
+    d.rounded_rectangle([ix0, iy0, ix1, iy1], radius=14, fill="#0e7c86")
+    mid = (ix0 + ix1) // 2
+    d.rectangle([mid - 15, iy0, mid + 15, iy1], fill="#0b2a6f")
+    pw = (mid - 15 - ix0) / 6
+    cols = [ix0 + pw * k for k in range(6)] + [mid + 15 + pw * k for k in range(6)]
+    for k, x in enumerate(cols):
+        d.polygon([(x + 3, iy0), (x + pw - 3, iy0), (x + pw / 2, iy0 + 168)], fill="#ff5a5f" if k % 2 else "#fff3d6")
+        d.polygon([(x + 3, iy1), (x + pw - 3, iy1), (x + pw / 2, iy1 - 168)], fill="#fff3d6" if k % 2 else "#ff5a5f")
+
+    def checker(col, n, top, white):
+        cx, r = cols[col] + pw / 2, pw / 2 - 3
+        fill, rim = ("#fff3d6", "#c9a866") if white else ("#d81b60", "#7d0a3c")
+        for k in range(n):
+            cy = iy0 + 4 + r + k * r * 1.75 if top else iy1 - 4 - r - k * r * 1.75
+            d.ellipse([cx - r, cy - r + 5, cx + r, cy + r + 5], fill="#06303a")
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill, outline=rim, width=4)
+            d.ellipse([cx - r * .55, cy - r * .55, cx + r * .55, cy + r * .55], outline=rim, width=3)
+
+    for col, n, top, white in [(0, 4, True, True), (4, 3, True, False), (6, 4, True, False), (11, 2, True, True),
+                               (0, 4, False, False), (4, 3, False, True), (6, 4, False, True), (11, 2, False, False)]:
+        checker(col, n, top, white)
+
+    def die(cx, cy, val, angle):
+        n = 130
+        t = Image.new("RGBA", (n + 40, n + 40), (0, 0, 0, 0))
+        q = ImageDraw.Draw(t)
+        q.rounded_rectangle([20, 30, 20 + n, 30 + n], radius=26, fill=(4, 20, 60, 150))
+        q.rounded_rectangle([20, 20, 20 + n, 20 + n], radius=26, fill="#ffffff", outline="#9aa6c8", width=4)
+        at = {5: [(0, 0), (2, 0), (1, 1), (0, 2), (2, 2)], 6: [(0, 0), (2, 0), (0, 1), (2, 1), (0, 2), (2, 2)]}[val]
+        for i, j in at:
+            px, py = 20 + 32 + i * 33, 20 + 32 + j * 33
+            q.ellipse([px - 13, py - 13, px + 13, py + 13], fill="#0b1f5c")
+        t = t.rotate(angle, resample=Image.BICUBIC, expand=True)
+        im.paste(t, (int(cx - t.width / 2), int(cy - t.height / 2)), t)
+
+    mh = (iy0 + iy1) / 2
+    die(mid - 82, mh, 6, 14)
+    die(mid + 88, mh + 6, 5, -11)
+    d = ImageDraw.Draw(im)
+    cx = 920
+    shadow_text(im, (cx, 100), visual("שש־בש"), font(FONT_BOLD, 150), fill=CTA)
+    shadow_text(im, (cx, 226), visual("לשחק עם חבר"), font(FONT_BOLD, 66))
+    shadow_text(im, (cx, 302), visual("בווטסאפ"), font(FONT_BOLD, 66))
+    pill(im, cx, 364, "בחינם!", size=84, h=124)
+    domain_bar(ImageDraw.Draw(im), "kelim")
+    out = OUT / "kelim-chashiva-shesh-besh-2.jpg"
+    im.save(out, quality=88, optimize=True)
+    print(out, out.stat().st_size)
+
+
 if __name__ == "__main__":
+    if "--shesh" in sys.argv:
+        shesh()
+        sys.exit()
     main()

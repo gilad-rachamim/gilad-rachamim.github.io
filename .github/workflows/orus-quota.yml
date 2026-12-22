@@ -1,8 +1,9 @@
 name: orus-quota
-# בדיקה יומית של מכסת הקול Orus בהקראת האתר. ב-90% וב-100% נפתחת פנייה שמשויכת לגילעד (ומגיעה אליו במייל).
+# בדיקה שעתית של מכסת הקול Orus בהקראת האתר. ב-90% וב-100%, וכשגולש נתקע (לכל היותר פעם ביום), נפתחת פנייה
+# שמשויכת לגילעד (ומגיעה אליו במייל).
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       test:
@@ -27,6 +28,13 @@ jobs:
           used=$(echo "$q" | jq -r .used); cap=$(echo "$q" | jq -r .cap); month=$(echo "$q" | jq -r .month)
           pct=$(( used * 100 / cap ))
           echo "used=$used cap=$cap pct=$pct"
+          blocked=$(echo "$q" | jq -r '.blocked // 0'); last=$(echo "$q" | jq -r '.lastBlocked // ""')
+          if [ -n "$last" ]; then
+            t="גולש נתקע בלי קול אנושי ($last)"
+            if ! gh issue list --state all --limit 200 --json title -q '.[].title' | grep -qxF "$t"; then
+              gh issue create --title "$t" --assignee gilad-rachamim --body "המכסה החינמית נגמרה. החודש נחסמו עד עכשיו $blocked בקשות להקראה, והגולשים מקבלים את קול המכשיר. כדי לפתוח בתשלום (כ-1 ש\"ח ל-10 אלף תווים) כתבו ל-Claude: תמשיך עם אורוס באתר."
+            fi
+          fi
           level=""
           if [ "$pct" -ge 90 ]; then level="90%"; fi
           if [ "$pct" -ge 99 ]; then level="נגמרה"; fi

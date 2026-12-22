@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kishur_wa_fr",
+ "title": "Créer un lien WhatsApp avec message prérempli, gratuit",
+ "description": "Créer un lien WhatsApp gratuit : saisissez un numéro et un message prérempli, obtenez un lien wa.me qui ouvre la discussion sans enregistrer le numéro.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment créer un lien WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez le numéro de téléphone, ajoutez un message prérempli si vous le souhaitez, et copiez le lien obtenu. Le lien est construit à partir de l’adresse wa.me suivie du numéro au format international.\"}}, {\"@type\": \"Question\", \"name\": \"Comment écrire un numéro israélien dans le lien ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sans le premier zéro et avec l’indicatif 972. Le numéro 050-1234567 devient 972501234567. Le générateur le fait tout seul.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ajouter un message prérempli au lien ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez-le dans le champ du message, et il apparaîtra dans la zone de saisie de celui qui clique. Il doit quand même appuyer lui-même sur « Envoyer ».\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il enregistrer le numéro dans les contacts ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le lien ouvre directement la discussion, même avec un numéro qui n’est pas enregistré dans le téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi mon lien ne s’ouvre-t-il pas ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En général à cause d’un zéro de trop après l’indicatif, d’un signe plus ou de tirets. Le lien ne doit contenir que des chiffres, au format international.\"}}, {\"@type\": \"Question\", \"name\": \"Le lien fonctionne-t-il aussi dans WhatsApp Business ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il fonctionne de la même façon dans WhatsApp ordinaire, dans WhatsApp Business, sur le téléphone et sur l’ordinateur.\"}}, {\"@type\": \"Question\", \"name\": \"Comment créer un lien pour un groupe WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans WhatsApp : ouvrez le groupe, touchez son nom et choisissez « Inviter via un lien ». Seul un administrateur peut le créer.\"}}, {\"@type\": \"Question\", \"name\": \"Mon numéro est-il conservé chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le lien est construit dans votre navigateur, et aucun numéro ni message n’est envoyé à un serveur.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans limite, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tochen-kishur-wa.js\" defer></script>",
+ "og_title": "Créer un lien WhatsApp en un clic",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Outils de contenu",
+   "/kelim/tochen/"
+  ],
+  [
+   "Lien WhatsApp",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Créer un lien WhatsApp</h1>
+  <p class="sub">Saisissez un numéro de téléphone et un message prérempli, et obtenez un lien qui ouvre une discussion WhatsApp en un clic, sans enregistrer le numéro dans les contacts.</p>
+</header>
+
+<div class="tool" id="kw-t">
+<div id="kw">
+    <div class="ns-grid2">
+      <div class="field"><label for="kw-tel">Numéro de téléphone</label><input id="kw-tel" type="tel" inputmode="tel" autocomplete="off" placeholder="050-1234567" dir="ltr"></div>
+      <div class="field"><label for="kw-cc">Indicatif du pays</label><input id="kw-cc" type="text" inputmode="numeric" value="972" dir="ltr" aria-describedby="kw-cc-h"><small id="kw-cc-h">Israël : 972. Ne le changez que pour un numéro étranger.</small></div>
+    </div>
+    <div class="field"><label for="kw-msg">Message prérempli (facultatif)</label><textarea id="kw-msg" rows="3" placeholder="Bonjour, j’aimerais recevoir des informations"></textarea></div>
+    <div class="ns-chips" id="kw-quick" role="group" aria-label="Exemples de messages">
+      <button type="button" data-t="Bonjour, j'aimerais recevoir des informations">Informations</button>
+      <button type="button" data-t="Bonjour, je souhaiterais prendre rendez-vous">Prise de rendez-vous</button>
+      <button type="button" data-t="Bonjour, je souhaiterais recevoir un devis">Devis</button>
+      <button type="button" data-t="Bonjour, j'ai vu votre annonce et j'aimerais en savoir plus">J’ai vu une annonce</button>
+    </div>
+    <p id="kw-err" role="alert" style="color:#b3261e;margin:8px 0 0"></p>
+    <div class="ns-res" id="kw-out" hidden aria-live="polite">
+      <span>Votre lien :</span><br><a id="kw-link" href="#" target="_blank" rel="noopener" dir="ltr" style="word-break:break-all"></a>
+      <div class="ns-row" style="margin-top:12px">
+        <button class="btn btn-sm" type="button" id="kw-copy">📋 Copier le lien</button>
+        <a class="btn btn-line btn-sm" id="kw-open" href="#" target="_blank" rel="noopener">Vérifier qu’il s’ouvre</a>
+        <button class="btn btn-line btn-sm" type="button" id="kw-html">Code pour un bouton sur un site</button>
+      </div>
+    </div>
+  </div>
+  <nav class="gr-links" aria-label="Outils similaires"><a href="/kelim/tochen/kishur-wa/fr/">🔗 Lien WhatsApp</a> · <a href="/kelim/tochen/sfirat-milim/fr/">🔢 Compteur de mots</a> · <a href="/kelim/tochen/wa/fr/">💬 Mise en forme du texte WhatsApp</a> · <a href="/kelim/tochen/tirgum/">🌍 Traducteur (en hébreu)</a> · <a href="/kelim/tochen/moda/fr/">📣 Annonce</a> · <a href="/mapa/">Plan du site</a></nav>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Créer un lien WhatsApp :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Lien WhatsApp : ce que c’est et comment le créer</h2>
+  <p>Un lien WhatsApp est un lien ordinaire : celui qui clique dessus arrive directement dans une discussion WhatsApp avec un numéro précis, sans enregistrer le numéro dans ses contacts et sans le chercher. Vous pouvez aussi joindre au lien un message prérempli, de sorte qu’il ne reste au client qu’à appuyer sur « Envoyer ». Pour créer un tel lien, saisissez en haut le numéro de téléphone, ajoutez un message si vous le souhaitez, et copiez le lien obtenu.</p>
+  <h3>À quoi ressemble le lien</h3>
+  <p>Le lien officiel de WhatsApp est construit ainsi : l’adresse wa.me, une barre oblique, puis le numéro de téléphone au format international. Pour le numéro israélien 050-1234567, le lien est wa.me/972501234567. Le générateur fait la conversion pour vous : il retire le premier zéro, ajoute l’indicatif 972 et supprime les tirets et les espaces.</p>
+  <h3>Le format international : sans zéro, sans signe plus et sans tirets</h3>
+  <p>C’est l’erreur la plus courante. Dans le lien, on n’écrit que des chiffres : d’abord l’indicatif du pays (972 pour Israël), puis le numéro sans le zéro du début. On n’écrit ni signe plus, ni deux zéros, ni parenthèses, ni tirets. Un lien avec un zéro de trop au milieu ne s’ouvrira tout simplement pas, et WhatsApp affichera un message disant que le numéro n’est pas valide.</p>
+  <h3>Un lien avec message prérempli</h3>
+  <p>Pour que la discussion s’ouvre avec un texte déjà écrit, ajoutez à la fin du lien le paramètre ?text= suivi du message. Les espaces et les lettres hébraïques demandent un encodage spécial : un tel lien paraît donc long et plein de signes pour cent. C’est normal, et le générateur encode le message tout seul. Le message ne part pas de lui-même : celui qui a cliqué le voit dans la zone de saisie, peut le modifier, et l’envoie lui-même.</p>
+  <h3>Pourquoi c’est utile pour une entreprise</h3>
+  <p>Un client qui doit copier un numéro, l’enregistrer et le chercher dans WhatsApp abandonne parfois en route. Un seul lien réduit tout cela à un clic. Un message prérempli comme « J’ai vu l’annonce et j’aimerais en savoir plus » vous aide aussi à savoir d’où vient la demande : vous pouvez créer un lien avec un texte différent pour chaque lieu de publication, et voir lequel apporte le plus de demandes.</p>
+  <h3>Où placer le lien</h3>
+  <p>Dans le profil Instagram et TikTok, sur la page Facebook, dans la signature d’e-mail, sur une carte de visite numérique, dans un SMS, dans une annonce, et sur un site sous forme de bouton « Écrivez-nous sur WhatsApp ». Le bouton « Code pour un bouton sur un site » copie une ligne HTML prête à coller dans un site. Vous pouvez aussi transformer le lien en code QR et l’imprimer sur une pancarte, un menu ou un prospectus.</p>
+  <h3>Un lien de groupe, c’est autre chose</h3>
+  <p>Le lien créé ici ouvre une discussion privée avec un seul numéro. Un lien d’invitation à un groupe se crée dans WhatsApp même : ouvrez le groupe, touchez le nom du groupe, et choisissez « Inviter via un lien ». Seuls les administrateurs du groupe peuvent le créer.</p>
+  <h3>Envoyer un message sans enregistrer le numéro</h3>
+  <p>Le lien est utile aussi pour vous-même. Vous voulez envoyer un message ponctuel à un livreur, à un artisan ou à un vendeur, sans l’ajouter à vos contacts ? Saisissez son numéro en haut, appuyez sur « Vérifier qu’il s’ouvre », et la discussion s’ouvre.</p>
+  <h3>Cela fonctionne-t-il aussi dans WhatsApp Business et sur ordinateur ? ?</h3>
+  <p>Oui. Le lien fonctionne de la même façon dans WhatsApp ordinaire et dans WhatsApp Business, sur Android et sur iPhone. Sur un ordinateur, il ouvre WhatsApp pour ordinateur s’il est installé, et sinon WhatsApp Web dans le navigateur.</p>
+  <h3>Confidentialité</h3>
+  <p>Le numéro et le message saisis ici restent dans votre navigateur. Le lien est construit sur l’appareil lui-même, et rien n’est envoyé à un serveur. N’oubliez pas que celui qui reçoit le lien voit le numéro de téléphone qu’il contient : n’y mettez donc qu’un numéro que vous pouvez rendre public.</p>
+  <h3>Autres outils pour WhatsApp et pour le texte</h3>
+  <p>Vous voulez que le message lui-même soit agréable à lire ? Dans l'outil de<a href="/kelim/tochen/wa/fr/">mise en forme du texte WhatsApp</a> vous ajoutez du gras, de l’italique et du texte barré. Besoin de vérifier la longueur d’un texte ? Il y a le <a href="/kelim/tochen/sfirat-milim/fr/">compteur de mots et de caractères</a>. Il y a aussi la <a href="/kelim/tochen/moda/fr/">création d’annonce</a>, <a href="/kelim/tochen/chatimat-mail/">signature d’e-mail (en hébreu)</a>, <a href="/kelim/tochen/tirgum/">traducteur (en hébreu)</a> et le reste des <a href="/kelim/tochen/">outils de contenu (en hébreu)</a>.</p>
+  <h3>Gratuit, sans inscription et sans publicité</h3>
+  <p>L’outil est gratuit, sans limite, sans inscription et sans publicité. Tout se passe dans votre navigateur : ce que vous écrivez ici n’est envoyé à aucun serveur et n’est pas conservé chez nous. Il fait partie d’un projet de bienfaisance d’outils gratuits en hébreu.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment créer un lien WhatsApp ?</summary><p>Saisissez le numéro de téléphone, ajoutez un message prérempli si vous le souhaitez, et copiez le lien obtenu. Le lien est construit à partir de l’adresse wa.me suivie du numéro au format international.</p></details>
+  <details><summary>Comment écrire un numéro israélien dans le lien ?</summary><p>Sans le premier zéro et avec l’indicatif 972. Le numéro 050-1234567 devient 972501234567. Le générateur le fait tout seul.</p></details>
+  <details><summary>Peut-on ajouter un message prérempli au lien ?</summary><p>Oui. Écrivez-le dans le champ du message, et il apparaîtra dans la zone de saisie de celui qui clique. Il doit quand même appuyer lui-même sur « Envoyer ».</p></details>
+  <details><summary>Faut-il enregistrer le numéro dans les contacts ?</summary><p>Non. Le lien ouvre directement la discussion, même avec un numéro qui n’est pas enregistré dans le téléphone.</p></details>
+  <details><summary>Pourquoi mon lien ne s’ouvre-t-il pas ?</summary><p>En général à cause d’un zéro de trop après l’indicatif, d’un signe plus ou de tirets. Le lien ne doit contenir que des chiffres, au format international.</p></details>
+  <details><summary>Le lien fonctionne-t-il aussi dans WhatsApp Business ?</summary><p>Oui. Il fonctionne de la même façon dans WhatsApp ordinaire, dans WhatsApp Business, sur le téléphone et sur l’ordinateur.</p></details>
+  <details><summary>Comment créer un lien pour un groupe WhatsApp ?</summary><p>Dans WhatsApp : ouvrez le groupe, touchez son nom et choisissez « Inviter via un lien ». Seul un administrateur peut le créer.</p></details>
+  <details><summary>Mon numéro est-il conservé chez vous ?</summary><p>Non. Le lien est construit dans votre navigateur, et aucun numéro ni message n’est envoyé à un serveur.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Gratuit, sans limite, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

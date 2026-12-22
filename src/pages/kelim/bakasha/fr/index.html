@@ -1,0 +1,73 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "rotzim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kelim_bakasha_fr",
+ "title": "Demander un outil gratuit : le tableau des demandes",
+ "description": "Demander un outil gratuit : décrivez en une phrase ce qui vous manque, recevez un numéro et suivez au tableau ce qui est demandé et construit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/bakasha.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien coûte une demande d'outil ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Rien. La demande est gratuite, et les outils du site sont gratuits et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"En combien de temps l'outil sera-t-il créé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aucun délai n'est promis, et toutes les demandes ne sont pas réalisées. Les demandes sur lesquelles beaucoup de personnes cliquent « Moi aussi » passent en premier.\"}}, {\"@type\": \"Question\", \"name\": \"Que devient l'e-mail que je laisse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il sert uniquement à vous prévenir quand l'outil est prêt, et n'apparaît pas dans le tableau. Vous pouvez aussi ne pas en laisser et suivre votre demande par son numéro.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on demander un outil même si l'idée paraît modeste ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Beaucoup des outils utiles du site sont partis d'une petite idée de quelqu'un.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout ici est gratuit, sans inscription et sans publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que ça marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/bakasha-fr.js\" defer></script>",
+ "og_title": "Il vous manque un outil ? Dites-le-moi",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Demander un outil",
+   null
+  ]
+ ]
+}
+-->
+<header class="k-hero">
+  <h1>Demander un outil gratuit : dites-moi ce qui vous manque</h1>
+  <p class="sub">Quelque chose vous est difficile, et un outil simple vous aiderait ? Écrivez-le avec vos mots. Même une petite idée, même si elle vous paraît bête. Les petits outils, je les crée gratuitement, pour tout le monde.</p>
+  <p class="sub">🤖 L'outil existe peut-être déjà ? Dites au robot des outils sur Telegram ce dont vous avez besoin, et il le trouvera : <a class="gold" href="https://t.me/HakelimBot?start=bakasha" target="_blank" rel="noopener">Ouvrir le robot</a></p>
+</header>
+
+<section class="k-sec" id="tofes" aria-labelledby="bk-h">
+  <h2 id="bk-h">Votre demande</h2>
+  <form class="k-form" data-bk-form>
+    <div class="hp" aria-hidden="true"><label>Ne remplissez pas ce champ <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field"><label for="b-what">Que doit faire l'outil ?</label><textarea id="b-what" name="what" required minlength="4" maxlength="160" placeholder="Par exemple : me rappeler de prendre mes médicaments, et me permettre de cocher quand c'est fait"></textarea></div>
+    <div class="field"><label for="b-who">À qui sera-t-il utile ? <span class="opt">(facultatif)</span></label><input id="b-who" name="who" type="text" maxlength="60" placeholder="À moi, à mes parents, aux soldats..."></div>
+    <div class="field"><label for="b-dom">Dans quel domaine ? <span class="opt">(facultatif)</span></label>
+      <select id="b-dom" name="dom"><option value="">Je ne sais pas</option><option>Vie religieuse</option><option>Bien-être et quotidien</option><option>Études</option><option>Droits et réadaptation</option><option>Argent</option><option>Petite entreprise</option><option>Création de contenu</option><option>Famille et maison</option><option>Santé</option><option>Ordinateur et téléphone</option><option>Armée et milouïm</option><option>Amis et relations</option><option>Sorties et voyages</option><option>Événements</option><option>Communauté</option><option>Travail</option><option>Transcription</option><option>Développeurs</option><option>Jeux de réflexion</option><option>Autre</option></select></div>
+    <div class="field"><label for="b-mail">E-mail pour être informé <span class="opt">(facultatif)</span></label><input id="b-mail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" dir="ltr" style="text-align:right" placeholder="name@example.com">
+      <p class="bk-hint">Si vous laissez un e-mail, vous serez prévenu quand l'outil sera prêt. Sans e-mail, vous pouvez aussi suivre votre demande dans le tableau ci-dessous, grâce à son numéro.</p></div>
+    <p class="res" role="alert"></p>
+    <button class="btn btn-gold btn-block" type="submit">Envoyer la demande</button>
+    <p class="privacy">La demande elle-même apparaît dans le tableau ci-dessous, sans nom ni détail permettant de vous identifier. L'e-mail est conservé uniquement par moi, pour vous tenir informé. <a href="/kelim/pratiut/">Confidentialité (en hébreu)</a></p>
+  </form>
+</section>
+
+<p class="no-app" style="max-width:46rem;margin:1.2rem auto;padding:0 1.1rem;text-align:center">Vous préférez ne pas m'attendre ? Voici comment le créer vous-même : <a class="gold" href="/kelim/claude/kurs/?utm_source=bakasha" data-kurs="bakasha">Le cours qui apprend à créer des outils avec Claude</a>.</p>
+
+<section class="k-sec" id="luach" aria-labelledby="lu-h">
+  <h2 id="lu-h">Ce qui a été demandé et construit</h2>
+  <p class="lead2">Toutes les demandes, de la plus récente à la plus ancienne. Vous voyez une demande dont vous avez besoin aussi ? Cliquez sur « Moi aussi », et je saurai ce qui manque le plus.</p>
+  <div class="bk-list" data-bk-board aria-live="polite"><p class="bk-empty">Chargement du tableau…</p></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Demander un outil gratuit : comment ça marche</h2>
+  <p>Le projet d'outils de Gilad Rachamim crée de petits outils pratiques, gratuits et sans inscription, pour tous ceux qui en ont besoin. Beaucoup d'outils du site sont nés de la demande de quelqu'un : un parent qui voulait gérer sans pagaille une collecte pour un cadeau, un expert-comptable qui voulait vérifier plusieurs numéros d'entreprise d'un coup, ou un soldat en milouïm qui voulait une fiche claire pour la maison. Si quelque chose vous est difficile et qu'un outil simple vous aiderait, décrivez-le ici en une phrase.</p>
+  <h3>Que se passe-t-il après l'envoi</h3>
+  <p>La demande reçoit un numéro et apparaît aussitôt dans le tableau, sans nom ni détail permettant de vous identifier. Ceux qui ont le même besoin cliquent sur « Moi aussi », ce qui montre ce qui manque le plus. Toutes les demandes ne sont pas réalisées, et aucun délai n'est promis, mais chacune est lue. Ceux qui ont laissé un e-mail sont prévenus quand leur outil est prêt. Les améliorations apportées à la suite de suggestions figurent sur la page <a class="gold" href="/kelim/shipurim/">Améliorés grâce à vous (en hébreu)</a>.</p>
+  <h3>Avant de demander</h3>
+  <p>Jetez un œil à<a class="gold" href="/kelim/">tous les domaines du site (en hébreu)</a>: l'outil existe peut-être déjà. Il y a des outils pour l'argent, la petite entreprise, les événements, les études, l'ordinateur et le téléphone, la transcription et plus encore.</p>
+</section>
+<section class="k-sec">
+  <h2>Avant d’envoyer votre demande</h2>
+  <p>Regardez d’abord le tableau : si quelqu’un a déjà demandé la même chose, cliquez sur « Moi aussi ». Sinon, décrivez la situation en une phrase simple : ce que vous faites aujourd’hui, ce qui prend trop de temps, et ce que vous aimeriez obtenir.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Combien coûte une demande d'outil ?</summary><p>Rien. La demande est gratuite, et les outils du site sont gratuits et sans inscription.</p></details>
+  <details><summary>En combien de temps l'outil sera-t-il créé ?</summary><p>Aucun délai n'est promis, et toutes les demandes ne sont pas réalisées. Les demandes sur lesquelles beaucoup de personnes cliquent « Moi aussi » passent en premier.</p></details>
+  <details><summary>Que devient l'e-mail que je laisse ?</summary><p>Il sert uniquement à vous prévenir quand l'outil est prêt, et n'apparaît pas dans le tableau. Vous pouvez aussi ne pas en laisser et suivre votre demande par son numéro.</p></details>
+  <details><summary>Peut-on demander un outil même si l'idée paraît modeste ?</summary><p>Oui. Beaucoup des outils utiles du site sont partis d'une petite idée de quelqu'un.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout ici est gratuit, sans inscription et sans publicité.</p></details>
+  <details><summary>Est-ce que ça marche aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

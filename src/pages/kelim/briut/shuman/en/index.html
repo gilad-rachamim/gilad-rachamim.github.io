@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "briut_shuman_en",
+ "title": "Body fat calculator: tape measure and BMI methods | Gilad Rachamim's tools",
+ "description": "Body fat calculator with two methods: US Navy tape measurements and BMI with age, for men and women, with healthy ranges. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.kd-safe{font-size:.92rem;color:var(--muted)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.sr-status{text-align:center;font-size:.95rem;margin:.2rem 0 .6rem;min-height:2.6em}.sr-status.warn{color:#f0a868}.sr-status.ok{color:#6fd28a}.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.55rem .8rem;margin:.4rem 0 .8rem}.kf label{display:block;font-weight:700;font-size:.93rem;margin-bottom:.2rem}.kf input,.kf select{width:100%;min-height:44px;box-sizing:border-box}.kpills{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.kpills label{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;min-height:44px;cursor:pointer}.kpills input{accent-color:var(--gold)}.ktab{width:100%;border-collapse:collapse;font-size:.95rem}.ktab th,.ktab td{border:1px solid var(--line);padding:.35rem .4rem;text-align:center}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you calculate body fat at home?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Measure your height and your neck and waist (plus hips for women) with a measuring tape, and enter them in the calculator. The US Navy tape measure method gives an estimate with an error of about 3%–4%.\"}}, {\"@type\": \"Question\", \"name\": \"What is a healthy body fat percentage for a man?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"According to ACE: 14%–17% fitness, 18%–24% average, and 25% and up excess fat. Athletes: 6%–13%.\"}}, {\"@type\": \"Question\", \"name\": \"What is a healthy body fat percentage for a woman?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"According to ACE: 21%–24% fitness, 25%–31% average, and 32% and up excess fat. Athletes: 14%–20%.\"}}, {\"@type\": \"Question\", \"name\": \"How do you measure your waist correctly?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Men: at the level of the navel, at the end of a normal breath out. Women: at the narrowest point of the stomach. On bare skin, without pulling the tape tight or sucking in.\"}}, {\"@type\": \"Question\", \"name\": \"Why do the two methods give different results?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The BMI method doesn't know how much muscle you have. For people who train, it gives a result that is too high. Tape measurements are usually more accurate.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between body fat percentage and BMI?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"BMI is a ratio of weight to height and can't tell muscle from fat. Body fat percentage tells you what share of your weight is fat.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use the calculator for children?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The formulas and ranges are meant for adults. For children and teenagers, ask a pediatrician or a Tipat Chalav (family health clinic) nurse; both use growth charts.\"}}, {\"@type\": \"Question\", \"name\": \"Is a caliper more accurate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In experienced hands a caliper is about as accurate as the tape measure method. At home, tape measurements are easier to repeat the same way.\"}}, {\"@type\": \"Question\", \"name\": \"How often should I measure body fat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Every two to three weeks, with the same method and at the same time of day. The trend matters more than the number itself.\"}}, {\"@type\": \"Question\", \"name\": \"Are my measurements saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The calculation happens in the browser, and no measurement is sent to a server.\"}}]}</script>",
+ "foot": "<script src=\"/assets/briut-shuman-en.js\" defer></script>",
+ "og_title": "Body fat calculator: two methods, free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Health tools (Hebrew)",
+   "/kelim/briut/"
+  ],
+  [
+   "Body fat calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Body fat calculator: by tape measurements and by BMI</h1>
+  <p class="sub">Height, weight and body measurements give you a body fat percentage by two methods, with ranges for men and women.</p>
+</header>
+
+<div class="tool" id="sh-tool">
+  <p class="kd-safe">An example is already filled in (man, 35, 178 cm). Change it to your own measurements and the result updates instantly.</p>
+  <form id="sh-form" autocomplete="off">
+    <div class="kpills" role="radiogroup" aria-label="Sex"><label><input type="radio" name="sh-sex" value="m" checked> Man</label><label><input type="radio" name="sh-sex" value="f"> Woman</label></div>
+    <div class="kf"><div><label for="sh-age">Age</label><input id="sh-age" type="text" inputmode="decimal" value="35"></div><div><label for="sh-h">Height (cm)</label><input id="sh-h" type="text" inputmode="decimal" value="178"></div><div><label for="sh-w">Weight (kg)</label><input id="sh-w" type="text" inputmode="decimal" value="82"></div><div><label for="sh-neck">Neck (cm)</label><input id="sh-neck" type="text" inputmode="decimal" value="39"><p class="kd-safe">Below the Adam's apple</p></div><div><label for="sh-waist">Waist (cm)</label><input id="sh-waist" type="text" inputmode="decimal" value="90"><p class="kd-safe">Men: at the navel; women: at the narrowest point</p></div><div id="sh-hipf" hidden><div><label for="sh-hip">Hips (cm)</label><input id="sh-hip" type="text" inputmode="decimal" value="100"><p class="kd-safe">At the widest point of the buttocks</p></div></div>
+    </div>
+  </form>
+  <div class="kd-box" aria-live="polite"><div class="kd-big" id="sh-big"></div><p id="sh-det"></p></div>
+  <p class="kd-safe">🔒 The calculation happens in your browser: your measurements are not sent or saved.</p>
+  <p class="disclaimer">Estimate only, not a medical diagnosis. If you have a medical condition, are pregnant or have an eating disorder, talk to a doctor or dietitian before making any change.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Body fat calculator with two methods, free: https://hakelim.com/kelim/briut/shuman/en/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/briut/bmi/en/">⚖️ BMI calculator</a> · <a href="/kelim/briut/kaloriot/en/">🍎 Calorie calculator</a> · <a href="/kelim/briut/madadim/en/">Health readings tracker (Hebrew)</a> · <a href="/kelim/briut/trufot/en/">Medication reminder</a> · <a href="/kelim/briut/">All health tools (Hebrew)</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Body fat calculator: two methods on one page</h2>
+  <p>The calculator estimates how much of your weight is fat, using two different methods, and shows them side by side. The first method, <b>the US Navy tape measure method</b>, uses your height and your neck and waist measurements (plus hips for women). The second calculates <b>it from BMI and age</b>. When the two are close, you can be reasonably confident in the result; when they are far apart, the tape measurements are usually more accurate, because BMI can't tell muscle from fat. Free, with no sign-up and no ads.</p>
+  <h2>Body fat by tape measurements: how to measure</h2>
+  <p>You need a soft measuring tape (a tailor's tape). Measure in the morning, before eating, on bare skin rather than over clothes, without pulling the tape tight or sucking in your stomach:</p>
+  <ul>
+    <li><b>Neck</b> : just below the Adam's apple, with the tape sloping slightly down toward the front.</li>
+    <li><b>Waist for men</b> : at the level of the navel, at the end of a normal breath out.</li>
+    <li><b>Waist for women</b> : at the narrowest point of the stomach, usually above the navel.</li>
+    <li><b>Hips (women)</b> : at the widest point of the buttocks, with feet together.</li>
+  </ul>
+  <p>Take each measurement twice and use the average. A difference of one centimeter at the waist changes the result by about one percent, so careful measuring matters more than anything else.</p>
+  <h2>Body fat calculator for women and men</h2>
+  <p>Women and men have different formulas and different ranges, because a woman's body naturally has more essential fat: about 10%–13%, compared with 2%–5% in men. So 22% body fat counts as "fitness" for a woman and "average" for a man. Choose your sex in the tool, and the ranges under the result match your choice.</p>
+  <h2>Body fat ranges: what is considered healthy</h2>
+  <div style="overflow-x:auto"><table class="ktab"><thead><tr><th>Category</th><th>Women</th><th>Men</th></tr></thead><tbody>
+    <tr><td>Essential fat</td><td>10–13%</td><td>2–5%</td></tr>
+    <tr><td>Athletes</td><td>14–20%</td><td>6–13%</td></tr>
+    <tr><td>Fitness</td><td>21–24%</td><td>14–17%</td></tr>
+    <tr><td>Average</td><td>25–31%</td><td>18–24%</td></tr>
+    <tr><td>Excess fat</td><td>32% and up</td><td>25% and up</td></tr>
+  </tbody></table></div>
+  <p class="kd-safe">The ranges follow the American Council on Exercise (ACE). Body fat rises a little with age, even in healthy people.</p>
+  <h2>Body fat from BMI: why it is only an estimate</h2>
+  <p>The BMI and age method (the Deurenberg formula) is convenient because it needs only height, weight and age, but it assumes you are "average". Someone who does strength training and has a lot of muscle will get a result that is too high, and a slim person with little muscle, one that is too low. It doesn't suit children and teenagers (under 18), pregnant women or athletes. BMI itself has a separate <a href="/kelim/briut/bmi/en/">BMI calculator (Hebrew)</a> page.</p>
+  <h2>How accurate are the calculators?</h2>
+  <p>The tape measure method is off by about 3%–4% on average compared with a lab measurement (DEXA). A skinfold caliper in experienced hands is about as accurate, and a "smart" scale with electrodes is strongly affected by how much you drank and the time of day. So what really matters is the trend: measure with the same method, at the same time of day, every two to three weeks, and see whether the number goes down.</p>
+  <h2>How to lower your body fat percentage</h2>
+  <p>There are no shortcuts: a moderate calorie deficit (not starving), protein at every meal, strength training 2–3 times a week to keep your muscle, daily walking and enough sleep. Losing 0.5%–1% body fat a month is a good, sustainable pace. To know how much to eat, use the <a href="/kelim/briut/kaloriot/en/">calorie calculator</a>. If you have a medical condition, are pregnant or have an eating disorder, see a doctor or dietitian before making any change.</p>
+  <h2>More health tools</h2>
+  <p><a href="/kelim/briut/bmi/en/">BMI calculator (Hebrew)</a>, <a href="/kelim/briut/kaloriot/en/">calorie calculator</a>, <a href="/kelim/briut/madadim/en/">Health readings tracker (Hebrew)</a> and<a href="/kelim/briut/trufot/en/">Medication reminder</a>. All the tools are in<a href="/kelim/briut/">Health tools (Hebrew)</a> , part of Gilad Rachamim's tools project: free, unlimited, no sign-up, no ads.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you calculate body fat at home?</summary><p>Measure your height and your neck and waist (plus hips for women) with a measuring tape, and enter them in the calculator. The US Navy tape measure method gives an estimate with an error of about 3%–4%.</p></details>
+  <details><summary>What is a healthy body fat percentage for a man?</summary><p>According to ACE: 14%–17% fitness, 18%–24% average, and 25% and up excess fat. Athletes: 6%–13%.</p></details>
+  <details><summary>What is a healthy body fat percentage for a woman?</summary><p>According to ACE: 21%–24% fitness, 25%–31% average, and 32% and up excess fat. Athletes: 14%–20%.</p></details>
+  <details><summary>How do you measure your waist correctly?</summary><p>Men: at the level of the navel, at the end of a normal breath out. Women: at the narrowest point of the stomach. On bare skin, without pulling the tape tight or sucking in.</p></details>
+  <details><summary>Why do the two methods give different results?</summary><p>The BMI method doesn't know how much muscle you have. For people who train, it gives a result that is too high. Tape measurements are usually more accurate.</p></details>
+  <details><summary>What is the difference between body fat percentage and BMI?</summary><p>BMI is a ratio of weight to height and can't tell muscle from fat. Body fat percentage tells you what share of your weight is fat.</p></details>
+  <details><summary>Can I use the calculator for children?</summary><p>No. The formulas and ranges are meant for adults. For children and teenagers, ask a pediatrician or a Tipat Chalav (family health clinic) nurse; both use growth charts.</p></details>
+  <details><summary>Is a caliper more accurate?</summary><p>In experienced hands a caliper is about as accurate as the tape measure method. At home, tape measurements are easier to repeat the same way.</p></details>
+  <details><summary>How often should I measure body fat?</summary><p>Every two to three weeks, with the same method and at the same time of day. The trend matters more than the number itself.</p></details>
+  <details><summary>Are my measurements saved?</summary><p>No. The calculation happens in the browser, and no measurement is sent to a server.</p></details>
+</section>
+<!--/seo-txt-->

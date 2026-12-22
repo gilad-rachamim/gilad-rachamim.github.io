@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "psak_en",
+ "title": "Psak halacha summary: a free template | Gilad Rachamim's tools",
+ "description": "Psak halacha summary, organized: a template for the question, sources, opinions and practical conclusion, ready to print or send on WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you summarize a halachic topic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Question, sources, opinions and practice. The template arranges them on one page.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print it?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, print it or save it as a PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool give halachic rulings?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is a template for organizing study. For practice ask your rabbi.\"}}, {\"@type\": \"Question\", \"name\": \"Is the summary saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"How do you write a summary of a halachic topic?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Write the question, arrange the sources in order, set out the opinions, and finally write what is done in practice and what remains open. The template on this page turns it into a designed sheet.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/daf-print-en.js\" defer></script>",
+ "og_title": "Psak halacha search to summary: a halachic template",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "From source to psak",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Psak halacha summary: from source to conclusion</h1>
+  <p class="sub">A structured template for summarizing a topic: the question, sources, opinions and practical conclusion. Fill it in and get a designed page for a class, exam review or sharing.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-psak" novalidate>
+    <div class="field"><label for="ps-title">The topic</label><input id="ps-title" name="title" data-out="title" type="text" maxlength="80" placeholder="The blessing on Shabbat candles: before lighting or after?"></div>
+    <div class="field"><label for="ps-q">The question</label><textarea id="ps-q" name="q" data-out="q" rows="2" placeholder="The blessing for any mitzvah is said before performing it. But with Shabbat candles, if one says the blessing before lighting, has Shabbat not already been accepted?"></textarea></div>
+    <div class="field"><label for="ps-src">The sources, one line per source</label><textarea id="ps-src" name="src" data-out="src" data-lines="list" rows="4" placeholder="Pesachim 7b – the blessing for every mitzvah is said before performing it Rema, Orach Chaim 263:5 – she lights, covers her eyes and says the blessing"></textarea>
+      <p class="mk-ex">Want the full text of the sources? <a class="gold" href="/kodesh/mekorot/en/">Jewish source finder</a> brings it from Sefaria.</p></div>
+    <div class="field"><label for="ps-shitot">The opinions, one line per opinion</label><textarea id="ps-shitot" name="shitot" data-out="shitot" data-lines="list" rows="4" placeholder="Opinion A: she says the blessing and then lights, because lighting is not considered accepting Shabbat Opinion B (the Rema): she lights, covers her eyes and says the blessing"></textarea></div>
+    <div class="field"><label for="ps-psak">In practice</label><textarea id="ps-psak" name="psak" data-out="psak" rows="3" placeholder="The common Ashkenazi custom follows the Rema. Many Sephardim say the blessing before lighting. Everyone follows the custom of their fathers."></textarea></div>
+    <div class="field"><label for="ps-notes">Notes and open questions <span class="opt">(optional)</span></label><textarea id="ps-notes" name="notes" data-out="notes" rows="2"></textarea></div>
+    <div class="dp-row">
+      <div class="field"><label for="ps-sig">Signature <span class="opt">(optional)</span></label><input id="ps-sig" name="sig" data-out="sig" type="text" maxlength="60" placeholder="Summary: Moshe Cohen · kollel evening"></div>
+      <div class="field"><label for="ps-theme">Design</label><select id="ps-theme" name="theme"><option value="klaf">Parchment and gold</option><option value="kachol">Blue</option><option value="zayit">Olive green</option><option value="lavan">White (saves ink)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Print / save as PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Send on WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Copy as text</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd">B"H</span><p class="dp-kicker">From source to psak</p><h2 data-in="title"></h2></div>
+  <div class="dp-sec"><h3>The question</h3><p data-in="q"></p></div>
+  <div class="dp-sec"><h3>Sources</h3><div data-in="src"></div></div>
+  <div class="dp-sec"><h3>Opinions</h3><div data-in="shitot"></div></div>
+  <div class="dp-sec dp-box"><h3>In practice</h3><p data-in="psak"></p></div>
+  <div class="dp-sec" data-opt><h3>Notes</h3><p data-in="notes"></p></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">This is a template for organizing your study. The halachic ruling belongs to whoever signs it, and for practice ask your rabbi.</p>
+  <p class="disclaimer">The summary is saved on your phone. Part of <a class="gold" href="/kodesh/">Kodesh tools (Hebrew)</a>. Want another template? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A template for summarizing a halachic topic</h2>
+  <p>Fill in the topic, question, sources, opinions, practical conclusion and notes, and get a tidy, designed page: for a class, exam review or sending to your chavruta (study partner).</p>
+  <h3>For print and WhatsApp</h3>
+  <p>Four designs, including a white one that saves ink. Print or save as PDF, send on WhatsApp or copy as text. Want the full text of the sources? <a class="gold" href="/kodesh/mekorot/en/">Jewish source finder</a> brings it.</p>
+  <p>This is a template for organizing your study. The ruling belongs to whoever signs it, and for any practical question ask your rabbi. The summary is saved on your phone.</p>
+  <h3>The order of the summary</h3>
+  <p>One clear question at the top. Then the sources in order, from the Gemara through the Rishonim to the Shulchan Aruch. Next the opinions, one per line, and at the end "In practice". Whatever is still unclear goes into "Notes and open questions", to return to later.</p>
+  <h3>Who it’s for</h3>
+  <p>For kollel and yeshiva students summarizing a topic before a rabbinate exam, for a rabbi preparing a halacha class, and for a chavruta that wants a shared page. When the summary follows a fixed template, it is easy to compare topics and review them.</p>
+  <h3>Good to know</h3>
+  <p>This is a template for organizing your thinking, not a halachic ruling. Ask your rabbi for the practical decision. To bring the full text of the sources, use the source sheet.</p>
+  <h3>Free, for the benefit of the public</h3>
+  <p>There is no payment, subscription or ads here, and no need to sign up. The page was built so that anyone can use it easily, from a phone or computer. If it helped you, share it with your community or family.</p>
+  <h3>From source to conclusion, in a fixed order</h3>
+  <p>The summary is built the way we learn: the question, the source in the Gemara, the Rishonim, the Shulchan Aruch and the later authorities, and finally the practical conclusion as the rabbi writes it. A fixed order helps you review the topic before an exam and send it to your chavruta. The tool does not rule; it arranges what the rabbi wrote into a tidy page to print and an image for WhatsApp.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you summarize a halachic topic?</summary><p>Question, sources, opinions and practice. The template arranges them on one page.</p></details>
+  <details><summary>Can I print it?</summary><p>Yes, print it or save it as a PDF.</p></details>
+  <details><summary>Does the tool give halachic rulings?</summary><p>No. It is a template for organizing study. For practice ask your rabbi.</p></details>
+  <details><summary>Is the summary saved?</summary><p>Yes, on your phone.</p></details>
+  <details><summary>How do you write a summary of a halachic topic?</summary><p>Write the question, arrange the sources in order, set out the opinions, and finally write what is done in practice and what remains open. The template on this page turns it into a designed sheet.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

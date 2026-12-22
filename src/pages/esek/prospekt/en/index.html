@@ -1,0 +1,72 @@
+<!--meta {
+ "site": "esek",
+ "nav": "prospekt",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "esek_prospekt_en",
+ "title": "Free Flyer Maker: Business Flyers and Brochures",
+ "description": "Free flyer maker for a business or project: fill in a short form and get a designed flyer or brochure with a QR code to download, share or save as PDF.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mizam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a brochure myself for free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fill in a name, a description and benefits, pick colors, and download an image or PDF. No sign-up and no payment.\"}}, {\"@type\": \"Question\", \"name\": \"How much does brochure design cost?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Here it is free. With a designer the price varies with the scope, so ask for a quote in advance.\"}}, {\"@type\": \"Question\", \"name\": \"Can I save it as a PDF?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Press Print and choose “Save as PDF” in the window.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add a logo and a QR code?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You can pick an icon, and add a link that becomes a QR code at the bottom of the page.\"}}, {\"@type\": \"Question\", \"name\": \"Does it suit a nonprofit or a chesed (kindness) project too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The first example on the page is exactly such a project.\"}}, {\"@type\": \"Question\", \"name\": \"Do you keep my information?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Everything stays in your browser.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-en.js\" defer></script><script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/mizam-core-en.js\" defer></script><script src=\"/assets/mizam-prospekt-en.js\" defer></script>",
+ "og_title": "Free flyer maker, in Hebrew and English",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Flyer design",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Free flyer maker: brochures and flyers for your business</h1>
+  <p class="sub">Fill in a short form and the designed page builds itself in front of you. Ready to download, post to your status or print.</p>
+</header>
+<div class="tool">
+<form class="k-form lead-form" onsubmit="return false">
+<span class="mz-label" id="pr-tpl-l">Start from a ready template</span><div class="mz-picks" id="pr-tpl" role="group" aria-labelledby="pr-tpl-l"></div>
+<div class="field"><label for="pr-logo">Have a logo? Upload it (it stays with you)</label><input id="pr-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="pr-logo-x" hidden>Remove the logo</button></div>
+<div class="es-row"><div class="field"><label for="pr-name">Business or project name</label><input id="pr-name" type="text" maxlength="30" placeholder="" value="הבית הפתוח"></div><div class="field"><label for="pr-slogan">Line under the name</label><input id="pr-slogan" type="text" maxlength="60" placeholder="" value="מקום חם לכל אחד ואחת"></div></div>
+<div class="field"><label for="pr-about">About the project in a few sentences</label><textarea id="pr-about" rows="3" maxlength="260" placeholder="">We are opening a house in the neighborhood for anyone who needs a warm meal, a listening ear and good company. Volunteers of all ages are welcome to join.</textarea></div>
+<div class="es-row"><div class="field"><label for="pr-b1">Benefit 1</label><input id="pr-b1" type="text" maxlength="60" placeholder="" value="ארוחה חמה פעמיים בשבוע"></div><div class="field"><label for="pr-b2">Benefit 2</label><input id="pr-b2" type="text" maxlength="60" placeholder="" value="בלי הרשמה ובלי תשלום"></div></div><div class="es-row"><div class="field"><label for="pr-b3">Benefit 3</label><input id="pr-b3" type="text" maxlength="60" placeholder="" value="צוות מתנדבים מלווה"></div><div class="field"><label for="pr-b4">Benefit 4</label><input id="pr-b4" type="text" maxlength="60" placeholder="" value="כניסה נגישה לכולם"></div></div>
+<div class="es-row"><div class="field"><label for="pr-cta">Call to action</label><input id="pr-cta" type="text" maxlength="30" placeholder="" value="בואו להצטרף!"></div><div class="field"><label for="pr-contact">Phone, address or email</label><input id="pr-contact" type="text" maxlength="70" placeholder="" value="050-0000000 · רחוב הגפן 3"></div></div>
+<div class="field"><label for="pr-link">Link (will appear as a QR code)</label><input id="pr-link" type="url" maxlength="200" placeholder="https://" dir="ltr"></div>
+<div class="field"><label for="pr-size">Size</label><select id="pr-size"><option value="a4">A4 page (for printing)</option><option value="story">Portrait (status)</option><option value="square">Square (groups, post)</option></select></div>
+<span class="mz-label" id="pr-pals-l">Colors</span><div class="mz-picks" id="pr-pals" role="group" aria-labelledby="pr-pals-l"></div>
+<span class="mz-label" id="pr-icons-l">Icon</span><div class="mz-picks" id="pr-icons" role="group" aria-labelledby="pr-icons-l"></div>
+<span class="mz-label" id="pr-look-l">Benefits layout</span><div class="mz-picks" id="pr-look" role="group" aria-labelledby="pr-look-l"></div>
+</form>
+<canvas id="pr-canvas" class="mz-canvas" width="1240" height="1754" role="img" aria-label="Brochure preview"></canvas>
+<div class="share-row"><button type="button" class="btn btn-gold btn-sm" id="pr-share"><svg class="ic"><use href="#wa"/></svg> Share</button> <button type="button" class="btn btn-gold btn-sm" id="pr-dl">Download image</button> <button type="button" class="btn btn-line btn-sm" id="pr-print">🖨️ Print / PDF</button></div>
+<p class="mz-label">Same name and same colors, continue with one tap:</p><div class="mz-next"><a class="btn btn-line" href="/esek/animatzia/">🎬 Animation video (Hebrew)</a><a class="btn btn-line" href="/esek/status/">📱 Promo status (Hebrew)</a><a class="btn btn-line" href="/esek/logo/en/">✒️ Logo</a><a class="btn btn-line" href="/esek/tmunat-profil/">🙂 Profile picture (Hebrew)</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">A brochure for a business or project: how to do it right</h2>
+<h3>How to design a business brochure</h3>
+<p>Fill in the form and the page builds as you type: a big name at the top, a line explaining what you are, a few sentences, up to four benefits, a call-to-action button, contact details and a QR code. Download it as an image, share it on WhatsApp, or print it and save it as a PDF. Designing a brochure this way takes a few minutes instead of a few days.</p>
+<h3>What a brochure must include</h3>
+<ul><li><b>A clear headline</b>: the business name and what people get, understood in three seconds.</li><li><b>Three or four benefits</b>, short, in the customer’s language.</li><li><b>Proof</b>: years of experience, number of customers or a short testimonial in the explanation line.</li><li><b>One action</b>: call, sign up or visit.</li><li><b>A way to reach you</b>: phone, address and QR code.</li></ul>
+<h3>Brochure, flyer, leaflet and ad – what is the difference</h3>
+<p><b>A brochure</b> presents a business, project or product in some detail, on one page or in a booklet. <b>A flyer</b> is a short page to hand out, with one message and an offer. <b>A leaflet</b> has more content to read. <b>An ad</b> is an image for publishing online or in a newspaper.</p>
+<p>In this tool the same content fits three sizes: A4 for a printed brochure, portrait for a status, and square for groups. For a sale flyer with a price there is <a class="gold" href="/esek/mivtza/en/">Sale flyer</a>.</p>
+<h3>Writing tips</h3>
+<p>Write in the second person and speak to the reader: “you’ll get”, “come”. Start with the problem or the benefit, not the history of the business. Short sentences. A good benefit is one that can be checked: “Delivery within a day” beats “Excellent service”.</p>
+<p>Before printing, read the page aloud, dial the number you wrote and scan the QR code with your phone.</p>
+<h3>Example: a flyer for a small business starting from zero</h3>
+<p>Say you have opened a home bakery. At the top you write the bakery’s name, and under it one line: “Fresh challahs and pastries, baked that same morning”. In the explanation, say in three sentences who you are, where you started and who it is for: families in the neighborhood, Shabbat hosting and small events. In the benefits write things that can be checked: order by Wednesday evening, neighborhood delivery on Friday, a sugar-free option, and a price known in advance.</p>
+<p>In the call to action write “Order on WhatsApp”, and add the number and a link that turns into a QR code. Anyone holding the page scans it and sends a message without typing anything. After a week, ask your new customers how they found you, and update the wording by what they remember from the page.</p>
+<h3>How to print</h3>
+<p>Press “Print / PDF”, and in the print window choose a printer, or “Save as PDF” to send to a print shop or by email. The file is A4 at 150 dots per inch, which is enough for a handout and for a notice board.</p>
+<h3>Complete your project’s set</h3>
+<p>Start with <a class="gold" href="/esek/logo/en/">a free logo</a>, continue to a <a class="gold" href="/esek/animatzia/">promo video (Hebrew)</a> and to a <a class="gold" href="/esek/tmunat-profil/">Profile picture (Hebrew)</a>. For customers there is <a class="gold" href="/kelim/mismach/hatzaat-mechir/">Price quote (Hebrew)</a>, <a class="gold" href="/esek/qr/en/">Designed QR code</a> and <a class="gold" href="/esek/tfutsa/">a mailing list (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Questions and answers</h2>
+<details><summary>How do I make a brochure myself for free?</summary><p>Fill in a name, a description and benefits, pick colors, and download an image or PDF. No sign-up and no payment.</p></details>
+<details><summary>How much does brochure design cost?</summary><p>Here it is free. With a designer the price varies with the scope, so ask for a quote in advance.</p></details>
+<details><summary>Can I save it as a PDF?</summary><p>Yes. Press Print and choose “Save as PDF” in the window.</p></details>
+<details><summary>Can I add a logo and a QR code?</summary><p>You can pick an icon, and add a link that becomes a QR code at the bottom of the page.</p></details>
+<details><summary>Does it suit a nonprofit or a chesed (kindness) project too?</summary><p>Yes. The first example on the page is exactly such a project.</p></details>
+<details><summary>Do you keep my information?</summary><p>No. Everything stays in your browser.</p></details>
+</section>
+<!--/seo-txt-->

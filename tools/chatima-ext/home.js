@@ -6,7 +6,7 @@
     ['✉', 'ג׳ימייל', 'https://mail.google.com/'], ['📅', 'יומן', 'https://calendar.google.com/'], ['📁', 'דרייב', 'https://drive.google.com/'],
     ['📄', 'מסמך חדש', 'https://docs.new'], ['📊', 'גיליון חדש', 'https://sheets.new'], ['🖼', 'תמונות', 'https://photos.google.com/'],
     ['👥', 'אנשי קשר', 'https://contacts.google.com/'], ['💬', 'ווטסאפ ווב', 'https://web.whatsapp.com/'], ['▶', 'יוטיוב', 'https://www.youtube.com/'],
-    ['🗺', 'מפות', 'https://www.google.com/maps'], ['📁', 'הקבצים שלי', 'files.html'], ['📝', 'פתקים', 'notes.html'], ['🧹', 'לפנות מקום בגוגל', 'panui.html'], ['🧰', 'הכלים של גילעד', 'https://hakelim.com/kelim/?utm_source=tosaf_home'], ['🗂', 'הכרטיסיות שלי', 'tabs.html']
+    ['🗺', 'מפות', 'https://www.google.com/maps'], ['📁', 'הקבצים שלי', 'files.html'], ['📝', 'פתקים', 'notes.html'], ['🧹', 'לפנות מקום בגוגל', 'panui.html'], ['🧰', 'הכלים של גילעד רחמים', 'https://hakelim.com/kelim/?utm_source=tosaf_home'], ['🗂', 'הכרטיסיות שלי', 'tabs.html']
   ];
   var mine = [], editing = false;
 

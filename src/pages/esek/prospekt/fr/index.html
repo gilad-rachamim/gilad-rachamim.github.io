@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "esek",
+ "nav": "prospekt",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "esek_prospekt_fr",
+ "title": "Créer un flyer gratuit et un prospectus pro | Outils pro",
+ "description": "Créer un flyer gratuit pour votre activité : remplissez un court formulaire et recevez un flyer avec code QR, à partager ou imprimer en PDF.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mizam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment faire un flyer soi-même gratuitement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Remplissez le nom, l'explication et les atouts, choisissez les couleurs, puis téléchargez une image ou un PDF. Sans inscription ni paiement.\"}}, {\"@type\": \"Question\", \"name\": \"Combien coûte la création d'un flyer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ici c'est gratuit. Chez un graphiste, le prix varie selon le projet : demandez un devis à l'avance.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on enregistrer en PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Touchez « Imprimer / PDF » et choisissez dans la fenêtre « Enregistrer au format PDF ».\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on ajouter un logo et un code QR ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vous pouvez choisir un symbole et ajouter un lien qui devient un code QR en bas de page.\"}}, {\"@type\": \"Question\", \"name\": \"Cela convient-il aussi à une association ou à un projet de bienfaisance ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le premier exemple de la page est justement un projet de ce type.\"}}, {\"@type\": \"Question\", \"name\": \"Les informations sont-elles conservées chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout reste dans votre navigateur.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-fr.js\" defer></script><script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" defer></script><script src=\"/assets/mizam-core-fr.js\" defer></script><script src=\"/assets/mizam-prospekt-fr.js\" defer></script>",
+ "og_title": "Créer un flyer gratuit, en français",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Création de flyer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Créer un flyer gratuit : prospectus pour votre activité</h1>
+  <p class="sub">Remplissez un court formulaire et la page se construit sous vos yeux. À télécharger, publier en statut ou imprimer.</p>
+</header>
+<div class="tool">
+<form class="k-form lead-form" onsubmit="return false">
+<span class="mz-label" id="pr-tpl-l">Partir d'un modèle prêt à l'emploi à l'emploi</span><div class="mz-picks" id="pr-tpl" role="group" aria-labelledby="pr-tpl-l"></div>
+<div class="field"><label for="pr-logo">Vous avez un logo ? Importez-le (il reste chez vous)</label><input id="pr-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="pr-logo-x" hidden>Retirer le logo</button></div>
+<div class="es-row"><div class="field"><label for="pr-name">Nom de l'entreprise ou du projet</label><input id="pr-name" type="text" maxlength="30" placeholder="" value="הבית הפתוח"></div><div class="field"><label for="pr-slogan">Ligne sous le nom</label><input id="pr-slogan" type="text" maxlength="60" placeholder="" value="מקום חם לכל אחד ואחת"></div></div>
+<div class="field"><label for="pr-about">Le projet en quelques phrases</label><textarea id="pr-about" rows="3" maxlength="260" placeholder="">Nous ouvrons dans le quartier une maison pour ceux qui ont besoin d'un repas chaud, d'une oreille attentive et de bonne compagnie. Les bénévoles de tous âges sont les bienvenus.</textarea></div>
+<div class="es-row"><div class="field"><label for="pr-b1">Atout 1</label><input id="pr-b1" type="text" maxlength="60" placeholder="" value="ארוחה חמה פעמיים בשבוע"></div><div class="field"><label for="pr-b2">Atout 2</label><input id="pr-b2" type="text" maxlength="60" placeholder="" value="בלי הרשמה ובלי תשלום"></div></div><div class="es-row"><div class="field"><label for="pr-b3">Atout 3</label><input id="pr-b3" type="text" maxlength="60" placeholder="" value="צוות מתנדבים מלווה"></div><div class="field"><label for="pr-b4">Atout 4</label><input id="pr-b4" type="text" maxlength="60" placeholder="" value="כניסה נגישה לכולם"></div></div>
+<div class="es-row"><div class="field"><label for="pr-cta">Appel à l'action</label><input id="pr-cta" type="text" maxlength="30" placeholder="" value="בואו להצטרף!"></div><div class="field"><label for="pr-contact">Téléphone, adresse ou e-mail</label><input id="pr-contact" type="text" maxlength="70" placeholder="" value="050-0000000 · רחוב הגפן 3"></div></div>
+<div class="field"><label for="pr-link">Lien (affiché en code QR)</label><input id="pr-link" type="url" maxlength="200" placeholder="https://" dir="ltr"></div>
+<div class="field"><label for="pr-size">Format</label><select id="pr-size"><option value="a4">Page A4 (à imprimer)</option><option value="story">Vertical (statut)</option><option value="square">Carré (groupes, publication)</option></select></div>
+<span class="mz-label" id="pr-pals-l">Couleurs</span><div class="mz-picks" id="pr-pals" role="group" aria-labelledby="pr-pals-l"></div>
+<span class="mz-label" id="pr-icons-l">Symbole</span><div class="mz-picks" id="pr-icons" role="group" aria-labelledby="pr-icons-l"></div>
+<span class="mz-label" id="pr-look-l">Disposition des atouts</span><div class="mz-picks" id="pr-look" role="group" aria-labelledby="pr-look-l"></div>
+</form>
+<canvas id="pr-canvas" class="mz-canvas" width="1240" height="1754" role="img" aria-label="Aperçu du flyer"></canvas>
+<div class="share-row"><button type="button" class="btn btn-gold btn-sm" id="pr-share"><svg class="ic"><use href="#wa"/></svg> Partager</button> <button type="button" class="btn btn-gold btn-sm" id="pr-dl">Télécharger l'image</button> <button type="button" class="btn btn-line btn-sm" id="pr-print">🖨️ Imprimer / PDF</button></div>
+<p class="mz-label">Même nom et mêmes couleurs, continuez en un clic :</p><div class="mz-next"><a class="btn btn-line" href="/esek/animatzia/">🎬 Vidéo animée (en hébreu)</a><a class="btn btn-line" href="/esek/status/fr/">📱 Statut à publier</a><a class="btn btn-line" href="/esek/logo/fr/">✒️ Logo</a><a class="btn btn-line" href="/esek/tmunat-profil/fr/">🙂 Photo de profil</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Flyer pour entreprise et projet : la bonne méthode</h2>
+<h3>Comment créer le flyer de son activité</h3>
+<p>Remplissez le formulaire et la page se construit pendant que vous tapez : le nom en grand en haut, une ligne qui dit ce que vous êtes, quelques phrases, jusqu'à quatre atouts, un bouton d'appel à l'action, les coordonnées et un code QR. Téléchargez en image, partagez sur WhatsApp, ou imprimez et enregistrez en PDF. Un tel prospectus prend quelques minutes au lieu de plusieurs jours.</p>
+<h3>Ce qu'un flyer doit contenir</h3>
+<ul><li><b>Un titre clair</b>: le nom de l'entreprise et ce qu'on y obtient, compris en trois secondes.</li><li><b>Trois ou quatre atouts</b>, courts, dans les mots du client.</li><li><b>Une preuve</b>: l'ancienneté, le nombre de clients ou un court avis dans la ligne d'explication.</li><li><b>Une seule action</b>: appeler, s'inscrire ou venir.</li><li><b>Un moyen de vous joindre</b>: téléphone, adresse et code QR.</li></ul>
+<h3>Prospectus, flyer, dépliant et annonce : quelle différence</h3>
+<p><b>Le prospectus</b> présente une entreprise, un projet ou un produit de façon assez détaillée, sur une page ou en livret. <b>Le flyer</b> est un document court à distribuer, avec un seul message et une offre. <b>Le dépliant</b> contient davantage de texte à lire. <b>L'annonce</b> est une image publiée en ligne ou dans un journal.</p>
+<p>Dans cet outil, le même contenu convient à trois formats : A4 pour un prospectus imprimé, vertical pour le statut et carré pour les groupes. Pour une affiche promo avec un prix, il y a l' <a class="gold" href="/esek/mivtza/fr/">affiche promo</a>.</p>
+<h3>Conseils de rédaction</h3>
+<p>Adressez-vous directement au lecteur : « vous recevrez », « venez ». Commencez par le problème ou le bénéfice, pas par l'histoire de l'entreprise. Des phrases courtes. Un bon atout est vérifiable : « Livraison en un jour » vaut mieux que « Excellent service ».</p>
+<p>Avant d'imprimer, lisez la page à voix haute, appelez le numéro indiqué et scannez le code QR avec un téléphone.</p>
+<h3>Exemple : le flyer d'une petite entreprise qui démarre</h3>
+<p>Imaginons que vous lanciez une boulangerie à domicile. En haut, écrivez son nom et, dessous, une ligne : « Hallot et pâtisseries fraîches, cuites le matin même ». Dans le texte, dites en trois phrases qui vous êtes, comment vous avez commencé et à qui cela convient : familles du quartier, repas de Chabbat et petites réceptions. Dans les atouts, notez des choses vérifiables : commande jusqu'au mercredi soir, livraison dans le quartier le vendredi, option sans sucre et prix connu d'avance.</p>
+<p>Dans l'appel à l'action, écrivez « Commandes sur WhatsApp », ajoutez le numéro et un lien qui devient un code QR. La personne qui tient le flyer scanne et envoie un message sans rien taper. Une semaine plus tard, demandez aux nouveaux clients comment ils vous ont trouvés, et ajustez le texte selon ce qu'ils ont retenu du flyer.</p>
+<h3>Comment imprimer</h3>
+<p>Touchez « Imprimer / PDF » et, dans la fenêtre d'impression, choisissez une imprimante ou « Enregistrer au format PDF » pour l'envoyer à un imprimeur ou par e-mail. Le fichier est au format A4 à 150 points par pouce, ce qui suffit pour une feuille et pour un panneau d'affichage.</p>
+<h3>Complétez le kit de votre projet</h3>
+<p>Commencez par la<a class="gold" href="/esek/logo/fr/">création de logo gratuite</a>, continuez avec une<a class="gold" href="/esek/animatzia/">vidéo de présentation (en hébreu)</a> et une<a class="gold" href="/esek/tmunat-profil/fr/">photo de profil</a>. Pour vos clients, il y a le <a class="gold" href="/kelim/mismach/hatzaat-mechir/">devis (en hébreu)</a>, <a class="gold" href="/esek/qr/fr/">QR code personnalisé</a> et la<a class="gold" href="/esek/tfutsa/">liste de diffusion (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Modèles de flyer prêts à adapter</h2>
+<p>Pour ne pas partir d'une page blanche, choisissez un modèle : boulangerie maison, artisan, cours ou atelier, gma'h (caisse de prêts gratuits) et bienfaisance, ou groupe de voisins. Le formulaire se remplit avec un exemple complet, couleur et symbole compris. Remplacez chaque ligne par vos propres informations et effacez les atouts dont vous n'avez pas besoin : la mise en page s'ajuste au nombre restant.</p>
+<h3>Cartes ou liste</h3>
+<p>Les atouts peuvent s'afficher en cartes, qui attirent l'œil quand les phrases sont très courtes, ou en liste, plus confortable quand elles sont un peu longues. Essayez les deux et comparez dans l'aperçu avant de télécharger.</p>
+<h3>Le code QR</h3>
+<p>Collez dans le champ « Lien » l'adresse de votre site, de votre groupe ou de votre page de commande : un code QR apparaît au bas du flyer. Scannez-le vous-même avant d'imprimer pour vérifier qu'il ouvre bien la bonne page. Sans lien, la place est laissée à vos coordonnées.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Questions fréquentes</h2>
+<details><summary>Comment faire un flyer soi-même gratuitement ?</summary><p>Remplissez le nom, l'explication et les atouts, choisissez les couleurs, puis téléchargez une image ou un PDF. Sans inscription ni paiement.</p></details>
+<details><summary>Combien coûte la création d'un flyer ?</summary><p>Ici c'est gratuit. Chez un graphiste, le prix varie selon le projet : demandez un devis à l'avance.</p></details>
+<details><summary>Peut-on enregistrer en PDF ?</summary><p>Oui. Touchez « Imprimer / PDF » et choisissez dans la fenêtre « Enregistrer au format PDF ».</p></details>
+<details><summary>Peut-on ajouter un logo et un code QR ?</summary><p>Vous pouvez choisir un symbole et ajouter un lien qui devient un code QR en bas de page.</p></details>
+<details><summary>Cela convient-il aussi à une association ou à un projet de bienfaisance ?</summary><p>Oui. Le premier exemple de la page est justement un projet de ce type.</p></details>
+<details><summary>Les informations sont-elles conservées chez vous ?</summary><p>Non. Tout reste dans votre navigateur.</p></details>
+</section>
+<!--/seo-txt-->

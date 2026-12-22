@@ -1,0 +1,120 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machol_tashbetz_fr",
+ "title": "Générateur de mots croisés gratuit à imprimer | Gilad Rachamim",
+ "description": "Générateur de mots croisés en hébreu ou en anglais : écrivez mots et définitions ou choisissez un thème, la grille se construit seule. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machol.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment préparer soi-même une grille de mots croisés ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez sur chaque ligne un mot, un tiret et la définition, ou choisissez un thème prêt à l’emploi, puis cliquez sur « Construire la grille ». Les mots se placent tout seuls de façon à se croiser, avec les numéros et les définitions à l’horizontale et à la verticale. Vous pouvez résoudre la grille à l’écran, l’imprimer ou l’enregistrer en PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire si un mot n’est pas entré dans la grille ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un mot n’entre que s’il a une lettre en commun avec un autre mot. Cliquez sur « Autre disposition », choisissez une grille plus grande ou ajoutez d’autres mots du thème. Les mots qui n’ont pas trouvé place apparaissent dans un message au-dessus de la grille.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on faire des mots croisés en anglais ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Écrivez les mots en anglais et les définitions en hébreu (ou en anglais) : la grille se construit de gauche à droite. Les thèmes prêts à l’emploi contiennent des listes de mots anglais pour enfants, avec la traduction comme définition.\"}}, {\"@type\": \"Question\", \"name\": \"Comment envoyer la grille aux élèves ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur « Envoyer pour résoudre sur téléphone » et envoyez le lien par WhatsApp ou par e-mail. Chaque élève l’ouvre et résout la grille sur son téléphone, avec vérification et indice, sans inscription. Toute la grille est enregistrée dans le lien.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une page de solution ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. À l’impression et dans le PDF, une page de solution est ajoutée, avec la grille complète et la liste des réponses classées par numéro. Vous pouvez la désactiver dans les réglages. À l’écran, vous disposez de « Vérifier », « Une lettre » et « Tout révéler ».\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre mots croisés et tashkhets ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans des mots croisés classiques, la définition décrit directement le mot. Dans un tashkhets (mots croisés de logique), chaque définition est une énigme avec un jeu de mots. Ici, vous préparez vos propres mots croisés classiques, et le site propose aussi un tashkhets quotidien en hébreu, avec une explication pour chaque définition.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machol-banks-fr.js\" defer></script><script src=\"/assets/machol-core-fr.js\" defer></script><script src=\"/assets/machol-tashbetz-fr.js\" defer></script>",
+ "og_title": "Générateur de mots croisés – grille personnalisée gratuite",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Générateur de mots croisés",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Générateur de mots croisés – votre grille personnalisée</h1>
+  <p class="sub">Vos propres mots et définitions, un thème prêt à l’emploi, ou les deux. La grille se construit toute seule, avec numérotation et page de solution. Résolvez-la sur téléphone, imprimez-la ou envoyez-la à la classe. Gratuit, sans inscription.</p>
+</header>
+<div class="tool" id="tb-app">
+  <div class="mc-from mc-sonly" id="tb-from" hidden>
+    <span>🧩 Vous avez reçu une grille</span><b id="tb-from-t">Mots croisés</b>
+    <p class="note">Touchez une case et écrivez. Touchez une seconde fois la même case pour passer de l’horizontal au vertical, et inversement. Tout est enregistré sur le téléphone.</p>
+    <button class="btn btn-line btn-sm" type="button" id="tb-own">🧩 Créer ma grille</button>
+  </div>
+
+  <div class="mc-build">
+    <h2 class="mc-step"><b>1</b> Les mots et les définitions</h2>
+    <div class="mc-box-ui"><div id="tb-words"></div></div>
+    <h2 class="mc-step"><b>2</b> Aspect de la grille</h2>
+    <div class="mc-box-ui">
+      <div class="mc-opts">
+        <div class="field"><label for="tb-size">Taille maximale</label><select id="tb-size"><option value="11">Petite – jusqu’à 11 cases</option><option value="14">Normale – jusqu’à 14</option><option value="18">Grande – jusqu’à 18</option></select></div>
+        <div class="field"><label for="tb-title">Titre <span class="opt">(facultatif)</span></label><input id="tb-title" type="text" maxlength="50" placeholder="Mots croisés de Hanoucca – CM1"></div>
+      </div>
+      <div class="mc-checks">
+        <label><input type="checkbox" id="tb-bankon"> Banque de mots sous la grille (pour les petits)</label>
+        <label><input type="checkbox" id="tb-ans"> Page de solution à l’impression</label>
+      </div>
+    </div>
+    <button class="btn btn-gold btn-block mc-make" type="button" id="tb-make">🧩 Construire la grille</button>
+  </div>
+
+  <div id="tb-play" hidden>
+    <h2 class="mc-step mc-build"><b>3</b> La grille est prête</h2>
+    <p class="mc-sum" id="tb-sum"></p>
+    <div class="mc-warn" id="tb-miss" hidden></div>
+    <div class="tb-now" id="tb-now" aria-live="polite"></div>
+    <div class="tb-grid" id="tb-grid" role="group"></div>
+    <p class="mc-msg" id="tb-msg" aria-live="polite"></p>
+    <div class="mc-acts">
+      <button class="btn btn-line btn-sm" type="button" id="tb-check">✓ Vérifier</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-hint">💡 Une lettre</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-reveal">Tout révéler</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-clear">Effacer</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-new">🔀 Autre disposition</button>
+    </div>
+    <div class="tb-clues" id="tb-clues"></div>
+    <div class="tb-bank" id="tb-bank" hidden></div>
+    <div class="mc-acts">
+      <button class="btn btn-gold btn-sm" type="button" id="tb-print">🖨️ Imprimer</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-pdf">📄 Fichier PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-send"><svg class="ic"><use href="#wa"/></svg> Envoyer pour résoudre sur téléphone</button>
+      <button class="btn btn-line btn-sm" type="button" id="tb-copy">🔗 Copier le lien</button>
+    </div>
+    <div class="mc-build">
+      <h2 class="mc-step"><b>4</b> Voici le rendu sur la page</h2>
+      <div class="mc-prev" id="tb-prev"></div>
+    </div>
+  </div>
+
+  <p class="k-next mc-build">🎯 Autres générateurs : <a class="gold" href="/kelim/chashiva/tifzoret/fr/">Générateur de mots mêlés</a> · <a class="gold" href="/kelim/chashiva/bingo/fr/">Générateur de bingo</a> · <a class="gold" href="/kelim/chashiva/tzviya-misparim/fr/">Coloriage par numéros</a>. Envie d’un défi ? <a class="gold" href="/kelim/chashiva/tashchetz/">Tashkhets quotidien (en hébreu)</a>.</p>
+  <div class="share-row mc-build"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Générateur de mots croisés gratuit : écrivez des mots ou choisissez un thème, la grille se construit seule – à imprimer ou à résoudre sur téléphone :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment créer une grille de mots croisés personnalisée en quelques minutes</h2>
+  <p>Préparer une grille à la main, c’est une heure de travail : placer les mots pour qu’ils se croisent, compter les cases, les numéroter, rédiger les définitions et préparer la page de solution. Le générateur de mots croisés s’occupe tout seul de toute la partie technique. Vous décidez seulement des mots et des définitions ; il les dispose sur la grille pour que les mots partagent des lettres, ajoute les numéros dans l’ordre de lecture et répartit les définitions entre horizontales et verticales. La disposition ne vous plaît pas ? « Autre disposition » reconstruit la grille à partir des mêmes mots.</p>
+  <h3>Mots et définitions : trois façons de faire</h3>
+  <p><b>Je les saisis moi-même :</b> Sur chaque ligne, un mot, un tiret et la définition – par exemple « lion - le roi des animaux ». <b>Par thème :</b> Choisissez un thème prêt à l’emploi (fêtes, animaux, corps humain, espace, personnages de la Bible, métiers, anglais et bien d’autres) et obtenez des mots accompagnés de définitions rédigées pour les enfants, que vous pouvez modifier. <b>Les deux :</b> Écrivez quelques mots de votre choix – même sans définition – et le générateur complète avec des mots du thème et ajoute des définitions aux mots qu’il connaît.</p>
+  <h3>Mots croisés pour enfants à imprimer, avec banque de mots</h3>
+  <p>Pour les jeunes enfants, il est utile d’ajouter une « banque de mots » : la liste de toutes les réponses sous la grille. Ils s’exercent ainsi à lire et à écrire même sans connaître toutes les réponses par cœur. À l’impression, on obtient une page A4 propre : titre, ligne pour le nom et la date, grille, définitions sur deux colonnes et, sur une page séparée, la solution pour l’enseignant ou le parent. Vous pouvez aussi enregistrer un fichier PDF et l’envoyer par WhatsApp.</p>
+  <h3>Mots croisés pour la classe : un lien que chaque élève résout sur son téléphone</h3>
+  <p>Le bouton « Envoyer pour résoudre sur téléphone » crée un lien qui contient toute la grille. L’élève qui l’ouvre ne voit que la grille, la résout en touchant les cases, vérifie ses réponses et reçoit un indice d’une lettre quand il est bloqué. Pas besoin de compte ni d’application, et ce qu’il a écrit reste enregistré sur son appareil. C’est parfait pour les devoirs, la révision avant un contrôle et les activités de fête.</p>
+  <h3>Comment rédiger de bonnes définitions</h3>
+  <p>Une bonne définition est courte, claire et mène à une seule réponse. Pour les petits, mieux vaut des définitions tirées de la vie courante (« fait miaou ») ou une phrase à compléter (« Un grand miracle a eu lieu ___ »). Pour les plus grands, on peut proposer des définitions qui demandent des connaissances vues en cours. N’écrivez pas le mot-réponse dans la définition, et faites attention au nombre de lettres : il apparaît entre parenthèses à côté de chaque définition. Un mot n’a pas trouvé sa place dans la grille ? En général, il n’a aucune lettre en commun avec les autres. Ajoutez d’autres mots ou choisissez une grille plus grande.</p>
+  <h3>Mots croisés en anglais</h3>
+  <p>Des mots en anglais avec une définition en hébreu : c’est un excellent moyen de s’exercer au vocabulaire. La grille se construit de gauche à droite, et le thème « Anglais » propose des listes toutes prêtes : couleurs, membres de la famille, école et animaux. Avec les mêmes mots, on peut aussi préparer des <a class="gold" href="/kelim/chashiva/tifzoret/fr/">mots mêlés</a> ou un <a class="gold" href="/kelim/chashiva/bingo/fr/">bingo</a>. Et pour ceux qui aiment les mots croisés à énigmes, il y a le <a class="gold" href="/kelim/chashiva/tashchetz/">tashkhets quotidien (en hébreu)</a> et les<a class="gold" href="/kodesh/chanuka/tashbetz/">mots croisés de Hanoucca (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Ce que fait le générateur de mots croisés, et ses limites</h2>
+<p>Avant de saisir vos mots, voici quelques précisions pratiques tirées du fonctionnement de l’outil, pour obtenir du premier coup une grille réussie.</p>
+<h3>Hébreu et anglais : quelles lettres sont acceptées ?</h3>
+<p>L’outil construit les grilles avec des mots en hébreu ou en lettres latines (A à Z). Les lettres accentuées (é, è, ç, ô…), les chiffres et les signes à l’intérieur d’un mot – espaces, apostrophes, tirets – ne deviennent pas des cases : un mot comme « été » serait réduit à la seule lettre T. Pour des mots français ou anglais, écrivez-les donc sans accent, par exemple « ete » ou « lion ». Les définitions, elles, sont du texte libre : vous pouvez les écrire en français avec tous les accents.</p>
+<h3>Taille de la grille et nombre de mots</h3>
+<p>Trois tailles maximales sont proposées : jusqu’à 11, 14 ou 18 cases de côté. Un mot d’une seule lettre est ignoré, tout comme un mot plus long que la taille maximale choisie. Il faut au moins deux mots pour construire une grille. Si certains mots ne trouvent pas leur place, un message au-dessus de la grille les énumère, et vous pouvez essayer une autre disposition.</p>
+<h3>Résoudre sur téléphone</h3>
+<p>Touchez une case pour la sélectionner : le bandeau affiche le numéro, le sens et la définition du mot en cours, avec son nombre de lettres. « Vérifier » colore en rouge les cases fausses et indique combien de cases restent à remplir ; « Une lettre » donne un indice ; « Tout révéler » affiche les réponses ; « Effacer » recommence. Ce que vous avez écrit reste enregistré sur le téléphone.</p>
+<h3>Imprimer proprement</h3>
+<p>La grille s’imprime sur une page A4 avec un titre, une ligne pour le nom et la date, et les définitions réparties en deux colonnes. Vous pouvez y ajouter la banque de mots sous la grille pour les plus jeunes, ainsi qu’une page de solution pour l’enseignant ou le parent. Le même document peut être enregistré en PDF.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment préparer soi-même une grille de mots croisés ?</summary><p>Écrivez sur chaque ligne un mot, un tiret et la définition, ou choisissez un thème prêt à l’emploi, puis cliquez sur « Construire la grille ». Les mots se placent tout seuls de façon à se croiser, avec les numéros et les définitions à l’horizontale et à la verticale. Vous pouvez résoudre la grille à l’écran, l’imprimer ou l’enregistrer en PDF.</p></details>
+  <details><summary>Que faire si un mot n’est pas entré dans la grille ?</summary><p>Un mot n’entre que s’il a une lettre en commun avec un autre mot. Cliquez sur « Autre disposition », choisissez une grille plus grande ou ajoutez d’autres mots du thème. Les mots qui n’ont pas trouvé place apparaissent dans un message au-dessus de la grille.</p></details>
+  <details><summary>Peut-on faire des mots croisés en anglais ?</summary><p>Oui. Écrivez les mots en anglais et les définitions en hébreu (ou en anglais) : la grille se construit de gauche à droite. Les thèmes prêts à l’emploi contiennent des listes de mots anglais pour enfants, avec la traduction comme définition.</p></details>
+  <details><summary>Comment envoyer la grille aux élèves ?</summary><p>Cliquez sur « Envoyer pour résoudre sur téléphone » et envoyez le lien par WhatsApp ou par e-mail. Chaque élève l’ouvre et résout la grille sur son téléphone, avec vérification et indice, sans inscription. Toute la grille est enregistrée dans le lien.</p></details>
+  <details><summary>Y a-t-il une page de solution ?</summary><p>Oui. À l’impression et dans le PDF, une page de solution est ajoutée, avec la grille complète et la liste des réponses classées par numéro. Vous pouvez la désactiver dans les réglages. À l’écran, vous disposez de « Vérifier », « Une lettre » et « Tout révéler ».</p></details>
+  <details><summary>Quelle est la différence entre mots croisés et tashkhets ?</summary><p>Dans des mots croisés classiques, la définition décrit directement le mot. Dans un tashkhets (mots croisés de logique), chaque définition est une énigme avec un jeu de mots. Ici, vous préparez vos propres mots croisés classiques, et le site propose aussi un tashkhets quotidien en hébreu, avec une explication pour chaque définition.</p></details>
+</section>
+<!--/seo-txt-->

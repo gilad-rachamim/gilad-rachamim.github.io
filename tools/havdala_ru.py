@@ -16,7 +16,7 @@ OUT = ROOT / "src/pages/kodesh/havdala/ru/index.html"
 
 src = json.loads(SRC.read_text(encoding="utf-8"))
 SF = src["Siddur Sefard, Motzaei Shabbat , Havdala"]["text"]
-NAME = "יְהֹוָה"
+NAME = "יי"
 
 
 def clean(s):

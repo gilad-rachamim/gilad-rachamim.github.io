@@ -35,12 +35,12 @@
           <label class="eh-choice"><input type="radio" name="ok" value="0"> לא נוכל</label>
         </div>
         <div class="field"><label for="g-n">השם שלכם</label><input id="g-n" name="n" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="משפחת לוי"></div>
-        <div class="field" id="g-cwrap" hidden><label for="g-c">כמה תהיו?</label><input id="g-c" name="c" type="number" min="1" max="30" value="1" inputmode="numeric"></div>
+        <div class="field" id="g-cwrap"><label for="g-c">כמה תגיעו? (כולל ילדים)</label><input id="g-c" name="c" type="number" min="1" max="30" value="1" inputmode="numeric"></div>
         <div class="field"><label for="g-note">הערה <span class="opt">(לא חובה)</span></label><input id="g-note" name="note" type="text" maxlength="200" placeholder="למשל: מנה צמחונית, נגיע אחרי החופה"></div>
         <div class="hp" aria-hidden="true"><label>אל תמלאו <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="eh-err" id="g-err" hidden></p>
         <button class="btn btn-gold btn-block" type="submit">שליחת התשובה</button>
-        <p class="eh-hint">השם והתשובה נראים רק לבעלי השמחה, ונמחקים מעצמם 30 יום אחרי האירוע.</p>
+        <p class="eh-hint">השם והתשובה נראים רק לבעלי השמחה. הם, פרטי האירוע ותמונת ההזמנה נמחקים מעצמם 30 יום אחרי האירוע.</p>
       </form>
       <div id="g-done" hidden><p class="eh-done" id="g-done-txt"></p><button class="btn btn-line" type="button" id="g-edit">לשנות את התשובה</button></div>
     </div>
@@ -52,7 +52,7 @@
       <a class="btn btn-line" id="g-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> ליומן גוגל</a>
       <a class="btn btn-line" id="g-ics" href="#" download="hazmana.ics"><svg class="ic"><use href="#cal"/></svg> ליומן בטלפון</a>
     </div>
-    <p class="eh-credit">רוצים הזמנה כזאת לשמחה שלכם? בחינם, בלי הרשמה: <a id="g-credit" href="/kelim/eruim/hazmana/">למחולל ההזמנות ←</a></p>
+    <p class="eh-credit">הזמנה זו נבנתה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד בלי כוונת רווח. מכינים בחינם: <a id="g-credit" href="/kelim/eruim/hazmana/">למחולל ההזמנות ←</a></p>
   </div>
   <div id="eh-missing" class="panel" hidden>
     <h2>הקישור לא שלם</h2>

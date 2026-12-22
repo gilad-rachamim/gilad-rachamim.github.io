@@ -148,6 +148,9 @@ def esc(s): return html.escape(s, quote=False)
 out = []
 for k, t, short, items in EVENTS:
     out.append(f'<section class="grp" id="{k}" data-ev="{k}" aria-labelledby="{k}-h">\n  <h2 id="{k}-h">{t}</h2>')
+    more = {"chatuna": ("chatuna", "ברכות לחתונה"), "barmitzva": ("bar-mitzva", "ברכות לבר מצווה"), "batmitzva": ("bat-mitzva", "ברכה לבת מצווה")}.get(k)
+    if more:
+        out.append(f'  <p><a class="gold" href="/kodesh/brachot/{more[0]}/">עוד {more[1]} לפי מי שמברך ←</a></p>')
     if k == "nichum":
         out.append('  <p class="lead2">בבית האבל לא אומרים "שלום" ולא מברכים במזל טוב. בצאתכם אומרים את הנוסח הקבוע: באשכנז "המקום ינחם...", ובעדות המזרח "מן השמיים תנוחמו". בהודעה כתובה אפשר להוסיף מילה אישית.</p>')
     for i, (st, b) in enumerate(items, 1):

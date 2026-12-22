@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "nefesh",
+ "nav": "hayom",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "hayom_fr",
+ "title": "Journal de gratitude en plus simple : une chose par jour | Les outils de Gilad Rachamim",
+ "description": "Journal de gratitude en version légère : une seule chose importante aujourd’hui et un premier petit pas. Gratuit, gardé uniquement sur votre téléphone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Pourquoi une seule chose ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que, quand la tête est pleine, une longue liste pèse. Une seule chose, on peut la commencer.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on recevoir un rappel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, un seul rappel dans l’agenda, à l’heure choisie.\"}}, {\"@type\": \"Question\", \"name\": \"Et si je n’y suis pas arrivé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ce n’est pas grave. Le lendemain, vous pouvez continuer avec la même chose.\"}}, {\"@type\": \"Question\", \"name\": \"Quelqu’un voit-il ce que j’écris ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout est gardé uniquement sur votre téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire quand on a trop de choses en tête ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez une seule chose pour aujourd’hui et écrivez le plus petit pas pour la commencer. Tout le reste peut attendre demain.\"}}, {\"@type\": \"Question\", \"name\": \"Cela convient-il aussi aux journées particulièrement difficiles ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Un jour difficile, l’essentiel peut être tout petit, comme sortir prendre l’air cinq minutes. Si les journées difficiles continuent, il est bon d’en parler à un professionnel.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hitkadmut-fr.js\" defer></script>",
+ "og_title": "Journal de gratitude en plus simple : l’essentiel du jour",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "L’essentiel du jour",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Journal de gratitude en plus simple : l’essentiel du jour</h1>
+  <p class="sub">Une seule chose. Pas dix. Quand la tête est pleine, il suffit de savoir ce qui compte le plus, et le premier petit pas.</p>
+</header>
+
+<div class="tool" id="focus">
+  <p class="hk-strip" data-hk="hayom" data-gentle="1" data-tool="hayom" hidden></p>
+  <div class="tip" id="f-yesterday" hidden style="margin-bottom:1rem">
+    <p>Hier, l’essentiel était : <b id="f-yesterday-what"></b>. Ce n’est pas grave si ce n’est pas encore fait.</p>
+    <button class="btn btn-line btn-sm" type="button" id="f-carry" style="margin-top:.5rem">Le reprendre aujourd’hui</button>
+  </div>
+
+  <form id="focus-form" class="lead-form panel">
+    <div class="field"><label for="f-in">Quelle est la chose qui compte le plus aujourd’hui ?</label>
+      <input id="f-in" type="text" maxlength="90" required placeholder="Par exemple : appeler la koupat holim"></div>
+    <div class="field"><label for="f-step">Quel est le plus petit pas pour commencer ? <span class="opt">(facultatif)</span></label>
+      <input id="f-step" type="text" maxlength="90" placeholder="Par exemple : trouver le numéro et poser le téléphone à côté"></div>
+    <button class="big-btn" type="submit">C’est la chose du jour</button>
+    <p class="note">Juste une chose. Tout le reste peut attendre, et c’est très bien.</p>
+  </form>
+
+  <div class="focus-card" id="focus-card" hidden aria-live="polite">
+    <div class="lbl">🎯 L’essentiel du jour</div>
+    <div class="what" id="f-what"></div>
+    <div class="next" id="f-next"></div>
+    <div class="btn-row two">
+      <button class="big-btn calm" type="button" id="f-done">C’est fait ✓</button>
+      <button class="big-btn soft" type="button" id="f-change">Modifier</button>
+    </div>
+    <button class="linkish" type="button" id="f-undo" hidden style="margin-top:.8rem">Pas encore, remettre</button>
+  </div>
+  <div id="f-hk" hidden></div>
+
+  <div id="f-remind-wrap" class="edit-box" style="margin-top:1rem">
+    <p style="font-weight:700;color:var(--cream)">Un rappel discret, une seule fois</p>
+    <p class="note">Choisissez une heure, et cela s’ajoute à votre agenda avec une alerte.</p>
+    <div class="field" style="margin-top:.5rem"><label for="f-time">À quelle heure vous le rappeler ?</label><input id="f-time" type="time" value="18:00"></div>
+    <div class="btn-row two">
+      <a class="btn btn-gold" href="#" id="f-gcal" target="_blank" rel="noopener">Google Agenda</a>
+      <button class="btn btn-line" type="button" id="f-ics">Agenda du téléphone (iPhone et tout agenda)</button>
+    </div>
+  </div>
+
+  <section style="margin-top:1.4rem;text-align:center">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem">Votre semaine</h2>
+    <p class="note">✓ le jour où l’essentiel a été fait. Pas de compétition. Juste pour voir que les jours difficiles passent aussi.</p>
+    <div class="week" id="f-week"></div>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>Gardé uniquement sur votre téléphone. Personne ne le voit, pas même moi.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="focus,focus-log" data-name="L’essentiel du jour">Enregistrer une copie dans un fichier</button><button class="linkish" type="button" data-wipe="focus,focus-log">Effacer du téléphone</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Droits des invalides de Tsahal – <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">sur Shikum App</a>, le site de notre partenaire (en hébreu).</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une seule chose importante aujourd’hui, et un premier petit pas</h2>
+  <p>Quand la tête est pleine, il suffit de savoir ce qui compte le plus aujourd’hui. Écrivez une seule chose et, si vous voulez, le plus petit pas pour commencer. Elle reste en haut. Tout le reste peut attendre, et c’est très bien.</p>
+  <h3>Un rappel discret</h3>
+  <p>Choisissez une heure et recevez un seul rappel dans Google Agenda ou dans l’agenda du téléphone. Si la chose d’hier n’est pas encore faite, vous pouvez la reprendre aujourd’hui. Sur la semaine, un signe apparaît chaque jour où l’essentiel a été fait. Pas de compétition.</p>
+  <p>Gardé uniquement sur le téléphone. Personne ne le voit. Voir aussi : <a class="gold" href="/nefesh/koach/">Jauge d’énergie (en hébreu)</a> et<a class="gold" href="/nefesh/yoman/">Journal vocal (en hébreu)</a>.</p>
+</section>
+<section class="k-sec"><h2>Journal de gratitude : et les jours où écrire est trop lourd ?</h2><p>Un journal de gratitude consiste d’ordinaire à noter ce qui a été bon dans la journée. Cet outil prend les choses par un autre bout : le matin, ou quand vous en avez besoin, il vous demande une seule chose importante. Si vous voulez aussi noter un bon moment, le soir, vous pouvez le faire en une ligne dans le <a href="/nefesh/yoman/">journal vocal (en hébreu)</a>. Pas besoin de belles phrases : un café chaud, un appel, un quart d’heure au calme suffisent. Et un jour sans rien à écrire n’est pas un échec.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Pourquoi une seule chose ?</summary><p>Parce que, quand la tête est pleine, une longue liste pèse. Une seule chose, on peut la commencer.</p></details>
+  <details><summary>Peut-on recevoir un rappel ?</summary><p>Oui, un seul rappel dans l’agenda, à l’heure choisie.</p></details>
+  <details><summary>Et si je n’y suis pas arrivé ?</summary><p>Ce n’est pas grave. Le lendemain, vous pouvez continuer avec la même chose.</p></details>
+  <details><summary>Quelqu’un voit-il ce que j’écris ?</summary><p>Non. Tout est gardé uniquement sur votre téléphone.</p></details>
+  <details><summary>Que faire quand on a trop de choses en tête ?</summary><p>Choisissez une seule chose pour aujourd’hui et écrivez le plus petit pas pour la commencer. Tout le reste peut attendre demain.</p></details>
+  <details><summary>Cela convient-il aussi aux journées particulièrement difficiles ?</summary><p>Oui. Un jour difficile, l’essentiel peut être tout petit, comme sortir prendre l’air cinq minutes. Si les journées difficiles continuent, il est bon d’en parler à un professionnel.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:L’essentiel du jour : une seule chose, sans longues listes, avec un premier petit pas. Outil gratuit}} {{N:join}}

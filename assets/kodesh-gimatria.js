@@ -22,7 +22,7 @@
   var VAL = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400];
   var FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
   var BIG = { 'ך': 500, 'ם': 600, 'ן': 700, 'ף': 800, 'ץ': 900 };
-  var NAMES = { reg: 'מספר הכרחי', big: 'סופיות גדולות', small: 'מספר קטן' };
+  var NAMES = { reg: 'מספר הכרחי', big: 'סופיות גדולות', small: 'מספר קטן', ord: 'מספר סדורי', atb: 'אתבש' };
   // הדף באנגלית (/kodesh/gimatria/en/) מגדיר window.GM_L עם הטקסטים באנגלית ושמות הספרים. בלי GM_L הכול נשאר בעברית.
   var EN = IN_WORKER ? null : window.GM_L || null;
   if (EN) { NAMES = EN.names; LINK = EN.link; KEY = EN.key; DEF = EN.def; }
@@ -34,6 +34,8 @@
     if (m === 'big' && BIG[ch]) return BIG[ch];
     var base = FIN[ch] || ch, i = LET.indexOf(base);
     if (i < 0) return 0;
+    if (m === 'ord') return i + 1; // א=1 … ת=22
+    if (m === 'atb') return VAL[21 - i]; // א=ת (400), ב=ש (300) …
     var v = VAL[i];
     if (m === 'small') { while (v >= 10) v = v / 10; }
     return v;
@@ -231,7 +233,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function chips(list) {
     return list.map(function (x) {
-      return '<button type="button" data-w="' + esc(x.t) + '">' + esc(x.t) + (x.r ? '<small>' + esc(refText(x.r)) + '</small>' : '') + '</button>';
+      return '<button type="button" data-w="' + esc(x.t) + '">' + esc(x.t).replace(/יהוה/g, 'יי') + (x.r ? '<small>' + esc(refText(x.r)) + '</small>' : '') + '</button>';
     }).join('');
   }
   // רשימת ההתאמות: 100 בכל פעם, וכפתור "עוד 100"
@@ -284,7 +286,7 @@
       text = ''; setWa(); return;
     }
     res.classList.remove('empty');
-    var tot = { reg: 0, big: 0, small: 0 }, letters = 0;
+    var tot = { reg: 0, big: 0, small: 0, ord: 0, atb: 0 }, letters = 0;
     words.forEach(function (w) { letters += w.length; for (var k in tot) tot[k] += wordVal(w, k); });
     var n = tot[m];
     $('gm-l').textContent = X.label ? X.label(NAMES[m]) : EN ? 'Gematria (' + NAMES[m] + ')' : 'הגימטריה (' + NAMES[m] + ')';
@@ -293,6 +295,7 @@
     $('gm-reg').innerHTML = b(fmt(tot.reg));
     $('gm-big').innerHTML = b(fmt(tot.big));
     $('gm-small').innerHTML = b(fmt(tot.small));
+    if ($('gm-ord')) { $('gm-ord').innerHTML = b(fmt(tot.ord)); $('gm-atb').innerHTML = b(fmt(tot.atb)); }
     $('gm-cnt').innerHTML = X.count ? X.count(words.length, fmt(words.length), fmt(letters)) : EN ? fmt(words.length) + ' word' + (words.length === 1 ? '' : 's') + ' · ' + fmt(letters) + ' letters'
       : b(fmt(words.length)) + ' ' + (words.length === 1 ? 'מילה' : 'מילים') + ' · ' + b(fmt(letters)) + ' אותיות';
 

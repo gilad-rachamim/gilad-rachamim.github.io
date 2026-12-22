@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "miluim_bait_en",
+ "title": "Home checklist before reserve duty: who picks up, who to call",
+ "description": "Home checklist before reserve duty: one page for the family with contacts, who picks up the kids, payments and emergency numbers. Free, saved only on your phone",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.bt-c{display:grid;grid-template-columns:1fr 1fr auto;gap:.45rem;margin-bottom:.45rem}.bt-c input{min-width:0}.bt-c .x{background:none;border:0;color:var(--muted);font-size:1.4rem;cursor:pointer}.bt-card{max-width:30rem;margin:1rem auto 0;background:#fffdf7;color:#1d1d1d;border-radius:14px;padding:1.3rem 1.2rem;font-size:1rem;line-height:1.55;border:1px solid #d9cfb4}.bt-card h3{font-family:var(--serif);font-size:1.45rem;text-align:center;color:#24331f;margin-bottom:.2rem}.bt-card .sub2{text-align:center;color:#555;font-size:.95rem;margin-bottom:.8rem}.bt-card h4{font-family:var(--serif);font-size:1.08rem;color:#24331f;border-bottom:1px solid #c9b97d;margin:.9rem 0 .35rem;padding-bottom:.15rem}.bt-card table{width:100%;border-collapse:collapse}.bt-card td{padding:.22rem 0;border-bottom:1px dotted #ccc;vertical-align:top}.bt-card td.p{text-align:left;direction:ltr;white-space:nowrap;font-weight:700}.bt-card .nt{white-space:pre-wrap}.bt-card .em{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.95rem}.bt-card .em b{direction:ltr;display:inline-block}.bt-card .ft{text-align:center;color:#666;font-size:.85rem;margin-top:1rem}@media print{@page{size:A4;margin:14mm}html,body{background:#fff!important}body *{visibility:hidden}.topbar,.site-foot,.crumbs,.install-bar,.no-print{display:none!important}#bt-card,#bt-card *{visibility:visible}#bt-card{position:absolute;top:0;right:0;left:0;max-width:none;border:0;font-size:13pt}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What should I write for the family before reserve duty?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Contacts, who picks up the kids, payments and reminders. The sheet organizes everything.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print it?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, there is a \\\"Print for the fridge\\\" button.\"}}, {\"@type\": \"Question\", \"name\": \"Should I write passwords on the sheet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The sheet is put up on the fridge and shared, so no passwords or codes.\"}}, {\"@type\": \"Question\", \"name\": \"Is my data sent anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No, not until you send it yourself.\"}}, {\"@type\": \"Question\", \"name\": \"What do you write on a home checklist before reserve duty?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Who is going and until about when, contacts, who picks up the kids, and payments and things to remember. No passwords or codes.\"}}, {\"@type\": \"Question\", \"name\": \"What do you do with the sheet when you come back from reserve duty?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Keep it for the next round. The details are saved on the phone, and next time you only update dates and changes.\"}},{\"@type\": \"Question\", \"name\": \"Who is the home checklist for?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"For a family in Israel where someone is leaving for reserve duty: the person who is going and the partner, parents or neighbors who stay behind. It collects contacts, rides and payments in one place.\"}},{\"@type\": \"Question\", \"name\": \"Where is the information I type saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only on the phone or computer you are using. It is not sent to any server until you press send yourself.\"}},{\"@type\": \"Question\", \"name\": \"What emergency numbers are on the sheet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"MDA ambulance 101, police 100, fire 102, ERAN 1201 and NATAL *3362. These are Israeli numbers.\"}},{\"@type\": \"Question\", \"name\": \"How can I send the sheet to someone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Press \\\"Send as text\\\" to open WhatsApp with the sheet, or \\\"Save as image\\\" to get a picture of the card that you can send.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/html-to-image/html-to-image-1.11.11.js\" defer></script><script src=\"/assets/miluim-bait-en.js\" defer></script>",
+ "og_title": "Home checklist before reserve duty",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Army and miluim",
+   "/kelim/miluim/en/"
+  ],
+  [
+   "Home checklist",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Home checklist before reserve duty</h1>
+  <p class="sub">Before you go: everything the family needs to know, on one page. Fill it in once, print it for the fridge or send it on WhatsApp.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" id="bt-form" novalidate>
+    <div class="field"><label for="bt-name">Who is going?</label><input id="bt-name" name="name" type="text" maxlength="40" placeholder="Dad / Yossi"></div>
+    <div class="field"><label for="bt-dates">Until about when? <span class="opt">(optional)</span></label><input id="bt-dates" name="dates" type="text" maxlength="40" placeholder="Until the end of the month, will be updated"></div>
+    <div class="field"><span class="label">Contacts</span>
+      <div id="bt-contacts"></div>
+      <button class="btn btn-line btn-sm" type="button" id="bt-addc">+ Add contact</button>
+    </div>
+    <div class="field"><label for="bt-kids">Who picks up and who drives <span class="opt">(kids, activities, rides)</span></label><textarea id="bt-kids" name="kids" maxlength="600" placeholder="Sunday and Wednesday: Grandma picks up from kindergarten Tuesday: soccer practice, Danny's dad drives"></textarea></div>
+    <div class="field"><label for="bt-pay">Payments and things to remember</label><textarea id="bt-pay" name="pay" maxlength="600" placeholder="Property tax is charged on the 10th of the month Car inspection next week Dentist appointment on Tuesday"></textarea></div>
+    <p class="note">No passwords or codes on this sheet: it gets hung on the fridge and sent on WhatsApp.</p>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="bt-print">Print for the fridge</button>
+    <a class="btn btn-line btn-sm" href="#" id="bt-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send as text</a>
+    <button class="btn btn-line btn-sm" type="button" id="bt-img">Save as image</button>
+  </div>
+</div>
+<div id="bt-card" class="bt-card"></div>
+<div class="tool no-print">
+  <p class="disclaimer">What you fill in is saved only on this phone and is not sent anywhere until you send it.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Home checklist before reserve duty: contacts, who picks up, payments and emergency numbers, on one page. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A home checklist for the family before reserve duty</h2>
+  <p>Everything the household needs to know, on one page: who is going and until about when, contacts, who picks up the kids and who drives them to activities and other rides, and payments and things to remember.</p>
+  <h3>For the fridge and for WhatsApp</h3>
+  <p>Fill it in once, print it for the fridge, send it as text or save it as an image. Do not write passwords or codes on the sheet, because it is put up on the fridge and shared.</p>
+  <p>What you fill in is saved only on the phone and is not sent until you send it. More: <a class="gold" href="/kelim/miluim/gibush/">Preparing for the gibush, day by day (Hebrew)</a>, <a class="gold" href="/kelim/miluim/tziyud/">reserve duty gear checklist (Hebrew)</a> and<a class="gold" href="/kelim/miluim/yamim/en/">days counter</a>.</p>
+  <h3>What to write</h3>
+  <p>Who is going and until about when. Contacts: the commander, the neighbors, the parents, the kindergarten teacher. Who picks up and who drives the kids to activities and rides, for each day. And payments and things to remember: bills, appointments, car insurance.</p>
+  <h3>Why it helps</h3>
+  <p>When one parent is serving, the other copes with everything alone. One sheet on the fridge saves phone calls, forgotten things and stress. Grandparents who come to help also know right away what to do.</p>
+  <h3>Safe to put on the fridge</h3>
+  <p>Do not write passwords, codes or account numbers on the sheet, because it is put up on the fridge and shared. "Save as image" gives you a file to send to whoever is helping.</p>
+  <h3>Free, with no sign-up</h3>
+  <p>There is no subscription, no premium version and no ads. The tool is built as an act of kindness, for anyone who needs it, and runs in your browser. The best way to help is to send the link to someone it could save time for, or <a class="gold" href="/kelim/bakasha/en/">tell us what else is missing</a>.</p>
+  <h3>What else to sort out beforehand</h3>
+  <p>Standing orders to check, who takes out the trash and when, who picks up the kids each day, the neighbors' numbers and your HMO clinic's number, and where the important documents are. One sheet on the fridge saves dozens of phone calls from the field. And on the soldier's side: <a class="gold" href="/kelim/miluim/tziyud/">reserve duty gear checklist (Hebrew)</a> and<a class="gold" href="/kelim/miluim/yamim/en/">reserve duty calculator</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="bt-en-x">
+<h2 id="bt-en-x">How to use the home checklist, step by step</h2>
+<p>The sheet is a simple form that turns into a one-page card as you type. You do not need an account, and nothing needs to be installed. Here is the order that works best.</p>
+<ol>
+<li>Write who is going, for example "Dad" or a first name, and until about when. The date is optional and can say "until the end of the month, will be updated".</li>
+<li>Add the contacts. The form starts with three empty rows. Each row has a name and a phone number, and you can add more rows with "+ Add contact" or delete a row with the &times; button.</li>
+<li>Write who picks up and who drives the kids, day by day: kindergarten, activities, rides.</li>
+<li>Write the payments and things to remember: bills, appointments, car inspection.</li>
+<li>Choose how to share it: print it for the fridge, send it as text on WhatsApp, or save it as an image.</li>
+</ol>
+<h3>Three ways to share the sheet</h3>
+<p>"Print for the fridge" opens the print dialog on your phone or computer, so you can print on paper or save a PDF. "Send as text" opens WhatsApp with the whole sheet written as a message. "Save as image" makes a picture of the card, which you can send to whoever is helping at home. If the image tool is still loading, the button asks you to try again in a moment. If it fails, you can print and save as PDF instead.</p>
+<h3>Emergency numbers on the sheet</h3>
+<p>Every sheet ends with an emergency line. The numbers are Israeli: MDA ambulance 101, police 100, fire 102, ERAN emotional support 1201 and the NATAL trauma line *3362. They work from phones in Israel, so if you are using the sheet for a family outside Israel, add the local numbers in the contacts or in the notes.</p>
+<h3>Where your information stays</h3>
+<p>What you type is saved in your own browser, on the phone or computer you are using, so the sheet is still there next time and you only update the changes. Nothing is sent to a server. The only time the information leaves the device is when you press send or share yourself. Because the sheet is shared and put up where others can see it, the page reminds you not to write passwords, codes or account numbers on it.</p>
+<h3>Who the sheet is for</h3>
+<p>The sheet is for families of reservists in Israel, for the person who is leaving and for the partner, parents, grandparents or neighbors who will take over the daily routine. The page is built in Hebrew for Israeli families and the English version follows the same form. The emergency numbers and the phone number format are Israeli.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What should I write for the family before reserve duty?</summary><p>Contacts, who picks up the kids, payments and reminders. The sheet organizes everything.</p></details>
+  <details><summary>Can I print it?</summary><p>Yes, there is a "Print for the fridge" button.</p></details>
+  <details><summary>Should I write passwords on the sheet?</summary><p>No. The sheet is put up on the fridge and shared, so no passwords or codes.</p></details>
+  <details><summary>Is my data sent anywhere?</summary><p>No, not until you send it yourself.</p></details>
+  <details><summary>What do you write on a home checklist before reserve duty?</summary><p>Who is going and until about when, contacts, who picks up the kids, and payments and things to remember. No passwords or codes.</p></details>
+  <details><summary>What do you do with the sheet when you come back from reserve duty?</summary><p>Keep it for the next round. The details are saved on the phone, and next time you only update dates and changes.</p></details>
+  <details><summary>Who is the home checklist for?</summary><p>For a family in Israel where someone is leaving for reserve duty: the person who is going and the partner, parents or neighbors who stay behind. It collects contacts, rides and payments in one place.</p></details>
+  <details><summary>Where is the information I type saved?</summary><p>Only on the phone or computer you are using. It is not sent to any server until you press send yourself.</p></details>
+  <details><summary>What emergency numbers are on the sheet?</summary><p>MDA ambulance 101, police 100, fire 102, ERAN 1201 and NATAL *3362. These are Israeli numbers.</p></details>
+  <details><summary>How can I send the sheet to someone?</summary><p>Press "Send as text" to open WhatsApp with the sheet, or "Save as image" to get a picture of the card that you can send.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="seo-txt" id="mekorot-rishmiim" aria-labelledby="mekorot-h">
+  <h2 id="mekorot-h">A private site, not official: official sources</h2>
+  <p><b>This site and app do not belong to the IDF, the Ministry of Defense, the National Insurance Institute or any government body, and do not represent them.</b> They are a private aid built by a volunteer. For binding information about rights, compensation and benefits, turn to the official sources:</p>
+  <ul>
+    <li><a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/default.aspx" rel="noopener" target="_blank">National Insurance Institute: reserve duty</a></li>
+    <li><a href="https://www.gov.il/he/departments/targetaudience/meshartey-miluim" rel="noopener" target="_blank">gov.il: reserve duty soldiers</a></li>
+    <li><a href="https://www.miluim.idf.il/benefits-list/" rel="noopener" target="_blank">IDF reserve duty website: benefits</a></li>
+  </ul>
+</section>

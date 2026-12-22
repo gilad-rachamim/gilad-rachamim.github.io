@@ -8,7 +8,7 @@ const mem = new Map();
 const copy = v => v === undefined ? v : structuredClone(v);
 const storage = {
   get: async k => copy(mem.get(k)), put: async (k, v) => { mem.set(k, copy(v)); },
-  list: async ({ prefix }) => new Map([...mem].filter(([k]) => k.startsWith(prefix)).map(([k, v]) => [k, copy(v)])),
+  list: async ({ prefix = '' } = {}) => new Map([...mem].filter(([k]) => k.startsWith(prefix)).map(([k, v]) => [k, copy(v)])),
   setAlarm: async () => {}, deleteAll: async () => mem.clear(),
 };
 let clock = Date.parse('2026-12-14T10:00:00+02:00'); // יום שני
@@ -162,5 +162,34 @@ assert.equal((await call('get')).status, 404);
   x = await call('admin', { a: m.a, op: 'sets', sets: Object.keys(SETS) });
   assert.deepEqual(x.sets, Object.keys(SETS));
   assert.equal((await call('take', { t: 'token-dddddddd', set: 'bavli', i: 2683 })).got, 'bavli.0.2683');
+}
+// לוח מצטבר: מה שנלמד נשאר, תהילים מתחיל מחדש, מה שלא נלמד חוזר
+{
+  mem.clear();
+  clock = Date.parse('2026-12-14T10:00:00+02:00');
+  const m = await call('create', { m: { title: 'מצטבר', sets: ['avot', 'tehillim'] } }, '?id=abcdefgh');
+  const T = 'token-eeeeeeee', U = 'token-ffffffff';
+  await call('take', { t: T, set: 'avot' }); await call('take', { t: T, set: 'avot' }); await call('take', { t: T, set: 'tehillim' });
+  await call('done', { t: T, k: ['avot.0.0', 'tehillim.0.0'] });
+  clock = Date.parse('2026-12-21T10:00:00+02:00'); // שבוע חדש
+  let x = await call('get', null, '?t=' + T);
+  assert.equal(x.s.sets.avot.taken, '200000'); assert.equal(x.s.sets.avot.done, 1);
+  assert.equal(x.s.sets.tehillim.taken[0], '0'); assert.equal(x.s.taken, 0); assert.equal(x.s.mine.length, 0);
+  assert.equal((await call('take', { t: U, set: 'avot', i: 0 })).status, 409);
+  assert.equal((await call('take', { t: U, set: 'avot' })).got, 'avot.0.1');
+  // כיבוי ההצטברות מחזיר ללוח שבועי, בלי למחוק כלום
+  await call('admin', { a: m.a, op: 'keep', on: false });
+  assert.equal((await call('get', null, '?t=' + U)).s.sets.avot.taken, '010000');
+  // אותו חלק בשני שבועות נספר לסבב הבא, ומפתח של השבוע לא נדרס
+  assert.equal((await call('take', { t: U, set: 'avot', i: 0 })).got, 'avot.0.0');
+  await call('done', { t: U, k: ['avot.0.0'] });
+  await call('admin', { a: m.a, op: 'keep', on: true });
+  x = await call('get', null, '?t=' + U);
+  assert.equal(x.s.sets.avot.taken, '210000');
+  assert.equal((await call('take', { t: T, set: 'avot' })).got, 'avot.0.2');
+  for (const [a, b] of [[T, 3], [T, 4], [U, 5]]) await call('take', { t: a, set: 'avot', i: b });
+  assert.equal((await call('take', { t: U, set: 'avot' })).got, 'avot.1.1'); // avot.1.0 כבר נלמד (הלימוד הכפול)
+  assert.ok((await call('admin', { a: m.a, op: 'export' })).data.st);
+  assert.equal((await call('admin', { a: 'x', op: 'export' })).status, 403);
 }
 console.log('עבר');

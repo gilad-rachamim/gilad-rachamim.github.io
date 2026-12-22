@@ -7,7 +7,8 @@
    "prefix": [],
    "exact": [
     "/kelim/",
-    "/kodesh/"
+    "/kodesh/",
+    "/kelim/hitztarfut/"
    ],
    "show": false
   },
@@ -37,7 +38,9 @@
     "/kodesh/shema-",
     "/kodesh/tefillin/",
     "/kodesh/misheberach/",
+    "/kodesh/tefila-lechayal/",
     "/kodesh/tehillim/",
+    "/kodesh/tehilim-yomi/",
     "/kodesh/shlichei-tzibur/",
     "/kodesh/brachot/",
     "/kodesh/dapei-tefila/",
@@ -141,6 +144,9 @@
     "/kodesh/shut/",
     "/kodesh/alon/",
     "/kodesh/alefbet/"
+   ],
+   "exact": [
+    "/kelim/arvit-medubberet/"
    ]
   },
   {
@@ -173,6 +179,8 @@
     "/kelim/tichnut/",
     "/kelim/bonei-atarim/",
     "/kelim/claude/",
+    "/kelim/prompts/",
+    "/kelim/chanut/",
     "/claude-kvutza/",
     "/kelim/apps/",
     "/kelim/bakasha/",
@@ -180,6 +188,21 @@
     "/kelim/shutafim/",
     "/kelim/hamlatzot/",
     "/kelim/al-hamizam/",
+    "/kelim/maamarim/",
+    "/kelim/lama-livchor/",
+    "/kelim/halom-krav/",
+    "/kelim/zchuyot-nechei-tzahal/",
+    "/kelim/eich-lachsoch-kesef/",
+    "/kelim/hatmada/",
+    "/kelim/triggerim/",
+    "/kelim/zugiut-post-trauma/",
+    "/kelim/busha/",
+    "/kelim/atzlanut/",
+    "/kelim/bitachon-atzmi/",
+    "/kelim/chemla-atzmit/",
+    "/kelim/shchika/",
+    "/kelim/kishalon/",
+    "/kelim/bniti-bli-lehiyot-metachnet/",
     "/kelim/itonut/",
     "/kelim/shichva/",
     "/kodesh/mikledet/"
@@ -199,6 +222,7 @@
    "e": "🏠",
    "prefix": [
     "/kelim/horut/",
+    "/kelim/mishpacha/aruchat-erev/",
     "/bait/",
     "/kelim/tiyulim/",
     "/kelim/briut/",
@@ -260,6 +284,21 @@
   "/kelim/shutafim/",
   "/kelim/hamlatzot/",
   "/kelim/al-hamizam/",
+  "/kelim/maamarim/",
+  "/kelim/lama-livchor/",
+  "/kelim/halom-krav/",
+  "/kelim/zchuyot-nechei-tzahal/",
+  "/kelim/eich-lachsoch-kesef/",
+  "/kelim/hatmada/",
+  "/kelim/triggerim/",
+  "/kelim/zugiut-post-trauma/",
+  "/kelim/busha/",
+  "/kelim/atzlanut/",
+  "/kelim/bitachon-atzmi/",
+  "/kelim/chemla-atzmit/",
+  "/kelim/shchika/",
+  "/kelim/kishalon/",
+  "/kelim/bniti-bli-lehiyot-metachnet/",
   "/kelim/itonut/",
   "/kelim/shipurim/",
   "/kelim/bakasha/",

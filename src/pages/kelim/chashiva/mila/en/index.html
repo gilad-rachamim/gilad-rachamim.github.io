@@ -1,0 +1,114 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_mila_en",
+ "title": "Hebrew Wordle: Free Daily Word Game | Gilad Rachamim's Tools",
+ "description": "Hebrew Wordle, free: guess a five-letter Hebrew word in six tries. One daily word for everyone, a streak and WhatsApp sharing. No sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/maarechet-yom.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What do the colors mean?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gold: the letter is in the word and in the right place. Turquoise: the letter is in the word but in a different place. Dark: the letter is not in the word.\"}}, {\"@type\": \"Question\", \"name\": \"How many times can I play per day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There is one word of the day, the same for everyone. In \\\"Unlimited\\\" you can play without a limit.\"}}, {\"@type\": \"Question\", \"name\": \"Can I get a hint?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Hint\\\" shows a short definition of the word, and the result will say that a hint was used.\"}}, {\"@type\": \"Question\", \"name\": \"Is the game free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no ads and no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"Is this like Wordle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, it is a Wordle-style game in Hebrew: a five-letter word, six tries, and the letters change color after each guess. Everyone gets the same word each day.\"}}, {\"@type\": \"Question\", \"name\": \"Can I play Hebrew Wordle without a limit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In the \\\"Unlimited\\\" tab every click gives you a new word from a pool of more than 200, with no waiting until tomorrow.\"}}, {\"@type\": \"Question\", \"name\": \"What is the best opening word in Hebrew Wordle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A word with five different, common letters, such as י, ו, ה, מ, ל, ר. For example: מילון or שמורה. On the second guess it is worth trying five completely new letters.\"}}, {\"@type\": \"Question\", \"name\": \"Do final-form letters count differently?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. ם, ן, ך, ף and ץ count the same as מ, נ, כ, פ and צ, so you don’t need to guess whether a word ends in a final-form letter.\"}}, {\"@type\": \"Question\", \"name\": \"Can I share my result without giving away the word?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. At the end of the game there is a WhatsApp button: only the colored squares and the number of tries are sent.\"}}, {\"@type\": \"Question\", \"name\": \"Is the daily word the same for everyone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everyone who plays on the same day gets the same word, and you can compare results on WhatsApp without giving the word away.\"}},{\"@type\": \"Question\", \"name\": \"Do I need to read Hebrew to play Hebrew Wordle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, at least the letters. The answer is a Hebrew word and you type it with Hebrew letters on the on-screen keyboard. The hints and instructions are in English, and after each game the word is shown next to its definition.\"}},{\"@type\": \"Question\", \"name\": \"Can I type with my computer keyboard?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, if your keyboard is set to a Hebrew layout. The game reacts to Hebrew letters only. Otherwise use the on-screen keyboard, which works on any phone or computer.\"}},{\"@type\": \"Question\", \"name\": \"Where is my streak saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In your browser, on the device you play on. There is no account and no sign-up, so it does not follow you to another phone.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-mila-en.js\" defer></script>",
+ "og_title": "Hebrew Wordle: a word a day, or play unlimited",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Hebrew Wordle",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Hebrew Wordle: a word a day, or play unlimited</h1>
+  <p class="sub">Word of the Day: one five-letter Hebrew word and six tries. After every guess the letters change color to show how close you got. A new word tomorrow.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="ml-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Today’s word</button><button type="button" role="tab" data-m="practice" aria-selected="false">♾️ Unlimited</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div class="ch-bar"><span id="ml-label"></span><button class="btn btn-line btn-sm" type="button" id="ml-hint">💡 Hint: what does the word mean?</button></div>
+  <p class="ml-clue" id="ml-clue" hidden></p>
+  <div class="ml-grid" id="ml-grid" dir="rtl" role="group" aria-label="Guess board" aria-live="polite"></div>
+  <p class="ch-msg" id="ml-msg" aria-live="polite"></p>
+  <div class="ml-legend"><span><i class="ok"></i>In place</span><span><i class="in"></i>In the word, wrong place</span><span><i class="no"></i>Not in the word</span></div>
+  <div class="ms-rem" id="ml-rem" hidden><label><input type="checkbox" id="ml-rem-on"> Daily reminder: today’s word is waiting</label><label>At <input type="time" id="ml-rem-time" value="20:00"></label></div>
+  <div class="ts-kb ml-kb" id="ml-kb" dir="rtl">
+    <div><button type="button" data-l="ק"><span lang="he" dir="rtl">ק</span></button><button type="button" data-l="ר"><span lang="he" dir="rtl">ר</span></button><button type="button" data-l="א"><span lang="he" dir="rtl">א</span></button><button type="button" data-l="ט"><span lang="he" dir="rtl">ט</span></button><button type="button" data-l="ו"><span lang="he" dir="rtl">ו</span></button><button type="button" data-l="ן"><span lang="he" dir="rtl">ן</span></button><button type="button" data-l="ם"><span lang="he" dir="rtl">ם</span></button><button type="button" data-l="פ"><span lang="he" dir="rtl">פ</span></button></div>
+    <div><button type="button" data-l="ש"><span lang="he" dir="rtl">ש</span></button><button type="button" data-l="ד"><span lang="he" dir="rtl">ד</span></button><button type="button" data-l="ג"><span lang="he" dir="rtl">ג</span></button><button type="button" data-l="כ"><span lang="he" dir="rtl">כ</span></button><button type="button" data-l="ע"><span lang="he" dir="rtl">ע</span></button><button type="button" data-l="י"><span lang="he" dir="rtl">י</span></button><button type="button" data-l="ח"><span lang="he" dir="rtl">ח</span></button><button type="button" data-l="ל"><span lang="he" dir="rtl">ל</span></button><button type="button" data-l="ך"><span lang="he" dir="rtl">ך</span></button><button type="button" data-l="ף"><span lang="he" dir="rtl">ף</span></button></div>
+    <div><button type="button" class="wide" data-l="enter">Check</button><button type="button" data-l="ז"><span lang="he" dir="rtl">ז</span></button><button type="button" data-l="ס"><span lang="he" dir="rtl">ס</span></button><button type="button" data-l="ב"><span lang="he" dir="rtl">ב</span></button><button type="button" data-l="ה"><span lang="he" dir="rtl">ה</span></button><button type="button" data-l="נ"><span lang="he" dir="rtl">נ</span></button><button type="button" data-l="מ"><span lang="he" dir="rtl">מ</span></button><button type="button" data-l="צ"><span lang="he" dir="rtl">צ</span></button><button type="button" data-l="ת"><span lang="he" dir="rtl">ת</span></button><button type="button" data-l="ץ"><span lang="he" dir="rtl">ץ</span></button><button type="button" class="wide" data-l="del" aria-label="Delete">⌫</button></div>
+  </div>
+  <div id="ml-win"></div>
+  <details class="ch-how"><summary>How to play</summary><ul>
+    <li>Type a five-letter Hebrew word and press "Check".</li>
+    <li><b>Gold:</b> The letter is in the word, in exactly this spot. <b>Turquoise:</b> The letter is in the word, but in a different spot. <b>Dark:</b> The letter is not in the word.</li>
+    <li>Final-form letters (<span lang="he" dir="rtl">ם, ן, ך, ף, ץ</span>) count the same as the regular ones (<span lang="he" dir="rtl">מ, נ, כ, פ, צ</span>).</li>
+    <li>Stuck? "Hint" shows a short definition of the word. The result will say that a hint was used, and that is perfectly fine.</li>
+    <li>Today’s word is the same for everyone. In "Unlimited" you can play as many words as you like, one after another.</li>
+  </ul></details>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Hebrew Wordle: an Android app, free to download</h2>
+  <div class="ap-card ap-one" style="--ap:#4d7c0f">
+    <img src="/assets/apps/icon-mila-96.webp" srcset="/assets/apps/icon-mila-96.webp 1x, /assets/apps/icon-mila-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Hebrew Wordle app icon">
+    <p>One word every day, the same for everyone, with a streak and sharing</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.mila&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dmila_app" target="_blank" rel="noopener" data-app-dl="mila" data-mv="app_mila_tool" aria-label="Download from Google Play: Hebrew Wordle"><span aria-hidden="true">▶</span> Download from Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Hebrew Wordle: a word a day, a word game for the whole family</h2>
+  <p>Word of the Day is a short word-guessing game for anyone who loves Hebrew: for kids building their vocabulary, for adults who want a little puzzle with their coffee, and for families who compare results on WhatsApp. Today’s word is the same for everyone, and tomorrow there is a new one.</p>
+  <h3>Game rules</h3>
+  <p>You have to guess a five-letter Hebrew word, and you get six tries. Type a word and press "Check". After each guess the letters change color: gold means the letter is in the word and in exactly this spot, turquoise means the letter is in the word but in another spot, and dark means the letter is not in the word at all. Final-form letters count the same as the regular ones. Every guess brings you closer to the answer.</p>
+  <h3>Tips and practice</h3>
+  <p>It helps to open with a word of common letters that are different from one another, and then follow the colors. Stuck? "Hint" shows a short definition of the word. The result will say that a hint was used, and that is perfectly fine. If you want more, you can switch to "Unlimited" and play as much as you like. You can send your result on WhatsApp without giving away the word, and your daily streak is saved on your phone.</p>
+  <h3>Why play every day</h3>
+  <p>A short word game each day builds vocabulary and sharpens your thinking, and it takes only a few minutes. When family or friends play the same word, a small conversation forms around the results. Parents can play together with their children and explain words they don’t know, and teachers can open a Hebrew lesson with it. The game is free, with no ads and no sign-up, and works on a phone or a computer, with no app to download.</p>
+<h2>Hebrew Wordle, unlimited</h2>
+  <p>In the original Wordle there is one word a day, and when you finish you have to wait until tomorrow. Here there are two modes: <b>Today’s word</b>, which is the same for everyone who plays and lets you compare results on WhatsApp, and <b>Unlimited</b>, where every click gives you a new word from a pool of more than 200. Unlimited mode has no streak and no pressure, so it is the place to practice strategy or play with the kids.</p>
+  <h3>How to win at Hebrew Wordle: an opening word and a method</h3>
+  <p>In Hebrew the most common letters are <span lang="he" dir="rtl">י</span> (yod), <span lang="he" dir="rtl">ו</span> (vav), <span lang="he" dir="rtl">ה</span> (he), <span lang="he" dir="rtl">מ</span> (mem), <span lang="he" dir="rtl">ל</span> (lamed), <span lang="he" dir="rtl">ר</span> (resh), <span lang="he" dir="rtl">א</span> (alef), <span lang="he" dir="rtl">ת</span> (tav), <span lang="he" dir="rtl">ש</span> (shin) and <span lang="he" dir="rtl">נ</span> (nun). A good opening word uses five different letters from this list, for example  <b><span lang="he" dir="rtl">מילון</span> (milon, dictionary)</b>  or  <b><span lang="he" dir="rtl">שמורה</span> (shmura, reserve)</b>. On the second guess, pick a word with five completely new letters, even if it can’t be the answer: that way you test ten letters in two tries. From the third guess on, use everything that was colored: a gold letter stays in its place, a turquoise letter moves to another spot, and a dark letter is out for good.</p>
+  <h3>Common mistakes</h3>
+  <p>Forgetting that a letter can appear twice (for example the <span lang="he" dir="rtl">ש</span> in <span lang="he" dir="rtl">שושנה</span>, shoshana, or the <span lang="he" dir="rtl">ת</span> in <span lang="he" dir="rtl">תולעת</span>, tola’at), putting a turquoise letter in the same spot again, and guessing a word that has no new letters. Final-form letters (<span lang="he" dir="rtl">ם, ן, ך, ף, ץ</span>) count the same as the regular ones here, so you don’t need to guess whether a word ends in <span lang="he" dir="rtl">מ</span> or in <span lang="he" dir="rtl">ם</span>.</p>
+  <h3>Who it is for</h3>
+  <p>Hebrew Wordle suits anyone aged 9 and up who reads Hebrew without vowel marks (niqqud). In class it is a five-minute warm-up: the teacher projects the board, and the class suggests guesses and explains why. For adults it is a small habit with coffee, and for people learning Hebrew it is a fun way to meet new words, since a short definition of the word appears at the end of every game (in English on this page). If you like word games you will also find a  <a href="/kelim/chashiva/tashchetz/">Hebrew crossword (Hebrew)</a>  and <a href="/kelim/chashiva/chidon/">daily trivia (Hebrew)</a>.</p>
+  <h3>Hebrew Wordle strategy</h3>
+  <p>A good opening word has five different, common Hebrew letters, such as <span lang="he" dir="rtl">י, ו, ה, ר, מ, ל, ת</span> and <span lang="he" dir="rtl">ש</span>, to reveal as much as possible on the very first guess. On the second guess, use new letters, even if you already know a few of them. Only from the third guess do you start building the word itself. And when you get stuck, the definition hint points you in a direction without giving the word away.</p>
+  <p>And for a different break:  <a class="gold" href="/kelim/chashiva/tzviya-misparim/">printable color by number (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Hebrew Wordle for English speakers: what to know before you play</h2>
+<p>This is a Wordle-style game in Hebrew. The answer is always a five-letter Hebrew word, and you type it with Hebrew letters. The on-screen keyboard has all 27 Hebrew letters, so you do not need to change your phone settings. On a computer, the physical keys work only if your keyboard is set to a Hebrew layout, because the game reacts to Hebrew letters only. The instructions, the buttons, the hint and the messages on this page are in English, but the board itself is Hebrew and reads from right to left.</p>
+<h3>Clues in English, answers in Hebrew</h3>
+<p>Every word in the game has a short definition. On this page the definitions are in English. You can ask for one with the hint button, and it appears after every game anyway, next to the Hebrew word. For someone learning Hebrew this turns each round into a small vocabulary lesson: you see the word in Hebrew letters and read what it means in the same place. The list has more than 200 everyday words: food, animals, holidays, family, places, jobs, and a few names from the Bible.</p>
+<h3>A word of the day, and as many extra games as you want</h3>
+<p>The daily word is the same for everyone who plays on that day, so you can compare results with friends without spoiling the answer. When you share, only the colored squares and the number of tries are sent. In the "Unlimited" tab you can play word after word, with no streak and no pressure. You can also challenge a friend on the same word and see who needs fewer tries.</p>
+<h3>Your progress stays on your phone</h3>
+<p>Your streak, your statistics and your weekly challenge badges are saved in your browser on the device you play on. There is no account and no sign-up, so clearing the site data of your browser also clears your progress. The game is free and has no ads.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What do the colors mean?</summary><p>Gold: the letter is in the word and in the right place. Turquoise: the letter is in the word but in a different place. Dark: the letter is not in the word.</p></details>
+  <details><summary>How many times can I play per day?</summary><p>There is one word of the day, the same for everyone. In "Unlimited" you can play without a limit.</p></details>
+  <details><summary>Can I get a hint?</summary><p>Yes. "Hint" shows a short definition of the word, and the result will say that a hint was used.</p></details>
+  <details><summary>Is the game free?</summary><p>Yes. Free, with no ads and no sign-up.</p></details>
+  <details><summary>Is this like Wordle?</summary><p>Yes, it is a Wordle-style game in Hebrew: a five-letter word, six tries, and the letters change color after each guess. Everyone gets the same word each day.</p></details>
+  <details><summary>Can I play Hebrew Wordle without a limit?</summary><p>Yes. In the "Unlimited" tab every click gives you a new word from a pool of more than 200, with no waiting until tomorrow.</p></details>
+  <details><summary>What is the best opening word in Hebrew Wordle?</summary><p>A word with five different, common letters, such as <span lang="he" dir="rtl">י, ו, ה, מ, ל, ר</span>. For example: <span lang="he" dir="rtl">מילון</span> or <span lang="he" dir="rtl">שמורה</span>. On the second guess it is worth trying five completely new letters.</p></details>
+  <details><summary>Do final-form letters count differently?</summary><p>No. <span lang="he" dir="rtl">ם, ן, ך, ף</span> and <span lang="he" dir="rtl">ץ</span> count the same as <span lang="he" dir="rtl">מ, נ, כ, פ</span> and <span lang="he" dir="rtl">צ</span>, so you don’t need to guess whether a word ends in a final-form letter.</p></details>
+  <details><summary>Can I share my result without giving away the word?</summary><p>Yes. At the end of the game there is a WhatsApp button: only the colored squares and the number of tries are sent.</p></details>
+  <details><summary>Is the daily word the same for everyone?</summary><p>Yes. Everyone who plays on the same day gets the same word, and you can compare results on WhatsApp without giving the word away.</p></details>
+  <details><summary>Do I need to read Hebrew to play Hebrew Wordle?</summary><p>Yes, at least the letters. The answer is a Hebrew word and you type it with Hebrew letters on the on-screen keyboard. The hints and instructions are in English, and after each game the word is shown next to its definition.</p></details>
+  <details><summary>Can I type with my computer keyboard?</summary><p>Yes, if your keyboard is set to a Hebrew layout. The game reacts to Hebrew letters only. Otherwise use the on-screen keyboard, which works on any phone or computer.</p></details>
+  <details><summary>Where is my streak saved?</summary><p>In your browser, on the device you play on. There is no account and no sign-up, so it does not follow you to another phone.</p></details>
+</section>
+<!--/seo-txt-->

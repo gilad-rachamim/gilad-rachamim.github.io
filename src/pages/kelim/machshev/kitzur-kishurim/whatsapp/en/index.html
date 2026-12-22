@@ -1,0 +1,127 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_kitzur_wa_en",
+ "title": "WhatsApp Link Generator: Free Short Links for Chats and Groups | Gilad Rachamim's Tools",
+ "description": "WhatsApp link generator, free: type a number and a pre-written message, get a short chat link with a QR code and click count. No sign-up, no ads, no expiry.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I shorten a WhatsApp link?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the \\\"WhatsApp\\\" tab, type a phone number and a pre-written message, then tap to create a short link. You get a short address that opens a chat.\"}}, {\"@type\": \"Question\", \"name\": \"What number format should I type?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A regular Israeli number, with or without a hyphen or the leading zero. The page adds the 972 country code and removes the zero automatically.\"}}, {\"@type\": \"Question\", \"name\": \"Can I shorten a WhatsApp group invite link?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Paste the invite link in the \\\"One link\\\" tab and you get a short link, with your own name if you like.\"}}, {\"@type\": \"Question\", \"name\": \"Does the short link show a preview in WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The redirect happens on the server, so WhatsApp shows the destination's preview as usual.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a cost or sign-up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is all free, with no sign-up and no ads, and the link does not expire.\"}}, {\"@type\": \"Question\", \"name\": \"Can I see how many people clicked the link?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. On the link card, tap \\\"Clicks\\\" to see a daily count and a 30-day chart.\"}}, {\"@type\": \"Question\", \"name\": \"Can I change the number or message after creating the link?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with \\\"Edit destination\\\" on the link card. Paste a new destination, for example a new wa.me link.\"}}, {\"@type\": \"Question\", \"name\": \"Does the link also work on a computer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. On a computer it opens WhatsApp Web or the app, and on a phone it opens the app.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-en.js\" defer></script>",
+ "og_title": "WhatsApp link generator – free short links",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computer and phone tools (Hebrew)",
+   "/kelim/machshev/"
+  ],
+  [
+   "URL shortener",
+   "/kelim/machshev/kitzur-kishurim/en/"
+  ],
+  [
+   "Shortening a link for WhatsApp",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>WhatsApp link generator, free, with no sign-up and no ads</h1>
+  <p class="sub">Type a phone number and a ready-made message, and get a short link that opens a WhatsApp chat in one tap. Good for businesses, business cards and groups.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="wa">
+  <p class="kz-safe">🔗 Free, no sign-up, no ads, unlimited. The short link doesn't expire, and you can see how many people clicked it.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">One link</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Several links</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Paste your long link here</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Paste</button></div>
+      <label for="kz-alias">Your own name for the link (optional)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Shorten the link</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">One link per line (up to 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Shorten them all</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">WhatsApp phone number</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Pre-written message (optional)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Hi, I'd like details about..."></textarea>
+      <label for="kz-wa-alias">Your own name for the link (optional)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Create a short WhatsApp link</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">My links</h2>
+    <p class="kz-hint">The list is saved in this browser only. To manage a link from another device, use the "Management link" on its card.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Report a dangerous or misleading short link</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">The short link you want to report</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Send report</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/en/">Need a QR code with colors and a logo? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A short WhatsApp link: what it is and why use one</h2>
+  <p>A WhatsApp link is an address that opens a chat with a specific number, and you can add a message that is already typed in the text box. The address looks like this: wa.me, followed by the phone number in international format, then a question mark and an encoded message. When the message is in Hebrew, the link grows into a long string of percent signs and numbers that is hard to send and hard to print. Shortening the WhatsApp link solves this: instead of a link of two hundred characters you get a short one that fits on a business card, in a post and in a bio. The tool is free, with no sign-up and no ads, and it opens in WhatsApp mode.</p>
+  <h3>How to create a short link to a WhatsApp chat</h3>
+  <p>In the "WhatsApp" tab, type an Israeli phone number, for example 050-1234567, and if you like, a pre-written message such as "Hi, I would like details about the workshop". The page adds the country code 972 and removes the leading zero automatically, builds the link and shortens it. Whoever taps it goes straight to a chat with you, with the message already typed, and only has to press send.</p>
+  <h3>Why a ready-made message matters</h3>
+  <p>Customers who start a chat with an empty box do not always know what to write, and many simply give up. A pre-written message such as "Hi, I saw your ad and would like to set up a time" removes that barrier and tells you where the inquiry came from. It is worth creating a separate link for each place, for example one for Instagram and one for flyers, to see which gets more clicks.</p>
+  <h3>A short link to a WhatsApp group</h3>
+  <p>Group invite links, which look like chat.whatsapp.com followed by a long code, can be shortened too. Paste the invite link in the "One link" tab, and you can choose a name for the group link in Hebrew or English. If you create a new invite link later, edit the destination and the short link you already printed keeps working.</p>
+  <h3>QR code for a chat</h3>
+  <p>Every link has a "QR" button that downloads a code for printing. Businesses put it in the shop window, on the menu or on an invoice: the customer scans and the chat opens. A code based on a short link is simpler, so it scans well even when printed small. For a code with colors and a logo there is a <a href="/esek/qr/en/">separate QR tool</a>.</p>
+  <h3>How to see how many people clicked</h3>
+  <p>Every short link has a daily click count, with no account: the total, the last 7 days and a 30-day chart. Link preview bots, such as WhatsApp's own bot that fetches the picture when you paste the link, are not counted. So the number reflects people who really clicked.</p>
+  <h3>Shorten a WhatsApp link, or just create one?</h3>
+  <p>If you only need a long link with a number and a message, without shortening, there is a <a href="/kelim/tochen/kishur-wa/en/">WhatsApp link generator</a> built exactly for that. This page does both steps together: it builds the link and shortens it, so you get a short address with a name, a QR code and a click count.</p>
+  <h3>A few rules for proper use</h3>
+  <p>Send a chat link only to people who asked to get a message or who see you as a relevant contact, and you will avoid spam reports. Do not put other people's personal information in the pre-written message. Prefer a dedicated business number: everyone who clicks the link will see it. If the number changes, you can update the link with "Edit destination", but a link printed with the old number keeps leading to the number it was created with until you replace it.</p>
+  <h3>How this differs from other link services</h3>
+  <p>Other services give you a limited quota of links, block them after a few uses or show ads before the chat opens. Here everything is direct: the redirect happens on the server, with no in-between page, and the WhatsApp preview appears as it is. This page is part of the<a href="/kelim/machshev/kitzur-kishurim/en/">link shortener tool</a> of Gilad Rachamim's tools project, and you can read the privacy details on the<a href="/kelim/pratiut/">privacy page (Hebrew)</a>. If you are looking for a short link for social networks, see the <a href="/kelim/machshev/kitzur-kishurim/link/en/">link shortener for Instagram and TikTok</a>.</p>
+  <h3>What to do if the number or message is wrong</h3>
+  <p>The original link is stored inside the short link, so the way to fix it is to use "Edit destination", or create a new link with the right number and message and delete the old one. If you lost the list, use the "management link" you saved when you created the link. Without that link you cannot edit, so that nobody else can change your link.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I shorten a WhatsApp link?</summary><p>In the "WhatsApp" tab, type a phone number and a pre-written message, then tap to create a short link. You get a short address that opens a chat.</p></details>
+  <details><summary>What number format should I type?</summary><p>A regular Israeli number, with or without a hyphen or the leading zero. The page adds the 972 country code and removes the zero automatically.</p></details>
+  <details><summary>Can I shorten a WhatsApp group invite link?</summary><p>Yes. Paste the invite link in the "One link" tab and you get a short link, with your own name if you like.</p></details>
+  <details><summary>Does the short link show a preview in WhatsApp?</summary><p>Yes. The redirect happens on the server, so WhatsApp shows the destination's preview as usual.</p></details>
+  <details><summary>Is there a cost or sign-up?</summary><p>No. It is all free, with no sign-up and no ads, and the link does not expire.</p></details>
+  <details><summary>Can I see how many people clicked the link?</summary><p>Yes. On the link card, tap "Clicks" to see a daily count and a 30-day chart.</p></details>
+  <details><summary>Can I change the number or message after creating the link?</summary><p>Yes, with "Edit destination" on the link card. Paste a new destination, for example a new wa.me link.</p></details>
+  <details><summary>Does the link also work on a computer?</summary><p>Yes. On a computer it opens WhatsApp Web or the app, and on a phone it opens the app.</p></details>
+</section>
+<!--/seo-txt-->

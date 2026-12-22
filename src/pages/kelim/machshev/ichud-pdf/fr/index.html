@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_ichud_pdf_fr",
+ "title": "Fusionner PDF gratuit : assembler des fichiers sans les envoyer",
+ "description": "Fusionner PDF gratuitement, sans inscription : assemblez plusieurs PDF et des images en un seul fichier, dans votre navigateur, sans envoi à un serveur.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ip-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.4rem 1rem;cursor:pointer;color:var(--parchment)}.ip-drop.on{background:rgba(216,178,90,.12)}.ip-drop b{display:block;font-size:1.2rem;margin-bottom:.2rem}.ip-list{list-style:none;padding:0;margin:1rem 0 .4rem}.ip-list li{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:12px;padding:.5rem .6rem;margin-bottom:.45rem}.ip-n{font-weight:800;color:var(--gold);min-width:1.4rem;text-align:center}.ip-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ip-name small{display:block;color:var(--muted);font-size:.82rem}.ip-list button{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:8px;width:2.2rem;height:2.2rem;cursor:pointer}.ip-list button:disabled{opacity:.3}.ip-count{color:var(--muted);font-size:.9rem;margin:.2rem 0}.ip-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.ip-big{font-size:1.4rem;font-weight:800;color:var(--gold)}.ip-box .ok{color:#6fd28a}.ip-box .warn{color:#f0a868}.ip-safe{font-size:.92rem;color:var(--muted)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment fusionner plusieurs PDF en un seul ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sélectionnez les fichiers (plusieurs à la fois si vous voulez), classez-les avec les flèches vers le haut et vers le bas, puis cliquez sur « Fusionner en un seul fichier ». Quelques secondes plus tard, un bouton permet de télécharger le fichier fusionné, et sur téléphone un bouton permet aussi de le partager.\"}}, {\"@type\": \"Question\", \"name\": \"Mes fichiers sont-ils envoyés sur Internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La fusion se fait dans le navigateur, sur votre téléphone ou votre ordinateur. Les fichiers ne sont envoyés à aucun serveur : vous pouvez donc assembler aussi des documents médicaux, des fiches de paie et des documents personnels.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on fusionner des PDF avec des images ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Une image JPG ou PNG devient une page A4, à l'endroit où vous l'avez placée dans la liste. Vous pouvez ainsi joindre à un formulaire PDF la photo d'une pièce d'identité ou d'un reçu.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il une limite de nombre ou de taille de fichiers ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le site n'impose aucune limite. La seule limite est la mémoire de l'appareil : des dizaines de fichiers ordinaires passent sans problème. Si le fichier fusionné est trop lourd pour être envoyé, vous pouvez le réduire avec l'outil Compresser un PDF (en hébreu).\"}}, {\"@type\": \"Question\", \"name\": \"Que faire avec un PDF protégé par mot de passe ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les fichiers protégés par un mot de passe à l'ouverture ne sont pas toujours lisibles. L'outil les ignore et indique quel fichier a été laissé de côté ; vous pouvez alors l'ouvrir, enregistrer une copie sans mot de passe et réessayer.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription ni publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela marche aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s'ouvre dans le navigateur du téléphone comme de l'ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-ichud-pdf.js\" defer></script>",
+ "og_title": "Fusionner PDF gratuitement : plusieurs fichiers en un seul",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone (en hébreu)",
+   "/kelim/machshev/"
+  ],
+  [
+   "Fusionner PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Fusionner PDF</h1>
+  <p class="sub">Plusieurs PDF, et aussi des images, réunis en un seul fichier PDF bien ordonné. Choisissez, classez, téléchargez, sans rien envoyer à un site.</p>
+</header>
+<div class="tool">
+  <p class="ip-safe">🔒 Vos fichiers ne sont envoyés nulle part : la fusion se fait sur votre téléphone ou votre ordinateur.</p>
+  <label class="ip-drop" id="ip-drop" for="ip-file"><b>📄 Choisir des fichiers PDF</b>Vous pouvez en sélectionner plusieurs, ainsi que des images JPG ou PNG. Sur ordinateur, vous pouvez les glisser ici.<input id="ip-file" type="file" accept="application/pdf,.pdf,image/jpeg,image/png" multiple hidden></label>
+  <p class="ip-count" id="ip-count" aria-live="polite"></p>
+  <ul class="ip-list" id="ip-list"></ul>
+  <div class="field"><label for="ip-name">Nom du fichier fusionné</label><input id="ip-name" type="text" placeholder="Documents du dossier" maxlength="80"></div>
+  <div class="actions"><button class="btn btn-gold" type="button" id="ip-go" disabled>Fusionner en un seul fichier</button></div>
+  <div class="ip-box" id="ip-box" hidden aria-live="polite">
+    <div class="ip-big" id="ip-size"></div>
+    <p id="ip-msg"></p>
+    <div class="share-row"><a class="btn btn-gold" id="ip-dl" href="#" hidden>⬇️ Télécharger le fichier</a> <button type="button" class="btn btn-line" id="ip-share" hidden>Partager</button></div>
+  </div>
+</div>
+<p class="sub" style="text-align:center">Besoin de l'inverse : séparer des pages ? <a href="/kelim/machshev/pitzul-pdf/fr/">Diviser un PDF</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment assembler des PDF en un seul fichier</h2>
+  <p>De nombreux formulaires en ligne demandent « un seul fichier » : assurance nationale, caisse maladie, banque, demande de bourse ou remise d'un devoir. Si vous avez plusieurs PDF séparés (formulaire, attestation, fiche de paie), cet outil les réunit en un seul PDF, dans l'ordre de votre choix. Sélectionnez les fichiers, montez ou descendez chacun avec les flèches, donnez un nom au fichier et cliquez sur « Fusionner en un seul fichier ». Quelques secondes plus tard, le fichier fusionné est prêt à être téléchargé, et sur téléphone vous pouvez le partager directement sur WhatsApp ou par e-mail.</p>
+  <h3>Sans envoyer vos fichiers à un site</h3>
+  <p>La plupart des sites de fusion de PDF envoient vos fichiers sur leur serveur, les y traitent, et limitent parfois le nombre de fichiers ou ajoutent un filigrane. Ici, la fusion se fait dans le navigateur lui-même : les fichiers ne quittent pas l'appareil. Vous pouvez donc assembler sereinement des documents médicaux, des fiches de paie ou des documents avec votre pièce d'identité. Le site n'impose aucune limite au nombre de fichiers, n'ajoute aucun filigrane et ne demande aucune inscription.</p>
+  <h3>Des images aussi, dans l'ordre que vous décidez</h3>
+  <p>Vous pouvez ajouter à la liste une photo JPG ou PNG, par exemple la photo d'une pièce d'identité ou d'un reçu : elle devient une page A4 à l'endroit où vous l'avez placée. Toutes les pages de chaque PDF sont reprises telles quelles, avec la même qualité. Uniquement des photos, sans PDF ? Il existe un outil dédié :  <a class="gold" href="/kelim/machshev/tzilumim/fr/">Convertir des images en PDF</a>.</p>
+  <h3>Le fichier est trop lourd ?</h3>
+  <p>Quand on assemble plusieurs numérisations, le fichier peut dépasser la limite du formulaire (souvent 2 ou 5 Mo). Passez-le alors par l'outil <a class="gold" href="/kelim/machshev/pdf/">Compresser un PDF (en hébreu)</a>, qui le réduit sans l'envoyer à un site. Besoin aussi de signer ou de remplir un formulaire ?  <a class="gold" href="/kelim/machshev/chatima/fr/">Modifier et signer un PDF</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="seo-plus">
+  <h2 id="seo-plus">Assembler PDF : un exemple concret</h2>
+  <p>Imaginons un dossier de candidature composé de trois éléments : un formulaire rempli de quatre pages, une attestation d'une page et la photo d'une pièce d'identité. Ajoutez les trois fichiers, placez le formulaire en premier, l'attestation en deuxième et la photo en dernier, puis nommez le fichier, par exemple « Dossier de candidature ». Le résultat est un seul PDF de six pages : les cinq pages des deux PDF, suivies d'une page A4 contenant la photo. Vous n'avez qu'une seule pièce à joindre.</p>
+  <h3>Vérifier la liste avant de fusionner</h3>
+  <p>Chaque ligne de la liste porte un numéro, le nom du fichier, son poids et, pour les PDF, son nombre de pages. C'est le bon moment pour repérer un fichier en double, une mauvaise version ou une page oubliée. Les deux flèches changent la position d'un fichier et la croix le retire de la liste, sans toucher à l'original sur votre appareil. Vous pouvez ajouter d'autres fichiers à tout moment : ils se placent à la fin.</p>
+  <h3>Que deviennent les images ?</h3>
+  <p>Une image est centrée sur une page A4 verticale avec une petite marge blanche. Une grande photo est réduite pour tenir dans la page ; une petite image n'est pas agrandie, ce qui évite de la rendre floue. Les formats acceptés sont JPG et PNG. Les autres types de fichiers, comme un document Word, sont ignorés avec un message : enregistrez-les d'abord en PDF avec votre traitement de texte.</p>
+  <h3>Télécharger, renommer et partager</h3>
+  <p>Le nom que vous saisissez devient le nom du fichier fusionné et son titre ; les caractères interdits dans un nom de fichier sont remplacés par des espaces. Après la fusion, la page affiche le poids final et le nombre total de pages. Ouvrez le fichier une fois après le téléchargement pour vérifier l'ordre avant de l'envoyer. Le bouton de partage n'apparaît que si votre navigateur sait partager un fichier.</p>
+  <h3>Fusionner PDF sur un téléphone</h3>
+  <p>Sur Android comme sur iPhone, touchez la zone de sélection et choisissez les fichiers dans vos documents, vos téléchargements ou votre galerie. Il n'y a ni application à installer ni compte à créer. Avec de très gros documents, un téléphone ancien peut manquer de mémoire : fusionnez alors en deux fois, ou passez sur un ordinateur.</p>
+  <h3>Ce que l'outil ne fait pas</h3>
+  <p>Il assemble des fichiers entiers, dans l'ordre de la liste. Il ne permet pas de réorganiser les pages à l'intérieur d'un même PDF, de corriger un texte ni de reconnaître les caractères d'un document numérisé. Il ne conserve pas non plus vos documents : seul le dernier nom de fichier saisi est mémorisé dans votre navigateur.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment fusionner plusieurs PDF en un seul ?</summary><p>Sélectionnez les fichiers (plusieurs à la fois si vous voulez), classez-les avec les flèches vers le haut et vers le bas, puis cliquez sur « Fusionner en un seul fichier ». Quelques secondes plus tard, un bouton permet de télécharger le fichier fusionné, et sur téléphone un bouton permet aussi de le partager.</p></details>
+  <details><summary>Mes fichiers sont-ils envoyés sur Internet ?</summary><p>Non. La fusion se fait dans le navigateur, sur votre téléphone ou votre ordinateur. Les fichiers ne sont envoyés à aucun serveur : vous pouvez donc assembler aussi des documents médicaux, des fiches de paie et des documents personnels.</p></details>
+  <details><summary>Peut-on fusionner des PDF avec des images ?</summary><p>Oui. Une image JPG ou PNG devient une page A4, à l'endroit où vous l'avez placée dans la liste. Vous pouvez ainsi joindre à un formulaire PDF la photo d'une pièce d'identité ou d'un reçu.</p></details>
+  <details><summary>Y a-t-il une limite de nombre ou de taille de fichiers ?</summary><p>Le site n'impose aucune limite. La seule limite est la mémoire de l'appareil : des dizaines de fichiers ordinaires passent sans problème. Si le fichier fusionné est trop lourd pour être envoyé, vous pouvez le réduire avec l'outil <a class="gold" href="/kelim/machshev/pdf/">Compresser un PDF (en hébreu)</a>.</p></details>
+  <details><summary>Que faire avec un PDF protégé par mot de passe ?</summary><p>Les fichiers protégés par un mot de passe à l'ouverture ne sont pas toujours lisibles. L'outil les ignore et indique quel fichier a été laissé de côté ; vous pouvez alors l'ouvrir, enregistrer une copie sans mot de passe et réessayer.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription ni publicité.</p></details>
+  <details><summary>Est-ce que cela marche aussi sur téléphone ?</summary><p>Oui. La page s'ouvre dans le navigateur du téléphone comme de l'ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

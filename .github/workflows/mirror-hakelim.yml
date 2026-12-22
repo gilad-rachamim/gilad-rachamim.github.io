@@ -8,16 +8,27 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  issues: write
 concurrency:
   group: mirror-hakelim
-  cancel-in-progress: true
+  cancel-in-progress: false  # ריצה אחת מסתיימת ורק האחרונה ממתינה; רצף מיזוגים לא מבטל פריסה באמצע
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0  # build.py לוקח את lastmod ואת "נוסף לאחרונה" מההיסטוריה של git
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # שלב א' (15.12.2026): בונים כאן ולא סומכים על מה ש-PR הכניס. כל עוד הקבצים הבנויים עדיין ב-git
+      # הבנייה רק מרעננת אותם; אחרי שלב ב' (הוצאתם מ-git) זו הדרך היחידה שבה הם נוצרים.
+      - name: contact email from the live pages (build.py needs it; it is public on the site, never written in code)
+        run: |
+          M=$(curl -fsSL https://hakelim.com/kelim/ | grep -oh 'mailto:[^"?]*' | head -1 | sed 's/^mailto://')
+          test -n "$M" && echo "SITE_CONTACT_EMAIL=$M" >> "$GITHUB_ENV"
+      - name: build
+        run: python build.py > "$RUNNER_TEMP/build.log" 2>&1 || { tail -50 "$RUNNER_TEMP/build.log"; exit 1; }
       - name: push copy to hakelim site branch
         env:
           DEPLOY_KEY: ${{ secrets.HAKELIM_DEPLOY_KEY }}
@@ -44,3 +55,11 @@ jobs:
             sleep $((i*5))
           done
           rm -f ~/.ssh/hakelim
+      # כישלון בבנייה או בדחיפה משאיר את hakelim.com על גרסה ישנה: פותחים משימה (מגיע למייל) במקום לשתוק
+      - name: alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "mirror-hakelim נכשל: hakelim.com לא התעדכן ($(git rev-parse --short HEAD 2>/dev/null || echo main))" \
+            --body "ההרצה נכשלה: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. האתר נשאר על הגרסה הקודמת עד שההרצה הבאה תצליח." || true

@@ -1,0 +1,154 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tochen_hakraa_makri_en",
+ "title": "Text Reader Aloud in Hebrew – Any Text, PDF and Word, Free | Gilad Rachamim's tools",
+ "description": "Text reader aloud in Hebrew with a human voice: paste text or upload a file and hear it in a male or female voice. MP3 download. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Is there a free Hebrew text reader?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, this page. Paste or upload a document and hear it, with no sign-up and no payment.\"}}, {\"@type\": \"Question\", \"name\": \"Does the reader work on iPhone and Android?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, directly from the browser, without downloading anything from the store.\"}}, {\"@type\": \"Question\", \"name\": \"Can I see the words as they are spoken?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Show the text being read\\\" opens the current part in large letters.\"}}, {\"@type\": \"Question\", \"name\": \"Is it suitable for a child with dyslexia?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is an aid: it lets you hear and read together and control the pace. It does not replace assessment or treatment.\"}}, {\"@type\": \"Question\", \"name\": \"Does the reader remember where I stopped?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Recordings stay on your device under \\\"My recordings\\\", and you continue from the same second.\"}}, {\"@type\": \"Question\", \"name\": \"Can I choose who reads?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, a male or female reader, and again for each document.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"To create the reading, yes. A file already downloaded to your device plays without a connection too.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-en.js\" defer></script>",
+ "og_title": "Text reader aloud in Hebrew – free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "יצירת תוכן",
+   "/kelim/tochen/"
+  ],
+  [
+   "Hebrew text to speech",
+   "/kelim/tochen/hakraa/en/"
+  ],
+  [
+   "Text reader",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Text reader aloud in Hebrew – in a person's voice</h1>
+  <p class="sub">A text reader that reads any written text aloud to you: a message, an article, a document <bdi>PDF</bdi> or a whole book. Pick a voice, press and listen.</p>
+  <p class="hk-free">Free · No sign-up · No ads · Works with screen readers and keyboard</p>
+</header>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. The text to read</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Upload a file or pictures</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Photograph a page</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (scanned too), Word, text, or pictures of pages from your gallery. Scans and pictures are read on your device.</p>
+    <label for="hk-src">Or paste text here:</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Who reads</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Male voice</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Female voice</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. What to read</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Full reading, word for word</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> A short audio overview of the document</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Create audio file</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Stop converting</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Read aloud with the device voice</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Conversion progress"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Player</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Play</button>
+      <button type="button" class="btn btn-line" id="hk-back">Back 15 seconds</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">Forward 15 seconds</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Previous chapter</button>
+      <button type="button" class="btn btn-line" id="hk-next">Next chapter</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Reading speed</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Slow, 0.75x</option>
+        <option value="1" selected>Normal, 1x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+        <option value="2.5">2.5x</option>
+        <option value="3">3x</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Download as MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Chapters</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Show the text being read</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Text being read"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">My recordings</h2>
+    <p class="note">Saved only on this device. Open one and keep listening from where you stopped.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Embed the tool on your website (nonprofits, libraries and institutions)</summary>
+    <p class="note">Copy this line into a page on your website and the tool appears there as it is: free, no sign-up and no ads.</p>
+    <label for="hk-embed-code" class="sr">Embed line</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copy the line</button>
+  </details>
+  <p class="hk-by">A tool by <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">Gilad Rachamim's free tools project</a> – free, for everyone.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A text reader that is pleasant to listen to</h2>
+  <p>A good text reader is one you forget is software. It does not rush, does not swallow word endings and does not sing every sentence to the same tune. This reader speaks Hebrew in a human voice, and you can listen for an hour straight without getting tired: at home, on the way to work or before sleep, when you feel like closing your eyes.</p>
+  <h3>A text reader for children, parents and grandparents</h3>
+  <p>A child still struggling with reading hears the story or worksheet and follows with a finger. A busy parent listens to the long message from school while folding laundry. A grandmother whose eyes tire from small print hears the letter from the health fund. The "Show the text being read" button enlarges the words on the screen as they are spoken.</p>
+  <h3>Hebrew read-aloud software with nothing to install</h3>
+  <p>There is nothing to download: open the page in Chrome, Safari, Edge or Firefox, on Android, iPhone or a computer. If you use it every day, add a shortcut to your home screen and it opens like an app. After the reading starts, you can turn off the screen and keep listening.</p>
+  <h3>Free read-aloud software: what you get here</h3>
+  <p>There is no trial period that ends, no audio watermark and no ad in the middle. The only limit is the daily amount of speech, which everyone shares. If you reach the cap, the built-in reader of your phone or computer keeps reading the same text, in a less natural sound.</p>
+  <h3>Reading difficulties, dyslexia and tired eyes</h3>
+  <p>Hearing while reading helps many people with dyslexia keep the flow. Slow down on a hard passage, speed up on a familiar one, and repeat a paragraph as many times as you like. A pupil can prepare test material this way at home, and a student can go through an article on the go.</p>
+  <h3>With NVDA, VoiceOver and TalkBack</h3>
+  <p>If you already work with a screen reader, you will find buttons with spoken names, a logical Tab key order and status announcements that are heard automatically. The page is checked against Israeli standard 5568 and WCAG 2.2 level AA. Details in the<a class="gold" href="/kelim/negishut/">accessibility statement (Hebrew)</a>.</p>
+  <h3>What the reader cannot do</h3>
+  <p>It does not read a picture of text, so a photo of a page or a scan will not work. It cannot open a website from a link; copy the paragraphs and paste them. And it is not suitable for secret material, because the sentences pass through Google's voice server to become speech.</p>
+  <h3>Where a text reader saves time</h3>
+  <p>On public transport, when reading makes you dizzy. While exercising or walking, with an article you saved in the morning. In the kitchen, when your hands are in the dough and the recipe is long. After eye surgery, or on an evening when the screen already hurts. New immigrants and Hebrew learners hear how a whole sentence is pronounced and follow the writing at a slow pace. And a teacher can prepare task instructions for a pupil who needs them read aloud, so the pupil can return to them on their own without asking for help each time.</p>
+  <h3>Start listening in less than a minute</h3>
+  <p>Open the page, paste what you copied from the message or article, press the big button and wait a few seconds. You do not need to understand any settings, so showing it once is enough, even for someone who does not like computers. After a few days many people find they can get through material they had put off for weeks, because the ears are free even when the eyes and hands are busy. Start with a short passage, choose a comfortable pace and gradually move on to longer ones.</p>
+  <p>More ways to listen: <a class="gold" href="/kelim/tochen/hakraa/sfarim-muklatim/">Audiobook from a file (Hebrew)</a>, <a class="gold" href="/kelim/tochen/hakraa/pdf/en/">PDF reader</a>, <a class="gold" href="/kelim/tochen/hakraa/tekst-ledibur/en/">Text to speech</a>, <a class="gold" href="/kelim/tochen/hakraa/en/">The main read-aloud page</a>. You may also find these helpful: <a class="gold" href="/kelim/negishut/">Accessibility tools (Hebrew)</a>, <a class="gold" href="/kelim/pratiut/">Privacy (Hebrew)</a> and a<a class="gold" href="/kelim/">The other tools (Hebrew)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Is there a free Hebrew text reader?</summary><p>Yes, this page. Paste or upload a document and hear it, with no sign-up and no payment.</p></details>
+  <details><summary>Does the reader work on iPhone and Android?</summary><p>Yes, directly from the browser, without downloading anything from the store.</p></details>
+  <details><summary>Can I see the words as they are spoken?</summary><p>Yes. "Show the text being read" opens the current part in large letters.</p></details>
+  <details><summary>Is it suitable for a child with dyslexia?</summary><p>It is an aid: it lets you hear and read together and control the pace. It does not replace assessment or treatment.</p></details>
+  <details><summary>Does the reader remember where I stopped?</summary><p>Yes. Recordings stay on your device under "My recordings", and you continue from the same second.</p></details>
+  <details><summary>Can I choose who reads?</summary><p>Yes, a male or female reader, and again for each document.</p></details>
+  <details><summary>Do I need internet?</summary><p>To create the reading, yes. A file already downloaded to your device plays without a connection too.</p></details>
+</section>

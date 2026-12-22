@@ -1,0 +1,29 @@
+.g14 button,.g14 input,.g14 select{min-height:44px;font:inherit;border:2px solid #0a5cff;border-radius:10px;padding:6px 14px;background:#fff;color:#14213d;box-sizing:border-box;max-width:100%}
+.g14 button{cursor:pointer;font-weight:700}
+.g14 button:disabled{opacity:.45;cursor:default}
+.g14 .g14-main{background:#0a5cff;color:#fff;font-size:1.2rem}
+.g14 .g14-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.g14 input[type=number]{width:120px}
+.g14 input[type=range]{border:0;padding:0;flex:1;min-width:140px}
+.g14 input[type=checkbox]{min-height:22px;width:22px}
+.g14 .g14-out{font-size:1.1rem;font-weight:700;background:#fff;color:#14213d;border:2px solid #ffd166;border-radius:14px;padding:12px;margin:10px 0}
+.g14 .g14-out p{margin:6px 0;color:#14213d}
+.g14-prev{height:120px;border-radius:14px;border:2px solid #0a5cff}
+.g14-full{position:fixed;inset:0;z-index:99999;cursor:pointer}
+.g14-ring{position:absolute;inset:0;border:18vmin solid transparent;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center}
+.g14-ring span{color:#777;transition:opacity .6s;padding-bottom:20px}
+.g14-fr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;direction:ltr;margin:12px 0}
+.g14 .g14-frac{display:flex;align-items:center;gap:6px}
+.g14 .g14-frac input{width:74px;text-align:center}
+.g14-stack{display:flex;flex-direction:column;gap:4px}
+.g14-stack input:first-child{border-bottom-width:5px}
+.g14 .g14-time{font-size:3rem;font-weight:800;text-align:center;direction:ltr;font-variant-numeric:tabular-nums;margin:8px 0}
+.g14-meter{height:12px;background:#e5e9f2;border-radius:8px;overflow:hidden}
+.g14-meter i{display:block;height:100%;width:0;background:#12b76a}
+.g14 ul.g14-list{list-style:none;padding:0}
+.g14 ul.g14-list li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid #d0d7e2;padding:10px 0}
+.g14 audio{width:100%}
+.g14 a.g14-dl{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0a5cff;color:#fff;font-weight:700}
+.g14 .g14-plus{display:block;width:100%;min-height:190px;border-radius:22px;background:#0a5cff;color:#fff;border:0;touch-action:manipulation;user-select:none}
+.g14-plus output{display:block;font-size:clamp(4rem,22vw,9rem);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.g14 .g14-cps{width:100%;min-height:90px;touch-action:manipulation;user-select:none}

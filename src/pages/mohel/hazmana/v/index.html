@@ -19,14 +19,6 @@
       </div>
     </div>
     <canvas id="hz-guest-canvas" width="1080" height="1350" role="img" aria-label="ההודעה על ברית המילה"></canvas>
-    <div class="hz-btns">
-      <div class="hz-btns wide" id="g-nav" style="margin:0">
-        <a class="btn btn-gold" id="g-waze" href="#" target="_blank" rel="noopener">ניווט ב-Waze</a>
-        <a class="btn btn-line" id="g-maps" href="#" target="_blank" rel="noopener">מפות גוגל</a>
-      </div>
-      <a class="btn btn-line" id="g-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> ליומן גוגל</a>
-      <a class="btn btn-line" id="g-ics" href="#" download="brit.ics"><svg class="ic"><use href="#cal"/></svg> ליומן בטלפון</a>
-    </div>
     <div id="hz-rsvp" class="panel hz-rsvp" hidden>
       <h2>מגיעים?</h2>
       <p id="r-hi" class="note"></p>
@@ -36,7 +28,7 @@
           <label class="hz-choice"><input type="radio" name="ok" value="0"> <span>לצערנו לא נוכל</span></label>
         </div>
         <div class="field"><label for="r-n">שם</label><input id="r-n" name="n" type="text" autocomplete="name" required minlength="2" maxlength="60" placeholder="משפחת כהן"></div>
-        <div class="field" id="r-cwrap"><label for="r-c">כמה אנשים מגיעים?</label>
+        <div class="field" id="r-cwrap"><label for="r-c">כמה תגיעו? (כולל ילדים)</label>
           <select id="r-c" name="c"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
         <div class="field"><label for="r-note">הערה <span class="opt">(לא חובה)</span></label><input id="r-note" name="note" type="text" maxlength="200" placeholder="נגיע רק לסעודה"></div>
         <div class="field"><label for="r-bl">ברכה לתינוק <span class="opt">(לא חובה, ההורים יראו אותה)</span></label><textarea id="r-bl" name="bl" maxlength="200" rows="2" placeholder="שיגדל לתורה, לחופה ולמעשים טובים"></textarea>
@@ -44,12 +36,20 @@
         <div class="hp" aria-hidden="true"><label>אל תמלאו שדה זה <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <p id="r-err" class="note hz-err" hidden></p>
         <button class="btn btn-gold btn-block" type="submit">שליחת התשובה</button>
-        <p class="privacy">השם והתשובה נראים רק למשפחה, ונמחקים מעצמם 30 יום אחרי הברית. <a href="/mohel/hazmana/privacy/">פרטיות</a></p>
+        <p class="privacy">השם והתשובה נראים רק למשפחה. הם, פרטי הברית ותמונת ההזמנה נמחקים מעצמם 30 יום אחרי הברית. <a href="/mohel/hazmana/privacy/">פרטיות</a></p>
       </form>
       <div id="r-done" hidden>
         <p id="r-done-txt" class="note"></p>
         <button type="button" class="btn btn-line" id="r-edit">לשנות את התשובה</button>
       </div>
+    </div>
+    <div class="hz-btns">
+      <div class="hz-btns wide" id="g-nav" style="margin:0">
+        <a class="btn btn-gold" id="g-waze" href="#" target="_blank" rel="noopener">ניווט ב-Waze</a>
+        <a class="btn btn-line" id="g-maps" href="#" target="_blank" rel="noopener">מפות גוגל</a>
+      </div>
+      <a class="btn btn-line" id="g-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> ליומן גוגל</a>
+      <a class="btn btn-line" id="g-ics" href="#" download="brit.ics"><svg class="ic"><use href="#cal"/></svg> ליומן בטלפון</a>
     </div>
     <div id="hz-gift" class="panel hz-gift" hidden>
       <h2>🎁 מתנה להורים</h2>
@@ -69,5 +69,5 @@
     </div>
   </div>
   <p id="hz-missing" class="note" hidden style="text-align:center;margin-top:2rem">הקישור לא שלם. בקשו מהמשפחה לשלוח אותו שוב.</p>
-  <p class="hz-credit">רוצים הודעה כזאת לברית שלכם? <a href="/mohel/hazmana/?utm_source=guest&amp;utm_medium=hazmana">מכינים בחינם, תוך דקה</a></p>
+  <p class="hz-credit">הזמנה זו נבנתה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד בלי כוונת רווח. <a href="/mohel/hazmana/?utm_source=guest&amp;utm_medium=hazmana">מכינים בחינם, תוך דקה ←</a></p>
 </div>

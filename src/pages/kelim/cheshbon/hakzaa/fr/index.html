@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "cheshbon_hakzaa_fr",
+ "title": "Numéro d'allocation facture Israël : dès 5 000 ₪ | Gilad Rahamim",
+ "description": "Numéro d'allocation facture Israël : saisissez le montant et la date pour savoir si c'est obligatoire. Plus de 5 000 ₪ HT dès le 1.6.2026. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"À partir de quel montant faut-il un numéro d'allocation en 2026 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depuis le 1.6.2026 : pour une transaction supérieure à 5 000 ₪ hors TVA. Du 1.1.2026 au 31.5.2026, le seuil était de 10 000 ₪ hors TVA.\"}}, {\"@type\": \"Question\", \"name\": \"Une facture d'exactement 5 000 ₪ a-t-elle besoin d'un numéro d'allocation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L'obligation vise une transaction d'un montant supérieur à 5 000 ₪ hors TVA, c'est-à-dire à partir de 5 000,01 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"Le seuil est-il hors TVA ou TTC ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Hors TVA. Au taux de 18 %, une facture allant jusqu'à 5 900 ₪ TTC reste sous le seuil.\"}}, {\"@type\": \"Question\", \"name\": \"Un particulier a-t-il besoin d'un numéro d'allocation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le numéro d'allocation est requis pour qu'une entreprise ou une société puisse déduire la TVA. Il n'est pas exigé pour un particulier ou un osek patour.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il si je reçois une facture au-dessus du seuil sans numéro d'allocation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Selon le communiqué de l'Autorité fiscale, sans numéro d'allocation il n'est pas possible de déduire la TVA de la facture. Demandez au fournisseur d'émettre une facture avec un numéro d'allocation.\"}}, {\"@type\": \"Question\", \"name\": \"Comment obtient-on un numéro d'allocation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L'émetteur de la facture le demande, généralement directement depuis son logiciel de facturation connecté à l'Autorité fiscale, ou via le service en ligne de l'Autorité fiscale.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-fr.js\" defer></script><script src=\"/assets/cheshbon-hakzaa-fr.js\" defer></script>",
+ "og_title": "Numéro d'allocation facture Israël : votre facture en a-t-elle besoin ?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Comptables et conseillers fiscaux",
+   "/kelim/cheshbon/fr/"
+  ],
+  [
+   "Numéro d'allocation",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Numéro d'allocation facture Israël : obligatoire ou non ?</h1>
+  <p class="sub">Saisissez le montant et la date de la facture pour voir tout de suite si elle exige un numéro d'allocation « Facture Israël » (Heshbonit Israël). Fonctionne aussi pour une liste entière de factures copiée depuis Excel.</p>
+</header>
+
+<div class="tool ch" id="hakzaa">
+  <div class="seg no-print" id="hk-mode" role="group" aria-label="Une facture ou une liste">
+    <button type="button" data-v="one" aria-pressed="true">Une facture</button>
+    <button type="button" data-v="many" aria-pressed="false">Liste de factures (cabinet)</button>
+  </div>
+
+  <form class="k-form" id="hk-one" novalidate>
+    <div class="row2">
+      <div class="field"><label for="hk-amt">Montant de la facture</label><input id="hk-amt" class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="7,500"></div>
+      <div class="field"><label for="hk-date">Date de la facture</label><input id="hk-date" type="date"></div>
+    </div>
+    <div class="field"><span class="label" id="hk-vat-l">Le montant est</span>
+      <div class="seg" id="hk-vat" role="group" aria-labelledby="hk-vat-l"><button type="button" data-v="ex" aria-pressed="true">Hors TVA</button><button type="button" data-v="in" aria-pressed="false">TTC</button></div></div>
+    <div class="field"><span class="label" id="hk-buy-l">Qui est le client ?</span>
+      <div class="seg" id="hk-buy" role="group" aria-labelledby="hk-buy-l"><button type="button" data-v="m" aria-pressed="true">Osek mourshé ou société</button><button type="button" data-v="p" aria-pressed="false">Particulier / osek patour</button></div></div>
+  </form>
+  <div class="res" id="hk-res" aria-live="polite"></div>
+
+  <form class="k-form" id="hk-many" novalidate hidden>
+    <h2>Liste de factures</h2>
+    <div class="field"><label for="hk-list">Collez depuis Excel : date et montant sur chaque ligne (numéro de facture et nom du client possibles)</label>
+      <textarea id="hk-list" spellcheck="false" placeholder="15/06/2026	1043	Client A	6,200"></textarea></div>
+    <div class="field"><span class="label" id="hk-mvat-l">Les montants de la liste sont</span>
+      <div class="seg" id="hk-mvat" role="group" aria-labelledby="hk-mvat-l"><button type="button" data-v="ex" aria-pressed="true">Hors TVA</button><button type="button" data-v="in" aria-pressed="false">TTC</button></div></div>
+    <p class="hint">La vérification suppose que tous les clients de la liste sont des osek mourshé ou des sociétés. Un particulier n'a pas besoin de numéro d'allocation.</p>
+    <div class="btns"><button class="btn btn-gold" type="button" id="hk-go">Vérifier la liste</button></div>
+    <p class="msg" id="hk-msg" aria-live="polite"></p>
+  </form>
+  <div id="hk-out"></div>
+
+  <div class="res" style="margin-top:1.2rem">
+    <h3>Le seuil selon la date de la facture</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>Date de la facture</th><th>Numéro d'allocation obligatoire pour une transaction supérieure à</th></tr></thead><tbody>
+      <tr><td>À partir du 1.6.2026</td><td class="n">5 000 ₪ hors TVA</td></tr>
+      <tr><td>Du 1.1.2026 au 31.5.2026</td><td class="n">10 000 ₪ hors TVA</td></tr>
+      <tr><td>Du 1.1.2025 au 31.12.2025</td><td class="n">20 000 ₪ hors TVA</td></tr>
+      <tr><td>Du 5.5.2024 au 31.12.2024</td><td class="n">25 000 ₪ hors TVA</td></tr>
+    </tbody></table></div>
+    <p class="src">Source : communiqué de l'Autorité fiscale du 24.5.2026, <a href="https://www.gov.il/he/pages/pa240525-1" target="_blank" rel="noopener">« À partir du 1er juin 2026 : le numéro d'allocation sera obligatoire dès 5 000 ₪ »</a>. Demande de numéro d'allocation : <a href="https://www.gov.il/he/service/request-assignment-number-for-tax-invoice" target="_blank" rel="noopener">le service de l'Autorité fiscale</a>, ou directement depuis le logiciel de facturation.</p>
+  </div>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Vérificateur gratuit du numéro d’allocation d’une facture : saisissez un montant et une date et voyez s’il en faut un :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Qu'est-ce que le numéro d'allocation, et quand une facture en a-t-elle besoin ?</h2>
+  <p>Le numéro d'allocation est un numéro que l'Autorité fiscale attribue à une facture fiscale dans le cadre de la réforme « Facture Israël ». Le but est de bloquer les factures fictives : une entreprise qui reçoit une facture sans numéro d'allocation, alors que la transaction dépasse le seuil, ne pourra pas déduire la TVA qui y figure. C'est pourquoi l'émetteur de la facture demande ce numéro, généralement directement depuis son logiciel de facturation, et l'imprime sur la facture.</p>
+  <h3>Le seuil en 2026 : 5 000 ₪ hors TVA</h3>
+  <p>Depuis le 1er juin 2026, l'obligation s'applique à toute transaction d'un montant supérieur à 5 000 ₪ hors TVA. Jusqu'au 31 mai 2026, le seuil était de 10 000 ₪ ; en 2025, il était de 20 000 ₪, et en 2024 (à partir du 5 mai) de 25 000 ₪. L'outil choisit le seuil selon la date de la facture, ce qui permet de vérifier aussi d'anciennes factures. « Supérieur à » signifie plus que le seuil : une facture d'exactement 5 000 ₪ hors TVA n'est pas encore concernée.</p>
+  <h3>Hors TVA ou TTC ?</h3>
+  <p>Le seuil se mesure hors TVA. Si vous n'avez que le montant total, choisissez « TTC » et l'outil retire la TVA au taux en vigueur le jour de la facture : 18 % depuis le 1.1.2025, et 17 % auparavant. Ainsi, 5 900 ₪ TTC en 2026 font exactement 5 000 ₪ hors TVA, sans numéro d'allocation ; 5 901 ₪ en exigent déjà un.</p>
+  <h3>Qui a besoin d'un numéro d'allocation, et qui n'en a pas besoin</h3>
+  <p>Le numéro d'allocation est requis lorsque le client est une entreprise qui déduit la TVA : osek mourshé ou société. Un particulier, un osek patour ou un organisme qui ne déduit pas la TVA n'en ont pas besoin. Un cabinet d'expertise comptable peut coller depuis Excel toute la liste des factures d'un client, voir aussitôt lesquelles exigent un numéro d'allocation, puis exporter de nouveau le tableau vers Excel pour le comparer aux factures reçues.</p>
+  <p>D'autres outils pour le cabinet : <a class="gold" href="/kelim/cheshbon/shaar/">Calculateur du taux de change officiel (en hébreu)</a>, <a class="gold" href="/kelim/cheshbon/tik/">Liste des documents pour la déclaration annuelle (en hébreu)</a>, <a class="gold" href="/kelim/cheshbon/osek/">Vérification d'un numéro de société ou d'entreprise (en hébreu)</a>, <a class="gold" href="/kelim/cheshbon/mikdamot/fr/">Calculateur de TVA et d'acomptes</a>, <a class="gold" href="/kelim/cheshbon/moadim/fr/">Calendrier des dates de déclaration</a>, <a class="gold" href="/kesef/maam/fr/">Calculateur de TVA</a>.</p>
+  <h3>Comment vérifier une seule facture</h3>
+  <p>Saisissez le montant de la facture hors TVA et sa date. Le vérificateur compare le montant au seuil en vigueur à cette date et donne une réponse claire : numéro d'allocation requis ou non. Comme le seuil baisse progressivement, une facture d'un même montant peut être dispensée à une date et concernée à une date ultérieure ; il faut donc saisir la date inscrite sur la facture elle-même, et non la date du paiement.</p>
+  <h3>Vérifier plusieurs factures, pour un cabinet</h3>
+  <p>Les comptables et experts-comptables qui reçoivent chaque mois des dizaines de factures de leurs clients peuvent vérifier ici chaque facture douteuse, selon son montant et sa date, et voir immédiatement si elle dépasse le seuil de sa date, auquel cas il faut s'assurer qu'elle porte un numéro d'allocation. La vérification se fait dans votre navigateur, et l'outil est gratuit, sans inscription et sans publicité. Le vérificateur donne une information générale ; en cas de doute, consultez un expert-comptable ou un conseiller fiscal.</p>
+  <h3>Que faire quand la facture dépasse le seuil</h3>
+  <p>L'émetteur de la facture demande un numéro d'allocation à l'Autorité fiscale via son logiciel de comptabilité ou dans son espace personnel sur le site de l'Autorité, et l'imprime sur la facture. Celui qui reçoit une facture au-dessus du seuil vérifie que le numéro y figure avant de l'enregistrer. Le vérificateur indique seulement si le montant dépasse le seuil en vigueur à la date saisie ; le numéro lui-même ne s'obtient qu'auprès de l'Autorité fiscale, et en cas de doute, consultez un expert-comptable.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Un exemple avec une liste de factures</h2>
+<p>Prenons cinq montants hors TVA. Une facture de 8 500 ₪ datée du 15/05/2026 n'exige pas de numéro d'allocation, car le seuil était alors de 10 000 ₪. La même somme de 8 500 ₪ datée du 03/06/2026 l'exige, puisque le seuil est passé à 5 000 ₪. Une facture de 4 999 ₪ datée du 10/06/2026 reste sous le seuil, alors qu'une facture de 5 000,01 ₪ datée du 21/06/2026 le dépasse. Enfin, une facture de 12 300 ₪ datée du 02/11/2026 est elle aussi concernée.</p>
+<h2>Que contient le résultat ?</h2>
+<p>Pour une facture seule, le vérificateur affiche la réponse, le montant hors TVA, le seuil applicable à la date saisie et, si vous avez indiqué un montant TTC, le montant total et la TVA. Pour une liste, il affiche le nombre de factures, combien d'entre elles exigent un numéro d'allocation, et le total hors TVA de celles-ci. Le tableau peut être téléchargé pour Excel ou imprimé.</p>
+<h3>Bien préparer la liste</h3>
+<p>Chaque ligne doit comporter au moins une date et un montant. Vous pouvez ajouter le numéro de la facture et le nom du client pour la retrouver facilement. Les lignes sans date ou sans montant sont ignorées, et l'outil indique combien il en a laissé de côté. Choisissez ensuite si les montants de la liste sont hors TVA ou TTC.</p>
+<h3>Avant d'enregistrer une facture reçue</h3>
+<p>Regardez la date inscrite sur la facture, puis son montant hors TVA. S'il dépasse le seuil de cette date et que vous êtes une entreprise qui déduit la TVA, vérifiez que le numéro d'allocation figure bien sur le document. S'il manque, demandez au fournisseur une facture avec ce numéro.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>À partir de quel montant faut-il un numéro d'allocation en 2026 ?</summary><p>Depuis le 1.6.2026 : pour une transaction supérieure à 5 000 ₪ hors TVA. Du 1.1.2026 au 31.5.2026, le seuil était de 10 000 ₪ hors TVA.</p></details>
+  <details><summary>Une facture d'exactement 5 000 ₪ a-t-elle besoin d'un numéro d'allocation ?</summary><p>Non. L'obligation vise une transaction d'un montant supérieur à 5 000 ₪ hors TVA, c'est-à-dire à partir de 5 000,01 ₪.</p></details>
+  <details><summary>Le seuil est-il hors TVA ou TTC ?</summary><p>Hors TVA. Au taux de 18 %, une facture allant jusqu'à 5 900 ₪ TTC reste sous le seuil.</p></details>
+  <details><summary>Un particulier a-t-il besoin d'un numéro d'allocation ?</summary><p>Non. Le numéro d'allocation est requis pour qu'une entreprise ou une société puisse déduire la TVA. Il n'est pas exigé pour un particulier ou un osek patour.</p></details>
+  <details><summary>Que se passe-t-il si je reçois une facture au-dessus du seuil sans numéro d'allocation ?</summary><p>Selon le communiqué de l'Autorité fiscale, sans numéro d'allocation il n'est pas possible de déduire la TVA de la facture. Demandez au fournisseur d'émettre une facture avec un numéro d'allocation.</p></details>
+  <details><summary>Comment obtient-on un numéro d'allocation ?</summary><p>L'émetteur de la facture le demande, généralement directement depuis son logiciel de facturation connecté à l'Autorité fiscale, ou via le service en ligne de l'Autorité fiscale.</p></details>
+</section>
+<!--/seo-txt-->

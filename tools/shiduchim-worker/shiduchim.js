@@ -13,7 +13,7 @@ const SHABBAT = ['shomer', 'masorti', 'lo'];
 const JOIN_PER_DAY = 10, HAK_PER_DAY = 5, EV_PER_DAY = 60;
 // אירועי מדידה: סוג בלבד + מקור + יום. בלי שם, מייל או טקסט חופשי. ip רק כ-hash להגבלת ספאם ולא יוצא החוצה.
 const EVENTS = ['card_built', 'card_download', 'share_click', 'join_click', 'meet_first', 'meet_continue', 'engaged', 'gift_click',
-  'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back', 'upload_open', 'upload_fail', 'upload_done'];
+  'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back', 'upload_open', 'upload_fail', 'upload_done', 'upload_exists', 'code_ok'];
 // פאנל "מינוף" בלוח: 7 הימים האחרונים מול 7 שלפניהם
 const MINUF = ['join', 'share_click', 'invite_join', 'shutaf_click', 'hakdasha_click', 'chupa_click', 'mail_back'];
 
@@ -54,6 +54,14 @@ async function body(req, max = 4000) {
   return JSON.parse(t || '{}');
 }
 
+// ה-hash של כתובת ה-IP משמש רק להגבלות קצב של יממה: אחרי 90 יום מוחקים אותו. הסכמות (consents) נשארות כראיה
+const IP_KEEP_DAYS = 90;
+async function forgetOldIps(env) {
+  const before = new Date(Date.now() - IP_KEEP_DAYS * 86400000).toISOString();
+  await env.DB.prepare("UPDATE waitlist SET ip = '' WHERE ip != '' AND created < ?").bind(before).run();
+  await env.DB.prepare("UPDATE hakdasha SET ip = '' WHERE ip != '' AND created < ?").bind(before).run();
+  await env.DB.prepare("UPDATE events SET ip = '' WHERE day < ? AND ip != ''").bind(before.slice(0, 10)).run();
+}
 async function recent(env, table, ip) {
   const since = new Date(Date.now() - 86400000).toISOString();
   const r = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE ip = ? AND created > ?`).bind(ip, since).first();
@@ -116,7 +124,34 @@ async function claim(req, env, d) {
   const w = await env.DB.prepare('SELECT email, code, token FROM waitlist WHERE id = ?').bind(q.who).first();
   if (!w) return json(req, { error: 'gone' }, 404);
   const t = await env.DB.prepare('SELECT COUNT(*) AS n FROM waitlist').first();
-  return json(req, { ok: true, email: w.email, code: w.code, token: w.token, kind: q.kind, n: q.n, total: t.n });
+  const out = { ok: true, email: w.email, code: w.code, token: w.token, kind: q.kind, n: q.n, total: t.n };
+  if (q.kind === 'login') out.otp = await newOtp(env, q.who);
+  return json(req, out);
+}
+
+// קוד בן 6 ספרות במייל הכניסה: מקלידים אותו בדף שבו מולא הכרטיס (שנשמר רק בדפדפן ההוא), בלי לעבור דפדפן.
+// תקף 30 דקות, 5 ניסיונות, פעם אחת. נשמר רק hash; קוד חדש מחליף את הקודם.
+const OTP_MINUTES = 30, OTP_TRIES = 5, OTP_IP_PER_DAY = 30;
+async function otpHash(env, who, otp) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode((env.SALT || 'dev') + '|otp|' + who + '|' + otp));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function newOtp(env, who) {
+  const otp = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+  const exp = new Date(Date.now() + OTP_MINUTES * 60000).toISOString();
+  await env.DB.prepare('INSERT OR REPLACE INTO logincodes (who, hash, exp, tries) VALUES (?,?,?,0)').bind(who, await otpHash(env, who, otp), exp).run();
+  return otp;
+}
+// אותה תשובה לכל כישלון, כדי שאי אפשר לגלות מי רשום
+async function loginCode(req, env, d) {
+  const email = clip(d.email, 120).toLowerCase(), otp = clip(d.otp, 12).replace(/\D/g, '');
+  if (!(await take(env, 0, 'otp-' + await ipHash(req, env), day(), OTP_IP_PER_DAY))) return json(req, { error: 'limit' }, 429);
+  const w = otp.length === 6 && await env.DB.prepare('SELECT id, token FROM waitlist WHERE email = ?').bind(email).first();
+  const c = w && await env.DB.prepare('UPDATE logincodes SET tries = tries + 1 WHERE who = ? AND tries < ? AND exp > ? RETURNING hash')
+    .bind(w.id, OTP_TRIES, new Date().toISOString()).first();
+  if (!c || c.hash !== await otpHash(env, w.id, otp)) return json(req, { error: 'code' }, 400);
+  await env.DB.prepare('DELETE FROM logincodes WHERE who = ?').bind(w.id).run();
+  return json(req, { ok: true, token: w.token });
 }
 
 // שליחת מייל הפתיחה נכשלה: ה-nonce חוזר לתור, ו-openMail ידקור אותו שוב. רק kind='open'
@@ -412,9 +447,12 @@ async function viewer(env, me) {
 }
 
 // מי נראה למי: מין שני, גרסה מאושרת שלא הוסתרה, בלי חסימה באף כיוון. ?1 = הצופה, ?2 = המין שלו
+// לא נכנס שנה: הכרטיס לא מוצג לאחרים. לא נמחק כלום, וכניסה אחת מחזירה אותו (byToken מעדכן seen)
+const DORMANT_DAYS = 365;
 const SEEN_SQL = `SELECT c.who, c.live, c.photo_mode, w.status, w.seen, p.live IS NOT NULL AS has_photo
   FROM cards c JOIN waitlist w ON w.id = c.who LEFT JOIN photos p ON p.who = c.who
   WHERE c.live != '' AND c.state != 'hidden' AND w.gender != ?2
+  AND COALESCE(NULLIF(w.seen, ''), substr(w.created, 1, 10)) >= date('now', '-${DORMANT_DAYS} days')
   AND NOT EXISTS (SELECT 1 FROM blocks b WHERE (b.who = ?1 AND b.whom = c.who) OR (b.who = c.who AND b.whom = ?1))`;
 const target = (env, me, id) => env.DB.prepare(SEEN_SQL + ' AND c.who = ?3').bind(me.id, me.gender, id).first();
 const pairOf = (env, a, b) => env.DB.prepare('SELECT * FROM proposals WHERE lo = ? AND hi = ?').bind(Math.min(a, b), Math.max(a, b)).first();
@@ -774,6 +812,8 @@ export default {
         const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM events WHERE type = 'card_built'").first();
         const later = openMail(env, ctx).catch(() => console.error('shiduchim openMail'));
         if (ctx && ctx.waitUntil) ctx.waitUntil(later); else await later;
+        const scrub = forgetOldIps(env).catch(() => console.error('shiduchim forgetOldIps'));
+        if (ctx && ctx.waitUntil) ctx.waitUntil(scrub); else await scrub;
         return json(req, { n: r.n, cards: c ? c.n : 0, open: isOpen(env) });
       }
       if (req.method === 'GET' && path === '/stats') return stats(req, env);
@@ -784,6 +824,7 @@ export default {
       const d = await body(req, path === '/card/photo' ? 420000 : 4000);
       if (path.startsWith('/review/')) return await review(req, env, path, d);
       if (path === '/login') return await login(req, env, d, ctx);
+      if (path === '/login/code') return await loginCode(req, env, d);
       if (BROWSE.includes(path)) {
         const me = await byToken(env, d.t);
         if (!me) return json(req, { error: 'token' }, 404);

@@ -1,0 +1,105 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shaot_avoda_en",
+ "title": "Work Hours Calculator: Hours, Breaks and Overtime",
+ "description": "Work hours calculator, free: enter clock-in, clock-out and break for each day to get weekly hours, 125% and 150% overtime and gross pay. No sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>#sa-rows{min-height:560px}.sa-row{display:grid;grid-template-columns:64px 1fr 1fr 1fr;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08)}.sa-row label{display:block;font-size:.8rem}.sa-row input{width:100%;min-width:0;padding:8px 4px;font-size:1rem;box-sizing:border-box}.sa-row .sa-h{grid-column:1/-1;font-weight:700;font-size:.92rem}@media(min-width:620px){.sa-row{grid-template-columns:72px 1fr 1fr 1fr 110px}.sa-row .sa-h{grid-column:auto}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I calculate work hours?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Subtract the clock-in time from the clock-out time and deduct the break. The calculator does this for each day and adds it up to a weekly total.\"}}, {\"@type\": \"Question\", \"name\": \"How much is 8 hours and 30 minutes in decimal hours?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"8.5 hours. Divide the minutes by 60.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate overtime?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The first two hours beyond the regular workday are paid at 125 percent, and the hours after them at 150 percent.\"}}, {\"@type\": \"Question\", \"name\": \"How many hours are in a full-time job?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"42 hours a week, which is 182 hours a month.\"}}, {\"@type\": \"Question\", \"name\": \"Does the calculator handle a night shift?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. If the clock-out time is earlier than the clock-in time, it treats the shift as ending the next day.\"}}, {\"@type\": \"Question\", \"name\": \"Does the break count as working time?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Usually not, unless you were required to stay at the workplace during the break.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no limit, no sign-up and no ads.\"}},{\"@type\": \"Question\", \"name\": \"Does the work hours calculator only work for Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The arithmetic of clock-in, clock-out and breaks works for any schedule. The 125% and 150% overtime split, the 42-hour full-time week and the minimum wage on this page are Israeli rules, and the pay is shown in shekels (₪). For another country, use only the hours totals.\"}},{\"@type\": \"Question\", \"name\": \"Does the calculator remember my times?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, in your own browser on the same device, so the entries are there the next time you open the page. Nothing is sent to a server. The \\\"Clear everything\\\" button resets the fields.\"}},{\"@type\": \"Question\", \"name\": \"Does it add a premium for Shabbat, holidays or night work?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The calculator does not add a premium for work on Shabbat, on holidays or at night, and it does not calculate weekly overtime. Check these against your pay slip and your agreement.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-shaot-avoda-en.js\" defer></script>",
+ "og_title": "How many hours did I work this week?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "הכסף שלי",
+   "/kesef/"
+  ],
+  [
+   "Work hours",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Work hours calculator</h1>
+  <p class="sub">Enter a clock-in time, a clock-out time and a break for each day, and see how many hours you worked, how many of them are overtime, and how much pay is due.</p>
+</header>
+
+<div class="tool" id="sa-t">
+<div id="sa">
+    <div id="sa-rows"></div>
+    <div class="ns-grid2" style="margin-top:14px">
+      <div class="field"><label for="sa-std">Regular hours per day</label><input id="sa-std" type="number" inputmode="decimal" step="0.1" min="1" value="8.6" dir="ltr" aria-describedby="sa-std-h"><small id="sa-std-h">Anything beyond this counts as overtime.</small></div>
+      <div class="field"><label for="sa-w">Hourly wage (₪, optional)</label><input id="sa-w" type="number" inputmode="decimal" step="0.1" min="0" placeholder="35.40" dir="ltr"></div>
+    </div>
+    <div class="ns-res" aria-live="polite"><span>Total this week:</span><br><b class="ns-big"><span id="sa-tot">0:00</span> hours</b><br><span>(<span id="sa-dec">0</span> in decimal form, <span id="sa-days">0</span> workdays)</span></div>
+    <table class="ns-tbl"><tbody>
+      <tr><td>Regular hours</td><td id="sa-reg">0:00</td></tr>
+      <tr><td>Overtime 125%</td><td id="sa-125">0:00</td></tr>
+      <tr><td>Overtime 150%</td><td id="sa-150">0:00</td></tr>
+      <tr id="sa-payrow" hidden><td><b>Gross pay for the week</b></td><td id="sa-pay"></td></tr>
+    </tbody></table>
+    <div class="ns-row"><button class="btn btn-line btn-sm" type="button" id="sa-clear">Clear everything</button></div>
+  </div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kesef/bruto-neto/en/">💼 Gross to net</a> · <a href="/kesef/shaot-avoda/en/">⏱️ Work hours</a> · <a href="/kesef/gil/">🎂 Age calculator (Hebrew)</a> · <a href="/kesef/tlush/en/">🧾 Pay slip check</a> · <a href="/kesef/achuzim/en/">％ Percentages</a> · <a href="/kesef/taktziv/">Budget (Hebrew)</a> · <a href="/mapa/">Site map (Hebrew)</a></nav>
+  <p class="disclaimer">An estimate only. The binding figures for overtime and pay are those in your pay slip, your contract and any agreement that applies to you.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Work hours calculator:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Shift and hours tracker: a free Android app</h2>
+  <div class="ap-card ap-one" style="--ap:#075985">
+    <img src="/assets/apps/icon-shaot-96.webp" srcset="/assets/apps/icon-shaot-96.webp 1x, /assets/apps/icon-shaot-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="App icon: Shift and Hours Tracker">
+    <p>Clock in and out with a tap, overtime and a report for your employer</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.shaot&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dshaot_app" target="_blank" rel="noopener" data-app-dl="shaot" data-mv="app_shaot_tool" aria-label="Download from Google Play: Shift and Hours Tracker"><span aria-hidden="true">▶</span> Download from Google Play</a>
+  </div>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Work hours calculator: how the calculation works</h2>
+  <p>To find out how many hours you worked in a day, subtract the clock-in time from the clock-out time and take off the break. Someone who clocks in at 8:00, clocks out at 17:00 and takes a half-hour break worked 8 and a half hours. The calculator above does this for every day of the week, adds everything up, and separates regular hours from overtime. It can also handle a night shift that starts on one day and ends the next.</p>
+  <h3>Hours and minutes versus decimal hours</h3>
+  <p>This is a common mistake: 8 hours and 30 minutes is 8.5 hours, not 8.30. To turn minutes into a decimal, divide them by 60, so 45 minutes is 0.75 of an hour and 20 minutes is 0.33 of an hour. When you multiply hours by an hourly wage you must use the decimal. The calculator shows both forms.</p>
+  <h3>How many hours are in a work week</h3>
+  <p>The full work week in Israel is 42 hours, which is 182 hours a month. Someone who works five days a week usually works four days of 8.6 hours and one day of 7.6 hours. Someone who works six days works up to 8 hours a day. If your workday is different, change the number in the "Regular hours per day" field.</p>
+  <h3>Overtime: 125% and 150%</h3>
+  <p>Under the Hours of Work and Rest Law, each of the first two overtime hours in a day is paid at 125 percent, and every overtime hour after those at 150 percent. The calculator applies this rule to each day separately. It does not add a premium for work on Shabbat, on holidays or at night, and it does not calculate weekly overtime.</p>
+  <h3>Breaks: what you are entitled to</h3>
+  <p>On a workday of six hours or more you are entitled to a break of at least 45 minutes, of which half an hour is continuous. Usually the break is not counted as working time and is not paid, unless the employee is required to stay at the workplace. That is why the calculator deducts the break from the total.</p>
+  <h3>Calculating pay by the hour</h3>
+  <p>Enter the hourly wage, and the calculator multiplies: regular hours at the full wage, and overtime hours at 125 or 150 percent. The minimum hourly wage from April 1, 2026 is ₪35.40. The result is gross pay. To see your net pay, go to the<a href="/kesef/bruto-neto/en/">gross to net salary calculator</a>.</p>
+  <h3>More pay tools</h3>
+  <p>Got a pay slip? In the<a href="/kesef/tlush/en/">pay slip check</a> you can check that it is correct. There is also a <a href="/kesef/achuzim/en/">percentage calculator</a>, <a href="/kesef/taktziv/">family budget planner (Hebrew)</a>, <a href="/kesef/gil/">age calculator (Hebrew)</a> and the rest of the tools in <a href="/kesef/">My Money (Hebrew)</a>.</p>
+  <h3>Free, no sign-up and no ads</h3>
+  <p>The calculator is free, with no limit, no sign-up and no ads. Everything is calculated in your browser, and no number is sent to any server. It is part of a not-for-profit chesed (kindness) project of free tools made in Hebrew.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Work hours calculator for Israel: what the tool does and does not do</h2>
+<p>The clock-in, clock-out and break arithmetic works for any schedule, but the overtime split, the 42-hour full-time week and the minimum wage mentioned on this page are Israeli rules, and the gross pay is shown in shekels (&#8362;). If you work under another country's rules, use the hour totals and ignore the overtime and pay lines.</p>
+<h3>What is filled in when you open the page</h3>
+<p>The first time you open the calculator, Sunday to Thursday are filled in with 08:00 to 17:00 and a 30-minute break, and Friday and Saturday are empty. Change any row you like. A day counts as a workday only when it has both a clock-in time and a clock-out time. The regular workday is set to 8.6 hours by default, and you can change it.</p>
+<h3>Your entries stay on your device</h3>
+<p>The calculator remembers the times, the breaks, the regular hours per day and the hourly wage in your own browser, so they are there the next time you open the page on the same device. Nothing is sent to a server. The &quot;Clear everything&quot; button empties the fields.</p>
+<h3>How to read the result</h3>
+<p>The total is shown in hours and minutes, and also as a decimal with two digits after the decimal point, because the decimal is the number you multiply by an hourly wage. The table below the total shows the regular hours, the hours paid at 125%, the hours paid at 150%, and, when you enter an hourly wage, the gross pay for the week. The result is an estimate. Your pay slip, your contract and any collective agreement that applies to you decide the final amount.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I calculate work hours?</summary><p>Subtract the clock-in time from the clock-out time and deduct the break. The calculator does this for each day and adds it up to a weekly total.</p></details>
+  <details><summary>How much is 8 hours and 30 minutes in decimal hours?</summary><p>8.5 hours. Divide the minutes by 60.</p></details>
+  <details><summary>How do I calculate overtime?</summary><p>The first two hours beyond the regular workday are paid at 125 percent, and the hours after them at 150 percent.</p></details>
+  <details><summary>How many hours are in a full-time job?</summary><p>42 hours a week, which is 182 hours a month.</p></details>
+  <details><summary>Does the calculator handle a night shift?</summary><p>Yes. If the clock-out time is earlier than the clock-in time, it treats the shift as ending the next day.</p></details>
+  <details><summary>Does the break count as working time?</summary><p>Usually not, unless you were required to stay at the workplace during the break.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no limit, no sign-up and no ads.</p></details>
+  <details><summary>Does the work hours calculator only work for Israel?</summary><p>The arithmetic of clock-in, clock-out and breaks works for any schedule. The 125% and 150% overtime split, the 42-hour full-time week and the minimum wage on this page are Israeli rules, and the pay is shown in shekels (₪). For another country, use only the hours totals.</p></details>
+  <details><summary>Does the calculator remember my times?</summary><p>Yes, in your own browser on the same device, so the entries are there the next time you open the page. Nothing is sent to a server. The "Clear everything" button resets the fields.</p></details>
+  <details><summary>Does it add a premium for Shabbat, holidays or night work?</summary><p>No. The calculator does not add a premium for work on Shabbat, on holidays or at night, and it does not calculate weekly overtime. Check these against your pay slip and your agreement.</p></details>
+</section>
+<!--/seo-txt-->

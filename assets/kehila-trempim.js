@@ -48,7 +48,7 @@
     'name': 'חסר שם.', 'agree': 'צריך לסמן שאתה מעל 18 ומסכים לכללים.', 'paybox': 'קישור הפייבוקס לא נראה תקין.', 'profile': 'צריך להשלים פרופיל.',
     'seats': 'במונית אפשר עד 3 מצטרפים.', 'too many rides': 'יש לך כבר הרבה נסיעות פתוחות.', 'too many requests': 'שלחת הרבה בקשות היום. נסה שוב מחר.', 'place out of range': 'הכתובת מחוץ לישראל.',
     'already rated': 'כבר דירגת את הטרמפ הזה.', 'too early': 'אפשר לדרג אחרי הטרמפ.', 'stars': 'בחרו כמה כוכבים.',
-    'too many wants': 'יש לך כבר 10 בקשות "להודיע לי". מחקו אחת מהרשימה ונסו שוב.', 'blocked': 'החשבון חסום. אפשר לכתוב לגילעד.',
+    'too many wants': 'יש לך כבר 10 בקשות "להודיע לי". מחקו אחת מהרשימה ונסו שוב.', 'blocked': 'החשבון חסום. אפשר לכתוב לגילעד רחמים.',
   };
   var errText = function (e) { return ERR[e && e.code] || 'משהו השתבש. נסה שוב בעוד רגע.'; };
 
@@ -553,7 +553,7 @@
       if (e.target.closest('#wt-save')) { saveWant(); return; }
       var f = e.target.closest('button[data-flag]');
       if (f) {
-        var why = prompt('מה פוגע בתגובה הזאת? (גילעד יבדוק)', 'תגובה פוגענית');
+        var why = prompt('מה פוגע בתגובה הזאת? (גילעד רחמים יבדוק)', 'תגובה פוגענית');
         if (why === null) return;
         f.disabled = true;
         api('/report', { rating: f.getAttribute('data-flag'), text: (why || 'תגובה פוגענית').slice(0, 600) })
@@ -854,7 +854,7 @@
   function initIdeas() {
     $('id-send').addEventListener('click', function () {
       var t = $('id-text').value.trim(); if (t.length < 3) return;
-      api('/ideas', { text: t }).then(function () { $('id-msg').textContent = 'תודה! הרעיון הגיע לגילעד.'; $('id-text').value = ''; used('idea'); })
+      api('/ideas', { text: t }).then(function () { $('id-msg').textContent = 'תודה! הרעיון הגיע לגילעד רחמים.'; $('id-text').value = ''; used('idea'); })
         .catch(function () { $('id-msg').textContent = 'לא נשלח. נסו שוב.'; });
     });
   }

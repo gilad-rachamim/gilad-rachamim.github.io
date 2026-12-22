@@ -1,0 +1,106 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "cheshbon_moadim_fr",
+ "title": "Dates déclaration TVA Israël 2026–2027 | Gilad Rahamim",
+ "description": "Dates déclaration TVA Israël 2026 et 2027 : TVA, acomptes d'impôt, retenues (102) et déclaration détaillée (874), mensuels ou bimestriels.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/cheshbon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Jusqu’à quand déclarer la TVA d’octobre 2026 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Jusqu’au 16.11.2026 : déclaration périodique et acomptes, ainsi que les retenues. La déclaration détaillée (874) jusqu’au 23.11.2026.\"}}, {\"@type\": \"Question\", \"name\": \"Jusqu’à quand déclarer pour novembre 2026 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Déclaration TVA et acomptes jusqu’au 15.12.2026, retenues jusqu’au 16.12.2026, et déclaration détaillée jusqu’au 23.12.2026.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est l’échéance de la déclaration bimestrielle de septembre–octobre ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’échéance du second mois de la période, c’est-à-dire celle d’octobre : 16.11.2026.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi l’échéance n’est-elle pas toujours le 15 du mois ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Lorsque le 15 tombe un vendredi, un samedi, un dimanche ou un jour de fête, l’Autorité fiscale reporte l’échéance au jour ouvrable suivant. Elle publie le tableau complet une fois par an.\"}}, {\"@type\": \"Question\", \"name\": \"Quelles sont les échéances en 2027 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’Autorité fiscale les a publiées le 13.10.2026. Par exemple : pour janvier 2027, jusqu’au 15.2.2027 ; pour mars, jusqu’au 15.4.2027 ; et pour septembre, jusqu’au 28.10.2027. Elles sont toutes dans le calendrier.\"}}, {\"@type\": \"Question\", \"name\": \"Comment recevoir un rappel avant l’échéance ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cliquez sur « Ajouter toutes les échéances à l’agenda ». Un fichier d’agenda est créé avec toutes les échéances selon vos choix, et un rappel deux jours avant chacune.\"}},{\"@type\": \"Question\", \"name\": \"Que se passe-t-il si je déclare la TVA en retard ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une déclaration ou un paiement en retard entraîne des différences d’indexation et des intérêts, et parfois aussi une amende.\"}},{\"@type\": \"Question\", \"name\": \"La liste de mes clients est-elle envoyée quelque part ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La liste des clients est enregistrée uniquement dans votre navigateur.\"}}]}</script>",
+ "foot": "<script src=\"/assets/cheshbon-fr.js\" defer></script><script src=\"/assets/cheshbon-moadim-fr.js\" defer></script>",
+ "og_title": "Dates déclaration TVA Israël, acomptes 2026–2027",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Comptables et conseillers fiscaux",
+   "/kelim/cheshbon/fr/"
+  ],
+  [
+   "Dates de déclaration",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Dates déclaration TVA Israël, acomptes et retenues</h1>
+  <p class="sub">Les dates fixées par l’Autorité fiscale pour 2026 et 2027, selon ce que vous déclarez. Compte à rebours, rappel dans l’agenda du téléphone et un seul tableau pour tous les clients du cabinet.</p>
+</header>
+
+<div class="tool ch" id="moadim">
+  <div class="res" id="md-next" aria-live="polite"></div>
+
+  <form class="k-form" id="md-form" novalidate>
+    <h2>Que déclarez-vous ?</h2>
+    <div class="row2">
+      <div class="field"><label for="md-vat">Déclaration TVA et acomptes</label><select id="md-vat"><option value="1">Mensuelle</option><option value="2">Bimestrielle</option><option value="0">Je ne déclare pas</option></select></div>
+      <div class="field"><label for="md-nik">Retenues d’impôt à la source (102)</label><select id="md-nik"><option value="1">Mensuelle</option><option value="2">Bimestrielle</option><option value="0">Pas de salariés / je ne déclare pas</option></select></div>
+    </div>
+    <div class="chips"><label><input type="checkbox" id="md-mef"> Aussi la déclaration TVA détaillée (874)</label></div>
+  </form>
+
+  <div class="btns no-print">
+    <button class="btn btn-gold btn-sm" type="button" id="md-ics">📅 Ajouter toutes les échéances à l’agenda</button>
+    <a class="btn btn-line btn-sm" id="md-gcal" href="#" target="_blank" rel="noopener">Ajouter la prochaine échéance à Google Agenda</a>
+    <button class="btn btn-line btn-sm" type="button" onclick="window.print()">Imprimer</button>
+  </div>
+  <p class="hint">L’agenda du téléphone vous le rappellera deux jours avant chaque échéance. Sur iPhone et Android, le fichier s’ouvre directement dans l’agenda.</p>
+  <ul class="up" id="md-list"></ul>
+
+  <form class="k-form" id="md-clients" novalidate style="margin-top:1.6rem">
+    <h2>Tableau pour le cabinet : tous les clients</h2>
+    <p class="hint">Ajoutez vos clients avec leur fréquence de déclaration et obtenez, à chaque échéance, la liste des clients pour lesquels il faut déclarer. Enregistré uniquement dans ce navigateur.</p>
+    <div class="row2">
+      <div class="field"><label for="mc-name">Nom du client</label><input id="mc-name" type="text" maxlength="50" autocomplete="off"></div>
+      <div class="field"><label for="mc-vat">TVA et acomptes</label><select id="mc-vat"><option value="1">Mensuel</option><option value="2">Bimestriel</option><option value="0">Non</option></select></div>
+      <div class="field"><label for="mc-nik">Retenues</label><select id="mc-nik"><option value="0">Non</option><option value="1">Mensuel</option><option value="2">Bimestriel</option></select></div>
+      <div class="field" style="align-self:end"><button class="btn btn-gold" type="submit">+ Ajouter un client</button></div>
+    </div>
+    <div class="field"><label for="mc-paste">Ou collez depuis Excel : nom · fréquence TVA (mensuel/bimestriel) · retenues (mensuel/bimestriel/non)</label><textarea id="mc-paste" spellcheck="false" style="min-height:4rem"></textarea></div>
+    <div class="btns"><button class="btn btn-line btn-sm" type="button" id="mc-add-paste">Ajouter depuis la liste</button><button class="btn btn-line btn-sm" type="button" id="mc-csv">Télécharger pour Excel</button></div>
+    <ul class="clients" id="mc-list"></ul>
+  </form>
+  <div id="mc-out"></div>
+
+  <p class="src">Source : les avis de l’Autorité fiscale « Fixation des dates de déclaration et de paiement » <a href="https://www.gov.il/he/pages/pa151025-2" target="_blank" rel="noopener">pour 2026</a> et<a href="https://www.gov.il/he/pages/pa131026-1" target="_blank" rel="noopener">pour 2027</a> (publié le 13.10.2026). Bimestriel : l’échéance est celle du second mois de la période. En cas de prolongation ou de report exceptionnel, c’est l’avis de l’Autorité fiscale qui fait foi.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calendrier 2026–2027 des dates de déclaration TVA, acomptes et retenues, avec rappel dans l’agenda – gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Dates de déclaration à l’Autorité fiscale, 2026–2027</h2>
+  <p>Selon la loi, la déclaration TVA périodique et les acomptes d’impôt sur le revenu sont à déposer et à payer au plus tard le 15 du mois qui suit la période, les retenues sur les salaires (formulaire 102) au plus tard le 16, et la déclaration TVA détaillée (874) au plus tard le 23. En pratique, l’Autorité fiscale publie chaque année un tableau des dates actualisées, car une échéance qui tombe un vendredi, un samedi, un dimanche ou un jour de fête est reportée. Ainsi, en 2026, par exemple, la déclaration de mars a été reportée au 27 avril, et celle d’août au 24 septembre, après les fêtes.</p>
+  <h3>Mensuel ou bimestriel</h3>
+  <p>Une petite entreprise (à faible chiffre d’affaires) déclare en général la TVA tous les deux mois : janvier–février, mars–avril, etc. Son échéance est celle du second mois de la période. Une grande entreprise déclare chaque mois. Les retenues peuvent aussi être mensuelles ou bimestrielles, selon le nombre de salariés et le montant des retenues. Choisissez dans l’outil la fréquence de chaque type de déclaration et vous n’obtenez que les échéances qui vous concernent, avec un compte à rebours.</p>
+  <h3>Rappel dans l’agenda et tableau pour tout le cabinet</h3>
+  <p>En un clic, toutes les échéances entrent dans l’agenda du téléphone ou de l’ordinateur, avec un rappel deux jours avant. Un cabinet d’expertise comptable ajoute ses clients avec la fréquence de chacun et obtient, à chaque échéance, la liste des clients pour lesquels il faut déclarer, à imprimer ou pour Excel. La liste est enregistrée uniquement dans votre navigateur.</p>
+  <p>Les dates de l’outil sont reprises des avis officiels de l’Autorité fiscale pour 2026 et 2027. Si l’Autorité fiscale publie une prolongation exceptionnelle (par exemple en temps de guerre), c’est son avis qui fait foi. Autres outils : <a class="gold" href="/kelim/cheshbon/mikdamot/fr/">Calculateur d’acomptes et déclaration TVA</a>, <a class="gold" href="/kelim/cheshbon/hakzaa/fr/">Vérificateur de numéro d’allocation</a>, <a class="gold" href="/kelim/cheshbon/osek/">Vérification du numéro de société (H.P.) (en hébreu)</a>, <a class="gold" href="/kelim/briut/tizkorot/fr/">Rappels dans l’agenda</a>.</p>
+  <h3>Que se passe-t-il en cas de retard de déclaration</h3>
+  <p>Une déclaration ou un paiement en retard entraîne des écarts d’indexation et des intérêts, et parfois aussi une amende. Il vaut donc la peine d’inscrire toutes les échéances dans l’agenda dès le début de l’année. Pour calculer le montant à payer : <a class="gold" href="/kelim/cheshbon/mikdamot/fr/">Calculateur d’acomptes et déclaration TVA</a>, ou directement à partir des factures : <a class="gold" href="/kelim/cheshbon/doch-maam/fr/">Déclaration TVA à partir des factures</a>.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Dates déclaration TVA Israël : comment utiliser le calendrier</h2>
+<p>Commencez par indiquer ce que vous déclarez. Pour la TVA et les acomptes d’impôt sur le revenu, choisissez mensuel, bimestriel ou aucune déclaration. Faites de même pour les retenues à la source du formulaire 102 ; si vous n’avez pas de salariés, choisissez l’option correspondante. Cochez enfin la déclaration détaillée 874 si elle vous concerne. L’outil affiche alors la prochaine échéance et le nombre de jours qui restent avant la date limite, pour les années 2026 et 2027.</p>
+<h3>Les trois types d’échéances</h3>
+<p>Le calendrier distingue trois lignes. La première regroupe la déclaration TVA périodique et les acomptes d’impôt sur le revenu, dont la date légale est le 15 du mois qui suit la période. La deuxième concerne les retenues sur les salaires, avec le formulaire 102, dont la date légale est le 16. La troisième est la déclaration TVA détaillée 874, dont la date légale est le 23. Ces dates sont reportées quand elles tombent un vendredi, un samedi, un dimanche ou un jour de fête.</p>
+<h3>Exemple : la fin de l’année 2026</h3>
+<p>Pour octobre 2026, la déclaration TVA, les acomptes et les retenues sont dus jusqu’au 16.11.2026, et la déclaration détaillée jusqu’au 23.11.2026. Pour novembre 2026, la TVA et les acomptes sont dus jusqu’au 15.12.2026, les retenues jusqu’au 16.12.2026 et la déclaration détaillée jusqu’au 23.12.2026. Un assujetti bimestriel suit, pour septembre et octobre, l’échéance d’octobre.</p>
+<h2>Ajouter les échéances à l’agenda ou les imprimer</h2>
+<p>Vous pouvez créer un fichier d’agenda qui contient toutes les échéances correspondant à vos choix, avec un rappel deux jours avant chacune. Sur iPhone et sur Android, le fichier s’ouvre directement dans l’agenda. Si vous ne voulez que la date suivante, un bouton permet de l’ajouter à Google Agenda. Vous pouvez aussi imprimer la page pour l’afficher au bureau.</p>
+<h2>Pour les cabinets : suivre plusieurs clients</h2>
+<p>Le tableau des clients permet de saisir le nom de chaque client avec sa fréquence de TVA et de retenues. Il est possible d’ajouter les clients un par un ou de coller une liste depuis Excel. Pour chaque échéance, l’outil indique ensuite qui doit déclarer la TVA et les acomptes et qui doit déclarer les retenues. La liste peut être imprimée, téléchargée pour Excel ou ajoutée à l’agenda. Elle reste enregistrée dans votre navigateur uniquement, sur l’appareil utilisé.</p>
+<h2>D’où viennent les dates</h2>
+<p>Les échéances proviennent des avis officiels de l’Autorité fiscale israélienne sur la fixation des dates de déclaration et de paiement, pour 2026 et pour 2027 ; les dates de 2027 ont été publiées le 13.10.2026. Le calendrier ne remplace pas ces avis : en cas de prolongation ou de report exceptionnel, c’est la publication de l’Autorité fiscale qui fait foi. Avant une échéance importante, surtout en période exceptionnelle, vérifiez qu’aucune annonce nouvelle n’a été publiée.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Jusqu’à quand déclarer la TVA d’octobre 2026 ?</summary><p>Jusqu’au 16.11.2026 : déclaration périodique et acomptes, ainsi que les retenues. La déclaration détaillée (874) jusqu’au 23.11.2026.</p></details>
+  <details><summary>Jusqu’à quand déclarer pour novembre 2026 ?</summary><p>Déclaration TVA et acomptes jusqu’au 15.12.2026, retenues jusqu’au 16.12.2026, et déclaration détaillée jusqu’au 23.12.2026.</p></details>
+  <details><summary>Quelle est l’échéance de la déclaration bimestrielle de septembre–octobre ?</summary><p>L’échéance du second mois de la période, c’est-à-dire celle d’octobre : 16.11.2026.</p></details>
+  <details><summary>Pourquoi l’échéance n’est-elle pas toujours le 15 du mois ?</summary><p>Lorsque le 15 tombe un vendredi, un samedi, un dimanche ou un jour de fête, l’Autorité fiscale reporte l’échéance au jour ouvrable suivant. Elle publie le tableau complet une fois par an.</p></details>
+  <details><summary>Quelles sont les échéances en 2027 ?</summary><p>L’Autorité fiscale les a publiées le 13.10.2026. Par exemple : pour janvier 2027, jusqu’au 15.2.2027 ; pour mars, jusqu’au 15.4.2027 ; et pour septembre, jusqu’au 28.10.2027. Elles sont toutes dans le calendrier.</p></details>
+  <details><summary>Comment recevoir un rappel avant l’échéance ?</summary><p>Cliquez sur « Ajouter toutes les échéances à l’agenda ». Un fichier d’agenda est créé avec toutes les échéances selon vos choix, et un rappel deux jours avant chacune.</p></details>
+  <details><summary>Que se passe-t-il si je déclare la TVA en retard ?</summary><p>Une déclaration ou un paiement en retard entraîne des différences d’indexation et des intérêts, et parfois aussi une amende.</p></details>
+  <details><summary>La liste de mes clients est-elle envoyée quelque part ?</summary><p>La liste des clients est enregistrée uniquement dans votre navigateur.</p></details>
+</section>
+<!--/seo-txt-->

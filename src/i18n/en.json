@@ -14,7 +14,7 @@
   ],
   "sub": "Many tools like this online are limited and full of ads. Not here: no sign-up and no ads, out of a wish to do kindness (chesed)."
  },
- "giur_wa": "Hello Gilad, I would like to ask about brit milah in conversion",
+ "giur_wa": "Hello Gilad Rachamim, I would like to ask about brit milah in conversion",
  "frame": {
   "brand_label": "Home page of the tools project",
   "search_label": "Search tools",
@@ -22,16 +22,16 @@
   "navlabel": "Main navigation",
   "roadmap": "Conversion roadmap",
   "brit": "Adult brit milah",
-  "write": "Write to Gilad",
+  "write": "Write to Gilad Rachamim",
   "cta_h": "Need adult brit milah or hatafat dam brit?",
-  "cta_p": "Write to me, Gilad, on WhatsApp. I will listen, explain and connect you with a professional, experienced mohel in a proper clinic. No commitment.",
-  "cta_wa": "Write to Gilad on WhatsApp",
+  "cta_p": "Write to me, Gilad Rachamim, on WhatsApp. I will listen, explain and connect you with a professional, experienced mohel in a proper clinic. No commitment.",
+  "cta_wa": "Write to Gilad Rachamim on WhatsApp",
   "cta_more": "More about brit milah in conversion",
   "share_h": "Know someone who is converting? Send them this page.",
   "share_btn": "Share on WhatsApp",
   "share_text": "A free, step-by-step guide for converts (Hebrew, English, Russian):",
   "feedback": "Something missing or unclear? Tell me on WhatsApp",
-  "fb_text": "Hello Gilad, a suggestion about the conversion pages:",
+  "fb_text": "Hello Gilad Rachamim, a suggestion about the conversion pages:",
   "contact": "Contact",
   "links": "Links",
   "wa_label": "(WhatsApp)",
@@ -55,11 +55,11 @@
  },
  "mohel": {
   "tools": "Tools for mohels",
-  "wa_text": "Hello Gilad, I saw the tools for mohels. I wanted to write to you: ",
+  "wa_text": "Hello Gilad Rachamim, I saw the tools for mohels. I wanted to write to you: ",
   "share_h": "Know a mohel who could use this? Send them this page.",
   "share_text": "Free tools for mohels and for families before a brit milah:",
   "feedback": "Something to fix or add? Tell me on WhatsApp",
-  "fb_text": "Hello Gilad, a correction or suggestion about the tools for mohels: "
+  "fb_text": "Hello Gilad Rachamim, a correction or suggestion about the tools for mohels: "
  },
  "mohel_site": {
   "site": "Gilad Rachamim, mohel",
@@ -67,7 +67,7 @@
   "nav": "Main navigation",
   "dock": "Quick actions",
   "heb": "Hebrew",
-  "wa_text": "Hello Gilad, I am reading the brit milah pages for parents. I wanted to ask: ",
+  "wa_text": "Hello Gilad Rachamim, I am reading the brit milah pages for parents. I wanted to ask: ",
   "top": [
    [
     "hachana",
@@ -188,26 +188,26 @@
   "share_p": "Everything here is free, with no sign-up and no ads.",
   "share_btn": "Send on WhatsApp",
   "share_text": "Free brit milah guide for parents:",
-  "fb": "A correction or suggestion? Write to Gilad",
-  "fb_text": "Hello Gilad, a correction or suggestion about the brit pages for parents: ",
+  "fb": "A correction or suggestion? Write to Gilad Rachamim",
+  "fb_text": "Hello Gilad Rachamim, a correction or suggestion about the brit pages for parents: ",
   "dock_def": "Parents' guide",
   "wa": "WhatsApp"
  },
  "founder": {
   "h": "Why everything here is free",
-  "p1": "I'm Gilad, a disabled IDF veteran living with severe combat PTSD. After I was wounded in the war, even simple everyday life became hard. With Claude I built myself small tools that gave me back my day-to-day. When I saw how much they helped, I decided to open everything to everyone: free, no limits, no sign-up, no ads. A non-profit project of kindness (chesed).",
-  "p2": "I build everything on my own, and I don't always have the strength to reply. But I read every kind word, and it strengthens me more than you'd think.",
+  "p1": "I'm Gilad Rachamim, a disabled IDF veteran living with severe combat PTSD. After I was wounded in the war, even simple everyday life became hard. With Claude I built myself small tools that gave me back my day-to-day. When I saw how much they helped, I decided to open everything to everyone: free, no limits, no sign-up, no ads. A non-profit project of kindness (chesed).",
+  "p2": "I don't always have the strength to reply, but I read every kind word, and it strengthens me more than you'd think.",
   "follow": "Following is also partnering in the project, without paying a thing",
   "follow_names": [
    "YouTube",
    "Instagram",
    "Facebook"
   ],
-  "praise": "💚 Send Gilad a kind word",
+  "praise": "💚 Send Gilad Rachamim a kind word",
   "ask": "🛠 Missing a tool? I'll build it",
   "note": "No need to wait for a reply. Your words have already done their part 💚",
-  "wa_tool": "Gilad, I used \"{name}\" on the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})",
-  "wa_gen": "Gilad, I use the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})"
+  "wa_tool": "Gilad Rachamim, I used \"{name}\" on the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})",
+  "wa_gen": "Gilad Rachamim, I use the tools site and wanted to say thank you. What you do for everyone, out of what you went through, is moving and strengthening 💚 (#atar-{code})"
  },
  "shutaf": {
   "t": "Every partner in the project, with any amount, gets a worthwhile gift from me: send me the word <span lang=\"he\" dir=\"rtl\">שותף</span> (partner) on WhatsApp.",
@@ -221,14 +221,14 @@
   "brand_label": "Home page of the free tools project",
   "navlabel": "Main navigation",
   "nav_home": "All tools",
-  "nav_write": "Write to Gilad",
+  "nav_write": "Write to Gilad Rachamim",
   "switch_label": "Choose a language",
   "share_h": "Know someone this could help? Send them this page.",
   "share_btn": "Share on WhatsApp",
   "share_text": "A free tool, no sign-up and no ads:",
   "feedback": "Something missing or unclear? Tell me on WhatsApp",
-  "fb_text": "Hello Gilad, a suggestion about the tools site: ",
-  "wa_text": "Hello Gilad, I am using the tools site and wanted to write to you: ",
+  "fb_text": "Hello Gilad Rachamim, a suggestion about the tools site: ",
+  "wa_text": "Hello Gilad Rachamim, I am using the tools site and wanted to write to you: ",
   "contact": "Contact",
   "links": "Links",
   "wa_label": "(WhatsApp)",

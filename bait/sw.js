@@ -1,8 +1,8 @@
 // service worker של תת-אתר בהכלים של גילעד רחמים (נוצר ע"י build.py, לא לערוך את העותק בתיקיית האתר).
 // דפים: קודם רשת, ואם אין אינטרנט – מהשמור. קבצים קבועים (css/js/גופנים): קודם שמור.
 // בקשות לשרתים אחרים (התמלול, גוגל) לא נוגעים בהן.
-var CACHE = 'bait-202612151345';
-var PRECACHE = ["/bait/hodaa-ladayarim/", "/bait/", "/bait/kniyot/", "/bait/matana/", "/bait/mazgan/", "/bait/mevi/", "/bait/mismachim/", "/bait/shabat/", "/bait/shigra/", "/bait/toranut/", "/assets/site.css?v=416f172f", "/assets/kelim.css?v=fc6db9fc", "/assets/kelim.js?v=26ed10ae", "/assets/hakraa-daf.js?v=d0d9063c", "/assets/track.js?v=23aa1bf6", "/assets/discover.js?v=2f413188", "/assets/discover2.js?v=943d7c2e", "/assets/helper.js?v=01d3a17f", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-bait-192.png", "/assets/bait.css?v=baf16e7c", "/assets/bait.js?v=e4a0d2b0"];
+var CACHE = 'bait-657242b959';
+var PRECACHE = ["/bait/en/", "/bait/fr/", "/bait/hodaa-ladayarim/en/", "/bait/hodaa-ladayarim/fr/", "/bait/hodaa-ladayarim/", "/bait/", "/bait/kniyot/en/", "/bait/kniyot/fr/", "/bait/kniyot/", "/bait/matana/en/", "/bait/matana/fr/", "/bait/matana/", "/bait/mazgan/en/", "/bait/mazgan/fr/", "/bait/mazgan/", "/bait/mevi/en/", "/bait/mevi/fr/", "/bait/mevi/", "/bait/mismachim/en/", "/bait/mismachim/fr/", "/bait/mismachim/", "/bait/shabat/en/", "/bait/shabat/fr/", "/bait/shabat/", "/bait/shigra/en/", "/bait/shigra/fr/", "/bait/shigra/", "/bait/toranut/en/", "/bait/toranut/fr/", "/bait/toranut/", "/assets/site.css?v=dab04aaf", "/assets/kelim.css?v=1d3000b8", "/assets/kelim.js?v=26ed10ae", "/assets/hakraa-daf.js?v=d0d9063c", "/assets/track.js?v=23aa1bf6", "/assets/discover.js?v=a732945b", "/assets/discover2.js?v=edbd993c", "/assets/helper.js?v=9803454b", "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff", "/assets/icon-bait-192.png", "/assets/bait.css?v=baf16e7c", "/assets/bait.js?v=e4a0d2b0"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }).catch(function () {}).then(function () { return self.skipWaiting(); }));
 });

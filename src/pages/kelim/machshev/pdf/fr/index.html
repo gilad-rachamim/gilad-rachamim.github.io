@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_pdf_fr",
+ "title": "Compresser un PDF gratuitement sur téléphone | Les outils de Gilad Rachamim",
+ "description": "Compresser un PDF gratuitement, sans l’envoyer sur un serveur : choisissez une limite de 1 à 20 Mo, pour un formulaire, Bitouah Leoumi ou un e-mail.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tm-pick{display:block;text-align:center;border:2px dashed var(--gold-soft);border-radius:16px;padding:1.6rem 1rem;cursor:pointer;color:var(--parchment)}.tm-pick b{display:block;font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin-bottom:.3rem}.tm-pick:hover{border-color:var(--gold)}.tm-q{display:flex;align-items:center;gap:.7rem}.tm-q input{flex:1;accent-color:var(--gold)}.tm-q b{font-family:var(--serif);color:var(--cream);min-width:3ch;text-align:center}.tm-safe{border:1px solid var(--gold-soft);border-radius:12px;padding:.7rem .9rem;color:var(--parchment);margin-bottom:1.1rem;font-size:.98rem}.pd-box{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-top:1rem;color:var(--parchment)}.pd-box .nm{color:var(--muted);font-size:.92rem;word-break:break-all}.pd-big{font-family:var(--serif);color:var(--cream);font-size:1.35rem;margin:.3rem 0}.pd-big s{color:var(--muted);font-size:1.05rem}.pd-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:.6rem 0}.pd-bar i{display:block;height:100%;width:0;background:var(--cta,var(--gold));transition:width .2s}.pd-err{color:#e8833a}.pd-ok{color:var(--gold)}.pd-note{border-inline-start:3px solid var(--gold);padding:.2rem .8rem;margin:1rem 0;color:var(--parchment)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Mon fichier est-il envoyé sur Internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La réduction se fait dans votre téléphone ou votre ordinateur, et le fichier n’est envoyé sur aucun serveur.\"}}, {\"@type\": \"Question\", \"name\": \"Comment réduire un PDF à 2 Mo ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez le fichier, sélectionnez « 2 Mo » sous « Taille visée » et touchez « Compresser ». L’outil réduit tout seul jusqu’à ce que le fichier passe.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on copier le texte du fichier réduit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Chaque page devient une image : on ne peut donc ni sélectionner le texte ni remplir des champs. Le fichier d’origine reste chez vous.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce payant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Gratuit et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Comment compresser un PDF sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ouvrez la page sur votre téléphone, choisissez le fichier, puis indiquez la taille autorisée : 1, 2, 5, 10 ou 20 Mo. L’outil compresse le fichier tout seul, et vous pouvez le télécharger ou l’envoyer par WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle taille maximale pour un fichier sur WhatsApp, par e-mail et au Bitouah Leoumi ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sur WhatsApp, un document peut aller jusqu’à 2 Go. Gmail et Outlook.com acceptent des pièces jointes jusqu’à 25 Mo, et 20 Mo laissent une marge sûre. Au Bitouah Leoumi, on trouve des limites de 5 et de 10 Mo par fichier ; mieux vaut donc 5.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-pdf-fr.js\" defer></script>",
+ "og_title": "Un PDF de 15 Mo que le formulaire refuse ? Réduisez-le sur votre téléphone",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone",
+   "/kelim/machshev/fr/"
+  ],
+  [
+   "Réduire un PDF",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Compresser un PDF : allégez un fichier lourd</h1>
+  <p class="sub">Vous avez scanné un document de 15 Mo et le site de la caisse maladie ou du Bitouah Leoumi le refuse ? Ici il devient léger, dans votre téléphone, sans être envoyé sur aucun site.</p>
+</header>
+<div class="tool">
+  <p class="tm-safe">🔒 Le fichier n’est envoyé nulle part : la compression se fait dans votre téléphone ou votre ordinateur. Vous pouvez réduire ici sans crainte des documents médicaux et des fiches de paie.</p>
+  <label class="tm-pick" for="pd-file"><b>📄 Choisir un fichier PDF</b>Depuis le téléphone ou l’ordinateur<input id="pd-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <div class="field" style="margin-top:1.1rem"><label>Taille</label>
+    <div class="tabs" id="pd-size" role="tablist">
+      <button type="button" role="tab" data-d="90">Petit</button>
+      <button type="button" role="tab" data-d="130">Normal</button>
+      <button type="button" role="tab" data-d="180">Net</button>
+    </div>
+    <p class="note" id="pd-snote"></p>
+  </div>
+  <div class="field tm-q"><label for="pd-q">Qualité</label><input id="pd-q" type="range" min="40" max="90" step="5" value="65"><b id="pd-qv">65</b></div>
+  <div class="field" style="margin-top:1rem"><label>Taille visée (maximum)</label>
+    <div class="tabs" id="pd-lim" role="tablist">
+      <button type="button" role="tab" data-l="1">1 Mo</button>
+      <button type="button" role="tab" data-l="2">2 Mo</button>
+      <button type="button" role="tab" data-l="5">5 Mo · Bitouah Leoumi</button>
+      <button type="button" role="tab" data-l="10">10 Mo</button>
+      <button type="button" role="tab" data-l="20">20 Mo · e-mail</button>
+      <button type="button" role="tab" data-l="0">Sans limite</button>
+    </div>
+    <p class="note">Choisissez une taille visée et l’outil réduit le fichier autant qu’il faut pour qu’il passe. Un fichier déjà assez petit reste tel quel. Sur WhatsApp, un document peut aller jusqu’à 2 Go : il est donc rarement nécessaire de le réduire pour cela.</p>
+  </div>
+  <div class="actions"><button class="btn btn-gold" type="button" id="pd-go" disabled>Compresser</button></div>
+  <div class="pd-box" id="pd-box" hidden aria-live="polite">
+    <span class="nm" id="pd-name"></span>
+    <div class="pd-big" id="pd-size-out"></div>
+    <div class="pd-bar" id="pd-barw" hidden><i id="pd-bar"></i></div>
+    <p id="pd-msg"></p>
+    <div class="share-row" id="pd-out" hidden>
+      <a class="btn btn-gold btn-sm" id="pd-dl" href="#" download>Télécharger le petit fichier</a>
+      <button class="btn btn-line btn-sm" type="button" id="pd-share" hidden>Envoyer (WhatsApp, e-mail…)</button>
+    </div>
+  </div>
+  <p class="pd-note"><b>Bon à savoir :</b> Chaque page devient une image. Dans le nouveau fichier, on ne peut donc plus sélectionner ni copier le texte, ni remplir de champs. Le fichier d’origine reste chez vous, inchangé.</p>
+  <p class="disclaimer">L’outil convient surtout aux documents scannés et aux documents photographiés : formulaires et attestations pour la caisse maladie, le Bitouah Leoumi, le ministère de la Défense, l’école et le travail. « Normal » suffit pour presque tous les formulaires. S’il y a de petits caractères, choisissez « Net ». Un fichier protégé par mot de passe doit d’abord être déverrouillé.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Réduisez un fichier PDF lourd avant de l’envoyer à la caisse maladie ou au Bitouah Leoumi. Sur le téléphone, sans l’envoyer sur un site, gratuitement :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<p class="sub" style="text-align:center">Vous voulez n’envoyer qu’une partie du fichier ? <a href="/kelim/machshev/pitzul-pdf/fr/">Diviser un PDF</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Compresser un PDF : comment alléger un fichier lourd</h2>
+  <p>Vous avez scanné un document qui pèse 15 Mo, et le site de la caisse maladie ou du Bitouah Leoumi n’accepte que 2 Mo ? C’est exactement pour cela que l’outil a été créé. Il convient à tous ceux qui envoient des formulaires et des attestations en ligne ou par e-mail et ne veulent pas confier leurs documents personnels à un site inconnu.</p>
+  <h3>Mode d’emploi</h3>
+  <p>Choisissez un fichier PDF sur le téléphone ou l’ordinateur. Vous pouvez régler la taille, petit, normal ou net, et la qualité. Plus simple encore : indiquez combien vous avez le droit d’envoyer, 1, 2, 5, 10 ou 20 Mo, et l’outil réduit le fichier autant qu’il faut. Vous voyez son poids avant et après, puis vous le téléchargez ou l’envoyez par WhatsApp ou e-mail.</p>
+  <h3>Vie privée : le fichier reste chez vous</h3>
+  <p>La compression se fait dans votre téléphone ou votre ordinateur. Le fichier n’est envoyé sur aucun serveur : vous pouvez donc réduire ici sans crainte même des documents médicaux et des fiches de paie. Le fichier d’origine reste chez vous, inchangé.</p>
+  <h3>Bon à savoir</h3>
+  <p>Pendant la réduction, chaque page devient une image. Dans le nouveau fichier, on ne peut donc pas sélectionner ni copier le texte, ni remplir de champs. L’outil convient surtout aux documents scannés et photographiés. « Normal » suffit pour presque tous les formulaires ; pour les petits caractères, préférez « Net ». Un fichier protégé par mot de passe doit d’abord être déverrouillé. Vous avez des photos et pas de PDF ? L’outil « Des photos à un seul PDF » les réunit en un fichier. Le tout gratuitement et sans inscription.</p>
+  <h2>Réduire un PDF pour un e-mail ou un formulaire en ligne</h2>
+  <p>Beaucoup de sites d’administrations et de caisses maladie limitent la taille des fichiers, et un fichier lourd ne part pas toujours par e-mail. Réduire le PDF règle le problème sans renoncer au document : les pages restent dans le même ordre et le texte reste lisible. Après la réduction, ouvrez le nouveau fichier et vérifiez que les petits caractères sont toujours nets. Sinon, choisissez « Net » et recommencez.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Cet outil fait partie du projet d’outils de Gilad Rachamim : des outils gratuits, sans inscription, sans publicité et sans limite du nombre de fichiers. Il a été créé pour ceux qui doivent envoyer un document à une administration et se heurtent à la taille du fichier.</p>
+  <p>Pour signer un fichier PDF, créez d’abord une <a class="gold" href="/kelim/tochen/ktav-yad/digitalit/fr/">signature numérique</a>, puis placez-la sur le document.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Mon fichier est-il envoyé sur Internet ?</summary><p>Non. La réduction se fait dans votre téléphone ou votre ordinateur, et le fichier n’est envoyé sur aucun serveur.</p></details>
+  <details><summary>Comment réduire un PDF à 2 Mo ?</summary><p>Choisissez le fichier, sélectionnez « 2 Mo » sous « Destination » et touchez « Compresser ». L’outil réduit tout seul jusqu’à ce que le fichier passe.</p></details>
+  <details><summary>Peut-on copier le texte du fichier réduit ?</summary><p>Non. Chaque page devient une image : on ne peut donc ni sélectionner le texte ni remplir des champs. Le fichier d’origine reste chez vous.</p></details>
+  <details><summary>Est-ce payant ?</summary><p>Non. Gratuit et sans inscription.</p></details>
+  <details><summary>Comment compresser un PDF sur téléphone ?</summary><p>Ouvrez la page sur votre téléphone, choisissez le fichier, puis indiquez la taille autorisée : 1, 2, 5, 10 ou 20 Mo. L’outil compresse le fichier tout seul, et vous pouvez le télécharger ou l’envoyer par WhatsApp.</p></details>
+  <details><summary>Quelle taille maximale pour un fichier sur WhatsApp, par e-mail et au Bitouah Leoumi ?</summary><p>Sur WhatsApp, un document peut aller jusqu’à 2 Go. Gmail et Outlook.com acceptent des pièces jointes jusqu’à 25 Mo, et 20 Mo laissent une marge sûre. Au Bitouah Leoumi, on trouve des limites de 5 et de 10 Mo par fichier ; mieux vaut donc 5.</p></details>
+</section>
+<!--/seo-txt-->

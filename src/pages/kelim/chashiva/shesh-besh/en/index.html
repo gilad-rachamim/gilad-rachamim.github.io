@@ -1,0 +1,123 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_shesh_en",
+ "title": "Backgammon Online Free, vs Computer or a Friend",
+ "description": "Backgammon online free, no ads or sign-up: daily challenge, a coach that explains, three levels vs the computer, a WhatsApp friend or two on one phone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is a gammon (mars) in backgammon?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"When someone bears off all of their pieces and their opponent has not borne off any yet. It is a double win.\"}}, {\"@type\": \"Question\", \"name\": \"What happens when a piece is hit?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The piece goes to the bar. The player must bring it back onto the board before moving any other piece.\"}}, {\"@type\": \"Question\", \"name\": \"Can I play backgammon with a friend on WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You play a turn, send the link, and your friend answers with their turn. The dice are set in advance, so no one can roll again.\"}}, {\"@type\": \"Question\", \"name\": \"What is the daily challenge in backgammon?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One game a day against the computer, with the same dice for all players. The first attempt is the official result, and you can send it to friends on WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It's free, with no ads and no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"Can I play backgammon against the computer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on three levels. It's free, with no ads, no limit on the number of games and no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"What do I do if I made a mistake in my move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As long as you haven't pressed End turn, press Restart turn and play it again.\"}},{\"@type\": \"Question\", \"name\": \"What does the backgammon coach tell me?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"After you move and before you press End turn, the coach comments only when there is a clear reason: an exposed piece, a hit you missed, or a point you could have built. At the end of a daily challenge game it shows up to three turns where there was a better move.\"}},{\"@type\": \"Question\", \"name\": \"Can two people play backgammon on one phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose how you sit: face to face (the board rotates), passing the phone from hand to hand, or side by side with a fixed board.\"}},{\"@type\": \"Question\", \"name\": \"Can the dice be rerolled in a game with a friend?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The dice are set in advance for every turn, so nobody can roll again.\"}},{\"@type\": \"Question\", \"name\": \"Can I change the board color?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Under the board you can choose turquoise, wood or night, and switch the sound on or off.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-shesh-coach-en.js\" defer></script><script src=\"/assets/chashiva-shesh-en.js\" defer></script>",
+ "og_title": "Backgammon – play with a friend on WhatsApp, free",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Backgammon",
+   null
+  ]
+ ],
+ "og_image": "og/kelim-chashiva-shesh-besh-2.jpg"
+} -->
+<header class="k-hero">
+  <h1>Backgammon Online Free</h1>
+  <p class="sub">Like at the table at home: play the computer, a friend on WhatsApp (each of you plays when it suits you), or two players on one phone.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sb-tabs" role="tablist"><button type="button" role="tab" data-m="daily" aria-selected="true">⭐ Daily challenge</button><button type="button" role="tab" data-m="bot" aria-selected="false">🤖 Vs the computer</button><button type="button" role="tab" data-m="friend" aria-selected="false">📨 With a friend on WhatsApp</button><button type="button" role="tab" data-m="phone" aria-selected="false">📱 Two on one phone</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sb-botopts"><div class="ch-chips" id="sb-levels"></div></div>
+  <div id="sb-fropts" hidden><p class="ch-hint">Each turn is sent to your friend as a link. The dice are set in advance for every turn, so no one can "roll again".</p><div class="ch-chips"><button type="button" id="sb-fr-me">⚪ I start (white)</button><button type="button" id="sb-fr-them">⚫ Friend starts</button></div></div>
+  <div id="sb-phopts" hidden><p class="ch-hint">How are you sitting?</p><div class="ch-chips" id="sb-seats" role="group" aria-label="How you sit"><button type="button" data-s="face">🔃 Face to face (the board rotates)</button><button type="button" data-s="pass">📱 Pass the phone</button><button type="button" data-s="same">👫 Side by side (fixed board)</button></div></div>
+  <div id="sb-play">
+  <p class="sb-turnbar" id="sb-turnbar" hidden></p>
+  <div class="ch-bar"><span id="sb-status" aria-live="polite"></span></div>
+  <div class="sb-wrap">
+    <div class="sb-stage" data-theme="sea">
+      <div class="sb-board" id="sb-board" aria-label="Backgammon board"></div>
+      <div class="sb-mid"><div class="sb-dice" id="sb-dice" dir="ltr" aria-live="polite"></div><button type="button" id="sb-roll">🎲 Roll the dice</button><button type="button" id="sb-end" hidden>✓ End turn</button></div>
+    </div>
+    <div class="sb-side"><div id="sb-off"></div></div>
+    <p class="sb-pips" id="sb-pips"></p>
+  </div>
+  <div class="ch-tools"><button type="button" id="sb-reset" hidden>↶ Restart turn</button><button type="button" id="sb-coach" hidden>💡 What does the coach say?</button><button type="button" id="sb-new">🎲 New game</button></div>
+  <p class="ch-msg" id="sb-msg" aria-live="polite"></p>
+  <div class="sb-tip" id="sb-tip" aria-live="polite" hidden></div>
+  </div>
+  <div class="ch-chips sb-look"><span id="sb-themes" role="group" aria-label="Board color"></span><button type="button" id="sb-mute">🔊 Sound on</button></div>
+  <div id="sb-send"></div>
+  <div id="sb-win"></div>
+  <details class="ch-how"><summary>How to play</summary><ul>
+    <li>Roll the dice, touch a point that has one of your pieces, then touch the green point you want to move it to. Your home board is at the bottom right.</li>
+    <li>A single piece on a point (a "blot") can be hit, and it goes to the bar. If you have a piece on the bar, you must bring it back in first.</li>
+    <li>You must play as much of your roll as you can. If only one die can be played, you play the higher one. Doubles = four moves.</li>
+    <li>When all 15 pieces are home, you bear them off (touch "🏠 Bear off"). Whoever bears off first wins. If your opponent has not borne off any piece, that is a gammon (called "mars" in Hebrew), a double win.</li>
+    <li><b>Daily challenge:</b> The same dice for everyone, against the same computer. Your first attempt of the day is the official one, and you can share it.</li>
+    <li><b>Two on one phone:</b> Choose "Face to face", and the board and buttons turn by themselves toward the player whose turn it is.</li>
+    <li>Made a mistake in the middle of your turn? "Restart turn" puts the pieces back, with the same dice.</li>
+    <li><b>With a friend on WhatsApp:</b> Play a turn, send a link, and your friend answers with their turn. One win a day counts toward your streak and the weekly challenge.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Free backgammon, like at the table at home</h2>
+  <p>Backgammon is a game that mixes luck with a lot of thinking. It suits a grandfather and grandson sharing one phone, friends who play on WhatsApp turn after turn, and anyone who wants a quick game against the computer on a break.</p>
+  <h3>Daily backgammon challenge: the same dice for everyone</h3>
+  <p>Every day brings a new challenge. Everyone who joins gets the same dice and plays against the same computer opponent, so you can compare results with friends and family: who won, by what margin and in how many turns. It doesn't remove luck entirely, but everyone starts from the same rolls. At the end of the game the coach shows up to three turns where there was a better move.</p>
+  <h3>A backgammon coach that explains</h3>
+  <p>When you play the computer, after you move and before you press End turn, you can press "What does the coach say". It comments only when there is a clear reason: an exposed piece, a hit you missed, or a point you could have built. The coach is software, not a champion, and sometimes there is more than one good move.</p>
+  <h3>Backgammon rules in brief</h3>
+  <p>Each player has 15 pieces. The goal is to bring them all home, and then bear them off the board before your opponent does. On each turn you roll two dice and move pieces by the numbers. A double, two identical dice, gives you four moves. A piece standing alone on a point can be hit and goes to the bar, and a player with a piece on the bar must first bring it back into the game. You must play as much of your roll as you can, and if only one die can be played, you play the higher one. Whoever bears off all of their pieces first wins. If your opponent has not borne off any piece, that is a gammon ("mars" in Hebrew), a double win.</p>
+  <h3>How to play here</h3>
+  <p>Roll the dice, touch a point that has one of your pieces, then touch the green point you want to move it to. Your home board is at the bottom right. Made a mistake in the middle of your turn? "Restart turn" puts the pieces back, with the same dice. Against the computer there are three levels. With a friend on WhatsApp the dice are set in advance for every turn, so no one can roll again.</p>
+  <p>Beginner tip: try not to leave pieces alone on points your opponent can reach, and build points of two or more pieces, which cannot be hit. On one phone each player sees the board from their own side. The game is free, with no ads and no sign-up, and it is saved on your phone.</p>
+  <h3>Small tips for beginners</h3>
+  <p>Don't leave a piece alone when your opponent is close, build a "home" point of at least two pieces, and bring your back pieces forward early. And about doubles: a double is played four times.</p>
+  <h3>Vs the computer: which level to choose</h3>
+  <p>If you are just learning the rules, start on the easy level, where you can calmly see how the pieces move and what happens when you hit. When you win most of your games against the computer, move up a level. On the high level the computer plays stronger, so every single exposed piece is more dangerous.</p>
+  <h3>With a friend on WhatsApp, turn after turn</h3>
+  <p>Choose a friend on WhatsApp, play a turn and send it. Your friend opens the link, sees the board exactly as you left it, plays their turn and sends it back. You don't have to be online at the same time, so one game can last all day.</p>
+  <h3>If you make a mistake in the middle of your turn</h3>
+  <p>As long as you haven't pressed End turn, you can press Restart turn and play it differently. When two people play on one phone, you choose how you sit: face to face with the board rotating, passing the phone from hand to hand, or a fixed board.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Backgammon online: the rules and the board used here</h2>
+<p>This is standard backgammon with 15 pieces for each player. The goal is to bring all your pieces into your home board, at the bottom right, and then bear them off before your opponent does. You roll two dice each turn and move by the numbers. A double gives you four moves. You must play as much of your roll as you can, and if only one die can be played, you play the higher one.</p>
+<h3>Blots, the bar and hitting</h3>
+<p>A single piece alone on a point is a blot, and it can be hit. A hit piece goes to the bar, and its owner must bring it back into the game before moving any other piece. A point held by two or more pieces cannot be hit, which is why beginners are told to build points rather than leave pieces alone.</p>
+<h3>Gammon (mars): the double win</h3>
+<p>If one player bears off all 15 pieces before the other has borne off a single piece, the win counts double. In Hebrew this is called mars, and the game shows it in the result with a note.</p>
+<h3>Play backgammon against the computer</h3>
+<p>There are three levels. Easy is a calm way to learn how pieces move and what a hit does. The two higher levels play stronger, so every exposed piece is more dangerous. After your move and before End turn you can ask the coach: it is software, and it speaks up only when it sees an exposed piece, a hit you missed or a point you could have built.</p>
+<h3>Play backgammon with a friend on WhatsApp</h3>
+<p>Choose "With a friend on WhatsApp", play a turn and send the link. The dice are set in advance for every turn, so nobody can roll again. Your friend opens the link, sees the board as you left it, plays a turn and sends it back. Nobody has to be online at the same time.</p>
+<h3>Two players on one phone</h3>
+<p>Pick how you sit: face to face (the board and the buttons rotate to the player whose turn it is), passing the phone from hand to hand, or side by side with a fixed board.</p>
+<h3>Choose a board color and sound</h3>
+<p>Under the board you can change the board color (turquoise, wood or night) and switch the sound on or off.</p>
+<h3>Free, no ads, no sign-up</h3>
+<p>The game is free, with no ads, no sign-up and no limit on the number of games, and it is saved on your phone. It is part of Gilad Rachamim's Tools project, a labor of kindness with no profit motive.</p>
+<h3>A note on language</h3>
+<p>The board and buttons on this page are in English. The Hebrew version of the same game is at the main address of the tool and uses the same engine and the same rules.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is a gammon (mars) in backgammon?</summary><p>When someone bears off all of their pieces and their opponent has not borne off any yet. It is a double win.</p></details>
+  <details><summary>What happens when a piece is hit?</summary><p>The piece goes to the bar. The player must bring it back onto the board before moving any other piece.</p></details>
+  <details><summary>Can I play backgammon with a friend on WhatsApp?</summary><p>Yes. You play a turn, send the link, and your friend answers with their turn. The dice are set in advance, so no one can roll again.</p></details>
+  <details><summary>What is the daily challenge in backgammon?</summary><p>One game a day against the computer, with the same dice for all players. The first attempt is the official result, and you can send it to friends on WhatsApp.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. It's free, with no ads and no sign-up.</p></details>
+  <details><summary>Can I play backgammon against the computer?</summary><p>Yes, on three levels. It's free, with no ads, no limit on the number of games and no sign-up.</p></details>
+  <details><summary>What do I do if I made a mistake in my move?</summary><p>As long as you haven't pressed End turn, press Restart turn and play it again.</p></details>
+  <details><summary>What does the backgammon coach tell me?</summary><p>After you move and before you press End turn, the coach comments only when there is a clear reason: an exposed piece, a hit you missed, or a point you could have built. At the end of a daily challenge game it shows up to three turns where there was a better move.</p></details>
+  <details><summary>Can two people play backgammon on one phone?</summary><p>Yes. Choose how you sit: face to face (the board rotates), passing the phone from hand to hand, or side by side with a fixed board.</p></details>
+  <details><summary>Can the dice be rerolled in a game with a friend?</summary><p>No. The dice are set in advance for every turn, so nobody can roll again.</p></details>
+  <details><summary>Can I change the board color?</summary><p>Yes. Under the board you can choose turquoise, wood or night, and switch the sound on or off.</p></details>
+</section>
+<!--/seo-txt-->

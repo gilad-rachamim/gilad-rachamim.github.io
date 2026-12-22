@@ -5,12 +5,15 @@
 // מבוסס על מחולל הברית של המוהל (assets/hazmana.js), שנשאר כמו שהוא.
 (function () {
   'use strict';
+  // צרפתית: הטקסטים ב-assets/eruim-hazmana-fr.js; בדף העברי FR=false ו-T מחזיר את המקור
+  var X = window.EH_FR, FR = !!X && document.documentElement.getAttribute('lang') === 'fr';
+  var T = function (s) { return FR && X.D[s] !== undefined ? X.D[s] : s; };
   var W = 1080, H = 1350;
   var SERIF = '"Frank Ruhl Libre", "David Libre", serif', SANS = '"Assistant", system-ui, sans-serif';
   var DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
-  var STORE = 'eruim-hazmana';
+  var STORE = 'eruim-hazmana' + (FR ? '-fr' : '');
   var BASE_PATH = '/kelim/eruim/hazmana/';
-  var CREDIT = 'הזמנה כזאת בחינם: hakelim.com/kelim/eruim/hazmana';
+  var CREDIT = 'הוכן בחינם במיזם הכלים של גילעד רחמים · hakelim.com';
 
   // אישורי הגעה ולוח מעקב: Worker נפרד (tools/eruim-rsvp-worker). מקומית – wrangler dev על 8788.
   // השרת: קודם rsvp.hakelim.com (עובר גם ברשתות מסוננות שחוסמות workers.dev), ואם לא עונה – הכתובת הישנה.
@@ -42,7 +45,7 @@
     }
     return at(0);
   }
-  var EV_STORE = 'eruim-hazmana-ev'; // {סוג: {id, tok, sig}} – האירוע ברשת, רק בטלפון של בעלי השמחה
+  var EV_STORE = 'eruim-hazmana-ev' + (FR ? '-fr' : ''); // {סוג: {id, tok, sig}} – האירוע ברשת, רק בטלפון של בעלי השמחה
   var evts = {};
   try { evts = JSON.parse(localStorage.getItem(EV_STORE) || '{}') || {}; } catch (e) { evts = {}; }
   function saveEvts() { try { localStorage.setItem(EV_STORE, JSON.stringify(evts)); } catch (e) {} }
@@ -91,7 +94,7 @@
   var PSUKIM = {
     kol: ['קוֹל שָׂשׂוֹן וְקוֹל שִׂמְחָה קוֹל חָתָן וְקוֹל כַּלָּה', 'ירמיהו לג, יא', 'Jeremiah 33:11'],
     matza: ['מָצָא אִשָּׁה מָצָא טוֹב', 'משלי יח, כב', 'Proverbs 18:22'],
-    zehayom: ['זֶה הַיּוֹם עָשָׂה ה׳ נָגִילָה וְנִשְׂמְחָה בוֹ', 'תהלים קיח, כד', 'Psalms 118:24'],
+    zehayom: ['זֶה הַיּוֹם עָשָׂה יי נָגִילָה וְנִשְׂמְחָה בוֹ', 'תהלים קיח, כד', 'Psalms 118:24'],
     dodi: ['זֶה דוֹדִי וְזֶה רֵעִי', 'שיר השירים ה, טז', 'Song of Songs 5:16'],
     kechatan: ['כֶּחָתָן יְכַהֵן פְּאֵר וְכַכַּלָּה תַּעְדֶּה כֵלֶיהָ', 'ישעיהו סא, י', 'Isaiah 61:10'],
     achim: ['הִנֵּה מַה טּוֹב וּמַה נָּעִים שֶׁבֶת אַחִים גַּם יָחַד', 'תהלים קלג, א', 'Psalms 133:1'],
@@ -100,14 +103,14 @@
     chanoch: ['חֲנֹךְ לַנַּעַר עַל פִּי דַרְכּוֹ', 'משלי כב, ו', 'Proverbs 22:6'],
     lekach: ['כִּי לֶקַח טוֹב נָתַתִּי לָכֶם תּוֹרָתִי אַל תַּעֲזֹבוּ', 'משלי ד, ב', 'Proverbs 4:2'],
     kvuda: ['כָּל כְּבוּדָּה בַת מֶלֶךְ פְּנִימָה', 'תהלים מה, יד', 'Psalms 45:14'],
-    bruchah: ['בְּרוּכָה אַתְּ לַה׳ בִּתִּי', 'רות ג, י', 'Ruth 3:10'],
+    bruchah: ['בְּרוּכָה אַתְּ לַיי בִּתִּי', 'רות ג, י', 'Ruth 3:10'],
     rabot: ['רַבּוֹת בָּנוֹת עָשׂוּ חָיִל וְאַתְּ עָלִית עַל כֻּלָּנָה', 'משלי לא, כט', 'Proverbs 31:29'],
-    higdil: ['הִגְדִּיל ה׳ לַעֲשׂוֹת עִמָּנוּ הָיִינוּ שְׂמֵחִים', 'תהלים קכו, ג', 'Psalms 126:3'],
+    higdil: ['הִגְדִּיל יי לַעֲשׂוֹת עִמָּנוּ הָיִינוּ שְׂמֵחִים', 'תהלים קכו, ג', 'Psalms 126:3'],
     banim: ['וּרְאֵה בָנִים לְבָנֶיךָ שָׁלוֹם עַל יִשְׂרָאֵל', 'תהלים קכח, ו', 'Psalms 128:6'],
-    baruch: ['בָּרוּךְ הַבָּא בְּשֵׁם ה׳', 'תהלים קיח, כו', 'Psalms 118:26'],
+    baruch: ['בָּרוּךְ הַבָּא בְּשֵׁם יי', 'תהלים קיח, כו', 'Psalms 118:26'],
     mizmor: ['מִזְמוֹר שִׁיר חֲנֻכַּת הַבַּיִת לְדָוִד', 'תהלים ל, א', 'Psalms 30:1'],
     chochma: ['בְּחָכְמָה יִבָּנֶה בָּיִת וּבִתְבוּנָה יִתְכּוֹנָן', 'משלי כד, ג', 'Proverbs 24:3'],
-    imhashem: ['אִם ה׳ לֹא יִבְנֶה בַיִת שָׁוְא עָמְלוּ בוֹנָיו בּוֹ', 'תהלים קכז, א', 'Psalms 127:1']
+    imhashem: ['אִם יי לֹא יִבְנֶה בַיִת שָׁוְא עָמְלוּ בוֹנָיו בּוֹ', 'תהלים קכז, א', 'Psalms 127:1']
   };
 
   // ---------- השדות ----------
@@ -295,12 +298,94 @@
   var ORDER_K = ['chatuna', 'bar-mitzva', 'bat-mitzva', 'erusin', 'china', 'sheva-brachot', 'yom-huledet', 'chalake', 'sefer-torah', 'chanukat-bayit'];
   function kindOf(d) { return KINDS[d && d.k] || KINDS.chatuna; }
 
+  // ---------- נוסחים לבחירה ----------
+  // פתיחה: [שורה ראשונה, שורה שמובילה אל השם הגדול]. 0 = הנוסח הרגיל של הסוג.
+  var ALT = {
+    'chatuna': [
+      ['בשמחה ובהודיה לה׳', 'אנו שמחים להזמינכם לחתונתם של'],
+      [BLESS, 'ברוב שמחה והתרגשות נזכה לראות בחופת'],
+      ['אודה ה׳ בכל לבב', 'ובשמחה רבה נזמינכם לשמחת כלולותיהם של'],
+      ['הנה זה בא', 'היום שחיכינו לו: החתונה של'],
+      ['ביום חתונתו וביום שמחת לבו', 'נשמח שתחגגו איתנו את נישואי']
+    ],
+    'bar-mitzva': [
+      ['בשמחה ובהודיה לה׳', 'אנו מתכבדים להזמינכם לחגוג עם בננו'],
+      [BLESS, 'שזכינו להגיע ליום שבו נכנס לעול מצוות בננו'],
+      ['ברוך שהחיינו וקיימנו', 'בואו לשמוח איתנו בבר המצווה של'],
+      ['מזל טוב!', 'אתם מוזמנים לחגוג בר מצווה עם']
+    ],
+    'bat-mitzva': [
+      ['בשמחה ובהודיה לה׳', 'אנו מתכבדים להזמינכם לחגוג עם בתנו'],
+      [BLESS, 'שזכינו להגיע לשמחת בת המצווה של'],
+      ['ברוך שהחיינו וקיימנו', 'בואו לשמוח איתנו בבת המצווה של'],
+      ['מזל טוב!', 'אתם מוזמנים למסיבת בת המצווה של']
+    ],
+    'erusin': [
+      ['בשמחה ובהודיה לה׳', 'אנו שמחים לבשר על אירוסי'],
+      [BLESS, 'ומזמינים אתכם לחגוג איתנו את אירוסי'],
+      ['מזל טוב! התארסנו', 'בואו להרים כוסית לחיים עם']
+    ],
+    'china': [
+      ['ליל חינה שמח', 'אתם מוזמנים לערב צבעוני ומשמח לכבוד'],
+      [BLESS, 'בשמחה ובריקודים נחגוג את החינה של'],
+      ['מביאים את החינה ואת השמחה', 'בואו לחגוג איתנו עם']
+    ],
+    'sheva-brachot': [
+      ['ממשיכים לשמוח', 'אתם מוזמנים לסעודת שבע ברכות לכבוד'],
+      [BLESS, 'נשמח שתצטרפו אלינו לשבע הברכות של']
+    ],
+    'yom-huledet': [
+      ['מזל טוב!', 'בואו לחגוג איתנו את יום ההולדת של'],
+      ['עוגה, בלונים ושמחה', 'אתם מוזמנים למסיבת יום ההולדת של'],
+      ['הפתעה!', 'שומרים בסוד ומגיעים לחגוג עם'],
+      ['בשמחה ובהודיה לה׳', 'אנו מזמינים אתכם לחגוג יחד עם']
+    ],
+    'chalake': [
+      ['בשמחה ובהודיה לה׳', 'אנו מזמינים אתכם לתספורת הראשונה של'],
+      [BLESS, 'בננו בן שלוש! בואו לגזוז תלתל אצל']
+    ],
+    'sefer-torah': [
+      ['שישו ושמחו בשמחת התורה', 'בואו לרקוד ולשמוח איתנו בשמחת'],
+      [BLESS, 'נשמח שתלוו אותנו בשמחה ובריקודים, בשמחת']
+    ],
+    'chanukat-bayit': [
+      ['ברוכים הבאים לבית החדש', 'בואו לחגוג איתנו את'],
+      ['בשמחה ובהודיה לה׳', 'זכינו לבית חדש, בואו לשמוח איתנו בשמחת']
+    ]
+  };
+  var ENDS = ['נשמח לראותכם בשמחתנו', 'בואכם יוסיף שמחה לשמחתנו', 'נוכחותכם תכבד אותנו', 'מחכים לכם באהבה', 'אל תחמיצו, מחכים לרקוד איתכם', 'בואו בשמחה ובלב פתוח', 'תבואו, בלי מתנות – רק עם חיוך'];
+  var EXTRA = ['נא לאשר הגעה עד שבוע לפני האירוע', 'הסעה תצא מנקודת המפגש, נא להירשם', 'יש חניה חינם במקום', 'הכניסה נגישה לכיסאות גלגלים', 'קוד לבוש: חגיגי', 'ישיבה נפרדת לנשים ולגברים', 'אפשרות לאוכל למהדרין ולצמחונים', 'בלי ילדים מתחת לגיל 6, תודה על ההבנה'];
+  function openLines(d) {
+    var K = kindOf(d), a = !FR && ALT[KINDS[d.k] ? d.k : 'chatuna'], i = +d.op || 0;
+    return a && a[i - 1] ? a[i - 1] : K.open(d);
+  }
+
+
   // ---------- הנוסח ----------
-  function whenText(d) { return whenOf(d.dt, d.fm) || 'ביום ___'; }
+  function whenText(d) { return whenOf(d.dt, d.fm) || T('ביום ___'); }
+  // קישור Waze / Google Maps שהודבק בשדה המקום או הכתובת: הוא הניווט, ולא חלק מהטקסט
+  var NAV_RE = /(?:https?:\/\/)?(?:(?:www\.|ul\.)?waze\.com\/|maps\.app\.goo\.gl\/|goo\.gl\/maps\/|(?:www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+\/)[^\s]*/gi;
+  var SHARE_RE = /(?:השתמש\S*\s+ב-?\s*)?(?:(?:נסיעה|ניווט|נווטו?|סעו?)\s+(?:עם|ב-?)\s*)?(?:Waze|וויז)(?:\s+כדי\s+(?:לנהוג|לנסוע|להגיע|לנווט))?(?:\s+(?:אל(?![א-ת])|ל-))?|(?:use|drive with|navigate with)\s+waze(?:\s+to\s+(?:drive|get|navigate)(?:\s+to)?)?/gi;
+  function splitNav(s) {
+    var u = '', t = (s || '').trim();
+    var rest = t.replace(NAV_RE, function (m) { u = u || m; return ' '; });
+    if (!u) return { t: t, u: '' };
+    u = u.replace(/[.,;:)\]]+$/, '');
+    rest = rest.replace(SHARE_RE, ' ').replace(/\(\s*\)/g, ' ').replace(/\s+/g, ' ').replace(/^[\s,:;|–—-]+|[\s,:;|–—-]+$/g, '');
+    return { t: rest, u: /^https?:/i.test(u) ? u : 'https://' + u };
+  }
+  // עותק להצגה בלבד; הנתונים השמורים והקישור לאורחים נשארים כמו שהוקלדו
+  function view(d) {
+    var a = splitNav(d.ad), p = splitNav(d.pl), o = Object.assign({}, d, { ad: a.t, pl: p.t, nv: a.u || p.u || d.nv || '' });
+    if (a.u && o.ad && o.pl.indexOf(o.ad) >= 0) o.ad = ''; // שם המקום שהגיע עם השיתוף כבר כתוב
+    if (d.pl2) o.pl2 = splitNav(d.pl2).t;
+    return o;
+  }
+  function isWaze(u) { return /waze\.com\//i.test(u || ''); }
   function placeLines(d) {
     var K = kindOf(d);
     if (K.place) return K.place(d);
-    return [d.pl ? stripB(clean(d.pl)) : 'המקום ___'];
+    return [d.pl ? stripB(clean(d.pl)) : T('המקום ___')];
   }
   function verseOf(d) {
     var K = kindOf(d), v = d.vs === undefined || d.vs === '' ? K.v0 : +d.vs;
@@ -312,10 +397,11 @@
   function titleOf(d) { var K = kindOf(d), b = K.big(d); return K.name + (b && b !== K.name && b !== 'ה' + K.name ? ' – ' + b : ''); }
 
   function blocks(d, th) {
+    d = view(d);
     var b = [], K = kindOf(d), T = th.titleFont, B = th.bodyFont;
     var v = verseOf(d);
     if (v) { b.push({ t: v[0], size: 36, w: 400, f: SERIF, c: th.accent, gap: 0 }); b.push({ t: v[1], size: 24, w: 400, f: SANS, c: th.muted, gap: 6 }); }
-    K.open(d).forEach(function (t, i) { b.push({ t: t, size: 40, w: i ? 400 : 500, f: B, c: th.text, gap: i ? 8 : (v ? 40 : 0) }); });
+    openLines(d).forEach(function (t, i) { b.push({ t: t, size: 40, w: i ? 400 : 500, f: B, c: th.text, gap: i ? 8 : (v ? 40 : 0) }); });
     var big = K.big(d);
     b.push({ t: big, size: big.length > 16 ? 96 : 116, w: 700, f: T, c: th.title, gap: 30, lh: 1.15 });
     var after = K.after && K.afterSlot !== 'end' ? K.after(d) : [];
@@ -500,8 +586,46 @@
       sep: function (ctx, y) { ctx.fillStyle = '#f1d48a'; star5(ctx, W / 2, y, 12); ctx.fillRect(W / 2 - 170, y - 1, 140, 1.5); ctx.fillRect(W / 2 + 30, y - 1, 140, 1.5); }
     }
   };
-  var ORDER = ['zahav', 'modern', 'yerushalmi', 'prachim', 'sfaradi', 'lavan', 'zayit', 'layla'];
+  // ירושלמי מרוקאי: הקשת הירושלמית בתוך מסגרת זליג (כוכבי שמונה), רוזטות בפינות וקשת מנוקדת
+  function zstar(ctx, x, y, r, outer, mid) {
+    [[1, outer], [.74, '#faf3e0'], [.58, mid], [.38, '#faf3e0'], [.27, '#b28634']].forEach(function (l) {
+      var a = r * l[0] * 0.707;
+      ctx.save(); ctx.translate(x, y); ctx.fillStyle = l[1];
+      ctx.fillRect(-a, -a, 2 * a, 2 * a); ctx.rotate(Math.PI / 4); ctx.fillRect(-a, -a, 2 * a, 2 * a); ctx.restore();
+    });
+    ctx.fillStyle = mid; ctx.beginPath(); ctx.arc(x, y, r * .09, 0, 7); ctx.fill();
+  }
+  function moroccan(ctx) {
+    var T1 = '#14686c', B1 = '#1f3e80', TC = '#ac4a2d', GD = '#b28634', big = H > 1350 ? 62 : 92;
+    function run(x0, y0, x1, y1) {
+      var n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 66)), i, t;
+      for (i = 0; i <= n; i++) {
+        t = i / n; zstar(ctx, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 28, i % 2 ? B1 : T1, i % 2 ? T1 : B1);
+        if (i < n) { t = (i + .5) / n; ctx.fillStyle = TC; diamond(ctx, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 7); }
+      }
+    }
+    run(35, 236, 35, H - 101); run(W - 35, 236, W - 35, H - 101); run(101, H - 35, W - 101, H - 35);
+    zstar(ctx, 35, H - 35, 30, TC, B1); zstar(ctx, W - 35, H - 35, 30, TC, B1);
+    [108, W - 108].forEach(function (x) { zstar(ctx, x, 108, big, T1, B1); });
+    zstar(ctx, 30, 30, 24, TC, B1); zstar(ctx, W - 30, 30, 24, TC, B1);
+    zstar(ctx, W / 2, 70, 38, T1, TC);
+    [-1, 1].forEach(function (s) {
+      for (var i = 0; i <= 14; i++) {
+        var t = i / 14 * .84, u = 1 - t, x = u * u * 122 + 2 * u * t * 122 + t * t * (W / 2), y = u * u * 366 + 2 * u * t * 118 + t * t * 112;
+        ctx.fillStyle = i % 2 ? GD : T1; diamond(ctx, s < 0 ? x : W - x, y, 8);
+      }
+      zstar(ctx, W / 2 + s * 95, 172, 16, B1, T1); zstar(ctx, W / 2 + s * 190, 172, 11, TC, B1);
+    });
+  }
+  THEMES.marokai = Object.assign({}, THEMES.yerushalmi, { name: 'ירושלמי מרוקאי', bg: function (ctx) { THEMES.yerushalmi.bg(ctx); moroccan(ctx); } });
+  var ORDER = ['zahav', 'modern', 'yerushalmi', 'marokai', 'prachim', 'sfaradi', 'lavan', 'zayit', 'layla'];
 
+  if (FR) {
+    X.patch(KINDS, FIELDS, PSUKIM, THEMES);
+    CREDIT = X.CREDIT;
+    whenOf = function (s, fm) { var dt = parseDate(s); return dt ? X.when(dt, fm) : ''; };
+  }
+  function dirOf(t) { return !FR || /[\u0590-\u05ff]/.test(t) ? 'rtl' : 'ltr'; }
   // ---------- ציור ----------
   function wrap(ctx, text, maxW) {
     var words = text.split(' '), lines = [], cur = '';
@@ -537,7 +661,7 @@
       if (l.sep) { th.sep(ctx, y0 + l.y); return; }
       ctx.font = l.b.w + ' ' + l.size + 'px ' + l.b.f;
       ctx.fillStyle = l.b.c;
-      l.lines.forEach(function (line, j) { ctx.fillText(line, W / 2, y0 + l.y + l.lh * j + l.size * 0.95); });
+      l.lines.forEach(function (line, j) { if (FR) ctx.direction = dirOf(line); ctx.fillText(line, W / 2, y0 + l.y + l.lh * j + l.size * 0.95); });
     });
   }
   function bsd(ctx, th) {
@@ -548,7 +672,7 @@
   function draw(canvas, d) {
     var th = THEMES[d.st] || THEMES.zahav, px = canvas.width / W, ctx = canvas.getContext('2d');
     ctx.setTransform(px, 0, 0, px, 0, 0);
-    ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.direction = FR ? 'ltr' : 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     th.bg(ctx);
     if (!d.nobsd) bsd(ctx, th);
     var box = th.box, maxW = W - box[1] - box[3], availH = H - box[0] - box[2];
@@ -575,17 +699,20 @@
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return JSON.parse(new TextDecoder().decode(bytes));
   }
-  var PUB = ['k', 'vr', 'nm1', 'nm2', 'p1', 'p2', 'fam', 'gp', 'host', 'age', 'lzn', 'dt', 'tm', 't2', 'pl', 'pl2', 'ad', 'a_dt', 'a_par', 'a_pl', 'fm', 'vs', 'fr', 'end', 'st', 'tel', 'nobsd'];
+  var PUB = ['k', 'vr', 'nm1', 'nm2', 'p1', 'p2', 'fam', 'gp', 'host', 'age', 'lzn', 'dt', 'tm', 't2', 'pl', 'pl2', 'ad', 'a_dt', 'a_par', 'a_pl', 'fm', 'vs', 'op', 'fr', 'end', 'st', 'tel', 'nobsd'];
   function pubOf(d) { var o = {}; PUB.forEach(function (k) { if (d[k] !== undefined && d[k] !== '' && d[k] !== 0) o[k] = d[k]; }); if (d.end === '') o.end = ''; return o; }
   function sigOf(d) { var o = pubOf(d); delete o.tel; return JSON.stringify(o); }
-  function shortUrl(id) { return location.origin + BASE_PATH + 'v/?e=' + id; }
+  // הקישור לאורחים עובר דרך השרת, כדי שבווטסאפ תופיע תמונת ההזמנה בתצוגה המקדימה
+  var SHARE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://rsvp.hakelim.com';
+  function shortUrl(id) { return SHARE + '/i/' + id + '?v=h'; }
   function adminUrl(e) { return location.origin + BASE_PATH + 'm/?e=' + e.id + '&t=' + e.tok; }
   function hashUrl(d) { return location.origin + BASE_PATH + 'v/#d=' + enc(pubOf(d)); }
   function guestUrl(d) { var e = evts[d.k]; return e && e.sig === sigOf(d) ? shortUrl(e.id) : hashUrl(d); }
-  function placeQuery(d) { return [stripB(clean(d.pl)).replace(/^מ(?=בית)/, ''), clean(d.ad)].filter(String).join(', '); }
+  function placeQuery(d) { d = view(d); return [stripB(clean(d.pl)).replace(/^מ(?=בית)/, ''), clean(d.ad)].filter(String).join(', '); }
   function navQuery(d) { return clean(d.ad) || placeQuery(d); }
-  function wazeUrl(d) { return 'https://waze.com/ul?q=' + encodeURIComponent(navQuery(d)) + '&navigate=yes'; }
-  function mapsUrl(d) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(navQuery(d)); }
+  function wazeUrl(d) { var v = view(d); return isWaze(v.nv) ? v.nv : 'https://waze.com/ul?q=' + encodeURIComponent(navQuery(v)) + '&navigate=yes'; }
+  function mapsUrl(d) { var v = view(d); return v.nv && !isWaze(v.nv) ? v.nv : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(navQuery(v)); }
+  function navUrl(d) { return view(d).nv || wazeUrl(d); }
   function israelToUtc(dt, tm) {
     var p = dt.split('-').map(Number), t = (tm || '19:00').split(':').map(Number);
     var guess = Date.UTC(p[0], p[1] - 1, p[2], t[0], t[1]);
@@ -596,7 +723,7 @@
   }
   function utcStamp(x) { return x.getUTCFullYear() + pad(x.getUTCMonth() + 1) + pad(x.getUTCDate()) + 'T' + pad(x.getUTCHours()) + pad(x.getUTCMinutes()) + '00Z'; }
   function calTimes(d) { var a = israelToUtc(d.dt, d.tm || d.t2); return [a, new Date(a.getTime() + kindOf(d).hours * 3600e3)]; }
-  function calDetails(d) { return kindOf(d).time(d) + '\n' + guestUrl(d) + '\n\nהזמנה כזאת לשמחה שלכם, בחינם: ' + location.origin + BASE_PATH; }
+  function calDetails(d) { return kindOf(d).time(view(d)) + (FR ? '' : '\n' + guestUrl(d)) + T('\n\nהזמנה כזאת לשמחה שלכם, בחינם: ') + location.origin + BASE_PATH + (FR ? 'fr/' : ''); }
   function gcalUrl(d) {
     var t = calTimes(d);
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titleOf(d)) +
@@ -613,10 +740,11 @@
   }
   function icsData(d) { return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsText(d)); }
   function waText(d) {
+    var raw = d; d = view(d); // raw לקישור לאורחים ולחתימה, d לטקסט
     var K = kindOf(d), L = [], big = K.big(d);
     if (!d.nobsd) L.push('בס״ד');
-    var open = K.open(d);
-    L.push(open.join(', ') + (big ? ' ' + big : '') + ' 🎉');
+    var open = openLines(d);
+    L.push(open.join(FR ? '\n' : ', ') + (big ? (FR ? '\n' : ' ') + big : '') + ' 🎉');
     if (K.after && K.afterSlot !== 'end') K.after(d).forEach(function (t) { L.push(t); });
     L.push((K.will || 'שתתקיים בעזרת ה׳') + ' ' + whenText(d) + ', ' + K.time(d) + '.');
     L.push('📍 ' + placeLines(d).join(', ') + (d.ad ? ' (' + clean(d.ad) + ')' : ''));
@@ -624,9 +752,10 @@
     if (d.fr) L.push(clean(d.fr));
     var end = endText(d); if (end) L.push(end);
     L.push('');
-    if (d.pl || d.ad) L.push('ניווט: ' + wazeUrl(d));
-    L.push('ההזמנה המלאה' + (d.tel || (evts[d.k] && evts[d.k].sig === sigOf(d)) ? ', אישור הגעה' : '') + ' והוספה ליומן: ' + guestUrl(d));
+    if (!FR) L.push('ההזמנה המלאה' + (d.tel || (evts[d.k] && evts[d.k].sig === sigOf(raw)) ? ', אישור הגעה' : '') + ' והוספה ליומן: ' + guestUrl(raw));
+    if (d.pl || d.ad) L.push(T('ניווט: ') + navUrl(d));
     var s = signLines(d); if (s.length) { L.push(''); L.push(s.join(' · ')); }
+    L.push(''); L.push(T('ההזמנה הוכנה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד. להכנת הזמנה משלכם: ') + 'https://hakelim.com' + BASE_PATH + (FR ? 'fr/' : ''));
     return L.join('\n');
   }
   function telIntl(t) {
@@ -653,7 +782,7 @@
   function drawPoster(canvas, d, url) {
     var th = THEMES[d.st] || THEMES.zahav, px = canvas.width / W, ctx = canvas.getContext('2d');
     ctx.setTransform(px, 0, 0, px, 0, 0);
-    ctx.direction = 'rtl'; ctx.textBaseline = 'alphabetic';
+    ctx.direction = FR ? 'ltr' : 'rtl'; ctx.textBaseline = 'alphabetic';
     var H0 = H; H = PH; try { th.bg(ctx); } finally { H = H0; }
     ctx.textAlign = 'center';
     if (!d.nobsd) bsd(ctx, th);
@@ -674,6 +803,7 @@
 
   // ---------- PDF (jsPDF מקומי; העברית היא תמונה, הקישורים מעליה) ----------
   var CREDIT_URL = 'https://hakelim.com/kelim/eruim/hazmana/?utm_source=pdf&utm_medium=eruim_hazmana';
+  if (FR) CREDIT_URL = CREDIT_URL.replace('/hazmana/?', '/hazmana/fr/?');
   // jsPDF (360KB) נטען רק כשמתקרבים להפקה: נגיעה/מיקוד ראשון בדף, או לחיצה על כפתור PDF (13.12.2026)
   var pdfLib = null;
   function loadPdf() {
@@ -693,15 +823,15 @@
   function linkStrip(th, bgColor, items) {
     var c = document.createElement('canvas'); c.width = W; c.height = 130;
     var ctx = c.getContext('2d'); ctx.fillStyle = bgColor; ctx.fillRect(0, 0, W, 130);
-    ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '600 30px ' + SANS;
+    ctx.direction = FR ? 'ltr' : 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '600 30px ' + SANS;
     var gap = 24, pd = 44, widths = items.map(function (it) { return ctx.measureText(it.label).width + pd * 2; });
-    var total = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (items.length - 1), x = W / 2 + total / 2, rects = [];
+    var total = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (items.length - 1), x = FR ? W / 2 - total / 2 : W / 2 + total / 2, rects = [];
     items.forEach(function (it, i) {
-      var w = widths[i]; x -= w;
+      var w = widths[i]; if (!FR) x -= w;
       ctx.strokeStyle = th.accent; ctx.lineWidth = 3; rr(ctx, x, 25, w, 80, 40); ctx.stroke();
       ctx.fillStyle = th.strong; ctx.fillText(it.label, x + w / 2, 66);
       rects.push({ x: x, y: 25, w: w, h: 80, url: it.url });
-      x -= gap;
+      if (FR) x += w + gap; else x -= gap;
     });
     return { canvas: c, rects: rects };
   }
@@ -712,8 +842,9 @@
     var mx = 20, my = 12, iw = 170, ih = iw * H / W, s = iw / W;
     doc.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', mx, my, iw, ih);
     doc.link(mx, my + (th.creditY || H - 92) * s - 7, iw, 9, { url: CREDIT_URL });
-    var items = [{ label: 'ליומן גוגל', url: gcalUrl(d) }, { label: 'הקישור לאורחים', url: guestUrl(d) }];
-    if (d.pl || d.ad) items.unshift({ label: 'ניווט ב-Waze', url: wazeUrl(d) });
+    var items = [{ label: T('ליומן גוגל'), url: gcalUrl(d) }, { label: T('הקישור לאורחים'), url: guestUrl(d) }];
+    if (FR) items.pop(); // דף האורחים קיים רק בעברית
+    if (d.pl || d.ad) items.unshift({ label: T('ניווט ב-Waze'), url: wazeUrl(d) });
     var strip = linkStrip(th, pixelAt(canvas, Math.round(canvas.width / 2), canvas.height - 10 * px), items);
     var sy = my + ih + 4, sh = 130 * s;
     doc.addImage(strip.canvas.toDataURL('image/jpeg', 0.92), 'JPEG', mx, sy, iw, sh);
@@ -734,7 +865,7 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function copy(text, btn) {
-    var done = function () { if (!btn) return; var o = btn.innerHTML; btn.textContent = 'הועתק ✓'; setTimeout(function () { btn.innerHTML = o; }, 1800); };
+    var done = function () { if (!btn) return; var o = btn.innerHTML; btn.textContent = T('הועתק ✓'); setTimeout(function () { btn.innerHTML = o; }, 1800); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
     function fallback() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
   }
@@ -757,7 +888,7 @@
     var eid = '';
     try { eid = (new URLSearchParams(location.search).get('e') || '').replace(/[^a-z0-9]/g, ''); } catch (e) {}
     if (eid) {
-      api('/ev/' + eid).then(function (j) { showGuest(j.d, eid); }, function (x) { if (x.net && $('#eh-down')) $('#eh-down').hidden = false; else $('#eh-missing').hidden = false; });
+      api('/ev/' + eid).then(function (j) { showGuest(j.d, eid, j.img); }, function (x) { if (x.net && $('#eh-down')) $('#eh-down').hidden = false; else $('#eh-missing').hidden = false; });
       return;
     }
     var gd0 = null;
@@ -765,14 +896,20 @@
     showGuest(gd0, '');
     return;
   }
-  function showGuest(gd, eid) {
+  function showGuest(gd, eid, pic) {
     if (!gd || !gd.dt) { $('#eh-missing').hidden = false; return; }
     var K = kindOf(gd), gc = $('#eh-guest-canvas'), slug = KINDS[gd.k] ? gd.k : 'chatuna';
     var bd = parseDate(gd.dt), today = new Date(); today.setHours(0, 0, 0, 0);
     var after = bd && bd < today;
     document.title = titleOf(gd) + ' – ההזמנה, ניווט והוספה ליומן';
     gc.setAttribute('aria-label', 'ההזמנה ' + K.of + ': ' + K.big(gd));
-    fontsReady.then(function () { draw(gc, gd); });
+    // תמונה שהועלתה ידנית (או נוסח באנגלית) מוצגת כמו שהיא; אחרת מציירים מהפרטים העדכניים
+    if (pic && pic.auto !== 'he') {
+      var im = new Image(); im.alt = gc.getAttribute('aria-label'); im.width = pic.w; im.height = pic.h;
+      im.style.cssText = 'width:100%;height:auto;display:block;border-radius:14px';
+      im.onerror = function () { im.replaceWith(gc); draw(gc, gd); };
+      im.src = (apiOk || APIS[0]) + '/img/' + eid + '.jpg?v=' + pic.v; gc.replaceWith(im);
+    } else fontsReady.then(function () { draw(gc, gd); });
     if (gd.pl || gd.ad) { $('#g-waze').href = wazeUrl(gd); $('#g-maps').href = mapsUrl(gd); } else $('#g-nav').hidden = true;
     $('#g-gcal').href = gcalUrl(gd);
     $('#g-ics').href = icsData(gd); $('#g-ics').setAttribute('download', slug + '.ics');
@@ -796,7 +933,7 @@
     try { mine = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
     var sg = signLines(gd).join(' ו');
     $('#g-hi').textContent = (sg ? sg + ' ישמחו' : 'בעלי השמחה ישמחו') + ' לדעת אם תגיעו.';
-    function toggle() { var ok = f.querySelector('input[name=ok]:checked'); $('#g-cwrap').hidden = !(ok && ok.value === '1'); }
+    function toggle() { var ok = f.querySelector('input[name=ok]:checked'); $('#g-cwrap').hidden = !!(ok && ok.value === '0'); }
     function fill(a) { f.elements.n.value = a.n || ''; f.elements.note.value = a.note || ''; f.elements.c.value = a.c || 1; var r = f.querySelector('input[name=ok][value="' + (a.ok ? 1 : 0) + '"]'); if (r) r.checked = true; }
     function showDone(a) { f.hidden = true; done.hidden = false; $('#g-done-txt').textContent = a.ok ? 'תודה! נרשם: ' + (a.c > 1 ? a.c + ' מגיעים' : 'מגיעים') + '. נתראה בשמחה 🎉' : 'תודה שעדכנתם. נתראה בשמחות!'; }
     f.addEventListener('change', toggle);
@@ -810,6 +947,7 @@
       var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'שולח…'; err.hidden = true;
       var body = { aid: mine && mine.aid, n: f.elements.n.value.trim(), c: f.elements.c.value, ok: ok.value === '1' ? 1 : 0, note: f.elements.note.value.trim(), website: f.elements.website.value };
       if (gcode) body.g = gcode;
+      if (/^[12]$/.test(gq.get('s') || '')) body.s = +gq.get('s'); // קישור של צד, מכלי אישורי ההגעה
       api('/ev/' + eid + '/rsvp', body).then(function (j) {
         mine = { aid: j.aid, n: body.n, c: +body.c, ok: body.ok, note: body.note };
         try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (x) {}
@@ -905,10 +1043,10 @@
   // ---------- בניית הטופס לפי הסוג ----------
   function field(K, key, d) {
     var f = FIELDS[key], lab = (K.lab && K.lab[key]) || f[0], ph = (K.ph && K.ph[key]) || f[1], id = 'eh-' + key;
-    var opt = OPT[key] ? ' <span class="opt">(לא חובה)</span>' : key === 'ad' ? ' <span class="opt">(בשביל כפתור הניווט)</span>' : '';
+    var opt = OPT[key] ? T(' <span class="opt">(לא חובה)</span>') : key === 'ad' ? T(' <span class="opt">(בשביל כפתור הניווט)</span>') : '';
     var v = d[key] == null ? '' : d[key];
     return '<div class="field"><label for="' + id + '">' + esc(lab) + opt + '</label><input id="' + id + '" name="' + key + '" type="' + f[2] + '"' +
-      (ph && f[2] === 'text' ? ' placeholder="' + esc(ph) + '"' : '') + ' value="' + esc(v) + '"' + (f[2] === 'text' ? ' maxlength="90"' : '') + '></div>';
+      (ph && f[2] === 'text' ? ' placeholder="' + esc(ph) + '"' : '') + ' value="' + esc(v) + '"' + (f[2] === 'text' ? ' maxlength="' + (/^(pl|pl2|ad)$/.test(key) ? 300 : 90) + '"' : '') + '>' + (key === 'ad' ? T('<p class="eh-hint">למיקום מדויק: ב-Waze בוחרים את המקום, „שיתוף”, „העתקה”, ומדביקים כאן.</p>') : '') + '</div>';
   }
   function pairs(K, keys, d) { // שני שדות קצרים בשורה
     var h = '', row = [];
@@ -927,74 +1065,83 @@
     var aliya = f.filter(function (x) { return /^a_/.test(x); });
     var h = '';
     if (!fixed) {
-      h += '<fieldset class="eh-step"><legend>איזו שמחה?</legend><div class="eh-kinds" role="radiogroup" aria-label="סוג האירוע">';
+      h += T('<fieldset class="eh-step"><legend>איזו שמחה?</legend><div class="eh-kinds" role="radiogroup" aria-label="סוג האירוע">');
       ORDER_K.forEach(function (x) { h += '<label><input type="radio" name="k" value="' + x + '"' + (x === k ? ' checked' : '') + '><span>' + KINDS[x].name + '</span></label>'; });
-      h += '<a class="eh-kind-out" href="/mohel/hazmana/?utm_source=eruim_hazmana">ברית, זבד הבת, פדיון הבן ←</a></div></fieldset>';
+      h += T('<a class="eh-kind-out" href="/mohel/hazmana/?utm_source=eruim_hazmana">ברית, זבד הבת, פדיון הבן ←</a></div></fieldset>');
     }
     if (K.vr) {
-      h += '<fieldset class="eh-step"><legend>' + esc(K.lab.vr || 'איך קוראים לשמחה?') + '</legend><div class="radios">';
+      h += '<fieldset class="eh-step"><legend>' + esc(K.lab.vr || T('איך קוראים לשמחה?')) + '</legend><div class="radios">';
       K.vr.forEach(function (x, i) { h += '<label><input type="radio" name="vr" value="' + esc(x) + '"' + ((d.vr || K.vr[0]) === x ? ' checked' : '') + '> ' + esc(x) + '</label>'; });
       h += '</div></fieldset>';
     }
-    h += '<fieldset class="eh-step"><legend>מי שמח</legend>' + pairs(K, who, d) + '</fieldset>';
-    h += '<fieldset class="eh-step"><legend>מתי ואיפה</legend>' + pairs(K, when, d) +
-      '<div class="field"><span class="label">איך לכתוב את התאריך?</span><div class="radios">' +
-      [['both', 'עברי ולועזי'], ['heb', 'עברי'], ['greg', 'לועזי']].map(function (o) { return '<label><input type="radio" name="fm" value="' + o[0] + '"' + ((d.fm || 'both') === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') +
+    h += T('<fieldset class="eh-step"><legend>מי שמח</legend>') + pairs(K, who, d) + '</fieldset>';
+    h += T('<fieldset class="eh-step"><legend>מתי ואיפה</legend>') + pairs(K, when, d) +
+      T('<div class="field"><span class="label">איך לכתוב את התאריך?</span><div class="radios">') +
+      [['both', T('עברי ולועזי')], ['heb', T('עברי')], ['greg', T('לועזי')]].map(function (o) { return '<label><input type="radio" name="fm" value="' + o[0] + '"' + ((d.fm || 'both') === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') +
       '</div></div></fieldset>';
-    if (aliya.length) h += '<fieldset class="eh-step"><legend>העלייה לתורה <span class="opt">(לא חובה)</span></legend>' + pairs(K, aliya, d) + '</fieldset>';
-    var vsel = '<option value="0">בלי פסוק</option>' + K.vs.map(function (key, i) { return '<option value="' + (i + 1) + '">' + esc(PSUKIM[key][0].replace(/[֑-ׇ]/g, '')) + ' (' + PSUKIM[key][1] + ')</option>'; }).join('');
-    h += '<fieldset class="eh-step"><legend>תוספות</legend>' +
-      '<div class="field"><label for="eh-vs">פסוק בראש ההזמנה</label><select id="eh-vs" name="vs">' + vsel + '</select></div>' +
-      '<div class="field"><label for="eh-fr">שורה משלכם <span class="opt">(לא חובה)</span></label><input id="eh-fr" name="fr" type="text" maxlength="120" placeholder="למשל: הכניסה מהחניון התחתון"></div>' +
-      '<div class="field"><label for="eh-end">שורת הסיום</label><input id="eh-end" name="end" type="text" maxlength="80" placeholder="' + esc(K.end) + '"></div>' +
-      '<label class="check"><input type="checkbox" name="nobsd"> <span>בלי בס״ד בפינה</span></label>' +
-      '<div class="field"><label for="eh-tel">הטלפון שלכם, לאישורי הגעה בווטסאפ <span class="opt">(לא חובה)</span></label><input id="eh-tel" name="tel" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="050-0000000" maxlength="20">' +
-      '<p class="eh-hint">אם תמלאו, בקישור לאורחים יופיעו כפתורי "מגיעים" ו"לא נוכל", שנפתחים אצלכם בווטסאפ. המספר נשמר רק בקישור, לא אצלנו.</p></div>' +
+    if (aliya.length) h += T('<fieldset class="eh-step"><legend>העלייה לתורה <span class="opt">(לא חובה)</span></legend>') + pairs(K, aliya, d) + '</fieldset>';
+    var vsel = T('<option value="0">בלי פסוק</option>') + K.vs.map(function (key, i) { return '<option value="' + (i + 1) + '">' + esc(PSUKIM[key][0].replace(/[֑-ׇ]/g, '')) + ' (' + PSUKIM[key][1] + ')</option>'; }).join('');
+    var alt = !FR && ALT[KINDS[d.k] ? d.k : cur];
+    var opts = alt ? [K.open(d)].concat(alt).map(function (a, i) { return '<option value="' + i + '"' + ((+d.op || 0) === i ? ' selected' : '') + '>' + esc(a.join(' · ')) + '</option>'; }).join('') : '';
+    var list = function (id, arr) { return FR ? '' : '<datalist id="' + id + '">' + arr.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>'; };
+    h += T('<fieldset class="eh-step"><legend>תוספות</legend>') +
+      (alt ? '<div class="field"><label for="eh-op">נוסח הפתיחה</label><select id="eh-op" name="op">' + opts + '</select></div>' : '') +
+      list('eh-ends', ENDS) + list('eh-extra', EXTRA) +
+      T('<div class="field"><label for="eh-vs">פסוק בראש ההזמנה</label><select id="eh-vs" name="vs">') + vsel + '</select></div>' +
+      T('<div class="field"><label for="eh-fr">שורה משלכם <span class="opt">(לא חובה)</span></label><input id="eh-fr" name="fr" type="text" maxlength="120" list="eh-extra" placeholder="למשל: הכניסה מהחניון התחתון"></div>') +
+      T('<div class="field"><label for="eh-end">שורת הסיום</label><input id="eh-end" name="end" type="text" maxlength="80" list="eh-ends" placeholder="') + esc(K.end) + '"></div>' +
+      T('<label class="check"><input type="checkbox" name="nobsd"> <span>בלי בס״ד בפינה</span></label>') +
+      T('<div class="field"><label for="eh-tel">הטלפון שלכם, לאישורי הגעה בווטסאפ <span class="opt">(לא חובה)</span></label><input id="eh-tel" name="tel" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="050-0000000" maxlength="20">') +
+      T('<p class="eh-hint">אם תמלאו, בקישור לאורחים יופיעו כפתורי "מגיעים" ו"לא נוכל", שנפתחים אצלכם בווטסאפ. המספר נשמר רק בקישור, לא אצלנו.</p></div>') +
       '</fieldset>';
-    h += '<fieldset class="eh-step"><legend>העיצוב</legend><div class="eh-styles" role="radiogroup" aria-label="סגנון העיצוב">' +
+    h += T('<fieldset class="eh-step"><legend>העיצוב</legend><div class="eh-styles" role="radiogroup" aria-label="סגנון העיצוב">') +
       ORDER.map(function (s) { return '<label class="eh-mini"><input type="radio" name="st" value="' + s + '"' + ((d.st || 'zahav') === s ? ' checked' : '') + '><canvas width="216" height="270" data-st="' + s + '" aria-hidden="true"></canvas>' + THEMES[s].name + '</label>'; }).join('') +
       '</div></fieldset>';
     return h;
   }
 
   app.innerHTML =
-    '<div class="er-note" id="eh-demo" hidden><span>זו דוגמה עם שמות בדויים, כדי שיהיה ברור איך זה נראה. משנים לשמחה שלכם, או מנקים ומתחילים.</span><button class="btn btn-line btn-sm" type="button" id="eh-clear">לנקות ולהתחיל</button></div>' +
+    T('<div class="er-note" id="eh-demo" hidden><span>זו דוגמה עם שמות בדויים, כדי שיהיה ברור איך זה נראה. משנים לשמחה שלכם, או מנקים ומתחילים.</span><button class="btn btn-line btn-sm" type="button" id="eh-clear">לנקות ולהתחיל</button></div>') +
     '<form id="eh-form" class="panel eh-form" novalidate></form>' +
-    '<div class="eh-preview"><canvas id="eh-canvas" width="1080" height="1350" role="img" aria-label="תצוגה של ההזמנה"></canvas></div>' +
+    T('<div class="eh-preview"><canvas id="eh-canvas" width="1080" height="1350" role="img" aria-label="תצוגה של ההזמנה"></canvas></div>') +
     '<div class="panel eh-acts" id="eh-acts">' +
-    '<h2>ההזמנה מוכנה. בחינם, בלי הרשמה</h2>' +
+    T('<h2>ההזמנה מוכנה. בחינם, בלי הרשמה</h2>') +
     '<div class="eh-btns">' +
-    '<button class="btn btn-gold wide" type="button" id="a-share"><svg class="ic"><use href="#wa"/></svg> שליחת התמונה בווטסאפ</button>' +
-    '<button class="btn btn-line" type="button" id="a-down"><svg class="ic"><use href="#down"/></svg> הורדת התמונה</button>' +
-    '<button class="btn btn-line" type="button" id="a-pdf"><svg class="ic"><use href="#down"/></svg> PDF עם קישורים</button>' +
-    '<a class="btn btn-line" id="a-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> טקסט לווטסאפ</a>' +
-    '<button class="btn btn-line" type="button" id="a-text">העתקת הטקסט</button>' +
-    '<button class="btn btn-line" type="button" id="a-link"><svg class="ic"><use href="#share"/></svg> העתקת הקישור לאורחים</button>' +
-    '<a class="btn btn-line" id="a-view" href="#" target="_blank" rel="noopener">איך האורחים יראו?</a>' +
-    '<a class="btn btn-line" id="a-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> ליומן גוגל</a>' +
-    '<a class="btn btn-line" id="a-ics" href="#" download="hazmana.ics"><svg class="ic"><use href="#cal"/></svg> ליומן בטלפון</a>' +
+    T('<button class="btn btn-gold wide" type="button" id="a-share"><svg class="ic"><use href="#wa"/></svg> שליחת התמונה בווטסאפ</button>') +
+    T('<button class="btn btn-line" type="button" id="a-down"><svg class="ic"><use href="#down"/></svg> הורדת התמונה</button>') +
+    T('<button class="btn btn-line" type="button" id="a-pdf"><svg class="ic"><use href="#down"/></svg> PDF עם קישורים</button>') +
+    T('<a class="btn btn-line" id="a-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> טקסט לווטסאפ</a>') +
+    T('<button class="btn btn-line" type="button" id="a-text">העתקת הטקסט</button>') +
+    T('<button class="btn btn-line" type="button" id="a-link"><svg class="ic"><use href="#share"/></svg> העתקת הקישור לאורחים</button>') +
+    T('<a class="btn btn-line" id="a-view" href="#" target="_blank" rel="noopener">איך האורחים יראו?</a>') +
+    T('<a class="btn btn-line" id="a-gcal" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#cal"/></svg> ליומן גוגל</a>') +
+    T('<a class="btn btn-line" id="a-ics" href="#" download="hazmana.ics"><svg class="ic"><use href="#cal"/></svg> ליומן בטלפון</a>') +
     '</div>' +
-    '<p class="eh-hint">בקישור לאורחים: ההזמנה, ניווט ב-Waze והוספה ליומן.</p>' +
-    '<div class="eh-rsvp-panel" id="eh-rsvp-panel"><h3>אישורי הגעה ולוח מעקב, בחינם</h3>' +
-    '<p class="eh-hint" id="r-off-txt">האורחים לוחצים בקישור "מגיעים? כמה?", ואתם רואים בלוח מי אישר, כמה מגיעים בסך הכול ומי לא יגיע. התשובות נשמרות בשרת שלנו ונמחקות מעצמן 30 יום אחרי האירוע.</p>' +
-    '<button class="btn btn-gold btn-block" type="button" id="r-on">להפעיל אישורי הגעה</button>' +
-    '<div id="r-live" hidden><p class="eh-short">הקישור לאורחים: <bdi dir="ltr" id="r-short"></bdi> <button class="btn btn-line" type="button" id="r-copy">העתקה</button></p>' +
-    '<a class="btn btn-gold btn-block" id="r-dash" href="#" target="_blank" rel="noopener">ללוח המעקב שלי</a>' +
-    '<a class="btn btn-line btn-block" id="r-ishurim" href="#" target="_blank" rel="noopener">ניהול אישורי הגעה ורשימת מוזמנים</a>' +
-    '<p class="eh-hint">הלוח פרטי: רק מי שיש לו את הקישור הזה רואה את התשובות. הוא שמור בטלפון הזה, ושווה לשמור אותו גם בצד (למשל לשלוח לעצמכם בווטסאפ). <a class="gold" href="#" id="r-self" target="_blank" rel="noopener">לשלוח לעצמי</a></p></div>' +
+    T('<p class="eh-hint">בקישור לאורחים: ההזמנה, ניווט ב-Waze והוספה ליומן.</p>') +
+    T('<div class="eh-rsvp-panel" id="eh-rsvp-panel"><h3>אישורי הגעה ולוח מעקב, בחינם</h3>') +
+    T('<p class="eh-hint" id="r-off-txt">האורחים לוחצים בקישור "מגיעים? כמה?", ואתם רואים בלוח מי אישר, כמה מגיעים בסך הכול ומי לא יגיע. פרטי האירוע, תמונת ההזמנה והתשובות נשמרים בשרת שלנו ונמחקים מעצמם 30 יום אחרי האירוע.</p>') +
+    T('<button class="btn btn-gold btn-block" type="button" id="r-on">להפעיל אישורי הגעה</button>') +
+    T('<div id="r-live" hidden><p class="eh-short">הקישור לאורחים: <bdi dir="ltr" id="r-short"></bdi> <button class="btn btn-line" type="button" id="r-copy">העתקה</button></p>') +
+    T('<a class="btn btn-gold btn-block" id="r-dash" href="#" target="_blank" rel="noopener">ללוח המעקב שלי</a>') +
+    T('<a class="btn btn-line btn-block" id="r-ishurim" href="#" target="_blank" rel="noopener">ניהול אישורי הגעה ורשימת מוזמנים</a>') +
+    T('<p class="eh-hint">הלוח פרטי: רק מי שיש לו את הקישור הזה רואה את התשובות. הוא שמור בטלפון הזה, ושווה לשמור אותו גם בצד (למשל לשלוח לעצמכם בווטסאפ). <a class="gold" href="#" id="r-self" target="_blank" rel="noopener">לשלוח לעצמי</a></p></div>') +
     '<p class="eh-err" id="r-err" hidden></p></div>' +
-    '<div class="eh-poster-box"><h3>מודעה A4 עם קוד QR</h3><p class="eh-hint">לתלות בבית הכנסת, בעבודה או בבניין. מי שסורק מקבל את ההזמנה, ניווט והוספה ליומן.</p>' +
-    '<div class="eh-poster"><canvas id="eh-poster" width="540" height="764" role="img" aria-label="תצוגה של המודעה"></canvas></div>' +
-    '<button class="btn btn-gold btn-block" type="button" id="a-poster"><svg class="ic"><use href="#down"/></svg> הורדת המודעה (PDF)</button></div>' +
-    '<div class="eh-soft" id="eh-soft" hidden><p><strong>מזל טוב!</strong> הכלי הזה בחינם, ונבנה כדי לעזור. מכירים עוד מישהו שמתכנן שמחה? שלחו לו את הקישור.</p>' +
-    '<a class="btn btn-line" id="a-tell" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>' +
+    T('<div class="eh-poster-box"><h3>מודעה A4 עם קוד QR</h3><p class="eh-hint">לתלות בבית הכנסת, בעבודה או בבניין. מי שסורק מקבל את ההזמנה, ניווט והוספה ליומן.</p>') +
+    T('<div class="eh-poster"><canvas id="eh-poster" width="540" height="764" role="img" aria-label="תצוגה של המודעה"></canvas></div>') +
+    T('<button class="btn btn-gold btn-block" type="button" id="a-poster"><svg class="ic"><use href="#down"/></svg> הורדת המודעה (PDF)</button></div>') +
+    T('<div class="eh-soft" id="eh-soft" hidden><p><strong>מזל טוב!</strong> הכלי הזה בחינם, ונבנה כדי לעזור. מכירים עוד מישהו שמתכנן שמחה? שלחו לו את הקישור.</p>') +
+    T('<a class="btn btn-line" id="a-tell" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> לשלוח את הכלי לחבר</a></div>') +
     '</div>';
+
+  // בצרפתית אין דף אורחים, אז מסתירים קישור לאורחים, אישורי הגעה, מודעת QR ושדה הטלפון
+  if (FR) ['#a-link', '#a-view', '#eh-rsvp-panel', '.eh-poster-box'].forEach(function (q) { $(q).style.display = 'none'; });
 
   var form = $('#eh-form'), big = $('#eh-canvas'), poster = $('#eh-poster'), data = {}, cached = null, timer = null, softShown = false;
 
   function build() {
     data = Object.assign({}, dataOf(cur), { k: cur });
     form.innerHTML = formHtml(cur, data);
+    if (FR) $('#eh-tel').closest('.field').style.display = 'none';
     if (data.vs !== undefined) form.elements.vs.value = String(data.vs);
     ['fr', 'end', 'tel'].forEach(function (k) { if (data[k] != null && form.elements[k]) form.elements[k].value = data[k]; });
     form.elements.nobsd.checked = !!data.nobsd;
@@ -1047,8 +1194,8 @@
   function soft() { // הצעה רכה אחרי הפעולה הראשונה, לא חוסמת כלום
     if (softShown) return; softShown = true;
     var s = $('#eh-soft'); s.hidden = false;
-    var page = location.origin + (fixed ? BASE_PATH + fixed + '/' : BASE_PATH);
-    $('#a-tell').href = 'https://wa.me/?text=' + encodeURIComponent('מחולל הזמנות בחינם, בלי הרשמה ובלי פרסומות. הזמנה מעוצבת לווטסאפ תוך דקה: ' + page);
+    var page = location.origin + (fixed ? BASE_PATH + fixed + '/' : BASE_PATH) + (FR ? 'fr/' : '');
+    $('#a-tell').href = 'https://wa.me/?text=' + encodeURIComponent(T('מחולל הזמנות בחינם, בלי הרשמה ובלי פרסומות. הזמנה מעוצבת לווטסאפ תוך דקה: ') + page);
   }
   function on(id, how, fn) { $(id).addEventListener('click', function (e) { fn(e); if (how) { used(how, cur); soft(); } }); }
   on('#a-share', 'img', function () {
@@ -1062,7 +1209,7 @@
   on('#a-down', 'img', function () { blob().then(download); });
   function savePdf(make, name) {
     loadPdf().then(function () { var doc = make(); if (!doc) throw new Error('jspdf'); doc.save(name); })
-      .catch(function () { alert('ה-PDF לא נטען. רעננו את הדף ונסו שוב.'); });
+      .catch(function () { alert(T('ה-PDF לא נטען. רעננו את הדף ונסו שוב.')); });
   }
   on('#a-pdf', 'pdf', function () { savePdf(function () { return messagePdf(big, data); }, fileName('pdf')); });
   on('#a-poster', 'pdf', function () { savePdf(function () { return posterPdf(data, guestUrl(data)); }, 'modaa-' + fileName('pdf')); });
@@ -1083,7 +1230,46 @@
   on('#a-gcal', 'cal', function (e) { e.currentTarget.href = gcalUrl(data); });
   on('#a-ics', 'cal', function (e) { e.currentTarget.href = icsData(data); });
 
+  // תמונת ההזמנה לשרת: JPEG עד 300KB בערך. square: ריבוע עם כל ההזמנה, לתצוגה מקדימה גדולה בווטסאפ
+  function shrink(src, square) {
+    return new Promise(function (ok, no) {
+      var max = square ? 1080 : 1350, q = 0.9;
+      (function step() {
+        var k = Math.min(1, max / Math.max(src.width, src.height)), c = document.createElement('canvas');
+        var w = Math.round(src.width * k), h = Math.round(src.height * k);
+        c.width = square ? Math.max(w, h) : w; c.height = square ? Math.max(w, h) : h;
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        if (square) x.drawImage(src, 2, 2, 1, 1, 0, 0, c.width, c.height); // השוליים בצבע הרקע של ההזמנה
+        x.drawImage(src, Math.round((c.width - w) / 2), Math.round((c.height - h) / 2), w, h);
+        c.toBlob(function (b) {
+          if (!b) return no(new Error('image'));
+          if (b.size <= 300 * 1024 || max <= 700) return ok(b);
+          if (q > 0.72) q -= 0.08; else max = Math.round(max * 0.85);
+          step();
+        }, 'image/jpeg', q);
+      })();
+    });
+  }
+  // העלאה אוטומטית. auto= מסמן תמונה של המחולל: השרת לא דורס איתה תמונה שהועלתה ידנית
+  function uploadPic(base, e, d, lang) {
+    function post(b, og) {
+      return fetch(base + '/ev/' + e.id + '/image?t=' + encodeURIComponent(e.tok) + '&auto=' + lang + og, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); });
+    }
+    return fontsReady.then(function () {
+      var c = document.createElement('canvas'); c.width = 1080; c.height = 1350; draw(c, d);
+      return Promise.all([shrink(c), shrink(c, true)]);
+    }).then(function (b) { return post(b[0], '').then(function (j) { return j.kept ? j : post(b[1], '&og=1'); }); });
+  }
+
   // ---------- אישורי הגעה: יצירת האירוע בשרת ועדכונו כשהפרטים משתנים ----------
+  var picBusy = false;
+  function syncPic() {
+    var e = evts[cur], k = cur;
+    if (!e || picBusy || data._demo || !data.dt || e.sig !== sigOf(data) || e.pic === e.sig) return;
+    var sig = e.sig; picBusy = true;
+    uploadPic(apiOk || APIS[0], e, data, 'he').then(function () { picBusy = false; if (evts[k]) { evts[k].pic = sig; saveEvts(); } syncPic(); }, function () { picBusy = false; });
+  }
   var evBusy = null, evTimer = null;
   function rsvpUi() {
     var e = evts[cur], on2 = !!e;
@@ -1098,10 +1284,10 @@
   function syncEvent() {
     var e = evts[cur];
     if (!e || evBusy || data._demo || !data.dt) return;
-    var sig = sigOf(data); if (e.sig === sig) return;
+    var sig = sigOf(data); if (e.sig === sig) { syncPic(); return; }
     var k = cur;
     evBusy = api('/ev/' + e.id + '/update?t=' + encodeURIComponent(e.tok), { d: Object.assign(pubOf(data), { tel: undefined }) }).then(function () {
-      evts[k].sig = sig; saveEvts(); if (k === cur) render(true);
+      evts[k].sig = sig; saveEvts(); if (k === cur) { render(true); syncPic(); }
     }, function (x) { if (/לא נמצא|לא תקין/.test(x.message)) { delete evts[k]; saveEvts(); rsvpUi(); } }).then(function () { evBusy = null; });
   }
   $('#r-on').addEventListener('click', function () {
@@ -1111,7 +1297,7 @@
     var btn = $('#r-on'), k = cur; btn.disabled = true; btn.textContent = 'רגע…';
     var pub = pubOf(data); delete pub.tel;
     api('/ev', { d: pub }).then(function (j) {
-      evts[k] = { id: j.id, tok: j.tok, sig: sigOf(data) }; saveEvts(); used('rsvp_on', k); rsvpUi(); render(true);
+      evts[k] = { id: j.id, tok: j.tok, sig: sigOf(data) }; saveEvts(); used('rsvp_on', k); rsvpUi(); render(true); syncPic();
     }, function (x) { err.textContent = x.message || 'לא הצלחנו להתחבר. בדקו את האינטרנט ונסו שוב.'; err.hidden = false; }).then(function () { btn.disabled = false; btn.textContent = 'להפעיל אישורי הגעה'; });
   });
   $('#r-copy').addEventListener('click', function (e) { if (evts[cur]) { copy(shortUrl(evts[cur].id), e.currentTarget); used('link', cur); } });

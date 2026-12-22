@@ -1,0 +1,99 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "miluim_yamim_fr",
+ "title": "Calcul miluim : compter ses jours de réserve | Gilad Rahamim",
+ "description": "Calcul miluim : notez chaque période de réserve et voyez vos jours par année et au total. Enregistré sur le téléphone, gratuit et sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ym-sum{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}.ym-sum div{padding:.9rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.ym-sum b{display:block;font-family:var(--serif);font-size:2.2rem;color:var(--cream);line-height:1.1}.ym-sum span{color:var(--body);font-size:.95rem}.ym-years{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}.ym-years span{border:1px solid var(--line);border-radius:99px;padding:.25rem .8rem;color:var(--body);font-size:.95rem}.ym-years b{color:var(--gold)}.ym-list{list-style:none;display:grid;gap:.5rem;margin-top:1rem}.ym-list li{display:grid;grid-template-columns:1fr auto auto;gap:.6rem;align-items:center;padding:.7rem .85rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.ym-list small{display:block;color:var(--muted);font-size:.88rem}.ym-list .d{font-family:var(--serif);color:var(--gold);font-size:1.2rem;white-space:nowrap}.ym-list .x{background:none;border:0;color:var(--muted);font-size:1.4rem;cursor:pointer}.ym-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.6rem}.ym-row>*,.ym-row input{min-width:0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment savoir combien de jours de miluim j'ai faits ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Notez chaque période dans le compteur, et il additionne par année et au total.\"}}, {\"@type\": \"Question\", \"name\": \"Le jour de la mobilisation est-il compté ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans ce compteur, oui : le jour de la mobilisation comme le jour de la libération.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce le décompte officiel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C'est un compteur personnel. Le décompte officiel suit l'enregistrement à l'armée.\"}}, {\"@type\": \"Question\", \"name\": \"Les données sont-elles enregistrées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sur votre téléphone uniquement.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil calcule-t-il l'indemnité de miluim ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il compte seulement les jours. L'indemnité est calculée par le Bitouah Leoumi (assurance nationale) selon le salaire et les jours enregistrés à l'armée.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on voir combien de jours j'ai faits chaque année ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le calculateur additionne les jours par année civile et affiche aussi le total.\"}}, {\"@type\": \"Question\", \"name\": \"Le compteur remplace-t-il l'attestation officielle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le décompte officiel et les droits sont fixés d'après les attestations de Tsahal. Le compteur vous aide à vous souvenir et à vérifier.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on envoyer le résumé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Envoyez le résumé par WhatsApp, par exemple à l'employeur ou au conjoint.\"}}]}</script>",
+ "foot": "<script src=\"/assets/miluim-yamim-fr.js\" defer></script>",
+ "og_title": "Calcul miluim – combien de jours de réserve ai-je faits ?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Armée et miluim",
+   "/kelim/miluim/fr/"
+  ],
+  [
+   "Compteur de jours",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calcul miluim : combien de jours ai-je faits ?</h1>
+  <p class="sub">Notez chaque période et voyez combien de jours vous avez faits cette année et au total. Tout est enregistré sur votre téléphone.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="ym-form" novalidate>
+    <div class="ym-row">
+      <div class="field"><label for="ym-from">Du</label><input id="ym-from" type="date" required></div>
+      <div class="field"><label for="ym-to">Au</label><input id="ym-to" type="date" required></div>
+    </div>
+    <div class="field"><label for="ym-note">Remarque <span class="opt">(facultatif)</span></label><input id="ym-note" type="text" maxlength="50" placeholder="Par exemple : tsav 8, service opérationnel dans le nord"></div>
+    <button class="btn btn-gold btn-block" type="submit">Ajouter la période</button>
+    <p class="note" id="ym-msg" aria-live="polite"></p>
+  </form>
+  <div class="ym-sum"><div><b id="ym-year">0</b><span id="ym-year-l">Jours cette année</span></div><div><b id="ym-total">0</b><span>Jours au total</span></div></div>
+  <div class="ym-years" id="ym-years"></div>
+  <ul class="ym-list" id="ym-list"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="ym-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> M'envoyer un résumé</a>
+    <button class="btn btn-line btn-sm" type="button" id="ym-copy">Copier</button>
+  </div>
+  <p class="disclaimer">Le décompte inclut le jour de la mobilisation et le jour de la libération. C'est un compteur personnel, pour mémoire seulement : le décompte officiel, et les droits qui en découlent, sont fixés d'après les attestations de service de l'armée (gardez-en une pour chaque période).</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Compteur de jours de miluim sur le téléphone : notez chaque période et voyez vos jours de l'année. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<p class="sub" style="text-align:center">Combien toucherez-vous pour ces jours ? <a href="/kelim/miluim/tagmul/">Calculateur des indemnités de miluim (en hébreu)</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Combien de jours de miluim ai-je faits cette année ?</h2>
+  <p>Notez chaque période : date de début, date de fin et, si vous le souhaitez, une remarque. Le compteur indique combien de jours vous avez faits cette année et au total, année par année.</p>
+  <h3>Un résumé en un clic</h3>
+  <p>Envoyez-vous un résumé par WhatsApp ou copiez-le. Le décompte inclut le jour de la mobilisation et le jour de la libération.</p>
+  <p>C'est un compteur personnel, pour mémoire. Le décompte officiel, et les droits qui en découlent, sont fixés d'après l'enregistrement à l'armée. À voir aussi : <a class="gold" href="/kelim/miluim/tziyud/fr/">la liste d'équipement</a> et<a class="gold" href="/kelim/miluim/bait/fr/">la feuille pour la maison</a>.</p>
+  <h3>Comment compte-t-on les jours de miluim</h3>
+  <p>Pour chaque période, notez la date de début et la date de fin. Le calculateur compte tous les jours, y compris le jour de la mobilisation et le jour de la libération, et les additionne par année civile et au total. Vous pouvez ajouter une remarque à chaque période, par exemple le nom de l'unité ou l'activité, pour vous rappeler ensuite ce qui s'est passé à chaque fois.</p>
+  <h3>Pourquoi noter soi-même</h3>
+  <p>Beaucoup de droits des réservistes dépendent du nombre de jours : avantages, primes et points de crédit universitaires. Avec une liste bien tenue, il est facile de vérifier que l'enregistrement à l'armée correspond à vos souvenirs, et de poser la question quand quelque chose ne colle pas. Le calculateur ne calcule pas d'indemnités et ne remplace pas l'attestation officielle. Il vous aide à vous souvenir et à vérifier.</p>
+  <h3>Les données restent chez vous</h3>
+  <p>Les périodes sont enregistrées uniquement sur le téléphone, sans inscription et sans serveur. Le bouton « Copier » copie un résumé de toutes les périodes, à coller dans un message, un e-mail ou un fichier.</p>
+  <h3>Quand est-ce utile</h3>
+  <p>En fin d'année, pour vérifier son droit aux avantages des réservistes. Quand un employeur ou un établissement d'études demande combien de temps vous avez été absent. Pour vérifier que l'enregistrement à l'armée est juste. Et tout simplement pour voir ce que vous avez donné. Si les deux conjoints servent, chacun note ses périodes sur son propre téléphone.</p>
+  <h3>Pourquoi c'est gratuit</h3>
+  <p>Les outils de Gilad Rahamim sont créés comme un acte de hessed (bienfaisance) : sans paiement, sans publicité et sans inscription, pour que chacun puisse s'en servir. Si vous voulez aider, envoyez la page à un ami à qui elle peut rendre service. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/">demander un nouvel outil (en hébreu)</a>.</p>
+  <h3>Pourquoi compter ses jours de miluim</h3>
+  <p>Le nombre de jours dans l'année influe sur des choses comme les primes, les avantages et la reconnaissance ; il est donc bon de le connaître soi-même sans se contenter d'attendre l'attestation. Notez chaque période du début à la fin, et le compteur calcule les jours de chaque année et le total. Le décompte officiel est fixé d'après les attestations de Tsahal, et ce compteur sert à la mémoire et à la vérification. Avant la prochaine période, il y a une <a class="gold" href="/kelim/miluim/tziyud/fr/">liste d'équipement pour les miluim</a> et<a class="gold" href="/kelim/miluim/bait/fr/">une fiche pour la maison</a>.</p>
+  <h3>Que noter pour chaque période</h3>
+  <p>Pour chaque période, notez la date de début et la date de fin et, si vous le souhaitez, une courte remarque, par exemple le nom de l'unité ou le type d'activité. Mieux vaut noter la période le jour où elle se termine, quand les dates sont encore fraîches, sans attendre la fin de l'année. Si vous avez fait plusieurs périodes courtes, d'un jour ou deux à chaque fois, ajoutez chacune séparément, et le calculateur additionne le tout.</p>
+  <h3>Quand ça ne colle pas avec l'attestation officielle</h3>
+  <p>Le calculateur compte ce que vous avez saisi vous-même. Si votre nombre diffère de celui de l'attestation officielle, reprenez les périodes une par une et cherchez l'écart : parfois une période a été oubliée, parfois le jour de mobilisation ou de libération a été enregistré autrement. Votre liste aide à savoir précisément sur quelle période interroger l'organisme officiel.</p>
+  <h3>Partager avec la famille ou l'employeur</h3>
+  <p>Le bouton « M'envoyer un résumé » permet d'envoyer la liste des périodes et les totaux par WhatsApp, à votre conjoint ou conjointe, à votre responsable au travail, ou à vous-même comme sauvegarde. Le résumé est un texte simple que vous pouvez aussi copier et coller dans un e-mail.</p>
+  <h3>Si vous changez de téléphone</h3>
+  <p>La liste n'est enregistrée que sur le téléphone où vous l'avez saisie. Avant de changer de téléphone, envoyez-vous un résumé, puis ajoutez à nouveau les périodes sur le nouvel appareil d'après ce résumé. Ainsi vous ne perdez aucun jour.</p>
+  <h3>Exemple : comment les jours sont comptés</h3><p>Supposons que vous ayez été mobilisé le 3 du mois et libéré le 10 du même mois. Le calculateur compte les deux extrémités : cette période fait donc 8 jours, et non 7. Si vous avez eu trois périodes la même année, de 8, 12 et 5 jours, la ligne de l'année affichera 25 jours, et le total réunira tous les jours de toutes les années saisies. On voit ainsi tout de suite si le nombre de jours dont vous vous souvenez correspond à ce qui est noté.</p><h3>Notez à la fin de chaque période</h3><p>Le plus simple est de noter la période le jour de la libération, quand les dates sont encore fraîches. Ceux qui attendent la fin de l'année découvrent parfois qu'ils ne se rappellent plus quel jour ils ont été mobilisés. Il est aussi conseillé de garder les attestations officielles remises par l'unité et de les photographier avec le téléphone, car c'est d'après elles que le décompte officiel est établi.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment savoir combien de jours de miluim j'ai faits ?</summary><p>Notez chaque période dans le compteur, et il additionne par année et au total.</p></details>
+  <details><summary>Le jour de la mobilisation est-il compté ?</summary><p>Dans ce compteur, oui : le jour de la mobilisation comme le jour de la libération.</p></details>
+  <details><summary>Est-ce le décompte officiel ?</summary><p>Non. C'est un compteur personnel. Le décompte officiel suit l'enregistrement à l'armée.</p></details>
+  <details><summary>Les données sont-elles enregistrées ?</summary><p>Oui, sur votre téléphone uniquement.</p></details>
+  <details><summary>L'outil calcule-t-il l'indemnité de miluim ?</summary><p>Non. Il compte seulement les jours. L'indemnité est calculée par le Bitouah Leoumi (assurance nationale) selon le salaire et les jours enregistrés à l'armée.</p></details>
+  <details><summary>Peut-on voir combien de jours j'ai faits chaque année ?</summary><p>Oui. Le calculateur additionne les jours par année civile et affiche aussi le total.</p></details>
+  <details><summary>Le compteur remplace-t-il l'attestation officielle ?</summary><p>Non. Le décompte officiel et les droits sont fixés d'après les attestations de Tsahal. Le compteur vous aide à vous souvenir et à vérifier.</p></details>
+  <details><summary>Peut-on envoyer le résumé ?</summary><p>Oui. Envoyez le résumé par WhatsApp, par exemple à l'employeur ou au conjoint.</p></details>
+</section>
+<!--/seo-txt-->
+
+<section class="seo-txt" id="mekorot-rishmiim" aria-labelledby="mekorot-h">
+  <h2 id="mekorot-h">Site privé, non officiel : sources officielles</h2>
+  <p><b>Le site et l'application n'appartiennent pas à Tsahal, au ministère de la Défense, au Bitouah Leoumi ni à aucun organisme public, et ne les représentent pas.</b> Il s'agit d'une aide privée créée par un bénévole. Pour une information faisant foi sur les droits, les indemnités et les avantages, adressez-vous aux sources officielles :</p>
+  <ul>
+    <li><a href="https://www.btl.gov.il/benefits/Reserve_Service/Pages/default.aspx" rel="noopener" target="_blank">Bitouah Leoumi – miluim</a></li>
+    <li><a href="https://www.gov.il/he/departments/targetaudience/meshartey-miluim" rel="noopener" target="_blank">gov.il – réservistes</a></li>
+    <li><a href="https://www.miluim.idf.il/benefits-list/" rel="noopener" target="_blank">Site des miluim de Tsahal – le monde des avantages</a></li>
+  </ul>
+</section>

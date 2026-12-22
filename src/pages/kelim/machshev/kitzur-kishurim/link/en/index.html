@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_kitzur_link_en",
+ "title": "Link Shortener: Free Short Links for Instagram and TikTok | Gilad Rachamim's Tools",
+ "description": "Link shortener, free: paste a long link and get a short, neat one with your own name, great for your Instagram bio and TikTok. No sign-up, no ads, no expiry.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/machshev-kitzur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I shorten a link for Instagram?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste the long link into the field at the top of the page, choose your own name if you like, and press \\\"Shorten the link\\\". Copy the short link and paste it into your bio.\"}}, {\"@type\": \"Question\", \"name\": \"Can I change where the link leads without replacing it in my bio?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Edit destination\\\" on the link card replaces the address it leads to, and the short link stays as it is.\"}}, {\"@type\": \"Question\", \"name\": \"Is the short link really free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. No payment, no sign-up and no ads, and the link does not expire.\"}}, {\"@type\": \"Question\", \"name\": \"Can the link be in Hebrew?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, you can choose a Hebrew name. Some apps show it as a string of percent signs when you copy it, so an English name looks cleaner everywhere.\"}}, {\"@type\": \"Question\", \"name\": \"How can I see how many people clicked the link?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Press \\\"Clicks\\\" on the link card to see the total, the last 7 days and a 30-day chart.\"}}, {\"@type\": \"Question\", \"name\": \"How many links can I shorten at once?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Up to 20, in the \\\"Several links\\\" tab, one per line.\"}}, {\"@type\": \"Question\", \"name\": \"Will the link work on TikTok and Facebook too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It is a regular link that opens the destination, so it works in any app, on a website and in a message.\"}}, {\"@type\": \"Question\", \"name\": \"How do I delete a link I created?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Press \\\"Delete\\\" on the link card. Anyone who clicks it afterwards will see a message that the link was deleted.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/qrcodejs/qrcode-1.0.0.min.js\" integrity=\"sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" defer></script><script src=\"/assets/machshev-kitzur-en.js\" defer></script>",
+ "og_title": "A free link shortener for Instagram, TikTok and Facebook",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Computer and phone tools (Hebrew)",
+   "/kelim/machshev/"
+  ],
+  [
+   "URL shortener",
+   "/kelim/machshev/kitzur-kishurim/en/"
+  ],
+  [
+   "Link shortener",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Free link shortener, no sign-up and no ads</h1>
+  <p class="sub">A long link becomes a short link with your own name, ready for your Instagram bio, TikTok and messages. And the link never expires.</p>
+</header>
+<div class="tool" id="kz-app" data-mode="one">
+  <p class="kz-safe">🔗 Free, no sign-up, no ads, unlimited. The short link doesn't expire, and you can see how many people clicked it.</p>
+  <div class="tabs" id="kz-tabs" role="tablist">
+    <button type="button" role="tab" data-mode="one" aria-selected="true">One link</button>
+    <button type="button" role="tab" data-mode="many" aria-selected="false">Several links</button>
+    <button type="button" role="tab" data-mode="wa" aria-selected="false">WhatsApp</button>
+  </div>
+  <p id="kz-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+  <div class="kz-pane" data-pane="one">
+    <form id="kz-form" novalidate>
+      <label for="kz-url">Paste your long link here</label>
+      <div class="kz-row"><input id="kz-url" type="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://..."><button type="button" class="btn btn-line btn-sm" id="kz-paste">Paste</button></div>
+      <label for="kz-alias">Your own name for the link (optional)</label>
+      <div class="kz-row"><span>s.hakelim.com/</span><input id="kz-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: menu"></div>
+      <p class="kz-hint" id="kz-alias-msg" aria-live="polite"></p>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-go">Shorten the link</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="many" hidden>
+    <form id="kz-many-form" novalidate>
+      <label for="kz-many-in">One link per line (up to 20)</label>
+      <textarea id="kz-many-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://...&#10;https://..."></textarea>
+      <button type="submit" class="btn btn-gold kz-go" id="kz-many-go">Shorten them all</button>
+    </form>
+  </div>
+
+  <div class="kz-pane" data-pane="wa" hidden>
+    <form id="kz-wa-form" novalidate>
+      <label for="kz-wa-phone">WhatsApp phone number</label>
+      <input id="kz-wa-phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="050-1234567">
+      <label for="kz-wa-msg">Pre-written message (optional)</label>
+      <textarea id="kz-wa-msg" autocomplete="off" placeholder="Hi, I'd like details about..."></textarea>
+      <label for="kz-wa-alias">Your own name for the link (optional)</label>
+      <input id="kz-wa-alias" type="text" dir="ltr" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: whatsapp-ron">
+      <button type="submit" class="btn btn-gold kz-go" id="kz-wa-go">Create a short WhatsApp link</button>
+    </form>
+  </div>
+
+  <p class="kz-err" id="kz-err" role="alert" hidden></p>
+  <div id="kz-out"></div>
+
+  <section id="kz-mine" hidden>
+    <h2 class="kz-h2">My links</h2>
+    <p class="kz-hint">The list is saved in this browser only. To manage a link from another device, use the "Management link" on its card.</p>
+    <div id="kz-list"></div>
+  </section>
+
+  <details class="kz-rep">
+    <summary>Report a dangerous or misleading short link</summary>
+    <form id="kz-rep-form" novalidate>
+      <label for="kz-rep-code">The short link you want to report</label>
+      <input id="kz-rep-code" type="text" dir="ltr" autocomplete="off" placeholder="s.hakelim.com/...">
+      <button type="submit" class="btn btn-line btn-sm" style="margin-top:.6rem">Send report</button>
+      <p class="kz-hint" id="kz-rep-msg" aria-live="polite"></p>
+    </form>
+  </details>
+  <p class="note"><a href="/esek/qr/en/">Need a QR code with colors and a logo? →</a></p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to use a link shortener for social media</h2>
+  <p>Most people look for a link shortener when they have only one place to put a link: an Instagram bio, a TikTok profile, a video description or a group message. In all these places a long link, full of question marks, percent signs and numbers, looks messy and off-putting. On this page you paste the link, and within a second you get a short, tidy link that you can copy and paste. It's all free, with no sign-up and no ads.</p>
+  <h3>A link for your Instagram bio</h3>
+  <p>If your Instagram bio shows one address, it has to do real work. Choose your own name, for example your business or page name, so the link looks like a name and not a string of letters. When you have a new sale you don't need to touch the bio: go to "Edit destination" and change where the link leads, and the short link stays the same.</p>
+  <h3>A link for your TikTok profile</h3>
+  <p>On TikTok the profile link is sometimes the only way to bring people to a shop, a form or a group. A short link is easy to type, even for someone watching the video on one phone who needs to enter the link on another device. And if you add a QR code, you can show it in the video itself.</p>
+  <h3>A link on Facebook and in groups</h3>
+  <p>Facebook groups and posts are full of links to events, sign-up forms and documents. A short link leaves more room for text and is less likely to be cut off in the middle. If you use it in several places, you can create a separate link for each place, and then see which one got the most clicks.</p>
+  <h3>Shortening links: several at once</h3>
+  <p>If you are preparing a list of links, for example for a newsletter or a spreadsheet, you can switch to the "Several links" tab and paste up to 20 links, one per line. You get a table with the original and short links, and a button that copies them all. An invalid link is marked, and the rest are shortened as usual.</p>
+  <h3>Who clicked? Click counting without an account</h3>
+  <p>Every link has a "Clicks" button showing the total, the last 7 days and a 30-day chart. That way you know whether the post brought people in or not, without signing in to any service. Preview bots are not counted.</p>
+  <h3>A short link in Hebrew</h3>
+  <p>You can choose a name in Hebrew, like &lt;span lang="he" dir="rtl"&gt;s.hakelim.com/מבצע&lt;/span&gt;, not only in English. Some apps show a Hebrew link as it is, and in others it turns into a string of percent signs when copied. If it matters to you that the link looks clean everywhere, choose an English name. The page checks as you type whether the name is available.</p>
+  <h3>Tips for a good link name</h3>
+  <p>A short, clear name works best: your business name, the campaign name or the word you say out loud. You can use a hyphen, but not at the start or end of the name. It's best not to use names of big companies, because they are blocked so that nobody can impersonate them. And keep the "management link" of every link that matters to you, so you can edit it from another device.</p>
+  <p>More about the full tool, including a QR code, preview and reporting a dangerous link, is on the page about<a href="/kelim/machshev/kitzur-kishurim/en/">URL shortener</a>. If you want to send a link to WhatsApp, read about <a href="/kelim/machshev/kitzur-kishurim/whatsapp/en/">shortening a link for WhatsApp</a>, and also <a href="/kelim/machshev/kitzur-kishurim/url/en/">web address shortening</a>. For a printable QR code there is a <a href="/esek/qr/en/">separate tool</a>, and what is saved and what is not is explained on the<a href="/kelim/pratiut/">privacy page (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I shorten a link for Instagram?</summary><p>Paste the long link into the field at the top of the page, choose your own name if you like, and press "Shorten the link". Copy the short link and paste it into your bio.</p></details>
+  <details><summary>Can I change where the link leads without replacing it in my bio?</summary><p>Yes. "Edit destination" on the link card replaces the address it leads to, and the short link stays as it is.</p></details>
+  <details><summary>Is the short link really free?</summary><p>Yes. No payment, no sign-up and no ads, and the link does not expire.</p></details>
+  <details><summary>Can the link be in Hebrew?</summary><p>Yes, you can choose a Hebrew name. Some apps show it as a string of percent signs when you copy it, so an English name looks cleaner everywhere.</p></details>
+  <details><summary>How can I see how many people clicked the link?</summary><p>Press "Clicks" on the link card to see the total, the last 7 days and a 30-day chart.</p></details>
+  <details><summary>How many links can I shorten at once?</summary><p>Up to 20, in the "Several links" tab, one per line.</p></details>
+  <details><summary>Will the link work on TikTok and Facebook too?</summary><p>Yes. It is a regular link that opens the destination, so it works in any app, on a website and in a message.</p></details>
+  <details><summary>How do I delete a link I created?</summary><p>Press "Delete" on the link card. Anyone who clicks it afterwards will see a message that the link was deleted.</p></details>
+</section>
+<!--/seo-txt-->

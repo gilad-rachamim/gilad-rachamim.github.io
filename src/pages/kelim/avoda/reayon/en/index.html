@@ -1,0 +1,111 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "avoda_reayon_en",
+ "title": "Job Interview Preparation: Free Questions and Sheet",
+ "description": "Job interview preparation, free: ten common questions with room for your answers, what to ask and what to bring. One printable page, saved only on your phone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/avoda.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What questions are asked in a job interview?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Some questions come up in almost every interview. The page has ten of them, with room to write your own answer.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to memorize the answers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It's enough to read them out loud once or twice at home, so the words are ready.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print the page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. You can print it or save it as a PDF, and you can leave blank lines on the printed page for questions you didn't answer.\"}}, {\"@type\": \"Question\", \"name\": \"Does it cost money?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It's free, with no sign-up, and it is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"What do I say when asked \\\"What are your weaknesses?\\\"\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A real weakness that isn't critical for the role, and what you are doing to improve it. For example: \\\"It's hard for me to ask for help, so I started setting a weekly check-in with my manager.\\\"\"}}, {\"@type\": \"Question\", \"name\": \"How early should I arrive for the interview?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ten minutes early, no more. For a Zoom interview, join a few minutes early and check your camera, microphone and background.\"}},{\"@type\": \"Question\", \"name\": \"Is the interview preparation tool only for Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The page you build is whatever you type, and the labels are in English here. The example is from an Israeli workplace, and the resume builder and job tracker linked on this page are in Hebrew.\"}},{\"@type\": \"Question\", \"name\": \"What are the three page styles?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"White, which saves ink, olive green, and parchment. You choose one before printing or saving as a PDF.\"}},{\"@type\": \"Question\", \"name\": \"What does the blank lines option do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"If you tick it, the printed page leaves empty lines under questions you didn't answer, so you can write by hand.\"}},{\"@type\": \"Question\", \"name\": \"Can I send the page to myself?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Send to myself on WhatsApp\\\" opens WhatsApp with the text of your page.\"}},{\"@type\": \"Question\", \"name\": \"How do I clear the example?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Use the \\\"Clear the example\\\" button, or \\\"New page (clear)\\\". The second asks you to confirm before it clears the whole page.\"}}]}</script>",
+ "foot": "<script src=\"/assets/avoda-reayon-en.js\" defer></script>",
+ "og_title": "Job interview preparation: arrive ready",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "עבודה וחיפוש עבודה",
+   "/kelim/avoda/"
+  ],
+  [
+   "Interview preparation",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Job interview preparation</h1>
+  <p class="sub">In an interview, stress erases words. Answer the questions that come up in almost every interview here at home, calmly, and arrive with one page.</p>
+</header>
+<div class="tool no-print">
+  <div class="av-note" id="re-demo" hidden><span>This is an example, so you can see how the page looks. Delete it and write your own.</span><button class="btn btn-line btn-sm" type="button" id="re-clear">Clear the example</button></div>
+  <form class="k-form" id="re-form" novalidate>
+    <h2 class="av-cat">The interview</h2>
+    <div class="av-two">
+      <div class="field"><label for="re-at">Where, and for what position?</label><input id="re-at" name="at" type="text" maxlength="80"></div>
+      <div class="field"><label for="re-when">When?</label><input id="re-when" name="when" type="text" maxlength="40" placeholder="Tuesday, 10:00"></div>
+    </div>
+    <div class="field"><label for="re-where">How do I get there, and who do I ask for? <span class="opt">(optional)</span></label><input id="re-where" name="where" type="text" maxlength="120"></div>
+    <h2 class="av-cat">The common questions</h2>
+    <p class="av-hint">Write two or three lines, in your own words. Leave blank whatever isn't relevant.</p>
+    <div id="re-qs"></div>
+    <h2 class="av-cat">And what I want to ask</h2>
+    <div class="field"><label for="re-ask">My questions <span class="opt">(one question per line)</span></label><textarea id="re-ask" name="ask" maxlength="600"></textarea></div>
+    <div class="field"><label for="re-bring">What to bring <span class="opt">(optional)</span></label><input id="re-bring" name="bring" type="text" maxlength="160"></div>
+    <div class="field"><label>Page style</label>
+      <div class="av-chips" id="re-theme"><button type="button" data-t="lavan">White (saves ink)</button><button type="button" data-t="zayit">Olive green</button><button type="button" data-t="klaf">Parchment</button></div></div>
+    <div class="field"><label><input type="checkbox" id="re-blank" name="blank"> On the printed page: leave blank lines for questions I didn't answer</label></div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="re-print">Print / save as PDF</button>
+    <a class="btn btn-line btn-sm" href="#" id="re-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to myself on WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="re-new">New page (clear)</button>
+  </div>
+  <h2 style="text-align:center;font-family:var(--serif);color:var(--cream);margin-top:1rem">This is how the page will look</h2>
+</div>
+<div id="re-card" class="av-card t-lavan"></div>
+<div class="tool no-print">
+  <h2 style="font-family:var(--serif);color:var(--cream);margin-top:1.4rem">A few things that help</h2>
+  <ul class="av-tips">
+    <li>Read your answers out loud once or twice at home. You don't need to memorize them word for word.</li>
+    <li>For a hard question, it's fine to pause for a moment, breathe and then answer. "Good question, give me a moment to think" is a perfectly good answer.</li>
+    <li>Arrive ten minutes early, with a printed copy of your resume. You can build your resume in the <a href="/kelim/avoda/korot/">Resume Builder (Hebrew)</a>.</li>
+    <li>If you are in vocational rehabilitation and are not sure what to say about your injury or accommodations, ask your caseworker before the interview.</li>
+    <li>After the interview, write down in the <a href="/kelim/avoda/misrot/">Job Tracker (Hebrew)</a> what was said and what the next step is.</li>
+  </ul>
+  <p class="disclaimer">This tool helps you prepare. It does not give advice on pay or on employee rights. What you write is saved only on this phone.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Job interview preparation: common questions with room for your answers, and what to ask. One printable page, free: https://hakelim.com/kelim/avoda/reayon/en/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to prepare for a job interview</h2>
+  <p>In a job interview, stress erases words. Someone who has already answered, calmly and at home, the questions that come up in almost every interview arrives more relaxed. The tool is for people going to their very first interview, for people who haven't interviewed in many years, and for anyone who wants to arrive with one organized page.</p>
+  <h3>How to use it</h3>
+  <p>A full example is shown when you open the page. Delete it and write your own in its place. First enter the interview details: where, for what position, when and how to get there. Then answer the ten questions that come up in interviews, two or three lines for each, in your own words. Leave a question blank if it isn't relevant. At the end, write what you want to ask the interviewer and what you need to bring. The page can be printed or saved as a PDF, in one of three styles.</p>
+  <h3>A few things that help</h3>
+  <p>Read your answers out loud once or twice at home. You don't need to memorize them word for word. For a hard question it's fine to pause and think, and "good question, give me a moment" is a perfectly good answer. Arrive ten minutes early, with a printed copy of your resume. After the interview, it's worth writing down in the job tracker what was said and what the next step is.</p>
+  <p>The tool helps you prepare, and it does not give advice on pay or on employee rights. What you write is saved only on your phone. It is all free, with no sign-up and no ads.</p>
+  <h3>The questions that come up in almost every job interview</h3>
+  <p>Tell me about yourself. Why do you want to work for us? What are your strengths and weaknesses? Where do you see yourself in five years? Tell me about a time you dealt with a difficulty at work. Why did you leave your last job? How much are you asking for? For each of these it is worth preparing a short, honest answer with an example from real life, not a speech. On the weakness question, for example, it's better to talk about something real that you are already working on. And at the end they almost always ask "Do you have any questions for us?", and a good question about the role leaves a good impression.</p>
+  <h3>When the interview is over</h3>
+  <p>On the same day, it's worth sending a short thank-you message, and writing down for yourself what they asked and what you would answer differently. To keep track when you have several jobs going at once, use the  <a class="gold" href="/kelim/avoda/misrot/">Job Tracker (Hebrew)</a>. And even before the interview –  <a class="gold" href="/kelim/avoda/korot/">Free Resume Builder (Hebrew)</a> In Hebrew, ready for PDF.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>Job interview preparation sheet: how the tool works</h2>
+<p>The tool builds one page for a single interview. It has the interview details at the top, your answers to ten common questions, the questions you want to ask, and what to bring. The preview below the form updates as you type, so you can see the final page before you print it.</p>
+<h3>The ten questions</h3>
+<p>The ten questions are: tell me a bit about yourself, why do you want to work here, what did you do in your last job, what are you good at, what is harder for you and how do you deal with it, tell me about a time you solved a problem, how do you get along with others and with a manager, why did you leave your last job, when can you start and during which hours, and why should we choose you. Questions you leave empty do not appear on the page.</p>
+<h3>Choose the look of the page</h3>
+<p>There are three styles: white, which saves ink, olive green, and parchment. If you tick the box for blank lines, the printed page keeps empty lines under the questions you didn't answer, so you can write by hand or add notes on the day.</p>
+<h3>Save, print or send</h3>
+<p>Use "Print / save as PDF" to print the page or save it as a PDF. "Send to myself on WhatsApp" opens WhatsApp with your text, so you have it on your phone at the door. "New page (clear)" asks first, and then clears the whole page and starts again.</p>
+<h3>Who it is for</h3>
+<p>It is for a first interview, for someone coming back to work after years, and for anyone who loses words under pressure. If you are in vocational rehabilitation and are not sure what to say about your injury or accommodations, the page suggests asking your caseworker before the interview.</p>
+<h3>Where your notes are kept</h3>
+<p>What you write is saved only on your phone. The example on the first screen is only there to show how the page looks, and you can clear it with one button. The interview sheet is in English here, while the resume builder and the job tracker linked on this page are in Hebrew.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What questions are asked in a job interview?</summary><p>Some questions come up in almost every interview. The page has ten of them, with room to write your own answer.</p></details>
+  <details><summary>Do I need to memorize the answers?</summary><p>No. It's enough to read them out loud once or twice at home, so the words are ready.</p></details>
+  <details><summary>Can I print the page?</summary><p>Yes. You can print it or save it as a PDF, and you can leave blank lines on the printed page for questions you didn't answer.</p></details>
+  <details><summary>Does it cost money?</summary><p>No. It's free, with no sign-up, and it is saved only on your phone.</p></details>
+  <details><summary>What do I say when asked "What are your weaknesses?"</summary><p>A real weakness that isn't critical for the role, and what you are doing to improve it. For example: "It's hard for me to ask for help, so I started setting a weekly check-in with my manager."</p></details>
+  <details><summary>How early should I arrive for the interview?</summary><p>Ten minutes early, no more. For a Zoom interview, join a few minutes early and check your camera, microphone and background.</p></details>
+  <details><summary>Is the interview preparation tool only for Israel?</summary><p>The page you build is whatever you type, and the labels are in English here. The example is from an Israeli workplace, and the resume builder and job tracker linked on this page are in Hebrew.</p></details>
+  <details><summary>What are the three page styles?</summary><p>White, which saves ink, olive green, and parchment. You choose one before printing or saving as a PDF.</p></details>
+  <details><summary>What does the blank lines option do?</summary><p>If you tick it, the printed page leaves empty lines under questions you didn't answer, so you can write by hand.</p></details>
+  <details><summary>Can I send the page to myself?</summary><p>Yes. "Send to myself on WhatsApp" opens WhatsApp with the text of your page.</p></details>
+  <details><summary>How do I clear the example?</summary><p>Use the "Clear the example" button, or "New page (clear)". The second asks you to confirm before it clears the whole page.</p></details>
+</section>
+<!--/seo-txt-->

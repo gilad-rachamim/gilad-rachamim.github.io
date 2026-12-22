@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "miluim_maanak_shichrur_fr",
+ "title": "Maanak chihrour : calcul 2026 de la prime et du pikadon | Les outils de Gilad Rachamim",
+ "description": "Maanak chihrour : calcul 2026 gratuit de la prime de libération et du pikadon selon vos mois de service. Sans inscription ni publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/miluim-maanak-shichrur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien de maanak chihrour touche un combattant ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"687,61 ₪ par mois de service comme combattant, d’après les montants d’octobre 2026. Un combattant avec 28 mois de combat et 4 mois de formation comptés comme soutien au combat reçoit une prime d’environ 21 543 ₪, plus un pikadon d’environ 31 158 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de maanak chihrour touche un soldat de soutien au combat ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"572,60 ₪ par mois de service, plus un pikadon de 828,67 ₪ par mois.\"}}, {\"@type\": \"Question\", \"name\": \"Combien touche-t-on pour un service à l’arrière ou un service national ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une prime de 457,58 ₪ et un pikadon de 662,94 ₪ par mois de service. Pour 24 mois, cela fait environ 10 982 ₪ de prime et 15 911 ₪ de pikadon.\"}}, {\"@type\": \"Question\", \"name\": \"Quand reçoit-on le maanak chihrour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans les 60 jours après la fin du service, sur le compte bancaire où arrivait la solde. Les soldats isolés reçoivent une avance dans les 14 à 30 jours.\"}}, {\"@type\": \"Question\", \"name\": \"À quoi peut servir le pikadon personnel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aux études, à une formation professionnelle, à une activité indépendante, au permis de conduire, au mariage et à l’achat d’un logement ou d’un terrain. Après 5 ans, le solde est versé sur le compte bancaire pour tout usage.\"}}, {\"@type\": \"Question\", \"name\": \"Qui a droit au maanak chihrour ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ceux qui ont accompli au moins 12 mois de service, ou qui ont été libérés pour raison de santé même s’ils ont servi moins. Les personnes ayant terminé un service national-civil y ont droit aussi.\"}}, {\"@type\": \"Question\", \"name\": \"La calculatrice est-elle gratuite et mes données sont-elles conservées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gratuit, sans limite, sans inscription et sans publicité. Le calcul se fait dans votre navigateur et les données ne sont envoyées à aucun serveur.\"}}]}</script>",
+ "foot": "<script src=\"/assets/miluim-maanak-shichrur-fr.js\" defer></script>",
+ "og_title": "Combien de maanak chihrour et de pikadon vous reviennent ?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Armée et milouim",
+   "/kelim/miluim/fr/"
+  ],
+  [
+   "Maanak chihrour",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Maanak chihrour : calcul 2026 de la prime et du pikadon</h1>
+  <p class="sub">Indiquez combien de mois vous avez servi dans chaque fonction, et voyez le montant du maanak chihrour (prime de libération) et du pikadon (dépôt personnel) qui vous reviennent.</p>
+</header>
+
+<div class="tool" id="ms-tool">
+  <div class="field"><label for="ms-sex">J’ai servi en tant que</label><select id="ms-sex"><option value="m">Soldat (pikadon jusqu’à 32 mois)</option><option value="f">Soldate (pikadon jusqu’à 24 mois)</option></select></div>
+  <p class="ms-lead">Nombre de mois de service effectif dans chaque type de service :</p>
+  <div class="ns-grid2">
+    <div class="field"><label for="ms-lochem">Mois comme combattant</label><input id="ms-lochem" type="text" inputmode="numeric" autocomplete="off" value="28" dir="ltr" aria-describedby="ms-lochem-h"><small id="ms-lochem-h">Les 4 mois de formation des combattants comptent comme soutien au combat.</small></div>
+    <div class="field"><label for="ms-tomech">Mois comme soutien au combat</label><input id="ms-tomech" type="text" inputmode="numeric" autocomplete="off" value="4" dir="ltr" aria-describedby="ms-tomech-h"><small id="ms-tomech-h">Les 2 mois de formation des soutiens au combat comptent comme « autre ».</small></div>
+    <div class="field"><label for="ms-acher">Mois dans une autre fonction ou en service national</label><input id="ms-acher" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div>
+  <details class="ms-more"><summary>Filières civiles</summary><div class="ns-grid2">
+    <div class="field"><label for="ms-beinaim">Mois dans la filière civile intermédiaire</label><input id="ms-beinaim" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+    <div class="field"><label for="ms-mefutzal">Mois dans la filière civile fractionnée</label><input id="ms-mefutzal" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div></details>
+  <p class="ms-check"><input type="checkbox" id="ms-med"> <label for="ms-med">J’ai été libéré pour raison de santé avant 12 mois</label></p>
+  <p id="ms-warn" class="ma-note" role="alert" hidden></p>
+  <div id="ms-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Maanak chihrour et pikadon, ensemble :</span><br><b class="ns-big" id="ms-total"></b><br><span>Selon <b id="ms-months"></b> mois de service</span></div>
+    <div class="ms-kpi"><div><span>Maanak chihrour (usage libre)</span><b id="ms-grant"></b></div><div><span>Pikadon personnel</span><b id="ms-dep"></b></div></div>
+    <p class="ms-actions"><button type="button" class="btn btn-line btn-sm" id="ms-copy">Copier le résultat</button> <span id="ms-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Estimation seulement, d’après le site du département des soldats libérés et des milouïm. Le montant réel est fixé d’après la déclaration de Tsahal et apparaît dans votre espace personnel. Ce n’est pas un avis juridique.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Maanak chihrour et pikadon : calcul 2026 :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+  <nav class="gr-links" aria-label="Outils proches"><a href="/kelim/miluim/tagmul/fr/">🪖 Indemnités de milouïm</a> · <a href="/kelim/miluim/yamim/fr/">Compteur de jours de milouïm</a> · <a href="/kesef/taktziv/fr/">Budget</a> · <a href="/kesef/ribit-dribit/fr/">Intérêts composés</a> · <a href="/kelim/miluim/fr/">Tous les outils armée et milouïm</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Maanak chihrour 2026 : combien touche-t-on après la libération</h2>
+  <p>Tout soldat ou soldate libéré ayant accompli au moins 12 mois de service reçoit du département des soldats libérés et des milouïm du ministère de la Défense deux sommes : le maanak chihrour (prime de libération), versé sur le compte bancaire et utilisable librement, et le pikadon personnel (dépôt), destiné à certains usages pendant les cinq premières années. La calculatrice ci-dessus calcule les deux selon le type de service et le nombre de mois, avec les montants actualisés en octobre 2026. Elle est gratuite, sans inscription, sans connexion à l’espace personnel et sans publicité.</p>
+  <h2>Combien de maanak chihrour par mois de service ?</h2>
+  <p>Le montant de la prime dépend de la durée effective du service et de son type. On multiplie le montant mensuel par le nombre de mois de chaque type et on additionne :</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Type de service</th><th scope="col">Maanak chihrour par mois</th><th scope="col">Pikadon par mois</th></tr></thead><tbody><tr><td>Combattants</td><td>687.61 ₪</td><td>994.41 ₪</td></tr><tr><td>Soutiens au combat</td><td>572.60 ₪</td><td>828.67 ₪</td></tr><tr><td>Autre fonction (arrière) et service national-civil</td><td>457.58 ₪</td><td>662.94 ₪</td></tr><tr><td>Filière civile intermédiaire</td><td>343.80 ₪</td><td>497.27 ₪</td></tr><tr><td>Filière civile fractionnée</td><td>228.79 ₪</td><td>331.51 ₪</td></tr></tbody></table>
+  <h2>Exemples de calcul de la prime et du pikadon</h2>
+  <p>Un combattant ayant servi 32 mois, dont 4 mois de formation comptés comme soutien au combat : une prime d’environ 21 543 ₪ et un pikadon d’environ 31 158 ₪, soit environ 52 700 ₪ au total. Une soldate ayant servi 24 mois dans une fonction de l’arrière : une prime d’environ 10 982 ₪ et un pikadon d’environ 15 911 ₪. Une jeune femme qui termine un service national de 24 mois reçoit les mêmes montants qu’une soldate dans une autre fonction.</p>
+  <h2>Quelle différence entre maanak chihrour et pikadon personnel ?</h2>
+  <p>Le maanak chihrour est de l’argent libre. Il est versé directement sur le compte bancaire où arrivait la solde pendant le service, et vous pouvez l’utiliser pour n’importe quoi. Le pikadon personnel est une somme mise à votre disposition pour des usages fixés par la loi ; ce n’est qu’au bout de cinq ans que le reste non utilisé est versé sur le compte et utilisable librement.</p>
+  <h2>Quand reçoit-on le maanak chihrour</h2>
+  <p>La prime est versée dans les 60 jours après la fin du service ; mieux vaut donc garder le compte bancaire actif pendant cette période. Les soldats et soldates isolés (lone soldiers) reçoivent une avance sur la prime dans les 14 à 30 jours après la libération. Si 60 jours sont passés et que l’argent n’est pas arrivé, contactez le centre d’appels du département au *5266.</p>
+  <h2>À quoi peut servir l’argent du pikadon ?</h2>
+  <p>Le pikadon peut être utilisé à partir du 14e jour après la fin du service, à six fins : études académiques et examen psychométrique, cours et formations professionnelles, financement d’une activité indépendante, permis de conduire, mariage, et achat d’un appartement, d’une maison ou d’un terrain à bâtir. L’argent ne peut être utilisé qu’en Israël. Cinq ans après la libération, le solde est versé automatiquement sur le compte bancaire à jour dans votre espace personnel.</p>
+  <h2>Qui a droit à la prime et au pikadon ?</h2>
+  <p>Les soldats et soldates libérés et les personnes ayant terminé un service national-civil d’au moins 12 mois. Celui qui est libéré pour raison de santé y a droit même s’il a servi moins longtemps. Dans la calculatrice, cochez la case correspondante : le calcul se fait alors aussi pour un service court.</p>
+  <h2>Comment les mois de service sont comptés</h2>
+  <p>On compte les mois effectivement servis, hors périodes que la loi définit comme non comptabilisées. Les mois de formation en début de service sont parfois classés autrement que la fonction : les quatre mois de formation des combattants comptent comme soutien au combat, et les deux mois de formation des soutiens au combat comme autre service. Le service régulier additionnel (Chasan) compte aussi, et le Chalat peut compléter la période jusqu’à 32 mois pour un soldat et 24 pour une soldate. Le pikadon est versé jusqu’à 32 mois de service pour un soldat et jusqu’à 24 pour une soldate.</p>
+  <h2>Il y a un écart entre la calculatrice et la somme reçue</h2>
+  <p>Tsahal transmet au département une déclaration sur la durée et le type de service. Si elle ne correspond pas au service accompli, par exemple si vous étiez combattant et avez été enregistré comme soutien au combat, vous pouvez faire appel auprès de l’administration « Chaar LaAtid » de Tsahal. Les montants exacts fixés pour vous apparaissent dans votre espace personnel, environ une semaine après la fin du service.</p>
+  <h2>D’autres outils pour les soldats libérés et les réservistes</h2>
+  <p>Après la libération, il est utile d’établir un <a href="/kesef/taktziv/fr/">budget mensuel</a>, et de voir combien le pikadon peut croître si on n’y touche pas, avec la<a href="/kesef/ribit-dribit/fr/">calculatrice d’intérêts composés</a>. Les soldats libérés ont aussi droit à des<a href="/kesef/nekudot-zikui/fr/">points de crédit</a> d’impôt sur le revenu. Pour ceux qui continuent en milouïm, il y a la <a href="/kelim/miluim/tagmul/fr/">calculatrice des indemnités de milouïm</a> et le<a href="/kelim/miluim/yamim/fr/">compteur de jours de milouïm</a>, et les autres outils sur la<a href="/kelim/miluim/fr/">page armée et milouïm</a>.</p>
+  <h2>Sources des données</h2>
+  <p>Les données proviennent du site du département des soldats libérés et des milouïm du ministère de la Défense : la page <a href="https://www.hachvana.mod.gov.il/GrantAndDeposit/Pages/Grant.aspx" rel="noopener" target="_blank">maanak chihrour (en hébreu)</a> et la page <a href="https://www.hachvana.mod.gov.il/GrantAndDeposit/DepositUpTo5" rel="noopener" target="_blank">pikadon personnel jusqu’à 5 ans (en hébreu)</a>, avec les montants actualisés en octobre 2026. Elles ont été vérifiées le 3 décembre 2026. Pour les montants réellement fixés pour vous, consultez l’espace personnel sur le site du département.</p>
+  <p>La calculatrice est gratuite, sans limite, sans inscription et sans publicité, et le calcul se fait dans votre navigateur. Elle fait partie du projet d’outils de Gilad Rachamim, un projet de bienfaisance à but non lucratif.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Combien de maanak chihrour touche un combattant ?</summary><p>687,61 ₪ par mois de service comme combattant, d’après les montants d’octobre 2026. Un combattant avec 28 mois de combat et 4 mois de formation comptés comme soutien au combat reçoit une prime d’environ 21 543 ₪, plus un pikadon d’environ 31 158 ₪.</p></details>
+  <details><summary>Combien de maanak chihrour touche un soldat de soutien au combat ?</summary><p>572,60 ₪ par mois de service, plus un pikadon de 828,67 ₪ par mois.</p></details>
+  <details><summary>Combien touche-t-on pour un service à l’arrière ou un service national ?</summary><p>Une prime de 457,58 ₪ et un pikadon de 662,94 ₪ par mois de service. Pour 24 mois, cela fait environ 10 982 ₪ de prime et 15 911 ₪ de pikadon.</p></details>
+  <details><summary>Quand reçoit-on le maanak chihrour ?</summary><p>Dans les 60 jours après la fin du service, sur le compte bancaire où arrivait la solde. Les soldats isolés reçoivent une avance dans les 14 à 30 jours.</p></details>
+  <details><summary>À quoi peut servir le pikadon personnel ?</summary><p>Aux études, à une formation professionnelle, à une activité indépendante, au permis de conduire, au mariage et à l’achat d’un logement ou d’un terrain. Après 5 ans, le solde est versé sur le compte bancaire pour tout usage.</p></details>
+  <details><summary>Qui a droit au maanak chihrour ?</summary><p>Ceux qui ont accompli au moins 12 mois de service, ou qui ont été libérés pour raison de santé même s’ils ont servi moins. Les personnes ayant terminé un service national-civil y ont droit aussi.</p></details>
+  <details><summary>La calculatrice est-elle gratuite et mes données sont-elles conservées ?</summary><p>Gratuit, sans limite, sans inscription et sans publicité. Le calcul se fait dans votre navigateur et les données ne sont envoyées à aucun serveur.</p></details>
+</section>
+<!--/seo-txt-->

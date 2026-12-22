@@ -1,0 +1,137 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kehila_trempim_luz_fr",
+ "title": "Tableau de covoiturage : trajets fixes, agenda et Waze | Les outils de Gilad Rachamim",
+ "description": "Tableau de covoiturage de la semaine : saisissez une fois vos trajets fixes, ils vont dans l’agenda, dans Waze et dans le covoiturage. Gratuit.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kehila.css\"><link rel=\"stylesheet\" href=\"/assets/kehila-trempim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment ajouter des trajets réguliers à l’agenda ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Saisissez-les une fois et cliquez sur « Tout dans l’agenda ». Vous recevez un fichier avec tous les événements récurrents.\"}}, {\"@type\": \"Question\", \"name\": \"Comment Waze sait-il quand partir ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Connectez l’agenda à Waze, et il vérifie le trafic avant chaque événement avec adresse.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il obligatoirement publier en covoiturage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Seulement si vous le souhaitez.\"}}, {\"@type\": \"Question\", \"name\": \"Les adresses sont-elles conservées chez vous ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La liste est enregistrée uniquement sur l’appareil. Les adresses sont transmises à la carte ouverte pour calculer la durée du trajet.\"}}, {\"@type\": \"Question\", \"name\": \"Comment ajouter des trajets réguliers dans Waze ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ajoutez-les à l’agenda avec le bouton « Tout dans l’agenda » et connectez une fois l’agenda à Waze. Ensuite, Waze voit les événements et vous avertit quand partir.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela fonctionne aussi sur téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.\"}}]}</script>",
+ "foot": "<script src=\"https://accounts.google.com/gsi/client\" async defer></script><script src=\"/assets/kehila-trempim-luz-fr.js\" defer></script>",
+ "og_title": "Mon planning fixe – vers l’agenda, Waze et le covoiturage",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Outils pour la communauté et la synagogue",
+   "/kelim/kehila/fr/"
+  ],
+  [
+   "Covoiturage",
+   "/kelim/kehila/trempim/fr/"
+  ],
+  [
+   "Mon planning fixe",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tableau de covoiturage : mes trajets de la semaine dans l’agenda et dans Waze</h1>
+  <p class="sub">Votre agenda n’est pas en ordre ? Pas besoin qu’il le soit. Écrivez une fois où vous allez chaque semaine, et l’outil l’ajoute à l’agenda avec l’adresse. Dès lors, Waze prépare le trajet et vous rappelle quand partir, et en un clic c’est aussi un trajet régulier en covoiturage.</p>
+</header>
+
+<div class="tool">
+  <div class="tp-how">
+    <div><b>1</b><span><strong>Écrivez votre semaine</strong> Une seule fois : où, quels jours, et à quelle heure arriver.</span></div>
+    <div><b>2</b><span><strong>Dans l’agenda, puis dans Waze.</strong> Chaque trajet devient un événement récurrent avec adresse, et Waze indique quand partir.</span></div>
+    <div><b>3</b><span><strong>En covoiturage.</strong> Ceux qui sont sur la route peuvent se joindre à vous, gratuitement ou en partageant l’essence.</span></div>
+  </div>
+
+  <!-- נקודת מוצא -->
+  <div class="k-form">
+    <div class="field tp-ac"><label for="lz-home">D’où partez-vous ? <span class="opt">(domicile)</span></label>
+      <div class="tp-row"><input id="lz-home" type="text" autocomplete="off" placeholder="Rue et numéro, ville"><button class="btn btn-line btn-sm" type="button" id="lz-here">Ma position</button></div></div>
+    <div class="field"><span class="label">Quelle marge avant d’arriver ?</span>
+      <div class="kh-chips" id="lz-margin"><button type="button" data-m="5">5 min</button><button type="button" data-m="10">10 min</button><button type="button" data-m="15">15 min</button><button type="button" data-m="20">20 min</button></div></div>
+    <p class="res" id="lz-home-msg" aria-live="polite"></p>
+  </div>
+
+  <!-- הרשימה -->
+  <div class="kh-sec">
+    <h2>Mes trajets réguliers</h2>
+    <p class="kh-note lz-sample" id="lz-sample" hidden><span>Ceci est un exemple, pour voir à quoi cela ressemble. Vous pouvez modifier, supprimer ou ajouter les vôtres.</span><button class="btn btn-line btn-sm" type="button" id="lz-clear">Supprimer l’exemple</button></p>
+    <div id="lz-list"></div>
+    <button class="btn btn-gold" type="button" id="lz-add">＋ Ajouter un trajet régulier</button>
+  </div>
+
+  <!-- הוספה / עריכה -->
+  <form class="k-form" id="lz-form" novalidate hidden>
+    <b class="tp-title" id="lz-form-t">Nouveau trajet régulier</b>
+    <div class="field"><label for="lz-name">De quoi s’agit-il ?</label>
+      <input id="lz-name" type="text" maxlength="40" placeholder="Travail, collel, jardin d’enfants, cours...">
+      <div class="kh-chips" id="lz-names"><button type="button">Travail</button><button type="button">Collel</button><button type="button">Jardin d’enfants</button><button type="button">École</button><button type="button">Cours</button><button type="button">Études</button></div></div>
+    <div class="field tp-ac"><label for="lz-place">Adresse</label><input id="lz-place" type="text" autocomplete="off" placeholder="Rue et numéro, ville ou nom du lieu"></div>
+    <div class="field"><span class="label">Quels jours ?</span>
+      <div class="kh-chips" id="lz-days"><button type="button" data-d="0">Dim</button><button type="button" data-d="1">Lun</button><button type="button" data-d="2">Mar</button><button type="button" data-d="3">Mer</button><button type="button" data-d="4">Jeu</button><button type="button" data-d="5">Ven</button></div></div>
+    <div class="kh-two">
+      <div class="field"><label for="lz-arrive">Arrivée à</label><input id="lz-arrive" type="time" value="08:00"></div>
+      <div class="field"><label for="lz-back">Retour à <span class="opt">(facultatif)</span></label><input id="lz-back" type="time"></div>
+    </div>
+    <div class="lz-formacts"><button class="btn btn-gold" type="submit">Enregistrer</button><button class="btn btn-line" type="button" id="lz-cancel">Annuler</button></div>
+    <p class="res" id="lz-form-msg" aria-live="polite"></p>
+  </form>
+
+  <!-- הכול ליומן -->
+  <div class="k-form">
+    <b class="tp-title">Tout ajouter à l’agenda d’un coup</b>
+    <p class="kh-hint">Un seul fichier avec tous les trajets en événements récurrents, et un rappel à l’heure du départ. Fonctionne sur iPhone, Android, Google Agenda et Outlook : ouvrez le fichier et confirmez « Ajouter ».</p>
+    <button class="btn btn-gold" type="button" id="lz-ics">📅 Tout dans l’agenda</button>
+    <p class="res" id="lz-ics-msg" aria-live="polite"></p>
+    <details class="tp-rules"><summary>Comment cela arrive-t-il dans Waze ?</summary>
+      <ul>
+        <li>Dans Waze, connectez l’agenda une seule fois (dans les réglages, sous « Agenda » ou « Trajets planifiés »). Ensuite, Waze voit chaque événement qui a une adresse.</li>
+        <li>Avant chaque événement, Waze vérifie le trafic et vous prévient quand partir.</li>
+        <li>Le bouton « Agenda » à côté de chaque trajet ouvre Google Agenda avec un événement récurrent prêt. Cliquez sur « Enregistrer », c’est tout.</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- לטרמפים -->
+  <div class="k-form">
+    <b class="tp-title">Publier en covoiturage</b>
+    <p class="kh-hint">Chaque trajet est publié comme trajet régulier pour huit semaines : l’aller depuis chez vous et, si vous avez indiqué une heure de retour, le retour aussi. Ceux qui sont sur la route envoient une demande, et c’est vous qui décidez.</p>
+    <div class="kh-two">
+      <div class="field"><span class="label">Participation à l’essence</span>
+        <div class="kh-chips" id="lz-rate"><button type="button" data-r="1">1 shekel par km</button><button type="button" data-r="0">Gratuit, pour la mitsva</button></div></div>
+      <div class="field"><label for="lz-seats">Places libres</label><select id="lz-seats"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    </div>
+    <div id="lz-acc" class="lz-acc"></div>
+    <div id="lz-gbtn" class="tp-gbtn" hidden></div>
+    <p class="res" id="lz-acc-msg" aria-live="polite"></p>
+  </div>
+
+  <p class="disclaimer">La liste est enregistrée uniquement dans votre navigateur, sur cet appareil. Les adresses sont transmises à la carte ouverte (OpenStreetMap) pour calculer la durée du trajet. Celle-ci est calculée sans tenir compte du trafic, d’où la marge, et Waze actualise selon l’état des routes. <a href="/kelim/kehila/trempim/pratiut/">Confidentialité et conditions d’utilisation (en hébreu)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="/kelim/kehila/trempim/fr/">← Vers la page covoiturage</a><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Outil gratuit : saisissez une fois vos trajets de la semaine, ils vont dans l’agenda pour que Waze vous rappelle quand partir. Et en un clic, proposez aussi une place à ceux qui sont sur la route :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Des trajets réguliers dans l’agenda, dans Waze et en covoiturage</h2>
+  <p>Écrivez une fois où vous allez chaque semaine : travail, collel, jardin d’enfants, cours. Quels jours et à quelle heure arriver. L’outil ajoute tout à l’agenda en événements récurrents avec adresse et rappel à l’heure du départ.</p>
+  <h3>De là vers Waze</h3>
+  <p>Connectez une fois l’agenda à Waze : Waze voit alors chaque événement avec une adresse, vérifie le trafic et vous avertit quand partir. Fonctionne sur iPhone, Android, Google Agenda et Outlook.</p>
+  <p>Envie de prendre des gens en route ? Chaque trajet peut être publié dans<a class="gold" href="/kelim/kehila/trempim/fr/">le covoiturage</a> comme trajet régulier pour huit semaines, gratuitement ou avec participation à l’essence. La liste reste uniquement sur votre appareil.</p>
+  <h3>Comment le configurer</h3>
+  <p>Indiquez d’où vous partez et ajoutez chaque trajet régulier : de quoi il s’agit (travail, collel, jardin d’enfants, cours), l’adresse, les jours et l’heure d’arrivée. Vous pouvez ajouter une heure de retour. Choisissez combien de minutes avant le départ recevoir le rappel.</p>
+  <h3>Vers l’agenda et Waze</h3>
+  <p>« Tout dans l’agenda » télécharge un fichier qui ajoute les trajets en événements récurrents avec adresse. Quand l’agenda est connecté à Waze, celui-ci voit les événements, vérifie le trafic et vous avertit quand partir. La page explique comment les connecter.</p>
+  <h3>Une place libre dans la voiture</h3>
+  <p>Si vous avez des places libres, indiquez combien et choisissez : participation à l’essence selon le barème, ou gratuit pour la mitsva. Les trajets réguliers sont publiés sur le tableau de covoiturage, et ceux qui habitent sur la route peuvent demander à se joindre.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les outils de Gilad Rachamim sont créés comme un acte de hessed : sans paiement, sans publicité et sans inscription, pour que chacun puisse les utiliser. Pour aider, envoyez la page à un ami à qui elle peut être utile. Il vous manque un outil ? Vous pouvez <a class="gold" href="/kelim/bakasha/fr/">demander un nouvel outil</a>.</p>
+  <h3>Une seule fois, puis tout fonctionne tout seul</h3>
+  <p>Définissez une fois les trajets réguliers de la semaine. Dès lors, l’agenda vous les rappelle, Waze dit quand partir, et ceux qui habitent sur la route peuvent demander à se joindre. Quand quelque chose change, par exemple un nouvel horaire au travail ou un nouveau jardin d’enfants, ouvrez la page, corrigez le trajet et cliquez à nouveau sur « Tout dans l’agenda ».</p>
+  <h3>Un planning fixe pour toute la famille</h3>
+  <p>Vous pouvez créer un planning fixe pour chacun à la maison : le trajet du jardin d’enfants le matin, une activité l’après-midi, un cours le soir. Chaque trajet entre dans l’agenda avec son adresse, et chacun reçoit un rappel avant de partir. Envoyez le fichier à votre conjoint ou conjointe : tout le monde voit le même planning.</p>
+  <h3>Ce qu’il y a d’autre dans le covoiturage</h3>
+  <p>Sur la page <a class="gold" href="/kelim/kehila/trempim/fr/">covoiturage</a> vous pouvez voir qui part bientôt sans inscription, demander à vous joindre et recevoir une notification quand quelqu’un fait le trajet que vous cherchez. Ce qui est enregistré et qui le voit est indiqué dans<a class="gold" href="/kelim/kehila/trempim/pratiut/">les règles de sécurité et de confidentialité (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment ajouter des trajets réguliers à l’agenda ?</summary><p>Saisissez-les une fois et cliquez sur « Tout dans l’agenda ». Vous recevez un fichier avec tous les événements récurrents.</p></details>
+  <details><summary>Comment Waze sait-il quand partir ?</summary><p>Connectez l’agenda à Waze, et il vérifie le trafic avant chaque événement avec adresse.</p></details>
+  <details><summary>Faut-il obligatoirement publier en covoiturage ?</summary><p>Non. Seulement si vous le souhaitez.</p></details>
+  <details><summary>Les adresses sont-elles conservées chez vous ?</summary><p>La liste est enregistrée uniquement sur l’appareil. Les adresses sont transmises à la carte ouverte pour calculer la durée du trajet.</p></details>
+  <details><summary>Comment ajouter des trajets réguliers dans Waze ?</summary><p>Ajoutez-les à l’agenda avec le bouton « Tout dans l’agenda » et connectez une fois l’agenda à Waze. Ensuite, Waze voit les événements et vous avertit quand partir.</p></details>
+  <details><summary>Est-ce que cela fonctionne aussi sur téléphone ?</summary><p>Oui. La page s’ouvre dans le navigateur du téléphone comme de l’ordinateur, sans rien installer.</p></details>
+</section>
+<!--/seo-txt-->

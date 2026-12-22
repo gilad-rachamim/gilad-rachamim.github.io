@@ -1,0 +1,158 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shikum_shaot_en",
+ "title": "Caregiver Monthly Timesheet: Sign on Your Phone, Send PDF",
+ "description": "Caregiver monthly timesheet you fill in on your phone: hours by day, finger signatures, PDF by email or WhatsApp. Free, no printer or scanner.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shikum.css\"><link rel=\"stylesheet\" href=\"/assets/shikum-shaot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I send a caregiver timesheet without a scanner?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You fill in the hours on your phone, you both sign with a finger, and you tap Create PDF. You send the file by email or WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Is a finger signature accepted?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In most places that accept a scanned report, yes, because it is the same signature on a page. It is worth asking the clerk who receives the report, just once.\"}}, {\"@type\": \"Question\", \"name\": \"Is my data sent anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Everything stays on your phone until you send the PDF yourself.\"}}, {\"@type\": \"Question\", \"name\": \"Do I have to fill everything in again every month?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The details and the fixed schedule are saved, and you fill in the whole month with one tap. You only fix the days that were different.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on your phone and on your computer, and there is nothing to install.\"}},{\"@type\": \"Question\", \"name\": \"What does the escort-hours report include?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It covers the beneficiary and the companion, up to 3 clock-ins and clock-outs per day, and trips with a destination, like the escort company's form.\"}},{\"@type\": \"Question\", \"name\": \"How do I sign if drawing with a finger is hard?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Type the name in the field below the white frame and tap \\\"Sign by typing\\\".\"}},{\"@type\": \"Question\", \"name\": \"When do I have to send the escort-hours report?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The escort-hours form says to send it by the 25th of every month and to confirm by phone that it arrived.\"}},{\"@type\": \"Question\", \"name\": \"Does the tool work out how many hours I am entitled to?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It does not determine eligibility, payment or the number of approved hours. Ask the body that handles your case.\"}},{\"@type\": \"Question\", \"name\": \"Where is the information saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only in the browser on your phone. Signatures are not saved, so you sign again every month.\"}},{\"@type\": \"Question\", \"name\": \"Can I send the PDF by WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. On a phone that supports sharing files, tap Send and choose email or WhatsApp. Otherwise, download the file and attach it yourself.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shikum-shaot-en.js\" defer></script>",
+ "og_title": "Caregiver timesheet – no printing and no scanner",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "זכויות ושיקום",
+   "/kelim/shikum/"
+  ],
+  [
+   "Caregiver timesheet",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Caregiver Monthly Timesheet</h1>
+  <p class="sub">An escort-hours report, or a monthly timesheet for a home-care worker. Print it, fill it in by hand, sign it, scan it and send it, every single month? Here you fill it in on your phone, you both sign with a finger, and a tidy PDF is ready to email.</p>
+</header>
+<div class="tool no-print">
+  <div class="ts-size" role="group" aria-labelledby="sh-size-l"><span class="t" id="sh-size-l">Text size:</span><button type="button" data-size="1" aria-pressed="false">Regular</button><button type="button" data-size="2" aria-pressed="true">Large</button><button type="button" data-size="3" aria-pressed="false">Extra large</button></div>
+  <div class="sk-note" id="sh-demo" hidden><span>This is a sample, so you can see how the report looks. As soon as you type your own names, the sample is cleared.</span><button class="btn btn-line btn-sm" type="button" id="sh-demo-x">Start a blank report</button></div>
+
+  <section class="ts-step">
+    <h2><span class="n">1</span> Details <small>saved for next month</small></h2>
+    <fieldset class="ts-kind"><legend>Which report?</legend>
+      <label><input type="radio" name="sh-kind" value="liva"> <span><b>Escort-hours report</b><small>The beneficiary and the companion. Up to 3 clock-ins and clock-outs a day, plus trips. Just like the escort company's form.</small></span></label>
+      <label><input type="radio" name="sh-kind" value="siud"> <span><b>Home-care worker (caregiver)</b><small>Employer and employee. Hours by day.</small></span></label>
+    </fieldset>
+    <div class="k-form">
+      <div class="sk-two">
+        <div class="field"><label for="sh-emp">Name <span data-role="r1"></span> <span class="opt">(first + last)</span></label><input id="sh-emp" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="sh-emp-tel">Phone <span data-role="r1"></span></label><input id="sh-emp-tel" type="tel" inputmode="tel" maxlength="20" dir="ltr" autocomplete="off"></div>
+      </div>
+      <div class="sk-two">
+        <div class="field"><label for="sh-emp-addr">Address <span data-role="r1"></span></label><input id="sh-emp-addr" type="text" maxlength="80" autocomplete="off" placeholder="Street, number, city"></div>
+        <div class="field"><label for="sh-emp-id">ID number <span data-role="r1"></span> <span class="opt">(if the form asks for it)</span></label><input id="sh-emp-id" type="text" inputmode="numeric" maxlength="12" autocomplete="off"></div>
+      </div>
+      <div class="sk-two ts-gap">
+        <div class="field"><label for="sh-wrk">Name <span data-role="r2"></span> <span class="opt">(first + last)</span></label><input id="sh-wrk" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="sh-wrk-tel">Phone <span data-role="r2"></span></label><input id="sh-wrk-tel" type="tel" inputmode="tel" maxlength="20" dir="ltr" autocomplete="off"></div>
+      </div>
+      <div class="sk-two">
+        <div class="field"><label for="sh-wrk-addr">Address <span data-role="r2"></span></label><input id="sh-wrk-addr" type="text" maxlength="80" autocomplete="off" placeholder="Street, number, city"></div>
+        <div class="field"><label for="sh-wrk-id" id="sh-wrk-id-l">Worker's ID / passport number <span class="opt" id="sh-wrk-id-o">(if the form asks for it)</span></label><input id="sh-wrk-id" type="text" maxlength="14" autocomplete="off"></div>
+      </div>
+      <div class="sk-two">
+        <div class="field"><label for="sh-to">Company / agency / region <span class="opt">(optional)</span></label><input id="sh-to" type="text" maxlength="60" placeholder="Escort company / rehabilitation department / National Insurance"></div>
+        <div class="field"><label for="sh-mail">Email address to send to <span class="opt">(optional)</span></label><input id="sh-mail" type="email" maxlength="80" dir="ltr" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="sh-month">Which month?</label><input id="sh-month" type="month"></div>
+    </div>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">2</span> The fixed schedule <small>fills in the whole month with one tap</small></h2>
+    <div class="ts-week" id="sh-week"></div>
+    <div class="sk-tools"><button class="btn btn-gold btn-sm" type="button" id="sh-fill">Fill in the month from the schedule</button></div>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">3</span> Actual hours <small>Only fix the days that were different</small></h2>
+    <div class="ts-sum" id="sh-sum" aria-live="polite" aria-atomic="true"></div>
+    <div class="ts-days" id="sh-days"></div>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">4</span> Signatures <small>with a finger, on the screen</small></h2>
+    <p class="ts-decl"><span data-role="r1"></span> signs to confirm that <span data-role="r2"></span> worked as detailed, and <span data-role="r2"></span> signs to confirm that they performed the work as detailed.</p>
+    <p class="ts-hint" id="sh-sig-help">Sign with a finger or the mouse inside the white frame. Hard to draw? Type the name in the field below and tap "Sign by typing".</p>
+    <div class="ts-sigs">
+      <div class="ts-sig" role="group" aria-labelledby="sh-sig1-l"><p class="lb" id="sh-sig1-l">Signature of <span data-role="r1"></span> <span id="sh-emp-n"></span></p><canvas id="sh-sig1" width="600" height="220" role="img" aria-label="First signature pad" aria-describedby="sh-sig-help"></canvas>
+        <div class="ts-type"><label class="vh" for="sh-sig1-t">Name for the first signature, typed</label><input id="sh-sig1-t" type="text" maxlength="40" placeholder="Or type a name" autocomplete="off"><button class="linkish" type="button" data-type="sh-sig1">Sign by typing</button></div>
+        <button class="linkish" type="button" data-clear="sh-sig1" aria-label="Clear the first signature">Clear</button><p class="ts-st" id="sh-sig1-st" aria-live="polite"></p></div>
+      <div class="ts-sig" role="group" aria-labelledby="sh-sig2-l"><p class="lb" id="sh-sig2-l">Signature of <span data-role="r2"></span> <span id="sh-wrk-n"></span></p><canvas id="sh-sig2" width="600" height="220" role="img" aria-label="Second signature pad" aria-describedby="sh-sig-help"></canvas>
+        <div class="ts-type"><label class="vh" for="sh-sig2-t">Name for the second signature, typed</label><input id="sh-sig2-t" type="text" maxlength="40" placeholder="Or type a name" autocomplete="off"><button class="linkish" type="button" data-type="sh-sig2">Sign by typing</button></div>
+        <button class="linkish" type="button" data-clear="sh-sig2" aria-label="Clear the second signature">Clear</button><p class="ts-st" id="sh-sig2-st" aria-live="polite"></p></div>
+    </div>
+    <p class="ts-hint">Signatures are not saved. Sign again every month, just as you would on paper.</p>
+  </section>
+
+  <section class="ts-step">
+    <h2><span class="n">5</span> Send</h2>
+    <div class="ts-tips" id="sh-liva-tips" hidden>
+      <p>The escort-hours form says: <b>Send it by the 25th of every month</b>, and confirm by phone that it arrived. A report without both signatures, or without the details of the beneficiary and the companion, is not accepted. Also, keep a copy for yourself.</p>
+      <div class="sk-tools"><a class="btn btn-line btn-sm" id="sh-cal" href="#" target="_blank" rel="noopener">📅 Monthly calendar reminder (on the 23rd)</a><a class="btn btn-line btn-sm" href="/kelim/machshev/fax/en/">📠 Asked for a fax? Send a fax from your phone</a></div>
+    </div>
+    <div class="sk-tools">
+      <button class="btn btn-gold" type="button" id="sh-pdf">📄 Create PDF</button>
+      <button class="btn btn-line btn-sm" type="button" id="sh-print">🖨️ Print</button>
+    </div>
+    <div class="ts-out" id="sh-out" hidden>
+      <p class="res" id="sh-msg" aria-live="polite"></p>
+      <div class="sk-tools">
+        <button class="btn btn-gold" type="button" id="sh-share" hidden>📤 Send (email / WhatsApp)</button>
+        <a class="btn btn-line btn-sm" id="sh-dl" href="#" download hidden>⬇️ Download the PDF</a>
+        <a class="btn btn-line btn-sm" id="sh-mailto" href="#" hidden>✉️ Open an email with the message</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="disclaimer">The tool helps you fill in and send the report. It does not determine eligibility, payment or the number of approved hours. It is worth asking the body that receives the report, just once, whether it accepts a PDF with a signature made on a screen. Everything is saved only on this phone.</p>
+  <aside class="shutaf no-print" style="margin:1.2rem 0;padding:.95rem 1.1rem;border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:.9rem;background:rgba(201,165,92,.07);line-height:1.7"><b>🤝 The entitlements themselves – at Shikum App</b><br>How many escort hours are you entitled to? Check it with <a class="gold" href="https://shikum.app/escort-hours" target="_blank" rel="noopener">the escort-hours calculator</a> from Shikum App, the website of our partner for the rights of disabled IDF veterans.</aside>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Caregiver monthly timesheet: fill it in on your phone, sign with a finger and send the PDF. No printing, no scanner, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a><a class="btn btn-line btn-sm" href="/kelim/bakasha/">Is your form different? Tell me (Hebrew)</a></div>
+</div>
+
+<h2 class="ts-prevh no-print">This is what the report will look like</h2>
+<style>.ts-paper{direction:ltr}.ts-paper td.nt{text-align:left}.ts-decl::first-letter{text-transform:uppercase}</style><div class="ts-paperwrap"><div class="ts-paper" id="sh-paper"></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt no-print" aria-labelledby="seo-h">
+  <h2 id="seo-h">A caregiver timesheet, with no printing and no scanner</h2>
+  <p>Anyone who employs a caregiver or a home-care worker has to report the working hours every month: fill in a form, sign it, scan it and email it. For a person with a disability or an elderly person, a printer and a scanner are a real obstacle.</p>
+  <h3>How it works</h3>
+  <p>You type the names and the fixed schedule once (which days, and the start and end times). Each month you tap "Fill in the month", fix the days that were different, then the employer and the worker sign with a finger, and you get a tidy PDF with a table of days, the total hours and the signatures. You send it by email or WhatsApp straight from your phone.</p>
+  <p>The tool does not determine eligibility or the number of approved hours. Ask the body that handles your case. More tools: <a class="gold" href="/kelim/shikum/yoman/">Inquiry log (Hebrew)</a> and <a class="gold" href="/kelim/shikum/tik/">Document file (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-txt no-print" aria-labelledby="en-more">
+<h2 id="en-more">A monthly timesheet built for Israeli escort-hours and home-care reporting</h2>
+<p>This caregiver monthly timesheet is made for families and caregivers in Israel who have to hand in a report every month to an escort company, a rehabilitation department or National Insurance. The tool itself is in English. You can type the names, addresses and trip destinations in whatever language the receiving body expects. Before your first submission, ask them whether they accept a report written in English, and whether a PDF with an on-screen signature is fine.</p>
+<h3>Two kinds of report</h3>
+<p>The escort-hours report is for a beneficiary and a companion. It allows up to three clock-ins and clock-outs per day, plus trips with a destination, just like the escort company's form. The home-care worker report is for an employer and an employee, with the hours listed day by day. Both are filled in the same way, and you choose which one you need at the top of the page.</p>
+<h3>What the PDF contains</h3>
+<p>The PDF shows the reporting month, the name, address and phone number of both sides, the ID or passport number if you entered one, a table of all the days of the month, the total hours (also shown as a decimal number), the number of work days, any trips, the notes you marked (vacation, sick, holiday, not worked) and the two signatures with the date. It is created in your browser as an A4 file.</p>
+<h2>Before you send the report</h2>
+<p>If something is missing, such as a name, an address or phone number, the hours, or a signature, the tool tells you and asks whether to create the PDF anyway. On the escort-hours form the companion's ID or passport number is required, so the tool flags it if it is empty. Read through the days that differed from the usual schedule: filling in the month with one tap does not replace a quick check.</p>
+<h3>Send, print or download</h3>
+<p>On a phone that can share files, the "Send" button offers email or WhatsApp with the PDF already attached. On other devices, download the file, open the prepared email message and attach it. You can also print the report or save it as a PDF from the print dialog. If the receiving office asks for a fax, there is a separate tool to send a fax from your phone.</p>
+<h3>Never miss the deadline</h3>
+<p>The escort-hours form asks you to send the report by the 25th of every month and to confirm by phone that it arrived. One tap adds a recurring reminder to your Google Calendar on the 23rd, so you have a couple of days to spare.</p>
+<h2>Your information stays with you</h2>
+<p>The names, the fixed schedule and the hours are saved in the browser on this phone, and nothing is uploaded to a server. Signatures are not saved, so you sign again each month, as you would on paper. If you switch phones or clear your browser data, you will need to type the details again. You can also make the text larger if the small print is hard to read.</p>
+</section>
+
+<section class="k-sec seo-faq no-print" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I send a caregiver timesheet without a scanner?</summary><p>You fill in the hours on your phone, you both sign with a finger, and you tap Create PDF. You send the file by email or WhatsApp.</p></details>
+  <details><summary>Is a finger signature accepted?</summary><p>In most places that accept a scanned report, yes, because it is the same signature on a page. It is worth asking the clerk who receives the report, just once.</p></details>
+  <details><summary>Is my data sent anywhere?</summary><p>No. Everything stays on your phone until you send the PDF yourself.</p></details>
+  <details><summary>Do I have to fill everything in again every month?</summary><p>No. The details and the fixed schedule are saved, and you fill in the whole month with one tap. You only fix the days that were different.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on your phone and on your computer, and there is nothing to install.</p></details>
+  <details><summary>What does the escort-hours report include?</summary><p>It covers the beneficiary and the companion, up to 3 clock-ins and clock-outs per day, and trips with a destination, like the escort company's form.</p></details>
+  <details><summary>How do I sign if drawing with a finger is hard?</summary><p>Type the name in the field below the white frame and tap "Sign by typing".</p></details>
+  <details><summary>When do I have to send the escort-hours report?</summary><p>The escort-hours form says to send it by the 25th of every month and to confirm by phone that it arrived.</p></details>
+  <details><summary>Does the tool work out how many hours I am entitled to?</summary><p>No. It does not determine eligibility, payment or the number of approved hours. Ask the body that handles your case.</p></details>
+  <details><summary>Where is the information saved?</summary><p>Only in the browser on your phone. Signatures are not saved, so you sign again every month.</p></details>
+  <details><summary>Can I send the PDF by WhatsApp?</summary><p>Yes. On a phone that supports sharing files, tap Send and choose email or WhatsApp. Otherwise, download the file and attach it yourself.</p></details>
+</section>
+<!--/seo-txt-->

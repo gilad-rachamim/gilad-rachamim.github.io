@@ -7,7 +7,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var KART = 'https://kartis.gilad4049.workers.dev', YT = 'https://gilad-hub.gilad4049.workers.dev/yt/feed?c=';
-  try { KART = localStorage.getItem('kartis-api') || KART; YT = localStorage.getItem('rav-yt-api') || YT; } catch (e) {}
+  try { KART = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?localStorage.getItem('kartis-api'):null) || KART; YT = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?localStorage.getItem('rav-yt-api'):null) || YT; } catch (e) {}
 
   // ---------- נוסח לפי סוג הדף ----------
   var KINDS = {

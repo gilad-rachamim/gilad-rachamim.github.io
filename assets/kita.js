@@ -6,7 +6,7 @@
   var me = null;
   try { me = JSON.parse(localStorage.getItem('kita-me') || 'null'); } catch (e) {}
   if (!me || !me.code || window.KITA) return;
-  var API = (function () { try { var o = localStorage.getItem('kita-api'); if (o) return o; } catch (e) {} return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8796' : 'https://kelim-kita.gilad4049.workers.dev'; })();
+  var API = (function () { try { var o = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?localStorage.getItem('kita-api'):null); if (o) return o; } catch (e) {} return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8796' : 'https://kelim-kita.gilad4049.workers.dev'; })();
   var PEND = 'kita-pending';
 
   function pend(list) { try { if (list) localStorage.setItem(PEND, JSON.stringify(list.slice(-40))); else return JSON.parse(localStorage.getItem(PEND) || '[]'); } catch (e) { return []; } }

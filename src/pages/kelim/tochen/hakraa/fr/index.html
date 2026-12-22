@@ -1,0 +1,177 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tochen_hakraa_fr",
+ "title": "Lire un texte en hébreu – MP3 | Les outils de Gilad Rahamim",
+ "description": "Lire un texte en hébreu avec une voix naturelle : PDF, Word ou texte collé, voix d'homme ou de femme, jusqu'à x3, MP3. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/tochen-hakraa.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment faire lire un texte en hébreu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez le texte dans la zone ou importez un fichier, choisissez une voix d'homme ou de femme et appuyez sur « Convertir en fichier audio ». Au bout de quelques secondes, vous pouvez écouter.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce vraiment gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription et sans publicité. C'est un projet de bienfaisance.\"}}, {\"@type\": \"Question\", \"name\": \"Quels fichiers peut-on importer ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"PDF (même scanné), Word (docx), fichier texte (TXT) et photos de pages prises avec le téléphone. Vous pouvez aussi coller un texte. Les scans et les images sont lus sur l'appareil avec la voix de l'appareil ; de petites erreurs restent possibles.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on choisir une voix d'homme ou de femme ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Avant la conversion, vous choisissez une voix d'homme ou une voix de femme.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on accélérer la lecture ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le lecteur propose des vitesses de x0,75 à x3. La voix reste naturelle même à grande vitesse.\"}}, {\"@type\": \"Question\", \"name\": \"L'outil fonctionne-t-il avec un lecteur d'écran ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il a été conçu pour les personnes aveugles et malvoyantes : clavier seul, boutons aux noms clairs et messages annoncés par NVDA, JAWS, VoiceOver et TalkBack.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il si le quota quotidien est épuisé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ce qui a déjà été converti est enregistré sur l'appareil. Vous pouvez reprendre le lendemain au même point et, en attendant, écouter le texte avec la voix intégrée de l'appareil.\"}}, {\"@type\": \"Question\", \"name\": \"La lecture est-elle enregistrée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, uniquement sur votre appareil, dans « Mes lectures ». Vous pouvez la réécouter sans reconvertir et la supprimer d'un clic.\"}}]}</script>",
+ "foot": "<script src=\"/assets/hakraa-ocr.js\" defer></script><script src=\"/assets/tochen-hakraa-fr.js\" defer></script><script src=\"/assets/hakraa-tzilum-fr.js\" defer></script>",
+ "og_title": "Lire un texte en hébreu à voix haute – gratuit",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Création de contenu (en hébreu)",
+   "/kelim/tochen/"
+  ],
+  [
+   "Lire un texte en hébreu",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Lire un texte en hébreu avec une voix humaine</h1>
+  <p class="sub">Importez un fichier <bdi>PDF</bdi> ou <bdi>Word</bdi>, ou collez un texte, et obtenez une lecture en hébreu qui ressemble à une vraie personne qui vous lit le texte. Écoutez ici ou téléchargez un fichier <bdi>MP3</bdi>.</p>
+  <p class="hk-free">Gratuit · sans inscription · sans publicité · compatible avec les lecteurs d'écran et utilisable au clavier</p>
+</header>
+<section class="tz" id="tz" aria-labelledby="tz-h">
+  <h2 id="tz-h">Une page dans un livre ? Prenez-la en photo et écoutez</h2>
+  <button type="button" class="tz-big" id="tz-pick">📷<span>Photographier une page et écouter</span></button>
+  <input type="file" id="tz-file" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+  <button type="button" class="tz-btn tz-gal" id="tz-gal">🖼️ Choisir des images ou un fichier sur le téléphone</button>
+  <input type="file" id="tz-galfile" accept="image/*,.pdf,application/pdf" multiple hidden aria-hidden="true" tabindex="-1">
+  <p class="tz-status" id="tz-status" role="status">Appuyez sur le bouton, photographiez la page et validez. La lecture démarre toute seule.</p>
+  <div class="tz-ctl" id="tz-ctl" hidden>
+    <button type="button" class="tz-btn tz-main" id="tz-play">▶ Lire</button>
+    <button type="button" class="tz-btn" id="tz-again">↺ Depuis le début</button>
+    <button type="button" class="tz-btn" id="tz-slow">🐢 Plus lentement</button>
+    <button type="button" class="tz-btn" id="tz-fast">🐇 Plus vite</button>
+  </div>
+  <p class="tz-text" id="tz-text" dir="rtl"></p>
+  <p class="tz-note">Gratuit. La photo reste sur le téléphone. La lecture se fait avec la voix de l'appareil.</p>
+  <a class="tz-full" href="/kelim/tochen/hakraa/fr/">Vers la page complète de lecture</a>
+</section>
+<div class="tool hk" id="hk-app">
+  <section class="hk-step" aria-labelledby="hk-s1">
+    <h2 id="hk-s1">1. Le texte à lire</h2>
+    <div class="hk-row">
+      <button type="button" class="btn btn-gold" id="hk-pick">Importer un fichier ou des images</button>
+      <button type="button" class="btn btn-line" id="hk-cam">📷 Photographier une page</button>
+      <input type="file" id="hk-camfile" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="hk-file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" multiple hidden aria-hidden="true" tabindex="-1">
+      <span class="hk-fname" id="hk-fname"></span>
+    </div>
+    <p class="note">PDF (même scanné), Word, texte, ou photos de pages depuis votre galerie. Les scans et les images sont lus sur votre appareil.</p>
+    <label for="hk-src">Ou collez le texte ici :</label>
+    <textarea id="hk-src" class="hk-src" rows="6" dir="auto"></textarea>
+    <p class="hk-count" id="hk-count" aria-live="off"></p>
+  </section>
+
+  <fieldset class="hk-step">
+    <legend>2. Qui lit</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="m" checked> Voix d'homme</label>
+      <label class="hk-opt"><input type="radio" name="hk-voice" value="f"> Voix de femme</label>
+    </div>
+  </fieldset>
+
+  <fieldset class="hk-step">
+    <legend>3. Ce qu'il faut lire</legend>
+    <div class="hk-opts">
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="full" checked> Lecture intégrale, mot à mot</label>
+      <label class="hk-opt"><input type="radio" name="hk-mode" value="skira"> Bref résumé audio du document</label>
+    </div>
+  </fieldset>
+
+  <div class="hk-go-row">
+    <button type="button" class="btn btn-gold hk-go" id="hk-go">Convertir en fichier audio</button>
+    <button type="button" class="btn btn-line" id="hk-stop" hidden>Arrêter la conversion</button>
+    <button type="button" class="btn btn-line" id="hk-device" hidden>Lire avec la voix de l'appareil</button>
+  </div>
+  <p class="hk-status" id="hk-status" role="status" aria-live="polite"></p>
+  <progress class="hk-prog" id="hk-prog" max="100" value="0" hidden aria-label="Progression de la conversion"></progress>
+  <p class="hk-prog-t" id="hk-prog-t"></p>
+
+  <section class="hk-player" id="hk-player" hidden aria-labelledby="hk-p-h">
+    <h2 id="hk-p-h">Le lecteur</h2>
+    <p class="hk-title" id="hk-title"></p>
+    <audio id="hk-audio" preload="auto"></audio>
+    <div class="hk-ctl">
+      <button type="button" class="btn btn-gold hk-play" id="hk-play" aria-pressed="false">▶ Lecture</button>
+      <button type="button" class="btn btn-line" id="hk-back">Reculer de 15 secondes</button>
+      <button type="button" class="btn btn-line" id="hk-fwd">Avancer de 15 secondes</button>
+      <button type="button" class="btn btn-line" id="hk-prev">Chapitre précédent</button>
+      <button type="button" class="btn btn-line" id="hk-next">Chapitre suivant</button>
+    </div>
+    <div class="hk-row">
+      <label class="hk-rate-l" for="hk-rate">Vitesse de lecture</label>
+      <select id="hk-rate" class="hk-rate">
+        <option value="0.75">Lent, x0,75</option>
+        <option value="1" selected>Normal, x1</option>
+        <option value="1.25">x1,25</option>
+        <option value="1.5">x1,5</option>
+        <option value="2">x2</option>
+        <option value="2.5">x2,5</option>
+        <option value="3">x3</option>
+      </select>
+      <button type="button" class="btn btn-gold" id="hk-dl">Télécharger en MP3</button>
+    </div>
+    <p class="hk-where" id="hk-where"></p>
+    <div id="hk-ch-box" hidden>
+      <h3 id="hk-ch-h">Chapitres</h3>
+      <ol class="hk-chapters" id="hk-chapters" aria-labelledby="hk-ch-h"></ol>
+    </div>
+    <button type="button" class="btn btn-line btn-sm" id="hk-showtext" aria-expanded="false" aria-controls="hk-text">Afficher le texte lu</button>
+    <div class="hk-text" id="hk-text" hidden dir="auto" tabindex="0" aria-label="Le texte lu"></div>
+  </section>
+
+  <section class="hk-step" id="hk-mine-box" hidden aria-labelledby="hk-m-h">
+    <h2 id="hk-m-h">Mes lectures</h2>
+    <p class="note">Elles sont enregistrées uniquement sur cet appareil. Ouvrez-les et reprenez l'écoute là où vous vous étiez arrêté.</p>
+    <ul class="hk-mine" id="hk-mine"></ul>
+  </section>
+
+  <details class="hk-embed-box">
+    <summary>Intégrer l'outil à votre site (associations, bibliothèques et institutions)</summary>
+    <p class="note">Copiez cette ligne dans une page de votre site et l'outil y apparaît tel quel : gratuit, sans inscription et sans publicité.</p>
+    <label for="hk-embed-code" class="sr">La ligne d'intégration</label>
+    <textarea id="hk-embed-code" class="hk-embed-code" rows="3" readonly></textarea>
+    <button type="button" class="btn btn-line btn-sm" id="hk-embed-copy">Copier la ligne</button>
+  </details>
+  <p class="hk-by">L'outil de <a class="gold" href="https://hakelim.com/kelim/tochen/hakraa/" target="_blank" rel="noopener">Le projet d'outils de Gilad Rahamim</a> – gratuit, pour tous.</p>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Lire un texte en hébreu, comme si quelqu'un vous faisait la lecture</h2>
+  <p>Pendant des années, faire lire un texte en hébreu par une machine donnait une voix métallique, difficile à écouter plus d'une minute. Aujourd'hui, on peut obtenir une lecture qui ressemble à une voix humaine : avec une respiration, une accentuation juste et des pauses au bon endroit. Cette page le fait pour tout texte : lettre, article, résumé, brochure de cours ou livre entier.</p>
+  <h3>À qui s'adresse la lecture de texte</h3>
+  <p>Aux personnes aveugles ou malvoyantes qui veulent entendre un document sans demander à quelqu'un de le lire. Aux étudiants qui préfèrent écouter leurs cours sur le trajet vers l'université. À ceux qui ont du mal à lire ou dont les yeux fatiguent devant un écran. Aux nouveaux immigrants qui comprennent mieux l'hébreu parlé que l'hébreu écrit. Et à tous ceux qui veulent écouter un long article en conduisant, en marchant ou en faisant la vaisselle.</p>
+  <h3>Quelle différence avec la lecture ordinaire du téléphone</h3>
+  <p>Chaque téléphone et chaque ordinateur possède une voix intégrée qui lit le texte, et elle convient pour une ligne ou deux. Sur un long texte, elle fatigue : la même mélodie à chaque phrase, et des erreurs de prononciation sur les mots sans voyelles (nikoud). La voix humaine proposée ici comprend la phrase entière et lit donc plus correctement les mots qui s'écrivent de la même façon mais se prononcent différemment.</p>
+  <h3>Comment ça marche, étape par étape</h3>
+  <p>Importez un fichier PDF, Word ou TXT, ou collez un texte dans la zone. Choisissez une voix d'homme ou de femme, puis appuyez sur « Convertir en fichier audio ». Le texte est découpé en courts passages, et chacun devient un fichier audio. Dès le premier passage, au bout de quelques secondes, vous pouvez appuyer sur « Lecture » et commencer à écouter pendant que la conversion continue en arrière-plan. À la fin, vous téléchargez l'ensemble en un seul fichier MP3.</p>
+  <h3>Une voix humaine, pas un robot</h3>
+  <p>La lecture est produite par un nouveau moteur vocal qui comprend la phrase avant de la prononcer : il marque une pause à la virgule, baisse la voix à la fin d'une phrase et prend un ton interrogatif devant un point d'interrogation. On dirait quelqu'un assis à côté de vous qui vous fait la lecture, et non une suite mécanique de mots. Vous pouvez choisir entre une voix d'homme et une voix de femme, et en changer à chaque document.</p>
+  <h3>Vitesse : de lente à trois fois plus rapide</h3>
+  <p>Le lecteur propose plusieurs vitesses : lent, normal, x1,25, x1,5, x2, x2,5 et x3. La voix garde la même hauteur même en accéléré, elle ne ressemble donc pas à un dessin animé. Ceux qui ont l'habitude d'écouter vite, comme les utilisateurs expérimentés de lecteurs d'écran, peuvent parcourir un document entier en trois fois moins de temps. La vitesse choisie est mémorisée pour la fois suivante.</p>
+  <h3>Long livre, chapitres et reprise là où vous vous étiez arrêté</h3>
+  <p>Lorsque l'outil repère des titres comme « Premier chapitre », « Introduction » ou « Résumé » (écrits en hébreu), il en tire une liste de chapitres et vous pouvez aller directement à l'un d'eux. La progression s'affiche en pourcentage, et le lecteur d'écran n'annonce une mise à jour que tous les dix pour cent pour ne pas déranger. Ce qui a été converti est enregistré sur l'appareil dans « Mes lectures » : fermez la page, revenez demain et reprenez l'écoute à la seconde près.</p>
+  <h3>Accessible aux personnes aveugles et malvoyantes</h3>
+  <p>L'outil a été conçu dès le départ pour les personnes qui ne voient pas l'écran. Chaque bouton est un vrai bouton avec un nom clair, tout se commande au clavier seul avec Tab, Espace et Entrée, et les messages d'état sont annoncés automatiquement par NVDA, JAWS, VoiceOver et TalkBack. Les boutons sont grands, le contraste est élevé, et rien ne bouge ni ne clignote. La page respecte la norme israélienne d'accessibilité 5568 et les WCAG 2.2 de niveau AA, comme précisé dans la<a class="gold" href="/kelim/negishut/">déclaration d'accessibilité (en hébreu)</a>.</p>
+  <h3>Un bref résumé audio, avant de tout écouter</h3>
+  <p>On veut parfois d'abord savoir ce que contient le document. Choisissez « Bref résumé audio du document » : l'outil prépare en hébreu simple un résumé d'une ou deux minutes et vous le lit : de quel document il s'agit, les points principaux et la conclusion. Vous décidez ensuite d'écouter ou non le document complet.</p>
+  <h3>Confidentialité, prix et quota</h3>
+  <p>L'outil est gratuit, sans inscription et sans publicité. Le fichier lui-même est lu dans votre navigateur et n'est envoyé nulle part. Seul le texte est transmis, passage après passage, au serveur vocal de Google pour être transformé en voix, et il n'est pas conservé chez nous ; il vaut donc mieux ne pas importer de document confidentiel. La voix humaine dispose d'un quota quotidien partagé entre tous les utilisateurs. Lorsqu'il est épuisé, ce qui a déjà été converti reste enregistré, vous pouvez reprendre le lendemain au même point et, en attendant, écouter avec la voix intégrée de l'appareil. Tous les détails figurent sur la<a class="gold" href="/kelim/pratiut/">page de confidentialité (en hébreu)</a>.</p>
+  <h3>Lire un PDF scanné et des photos du téléphone</h3>
+  <p>Vous recevez des pages scannées, ou vous avez un livre imprimé ? Importez le PDF scanné, choisissez plusieurs images dans la galerie ou photographiez page après page. L'outil redresse une page couchée sur le côté, sépare un scan de deux pages et les lit dans l'ordre. La lecture commence après la première page, les autres sont traitées en arrière-plan. Tout se passe sur votre appareil, avec la voix de l'appareil. Photographiez de près et avec un bon éclairage ; de petites erreurs de reconnaissance restent possibles.</p>
+  <h3>Intégrer l'outil à votre site</h3>
+  <p>Une association, une bibliothèque, un établissement d'enseignement ou une collectivité qui souhaite offrir la lecture audio à son public peut intégrer gratuitement l'outil à son site avec une seule ligne de code. Plus bas dans l'outil, appuyez sur « Intégrer l'outil à votre site » et copiez la ligne.</p>
+  <h3>D'autres outils utiles</h3>
+  <p><a class="gold" href="/kelim/tamlul/fr/">Transcrire des enregistrements en texte</a> – le sens inverse : de la voix à l'écrit · <a class="gold" href="/kelim/tochen/tirgum/mismachim/">Traduire des documents (en hébreu)</a> – puis écouter la traduction en hébreu · <a class="gold" href="/kelim/tochen/tirgum/koli/">Traduction vocale (en hébreu)</a> · <a class="gold" href="/kelim/tochen/">Tous les outils de création de contenu (en hébreu)</a> · <a class="gold" href="/kelim/">Tous les outils du projet (en hébreu)</a></p>
+  <h3>Autres pages de lecture</h3>
+  <p><a class="gold" href="/kelim/tochen/hakraa/tekst-ledibur/fr/">Transformer un texte en parole en hébreu</a> · <a class="gold" href="/kelim/tochen/hakraa/makri-tekstim/">Lecteur de textes (en hébreu)</a> · <a class="gold" href="/kelim/tochen/hakraa/kraynut/fr/">Voix off IA en hébreu</a> · <a class="gold" href="/kelim/tochen/hakraa/pdf/">Lecture de PDF (en hébreu)</a> · <a class="gold" href="/kelim/tochen/hakraa/sfarim-muklatim/">Livre audio à partir de n'importe quel fichier (en hébreu)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment faire lire un texte en hébreu ?</summary><p>Collez le texte dans la zone ou importez un fichier, choisissez une voix d'homme ou de femme et appuyez sur « Convertir en fichier audio ». Au bout de quelques secondes, vous pouvez écouter.</p></details>
+  <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. Gratuit, sans inscription et sans publicité. C'est un projet de bienfaisance.</p></details>
+  <details><summary>Quels fichiers peut-on importer ?</summary><p>PDF (même scanné), Word (docx), fichier texte (TXT) et photos de pages prises avec le téléphone. Vous pouvez aussi coller un texte. Les scans et les images sont lus sur l'appareil avec la voix de l'appareil ; de petites erreurs restent possibles.</p></details>
+  <details><summary>Peut-on choisir une voix d'homme ou de femme ?</summary><p>Oui. Avant la conversion, vous choisissez une voix d'homme ou une voix de femme.</p></details>
+  <details><summary>Peut-on accélérer la lecture ?</summary><p>Oui. Le lecteur propose des vitesses de x0,75 à x3. La voix reste naturelle même à grande vitesse.</p></details>
+  <details><summary>L'outil fonctionne-t-il avec un lecteur d'écran ?</summary><p>Oui. Il a été conçu pour les personnes aveugles et malvoyantes : clavier seul, boutons aux noms clairs et messages annoncés par NVDA, JAWS, VoiceOver et TalkBack.</p></details>
+  <details><summary>Que se passe-t-il si le quota quotidien est épuisé ?</summary><p>Ce qui a déjà été converti est enregistré sur l'appareil. Vous pouvez reprendre le lendemain au même point et, en attendant, écouter le texte avec la voix intégrée de l'appareil.</p></details>
+  <details><summary>La lecture est-elle enregistrée ?</summary><p>Oui, uniquement sur votre appareil, dans « Mes lectures ». Vous pouvez la réécouter sans reconvertir et la supprimer d'un clic.</p></details>
+</section>

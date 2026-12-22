@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "avoda_misrot_en",
+ "title": "Job Boards in Israel: Track Every Application You Send | Gilad Rachamim's tools",
+ "description": "Job boards in Israel: keep one simple list of every job you applied to, with the date, source, status and next step. Free, saved on your phone.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/avoda.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I keep track of the resumes I sent?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Record each job with its date, position and status, and update it when they get back to you. In this tool it takes half a minute per job.\"}}, {\"@type\": \"Question\", \"name\": \"Can I get a reminder to follow up on a job?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Write a next step and a date, and add a reminder in Google Calendar.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send the list to someone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on WhatsApp or by copying it, for example to an employment counselor.\"}}, {\"@type\": \"Question\", \"name\": \"Do you save the list?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"How do I avoid forgetting where I sent my resume?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Record each job with its date, status and next step. The list shows what is waiting for a reply and what you need to do.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/avoda-misrot-en.js\" defer></script>",
+ "og_title": "Job application tracker – never lose an application",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Work and job search",
+   "/kelim/avoda/en/"
+  ],
+  [
+   "Job tracker",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Job boards in Israel: where did I send my resume?</h1>
+  <p class="sub">"Did I send it there? When? Who spoke to me?" Every job you apply to goes here in two lines, with its status and next step. When they call, it is all in front of you.</p>
+</header>
+<div class="tool">
+  <div class="av-note" id="mi-demo" hidden><span>This is an example, so you can see how it looks. When you add your first job, the example is deleted.</span><button class="btn btn-line btn-sm" type="button" id="mi-demo-x">Delete the example</button></div>
+  <form class="k-form" id="mi-form" novalidate>
+    <div class="av-two">
+      <div class="field"><label for="mi-at">Where? <span class="opt">(the company or place)</span></label><input id="mi-at" type="text" maxlength="60" placeholder="Factory, store, office…"></div>
+      <div class="field"><label for="mi-role">What position?</label><input id="mi-role" type="text" maxlength="60" placeholder="Warehouse worker"></div>
+    </div>
+    <div class="av-two">
+      <div class="field"><label for="mi-date">When did I send it?</label><input id="mi-date" type="date"></div>
+      <div class="field"><label for="mi-st">What is the status?</label><select id="mi-st"></select></div>
+    </div>
+    <div class="field"><label for="mi-src">Where did I hear about the job? <span class="opt">(optional)</span></label><input id="mi-src" type="text" maxlength="60">
+      <div class="av-chips" id="mi-chips"><button type="button">Job board</button><button type="button">A friend recommended it</button><button type="button">WhatsApp group</button><button type="button">Employment Service</button><button type="button">Sign or ad</button><button type="button">I approached them directly</button></div></div>
+    <div class="field"><label for="mi-who">Contact person <span class="opt">(optional)</span></label><input id="mi-who" type="text" maxlength="60" placeholder="Sarit, HR, 08-0000000"></div>
+    <div class="field"><label for="mi-note">Notes <span class="opt">(optional)</span></label><textarea id="mi-note" maxlength="500" placeholder="They asked me to bring a reference from my previous job"></textarea></div>
+    <div class="av-two">
+      <div class="field"><label for="mi-next">Next step <span class="opt">(optional)</span></label><input id="mi-next" type="text" maxlength="120" placeholder="Call to ask if they received it"></div>
+      <div class="field"><label for="mi-due">By when? <span class="opt">(optional)</span></label><input id="mi-due" type="date"></div>
+    </div>
+    <button class="btn btn-gold" type="submit">Add to the list</button>
+    <p class="res" id="mi-msg" aria-live="polite"></p>
+  </form>
+  <div class="av-sum" id="mi-sum"></div>
+  <section class="av-sec" id="mi-wait-s"><h2>Waiting for me</h2><div id="mi-wait"></div></section>
+  <section class="av-sec"><h2>All jobs</h2><div id="mi-list"></div></section>
+  <div class="av-tools">
+    <a class="btn btn-gold btn-sm" href="#" id="mi-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the whole list</a>
+    <button class="btn btn-line btn-sm" type="button" id="mi-copy">Copy</button>
+  </div>
+  <p class="disclaimer">The list helps you remember and stay organized. It gives no advice on salary or workers' rights. If you are in vocational rehabilitation, ask whoever is handling your case. Everything is saved only on this phone.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Job boards in Israel: track where you sent your resume, when, its status and the next step. Free, saved on your phone:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A tracker for the resumes you've sent</h2>
+  <p>Job seekers send dozens of resumes, and a week later no longer remember where. Someone calls from some company, and you have no idea which position it is about. Here every job is recorded in two lines, with its status and next step.</p>
+  <h3>What gets recorded</h3>
+  <p>Where, what position, when you sent it and where you heard about the job (job board, friend, WhatsApp group, Employment Service). Later you update the status: sent, they got back to me, interview, waiting for reply, got the job.</p>
+  <h3>Waiting for me</h3>
+  <p>Jobs with a next step and a due date appear at the top, under "Waiting for me", and you can add a reminder in Google Calendar. When they call, it is all in front of you.</p>
+  <p>More for your job search: <a class="gold" href="/kelim/avoda/korot/en/">Free CV</a>. The list gives no advice on salary or workers' rights, and is saved only on your phone.</p>
+  <h3>How to use it</h3>
+  <p>For each job, record where, what position, when you sent it, its status and where you heard about it. You can add a contact person, notes and the next step with a due date, for example "call to check" by Thursday. The list is saved on your phone.</p>
+  <h3>When they call you</h3>
+  <p>A recruiter calls and asks, "Did you send us an application for...?" Open the list, find the company, and you immediately see which position, when you sent it and what you wrote in the notes. The call starts on the right foot.</p>
+  <h3>Job search tips</h3>
+  <p>If a job you applied to has not answered, it is worth following up after a week to ten days. Keep a copy of the resume you sent for each job. And notice where the replies come from: if friends' recommendations bring more interviews than job boards, put your effort there.</p>
+  <h3>Why it is free</h3>
+  <p>Gilad Rachamim's tools are built as a chesed (kindness): no payment, no ads and no sign-up, so that everyone can use them. If you want to help, send the page to a friend it could help. Missing a tool? You can <a class="gold" href="/kelim/bakasha/en/">ask for a new tool</a>.</p>
+</section>
+<section class="k-sec"><h2>Using several job boards in Israel at once</h2><p>Many job seekers apply through more than one place: job boards such as AllJobs and Drushim, LinkedIn, WhatsApp groups, the Employment Service and friends. Each keeps its own history, or none at all. One list of your own brings them together. After you send an application, add it here and note where you found the job, so you can see at a glance what you have already applied to and avoid sending twice to the same employer. Before an interview, reread your notes and the next step you wrote down.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I keep track of the resumes I sent?</summary><p>Record each job with its date, position and status, and update it when they get back to you. In this tool it takes half a minute per job.</p></details>
+  <details><summary>Can I get a reminder to follow up on a job?</summary><p>Yes. Write a next step and a date, and add a reminder in Google Calendar.</p></details>
+  <details><summary>Can I send the list to someone?</summary><p>Yes, on WhatsApp or by copying it, for example to an employment counselor.</p></details>
+  <details><summary>Do you save the list?</summary><p>No. It is saved only on your phone.</p></details>
+  <details><summary>How do I avoid forgetting where I sent my resume?</summary><p>Record each job with its date, status and next step. The list shows what is waiting for a reply and what you need to do.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

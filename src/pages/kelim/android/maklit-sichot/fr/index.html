@@ -1,0 +1,297 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "android_maklit_fr",
+ "title": "Enregistreur d'appel Android gratuit, sans annonce à l'autre",
+ "description": "Enregistreur d'appel Android gratuit qui rend muette l'annonce d'enregistrement de Google. Testé sur Redmi Note 14 et Galaxy S26. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><link rel=\"stylesheet\" href=\"/assets/android-sicha.css\"><style>.mk-dl{border:1px solid var(--gold);border-radius:16px;padding:1rem;margin:.6rem 0}.mk-dl .btn{width:100%;justify-content:center}.mk-meta{font-size:.92rem;line-height:1.8;margin:.6rem 0 0}.mk-sha{display:block;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;word-break:break-all;border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem;margin:.3rem 0}.mk-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:.6rem 0}.mk-shots figure{margin:0;text-align:center}.mk-shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}.mk-shots figure.mk-empty img{display:none}.mk-shots figure.mk-empty::before{content:'Capture à venir';display:flex;align-items:center;justify-content:center;aspect-ratio:9/19;border:2px dashed var(--line);border-radius:14px;opacity:.7;font-size:.9rem}.mk-shots figcaption{font-size:.88rem;margin-top:.35rem;line-height:1.5}.mk-tw{overflow-x:auto;margin:.6rem 0}.mk-t{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.5}.mk-t th,.mk-t td{border:1px solid var(--line);padding:.5rem .55rem;text-align:start;vertical-align:top}.mk-t th{color:var(--cream)}.mk-t thead th{background:rgba(255,255,255,.05)}.mk-ok{color:#8fd49a}.mk-no{color:#f0a294}.mk-mid{color:var(--gold-hi,#dcbb74)}.mk-ver{display:inline-block;border:1px solid #8fd49a;color:#8fd49a;border-radius:999px;padding:.25rem .85rem;font-size:.92rem;line-height:1.5;margin:.6rem 0 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"L'autre personne entend-elle que l'appel est enregistré ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L'application elle-même ne fait entendre aucune annonce et aucun bip. Et quand on enregistre avec le bouton du composeur de Google, le moteur silencieux rend muette l'annonce « l'appel est enregistré » – testé sur Redmi Note 14.\"}}, {\"@type\": \"Question\", \"name\": \"Comment supprimer l'annonce « l'appel est désormais enregistré » sur Xiaomi ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Installez l'enregistreur d'appels, puis Paramètres ← Paramètres supplémentaires ← Langues et saisie ← Synthèse vocale ← Moteur préféré ← « מקליט שיחות – שקט ». Désormais, quand vous appuyez sur « Enregistrer » dans le composeur, l'annonce ne s'entend plus.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le bouton d'enregistrement du composeur est-il grisé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans le composeur de Google, le bouton ne s'allume qu'après la réponse de l'autre. Attendez la réponse puis appuyez. Il faut appuyer à nouveau à chaque appel.\"}}, {\"@type\": \"Question\", \"name\": \"Les deux côtés sont-ils enregistrés même avec des écouteurs ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, avec l'enregistrement du composeur (niveau A) et en mode Shizuku (niveau B), car les deux enregistrent la ligne de l'appel. Avec l'enregistrement par microphone seul, des écouteurs ne laissent capter que votre voix.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il après un redémarrage du téléphone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le moteur silencieux reste sélectionné. Shizuku s'arrête, et tant que vous ne l'ouvrez pas et n'appuyez pas sur « Démarrer », les appels sont enregistrés par le microphone seulement. L'enregistreur envoie une notification pour le rappeler.\"}}, {\"@type\": \"Question\", \"name\": \"Le moteur silencieux rend-il muettes d'autres choses ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Il rend muette toute lecture qui utilise le moteur vocal du système, par exemple la lecture de texte. Besoin de la lecture ? Choisissez à nouveau le moteur de Google sur le même écran.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi l'autre s'entend-il faiblement sur l'enregistrement ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cela n'arrive qu'avec l'enregistrement par microphone : quand le téléphone est à l'oreille, la voix de l'autre sort du petit haut-parleur près de l'oreille, et le microphone la capte faiblement. En haut-parleur, elle est bien captée. Avec des écouteurs ou en Bluetooth, elle n'est pas captée – pour cela, il y a les niveaux A et B.\"}}, {\"@type\": \"Question\", \"name\": \"Que sont les paramètres restreints, et pourquoi les autoriser ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Depuis Android 13, une application installée depuis un fichier et non depuis la boutique a besoin d'une autorisation supplémentaire avant qu'on puisse lui activer un service d'accessibilité. Paramètres ← Applications ← מקליט שיחות ← les trois points ← Autoriser les paramètres restreints.\"}}, {\"@type\": \"Question\", \"name\": \"L'application envoie-t-elle les enregistrements sur Internet ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. L'application n'a aucune autorisation Internet. Les enregistrements sont sauvegardés uniquement sur le téléphone. Ce n'est que lorsque vous appuyez sur « לתמלל ולסכם » (transcrire et résumer) que l'enregistrement s'ouvre dans le journal des appels du site, selon votre choix.\"}}, {\"@type\": \"Question\", \"name\": \"Où sont sauvegardés les enregistrements ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans le dossier Recordings/Maklit Sichot de la mémoire du téléphone, en fichier m4a avec le nom du contact ou le numéro, la date et l'heure.\"}}, {\"@type\": \"Question\", \"name\": \"Enregistre-t-il aussi les appels WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Avec Shizuku, il enregistre les deux côtés d'un appel WhatsApp, aussi bien à l'oreille qu'en haut-parleur (en appel vidéo) (testé sur Galaxy S26 en version 1.3.2), et l'enregistrement est sauvegardé au nom du contact (testé sur Galaxy S26 en version 1.3.4). Sans Shizuku, c'est expérimental, par le microphone seulement, et l'autre ne s'entend bien qu'en haut-parleur.\"}}, {\"@type\": \"Question\", \"name\": \"L'application est-elle vérifiée par Google ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, en ce sens : le développeur a passé la vérification d'identité de Google, et l'application est inscrite chez Google avec sa clé de signature (vérification des développeurs Android). Cela ne veut pas dire que Google a examiné l'application, mais que l'on sait qui l'a publiée. Quand Android commencera en 2027 à bloquer l'installation de fichiers de développeurs non vérifiés, cet enregistreur continuera à s'installer normalement.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi l'application n'est-elle pas sur la boutique Google ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Google restreint sur sa boutique les applications qui enregistrent les appels via un service d'accessibilité. Elle arrive donc sous forme de fichier depuis le site, avec une empreinte SHA-256 pour vérifier que le fichier n'a pas été modifié. Le fichier est signé avec une clé inscrite à la vérification des développeurs de Google.\"}}, {\"@type\": \"Question\", \"name\": \"A-t-on le droit d'enregistrer un appel sans que l'autre le sache ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Selon la loi israélienne sur les écoutes secrètes, 5739-1979, il est permis d'enregistrer un appel auquel vous participez. Il est interdit d'enregistrer la conversation d'autres personnes. Ceci est une information générale et non un conseil juridique.\"}}, {\"@type\": \"Question\", \"name\": \"C'est gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription, sans publicité et sans limite.\"}}]}</script>",
+ "foot": "<script>(function(){var inApp=false;try{if(sessionStorage.getItem('mk-inapp')==='1')inApp=true;}catch(e){}try{if(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches))inApp=true;}catch(e){}if((document.referrer||'').indexOf('android-app://')===0)inApp=true;if(navigator.standalone)inApp=true;if(inApp){try{sessionStorage.setItem('mk-inapp','1');}catch(e){}}var go=document.getElementById('mk-go'),br=document.getElementById('mk-browser');if(!go||!br)return;if(inApp){go.hidden=true;br.hidden=false;var c=document.getElementById('mk-copy');if(c)c.addEventListener('click',function(){var u=location.origin+location.pathname;try{navigator.clipboard.writeText(u);c.textContent='Lien copié ✓';}catch(e){prompt('Copiez le lien :',u);}});}else{var a=document.getElementById('mk-apk');a.href=a.getAttribute('data-href');go.hidden=false;br.hidden=true;a.addEventListener('click',function(){try{window.toolUsed&&window.toolUsed('maklit',{how:'download'});}catch(e){}});}document.querySelectorAll('.mk-shots img').forEach(function(i){function e(){i.closest('figure').classList.add('mk-empty');}if(i.complete&&!i.naturalWidth)e();else i.addEventListener('error',e);});})();</script>",
+ "og_title": "Enregistreur d'appel Android – sans l'annonce « appel enregistré », gratuit",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "כלים לאנדרואיד",
+   "/kelim/android/"
+  ],
+  [
+   "Enregistreur d'appel",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Enregistreur d'appel Android – sans l'annonce « l'appel est enregistré »</h1>
+  <p class="sub">Sur beaucoup de téléphones, quand on appuie sur « Enregistrer » dans le composeur de Google, les deux interlocuteurs entendent une voix annoncer « l'appel est désormais enregistré » (en hébreu : « <span lang="he" dir="rtl">השיחה מוקלטת מעכשיו</span> »). Cet enregistreur d'appels rend l'annonce muette, ou enregistre lui-même sans annonce ni bip. Une petite application Android, gratuite, sans inscription, sans publicité et sans aucun accès à Internet : les enregistrements restent uniquement sur votre téléphone. L'application est en hébreu. Testée réellement sur<b>Redmi Note 14</b> et sur<b>Galaxy S26</b>. Et il y a aussi un premier essai pour les appels <a class="gold" href="#mk-wa">WhatsApp et Telegram</a>.</p>
+  <p class="mk-ver">✓ Vérifié par Google – inscrit à la vérification des développeurs Android</p>
+</header>
+
+<section class="k-sec" aria-labelledby="mk-why">
+  <h2 id="mk-why">Pourquoi un enregistreur d'appels de plus</h2>
+  <p>Sur la plupart des téléphones vendus en Israël, hors Samsung, le composeur est « Téléphone » de Google. Même quand il a un bouton d'enregistrement, Google fait entendre aux deux interlocuteurs une annonce indiquant que l'appel est enregistré, et aucun réglage ne permet de la désactiver. C'est le cas sur Xiaomi, Redmi et Poco (par exemple le Redmi Note 14), sur Pixel, Motorola et OnePlus. Celui qui veut garder une trace d'un appel avec un assureur, une banque, un fournisseur ou un artisan, sans que l'appel commence par « l'appel est enregistré », reste sans solution. C'est pour cela que j'ai créé cet enregistreur d'appels.</p>
+  <ul class="k-list">
+    <li><b>Rend muette l'annonce « l'appel est enregistré ».</b> Sur un téléphone avec le composeur de Google, l'application ajoute un « moteur vocal silencieux ». Le composeur essaie de lire l'annonce, mais il ne sort que du silence. Testé sur Redmi Note 14 : aucune annonce entendue.</li>
+    <li><b>Les deux côtés, même avec des écouteurs.</b> L'enregistrement du composeur capte la ligne elle-même. Sur d'autres téléphones, on peut enregistrer la ligne avec Shizuku (testé sur Galaxy S26).</li>
+    <li><b>Un nom clair pour chaque fichier.</b> Nom du contact ou numéro, date et heure.</li>
+    <li><b>Confidentialité totale.</b> Elle n'a pas l'autorisation Internet. Elle ne peut envoyer aucun enregistrement nulle part.</li>
+  </ul>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-tiers">
+  <h2 id="mk-tiers">Trois façons d'enregistrer : laquelle vous convient ?</h2>
+  <p>L'enregistreur d'appels fonctionne sur trois niveaux. Chaque téléphone obtient le meilleur résultat possible :</p>
+  <div class="mk-tw">
+    <table class="mk-t">
+      <thead><tr><th scope="col">Niveau</th><th scope="col">Pour qui</th><th scope="col">Ce qui est capté</th><th scope="col">Ce qu'il faut faire</th><th scope="col">Testé</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A – L'enregistrement du composeur + moteur silencieux</th><td>Téléphone avec le composeur de Google (Xiaomi, Redmi, Poco, Pixel, Motorola)</td><td class="mk-ok">Les deux côtés, même avec des écouteurs</td><td>Choisir une fois « <span lang="he" dir="rtl">מקליט שיחות – שקט</span> » (Enregistreur d'appels – silencieux) comme moteur vocal, et à chaque appel appuyer sur « Enregistrer » après la réponse</td><td class="mk-ok">Redmi Note 14 ✓</td></tr>
+        <tr><th scope="row">B – Shizuku (la ligne de l'appel)</th><td>Tout Android 11 et plus</td><td class="mk-ok">Les deux côtés, même avec des écouteurs, automatiquement</td><td>Un réglage de 5 minutes, et après chaque redémarrage du téléphone, appuyer sur « Démarrer » dans Shizuku</td><td class="mk-ok">Galaxy S26 ✓</td></tr>
+        <tr><th scope="row">C – Microphone</th><td>Tout téléphone, sans aucun réglage supplémentaire</td><td class="mk-mid">Les deux côtés en haut-parleur ; avec des écouteurs, seulement vous</td><td>Rien – enregistre seul chaque appel</td><td class="mk-ok">Tous les téléphones</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ip-why"><b>Vous avez un Samsung ?</b> Vérifiez d'abord l'enregistrement intégré de Samsung : il enregistre les deux côtés automatiquement et sans annonce. Cet enregistreur d'appels est destiné à ceux qui n'ont pas cette option.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-wa">
+  <h2 id="mk-wa">Enregistrement des appels WhatsApp et Telegram</h2>
+  <p>Aujourd'hui, beaucoup d'appels passent par WhatsApp et non par le composeur. WhatsApp et Telegram n'ont aucun bouton d'enregistrement, et Android ne laisse pas les applications enregistrer la ligne d'un appel par Internet. Ce que fait l'enregistreur d'appels aujourd'hui :</p>
+  <ul class="k-list">
+    <li><b>Avec Shizuku (niveau B) : les deux côtés dans un appel WhatsApp, à l'oreille comme en haut-parleur.</b> L'enregistreur d'appels prend la voix de l'autre directement dans ce que WhatsApp fait entendre, et votre voix par le microphone. L'enregistrement démarre et s'arrête seul. Testé lors d'un vrai appel WhatsApp sur Galaxy S26 avec Shizuku, le 19.11.2026 (version 1.3.2), à l'oreille, et lors d'un appel vidéo WhatsApp en haut-parleur (version 1.3.4).</li>
+    <li><b>Important sur Samsung :</b> Après chaque redémarrage du téléphone, il faut relancer Shizuku. Sans cela, l'enregistrement passe seulement par le microphone, et le fichier s'appelle « <span lang="he" dir="rtl">שיחת אינטרנט</span> » (appel Internet) (testé sur Galaxy S26, aussi avec la version de thedjchi).</li>
+    <li><b>Le nom du contact dans le nom du fichier.</b> Lors d'un appel WhatsApp avec Shizuku, l'enregistreur d'appels prend le nom de l'interlocuteur dans la notification de l'appel, et l'enregistrement est sauvegardé à son nom, pour que vous sachiez qui c'est aussi dans le résumé et la transcription. Le nom ne sort pas du téléphone. Testé sur Galaxy S26, le 19.11.2026 (version 1.3.4). Sans Shizuku, le fichier s'appelle « <span lang="he" dir="rtl">שיחת אינטרנט</span> » (appel Internet).</li>
+    <li><b>Sans Shizuku : uniquement par le microphone, et c'est expérimental.</b> En haut-parleur, les deux côtés s'entendent bien. Quand le téléphone est à l'oreille, l'autre s'entend faiblement, et avec des écouteurs il n'est pas capté.</li>
+    <li><b>Sur l'écran principal, activez l'interrupteur « <span lang="he" dir="rtl">שיחות וואטסאפ וטלגרם</span> » (appels WhatsApp et Telegram).</b> Il est conseillé d'écouter l'enregistrement après le premier appel.</li>
+  </ul>
+  <p class="ip-why">Un appel WhatsApp qui doit absolument être conservé aujourd'hui ? Passez en haut-parleur, ou enregistrez avec un second appareil selon la page <a class="gold" href="/kelim/android/hakltat-sichot/">Enregistrement des appels sur Android (en hébreu)</a>.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-get">
+  <h2 id="mk-get">Télécharger l'enregistreur d'appels</h2>
+  <div class="mk-dl">
+    <div id="mk-go" hidden>
+      <a class="btn btn-gold" id="mk-apk" href="#" data-href="/assets/maklit/maklit-sichot-1.3.4.apk" download="maklit-sichot-1.3.4.apk">⬇ Télécharger l'application (version 1.3.4)</a>
+      <p class="mk-meta">Fichier : <b>maklit-sichot-1.3.4.apk</b> · Android uniquement · gratuit<br>Empreinte SHA-256 (pour vérifier que le fichier n'a pas été modifié en route) :<code class="mk-sha" id="mk-sha">fc274cc9cc10d7bb9a14066e9541a8a697fdb62819101506e6e23e7fed8c10ff</code><span class="mk-ok">✓ Inscrit chez Google :</span> L'application et sa clé de signature sont inscrites à la vérification des développeurs Android (Android developer verification).</p>
+    </div>
+    <div id="mk-browser">
+      <p><b>Ouvrez la page dans un navigateur pour télécharger.</b> Le fichier de l'application se télécharge depuis le site dans un navigateur (Chrome), pas depuis l'application des outils.</p>
+      <p class="mk-meta">L'adresse : <b dir="ltr">hakelim.com/kelim/android/maklit-sichot/</b></p>
+      <button class="btn btn-line btn-sm" id="mk-copy" type="button">Copier le lien</button>
+    </div>
+  </div>
+  <p class="ip-why">Pas d'Android ? Sur iPhone, il existe une autre méthode : <a class="gold" href="/kelim/iphone/hakltat-sichot/">Enregistrement des appels sur iPhone (en hébreu)</a>.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-shots-h">
+  <h2 id="mk-shots-h">À quoi ça ressemble</h2>
+  <div class="mk-shots">
+    <figure><img src="/assets/maklit/shot-1.png" alt="Écran d'accueil de l'enregistreur d'appels : ce qu'il faut savoir à l'avance" width="360" height="780" loading="lazy"><figcaption>Étape 1 : ce qui est capté et ce qui ne l'est pas</figcaption></figure>
+    <figure><img src="/assets/maklit/shot-2.png" alt="Écran des autorisations de l'enregistreur d'appels, toutes accordées" width="360" height="780" loading="lazy"><figcaption>Étape 2 : les autorisations</figcaption></figure>
+    <figure><img src="/assets/maklit/shot-3.png" alt="Explication de la raison pour laquelle l'enregistreur d'appels a besoin du service d'accessibilité" width="360" height="780" loading="lazy"><figcaption>Étape 3 : le service d'accessibilité</figcaption></figure>
+    <figure><img src="/assets/maklit/shot-4.png" alt="Écran de la batterie : pour que le téléphone ne coupe pas l'enregistreur" width="360" height="780" loading="lazy"><figcaption>Étape 4 : batterie sans restriction</figcaption></figure>
+  </div>
+</section>
+
+<!--demo-->
+
+<section class="k-sec" aria-labelledby="mk-install">
+  <h2 id="mk-install">Guide d'installation – étape par étape</h2>
+  <div class="ip-block">
+    <h3>1. Télécharger et installer</h3>
+    <ol class="ip-steps">
+      <li>Appuyez sur le bouton de téléchargement ci-dessus, dans le navigateur Chrome du téléphone.</li>
+      <li>Ouvrez le fichier téléchargé (depuis la notification, ou depuis « Téléchargements »).</li>
+      <li>Si le message « Pour votre sécurité, votre téléphone n'est pas autorisé à installer des applications de cette source » apparaît : appuyez sur <b>Paramètres</b> ← activez <b>Autoriser cette source</b> ← revenez et appuyez sur <b>Installer</b>.</li>
+      <li>Si Play Protect pose la question : appuyez sur <b>Plus de détails</b> ← <b>Installer quand même</b>. Il le demande parce que l'application ne vient pas de la boutique.</li>
+    </ol>
+  </div>
+  <div class="ip-block">
+    <h3>2. Autoriser les « paramètres restreints » (Android 13 et plus)</h3>
+    <p class="ip-why">Une application installée depuis un fichier n'obtient pas le service d'accessibilité tant qu'on ne l'y autorise pas. Sans cette étape, l'interrupteur d'accessibilité apparaîtra grisé.</p>
+    <ol class="ip-steps">
+      <li><b>Paramètres</b> ← <b>Applications</b> ← <b><span lang="he" dir="rtl">מקליט שיחות</span> (Enregistreur d'appels)</b>.</li>
+      <li>Appuyez sur <b>⋮</b> (les trois points) en haut ← <b>Autoriser les paramètres restreints</b> (en anglais : Allow restricted settings), et confirmez avec le code de verrouillage ou l'empreinte digitale.</li>
+      <li>Vous ne voyez pas les trois points ? Essayez d'abord d'activer l'accessibilité (étape 3) : vous recevrez un message indiquant que le réglage est restreint, puis revenez ici.</li>
+    </ol>
+  </div>
+  <div class="ip-block">
+    <h3>3. Activer le service d'accessibilité et les autorisations</h3>
+    <ol class="ip-steps">
+      <li>Ouvrez <b><span lang="he" dir="rtl">מקליט שיחות</span> (Enregistreur d'appels)</b> et accordez les autorisations demandées à la première ouverture.</li>
+      <li><b>Paramètres</b> ← <b>Accessibilité</b> ← <b>Applications installées</b> (ou <b>Services téléchargés</b>) ← <b><span lang="he" dir="rtl">מקליט שיחות</span> (Enregistreur d'appels)</b> ← activez.</li>
+    </ol>
+  </div>
+  <div class="ip-block">
+    <h3>4. Les réglages de votre téléphone</h3>
+    <p class="ip-why">Chaque fabricant ajoute ses propres étapes – elles sont dans la partie <a class="gold" href="#mk-phones">Réglages selon votre téléphone</a> ci-dessous. Sur Xiaomi et Redmi, c'est la partie la plus importante.</p>
+  </div>
+  <div class="ip-block">
+    <h3>5. Appel d'essai</h3>
+    <ol class="ip-steps">
+      <li>Appelez un membre de la famille au courant du test, et parlez pendant une demi-minute en haut-parleur.</li>
+      <li>Raccrochez et ouvrez <b><span lang="he" dir="rtl">מקליט שיחות</span> (Enregistreur d'appels)</b>: l'enregistrement est dans la liste ? Vous vous entendez tous les deux ? Parfait.</li>
+      <li>Ça ne marche pas ? Vérifiez que le service d'accessibilité est toujours actif et que la batterie est « Sans restriction ». Dites-moi <a class="gold" href="/kelim/bakasha/">ici (en hébreu)</a> quel téléphone vous avez.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-phones">
+  <h2 id="mk-phones">Réglages selon votre téléphone</h2>
+  <p>Voici les étapes que nous avons apprises en testant de vrais téléphones. Les noms dans les menus peuvent changer un peu d'une version à l'autre.</p>
+  <div class="ip-block">
+    <h3>Xiaomi, Redmi et Poco (HyperOS) – testé sur Redmi Note 14</h3>
+    <ol class="ip-steps">
+      <li><b>Installation :</b> À l'ouverture du fichier, autorisez « l'installation depuis une source inconnue » pour le navigateur ou le gestionnaire de fichiers.</li>
+      <li><b>Débloquer l'accessibilité :</b> Xiaomi bloque l'accessibilité aux applications non installées depuis la boutique. <b>Paramètres</b> ← <b>Applications</b> ← <b><span lang="he" dir="rtl">מקליט שיחות</span> (Enregistreur d'appels)</b> ← <b>⋮</b> ← <b>Autoriser les paramètres restreints</b>. Seulement après : <b>Accessibilité</b> ← <b><span lang="he" dir="rtl">מקליט שיחות</span> (Enregistreur d'appels)</b> ← activez l'interrupteur du haut. Une fenêtre d'avertissement apparaît avec un compte à rebours de 10 secondes – attendez que le bouton s'allume, puis confirmez.</li>
+      <li><b>Pour que le système ne la coupe pas :</b> Sur ce même écran de l'application, activez <b>Démarrage automatique</b> (Autostart), et pour la batterie choisissez <b>Sans restriction</b>.</li>
+      <li><b>Le moteur silencieux (niveau A) :</b> <b>Paramètres</b> ← <b>Paramètres supplémentaires</b> ← <b>Langues et saisie</b> ← <b>Synthèse vocale</b> ← <b>Moteur préféré</b> ← <b><span lang="he" dir="rtl">מקליט שיחות – שקט</span> (Enregistreur d'appels – silencieux)</b>.</li>
+      <li><b>Pendant l'appel :</b> attendez que l'autre réponde, puis appuyez sur <b>Enregistrer</b> dans le composeur. L'annonce ne s'entend pas, et les deux côtés sont captés.</li>
+    </ol>
+    <p class="ip-why">Test réel, 19.11.2026 : sur un Redmi Note 14 avec le composeur de Google, après avoir choisi le moteur silencieux, nous avons appuyé sur « Enregistrer » pendant un appel – et l'annonce « l'appel est enregistré » ne s'est pas fait entendre.</p>
+  </div>
+  <div class="ip-block">
+    <h3>Samsung Galaxy (One UI) – testé sur Galaxy S26</h3>
+    <ol class="ip-steps">
+      <li>D'abord l'enregistreur intégré : application <b>Téléphone</b> ← <b>⋮</b> ← <b>Paramètres</b> ← <b>Enregistrement des appels</b> ← activez <b>Enregistrement automatique des appels</b>. Samsung enregistre les deux côtés, sans annonce.</li>
+      <li>Notre enregistreur d'appels – seulement pour ceux qui n'ont pas cette option dans le composeur. Dans ce cas : <b>Paramètres</b> ← <b>Applications</b> ← <b><span lang="he" dir="rtl">מקליט שיחות</span> (Enregistreur d'appels)</b> ← <b>Batterie</b> ← <b>Sans restriction</b>, et Shizuku (niveau B) est recommandé pour capter les deux côtés.</li>
+    </ol>
+  </div>
+  <div class="ip-block">
+    <h3>Pixel, Motorola, OnePlus et les autres téléphones avec le composeur de Google</h3>
+    <ol class="ip-steps">
+      <li>La même méthode que sur Xiaomi : <b>Paramètres</b> ← <b>Système</b> ← <b>Langues</b> (ou <b>Langues et saisie</b>) ← <b>Synthèse vocale</b> ← <b>Moteur préféré</b> ← <b><span lang="he" dir="rtl">מקליט שיחות – שקט</span> (Enregistreur d'appels – silencieux)</b>.</li>
+      <li>Pendant l'appel : après la réponse, appuyez sur <b>Enregistrer</b> dans le composeur.</li>
+    </ol>
+    <p class="ip-why"><b>En toute franchise :</b> cela devrait marcher, mais nous ne l'avons testé que sur Redmi. Vous avez essayé sur Pixel ou Motorola ? <a class="gold" href="/kelim/bakasha/">Dites-moi (en hébreu)</a> si l'annonce s'est fait entendre, et je mettrai à jour ici.</p>
+  </div>
+  <div class="ip-block">
+    <h3>Tout téléphone : Shizuku pour les deux côtés (niveau B)</h3>
+    <p>Dans l'application, appuyez sur « <span lang="he" dir="rtl">להקליט את שני הצדדים – איך?</span> » (enregistrer les deux côtés – comment ?) et suivez 5 étapes, une seule fois : installez Shizuku depuis Google Play, activez les « Options pour les développeurs », associez via le « Débogage sans fil », appuyez sur « Démarrer » dans Shizuku et autorisez l'enregistreur. L'explication complète est dans la partie <a class="gold" href="#mk-limits">Ce qui est bien capté et ce qui ne l'est pas</a>.</p>
+  </div>
+  <p class="ip-why"><b>Attention au moteur silencieux :</b> il rend muette toute lecture qui utilise le moteur vocal du système, pas seulement l'annonce du composeur – par exemple la lecture de texte ou le guidage vocal dans les applications qui l'utilisent. Besoin de la lecture ? Retournez au même écran et choisissez à nouveau le moteur de Google.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-limits">
+  <h2 id="mk-limits">En toute franchise : ce qui est bien capté et ce qui ne l'est pas</h2>
+  <p>Au niveau A (enregistrement du composeur) et au niveau B (Shizuku), c'est la ligne de l'appel elle-même qui est captée – les deux côtés, quel que soit le mode d'écoute. Au niveau C, l'application enregistre par le microphone du téléphone, comme Cube ACR et les applications similaires, car Android ne donne pas la ligne aux applications ordinaires. Ce qui est capté dépend donc de la façon dont vous téléphonez :</p>
+  <div class="mk-tw">
+    <table class="mk-t">
+      <thead><tr><th scope="col">Mode d'écoute</th><th scope="col">Votre voix</th><th scope="col">L'autre côté</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">En haut-parleur</th><td class="mk-ok">Bon</td><td class="mk-ok">Bon</td></tr>
+        <tr><th scope="row">Téléphone à l'oreille</th><td class="mk-ok">Bon</td><td class="mk-mid">Faible</td></tr>
+        <tr><th scope="row">Écouteurs ou Bluetooth</th><td class="mk-mid">Selon le téléphone</td><td class="mk-no">Non capté (sans Shizuku)</td></tr>
+        <tr><th scope="row">Avec Shizuku, de toute façon</th><td class="mk-ok">Bon</td><td class="mk-ok">Bon – testé avec des écouteurs sur Galaxy S26</td></tr>
+        <tr><th scope="row">Appel WhatsApp ou Telegram</th><td class="mk-ok">Les deux côtés (testé sur Galaxy S26)</td><td class="mk-mid">Expérimental, bon seulement en haut-parleur</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ip-why">Un appel où il vous importe que les deux côtés s'entendent clairement ? Passez simplement en haut-parleur.</p>
+  <h3>Les deux côtés même avec des écouteurs : le mode Shizuku</h3>
+  <p>Depuis la version 1.2, on peut enregistrer l'appel lui-même et pas seulement le microphone, à l'aide de <b>Shizuku</b> – une application gratuite et officielle de Google Play qui donne à l'enregistreur l'autorisation du « mode développeur », sans root. Les deux côtés s'entendent alors aussi avec des écouteurs et en Bluetooth. Dans l'application, appuyez sur « <span lang="he" dir="rtl">להקליט את שני הצדדים – איך?</span> » (enregistrer les deux côtés – comment ?) et suivez 5 étapes, une seule fois, environ 5 minutes, sans ordinateur : installez Shizuku, activez les « Options pour les développeurs », associez via le « Débogage sans fil », appuyez sur « Démarrer » dans Shizuku et autorisez l'enregistreur.</p>
+  <p><b>Important à savoir :</b> après chaque redémarrage du téléphone, Shizuku s'arrête. Tant que vous ne l'ouvrez pas et n'appuyez pas sur « Démarrer » (connecté au Wi-Fi), les appels sont enregistrés par le microphone seulement – l'enregistreur envoie une notification pour le rappeler. L'association n'a pas à être refaite.</p>
+  <h3>Comment tester sans appeler personne</h3>
+  <p>L'application a un bouton « <span lang="he" dir="rtl">בדיקת שני הצדדים</span> » (test des deux côtés) : branchez des écouteurs, appuyez sur « <span lang="he" dir="rtl">להתחיל</span> » (commencer), appelez votre messagerie vocale et restez silencieux pendant 15 secondes. Comme vous vous taisez, tout son capté vient de l'autre côté. Une fois que vous avez raccroché, une réponse s'affiche : « les deux côtés sont captés » ou « seul le microphone est capté ». L'enregistrement du test est supprimé, et l'application n'appelle pas toute seule – c'est vous qui lancez l'appel.</p>
+  <h3>Ce qui marche sur quel téléphone</h3>
+  <ul>
+    <li><b>Samsung Galaxy :</b> l'enregistreur intégré au composeur de Samsung capte déjà les deux côtés, même avec des écouteurs, sans annonce – c'est le premier choix. L'enregistreur d'appels avec Shizuku a été testé sur Galaxy S26 et a fonctionné, les deux côtés.</li>
+    <li><b>Xiaomi et Redmi avec le composeur de Google :</b> <span class="mk-ok">testé sur Redmi Note 14 le 19.11.2026</span>. Avec le moteur silencieux, on appuie sur « Enregistrer » dans le composeur et<b>l'annonce « l'appel est enregistré » ne s'entend pas</b>. L'enregistrement de Google capte la ligne, donc les deux côtés même avec des écouteurs. Limite : le bouton ne s'allume qu'après la réponse de l'autre, et on appuie dessus à chaque appel. Shizuku n'a pas encore été testé sur Redmi – sans lui, le « test des deux côtés » répondra « seul le microphone est capté », et c'est normal.</li>
+    <li><b>Pixel, Motorola, OnePlus :</b> la même méthode que sur Redmi, mais pas encore testée chez nous.</li>
+    <li><b>Les autres téléphones :</b> le microphone seul fonctionne partout. Shizuku dépend du fabricant – après un premier appel, mieux vaut écouter l'enregistrement.</li>
+  </ul>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-cmp">
+  <h2 id="mk-cmp">Comparaison avec les autres solutions</h2>
+  <div class="mk-tw">
+    <table class="mk-t">
+      <thead><tr><th scope="col">Méthode</th><th scope="col">Annonce à l'autre</th><th scope="col">Qualité de l'autre côté</th><th scope="col">Coût et publicités</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Enregistrement intégré au composeur de Google</th><td class="mk-no">Oui, toujours</td><td class="mk-ok">Excellente</td><td>Gratuit, seulement sur les appareils et dans les pays où Google l'a activé</td></tr>
+        <tr><th scope="row"><b>Composeur de Google + moteur silencieux (ici)</b></th><td class="mk-ok">Non (testé sur Redmi Note 14)</td><td class="mk-ok">Excellente, même avec des écouteurs</td><td class="mk-ok">Gratuit ; on appuie sur « Enregistrer » à chaque appel</td></tr>
+        <tr><th scope="row">Enregistrement intégré au composeur de Samsung</th><td class="mk-ok">Non</td><td class="mk-ok">Excellente</td><td>Gratuit, seulement sur Samsung</td></tr>
+        <tr><th scope="row">Cube ACR</th><td class="mk-ok">Non</td><td class="mk-mid">Comme ici (microphone)</td><td>Depuis la boutique, avec publicités, certaines options payantes</td></tr>
+        <tr><th scope="row">Haut-parleur + second appareil</th><td class="mk-ok">Non</td><td class="mk-ok">Bonne</td><td>Gratuit, il faut un appareil en plus et un endroit calme</td></tr>
+        <tr><th scope="row"><b>Enregistreur d'appels (ici), microphone</b></th><td class="mk-ok">Non</td><td class="mk-mid">Bonne en haut-parleur, faible à l'oreille</td><td class="mk-ok">Gratuit, sans publicité, sans Internet</td></tr>
+        <tr><th scope="row"><b>Enregistreur d'appels (ici) + Shizuku</b></th><td class="mk-ok">Non</td><td class="mk-ok">Bonne, même avec des écouteurs (testé sur Galaxy S26)</td><td class="mk-ok">Gratuit ; « Démarrer » après chaque redémarrage</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Vous avez un Samsung avec l'enregistrement dans le composeur ? Il est préférable, car il enregistre la ligne elle-même. Vérifiez selon votre téléphone dans<a class="gold" href="/kelim/android/hakltat-sichot/">Enregistrement des appels sur Android par fabricant (en hébreu)</a>, et pour Xiaomi dans<a class="gold" href="/kelim/android/xiaomi/">Enregistrement des appels Xiaomi (en hébreu)</a>.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-after">
+  <h2 id="mk-after">De l'enregistrement à la transcription, au résumé et aux tâches</h2>
+  <p>Chaque enregistrement a un bouton <b>« <span lang="he" dir="rtl">לתמלל ולסכם</span> » (transcrire et résumer)</b>. Il ouvre l'enregistrement dans le<a class="gold" href="/kelim/android/yoman-sichot/">Journal des appels (en hébreu)</a> du site, où vous recevez le texte en hébreu, un résumé de ce qui a été convenu, des tâches à cocher et des rappels pour Google Agenda. Cela n'arrive que lorsque vous appuyez, et seulement avec l'enregistrement choisi. On peut aussi envoyer un enregistrement directement dans<a class="gold" href="/kelim/tamlul/sicha/">Transcription d'un appel enregistré (en hébreu)</a>.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="mk-law">
+  <h2 id="mk-law">Loi et confidentialité</h2>
+  <ul class="k-list">
+    <li><b>Il n'est permis d'enregistrer qu'un appel auquel vous participez.</b> C'est ce que prévoit la loi israélienne sur les écoutes secrètes, 5739-1979. Enregistrer la conversation d'autres personnes, par exemple en laissant un téléphone qui enregistre dans une pièce, est interdit. Ceci est une information générale et non un conseil juridique.</li>
+    <li><b>L'application n'a pas l'autorisation Internet.</b> Les enregistrements ne sont envoyés sur aucun serveur, ni chez moi ni chez personne d'autre.</li>
+    <li><b>Sans inscription, sans publicité, sans suivi dans l'application.</b> Un projet de bienfaisance, gratuit et sans limite.</li>
+    <li><b>Supprimez quand vous voulez.</b> Les enregistrements sont des fichiers ordinaires sur votre téléphone.</li>
+  </ul>
+  <p class="ip-test">Version 1.3.4. Testée sur quelques appareils, pas sur tous les modèles. Dites-moi <a class="gold" href="/kelim/bakasha/">ici (en hébreu)</a> comment ça s'est passé chez vous, et je mettrai la page à jour pour tous ceux qui ont le même téléphone.</p>
+<div class="actions"><a class="btn btn-line" href="#" data-share-tool="wa" data-text="Enregistreur d'appel Android sans l'annonce « l'appel est enregistré ». Gratuit, sans publicité et sans Internet :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami</a></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Enregistreur d'appel Android : ce qu'il faut savoir avant de choisir</h2>
+  <p>Quand on cherche un enregistreur d'appels, les premiers résultats sont des applications de la boutique et la page d'aide de Google. Ce qui n'y est pas dit clairement : l'enregistrement de Google s'annonce toujours, et la plupart des applications de la boutique ont des publicités et des abonnements. Cet enregistreur fait une seule chose, et la fait en silence : il enregistre l'appel quand il commence, sauvegarde un fichier quand il se termine, et n'envoie rien à personne.</p>
+  <h3>Comment fonctionne l'enregistreur d'appels</h3>
+  <p>L'application utilise un service d'accessibilité d'Android pour savoir quand un appel commence et se termine, et le microphone pour enregistrer. C'est la même méthode que des applications connues comme Cube ACR. Elle ne modifie pas le composeur, ne demande pas de rooter le téléphone et ne remplace rien dans le système. Dès que vous désactivez le service d'accessibilité, elle arrête d'enregistrer.</p>
+  <h3>Comment supprimer « l'appel est désormais enregistré »</h3>
+  <p>L'annonce « l'appel est désormais enregistré » appartient au composeur de Google, pas au téléphone lui-même. Le composeur ne joue pas un enregistrement tout prêt : il demande au moteur vocal du téléphone (Text-to-Speech) de lire la phrase. Quand vous choisissez « <span lang="he" dir="rtl">מקליט שיחות – שקט</span> » comme moteur préféré, la phrase est lue en silence – pour vous et pour l'autre. L'enregistrement continue normalement, sur la ligne de l'appel. Pas besoin de root, de piratage ni de changer de composeur. Sur Xiaomi et Redmi, le chemin est Paramètres ← Paramètres supplémentaires ← Langues et saisie ← Synthèse vocale. Important : même sans annonce, la loi n'autorise à enregistrer qu'un appel auquel vous participez.</p>
+  <h3>Enregistreur d'appels sans annonce à l'autre</h3>
+  <p>Celui qui ne veut pas toucher au moteur vocal peut utiliser l'enregistreur lui-même (niveau B ou C) : il n'appuie pas sur le bouton d'enregistrement du composeur, donc il n'y a ni annonce ni bip.</p>
+  <h3>Enregistreur d'appels automatique</h3>
+  <p>Après l'installation, rien à toucher pendant l'appel. Chaque appel entrant et sortant est enregistré tout seul, et le fichier est sauvegardé à la fin. C'est particulièrement adapté à ceux qui parlent beaucoup avec des bureaux, des fournisseurs et des artisans et veulent revenir sur ce qui a été dit.</p>
+  <h3>Enregistrer les appels sur Xiaomi et Redmi sans annonce</h3>
+  <p>Sur les Xiaomi vendus en Israël, le composeur est celui de Google, et l'enregistrement intégré vient donc avec l'annonce « l'appel est désormais enregistré », aussi sur le Redmi Note 14. Avec le moteur silencieux de l'enregistreur, l'annonce ne s'entend pas – nous l'avons testé sur Redmi Note 14. Sous HyperOS, il faut aussi autoriser les « paramètres restreints », activer le « démarrage automatique » et choisir la batterie « Sans restriction », sinon le système risque de la couper en arrière-plan. Le guide complet pour Xiaomi : <a class="gold" href="/kelim/android/xiaomi/">Enregistrement des appels Xiaomi, Redmi et Poco (en hébreu)</a>.</p>
+  <h3>Enregistrement des appels WhatsApp</h3>
+  <p>WhatsApp et Telegram n'ont aucun bouton d'enregistrement. L'enregistreur d'appels détecte aussi ces appels. Avec Shizuku, il enregistre les deux côtés et sauvegarde l'enregistrement au nom du contact (testé sur Galaxy S26, à l'oreille). Sans Shizuku, cela reste expérimental et passe seulement par le microphone. Ce qui marche toujours, c'est le haut-parleur et un second appareil, directement depuis la page <a class="gold" href="/kelim/android/hakltat-sichot/">Enregistrement des appels sur Android (en hébreu)</a>.</p>
+  <h3>Où sont sauvegardés les enregistrements</h3>
+  <p>Dans la mémoire du téléphone, dans le dossier <b>Recordings/Maklit Sichot</b>. Chaque fichier est nommé selon le modèle <span dir="ltr">Call recording &lt;nom ou numéro&gt; &lt;date_heure&gt;.m4a</span>, ce qui permet de retrouver facilement un appel par contact ou par jour. On voit aussi les fichiers dans l'application Fichiers du téléphone, et on peut les partager par WhatsApp ou par e-mail comme tout autre fichier.</p>
+  <h3>Pourquoi l'application n'est pas sur la boutique Google</h3>
+  <p>Google restreint sur sa boutique les applications qui utilisent le service d'accessibilité à d'autres fins que l'accessibilité, dont les enregistreurs d'appels. C'est pourquoi l'enregistreur arrive sous forme de fichier APK depuis ce site. Pour que vous sachiez que le fichier est exactement celui que j'ai publié, une empreinte SHA-256 figure à côté du bouton de téléchargement. N'installez pas de version de cet enregistreur venant d'un autre site.</p>
+  <h3>Sécurité : pourquoi faire confiance à un fichier APK</h3>
+  <p>Il est généralement sage de se méfier des fichiers APK. Ici, trois choses réduisent le risque : l'application n'a pas l'autorisation Internet, donc même si elle le voulait, elle ne pourrait pas envoyer d'informations ; elle vient uniquement du site des outils ; et il y a une empreinte à vérifier. Malgré tout, si vous n'êtes pas sûr, l'enregistrement intégré ou le haut-parleur avec un second appareil sont de bonnes méthodes sans rien installer.</p>
+  <h3>Autres outils pour les appels</h3>
+  <p>Tous les outils d'appels sur Android au même endroit : <a class="gold" href="/kelim/android/">Enregistreur d'appel Android – tous les outils (en hébreu)</a>. Qui vous a appelé ? <a class="gold" href="/kelim/machshev/mi-mitkasher/fr/">Identifier un numéro</a>. Un long message vocal ? <a class="gold" href="/kelim/tamlul/fr/">Transcrire un message vocal</a>. Tous les outils du site : <a class="gold" href="/kelim/">Les outils de Gilad Rahamim (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="mk-fr-he">
+<h2 id="mk-fr-he">L'application est en hébreu : les boutons à reconnaître</h2>
+<p>Cette page est en français, mais l'application et les noms qu'elle affiche sont en hébreu. Voici ceux qui sont cités dans ce guide, avec leur sens.</p>
+<ul>
+<li><span lang="he" dir="rtl">מקליט שיחות</span> : le nom de l'application, « Enregistreur d'appels ».</li>
+<li><span lang="he" dir="rtl">מקליט שיחות – שקט</span> : le moteur vocal silencieux, à choisir dans la synthèse vocale.</li>
+<li><span lang="he" dir="rtl">שיחות וואטסאפ וטלגרם</span> : l'interrupteur des appels WhatsApp et Telegram.</li>
+<li><span lang="he" dir="rtl">להקליט את שני הצדדים – איך?</span> : « Enregistrer les deux côtés – comment ? ».</li>
+<li><span lang="he" dir="rtl">בדיקת שני הצדדים</span> : « Test des deux côtés ».</li>
+<li><span lang="he" dir="rtl">לתמלל ולסכם</span> : « Transcrire et résumer ».</li>
+</ul>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>L'autre personne entend-elle que l'appel est enregistré ?</summary><p>Non. L'application elle-même ne fait entendre aucune annonce et aucun bip. Et quand on enregistre avec le bouton du composeur de Google, le moteur silencieux rend muette l'annonce « l'appel est enregistré » – testé sur Redmi Note 14.</p></details>
+  <details><summary>Comment supprimer l'annonce « l'appel est désormais enregistré » sur Xiaomi ?</summary><p>Installez l'enregistreur d'appels, puis Paramètres ← Paramètres supplémentaires ← Langues et saisie ← Synthèse vocale ← Moteur préféré ← « <span lang="he" dir="rtl">מקליט שיחות – שקט</span> ». Désormais, quand vous appuyez sur « Enregistrer » dans le composeur, l'annonce ne s'entend plus.</p></details>
+  <details><summary>Pourquoi le bouton d'enregistrement du composeur est-il grisé ?</summary><p>Dans le composeur de Google, le bouton ne s'allume qu'après la réponse de l'autre. Attendez la réponse puis appuyez. Il faut appuyer à nouveau à chaque appel.</p></details>
+  <details><summary>Les deux côtés sont-ils enregistrés même avec des écouteurs ?</summary><p>Oui, avec l'enregistrement du composeur (niveau A) et en mode Shizuku (niveau B), car les deux enregistrent la ligne de l'appel. Avec l'enregistrement par microphone seul, des écouteurs ne laissent capter que votre voix.</p></details>
+  <details><summary>Que se passe-t-il après un redémarrage du téléphone ?</summary><p>Le moteur silencieux reste sélectionné. Shizuku s'arrête, et tant que vous ne l'ouvrez pas et n'appuyez pas sur « Démarrer », les appels sont enregistrés par le microphone seulement. L'enregistreur envoie une notification pour le rappeler.</p></details>
+  <details><summary>Le moteur silencieux rend-il muettes d'autres choses ?</summary><p>Oui. Il rend muette toute lecture qui utilise le moteur vocal du système, par exemple la lecture de texte. Besoin de la lecture ? Choisissez à nouveau le moteur de Google sur le même écran.</p></details>
+  <details><summary>Pourquoi l'autre s'entend-il faiblement sur l'enregistrement ?</summary><p>Cela n'arrive qu'avec l'enregistrement par microphone : quand le téléphone est à l'oreille, la voix de l'autre sort du petit haut-parleur près de l'oreille, et le microphone la capte faiblement. En haut-parleur, elle est bien captée. Avec des écouteurs ou en Bluetooth, elle n'est pas captée – pour cela, il y a les niveaux A et B.</p></details>
+  <details><summary>Que sont les paramètres restreints, et pourquoi les autoriser ?</summary><p>Depuis Android 13, une application installée depuis un fichier et non depuis la boutique a besoin d'une autorisation supplémentaire avant qu'on puisse lui activer un service d'accessibilité. Paramètres ← Applications ← <span lang="he" dir="rtl">מקליט שיחות</span> ← les trois points ← Autoriser les paramètres restreints.</p></details>
+  <details><summary>L'application envoie-t-elle les enregistrements sur Internet ?</summary><p>Non. L'application n'a aucune autorisation Internet. Les enregistrements sont sauvegardés uniquement sur le téléphone. Ce n'est que lorsque vous appuyez sur « <span lang="he" dir="rtl">לתמלל ולסכם</span> » (transcrire et résumer) que l'enregistrement s'ouvre dans le journal des appels du site, selon votre choix.</p></details>
+  <details><summary>Où sont sauvegardés les enregistrements ?</summary><p>Dans le dossier Recordings/Maklit Sichot de la mémoire du téléphone, en fichier m4a avec le nom du contact ou le numéro, la date et l'heure.</p></details>
+  <details><summary>Enregistre-t-il aussi les appels WhatsApp ?</summary><p>Oui. Avec Shizuku, il enregistre les deux côtés d'un appel WhatsApp, aussi bien à l'oreille qu'en haut-parleur (en appel vidéo) (testé sur Galaxy S26 en version 1.3.2), et l'enregistrement est sauvegardé au nom du contact (testé sur Galaxy S26 en version 1.3.4). Sans Shizuku, c'est expérimental, par le microphone seulement, et l'autre ne s'entend bien qu'en haut-parleur.</p></details>
+  <details><summary>L'application est-elle vérifiée par Google ?</summary><p>Oui, en ce sens : le développeur a passé la vérification d'identité de Google, et l'application est inscrite chez Google avec sa clé de signature (vérification des développeurs Android). Cela ne veut pas dire que Google a examiné l'application, mais que l'on sait qui l'a publiée. Quand Android commencera en 2027 à bloquer l'installation de fichiers de développeurs non vérifiés, cet enregistreur continuera à s'installer normalement.</p></details>
+  <details><summary>Pourquoi l'application n'est-elle pas sur la boutique Google ?</summary><p>Google restreint sur sa boutique les applications qui enregistrent les appels via un service d'accessibilité. Elle arrive donc sous forme de fichier depuis le site, avec une empreinte SHA-256 pour vérifier que le fichier n'a pas été modifié. Le fichier est signé avec une clé inscrite à la vérification des développeurs de Google.</p></details>
+  <details><summary>A-t-on le droit d'enregistrer un appel sans que l'autre le sache ?</summary><p>Selon la loi israélienne sur les écoutes secrètes, 5739-1979, il est permis d'enregistrer un appel auquel vous participez. Il est interdit d'enregistrer la conversation d'autres personnes. Ceci est une information générale et non un conseil juridique.</p></details>
+  <details><summary>C'est gratuit ?</summary><p>Oui. Gratuit, sans inscription, sans publicité et sans limite.</p></details>
+</section>
+<!--/seo-txt-->

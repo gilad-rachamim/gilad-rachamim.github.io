@@ -34,6 +34,22 @@
 .ish-glist .acts{display:inline-flex;gap:.35rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .ish-next{margin:.2rem 0 .8rem;text-align:center}.ish-next[aria-disabled]{opacity:.7;background:none;color:var(--cream);border:1px solid var(--line)}
 .ish-glist .x{background:none;border:0;color:var(--muted);font-size:1.25rem;cursor:pointer;padding:0 .2rem;line-height:1}
+.ish-glist .sub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;font-size:.82rem;color:var(--muted)}
+.ish-sel{font:600 .85rem var(--sans);padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--ink,#111);color:var(--cream);max-width:100%;min-height:2.1rem}
+.ish .side{display:inline-block;font-size:.76rem;font-weight:700;padding:.05rem .45rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.ish .side.s1,.ish .ish-sel.s1{color:#a9cdf5;border-color:#5b7fa8}
+.ish .side.s2,.ish .ish-sel.s2{color:#f2b8cf;border-color:#a8607d}
+.ish .eh-row .tie{grid-column:1/-1;flex-basis:100%}
+.ish-sides{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
+.ish-sides h4{margin:0 0 .5rem;color:var(--cream);font-size:1rem}
+.ish-siderow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.7rem}
+.ish-siderow input{flex:1 1 100%;min-width:0;box-sizing:border-box;font:inherit;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--cream)}
+.ish .ish-siderow .btn{flex:1 1 0;margin:0}
+#ev-sides{margin-bottom:.8rem}
+#ev-side-sum{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.3rem;color:var(--parchment);font-size:.92rem}
+.ish-pick{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.7rem;color:var(--parchment)}
+.ish .ish-pick .btn{margin:0}
+.ish-chesed{text-align:center;color:var(--parchment);font-size:.95rem;margin:1rem auto;max-width:36rem}
 .ish-more{margin-top:1.2rem}
 .ish-more .btn{grid-column:1/-1}
 .ish-yesno{grid-template-columns:repeat(3,1fr)}
@@ -42,3 +58,14 @@
 .ish-guest #ga-form .field input{width:100%;box-sizing:border-box}
 .ish-guest .eh-dash-h h1{font-size:1.8rem}
 @media (max-width:420px){.ish-stats,.ish-stats:has(#st-wait-box:not([hidden])){grid-template-columns:repeat(3,1fr)}.ish-yesno{grid-template-columns:1fr 1fr 1fr}}
+
+/* תמונת ההזמנה: בדף האורח ובלוח */
+.ish-invite{display:block;margin:0 auto 14px;max-width:460px}
+.ish-invite[hidden]{display:none}
+.ish-invite img{display:block;width:100%;height:auto;border-radius:12px}
+.ish-pic{margin-bottom:18px}
+.ish-pic img{display:block;max-width:180px;width:100%;height:auto;margin:0 auto 10px;border-radius:10px}
+.ish-pic img[hidden]{display:none}
+.ish-file{position:relative;cursor:pointer}
+.ish-file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.ish [data-picside][hidden],.ish #ev-pic-wa[hidden]{display:none}

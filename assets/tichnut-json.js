@@ -1,7 +1,7 @@
 // מסדר JSON: מסדר, מכווץ, ממיין מפתחות ומראה בדיוק איפה השגיאה (שורה ועמודה). הכול בדפדפן, שום דבר לא נשמר.
 (function () {
   var T = window.TICHNUT, $ = function (id) { return document.getElementById(id); };
-  var EX = '{"name":"גילעד","tools":["vram","occupancy","gpu"],"gpu":{"model":"RTX 4090","vram_gb":24,"cuda":true},"projects":[{"id":1,"lang":"Python"},{"id":2,"lang":"CUDA C++"}]}';
+  var EX = '{"name":"גילעד רחמים","tools":["vram","occupancy","gpu"],"gpu":{"model":"RTX 4090","vram_gb":24,"cuda":true},"projects":[{"id":1,"lang":"Python"},{"id":2,"lang":"CUDA C++"}]}';
   var inp = $('js-in'), out = $('js-out'), msg = $('js-msg'), last = '';
 
   function sortKeys(v) {

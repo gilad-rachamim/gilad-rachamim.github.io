@@ -1,0 +1,112 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "iphone_sricat_mismachim_fr",
+ "title": "Scanner document iPhone : PDF gratuit sans appli | Gilad Rahamim",
+ "description": "Scanner document iPhone : photo, recadrage, noir et blanc, plusieurs pages en un PDF. Tout reste sur le téléphone. Gratuit, sans inscription ni filigrane.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><style>#sk-cv{max-width:100%;border-radius:10px;touch-action:none;display:block;margin:.5rem auto}#sk-pages{list-style:none;padding:0;display:grid;gap:.7rem}#sk-pages li{display:flex;gap:.8rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.5rem}#sk-pages canvas{border-radius:6px;background:#fff;flex:0 0 110px}.sk-pg{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.sk-pg b{flex:1 0 100%}.sk-in{position:absolute;width:1px;height:1px;opacity:0}.sk-up{display:block;text-align:center;padding:1.2rem 1rem;border:2px dashed var(--gold-soft);border-radius:16px;cursor:pointer;color:var(--cream);font-size:1.15rem;margin:.5rem 0}.sk-up small{display:block;color:var(--muted);font-size:.95rem;margin-top:.25rem}.sk-in:focus-visible+.sk-up,.sk-up:focus-within{outline:3px solid var(--gold)}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment scanner un document avec un iPhone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sur cette page : photographiez la page, recadrez, choisissez noir et blanc net et enregistrez le PDF. Ou dans l'application Notes : bouton des pièces jointes puis « Scanner des documents ».\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il un scanner gratuit pour iPhone sans application ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le scanner de cette page fonctionne depuis le navigateur, gratuitement, sans inscription et sans filigrane. Le scanner intégré à Notes, d'Apple, est lui aussi gratuit.\"}}, {\"@type\": \"Question\", \"name\": \"Comment scanner plusieurs pages en un seul PDF ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Photographiez une page et touchez « Ajouter la page », puis photographiez la suivante. À la fin, « Enregistrer le PDF » crée un seul fichier avec toutes les pages.\"}}, {\"@type\": \"Question\", \"name\": \"Mes photos sont-elles envoyées à un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le recadrage, le nettoyage et la création du PDF se font dans le téléphone. Aucune photo n'est envoyée sur Internet.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce que cela fonctionne aussi sur Android ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le scanner fonctionne sur tout téléphone avec un navigateur et un appareil photo, ainsi que sur ordinateur.\"}}, {\"@type\": \"Question\", \"name\": \"Comment envoyer le scan sur WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Touchez « Partager » et choisissez WhatsApp, ou enregistrez le PDF et joignez-le à la discussion comme document.\"}}, {\"@type\": \"Question\", \"name\": \"Où le PDF est-il enregistré sur l'iPhone ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans l'application Fichiers, dans le dossier Téléchargements. Vous pouvez aussi toucher « Partager » et choisir « Enregistrer dans Fichiers » pour un autre emplacement.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription, sans publicité et sans limite du nombre de pages.\"}}]}</script>",
+ "foot": "<script src=\"/assets/iphone-install-fr.js\" defer></script><script src=\"/assets/iphone-sorek-fr.js\" defer></script>",
+ "og_title": "Scanner document iPhone : scanner PDF gratuit",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים לאייפון",
+   "/kelim/iphone/"
+  ],
+  [
+   "Scanner un document",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Scanner document iPhone : photographier, nettoyer, enregistrer en PDF</h1>
+  <p class="sub">Un scanner qui fonctionne directement sur cette page, sur iPhone comme sur Android. Photographiez la page, coupez les marges et passez-la en noir et blanc bien net. Plusieurs pages tiennent dans un seul PDF. Les images ne sont envoyées à aucun serveur.</p>
+</header>
+<div data-ip-install hidden></div>
+<section class="k-sec" aria-labelledby="sk-h1">
+  <h2 id="sk-h1">Étape 1 : photographiez la page</h2>
+  <input class="sk-in" id="sk-cam" type="file" accept="image/*" capture="environment">
+  <label class="sk-up" for="sk-cam">📷 Photographier une page maintenant<small>Posez la page sur une surface sombre, bien éclairée, et photographiez-la d'en haut</small></label>
+  <input class="sk-in" id="sk-gal" type="file" accept="image/*" multiple>
+  <label class="sk-up" for="sk-gal" style="padding:.8rem 1rem;font-size:1rem">🖼 Choisir des photos déjà prises</label>
+  <p class="ip-why" id="sk-msg" role="status" aria-live="polite"></p>
+
+  <div class="ip-out" id="sk-edit" hidden>
+    <h3>Étape 2 : recadrer et nettoyer</h3>
+    <p class="ip-why">Faites glisser les quatre points dorés jusqu'à ce qu'il ne reste que la page à l'intérieur.</p>
+    <canvas id="sk-cv" role="img" aria-label="La photo prise, avec le cadre de recadrage"></canvas>
+    <div class="ip-chips" id="sk-mode" role="group" aria-label="Type de scan">
+      <button type="button" data-m="bw" aria-pressed="true">Noir et blanc net</button>
+      <button type="button" data-m="gray" aria-pressed="false">Niveaux de gris</button>
+      <button type="button" data-m="color" aria-pressed="false">Couleur</button>
+    </div>
+    <div class="actions">
+      <button class="btn btn-gold" id="sk-add" type="button">✅ Ajouter la page</button>
+      <button class="btn btn-line btn-sm" id="sk-rot" type="button">↻ Pivoter</button>
+      <button class="btn btn-line btn-sm" id="sk-full" type="button">Sans recadrage</button>
+      <button class="btn btn-line btn-sm" id="sk-skip" type="button">Ignorer la photo</button>
+    </div>
+  </div>
+
+  <ul id="sk-pages" aria-label="Les pages scannées"></ul>
+
+  <div class="ip-out" id="sk-out" hidden>
+    <h3>Étape 3 : enregistrer le PDF</h3>
+    <p id="sk-count" class="ip-why"></p>
+    <div class="ip-field"><label for="sk-name">Nom du fichier</label><input id="sk-name" type="text" value="מסמך סרוק" maxlength="60"></div>
+    <div class="actions">
+      <button class="btn btn-gold" id="sk-save" type="button">⬇ Enregistrer le PDF</button>
+      <button class="btn btn-line" id="sk-share" type="button" hidden>📤 Partager (WhatsApp, e-mail, Fichiers)</button>
+    </div>
+    <p class="ip-why">Une autre page à ajouter ? Il suffit de prendre une nouvelle photo ci-dessus. Besoin de signer le document ? <a class="gold" href="/kelim/machshev/chatima/fr/">Signer un PDF sur le téléphone</a>.</p>
+  </div>
+  <p class="ip-warn">🔒 Le scan se fait entièrement dans le téléphone. Les photos et le PDF ne sont envoyés à aucun serveur, et il n'y a pas de filigrane.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="sk-h2">
+  <h2 id="sk-h2">Le scanner que vous avez déjà sur votre iPhone : dans Notes</h2>
+  <ol class="ip-steps">
+    <li>Ouvrez <b>Notes</b> et créez une nouvelle note.</li>
+    <li>Touchez le bouton des pièces jointes (trombone ou appareil photo, selon la version) et choisissez <b>Scanner des documents</b>.</li>
+    <li>Dirigez l'appareil photo vers la page. L'iPhone détecte les bords et prend la photo tout seul, ou bien appuyez sur le déclencheur.</li>
+    <li>Passez à la page suivante, et à la fin touchez <b>Enregistrer</b>. Le scan est enregistré dans la note au format PDF.</li>
+  </ol>
+  <p class="ip-why">D'après <a class="gold" href="https://support.apple.com/he-il/guide/iphone/iph653f28965/ios" target="_blank" rel="noopener">le guide d'Apple</a>. Les noms peuvent varier légèrement d'une version à l'autre.</p>
+</section>
+<p class="ip-test">Testé dans un simulateur d'iPhone et d'Android dans le navigateur, pas sur un vrai iPhone. Quelque chose ne fonctionne pas ? <a class="gold" href="/kelim/bakasha/">Dites-le-moi (en hébreu)</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Scanner un document avec l'iPhone : trois méthodes, toutes gratuites</h2>
+  <p>Pas besoin d'un scanner de bureau ni d'une application payante. L'iPhone offre trois façons de scanner un document en PDF : le scanner de cette page, le scanner intégré à l'application Notes et celui de l'application Fichiers. Chacune convient à une situation différente. Voici quand utiliser chacune, et comment obtenir un scan propre qui semble sortir d'un vrai scanner.</p>
+  <h3>Comment scanner des documents avec Notes sur iPhone</h3>
+  <p>Ouvrez une nouvelle note, touchez le bouton des pièces jointes et choisissez <b>Scanner des documents</b>. L'iPhone repère la page, la redresse et la photographie. Vous pouvez passer à la page suivante, et à la fin <b>Enregistrer</b>. Le scan reste dans la note. Pour l'envoyer, touchez-le puis le bouton de partage. C'est une excellente méthode si vous voulez garder le scan dans iCloud avec vos autres notes.</p>
+  <h3>Quand préférer le scanner de cette page</h3>
+  <p>Quand vous voulez avoir un fichier PDF en main tout de suite : pour l'envoyer sur WhatsApp, le joindre à un e-mail ou le déposer sur un site de l'administration. Ici, le fichier se télécharge directement sur le téléphone, avec le nom que vous avez choisi, sans avoir à le chercher dans une note. Le scanner fonctionne aussi sur Android et sur un ordinateur avec caméra : vous pouvez donc envoyer le lien à vos parents ou à un ami qui n'a pas d'iPhone. Vous pouvez aussi ajouter au scan des photos prises auparavant.</p>
+  <h3>Existe-t-il une application scanner gratuite pour iPhone ? ? ?</h3>
+  <p>Oui, et vous l'avez déjà : le scanner de Notes et de Fichiers est celui d'Apple, gratuit et sans publicité. La plupart des applications de scan de la boutique proposent un court essai puis un abonnement hebdomadaire ou annuel, et ajoutent parfois un filigrane. Le scanner présenté ici fait partie d'un projet d'outils gratuits : sans inscription, sans limite de pages et sans filigrane.</p>
+  <h3>Comment obtenir un scan propre</h3>
+  <p>Trois choses font la différence. Une surface sombre sous la page, pour que les bords soient bien visibles. Une lumière venant du côté et non du dessus, pour que le téléphone ne fasse pas d'ombre. Et une photo prise bien à la verticale. Choisissez ensuite « Noir et blanc net » : l'outil retire les ombres et l'éclairage inégal, et laisse un papier blanc et un texte foncé. Pour les diplômes, les photos et les documents avec un tampon en couleur, préférez « Couleur ».</p>
+  <h3>Comment scanner une photo ou plusieurs pages en un seul PDF</h3>
+  <p>Photographiez une page, touchez « Ajouter la page », puis photographiez la suivante. Toutes les pages apparaissent dans une liste, et vous pouvez changer leur ordre ou supprimer une page ratée. À la fin, touchez « Enregistrer le PDF » pour obtenir un seul fichier au format A4. Vous avez déjà plusieurs PDF séparés ? Réunissez-les avec<a class="gold" href="/kelim/machshev/ichud-pdf/fr/">l'outil de fusion de PDF</a>.</p>
+  <h3>Comment scanner avec l'iPhone 17 et les versions récentes</h3>
+  <p>Le scan dans Notes existe depuis de nombreuses années et fonctionne de la même manière sur les nouveaux iPhone. Ce qui change d'une version à l'autre, c'est surtout la forme du bouton : tantôt un appareil photo, tantôt un trombone. Si vous ne le trouvez pas, le scanner de cette page fonctionne sur tout iPhone équipé de Safari, quelle que soit la version.</p>
+  <h3>Après le scan : signer, envoyer, conserver</h3>
+  <p>Besoin de signer le formulaire scanné ? <a class="gold" href="/kelim/machshev/chatima/fr/">Signez le PDF</a> depuis le téléphone. Besoin de l'envoyer à un service qui exige un fax ? <a class="gold" href="/kelim/machshev/fax/fr/">Envoyez-le sans fax</a>. Vous voulez que vos documents soient sauvegardés ? <a class="gold" href="/kelim/machshev/gibui/">Sauvegarde du téléphone (en hébreu)</a>. Et tous les outils pour les propriétaires d'iPhone : <a class="gold" href="/kelim/iphone/">Outils pour iPhone (en hébreu)</a>.</p>
+  <h3>Confidentialité : pourquoi elle compte particulièrement pour le scan</h3>
+  <p>Les documents scannés sont en général ce qu'il y a de plus sensible : carte d'identité, fiche de paie, document médical. C'est pourquoi ce scanner ne téléverse rien. La photo s'ouvre dans le navigateur, le recadrage et le nettoyage se font dans le téléphone, et le PDF y est créé. Vous pouvez le vérifier : une fois la page chargée, le scanner fonctionne aussi en mode avion.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment scanner un document avec un iPhone ?</summary><p>Sur cette page : photographiez la page, recadrez, choisissez noir et blanc net et enregistrez le PDF. Ou dans l'application Notes : bouton des pièces jointes puis « Scanner des documents ».</p></details>
+  <details><summary>Existe-t-il un scanner gratuit pour iPhone sans application ?</summary><p>Oui. Le scanner de cette page fonctionne depuis le navigateur, gratuitement, sans inscription et sans filigrane. Le scanner intégré à Notes, d'Apple, est lui aussi gratuit.</p></details>
+  <details><summary>Comment scanner plusieurs pages en un seul PDF ?</summary><p>Photographiez une page et touchez « Ajouter la page », puis photographiez la suivante. À la fin, « Enregistrer le PDF » crée un seul fichier avec toutes les pages.</p></details>
+  <details><summary>Mes photos sont-elles envoyées à un serveur ?</summary><p>Non. Le recadrage, le nettoyage et la création du PDF se font dans le téléphone. Aucune photo n'est envoyée sur Internet.</p></details>
+  <details><summary>Est-ce que cela fonctionne aussi sur Android ?</summary><p>Oui. Le scanner fonctionne sur tout téléphone avec un navigateur et un appareil photo, ainsi que sur ordinateur.</p></details>
+  <details><summary>Comment envoyer le scan sur WhatsApp ?</summary><p>Touchez « Partager » et choisissez WhatsApp, ou enregistrez le PDF et joignez-le à la discussion comme document.</p></details>
+  <details><summary>Où le PDF est-il enregistré sur l'iPhone ?</summary><p>Dans l'application Fichiers, dans le dossier Téléchargements. Vous pouvez aussi toucher « Partager » et choisir « Enregistrer dans Fichiers » pour un autre emplacement.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui. Gratuit, sans inscription, sans publicité et sans limite du nombre de pages.</p></details>
+</section>
+<!--/seo-txt-->

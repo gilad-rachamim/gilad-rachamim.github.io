@@ -11,8 +11,8 @@ module.exports = function (x, lang) {
   const ex = C.noon(GY - 12, CIV.getMonth(), CIV.getDate()), yex = C.noon(GY - 5, 2, 14);
   const he = s => '<span lang="he" dir="rtl">' + s + '</span>';
   const rhEve = y => C.greg(C.add(y.start, -1));
-  const HERE = ALT2[lang], CAL = lang === 'ru' ? '/kodesh/luach-ivri/ru/' : '/kodesh/luach-ivri/en/';
-  const P = lang === 'ru' ? ru() : en();
+  const HERE = ALT2[lang], CAL = '/kodesh/luach-ivri/' + lang + '/';
+  const P = lang === 'ru' ? ru() : lang === 'fr' ? fr() : en();
 
   function ru() {
     return {
@@ -64,6 +64,60 @@ module.exports = function (x, lang) {
         ['Когда бар-мицва по еврейскому календарю?', 'Бар-мицва – в 13-й еврейский день рождения мальчика, бат-мицва – в 12-й еврейский день рождения девочки. Введите дату рождения, и калькулятор покажет еврейскую и обычную дату, а также субботу после неё.'],
         ['Как рассчитать йорцайт?', 'Введите дату кончины в разделе «Йорцайт» и отметьте, было ли это после захода солнца. Страница покажет еврейскую дату кончины и даты йорцайта на пять ближайших лет. Йорцайт начинается накануне вечером.'],
         ['Это бесплатно?', 'Да. Все расчёты бесплатны, без регистрации и без рекламы. Даты, которые вы вводите, остаются только в вашем телефоне.']
+      ]
+    };
+  }
+
+  function fr() {
+    return {
+      tool: 'taarich_ivri_fr', crumbRoot: 'Outils juifs',
+      title: 'Date hébraïque aujourd\'hui et convertisseur de date juive',
+      description: 'Date hébraïque aujourd\'hui selon le coucher du soleil. Convertisseur de date juive dans les deux sens, bar-mitsva, yahrzeit. Gratuit.',
+      og: 'Date hébraïque aujourd\'hui et convertisseur de date juive', crumb: 'Date hébraïque et convertisseur',
+      h1: 'Date hébraïque aujourd\'hui et convertisseur de date',
+      sub: 'La date d’aujourd’hui dans le calendrier juif, n’importe quelle date convertie en date hébraïque et inversement, anniversaire hébraïque, bar-mitsva et yahrzeit.',
+      tabs: ['Civile → hébraïque', 'Hébraïque → civile', 'Bar-mitsva', 'Yahrzeit', 'Calendrier'],
+      place: 'Coucher du soleil à', placeOpt: '(c’est à ce moment que la date hébraïque change)',
+      waToday: 'Envoyer la date hébraïque', copy: 'Copier', send: 'Envoyer',
+      disc: 'Le jour hébraïque commence au coucher du soleil. Le coucher est calculé pour la ville choisie, au niveau de la mer. Près du coucher du soleil (bein hachemachot), pour une question pratique, demandez à un rabbin.',
+      g2hH: 'Convertir une date civile en date hébraïque', gdate: 'Date civile', gafter: 'Après le coucher du soleil (soir ou nuit)',
+      h2gH: 'Convertir une date hébraïque en date civile', hday: 'Jour', hmon: 'Mois', hyear: 'Année',
+      hyDisc: 'Écrivez l’année en chiffres (' + HY + ') ou en lettres hébraïques (' + he(C.gem(HY)) + '). Une année embolismique a Adar I et Adar II ; une année ordinaire n’a qu’un Adar.',
+      bmH: 'Anniversaire hébraïque, bar-mitsva et bat-mitsva', who: 'Qui est né(e) ?', boy: 'Garçon (bar-mitsva, 13 ans)', girl: 'Fille (bat-mitsva, 12 ans)',
+      bdate: 'Date de naissance', bafter: 'Naissance après le coucher du soleil',
+      bmDisc: 'La date de naissance reste sur votre téléphone et n’est envoyée nulle part. Dans les cas particuliers (naissance à bein hachemachot, 30 Adar I), demandez à un rabbin.',
+      yzH2: 'Yahrzeit : l’anniversaire du décès dans le calendrier hébraïque', ydate: 'Date du décès', yafter: 'Décès après le coucher du soleil',
+      yzEx: 'Exemple : ' + C.greg(yex) + '. Saisissez la date et le résultat s’actualise.',
+      yzDisc: 'Le yahrzeit se marque à la date hébraïque du décès et commence la veille au soir. Pour le jour de l’enterrement, la première année et les cas particuliers, demandez à un rabbin.',
+      nextH: 'La date hébraïque des prochains jours', toCal: 'Calendrier hébraïque complet →',
+      seo: `<h2 id="seo-h">Date hébraïque d’aujourd’hui : comment la connaître et convertir une date</h2>
+  <p>En haut de la page, la date hébraïque d’aujourd’hui s’affiche en grand, en français et en lettres hébraïques, avec le jour de la semaine et la date civile. En dessous, trois outils : un convertisseur de date civile en date hébraïque, un convertisseur de date hébraïque en date civile, et un calculateur d’anniversaire hébraïque avec la date de la bar-mitsva ou de la bat-mitsva. Un calculateur de yahrzeit donne aussi la date anniversaire d’un décès. Les résultats apparaissent aussitôt, sans bouton, et vous pouvez les envoyer sur WhatsApp ou les copier. La page fonctionne sur tous les téléphones, sans publicité ni inscription, et rien de ce que vous saisissez n’est envoyé à un serveur.</p>
+  <h3>Quelle est l’année hébraïque en ${GY} ?</h3>
+  <p>Aujourd’hui, nous sommes le ${C.heb(hd)} (${he(C.hebHe(hd))}), en l’année hébraïque ${HY}. L’année juive commence à l’automne, à Roch Hachana, le 1er Tichri. L’année ${GY} recouvre donc deux années hébraïques : jusqu’à Roch Hachana, c’était ${HYJAN}, et depuis Roch Hachana (${C.greg(Y0.start)}), c’est ${HYJAN + 1}. L’année suivante, ${HY + 1}, commence le ${C.greg(Y1.start)}, à partir de la veille au soir. ${Y0.leap ? 'L’année ' + HY + ' est une année embolismique de 13 mois.' : 'L’année ' + HY + ' est une année ordinaire de 12 mois.'}</p>
+  <h3>Pourquoi la date hébraïque change le soir</h3>
+  <p>Dans le calendrier juif, le jour commence au coucher du soleil et non à minuit, comme le dit la Torah : « il y eut un soir, il y eut un matin ». Ainsi, le mercredi soir, après le coucher du soleil, nous sommes déjà à la date hébraïque du jeudi. La page vérifie l’heure et le coucher du soleil dans la ville choisie (ou là où vous êtes) et affiche la bonne date hébraïque à cet instant. Dans le convertisseur, cochez « Après le coucher du soleil » quand vous cherchez la date hébraïque d’une naissance ou d’un événement survenu le soir. Tout près du coucher du soleil, pendant bein hachemachot, il y a un doute, et les questions pratiques se posent à un rabbin.</p>
+  <h3>Convertisseur de date hébraïque : de la date civile à la date juive, et inversement</h3>
+  <p>Choisissez n’importe quelle date civile entre ${I.GY_MIN} et ${I.GY_MAX} et voyez la date hébraïque, le jour de la semaine, ainsi que la fête ou la paracha de ce jour. Pour faire l’inverse, choisissez un jour, un mois et une année hébraïques, et obtenez la date civile. L’année peut s’écrire en chiffres, comme ${HY}, ou en lettres hébraïques, comme ${he(C.gem(HY))}. La liste des mois s’adapte seule : dans une année embolismique, il y a Adar I et Adar II. Si vous choisissez une date qui n’existe pas cette année-là, comme le 30 Hechvan dans une année où Hechvan a 29 jours, la page l’indique et n’invente pas de date.</p>
+  <h3>Anniversaire hébraïque et date de la bar-mitsva</h3>
+  <p>La bar-mitsva tombe au 13e anniversaire hébraïque d’un garçon, et la bat-mitsva au 12e anniversaire hébraïque d’une fille. Saisissez la date de naissance civile, cochez si la naissance a eu lieu après le coucher du soleil, et vous obtenez la date de naissance hébraïque, la date de la bar-mitsva ou de la bat-mitsva dans les deux calendriers, le Chabbat suivant avec sa paracha (celui où le garçon est généralement appelé à la Torah), et la liste des anniversaires hébraïques des prochaines années. Le calculateur gère les années embolismiques avec deux mois d’Adar et les mois sans 30e jour. Pour une page consacrée uniquement à l’anniversaire, avec 30 ans à venir et un fichier à ajouter au calendrier, utilisez le <a href="/kodesh/taarich-ivri/fr/hebrew-birthday/">calcul de l’anniversaire hébraïque</a>.</p>
+  <h3>Calculateur de yahrzeit</h3>
+  <p>Le yahrzeit est l’anniversaire annuel d’un décès dans le calendrier hébraïque : on allume une bougie du souvenir, on dit le Kaddish, et la famille se rend souvent sur la tombe. Saisissez la date civile du décès et cochez s’il a eu lieu après le coucher du soleil. La page affiche la date hébraïque du décès et les dates du yahrzeit pour les cinq prochaines années, avec le soir où chacune commence. Un décès en Adar ou le 30 d’un mois obéit à des règles particulières ; le calcul suit l’usage courant, et en cas de doute il faut demander à un rabbin. Pour 30 ans à venir, une liste familiale et un fichier pour le calendrier, utilisez le <a href="/kodesh/yahrzeit/fr/">calculateur de yahrzeit</a> complet.</p>
+  <h3>Les 12 mois du calendrier hébraïque</h3>
+  <p>Le calendrier hébraïque est luni-solaire : les mois suivent la lune et les années sont ajustées sur le soleil. Chaque mois compte 29 ou 30 jours et commence par Roch Hodech. Les mois sont Tichri, Hechvan, Kislev, Tévet, Chevat, Adar, Nissan, Iyar, Sivan, Tamouz, Av et Eloul. Sept fois en dix-neuf ans, une année embolismique ajoute un 13e mois, et il y a alors Adar I et Adar II. La vue complète mois par mois, avec les fêtes et les jeûnes, se trouve sur la page du <a href="${CAL}">calendrier hébraïque</a>.</p>
+  <h3>Plus en français</h3>
+  <p>Toutes les fêtes juives de ${CIV.getFullYear()} et ${CIV.getFullYear() + 1} : <a href="/kodesh/luach-ivri/fr/holidays/">fêtes juives ${CIV.getFullYear()}</a>. Vous débutez avec les lettres hébraïques ? Commencez par <a href="/kodesh/alefbet/fr/">le tableau de l’alef-bet</a>. Additionnez les lettres d’un mot ou d’un prénom hébreu avec le <a href="/kodesh/gimatria/fr/">calculateur de guematria</a>. La paracha de la semaine et le calendrier complet des parachiot : <a href="/kodesh/parasha/fr/">paracha de la semaine</a>. Les <a href="/kodesh/shabat/fr/">horaires d’entrée et de sortie du Chabbat</a> pour votre ville ont leur propre page, de même que les <a href="/kodesh/zmanim/fr/">zmanim</a>, les heures halachiques du jour. Pour le Chabbat, voyez aussi la <a href="/kodesh/havdala/fr/">havdala</a>. Pour celles et ceux qui préparent une conversion orthodoxe : <a href="/kodesh/giur/fr/">guide d’étude du guiour</a>.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Cette page fait partie de hakelim.com, le projet d’outils de Guilad Rahamim : un projet de bienfaisance, sans but lucratif, d’outils simples, gratuits, sans limite, sans inscription et sans publicité. Le calcul se fait sur votre propre téléphone, selon l’usage de la Terre d’Israël, avec une bibliothèque libre qui sert de base à de nombreux calendriers juifs dans le monde.</p>`,
+      faqT: 'Questions et réponses',
+      qa: [
+        ['Quelle est la date hébraïque d’aujourd’hui ?', 'La date hébraïque d’aujourd’hui s’affiche en grand en haut de la page et se met à jour toute seule. Le soir, après le coucher du soleil, la page affiche déjà la date du lendemain, car le jour hébraïque commence au coucher du soleil.'],
+        ['Quelle est l’année hébraïque en ' + GY + ' ?', GY + ' recouvre deux années hébraïques : ' + HYJAN + ' jusqu’à Roch Hachana, puis ' + (HYJAN + 1) + ' à partir de Roch Hachana, le ' + C.greg(C.yearInfo(HYJAN + 1).start) + '. L’année juive commence à l’automne, le 1er Tichri.'],
+        ['Dans quelle année hébraïque sommes-nous maintenant ?', 'Nous sommes en l’année hébraïque ' + HY + '. Elle a commencé le ' + C.greg(Y0.start) + ', et ' + (HY + 1) + ' commence le ' + C.greg(Y1.start) + '.'],
+        ['Comment convertir une date civile en date hébraïque ?', 'Choisissez la date dans « Convertir une date civile en date hébraïque » et cochez « Après le coucher du soleil » si c’était le soir. La date hébraïque s’affiche aussitôt, avec le jour de la semaine et la fête ou la paracha.'],
+        ['Quand tombe la bar-mitsva dans le calendrier hébraïque ?', 'La bar-mitsva tombe au 13e anniversaire hébraïque d’un garçon, la bat-mitsva au 12e d’une fille. Saisissez la date de naissance : le calculateur donne la date hébraïque et civile, ainsi que le Chabbat suivant.'],
+        ['Comment calculer un yahrzeit ?', 'Saisissez la date du décès dans la section yahrzeit et cochez si c’était après le coucher du soleil. La page affiche la date hébraïque du décès et les dates du yahrzeit pour les cinq prochaines années. Le yahrzeit commence la veille au soir.'],
+        ['Quels sont les 12 mois du calendrier hébraïque ?', 'Tichri, Hechvan, Kislev, Tévet, Chevat, Adar, Nissan, Iyar, Sivan, Tamouz, Av et Eloul. Dans une année embolismique, il y a Adar I et Adar II, donc l’année compte 13 mois.'],
+        ['Est-ce gratuit ?', 'Oui. Tout est gratuit, sans inscription et sans publicité. Les dates que vous saisissez restent sur votre téléphone.']
       ]
     };
   }

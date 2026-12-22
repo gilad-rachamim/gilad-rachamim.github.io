@@ -1,0 +1,108 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kesef_chashmal_en",
+ "title": "Electricity Cost Calculator: Cost per Appliance | Money Tools",
+ "description": "Electricity cost calculator, free: pick an appliance and see its monthly and yearly cost at Israel's 2026 household rate, VAT included. No sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-chashmal.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I calculate what it costs to run an electrical appliance?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divide the power in watts by 1,000, multiply by the hours of use and the days in the month, and you get kWh. Multiply by the rate of 63.52 agorot per kWh including VAT to get the cost.\"}}, {\"@type\": \"Question\", \"name\": \"What is the household rate per kWh in 2026?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From July 1, 2026: 53.83 agorot before VAT and 63.52 agorot including VAT, per Israel Electric Corporation. The rate is set by the Israel Electricity Authority.\"}}, {\"@type\": \"Question\", \"name\": \"How much does it cost to run an air conditioner?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A 1,000-watt air conditioner running for one hour costs about 64 agorot. Six hours a day for 30 days comes to about ₪114 a month. The actual wattage depends on the model and the temperature.\"}}, {\"@type\": \"Question\", \"name\": \"Which appliance uses the most electricity at home?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Heating and cooling appliances: the air conditioner, electric water heater, oven, kettle and clothes dryer. A refrigerator uses a lot because it runs around the clock.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a different rate by hour of the day?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not on the regular household rate. The rate is the same at all hours. There are special plans, and the details are available from Israel Electric Corporation.\"}}, {\"@type\": \"Question\", \"name\": \"Does the calculator include the fixed charge?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The fixed charge does not depend on consumption: about ₪30.17 per two-month bill with a single-phase meter, VAT included.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator free, and is my data saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is free, with no limit, no sign-up and no ads. The calculation runs in your browser and your data is not sent to any server.\"}},{\"@type\": \"Question\", \"name\": \"Does the electricity cost calculator work outside Israel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is built for Israel: it uses the Israeli household rate of 63.52 agorot per kWh including VAT and shows amounts in shekels. The kWh formula is universal, but the tool will not use your local rate or currency.\"}},{\"@type\": \"Question\", \"name\": \"Why is a refrigerator's average wattage lower than the label?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A refrigerator cycles on and off, so over a full day its average power is lower than the number printed on the label. The calculator starts from an average of 100 watts running 24 hours, and you can change it.\"}},{\"@type\": \"Question\", \"name\": \"Can I change the wattage and hours in the calculator?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choosing an appliance fills in typical values, and you can edit the wattage, the hours per day and the days per month. The result updates as you type.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-chashmal-en.js\" defer></script>",
+ "og_title": "What does your appliance cost?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "הכסף שלי",
+   "/kesef/"
+  ],
+  [
+   "Electricity cost calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Electricity cost calculator</h1>
+  <p class="sub">Pick an appliance, adjust the wattage and hours, and see what it costs per month and per year at the household rate.</p>
+</header>
+
+<div class="tool" id="ch-tool">
+  <div class="field"><label for="ch-dev">Choose an appliance</label><select id="ch-dev"></select></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="ch-w">Power (watts)</label><input id="ch-w" type="text" inputmode="decimal" autocomplete="off" dir="ltr" aria-describedby="ch-w-h"><small id="ch-w-h">It is printed on the appliance's label.</small></div>
+    <div class="field"><label for="ch-h">Hours of use per day</label><input id="ch-h" type="text" inputmode="decimal" autocomplete="off" dir="ltr"></div>
+  </div>
+  <div class="field"><label for="ch-d">Days per month</label><input id="ch-d" type="text" inputmode="numeric" autocomplete="off" dir="ltr"></div>
+  <div id="ch-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Electricity cost per month:</span><br><b class="ns-big" id="ch-month"></b><br><span>At the household rate of 63.52 agorot per kWh, VAT included</span></div>
+    <div class="ch-kpi"><div><span>Monthly consumption</span><b id="ch-kwh"></b></div><div><span>Cost per year</span><b id="ch-year"></b></div><div><span>Cost per hour of use</span><b id="ch-hour"></b></div></div>
+    <p class="ch-actions"><button type="button" class="btn btn-line btn-sm" id="ch-copy">Copy the result</button> <span id="ch-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Estimate only: appliance wattages are typical values and can be changed, and the rate is per Israel Electric Corporation from July 1, 2026. Your actual bill may include additional charges.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Electricity cost calculator:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/bait/mazgan/">❄️ Air conditioner cost (Hebrew)</a> · <a href="/kesef/delek/">⛽ Fuel (Hebrew)</a> · <a href="/kesef/taktziv/">Budget (Hebrew)</a> · <a href="/kesef/bruto-neto/en/">💼 Gross to net</a> · <a href="/kesef/tsua/en/">📈 Return</a> · <a href="/kesef/">All the money tools (Hebrew)</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Electricity cost calculator: what every appliance at home costs</h2>
+  <p>The electricity bill arrives as one number, and it is hard to tell what is behind it. The electricity cost calculator above shows what each appliance costs, based on its power, the hours you use it and the Israel Electric Corporation household rate. Pick an appliance, change the numbers to match your home, and get the cost per hour, per month and per year. The tool is free, with no sign-up and no ads, and the calculation runs in your browser. It is built for Israel: the rate and the amounts are in shekels (₪) and follow the Israeli household rate.</p>
+  <h2>How electricity use and cost are calculated</h2>
+  <p>Electricity is measured in kilowatt-hours (kWh). A 1,000-watt appliance running for one hour uses one kWh. The formula: power in watts divided by 1,000, times hours per day, times days per month, which gives kWh per month. Multiply by the rate to get the cost. A 1,000-watt air conditioner running 6 hours a day for 30 days uses 180 kWh and costs about ₪114 a month.</p>
+  <h2>The household rate in 2026</h2>
+  <p>From July 1, 2026, the household rate is 53.83 agorot per kWh before VAT, and 63.52 agorot including 18% VAT. The rate is set by the Israel Electricity Authority, and the calculator uses the rate including VAT, which is what you actually pay. The rate is the same at every hour of the day, so there is no need to tell day from night. When the rate changes, use the updated amount on the Israel Electric Corporation website.</p>
+  <h3>The fixed charge</h3>
+  <p>On top of consumption there is a fixed charge for every customer: distribution and supply. For a customer billed every two months with a single-phase meter, this is about ₪30.17 per two-month bill, VAT included (₪11.76 distribution and ₪18.41 supply). It does not depend on how much electricity you use, so the calculator does not include it in the cost of an appliance.</p>
+  <h2>What the appliances in your home cost</h2>
+  <p>The table shows an estimate based on typical wattage and average use, at a rate of 63.52 agorot per kWh:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Appliance</th><th scope="col">Power</th><th scope="col">Usage</th><th scope="col">kWh per month</th><th scope="col">Cost per month</th></tr></thead><tbody><tr><td>Air conditioner</td><td>1,000 W</td><td>6 hours a day</td><td>180</td><td>114.3 ₪</td></tr><tr><td>Electric water heater</td><td>3,000 W</td><td>1.5 hours a day</td><td>135</td><td>85.8 ₪</td></tr><tr><td>Fridge-freezer</td><td>100 W on average</td><td>24 hours</td><td>72</td><td>45.7 ₪</td></tr><tr><td>Electric oven</td><td>2,000 W</td><td>1 hour, 20 days</td><td>40</td><td>25.4 ₪</td></tr><tr><td>Desktop computer</td><td>200 W</td><td>5 hours a day</td><td>30</td><td>19.1 ₪</td></tr><tr><td>TV</td><td>100 W</td><td>4 hours a day</td><td>12</td><td>7.6 ₪</td></tr><tr><td>Washing machine</td><td>500 W</td><td>1.5 hours, 12 loads</td><td>9</td><td>5.7 ₪</td></tr></tbody></table>
+  <p>Appliances that produce heat, such as the air conditioner, water heater, oven, kettle and clothes dryer, are the biggest consumers. Small items like a phone charger or an LED bulb barely show up on the bill.</p>
+  <h2>How to find an appliance's wattage</h2>
+  <p>The wattage is printed on the label on the back of the appliance or in its manual, in watts or kilowatts. An air conditioner sometimes lists its cooling capacity in horsepower or BTU, and its actual electricity use is lower and depends on the model and the temperature. A refrigerator cycles on and off, so its average wattage is lower than the number on the label. The values in the list are typical values for estimates only, not official figures, which is why you can change them in the fields. For an exact measurement you can use a plug-in energy meter.</p>
+  <h2>How to cut your electricity bill</h2>
+  <p>The most effective way is to focus on the big consumers: use a Shabbat timer so the water heater runs only when needed, set the air conditioner to 24 degrees instead of 20, clean its filter, don't leave devices on standby, and replace old bulbs with LED bulbs. Also check  <a href="/bait/mazgan/">how much it costs to run an air conditioner (Hebrew)</a>, and your car's fuel costs with the <a href="/kesef/delek/">fuel calculator (Hebrew)</a>.</p>
+  <h2>Electricity calculator and your monthly bill</h2>
+  <p>The calculator estimates one appliance at a time. To estimate a whole bill, add up the costs of several appliances and add the fixed charge. Comparing the total with your real bill will show whether something is using more than expected. To manage your household expenses, try the  <a href="/kesef/taktziv/">budget calculator (Hebrew)</a>, and to see how higher expenses affect your pay, use the  <a href="/kesef/bruto-neto/en/">gross-to-net calculator</a>. If you are thinking about installing solar panels or saving for the long term, you can calculate the return with the <a href="/kesef/tsua/en/">return calculator</a>.</p>
+  <h2>Data sources</h2>
+  <p>The rate is taken from the page  <a href="https://www.iec.co.il/content/tariffs/contentpages/homeelectricitytariff" rel="noopener" target="_blank">Israel Electric Corporation household electricity rate</a>, in effect from July 1, 2026, and checked on December 3, 2026. Rates are set by the Israel Electricity Authority. The wattages are typical values for estimates. The calculation is an estimate only, and your actual bill may include additional charges.</p>
+  <p>This tool is part of Gilad Rachamim's tools project, a charity project with no profit motive.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="ch-x1">
+<h2 id="ch-x1">What 16 common appliances cost per month</h2>
+<p>The list in the calculator starts from typical values, which you can change in the fields. At the rate of 63.52 agorot per kWh, including VAT, the starting values come out like this:</p>
+<ul>
+<li>Air conditioner, 1,000 W, 6 hours a day, 30 days: 180 kWh, about ₪114 a month.</li>
+<li>Electric water heater, 3,000 W, 1.5 hours a day: 135 kWh, about ₪86.</li>
+<li>Fridge-freezer, 100 W on average, 24 hours a day: 72 kWh, about ₪46.</li>
+<li>Electric oven, 2,000 W, 1 hour on 20 days: 40 kWh, about ₪25.</li>
+<li>Dishwasher, 1,300 W, 1.5 hours on 20 days: 39 kWh, about ₪25.</li>
+<li>Clothes dryer, 2,500 W, 1.2 hours on 12 days: 36 kWh, about ₪23.</li>
+<li>Electric kettle, 2,200 W, 0.4 hours a day: 26.4 kWh, about ₪17.</li>
+<li>Desktop computer, 200 W, 5 hours a day: 30 kWh, about ₪19.</li>
+<li>Ceiling fan, 60 W, 8 hours a day: 14.4 kWh, about ₪9.</li>
+<li>TV, 100 W, 4 hours a day: 12 kWh, about ₪8.</li>
+<li>LED bulb, 10 W, 5 hours a day: 1.5 kWh, under ₪1.</li>
+</ul>
+<p>The list also includes a microwave, a washing machine, a vacuum cleaner, a hair dryer and a phone charger. Choose any of them to see its numbers.</p>
+<h3>Reading the results</h3>
+<p>The result shows the cost per month, the monthly consumption in kWh, the cost per year (the monthly cost times 12) and the cost of one hour of use at the wattage you entered. Wattage, hours and days must be numbers. The days field is capped at 31. If any field is empty or zero, the result is hidden. Your last selection is kept in your browser on this device so it is there when you return.</p>
+<h3>Copy and share the result</h3>
+<p>The copy button puts a short sentence on your clipboard with the appliance, the monthly cost, your inputs and the rate, followed by a link to this page, so you can paste it into a message.</p>
+<h2 id="ch-x2">Who this calculator is for</h2>
+<p>This calculator is built for Israel. Its rate is the Israeli household rate, all amounts are in shekels, and the fixed charge refers to Israel Electric Corporation customers with a single-phase meter. If you live elsewhere, the formula (watts divided by 1,000, times hours, times days, times your own rate) works the same way, but the tool will not use your local rate or currency. The rate it uses is a single flat rate, so it does not model time-of-use plans.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I calculate what it costs to run an electrical appliance?</summary><p>Divide the power in watts by 1,000, multiply by the hours of use and the days in the month, and you get kWh. Multiply by the rate of 63.52 agorot per kWh including VAT to get the cost.</p></details>
+  <details><summary>What is the household rate per kWh in 2026?</summary><p>From July 1, 2026: 53.83 agorot before VAT and 63.52 agorot including VAT, per Israel Electric Corporation. The rate is set by the Israel Electricity Authority.</p></details>
+  <details><summary>How much does it cost to run an air conditioner?</summary><p>A 1,000-watt air conditioner running for one hour costs about 64 agorot. Six hours a day for 30 days comes to about ₪114 a month. The actual wattage depends on the model and the temperature.</p></details>
+  <details><summary>Which appliance uses the most electricity at home?</summary><p>Heating and cooling appliances: the air conditioner, electric water heater, oven, kettle and clothes dryer. A refrigerator uses a lot because it runs around the clock.</p></details>
+  <details><summary>Is there a different rate by hour of the day?</summary><p>Not on the regular household rate. The rate is the same at all hours. There are special plans, and the details are available from Israel Electric Corporation.</p></details>
+  <details><summary>Does the calculator include the fixed charge?</summary><p>No. The fixed charge does not depend on consumption: about ₪30.17 per two-month bill with a single-phase meter, VAT included.</p></details>
+  <details><summary>Is the calculator free, and is my data saved?</summary><p>It is free, with no limit, no sign-up and no ads. The calculation runs in your browser and your data is not sent to any server.</p></details>
+  <details><summary>Does the electricity cost calculator work outside Israel?</summary><p>It is built for Israel: it uses the Israeli household rate of 63.52 agorot per kWh including VAT and shows amounts in shekels. The kWh formula is universal, but the tool will not use your local rate or currency.</p></details>
+  <details><summary>Why is a refrigerator's average wattage lower than the label?</summary><p>A refrigerator cycles on and off, so over a full day its average power is lower than the number printed on the label. The calculator starts from an average of 100 watts running 24 hours, and you can change it.</p></details>
+  <details><summary>Can I change the wattage and hours in the calculator?</summary><p>Yes. Choosing an appliance fills in typical values, and you can edit the wattage, the hours per day and the days per month. The result updates as you type.</p></details>
+</section>
+<!--/seo-txt-->

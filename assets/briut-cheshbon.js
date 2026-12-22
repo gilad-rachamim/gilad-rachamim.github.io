@@ -1,5 +1,8 @@
 /* מחשבון BMI ומחשבון קלוריות – הכלים של גילעד רחמים. הערכה בלבד */
 (function () {
+  var FR = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2) === 'fr';
+  function t(o) { return FR ? o.fr : o.he; }
+  var LOC = FR ? 'fr-FR' : 'he-IL';
   function $(id) { return document.getElementById(id); }
   function num(id) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : NaN; }
   function used(t, how) { try { window.toolUsed && window.toolUsed(t, { how: how }); } catch (e) {} }
@@ -12,16 +15,16 @@
     var save1 = keep('briut-bmi', ['bmi-h', 'bmi-w']), n1 = 0;
     function bmi() {
       var h = num('bmi-h'), w = num('bmi-w'), out = $('bmi-res');
-      if (!(h > 80 && h < 250 && w > 20 && w < 350)) { out.hidden = false; out.innerHTML = '<p>כותבים גובה בסנטימטרים (למשל 170) ומשקל בקילו (למשל 70).</p>'; return; }
+      if (!(h > 80 && h < 250 && w > 20 && w < 350)) { out.hidden = false; out.innerHTML = '<p>' + t({ he: 'כותבים גובה בסנטימטרים (למשל 170) ומשקל בקילו (למשל 70).', fr: 'Indiquez la taille en centimètres (par exemple 170) et le poids en kilos (par exemple 70).' }) + '</p>'; return; }
       var m = h / 100, b = w / (m * m), cat, cls;
-      if (b < 18.5) { cat = 'תת-משקל'; cls = 'lo'; } else if (b < 25) { cat = 'משקל תקין'; cls = 'ok'; } else if (b < 30) { cat = 'עודף משקל'; cls = 'mid'; } else { cat = 'השמנה'; cls = 'hi'; }
+      if (b < 18.5) { cat = t({ he: 'תת-משקל', fr: 'Insuffisance pondérale' }); cls = 'lo'; } else if (b < 25) { cat = t({ he: 'משקל תקין', fr: 'Poids normal' }); cls = 'ok'; } else if (b < 30) { cat = t({ he: 'עודף משקל', fr: 'Surpoids' }); cls = 'mid'; } else { cat = t({ he: 'השמנה', fr: 'Obésité' }); cls = 'hi'; }
       var lo = 18.5 * m * m, hi = 24.9 * m * m, pos = Math.max(0, Math.min(100, (b - 15) / (40 - 15) * 100));
       out.hidden = false;
-      out.innerHTML = '<h2>ה-BMI שלכם</h2><p class="big">' + b.toFixed(1) + ' <span class="bm-cat ' + cls + '">' + cat + '</span></p>' +
+      out.innerHTML = '<h2>' + t({ he: 'ה-BMI שלכם', fr: 'Votre IMC' }) + '</h2><p class="big">' + (FR ? b.toFixed(1).replace('.', ',') : b.toFixed(1)) + ' <span class="bm-cat ' + cls + '">' + cat + '</span></p>' +
         '<div class="bm-scale" aria-hidden="true"><i style="inset-inline-start:' + pos + '%"></i></div>' +
-        '<div class="bm-legend" aria-hidden="true"><span>תת-משקל</span><span>תקין</span><span>עודף</span><span>השמנה</span></div>' +
-        '<ul><li>בגובה ' + h + ' ס"מ, טווח המשקל שנחשב תקין הוא בערך <b>' + Math.round(lo) + '–' + Math.round(hi) + ' ק"ג</b>.</li>' +
-        '<li>BMI מתחת ל-18.5 = תת-משקל · 18.5 עד 24.9 = תקין · 25 עד 29.9 = עודף משקל · 30 ומעלה = השמנה.</li></ul>';
+        '<div class="bm-legend" aria-hidden="true"><span>' + t({ he: 'תת-משקל', fr: 'Maigreur' }) + '</span><span>' + t({ he: 'תקין', fr: 'Normal' }) + '</span><span>' + t({ he: 'עודף', fr: 'Surpoids' }) + '</span><span>' + t({ he: 'השמנה', fr: 'Obésité' }) + '</span></div>' +
+        '<ul><li>' + t({ he: 'בגובה ' + h + ' ס"מ, טווח המשקל שנחשב תקין הוא בערך <b>' + Math.round(lo) + '–' + Math.round(hi) + ' ק"ג</b>.', fr: 'Pour une taille de ' + h + ' cm, la plage de poids considérée comme normale est d’environ <b>' + Math.round(lo) + ' à ' + Math.round(hi) + ' kg</b>.' }) + '</li>' +
+        '<li>' + t({ he: 'BMI מתחת ל-18.5 = תת-משקל · 18.5 עד 24.9 = תקין · 25 עד 29.9 = עודף משקל · 30 ומעלה = השמנה.', fr: 'IMC inférieur à 18,5 = insuffisance pondérale · 18,5 à 24,9 = normal · 25 à 29,9 = surpoids · 30 et plus = obésité.' }) + '</li></ul>';
       save1(); if (n1++ === 0) used('briut_bmi', 'calc');
     }
     $('bmi-go').addEventListener('click', bmi);
@@ -34,14 +37,14 @@
     var save2 = keep('briut-kaloriot', ['kl-sex', 'kl-age', 'kl-h', 'kl-w', 'kl-act']), n2 = 0;
     function kal() {
       var sex = $('kl-sex').value, a = num('kl-age'), h = num('kl-h'), w = num('kl-w'), act = parseFloat($('kl-act').value), out = $('kl-res');
-      if (!(a >= 18 && a < 100 && h > 120 && h < 230 && w > 35 && w < 300)) { out.hidden = false; out.innerHTML = '<p>המחשבון למבוגרים מגיל 18. כותבים גיל, גובה בס"מ ומשקל בק"ג.</p>'; return; }
+      if (!(a >= 18 && a < 100 && h > 120 && h < 230 && w > 35 && w < 300)) { out.hidden = false; out.innerHTML = '<p>' + t({ he: 'המחשבון למבוגרים מגיל 18. כותבים גיל, גובה בס"מ ומשקל בק"ג.', fr: 'Ce calculateur s’adresse aux adultes de 18 ans et plus. Indiquez l’âge, la taille en cm et le poids en kg.' }) + '</p>'; return; }
       var bmr = 10 * w + 6.25 * h - 5 * a + (sex === 'f' ? -161 : 5), tdee = bmr * act, r = function (x) { return Math.round(x / 10) * 10; };
       var minK = sex === 'f' ? 1200 : 1500, lose = Math.max(minK, tdee - 500);
       out.hidden = false;
-      out.innerHTML = '<h2>כמה קלוריות ביום</h2><p class="big">' + r(tdee).toLocaleString('he-IL') + ' <span class="g">קלוריות לשמירה על המשקל</span></p>' +
-        '<ul><li>לירידה הדרגתית במשקל (בערך חצי קילו בשבוע): <b>' + r(lose).toLocaleString('he-IL') + '</b> ביום.</li>' +
-        '<li>לעלייה הדרגתית במשקל: <b>' + r(tdee + 300).toLocaleString('he-IL') + '</b> ביום.</li>' +
-        '<li>הגוף שורף במנוחה מלאה (BMR) בערך <b>' + r(bmr).toLocaleString('he-IL') + '</b> ביום.</li></ul>';
+      out.innerHTML = '<h2>' + t({ he: 'כמה קלוריות ביום', fr: 'Combien de calories par jour' }) + '</h2><p class="big">' + r(tdee).toLocaleString(LOC) + ' <span class="g">' + t({ he: 'קלוריות לשמירה על המשקל', fr: 'calories pour maintenir votre poids' }) + '</span></p>' +
+        '<ul><li>' + t({ he: 'לירידה הדרגתית במשקל (בערך חצי קילו בשבוע): <b>' + r(lose).toLocaleString(LOC) + '</b> ביום.', fr: 'Pour perdre du poids progressivement (environ 500 g par semaine) : <b>' + r(lose).toLocaleString(LOC) + '</b> par jour.' }) + '</li>' +
+        '<li>' + t({ he: 'לעלייה הדרגתית במשקל: <b>' + r(tdee + 300).toLocaleString(LOC) + '</b> ביום.', fr: 'Pour prendre du poids progressivement : <b>' + r(tdee + 300).toLocaleString(LOC) + '</b> par jour.' }) + '</li>' +
+        '<li>' + t({ he: 'הגוף שורף במנוחה מלאה (BMR) בערך <b>' + r(bmr).toLocaleString(LOC) + '</b> ביום.', fr: 'Au repos complet, le corps brûle environ <b>' + r(bmr).toLocaleString(LOC) + '</b> par jour (métabolisme de base).' }) + '</li></ul>';
       save2(); if (n2++ === 0) used('briut_kaloriot', 'calc');
     }
     $('kl-go').addEventListener('click', kal);

@@ -1,0 +1,75 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "mekorot_en",
+ "title": "Jewish source finder: make a printable source sheet | Gilad Rachamim's tools",
+ "description": "Jewish source finder: type a list of sources (Gemara, Mishnah, Rambam, Shulchan Aruch, Tanakh) and get a numbered, printable A4 source sheet.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.mk-sheet{background:#fdfaf2;color:#1b1b1b;border-radius:14px;padding:1.6rem 1.5rem;margin:1.2rem auto 0;max-width:46rem;font-family:'Frank Ruhl Libre','David',serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}.mk-head{text-align:center;border-bottom:2px solid #8a6d2b;padding-bottom:.6rem;margin-bottom:1rem;position:relative}.mk-head .bsd{position:absolute;top:0;right:0;font-size:.8rem;color:#555}.mk-head h2{margin:.2rem 0;font-size:1.7rem;color:#1b1b1b}.mk-sub{margin:0;color:#444}.mk-src{margin:0 0 1.1rem;break-inside:avoid}.mk-src h3{display:flex;align-items:center;gap:.5rem;margin:0 0 .35rem;font-size:1.12rem;color:#5a4410}.mk-n{display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:50%;background:#8a6d2b;color:#fff;font-size:.9rem;font-family:system-ui,sans-serif}.mk-x{margin-inline-start:auto;background:none;border:0;color:#999;font-size:1rem;cursor:pointer}.mk-text{font-size:1.08rem;line-height:1.75;text-align:justify;outline:none;white-space:pre-wrap}.mk-text:focus{background:#fff7e0}.mk-paste{min-height:4rem;border:1px dashed #b9a46a;border-radius:8px;padding:.5rem}.mk-miss,.mk-wait,.mk-empty{color:#8a4b00;font-size:.92rem;margin:.2rem 0;font-family:system-ui,sans-serif}.mk-lines{height:3.2rem;background:repeating-linear-gradient(to bottom,transparent 0,transparent 1.55rem,#c9bfa5 1.55rem,#c9bfa5 1.6rem);margin-top:.3rem}.mk-foot{text-align:center;font-size:.75rem;color:#5c5c5c;margin:1.2rem 0 0;font-family:system-ui,sans-serif}#mk-status{min-height:1.3rem;color:var(--gold);margin:.6rem 0 0}.mk-ex{font-size:.88rem;opacity:.8;margin:.3rem 0 0}@media print{@page{size:A4;margin:14mm}html,body{background:#fff!important}body *{visibility:hidden}.topbar,.site-foot,.crumbs,.install-bar,.no-print{display:none!important}#mk-sheet,#mk-sheet *{visibility:visible}#mk-sheet{position:absolute;top:0;right:0;left:0;margin:0;max-width:none;box-shadow:none;border-radius:0;padding:0;background:#fff}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I write the sources?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One source per line, for example: Berakhot 2a or Mishneh Torah, Sabbath 1:1. There are examples on the page.\"}}, {\"@type\": \"Question\", \"name\": \"Can I have it without vowel points?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, check \\\"Without vowels and cantillation marks\\\".\"}}, {\"@type\": \"Question\", \"name\": \"What if a source is not found?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste the text in yourself.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send it to students?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, there is a link to the sheet, and you can also print it or save it as a PDF.\"}}, {\"@type\": \"Question\", \"name\": \"Where does the source text come from?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"From Sefaria, an open library of Jewish sources. If a source is not found there, you can paste it in yourself.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/mekorot-en.js\" defer></script>",
+ "og_title": "Jewish source finder: type sources, get a sheet to print",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Jewish source finder",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Jewish source finder</h1>
+  <p class="sub">Type your list of sources, one per line, and the text is pulled in automatically from Sefaria. You get a numbered, designed sheet to print, with room for notes.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" id="mk-form" novalidate>
+    <div class="field"><label for="mk-title">Sheet title</label><input id="mk-title" name="title" type="text" maxlength="70" placeholder="Class on the laws of reciting the Shema"></div>
+    <div class="field"><label for="mk-sub">Line under the title <span class="opt">(optional)</span></label><input id="mk-sub" name="sub" type="text" maxlength="90" placeholder="Rabbi Moshe Cohen · Ohel Yitzchak synagogue · Parashat Noach"></div>
+    <div class="field"><label for="mk-list">The sources, one per line</label><textarea id="mk-list" name="list" dir="rtl" rows="7"></textarea>
+      <p class="mk-ex">Examples: Berakhot 2a · Mishnah Berakhot 1:1 · Mishneh Torah, Sabbath 1:1 · Shulchan Arukh, Orach Chayim 271:1 · Mishnah Berurah 271:1 · Genesis 1:1-5</p></div>
+    <label class="check"><input type="checkbox" id="mk-notes"> <span>Blank lines for notes after each source</span></label>
+    <label class="check"><input type="checkbox" id="mk-plain"> <span>Without vowels and cantillation marks</span></label>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="mk-go">Get the sources</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-print">Print / save as PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-copy">Copy as text</button>
+    <button class="btn btn-line btn-sm" type="button" id="mk-link">Link to the sheet for students</button>
+  </div>
+  <p id="mk-status" role="status" aria-live="polite"></p>
+</div>
+<div id="mk-sheet" class="mk-sheet" dir="rtl"></div>
+<div class="tool no-print">
+  <p class="disclaimer">You can edit and shorten each source right on the sheet before printing. The texts come from Sefaria, an open library of Jewish sources. If a source is not found, paste it in yourself.</p>
+  <p class="disclaimer">The list is saved on your phone. Part of <a class="gold" href="/kodesh/">Kodesh tools (Hebrew)</a>. Missing a book you need? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A Jewish source sheet, straight from Sefaria</h2>
+  <p>Type a list of sources, one per line: Gemara, Mishnah, Rambam, Shulchan Aruch, Mishnah Berurah or Tanakh, in English or Hebrew. The text is pulled in automatically from Sefaria, and you get a numbered, designed sheet to print, with blank lines for notes.</p>
+  <h3>Fix it before printing</h3>
+  <p>You can shorten each source right on the sheet, remove vowels and cantillation marks, and send students a link to the sheet. If a source is not found, paste it in yourself.</p>
+  <p>Sefaria is an open library of Jewish sources. The list is saved on your phone. To summarize afterwards: <a class="gold" href="/kodesh/psak/">From source to psak (Hebrew)</a>, and to publish: <a class="gold" href="/kodesh/shiur/">Flyer for a class (Hebrew)</a>.</p>
+  <h3>How to write a source</h3>
+  <p>One source per line, by name and location: for example "Berakhot 2a", "Mishnah Berakhot 1:1", "Mishneh Torah, Prayer 1:1", "Shulchan Arukh, Orach Chayim 1:1" or "Genesis 1:1". Hebrew references work too. The page brings the text from Sefaria in Hebrew and numbers the sources in order.</p>
+  <h3>Editing the sheet</h3>
+  <p>You can shorten each source on the sheet and keep only what you are learning, remove vowels and cantillation marks, and add blank note lines after each source. If a source is not found, paste it in yourself.</p>
+  <h3>Sending the sheet to students</h3>
+  <p>"Link to the sheet for students" sends the sheet as a link, so everyone can open it on their phone and learn even without a printed page. It suits a Zoom class, a chavruta (study partner), and anyone who joined halfway.</p>
+  <h3>Free, for the benefit of the public</h3>
+  <p>There is no payment, subscription or ads here, and no need to sign up. The page was built so that anyone can use it easily, from a phone or computer. If it helped you, share it with your community or family.</p>
+  <h3>Automatic numbering</h3>
+  <p>The sources are numbered automatically, so it is easy to refer to them in class.</p>
+  <h3>For a chavruta too</h3>
+  <p>A tidy source sheet also helps with learning in pairs.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I write the sources?</summary><p>One source per line, for example: Berakhot 2a or Mishneh Torah, Sabbath 1:1. There are examples on the page.</p></details>
+  <details><summary>Can I have it without vowel points?</summary><p>Yes, check "Without vowels and cantillation marks".</p></details>
+  <details><summary>What if a source is not found?</summary><p>Paste the text in yourself.</p></details>
+  <details><summary>Can I send it to students?</summary><p>Yes, there is a link to the sheet, and you can also print it or save it as a PDF.</p></details>
+  <details><summary>Where does the source text come from?</summary><p>From Sefaria, an open library of Jewish sources. If a source is not found there, you can paste it in yourself.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

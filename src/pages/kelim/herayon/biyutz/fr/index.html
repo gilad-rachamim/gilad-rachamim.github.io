@@ -1,0 +1,94 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "biyutz_fr",
+ "title": "Calcul ovulation : jours fertiles et test d'ovulation",
+ "description": "Calcul ovulation gratuit : date d'ovulation estimée, jours fertiles et début des tests, même avec un cycle irrégulier. Calendrier, sans pub, privé.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><link rel=\"stylesheet\" href=\"/assets/herayon.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment calculer l'ovulation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On ajoute la durée du cycle au premier jour des dernières règles puis on retire 14 jours. Avec un cycle de 28 jours, c'est vers le jour 14.\"}}, {\"@type\": \"Question\", \"name\": \"Quels sont les jours fertiles ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Environ cinq jours avant l'ovulation et jusqu'à un jour après.\"}}, {\"@type\": \"Question\", \"name\": \"Quand faire un test d'ovulation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Quelques jours avant l'ovulation estimée. Avec un cycle de 28 jours, commencez le jour 11 et testez chaque jour jusqu'à un résultat positif.\"}}, {\"@type\": \"Question\", \"name\": \"Comment fonctionne le test d'ovulation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Il détecte dans l'urine la hausse de l'hormone LH, qui survient un à deux jours avant l'ovulation. Après un résultat positif, l'ovulation est attendue dans les 24 à 36 heures.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on utiliser le calculateur pour éviter une grossesse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C'est une simple estimation et non un moyen de contraception.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire quand le cycle est irrégulier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cochez « Mon cycle est irrégulier » et indiquez le cycle le plus court et le plus long. Il est aussi conseillé de consulter un médecin.\"}}]}</script>",
+ "foot": "<script src=\"/assets/biyutz-fr.js\" defer></script>",
+ "og_title": "Calcul ovulation et jours fertiles",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Grossesse et naissance",
+   "/kelim/herayon/fr/"
+  ],
+  [
+   "Calcul ovulation",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calcul ovulation et jours fertiles</h1>
+  <p class="sub">Saisissez le premier jour de vos dernières règles et la durée de votre cycle : vous obtenez l'ovulation estimée, les jours fertiles et le jour où commencer les tests d'ovulation, avec un calendrier mensuel et la date hébraïque. Exemple : règles du 1er janvier 2026, cycle de 28 jours, ovulation vers le 15 janvier et jours fertiles du 10 au 16 janvier.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="bz-form" novalidate>
+    <div class="field"><label for="bz-date">Premier jour des dernières règles</label><input id="bz-date" type="date" required></div>
+    <div class="field" id="bz-reg"><label for="bz-cycle">Durée du cycle (en jours)</label><input id="bz-cycle" type="number" min="21" max="40" value="28" inputmode="numeric"><span class="opt">Du premier jour d'un cycle au premier jour du suivant. Pas sûre ? Laissez 28.</span></div>
+    <label class="bz-chk"><input type="checkbox" id="bz-irr"> Mon cycle est irrégulier</label>
+    <div class="bz-two" id="bz-irrf" hidden>
+      <div class="field"><label for="bz-short">Cycle le plus court</label><input id="bz-short" type="number" min="21" max="40" value="26" inputmode="numeric"></div>
+      <div class="field"><label for="bz-long">Cycle le plus long</label><input id="bz-long" type="number" min="21" max="40" value="32" inputmode="numeric"></div>
+    </div>
+    <button class="btn btn-gold btn-block" type="submit">Calculer</button>
+    <p class="note" id="bz-err" aria-live="polite"></p>
+  </form>
+  <div id="bz-res" hidden aria-live="polite">
+    <div class="bz-out"></div>
+    <div id="bz-cal"></div>
+    <div class="bz-leg"><span><i class="l-p1"></i>Jour 1 du cycle</span><span><i class="l-tst"></i>Jours de test</span><span><i class="l-fert"></i>Jours fertiles</span><span><i class="l-ov"></i>Ovulation estimée</span></div>
+  </div>
+  <p class="hr-safe">🔒 Les dates sont enregistrées uniquement sur votre téléphone et ne sont envoyées nulle part.</p>
+  <p class="note">Ovulation avant le mikvé ? Il existe des solutions : adressez-vous à un médecin et à un rav ou à une conseillère en halakha.</p>
+  <p class="disclaimer">Il s'agit d'une estimation et non d'un moyen de contraception. Si aucune grossesse ne survient après un an (ou après six mois au-delà de 35 ans), consultez un médecin. Ces informations sont générales et ne remplacent ni un médecin ni un rav.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calcul ovulation gratuit : jours fertiles, date du test et calendrier, sans pub :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à une amie</a></div>
+</div>
+<section class="k-sec" aria-labelledby="lh-h">
+  <h2 id="lh-h">Comment fonctionne un test d'ovulation ?</h2>
+  <p>Le test d'ovulation à domicile mesure dans l'urine une hormone appelée LH. Un à deux jours avant l'ovulation, son taux grimpe d'un coup : c'est le « pic » que le test recherche. Quand le test est positif, l'ovulation est généralement attendue dans les 24 à 36 heures, et ce sont les meilleurs jours pour concevoir.</p>
+  <ol class="bz-steps">
+    <li>Commencez à la date donnée par le calculateur, quelques jours avant l'ovulation estimée. Avec un cycle de 28 jours, c'est le jour 11.</li>
+    <li>Testez une fois par jour, à la même heure chaque jour, selon la notice de votre kit.</li>
+    <li>Ne buvez pas beaucoup avant le test, pour que l'urine ne soit pas diluée.</li>
+    <li>Pour savoir si le résultat est positif, suivez la notice du kit. Chaque kit est un peu différent.</li>
+    <li>Continuez jusqu'à obtenir un résultat positif. Un kit classique contient généralement 5 à 7 tests.</li>
+  </ol>
+  <p>Les tests sont fiables environ 9 fois sur 10. Avec un cycle irrégulier, on peut manquer le pic et il vaut mieux en parler au médecin. Certains médicaments influencent le résultat : si vous suivez un traitement de fertilité, demandez au médecin comment tester.</p>
+</section>
+<section class="k-sec" aria-labelledby="more-h">
+  <h2 id="more-h">Plus dans ce domaine</h2>
+  <div class="dom">
+    <a href="/kelim/herayon/fr/"><span class="badge">Nouveau</span><b>Calcul grossesse et date d'accouchement</b><span>Votre semaine, la date d'accouchement prévue (aussi en date hébraïque) et une page pour chaque semaine.</span></a>
+    <a href="/kelim/briut/rofe/fr/"><span class="badge">Ouvrir</span><b>Préparer une visite chez le médecin</b><span>Des questions et une liste claire pour ne rien oublier au rendez-vous.</span></a>
+  </div>
+</section>
+<section class="k-sec hr-src" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ul><li><a href="https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/" target="_blank" rel="noopener">NHS : la fertilité au cours du cycle menstruel (en anglais)</a></li><li><a href="https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/" target="_blank" rel="noopener">NHS : essayer de tomber enceinte (en anglais)</a></li><li><a href="https://www.maccabi4u.co.il/maccabi_circles/fertility/ovulation_signs/" target="_blank" rel="noopener">Maccabi : les signes de l'ovulation (en hébreu)</a></li><li><a href="https://my.clevelandclinic.org/health/articles/23439-ovulation" target="_blank" rel="noopener">Cleveland Clinic : l'ovulation (en anglais)</a></li><li><a href="https://www.fda.gov/medical-devices/home-use-tests/ovulation-urine-test" target="_blank" rel="noopener">FDA : test urinaire d'ovulation (en anglais)</a></li><li><a href="https://medlineplus.gov/ency/article/007062.htm" target="_blank" rel="noopener">MedlinePlus : test urinaire de la LH (en anglais)</a></li><li><a href="https://www.acog.org/womens-health/faqs/evaluating-infertility" target="_blank" rel="noopener">ACOG : bilan de fertilité (en anglais)</a></li><li><a href="https://www.nhs.uk/conditions/infertility/" target="_blank" rel="noopener">NHS : la fertilité (en anglais)</a></li></ul></section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Quand a lieu l'ovulation ?</h2>
+  <p>L'ovulation a généralement lieu environ 14 jours avant le début du cycle suivant. Avec un cycle de 28 jours, elle est donc attendue vers le jour 14, et avec un cycle de 32 jours vers le jour 18. Le calculateur prend le premier jour de vos dernières règles, ajoute la durée du cycle et retire 14 jours. C'est une estimation : chez la plupart des femmes, l'ovulation se produit entre 10 et 16 jours avant le cycle suivant.</p>
+  <h3>Jours d'ovulation et fenêtre de fertilité</h3>
+  <p>L'ovule vit environ 12 à 24 heures après l'ovulation, mais les spermatozoïdes peuvent survivre plusieurs jours. La fenêtre de fertilité commence donc environ cinq jours avant l'ovulation et se termine environ un jour après. Dans le calendrier mensuel, ces jours sont marqués en vert et le jour d'ovulation estimé en doré.</p>
+  <h3>Quand faire un test d'ovulation</h3>
+  <p>Pour ne pas manquer le pic hormonal, commencez les tests quelques jours avant l'ovulation estimée. Avec un cycle de 28 jours, commencez le jour 11. Le calculateur détermine le jour de début selon la durée de votre cycle et marque les jours de test en bleu.</p>
+  <h3>Cycle irrégulier</h3>
+  <p>Si la durée du cycle varie d'un mois à l'autre, cochez « Mon cycle est irrégulier » et indiquez le cycle le plus court et le plus long. Le calculateur fait commencer les tests selon le plus court, pour ne pas être en retard, et affiche une fenêtre de fertilité plus large. Avec un cycle irrégulier, il est conseillé de consulter un médecin.</p>
+  <h3>Quand consulter un médecin</h3>
+  <p>Si aucune grossesse ne survient après un an d'essais, consultez un médecin. Au-delà de 35 ans, au bout de six mois, et au-delà de 40 ans, mieux vaut consulter dès le début. Un cycle très irrégulier est aussi une bonne raison de demander conseil.</p>
+  <h3>Sans publicité et avec pudeur</h3>
+  <p>Le calculateur est conçu pour le public religieux comme pour toutes les femmes : sans publicité, sans recommandation de marques et dans un langage délicat. Les dates restent uniquement sur votre téléphone, et vous pouvez revenir chaque mois recalculer d'après le nouveau cycle. L'outil fait partie du projet d'outils de Gilad Rahamim.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment calculer l'ovulation ?</summary><p>On ajoute la durée du cycle au premier jour des dernières règles puis on retire 14 jours. Avec un cycle de 28 jours, c'est vers le jour 14.</p></details>
+  <details><summary>Quels sont les jours fertiles ?</summary><p>Environ cinq jours avant l'ovulation et jusqu'à un jour après.</p></details>
+  <details><summary>Quand faire un test d'ovulation ?</summary><p>Quelques jours avant l'ovulation estimée. Avec un cycle de 28 jours, commencez le jour 11 et testez chaque jour jusqu'à un résultat positif.</p></details>
+  <details><summary>Comment fonctionne le test d'ovulation ?</summary><p>Il détecte dans l'urine la hausse de l'hormone LH, qui survient un à deux jours avant l'ovulation. Après un résultat positif, l'ovulation est attendue dans les 24 à 36 heures.</p></details>
+  <details><summary>Peut-on utiliser le calculateur pour éviter une grossesse ?</summary><p>Non. C'est une simple estimation et non un moyen de contraception.</p></details>
+  <details><summary>Que faire quand le cycle est irrégulier ?</summary><p>Cochez « Mon cycle est irrégulier » et indiquez le cycle le plus court et le plus long. Il est aussi conseillé de consulter un médecin.</p></details>
+</section>
+<!--/seo-txt-->

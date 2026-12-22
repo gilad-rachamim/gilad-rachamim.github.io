@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "fr",
+ "crumb_root": "Outils juifs",
+ "tool": "chag_basis_fr",
+ "title": "Outils pour les fêtes juives : la fiche de la base | Les outils de Gilad Rachamim",
+ "description": "Outils pour les fêtes juives à la base : le rav saisit offices, repas et activités et obtient une affiche et un texte pour le groupe WhatsApp.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment préparer une fiche de fête pour les soldats ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Remplissez le programme et ce qui les attend, puis imprimez ou envoyez au groupe.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce adapté à toutes les fêtes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez la fête dans la liste.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on envoyer par WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, des boutons permettent d’envoyer et de copier en texte.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il s’inscrire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C’est gratuit.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on envoyer la fiche par WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. « Copier en texte » copie toutes les informations en un texte ordonné, et vous pouvez aussi enregistrer un PDF et l’envoyer.\"}}, {\"@type\": \"Question\", \"name\": \"Cette page est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Tout est gratuit ici, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/daf-print-fr.js\" defer></script>",
+ "og_title": "Outils pour les fêtes juives : fiche de fête à la base, à imprimer et pour WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Fiche de fête à la base",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Outils pour les fêtes juives : la fiche de la base, pour le rav d’unité</h1>
+  <p class="sub">Saisissez les horaires des offices, des repas et des activités, et obtenez une affiche pour la base ainsi qu’un texte prêt pour le groupe.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-chag-basis" novalidate>
+    <div class="dp-row">
+      <div class="field"><label for="cb-chag">La fête</label><input id="cb-chag" name="chag" data-out="chag" type="text" maxlength="30" list="cb-chagim" placeholder="Souccot"></div>
+      <div class="field"><label for="cb-unit">Unité ou base</label><input id="cb-unit" name="unit" data-out="unit" type="text" maxlength="50" placeholder="Base Na’hchonim"></div>
+    </div>
+    <datalist id="cb-chagim"><option value="ראש השנה"><option value="יום כיפור"><option value="סוכות"><option value="שמחת תורה"><option value="חנוכה"><option value="פורים"><option value="פסח"><option value="שבועות"><option value="ט׳ באב"><option value="יום העצמאות"></datalist>
+    <div class="field"><label for="cb-place">Où ? <span class="opt">(synagogue, soucca, réfectoire)</span></label><input id="cb-place" name="place" data-out="place" type="text" maxlength="80" placeholder="La synagogue de la base et la soucca près du réfectoire"></div>
+    <div class="field"><label for="cb-times">Programme, une ligne par élément <span class="opt">(heure – quoi)</span></label><textarea id="cb-times" name="times" data-out="times" data-lines="times" rows="6" placeholder="17:15 – Allumage des bougies 17:30 – Min’ha et Arvit à la synagogue 18:30 – Repas de fête dans la soucca 08:30 – Cha’harit 12:00 – Deuxième repas 18:20 – Arvit et Havdala"></textarea></div>
+    <div class="field"><label for="cb-what">Ce qui vous attend <span class="opt">(facultatif, une ligne par élément)</span></label><textarea id="cb-what" name="what" data-out="what" data-lines="list" rows="3" placeholder="Les quatre espèces : bénédiction possible chez le rav toute la matinée Petit cours et chants après le repas"></textarea></div>
+    <div class="field"><label for="cb-msg">Mot du rav <span class="opt">(facultatif)</span></label><textarea id="cb-msg" name="msg" data-out="msg" rows="2" placeholder="Même loin de la maison, nous ferons ici une vraie fête. « Vessama’hta be’haguekha » : vous êtes tous invités."></textarea></div>
+    <div class="dp-row">
+      <div class="field"><label for="cb-sig">Signature</label><input id="cb-sig" name="sig" data-out="sig" type="text" maxlength="50" placeholder="Rav de la base · téléphone 050-0000000"></div>
+      <div class="field"><label for="cb-theme">Style</label><select id="cb-theme" name="theme"><option value="klaf">Parchemin et or</option><option value="kachol">Bleu</option><option value="zayit">Vert olive</option><option value="lavan">Blanc (économise l’encre)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Imprimer / enregistrer en PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Envoyer par WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Copier en texte</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd">B"H</span><p class="dp-kicker">Hag saméah !</p><h2 data-in="chag"></h2><p class="dp-sub" data-in="unit"></p></div>
+  <div class="dp-sec" data-opt><h3>Où</h3><p data-in="place"></p></div>
+  <div class="dp-sec"><h3>Programme</h3><div data-in="times"></div></div>
+  <div class="dp-sec" data-opt><h3>Ce qui vous attend</h3><div data-in="what"></div></div>
+  <div class="dp-sec dp-box" data-opt><p data-in="msg"></p></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">Ce que vous écrivez reste sur votre téléphone ; à la prochaine fête, mettez seulement les heures à jour. Horaires d’allumage selon le lieu, dans<a class="gold" href="/kodesh/zmanim/fr/">les zmanim pour la base</a>.</p>
+  <p class="disclaimer">Fait partie des <a class="gold" href="/kodesh/fr/">Outils Kodech</a>. Il vous manque quelque chose sur la fiche ? <a class="gold" href="/kelim/bakasha/fr/">Dites-le-moi (en hébreu)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Une fiche de fête pour l’unité, à afficher et à envoyer</h2>
+  <p>Le rav d’unité saisit la fête, le lieu et le programme des offices, repas et activités, puis ajoute un mot. Il obtient une affiche pour la base et un texte prêt pour le groupe WhatsApp.</p>
+  <h3>À la prochaine fête, une simple mise à jour</h3>
+  <p>Ce que vous écrivez est enregistré sur le téléphone ; à la prochaine fête, changez seulement les heures. Quatre styles, à imprimer ou en PDF.</p>
+  <p>Horaires d’allumage des bougies selon le lieu : <a class="gold" href="/kodesh/zmanim/fr/">les zmanim pour la base</a>. Pour l’affiche hebdomadaire : <a class="gold" href="/kodesh/luach/fr/">le calendrier hebdomadaire</a>.</p>
+  <h3>Que faut-il écrire ?</h3>
+  <p>Choisissez la fête et indiquez le nom de l’unité, le lieu des offices ou des repas, et le programme en lignes « heure – quoi » : offices, repas, allumage, activité. Vous pouvez ajouter ce qui attend les soldats et un court mot du rav.</p>
+  <h3>Une affiche pour le réfectoire et un texte pour le groupe</h3>
+  <p>La fiche est mise en page pour être imprimée et affichée au réfectoire ou à la synagogue, ou enregistrée en PDF. « Copier en texte » donne une version pour le groupe WhatsApp de l’unité. Quatre styles : parchemin et or, bleu, vert olive et blanc économe en encre.</p>
+  <h3>Pour la fête suivante</h3>
+  <p>Tout ce que vous avez écrit est enregistré sur le téléphone. À la fête suivante, choisissez-la et mettez à jour les heures, sans tout réécrire.</p>
+  <h3>Pour qui ?</h3>
+  <p>Pour les rabbanim militaires, les sous-officiers des affaires religieuses et les commandants, mais aussi pour les responsables de mekhinot et de yeshivot qui organisent une fête pour un groupe loin de chez lui.</p>
+  <h3>Exemple de programme</h3>
+  <p>La veille de fête : 16:00 – allumage des bougies, 16:15 – office d’Arvit à la synagogue, 17:00 – repas de fête au réfectoire, 19:00 – échange avec le rav. Chaque ligne indique l’heure et l’événement, et la fiche les range dans un tableau clair.</p>
+  <h3>Pourquoi c’est gratuit</h3>
+  <p>Les outils Kodech sont conçus comme un acte de ’hessed, pour les rabbanim, les gabaïm, les synagogues et toute la famille : sans paiement, sans publicité, sans inscription. Pour aider, envoyez la page à quelqu’un à qui elle servira.</p>
+  <h3>Envoyer avant la fête</h3>
+  <p>De préférence deux jours avant.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment préparer une fiche de fête pour les soldats ?</summary><p>Remplissez le programme et ce qui les attend, puis imprimez ou envoyez au groupe.</p></details>
+  <details><summary>Est-ce adapté à toutes les fêtes ?</summary><p>Oui. Choisissez la fête dans la liste.</p></details>
+  <details><summary>Peut-on envoyer par WhatsApp ?</summary><p>Oui, des boutons permettent d’envoyer et de copier en texte.</p></details>
+  <details><summary>Faut-il s’inscrire ?</summary><p>Non. C’est gratuit.</p></details>
+  <details><summary>Peut-on envoyer la fiche par WhatsApp ?</summary><p>Oui. « Copier en texte » copie toutes les informations en un texte ordonné, et vous pouvez aussi enregistrer un PDF et l’envoyer.</p></details>
+  <details><summary>Cette page est-elle gratuite ?</summary><p>Oui. Tout est gratuit ici, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

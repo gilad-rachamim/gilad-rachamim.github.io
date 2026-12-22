@@ -12,10 +12,13 @@
 //   GET  /j/:id                                       -> דף שיתוף (כותרת ותמונה לווטסאפ) ומעבר ללוח
 //
 // שבוע: מראשון 00:00 שעון ישראל עד מוצ"ש 24:00. מפתח חלק: "<סוג>.<סבב>.<מספר>".
+// לוח מצטבר (st.keep): כל הסוגים חוץ מתהילים לא מתאפסים – מה שנלמד בשבועות קודמים נשאר מסומן.
+// זה מחושב בזמן קריאה מתוך רשומות ה-w: של כל השבועות, בלי לשכתב אותן.
 // מה שלא סומן עד חמישי 20:00 חוזר למאגר בתג "דחוף" (בבדיקה בזמן קריאה, בלי משימה מתוזמנת).
 
 export const SETS = { avot: 6, tehillim: 150, mishnah: 525, teshuva: 10, deot: 7, peirush: 525,
   torah: 187, neviim: 380, ketuvim: 362, bavli: 2684, rambam: 1006, orach: 697, yoreh: 403, ezer: 178, choshen: 427 };
+export const WEEKLY = ['tehillim']; // גם בלוח מצטבר מתחילים מחדש כל שבוע
 const ORIGINS = ['https://gilad-rachamim.github.io', 'https://hakelim.com', 'https://www.hakelim.com'];
 const PAGE = 'https://hakelim.com/limudim/chaluka/';
 const ALPHA = 'abcdefghjkmnpqrstuvwxyz23456789';
@@ -100,8 +103,16 @@ export class Board {
     const now = this.now(), wk = week(now);
     const w = (await this.ctx.storage.get('w:' + wk.key)) || { u: {}, rep: 0 };
     let dirty = wk.late ? release(w) : false;
+    const past = st.keep ? await this.learnedBefore(wk.key) : {};
     const t = clean(body ? body.t : url.searchParams.get('t'), 40);
     let extra = {};
+
+    // מונה פתיחות לדף המעקב: מזהה מגובב אחד לכל מכשיר, לשבוע
+    if (op === 'get' && t.length >= 8) {
+      const vk = 'v:' + wk.key, v = (await this.ctx.storage.get(vk)) || { since: new Date(now).toISOString().slice(0, 10), t: {} };
+      const who = await tag(t);
+      if (!v.t[who] && Object.keys(v.t).length < 5000) { v.t[who] = 1; await this.ctx.storage.put(vk, v); }
+    }
 
     if (op === 'take') {
       if (t.length < 8) return json({ error: 'חסר מזהה' }, 400);
@@ -118,7 +129,7 @@ export class Board {
         const open = Object.values(w.u).filter(e => e[1] === t && !e[2]).length;
         if (open >= MAX_OPEN) return json({ error: 'יש לכם כבר ' + MAX_OPEN + ' חלקים פתוחים. סמנו "למדתי" ואז קחו עוד.' }, 400);
         if (Object.keys(w.u).length >= MAX_UNITS_WEEK) return json({ error: 'הלוח מלא השבוע' }, 400);
-        const key = pick(w, set, N, i);
+        const key = pick(w, set, N, i, overlay(past, w));
         if (!key) return json({ error: 'החלק הזה כבר נלקח. בחרו אחר.' }, 409);
         const urgent = w.back && w.back[key] ? 1 : 0;
         w.u[key] = [clean(body.w, 30), t, 0, now];
@@ -164,6 +175,7 @@ export class Board {
       const pl = await this.ctx.storage.get('pl');
       const gone = await tag(t);
       if (pl && pl[gone]) { delete pl[gone]; await this.ctx.storage.put('pl', pl); }
+      for (const [vk, v] of await this.ctx.storage.list({ prefix: 'v:' })) if (v.t[gone]) { delete v.t[gone]; await this.ctx.storage.put(vk, v); }
       extra = { ok: true };
     } else if (op !== 'get') return json({ error: 'not found' }, 404);
 
@@ -174,13 +186,25 @@ export class Board {
     const joined = (await this.ctx.storage.get('ref')) || {};
     const me = t ? await tag(t) : '';
     const pl = (await this.ctx.storage.get('pl')) || {};
-    const s = view(st, w, wk, t, me, me ? Object.values(joined).filter(r => r === me).length : 0);
+    const s = view(st, overlay(past, w), w, wk, t, me, me ? Object.values(joined).filter(r => r === me).length : 0);
+    const seen = await this.ctx.storage.get('v:' + wk.key);
+    if (seen) { s.visitors = Object.keys(seen.t).length; s.since = seen.since; }
     s.act = activists(st, pl, me, now);
     // מתי ומה נלמד לאחרונה (רק בשעה האחרונה), בלי שום פרט על מי
     s.last = w.last && now - w.last[1] < 3600e3 ? [w.last[0], Math.max(1, Math.round((now - w.last[1]) / 60e3))] : null;
     // החבורה: מי שהצטרף דרך אותו קישור אישי כמוני (או דרכי), ומה נלמד שם השבוע
     s.circle = circle(w, joined, t, me);
     return json({ ...extra, s });
+  }
+
+  // מה שנלמד בשבועות קודמים בסוגים המצטברים. אותו חלק שנלמד בשני שבועות נספר לסבב הבא.
+  async learnedBefore(key) {
+    const past = {};
+    for (const [sk, val] of await this.ctx.storage.list({ prefix: 'w:' })) {
+      if (sk >= 'w:' + key) continue;
+      for (const [k, e] of Object.entries(val.u)) if (e[2] && !WEEKLY.includes(k.split('.')[0])) place(past, k, 2);
+    }
+    return past;
   }
 
   // ניקוד: רק על לימוד אמיתי. מצטרף מזכה את מי שהביא אותו פעם אחת בלבד.
@@ -226,7 +250,7 @@ export class Board {
     const m = cleanMeta(b && b.m);
     if (!m) return json({ error: 'חסר שם ללוח או סוג לימוד' }, 400);
     const a = shortId(16);
-    await this.ctx.storage.put('st', { id, m, at: this.now(), ah: await sha(a), total: 0 });
+    await this.ctx.storage.put('st', { id, m, at: this.now(), ah: await sha(a), total: 0, keep: 1 });
     await this.ctx.storage.setAlarm(this.now() + KEEP_MS);
     return json({ id, a });
   }
@@ -251,6 +275,18 @@ export class Board {
       await this.ctx.storage.put('st', st);
       return json({ ok: true, sets: st.m.sets });
     }
+    if (b.op === 'keep') {
+      st.keep = b.on ? 1 : 0;
+      await this.ctx.storage.put('st', st);
+      return json({ ok: true, keep: st.keep });
+    }
+    if (b.op === 'sub') {
+      st.m.sub = clean(b.sub, 140);
+      await this.ctx.storage.put('st', st);
+      return json({ ok: true, sub: st.m.sub });
+    }
+    // גיבוי: כל מה ששמור בלוח, למנהל בלבד
+    if (b.op === 'export') return json({ ok: true, data: Object.fromEntries(await this.ctx.storage.list()) });
     if (b.op !== 'delete') return json({ error: 'פעולה לא מוכרת' }, 400);
     await this.ctx.storage.deleteAll();
     return json({ ok: true, deleted: true });
@@ -309,45 +345,60 @@ function release(w) {
 }
 
 // החלק הפנוי הבא: קודם "דחוף", אחר כך לפי הסדר; כשסבב נלקח כולו נפתח סבב חדש
-export function pick(w, set, N, i) {
+export function pick(w, set, N, i, map = overlay({}, w)) {
+  const busy = k => map[k] || w.u[k];
   if (i === null) {
-    const urgent = Object.keys(w.back || {}).find(k => k.startsWith(set + '.') && !w.u[k]);
+    const urgent = Object.keys(w.back || {}).find(k => k.startsWith(set + '.') && !busy(k));
     if (urgent) return urgent;
   }
   for (let r = 0; r < MAX_ROUNDS; r++) {
     let full = true;
-    for (let k = 0; k < N; k++) if (!w.u[set + '.' + r + '.' + k]) { full = false; break; }
+    for (let k = 0; k < N; k++) if (!busy(set + '.' + r + '.' + k)) { full = false; break; }
     if (full) continue;
-    if (i !== null) return w.u[set + '.' + r + '.' + i] ? null : set + '.' + r + '.' + i;
-    for (let k = 0; k < N; k++) if (!w.u[set + '.' + r + '.' + k]) return set + '.' + r + '.' + k;
+    if (i !== null) return busy(set + '.' + r + '.' + i) ? null : set + '.' + r + '.' + i;
+    for (let k = 0; k < N; k++) if (!busy(set + '.' + r + '.' + k)) return set + '.' + r + '.' + k;
   }
   return null;
 }
 
+// מפה של מצב החלקים (1 נלקח, 2 נלמד). אם המקום בסבב תפוס – עוברים לסבב הבא
+function place(map, k, v) {
+  const [set, r, i] = k.split('.');
+  let n = +r;
+  while (map[set + '.' + n + '.' + i] && n < MAX_ROUNDS - 1) n++;
+  map[set + '.' + n + '.' + i] = v;
+}
+export function overlay(past, w) {
+  const map = { ...past };
+  for (const [k, e] of Object.entries(w.u)) place(map, k, e[2] ? 2 : 1);
+  return map;
+}
+
 // מה שכל אחד רואה: בלי מזהים של אחרים
-function view(st, w, wk, t, me, brought) {
+function view(st, map, w, wk, t, me, brought) {
   const sets = {}, mine = [], people = new Set();
   let taken = 0, done = 0;
   for (const set of st.m.sets) sets[set] = { n: SETS[set], rounds: 0, round: 0, taken: '', done: 0 };
   const count = {};
+  for (const [k, v] of Object.entries(map)) if (v === 2) { const [set, r] = k.split('.'); count[set + '.' + r] = (count[set + '.' + r] || 0) + 1; }
   for (const [k, e] of Object.entries(w.u)) {
-    const [set, r] = k.split('.');
-    taken++; if (e[2]) { done++; count[set + '.' + r] = (count[set + '.' + r] || 0) + 1; }
+    taken++; if (e[2]) done++;
     if (e[1]) people.add(e[1]);
     if (t && e[1] === t) mine.push([k, e[2]]);
   }
   for (const set of st.m.sets) {
     const s = sets[set];
+    if (st.keep && !WEEKLY.includes(set)) s.keep = 1;
     for (let r = 0; r < MAX_ROUNDS; r++) {
       if (count[set + '.' + r] === s.n) s.rounds++;
       let str = '', full = true;
-      for (let k = 0; k < s.n; k++) { const e = w.u[set + '.' + r + '.' + k]; str += e ? (e[2] ? '2' : '1') : '0'; if (!e) full = false; }
+      for (let k = 0; k < s.n; k++) { const v = map[set + '.' + r + '.' + k]; str += v || '0'; if (!v) full = false; }
       if (!full) { s.round = r; s.taken = str; break; }
     }
     s.done = Object.entries(count).filter(([k]) => k.startsWith(set + '.')).reduce((a, [, n]) => a + n, 0);
   }
-  const urgent = Object.keys(w.back || {}).filter(k => !w.u[k]).length;
-  return { id: st.id, m: st.m, week: wk.key, late: wk.late, sets, mine, taken, done, rep: w.rep || 0, urgent, people: people.size, total: st.total || 0, me, brought };
+  const urgent = Object.keys(w.back || {}).filter(k => !map[k] && !w.u[k]).length;
+  return { id: st.id, keep: st.keep ? 1 : 0, m: st.m, week: wk.key, late: wk.late, sets, mine, taken, done, rep: w.rep || 0, urgent, people: people.size, learners: new Set(Object.values(w.u).filter(e => e[2] && e[1]).map(e => e[1])).size, total: st.total || 0, me, brought };
 }
 
 function sharePage(st) {

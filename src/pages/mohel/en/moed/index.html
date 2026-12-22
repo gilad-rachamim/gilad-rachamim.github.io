@@ -46,7 +46,7 @@
     <div class="field" id="time-row">
       <label for="m-place">Which hospital was he born in? <span class="opt">(sunset differs slightly across the country)</span></label>
       <select id="m-place" name="place"><option value="31.778,35.235" data-city="ירושלים">Jerusalem (Shaare Zedek, Hadassah)</option><option value="32.08,34.78" data-city="תל אביב">Tel Aviv (Ichilov)</option><option value="32.05,34.84" data-city="רמת גן">Ramat Gan (Sheba)</option><option value="32.09,34.87" data-city="פתח תקווה">Petah Tikva (Beilinson, HaSharon)</option><option value="31.96,34.84" data-city="צריפין">Tzrifin (Shamir, Assaf HaRofeh)</option><option value="31.87,34.81" data-city="רחובות">Rehovot (Kaplan)</option><option value="32.18,34.9" data-city="כפר סבא">Kfar Saba (Meir)</option><option value="32.33,34.86" data-city="נתניה">Netanya (Laniado)</option><option value="32.44,34.91" data-city="חדרה">Hadera (Hillel Yaffe)</option><option value="31.8,34.65" data-city="אשדוד">Ashdod (Assuta)</option><option value="31.66,34.57" data-city="אשקלון">Ashkelon (Barzilai)</option><option value="31.26,34.8" data-city="באר שבע">Beersheba (Soroka)</option><option value="32.81,34.99" data-city="חיפה">Haifa (Rambam, Bnei Zion, Carmel)</option><option value="33.01,35.1" data-city="נהריה">Nahariya (Galilee)</option><option value="32.7,35.3" data-city="נצרת">Nazareth</option><option value="32.61,35.29" data-city="עפולה">Afula (HaEmek)</option><option value="32.75,35.53" data-city="טבריה">Tiberias (Poriya)</option><option value="32.97,35.5" data-city="צפת">Safed (Ziv)</option><option value="29.55,34.95" data-city="אילת">Eilat (Yoseftal)</option><option value="31.778,35.235" data-city="ירושלים">Other or not sure (calculated for Jerusalem)</option></select>
-      <label for="m-time" style="margin-top:.9rem">Time of birth <span class="opt">(the calculator checks by itself whether it was before or after sunset, by date and place)</span></label>
+      <label for="m-time" style="margin-top:.9rem">Time of birth <span class="opt">(the calculator automatically checks whether it was before or after sunset, based on the date and place)</span></label>
       <input id="m-time" name="time" type="time">
       <div id="sunset-note" aria-live="polite"></div>
     </div>
@@ -70,9 +70,9 @@
       <li><div><b>The day of birth</b><span>Mazal tov. Take a breath. Note whether the birth was before or after sunset.</span></div></li>
       <li><div><b>Book the mohel and the venue</b><span>One short call. The earlier, the calmer.</span></div></li>
       <li><div><b>Jaundice test</b><span>At the hospital or the well-baby clinic (Tipat Halav). Keep the result, the day and the time.</span></div></li>
-      <li><div><b>Honors</b><span>Sandek, kvatter, who says the blessings. Check in the family who is customarily given which.</span></div></li>
-      <li><div><b>A check before the brit</b><span>You send me a photo and the hospital discharge letter, and I answer any question.</span></div></li>
-      <li><div><b>Last shopping</b><span>From the <a class="gold" href="/mohel/en/checklist/">preparation checklist</a>: Bepanthen Plus or mupirocin, two-piece clothing.</span></div></li>
+      <li><div><b>Honors</b><span>Sandek, kvatter, who says the blessings. Ask your family who traditionally takes which honor.</span></div></li>
+      <li><div><b>A check before the brit</b><span>Send me a photo and the hospital discharge letter, and I will answer any questions.</span></div></li>
+      <li><div><b>Final shopping</b><span>From the <a class="gold" href="/mohel/en/checklist/">preparation checklist</a>: Bepanthen Plus or mupirocin, two-piece clothing.</span></div></li>
       <li><div><b>Brit Yitzchak</b><span>In the evening: learning, Psalms and singing around the baby. You can invite me to lead the evening.</span></div></li>
       <li><div><b>The day of the brit</b><span>Feed the baby until about an hour before, arrive in a good mood and leave the tiredness behind.</span></div></li>
     </ol>
@@ -80,17 +80,17 @@
 
   <section aria-labelledby="how-h">
     <h2 id="how-h">How the calculator works</h2>
-    <p>A brit milah is held on the eighth day after birth: one week after the day of birth, on the same weekday. In Judaism the day begins at sunset, so a baby born after sunset counts as born on the next day, and the brit moves one day later. The calculator checks when sunset was on the date of birth at the place you chose in Israel: sunset is early in winter and late in summer, and slightly different in each place. That way it works out by itself whether the birth was before or after sunset, and it finds the Hebrew date with the calendar built into your browser.</p>
+    <p>A brit milah is held on the eighth day after birth: one week after the day of birth, on the same day of the week. In Judaism the day begins at sunset, so a baby born after sunset counts as born on the next day, and the brit moves one day later. The calculator checks when sunset was on the date of birth at the place you chose in Israel: sunset is early in winter and late in summer, and slightly different in each place. That way it works out by itself whether the birth was before or after sunset, and it finds the Hebrew date with the calendar built into your browser.</p>
     <p>A brit on its proper day is held even on Shabbat and on Yom Tov (a festival). A brit that is not on its proper day, for example after a Caesarean birth or after a postponement for jaundice, does not override Shabbat and is moved to a weekday.</p>
-    <p class="note">The calculator is a helping tool. The final decision on the date is made together, after I see the baby.</p>
+    <p class="note">The calculator is a tool to help you. The final decision on the date is made together, after I see the baby.</p>
     <h3>If your baby was born outside Israel</h3>
-    <p>The places in the calculator are Israeli hospitals. If your son was born in another country, leave the time field empty and choose yourself whether the birth was before or after sunset by local time. The calculator then works out the date from your choice. Check the sunset time in your city, and any doubtful case, with your own mohel.</p>
+    <p>The places in the calculator are Israeli hospitals. If your son was born in another country, leave the time field empty and choose whether the birth was before or after sunset by local time. The calculator then works out the date from your choice. Check the sunset time in your city, and any doubtful case, with your own mohel.</p>
   </section>
 
   <section aria-labelledby="rules-h">
     <h2 id="rules-h">Rules that affect the date</h2>
     <h3>The jaundice test</h3>
-    <p>A jaundice test is a must, and the mohel is told the result and the day and time of the test, because it makes a difference to the decision. If the level is borderline or high, you will be asked to do more tests. Things can still change: a brit is held only when the baby is fit for it, so that there is never any risk to life. Sometimes even a healthy baby has his brit later than the proper day, so be sure to talk with the mohel in advance.</p>
+    <p>A jaundice test is a must, and the mohel needs to know the result and the day and time of the test, because it affects the decision. If the level is borderline or high, you will be asked to do more tests. Things can still change: a brit is held only when the baby is fit for it, so that there is never any risk to life. Sometimes even a healthy baby has his brit later than the proper day, so be sure to talk with the mohel in advance.</p>
     <h3>When the baby is unwell</h3>
     <p>A baby who is unwell does not have his brit until he recovers. The brit is postponed, following the mohel's instructions, until the baby is fully ready. When the illness affected the whole body, we wait seven days after recovery. Such a brit is no longer on the eighth day, so it is not held on Shabbat or a festival.</p>
     <h3>Caesarean birth</h3>

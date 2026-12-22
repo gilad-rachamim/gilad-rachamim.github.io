@@ -1,0 +1,109 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "claude_mecholel_fr",
+ "title": "Claude md : générateur de CLAUDE.md et de skill, gratuit",
+ "description": "Claude md : générateur gratuit de CLAUDE.md et de SKILL.md pour Claude. Remplissez un court formulaire, copiez ou téléchargez le fichier. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.ms-os{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--parchment);font:inherit;cursor:pointer}.ms-os.on{border-color:var(--gold);background:rgba(216,179,95,.12);color:var(--cream)}.ms-oss{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}.ms-barw{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:.4rem 0 1rem}#ms-bar{height:100%;width:0;background:var(--cta,var(--gold));transition:width .25s}.ms-step{padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);margin-bottom:.7rem}.ms-step.ok{border-color:var(--gold-soft);background:rgba(216,179,95,.06)}.ms-step label{display:flex;gap:.6rem;align-items:flex-start;color:var(--cream);font-weight:700;font-size:1.05rem;cursor:pointer}.ms-step input{width:1.3rem;height:1.3rem;margin-top:.2rem;flex:none}.ms-step p{color:var(--parchment);line-height:1.7;margin:.4rem 0 0}.ms-cmd{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;padding:.7rem .85rem;border:1px solid var(--gold-soft);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;white-space:pre-wrap;word-break:break-word;margin:.5rem 0;unicode-bidi:plaintext}.sk-grid{display:grid;gap:.8rem}@media(min-width:760px){.sk-grid{grid-template-columns:1fr 1fr}}.sk-card{padding:1rem;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}.sk-card h3{color:var(--cream);margin-bottom:.3rem}.sk-card p{color:var(--parchment);line-height:1.65;margin:.3rem 0}.sk-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.sk-pre{direction:rtl;white-space:pre-wrap;word-break:break-word;max-height:20rem;overflow:auto;padding:.7rem;border-radius:10px;background:rgba(0,0,0,.35);color:#e9f5e1;font-size:.85rem;line-height:1.6;margin-top:.5rem}.mc-tabs{display:flex;gap:.45rem;margin-bottom:1rem}.mc-tab{min-height:44px;padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--parchment);font:inherit;cursor:pointer}.mc-tab.on{border-color:var(--gold);background:rgba(216,179,95,.12);color:var(--cream)}.mc-grid{display:grid;gap:1rem}@media(min-width:860px){.mc-grid{grid-template-columns:1fr 1fr}}.mc-grid textarea,.mc-grid input{width:100%;box-sizing:border-box}#mc-out{direction:rtl;white-space:pre-wrap;word-break:break-word;padding:.85rem;border:1px solid var(--gold-soft);border-radius:12px;background:rgba(0,0,0,.35);color:#e9f5e1;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;line-height:1.65;min-height:14rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Qu'est-ce que CLAUDE.md ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un fichier à la racine du projet que Claude Code lit au début de chaque conversation, avec les règles et les commandes du projet.\"}}, {\"@type\": \"Question\", \"name\": \"Comment créer un CLAUDE.md ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans l'onglet CLAUDE.md, remplissez le formulaire, copiez ou téléchargez, puis placez le fichier à la racine du projet.\"}}, {\"@type\": \"Question\", \"name\": \"Qu'est-ce qu'un skill ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un dossier avec un fichier SKILL.md qui apprend à Claude une tâche récurrente.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle longueur pour un CLAUDE.md ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Court : 20 à 60 lignes. Un fichier trop long affaiblit son effet.\"}}, {\"@type\": \"Question\", \"name\": \"Ce que j'écris est-il envoyé à un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Tout est construit uniquement dans le navigateur.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on écrire les règles en français ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Claude comprend le français et le générateur produit un texte en français.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre CLAUDE.md et un skill ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"CLAUDE.md est lu à chaque fois ; un skill n'est chargé que lorsqu'il est utile à la tâche.\"}}, {\"@type\": \"Question\", \"name\": \"Le générateur est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit, sans inscription ni publicité.\"}}, {\"@type\": \"Question\", \"name\": \"Que faire après avoir créé le fichier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enregistrez-le dans le bon dossier, lancez Claude Code dans ce dossier et posez-lui une question sur laquelle la règle a un effet.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce un site officiel d'Anthropic ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. C'est un site indépendant créé comme projet de bienfaisance.\"}}]}</script>",
+ "foot": "<script src=\"/assets/claude-core.js\" defer></script><script src=\"/assets/claude-mecholel.js\" defer></script>",
+ "og_title": "Générateur de CLAUDE.md et de skill, gratuit",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Claude Code en hébreu",
+   "/kelim/claude/fr/"
+  ],
+  [
+   "Générateur CLAUDE.md",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Claude md : générateur de CLAUDE.md et de skill</h1>
+  <p class="sub">Remplissez un court formulaire et obtenez un fichier CLAUDE.md ou SKILL.md prêt. Copiez-le, téléchargez-le ou préparez un zip pour claude.ai. Tout se fait dans le navigateur.</p>
+</header>
+<div class="tool">
+  <div class="mc-tabs" role="group" aria-label="Type de fichier"><button class="mc-tab" type="button" data-m="skill">Skill (SKILL.md)</button><button class="mc-tab" type="button" data-m="md">CLAUDE.md</button></div>
+  <div class="mc-grid">
+    <div>
+      <div id="mc-skill"><div class="field"><label for="mc-name">Nom du skill</label><input id="mc-name" type="text" placeholder="par exemple resume-de-reunion"></div><div class="field"><label for="mc-desc">Ce que fait le skill</label><input id="mc-desc" type="text" placeholder="Une phrase"></div><div class="field"><label for="mc-trig">Mots qui le déclenchent (séparés par des virgules)</label><input id="mc-trig" type="text" placeholder="résume la réunion, qu'a-t-on décidé"></div><div class="field"><label for="mc-steps">Étapes (une ligne par étape)</label><textarea id="mc-steps" rows="3" placeholder=""></textarea></div><div class="field"><label for="mc-no">Interdits (une ligne par règle)</label><textarea id="mc-no" rows="3" placeholder=""></textarea></div></div>
+      <div id="mc-md" hidden><div class="field"><label for="mc-proj">Nom du projet</label><input id="mc-proj" type="text" placeholder="par exemple site de la boutique"></div><div class="field"><label for="mc-lang">Langue des réponses</label><input id="mc-lang" type="text" placeholder="français"></div><div class="field"><label for="mc-cmds">Commandes importantes (une ligne par commande)</label><textarea id="mc-cmds" rows="3" placeholder="npm test"></textarea></div><div class="field"><label for="mc-rules">Règles de travail (une ligne par règle)</label><textarea id="mc-rules" rows="3" placeholder=""></textarea></div><div class="field"><label for="mc-avoid">Interdits (une ligne par règle)</label><textarea id="mc-avoid" rows="3" placeholder=""></textarea></div></div>
+    </div>
+    <div>
+      <h2 class="tn-lab"><span id="mc-file">SKILL.md</span></h2>
+      <pre id="mc-out" aria-live="polite"></pre>
+      <div class="tn-btns"><button class="btn btn-gold btn-sm" type="button" id="mc-copy">Copier</button><button class="btn btn-line btn-sm" type="button" id="mc-dl">Télécharger le fichier</button><button class="btn btn-line btn-sm" type="button" id="mc-zip">Zip pour claude.ai</button><button class="btn btn-line btn-sm" type="button" id="mc-reset">Recharger l'exemple</button><a class="btn btn-line btn-sm" href="#" id="mc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer à un ami</a></div>
+      <p class="note" id="mc-where"></p>
+    </div>
+  </div>
+  <p class="disclaimer">Tout est construit dans votre navigateur et rien n'est envoyé à un serveur. Site indépendant, non officiel d'Anthropic. Claude est un nom de produit d'Anthropic.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">CLAUDE.md et skills : quoi écrire et où enregistrer</h2>
+  <h3>Qu'est-ce que CLAUDE.md</h3>
+  <p>CLAUDE.md est un fichier texte à la racine du projet que Claude Code lit au début de chaque conversation. C'est la mémoire permanente du projet : en quelle langue répondre, comment lancer les tests et ce qu'il ne faut pas toucher. Sans lui, Claude commence chaque conversation sans vous connaître et vous répétez les mêmes explications.</p>
+  <h3>Comment utiliser le générateur</h3>
+  <p>Choisissez l'onglet CLAUDE.md ou skill. Remplissez les champs et le fichier se construit sous vos yeux en temps réel. Quand il vous convient, copiez-le ou téléchargez-le. Les valeurs sont gardées dans le navigateur, vous pouvez donc revenir et continuer plus tard.</p>
+  <h3>Que mettre dans CLAUDE.md</h3>
+  <ul>
+  <li><b>Langue et ton :</b> « réponds-moi en français, brièvement ».</li>
+  <li><b>Commandes :</b> comment lancer, tester et construire.</li>
+  <li><b>Structure :</b> où se trouve quoi, une ligne par dossier important.</li>
+  <li><b>Règles :</b> style de code, noms, ce qu'on peut modifier.</li>
+  <li><b>Interdits :</b> fichiers à ne pas toucher, actions à faire valider d'abord.</li>
+  </ul>
+  <h3>Ce qu'il ne faut pas écrire</h3>
+  <p>N'y mettez ni mots de passe, ni clés, ni données personnelles : le fichier reste dans le projet et est parfois publié sur git. Ne recopiez pas non plus une documentation entière. Un fichier court et clair de 20 à 60 lignes marche mieux qu'un long fichier que Claude a du mal à garder en tête.</p>
+  <h3>Où enregistrer le fichier</h3>
+  <p>CLAUDE.md s'enregistre à la racine du projet. Un fichier personnel valable pour tous les projets s'enregistre dans le dossier de réglages de Claude de votre profil utilisateur. On peut combiner : les règles générales au niveau utilisateur, les règles du projet dans le projet.</p>
+  <h3>Écrire un skill avec le générateur</h3>
+  <p>Dans l'onglet skill, donnez un nom, une description et des mots déclencheurs, puis les étapes et les interdits. Le générateur écrit un en-tête standard avec les champs name et description, suivi du corps en français. <a class="gold" href="/kelim/claude/skilim/">La bibliothèque de skills (en hébreu)</a> montre des exemples de chaque type.</p>
+  <h3>Pourquoi les mots déclencheurs comptent</h3>
+  <p>Claude décide d'activer un skill d'après sa description. Si vous écrivez seulement « résume les réunions » mais que vous dites « fais-moi un récapitulatif de l'appel », la correspondance sera faible. C'est pourquoi le générateur demande les mots tels que vous les dites et les ajoute à la description.</p>
+  <h3>Télécharger puis importer dans claude.ai</h3>
+  <p>Le bouton « Zip pour claude.ai » prépare une archive contenant un dossier au nom du skill avec le fichier SKILL.md. Importez-la dans les réglages de Claude, si votre abonnement prend en charge les skills. Pour Claude Code, il suffit de placer le fichier dans le dossier.</p>
+  <h3>Exemple complet</h3>
+  <p>Le formulaire s'ouvre avec un skill de résumé de réunion et un CLAUDE.md pour un petit site, et chaque champ est modifiable. Cliquez sur « Recharger l'exemple » pour revenir au point de départ. Une fois le CLAUDE.md prêt, le <a class="gold" href="/kelim/claude/kod-lamatchilim/fr/">guide Claude Code pour débutants</a> montre comment lancer Claude dans le dossier.</p>
+  <h3>Confidentialité</h3>
+  <p>Le générateur fonctionne entièrement dans le navigateur. Ce que vous écrivez n'est envoyé à aucun serveur et n'est pas conservé chez nous. Il n'est gardé que sur votre appareil, pour que vous ne le perdiez pas. <a class="gold" href="/kelim/claude/fr/">La page du domaine</a> regroupe tous les outils associés.</p>
+  <h3>Exemple d'un bon CLAUDE.md</h3>
+  <p>Un bon fichier ressemble à ceci : un titre avec le nom du projet, une ligne sur la langue et le ton, cinq commandes utiles, trois règles de travail et quelques interdits. Par exemple « faire de petites modifications », « lancer les tests avant de finir » et « ne pas supprimer de fichiers sans demander ». Le générateur s'ouvre sur un tel exemple, et chaque ligne peut être remplacée.</p>
+  <h3>Règles personnelles ou règles de projet</h3>
+  <p>Les règles valables pour tous vos projets, comme la langue des réponses, vont dans le fichier personnel. Les règles propres à un seul projet, comme une commande de build précise, vont dans le fichier à la racine. Quand les fichiers se contredisent, la règle la plus précise l'emporte : gardez donc dans le fichier personnel seulement ce qui est vraiment général.</p>
+  <h3>Erreurs fréquentes dans CLAUDE.md</h3>
+  <ul>
+  <li>Écrire une longue liste de « toujours » et de « jamais » que Claude ne peut pas tenir.</li>
+  <li>Ajouter des explications que le code montre déjà.</li>
+  <li>Oublier de le mettre à jour quand le projet change.</li>
+  <li>Écrire des consignes contradictoires, par exemple « bref » et « explique en détail ».</li>
+  </ul>
+  <h3>Améliorer le fichier avec le temps</h3>
+  <p>Quand vous répétez la même remarque à Claude une deuxième fois, c'est le signe qu'elle doit entrer dans CLAUDE.md. Le fichier grandit ainsi à partir de l'usage réel et non de suppositions. De temps en temps, relisez-le et réduisez : supprimez ce qui n'est plus vrai et fusionnez les lignes proches. <a class="gold" href="/kelim/tichnut/">Outils pour développeurs (en hébreu)</a> et<a class="gold" href="/kelim/bakasha/">demande d'un nouvel outil (en hébreu)</a> sont disponibles s'il vous manque quelque chose.</p>
+  <h3>Questions à se poser avant de finir</h3>
+  <p>Une fois le fichier construit, testez-le dans une vraie conversation : Claude répond-il dans la langue demandée et lance-t-il les bonnes commandes ? Si quelque chose ne marche pas, corrigez une ligne et réessayez. Un petit changement à la fois montre ce qui a réellement eu un effet.</p>
+  <p class="note">Site indépendant, non officiel d'Anthropic. Claude est un nom de produit d'Anthropic.</p>
+</section>
+<section class="k-sec" aria-labelledby="kv-h">
+  <h2 id="kv-h">Envie de construire de tels outils vous-même ?</h2>
+  <p class="no-app">Les outils et skills de ce site sont gratuits et le resteront. Pour qui veut un accompagnement, j'ai ouvert un groupe WhatsApp fermé, en hébreu : vous posez vos questions par écrit et je réponds, débutants comme avancés, et vous recevez un kit de 30 demandes prêtes à l'emploi. 18 ₪ en une fois, remboursement intégral sous 14 jours. Indépendant, non affilié à Anthropic.</p>
+  <p class="no-app"><a class="btn btn-gold" href="/claude-kvutza/">Détails sur le groupe (en hébreu)</a></p>
+  <p class="no-app">Envie d'apprendre à construire de tels outils vous-même ? <a class="gold" href="/kelim/claude/kurs/" data-kurs="claude_domain">Le cours complet, en hébreu : l'outil qui construit tous les outils</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Qu'est-ce que CLAUDE.md ?</summary><p>Un fichier à la racine du projet que Claude Code lit au début de chaque conversation, avec les règles et les commandes du projet.</p></details>
+  <details><summary>Comment créer un CLAUDE.md ?</summary><p>Dans l'onglet CLAUDE.md, remplissez le formulaire, copiez ou téléchargez, puis placez le fichier à la racine du projet.</p></details>
+  <details><summary>Qu'est-ce qu'un skill ?</summary><p>Un dossier avec un fichier SKILL.md qui apprend à Claude une tâche récurrente.</p></details>
+  <details><summary>Quelle longueur pour un CLAUDE.md ?</summary><p>Court : 20 à 60 lignes. Un fichier trop long affaiblit son effet.</p></details>
+  <details><summary>Ce que j'écris est-il envoyé à un serveur ?</summary><p>Non. Tout est construit uniquement dans le navigateur.</p></details>
+  <details><summary>Peut-on écrire les règles en français ?</summary><p>Oui. Claude comprend le français et le générateur produit un texte en français.</p></details>
+  <details><summary>Quelle différence entre CLAUDE.md et un skill ?</summary><p>CLAUDE.md est lu à chaque fois ; un skill n'est chargé que lorsqu'il est utile à la tâche.</p></details>
+  <details><summary>Le générateur est-il gratuit ?</summary><p>Oui. Gratuit, sans inscription ni publicité.</p></details>
+  <details><summary>Que faire après avoir créé le fichier ?</summary><p>Enregistrez-le dans le bon dossier, lancez Claude Code dans ce dossier et posez-lui une question sur laquelle la règle a un effet.</p></details>
+  <details><summary>Est-ce un site officiel d'Anthropic ?</summary><p>Non. C'est un site indépendant créé comme projet de bienfaisance.</p></details>
+</section>
+<!--/seo-txt-->

@@ -62,9 +62,10 @@ SHARE = {  # שליחת המדריך להורים לחבר
 # סרטוני הליווי של "הסופר-על שבך" ביוטיוב (13.12.2026): פרק בלי סרטון מפנה לרשימה – כשיעלה מחליפים כאן בלבד
 _PL = "PLcU05OVRvXw4"
 _PLAYLIST = "https://www.youtube.com/playlist?list=" + _PL
-for _slug, _vid in (("mavo", "I35c-rAT7Gs"), ("1", "7-R_EJRHx-g"), ("2", None), ("3", "m-3osVDVYk0"), ("4", "xRhIDATiFSY"),
-                    ("5", None), ("6", "fm6C6nk-IT0"), ("7", None), ("8", None), ("9", "c_0Awoxq0Ik"), ("10", None)):
-    SHARE["sefer-" + _slug] = "https://www.youtube.com/watch?v=%s&list=%s" % (_vid, _PL) if _vid else _PLAYLIST
+# 16.12.2026: הסרטונים הישנים נמחקו והוחלפו בקול חדש (6 תרגילים של דקה) – כל הפרקים מפנים לרשימה כולה
+for _slug in ("mavo", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"):
+    SHARE["sefer-" + _slug] = _PLAYLIST
+SHARE["sefer"] = _PLAYLIST
 # פרק 16 (גיבוש) – הפלייליסט של שורטי הגיבוש בערוץ @superalbook
 SHARE["sefer-gibush"] = "https://www.youtube.com/playlist?list=PLVFS5VN04ZQc"
 MOHALIM = {
@@ -82,7 +83,7 @@ def _meta(page, name):
 def preview(path):
     """כותרת, תיאור ותמונה מדף היעד; לקובץ איש קשר - נוסח קבוע."""
     if path.endswith(".vcf"):
-        return ("לשמור את גילעד רחמים המוהל באנשי הקשר", "לחיצה אחת, והמספר שמור אצלכם.", BASE + "/assets/og-madrich.jpg")
+        return ("לשמור את גילעד רחמים המוהל באנשי הקשר", "לחיצה אחת, והמספר שמור אצלכם.", asset("og-madrich.jpg"))
     page = (ROOT / path.lstrip("/") / "index.html").read_text(encoding="utf-8")
     title = _meta(page, "og:title") or html.unescape(re.search(r"<title>([^<]*)</title>", page).group(1))
     desc = _meta(page, "og:description") or _meta(page, "description")
@@ -92,15 +93,18 @@ def preview(path):
     return title, desc, image
 
 
-OWN = {  # תצוגה מקדימה משלה (כותרת, תיאור, תמונה) – כשדף היעד מדבר על דבר אחר
+OWN = {
+    "kesher": ("30 שאלות לפגישה ראשונה – מתנה להדפסה", "30 שאלות לפגישה ראשונה, להדפסה או לשמירה בטלפון. מתנה בחינם.", "matana-30"),  # תצוגה מקדימה משלה (כותרת, תיאור, תמונה) – כשדף היעד מדבר על דבר אחר
+    "sefer": ("מוטיבציה ומשמעת עצמית: 6 תרגילים של דקה | הסופר-על שבך",
+              "שישה סרטונים קצרים, תרגיל של דקה בכל אחד, מהספר הסופר-על שבך. ביוטיוב, בחינם.", None),
     "sefer-gibush": ("הסופר-על שבך: כלים לראש לפני גיבוש – הסרטונים ביוטיוב",
                      "עשרה שורטים קצרים להכנה מנטלית לגיבוש, מהערוץ של הספר הסופר-על שבך.", None),
     "tosaf": ("לפתוח במחשב: התוסף לכרום – חתימה על PDF בג׳ימייל",
               "פותחים את הקישור במחשב ומוסיפים לכרום. כפתור ״למלא ולחתום״ ליד כל PDF בג׳ימייל. בחינם, בלי הרשמה ובלי פרסומות.",
-              BASE + "/assets/og/kelim-machshev-chatima-tosaf.jpg?v=5"),
+              BASE + "/assets/og/kelim-machshev-chatima-tosaf.jpg?v=7"),
     "hirshama": ("קשר לחיים נפתח! מצטרפים ומעלים כרטיס, בחינם",
                  "אתר שידוכים בחינם לקשר רציני שמוביל לחתונה. מצטרפים בחצי דקה, מעלים כרטיס, ומקבלים מיד את ערכת הפגישה השנייה: 20 שאלות, 20 רעיונות ו-10 הודעות מוכנות.",
-                 BASE + "/assets/og/kelim-shiduchim.jpg?v=5"),
+                 BASE + "/assets/og/kelim-shiduchim.jpg?v=7"),
 }
 
 
@@ -118,6 +122,8 @@ def write(slug, target, own_title=None, own_image=None):
     if slug in OWN:
         own_title, desc, own_image = OWN[slug]
     title = own_title or title
+    if own_image == "matana-30":
+        own_image = asset("og/matana-30-sheelot.jpg")
     image = own_image or image
     e = lambda s: html.escape(s, quote=True)
     js = json.dumps(target)
@@ -184,7 +190,7 @@ def write_email(name, dest):
     path = dest.split("?")[0].split("#")[0]
     full = dest if external else BASE + dest
     delay = external or path.endswith((".pdf", ".vcf"))  # ליעד אין Google Analytics - מודדים כאן
-    generic = BASE + "/assets/og-madrich.jpg"
+    generic = asset("og-madrich.jpg")
     if external:
         title, desc, image = "לפרטים ולרכישה – הכלים של גילעד רחמים", "הדף נפתח ב-Payhip.", generic
     elif path.endswith(".vcf"):
@@ -256,6 +262,39 @@ def dugma_image(k):
     return "%s/assets/og/dugma-%s.jpg?v=%s" % (BASE, k, hashlib.md5(f.read_bytes()).hexdigest()[:8])
 
 
+def asset(name):
+    """כתובת תמונה ב-assets/ עם ?v= לפי תוכן."""
+    return "%s/assets/%s?v=%s" % (BASE, name, hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8])
+
+
+def stamp_redirects():
+    """דפי הפניה שנכתבו ביד (go/kurs1 וכו׳, k/, horim/): מוסיפים תצוגה מקדימה לפי דף היעד."""
+    n = 0
+    files = [*ROOT.glob("go/**/index.html"), *ROOT.glob("k/**/index.html"), *ROOT.glob("horim/*.html")]
+    for f in files:
+        s = f.read_bytes().decode("utf-8")
+        if "og:image" in s or "</head>" not in s and "<title>" not in s:
+            continue
+        m = re.search(r'(?:url=|location\.replace\(")(/[^"?#]*)', s)
+        t = re.search(r"<title>([^<]*)</title>", s)
+        title = html.unescape(t.group(1)) if t else "מיזם הכלים של גילעד רחמים"
+        desc, image = "הכלים של גילעד רחמים, בחינם.", asset("og-kelim.jpg")
+        if f.parts[len(ROOT.parts)] == "horim":
+            desc, image = "כלים להורים אחרי ברית, מהמוהל גילעד רחמים. בחינם.", asset("og-mohel.jpg")
+        elif m and (ROOT / m.group(1).strip("/") / "index.html").exists():
+            page = (ROOT / m.group(1).strip("/") / "index.html").read_text(encoding="utf-8")
+            title = _meta(page, "og:title") or title
+            desc = _meta(page, "og:description") or _meta(page, "description") or desc
+            image = _meta(page, "og:image") or image
+        e = lambda v: html.escape(v, quote=True)
+        tags = ('<meta property="og:title" content="%s"><meta property="og:description" content="%s">'
+                '<meta property="og:image" content="%s">') % (e(title), e(desc), e(image))
+        at = s.index("</title>") + len("</title>") if "</title>" in s else s.index("</head>")
+        f.write_bytes((s[:at] + tags + s[at:]).encode("utf-8"))
+        n += 1
+    print(n, "דפי הפניה קיבלו תצוגה מקדימה")
+
+
 def main():
     pages, titles, images = {}, {}, {}
     for k, (p, c, t) in DUGMA.items():
@@ -274,6 +313,7 @@ def main():
         write(slug, target, titles.get(slug), images.get(slug))
     print(len(pages), "דפי קישור קצר")
     email_pages()
+    stamp_redirects()
 
 
 if __name__ == "__main__":

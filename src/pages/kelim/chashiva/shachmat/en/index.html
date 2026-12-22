@@ -1,0 +1,100 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "chashiva_shachmat_en",
+ "title": "Play Chess Online Free: vs Computer or a Friend on WhatsApp",
+ "description": "Play chess online free, no ads: vs the computer on 3 levels, with a friend by link (each move sent on WhatsApp), or two on one phone. No sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chashiva.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can I play chess against the computer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on three levels. You can undo a move and try again.\"}}, {\"@type\": \"Question\", \"name\": \"How do I play with a friend who is not next to me?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose \\\"With a friend on WhatsApp\\\", make a move, and send the link. Your friend answers with their move in a new link, whenever it suits them.\"}}, {\"@type\": \"Question\", \"name\": \"How do I castle?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap the king, then tap the square two squares to the side.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up or download an app?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. You play in the browser, for free, and the game is saved on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Is there chess for beginners?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. On the easy level the computer plays gently, and every legal move is marked on the board. It suits children and anyone just learning the rules.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between checkmate and stalemate?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In checkmate the king is attacked and cannot escape, and that is a loss. In stalemate the king is not attacked but there is no legal move, and that is a draw.\"}}, {\"@type\": \"Question\", \"name\": \"Can I play chess with a friend who is not next to me?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose \\\"With a friend on WhatsApp\\\", and each move is sent to them on WhatsApp. They open the link, play their move, and send it back.\"}},{\"@type\": \"Question\", \"name\": \"What do the three computer levels mean?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The easy level looks one move ahead and makes frequent mistakes, the medium level looks two moves ahead, and the hard level looks three moves ahead and plays without randomness.\"}},{\"@type\": \"Question\", \"name\": \"When is a chess game a draw?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A game is a draw by stalemate, when not enough pieces are left to checkmate, after 50 moves with no capture and no pawn move, or when the same position appears three times.\"}},{\"@type\": \"Question\", \"name\": \"Can I take back a move?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Use the undo button, which is useful for understanding why a move was a mistake.\"}},{\"@type\": \"Question\", \"name\": \"Can two people play on one phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose \\\"Two on one phone\\\" and turn on flipping the board every turn, so each player sees the board from their own side.\"}},{\"@type\": \"Question\", \"name\": \"Is my game saved if I close the page?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The game is saved on your phone, and you can close the page and come back to it whenever you like.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chashiva-en.js\" defer></script><script src=\"/assets/chashiva-shachmat-en.js\" defer></script>",
+ "og_title": "Play Chess Free: With a Friend on WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "משחקי חשיבה",
+   "/kelim/chashiva/"
+  ],
+  [
+   "Chess",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Play Chess Online Free</h1>
+  <p class="sub">Play the computer, a friend on WhatsApp (each of you moves whenever it suits you), or two players on one phone. Free, no sign-up.</p>
+</header>
+<div class="tool">
+  <div class="ch-tabs" id="sm-tabs" role="tablist"><button type="button" role="tab" data-m="bot" aria-selected="true">🤖 Vs the computer</button><button type="button" role="tab" data-m="friend" aria-selected="false">📨 With a friend on WhatsApp</button><button type="button" role="tab" data-m="phone" aria-selected="false">📱 Two on one phone</button></div>
+  <p class="ch-weekline" id="ch-weekline"></p>
+  <div class="ch-vsbanner" id="ch-vsbanner" hidden></div>
+  <div id="sm-botopts"><div class="ch-chips" id="sm-levels"></div></div>
+  <div id="sm-fropts" hidden><p class="ch-hint">Each move is sent to your friend as a link. They reply whenever it suits them, and their link brings the board back to you.</p><div class="ch-chips"><button type="button" id="sm-fr-me">♔ I start (White)</button><button type="button" id="sm-fr-them">♚ Friend starts</button></div></div>
+  <div class="ch-bar"><span id="sm-status"></span><span id="sm-capt" class="bg-capt"></span></div>
+  <div class="bg-board sm-board" id="sm-board" dir="ltr" aria-label="Chess board"></div>
+  <div class="bg-promo" id="sm-promo" hidden></div>
+  <div class="ch-tools"><button type="button" id="sm-undo">↶ Undo move</button><button type="button" id="sm-flip" hidden>🔄 Flip the board every turn</button><button type="button" id="sm-new">🎲 New game</button><button type="button" id="sm-resign">🏳️ End game</button></div>
+  <p class="ch-msg" id="sm-msg" aria-live="polite"></p>
+  <div id="sm-send"></div>
+  <div id="sm-win"></div>
+  <details class="ch-how"><summary>How to play</summary><ul>
+    <li>Tap a piece, then tap the square it should go to. The dots show where it can legally move.</li>
+    <li>All the standard rules are in: castling (tap the king, then a square two to the side), en passant, and promotion when a pawn reaches the last rank.</li>
+    <li><b>With a friend on WhatsApp:</b> Make a move, send the link, and your friend answers with their move in a new link. Each of you plays whenever it suits you, even over several days.</li>
+    <li><b>Against the computer:</b> Three levels. You can undo a move and try again.</li>
+    <li>One win a day counts toward your streak and the weekly challenge of the thinking games.</li>
+    <li>The game is saved on your phone. You can close it and come back whenever you like.</li>
+  </ul></details>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Free chess for kids and adults</h2>
+  <p>This chess page suits beginners who want to practice against the computer on the easy level, a parent and child playing together on one phone, and friends who want a long game on WhatsApp, one move at a time. No sign-up and no app.</p>
+  <h3>Chess rules in brief</h3>
+  <p>Each player has 16 pieces: a king, a queen, two rooks, two bishops, two knights, and eight pawns. White moves first. The rook moves in straight lines, the bishop diagonally, and the queen both ways. The knight moves two squares straight and one to the side, and it can jump over pieces. The king moves one square in any direction. The pawn moves forward and captures diagonally. When the king is under attack, that is check, and you must get out of it. A check with no escape is checkmate, and it ends the game. If a player has no legal move and the king is not in check, that is stalemate, and the game is a draw.</p>
+  <h3>How to play here</h3>
+  <p>Tap a piece and the dots show where it can go. To castle, tap the king and then the square two squares to the side. A pawn that reaches the last rank is promoted. Against the computer, you choose one of three levels, and you can undo a move and try again. With a friend on WhatsApp, you make a move, send the link, and your friend answers in a new link, even over several days. One win a day counts toward your streak and the weekly challenge of the thinking games.</p>
+  <h3>Playing with the kids</h3>
+  <p>Chess is a good way to teach children to think before they act. It helps to start on the easy level against the computer, undo a move after a mistake, and try to understand why it was a mistake. On one phone you can flip the board every turn, so both players see the board from their own side.</p>
+  <h3>The important chess rules</h3>
+  <p>The goal is to checkmate the opponent's king: to attack it so that it has no move that saves it. <b>Castling:</b> A single move in which the king moves two squares toward a rook and the rook jumps to the other side of it. It is allowed only if neither piece has moved before and the king is not in check. <b>En passant:</b> A pawn that moves two squares and lands next to an enemy pawn can be captured as if it had moved only one square, but only on the very next move. <b>Promotion:</b> A pawn that reaches the last rank becomes a queen (or another piece). <b>Stalemate:</b> When a player has no legal move and the king is not in check, the game is a draw.</p>
+  <h3>How to improve</h3>
+  <p>Start on the easy level against the computer, and move up a level after you win three times in a row. In the opening, develop your knights and bishops, control the center, and castle early. Before every move, ask yourself: what is my opponent threatening to do?</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="sm-en-more">
+<h2 id="sm-en-more">More about playing chess on this page</h2>
+<p>This page is a free chess table that opens right in your browser. You don't need to register or install anything, and there are no ads. Choose one of three ways to play, and start moving pieces within a few seconds.</p>
+<h3>Three levels against the computer</h3>
+<p>The computer plays on three levels: easy, medium and hard. On the easy level it looks only one move ahead and adds a good deal of randomness, so it makes mistakes that a beginner can punish. On the medium level it looks two moves ahead with a little randomness. On the hard level it looks three moves ahead and plays without randomness. When you win, the page offers to move you up a level. You can choose to play White or Black, and if you play Black the computer makes the first move.</p>
+<h3>Chess with a friend, one move at a time</h3>
+<p>The friend mode is built for people who are not in the same place. You make your move, and the page prepares a link and a ready message that you send on WhatsApp. Your friend opens the link, sees the board exactly as you left it, plays a move and sends back a new link. Nobody has to be online at the same time, so a single game can last a few days. The game stays saved on your phone between moves, and you can choose whether you or your friend plays White and starts.</p>
+<h3>Two players on one phone</h3>
+<p>For two people sitting together, pick "Two on one phone". Turn on the option to flip the board every turn, and each player sees the pieces from their own side. This is a good way for a parent and child to play together.</p>
+<h3>When a game ends in a draw</h3>
+<p>A game is a draw in four cases, and the page tells you which one happened. The first is stalemate, when the player to move has no legal move and the king is not in check. The second is when not enough pieces are left for either side to give checkmate. The third is 50 moves with no capture and no pawn move. The fourth is the same position appearing three times.</p>
+<h3>Undo, new game and giving up</h3>
+<p>Use the undo button to take back a move, which is useful for learning why a move was a mistake. Use "New game" to start again, or "End game" to stop the current game. The page asks you to confirm before it throws away a game in progress.</p>
+<h3>The daily streak</h3>
+<p>One win a day counts toward your streak and toward the weekly challenge of the thinking games on this site. After a win you also get a ready message that you can send to a friend and invite them to play.</p>
+<h3>Good to know</h3>
+<p>This is a casual game for practice and fun, not a rated server, so there are no ratings and no waiting for opponents. It runs in the phone's browser, and the saved game stays on that phone only.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Can I play chess against the computer?</summary><p>Yes, on three levels. You can undo a move and try again.</p></details>
+  <details><summary>How do I play with a friend who is not next to me?</summary><p>Choose "With a friend on WhatsApp", make a move, and send the link. Your friend answers with their move in a new link, whenever it suits them.</p></details>
+  <details><summary>How do I castle?</summary><p>Tap the king, then tap the square two squares to the side.</p></details>
+  <details><summary>Do I need to sign up or download an app?</summary><p>No. You play in the browser, for free, and the game is saved on your phone.</p></details>
+  <details><summary>Is there chess for beginners?</summary><p>Yes. On the easy level the computer plays gently, and every legal move is marked on the board. It suits children and anyone just learning the rules.</p></details>
+  <details><summary>What is the difference between checkmate and stalemate?</summary><p>In checkmate the king is attacked and cannot escape, and that is a loss. In stalemate the king is not attacked but there is no legal move, and that is a draw.</p></details>
+  <details><summary>Can I play chess with a friend who is not next to me?</summary><p>Yes. Choose "With a friend on WhatsApp", and each move is sent to them on WhatsApp. They open the link, play their move, and send it back.</p></details>
+  <details><summary>What do the three computer levels mean?</summary><p>The easy level looks one move ahead and makes frequent mistakes, the medium level looks two moves ahead, and the hard level looks three moves ahead and plays without randomness.</p></details>
+  <details><summary>When is a chess game a draw?</summary><p>A game is a draw by stalemate, when not enough pieces are left to checkmate, after 50 moves with no capture and no pawn move, or when the same position appears three times.</p></details>
+  <details><summary>Can I take back a move?</summary><p>Yes. Use the undo button, which is useful for understanding why a move was a mistake.</p></details>
+  <details><summary>Can two people play on one phone?</summary><p>Yes. Choose "Two on one phone" and turn on flipping the board every turn, so each player sees the board from their own side.</p></details>
+  <details><summary>Is my game saved if I close the page?</summary><p>Yes. The game is saved on your phone, and you can close the page and come back to it whenever you like.</p></details>
+</section>
+<!--/seo-txt-->

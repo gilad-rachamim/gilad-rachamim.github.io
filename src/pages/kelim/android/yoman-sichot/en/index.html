@@ -1,0 +1,160 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "android_yoman_sichot_en",
+ "title": "Call Recording Summary App Android: Free Call Log and Tasks",
+ "description": "Call recording summary app for Android: share or upload a recording and get a transcript, summary, tasks to check off and Google Calendar reminders. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><link rel=\"stylesheet\" href=\"/assets/android-sicha.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I get a summary of a recorded call?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Upload the recording or share it from your phone. After transcription the page shows the important sentences: what was agreed, what needs doing, amounts and dates.\"}}, {\"@type\": \"Question\", \"name\": \"Is the summary made by artificial intelligence?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The summary picks sentences from the call based on key words, and does not write new sentences. That way it does not invent things that were not said, and it runs on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Where is the call log stored?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only in your phone's browser. Nothing from the log is sent to a server. To move to another phone, save a backup and restore from it.\"}}, {\"@type\": \"Question\", \"name\": \"Can I add a reminder from the call to Google Calendar?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Every date or time mentioned becomes a suggested reminder. Correct it if needed and tap \\\"Add to Google Calendar\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Is the recording itself saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Only if you check \\\"Also save the recording\\\". Then it is saved in your phone's browser and you can listen to it from the log. Otherwise only the text is saved.\"}}, {\"@type\": \"Question\", \"name\": \"How do I share a recording straight from the phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Install the site on your home screen, or install the Tools app, then open the recording and tap \\\"Share\\\" and choose \\\"Gilad Rachamim's Tools\\\". A call recording goes straight to the log.\"}}, {\"@type\": \"Question\", \"name\": \"Do you keep my recording?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It goes to the transcription server only to be turned into text and is not stored.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tamlul-en.js\" defer></script><script src=\"/assets/sicha-core-en.js\" defer></script><script src=\"/assets/yoman-sichot-en.js\" defer></script><script src=\"/assets/android-sicha-en.js\" defer></script>",
+ "og_title": "My call log: call summary, tasks and Google Calendar, all on your phone",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "כלים לאנדרואיד",
+   "/kelim/android/"
+  ],
+  [
+   "Call log and call summary",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Call Recording Summary App Android: My Call Log</h1>
+  <p class="sub">Share a call recording from your phone (or upload it here) and get a transcript, a call summary, tasks to check off and Google Calendar reminders. Every call is saved in the call log on your phone: who you talked to, when, what was agreed and what is left to do. The summary, tasks and reminders work on Hebrew calls.</p>
+</header>
+<section class="k-sec" aria-labelledby="as-s2">
+  <h2 id="as-s2">New call: upload a recording and get a summary</h2>
+  <div class="tool" id="tamlul">
+    <div class="panel tl-pick">
+      <label class="up" for="tl-file">📂 Choose a call recording from your phone<small>From the recordings folder, from "My Files" or from Downloads</small></label>
+      <input id="tl-file" type="file" accept="audio/*,video/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr,.3ga,.webm,.mp4">
+      <button class="btn btn-line btn-block" id="tl-rec" type="button">🎙 Record now (on a second device, on speaker)</button>
+      <div class="field"><label for="tl-lang">Call language</label>
+        <select id="tl-lang"><option value="he">Hebrew</option><option value="en">English</option><option value="ar">Arabic</option><option value="ru">Russian</option><option value="fr">French</option><option value="">Detect automatically</option></select></div>
+    </div>
+    <p class="ip-why">💡 On Android you can also skip opening this page: open the recording and tap <b>Share</b> and choose <b>Gilad Rachamim's Tools (it appears in the share menu in Hebrew: <span lang="he" dir="rtl">הכלים של גילעד רחמים</span>)</b> (after you install the site or the app). A call recording goes straight to the<a class="gold" href="/kelim/android/yoman-sichot/en/">call log</a>.</p>
+    <p id="tl-quota"></p>
+    <div id="tl-status" role="status" aria-live="polite" hidden></div>
+    <div class="res" id="tl-limit" hidden>
+      <h3>You have passed 60 minutes of transcription this month 💛</h3>
+      <p class="note">Transcription is free. Tap to continue. On this page you can transcribe up to 5 hours of recording per day.</p>
+      <div class="tl-acts"><a class="btn btn-gold btn-sm" href="#" data-unlimited>Keep transcribing</a><a class="btn btn-line btn-sm" href="/kelim/#litmoch" data-donate="android_yoman">Become a project partner</a></div>
+    </div>
+    <div id="tl-print">
+      <div class="res" id="tl-out" hidden>
+        <h3 id="tl-name">Transcript</h3>
+        <label class="check tl-stamps-row"><input type="checkbox" id="tl-stamps"> <span>Show timestamps at the start of each paragraph</span></label>
+        <div id="tl-text" dir="auto"></div>
+        <div class="tl-acts">
+          <button class="btn btn-gold btn-sm" id="tl-copy" type="button">Copy</button>
+          <button class="btn btn-line btn-sm" id="tl-word" type="button">Save as Word</button>
+          <button class="btn btn-line btn-sm" id="tl-pdf" type="button">Save as PDF</button>
+          <a class="btn btn-line btn-sm" id="tl-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <details class="ip-block"><summary><b>Already have a transcript?</b> (for example from the Telegram transcription bot) paste it and get a summary, tasks and reminders</summary>
+    <div class="ip-field"><label for="as-paste">The call text</label><textarea id="as-paste" rows="6" dir="auto"></textarea></div>
+    <button class="btn btn-line btn-sm" id="as-paste-go" type="button">Summarize and find tasks</button>
+  </details>
+</section>
+
+<section class="k-sec" id="as-sum" hidden aria-labelledby="as-s3">
+  <h2 id="as-s3">The summary, tasks and reminders</h2>
+  <div class="ip-out">
+    <h3>📝 The summary</h3>
+    <ul class="k-list" id="as-sum-list"></ul>
+    <div class="actions"><button class="btn btn-gold btn-sm" id="as-sum-copy" type="button">Copy the summary</button><a class="btn btn-line btn-sm" id="as-sum-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to myself on WhatsApp</a></div>
+    <p class="ip-why">The summary picks the important sentences from the call: what was agreed, what needs doing, amounts and dates. It does not invent anything and does not change words. Finding tasks and dates works on Hebrew text.</p>
+  </div>
+  <div class="ip-out">
+    <h3>✅ Tasks from the call</h3>
+    <p id="as-task-none" class="ip-why" hidden>I did not find a sentence in the call with "need to", "send" or "check" (the Hebrew words for these). You can add a task yourself.</p>
+    <ul class="ip-list" id="as-tasks"></ul>
+    <div class="actions"><button class="btn btn-line btn-sm" id="as-task-add" type="button">➕ Add a task</button></div>
+  </div>
+  <div class="ip-out">
+    <h3>⏰ Google Calendar reminders</h3>
+    <p id="as-rem-none" class="ip-why" hidden>I did not find a date or time in the call. You can add a reminder yourself.</p>
+    <ul class="ip-list" id="as-rem"></ul>
+    <div class="actions"><button class="btn btn-line btn-sm" id="as-rem-add" type="button">➕ Add a reminder</button><button class="btn btn-gold btn-sm" id="as-rem-all" type="button" hidden>📅 All of them to the calendar (file)</button></div>
+    <p class="ip-why">"Add to Google Calendar" opens the calendar with the details filled in, and you only tap "Save". "Calendar file" fits any other calendar on the phone.</p>
+  </div>
+  <div class="ip-out as-save">
+    <h3>📒 Save to my call log</h3>
+    <div class="ip-field"><label for="as-who">Who did you talk to?</label><input id="as-who" type="text" autocomplete="off" placeholder="For example: Joe from the garage"></div>
+    <div class="ip-field"><label for="as-tags">Tags (separated by commas)</label><input id="as-tags" type="text" autocomplete="off" placeholder="car, payment"></div>
+    <label class="check"><input type="checkbox" id="as-keep-audio"> <span>Also save the recording itself on the phone (takes up space)</span></label>
+    <div class="actions"><button class="btn btn-gold btn-sm" id="as-save" type="button">Save to the log</button><a class="btn btn-line btn-sm" href="/kelim/android/yoman-sichot/en/">Open the log</a></div>
+    <p class="ip-why" id="as-saved" role="status" aria-live="polite"></p>
+  </div>
+  <p class="ip-warn">🔒 The summary, tasks and log are saved only on your phone. The recording goes to the transcription server only to be turned into text, and is not stored there.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="ys-h">
+  <h2 id="ys-h">📒 The log: all my calls</h2>
+  <div class="ys-bar">
+    <div class="ip-field"><label for="ys-q">Search (name, word from the call, tag)</label><input id="ys-q" type="search" autocomplete="off"></div>
+    <div class="ip-field"><label for="ys-filter">Show</label><select id="ys-filter"><option value="">All calls</option><option value="open">Only with open tasks</option></select></div>
+  </div>
+  <p class="ip-why" id="ys-count" role="status" aria-live="polite"></p>
+  <div id="ys-list"></div>
+  <p class="ip-why" id="ys-empty" hidden>No calls in the log yet. Upload a recording above, and at the end of the summary, tap "Save to the log".</p>
+  <details class="ip-block"><summary><b>Backup and moving to another phone</b></summary>
+    <p class="ip-why">The log is stored only in the browser of this phone. It is a good idea to save a backup now and then (a JSON file) and restore from it on a new phone. The recordings themselves are not included in the backup, only the text.</p>
+    <div class="actions"><button class="btn btn-line btn-sm" id="ys-export" type="button">💾 Save a backup</button><label class="btn btn-line btn-sm" for="ys-import">📥 Restore from a backup</label><input id="ys-import" type="file" accept="application/json,.json" class="ys-hide"></div>
+  </details>
+</section>
+<p class="ip-test">Tested on a simulated Android phone in a browser and in an emulator, not yet on every real model. Found something that does not fit your phone? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>, and we will update the table.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Call Recording Summary and a Call Log That Stays With You</h2>
+  <p>You recorded a call with a tradesperson, a doctor, a lawyer or a client, and a week later you no longer remember exactly what was agreed? The call log turns every recording into text, pulls out a short call summary, tasks and dates, and keeps everything in one place on your phone. The tool works with any recording: from the Samsung, Google or Xiaomi dialer, from a second device on speaker, or from a meeting recording. It is built for calls in Hebrew.</p>
+  <h3>How You Get a Call Summary</h3>
+  <p>Upload the recording, or share it from your phone to "Gilad Rachamim's Tools". After transcription the page picks the important sentences: what was agreed, what needs doing, amounts, dates and times. It does not invent sentences and does not change words, so the summary stays true to what was said. If you already have text, for example from<a class="gold" href="/kelim/tamlul/telegram/">the Telegram transcription bot (Hebrew)</a>, paste it and get a summary right away.</p>
+  <h3>Tasks From the Call, With a Checkbox</h3>
+  <p>Every sentence with "need to", "send", "check", "pay", "submit" or "I will call" (the page looks for the Hebrew words) becomes a task. Check it off when you are done and the log remembers. With the "Only with open tasks" filter you see what is still waiting for you across all your calls.</p>
+  <h3>Google Calendar Reminders</h3>
+  <p>"Tomorrow at ten", "on Thursday", "12/03" or "in a week" (in Hebrew) become a suggested reminder with a date and time. Correct it if needed and tap "Add to Google Calendar": the calendar opens with everything filled in, and you only save. You can also download a calendar file for any other calendar app. The same method is used in<a class="gold" href="/kelim/machshev/tizkoret/">a reminder that rings even when the page is closed (Hebrew)</a>.</p>
+  <h3>Call Log: Search, Tags and Contact Name</h3>
+  <p>For each call you write who you talked to, and tags like "car" or "health". When the recording came from a Samsung phone or from Xiaomi's dialer, the page tries to read the contact name and the date from the file name, and you only confirm. Search covers the name, the tags and the whole text of the call.</p>
+  <h3>Save the Recording Too?</h3>
+  <p>It is your choice. When you check "Also save the recording", the file is saved in the browser of the phone, and you can listen to it from the log. A half-hour recording takes about 15-30 MB, so the default is to save only the text.</p>
+  <h3>Share a Recording Straight From the Phone</h3>
+  <p>After you install the site on your home screen (or the Tools app), "Gilad Rachamim's Tools" appears in Android's share menu (in Hebrew: <span lang="he" dir="rtl">הכלים של גילעד רחמים</span>). Share a call recording and it goes straight to the log and starts transcribing. WhatsApp voice notes still go to the regular<a class="gold" href="/kelim/tamlul/en/">voice message transcription</a> tool.</p>
+  <h3>Backup and Moving to a New Phone</h3>
+  <p>The log is stored only on your phone, not on a server. So tap "Save a backup" now and then, and keep the file in Google Drive or send it to yourself. On a new phone, tap "Restore from a backup" and choose the file.</p>
+  <h3>Privacy</h3>
+  <p>The recording goes to the transcription server only to be turned into text, and is not stored there. The summary, tasks, tags and log are saved only in the browser of your phone. Deleting a call from the log deletes it completely.</p>
+  <h3>Where to Get a Recording</h3>
+  <p>How to record on every phone: <a class="gold" href="/kelim/android/hakltat-sichot/">Call recording on Android by manufacturer (Hebrew)</a>, <a class="gold" href="/kelim/android/xiaomi/en/">Call recording on Xiaomi</a>, <a class="gold" href="/kelim/iphone/hakltat-sichot/">Call recording on iPhone (Hebrew)</a>. Just text with timestamps, no summary? <a class="gold" href="/kelim/tamlul/sicha/">Recorded call transcription (Hebrew)</a>.</p>
+  <h3>Is It Legal to Record a Call?</h3>
+  <p>Under Israel's Wiretapping Law, a person who takes part in a call may generally record it, but distributing a recording can violate privacy. This is general information, not legal advice.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="ys-en-h">
+<h2 id="ys-en-h">What the call summary understands, and what it does not</h2>
+<p>This is a call recording summary tool for Android that runs mostly in your phone's browser, and it is built for calls in Hebrew. You can choose the call language before you upload a recording: Hebrew, English, Arabic, Russian, French, or automatic detection, and the transcript is produced in that language. The summary, the task finder and the date finder look for Hebrew words and phrases, so they work on Hebrew text only. For a call in another language you still get the transcript, and you can copy it, save it as Word or PDF, or send it on WhatsApp.</p>
+<h3>How the summary is made</h3>
+<p>The summary is not written by a language model. It picks sentences that are already in the transcript, based on key words such as amounts, dates and phrases that mean an agreement was reached. Because it only selects and never rewrites, it cannot add something that was not said.</p>
+<h3>What stays on your phone</h3>
+<p>The call log, the tags, the tasks and the summaries are stored only in the browser of your phone. The recording goes to the transcription server once, to be turned into text, and is not stored there. There is no account. Because the log lives in one browser, save a backup file now and then and restore it if you change phones. Transcription is free: after 60 minutes in a month you tap "Keep transcribing", and on this page you can transcribe up to 5 hours of recording per day.</p>
+<h3>Where this applies</h3>
+<p>The legal note refers to Israeli law, and the tool was tested on a simulated Android phone and an emulator, not yet on every real model.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and Answers</h2>
+  <details><summary>How do I get a summary of a recorded call?</summary><p>Upload the recording or share it from your phone. After transcription the page shows the important sentences: what was agreed, what needs doing, amounts and dates.</p></details>
+  <details><summary>Is the summary made by artificial intelligence?</summary><p>The summary picks sentences from the call based on key words, and does not write new sentences. That way it does not invent things that were not said, and it runs on your phone.</p></details>
+  <details><summary>Where is the call log stored?</summary><p>Only in your phone's browser. Nothing from the log is sent to a server. To move to another phone, save a backup and restore from it.</p></details>
+  <details><summary>Can I add a reminder from the call to Google Calendar?</summary><p>Yes. Every date or time mentioned becomes a suggested reminder. Correct it if needed and tap "Add to Google Calendar".</p></details>
+  <details><summary>Is the recording itself saved?</summary><p>Only if you check "Also save the recording". Then it is saved in your phone's browser and you can listen to it from the log. Otherwise only the text is saved.</p></details>
+  <details><summary>How do I share a recording straight from the phone?</summary><p>Install the site on your home screen, or install the Tools app, then open the recording and tap "Share" and choose "Gilad Rachamim's Tools". A call recording goes straight to the log.</p></details>
+  <details><summary>Do you keep my recording?</summary><p>No. It goes to the transcription server only to be turned into text and is not stored.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

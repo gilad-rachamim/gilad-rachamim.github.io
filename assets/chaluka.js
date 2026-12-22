@@ -119,6 +119,14 @@
     TXT[ref].catch(function () { delete TXT[ref]; });
     return TXT[ref];
   }
+  // דף גמרא הוא שני עמודים: מביאים גם את עמוד ב׳ ומצרפים (ref של דף מסתיים ב-a; תמיד כ״ה מתחיל ב-b)
+  function getDaf(ref) {
+    if (!/\.\d+a$/.test(ref)) return getText(ref);
+    return Promise.all([getText(ref), getText(ref.replace(/a$/, 'b')).catch(function () { return null; })]).then(function (p) {
+      var a = p[0], b = p[1];
+      return b ? { text: a.text.concat([null], b.text), split: a.text.length, title: a.title, lic: a.lic, src: a.src } : a;
+    });
+  }
   var RD = null, rdSize = +(ls('chaluka-fs') || 0) || 1.35;
   function openReader(key) {
     var x = parse(key), set = SETS[x.set], url = set.url(x.i), ref = url.slice(SEF.length);
@@ -142,15 +150,23 @@
       '<div class="ch-rd-f">' + (isDone ? '' : '<button class="ch-btn go" data-rd="done">סיימתי ללמוד – למדתי</button>') + '<a class="ch-btn line" href="' + url + '" target="_blank" rel="noopener">לפתוח בספריא</a><p class="ch-rd-src"></p></div>';
     if (!RD.open) RD.showModal();
     used('read');
-    getText(ref).then(function (d) { RD._data = d; paint(); if (isG) getText('Rashi_on_' + ref).then(function (r) { RD._r = r; paint(); }, function () { var b = RD.querySelector('[data-rd=rashi]'); if (b) b.hidden = true; }); },
+    (isG ? getDaf(ref) : getText(ref)).then(function (d) { RD._data = d; paint(); if (isG) getDaf('Rashi_on_' + ref).then(function (r) { RD._r = r; paint(); }, function () { var b = RD.querySelector('[data-rd=rashi]'); if (b) b.hidden = true; }); },
       function () { RD.querySelector('.ch-rd-t').innerHTML = '<p class="ch-rd-w">אין כאן טקסט זמין לחלק הזה (או שהחיבור נכשל). אפשר לבדוק בספריא בכפתור למטה.</p>'; });
     function paint() {
       if (!RD._data) return;
-      var d = RD._data, r = RD._rashi && RD._r ? RD._r.text : null, h = '';
+      var d = RD._data, r = RD._rashi && RD._r ? RD._r : null, h = '';
       d.text.forEach(function (seg, i) {
+        if (seg === null && i === d.split) { h += '<h3>עמוד ב׳</h3>'; return; }
         var t = clean(flatTxt(seg)); if (!t) return;
         h += '<p class="ch-rd-p">' + (isG ? '' : '<span class="ch-rd-n">' + gem(i + 1) + '</span> ') + t + '</p>';
-        if (r && r[i]) { var rt = clean(flatTxt(r[i])); if (rt) h += '<p class="ch-rd-r"><span>רש״י</span> ' + rt + '</p>'; }
+        // רש״י מיושר לפי עמוד: בעמוד ב׳ סופרים מתחילת העמוד
+        var sr = null;
+        if (r) {
+          if (d.split == null) sr = r.text[i];
+          else if (i < d.split) sr = i < (r.split == null ? r.text.length : r.split) ? r.text[i] : null;
+          else if (r.split != null) sr = r.text[r.split + (i - d.split)];
+        }
+        if (sr) { var rt = clean(flatTxt(sr)); if (rt) h += '<p class="ch-rd-r"><span>רש״י</span> ' + rt + '</p>'; }
       });
       RD.querySelector('.ch-rd-t').innerHTML = h || '<p class="ch-rd-w">אין טקסט להצגה.</p>';
       var src = RD.querySelector('.ch-rd-src'), parts = ['מקור הטקסט: ספריא – ' + d.title + (d.lic ? ' (' + d.lic + ')' : '')];
@@ -350,11 +366,11 @@
       '<p class="ch-count"><b>' + st.taken + '</b><span>חלקים נלקחו השבוע</span></p>' +
       '<div class="ch-bar" role="img" aria-label="' + st.done + ' מתוך ' + st.taken + ' כבר נלמדו"><i style="width:' + pct + '%"></i></div>' +
       '<p class="ch-stats">' + st.done + ' נלמדו · ' + st.people + ' לומדים' + (st.total > st.done ? ' · ' + st.total + ' מאז הפתיחה' : '') + '</p>' +
-      '<p class="ch-clock">נשארו ' + left() + ' עד מוצ״ש</p>' +
+      '<p class="ch-clock">' + (st.keep ? 'מה שנלמד נשאר מסומן עד הסיום. תהילים מתחיל מחדש בעוד ' + left() : 'נשארו ' + left() + ' עד מוצ״ש') + '</p>' +
       '<p class="ch-joint">כל מי שלוקח חלק שותף בסיום משותף: כל אחד לומד את החלק שלו, ויחד משלימים ספר שלם.</p>' +
       goal(st) +
       (st.circle ? '<p class="ch-circle">החבורה שלכם: <b>' + st.circle.done + '</b> חלקים נלמדו השבוע, ' + st.circle.people + ' לומדים</p>' : '') +
-      (completed(st).length ? '<p class="ch-full">השלמנו יחד השבוע: ' + completed(st).join(' · ') + ' ✓</p>' : '') + '</header>' +
+      (completed(st).length ? '<p class="ch-full">השלמנו יחד' + (st.keep ? '' : ' השבוע') + ': ' + completed(st).join(' · ') + ' ✓</p>' : '') + '</header>' +
       '<p id="ch-msg" class="ch-msg" role="alert" hidden></p>' + winCard(st);
     // כפתור אחד גדול, או הפרק שחבר שלח
     if (!WIN && !open.length) {
@@ -383,16 +399,22 @@
       '<button class="ch-btn line" data-story>תמונה לסטטוס</button><button class="ch-btn line" data-copy>להעתיק קישור</button></section>' +
       activists(st, !!keys[ID]) +
       '<p class="ch-own"><a href="' + PAGE + '">לפתוח לוח משלכם</a></p>' +
-      '<p class="ch-fine"><button class="ch-x" data-forget>למחוק את הנתונים שלי מהלוח</button>' + (keys[ID] ? ' <button class="ch-x" data-delboard>למחוק את הלוח</button>' : '') + '</p>' +
+      '<p class="ch-fine"><button class="ch-x" data-forget>למחוק את הנתונים שלי מהלוח</button>' + (keys[ID] && !st.keep ? ' <button class="ch-x" data-keep>לעבור ללימוד מצטבר (בלי איפוס שבועי)</button>' : '') + (keys[ID] ? ' <button class="ch-x" data-delboard>למחוק את הלוח</button>' : '') + '</p>' +
       '<p class="ch-fine">נבנה בכלי החינמי של <a href="https://hakelim.com/kelim/">hakelim.com</a></p>';
     app.innerHTML = h;
   }
 
   function freeIn(str) { return str.split('0').length - 1; }
+  // לוח מצטבר: כמה נשאר לסיום הסבב הנוכחי
+  function left4(s, d) {
+    var got = twos(d.taken), pct = Math.round(got / s.n * 100);
+    return '<div class="ch-left"><p>נלמדו ' + got + ' מתוך ' + s.n + ' · נשארו <b>' + (s.n - got) + '</b> לסיום</p>' +
+      '<div class="ch-bar" role="img" aria-label="' + s.name + ': ' + got + ' מתוך ' + s.n + ' נלמדו"><i style="width:' + pct + '%"></i></div></div>';
+  }
   function takeSet(st, k) {
     var s = SETS[k], d = st.sets[k];
     return '<div class="ch-set"><button class="ch-btn big" data-take="' + k + '">תן לי ' + s.name + '</button>' +
-      '<p>כ-' + MINS[k] + ' דקות · ' + freeIn(d.taken) + ' פנויים מתוך ' + s.n + (d.rounds ? ' · הושלמו ' + d.rounds + ' סבבים' : '') + (d.round ? ' · סבב ' + (d.round + 1) : '') + '</p>' +
+      '<p>כ-' + MINS[k] + ' דקות · ' + freeIn(d.taken) + ' פנויים מתוך ' + s.n + (d.rounds ? ' · הושלמו ' + d.rounds + ' סבבים' : '') + (d.round ? ' · סבב ' + (d.round + 1) : '') + '</p>' + (d.keep ? left4(s, d) : '') +
       '<details data-pick="' + k + '"><summary>לבחור חלק בעצמי</summary><div class="ch-grid"></div></details></div>';
   }
   // בלוח עם הרבה סוגי לימוד הם מקובצים תחת כותרות סגורות
@@ -406,7 +428,7 @@
 
   function cell(k, i, str, text) {
     var c = str.charAt(i);
-    return '<button class="ch-c s' + c + '" data-cell="' + k + '" data-i="' + i + '" aria-label="' + SETS[k].label(i) + (c === '0' ? ' פנוי' : ' תפוס') + '">' + text + '</button>';
+    return '<button class="ch-c s' + c + '" data-cell="' + k + '" data-i="' + i + '" aria-label="' + SETS[k].label(i) + (c === '0' ? ' פנוי' : c === '2' ? ' נלמד' : ' תפוס') + '">' + text + '</button>';
   }
   // בסוגים הגדולים בוחרים בשני שלבים: קודם ספר או מסכת, ואז את החלק
   function fillGrid(det, book) {
@@ -510,6 +532,7 @@
     else if (d.board !== undefined) admin({ op: 'board', on: +d.board });
     else if (el.hasAttribute('data-copy')) navigator.clipboard.writeText(link()).then(function () { el.textContent = 'הקישור הועתק ✓'; });
     else if (el.hasAttribute('data-forget')) { if (confirm('למחוק את הכינוי והחלקים הפתוחים שלכם מהלוח הזה?')) act('forget', {}, function () { ls('chaluka-name', ''); load(); }); }
+    else if (el.hasAttribute('data-keep')) { if (confirm('מה שנלמד יישאר מסומן עד הסיום, ורק תהילים יתחיל מחדש כל שבוע. להפעיל?')) admin({ op: 'keep', on: 1 }); }
     else if (el.hasAttribute('data-delboard')) {
       if (confirm('למחוק את הלוח כולו? אי אפשר לשחזר.')) call('/b/' + ID + '/admin', { a: (ls('chaluka-admin') || {})[ID], op: 'delete' }).then(function () {
         ls('chaluka-boards', (ls('chaluka-boards') || []).filter(function (b) { return b[0] !== ID; })); location.href = location.pathname;

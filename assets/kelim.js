@@ -225,7 +225,7 @@
     var tool = body.getAttribute('data-tool') || location.pathname, key = 'kelim-rated:' + tool;
     var title = (document.title.split('|')[0].split(' – ')[0] || '').trim();
     var wa = fb.querySelector('[data-fb-wa]');
-    if (wa) wa.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('שלום גילעד, יש לי רעיון לשיפור הכלי "' + title + '": ');
+    if (wa) wa.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('שלום גילעד רחמים, יש לי רעיון לשיפור הכלי "' + title + '": ');
     var rate = fb.querySelector('.fb-rate'), thanks = fb.querySelector('.fb-thanks'), more = fb.querySelector('.fb-more');
     var done = null; try { done = localStorage.getItem(key); } catch (e) {}
     function after(r) {

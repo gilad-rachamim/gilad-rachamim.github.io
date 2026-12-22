@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "kesef_dmey_avtala_fr",
+ "title": "Chômage en Israël 2026 : calcul des indemnités | Gilad Rahamim",
+ "description": "Chômage en Israël : calculateur gratuit 2026 selon salaire, âge et personnes à charge. Montant par jour, durée et total, selon le Bitouah Leoumi.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/kesef-dmey-avtala.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Combien touche-t-on au chômage en Israël en 2026 ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Par jour : 80 % du salaire journalier jusqu'à la moitié du montant de base (207,5 ₪), puis 50 %, 45 % et 30 % sur les tranches supérieures, pour les personnes de 28 ans et plus. Le plafond journalier est de 550,76 ₪ pour les 125 premiers jours et de 367,17 ₪ ensuite.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer le salaire journalier pour les indemnités de chômage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On additionne le salaire brut des 6 mois complets précédant l'inscription au Service de l'emploi, et on divise par 150. On peut aussi prendre la moyenne mensuelle et la diviser par 25. Le résultat est identique.\"}}, {\"@type\": \"Question\", \"name\": \"À combien de jours de chômage ai-je droit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Selon l'âge et les personnes à charge. Entre 28 et 35 ans avec jusqu'à 2 personnes à charge, on a droit à 100 jours, au-delà de 45 ans à 175. Avec 3 personnes à charge et plus : 138 jours jusqu'à 35 ans et 175 au-delà.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de temps faut-il travailler pour avoir droit au chômage ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Au moins 12 mois sur les 18 mois précédant l'inscription au Service de l'emploi. Il n'est pas nécessaire qu'ils soient consécutifs, ni d'avoir travaillé chez un seul employeur.\"}}, {\"@type\": \"Question\", \"name\": \"Le montant affiché par le calculateur est-il net ou brut ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Brut, avant retenues. Sur les indemnités de chômage sont retenus l'impôt sur le revenu à la source (sauf exonération), le Bitouah Leoumi et l'assurance maladie. Le montant sur votre compte est donc inférieur.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un délai de carence avant de commencer à toucher ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Le calculateur ne calcule pas de délai de carence, et il n'apparaît pas dans les pages que nous avons consultées. La date du versement est fixée par le Bitouah Leoumi après le dépôt de la demande.\"}}, {\"@type\": \"Question\", \"name\": \"Le calculateur est-il gratuit et mes données sont-elles conservées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Gratuit, sans limite, sans inscription et sans publicité. Le calcul se fait dans votre navigateur, et le salaire saisi n'est envoyé à aucun serveur.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-dmey-avtala-fr.js\" defer></script>",
+ "og_title": "À quelles indemnités de chômage avez-vous droit ?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils argent",
+   "/kesef/fr/"
+  ],
+  [
+   "Chômage en Israël : calculateur",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Chômage en Israël 2026 : calculateur d'indemnités</h1>
+  <p class="sub">Indiquez votre salaire mensuel et votre âge, et voyez combien vous touchez par jour, pendant combien de jours et au total. Montants bruts, avant retenues.</p>
+</header>
+
+<div class="tool" id="av-tool">
+  <div class="field"><label for="av-monthly">Salaire brut mensuel moyen des 6 derniers mois (₪)</label><input id="av-monthly" type="text" inputmode="decimal" autocomplete="off" value="12000" dir="ltr" aria-describedby="av-monthly-h"><small id="av-monthly-h">La moyenne des 6 mois complets précédant l'inscription au Service de l'emploi, telle qu'elle figure sur les fiches de paie.</small></div>
+  <div class="ns-chips" id="av-quick" role="group" aria-label="Salaire d'exemple"><button type="button" data-v="6000">6,000</button><button type="button" data-v="9000">9,000</button><button type="button" data-v="12000">12,000</button><button type="button" data-v="15000">15,000</button><button type="button" data-v="20000">20,000</button></div>
+  <div class="ns-grid2">
+    <div class="field"><label for="av-age">Votre âge</label><input id="av-age" type="text" inputmode="numeric" autocomplete="off" value="35" dir="ltr"></div>
+    <div class="field"><label for="av-months">Mois travaillés sur les 18 derniers mois</label><input id="av-months" type="text" inputmode="numeric" autocomplete="off" value="12" dir="ltr"></div>
+  </div>
+  <div class="ns-chips" id="av-deps" role="group" aria-label="Nombre de personnes à charge"><button type="button" data-d="2" aria-pressed="true">Jusqu'à 2 personnes à charge</button><button type="button" data-d="3" aria-pressed="false">3 personnes à charge et plus</button></div>
+  <p id="av-warn" class="ma-note" role="alert" hidden></p>
+  <div id="av-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Indemnités de chômage par jour, en brut :</span><br><b class="ns-big" id="av-day"></b><br><span id="av-day-sub"></span></div>
+    <div class="av-kpi"><div><span>Salaire journalier</span><b id="av-wage"></b></div><div><span>Jours d'indemnisation</span><b id="av-days"></b></div><div><span>Total jusqu'à</span><b id="av-total"></b></div></div>
+    <p class="av-month">Environ <b id="av-month"></b> par mois, sur la base de 25 jours. Avant retenue de l'impôt sur le revenu, du Bitouah Leoumi et de l'assurance maladie.</p>
+    <p class="ma-note" id="av-late" hidden></p>
+    <p class="av-actions"><button type="button" class="btn btn-line btn-sm" id="av-copy">Copier le résultat</button> <span id="av-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">Estimation uniquement, en brut avant retenues, d'après le site du Bitouah Leoumi (Institut d'assurance nationale). Le montant réel est fixé par le Bitouah Leoumi. Ceci n'est pas un conseil juridique.</p>
+  <p class="disclaimer">À jour pour 2026. Les chiffres de 2027 seront actualisés dès leur publication officielle.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Calculateur chômage 2026 :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+  <nav class="gr-links" aria-label="Outils similaires"><a href="/kesef/bruto-neto/fr/">💼 Brut / net</a> · <a href="/kesef/pitzuyim-pitorin/fr/">📄 Indemnités de licenciement</a> · <a href="/kesef/hodaa-mukdemet/fr/">⏳ Préavis</a> · <a href="/kesef/pidyon-chufsha/fr/">🌴 Rachat des congés payés</a> · <a href="/kesef/nekudot-zikui/fr/">Points de crédit d'impôt</a> · <a href="/kesef/fr/">Tous les outils argent</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Chômage en Israël 2026 : combien touche-t-on et pendant combien de temps</h2>
+  <p>Toute personne licenciée ou dont l'emploi a pris fin et qui est inscrite au Service de l'emploi peut percevoir des indemnités de chômage du Bitouah Leoumi (Institut d'assurance nationale). Le montant dépend du salaire perçu au cours des 6 derniers mois, de l'âge et du nombre de personnes à charge. Le calculateur ci-dessus calcule l'allocation journalière et le nombre de jours selon les règles de 2026, et montre aussi combien vous toucherez au total.</p>
+  <p>Le montant affiché est <b>brut</b>, avant retenues. Il ne s'agit que d'une estimation : le montant réellement versé est fixé par le Bitouah Leoumi après le dépôt de votre demande.</p>
+  <h2>Qui a droit aux indemnités de chômage</h2>
+  <p>Le droit commence à 20 ans et prend fin avant 67 ans. Il faut s'inscrire au Service de l'emploi et justifier d'une période de qualification : au moins 12 mois de travail sur les 18 mois précédant l'inscription. Il n'est pas nécessaire qu'ils soient consécutifs, ni chez un seul employeur. Une partie de mois compte pour un mois complet. Si vous avez travaillé moins de 12 mois, le calculateur affichera une explication et les montants ne seront donnés qu'à titre d'exemple.</p>
+  <h3>Le montant journalier de base en 2026</h3>
+  <p>Depuis le 1er janvier 2026, le montant journalier de base est de 415 ₪ (auparavant 406 ₪). Il sert à fixer les tranches et le plafond de l'allocation.</p>
+  <h2>Comment calculer les indemnités de chômage par jour</h2>
+  <p>On calcule d'abord le salaire journalier : le total du salaire brut des 6 derniers mois divisé par 150, c'est-à-dire la moyenne mensuelle divisée par 25. On le répartit ensuite en tranches, et un pourcentage différent s'applique à chacune :</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Part du salaire journalier</th><th scope="col">28 ans et plus</th><th scope="col">Moins de 28 ans</th></tr></thead><tbody><tr><td>Jusqu'à 207,5 ₪ (la moitié de la base)</td><td>80%</td><td>60%</td></tr><tr><td>De 207,5 à 311,25 ₪</td><td>50%</td><td>40%</td></tr><tr><td>De 311,25 à 415 ₪</td><td>45%</td><td>35%</td></tr><tr><td>De 415 à 2 075 ₪ (5 fois la base)</td><td>30%</td><td>25%</td></tr></tbody></table>
+  <p>Exemple tiré du site du Bitouah Leoumi : salaire journalier de 450 ₪ pour une personne de 28 ans et plus. 166,00 + 51,87 + 46,68 + 10,50, soit 275,05 ₪ par jour au total.</p>
+  <h2>Le plafond des indemnités de chômage</h2>
+  <p>L'allocation journalière ne dépasse pas un plafond : 550,76 ₪ pour les 125 premiers jours, et 367,17 ₪ à partir du 126e jour. Pour la plupart des salaires élevés, c'est le plafond qui s'applique. La part du salaire journalier supérieure à 5 fois le montant de base (2 075 ₪) n'est pas prise en compte dans la formule, et de toute façon le plafond journalier est inférieur au montant que donne la formule pour un tel salaire.</p>
+  <h2>Combien de jours : tableau de la durée d'indemnisation</h2>
+  <p>Le nombre de jours selon l'âge et le nombre de personnes à charge :</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Âge</th><th scope="col">Jusqu'à 2 personnes à charge</th><th scope="col">3 personnes à charge et plus</th></tr></thead><tbody><tr><td>Moins de 25 ans</td><td>50</td><td>138</td></tr><tr><td>De 25 à moins de 28 ans</td><td>67</td><td>138</td></tr><tr><td>De 28 à moins de 35 ans</td><td>100</td><td>138</td></tr><tr><td>De 35 à moins de 45 ans</td><td>138</td><td>175</td></tr><tr><td>45 ans et plus</td><td>175</td><td>175</td></tr></tbody></table>
+  <p>Les jours doivent être utilisés dans les 12 mois à compter du début du mois de votre inscription. Les femmes de 57 à 67 ans nées à partir du 1er janvier 1960 ont droit à un nombre de jours plus élevé, jusqu'à 300 jours. Le calculateur ne traite pas leur cas. Elles doivent donc vérifier auprès du Bitouah Leoumi.</p>
+  <h2>Exemples selon le salaire</h2>
+  <p>35 ans avec jusqu'à 2 personnes à charge, 138 jours d'indemnisation :</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Salaire mensuel moyen</th><th scope="col">Indemnités par jour</th><th scope="col">Par mois (25 jours)</th><th scope="col">Total</th></tr></thead><tbody><tr><td>6,000 ₪</td><td>182.25 ₪</td><td>4,556 ₪</td><td>25,151 ₪</td></tr><tr><td>9,000 ₪</td><td>239.81 ₪</td><td>5,995 ₪</td><td>33,094 ₪</td></tr><tr><td>12,000 ₪</td><td>284.06 ₪</td><td>7,102 ₪</td><td>39,201 ₪</td></tr><tr><td>15,000 ₪</td><td>320.06 ₪</td><td>8,002 ₪</td><td>44,169 ₪</td></tr><tr><td>20,000 ₪</td><td>380.06 ₪</td><td>9,502 ₪</td><td>52,281 ₪</td></tr></tbody></table>
+  <h2>Ce qui est retenu sur les indemnités de chômage</h2>
+  <p>Le montant calculé est brut. Sont retenus sur les indemnités de chômage l'impôt sur le revenu à la source, sauf exonération ou coordination fiscale, les cotisations au Bitouah Leoumi et les cotisations d'assurance maladie. Un revenu du travail pendant le chômage réduit l'allocation. Les taux de retenue dépendent de votre situation. Le calculateur ne les calcule donc pas. Pour estimer ce qui arrivera sur votre compte, vous pouvez comparer avec le calculateur <a href="/kesef/bruto-neto/fr/">brut / net</a>.</p>
+  <h2>Quand on ne touche pas les indemnités : refus d'une offre d'emploi et autres cas</h2>
+  <p>Celui qui refuse une offre d'emploi adaptée ou ne coopère pas avec le Service de l'emploi risque d'être pénalisé : l'allocation est réduite de 30 jours et le droit est bloqué pendant 90 jours. Celui qui a moins de 40 ans et a déposé plusieurs demandes en quatre ans voit son nombre total de jours limité. Les conditions complètes figurent sur les pages du Bitouah Leoumi, et les règles sur le licenciement et les indemnités sont aussi présentées dans le<a href="/kesef/pitzuyim-pitorin/fr/">calculateur d'indemnités de licenciement</a> et dans le<a href="/kesef/hodaa-mukdemet/fr/">calculateur de préavis</a>.</p>
+  <h3>Ce que le calculateur n'inclut pas</h3>
+  <p>Le calculateur n'inclut pas le délai de carence, les retenues, les revenus des travailleurs indépendants et des réservistes, les femmes de 57 à 67 ans, les cas de plusieurs demandes en quatre ans et les réductions pour refus. Si vous êtes dans l'un de ces cas, vérifiez auprès du Bitouah Leoumi.</p>
+  <h3>Comment déposer une demande</h3>
+  <p>On s'inscrit d'abord au Service de l'emploi, puis on dépose une demande sur le site du Bitouah Leoumi, avec les fiches de paie des 6 derniers mois. À la fin de votre emploi, vérifiez aussi ce qui vous revient au titre du<a href="/kesef/pidyon-chufsha/fr/">rachat des congés payés</a>.</p>
+  <h2>Sources des données</h2>
+  <p>Les données proviennent du site du <a href="https://www.btl.gov.il/benefits/Unemployment/Pages/hisuv.aspx" rel="noopener" target="_blank">Bitouah Leoumi : calcul des indemnités de chômage</a>, de la page <a href="https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx" rel="noopener" target="_blank">durée d'indemnisation</a>, de la page <a href="https://www.btl.gov.il/benefits/Unemployment/Pages/zakaut.aspx" rel="noopener" target="_blank">conditions d'éligibilité</a> et de la circulaire des allocations pour 2026. Elles ont été vérifiées le 2 décembre 2026. Si les montants changent en cours d'année, il faut utiliser ceux du site du Bitouah Leoumi.</p>
+  <p>Le calculateur est gratuit, sans limite, sans inscription et sans publicité, et le calcul se fait dans votre navigateur. Il fait partie du projet d'outils de Gilad Rahamim, un projet de bienfaisance (hessed) à but non lucratif.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Combien touche-t-on au chômage en Israël en 2026 ?</summary><p>Par jour : 80 % du salaire journalier jusqu'à la moitié du montant de base (207,5 ₪), puis 50 %, 45 % et 30 % sur les tranches supérieures, pour les personnes de 28 ans et plus. Le plafond journalier est de 550,76 ₪ pour les 125 premiers jours et de 367,17 ₪ ensuite.</p></details>
+  <details><summary>Comment calculer le salaire journalier pour les indemnités de chômage ?</summary><p>On additionne le salaire brut des 6 mois complets précédant l'inscription au Service de l'emploi, et on divise par 150. On peut aussi prendre la moyenne mensuelle et la diviser par 25. Le résultat est identique.</p></details>
+  <details><summary>À combien de jours de chômage ai-je droit ?</summary><p>Selon l'âge et les personnes à charge. Entre 28 et 35 ans avec jusqu'à 2 personnes à charge, on a droit à 100 jours, au-delà de 45 ans à 175. Avec 3 personnes à charge et plus : 138 jours jusqu'à 35 ans et 175 au-delà.</p></details>
+  <details><summary>Combien de temps faut-il travailler pour avoir droit au chômage ?</summary><p>Au moins 12 mois sur les 18 mois précédant l'inscription au Service de l'emploi. Il n'est pas nécessaire qu'ils soient consécutifs, ni d'avoir travaillé chez un seul employeur.</p></details>
+  <details><summary>Le montant affiché par le calculateur est-il net ou brut ?</summary><p>Brut, avant retenues. Sur les indemnités de chômage sont retenus l'impôt sur le revenu à la source (sauf exonération), le Bitouah Leoumi et l'assurance maladie. Le montant sur votre compte est donc inférieur.</p></details>
+  <details><summary>Y a-t-il un délai de carence avant de commencer à toucher ?</summary><p>Le calculateur ne calcule pas de délai de carence, et il n'apparaît pas dans les pages que nous avons consultées. La date du versement est fixée par le Bitouah Leoumi après le dépôt de la demande.</p></details>
+  <details><summary>Le calculateur est-il gratuit et mes données sont-elles conservées ?</summary><p>Gratuit, sans limite, sans inscription et sans publicité. Le calcul se fait dans votre navigateur, et le salaire saisi n'est envoyé à aucun serveur.</p></details>
+</section>
+<!--/seo-txt-->

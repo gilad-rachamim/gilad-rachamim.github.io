@@ -1,0 +1,124 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tizkorot_fr",
+ "title": "Rappel prise de médicaments : gratuit et sans appli",
+ "description": "Rappel prise de médicaments gratuit, qui sonne à l'heure, même page fermée : choisissez les heures et ajoutez à l'agenda du téléphone. Sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/tizkorot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Existe-t-il une application gratuite de rappel de médicaments ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, et elle fonctionne sans rien télécharger. Ouvrez la page sur le téléphone, écrivez le nom du médicament, choisissez les heures et ajoutez à l'agenda. L'agenda du téléphone sonne à l'heure chaque jour. Gratuit, sans inscription et sans publicité, et tout reste sur le téléphone. Vous pouvez aussi ajouter la page à l'écran d'accueil : elle s'ouvre alors comme une application.\"}}, {\"@type\": \"Question\", \"name\": \"Le rappel sonne-t-il quand la page est fermée ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, une fois ajouté à l'agenda. C'est l'agenda du téléphone qui envoie l'alerte, même page et navigateur fermés. Les notifications et la lecture à voix haute de la page elle-même ne fonctionnent que tant qu'elle est ouverte.\"}}, {\"@type\": \"Question\", \"name\": \"Cela fonctionne-t-il sur iPhone et Samsung ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sur iPhone et Samsung, le bouton ouvre l'ajout à l'agenda du téléphone ; avec Google Agenda, utilisez le bouton Google Agenda. Dans Google Agenda, l'alerte suit les réglages de l'agenda (parfois 30 minutes avant) ; vous pouvez la changer en « à l'heure de l'événement » en modifiant celui-ci.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on gérer les rappels d'un parent âgé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Indiquez pour qui (maman, papa, papi), imprimez un planning pour le frigo et envoyez sur WhatsApp à vos frères et sœurs la liste ou un point sur ce qui a été pris aujourd'hui. Le mieux est d'ajouter les rappels à l'agenda du téléphone du parent, pour que l'alerte s'affiche chez lui.\"}}, {\"@type\": \"Question\", \"name\": \"Y a-t-il un rappel vocal et de grands caractères ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Lire à voix haute » lit le nom du médicament à son heure, tant que la page est ouverte, et le bouton « Grands caractères » agrandit tout l'outil. Dans l'agenda, vous pouvez choisir le son d'alerte et demander un second rappel 10 minutes après.\"}}, {\"@type\": \"Question\", \"name\": \"Comment savoir quand les comprimés seront finis ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Indiquez le nombre de comprimés dans la boîte : à chaque « Pris », le nombre diminue. L'outil calcule pour combien de jours cela suffit et avertit quand il reste une semaine. Vous pouvez aussi fixer une date de renouvellement d'ordonnance, ajoutée à l'agenda avec le rappel.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tizkorot.js\" defer></script>",
+ "og_title": "Rappel de médicaments gratuit, sans application",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Santé",
+   "/kelim/briut/fr/"
+  ],
+  [
+   "Rappel de médicaments",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Rappel prise de médicaments, sans télécharger d'application</h1>
+  <p class="sub">Choisissez les heures et les jours, puis ajoutez à l'agenda du téléphone en un clic. Le rappel sonne à l'heure, même page fermée. Pour les parents aussi, en grands caractères et à voix haute. Gratuit, sans inscription, et tout reste chez vous.</p>
+</header>
+<div class="tool">
+  <div class="res tz-today" id="tz-today" aria-live="polite"></div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="tz-notif" aria-pressed="false">🔔 Activer les notifications quand la page est ouverte</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-voice" aria-pressed="false">🔊 Lire à voix haute</button>
+    <button class="btn btn-line btn-sm" type="button" id="tz-big" aria-pressed="false">🔠 Grands caractères</button>
+    <a class="btn btn-line btn-sm tz-hide" href="#" id="tz-fam" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Informer la famille de ce qui a été pris</a>
+  </div>
+  <p class="note tz-msg" id="tz-nmsg" aria-live="polite"></p>
+  <p class="note tz-msg" id="tz-vmsg" aria-live="polite"></p>
+
+  <p class="tz-banner tz-hide" id="tz-import">Vous avez une liste dans « Mes médicaments » (<b id="tz-import-n"></b>). <button type="button" id="tz-import-b">Les importer ici</button><span class="tz-msg" id="tz-import-msg" aria-live="polite" style="display:block"></span></p>
+
+  <form class="k-form" id="tz-form" novalidate style="margin-top:1.4rem">
+    <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.35rem">Nouveau rappel</h2>
+    <div class="field"><span class="label" id="tz-kinds-l">Quel type de rappel ?</span><div class="tz-chips" id="tz-kinds" role="group" aria-labelledby="tz-kinds-l"></div></div>
+    <div class="field"><label for="tz-name">Que faut-il rappeler ?</label><input id="tz-name" type="text" maxlength="60" required placeholder="Oméprazole 20 mg / prendre la tension"></div>
+    <div class="field"><label for="tz-who">Pour qui ? <span class="opt">(facultatif)</span></label><input id="tz-who" type="text" maxlength="30" placeholder="Maman / Papi / moi"></div>
+    <div class="field"><span class="label" id="tz-presets-l">À quelles heures ? <span class="opt">(plusieurs possibles)</span></span>
+      <div class="tz-chips" id="tz-presets" role="group" aria-labelledby="tz-presets-l"></div>
+      <div class="tz-row"><input id="tz-time" type="time" aria-label="Autre heure"><button class="btn btn-line btn-sm" type="button" id="tz-addtime">+ Autre heure</button></div>
+      <div class="tz-picked" id="tz-picked" aria-live="polite"></div>
+    </div>
+    <div class="field"><label for="tz-rep">À quelle fréquence ?</label>
+      <select id="tz-rep"><option value="d">Tous les jours</option><option value="w">Certains jours de la semaine seulement</option><option value="n">Tous les X jours</option><option value="o">Une seule fois</option><option value="m">Chaque mois</option><option value="y">Chaque année</option></select>
+    </div>
+    <div class="field tz-hide" id="tz-days-f"><span class="label" id="tz-days-l">Quels jours ?</span><div class="tz-chips" id="tz-days" role="group" aria-labelledby="tz-days-l"></div></div>
+    <div class="field tz-hide" id="tz-every-f"><label for="tz-every">Tous les combien de jours ?</label><input id="tz-every" type="number" min="2" max="60" value="2" inputmode="numeric"></div>
+    <div class="field"><label for="tz-start" id="tz-start-l">À partir du</label><input id="tz-start" type="date"></div>
+    <div class="field" id="tz-end-f"><label for="tz-end">Jusqu'au <span class="opt">(facultatif, par ex. la fin d'un traitement)</span></label><input id="tz-end" type="date"></div>
+    <div class="field"><label for="tz-note">Remarque <span class="opt">(facultatif)</span></label><input id="tz-note" type="text" maxlength="80" placeholder="Après le repas / avec un verre d'eau"></div>
+    <details class="tz-more" id="tz-more"><summary>Autres options : nombre de comprimés, renouvellement d'ordonnance, second rappel</summary>
+      <div class="field"><label for="tz-stock">Combien de comprimés dans la boîte ? <span class="opt">(facultatif, diminue à chaque prise cochée)</span></label><input id="tz-stock" type="number" min="0" max="9999" inputmode="numeric" placeholder="30"></div>
+      <div class="field"><label for="tz-refill">Quand renouveler l'ordonnance ? <span class="opt">(facultatif, ajouté à l'agenda)</span></label><input id="tz-refill" type="date"></div>
+      <div class="field"><label for="tz-pre">Rappeler aussi à l'avance ? <span class="opt">(dans l'agenda)</span></label><select id="tz-pre"><option value="">Non, à l'heure seulement</option><option value="PT15M">Un quart d'heure avant</option><option value="PT1H">Une heure avant</option><option value="P1D">La veille</option><option value="P7D">Une semaine avant</option></select></div>
+      <label class="check"><input type="checkbox" id="tz-again"> <span>Rappeler de nouveau 10 minutes après (dans l'agenda)</span></label>
+    </details>
+    <button class="btn btn-gold btn-block" type="submit" id="tz-save">Enregistrer le rappel</button>
+    <button class="btn btn-line btn-block tz-hide" type="button" id="tz-cancel" style="margin-top:.5rem">Annuler la modification</button>
+    <p class="note tz-msg" id="tz-fmsg" aria-live="polite"></p>
+  </form>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-list-h">
+    <h3 id="tz-list-h">Mes rappels</h3>
+    <p class="note">Pour que le rappel sonne aussi quand la page est fermée : touchez « Ajouter à l'agenda du téléphone » (iPhone et Samsung) ou « Vers Google Agenda ».</p>
+    <ul class="tz-items" id="tz-items"></ul>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm tz-hide" type="button" id="tz-all">📲 Tous les rappels dans l'agenda, d'un coup</button>
+      <button class="btn btn-line btn-sm" type="button" id="tz-print">🖨️ Imprimer un planning hebdomadaire pour le frigo</button>
+      <a class="btn btn-line btn-sm" href="#" id="tz-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer la liste à la famille</a>
+    </div>
+    <div class="tz-banner tz-hide" id="tz-after" role="status">
+      <b>Le fichier est téléchargé. Et maintenant ?</b>
+      <ul class="tz-how">
+        <li><b>iPhone :</b> une fenêtre s'ouvre : touchez « Tout ajouter » et choisissez un agenda.</li>
+        <li><b>Samsung :</b> ouvrez le fichier téléchargé (dans la notification en haut ou dans « Mes fichiers »), choisissez « Samsung Calendar », puis enregistrez.</li>
+        <li><b>Google Agenda sur Android :</b> l'application n'ouvre pas les fichiers : utilisez le bouton « Vers Google Agenda ».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tz-sec" style="margin-top:1.6rem" aria-labelledby="tz-hist-h">
+    <h3 id="tz-hist-h">Ce qui a été coché ces derniers jours</h3>
+    <div id="tz-hist"></div>
+  </section>
+
+  <p class="disclaimer">L'outil aide à se souvenir et ne donne pas de conseil médical. Quand et comment prendre un médicament : uniquement selon le médecin ou le pharmacien. Vous avez oublié une prise ? Demandez au pharmacien quoi faire. Ne doublez pas la dose de votre propre initiative. Tout est enregistré sur ce téléphone uniquement.</p>
+  <p class="k-next">⏰ Un rappel pour autre chose : un paiement, un anniversaire, un appel ? <a class="gold" href="/kelim/machshev/tizkoret/fr/">Rappel sur le téléphone pour tout</a> (la même liste).</p>
+  <p class="k-next">💊 Liste de médicaments à imprimer pour le médecin, avec les allergies : <a class="gold" href="/kelim/briut/trufot/fr/">Mes médicaments</a>. 🩺 Un rendez-vous ? <a class="gold" href="/kelim/briut/rofe/fr/">Préparer une visite chez le médecin</a>.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Un rappel de médicaments qui sonne vraiment à l'heure : il s'ajoute à l'agenda du téléphone, gratuit et sans application" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l'outil à un ami</a></div>
+</div>
+<div id="tz-sheet" class="tz-sheet" aria-hidden="true"></div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Un rappel de médicaments qui sonne à l'heure, sans télécharger d'application</h2>
+  <p>« Est-ce que j'ai déjà pris le comprimé ? » C'est l'une des questions les plus fréquentes à la maison, surtout quand il y a plusieurs médicaments à plusieurs heures, ou quand on s'inquiète pour un parent âgé. Beaucoup de ceux qui cherchent une application de rappel découvrent qu'il faut la télécharger, s'inscrire, subir des publicités et parfois payer. Ici, c'est différent : vous créez le rappel sur une seule page et vous le mettez dans l'agenda déjà présent sur votre téléphone. L'agenda sonne à la bonne heure chaque jour, même page et navigateur fermés, sans compte et sans que rien ne quitte le téléphone.</p>
+  <h3>Comment créer un rappel de médicaments sur le téléphone, en trois étapes</h3>
+  <p>Écrivez ce qu'il faut rappeler : le nom du médicament et le dosage, ou autre chose (boire de l'eau, mesurer la tension ou la glycémie, changer un patch, prendre la pilule, passer un examen). Choisissez une ou plusieurs heures (matin, midi, soir, au coucher ou toute autre heure) et la fréquence : tous les jours, certains jours de la semaine, tous les X jours ou une seule fois. Vous pouvez fixer une date de fin, par exemple pour une semaine d'antibiotiques. Enfin, touchez « Ajouter à l'agenda du téléphone » sur iPhone et Samsung, ou « Vers Google Agenda », et c'est tout.</p>
+  <h3>Comme un réveil pour les médicaments, sur le téléphone</h3>
+  <p>Vous cherchez un réveil parlant qui rappelle de prendre les comprimés ? Activez ici la lecture à voix haute : à l'heure prévue, la page annonce quoi prendre, tant qu'elle est ouverte. Le bouton « Grands caractères » agrandit tout l'outil, et le rappel dans l'agenda peut sonner de nouveau dix minutes après pour ceux qui ne l'ont pas entendu la première fois.</p>
+  <h3>Ce qui a déjà été pris aujourd'hui, et quand la boîte sera vide</h3>
+  <p>En haut de la page s'affiche la liste du jour, par heure, où l'on coche « Pris » ou « Fait ». Ce qui est arrivé à échéance et n'est pas coché est mis en évidence, et les coches se remettent à zéro chaque matin. Plus bas, on voit ce qui a été coché sur chacun des 14 derniers jours. Si vous indiquez le nombre de comprimés dans la boîte, il diminue à chaque prise, et l'outil vous avertit quand il reste une semaine : c'est le moment d'acheter ou de renouveler l'ordonnance. La date de renouvellement peut aussi être ajoutée à l'agenda avec le rappel.</p>
+  <h3>Rappel de médicaments pour les parents âgés et les aidants</h3>
+  <p>Un champ « Pour qui » permet de gérer les rappels de maman, papa ou papi. Imprimez un planning hebdomadaire pour le frigo avec des cases à cocher, envoyez la liste à vos frères et sœurs sur WhatsApp, et, en fin de journée, envoyez un bref point sur ce qui a été pris ou non. Le mieux est d'ouvrir la page sur le téléphone du parent et d'ajouter à son agenda : l'alerte s'affiche alors chez lui.</p>
+  <h3>Confidentialité, et ce que l'outil ne fait pas</h3>
+  <p>Pas d'inscription ni de serveur. Les rappels sont enregistrés uniquement sur votre téléphone et n'entrent que dans votre agenda. L'outil aide à se souvenir et ne donne pas de conseil médical : les heures et les doses se décident avec le médecin ou le pharmacien, et en cas d'oubli, demandez au pharmacien quoi faire. Autres outils santé : <a class="gold" href="/kelim/briut/trufot/fr/">Mes médicaments</a> : liste à imprimer avec les allergies, <a class="gold" href="/kelim/briut/madadim/fr/">Journal de mesures</a> pour la tension et la glycémie, <a class="gold" href="/kelim/briut/rofe/fr/">Préparer une visite chez le médecin</a>, et<a class="gold" href="/kelim/briut/fr/">tous les outils santé</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Existe-t-il une application gratuite de rappel de médicaments ?</summary><p>Oui, et elle fonctionne sans rien télécharger. Ouvrez la page sur le téléphone, écrivez le nom du médicament, choisissez les heures et ajoutez à l'agenda. L'agenda du téléphone sonne à l'heure chaque jour. Gratuit, sans inscription et sans publicité, et tout reste sur le téléphone. Vous pouvez aussi ajouter la page à l'écran d'accueil : elle s'ouvre alors comme une application.</p></details>
+  <details><summary>Le rappel sonne-t-il quand la page est fermée ?</summary><p>Oui, une fois ajouté à l'agenda. C'est l'agenda du téléphone qui envoie l'alerte, même page et navigateur fermés. Les notifications et la lecture à voix haute de la page elle-même ne fonctionnent que tant qu'elle est ouverte.</p></details>
+  <details><summary>Cela fonctionne-t-il sur iPhone et Samsung ?</summary><p>Oui. Sur iPhone et Samsung, le bouton ouvre l'ajout à l'agenda du téléphone ; avec Google Agenda, utilisez le bouton Google Agenda. Dans Google Agenda, l'alerte suit les réglages de l'agenda (parfois 30 minutes avant) ; vous pouvez la changer en « à l'heure de l'événement » en modifiant celui-ci.</p></details>
+  <details><summary>Peut-on gérer les rappels d'un parent âgé ?</summary><p>Oui. Indiquez pour qui (maman, papa, papi), imprimez un planning pour le frigo et envoyez sur WhatsApp à vos frères et sœurs la liste ou un point sur ce qui a été pris aujourd'hui. Le mieux est d'ajouter les rappels à l'agenda du téléphone du parent, pour que l'alerte s'affiche chez lui.</p></details>
+  <details><summary>Y a-t-il un rappel vocal et de grands caractères ?</summary><p>Oui. Le bouton « Lire à voix haute » lit le nom du médicament à son heure, tant que la page est ouverte, et le bouton « Grands caractères » agrandit tout l'outil. Dans l'agenda, vous pouvez choisir le son d'alerte et demander un second rappel 10 minutes après.</p></details>
+  <details><summary>Comment savoir quand les comprimés seront finis ?</summary><p>Indiquez le nombre de comprimés dans la boîte : à chaque « Pris », le nombre diminue. L'outil calcule pour combien de jours cela suffit et avertit quand il reste une semaine. Vous pouvez aussi fixer une date de renouvellement d'ordonnance, ajoutée à l'agenda avec le rappel.</p></details>
+</section>
+<!--/seo-txt-->

@@ -52,6 +52,8 @@ export function buildDraft(ev, date, variant) {
     language: 'he',
     currency: 'ILS',
     documentDate: date,
+    // אלופים דוחה קבלה בלי "עבור מה התקבל התשלום" (אומת 22.12.2026)
+    subject: `תשלום עבור ${description}`.slice(0, 100),
     oneOffCustomer: { name: email || 'לקוח', ...(email ? { emails: [email] } : {}) },
     payments: [{ method: 'other', amount, date, description: payLabel(ev.payment_type) }],
     notes: `מספר עסקה ב-Payhip: ${ev.id}`,
@@ -121,14 +123,15 @@ async function handlePaid(env, ev) {
   }
   if (!draft) {
     await save(env, id, { ...rec, stage: 'error', note: `טיוטה נדחתה: ${errText(last)}` });
-    return json({ ok: false, step: 'draft' }, 502);
+    // 200 ולא שגיאה: אחרי הרבה כשלונות Payhip מוחק את ה-webhook (קרה 22.12.2026). הניסיון החוזר אצלנו (scheduled).
+    return json({ ok: false, step: 'draft', queued: true });
   }
 
   const gross = draft.totals && Number.isInteger(draft.totals.gross) ? draft.totals.gross : amount;
   const iss = await aluf(env, 'POST', `/documents/${docId}/issue`, { expectedGross: gross, documentDate: date, mode: 'real' }, await uuidFrom(`issue:${id}:${date}`));
   if (!iss.ok) {
     await save(env, id, { ...rec, stage: 'error', note: `הפקה נדחתה: ${errText(iss)}` });
-    return json({ ok: false, step: 'issue' }, 502);
+    return json({ ok: false, step: 'issue', queued: true });
   }
   const doc = (iss.data && iss.data.data && iss.data.data.document) || {};
   rec.stage = 'issued';
@@ -142,9 +145,16 @@ async function handlePaid(env, ev) {
 // שליחה ללקוח: פתוחה רק אם המפתח נוצר עם אפשרות השליחה. אם לא – הקבלה כבר מופקת, והשליחה מהאתר של אלופים.
 async function trySend(env, id, rec) {
   if (!rec.email) return;
-  const s = await aluf(env, 'POST', `/documents/${rec.docId}/send-to-customer`, {}, await uuidFrom(`send:${id}`));
+  rec.sends = (rec.sends || 0) + 1;
+  const s = await aluf(env, 'POST', `/documents/${rec.docId}/send-to-customer`, {}, await uuidFrom(`send:${id}:${rec.sends}`));
   rec.sent = s.ok;
   rec.sendNote = s.ok ? '' : `שליחה לא בוצעה: ${errText(s)}`;
+  if (!s.ok) {
+    // מה אלופים אומרים על המסמך עצמו (לאבחון שליחה שנדחתה)
+    const g = await aluf(env, 'GET', `/documents/${rec.docId}`);
+    const d = (g.data && g.data.data && (g.data.data.document || g.data.data)) || {};
+    rec.doc = `${g.status} id=${d.id === rec.docId ? 'same' : d.id} status=${d.status} number=${d.number} issuedAt=${d.issuedAt} keys=${Object.keys((g.data && g.data.data) || {}).join(',')}`;
+  }
   await save(env, id, rec);
 }
 
@@ -155,6 +165,64 @@ async function handleRefund(env, ev) {
   prev.refund = { amount: Number(ev.amount_refunded || 0), date: ev.date_refunded || null, handled: false };
   await save(env, id, prev);
   return json({ ok: true, refund: 'manual' });
+}
+
+// ניסיון חוזר לעסקאות שנשארו ב-error. אותו מזהה מסמך כמו בניסיון הראשון, כך שלא נוצרת קבלה כפולה;
+// מסמך שכבר הופק ביד מהטיוטה רק נרשם, בלי לשלוח שוב. מעט בכל ריצה (מגבלת הקריאות של Cloudflare).
+const RETRY_V = 3;
+
+export async function retryPending(env, max = 4) {
+  const list = await env.KABALOT.list({ prefix: 'tx:', limit: 200 });
+  let done = 0;
+  let issued = 0;
+  for (const k of list.keys) {
+    if (done >= max) break;
+    const rec = JSON.parse((await env.KABALOT.get(k.name)) || 'null');
+    if (!rec || rec.refund || !rec.docId) continue;
+    // קבלה שהופקה ולא נשלחה (האלופים עוד ראו אותה כטיוטה): עוד עד שלושה ניסיונות שליחה
+    if (rec.stage === 'issued') {
+      if (rec.sent === false && rec.email && (rec.sends || 0) < 6) { done++; await trySend(env, String(rec.id), rec); if (rec.sent) issued++; }
+      continue;
+    }
+    if (rec.stage !== 'error') continue;
+    if (!Number.isInteger(rec.amount) || rec.amount <= 0 || String(rec.currency || '').toUpperCase() !== 'ILS') continue;
+    // v: מעלים אחרי תיקון בבקשה, כדי שעסקאות שכבר נוסו ינוסו שוב מיד
+    if (rec.v === RETRY_V && ((rec.tries || 0) >= 12 || (rec.triedAt && Date.now() - Date.parse(rec.triedAt) < 3600e3))) continue;
+    rec.v = RETRY_V;
+    done++;
+    rec.tries = (rec.tries || 0) + 1;
+    rec.triedAt = new Date().toISOString();
+    await retryOne(env, rec);
+    if (JSON.parse(await env.KABALOT.get(k.name)).stage === 'issued') issued++;
+  }
+  return { tried: done, issued };
+}
+
+async function retryOne(env, rec) {
+  const id = String(rec.id);
+  const date = todayIL();
+  const have = await aluf(env, 'GET', `/documents/${rec.docId}`);
+  const old = have.ok && have.data && have.data.data && (have.data.data.document || have.data.data);
+  if (old && old.number) return save(env, id, { ...rec, stage: 'issued', number: old.number, sent: true, note: 'הופקה ידנית קודם' });
+
+  const ev = { id, price: rec.amount, email: rec.email, items: [{ product_name: rec.items }] };
+  let draft = null;
+  let last = null;
+  for (const variant of ['detail', 'lines']) {
+    const body = buildDraft(ev, date, variant);
+    body.payments[0].date = todayIL(new Date(rec.created)); // יום התשלום בפועל, לא יום ההפקה
+    last = await aluf(env, 'PUT', `/documents/${rec.docId}`, body, await uuidFrom(`redraft:${variant}:${id}:${date}:${rec.tries}`));
+    if (last.ok) { draft = last.data && last.data.data; rec.variant = variant; break; }
+    if (![400, 422].includes(last.status)) break;
+  }
+  if (!draft) return save(env, id, { ...rec, stage: 'error', note: `טיוטה נדחתה: ${errText(last)}` });
+  const gross = draft.totals && Number.isInteger(draft.totals.gross) ? draft.totals.gross : rec.amount;
+  const iss = await aluf(env, 'POST', `/documents/${rec.docId}/issue`, { expectedGross: gross, documentDate: date, mode: 'real' }, await uuidFrom(`reissue:${id}:${date}:${rec.tries}`));
+  if (!iss.ok) return save(env, id, { ...rec, stage: 'error', note: `הפקה נדחתה: ${errText(iss)}` });
+  const doc = (iss.data && iss.data.data && iss.data.data.document) || {};
+  Object.assign(rec, { stage: 'issued', number: doc.number || null, note: '' });
+  await save(env, id, rec);
+  return trySend(env, id, rec);
 }
 
 async function status(env) {
@@ -174,15 +242,26 @@ async function status(env) {
 // סודות שנשמרו דרך PowerShell עלולים להתחיל בתו נסתר (BOM) או להסתיים בירידת שורה: מנקים לפני כל שימוש.
 const clean = (v) => (v == null ? v : String(v).replace(/^﻿/, '').trim());
 
+const cleanEnv = (rawEnv) => {
+  const env = { ...rawEnv };
+  for (const k of ['ALUFFIM_API_KEY', 'ALUFFIM_BUSINESS_ID', 'PAYHIP_API_KEY', 'ADMIN_KEY']) env[k] = clean(rawEnv[k]);
+  return env;
+};
+
 export default {
-  async fetch(req, rawEnv) {
-    const env = { ...rawEnv };
-    for (const k of ['ALUFFIM_API_KEY', 'ALUFFIM_BUSINESS_ID', 'PAYHIP_API_KEY', 'ADMIN_KEY']) env[k] = clean(rawEnv[k]);
+  // אין cron (בחשבון החינמי כל 5 המקומות תפוסים): ניסיון חוזר רץ אחרי כל מכירה, ובקריאה ל-POST /retry.
+  async fetch(req, rawEnv, ctx) {
+    const env = cleanEnv(rawEnv);
     const url = new URL(req.url);
     if (req.method === 'GET' && url.pathname === '/') return json({ ok: true, name: 'kelim-kabalot-auto' });
     if (req.method === 'GET' && url.pathname === '/matzav') {
       if (!env.ADMIN_KEY || !safeEq(req.headers.get('x-admin-key') || '', env.ADMIN_KEY)) return json({ ok: false }, 403);
       return status(env);
+    }
+    // פתוח בלי מפתח: נוגע רק בעסקאות שכבר נכשלו, לכל היותר פעם בשעה לעסקה.
+    if (req.method === 'POST' && url.pathname === '/retry') {
+      if (!env.ALUFFIM_API_KEY || !env.ALUFFIM_BUSINESS_ID) return json({ ok: false }, 503);
+      return json({ ok: true, ...(await retryPending(env)) });
     }
     if (req.method !== 'POST' || url.pathname !== '/payhip') return json({ ok: false }, 404);
     if (!env.ALUFFIM_API_KEY || !env.ALUFFIM_BUSINESS_ID || !env.PAYHIP_API_KEY) return json({ ok: false, error: 'not_configured' }, 503);
@@ -192,7 +271,11 @@ export default {
     if (!ev || !ev.id || !safeEq(String(ev.signature || ''), await sha256hex(env.PAYHIP_API_KEY))) return json({ ok: false }, 403);
 
     try {
-      if (ev.type === 'paid') return await handlePaid(env, ev);
+      if (ev.type === 'paid') {
+        const res = await handlePaid(env, ev);
+        if (ctx) ctx.waitUntil(retryPending(env, 2).catch(() => {}));
+        return res;
+      }
       if (ev.type === 'refunded') return await handleRefund(env, ev);
       return json({ ok: true, ignored: ev.type });
     } catch (e) {

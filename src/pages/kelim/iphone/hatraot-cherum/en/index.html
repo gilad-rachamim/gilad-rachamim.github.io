@@ -1,0 +1,95 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "iphone_hatraot_cherum_en",
+ "title": "iPhone Emergency Alerts in Israel: Settings | Gilad Rachamim's tools",
+ "description": "iPhone emergency alerts in Israel: where the setting is, sound in silent mode, and a 4-question check of what to fix. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/iphone.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Where do I turn on emergency alerts on iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In Settings, under 'Notifications', at the bottom of the screen, in the 'Government Alerts' section. According to Apple, they are on by default.\"}}, {\"@type\": \"Question\", \"name\": \"How do I hear an emergency alert when the iPhone is on silent?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In Settings, Notifications, Emergency Alerts, turn on 'Always Play Sound'. It will then make a sound in silent mode too.\"}}, {\"@type\": \"Question\", \"name\": \"Does 'Do Not Disturb' block Home Front Command alerts?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A Focus mode silences apps that were not allowed. Add the Home Front Command app to the allowed list of the Focus that runs at night.\"}}, {\"@type\": \"Question\", \"name\": \"Is there an official Red Alert app for iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The official app is the Home Front Command's. The correct link to it is on oref.org.il.\"}}, {\"@type\": \"Question\", \"name\": \"Why didn't I get an alert?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Common reasons: alerts are off, silent or Focus mode, no area set in the app, or weak reception. The checker on this page goes through all of them.\"}}, {\"@type\": \"Question\", \"name\": \"Does the checker save my answers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The answers stay on the page and are not saved. No personal detail is sent.\"}}, {\"@type\": \"Question\", \"name\": \"Does this page replace Home Front Command instructions?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It only helps you check settings on your phone. Always follow the official Home Front Command instructions.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/iphone-install-en.js\" defer></script><script src=\"/assets/iphone-cherum-en.js\" defer></script>",
+ "og_title": "iPhone emergency alerts in Israel: a one-minute check",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Free iPhone tools",
+   "/kelim/iphone/en/"
+  ],
+  [
+   "Emergency alerts",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>iPhone emergency alerts in Israel: check in a minute that everything is on</h1>
+  <p class="sub">Answer four short questions and get an exact list: which Settings screen to open and what to turn on, so an alert is heard at night and in silent mode too. Works for Android as well.</p>
+</header>
+<div data-ip-install hidden></div>
+<p class="ip-warn">⚠️ This page helps you check settings on your phone. It does not replace official instructions and does not guarantee that an alert will arrive. The binding instructions are on the <a class="gold" href="https://www.oref.org.il" target="_blank" rel="noopener">Home Front Command website</a>. In an emergency call 104 (Home Front Command), 100 (Police) or 101 (Magen David Adom).</p>
+<section class="k-sec" aria-labelledby="ch-h">
+  <h2 id="ch-h">Alert checker: four questions</h2>
+  <div id="ch-form">
+<h3 id="ch-q-dev">1. Which phone do you have?</h3>
+<div class="ip-chips" data-q="dev" role="group" aria-labelledby="ch-q-dev"><button type="button" data-v="ip" aria-pressed="false">iPhone</button><button type="button" data-v="an" aria-pressed="false">Android</button></div>
+<h3 id="ch-q-app">2. Is the Home Front Command app installed?</h3>
+<div class="ip-chips" data-q="app" role="group" aria-labelledby="ch-q-app"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button><button type="button" data-v="dk" aria-pressed="false">Not sure</button></div>
+<h3 id="ch-q-quiet">3. At night, is the phone on silent or 'Do Not Disturb'?</h3>
+<div class="ip-chips" data-q="quiet" role="group" aria-labelledby="ch-q-quiet"><button type="button" data-v="yes" aria-pressed="false">Yes</button><button type="button" data-v="no" aria-pressed="false">No</button><button type="button" data-v="dk" aria-pressed="false">I don't know</button></div>
+<h3 id="ch-q-what">4. What happened?</h3>
+<div class="ip-chips" data-q="what" role="group" aria-labelledby="ch-q-what"><button type="button" data-v="check" aria-pressed="false">Just checking in advance</button><button type="button" data-v="none" aria-pressed="false">I didn't get an alert</button><button type="button" data-v="silent" aria-pressed="false">It arrived without sound</button><button type="button" data-v="late" aria-pressed="false">It arrived late</button></div>
+    <div class="actions"><button class="btn btn-gold btn-block" id="ch-go" type="button">Show me what to check</button></div>
+    <p class="ip-why" id="ch-msg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="ip-out" id="ch-out" hidden tabindex="-1">
+    <h3 id="ch-head">What to check now</h3>
+    <ol class="ip-steps" id="ch-list"></ol>
+    <p class="ip-why">Screen names on iPhone follow <a class="gold" href="https://support.apple.com/he-il/guide/iphone/iph7c3d96bab/ios" target="_blank" rel="noopener">Apple's guide</a>. They may differ slightly between versions. Your answers are not saved or sent.</p>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="ch-h2">
+  <h2 id="ch-h2">Where the setting is on iPhone, briefly</h2>
+  <ol class="ip-steps">
+    <li>Open <b>Settings</b> and go to<b>Notifications</b>.</li>
+    <li>Scroll to the very bottom, to the section <b>Emergency alerts</b>, and turn the alerts on.</li>
+    <li>Go into<b>Emergency alerts</b> and turn on <b>Always Play Sound</b>, so it makes a sound even in silent mode.</li>
+    <li>If you see the option <b>Local Awareness</b>, turn it on too.</li>
+  </ol>
+</section>
+<p class="ip-test">Tested in iPhone and Android browser simulations, not on a real iPhone. Found something that doesn't work? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">iPhone emergency alerts: what you need to know</h2>
+  <p>There are two kinds of emergency alerts on iPhone, and it's worth knowing both. The first comes from the system itself: government alerts sent to every phone in the area. The second comes from an app, such as the official Home Front Command app. Each has its own settings, so one can work while the other is muted.</p>
+  <h3>Where to find emergency alerts on iPhone</h3>
+  <p>With<b>Settings</b>, inside <b>Notifications</b>, at the bottom of the screen. According to Apple, alerts are on by default, and in some countries some of them can't be turned off. The alerts listed there depend on the country and the mobile carrier.</p>
+  <h3>How to hear an alert when the iPhone is on silent</h3>
+  <p>On the screen <b>Emergency alerts</b> there is a switch called <b>Always Play Sound</b>. When it is on, system emergency alerts make a sound even if the switch on the side of the phone is set to silent. Most people don't know this switch, and it is the common reason an alert arrives without sound.</p>
+  <h3>Does 'Do Not Disturb' block alerts?</h3>
+  <p>A Focus mode, such as Do Not Disturb or Sleep, silences notifications from apps that were not allowed. So go to<b>Settings</b> then<b>Focus</b>, choose the mode that runs at night, and add the Home Front Command app to the list of apps allowed to notify you. You can also let emergency contacts get through.</p>
+  <h3>Is there a Red Alert (Tzeva Adom) app for iPhone?</h3>
+  <p>The official app is the Home Front Command's, and the correct link to it is on <a class="gold" href="https://www.oref.org.il" target="_blank" rel="noopener">Home Front Command website</a>. The store also has unofficial apps with similar names. We don't recommend any of them: if you install one, check who the developer is and don't rely on it as your only channel.</p>
+  <h3>How to see alerts you missed: Notification Center</h3>
+  <p>Swipe down from the top of the screen to open Notification Center, where recent notifications appear. An alert that was already cleared from there can't always be recovered, so the full alert history is in the Home Front Command app and website.</p>
+  <h3>Why the alert came before the siren, or after it</h3>
+  <p>The phone alert and the outdoor siren are two separate systems, so they are not perfectly in sync. Sometimes the phone is early, and sometimes it is late because of reception, network load or battery saving. What counts is the Home Front Command's instruction, not which arrived first. Go to the protected space as soon as the first warning arrives, from any channel.</p>
+  <h3>How to turn off emergency alerts on Android, and why you shouldn't</h3>
+  <p>On Android each manufacturer puts the setting in a different place, and its name varies too. The quick way is to type "emergency alerts" in the Settings search bar. You can turn off some types there, but in Israel it is not recommended to turn off alerts about danger to life. If the sound bothers you, lower other notifications and keep these.</p>
+  <h3>A regular check: every six months</h3>
+  <p>A system update, a new phone or a change in sleep mode can alter settings without you noticing. Go through the checker above after every major update, and check your parents' and children's phones too. Just switched to a new iPhone? <a class="gold" href="/kelim/iphone/maavar/en/">The checklist for moving from Android to iPhone</a>.</p>
+  <h3>More tools that help in an emergency</h3>
+  <p><a class="gold" href="/kelim/machshev/gibui/">Phone backup (Hebrew)</a>, so your documents and photos aren't on one device only. <a class="gold" href="/kelim/iphone/sricat-mismachim/en/">Scan documents on iPhone</a>, to keep a copy of important certificates. <a class="gold" href="/kelim/machshev/mi-mitkasher/en/">Check who is calling</a>, for calls from unknown numbers. And all the <a class="gold" href="/kelim/iphone/en/">iPhone tools</a>, free and with no sign-up.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Where do I turn on emergency alerts on iPhone?</summary><p>In Settings, under 'Notifications', at the bottom of the screen, in the 'Government Alerts' section. According to Apple, they are on by default.</p></details>
+  <details><summary>How do I hear an emergency alert when the iPhone is on silent?</summary><p>In Settings, Notifications, Emergency Alerts, turn on 'Always Play Sound'. It will then make a sound in silent mode too.</p></details>
+  <details><summary>Does 'Do Not Disturb' block Home Front Command alerts?</summary><p>A Focus mode silences apps that were not allowed. Add the Home Front Command app to the allowed list of the Focus that runs at night.</p></details>
+  <details><summary>Is there an official Red Alert app for iPhone?</summary><p>The official app is the Home Front Command's. The correct link to it is on oref.org.il.</p></details>
+  <details><summary>Why didn't I get an alert?</summary><p>Common reasons: alerts are off, silent or Focus mode, no area set in the app, or weak reception. The checker on this page goes through all of them.</p></details>
+  <details><summary>Does the checker save my answers?</summary><p>No. The answers stay on the page and are not saved. No personal detail is sent.</p></details>
+  <details><summary>Does this page replace Home Front Command instructions?</summary><p>No. It only helps you check settings on your phone. Always follow the official Home Front Command instructions.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Free, no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

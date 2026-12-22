@@ -1,0 +1,140 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tamlul",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tamlul_yutub_en",
+ "title": "YouTube video transcript in Hebrew, as PDF and Word: paste a link",
+ "description": "YouTube video transcript in Hebrew: paste a link to a video or a lesson and get everything said as a tidy PDF, a Word file and text to copy. Free, no sign-up.",
+ "head": "<style>\n.yt-card{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:1.2rem;max-width:720px;margin:0 auto;text-align:right}\n.yt-card label{display:block;color:var(--cream);font-weight:700;margin:.2rem 0 .4rem}\n.yt-card input[type=url],.yt-card input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:.8rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#fff;color:#111}\n.yt-card input[type=url]{direction:ltr;text-align:left}\n.yt-opts{display:grid;gap:.7rem;margin:.9rem 0}\n.yt-opts small{color:var(--body);display:block;margin-top:.25rem}\n.yt-check{display:flex;gap:.5rem;align-items:center;color:var(--body);font-weight:400}\n.yt-check input{width:1.2rem;height:1.2rem}\n.yt-card .btn{width:100%;justify-content:center;font-size:1.15rem;padding:.9rem 1rem}\n.yt-note{color:var(--body);font-size:.95rem;margin:.7rem 0 0;text-align:center}\n#yt-status{margin-top:1rem}\n.yt-track{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}\n#yt-bar{height:100%;width:3%;background:var(--cta,var(--gold));border-radius:99px;transition:width .6s}\n#yt-msg{color:var(--cream);margin:.6rem 0 0;text-align:center;font-weight:700}\n#yt-err{margin-top:1rem;padding:.8rem 1rem;border-radius:10px;background:#fdecec;border:1px solid #c62828;color:#8b1111;font-weight:600}\n#yt-err a{color:#8b1111;text-decoration:underline}\n#yt-result{margin-top:1.2rem;border-top:1px solid rgba(212,175,55,.35);padding-top:1rem}\n#yt-result h2{margin:0 0 .2rem;font-size:1.35rem;color:var(--cream)}\n#yt-r-meta{color:var(--body);margin:0 0 .9rem}\n.yt-dl{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}\n.yt-dl .btn{font-size:1.05rem}\n.yt-dl .wide{grid-column:1/-1}\n.yt-h3{font-size:1.1rem;margin:1rem 0 .5rem}\n#yt-text .yt-t2{display:block;font-size:1.12rem;color:#1c2f4a}\n#yt-text .yt-t1{display:block;font-size:1.3rem;color:#1c2f4a;border-bottom:2px solid #c9a227;padding-bottom:.2rem}\n#yt-text{white-space:pre-wrap;background:#fff;color:#1b1b1b;border-radius:10px;padding:1rem;max-height:520px;overflow:auto;font-size:1.05rem;line-height:1.8;margin:.9rem 0 .6rem;font-family:inherit}\n.tlp-steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:.7rem}\n.tlp-steps li{counter-increment:s;display:flex;gap:.8rem;align-items:flex-start;color:var(--body);font-size:1.05rem}\n.tlp-steps li::before{content:counter(s);flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--cta,var(--gold));color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}\n.tlp-sec p,.tlp-sec li{color:var(--body);font-size:1.05rem;line-height:1.8}\n.tlp-sec p{margin-bottom:.8rem}\n.tlp-sec h3{color:var(--cream);margin:1.1rem 0 .3rem;font-size:1.15rem}\n.tlp-end{text-align:center}\n@media(max-width:480px){.yt-dl{grid-template-columns:1fr}}\n</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I transcribe a YouTube video?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Copy the link to the video, paste it into the box at the top of the page and tap \\\"Transcribe the video\\\". After a few minutes you get everything said in the video as a tidy PDF file, a Word file and text to copy.\"}}, {\"@type\": \"Question\", \"name\": \"How long does it take to transcribe a YouTube video?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A one-hour lesson is usually ready within five to ten minutes. A short video is ready sooner. You can close the page and come back to it, because the page address saves the transcript.\"}}, {\"@type\": \"Question\", \"name\": \"How is this different from YouTube's automatic captions?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The tool does not copy YouTube's captions. It listens to the audio of the video and transcribes it again with a model trained specifically on spoken Hebrew (from ivrit.ai), so the Hebrew comes out more accurate. The text is arranged into paragraphs rather than short caption lines.\"}}, {\"@type\": \"Question\", \"name\": \"Can I transcribe a long Torah lesson from YouTube?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The tool handles a video of up to four hours, so it is good for lessons, lectures and sermons. Verses, Aramaic and names contain more mistakes, so it is worth going over the text before you share it.\"}}, {\"@type\": \"Question\", \"name\": \"Which file do I get the transcript in?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In three formats: a designed PDF ready to print, a Word file you can edit, and a plain text file. In all of them the Hebrew is aligned to the right, with the lesson title, the channel name and a link to the original video.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up or pay?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. There is no sign-up, no payment and no ads. It is a project of kindness, with no profit motive. The only limit is a daily cap on videos per person, so there is enough server capacity for everyone.\"}}, {\"@type\": \"Question\", \"name\": \"Can I transcribe a video in English?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The tool is built for Hebrew speech, so it is meant for videos in Hebrew. A video in English or another language is transcribed with the regular transcription tool , where you choose the language, or you can translate it afterward with the translation tool .\"}}, {\"@type\": \"Question\", \"name\": \"Why won't my video transcribe?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A private video, a members-only video, a live stream that has not ended yet, or a video longer than four hours will not work. In that case you can download the recording and upload it to the transcription tool .\"}}, {\"@type\": \"Question\", \"name\": \"Is the transcript saved on your side?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The transcript is kept for up to three months, so that anyone who asks again for the same video gets it immediately. Only videos that are open to everyone on YouTube are transcribed. Details on the privacy page (Hebrew) .\"}}, {\"@type\": \"Question\", \"name\": \"What happens on Shabbat?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On Shabbat the tool rests. A link sent on Shabbat waits in the queue, and the transcript is ready when Shabbat ends.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tamlul-yutub-en.js\" defer></script>",
+ "og_title": "YouTube video transcript in Hebrew, as PDF and Word",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Audio to text",
+   "/kelim/tamlul/en/"
+  ],
+  [
+   "YouTube video transcript",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero tlp-hero">
+  <h1>YouTube video transcript in Hebrew, as PDF and Word</h1>
+  <p class="sub">Paste a link to a YouTube video or lesson and get everything said in it, written and organized: a PDF file, a Word file and text to copy. In Hebrew, with no sign-up and no payment.</p>
+</header>
+<section class="k-sec" aria-label="The tool">
+  <div class="yt-card" id="yt-tool" data-mode="yt">
+    <form id="yt-form" novalidate>
+      <label for="yt-url">Link to the YouTube video</label>
+      <input type="url" id="yt-url" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=..." required>
+      <div class="yt-opts">
+        <div><label for="yt-by">Name of the rabbi, lecturer or institution (optional)</label><input type="text" id="yt-by" maxlength="80" autocomplete="off"><small>Appears at the top of the file, above the lesson title.</small></div>
+        <label class="yt-check" for="yt-times"><input type="checkbox" id="yt-times"> Add a timestamp at the start of each paragraph</label>
+      </div>
+      <button class="btn btn-gold" id="yt-go" type="submit">Transcribe the video</button>
+    </form>
+    <p class="yt-note">A one-hour lesson is usually ready in 5 to 10 minutes. A project of kindness, with no profit motive.</p>
+    <div id="yt-status" hidden>
+      <div class="yt-track" role="progressbar" aria-label="Transcription progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="3"><div id="yt-bar"></div></div>
+      <p id="yt-msg" aria-live="polite"></p>
+      <p class="yt-note">You can close the page and come back. The page address saves this transcript.</p>
+    </div>
+    <div id="yt-err" role="alert" hidden></div>
+    <div id="yt-result" hidden>
+      <h2 id="yt-r-title"></h2>
+      <p id="yt-r-meta"></p>
+      <div id="yt-sumrow" hidden>
+        <h3 class="yt-h3">Lesson summary: short and organized</h3>
+        <div class="yt-dl">
+          <a class="btn btn-gold" id="yt-sum" href="#" target="_blank" rel="noopener" data-mv="yutub_sum_view">Open the summary</a>
+          <a class="btn btn-line" id="yt-sumpdf" href="#" data-mv="yutub_sum_pdf">Summary as PDF</a>
+          <a class="btn btn-line" id="yt-sumdocx" href="#" data-mv="yutub_sum_docx">Summary as Word</a>
+          <a class="btn btn-line" id="yt-sumbw" href="#" target="_blank" rel="noopener" data-mv="yutub_sum_bw" hidden>Print in black and white</a>
+        </div>
+        <h3 class="yt-h3">The full lesson, word for word</h3>
+      </div>
+      <div class="yt-dl">
+        <a class="btn btn-gold" id="yt-pdf" href="#" data-mv="yutub_pdf">Download PDF</a>
+        <a class="btn btn-gold" id="yt-docx" href="#" data-mv="yutub_docx">Download Word</a>
+        <a class="btn btn-line" id="yt-view" href="#" target="_blank" rel="noopener" data-mv="yutub_view">Open the PDF</a>
+        <a class="btn btn-line" id="yt-txt" href="#" data-mv="yutub_txt">Text file</a>
+      </div>
+      <pre id="yt-text" dir="rtl" tabindex="0" aria-label="The lesson text"></pre>
+      <div class="yt-dl">
+        <button class="btn btn-line" id="yt-copy" type="button">Copy the text</button>
+        <a class="btn btn-line" id="yt-share" href="#" target="_blank" rel="noopener" data-mv="yutub_share"><svg class="ic"><use href="#wa"/></svg> Send on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="k-sec tlp-sec" aria-labelledby="yt-how">
+  <h2 id="yt-how">How to transcribe a YouTube video</h2>
+  <ol class="tlp-steps">
+    <li><span>Open the video on YouTube and copy its link: on a phone, tap "Share" and then "Copy link"; on a computer, copy the address from the top of the browser.</span></li>
+    <li><span>Paste the link into the box at the top of this page and tap "Transcribe the video".</span></li>
+    <li><span>Wait a few minutes. The page shows what is happening right now: downloading the audio, transcribing, arranging the file.</span></li>
+    <li><span>Download the transcript as a PDF or as Word, or copy the text and send it on WhatsApp.</span></li>
+  </ol>
+</section>
+<section class="k-sec tlp-sec" aria-labelledby="yt-what">
+  <h2 id="yt-what">What you get at the end</h2>
+  <h3>A tidy PDF file</h3>
+  <p>A designed document, ready to print: the lesson title, the channel name, the date and the length of the video, followed by the whole text in paragraphs, in Hebrew aligned to the right. At the end of the document there is a link to the original video. Good for a sources sheet, a lesson booklet or sending it to a group.</p>
+  <h3>A Word file for editing</h3>
+  <p>The same content in a regular Word file, so you can fix, shorten, add headings and sources, and format it however you like. The file also opens in Google Docs.</p>
+  <h3>Text to copy</h3>
+  <p>The text also appears on the page itself, with a copy button. From there you can paste it into an email, a summary or a chat, or carry on with other tools on the site.</p>
+</section>
+<section class="k-sec tlp-sec" aria-labelledby="yt-diff">
+  <h2 id="yt-diff">Transcribed from the audio itself, not from YouTube's captions</h2>
+  <p>Most sites that offer a transcript of a YouTube video only copy YouTube's automatic captions. In Hebrew those captions are weak: words get swapped, there is no punctuation, and the text arrives as short, broken lines. Many Hebrew videos have no captions at all, and then those sites return nothing.</p>
+  <p>Here it works differently. The tool downloads only the audio of the video and transcribes it again with a model from ivrit.ai, an Israeli project that trained a speech recognition model on thousands of hours of spoken Hebrew. The text is then arranged into paragraphs according to the speaker's pauses, and if the video has chapters on YouTube, they become subheadings in the document.</p>
+</section>
+<section class="k-sec tlp-sec" aria-labelledby="yt-shiur">
+  <h2 id="yt-shiur">Transcribing Torah lessons from YouTube</h2>
+  <p>The tool was built first and foremost for lessons: a weekly Torah portion lesson, a halacha lesson, the daily page of Talmud, a sermon or a lecture. It transcribes a video of up to four hours, and you can enter the name of the rabbi or the study hall, which then appears at the top of the file. That gives you a page you can hand out to students, post on the synagogue's website or keep in the lesson archive.</p>
+  <p>Good to know in advance: the model is good at spoken Hebrew and weaker with quotations. In Bible verses, in the language of the Talmud, in Aramaic and in the names of books and sages there are more mistakes, so a Torah lesson needs a human eye before you share it. If you want to turn the lesson into a designed bulletin, continue to the<a href="/kodesh/alon/">A4 flyer for print (Hebrew)</a>, and if you want to produce messages and images for the whole week from it, continue to<a href="/kodesh/shavua/">A week of content (Hebrew)</a>.</p>
+</section>
+<section class="k-sec tlp-sec" aria-labelledby="yt-who">
+  <h2 id="yt-who">Who it is for</h2>
+  <ul>
+    <li><b>Lecturers and study halls</b> whose lessons are already on YouTube and who want them in writing too.</li>
+    <li><b>Students</b> who summarize a recorded lecture and search it before an exam.</li>
+    <li><b>Content creators</b> who turn a video into a post, an article or captions.</li>
+    <li><b>People with hearing loss</b> and anyone who prefers reading to watching.</li>
+    <li><b>Journalists and researchers</b> who need an exact quote from an interview or a speech.</li>
+  </ul>
+</section>
+<section class="k-sec tlp-sec" aria-labelledby="yt-tips">
+  <h2 id="yt-tips">Getting a good transcript</h2>
+  <p>The quality of the transcript depends on the quality of the recording. A video where the speaker is close to the microphone comes out almost clean. A recording from far away, in a hall with an echo, with background music or with several people talking at once will come out with more mistakes. If you have the original recording, you can clean it first with the <a href="/kodesh/olpan/kol/">Clean Voice for Lessons (Hebrew)</a> tool, and then upload it to the<a href="/kelim/tamlul/en/">transcription tool</a>.</p>
+  <p>A video that has already been transcribed once comes back immediately, with no waiting. So if you send a link to a friend, they will get the same transcript in a second.</p>
+</section>
+<section class="k-sec tlp-sec" aria-labelledby="yt-more">
+  <h2 id="yt-more">Is the recording not on YouTube?</h2>
+  <p>For an audio or video file you already have, a voice message from WhatsApp or a recording made directly from your microphone, there is the <a href="/kelim/tamlul/en/">regular transcription tool</a>. For a video saved on your phone there is a guide at<a href="/kelim/tamlul/sirton/">Video transcription (Hebrew)</a>, and for long recordings of lessons at<a href="/kelim/tamlul/shiur/en/">Transcribing lessons and lectures (Hebrew)</a>. If you prefer Telegram, send the recording to the<a href="https://t.me/GiladTimlulBot?start=site_yutub" target="_blank" rel="noopener" data-bot="tamlul">transcription bot (Hebrew)</a>.</p>
+</section>
+<section class="k-sec tlp-sec" aria-labelledby="yt-why">
+  <h2 id="yt-why">Why is it free?</h2>
+  <p>Ever since I was badly wounded in the war, I have relied on transcription: calls, lessons, voice notes. I wanted it to be open and available to anyone who needs it, and especially to anyone who teaches Torah. The tool is part of a project of kindness, with no profit motive: no sign-up, no ads and no subscription. The daily limit exists only so there is enough server capacity for everyone. <a class="gold" href="/kelim/#sipur">My story</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions and answers</h2>
+  <details><summary>How do I transcribe a YouTube video?</summary><p>Copy the link to the video, paste it into the box at the top of the page and tap "Transcribe the video". After a few minutes you get everything said in the video as a tidy PDF file, a Word file and text to copy.</p></details>
+  <details><summary>How long does it take to transcribe a YouTube video?</summary><p>A one-hour lesson is usually ready within five to ten minutes. A short video is ready sooner. You can close the page and come back to it, because the page address saves the transcript.</p></details>
+  <details><summary>How is this different from YouTube's automatic captions?</summary><p>The tool does not copy YouTube's captions. It listens to the audio of the video and transcribes it again with a model trained specifically on spoken Hebrew (from ivrit.ai), so the Hebrew comes out more accurate. The text is arranged into paragraphs rather than short caption lines.</p></details>
+  <details><summary>Can I transcribe a long Torah lesson from YouTube?</summary><p>Yes. The tool handles a video of up to four hours, so it is good for lessons, lectures and sermons. Verses, Aramaic and names contain more mistakes, so it is worth going over the text before you share it.</p></details>
+  <details><summary>Which file do I get the transcript in?</summary><p>In three formats: a designed PDF ready to print, a Word file you can edit, and a plain text file. In all of them the Hebrew is aligned to the right, with the lesson title, the channel name and a link to the original video.</p></details>
+  <details><summary>Do I need to sign up or pay?</summary><p>No. There is no sign-up, no payment and no ads. It is a project of kindness, with no profit motive. The only limit is a daily cap on videos per person, so there is enough server capacity for everyone.</p></details>
+  <details><summary>Can I transcribe a video in English?</summary><p>The tool is built for Hebrew speech, so it is meant for videos in Hebrew. A video in English or another language is transcribed with the<a href="/kelim/tamlul/en/">regular transcription tool</a>, where you choose the language, or you can translate it afterward with the<a href="/kelim/tochen/tirgum/en/">translation tool</a>.</p></details>
+  <details><summary>Why won't my video transcribe?</summary><p>A private video, a members-only video, a live stream that has not ended yet, or a video longer than four hours will not work. In that case you can download the recording and upload it to the<a href="/kelim/tamlul/en/">transcription tool</a>.</p></details>
+  <details><summary>Is the transcript saved on your side?</summary><p>The transcript is kept for up to three months, so that anyone who asks again for the same video gets it immediately. Only videos that are open to everyone on YouTube are transcribed. Details on the<a href="/kelim/pratiut/">privacy page (Hebrew)</a>.</p></details>
+  <details><summary>What happens on Shabbat?</summary><p>On Shabbat the tool rests. A link sent on Shabbat waits in the queue, and the transcript is ready when Shabbat ends.</p></details>
+</section>
+<section class="k-sec tlp-end" aria-labelledby="yt-go2">
+  <h2 id="yt-go2">Got a link? Let's start</h2>
+  <div class="actions" style="justify-content:center"><a class="btn btn-gold" href="#yt-tool" data-mv="yutub_top">Transcribe a YouTube video</a><a class="btn btn-line" href="#" data-share-tool="wa" data-text="YouTube video transcript in Hebrew: paste a link to a lesson or a video and get it written out, as a PDF and Word file. No sign-up:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to a friend who needs this</a></div>
+</section>

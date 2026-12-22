@@ -104,7 +104,7 @@
       open: ['בשמחה ובהודיה לה׳ יתברך', 'אנו שמחים לבשר על הולדת בתנו', 'ונשמח לשתף אתכם בשמחת'],
       wa: ['בשמחה ובהודיה לה׳ יתברך, אנו שמחים לבשר על הולדת בתנו 🎀', 'נשמח לשתף אתכם בזבד הבת וקריאת השם, בעזרת ה׳ '],
       seudah: 'קידוש וסעודה לאחר התפילה', bless: 'שתגדל לתורה, לחופה ולמעשים טובים', baby: 'לתינוקת',
-      verses: ['', 'זְבָדַנִי אֱלֹהִים אֹתִי זֵבֶד טוֹב', 'בְּרוּכָה אַתְּ לַה׳ בִּתִּי', 'כָּל כְּבוּדָּה בַת מֶלֶךְ פְּנִימָה'],
+      verses: ['', 'זְבָדַנִי אֱלֹהִים אֹתִי זֵבֶד טוֹב', 'בְּרוּכָה אַתְּ לַיי בִּתִּי', 'כָּל כְּבוּדָּה בַת מֶלֶךְ פְּנִימָה'],
       srcs: ['', 'בראשית ל, כ', 'רות ג, י', 'תהלים מה, יד']
     },
     pidyon: {
@@ -295,10 +295,30 @@
   function kohenText(d) { return d.k === 'pidyon' && d.kh ? TL(d, { he: 'הכהן: ', ru: 'Коэн: ', en: 'Kohen: ', fr: 'Cohen\u00a0: ' }) + d.kh.trim() : ''; }
   // ברוסית/אנגלית/צרפתית: אות גדולה בתחילת שורה בתמונה (בעברית – בלי שינוי)
   function capX(d, s) { return lgOf(d) === 'he' ? s : s.charAt(0).toUpperCase() + s.slice(1); }
+  // קישור Waze / Google Maps שהודבק בשדה המקום או הכתובת: הוא הניווט, ולא חלק מהטקסט
+  var NAV_RE = /(?:https?:\/\/)?(?:(?:www\.|ul\.)?waze\.com\/|maps\.app\.goo\.gl\/|goo\.gl\/maps\/|(?:www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+\/)[^\s]*/gi;
+  var SHARE_RE = /(?:השתמש\S*\s+ב-?\s*)?(?:(?:נסיעה|ניווט|נווטו?|סעו?)\s+(?:עם|ב-?)\s*)?(?:Waze|וויז)(?:\s+כדי\s+(?:לנהוג|לנסוע|להגיע|לנווט))?(?:\s+(?:אל(?![א-ת])|ל-))?|(?:use|drive with|navigate with)\s+waze(?:\s+to\s+(?:drive|get|navigate)(?:\s+to)?)?/gi;
+  function splitNav(s) {
+    var u = '', t = (s || '').trim();
+    var rest = t.replace(NAV_RE, function (m) { u = u || m; return ' '; });
+    if (!u) return { t: t, u: '' };
+    u = u.replace(/[.,;:)\]]+$/, '');
+    rest = rest.replace(SHARE_RE, ' ').replace(/\(\s*\)/g, ' ').replace(/\s+/g, ' ').replace(/^[\s,:;|–—-]+|[\s,:;|–—-]+$/g, '');
+    return { t: rest, u: /^https?:/i.test(u) ? u : 'https://' + u };
+  }
+  // עותק להצגה בלבד; הנתונים השמורים והקישור לאורחים נשארים כמו שהוקלדו
+  function view(d) {
+    var a = splitNav(d.ad), p = splitNav(d.pl), o = Object.assign({}, d, { ad: a.t, pl: p.t, nv: a.u || p.u || d.nv || '' });
+    if (a.u && o.ad && o.pl.indexOf(o.ad) >= 0) o.ad = ''; // שם המקום שהגיע עם השיתוף כבר כתוב
+    if (d.pl2) o.pl2 = splitNav(d.pl2).t;
+    return o;
+  }
+  function isWaze(u) { return /waze\.com\//i.test(u || ''); }
   function placeText(d) { return d.pl ? (lgOf(d) === 'he' ? stripB(d.pl) : d.pl.trim()) : TL(d, { he: 'המקום ___', ru: 'Место ___', en: 'Venue ___', fr: 'Lieu ___' }); }
 
   // רשימת השורות לציור. size ביחידות של הקנבס המלא (1080).
   function blocks(d, th) {
+    d = view(d);
     var b = [], K = kindOf(d);
     var T = th.titleFont, B = th.bodyFont;
     var v = +d.vs || 0, verse = K.verses[v];
@@ -441,7 +461,39 @@
       sep: function (ctx, y) { ctx.fillStyle = '#e6c27a'; star8(ctx, W / 2, y, 14); ctx.fill(); ctx.fillRect(W / 2 - 180, y - 1, 150, 2); ctx.fillRect(W / 2 + 30, y - 1, 150, 2); }
     }
   };
-  var ORDER = ['zahav', 'modern', 'yerushalmi', 'prachim', 'sfaradi'];
+  // ירושלמי מרוקאי: הקשת הירושלמית בתוך מסגרת זליג (כוכבי שמונה), רוזטות בפינות וקשת מנוקדת
+  function zstar(ctx, x, y, r, outer, mid) {
+    [[1, outer], [.74, '#faf3e0'], [.58, mid], [.38, '#faf3e0'], [.27, '#b28634']].forEach(function (l) {
+      var a = r * l[0] * 0.707;
+      ctx.save(); ctx.translate(x, y); ctx.fillStyle = l[1];
+      ctx.fillRect(-a, -a, 2 * a, 2 * a); ctx.rotate(Math.PI / 4); ctx.fillRect(-a, -a, 2 * a, 2 * a); ctx.restore();
+    });
+    ctx.fillStyle = mid; ctx.beginPath(); ctx.arc(x, y, r * .09, 0, 7); ctx.fill();
+  }
+  function moroccan(ctx) {
+    var T1 = '#14686c', B1 = '#1f3e80', TC = '#ac4a2d', GD = '#b28634', big = H > 1350 ? 62 : 92;
+    function run(x0, y0, x1, y1) {
+      var n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 66)), i, t;
+      for (i = 0; i <= n; i++) {
+        t = i / n; zstar(ctx, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 28, i % 2 ? B1 : T1, i % 2 ? T1 : B1);
+        if (i < n) { t = (i + .5) / n; ctx.fillStyle = TC; diamond(ctx, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 7); }
+      }
+    }
+    run(35, 236, 35, H - 101); run(W - 35, 236, W - 35, H - 101); run(101, H - 35, W - 101, H - 35);
+    zstar(ctx, 35, H - 35, 30, TC, B1); zstar(ctx, W - 35, H - 35, 30, TC, B1);
+    [108, W - 108].forEach(function (x) { zstar(ctx, x, 108, big, T1, B1); });
+    zstar(ctx, 30, 30, 24, TC, B1); zstar(ctx, W - 30, 30, 24, TC, B1);
+    zstar(ctx, W / 2, 70, 38, T1, TC);
+    [-1, 1].forEach(function (s) {
+      for (var i = 0; i <= 14; i++) {
+        var t = i / 14 * .84, u = 1 - t, x = u * u * 122 + 2 * u * t * 122 + t * t * (W / 2), y = u * u * 366 + 2 * u * t * 118 + t * t * 112;
+        ctx.fillStyle = i % 2 ? GD : T1; diamond(ctx, s < 0 ? x : W - x, y, 8);
+      }
+      zstar(ctx, W / 2 + s * 95, 172, 16, B1, T1); zstar(ctx, W / 2 + s * 190, 172, 11, TC, B1);
+    });
+  }
+  THEMES.marokai = Object.assign({}, THEMES.yerushalmi, { name: 'ירושלמי מרוקאי', bg: function (ctx) { THEMES.yerushalmi.bg(ctx); moroccan(ctx); } });
+  var ORDER = ['zahav', 'modern', 'yerushalmi', 'marokai', 'prachim', 'sfaradi'];
 
   // ---------- ציור ----------
   function wrap(ctx, text, maxW) {
@@ -484,7 +536,7 @@
     }
     // שורת קרדיט עדינה בתחתית: כל העברה של התמונה מביאה עוד הורים
     ctx.font = '400 22px ' + SANS; ctx.fillStyle = th.muted; ctx.globalAlpha = 0.75;
-    ctx.fillText(TL(d, { he: 'הודעה כזאת בחינם: hakelim.com/mohel/hazmana', ru: 'Такое приглашение бесплатно: hakelim.com/mohel/ru/hazmana', en: 'Free invitation like this: hakelim.com/mohel/en/hazmana', fr: 'Invitation gratuite comme celle-ci\u00a0: hakelim.com/mohel/fr/hazmana' }), W / 2, th.creditY || H - 92);
+    ctx.fillText(TL(d, { he: 'הוכן בחינם במיזם הכלים של גילעד רחמים · hakelim.com', ru: 'Такое приглашение бесплатно: hakelim.com/mohel/ru/hazmana', en: 'Free invitation like this: hakelim.com/mohel/en/hazmana', fr: 'Invitation gratuite comme celle-ci\u00a0: hakelim.com/mohel/fr/hazmana' }), W / 2, th.creditY || H - 92);
     ctx.globalAlpha = 1;
     var y0 = top + (availH - total) / 2;
     laid.forEach(function (l) {
@@ -520,16 +572,18 @@
   try { evt = JSON.parse(localStorage.getItem(EV_STORE) || 'null'); } catch (e) {}
   // ?l= בקישור הקצר: ה-Worker שומר רק את מפתחות PUB שלו, אז השפה עוברת גם בכתובת (בעברית – בלי תוספת)
   function lq() { return DL === 'he' ? '' : '&l=' + DL; }
-  function shortUrl(id, gid) { return location.origin + '/mohel/hazmana/v/?e=' + id + (gid ? '&g=' + gid : '') + lq(); }
+  // הקישור לאורחים עובר דרך השרת, כדי שבווטסאפ תופיע תמונת ההזמנה בתצוגה המקדימה
+  var SHARE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? API : 'https://mrsvp.hakelim.com';
+  function shortUrl(id, gid) { var q = (gid ? '&g=' + gid : '') + lq(); return SHARE + '/i/' + id + (q ? '?' + q.slice(1) : ''); }
   function adminUrl(e) { return location.origin + '/mohel/hazmana/m/?e=' + e.id + '&t=' + e.tok + lq(); }
   function hashUrl(d) { return location.origin + '/mohel/hazmana/v/#d=' + enc(pubOf(d)); }
   // קישור לאורחים: קצר כשיש אירוע ברשת ופרטיו מעודכנים, אחרת הקישור הארוך (עובד גם בלי רשת)
   function guestUrl(d) {
     return (evt && evt.sig === JSON.stringify(pubOf(d))) ? shortUrl(evt.id) : hashUrl(d);
   }
-  function placeQuery(d) { return [lgOf(d) === 'he' ? stripB(d.pl || '') : (d.pl || '').trim(), d.ad || ''].filter(String).join(', '); }
-  function wazeUrl(d) { return 'https://waze.com/ul?q=' + encodeURIComponent(placeQuery(d)) + '&navigate=yes'; }
-  function mapsUrl(d) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(placeQuery(d)); }
+  function placeQuery(d) { d = view(d); return [lgOf(d) === 'he' ? stripB(d.pl || '') : (d.pl || '').trim(), d.ad || ''].filter(String).join(', '); }
+  function wazeUrl(d) { var v = view(d); return isWaze(v.nv) ? v.nv : 'https://waze.com/ul?q=' + encodeURIComponent(placeQuery(v)) + '&navigate=yes'; }
+  function mapsUrl(d) { var v = view(d); return v.nv && !isWaze(v.nv) ? v.nv : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(placeQuery(v)); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   // שעה בישראל → UTC (בלי ספריות: בודקים את ההפרש של Asia/Jerusalem באותו רגע)
   function israelToUtc(dt, tm) {
@@ -569,9 +623,12 @@
     if (d.se) L.push(seudahText(d) + '.');
     if (d.sz && d.k === 'brit' && dt) L.push(szText(d) + '.');
     L.push('');
-    L.push(TL(d, { he: 'ניווט: ', ru: 'Маршрут: ', en: 'Directions: ', fr: 'Itinéraire\u00a0: ' }) + wazeUrl(d));
     L.push(TL(d, { he: 'ההודעה המלאה והוספה ליומן: ', ru: 'Полное приглашение и добавление в календарь: ', en: 'Full invitation and add to calendar: ', fr: 'Invitation complète et ajout à l’agenda\u00a0: ' }) + guestUrl(d));
+    L.push(TL(d, { he: 'ניווט: ', ru: 'Маршрут: ', en: 'Directions: ', fr: 'Itinéraire\u00a0: ' }) + (view(d).nv || wazeUrl(d)));
     var s = signText(d); if (s) { L.push(''); L.push(s); }
+    L.push(''); // קרדיט: כל הזמנה שנשלחת מביאה את השמחה הבאה
+    L.push(TL(d, { he: 'ההזמנה הוכנה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד. להכנת הזמנה משלכם: ', ru: 'Приглашение создано бесплатно в проекте инструментов Гилада Рахамима (проект хесед). Сделать своё: ', en: 'Made for free with Gilad Rachamim’s tools project, a chesed initiative. Make yours: ', fr: 'Invitation créée gratuitement avec le projet d’outils de Gilad Rahamim, un projet de hessed. Créez la vôtre\u00a0: ' }) +
+      (lgOf(d) !== 'he' ? 'https://hakelim.com' + HZ_PATH[lgOf(d)] : d.k && d.k !== 'brit' ? 'https://hakelim.com/mohel/hazmana/kol-simcha/' : 'https://hakelim.com/go/e/hazmana/'));
     return L.join('\n');
   }
 
@@ -644,7 +701,7 @@
     if (qc) ctx.drawImage(qc, qx, qy, qs, qs);
     ctx.font = '600 34px ' + SANS; ctx.fillStyle = th.strong; ctx.fillText(TL(d, { he: 'סורקים: ניווט ואישור הגעה', ru: 'Сканируйте: маршрут и подтверждение прихода', en: 'Scan for directions and RSVP', fr: 'Scannez\u00a0: itinéraire et confirmation de présence' }), W / 2, qy + qs + 66);
     ctx.font = '400 22px ' + SANS; ctx.fillStyle = th.muted; ctx.globalAlpha = 0.75;
-    ctx.fillText(TL(d, { he: 'מודעה כזאת בחינם: hakelim.com/mohel/hazmana', ru: 'Такое объявление бесплатно: hakelim.com/mohel/ru/hazmana', en: 'Free notice like this: hakelim.com/mohel/en/hazmana', fr: 'Affiche gratuite comme celle-ci\u00a0: hakelim.com/mohel/fr/hazmana' }), W / 2, PH - (th.creditY ? H - th.creditY : 92)); // אותו מרחק מהמסגרת כמו בתמונה
+    ctx.fillText(TL(d, { he: 'הוכן בחינם במיזם הכלים של גילעד רחמים · hakelim.com', ru: 'Такое объявление бесплатно: hakelim.com/mohel/ru/hazmana', en: 'Free notice like this: hakelim.com/mohel/en/hazmana', fr: 'Affiche gratuite comme celle-ci\u00a0: hakelim.com/mohel/fr/hazmana' }), W / 2, PH - (th.creditY ? H - th.creditY : 92)); // אותו מרחק מהמסגרת כמו בתמונה
     ctx.globalAlpha = 1;
     return { x: qx - 16, y: qy - 16, w: qs + 32, h: qs + 32 };
   }
@@ -741,11 +798,17 @@
       $('#r-bl').placeholder = K.bless; $('#gb-bl').placeholder = K.bless;
       $('label[for=r-bl]').firstChild.textContent = 'ברכה ' + K.baby + ' ';
       $('#gb-form h3').textContent = 'ברכה ' + K.baby;
-      $('#hz-rsvp .privacy').firstChild.textContent = 'השם והתשובה נראים רק למשפחה, ונמחקים מעצמם 30 יום אחרי השמחה. ';
-      var cr = $('.hz-credit'); if (cr) { cr.firstChild.textContent = 'רוצים הודעה כזאת לשמחה שלכם? '; cr.querySelector('a').href = '/mohel/hazmana/?k=' + K.slug + '&utm_source=guest&utm_medium=hazmana'; }
+      $('#hz-rsvp .privacy').firstChild.textContent = 'השם והתשובה נראים רק למשפחה. הם, פרטי השמחה ותמונת ההזמנה נמחקים מעצמם 30 יום אחרי השמחה. ';
+      var cr = $('.hz-credit'); if (cr) { cr.firstChild.textContent = 'הזמנה זו נבנתה בחינם במיזם הכלים של גילעד רחמים, מיזם חסד בלי כוונת רווח. '; cr.querySelector('a').href = '/mohel/hazmana/?k=' + K.slug + '&utm_source=guest&utm_medium=hazmana'; }
     }
     if (after) { $('#hz-after').hidden = false; ['#g-nav', '#g-gcal', '#g-ics'].forEach(function (s) { $(s).hidden = true; }); ev('hazmana_guest_after', { kind: K.slug }); }
-    fontsReady.then(function () { draw(gc, gd); });
+    var pic = srv && srv.img;
+    if (pic && !pic.auto) { // תמונה שהועלתה ידנית מוצגת כמו שהיא; אחרת מציירים מהפרטים העדכניים
+      var im = new Image(); im.alt = gc.getAttribute('aria-label'); im.width = pic.w; im.height = pic.h;
+      im.style.cssText = 'width:100%;height:auto;display:block;border-radius:14px';
+      im.onerror = function () { im.replaceWith(gc); draw(gc, gd); };
+      im.src = API + '/img/' + new URLSearchParams(location.search).get('e') + '.jpg?v=' + pic.v; gc.replaceWith(im);
+    } else fontsReady.then(function () { draw(gc, gd); });
     if (gd.pl || gd.ad) { $('#g-waze').href = wazeUrl(gd); $('#g-maps').href = mapsUrl(gd); } else { $('#g-nav').hidden = true; }
     $('#g-gcal').href = gcalUrl(gd);
     $('#g-ics').href = icsData(gd);
@@ -833,6 +896,18 @@
   // המחולל
   // =========================================================
   var form = $('#hz-form');
+  // שורת הסבר מתחת לשדה הכתובת (לפי שפת הדף)
+  (function () {
+    var ad = form && form.elements['ad'];
+    if (!ad) return;
+    var lg = (document.documentElement.getAttribute('lang') || 'he').slice(0, 2), p = document.createElement('p');
+    p.className = 'note';
+    p.textContent = { he: 'למיקום מדויק: ב-Waze בוחרים את המקום, „שיתוף”, „העתקה”, ומדביקים כאן.',
+      en: 'For an exact location: in Waze choose the place, tap Share, then Copy, and paste it here.',
+      fr: 'Pour un lieu précis : dans Waze, choisissez l’endroit, « Partager », « Copier », puis collez ici.',
+      ru: 'Для точного адреса: в Waze выберите место, «Поделиться», «Копировать» и вставьте сюда.' }[lg] || '';
+    if (p.textContent) ad.parentNode.appendChild(p);
+  })();
   if (!form) return;
   var big = $('#hz-canvas');
   var data = {};
@@ -883,58 +958,58 @@
   var UI = {
     brit: ['תאריך הברית', 'שעת הברית', 'תפילה לפני הברית', 'הזמנה לברית מילה, בחינם ותוך דקה',
       'השאירו שם וטלפון, ותקבלו את ההזמנה: תמונה, טקסט לווטסאפ וקישור לאורחים. במתנה תקבלו גם את המדריך להורים לקראת הברית.',
-      'תודה! המדריך להורים מחכה לכם למטה.', 'לתאם את הברית עם גילעד', 'סעודת מצווה אחרי הברית',
+      'תודה! המדריך להורים מחכה לכם למטה.', 'לתאם את הברית עם גילעד רחמים', 'סעודת מצווה אחרי הברית',
       'ממלאים מתי ואיפה, בוחרים עיצוב, ושולחים לכל המשפחה בווטסאפ. בלי תשלום. משאירים פרטים פעם אחת, ומקבלים במתנה גם את המדריך להורים לקראת הברית.'],
     zeved: ['תאריך זבד הבת', 'שעת הקידוש או הסעודה', 'תפילה וקריאת השם לפני', 'הזמנה לזבד הבת, בחינם ותוך דקה',
       'השאירו שם וטלפון, ותקבלו את ההזמנה: תמונה, טקסט לווטסאפ וקישור לאורחים עם ניווט, יומן ואישורי הגעה.',
-      'תודה! ההזמנה שלכם מוכנה.', 'להכיר את גילעד, מוהל בירושלים', 'קידוש וסעודה אחרי התפילה',
+      'תודה! ההזמנה שלכם מוכנה.', 'להכיר את גילעד רחמים, מוהל בירושלים', 'קידוש וסעודה אחרי התפילה',
       'ממלאים מתי ואיפה, בוחרים עיצוב, ושולחים לכל המשפחה בווטסאפ. בלי תשלום. משאירים פרטים פעם אחת, ומקבלים את ההזמנה, קישור לאורחים ואישורי הגעה.'],
     pidyon: ['תאריך הפדיון', 'שעת הפדיון', 'תפילה לפני הפדיון', 'הזמנה לפדיון הבן, בחינם ותוך דקה',
       'השאירו שם וטלפון, ותקבלו את ההזמנה: תמונה, טקסט לווטסאפ וקישור לאורחים. במתנה תקבלו גם את המדריך להורים, עם הפרק על פדיון הבן.',
-      'תודה! המדריך להורים מחכה לכם למטה.', 'שאלה על הפדיון? גילעד בווטסאפ', 'סעודת מצווה אחרי הפדיון',
+      'תודה! המדריך להורים מחכה לכם למטה.', 'שאלה על הפדיון? גילעד רחמים בווטסאפ', 'סעודת מצווה אחרי הפדיון',
       'ממלאים מתי ואיפה, בוחרים עיצוב, ושולחים לכל המשפחה בווטסאפ. בלי תשלום. משאירים פרטים פעם אחת, ומקבלים במתנה גם את המדריך להורים, עם הפרק על פדיון הבן.']
   };
   var UI_X = {
     ru: {
       brit: ['Дата брит-милы', 'Время брит-милы', 'Молитва перед брит-милой', 'Приглашение на брит милу – бесплатно и за минуту',
         'Оставьте имя и телефон – и получите приглашение: картинку, текст для WhatsApp и ссылку для гостей. В подарок – руководство для родителей перед брит-милой (на иврите).',
-        'Спасибо! Руководство для родителей ждёт вас ниже.', 'Договориться о брит-миле с Гиладом', 'Сеуда мицва после брит-милы',
+        'Спасибо! Руководство для родителей ждёт вас ниже.', 'Договориться о брит-миле с Гиладом Рахамимом', 'Сеуда мицва после брит-милы',
         'Укажите, когда и где, выберите оформление и отправьте всей семье в WhatsApp. Бесплатно и без регистрации: данные оставляете один раз и получаете в подарок руководство для родителей.'],
       zeved: ['Дата зевед а-бат', 'Время кидуша или трапезы', 'Молитва и наречение имени перед этим', 'Приглашение на зевед а-бат – бесплатно и за минуту',
         'Оставьте имя и телефон – и получите приглашение: картинку, текст для WhatsApp и ссылку для гостей с маршрутом, календарём и подтверждениями.',
-        'Спасибо! Ваше приглашение готово.', 'Познакомиться с Гиладом, моэлем в Иерусалиме', 'Кидуш и трапеза после молитвы',
+        'Спасибо! Ваше приглашение готово.', 'Познакомиться с Гиладом Рахамимом, моэлем в Иерусалиме', 'Кидуш и трапеза после молитвы',
         'Укажите, когда и где, выберите оформление и отправьте всей семье в WhatsApp. Бесплатно: данные оставляете один раз и получаете приглашение, ссылку для гостей и подтверждения прихода.'],
       pidyon: ['Дата пидьона', 'Время пидьона', 'Молитва перед пидьоном', 'Приглашение на пидьон а-бен – бесплатно и за минуту',
         'Оставьте имя и телефон – и получите приглашение: картинку, текст для WhatsApp и ссылку для гостей. В подарок – руководство для родителей с главой о пидьон а-бен (на иврите).',
-        'Спасибо! Руководство для родителей ждёт вас ниже.', 'Вопрос о пидьоне? Гилад в WhatsApp', 'Сеуда мицва после пидьона',
+        'Спасибо! Руководство для родителей ждёт вас ниже.', 'Вопрос о пидьоне? Гилад Рахамим в WhatsApp', 'Сеуда мицва после пидьона',
         'Укажите, когда и где, выберите оформление и отправьте всей семье в WhatsApp. Бесплатно: данные оставляете один раз и получаете в подарок руководство для родителей с главой о пидьон а-бен.']
     },
     en: {
       brit: ['Date of the brit', 'Time of the brit', 'Prayers before the brit', 'Free Bris Invitation Maker – Ready in a Minute',
         'Leave your name and phone and get the invitation: an image, WhatsApp text and a guest link. As a gift you also get the parents\' guide to the brit (in Hebrew).',
-        'Thank you! The parents\' guide is waiting for you below.', 'Book the brit with Gilad', 'Seudat mitzvah after the brit',
+        'Thank you! The parents\' guide is waiting for you below.', 'Book the brit with Gilad Rachamim', 'Seudat mitzvah after the brit',
         'Fill in when and where, pick a design and send it to the whole family on WhatsApp. Free, no sign-up: leave your details once and get the parents\' guide as a gift.'],
       zeved: ['Date of the Zeved Habat', 'Time of the Kiddush or meal', 'Prayers and naming before', 'Zeved Habat Invitation – Free, Ready in a Minute',
         'Leave your name and phone and get the invitation: an image, WhatsApp text and a guest link with directions, calendar and RSVPs.',
-        'Thank you! Your invitation is ready.', 'Meet Gilad, a mohel in Jerusalem', 'Kiddush and a meal after the prayers',
+        'Thank you! Your invitation is ready.', 'Meet Gilad Rachamim, a mohel in Jerusalem', 'Kiddush and a meal after the prayers',
         'Fill in when and where, pick a design and send it to the whole family on WhatsApp. Free: leave your details once and get the invitation, a guest link and RSVPs.'],
       pidyon: ['Date of the pidyon', 'Time of the pidyon', 'Prayers before the pidyon', 'Pidyon Haben Invitation – Free, Ready in a Minute',
         'Leave your name and phone and get the invitation: an image, WhatsApp text and a guest link. As a gift you also get the parents\' guide with its chapter on pidyon haben (in Hebrew).',
-        'Thank you! The parents\' guide is waiting for you below.', 'Question about the pidyon? Gilad on WhatsApp', 'Seudat mitzvah after the pidyon',
+        'Thank you! The parents\' guide is waiting for you below.', 'Question about the pidyon? Gilad Rachamim on WhatsApp', 'Seudat mitzvah after the pidyon',
         'Fill in when and where, pick a design and send it to the whole family on WhatsApp. Free: leave your details once and get the parents\' guide with its chapter on pidyon haben.']
     },
     fr: {
       brit: ['Date de la brit', 'Heure de la brit', 'Office avant la brit', 'Invitation brit mila gratuite, prête en une minute',
         'Laissez votre nom et votre téléphone et recevez l’invitation\u00a0: une image, un texte pour WhatsApp et un lien pour les invités. En cadeau, vous recevez aussi le guide des parents pour la brit (en hébreu).',
-        'Merci\u00a0! Le guide des parents vous attend ci-dessous.', 'Réserver la brit avec Gilad', 'Séoudat mitsva après la brit',
+        'Merci\u00a0! Le guide des parents vous attend ci-dessous.', 'Réserver la brit avec Gilad Rachamim', 'Séoudat mitsva après la brit',
         'Indiquez quand et où, choisissez un modèle et envoyez à toute la famille sur WhatsApp. Gratuit, sans inscription\u00a0: laissez vos coordonnées une seule fois et recevez en cadeau le guide des parents.'],
       zeved: ['Date du Zeved Habat', 'Heure du Kiddouch ou du repas', 'Office et attribution du prénom avant', 'Invitation Zeved Habat gratuite, en une minute',
         'Laissez votre nom et votre téléphone et recevez l’invitation\u00a0: une image, un texte pour WhatsApp et un lien pour les invités avec itinéraire, agenda et confirmations de présence.',
-        'Merci\u00a0! Votre invitation est prête.', 'Faire la connaissance de Gilad, mohel à Jérusalem', 'Kiddouch et repas après la prière',
+        'Merci\u00a0! Votre invitation est prête.', 'Faire la connaissance de Gilad Rachamim, mohel à Jérusalem', 'Kiddouch et repas après la prière',
         'Indiquez quand et où, choisissez un modèle et envoyez à toute la famille sur WhatsApp. Gratuit\u00a0: laissez vos coordonnées une seule fois et recevez l’invitation, un lien pour les invités et les confirmations de présence.'],
       pidyon: ['Date du pidyone', 'Heure du pidyone', 'Office avant le pidyone', 'Invitation Pidyon Haben gratuite, en une minute',
         'Laissez votre nom et votre téléphone et recevez l’invitation\u00a0: une image, un texte pour WhatsApp et un lien pour les invités. En cadeau, vous recevez aussi le guide des parents, avec le chapitre sur le pidyone haben (en hébreu).',
-        'Merci\u00a0! Le guide des parents vous attend ci-dessous.', 'Une question sur le pidyone\u00a0? Gilad sur WhatsApp', 'Séoudat mitsva après le pidyone',
+        'Merci\u00a0! Le guide des parents vous attend ci-dessous.', 'Une question sur le pidyone\u00a0? Gilad Rachamim sur WhatsApp', 'Séoudat mitsva après le pidyone',
         'Indiquez quand et où, choisissez un modèle et envoyez à toute la famille sur WhatsApp. Gratuit\u00a0: laissez vos coordonnées une seule fois et recevez le guide des parents, avec le chapitre sur le pidyone haben.']
     }
   };
@@ -1096,29 +1171,71 @@
     if (data.k === 'zeved') { e.currentTarget.href = '/mohel/?utm_source=hazmana_zeved&utm_medium=hazmana'; return; }
     if (L !== 'he') {
       var wm = L === 'fr'
-        ? (data.k === 'pidyon' ? 'Bonjour Gilad, j’ai préparé sur le site une invitation pour un pidyone haben. J’ai une question\u00a0: '
-          : 'Bonjour Gilad, j’ai préparé sur le site une invitation de brit mila' + (dt ? '\u00a0: ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. J’aimerais organiser la brit avec vous.')
+        ? (data.k === 'pidyon' ? 'Bonjour Gilad Rachamim, j’ai préparé sur le site une invitation pour un pidyone haben. J’ai une question\u00a0: '
+          : 'Bonjour Gilad Rachamim, j’ai préparé sur le site une invitation de brit mila' + (dt ? '\u00a0: ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. J’aimerais organiser la brit avec vous.')
         : L === 'ru'
-        ? (data.k === 'pidyon' ? 'Здравствуйте, Гилад! Я сделал(а) на сайте приглашение на пидьон а-бен. У меня вопрос: '
-          : 'Здравствуйте, Гилад! Я сделал(а) на сайте приглашение на брит-милу' + (dt ? ': ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. Хотел(а) бы договориться с вами о брит-миле.')
-        : (data.k === 'pidyon' ? 'Hello Gilad, I made a pidyon haben invitation on the site. I have a question: '
-          : 'Hello Gilad, I made a bris invitation on the site' + (dt ? ': ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. I would like to arrange the brit with you.');
+        ? (data.k === 'pidyon' ? 'Здравствуйте, Гилад Рахамим! Я сделал(а) на сайте приглашение на пидьон а-бен. У меня вопрос: '
+          : 'Здравствуйте, Гилад Рахамим! Я сделал(а) на сайте приглашение на брит-милу' + (dt ? ': ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. Хотел(а) бы договориться с вами о брит-миле.')
+        : (data.k === 'pidyon' ? 'Hello Gilad Rachamim, I made a pidyon haben invitation on the site. I have a question: '
+          : 'Hello Gilad Rachamim, I made a bris invitation on the site' + (dt ? ': ' + whenText(data) + ', ' + timeText(data) : '') + (data.pl ? ', ' + data.pl.trim() : '') + '. I would like to arrange the brit with you.');
       e.currentTarget.href = 'https://wa.me/' + GILAD_WA + '?text=' + encodeURIComponent(wm);
       return;
     }
-    var msg = data.k === 'pidyon' ? 'שלום גילעד, הכנתי באתר הודעה לפדיון הבן. יש לי שאלה: '
-      : 'שלום גילעד, הכנתי באתר הזמנה לברית' + (dt ? ' ב' + whenText(data).replace(/^ב/, '') + ' ' + timeText(data) : '') + (data.pl ? ', ב' + stripB(data.pl) : '') + '. אשמח לתאם איתך את הברית.';
+    var msg = data.k === 'pidyon' ? 'שלום גילעד רחמים, הכנתי באתר הודעה לפדיון הבן. יש לי שאלה: '
+      : 'שלום גילעד רחמים, הכנתי באתר הזמנה לברית' + (dt ? ' ב' + whenText(data).replace(/^ב/, '') + ' ' + timeText(data) : '') + (data.pl ? ', ב' + stripB(data.pl) : '') + '. אשמח לתאם איתך את הברית.';
     e.currentTarget.href = 'https://wa.me/' + GILAD_WA + '?text=' + encodeURIComponent(msg);
   });
   $('#a-guide').href = GUIDE;
 
+  // תמונת ההזמנה לשרת: JPEG עד 300KB בערך. square: ריבוע עם כל ההזמנה, לתצוגה מקדימה גדולה בווטסאפ
+  function shrink(src, square) {
+    return new Promise(function (ok, no) {
+      var max = square ? 1080 : 1350, q = 0.9;
+      (function step() {
+        var k = Math.min(1, max / Math.max(src.width, src.height)), c = document.createElement('canvas');
+        var w = Math.round(src.width * k), h = Math.round(src.height * k);
+        c.width = square ? Math.max(w, h) : w; c.height = square ? Math.max(w, h) : h;
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        if (square) x.drawImage(src, 2, 2, 1, 1, 0, 0, c.width, c.height); // השוליים בצבע הרקע של ההזמנה
+        x.drawImage(src, Math.round((c.width - w) / 2), Math.round((c.height - h) / 2), w, h);
+        c.toBlob(function (b) {
+          if (!b) return no(new Error('image'));
+          if (b.size <= 300 * 1024 || max <= 700) return ok(b);
+          if (q > 0.72) q -= 0.08; else max = Math.round(max * 0.85);
+          step();
+        }, 'image/jpeg', q);
+      })();
+    });
+  }
+  // העלאה אוטומטית. auto= מסמן תמונה של המחולל: השרת לא דורס איתה תמונה שהועלתה ידנית
+  function uploadPic(base, e, d, lang) {
+    function post(b, og) {
+      return fetch(base + '/ev/' + e.id + '/image?t=' + encodeURIComponent(e.tok) + '&auto=' + lang + og, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); });
+    }
+    return fontsReady.then(function () {
+      var c = document.createElement('canvas'); c.width = 1080; c.height = 1350; draw(c, d);
+      return Promise.all([shrink(c), shrink(c, true)]);
+    }).then(function (b) { return post(b[0], '').then(function (j) { return j.kept ? j : post(b[1], '&og=1'); }); });
+  }
+
   // ---------- אישורי הגעה: יצירת האירוע ב-Worker ועדכונו כשהפרטים משתנים ----------
+  var picBusy = false;
+  function syncPic() {
+    if (!evt || picBusy || evt.sig !== JSON.stringify(pubOf(data)) || evt.pic === evt.sig) return;
+    var e = evt, sig = e.sig; picBusy = true;
+    uploadPic(API, e, data, lgOf(data)).then(function () {
+      picBusy = false;
+      if (evt && evt.id === e.id) { evt.pic = sig; try { localStorage.setItem(EV_STORE, JSON.stringify(evt)); } catch (err) {} }
+      syncPic();
+    }, function () { picBusy = false; });
+  }
   var evBusy = null, evTimer = null;
   function detailsReady() { return data.dt && data.tm && data.pl; }
   function ensureEvent() {
     if (!registered() || !detailsReady() || evBusy) return;
     var sig = JSON.stringify(pubOf(data));
-    if (evt && evt.sig === sig) return;
+    if (evt && evt.sig === sig) { syncPic(); return; }
     var pub = pubOf(data);
     evBusy = (evt ? api('/ev/' + evt.id + '/update?t=' + encodeURIComponent(evt.tok), { d: pub }).then(function () { return evt; })
                   : api('/ev', { d: pub }).then(function (j) { ev('rsvp_create', { style: data.st, kind: data.k }); return { id: j.id, tok: j.tok }; }))
@@ -1126,6 +1243,7 @@
         evt = { id: e.id, tok: e.tok, sig: sig };
         try { localStorage.setItem(EV_STORE, JSON.stringify(evt)); } catch (err) {}
         showRsvpPanel();
+        syncPic();
         if (poster && !acts.hidden) fontsReady.then(function () { drawPoster(poster, data, guestUrl(data)); }); // ה-QR עובר לקישור הקצר
       }, function (err) {
         // אירוע שנמחק (30 יום אחרי הברית) או טוקן לא תקין: מתחילים אירוע חדש

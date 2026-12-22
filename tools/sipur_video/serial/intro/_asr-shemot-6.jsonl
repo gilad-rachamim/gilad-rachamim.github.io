@@ -1,0 +1,4 @@
+{"duration": 5.52, "engine": "runpod ivrit-ai/whisper-large-v3-turbo-ct2"}
+{"start": 0.0, "end": 0.88, "text": "פרשת שמות לילדים,", "words": [{"word": " פרשת", "start": 0.0, "end": 0.42, "probability": 0.998}, {"word": " שמות", "start": 0.42, "end": 0.8, "probability": 1.0}, {"word": " לילדים,", "start": 0.8, "end": 1.3, "probability": 1.0}]}
+{"start": 1.6, "end": 3.02, "text": "סיפור בהמשכים", "words": [{"word": " סיפור", "start": 1.6, "end": 2.3, "probability": 1.0}, {"word": " בהמשכים", "start": 2.3, "end": 3.02, "probability": 1.0}]}
+{"start": 3.66, "end": 5.52, "text": "למה אהרון שמח בליבו?", "words": [{"word": " למה", "start": 3.48, "end": 3.98, "probability": 0.691}, {"word": " אהרון", "start": 3.98, "end": 4.48, "probability": 0.993}, {"word": " שמח", "start": 4.48, "end": 4.98, "probability": 1.0}, {"word": " בליבו?", "start": 4.98, "end": 5.52, "probability": 0.935}]}

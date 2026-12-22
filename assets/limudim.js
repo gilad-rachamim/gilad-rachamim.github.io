@@ -3,6 +3,7 @@
 // הכול רץ בטלפון. הנתונים נשמרים ב-localStorage בלבד, לא נשלחים לשום מקום.
 (function () {
   'use strict';
+  var L10N = function (d) { return d[(document.documentElement.getAttribute('lang') || 'he').slice(0, 2)] || d.he; };
   var $ = function (id) { return document.getElementById(id); };
   function load(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -356,7 +357,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var c = cfgFromForm(), msg = $('mv-st');
-      if (!c.exam) { msg.textContent = 'צריך לבחור את תאריך המבחן.'; return; }
+      if (!c.exam) { msg.textContent = document.documentElement.lang === 'fr' ? 'Choisissez la date de l’examen.' : 'צריך לבחור את תאריך המבחן.'; return; }
       if (!c.topics.length) { msg.textContent = 'צריך לכתוב לפחות נושא אחד, שורה לכל נושא.'; return; }
       if (c.exam <= c.start) { msg.textContent = 'תאריך המבחן צריך להיות אחרי היום שמתחילים.'; return; }
       if (!build(c)) { msg.textContent = 'אין ימי לימוד בין ההתחלה למבחן. אולי לבטל את הדילוג על שישי או שבת?'; return; }
@@ -413,15 +414,15 @@
     function paint() {
       var ms = remaining(), brk = run.phase !== 'focus';
       $('tm-t').textContent = fmt(ms);
-      $('tm-lbl').textContent = brk ? (run.phase === 'long' ? 'הפסקה ארוכה. לקום, לשתות, לזוז' : 'הפסקה. לקום מהכיסא, לנשום') : 'זמן לימוד';
+      $('tm-lbl').textContent = brk ? (run.phase === 'long' ? L10N({ he: 'הפסקה ארוכה. לקום, לשתות, לזוז', en: 'Long break. Stand up, drink, move', fr: 'Longue pause. Levez-vous, buvez, bougez' }) : L10N({ he: 'הפסקה. לקום מהכיסא, לנשום', en: 'Break. Get up from your chair and breathe', fr: 'Pause. Levez-vous de la chaise, respirez' })) : L10N({ he: 'זמן לימוד', en: 'Study time', fr: 'Temps d\'étude' });
       $('tm-whyshow').textContent = brk ? '' : (cfg.why ? '"' + cfg.why + '"' : '');
       clock.classList.toggle('brk', brk);
       $('tm-ring').style.width = (100 - ms * 100 / phaseLen(run.phase)) + '%';
-      $('tm-go').textContent = run.running ? 'הפסקה רגעית ⏸' : (ms < phaseLen(run.phase) ? 'להמשיך ▶' : brk ? 'להתחיל הפסקה ▶' : 'להתחיל ללמוד ▶');
+      $('tm-go').textContent = run.running ? L10N({ he: 'הפסקה רגעית ⏸', en: 'Quick pause ⏸', fr: 'Petite pause ⏸' }) : (ms < phaseLen(run.phase) ? L10N({ he: 'להמשיך ▶', en: 'Resume ▶', fr: 'Reprendre ▶' }) : brk ? L10N({ he: 'להתחיל הפסקה ▶', en: 'Start break ▶', fr: 'Commencer la pause ▶' }) : L10N({ he: 'להתחיל ללמוד ▶', en: 'Start studying ▶', fr: 'Commencer à étudier ▶' }));
       var dots = '', r = run.round % 4; for (var i = 0; i < 4; i++) dots += '<i class="' + (i < r ? 'on' : '') + '"></i>';
       $('tm-dots').innerHTML = dots;
       // הכותרת של הדף (מה שגוגל רואה) נשארת כמו שהיא; רק בזמן שהטיימר רץ מוצג בה הזמן
-      if (run.running) { document.title = fmt(ms) + ' · טיימר למידה'; titled = true; } else if (titled) { document.title = baseTitle; titled = false; }
+      if (run.running) { document.title = fmt(ms) + L10N({ he: ' · טיימר למידה', en: ' · study timer', fr: ' · minuteur d\'étude' }); titled = true; } else if (titled) { document.title = baseTitle; titled = false; }
     }
     function logStats() {
       var lg = load(LOG, {}), t = today(), tt = lg[t] || { m: 0, n: 0 }, wk = 0;
@@ -443,8 +444,8 @@
       if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       var opt = { body: text, icon: '/assets/icon-limudim-192.png', tag: 'limudim-timer', renotify: true, vibrate: [300, 150, 300] };
-      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.showNotification('טיימר למידה', opt); else new Notification('טיימר למידה', opt); }).catch(function () {});
-      else try { new Notification('טיימר למידה', opt); } catch (e) {}
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.showNotification(L10N({ he: 'טיימר למידה', en: 'Study timer', fr: 'Minuteur d\'étude' }), opt); else new Notification(L10N({ he: 'טיימר למידה', en: 'Study timer', fr: 'Minuteur d\'étude' }), opt); }).catch(function () {});
+      else try { new Notification(L10N({ he: 'טיימר למידה', en: 'Study timer', fr: 'Minuteur d\'étude' }), opt); } catch (e) {}
     }
     function setWake(on) {
       if (on && cfg.wake && 'wakeLock' in navigator && document.visibilityState === 'visible') {
@@ -472,12 +473,12 @@
         var lg = load(LOG, {}), t = today(); lg[t] = lg[t] || { m: 0, n: 0 }; lg[t].m += Math.round(phaseLen('focus') / 60000); lg[t].n++; save(LOG, lg);
         used('timer', { action: 'focus_done', mins: Math.round(phaseLen('focus') / 60000) });
         // התקדמות יומית: סבב לימוד שהסתיים = יום של לימוד (assets/hitkadmut.js)
-        if (window.HK) HK.done('timer', { el: $('tm-hk'), title: 'עוד סבב לימוד ✓ כל הכבוד!', help: 'טיימר הלימוד כאן בחינם ובלי פרסומות', share: 'למדתי היום עם טיימר הלימוד: 25 דקות ריכוז והפסקה קטנה. בחינם:' });
+        if (window.HK) HK.done('timer', { el: $('tm-hk'), title: L10N({ he: 'עוד סבב לימוד ✓ כל הכבוד!', en: 'One more study round ✓ Well done!', fr: 'Un cycle d\'étude de plus ✓ Bravo !' }), help: L10N({ he: 'טיימר הלימוד כאן בחינם ובלי פרסומות', en: 'The study timer is here, free and without ads', fr: 'Le minuteur d\'étude est ici gratuit et sans publicité' }), share: L10N({ he: 'למדתי היום עם טיימר הלימוד: 25 דקות ריכוז והפסקה קטנה. בחינם:', en: 'I studied today with the study timer: 25 minutes of focus and a short break. Free:', fr: 'J\'ai étudié aujourd\'hui avec le minuteur d\'étude : 25 minutes de concentration et une petite pause. Gratuit :' }) });
         run.phase = run.round % 4 === 0 ? 'long' : 'break';
       } else run.phase = 'focus';
       run.left = phaseLen(run.phase);
       chime();
-      notify(was === 'focus' ? 'כל הכבוד! עכשיו הפסקה של ' + Math.round(run.left / 60000) + ' דקות.' : 'ההפסקה נגמרה. חוזרים ללמוד' + (cfg.why ? ': ' + cfg.why : '.'));
+      notify(was === 'focus' ? L10N({ he: 'כל הכבוד! עכשיו הפסקה של ', en: 'Well done! Now a break of ', fr: 'Bravo ! Maintenant, une pause de ' }) + Math.round(run.left / 60000) + L10N({ he: ' דקות.', en: ' minutes.', fr: ' minutes.' }) : L10N({ he: 'ההפסקה נגמרה. חוזרים ללמוד', en: 'Break is over. Back to studying', fr: 'La pause est finie. On reprend l\'étude' }) + (cfg.why ? ': ' + cfg.why : '.'));
       var autoGo = cfg.auto || was === 'focus';
       run.running = false;
       if (autoGo) startRun(); else { setNoise(false); setWake(false); }
@@ -500,7 +501,7 @@
     });
     $('tm-reset').addEventListener('click', function () { setNoise(false); setWake(false); run = fresh(); persist(); paint(); });
     $('tm-skip').addEventListener('click', function () {
-      if (run.phase === 'focus' && !confirm('לדלג להפסקה עכשיו? הסבב לא ייספר.')) return;
+      if (run.phase === 'focus' && !confirm(L10N({ he: 'לדלג להפסקה עכשיו? הסבב לא ייספר.', en: 'Skip to the break now? This round will not be counted.', fr: 'Passer à la pause maintenant ? Le cycle ne sera pas compté.' }))) return;
       run.phase = run.phase === 'focus' ? 'break' : 'focus'; run.left = phaseLen(run.phase); var r = run.running; run.running = false; if (r) startRun(); else { setNoise(false); } persist(); paint();
     });
     document.querySelectorAll('[data-mode]').forEach(function (b) {
@@ -524,14 +525,14 @@
     $('tm-noise').addEventListener('change', function () { cfg.noise = this.checked; saveCfg(); setNoise(run.running && run.phase === 'focus'); });
     $('tm-notif').addEventListener('click', function () {
       var b = this;
-      if (!('Notification' in window)) { b.textContent = 'הדפדפן הזה לא תומך בהתראות'; return; }
-      Notification.requestPermission().then(function (p) { b.textContent = p === 'granted' ? 'התראות פעילות ✓' : 'ההתראות חסומות. אפשר לאשר בהגדרות הדפדפן'; });
+      if (!('Notification' in window)) { b.textContent = L10N({ he: 'הדפדפן הזה לא תומך בהתראות', en: 'This browser does not support notifications', fr: 'Ce navigateur ne gère pas les notifications' }); return; }
+      Notification.requestPermission().then(function (p) { b.textContent = p === 'granted' ? L10N({ he: 'התראות פעילות ✓', en: 'Notifications on ✓', fr: 'Notifications activées ✓' }) : L10N({ he: 'ההתראות חסומות. אפשר לאשר בהגדרות הדפדפן', en: 'Notifications are blocked. You can allow them in the browser settings', fr: 'Notifications bloquées. Autorisez-les dans les réglages du navigateur' }); });
     });
-    if ('Notification' in window && Notification.permission === 'granted') $('tm-notif').textContent = 'התראות פעילות ✓';
+    if ('Notification' in window && Notification.permission === 'granted') $('tm-notif').textContent = L10N({ he: 'התראות פעילות ✓', en: 'Notifications on ✓', fr: 'Notifications activées ✓' });
     $('tm-full').addEventListener('click', function () {
       document.body.classList.toggle('focus-mode');
       var on = document.body.classList.contains('focus-mode');
-      this.textContent = on ? 'לצאת ממסך הריכוז' : 'מסך ריכוז (בלי כל השאר)';
+      this.textContent = on ? L10N({ he: 'לצאת ממסך הריכוז', en: 'Leave focus screen', fr: 'Quitter l\'écran de concentration' }) : L10N({ he: 'מסך ריכוז (בלי כל השאר)', en: 'Focus screen (hides everything else)', fr: 'Écran de concentration (sans le reste)' });
       if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
       else if (!on && document.fullscreenElement) document.exitFullscreen().catch(function () {});
       window.scrollTo(0, 0);

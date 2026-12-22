@@ -222,11 +222,16 @@
   function goal() {
     if (document.hidden) return;
     fetch('https://kelim-chaluka.gilad4049.workers.dev/b/h6rsbwr2').then(function (r) { return r.json(); }).then(function (r) {
-      var done = r.s.done || 0;
-      var target = [50, 150, 300, 600, 1000, 2500, 5000].filter(function (n) { return n > done; })[0] || done + 1000;
-      left = target - done;
-      extra.querySelector('[data-goal]').innerHTML = '🎯 נלמדו השבוע <b>' + done + '</b> מתוך יעד של <b>' + target + '</b> חלקים';
-      extra.querySelector('.ch-bar i').style.width = Math.max(2, Math.round(done / target * 100)) + '%';
+      // נטו: רק חלקים שכרגע במצב "נלקח" או "נלמד" השבוע; חלק שהוחזר חוזר לפנוי ויורד מהספירה (השרת מוחק אותו)
+      var net = r.s.taken || 0;
+      // היעד נקבע פעם אחת בשבוע לפי הנטו שנמדד (25 ומעלה: 100, מתחת: 70); שבוע שלא ברשימה ממשיך ביעד האחרון, בלי להעלות מעצמו
+      var TARGETS = { '2026-12-13': 100 }, wk = Object.keys(TARGETS).sort().filter(function (k) { return k <= r.s.week; }).pop() || '2026-12-13';
+      var target = TARGETS[wk], siyum = Math.floor(net / target), cur = net - siyum * target;
+      left = target - cur;
+      var ORD = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי'], nm = function (i) { return ORD[i - 1] || i; };
+      extra.querySelector('[data-goal]').innerHTML = (siyum ? '🎉 <b>סיום ' + nm(siyum) + ' הושלם! מתחילים סיום ' + nm(siyum + 1) + '</b><br>' : '') +
+        '🎯 נלקחו ונלמדו השבוע <b>' + (siyum ? cur : net) + '</b> מתוך יעד של <b>' + target + '</b> חלקים' + (siyum ? ' בסיום ה' + nm(siyum + 1) : '');
+      extra.querySelector('.ch-bar i').style.width = Math.max(2, Math.round(cur / target * 100)) + '%';
       clock();
     }).catch(function () { if (left === null) extra.querySelector('.tz-goal').hidden = true; });
   }

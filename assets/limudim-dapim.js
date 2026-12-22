@@ -289,7 +289,7 @@
   function linkOf(cfg, title) { var q = ownEnc(cfg.q); return BASE + '?d=' + encodeURIComponent(encode(cfg)) + (title ? '&c=' + encodeURIComponent(title) : '') + (q ? '&q=' + q : ''); }
   var KIND = { h: 'דף הקנייה', z: 'דף חזרה' };
   // ---------- קישור קצר: /k/#קוד במקום קישור של אלפי תווים (כשיש שאלות של המורה) ----------
-  var SAPI = (function () { try { var o = localStorage.getItem('dapim-api'); if (o) return o; } catch (e) {} return 'https://kartis.gilad4049.workers.dev'; })();
+  var SAPI = (function () { try { var o = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?localStorage.getItem('dapim-api'):null); if (o) return o; } catch (e) {} return 'https://kartis.gilad4049.workers.dev'; })();
   var SHORT = BASE.replace(/limudim\/dapim\/$/, '') + 'k/#';
   function b64u(str) { var b = new TextEncoder().encode(str), bin = ''; b.forEach(function (c) { bin += String.fromCharCode(c); }); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function unb64u(str) { var bin = atob(String(str).replace(/-/g, '+').replace(/_/g, '/')), b = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return new TextDecoder().decode(b); }
@@ -853,7 +853,7 @@
     $('dp-ai-t').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); aiShow(); } });
     $('dp-ai-res').addEventListener('click', function (e) { var b = e.target.closest('[data-ai]'); if (b) aiApply(aiLast[+b.dataset.ai]); });
     // ---------- "דף לפי התיאור": תיאור מפורט -> השרת בונה את הדף מבלוקים ----------
-    var POTER = (function () { try { var o = localStorage.getItem('poter-api'); if (o) return o; } catch (e) {} return 'https://limudim-poter.gilad4049.workers.dev'; })();
+    var POTER = (function () { try { var o = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?localStorage.getItem('poter-api'):null); if (o) return o; } catch (e) {} return 'https://limudim-poter.gilad4049.workers.dev'; })();
     var DKEY = 'limudim-dapim-daf', aiDoc = null, aiOn = false, aiReq = 0, aiBase = '', aiHist = [], aiFixed = '';
     function detailed(s) { // תיאור של מבנה (מה קודם, מה מסבירים, אילו תרגילים) -> דף מדויק. בקשה קצרה וכללית -> המחולל הרגיל
       var mk = ['אחר כך', 'אחרי זה', 'ואז', 'מתחילים', 'בסוף', 'סיכום', 'טבלת ערכים', 'שרטוט', 'לשרטט', 'להסביר', 'הסבר', 'דוגמאות', 'להדגיש', 'מדגישים', 'קודם', 'חלק ', 'סעיף', 'שלב', 'מכונה', 'להציב', 'מציבים', 'להשלמה', 'משימה', 'תרגילי', 'למידה עצמית'];
@@ -1035,7 +1035,7 @@
       var b = $(q[0] + '-wa'); if (!b) return;
       b.addEventListener('click', function () {
         var txt = $(q[0]).value.trim();
-        b.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('שלום גילעד, ' + q[1] + ':\n' + (txt || '...'));
+        b.href = 'https://wa.me/972584049049?text=' + encodeURIComponent('שלום גילעד רחמים, ' + q[1] + ':\n' + (txt || '...'));
         used(q[0] === 'dp-idea' ? 'idea' : 'personal_tool');
       });
     });

@@ -1,0 +1,154 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "negishut_ani_lo_robot_en",
+ "title": "Captcha accessibility: “I’m not a robot” without sight | Gilad Rachamim’s tools project",
+ "description": "Captcha accessibility for blind users: screen reader steps for audio challenges, iPhone auto verification, hCaptcha, a practice area and a letter. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/negishut-robot.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I pass “I’m not a robot” verification without sight?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Reach the box with the Tab key and check it with Space (on a phone: swipe to the box and double-tap). If a picture challenge opens, choose the audio challenge (headphones icon), press Play, type the digits you hear and press Enter.\"}}, {\"@type\": \"Question\", \"name\": \"Why does Google think I’m a robot?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"According to Google, the message appears when the network you are using looks like it is sending automated traffic: a VPN, a shared network, malware or your internet provider. It does not mean you did anything wrong.\"}}, {\"@type\": \"Question\", \"name\": \"There is no audio button in my challenge. What can I do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not every site has an audio challenge. You can ask a family member for help, call the organization’s service line and ask to complete the action by phone, and send the accessibility coordinator the ready-made letter on this page.\"}}, {\"@type\": \"Question\", \"name\": \"How do I replay the audio challenge I heard?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Inside the challenge’s text box, press R to hear it again from the start. There is also a button for a different audio challenge.\"}}, {\"@type\": \"Question\", \"name\": \"Does reCAPTCHA work with a screen reader?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. According to Google it works with ChromeVox, JAWS, NVDA and VoiceOver, and announces status changes such as “You are verified”.\"}}, {\"@type\": \"Question\", \"name\": \"The audio won’t play. What can I do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Google suggests downloading the file through the link in the challenge. If your screen reader does not enter forms mode, force it into forms mode.\"}}, {\"@type\": \"Question\", \"name\": \"What is “Automatic Verification” on iPhone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"An Apple feature that identifies you on websites and apps that support it, so you don’t have to solve CAPTCHAs. It is on by default. Check it in Settings, your name, Sign-In & Security.\"}}, {\"@type\": \"Question\", \"name\": \"Can I solve verification with an extension or automated service?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"We don’t recommend it. Extensions and services that solve verification in place of a person break the sites’ terms of use and are unreliable. The routes described here are the official, accessible ones.\"}}, {\"@type\": \"Question\", \"name\": \"What is hCaptcha, and how do I pass it without sight?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is an alternative to reCAPTCHA. Sites that have turned it on offer a text-based “Accessibility Challenge” in the widget menu. You can also sign up for accessibility access with hCaptcha and get an encrypted cookie that lets you pass without a visual challenge.\"}}, {\"@type\": \"Question\", \"name\": \"What should I do when Cloudflare says “Verifying you are human”?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Usually there is nothing to solve. According to Cloudflare, the widget can be a checkbox, non-interactive or invisible. If you are stuck on a particular site, contact it using the ready-made letter.\"}}, {\"@type\": \"Question\", \"name\": \"Does a website have to offer an accessible alternative?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"According to Kol-Zchut, websites serving the public in Israel must be accessible under Israeli Standard 5568 Part 1. Someone who runs into an accessibility failure can notify the organization, and it must fix it within 60 days. This is general information, not legal advice.\"}}, {\"@type\": \"Question\", \"name\": \"How do I contact a website’s accessibility coordinator?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Look for the site’s accessibility statement (usually at the bottom of the page), which includes the contact details. You can use the ready-made letter on this page, copy it, or send it by email or WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Does this page save or send my letter or answers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Everything runs in your browser only; nothing is sent to us or saved.\"}}]}</script>",
+ "foot": "<script src=\"/assets/negishut-robot-core-en.js\" defer></script><script src=\"/assets/negishut-robot-en.js\" defer></script>",
+ "og_title": "Captcha accessibility: a free guide for blind users",
+ "priority": "0.9",
+ "crumbs": [
+  [
+   "Accessibility Statement",
+   "/kelim/en/negishut/"
+  ],
+  [
+   "I’m not a robot",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Captcha accessibility: passing “I’m not a robot” without sight</h1>
+  <p class="sub">Stuck on “I’m not a robot”, a picture challenge or a block message? Get exact steps for your screen reader, practice without pressure and prepare a ready-made letter to the site’s accessibility coordinator. Free, no sign-up and no ads.</p>
+</header>
+<div class="tool" id="nr-app">
+  <p class="nr-safe">This page does not solve verification for you and does not bypass it. It shows the official, accessible routes that already exist and helps you ask for an alternative when there is none. All details were checked against the official help pages. Last checked: November 23, 2026.</p>
+
+  <section class="nr-card" aria-labelledby="nr-wiz-h">
+    <h2 id="nr-wiz-h">What to do now</h2>
+    <p class="nr-lead">Answer two questions and the matching steps appear below. You don’t need to know what the verification is called.</p>
+    <fieldset class="nr-fs">
+      <legend>1. Which device are you using?</legend>
+      <label class="nr-opt"><input type="radio" name="nr-dev" value="win"> Windows computer (NVDA or JAWS)</label>
+      <label class="nr-opt"><input type="radio" name="nr-dev" value="mac"> Mac computer (VoiceOver)</label>
+      <label class="nr-opt"><input type="radio" name="nr-dev" value="ios"> iPhone or iPad (VoiceOver)</label>
+      <label class="nr-opt"><input type="radio" name="nr-dev" value="and"> Android phone (TalkBack)</label>
+    </fieldset>
+    <fieldset class="nr-fs">
+      <legend>2. What is happening on the screen?</legend>
+      <label class="nr-opt"><input type="radio" name="nr-sit" value="box"> You hear “I’m not a robot” or “recaptcha” and there is a checkbox</label>
+      <label class="nr-opt"><input type="radio" name="nr-sit" value="img"> A picture challenge opened (“Select all images...”)</label>
+      <label class="nr-opt"><input type="radio" name="nr-sit" value="blk"> A message about unusual traffic or “Your computer is sending automated queries”</label>
+      <label class="nr-opt"><input type="radio" name="nr-sit" value="hc"> The verification is from hCaptcha</label>
+      <label class="nr-opt"><input type="radio" name="nr-sit" value="cf"> Cloudflare’s “Verifying you are human”</label>
+      <label class="nr-opt"><input type="radio" name="nr-sit" value="stk"> Dragging a piece, rotating an image, or no audio button</label>
+    </fieldset>
+    <div id="nr-out" class="nr-out" aria-live="polite" tabindex="-1"><p>Choose a device and what is happening, and the steps will appear here.</p></div>
+    <p>Can’t access the page? Call the free tools phone line <a href="tel:0772253345" dir="ltr">077-2253345</a>, press 5 and then 1, and listen to the steps read aloud (in Hebrew). No sign-up.</p>
+  </section>
+
+  <section class="nr-card" aria-labelledby="nr-pr-h">
+    <h2 id="nr-pr-h">Practice area</h2>
+    <p class="nr-lead"><b>This is practice only, not real verification.</b> The design here is deliberately different from what you will see on websites. The goal is to learn the keystrokes or gestures, with no pressure and no account.</p>
+    <h3>Step A: the checkbox</h3>
+    <div id="nr-cb" class="nr-cb" role="checkbox" aria-checked="false" tabindex="0" aria-labelledby="nr-cb-l"><span class="nr-cb-box" aria-hidden="true"></span><span id="nr-cb-l">Practice: I’m not a robot</span></div>
+    <p class="nr-hint">Reach the box with Tab (on a phone: swipe right until it is read out) and check it with Space (on a phone: double-tap).</p>
+    <h3>Step B: a practice audio challenge</h3>
+    <p class="nr-hint">The page will read out four digits. Type them and press Enter. While typing you can press <kbd>R</kbd> to hear them again, just like in the real reCAPTCHA challenge.</p>
+    <div class="nr-row">
+      <button type="button" class="btn btn-gold" id="nr-play">Play the challenge</button>
+      <button type="button" class="btn btn-line" id="nr-new">Another challenge</button>
+    </div>
+    <label for="nr-ans">What did you hear? Type four digits</label>
+    <input id="nr-ans" type="text" inputmode="numeric" autocomplete="off" maxlength="4" dir="ltr">
+    <button type="button" class="btn btn-line" id="nr-verify">Check</button>
+    <p id="nr-pr-msg" class="nr-msg" role="status" aria-live="polite"></p>
+    <details class="nr-det" data-noread><summary>I have no sound, or I want to see the digits</summary><p>The current digits: <span id="nr-show" dir="ltr"></span></p></details>
+  </section>
+
+  <section class="nr-card" aria-labelledby="nr-lt-h">
+    <h2 id="nr-lt-h">A ready-made letter to the accessibility coordinator</h2>
+    <p class="nr-lead">When a site really does block you and there is no alternative, you can ask for one. Fill in two or three fields and get a polite letter. Nothing is sent to us or saved.</p>
+    <label for="nr-site">Name of the website or organization</label>
+    <input id="nr-site" type="text" autocomplete="off" placeholder="For example: the name of your bank or health fund">
+    <label for="nr-what">What happened</label>
+    <select id="nr-what">
+      <option value="img">A picture challenge with no alternative that works with a screen reader</option>
+      <option value="aud">The audio challenge is blocked and I cannot continue</option>
+      <option value="slid">A verification that requires dragging a piece or rotating an image</option>
+      <option value="loop">The verification keeps coming back and won’t let me continue</option>
+    </select>
+    <label for="nr-name">Your name (optional)</label>
+    <input id="nr-name" type="text" autocomplete="off">
+    <label for="nr-letter">The letter (you can edit it)</label>
+    <textarea id="nr-letter" rows="11"></textarea>
+    <div class="nr-row">
+      <button type="button" class="btn btn-gold" id="nr-copy">Copy the letter</button>
+      <a class="btn btn-line" id="nr-mail" href="#">Open in email</a>
+      <a class="btn btn-line" id="nr-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+    </div>
+    <p id="nr-lt-msg" class="nr-msg" role="status" aria-live="polite"></p>
+    <p class="nr-hint">The accessibility coordinator’s details are usually in the site’s accessibility statement, at the bottom of the page. This is general information, not legal advice.</p>
+  </section>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">What is “I’m not a robot” verification, and why does it stop blind users</h2>
+  <p>“I’m not a robot” verification (technically a CAPTCHA; on many sites, Google’s reCAPTCHA) is meant to tell a person apart from automated software. According to Google’s help page, it is a test that is easy for humans and hard for software. The problem starts when the test is visual: someone who cannot see it needs an alternative, and there is not always one, or it does not work. This page was built for you: it does not solve the verification for you, but shows the official, accessible routes, gives you a place to practice and helps you ask for an alternative when a site blocks you.</p>
+  <h3>The easiest way: the checkbox</h3>
+  <p>Most sites show a single checkbox. According to Google, checking it is enough, and if a green check mark appears you have passed. reCAPTCHA works with the major screen readers: ChromeVox, JAWS, NVDA and VoiceOver, and it announces status changes to the screen reader, for example “You are verified”. Reach the box with the Tab key and check it with Space. On a phone, swipe until the box is read out and double-tap.</p>
+  <h3>The reCAPTCHA audio challenge, step by step</h3>
+  <p>If a visual challenge opens, look for the audio challenge button (a headphones icon), press it and then Play. Type the digits you hear into the text box and press Enter or “Verify”. If focus did not move to the box, press Tab. According to Google, inside the text box you can press R to hear it again from the start, and there is a button for a new challenge. A wrong answer brings a new challenge, and a correct one closes it and checks the box. This route works without anyone’s help, and it is the most important one to know.</p>
+  <h3>What to do when the audio won’t play or focus jumps away</h3>
+  <p>Google suggests downloading the file through the link in the challenge if the audio does not play. If your screen reader does not enter forms mode, turn on its function that forces forms mode. Another tip from the source: the verification expires after a while, so it is best to complete it last on the form you are filling in.</p>
+  <h3>“Unusual traffic” or “Your computer is sending automated queries”</h3>
+  <p>This isn’t your fault. Google explains that the message appears when the network you are using looks like it is sending automated traffic, even when you are human. Common reasons: a VPN or tunneling service shared with other people, a shared network at a school or business, malware, or an internet provider whose network is flagged. What to do: disconnect or remove the VPN, make sure your browser is supported and JavaScript is on, and contact whoever manages the network or your internet provider. The message usually shows a reCAPTCHA, and solving it removes the message.</p>
+  <h3>iPhone and Mac: “Automatic Verification” that lets you skip CAPTCHAs</h3>
+  <p>According to Apple, if you are signed in to your Apple Account on the device, Automatic Verification identifies you on websites and apps that support it, so you don’t have to solve a CAPTCHA. It is on by default. You can check it on iPhone and iPad: Settings, your name, Sign-In &amp; Security, Automatic Verification. On a Mac: Apple menu, System Settings, your name, the same option. If a CAPTCHA still appears, make sure you are signed in, update the device, and keep in mind that the site may not support the feature.</p>
+  <h3>hCaptcha: there is an official accessibility option</h3>
+  <p>hCaptcha offers two routes. The first is a text-based “Accessibility Challenge” in the widget menu, but only on sites that have turned it on. The second is signing up for accessibility access with hCaptcha: you register once on the page the widget points to, get an encrypted cookie that works several times a day and is renewed from time to time when you log in, and then pass without solving a visual challenge. The sign-up is with them, not with us, and you can also contact them at support@hcaptcha.com. The details are on their official accessibility page.</p>
+  <h3>Cloudflare and Turnstile: “Verifying you are human”</h3>
+  <p>Cloudflare Turnstile adapts the check to the visitor: according to their documentation the widget can be a checkbox, fully non-interactive, or invisible. Usually there is nothing to solve. Cloudflare states that it meets WCAG 2.2 level AA. If you are stuck on a particular site, contact the site using the letter above.</p>
+  <h3>When there is no alternative: dragging, rotating an image, or a challenge without audio</h3>
+  <p>If a site asks you to drag a piece, rotate an image or select pictures, and there is no audio button, we have no independent method to recommend, and we do not recommend extensions or services that solve verification automatically: they break the sites’ terms of use and are unreliable. What you can do: ask a family member or friend to help at the moment of verification, call the organization’s service line (bank, health fund, government office) and ask to complete the action by phone, and contact the site’s accessibility coordinator using the ready-made letter.</p>
+  <h3>The right to an accessible alternative, and what the law says in brief</h3>
+  <p>According to Kol-Zchut (All-Rights), websites and apps serving the public in Israel must be accessible to people with disabilities under Israeli Standard 5568 Part 1, which is based on the WCAG guidelines. A site must publish an accessibility statement with alternative ways to get the information and contact details. Someone who runs into an accessibility failure can notify the organization, and it must fix the violation within 60 days of receiving the notice. If it is not fixed, enforcement and penalties are possible, among other things through the Commission for Equal Rights of Persons with Disabilities. There are exemptions in certain cases. This is general information, not legal advice, and before any legal step it is worth consulting someone who knows the field.</p>
+  <h3>For site owners: how to protect a form without blocking blind users</h3>
+  <p>You can protect a form from bots without a visual challenge: a hidden trap field that only software fills in (honeypot), a server-side minimum fill-time check, or a component such as Cloudflare Turnstile in a mode that shows no challenge. Our site has no visual verification at all: the forms are protected by a trap field and a time check. If you still choose visual verification, you must offer an audio or text alternative and a way to reach a person. More about accessibility on our site in the<a href="/kelim/negishut/">accessibility statement (Hebrew)</a>.</p>
+  <h3>How to lower the chance of getting stuck</h3>
+  <p>The official sources point to three things: update your browser (and device), disconnect from a VPN, and complete the verification last on the page, because it expires after a while. On iPhone and Mac, keep Automatic Verification on.</p>
+  <h3>More accessible tools on the site</h3>
+  <p>The site has other tools built with screen readers in mind, for example <a href="/kelim/tochen/hakraa/">reading aloud in a human voice (Hebrew)</a> for any text, <a href="/kelim/negishut/imutim-baplikatsiot/">identity verification in apps: bank, health fund and gov.il (Hebrew)</a>, <a href="/kelim/iphone/">iPhone tools (Hebrew)</a>, <a href="/kelim/android/">Android tools (Hebrew)</a> and<a href="/kelim/machshev/">Computer and phone tools (Hebrew)</a>. If something isn’t accessible to you, write to us using the <a href="/kelim/bakasha/en/">contact form</a>. Everything is free, with no sign-up and no ads, because this is a chesed project. For details on privacy, see the<a href="/kelim/pratiut/">privacy page (Hebrew)</a>.</p>
+  <p class="nr-src">Sources: <a href="https://support.google.com/recaptcha/answer/6175971">Accessibility in reCAPTCHA (Google)</a>, <a href="https://support.google.com/websearch/answer/86640">Unusual traffic message (Google)</a>, <a href="https://support.apple.com/en-us/102591">Automatic Verification (Apple)</a>, <a href="https://www.hcaptcha.com/accessibility">Accessibility in hCaptcha</a>, <a href="https://developers.cloudflare.com/turnstile/">Cloudflare Turnstile</a>, <a href="https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%92%D7%A9%D7%AA_%D7%90%D7%AA%D7%A8%D7%99_%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98_%D7%95%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%95%D7%AA_%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D_%D7%A2%D7%9D_%D7%9E%D7%95%D7%92%D7%91%D7%9C%D7%95%D7%AA">Kol-Zchut: website accessibility (Hebrew)</a>. Last checked: November 23, 2026.</p>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="sr-h">
+  <h2 id="sr-h">A detailed guide for your screen reader</h2>
+  <ul>
+    <li><a href="/kelim/negishut/ani-lo-robot/nvda/en/">NVDA on Windows</a></li>
+    <li><a href="/kelim/negishut/ani-lo-robot/voiceover-iphone/en/">VoiceOver on iPhone</a></li>
+    <li><a href="/kelim/negishut/ani-lo-robot/voiceover-mac/en/">VoiceOver on Mac</a></li>
+    <li><a href="/kelim/negishut/ani-lo-robot/talkback/en/">TalkBack on Android</a></li>
+  </ul>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I pass “I’m not a robot” verification without sight?</summary><p>Reach the box with the Tab key and check it with Space (on a phone: swipe to the box and double-tap). If a picture challenge opens, choose the audio challenge (headphones icon), press Play, type the digits you hear and press Enter.</p></details>
+  <details><summary>Why does Google think I’m a robot?</summary><p>According to Google, the message appears when the network you are using looks like it is sending automated traffic: a VPN, a shared network, malware or your internet provider. It does not mean you did anything wrong.</p></details>
+  <details><summary>There is no audio button in my challenge. What can I do?</summary><p>Not every site has an audio challenge. You can ask a family member for help, call the organization’s service line and ask to complete the action by phone, and send the accessibility coordinator the ready-made letter on this page.</p></details>
+  <details><summary>How do I replay the audio challenge I heard?</summary><p>Inside the challenge’s text box, press R to hear it again from the start. There is also a button for a different audio challenge.</p></details>
+  <details><summary>Does reCAPTCHA work with a screen reader?</summary><p>Yes. According to Google it works with ChromeVox, JAWS, NVDA and VoiceOver, and announces status changes such as “You are verified”.</p></details>
+  <details><summary>The audio won’t play. What can I do?</summary><p>Google suggests downloading the file through the link in the challenge. If your screen reader does not enter forms mode, force it into forms mode.</p></details>
+  <details><summary>What is “Automatic Verification” on iPhone?</summary><p>An Apple feature that identifies you on websites and apps that support it, so you don’t have to solve CAPTCHAs. It is on by default. Check it in Settings, your name, Sign-In &amp; Security.</p></details>
+  <details><summary>Can I solve verification with an extension or automated service?</summary><p>We don’t recommend it. Extensions and services that solve verification in place of a person break the sites’ terms of use and are unreliable. The routes described here are the official, accessible ones.</p></details>
+  <details><summary>What is hCaptcha, and how do I pass it without sight?</summary><p>It is an alternative to reCAPTCHA. Sites that have turned it on offer a text-based “Accessibility Challenge” in the widget menu. You can also sign up for accessibility access with hCaptcha and get an encrypted cookie that lets you pass without a visual challenge.</p></details>
+  <details><summary>What should I do when Cloudflare says “Verifying you are human”?</summary><p>Usually there is nothing to solve. According to Cloudflare, the widget can be a checkbox, non-interactive or invisible. If you are stuck on a particular site, contact it using the ready-made letter.</p></details>
+  <details><summary>Does a website have to offer an accessible alternative?</summary><p>According to Kol-Zchut, websites serving the public in Israel must be accessible under Israeli Standard 5568 Part 1. Someone who runs into an accessibility failure can notify the organization, and it must fix it within 60 days. This is general information, not legal advice.</p></details>
+  <details><summary>How do I contact a website’s accessibility coordinator?</summary><p>Look for the site’s accessibility statement (usually at the bottom of the page), which includes the contact details. You can use the ready-made letter on this page, copy it, or send it by email or WhatsApp.</p></details>
+  <details><summary>Does this page save or send my letter or answers?</summary><p>No. Everything runs in your browser only; nothing is sent to us or saved.</p></details>
+</section>
+<!--/seo-txt-->

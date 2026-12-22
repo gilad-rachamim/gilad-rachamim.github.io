@@ -1,0 +1,94 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "madadim_en",
+ "title": "Blood pressure log on your phone: free, with sugar and weight",
+ "description": "Blood pressure log on your phone, instead of a paper chart. Record sugar, weight, pulse or temperature and send your doctor the list. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mishpacha.css\"><style>.md-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}.md-row .field{min-width:0}.md-list{list-style:none;display:grid;gap:.35rem;margin-top:.6rem}.md-list li{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--parchment)}.md-list .v{font-family:var(--serif);font-size:1.3rem;color:var(--cream);direction:ltr}.md-list small{display:block;color:var(--muted);font-size:.88rem}.md-list .x{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer}.md-paper{margin-top:1.6rem}.md-paper h2{font-family:var(--serif);color:var(--cream);font-size:1.3rem}.md-paper p{color:var(--parchment)}.md-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:.6rem 0 .8rem;font-size:.85rem;color:var(--parchment)}.md-table th,.md-table td{border:1px solid var(--muted);padding:.3rem .15rem;text-align:center;height:1.9rem;overflow-wrap:anywhere}#md-pr{display:none}@media print{body.md-printing{background:#fff!important}body.md-printing>*{display:none!important}body.md-printing>#md-pr{display:block!important;direction:ltr;color:#000;background:#fff}#md-pr h2{font-size:18pt;margin:0 0 3mm;color:#000}#md-pr p{font-size:11pt;margin:0 0 3mm;color:#000}#md-pr .md-table{color:#000;font-size:11pt;margin:0 0 3mm}#md-pr th,#md-pr td{border:1px solid #000;height:8.4mm;padding:0 1mm}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I keep a blood pressure log?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Record each reading with its date and time, and add a note when needed. With this tool it takes a second, and you can send the whole list to your doctor.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool tell me if my blood pressure is normal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It only records. Ask your doctor what is normal for you.\"}}, {\"@type\": \"Question\", \"name\": \"Can I record sugar and weight too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes: blood pressure, sugar, weight, pulse and temperature.\"}}, {\"@type\": \"Question\", \"name\": \"Do you store my data?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"What time of day should I check my blood pressure?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"At the same time every day, as your doctor asked. Many doctors ask for a morning and an evening reading.\"}}, {\"@type\": \"Question\", \"name\": \"How do I send all my readings to the doctor?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Tap \\\"Send to doctor\\\" and the whole list goes out in one WhatsApp message, with the date and time of each reading. For email, tap \\\"Copy\\\" and paste it.\"}}]}</script>",
+ "foot": "<script src=\"/assets/madadim-en.js\" defer></script>",
+ "og_title": "Blood pressure log – send your doctor all your readings",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "בריאות",
+   "/kelim/briut/"
+  ],
+  [
+   "Health log",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Blood pressure log: track sugar and weight too</h1>
+  <p class="sub">Record a reading in a second, and when your doctor asks, send the whole list. Everything is saved only on your phone.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="md-form" novalidate>
+    <div class="tabs" id="md-type" role="tablist"></div>
+    <div class="md-row" id="md-vals"></div>
+    <div class="field"><label for="md-when">When?</label><input id="md-when" type="datetime-local"></div>
+    <div class="field"><label for="md-note">Note <span class="opt">(optional)</span></label><input id="md-note" type="text" maxlength="60" placeholder="Fasting / after a walk / before the pill"></div>
+    <button class="btn btn-gold btn-block" type="submit">Save reading</button>
+    <p class="note" id="md-msg" aria-live="polite"></p>
+  </form>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.3rem;margin-top:1.4rem" id="md-h">Readings</h2>
+  <ul class="md-list" id="md-list"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="md-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to doctor</a>
+    <button class="btn btn-line btn-sm" type="button" id="md-copy">Copy</button>
+  </div>
+  <p class="disclaimer">This tool only records. It does not interpret the numbers. Ask your doctor what is normal for you. In an emergency: MDA (Magen David Adom, Israel) <span dir="ltr">101</span>.</p>
+  <section class="md-paper" id="md-paper" aria-labelledby="md-paper-h">
+    <h2 id="md-paper-h">Printable blood pressure log chart</h2>
+    <p>Prefer writing on paper? Print a blank one-page chart, or save it as a PDF.</p>
+    <table class="md-table" id="md-table">
+      <thead><tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Systolic</th><th scope="col">Diastolic</th><th scope="col">Pulse</th><th scope="col">Note</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <button class="btn btn-gold btn-block" type="button" id="md-print">Print blank chart</button>
+  </section>
+  <p class="k-next no-print">🩺 Have a doctor's appointment? <a class="gold" href="/kelim/briut/rofe/en/">Doctor visit prep sheet</a> · 💊 <a class="gold" href="/kelim/briut/trufot/en/">Medication list</a></p>
+  <p class="k-next no-print">🗂 Several doctors and lots of documents? <a class="gold" href="/kelim/briut/tik-refui/">Personal medical file (Hebrew)</a> · <a class="gold" href="/kelim/briut/sikum-meida-refui/">How to get a medical information summary (Hebrew)</a></p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A health log on your phone: blood pressure, sugar, weight. Send your doctor the whole list. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A blood pressure and sugar log, with no app</h2>
+  <p>Did your doctor ask you to check your blood pressure every morning for two weeks, or to keep track of your sugar? Instead of a paper chart, loose notes and photos of the device, record each reading here in a second: blood pressure, sugar, weight, pulse or temperature, with the date and time.</p>
+  <h3>Send your doctor the whole list</h3>
+  <p>When the doctor asks "How was your week?", send all the readings at once on WhatsApp, or copy them into an email. You can add a note to any reading, such as "after a meal" or "before medication".</p>
+  <h3>It records, it does not interpret</h3>
+  <p>The tool only records. It does not say whether a number is normal. Ask your doctor what is normal for you. In an emergency, call MDA (Magen David Adom, Israel) at 101. Everything is saved only on your phone. Before an appointment: <a class="gold" href="/kelim/briut/rofe/en/">doctor visit prep sheet</a> and<a class="gold" href="/kelim/briut/trufot/en/">my medication list</a>.</p>
+  <h2>Blood pressure log: what to write down</h2>
+  <p>For each reading, record what the device shows, with the date and time. A short note helps your doctor see the picture: after rest, after a meal, before medication or after exertion. How often to measure, and at what times, is up to your doctor or nurse. Here you just record, so no reading gets lost. The same goes for sugar, weight, pulse and temperature: choose the type and record it.</p>
+  <h3>Phone or a sheet on the fridge</h3>
+  <p>A paper chart stays at home when you go to the doctor, and sometimes it gets lost. The list on your phone is always with you, and you can send it to your doctor on WhatsApp or copy it into an email before the appointment. And if you are more comfortable with a pen, there is also a <a class="gold" href="#md-paper">blank printable chart</a>. It also works for anyone helping an elderly parent and recording for them. That way you arrive at the appointment with all the data.</p>
+  <h3>Why it is free, with no sign-up</h3>
+  <p>Health readings are private information. That is why there is no sign-up and no account, and your readings are saved only on your phone and are not sent to us. No ads and no payment. The tool is part of Gilad Rachamim's free tools project.</p>
+  <h3>Tips for checking blood pressure at home</h3>
+  <p>Measure at the same time every day, after five minutes of sitting quietly, with your back supported and your arm resting on a table at heart level. Do not measure right after coffee, smoking or exertion. It is a good idea to measure twice, a minute apart, and record both readings. What the numbers mean, and what your target is, is for your doctor to say.</p>
+</section>
+<section class="k-sec seo-txt">
+<h2>How the blood pressure log works on your phone</h2>
+<p>Pick a type at the top: blood pressure, blood sugar, weight, pulse or temperature. Enter the numbers, change the date and time if you measured earlier, add a note if you like, and save. For blood pressure you enter the systolic and diastolic numbers, and the pulse is optional.</p>
+<h3>One list for each type of reading</h3>
+<p>Each type has its own list, newest first. The WhatsApp and copy buttons send the list for whichever type is open, so if your doctor wants both blood pressure and sugar, send each one separately. Dates are shown as day.month, followed by the time.</p>
+<h3>Units and typing mistakes</h3>
+<p>Sugar is entered in mg/dL, weight in kilograms and temperature in degrees Celsius. If a number looks unlikely, for example because a digit is missing, the tool asks you to check it and does not save it. This is only a check for typing mistakes, not a medical opinion.</p>
+<h3>Correcting or deleting a reading</h3>
+<p>If you saved something by mistake, tap the × next to the reading, confirm, and record it again. Because the readings are stored in your browser, clearing the browser data also deletes them, and they do not move to another phone by themselves.</p>
+</section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I keep a blood pressure log?</summary><p>Record each reading with its date and time, and add a note when needed. With this tool it takes a second, and you can send the whole list to your doctor.</p></details>
+  <details><summary>Does the tool tell me if my blood pressure is normal?</summary><p>No. It only records. Ask your doctor what is normal for you.</p></details>
+  <details><summary>Can I record sugar and weight too?</summary><p>Yes: blood pressure, sugar, weight, pulse and temperature.</p></details>
+  <details><summary>Do you store my data?</summary><p>No. It is saved only on your phone.</p></details>
+  <details><summary>What time of day should I check my blood pressure?</summary><p>At the same time every day, as your doctor asked. Many doctors ask for a morning and an evening reading.</p></details>
+  <details><summary>How do I send all my readings to the doctor?</summary><p>Tap "Send to doctor" and the whole list goes out in one WhatsApp message, with the date and time of each reading. For email, tap "Copy" and paste it.</p></details>
+</section>
+<!--/seo-txt-->

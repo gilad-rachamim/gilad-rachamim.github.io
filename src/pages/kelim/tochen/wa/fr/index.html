@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "wa_editor_fr",
+ "title": "Écrire en gras sur WhatsApp : italique, barré, listes",
+ "description": "Écrire en gras sur WhatsApp, en italique ou barré : tapez votre message, touchez un bouton et voyez l'aperçu. Gratuit, sans inscription ni pub.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.we-bar{display:flex;flex-wrap:wrap;gap:.35rem}.we-bar button{font:inherit;font-size:.98rem;min-width:2.6rem;padding:.4rem .65rem;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cream);cursor:pointer}.we-bar button:hover{border-color:var(--gold-soft)}.we-emo button{font-size:1.2rem;min-width:2.4rem;padding:.25rem .4rem}#we-text{min-height:12rem;font-size:1.08rem;line-height:1.6}.we-chat{margin-top:1rem;padding:1rem;border-radius:16px;background:#0b141a}.we-bub{max-width:92%;margin-inline-start:auto;background:#005c4b;color:#e9edef;padding:.6rem .8rem .4rem;border-radius:10px 0 10px 10px;white-space:pre-wrap;word-wrap:break-word;font-family:Assistant,system-ui,sans-serif;font-size:1.02rem;line-height:1.45}.we-bub code{font-family:ui-monospace,Consolas,monospace;background:rgba(0,0,0,.2);padding:0 .2rem;border-radius:4px}.we-bub blockquote{border-inline-start:3px solid #8bd8c4;padding-inline-start:.5rem;margin:.1rem 0;color:#c8d1d6}.we-bub .tm{display:block;text-align:left;font-size:.75rem;color:#d2dedc;margin-top:.2rem}.we-cnt{color:var(--muted);font-size:.9rem;text-align:left}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment écrire en gras sur WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Placez un astérisque avant le mot et un autre après. Dans l’éditeur, sélectionnez le mot et touchez « Gras » : les symboles s’insèrent tout seuls.\"}}, {\"@type\": \"Question\", \"name\": \"Comment barrer du texte sur WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Placez un tilde (~) avant le texte et un autre après. Dans l’éditeur, sélectionnez le texte et touchez « Barré ».\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on voir le rendu avant d’envoyer le message ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Sous l’éditeur, un aperçu montre le message tel qu’il apparaîtra dans WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"L’éditeur est-il gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuit et sans inscription.\"}}, {\"@type\": \"Question\", \"name\": \"Comment écrire en italique sur WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Placez un tiret bas (_) avant le mot et un autre après, collés au mot. Dans l’éditeur, sélectionnez le mot et touchez « Italique ».\"}}, {\"@type\": \"Question\", \"name\": \"Comment faire une liste à puces sur WhatsApp ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Commencez chaque ligne par un tiret et une espace. Pour une liste numérotée, commencez par un chiffre, un point et une espace. L’éditeur a des boutons pour les deux.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi le gras ne marche pas quand j’écris en hébreu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que l’astérisque n’est pas collé au mot ou s’est placé du mauvais côté. Dans l’éditeur, les symboles se placent correctement, et l’aperçu montre le résultat.\"}}]}</script>",
+ "foot": "<script src=\"/assets/wa-editor.js\" defer></script>",
+ "og_title": "Écrire en gras sur WhatsApp : message bien présenté",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Création de contenu (en hébreu)",
+   "/kelim/tochen/"
+  ],
+  [
+   "Éditeur de messages WhatsApp",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Écrire en gras sur WhatsApp</h1>
+  <p class="sub">Un message de groupe bien présenté : sélectionnez des mots et touchez Gras, Italique ou Liste. Vous voyez tout de suite le rendu dans WhatsApp.</p>
+</header>
+<div class="tool">
+  <div class="k-form">
+    <div class="we-bar" role="toolbar" aria-label="Mise en forme">
+      <button type="button" data-w="*" title="Gras"><b>Gras</b></button>
+      <button type="button" data-w="_" title="Italique"><i>Italique</i></button>
+      <button type="button" data-w="~" title="Barré"><s>Barré</s></button>
+      <button type="button" data-w="```" title="Monospace">Code</button>
+      <button type="button" data-l="• " title="Liste">• Liste</button>
+      <button type="button" data-l="1" title="Numérotation">1. Numérotée</button>
+      <button type="button" data-l="> " title="Citation">❝ Citation</button>
+    </div>
+    <textarea id="we-text" aria-label="Votre message" placeholder="Écrivez votre message ici…  Sélectionnez un mot et touchez « Gras » ci-dessus."></textarea>
+    <div class="we-bar we-emo" id="we-emo" aria-label="Émojis"></div>
+    <p class="we-cnt" id="we-cnt"></p>
+  </div>
+  <h2 style="font-family:var(--serif);color:var(--cream);font-size:1.2rem;margin-top:1.2rem">Voici le rendu dans WhatsApp</h2>
+  <div class="we-chat"><div class="we-bub" id="we-prev"></div></div>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="we-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer sur WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="we-copy">Copier</button>
+    <button class="btn btn-line btn-sm" type="button" id="we-clear">Effacer</button>
+  </div>
+  <p class="disclaimer">Le message est gardé comme brouillon sur votre téléphone jusqu’à ce que vous l’effaciez. Dans WhatsApp, vous choisissez le destinataire.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Éditeur de messages WhatsApp : gras, listes et aperçu. Gratuit :" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Envoyer l’outil à un ami</a></div>
+</div>
+
+<p class="k-next no-print">🏢 Vous écrivez au groupe de l’immeuble ? <a href="/bait/hodaa-ladayarim/">Le générateur de message aux résidents (en hébreu)</a> prépare une image et un texte prêts pour WhatsApp.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comment écrire en gras, en italique et barré sur WhatsApp</h2>
+  <p>Un long message de groupe se lit bien mieux avec un titre en gras et une liste bien ordonnée. L’éditeur convient aux comités d’immeuble, aux responsables de synagogue, aux enseignantes qui écrivent aux parents, aux organisateurs d’événements, et à tous ceux qui envoient des messages à des groupes et veulent être lus jusqu’au bout.</p>
+  <h3>Les symboles de WhatsApp</h3>
+  <p>WhatsApp met le texte en forme grâce à des symboles placés autour des mots : un astérisque de chaque côté pour le gras, un tiret bas de chaque côté pour l’italique, et un tilde de chaque côté pour le barré. Difficile à retenir, et en hébreu les symboles se placent parfois du mauvais côté. Ici, vous n’avez rien à retenir.</p>
+  <h3>Comment utiliser l’éditeur</h3>
+  <p>Écrivez votre message, sélectionnez des mots et touchez le bouton : gras, italique, barré ou code. Il y a aussi des boutons pour la liste à puces, la numérotation et la citation. En dessous, un aperçu montre le rendu du message dans WhatsApp : vous voyez le résultat avant d’envoyer.</p>
+  <h3>Envoyer ou copier</h3>
+  <p>Quand le message est prêt, touchez « Envoyer sur WhatsApp » et choisissez le destinataire dans WhatsApp. Vous pouvez aussi copier le texte et le coller où vous voulez. Le message est gardé comme brouillon sur votre téléphone jusqu’à ce que vous l’effaciez : vous pouvez donc y revenir.</p>
+  <h3>Idées d’utilisation</h3>
+  <p>Un message hebdomadaire au groupe des parents avec un titre en gras et une liste de dates, une invitation à un événement avec les détails importants en évidence, ou un message de comité avec des points numérotés. L’éditeur est gratuit, sans inscription et sans publicité. Il vous faut un texte tout prêt ? Il existe aussi des messages prêts à l’emploi pour chaque occasion.</p>
+  <h3>Tous les symboles de mise en forme de WhatsApp, dans un tableau</h3>
+  <p><b>Gras :</b> un astérisque de chaque côté, *comme ceci*. <b>Italique :</b> un tiret bas de chaque côté, _comme ceci_. <b>Barré :</b> un tilde de chaque côté, ~comme ceci~. <b>Code (police à chasse fixe) :</b> trois accents graves de chaque côté. <b>Liste à puces :</b> un tiret et une espace en début de ligne. <b>Liste numérotée :</b> un chiffre, un point et une espace (« 1. »). <b>Citation :</b> le signe &gt; et une espace en début de ligne. Dans l’éditeur, tous les boutons placent les symboles au bon endroit, même quand le texte est en hébreu.</p>
+  <h3>Pourquoi, en hébreu, ça ne marche parfois pas</h3>
+  <p>Quand on écrit en hébreu, le clavier du téléphone place parfois l’astérisque ou le tiret bas du mauvais côté du mot, ou laisse une espace entre le symbole et le mot. WhatsApp ne met en forme que si le symbole est collé au mot, et le gras « disparaît ». Dans l’éditeur, les symboles sont collés, et l’aperçu montre tout de suite si la mise en forme a bien fonctionné. Il vous faut un texte prêt pour un anniversaire, des condoléances ou une bénédiction ? Voici <a class="gold" href="/kelim/kesharim/hodaot/">des messages prêts à l’emploi pour chaque occasion (en hébreu)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment écrire en gras sur WhatsApp ?</summary><p>Placez un astérisque avant le mot et un autre après. Dans l’éditeur, sélectionnez le mot et touchez « Gras » : les symboles s’insèrent tout seuls.</p></details>
+  <details><summary>Comment barrer du texte sur WhatsApp ?</summary><p>Placez un tilde (~) avant le texte et un autre après. Dans l’éditeur, sélectionnez le texte et touchez « Barré ».</p></details>
+  <details><summary>Peut-on voir le rendu avant d’envoyer le message ?</summary><p>Oui. Sous l’éditeur, un aperçu montre le message tel qu’il apparaîtra dans WhatsApp.</p></details>
+  <details><summary>L’éditeur est-il gratuit ?</summary><p>Oui. Gratuit et sans inscription.</p></details>
+  <details><summary>Comment écrire en italique sur WhatsApp ?</summary><p>Placez un tiret bas (_) avant le mot et un autre après, collés au mot. Dans l’éditeur, sélectionnez le mot et touchez « Italique ».</p></details>
+  <details><summary>Comment faire une liste à puces sur WhatsApp ?</summary><p>Commencez chaque ligne par un tiret et une espace. Pour une liste numérotée, commencez par un chiffre, un point et une espace. L’éditeur a des boutons pour les deux.</p></details>
+  <details><summary>Pourquoi le gras ne marche pas quand j’écris en hébreu ?</summary><p>Parce que l’astérisque n’est pas collé au mot ou s’est placé du mauvais côté. Dans l’éditeur, les symboles se placent correctement, et l’aperçu montre le résultat.</p></details>
+</section>
+<!--/seo-txt-->

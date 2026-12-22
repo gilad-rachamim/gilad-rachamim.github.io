@@ -38,7 +38,7 @@ def check(st, strict):
         bad.append("מידה לא מהרשימה או יותר משתיים: %s" % st["midot"])
     if st.get("question") and not st["question"].rstrip().endswith("?"):
         bad.append("השאלה לא נגמרת בסימן שאלה")
-    if "יהוה" in full:
+    if "יי" in full:
         bad.append("שם ה' כתוב במלואו")
     if re.search(r"(?<![א-ת])[ולמבש]?השם(?![א-ת])", full):
         bad.append("בטקסט הגלוי כותבים ה' ולא 'השם'")

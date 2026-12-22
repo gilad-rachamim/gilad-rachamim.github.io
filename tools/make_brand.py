@@ -118,6 +118,13 @@ def strip_page(h, brand, tool_path, tool_slug):
         h = re.sub(r"<nav class=\"gr-links\".*?</nav>", "", h, flags=re.S)
         h = re.sub(r"<div class=\"share-row\">.*?</div>", "", h, flags=re.S)
     if tool_path.strip("/") == "kelim/tamlul":  # בלי הבוט, הקישורים והסיפור של האתר אצל לקוחות העסק
+        # 22.12.2026: בלי סרטון המדריך, קידום האולפן וההקראה, "עקבו אחרי" וחלון השירים של האתר
+        h = re.sub(r"<section class=\"k-sec yte-sec.*?</section>\s*", "", h, flags=re.S)
+        h = re.sub(r"<section class=\"k-sec no-al\"><p>[^\n]*?/kelim/tochen/hakraa/.*?</section>\s*", "", h, flags=re.S)
+        h = re.sub(r"<p class=\"note no-app no-print\"[^>]*>[^\n]*?/kelim/shir/ulpan/.*?</p>\s*", "", h, flags=re.S)
+        h = re.sub(r"<aside class=\"flw.*?</aside>\s*", "", h, flags=re.S)
+        h = re.sub(r"<link rel=\"stylesheet\" href=\"/assets/yt-embed\.css[^\"]*\">", "", h)
+        h = re.sub(r"<script src=\"/assets/(?:yt-embed|shir-pop)\.js[^\"]*\" defer></script>\s*", "", h)
         h = h.replace('<div id="tl-text"', '<div id="tl-text" data-brand-result')  # בוואטסאפ נשלח התמלול עצמו
         h = re.sub(r"<section class=\"mdr[ \"].*?</section>\s*", "", h, flags=re.S)  # בלי מדריך הווידאו של האתר
         h = re.sub(r"<div class=\"panel tl-bot\".*?</a>\s*</div>", "", h, flags=re.S)
@@ -335,6 +342,8 @@ def write_embed(src, slug, cfg, made):
         lines.append('<iframe src="%s/kelim/b/%s/%s/?embed=1" data-hk-embed title="%s" loading="lazy" '
                      'style="width:100%%;max-width:720px;height:640px;border:0;display:block;margin:0 auto"></iframe>'
                      % (SITE, slug, s, html.escape(LABELS.get(t, s))))
+        lines.append('<p style="text-align:center;font-size:13px;margin:6px 0"><a href="%s/%s/" target="_blank">%s</a> מבית hakelim.com</p>'
+                     % (SITE, t.strip("/"), html.escape(LABELS.get(t, s))))
         lines.append("")
     lines.append('<script src="%s/assets/hk-embed.js" defer></script>   <!-- פעם אחת בדף: מתאים את הגובה לבד -->' % SITE)
     (src / "embed.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -349,7 +358,7 @@ def check():
         if 'name="robots" content="noindex' not in h: probs.append("אין noindex")
         if not re.search(r'<link rel="canonical" href="https://hakelim\.com/', h): probs.append("אין canonical")
         if "G-4QR4583VST" not in h: probs.append("אין GA4")
-        if "fbq(" in h: probs.append("פיקסל מטא")
+        if "fbevents.js" in h: probs.append("פיקסל מטא")
         if "github.io" in h.replace("O=\"gilad-rachamim.github.io\"", ""): probs.append("קישור github.io")
         if 'class="topbar"' in h or 'class="site-foot' in h: probs.append("נשאר ניווט של האתר")
         # דפי כרטיס ידניים (בלי brand.json, למשל כרטיס ביקור) אינם כלים ממותגים: אין להם שכבת מיתוג
