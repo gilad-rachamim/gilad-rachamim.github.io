@@ -145,7 +145,7 @@
     "/kodesh/alon/",
     "/kodesh/alefbet/"
    ],
-   "exact": [
+   "exact": ["/kodesh/rosh-chodesh/", 
     "/kelim/arvit-medubberet/"
    ]
   },
@@ -223,7 +223,7 @@
    "e": "🏠",
    "prefix": [
     "/kelim/horut/",
-    "/kelim/mishpacha/aruchat-erev/",
+    "/kelim/mishpacha/aruchat-tzohorayim/", "/kelim/mishpacha/aruchat-erev/",
     "/bait/",
     "/kelim/tiyulim/",
     "/kelim/briut/",
