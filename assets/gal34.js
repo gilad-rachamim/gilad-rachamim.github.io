@@ -46,7 +46,7 @@
   function daily(i, out, offset) {
     var day = add(today, offset || 0), k = iso(day) + '|' + S[i][0];
     out.textContent = '';
-    out.appendChild(el('h3', null, 'חיזוק יומי למזל ' + S[i][1] + ' · יום ' + WD[day.getDay()] + ' ' + g(day)));
+    out.appendChild(el('h2', null, 'חיזוק יומי למזל ' + S[i][1] + ' · יום ' + WD[day.getDay()] + ' ' + g(day)));
     Object.keys(MSG).forEach(function (cat) {
       var p = el('p'); p.appendChild(el('b', null, cat + ': ')); p.appendChild(document.createTextNode(MSG[cat][hash(k + cat) % MSG[cat].length])); out.appendChild(p);
     });
