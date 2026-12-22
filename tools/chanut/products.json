@@ -787,7 +787,8 @@
         ]
       ]
     },
-    {
+    {"slug": "sefer-halom-krav", "cat": "books", "payhip": "5wgGA", "price": "0", "free": true, "kind": "book", "existing": "/kelim/chanut/sefer-halom-krav/", "name": "כשזה רשום בגוף", "tag": "ספר על הלם קרב ופוסט טראומה: מה קורה לי, מה עוזר ומה אתם יכולים לעשות.", "stats": ["עדות אישית", "פינה למשפחה", "גם 0 ₪"], "c1": "#0b4f5c", "c2": "#ffd23f"},
+  {
       "slug": "ma-metzapim",
       "cat": "books",
       "payhip": "kZlaL",
