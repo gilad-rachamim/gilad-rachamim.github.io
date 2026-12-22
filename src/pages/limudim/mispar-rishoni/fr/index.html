@@ -24,11 +24,11 @@
 <header class="k-hero">
   <h1>Nombre premier : vérification et liste</h1>
   <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils en cadeau.</p>
-  <p class="sub">Saisissez un nombre et sachez s’il est premier. Dans l’exemple : 91 n’est pas premier, car 91 = 7 × 13.</p>
+  <p class="sub">Saisissez un nombre pour savoir s’il est premier. Dans l’exemple : 91 n’est pas premier, car 91 = 7 × 13.</p>
 </header>
 
 <section class="k-sec g17" data-g18="primes">
-  <div class="g17-f"><label>Que faire <select data-mode><option value="chk">Vérifier si un nombre est premier</option><option value="lst">Liste des nombres premiers jusqu’à une limite</option></select></label></div>
+  <div class="g17-f"><label>Que faire <select data-mode><option value="chk">Tester un nombre</option><option value="lst">Liste jusqu’à une limite</option></select></label></div>
   <div class="g17-f" data-pane="chk"><label>Numéro <input type="number" step="any" min="0" inputmode="decimal" data-n value="91" ></label></div>
   <div class="g17-f" data-pane="lst" hidden><label>Jusqu’au nombre <input type="number" step="any" min="0" inputmode="decimal" data-lim value="100" ></label></div>
   <div class="g17-out" data-out aria-live="polite"></div>
@@ -38,8 +38,8 @@
 <section class="k-sec seo-txt">
 <h2>Qu’est-ce qu’un nombre premier</h2>
   <p>Un nombre premier est un entier supérieur à 1 qui n’est divisible que par lui-même et par 1. Les nombres 2, 3, 5, 7 et 11 sont premiers. Un nombre qui n’est pas premier est dit composé, et on peut le décomposer en un produit de nombres premiers. Par exemple, 12 vaut 2 × 2 × 3. Les nombres premiers sont les briques de tous les entiers, et c’est pourquoi on les étudie depuis des milliers d’années.</p>
-<h2>Comment utiliser le convertisseur</h2>
-  <p>En mode vérification, saisissez un nombre et l’outil indique s’il est premier. S’il ne l’est pas, il affiche un diviseur et la décomposition complète en facteurs premiers. En mode liste, saisissez une limite et vous obtenez tous les nombres premiers jusqu’à elle, ainsi que leur quantité. L’outil accepte jusqu’à cent mille pour la liste et jusqu’à mille milliards pour la vérification.</p>
+<h2>Comment utiliser l’outil</h2>
+  <p>En mode vérification, saisissez un nombre et l’outil indique s’il est premier. S’il ne l’est pas, il affiche un diviseur et la décomposition complète en facteurs premiers. En mode liste, saisissez une limite et vous obtenez tous les nombres premiers jusqu’à cette limite, ainsi que leur nombre total. L’outil accepte jusqu’à cent mille pour la liste et jusqu’à mille milliards pour la vérification.</p>
 <h2>Les premiers nombres premiers</h2>
   <p>Il est utile de connaître par cœur les nombres premiers jusqu’à 50 : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47. Il y en a 25 jusqu’à 100, 168 jusqu’à 1 000 et 1 229 jusqu’à 10 000. Plus les nombres grandissent, plus ils se font rares, mais ils ne s’épuisent jamais, comme l’a démontré Euclide.</p>
 <h2>La règle rapide pour tester un nombre premier</h2>
@@ -49,7 +49,7 @@
 <h2>Est-ce que 1 est un nombre premier</h2>
   <p>Non. Selon la définition admise, un nombre premier doit avoir exactement deux diviseurs différents, or 1 n’en a qu’un. La raison profonde est que le théorème fondamental de l’arithmétique, selon lequel tout nombre se décompose d’une seule façon en nombres premiers, serait faux si 1 était premier, puisqu’on pourrait l’ajouter autant de fois qu’on veut.</p>
 <h2>Et 2 : le seul nombre premier pair</h2>
-  <p>2 est le seul nombre pair qui soit premier, car tout autre nombre pair est divisible par lui. Tous les autres nombres premiers sont donc impairs. C’est un fait utile à retenir pour les questions sur les sommes de nombres premiers : la somme de deux nombres premiers impairs est toujours paire, donc une somme impaire de deux nombres premiers contient forcément 2.</p>
+  <p>2 est le seul nombre pair qui soit premier, car tout autre nombre pair est divisible par lui. Tous les autres nombres premiers sont donc impairs. C’est un fait utile à retenir pour les questions sur les sommes de nombres premiers : la somme de deux nombres premiers impairs est toujours paire, donc, si la somme de deux nombres premiers est impaire, l’un d’eux est forcément 2.</p>
 <h2>Décomposition en facteurs premiers</h2>
   <p>Tout nombre composé se décompose d’une seule façon en un produit de nombres premiers, ce qui sert à calculer le plus grand commun diviseur et le plus petit commun multiple. Par exemple, 360 vaut 2 puissance 3 fois 3 au carré fois 5. L’outil affiche cette décomposition, avec les puissances, quand le nombre n’est pas premier.</p>
 <h2>Nombres premiers jumeaux et nombres remarquables</h2>
