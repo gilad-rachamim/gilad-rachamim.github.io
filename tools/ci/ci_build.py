@@ -5,7 +5,7 @@
 
   python tools/ci/ci_build.py inventory        # מריץ build.py ורושם כל קובץ שהוא כותב -> tools/ci/built-paths.txt
   python tools/ci/ci_build.py determinism      # בונה פעמיים ומשווה: כל קובץ שמשתנה בין שתי בניות זהות הוא תקלה
-  python tools/ci/ci_build.py check-pr <base>  # נכשל אם ה-PR נוגע בקובץ בנוי (ENFORCE=1; אחרת רק אזהרה)
+  python tools/ci/ci_build.py check-pr <base>  # נכשל אם ה-PR נוגע בקובץ בנוי (ENFORCE=1; אחרת רק אזהרה), או אם דף זר שהשתנה נושא פירורים בעברית
   python tools/ci/ci_build.py sync-exclude     # כותב את רשימת הבנויים ל-.git/info/exclude (מקומי, בלי קונפליקטים)
   python tools/ci/ci_build.py untrack-plan     # מדפיס (לא מריץ) את git rm --cached לשלב ב'
 """
@@ -13,6 +13,7 @@ import builtins
 import hashlib
 import os
 import pathlib
+import re
 import runpy
 import subprocess
 import sys
@@ -106,19 +107,40 @@ def determinism():
     sys.exit(1 if bad else 0)
 
 
+def hebrew_crumbs(paths):
+    """דפים בשפה זרה (src/pages/**/{en,fr,ru}/) שפירורי הניווט שלהם, שגם גוגל קורא, נשארו בעברית."""
+    out = []
+    for p in paths:
+        f = ROOT / p
+        parts = p.split("/")
+        if not (p.startswith("src/pages/") and p.endswith(".html") and {"en", "fr", "ru"} & set(parts) and f.is_file()):
+            continue
+        t = f.read_text(encoding="utf-8")
+        blocks = re.findall(r'"crumbs"\s*:\s*\[.*?\]\s*\]|"crumb_root"\s*:\s*"[^"]*"', t, re.S)
+        heb = [x for b in blocks for x in re.findall(r'"([^"\n]*[א-ת][^"\n]*)"', b)]
+        if heb:
+            out.append((p, heb))
+    return out
+
+
 def check_pr(base):
     built = built_set()
     changed = [l for l in git("diff", "--name-only", f"{base}...HEAD").splitlines() if l]
     hit = [p for p in changed if p in built]
+    heb = hebrew_crumbs(changed)
+    if heb:
+        print(f"::error::ב-{len(heb)} דפים בשפה זרה יש עברית בפירורי הניווט (crumbs) - לתרגם")
+        for p, names in heb[:30]:
+            print("  עברית:", p, "|", ", ".join(names))
     enforce = os.environ.get("ENFORCE") == "1"
     if not hit:
         print(f"בסדר: ה-PR נוגע ב-{len(changed)} קבצים, אף אחד לא בנוי")
-        return 0
+        return 1 if heb else 0
     lvl = "error" if enforce else "warning"
     print(f"::{lvl}::ה-PR נוגע ב-{len(hit)} קבצים בנויים (נבנים ב-CI אחרי מיזוג). להחזיר: git checkout origin/main -- <קובץ>")
     for p in hit[:30]:
         print("  בנוי:", p)
-    return 1 if enforce else 0
+    return 1 if enforce or heb else 0
 
 
 def sync_exclude():
