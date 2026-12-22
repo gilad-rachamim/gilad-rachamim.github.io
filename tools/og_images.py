@@ -18,6 +18,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))  # גם בהרצה עם -I
+import media  # noqa: E402
 SRC = ROOT / "src" / "pages"
 OUT = ROOT / "assets" / "og"
 SKIP = {"pratiut", "privacy", "shipurim", "hitkadmut", "negishut"}
@@ -227,7 +229,7 @@ def draw_one(key, name, site, login=False, limited=False):
     words += ["בלי פרסומות", "עובד בטלפון"][: 3 - len(words)]
     pill(im, W / 2, 405, "  ·  ".join(words[:2]), size=50)   # שתי מילים בלבד: גדול וקריא גם בתצוגה הקטנה
     domain_bar(ImageDraw.Draw(im))
-    im.save(OUT / f"{key}.jpg", quality=84, optimize=True)
+    im.save(OUT / f"{key}.jpg", quality=76, optimize=True, progressive=True)
 
 
 def draw_home(site, free="בחינם  ·  בלי הרשמה", out=None):
@@ -254,7 +256,7 @@ def draw_home(site, free="בחינם  ·  בלי הרשמה", out=None):
         x -= w + gap
     pill(im, W / 2, 404, free, size=52)
     domain_bar(ImageDraw.Draw(im), path)
-    im.save(ROOT / "assets" / (out or f"og-{site}.jpg"), quality=86, optimize=True)
+    im.save(ROOT / "assets" / (out or f"og-{site}.jpg"), quality=80, optimize=True, progressive=True)
 
 
 def draw_card(out, title, sub, label, path=""):
@@ -265,7 +267,7 @@ def draw_card(out, title, sub, label, path=""):
     shadow_text(im, (W / 2, 356), visual(sub), font(FONT_BOLD, 42))
     pill(im, W / 2, 402, label, size=48)
     domain_bar(ImageDraw.Draw(im), path)
-    im.save(ROOT / "assets" / out, quality=86, optimize=True)
+    im.save(ROOT / "assets" / out, quality=80, optimize=True, progressive=True)
 
 
 def draw_dugma(key):
@@ -365,7 +367,7 @@ def draw_tamlul_en():
         d.rectangle([0, H - BAR, W, H], fill=WHITE)
         d.rectangle([0, H - BAR, W, H - BAR + 6], fill=CTA)
         d.text((W / 2, H - BAR / 2 + 3), DOMAIN, font=font(FONT_BOLD, 64), fill=INK, anchor="mm")
-        im.save(OUT / f"{key}.jpg", quality=84, optimize=True)
+        im.save(OUT / f"{key}.jpg", quality=76, optimize=True, progressive=True)
 
 
 def main():
@@ -402,7 +404,7 @@ def main():
     for key, name, site, login, limited in pages():
         sig = hashlib.md5((name + site + str(login) + str(limited) + "v6").encode("utf-8")).hexdigest()[:10]
         seen[key] = sig
-        if done.get(key) == sig and (OUT / f"{key}.jpg").exists():
+        if done.get(key) == sig and media.exists(f"/assets/og/{key}.jpg"):   # כאן או במאגר המדיה
             continue
         draw_one(key, name, site, login, limited)
         n += 1
