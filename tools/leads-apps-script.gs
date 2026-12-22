@@ -176,10 +176,19 @@ function unsubscribe_(token) {
   }
   return false;
 }
+function parashaCount_() {
+  var data = sheet(SpreadsheetApp.getActive(), CFG.SHEET_LEADS, COLS).getDataRange().getValues(), blocked = removedEmails_(data), seen = {};
+  data.forEach(function (r) {
+    var em = String(r[C['מייל']] || '').trim().toLowerCase();
+    if (em && isParasha_(r[C['מקור']]) && r[C['הסכמה לדיוור']] === 'כן' && r[C['סטטוס']] !== 'לא רלוונטי' && !blocked[em]) seen[em] = 1;
+  });
+  return Object.keys(seen).length;
+}
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.ping) return txt('alive ' + new Date() + ' · api-pace · reply-all · reply-gift · kelim-join · shipur-anon · bakasha · shaalot · gmail-api · backlog-order · contacts-all · now-api · pniya-v2 · owner-fallback · one-click · dedupe-email · ad-label · warmup · daily-series · origin-block · follow');
   if (p.run === 'nurture') return txt(runNurtureNow_(p.key));
+  if (p.parashacount) return txt(String(parashaCount_()));   // מספר הנרשמים לערכת שבת, בלי שמות או מיילים
   if (p.mailstats) return txt(JSON.stringify(mailStats_()));   // מספרי שליחה לפי קוד מייל, בלי נמענים
   if (p.u) {
     if (unsubscribe_(p.u)) return page('הוסרתם מרשימת הדיוור', 'לא אשלח עוד מיילים. אם תרצו לשאול משהו – אני כאן בווטסאפ ובטלפון ' + CFG.OWNER_PHONE + '.');
