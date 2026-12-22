@@ -266,7 +266,7 @@
     Object.keys(lists).forEach(function (k) { lists[k].forEach(function (w) { dict[norm(w)] = w; }); });
     var cat = 'chayot', level = 1, word = '', letters = [], picked = [], hints = 0, solved = false, score = 0, streak = 0, last = {};
     var daily = null, challenge = false;
-    function fits(w) { return level === 1 ? w.length <= 4 : level === 2 ? w.length === 5 : w.length >= 6; }
+    function fits(w) { return level === 1 ? w.length === 3 || w.length === 4 : level === 2 ? w.length === 5 : w.length >= 6; }
     function mix(w) {
       var a = norm(w).split(''), s = a;
       for (var i = 0; i < 30; i++) { s = shuffle(a); if (!dict[s.join('')] && s.join('') !== a.join('')) break; }
