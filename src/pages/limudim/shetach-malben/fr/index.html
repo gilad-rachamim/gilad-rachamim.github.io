@@ -1,0 +1,76 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "limudim_shetach_malben_fr",
+ "title": "Aire d’un rectangle : résultat en 1 seconde",
+ "description": "Aire d’un rectangle : calculez-la avec la longueur et la largeur, un côté et l’aire, ou la diagonale. Schéma et étapes, gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle est la formule de l’aire d’un rectangle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aire = longueur × largeur.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer l’aire d’un rectangle quand il manque un côté ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divisez l’aire par le côté connu pour obtenir le côté manquant.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer l’aire d’un rectangle avec la diagonale ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Trouvez l’autre côté avec Pythagore, puis multipliez les deux côtés.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle différence entre l’aire et le périmètre ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"L’aire est la place disponible à l’intérieur ; le périmètre est la longueur du contour : 2 × (longueur + largeur).\"}}, {\"@type\": \"Question\", \"name\": \"Dans quelles unités s’exprime l’aire ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"En unités de longueur au carré, par exemple en centimètres carrés ou en mètres carrés.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de mètres carrés dans un dounam ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Mille mètres carrés.\"}}, {\"@type\": \"Question\", \"name\": \"La formule marche-t-elle aussi pour le carré ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, un carré est un rectangle dont tous les côtés sont égaux.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription, sans publicité et sans limite.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal18-fr.js\" defer></script>",
+ "og_title": "Aire d’un rectangle : calculez-la en 1 seconde",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils d’étude en ligne : cartes mémoire, examens et Tanakh | Les outils de Gilad Rachamim",
+   "/limudim/fr/"
+  ],
+  [
+   "Aire d’un rectangle",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Aire d’un rectangle : calculatrice et formule</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils en cadeau.</p>
+  <p class="sub">Saisissez la longueur et la largeur pour obtenir l’aire, le périmètre et la diagonale avec un schéma. Exemple : une longueur de 8 et une largeur de 5 donnent une aire de 40 et un périmètre de 26.</p>
+</header>
+
+<section class="k-sec g17" data-g18="rect">
+  <div class="g17-f"><label>Ce que je connais <select data-mode><option value="ab">Longueur et largeur</option><option value="sa">L’aire et un côté</option><option value="da">La diagonale et un côté</option></select></label></div>
+  <div class="g17-f" data-pane="ab"><label>Longueur <input type="number" step="any" min="0" inputmode="decimal" data-a value="8" ></label><label>Largeur <input type="number" step="any" min="0" inputmode="decimal" data-b value="5" ></label></div>
+  <div class="g17-f" data-pane="sa" hidden><label>Aire <input type="number" step="any" min="0" inputmode="decimal" data-s value="40" ></label><label>Côté connu <input type="number" step="any" min="0" inputmode="decimal" data-sa value="8" ></label></div>
+  <div class="g17-f" data-pane="da" hidden><label>Diagonale <input type="number" step="any" min="0" inputmode="decimal" data-d value="10" ></label><label>Côté connu <input type="number" step="any" min="0" inputmode="decimal" data-da value="6" ></label></div>
+  <div class="g17-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>La formule : longueur fois largeur</h2>
+  <p>L’aire d’un rectangle est égale au produit de la longueur par la largeur : aire = longueur × largeur. On peut y voir le comptage de petits carrés d’une unité de côté. Un rectangle de longueur 8 et de largeur 5 contient cinq rangées de huit carrés, soit quarante en tout. La formule fonctionne avec toutes les unités, à condition que les deux longueurs soient dans la même, et le résultat s’exprime en unités au carré.</p>
+<h2>Comment utiliser la calculatrice</h2>
+  <p>Choisissez ce que vous connaissez. Avec la longueur et la largeur, saisissez-les pour obtenir l’aire, le périmètre et la diagonale. Si vous connaissez l’aire et un côté, la calculatrice trouve le côté manquant. Si vous connaissez la diagonale et un côté, elle utilise le théorème de Pythagore pour trouver l’autre côté et l’aire. Le schéma se met à jour et la résolution s’affiche étape par étape.</p>
+<h2>Trouver un côté à partir de l’aire</h2>
+  <p>Si l’aire vaut 72 et la longueur 9, la largeur est 72 divisé par 9, soit 8. C’est la même formule à l’envers : côté = aire ÷ autre côté. On résout ainsi les questions sur des pièces, des jardins ou des cartes, quand on connaît la place disponible et que l’on cherche la largeur. La calculatrice montre la division et le périmètre qui en découle.</p>
+<h2>Périmètre d’un rectangle</h2>
+  <p>Le périmètre d’un rectangle est la somme de tous ses côtés : 2 × (longueur + largeur). Un rectangle de 8 sur 5 a un périmètre de 26. Ne confondez pas : l’aire mesure la surface à l’intérieur, le périmètre mesure la longueur du contour. Deux rectangles peuvent avoir le même périmètre et des aires très différentes, et inversement. Les rectangles 6 sur 6 et 10 sur 2 ont tous deux un périmètre de 24, mais leurs aires sont 36 et 20.</p>
+<h2>La diagonale du rectangle</h2>
+  <p>La diagonale est le segment qui relie deux sommets opposés ; sa longueur est la racine carrée de la somme des carrés des côtés. Dans un rectangle de 8 sur 6, la diagonale mesure 10, car 64 plus 36 font 100. La diagonale partage le rectangle en deux triangles rectangles égaux : l’aire de chacun est la moitié de celle du rectangle. C’est utile pour calculer l’aire d’un triangle rectangle.</p>
+<h2>Exemple : carreler une pièce</h2>
+  <p>Une pièce de 5 mètres de long sur 4 de large a une aire de 20 mètres carrés. Un carreau de 60 sur 60 centimètres mesure 0,36 mètre carré, il en faut donc environ 56. Ajoutez dix pour cent pour les coupes et la casse, soit environ 62. Ce calcul est facile une fois l’aire du rectangle connue, c’est pourquoi la plupart des projets de rénovation commencent par là.</p>
+<h2>Exemple : un terrain et le dounam</h2>
+  <p>Un dounam vaut mille mètres carrés. Un terrain de 40 mètres de long sur 25 de large a une aire de mille mètres carrés, soit exactement un dounam. Pour un grand terrain, on vérifie les dimensions sur le plan plutôt qu’à l’œil. Si la forme n’est pas tout à fait rectangulaire, découpez-la en rectangles et en triangles puis additionnez les aires.</p>
+<h2>Conversion d’unités</h2>
+  <p>Si la longueur est en centimètres et la largeur en mètres, convertissez d’abord. Un mètre vaut cent centimètres et un mètre carré vaut dix mille centimètres carrés. L’erreur fréquente consiste à multiplier par cent au lieu de dix mille. À retenir aussi : un centimètre carré vaut cent millimètres carrés, et un dounam vaut mille mètres carrés.</p>
+<h2>Erreurs fréquentes</h2>
+  <p>La première est d’additionner la longueur et la largeur au lieu de les multiplier. La deuxième, de confondre aire et périmètre. La troisième, d’oublier que le résultat est au carré et d’écrire une simple unité de longueur. La quatrième, d’utiliser la diagonale comme si c’était un côté. Et si l’aire est bien plus grande que prévu, vérifiez que les longueurs ont été saisies dans la même unité.</p>
+<h2>Rectangle, carré et parallélogramme</h2>
+  <p>Un carré est un rectangle dont tous les côtés sont égaux : la même formule s’applique, en saisissant une longueur égale à la largeur. Le parallélogramme ressemble au rectangle mais il est penché : on utilise donc la hauteur et non le côté oblique. Chacune de ces formes peut être calculée sur nos pages.</p>
+<h2>À quoi servent les nombres premiers</h2>
+  <p>Construction, travaux, peinture d’un mur, tissu pour un rideau, taille d’un écran, surface d’une feuille ou questions d’examen. Les candidats au baccalauréat israélien (bagrout) ou au psychométrique rencontrent l’aire du rectangle dans presque toutes les questions de géométrie, parfois au sein d’un problème plus complexe sur des figures composées.</p>
+<h2>Autres outils</h2>
+  <p><a class="gold" href="/limudim/fr/">Tous les outils d’étude</a> · <a class="gold" href="/limudim/shetach-ribua/">Aire d’un carré (en hébreu)</a> · <a class="gold" href="/limudim/shetach-makbilit/">Aire d’un parallélogramme (en hébreu)</a> · <a class="gold" href="/limudim/shetach-meshulash/fr/">Aire d’un triangle</a> · <a class="gold" href="/limudim/shetach-trapez/fr/">Aire du trapèze</a> · <a class="gold" href="/limudim/pitagoras/fr/">Théorème de Pythagore</a> · <a class="gold" href="/limudim/matematika/">Mathématiques (en hébreu)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelle est la formule de l’aire d’un rectangle ?</summary><p>Aire = longueur × largeur.</p></details>
+  <details><summary>Comment calculer l’aire d’un rectangle quand il manque un côté ?</summary><p>Divisez l’aire par le côté connu pour obtenir le côté manquant.</p></details>
+  <details><summary>Comment calculer l’aire d’un rectangle avec la diagonale ?</summary><p>Trouvez l’autre côté avec Pythagore, puis multipliez les deux côtés.</p></details>
+  <details><summary>Quelle différence entre l’aire et le périmètre ?</summary><p>L’aire est la place disponible à l’intérieur ; le périmètre est la longueur du contour : 2 × (longueur + largeur).</p></details>
+  <details><summary>Dans quelles unités s’exprime l’aire ?</summary><p>En unités de longueur au carré, par exemple en centimètres carrés ou en mètres carrés.</p></details>
+  <details><summary>Combien de mètres carrés dans un dounam ?</summary><p>Mille mètres carrés.</p></details>
+  <details><summary>La formule marche-t-elle aussi pour le carré ?</summary><p>Oui, un carré est un rectangle dont tous les côtés sont égaux.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription, sans publicité et sans limite.</p></details>
+</section>
+<!--/seo-txt-->

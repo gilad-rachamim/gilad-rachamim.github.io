@@ -1,0 +1,69 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "limudim_shetach_trapez_fr",
+ "title": "Aire d’un trapèze : résultat en 1 seconde",
+ "description": "Aire d’un trapèze : entrez les bases et la hauteur ou les quatre côtés et obtenez le résultat, la formule, un schéma et la méthode. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle est la formule de l’aire d’un trapèze ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Aire du trapèze = ((base a + base b) × hauteur) ÷ 2. Les bases sont les côtés parallèles.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer l’aire d’un trapèze sans la hauteur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On calcule la hauteur à partir d’un triangle auxiliaire formé par la différence des bases et les côtés non parallèles, puis on applique la formule. La calculatrice le fait avec l’option à quatre côtés.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer l’aire d’un trapèze isocèle ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On trouve la hauteur avec Pythagore (hauteur au carré = côté au carré moins la demi-différence des bases au carré), puis on applique la formule.\"}}, {\"@type\": \"Question\", \"name\": \"Comment calculer l’aire d’un trapèze avec les diagonales ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Si l’on connaît les diagonales et l’angle qu’elles forment, l’aire vaut la moitié du produit des diagonales multipliée par le sinus de cet angle. Cette page calcule à partir des bases et de la hauteur, ou des côtés.\"}}, {\"@type\": \"Question\", \"name\": \"Comment trouver la hauteur quand l’aire est connue ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"h = (2 × aire) ÷ (a + b). Choisissez sur la page l’option qui calcule la hauteur à partir de l’aire.\"}}, {\"@type\": \"Question\", \"name\": \"Les côtés d’un trapèze doivent-ils tous être différents ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Une seule paire de côtés parallèles suffit. Si les deux autres côtés sont égaux, le trapèze est isocèle.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription, sans publicité et sans limite.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal15-fr.js\" defer></script>",
+ "og_title": "Aire d’un trapèze : calculez-la en 1 seconde",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils d’étude en ligne : cartes mémoire, examens et Tanakh | Les outils de Gilad Rachamim",
+   "/limudim/fr/"
+  ],
+  [
+   "Aire du trapèze",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Aire d’un trapèze : calculatrice et formule</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils en cadeau.</p>
+  <p class="sub">Saisissez les bases et la hauteur : vous obtenez l’aire et un schéma. Exemple : des bases de 10 et 6 avec une hauteur de 4 donnent une aire de 32.</p>
+</header>
+
+<section class="k-sec g15" data-g15="trapezoid">
+  <div class="g15-f"><label>Ce que je connais <select data-mode><option value="abh">Deux bases et la hauteur</option><option value="legs">Quatre côtés (sans la hauteur)</option><option value="h">Aire et deux bases : trouver la hauteur</option></select></label></div>
+  <div class="g15-f" data-pane="abh"><label>Grande base <input type="number" step="any" min="0" inputmode="decimal" data-a value="10" ></label><label>Petite base <input type="number" step="any" min="0" inputmode="decimal" data-b value="6" ></label><label>Hauteur <input type="number" step="any" min="0" inputmode="decimal" data-h value="4" ></label></div>
+  <div class="g15-f" data-pane="legs" hidden><label>Base a <input type="number" step="any" min="0" inputmode="decimal" data-la value="10" ></label><label>Base b <input type="number" step="any" min="0" inputmode="decimal" data-lb value="6" ></label><label>Côté droit <input type="number" step="any" min="0" inputmode="decimal" data-lc value="5" ></label><label>Côté gauche <input type="number" step="any" min="0" inputmode="decimal" data-ld value="5" ></label></div>
+  <div class="g15-f" data-pane="h" hidden><label>Aire <input type="number" step="any" min="0" inputmode="decimal" data-area value="32" ></label><label>Base a <input type="number" step="any" min="0" inputmode="decimal" data-sa value="10" ></label><label>Base b <input type="number" step="any" min="0" inputmode="decimal" data-sb value="6" ></label></div>
+  <div class="g15-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>La formule</h2>
+  <p>L’aire d’un trapèze est égale à la somme des bases multipliée par la hauteur, divisée par deux : A = ((a + b) × h) ÷ 2. Les bases sont les deux côtés parallèles et la hauteur est la distance perpendiculaire entre elles. L’expression (a + b) ÷ 2 correspond à la droite des milieux du trapèze, c’est-à-dire à la moyenne des bases ; l’aire est donc simplement cette longueur multipliée par la hauteur.</p>
+<h2>D’où vient la formule</h2>
+  <p>On recopie le trapèze, on fait faire un demi-tour à la copie et on l’accole à un côté non parallèle. On obtient un parallélogramme de base a + b et de hauteur h, dont l’aire est (a + b) × h. Le trapèze de départ en représente la moitié, d’où la formule. On peut ainsi la retrouver sans l’apprendre par cœur.</p>
+<h2>Bases et côtés non parallèles</h2>
+  <p>Dans un trapèze, une seule paire de côtés est parallèle : ce sont les bases. Les deux autres côtés ne sont pas forcément égaux ni parallèles. Dans un trapèze isocèle, ils sont égaux ; dans un trapèze rectangle, l’un d’eux est perpendiculaire aux bases et constitue donc la hauteur.</p>
+<h2>Quand la hauteur n’est pas donnée</h2>
+  <p>Parfois, seuls les quatre côtés sont connus. On trouve alors la hauteur grâce à un triangle auxiliaire dont un côté est la différence des bases et les deux autres sont les côtés non parallèles. La formule de Héron donne l’aire de ce triangle, puis : hauteur = 2 × aire du triangle ÷ différence des bases. Il ne reste qu’à appliquer la formule habituelle. La calculatrice le fait quand vous choisissez « Quatre côtés ».</p>
+<h2>Calculer la hauteur à partir de l’aire</h2>
+  <p>Si vous connaissez l’aire et cherchez la hauteur, transformez la formule : h = (2 × aire) ÷ (a + b). C’est utile dans les problèmes, par exemple pour un terrain en forme de trapèze dont on connaît l’aire et la longueur des deux côtés parallèles et dont on demande la largeur. La page le calcule avec l’option « Aire et deux bases ».</p>
+<h2>Trapèze isocèle et trapèze rectangle</h2>
+  <p>Dans un trapèze isocèle, la hauteur se déduit du théorème de Pythagore : h² = côté² − ((a − b) ÷ 2)². Dans un trapèze rectangle, la hauteur est le côté perpendiculaire, sans calcul supplémentaire. Dans les deux cas, on utilise ensuite la même formule de l’aire, et le schéma de la page montre la hauteur en pointillés.</p>
+<h2>Erreurs fréquentes</h2>
+  <p>L’erreur la plus fréquente consiste à confondre la hauteur avec un côté incliné : ce côté est plus long que la hauteur, sauf dans un trapèze rectangle. Vérifiez aussi que vous utilisez bien les deux bases parallèles, et non une base et un côté. Enfin, n’oubliez pas de diviser par deux. Si les deux bases sont égales, la figure est un parallélogramme et son aire vaut base × hauteur.</p>
+<h2>À quoi ça sert</h2>
+  <p>Surface d’un toit, terrain en trapèze, section d’un fossé, table ou moule à gâteau. À l’école : au collège, puis au bagrout et au psychométrique. Vous pouvez imprimer le résultat ou faire une capture d’écran pour la joindre à vos devoirs.</p>
+<h2>Autres outils</h2>
+  <p><a class="gold" href="/limudim/fr/">Tous les outils d’étude</a> · <a class="gold" href="/limudim/shetach-meshulash/fr/">Aire d’un triangle</a> · <a class="gold" href="/limudim/pitagoras/fr/">Théorème de Pythagore</a> · <a class="gold" href="/limudim/hekef-maagal/fr/">Périmètre du cercle</a> · <a class="gold" href="/limudim/shvarim/fr/">Calculatrice de fractions</a> · <a class="gold" href="/limudim/machshevon/fr/">Calculatrice</a> · <a class="gold" href="/limudim/matematika/">Mathématiques (en hébreu)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelle est la formule de l’aire d’un trapèze ?</summary><p>Aire du trapèze = ((base a + base b) × hauteur) ÷ 2. Les bases sont les côtés parallèles.</p></details>
+  <details><summary>Comment calculer l’aire d’un trapèze sans la hauteur ?</summary><p>On calcule la hauteur à partir d’un triangle auxiliaire formé par la différence des bases et les côtés non parallèles, puis on applique la formule. La calculatrice le fait avec l’option à quatre côtés.</p></details>
+  <details><summary>Comment calculer l’aire d’un trapèze isocèle ?</summary><p>On trouve la hauteur avec Pythagore (hauteur au carré = côté au carré moins la demi-différence des bases au carré), puis on applique la formule.</p></details>
+  <details><summary>Comment calculer l’aire d’un trapèze avec les diagonales ?</summary><p>Si l’on connaît les diagonales et l’angle qu’elles forment, l’aire vaut la moitié du produit des diagonales multipliée par le sinus de cet angle. Cette page calcule à partir des bases et de la hauteur, ou des côtés.</p></details>
+  <details><summary>Comment trouver la hauteur quand l’aire est connue ?</summary><p>h = (2 × aire) ÷ (a + b). Choisissez sur la page l’option qui calcule la hauteur à partir de l’aire.</p></details>
+  <details><summary>Les côtés d’un trapèze doivent-ils tous être différents ?</summary><p>Non. Une seule paire de côtés parallèles suffit. Si les deux autres côtés sont égaux, le trapèze est isocèle.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription, sans publicité et sans limite.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,72 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "limudim_stiyat_teken_fr",
+ "title": "Écart type : calcul avec toutes les étapes",
+ "description": "Écart type, variance et moyenne d’une liste de nombres, avec le tableau des écarts et le choix échantillon ou population. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle est la différence entre échantillon et population ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pour une population on divise par n, pour un échantillon par n−1, afin de ne pas sous-estimer la dispersion.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la formule de l’écart type ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La racine carrée de la somme des carrés des écarts à la moyenne, divisée par n ou n−1.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la différence entre variance et écart type ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La variance est l’écart type au carré.\"}}, {\"@type\": \"Question\", \"name\": \"Un écart type peut-il être négatif ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Il est toujours supérieur ou égal à zéro, et n’est nul que si tous les nombres sont identiques.\"}}, {\"@type\": \"Question\", \"name\": \"Que signifie un grand écart type ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Que les données sont dispersées loin de la moyenne.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de nombres peut-on saisir ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Vous pouvez coller une longue liste. Le tableau affiche les 12 premiers et le calcul les inclut tous.\"}}, {\"@type\": \"Question\", \"name\": \"Comment le calculer dans Excel ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"ECARTYPE.STANDARD (STDEV.S) pour un échantillon et ECARTYPE.PEARSON (STDEV.P) pour une population.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription, sans publicité et sans limite.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal17-fr.js\" defer></script>",
+ "og_title": "Écart type : calculez-le avec toutes les étapes",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils d’étude en ligne : cartes mémoire, examens et Tanakh | Les outils de Gilad Rachamim",
+   "/limudim/fr/"
+  ],
+  [
+   "Écart type",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Écart type : calculateur avec les étapes</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils en cadeau.</p>
+  <p class="sub">Collez vos nombres, choisissez échantillon ou population et voyez toutes les étapes. Exemple : 4, 8, 6, 5, 3, 7 donnent un écart type d’échantillon de 1,87.</p>
+</header>
+
+<section class="k-sec g17" data-g17="stdev">
+  <div class="g17-f"><label>Type <select data-kind><option value="s">Échantillon (n−1)</option><option value="p">Population (n)</option></select></label></div>
+  <label>Les nombres (séparés par une espace, une virgule ou un retour à la ligne ; décimales avec un point)<textarea data-nums dir="ltr">4, 8, 6, 5, 3, 7</textarea></label>
+  <div class="g17-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Qu’est-ce que l’écart type ?</h2>
+  <p>L’écart type mesure à quel point les nombres d’un groupe sont dispersés autour de la moyenne. S’ils sont tous proches de la moyenne, il est petit. S’ils sont éloignés les uns des autres, il est grand. Il s’exprime dans la même unité que les données : notes en points, tailles en centimètres, prix en shekels. C’est pourquoi on le préfère à la variance, exprimée en unités au carré.</p>
+<h2>Les étapes du calcul à la main</h2>
+  <p>Calculez d’abord la moyenne de tous les nombres. Soustrayez ensuite la moyenne de chaque nombre et élevez la différence au carré. Additionnez tous les carrés et divisez par n ou par (n−1). On obtient la variance, et sa racine carrée est l’écart type. Le tableau sous le calculateur montre précisément les étapes des écarts et des écarts au carré.</p>
+<h2>Échantillon ou population</h2>
+  <p>Si vous avez toutes les données, par exemple toutes les notes d’une classe, choisissez population et divisez par n. S’il s’agit d’un échantillon tiré d’un groupe plus large, par exemple 30 clients parmi des milliers, divisez par n−1. Cette division par n−1 s’appelle la correction de Bessel et évite de sous-estimer la dispersion. Les manuels et les examens précisent généralement le type demandé ; en cas de doute, on utilise l’échantillon.</p>
+<h2>Exemple chiffré</h2>
+  <p>Supposons que les notes soient 4, 8, 6, 5, 3, 7. Somme : 33, moyenne : 5,5. Les écarts sont −1,5, +2,5, +0,5, −0,5, −2,5 et +1,5. Leurs carrés sont 2,25, 6,25, 0,25, 0,25, 6,25 et 2,25, pour un total de 17,5. Pour un échantillon, on divise par 5 et on obtient une variance de 3,5 et un écart type de 1,87. Pour une population, on divise par 6 et on obtient 1,71.</p>
+<h2>Comment interpréter le résultat</h2>
+  <p>Règle empirique pour une distribution normale : environ 68 % des données se trouvent à moins d’un écart type de la moyenne, environ 95 % à moins de deux et environ 99,7 % à moins de trois. Une note située à plus de deux écarts types de la moyenne est donc considérée comme inhabituelle. C’est ainsi qu’on repère les valeurs extrêmes dans les contrôles qualité, les notes et les mesures.</p>
+<h2>Variance et écart type</h2>
+  <p>La variance est le carré de l’écart type. Elle est commode pour les calculs statistiques, car les variances peuvent s’additionner, mais elle est difficile à interpréter. Le calculateur affiche les deux pour que vous puissiez copier celui qu’il vous faut. Si la variance vaut 3,5, l’écart type est √3,5, soit environ 1,87.</p>
+<h2>Quand l’utilise-t-on ?</h2>
+  <p>En statistiques au lycée et à l’université, en contrôle qualité, en économie pour mesurer la volatilité des prix, en sport pour comparer la régularité des joueurs, et dans la recherche médicale et en psychologie. Entre deux groupes de même moyenne, celui dont l’écart type est le plus petit est le plus homogène.</p>
+<h2>Erreurs fréquentes</h2>
+  <p>L’erreur la plus fréquente est de choisir population quand il faut échantillon, ou l’inverse. Viennent ensuite l’oubli de mettre les écarts au carré, ou l’usage de la valeur absolue à la place du carré. Et si un seul nombre est saisi pour un échantillon, le calcul est impossible, car on diviserait par zéro. Le calculateur vous le signalera.</p>
+<h2>Avec Excel et une calculatrice scientifique</h2>
+  <p>Dans Excel, la fonction ECARTYPE.STANDARD (STDEV.S) calcule l’écart type d’un échantillon et ECARTYPE.PEARSON (STDEV.P) celui d’une population. Une calculatrice scientifique a deux touches, l’une avec la lettre s et l’autre avec la lettre σ. Pour vous entraîner à l’examen, calculez ici à l’aide du tableau complet et comparez avec le résultat de votre calculatrice.</p>
+<h2>Autres outils</h2>
+  <p>Moyenne, médiane et variance font partie de la même famille. Pour calculer une moyenne de notes, il existe un calculateur de bagrout, et les pages de mathématiques proposent des exercices organisés sur les statistiques.</p>
+<h2>Autres outils</h2>
+  <p><a class="gold" href="/limudim/fr/">Tous les outils d’étude</a> · <a class="gold" href="/limudim/memutza-bagrut/fr/">Calculateur de moyenne du bagrout</a> · <a class="gold" href="/limudim/machshevon/fr/">Calculatrice scientifique</a> · <a class="gold" href="/limudim/machshevon-ragil/fr/">Calculatrice classique</a> · <a class="gold" href="/limudim/shvarim/fr/">Calculatrice de fractions</a> · <a class="gold" href="/limudim/matematika/">Mathématiques (en hébreu)</a> · <a class="gold" href="/limudim/shetach-maagal/fr/">Aire d’un cercle</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Quelle est la différence entre échantillon et population ?</summary><p>Pour une population on divise par n, pour un échantillon par n−1, afin de ne pas sous-estimer la dispersion.</p></details>
+  <details><summary>Quelle est la formule de l’écart type ?</summary><p>La racine carrée de la somme des carrés des écarts à la moyenne, divisée par n ou n−1.</p></details>
+  <details><summary>Quelle est la différence entre variance et écart type ?</summary><p>La variance est l’écart type au carré.</p></details>
+  <details><summary>Un écart type peut-il être négatif ?</summary><p>Non. Il est toujours supérieur ou égal à zéro, et n’est nul que si tous les nombres sont identiques.</p></details>
+  <details><summary>Que signifie un grand écart type ?</summary><p>Que les données sont dispersées loin de la moyenne.</p></details>
+  <details><summary>Combien de nombres peut-on saisir ?</summary><p>Vous pouvez coller une longue liste. Le tableau affiche les 12 premiers et le calcul les inclut tous.</p></details>
+  <details><summary>Comment le calculer dans Excel ?</summary><p>ECARTYPE.STANDARD (STDEV.S) pour un échantillon et ECARTYPE.PEARSON (STDEV.P) pour une population.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription, sans publicité et sans limite.</p></details>
+</section>
+<!--/seo-txt-->

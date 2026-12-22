@@ -1,0 +1,74 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "machshev_kod_mors_fr",
+ "title": "Code morse : traducteur gratuit avec son | Les outils de Gilad Rachamim",
+ "description": "Code morse : traduisez un texte en français ou en hébreu en points et en traits, écoutez le son et consultez le tableau. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment écrit-on en code morse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chaque lettre est convertie en une suite de points et de traits, avec un espace entre les lettres et une barre oblique entre les mots. Le traducteur de la page le fait automatiquement.\"}}, {\"@type\": \"Question\", \"name\": \"Existe-t-il un code morse en hébreu ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Chaque lettre hébraïque a son propre code, et le tableau figure sur la page. Les lettres finales utilisent le même code que la lettre ordinaire.\"}}, {\"@type\": \"Question\", \"name\": \"Comment décoder le code morse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choisissez le sens Morse vers le français ou vers l’hébreu et saisissez les signes : points, traits, espace entre les lettres et barre oblique entre les mots.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on écouter le code ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Le bouton « Écouter » joue des sons courts et longs, et la vitesse se règle entre cinq et quarante mots par minute.\"}}, {\"@type\": \"Question\", \"name\": \"Quel est le code de SOS ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Trois points, trois traits et trois points : ... --- ... C’est le signal international de détresse, et ce n’est pas vraiment l’abréviation de mots.\"}}, {\"@type\": \"Question\", \"name\": \"Comment écrit-on les chiffres en morse ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Chaque chiffre compte cinq signes. Le un est un point suivi de quatre traits, le deux deux points puis trois traits, et ainsi de suite. Le tableau complet est sur la page.\"}}, {\"@type\": \"Question\", \"name\": \"Pourquoi une lettre apparaît-elle comme un point d’interrogation ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Parce que la suite n’est pas dans le tableau. En général, il manque un espace entre deux lettres ou il y a un signe en trop.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription, sans installation et sans publicité, dans le cadre d’un projet solidaire.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal15-fr.js\" defer></script>",
+ "og_title": "Code morse : traducteur avec son, traduisez vite | Les outils de Gilad Rachamim",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Ordinateur et téléphone",
+   "/kelim/machshev/fr/"
+  ],
+  [
+   "Code morse",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Code morse : traducteur avec son</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils en cadeau.</p>
+  <p class="sub">Écrivez un texte et obtenez les points et les traits, ou l’inverse. Par exemple : « bonjour à tous » devient -... --- -. .--- --- ..- .-. et ainsi de suite.</p>
+</header>
+
+<section class="k-sec g15" data-g15="morse">
+  <div class="g15-f"><label>Sens <select data-mode><option value="to">Texte → Morse</option><option value="fromheb">Morse → hébreu</option><option value="fromlat">Morse → français</option></select></label><button type="button" data-ex>Exemple : bonjour à tous</button></div>
+  <label for="ms">Saisie</label>
+  <textarea id="ms" data-src placeholder="Écrivez ici un texte, ou des points et des traits"></textarea>
+  <label for="mr">Résultat</label>
+  <textarea id="mr" class="g15-code" data-res readonly></textarea>
+  <div class="g15-f"><button type="button" class="g15-main" data-play>▶ Écouter</button><button type="button" data-stop>⏹ Arrêter</button><label>Vitesse (mots par minute) <input type="number" min="5" max="40" value="15" inputmode="numeric" data-wpm></label><button type="button" data-copy>Copier</button><button type="button" data-swap>⇄ Inverser</button></div>
+  <p data-msg aria-live="polite"></p>
+  <h2>Tableau des lettres hébraïques</h2>
+  <ul class="g15-tbl" data-table></ul>
+  <h2>Lettres latines et chiffres</h2>
+  <ul class="g15-tbl" data-table-lat></ul>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Comment utiliser le traducteur en code morse</h2>
+  <p>Écrivez un texte en français ou en hébreu dans le champ du haut : les points et les traits apparaissent aussitôt en dessous. Les lettres sont séparées par un espace et les mots par une barre oblique ; les accents sont ignorés (É devient E). Pour décoder du morse, choisissez « Morse → français » ou « Morse → hébreu » et saisissez les signes : un point pour le son court et un trait d’union pour le son long. Vous pouvez aussi coller des points et des tirets copiés d’un document ou d’un message.</p>
+<h2>Qu’est-ce que le code morse</h2>
+  <p>Le code morse est un système qui transmet des messages par une suite de sons courts et longs. Chaque lettre est une combinaison unique de points et de traits, et il a été mis au point dans les années 1840 pour le télégraphe. Dans la version internationale utilisée aujourd’hui, la lettre la plus fréquente en anglais, E, reçoit le code le plus court : un seul point.</p>
+<h2>Le code morse en hébreu</h2>
+  <p>Les lettres hébraïques ont leur propre tableau, fondé sur des lettres de son proche en anglais ou sur la structure de l’alphabet. Les lettres finales ont le même code que les lettres ordinaires, et lors du décodage la page rétablit la forme finale en fin de mot. Le tableau figure sur la page, et ceux qui veulent l’apprendre par cœur peuvent y revenir.</p>
+<h2>Enseigner et apprendre l’alphabet morse</h2>
+  <p>Chez les scouts et dans les mouvements de jeunesse, les enfants apprennent le morse comme un jeu : on envoie un message avec une lampe de poche ou en tapotant. Pour apprendre, commencez par les huit lettres les plus courtes, puis ajoutez-en progressivement. La lecture sonore de la page permet d’entraîner l’oreille : réglez la vitesse sur dix ou quinze mots par minute, écoutez, essayez de décoder et vérifiez enfin avec le résultat.</p>
+<h2>Usages modernes du morse</h2>
+  <p>Les radioamateurs utilisent toujours le morse, car il passe à travers un bruit où la voix devient incompréhensible. Il sert aussi à l’accessibilité : des personnes ayant un handicap moteur communiquent avec leur téléphone en tapant du morse, et certains claviers le permettent. Il y a aussi un usage créatif : bracelets, bijoux et tatouages qui cachent un prénom ou une phrase en code.</p>
+<h2>Le son et la vitesse</h2>
+  <p>Quand vous appuyez sur « Écouter », un son régulier retentit. Un point dure une unité, un trait trois unités, l’espace entre les lettres trois unités et entre les mots sept. Le rythme international est ainsi respecté. Vous pouvez ralentir pour apprendre ou accélérer pour vous entraîner. Sur téléphone, un appui supplémentaire est parfois nécessaire avant la lecture, car les navigateurs exigent une action de l’utilisateur avant tout son.</p>
+<h2>Conseils pour décoder</h2>
+  <p>Quand vous collez du morse venu d’ailleurs, vérifiez qu’il y a un espace entre les lettres et une barre oblique entre les mots. Si un point d’interrogation apparaît dans le résultat, la suite n’existe pas dans le tableau : le plus souvent il manque un espace ou il y a un point en trop. Les caractères non pris en charge, comme les voyelles hébraïques (nikoud), sont ignorés.</p>
+<h2>Autres outils</h2>
+  <p><a class="gold" href="/kelim/machshev/fr/">Tous les outils informatiques</a> · <a class="gold" href="/kelim/machshev/mone-lechitzot/">Compteur de clics (en hébreu)</a> · <a class="gold" href="/kelim/machshev/maklit-kol/en/">Enregistreur vocal (en anglais)</a> · <a class="gold" href="/kelim/machshev/sorek-qr/fr/">Lecteur de QR code</a> · <a class="gold" href="/kelim/machshev/masach-shachor/fr/">Écran noir</a> · <a class="gold" href="/limudim/timer/fr/">Minuteur</a> · <a class="gold" href="/kelim/bakasha/fr/">Demander un outil</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions et réponses</h2>
+  <details><summary>Comment écrit-on en code morse ?</summary><p>Chaque lettre est convertie en une suite de points et de traits, avec un espace entre les lettres et une barre oblique entre les mots. Le traducteur de la page le fait automatiquement.</p></details>
+  <details><summary>Existe-t-il un code morse en hébreu ?</summary><p>Oui. Chaque lettre hébraïque a son propre code, et le tableau figure sur la page. Les lettres finales utilisent le même code que la lettre ordinaire.</p></details>
+  <details><summary>Comment décoder le code morse ?</summary><p>Choisissez le sens Morse vers le français ou vers l’hébreu et saisissez les signes : points, traits, espace entre les lettres et barre oblique entre les mots.</p></details>
+  <details><summary>Peut-on écouter le code ?</summary><p>Oui. Le bouton « Écouter » joue des sons courts et longs, et la vitesse se règle entre cinq et quarante mots par minute.</p></details>
+  <details><summary>Quel est le code de SOS ?</summary><p>Trois points, trois traits et trois points : ... --- ... C’est le signal international de détresse, et ce n’est pas vraiment l’abréviation de mots.</p></details>
+  <details><summary>Comment écrit-on les chiffres en morse ?</summary><p>Chaque chiffre compte cinq signes. Le un est un point suivi de quatre traits, le deux deux points puis trois traits, et ainsi de suite. Le tableau complet est sur la page.</p></details>
+  <details><summary>Pourquoi une lettre apparaît-elle comme un point d’interrogation ?</summary><p>Parce que la suite n’est pas dans le tableau. En général, il manque un espace entre deux lettres ou il y a un signe en trop.</p></details>
+  <details><summary>Est-ce gratuit ?</summary><p>Oui, sans inscription, sans installation et sans publicité, dans le cadre d’un projet solidaire.</p></details>
+</section>
+<!--/seo-txt-->
