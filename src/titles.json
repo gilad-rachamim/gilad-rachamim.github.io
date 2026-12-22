@@ -6204,8 +6204,8 @@
 "title": "Compteur de mots en ligne : mots, caractères, phrases"
 },
 "kelim/tochen/sfirat-tavim": {
-"description": "ספירת תווים בטקסט: מדביקים ורואים כמה נשאר עד המגבלה. תווים עם רווחים ובלי, מילים ושורות, ל-SMS, ‏X וגוגל.",
-"title": "ספירת תווים בטקסט: עם ובלי רווחים, ומגבלות SMS"
+"description": "ספירת תווים וסופר מילים בטקסט: מדביקים ורואים כמה נשאר עד המגבלה. תווים עם רווחים ובלי, ל-SMS, ‏X וגוגל.",
+"title": "ספירת תווים וסופר מילים: עם ובלי רווחים"
 },
 "kelim/tochen/shiron": {
 "description": "שירון להדפסה בכמה דקות: מוסיפים שם ומילים ומקבלים חוברת. עם שער, תוכן עניינים ומספור, לשבת, לטיול או לאירוע."
@@ -7449,7 +7449,8 @@
 "description": "Кидуш на шабат строка за строкой на иврите с русской транслитерацией. Вечер пятницы и день субботы, крупный шрифт для стола."
 },
 "kodesh/kivun-yerushalayim": {
-"description": "מצפן אונליין לתפילה מראה את כיוון ירושלים מהמקום שאתם עומדים בו. כך יודעים לאן להתפלל."
+"description": "מצפן תפילה אונליין: מצאו את כיוון התפילה לירושלים מהמקום שאתם עומדים בו, וראו אותו גם על מפה. בחינם ובלי הרשמה.",
+"title": "מצפן תפילה: כיוון תפילה לירושלים"
 },
 "kodesh/kivun-yerushalayim/fr": {
 "description": "Direction de Jérusalem pour la prière : une boussole sur votre écran. Avec capteur et position, 30 villes en Israël et ailleurs.",
