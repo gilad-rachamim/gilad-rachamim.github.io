@@ -1,4 +1,4 @@
-/* Android call pages (/kelim/android/...): maker+version picker (from /assets/android-sicha-data.json),
+/* Android call pages (/kelim/android/...): maker+version picker (from /assets/android-sicha-data-fr.json),
    and after transcription: summary, tasks, reminders (Google Calendar + ICS) and "save to my call journal".
    Needs /assets/sicha-core.js (window.SichaCore). Uses window.YomanDB from /assets/yoman-sichot.js when present.
    Nothing here is sent to a server; the journal lives in this browser's IndexedDB. */
@@ -52,7 +52,7 @@
     showVariant(b, v);
   }
   if (pick) {
-    fetch('/assets/android-sicha-data.json').then(function (r) { return r.json(); }).then(function (d) {
+    fetch('/assets/android-sicha-data-fr.json').then(function (r) { return r.json(); }).then(function (d) {
       DATA = d;
       var fixed = pick.getAttribute('data-brand'), brands = d.brands.filter(function (b) { return !fixed || b.id === fixed; });
       var box = $('as-brands');
