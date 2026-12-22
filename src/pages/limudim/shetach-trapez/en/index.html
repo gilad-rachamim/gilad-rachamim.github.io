@@ -1,0 +1,69 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "limudim_shetach_trapez_en",
+ "title": "Trapezoid Area Calculator – Solve It in Seconds",
+ "description": "Trapezoid area calculator: enter two bases and the height, or four sides, and get the area with formula, drawing and steps. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal15.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is the formula for the area of a trapezoid?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Area of a trapezoid = ((base a + base b) × height) ÷ 2. The bases are the parallel sides.\"}}, {\"@type\": \"Question\", \"name\": \"How do you find the area of a trapezoid without the height?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Find the height from a helper triangle whose sides are the difference of the bases and the two legs, then plug it into the formula. The calculator does this when you choose four sides.\"}}, {\"@type\": \"Question\", \"name\": \"How do you find the area of an isosceles trapezoid?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Find the height with the Pythagorean theorem: height squared equals leg squared minus half the difference of the bases, squared. Then plug it into the formula.\"}}, {\"@type\": \"Question\", \"name\": \"How do you find the area of a trapezoid using the diagonals?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"If you know the diagonals and the angle between them, the area is half the product of the diagonals times the sine of the angle. This page calculates from the bases and height or from the sides.\"}}, {\"@type\": \"Question\", \"name\": \"How do you find the height when the area is known?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Height = (2 × area) ÷ (a + b). On the page, choose the option to find the height from the area.\"}}, {\"@type\": \"Question\", \"name\": \"Do all the sides of a trapezoid have to be different?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. One pair of parallel sides is enough. If the legs are equal, it is an isosceles trapezoid.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, with no sign-up, no ads and no limits.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal15-en.js\" defer></script>",
+ "og_title": "Trapezoid Area Calculator – Solve It in Seconds",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Study tools",
+   "/limudim/en/"
+  ],
+  [
+   "Area of a trapezoid",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Trapezoid area calculator and formula</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A chesed project: free, unlimited, no sign-up, no ads. Plus hundreds more tools as a gift.</p>
+  <p class="sub">Enter the bases and the height and get the area and a drawing. For example: bases 10 and 6 with height 4 give an area of 32.</p>
+</header>
+
+<section class="k-sec g15" data-g15="trapezoid">
+  <div class="g15-f"><label>What I know <select data-mode><option value="abh">Two bases and height</option><option value="legs">Four sides (no height)</option><option value="h">Area and two bases: find the height</option></select></label></div>
+  <div class="g15-f" data-pane="abh"><label>Long base <input type="number" step="any" min="0" inputmode="decimal" data-a value="10" ></label><label>Short base <input type="number" step="any" min="0" inputmode="decimal" data-b value="6" ></label><label>Height <input type="number" step="any" min="0" inputmode="decimal" data-h value="4" ></label></div>
+  <div class="g15-f" data-pane="legs" hidden><label>Base a <input type="number" step="any" min="0" inputmode="decimal" data-la value="10" ></label><label>Base b <input type="number" step="any" min="0" inputmode="decimal" data-lb value="6" ></label><label>Right leg <input type="number" step="any" min="0" inputmode="decimal" data-lc value="5" ></label><label>Left leg <input type="number" step="any" min="0" inputmode="decimal" data-ld value="5" ></label></div>
+  <div class="g15-f" data-pane="h" hidden><label>Area <input type="number" step="any" min="0" inputmode="decimal" data-area value="32" ></label><label>Base a <input type="number" step="any" min="0" inputmode="decimal" data-sa value="10" ></label><label>Base b <input type="number" step="any" min="0" inputmode="decimal" data-sb value="6" ></label></div>
+  <div class="g15-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>The formula</h2>
+  <p>The area of a trapezoid equals the sum of the bases times the height, divided by two: area = ((a + b) × h) ÷ 2. The bases are the two parallel sides, and the height is the perpendicular distance between them. The expression (a + b) ÷ 2 is the midsegment (median) of the trapezoid, the average of the bases, so the area is simply the midsegment times the height.</p>
+<h2>How the proof works</h2>
+  <p>Copy the trapezoid, give the copy a half turn and attach it along a leg. You get a parallelogram with base a + b and height h, whose area is (a + b) × h. The original trapezoid is half of it, which gives the formula. This way you can remember it without rote learning.</p>
+<h2>What is a base and what is a leg?</h2>
+  <p>In a trapezoid only one pair of sides is parallel, and those are the bases. The other two sides are the legs, and they do not have to be equal or parallel. In an isosceles trapezoid the legs are equal, and in a right trapezoid one leg is perpendicular to the bases, so it is the height itself.</p>
+<h2>When there is no height</h2>
+  <p>Sometimes only the four sides are given. Here is how to find the height: take the difference of the bases as one side of a helper triangle whose other two sides are the legs. Finding that triangle's area with Heron's formula gives the height: height = 2 × triangle area ÷ difference of the bases. Then plug it into the usual formula. The calculator on this page does this when you choose "Four sides".</p>
+<h2>Finding the height from the area</h2>
+  <p>If you know the area and want the height, rearrange the formula: height = (2 × area) ÷ (a + b). This helps with word problems, such as a trapezoid-shaped plot where the area and the lengths of the two parallel sides are known and you are asked how wide it is. The page calculates this when you choose "Area and two bases".</p>
+<h2>Isosceles and right trapezoids</h2>
+  <p>In an isosceles trapezoid the height comes from the Pythagorean theorem: height² = leg² − ((a − b) ÷ 2)². In a right trapezoid the height is the perpendicular leg, so no extra calculation is needed. In both cases you then use the same area formula, and the drawing on the page shows the height as a dashed line.</p>
+<h2>Common mistakes</h2>
+  <p>A very common mistake is confusing the height with a slanted leg: the leg is longer than the height, unless it is the upright leg of a right trapezoid. Also check that you are using the two parallel bases, not one base and a leg. And do not forget to divide by two. If the two bases are equal, the shape is a parallelogram, and its area is base times height.</p>
+<h2>Where the median is used</h2>
+  <p>The area of a roof, a trapezoid-shaped piece of land, the cross-section of a channel, a table or a baking pan. And at school: in grades 8 and 9, and at a higher level in matriculation and psychometric exams. You can print the result or take a screenshot and attach it to your homework.</p>
+<h2>More tools</h2>
+  <p><a class="gold" href="/limudim/">All study tools (Hebrew)</a> · <a class="gold" href="/limudim/shetach-meshulash/en/">Area of a triangle</a> · <a class="gold" href="/limudim/pitagoras/en/">Pythagorean theorem</a> · <a class="gold" href="/limudim/hekef-maagal/en/">Circumference of a circle</a> · <a class="gold" href="/limudim/shvarim/">Fraction calculator (Hebrew)</a> · <a class="gold" href="/limudim/machshevon/">Calculator (Hebrew)</a> · <a class="gold" href="/limudim/matematika/">Math (Hebrew)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is the formula for the area of a trapezoid?</summary><p>Area of a trapezoid = ((base a + base b) × height) ÷ 2. The bases are the parallel sides.</p></details>
+  <details><summary>How do you find the area of a trapezoid without the height?</summary><p>Find the height from a helper triangle whose sides are the difference of the bases and the two legs, then plug it into the formula. The calculator does this when you choose four sides.</p></details>
+  <details><summary>How do you find the area of an isosceles trapezoid?</summary><p>Find the height with the Pythagorean theorem: height squared equals leg squared minus half the difference of the bases, squared. Then plug it into the formula.</p></details>
+  <details><summary>How do you find the area of a trapezoid using the diagonals?</summary><p>If you know the diagonals and the angle between them, the area is half the product of the diagonals times the sine of the angle. This page calculates from the bases and height or from the sides.</p></details>
+  <details><summary>How do you find the height when the area is known?</summary><p>Height = (2 × area) ÷ (a + b). On the page, choose the option to find the height from the area.</p></details>
+  <details><summary>Do all the sides of a trapezoid have to be different?</summary><p>No. One pair of parallel sides is enough. If the legs are equal, it is an isosceles trapezoid.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, with no sign-up, no ads and no limits.</p></details>
+</section>
+<!--/seo-txt-->

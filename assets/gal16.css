@@ -7,7 +7,7 @@
 .g16 textarea{width:100%;min-height:150px;font-size:1.05rem}
 .g16 input[type=range]{border:0;padding:0;min-width:120px}
 .g16 ul.g16-l{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.g16 ul.g16-l li{background:#fff;color:#14213d;border:2px solid #d0d7e2;border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;gap:6px}
+.g16 ul.g16-l li{background:#fff;color:#14213d;border:2px solid #d0d7e2;border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .g16 ul.g16-l li b{font-size:1.2rem}
 .g16 li.g16-over{border-color:#d92d20;background:#fef3f2}
 .g16 li.g16-ok{border-color:#12b76a}

@@ -1,0 +1,144 @@
+<!--meta {
+ "site": "kesef",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "delek_en",
+ "title": "Gas Cost Calculator – Price Your Trip in Seconds | Gilad Rachamim's tools",
+ "description": "Gas cost calculator: enter distance and fuel economy to see your trip cost, split it between riders and compare two cars. Free, no sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#delek [hidden]{display:none!important}.dk-row{display:flex;flex-wrap:wrap;gap:.7rem;margin:.6rem 0}.dk-row .field{flex:1 1 9rem;margin:0}.dk-row input,.dk-row select{width:100%;min-height:44px}.dk-seg{display:flex;gap:.4rem;margin:.3rem 0}.dk-seg button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--parchment);cursor:pointer}.dk-seg button[aria-pressed=true]{border-color:var(--gold);color:var(--cream);background:rgba(216,178,90,.14)}.dk-chk{display:flex;align-items:center;gap:.5rem;margin:.5rem 0;min-height:44px}.dk-res{margin-top:.8rem}.dk-res .big{font-size:2rem}.dk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.5rem}.dk-grid div{border:1px solid var(--line);border-radius:12px;padding:.6rem;text-align:center}.dk-grid b{display:block;font-size:1.25rem;color:var(--cream)}.dk-grid span{font-size:.85rem;color:var(--parchment)}.dk-acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}.dk-acts button,.dk-acts a{min-height:44px;padding:.5rem .9rem;border-radius:99px;border:1px solid var(--gold);color:var(--cream);background:transparent;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}.dk-price{font-size:.92rem;color:var(--parchment);margin:.4rem 0}.dk-cars{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}@media(max-width:520px){.dk-cars{grid-template-columns:1fr}}.dk-cars .box2{border:1px solid var(--line);border-radius:12px;padding:.7rem}.dk-cars h3{margin:.1rem 0 .4rem;font-size:1.05rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you calculate the gas cost of a trip?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divide the distance in km by the car's fuel economy (km per liter) and multiply by the price per liter. For example, 100 km at 15 km per liter is about 6.7 liters, and at ₪7.61 a liter that is about ₪51.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate my car's fuel consumption?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fill the tank completely, reset the trip meter, drive for a few days and fill up again. Divide the kilometers you drove by the liters that went in, and that is your real consumption in km per liter.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between km per liter and liters per 100 km?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is the same measurement in two forms. In Israel people usually say km per liter, while manufacturer specs and Europe use liters per 100 km. 15 km per liter is about 6.7 liters per 100 km. The calculator has a switch between the two.\"}}, {\"@type\": \"Question\", \"name\": \"What fuel price does the calculator use?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The price of 95-octane gasoline at self-service: the Ministry of Energy's regulated price for the current month, including VAT. You can change it to any other price, for example full service, diesel or a cheaper station.\"}}, {\"@type\": \"Question\", \"name\": \"How do you split gas money between passengers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Enter how many people are in the car (including the driver, or leave the driver out if they aren't chipping in), and the calculator splits the trip cost equally. You can send the summary to the other passengers on WhatsApp.\"}}, {\"@type\": \"Question\", \"name\": \"Can I compare an electric car with a gasoline car?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. In the two-car comparison, set one of them to \\\"Electric\\\", enter kWh per 100 km and the price per kWh from your electricity bill, and see what each car costs per year.\"}}, {\"@type\": \"Question\", \"name\": \"Is my data sent anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The calculation happens on your phone, and the data is saved only in your browser so you don't have to type it again.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. It is free, unlimited, with no sign-up and no ads, as part of a chesed (kindness) project.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesef-delek-price-en.js\" defer></script><script src=\"/assets/kesef-delek-en.js\" defer></script>",
+ "og_title": "Gas cost calculator: what will the trip cost, split between riders?",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Gas cost calculator",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Gas Cost Calculator: What Will Your Trip Cost?</h1>
+  <p class="sub">Enter the distance and fuel economy and instantly see what the trip costs, what each passenger pays, and what it comes to per month and per year. You can also compare two cars, including an electric one.</p>
+</header>
+
+<div class="tool" id="delek">
+  <section class="box" aria-labelledby="dk-h1">
+    <h2 id="dk-h1">Trip cost</h2>
+    <div class="dk-row">
+      <label class="field"><span>Distance (km)</span><input id="dk-km" class="num-in" inputmode="decimal" placeholder="100"></label>
+      <label class="field"><span>Passengers</span><input id="dk-pax" class="num-in" inputmode="numeric" placeholder="1"></label>
+    </div>
+    <label class="dk-chk"><input id="dk-rt" type="checkbox"> Round trip</label>
+    <div class="dk-seg" role="group" aria-label="Fuel economy unit">
+      <button type="button" id="dk-u1" aria-pressed="true">Km per liter</button>
+      <button type="button" id="dk-u2" aria-pressed="false">Liters per 100 km</button>
+    </div>
+    <div class="dk-row">
+      <label class="field"><span id="dk-clbl">Fuel economy (km per liter)</span><input id="dk-cons" class="num-in" inputmode="decimal" placeholder="15"></label>
+      <label class="field"><span>Price per liter (₪)</span><input id="dk-price" class="num-in" inputmode="decimal" placeholder="7.61"></label>
+    </div>
+    <p class="dk-price" id="dk-pnote"></p>
+    <div class="dk-res" aria-live="polite">
+      <div class="lbl">Trip cost</div>
+      <div class="big" id="dk-cost">-</div>
+      <div class="dk-grid">
+        <div><b id="dk-liters">-</b><span>Liters</span></div>
+        <div><b id="dk-per">-</b><span>Per passenger</span></div>
+        <div><b id="dk-perkm">-</b><span>Cost per km</span></div>
+        <div><b id="dk-dist">-</b><span>Total distance</span></div>
+      </div>
+      <p class="note" id="dk-way"></p>
+    </div>
+    <div class="dk-acts no-print">
+      <button type="button" id="dk-copy">📋 Copy</button>
+      <a href="#" id="dk-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send on WhatsApp</a>
+      <a href="/kelim/kehila/trempim/en/">🚗 Rides</a>
+    </div>
+  </section>
+
+  <section class="box" aria-labelledby="dk-h2">
+    <h2 id="dk-h2">Monthly and yearly spending</h2>
+    <div class="dk-row">
+      <label class="field"><span>Km per month</span><input id="dk-mkm" class="num-in" inputmode="decimal" placeholder="1500"></label>
+    </div>
+    <div class="dk-grid" aria-live="polite">
+      <div><b id="dk-month">-</b><span>Per month</span></div>
+      <div><b id="dk-year">-</b><span>Per year</span></div>
+    </div>
+    <p class="note">Based on the fuel economy and price above.</p>
+  </section>
+
+  <section class="box" aria-labelledby="dk-h3">
+    <h2 id="dk-h3">Compare two cars</h2>
+    <div class="dk-row">
+      <label class="field"><span>Km per year</span><input id="dk-ykm" class="num-in" inputmode="decimal" placeholder="18000"></label>
+    </div>
+    <div class="dk-cars">
+      <div class="box2">
+        <h3>Car A</h3>
+        <label class="field"><span>Type</span><select id="dk-at"><option value="f">Fuel</option><option value="e">Electric</option></select></label>
+        <label class="field"><span id="dk-al">Km per liter</span><input id="dk-ac" class="num-in" inputmode="decimal" placeholder="12"></label>
+        <label class="field" id="dk-ap-w" hidden><span>Price per kWh (₪)</span><input id="dk-ap" class="num-in" inputmode="decimal" placeholder="From your electricity bill"></label>
+      </div>
+      <div class="box2">
+        <h3>Car B</h3>
+        <label class="field"><span>Type</span><select id="dk-bt"><option value="f">Fuel</option><option value="e" selected>Electric</option></select></label>
+        <label class="field"><span id="dk-bl">kWh per 100 km</span><input id="dk-bc" class="num-in" inputmode="decimal" placeholder="16"></label>
+        <label class="field" id="dk-bp-w"><span>Price per kWh (₪)</span><input id="dk-bp" class="num-in" inputmode="decimal" placeholder="From your electricity bill"></label>
+      </div>
+    </div>
+    <div class="dk-res" aria-live="polite">
+      <div class="dk-grid"><div><b id="dk-ca">-</b><span>Car A per year</span></div><div><b id="dk-cb">-</b><span>Car B per year</span></div></div>
+      <p class="note" id="dk-diff"></p>
+    </div>
+    <p class="note">Electricity rates vary with your home bill or the charging station, so there is no fixed price per kWh here. Enter the rate from your own bill.</p>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>What you type is not sent anywhere. The calculation happens on your phone, and the data is saved only in your browser.</span></div>
+</div>
+
+<p class="not-advice"><b>This is a calculator, not advice.</b> The result is an estimate based on the figures you entered. Real fuel consumption depends on driving style, load and weather.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Gas cost calculator: how much does it cost to drive?</h2>
+  <p>The gas cost calculator answers the simplest question before any drive: what will this cost me? Enter how many kilometers you are driving, how much fuel your car uses and the price of a liter, and it works out the trip cost, the amount of fuel you will need and the cost per kilometer. It works for a commute, a day trip around Israel or a drive to a wedding at the other end of the country.</p>
+  <h3>How to calculate the fuel cost of a trip</h3>
+  <p>The formula is simple: distance divided by fuel economy, times the price per liter. If your car does 15 km per liter and you drive 100 km, you will need about 6.7 liters. At ₪7.61 a liter that is about ₪51. A round trip doubles the distance, so it is usually worth ticking "Round trip" if you return the same day.</p>
+  <h3>Fuel consumption: what is your car's real figure?</h3>
+  <p>The figure the car maker publishes is measured in a lab, and real consumption is usually 10% to 25% higher. The accurate way to measure it: fill the tank completely, reset the trip meter, and after a few days of driving fill it up again. Divide the kilometers you drove by the liters that went in, and you get your consumption in km per liter. That measures your own driving, not the brochure figure.</p>
+  <h3>Km per liter or liters per 100 km</h3>
+  <p>In Israel people usually talk about km per liter, while manufacturer specs and Europe use liters per 100 km. Both are the same measurement: 100 divided by km per liter gives liters per 100 km. A car that does 12.5 km per liter uses 8 liters per 100 km. The calculator has a switch between the two, so you can type whatever your spec sheet says.</p>
+  <h3>Splitting the trip cost between passengers</h3>
+  <p>Traveling together to work, on an outing or to an event and want to split the fuel fairly? Enter the number of passengers and the calculator divides the cost equally. You can send the summary on WhatsApp to everyone riding with you, so no one has to do math in their head. For regular rides with neighbors or coworkers there is also a <a class="gold" href="/kelim/kehila/trempim/en/">ride board</a> , free of charge.</p>
+  <h2>The fuel price used</h2>
+  <p>The calculator starts with the regulated price of 95-octane gasoline at self-service, as published by the Ministry of Energy at the start of each month, including VAT. The price is updated every month, and the calculator shows which month it belongs to. Some stations sell for less and full service costs more, so you can change the price to any value you like, including for diesel.</p>
+  <h3>Why the gasoline price changes every month</h3>
+  <p>The gasoline price in Israel is regulated and set each month according to the world fuel price, the dollar exchange rate, excise tax and VAT. When the world price drops, the price at the pump drops at the start of the following month. So the cost of the same route changes from month to month, and it is worth checking again when you plan a long drive.</p>
+  <h2>Monthly and yearly fuel spending</h2>
+  <p>If you know how many km you drive a month, the calculator shows what that comes to per month and per year. It helps when reviewing car expenses in the family budget, and before deciding whether it pays to work closer to home. More on managing money: <a class="gold" href="/kesef/taktziv/en/">Budget</a>, <a class="gold" href="/kesef/achuzim/en/">percentage calculator</a>  and <a class="gold" href="/kesef/en/">all money tools</a>.</p>
+  <h3>Gasoline car vs. electric car</h3>
+  <p>To compare two cars, enter how many km you drive a year and each car's consumption. For an electric car, enter kWh per 100 km and the price per kWh from your own electricity bill, because the home rate differs from the rate at a public charging station. The calculator shows what each car costs per year and the difference. This compares fuel and electricity only: it does not include insurance, license fees, servicing or depreciation.</p>
+  <h3>How to cut your fuel costs</h3>
+  <p>A few simple habits save fuel: press the accelerator gently, keep your tires at the correct pressure, don't carry unnecessary weight, switch off the engine during long stops and plan your trips so you don't cross half the city for a single errand. Sharing rides also lowers the cost per person considerably.</p>
+  <h3>City, highway and traffic driving</h3>
+  <p>Consumption is not constant: in city driving with many stops and starts, a car uses more than on a steady highway drive at a reasonable speed. If you mostly sit in traffic, enter a lower fuel economy than the spec sheet says. You can calculate twice, once with city consumption and once with highway consumption, to get a realistic cost range for a trip that mixes both.</p>
+  <h3>Travel expense reimbursement for employees</h3>
+  <p>Many employers reimburse travel by the km or at a rate set in an agreement. The calculator estimates only the cost of the fuel itself, so it is fine for a rough check but does not replace the official rate in your employment agreement or your organization's policy.</p>
+  <h3>Source of the fuel price</h3>
+  <p>The source is the maximum consumer price published by the Fuel and Gas Administration at the Ministry of Energy. If the price at your station is different, type it into the price field and the calculation updates.</p>
+  <h3>Why it's free</h3>
+  <p>The calculator is part of Gilad Rachamim's tools project: free, unlimited, no sign-up, no ads. What you type is never uploaded to a server. More on transportation: <a class="gold" href="/kelim/kehila/trempim/en/">Rides between communities</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you calculate the gas cost of a trip?</summary><p>Divide the distance in km by the car's fuel economy (km per liter) and multiply by the price per liter. For example, 100 km at 15 km per liter is about 6.7 liters, and at ₪7.61 a liter that is about ₪51.</p></details>
+  <details><summary>How do I calculate my car's fuel consumption?</summary><p>Fill the tank completely, reset the trip meter, drive for a few days and fill up again. Divide the kilometers you drove by the liters that went in, and that is your real consumption in km per liter.</p></details>
+  <details><summary>What is the difference between km per liter and liters per 100 km?</summary><p>It is the same measurement in two forms. In Israel people usually say km per liter, while manufacturer specs and Europe use liters per 100 km. 15 km per liter is about 6.7 liters per 100 km. The calculator has a switch between the two.</p></details>
+  <details><summary>What fuel price does the calculator use?</summary><p>The price of 95-octane gasoline at self-service: the Ministry of Energy's regulated price for the current month, including VAT. You can change it to any other price, for example full service, diesel or a cheaper station.</p></details>
+  <details><summary>How do you split gas money between passengers?</summary><p>Enter how many people are in the car (including the driver, or leave the driver out if they aren't chipping in), and the calculator splits the trip cost equally. You can send the summary to the other passengers on WhatsApp.</p></details>
+  <details><summary>Can I compare an electric car with a gasoline car?</summary><p>Yes. In the two-car comparison, set one of them to "Electric", enter kWh per 100 km and the price per kWh from your electricity bill, and see what each car costs per year.</p></details>
+  <details><summary>Is my data sent anywhere?</summary><p>No. The calculation happens on your phone, and the data is saved only in your browser so you don't have to type it again.</p></details>
+  <details><summary>Is the calculator free?</summary><p>Yes. It is free, unlimited, with no sign-up and no ads, as part of a chesed (kindness) project.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Gas cost calculator: trip cost by distance, fuel economy and gas price, split between passengers. Free, no sign-up}}
