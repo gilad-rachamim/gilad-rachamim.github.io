@@ -1,0 +1,84 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "kol_naki_en",
+ "title": "Remove Background Noise From Audio – Free",
+ "description": "Remove background noise from audio: record or upload a shiur, get a clearer, even, full-volume sound, compare before and after, and save it free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.kn-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kn-time{font:700 2rem Assistant,Arial,sans-serif;text-align:center;margin:.6rem 0 0;color:var(--gold,#e6c57e)}#kn-out{margin-top:1rem}#kn-out audio{width:100%;margin-top:.3rem}#kn-out h3{margin:.9rem 0 0;font-size:1.05rem}#kn-prog{width:100%;accent-color:#d4b062}@media(max-width:520px){.kn-row{grid-template-columns:1fr}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I remove background noise from a recording?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Upload the recording, choose a cleaning level and click \\\"Clean the audio\\\". Listen to before and after.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a recording I already have?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Upload a file from your phone, or record directly on the page.\"}}, {\"@type\": \"Question\", \"name\": \"Is the recording sent to a server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The processing happens on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"What format is it saved in?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"WAV, and you can also share it straight from the page.\"}}, {\"@type\": \"Question\", \"name\": \"What file do I get?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A full-quality WAV file. Save it on your phone or share it, and upload it for transcription or add it to a video.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/olpan-kol-en.js\" defer></script>",
+ "og_title": "Remove background noise from audio – free",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Rabbi's studio",
+   "/kodesh/olpan/en/"
+  ],
+  [
+   "Clean audio",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Remove background noise from audio recordings</h1>
+  <p class="sub">Record here, or upload a recording from your phone. Get clearer sound: less noise and hum, with even, full volume. Listen to before and after, then save.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="kn-form" novalidate>
+    <div class="kn-row">
+      <div class="field"><label for="kn-file">Existing recording</label><input id="kn-file" type="file" accept="audio/*,video/*"></div>
+      <div class="field"><label for="kn-strength">How much to clean</label><select id="kn-strength" name="strength"><option value="1">Gentle</option><option value="2" selected>Normal</option><option value="3">Strong (noisy room)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold" type="button" id="kn-rec">● Record here</button>
+    <button class="btn btn-line" type="button" id="kn-go" disabled>Clean the audio</button>
+  </div>
+  <p id="kn-time" hidden>00:00</p>
+  <progress id="kn-prog" max="1" value="0" hidden></progress>
+  <p class="disclaimer" id="kn-msg" aria-live="polite"></p>
+  <div id="kn-out" hidden>
+    <h3>Before</h3><audio id="kn-before" controls></audio>
+    <h3>After</h3><audio id="kn-after" controls></audio>
+    <div class="share-row">
+      <button class="btn btn-gold btn-sm" type="button" id="kn-share"><svg class="ic"><use href="#wa"/></svg> Share</button>
+      <button class="btn btn-line btn-sm" type="button" id="kn-dl">Save (WAV)</button>
+    </div>
+  </div>
+  <p class="disclaimer">What the tool does: filters low hum (air conditioner, car), lowers the noise between sentences, balances loud and quiet parts, and raises the volume to a full level. The recording stays on your phone and is not uploaded anywhere. A very long recording (over an hour) may be heavy for a phone.</p>
+  <p class="disclaimer">Part of the<a class="gold" href="/kodesh/olpan/en/">rabbi's studio (in Hebrew)</a>. Want the text too? <a class="gold" href="/kelim/tamlul/en/">Transcribe it (in Hebrew)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to clean noise from a lecture recording</h2>
+  <p>Record here or upload an existing recording from your phone. Choose how much to clean: gentle, normal, or strong for a noisy room. Listen to before and after, then save a WAV file or share it.</p>
+  <h3>What the noise remover does</h3>
+  <p>It filters the low hum of an air conditioner or car, lowers the noise between sentences, balances loud and quiet parts, and raises the volume to a full level.</p>
+  <p>The recording stays on your phone. Want the text too? <a class="gold" href="/kelim/tamlul/en/">Lecture transcription (in Hebrew)</a>. Part of the<a class="gold" href="/kodesh/olpan/en/">rabbi's studio (in Hebrew)</a>.</p>
+  <h3>How to use it</h3>
+  <p>Record with the "Record here" button, or choose "Existing recording" from your phone. Pick gentle, normal or strong, and click "Clean the audio". Listen to before and after, then save or share.</p>
+  <h3>Which level to choose</h3>
+  <p>Gentle: a fairly quiet room, when you only want to reduce hum. Normal: most recordings at home or in a synagogue. Strong: a noisy room, a loud air conditioner or the street. Cleaning too hard can slightly change the tone of the voice, so start with Normal and listen.</p>
+  <h3>A tip for your next recording</h3>
+  <p>It's best to stop noise before it gets in: record close to the mouth, turn off the air conditioner and fan, and avoid an empty, echoing room. The cleanup can then be gentler and the voice sounds natural.</p>
+  <h3>What happens to your recording</h3>
+  <p>The cleaning happens on your phone itself. The recording is not uploaded to any server or stored by us. Even a full-length shiur works, it just takes a bit longer. Afterwards you can send the file for transcription and get more accurate text, because the transcription engine hears the words without the noise.</p>
+  <h3>Free, for the benefit of all</h3>
+  <p>There is no payment, subscription or advertising here, and no sign-up is needed. The page was built so anyone can use it easily on a phone or computer. If it helped you, share it with your community or family.</p>
+  <h3>Record well first</h3>
+  <p>A microphone close to the mouth beats any cleanup.</p>
+</section>
+<section class="k-sec"><h2>Cleaning lecture audio before you share it</h2><p>Play the cleaned version from start to finish at least once, or sample the beginning, middle and end, before you send it to students. Use headphones if you can, because leftover hum and clipped word endings are easier to hear that way. If quiet words seem to disappear, go back to your original file and run it again on the Gentle setting. Keep that original: it lets you try another level at any time. This noise remover works on voice recordings such as a shiur, a class, an interview or a voice memo. It cannot bring back words that were never picked up by the microphone, and it does not separate two people talking at once. When you are happy with the result, save the WAV file with a clear name, such as the topic and the date, so it is easy to find later.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I remove background noise from a recording?</summary><p>Upload the recording, choose a cleaning level and click "Clean the audio". Listen to before and after.</p></details>
+  <details><summary>Does it work on a recording I already have?</summary><p>Yes. Upload a file from your phone, or record directly on the page.</p></details>
+  <details><summary>Is the recording sent to a server?</summary><p>No. The processing happens on your phone.</p></details>
+  <details><summary>What format is it saved in?</summary><p>WAV, and you can also share it straight from the page.</p></details>
+  <details><summary>What file do I get?</summary><p>A full-quality WAV file. Save it on your phone or share it, and upload it for transcription or add it to a video.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

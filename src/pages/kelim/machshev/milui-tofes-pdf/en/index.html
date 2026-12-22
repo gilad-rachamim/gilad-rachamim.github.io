@@ -1,0 +1,110 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machshev_milui_tofes_pdf_en",
+ "title": "Fill PDF Form Online Free – No Printing | Gilad Rachamim's tools",
+ "description": "Fill PDF form online free: the tool finds blank lines and boxes, you type and save. No printing, no sign-up, and your file is never uploaded to a server.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/machshev-chatima.css\"><link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I fill out a PDF form I can't type into?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose the file on the page, click the blank line or anywhere on the form and type. The tool writes the text on top of the page, even when the file is scanned or has no fillable fields.\"}}, {\"@type\": \"Question\", \"name\": \"Can I fill a PDF form in Hebrew?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Hebrew text is written right to left as it should be, with nothing to install and no language setting.\"}}, {\"@type\": \"Question\", \"name\": \"How do I tick a checkbox?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Click \\\"Check mark\\\" in the toolbar and then the box on the form. You can drag the mark to adjust its position.\"}}, {\"@type\": \"Question\", \"name\": \"Can I fill and sign in the same file?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. After filling, click \\\"Signature\\\", sign with your finger and download one file with both your entries and your signature.\"}}, {\"@type\": \"Question\", \"name\": \"Is my information sent to the website?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The file and the text you typed stay inside your browser and are not sent to any server.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a limit on the number of forms?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"None. Free, no sign-up, no watermark and no limit on the number of files or pages.\"}}]}</script>",
+ "foot": "<script src=\"/assets/machshev-chatima-en.js\" defer></script>",
+ "og_title": "Fill PDF form online free – no printing needed",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "מחשב וטלפון",
+   "/kelim/machshev/"
+  ],
+  [
+   "Fill a PDF form",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Fill PDF form online free: type and sign</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">A chesed project: free, unlimited, no sign-up, no ads · <a href="/kelim/" style="color:#fff;text-decoration:underline">Plus hundreds more free tools (Hebrew)</a></p>
+  <p class="sub">Got a form as a PDF and need to fill it in? Choose the file, type on the blank lines, tick the boxes and save. No printer and no scanner.</p>
+</header>
+<div class="tool ch-tool" id="ch-app" data-tool="machshev_milui_tofes_pdf" data-start="text">
+  <p class="tm-safe">🔒 Your file and signature are not uploaded anywhere: everything happens inside your phone or computer.</p>
+  <label class="ch-pick" for="ch-file"><b>📄 Choose a PDF file</b>From your phone or computer (you can also drag it here)<input id="ch-file" type="file" accept="application/pdf,.pdf" hidden></label>
+  <p class="ch-sample" id="ch-sample" hidden>👀 This is a sample form to try. We already typed a name and a check mark in it. Choose your own file above.</p>
+  <p class="ch-fname" id="ch-fname"></p>
+  <div class="ch-tools" id="ch-tools">
+    <div class="ch-modes" id="ch-modes" role="group" aria-label="What to add to the page">
+      <button type="button" data-m="text" aria-pressed="true"><span aria-hidden="true">✏️</span> Text</button>
+      <button type="button" data-m="sig" aria-pressed="false"><span aria-hidden="true">✍️</span> Signature</button>
+      <button type="button" data-m="date" aria-pressed="false"><span aria-hidden="true">📅</span> Date</button>
+      <button type="button" data-m="check" aria-pressed="false"><span aria-hidden="true">✔️</span> Check mark</button>
+      <button type="button" data-m="white" aria-pressed="false"><span aria-hidden="true">⬜</span> Cover</button>
+    </div>
+    <div class="ch-row2">
+      <span class="ch-color" id="ch-color" role="group" aria-label="Color">
+        <button type="button" data-c="#111111" aria-pressed="true" aria-label="Black"><i style="background:#111"></i></button>
+        <button type="button" data-c="#1b3a8f" aria-pressed="false" aria-label="Blue"><i style="background:#1b3a8f"></i></button>
+      </span>
+      <button type="button" id="ch-zout" aria-label="Zoom out">🔍−</button>
+      <button type="button" id="ch-zin" aria-label="Zoom in">🔍+</button>
+      <button type="button" id="ch-undo">↶ Undo</button>
+      <label class="ch-chk"><input type="checkbox" id="ch-showb" checked> Mark places to fill</label>
+    </div>
+    <p class="ch-hint" id="ch-hint" aria-live="polite"></p>
+  </div>
+  <div class="ch-pages" id="ch-pages"></div>
+  <p class="ch-msg" id="ch-msg" role="status" aria-live="polite"></p>
+  <div class="actions ch-actions">
+    <button class="btn btn-gold" type="button" id="ch-save">💾 Save signed PDF</button>
+    <label class="btn btn-line" for="ch-file2">Another file<input id="ch-file2" type="file" accept="application/pdf,.pdf" hidden></label>
+  </div>
+  <div class="share-row ch-out" id="ch-out" hidden>
+    <a class="btn btn-gold btn-sm" id="ch-dl" href="#" download>⬇ Download the signed file</a>
+    <button class="btn btn-line btn-sm" type="button" id="ch-share" hidden>Send (WhatsApp, email…)</button>
+  </div>
+  <p class="disclaimer">The tool doesn't change text already written in the file. It adds what you typed, your signature, the date and your marks on top, and everything else stays exactly as it was. Your original file is not changed.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Need to fill out a PDF form? Type right on the lines on your phone, no printing and no uploading to any website, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+
+<dialog class="ch-dlg" id="ch-sigdlg" aria-labelledby="ch-sig-h">
+  <h2 id="ch-sig-h">Your signature</h2>
+  <div id="ch-saved-w" hidden><p class="note">Your saved signature – one click:</p><div class="ch-saved" id="ch-saved"></div></div>
+  <p class="note">Sign with your finger or mouse inside the box:</p>
+  <canvas class="ch-pad" id="ch-pad" aria-label="Signature pad – draw your signature"></canvas>
+  <div class="ch-padrow">
+    <span class="ch-color" id="ch-pen" role="group" aria-label="Pen color">
+      <button type="button" data-c="#1b3a8f" aria-pressed="true" aria-label="Blue pen"><i style="background:#1b3a8f"></i></button>
+      <button type="button" data-c="#111111" aria-pressed="false" aria-label="Black pen"><i style="background:#111"></i></button>
+    </span>
+    <button type="button" class="btn btn-line btn-sm" id="ch-sig-clear">Clear</button>
+  </div>
+  <label class="ch-typed-l" for="ch-typed">Or type your name instead of drawing:</label>
+  <input type="text" id="ch-typed" dir="auto" autocomplete="name" placeholder="For example: John Smith">
+  <label class="ch-chk"><input type="checkbox" id="ch-keep" checked> Save the signature on this device (only on yours, you can delete it)</label>
+  <p class="ch-msg bad" id="ch-sig-msg" aria-live="polite"></p>
+  <div class="actions"><button type="button" class="btn btn-gold" id="ch-sig-ok">Insert signature</button><button type="button" class="btn btn-line" id="ch-sig-cancel">Cancel</button></div>
+</dialog>
+
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How to fill out a PDF form online: type on the lines and download</h2>
+  <p>A registration form, an application to an authority, a declaration, a health fund form or a questionnaire from an employer: it usually arrives as a PDF you can't type into, so you print it, fill it in by pen and scan it. Here you fill it in right on screen. The tool goes over every page, spots blank lines and checkboxes and frames them, so you don't have to guess where to write.</p>
+  <h3>How to fill out a PDF form on phone and computer</h3>
+  <p>Choose the file and the "Text" button is already active. Click a blank line and type. The letters adjust to the size of the line, and Hebrew is written right to left with no settings. You can click anywhere else on the page and add text there, for example when the form has no lines. Tick a checkbox with the "Check mark" button, and add today's date with the "Date" button and a click on the spot. Made a mistake? "Undo" goes back one step.</p>
+  <h3>Forms you can't finish in one go</h3>
+  <p>A long form doesn't have to be filled in one sitting, but the file is not kept on the site, because it is never uploaded to it. So fill in the form, save it, and if fields remain, open the filled file again and complete it. Note that the tool writes on top of the form and doesn't change the original text. A line typed by mistake can be covered with a white rectangle, which only covers and does not erase what is underneath.</p>
+  <h3>What to do after filling</h3>
+  <p>Most forms also need a signature; one click on the "Signature" button on the same page does it. You can also start directly with<a class="gold" href="/kelim/machshev/chatima-pdf/en/">signing a PDF</a>. Is the final file too big for a government website? <a class="gold" href="/kelim/machshev/pdf/en/">PDF compression</a> brings it under the limit. Only have a photo of the form? <a class="gold" href="/kelim/machshev/tzilumim/en/">Shrink and straighten it</a> and then convert it to PDF. All other options, including adding text anywhere, are in the<a class="gold" href="/kelim/machshev/chatima/en/">free PDF editor</a>.</p>
+  <h3>Privacy: a form holds personal details</h3>
+  <p>A filled form contains your name, ID number and address. That's why it matters that the filling website itself receives none of it. On this page the file is opened and saved inside your browser, with no upload to a server and no account, so the details stay with you until you send them yourself.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I fill out a PDF form I can't type into?</summary><p>Choose the file on the page, click the blank line or anywhere on the form and type. The tool writes the text on top of the page, even when the file is scanned or has no fillable fields.</p></details>
+  <details><summary>Can I fill a PDF form in Hebrew?</summary><p>Yes. Hebrew text is written right to left as it should be, with nothing to install and no language setting.</p></details>
+  <details><summary>How do I tick a checkbox?</summary><p>Click "Check mark" in the toolbar and then the box on the form. You can drag the mark to adjust its position.</p></details>
+  <details><summary>Can I fill and sign in the same file?</summary><p>Yes. After filling, click "Signature", sign with your finger and download one file with both your entries and your signature.</p></details>
+  <details><summary>Is my information sent to the website?</summary><p>No. The file and the text you typed stay inside your browser and are not sent to any server.</p></details>
+  <details><summary>Is there a limit on the number of forms?</summary><p>None. Free, no sign-up, no watermark and no limit on the number of files or pages.</p></details>
+</section>
+<!--/seo-txt-->
