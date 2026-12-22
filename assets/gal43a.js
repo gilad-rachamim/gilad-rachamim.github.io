@@ -27,6 +27,15 @@
     return s.length === 1 ? s + '׳' : s.slice(0, -1) + '״' + s.slice(-1);
   }
 
+  function heYear(y) {
+    var n = y % 1000, s = '', H = [['ת', 400], ['ש', 300], ['ר', 200], ['ק', 100]], i;
+    for (i = 0; i < H.length; i++) while (n >= H[i][1]) { s += H[i][0]; n -= H[i][1]; }
+    if (n === 15) s += 'טו';
+    else if (n === 16) s += 'טז';
+    else s += ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'][Math.floor(n / 10)] + ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'][n % 10];
+    return s.length === 1 ? s + '׳' : s.slice(0, -1) + '״' + s.slice(-1);
+  }
+
   /* ---- לוח לועזי ---- */
   function monthTable(y, m, now, withHeb) {
     var first = mk(y, m, 1), len = mk(y, m + 1, 0).getUTCDate(), start = first.getUTCDay(), i, cells = [], rows = '';
@@ -98,13 +107,13 @@
     var when = n <= 0 ? 'היום ראש חודש!' : daysWord(n);
     var list = r.dates.map(function (x) { return dayName(x) + ', ' + fmtDate(x); }).join(' ו');
     var eve = add(r.dates[0], -1);
-    return '<p class="g43-out">ראש חודש ' + r.month + ' ' + r.year + ': ' + list + '</p>' +
+    return '<p class="g43-out">ראש חודש ' + r.month + ' ' + heYear(r.year) + ': ' + list + '</p>' +
       '<p class="g43-note"><b>' + when + '</b>. ' + (two ? 'ראש חודש של שני ימים.' : 'ראש חודש של יום אחד.') +
       ' מתחיל ' + (eve.getUTCDay() === 6 ? 'במוצאי שבת' : 'בערב ' + dayName(eve)) + ', ' + num(eve) + ', ' + (eve.getUTCDay() === 6 ? 'עם צאת השבת.' : 'עם השקיעה.') + '</p>';
   }
   function roshRows(list) {
     return list.map(function (r) {
-      return ['ראש חודש ' + r.month + ' ' + r.year, r.dates.map(num).join(' ו-'), r.dates.map(function (x) { var w = x.getUTCDay(); return w === 6 ? 'שבת' : WD[w]; }).join(' ו'), r.dates.length === 2 ? 'שניים' : 'אחד'];
+      return ['ראש חודש ' + r.month + ' ' + heYear(r.year), r.dates.map(num).join(' ו-'), r.dates.map(function (x) { var w = x.getUTCDay(); return w === 6 ? 'שבת' : WD[w]; }).join(' ו'), r.dates.length === 2 ? 'שניים' : 'אחד'];
     });
   }
   function roshTable(list) {
@@ -192,7 +201,8 @@
   function initRosh(root) {
     var now = today(), list = roshList(now, 14);
     q(root, 'next').innerHTML = roshSummary(list[0], now);
-    q(root, 'table').innerHTML = roshTable(list);
+    var t = document.querySelector('[data-g43-table]');
+    if (t) t.innerHTML = roshTable(list);
   }
 
   var init = { lz: initCal, sh: initClock, rc: initRosh };
