@@ -31,6 +31,10 @@ LIMIT = 800 * 10**6
 BATCH = 200 * 10**6
 CLONES = pathlib.Path.home() / "sites"
 EXT = (".mp4", ".mov", ".webm", ".jpg", ".png")
+# מנועים ומודלים כבדים שהכלים טוענים ב-fetch בלבד (22.12.2026), מאגר c. הכתובת המלאה כתובה בקוד הכלי ושם נשמר עותק
+# ב-Cache Storage (ה-service worker לא שומר שרת אחר). לא להוסיף קובץ שנטען כ-Worker, ‏<script> או importScripts.
+FETCHED = ("assets/vendor/isnet/isnet-general-use-q8.onnx", "assets/vendor/depth-anything/depth-anything-v2-small-q8.onnx",
+           "assets/vendor/speaker/eres2net-sv-16k.onnx", "assets/vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm")
 
 
 def sh(*args, cwd=ROOT):
@@ -65,7 +69,7 @@ def candidates():
         if rel.startswith("assets/og/dugma-"):  # tools/go_short.py קורא אותן מהדיסק
             continue
         out.append(rel)
-    return out
+    return out + [r for r in FETCHED if (ROOT / r).exists()]
 
 
 def target(rel):
@@ -74,7 +78,7 @@ def target(rel):
     m = media.KIT.match(rel)
     if m:
         return media.INDEX[m.group(1)].get("m") or DEMO_REPO
-    return OG_REPO if rel.startswith("assets/og/") else OTHER_REPO
+    return OG_REPO if rel.startswith("assets/og/") or rel in FETCHED else OTHER_REPO
 
 
 def clone(key):

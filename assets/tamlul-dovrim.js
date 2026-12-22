@@ -3,7 +3,8 @@
 // על onnxruntime-web שכבר באתר); הטביעות מחולקות ל-N קבוצות (spectral clustering), וכל מילה מקבלת את מספר הדובר.
 // הפונקציות הטהורות מיוצאות כדי שאפשר לבדוק אותן ב-node.
 
-const MODEL_URL = '/assets/vendor/speaker/eres2net-sv-16k.onnx';
+const MODEL_URL = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/speaker/eres2net-sv-16k.onnx';
+const WASM_URL = 'https://gilad-rachamim.github.io/hakelim-media-c/assets/vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm';
 const MODEL_CACHE = 'tamlul-speaker-v1';
 const ORT_DIR = '/assets/vendor/onnxruntime-web/';
 const SR = 16000, FRAME = 400, SHIFT = 160, NFFT = 512, BINS = 80;
@@ -254,7 +255,7 @@ export function poolSize(nav) {
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
   const getBytes = async url => {
     let c = null;
-    try { c = await caches.open(MODEL_CACHE); const hit = await c.match(url); if (hit) return await hit.arrayBuffer(); } catch (e) { c = null; }
+    try { c = await caches.open(MODEL_CACHE); const hit = await c.match(url) || await c.match(url.slice(url.indexOf('/assets/'))); if (hit) return await hit.arrayBuffer(); } catch (e) { c = null; }
     const r = await fetch(url);
     if (!r.ok) throw new Error('download ' + r.status);
     const copy = r.clone(), buf = await r.arrayBuffer();
@@ -295,7 +296,7 @@ if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScop
   });
   // מביאים את המודל פעם אחת ומקימים מנועים; אם Worker מקונן לא נתמך או נכשל, מחשבים כאן
   const startEngine = async () => {
-    const [model, wasm] = await Promise.all([getBytes(MODEL_URL), getBytes(ORT_DIR + 'ort-wasm-simd-threaded.wasm')]);
+    const [model, wasm] = await Promise.all([getBytes(MODEL_URL), getBytes(WASM_URL)]);
     const want = poolSize(self.navigator), free = [], queue = [];
     if (want > 1 && typeof Worker === 'function') {
       const made = await Promise.allSettled(Array.from({ length: want }, () => helper(model, wasm)));

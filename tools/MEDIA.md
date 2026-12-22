@@ -9,7 +9,7 @@
 
 באותו נתיב יחסי כמו באתר. הכלל (ב-`tools/media.py`): הקובץ קיים כאן = כתובת מקומית; הועבר = כתובת מאגר המדיה.
 
-| c | `gilad-rachamim/hakelim-media-c` | תמונות השיתוף `assets/og` (חוץ מ-`dugma-*`), מאז 22.12.2026 |
+| c | `gilad-rachamim/hakelim-media-c` | תמונות השיתוף `assets/og` (חוץ מ-`dugma-*`), מאז 22.12.2026; וגם המודלים ומנוע ה-wasm הכבדים מ-`assets/vendor` (הרשימה `FETCHED` ב-`media_push.py`) |
 
 תמונת שיתוף חדשה נוצרת כאן (`tools/og_images.py`) ועוברת למאגר המדיה באותו `--sweep`.
 
