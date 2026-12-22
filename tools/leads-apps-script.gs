@@ -1804,20 +1804,25 @@ function sendParashaGift_(name, email, token, consent) {
 }
 function parashaDay_(kit) { var p = kit.date.split('-'); return Number(p[2]) + '.' + Number(p[1]); }
 // המייל השבועי: [נושא, גוף]. ההקדשה בראש; כשאין – הזמנה להקדיש את השבוע הבא; ובסוף נ.ב. מתחלף
+// מסגרת ההקדשה של השבוע הבא (23.12.2026): עולה למעלה, מתחת לכפתור ההורדה; לא מוצגת כשהשבוע או הבא כבר הוקדשו
+function parashaNextBox_(kit) {
+  var nextDate = Utilities.formatDate(addDays(new Date(kit.date + 'T12:00:00Z'), 7), CFG.TZ, 'yyyy-MM-dd');
+  var next = PARASHA_KITS.filter(function (k) { return k.date === nextDate; })[0];
+  if (kit.dedication || (next && next.dedication)) return '';
+  return '<div style="border:1px dashed #ccc;border-radius:8px;padding:10px 12px"><b>רוצים להקדיש את דברי התורה של השבוע הבא?</b><br>' +
+    'לעילוי נשמת, לרפואה או להצלחה, והשם יופיע בראש הערכה.<br>' +
+    'ב-18 ₪ או בכל סכום. הערכה בחינם לכולם, והשותפות שלכם מכסה את העלויות שלה.<br>מיזם חסד, בלי כוונת רווח.<br>' +
+    parashaDedicate_('W', 'להקדשת השבוע הבא') + '</div><br>';
+}
 function parashaMail_(name, kit) {
   var BR = '<br><br>';
   var inner = parashaDedication_(kit) + gHello(name) + ',' + BR + 'הערכה לשולחן השבת לפרשת ' + kit.name + ' מוכנה, בחינם:<br>' + parashaButton_(kit) + 'כדאי להדפיס לפני שבת.' + BR +
+    parashaNextBox_(kit) +
     sipurShavua_(kit) +
     parashaMekarev_(kit) +
     parashaWa_(kit) +
     parashaShare_() + BR +
     'אשמח לשמוע איך היה בשולחן, פשוט ענו למייל הזה.' + BR + 'שבת שלום,<br>גילעד רחמים' + BR;
-  var nextDate = Utilities.formatDate(addDays(new Date(kit.date + 'T12:00:00Z'), 7), CFG.TZ, 'yyyy-MM-dd');
-  var next = PARASHA_KITS.filter(function (k) { return k.date === nextDate; })[0];
-  if (!kit.dedication && !(next && next.dedication)) {
-    inner += '<div style="border:1px dashed #ccc;border-radius:8px;padding:10px 12px">הערכה של השבוע הבא עוד לא הוקדשה. רוצים שתהיה לעילוי נשמת או לרפואת יקירכם? בכל סכום. מיזם חסד, בלי כוונת רווח.<br>' +
-      parashaDedicate_('W', 'להקדשת הערכה של השבוע הבא') + '</div><br>';
-  }
   inner += '<b>נ.ב.</b> ' + parashaPs_(kit);
   return ['פרשת ' + kit.name + ': שולחן השבת מוכן 🕯️', inner];
 }
