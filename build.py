@@ -7,7 +7,7 @@
 
 הרצה:  python3 build.py
 """
-import json, os, re, sys, pathlib, datetime, hashlib, subprocess
+import collections, json, os, re, sys, pathlib, datetime, hashlib, subprocess
 import urllib.parse
 import html as html_lib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "tools"))
@@ -21,7 +21,7 @@ _ap.add_argument("--lang", choices=("he",) + tuple(i18n.FOREIGN), default=os.env
 LANG = _ap.parse_known_args()[0].lang
 
 ROOT = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media, maamarim
+sys.path.insert(0, str(ROOT / "tools")); import autolink, eshkol, media, maamarim, shared_blocks
 media.write_js()  # לפני שמחשבים ?v= : assets/media-split.js
 SRC = ROOT / "src" / "pages"
 
@@ -2197,6 +2197,7 @@ MAAMARIM = maamarim.load(SRC)
 pages = []
 TOOLS_JSON = []
 site_pages = {k: [] for k in SITES}
+OUTPUTS, SITE_OUT = [], collections.defaultdict(list)
 VIRTUAL = {SRC / u.strip("/") / "index.html": v for u, v in I18N.virtual.items()}
 for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     raw = VIRTUAL[path][0] if path in VIRTUAL else path.read_text(encoding="utf-8")
@@ -2362,6 +2363,9 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
     html = html.replace("%APPS_MIN%", str(APPS_MIN)).replace("%APPS_LIVE%", str(APPS_LIVE))
     html = maamarim.inject(html)  # פניות שפורסמו: בסוף, כדי שטקסט של קורא לא יעבור עיבוד תבנית
     out.write_text(html, encoding="utf-8")
+    OUTPUTS.append(out)
+    if not meta.get("no_precache") and site:
+        SITE_OUT[meta["site"]].append(out)
     if meta.get("manifest"):
         man = dict({"id": url_path, "start_url": url_path, "scope": url_path, "dir": "rtl", "lang": "he"}, **meta["manifest"])
         man.pop("apple_touch_icon", None)
@@ -2386,6 +2390,8 @@ for path in sorted(SRC.rglob("*.html")) + sorted(VIRTUAL):
 if LANG:
     print(f"--lang {LANG}: נבנו רק דפי השפה; קבצים משותפים לא נכתבו (בנייה מלאה ב-CI)")
     sys.exit(0)
+# קוד שחוזר באלפי דפים -> assets/hk (tools/shared_blocks.py)
+SHARED = shared_blocks.run(ROOT, OUTPUTS, SPRITE)
 # PWA לכל תת-אתר: manifest + service worker בתיקייה של התת-אתר (הטווח שלו = התיקייה).
 SW_SRC = (ROOT / "src" / "sw.js").read_text(encoding="utf-8")
 for key, site in SITES.items():
@@ -2411,7 +2417,8 @@ for key, site in SITES.items():
     pre = site_pages[key] + ["/assets/site.css", "/assets/kelim.css", "/assets/kelim.js", "/assets/hakraa-daf.js","/assets/track.js", "/assets/discover.js", "/assets/discover2.js", "/assets/helper.js",
                              "/assets/fonts/FrankRuhlLibre-wght.woff", "/assets/fonts/Assistant-wght.woff",
                              f"/assets/icon-{site['icon']}-192.png"] + site.get("css", []) + site.get("js", []) + site.get("precache", [])
-    pre = [vurl(p) if re.search(r"^/assets/.*\.(js|css)$", p) else p for p in pre]
+    pre += sorted({u for o in SITE_OUT[key] for u in SHARED[o]})  # בלי אינטרנט: גם הקבצים המשותפים של הדפים השמורים
+    pre = [vurl(p) if re.search(r"^/assets/(?!hk/).*\.(js|css)$", p) else p for p in pre]
     ver = hashlib.md5((SW_SRC + json.dumps(pre)).encode("utf-8")).hexdigest()[:10]  # טביעת תוכן (קבצים קבועים עם ?v= + רשימת הדפים), לא שעת הבנייה: בנייה זהה = sw.js זהה
     (d / "sw.js").write_text(SW_SRC.replace("__CACHE__", f"{key}-{ver}").replace("__PRECACHE__", json.dumps(pre)), encoding="utf-8")
     print(f"pwa {key}: {len(site_pages[key])} pages")
