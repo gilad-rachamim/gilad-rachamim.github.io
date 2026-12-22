@@ -68,7 +68,7 @@ def render(p, cat):
 
     for size in (132, 118, 104, 92):
         name_f = font(FONT_BOLD, size)
-        name = wrap(d, p["name"], name_f, S - 2 * PAD)
+        name = wrap(d, p.get("card_name") or p["name"], name_f, S - 2 * PAD)
         if len(name) <= 3:
             break
     y = tag_top - 40 - len(name) * int(size * 1.18)

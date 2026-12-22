@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 # מייצר את דפי החנות מ-products.json אל src/pages/kelim/chanut/ (ואז build.py בונה אותם).
 # הרצה:  python -X utf8 tools/chanut/gen.py
+# כותב רק את דף החנות ואת דפי המוצרים שיש להם "h1", ולא מוחק כלום. שאר הקבצים בתיקייה
+# (תרגומים en/fr, דף תודה, דפים ידניים כמו sefer-halom-krav) נשארים כמו שהם.
+# שינוי בדף שנוצר מכאן עושים ב-products.json או כאן, לא ב-HTML, אחרת ההרצה הבאה דורסת אותו.
 # תמונות המוצרים (שדה image): python tools/chanut/images.py – אחרי שינוי שם, תגית, נתונים או צבעים.
-import json, html, os, urllib.parse, shutil
+import json, html, os, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "src", "pages", "kelim", "chanut")
@@ -33,7 +36,7 @@ def price_txt(p):
 def cover(p, big=False):
     stats = "".join(f"<i>{esc(s)}</i>" for s in p["stats"])
     return (f'<div class="cv{" cv-big" if big else ""}" style="--c1:{p["c1"]};--c2:{p["c2"]}" role="img" aria-label="שער: {esc(p["name"])}">'
-            f'<span class="cv-k">{esc(CATN[p["cat"]])}</span><b>{esc(p["name"])}</b><em>{esc(p["tag"])}</em>'
+            f'<span class="cv-k">{esc(CATN[p["cat"]])}</span><b>{esc(p.get("card_name") or p["name"])}</b><em>{esc(p["tag"])}</em>'
             f'<span class="cv-s">{stats}</span><span class="cv-u">hakelim.com</span></div>')
 
 
@@ -178,7 +181,10 @@ def card_html(p, wide=False):
         labels = '<span class="lab">מחולק בחינם באהבה למי שקשה לו</span>'
     if p.get("free"):
         labels = '<span class="lab">ספר חינם</span>'
+    if p.get("card_label"):
+        labels = f'<span class="lab">{esc(p["card_label"])}</span>'
     pr = "חינם" if p.get("free") else f'{esc(p["price"])} <small>₪</small>'
+    pr = esc(p["card_price"]) if p.get("card_price") else pr
     row = []
     if page:
         row.append(f'<a class="btn btn-gold" href="{page}" data-ch="chanut_product" data-p="{pid}" data-pl="card">לפרטים</a>')
@@ -282,7 +288,8 @@ def build_product(p):
         ld["brand"] = {"@type": "Brand", "name": "מיזם הכלים של גילעד רחמים"}
     m = {"site": "kelim", "nav": "tchumim", "tool": "chanut_" + pid.replace("-", "_"), "title": p["title"], "description": p["desc"],
          "og_title": p["h1"], "priority": "0.8", "no_chesed": True, "no_kurs": True,
-         "crumbs": [["החנות", "/kelim/chanut/"], [p["name"], None]],
+         **({"card_name": p["card_name"]} if p.get("card_name") else {}),
+         "crumbs": [["החנות", "/kelim/chanut/"], [p.get("card_name") or p["name"], None]],
          "head": "<style>" + PAGE_CSS + "</style>" + jsonld(ld) + jsonld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}),
          "foot": "<script>" + JS + "</script>"}
     label = '<p class="lab">מחולק בחינם באהבה למי שקשה לו</p>' if p.get("free_label") else ""
@@ -291,6 +298,7 @@ def build_product(p):
     related = "".join(f'<li><a href="{fix_link(u)}">{esc(t)}</a></li>' for u, t in p["related"] if fix_link(u) not in hid)
     price_line = f'<div class="price">{esc(pr)} ₪</div>'
     pw = '<p class="fine">מחיר מינימום. מי שרוצה לתת יותר, מחזיק את המיזם.</p>' if p.get("pwyw") else ""
+    pitch = p["pitch_html"] + "\n" if p.get("pitch_html") else ""  # HTML חופשי לפני "מה כלול"
     body = f"""
 <header class="k-hero">
   <h1>{esc(p['h1'])}</h1>
@@ -303,7 +311,7 @@ def build_product(p):
 <a class="btn btn-gold" href="{buy_url(p, 'top')}" rel="noopener" data-ch="chanut_buy" data-p="{pid}" data-pl="top">לרכישה מאובטחת ב-Payhip</a>
 <a class="btn" href="{wa}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="top">שאלו אותי בווטסאפ</a>
 <span class="quiet">קשה כלכלית? <a href="{wa_url('שלום גילעד רחמים, קשה לי כלכלית כרגע ואשמח לדעת אם יש קופון עבור ' + p['name'])}" rel="noopener" data-ch="chanut_wa" data-p="{pid}" data-pl="coupon">כתבו לי בווטסאפ ואשמח לתת קופון</a></span></div>
-<section><h2>מה כלול</h2><ul class="ok">{"".join(f"<li>{esc(x)}</li>" for x in p['includes'])}</ul></section>
+{pitch}<section><h2>מה כלול</h2><ul class="ok">{"".join(f"<li>{esc(x)}</li>" for x in p['includes'])}</ul></section>
 <section><h2>למי זה מתאים</h2><ul class="ok">{"".join(f"<li>{esc(x)}</li>" for x in p['forwho'])}</ul></section>
 {secs}
 <section aria-labelledby="h-faq"><h2 id="h-faq">שאלות נפוצות</h2>
@@ -316,17 +324,18 @@ def build_product(p):
     return meta_block(m) + body
 
 
+def write(folder, text):
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def main():
-    if os.path.isdir(OUT):
-        shutil.rmtree(OUT)
-    os.makedirs(OUT)
-    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(build_shop())
+    write(OUT, build_shop())
     n = 1
     for p in D["products"]:
         if p.get("h1"):
-            d = os.path.join(OUT, p["slug"])
-            os.makedirs(d)
-            open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(build_product(p))
+            write(os.path.join(OUT, p["slug"]), build_product(p))
             n += 1
     print("OK:", n, "pages ->", OUT)
 
