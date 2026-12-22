@@ -181,7 +181,7 @@ export async function retryPending(env, max = 4) {
     if (!rec || rec.refund || !rec.docId) continue;
     // קבלה שהופקה ולא נשלחה (האלופים עוד ראו אותה כטיוטה): עוד עד שלושה ניסיונות שליחה
     if (rec.stage === 'issued') {
-      if (rec.sent === false && rec.email && (rec.sends || 0) < 4) { done++; await trySend(env, String(rec.id), rec); if (rec.sent) issued++; }
+      if (rec.sent === false && rec.email && (rec.sends || 0) < 6) { done++; await trySend(env, String(rec.id), rec); if (rec.sent) issued++; }
       continue;
     }
     if (rec.stage !== 'error') continue;
