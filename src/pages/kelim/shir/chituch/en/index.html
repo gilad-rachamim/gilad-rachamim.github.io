@@ -1,0 +1,109 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shir_chituch_en",
+ "title": "Audio Cutter – Trim Songs to MP3 for Free | Gilad Rachamim's tools",
+ "description": "Audio cutter in your browser: select a part on the waveform, add fade in and fade out, and download an MP3 ringtone. No upload, no sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><style>.kd-drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:1.3rem 1rem;cursor:pointer;color:var(--parchment)}.kd-drop.on{background:rgba(216,178,90,.12)}.kd-drop b{display:block;font-size:1.15rem;margin-bottom:.2rem}.kd-safe{font-size:.92rem;color:var(--muted)}.kd-info{color:var(--muted);font-size:.92rem;margin:.6rem 0 .2rem;overflow-wrap:anywhere}.kd-modes{border:0;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.4rem}.kd-modes legend{width:100%;margin-bottom:.35rem;font-weight:700}.kd-modes label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.45rem .8rem;cursor:pointer;min-height:44px}.kd-modes input{accent-color:var(--gold)}.kd-plan{font-size:.95rem;margin:.4rem 0 .8rem;min-height:1.3em}.kd-plan.warn,.kd-box .warn{color:#f0a868}.kd-box .ok{color:#6fd28a}.kd-box{margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}.kd-big{font-size:1.25rem;font-weight:800;color:var(--gold)}.kd-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;margin:.6rem 0}.kd-row .btn{min-height:44px}.ch-wave{display:block;width:100%;height:130px;border:1px solid var(--line);border-radius:12px;margin:.6rem 0;touch-action:none;cursor:ew-resize;background:rgba(0,0,0,.18)}.ch-times,.ch-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.5rem}.ch-nud{display:flex;gap:.3rem;align-items:center}.ch-nud input{text-align:center;min-width:0;flex:1}.ch-nud .btn{min-width:44px;min-height:44px}.ch-nud input.bad{border-color:#f0a868}.ch-prog{width:100%;height:10px;margin:.4rem 0}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I cut a song on my phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Open this page in your phone's browser, choose the song, drag the handles on the waveform to the part you want (or type the times) and press \\\"Cut and download MP3\\\". No app to install.\"}}, {\"@type\": \"Question\", \"name\": \"How do I make a song into a ringtone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Cut a part of about 30 seconds from the chorus here, with a fade in and fade out, and download the MP3. On Android and Samsung choose it under Settings, Sounds and vibration, Ringtone.\"}}, {\"@type\": \"Question\", \"name\": \"How many seconds should a ringtone be?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"20 to 30 seconds is enough, because the phone plays the ringtone in a loop. Start straight at the chorus and not at the silence at the beginning.\"}}, {\"@type\": \"Question\", \"name\": \"What format should an iPhone ringtone be?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The iPhone needs an M4R file added through a computer. The tool downloads MP3; convert it to M4R in Apple Music or iTunes and transfer it by cable, or use GarageBand on the iPhone.\"}}, {\"@type\": \"Question\", \"name\": \"Can I cut a song from YouTube?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The tool cuts only a file that is on your device. Cut only songs that belong to you or that you are allowed to use.\"}}, {\"@type\": \"Question\", \"name\": \"Is my song uploaded to the internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The cutting and MP3 encoding happen inside your browser, and the song is not sent to any server.\"}}, {\"@type\": \"Question\", \"name\": \"Is it really free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Free, unlimited, no sign-up, no ads. It is part of Gilad Rachamim's tools project, a volunteer project with no profit motive.\"}}, {\"@type\": \"Question\", \"name\": \"Can I remove the middle of a song and join the two sides?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The tool keeps one continuous part, from the start point to the end point. Joining several parts needs audio editing software.\"}}, {\"@type\": \"Question\", \"name\": \"My song is inside a video. How do I cut it?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"First convert the video with the MP4 to MP3 converter on the site, then open the resulting file here and cut it.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-chituch-en.js\" defer></script>",
+ "og_title": "Audio Cutter – MP3 Ringtone Clips, Free",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "My song (Hebrew)",
+   "/kelim/shir/"
+  ],
+  [
+   "Audio cutter",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Audio Cutter – Cut a Song into a Ringtone in Your Browser</h1>
+  <p class="sub">Select a part on the waveform, listen, add fade in and fade out, and download an MP3. The song stays with you.</p>
+</header>
+
+<div class="tool" id="ch-tool">
+  <p class="kd-safe">🔒 The song is not uploaded anywhere: the cutting happens inside your phone or computer.</p>
+  <label class="kd-drop" id="ch-drop" for="ch-file"><b>🎵 Choose a song to cut</b>MP3, M4A, WAV and more. On a computer you can also drag a file here.<input id="ch-file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" hidden></label>
+  <p class="kd-info" id="ch-name" aria-live="polite">Preparing a sample tune…</p>
+  <canvas id="ch-wave" class="ch-wave" role="img" aria-label="The song's waveform. Drag the handles to select a part. You can also type times in the fields below."></canvas>
+  <div class="ch-times">
+    <div class="field"><label for="ch-start">Start (minutes:seconds)</label><div class="ch-nud"><button type="button" class="btn btn-line btn-sm" data-ch-nudge="a:-0.5" aria-label="Start half a second earlier">−</button><input id="ch-start" type="text" dir="ltr" inputmode="decimal" autocomplete="off" value="0:04.0"><button type="button" class="btn btn-line btn-sm" data-ch-nudge="a:0.5" aria-label="Start half a second later">+</button></div></div>
+    <div class="field"><label for="ch-end">End (minutes:seconds)</label><div class="ch-nud"><button type="button" class="btn btn-line btn-sm" data-ch-nudge="b:-0.5" aria-label="End half a second earlier">−</button><input id="ch-end" type="text" dir="ltr" inputmode="decimal" autocomplete="off" value="0:14.0"><button type="button" class="btn btn-line btn-sm" data-ch-nudge="b:0.5" aria-label="End half a second later">+</button></div></div>
+  </div>
+  <p class="kd-info" id="ch-len" aria-live="polite">Clip length: 10.0 seconds</p>
+  <div class="kd-row"><span>Quick length:</span><button type="button" class="btn btn-line btn-sm" data-ch-len="20">20 seconds</button><button type="button" class="btn btn-line btn-sm" data-ch-len="30">30 seconds (ringtone)</button><button type="button" class="btn btn-line btn-sm" data-ch-len="40">40 seconds</button></div>
+  <div class="ch-opts">
+    <div class="field"><label for="ch-fin">Fade in</label><select id="ch-fin"><option value="0">Off</option><option value="1">1 second</option><option value="2" selected>2 seconds</option><option value="3">3 seconds</option><option value="5">5 seconds</option></select></div>
+    <div class="field"><label for="ch-fout">Fade out</label><select id="ch-fout"><option value="0">Off</option><option value="1">1 second</option><option value="2">2 seconds</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option></select></div>
+    <div class="field"><label for="ch-q">MP3 quality</label><select id="ch-q"><option value="128">Standard (128)</option><option value="192" selected>High (192)</option></select></div>
+  </div>
+  <div class="kd-row"><button class="btn btn-line" type="button" id="ch-play" disabled>▶ Play the clip</button> <button class="btn btn-gold" type="button" id="ch-go" disabled>✂️ Cut and download MP3</button></div>
+  <progress id="ch-prog" class="ch-prog" max="1" value="0" hidden></progress>
+  <div class="kd-box" id="ch-box" hidden aria-live="polite">
+    <div class="kd-big" id="ch-size"></div>
+    <p id="ch-msg"></p>
+    <div class="kd-row"><a class="btn btn-gold" id="ch-dl" href="#" hidden>⬇️ Download the clip (MP3)</a> <button type="button" class="btn btn-line" id="ch-share" hidden>Share</button></div>
+  </div>
+  <p class="disclaimer">MP3 encoding is done in the browser with lamejs (open source). Cut only songs that belong to you or that you are allowed to use.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Cut a song into a ringtone for free, right in your browser: https://hakelim.com/kelim/shir/chituch/" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/shir/haklata/en/">🎙️ Record a song</a> · <a href="/kelim/shir/clip/">a clip for your song (Hebrew)</a> · <a href="/kelim/shir/karaoke/en/">karaoke</a> · <a href="/kelim/shir/metronom/en/">Metronome</a> · <a href="/kelim/shir/">All song tools (Hebrew)</a></nav>
+</div>
+
+<p class="sub" style="text-align:center">Is the song inside a video? <a href="/kelim/shir/mp4-mp3/en/">MP4 to MP3 converter</a></p>
+<p class="sub" style="text-align:center">Want to cut a video rather than a song? <a href="/kelim/machshev/chituch-video/en/">Video trimmer</a></p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Cut songs online without uploading them</h2>
+  <p>Want just the chorus of a song, a ringtone clip, a video intro or a shorter version for an event? Choose the song, drag the two handles on the waveform until the highlighted part is exactly what you want, play it with one click and download a new MP3 file. A sample tune with a marked section is already waiting when you open the page, so you can try everything before choosing your own song. The cutting happens inside your browser: the song is not uploaded to any server, there is no waiting for upload and download, and there is no limit on song length or number of cuts.</p>
+  <h2>How to cut a song, step by step</h2>
+  <ul>
+    <li><b>Choose a song</b> From your phone or computer. MP3, M4A, WAV, AAC, OGG and more are supported – any format your browser can play.</li>
+    <li><b>Select the part</b> By dragging the handles on the waveform. Loud parts of a song show as tall sections of the wave, which makes the chorus easy to find.</li>
+    <li><b>Fine-tune</b> In the start and end fields (for example <span dir="ltr">1:05.5</span>), or with the + and − buttons that move by half a second.</li>
+    <li><b>Listen</b> to the clip exactly as it will come out, including the fade in and fade out.</li>
+    <li><b>Press "Cut and download MP3"</b>, and a few seconds later the file is ready to download, and on a phone also to share.</li>
+  </ul>
+  <h2>Cutting a song into a ringtone</h2>
+  <p>A good ringtone starts straight at the part you recognize, usually the chorus, not in the quiet opening of the song. The "30 seconds" button sets a part the length of a normal ring from the point you chose, and then you just move it to the chorus. It is worth keeping a fade in of a second or two so the ring does not jump in at full volume, and a fade out at the end so it is not cut off mid-word. Most phones play the ringtone in a loop, so a part of 20 to 30 seconds is plenty.</p>
+  <h2>How long should the clip be? Length by purpose</h2>
+  <table class="ns-tbl"><thead><tr><th>What the clip is for</th><th>Comfortable length</th><th>Fade in / out</th></tr></thead><tbody>
+    <tr><td>Message or notification sound</td><td>2–5 seconds</td><td>None, or very short</td></tr>
+    <tr><td>Phone ringtone</td><td>20–30 seconds</td><td>1 second fade in</td></tr>
+    <tr><td>Video intro</td><td>10–20 seconds</td><td>2–3 second fade out, to move into speech</td></tr>
+    <tr><td>Entrance to a hall, chuppah or bar mitzvah</td><td>By the length of the walk, usually a minute or two</td><td>A long fade out, so it does not stop abruptly</td></tr>
+    <tr><td>Dance or performance</td><td>By the choreography</td><td>Check with the dancers before the event</td></tr>
+  </tbody></table>
+  <h2>Cutting a song for a chuppah, an event or a dance</h2>
+  <p>At an event there is no second chance, so prepare the file in advance and do not rely on "we will stop it in time". Choose a starting point where the song opens on a musical phrase rather than mid-word, leave a few extra seconds at the end in case the walk takes longer, and add a fade out. After downloading, play the file once from start to finish and send it to the DJ or whoever runs the sound. The tool cuts one continuous part at a time; if you need to join two parts of a song into one file, use audio editing software.</p>
+  <h2>Cutting MP3 without losing quality</h2>
+  <p>The clip is saved as a stereo MP3, in high quality (192) by default, or standard quality (128) for a smaller file. Even if the original is M4A or WAV, you get an MP3, the format every phone, computer, speaker and player knows. For good quality, start from the best source file you have and not from one that has already been compressed several times.</p>
+  <h2>Song editing – fade in and fade out</h2>
+  <p>A fade in raises the volume gradually in the first seconds, and a fade out lowers it to silence in the last seconds. That is what makes a cut clip sound finished, with no jump at the start and no sharp cut at the end. Choose how many seconds for each, play it and hear the difference before downloading.</p>
+  <h2>How to set a ringtone on Android and Samsung</h2>
+  <p>After downloading, the file is in your Downloads folder. On Samsung, open Settings, then "Sounds and vibration", then "Ringtone", and tap the plus sign to choose the new file. On other Android phones it is similar: Settings, Sound, Phone ringtone, and pick from your files. You can also set a special ring for one contact: open the contact in the Contacts app, edit it and choose a ringtone. To send the clip on WhatsApp, press "Share" and choose the chat.</p>
+  <h2>iPhone ringtone (M4R)</h2>
+  <p>On iPhone a ringtone must be an M4R file added through a computer, and this tool does not create one; it downloads MP3. To turn it into a ringtone: on a Windows computer open the Apple Music app (or iTunes), convert the clip to an AAC version, change the new file's extension from m4a to m4r, connect the iPhone with a cable and transfer the file. On a Mac do the same with Apple Music and Finder. Another way, without a computer: Apple's GarageBand app on the iPhone can save a song clip as a ringtone. Either way, choosing the part and the fade is what this tool does best.</p>
+  <h2>Cutting a song on your phone</h2>
+  <p>The tool works in a phone browser just as on a computer. On a phone drag the handles with your finger, and if precision is hard, type the times in the fields or use the + and − buttons. Very long files, such as an hour-long recording, need a lot of phone memory, so for cutting long recordings a computer is easier.</p>
+  <h2>More tools for your song</h2>
+  <p>Want to record a song you wrote? There is <a href="/kelim/shir/haklata/en/">a song recorder</a>. Want to add a video with pictures and subtitles to it? <a href="/kelim/shir/clip/">a clip for your song (Hebrew)</a>. Keeping the beat while you play? <a href="/kelim/shir/metronom/en/">Metronome</a>. There is also <a href="/kelim/shir/karaoke/en/">karaoke</a>. All the tools are under<a href="/kelim/shir/">My Song (Hebrew)</a>. For cutting a video, not just audio, there is <a href="/kelim/machshev/video/en/">a video compressor</a>.</p>
+  <p>Cut only songs that belong to you or that you are allowed to use. The audio cutter is part of Gilad Rachamim's tools project: free, unlimited, no sign-up, no ads, a volunteer project with no profit motive.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I cut a song on my phone?</summary><p>Open this page in your phone's browser, choose the song, drag the handles on the waveform to the part you want (or type the times) and press "Cut and download MP3". No app to install.</p></details>
+  <details><summary>How do I make a song into a ringtone?</summary><p>Cut a part of about 30 seconds from the chorus here, with a fade in and fade out, and download the MP3. On Android and Samsung choose it under Settings, Sounds and vibration, Ringtone.</p></details>
+  <details><summary>How many seconds should a ringtone be?</summary><p>20 to 30 seconds is enough, because the phone plays the ringtone in a loop. Start straight at the chorus and not at the silence at the beginning.</p></details>
+  <details><summary>What format should an iPhone ringtone be?</summary><p>The iPhone needs an M4R file added through a computer. The tool downloads MP3; convert it to M4R in Apple Music or iTunes and transfer it by cable, or use GarageBand on the iPhone.</p></details>
+  <details><summary>Can I cut a song from YouTube?</summary><p>The tool cuts only a file that is on your device. Cut only songs that belong to you or that you are allowed to use.</p></details>
+  <details><summary>Is my song uploaded to the internet?</summary><p>No. The cutting and MP3 encoding happen inside your browser, and the song is not sent to any server.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes. Free, unlimited, no sign-up, no ads. It is part of Gilad Rachamim's tools project, a volunteer project with no profit motive.</p></details>
+  <details><summary>Can I remove the middle of a song and join the two sides?</summary><p>No. The tool keeps one continuous part, from the start point to the end point. Joining several parts needs audio editing software.</p></details>
+  <details><summary>My song is inside a video. How do I cut it?</summary><p>First convert the video with the MP4 to MP3 converter on the site, then open the resulting file here and cut it.</p></details>
+</section>
+<!--/seo-txt-->

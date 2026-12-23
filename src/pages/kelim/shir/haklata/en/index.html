@@ -1,0 +1,98 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "shir_haklata_en",
+ "title": "Online Voice Recorder for Your Song – Free MP3",
+ "description": "Online voice recorder: sing the song you wrote with backing music and lyrics on screen. Record part by part, and get your voice cleaned and tuned.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/shir.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can off-key singing be fixed in the recording?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The tool tunes your voice to the melody. No need to sing perfectly.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need headphones?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Recommended, so the backing doesn't get into the recording. It works without them too.\"}}, {\"@type\": \"Question\", \"name\": \"Do I get a file?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, an MP3 of your singing.\"}}, {\"@type\": \"Question\", \"name\": \"Is the recording uploaded to a server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need a special microphone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Your phone's microphone is enough. Headphones give a cleaner result.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/shir-core-en.js\" defer></script><script src=\"/assets/shir-music-en.js\" defer></script><script src=\"/assets/shir-haklata-en.js\" defer></script>",
+ "og_title": "Record and sing your song",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "My song (Hebrew)",
+   "/kelim/shir/"
+  ],
+  [
+   "Record and sing",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Online voice recorder: karaoke and pitch correction for your song</h1>
+  <p class="sub">Sing with backing music while the lyrics scroll on screen. The tool cleans your voice and tunes it to the melody. No need to sing perfectly.</p>
+</header>
+<div class="tool">
+  <nav class="shr-steps" aria-label="Song steps"><a href="/kelim/shir/milim/"><b>1</b>Lyrics</a><a href="/kelim/shir/lachan/"><b>2</b>Melody</a><a class="on" href="/kelim/shir/haklata/"><b>3</b>Recording</a><a href="/kelim/shir/clip/"><b>4</b>Clip</a></nav>
+  <div class="shr-top"><select id="sh-songs" aria-label="My songs"></select><a class="shr-mini" href="/kelim/shir/lachan/">Change the melody (Hebrew)</a></div>
+  <div class="shr-demo" id="sh-demo" hidden><span>This is the sample song. You can sing it, or write and compose a song of your own.</span><a class="btn btn-gold btn-sm" href="/kelim/shir/milim/en/">Write my own song</a></div>
+
+  <div class="shr-kar" id="sh-kar" aria-live="polite"><div><div class="cur" id="sh-cur">Tap "Record" next to the part you want to sing</div><div class="nx" id="sh-nx"></div></div><div class="cnt" id="sh-cnt" hidden>3</div></div>
+  <div class="shr-meter" aria-hidden="true"><i id="sh-lvl"></i></div>
+
+  <div class="shr-chips" id="sh-phones"><button type="button" data-v="1">🎧 I have headphones (recommended)</button><button type="button" data-v="0">No headphones</button></div>
+  <label class="shr-mini" style="display:inline-flex;margin-top:.5rem"><input type="checkbox" id="sh-guide" checked> Guide melody while singing</label>
+
+  <h2 style="font-family:var(--serif);color:var(--cream);margin:1.2rem 0 .3rem;font-size:1.3rem">Parts</h2>
+  <p class="hint">Sing each part on its own. Didn't work? "Again". The chorus is recorded once and repeats by itself.</p>
+  <div class="shr-parts" id="sh-parts"></div>
+
+  <div class="k-form" style="margin-top:1rem">
+    <div class="field"><span class="label">Pitch correction</span><div class="shr-chips" id="sh-str"><button type="button" data-v="0">Off</button><button type="button" data-v="0.4">Gentle</button><button type="button" data-v="0.7">Medium</button><button type="button" data-v="1">Strong</button></div></div>
+    <div class="field"><span class="label">Is your voice ahead of or behind the music?</span>
+      <div class="shr-range"><span>Ahead</span><input type="range" id="sh-off" min="-250" max="250" step="10" value="0" aria-label="Voice timing"><span>Behind</span></div>
+      <p class="hint" id="sh-offv">0 milliseconds. Listen and move it until your voice sits on the backing.</p></div>
+  </div>
+  <div class="share-row">
+    <button class="btn btn-line btn-sm" type="button" id="sh-ab">▶ Before / after</button>
+    <button class="btn btn-gold btn-sm" type="button" id="sh-listen">▶ Play the song</button>
+    <button class="btn btn-line btn-sm" type="button" id="sh-stop" hidden>■ Stop</button>
+  </div>
+  <p class="shr-msg" id="sh-msg" aria-live="polite"></p>
+
+  <div class="shr-yt" id="sh-out">
+    <b style="color:var(--cream)">The song file</b>
+    <p class="hint" id="sh-outhint">Don't want to sing? "Demo voice": the tool plays the melody with backing. <br><b style="color:var(--gold)">🎙️ In development: an AI voice that sings your song in Hebrew, to your melody. Coming soon!</b></p>
+    <div class="share-row" style="justify-content:flex-start">
+      <button class="btn btn-gold btn-sm" type="button" id="sh-mp3">Make an MP3 of my singing</button>
+      <button class="btn btn-line btn-sm" type="button" id="sh-demo-mp3">MP3 with a demo voice</button>
+    </div>
+    <div class="shr-prog" hidden id="sh-prog"><i></i></div>
+    <div id="sh-file"></div>
+  </div>
+  <p class="hint" style="text-align:center;margin-top:1rem">Want to sing the whole song in one go, or over music from a file? <a class="gold" href="/kelim/shir/ulpan/">To the recording studio → (Hebrew)</a></p>
+  <div class="shr-next"><a class="btn btn-gold" href="/kelim/shir/clip/" id="sh-go">Next step: clip → (Hebrew)</a></div>
+  <p class="disclaimer">The recording is saved only on this phone and isn't uploaded to any server. The microphone works only when you tap "Record". Your voice comes out clean and tuned – not "perfect", and that's better: it's your voice.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A free tool to record your own song with backing music and pitch correction:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Record your own song, with backing music and pitch correction</h2>
+  <p>Sing with backing while the lyrics scroll like karaoke. Record each part on its own, and tap "Again" if it didn't work. The chorus is recorded once and repeats by itself.</p>
+  <h3>A clean, tuned voice</h3>
+  <p>The tool cleans your voice and tunes it to the melody. You can shift it if it runs ahead of or behind the music, compare before and after, and make an MP3. If you don't want to sing, make an MP3 with a demo voice.</p>
+  <p>The recording stays only on your phone, and the microphone works only when you tap "Record". Headphones recommended. Next step: <a class="gold" href="/kelim/shir/clip/">a clip for your song (Hebrew)</a>.</p>
+  <h3>With or without headphones</h3>
+  <p>With headphones, the backing doesn't get into the microphone and the voice comes out cleaner. Without them it works too, but lower the backing. You can add a guide melody while singing, gentle, medium or strong, so you don't lose the tune.</p>
+  <h3>Voice cleanup and tuning</h3>
+  <p>After recording, the tool cleans and tunes your voice. "Before" and "after" let you hear the difference. If your voice runs ahead of or behind the backing, shift it.</p>
+  <h3>A file to save and share</h3>
+  <p>"Make an MP3 of my singing" gives you a file to save and send. "MP3 with a demo voice" gives a version to send to whoever will learn the song. From here, continue to the clip.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The site was built as an act of kindness, with no ads and no data collection, and no sign-up needed. If the tool helped you, send it to a friend. And if you're missing something, <a class="gold" href="/kelim/bakasha/en/">tell us which tool to build</a>.</p>
+  <h3>Gentle pitch correction</h3>
+  <p>The tuning brings your voice closer to the right note without making it robotic. For a recording in several parts, with fixes: <a class="gold" href="/kelim/shir/ulpan/">online recording studio (Hebrew)</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Can off-key singing be fixed in the recording?</summary><p>Yes. The tool tunes your voice to the melody. No need to sing perfectly.</p></details>
+  <details><summary>Do I need headphones?</summary><p>Recommended, so the backing doesn't get into the recording. It works without them too.</p></details>
+  <details><summary>Do I get a file?</summary><p>Yes, an MP3 of your singing.</p></details>
+  <details><summary>Is the recording uploaded to a server?</summary><p>No. It is saved only on your phone.</p></details>
+  <details><summary>Do I need a special microphone?</summary><p>No. Your phone's microphone is enough. Headphones give a cleaner result.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->
