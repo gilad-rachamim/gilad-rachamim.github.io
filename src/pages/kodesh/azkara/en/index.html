@@ -1,0 +1,93 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "azkara_en",
+ "title": "Yahrzeit Notice Template – Ready in Minutes | Kodesh Tools",
+ "description": "Yahrzeit notice template or death notice: fill in the name, when and where, and get an image for WhatsApp plus a printable page. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>#az-canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-top:1rem;background:#000}.az-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}#kc-print{display:none}@media print{@page{size:A5;margin:0}body>*:not(#kc-print){display:none!important}#kc-print{display:block}#kc-print img{width:100%;height:auto;display:block}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What do you write in a yahrzeit notice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The full name of the deceased, the type of memorial (shloshim, first year, unveiling), the date, time and place, and the family's signature. The page arranges it all in a dignified way.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send the notice on WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, as an image or as text with a navigation link to the place.\"}}, {\"@type\": \"Question\", \"name\": \"How do I calculate when the shloshim falls?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"With the date calculator on the site: enter the date of passing and get the end of the shloshim and the first yahrzeit by the Hebrew date.\"}}, {\"@type\": \"Question\", \"name\": \"Do you save the notice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is created on your phone and is not sent to us.\"}}, {\"@type\": \"Question\", \"name\": \"Can I make a death notice here?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose \\\"Shiva\\\", write the name of the deceased, when and where, and get a quiet notice to send on WhatsApp or print.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-en.js\" defer></script><script src=\"/assets/azkara-en.js\" defer></script>",
+ "og_title": "Yahrzeit notice template and shloshim notice for WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Yahrzeit and shloshim notice",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Yahrzeit notice template, death and shloshim notices</h1>
+  <p class="sub">Shloshim, first anniversary, unveiling and shiva. Fill in the name, when and where, and get a dignified notice for WhatsApp and printing.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="az-form" novalidate>
+    <div class="field"><label for="az-k">Notice type</label><select id="az-k" name="k"><option value="shloshim">Azkara (memorial) at thirty days</option><option value="shana">Azkara at one year</option><option value="yahrzeit">Azkara on the yahrzeit</option><option value="matzeva">Tombstone unveiling</option><option value="shiva">Shiva</option></select></div>
+    <div class="field"><label for="az-name">Name of the deceased</label><input id="az-name" name="name" type="text" maxlength="50" placeholder="Reb Yaakov ben Sarah Cohen z&quot;l"></div>
+    <div class="field"><label for="az-rel">Line under the name <span class="opt">(optional)</span></label><input id="az-rel" name="rel" type="text" maxlength="60" placeholder="Our father, grandfather and Rachel's beloved husband"></div>
+    <div class="az-row">
+      <div class="field"><label for="az-date" id="az-date-l">When</label><input id="az-date" name="date" type="text" maxlength="50" placeholder="Tuesday, 15 Kislev"></div>
+      <div class="field"><label for="az-time">Time</label><input id="az-time" name="time" type="text" maxlength="30" placeholder="16:00"></div>
+    </div>
+    <div class="field"><label for="az-place" id="az-place-l">Where</label><input id="az-place" name="place" type="text" maxlength="70" placeholder="Har HaMenuchot cemetery, Jerusalem"></div>
+    <div class="field"><label for="az-note">Extra line <span class="opt">(optional)</span></label><input id="az-note" name="note" type="text" maxlength="80" placeholder="Followed by a class and words of Torah in his memory at the synagogue"></div>
+    <div class="field"><label for="az-family">Signature</label><input id="az-family" name="family" type="text" maxlength="50" placeholder="The family"></div>
+    <div class="az-row">
+      <div class="field"><label for="az-theme">Design</label><select id="az-theme" name="theme"><option value="stone">Quiet grey</option><option value="paper">Clean white</option><option value="night">Dark blue</option><option value="parch">Parchment</option></select></div>
+      <div class="field"><label for="az-size">Size</label><select id="az-size" name="size"><option value="square">Square (group)</option><option value="story">Tall (status)</option><option value="a5">A5 page</option></select></div>
+    </div>
+  </form>
+  <canvas id="az-canvas" width="1080" height="1080" role="img" aria-label="Notice preview"></canvas>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="az-share"><svg class="ic"><use href="#wa"/></svg> Share the image</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="az-wa" target="_blank" rel="noopener">Send as WhatsApp text</a>
+    <button class="btn btn-line btn-sm" type="button" id="az-print">Print</button>
+    <button class="btn btn-line btn-sm" type="button" id="az-dl">Save the image</button>
+    <button class="btn btn-line btn-sm" type="button" id="az-text">Copy as text</button>
+  </div>
+  <p class="ios-tip" id="az-tip" hidden>The image was saved to your phone. Now open WhatsApp and attach it from the gallery.</p>
+  <p class="disclaimer">You can work out the Hebrew date of the shloshim and the yahrzeit with the<a class="gold" href="/kodesh/taarichim/en/">date calculator</a>. The notice is created on your phone and is not saved by us.</p>
+  <p class="disclaimer">Part of<a class="gold" href="/kodesh/">Kodesh Tools (Hebrew)</a>. Words for comforting mourners: <a class="gold" href="/kodesh/brachot/#nichum">blessings for every occasion</a>. In memory of the deceased: <a class="gold" href="/kodesh/tehillim/en/">complete the Psalms through a shared link</a> and the<a class="gold" href="/kodesh/tehillim/shem/">Psalms by name (Hebrew)</a>.</p>
+</div>
+<!--app-dl:start-->
+<link rel="stylesheet" href="/assets/apps.css">
+<section class="k-sec ap-promo no-app no-print" id="app-dl" aria-labelledby="app-dl-h">
+  <h2 id="app-dl-h">Azkara and Yahrzeit: a free Android app</h2>
+  <div class="ap-card ap-one" style="--ap:#475569">
+    <img src="/assets/apps/icon-azkara-96.webp" srcset="/assets/apps/icon-azkara-96.webp 1x, /assets/apps/icon-azkara-192.webp 2x" width="72" height="72" loading="lazy" decoding="async" alt="Azkara and Yahrzeit app icon">
+    <p>A yearly reminder by Hebrew date, and an order of study</p>
+    <a class="ap-dl" href="https://play.google.com/store/apps/details?id=com.hakelim.azkara&amp;referrer=utm_source%3Dhakelim%26utm_medium%3Dtool_page%26utm_campaign%3Dazkara_app" target="_blank" rel="noopener" data-app-dl="azkara" data-mv="app_azkara_tool" aria-label="Get it on Google Play: Azkara and Yahrzeit"><span aria-hidden="true">▶</span> Get it on Google Play</a>
+    <div class="ap-links"><a class="ap-more" href="/kelim/apps/#app-azkara">About the app</a></div>
+  </div>
+  <nav class="ap-pn" aria-label="More apps"><a href="/kelim/apps/#app-miluim" data-mv="apps_prev">→ Miluim – tools for reservists</a><a href="/kelim/apps/" data-mv="apps_all">All apps (Hebrew)</a><a href="/kelim/apps/#app-sipur" data-mv="apps_next">Bedtime stories ←</a></nav>
+</section>
+<script>if(window.hkApp||window.HakelimApp||document.documentElement.classList.contains('in-app'))document.getElementById('app-dl').remove()</script>
+<!--app-dl:end-->
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A dignified yahrzeit notice in a few minutes</h2>
+  <p>In days of mourning there is no energy to design notices. Here you fill in the name of the deceased, when and where, and get a quiet, dignified notice: an image for the family group, WhatsApp text with a navigation link, and a printable page.</p>
+  <h3>For every kind of memorial</h3>
+  <p>Thirty days, first anniversary, yahrzeit, tombstone unveiling and shiva. You can add a line under the name, an extra line and the family's signature.</p>
+  <h3>Four designs and three sizes</h3>
+  <p>Quiet grey, clean white, dark blue or parchment. Square for a group, tall for a status, or an A5 page to hang in the synagogue.</p>
+  <h3>The Hebrew date</h3>
+  <p>Calculate the date of the shloshim and the yahrzeit with the<a class="gold" href="/kodesh/taarichim/en/">date calculator</a>. In memory of the deceased, you can open <a class="gold" href="/kodesh/tehillim/en/">complete the Psalms through a shared link</a> or recite <a class="gold" href="/kodesh/tehillim/shem/">Psalms by name (Hebrew)</a>.</p>
+  <h2>Death notice: announcing the shiva</h2>
+  <p>In the first days you need to tell many people at once where the family is sitting shiva and when to visit. Choose "Shiva", write the name of the deceased, the address and visiting times, and get an orderly notice. Send it to groups as an image, or as text with a navigation link, so those who don't know the house can find it.</p>
+  <h2>Memorial notice: shloshim, first year and unveiling</h2>
+  <p>For a memorial, write when and where you are meeting: at the cemetery, the synagogue or at home. You can add a line under the name and another for details such as prayer time or transport. Sign in the family's name. The notice comes as a square for the WhatsApp group, tall for a status, or an A5 page to hang.</p>
+  <h3>No sign-up and no payment</h3>
+  <p>The notice is created on your phone and is not saved by us. There is no sign-up and no ads. The tool is part of Kodesh Tools, free tools for the community. It takes a few minutes, and you can fix and resend if a detail changes. There are four quiet designs, and you can also copy the notice as plain text.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What do you write in a yahrzeit notice?</summary><p>The full name of the deceased, the type of memorial (shloshim, first year, unveiling), the date, time and place, and the family's signature. The page arranges it all in a dignified way.</p></details>
+  <details><summary>Can I send the notice on WhatsApp?</summary><p>Yes, as an image or as text with a navigation link to the place.</p></details>
+  <details><summary>How do I calculate when the shloshim falls?</summary><p>With the date calculator on the site: enter the date of passing and get the end of the shloshim and the first yahrzeit by the Hebrew date.</p></details>
+  <details><summary>Do you save the notice?</summary><p>No. It is created on your phone and is not sent to us.</p></details>
+  <details><summary>Can I make a death notice here?</summary><p>Yes. Choose "Shiva", write the name of the deceased, when and where, and get a quiet notice to send on WhatsApp or print.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

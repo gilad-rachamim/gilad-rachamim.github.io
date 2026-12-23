@@ -1,0 +1,94 @@
+<!--meta {
+ "site": "limudim",
+ "nav": "machshevon",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "machberet_kita_en",
+ "title": "Live Student Math Work Viewer – Send Hints Fast | Study tools",
+ "description": "Live student math work viewer for teachers: assign 3–4 exercises, see who solved and who is stuck, and send a hint. Free, no sign-up, no full names.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/vendor/katex/katex.min.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Do students need to sign up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The tool is free and works with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Is the live student math work viewer free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, it is free and unlimited.\"}}, {\"@type\": \"Question\", \"name\": \"Can students see the hints and answers in advance?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Prepared hints and answers stay hidden from students until you release them.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page works in the browser on a phone, tablet or computer.\"}}]}</script>",
+ "foot": "<script src=\"/assets/vendor/katex/katex.min.js\"></script><script src=\"/assets/limudim-machberet-math-en.js\"></script><script src=\"/assets/limudim-kita-hw-en.js\"></script>",
+ "og_title": "Live student math work viewer for teachers",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Notebook (Hebrew)",
+   "/limudim/machberet/"
+  ],
+  [
+   "Homework – teacher",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Live student math work viewer: teacher page</h1>
+  <p class="sub">Give your class a few exercises and see in real time who has solved them, who is still working on it and who is stuck. A student who is stuck taps "I'm stuck", and you send a hint or release an answer.</p>
+</header>
+
+<div class="tool" id="kh-app">
+  <!-- אין כיתה עדיין -->
+  <section class="panel" id="kh-new-class" hidden>
+    <h2>Open a class (once)</h2>
+    <p>The class is shared with <a class="gold" href="/kelim/chashiva/kita/en/">Class Game</a>: same code, same students, and an exercise solved in the notebook adds points to the class board.</p>
+    <label class="pt-lbl" for="kh-cname">Class name</label><input class="kh-in" id="kh-cname" maxlength="40" placeholder="For example: Grade 8B math">
+    <label class="pt-lbl" for="kh-cteacher">How to sign <small>(optional)</small></label><input class="kh-in" id="kh-cteacher" maxlength="30" placeholder="For example: Ms. Rachel">
+    <button type="button" class="btn btn-gold" id="kh-create">Open class</button>
+    <p class="pt-err" id="kh-cerr" hidden></p>
+  </section>
+
+  <section id="kh-main" hidden>
+    <div class="panel kh-class">
+      <div class="kh-row"><b id="kh-cls-name"></b><select id="kh-cls" aria-label="The class" hidden></select></div>
+      <p>Class code: <b class="kh-code" id="kh-code" dir="ltr"></b> · <span id="kh-nst"></span></p>
+      <p>Student link (once for the whole class):</p>
+      <div class="kh-link"><input class="kh-in" id="kh-slink" readonly dir="ltr"><button type="button" class="btn btn-sm" id="kh-copy">Copy</button><a class="btn btn-sm" id="kh-wa" target="_blank" rel="noopener">WhatsApp to class</a></div>
+      <p class="note">⚠️ Save this page (bookmark it). Its link is your key to the class: <a class="gold" id="kh-mylink" href="#">Teacher link</a>.</p>
+    </div>
+
+    <details class="panel kh-newhw" id="kh-newhw" open>
+      <summary><b>➕ New assignment</b></summary>
+      <label class="pt-lbl" for="kh-title">Assignment name</label><input class="kh-in" id="kh-title" maxlength="60" placeholder="For example: Quadratic equations – homework">
+      <label class="pt-lbl" for="kh-ex">The exercises – each on its own line</label>
+      <textarea class="kh-in" id="kh-ex" rows="4" dir="ltr" placeholder="x^2-5x+6=0&#10;2(x-3)=x+4&#10;f(x)=x^3-3x"></textarea>
+      <details class="kh-more"><summary>Prepared hints and answers (optional, students don't see them until you release them)</summary>
+        <label class="pt-lbl" for="kh-hints">A hint for each exercise, in the same order</label><textarea class="kh-in" id="kh-hints" rows="3" placeholder="Factoring: two numbers whose product is 6 and whose sum is 5"></textarea>
+        <label class="pt-lbl" for="kh-ans">An answer for each exercise, in the same order</label><textarea class="kh-in" id="kh-ans" rows="3" dir="ltr" placeholder="x=2 or x=3"></textarea>
+      </details>
+      <div class="kh-prev" id="kh-exprev"></div>
+      <button type="button" class="btn btn-gold" id="kh-send">Assign to class</button>
+      <p class="pt-err" id="kh-err" hidden></p>
+    </details>
+
+    <section class="panel">
+      <h2>Assignments</h2>
+      <ul class="kh-list" id="kh-list"><li class="note">No assignments yet.</li></ul>
+    </section>
+
+    <section class="panel kh-live" id="kh-live" hidden>
+      <div class="kh-row"><h2 id="kh-live-t"></h2><span class="kh-upd" id="kh-upd" aria-live="polite"></span></div>
+      <p class="note">✓ solved · ✏️ in progress (with the number of lines marked "?") · 🙋 stuck · · not started yet. Tap a cell to see the solution and send a hint.</p>
+      <div class="kh-gridwrap"><table class="kh-grid" id="kh-grid"></table></div>
+      <div class="kh-detail" id="kh-detail" hidden></div>
+      <div class="btns kh-hwacts">
+        <button type="button" class="btn btn-sm" id="kh-all">💬 Hint to the whole class</button>
+        <button type="button" class="btn btn-sm" id="kh-close">Close the assignment</button>
+        <button type="button" class="btn btn-sm" id="kh-del">Delete the assignment</button>
+      </div>
+    </section>
+  </section>
+
+  <section class="k-sec"><h2>Watching students solve math, line by line</h2><p>A live student math work viewer helps during the lesson and after it, because you see the steps and not only the final answer. A grid shows one row per student and one column per exercise, so you can spot who has not started, who is still working and who asked for help. Tap a cell to read the lines the student wrote, find the step where things went wrong, and send a short hint to that student or to the whole class. You decide when to release an answer. Students join with a link and a nickname, so there are no accounts to set up before the lesson. Keep the teacher link to yourself, since it is the key to your class.</p></section><section class="k-sec"><h2>Questions and answers</h2><details><summary>Do students need to sign up?</summary><p>No. The tool is free and works with no sign-up and no ads.</p></details><details><summary>Is the live student math work viewer free?</summary><p>Yes, it is free and unlimited.</p></details><details><summary>Can students see the hints and answers in advance?</summary><p>No. Prepared hints and answers stay hidden from students until you release them.</p></details><details><summary>Does it work on a phone?</summary><p>Yes. The page works in the browser on a phone, tablet or computer.</p></details></section>
+
+  <section class="panel kh-how">
+    <h2>How it works</h2>
+    <ol class="cx-steps">
+      <li>Send your class the student link. Each student picks a nickname, with no full name and no sign-up.</li>
+      <li>Give an assignment: 3–4 exercises. Students see it in the notebook, under the "Homework" tab.</li>
+      <li>Each line a student writes is checked on its own against the line before, and you watch the progress here in real time.</li>
+      <li>A student who is stuck taps "I'm stuck". You see 🙋 and send a hint or release the answer.</li>
+      <li>A correctly solved exercise adds 20 points to the board of <a class="gold" href="/kelim/chashiva/kita/en/">Class Game</a>.</li>
+    </ol>
+    <p class="note">🔒 Only the class name, nicknames and notebook lines are saved. No full names, phone numbers or emails. A class with no activity for six months is deleted automatically, and you can delete an assignment with one tap. <a class="gold" href="/limudim/batei-sefer/">A page for schools and parents (Hebrew)</a></p>
+  </section>
+</div>

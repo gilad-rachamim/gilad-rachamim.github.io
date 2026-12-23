@@ -1,0 +1,225 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kesharim_bracha_chanuka_en",
+ "title": "Personalized Hanukkah Greetings with Names | Gilad Rachamim's tools",
+ "description": "Personalized Hanukkah greetings: add names once, pick from 9 ready wishes and send by WhatsApp, SMS or email, each with the person's own name. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/kesharim-bracha.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What do you write in a Hanukkah greeting?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"\\\"Happy Chanukah, Name! May the light of the candles fill your home with warmth and joy.\\\" For clients: \\\"In honor of Chanukah, we wish you and your household a happy Festival of Lights.\\\" The tool has 9 ready greetings.\"}}, {\"@type\": \"Question\", \"name\": \"When should I send a Hanukkah greeting?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Most people send it the day before the first candle or on the first day. The holiday lasts eight days, so if you forgot you can still send until the eighth candle.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send a Chanukah greeting to all my contacts?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, one after another: each WhatsApp chat opens with the greeting and name already typed, and you press send. By email you can send to everyone in one click from your own account.\"}}, {\"@type\": \"Question\", \"name\": \"Are the Chanukah greetings here free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. All the greetings and sending are free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"When is Chanukah 5787?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The first candle of Chanukah 5787 is lit on Friday, December 4, 2026.\"}}, {\"@type\": \"Question\", \"name\": \"How do I send a Chanukah greeting to all my contacts with each person's name?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Add your people once, choose a greeting, and each one gets it with their own name: on WhatsApp every chat opens with the greeting typed in and you press send, and by email you can send to everyone in one click from your account. Free.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kesharim-bracha-data-en.js\" defer></script><script src=\"/assets/kesharim-bracha-en.js\" defer></script>",
+ "og_title": "Personalized Hanukkah greetings, each with their own name",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "People and relationships",
+   "/kelim/kesharim/en/"
+  ],
+  [
+   "Holiday greetings",
+   "/kelim/kesharim/bracha-lechag/en/"
+  ],
+  [
+   "Chanukah",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Personalized Hanukkah greetings, each with their own name</h1>
+  <p class="sub">A happy Festival of Lights for everyone, by name. Add your people once, choose a Chanukah greeting, and each one gets it with their own name before the first candle. By WhatsApp, SMS or email. Free.</p>
+</header>
+
+<div class="tool bl" data-occ="chanuka">
+  <ol class="bl-steps no-print" aria-label="Five steps">
+    <li><a href="#bl-occ-h">1. The holiday</a></li>
+    <li><a href="#bl-ppl-h">2. The people</a></li>
+    <li><a href="#bl-msg-h">3. The greeting</a></li>
+    <li><a href="#bl-send-h">4. Sending</a></li>
+    <li><a href="#bl-rem-h">5. Reminder</a></li>
+  </ol>
+
+  <section class="bl-box" aria-labelledby="bl-occ-h">
+    <h2 id="bl-occ-h">1. Which holiday?</h2>
+    <div class="bl-occs" id="bl-occs" role="group" aria-label="Choose a holiday"></div>
+    <p class="bl-info" id="bl-occ-info" aria-live="polite"></p>
+    <label class="bl-check" id="bl-sh-wrap"><input type="checkbox" id="bl-sh"> <span>Add "and Shabbat Shalom" to every greeting <small id="bl-sh-why"></small></span></label>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-ppl-h">
+    <h2 id="bl-ppl-h">2. My close people</h2>
+    <p class="bl-demo" id="bl-demo" hidden>👀 This is a sample list, so you can see how it works. Add your own people and the sample is deleted. The list is saved on your phone, and it will be waiting for the next holiday.</p>
+    <div class="bl-add">
+      <div class="field"><label for="bl-addgrp">Group for the person you are adding now</label><select id="bl-addgrp"><option value="mishpacha">Family</option><option value="chaverim">Friends</option><option value="lekochot">Customers</option><option value="avoda">Work</option></select></div>
+      <label class="bl-lbl" for="bl-paste">Paste names and numbers (from Excel, Google Sheets or your phone)</label>
+      <textarea id="bl-paste" rows="4" dir="auto" placeholder="Grandma Rachel	050-1234567 Moshe Cohen	052-7654321	moshe@gmail.com The Levi family	054-1112233"></textarea>
+      <p class="bl-hint">One line per person: <b>name, phone, email</b>. You don't need all of them, and the order doesn't matter: email and phone are recognized automatically. A fourth column = what you call them (for example "Mom").</p>
+      <div class="bl-row">
+        <button class="btn btn-gold btn-sm" type="button" id="bl-add-paste">Add to list</button>
+        <button class="btn btn-line btn-sm" type="button" id="bl-pick" hidden>📱 Pick from contacts</button>
+        <label class="btn btn-line btn-sm bl-file">📄 Contacts file (CSV / VCF)<input type="file" id="bl-file" accept=".csv,.vcf,.txt,text/csv,text/vcard,text/x-vcard,text/plain"></label>
+        <button class="btn btn-line btn-sm" type="button" id="bl-one-open" aria-expanded="false">+ One person</button>
+      </div>
+      <form class="bl-one" id="bl-one" hidden novalidate>
+        <div class="bl-2">
+          <div class="field"><label for="bl-o-name">Name</label><input id="bl-o-name" type="text" maxlength="60" autocomplete="off" placeholder="Rachel Cohen"></div>
+          <div class="field"><label for="bl-o-call">What you call them (this goes into the greeting)</label><input id="bl-o-call" type="text" maxlength="40" autocomplete="off" placeholder="Mom / Grandma Rachel / Moshe"></div>
+        </div>
+        <div class="bl-2">
+          <div class="field"><label for="bl-o-phone">Phone</label><input id="bl-o-phone" type="tel" dir="ltr" maxlength="20" autocomplete="off"></div>
+          <div class="field"><label for="bl-o-email">Email</label><input id="bl-o-email" type="email" dir="ltr" maxlength="90" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="bl-o-grp">Group</label><select id="bl-o-grp"><option value="mishpacha">Family</option><option value="chaverim">Friends</option><option value="lekochot">Customers</option><option value="avoda">Work</option></select></div>
+        <label class="bl-check"><input type="checkbox" id="bl-o-pl"> <span>Family or couple: address them in the plural</span></label>
+        <div class="bl-row" style="margin-top:.7rem"><button class="btn btn-gold btn-sm" type="submit" id="bl-o-save">Add</button><button class="btn btn-line btn-sm" type="button" id="bl-o-cancel">Cancel</button></div>
+        <p class="bl-msg" id="bl-one-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="bl-msg" id="bl-add-msg" role="status" aria-live="polite"></p>
+      <details class="bl-how"><summary>How do I export a contacts file from my phone or Google?</summary>
+        <p><b>Google (Android):</b> Go to<a class="gold" href="https://contacts.google.com/" target="_blank" rel="noopener">contacts.google.com</a>, you can select a label (for example "Family"), and in the menu choose <b>Export</b> ← <b>Google CSV</b>. <b>iPhone:</b> On the iCloud website, Contacts ← select ← <b>Export vCard</b>. Upload the downloaded file here with the "Contacts file" button. In Chrome on Android there is also a "Pick from contacts" button that picks straight from the phone.</p>
+      </details>
+    </div>
+    <div class="bl-listhead">
+      <p id="bl-count">0 people</p>
+      <div class="bl-row">
+        <input type="search" id="bl-find" placeholder="Search the list" aria-label="Search the list">
+        <button class="btn btn-line btn-sm" type="button" id="bl-export">⬇ CSV backup</button>
+        <button class="btn btn-line btn-sm" type="button" id="bl-clear">🗑 Clear</button>
+      </div>
+    </div>
+    <ul class="bl-list" id="bl-list" aria-label="My list"></ul>
+    <p class="bl-lbl" style="margin-top:.9rem">Who are you sending to this time?</p>
+    <div class="bl-sel" id="bl-sel" role="group" aria-label="Groups to send to"></div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-msg-h">
+    <h2 id="bl-msg-h">3. The greeting for<span data-occ-name></span></h2>
+    <p class="bl-lbl">Which style for each group?</p>
+    <div class="bl-gstyle" id="bl-gstyle"></div>
+    <p class="bl-lbl">The wording (you can change every word)</p>
+    <div class="bl-tabs" id="bl-stabs" role="group" aria-label="Style to edit"></div>
+    <div class="field"><label for="bl-text" class="vh">Greeting text</label><textarea id="bl-text" rows="6" dir="auto"></textarea></div>
+    <div class="bl-row"><button class="btn btn-line btn-sm" type="button" id="bl-other">↻ Another version</button><button class="btn btn-line btn-sm" type="button" id="bl-reset" hidden>Back to the ready-made text</button><span class="bl-varn" id="bl-var-n"></span></div>
+    <div class="bl-chips" id="bl-chips" role="group" aria-label="Insert into the text"><button type="button" data-v="{שם}">{שם}</button><button type="button" data-v="{שם מלא}">{שם מלא}</button><button type="button" data-v="{לך}">{לך}</button><button type="button" data-v="{חתימה}">{חתימה}</button></div>
+    <p class="bl-hint"><b>{שם}</b> is replaced with each person's name (or what you wrote under "What you call them"). <b>{לך}</b> becomes the plural "you" for a family or couple.</p>
+    <div class="field" style="margin-top:.8rem"><label for="bl-sign">The signature at the end of every greeting</label><input id="bl-sign" type="text" maxlength="80" placeholder="For example: Moshe and Rachel Cohen and the kids"></div>
+    <div class="bl-prev">
+      <div class="bl-prev-top"><h3>This is how it will look</h3><div class="bl-row"><button class="btn btn-line btn-sm" type="button" id="bl-pv-prev" aria-label="Previous">→</button><span id="bl-pv-who"></span><button class="btn btn-line btn-sm" type="button" id="bl-pv-next" aria-label="Next">←</button></div></div>
+      <div class="bl-bubble" id="bl-pv" dir="auto" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-send-h">
+    <h2 id="bl-send-h">4. Send, one after another</h2>
+    <div class="bl-tabs" id="bl-modes" role="group" aria-label="How to send">
+      <button type="button" data-m="wa" aria-pressed="true">WhatsApp</button>
+      <button type="button" data-m="sms" aria-pressed="false">SMS</button>
+      <button type="button" data-m="em" aria-pressed="false">Email</button>
+      <button type="button" data-m="acc" aria-pressed="false">Email everyone in one click</button>
+      <button type="button" data-m="copy" aria-pressed="false">Copy everything</button>
+    </div>
+    <div class="bl-mode" data-mode="wa">
+      <div id="bl-next-wa"></div>
+      <p class="bl-note">📌 <b>Why do I tap "Send" in every chat?</b> WhatsApp doesn't allow automatic messages from a regular phone, and a number that sends many messages that way may be blocked. Here every chat opens with the personal greeting already written; you just tap send and come back here for the next one. A few seconds per person. The greeting also reaches people who haven't saved your number.</p>
+      <details class="bl-all"><summary>The whole list (open in any order)</summary><ul class="bl-qlist" id="bl-all-wa"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Start a new round (clear the check marks)</button>
+    </div>
+    <div class="bl-mode" data-mode="sms" hidden>
+      <div id="bl-next-sms"></div>
+      <p class="bl-note">📌 For people without WhatsApp (grandparents, a basic phone): an SMS opens with the greeting, and you tap send. It costs like any SMS on your plan.</p>
+      <details class="bl-all"><summary>The whole list (open in any order)</summary><ul class="bl-qlist" id="bl-all-sms"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Start a new round (clear the check marks)</button>
+    </div>
+    <div class="bl-mode" data-mode="em" hidden>
+      <div id="bl-next-em"></div>
+      <p class="bl-note">📌 Every email opens with that person's name, and you send it from your own email. Want to send to everyone in one click? Use "Email everyone in one click".</p>
+      <details class="bl-all"><summary>The whole list (open in any order)</summary><ul class="bl-qlist" id="bl-all-em"></ul></details>
+      <button class="btn btn-line btn-sm" type="button" data-reset>Start a new round (clear the check marks)</button>
+    </div>
+    <div class="bl-mode" data-mode="acc" hidden>
+      <p class="bl-note">✉️ <b>Everyone gets a personal email with their name, in one click.</b> The emails go out from your Gmail and appear in your "Sent" folder. It works through a small piece of code you install once in your Google account, and the list doesn't pass through this website. Google allows up to about 100 emails a day from a regular Gmail account. Free.</p>
+      <div id="bl-acc-setup">
+        <h3>One-time setup (about 5 minutes)</h3>
+        <ol class="bl-install">
+          <li>Open <a class="gold" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> in your Google account. A new project opens.</li>
+          <li>Delete what is written there and paste the code: <button class="btn btn-line btn-sm" type="button" id="bl-copy-code">Copy the code</button> <span class="bl-msg" id="bl-code-msg" role="status"></span></li>
+          <li>Save (💾), choose the function at the top <b>setup</b> and click <b>Run</b>. Google asks you to approve sending email on your behalf: approve it.</li>
+          <li><b>Deploy</b> ← <b>New deployment</b> ← Type: <b>Web app</b>. "Execute as": Me. "Who has access": <b>Anyone</b>. Click Deploy and copy the web app URL.</li>
+          <li>Paste it here:</li>
+        </ol>
+        <textarea id="bl-code" rows="6" dir="ltr" readonly hidden aria-label="Sending code"></textarea>
+        <form class="bl-form" id="bl-conn" novalidate>
+          <div class="field"><label for="bl-url">Web app URL</label><input id="bl-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec"></div>
+          <button class="btn btn-gold btn-sm" type="submit">Connect</button>
+          <p class="bl-msg" id="bl-conn-msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="bl-hint">Already connected the code in the<a class="gold" href="/esek/tfutsa/">business mailing list (Hebrew)</a> in the same browser? It's the same code, and the connection is already set up here.</p>
+      </div>
+      <div id="bl-acc-ready" hidden>
+        <p class="bl-okline">✓ Connected to your Google account. <span id="bl-quota"></span></p>
+        <p class="bl-prog" id="bl-acc-prog"></p>
+        <button class="btn btn-gold" type="button" id="bl-acc-send">Send all the greetings by email</button>
+        <p class="bl-msg" id="bl-acc-msg" role="status" aria-live="polite"></p>
+        <p class="bl-hint">Sent only to people who have an email, in the groups you checked, and who haven't received a greeting for this holiday yet. Sender name: the first line of the signature.</p>
+        <button class="btn btn-line btn-sm" type="button" id="bl-acc-off">Disconnect this browser</button>
+      </div>
+    </div>
+    <div class="bl-mode" data-mode="copy" hidden>
+      <p class="bl-note">All the greetings, each with its own name, in one text. Good for printing, handwritten cards or pasting somewhere else.</p>
+      <button class="btn btn-gold btn-sm" type="button" id="bl-copy">Copy all the greetings</button> <span class="bl-msg" id="bl-copy-msg" role="status"></span>
+      <textarea id="bl-copy-ta" rows="10" dir="auto" readonly aria-label="All the greetings"></textarea>
+    </div>
+  </section>
+
+  <section class="bl-box" aria-labelledby="bl-rem-h">
+    <h2 id="bl-rem-h">5. A reminder for the next holiday</h2>
+    <div id="bl-rem-next">
+      <p class="bl-hint" id="bl-rem-txt" style="color:var(--parchment)"></p>
+      <div class="bl-row" style="margin-top:.7rem"><a class="btn btn-gold btn-sm" id="bl-rem-g" href="#" target="_blank" rel="noopener">📅 Add to Google Calendar</a><button class="btn btn-line btn-sm" type="button" id="bl-rem-ics">Reminders for all the year's holidays (calendar file)</button></div>
+      <p class="bl-msg" id="bl-rem-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <p class="disclaimer">The tool sends nothing by itself: every greeting goes out only when you tap. The list is saved only in your browser, and nobody else sees it. Before switching phones, tap "CSV backup".</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="A free tool that sends a holiday greeting to everyone close to you, each with their own name:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Personalized Chanukah greetings with every name</h2>
+  <p>Wish each person a happy Festival of Lights by name. Add your people once, choose a greeting, and each one receives it with their own name before the first candle. The first candle of Chanukah 5787 is lit on Friday, December 4, 2026. This year the holiday begins just as Shabbat starts, so the tool will offer to add "and Shabbat Shalom" to each greeting.</p>
+  <h3>What to write in a Hanukkah greeting</h3>
+  <p>Chanukah lasts eight days, so you can send a wish before the first candle or on any day of the holiday. The tool has warm greetings for family ("May the light of the candles fill your home with warmth and love"), respectful greetings for clients and staff with thanks and wishes for a bright year, and short one-line wishes. When the first candle falls on a Friday, the tool offers to add "and Shabbat Shalom". Prefer a designed card to plain text? There is a <a class="gold" href="/kodesh/chanuka/bracha/en/">Chanukah greeting card</a>, and you can paste the text from here into it.</p>
+  <h3>Chanukah greetings: warm and personal (family and friends)</h3>
+  <ul class="bl-ex">
+    <li><b class="bl-nm">[Name]</b>, happy Chanukah! 🕎<br>May the light of the candles fill your home with warmth, joy and love. And may the sufganiyot be delicious 🍩</li>
+    <li><b class="bl-nm">[Name]</b> our dear one,<br>With every candle we light this year, we'll be thinking of the people who light up our lives ❤<br>Happy Chanukah to you and your whole home!</li>
+    <li><b class="bl-nm">[Name]</b>, happy Festival of Lights! ✨<br>Wishing you eight days of light, family and joy, and may the light stay with you after the holiday.</li>
+  </ul>
+  <h3>Chanukah greetings: formal (clients and work)</h3>
+  <ul class="bl-ex">
+    <li>Shalom (peace) <b class="bl-nm">[Name]</b>,<br>In honor of Chanukah, we wish you and your household a happy Festival of Lights. May the light of the holiday bring you success and good health.<br>Happy Chanukah,</li>
+    <li><b class="bl-nm">[Name]</b> hello,<br>Happy Chanukah! Thank you for being with us, and may you have a bright and successful year 🕎</li>
+    <li>Shalom (peace) <b class="bl-nm">[Name]</b>,<br>Warm wishes for Chanukah: a festival of light, joy and small miracles.</li>
+  </ul>
+  <h3>Chanukah greetings: short (one line)</h3>
+  <ul class="bl-ex">
+    <li><b class="bl-nm">[Name]</b>, happy Chanukah! 🕎🍩</li>
+    <li>Happy Festival of Lights, <b class="bl-nm">[Name]</b>! ✨</li>
+    <li><b class="bl-nm">[Name]</b>, have a bright and sweet Chanukah 🕎</li>
+  </ul>
+  <p class="bl-hint">[Name] is replaced by each person's name, or by whatever you typed as their nickname (Mom, Grandma Rachel). For a family or couple, the greeting automatically addresses them in the plural.</p>
+  <h3>Send to everyone, each one by name</h3>
+  <p>Your list is saved in the browser, so next holiday it is already here. On WhatsApp each chat opens with the personal greeting typed in and you press send; WhatsApp does not allow automatic sending from a regular phone, so this is the safe way. SMS works the same, and by email you can also send to everyone in one click from your own Gmail. The tool marks who already got a greeting, and at the end you can add a calendar reminder for the next holiday. All free, no sign-up, and the list never leaves your device.</p>
+  <p>Greetings for more holidays: <a class="gold" href="/kelim/kesharim/bracha-lechag/rosh-hashana/">Rosh Hashanah greeting (Hebrew)</a> · <a class="gold" href="/kelim/kesharim/bracha-lechag/sukot/en/">Sukkot greeting</a> · <a class="gold" href="/kelim/kesharim/bracha-lechag/purim/">Purim greeting (Hebrew)</a> · <a class="gold" href="/kelim/kesharim/bracha-lechag/pesach/">Passover greeting (Hebrew)</a> · <a class="gold" href="/kelim/kesharim/bracha-lechag/shavuot/en/">Shavuot greeting</a> · <a class="gold" href="/kelim/kesharim/bracha-lechag/en/">All holidays</a>. For celebrations and events: <a class="gold" href="/kodesh/brachot/en/">Heartfelt wishes</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What do you write in a Hanukkah greeting?</summary><p>"Happy Chanukah, Name! May the light of the candles fill your home with warmth and joy." For clients: "In honor of Chanukah, we wish you and your household a happy Festival of Lights." The tool has 9 ready greetings.</p></details>
+  <details><summary>When should I send a Hanukkah greeting?</summary><p>Most people send it the day before the first candle or on the first day. The holiday lasts eight days, so if you forgot you can still send until the eighth candle.</p></details>
+  <details><summary>Can I send a Chanukah greeting to all my contacts?</summary><p>Yes, one after another: each WhatsApp chat opens with the greeting and name already typed, and you press send. By email you can send to everyone in one click from your own account.</p></details>
+  <details><summary>Are the Chanukah greetings here free?</summary><p>Yes. All the greetings and sending are free, with no sign-up and no ads.</p></details>
+  <details><summary>When is Chanukah 5787?</summary><p>The first candle of Chanukah 5787 is lit on Friday, December 4, 2026.</p></details>
+  <details><summary>How do I send a Chanukah greeting to all my contacts with each person's name?</summary><p>Add your people once, choose a greeting, and each one gets it with their own name: on WhatsApp every chat opens with the greeting typed in and you press send, and by email you can send to everyone in one click from your account. Free.</p></details>
+</section>
+<!--/seo-txt-->

@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "miluim_maanak_shichrur_en",
+ "title": "IDF Discharge Grant Calculator 2026 – Try It Free | Gilad Rachamim's tools",
+ "description": "IDF discharge grant calculator 2026: see your release grant and personal deposit as a combat, support or rear soldier, by months served. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/nosim.css\"><link rel=\"stylesheet\" href=\"/assets/miluim-maanak-shichrur.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How much discharge grant does a combat soldier get?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"₪687.61 for each month of service as a combat soldier, by the October 2026 amounts. A combat soldier with 28 months as a combat soldier and 4 training months as combat support gets a grant of about ₪21,543, plus a deposit of about ₪31,158.\"}}, {\"@type\": \"Question\", \"name\": \"How much discharge grant does a combat support soldier get?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"₪572.60 for each month of service, plus a deposit of ₪828.67 per month.\"}}, {\"@type\": \"Question\", \"name\": \"How much do you get for rear service or national service?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A grant of ₪457.58 and a deposit of ₪662.94 for each month of service. For 24 months that is about ₪10,982 in grant and about ₪15,911 in deposit.\"}}, {\"@type\": \"Question\", \"name\": \"When is the discharge grant paid?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Within 60 days of the end of service, to the bank account that received your pay. Lone soldiers receive an advance within 14 to 30 days.\"}}, {\"@type\": \"Question\", \"name\": \"What can the personal deposit be used for?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Studies, professional training, an independent business, driving lessons, marriage and buying an apartment or land. After 5 years the balance moves to your bank account for any purpose.\"}}, {\"@type\": \"Question\", \"name\": \"Who is eligible for a discharge grant?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Anyone who completed at least 12 months of service, or was discharged for health reasons even with less. Those who completed national-civilian service are also eligible.\"}}, {\"@type\": \"Question\", \"name\": \"Is the calculator free, and is my data saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It is free, unlimited, with no sign-up and no ads. The calculation is done in your browser and your data is not sent to any server.\"}}]}</script>",
+ "foot": "<script src=\"/assets/miluim-maanak-shichrur-en.js\" defer></script>",
+ "og_title": "How much discharge grant and deposit will you get?",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Army and miluim",
+   "/kelim/miluim/en/"
+  ],
+  [
+   "Discharge grant",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>IDF discharge grant calculator and deposit 2026</h1>
+  <p class="sub">Enter how many months you served in each role and see how much discharge grant and personal deposit you are due.</p>
+</header>
+
+<div class="tool" id="ms-tool">
+  <div class="field"><label for="ms-sex">I served as</label><select id="ms-sex"><option value="m">Male soldier (deposit up to 32 months)</option><option value="f">Female soldier (deposit up to 24 months)</option></select></div>
+  <p class="ms-lead">How many months of actual service did you have in each type of service:</p>
+  <div class="ns-grid2">
+    <div class="field"><label for="ms-lochem">Months as a combat soldier</label><input id="ms-lochem" type="text" inputmode="numeric" autocomplete="off" value="28" dir="ltr" aria-describedby="ms-lochem-h"><small id="ms-lochem-h">The 4 training months of combat soldiers count as combat support.</small></div>
+    <div class="field"><label for="ms-tomech">Months as combat support</label><input id="ms-tomech" type="text" inputmode="numeric" autocomplete="off" value="4" dir="ltr" aria-describedby="ms-tomech-h"><small id="ms-tomech-h">The 2 training months of combat support count as “other”.</small></div>
+    <div class="field"><label for="ms-acher">Months in another role or in national service</label><input id="ms-acher" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div>
+  <details class="ms-more"><summary>Civilian tracks</summary><div class="ns-grid2">
+    <div class="field"><label for="ms-beinaim">Months in the intermediate civilian track</label><input id="ms-beinaim" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+    <div class="field"><label for="ms-mefutzal">Months in the split civilian track</label><input id="ms-mefutzal" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr"></div>
+  </div></details>
+  <p class="ms-check"><input type="checkbox" id="ms-med"> <label for="ms-med">I was discharged for health reasons before 12 months</label></p>
+  <p id="ms-warn" class="ma-note" role="alert" hidden></p>
+  <div id="ms-out" hidden>
+    <div class="ns-res" aria-live="polite"><span>Discharge grant and personal deposit together:</span><br><b class="ns-big" id="ms-total"></b><br><span>Count by <b id="ms-months"></b> Months of service</span></div>
+    <div class="ms-kpi"><div><span>Discharge grant (any purpose)</span><b id="ms-grant"></b></div><div><span>Personal deposit</span><b id="ms-dep"></b></div></div>
+    <p class="ms-actions"><button type="button" class="btn btn-line btn-sm" id="ms-copy">Copy the result</button> <span id="ms-copied" role="status"></span></p>
+  </div>
+  <p class="disclaimer">An estimate only, based on the website of the Unit for Discharged Soldiers and Reserves. The actual amount is set by the IDF’s report and appears in your personal area. This is not legal advice.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="IDF discharge grant and deposit calculator 2026:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+  <nav class="gr-links" aria-label="Related tools"><a href="/kelim/miluim/tagmul/en/">🪖 Reserve duty pay</a> · <a href="/kelim/miluim/yamim/en/">Reserve days counter</a> · <a href="/kesef/taktziv/en/">Budget</a> · <a href="/kesef/ribit-dribit/en/">Compound interest</a> · <a href="/kelim/miluim/en/">All army and reserve tools</a></nav>
+</div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">IDF discharge grant calculator 2026: how much money you get after release</h2>
+  <p>Every discharged soldier, male or female, who completed at least 12 months of service receives two sums from the Unit for Discharged Soldiers and Reserves at the Ministry of Defense: a discharge grant, paid into your bank account and usable for anything, and a personal deposit, meant for set purposes in the first five years. The calculator above works out both by type of service and number of months, using the amounts updated to October 2026. It is free, with no sign-up, no login to your personal area and no ads.</p>
+  <h2>How much discharge grant per month of service</h2>
+  <p>The grant depends on the length of actual service and the type of service. Multiply the monthly amount by the number of months served in each type, then add them up:</p>
+  <table class="ns-tbl"><thead><tr><th scope="col">Type of service</th><th scope="col">Discharge grant per month</th><th scope="col">Personal deposit per month</th></tr></thead><tbody><tr><td>Combat soldiers</td><td>687.61 ₪</td><td>994.41 ₪</td></tr><tr><td>Combat support</td><td>572.60 ₪</td><td>828.67 ₪</td></tr><tr><td>Other (rear) role and national-civilian service</td><td>457.58 ₪</td><td>662.94 ₪</td></tr><tr><td>Intermediate civilian track</td><td>343.80 ₪</td><td>497.27 ₪</td></tr><tr><td>Split civilian track</td><td>228.79 ₪</td><td>331.51 ₪</td></tr></tbody></table>
+  <h2>Sample grant and deposit calculations</h2>
+  <p>A combat soldier who served 32 months, 4 of them training months counted as combat support: a grant of about ₪21,543 and a deposit of about ₪31,158, around ₪52,700 together. A female soldier who served 24 months in a rear role: a grant of about ₪10,982 and a deposit of about ₪15,911. A woman completing 24 months of national service receives the same amounts as a female soldier in another role.</p>
+  <h2>Discharge grant vs. personal deposit</h2>
+  <p>The discharge grant is free money. It is transferred directly to the bank account that received your pay during service, and you can use it for any purpose. The personal deposit is a sum available to you for purposes set by law, and only after five years does whatever was not used move to your account for any purpose.</p>
+  <h2>When do you receive the discharge grant</h2>
+  <p>The grant is transferred within 60 days of the end of service, so keep your bank account active during that time. Lone soldiers receive an advance on the grant within 14 to 30 days of discharge. If 60 days have passed and the money has not arrived, call the Unit’s hotline at *5266.</p>
+  <h2>What the deposit money can be used for</h2>
+  <p>The deposit can be used from the 14th day after the end of service, for six purposes: academic studies and the psychometric exam, professional courses and training, funding an independent business, driving lessons, marriage, and buying an apartment, house or land to build a home. The money can be used within Israel only. Five years after discharge the balance moves automatically to the bank account registered in your personal area.</p>
+  <h2>Who is eligible for the grant and deposit</h2>
+  <p>Discharged soldiers and those who completed national-civilian service of at least 12 months are eligible. Someone discharged for health reasons is eligible even with less service. In the calculator, tick the matching box, and short service will be calculated too.</p>
+  <h2>How service months are counted</h2>
+  <p>The months you actually served are counted, without periods the law defines as not counting. Training months at the start of service are sometimes classified differently from the role: the four training months of combat soldiers count as combat support, and the two training months of combat support count as other service. Additional compulsory service (שס"ן) also counts, and unpaid leave (של"ת) can complete the period up to 32 months for a male soldier and 24 for a female soldier. The deposit is paid for up to 32 months of service for a male soldier and 24 for a female soldier.</p>
+  <h2>There is a gap between the calculator and the amount I received</h2>
+  <p>The IDF sends the Unit a report on the length and type of service. If the report does not match the service you did, for example if you were a combat soldier but were recorded as combat support, you can appeal through the IDF’s “Sha’ar La’atid” (Gate to the Future) administration. The exact amounts set for you appear in your personal area about a week after the end of service.</p>
+  <h2>More tools for discharged soldiers and reservists</h2>
+  <p>After discharge it is worth building a <a href="/kesef/taktziv/en/">monthly budget</a>, and checking how much the deposit can grow if you leave it untouched with the<a href="/kesef/ribit-dribit/en/">compound interest calculator</a>. Discharged soldiers are also entitled to<a href="/kesef/nekudot-zikui/en/">tax credit points</a> in income tax. Those who continue to reserve duty have the <a href="/kelim/miluim/tagmul/en/">reserve duty pay calculator</a> and the<a href="/kelim/miluim/yamim/en/">Reserve days counter</a>, and the other tools are on the<a href="/kelim/miluim/en/">army and reserve page</a>.</p>
+  <h2>Data sources</h2>
+  <p>The data follows the website of the Unit for Discharged Soldiers and Reserves at the Ministry of Defense: the page <a href="https://www.hachvana.mod.gov.il/GrantAndDeposit/Pages/Grant.aspx" rel="noopener" target="_blank">Discharge grant</a> and the page <a href="https://www.hachvana.mod.gov.il/GrantAndDeposit/DepositUpTo5" rel="noopener" target="_blank">personal deposit up to 5 years</a>, with amounts updated to October 2026. They were checked on December 3, 2026. For the amounts actually set for you, log in to your personal area on the Unit’s website.</p>
+  <p>The calculator is free, unlimited, with no sign-up and no ads, and the calculation is done in your browser. It is part of Gilad Rachamim’s tools project, a chesed (kindness) project run not for profit.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How much discharge grant does a combat soldier get?</summary><p>₪687.61 for each month of service as a combat soldier, by the October 2026 amounts. A combat soldier with 28 months as a combat soldier and 4 training months as combat support gets a grant of about ₪21,543, plus a deposit of about ₪31,158.</p></details>
+  <details><summary>How much discharge grant does a combat support soldier get?</summary><p>₪572.60 for each month of service, plus a deposit of ₪828.67 per month.</p></details>
+  <details><summary>How much do you get for rear service or national service?</summary><p>A grant of ₪457.58 and a deposit of ₪662.94 for each month of service. For 24 months that is about ₪10,982 in grant and about ₪15,911 in deposit.</p></details>
+  <details><summary>When is the discharge grant paid?</summary><p>Within 60 days of the end of service, to the bank account that received your pay. Lone soldiers receive an advance within 14 to 30 days.</p></details>
+  <details><summary>What can the personal deposit be used for?</summary><p>Studies, professional training, an independent business, driving lessons, marriage and buying an apartment or land. After 5 years the balance moves to your bank account for any purpose.</p></details>
+  <details><summary>Who is eligible for a discharge grant?</summary><p>Anyone who completed at least 12 months of service, or was discharged for health reasons even with less. Those who completed national-civilian service are also eligible.</p></details>
+  <details><summary>Is the calculator free, and is my data saved?</summary><p>It is free, unlimited, with no sign-up and no ads. The calculation is done in your browser and your data is not sent to any server.</p></details>
+</section>
+<!--/seo-txt-->
