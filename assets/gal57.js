@@ -24,6 +24,7 @@
   function dur(m) {
     var h = Math.floor(m / 60), r = m % 60;
     var t = h === 1 ? 'שעה' : h === 2 ? 'שעתיים' : h + ' שעות';
+    if (!h) return r + ' דקות';
     return r ? t + ' ו-' + r + ' דקות' : t;
   }
   function nearShabbat(tz, ms) {
@@ -46,7 +47,8 @@
       var arr = dep + m * 60000;
       lines.push('נחיתה משוערת: ' + fmt(to, arr, { weekday: 'long', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' (שעון ' + (back ? 'ישראל' : name) + ')');
       var diff = Math.round((offset(tz, dep) - offset(IL, dep)) / 60000);
-      lines.push(diff === 0 ? 'אין הפרש שעות מול ישראל' : 'הפרש שעות: ב' + name + ' ' + dur(Math.abs(diff)) + (diff > 0 ? ' אחרי' : ' לפני') + ' שעון ישראל');
+      var gap = dur(Math.abs(diff));
+      lines.push(diff === 0 ? 'אין הפרש שעות מול ישראל' : 'הפרש שעות: השעון ב' + name + (diff > 0 ? ' מקדים את שעון ישראל ב' : ' מפגר אחרי שעון ישראל ב') + (/^\d/.test(gap) ? '-' : '') + gap);
       if (nearShabbat(from, dep) || nearShabbat(to, arr)) warn = 'שימו לב: הטיסה סמוכה לשבת. בדקו את זמני כניסת ויציאת השבת לפני שמזמינים.';
     }
     out.textContent = lines.join('\n');
