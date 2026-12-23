@@ -1,0 +1,89 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "chag_basis_en",
+ "title": "Military base holiday info sheet – Print It | Gilad Rachamim's tools",
+ "description": "Military base holiday info sheet: the unit rabbi enters prayer, meal and activity times and gets a designed sheet to print and a WhatsApp text.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/daf-print.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a holiday sheet for soldiers?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fill in the schedule and what awaits them, and print or send it to the group.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work for every holiday?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Choose the holiday from the list.\"}}, {\"@type\": \"Question\", \"name\": \"Can I send it on WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, there is a button to send it and to copy it as text.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to sign up?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It's free.\"}}, {\"@type\": \"Question\", \"name\": \"Can the sheet be sent on WhatsApp?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. \\\"Copy as text\\\" copies all the information as organized text, and you can also save a PDF and send it.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/daf-print-en.js\" defer></script>",
+ "og_title": "Military base holiday info sheet – for print and WhatsApp",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Base holiday info sheet",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero no-print">
+  <h1>Military base holiday info sheet for the unit rabbi</h1>
+  <p class="sub">Enter the times of prayers, meals and activities, and get a designed sheet to hang on the base, plus a ready text for the group.</p>
+</header>
+<div class="tool no-print">
+  <form class="k-form" data-key="kodesh-chag-basis" novalidate>
+    <div class="dp-row">
+      <div class="field"><label for="cb-chag">The holiday</label><input id="cb-chag" name="chag" data-out="chag" type="text" maxlength="30" list="cb-chagim" placeholder="Sukkot"></div>
+      <div class="field"><label for="cb-unit">Unit or base</label><input id="cb-unit" name="unit" data-out="unit" type="text" maxlength="50" placeholder="Nachshonim Base"></div>
+    </div>
+    <datalist id="cb-chagim"><option value="ראש השנה"><option value="יום כיפור"><option value="סוכות"><option value="שמחת תורה"><option value="חנוכה"><option value="פורים"><option value="פסח"><option value="שבועות"><option value="ט׳ באב"><option value="יום העצמאות"></datalist>
+    <div class="field"><label for="cb-place">Where? <span class="opt">(synagogue, sukkah, dining hall)</span></label><input id="cb-place" name="place" data-out="place" type="text" maxlength="80" placeholder="The base synagogue, and the sukkah next to the dining hall"></div>
+    <div class="field"><label for="cb-times">Schedule, one line per item <span class="opt">(time – what)</span></label><textarea id="cb-times" name="times" data-out="times" data-lines="times" rows="6" placeholder="17:15 – Candle lighting 17:30 – Mincha and Maariv in the synagogue 18:30 – Holiday meal in the sukkah 08:30 – Shacharit 12:00 – Second meal 18:20 – Maariv and Havdalah"></textarea></div>
+    <div class="field"><label for="cb-what">What awaits you <span class="opt">(optional, one line per item)</span></label><textarea id="cb-what" name="what" data-out="what" data-lines="list" rows="3" placeholder="Four species – you can make the blessing with the rabbi all morning A short class and singing after the meal"></textarea></div>
+    <div class="field"><label for="cb-msg">A word from the rabbi <span class="opt">(optional)</span></label><textarea id="cb-msg" name="msg" data-out="msg" rows="2" placeholder="Even far from home, we will have a real holiday here. &quot;You shall rejoice in your festival&quot; – everyone is invited."></textarea></div>
+    <div class="dp-row">
+      <div class="field"><label for="cb-sig">Signature</label><input id="cb-sig" name="sig" data-out="sig" type="text" maxlength="50" placeholder="Base rabbi · Phone 050-0000000"></div>
+      <div class="field"><label for="cb-theme">Design</label><select id="cb-theme" name="theme"><option value="klaf">Parchment and gold</option><option value="kachol">Blue</option><option value="zayit">Olive green</option><option value="lavan">White (saves ink)</option></select></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="dp-print">Print / save PDF</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-wa"><svg class="ic"><use href="#wa"/></svg> Send on WhatsApp</button>
+    <button class="btn btn-line btn-sm" type="button" id="dp-copy">Copy as text</button>
+  </div>
+</div>
+<div id="dp-sheet" class="dp-sheet" dir="rtl">
+  <div class="dp-head"><span class="bsd">BS"D</span><p class="dp-kicker">Chag Sameach!</p><h2 data-in="chag"></h2><p class="dp-sub" data-in="unit"></p></div>
+  <div class="dp-sec" data-opt><h3>Where</h3><p data-in="place"></p></div>
+  <div class="dp-sec"><h3>Schedule</h3><div data-in="times"></div></div>
+  <div class="dp-sec" data-opt><h3>What awaits you</h3><div data-in="what"></div></div>
+  <div class="dp-sec dp-box" data-opt><p data-in="msg"></p></div>
+  <p class="dp-sig" data-in="sig"></p>
+</div>
+<div class="tool no-print">
+  <p class="disclaimer">What you write is saved on your phone, and next holiday you only update the times. Candle lighting times by location – in<a class="gold" href="/kodesh/zmanim/en/">Base times</a>.</p>
+  <p class="disclaimer">Part of<a class="gold" href="/kodesh/">Klei Kodesh (Hebrew)</a>. Want something else on the sheet? <a class="gold" href="/kelim/bakasha/en/">Tell me</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A unit holiday info sheet, to hang up and share</h2>
+  <p>The unit rabbi fills in the holiday, the place and a schedule of prayers, meals and activities, and adds a word from the rabbi. You get a designed sheet to hang on the base and a ready text for the WhatsApp group.</p>
+  <h3>Next holiday just update</h3>
+  <p>What you write is saved on the phone, and next holiday you only update the times. Four designs, to print or save as PDF.</p>
+  <p>Candle lighting times by location: <a class="gold" href="/kodesh/zmanim/en/">Base times</a>. For a weekly schedule: <a class="gold" href="/kodesh/luach/">the weekly schedule (Hebrew)</a>.</p>
+  <h3>What to write</h3>
+  <p>Choose the holiday and write the unit's name, where you pray or eat, and a schedule in "time – what" lines: prayers, meal, candle lighting, activity. You can add what awaits the soldiers and a short word from the rabbi.</p>
+  <h3>A sheet for the dining hall and a text for the group</h3>
+  <p>The sheet comes out designed for printing, for hanging in the dining hall or synagogue, or saving as PDF. "Copy as text" gives a version for the unit's WhatsApp group. Four designs: parchment and gold, blue, olive green and ink-saving white.</p>
+  <h3>For the next holiday</h3>
+  <p>Everything you wrote is saved on the phone. Next holiday choose the new holiday and update only the times, without writing it all again.</p>
+  <h3>Who it is for</h3>
+  <p>For military rabbis, religious affairs NCOs and commanders, and also for coordinators at pre-military academies and yeshivot who organize a holiday for a group away from home.</p>
+  <h3>A sample schedule</h3>
+  <p>On the eve of the holiday: 16:00 – candle lighting, 16:15 – Maariv in the synagogue, 17:00 – holiday meal in the dining hall, 19:00 – talk with the rabbi. Each line has a time and what happens, and the sheet arranges them in a clear table.</p>
+  <h3>Why it is free</h3>
+  <p>Kodesh tools are built as an act of chesed, for rabbis, gabbaim, synagogues and the whole family: no charge, no ads and no sign-up. Whoever wants to help sends the page to someone it can help.</p>
+  <h3>Send before the holiday</h3>
+  <p>Preferably two days before.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I make a holiday sheet for soldiers?</summary><p>Fill in the schedule and what awaits them, and print or send it to the group.</p></details>
+  <details><summary>Does it work for every holiday?</summary><p>Yes. Choose the holiday from the list.</p></details>
+  <details><summary>Can I send it on WhatsApp?</summary><p>Yes, there is a button to send it and to copy it as text.</p></details>
+  <details><summary>Do I need to sign up?</summary><p>No. It's free.</p></details>
+  <details><summary>Can the sheet be sent on WhatsApp?</summary><p>Yes. "Copy as text" copies all the information as organized text, and you can also save a PDF and send it.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

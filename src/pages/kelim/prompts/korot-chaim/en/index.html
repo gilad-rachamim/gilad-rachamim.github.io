@@ -1,0 +1,62 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "prompts_korot_en",
+ "title": "ChatGPT Resume Prompt Generator – Free, No Fakes | Gilad Rachamim's tools",
+ "description": "ChatGPT resume prompt generator: enter your experience and wins and get a prompt for ChatGPT or Claude that invents nothing. Free, no sign-up.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can you write a resume with ChatGPT?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, as long as you give it the facts and forbid it to invent. The prompt on this page is built that way, and it also asks it to mark missing details.\"}}, {\"@type\": \"Question\", \"name\": \"Do employers detect resumes written by AI?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sometimes generic wording gives them away. So include real achievements with numbers and read the text aloud to make sure it sounds like you.\"}}, {\"@type\": \"Question\", \"name\": \"What shouldn't I share?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Your ID number, full address and references' details without their consent. You can add those by hand at the end.\"}}, {\"@type\": \"Question\", \"name\": \"How many pages should a resume be?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One page for most jobs, and up to two if you have a lot of experience. What matters should appear in the top half of the page.\"}}, {\"@type\": \"Question\", \"name\": \"How do I turn it into a printable file?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste the text into the site's resume builder, which lays it out on a clean page you can print or save as PDF. Free and no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"How do I tailor my resume to each job?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste the job description and ask it to highlight the skills in it that already appear in what you've written, without adding skills you don't have.\"}}]}</script>",
+ "foot": "<script src=\"/assets/prompts-en.js\" defer></script>",
+ "og_title": "ChatGPT Resume Prompt Generator",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Prompt generator",
+   "/kelim/prompts/en/"
+  ],
+  [
+   "resume prompt",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero"><h1>ChatGPT Resume Prompt Generator</h1><p class="sub">AI can sharpen your wording, but it shouldn't invent experience. The prompt here asks it to work only with your facts and to highlight achievements with numbers.</p></header>
+<div class="tool pg-tool">
+<p class="pg-demo" id="pg-demo">This is a full example, so you can see what you get. Change the fields and the prompt updates at once.</p>
+<form class="k-form" id="pg-form" novalidate><div class="field"><label for="pg-job">The job you're applying for</label><input id="pg-job" name="job" type="text" maxlength="200" value="מנהל/ת תפעול בחברת לוגיסטיקה"></div><div class="field"><label for="pg-exp">My experience (briefly)</label><textarea id="pg-exp" name="exp" rows="3" maxlength="800">Six years as a coordinator at a central warehouse, managing a team of 8, improving the goods intake process</textarea></div><div class="field"><label for="pg-wins">Achievements with numbers</label><textarea id="pg-wins" name="wins" rows="3" maxlength="800">I cut intake time by 30 percent and reduced shipping errors from 4 percent to 1.5 percent</textarea></div><div class="field"><label for="pg-skills">Skills</label><input id="pg-skills" name="skills" type="text" maxlength="200" value="אקסל מתקדם, מערכות ERP, ניהול צוות, עבודה תחת לחץ"></div><div class="field"><label for="pg-pages">Length</label><select id="pg-pages" name="pages"><option selected>One page</option><option>Up to two pages</option></select></div><div class="field"><label for="pg-style">Style</label><select id="pg-style" name="style"><option selected>Businesslike and brief</option><option>Warmer and more personal</option><option>Very formal</option></select></div></form>
+<h2 class="pg-h">The ready prompt</h2>
+<pre class="pg-out" id="pg-out" dir="rtl">You are a career advisor and resume editor in Israel.  I am applying for the position: operations manager at a logistics company.  My experience: six years as a coordinator at a central warehouse, managing a team of 8, improving the goods intake process.  Achievements: I cut intake time by 30 percent and reduced shipping errors from 4 percent to 1.5 percent.  Skills: advanced Excel, ERP systems, team management, working under pressure.  Write me a resume in English. Length: One page. Style: Businesslike and brief.  Structure: a three-line opening, work experience from newest to oldest with three points per role, skills and education.  Rules: use only the facts I gave. Do not invent titles, workplaces or numbers. If a detail is missing, leave [missing detail]. Highlight achievements, not job descriptions.  At the end, give me three suggestions for improvement and ask which details would be worth adding.</pre>
+<div class="share-row pg-btns">
+<button class="btn btn-gold" type="button" id="pg-copy">Copy the prompt</button>
+<a class="btn btn-line btn-sm" id="pg-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Open in ChatGPT</a>
+<a class="btn btn-line btn-sm" id="pg-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Open in Claude</a>
+<a class="btn btn-line btn-sm" id="pg-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send to myself on WhatsApp</a>
+</div>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_korot", "tpl": "You are a career advisor and resume editor in Israel.\nI am applying for the position: {{job}}.\nMy experience: {{exp}}.\nAchievements: {{wins}}.\nSkills: {{skills}}.\nWrite me a resume in English. Length: {{pages}}. Style: {{style}}.\nStructure: a three-line opening, work experience from newest to oldest with three points per role, skills and education.\nRules: use only the facts I gave. Do not invent titles, workplaces or numbers. If a detail is missing, leave [missing detail]. Highlight achievements, not job descriptions.\nAt the end, give me three suggestions for improvement and ask which details would be worth adding.", "fields": ["job", "exp", "wins", "skills", "pages", "style"]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="ChatGPT resume prompt: improves your resume without inventing facts. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">How to write a resume with AI</h2>
+<p>A resume written with ChatGPT, Claude or Gemini can save hours, but there's a risk: an AI that didn't get enough information fills the gaps itself. It may invent roles, titles or numbers, and anyone who sends that out risks a tough interview. The prompt this generator builds is meant to prevent exactly that. It gives the AI the facts, forbids it to add any, and asks it to mark [missing detail] instead of making things up.</p>
+<h3>How to use it</h3>
+<p>The example shows a candidate for a logistics operations manager job. Delete it and put in your own details: the job, the experience and above all the achievements. A good achievement includes a number: "I cut intake time by 30 percent" is far stronger than "responsible for goods intake". If you don't have exact figures, give an honest estimate. After you paste, the answer will also include three suggestions and questions about missing details; answer them and ask for a revised version.</p>
+<h3>What to check at the end</h3>
+<p>Read every line and ask: Is this true? Can I talk about it in an interview? Delete any inflated wording. Keep dates consistent. Before sending, tailor the text to the specific job, because one resume for every job is weaker than a tailored one. Don't paste your ID number, full home address or the phone numbers of references who haven't agreed into the AI tool.</p>
+<p>When the text is ready, the <a class="gold" href="/kelim/avoda/korot/en/">resume builder (Hebrew)</a> lays it out on a clean page for printing or PDF, in three styles. To get ready for the conversation, use the <a class="gold" href="/kelim/avoda/reayon/en/">interview prep sheet (Hebrew)</a>, and to polish the wording, use the <a class="gold" href="/kelim/prompts/mail/en/">Email prompt</a> for a cover letter. The general prompts are in the<a class="gold" href="/kelim/prompts/en/">prompt generator</a>.</p>
+<h3>Tailoring to a specific job</h3>
+<p>Also paste the job description into the chat and ask: "Tailor the resume to this job and highlight the skills that appear in the description, without adding skills I don't have." This helps you pass the first screening of applicant tracking systems.</p>
+<h3>What to leave out of a resume</h3>
+<p>A personal photo (unless requested), age, marital status and previous salary aren't required. A job that isn't relevant and adds no skill can be shortened to one line.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">Questions and answers</h2>
+<details><summary>Can you write a resume with ChatGPT?</summary><p>Yes, as long as you give it the facts and forbid it to invent. The prompt on this page is built that way, and it also asks it to mark missing details.</p></details>
+<details><summary>Do employers detect resumes written by AI?</summary><p>Sometimes generic wording gives them away. So include real achievements with numbers and read the text aloud to make sure it sounds like you.</p></details>
+<details><summary>What shouldn't I share?</summary><p>Your ID number, full address and references' details without their consent. You can add those by hand at the end.</p></details>
+<details><summary>How many pages should a resume be?</summary><p>One page for most jobs, and up to two if you have a lot of experience. What matters should appear in the top half of the page.</p></details>
+<details><summary>How do I turn it into a printable file?</summary><p>Paste the text into the site's resume builder, which lays it out on a clean page you can print or save as PDF. Free and no sign-up.</p></details>
+<details><summary>How do I tailor my resume to each job?</summary><p>Paste the job description and ask it to highlight the skills in it that already appear in what you've written, without adding skills you don't have.</p></details>
+</section>
+<!--/seo-txt-->

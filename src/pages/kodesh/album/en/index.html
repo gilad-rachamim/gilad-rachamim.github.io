@@ -1,0 +1,91 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "album_en",
+ "title": "Printable photo album maker – Free PDF | Klei Kodesh",
+ "description": "Printable photo album maker: choose photos, a style and layout, add names and a dedication, and get a PDF for bar mitzvahs, weddings or a brit. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/album.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make a printable photo album?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose photos, a style and page layout, write a title and dedication, and tap \\\"Save as PDF or print\\\". Send the PDF to a print house or photo store.\"}}, {\"@type\": \"Question\", \"name\": \"Why don't the colors print?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In the print window tick \\\"Background graphics\\\", and the background and colors will print too.\"}}, {\"@type\": \"Question\", \"name\": \"Are my photos uploaded to the internet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. They stay in your browser and aren't sent anywhere.\"}}, {\"@type\": \"Question\", \"name\": \"How much does it cost?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The album itself is free. You only pay for printing.\"}}, {\"@type\": \"Question\", \"name\": \"Where can I print the album?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Save a PDF and send it to a photo store or print house, or print at home on a color printer.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/album-en.js\" defer></script>",
+ "og_title": "Photo album for your simcha, printable PDF",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Printable photo album maker",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Printable photo album maker</h1>
+  <p class="sub">For a bar mitzvah, bat mitzvah, wedding, brit and every celebration. Choose photos and a style, write names and a dedication, and get a PDF to print at home or at a print shop.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="al-form" onsubmit="return false">
+    <label class="al-drop" id="al-drop"><b>📷 Choose photos</b><span>or drag them here. You can add several at once.</span>
+      <input type="file" id="al-files" accept="image/*" multiple></label>
+    <p id="al-status" aria-live="polite"></p>
+    <ul class="al-thumbs" id="al-thumbs"></ul>
+    <div class="share-row" id="al-tools" hidden><span class="opt" style="align-self:center">☆ = cover photo · arrows move photos</span><button class="btn btn-line btn-sm" type="button" id="al-clear">Remove all photos</button></div>
+    <div class="al-row" style="margin-top:1rem">
+      <div class="field"><label for="al-event">The occasion</label><select id="al-event" name="event"><option value="barmitzva">Bar mitzvah</option><option value="batmitzva">Bat mitzvah</option><option value="chatuna">Wedding</option><option value="brit">Brit milah</option><option value="other">Something else</option></select></div>
+      <div class="field"><label for="al-title">Title <span class="opt">(you can change it)</span></label><input id="al-title" name="title" type="text" maxlength="50" placeholder="Based on the occasion"></div>
+    </div>
+    <div class="field"><label for="al-names">Names</label><input id="al-names" name="names" type="text" maxlength="60" placeholder="Netanel · or: Eliya and Shira"></div>
+    <div class="field"><label for="al-date">Date</label><input id="al-date" name="date" type="text" maxlength="50" placeholder="Rosh Chodesh Adar 5787"></div>
+    <fieldset class="al-styles"><legend>Style</legend>
+      <label><input type="radio" name="st" value="lavan" checked><span class="sw sw-lavan"></span>White and gold</label>
+      <label><input type="radio" name="st" value="blue"><span class="sw sw-blue"></span>Blue and gold</label>
+      <label><input type="radio" name="st" value="black"><span class="sw sw-black"></span>Black and gold</label>
+      <label><input type="radio" name="st" value="pastel"><span class="sw sw-pastel"></span>Soft pastel</label>
+    </fieldset>
+    <div class="al-row">
+      <div class="field"><label for="al-layout">Photos per page</label><select id="al-layout" name="layout"><option value="mix" selected>Mixed (1 to 4)</option><option value="1">One photo</option><option value="2">Two</option><option value="3">Three</option><option value="4">Four</option></select></div>
+      <div class="field"><label for="al-size">Size</label><select id="al-size" name="size"><option value="land" selected>A4 landscape</option><option value="port">A4 portrait</option><option value="sq">Square 21 × 21</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" name="fit"> <span>Don't crop the photos (the whole photo fits)</span></label>
+    <div class="field" style="margin-top:.8rem"><label for="al-ded">A sentence for the last page <span class="opt">(blessing or dedication)</span></label><textarea id="al-ded" name="ded" rows="2" maxlength="220"></textarea></div>
+    <div class="share-row"><button class="btn btn-gold" type="button" id="al-printbtn">🖨️ Save as PDF or print</button></div>
+    <p class="privacy">Your photos aren't uploaded to any server. They stay in your browser, and nothing is saved once you close the page. In the print window choose "Save as PDF" and tick "Background graphics" so the colors print. You can send the PDF to a print shop or photo store.</p>
+  </form>
+</div>
+
+<div class="tool" id="al-prev-wrap">
+  <p class="al-prev-h">This is how it will look <span id="al-count"></span></p>
+  <div class="al-book" id="al-book"></div>
+  <p class="disclaimer">Part of<a class="gold" href="/kodesh/">Klei Kodesh (Hebrew)</a>. More for your celebration: <a class="gold" href="/kodesh/brachon/">Printable bentchers with a dedication (Hebrew)</a> · <a class="gold" href="/kelim/tochen/matzeget/en/">Slideshow and video from your photos</a> · <a class="gold" href="/kodesh/simcha/en/">Invitations for every celebration</a> · <a class="gold" href="/kodesh/brachot/en/">Greetings for every occasion</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A designed photo album, with no app and no payment</h2>
+  <p>An album from a bar mitzvah, bat mitzvah, wedding or brit is a keepsake for life. Here you choose photos, a style and page layout, write names, a date and a dedication, and get a PDF ready to print at home, at a photo store or a print house.</p>
+  <h3>Arrange the pages</h3>
+  <p>Upload several photos together, star the cover photo and move them with the arrows. Choose one to four photos per page, or mixed, and if you like, keep photos from being cropped.</p>
+  <h3>Four styles and three sizes</h3>
+  <p>White and gold, blue and gold, black and gold, and soft pastel. A4 landscape, A4 portrait or a 21 × 21 square. The last page has room for a blessing or dedication.</p>
+  <h3>Your photos stay with you</h3>
+  <p>Your photos aren't uploaded to any server. They stay in the browser, and nothing is saved once you close the page. More for your celebration: <a class="gold" href="/kodesh/brachon/">Printable bentchers (Hebrew)</a>, <a class="gold" href="/kelim/tochen/matzeget/en/">Slideshow from your photos</a> and<a class="gold" href="/kodesh/simcha/en/">Invitations for every celebration</a>.</p>
+  <h3>How to build an album</h3>
+  <p>Choose photos from your phone or computer, as many as you like at once. Star the cover photo and move photos with the arrows to order them. Pick how many photos go on each page, from one to four, or "Mixed" for a varied layout.</p>
+  <h3>Print size</h3>
+  <p>A4 landscape or portrait, or a 21 × 21 centimeter square. "Don't crop the photos" keeps every photo whole. When you're done, save a PDF and send it to a photo store or print house, or print at home.</p>
+  <h3>Your photos stay yours</h3>
+  <p>The album is built in your browser. Photos aren't uploaded to any server, and no sign-up is needed. You can add a blessing or dedication on the last page.</p>
+  <h3>Free, for the public good</h3>
+  <p>There's no payment, subscription or ads here, and no need to sign up. The page was built so anyone can use it easily, from a phone or computer. If it helped you, share it with your community or family.</p>
+  <h3>Dedication page</h3>
+  <p>A first page with a blessing, name and date.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I make a printable photo album?</summary><p>Choose photos, a style and page layout, write a title and dedication, and tap "Save as PDF or print". Send the PDF to a print house or photo store.</p></details>
+  <details><summary>Why don't the colors print?</summary><p>In the print window tick "Background graphics", and the background and colors will print too.</p></details>
+  <details><summary>Are my photos uploaded to the internet?</summary><p>No. They stay in your browser and aren't sent anywhere.</p></details>
+  <details><summary>How much does it cost?</summary><p>The album itself is free. You only pay for printing.</p></details>
+  <details><summary>Where can I print the album?</summary><p>Save a PDF and send it to a photo store or print house, or print at home on a color printer.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Can I make a digital album for a bat or bar mitzvah?</summary><p>Yes. The file you get is a PDF, which you can send on WhatsApp or flip through on your phone, even without printing.</p></details>
+  <details><summary>How do I design a bar mitzvah album?</summary><p>Choose a color style and number of photos per page, star a cover photo, and add a name, date and a sentence for the last page.</p></details>
+</section>
+<!--/seo-txt-->
