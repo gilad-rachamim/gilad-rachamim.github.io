@@ -59,7 +59,7 @@
     var q = $('pg-q');
     if (q) q.addEventListener('input', function () {
       var s = q.value.trim(); var n = 0;
-      items.forEach(function (it) { var hit = !s || it.getAttribute('data-s').indexOf(s) > -1; it.hidden = !hit; if (hit) n++; });
+      items.forEach(function (it) { var hit = !s || it.getAttribute('data-s').toLowerCase().indexOf(s.toLowerCase()) > -1; it.hidden = !hit; if (hit) n++; });
       document.querySelectorAll('.pg-cat').forEach(function (c) { c.hidden = !c.querySelector('.pg-item:not([hidden])'); });
       if (s && n === 0 && window.toolUsed) window.toolUsed(TOOL, { how: 'search_empty' });
     });

@@ -1,0 +1,82 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "misheberach_en",
+ "title": "Mi Sheberach for the Sick – Full Text, Names Added | Gilad Rachamim's tools",
+ "description": "Mi sheberach for the sick: type the names and get the full Hebrew text for the sick, an aliyah, a bar mitzvah, a birth or IDF soldiers. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.mb-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.mb-checks{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}#mb-box{margin-top:1rem;border:1px solid var(--gold-soft);border-radius:16px;padding:1.2rem 1.3rem;background:rgba(216,179,95,.05);font-size:1.4rem;line-height:1.9}#mb-box:fullscreen{background:#0e1628;color:#fbfaf4;padding:4vh 5vw;overflow:auto;font-size:4.2vmin!important}#mb-title{font:700 1.05em var(--serif);color:var(--gold);margin:0 0 .5rem}#mb-text{font-family:var(--serif);color:var(--cream)}#mb-text mark{background:rgba(216,179,95,.28);color:inherit;border-radius:4px;padding:0 .15em;font-weight:700}#mb-after{font-size:.8em;opacity:.85;margin-top:.8rem}@media print{body *{visibility:hidden}#mb-box,#mb-box *{visibility:visible}#mb-box{position:absolute;inset:0;border:0;background:#fff;color:#000;font-size:20pt!important}#mb-text{color:#000}#mb-text mark{background:none;text-decoration:underline}#mb-title{color:#000}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you write a mi sheberach for a sick person?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Choose \\\"For a sick person\\\", man or woman, and type the sick person’s name and the mother’s name. The full text is written with the name in the right place.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a mi sheberach for a bar mitzvah?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, in all three nuschaot. The Moroccan nusach also has one for a bat mitzvah.\"}}, {\"@type\": \"Question\", \"name\": \"Why is it written <span lang=\\\"he\\\" dir=\\\"rtl\\\">ה'</span> and not the full Name?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because the text gets sent and printed, so God’s name is written in shortened form.\"}}, {\"@type\": \"Question\", \"name\": \"Can I make the letters bigger?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. There are three sizes and a full-screen mode, handy for reading at the bimah.\"}}, {\"@type\": \"Question\", \"name\": \"Is it free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. No payment, no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Whose name is mentioned in a mi sheberach for the sick?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The sick person’s name and his or her mother’s name. Fill in the names on the page and the text comes out complete, ready to read.\"}}]}</script>",
+ "foot": "<script src=\"/assets/misheberach-maroko-en.js\" defer></script><script src=\"/assets/misheberach-en.js\" defer></script>",
+ "og_title": "Mi Sheberach for the Gabbai – Names Already Filled In",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Mi Sheberach for the Gabbai",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Mi Sheberach for the Sick, Soldiers and the Gabbai</h1>
+  <p class="sub">Choose a nusach, type the names, and get the full mi sheberach in Hebrew with the names already in place. Read it from your phone at the bimah, print it or send it.</p>
+</header>
+<div class="tool">
+  <form class="k-form lead-form" id="mb-form" novalidate onsubmit="return false">
+    <div class="mb-row">
+      <div class="field" id="mb-nusach-wrap"><label for="mb-nusach">Version</label><select id="mb-nusach" name="nusach"><option value="ashkenaz">Ashkenaz</option><option value="sefard">Sephard</option><option value="maroko">Moroccan</option></select></div>
+      <div class="field"><label for="mb-k">Which mi sheberach?</label><select id="mb-k" name="k"><option value="oleh">For an aliyah to the Torah</option><option value="barmitzva">For a bar mitzvah</option><option value="choleh">For a sick person</option><option value="ben">Birth of a son</option><option value="bat">Birth of a daughter and naming</option><option value="tzahal">For IDF soldiers</option><option value="kahal">For the congregation (Edot HaMizrach)</option></select></div>
+      <div class="field" id="mb-gender-wrap" hidden><label for="mb-gender" id="mb-gender-l">The sick person</label><select id="mb-gender" name="gender"><option value="m">Man</option><option value="f">Woman</option></select></div>
+    </div>
+    <div class="field" id="mb-name-wrap"><label for="mb-name" id="mb-name-l">Name of the person called up</label><input id="mb-name" name="name" type="text" maxlength="50" placeholder="יעקב בן אברהם"></div>
+    <div class="field" id="mb-baby-wrap" hidden><label for="mb-baby">Baby girl’s name and her father’s name</label><input id="mb-baby" name="baby" type="text" maxlength="50" placeholder="מרים בת יעקב"></div>
+    <div class="field" id="mb-donor-wrap" hidden><label for="mb-donor">Who is pledging tzedakah</label><input id="mb-donor" name="donor" type="text" maxlength="50" placeholder="His father / her husband / name of the person praying"></div>
+    <div class="field" id="mb-occ-wrap"><label>When <span class="opt">(adds the matching words)</span></label>
+      <div class="mb-checks"><label class="check" id="mb-sh-wrap"><input type="checkbox" name="sh"> <span>Shabbat</span></label><label class="check" id="mb-yt-wrap"><input type="checkbox" name="yt"> <span>Yom Tov</span></label><label class="check" id="mb-rh-wrap"><input type="checkbox" name="rh"> <span id="mb-rh-l">Rosh Hashana and Yom Kippur</span></label><label class="check" id="mb-short-wrap" hidden><input type="checkbox" name="short"> <span>Short text</span></label><label class="check" id="mb-yol-wrap" hidden><input type="checkbox" name="yol"> <span>New mother</span></label><label class="check" id="mb-gadol-wrap" hidden><input type="checkbox" name="gadol"> <span>For a person great in wisdom and fear of Heaven</span></label></div>
+    </div>
+  </form>
+  <div class="share-row">
+    <label class="opt" for="mb-size" style="align-self:center">Text size</label>
+    <select id="mb-size" class="btn btn-line btn-sm"><option value="1.2">Normal</option><option value="1.4" selected>Large</option><option value="1.8">Very large</option></select>
+  </div>
+  <div id="mb-box" aria-live="polite"><p id="mb-title"></p><div id="mb-text"></div><p id="mb-after" hidden></p></div>
+  <p class="disclaimer" id="mb-note"></p>
+  <div class="share-row">
+    <button class="btn btn-gold btn-sm" type="button" id="mb-full">Full screen for reading</button>
+    <button class="btn btn-line btn-sm" type="button" id="mb-copy">Copy</button>
+    <a class="btn btn-line btn-sm" href="https://wa.me/" id="mb-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> WhatsApp</a>
+    <button class="btn btn-line btn-sm" type="button" id="mb-print">Print</button>
+  </div>
+  <p class="disclaimer">The names go in place of "Ploni ben Ploni", and the other words do not change. God’s name is written as &lt;span lang="he" dir="rtl"&gt;ה'&lt;/span&gt; because the text gets sent and printed. Nusach Ashkenaz: the "Daat" siddur. Nusach Sefard: the "Torat Emet" siddur. Moroccan nusach: a siddur following the custom of Morocco, "Shaar HaGabbai", word for word (including bar and bat mitzvah, Hashkava, Yizkor for fallen IDF soldiers, and a mi sheberach for the missing and captives). For Edot HaMizrach there is also a mi sheberach for the congregation here. If in doubt, follow your synagogue’s custom and your rabbi.</p>
+  <p class="disclaimer">Part of<a class="gold" href="/kodesh/">Kodesh tools (Hebrew)</a>. Short blessings to send (bar mitzvah, wedding, birth): <a class="gold" href="/kodesh/brachot/">Wishes for every occasion (Hebrew)</a>.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A ready mi sheberach, with the names inside</h2>
+  <p>The gabbai stands at the bimah, the person called up says his name, and there is no time to search the siddur for where to fit "Ploni ben Ploni". Here you type the names in advance and get the full mi sheberach, written out cleanly and ready to read from your phone.</p>
+  <h3>For every occasion</h3>
+  <p>Mi sheberach for an aliyah on Shabbat, Yom Tov, Rosh Hashana and Yom Kippur, for a bar mitzvah, for a sick man or woman, for the birth of a son, for the birth and naming of a daughter, and for IDF soldiers. The Edot HaMizrach nusach also has a mi sheberach for the congregation.</p>
+  <h3>Ashkenaz, Sefard and Moroccan</h3>
+  <p>Nusach Ashkenaz follows the "Daat" siddur, Nusach Sefard the "Torat Emet" siddur, and the Moroccan nusach is word for word from "Shaar HaGabbai", including bar and bat mitzvah, Hashkava, and a mi sheberach for the missing and captives. If in doubt, follow your synagogue’s custom and your rabbi.</p>
+  <h3>To read, print and send</h3>
+  <p>Three text sizes and a full-screen mode for reading at the bimah. You can also print, copy or send it on WhatsApp to the sick person’s family.</p>
+  <h3>Mi sheberach for the sick: what you need to know</h3>
+  <p>The mi sheberach for the sick mentions the sick person’s name and his or her mother’s name. Choose whether it is a man or a woman, and the text adjusts itself. On Shabbat and Yom Tov there is a special addition, and the page adds it when you choose "When". If someone is pledging tzedakah for the sick person’s merit, type their name in the matching field.</p>
+  <h3>For the gabbai at the bimah</h3>
+  <p>It helps to prepare the names before the reading. Open the page at the start of the service, fill in the names of those called up and of the sick, and keep your phone open in full screen. The letters are large and clear, so they are easy to read without glasses. If you prefer paper, print the text ahead of time.</p>
+  <p>There is also a mi sheberach for an aliyah, a bar mitzvah, a new mother and IDF soldiers, in all three nuschaot.</p>
+  <h3>How much does it cost?</h3>
+  <p>Nothing. The tool is built as an act of kindness, with no ads and no data collection. Use it as much as you like, and send it to a gabbai, a rabbi or friends.</p>
+  <h3>Prepare the names before Shabbat</h3><p>Phones are not used on Shabbat and Yom Tov, so for reading in synagogue on Shabbat, print the text in advance, on Friday. During the week many gabbaim collect the names of sick people that members ask to have mentioned, fill them in here on Friday, and print one tidy page to lay on the bimah. That way there is no hunting for little notes at the moment of the reading, and no name gets forgotten.</p>
+  <p>You can also save the link to this page in the synagogue’s WhatsApp group, so every member can add a sick person’s name in time and the gabbai gets the full list before Shabbat.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you write a mi sheberach for a sick person?</summary><p>Choose "For a sick person", man or woman, and type the sick person’s name and the mother’s name. The full text is written with the name in the right place.</p></details>
+  <details><summary>Is there a mi sheberach for a bar mitzvah?</summary><p>Yes, in all three nuschaot. The Moroccan nusach also has one for a bat mitzvah.</p></details>
+  <details><summary>Why is it written &lt;span lang="he" dir="rtl"&gt;ה'&lt;/span&gt; and not the full Name?</summary><p>Because the text gets sent and printed, so God’s name is written in shortened form.</p></details>
+  <details><summary>Can I make the letters bigger?</summary><p>Yes. There are three sizes and a full-screen mode, handy for reading at the bimah.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. No payment, no sign-up and no ads.</p></details>
+  <details><summary>Whose name is mentioned in a mi sheberach for the sick?</summary><p>The sick person’s name and his or her mother’s name. Fill in the names on the page and the text comes out complete, ready to read.</p></details>
+</section>
+<!--/seo-txt-->

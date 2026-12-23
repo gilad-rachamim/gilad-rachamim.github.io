@@ -1,0 +1,90 @@
+<!--meta {
+ "site": "nefesh",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tmicha_en",
+ "title": "Support Network Map – One-Tap Calls, Try It Free | Gilad Rachamim's tools",
+ "description": "Support network map: put family, friends, doctor, therapist and hotlines in one place, note how each helps, and call in one tap.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Why make a support network map?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"So that in a hard moment you don't have to think about whom to turn to. Everything is written down, with a call button.\"}}, {\"@type\": \"Question\", \"name\": \"Which numbers should be on the map?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nefesh Achat *8944, ERAN 1201, NATAL *3362 and the Rehabilitation Department *8150. You can add them with one tap.\"}}, {\"@type\": \"Question\", \"name\": \"Is the map sent to anyone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is saved only on your phone.\"}}, {\"@type\": \"Question\", \"name\": \"What if there is no one to turn to right now?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Call a support line, for example ERAN 1201, or contact a professional.\"}}, {\"@type\": \"Question\", \"name\": \"What is a support network map?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A list of the people who help you, with what each one helps with and a call button. That way, in a hard moment you don't have to think about whom to turn to.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between Nefesh Achat, ERAN and NATAL?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Nefesh Achat (*8944) is mainly for soldiers and reservists, ERAN (1201) is an emotional first aid line for everyone, and NATAL (*3362) specializes in trauma on a national background.\"}}]}</script>",
+ "og_title": "Support Network Map – who helps me with what",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Support map",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Support network map</h1>
+  <p class="sub">When things are hard, it is also hard to remember whom to turn to. One map: who helps me with what, and a call button.</p>
+</header>
+
+<div class="tool" id="tmicha">
+  <div id="t-list"></div>
+  <p class="saved" id="t-saved" role="status"></p>
+
+  <details class="edit-box" id="t-add" open style="margin-top:1.2rem">
+    <summary>Add a person to the map</summary>
+    <form id="t-form" class="lead-form">
+      <input type="hidden" id="t-id">
+      <div class="field"><label for="t-n">Who?</label><input id="t-n" type="text" maxlength="40" required placeholder="Name, or role (for example: my doctor)"></div>
+      <div class="field"><label for="t-p">Phone <span class="opt">(optional)</span></label><input id="t-p" type="tel" maxlength="20" dir="ltr" style="text-align:right" placeholder="050-0000000"></div>
+      <div class="field"><label for="t-g">From where?</label>
+        <select id="t-g"><option>Family</option><option>Friends</option><option>Doctor and health</option><option>Therapy (therapist, social worker)</option><option>Rehabilitation Department and rights</option><option>Hotlines</option><option>Other</option></select></div>
+      <div class="field"><span class="label">How does this person help me?</span>
+        <div class="chips" id="t-how">
+          <label><input type="checkbox" value="Listening"> Listening</label>
+          <label><input type="checkbox" value="Being with me"> Being with me</label>
+          <label><input type="checkbox" value="Giving rides"> Giving rides</label>
+          <label><input type="checkbox" value="Paperwork and bureaucracy"> Paperwork and bureaucracy</label>
+          <label><input type="checkbox" value="Medication and health"> Medication and health</label>
+          <label><input type="checkbox" value="Kids and home"> Kids and home</label>
+          <label><input type="checkbox" value="Getting out for fresh air"> Getting out for fresh air</label>
+          <label><input type="checkbox" value="Laughing"> Laughing</label>
+          <label><input type="checkbox" value="Money and rights"> Money and rights</label>
+        </div></div>
+      <div class="field"><label for="t-how-other">Anything else? <span class="opt">(optional)</span></label><input id="t-how-other" type="text" maxlength="60"></div>
+      <button class="big-btn" type="submit">Add to the map</button>
+      <button class="linkish" type="button" id="t-del" hidden>Remove from the map</button>
+    </form>
+  </details>
+
+  <section class="edit-box" style="margin-top:1rem">
+    <p style="font-weight:700;color:var(--cream)">Add with one tap</p>
+    <p class="note">Numbers worth having on everyone's map.</p>
+    <div class="btn-row two">
+      <button class="btn btn-line btn-sm" type="button" data-preset='{"n":"נפש אחת – קו התמיכה לנכי צה\"ל","p":"*8944","g":"קווי תמיכה","h":"להקשיב, בכל שעה"}'>+ Nefesh Achat <span dir="ltr">*8944</span></button>
+      <button class="btn btn-line btn-sm" type="button" data-preset='{"n":"ער\"ן – עזרה ראשונה נפשית","p":"1201","g":"קווי תמיכה","h":"להקשיב, בכל שעה"}'>+ ERAN <span dir="ltr">1201</span></button>
+      <button class="btn btn-line btn-sm" type="button" data-preset='{"n":"נט\"ל – סיוע נפשי","p":"*3362","g":"קווי תמיכה","h":"להקשיב, גם למשפחה"}'>+ NATAL <span dir="ltr">*3362</span></button>
+      <button class="btn btn-line btn-sm" type="button" data-preset='{"n":"מוקד אגף השיקום, משרד הביטחון","p":"*8150","g":"אגף השיקום וזכויות","h":"ניירת ובירוקרטיה, כסף וזכויות"}'>+ Rehabilitation Department <span dir="ltr">*8150</span></button>
+    </div>
+  </section>
+
+  <div class="local-note"><span class="ic2">🔒</span><span>The map is saved only on your phone. You can copy the first three in one tap to the<a class="gold" href="/nefesh/rega/en/">hard moment screen</a>.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" data-export="map" data-name="Support map">Save a copy to a file</button><button class="linkish" type="button" data-wipe="map">Delete from this phone</button></div>
+</div>
+
+{{N:help}}
+<p class="shutaf no-print" style="margin:1.4rem auto 0;text-align:center;font-size:.95rem;color:var(--muted)">Rights of disabled IDF veterans – <a class="gold" href="https://shikum.app/nechei-tzahal" target="_blank" rel="noopener">on Shikum.app (in Hebrew)</a>, our partner's site.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A map of the people who help me</h2>
+  <p>When things are hard, it is also hard to remember whom to turn to. Add family, friends, doctor, therapist, the Rehabilitation Department and hotlines to the map, and next to each one what they help with: being with me, paperwork, medication, kids and home, getting out for fresh air, money and rights.</p>
+  <h3>One-tap calling</h3>
+  <p>Each person has a call button. With one tap you can add numbers worth having on anyone's map: Nefesh Achat *8944, ERAN 1201, NATAL *3362 and the Rehabilitation Department *8150.</p>
+  <p>The map is saved only on your phone. You can copy the first three to the<a class="gold" href="/nefesh/rega/en/">hard moment screen</a>. Also: <a class="gold" href="/nefesh/michtav/en/">a letter to myself</a>.</p>
+</section>
+<section class="k-sec"><h2>How to fill in your map on a calm day</h2><p>A support network map is easiest to build when things are quiet. Start with one or two people you already call without thinking twice, and write beside each what they are good at: listening, giving a ride, sorting out forms, or simply being with you. Then look at what is still missing. If no one is listed for paperwork or for getting out of the house, that is worth knowing in advance. It is fine for one person to help with only one thing, and fine for the map to be short. Come back and update it when a phone number changes or someone new joins your circle.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Why make a support network map?</summary><p>So that in a hard moment you don't have to think about whom to turn to. Everything is written down, with a call button.</p></details>
+  <details><summary>Which numbers should be on the map?</summary><p>Nefesh Achat *8944, ERAN 1201, NATAL *3362 and the Rehabilitation Department *8150. You can add them with one tap.</p></details>
+  <details><summary>Is the map sent to anyone?</summary><p>No. It is saved only on your phone.</p></details>
+  <details><summary>What if there is no one to turn to right now?</summary><p>Call a support line, for example ERAN 1201, or contact a professional.</p></details>
+  <details><summary>What is a support network map?</summary><p>A list of the people who help you, with what each one helps with and a call button. That way, in a hard moment you don't have to think about whom to turn to.</p></details>
+  <details><summary>What is the difference between Nefesh Achat, ERAN and NATAL?</summary><p>Nefesh Achat (*8944) is mainly for soldiers and reservists, ERAN (1201) is an emotional first aid line for everyone, and NATAL (*3362) specializes in trauma on a national background.</p></details>
+</section>
+<!--/seo-txt-->
+{{N:foot:Support network map: who helps me with what, with a call button next to each person. A free tool}}  {{N:join}}

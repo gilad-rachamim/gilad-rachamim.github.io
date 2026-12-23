@@ -1,0 +1,78 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tichnut_occupancy_en",
+ "title": "CUDA Occupancy Calculator – Check Your Kernel | Gilad Rachamim's tools",
+ "description": "CUDA occupancy calculator: enter compute capability, block threads, registers and shared memory, and see occupancy, its limit and best size.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-ltr{direction:ltr;text-align:left}.tn-big{margin-top:1rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.tn-big b{display:block;font-family:var(--serif);font-size:2.8rem;color:var(--cream);line-height:1.1}.tn-big span{color:var(--body);font-size:.95rem}.oc-lims{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.9rem}.oc-lims li{padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;color:var(--body);font-size:.92rem}.oc-lims li b{display:block;color:var(--parchment)}.oc-lims li.on{border-color:var(--gold);background:rgba(216,179,95,.1)}.oc-lims li.on b{color:var(--gold)}.oc-tip{margin-top:.8rem;color:var(--parchment)}.oc-chart{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:1rem;padding:.4rem;border:1px solid var(--line);border-radius:12px;direction:ltr}.oc-chart i{flex:1;background:var(--gold-soft);border-radius:2px 2px 0 0}.oc-chart i.me{background:var(--cta,var(--gold))}.oc-ax{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:.8rem;margin-top:.2rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What is occupancy in CUDA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The ratio of active warps on the SM to the maximum it can hold. More warps help hide memory latency.\"}}, {\"@type\": \"Question\", \"name\": \"What limits occupancy?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One of three: the number of threads per block, registers per thread, or shared memory per block. The calculator shows which one is holding you back.\"}}, {\"@type\": \"Question\", \"name\": \"What block size should I use?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The calculator shows a chart of all sizes and marks the best one for your data. Measure it too, though, because it is not always the fastest choice.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything runs in the browser, free and with no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"What is a good block size in CUDA?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Usually a multiple of 32, such as 128 or 256. The calculator shows which size gives the highest occupancy for your GPU.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-en.js\" defer></script><script src=\"/assets/tichnut-occ-en.js\" defer></script>",
+ "og_title": "CUDA Occupancy Calculator in Your Browser",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Developer tools (Hebrew)",
+   "/kelim/tichnut/"
+  ],
+  [
+   "CUDA Occupancy Calculator – Check Your Kernel | Gilad Rachamim's tools",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>CUDA occupancy calculator</h1>
+  <p class="sub">How much of the SM your kernel really fills, what holds it back, and which block size to choose. No Excel, straight from your phone.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="oc-form" novalidate>
+    <div class="field"><label for="oc-cc">Compute Capability (GPU generation)</label><select id="oc-cc"></select></div>
+    <div class="tn-row">
+      <div class="field"><label for="oc-t">Threads per block</label><input id="oc-t" type="number" min="1" max="1024" step="32" class="tn-ltr"></div>
+      <div class="field"><label for="oc-r">Registers per thread</label><input id="oc-r" type="number" min="0" max="255" class="tn-ltr"></div>
+    </div>
+    <div class="field"><label for="oc-s">Shared memory per block (bytes)</label><input id="oc-s" type="number" min="0" step="1024" class="tn-ltr"></div>
+    <p class="note">You find the registers and shared memory in the output of <code>nvcc --resource-usage</code> or in Nsight Compute.</p>
+  </form>
+  <div class="tn-big"><b id="oc-pct">0%</b><span id="oc-sub"></span></div>
+  <ul class="oc-lims" id="oc-lims"></ul>
+  <p class="oc-tip" id="oc-tip"></p>
+  <div class="oc-chart" id="oc-chart" aria-hidden="true"></div>
+  <div class="oc-ax" aria-hidden="true"><span>32</span><span>Threads per block</span><span>1024</span></div>
+  <p class="note" id="oc-best"></p>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="oc-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the result</a>
+    <button class="btn btn-line btn-sm" type="button" id="oc-reset">Back to the example</button>
+  </div>
+  <p class="disclaimer">High occupancy doesn't always mean a faster kernel. Sometimes 50% with more registers wins. The calculator follows the tables in the CUDA Programming Guide; for real measurement, use Nsight Compute.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="CUDA occupancy calculator in your browser, without NVIDIA's Excel sheet. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A CUDA occupancy calculator without Excel</h2>
+  <p>Choose your GPU's compute capability, how many threads are in a block, how many registers per thread and how much shared memory per block. The calculator shows how much of the SM the kernel fills, what limits it, and which block size gives the most.</p>
+  <h3>Where to get the numbers</h3>
+  <p>You find the registers and shared memory in the output of nvcc --resource-usage or in Nsight Compute. The calculation follows the tables in the CUDA Programming Guide and replaces NVIDIA's old Excel sheet.</p>
+  <p>High occupancy doesn't always mean a faster kernel, and sometimes 50% with more registers wins. For real measurement: Nsight Compute. To learn from the beginning: <a class="gold" href="/kelim/tichnut/maslul/">GPU and CUDA learning path (Hebrew)</a>.</p>
+  <h3>What is occupancy?</h3>
+  <p>Each SM on the GPU can hold a limited number of warps at once. Occupancy is the ratio of active warps to the maximum. With many warps, the GPU hides the time spent waiting for memory: while one warp waits, another works.</p>
+  <h3>What limits the kernel</h3>
+  <p>Three things: the number of threads per block, the number of registers per thread, and the amount of shared memory per block. The calculator shows which of them is the bottleneck, so you know what to change.</p>
+  <h3>How to use it</h3>
+  <p>Choose the GPU generation and enter threads per block, registers per thread and shared memory per block. You get the occupancy percentage, what limits it, and which block size gives the most. "Back to the example" restores the starting values. The calculation runs in the browser, with no Excel and nothing to install.</p>
+  <h3>Free, and no sign-up</h3>
+  <p>There is no subscription, premium version or ads here. The tool is built as an act of kindness for anyone who needs it, and runs in your browser. The best way to help is to send the link to someone it could save time, or <a class="gold" href="/kelim/bakasha/en/">tell us what else is missing</a>.</p>
+</section>
+<section class="k-sec"><h2>How to read the CUDA occupancy result</h2><p>Start with the percentage, then look at which limit is named. If registers are the limit, try to reduce the registers each thread uses. If shared memory is the limit, try a block that needs less of it, or split the work into smaller pieces. If the limit is the number of blocks on an SM, larger blocks can bring in more warps. After each change, enter the new numbers and compare, then measure the real kernel in Nsight Compute, because a higher occupancy does not always mean a shorter run time.</p></section>
+
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What is occupancy in CUDA?</summary><p>The ratio of active warps on the SM to the maximum it can hold. More warps help hide memory latency.</p></details>
+  <details><summary>What limits occupancy?</summary><p>One of three: the number of threads per block, registers per thread, or shared memory per block. The calculator shows which one is holding you back.</p></details>
+  <details><summary>What block size should I use?</summary><p>The calculator shows a chart of all sizes and marks the best one for your data. Measure it too, though, because it is not always the fastest choice.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes. Everything runs in the browser, free and with no sign-up.</p></details>
+  <details><summary>What is a good block size in CUDA?</summary><p>Usually a multiple of 32, such as 128 or 256. The calculator shows which size gives the highest occupancy for your GPU.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->
