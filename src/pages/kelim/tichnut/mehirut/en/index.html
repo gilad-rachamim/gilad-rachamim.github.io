@@ -1,0 +1,104 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tichnut_mehirut_en",
+ "title": "Tokens per Second Calculator: LLM Speed on NVIDIA | Gilad Rachamim's tools",
+ "description": "Tokens per second calculator: pick a model, precision and NVIDIA GPU, and see speed, time to first word and concurrent users. Compare all cards free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.tn-r3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.tn-ltr{direction:ltr;text-align:left}.mh-big{margin-top:1rem;padding:1rem;border:1px solid var(--gold-soft);border-radius:14px;text-align:center;background:rgba(216,179,95,.07)}.mh-big b{display:block;font-family:var(--serif);font-size:2.8rem;color:var(--cream);line-height:1.1}.mh-big span{color:var(--body);font-size:.95rem}.mh-big small{display:block;margin-top:.35rem;color:var(--muted);font-size:.88rem}.mh-two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}.mh-two div{padding:.7rem;border:1px solid var(--line);border-radius:12px;text-align:center}.mh-two b{display:block;color:var(--cream);font-size:1.25rem}.mh-two span{color:var(--muted);font-size:.85rem}.mh-note{margin-top:.7rem;color:var(--parchment)}.mh-cmp{list-style:none;display:grid;gap:.35rem;margin-top:.5rem}.mh-cmp li{display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;color:var(--parchment);font-size:.93rem}.mh-cmp li.me span,.mh-cmp li.me b{color:var(--gold);font-weight:700}.mh-cmp b{font-weight:400}.mh-cmp i{grid-column:1/-1;height:.35rem;border-radius:99px;background:var(--gold-soft)}.mh-cmp li.me i{background:var(--cta,var(--gold))}.tn-h{margin-top:1.3rem;color:var(--cream);font-size:1.15rem}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How many tokens per second is enough?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A person reads about 5 words per second. The calculator tells you whether the pace is faster than reading or feels slow.\"}}, {\"@type\": \"Question\", \"name\": \"Why do more users slow each one down?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Each user adds a KV cache that must be read at every step. In total the card outputs more tokens, but each user gets fewer.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work for MoE models too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Only the parameters active for each token are counted.\"}}, {\"@type\": \"Question\", \"name\": \"Why is 4-bit precision faster?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Because the model takes less memory and the card reads less data for every token. Writing speed depends mainly on the amount of data read.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on phones and computers, and nothing needs installing.\"}}, {\"@type\": \"Question\", \"name\": \"Why is the time to first word long when the question is long?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Before the model writes, it has to read the whole question and context. That stage depends on the card's compute power, so a long document or a long conversation delays the first word.\"}}, {\"@type\": \"Question\", \"name\": \"Will two cards write twice as fast?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not quite. Bandwidth adds up, but the cards have to communicate. With NVLink you get close to double, and over PCIe only the gain is smaller.\"}}, {\"@type\": \"Question\", \"name\": \"Why is my speed much lower than the calculator says?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The common reason is that part of the model doesn't fit in the card's memory and runs from system memory. Check with nvidia-smi how much memory is in use, and choose lower precision or a smaller model.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-en.js\" defer></script><script src=\"/assets/tichnut-mehirut-en.js\" defer></script>",
+ "og_title": "How fast will the model answer on your GPU?",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Tools for programmers",
+   "/kelim/tichnut/en/"
+  ],
+  [
+   "Tokens per second",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Tokens per second calculator: how fast is your LLM?</h1>
+  <p class="sub">How fast a language model will write an answer on your card, how long until the first word, and what happens when many people ask at once.</p>
+</header>
+<div class="tool">
+  <form class="k-form" id="mh-form" novalidate>
+    <div class="tn-row">
+      <div class="field"><label for="mh-model">Model</label><select id="mh-model"></select></div>
+      <div class="field"><label for="mh-p">Precision</label><select id="mh-p"><option value="2">FP16 / BF16</option><option value="1">8-bit (INT8 / FP8)</option><option value="0.56">4-bit (Q4, AWQ, GPTQ)</option></select></div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="mh-gpu">GPU</label><select id="mh-gpu"></select></div>
+      <div class="field"><label for="mh-n">Number of cards</label><input id="mh-n" type="number" min="1" max="16" class="tn-ltr"></div>
+    </div>
+    <div class="tn-r3">
+      <div class="field"><label for="mh-ctx">Question and context length</label><input id="mh-ctx" type="number" min="1" step="512" class="tn-ltr"></div>
+      <div class="field"><label for="mh-b">Concurrent users</label><input id="mh-b" type="number" min="1" class="tn-ltr"></div>
+      <div class="field"><label for="mh-ans">Answer length</label><input id="mh-ans" type="number" min="1" step="50" class="tn-ltr"></div>
+    </div>
+    <p class="note">All fields are in tokens. A token is about ¾ of an English word, and about half a word in Hebrew.</p>
+  </form>
+  <div class="mh-big"><b id="mh-tps">—</b><span id="mh-tps-l">Tokens per second</span><small id="mh-all"></small></div>
+  <div class="mh-two">
+    <div><b id="mh-ttft">—</b><span>To the first word</span></div>
+    <div><b id="mh-total">—</b><span>For the whole answer</span></div>
+  </div>
+  <p class="mh-note" id="mh-note"></p>
+  <h2 class="tn-h">The same model on other cards</h2>
+  <ul class="mh-cmp" id="mh-cmp"></ul>
+  <div class="share-row">
+    <a class="btn btn-gold btn-sm" href="#" id="mh-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the result</a>
+    <button class="btn btn-line btn-sm" type="button" id="mh-reset">Back to the example</button>
+  </div>
+  <p class="disclaimer">The calculation: for every token the card reads all the weights and the KV cache from memory, so speed ≈ memory bandwidth ÷ how much has to be read (assuming 70% of bandwidth is used). This is an estimate: in practice it depends on the software (llama.cpp, vLLM, TensorRT-LLM, Ollama), and software with speculative decoding can be faster.</p>
+  <div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="How many tokens per second will an AI model write on an NVIDIA GPU? Calculator and card comparison. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">How fast will a language model answer on your card?</h2>
+  <p>Pick a model, precision, NVIDIA GPU and number of cards. Add a question length, an answer length and the number of concurrent users. The calculator shows how many tokens per second the model will write, how long until the first word, and how long the whole answer takes.</p>
+  <h3>Why bandwidth decides</h3>
+  <p>For every token the card reads all the weights and the KV cache from memory. So writing speed depends mainly on memory bandwidth, while reading the question depends on compute power. At the bottom there is a comparison of the same model across all the cards.</p>
+  <p>This is an estimate: in practice it depends on the software (llama.cpp, vLLM, Ollama and others). A token is about ¾ of an English word, and about half a word in Hebrew. Also: <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a> and<a class="gold" href="/kelim/tichnut/gpu/">GPU comparison (Hebrew)</a>.</p>
+  <h3>The two stages of every answer</h3>
+  <p>First the model reads the whole question and context. This depends mainly on compute power and decides how long until the first word. Then it writes token after token, which depends mainly on memory bandwidth.</p>
+  <h3>How many people ask at once</h3>
+  <p>When several people ask at once, the card reads the weights once and serves them all, so the total goes up. But each user gets a somewhat slower answer, and each needs memory for their own context.</p>
+  <h3>What you get</h3>
+  <p>The number of tokens per second, the time to first word and the time for the whole answer. At the bottom there is a comparison of the same model on all cards, so you can see right away how fast it would be on a different card, before buying or renting.</p>
+  <h3>Why it's free</h3>
+  <p>Gilad Rachamim's tools are built as chesed (kindness): no payment, no ads and no sign-up, so that anyone can use them. If you want to help, send the page to a friend it could help. Missing a tool? You can <a class="gold" href="/kelim/bakasha/en/">request a new tool</a>.</p>
+  <h3>Rule of thumb</h3>
+  <p>Above 20 tokens per second feels like normal reading.</p>
+<h3>An example with simple arithmetic</h3>
+  <p>An 8 billion parameter model at 4-bit takes about 4.5 GB. An RTX 4090 has a bandwidth of about 1,000 GB per second. If the card must read 4.5 GB for every token, the ceiling is about 220 tokens per second. In practice you reach about 70% of that, around 150 tokens per second for a single user. The same model at FP16 takes about 16 GB, so it writes roughly three and a half times slower.</p>
+  <h3>What slows a model down without you noticing</h3>
+  <ul style="color:var(--body);line-height:1.8;margin:0 0 .9rem;padding-inline-start:1.2rem">
+    <li><strong>The model doesn't fit entirely on the card.</strong> When some layers sit in the computer's memory (offload), speed drops sharply, because ordinary RAM is several times slower than the card's memory.</li>
+    <li><strong>A very long context.</strong> As the conversation gets longer, the KV cache grows and the card reads more data for every token.</li>
+    <li><strong>Several cards without a fast link.</strong> Splitting a model across two cards adds communication between them. Without NVLink, over PCIe only, the gain is smaller than the math promises.</li>
+    <li><strong>The first measurement.</strong> The first time, the model is loaded from disk into memory. Measure speed only from the second question on.</li>
+  </ul>
+  <h3>How to measure it yourself</h3>
+  <p>In Ollama run <code>ollama run llama3.1 --verbose</code>, and at the end of each answer you'll see the line <code>eval rate</code> with the number of tokens per second. llama.cpp has the tool <code>llama-bench</code>, which measures question reading (pp) and writing (tg) separately. Compare your number to the result here. If it is much lower, usually part of the model doesn't fit on the card.</p>
+  <h3>Hebrew takes more tokens</h3>
+  <p>Most models cut Hebrew into smaller pieces than English. So the same answer in Hebrew needs more tokens and looks slower even when the token speed is identical. When comparing speed between languages, compare tokens, not words.</p>
+  <p>The calculator is free, with no sign-up and no ads, and the calculation runs in your browser. To check first whether the model fits on the card at all, there is the <a class="gold" href="/kelim/tichnut/vram/en/">VRAM calculator</a>, and for commands that install and run the model there is the <a class="gold" href="/kelim/tichnut/pkudot/en/">GPU command generator</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How many tokens per second is enough?</summary><p>A person reads about 5 words per second. The calculator tells you whether the pace is faster than reading or feels slow.</p></details>
+  <details><summary>Why do more users slow each one down?</summary><p>Each user adds a KV cache that must be read at every step. In total the card outputs more tokens, but each user gets fewer.</p></details>
+  <details><summary>Does it work for MoE models too?</summary><p>Yes. Only the parameters active for each token are counted.</p></details>
+  <details><summary>Why is 4-bit precision faster?</summary><p>Because the model takes less memory and the card reads less data for every token. Writing speed depends mainly on the amount of data read.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on phones and computers, and nothing needs installing.</p></details>
+  <details><summary>Why is the time to first word long when the question is long?</summary><p>Before the model writes, it has to read the whole question and context. That stage depends on the card's compute power, so a long document or a long conversation delays the first word.</p></details>
+  <details><summary>Will two cards write twice as fast?</summary><p>Not quite. Bandwidth adds up, but the cards have to communicate. With NVLink you get close to double, and over PCIe only the gain is smaller.</p></details>
+  <details><summary>Why is my speed much lower than the calculator says?</summary><p>The common reason is that part of the model doesn't fit in the card's memory and runs from system memory. Check with nvidia-smi how much memory is in use, and choose lower precision or a smaller model.</p></details>
+</section>
+<!--/seo-txt-->

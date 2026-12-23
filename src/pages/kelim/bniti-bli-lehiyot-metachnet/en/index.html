@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "kelim_bniti_en",
+ "title": "Build an App with AI Without Coding – Read How | Gilad Rachamim's tools",
+ "description": "Build an app with AI without coding: read how I built hundreds of tools and apps with Claude, what it costs, how I test them and what got stuck.",
+ "head": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Can you build an app without knowing how to program?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. I'm not a professional programmer, and with Claude's help I built hundreds of tools and 19 apps available on Google Play. You need to know how to explain what you want, test it and fix it.\"}}, {\"@type\": \"Question\", \"name\": \"How much does it cost to build an app with Claude?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on the scale. I use the largest plan and sometimes buy extra credits. One small tool doesn't need that scale. Check current prices on the Anthropic website.\"}}, {\"@type\": \"Question\", \"name\": \"How long does it take to build a tool?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on the tool and on how much energy I have that day. A simple tool can move quickly, but testing and fixing are a big part of the work.\"}}, {\"@type\": \"Question\", \"name\": \"How do you know the tool works if you don't read code?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Check the result: on a phone, on a real file, with a speed and accessibility measurement, and on the live site after publishing.\"}}, {\"@type\": \"Question\", \"name\": \"What is the first thing to do?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pick one real problem, describe it with a complete example, and build something small you can try.\"}}, {\"@type\": \"Question\", \"name\": \"Are the tools on the site free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, free, unlimited, no sign-up, no ads. A chesed project, not for profit.\"}}]}</script>",
+ "foot": "<link rel=\"stylesheet\" href=\"/assets/shaalot.css\"><script src=\"/assets/shaalot-en.js\" defer></script>",
+ "og_title": "Build an app with AI without coding",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "About the project (Hebrew)",
+   "/kelim/al-hamizam/"
+  ],
+  [
+   "Building without being a programmer",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Build an app with AI without coding: what I learned with Claude</h1>
+  <p class="sub">A true story: what it costs, how you test it, and what got stuck along the way.</p>
+</header>
+<article class="k-sec">
+    <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="How to build a website and apps without being a programmer. A true story:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Share on WhatsApp</a></div>
+  <div class="story">
+    <h2>In short</h2>
+    <p>I'm not a professional programmer. Still, I built the <a class="gold" href="/kelim/">tools project (Hebrew)</a>: more than 620 digital tools in Hebrew, and 19 apps already available on Google Play, with a few more on the way. I built all of it with the help of Claude, the AI model from Anthropic. Building an app without being a programmer is possible today, but it isn't magic. Here I describe what it really looks like for me: what it costs, how long it takes, how I test, and what got stuck along the way.</p>
+    <h2>Where it started</h2>
+    <p>I was wounded in Khan Yunis in December 2023, and since then I have been a disabled IDF veteran with combat PTSD. After the injury I built myself small tools that made daily life easier. I saw how much they helped me and thought: if it helps me, it can help others too. That's how it became a chesed (kindness) project, free, with no sign-up and no ads. I wrote about this in<a class="gold" href="/kelim/lama-livchor/">Why choose us (Hebrew)</a>, and about the injury itself in the<a class="gold" href="/kelim/halom-krav/en/">article on combat PTSD</a>.</p>
+    <h2>How to build an app without knowing how to program</h2>
+    <p>I don't write code line by line. I describe to Claude in ordinary words, in Hebrew, what needs to happen: who the tool is for, what goes in, what comes out, and what must work on a phone. Claude writes the code, runs it, fixes it and checks it. I decide what is right, what is unnecessary and what is missing.</p>
+    <h3>Start from a need, not from technology</h3>
+    <p>It's best to start from a real need, such as transcribing a call, a rights sheet or Shabbat times. When it's clear what the person needs, it's much easier to explain. When you start from "I feel like building an app," it's easy to get lost.</p>
+    <h3>Describe with an example</h3>
+    <p>Instead of writing "a good calculator," write: when someone enters this and that, they should see this and that. One complete example is worth more than ten general instructions.</p>
+    <h3>Fix in rounds</h3>
+    <p>The first version is almost never finished. Open it on your phone, see what's awkward, say so in a simple sentence, and repeat. That's how a tool goes from "works" to "comfortable."</p>
+    <h2>How each tool is checked before it goes live</h2>
+    <p>When you can't read code, you can't rely on the code "looking fine." So I built a gate of checks that every new page has to pass:</p>
+    <h3>A check on a phone</h3>
+    <p>Most people use mobile, so every page is checked at phone width.</p>
+    <h3>A check on a real file</h3>
+    <p>A tool that reads files, such as <a class="gold" href="/kelim/tamlul/en/">voice transcription</a>, is tested on a real file, not just on a made-up example.</p>
+    <h3>Speed and accessibility</h3>
+    <p>I measure performance and accessibility on mobile with Lighthouse, aiming for 90 and above. Alt text for images and clear contrast are part of the requirement.</p>
+    <h3>A live check after publishing</h3>
+    <p>After a page goes up, it gets checked on the site itself, hakelim.com, not only on my computer. Anyone who finds a mistake or something missing writes to me, and I fix it. That's what the <a class="gold" href="/kelim/bakasha/en/">request for a new tool</a>.</p>
+    <h2>What it costs</h2>
+    <p>I use Claude's largest plan, and sometimes I also have to buy extra credits out of my own pocket. At the end of the day, the money spent is nothing compared with the development work on the tools, apps and site that I manage to get done.</p>
+    <p>Good to know: you don't have to start like this. Someone building one small tool for themselves doesn't need the same scale as someone maintaining hundreds of tools. Check current prices on the Anthropic website, because they change.</p>
+    <h2>How long it takes</h2>
+    <p>As much as feels good to me, according to my abilities and interest. I have no fixed hours. It's my joy to help others, and it fills my free time with building the project. It's chesed.</p>
+    <h2>What got stuck along the way</h2>
+    <p>Not everything goes smoothly. A real example: in December 2026 Google Play rejected the tools app because of a health declaration. The app contained medical tools, and my developer account is a personal one, which isn't suited to declaring medical categories.</p>
+    <p>What we did: we hid the medical tools inside the app (they stayed on the website), changed the store description and resubmitted. Two days later the update was published. My lesson: even when the code works, there are store rules, privacy rules and responsibility rules, and you need to know them.</p>
+    <h2>What AI doesn't do for you</h2>
+    <p>Claude writes code fast, but on its own it doesn't know what the person in front of you needs, what respects them and what will confuse them. The decision about what to build, for whom, and what to leave out stays mine. So does the responsibility: if information on the site is wrong, that's on me, so in sensitive areas such as halacha (Jewish law), rights and health you have to check sources and not settle for an answer that sounds good.</p>
+    <h2>If you want to start too</h2>
+    <p>Start small. Pick one problem that bothers you or someone close to you. Describe it in your own words, with one example. Build one thing that does it well, open it on your phone and let someone else try it. Whatever they don't understand is your next fix.</p>
+    <p>If you want to see what this looks like in practice, browse the <a class="gold" href="/kelim/katalog/en/">tools catalog</a> or the <a class="gold" href="/kelim/apps/">apps on Google Play (Hebrew)</a>. Everything is free and needs no sign-up. And if you'd like to join and help, there are <a class="gold" href="/kelim/shutafim/en/">Project partners</a>.</p>
+    <p><b class="gold">Gilad Rachamim</b>, the tools project.</p>
+  </div>
+    <div class="share-row no-print"><a class="btn btn-gold btn-sm" href="#" data-share-tool="wa" data-text="How to build a website and apps without being a programmer. A true story:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Share on WhatsApp</a></div>
+</article>
+<section class="k-sec" id="shaala" aria-labelledby="sh-h">
+  <h2 id="sh-h">A question or a comment</h2>
+  <p class="lead2">I don't read right away, and I can't reply to everyone personally. I'll write articles about questions that come up again and again.</p>
+  <div class="sh-help"><b>This is not an emergency service.</b> In immediate distress, call now: <a href="tel:1201">ERAN 1201</a> · <a href="tel:1800363363">NATAL <span dir="ltr">1-800-363-363</span></a> · <a href="tel:*8944">Nefesh Achat <span dir="ltr">*8944</span></a> · In danger: <a href="tel:101">101</a></div>
+  <form class="k-form" data-shaalot="bniti-bli-lehiyot-metachnet">
+    <div class="hp" aria-hidden="true"><label>Do not fill in this field <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field"><label for="sh-text">What did you want to ask or say?</label><textarea id="sh-text" name="text" required minlength="4" maxlength="2000"></textarea></div>
+    <p>No personal number, ID number or identifying details. This is not legal or medical advice.</p>
+    <div class="field"><label for="sh-nick">Nickname <span class="opt">(optional)</span></label><input id="sh-nick" name="nick" type="text" maxlength="40" autocomplete="off"></div>
+    <div class="field"><label for="sh-mail">Email for a reply <span class="opt">(optional)</span></label><input id="sh-mail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+    <label class="sh-ok"><input type="checkbox" name="ok"> <span>You may publish what I wrote anonymously, with a reply</span></label>
+    <p class="sh-msg" role="alert"></p>
+    <button class="btn btn-gold btn-block" type="submit">Send</button>
+    <p class="privacy">What you write is sent to me only and isn't published automatically. <a class="gold" href="/kelim/pratiut/">Privacy (Hebrew)</a></p>
+  </form>
+  <div data-shaalot-done tabindex="-1" hidden>
+    <p><b>Your message was sent. Thank you for writing.</b></p>
+    <div class="sh-help"><b>I don't read right away.</b> In immediate distress, call now: <a href="tel:1201">ERAN 1201</a> · <a href="tel:1800363363">NATAL <span dir="ltr">1-800-363-363</span></a> · <a href="tel:*8944">Nefesh Achat <span dir="ltr">*8944</span></a> · In danger: <a href="tel:101">101</a></div>
+  </div>
+</section>
+<section class="k-sec seo-txt" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions and answers</h2>
+  <details><summary>Can you build an app without knowing how to program?</summary><p>Yes. I'm not a professional programmer, and with Claude's help I built hundreds of tools and 19 apps available on Google Play. You need to know how to explain what you want, test it and fix it.</p></details>
+  <details><summary>How much does it cost to build an app with Claude?</summary><p>It depends on the scale. I use the largest plan and sometimes buy extra credits. One small tool doesn't need that scale. Check current prices on the Anthropic website.</p></details>
+  <details><summary>How long does it take to build a tool?</summary><p>It depends on the tool and on how much energy I have that day. A simple tool can move quickly, but testing and fixing are a big part of the work.</p></details>
+  <details><summary>How do you know the tool works if you don't read code?</summary><p>Check the result: on a phone, on a real file, with a speed and accessibility measurement, and on the live site after publishing.</p></details>
+  <details><summary>What is the first thing to do?</summary><p>Pick one real problem, describe it with a complete example, and build something small you can try.</p></details>
+  <details><summary>Are the tools on the site free?</summary><p>Yes, free, unlimited, no sign-up, no ads. A chesed project, not for profit.</p></details>
+</section>

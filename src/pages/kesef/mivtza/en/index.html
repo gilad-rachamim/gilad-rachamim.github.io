@@ -1,0 +1,85 @@
+<!--meta {
+ "site": "kesef",
+ "nav": "mivtza",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "mivtza_en",
+ "title": "Family Savings Goal Tracker: Fill the Jar | Money tools",
+ "description": "Family savings goal tracker: choose a shared goal, set each person's weekly amount, and let the kids fill the jar with a tap and count the weeks.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you teach children to save?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A shared goal, a fixed weekly amount and watching the jar fill. The tool makes it simple.\"}}, {\"@type\": \"Question\", \"name\": \"Does money pass through the tool?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The money stays with you, and the tool only counts.\"}}, {\"@type\": \"Question\", \"name\": \"Can I print?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, a wall sheet.\"}}, {\"@type\": \"Question\", \"name\": \"Is it saved?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, on this phone.\"}}, {\"@type\": \"Question\", \"name\": \"From what age can we save together with the kids?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As soon as a child understands \\\"a little more\\\", at about age four. A close goal and a picture of the filling jar help little ones.\"}}, {\"@type\": \"Question\", \"name\": \"How much should each child put in per week?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"A small amount they can really give from pocket money, even a few shekels. What matters is regularity, not size.\"}}]}</script>",
+ "og_title": "Family savings goal tracker: save together with the kids",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Family savings goal tracker",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Family savings goal tracker</h1>
+  <p class="sub">One goal for the whole family. Everyone puts in a little each week, and the kids watch the jar fill up.</p>
+</header>
+
+<div class="tool" id="mivtza">
+  <section class="box" id="v-setup">
+    <h2>Our goal</h2>
+    <div class="field" style="margin-top:.6rem"><label for="v-goal">What are we saving for?</label><input id="v-goal" type="text" maxlength="40" placeholder="A family trip up north"></div>
+    <div class="grid2" style="margin-top:.6rem">
+      <div class="field"><label for="v-target">How much is needed (₪)</label><input id="v-target" class="num-in" type="text" inputmode="decimal" placeholder="2,000"></div>
+      <div class="field"><label for="v-start">We already have (₪)</label><input id="v-start" class="num-in" type="text" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <h2 style="margin-top:1.1rem">Who is saving, and how much per week</h2>
+    <div class="lrows" id="v-members"></div>
+    <button class="add" type="button" id="v-add">+ Another family member</button>
+  </section>
+
+  <section class="box" aria-live="polite">
+    <div class="jar-wrap">
+      <div class="jar" aria-hidden="true"><div class="fill" id="v-fill"></div><div class="pct" id="v-pct">0%</div></div>
+      <div class="goal-txt">
+        <div class="what" id="v-what">Our goal</div>
+        <div class="nums">We have <b id="v-have">₪0</b> out of <b id="v-need">₪0</b></div>
+        <div class="nums" id="v-eta"></div>
+      </div>
+    </div>
+    <div class="kids" id="v-kids"></div>
+    <p class="note" style="margin-top:.6rem;text-align:center">Each tap on "I put it in" adds the week's amount to the jar. You can also put in another amount.</p>
+  </section>
+
+  <details class="years box"><summary>What we have put in so far</summary><div class="log" id="v-log"></div></details>
+
+  <button class="big-btn soft" type="button" id="v-print">Print a wall sheet</button>
+  <p class="saved" id="v-saved" role="status"></p>
+
+  <div class="local-note"><span class="ic2">💡</span><span>Idea: a fixed day of the week (for example Saturday night) when everyone comes to the phone and taps "I put it in". When you reach 100%, celebrate together.</span></div>
+  <div class="local-note"><span class="ic2">🔒</span><span>Saved only on this phone. The money itself stays with you, in a box or an account.</span></div>
+  <div class="data-acts"><button class="linkish" type="button" id="v-new">Start a new goal</button><button class="linkish" type="button" data-wipe="mivtza">Delete from the phone</button></div>
+</div>
+
+<p class="not-advice"><b>This is a calculator, not advice.</b> A family tool for counting and encouragement, with no real money passing through it.</p>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Save together with the kids for a family goal</h2>
+  <p>Choose a shared goal, such as a trip, a gift or a bike, how much is needed and how much there already is. Each family member decides how much to save per week, and the kids tap "I put it in" and watch the jar fill up.</p>
+  <h3>A wall sheet</h3>
+  <p>See what has been put in so far and print a sheet for the wall. Idea: a fixed day each week, such as Saturday night, when everyone taps "I put it in", and you celebrate together at 100%.</p>
+  <p>This is a calculator for counting and encouragement, not advice, and no money passes through it. Saved only on your phone. More for kids: <a class="gold" href="/kesef/yeladim/en/">Money for kids</a>.</p>
+  <h3>Why it works with children</h3>
+  <p>Children understand money through what they see. A number in a bank account means little to them, but a jar that fills every week, with a goal everyone is looking forward to, teaches patience, planning and the joy of getting there together. When parents put in their own share too, the children feel like real partners and not just "saving because they were told to".</p>
+  <h3>Ideas for a family goal</h3>
+  <p>A family holiday trip, a fun day at a water park, a big board game for the whole household, a bike, a gift for Grandpa and Grandma, or a joint donation to a cause the children choose. A good goal is one you can reach within a few weeks or months, not years. For each child's personal savings there is <a class="gold" href="/kesef/yeladim/en/">Money for kids</a>, and for the big family planning <a class="gold" href="/kesef/taktziv/en/">the family budget</a>.</p>
+  <h3>A goal the whole family can see</h3>
+  <p>When the goal is concrete, like a trip, a bike or a fun day, and the children see each week how far they have come, saving becomes a shared game. Every child can contribute something: skip a snack, sell old toys, help around the house. It is also a first lesson about money: wait, plan and get there. And for long-term savings: <a class="gold" href="/kesef/yeladim/en/">Savings for every child</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do you teach children to save?</summary><p>A shared goal, a fixed weekly amount and watching the jar fill. The tool makes it simple.</p></details>
+  <details><summary>Does money pass through the tool?</summary><p>No. The money stays with you, and the tool only counts.</p></details>
+  <details><summary>Can I print?</summary><p>Yes, a wall sheet.</p></details>
+  <details><summary>Is it saved?</summary><p>Yes, on this phone.</p></details>
+  <details><summary>From what age can we save together with the kids?</summary><p>As soon as a child understands "a little more", at about age four. A close goal and a picture of the filling jar help little ones.</p></details>
+  <details><summary>How much should each child put in per week?</summary><p>A small amount they can really give from pocket money, even a few shekels. What matters is regularity, not size.</p></details>
+</section>
+<!--/seo-txt-->
+{{K:foot:Family savings goal tracker: save together with the kids for one goal, and they fill the jar with a tap. A free tool}}

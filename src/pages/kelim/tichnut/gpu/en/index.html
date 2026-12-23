@@ -1,0 +1,97 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "tichnut_gpu_en",
+ "title": "NVIDIA GPU Comparison – VRAM & Bandwidth, Free | Gilad Rachamim's tools",
+ "description": "NVIDIA GPU comparison: put 30 cards side by side, from GeForce and workstation to server (RTX 3060 to RTX 5090, A100, H100, H200, B200).",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><style>.tn-h{margin-top:1.3rem;color:var(--cream);font-size:1.2rem}.tn-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.gp-cmp{margin-top:1rem;overflow-x:auto}.gp-cmp table{width:100%;border-collapse:collapse;font-size:.92rem}.gp-cmp th,.gp-cmp td{padding:.5rem .45rem;border-bottom:1px solid var(--line);text-align:center;color:var(--parchment)}.gp-cmp thead th{color:var(--cream);font-family:var(--serif)}.gp-cmp tbody th{text-align:right;color:var(--muted);font-weight:400}.gp-cmp td{direction:ltr}.gp-cmp td.best{color:var(--gold);font-weight:700}.gp-top{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;color:var(--muted)}.gp-list{list-style:none;display:grid;gap:.5rem;margin-top:.5rem}.gp-list li{display:grid;grid-template-columns:auto 1fr;gap:.2rem .6rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px}.gp-list li.on{border-color:var(--gold)}.gp-list li.empty{display:block;color:var(--muted)}.gp-list button{grid-row:span 2;background:none;border:0;color:var(--gold);font-size:1.5rem;cursor:pointer;align-self:start}.gp-list b{color:var(--cream)}.gp-list small{display:block;color:var(--muted);font-size:.85rem}.gp-list i{display:block;height:.3rem;border-radius:99px;background:var(--gold-soft);margin-top:.35rem}.gp-list dl{grid-column:2;display:grid;grid-template-columns:repeat(4,auto);gap:0 .7rem;font-size:.88rem}.gp-list dt{color:var(--muted);grid-row:1}.gp-list dd{color:var(--parchment);grid-row:2;direction:ltr;text-align:right}@media print{.topbar,.site-foot,.crumbs,.no-print,.k-form,.gp-list,.gp-top{display:none!important}body{background:#fff}.gp-cmp th,.gp-cmp td{color:#000;border-color:#999}}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Which NVIDIA card is right for running AI at home?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It depends on the model size. First check how much VRAM you need in the calculator, then filter here by that amount.\"}}, {\"@type\": \"Question\", \"name\": \"What is Compute Capability?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The card's generation in terms of the features it supports. For example, 8.0 and up supports BF16.\"}}, {\"@type\": \"Question\", \"name\": \"Can I compare several cards?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes, up to three. Mark ★ next to each one and the comparison appears below.\"}}, {\"@type\": \"Question\", \"name\": \"Is the data up to date?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It comes from the official specifications. Some models come with different amounts of memory, so check the model before buying.\"}}, {\"@type\": \"Question\", \"name\": \"How much VRAM do you need to run a language model?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"About 2 GB per billion parameters at FP16, and half a GB at 4-bit, plus room for context. The \\\"How much VRAM you need\\\" calculator on the site works it out exactly.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}, {\"@type\": \"Question\", \"name\": \"What matters more for AI: VRAM or bandwidth?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"VRAM first, because without enough memory the model doesn't fit at all. Among cards the model fits on, bandwidth determines which answers faster.\"}}]}</script>",
+ "foot": "<script src=\"/assets/tichnut-data-en.js\" defer></script><script src=\"/assets/tichnut-gpu-en.js\" defer></script>",
+ "og_title": "NVIDIA GPU comparison: which card suits you? Side by side",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Tools for programmers",
+   "/kelim/tichnut/en/"
+  ],
+  [
+   "GPU comparison",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>NVIDIA GPU comparison: from home to server</h1>
+  <p class="sub">From the card at home to the server in the cloud. Filter by what you need, mark ★ and compare side by side.</p>
+</header>
+<div class="tool">
+  <form class="k-form no-print" id="gp-form" novalidate>
+    <div class="tn-row">
+      <div class="field"><label for="gp-fam">Type</label><select id="gp-fam"><option value="all">All</option><option value="geforce">GeForce (home/gaming)</option><option value="pro">Workstation</option><option value="dc">Server / cloud</option><option value="edge">Jetson (edge)</option></select></div>
+      <div class="field"><label for="gp-min">Minimum VRAM</label><select id="gp-min"><option value="0">Any</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="24">24 GB</option><option value="48">48 GB</option><option value="80">80 GB</option></select></div>
+    </div>
+    <div class="tn-row">
+      <div class="field"><label for="gp-cc">Minimum Compute Capability</label><select id="gp-cc"><option value="0">Any</option><option value="7.5">7.5 (Turing)</option><option value="8">8.0 (Ampere, BF16)</option><option value="8.9">8.9 (Ada, FP8)</option><option value="9">9.0 (Hopper)</option><option value="10">10.0+ (Blackwell)</option></select></div>
+      <div class="field"><label for="gp-sort">Sort</label><select id="gp-sort"><option value="vram">Most VRAM</option><option value="bw">Fastest memory</option><option value="gbw">Most VRAM per watt</option><option value="year">Newest</option></select></div>
+    </div>
+    <div class="field"><label for="gp-q">Search</label><input id="gp-q" type="search" placeholder="e.g. 4090, H100, Ada"></div>
+  </form>
+  <h2 class="tn-h">Comparison</h2>
+  <div class="gp-cmp" id="gp-cmp"></div>
+  <div class="share-row no-print">
+    <a class="btn btn-gold btn-sm" href="#" id="gp-wa" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the comparison</a>
+    <button class="btn btn-line btn-sm" type="button" id="gp-print">Print</button>
+    <button class="btn btn-line btn-sm" type="button" id="gp-reset">Back to the example</button>
+  </div>
+  <div class="gp-top"><span>All cards</span><span id="gp-count"></span></div>
+  <ul class="gp-list" id="gp-list"></ul>
+  <p class="disclaimer">Data from NVIDIA's official specifications, for the common version of each card (some models have different memory). Check the exact model before buying. Compute Capability 8.0 and up supports BF16, and 8.9 and up supports FP8.</p>
+  <div class="share-row no-print"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="Compare NVIDIA cards side by side: VRAM, bandwidth and Compute Capability. Free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send the tool to a friend</a></div>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Comparing NVIDIA graphics cards, from home to server</h2>
+  <p>30 cards in one place: GeForce for home, workstation cards, servers such as A100, H100, H200 and B200, and also Jetson. Filter by minimum VRAM and Compute Capability, sort, and mark ★ up to three cards to compare side by side.</p>
+  <h3>What we check</h3>
+  <p>Memory size, bandwidth, power, architecture and Compute Capability. 8.0 and up supports BF16, and 8.9 and up supports FP8. You can also sort by most VRAM per watt.</p>
+  <p>Data from NVIDIA's official specifications, for the common version of each card. Check the exact model before buying. More: <a class="gold" href="/kelim/tichnut/vram/en/">How much VRAM you need</a> and<a class="gold" href="/kelim/tichnut/imun/">Training time and cost (Hebrew)</a>.</p>
+  <h3>How to choose a GPU for AI</h3>
+  <p>When working with models, memory (VRAM) decides what fits at all, and bandwidth decides how fast the model answers. A card with more VRAM runs bigger models, and a newer-generation card supports formats such as BF16 and FP8, which save memory and speed things up.</p>
+  <h3>GeForce, workstation or server</h3>
+  <p>GeForce cards are cheaper and suit home use and gaming. Workstation cards usually come with more memory and are built for continuous work in workstations. Server cards such as the H100 are meant for data centers and the cloud, and are usually rented by the hour.</p>
+  <h3>Compare three cards</h3>
+  <p>Mark ★ next to up to three cards and see them side by side: memory, bandwidth, power and generation. You can also search for a model by name, and print the table before going to a store or asking for a quote.</p>
+  <h3>Free, with no sign-up</h3>
+  <p>There's no subscription, no premium version and no ads here. The tool is built as a chesed (kindness) project for anyone who needs it, and runs in your browser. The best way to help is to send the link to someone it could save time, or to <a class="gold" href="/kelim/bakasha/en/">tell us what else is missing</a>.</p>
+  <h3>Bandwidth: why it determines speed</h3>
+  <p>When a language model writes an answer, every word (token) requires reading all the weights from memory. So for a single user you can estimate a rough ceiling: bandwidth divided by the model's size in memory. Example: an RTX 4090 with about 1,000 GB/s and a model with 8 billion parameters at 4-bit, which takes about 5 GB, gives a ceiling of roughly 200 tokens per second. In practice it comes out lower, but the ratio between cards holds. That's why the H100, with more than three times the bandwidth, is much faster even when both cards have enough memory.</p>
+  <h3>What the Compute Capability number means in practice</h3>
+  <ul>
+  <li><b>8.0 and 8.6 (Ampere)</b>: A100 and the RTX 30 series. BF16 support, which is important for stable training.</li>
+  <li><b>8.9 (Ada)</b>: the RTX 40 series and L40S. FP8 support was added.</li>
+  <li><b>9.0 (Hopper)</b>: H100 and H200, built for servers and large-scale training.</li>
+  <li><b>10.0 and up (Blackwell)</b>: B200 and the new generation.</li>
+  </ul>
+  <p>Libraries such as PyTorch and vLLM require a minimum Compute Capability, and new versions sometimes drop support for older cards. So before buying a used card from an older generation, check that your software still supports it.</p>
+  <h3>Common comparison mistakes</h3>
+  <ul>
+  <li>Comparing the number of CUDA cores across generations. A core in a newer generation does more, so the number alone is misleading.</li>
+  <li>Forgetting that the laptop version of a card is a different card, usually with less memory and less power, even when the name is nearly the same.</li>
+  <li>Thinking that two 24 GB cards are one 48 GB card. Some software can split a model across cards and some can't, and the communication between them slows things down.</li>
+  <li>Not checking the power supply. A 450-watt card needs a suitable PSU and the right power connectors.</li>
+  </ul>
+  <h3>Check the card you already have</h3>
+  <p>On a computer with the NVIDIA driver, run in a terminal <code>nvidia-smi</code>, and you'll see the card's name, how much memory it has and how much is in use. With newer driver versions you can also get the Compute Capability: <code>nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv</code>. With these numbers go back to the table and compare with the card you're considering. And once you've chosen a card, you can get <a class="gold" href="/kelim/tichnut/hagdarot/en/">ready-made settings for Ollama and vLLM</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>Which NVIDIA card is right for running AI at home?</summary><p>It depends on the model size. First check how much VRAM you need in the calculator, then filter here by that amount.</p></details>
+  <details><summary>What is Compute Capability?</summary><p>The card's generation in terms of the features it supports. For example, 8.0 and up supports BF16.</p></details>
+  <details><summary>Can I compare several cards?</summary><p>Yes, up to three. Mark ★ next to each one and the comparison appears below.</p></details>
+  <details><summary>Is the data up to date?</summary><p>It comes from the official specifications. Some models come with different amounts of memory, so check the model before buying.</p></details>
+  <details><summary>How much VRAM do you need to run a language model?</summary><p>About 2 GB per billion parameters at FP16, and half a GB at 4-bit, plus room for context. The "How much VRAM you need" calculator on the site works it out exactly.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+  <details><summary>What matters more for AI: VRAM or bandwidth?</summary><p>VRAM first, because without enough memory the model doesn't fit at all. Among cards the model fits on, bandwidth determines which answers faster.</p></details>
+</section>
+<!--/seo-txt-->
