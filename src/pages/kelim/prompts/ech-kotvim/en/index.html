@@ -1,0 +1,57 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "prompts_ech_kotvim_en",
+ "title": "How to Write a Prompt – Check Yours Free | Gilad Rachamim's tools",
+ "description": "How to write a prompt that gets good AI answers: eight ingredients, a before-and-after example and a checker that shows what yours is missing. Free.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/prompts.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do you write a good prompt?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Define a role, one goal, background, audience, format, length and tone, and ask the AI to ask you if information is missing. The checker on this page shows which ingredients your prompt lacks.\"}}, {\"@type\": \"Question\", \"name\": \"How long should a prompt be?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"There is no correct length. A prompt should be long enough to hold the background and requirements, and no longer. Three to ten lines are usually enough.\"}}, {\"@type\": \"Question\", \"name\": \"Does the checker send my prompt anywhere?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The check runs only in your browser, and no text is sent to a server.\"}}, {\"@type\": \"Question\", \"name\": \"Why does a prompt in Hebrew sometimes get a worse answer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Models were trained on much more English text, but the leading tools write Hebrew well. It helps to ask for \\\"correct, natural Hebrew\\\", to name the audience and to ask for a rewording if the answer sounds like a translation.\"}}, {\"@type\": \"Question\", \"name\": \"Should you say \\\"please\\\" to an AI?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"It does not change the result in any significant way. What matters is clarity: what to do, for whom and in what format.\"}}, {\"@type\": \"Question\", \"name\": \"What is a prompt engineer?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Someone who specializes in writing instructions for language models and testing the results. For everyday use you need no training: the eight ingredients on this page are enough to start.\"}}]}</script>",
+ "foot": "<script src=\"/assets/prompts-en.js\" defer></script>",
+ "og_title": "How to Write a Prompt – Guide and Checker",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Prompt generator",
+   "/kelim/prompts/en/"
+  ],
+  [
+   "How to Write a Prompt",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero"><h1>How to Write a Prompt</h1><p class="sub">Paste a prompt you wrote, and the checker marks which of the eight good ingredients it already has and what is missing. Below is a short guide with a before-and-after example.</p></header>
+<div class="tool pg-tool">
+<div class="field"><label for="pg-in">Paste your prompt here to check it</label><textarea id="pg-in" rows="7" maxlength="4000">Write an email to my manager</textarea></div>
+<button class="btn btn-gold" type="button" id="pg-go">Check the prompt</button>
+<ul class="pg-checks" id="pg-res"><li data-k="role"><b>Role</b> – Did you say who the AI should act as (a teacher, lawyer, contractor, editor)?</li><li data-k="goal"><b>A clear goal</b> – Is there a verb that says what to do (write, summarize, plan, explain, compare)?</li><li data-k="context"><b>Background</b> – Did you describe the situation: who, where, what you already tried, what the limits are?</li><li data-k="audience"><b>Audience</b> – Did you say who will read the result?</li><li data-k="format"><b>Format</b> – Did you ask for a shape: list, table, email, steps, headings?</li><li data-k="length"><b>Length</b> – Did you limit the length (up to 100 words, half a page, three lines)?</li><li data-k="tone"><b>Tone</b> – Did you name a style: formal, warm, businesslike, light?</li><li data-k="guard"><b>Protection against made-up facts</b> – Did you ask the AI not to invent things and to ask when information is missing?</li></ul>
+<script type="application/json" id="pg-cfg">{"tool": "prompts_ech_kotvim", "checks": [["role", "Role", "(?i)(you are|act as|as an? )"], ["goal", "Clear goal", "(?i)\\b(write|summari[sz]e|plan|explain|compare|create|draft|translate|list|suggest|help|make|analy[sz]e|fix|improve)\\b"], ["context", "Context", "(?i)(because|i am|i\\'m|we are|we\\'re|my |our |background|situation|already)"], ["audience", "Audience", "(?i)(audience|readers?|for (my|our|the|a|an) |customers|clients|students|manager|parents|beginners|kids)"], ["format", "Format", "(?i)(list|table|e-?mail|steps|headings|bullet|paragraph|format|subject line)"], ["length", "Length", "(?i)(\\d+\\s*(words|lines|sentences|pages|paragraphs|items)|short|brief|long|up to \\d+)"], ["tone", "Tone", "(?i)(tone|formal|warm|polite|friendly|businesslike|casual|direct|professional|style)"], ["guard", "No made-up facts", "(?i)(don\\'t (invent|make up)|do not (invent|make up)|if (you are )?unsure|missing|ask me)"]]}</script>
+</div>
+<div class="tool pg-tool"><div class="share-row"><a class="btn btn-line btn-sm" href="#" data-share-tool="wa" data-text="How to write a prompt: a checker that shows what yours is missing, free:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to a friend</a></div></div>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">How to write a prompt that works</h2>
+<p>People who ask how to write a prompt are usually looking for a formula. There is no single formula, but eight ingredients come up in every good prompt, and the checker above helps you spot which one is missing. It works by looking for common words and patterns, so it is only a rough estimate: a prompt can score low and still be excellent for a simple task. A high score does not guarantee a good answer either. What the checker gives you is a short checklist before you hit send.</p>
+<h3>The eight ingredients</h3>
+<p><b>Role:</b> "You are an experienced math teacher" changes the level and style of the answer. <b>Goal:</b> One clear verb, such as write, summarize or plan. <b>Background:</b> What your situation is and what you have already tried. <b>Audience:</b> Who will read it. <b>Format:</b> A list, table, email or steps. <b>Length:</b> A number of words or lines. <b>Tone:</b> Formal, warm, businesslike. <b>Protection against made-up facts:</b> A request not to invent things and to ask when information is missing.</p>
+<h3>Before and after</h3>
+<p>Before: "Write an email to my manager". After: "You are a personal assistant who writes professional emails. Write a short email to my direct manager asking to move Tuesday's meeting to 2:00 pm because of my child's medical treatment. Polite, direct tone, up to 70 words, subject line at the top, and don't invent details I didn't give you." The difference is not length but information: in the second version the AI knows whom it is for, why, when and how.</p>
+<h3>Common mistakes</h3>
+<p>The most common mistake is asking for many things at once. A prompt that asks for an email, a post and a marketing plan together will give you three mediocre results. Use one request per prompt, then continue the conversation. The second mistake is leaving out important background because you assume the AI will "understand". It cannot know what you didn't tell it. The third is treating the first answer as final: it is a first draft, and a three-message conversation is almost always better than one message.</p>
+<p>If you would rather not start from scratch, the <a class="gold" href="/kelim/prompts/en/">prompt generator</a> builds all the ingredients from short fields, and the<a class="gold" href="/kelim/prompts/muchanim/">ready-made prompts (Hebrew)</a> give you a starting point on thirty topics. All of it is free, with no sign-up and no ads.</p>
+<h3>How to improve a prompt you already wrote</h3>
+<p>After the checker marks what is missing, add just one or two ingredients and check again. Not every prompt needs all eight: a simple task like translating a sentence needs only a goal and an audience. A complex task like a business plan needs all of them.</p>
+<h3>A conversation instead of one prompt</h3>
+<p>The first prompt is just the opening. After the answer, continue with short requests: "Make it shorter", "Give me three examples", "Make the tone less formal". That gets you a good result without rewriting from scratch.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h"><h2 id="seo-faq-h">Questions and answers</h2>
+<details><summary>How do you write a good prompt?</summary><p>Define a role, one goal, background, audience, format, length and tone, and ask the AI to ask you if information is missing. The checker on this page shows which ingredients your prompt lacks.</p></details>
+<details><summary>How long should a prompt be?</summary><p>There is no correct length. A prompt should be long enough to hold the background and requirements, and no longer. Three to ten lines are usually enough.</p></details>
+<details><summary>Does the checker send my prompt anywhere?</summary><p>No. The check runs only in your browser, and no text is sent to a server.</p></details>
+<details><summary>Why does a prompt in Hebrew sometimes get a worse answer?</summary><p>Models were trained on much more English text, but the leading tools write Hebrew well. It helps to ask for "correct, natural Hebrew", to name the audience and to ask for a rewording if the answer sounds like a translation.</p></details>
+<details><summary>Should you say "please" to an AI?</summary><p>It does not change the result in any significant way. What matters is clarity: what to do, for whom and in what format.</p></details>
+<details><summary>What is a prompt engineer?</summary><p>Someone who specializes in writing instructions for language models and testing the results. For everyday use you need no training: the eight ingredients on this page are enough to start.</p></details>
+</section>
+<!--/seo-txt-->

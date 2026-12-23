@@ -349,7 +349,7 @@
     a.addEventListener('input', function () { update(a, true); });
     k.addEventListener('input', function () { update(k, true); });
     $$('[data-q]').forEach(function (b) { b.addEventListener('click', function () { a.value = b.getAttribute('data-q'); update(a, true); }); });
-    $('[data-copy]').addEventListener('click', function () {
+    $('[data-g37copy]').addEventListener('click', function () {
       var btn = this;
       if (navigator.clipboard) navigator.clipboard.writeText($('[data-out]').textContent).then(function () { btn.textContent = 'Copied ✓'; });
     });

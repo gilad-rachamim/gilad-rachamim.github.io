@@ -1,0 +1,107 @@
+<!--meta {
+ "site": "kodesh",
+ "nav": "rabanim",
+ "lang": "en",
+ "crumb_root": "Jewish tools",
+ "tool": "chanuka_sevivon_en",
+ "title": "Online Dreidel Game – Spin and Play With Family | Gilad Rachamim's tools",
+ "description": "Online dreidel game: tap to spin, land on נ, ג, ה or פ, and play with the whole family using coins or candy, by the real rules. Free, even offline.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/chanuka-games.css\"><style>.sv-box{padding:1rem;border:1px solid var(--gold-soft);border-radius:16px;background:radial-gradient(circle at 50% 40%,rgba(212,176,98,.16),rgba(212,176,98,.04) 70%);text-align:center}#sv-top{max-width:20rem;margin:0 auto;cursor:pointer;touch-action:manipulation}#sv-top svg{display:block;width:100%;height:auto;transform-origin:50% 92%}.sv-spin{font-size:1.25rem;padding:.85rem 1.6rem;min-width:12rem;justify-content:center}.sv-spin:disabled{opacity:.55}.sv-res{min-height:3.6rem;margin:.7rem 0 .2rem;font-size:1.1rem;color:var(--body);line-height:1.6}.sv-res b{font-family:var(--serif);font-size:2rem;color:var(--gold)}.sv-res span{color:var(--cream)}.sv-res.on{animation:svp .35s ease-out}@keyframes svp{from{transform:scale(.85);opacity:.2}to{transform:none;opacity:1}}.sv-ab{display:inline-flex;gap:.4rem;align-items:center;color:var(--body);font-size:.95rem;margin-top:.6rem;cursor:pointer}.sv-pot{font-size:1.15rem;color:var(--cream);margin:.8rem 0 .4rem}.sv-pot b{color:var(--gold);font-size:1.5rem}.sv-pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.4rem}.sv-pl li{display:flex;justify-content:space-between;gap:.4rem;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);color:var(--cream)}.sv-pl li b{color:var(--gold)}.sv-pl li.now{border-color:var(--gold);background:rgba(212,176,98,.16)}.sv-pl li.out{opacity:.45;text-decoration:line-through}.sv-form{display:grid;gap:.5rem;text-align:start}.sv-form input,.sv-form select{width:100%;font:inherit;font-size:1rem;color:var(--cream);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem}#sv-names{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.sv-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.sv-row label{color:var(--body);font-size:.92rem}.sv-err{color:var(--gold);min-height:1.2rem;margin:0}.sv-lt{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}.sv-l{padding:.8rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}.sv-l b{display:block;font-family:var(--serif);font-size:2.2rem;color:var(--gold);line-height:1}.sv-l i{font-style:normal;color:var(--cream);font-weight:700}.sv-l small{display:block;color:var(--body);margin-top:.2rem}.sv-note{padding:.7rem .9rem;border-inline-start:3px solid var(--gold);background:rgba(212,176,98,.07);border-radius:8px;color:var(--body);margin:.8rem 0 0}.k-form [hidden],[hidden]{display:none!important}</style><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"What are the rules of the dreidel game?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Everyone puts one in the pot and spins in turn. נ: nothing. ג: take the whole pot. ה: take half. פ: add one. The last player left wins.\"}}, {\"@type\": \"Question\", \"name\": \"What is the difference between פ and ש on a dreidel?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"In Israel it has פ, \\\"a great miracle happened here\\\". Outside Israel it has ש, \\\"a great miracle happened there\\\".\"}}, {\"@type\": \"Question\", \"name\": \"Does the dreidel work offline?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Once the page has been opened, it works without reception too.\"}}, {\"@type\": \"Question\", \"name\": \"How many players can play?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"As many as you like. Add players with the \\\"Add player\\\" button.\"}}, {\"@type\": \"Question\", \"name\": \"Can several players play together?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Add players by name, and the dreidel manages the turns and the pot for everyone.\"}}, {\"@type\": \"Question\", \"name\": \"Is this page free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Everything here is free, with no sign-up and no ads.\"}}]}</script>",
+ "foot": "<script src=\"/assets/chanuka-sevivon-en.js\" defer></script>",
+ "og_title": "Online dreidel game",
+ "priority": "0.7",
+ "crumbs": [
+  [
+   "Hanukkah blessings",
+   "/kodesh/chanuka/en/"
+  ],
+  [
+   "Online dreidel game",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <span class="bsd">B"SD</span>
+  <h1>Online dreidel game: spin it on your phone</h1>
+  <p class="sub">Tap, and the dreidel spins and lands on a letter. You can just spin it, or play with the whole family and a pot.</p>
+</header>
+
+<section class="k-sec" aria-label="The dreidel">
+  <div class="sv-box">
+    <div id="sv-top" role="button" aria-label="Spin the dreidel"></div>
+    <button type="button" class="btn btn-gold sv-spin" id="sv-spin">Spin!</button>
+    <p class="sv-res" id="sv-res" aria-live="polite">&nbsp;</p>
+    <div id="sv-board" hidden>
+      <div class="sv-g"></div>
+      <div class="actions" style="justify-content:center;margin-top:.7rem"><button type="button" class="btn btn-line" id="sv-end">New game</button></div>
+    </div>
+    <label class="sv-ab"><input type="checkbox" id="sv-ab"> We're outside Israel (ש instead of פ)</label>
+  </div>
+</section>
+
+<section class="k-sec" id="sv-setup" aria-labelledby="sv-g-h">
+  <h2 id="sv-g-h">Family game with a pot</h2>
+  <p class="lead2">Everyone gets coins or candy, puts one in the pot, and takes turns spinning. The dreidel keeps score for you.</p>
+  <div class="sv-form">
+    <div id="sv-names"></div>
+    <div class="actions"><button type="button" class="btn btn-line" id="sv-add">+ Add player</button></div>
+    <div class="sv-row">
+      <label>How many each player starts with<input type="number" id="sv-coins" min="2" max="100" value="10" inputmode="numeric"></label>
+      <label>What you play with<select id="sv-unit"><option>Coins</option><option>Candy</option><option>Nuts</option><option>Chocolates</option></select></label>
+    </div>
+    <p class="sv-err" id="sv-err" aria-live="polite"></p>
+    <button type="button" class="btn btn-gold" id="sv-start">Start game</button>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="sv-l-h">
+  <h2 id="sv-l-h">What the letters mean</h2>
+  <p class="lead2">The four letters stand for the words <b>Nes Gadol Haya <span class="sv-pw">Po</span></b>("a great miracle happened here"). In the game, each letter tells you what to do:</p>
+  <div class="sv-lt">
+    <div class="sv-l"><b>נ</b><i>Nes</i><small>Nothing happens, and the turn passes.</small></div>
+    <div class="sv-l"><b>ג</b><i>Gadol</i><small>Take the whole pot!</small></div>
+    <div class="sv-l"><b>ה</b><i>Haya</i><small>Take half the pot (if the number is odd, round up).</small></div>
+    <div class="sv-l"><b class="sv-p">פ</b><i class="sv-pw">Po</i><small>Add one to the pot.</small></div>
+  </div>
+  <p class="sv-note">In Israel the dreidel reads <b>פ</b>, because the miracle happened here. Outside Israel it reads <b>ש</b>: a great miracle happened there. When the pot runs out, everyone puts one in. A player who has to pay and has nothing is out, and the last one left wins.</p>
+</section>
+
+<section class="k-sec" aria-labelledby="sv-more-h">
+  <h2 id="sv-more-h">More for Hanukkah</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/tzviya/en/">Coloring pages</a><a class="btn btn-line" href="/kodesh/chanuka/chidon/en/">Hanukkah trivia</a><a class="btn btn-line" href="/kodesh/chanuka/en/">Go to the family Hanukkah pack</a></div>
+</section>
+<!--cp-links-->
+<section class="k-sec no-print" aria-label="More for Hanukkah">
+  <h2>More for Hanukkah</h2>
+  <div class="actions"><a class="btn btn-line" href="/kodesh/chanuka/mischakim/">Hanukkah games (Hebrew)</a><a class="btn btn-line" href="/kodesh/chanuka/yetzira/">Hanukkah crafts (Hebrew)</a><a class="btn btn-line" href="/kodesh/chanuka/shirim/">Hanukkah songs for kids (Hebrew)</a><a class="btn btn-line" href="/kodesh/chanuka/megila/">Megillat Antiochus (the Scroll of Antiochus) (Hebrew)</a><a class="btn btn-line" href="/kodesh/chanuka/mekabim/">The Books of Maccabees in brief (Hebrew)</a></div>
+</section>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">A dreidel game on your phone with the real rules</h2>
+  <p>No dreidel at home, or did it roll under the couch? Tap, and the dreidel on your phone spins and lands on נ, ג, ה or פ. Just spin it, or play with the whole family.</p>
+  <h3>Family game with a pot</h3>
+  <p>Everyone gets coins, candy, nuts or chocolates, puts one in the pot, and takes turns spinning. The dreidel keeps track of who takes and who adds, so nobody argues.</p>
+  <h3>What the letters mean</h3>
+  <p>A great miracle happened here. נ: nothing happens. ג: take the whole pot. ה: take half. פ: add one to the pot. Outside Israel it has ש, "a great miracle happened there", and there is a button for that too. More for Chanukah: <a class="gold" href="/kodesh/chanuka/chidon/en/">Hanukkah trivia</a> and<a class="gold" href="/kodesh/chanuka/sipurim/">A story for each night (Hebrew)</a>.</p>
+  <h3>How to start a game</h3>
+  <p>Add players by name, choose how many each one starts with and what you play with: coins, candy, nuts or chocolates. Everyone puts one in the pot and spins in turn. The dreidel shows whose turn it is, works out who takes and who adds, and announces when someone is out. "New game" starts over from the beginning.</p>
+  <h3>Why we spin a dreidel on Chanukah</h3>
+  <p>The letters נ, ג, ה, פ are the first letters of "Nes Gadol Haya Po" (a great miracle happened here), a reminder of the miracle of the jar of oil. Outside Israel the dreidel has ש instead, "a great miracle happened there". The game is a longtime Chanukah custom for children, at home by the candles.</p>
+  <h3>More Chanukah games</h3>
+  <p>Along with the dreidel, the Chanukah pack has a table quiz, coloring pages and a story for every night. Each evening you can pick a different game after lighting the candles, with no preparation and nothing to buy.</p>
+  <h3>Free, for the public good</h3>
+  <p>There is no payment, subscription or advertising here, and no need to sign up. The page was built so anyone can use it easily, on a phone or computer. If it helped you, share it with your community or family.</p>
+  <h3>Playing with little children</h3><p>For kindergarten and first grade, start with just a few coins or candies so the game doesn't drag on, and let the children tap the dreidel themselves. Every letter is a chance to ask: which letter came up? What does it mean? That is how they learn "Nes Gadol Haya Po" while playing, with no lesson needed. A child who can't read yet can recognize the letters by their shape, and the adult nearby explains what happens to the pot.</p><h3>How many to give each player</h3><p>Ten coins or ten candies each is a good start for a fifteen-minute game. Want a shorter game before bedtime? Start with five. Want a long evening with the cousins? Start with twenty. If you play for candy, agree in advance that at the end everyone eats what they have left, so even the losers don't leave empty-handed.</p><h3>A dreidel for kindergarten, class and parties</h3><p>At a Chanukah party in kindergarten or school, show the dreidel on a big screen and split the children into two or more teams, each team being one "player". Each team sends a representative to tap on its turn, and the dreidel keeps track of who takes and who adds. Even in a large group everyone sees the spin and the result, with no arguments about what came up.</p><h3>Works offline too</h3><p>On the way to Grandma and Grandpa's, at a vacation cabin or anywhere without reception, the dreidel keeps working. Just open the page once while you have internet, and save it to your phone's home screen so you can find it quickly.</p>
+  <h3>A dreidel for all eight nights</h3><p>Play after candle lighting on each of the eight nights and write down each evening's results on a sheet of paper. On the last night, add up who collected the most and, if you like, let them choose the song everyone sings together by the candles. The dreidel becomes a little family custom for the whole holiday.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>What are the rules of the dreidel game?</summary><p>Everyone puts one in the pot and spins in turn. נ: nothing. ג: take the whole pot. ה: take half. פ: add one. The last player left wins.</p></details>
+  <details><summary>What is the difference between פ and ש on a dreidel?</summary><p>In Israel it has פ, "a great miracle happened here". Outside Israel it has ש, "a great miracle happened there".</p></details>
+  <details><summary>Does the dreidel work offline?</summary><p>Yes. Once the page has been opened, it works without reception too.</p></details>
+  <details><summary>How many players can play?</summary><p>As many as you like. Add players with the "Add player" button.</p></details>
+  <details><summary>Can several players play together?</summary><p>Yes. Add players by name, and the dreidel manages the turns and the pot for everyone.</p></details>
+  <details><summary>Is this page free?</summary><p>Yes. Everything here is free, with no sign-up and no ads.</p></details>
+</section>
+<!--/seo-txt-->

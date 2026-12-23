@@ -104,7 +104,7 @@
   function text(x, s, cx, cy, o) {
     if (!s) return 0;
     var f = fit(x, s, o);
-    x.textAlign = o.align || 'center'; x.textBaseline = 'middle'; x.direction = 'rtl'; x.lineJoin = 'round';
+    x.textAlign = o.align || 'center'; x.textBaseline = 'middle'; x.direction = 'ltr'; x.lineJoin = 'round';
     var y = cy - f.height / 2 + f.lh / 2;
     f.lines.forEach(function (l, i) {
       if (o.stroke) { x.lineWidth = f.size * 0.16; x.strokeStyle = o.stroke; x.strokeText(l, cx, y + i * f.lh); }

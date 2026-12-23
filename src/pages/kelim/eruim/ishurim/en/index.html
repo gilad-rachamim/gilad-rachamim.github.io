@@ -1,0 +1,170 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "eruim_ishurim_en",
+ "title": "Free Online RSVP for Weddings – Share on WhatsApp | Gilad Rachamim's tools",
+ "description": "Free online RSVP for weddings and events: share one WhatsApp link, track who is coming and export to Excel. No sign-up, no ads.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-hazmana.css\"><link rel=\"stylesheet\" href=\"/assets/eruim-ishurim.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I collect RSVPs online for free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Create an event with a name, date and venue and get a link. Send it on WhatsApp; guests tap and answer coming, maybe or no and how many, and the answers appear on your dashboard. No payment, no ads and no sign-up.\"}}, {\"@type\": \"Question\", \"name\": \"How do I know who has not answered yet?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Paste your guest list, a name and phone number on each line. Each guest gets a personal link and is marked on the list once they answer. Those who confirm move to the confirmed list by themselves. Next to everyone who has not answered there is a button for a personal WhatsApp invitation or reminder, and a \\\"Next in line\\\" button goes through them one after another.\"}}, {\"@type\": \"Question\", \"name\": \"Does the tool send messages by itself?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Every message opens in your own WhatsApp and you press send. There are no automatic messages and no phone calls.\"}}, {\"@type\": \"Question\", \"name\": \"What is stored, and for how long?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The server stores the event details, the guests' answers (name, how many are coming and a note) and the guest list with phone numbers, so that both partners see it. Only someone with the private dashboard link can see the list. An invitation image, if you uploaded one, is visible to anyone who gets the invitation link. Everything is deleted by itself 30 days after the event, or immediately with one tap.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work for wedding RSVPs?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Create the wedding as an event, paste your guest list and send each person a link on WhatsApp. At the end, download to Excel how many are coming and send it to the hall.\"}}, {\"@type\": \"Question\", \"name\": \"Does it work on a phone too?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The page opens in the browser on phones and computers, with nothing to install.\"}}, {\"@type\": \"Question\", \"name\": \"How can the couple share one RSVP dashboard?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"One of you creates the event and sends the other the dashboard management link. You both see the same guest list and the same answers, and every guest is assigned to a side. There is filtering and a summary for each side, plus a separate link for each family's WhatsApp group.\"}}]}</script>",
+ "foot": "<script src=\"/assets/eruim-ishurim-en.js\" defer></script>",
+ "og_title": "Free online RSVP for events",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Event planning tools for celebrations",
+   "/kelim/eruim/en/"
+  ],
+  [
+   "RSVP tool",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Free online RSVP for weddings and every event</h1>
+  <p class="sub">Send one link on WhatsApp and your guests answer with a tap: coming, maybe or no, and how many. You see it all on one dashboard and know exactly who still needs a reminder. No payment, no ads, no sign-up.</p>
+</header>
+<div class="eh-wrap ish" id="ish">
+  <p class="ish-chesed">This free RSVP tool is part of<a class="gold" href="/kelim/">Gilad Rachamim's tools project (Hebrew)</a>: a chesed (kindness) project, not for profit. Unlimited, no sign-up, no ads.</p>
+  <div class="er-note" id="ish-off" hidden><span>The RSVP server is not available from this network right now. You can try again in a few minutes, and meanwhile mark replies by hand in a<a class="gold" href="/kelim/kesharim/ishurim/">simple RSVP list (Hebrew)</a>, saved on your phone.</span></div>
+
+  <section class="panel ish-mine" id="ish-mine" hidden>
+    <h2>My events</h2>
+    <ul class="ish-evs" id="ish-evs"></ul>
+    <button class="btn btn-line btn-block" type="button" id="ish-new">New event +</button>
+  </section>
+
+  <form class="panel ish-form" id="ish-form" novalidate hidden>
+    <h2 id="ish-form-h">New event</h2>
+    <div class="field"><label for="f-ttl">Event name</label><input id="f-ttl" name="host" type="text" maxlength="90" required placeholder="Daniel and Michal's wedding"></div>
+    <div class="eh-two">
+      <div class="field"><label for="f-dt">Date</label><input id="f-dt" name="dt" type="date" required></div>
+      <div class="field"><label for="f-tm">1 hour <span class="opt">(optional)</span></label><input id="f-tm" name="tm" type="time"></div>
+    </div>
+    <div class="field"><label for="f-pl">Venue <span class="opt">(optional)</span></label><input id="f-pl" name="pl" type="text" maxlength="90" placeholder="Garden Hall, Modiin"></div>
+    <div class="field"><label for="f-ad">Address for navigation <span class="opt">(optional)</span></label><input id="f-ad" name="ad" type="text" maxlength="90" placeholder="5 HaNachal Street, Modiin"></div>
+    <div class="hp" aria-hidden="true"><label>Do not fill in <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="eh-err" id="f-err" hidden></p>
+    <button class="btn btn-gold btn-block" type="submit" id="f-go">Create an RSVP link</button>
+    <button class="btn btn-line btn-block" type="button" id="f-cancel" hidden>Cancel</button>
+    <p class="eh-hint">Already have an invitation from the<a class="gold" href="/kelim/eruim/hazmana/en/">invitation maker</a> with RSVP? Its dashboard has a button that brings it here, along with the guest list.</p>
+  </form>
+
+  <section id="ish-ev" hidden>
+    <header class="eh-dash-h">
+      <p class="eh-hint">RSVP dashboard</p>
+      <h2 id="ev-title" class="ish-title"></h2>
+      <p id="ev-when" class="note"></p>
+      <button class="ish-link" type="button" id="ev-edit">Edit details</button>
+    </header>
+
+    <div class="panel ish-send">
+      <div class="ish-pic">
+        <h3>Invitation image <span class="opt">(optional)</span></h3>
+        <img id="pic-prev" alt="The invitation image you uploaded" hidden>
+        <label class="btn btn-line btn-block ish-file"><span id="pic-pick-t">🖼 Upload an invitation image</span><input type="file" id="pic-file" accept="image/*"></label>
+        <button class="ish-link" type="button" id="pic-del" hidden>Remove the image</button>
+        <p class="eh-hint" id="pic-msg" role="status" hidden></p>
+        <p class="eh-hint">The image appears in the WhatsApp preview of every link and on the guest page. It is stored on the server, visible to anyone who gets a link, and deleted 30 days after the event.</p>
+      </div>
+      <h3>1. Send the link to your guests</h3>
+      <p class="eh-short"><bdi dir="ltr" id="ev-short"></bdi> <button class="btn btn-line" type="button" id="ev-copy">Copy</button></p>
+      <div class="eh-btns">
+        <a class="btn btn-gold wide" id="ev-wa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send on WhatsApp</a>
+        <button class="btn btn-gold wide" type="button" id="ev-pic-wa" hidden>🖼 Send with the invitation image</button>
+        <a class="btn btn-line wide" id="ev-view" href="#" target="_blank" rel="noopener">What do guests see?</a>
+      </div>
+      <p class="eh-hint" id="pic-share-hint" hidden>"Send with the invitation image" opens your phone's share window: choose WhatsApp and a contact, and the image is sent together with the message. The guest reply page is in Hebrew.</p>
+      <p class="eh-hint">You can send the same link to a group or to each person separately. Want to know exactly who has not answered? Paste your guest list below.</p>
+      <div class="ish-sides">
+        <h4>Two sides? A separate link for each family</h4>
+        <div class="ish-siderow"><input id="side-name-1" type="text" maxlength="30" placeholder="Side A, for example: the groom's side" aria-label="Name of side A"><button class="btn btn-line" type="button" id="side-copy-1">Copy link</button><a class="btn btn-line" id="side-wa-1" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> To a group</a><button class="btn btn-line" type="button" data-picside="1" hidden>🖼 With image</button></div>
+        <div class="ish-siderow"><input id="side-name-2" type="text" maxlength="30" placeholder="Side B, for example: the bride's side" aria-label="Name of side B"><button class="btn btn-line" type="button" id="side-copy-2">Copy link</button><a class="btn btn-line" id="side-wa-2" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> To a group</a><button class="btn btn-line" type="button" data-picside="2" hidden>🖼 With image</button></div>
+        <p class="eh-hint">Anyone who answers through a side's link is counted for that side.</p>
+      </div>
+    </div>
+
+    <h3 class="ish-h3">2. Who answered</h3>
+    <div id="ev-sides" hidden>
+      <div class="eh-tabs" id="ev-side-tabs" role="group" aria-label="Filter by side"></div>
+      <ul id="ev-side-sum"></ul>
+    </div>
+    <div class="eh-stats ish-stats">
+      <div class="stat on"><b id="st-people">0</b><span>People coming</span></div>
+      <div class="stat"><b id="st-yes">0</b><span>Confirmed</span></div>
+      <div class="stat"><b id="st-maybe">0</b><span>Maybe</span></div>
+      <div class="stat"><b id="st-no">0</b><span>Not coming</span></div>
+      <div class="stat" id="st-wait-box" hidden><b id="st-wait">0</b><span>No reply</span></div>
+    </div>
+    <div class="eh-tabs" id="ev-tabs" role="group" aria-label="Filter">
+      <button type="button" data-f="all" aria-pressed="true">Anyone</button>
+      <button type="button" data-f="yes" aria-pressed="false">Coming</button>
+      <button type="button" data-f="maybe" aria-pressed="false">Maybe</button>
+      <button type="button" data-f="no" aria-pressed="false">No</button>
+      <button type="button" data-f="wait" aria-pressed="false" id="tab-wait" hidden>No reply</button>
+      <button type="button" id="ev-refresh">Refresh ↻</button>
+    </div>
+    <ul class="eh-list" id="ev-list"></ul>
+    <p class="eh-err" id="ev-err" hidden></p>
+
+    <div class="panel ish-guests">
+      <h3>3. Guest list <span class="opt">(optional)</span></h3>
+      <p class="eh-hint">A name and phone number on each line. You can paste from Excel or your contacts. Each guest gets a personal link, so you can see who has not answered yet. The list is shared with everyone who has the dashboard link, stored on the server and deleted 30 days after the event.</p>
+      <textarea id="g-paste" rows="4" maxlength="20000" placeholder="Cohen family 050-1234567 David Levi, 052-7654321 Grandpa and Grandma"></textarea>
+      <label class="ish-pick">These guests belong to: <select class="ish-sel" id="g-side"><option value="0">No side</option><option value="1">Side A</option><option value="2">Side B</option></select></label>
+      <button class="btn btn-gold btn-block" type="button" id="g-add">Add to list</button>
+      <p class="eh-hint" id="g-sync" hidden></p>
+      <div class="ish-pick" id="g-bulk" hidden></div>
+      <p class="eh-hint" id="g-sum" hidden></p>
+      <a class="btn btn-gold btn-block ish-next" id="g-next" target="_blank" rel="noopener" hidden></a>
+      <ul class="ish-glist" id="g-list"></ul>
+    </div>
+
+    <div class="panel eh-dash-acts">
+      <h3>4. Summary and saving</h3>
+      <div class="eh-btns">
+        <a class="btn btn-line wide" id="ev-remind" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> General reminder to a group</a>
+        <button class="btn btn-line" type="button" id="ev-copylist">Copy the list</button>
+        <button class="btn btn-line" type="button" id="ev-csv">Download to Excel</button>
+        <a class="btn btn-line wide" id="ev-self" href="#" target="_blank" rel="noopener">Send the dashboard to your partner (or to yourself)</a>
+      </div>
+      <p class="eh-hint">The dashboard is private: only someone with the management link sees the replies, the list and the phone numbers. Send it only to your partner, not to guests. Everything is deleted automatically 30 days after the event.</p>
+      <button class="btn btn-line eh-danger" type="button" id="ev-del">Delete the event and all replies now</button>
+    </div>
+    <div class="eh-btns ish-more">
+      <a class="btn btn-line" href="/kelim/eruim/hoshava/en/">Once you know who is coming: seating chart ←</a>
+      <a class="btn btn-line" href="#" data-share-tool="wa" data-text="Free online RSVP for events: a WhatsApp link, a tracking dashboard and a guest list, no ads and no sign-up:" target="_blank" rel="noopener"><svg class="ic"><use href="#wa"/></svg> Send this tool to someone planning a celebration</a>
+    </div>
+  </section>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+  <h2 id="seo-h">Event RSVPs with no call center and no payment</h2>
+  <p>Before a wedding, bar mitzvah or any big celebration you need to know how many will come: for the hall, the caterer and the seating plan. RSVP companies charge for this and phone your guests. Here you do it yourself, free, with the WhatsApp you already have.</p>
+  <h3>One link, and guests answer with a tap</h3>
+  <p>Create an event: name, date, time and venue. You get a short link and send it on WhatsApp. The guest opens it (the reply page is in Hebrew), chooses coming, maybe or no, writes how many will attend and adds a note if needed, such as a vegetarian meal. The answer shows up on your dashboard at once and the count updates by itself.</p>
+  <h3>Guest list: know exactly who has not answered</h3>
+  <p>Paste your guest list, a name and phone number on each line. Each guest gets a personal link, and once they answer they are marked on the list. Next to anyone who has not answered there is a WhatsApp button with a ready personal message, and you press send. At the end, download everything to Excel and send it to the hall.</p>
+  <h3>A shared dashboard for the couple, split by side</h3>
+  <p>At a wedding each side invites its own family, and both sides need to know the same number. Send your partner the dashboard management link, and each of you adds your own guests and assigns them to a side. For a family WhatsApp group, send that side's link, and an answer written under a different name can be matched to a guest on the list with one tap.</p>
+  <h3>Privacy</h3>
+  <p>The server stores the event details, the guests' answers and the guest list with phone numbers, so that both partners see the same list. If you uploaded an invitation image, it is stored on the server too, and is visible to anyone who gets the invitation link. Only someone with the private dashboard link can see the list, and everything is deleted by itself 30 days after the event, or immediately with one tap. Want a designed invitation too? It is in the<a class="gold" href="/kelim/eruim/hazmana/en/">invitation maker</a>, and after the RSVPs come the<a class="gold" href="/kelim/eruim/hoshava/en/">Seating chart</a>.</p>
+  <h2>Wedding RSVP: when to start</h2>
+  <p>RSVPs take time, because not everyone answers right away. Send the link one to two weeks before the wedding, and gently remind those who have not answered a few days later. Ask every guest to say how many are coming with them, including partners and children, because that number decides how many meals you order from the hall. This way you know early how many places to book and do not pay for empty plates.</p>
+  <h3>Why it is free</h3>
+  <p>A wedding costs enough. The tool is part of Gilad Rachamim's tools project, a not-for-profit chesed project, so there is no payment, no ads and no sign-up. You send the messages from your own WhatsApp, and guests receive them from someone they know.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions and answers</h2>
+  <details><summary>How do I collect RSVPs online for free?</summary><p>Create an event with a name, date and venue and get a link. Send it on WhatsApp; guests tap and answer coming, maybe or no and how many, and the answers appear on your dashboard. No payment, no ads and no sign-up.</p></details>
+  <details><summary>How do I know who has not answered yet?</summary><p>Paste your guest list, a name and phone number on each line. Each guest gets a personal link and is marked on the list once they answer. Those who confirm move to the confirmed list by themselves. Next to everyone who has not answered there is a button for a personal WhatsApp invitation or reminder, and a "Next in line" button goes through them one after another.</p></details>
+  <details><summary>Does the tool send messages by itself?</summary><p>No. Every message opens in your own WhatsApp and you press send. There are no automatic messages and no phone calls.</p></details>
+  <details><summary>What is stored, and for how long?</summary><p>The server stores the event details, the guests' answers (name, how many are coming and a note) and the guest list with phone numbers, so that both partners see it. Only someone with the private dashboard link can see the list. An invitation image, if you uploaded one, is visible to anyone who gets the invitation link. Everything is deleted by itself 30 days after the event, or immediately with one tap.</p></details>
+  <details><summary>Does it work for wedding RSVPs?</summary><p>Yes. Create the wedding as an event, paste your guest list and send each person a link on WhatsApp. At the end, download to Excel how many are coming and send it to the hall.</p></details>
+  <details><summary>Does it work on a phone too?</summary><p>Yes. The page opens in the browser on phones and computers, with nothing to install.</p></details>
+  <details><summary>How can the couple share one RSVP dashboard?</summary><p>One of you creates the event and sends the other the dashboard management link. You both see the same guest list and the same answers, and every guest is assigned to a side. There is filtering and a summary for each side, plus a separate link for each family's WhatsApp group.</p></details>
+  <details><summary>How do I collect RSVPs on WhatsApp?</summary><p>Create an event, get one link and send it to guests or to a group. Each guest taps, marks whether they are coming and how many, and the answers collect on one dashboard.</p></details>
+  <details><summary>How do I follow up with guests who have not replied?</summary><p>Keep a guest list, see who has not answered yet, and send them a short reminder with the same link.</p></details>
+</section>
+<!--/seo-txt-->

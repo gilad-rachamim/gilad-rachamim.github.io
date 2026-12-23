@@ -1,0 +1,79 @@
+<!--meta {
+ "site": "esek",
+ "nav": "animatzia",
+ "lang": "en",
+ "crumb_root": "Free tools",
+ "tool": "esek_animatzia_en",
+ "title": "Free Animated Video Maker – Done in Seconds | Gilad Rachamim's tools",
+ "description": "Free animated video maker: pick a message and a style, then download a short clip for WhatsApp status, Reels or YouTube. No sign-up, no watermark.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/mizam.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"How do I make an animated video for free?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pick a category and a message, choose a style and colors, and click create. The video downloads to your phone or computer, with no sign-up and no payment.\"}}, {\"@type\": \"Question\", \"name\": \"Is there a watermark on the video?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. There is no watermark, no logo of ours and no limit on the number of videos.\"}}, {\"@type\": \"Question\", \"name\": \"How long does it take to make a video?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"The video is ten seconds long and recording it takes about that long. The whole process, including writing the message, takes a minute or two.\"}}, {\"@type\": \"Question\", \"name\": \"What file do I get?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On most devices an MP4 that works with WhatsApp, Instagram and YouTube. Some browsers produce WEBM.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need to install software?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Everything runs in the browser on your phone or computer.\"}}, {\"@type\": \"Question\", \"name\": \"Can I write my own message?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The ready-made messages are just a start. You can change the headline, the message, the closing button, the name and the phone number.\"}}, {\"@type\": \"Question\", \"name\": \"Can I use the video in paid ads?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. The video is yours, and the music is generated on the page, with no third-party rights.\"}}]}</script>",
+ "foot": "<script src=\"/assets/kcard-en.js\" defer></script><script src=\"/assets/mizam-core-en.js\" defer></script><script src=\"/assets/mizam-anim-en.js\" defer></script>",
+ "og_title": "Free promo and animated videos in a minute",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Animated video",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Free Animated Video Maker for Promo Videos</h1>
+  <p class="sub">Choose what you want to say and get a 10-second animated video to download. On your phone, no sign-up.</p>
+</header>
+<div class="tool">
+<form class="k-form lead-form" onsubmit="return false">
+<span class="mz-label" id="an-cats-l">1. What is the video about?</span><div class="mz-picks" id="an-cats" role="group" aria-labelledby="an-cats-l"></div>
+<span class="mz-label" id="an-msgs-l">2. Pick a ready-made message (you can edit it)</span><div class="mz-picks" id="an-msgs" role="group" aria-labelledby="an-msgs-l"></div>
+<div class="field"><label for="an-head">Opening headline</label><input id="an-head" type="text" maxlength="30" placeholder="" value=""></div>
+<div class="field"><label for="an-msg">The message</label><textarea id="an-msg" rows="3" maxlength="120"></textarea></div>
+<div class="es-row"><div class="field"><label for="an-cta">Closing button</label><input id="an-cta" type="text" maxlength="28" placeholder="" value=""></div></div>
+<div class="es-row"><div class="field"><label for="an-name">Project or business name</label><input id="an-name" type="text" maxlength="40" placeholder="The Open House Project" value=""></div><div class="field"><label for="an-contact">Phone or website</label><input id="an-contact" type="text" maxlength="50" placeholder="050-0000000" value=""></div></div>
+<div class="field"><label for="an-size">Format</label><select id="an-size"><option value="story">Vertical 9:16 (status, Reels, TikTok, Shorts)</option><option value="feed">4:5 (Instagram and Facebook feed)</option><option value="square">Square 1:1</option><option value="wide">Widescreen 16:9 (YouTube, event screen)</option></select></div>
+</form>
+<canvas id="an-canvas" class="mz-canvas" width="720" height="1280" role="img" aria-label="Animation preview"></canvas>
+<p><button type="button" class="btn btn-line btn-sm" id="an-again">▶ Play from the start</button> <label class="check"><input type="checkbox" id="an-music" checked> <span>With music</span></label></p>
+<span class="mz-label" id="an-styles-l">3. Animation style</span><div class="mz-picks" id="an-styles" role="group" aria-labelledby="an-styles-l"></div>
+<span class="mz-label" id="an-pals-l">Colors</span><div class="mz-picks" id="an-pals" role="group" aria-labelledby="an-pals-l"></div>
+<span class="mz-label" id="an-icons-l">Icon</span><div class="mz-picks" id="an-icons" role="group" aria-labelledby="an-icons-l"></div><div class="field"><label for="an-logo">Have a logo? Upload it (it stays on your device)</label><input id="an-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="an-logo-x" hidden>Remove the logo</button></div><div class="field"><label for="an-logo">Have a logo? Upload it (it stays on your device)</label><input id="an-logo" type="file" accept="image/*"><button type="button" class="btn btn-line btn-sm" id="an-logo-x" hidden>Remove the logo</button></div>
+<button type="button" class="btn btn-gold mz-big" id="an-make">🎬 Create the video to download</button>
+<p class="mz-status" id="an-status" role="status"></p>
+<div id="an-done" hidden><video id="an-video" class="mz-video" controls playsinline></video>
+<div class="share-row"><button type="button" class="btn btn-gold btn-sm" id="an-share"><svg class="ic"><use href="#wa"/></svg> Share</button> <button type="button" class="btn btn-line btn-sm" id="an-dl">Download the video</button></div></div>
+<p><button type="button" class="btn btn-line btn-sm" id="an-png">Also download as an image</button></p>
+<p class="mz-label">Keep the same name and colors and continue with one click:</p><div class="mz-next"><a class="btn btn-line" href="/esek/status/en/">📱 Status to publish</a><a class="btn btn-line" href="/esek/logo/en/">✒️ Logo</a><a class="btn btn-line" href="/esek/tmunat-profil/en/">🙂 Profile picture</a><a class="btn btn-line" href="/esek/prospekt/en/">📄 Brochure</a></div>
+<p class="disclaimer">The video is created on your own device. No text and no file is sent to a server.</p>
+</div>
+<!--seo-txt-->
+<section class="k-sec seo-txt" aria-labelledby="seo-h">
+<h2 id="seo-h">Create animated videos for your project or business</h2>
+<h3>How to make an animated video for free in three steps</h3>
+<p>Making an animated video takes no software, course or designer. Choose what the video is about, pick a ready-made message or write your own, then choose a style and colors. The preview moves right away, so you see exactly what you will get. Click "Create the video", and about ten seconds later you have a video file to download or share.</p>
+<h3>Which animation styles are available</h3>
+<ul><li><b>Light rays</b> – a rotating background and a bouncing headline. Good for launching a new project or business.</li><li><b>Confetti</b> – a full celebration on screen. For an event, an invitation or a business anniversary.</li><li><b>Hearts</b> – soft and warm, for charity, donations and volunteering.</li><li><b>Rising letters</b> – letters floating up from the bottom. For a class, group study or a public appeal.</li><li><b>Sale burst</b> – rings and flashes, for when you want people to stop scrolling.</li><li><b>Starry sky</b> – calm and festive, for a greeting or a holiday.</li></ul>
+<h3>Short promo video: what to write in it</h3>
+<p>A promo video for social media should be short. This one is built in three parts, the way ads are made: three seconds of opening with a big word that catches the eye, four seconds of the message itself in short lines, and three seconds of name, call-to-action button and contact details.</p>
+<p>Write only two or three words in the opening. In the message, state one clear benefit: what the viewer gains. End with one action: call, join, order or visit the website. One message per video works better than three.</p>
+<h3>Examples of messages that work</h3>
+<ul><li>For a charity project: "Can you help?" followed by "Looking for volunteers for one hour a week", ending with "Send a message".</li><li>For a business: "Sale!" followed by "Buy 1 get 1 on everything, until Thursday only", ending with a number for orders.</li><li>For a Torah class: "Come and learn" followed by the day, time and place.</li><li>For an event: "Save the date" followed by what you are celebrating and when.</li></ul>
+<h3>Videos for WhatsApp groups and business owners</h3>
+<p>Running a group? The "WhatsApp group" category has a welcome, a meeting reminder and group rules. A short video gets more attention than a long message. Business owners will find messages for services, opening hours and sales, and can upload their logo so it appears in the video.</p>
+<h3>Where to upload the video</h3>
+<p>For WhatsApp status, Reels, TikTok and Shorts, choose the vertical format. The Instagram and Facebook feed suits 4:5. For an event screen, a presentation or YouTube, choose widescreen. You can make the same video in every format: just change the selection and create again, without retyping.</p>
+<h3>Privacy, quality and tips</h3>
+<p>The video is drawn and recorded inside your browser, so nothing is uploaded to a server. Keep the screen open while it is being prepared. Most phones and computers produce an MP4 file; some browsers produce WEBM. To get MP4, open the page in an up-to-date Chrome or Safari.</p>
+<p>The music is generated by the page itself and is not a known song, so there are no copyright issues.</p>
+<h3>Complete your project's look</h3>
+<p>After the video, make everything match: <a class="gold" href="/esek/logo/en/">Free logo maker</a>, <a class="gold" href="/esek/tmunat-profil/en/">WhatsApp profile picture</a> and<a class="gold" href="/esek/prospekt/en/">Business brochure</a> Your chosen name and colors are kept. There is also <a class="gold" href="/kelim/tochen/matzeget/">an event photo slideshow (Hebrew)</a>, <a class="gold" href="/kelim/tochen/chaye/en/">photo animation</a> and<a class="gold" href="/esek/mivtza/en/">A sale ad</a>.</p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+<h2 id="seo-faq-h">Questions and answers</h2>
+<details><summary>How do I make an animated video for free?</summary><p>Pick a category and a message, choose a style and colors, and click create. The video downloads to your phone or computer, with no sign-up and no payment.</p></details>
+<details><summary>Is there a watermark on the video?</summary><p>No. There is no watermark, no logo of ours and no limit on the number of videos.</p></details>
+<details><summary>How long does it take to make a video?</summary><p>The video is ten seconds long and recording it takes about that long. The whole process, including writing the message, takes a minute or two.</p></details>
+<details><summary>What file do I get?</summary><p>On most devices an MP4 that works with WhatsApp, Instagram and YouTube. Some browsers produce WEBM.</p></details>
+<details><summary>Do I need to install software?</summary><p>No. Everything runs in the browser on your phone or computer.</p></details>
+<details><summary>Can I write my own message?</summary><p>Yes. The ready-made messages are just a start. You can change the headline, the message, the closing button, the name and the phone number.</p></details>
+<details><summary>Can I use the video in paid ads?</summary><p>Yes. The video is yours, and the music is generated on the page, with no third-party rights.</p></details>
+</section>
+<!--/seo-txt-->
