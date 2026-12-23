@@ -1,0 +1,130 @@
+<!--meta {
+ "site": "limudim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "chaluka_fr",
+ "title": "Partage des michnayot en ligne à la mémoire d’un proche",
+ "description": "Partage des michnayot en ligne à la mémoire d’un proche : créez un tableau, envoyez le lien, chacun prend sa part. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/chaluka.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment partager les michnayot entre plusieurs personnes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Créez un tableau, cochez « Michna » et envoyez le lien. Chacun appuie sur « Donnez-moi : Michna » et reçoit le chapitre libre suivant, ou choisit un traité et un chapitre dans la liste.\"}}, {\"@type\": \"Question\", \"name\": \"Combien de traités et de chapitres comptent les six ordres de la Michna ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les six ordres comptent 63 traités et 525 chapitres, y compris Avot chapitre 6 et Bikourim chapitre 4.\"}}, {\"@type\": \"Question\", \"name\": \"Quand faut-il terminer l’étude à la mémoire d’un défunt ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On a l’usage de la terminer avant les chlochim, puis aussi avant l’azkara. Il n’y a pas d’obligation fixe : la coutume de la famille décide.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on aussi partager les téhilim et les Pirké Avot ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Un même tableau permet de cocher plusieurs types d’étude à la fois.\"}}, {\"@type\": \"Question\", \"name\": \"Comment créer un tableau de partage de l’étude ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Donnez un nom au tableau, cochez ce que vous étudiez et appuyez sur « Créer le tableau ». Vous recevez un lien unique, envoyez-le au groupe et chacun prend sa part depuis son téléphone.\"}}, {\"@type\": \"Question\", \"name\": \"Faut-il s’inscrire ou laisser un numéro ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Ni inscription ni téléphone. Vous pouvez écrire un pseudo, ou rien du tout.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il si deux personnes appuient sur la même part ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Une seule la reçoit. La répartition se fait sur le serveur, il n’y a donc pas de doublons.\"}}, {\"@type\": \"Question\", \"name\": \"Que se passe-t-il si quelqu’un a pris une part et n’a pas eu le temps de l’étudier ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Ce qui n’est pas coché « J’ai étudié » le jeudi à 20:00 retourne dans la réserve et est signalé comme urgent, pour que d’autres puissent le prendre.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on étudier une part que quelqu’un d’autre a déjà prise ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Choisissez-la dans la liste : elle compte comme étude supplémentaire sans bloquer la part.\"}}, {\"@type\": \"Question\", \"name\": \"Quand le tableau est-il remis à zéro ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Les téhilim recommencent à chaque sortie de Chabbat à minuit. La Michna, la Guemara, le Rambam et les autres études ne sont pas remis à zéro : ce qui est étudié reste coché, ce qui ne l’est pas retourne dans la réserve, et on continue jusqu’au siyoum. Une fois le cycle terminé, un nouveau cycle s’ouvre. Les tableaux créés avant le 20.12.2026 continuent d’être remis à zéro chaque semaine ; la personne qui a créé le tableau peut le passer en étude cumulative d’un clic, en bas du tableau.\"}}]}</script>",
+ "foot": "<script src=\"/assets/limudim-data-fr.js\"></script><script src=\"/assets/chaluka-fr.js\"></script><script src=\"/assets/tzav-hero-fr.js\"></script>",
+ "og_title": "Partage des michnayot et étude en commun : chacun prend sa part",
+ "priority": "0.6",
+ "crumbs": [
+  [
+   "Partage des michnayot",
+   null
+  ]
+ ],
+ "og_image": "og-chaluka.jpg"
+} -->
+<div id="ch-home">
+<h1>Partage des michnayot en ligne à la mémoire d’un proche</h1>
+<p class="ch-sub">Créez un tableau, envoyez le lien, chacun prend sa part. Et on termine ensemble.</p>
+
+<section id="ch-demo" class="ch-card" aria-label="Tableau d’exemple">
+<h2 style="margin-top:0">Voici à quoi ressemble un tableau</h2>
+<p><b>Pour la guérison de tous les malades d’Israël</b> (exemple)</p>
+<p class="ch-count"><b>84</b><span>parts prises cette semaine</span></p>
+<div class="ch-bar" role="img" aria-label="61 étudiées sur 84"><i style="width:73%"></i></div>
+<p class="ch-stats">61 étudiées · 37 participants</p>
+<button type="button" class="ch-btn big" data-demo>Donnez-moi Pirké Avot</button>
+<p id="ch-demomsg" role="status"></p>
+</section>
+
+<h2>Créez un tableau pour partager michnayot, téhilim ou Avot</h2>
+<form id="ch-new" class="ch-card">
+<label class="ch-field">Nom du tableau<input name="title_" required maxlength="60" placeholder="Par exemple : à la mémoire de mon grand-père"></label>
+<label class="ch-field">Petite phrase (facultatif)<input name="sub" maxlength="140" placeholder="Par exemple : jusqu’aux chlochim"></label>
+<label class="ch-field">Créé par (facultatif)<input name="by" maxlength="40"></label>
+<fieldset class="ch-checks"><legend>Qu’allez-vous étudier ?</legend>
+<label><input type="checkbox" id="ch-all"> Tout cocher (Tanakh, Chass, Michna et Halakha)</label>
+<details open><summary>Tanakh</summary>
+<label><input type="checkbox" name="set" value="tehillim" checked> Téhilim (150 chapitres)</label>
+<label><input type="checkbox" name="set" value="torah"> Torah (187 chapitres)</label>
+<label><input type="checkbox" name="set" value="neviim"> Prophètes, Neviim (380 chapitres)</label>
+<label><input type="checkbox" name="set" value="ketuvim"> Hagiographes, Ketouvim (362 chapitres)</label>
+</details>
+<details><summary>Chass</summary>
+<label><input type="checkbox" name="set" value="bavli"> Talmud de Babylone, page par page (2 684 pages)</label>
+</details>
+<details open><summary>Michna</summary>
+<label><input type="checkbox" name="set" value="mishnah" checked> Michna (525 chapitres)</label>
+<label><input type="checkbox" name="set" value="avot" checked> Pirké Avot (6 chapitres)</label>
+<label><input type="checkbox" name="set" value="peirush"> Commentaire de la Michna par le Rambam</label>
+</details>
+<details><summary>Halakha et Rambam</summary>
+<label><input type="checkbox" name="set" value="rambam"> Michné Torah du Rambam (1 006 chapitres)</label>
+<label><input type="checkbox" name="set" value="teshuva"> Hilkhot Techouva du Rambam</label>
+<label><input type="checkbox" name="set" value="deot"> Hilkhot Déot du Rambam</label>
+<label><input type="checkbox" name="set" value="orach"> Choulhan Aroukh, Orah Haïm (697 simanim)</label>
+<label><input type="checkbox" name="set" value="yoreh"> Choulhan Aroukh, Yoré Déa (403 simanim)</label>
+<label><input type="checkbox" name="set" value="ezer"> Choulhan Aroukh, Even Haézer (178 simanim)</label>
+<label><input type="checkbox" name="set" value="choshen"> Choulhan Aroukh, Hochen Michpat (427 simanim)</label>
+</details>
+</fieldset>
+<button type="submit" class="ch-btn big">Créer le tableau</button>
+<p id="ch-newmsg" role="alert"></p>
+</form>
+<div id="ch-mine"></div>
+
+<h2>Comment fonctionne le partage de l’étude ?</h2>
+<p>Au lieu de tenir une liste dans le groupe, de répondre « je prends le chapitre 3 », d’effacer et de tout réorganiser, vous créez un seul tableau. Chaque personne qui ouvre le lien voit combien de parts sont déjà prises, appuie sur le bouton et reçoit la part libre suivante. À côté de chaque part, un lien permet de la lire sur Sefaria : on peut étudier tout de suite, même dans le bus. Quand on a fini, on appuie sur « J’ai étudié » et le compteur de tous avance. Qui veut une part précise, par exemple un traité qu’il aime, la choisit dans la liste.</p>
+
+<h2>Partage des michnayot à la mémoire d’un défunt</h2>
+<p>Pendant la chiva, avant les chlochim ou à l’azkara, on partage les michnayot entre la famille et les amis. Indiquez le nom du défunt dans le nom du tableau, cochez « Michna » et envoyez le lien. Le partage se fait par chapitres, soit 525 chapitres de Michna au total, traité Avot compris. Si vous cherchez un programme personnel selon les lettres du nom, voyez le <a href="/limudim/ilui/fr/">générateur de michnayot à la mémoire d’un défunt</a>.</p>
+
+<h2>Partage des téhilim pour la guérison et la réussite</h2>
+<p>Vous pouvez créer un tableau pour la guérison d’un malade, pour la réussite ou pour toute bonne cause, et y partager les 150 chapitres de téhilim. Pour une lecture complète des téhilim seuls, avec des engagements de bonnes actions, il existe aussi le <a href="/kodesh/tehillim/">siyoum des téhilim par lien (en hébreu)</a>.</p>
+
+<h2>Tableau du partage des michnayot à imprimer</h2>
+<p>Les six ordres de la Michna comptent 63 traités et 525 chapitres (y compris Avot chapitre 6 et Bikourim chapitre 4). Le tableau indique chaque traité et son nombre de chapitres, pour préparer aussi le partage sur papier. Qui préfère un tableau coché sur le frigo imprime la page ; qui préfère une mise à jour automatique crée un tableau en ligne.</p>
+<table class="ch-table"><thead><tr><th scope="col">Ordre</th><th scope="col">Traités (chapitres)</th><th scope="col">Total des chapitres</th></tr></thead><tbody>
+<tr><th scope="row">Ordre Zeraïm</th><td>Berakhot (9), Péa (8), Demaï (7), Kilaïm (9), Cheviit (10), Teroumot (11), Maasserot (5), Maasser Chéni (5), Halla (4), Orla (3), Bikourim (4)</td><td>75</td></tr>
+<tr><th scope="row">Ordre Moed</th><td>Chabbat (24), Erouvin (10), Pessahim (10), Chekalim (8), Yoma (8), Soucca (5), Beitsa (5), Roch Hachana (4), Taanit (4), Méguila (4), Moed Katan (3), Haguiga (3)</td><td>88</td></tr>
+<tr><th scope="row">Ordre Nachim</th><td>Yevamot (16), Ketoubot (13), Nedarim (11), Nazir (9), Sota (9), Guittin (9), Kiddouchin (4)</td><td>71</td></tr>
+<tr><th scope="row">Ordre Nezikin</th><td>Baba Kama (10), Baba Metsia (10), Baba Batra (10), Sanhédrin (11), Makot (3), Chevouot (8), Edouyot (8), Avoda Zara (5), Avot (6), Horayot (3)</td><td>74</td></tr>
+<tr><th scope="row">Ordre Kodachim</th><td>Zevahim (14), Menahot (13), Houlin (12), Bekhorot (9), Arakhin (9), Temoura (7), Keritot (6), Meïla (6), Tamid (7), Midot (5), Kinim (3)</td><td>91</td></tr>
+<tr><th scope="row">Ordre Teharot</th><td>Kelim (30), Ohalot (18), Negaïm (14), Para (12), Teharot (10), Mikvaot (10), Nidda (10), Makhchirin (6), Zavim (5), Tevoul Yom (4), Yadaïm (4), Ouktsin (3)</td><td>126</td></tr>
+</tbody></table>
+<p><button type="button" class="ch-btn line" onclick="window.print()">Imprimer le tableau</button></p>
+
+<h2>Partage du Chass pour les chlochim et l’azkara</h2>
+<p>Avant les chlochim ou l’azkara, beaucoup ont l’usage de terminer ensemble les six ordres de la Michna. Pour y arriver à temps, mieux vaut créer le tableau quelques semaines à l’avance et envoyer le lien à toute la famille. Avec trente participants, chacun étudie en moyenne environ 18 chapitres ; avec cent, à peu près cinq. On peut prendre une part, l’étudier, la cocher et en prendre une autre. Chacun garde au maximum trois parts ouvertes à la fois, pour que le tableau ne soit pas bloqué par quelqu’un qui n’aura pas le temps d’étudier. Attention : le tableau commence une nouvelle semaine à chaque sortie de Chabbat ; pour un long siyoum d’un mois, il est donc pratique de décider à l’avance d’un ordre par semaine.</p>
+
+<h2>Partage du Chass, du Tanakh et du Rambam</h2>
+<p>Le tableau permet aussi de partager le Talmud de Babylone page par page (37 traités), le Tanakh chapitre par chapitre (Torah, Prophètes et Hagiographes), tout le Michné Torah du Rambam et les quatre parties du Choulhan Aroukh par simanim. Choisissez un traité ou un livre, puis la page ou le chapitre, ou appuyez sur le bouton pour recevoir la part libre suivante. Quand un traité ou un livre a été entièrement étudié, le tableau indique que vous l’avez terminé ensemble.</p>
+
+<h2>Étude à la mémoire d’un défunt : que choisir ?</h2>
+<p>La Michna est le choix le plus courant, car le mot michna (&lt;span lang="he" dir="rtl"&gt;משנה&lt;/span&gt;) contient les mêmes lettres que néchama, l’âme (&lt;span lang="he" dir="rtl"&gt;נשמה&lt;/span&gt;). Qui a du mal avec la Michna peut prendre un chapitre de téhilim ou de Pirké Avot : tous deux sont courts et conviennent aussi aux enfants. Les plus avancés peuvent ajouter les Hilkhot Techouva et les Hilkhot Déot du Rambam, ainsi que son commentaire de la Michna. Chaque part s’ouvre sur Sefaria, texte complet et gratuit : pas besoin d’avoir le livre chez soi. À la fin de l’étude, on a l’usage de dire « pour l’élévation de l’âme de » suivi du nom du défunt et de celui de sa mère ou de son père, chaque communauté selon sa coutume.</p>
+
+<h2>Partage des chapitres de téhilim en groupe</h2>
+<p>Les 150 chapitres de téhilim se partagent bien même dans un petit groupe : 30 personnes prennent chacune cinq chapitres. On peut réunir téhilim et Michna sur le même tableau, chacun prenant ce qui lui convient. Pour les téhilim seuls, avec le suivi des 150 chapitres et des bonnes actions, il existe le <a href="/kodesh/tehillim/">siyoum des téhilim par lien (en hébreu)</a>.</p>
+
+<h2>Partage des Pirké Avot</h2>
+<p>Les six chapitres des Pirké Avot sont le partage le plus facile pour commencer. Chacun prend un chapitre, le lit en quelques minutes et le coche. Dès que les six chapitres sont pris, un nouveau cycle s’ouvre et le compteur continue de monter.</p>
+
+<h2>Les règles qui gardent le tableau en ordre</h2>
+<h3>Semaine et cycle</h3>
+<p>La semaine commence le dimanche et se termine à la sortie de Chabbat à minuit, heure d’Israël. Les téhilim recommencent alors à zéro. Pour les autres études, les coches restent, et la barre de progression montre ce qui est étudié et ce qui reste jusqu’au siyoum. Le même lien sert semaine après semaine.</p>
+<h3>Parts non étudiées</h3>
+<p>Le jeudi à 20:00, toute part prise et non cochée « J’ai étudié » retourne dans la réserve et est signalée comme urgente. La personne qui prend une part ensuite la reçoit en priorité.</p>
+<h3>Confidentialité</h3>
+<p>Le tableau ne conserve que ce que vous avez choisi d’écrire : son nom, un pseudo et ce qui a été étudié. Pas de téléphone et pas d’inscription. Vous pouvez effacer votre pseudo et vos parts d’un clic, et la personne qui a créé le tableau peut le supprimer entièrement. Un tableau resté intact pendant six mois est supprimé automatiquement.</p>
+
+<h2>Étude hebdomadaire en groupe</h2>
+<p>Un seul tableau sert au groupe toute la semaine ; à chaque sortie de Chabbat, une nouvelle semaine de téhilim commence, tandis que la Michna et la Guemara continuent là où vous vous êtes arrêtés. Cela convient à une classe, une synagogue, des amis de yechiva ou une famille. Pour un partage fixe et égal par noms, il existe l’ <a href="/limudim/kvutza/fr/">étude partagée en groupe</a>, et pour le suivi d’une havrouta, <a href="/limudim/siyum-masechet/fr/">le tableau de siyoum d’un traité</a>.</p>
+
+<h2>Questions fréquentes</h2>
+<details class="ch-q"><summary>Comment partager les michnayot entre plusieurs personnes ?</summary><p>Créez un tableau, cochez « Michna » et envoyez le lien. Chacun appuie sur « Donnez-moi : Michna » et reçoit le chapitre libre suivant, ou choisit un traité et un chapitre dans la liste.</p></details>
+<details class="ch-q"><summary>Combien de traités et de chapitres comptent les six ordres de la Michna ?</summary><p>Les six ordres comptent 63 traités et 525 chapitres, y compris Avot chapitre 6 et Bikourim chapitre 4.</p></details>
+<details class="ch-q"><summary>Quand faut-il terminer l’étude à la mémoire d’un défunt ?</summary><p>On a l’usage de la terminer avant les chlochim, puis aussi avant l’azkara. Il n’y a pas d’obligation fixe : la coutume de la famille décide.</p></details>
+<details class="ch-q"><summary>Peut-on aussi partager les téhilim et les Pirké Avot ?</summary><p>Oui. Un même tableau permet de cocher plusieurs types d’étude à la fois.</p></details>
+<details class="ch-q"><summary>Comment créer un tableau de partage de l’étude ?</summary><p>Donnez un nom au tableau, cochez ce que vous étudiez et appuyez sur « Créer le tableau ». Vous recevez un lien unique, envoyez-le au groupe et chacun prend sa part depuis son téléphone.</p></details>
+<details class="ch-q"><summary>Faut-il s’inscrire ou laisser un numéro ?</summary><p>Non. Ni inscription ni téléphone. Vous pouvez écrire un pseudo, ou rien du tout.</p></details>
+<details class="ch-q"><summary>Que se passe-t-il si deux personnes appuient sur la même part ?</summary><p>Une seule la reçoit. La répartition se fait sur le serveur, il n’y a donc pas de doublons.</p></details>
+<details class="ch-q"><summary>Que se passe-t-il si quelqu’un a pris une part et n’a pas eu le temps de l’étudier ?</summary><p>Ce qui n’est pas coché « J’ai étudié » le jeudi à 20:00 retourne dans la réserve et est signalé comme urgent, pour que d’autres puissent le prendre.</p></details>
+<details class="ch-q"><summary>Peut-on étudier une part que quelqu’un d’autre a déjà prise ?</summary><p>Oui. Choisissez-la dans la liste : elle compte comme étude supplémentaire sans bloquer la part.</p></details>
+<details class="ch-q"><summary>Quand le tableau est-il remis à zéro ?</summary><p>Les téhilim recommencent à chaque sortie de Chabbat à minuit. La Michna, la Guemara, le Rambam et les autres études ne sont pas remis à zéro : ce qui est étudié reste coché, ce qui ne l’est pas retourne dans la réserve, et on continue jusqu’au siyoum. Une fois le cycle terminé, un nouveau cycle s’ouvre. Les tableaux créés avant le 20.12.2026 continuent d’être remis à zéro chaque semaine ; la personne qui a créé le tableau peut le passer en étude cumulative d’un clic, en bas du tableau.</p></details>
+<p class="ch-fine">Gratuit, sans limite, sans inscription, sans publicité. Créé avec l’outil gratuit de <a href="https://hakelim.com/kelim/">hakelim.com</a></p>
+</div>
+<div id="ch-app" hidden></div>

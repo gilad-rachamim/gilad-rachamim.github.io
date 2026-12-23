@@ -1,0 +1,81 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "limudim_sdarot_fr",
+ "title": "Suite arithmétique et géométrique : calculez en 1 s",
+ "description": "Suite arithmétique et géométrique : calculez le terme général, la somme de n termes et la somme infinie, avec formule et méthode. Gratuit, sans inscription.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Quelle est la différence entre suite arithmétique et géométrique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Dans une suite arithmétique, on ajoute à chaque étape un nombre constant ; dans une suite géométrique, on multiplie par un nombre constant.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la formule du terme général d’une suite arithmétique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"aₙ = a₁ + (n - 1)d.\"}}, {\"@type\": \"Question\", \"name\": \"Quelle est la formule de la somme d’une suite géométrique ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"a₁(qⁿ - 1)/(q - 1), lorsque q est différent de 1.\"}}, {\"@type\": \"Question\", \"name\": \"Quand une suite infinie a-t-elle une somme ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Seulement pour une suite géométrique dont la raison est inférieure à 1 en valeur absolue.\"}}, {\"@type\": \"Question\", \"name\": \"Comment trouver la raison à partir de deux termes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"On divise la différence entre les termes par le nombre de pas qui les séparent.\"}}, {\"@type\": \"Question\", \"name\": \"La raison peut-elle être négative ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, les signes des termes alternent alors.\"}}, {\"@type\": \"Question\", \"name\": \"La calculatrice est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui, sans inscription, sans publicité et sans limite.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal20-fr.js\" defer></script>",
+ "og_title": "Suite arithmétique et géométrique : calculez en 1 s",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Outils d’étude en ligne : cartes mémoire, examens et Tanakh | Les outils de Gilad Rachamim",
+   "/limudim/fr/"
+  ],
+  [
+   "Suites arithmétiques et géométriques",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Suite arithmétique et géométrique : calculatrice</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet bénévole : gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils offerts.</p>
+  <p class="sub">Choisissez le type de suite et saisissez le premier terme. Dans l’exemple : 2, 5, 8 et ainsi de suite, et le dixième terme vaut 29.</p>
+</header>
+
+<section class="k-sec g17" data-g20="series">
+  <div class="g17-f"><label>Type de suite <select data-mode><option value="ar">Suite arithmétique</option><option value="geo">Suite géométrique</option></select></label></div>
+  <div class="g17-f"><label>Premier terme a₁ <input type="number" step="any" inputmode="decimal" data-a1 value="2" ></label><label data-pane="ar">Raison d <input type="number" step="any" inputmode="decimal" data-d value="3"></label><label data-pane="geo" hidden>Raison q <input type="number" step="any" inputmode="decimal" data-q value="2"></label><label>Rang du terme n <input type="number" step="any" inputmode="decimal" data-n value="10" ></label></div>
+  <div class="g17-out" data-out aria-live="polite"></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Qu’est-ce qu’une suite ?</h2>
+  <p>Une suite est une liste de nombres dans un ordre fixe, où chaque terme a sa place : premier, deuxième, troisième, et ainsi de suite. On note aₙ le terme de rang n. À l’école, on rencontre surtout deux familles : la suite arithmétique, où l’on ajoute à chaque étape le même nombre, et la suite géométrique, où l’on multiplie à chaque étape par le même nombre.</p>
+<h2>Comment utiliser l’outil</h2>
+  <p>Choisissez le type de suite, saisissez le premier terme, la raison, puis le rang du terme qui vous intéresse. Vous obtenez le terme lui-même, la somme de tous les termes jusqu’à lui, les formules après substitution des valeurs et la liste des premiers termes. Les nombres négatifs et décimaux sont acceptés, et n est un entier allant jusqu’à dix mille.</p>
+<h2>Suite arithmétique</h2>
+  <p>Dans une suite arithmétique, la différence entre deux termes consécutifs est constante : c’est la raison, notée d. La suite 2, 5, 8, 11 en est un exemple avec d égal à 3. Si la raison est positive, la suite est croissante ; si elle est négative, décroissante ; si elle est nulle, tous les termes sont égaux. La formule du terme général est aₙ = a₁ + (n - 1)d.</p>
+<h2>Somme d’une suite arithmétique</h2>
+  <p>La somme des n premiers termes vaut n fois la moyenne du premier et du dernier terme : Sₙ = n(a₁ + aₙ)/2. On raconte que Gauss, encore enfant, a additionné ainsi tous les nombres de 1 à 100 : 100 fois 101 divisé par 2, soit 5 050. L’idée est d’associer le premier au dernier, le deuxième à l’avant-dernier, et l’on obtient des paires de même somme.</p>
+<h2>Suite géométrique</h2>
+  <p>Dans une suite géométrique, le rapport entre chaque terme et le précédent est constant : on l’appelle la raison et on la note q. Par exemple 3, 6, 12, 24 avec q égal à 2. Si q est supérieur à 1, la suite croît rapidement ; s’il est compris entre 0 et 1, elle tend vers zéro ; et s’il est négatif, les signes alternent. La formule du terme général est aₙ = a₁·qⁿ⁻¹.</p>
+<h2>Somme d’une suite géométrique</h2>
+  <p>Lorsque q est différent de 1, la somme des n termes vaut a₁(qⁿ - 1)/(q - 1). Lorsque q vaut 1, tous les termes sont égaux et la somme est simplement n fois a₁. Quand la valeur absolue de q est inférieure à 1, on peut additionner une infinité de termes et obtenir une somme finie : a₁ divisé par (1 moins q). L’outil ajoute automatiquement cette somme infinie quand elle existe.</p>
+<h2>Comment reconnaître le type de suite</h2>
+  <p>Soustrayez les termes consécutifs : si les différences sont égales, la suite est arithmétique. Sinon, divisez chaque terme par le précédent : si les quotients sont égaux, elle est géométrique. Si aucun des deux ne convient, il s’agit peut-être d’une autre suite, par exemple les carrés ou la suite de Fibonacci. Il faut vérifier au moins trois nombres, et de préférence quatre.</p>
+<h2>Trouver la raison</h2>
+  <p>Si l’on connaît deux termes, on peut reconstituer la suite. Pour une suite arithmétique, d est égal à la différence des termes divisée par l’écart de rang : si le troisième terme est 10 et le septième 22, alors d vaut 12 divisé par 4, soit 3. Pour une suite géométrique, on divise les termes puis on extrait la racine correspondant à l’écart. On remonte ensuite pour trouver a₁.</p>
+<h2>Exemples de la vie courante</h2>
+  <p>Épargner la même somme chaque mois crée une suite arithmétique : en mettant de côté 200 ₪ par mois, on a 4 800 ₪ au bout de 24 mois. Les intérêts composés créent une suite géométrique : 1 000 ₪ à 4 % d’intérêt sont multipliés par 1,04 chaque année. Des moitiés de plus en plus petites, comme une balle qui rebondit à la moitié de sa hauteur, forment aussi une suite géométrique à somme finie.</p>
+<h2>Suite définie par récurrence</h2>
+  <p>On définit parfois une suite ainsi : a₁ est donné, avec la règle a(n+1) = aₙ + 5, ou a(n+1) = 2aₙ. La première est arithmétique, la seconde géométrique. Quand la règle combine multiplication et addition, par exemple 2aₙ + 1, la suite n’appartient à aucune des deux familles, et l’on définit généralement une suite auxiliaire qui la rend géométrique.</p>
+<h2>Problèmes rédigés sur les suites</h2>
+  <p>Dans les problèmes rédigés, identifiez d’abord la nature du changement : un ajout constant donne une suite arithmétique, un changement en pourcentage ou un coefficient multiplicateur donne une suite géométrique. Par exemple, une salle compte 20 chaises au premier rang, et chaque rang suivant en a 2 de plus. Combien de chaises y a-t-il sur 15 rangs ? C’est une suite arithmétique avec a₁ égal à 20 et d égal à 2, et la somme vaut 510.</p>
+<h2>Comment trouver n</h2>
+  <p>On connaît parfois la somme ou un terme, et l’on demande combien il y a de termes. Pour une suite arithmétique, on remplace dans la formule et l’on obtient une équation du premier ou du second degré en n, dont on ne retient que la solution entière et positive. Pour une suite géométrique, on obtient une équation où n est en exposant, que l’on résout par essais de puissances ou avec un logarithme.</p>
+<h2>La moyenne entre deux termes</h2>
+  <p>Dans une suite arithmétique, chaque terme autre que le premier et le dernier est la moyenne de ses deux voisins. Dans une suite géométrique à termes positifs, c’est leur moyenne géométrique, c’est-à-dire la racine de leur produit. Si les trois nombres 4, x et 16 forment une suite géométrique positive, alors x est la racine de 64, soit 8, alors que dans une suite arithmétique x vaudrait 10.</p>
+<h2>La notation sigma</h2>
+  <p>En mathématiques, on écrit une somme de termes avec la lettre grecque sigma. Sous la lettre, on indique où commence le compteur, au-dessus où il s’arrête, et à côté l’expression du terme. Ce n’est qu’une écriture abrégée ; le calcul se fait avec les mêmes formules de somme que ci-dessus.</p>
+<h2>Les erreurs fréquentes</h2>
+  <p>Les erreurs à éviter : oublier de soustraire 1 dans la formule du terme général et écrire n au lieu de n - 1 ; confondre le terme et la somme ; utiliser la formule géométrique pour une raison égale à 1, alors que le dénominateur est nul ; et additionner une suite géométrique infinie dont la raison n’est pas inférieure à 1 en valeur absolue, qui n’a pas de somme.</p>
+<h2>Autres outils</h2>
+  <p><a class="gold" href="/limudim/fr/">Tous les outils d’étude</a> · <a class="gold" href="/limudim/chazakot/">Puissances (en hébreu)</a> · <a class="gold" href="/limudim/mishvaa-ribuit/fr/">Équation du second degré</a> · <a class="gold" href="/limudim/chatzyon/fr/">Médiane et moyenne</a> · <a class="gold" href="/limudim/shvarim/fr/">Fractions</a> · <a class="gold" href="/limudim/matematika/">Mathématiques (en hébreu)</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Quelle est la différence entre suite arithmétique et géométrique ?</summary><p>Dans une suite arithmétique, on ajoute à chaque étape un nombre constant ; dans une suite géométrique, on multiplie par un nombre constant.</p></details>
+  <details><summary>Quelle est la formule du terme général d’une suite arithmétique ?</summary><p>aₙ = a₁ + (n - 1)d.</p></details>
+  <details><summary>Quelle est la formule de la somme d’une suite géométrique ?</summary><p>a₁(qⁿ - 1)/(q - 1), lorsque q est différent de 1.</p></details>
+  <details><summary>Quand une suite infinie a-t-elle une somme ?</summary><p>Seulement pour une suite géométrique dont la raison est inférieure à 1 en valeur absolue.</p></details>
+  <details><summary>Comment trouver la raison à partir de deux termes ?</summary><p>On divise la différence entre les termes par le nombre de pas qui les séparent.</p></details>
+  <details><summary>La raison peut-elle être négative ?</summary><p>Oui, les signes des termes alternent alors.</p></details>
+  <details><summary>La calculatrice est-elle gratuite ?</summary><p>Oui, sans inscription, sans publicité et sans limite.</p></details>
+</section>
+<!--/seo-txt-->

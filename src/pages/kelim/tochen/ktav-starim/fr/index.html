@@ -1,0 +1,70 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "tochen_ktav_starim_fr",
+ "title": "Code secret en hébreu : chiffrez un message en un clic | Les outils de Gilad Rachamim",
+ "description": "Code secret en hébreu : chiffrez avec atbash, César, nombres ou écriture inversée. Gratuit, sans inscription et sans publicité.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal17.css\"><link rel=\"stylesheet\" href=\"/assets/gal25.css\"><link rel=\"stylesheet\" href=\"/assets/gal28.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment écrire un code secret ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Écrivez le message dans la case, choisissez un code et copiez le résultat.\"}}, {\"@type\": \"Question\", \"name\": \"Comment déchiffrer un message ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Collez-le, choisissez le même code et, pour César et les nombres, cliquez sur « Déchiffrer ».\"}}, {\"@type\": \"Question\", \"name\": \"Qu’est-ce que l’atbash ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Un code qui remplace א par ת, ב par ש, et ainsi de suite.\"}}, {\"@type\": \"Question\", \"name\": \"Est-ce sécurisé ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Ce sont des codes pour jouer, faciles à casser.\"}}, {\"@type\": \"Question\", \"name\": \"Le message est-il envoyé à un serveur ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le chiffrement se fait sur votre appareil.\"}}, {\"@type\": \"Question\", \"name\": \"Combien ça coûte ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Rien. Sans limite, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal28-fr.js\" defer></script>",
+ "og_title": "Code secret en hébreu : chiffrez un message en un clic | Les outils de Gilad Rachamim",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Création de contenu",
+   "/kelim/tochen/fr/"
+  ],
+  [
+   "Codes secrets",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Code secret : chiffrer et déchiffrer en hébreu</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet bénévole : gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils offerts.</p>
+  <p class="sub">Écrivez un message en hébreu, choisissez un code et obtenez un texte secret à envoyer. Vous pouvez aussi déchiffrer un message reçu.</p>
+</header>
+
+<section class="k-sec g17" data-g28="starim">
+  <label for="ks-q"><b>Votre texte (en hébreu)</b></label>
+  <textarea id="ks-q" class="g25-in" data-q rows="3" autocomplete="off">נפגשים אחרי בית הספר</textarea>
+  <div class="g25-chips" role="group" aria-label="Type de code"><button type="button" data-m="atbash" aria-pressed="true">Atbash</button><button type="button" data-m="caesar" aria-pressed="false">Code de César</button><button type="button" data-m="nums" aria-pressed="false">Lettres en nombres</button><button type="button" data-m="mirror" aria-pressed="false">Écriture inversée</button></div>
+  <div data-dirs hidden><div class="g25-chips" role="group" aria-label="Orientation"><button type="button" data-dir="enc" aria-pressed="true">Chiffrer</button><button type="button" data-dir="dec" aria-pressed="false">Déchiffrer</button></div></div>
+  <p data-shift hidden><label>Décalage : <output>3</output> lettres <input type="range" min="1" max="21" value="3" aria-label="Nombre de lettres de décalage"></label></p>
+  <p><b>Résultat :</b></p>
+  <div class="g25-res g28-out" data-res role="status"></div>
+  <div class="g25-chips no-print"><button type="button" data-copy>Copier</button><button type="button" data-wa>Envoyer par WhatsApp</button></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Clé du code atbash</h2>
+  <div class="g25-res g28-key"><p><b>א</b> ← ת</p><p><b>ב</b> ← ש</p><p><b>ג</b> ← ר</p><p><b>ד</b> ← ק</p><p><b>ה</b> ← צ</p><p><b>et</b> ← פ</p><p><b>ז</b> ← ע</p><p><b>ח</b> ← ס</p><p><b>ט</b> ← נ</p><p><b>י</b> ← מ</p><p><b>כ</b> ← ל</p></div>
+  <p>Le tableau fonctionne dans les deux sens : א devient ת, et ת devient א.</p>
+<h2>Qu’est-ce qu’un code secret ?</h2>
+  <p>Un code secret est une façon d’écrire un message pour que seul celui qui connaît la règle puisse le lire. La règle s’appelle la clé. Les enfants s’en servent pour jouer aux espions, les animateurs pour les énigmes et les jeux de piste, et les enseignants pour faire apprendre l’ordre de l’alphabet hébraïque.</p>
+<h2>Le code atbash</h2>
+  <p>Avec l’atbash, la première lettre est remplacée par la dernière, la deuxième par l’avant-dernière, et ainsi de suite : א-ת, ב-ש, ג-ר, ד-ק. Ce code apparaît déjà dans la Bible, par exemple « Chéchakh » dans le livre de Jérémie, interprété comme « Babel » (Babylone). La même opération chiffre et déchiffre.</p>
+<h2>Code de César</h2>
+  <p>Avec le code de César, chaque lettre est décalée d’un nombre fixe de places dans l’alphabet hébraïque. Avec un décalage de 3, א devient ד et ת revient à ג. Celui qui reçoit le message doit connaître ce nombre : il choisit « Déchiffrer » et place le curseur sur la même valeur.</p>
+<h2>Lettres en nombres</h2>
+  <p>Chaque lettre reçoit son rang dans l’alphabet hébraïque : א=1, ב=2, jusqu’à ת=22. Les lettres sont séparées par un trait d’union et les mots par un double espace. Cela diffère de la<a class="gold" href="/kodesh/gimatria/fr/">guématria</a>, où le youd vaut 10 et le qof vaut 100.</p>
+<h2>Écriture inversée</h2>
+  <p>Écrivez chaque ligne de la fin au début. C’est le code le plus facile, adapté aux jeunes enfants qui viennent d’apprendre à lire. On peut aussi le lire face à un miroir si l’on écrit à la main. Et si le mot reste identique, vous avez trouvé un <a class="gold" href="/kelim/tochen/palindrom/">palindrome (en hébreu)</a>.</p>
+<h2>Idées de jeu</h2>
+  <p>Divisez le groupe en deux : chaque camp chiffre un indice sur l’endroit où un trésor est caché, et l’autre le déchiffre contre la montre. Vous pouvez envoyer le message chiffré par WhatsApp et ne révéler le type de code qu’après quelques minutes. C’est un code pour jouer, pas pour protéger des informations sensibles.</p>
+<h2>Autres outils</h2>
+  <p><a class="gold" href="/kelim/tochen/palindrom/">palindrome (en hébreu)</a> · <a class="gold" href="/kodesh/gimatria/fr/">guématria</a> · <a class="gold" href="/limudim/sulam-nechashim/fr/">Serpents et échelles</a> · <a class="gold" href="/kelim/tochen/akrostichon/en/">Acrostiche (en anglais)</a> · <a class="gold" href="/kelim/tochen/rashei-tevot/">Initiales et abréviations (en hébreu)</a> · <a class="gold" href="/kelim/tochen/fr/">Outils de texte</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment écrire un code secret ?</summary><p>Écrivez le message dans la case, choisissez un code et copiez le résultat.</p></details>
+  <details><summary>Comment déchiffrer un message ?</summary><p>Collez-le, choisissez le même code et, pour César et les nombres, cliquez sur « Déchiffrer ».</p></details>
+  <details><summary>Qu’est-ce que l’atbash ?</summary><p>Un code qui remplace א par ת, ב par ש, et ainsi de suite.</p></details>
+  <details><summary>Est-ce sécurisé ?</summary><p>Non. Ce sont des codes pour jouer, faciles à casser.</p></details>
+  <details><summary>Le message est-il envoyé à un serveur ?</summary><p>Non. Le chiffrement se fait sur votre appareil.</p></details>
+  <details><summary>Combien ça coûte ?</summary><p>Rien. Sans limite, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->

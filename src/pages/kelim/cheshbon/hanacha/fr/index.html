@@ -1,0 +1,59 @@
+<!--meta {
+ "site": "kelim",
+ "nav": "tchumim",
+ "lang": "fr",
+ "crumb_root": "Outils gratuits",
+ "tool": "cheshbon_hanacha_fr",
+ "title": "Calcul remise : le prix après réduction en 1 seconde",
+ "description": "Calcul remise : obtenez le prix après réduction et le pourcentage économisé. Prix d’origine, double remise, 1+1 et tableau complet.",
+ "head": "<link rel=\"stylesheet\" href=\"/assets/seo-txt.css\"><link rel=\"stylesheet\" href=\"/assets/gal39.css\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Comment calculer une remise de 20 % ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Multipliez le prix par 0,8. Sur 150 ₪, on paie 120 ₪.\"}}, {\"@type\": \"Question\", \"name\": \"Comment retrouver le prix avant la remise ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Divisez le prix payé par la part qui reste. Après 25 % de remise, divisez par 0,75.\"}}, {\"@type\": \"Question\", \"name\": \"Une remise de 50 % puis de 50 %, est-ce gratuit ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. La seconde remise porte sur la moitié restante : on paie donc un quart du prix.\"}}, {\"@type\": \"Question\", \"name\": \"Peut-on saisir des centimes ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Vous pouvez écrire 49.90, avec un point ou une virgule décimale.\"}}, {\"@type\": \"Question\", \"name\": \"La calculatrice convient-elle aussi à la TVA ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"La calculatrice est prévue pour les remises uniquement, pas pour ajouter la TVA à un prix.\"}}, {\"@type\": \"Question\", \"name\": \"Les données sont-elles enregistrées ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Non. Le calcul se fait sur votre appareil et aucun nombre n’est envoyé.\"}}, {\"@type\": \"Question\", \"name\": \"La calculatrice est-elle gratuite ?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Oui. Gratuite, sans limite, sans inscription et sans publicité.\"}}]}</script>",
+ "foot": "<script src=\"/assets/gal39-fr.js\" defer></script>",
+ "og_title": "Calcul remise : le prix après réduction en 1 seconde",
+ "priority": "0.8",
+ "crumbs": [
+  [
+   "Comptables et conseillers fiscaux",
+   "/kelim/cheshbon/fr/"
+  ],
+  [
+   "Calcul remise",
+   null
+  ]
+ ]
+} -->
+<header class="k-hero">
+  <h1>Calcul remise</h1>
+  <p class="chesed-line" style="background:#0a5cff;color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;margin:10px 0;text-align:center">Un projet bénévole : gratuit, sans limite, sans inscription, sans publicité. Et des centaines d’autres outils offerts.</p>
+  <p class="sub">Saisissez un prix et un pourcentage, et la réponse s’affiche aussitôt.</p>
+</header>
+
+<section class="k-sec g39" data-g39="hanacha">
+<div class="g39-card"><div class="g39-btns" role="group" aria-label="Que calculer ?"><button type="button" class="g39-b" data-g39-tab="after" aria-pressed="true">Prix après remise</button><button type="button" class="g39-b" data-g39-tab="pct" aria-pressed="false">Quel pourcentage de remise ?</button><button type="button" class="g39-b" data-g39-tab="before" aria-pressed="false">Prix avant remise</button><button type="button" class="g39-b" data-g39-tab="double" aria-pressed="false">Double remise</button><button type="button" class="g39-b" data-g39-tab="deals" aria-pressed="false">Promotions</button></div><div data-g39-panel="after"><div class="g39-fields"><label class="g39-f">Prix (₪)<input class="g39-in" data-g39-in="price" type="text" inputmode="decimal" value="200"></label><label class="g39-f">Remise (%)<input class="g39-in" data-g39-in="pct" type="text" inputmode="decimal" value="30"></label></div><p class="g39-big" data-g39-out aria-live="polite">À payer : 140 ₪<small>Vous économisez 60 ₪</small></p></div><div data-g39-panel="pct" hidden><div class="g39-fields"><label class="g39-f">Prix avant (₪)<input class="g39-in" data-g39-in="was" type="text" inputmode="decimal" value="250"></label><label class="g39-f">Prix après (₪)<input class="g39-in" data-g39-in="now" type="text" inputmode="decimal" value="175"></label></div><p class="g39-big" data-g39-out aria-live="polite"></p></div><div data-g39-panel="before" hidden><div class="g39-fields"><label class="g39-f">Prix après remise (₪)<input class="g39-in" data-g39-in="paid" type="text" inputmode="decimal" value="140"></label><label class="g39-f">Remise (%)<input class="g39-in" data-g39-in="bpct" type="text" inputmode="decimal" value="30"></label></div><p class="g39-big" data-g39-out aria-live="polite"></p></div><div data-g39-panel="double" hidden><div class="g39-fields"><label class="g39-f">Prix (₪)<input class="g39-in" data-g39-in="dprice" type="text" inputmode="decimal" value="200"></label><label class="g39-f">Première remise (%)<input class="g39-in" data-g39-in="p1" type="text" inputmode="decimal" value="30"></label><label class="g39-f">Deuxième remise (%)<input class="g39-in" data-g39-in="p2" type="text" inputmode="decimal" value="10"></label></div><p class="g39-big" data-g39-out aria-live="polite"></p></div><div data-g39-panel="deals" hidden><div class="g39-fields"><label class="g39-f">Prix unitaire (₪)<input class="g39-in" data-g39-in="unit" type="text" inputmode="decimal" value="40"></label><label class="g39-f">Les trois articles pour (₪)<input class="g39-in" data-g39-in="three" type="text" inputmode="decimal" value="100"></label></div><p class="g39-big" data-g39-out aria-live="polite"></p></div><div data-g39-tablebox><p class="g39-label">Tableau des remises pour le prix <b data-g39-tprice>200</b> ₪</p><table class="g39-t"><thead><tr><th>Remise</th><th>À payer</th><th>Économie</th></tr></thead><tbody data-g39-tbody><tr><td>5%</td><td>190 ₪</td><td>10 ₪</td></tr><tr><td>10%</td><td>180 ₪</td><td>20 ₪</td></tr><tr><td>15%</td><td>170 ₪</td><td>30 ₪</td></tr><tr><td>20%</td><td>160 ₪</td><td>40 ₪</td></tr><tr><td>25%</td><td>150 ₪</td><td>50 ₪</td></tr><tr><td>30%</td><td>140 ₪</td><td>60 ₪</td></tr><tr><td>35%</td><td>130 ₪</td><td>70 ₪</td></tr><tr><td>40%</td><td>120 ₪</td><td>80 ₪</td></tr><tr><td>45%</td><td>110 ₪</td><td>90 ₪</td></tr><tr><td>50%</td><td>100 ₪</td><td>100 ₪</td></tr><tr><td>55%</td><td>90 ₪</td><td>110 ₪</td></tr><tr><td>60%</td><td>80 ₪</td><td>120 ₪</td></tr><tr><td>65%</td><td>70 ₪</td><td>130 ₪</td></tr><tr><td>70%</td><td>60 ₪</td><td>140 ₪</td></tr></tbody></table></div></div>
+</section>
+
+<!--seo-txt-->
+<section class="k-sec seo-txt">
+<h2>Calcul du pourcentage de remise</h2>
+  <p>Pour savoir quel pourcentage de remise vous avez obtenu, soustrayez le nouveau prix de l’ancien, divisez par l’ancien prix et multipliez par 100. Par exemple, un article qui coûtait 250 ₪ et qui coûte maintenant 175 ₪ : la différence est de 75 ₪, divisée par 250, soit 30 % de remise. Dans l’onglet « Quel pourcentage de remise ? », le calcul s’affiche pendant que vous tapez.</p><p>Attention : on divise toujours par l’ancien prix. Si vous divisez par le nouveau prix, vous obtiendrez un chiffre trop grand.</p>
+<h2>Prix après remise</h2>
+  <p>Multipliez le prix par la part qui reste à payer. Avec 30 % de remise, il reste 70 %, donc 200 fois 0,7 font 140 ₪. Il y a aussi le calcul inverse : si l’on sait que l’on paie 140 ₪ après 30 % de remise, on divise 140 par 0,7 et l’on découvre que le prix d’origine était de 200 ₪. Une erreur fréquente consiste à ajouter 30 % à 140 et à obtenir 182 ₪, ce qui est faux.</p><table class="g36-table"><tr><th scope="col">Prix</th><th scope="col">10%</th><th scope="col">20%</th><th scope="col">30%</th><th scope="col">50%</th></tr><tr><td>50 ₪</td><td>45 ₪</td><td>40 ₪</td><td>35 ₪</td><td>25 ₪</td></tr><tr><td>100 ₪</td><td>90 ₪</td><td>80 ₪</td><td>70 ₪</td><td>50 ₪</td></tr><tr><td>150 ₪</td><td>135 ₪</td><td>120 ₪</td><td>105 ₪</td><td>75 ₪</td></tr><tr><td>300 ₪</td><td>270 ₪</td><td>240 ₪</td><td>210 ₪</td><td>150 ₪</td></tr><tr><td>500 ₪</td><td>450 ₪</td><td>400 ₪</td><td>350 ₪</td><td>250 ₪</td></tr></table>
+<h2>Double remise : pourquoi 30 % puis 10 % ne font pas 40 %</h2>
+  <p>Quand on obtient 30 % de remise et 10 % de plus à la caisse, la seconde remise est calculée sur le prix déjà réduit. Sur 200 ₪, on paie d’abord 140 ₪, puis 10 % de moins, soit 126 ₪. La remise totale est de 37 % et non de 40 %. L’ordre ne change rien : 10 % puis 30 % donnent le même prix.</p>
+<h2>1+1, le deuxième à moitié prix et les lots de 3</h2>
+  <ul><li>1+1 : on en paie un et on en reçoit deux. Quand les deux articles ont le même prix, c’est 50 % de remise, mais seulement si l’on a vraiment besoin des deux.</li><li>Le deuxième à moitié prix : pour deux, on en paie un et demi, soit 25 % de remise sur la paire.</li><li>3 pour X : divisez le prix total par 3 et comparez au prix d’un article seul. Trois articles pour 100 ₪ alors qu’un seul coûte 40 ₪, cela représente environ 17 % de remise.</li></ul><p>Les magasins posent parfois des conditions : par exemple, c’est le moins cher des deux qui est offert, ou la promotion ne vaut que sur certains articles. Lisez bien l’affiche et vérifiez le ticket.</p>
+<h2>Avant d’acheter en promotion</h2>
+  <p>Un grand pourcentage sur l’affiche ne signifie pas toujours un bon prix. Vérifiez ce que vous paierez réellement, comparez le prix à l’unité entre des emballages de tailles différentes et demandez-vous si vous utiliserez vraiment toute la quantité. Si la promotion indique « jusqu’à 70 % de remise », il se peut que seuls certains articles soient réduits à ce taux. Pensez à vérifier le ticket à la caisse.</p>
+<h2>D’autres calculatrices utiles</h2>
+  <p><a class="gold" href="/limudim/machshevon/fr/">Calculatrice</a> · <a class="gold" href="/kelim/cheshbon/yamim-bein-taarichim/fr/">Jours entre deux dates</a> · <a class="gold" href="/kelim/cheshbon/midot-naalayim/fr/">Pointures de chaussures</a> · <a class="gold" href="/kelim/cheshbon/hamara/midot/fr/">Convertisseur d’unités</a> · <a class="gold" href="/limudim/luach-hakefel/hadpasa/">Table de multiplication à imprimer (en hébreu)</a> · <a class="gold" href="/kelim/cheshbon/fr/">Tous les outils de calcul</a></p>
+</section>
+<section class="k-sec seo-faq" aria-labelledby="seo-faq-h">
+  <h2 id="seo-faq-h">Questions fréquentes</h2>
+  <details><summary>Comment calculer une remise de 20 % ?</summary><p>Multipliez le prix par 0,8. Sur 150 ₪, on paie 120 ₪.</p></details>
+  <details><summary>Comment retrouver le prix avant la remise ?</summary><p>Divisez le prix payé par la part qui reste. Après 25 % de remise, divisez par 0,75.</p></details>
+  <details><summary>Une remise de 50 % puis de 50 %, est-ce gratuit ?</summary><p>Non. La seconde remise porte sur la moitié restante : on paie donc un quart du prix.</p></details>
+  <details><summary>Peut-on saisir des centimes ?</summary><p>Oui. Vous pouvez écrire 49.90, avec un point ou une virgule décimale.</p></details>
+  <details><summary>La calculatrice convient-elle aussi à la TVA ?</summary><p>La calculatrice est prévue pour les remises uniquement, pas pour ajouter la TVA à un prix.</p></details>
+  <details><summary>Les données sont-elles enregistrées ?</summary><p>Non. Le calcul se fait sur votre appareil et aucun nombre n’est envoyé.</p></details>
+  <details><summary>La calculatrice est-elle gratuite ?</summary><p>Oui. Gratuite, sans limite, sans inscription et sans publicité.</p></details>
+</section>
+<!--/seo-txt-->
