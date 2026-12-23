@@ -27,7 +27,7 @@ ok(g.text(g.tefilin({hand:'left'})).indexOf('על יד ימין')>0,'lefty');
 ok(g.tefilin({day:'shabat'}).parts.length===1,'shabat');
 ok(g.text(g.tefilin({nusach:'ashkenaz'})).replace(/[\u0591-\u05C7]/g,'').indexOf('ברוך שם כבוד')>0,'ashkenaz');
 ok(g.bhm({}).parts.length===5&&g.bhm({v:'naftali'}).parts.length===5,'bhm');
-ok(!/[\u0591-\u05AF]|יְהֹוָה/.test(g.text(g.levanaText({}))+t),'clean');
+ok(!/[\u0591-\u05AF]|\u05d9\u05b0\u05d4\u05b9\u05d5\u05b8\u05d4/.test(g.text(g.levanaText({}))+t),'clean');
 var out={tefilin:g.html(g.tefilin({})),bhm:g.html(g.bhm({})),levana:g.levanaHtml({date:'2026-12-23'}),nusach:g.html(g.levanaText({}))};
 process.stdout.write(JSON.stringify(out));
 """

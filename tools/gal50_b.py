@@ -25,7 +25,7 @@ def sources():
 
 
 M = '[\u0591-\u05c7]*'
-SHEM = re.compile('(?:' + M.join('יוהוווהו') + '|' + M.join('יהוה') + ')' + M)
+SHEM = re.compile('(?:' + M.join('יוהוווהו') + '|' + M.join('\u05d9\u05d4\u05d5\u05d4') + ')' + M)
 
 
 def bare(s):
